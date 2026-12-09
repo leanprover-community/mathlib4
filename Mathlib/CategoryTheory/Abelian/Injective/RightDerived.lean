@@ -331,7 +331,9 @@ lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
     simp only [Functor.map_comp]
     simp only [← Category.assoc]
     congr 1
-    sorry
+    rw [HomologicalComplex.extendMap_singleMapHomologicalComplex_inv_app _ _
+      (i := 0) (i' := 0) (by simp)]
+    simp
 
 variable {F} in
 @[reassoc]

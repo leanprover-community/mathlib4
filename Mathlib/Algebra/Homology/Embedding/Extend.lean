@@ -429,8 +429,39 @@ lemma mapHomologicalComplexExtendIso_inv_naturality :
 
 end
 
-end HomologicalComplex
+section
 
+variable [HasZeroMorphisms C] [HasZeroMorphisms D] [DecidableEq ι] [DecidableEq ι']
+  (e : c.Embedding c') (F : C ⥤ D) [F.PreservesZeroMorphisms]
+  {i : ι} {i' : ι'} (hi : e.f i = i') (X : C)
+
+@[reassoc]
+lemma extendMap_singleMapHomologicalComplex_hom_app :
+    extendMap ((singleMapHomologicalComplex F c i).hom.app X) e =
+    (mapHomologicalComplexExtendIso ((single C c i).obj X) e F).hom ≫
+      (F.mapHomologicalComplex _).map (extendSingleIso e X i i' hi).hom ≫
+        (singleMapHomologicalComplex F c' i').hom.app X ≫
+          (extendSingleIso e (F.obj X) i i' hi).inv := by
+  rw [← cancel_mono (extendSingleIso e (F.obj X) i i' hi).hom]
+  ext
+  simp [extendMap_f _ _ hi, extendSingleIso_hom_f,
+    mapHomologicalComplexExtendXIso_eq _ _ _ _ _ hi]
+
+@[reassoc]
+lemma extendMap_singleMapHomologicalComplex_inv_app :
+    extendMap ((singleMapHomologicalComplex F c i).inv.app X) e =
+    (extendSingleIso e (F.obj X) i i' hi).hom ≫
+      (singleMapHomologicalComplex F c' i').inv.app X ≫
+        (F.mapHomologicalComplex _).map (extendSingleIso e X i i' hi).inv ≫
+          (mapHomologicalComplexExtendIso ((single C c i).obj X) e F).inv := by
+  rw [← cancel_epi (extendSingleIso e (F.obj X) i i' hi).inv]
+  ext
+  simp [extendMap_f _ _ hi, extendSingleIso_inv_f,
+    mapHomologicalComplexExtendXIso_eq _ _ _ _ _ hi]
+
+end
+
+end HomologicalComplex
 
 namespace CategoryTheory.NatTrans
 
