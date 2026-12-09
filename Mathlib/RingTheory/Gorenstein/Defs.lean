@@ -36,7 +36,7 @@ open CategoryTheory
 /-- A local ring `R` is Gorenstein if `R` itself viewed as an `R`-module
 has finite injective dimension. -/
 class IsGorensteinLocalRing : Prop extends IsLocalRing R where
-  injdim : injectiveDimension (ModuleCat.of R R) ≠ ⊤
+  injectiveDimension_ne_top : injectiveDimension (ModuleCat.of R R) ≠ ⊤
 
 lemma isGorensteinLocalRing_iff [IsLocalRing R] :
     IsGorensteinLocalRing R ↔ injectiveDimension (ModuleCat.of R R) ≠ ⊤ :=
