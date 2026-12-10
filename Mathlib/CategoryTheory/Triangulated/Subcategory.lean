@@ -725,6 +725,9 @@ section
 
 variable (T : Triangle C) (h₁ : P T.obj₁) (h₂ : P T.obj₂) (h₃ : P T.obj₃)
 
+/-- If `T` is a triangle in a category `C` involving objects which belong
+to a triangulated subcategory `P`, this is the corresponding triangle
+in the category `P.FullSubcategory`. -/
 @[simps]
 noncomputable abbrev liftTriangle :
     Triangle P.FullSubcategory where
@@ -735,6 +738,10 @@ noncomputable abbrev liftTriangle :
   mor₂ := homMk T.mor₂
   mor₃ := homMk (T.mor₃ ≫ (P.ι.commShiftIso (1 : ℤ)).inv.app (.mk _ h₁))
 
+/-- If `T` is a triangle in a category `C` involving objects which belong
+to a triangulated subcategory `P`, then the image by the functor `P.ι` of the
+corresponding triangle in `P.FullSubcategory` constructed using
+`ObjectProperty.liftTriangle` is isomorphic to the original triangle `P`. -/
 @[simps!]
 noncomputable def liftTriangleIso : P.ι.mapTriangle.obj (P.liftTriangle T h₁ h₂ h₃) ≅ T :=
     Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)

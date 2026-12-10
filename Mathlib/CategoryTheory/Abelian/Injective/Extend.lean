@@ -98,6 +98,12 @@ cochain complexes. -/
 noncomputable abbrev cochainComplexPlus : CochainComplex.Plus C :=
   ⟨R.cochainComplex, ⟨0, inferInstance⟩⟩
 
+/-- If `R` is an injective resolution of `X`, this is the morphism
+`(CochainComplex.Plus.singleFunctor C 0).obj X ⟶ R.cochainComplexPlus`
+in the category of bounded below cochain complexes that is given by `R`:
+it is induced by the morphism `R.ι'` between cochain complexes indexed by `ℤ`
+which is itself obtained by extending the morphism `R.ι` of cochain complexes
+indexed by `ℕ`. -/
 @[simps!]
 noncomputable def ιPlus :
     (CochainComplex.Plus.singleFunctor C 0).obj X ⟶ R.cochainComplexPlus :=

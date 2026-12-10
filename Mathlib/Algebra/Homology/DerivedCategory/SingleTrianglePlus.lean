@@ -41,6 +41,8 @@ lemma singleTrianglePlus_distinguished :
     hS.singleTrianglePlus ∈ distTriang (DerivedCategory.Plus C) :=
   ObjectProperty.liftTriangle_distinguished _ _ _ _ _ hS.singleTriangle_distinguished
 
+/-- The morphism of distinguished triangles in the bounded below derived category
+that is induced by a map of short exact sequences of objects of `C`. -/
 @[simps, implicit_reducible]
 noncomputable def singleTrianglePlus.map : hS.singleTrianglePlus ⟶ hS'.singleTrianglePlus where
   hom₁ := ObjectProperty.homMk ((DerivedCategory.singleFunctor C 0).map φ.τ₁)

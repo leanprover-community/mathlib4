@@ -84,7 +84,7 @@ lemma singleTriangle_distinguished :
 
 variable {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) (f : S₁ ⟶ S₂)
 
-/-- The morphism `h₁.singleTriangle h₁ ⟶ h₂.singleTriangle` that is induced by a
+/-- The morphism `h₁.singleTriangle ⟶ h₂.singleTriangle` that is induced by a
 map of short exact sequences of objects of `C`.
 -/
 @[simps!, implicit_reducible]

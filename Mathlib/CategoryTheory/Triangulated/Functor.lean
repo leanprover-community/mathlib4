@@ -291,6 +291,10 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   {F₁ F₂ : C ⥤ D} [F₁.CommShift ℤ] [F₂.CommShift ℤ] (τ : F₁ ⟶ F₂)
   [τ.CommShift ℤ]
 
+/-- If `τ : F₁ ⟶ F₂` is a natural transformation between functors which
+commute with shifts (and `τ` is compatible to these), then this is the
+induced natural transformation `F₁.mapTriangle ⟶ F₂.mapTriangle` between
+the corresponding functors on categories of triangles. -/
 @[simps, implicit_reducible]
 def mapTriangle : F₁.mapTriangle ⟶ F₂.mapTriangle where
   app X :=

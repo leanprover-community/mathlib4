@@ -308,6 +308,8 @@ lemma singleFunctor_map {X Y : C} (f : X ⟶ Y) (n : ℤ) :
       DerivedCategory.Plus.Q.map ((CochainComplex.Plus.singleFunctor C n).map f) := rfl
 
 variable (C) in
+/-- The functor `singleFunctor C n : C ⥤ DerivedCategory.Plus C` is induced by
+`CochainComplex.Plus.singleFunctor C n : C ⥤ CochainComplex.Plus C`. -/
 @[simps! hom_app inv_app]
 noncomputable def singleFunctorIso (n : ℤ) :
     CochainComplex.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.Q ≅ singleFunctor C n :=
