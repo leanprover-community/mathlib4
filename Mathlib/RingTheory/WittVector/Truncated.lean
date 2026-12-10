@@ -31,12 +31,10 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 open Function (Injective Surjective)
 
@@ -46,7 +44,8 @@ variable {p : ℕ} (n : ℕ) (R : Type*)
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
-/-- A truncated Witt vector over `R` is a vector of elements of `R`,
+/--
+A truncated Witt vector over `R` is a vector of elements of `R`,
 i.e., the first `n` coefficients of a Witt vector.
 We will define operations on this type that are compatible with the (untruncated) Witt
 vector operations.
@@ -346,7 +345,7 @@ theorem truncate_comp_wittVector_truncate {m : ℕ} (hm : n ≤ m) :
 @[simp]
 theorem truncate_wittVector_truncate {m : ℕ} (hm : n ≤ m) (x : 𝕎 R) :
     truncate hm (WittVector.truncate m x) = WittVector.truncate n x :=
-  RingHom.liftOfRightInverse_comp_apply _ _ _ _ _
+  RingHom.liftOfRightInverse_comp_apply ..
 
 @[simp]
 theorem truncate_truncate {n₁ n₂ n₃ : ℕ} (h1 : n₁ ≤ n₂) (h2 : n₂ ≤ n₃)

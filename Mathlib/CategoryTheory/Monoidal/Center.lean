@@ -32,7 +32,6 @@ In this file, we take the second approach using the monoidal composition `⊗≫
 
 @[expose] public section
 
-
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 
 noncomputable section
@@ -43,7 +42,8 @@ open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
-/-- A half-braiding on `X : C` is a family of isomorphisms `X ⊗ U ≅ U ⊗ X`,
+/--
+A half-braiding on `X : C` is a family of isomorphisms `X ⊗ U ≅ U ⊗ X`,
 monoidally natural in `U : C`.
 
 Thinking of `C` as a 2-category with a single `0`-morphism, these are the same as natural

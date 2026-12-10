@@ -61,7 +61,8 @@ namespace Nat
 
 variable {α : Type*} (s : Finset α) (f : α → ℕ) {a b : α} (n : ℕ)
 
-/-- The multinomial coefficient. Gives the number of strings consisting of symbols
+/--
+The multinomial coefficient. Gives the number of strings consisting of symbols
 from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
 Defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
@@ -176,7 +177,6 @@ theorem succ_mul_binomial [DecidableEq α] (h : a ≠ b) :
   rw [succ_eq_add_one, add_one_mul_choose_eq (f a + f b) (f a), succ_add (f a) (f b)]
 
 /-! ### Simple cases -/
-
 
 theorem multinomial_univ_two (a b : ℕ) :
     multinomial Finset.univ ![a, b] = (a + b)! / (a ! * b !) := by
@@ -411,7 +411,6 @@ theorem Finsupp.multinomial_of_support_subset {σ : Type*} {d : σ →₀ ℕ} {
 
 namespace List
 
-
 lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List α) :
     l.toFinsupp.sum (fun _ a ↦ a) = l.sum := by
   match l with
@@ -421,9 +420,11 @@ lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List �
     rw [Finsupp.sum_add_index (by simp) (by simp)]
     simp [Finsupp.sum_embDomain, l.toFinsupp_sum]
 
-/-- The multinomial coefficients given by a list of natural numbers.
+/--
+The multinomial coefficients given by a list of natural numbers.
 
-See also `Multiset.multinomial` -/
+See also `Multiset.multinomial`
+-/
 abbrev multinomial (l : List ℕ) : ℕ := l.toFinsupp.multinomial
 
 theorem multinomial_cons (x : ℕ) (l : List ℕ) :
@@ -493,7 +494,7 @@ theorem multinomial_nsmul (k : ℕ) (m : Multiset ℕ) :
   | succ k hk =>
     rw [succ_nsmul', multinomial_add, hk, Finset.range_add_one,
       Nat.multinomial_insert (by simp), sum_add, sum_nsmul, pow_succ']
-    simp [smul_eq_mul, Finset.sum_const, Finset.card_range]
+    simp [Finset.sum_const, Finset.card_range]
     ring
 
 theorem multinomial_nsmul_singleton (k n : ℕ) :
@@ -514,12 +515,11 @@ open Mathlib.Meta.Positivity Qq in
 Positivity extension for `Multiset.multinomial`.
 -/
 @[positivity multinomial (_ : Multiset ℕ)]
-meta def evalMultinomial : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalMultinomial : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(multinomial $a) =>
     assertInstancesCommute
-    return .positive q(multinomial_pos $a)
+    return .nonzero q((multinomial_pos $a).ne')
   | _, _, _ => throwError "not multinomial"
 
 end PositivityExtension

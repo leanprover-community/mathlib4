@@ -78,6 +78,7 @@ is a field" is a `def` rather than an `instance`, so if you want to reason about
 fractions `K`, assume `[Field K]` instead of just `[CommRing K]`.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -592,12 +593,14 @@ section
 
 variable (Q)
 
-/-- Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
+/--
+Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
 localizations of `R` and `P` at `M` and `T` respectively,
 such that `g(M) ⊆ T`.
 
 We send `z : S` to `algebraMap P Q (g x) * (algebraMap P Q (g y))⁻¹`, where
-`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`. -/
+`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`.
+-/
 noncomputable def map (g : R →+* P) (hy : M ≤ T.comap g) : S →+* Q :=
   lift (M := M) (g := (algebraMap P Q).comp g) fun y => map_units _ ⟨g y, hy y.property⟩
 

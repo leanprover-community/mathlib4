@@ -36,7 +36,6 @@ It is possible to configure `simp` to compute determinants. See the file
 
 @[expose] public section
 
-
 universe u v w z
 
 open Equiv Equiv.Perm Finset Function
@@ -55,6 +54,7 @@ def detRowAlternating : (n → R) [⋀^n]→ₗ[R] R :=
 /-- The determinant of a matrix given by the Leibniz formula.
 
 This is available in bundled forms as:
+
 * `Matrix.detMonoidHom`
 * `Matrix.detRowAlternating`
 -/
@@ -246,7 +246,8 @@ theorem abs_det_submatrix_equiv_equiv {R : Type*}
   change |((A.submatrix id (e₁.symm.trans e₂)).submatrix e₁ e₁).det| = |A.det|
   rw [Matrix.det_submatrix_equiv_self, Matrix.det_permute', abs_mul, abs_unit_intCast, one_mul]
 
-/-- Reindexing both indices along the same equivalence preserves the determinant.
+/--
+Reindexing both indices along the same equivalence preserves the determinant.
 
 For the `simp` version of this lemma, see `det_submatrix_equiv_self`; this one is unsuitable because
 `Matrix.reindex_apply` unfolds `reindex` first.
@@ -261,7 +262,8 @@ lemma det_reindex (e e' : m ≃ n) (M : Matrix m m R) :
   · simp_rw [det_reindex_self, reindex_apply, Equiv.refl_symm, Equiv.coe_refl, det_permute]
     rfl
 
-/-- Reindexing both indices along equivalences preserves the absolute of the determinant.
+/--
+Reindexing both indices along equivalences preserves the absolute of the determinant.
 
 For the `simp` version of this lemma, see `abs_det_submatrix_equiv_equiv`;
 this one is unsuitable because `Matrix.reindex_apply` unfolds `reindex` first.
@@ -383,7 +385,6 @@ section DetZero
 Prove that a matrix with a repeated column has determinant equal to zero.
 -/
 
-
 theorem det_eq_zero_of_row_eq_zero {A : Matrix n n R} (i : n) (h : ∀ j, A i j = 0) : det A = 0 :=
   (detRowAlternating : (n → R) [⋀^n]→ₗ[R] R).map_coord_zero i (funext h)
 
@@ -472,7 +473,6 @@ section DetEq
 
 Lemmas showing the determinant is invariant under a variety of operations.
 -/
-
 
 theorem det_eq_of_eq_mul_det_one {A B : Matrix n n R} (C : Matrix n n R) (hC : det C = 1)
     (hA : A = B * C) : det A = det B :=

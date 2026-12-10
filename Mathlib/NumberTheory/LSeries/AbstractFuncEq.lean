@@ -58,7 +58,6 @@ See the sections *Main theorems on weak FE-pairs* and
 
 @[expose] public section
 
-
 /- TODO: Consider extending the results to allow functional equations of the form
 `f (N / x) = (const) • x ^ k • g x` for a real parameter `0 < N`. This could be done either by
 generalising the existing proofs in situ, or by a separate wrapper `FEPairWithLevel` which just
@@ -292,11 +291,13 @@ lemma hf_modif_top (r : ℝ) :
   filter_upwards [eventually_gt_atTop 1] with x hx
   simp [f_modif, mem_Ioi.mpr hx, notMem_Ioo_of_ge hx.le]
 
-/-- Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
+/--
+Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
 correction terms from `f` and `g`.
 
 (See `WeakFEPair.isStrongFEPair_toStrongFEPair` for the proof that this is actually a strong
-FE-pair.) -/
+FE-pair.)
+-/
 def toStrongFEPair : WeakFEPair E where
   f := P.f_modif
   g := P.symm.f_modif

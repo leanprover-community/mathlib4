@@ -333,13 +333,15 @@ def starRingAut : RingAut R :=
   { starAddEquiv, starMulAut (R := R) with toFun := star, invFun := star }
 
 variable (R) in
-/-- `star` as a ring endomorphism, for commutative `R`. This is used to denote complex
+/--
+`star` as a ring endomorphism, for commutative `R`. This is used to denote complex
 conjugation, and is available under the notation `conj` in the scope `ComplexConjugate`.
 
 Note that this is the preferred form (over `starRingAut`, available under the same hypotheses)
 because the notation `E →ₗ⋆[R] F` for an `R`-conjugate-linear map (short for
 `E →ₛₗ[starRingEnd R] F`) does not pretty-print if there is a coercion involved, as would be the
-case for `(↑starRingAut : R →* R)`. -/
+case for `(↑starRingAut : R →* R)`.
+-/
 @[implicit_reducible]
 def starRingEnd : R →+* R where
   toFun := star
@@ -407,7 +409,8 @@ instance Int.instStarRing : StarRing ℤ := starRingOfComm
 instance Nat.instTrivialStar : TrivialStar ℕ := ⟨fun _ ↦ rfl⟩
 instance Int.instTrivialStar : TrivialStar ℤ := ⟨fun _ ↦ rfl⟩
 
-/-- A star module `A` over a star ring `R` is a module which is a star additive monoid,
+/--
+A star module `A` over a star ring `R` is a module which is a star additive monoid,
 and the two star structures are compatible in the sense
 `star (r • a) = star r • star a`.
 
@@ -457,7 +460,6 @@ export StarHomClass (map_star)
 end
 
 /-! ### Instances -/
-
 
 namespace Units
 
@@ -603,13 +605,16 @@ theorem op_star [Star R] (r : R) : op (star r) = star (op r) :=
 instance [InvolutiveStar R] : InvolutiveStar Rᵐᵒᵖ where
   star_involutive r := unop_injective (star_star r.unop)
 
+instance [Star R] [TrivialStar R] : TrivialStar Rᵐᵒᵖ where
+  star_trivial r := unop_injective (star_trivial r.unop)
+
 instance [Mul R] [StarMul R] : StarMul Rᵐᵒᵖ where
   star_mul x y := unop_injective (star_mul y.unop x.unop)
 
 instance [AddMonoid R] [StarAddMonoid R] : StarAddMonoid Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
-instance [NonUnitalSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
+instance [NonUnitalNonAssocSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
 instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
@@ -618,9 +623,9 @@ instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
 
 end MulOpposite
 
-/-- A commutative star monoid is a star module over its opposite via
-`Monoid.toOppositeMulAction`. -/
-instance StarSemigroup.toOpposite_starModule [CommMonoid R] [StarMul R] :
+/-- A commutative star magma is a star module over its opposite via
+`Mul.toOppositeSMul`. -/
+instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
     StarModule Rᵐᵒᵖ R :=
   ⟨fun r s => star_mul' s r.unop⟩
 

@@ -10,6 +10,9 @@ public import Mathlib.FieldTheory.Minpoly.Finite
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.GroupTheory.Solvable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normal field extensions
 
@@ -24,7 +27,6 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -96,7 +98,7 @@ namespace IntermediateField
 instance normal_iSup {ι : Type*} (t : ι → IntermediateField F K) [h : ∀ i, Normal F (t i)] :
     Normal F (⨆ i, t i : IntermediateField F K) := by
   refine { toIsAlgebraic := isAlgebraic_iSup fun i => (h i).toIsAlgebraic, splits' := fun x => ?_ }
-  obtain ⟨s, hx⟩ := exists_finset_of_mem_supr'' (fun i => (h i).toIsAlgebraic) x.property
+  obtain ⟨s, hx⟩ := exists_finset_of_mem_iSup'' (fun i => (h i).toIsAlgebraic) x.property
   let E : IntermediateField F K := ⨆ i ∈ s, adjoin F ((minpoly F (i.2 :)).rootSet K)
   have hF : Normal F E := by
     have : IsSplittingField F E (∏ i ∈ s, minpoly F i.snd) := by
@@ -201,7 +203,7 @@ noncomputable def AlgHom.liftNormal [h : Normal F E] : E →ₐ[F] E :=
 theorem AlgHom.liftNormal_commutes [Normal F E] (x : K₁) :
     ϕ.liftNormal E (algebraMap K₁ E x) = algebraMap K₂ E (ϕ x) :=
   -- We have to specify one `Algebra` instance by unification, not synthesis.
-  @AlgHom.commutes K₁ E E _ _ _ _ (_) _ _
+  @AlgHom.commutes K₁ E E ..
 
 @[simp]
 theorem AlgHom.restrict_liftNormal (ϕ : K₁ →ₐ[F] K₁) [Normal F K₁] [Normal F E] :
@@ -252,7 +254,7 @@ theorem isSolvable_of_isScalarTower [Normal F K₁] [h1 : Group.IsSolvable (K₁
       map_mul' := fun _ _ => AlgEquiv.ext fun _ => rfl }
   refine
     Group.isSolvable_of_ker_le_range f (AlgEquiv.restrictNormalHom K₁) fun ϕ hϕ =>
-      ⟨{ ϕ with commutes' := fun x => ?_ }, AlgEquiv.ext fun _ => rfl⟩
+      ⟨.ofCommutes ϕ fun x => ?_, AlgEquiv.ext fun _ => rfl⟩
   exact Eq.trans (ϕ.restrictNormal_commutes K₁ x).symm (congr_arg _ (AlgEquiv.ext_iff.mp hϕ x))
 
 end lift

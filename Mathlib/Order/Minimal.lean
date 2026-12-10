@@ -15,7 +15,7 @@ public import Mathlib.Order.WellFounded
 This file proves basic facts about minimality and maximality
 of an element with respect to a predicate `P` on an ordered type `α`.
 
-## Implementation Details
+## Implementation notes
 
 This file underwent a refactor from a version where minimality and maximality were defined using
 sets rather than predicates, and with an unbundled order relation rather than a `LE` instance.
@@ -31,12 +31,10 @@ but it may be worth re-examining this to make it easier in the future; see the T
 
 * In the linearly ordered case, versions of lemmas like `minimal_mem_image` will hold with
   `MonotoneOn`/`AntitoneOn` assumptions rather than the stronger `x ≤ y ↔ f x ≤ f y` assumptions.
-
 * `Set.maximal_iff_forall_insert` and `Set.minimal_iff_forall_sdiff_singleton` will generalize to
   lemmas about covering in the case of an `IsStronglyAtomic`/`IsStronglyCoatomic` order.
 
 * `Finset` versions of the lemmas about sets.
-
 * API to allow for easily expressing min/maximality with respect to an arbitrary non-`LE` relation.
 * API for `MinimalFor`/`MaximalFor`
 -/

@@ -9,8 +9,9 @@ module
 public import Mathlib.Basic.SProd
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Data.Subtype
-public import Mathlib.Order.Notation
 public import Mathlib.Tactic.CrossRefAttribute
+
+import Mathlib.Order.Notation
 
 /-!
 # Basic definitions about sets
@@ -55,7 +56,7 @@ More advanced theorems about these definitions are located in other files in `Ma
 - `sᶜ`: the complement of a set;
 - `s \ t`: the difference of two sets.
 
-## Keywords
+## Tags
 
 set, image, preimage
 -/
@@ -161,10 +162,12 @@ section Range
 
 variable {ι : Sort*} {f : ι → α}
 
-/-- Range of a function.
+/--
+Range of a function.
 
 This function is more flexible than `f '' univ`, as the image requires that the domain is in Type
-and not an arbitrary Sort. -/
+and not an arbitrary Sort.
+-/
 def range (f : ι → α) : Set α := {x | ∃ y, f y = x}
 
 @[simp, grind =, push] theorem mem_range {x : α} : x ∈ range f ↔ ∃ y, f y = x := Iff.rfl

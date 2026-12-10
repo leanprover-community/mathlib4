@@ -25,7 +25,6 @@ If this number is above the current `maxHeartbeats`, we also print a `Try this:`
 
 public meta section
 
-
 open Lean Elab Command Meta Linter
 
 namespace Mathlib.CountHeartbeats
@@ -70,7 +69,8 @@ def logVariation {m} [Monad m] [MonadLog m] [AddMessageContext m] [MonadOptions 
   -- convert `[min, max, stddev]` to user-facing heartbeats
   logInfo s!"Min: {min / 1000} Max: {max / 1000} StdDev: {stddev / 10}%"
 
-/-- `#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
+/--
+`#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
 and prints an info line with the number of heartbeats.
 
 * `#count_heartbeats! n in tac`, where `n` is an optional natural number literal, runs `tac`

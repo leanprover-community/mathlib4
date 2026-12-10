@@ -16,11 +16,13 @@ as well as the bijection between said projectivization and the collection of all
 dimensional subspaces of the vector space.
 
 ## Notation
+
 `ℙ K V` is localized notation for `Projectivization K V`, the projectivization of a `K`-vector
 space `V`.
 
 ## Constructing terms of `ℙ K V`.
 We have three ways to construct terms of `ℙ K V`:
+
 - `Projectivization.mk K v hv` where `v : V` and `hv : v ≠ 0`.
 - `Projectivization.mk' K v` where `v : { w : V // w ≠ 0 }`.
 - `Projectivization.mk'' H h` where `H : Submodule K V` and `h : finrank H = 1`.
@@ -145,7 +147,7 @@ variable {K}
 /-- An induction principle for `Projectivization`. Use as `induction v`. -/
 @[elab_as_elim, cases_eliminator, induction_eliminator]
 theorem ind {P : ℙ K V → Prop} (h : ∀ (v : V) (h : v ≠ 0), P (mk K v h)) : ∀ p, P p :=
-  Quotient.ind' <| Subtype.rec h
+  Quotient.ind <| Subtype.rec h
 
 @[simp]
 theorem submodule_mk (v : V) (hv : v ≠ 0) : (mk K v hv).submodule = K ∙ v :=

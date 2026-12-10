@@ -30,14 +30,13 @@ bijection `f : A ≃ B` such that for some `S : Finset G`, `f a ∈ S • a` for
 We take this as our definition as it is easier to work with. It is implemented as an element
 `PartialEquiv X X` with source `A` and target `B`.
 
-## Implementation Notes
+## Implementation notes
 
 * Equidecompositions are implemented as elements of `PartialEquiv X X` together with a
   `Finset` of elements of the acting group and a proof that every point in the source is moved
   by an element in the finset.
 
 * The requirement that `G` be a group is relaxed where possible.
-
 * We introduce a non-standard predicate, `IsDecompOn`, to state that a function satisfies the main
   combinatorial property of equidecompositions, even if it is not injective or surjective.
 
@@ -63,17 +62,20 @@ section SMul
 
 variable [SMul G X]
 
-/-- Let `G` act on a space `X` and `A : Set X`. We say `f : X → X` is a decomposition on `A`
+/--
+Let `G` act on a space `X` and `A : Set X`. We say `f : X → X` is a decomposition on `A`
 as witnessed by some `S : Finset G` if for all `a ∈ A`, the value `f a` can be obtained
 by applying some element of `S` to `a` instead.
 
 More familiarly, the restriction of `f` to `A` is the result of partitioning `A` into finitely many
-pieces, then applying a single element of `G` to each piece. -/
+pieces, then applying a single element of `G` to each piece.
+-/
 def IsDecompOn (f : X → X) (A : Set X) (S : Finset G) : Prop := ∀ a ∈ A, ∃ g ∈ S, f a = g • a
 
 variable (X G)
 
-/-- Let `G` act on a space `X`. An `Equidecomposition` with respect to `X` and `G` is a partial
+/--
+Let `G` act on a space `X`. An `Equidecomposition` with respect to `X` and `G` is a partial
 bijection `f : PartialEquiv X X` with the property that for some set `elements : Finset G`,
 (which we record), for each `a ∈ f.source`, `f a` can be obtained by applying some `g ∈ elements`
 instead. We call `f` an equidecomposition of `f.source` with `f.target`.

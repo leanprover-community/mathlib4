@@ -16,18 +16,21 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 A regular monomorphism is a morphism that is the equalizer of some parallel pair.
 
 In this file, we give the following definitions.
+
 * `RegularMono f`, which is a structure carrying the data that exhibits `f` as a regular
   monomorphism. That is, it carries a fork and data specifying `f` as the equalizer of that fork.
 * `IsRegularMono f`, which is a `Prop`-valued class stating that `f` is a regular monomorphism. In
   particular, this doesn't carry any data.
 
 and constructions
+
 * `IsSplitMono f → RegularMono f` and
 * `RegularMono f → Mono f`
 
 as well as the dual definitions/constructions for regular epimorphisms.
 
 Additionally, we give the constructions
+
 * `RegularEpi f → EffectiveEpi f`, from which it can be deduced that regular epimorphisms are
   strong.
 * `regularEpiOfEffectiveEpi`: constructs a `RegularEpi f` instance from `EffectiveEpi f` and
@@ -39,7 +42,6 @@ every monomorphism or epimorphism is regular, and deduce that these categories a
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -210,7 +212,8 @@ def RegularMono.lift' {W : C} {f : X ⟶ Y} (hf : RegularMono f) (k : W ⟶ Y)
     { l : W ⟶ X // l ≫ f = k } :=
   Fork.IsLimit.lift' hf.isLimit _ h
 
-/-- The second leg of a pullback cone is a regular monomorphism if the right component is too.
+/--
+The second leg of a pullback cone is a regular monomorphism if the right component is too.
 
 See also `Pullback.sndOfMono` for the basic monomorphism version, and
 `regularOfIsPullbackFstOfRegular` for the flipped version.
@@ -241,7 +244,8 @@ def regularOfIsPullbackSndOfRegular {P Q R S : C} {f : P ⟶ Q} {g : P ⟶ R} {h
       grind [Fork.ofι, PullbackCone.mk]
     · exact z
 
-/-- The first leg of a pullback cone is a regular monomorphism if the left component is too.
+/--
+The first leg of a pullback cone is a regular monomorphism if the left component is too.
 
 See also `Pullback.fstOfMono` for the basic monomorphism version, and
 `regularOfIsPullbackSndOfRegular` for the flipped version.
@@ -547,7 +551,8 @@ def RegularEpi.desc' {W : C} {f : X ⟶ Y} (hf : RegularEpi f) (k : X ⟶ W)
     { l : Y ⟶ W // f ≫ l = k } :=
   Cofork.IsColimit.desc' hf.isColimit _ h
 
-/-- The second leg of a pushout cocone is a regular epimorphism if the right component is too.
+/--
+The second leg of a pushout cocone is a regular epimorphism if the right component is too.
 
 See also `Pushout.sndOfEpi` for the basic epimorphism version, and
 `regularOfIsPushoutFstOfRegular` for the flipped version.
@@ -577,7 +582,8 @@ def regularOfIsPushoutSndOfRegular {P Q R S : C} {f : P ⟶ Q} {g : P ⟶ R} {h 
       erw [← Category.assoc, ← eq_whisker comm]
       dsimp at z; simp only [Category.assoc, z]
 
-/-- The first leg of a pushout cocone is a regular epimorphism if the left component is too.
+/--
+The first leg of a pushout cocone is a regular epimorphism if the left component is too.
 
 See also `Pushout.fstOfEpi` for the basic epimorphism version, and
 `regularOfIsPushoutSndOfRegular` for the flipped version.

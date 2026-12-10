@@ -100,9 +100,11 @@ structure Hom where
   /-- The underlying modification of lax transformations. -/
   as : Modification η θ
 
-/-- Category structure on the lax natural transformations between lax functors.
+/--
+Category structure on the lax natural transformations between lax functors.
 
-Note that this is a scoped instance in the `Lax.LaxTrans` namespace. -/
+Note that this is a scoped instance in the `Lax.LaxTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom
@@ -187,9 +189,11 @@ structure Hom where
   /-- The underlying modification of oplax transformations. -/
   as : Modification η θ
 
-/-- Category structure on the oplax natural transformations between lax functors.
+/--
+Category structure on the oplax natural transformations between lax functors.
 
-Note that this is a scoped instance in the `Lax.OplaxTrans` namespace. -/
+Note that this is a scoped instance in the `Lax.OplaxTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom

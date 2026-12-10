@@ -24,13 +24,11 @@ to be conformal.
 
 * `isConformalMap_complex_linear`: a nonzero complex linear map into an arbitrary complex normed
   space is conformal.
-
 * `isConformalMap_complex_linear_conj`: the composition of a nonzero complex linear map with `conj`
   is complex linear.
 
 * `isConformalMap_iff_is_complex_or_conj_linear`: a real linear map between the complex plane is
   conformal iff it's complex linear or the composition of some complex linear map and `conj`.
-
 * `DifferentiableAt.conformalAt` states that a real-differentiable function with a nonvanishing
   differential from the complex plane into an arbitrary complex-normed space is conformal at a point
   if it's holomorphic at that point. This is a version of Cauchy-Riemann equations.
@@ -55,7 +53,6 @@ this file.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

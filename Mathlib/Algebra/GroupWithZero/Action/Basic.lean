@@ -36,7 +36,7 @@ interaction of different group actions,
 - `a • b` is used as notation for `SMul.smul a b`.
 - `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
 
-## Implementation details
+## Implementation notes
 
 This file should avoid depending on other parts of `GroupTheory`, to avoid import cycles.
 More sophisticated lemmas belong in `GroupTheory.GroupAction`.
@@ -72,9 +72,11 @@ section DistribMulAction
 variable [Group G] [AddMonoid A]
 variable (A)
 
-/-- Each element of the group defines an additive monoid isomorphism.
+/--
+Each element of the group defines an additive monoid isomorphism.
 
-This is a stronger version of `MulAction.toPerm`. -/
+This is a stronger version of `MulAction.toPerm`.
+-/
 @[simps +simpRhs]
 def DistribMulAction.toAddEquiv [DistribMulAction G A] (x : G) : A ≃+ A where
   __ := DistribSMul.toAddMonoidHom A x
@@ -82,9 +84,11 @@ def DistribMulAction.toAddEquiv [DistribMulAction G A] (x : G) : A ≃+ A where
 
 variable (G)
 
-/-- Each element of the group defines an additive monoid isomorphism.
+/--
+Each element of the group defines an additive monoid isomorphism.
 
-This is a stronger version of `MulAction.toPermHom`. -/
+This is a stronger version of `MulAction.toPermHom`.
+-/
 @[simps]
 def DistribMulAction.toAddAut [DistribMulAction G A] : G →* Multiplicative (AddAut A) where
   toFun := toAddEquiv _

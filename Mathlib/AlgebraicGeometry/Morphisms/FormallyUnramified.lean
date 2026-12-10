@@ -6,9 +6,10 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import Mathlib.RingTheory.Ideal.IdempotentFG
 public import Mathlib.RingTheory.RingHom.Unramified
 public import Mathlib.RingTheory.Unramified.LocalRing
+
+import Mathlib.RingTheory.Ideal.IdempotentFG
 
 /-!
 # Formally unramified morphisms
@@ -20,7 +21,6 @@ We show that these properties are local, and are stable under compositions and b
 -/
 
 public section
-
 
 noncomputable section
 
@@ -44,11 +44,13 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- A morphism of schemes `f : X ⟶ Y` is formally unramified if for each affine `U ⊆ Y` and
+/--
+A morphism of schemes `f : X ⟶ Y` is formally unramified if for each affine `U ⊆ Y` and
 `V ⊆ f ⁻¹' U`, The induced map `Γ(Y, U) ⟶ Γ(X, V)` is formally unramified.
 
 See `FormallyUnramified.hom_ext` and `FormallyUnramified.of_hom_ext`
-for the infinitesimal lifting criterion. -/
+for the infinitesimal lifting criterion.
+-/
 @[mk_iff]
 class FormallyUnramified (f : X ⟶ Y) : Prop where
   formallyUnramified_appLE (f) :

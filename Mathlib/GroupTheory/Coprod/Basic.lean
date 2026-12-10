@@ -45,20 +45,16 @@ In other sections, we only list multiplicative definitions.
 ### Monoid homomorphisms
 
 * `Monoid.Coprod.mk`: the projection `FreeMonoid (M ⊕ N) →* M ∗ N`.
-
 * `Monoid.Coprod.inl`, `Monoid.Coprod.inr`: canonical embeddings `M →* M ∗ N` and `N →* M ∗ N`.
-
 * `Monoid.Coprod.lift`: construct a monoid homomorphism `M ∗ N →* P`
   from homomorphisms `M →* P` and `N →* P`; see also `Monoid.Coprod.liftEquiv`.
 
 * `Monoid.Coprod.clift`: a constructor for homomorphisms `M ∗ N →* P`
   that allows the user to control the computational behavior.
-
 * `Monoid.Coprod.map`: combine two homomorphisms `f : M →* N` and `g : M' →* N'`
   into `M ∗ M' →* N ∗ N'`.
 
 * `Monoid.Coprod.swap`: the natural homomorphism `M ∗ N →* N ∗ M`.
-
 * `Monoid.Coprod.fst`, `Monoid.Coprod.snd`, and `Monoid.Coprod.toProd`:
   natural projections `M ∗ N →* M`, `M ∗ N →* N`, and `M ∗ N →* M × N`.
 
@@ -78,7 +74,7 @@ is given by the definition `Monoid.Coprod.lift` and the lemma `Monoid.Coprod.lif
 We also prove a slightly more general extensionality lemma `Monoid.Coprod.hom_ext`
 for homomorphisms `M ∗ N →* P` and prove lots of basic lemmas like `Monoid.Coprod.fst_comp_inl`.
 
-## Implementation details
+## Implementation notes
 
 The definition of the coproduct of an indexed family of monoids is formalized in `Monoid.CoprodI`.
 While mathematically `M ∗ N` is a particular case

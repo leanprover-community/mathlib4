@@ -50,7 +50,6 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
 
 * `SeparationQuotient.instUniformSpace`: uniform space structure on `SeparationQuotient α`,
   where `α` is a uniform space;
-
 * `SeparationQuotient.lift'`: given a map `f : α → β`
   from a uniform space to a separated uniform space,
   lift it to a map `SeparationQuotient α → β`;
@@ -91,7 +90,7 @@ This generalization will drop `UniformContinuous` assumptions in some lemmas,
 and add these assumptions in other lemmas,
 so it was not done in https://github.com/leanprover-community/mathlib4/pull/10644 to keep it reasonably sized.
 
-## Keywords
+## Tags
 
 uniform space, separated space, Hausdorff space, separation quotient
 -/
@@ -295,9 +294,11 @@ theorem comap_mk_uniformity : (𝓤 (SeparationQuotient α)).comap (Prod.map mk 
   comap_map_mk_uniformity
 
 open scoped Classical in
-/-- Factoring functions to a separated space through the separation quotient.
+/--
+Factoring functions to a separated space through the separation quotient.
 
-TODO: unify with `SeparationQuotient.lift`. -/
+TODO: unify with `SeparationQuotient.lift`.
+-/
 def lift' [T0Space β] (f : α → β) : SeparationQuotient α → β :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)

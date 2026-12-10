@@ -354,7 +354,6 @@ def makeGCongrLemma (hyps : Array Expr) (target : Expr) (declName : Name) (prio 
     keys := { relName, head := lhsHead, arity := lhsArgs.size } :: keys
   return { keys, declName, mainSubgoals, numHyps := hyps.size, prio, numVarying, forGrw }
 
-
 /-- Attribute marking "generalized congruence" (`gcongr`) lemmas.  Such lemmas must have a
 conclusion of a form such as `f x₁ y z₁ ∼ f x₂ y z₂`; that is, a relation between the application of
 a function to two argument lists, in which the "varying argument" pairs (here `x₁`/`x₂` and
@@ -502,7 +501,8 @@ def _root_.Lean.MVarId.applyRflOrId (goal : MVarId) : MetaM Unit := goal.withCon
   else
     goal.applyRfl
 
-/-- `gcongr_discharger` is used by `gcongr` to discharge side goals.
+/--
+`gcongr_discharger` is used by `gcongr` to discharge side goals.
 
 This is an extensible tactic using [`macro_rules`](lean-manual://section/tactic-macro-extension).
 By default it calls `positivity` (after importing the `positivity` tactic).
@@ -671,7 +671,8 @@ def dischargeSide (mvarId : MVarId) : GCongrM Unit := do
   try (← read).sideGoalDischarger (← mvarId.intros).2
   catch _ => setMCtx mctx; pushNewGoal mvarId
 
-/-- Apply generalized congruence lemma `lem` to goal `g`, throwing an error if it fails.
+/--
+Apply generalized congruence lemma `lem` to goal `g`, throwing an error if it fails.
 Return an array of main subgoals and an array of side goals.
 For each main subgoal, also return whether the sides of the relation are swapped
 (i.e. whether it is contravariant).
@@ -703,7 +704,7 @@ def applyGCongrLemma (g : MVarId) (lem : GCongr.GCongrLemma) :
     -- there may be unassigned metavariables in the type.
     if bis[i]!.isInstImplicit then
       match ← trySynthInstance (← mvarId.getType) with
-      | .some inst => mvarId.assign inst; continue
+      | .some inst => mvarId.assign inst
       | .none => failure
       | .undef => sideGoals := sideGoals.push mvarId
     else
@@ -822,7 +823,8 @@ partial def _root_.Lean.MVarId.gcongr
     throwTacticEx `gcongr g m!"none of the `@[gcongr]` lemmas were applicable to the goal {rel}.\
       \n  attempted lemmas: {lemmas.map (·.declName)}"
 
-/-- `gcongr` applies "generalized congruence" rules to recursively reduce a goal of form
+/--
+`gcongr` applies "generalized congruence" rules to recursively reduce a goal of form
 `⊢ R (f a₁ ... aₙ) (f b₁ ... bₙ)` to (possibly multiple) goal(s) `⊢ Rᵢ aᵢ bᵢ`, keeping only the
 distinct pairs `aᵢ ≠ bᵢ`, where `Rᵢ` is a possibly different relation (depending on the
 precise rule). The relations `R`, `Rᵢ` can be any two-argument relation, including `· → ·`.
@@ -978,7 +980,8 @@ elab_rules : tactic
       finalGoals := finalGoals.push g
   replaceMainGoal finalGoals.toList
 
-/-- `rel [h₁, ..., hₙ]` uses "generalized congruence" rules to solve a goal of form
+/--
+`rel [h₁, ..., hₙ]` uses "generalized congruence" rules to solve a goal of form
 `⊢ R (f a₁ ... aₙ) (f b₁ ... bₙ)` by substituting with the terms `hᵢ : Rᵢ aᵢ bᵢ`. The relations
 `R`, `Rᵢ` can be any two-argument relation, including `· → ·`.
 

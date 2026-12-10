@@ -28,6 +28,7 @@ Since the algebra of observables of any quantum system is an ordered \*-algebra
 Let `R` be a \*-ring.
 
 A CHSH tuple in `R` consists of
+
 * four elements `A₀ A₁ B₀ B₁ : R`, such that
 * each `Aᵢ` and `Bⱼ` is a self-adjoint involution, and
 * the `Aᵢ` commute with the `Bⱼ`.
@@ -58,7 +59,7 @@ There's a nice proof of both bounds in this setting at
 https://en.wikipedia.org/wiki/Tsirelson%27s_bound
 The proof given here is purely algebraic.
 
-## Future work
+## TODO
 
 One can show that Tsirelson's inequality is tight.
 In the \*-ring of n-by-n complex matrices, if `A ≤ λ I` for some `λ : ℝ`,
@@ -76,10 +77,10 @@ There is a CHSH tuple in 4-by-4 matrices such that
 
 public section
 
-
 universe u
 
-/-- A CHSH tuple in a \*-monoid consists of 4 self-adjoint involutions `A₀ A₁ B₀ B₁` such that
+/--
+A CHSH tuple in a \*-monoid consists of 4 self-adjoint involutions `A₀ A₁ B₀ B₁` such that
 the `Aᵢ` commute with the `Bⱼ`.
 
 The physical interpretation is that `A₀` and `A₁` are a pair of Boolean observables which
@@ -136,7 +137,6 @@ We now prove some rather specialized lemmas in preparation for the Tsirelson ine
 which we hide in a namespace as they are unlikely to be useful elsewhere.
 -/
 
-
 namespace TsirelsonInequality
 
 /-!
@@ -152,7 +152,8 @@ end TsirelsonInequality
 
 open TsirelsonInequality
 
-/-- In a noncommutative ordered \*-algebra over ℝ,
+/--
+In a noncommutative ordered \*-algebra over ℝ,
 Tsirelson's bound for a CHSH tuple (A₀, A₁, B₀, B₁) is
 `A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2^(3/2) • 1`.
 

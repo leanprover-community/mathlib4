@@ -128,7 +128,6 @@ instead of linearly increasing the work per `MyIso`-related declaration.
 
 public section
 
-
 /-- The class `EquivLike E α β` expresses that terms of type `E` have an
 injective coercion to bijections between `α` and `β`.
 
@@ -198,21 +197,25 @@ theorem surjective_comp (e : E) (f : β → γ) : Function.Surjective (f ∘ e) 
 theorem bijective_comp (e : E) (f : β → γ) : Function.Bijective (f ∘ e) ↔ Function.Bijective f :=
   (EquivLike.bijective e).of_comp_iff f
 
-/-- This lemma is only supposed to be used in the generic context, when working with instances
+/--
+This lemma is only supposed to be used in the generic context, when working with instances
 of classes extending `EquivLike`.
 For concrete isomorphism types such as `Equiv`, you should use `Equiv.symm_apply_apply`
 or its equivalent.
 
-TODO: define a generic form of `Equiv.symm`. -/
+TODO: define a generic form of `Equiv.symm`.
+-/
 @[simp]
 theorem inv_apply_apply (e : E) (a : α) : inv e (e a) = a := left_inv _ _
 
-/-- This lemma is only supposed to be used in the generic context, when working with instances
+/--
+This lemma is only supposed to be used in the generic context, when working with instances
 of classes extending `EquivLike`.
 For concrete isomorphism types such as `Equiv`, you should use `Equiv.apply_symm_apply`
 or its equivalent.
 
-TODO: define a generic form of `Equiv.symm`. -/
+TODO: define a generic form of `Equiv.symm`.
+-/
 @[simp]
 theorem apply_inv_apply (e : E) (b : β) : e (inv e b) = b := right_inv _ _
 

@@ -47,11 +47,13 @@ section PreGNS
 variable [NonUnitalRing A] [PartialOrder A] [Module ℂ A] (f : A →ₚ[ℂ] ℂ)
 
 set_option linter.unusedVariables false in
-/-- The Gelfand─Naimark─Segal (GNS) space constructed from a positive linear functional on a
+/--
+The Gelfand─Naimark─Segal (GNS) space constructed from a positive linear functional on a
 non-unital C⋆-algebra. This is a type synonym of `A`.
 
 This space is only a pre-inner product space. Its Hilbert space completion is
-`PositiveLinearMap.GNS`. -/
+`PositiveLinearMap.GNS`.
+-/
 @[nolint unusedArguments]
 def PreGNS (f : A →ₚ[ℂ] ℂ) := A
 
@@ -112,7 +114,8 @@ star-ordered `ℂ`-algebra. -/
 lemma norm_map_star_mul_le (f : F) (x y : A) :
     ‖f (star x * y)‖ ≤ √‖f (star x * x)‖ * √‖f (star y * y)‖ := by
   simpa [preGNS_inner_def, preGNS_norm_def'] using!
-    norm_inner_le_norm ((ofClass f).toPreGNS x) ((ofClass f).toPreGNS y)
+    norm_inner_le_norm ((PositiveLinearMap.ofClass f).toPreGNS x)
+      ((PositiveLinearMap.ofClass f).toPreGNS y)
 
 alias cauchy_schwarz_star_mul := norm_map_star_mul_le
 

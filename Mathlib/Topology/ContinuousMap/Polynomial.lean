@@ -25,7 +25,6 @@ public import Mathlib.Topology.UnitInterval
 
 @[expose] public section
 
-
 variable {R : Type*}
 
 open Polynomial
@@ -47,7 +46,8 @@ open ContinuousMap in
 lemma toContinuousMap_X_eq_id : X.toContinuousMap = .id R := by
   ext; simp
 
-/-- A polynomial as a continuous function,
+/--
+A polynomial as a continuous function,
 with domain restricted to some subset of the semiring of coefficients.
 
 (This is particularly useful when restricting to compact sets, e.g. `[0,1]`.)
@@ -60,7 +60,6 @@ open ContinuousMap in
 lemma toContinuousMapOn_X_eq_restrict_id (s : Set R) :
     X.toContinuousMapOn s = restrict s (.id R) := by
   ext; simp
-
 
 -- TODO some lemmas about when `toContinuousMapOn` is injective?
 end
@@ -169,7 +168,7 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The preimage of polynomials on `[0,1]` under the pullback map by `x ↦ (b-a) * x + a`
 is the polynomials on `[a,b]`. -/
 theorem polynomialFunctions.comap_compRightAlgHom_iccHomeoI (a b : ℝ) (h : a < b) :
-    (polynomialFunctions I).comap (compRightAlgHom ℝ ℝ (iccHomeoI a b h).symm) =
+    (polynomialFunctions I).comap (compRightAlgHom ℝ ℝ (iccHomeoI a b h).symm.toContinuousMap) =
       polynomialFunctions (Set.Icc a b) := by
   ext f
   fconstructor

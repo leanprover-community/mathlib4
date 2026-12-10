@@ -34,7 +34,7 @@ Given a commutative semiring `R`, and a type `X`, we construct the free unital, 
 5. `equivMonoidAlgebraFreeMonoid : FreeAlgebra R X ≃ₐ[R] R[FreeMonoid X]`
 6. An inductive principle `induction`.
 
-## Implementation details
+## Implementation notes
 
 We construct the free algebra on `X` as a quotient of an inductive type `FreeAlgebra.Pre` by an
 inductively defined relation `FreeAlgebra.Rel`. Explicitly, the construction involves three steps:
@@ -426,7 +426,6 @@ Since we have set the basic definitions as `@[no_expose]`, from this point onwar
 should only use the universal properties of the free algebra, and consider the actual implementation
 as a quotient of an inductive type as completely hidden. -/
 
-
 -- Marking `FreeAlgebra` unexposed makes `Ring` instances inaccessible on quotients.
 -- https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/algebra.2Esemiring_to_ring.20breaks.20semimodule.20typeclass.20lookup/near/212580241
 -- For now, we avoid this by not marking it `no_expose`.
@@ -529,7 +528,8 @@ end FreeAlgebra
 `CoeSort` below. Closing it and reopening it fixes it... -/
 namespace FreeAlgebra
 
-/-- An induction principle for the free algebra.
+/--
+An induction principle for the free algebra.
 
 If `C` holds for the `algebraMap` of `r : R` into `FreeAlgebra R X`, the `ι` of `x : X`, and is
 preserved under addition and multiplication, then it holds for all of `FreeAlgebra R X`.

@@ -6,8 +6,9 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+
+import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 /-!
 # Hom orthogonal families.
@@ -38,7 +39,6 @@ This is preliminary to defining semisimple categories.
 
 @[expose] public section
 
-
 open Matrix CategoryTheory.Limits
 
 universe v u
@@ -47,10 +47,12 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A family of objects is "hom orthogonal" if
+/--
+A family of objects is "hom orthogonal" if
 there is at most one morphism between distinct objects.
 
-(In a category with zero morphisms, that must be the zero morphism.) -/
+(In a category with zero morphisms, that must be the zero morphism.)
+-/
 def HomOrthogonal {ι : Type*} (s : ι → C) : Prop :=
   Pairwise fun i j => Subsingleton (s i ⟶ s j)
 
@@ -180,7 +182,6 @@ end
 The hypothesis that `End (s i)` has invariant basis number is automatically satisfied
 if `s i` is simple (as then `End (s i)` is a division ring).
 -/
-
 
 variable [∀ i, InvariantBasisNumber (End (s i))]
 

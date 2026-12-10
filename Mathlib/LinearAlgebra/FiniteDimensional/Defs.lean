@@ -49,6 +49,7 @@ For basic results that do not need the `FiniteDimensional` class, import
 `Mathlib/LinearAlgebra/Dimension/Finrank.lean`.
 
 Preservation of finite-dimensionality and formulas for the dimension are given for
+
 - submodules (`FiniteDimensional.finiteDimensional_submodule`)
 - linear equivs, in `LinearEquiv.finiteDimensional`
 
@@ -124,7 +125,8 @@ theorem of_finite_basis {ι : Type w} {s : Set ι} (h : Basis s K V) (hs : Set.F
   haveI := hs.fintype
   h.finiteDimensional_of_finite
 
-/-- A subspace of a finite-dimensional space is also finite-dimensional.
+/--
+A subspace of a finite-dimensional space is also finite-dimensional.
 
 This is a shortcut instance to simplify inference in the presence of `[FiniteDimensional K V]`.
 -/
@@ -144,7 +146,8 @@ theorem of_finrank_eq_succ {n : ℕ} (hn : finrank K V = n.succ) :
     FiniteDimensional K V :=
   Module.finite_of_finrank_eq_succ hn
 
-/-- We can infer `FiniteDimensional K V` in the presence of `[Fact (finrank K V = n + 1)]`.
+/--
+We can infer `FiniteDimensional K V` in the presence of `[Fact (finrank K V = n + 1)]`.
 Use `have : FiniteDimensional K V := .of_fact_finrank_eq_succ` when needed.
 
 This is not an instance because `n` cannot be inferred.

@@ -29,7 +29,6 @@ It contains theorems relating these to each other, as well as to `LinearMap.ker`
 
 @[expose] public section
 
-
 universe u v w x y z u' v' w' x' y'
 
 variable {R : Type u} {M : Type v} {M₂ : Type w}
@@ -65,7 +64,7 @@ theorem proj_comp_funLeft (f : ι' → ι) (i : ι') :
 theorem iInf_ker_proj : (⨅ i, ker (proj i : ((i : ι) → φ i) →ₗ[R] φ i) :
     Submodule R ((i : ι) → φ i)) = ⊥ :=
   bot_unique <|
-    IsConcreteLE.le_iff.2 fun a h => by
+    le_iff_mem_imp_mem.2 fun a h => by
       simp only [mem_iInf, mem_ker, proj_apply] at h
       exact (mem_bot _).2 (funext fun i => h i)
 
@@ -74,12 +73,14 @@ instance CompatibleSMul.pi (R S M N ι : Type*) [Semiring S]
     [LinearMap.CompatibleSMul M N R S] : LinearMap.CompatibleSMul M (ι → N) R S where
   map_smul f r m := by ext i; apply ((LinearMap.proj i).comp f).map_smul_of_tower
 
-/-- Construct a linear map between two (dependent) function spaces
+/--
+Construct a linear map between two (dependent) function spaces
 by applying index-dependent linear maps to the coordinates.
 A bundled version of `Pi.map`.
 
 If the index type is finite, then this map can be seen as a “block diagonal” map
-between indexed products of modules. -/
+between indexed products of modules.
+-/
 def piMap {ψ : ι → Type*} [∀ i, AddCommMonoid (ψ i)] [∀ i, Module R (ψ i)]
     (f : ∀ i, φ i →ₗ[R] ψ i) : (∀ i, φ i) →ₗ[R] (∀ i, ψ i) :=
   .pi fun i ↦ f i ∘ₗ proj i
@@ -134,7 +135,7 @@ theorem proj_comp_single_ne (i j : ι) (h : i ≠ j) : (proj i).comp (single R �
 theorem iSup_range_single_le_iInf_ker_proj (I J : Set ι) (h : Disjoint I J) :
     ⨆ i ∈ I, range (single R φ i) ≤ ⨅ i ∈ J, ker (proj i : (∀ i, φ i) →ₗ[R] φ i) := by
   refine iSup_le fun i => iSup_le fun hi => range_le_iff_comap.2 ?_
-  simp only [← ker_comp, eq_top_iff, IsConcreteLE.le_iff, mem_ker, comap_iInf, mem_iInf]
+  simp only [← ker_comp, eq_top_iff, le_iff_mem_imp_mem, mem_ker, comap_iInf, mem_iInf]
   rintro b - j hj
   rw [proj_comp_single_ne R φ j i, LinearMap.zero_apply]
   rintro rfl
@@ -168,7 +169,7 @@ theorem disjoint_single_single (I J : Set ι) (h : Disjoint I J) :
   refine
     Disjoint.mono (iSup_range_single_le_iInf_ker_proj _ _ _ _ disjoint_compl_right)
       (iSup_range_single_le_iInf_ker_proj _ _ _ _ disjoint_compl_right) ?_
-  simp only [disjoint_iff_inf_le, IsConcreteLE.le_iff, mem_iInf, mem_inf, mem_ker, mem_bot,
+  simp only [disjoint_iff_inf_le, le_iff_mem_imp_mem, mem_iInf, mem_inf, mem_ker, mem_bot,
     proj_apply, funext_iff]
   rintro b ⟨hI, hJ⟩ i
   classical
@@ -402,9 +403,11 @@ variable [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)]
 variable [(i : ι) → AddCommMonoid (ψ i)] [(i : ι) → Module R (ψ i)]
 variable [(i : ι) → AddCommMonoid (χ i)] [(i : ι) → Module R (χ i)]
 
-/-- Combine a family of linear equivalences into a linear equivalence of `pi`-types.
+/--
+Combine a family of linear equivalences into a linear equivalence of `pi`-types.
 
-This is `Equiv.piCongrRight` as a `LinearEquiv` -/
+This is `Equiv.piCongrRight` as a `LinearEquiv`
+-/
 def piCongrRight (e : (i : ι) → φ i ≃ₗ[R] ψ i) : ((i : ι) → φ i) ≃ₗ[R] (i : ι) → ψ i :=
   { AddEquiv.piCongrRight fun j => (e j).toAddEquiv with
     toFun := fun f i => e i (f i)
@@ -431,19 +434,23 @@ theorem piCongrRight_trans (e : (i : ι) → φ i ≃ₗ[R] ψ i) (f : (i : ι) 
 
 variable (R φ)
 
-/-- Transport dependent functions through an equivalence of the base space.
+/--
+Transport dependent functions through an equivalence of the base space.
 
-This is `Equiv.piCongrLeft'` as a `LinearEquiv`. -/
+This is `Equiv.piCongrLeft'` as a `LinearEquiv`.
+-/
 @[simps +simpRhs]
 def piCongrLeft' (e : ι ≃ ι') : ((i' : ι) → φ i') ≃ₗ[R] (i : ι') → φ <| e.symm i :=
   { Equiv.piCongrLeft' φ e with
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
 
-/-- Transporting dependent functions through an equivalence of the base,
+/--
+Transporting dependent functions through an equivalence of the base,
 expressed as a "simplification".
 
-This is `Equiv.piCongrLeft` as a `LinearEquiv` -/
+This is `Equiv.piCongrLeft` as a `LinearEquiv`
+-/
 def piCongrLeft (e : ι' ≃ ι) : ((i' : ι') → φ (e i')) ≃ₗ[R] (i : ι) → φ i :=
   (piCongrLeft' R φ e.symm).symm
 
@@ -608,7 +615,6 @@ def Fin.consLinearEquiv
   map_add' x y := funext <| Fin.cases rfl (by simp)
   map_smul' c x := funext <| Fin.cases rfl (by simp)
 
-
 /-! ### Bundled versions of `Matrix.vecCons` and `Matrix.vecEmpty`
 
 The idea of these definitions is to be able to define a map as `x ↦ ![f₁ x, f₂ x, f₃ x]`, where
@@ -620,7 +626,6 @@ application do not commute definitionally.
 
 Versions for when `f₁ f₂ f₃` are bilinear maps are also provided.
 -/
-
 
 section Fin
 

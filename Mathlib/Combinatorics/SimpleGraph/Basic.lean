@@ -5,13 +5,13 @@ Authors: Aaron Anderson, Jalex Stark, Kyle Miller, Alena Gusakov, Hunter Monroe
 -/
 module
 
-public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Basic.Rel
 public import Mathlib.Combinatorics.SimpleGraph.Init
 public import Mathlib.Data.Sym.Sym2.Card
-public import Mathlib.Order.CompleteBooleanAlgebra
 
+import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Simple graphs
@@ -21,11 +21,8 @@ This module defines simple graphs on a vertex type `V` as an irreflexive symmetr
 ## Main definitions
 
 * `SimpleGraph` is a structure for symmetric, irreflexive relations.
-
 * `SimpleGraph.neighborSet` is the `Set` of vertices adjacent to a given vertex.
-
 * `SimpleGraph.commonNeighbors` is the intersection of the neighbor sets of two given vertices.
-
 * `SimpleGraph.incidenceSet` is the `Set` of edges containing a given vertex.
 
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `SimpleGraph` forms a
@@ -459,7 +456,8 @@ section EdgeSet
 
 variable {G₁ G₂ : SimpleGraph V}
 
-/-- The edges of G consist of the unordered pairs of vertices related by
+/--
+The edges of G consist of the unordered pairs of vertices related by
 `G.Adj`. This is the order embedding; for the edge set of a particular graph, see
 `SimpleGraph.edgeSet`.
 
@@ -768,7 +766,6 @@ theorem disjoint_left {G H : SimpleGraph V} : Disjoint G H ↔ ∀ x y, G.Adj x 
   simp [← disjoint_edgeSet, Set.disjoint_left, Sym2.forall]
 
 /-! ### Incidence set -/
-
 
 /-- Set of edges incident to a given vertex, aka incidence set. -/
 def incidenceSet (v : V) : Set (Sym2 V) :=

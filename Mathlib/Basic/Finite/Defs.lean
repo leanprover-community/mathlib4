@@ -199,9 +199,11 @@ This is intended to be used with dot notation.
 See also `Set.Finite.Fintype` and `Set.Finite.nonempty_fintype`. -/
 protected theorem Finite.to_subtype {s : Set α} (h : s.Finite) : Finite s := h
 
-/-- A set is infinite if it is not finite.
+/--
+A set is infinite if it is not finite.
 
-This is protected so that it does not conflict with global `Infinite`. -/
+This is protected so that it does not conflict with global `Infinite`.
+-/
 protected def Infinite (s : Set α) : Prop :=
   ¬s.Finite
 

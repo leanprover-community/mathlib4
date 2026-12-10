@@ -19,13 +19,12 @@ The structure `CommSq` is extended in
 `Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Defs.lean`
 as `IsPullback` and `IsPushout` in order to define pullback and pushout squares.
 
-## Future work
+## TODO
 
 Refactor `LiftStruct` from `Arrow.lean` and lifting properties using `CommSq.lean`.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -126,7 +125,6 @@ lemma vert_comp {W X Y Y' Z Z' : C} {f : W ⟶ X} {g : W ⟶ Y} {g' : Y ⟶ Y'} 
     CommSq f (g ≫ g') (h ≫ h') i' :=
   flip (horiz_comp (flip hsq₁) (flip hsq₂))
 
-
 section
 
 variable {W X Y : C}
@@ -159,7 +157,6 @@ alias CommSq.map := Functor.map_commSq
 
 namespace CommSq
 
-
 variable {A B X Y : C} {f : A ⟶ X} {i : A ⟶ B} {p : X ⟶ Y} {g : B ⟶ Y}
 
 set_option linter.translate.warnInvalid false in
@@ -174,7 +171,8 @@ set_option linter.translate.warnInvalid false in
 ```
 
 The datum of a lift in a commutative square, i.e. an up-right-diagonal
-morphism which makes both triangles commute. -/
+morphism which makes both triangles commute.
+-/
 @[ext, to_dual self]
 structure LiftStruct (sq : CommSq f i p g) where
   /-- The lift. -/

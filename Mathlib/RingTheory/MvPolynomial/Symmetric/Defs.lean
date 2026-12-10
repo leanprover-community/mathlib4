@@ -17,15 +17,11 @@ power sum, and monomial symmetric `MvPolynomial`s. We also prove some basic fact
 ## Main declarations
 
 * `MvPolynomial.IsSymmetric`
-
 * `MvPolynomial.symmetricSubalgebra`
-
 * `MvPolynomial.esymm`
-
 * `MvPolynomial.hsymm`
 
 * `MvPolynomial.psum`
-
 * `MvPolynomial.msymm`
 
 ## Notation
@@ -54,7 +50,6 @@ As in other polynomial files, we typically use the notation:
 -/
 
 @[expose] public section
-
 
 open Equiv (Perm)
 

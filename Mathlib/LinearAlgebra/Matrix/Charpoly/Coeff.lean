@@ -9,8 +9,9 @@ public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.RingTheory.Polynomial.Nilpotent
+
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # Characteristic polynomials
@@ -35,7 +36,6 @@ We give methods for computing coefficients of the characteristic polynomial.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -250,9 +250,11 @@ theorem aeval_eq_aeval_mod_charpoly (M : Matrix n n R) (p : R[X]) :
     aeval M p = aeval M (p %ₘ M.charpoly) :=
   (aeval_modByMonic_eq_self_of_root M.aeval_self_charpoly).symm
 
-/-- Any matrix power can be computed as the sum of matrix powers less than `Fintype.card n`.
+/--
+Any matrix power can be computed as the sum of matrix powers less than `Fintype.card n`.
 
-TODO: add the statement for negative powers phrased with `zpow`. -/
+TODO: add the statement for negative powers phrased with `zpow`.
+-/
 theorem pow_eq_aeval_mod_charpoly (M : Matrix n n R) (k : ℕ) :
     M ^ k = aeval M (X ^ k %ₘ M.charpoly) := by rw [← aeval_eq_aeval_mod_charpoly, map_pow, aeval_X]
 
@@ -281,11 +283,13 @@ section reverse
 
 open LaurentPolynomial hiding C
 
-/-- The reverse of the characteristic polynomial of a matrix.
+/--
+The reverse of the characteristic polynomial of a matrix.
 
 It has some advantages over the characteristic polynomial, including the fact that it can be
 extended to infinite dimensions (for appropriate operators). In such settings it is known as the
-"characteristic power series". -/
+"characteristic power series".
+-/
 def charpolyRev (M : Matrix n n R) : R[X] := det (1 - (X : R[X]) • M.map C)
 
 lemma reverse_charpoly (M : Matrix n n R) :
@@ -306,7 +310,7 @@ lemma reverse_charpoly (M : Matrix n n R) :
       map_mul, involutive_invert p, charpoly_natDegree_eq_dim,
       ← mul_one (Fintype.card n : ℤ), ← T_pow, map_pow, invert_T, mul_comm]
   rw [← det_smul, smul_sub, scalar_apply, ← diagonal_smul, Pi.smul_def, smul_eq_mul, ht,
-    diagonal_one, invert.map_det]
+    diagonal_one, (invert (R := R)).map_det]
   simp [t_inv, map_sub, map_one, map_mul, t, smul_eq_diagonal_mul]
 
 theorem charpoly_inv (A : Matrix n n R) (h : IsUnit A) :

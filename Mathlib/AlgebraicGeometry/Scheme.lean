@@ -21,7 +21,6 @@ A morphism of schemes is just a morphism of the underlying locally ringed spaces
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 
-
 universe u
 
 noncomputable section
@@ -169,10 +168,12 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U U' : Y.Opens} {V V' : X.Opens}
 
-/-- Given a morphism of schemes `f : X ⟶ Y`, and open `U ⊆ Y`,
+/--
+Given a morphism of schemes `f : X ⟶ Y`, and open `U ⊆ Y`,
 this is the induced map `Γ(Y, U) ⟶ Γ(X, f ⁻¹ᵁ U)`.
 
-This is treated as a suffix in lemma names. -/
+This is treated as a suffix in lemma names.
+-/
 abbrev app (U : Y.Opens) : Γ(Y, U) ⟶ Γ(X, f ⁻¹ᵁ U) :=
   f.c.app (op U)
 
@@ -186,10 +187,12 @@ lemma naturality (i : op U' ⟶ op U) :
     Y.presheaf.map i ≫ f.app U = f.app U' ≫ X.presheaf.map ((Opens.map f.base).map i.unop).op :=
   f.c.naturality i
 
-/-- Given a morphism of schemes `f : X ⟶ Y`, and open sets `U ⊆ Y`, `V ⊆ f ⁻¹' U`,
+/--
+Given a morphism of schemes `f : X ⟶ Y`, and open sets `U ⊆ Y`, `V ⊆ f ⁻¹' U`,
 this is the induced map `Γ(Y, U) ⟶ Γ(X, V)`.
 
-This is treated as a suffix in lemma names. -/
+This is treated as a suffix in lemma names.
+-/
 def appLE (U : Y.Opens) (V : X.Opens) (e : V ≤ f ⁻¹ᵁ U) : Γ(Y, U) ⟶ Γ(X, V) :=
   f.app U ≫ X.presheaf.map (homOfLE e).op
 
@@ -241,7 +244,7 @@ protected lemma ext {f g : X ⟶ Y} (h_base : f.base = g.base)
   apply LocallyRingedSpace.Hom.ext'
   ext : 1
   · exact h_base
-  · exact TopCat.Presheaf.ext (fun U ↦ by simpa using! h_app U)
+  · aesop
 
 /-- An alternative ext lemma for scheme morphisms. -/
 protected lemma ext' {f g : X ⟶ Y} (h : f.toLRSHom = g.toLRSHom) : f = g := by
@@ -253,7 +256,7 @@ lemma coe_preimage {U : Opens Y} : f ⁻¹ᵁ U = f ⁻¹' U := rfl
 
 lemma preimage_sup {U V : Opens Y} : f ⁻¹ᵁ (U ⊔ V) = f ⁻¹ᵁ U ⊔ f ⁻¹ᵁ V := rfl
 lemma preimage_inf {U V : Opens Y} : f ⁻¹ᵁ (U ⊓ V) = f ⁻¹ᵁ U ⊓ f ⁻¹ᵁ V := rfl
-@[simp] lemma preimage_top : f ⁻¹ᵁ ⊤ = ⊤ := rfl
+lemma preimage_top : f ⁻¹ᵁ ⊤ = ⊤ := rfl
 @[simp] lemma preimage_bot : f ⁻¹ᵁ ⊥ = ⊥ := rfl
 
 lemma preimage_iSup {ι} (U : ι → Opens Y) : f ⁻¹ᵁ iSup U = ⨆ i, f ⁻¹ᵁ U i :=
@@ -269,7 +272,6 @@ lemma preimage_mono {U U' : Y.Opens} (hUU' : U ≤ U') :
 
 lemma id_preimage (U : X.Opens) : (𝟙 X) ⁻¹ᵁ U = U := rfl
 
-@[simp]
 lemma comp_preimage {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U) :
     (f ≫ g) ⁻¹ᵁ U = f ⁻¹ᵁ g ⁻¹ᵁ U := rfl
 
@@ -306,7 +308,6 @@ noncomputable def homeoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : X ≃ₜ Y :=
 lemma coe_homeoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) :
     ⇑(homeoOfIso e) = e.hom := rfl
 
-@[simp]
 lemma coe_homeoOfIso_symm {X Y : Scheme.{u}} (e : X ≅ Y) :
     ⇑(homeoOfIso e.symm) = e.inv := rfl
 
@@ -359,7 +360,6 @@ theorem id_base (X : Scheme) : (𝟙 X :).base = 𝟙 _ :=
 theorem id_app {X : Scheme} (U : X.Opens) :
     (𝟙 X :).app U = 𝟙 _ := rfl
 
-@[simp]
 theorem id_appTop {X : Scheme} :
     (𝟙 X :).appTop = 𝟙 _ :=
   rfl
@@ -383,7 +383,7 @@ theorem comp_app {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (U) :
     (f ≫ g).app U = g.app U ≫ f.app _ :=
   rfl
 
-@[simp, reassoc] -- reassoc lemma does not need `simp`
+@[reassoc]
 theorem comp_appTop {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).appTop = g.appTop ≫ f.appTop :=
   rfl

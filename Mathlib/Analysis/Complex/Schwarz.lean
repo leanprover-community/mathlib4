@@ -5,8 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Complex.AbsMax
 
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
@@ -134,7 +136,8 @@ variable {E F : Type*}
   {R R₁ R₂ : ℝ} {f : E → F} {c z : E}
 
 open AffineMap in
-/-- Let `f : E → F` be a complex analytic map
+/--
+Let `f : E → F` be a complex analytic map
 sending an open ball of radius `R₁` to a closed ball of radius `R₂`.
 If `f w - f c = o(‖w - c‖ ^ n)`, then for any `z` in the ball in the domain,
 we have `dist (f z) (f c) ≤ R₂ * (dist z c / R₁) ^ (n + 1)`.

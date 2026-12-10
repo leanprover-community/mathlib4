@@ -44,6 +44,7 @@ Let `f` be a map between manifolds. The following definitions follow the `fderiv
   tangent bundle of `M'`.
 
 Various related results are proven in separate files: see
+
 - `Basic.lean` for basic properties of the `mfderiv`, mimicking the API of the Fréchet derivative,
 - `FDeriv.lean` for the equivalence of the manifold notions with the usual Fréchet derivative
   for functions between vector spaces,
@@ -96,6 +97,7 @@ copy of the vector space, instead of more usual definitions such as the space of
 the space of equivalence classes of smooth curves in the manifold.
 
 ## Tags
+
 derivative, manifold
 -/
 
@@ -208,14 +210,16 @@ def UniqueMDiffOn (s : Set M) :=
   ∀ x ∈ s, UniqueMDiffWithinAt I s x
 
 variable (I I') in
-/-- `MDifferentiableWithinAt I I' f s x` indicates that the function `f` between manifolds
+/--
+`MDifferentiableWithinAt I I' f s x` indicates that the function `f` between manifolds
 has a derivative at the point `x` within the set `s`.
 This is a generalization of `DifferentiableWithinAt` to manifolds.
 
 We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
 `f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
 and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+this would not mean anything relevant.
+-/
 def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) :=
   LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x
 
@@ -237,14 +241,16 @@ theorem MDifferentiableWithinAt.differentiableWithinAt_writtenInExtChartAt
   mdifferentiableWithinAt_iff' .. |>.1 hf |>.2
 
 variable (I I') in
-/-- `MDifferentiableAt I I' f x` indicates that the function `f` between manifolds
+/--
+`MDifferentiableAt I I' f x` indicates that the function `f` between manifolds
 has a derivative at the point `x`.
 This is a generalization of `DifferentiableAt` to manifolds.
 
 We require continuity in the definition, as otherwise points close to `x` could be sent by
 `f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
 and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+this would not mean anything relevant.
+-/
 def MDifferentiableAt (f : M → M') (x : M) :=
   LiftPropAt (DifferentiableWithinAtProp I I') f x
 
@@ -284,7 +290,8 @@ def OpenPartialHomeomorph.MDifferentiable (f : OpenPartialHomeomorph M M') :=
   MDifferentiableOn I I' f f.source ∧ MDifferentiableOn I' I f.symm f.target
 
 variable (I I') in
-/-- `HasMFDerivWithinAt I I' f s x f'` indicates that the function `f` between manifolds
+/--
+`HasMFDerivWithinAt I I' f s x f'` indicates that the function `f` between manifolds
 has, at the point `x` and within the set `s`, the derivative `f'`. Here, `f'` is a continuous linear
 map from the tangent space at `x` to the tangent space at `f x`.
 
@@ -294,7 +301,8 @@ The order of arguments is changed as the type of the derivative `f'` depends on 
 We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
 `f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
 and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+this would not mean anything relevant.
+-/
 def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
     (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousWithinAt f s x ∧
@@ -303,14 +311,16 @@ def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
       ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x)
 
 variable (I I') in
-/-- `HasMFDerivAt I I' f x f'` indicates that the function `f` between manifolds
+/--
+`HasMFDerivAt I I' f x f'` indicates that the function `f` between manifolds
 has, at the point `x`, the derivative `f'`. Here, `f'` is a continuous linear
 map from the tangent space at `x` to the tangent space at `f x`.
 
 We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
 `f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
 and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+this would not mean anything relevant.
+-/
 def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousAt f x ∧
     HasFDerivWithinAt (writtenInExtChartAt I I' x f)

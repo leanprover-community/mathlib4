@@ -64,7 +64,6 @@ sequentially closed, sequentially compact, sequential space
 
 public section
 
-
 open Filter Function Set TopologicalSpace Topology
 open scoped Uniformity
 
@@ -110,12 +109,14 @@ theorem mem_closure_iff_seq_limit [FrechetUrysohnSpace X] {s : Set X} {a : X} :
   rw [← seqClosure_eq_closure]
   rfl
 
-/-- If the domain of a function `f : α → β` is a Fréchet-Urysohn space, then convergence
+/--
+If the domain of a function `f : α → β` is a Fréchet-Urysohn space, then convergence
 is equivalent to sequential convergence. See also `Filter.tendsto_iff_seq_tendsto` for a version
 that works for any pair of filters assuming that the filter in the domain is countably generated.
 
 This property is equivalent to the definition of `FrechetUrysohnSpace`, see
-`FrechetUrysohnSpace.of_seq_tendsto_imp_tendsto`. -/
+`FrechetUrysohnSpace.of_seq_tendsto_imp_tendsto`.
+-/
 theorem tendsto_nhds_iff_seq_tendsto [FrechetUrysohnSpace X] {f : X → Y} {a : X} {b : Y} :
     Tendsto f (𝓝 a) (𝓝 b) ↔ ∀ u : ℕ → X, Tendsto u atTop (𝓝 a) → Tendsto (f ∘ u) atTop (𝓝 b) := by
   refine

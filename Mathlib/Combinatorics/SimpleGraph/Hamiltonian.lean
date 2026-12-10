@@ -318,12 +318,14 @@ end Walk
 
 variable [Fintype α]
 
-/-- A Hamiltonian graph is a graph that contains a Hamiltonian cycle.
+/--
+A Hamiltonian graph is a graph that contains a Hamiltonian cycle.
 
 This is equivalent to there being an Hamiltonian cycle based at each vertex.
 See `IsHamiltonian.exists_isHamiltonianCycle`.
 
-By convention, the singleton graph is considered to be Hamiltonian and the empty graph is not. -/
+By convention, the singleton graph is considered to be Hamiltonian and the empty graph is not.
+-/
 def IsHamiltonian (G : SimpleGraph α) : Prop :=
   Fintype.card α ≠ 1 → ∃ a, ∃ p : G.Walk a a, p.IsHamiltonianCycle
 
@@ -389,7 +391,7 @@ theorem isHamiltonian_iff_exists_adj_and_isHamiltonian [Nontrivial α] :
 
 /-- A finite simple graph with a bridge is not hamiltonian. -/
 theorem IsBridge.not_isHamiltonian {e : Sym2 α} (he : G.IsBridge e) : ¬G.IsHamiltonian := by
-  induction e with | h u v
+  induction e with | mk u v
   have := he.nontrivial
   intro hG
   obtain ⟨p, hp⟩ := hG.exists_isHamiltonianCycle u

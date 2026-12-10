@@ -81,7 +81,6 @@ could be obtained by showing that `Monoid.CoprodI.Rel` is confluent.
 
 @[expose] public section
 
-
 open Set
 
 variable {ι : Type*} (M : ι → Type*) [∀ i, Monoid (M i)]
@@ -958,7 +957,8 @@ variable (hX : ∀ i, a i • (Y i)ᶜ ⊆ X i)
 variable (hY : ∀ i, a⁻¹ i • (X i)ᶜ ⊆ Y i)
 
 include hXnonempty hXdisj hYdisj hXYdisj hX hY in
-/-- The Ping-Pong-Lemma.
+/--
+The Ping-Pong-Lemma.
 
 Given a group action of `G` on `X` so that the generators of the free groups act in specific
 ways on disjoint subsets `X i` and `Y i` we can prove that `lift f` is injective, and thus the image

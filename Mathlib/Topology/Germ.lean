@@ -6,10 +6,11 @@ Authors: Patrick Massot
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
+
+import Mathlib.Algebra.Module.LinearMap.Defs
 
 /-! # Germs of functions between topological spaces
 
@@ -22,7 +23,6 @@ with respect to the neighbourhood filter `𝓝 x`.
   neighbourhood filter at `x`. This is the common value of all representatives of `φ` at `x`.
 * `Filter.Germ.valueOrderRingHom` and friends: the map `Germ (𝓝 x) E → E` is a
   monoid homomorphism, 𝕜-linear map, ring homomorphism, monotone ring homomorphism
-
 * `RestrictGermPredicate`: given a predicate on germs `P : Π x : X, germ (𝓝 x) Y → Prop` and
   `A : set X`, build a new predicate on germs `restrictGermPredicate P A` such that
   `(∀ x, RestrictGermPredicate P A x f) ↔ ∀ᶠ x near A, P x f`;

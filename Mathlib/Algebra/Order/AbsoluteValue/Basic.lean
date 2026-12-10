@@ -391,7 +391,8 @@ end nontrivial
 
 end AbsoluteValue
 
-/-- A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
+/--
+A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
 multiplicative.
 
 See also the type `AbsoluteValue` which represents a bundled version of absolute values.

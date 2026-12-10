@@ -35,6 +35,7 @@ The construction is described in Dupuis, Lewis, and Macbeth,
 ## Notation
 
 This file introduces notation in the scope `Isocrystal`.
+
 * `K(p, k)`: `FractionRing (WittVector p k)`
 * `φ(p, k)`: `WittVector.FractionRing.frobeniusRingHom p k`
 * `M →ᶠˡ[p, k] M₂`: `LinearMap (WittVector.FractionRing.frobeniusRingHom p k) M M₂`
@@ -72,7 +73,6 @@ variable [IsDomain k] [CharP k p] [PerfectRing k p]
 
 /-! ### Frobenius-linear maps -/
 
-
 /-- The Frobenius automorphism of `k` induces an automorphism of `K`. -/
 def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
   IsFractionRing.ringEquivOfRingEquiv (frobeniusEquiv p k)
@@ -104,7 +104,6 @@ scoped[Isocrystal]
 
 /-! ### Isocrystals -/
 
-
 /-- An isocrystal is a vector space over the field `K(p, k)` additionally equipped with a
 Frobenius-linear automorphism.
 -/
@@ -130,9 +129,11 @@ Notation `M →ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
 structure IsocrystalHom extends V →ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearMap x) = toLinearMap (Φ(p, k) x)
 
-/-- An isomorphism between isocrystals respects the Frobenius map.
+/--
+An isomorphism between isocrystals respects the Frobenius map.
 
-Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
+Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace.
+-/
 structure IsocrystalEquiv extends V ≃ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearEquiv x) = toLinearEquiv (Φ(p, k) x)
 

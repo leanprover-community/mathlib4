@@ -45,6 +45,7 @@ Peels matching quantifiers off of a given term and the goal and introduces the r
 - `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
+
 - `peel n` peels `n` quantifiers in an iff.
 - `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
@@ -135,12 +136,14 @@ and otherwise choose a new hygienic name. -/
 def mkFreshBinderName (f : Expr) : MetaM Name :=
   mkFreshUserName (if let .lam n .. := f then n else `a)
 
-/-- Applies a "peel theorem" with two main arguments, where the first is the new goal
+/--
+Applies a "peel theorem" with two main arguments, where the first is the new goal
 and the second can be filled in using `e`. Then it intros two variables with the
 provided names.
 
 If, for example, `goal : ∃ y : α, q y` and `thm := Exists.imp`, the metavariable returned has
-type `q x` where `x : α` has been introduced into the context. -/
+type `q x` where `x : α` has been introduced into the context.
+-/
 def applyPeelThm (thm : Name) (goal : MVarId)
     (e : Expr) (ty target : Expr) (n : Name) (n' : Name) :
     MetaM (FVarId × List MVarId) := do
@@ -150,13 +153,15 @@ def applyPeelThm (thm : Name) (goal : MVarId)
   let (fvars, new_goal) ← new_goal.introN 2 [n, n']
   return (fvars[1]!, [new_goal])
 
-/-- This is the core to the `peel` tactic.
+/--
+This is the core to the `peel` tactic.
 
 It tries to match `e` and `goal` as quantified statements (using `∀` and the quantifiers in
 the `quantifiers` list), then applies "peel theorems" using `applyPeelThm`.
 
 We treat `∧` as a quantifier for sake of dealing with quantified statements
-like `∃ δ > (0 : ℝ), q δ`, which is notation for `∃ δ, δ > (0 : ℝ) ∧ q δ`. -/
+like `∃ δ > (0 : ℝ), q δ`, which is notation for `∃ δ, δ > (0 : ℝ) ∧ q δ`.
+-/
 def peelCore (goal : MVarId) (e : Expr) (n? : Option Name) (n' : Name) (unfold : Bool) :
     MetaM (FVarId × List MVarId) := goal.withContext do
   let ty ← whnfQuantifier (← inferType e) unfold

@@ -237,7 +237,7 @@ def stalkClosedPointIso :
 lemma stalkClosedPointIso_inv :
     (stalkClosedPointIso R).inv = StructureSheaf.toStalk R _ := by
   ext x
-  exact (StructureSheaf.stalkIso _ _).commutes _
+  exact (StructureSheaf.stalkIso R _).commutes _
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma ΓSpecIso_hom_stalkClosedPointIso_inv :
@@ -281,7 +281,8 @@ instance isLocalHom_stalkClosedPointTo :
     IsLocalHom (stalkClosedPointTo f).hom :=
   inferInstanceAs <| IsLocalHom (f.stalkMap (closedPoint R) ≫ (stalkClosedPointIso R).hom).hom
 
-/-- Copy of `isLocalHom_stalkClosedPointTo` which unbundles the comm ring.
+/--
+Copy of `isLocalHom_stalkClosedPointTo` which unbundles the comm ring.
 
 Useful for use in combination with `CommRingCat.of K` for a field `K`.
 -/

@@ -29,7 +29,6 @@ fibre `W x`), the construction produces a continuous linear map `V x →L[𝕜] 
 
 * `TensorialAt`: Propositional structure stating that an operation on sections of a vector bundle
   `V` is tensorial.
-
 * `TensorialAt.mkHom`: An operation on sections of `V` which is tensorial at `x` defines a
   continuous linear map out of `V x`.
 
@@ -76,11 +75,13 @@ variable {I F F'}
 
 namespace TensorialAt
 
-/-- If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
+/--
+If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
 only on the germ of the section at `x`.
 
 This is later superseded by `TensorialAt.pointwise`, showing that `Φ` depends only on the value at
-`x` itself. -/
+`x` itself.
+-/
 protected theorem «local» (hΦ : TensorialAt I F Φ x) {σ σ' : Π x : M, V x}
     (hσ : MDiffAt (T% σ) x) (hσ' : MDiffAt (T% σ') x) (hσσ' : ∀ᶠ x' in 𝓝 x, σ x' = σ' x') :
     Φ σ = Φ σ' := by

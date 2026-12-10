@@ -39,10 +39,10 @@ The present theory focuses on the univariate case for qpfs
 
 @[expose] public section
 
-
 universe u u' v
 
-/-- Quotients of polynomial functors.
+/--
+Quotients of polynomial functors.
 
 Roughly speaking, saying that `F` is a quotient of a polynomial functor means that for each `α`,
 elements of `F α` are represented by pairs `⟨a, f⟩`, where `a` is the shape of the object and

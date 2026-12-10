@@ -38,7 +38,6 @@ We verify that when `V = Type v`, all these notions reduce to the usual ones.
 
 @[expose] public section
 
-
 universe w w' v v' u₁ u₂ u₃
 
 noncomputable section
@@ -51,7 +50,8 @@ open MonoidalCategory
 
 variable (V : Type v) [Category.{w} V] [MonoidalCategory V]
 
-/-- A `V`-category is a category enriched in a monoidal category `V`.
+/--
+A `V`-category is a category enriched in a monoidal category `V`.
 
 Note that we do not assume that `V` is a concrete category,
 so there may not be an "honest" underlying category at all!
@@ -188,7 +188,8 @@ section
 
 variable {W : Type v} [Category.{w} W] [MonoidalCategory W] [EnrichedCategory W C]
 
-/-- A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
+/--
+A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
 In a moment we will equip this with the (honest) category structure
 so that `X ⟶ Y` is `(𝟙_ W) ⟶ (X ⟶[W] Y)`.
 
@@ -425,7 +426,6 @@ as the special case `A := 𝟙_ V` with the trivial half-braiding,
 and when defining `enrichedNatTransYoneda F G` we use the half-braidings
 coming from the ambient braiding on `V`.)
 -/
-
 
 /-- The type of `A`-graded natural transformations between `V`-functors `F` and `G`.
 This is the type of morphisms in `V` from `A` to the `V`-object of natural transformations.

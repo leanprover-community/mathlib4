@@ -7,9 +7,10 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Tactic.Field
+
+import Mathlib.LinearAlgebra.LinearPMap
 
 /-!
 # Bases in a vector space
@@ -65,9 +66,11 @@ theorem range_extend (hs : LinearIndepOn K id s) :
     range (Basis.extend hs) = hs.extend (subset_univ _) := by
   rw [coe_extend, Subtype.range_coe_subtype, ofPred_mem_eq]
 
-/-- Auxiliary definition: the index for the new basis vectors in `Basis.sumExtend`.
+/--
+Auxiliary definition: the index for the new basis vectors in `Basis.sumExtend`.
 
-The specific value of this definition should be considered an implementation detail. -/
+The specific value of this definition should be considered an implementation detail.
+-/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable def sumExtendIndex (hs : LinearIndependent K v) : Set V :=
@@ -258,9 +261,11 @@ theorem LinearMap.exists_leftInverse_of_injective (f : V →ₗ[K] V') (hf_inj :
   rw [Basis.ofVectorSpace_apply_self, fb_eq, hC.constr_basis]
   exact leftInverse_invFun (LinearMap.ker_eq_bot.1 hf_inj) _
 
-/-- The left inverse of `f : E →ₗ[𝕜] F`.
+/--
+The left inverse of `f : E →ₗ[𝕜] F`.
 
-If `f` is not injective, then we use the junk value `0`. -/
+If `f` is not injective, then we use the junk value `0`.
+-/
 noncomputable
 def LinearMap.leftInverse (f : V →ₗ[K] V') : V' →ₗ[K] V :=
   if h_inj : LinearMap.ker f = ⊥ then
@@ -321,7 +326,7 @@ instance [Nontrivial V] [Nontrivial V'] : Nontrivial (V →ₗ[K] V') := by
 `f : V →ₗ[K] K` such that `p ≤ ker f`. -/
 theorem Submodule.exists_le_ker_of_lt_top (p : Submodule K V) (hp : p < ⊤) :
     ∃ (f : V →ₗ[K] K), f ≠ 0 ∧ p ≤ ker f := by
-  rcases IsConcreteLE.exists_of_lt hp with ⟨v, -, hpv⟩
+  rcases exists_mem_notMem_of_lt hp with ⟨v, -, hpv⟩
   rcases exists_le_ker_of_notMem hpv with ⟨f, hfv, hpf⟩
   exact ⟨f, ne_of_apply_ne (· v) hfv, hpf⟩
 

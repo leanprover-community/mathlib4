@@ -32,7 +32,6 @@ fields, etc.
 
 * `FiberBundle.chartedSpace`: A fiber bundle `E` over a base `B` with model fiber `F` is naturally
   a charted space modelled on `B × F`.
-
 * `FiberBundle.chartedSpace'`: Let `B` be a charted space modelled on `HB`.  Then a fiber bundle
   `E` over a base `B` with model fiber `F` is naturally a charted space modelled on `HB.prod F`.
 
@@ -46,7 +45,6 @@ fields, etc.
   structure groupoid `contMDiffFiberwiseLinear`.
 
 * `Bundle.TotalSpace.isManifold`: A `C^n` vector bundle is naturally a `C^n` manifold.
-
 * `VectorBundleCore.instContMDiffVectorBundle`: If a (topological) `VectorBundleCore` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorBundleCore.IsContMDiff`),
   then the vector bundle constructed from it is a `C^n` vector bundle.
@@ -70,7 +68,6 @@ open scoped Manifold Topology ContDiff
 variable {n : ℕ∞ω} {𝕜 B F M : Type*} {E : B → Type*}
 
 /-! ### Charted space structure on a fiber bundle -/
-
 
 section
 
@@ -294,7 +291,6 @@ end Bundle
 end
 
 /-! ### `C^n` vector bundles -/
-
 
 variable [NontriviallyNormedField 𝕜] {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
@@ -650,7 +646,6 @@ instance Bundle.Trivial.contMDiffVectorBundle :
     exact contMDiff_const.contMDiffOn
 
 /-! ### Direct sums of `C^n` vector bundles -/
-
 
 section Prod
 

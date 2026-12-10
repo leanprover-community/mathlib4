@@ -5,10 +5,9 @@ Authors: Johan Commelin, Robert Y. Lewis
 -/
 module
 
-public import Mathlib.FieldTheory.Finite.Polynomial
 public import Mathlib.RingTheory.WittVector.WittPolynomial
 
-import Mathlib.NumberTheory.Basic
+import Mathlib.FieldTheory.Finite.Polynomial
 
 /-!
 # Witt structure polynomials
@@ -83,12 +82,10 @@ dvd_sub_pow_of_dvd_sub {R : Type*} [CommRing R] {p : ℕ} {a b : R} :
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 
@@ -137,7 +134,8 @@ These polynomials turn out to have integral coefficients,
 but it requires some effort to show this.
 See `wittStructureInt` for the version with integral coefficients,
 and `map_wittStructureInt` for the fact that it is equal to `wittStructureRat`
-when mapped to polynomials over the rationals. -/
+when mapped to polynomials over the rationals.
+-/
 noncomputable def wittStructureRat (Φ : MvPolynomial idx ℚ) (n : ℕ) : MvPolynomial (idx × ℕ) ℚ :=
   aeval (fun k => aeval (fun i => rename (Prod.mk i) (W_ ℚ k)) Φ) (xInTermsOfW p ℚ n)
 
