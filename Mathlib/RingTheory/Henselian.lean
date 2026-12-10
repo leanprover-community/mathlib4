@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 In this file we set up the basic theory of Henselian (local) rings.
 A ring `R` is *Henselian* at an ideal `I` if the following conditions hold:
+
 * `I` is contained in the Jacobson radical of `R`
 * for every polynomial `f` over `R`, with a *simple* root `a₀` over the quotient ring `R/I`,
   there exists a lift `a : R` of `a₀` that is a root of `f`.
@@ -51,11 +52,9 @@ from the residue field to the Henselian ring.
 
 The following gist contains some code sketches in that direction.
 https://gist.github.com/jcommelin/47d94e4af092641017a97f7f02bf9598
-
 -/
 
 public section
-
 
 noncomputable section
 

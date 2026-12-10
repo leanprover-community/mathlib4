@@ -18,7 +18,7 @@ classes of morphisms `W₁` and `W₂`, and that `G` admits
 a left derived functor `G' : D₁ ⥤ D₂` and `F` a right derived
 functor `F' : D₂ ⥤ D₁`. We show that there is an adjunction
 `G' ⊣ F'` under the additional assumption that `F'` and `G'`
-are *absolute* derived functors, i.e. they remain derived
+are _absolute_ derived functors, i.e. they remain derived
 functors after the post-composition with any functor
 (we actually only need to know that `G' ⋙ F'` is the
 left derived functor of `G ⋙ L₂ ⋙ F'` and
@@ -28,7 +28,6 @@ that `F' ⋙ G'` is the right derived functor of `F ⋙ L₁ ⋙ G'`).
 
 * [Georges Maltsiniotis, *Le théorème de Quillen, d'adjonction des
   foncteurs dérivés, revisité*][Maltsiniotis2007]
-
 -/
 
 @[expose] public section

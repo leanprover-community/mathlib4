@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
-public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 
 /-! # Spectral theory of self-adjoint operators
@@ -20,6 +20,7 @@ This file covers the spectral theory of self-adjoint operators on an inner produ
 
 The first part of the file covers general properties, true without any condition on boundedness or
 compactness of the operator or finite-dimensionality of the underlying space, notably:
+
 * `LinearMap.IsSymmetric.conj_eigenvalue_eq_self`: the eigenvalues are real
 * `LinearMap.IsSymmetric.orthogonalFamily_eigenspaces`: the eigenspaces are orthogonal
 * `LinearMap.IsSymmetric.orthogonalComplement_iSup_eigenspaces`: the restriction of the operator to
@@ -27,6 +28,7 @@ compactness of the operator or finite-dimensionality of the underlying space, no
 
 The second part of the file covers properties of self-adjoint operators in finite dimension.
 Letting `T` be a self-adjoint operator on a finite-dimensional inner product space `T`,
+
 * The definition `LinearMap.IsSymmetric.diagonalization` provides a linear isometry equivalence `E`
   to the direct sum of the eigenspaces of `T`.  The theorem
   `LinearMap.IsSymmetric.diagonalization_apply_self_apply` states that, when `T` is transferred via
@@ -51,6 +53,7 @@ These are forms of the *diagonalization theorem* for self-adjoint operators on f
 inner product spaces.
 
 The third part of the file covers properties of compact self-adjoint operators:
+
 * `orthogonalComplement_iSup_eigenspaces_eq_bot`: the eigenspaces of a compact self-adjoint operator
   have trivial orthogonal complement.
 * `finite_dimensional_eigenspace`: the eigenspaces of a compact self-adjoint operator are
@@ -63,7 +66,6 @@ Spectral theory for bounded self-adjoint operators.
 ## Tags
 
 self-adjoint operator, spectral theorem, diagonalization theorem
-
 -/
 
 @[expose] public section
@@ -149,10 +151,12 @@ theorem orthogonalComplement_iSup_eigenspaces_eq_bot' (hT : T.IsSymmetric) :
   show (⨆ μ : { μ // eigenspace T μ ≠ ⊥ }, eigenspace T μ)ᗮ = ⊥ by
     rw [iSup_ne_bot_subtype, hT.orthogonalComplement_iSup_eigenspaces_eq_bot]
 
-/-- The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
+/--
+The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
 an internal direct sum decomposition of `E`.
 
-Note this takes `hT` as a `Fact` to allow it to be an instance. -/
+Note this takes `hT` as a `Fact` to allow it to be an instance.
+-/
 noncomputable instance directSumDecomposition [hT : Fact T.IsSymmetric] :
     DirectSum.Decomposition fun μ : Eigenvalues T => eigenspace T μ :=
   haveI h : ∀ μ : Eigenvalues T, CompleteSpace (eigenspace T μ) := fun μ => by infer_instance
@@ -197,7 +201,7 @@ theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eige
     simpa only [LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.apply_symm_apply] using
       congr(hT.diagonalization $(this (hT.diagonalization v)) μ)
   intro w
-  have hwT : ∀ μ, T (w μ) = (μ : 𝕜) • w μ := fun μ => mem_eigenspace_iff.1 (w μ).2
+  have hwT : ∀ μ, T (w μ) = (μ : 𝕜) • w μ := fun μ => mem_eigenspace_iff.1 (w μ).property
   simp only [diagonalization_symm_apply, map_sum, hwT, SetLike.val_smul]
 
 end Version1
@@ -425,7 +429,7 @@ variable [CompleteSpace E] {T : E →L[𝕜] E}
 
 theorem eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
     (∀ μ, HasEigenvalue (T : End 𝕜 E) μ → μ = 0) ↔ T = 0 := by
-  rw [← nnNorm_eq_zero, ← ENNReal.coe_eq_zero, ← T.spectralRadius_eq_nnNorm hT'.isSelfAdjoint,
+  rw [← eNorm_eq_zero, ← T.spectralRadius_eq_eNorm hT'.isSelfAdjoint,
     spectralRadius_eq_of_unital, ← not_iff_not, ENNReal.iSup_eq_zero]
   push Not
   apply exists_congr

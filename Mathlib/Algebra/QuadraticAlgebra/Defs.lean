@@ -9,7 +9,6 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
-
 /-!
 # Quadratic Algebra
 
@@ -29,14 +28,13 @@ The canonical way of writing an element `r` of `R` in `QuadraticAlgebra R a b` i
 ## Tags
 
 Quadratic algebra, quadratic extension
-
 -/
 
 @[expose] public section
 
 universe u
 
-/-- Quadratic algebra over a type with fixed coefficient where $i^2 = a + bi$, implemented as
+/-- Quadratic algebra over a type with fixed coefficient where $ω^2 = a + bω$, implemented as
 a structure with two fields, `re` and `im`. When `R` is a commutative ring, this is isomorphic to
 `R[X]/(X^2-b*X-a)`. -/
 @[ext]
@@ -71,9 +69,11 @@ instance [Nontrivial R] : Nontrivial (QuadraticAlgebra R a b) := (equivProd a b)
 section Zero
 variable [Zero R]
 
-/-- The natural function `R → QuadraticAlgebra R a b`.
+/--
+The natural function `R → QuadraticAlgebra R a b`.
 
-Note that, if `R` is a ring, you should use `algebraMap` instead of `C`. -/
+Note that, if `R` is a ring, you should use `algebraMap` instead of `C`.
+-/
 protected def C (x : R) : QuadraticAlgebra R a b := ⟨x, 0⟩
 
 @[simp]
@@ -199,7 +199,7 @@ section Mul
 variable [Mul R] [Add R]
 
 instance : Mul (QuadraticAlgebra R a b) where
-  mul z w := ⟨z.1 * w.1 + a * z.2 * w.2, z.1 * w.2 + z.2 * w.1 + b * z.2 * w.2⟩
+  mul z w := ⟨z.re * w.re + a * z.im * w.im, z.re * w.im + z.im * w.re + b * z.im * w.im⟩
 
 @[simp] theorem re_mul (z w : QuadraticAlgebra R a b) :
     (z * w).re = z.re * w.re + a * z.im * w.im := rfl

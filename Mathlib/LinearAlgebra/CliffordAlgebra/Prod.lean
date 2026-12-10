@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 We show that the Clifford algebra of a direct sum is the graded tensor product of the Clifford
 algebras, as `CliffordAlgebra.equivProd`.
 
-## Main definitions:
+## Main definitions
 
 * `CliffordAlgebra.equivProd : CliffordAlgebra (Q₁.prod Q₂) ≃ₐ[R] (evenOdd Q₁ ᵍ⊗[R] evenOdd Q₂)`
 
@@ -23,7 +23,6 @@ algebras, as `CliffordAlgebra.equivProd`.
 
 Introduce morphisms and equivalences of graded algebras, and upgrade `CliffordAlgebra.equivProd`
 to a graded algebra equivalence.
-
 -/
 
 @[expose] public section
@@ -38,7 +37,6 @@ variable (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂) (Qₙ : Qua
 open scoped TensorProduct
 
 namespace CliffordAlgebra
-
 
 section map_mul_map
 
@@ -162,10 +160,12 @@ lemma toProd_comp_ofProd : (toProd Q₁ Q₂).comp (ofProd Q₁ Q₂) = AlgHom.i
 lemma ofProd_comp_toProd : (ofProd Q₁ Q₂).comp (toProd Q₁ Q₂) = AlgHom.id _ _ := by
   ext <;> simp
 
-/-- The Clifford algebra over an orthogonal direct sum of quadratic vector spaces is isomorphic
+/--
+The Clifford algebra over an orthogonal direct sum of quadratic vector spaces is isomorphic
 as an algebra to the graded tensor product of the Clifford algebras of each space.
 
-This is `CliffordAlgebra.toProd` and `CliffordAlgebra.ofProd` as an equivalence. -/
+This is `CliffordAlgebra.toProd` and `CliffordAlgebra.ofProd` as an equivalence.
+-/
 @[simps!]
 def prodEquiv : CliffordAlgebra (Q₁.prod Q₂) ≃ₐ[R] (evenOdd Q₁ ᵍ⊗[R] evenOdd Q₂) :=
   AlgEquiv.ofAlgHom (ofProd Q₁ Q₂) (toProd Q₁ Q₂) (ofProd_comp_toProd _ _) (toProd_comp_ofProd _ _)

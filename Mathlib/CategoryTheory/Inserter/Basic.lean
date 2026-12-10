@@ -5,8 +5,9 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.Category
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
+
+import Mathlib.CategoryTheory.Functor.Category
 
 /-!
 # Inserter categories
@@ -25,14 +26,13 @@ building block for bicategorical limits of categories.
 
 ## References
 
-* [nLab, *inserter*](https://ncatlab.org/nlab/show/inserter).
+* [nLab, _inserter_](https://ncatlab.org/nlab/show/inserter).
 
-## Future work
+## TODO
 
 * Link `Inserter F (𝟭 C)` with `Endofunctor.Algebra F` when `F` is an endofunctor.
 * Link `Inserter (𝟭 C) F` with `Endofunctor.Coalgebra F` when `F` is an endofunctor.
 * Show that `Inserter F G` is an accessible category when `F` and `G` are accessible functors.
-
 -/
 
 @[expose] public section

@@ -48,11 +48,11 @@ We provide the natural inclusion from multivariate polynomials to multivariate f
 
 - `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
 
-
 ## Note
 
 This file sets up the (semi)ring structure on multivariate power series:
 additional results are in:
+
 * `Mathlib/RingTheory/MvPowerSeries/Inverse.lean` : invertibility,
   formal power series over a local ring form a local ring;
 * `Mathlib/RingTheory/MvPowerSeries/Trunc.lean`: truncation of power series.
@@ -71,11 +71,9 @@ Unfortunately there is not yet enough API to show that they are the completion
 of the ring of multivariate polynomials. However, we provide most of the infrastructure
 that is needed to do this. Once I-adic completion (topological or algebraic) is available
 it should not be hard to fill in the details.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -816,7 +814,6 @@ instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries 
       simp [algebraMap_apply, coeff_C]⟩⟩
 
 end Algebra
-
 
 end MvPowerSeries
 

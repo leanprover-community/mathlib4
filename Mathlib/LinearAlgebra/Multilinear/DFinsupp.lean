@@ -28,7 +28,6 @@ public import Mathlib.LinearAlgebra.Multilinear.Basic
 
 * `freeDFinsuppEquiv` is an equivalence of multilinear maps over free modules with finitely
   supported maps.
-
 -/
 
 @[expose] public section
@@ -46,10 +45,12 @@ variable [Finite ι] [Semiring R] [Semiring S] {σ : R →+* S}
 variable [∀ i k, AddCommMonoid (M i k)] [AddCommMonoid N]
 variable [∀ i k, Module R (M i k)] [Module S N]
 
-/-- Two multilinear maps from finitely supported functions are equal if they agree on the
+/--
+Two multilinear maps from finitely supported functions are equal if they agree on the
 generators.
 
-This is a multilinear version of `DFinsupp.lhom_ext'`. -/
+This is a multilinear version of `DFinsupp.lhom_ext'`.
+-/
 @[ext]
 theorem dfinsupp_ext [∀ i, DecidableEq (κ i)] ⦃f g : (Π i, Π₀ j : κ i, M i j) →ₘₛₗ[σ] N⦄
     (h : ∀ p : Π i, κ i,

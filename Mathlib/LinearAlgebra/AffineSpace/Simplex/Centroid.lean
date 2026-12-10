@@ -26,19 +26,15 @@ of the simplex.
 ## Main definitions
 
 * `centroid` is the centroid of a simplex, defined via `Finset.univ.centroid` on its vertices.
-
 * `faceOppositeCentroid` is the centroid of the facet obtained by removing one vertex from the
   simplex.
-
 * `median` is the line connecting a vertex to the corresponding faceOppositeCentroid.
-
 * `medial` is the simplex formed by all `faceOppositeCentroid`.
 
 ## References
 
 * https://en.wikipedia.org/wiki/Median_(geometry)
 * https://en.wikipedia.org/wiki/Commandino%27s_theorem
-
 -/
 
 @[expose] public section

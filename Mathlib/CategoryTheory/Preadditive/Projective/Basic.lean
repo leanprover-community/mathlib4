@@ -26,11 +26,9 @@ epimorphism.
 Given a morphism `f : X ⟶ Y`, `CategoryTheory.Projective.left f` is a projective object over
 `CategoryTheory.Limits.kernel f`, and `Projective.d f : Projective.left f ⟶ X` is the morphism
 `π (kernel f) ≫ kernel.ι f`.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -180,7 +178,8 @@ def syzygies : C := over (kernel f)
 
 instance : Projective (syzygies f) := inferInstanceAs (Projective (over _))
 
-/-- When `C` has enough projectives,
+/--
+When `C` has enough projectives,
 `Projective.d f : Projective.syzygies f ⟶ X` is the composition
 `π (kernel f) ≫ kernel.ι f`.
 
@@ -211,7 +210,7 @@ theorem projective_of_map_projective (adj : F ⊣ G) [F.Full] [F.Faithful] (P : 
     (hP : Projective (F.obj P)) : Projective P where
   factors f g _ := by
     have := Adjunction.leftAdjoint_preservesColimits.{0, 0} adj
-    rcases (@hP).1 (F.map f) (F.map g) with ⟨f', hf'⟩
+    rcases (@hP).factors (F.map f) (F.map g) with ⟨f', hf'⟩
     use adj.unit.app _ ≫ G.map f' ≫ (inv <| adj.unit.app _)
     exact F.map_injective (by simpa)
 

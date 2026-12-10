@@ -31,6 +31,7 @@ so that it can be pasted into the editor when selected by the user.
 The `RefinedDiscrTree` lookup groups the results by match pattern and gives a score to each pattern.
 This is used to display the results in sections. The sections are ordered by this score.
 Within each section, the lemmas are sorted by
+
 - rewrites with fewer extra goals come first
 - left-to-right rewrites come first
 - shorter lemma names come first
@@ -45,6 +46,7 @@ When a rewrite lemma introduces new goals, these are shown after a `⊢`.
 ## TODO
 
 Ways to improve `rw??`:
+
 - Improve the logic around `nth_rw` and occurrences,
   and about when to pass explicit arguments to the rewrite lemma.
   For example, we could only pass explicit arguments if that avoids using `nth_rw`.
@@ -57,10 +59,10 @@ Ways to improve `rw??`:
   For example, when clicking on `(f + g) x`, there should still be an `add_comm` suggestion.
 
 Ways to extend `rw??`:
+
 - Support generalized rewriting (`grw`)
 - Integrate rewrite search with the `calc?` widget so that a `calc` block can be created using
   just point & click.
-
 -/
 
 public meta section
@@ -151,7 +153,6 @@ def addRewriteEntry (name : Name) (cinfo : ConstantInfo) :
     else
       return [result, ({ name, symm := true }, ← initializeLazyEntryWithEta rhs)]
 
-
 /-- Try adding the local hypothesis to the `RefinedDiscrTree`. -/
 def addLocalRewriteEntry (decl : LocalDecl) :
     MetaM (List ((FVarId × Bool) × List (Key × LazyEntry))) := do
@@ -171,8 +172,6 @@ private instance : Inhabited ExtState where
 
 private initialize importedRewriteLemmasExt : EnvExtension ExtState ←
   registerEnvExtension (IO.mkRef none)
-
-
 
 /-! ### Computing the Rewrites -/
 
@@ -198,7 +197,6 @@ def getModuleCandidates (e : Expr) : MetaM (Array (Array RewriteLemma)) := do
   let moduleTreeRef ← createModuleTreeRef addRewriteEntry
   let matchResult ← findModuleMatches moduleTreeRef e
   return matchResult.flatten
-
 
 /-- A rewrite lemma that has been applied to an expression. -/
 structure Rewrite where
@@ -348,9 +346,7 @@ def filterRewrites {α} (e : Expr) (rewrites : Array α) (replacement : α → E
     filtered := filtered.push rw
   return filtered
 
-
 /-! ### User interface -/
-
 
 /-- Return syntax for the rewrite tactic `rw [e]`. -/
 def mkRewrite (occ : Option Nat) (symm : Bool) (e : Term) (loc : Option Name) :
@@ -557,7 +553,6 @@ elab stx:"rw??" : tactic => do
   let some range := (← getFileMap).lspRangeOfStx? stx | return
   Widget.savePanelWidgetInfo (hash LibraryRewriteComponent.javascript)
     (pure <| json% { replaceRange : $range }) stx
-
 
 /-- Represent a `Rewrite` as `MessageData`. -/
 def Rewrite.toMessageData (rw : Rewrite) (name : Name) : MetaM MessageData := do

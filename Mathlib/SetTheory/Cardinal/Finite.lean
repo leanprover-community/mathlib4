@@ -9,6 +9,9 @@ public import Mathlib.Data.ENat.Pow
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.SetTheory.Cardinal.ToNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite Cardinality Functions
 
@@ -71,7 +74,7 @@ theorem subtype_card {p : α → Prop} (s : Finset α) (H : ∀ x : α, x ∈ s 
 
 lemma cast_card [Finite α] : (Nat.card α : Cardinal) = Cardinal.mk α := by
   rw [Nat.card, Cardinal.cast_toNat_of_lt_aleph0]
-  exact Cardinal.lt_aleph0_of_finite _
+  exact Cardinal.mk_lt_aleph0 _
 
 lemma _root_.Set.Infinite.card_eq_zero {s : Set α} (hs : s.Infinite) : Nat.card s = 0 :=
   @card_eq_zero_of_infinite _ hs.to_subtype
@@ -147,7 +150,7 @@ open Set
 variable {s t : Set α}
 
 lemma card_mono (ht : t.Finite) (h : s ⊆ t) : Nat.card s ≤ Nat.card t :=
-  toNat_le_toNat (mk_le_mk_of_subset h) ht.lt_aleph0
+  toNat_le_toNat (mk_le_mk_of_subset h) ht.mk_lt_aleph0
 
 lemma card_image_le {f : α → β} (hs : s.Finite) : Nat.card (f '' s) ≤ Nat.card s :=
   have := hs.to_subtype
@@ -265,7 +268,7 @@ lemma card_prod_singleton (s : Set α) (b : β) : Nat.card (s ×ˢ {b}) = Nat.ca
   rw [prod_singleton, Nat.card_image_of_injective (Prod.mk_left_injective b)]
 
 theorem natCard_pos (hs : s.Finite) : 0 < Nat.card s ↔ s.Nonempty := by
-  simp [pos_iff_ne_zero, Nat.card_eq_zero, hs.to_subtype, nonempty_iff_ne_empty]
+  simp [pos_iff_ne_zero, Nat.card_eq_zero, hs.to_subtype]
 
 protected alias ⟨_, Nonempty.natCard_pos⟩ := natCard_pos
 
@@ -273,7 +276,6 @@ lemma natCard_graphOn (s : Set α) (f : α → β) : Nat.card (s.graphOn f) = Na
   rw [← Nat.card_image_of_injOn fst_injOn_graph, image_fst_graphOn]
 
 end Set
-
 
 namespace ENat
 
@@ -302,7 +304,7 @@ theorem card_eq_top_of_infinite [Infinite α] : card α = ⊤ := by
 
 @[simp high] theorem card_lt_top_of_finite [Finite α] : card α < ⊤ := by simp [← toENat_mk]
 
-@[simp] theorem card_lt_top : card α < ⊤ ↔ Finite α := by simp [← toENat_mk, lt_aleph0_iff_finite]
+@[simp] theorem card_lt_top : card α < ⊤ ↔ Finite α := by simp [← toENat_mk, mk_lt_aleph0_iff]
 
 @[simp]
 theorem card_sum (α β : Type*) :

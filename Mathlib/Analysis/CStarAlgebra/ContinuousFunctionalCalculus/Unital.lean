@@ -40,10 +40,10 @@ values when either `a` does not satisfy the property `p`, or else when the funct
 argument to `cfc` is not continuous on the spectrum of `a`.
 
 This completely unbundled approach may give up some conveniences, but it allows for tremendous
-freedom. In particular, `cfc f a` makes sense for *any* `a : A` and `f : R → R`. This is quite
+freedom. In particular, `cfc f a` makes sense for _any_ `a : A` and `f : R → R`. This is quite
 useful in a variety of settings, but perhaps the most important is the following.
 Besides being a star algebra homomorphism sending the identity to `a`, the key property enjoyed
-by the continuous functional calculus is the *composition property*, which guarantees that
+by the continuous functional calculus is the _composition property_, which guarantees that
 `cfc (g ∘ f) a = cfc g (cfc f a)` under suitable hypotheses on `a`, `f` and `g`. Note that this
 theorem is nearly impossible to state nicely in terms of `cfcHom` (see `cfcHom_comp`). An
 additional advantage of the unbundled approach is that expressions like `fun x : R ↦ x⁻¹` are valid
@@ -75,7 +75,7 @@ matrix `a : Matrix n n ℂ`, and, because this set is discrete, any function is 
 spectrum. The continuous functional calculus allows us to make sense of expressions like `log a`
 (`:= cfc log a`), and when `0 ∉ spectrum ℂ a`, we get the nice property `exp (log a) = a`, which
 arises from the composition property `cfc exp (cfc log a) = cfc (exp ∘ log) a = cfc id a = a`, since
-`exp ∘ log = id` *on the spectrum of `a`*. Of course, there are other ways to make sense of `exp`
+`exp ∘ log = id` _on the spectrum of `a`_. Of course, there are other ways to make sense of `exp`
 and `log` for matrices (power series), and these agree with the continuous functional calculus.
 In fact, given `f : C(spectrum ℂ a, ℂ)`, `cfc f a` amounts to diagonalizing `a` (possible since `a`
 is normal), and applying `f` to the resulting diagonal entries. That is, if `a = u * d * star u`
@@ -114,7 +114,7 @@ b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
 + `cfc_comp : cfc (x ↦ g (f x)) a = cfc g (cfc f a)`
 + `cfc_polynomial`: the continuous functional calculus extends the polynomial functional calculus.
 
-## Implementation details
+## Implementation notes
 
 Instead of defining a class depending on a term `a : A`, we register it for an `outParam` predicate
 `p : A → Prop`, and then any element of `A` satisfying this predicate has the associated star
@@ -178,7 +178,8 @@ class ContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
 scoped[ContinuousFunctionalCalculus]
 attribute [instance] ContinuousFunctionalCalculus.compactSpace_spectrum
 
-/-- A class guaranteeing that the continuous functional calculus is uniquely determined by the
+/--
+A class guaranteeing that the continuous functional calculus is uniquely determined by the
 properties that it is a continuous star algebra homomorphism mapping the (restriction of) the
 identity to `a`. This is the necessary tool used to establish `cfcHom_comp` and the more common
 variant `cfc_comp`.
@@ -191,7 +192,8 @@ This class is separate from `ContinuousFunctionalCalculus` primarily because we 
 `SpectrumRestricts` to derive an instance of `ContinuousFunctionalCalculus` on a scalar subring
 from one on a larger ring (i.e., to go from a continuous functional calculus over `ℂ` for normal
 elements to one over `ℝ` for selfadjoint elements), and proving this additional property is
-preserved would be burdensome or impossible. -/
+preserved would be burdensome or impossible.
+-/
 class ContinuousMap.UniqueHom (R A : Type*) [CommSemiring R] [StarRing R]
     [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
     [TopologicalSpace A] [Algebra R A] : Prop where
@@ -223,7 +225,8 @@ variable {a : A} (ha : p a)
 -- Note: since `spectrum R a` is closed, we may always extend `f : C(spectrum R a, R)` to a function
 -- of type `C(R, R)` by the Tietze extension theorem (assuming `R` is either `ℝ`, `ℂ` or `ℝ≥0`).
 
-/-- The star algebra homomorphism underlying an instance of the continuous functional calculus;
+/--
+The star algebra homomorphism underlying an instance of the continuous functional calculus;
 a version for continuous functions on the spectrum.
 
 In this case, the user must supply the fact that `a` satisfies the predicate `p`, for otherwise it
@@ -615,7 +618,7 @@ lemma cfc_comp (g f : R → R) (a : A) (ha : p a := by cfc_tac)
   rw [cfc_apply .., cfc_apply f a,
     cfc_apply _ _ (cfcHom_predicate (show p a from ha) _) (by convert hg), ← cfcHom_comp _ _]
   swap
-  · exact ContinuousMap.mk _ <| hf.domRestrict.codRestrict fun x ↦ by rw [sp_eq]; use x.1; simp
+  · exact ContinuousMap.mk _ <| hf.domRestrict.codRestrict fun x ↦ by rw [sp_eq]; use x.val; simp
   · congr
   · exact fun _ ↦ rfl
 
@@ -930,7 +933,7 @@ lemma cfc_mono {f g : R → R} {a : A} (h : ∀ x ∈ spectrum R a, f x ≤ g x)
     cfc f a ≤ cfc g a := by
   by_cases ha : p a
   · rw [cfc_apply f a, cfc_apply g a]
-    exact cfcHom_mono ha fun x ↦ h x.1 x.2
+    exact cfcHom_mono ha fun x ↦ h x.val x.property
   · grind
 
 lemma cfc_nonneg_iff [NonnegSpectrumClass R A] (f : R → R) (a : A)
@@ -1096,12 +1099,14 @@ variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R]
     [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
     [TopologicalSpace A] [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
 
-/-- The composition of `cfcHom` with the natural embedding `C(s, R) → C(spectrum R a, R)`
+/--
+The composition of `cfcHom` with the natural embedding `C(s, R) → C(spectrum R a, R)`
 whenever `spectrum R a ⊆ s`.
 
 This is sometimes necessary in order to consider the same continuous functions applied to multiple
 distinct elements, with the added constraint that `cfc` does not suffice. This can occur, for
-example, if it is necessary to use uniqueness of this continuous functional calculus. -/
+example, if it is necessary to use uniqueness of this continuous functional calculus.
+-/
 @[simps!]
 noncomputable def cfcHomSuperset {a : A} (ha : p a) {s : Set R} (hs : spectrum R a ⊆ s) :
     C(s, R) →⋆ₐ[R] A :=
@@ -1119,12 +1124,14 @@ end Superset
 
 section IsClosedEmbedding
 
-/-- A class for the continuous functional calculus which requires the homomorphisms
+/--
+A class for the continuous functional calculus which requires the homomorphisms
 `C(spectrum R a, R) → A` to be closed embeddings, as opposed to only continuous and injective.
 
 The primary advantage of this is that one can conclude the range of this map is the closed
 star subalgebra generated by `a`. However, unless the topology on `A` is induced by a C⋆-norm,
-this is unlikely to occur. -/
+this is unlikely to occur.
+-/
 class ClosedEmbeddingContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
     [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
     [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] extends

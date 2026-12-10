@@ -6,20 +6,21 @@ Authors: Sébastien Gouëzel, Anatole Dedecker
 module
 
 public meta import Lean.Meta.Tactic.Rfl
-public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Finiteness.Cofinite
-public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
-public import Mathlib.Topology.Algebra.Module.Simple
-public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 public import Mathlib.Topology.Maps.Strict.Basic
+
+import Mathlib.Analysis.LocallyConvex.Bounded
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Finiteness.Projective
+import Mathlib.Topology.Algebra.Module.Simple
+import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 
 /-!
 # Finite-dimensional topological vector spaces over complete fields
@@ -51,7 +52,6 @@ then `ξ.equivFun : E →ₗ (ι → 𝕜)` is continuous. However, for technica
 prove this when `ι` and `E` live in the same universe. So we start by doing that as a private
 lemma, then we deduce `LinearMap.continuous_of_finiteDimensional` from it, and then the general
 result follows as `continuous_equivFun_basis`.
-
 -/
 
 @[expose] public section
@@ -81,10 +81,12 @@ instance ContinuousLinearMap.instModuleFinite [CommRing 𝕜] [Module 𝕜 E] [M
   .of_injective (ContinuousLinearMap.coeLM 𝕜 : (E →L[𝕜] F) →ₗ[𝕜] E →ₗ[𝕜] F)
     ContinuousLinearMap.coe_injective
 
-/-- The space of continuous linear maps between finite-dimensional spaces is finite-dimensional.
+/--
+The space of continuous linear maps between finite-dimensional spaces is finite-dimensional.
 
 This theorem is here to match searches looking for `FiniteDimensional` instead of `Module.Finite`.
-We use a strictly more general `ContinuousLinearMap.instModuleFinite` as an instance. -/
+We use a strictly more general `ContinuousLinearMap.instModuleFinite` as an instance.
+-/
 protected theorem ContinuousLinearMap.finiteDimensional [Field 𝕜] [Module 𝕜 E]
     [FiniteDimensional 𝕜 E] [Module 𝕜 F] [FiniteDimensional 𝕜 F] [ContinuousConstSMul 𝕜 F] :
     FiniteDimensional 𝕜 (E →L[𝕜] F) :=
@@ -156,14 +158,14 @@ theorem LinearMap.continuous_of_isClosed_ker (l : E →ₗ[𝕜] 𝕜)
     (hl : IsClosed (LinearMap.ker l : Set E)) :
     Continuous l := by
   -- `l` is either constant or surjective. If it is constant, the result is trivial.
-  by_cases H : finrank 𝕜 (LinearMap.range l) = 0
+  by_cases! H : finrank 𝕜 (LinearMap.range l) = 0
   · rw [Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at H
     rw [H]
     exact continuous_zero
   · -- In the case where `l` is surjective, we factor it as `φ : (E ⧸ l.ker) ≃ₗ[𝕜] 𝕜`. Note that
     -- `E ⧸ l.ker` is T2 since `l.ker` is closed.
     have : finrank 𝕜 (LinearMap.range l) = 1 :=
-      le_antisymm (finrank_self 𝕜 ▸ (LinearMap.range l).finrank_le) (zero_lt_iff.mpr H)
+      le_antisymm (finrank_self 𝕜 ▸ (LinearMap.range l).finrank_le) H.pos
     have hi : Function.Injective ((LinearMap.ker l).liftQ l (le_refl _)) := by
       rw [← LinearMap.ker_eq_bot]
       exact Submodule.ker_liftQ_eq_bot _ _ _ (le_refl _)
@@ -250,7 +252,7 @@ private theorem continuous_equivFun_basis_aux [T2Space E] {ι : Type v} [Finite 
     -- second step: any linear form is continuous, as its kernel is closed by the first step
     have H₂ : ∀ f : E →ₗ[𝕜] 𝕜, Continuous f := by
       intro f
-      by_cases H : finrank 𝕜 (LinearMap.range f) = 0
+      by_cases! H : finrank 𝕜 (LinearMap.range f) = 0
       · rw [Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at H
         rw [H]
         exact continuous_zero
@@ -258,7 +260,7 @@ private theorem continuous_equivFun_basis_aux [T2Space E] {ι : Type v} [Finite 
           have Z := f.finrank_range_add_finrank_ker
           rw [finrank_eq_card_basis ξ, hn] at Z
           have : finrank 𝕜 (LinearMap.range f) = 1 :=
-            le_antisymm (finrank_self 𝕜 ▸ (LinearMap.range f).finrank_le) (zero_lt_iff.mpr H)
+            le_antisymm (finrank_self 𝕜 ▸ (LinearMap.range f).finrank_le) H.pos
           rw [this, add_comm, Nat.add_one] at Z
           exact Nat.succ.inj Z
         have : IsClosed (LinearMap.ker f : Set E) := H₁ _ this
@@ -268,9 +270,11 @@ private theorem continuous_equivFun_basis_aux [T2Space E] {ι : Type v} [Finite 
     change Continuous (ξ.coord i)
     exact H₂ (ξ.coord i)
 
-/-- A finite-dimensional t2 vector space over a complete field must carry the module topology.
+/--
+A finite-dimensional t2 vector space over a complete field must carry the module topology.
 
-Not declared as a global instance only for performance reasons. -/
+Not declared as a global instance only for performance reasons.
+-/
 @[local instance]
 lemma isModuleTopologyOfFiniteDimensional [T2Space E] [FiniteDimensional 𝕜 E] :
     IsModuleTopology 𝕜 E :=
@@ -320,8 +324,8 @@ space. -/
 def _root_.Module.End.toContinuousLinearMap (E : Type v) [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] : (E →ₗ[𝕜] E) ≃ₐ[𝕜] (E →L[𝕜] E) :=
   { LinearMap.toContinuousLinearMap with
-    map_mul' := fun _ _ ↦ rfl
-    commutes' := fun _ ↦ rfl }
+    map_mul' _ _ := rfl
+    map_smul' _ _ := rfl }
 
 @[simp]
 theorem coe_toContinuousLinearMap' (f : E →ₗ[𝕜] F') : ⇑(LinearMap.toContinuousLinearMap f) = f :=
@@ -575,6 +579,22 @@ theorem Submodule.isClosed_of_finiteDimensional
 @[deprecated (since := "2026-10-29")]
 alias Submodule.closed_of_finiteDimensional := Submodule.isClosed_of_finiteDimensional
 
+/-- If a linearly independent family spans a dense subspace of a Hausdorff topological vector
+space, then the dimension of the space is the cardinality of the family.
+
+When the family is infinite, both sides are `0` due to the junk values. -/
+theorem LinearIndependent.finrank_eq_natCard_of_dense [T2Space E] {ι : Type*} {v : ι → E}
+    (hv : LinearIndependent 𝕜 v) (hd : Dense (Submodule.span 𝕜 (Set.range v) : Set E)) :
+    Module.finrank 𝕜 E = Nat.card ι := by
+  cases finite_or_infinite ι
+  · have := FiniteDimensional.span_of_finite 𝕜 (Set.finite_range v)
+    rw [(Submodule.span 𝕜 _).isClosed_of_finiteDimensional.dense_iff,
+      Submodule.coe_eq_univ] at hd
+    exact Module.finrank_eq_nat_card_basis (Basis.mk hv hd.ge)
+  · rw [Nat.card_eq_zero_of_infinite, Module.finrank_of_not_finite]
+    intro
+    exact Finite.false hv.finite
+
 /-- If `s` is a closed subspace with finite codimension, any subspace containing `s` is closed. -/
 theorem Submodule.isClosed_mono_of_finiteDimensional_quotient
     {s t : Submodule 𝕜 E} [FiniteDimensional 𝕜 (E ⧸ s)] (s_closed : IsClosed (s : Set E))
@@ -644,9 +664,11 @@ private lemma isNormableSpace_of_t2Space_finiteDimensional
     (Basis.ofVectorSpace 𝕜 E).equivFun.toContinuousLinearEquiv
   exact e.isNormableSpace
 
-/-- A finite dimensional topological vector space over a complete normed field is normable.
+/--
+A finite dimensional topological vector space over a complete normed field is normable.
 
-Not registered as a global instance only for performance reasons. -/
+Not registered as a global instance only for performance reasons.
+-/
 theorem isNormableSpace_of_finiteDimensional [FiniteDimensional 𝕜 E] : IsNormableSpace 𝕜 E := by
   let F := SeparationQuotient E
   have : IsNormableSpace 𝕜 F := isNormableSpace_of_t2Space_finiteDimensional _
@@ -654,11 +676,13 @@ theorem isNormableSpace_of_finiteDimensional [FiniteDimensional 𝕜 E] : IsNorm
   have : IsInducing f := SeparationQuotient.isInducing_mk
   exact this.isNormableSpace
 
-/-- If `K` is a complete field and `V` is a finite-dimensional vector space over `K` (equipped with
+/--
+If `K` is a complete field and `V` is a finite-dimensional vector space over `K` (equipped with
 any topology so that `V` is a topological `K`-module, meaning `[IsTopologicalAddGroup V]`
 and `[ContinuousSMul K V]`), and `K` is locally compact, then `V` is locally compact.
 
-This is not an instance because `K` cannot be inferred. -/
+This is not an instance because `K` cannot be inferred.
+-/
 theorem LocallyCompactSpace.of_finiteDimensional_of_complete (K V : Type*)
     [NontriviallyNormedField K] [CompleteSpace K] [LocallyCompactSpace K]
     [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
@@ -780,12 +804,14 @@ theorem Submodule.IsCompl.isTopCompl_of_finiteDimensional_quotient {p q : Submod
   have := (φ ∘L p.mkQL).isTopCompl_of_proj fun x ↦ by simp [φ]
   simpa [φ] using this.symm
 
-/-- Assume that `p q : Submodule 𝕜 E` are algebraic complements. If `p` is closed and `q`
+/--
+Assume that `p q : Submodule 𝕜 E` are algebraic complements. If `p` is closed and `q`
 has finite dimension, then they are in fact topological complements.
 
 Note that this theorem does not help you to build a closed complement to a finite dimensional
 subspace. That requires the Hahn-Banach theorem, and you don't get much control over what the
-complement is. See `Submodule.ClosedComplemented.of_finiteDimensional`. -/
+complement is. See `Submodule.ClosedComplemented.of_finiteDimensional`.
+-/
 theorem Submodule.IsCompl.isTopCompl_of_isClosed_of_finiteDimensional {p q : Submodule 𝕜 E}
     (h : IsCompl p q) (hp : IsClosed (p : Set E)) [hq : FiniteDimensional 𝕜 q] :
     IsTopCompl p q := by
@@ -796,10 +822,6 @@ theorem Submodule.ClosedComplemented.of_finiteDimensional_quotient {p : Submodul
     (hp : IsClosed (p : Set E)) [hq : FiniteDimensional 𝕜 (E ⧸ p)] : p.ClosedComplemented := by
   obtain ⟨q, hq⟩ : ∃ q, IsCompl p q := p.exists_isCompl
   exact hq.isTopCompl_of_finiteDimensional_quotient hp |>.closedComplemented
-
-@[deprecated (since := "2026-05-09")]
-alias Submodule.ClosedComplemented.of_quotient_finiteDimensional :=
-  Submodule.ClosedComplemented.of_finiteDimensional_quotient
 
 theorem Submodule.ClosedComplemented.of_disjoint_of_finiteDimensional_quotient
     {A B : Submodule 𝕜 E} [B_cofg : FiniteDimensional 𝕜 (E ⧸ B)] (hB : IsClosed (B : Set E))
@@ -815,7 +837,7 @@ lemma Submodule.ClosedComplemented.of_finiteDimensional_of_le
   obtain ⟨p, hp⟩ := hA
   obtain ⟨C, hBC⟩ := B.exists_isCompl
   refine ⟨((projectionOnto B C hBC).domRestrict A).toContinuousLinearMap ∘SL p, fun x ↦ ?_⟩
-  simp [hp ⟨x, hB x.2⟩]
+  simp [hp ⟨x, hB x.property⟩]
 
 omit [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] in
 theorem ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range [T2Space F]

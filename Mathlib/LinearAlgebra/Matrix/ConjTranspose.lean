@@ -18,11 +18,9 @@ public import Mathlib.Data.Matrix.Basis
 The scope `Matrix` gives the following notation:
 
 * `ᴴ` for `Matrix.conjTranspose`
-
 -/
 
 @[expose] public section
-
 
 universe u u' v w
 
@@ -31,10 +29,10 @@ variable {R : Type*} {α : Type v} {β : Type w}
 
 namespace Matrix
 
-
 /-- The conjugate transpose of a matrix defined in term of `star`.
 
 This is available in bundled forms as:
+
 * `Matrix.conjTransposeAddEquiv`
 * `Matrix.conjTransposeLinearEquiv`
 * `Matrix.conjTransposeRingEquiv`
@@ -272,6 +270,7 @@ theorem conjTranspose_sub [AddGroup α] [StarAddMonoid α] (M N : Matrix m n α)
 
 /-- Note that `StarModule` is quite a strong requirement; as such we also provide the following
 variants which this lemma would not apply to:
+
 * `Matrix.conjTranspose_smul_non_comm`
 * `Matrix.conjTranspose_nsmul`
 * `Matrix.conjTranspose_zsmul`

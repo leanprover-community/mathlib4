@@ -12,6 +12,7 @@ public import Mathlib.Topology.Sets.Closeds
 # Noetherian space
 
 A Noetherian space is a topological space that satisfies any of the following equivalent conditions:
+
 - `WellFoundedGT (TopologicalSpace.Opens α)`
 - `WellFoundedLT (TopologicalSpace.Closeds α)`
 - `∀ s : Set α, IsCompact s`
@@ -25,19 +26,18 @@ of a Noetherian scheme (e.g., the spectrum of a Noetherian ring) is Noetherian.
 
 ## Main Results
 
-- `TopologicalSpace.NoetherianSpace.set`: Every subspace of a Noetherian space is Noetherian.
-- `TopologicalSpace.NoetherianSpace.isCompact`: Every set in a Noetherian space is a compact set.
-- `TopologicalSpace.noetherianSpace_tfae`: Describes the equivalent definitions of Noetherian
+* `TopologicalSpace.NoetherianSpace.set`: Every subspace of a Noetherian space is Noetherian.
+* `TopologicalSpace.NoetherianSpace.isCompact`: Every set in a Noetherian space is a compact set.
+* `TopologicalSpace.noetherianSpace_tfae`: Describes the equivalent definitions of Noetherian
   spaces.
-- `TopologicalSpace.NoetherianSpace.range`: The image of a Noetherian space under a continuous map
+* `TopologicalSpace.NoetherianSpace.range`: The image of a Noetherian space under a continuous map
   is Noetherian.
-- `TopologicalSpace.NoetherianSpace.iUnion`: The finite union of Noetherian spaces is Noetherian.
-- `TopologicalSpace.NoetherianSpace.discrete`: A Noetherian and Hausdorff space is discrete.
-- `TopologicalSpace.NoetherianSpace.exists_finset_irreducible`: Every closed subset of a Noetherian
+* `TopologicalSpace.NoetherianSpace.iUnion`: The finite union of Noetherian spaces is Noetherian.
+* `TopologicalSpace.NoetherianSpace.discrete`: A Noetherian and Hausdorff space is discrete.
+* `TopologicalSpace.NoetherianSpace.exists_finset_irreducible`: Every closed subset of a Noetherian
   space is a finite union of irreducible closed subsets.
-- `TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`: The number of irreducible
+* `TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`: The number of irreducible
   components of a Noetherian space is finite.
-
 -/
 
 public section
@@ -83,8 +83,8 @@ theorem noetherianSpace_tfae :
       WellFoundedLT (Closeds α),
       ∀ s : Set α, IsCompact s,
       ∀ s : Opens α, IsCompact (s : Set α)] := by
-  tfae_have 1 ↔ 2 := by
-    exact Opens.compl_bijective.2.wellFounded_iff (@OrderIso.compl (Set α)).lt_iff_lt.symm
+  tfae_have 1 ↔ 2 :=
+    Opens.compl_bijective.2.wellFounded_iff (@OrderIso.compl (Set α)).lt_iff_lt.symm
   tfae_have 1 ↔ 4 := noetherianSpace_iff_opens α
   tfae_have 1 → 3 := @NoetherianSpace.isCompact α _
   tfae_have 3 → 4 := fun h s => h s
@@ -179,8 +179,8 @@ theorem NoetherianSpace.exists_finite_set_isClosed_irreducible [NoetherianSpace 
       (∀ t ∈ S, IsClosed t) ∧ (∀ t ∈ S, IsIrreducible t) ∧ s = ⋃₀ S := by
   lift s to Closeds α using hs
   rcases NoetherianSpace.exists_finite_set_closeds_irreducible s with ⟨S, hSf, hS, rfl⟩
-  refine ⟨(↑) '' S, hSf.image _, Set.forall_mem_image.2 fun S _ ↦ S.2, Set.forall_mem_image.2 hS,
-    ?_⟩
+  refine ⟨(↑) '' S, hSf.image _, Set.forall_mem_image.2 fun S _ ↦ S.isClosed',
+    Set.forall_mem_image.2 hS, ?_⟩
   lift S to Finset (Closeds α) using hSf
   simp [← Finset.sup_id_eq_sSup, Closeds.coe_finset_sup]
 
@@ -210,7 +210,7 @@ theorem NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent [Noet
   · rw [Set.sUnion_eq_biUnion, isOpen_compl_iff]
     exact hα.sdiff.isClosed_biUnion fun W hW ↦ isClosed_of_mem_irreducibleComponents W hW.1
   · contrapose! hZ
-    rw [hZ, closure_empty, ← Set.nonempty_iff_empty_ne]
+    rw [hZ, closure_empty, Set.empty_ne_iff_nonempty]
     exact H.1.nonempty
 
 lemma NoetherianSpace.of_subset {W V : Set α} [NoetherianSpace W]

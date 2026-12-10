@@ -35,6 +35,7 @@ supporting lemmas; a much wider range of elementary properties are proved in the
 
 Other files in the folder `Analysis/Calculus/FDeriv/` contain the usual formulas
 (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * the identity
 * bounded linear maps (`Linear.lean`)
@@ -50,7 +51,7 @@ Other files in the folder `Analysis/Calculus/FDeriv/` contain the usual formulas
 * inverse function (`Mul.lean`)
   (assuming that it exists; the inverse function theorem is in `../Inverse.lean`)
 
-## Implementation details
+## Implementation notes
 
 The derivative is defined in terms of the `IsLittleOTVS` relation to ensure the definition does not
 ingrain a choice of norm, and is then quickly translated to the more convenient `IsLittleO` in the
@@ -77,7 +78,6 @@ Generalize more results to topological vector spaces.
 ## Tags
 
 derivative, differentiable, Fréchet, calculus
-
 -/
 
 @[expose] public section

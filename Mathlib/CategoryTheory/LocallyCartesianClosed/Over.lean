@@ -37,9 +37,8 @@ public import Mathlib.CategoryTheory.LocallyCartesianClosed.ChosenPullbacksAlong
 
 ### TODO
 
-- Show that the functors `pullback f` are monoidal with respect to
+* Show that the functors `pullback f` are monoidal with respect to
   the cartesian monoidal structures on slices.
-
 -/
 
 @[expose] public section

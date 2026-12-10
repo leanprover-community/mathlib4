@@ -25,7 +25,6 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 ## References
 
 * [C. Kassel, *Quantum Groups* (§II.4)][Kassel1995]
-
 -/
 
 @[expose] public section
@@ -35,7 +34,6 @@ assert_not_exists Equiv.Perm.cycleType
 open scoped TensorProduct
 
 open TensorProduct
-
 
 namespace Algebra
 
@@ -222,6 +220,13 @@ theorem tmul_pow (a : A) (b : B) (k : ℕ) : a ⊗ₜ[R] b ^ k = (a ^ k) ⊗ₜ[
 @[simps!]
 def includeLeftRingHom : A →+* A ⊗[R] B where
   __ := (AlgebraTensorModule.mk R R A B).flip 1 |>.toAddMonoidHom
+  map_one' := rfl
+  map_mul' := by simp
+
+/-- The ring morphism `B →+* A ⊗[R] B` sending `b` to `1 ⊗ₜ b`. -/
+@[simps!]
+def includeRightRingHom : B →+* A ⊗[R] B where
+  __ := (AlgebraTensorModule.mk R R A B) 1 |>.toAddMonoidHom
   map_one' := rfl
   map_mul' := by simp
 
@@ -547,7 +552,8 @@ theorem moduleAux_apply (a : A) (b : B) (m : M) : moduleAux (a ⊗ₜ[R] b) m = 
 
 variable [SMulCommClass A B M]
 
-/-- If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
+/--
+If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
 then it is a representation the `R`-algebra `A ⊗[R] B`.
 
 An important example arises from a semiring `S`; allowing `S` to act on itself via left and right

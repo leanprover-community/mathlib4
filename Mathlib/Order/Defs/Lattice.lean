@@ -35,7 +35,6 @@ of `sup` over `inf`, on the left or on the right.
 ## Tags
 
 semilattice, lattice
-
 -/
 
 @[expose] public section
@@ -221,7 +220,6 @@ end SemilatticeSup
 ### Lattices
 -/
 
-
 /-- A lattice is a join-semilattice which is also a meet-semilattice. -/
 class Lattice (α : Type u) extends SemilatticeSup α, SemilatticeInf α
 
@@ -261,7 +259,6 @@ lemma inf_left_le_sup_left : (a ⊓ b) ≤ (c ⊔ b) := le_trans inf_le_right le
 #### Distributivity laws
 -/
 
-
 -- TODO: better names?
 @[to_dual le_inf_sup]
 theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) :=
@@ -279,7 +276,6 @@ end Lattice
 ### Distributive lattices
 -/
 
-
 /-- A distributive lattice is a lattice that satisfies any of four
 equivalent distributive properties (of `sup` over `inf` or `inf` over `sup`,
 on the left or right).
@@ -290,7 +286,8 @@ from the dual law, use `DistribLattice.ofInfSupLe`.
 A classic example of a distributive lattice
 is the lattice of subsets of a set, and in fact this example is
 generic in the sense that every distributive lattice is realizable
-as a sublattice of a powerset lattice. -/
+as a sublattice of a powerset lattice.
+-/
 class DistribLattice (α) extends Lattice α where
   /-- The infimum distributes over the supremum -/
   protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z

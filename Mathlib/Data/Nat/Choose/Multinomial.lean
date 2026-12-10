@@ -38,9 +38,9 @@ is defined as `m.toFinsupp.multinomial`.
 As an example, one has `Multiset.multinomial {1, 2, 2} = 30`,
 while `Multiset.countPerms {1, 2, 2} = 3`.
 
-- `Multiset.multinomial_cons` proves that
+* `Multiset.multinomial_cons` proves that
   `(x ::ₘ m).multinomial = Nat.choose (x + m.sum) x * m.multinomial`
-- `Multiset.multinomial_add` proves that
+* `Multiset.multinomial_add` proves that
   `(m + m').multinomial = Nat.choose (m + m').sum m.sum * m.multinomial * m'.multinomial`
 
 ## Implementation note for `Multiset.multinomial`.
@@ -50,7 +50,6 @@ we define it in terms of `Finsupp.multinomial`, via lists:
 If `m : Multiset ℕ` is the multiset associated with a list `l : List ℕ`,
 then `m.multinomial = l.toFinsupp.multinomial`.
 Then we prove its invariance under permutation.
-
 -/
 
 @[expose] public section
@@ -62,7 +61,8 @@ namespace Nat
 
 variable {α : Type*} (s : Finset α) (f : α → ℕ) {a b : α} (n : ℕ)
 
-/-- The multinomial coefficient. Gives the number of strings consisting of symbols
+/--
+The multinomial coefficient. Gives the number of strings consisting of symbols
 from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
 Defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
@@ -177,7 +177,6 @@ theorem succ_mul_binomial [DecidableEq α] (h : a ≠ b) :
   rw [succ_eq_add_one, add_one_mul_choose_eq (f a + f b) (f a), succ_add (f a) (f b)]
 
 /-! ### Simple cases -/
-
 
 theorem multinomial_univ_two (a b : ℕ) :
     multinomial Finset.univ ![a, b] = (a + b)! / (a ! * b !) := by
@@ -313,9 +312,9 @@ theorem sum_pow_of_commute (x : α → R) (s : Finset α)
     ∀ n,
       s.sum x ^ n =
         ∑ k : s.sym n,
-          k.1.1.countPerms *
-            (k.1.1.map x).noncommProd
-              (Multiset.map_set_pairwise <| hc.mono <| mem_sym_iff.1 k.2) := by
+          k.val.val.countPerms *
+            (k.val.val.map x).noncommProd
+              (Multiset.map_set_pairwise <| hc.mono <| mem_sym_iff.1 k.property) := by
   induction s using Finset.induction with
   | empty =>
     rw [sum_empty]
@@ -336,9 +335,9 @@ theorem sum_pow_of_commute (x : α → R) (s : Finset α)
       (ne_of_mem_of_not_mem hb ha).symm
   · simp_rw [ih, mul_sum, sum_mul, sum_sigma', univ_sigma_univ]
     refine (Fintype.sum_equiv (symInsertEquiv ha) _ _ fun m => ?_).symm
-    rw [m.1.1.countPerms_filter_ne a]
-    conv in m.1.1.map _ => rw [← m.1.1.filter_add_not (a = ·), Multiset.map_add]
-    simp_rw [Multiset.noncommProd_add, m.1.1.filter_eq, Multiset.map_replicate, m.1.2]
+    rw [m.val.val.countPerms_filter_ne a]
+    conv in m.val.val.map _ => rw [← m.val.val.filter_add_not (a = ·), Multiset.map_add]
+    simp_rw [Multiset.noncommProd_add, m.val.val.filter_eq, Multiset.map_replicate, m.val.property]
     rw [Multiset.noncommProd_eq_pow_card _ _ _ fun _ => Multiset.eq_of_mem_replicate]
     rw [Multiset.card_replicate, Nat.cast_mul, mul_assoc, Nat.cast_comm]
     congr 1; simp_rw [← mul_assoc, Nat.cast_comm]; rfl
@@ -412,7 +411,6 @@ theorem Finsupp.multinomial_of_support_subset {σ : Type*} {d : σ →₀ ℕ} {
 
 namespace List
 
-
 lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List α) :
     l.toFinsupp.sum (fun _ a ↦ a) = l.sum := by
   match l with
@@ -422,9 +420,11 @@ lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List �
     rw [Finsupp.sum_add_index (by simp) (by simp)]
     simp [Finsupp.sum_embDomain, l.toFinsupp_sum]
 
-/-- The multinomial coefficients given by a list of natural numbers.
+/--
+The multinomial coefficients given by a list of natural numbers.
 
-See also `Multiset.multinomial` -/
+See also `Multiset.multinomial`
+-/
 abbrev multinomial (l : List ℕ) : ℕ := l.toFinsupp.multinomial
 
 theorem multinomial_cons (x : ℕ) (l : List ℕ) :
@@ -494,7 +494,7 @@ theorem multinomial_nsmul (k : ℕ) (m : Multiset ℕ) :
   | succ k hk =>
     rw [succ_nsmul', multinomial_add, hk, Finset.range_add_one,
       Nat.multinomial_insert (by simp), sum_add, sum_nsmul, pow_succ']
-    simp [smul_eq_mul, Finset.sum_const, Finset.card_range]
+    simp [Finset.sum_const, Finset.card_range]
     ring
 
 theorem multinomial_nsmul_singleton (k n : ℕ) :
@@ -515,12 +515,11 @@ open Mathlib.Meta.Positivity Qq in
 Positivity extension for `Multiset.multinomial`.
 -/
 @[positivity multinomial (_ : Multiset ℕ)]
-meta def evalMultinomial : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalMultinomial : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(multinomial $a) =>
     assertInstancesCommute
-    return .positive q(multinomial_pos $a)
+    return .nonzero q((multinomial_pos $a).ne')
   | _, _, _ => throwError "not multinomial"
 
 end PositivityExtension

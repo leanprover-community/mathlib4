@@ -30,7 +30,7 @@ L₁|         | L₂
        F
 ```
 
-## Implementation details
+## Implementation notes
 
 In the field `guitartExact'` of the structure `LocalizerMorphism.IsRightDerivabilityStructure`,
 The condition that the square is Guitart exact is stated for the localization functors
@@ -50,8 +50,8 @@ not depend on the choice of the localization functors.
   functors in several variables
 
 ## References
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
 
+* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
 -/
 
 public section
@@ -119,7 +119,7 @@ instance guitartExact_of_isRightDerivabilityStructure' [h : Φ.IsRightDerivabili
 
 instance guitartExact_of_isRightDerivabilityStructure [Φ.IsRightDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).hom :=
-  guitartExact_of_isRightDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isRightDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasRightResolutions :=
   fun X₂ => ⟨RightResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩
@@ -175,7 +175,7 @@ instance guitartExact_of_isLeftDerivabilityStructure' [h : Φ.IsLeftDerivability
 
 instance guitartExact_of_isLeftDerivabilityStructure [Φ.IsLeftDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).inv :=
-  guitartExact_of_isLeftDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isLeftDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasLeftResolutions :=
   fun X₂ => ⟨LeftResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩

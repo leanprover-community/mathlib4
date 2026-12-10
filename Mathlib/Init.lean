@@ -20,9 +20,11 @@ public meta import Mathlib.Tactic.Linter.HashCommandLinter
 public meta import Mathlib.Tactic.Linter.HaveILetI
 public meta import Mathlib.Tactic.Linter.Header
 public meta import Mathlib.Tactic.Linter.InternalConstructor
--- The following module imports `Batteries.Tactic.Lint`, where `#lint` is defined.
+-- The following module imports `Batteries.Linter`, where `#lint` is defined.
 public meta import Mathlib.Tactic.Linter.Lint
+public meta import Mathlib.Tactic.Linter.LongDeclaration
 public meta import Mathlib.Tactic.Linter.Multigoal
+public meta import Mathlib.Tactic.Linter.NumericProjection
 public meta import Mathlib.Tactic.Linter.PrivateModule
 public meta import Mathlib.Tactic.Linter.Style
 public meta import Mathlib.Tactic.Linter.SyntaxBased
@@ -48,6 +50,7 @@ For this reason, the imports of this file are carefully curated.
 Any modification involving a change in the imports of this file should be discussed beforehand.
 
 Here are some general guidelines:
+
 * no bucket imports (e.g. `Batteries`/`Lean`/etc);
 * every import needs to have a comment explaining why the import is there;
 * strong preference for avoiding files that themselves have imports beyond `Lean`, and
@@ -73,7 +76,6 @@ All linters imported here have no bulk imports;
 - the `minImports` linter, as that linter is disabled by default (and has an informational function;
   it is useful for debugging, but not as a permanently enabled lint)
 - the `upstreamableDecls` linter, as it is also mostly informational
-
 -/
 
 public section
@@ -89,6 +91,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.auxLemma
   linter.flexible
   linter.hashCommand
+  linter.longDeclaration
   linter.oldObtain
   linter.privateModule
   linter.style.cases
@@ -100,6 +103,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.emptyLine
   linter.style.extendedBinder
   linter.style.header
+  linter.style.includeStr
   linter.style.lambdaSyntax
   linter.style.longLine
   linter.style.longFile
@@ -108,6 +112,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.openClassical
   linter.style.maxHeartbeats
   linter.style.missingEnd
+  linter.style.numericProjections
   linter.style.setOption
   linter.style.show
   linter.style.whitespace
