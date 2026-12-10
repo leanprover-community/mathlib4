@@ -5,8 +5,10 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.Topology.UniformSpace.Equiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Abstract theory of Hausdorff completions of uniform spaces
@@ -46,7 +48,6 @@ uniform spaces, completion, universal property
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -124,7 +125,7 @@ protected def extend (f : α → β) : hatα → β :=
 variable {f : α → β}
 
 theorem extend_def (hf : UniformContinuous f) : pkg.extend f = pkg.isDenseInducing.extend f :=
-  if_pos hf
+  ite_eq_left hf
 
 theorem inseparable_extend_coe (hf : UniformContinuous f) (x : α) :
     Inseparable (pkg.extend f (ι x)) (f x) := by
@@ -143,7 +144,7 @@ theorem uniformContinuous_extend : UniformContinuous (pkg.extend f) := by
   · rw [pkg.extend_def hf]
     exact uniformContinuous_uniformly_extend pkg.isUniformInducing pkg.dense hf
   · unfold AbstractCompletion.extend
-    rw [if_neg hf]
+    rw [ite_eq_right hf]
     exact uniformContinuous_of_const fun a b => by congr 1
 
 theorem continuous_extend : Continuous (pkg.extend f) :=
@@ -166,7 +167,7 @@ theorem extend_unique (hf : UniformContinuous f) {g : hatα → β} (hg : Unifor
 theorem extend_comp_coe {f : hatα → β} (hf : UniformContinuous f) : pkg.extend (f ∘ ι) = f :=
   funext fun x =>
     pkg.induction_on x (isClosed_eq pkg.continuous_extend hf.continuous) fun y =>
-      pkg.extend_coe (hf.comp <| pkg.uniformContinuous_coe) y
+      pkg.extend_coe (hf.comp pkg.uniformContinuous_coe) y
 
 end Extend
 
@@ -290,7 +291,6 @@ theorem uniformContinuous_compareEquiv : UniformContinuous (pkg.compareEquiv pkg
 theorem uniformContinuous_compareEquiv_symm : UniformContinuous (pkg.compareEquiv pkg').symm :=
   pkg'.uniformContinuous_compare pkg
 
-
 open scoped Topology
 
 /-Let `f : α → γ` be a continuous function between a uniform space `α` and a regular topological
@@ -318,8 +318,6 @@ theorem compare_comp_eq_compare (γ : Type uγ) [TopologicalSpace γ]
     (∀ a : pkg.space,
       Filter.Tendsto f (Filter.comap pkg.coe (𝓝 a)) (𝓝 ((pkg.isDenseInducing.extend f) a))) →
       pkg.isDenseInducing.extend f ∘ pkg'.compare pkg = pkg'.isDenseInducing.extend f := by
-  let _ := pkg'.uniformStruct
-  let _ := pkg.uniformStruct
   intro h
   have (x : α) : (pkg.isDenseInducing.extend f ∘ pkg'.compare pkg) (pkg'.coe x) = f x := by
     simp only [Function.comp_apply, compare_coe, IsDenseInducing.extend_eq _ cont_f]
@@ -380,6 +378,7 @@ end T0Space
 variable {f : α → β → γ}
 variable [CompleteSpace γ] (f)
 
+set_option backward.isDefEq.respectTransparency false in
 @[fun_prop]
 theorem uniformContinuous_extension₂ : UniformContinuous₂ (pkg.extend₂ pkg' f) := by
   rw [uniformContinuous₂_def, AbstractCompletion.extend₂, uncurry_curry]

@@ -5,7 +5,6 @@ Authors: Etienne Marion
 -/
 module
 
-public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 
 /-!
@@ -69,8 +68,9 @@ lemma isProjectiveMeasureFamily_pi :
   simp_rw [Measure.map_apply (measurable_restrict₂ hJI) (.univ_pi ms), restrict₂_preimage hJI,
     Measure.pi_pi, prod_eq_prod_extend]
   refine (prod_subset_one_on_sdiff hJI (fun x hx ↦ ?_) (fun x hx ↦ ?_)).symm
-  · rw [Function.extend_val_apply (mem_sdiff.1 hx).1, dif_neg (mem_sdiff.1 hx).2, measure_univ]
-  · rw [Function.extend_val_apply hx, Function.extend_val_apply (hJI hx), dif_pos hx]
+  · rw [Function.extend_val_apply (mem_sdiff.1 hx).1, dite_eq_right (mem_sdiff.1 hx).2,
+      measure_univ]
+  · rw [Function.extend_val_apply hx, Function.extend_val_apply (hJI hx), dite_eq_left hx]
 
 /-- Consider a family of probability measures. You can take their products for any finite
 subfamily. This gives an additive content on the measurable cylinders. -/
@@ -240,8 +240,6 @@ open Measure
 variable {ι : Type*} {X : ι → Type*} {mX : ∀ i, MeasurableSpace (X i)}
   (μ : (i : ι) → Measure (X i)) [hμ : ∀ i, IsProbabilityMeasure (μ i)]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- If we push the product measure forward by a reindexing equivalence, we get a product measure
 on the reindexed product in the sense that it coincides with `piContent μ` over
 measurable cylinders. See `infinitePi_map_piCongrLeft` for a general version. -/
@@ -282,8 +280,8 @@ theorem piContent_tendsto_zero {A : ℕ → Set (Π i, X i)} (A_mem : ∀ n, A n
     fun x i ↦ if hi : i ∈ u then x ⟨i, hi⟩ else Classical.ofNonempty
   -- `aux` is the obvious equivalence between `sₙ` and `tₙ`
   let aux n : t n ≃ s n :=
-    { toFun := fun i ↦ ⟨i.1.1, mem_preimage.1 i.2⟩
-      invFun := fun i ↦ ⟨⟨i.1, Set.mem_iUnion.2 ⟨n, i.2⟩⟩, mem_preimage.2 i.2⟩
+    { toFun := fun i ↦ ⟨i.val.val, mem_preimage.1 i.property⟩
+      invFun := fun i ↦ ⟨⟨i.val, Set.mem_iUnion.2 ⟨n, i.property⟩⟩, mem_preimage.2 i.property⟩
       left_inv := fun i ↦ by simp
       right_inv := fun i ↦ by simp }
   -- Finally `gₙ` is the equivalence between the product indexed by `tₙ` and the one indexed by `sₙ`
@@ -294,7 +292,7 @@ theorem piContent_tendsto_zero {A : ℕ → Set (Π i, X i)} (A_mem : ∀ n, A n
     ext x i
     simp only [Function.comp_apply, Finset.restrict,
       Equiv.piCongrLeft_apply, Equiv.coe_fn_symm_mk, f, aux, g, t]
-    rw [dif_pos (Set.mem_iUnion.2 ⟨n, i.2⟩)]
+    rw [dite_eq_left (Set.mem_iUnion.2 ⟨n, i.property⟩)]
   -- `Bₙ` is the same as `Aₙ` but in the product indexed by `u`
   let B n := f ⁻¹' (A n)
   -- `Tₙ` is the same as `Sₙ` but in the product indexed by `u`
@@ -365,7 +363,7 @@ theorem isProjectiveLimit_infinitePi :
     IsProjectiveLimit (infinitePi μ) (fun I : Finset ι ↦ (Measure.pi (fun i : I ↦ μ i))) := by
   intro I
   ext s hs
-  rw [map_apply (measurable_restrict I) hs, infinitePi, dif_pos hμ, AddContent.measure_eq,
+  rw [map_apply (measurable_restrict I) hs, infinitePi, dite_eq_left hμ, AddContent.measure_eq,
     ← cylinder, piContent_cylinder μ hs]
   · exact generateFrom_measurableCylinders.symm
   · exact cylinder_mem_measurableCylinders _ _ hs
@@ -381,24 +379,62 @@ instance : IsProbabilityMeasure (infinitePi μ) := by
   rw [← cylinder_univ ∅, cylinder, ← map_apply (measurable_restrict _) .univ,
     infinitePi_map_restrict, measure_univ]
 
-/-- To prove that a measure is equal to the product measure it is enough to check that it
+open MeasurableSpace in
+variable {μ} in
+private theorem eq_infinitePi_generateFrom_aux {ν : Measure (Π i, X i)}
+    {C : (i : ι) → Set (Set (X i))}
+    (hC1 : ∀ i, generateFrom (C i) = mX i) (hC2 : ∀ i, IsPiSystem (C i))
+    (hC3 : ∀ i, Set.univ ∈ C i)
+    (hν : ∀ s : Finset ι, ∀ t : (i : ι) → Set (X i),
+      (∀ i ∈ s, (t i) ∈ C i) → ν (Set.pi s t) = ∏ i ∈ s, μ i (t i)) :
+    ν = infinitePi μ := by
+  refine (isProjectiveLimit_infinitePi μ).unique ?_ |>.symm
+  refine fun s ↦ (pi_eq_generateFrom (C := fun i : s ↦ C i)
+    (by grind) (by grind) (fun i ↦ ⟨_, fun _ ↦ hC3 i, by simp, by simp [Set.iUnion_const]⟩)
+    fun t ht ↦ ?_).symm
+  classical
+  rw [Measure.map_apply, restrict_preimage_univ, hν, ← prod_attach, univ_eq_attach]
+  · grind
+  · simp_all
+  · fun_prop
+  · refine .univ_pi (fun _ ↦ ?_)
+    rw [← hC1]
+    exact measurableSet_generateFrom (ht _)
+
+open MeasurableSpace in
+variable {μ} in
+/-- To prove that a measure is equal to the product measure it is enough to check that
+it gives the same measure to measurable boxes whose sides are in generating `π`-systems. -/
+theorem eq_infinitePi_generateFrom {ν : Measure (Π i, X i)} {C : (i : ι) → Set (Set (X i))}
+    (hC1 : ∀ i, generateFrom (C i) = mX i) (hC2 : ∀ i, IsPiSystem (C i))
+    (hν : ∀ s : Finset ι, ∀ t : (i : ι) → Set (X i),
+      (∀ i ∈ s, (t i) ∈ C i) → ν (Set.pi s t) = ∏ i ∈ s, μ i (t i)) :
+    ν = infinitePi μ := by
+  refine eq_infinitePi_generateFrom_aux
+    (fun i ↦ le_antisymm ?_ ((hC1 i).symm.trans_le (generateFrom_mono (by simp))))
+    (fun i ↦ (hC2 i).insert_univ) (by simp) (fun s t ht ↦ ?_)
+  · refine generateFrom_le (fun t ht ↦ ?_)
+    · obtain rfl | ht := Set.mem_insert_iff.2 ht
+      · simp
+      · rw [← hC1]
+        exact measurableSet_generateFrom ht
+  · have : s.filter (t · = Set.univ) ⊆ s := by simp
+    classical
+    rw [← Finset.prod_sdiff this, ← hν]
+    · convert (mul_one _).symm using 3
+      · grind
+      · convert Finset.prod_const_one
+        simp_all
+    · grind
+
+/-- To prove that a measure is equal to the product measure it is enough to check that
 it gives the same measure to measurable boxes. -/
 theorem eq_infinitePi {ν : Measure (Π i, X i)}
     (hν : ∀ s : Finset ι, ∀ t : (i : ι) → Set (X i),
-      (∀ i, MeasurableSet (t i)) → ν (Set.pi s t) = ∏ i ∈ s, μ i (t i)) :
-    ν = infinitePi μ := by
-  refine (isProjectiveLimit_infinitePi μ).unique ?_ |>.symm
-  refine fun s ↦ (pi_eq fun t ht ↦ ?_).symm
-  classical
-  rw [Measure.map_apply, restrict_preimage_univ, hν, ← prod_attach, univ_eq_attach]
-  · congr with i
-    rw [dif_pos i.2]
-  any_goals fun_prop
-  · rintro i
-    split_ifs with hi
-    · exact ht ⟨i, hi⟩
-    · exact .univ
-  · exact .univ_pi ht
+      (∀ i ∈ s, MeasurableSet (t i)) → ν (Set.pi s t) = ∏ i ∈ s, μ i (t i)) :
+    ν = infinitePi μ :=
+  eq_infinitePi_generateFrom (fun _ ↦ MeasurableSpace.generateFrom_measurableSet)
+    (fun _ ↦ MeasurableSpace.isPiSystem_measurableSet) hν
 
 lemma infinitePi_pi {s : Finset ι} {t : (i : ι) → Set (X i)}
     (mt : ∀ i ∈ s, MeasurableSet (t i)) :
@@ -409,14 +445,33 @@ lemma infinitePi_pi {s : Finset ι} {t : (i : ι) → Set (X i)}
   rw [this, cylinder, ← map_apply, infinitePi_map_restrict, pi_pi]
   · rw [univ_eq_attach, prod_attach _ (fun i ↦ (μ i) (t i))]
   · exact measurable_restrict _
-  · exact .univ_pi fun i ↦ mt i.1 i.2
+  · exact .univ_pi fun i ↦ mt i.val i.property
+
+lemma infinitePi_prod_infinitePi {ν : (i : ι) → Measure (X i)} [∀ i, IsProbabilityMeasure (ν i)] :
+    ((infinitePi μ).prod (infinitePi ν)).map (fun p i ↦ (p.1 i, p.2 i)) =
+      infinitePi (fun i ↦ (μ i).prod (ν i)) := by
+  apply eq_infinitePi_generateFrom
+    (C := fun i ↦ Set.image2 (· ×ˢ ·) ({s : Set (X i) | MeasurableSet s})
+      ({s : Set (X i) | MeasurableSet s}))
+    (fun _ ↦ generateFrom_prod) (fun _ ↦ isPiSystem_prod) (fun s t ht ↦ ?_)
+  choose! u hu v hv ht using ht
+  have h1 : Set.pi s t = Set.pi s (fun i ↦ (u i) ×ˢ v i) := by grind
+  have h2 : (fun p i ↦ (p.1 i, p.2 i)) ⁻¹' (Set.pi s (fun i ↦ (u i) ×ˢ (v i))
+        : Set ((i : ι) → (X i × X i))) = (Set.pi s u) ×ˢ (Set.pi s v) := by grind
+  rw [map_apply (by fun_prop), h1, h2, prod_prod, infinitePi_pi _ hu, infinitePi_pi _ hv,
+    ← prod_mul_distrib]
+  · refine prod_congr rfl fun i hi ↦ ?_
+    rw [← ht i hi, ← prod_prod]
+  · refine .pi s.countable_toSet (fun i hi ↦ ?_)
+    rw [← ht i hi]
+    exact (hu i hi).prod (hv i hi)
 
 theorem infinitePi_map_restrict' {I : Set ι} :
-    (infinitePi μ).map I.restrict = infinitePi fun i : I ↦ μ i := by
+    (infinitePi μ).map I.domRestrict = infinitePi fun i : I ↦ μ i := by
   apply eq_infinitePi
   intro s t ht
   classical
-  rw [map_apply (by fun_prop), restrict_preimage, infinitePi_pi _ (by measurability)]
+  rw [map_apply (by fun_prop), domRestrict_preimage, infinitePi_pi _ (by measurability)]
   · simp
   · exact .pi s.countable_toSet (by measurability)
 
@@ -430,7 +485,7 @@ lemma infinitePi_pi_of_countable {s : Set ι} (hs : Countable s) {t : (i : ι) �
   · conv in ∏ _ ∈ _, _ =>
       rw [← infinitePi_pi _ (by measurability), ← infinitePi_map_restrict', map_apply
         (by fun_prop) (by apply MeasurableSet.pi (countable_toSet _) (by measurability)),
-        restrict_preimage]
+        domRestrict_preimage]
       simp only [coe_image, dite_eq_ite]
     have : s.pi t
       = ⋂ s' : Finset s,
@@ -445,7 +500,7 @@ lemma infinitePi_pi_of_countable {s : Set ι} (hs : Countable s) {t : (i : ι) �
       simpa using Set.pi_mono' (by simp) (Set.image_mono h)
     · exact ⟨{Nonempty.some s_ne}, by simp⟩
   · rw [ENNReal.tprod_eq_iInf_prod (by simp [prob_le_one])]
-    exact tendsto_atTop_iInf (prod_anti_set_of_le_one' (by simp [prob_le_one]))
+    exact tendsto_atTop_iInf (prod_anti_set_of_le_one (by simp [prob_le_one]))
 
 lemma infinitePi_pi_univ [Countable ι] {t : (i : ι) → Set (X i)}
     (mt : ∀ i : ι, MeasurableSet (t i)) :
@@ -463,7 +518,11 @@ lemma infinitePi_singleton_of_fintype [Fintype ι] [∀ i, MeasurableSingletonCl
     (f : ∀ i, X i) : infinitePi μ {f} = ∏ i, μ i {f i} := by simp
 
 @[simp] lemma infinitePi_dirac (f : ∀ i, X i) : infinitePi (fun i ↦ dirac (f i)) = dirac f :=
-  .symm <| eq_infinitePi _ <| by simp +contextual [MeasurableSet.pi, Finset.countable_toSet]
+  .symm <| eq_infinitePi _ <| by
+  intro s t ht
+  rw [dirac_apply', Set.indicator_pi_one_apply]
+  · exact Finset.prod_congr rfl fun i hi ↦ (by simp_all)
+  · exact .pi s.countable_toSet (by simpa)
 
 lemma _root_.measurePreserving_eval_infinitePi (i : ι) :
     MeasurePreserving (Function.eval i) (infinitePi μ) (μ i) where
@@ -483,15 +542,13 @@ lemma infinitePi_map_eval (i : ι) :
 lemma infinitePi_map_pi {Y : ι → Type*} [∀ i, MeasurableSpace (Y i)] {f : (i : ι) → X i → Y i}
     (hf : ∀ i, Measurable (f i)) :
     (infinitePi μ).map (fun x i ↦ f i (x i)) = infinitePi (fun i ↦ (μ i).map (f i)) := by
-  have (i : ι) : IsProbabilityMeasure ((μ i).map (f i)) :=
-    isProbabilityMeasure_map (hf i).aemeasurable
   refine eq_infinitePi _ fun s t ht ↦ ?_
-  rw [map_apply (by fun_prop) (.pi s.countable_toSet fun _ _ ↦ ht _)]
+  rw [map_apply (by fun_prop) (.pi s.countable_toSet (by simpa))]
   have : (fun (x : Π i, X i) i ↦ f i (x i)) ⁻¹' ((s : Set ι).pi t) =
       (s : Set ι).pi (fun i ↦ (f i) ⁻¹' (t i)) := by ext x; simp
-  rw [this, infinitePi_pi _ (fun i _ ↦ hf i (ht i))]
+  rw [this, infinitePi_pi _ (fun i hi ↦ hf i (ht i hi))]
   congr! with i hi
-  rw [map_apply (by fun_prop) (ht i)]
+  rw [map_apply (by fun_prop) (ht i hi)]
 
 /-- If we push the product measure forward by a reindexing equivalence, we get a product measure
 on the reindexed product. -/
@@ -528,10 +585,10 @@ lemma infinitePi_map_piCurry_symm :
   apply eq_infinitePi
   intro s t ht
   classical
-  rw [map_apply (by fun_prop) (.pi (countable_toSet _) fun _ _ ↦ ht _),
+  rw [map_apply (by fun_prop) (.pi (countable_toSet _) (by simpa)),
     ← Finset.sigma_image_fst_preimage_mk s, coe_piCurry_symm, Finset.coe_sigma,
     Set.uncurry_preimage_sigma_pi, infinitePi_pi, Finset.prod_sigma]
-  · exact Finset.prod_congr rfl (fun _ _ ↦ infinitePi_pi _ fun _ _ ↦ ht _)
+  · exact Finset.prod_congr rfl (fun i hi ↦ infinitePi_pi _ (by simp_all))
   · simp only [mem_image, Sigma.exists, exists_and_right, exists_eq_right, forall_exists_index]
     exact fun i j hij ↦ MeasurableSet.pi (countable_toSet _) fun k hk ↦ by simp_all
 

@@ -16,6 +16,7 @@ This file contains theorems about the center and centralizer of a subalgebra.
 ## Main results
 
 Let `R` be a commutative ring and `A` and `B` two `R`-algebras.
+
 - `Subalgebra.centralizer_sup`: if `S` and `T` are subalgebras of `A`, then the centralizer of
   `S ⊔ T` is the intersection of the centralizer of `S` and the centralizer of `T`.
 - `Subalgebra.centralizer_range_includeLeft_eq_center_tensorProduct`: if `B` is free as a module,
@@ -69,7 +70,6 @@ lemma centralizer_coe_image_includeLeft_eq_center_tensorProduct
       (Algebra.TensorProduct.includeLeft (S := R) '' S) =
     (Algebra.TensorProduct.map (Subalgebra.centralizer R (S : Set A)).val
       (AlgHom.id R B)).range := by
-  classical
   ext w
   constructor
   · intro hw
@@ -92,10 +92,9 @@ lemma centralizer_coe_image_includeLeft_eq_center_tensorProduct
   · rintro ⟨w, rfl⟩
     rw [Subalgebra.mem_centralizer_iff]
     rintro _ ⟨x, hx, rfl⟩
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | tmul b c =>
-      simp [Subalgebra.mem_centralizer_iff _ |>.1 b.2 x hx]
+      simp [Subalgebra.mem_centralizer_iff _ |>.1 b.property x hx]
     | add y z hy hz => rw [map_add, mul_add, hy, hz, add_mul]
 
 /--
@@ -111,7 +110,7 @@ lemma centralizer_coe_image_includeRight_eq_center_tensorProduct
       (Subalgebra.centralizer R (S : Set B)).val).range := by
   have eq1 := centralizer_coe_image_includeLeft_eq_center_tensorProduct R B A S
   apply_fun Subalgebra.comap (Algebra.TensorProduct.comm R A B).toAlgHom at eq1
-  convert! eq1
+  convert eq1
   · ext x
     simpa [mem_centralizer_iff] using
       ⟨fun h b hb ↦ (Algebra.TensorProduct.comm R A B).symm.injective <| by aesop, fun h b hb ↦

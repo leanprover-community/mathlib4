@@ -26,6 +26,7 @@ in $M$ is trivial.
 The equational criterion for flatness can be stated in the following form
 (`Module.Flat.iff_forall_exists_factorization`). Let $M$ be an $R$-module. Then the following two
 conditions are equivalent:
+
 * $M$ is flat.
 * For finite free modules $R^l$, all elements $f \in R^l$, and all linear maps
   $x \colon R^l \to M$ such that $x(f) = 0$, there exist a finite free module $R^k$ and
@@ -51,7 +52,6 @@ every finitely presented flat module is projective (`Module.Flat.projective_of_f
 
 * [Stacks: Flat modules and flat ring maps](https://stacks.math.columbia.edu/tag/00H9)
 * [Stacks: Characterizing flatness](https://stacks.math.columbia.edu/tag/058C)
-
 -/
 
 public section
@@ -104,6 +104,7 @@ variable (R M) in
 /-- **Equational criterion for flatness**, combined form.
 
 Let $M$ be a module over a commutative ring $R$. The following are equivalent:
+
 * $M$ is flat.
 * For all ideals $I \subseteq R$, the map $I \otimes M \to M$ is injective.
 * Every $\sum_i f_i \otimes x_i$ that vanishes in $R \otimes M$ vanishes trivially.
@@ -123,7 +124,6 @@ theorem tfae_equational_criterion : List.TFAE [
     ∀ {l : ℕ} {f : Fin l →₀ R} {x : (Fin l →₀ R) →ₗ[R] M}, x f = 0 →
       ∃ (k : ℕ) (a : (Fin l →₀ R) →ₗ[R] (Fin k →₀ R)) (y : (Fin k →₀ R) →ₗ[R] M),
         x = y ∘ₗ a ∧ a f = 0] := by
-  classical
   tfae_have 1 ↔ 2 := iff_rTensor_injective'
   tfae_have 3 ↔ 2 := forall_vanishesTrivially_iff_forall_rTensor_injective R
   tfae_have 3 ↔ 4 := by
@@ -157,11 +157,11 @@ theorem tfae_equational_criterion : List.TFAE [
     obtain ⟨k, a', y', ha'y', ha'⟩ := h₅ this
     refine ⟨k, fun i ↦ a' (single i 1), fun j ↦ y' (single j 1), fun i ↦ ?_, fun j ↦ ?_⟩
     · simpa [x', ← map_smul, ← map_sum, smul_single] using
-        LinearMap.congr_fun ha'y' (Finsupp.single i 1)
+        congr($ha'y' (.single i 1))
     · simp_rw [← smul_eq_mul, ← Finsupp.smul_apply, ← map_smul, ← finsetSum_apply, ← map_sum,
         smul_single, smul_eq_mul, mul_one,
         ← (fun _ ↦ equivFunOnFinite_symm_apply_apply _ _ : ∀ x, f' x = f x), univ_sum_single]
-      simpa using DFunLike.congr_fun ha' j
+      simpa using congr($ha' j)
   tfae_finish
 
 /-- **Equational criterion for flatness**:
@@ -169,7 +169,7 @@ a module $M$ is flat if and only if every relation $\sum_i f_i x_i = 0$ in $M$ i
 @[stacks 00HK]
 theorem iff_forall_isTrivialRelation : Flat R M ↔ ∀ {l : ℕ} {f : Fin l → R} {x : Fin l → M},
     ∑ i, f i • x i = 0 → IsTrivialRelation f x :=
-  (tfae_equational_criterion R M).out 0 3
+  (tfae_equational_criterion R M).out 1 4
 
 /-- **Equational criterion for flatness**, forward direction.
 
@@ -198,7 +198,7 @@ $y \colon R^k \to M$ such that $x = y \circ a$ and $a(f) = 0$. -/
 theorem iff_forall_exists_factorization : Flat R M ↔
     ∀ {l : ℕ} {f : Fin l →₀ R} {x : (Fin l →₀ R) →ₗ[R] M}, x f = 0 →
       ∃ (k : ℕ) (a : (Fin l →₀ R) →ₗ[R] (Fin k →₀ R)) (y : (Fin k →₀ R) →ₗ[R] M),
-        x = y ∘ₗ a ∧ a f = 0 := (tfae_equational_criterion R M).out 0 4
+        x = y ∘ₗ a ∧ a f = 0 := (tfae_equational_criterion R M).out 1 5
 
 /-- **Equational criterion for flatness**, backward direction, alternate form.
 
@@ -236,7 +236,7 @@ private theorem exists_factorization_of_comp_eq_zero_of_free_aux [Flat R M] {K :
       (y : (Fin k →₀ R) →ₗ[R] M), x = y ∘ₗ a ∧ K' ≤ LinearMap.ker (a ∘ₗ f) := by
     induction K', hK' using Submodule.fg_induction generalizing n with
     | singleton k =>
-      have : x (f k) = 0 := by simpa using LinearMap.congr_fun h k
+      have : x (f k) = 0 := by simpa using congr($h k)
       simpa using exists_factorization_of_apply_eq_zero_of_free this
     | sup K₁ K₂ _ _ ih₁ ih₂ =>
       obtain ⟨k₁, a₁, y₁, rfl, ha₁⟩ := ih₁ h
@@ -272,7 +272,7 @@ theorem exists_factorization_of_finitePresentation [Flat R M] {P : Type*} [AddCo
     [Module R P] [FinitePresentation R P] (h₁ : P →ₗ[R] M) :
     ∃ (k : ℕ) (h₂ : P →ₗ[R] (Fin k →₀ R)) (h₃ : (Fin k →₀ R) →ₗ[R] M), h₁ = h₃ ∘ₗ h₂ := by
   have ⟨_, K, ϕ, hK⟩ := FinitePresentation.exists_fin R P
-  haveI : Module.Finite R K := .of_fg hK
+  have : Module.Finite R K := .of_fg hK
   have : (h₁ ∘ₗ ϕ.symm ∘ₗ K.mkQ) ∘ₗ K.subtype = 0 := by
     simp_rw [comp_assoc, (LinearMap.exact_subtype_mkQ K).linearMap_comp_eq_zero, comp_zero]
   obtain ⟨k, a, y, hay, ha⟩ := exists_factorization_of_comp_eq_zero_of_free this
@@ -280,9 +280,6 @@ theorem exists_factorization_of_finitePresentation [Flat R M] {P : Type*} [AddCo
   apply (cancel_right ϕ.symm.surjective).mp
   apply (cancel_right K.mkQ_surjective).mp
   simpa [comp_assoc]
-
-@[deprecated (since := "2026-05-23")]
-alias exists_factorization_of_isFinitelyPresented := exists_factorization_of_finitePresentation
 
 @[stacks 00NX "(1) → (2)"]
 theorem projective_of_finitePresentation [Flat R M] [FinitePresentation R M] : Projective R M :=

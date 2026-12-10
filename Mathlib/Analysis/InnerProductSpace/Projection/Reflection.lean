@@ -7,6 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
+import Mathlib.Analysis.Normed.Group.RadialFunction
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reflection
 
@@ -39,6 +44,7 @@ def reflectionLinearEquiv : E ≃ₗ[𝕜] E :=
     (2 • (K.starProjection.toLinearMap) - LinearMap.id) fun x => by
     simp [two_smul, starProjection_eq_self_iff.mpr]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Reflection in a complete subspace of an inner product space.  The word "reflection" is
 sometimes understood to mean specifically reflection in a codimension-one subspace, and sometimes
 more generally to cover operations such as reflection in a point.  The definition here, of
@@ -50,7 +56,7 @@ def reflection : E ≃ₗᵢ[𝕜] E :=
       intro x
       let w : K := K.orthogonalProjectionOnto x
       let v := x - w
-      have : ⟪v, w⟫ = 0 := starProjection_inner_eq_zero x w w.2
+      have : ⟪v, w⟫ = 0 := starProjection_inner_eq_zero x w w.property
       convert norm_sub_eq_norm_add this
       · dsimp [reflectionLinearEquiv, v, w]
         abel
@@ -93,6 +99,7 @@ theorem reflection_trans_reflection :
 @[simp]
 theorem reflection_mul_reflection : K.reflection * K.reflection = 1 :=
   reflection_trans_reflection _
+
 theorem reflection_orthogonal_apply (v : E) : Kᗮ.reflection v = -K.reflection v := by
   simp [reflection_apply]; abel
 
@@ -144,6 +151,35 @@ theorem reflection_mem_subspace_orthogonal_precomplement_eq_neg {v : E}
     (hv : v ∈ K) : Kᗮ.reflection v = -v :=
   reflection_mem_subspace_orthogonalComplement_eq_neg (K.le_orthogonal_orthogonal hv)
 
+variable (K) in
+/-- The reflection in `K` preserves `K`. -/
+@[simp]
+theorem mem_invtSubmodule_reflection : K ∈ Module.End.invtSubmodule K.reflection.toLinearMap :=
+  fun _ hx ↦ by simpa [reflection_mem_subspace_eq_self hx] using hx
+
+variable (K) in
+/-- The reflection in `K` preserves `Kᗮ`. -/
+@[simp]
+theorem orthogonalComplement_mem_invtSubmodule_reflection :
+    Kᗮ ∈ Module.End.invtSubmodule K.reflection.toLinearMap :=
+  fun _ hx ↦ by simpa [reflection_mem_subspace_orthogonalComplement_eq_neg hx] using hx
+
+variable (K) in
+/-- The restriction of the reflection in `K` to `K` is the identity. -/
+@[simp]
+theorem restrict_reflection_eq_id :
+    K.reflection.toLinearMap.restrict (mem_invtSubmodule_reflection K) = .id :=
+  LinearMap.ext fun ⟨_, hx⟩ ↦ Subtype.ext (reflection_mem_subspace_eq_self hx)
+
+variable (K) in
+/-- The restriction of the reflection in `K` to `Kᗮ` is minus the identity. -/
+@[simp]
+theorem restrict_reflection_orthogonalComplement_eq_neg_id :
+    K.reflection.toLinearMap.restrict (p := Kᗮ) (q := Kᗮ)
+      (orthogonalComplement_mem_invtSubmodule_reflection K) = -.id :=
+  LinearMap.ext fun ⟨_, hx⟩ ↦
+    Subtype.ext (reflection_mem_subspace_orthogonalComplement_eq_neg hx)
+
 /-- The reflection in `(𝕜 ∙ v)ᗮ` of `v` is `-v`. -/
 theorem reflection_orthogonalComplement_singleton_eq_neg (v : E) : reflection (𝕜 ∙ v)ᗮ v = -v :=
   reflection_mem_subspace_orthogonal_precomplement_eq_neg (Submodule.mem_span_singleton_self v)
@@ -156,15 +192,23 @@ theorem reflection_sub {v w : F} (h : ‖v‖ = ‖w‖) : reflection (ℝ ∙ (
   have h₁ : R (v - w) = -(v - w) := reflection_orthogonalComplement_singleton_eq_neg (v - w)
   have h₂ : R (v + w) = v + w := by
     apply reflection_mem_subspace_eq_self
-    rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
-    rw [real_inner_add_sub_eq_zero_iff]
-    exact h
-  convert! congr_arg₂ (· + ·) h₂ h₁ using 1
-  · simp
-  · abel
+    rwa [Submodule.mem_orthogonal_singleton_iff_inner_left, real_inner_add_sub_eq_zero_iff]
+  grind
 
 end reflection
 
 end Submodule
+
+namespace Function
+
+variable {E F : Type*}
+
+lemma isRadial_iff_comp_linearIsometryEquiv [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : E → F) : f.IsRadial ↔ ∀ g : E ≃ₗᵢ[ℝ] E, f ∘ g = f := by
+  refine ⟨fun hf g ↦ hf.comp_isometry g.isometry (by simp), fun h x y hxy ↦ ?_⟩
+  specialize h (ℝ ∙ (x - y))ᗮ.reflection
+  rw [← Submodule.reflection_sub hxy, ← f.comp_apply (g := (ℝ ∙ (x - y))ᗮ.reflection), h]
+
+end Function
 
 end

@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Group.End
 # Interaction between actions and endomorphisms/automorphisms
 
 This file provides two things:
+
 * The tautological actions by endomorphisms/automorphisms on their base type.
 * An action by a monoid/group on a type is the same as a hom from the monoid/group to
   endomorphisms/automorphisms of the type.
@@ -28,7 +29,7 @@ assert_not_exists MonoidWithZero
 
 open Function (Injective Surjective)
 
-variable {G M N A α : Type*}
+variable {G M A α : Type*}
 
 /-! ### Tautological actions -/
 
@@ -39,6 +40,7 @@ namespace Function.End
 /-- The tautological action by `Function.End α` on `α`.
 
 This is generalized to bundled endomorphisms by:
+
 * `Equiv.Perm.applyMulAction`
 * `AddMonoid.End.applyDistribMulAction`
 * `AddMonoid.End.applyModule`
@@ -54,7 +56,7 @@ This is generalized to bundled endomorphisms by:
 * `RelIso.applyMulAction`
 -/
 instance applyMulAction : MulAction (Function.End α) α where
-  smul := (· <| ·)
+  smul := (· ·)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
@@ -110,7 +112,7 @@ variable [Monoid M]
 /-- The tautological action by `MulAut M` on `M`. -/
 @[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulAction : MulAction (MulAut M) M where
-  smul := (· <| ·)
+  smul := (· ·)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
@@ -129,16 +131,6 @@ instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
 instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul := MulEquiv.ext
 
 end MulAut
-
-/-! #### Tautological action by `AddAut` -/
-
-namespace AddAut
-variable [AddMonoid M]
-
-@[deprecated (since := "2026-05-26")] alias smul_def := AddAut.vadd_def
-@[deprecated (since := "2026-05-26")] alias apply_faithfulSMul := apply_faithfulVAdd
-
-end AddAut
 
 /-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
@@ -190,6 +182,7 @@ lemma MulAction.coe_toPermHom :
     ⇑(MulAction.toPermHom G α) = MulAction.toPerm :=
   rfl
 
+@[to_additive]
 lemma MulAction.toPerm_one :
     (MulAction.toPerm (1 : G)) = (1 : Equiv.Perm α) := by
   aesop
@@ -201,16 +194,12 @@ variable (G α) [AddGroup G] [AddAction G α]
 
 /-- Given an action of an additive group `G` on a set `α`, each `g : G` defines a permutation of
 `α`. -/
-@[simps!]
+@[simps! apply]
 def AddAction.toPermHom : G →+ Additive (Equiv.Perm α) := (MulAction.toPermHom ..).toAdditiveRight
 
 lemma AddAction.coe_toPermHom :
     ⇑(AddAction.toPermHom G α) = AddAction.toPerm :=
   rfl
-
-theorem AddAction.toPerm_zero :
-    (AddAction.toPerm (0 : G)) = (1 : Equiv.Perm α) := by
-  aesop
 
 end AddGroup
 

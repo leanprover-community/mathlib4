@@ -10,6 +10,11 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finsupp.Single
 
+import Mathlib.Algebra.Group.Pi.Torsion
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive monoid structure on `ι →₀ M`
 -/
@@ -70,7 +75,7 @@ instance instAddZeroClass : AddZeroClass (ι →₀ M) :=
   fast_instance% DFunLike.coe_injective.addZeroClass _ coe_zero coe_add
 
 instance instIsLeftCancelAdd [IsLeftCancelAdd M] : IsLeftCancelAdd (ι →₀ M) where
-  add_left_cancel _ _ _ h := ext fun x => add_left_cancel <| DFunLike.congr_fun h x
+  add_left_cancel _ _ _ h := ext fun x => add_left_cancel congr($h x)
 
 /-- When ι is finite and M is an AddMonoid,
   then Finsupp.equivFunOnFinite gives an AddEquiv -/
@@ -79,7 +84,7 @@ noncomputable def addEquivFunOnFinite {ι : Type*} [Finite ι] :
   __ := Finsupp.equivFunOnFinite
   map_add' _ _ := rfl
 
-/-- If `M` is the trivial monoid, then the monoid of finitely supported functions `ι →₀ M` is
+/-- If `M` is the trivial monoid, then the monoid of finitely supported functions `ι →₀ M`
 is isomorphic to `M`. -/
 @[simps! apply symm_apply]
 noncomputable def uniqueAddEquiv (i : ι) [Subsingleton ι] : (ι →₀ M) ≃+ M where
@@ -90,15 +95,8 @@ noncomputable def uniqueAddEquiv (i : ι) [Subsingleton ι] : (ι →₀ M) ≃+
 @[simp↓ high] lemma uniqueAddEquiv_symm_apply_apply (i : ι) [Subsingleton ι] (m : M) (j : ι) :
     (uniqueAddEquiv i).symm m j = m := by simp [Subsingleton.elim j i]
 
-/-- If `M` is the trivial monoid, then the monoid of finitely supported functions `ι →₀ M` is
-is isomorphic to `M`. -/
-@[simps!, deprecated uniqueAddEquiv (since := "2026-05-06")]
-noncomputable def _root_.AddEquiv.finsuppUnique {ι : Type*} [Unique ι] : (ι →₀ M) ≃+ M where
-  toEquiv := .finsuppUnique
-  map_add' _ _ := rfl
-
 instance instIsRightCancelAdd [IsRightCancelAdd M] : IsRightCancelAdd (ι →₀ M) where
-  add_right_cancel _ _ _ h := ext fun x => add_right_cancel <| DFunLike.congr_fun h x
+  add_right_cancel _ _ _ h := ext fun x => add_right_cancel congr($h x)
 
 instance instIsCancelAdd [IsCancelAdd M] : IsCancelAdd (ι →₀ M) where
 
@@ -137,7 +135,7 @@ def embDomain.addMonoidHom (f : ι ↪ F) : (ι →₀ M) →+ F →₀ M where
     by_cases h : b ∈ Set.range f
     · rcases h with ⟨a, rfl⟩
       simp
-    · simp only [coe_add, Pi.add_apply, embDomain_notin_range _ _ _ h, add_zero]
+    · simp only [coe_add, Pi.add_apply, embDomain_of_notMem_range _ _ _ h, add_zero]
 
 @[simp]
 lemma embDomain_add (f : ι ↪ F) (v w : ι →₀ M) :
@@ -145,7 +143,7 @@ lemma embDomain_add (f : ι ↪ F) (v w : ι →₀ M) :
 
 @[simp]
 lemma single_add (a : ι) (b₁ b₂ : M) : single a (b₁ + b₂) = single a b₁ + single a b₂ :=
-  (zipWith_single_single _ _ _ _ _).symm
+  (zipWith_single_single ..).symm
 
 lemma single_add_apply (a : ι) (m₁ m₂ : M) (b : ι) :
     single a (m₁ + m₂) b = single a m₁ b + single a m₂ b := by simp
@@ -175,10 +173,6 @@ lemma support_single_add_single_subset [DecidableEq ι] {f₁ f₂ : ι} {g₁ g
     (single f₁ g₁ + single f₂ g₂).support ⊆ {f₁, f₂} := by
   refine subset_trans Finsupp.support_add <| union_subset_iff.mpr ⟨?_, ?_⟩ <;>
   exact subset_trans Finsupp.support_single_subset (by simp)
-
-@[deprecated uniqueAddEquiv_symm_apply (since := "2026-05-06")]
-lemma _root_.AddEquiv.finsuppUnique_symm {M : Type*} [AddZeroClass M] (d : M) :
-    AddEquiv.finsuppUnique.symm d = single () d := by ext; simp [AddEquiv.finsuppUnique]
 
 theorem addCommute_iff_inter [DecidableEq ι] {f g : ι →₀ M} :
     AddCommute f g ↔ ∀ x ∈ f.support ∩ g.support, AddCommute (f x) (g x) where
@@ -269,7 +263,6 @@ protected lemma induction {motive : (ι →₀ M) → Prop} (f : ι →₀ M) (z
 lemma induction₂ {motive : (ι →₀ M) → Prop} (f : ι →₀ M) (zero : motive 0)
     (add_single : ∀ (a b) (f : ι →₀ M),
       a ∉ f.support → b ≠ 0 → motive f → motive (f + single a b)) : motive f := by
-  classical
   refine f.induction zero ?_
   convert! add_single using 7
   apply (addCommute_of_disjoint _).eq
@@ -315,7 +308,6 @@ The lemma `induction_on_max` swaps the argument order in the sum. -/
 lemma induction_on_max₂ (f : ι →₀ M) (zero : motive 0)
     (add_single : ∀ a b (f : ι →₀ M), (∀ c ∈ f.support, c < a) → b ≠ 0 →
       motive f → motive (f + single a b)) : motive f := by
-  classical
   refine f.induction_on_max zero ?_
   convert! add_single using 7 with _ _ _ H
   have := fun c hc ↦ (H c hc).ne
@@ -341,7 +333,7 @@ variable [AddMonoid M]
 unless `F i`'s addition is commutative. -/
 instance instNatSMul : SMul ℕ (ι →₀ M) where smul n v := v.mapRange (n • ·) (nsmul_zero _)
 
-@[simp, norm_cast] lemma coe_nsmul (n : ℕ) (f : ι →₀ M) : ⇑(n • f) = n • ⇑f := rfl
+lemma coe_nsmul (n : ℕ) (f : ι →₀ M) : ⇑(n • f) = n • ⇑f := rfl
 
 lemma nsmul_apply (n : ℕ) (f : ι →₀ M) (x : ι) : (n • f) x = n • f x := rfl
 
@@ -350,6 +342,9 @@ instance instAddMonoid : AddMonoid (ι →₀ M) :=
 
 instance instIsAddTorsionFree [IsAddTorsionFree M] : IsAddTorsionFree (ι →₀ M) :=
   DFunLike.coe_injective.isAddTorsionFree coeFnAddHom
+
+instance [HasUniqueDiv M] : HasUniqueDiv (ι →₀ M) :=
+  DFunLike.coe_injective.hasUniqueDiv coeFnAddHom
 
 end AddMonoid
 
@@ -364,7 +359,7 @@ lemma single_add_single_eq_single_add_single {k l m n : ι} {u v : M} (hu : u �
     single k u + single l v = single m u + single n v ↔
       (k = m ∧ l = n) ∨ (u = v ∧ k = n ∧ l = m) ∨ (u + v = 0 ∧ k = l ∧ m = n) := by
   classical
-    simp_rw [DFunLike.ext_iff, coe_add, single_eq_pi_single, ← funext_iff]
+    simp_rw [DFunLike.ext_iff, coe_add, coe_single, ← funext_iff]
     exact Pi.single_add_single_eq_single_add_single hu hv
 
 /-- Composition with a fixed additive homomorphism is itself an additive homomorphism on functions.
@@ -439,7 +434,7 @@ lemma mapRange_sub [SubNegZeroMonoid G] [SubNegZeroMonoid H] {f : G → H} {hf :
   ext fun _ => by simp only [hf', sub_apply, mapRange_apply]
 
 section AddGroup
-variable [AddGroup G] {p : ι → Prop} {v v' : ι →₀ G}
+variable [AddGroup G] {v : ι →₀ G}
 
 lemma mapRange_neg' [SubtractionMonoid H] [FunLike F G H] [AddMonoidHomClass F G H]
     {f : F} (v : ι →₀ G) :
@@ -464,7 +459,7 @@ instance instAddGroup : AddGroup (ι →₀ G) :=
 lemma support_neg (f : ι →₀ G) : support (-f) = support f :=
   Finset.Subset.antisymm support_mapRange
     (calc
-      support f = support (- -f) := congr_arg support (neg_neg _).symm
+      support f = support (- -f) := congr(support $((neg_neg _).symm))
       _ ⊆ support (-f) := support_mapRange)
 
 lemma support_sub [DecidableEq ι] {f g : ι →₀ G} : support (f - g) ⊆ support f ∪ support g := by

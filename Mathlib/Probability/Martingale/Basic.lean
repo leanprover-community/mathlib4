@@ -33,13 +33,11 @@ with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 
 * `MeasureTheory.martingale_condExp f ℱ μ`: the sequence `fun i => μ[f | ℱ i]` is a
   martingale with respect to `ℱ` and `μ`.
-
 -/
 
 @[expose] public section
 
-
-open TopologicalSpace Filter
+open Filter
 
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
 
@@ -179,9 +177,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ)
     (hg : Supermartingale g ℱ μ) : Supermartingale (f + g) ℱ μ := by
   refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
   refine (condExp_add (hf.integrable j) (hg.integrable j) _).le.trans ?_
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+  exact (hf.2.1 i j hij).add_le_add (hg.2.1 i j hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E]
     (hf : Supermartingale f ℱ μ) (hg : Martingale g ℱ μ) : Supermartingale (f + g) ℱ μ :=
@@ -224,9 +220,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Submartingale g ℱ μ) : Submartingale (f + g) ℱ μ := by
   refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
   refine EventuallyLE.trans ?_ (condExp_add (hf.integrable j) (hg.integrable j) _).symm.le
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+  exact (hf.2.1 i j hij).add_le_add (hg.2.1 i j hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Martingale g ℱ μ) : Submartingale (f + g) ℱ μ :=
@@ -254,7 +248,7 @@ theorem sub_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ
     (hg : Martingale g ℱ μ) : Submartingale (f - g) ℱ μ :=
   hf.sub_supermartingale hg.supermartingale
 
-protected theorem sup [Lattice E] [ContinuousSup E] [HasSolidNorm E] [IsOrderedAddMonoid E]
+protected theorem sup [Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E]
     [IsOrderedModule ℝ E] {f g : ι → Ω → E} (hf : Submartingale f ℱ μ)
     (hg : Submartingale g ℱ μ) :
     Submartingale (f ⊔ g) ℱ μ := by
@@ -269,7 +263,7 @@ protected theorem sup [Lattice E] [ContinuousSup E] [HasSolidNorm E] [IsOrderedA
       (condExp_mono (hg.integrable _) (Integrable.sup (hf.integrable j) (hg.integrable j))
         (Eventually.of_forall fun x => le_sup_right))
 
-protected theorem pos [Lattice E] [ContinuousSup E] [HasSolidNorm E] [IsOrderedAddMonoid E]
+protected theorem pos [Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E]
     [IsOrderedModule ℝ E] {f : ι → Ω → E} (hf : Submartingale f ℱ μ) :
     Submartingale (f⁺) ℱ μ :=
   hf.sup (martingale_zero _ _ _).submartingale
@@ -460,7 +454,7 @@ theorem Submartingale.zero_le_of_predictable [SigmaFiniteFiltration μ 𝒢] {f 
   | zero => rfl
   | succ k ih =>
     exact ih.trans ((hfmgle.2.1 k (k + 1) k.le_succ).trans_eq <| Germ.coe_eq.mp <|
-    congr_arg Germ.ofFun <| condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _) <| hfmgle.integrable _)
+    congr($(condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _) <| hfmgle.integrable _)))
 
 /-- A predictable supermartingale is a.e. less than or equal to its initial state. -/
 theorem Supermartingale.le_zero_of_predictable [SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
@@ -469,8 +463,8 @@ theorem Supermartingale.le_zero_of_predictable [SigmaFiniteFiltration μ 𝒢] {
   induction n with
   | zero => rfl
   | succ k ih =>
-    exact ((Germ.coe_eq.mp <| congr_arg Germ.ofFun <| condExp_of_stronglyMeasurable (𝒢.le _)
-      (hfadp _) <| hfmgle.integrable _).symm.trans_le (hfmgle.2.1 k (k + 1) k.le_succ)).trans ih
+    exact ((Germ.coe_eq.mp <| congr(Germ.ofFun $(condExp_of_stronglyMeasurable (𝒢.le _)
+      (hfadp _) <| hfmgle.integrable _))).symm.trans_le (hfmgle.2.1 k (k + 1) k.le_succ)).trans ih
 
 end Preorder
 
@@ -517,8 +511,8 @@ theorem Martingale.eq_zero_of_predictable [CompleteSpace E] [SigmaFiniteFiltrati
   induction n with
   | zero => rfl
   | succ k ih =>
-    exact ((Germ.coe_eq.mp (congr_arg Germ.ofFun <| condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _)
-      (hfmgle.integrable _))).symm.trans (hfmgle.2 k (k + 1) k.le_succ)).trans ih
+    exact ((Germ.coe_eq.mp congr(Germ.ofFun $(condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _)
+      (hfmgle.integrable _)))).symm.trans (hfmgle.2 k (k + 1) k.le_succ)).trans ih
 
 section IsStronglyPredictable
 
@@ -547,7 +541,7 @@ end IsStronglyPredictable
 namespace Submartingale
 
 protected theorem integrable_stoppedValue [LE E] {f : ℕ → Ω → E} (hf : Submartingale f 𝒢 μ)
-    {τ : Ω → ℕ∞} (hτ : IsStoppingTime 𝒢 τ) {N : ℕ} (hbdd : ∀ ω, τ ω ≤ N) :
+    {τ : Ω → WithTop ℕ} (hτ : IsStoppingTime 𝒢 τ) {N : ℕ} (hbdd : ∀ ω, τ ω ≤ N) :
     Integrable (stoppedValue f τ) μ :=
   integrable_stoppedValue ℕ hτ hf.integrable hbdd
 

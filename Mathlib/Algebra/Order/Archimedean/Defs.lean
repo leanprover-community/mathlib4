@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Group.OrderIso
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions of Archimedean monoids
 
@@ -48,7 +51,7 @@ variable [CommMonoid R] [PartialOrder R] [MulLeftStrictMono R] [MulArchimedean R
 @[to_additive]
 theorem exists_lt_pow {a : R} (ha : 1 < a) (b : R) : ∃ n : ℕ, b < a ^ n :=
   let ⟨k, hk⟩ := MulArchimedean.arch b ha
-  ⟨k + 1, hk.trans_lt <| pow_lt_pow_right' ha k.lt_succ_self⟩
+  ⟨k + 1, hk.trans_lt <| pow_lt_pow_right ha k.lt_succ_self⟩
 
 end OrderedMonoid
 
@@ -57,7 +60,7 @@ variable [CommGroup R] [LinearOrder R] [IsOrderedMonoid R] [MulArchimedean R]
 
 @[to_additive]
 theorem exists_pow_lt {a : R} (ha : a < 1) (b : R) : ∃ n : ℕ, a ^ n < b :=
-  (exists_lt_pow (one_lt_inv'.mpr ha) b⁻¹).imp <| by simp
+  (exists_lt_pow (one_lt_inv.mpr ha) b⁻¹).imp <| by simp
 
 end OrderedGroup
 
@@ -71,7 +74,7 @@ theorem exists_nat_ge (x : R) : ∃ n : ℕ, x ≤ n := by
 end OrderedSemiring
 
 section StrictOrderedSemiring
-variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] {y : R}
+variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R]
 
 theorem exists_nat_gt (x : R) : ∃ n : ℕ, x < n :=
   (exists_lt_nsmul zero_lt_one x).imp fun n hn ↦ by rwa [← nsmul_one]

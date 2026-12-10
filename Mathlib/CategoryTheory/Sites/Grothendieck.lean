@@ -5,11 +5,9 @@ Authors: Bhavik Mehta, Edward Ayers
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Sieves
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
-public import Mathlib.CategoryTheory.Category.Preorder
+public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 public import Mathlib.Order.Copy
-public import Mathlib.Data.Set.Subsingleton
 
 /-!
 # Grothendieck topologies
@@ -20,6 +18,7 @@ certain closure conditions.
 
 Alternate versions of the axioms (in arrow form) are also described.
 Two explicit examples of Grothendieck topologies are given:
+
 * The dense topology
 * The atomic topology
 
@@ -53,12 +52,9 @@ between Grothendieck topoi and left exact reflective subcategories of presheaf t
 
 @[expose] public section
 
-
 universe v₁ u₁ v u
 
 namespace CategoryTheory
-
-open Category
 
 variable (C : Type u) [Category.{v} C]
 
@@ -89,6 +85,7 @@ structure GrothendieckTopology where
 
 namespace GrothendieckTopology
 
+@[macro_inline]
 instance : DFunLike (GrothendieckTopology C) C (fun X ↦ Set (Sieve X)) where
   coe J X := sieves J X
   coe_injective J₁ J₂ h := by cases J₁; cases J₂; congr
@@ -124,7 +121,7 @@ variable {J} in
 lemma pullback_mem_iff_of_isIso {i : X ⟶ Y} [IsIso i] {S : Sieve Y} :
     S.pullback i ∈ J _ ↔ S ∈ J _ := by
   refine ⟨fun H ↦ ?_, J.pullback_stable i⟩
-  convert! J.pullback_stable (inv i) H
+  convert J.pullback_stable (inv i) H
   rw [← Sieve.pullback_comp, IsIso.inv_hom_id, Sieve.pullback_id]
 
 @[grind .]
@@ -418,7 +415,6 @@ def atomic (hro : RightOreCondition C) : GrothendieckTopology C where
     rcases h hf with ⟨Z, g, hg⟩
     exact ⟨_, _, hg⟩
 
-
 /-- `J.Cover X` denotes the poset of covers of `X` with respect to the
 Grothendieck topology `J`. -/
 def Cover (X : C) : Type max u v :=
@@ -429,11 +425,11 @@ namespace Cover
 
 variable {J}
 
-instance : CoeOut (J.Cover X) (Sieve X) := ⟨fun S => S.1⟩
+instance : CoeOut (J.Cover X) (Sieve X) := ⟨fun S => S.val⟩
 
 instance : CoeFun (J.Cover X) fun _ => ∀ ⦃Y⦄ (_ : Y ⟶ X), Prop := ⟨fun S => (S : Sieve X)⟩
 
-theorem condition (S : J.Cover X) : (S : Sieve X) ∈ J X := S.2
+theorem condition (S : J.Cover X) : (S : Sieve X) ∈ J X := S.property
 
 @[ext]
 theorem ext (S T : J.Cover X) (h : ∀ ⦃Y⦄ (f : Y ⟶ X), S f ↔ T f) : S = T :=
@@ -484,8 +480,9 @@ attribute [reassoc] Arrow.Relation.w
 corresponding to `g ≫ I.f`. -/
 @[simps]
 def Arrow.precomp {S : J.Cover X} (I : S.Arrow) {Z : C} (g : Z ⟶ I.Y) : S.Arrow :=
-  ⟨Z, g ≫ I.f, S.1.downward_closed I.hf g⟩
+  ⟨Z, g ≫ I.f, S.val.downward_closed I.hf g⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Given `I : S.Arrow` and a morphism `g : Z ⟶ I.Y`, this is the obvious relation
 from `I.precomp g` to `I`. -/
 @[simps]
@@ -610,7 +607,6 @@ def Relation.mk' {S : J.Cover X} {fst snd : S.Arrow} (r : fst.Relation snd) :
   snd := snd
   r := r
 
-
 /-- The shape of the multiequalizer diagrams associated to `S : J.Cover X`. -/
 @[simps]
 def shape (S : J.Cover X) : Limits.MulticospanShape where
@@ -630,6 +626,7 @@ def index {D : Type u₁} [Category.{v₁} D] (S : J.Cover X) (P : Cᵒᵖ ⥤ D
   fst I := P.map I.r.g₁.op
   snd I := P.map I.r.g₂.op
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The natural multifork associated to `S : J.Cover X` for a presheaf `P`.
 Saying that this multifork is a limit is essentially equivalent to the sheaf condition at the

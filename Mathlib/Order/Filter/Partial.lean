@@ -5,8 +5,8 @@ Authors: Jeremy Avigad
 -/
 module
 
-public import Mathlib.Order.Filter.Tendsto
 public import Mathlib.Data.PFun
+public import Mathlib.Order.Filter.Tendsto
 
 /-!
 # `Tendsto` for relations and partial functions
@@ -44,7 +44,6 @@ cases of the definitions for relations.
 
 @[expose] public section
 
-
 universe u v w
 
 namespace Filter
@@ -55,7 +54,6 @@ open Filter
 
 /-! ### Relations -/
 
-
 /-- The forward map of a filter under a relation. Generalization of `Filter.map` to relations. Note
 that `Rel.core` generalizes `Set.preimage`. -/
 def rmap (r : SetRel α β) (l : Filter α) : Filter β where
@@ -63,8 +61,8 @@ def rmap (r : SetRel α β) (l : Filter α) : Filter β where
   univ_sets := by simp
   sets_of_superset hs st := mem_of_superset hs (SetRel.core_mono st)
   inter_sets hs ht := by
-    simp only [Set.mem_setOf_eq]
-    convert! inter_mem hs ht
+    simp only [Set.mem_ofPred_eq]
+    convert inter_mem hs ht
     rw [← SetRel.core_inter]
 
 theorem rmap_sets (r : SetRel α β) (l : Filter α) : (l.rmap r).sets = r.core ⁻¹' l.sets :=
@@ -110,7 +108,7 @@ theorem rcomap_rcomap (r : SetRel α β) (s : SetRel β γ) (l : Filter γ) :
     rcomap r (rcomap s l) = rcomap (r.comp s) l :=
   filter_eq <| by
     ext t
-    simp only [rcomap_sets, SetRel.image, Filter.mem_sets, Set.mem_setOf_eq, SetRel.core_comp]
+    simp only [rcomap_sets, SetRel.image, Filter.mem_sets, Set.mem_ofPred_eq, SetRel.core_comp]
     constructor
     · rintro ⟨u, ⟨v, vsets, hv⟩, h⟩
       exact ⟨v, vsets, Set.Subset.trans (SetRel.core_mono hv) h⟩
@@ -122,6 +120,7 @@ theorem rcomap_compose (r : SetRel α β) (s : SetRel β γ) :
     rcomap r ∘ rcomap s = rcomap (r.comp s) :=
   funext <| rcomap_rcomap _ _
 
+set_option backward.isDefEq.respectTransparency false in
 theorem rtendsto_iff_le_rcomap (r : SetRel α β) (l₁ : Filter α) (l₂ : Filter β) :
     RTendsto r l₁ l₂ ↔ l₁ ≤ l₂.rcomap r := by
   rw [rtendsto_def]
@@ -175,6 +174,7 @@ theorem rcomap'_compose (r : SetRel α β) (s : SetRel β γ) :
 def RTendsto' (r : SetRel α β) (l₁ : Filter α) (l₂ : Filter β) :=
   l₁ ≤ l₂.rcomap' r
 
+set_option backward.isDefEq.respectTransparency false in
 theorem rtendsto'_def (r : SetRel α β) (l₁ : Filter α) (l₂ : Filter β) :
     RTendsto' r l₁ l₂ ↔ ∀ s ∈ l₂, r.preimage s ∈ l₁ := by
   unfold RTendsto' rcomap'; constructor
@@ -190,7 +190,6 @@ theorem tendsto_iff_rtendsto' (l₁ : Filter α) (l₂ : Filter β) (f : α → 
   simp [tendsto_def, Function.graph, rtendsto'_def, SetRel.preimage, Set.preimage]
 
 /-! ### Partial functions -/
-
 
 /-- The forward map of a filter under a partial function. Generalization of `Filter.map` to partial
 functions. -/

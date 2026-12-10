@@ -13,6 +13,7 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 # The `whitespace` linter
 
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 -/
@@ -25,6 +26,7 @@ namespace Mathlib.Linter
 
 /--
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 
@@ -40,13 +42,6 @@ example (a: Nat) {R:Type}  [Add  R] : <not linted part>
 public register_option linter.style.whitespace : Bool := {
   defValue := false
   descr := "enable the whitespace linter"
-}
-
-/-- Deprecated in favour of `linter.style.whitespace` -/
-public register_option linter.style.commandStart : Bool := {
-  defValue := false
-  descr := "deprecated: use the `linter.style.whitespace` option instead"
-  deprecation? := some { since := "2026-01-07", text? := "use the `linter.style.whitespace` option instead" }
 }
 
 /-- If the `linter.style.whitespace.verbose` option is `true`, the `whitespace` linter
@@ -112,6 +107,7 @@ instance : ToString FormatError where
 
 /--
 Produces a `FormatError` from the input data.  It expects
+
 * `ls` to be a "user-typed" string;
 * `ms` to be a "pretty-printed" string;
 * `msg` to be a custom error message, such as `extra space` or `remove line break`;

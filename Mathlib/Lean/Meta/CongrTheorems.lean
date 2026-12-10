@@ -5,9 +5,10 @@ Authors: Kyle Miller
 -/
 module
 
-public import Lean.Meta.Tactic.Cleanup
+public meta import Lean.Meta.CongrTheorems
 public meta import Lean.Meta.Tactic.Refl
-public import Mathlib.Logic.IsEmpty.Defs
+public meta import Mathlib.Basic.IsEmpty.Defs
+public import Mathlib.Basic.IsEmpty.Defs
 
 /-!
 # Additions to `Lean.Meta.CongrTheorems`
@@ -204,6 +205,7 @@ If `forceHEq` is `true` then the conclusion of the generated theorem is a `HEq`.
 Otherwise it might be an `Eq` if the equality is homogeneous.
 
 This is the interpretation of the `CongrArgKind`s in the generated congruence theorem:
+
 * `.eq` corresponds to having three arguments `(x : α) (x' : α) (h : x = x')`.
   Note that `h` might have additional hypotheses.
 * `.heq` corresponds to having three arguments `(x : α) (x' : α') (h : x ≍ x')`

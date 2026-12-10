@@ -98,7 +98,8 @@ variable {R M} {A : Type*} [CommSemiring A] [Algebra R A]
 R-algebra homomorphism from `SymmetricAlgebra R M` to `A`. -/
 def lift : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A) :=
   let equiv : (TensorAlgebra R M →ₐ[R] A) ≃
-    {f : TensorAlgebra R M →ₐ[R] A // TensorAlgebra.symRingCon R M ≤ RingCon.ker f.toRingHom} :=
+    {f : TensorAlgebra R M →ₐ[R] A //
+      TensorAlgebra.symRingCon R M ≤ RingCon.ker (f : TensorAlgebra R M →+* A)} :=
       (Equiv.subtypeUnivEquiv fun h _ _ h' ↦ ?_).symm
   (TensorAlgebra.lift R).trans <| equiv.trans <| RingCon.liftₐEquiv (symRingCon R M)
 where finally
@@ -108,6 +109,7 @@ where finally
 
 variable (f : M →ₗ[R] A)
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma lift_ι_apply (a : M) : lift f (ι R M a) = f a := by
   simp [lift, ι, algHom, RingCon.liftₐEquiv]
@@ -119,7 +121,7 @@ lemma lift_comp_ι : lift f ∘ₗ ι R M = f := LinearMap.ext <| lift_ι_apply 
 theorem algHom_ext {F G : SymmetricAlgebra R M →ₐ[R] A}
     (h : F ∘ₗ ι R M = (G ∘ₗ ι R M : M →ₗ[R] A)) : F = G := by
   ext x
-  exact congr($h x)
+  congrm $h x
 
 @[simp]
 lemma lift_ι : lift (ι R M) = .id R (SymmetricAlgebra R M) := by

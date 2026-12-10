@@ -18,15 +18,13 @@ located here.
 
 public section
 
+open Real NNReal ENNReal Filter Set
 
-noncomputable section
-
-open Real Topology NNReal ENNReal Filter ComplexConjugate Finset Set
+open scoped Topology
 
 /-!
 ## Limits at `+∞`
 -/
-
 
 section Limits
 
@@ -153,26 +151,17 @@ nonrec theorem NNReal.tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) :
   exact mod_cast hc a (Real.toNNReal_le_iff_le_coe.mp ha)
 
 theorem ENNReal.tendsto_rpow_at_top {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ => x ^ y) (𝓝 ⊤) (𝓝 ⊤) := by
-  rw [ENNReal.tendsto_nhds_top_iff_nnreal]
-  intro x
-  obtain ⟨c, _, hc⟩ :=
-    (atTop_basis_Ioi.tendsto_iff atTop_basis_Ioi).mp (NNReal.tendsto_rpow_atTop hy) x trivial
-  have hc' : Set.Ioi ↑c ∈ 𝓝 (⊤ : ℝ≥0∞) := Ioi_mem_nhds ENNReal.coe_lt_top
-  filter_upwards [hc'] with a ha
-  by_cases ha' : a = ⊤
-  · simp [ha', hy]
-  lift a to ℝ≥0 using ha'
-  simp only [Set.mem_Ioi, coe_lt_coe] at ha hc
-  rw [← ENNReal.coe_rpow_of_nonneg _ hy.le]
-  exact mod_cast hc a ha
+    Tendsto (fun x : ℝ≥0∞ ↦ x ^ y) (𝓝 ∞) (𝓝 ∞) := by
+  rw [nhds_top_basis_Ici.tendsto_iff nhds_top_basis_Ici]
+  intro x hx
+  refine ⟨x ^ y⁻¹, (rpow_lt_top_of_nonneg (inv_nonneg.2 hy.le) hx.ne), ?_⟩
+  exact fun _ ↦ (rpow_inv_le_iff hy).1
 
 end Limits
 
 /-!
 ## Asymptotic results: `IsBigO`, `IsLittleO` and `IsTheta`
 -/
-
 
 namespace Complex
 
@@ -186,10 +175,10 @@ theorem isTheta_exp_arg_mul_im (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x
     (fun x => Real.exp (arg (f x) * im (g x))) =Θ[l] fun _ => (1 : ℝ) := by
   rcases hl with ⟨b, hb⟩
   refine Real.isTheta_exp_comp_one.2 ⟨π * b, ?_⟩
-  rw [eventually_map] at hb ⊢
-  refine hb.mono fun x hx => ?_
-  rw [abs_mul]
-  exact mul_le_mul (abs_arg_le_pi _) hx (abs_nonneg _) Real.pi_pos.le
+  simp only [eventually_map, abs_mul] at hb ⊢
+  filter_upwards [hb] with x hx
+  gcongr
+  apply abs_arg_le_pi
 
 theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|) :
     (fun x => f x ^ g x) =O[l] fun x => ‖f x‖ ^ (g x).re :=

@@ -5,7 +5,6 @@ Authors: Anatole Dedecker, Patrick Massot
 -/
 module
 
-public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-!
@@ -16,6 +15,7 @@ from a real σ-compact finite dimensional manifold `M` to a real normed space `F
 approximated uniformly by smooth functions.
 
 More precisely, we strengthen this result in three ways :
+
 * instead of a single number `ε > 0`, one may prescribe the precision of the approximation using
   an arbitrary continuous positive function `ε : M → ℝ`. This allows, for example, a control
   on the asymptotic behaviour of the approximation (e.g, choosing a precision `ε` which vanishes
@@ -44,6 +44,7 @@ More precisely, we strengthen this result in three ways :
 ## Implementation notes
 
 With minor work, we could strengthen the statements in the following ways:
+
 - the precision function `ε : M → ℝ` may be assumed `LowerSemicontinuous` instead of `Continuous`,
 - the condition `support g ⊆ support f`, which translates to `∀ x, f x = 0 → g x = 0`,
   may be strengthened to `∀ x, f x = h x → g x = h x` for some arbitrary smooth `h : M → F`.
@@ -59,15 +60,12 @@ about the need for a non-manifold version of `SmoothPartitionOfUnity`.
   vector bundle by smooth sections.
 - If needed, specialize to `M = U` an open subset of a normed space `E`
   (we currently do `M = E` only).
-
 -/
 
 public section
 
 open Set Function
 open scoped Topology ContDiff Manifold
-
-noncomputable section
 
 section Manifold
 
@@ -90,7 +88,7 @@ theorem Continuous.exists_contMDiff_approx_and_eqOn (n : ℕ∞)
     rcases this with ⟨g, hg⟩
     exact ⟨g, fun x ↦ (hg x).1, fun x ↦ (hg x).2.1, fun x ↦ mt (hg x).2.2⟩
   have t_conv (x) : Convex ℝ (t x) := (convex_ball (f x) (ε x)).inter <|
-    (convex_singleton _).setOf_const_imp.inter (convex_singleton _).setOf_const_imp
+    (convex_singleton _).setOfPred_const_imp.inter (convex_singleton _).setOfPred_const_imp
   apply exists_contMDiffMap_forall_mem_convex_of_local I t_conv
   intro x
   by_cases hx : x ∈ S

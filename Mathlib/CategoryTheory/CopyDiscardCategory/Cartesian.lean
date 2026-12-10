@@ -5,15 +5,14 @@ Authors: Jacob Reinhold
 -/
 module
 
-public import Mathlib.CategoryTheory.CopyDiscardCategory.Basic
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Comon_
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
 /-!
 # Cartesian Categories as Copy-Discard Categories
 
 Every cartesian monoidal category is a copy-discard category where:
+
 - Copy is the diagonal map
 - Discard is the unique map to terminal
 
@@ -32,8 +31,6 @@ public section
 universe v u
 
 namespace CategoryTheory
-
-open MonoidalCategory CartesianMonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory.{v} C]
 

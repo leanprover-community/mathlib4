@@ -5,10 +5,10 @@ Authors: Tim Baumann, Stephen Morgan, Kim Morrison
 -/
 module
 
+public meta import Mathlib.Tactic.ToDual
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Tactic.CategoryTheory.CategoryStar
-public meta import Mathlib.Tactic.ToDual
 
 /-!
 # Functors
@@ -53,7 +53,7 @@ structure Functor (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.
 -- For example, `C × D ⥤ E` should parse as `(C × D) ⥤ E` not `C × (D ⥤ E)`.
 scoped[CategoryTheory] infixr:26 " ⥤ " => Functor -- type as \func
 
-attribute [simp] Functor.map_id Functor.map_comp
+attribute [simp, cat_nf] Functor.map_id Functor.map_comp
 attribute [grind =] Functor.map_id
 attribute [grind _=_] Functor.map_comp
 attribute [to_dual self] Functor.map Functor.map_comp
@@ -78,6 +78,7 @@ initialize_simps_projections Functor
 
 -- We don't use `@[simps]` here because we want `C` implicit for the simp lemmas.
 /-- `𝟭 C` is the identity functor on a category `C`. -/
+@[implicit_reducible]
 protected def id : C ⥤ C where
   obj X := X
   map f := f
@@ -90,10 +91,10 @@ instance : Inhabited (C ⥤ C) :=
 
 variable {C}
 
-@[simp, grind =]
+@[simp, cat_nf, grind =]
 theorem id_obj (X : C) : (𝟭 C).obj X = X := rfl
 
-@[simp, grind =, to_dual self]
+@[simp, cat_nf, grind =, to_dual self]
 theorem id_map {X Y : C} (f : X ⟶ Y) : (𝟭 C).map f = f := rfl
 
 end
@@ -104,7 +105,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E]
 
 /-- The prefunctor between the underlying quivers. -/
-@[simps]
+@[implicit_reducible, simps]
 def toPrefunctor (F : C ⥤ D) : Prefunctor C D := { F with }
 
 @[to_dual self]
@@ -114,7 +115,7 @@ theorem congr_map (F : C ⥤ D) {X Y : C} {f g : X ⟶ Y}
 
 /-- `F ⋙ G` is the composition of a functor `F` and a functor `G` (`F` first, then `G`).
 -/
-@[simps (attr := grind =) obj]
+@[simps (attr := grind =, cat_nf) obj, implicit_reducible]
 def comp (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj X := G.obj (F.obj X)
   map f := G.map (F.map f)
@@ -122,7 +123,7 @@ def comp (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
 /-- Notation for composition of functors. -/
 scoped[CategoryTheory] infixr:80 " ⋙ " => Functor.comp
 
-@[simp, grind =, to_dual self]
+@[simp, grind =, cat_nf, to_dual self]
 theorem comp_map (F : C ⥤ D) (G : D ⥤ E) {X Y : C} (f : X ⟶ Y) :
     (F ⋙ G).map f = G.map (F.map f) := rfl
 
@@ -147,7 +148,7 @@ lemma toPrefunctor_injective {F G : C ⥤ D} (h : F.toPrefunctor = G.toPrefuncto
     F = G := by
   obtain ⟨obj, map, _, _⟩ := F
   obtain ⟨obj', map', _, _⟩ := G
-  obtain rfl : obj = obj' := congr_arg Prefunctor.obj h
+  obtain rfl : obj = obj' := congr(Prefunctor.obj $h)
   obtain rfl : @map = @map' := by simpa [Functor.toPrefunctor] using h
   rfl
 

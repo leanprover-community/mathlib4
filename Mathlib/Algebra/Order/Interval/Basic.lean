@@ -5,23 +5,21 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Ring.Prod
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Canonical
+public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Order.Interval.Basic
 public import Mathlib.Tactic.Positivity.Core
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-!
 # Interval arithmetic
 
 This file defines arithmetic operations on intervals and prove their correctness. Note that this is
-full precision operations. The essentials of float operations can be found
-in `Data.FP.Basic`. We have not yet integrated these with the rest of the library.
+full precision operations.
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -32,7 +30,6 @@ universe u
 variable {ι α : Type*}
 
 /-! ### One/zero -/
-
 
 section One
 
@@ -124,7 +121,6 @@ end One
 Note that this multiplication does not apply to `ℚ` or `ℝ`.
 -/
 
-
 section Mul
 
 variable [Preorder α] [Mul α] [MulLeftMono α] [MulRightMono α]
@@ -191,7 +187,7 @@ variable [Monoid α] [Preorder α]
 @[to_additive]
 instance NonemptyInterval.instPow [MulLeftMono α] [MulRightMono α] :
     Pow (NonemptyInterval α) ℕ :=
-  ⟨fun s n => ⟨s.toProd ^ n, pow_le_pow_left' s.fst_le_snd _⟩⟩
+  ⟨fun s n => ⟨s.toProd ^ n, pow_le_pow_left s.fst_le_snd _⟩⟩
 
 namespace NonemptyInterval
 
@@ -227,6 +223,7 @@ instance commMonoid [CommMonoid α] [Preorder α] [IsOrderedMonoid α] :
 
 end NonemptyInterval
 
+set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 instance Interval.mulOneClass [CommMonoid α] [Preorder α] [IsOrderedMonoid α] :
     MulOneClass (Interval α) where
@@ -258,7 +255,7 @@ end NonemptyInterval
 
 namespace Interval
 
-variable [CommMonoid α] [Preorder α] [IsOrderedMonoid α] (s : Interval α) {n : ℕ}
+variable [CommMonoid α] [Preorder α] [IsOrderedMonoid α] {n : ℕ}
 
 @[to_additive]
 theorem bot_pow : ∀ {n : ℕ}, n ≠ 0 → (⊥ : Interval α) ^ n = ⊥
@@ -310,7 +307,6 @@ is not a thing and probably should not become one).
 
 However, this means that we can't use `to_additive` in this section.
 -/
-
 
 section Sub
 
@@ -369,13 +365,12 @@ end Sub
 Note that this division does not apply to `ℚ` or `ℝ`.
 -/
 
-
 section Div
 
 variable [Preorder α] [CommGroup α] [MulLeftMono α]
 
 instance : Div (NonemptyInterval α) :=
-  ⟨fun s t => ⟨(s.fst / t.snd, s.snd / t.fst), div_le_div'' s.fst_le_snd t.fst_le_snd⟩⟩
+  ⟨fun s t => ⟨(s.fst / t.snd, s.snd / t.fst), div_le_div s.fst_le_snd t.fst_le_snd⟩⟩
 
 instance : Div (Interval α) :=
   ⟨WithBot.map₂ (· / ·)⟩
@@ -397,7 +392,7 @@ theorem coe_div_interval : (↑(s / t) : Interval α) = s / t :=
   rfl
 
 theorem div_mem_div (ha : a ∈ s) (hb : b ∈ t) : a / b ∈ s / t :=
-  ⟨div_le_div'' ha.1 hb.2, div_le_div'' ha.2 hb.1⟩
+  ⟨div_le_div ha.1 hb.2, div_le_div ha.2 hb.1⟩
 
 @[simp]
 theorem pure_div_pure : pure a / pure b = pure (a / b) :=
@@ -423,14 +418,13 @@ end Div
 
 /-! ### Negation/inversion -/
 
-
 section Inv
 
 variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
 
 @[to_additive]
 instance : Inv (NonemptyInterval α) :=
-  ⟨fun s => ⟨(s.snd⁻¹, s.fst⁻¹), inv_le_inv' s.fst_le_snd⟩⟩
+  ⟨fun s => ⟨(s.snd⁻¹, s.fst⁻¹), inv_le_inv s.fst_le_snd⟩⟩
 
 @[to_additive]
 instance : Inv (Interval α) :=
@@ -438,7 +432,7 @@ instance : Inv (Interval α) :=
 
 namespace NonemptyInterval
 
-variable (s t : NonemptyInterval α) (a : α)
+variable (s : NonemptyInterval α) (a : α)
 
 @[to_additive (attr := simp)]
 theorem fst_inv : s⁻¹.fst = s.snd⁻¹ :=
@@ -454,7 +448,7 @@ theorem coe_inv_interval : (↑(s⁻¹) : Interval α) = (↑s)⁻¹ :=
 
 @[to_additive]
 theorem inv_mem_inv (ha : a ∈ s) : a⁻¹ ∈ s⁻¹ :=
-  ⟨inv_le_inv' ha.2, inv_le_inv' ha.1⟩
+  ⟨inv_le_inv ha.2, inv_le_inv ha.1⟩
 
 @[to_additive (attr := simp)]
 theorem inv_pure : (pure a)⁻¹ = pure a⁻¹ :=
@@ -532,30 +526,30 @@ instance subtractionCommMonoid {α : Type u}
     [AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α] :
     SubtractionCommMonoid (Interval α) where
   sub_eq_add_neg := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (sub_eq_add_neg _ _)
-  neg_neg := by rintro (_ | s) <;> first | rfl | exact congr_arg WithBot.some (neg_neg _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(sub_eq_add_neg ..)
+  neg_neg := by rintro (_ | s) <;> first | rfl | congrm WithBot.some $(neg_neg _)
   neg_add_rev := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (neg_add_rev _ _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(neg_add_rev ..)
   neg_eq_of_add := by
     rintro (_ | s) (_ | t) h <;>
       first
         | cases h
-        | exact congr_arg WithBot.some (neg_eq_of_add_eq_zero_right <| WithBot.coe_injective h)
+        | congrm WithBot.some $(neg_eq_of_add_eq_zero_right <| WithBot.coe_injective h)
   -- TODO: use a better defeq
   zsmul := zsmulRec
 
 @[to_additive existing Interval.subtractionCommMonoid]
 instance divisionCommMonoid : DivisionCommMonoid (Interval α) where
   div_eq_mul_inv := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (div_eq_mul_inv _ _)
-  inv_inv := by rintro (_ | s) <;> first | rfl | exact congr_arg WithBot.some (inv_inv _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(div_eq_mul_inv ..)
+  inv_inv := by rintro (_ | s) <;> first | rfl | congrm WithBot.some $(inv_inv _)
   mul_inv_rev := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (mul_inv_rev _ _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(mul_inv_rev ..)
   inv_eq_of_mul := by
     rintro (_ | s) (_ | t) h <;>
       first
         | cases h
-        | exact congr_arg WithBot.some (inv_eq_of_mul_eq_one_right <| WithBot.coe_injective h)
+        | congrm WithBot.some $(inv_eq_of_mul_eq_one_right <| WithBot.coe_injective h)
 
 end Interval
 
@@ -655,7 +649,7 @@ end Interval
 end Length
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq
+open Lean Qq
 
 /-- Extension for the `positivity` tactic: The length of an interval is always nonnegative. -/
 @[positivity NonemptyInterval.length _]

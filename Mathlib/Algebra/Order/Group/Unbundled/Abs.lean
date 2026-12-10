@@ -5,10 +5,10 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Johannes Hölzl
 -/
 module
 
+public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Order.Group.Lattice
-public meta import Mathlib.Tactic.ToDual
 
 /-!
 # Absolute values in ordered groups
@@ -23,8 +23,6 @@ negation. This generalizes the usual absolute value on real numbers (`|x| = max 
 -/
 
 @[expose] public section
-
-open Function
 
 variable {α : Type*}
 
@@ -88,12 +86,12 @@ meta def abs.unexpander : Lean.PrettyPrinter.Unexpander
 variable [MulLeftMono α]
 
 @[to_additive] lemma mabs_of_one_le (h : 1 ≤ a) : |a|ₘ = a :=
-  sup_eq_left.2 <| (inv_le_one'.2 h).trans h
+  sup_eq_left.2 <| by grw [← h]; simpa
 
 @[to_additive] lemma mabs_of_one_lt (h : 1 < a) : |a|ₘ = a := mabs_of_one_le h.le
 
 @[to_additive] lemma mabs_of_le_one (h : a ≤ 1) : |a|ₘ = a⁻¹ :=
-  sup_eq_right.2 <| h.trans (one_le_inv'.2 h)
+  sup_eq_right.2 <| by grw [h]; simpa
 
 @[to_additive] lemma mabs_of_lt_one (h : a < 1) : |a|ₘ = a⁻¹ := mabs_of_le_one h.le
 
@@ -133,11 +131,11 @@ lemma mabs_mabs_div_mabs_le (a b : α) : |(|a|ₘ / |b|ₘ)|ₘ ≤ |a / b|ₘ :
   rw [mabs, sup_le_iff]
   constructor
   · apply div_le_iff_le_mul.2
-    convert! mabs_mul_le (a / b) b
+    convert mabs_mul_le (a / b) b
     rw [div_mul_cancel]
   · rw [div_eq_mul_inv, mul_inv_rev, inv_inv, mul_inv_le_iff_le_mul, mabs_div_comm]
-    convert! mabs_mul_le (b / a) a
-    · rw [div_mul_cancel]
+    convert mabs_mul_le (b / a) a
+    rw [div_mul_cancel]
 
 @[to_additive] lemma sup_div_inf_eq_mabs_div (a b : α) : (a ⊔ b) / (a ⊓ b) = |b / a|ₘ := by
   simp_rw [sup_div, div_inf, div_self', sup_comm, sup_sup_sup_comm, sup_idem]
@@ -159,7 +157,7 @@ lemma inf_sq_eq_mul_div_mabs_div (a b : α) : (a ⊓ b) ^ 2 = a * b / |b / a|ₘ
 @[to_additive]
 lemma mabs_div_sup_mul_mabs_div_inf (a b c : α) :
     |(a ⊔ c) / (b ⊔ c)|ₘ * |(a ⊓ c) / (b ⊓ c)|ₘ = |a / b|ₘ := by
-  letI : DistribLattice α := CommGroup.toDistribLattice α
+  let : DistribLattice α := CommGroup.toDistribLattice α
   calc
     |(a ⊔ c) / (b ⊔ c)|ₘ * |(a ⊓ c) / (b ⊓ c)|ₘ =
         (b ⊔ c ⊔ (a ⊔ c)) / ((b ⊔ c) ⊓ (a ⊔ c)) * |(a ⊓ c) / (b ⊓ c)|ₘ := by
@@ -240,7 +238,7 @@ variable [MulLeftMono α] {a b : α}
 
 @[to_additive] lemma inv_mabs_le (a : α) : |a|ₘ⁻¹ ≤ a := by
   obtain h | h := le_total 1 a
-  · simpa [mabs_of_one_le h] using (inv_le_one'.2 h).trans h
+  · grw [mabs_of_one_le h, ← h]; simpa
   · simp [mabs_of_le_one h]
 
 @[to_additive add_abs_nonneg] lemma one_le_mul_mabs (a : α) : 1 ≤ a * |a|ₘ := by
@@ -262,7 +260,7 @@ variable [MulRightMono α]
   rw [mabs_of_le_one ha, mabs_of_le_one (hab.trans ha)]; exact inv_le_inv_iff.mpr hab
 
 @[to_additive] lemma mabs_lt : |a|ₘ < b ↔ b⁻¹ < a ∧ a < b :=
-  max_lt_iff.trans <| and_comm.trans <| by rw [inv_lt']
+  max_lt_iff.trans <| and_comm.trans <| by rw [inv_lt]
 
 @[to_additive] lemma inv_lt_of_mabs_lt (h : |a|ₘ < b) : b⁻¹ < a := (mabs_lt.mp h).1
 
@@ -275,6 +273,11 @@ variable [MulRightMono α]
 
 @[to_additive] lemma max_div_min_eq_mabs (a b : α) : max a b / min a b = |b / a|ₘ := by
   rw [mabs_div_comm, max_div_min_eq_mabs']
+
+@[to_additive] lemma mabs_div_lt_of_lt_lt {N M n m : α} (hn : 1 ≤ n) (hm : 1 ≤ m) (hnN : n < N)
+    (hmM : m < M) : |n / m|ₘ < N ⊔ M := by
+  rw [← max_div_min_eq_mabs', div_lt_iff_lt_mul]
+  exact lt_of_le_of_lt' (le_mul_of_one_le_right' (le_min hn hm)) (max_lt_max hnN hmM)
 
 end LinearOrder
 

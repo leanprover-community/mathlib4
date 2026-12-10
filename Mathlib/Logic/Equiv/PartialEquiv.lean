@@ -6,8 +6,6 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Data.Set.Piecewise
-public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.Attr.Core
 
 /-!
@@ -39,12 +37,14 @@ As for equivs, we register a coercion to functions and use it in our simp normal
 ## Implementation notes
 
 There are at least three possible implementations of partial equivalences:
+
 * equivs on subtypes
 * pairs of functions taking values in `Option α` and `Option β`, equal to none where the partial
   equivalence is not defined
 * pairs of functions defined everywhere, keeping the source and target as additional data
 
 Each of these implementations has pros and cons.
+
 * When dealing with subtypes, one still need to define additional API for composition and
   restriction of domains. Checking that one always belongs to the right subtype makes things very
   tedious, and leads quickly to DTT hell (as the subtype `u ∩ v` is not the "same" as `v ∩ u`, for
@@ -66,7 +66,6 @@ Each of these implementations has pros and cons.
 
 If a lemma deals with the intersection of a set with either source or target of a `PartialEquiv`,
 then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or `t ∩ e.target`.
-
 -/
 
 @[expose] public section
@@ -79,7 +78,7 @@ This is in a separate file from `Mathlib/Tactic/Attr/Register.lean` because attr
 new file to become functional.
 -/
 
-namespace Tactic.MfldSetTac
+namespace Mathlib.Tactic.MfldSetTac
 
 /-- A very basic tactic to show that sets showing up in manifolds coincide or are included
 in one another. -/
@@ -103,7 +102,7 @@ elab (name := mfldSetTac) "mfld_set_tac" : tactic => withMainContext do
 
 attribute [mfld_simps] and_true eq_self_iff_true Function.comp_apply
 
-end Tactic.MfldSetTac
+end Mathlib.Tactic.MfldSetTac
 
 open Function Set
 
@@ -200,16 +199,18 @@ theorem right_inv {x : β} (h : x ∈ e.target) : e (e.symm x) = x :=
 theorem target_subset_range : e.target ⊆ range e :=
   fun x hx ↦ ⟨e.symm x, right_inv e hx⟩
 
-theorem eq_symm_apply {x : α} {y : β} (hx : x ∈ e.source) (hy : y ∈ e.target) :
-    x = e.symm y ↔ e x = y :=
+theorem symm_apply_eq {x : α} {y : β} (hx : x ∈ e.source) (hy : y ∈ e.target) :
+    e.symm y = x ↔ y = e x :=
   ⟨fun h => by rw [← e.right_inv hy, h], fun h => by rw [← e.left_inv hx, h]⟩
+
+theorem eq_symm_apply {x : α} {y : β} (hx : x ∈ e.source) (hy : y ∈ e.target) :
+    x = e.symm y ↔ e x = y := by
+  simp [eq_comm, ← symm_apply_eq e hx hy]
 
 protected theorem mapsTo : MapsTo e e.source e.target := fun _ => e.map_source
 
 theorem mapsTo_symm : MapsTo e.symm e.target e.source :=
   e.symm.mapsTo
-
-@[deprecated (since := "2026-05-18")] alias symm_mapsTo := mapsTo_symm
 
 protected theorem leftInvOn : LeftInvOn e.symm e e.source := fun _ => e.left_inv
 
@@ -279,6 +280,14 @@ protected def toEquiv : e.source ≃ e.target where
   invFun y := ⟨e.symm y, e.map_target y.mem⟩
   left_inv := fun ⟨_, hx⟩ => Subtype.ext <| e.left_inv hx
   right_inv := fun ⟨_, hy⟩ => Subtype.ext <| e.right_inv hy
+
+lemma toEquiv_eq_codRestrict_restrict :
+    e.toEquiv = codRestrict (e.source.domRestrict e) e.target (by simp) :=
+  rfl
+
+lemma toEquiv_symm_eq_codRestrict_restrict :
+    e.toEquiv.symm = codRestrict (e.target.domRestrict e.invFun) e.source (by simp) := by
+  rfl
 
 @[simp, mfld_simps]
 theorem symm_source : e.symm.source = e.target :=

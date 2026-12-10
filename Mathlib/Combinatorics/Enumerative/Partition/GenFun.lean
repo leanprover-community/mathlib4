@@ -22,6 +22,7 @@ We give the definition `Nat.Partition.genFun` using the first equation, and prov
 equation in `Nat.Partition.hasProd_genFun` (with shifted indices).
 
 This generating function can be specialized to
+
 * When $f(i, c) = 1$, this is the generating function for partition function $p(n)$
   (TODO: prove this).
 * When $f(i, 1) = 1$ and $f(i, c) = 0$ for $c > 1$, this is the generating function for
@@ -69,7 +70,7 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   intro m hm
   grw [PowerSeries.smul_eq_C_mul, ← le_order_mul]
   refine lt_add_of_nonneg_of_lt (by simp) ?_
-  nontriviality R using Subsingleton.eq_zero
+  nontriviality R using Subsingleton.eq_zero (α := R⟦X⟧)
   rw [order_X_pow]
   norm_cast
   grind

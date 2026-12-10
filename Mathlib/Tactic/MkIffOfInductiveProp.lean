@@ -9,6 +9,7 @@ public meta import Lean.Elab.DeclarationRange
 public meta import Lean.Meta.Tactic.Cases
 public meta import Mathlib.Lean.Meta
 public meta import Mathlib.Lean.Name
+public import Mathlib.Init
 
 /-!
 # mk_iff_of_inductive_prop
@@ -381,6 +382,7 @@ syntax (name := mkIff) "mk_iff" (ppSpace ident)? : attr
 /--
 `mk_iff_of_inductive_prop i r` makes an `iff` rule for the inductively-defined proposition `i`.
 The new rule `r` has the shape `∀ ps is, i as ↔ ⋁_j, ∃ cs, is = cs`, where
+
 * `ps` are the type parameters,
 * `is` are the indices,
 * `j` ranges over all possible constructors,

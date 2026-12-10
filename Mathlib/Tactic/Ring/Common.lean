@@ -16,6 +16,7 @@ The core normalization procedure for ring-like tactics that solve equations in c
 Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
 
 More precisely, expressions of the following form are supported:
+
 - constants (non-negative integers)
 - variables
 - coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
@@ -36,6 +37,7 @@ together with a proof (at the base level) that the original value is equal to
 the normalised version.
 
 The outline of the file:
+
 - Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
   which can represent expressions with `+`, `*`, `^` and some parametric `BaseType`.
   The mutual induction ensures that associativity and distributivity are applied,
@@ -47,6 +49,7 @@ The outline of the file:
   Any expression not of the above formats is treated as an atom (the same as a variable).
 
 There are some details we glossed over which make the plan more complicated:
+
 - The order on atoms is not initially obvious.
   We construct a list containing them in order of initial appearance in the expression,
   then use the index into the list as a key to order on.
@@ -112,8 +115,6 @@ deriving Inhabited
 /-- The data used to represent coefficients in exponents. This is the same data that `ring` uses. -/
 abbrev btℕ (e : Q(ℕ)) : Type := _root_.Mathlib.Tactic.Ring.RatCoeff q($e)
 
-instance (e : Expr) : Inhabited <| btℕ e := ⟨⟨0, none⟩⟩
-
 universe u v
 
 /-!
@@ -140,7 +141,6 @@ so we cannot tolerate this universe bump.
 -/
 
 mutual
-
 
 /-- `ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
 as the base of an exponent expression `e^n`. The `sum` constructor is only used when the exponent
@@ -224,7 +224,6 @@ meta inductive ExBase {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
   /-- A sum of monomials. -/
   | sum {e} (_ : ExSum BaseType sα e) : ExBase BaseType sα e
 
-
 /-- `ExProd BaseType sα e` stores the structure of a normalized monomial expression `e`.
 A monomial here is a product of powers of `ExBase` expressions, terminated by a (nonzero) constant
 coefficient. The data of the constant coefficient is stored in the `BaseType`. -/
@@ -271,8 +270,7 @@ instance {α : Q(Type u)} {E : Q($α) → Type} {e : Q($α)} [Inhabited (Σ e, E
     Inhabited (Result E e) :=
   let ⟨e', v⟩ : Σ e, E e := default; ⟨e', v, default⟩
 
-
-/-- Defines how comparisons and binary equality are computed in the base type. These are seperated
+/-- Defines how comparisons and binary equality are computed in the base type. These are separated
 from RingCompute because they can often be defined without using instance caches. -/
 structure RingCompare {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → Type) where
   /-- Returns whether two coefficients are equal -/
@@ -286,12 +284,12 @@ structure RingCompare {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
 `algebra` will implement these using `ring` -/
 structure RingCompute {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → Type)
   (sα : Q(CommSemiring $α)) extends RingCompare BaseType where
-  /-- Evaluate the sum of two coefficents.
+  /-- Evaluate the sum of two coefficients.
 
   If the result is zero returns a proof of this fact, which is used to remove zero terms. -/
   add {x y : Q($α)} : BaseType x → BaseType y →
     MetaM ((Result BaseType q($x + $y)) × (Option Q(IsNat ($x + $y) 0)))
-  /-- Evaluate the product of two coefficents. -/
+  /-- Evaluate the product of two coefficients. -/
   mul {x y : Q($α)} : BaseType x → BaseType y → MetaM (Result BaseType q($x * $y))
   /-- Given a commutative ring `β` with a scalar multiplication action on `α` and a `x : β`, cast
   `x` to `α` such that the scalar multiplication turns into normal multiplication. Typically one
@@ -404,8 +402,6 @@ def ExBase.toProd
 def ExProd.toSum {e : Q($α)} (v : ExProd bt sα e) : ExSum bt sα q($e + 0) :=
   .add v .zero
 
-
-
 -- Partial because the termination checker failed
 mutual
 
@@ -481,7 +477,6 @@ section
 
 /-- Get the leading coefficient of an `ExProd`. -/
 def ExProd.coeff {e : Q($α)} :
-    have : Inhabited <| Σ c, bt c := ⟨default, default⟩
   ExProd bt sα e → Σ c, bt c
   | .const q => ⟨_, q⟩
   | .mul _ _ v => v.coeff
@@ -552,7 +547,7 @@ theorem add_pf_add_overlap
 
 theorem add_pf_add_overlap_zero
     (h : IsNat (a₁ + b₁) (nat_lit 0)) (h₄ : a₂ + b₂ = c) : (a₁ + a₂ : R) + (b₁ + b₂) = c := by
-  subst_vars; rw [add_add_add_comm, h.1, Nat.cast_zero, add_pf_zero_add]
+  subst_vars; rw [add_add_add_comm, h.out, Nat.cast_zero, add_pf_zero_add]
 
 theorem add_pf_add_lt (a₁ : R) (_ : a₂ + b = c) : (a₁ + a₂) + b = a₁ + c := by simp [*, add_assoc]
 
@@ -1081,7 +1076,7 @@ theorem atom_pf (a : R) {e : ℕ} (hone : (nat_lit 1).rawCast = e)
 
 theorem atom_pf' (p : (a : R) = a') {e : ℕ} (hone : (nat_lit 1).rawCast = e)
     (hb : a' ^ e * (nat_lit 1).rawCast = b) :
-    a = b + 0 := by simp [← hone, ←hb, *]
+    a = b + 0 := by simp [← hone, ← hb, *]
 
 /--
 Evaluates an atom, an expression where `ring` can find no additional structure.
@@ -1232,6 +1227,7 @@ or otherwise if it is an atom or something simplifiable via `norm_num`.
 We use this in `ring_nf` to avoid rewriting atoms unnecessarily.
 
 Returns:
+
 * `none` if `eval` would process `e` as an algebraic ring expression
 * `some none` if `eval` would treat `e` as an atom.
 * `some (some r)` if `eval` would not process `e` as an algebraic ring expression,
@@ -1268,10 +1264,11 @@ This is the main driver of `ring`, which calls out to `evalAdd`, `evalMul` etc.
 -/
 /- Note: Some other functions include similar `match` statement on all valid head symbols. Any
 changes to `eval` should be kept in sync:
+
 * `Common.isAtomOrDerivable`
 * `Algebra.collectScalarRings`
 -/
-partial def eval  {u : Lean.Level}
+partial def eval {u : Lean.Level}
     {α : Q(Type u)} {bt : Q($α) → Type} {sα : Q(CommSemiring $α)} (rc : RingCompute bt sα)
     (c : Cache sα) (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := Lean.withIncRecDepth do
   let els := do
