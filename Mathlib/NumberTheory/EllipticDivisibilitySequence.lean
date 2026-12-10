@@ -511,8 +511,8 @@ lemma preNormEDS'_odd (m : ℕ) : preNormEDS' b c d (2 * (m + 2) + 1) =
   grind [preNormEDS']
 
 /--
-The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
-`W(0) = 0`, `W(1) = 1`, `W(2) = 1`, `W(3) = c`, and `W(4) = d` and extra parameter `b`.
+The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`, `W(1) = 1`,
+`W(2) = 1`, `W(3) = c`, and `W(4) = d` and extra parameter `b`.
 
 This extends `preNormEDS'` by defining its values at negative integers.
 -/
@@ -612,9 +612,9 @@ end PreNormEDS
 section NormEDS
 
 /--
-The canonical example of a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`,
-`W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is defined in terms of
-`preNormEDS` whose even terms differ by a factor of `b`.
+The canonical example of a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`, `W(1) = 1`,
+`W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is defined in terms of `preNormEDS` whose
+even terms differ by a factor of `b`.
 -/
 def normEDS (n : ℤ) : R :=
   preNormEDS (b ^ 4) c d n * if Even n then b else 1
