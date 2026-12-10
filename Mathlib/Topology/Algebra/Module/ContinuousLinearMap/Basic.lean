@@ -623,9 +623,11 @@ section ApplyAction
 
 variable [ContinuousAdd M₁]
 
-/-- The tautological action by `M₁ →L[R₁] M₁` on `M`.
+/--
+The tautological action by `M₁ →L[R₁] M₁` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (M₁ →L[R₁] M₁) M₁ :=
   Module.compHom _ toLinearMapRingHom
 
@@ -1112,5 +1114,8 @@ def topDualPairing : (E →L[𝕜] 𝕜) →ₗ[𝕜] E →ₗ[𝕜] 𝕜 :=
 theorem topDualPairing_apply (v : E →L[𝕜] 𝕜)
     (x : E) : topDualPairing 𝕜 E v x = v x :=
   rfl
+
+lemma topDualPairing_injective : Function.Injective (topDualPairing 𝕜 E) :=
+  fun _ _ h ↦ ContinuousLinearMap.ext fun x ↦ congr($h x)
 
 end topDualPairing

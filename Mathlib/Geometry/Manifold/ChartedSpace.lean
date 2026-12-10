@@ -27,6 +27,7 @@ situation where the model space is a (subset of a) vector space, and use the ter
 If the changes of charts satisfy some additional property (for instance if they are smooth), then
 `M` inherits additional structure (it makes sense to talk about smooth manifolds). There are
 therefore two different ingredients in a charted space:
+
 * the set of charts, which is data
 * the fact that changes of charts belong to some group (in fact groupoid), which is additional Prop.
 
@@ -79,11 +80,11 @@ Additional useful definitions:
 
 ## Implementation notes
 
-The atlas in a charted space is *not* a maximal atlas in general: the notion of maximality depends
+The atlas in a charted space is _not_ a maximal atlas in general: the notion of maximality depends
 on the groupoid one considers, and changing groupoids changes the maximal atlas. With the current
 formalization, it makes sense first to choose the atlas, and then to ask whether this precise atlas
 defines a smooth manifold, an orientable manifold, and so on. A consequence is that structomorphisms
-between `M` and `M'` do *not* induce a bijection between the atlases of `M` and `M'`: the
+between `M` and `M'` do _not_ induce a bijection between the atlases of `M` and `M'`: the
 definition is only that, read in charts, the structomorphism locally belongs to the groupoid under
 consideration. (This is equivalent to inducing a bijection between elements of the maximal atlas).
 A consequence is that the invariance under structomorphisms of properties defined in terms of the

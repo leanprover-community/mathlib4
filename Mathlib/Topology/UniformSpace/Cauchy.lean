@@ -818,7 +818,8 @@ In particular, this applies to (e)metric spaces, see the files
 More precisely, we assume that there is a sequence of entourages `U_n` such that any other
 entourage includes one of `U_n`. Then any Cauchy filter `f` generates a decreasing sequence of
 sets `s_n ∈ f` such that `s_n × s_n ⊆ U_n`. Choose a sequence `x_n∈s_n`. It is easy to show
-that this is a Cauchy sequence. If this sequence converges to some `a`, then `f ≤ 𝓝 a`. -/
+that this is a Cauchy sequence. If this sequence converges to some `a`, then `f ≤ 𝓝 a`.
+-/
 
 namespace SequentiallyComplete
 

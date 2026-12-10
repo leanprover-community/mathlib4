@@ -288,7 +288,8 @@ and the other is filled in automatically.
 A classic example of a distributive lattice
 is the lattice of subsets of a set, and in fact this example is
 generic in the sense that every distributive lattice is realizable
-as a sublattice of a powerset lattice. -/
+as a sublattice of a powerset lattice.
+-/
 class DistribLattice extends Lattice α where
   /-- The infimum distributes over the supremum -/
   -- use `:= (by tacs)` instead of `:= by tacs` to make an `optParam` instead of an `autoParam`
