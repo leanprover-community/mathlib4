@@ -221,7 +221,8 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The generation number in `Cache/root-hash.json` (bumped to invalidate all caches)
+   - The generation number (bumped to invalidate all caches)
+   - The lists `rootHashFiles` and `buildFiles` of the cache configuration, when they differ from the defaults
 
 2. **File hash**: Mixing:
    - The root hash
@@ -230,6 +231,24 @@ Each Lean file's cache is identified by a hash computed from:
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
+
+### Cache Configuration
+
+`Cache/config.json` in the Mathlib checkout holds the values that give each `.ltar` file its name and its content. `cache` reads them from the checkout that it runs on, so the result does not depend on the version of `cache`: CI runs the `cache` of `master` on the checkout of each fork PR. Every field is optional. A checkout without the file, or without a field, has a default value, which is a constant of `cache`.
+
+| Field | Description |
+|-------|-------------|
+| `compatibility` | The compatibility version of the checkout. `cache` fails on a checkout with a version lower than its minimum (`minCompatibility` in `Cache/Config.lean`), and tells the user to merge `master`. |
+| `generation` | A number in the root hash. A new number gives a new name to every `.ltar` file. |
+| `moduleRoots` | The first name components of the modules in the cache, such as `Mathlib` and `Batteries`. The hash of a module mixes only the imports with these roots. A package that Mathlib requires should have its library roots here. |
+| `rootHashFiles` | The files whose content the root hash mixes, as paths in the checkout. |
+| `buildFiles` | The build files of a module that an `.ltar` file holds: the directory (`lib` for `.lake/build/lib/lean`, `ir` for `.lake/build/ir`), the extension, and whether `cache` needs the file to pack the module. The `trace` file is first. |
+
+The name of an `.ltar` file covers every value in the file. A change to `generation`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
+
+CI runs the `cache` of `master` on the checkout of each fork PR. When a change needs every such branch to merge `master`, the PR with the change should add 1 to `minCompatibility` and set `compatibility` to the new number. The CI of a branch without the change then fails with the instruction to merge `master`.
+
+`cache` rejects a file with a field that it does not know. A new field therefore needs two PRs: the first teaches `cache` the field, and the second adds the field to the file.
 
 ### Cache File Format
 
@@ -243,20 +262,8 @@ Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://gith
 
 ### Cached Packages
 
-The cache covers these packages:
-
-- `Mathlib`
-- `Batteries`
-- `Aesop`
-- `Cli`
-- `ImportGraph`
-- `LeanSearchClient`
-- `Plausible`
-- `Qq`
-- `ProofWidgets`
-- `Archive`
-- `Counterexamples`
-- `MathlibTest`
+The cache covers the modules whose root is in `moduleRoots` of `Cache/config.json`
+(see [Cache Configuration](#cache-configuration)).
 
 CI uploads `MathlibTest` only for commits that write the `master` container.
 `lake exe cache get` without arguments does not fetch it. To fetch it, run
