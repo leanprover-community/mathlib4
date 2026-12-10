@@ -5,6 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Topology.Defs.Induced
 
 /-!
@@ -161,5 +162,249 @@ instance [Ord X] : Ord (WithTopology X t) where
 
 instance [LinearOrder X] : LinearOrder (WithTopology X t) :=
   ofTopology_injective t |>.linearOrder _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+
+variable (X) in
+/-- `WithTopology.ofTopology` as an order isomorphism. -/
+@[expose, simps! -fullyApplied]
+def orderIso [LE X] : WithTopology X t ≃o X where
+  toEquiv := WithTopology.equiv X t
+  map_rel_iff' := .rfl
+
+instance [Nontrivial X] : Nontrivial (WithTopology X t) :=
+  (WithTopology.equiv X t).nontrivial
+
+/-! #### Order properties -/
+
+@[to_dual]
+instance [LE X] [IsDirectedOrder X] : IsDirectedOrder (WithTopology X t) where
+  directed a b :=
+    let ⟨c, ha, hb⟩ := exists_ge_ge a.ofTopology b.ofTopology
+    ⟨toTopology t c, ha, hb⟩
+
+@[to_dual]
+instance [LT X] [NoMaxOrder X] : NoMaxOrder (WithTopology X t) where
+  exists_gt a :=
+    let ⟨b, h⟩ := exists_gt a.ofTopology
+    ⟨toTopology t b, h⟩
+
+@[to_dual]
+instance [LE X] [NoTopOrder X] : NoTopOrder (WithTopology X t) where
+  exists_not_le a :=
+    let ⟨b, h⟩ := exists_not_le a.ofTopology
+    ⟨toTopology t b, h⟩
+
+instance [LT X] [DenselyOrdered X] : DenselyOrdered (WithTopology X t) where
+  dense _ _ h :=
+    let ⟨c, hac, hcb⟩ := exists_between (α := X) h
+    ⟨toTopology t c, hac, hcb⟩
+
+@[to_dual]
+instance [LT X] [WellFoundedLT X] : WellFoundedLT (WithTopology X t) :=
+  InvImage.wf ofTopology wellFounded_lt
+
+/-! #### Bounded orders and lattice operations -/
+
+@[to_dual]
+instance [Top X] : Top (WithTopology X t) where
+  top := toTopology t ⊤
+
+@[to_dual]
+instance [LE X] [OrderTop X] : OrderTop (WithTopology X t) where
+  le_top a := le_top (a := a.ofTopology)
+
+instance [LE X] [BoundedOrder X] : BoundedOrder (WithTopology X t) where
+
+@[to_dual instHNot]
+instance instCompl [Compl X] : Compl (WithTopology X t) where
+  compl x := toTopology t x.ofTopologyᶜ
+
+@[to_dual instSDiff]
+instance instHImp [HImp X] : HImp (WithTopology X t) where
+  himp x y := toTopology t (x.ofTopology ⇨ y.ofTopology)
+
+@[to_dual]
+instance [SupSet X] : SupSet (WithTopology X t) where
+  sSup s := toTopology t (sSup (ofTopology '' s))
+
+section Lemmas
+
+variable {t}
+
+@[simp]
+lemma toTopology_le_toTopology_iff [LE X] {x y : X} : toTopology t x ≤ toTopology t y ↔ x ≤ y :=
+  .rfl
+
+@[simp]
+lemma toTopology_lt_toTopology_iff [LT X] {x y : X} : toTopology t x < toTopology t y ↔ x < y :=
+  .rfl
+
+lemma ofTopology_le_ofTopology_iff [LE X] {x y : WithTopology X t} :
+    x.ofTopology ≤ y.ofTopology ↔ x ≤ y :=
+  .rfl
+
+lemma ofTopology_lt_ofTopology_iff [LT X] {x y : WithTopology X t} :
+    x.ofTopology < y.ofTopology ↔ x < y :=
+  .rfl
+
+@[to_dual (attr := simp)]
+lemma ofTopology_top [Top X] : (⊤ : WithTopology X t).ofTopology = ⊤ := rfl
+
+@[to_dual (attr := simp)]
+lemma toTopology_top [Top X] : toTopology t (⊤ : X) = ⊤ := rfl
+
+@[to_dual (attr := simp)]
+lemma ofTopology_sup [Max X] (x y : WithTopology X t) :
+    (x ⊔ y).ofTopology = x.ofTopology ⊔ y.ofTopology :=
+  rfl
+
+@[to_dual (attr := simp)]
+lemma toTopology_sup [Max X] (x y : X) : toTopology t (x ⊔ y) = toTopology t x ⊔ toTopology t y :=
+  rfl
+
+@[to_dual (attr := simp) ofTopology_hnot]
+lemma ofTopology_compl [Compl X] (x : WithTopology X t) : xᶜ.ofTopology = x.ofTopologyᶜ := rfl
+
+@[to_dual (attr := simp) toTopology_hnot]
+lemma toTopology_compl [Compl X] (x : X) : toTopology t xᶜ = (toTopology t x)ᶜ := rfl
+
+@[to_dual (attr := simp) ofTopology_sdiff]
+lemma ofTopology_himp [HImp X] (x y : WithTopology X t) :
+    (x ⇨ y).ofTopology = x.ofTopology ⇨ y.ofTopology :=
+  rfl
+
+@[to_dual (attr := simp) toTopology_sdiff]
+lemma toTopology_himp [HImp X] (x y : X) :
+    toTopology t (x ⇨ y) = toTopology t x ⇨ toTopology t y :=
+  rfl
+
+@[to_dual (attr := simp)]
+lemma ofTopology_sSup [SupSet X] (s : Set (WithTopology X t)) :
+    (sSup s).ofTopology = sSup (ofTopology '' s) :=
+  rfl
+
+@[to_dual (attr := simp)]
+lemma ofTopology_iSup {ι : Sort*} [SupSet X] (f : ι → WithTopology X t) :
+    (⨆ i, f i).ofTopology = ⨆ i, (f i).ofTopology :=
+  congrArg sSup (Set.range_comp ofTopology f).symm
+
+@[to_dual (attr := simp)]
+lemma toTopology_iSup {ι : Sort*} [SupSet X] (f : ι → X) :
+    toTopology t (⨆ i, f i) = ⨆ i, toTopology t (f i) :=
+  ofTopology_injective t (ofTopology_iSup (toTopology t ∘ f)).symm
+
+@[to_dual]
+lemma isLUB_image_ofTopology [LE X] {s : Set (WithTopology X t)} {x : WithTopology X t} :
+    IsLUB (ofTopology '' s) x.ofTopology ↔ IsLUB s x := by
+  simp only [IsLUB, IsLeast, upperBounds, lowerBounds, Set.forall_mem_image, Set.mem_ofPred_eq,
+    (toTopology_surjective t).forall]
+  rfl
+
+@[to_dual]
+lemma bddAbove_image_ofTopology [LE X] {s : Set (WithTopology X t)} :
+    BddAbove (ofTopology '' s) ↔ BddAbove s := by
+  simp only [BddAbove, upperBounds, Set.Nonempty, Set.forall_mem_image, Set.mem_ofPred_eq,
+    (toTopology_surjective t).exists]
+  rfl
+
+end Lemmas
+
+/-! #### Heyting and Boolean algebras -/
+
+instance [GeneralizedHeytingAlgebra X] : GeneralizedHeytingAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.generalizedHeytingAlgebra _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    rfl fun _ _ ↦ rfl
+
+instance [GeneralizedCoheytingAlgebra X] : GeneralizedCoheytingAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.generalizedCoheytingAlgebra _ .rfl .rfl (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) rfl fun _ _ ↦ rfl
+
+instance [HeytingAlgebra X] : HeytingAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.heytingAlgebra _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) rfl rfl
+    (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [CoheytingAlgebra X] : CoheytingAlgebra (WithTopology X t) where
+  top_sdiff a := congrArg (toTopology t) (top_sdiff' a.ofTopology)
+
+instance [BiheytingAlgebra X] : BiheytingAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.biheytingAlgebra _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) rfl rfl
+    (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [GeneralizedBooleanAlgebra X] : GeneralizedBooleanAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.generalizedBooleanAlgebra _ .rfl .rfl (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) rfl fun _ _ ↦ rfl
+
+instance [BooleanAlgebra X] : BooleanAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.booleanAlgebra _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) rfl rfl
+    (fun _ ↦ rfl) (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+/-! #### Complete lattices -/
+
+instance [CompleteLattice X] : CompleteLattice (WithTopology X t) :=
+  ofTopology_injective t |>.completeLattice _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl
+
+instance [Order.Frame X] : Order.Frame (WithTopology X t) :=
+  ofTopology_injective t |>.frame _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [Order.Coframe X] : Order.Coframe (WithTopology X t) :=
+  ofTopology_injective t |>.coframe _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [CompleteDistribLattice X] : CompleteDistribLattice (WithTopology X t) :=
+  ofTopology_injective t |>.completeDistribLattice _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [CompletelyDistribLattice X] : CompletelyDistribLattice (WithTopology X t) :=
+  ofTopology_injective t |>.completelyDistribLattice _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [CompleteBooleanAlgebra X] : CompleteBooleanAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.completeBooleanAlgebra _ .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl) (fun _ _ ↦ rfl)
+    fun _ _ ↦ rfl
+
+instance [CompleteAtomicBooleanAlgebra X] : CompleteAtomicBooleanAlgebra (WithTopology X t) :=
+  ofTopology_injective t |>.completeAtomicBooleanAlgebra _ .rfl .rfl (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) (fun _ ↦ sSup_image) (fun _ ↦ sInf_image) rfl rfl (fun _ ↦ rfl)
+    (fun _ _ ↦ rfl) (fun _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [CompleteLinearOrder X] : CompleteLinearOrder (WithTopology X t) where
+  __ := (inferInstance : CompleteLattice (WithTopology X t))
+  __ := (inferInstance : BiheytingAlgebra (WithTopology X t))
+  __ := (inferInstance : LinearOrder (WithTopology X t))
+
+/-! #### Conditionally complete lattices -/
+
+instance [ConditionallyCompleteLattice X] : ConditionallyCompleteLattice (WithTopology X t) where
+  isLUB_sSup_of_isLUB _ _ h := isLUB_image_ofTopology.1 <|
+    OrderSupSet.isLUB_sSup_of_isLUB _ _ (isLUB_image_ofTopology.2 h)
+  isGLB_sInf_of_isGLB _ _ h := isGLB_image_ofTopology.1 <|
+    OrderInfSet.isGLB_sInf_of_isGLB _ _ (isGLB_image_ofTopology.2 h)
+  exists_isLUB_of_nonempty_bddAbove _ hne hbdd :=
+    let ⟨a, ha⟩ := ConditionallyCompleteLattice.exists_isLUB_of_nonempty_bddAbove _
+      (hne.image ofTopology) (bddAbove_image_ofTopology.2 hbdd)
+    ⟨toTopology t a, isLUB_image_ofTopology.1 ha⟩
+  exists_isGLB_of_nonempty_bddBelow _ hne hbdd :=
+    let ⟨a, ha⟩ := ConditionallyCompleteLattice.exists_isGLB_of_nonempty_bddBelow _
+      (hne.image ofTopology) (bddBelow_image_ofTopology.2 hbdd)
+    ⟨toTopology t a, isGLB_image_ofTopology.1 ha⟩
+
+instance [ConditionallyCompleteLinearOrder X] :
+    ConditionallyCompleteLinearOrder (WithTopology X t) where
+  __ := (inferInstance : ConditionallyCompleteLattice (WithTopology X t))
+  __ := (inferInstance : LinearOrder (WithTopology X t))
+  csSup_of_not_bddAbove s h := congrArg (toTopology t) <| by
+    rw [ConditionallyCompleteLinearOrder.csSup_of_not_bddAbove _
+      (mt bddAbove_image_ofTopology.1 h), Set.image_empty]
+  csInf_of_not_bddBelow s h := congrArg (toTopology t) <| by
+    rw [ConditionallyCompleteLinearOrder.csInf_of_not_bddBelow _
+      (mt bddBelow_image_ofTopology.1 h), Set.image_empty]
+
+instance [ConditionallyCompleteLinearOrderBot X] :
+    ConditionallyCompleteLinearOrderBot (WithTopology X t) where
+  __ := (inferInstance : OrderBot (WithTopology X t))
 
 end WithTopology

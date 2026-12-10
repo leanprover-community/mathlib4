@@ -6,16 +6,31 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Module.Equiv.Defs
+public import Mathlib.Algebra.Order.Archimedean.Defs
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.GroupWithZero.Canonical
+public import Mathlib.Algebra.Order.Module.Defs
+public import Mathlib.Algebra.Order.Monoid.Basic
+public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
+public import Mathlib.Algebra.Order.Ring.InjSurj
+public import Mathlib.Algebra.Order.Sub.Defs
 public import Mathlib.Topology.WithTopology
 
 /-!
 # Algebraic instances on `WithTopology`
 
 In this file we transfer algebraic structures (groups, rings, fields, actions, modules, algebras)
+and ordered algebraic structures (ordered monoids, rings, and modules, floor rings, etc.)
 from `X` to the type synonym `WithTopology X t`.
+
+For actions, `WithTopology` may appear on either side:
+an action of `M` on `X` induces actions of `M` on `WithTopology X t`
+and of `WithTopology M u` on `X`.
 
 We also define a `DFunLike` instance on `WithTopology X t` in two cases:
 
@@ -264,9 +279,6 @@ instance [CommGroup X] : CommGroup (WithTopology X t) :=
 
 /-! ### Structures with zero -/
 
-instance [Nontrivial X] : Nontrivial (WithTopology X t) :=
-  (WithTopology.equiv X t).nontrivial
-
 instance [MulZeroClass X] : MulZeroClass (WithTopology X t) :=
   ofTopology_injective t |>.mulZeroClass _ rfl fun _ _ ↦ rfl
 
@@ -393,6 +405,158 @@ instance [Field X] : Field (WithTopology X t) :=
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
     (fun _ ↦ rfl) fun _ ↦ rfl
 
+instance [Mul X] [Zero X] [IsLeftCancelMulZero X] : IsLeftCancelMulZero (WithTopology X t) where
+  mul_left_cancel_of_ne_zero ha _ _ h := ofTopology_injective t <|
+    IsLeftCancelMulZero.mul_left_cancel_of_ne_zero (M₀ := X)
+      (fun h₀ ↦ ha (congrArg (toTopology t) h₀)) (congrArg ofTopology h)
+
+instance [Mul X] [Zero X] [IsRightCancelMulZero X] : IsRightCancelMulZero (WithTopology X t) where
+  mul_right_cancel_of_ne_zero ha _ _ h := ofTopology_injective t <|
+    IsRightCancelMulZero.mul_right_cancel_of_ne_zero (M₀ := X)
+      (fun h₀ ↦ ha (congrArg (toTopology t) h₀)) (congrArg ofTopology h)
+
+instance [Mul X] [Zero X] [IsCancelMulZero X] : IsCancelMulZero (WithTopology X t) where
+
+instance [Semiring X] [IsDomain X] : IsDomain (WithTopology X t) where
+
+instance [AddMonoidWithOne X] [CharZero X] : CharZero (WithTopology X t) where
+  cast_injective _ _ h := Nat.cast_injective (R := X) (congrArg ofTopology h)
+
+/-! ### Ordered algebraic structures -/
+
+section Order
+
+@[to_additive]
+instance [Mul X] [LE X] [MulLeftMono X] : MulLeftMono (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulLeftMono X›.elim a.ofTopology h⟩
+
+@[to_additive]
+instance [Mul X] [LE X] [MulRightMono X] : MulRightMono (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulRightMono X›.elim a.ofTopology h⟩
+
+@[to_additive]
+instance [Mul X] [LT X] [MulLeftStrictMono X] : MulLeftStrictMono (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulLeftStrictMono X›.elim a.ofTopology h⟩
+
+@[to_additive]
+instance [Mul X] [LT X] [MulRightStrictMono X] : MulRightStrictMono (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulRightStrictMono X›.elim a.ofTopology h⟩
+
+instance [Mul X] [LE X] [MulLeftReflectLE X] : MulLeftReflectLE (WithTopology X t) :=
+  ⟨fun h ↦ MulLeftReflectLE.le_of_mul_le_mul_left' (M := X) h⟩
+
+instance [Add X] [LE X] [AddLeftReflectLE X] : AddLeftReflectLE (WithTopology X t) :=
+  ⟨fun h ↦ AddLeftReflectLE.le_of_add_le_add_left (M := X) h⟩
+
+instance [Mul X] [LE X] [MulRightReflectLE X] : MulRightReflectLE (WithTopology X t) :=
+  ⟨fun h ↦ MulRightReflectLE.le_of_mul_le_mul_right' (M := X) h⟩
+
+instance [Add X] [LE X] [AddRightReflectLE X] : AddRightReflectLE (WithTopology X t) :=
+  ⟨fun h ↦ AddRightReflectLE.le_of_add_le_add_right (M := X) h⟩
+
+@[to_additive]
+instance [Mul X] [LT X] [MulLeftReflectLT X] : MulLeftReflectLT (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulLeftReflectLT X›.elim a.ofTopology h⟩
+
+@[to_additive]
+instance [Mul X] [LT X] [MulRightReflectLT X] : MulRightReflectLT (WithTopology X t) :=
+  ⟨fun a _ _ h ↦ ‹MulRightReflectLT X›.elim a.ofTopology h⟩
+
+@[to_additive]
+instance [CommMonoid X] [Preorder X] [IsOrderedMonoid X] : IsOrderedMonoid (WithTopology X t) :=
+  Function.Injective.isOrderedMonoid ofTopology (fun _ _ ↦ rfl) .rfl
+
+@[to_additive]
+instance [CommMonoid X] [Preorder X] [IsOrderedCancelMonoid X] :
+    IsOrderedCancelMonoid (WithTopology X t) :=
+  Function.Injective.isOrderedCancelMonoid ofTopology (fun _ _ ↦ rfl) .rfl
+
+@[to_additive]
+instance [Mul X] [LE X] [ExistsMulOfLE X] : ExistsMulOfLE (WithTopology X t) where
+  exists_mul_of_le h :=
+    let ⟨c, hc⟩ := exists_mul_of_le (α := X) h
+    ⟨toTopology t c, congrArg (toTopology t) hc⟩
+
+@[to_additive]
+instance [Mul X] [LE X] [CanonicallyOrderedMul X] : CanonicallyOrderedMul (WithTopology X t) where
+  le_mul_self a b := CanonicallyOrderedMul.le_mul_self a.ofTopology b.ofTopology
+  le_self_mul a b := CanonicallyOrderedMul.le_self_mul a.ofTopology b.ofTopology
+
+instance [LE X] [Add X] [Sub X] [OrderedSub X] : OrderedSub (WithTopology X t) where
+  tsub_le_iff_right a b c := OrderedSub.tsub_le_iff_right a.ofTopology b.ofTopology c.ofTopology
+
+instance [AddCommMonoid X] [PartialOrder X] [Archimedean X] : Archimedean (WithTopology X t) where
+  arch x _ hy := Archimedean.arch x.ofTopology hy
+
+instance [CommMonoid X] [PartialOrder X] [MulArchimedean X] :
+    MulArchimedean (WithTopology X t) where
+  arch x _ hy := MulArchimedean.arch x.ofTopology hy
+
+instance [Mul X] [Zero X] [Preorder X] [PosMulMono X] :
+    PosMulMono (WithTopology X t) :=
+  Function.Injective.posMulMono ofTopology rfl (fun _ _ ↦ rfl) .rfl
+
+instance [Mul X] [Zero X] [Preorder X] [MulPosMono X] :
+    MulPosMono (WithTopology X t) :=
+  Function.Injective.mulPosMono ofTopology rfl (fun _ _ ↦ rfl) .rfl
+
+instance [Mul X] [Zero X] [Preorder X] [PosMulStrictMono X] :
+    PosMulStrictMono (WithTopology X t) :=
+  Function.Injective.posMulStrictMono ofTopology rfl (fun _ _ ↦ rfl) .rfl
+
+instance [Mul X] [Zero X] [Preorder X] [MulPosStrictMono X] :
+    MulPosStrictMono (WithTopology X t) :=
+  Function.Injective.mulPosStrictMono ofTopology rfl (fun _ _ ↦ rfl) .rfl
+
+instance [Mul X] [Zero X] [Preorder X] [PosMulReflectLT X] :
+    PosMulReflectLT (WithTopology X t) where
+  elim a _ _ h := lt_of_mul_lt_mul_left (α := X) h a.property
+
+instance [Mul X] [Zero X] [Preorder X] [MulPosReflectLT X] :
+    MulPosReflectLT (WithTopology X t) where
+  elim a _ _ h := lt_of_mul_lt_mul_right (α := X) h a.property
+
+instance [Mul X] [Zero X] [Preorder X] [PosMulReflectLE X] :
+    PosMulReflectLE (WithTopology X t) where
+  elim a _ _ h := le_of_mul_le_mul_left (α := X) h a.property
+
+instance [Mul X] [Zero X] [Preorder X] [MulPosReflectLE X] :
+    MulPosReflectLE (WithTopology X t) where
+  elim a _ _ h := le_of_mul_le_mul_right (α := X) h a.property
+
+instance [Semiring X] [PartialOrder X] [IsOrderedRing X] : IsOrderedRing (WithTopology X t) :=
+  Function.Injective.isOrderedRing ofTopology rfl rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) .rfl
+
+instance [Semiring X] [PartialOrder X] [IsStrictOrderedRing X] :
+    IsStrictOrderedRing (WithTopology X t) :=
+  Function.Injective.isStrictOrderedRing ofTopology rfl rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) .rfl
+    .rfl
+
+instance [Semiring X] [PartialOrder X] [FloorSemiring X] : FloorSemiring (WithTopology X t) where
+  floor a := FloorSemiring.floor a.ofTopology
+  ceil a := FloorSemiring.ceil a.ofTopology
+  floor_of_neg h := FloorSemiring.floor_of_neg (α := X) h
+  gc_floor h := FloorSemiring.gc_floor (α := X) h
+  gc_ceil a n := FloorSemiring.gc_ceil a.ofTopology n
+
+instance [Ring X] [LinearOrder X] [FloorRing X] : FloorRing (WithTopology X t) where
+  floor a := FloorRing.floor a.ofTopology
+  ceil a := FloorRing.ceil a.ofTopology
+  gc_coe_floor z a := FloorRing.gc_coe_floor z a.ofTopology
+  gc_ceil_coe a z := FloorRing.gc_ceil_coe a.ofTopology z
+
+instance [LinearOrderedCommMonoidWithZero X] :
+    LinearOrderedCommMonoidWithZero (WithTopology X t) :=
+  ofTopology_injective t |>.linearOrderedCommMonoidWithZero _ rfl rfl (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) rfl fun _ _ ↦ rfl
+
+instance [LinearOrderedCommGroupWithZero X] :
+    LinearOrderedCommGroupWithZero (WithTopology X t) where
+  __ := (inferInstance : LinearOrderedCommMonoidWithZero (WithTopology X t))
+  __ := (inferInstance : CommGroupWithZero (WithTopology X t))
+
+end Order
+
 /-! ### Equivalences -/
 
 variable (X) in
@@ -464,6 +628,136 @@ variable (R X) in
 def linearEquiv [Semiring R] [AddCommMonoid X] [Module R X] : WithTopology X t ≃ₗ[R] X where
   toAddEquiv := addEquiv X t
   map_smul' _ _ := rfl
+
+instance [Monoid M] [Monoid X] [MulDistribMulAction M X] :
+    MulDistribMulAction M (WithTopology X t) :=
+  ofTopology_injective t |>.mulDistribMulAction (mulEquiv X t).toMonoidHom fun _ _ ↦ rfl
+
+@[to_additive]
+instance [SMul M X] [FaithfulSMul M X] : FaithfulSMul M (WithTopology X t) where
+  eq_of_smul_eq_smul h := eq_of_smul_eq_smul fun x ↦ congrArg ofTopology (h (toTopology t x))
+
+section OrderedSMul
+
+variable [SMul M X] [Preorder M] [Preorder X]
+
+instance [Zero M] [PosSMulMono M X] : PosSMulMono M (WithTopology X t) where
+  smul_le_smul_of_nonneg_left _ ha _ _ hb :=
+    PosSMulMono.smul_le_smul_of_nonneg_left (β := X) ha hb
+
+instance [Zero M] [PosSMulStrictMono M X] : PosSMulStrictMono M (WithTopology X t) where
+  smul_lt_smul_of_pos_left _ ha _ _ hb :=
+    PosSMulStrictMono.smul_lt_smul_of_pos_left (β := X) ha hb
+
+instance [Zero M] [PosSMulReflectLT M X] : PosSMulReflectLT M (WithTopology X t) where
+  lt_of_smul_lt_smul_left _ ha _ _ hb :=
+    PosSMulReflectLT.lt_of_smul_lt_smul_left (β := X) ha hb
+
+instance [Zero M] [PosSMulReflectLE M X] : PosSMulReflectLE M (WithTopology X t) where
+  le_of_smul_le_smul_left _ ha _ _ hb :=
+    PosSMulReflectLE.le_of_smul_le_smul_left (β := X) ha hb
+
+instance [Zero X] [SMulPosMono M X] : SMulPosMono M (WithTopology X t) where
+  smul_le_smul_of_nonneg_right _ hb _ _ ha :=
+    SMulPosMono.smul_le_smul_of_nonneg_right (β := X) hb ha
+
+instance [Zero X] [SMulPosStrictMono M X] : SMulPosStrictMono M (WithTopology X t) where
+  smul_lt_smul_of_pos_right _ hb _ _ ha :=
+    SMulPosStrictMono.smul_lt_smul_of_pos_right (β := X) hb ha
+
+instance [Zero X] [SMulPosReflectLT M X] : SMulPosReflectLT M (WithTopology X t) where
+  lt_of_smul_lt_smul_right _ hb _ _ ha :=
+    SMulPosReflectLT.lt_of_smul_lt_smul_right (β := X) hb ha
+
+instance [Zero X] [SMulPosReflectLE M X] : SMulPosReflectLE M (WithTopology X t) where
+  le_of_smul_le_smul_right _ hb _ _ ha :=
+    SMulPosReflectLE.le_of_smul_le_smul_right (β := X) hb ha
+
+instance [Zero M] [Zero X] [IsOrderedModule M X] : IsOrderedModule M (WithTopology X t) where
+
+instance [Zero M] [Zero X] [IsStrictOrderedModule M X] :
+    IsStrictOrderedModule M (WithTopology X t) where
+
+end OrderedSMul
+
+/-! ### Actions by `WithTopology M u`
+
+In this section we let `WithTopology M u` act on `X` via the action of `M` on `X`. -/
+
+section ScalarLeft
+
+variable {N : Type*} (u : TopologicalSpace M)
+
+@[to_additive]
+instance instSMulLeft [SMul M X] : SMul (WithTopology M u) X where
+  smul c x := c.ofTopology • x
+
+variable {u} in
+@[to_additive (attr := simp)]
+lemma toTopology_smul_left [SMul M X] (c : M) (x : X) : toTopology u c • x = c • x := rfl
+
+variable {u} in
+@[to_additive (attr := simp)]
+lemma ofTopology_smul_left [SMul M X] (c : WithTopology M u) (x : X) : c.ofTopology • x = c • x :=
+  rfl
+
+@[to_additive]
+instance [Monoid M] [MulAction M X] : MulAction (WithTopology M u) X where
+  one_smul := one_smul M
+  mul_smul _ _ := mul_smul _ _
+
+@[to_additive]
+instance [SMul M X] [SMul N X] [SMulCommClass M N X] : SMulCommClass (WithTopology M u) N X where
+  smul_comm c := smul_comm c.ofTopology
+
+@[to_additive]
+instance [SMul M X] [SMul N X] [SMulCommClass N M X] : SMulCommClass N (WithTopology M u) X where
+  smul_comm n c := smul_comm n c.ofTopology
+
+@[to_additive]
+instance [SMul M N] [SMul M X] [SMul N X] [IsScalarTower M N X] :
+    IsScalarTower (WithTopology M u) N X where
+  smul_assoc c := smul_assoc c.ofTopology
+
+@[to_additive]
+instance [SMul N M] [SMul N X] [SMul M X] [IsScalarTower N M X] :
+    IsScalarTower N (WithTopology M u) X where
+  smul_assoc n c := smul_assoc n c.ofTopology
+
+@[to_additive]
+instance [SMul M X] [FaithfulSMul M X] : FaithfulSMul (WithTopology M u) X where
+  eq_of_smul_eq_smul h := ofTopology_injective u (eq_of_smul_eq_smul h)
+
+instance [Zero X] [SMulZeroClass M X] : SMulZeroClass (WithTopology M u) X where
+  smul_zero c := smul_zero c.ofTopology
+
+instance [AddZeroClass X] [DistribSMul M X] : DistribSMul (WithTopology M u) X where
+  smul_add c := smul_add c.ofTopology
+
+instance [Monoid M] [AddMonoid X] [DistribMulAction M X] :
+    DistribMulAction (WithTopology M u) X where
+  smul_zero c := smul_zero c.ofTopology
+  smul_add c := smul_add c.ofTopology
+
+instance [Monoid M] [Monoid X] [MulDistribMulAction M X] :
+    MulDistribMulAction (WithTopology M u) X where
+  smul_one c := smul_one c.ofTopology
+  smul_mul c := smul_mul' c.ofTopology
+
+instance [Semiring M] [AddCommMonoid X] [Module M X] : Module (WithTopology M u) X where
+  add_smul _ _ := add_smul _ _
+  zero_smul := zero_smul M
+
+instance [CommSemiring M] [Semiring X] [Algebra M X] : Algebra (WithTopology M u) X where
+  algebraMap := (algebraMap M X).comp (ringEquiv M u).toRingHom
+  commutes' c := Algebra.commutes c.ofTopology
+  smul_def' c := Algebra.smul_def c.ofTopology
+
+lemma algebraMap_left_apply [CommSemiring M] [Semiring X] [Algebra M X] (c : WithTopology M u) :
+    algebraMap (WithTopology M u) X c = algebraMap M X c.ofTopology :=
+  rfl
+
+end ScalarLeft
 
 /-! ### Function-like structures -/
 
