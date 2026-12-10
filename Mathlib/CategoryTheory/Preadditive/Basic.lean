@@ -47,7 +47,6 @@ additive, preadditive, Hom group, Ab-category, Ab-enriched
 
 @[expose] public section
 
-
 universe w v u
 
 open CategoryTheory.Limits
@@ -79,7 +78,7 @@ attribute [to_dual self (reorder :=
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 namespace End
 
-@[simps!]
+@[simps! zero_asHom neg_asHom sub_asHom add_asHom]
 instance (X : C) : AddCommGroup (End X) := (End.homEquiv (X := X)).addCommGroup
 
 /-- The additive bijection `End X ≃+ (X ⟶ X)`
@@ -208,9 +207,9 @@ instance {X : C} : Ring (End X) :=
     neg_add_cancel := neg_add_cancel }
 
 instance moduleEndRight {X Y : C} : Module (End Y) (X ⟶ Y) where
-  smul_add _ _ _ := add_comp _ _ _ _ _ _
+  smul_add _ _ _ := add_comp ..
   smul_zero _ := zero_comp
-  add_smul _ _ _ := comp_add _ _ _ _ _ _
+  add_smul _ _ _ := comp_add ..
   zero_smul _ := comp_zero
 
 to_dual_name_hint Mono Epi, ι π, Lift Desc

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas which are consequences of monoidal coherence
 
@@ -19,7 +22,6 @@ or if they can be replaced by use of the `coherence` tactic.
 -/
 
 public section
-
 
 open CategoryTheory
 

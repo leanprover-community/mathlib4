@@ -37,6 +37,7 @@ mapping `⨁ i, A i →+ ⨆ i, A i` can be obtained as
 `DirectSum.toAddMonoid (fun i ↦ AddSubmonoid.inclusion <| le_iSup A i)`.
 
 This file also provides some extra structure on `A 0`, namely:
+
 * `SetLike.GradeZero.subsemiring`, which leads to
   * `SetLike.GradeZero.instSemiring`
   * `SetLike.GradeZero.instCommSemiring`
@@ -52,7 +53,6 @@ internally graded ring
 -/
 
 @[expose] public section
-
 
 open DirectSum
 
@@ -86,7 +86,6 @@ section DirectSum
 variable [DecidableEq ι]
 
 /-! #### From `AddSubmonoid`s and `AddSubgroup`s -/
-
 
 namespace SetLike
 
@@ -138,7 +137,7 @@ def coeRingHom [AddMonoid ι] [SetLike.GradedMonoid A] : (⨁ i, A i) →+* R :=
 @[simp]
 theorem coeRingHom_of [AddMonoid ι] [SetLike.GradedMonoid A] (i : ι) (x : A i) :
     (coeRingHom A : _ →+* R) (of (fun i => A i) i x) = x :=
-  DirectSum.toSemiring_of _ _ _ _ _
+  DirectSum.toSemiring_of ..
 
 theorem coe_mul_apply [AddMonoid ι] [SetLike.GradedMonoid A]
     [∀ (i : ι) (x : A i), Decidable (x ≠ 0)] (r r' : ⨁ i, A i) (n : ι) :

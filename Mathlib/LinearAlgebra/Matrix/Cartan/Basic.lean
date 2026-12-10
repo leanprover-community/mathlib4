@@ -21,7 +21,12 @@ This file defines Cartan matrices for simple Lie algebras, both the exceptional 
 (E₆, E₇, E₈, F₄, G₂) and the classical infinite families (A, B, C, D), as well as the
 generalized Eₙ family obtained by continuing the E-type Dynkin diagram.
 
-It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`.
+It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`,
+and shows that two distinct indices of such a matrix are joined by at most a triple bond
+(`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
+
+Finally, it defines `CartanMatrix.addLeaf`, which adds to a matrix indexed by `Fin n` a new index
+joined only to a given index.
 
 ## Main definitions
 
@@ -35,6 +40,9 @@ It also defines the predicate that a matrix is a finite-type Cartan matrix `Matr
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))
 * `CartanMatrix.D` : The Cartan matrix of type Dₙ (corresponding to so(2n))
+
+### Attaching a leaf
+* `CartanMatrix.addLeaf` : Add a new index joined only to a given index
 
 ## References
 
@@ -203,6 +211,31 @@ theorem A_isSymm : (A n).IsSymm := A_transpose n
 
 theorem D_isSymm : (D n).IsSymm := D_transpose n
 
+/-! ### Symmetries -/
+
+/-- Reversing the order of the indices is a symmetry of the path `Aₙ`. -/
+theorem A_submatrix_revPerm :
+    (A n).submatrix Fin.revPerm Fin.revPerm = A n := by
+  ext i j
+  simp [A, Fin.ext_iff]
+  lia
+
+theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 1) (he₁ : e 1 = 0)
+    (he : ∀ i, 2 ≤ i.val → e i = i) :
+    (D n).submatrix e e = D n := by
+  have h1 : 1 % n = 1 := Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt
+  ext i j
+  simp only [D, submatrix_apply, of_apply, Fin.ext_iff]
+  grind
+
+theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
+    (D n).submatrix (Equiv.swap 0 1) (Equiv.swap 0 1) = D n :=
+  D_submatrix_swap n _ (by simp) (by simp) fun i hi ↦ by
+    apply Equiv.swap_apply_of_ne_of_ne
+    · lia
+    · rintro rfl
+      simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
+
 /-! ### Small cases -/
 
 theorem A_one : A 1 = !![2] := by decide
@@ -240,8 +273,6 @@ theorem D_four : D 4 = !![ 2,  0, -1,  0;
                           -1, -1,  2, -1;
                            0,  0, -1,  2] := by decide
 
-
-
 /-! ### Exceptional matrix diagonal entries -/
 
 @[simp] theorem E_diag (n : ℕ) (i : Fin n) : E n i i = 2 := by
@@ -259,7 +290,6 @@ theorem E₈_diag (i : Fin 8) : E 8 i i = 2 := E_diag 8 i
 @[simp] theorem F₄_diag (i : Fin 4) : F₄ i i = 2 := by fin_cases i <;> decide
 
 @[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> decide
-
 
 /-! ### Exceptional matrix off-diagonal entries -/
 
@@ -491,7 +521,60 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
+variable {ι : Type*} {M : Matrix ι ι ℤ}
+
+namespace Matrix.IsGeneralizedCartan
+
+variable (hM : M.IsGeneralizedCartan)
+include hM
+
+protected lemma transpose : Mᵀ.IsGeneralizedCartan where
+  diag i := hM.diag i
+  offDiag_nonpos i j hij := hM.offDiag_nonpos j i hij.symm
+  zero_comm i j := hM.zero_comm j i
+
+omit hM in
+@[simp] protected lemma transpose_iff :
+    Mᵀ.IsGeneralizedCartan ↔ M.IsGeneralizedCartan :=
+  ⟨fun h ↦ by simpa using h.transpose, IsGeneralizedCartan.transpose⟩
+
+lemma lt_zero_comm {i j : ι} : M i j < 0 ↔ M j i < 0 := by
+  rcases eq_or_ne i j with rfl | hij; · rfl
+  grind [hM.zero_comm i j, hM.offDiag_nonpos i j hij, hM.offDiag_nonpos j i hij.symm]
+
+lemma mul_nonneg_of_ne (i j : ι) : 0 ≤ M i j * M j i := by
+  rcases eq_or_ne i j with rfl | h
+  · simp [hM.diag]
+  · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
+
+lemma mul_eq_one_iff {i j : ι} :
+    M i j * M j i = 1 ↔ M i j = -1 ∧ M j i = -1 := by
+  refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ by simp [h₁, h₂]⟩
+  have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
+  have := hM.offDiag_nonpos i j hij
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
+
+section Submatrix
+
+variable {κ : Type*}
+
+protected lemma submatrix {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).IsGeneralizedCartan where
+  diag i := hM.diag (f i)
+  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
+  zero_comm i j := hM.zero_comm (f i) (f j)
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsGeneralizedCartan ↔ M.IsGeneralizedCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
+
+end Matrix.IsGeneralizedCartan
+
+variable [Fintype ι] [DecidableEq ι]
 
 namespace Matrix.IsFiniteCartan
 
@@ -533,11 +616,13 @@ lemma det_ne_zero : M.det ≠ 0 := by
   obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
   simpa [hMv] using hM.exists_mul_mulVec_pos hv
 
-protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ → ι} (hf : Injective f) :
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+protected theorem submatrix {f : κ → ι} (hf : Injective f) :
     (M.submatrix f f).IsFiniteCartan where
-  diag i := hM.diag (f i)
-  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
-  zero_comm i j := hM.zero_comm (f i) (f j)
+  toIsGeneralizedCartan := hM.toIsGeneralizedCartan.submatrix hf
   exists_posDef' := by
     obtain ⟨d, hd, h⟩ := hM.exists_posDef'
     refine ⟨d ∘ f, fun i ↦ hd (f i), fun x hx ↦ ?_⟩
@@ -549,6 +634,18 @@ protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ �
     convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
     simp only [dotProduct_diagonal_mul_mulVec, hmul]
     exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+
+/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
+protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
+  hM.submatrix e.symm.injective
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
 
 lemma exists_apply_ne_zero_and [Nonempty ι] :
     ∃ i j, M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
@@ -667,10 +764,7 @@ protected lemma transpose :
   set d' : ι → ℤ := fun i ↦ ∏ j ∈ Finset.univ.erase i, d j with hd'
   have hd'_pos (i : ι) : 0 < d' i := Finset.prod_pos fun j _ ↦ hd_pos j
   suffices ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d' * Mᵀ) *ᵥ x) from
-    { diag i := by simpa using hM.diag i
-      offDiag_nonpos i j hij := by simpa using hM.offDiag_nonpos j i hij.symm
-      zero_comm i j := by simpa using hM.zero_comm j i
-      exists_posDef' := ⟨d', hd'_pos, this⟩ }
+    ⟨hM.toIsGeneralizedCartan.transpose, d', hd'_pos, this⟩
   set C : ℤ := ∏ j, d j with hC
   have hCd (i : ι) : d i * d' i = C := Finset.mul_prod_erase _ _ (Finset.mem_univ i)
   have hsymm (i j : ι) : d' i * M j i = d' j * M i j := by
@@ -693,6 +787,91 @@ omit hM in
     Mᵀ.IsFiniteCartan ↔ M.IsFiniteCartan :=
   ⟨fun h ↦ by simpa using h.transpose, IsFiniteCartan.transpose⟩
 
+/-- Two distinct indices are joined by at most three bonds: the `2 × 2` principal minor
+`4 - Mᵢⱼ Mⱼᵢ` is positive. -/
+lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
+  have h := (hM.submatrix (injective_pair_iff_ne.mpr hij)).det_pos
+  rw [det_fin_two] at h
+  simp [hM.diag] at h
+  linarith
+
+lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
+    (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
+  have h₁ := hM.offDiag_nonpos i j hij
+  have h₂ := hM.offDiag_nonpos j i hij.symm
+  have h₃ := hM.mul_lt_four hij
+  obtain h | h := eq_or_ne (M i j) 0
+  · simp [h, (hM.zero_comm i j).mp h]
+  have h' : M j i ≠ 0 := by simpa [hM.zero_comm] using h
+  have : -3 ≤ M i j := by nlinarith [show M j i ≤ -1 by lia]
+  have : -3 ≤ M j i := by nlinarith [show M i j ≤ -1 by lia]
+  interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
+
 end Matrix.IsFiniteCartan
+
+end
+
+/-! ### Attaching a leaf -/
+
+public section
+
+namespace CartanMatrix
+
+open Matrix
+
+/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
+top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
+`1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
+
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+@[expose] def addLeaf' {ι : Type*} [DecidableEq ι] (M : Matrix ι ι ℤ) (k : ι) (a b : ℤ) :
+    Matrix (ι ⊕ Fin 1) (ι ⊕ Fin 1) ℤ :=
+  fromBlocks M (single k 0 a) (single 0 k b) !![2]
+
+variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
+
+open Fin in
+/-- A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
+
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+@[expose] def addLeaf :
+    Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)
+
+@[simp] lemma addLeaf_castSucc_castSucc (i j : Fin n) :
+    addLeaf M k a b i.castSucc j.castSucc = M i j := by
+  simp [addLeaf]
+
+@[simp] lemma addLeaf_castSucc_last (i : Fin n) :
+    addLeaf M k a b i.castSucc (Fin.last n) = if i = k then a else 0 := by
+  simp [addLeaf, Pi.single_apply]
+
+@[simp] lemma addLeaf_last_castSucc (j : Fin n) :
+    addLeaf M k a b (Fin.last n) j.castSucc = if j = k then b else 0 := by
+  simp [addLeaf, Pi.single_apply]
+
+@[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
+  simp [addLeaf]
+
+lemma reindex_addLeaf'_eq_addLeaf :
+    letI e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv
+    (addLeaf' M k a b).reindex e e = addLeaf M k a b := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [single_apply, eq_comm, addLeaf']
+
+@[simp]
+lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
+
+lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
+    letI e : Equiv.Perm (Fin <| n + 1) := σ.viaFintypeEmbedding Fin.castSuccEmb
+    addLeaf (M.submatrix σ σ) k a b = (addLeaf M (σ k) a b).submatrix e e := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [σ.injective.eq_iff]
+
+end CartanMatrix
 
 end

@@ -23,6 +23,7 @@ This file defines the conversion between bilinear forms and matrices.
 ## Notation
 
 In this file we use the following type variables:
+
 - `M₁` is a module over the commutative semiring `R₁`,
 - `M₂` is a module over the commutative ring `R₂`.
 
@@ -55,7 +56,7 @@ def Matrix.toBilin'Aux [Fintype n] (M : Matrix n n R₁) : BilinForm R₁ (n →
 
 theorem Matrix.toBilin'Aux_single [Fintype n] [DecidableEq n] (M : Matrix n n R₁) (i j : n) :
     M.toBilin'Aux (Pi.single i 1) (Pi.single j 1) = M i j :=
-  Matrix.toLinearMap₂'Aux_single _ _ _ _ _
+  Matrix.toLinearMap₂'Aux_single ..
 
 /-- The linear map from bilinear forms to `Matrix n n R` given an `n`-indexed basis.
 
@@ -80,7 +81,6 @@ section ToMatrix'
 
 This section deals with the conversion between matrices and bilinear forms on `n → R₂`.
 -/
-
 
 variable [DecidableEq n] [DecidableEq o]
 
@@ -178,7 +178,6 @@ This section deals with the conversion between matrices and bilinear forms on
 a module with a fixed basis.
 -/
 
-
 variable [DecidableEq n] (b : Basis n R₁ M₁)
 
 /-- `BilinForm.toMatrix b` is the equivalence between `R`-bilinear forms on `M` and
@@ -207,7 +206,7 @@ lemma LinearMap.BilinForm.apply_eq_dotProduct_toMatrix_mulVec (B : BilinForm R�
 @[simp]
 theorem Matrix.toBilin_apply (M : Matrix n n R₁) (x y : M₁) :
     Matrix.toBilin b M x y = ∑ i, ∑ j, b.repr x i * M i j * b.repr y j :=
-  (Matrix.toLinearMap₂_apply _ _ _ _ _).trans
+  (Matrix.toLinearMap₂_apply ..).trans
     (by simp only [smul_eq_mul, mul_comm, mul_left_comm])
 
 -- Not a `simp` lemma since `BilinForm.toMatrix` needs an extra argument
@@ -392,7 +391,6 @@ theorem _root_.Matrix.nondegenerate_toBilin_iff {M : Matrix ι ι R₂} (b : Bas
     (Matrix.toBilin b M).Nondegenerate ↔ M.Nondegenerate :=
   Matrix.nondegenerate_toLinearMap₂_iff b b
 
-
 theorem _root_.Matrix.SeparatingLeft.toBilin' {M : Matrix ι ι R₂} (h : M.SeparatingLeft) :
     M.toBilin'.SeparatingLeft :=
   h.toLinearMap₂'
@@ -410,7 +408,6 @@ theorem _root_.Matrix.SeparatingLeft.toBilin {M : Matrix ι ι R₂} (h : M.Sepa
 theorem _root_.Matrix.separatingLeft_toBilin_iff {M : Matrix ι ι R₂} (b : Basis ι R₂ M₂) :
     (Matrix.toBilin b M).SeparatingLeft ↔ M.SeparatingLeft :=
   Matrix.separatingLeft_toLinearMap₂_iff b b
-
 
 theorem _root_.Matrix.SeparatingRight.toBilin' {M : Matrix ι ι R₂} (h : M.SeparatingRight) :
     M.toBilin'.SeparatingRight :=
@@ -489,7 +486,6 @@ theorem separatingRight_toMatrix_iff {B : BilinForm R₂ M₂} (b : Basis ι R�
 theorem SeparatingRight.toMatrix {B : BilinForm R₂ M₂} (h : B.SeparatingRight) (b : Basis ι R₂ M₂) :
     (BilinForm.toMatrix b B).SeparatingRight :=
   (separatingRight_toMatrix_iff b).mpr h
-
 
 /-! Some shorthands for combining the above with `Matrix.Nondegenerate.of_det_ne_zero` -/
 

@@ -31,7 +31,6 @@ Show the analogous results for functors which reflect or create (co)limits.
 
 @[expose] public section
 
-
 open CategoryTheory
 
 open Opposite
@@ -164,7 +163,7 @@ lemma preservesLimit_of_preservesEqualizers_and_product :
     apply preservesLimit_of_preserves_limit_cone
         (buildIsLimit s t (by simp [P, s]) (by simp [P, t]) (limit.isLimit _)
           (limit.isLimit _) (limit.isLimit _))
-    apply IsLimit.ofIsoLimit (buildIsLimit _ _ _ _ _ _ _) _
+    apply IsLimit.ofIsoLimit (buildIsLimit ..) _
     · exact Fan.mk _ fun j => G.map (Pi.π _ j)
     · exact Fan.mk (G.obj Q) fun f => G.map (Pi.π _ f)
     · apply G.map s
@@ -197,7 +196,6 @@ lemma preservesFiniteLimits_of_preservesEqualizers_and_finiteProducts [HasEquali
   preservesFiniteLimits := by
     intros
     apply preservesLimit_of_preservesEqualizers_and_product
-
 
 /-- If G preserves equalizers and products, it preserves all limits. -/
 lemma preservesLimits_of_preservesEqualizers_and_products [HasEqualizers C]
@@ -304,7 +302,6 @@ noncomputable def createsFiniteLimitsOfCreatesTerminalAndPullbacks [HasTerminal 
 /-!
 We now dualize the above constructions, resorting to copy-paste.
 -/
-
 
 -- We hide the "implementation details" inside a namespace
 namespace HasColimitOfHasCoproductsOfHasCoequalizers
@@ -433,7 +430,7 @@ lemma preservesColimit_of_preservesCoequalizers_and_coproduct :
     apply preservesColimit_of_preserves_colimit_cocone
         (buildIsColimit s t (by simp [P, s]) (by simp [P, t]) (colimit.isColimit _)
           (colimit.isColimit _) (colimit.isColimit _))
-    apply IsColimit.ofIsoColimit (buildIsColimit _ _ _ _ _ _ _) _
+    apply IsColimit.ofIsoColimit (buildIsColimit ..) _
     · refine Cofan.mk (G.obj Q) fun j => G.map ?_
       apply Sigma.ι _ j
     -- fun j => G.map (Sigma.ι _ j)
