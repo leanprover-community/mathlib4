@@ -258,9 +258,8 @@ theorem _root_.Order.IsNormal.isClub_fixedPoints {f : α → α} (hα : cof α �
         ((aleph0_le_cof.lt_of_ne' hα).trans_le' ?_)
       simpa using mk_range_le_lift (f := fun n : ℕ ↦ f^[n] a)
 
-open Ordinal in
 lemma _root_.Order.isClub_almost_fixed_points [IsRegularCardinalOrder α] [NoMaxOrder α] {f : α → α}
-    (hα : Order.cof α ≠ ℵ₀) : IsClub {x : α | ∀ y < x, f y < x} :=
+    (hα : cof α ≠ ℵ₀) : IsClub {x : α | ∀ y < x, f y < x} :=
   IsClub.diag hα fun x => isClub_Ioi (f x)
 
 /-- Club sets in regular cardinals correspond one to one with normal enumerator functions. -/
@@ -387,10 +386,10 @@ variable [WellFoundedLT α]
 theorem IsClub.isStationary [Nonempty α] (hα : cof α ≠ ℵ₀) (hs : IsClub s) : IsStationary s :=
   fun _ ht ↦ (hs.inter hα ht).nonempty
 
-theorem isStationary_inter_of_isClub (hα : Order.cof α ≠ ℵ₀) (hs : IsStationary s) (ht : IsClub t) :
+theorem isStationary_inter_of_isClub (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (ht : IsClub t) :
     IsStationary (s ∩ t) := by
   intro t' ht'
-  rw [Set.inter_assoc]
+  rw [inter_assoc]
   exact hs (ht.inter hα ht')
 
 theorem isStationary_sUnion_iff {s : Set (Set α)} (hα : cof α ≠ ℵ₀) (hsα : #s < cof α) :
@@ -451,10 +450,10 @@ lemma exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof {f : s �
   by_contra!
   choose g hg using this
   apply (hs (.biInter hα (by simpa) fun i _ => (hg i).1)).ne_empty
-  rw [Set.eq_empty_iff_forall_notMem]
+  rw [eq_empty_iff_forall_notMem]
   intro x hx
-  rw [Set.mem_inter_iff, Set.mem_iInter₂] at hx
-  apply Set.not_nonempty_iff_eq_empty.2 (hg (f ⟨x, hx.1⟩)).2
+  rw [mem_inter_iff, mem_iInter₂] at hx
+  apply not_nonempty_iff_eq_empty.2 (hg (f ⟨x, hx.1⟩)).2
   exists x
   grind
 
@@ -487,7 +486,7 @@ lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {μ κ : Cardinal.{v}} (h
   rw [Ordinal.cof_Iio_subtype, lift_inj]
 
 lemma Cardinal.IsRegular.card_eq_of_isStationary {c : Cardinal.{u}} (hc : c.IsRegular)
-    {s : Set (Set.Iio c.ord)} (hs : IsStationary s) : #s = Cardinal.lift.{u + 1} c := by
+    {s : Set (Iio c.ord)} (hs : IsStationary s) : #s = Cardinal.lift.{u + 1} c := by
   apply le_antisymm
   · grw [mk_set_le]
     simp
@@ -497,6 +496,6 @@ lemma Cardinal.IsRegular.card_eq_of_isStationary {c : Cardinal.{u}} (hc : c.IsRe
   apply hs.isCofinal.not_bddAbove
   contrapose! h
   rw [not_bddAbove_iff_isCofinal] at h
-  exact Order.cof_le h
+  exact cof_le h
 
 end WellFoundedLT
