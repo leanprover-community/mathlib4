@@ -36,7 +36,6 @@ are also topological spaces.
 
 open scoped Topology
 
-
 /--
 `ContinuousAlgEquiv R A B`, with notation `A ≃A[R] B`, is the type of bijections
 between the topological `R`-algebras `A` and `B` which are both homeomorphisms
@@ -347,10 +346,12 @@ theorem _root_.AlgEquiv.isUniformEmbedding {E₁ E₂ : Type*} [UniformSpace E�
 
 theorem surjective (e : A ≃A[R] B) : Function.Surjective e := e.toAlgEquiv.surjective
 
-/-- `Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
+/--
+`Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 def cast {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)]
     [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j) :
     A i ≃A[R] A j where

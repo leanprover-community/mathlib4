@@ -35,7 +35,6 @@ statements for the coordinate functions, for instance.
 If you wish to endow a type synonym of `α × β` with the `L^p` distance, you can use
 `pseudoMetricSpaceToProd` and the declarations below that one.
 
-
 ## Implementation notes
 
 This file is a straight-forward adaptation of `Mathlib/Analysis/Normed/Lp/PiLp.lean`.
@@ -158,7 +157,6 @@ assuming `[Fact (1 ≤ p)]` or metric properties of the spaces `α` and `β`. Th
 the rewrite lemmas for each of three cases `p = 0`, `p = ∞` and `0 < p.toReal`.
 -/
 
-
 section EDist
 
 variable [EDist α] [EDist β]
@@ -202,10 +200,12 @@ section EDistProp
 variable {α β}
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 
-/-- The distance from one point to itself is always zero.
+/--
+The distance from one point to itself is always zero.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   rcases p.trichotomy with (rfl | rfl | h)
   · classical
@@ -214,10 +214,12 @@ theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   · simp [prod_edist_eq_add h, ENNReal.zero_rpow_of_pos h,
       ENNReal.zero_rpow_of_pos (inv_pos.2 h)]
 
-/-- The distance is symmetric.
+/--
+The distance is symmetric.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_comm (f g : WithLp p (α × β)) : edist f g = edist g f := by
   rcases p.trichotomy with (rfl | rfl | h)
   · simp only [prod_edist_eq_card, edist_comm]
@@ -319,7 +321,6 @@ TODO: the results about uniformity and bornology should be using the tools in
 the only remaining results are about `Lipschitz` and `Antilipschitz`.
 -/
 
-
 variable [hp : Fact (1 ≤ p)]
 
 /-- Endowing the space `WithLp p (α × β)` with the `L^p` pseudoemetric structure. This definition is
@@ -367,7 +368,8 @@ theorem prod_sup_edist_ne_top_aux [PseudoMetricSpace α] [PseudoMetricSpace β]
 
 variable (α β)
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
 not satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal
@@ -960,7 +962,6 @@ def prodEquivₗᵢ : WithLp ∞ (α × β) ≃ₗᵢ[𝕜] α × β where
   map_add' _f _g := rfl
   map_smul' _c _f := rfl
   norm_map' x := prod_norm_toLp (ofLp x)
-
 
 end IsBoundedSMul
 

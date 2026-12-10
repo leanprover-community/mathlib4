@@ -18,9 +18,9 @@ This file defines a number field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `NumberField` defines a number field as a field which has characteristic zero and is finite
+* `NumberField` defines a number field as a field which has characteristic zero and is finite
   dimensional over ℚ.
-- `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
+* `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
   as the integral closure of ℤ in the number field.
 
 ## Implementation notes
@@ -93,6 +93,9 @@ theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
   }
 
+instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ K] :
+    NumberField K where
+
 /-- The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
 
@@ -121,7 +124,6 @@ instance : Algebra (𝓞 K) K := inferInstanceAs _
 
 instance : IsTorsionFree (𝓞 K) K :=
   inferInstanceAs (IsTorsionFree (integralClosure _ _) _)
-
 
 instance {L : Type*} [Ring L] [Algebra K L] : IsScalarTower (𝓞 K) K L :=
   inferInstanceAs (IsScalarTower (integralClosure _ _) K L)
@@ -249,14 +251,16 @@ instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
 
 variable {K}
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `FaithfulSMul.algebraMap_injective`.
 -/
 lemma coe_injective : Function.Injective (algebraMap (𝓞 K) K) :=
   FaithfulSMul.algebraMap_injective _ _
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_eq_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
@@ -264,7 +268,8 @@ This is a convenient abbreviation for `map_eq_zero_iff` applied to
 lemma coe_eq_zero_iff {x : 𝓞 K} : algebraMap _ K x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ coe_injective
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_ne_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
@@ -442,6 +447,9 @@ theorem mem_span_integralBasis {x : K} :
 
 theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=
   IsIntegralClosure.rank ℤ ℚ K (𝓞 K)
+
+instance [Algebra.IsQuadraticExtension ℚ K] : Algebra.IsQuadraticExtension ℤ (𝓞 K) where
+  finrank_eq_two' := by rw [RingOfIntegers.rank, Algebra.IsQuadraticExtension.finrank_eq_two]
 
 end NumberField
 

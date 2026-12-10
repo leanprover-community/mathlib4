@@ -73,7 +73,6 @@ def formatToHtmlWithDoc (fmt : Format) (n : Name) : MetaM ProofWidgets.Html := d
   -- colour and style of the text (namely the expression style)
   return jsx%{<InteractiveCode fmt={← tagCodeInfos ctx infos tt} />}
 
-
 /-- Pretty print a tactic with its docstring as hover info.
 
 I would love to print `tac` with another colour, e.g. the keyword highlighting used by the editor,
@@ -424,7 +423,8 @@ def kabstractFindsPositions (e p : Expr) (targetPos : SubExpr.Pos) : MetaM Bool 
   catch _ =>
     return false
 
-/-- Determine which metavariables count as "unhelpful", given the old and new metavariables.
+/--
+Determine which metavariables count as "unhelpful", given the old and new metavariables.
 This is used in suggestions of e.g. `apply`, to filter out suggestions with unhelpful metavariables.
 
 A metavariable is unhelpful if it was freshly introduced, and is not used in the assignment

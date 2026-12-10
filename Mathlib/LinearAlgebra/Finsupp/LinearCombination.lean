@@ -17,10 +17,8 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 * `Finsupp.linearCombination R (v : ι → M)`: sends `l : ι →₀ R` to the linear combination of
   `v i` with coefficients `l i`;
 * `Finsupp.linearCombinationOn`: a restricted version of `Finsupp.linearCombination` with domain
-
 * `Fintype.linearCombination R (v : ι → M)`: sends `l : ι → R` to the linear combination of
   `v i` with coefficients `l i` (for a finite type `ι`)
-
 * `Finsupp.bilinearCombination R S`, `Fintype.bilinearCombination R S`:
   a bilinear version of `Finsupp.linearCombination` and `Fintype.linearCombination`.
   It requires that `M` is both an `R`-module and an `S`-module, with `SMulCommClass R S M`;
@@ -237,7 +235,8 @@ theorem linearCombination_fin_zero (f : Fin 0 → M) : linearCombination R f = 0
 
 variable (α) (M) (v)
 
-/-- `Finsupp.linearCombinationOn M v s` interprets `p : α →₀ R` as a linear combination of a
+/--
+`Finsupp.linearCombinationOn M v s` interprets `p : α →₀ R` as a linear combination of a
 subset of the vectors in `v`, mapping it to the span of those vectors.
 
 The subset is indicated by a set `s : Set α` of indices.

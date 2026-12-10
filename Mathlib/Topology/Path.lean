@@ -159,6 +159,9 @@ def symm (γ : Path x y) : Path y x where
   source' := by simp
   target' := by simp
 
+/-- The reversed path is obtained by composing the original path with unit-interval symmetry. -/
+theorem coe_symm (γ : Path x y) : γ.symm = γ ∘ σ := rfl
+
 @[simp]
 theorem symm_symm (γ : Path x y) : γ.symm.symm = γ := by grind
 
@@ -173,7 +176,6 @@ theorem symm_range {a b : X} (γ : Path a b) : range γ.symm = range γ :=
   symm_involutive.surjective.range_comp γ
 
 /-! #### Space of paths -/
-
 
 open ContinuousMap
 
@@ -227,6 +229,10 @@ theorem extend_one : γ.extend 1 = y := by simp
 
 theorem extend_extends' {a b : X} (γ : Path a b) (t : (Icc 0 1 : Set ℝ)) : γ.extend t = γ t :=
   IccExtend_val _ γ t
+
+/-- Restricting `Path.extend` to the unit interval recovers the original path. -/
+theorem extend_comp_subtype_val {a b : X} (γ : Path a b) :
+    γ.extend ∘ ((↑) : I → ℝ) = γ := funext γ.extend_extends'
 
 @[simp]
 theorem extend_range {a b : X} (γ : Path a b) :
@@ -461,7 +467,6 @@ theorem _root_.Continuous.path_trans {f : Y → Path x y} {g : Y → Path y z} :
 theorem continuous_trans {x y z : X} : Continuous fun ρ : Path x y × Path y z => ρ.1.trans ρ.2 := by
   fun_prop
 
-
 /-! #### Product of paths -/
 section Prod
 
@@ -515,7 +520,6 @@ end Pi
 
 /-! #### Pointwise operations on paths in a topological (additive) group -/
 
-
 /-- Pointwise multiplication of paths in a topological group. -/
 @[to_additive /-- Pointwise addition of paths in a topological additive group. -/]
 protected def mul [Mul X] [ContinuousMul X] {a₁ b₁ a₂ b₂ : X} (γ₁ : Path a₁ b₁) (γ₂ : Path a₂ b₂) :
@@ -540,7 +544,6 @@ protected theorem inv_apply {a b : X} [Inv X] [ContinuousInv X] (γ : Path a b) 
     γ.inv t = (γ t)⁻¹ := rfl
 
 /-! #### Truncating a path -/
-
 
 /-- `γ.truncate t₀ t₁` is the path which follows the path `γ` on the time interval `[t₀, t₁]`
 and stays still otherwise. -/
@@ -617,7 +620,6 @@ theorem truncate_zero_one {a b : X} (γ : Path a b) :
   rw [truncate, coe_mk_mk, max_eq_left this.1, min_eq_left this.2, extend_extends']
 
 /-! #### Reparametrising a path -/
-
 
 /-- Given a path `γ` and a function `f : I → I` where `f 0 = 0` and `f 1 = 1`, `γ.reparam f` is the
 path defined by `γ ∘ f`.

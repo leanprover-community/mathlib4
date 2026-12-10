@@ -100,7 +100,7 @@ lemma groupCohomologyπEven_eq_zero_iff (i : ℕ) [NeZero i] (hi : Even i)
     groupCohomologyπEven A g hg i hi x = 0 ↔
       x.val ∈ LinearMap.range A.norm.asHom.hom.toLinearMap := by
   simp [groupCohomologyπEven, map_eq_zero_iff _ ((ModuleCat.mono_iff_injective _).1 inferInstance),
-    moduleCatToCycles, -LinearMap.mem_range, LinearMap.range_codRestrict]
+    moduleCatToCycles, -LinearMap.mem_range', LinearMap.range_codRestrict]
 
 lemma groupCohomologyπEven_eq_iff (i : ℕ) [NeZero i] (hi : Even i)
     (x y : LinearMap.ker (applyAsHom A g - 𝟙 A).hom.toLinearMap) :
@@ -131,7 +131,7 @@ lemma groupCohomologyπOdd_eq_zero_iff (i : ℕ) (hi : Odd i)
     groupCohomologyπOdd A g hg i hi x = 0 ↔
       x.val ∈ LinearMap.range (applyAsHom A g - 𝟙 A).hom.toLinearMap := by
   simp [groupCohomologyπOdd, map_eq_zero_iff _ ((ModuleCat.mono_iff_injective _).1 inferInstance),
-    moduleCatToCycles, -LinearMap.mem_range, LinearMap.range_codRestrict]
+    moduleCatToCycles, -LinearMap.mem_range', LinearMap.range_codRestrict]
 
 lemma groupCohomologyπOdd_eq_iff (i : ℕ) (hi : Odd i)
     (x y : LinearMap.ker A.norm.asHom.hom.toLinearMap) :
