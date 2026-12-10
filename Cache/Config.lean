@@ -28,7 +28,7 @@ keep the hashes of another checkout and change what they cover.
 
 The file is a JSON object. Every field is optional:
 
-* `compatibility`: a natural number. See `minCompatibility`.
+* `compatibility`: a natural number. See `requiredChanges`.
 * `generation`: a natural number. See `Config.generation`.
 * `moduleRoots`: an array of module names without a dot. See `Config.moduleRoots`.
 * `rootHashFiles`: an array of paths relative to the checkout, with `/` between the
@@ -52,15 +52,19 @@ open System (FilePath)
 def CONFIGFILE : FilePath := "Cache" / "config.json"
 
 /--
-The lowest compatibility version (`Config.compatibility`) of a Mathlib checkout that this `cache`
-accepts. `cache` fails on an older checkout and tells the user to merge `master`.
+The changes of `master` that a Mathlib checkout must have before this `cache` accepts it, one
+sentence for each change. The compatibility version of a checkout (`Config.compatibility`) is
+the number of these changes that the checkout has. `cache` fails on a checkout with a lower
+version than the size of this array: it shows the sentences of the changes that the checkout
+does not have, and tells the user to merge `master`.
 
 `cache` is older or newer than the checkout only where a workflow runs the `cache` of another
 branch: CI runs the `cache` of `master` on the checkout of a fork pull request. A change that
-needs every such branch to merge `master` adds 1 to this number and sets `compatibility` in
-`CONFIGFILE` to the new number, in one PR.
+needs every such branch to merge `master` adds its sentence at the end of this array and sets
+`compatibility` in `CONFIGFILE` to the new size, in one PR. The sentence says what does not
+work on a branch without the change.
 -/
-def minCompatibility : Nat := 0
+def requiredChanges : Array String := #[]
 
 /-- A build directory of a package. -/
 inductive BuildDir where
@@ -85,7 +89,7 @@ The default of a field is the value for a checkout without the file or without t
 A change to a default changes the hashes of every such checkout, so the defaults are constant.
 -/
 structure Config where
-  /-- The compatibility version of the checkout. See `minCompatibility`. -/
+  /-- The compatibility version of the checkout. See `requiredChanges`. -/
   compatibility : Nat := 0
   /--
   A number in the root hash. A new number gives a new name to every `.ltar` file. Change it
@@ -239,21 +243,26 @@ def ofJson (json : Json) : Except String Config := do
 
 /--
 Reads the configuration of the Mathlib checkout `checkout`. A checkout without `CONFIGFILE`
-has the default configuration. Throws when the compatibility version of the checkout is lower
-than `minCompat`.
+has the default configuration. Throws when the checkout does not have every change of
+`required` (see `requiredChanges`).
 -/
-def load (checkout : FilePath) (minCompat := minCompatibility) : IO Config := do
+def load (checkout : FilePath) (required := requiredChanges) : IO Config := do
   let file := checkout / CONFIGFILE
   let config ← if ← file.pathExists then
       match Json.parse (← IO.FS.readFile file) >>= ofJson with
       | .ok config => pure config
       | .error e => throw <| IO.userError s!"{file} is not a cache configuration: {e}"
     else pure {}
-  if config.compatibility < minCompat then
-    throw <| IO.userError s!"The Mathlib checkout is too old for this `cache`: it has the cache \
-      compatibility version {config.compatibility}, and `cache` needs {minCompat} or later.\n\
-      Note: CI runs the `cache` of the `master` branch on the checkout of a pull request.\n\
-      Hint: merge the `master` branch of leanprover-community/mathlib4 into your branch."
+  let missing := required.extract config.compatibility
+  unless missing.isEmpty do
+    throw <| IO.userError <| "\n".intercalate <|
+      ["The Mathlib branch does not have these changes of `master`, and the Mathlib cache needs \
+        them:"] ++ missing.toList.map ("  * " ++ ·) ++
+      ["Note: CI runs the `cache` of `master` on the branch of a pull request.",
+        "Hint: merge `master` into the branch, and push:",
+        "  git fetch upstream",
+        "  git merge upstream/master",
+        "  git push"]
   return config
 
 end Config

@@ -238,7 +238,7 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 | Field | Description |
 |-------|-------------|
-| `compatibility` | The compatibility version of the checkout. `cache` fails on a checkout with a version lower than its minimum (`minCompatibility` in `Cache/Config.lean`), and tells the user to merge `master`. |
+| `compatibility` | The number of the changes in `requiredChanges` (`Cache/Config.lean`) that the checkout has. `cache` fails on a checkout that does not have all of them: it shows the missing changes and tells the user to merge `master`. |
 | `generation` | A number in the root hash. A new number gives a new name to every `.ltar` file. |
 | `moduleRoots` | The first name components of the modules in the cache, such as `Mathlib` and `Batteries`. The hash of a module mixes only the imports with these roots. A package that Mathlib requires should have its library roots here. |
 | `rootHashFiles` | The files whose content the root hash mixes, as paths in the checkout. |
@@ -246,7 +246,7 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 The name of an `.ltar` file covers every value in the file. A change to `generation`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
 
-CI runs the `cache` of `master` on the checkout of each fork PR. When a change needs every such branch to merge `master`, the PR with the change should add 1 to `minCompatibility` and set `compatibility` to the new number. The CI of a branch without the change then fails with the instruction to merge `master`.
+CI runs the `cache` of `master` on the checkout of each fork PR. When a change needs every such branch to merge `master`, the PR with the change should add a sentence to `requiredChanges` that says what does not work without the change, and add 1 to `compatibility`. The CI of a branch without the change then fails, shows the sentence, and tells the author to merge `master`.
 
 `cache` rejects a file with a field that it does not know. A new field therefore needs two PRs: the first teaches `cache` the field, and the second adds the field to the file.
 
