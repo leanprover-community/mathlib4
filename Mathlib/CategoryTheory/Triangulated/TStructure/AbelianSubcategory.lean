@@ -44,7 +44,7 @@ namespace AbelianSubcategory
 variable (hι : ∀ ⦃X Y : A⦄ ⦃n : ℤ⦄ (f : ι.obj X ⟶ (ι.obj Y)⟦n⟧), n < 0 → f = 0)
 
 include hι in
-omit [HasZeroObject C] [Pretriangulated C] in
+omit [HasZeroObject C] in
 lemma eq_zero_of_hom_shift_pos
     {X Y : A} {n : ℤ} (f : (ι.obj X)⟦n⟧ ⟶ ι.obj Y) (hn : 0 < n) :
     f = 0 :=
@@ -67,15 +67,13 @@ noncomputable def ιK : K ⟶ X₁ := (ι ⋙ shiftFunctor C 1).preimage (α ≫
 /-- The projection to the cokernel. -/
 noncomputable def πQ : X₂ ⟶ Q := ι.preimage (f₂ ≫ β)
 
-omit [Preadditive C] [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [Preadditive C] [HasZeroObject C] in
 @[simp, reassoc]
 lemma shift_ι_map_ιK :
     (ι.map (ιK f₃ α))⟦1⟧' = α ≫ f₃ :=
   (ι ⋙ shiftFunctor C 1).map_preimage _
 
-omit [Preadditive C] [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] [HasShift C ℤ] in
+omit [Preadditive C] [HasZeroObject C] [HasShift C ℤ] in
 @[simp, reassoc]
 lemma ι_map_πQ : ι.map (πQ f₂ β) = f₂ ≫ β :=
   ι.map_preimage _

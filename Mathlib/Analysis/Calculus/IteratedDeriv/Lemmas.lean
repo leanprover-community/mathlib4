@@ -157,7 +157,6 @@ theorem iteratedDerivWithin_mul_const_field (f : 𝕜 → 𝕜') (d : 𝕜') :
     simp_rw [iteratedDerivWithin_succ, funext (@IH · f), derivWithin_mul_const_field]
 
 variable (f) in
-omit h hx in
 @[simp]
 theorem iteratedDerivWithin_neg :
     iteratedDerivWithin n (-f) s x = -iteratedDerivWithin n f s x := by

@@ -230,7 +230,7 @@ noncomputable def Solution.multiplicity := S.toSolution'.multiplicity
 `S.c` is less or equal than the multiplicity in `S₁.c`. -/
 def Solution.isMinimal : Prop := ∀ (S₁ : Solution hζ), S.multiplicity ≤ S₁.multiplicity
 
-omit [NumberField K] [IsCyclotomicExtension {3} ℚ K] in
+omit [NumberField K] in
 include S in
 /-- If there is a solution then there is a minimal one. -/
 lemma Solution.exists_minimal : ∃ (S₁ : Solution hζ), S₁.isMinimal := by
@@ -504,7 +504,7 @@ lemma x_spec : S.a + S.b = λ ^ (3 * S.multiplicity - 2) * S.x :=
 noncomputable def w :=
   (pow_multiplicity_dvd (hζ.toInteger - 1) S.c).choose
 
-omit [NumberField K] [IsCyclotomicExtension {3} ℚ K] in
+omit [NumberField K] in
 lemma w_spec : S.c = λ ^ S.multiplicity * S.w :=
   (pow_multiplicity_dvd (hζ.toInteger - 1) S.c).choose_spec
 

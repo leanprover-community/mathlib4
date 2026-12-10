@@ -220,7 +220,7 @@ open EuclideanGeometry
 -/
 
 namespace AffineSubspace
-omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
+omit [MeasurableSpace V] [FiniteDimensional ℝ V]
 
 theorem euclideanHausdorffMeasure_coe_image (d : ℕ) (s : AffineSubspace ℝ P)
     (t : Set s) : μHE[d] (Subtype.val '' t) = μHE[d] t :=

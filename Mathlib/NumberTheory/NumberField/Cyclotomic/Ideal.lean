@@ -202,14 +202,14 @@ theorem two_notMem_span_zeta_sub_one' (h : 2 < p) : (2 : 𝓞 K) ∉ span {hζ.t
 @[deprecated (since := "2026-09-28")]
 alias two_not_mem_span_zeta_sub_one' := two_notMem_span_zeta_sub_one'
 
-omit hp hK [NumberField K] in
+omit hp [NumberField K] in
 lemma associated_sub_one_of_isPrimitiveRoot [NeZero p] {η : K} (hη : IsPrimitiveRoot η p) :
     Associated (hζ.toInteger - 1) (hη.toInteger - 1) := by
   obtain ⟨i, -, hi, hζη⟩ := hζ.isPrimitiveRoot_iff.mp hη
   rw [show hη.toInteger = hζ.toInteger ^ i from RingOfIntegers.ext hζη.symm]
   exact hζ.toInteger_isPrimitiveRoot.associated_sub_one_pow_sub_one_of_coprime hi
 
-omit [NumberField K] hK in
+omit [NumberField K] in
 open Polynomial in
 /-- `(ζ - 1) ^ (p - 1)` is associated to `p`, where `ζ` is a primitive `p`-th root of unity and
 `p` is prime. -/

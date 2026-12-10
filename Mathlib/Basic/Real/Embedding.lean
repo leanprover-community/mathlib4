@@ -233,7 +233,7 @@ theorem embedReal_one : (embedReal M) 1 = 1 := by
     obtain ⟨y, hxy, hy⟩ := exists_rat_btwn h'
     exact ⟨y, (by norm_cast at hy), hxy⟩
 
-omit [One M] [ZeroLEOneClass M] [NeZero (1 : M)] in
+omit [One M] in
 variable (M) in
 theorem exists_orderAddMonoidHom_real_injective :
     ∃ f : M →+o ℝ, Function.Injective f := by

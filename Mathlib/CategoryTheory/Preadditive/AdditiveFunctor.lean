@@ -144,16 +144,12 @@ lemma Additive.of_isZero {F : C ⥤ D} (hF : IsZero F) :
 instance [HasZeroObject D] : Functor.Additive (0 : C ⥤ D) :=
   .of_isZero (isZero_zero _)
 
-omit [Preadditive C] in
 instance (F : D ⥤ E) [F.Additive] : ((Functor.whiskeringRight C D E).obj F).Additive where
 
-omit [Preadditive C] [Preadditive D] in
 instance : (Functor.whiskeringRight C D E).Additive where
 
-omit [Preadditive C] [Preadditive D] in
 instance (F : C ⥤ D) : ((Functor.whiskeringLeft C D E).obj F).Additive where
 
-omit [Preadditive D] in
 instance {E' : Type*} [Category* E'] [Preadditive E'] (G : C ⥤ D ⥤ E) (F : E ⥤ E')
     [F.Additive] [G.Additive] : ((Functor.postcompose₂.obj F).obj G).Additive := by
   dsimp [Functor.postcompose₂]

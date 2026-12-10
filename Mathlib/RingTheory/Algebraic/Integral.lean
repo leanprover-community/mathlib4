@@ -313,7 +313,7 @@ protected lemma nsmul (n : ℕ) : IsAlgebraic R (n • a) :=
 protected lemma zsmul (n : ℤ) : IsAlgebraic R (n • a) :=
   Int.cast_smul_eq_zsmul R n a ▸ ha.smul _
 
-omit [Algebra S A] [IsScalarTower R S A] in
+omit [Algebra S A] in
 lemma tmul [FaithfulSMul R S] : IsAlgebraic S (s ⊗ₜ[R] a) := by
   rw [← mul_one s, ← smul_eq_mul, ← TensorProduct.smul_tmul']
   have ⟨p, h, eval0⟩ := ha
@@ -447,7 +447,7 @@ theorem IsAlgebraic.of_mul [NoZeroDivisors R] {y z : S} (hy : y ∈ S⁰)
   exact this.of_smul (mem_nonZeroDivisors_of_ne_zero hr)
 
 open Algebra in
-omit [Algebra R A] [IsScalarTower R S A] in
+omit [Algebra R A] in
 theorem IsAlgebraic.adjoin_of_forall_isAlgebraic [NoZeroDivisors S] {s t : Set S}
     (alg : ∀ x ∈ s \ t, IsAlgebraic (adjoin R t) x) {a : A}
     (ha : IsAlgebraic (adjoin R s) a) : IsAlgebraic (adjoin R t) a := by

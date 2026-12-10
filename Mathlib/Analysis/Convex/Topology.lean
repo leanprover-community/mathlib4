@@ -145,7 +145,7 @@ theorem Convex.openSegment_interior_closure_subset_interior {s : Set E} (hs : Co
   rintro _ ⟨a, b, ha, hb, hab, rfl⟩
   exact hs.combo_interior_closure_mem_interior hx hy ha hb.le hab
 
-omit [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E] in
+omit [TopologicalSpace E] in
 /-- For a convex set `s`, the open segment between affine images of points in
 `interior (A ⁻¹' s)` and `closure (A ⁻¹' s)` is contained in the affine image of
 `interior (A ⁻¹' s)`. This is the affine-map version of
@@ -499,7 +499,7 @@ lemma Convex.nhdsWithin_sdiff_eq_nhdsGT {s : Set 𝕜} (hs : Convex 𝕜 s) {a :
 @[deprecated (since := "2026-06-03")]
 alias Convex.nhdsWithin_diff_eq_nhdsGT := Convex.nhdsWithin_sdiff_eq_nhdsGT
 
-omit [Field 𝕜] [IsStrictOrderedRing 𝕜] in
+omit [Field 𝕜] in
 private lemma sdiff_singleton_eventually_mem_nhds_left {s : Set 𝕜} {a : 𝕜}
     (h : ∀ x ∈ closure s, Ioo x a ⊆ s) : ∀ᶠ (x : 𝕜) in 𝓝[s ∩ Iio a] a, s \ {a} ∈ 𝓝 x := by
   rcases eq_empty_or_nonempty (s ∩ Iio a) with hs' | ⟨b, hbs, hba⟩

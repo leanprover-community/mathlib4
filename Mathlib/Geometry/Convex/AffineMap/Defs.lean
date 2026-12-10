@@ -67,7 +67,7 @@ lemma isAffineMap_const_comp [IsConvexCombComm S R Z] (g : ConvexSpace.AffineMap
     IsAffineMap S (g.comp : ConvexSpace.AffineMap R X Y → ConvexSpace.AffineMap R X Z) where
   map_sConvexComb w := by ext x; simpa using hg.map_iConvexComb w (· x)
 
-omit [ConvexSpace S Y] [IsConvexCombComm S R Y] in
+omit [ConvexSpace S Y] in
 @[fun_prop]
 lemma isAffineMap_comp_const [IsConvexCombComm S R Z] (f : ConvexSpace.AffineMap R X Y) :
     IsAffineMap S fun g : ConvexSpace.AffineMap R Y Z ↦ g.comp f where
