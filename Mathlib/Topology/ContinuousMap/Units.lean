@@ -5,10 +5,12 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.ContinuousMap.Algebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Units of continuous functions
@@ -18,7 +20,6 @@ and `M` has some monoid structure compatible with its topology.
 -/
 
 @[expose] public section
-
 
 variable {X M R 𝕜 : Type*} [TopologicalSpace X]
 

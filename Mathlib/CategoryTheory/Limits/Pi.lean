@@ -5,7 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
 /-!
@@ -19,7 +18,6 @@ Given a functor `F : J ⥤ Π i, C i` into a category of indexed families,
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -140,6 +138,5 @@ attribute [local instance] hasLimit_of_hasLimit_comp_eval
 example : hasBinaryProducts (I → Type v₁) := ⟨by infer_instance⟩
 ```
 -/
-
 
 end CategoryTheory.pi

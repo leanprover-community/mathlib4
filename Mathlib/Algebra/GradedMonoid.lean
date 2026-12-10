@@ -5,13 +5,11 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Submonoid.Defs
-public import Mathlib.Data.List.FinRange
-public import Mathlib.Data.SetLike.Basic
-public import Mathlib.Data.Sigma.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+import Mathlib.Data.List.FinRange
 
 /-!
 # Additively-graded multiplicative structures
@@ -91,7 +89,6 @@ graded monoid
 -/
 
 @[expose] public section
-
 
 variable {ι : Type*}
 
@@ -269,7 +266,6 @@ The various `g*` instances are enough to promote the `AddCommMonoid (A 0)` struc
 types of multiplicative structure.
 -/
 
-
 section GradeZero
 
 variable (A : ι → Type*)
@@ -365,7 +361,6 @@ end GradedMonoid
 
 /-! ### Dependent products of graded elements -/
 
-
 section DProd
 
 variable {α : Type*} {A : ι → Type*} [AddMonoid ι] [GradedMonoid.GMonoid A]
@@ -433,7 +428,6 @@ end DProd
 
 /-! ### Concrete instances -/
 
-
 section
 
 variable (ι) {R : Type*}
@@ -476,7 +470,6 @@ theorem List.dProd_monoid {α} [AddMonoid ι] [Monoid R] (l : List α) (fι : α
 end
 
 /-! ### Shorthands for creating instance of the above typeclasses for collections of subobjects -/
-
 
 section Subobjects
 

@@ -5,7 +5,6 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Algebra.DirectSum.Ring
 
@@ -23,11 +22,9 @@ where all `A i` are `R`-modules. This is the extra structure needed to promote `
 
 * `DirectSum.GAlgebra R A`, the typeclass.
 * `DirectSum.toAlgebra` extends `DirectSum.toSemiring` to produce an `AlgHom`.
-
 -/
 
 @[expose] public section
-
 
 universe uι uR uA uB
 
@@ -152,7 +149,6 @@ def gMulLHom {i j} : A i →ₗ[R] A j →ₗ[R] A (i + j) where
 end DirectSum
 
 /-! ### Concrete instances -/
-
 
 /-- A direct sum of copies of an `Algebra` inherits the algebra structure. -/
 @[simps]

@@ -12,6 +12,7 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
 Let `W` be a Weierstrass curve over a field `F` with coefficients `aᵢ`. The nonsingular affine
 points on `W` can be given negation and addition operations defined by a secant-and-tangent process.
+
 * Given a nonsingular affine point `P`, its *negation* `-P` is defined to be the unique third
   nonsingular point of intersection between `W` and the vertical line through `P`.
   Explicitly, if `P` is `(x, y)`, then `-P` is `(x, -y - a₁x - a₃)`.
@@ -276,7 +277,7 @@ lemma addPolynomial_slope {x₁ x₂ y₁ y₂ : F} (h₁ : W.Equation x₁ y₁
     rw [equation_iff] at h₁ h₂
     rw [slope_of_Y_ne rfl hy]
     rw [negY, ← sub_ne_zero] at hy
-    replace hy : y₁ - (-y₁ - x₁ * W.a₁ - W.a₃) ≠ 0 := by convert! hy using 1; ring
+    replace hy : y₁ - (-y₁ - x₁ * W.a₁ - W.a₃) ≠ 0 := by convert hy using 1; ring
     ext
     · rfl
     · simp only [addX]

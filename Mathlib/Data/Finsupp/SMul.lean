@@ -5,10 +5,7 @@ Authors: Johannes Hölzl, Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Module.Basic
-public import Mathlib.Algebra.Module.Torsion.Free
-public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.GroupTheory.GroupAction.Hom
@@ -19,11 +16,9 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 ## Implementation notes
 
 This file is a `noncomputable theory` and uses classical logic throughout.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

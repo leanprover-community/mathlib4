@@ -5,7 +5,6 @@ Authors: Chris Hughes, Anne Baanen
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.ToNat
 public import Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
@@ -33,7 +32,6 @@ You should not assume that there has been any effort to state lemmas as generall
 -/
 
 @[expose] public section
-
 
 universe u v w
 

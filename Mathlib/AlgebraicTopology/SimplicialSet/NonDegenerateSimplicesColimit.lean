@@ -6,8 +6,12 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplices
-public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
-public import Mathlib.CategoryTheory.Subfunctor.Equalizer
+
+import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
+import Mathlib.CategoryTheory.Subfunctor.Equalizer
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Any simplicial set is the colimit of its monogenous subcomplexes
@@ -16,7 +20,6 @@ Let `X` be a simplicial set. The definition `SSet.isColimitCoconeN`
 shows that `X` is the colimit of the monogenous subcomplexes of `X`
 (the index category of this colimit is the partially ordered
 type `X.N` of nondegenerate simplices of `X`).
-
 -/
 
 universe u
@@ -56,7 +59,6 @@ lemma multicoequalizerDiagram :
 variable {X}
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `SSet.isColimitCoconeN`. -/
 noncomputable abbrev desc (s : Cocone X.functorN) : X ⟶ s.pt :=
   (Subcomplex.topIso X).inv ≫

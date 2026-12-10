@@ -5,17 +5,17 @@ Authors: Yuval Filmus
 -/
 module
 
-public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.Tactic.Positivity
+
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Tactic.Positivity
 
 /-!
 # Chebyshev polynomials over the reals: some extremal properties
 
 * Chebyshev polynomials have largest leading coefficient,
-following proof in https://math.stackexchange.com/a/978145/1277
+  following proof in https://math.stackexchange.com/a/978145/1277
 * Chebyshev polynomials maximize iterated derivatives at 1 and beyond
 
 ## Main statements
@@ -155,9 +155,10 @@ theorem sumNodes_eq_sumNodes_T_iff {n : ℕ} {c : ℕ → ℝ}
   have h_le {i : ℕ} (hi : i ∈ Finset.Iic n) :
     (-1) ^ i * P.eval (node n i) * ((-1) ^ i * c i) ≤
     (-1) ^ i * (T ℝ n).eval (node n i) * ((-1) ^ i * c i) := by
-    refine mul_le_mul_of_nonneg_right ?_ (le_of_lt (hcpos i (Finset.mem_Iic.mp hi)))
-    rw [eval_T_real_node hi, ← neg_pow', neg_neg, one_pow]
-    exact negOnePow_mul_le (hPbnd _ node_mem_Icc)
+    gcongr ?_ * _
+    · exact (hcpos i <| Finset.mem_Iic.mp hi).le
+    · rw [eval_T_real_node hi, ← neg_pow', neg_neg, one_pow]
+      exact negOnePow_mul_le (hPbnd _ node_mem_Icc)
   refine Finset.sum_lt_sum (fun i hi => h_le hi) ⟨i, hi, lt_of_le_of_ne (h_le hi) ?_⟩
   have := ne_of_lt (hcpos i (Finset.mem_Iic.mp hi))
   grind => ring
@@ -194,7 +195,7 @@ private theorem negOnePow_mul_leadingCoeffC_pos {n i : ℕ} (hi : i ≤ n) :
 theorem coeff_le_of_forall_abs_le_one {n : ℕ} {P : ℝ[X]}
     (hPdeg : P.degree ≤ n) (hPbnd : ∀ x ∈ Set.Icc (-1) 1, |P.eval x| ≤ 1) :
     P.coeff n ≤ 2 ^ (n - 1) := by
-  convert! sumNodes_le_sumNodes_T (fun i hi => le_of_lt <| negOnePow_mul_leadingCoeffC_pos hi) hPbnd
+  convert sumNodes_le_sumNodes_T (fun i hi => le_of_lt <| negOnePow_mul_leadingCoeffC_pos hi) hPbnd
   · rw [sumNodes_eq_coeff hPdeg]
   · rw [sumNodes_T_eq]
 
@@ -213,7 +214,7 @@ theorem leadingCoeff_le_of_forall_abs_le_one {n : ℕ} {P : ℝ[X]}
 theorem coeff_eq_iff_of_forall_abs_le_one {n : ℕ} {P : ℝ[X]}
     (hPdeg : P.degree ≤ n) (hPbnd : ∀ x ∈ Set.Icc (-1) 1, |P.eval x| ≤ 1) :
     P.coeff n = 2 ^ (n - 1) ↔ P = T ℝ n := by
-  convert! sumNodes_eq_sumNodes_T_iff (fun i hi => negOnePow_mul_leadingCoeffC_pos hi) hPdeg hPbnd
+  convert sumNodes_eq_sumNodes_T_iff (fun i hi => negOnePow_mul_leadingCoeffC_pos hi) hPdeg hPbnd
   · rw [sumNodes_eq_coeff hPdeg]
   · rw [sumNodes_T_eq]
 
@@ -247,7 +248,7 @@ private theorem sumNodes_eq_eval_iterate_derivative {n k : ℕ} (hk : k ≤ n) (
   simp_rw [sumNodes, iterateDerivativeC]
   have h₁ : P.degree < (Finset.range (n + 1)).card := by
     rw [Finset.card_range]; grw [hP]; norm_cast; simp
-  convert!
+  convert
     (Lagrange.eval_iterate_derivative_eq_sum (strictAntiOn_node n).injOn h₁
         (show k < _ by simp [hk]) x).symm
   rw [Finset.mul_sum]
@@ -264,7 +265,7 @@ private theorem negOnePow_mul_iterateDerivativeC_nonneg
   · exact Finset.prod_nonneg (fun a _ => by grind [show node n a ≤ 1 from cos_le_one _])
 
 private theorem negOnePow_mul_iterateDerivativeC_pos
-    {n k i : ℕ} (hk₁ : 0 < k) (hk₂ : k ≤ n) (hi : i ≤ n) {x : ℝ} (hx : 1 ≤ x) :
+    {n k i : ℕ} (hk : 0 < k) (hi : i ≤ n) {x : ℝ} (hx : 1 ≤ x) :
     0 < (-1) ^ i * iterateDerivativeC n k x i := by
   rw [iterateDerivativeC, ← mul_assoc]
   refine mul_pos ?_ (Finset.sum_pos' ?_ ?_)
@@ -287,7 +288,7 @@ theorem eval_iterate_derivative_le_of_forall_abs_le_one {n : ℕ} {P : ℝ[X]}
   by_cases! hk : n < k
   · rw [iterate_derivative_eq_zero_of_degree_lt (by grw [hPdeg]; simpa),
       iterate_derivative_eq_zero_of_degree_lt (by simp [hk])]
-  convert!
+  convert
     sumNodes_le_sumNodes_T (fun i hi => negOnePow_mul_iterateDerivativeC_nonneg hi hx) hPbnd using 1
   · rw [sumNodes_eq_eval_iterate_derivative hk x hPdeg]
   · rw [sumNodes_eq_eval_iterate_derivative hk x (le_of_eq (degree_T ℝ n))]
@@ -296,8 +297,8 @@ theorem eval_iterate_derivative_eq_iff_of_bounded {n : ℕ} {P : ℝ[X]}
     {k : ℕ} (hk₁ : 0 < k) (hk₂ : k ≤ n) {x : ℝ} (hx : 1 ≤ x)
     (hPdeg : P.degree ≤ n) (hPbnd : ∀ x ∈ Set.Icc (-1) 1, |P.eval x| ≤ 1) :
     (derivative^[k] P).eval x = (derivative^[k] (T ℝ n)).eval x ↔ P = T ℝ n := by
-  convert!
-    sumNodes_eq_sumNodes_T_iff (fun i hi => negOnePow_mul_iterateDerivativeC_pos hk₁ hk₂ hi hx)
+  convert
+    sumNodes_eq_sumNodes_T_iff (fun i hi => negOnePow_mul_iterateDerivativeC_pos hk₁ hi hx)
       hPdeg hPbnd using 2
   · rw [sumNodes_eq_eval_iterate_derivative hk₂ x hPdeg]
   · rw [sumNodes_eq_eval_iterate_derivative hk₂ x (le_of_eq (degree_T ℝ n))]

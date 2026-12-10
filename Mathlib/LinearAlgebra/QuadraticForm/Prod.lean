@@ -28,16 +28,13 @@ public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 Many of the lemmas in this file could be generalized into results about sums of positive and
 non-negative elements, and would generalize to any map `Q` where `Q 0 = 0`, not just quadratic
 forms specifically.
-
 -/
 
 @[expose] public section
 
-
 universe u v w
 
 variable {ι : Type*} {R : Type*} {M₁ M₂ N₁ N₂ P : Type*} {Mᵢ Nᵢ : ι → Type*}
-
 
 namespace QuadraticMap
 
@@ -130,7 +127,7 @@ def IsometryEquiv.prodProdProdComm
     (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R N₁ P) (Q₄ : QuadraticMap R N₂ P) :
     ((Q₁.prod Q₂).prod (Q₃.prod Q₄)).IsometryEquiv ((Q₁.prod Q₃).prod (Q₂.prod Q₄)) where
-  toLinearEquiv := LinearEquiv.prodProdProdComm _ _ _ _ _
+  toLinearEquiv := LinearEquiv.prodProdProdComm ..
   map_app' _ := add_add_add_comm _ _ _ _
 
 /-- If a product is anisotropic then its components must be. The converse is not true. -/
@@ -326,7 +323,7 @@ theorem nonneg_pi_iff {P} [Fintype ι] [AddCommMonoid P] [PartialOrder P] [IsOrd
   -- TODO: does this generalize to a useful lemma independent of `QuadraticMap`?
   · intro h i x
     classical
-    convert! h (Pi.single i x) using 1
+    convert h (Pi.single i x) using 1
     rw [Finset.sum_eq_single_of_mem i (Finset.mem_univ _) fun j _ hji => ?_, Pi.single_eq_same]
     rw [Pi.single_eq_of_ne hji, map_zero]
   · rintro h x

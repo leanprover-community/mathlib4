@@ -5,13 +5,13 @@ Authors: Yaël Dillies, Vladimir Goryachev, Kyle Miller, Kim Morrison, Eric Rodr
 -/
 module
 
-public import Mathlib.Data.List.GetD
-public import Mathlib.Data.Nat.Count
-public import Mathlib.Data.Nat.SuccPred
-public import Mathlib.Order.Interval.Set.Monotone
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.WellFounded
 public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Order.SuccPred.Nat
+
+import Mathlib.Data.List.GetD
+import Mathlib.Order.Interval.Set.Monotone
 
 /-!
 # The `n`th Number Satisfying a Predicate
@@ -32,7 +32,7 @@ and provides lemmas that deal with this function and its connection to `Nat.coun
 * `Nat.nth_eq_orderIsoOfNat`: For an infinitely-often true predicate, `nth` agrees with the
   order-isomorphism of the subtype to the natural numbers.
 
-## Implementation details
+## Implementation notes
 
 Much of the below was written before `Set.encard` existed and partly for this reason uses the
 pattern `∀ hf : Set.Finite (Set.ofPred p), n < hf.toFinset.card` rather than `n < {x | p x}.encard`.
@@ -42,11 +42,9 @@ There has been some discussion on the subject of whether both of `nth` and
 `Nat.Subtype.orderIsoOfNat` should exist. See discussion
 [here](https://github.com/leanprover-community/mathlib/pull/9457#pullrequestreview-767221180).
 Future work should address how lemmas that use these should be written.
-
 -/
 
 @[expose] public section
-
 
 open Finset
 
@@ -67,7 +65,6 @@ variable {p}
 /-!
 ### Lemmas about `Nat.nth` on a finite set
 -/
-
 
 theorem nth_of_card_le (hf : (Set.ofPred p).Finite) {n : ℕ} (hn : #hf.toFinset ≤ n) :
     nth p n = 0 := by rw [nth, dite_eq_left hf, List.getD_eq_default]; rwa [Finset.length_sort]
@@ -144,7 +141,7 @@ theorem nth_eq_orderIsoOfNat (hf : (Set.ofPred p).Infinite) :
 
 theorem nth_strictMono (hf : (Set.ofPred p).Infinite) : StrictMono (nth p) := by
   rw [nth_eq_orderIsoOfNat hf]
-  exact (Subtype.strictMono_coe _).comp (OrderIso.strictMono _)
+  exact (Subtype.val_strictMono _).comp (OrderIso.strictMono _)
 
 theorem nth_injective (hf : (Set.ofPred p).Infinite) : Function.Injective (nth p) :=
   (nth_strictMono hf).injective
@@ -364,7 +361,7 @@ lemma nth_comp_of_strictMono {n : ℕ} {f : ℕ → ℕ} (hf : StrictMono f)
     rw [← hs h0', ← hf.monotone.map_csInf]
     · convert! rfl using 8 with k m' hm
       nth_rw 2 [← hf.lt_iff_lt]
-      convert! Iff.rfl using 2
+      convert Iff.rfl using 2
       exact ih m' (Nat.lt_add_one_iff.mp hm) fun hfi ↦ hm.trans (h hfi)
     · rcases h0 _ (nth_mem _ h) with ⟨t, ht⟩
       exact ⟨t, ht ▸ (nth_mem _ h), fun _ hk ↦ ht ▸ nth_lt_nth' hk h⟩
@@ -480,7 +477,8 @@ theorem nth_count_eq_sInf (n : ℕ) : nth p (count p n) = sInf {i : ℕ | p i �
   rwa [nth_count hpa, lt_self_iff_false] at hn
 
 theorem le_nth_count' {n : ℕ} (hpn : ∃ k, p k ∧ n ≤ k) : n ≤ nth p (count p n) :=
-  (le_csInf hpn fun _ => And.right).trans (nth_count_eq_sInf p n).ge
+  (le_csInf (s := {i : ℕ | p i ∧ n ≤ i}) hpn fun _ => And.right).trans
+    (nth_count_eq_sInf p n).ge
 
 theorem le_nth_count (hp : (Set.ofPred p).Infinite) (n : ℕ) : n ≤ nth p (count p n) :=
   let ⟨m, hp, hn⟩ := hp.exists_gt n
@@ -524,8 +522,8 @@ theorem nth_of_forall_not {n : ℕ} (hp : ∀ n' ≥ n, ¬p n') : nth p n = 0 :=
     contrapose! hp
     exact ⟨n', by simpa using hp, Set.mem_ofPred.mp hn'⟩
   rw [nth_of_card_le ((finite_toSet _).subset this)]
-  · refine (Finset.card_le_card ?_).trans_eq (Finset.card_range n)
-    exact Set.Finite.toFinset_subset.mpr this
+  refine (Finset.card_le_card ?_).trans_eq (Finset.card_range n)
+  exact Set.Finite.toFinset_subset.mpr this
 
 @[simp] theorem nth_false (n : ℕ) : nth (fun _ ↦ False) n = 0 := nth_of_forall_not fun _ _ ↦ id
 

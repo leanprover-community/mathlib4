@@ -5,8 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Change of presheaf of rings
@@ -14,7 +16,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 In this file, we define the restriction of scalars functor
 `restrictScalars α : PresheafOfModules.{v} R' ⥤ PresheafOfModules.{v} R`
 attached to a morphism of presheaves of rings `α : R ⟶ R'`.
-
 -/
 
 @[expose] public section

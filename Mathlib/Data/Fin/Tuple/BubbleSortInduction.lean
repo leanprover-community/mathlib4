@@ -5,10 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Fin.Tuple.Sort
-public import Mathlib.Order.PiLex
-public import Mathlib.Order.WellFounded
+
+import Mathlib.Basic.Finite.Prod
+import Mathlib.Order.PiLex
 
 /-!
 # "Bubble sort" induction
@@ -28,7 +28,6 @@ with respect to the lexicographic ordering on the finite set of all permutations
 -/
 
 public section
-
 
 namespace Tuple
 
