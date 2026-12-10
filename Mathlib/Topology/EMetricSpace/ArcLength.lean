@@ -78,30 +78,6 @@ theorem arcLength_add_arcLength (hab : a ≤ b) (hbc : b ≤ c) :
   unfold arcLength
   convert eVariationOn.Icc_add_Icc f hab hbc (mem_univ _) <;> simp
 
-/-- If the arc length on `[a, b]` equals the distance between its endpoints, then the arc length
-on every subinterval `[c, d] ⊆ [a, b]` equals the distance between its endpoints. -/
-theorem arcLength_eq_edist_of_eq_edist {d : α} (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b)
-    (htop : edist (f a) (f b) < ⊤) (h : arcLength f a b = edist (f a) (f b)) :
-    arcLength f c d = edist (f c) (f d) := by
-  apply le_antisymm
-  · have h_add : arcLength f a c + (arcLength f c d + arcLength f d b) = edist (f a) (f b) := by
-      rwa [arcLength_add_arcLength f hcd hdb, arcLength_add_arcLength f hac (hcd.trans hdb)]
-    have hle : arcLength f a c + (arcLength f c d + arcLength f d b) ≤
-        arcLength f a c + (edist (f c) (f d) + arcLength f d b) := by
-      calc
-        _ = edist (f a) (f b) := h_add
-        _ ≤ edist (f a) (f c) + (edist (f c) (f d) + edist (f d) (f b)) :=
-              (edist_triangle (f a) (f c) (f b)).trans
-                (add_le_add_right (edist_triangle (f c) (f d) (f b)) (edist (f a) (f c)))
-        _ ≤ arcLength f a c + (edist (f c) (f d) + arcLength f d b) :=
-              add_le_add (edist_le_arcLength f hac) (add_le_add le_rfl (edist_le_arcLength f hdb))
-    have hle' : arcLength f c d + arcLength f d b ≤ edist (f c) (f d) + arcLength f d b :=
-      ENNReal.le_of_add_le_add_left
-        (ne_of_lt <| lt_of_le_of_lt (le_self_add.trans_eq h_add) htop) hle
-    exact ENNReal.le_of_add_le_add_right
-      (ne_of_lt <| lt_of_le_of_lt ((le_add_self.trans le_add_self).trans_eq h_add) htop) hle'
-  · exact edist_le_arcLength f hcd
-
 /-- The arc length along a monotone finite subdivision equals the arc length of the whole interval.
 This version uses `Finset.Ico` and works for any locally finite order with successors. -/
 theorem arcLength_sum_Ico {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [SuccOrder ι]

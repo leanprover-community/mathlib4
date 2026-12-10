@@ -20,7 +20,6 @@ the basic API for this definition.
 * `Path.length`: the length of a path, defined as `arcLength γ 0 1`.
 * `Path.length_eq_eVariationOn`: `Path.length` agrees with `eVariationOn` on `Set.univ`.
 * `Path.edist_le_length`: the endpoint distance is bounded above by the length.
-* `Path.IsShortestPath`: a path of minimal length among the paths between its endpoints.
 * `Path.length_symm`: reversing a path does not change its length.
 * `Path.length_monoReparam`: the length of a path is invariant under monotone reparametrization.
 * `Path.length_trans`: the length of a concatenation is the sum of the lengths.
@@ -50,23 +49,10 @@ theorem edist_le_length (γ : Path a b) : edist a b ≤ γ.length := by
   simp_rw [length, ← γ.source, ← γ.target]
   exact edist_le_arcLength _ zero_le_one
 
-/-- A path is a shortest path between its endpoints if its length is minimal among all paths
-between the endpoints. -/
-def IsShortestPath (γ : Path a b) : Prop :=
-  ∀ τ : Path a b, γ.length ≤ τ.length
-
 /-- The constant path has zero length. -/
 @[simp]
 theorem length_refl (x : E) : (refl x).length = 0 :=
   Set.Subsingleton.arcLength_eq_zero (by simp)
-
-/-- A path of zero length is within zero distance of its source at every point. -/
-theorem edist_source_eq_zero_of_length_eq_zero (γ : Path a b) (h : γ.length = 0) (t : I) :
-    edist a (γ t) = 0 :=
-  calc
-    _ = edist (γ 0) (γ t) := by rw [γ.source]
-    _ = 0 := (eVariationOn.eq_zero_iff γ).mp (by rwa [← length_eq_eVariationOn γ]) 0 (mem_univ _)
-      t (mem_univ _)
 
 /-- Reversing a path does not change its length. -/
 @[simp]
@@ -77,10 +63,9 @@ theorem length_symm (γ : Path a b) : γ.symm.length = γ.length := by
 /-- The length of a path is invariant under monotone reparametrization. -/
 theorem length_monoReparam (γ : Path a b) (f : continuousMonotoneFixEndsSubmonoid) :
     (γ.monoReparam f).length = γ.length := by
-  rw [length, length]
-  change arcLength (γ ∘ ⇑f) 0 1 = arcLength γ 0 1
-  rw [arcLength_comp_eq_of_monotoneOn γ (⇑f) (f.property.2.1.monotoneOn _)
-      ((f.property.1).continuousOn.image_Icc_of_monotoneOn nonneg' (f.property.2.1.monotoneOn _)),
+  rw [length, length, coe_monoReparam,
+    arcLength_comp_eq_of_monotoneOn γ ⇑f (f.property.2.1.monotoneOn _)
+      (f.property.1.continuousOn.image_Icc_of_monotoneOn nonneg' (f.property.2.1.monotoneOn _)),
     f.property.2.2.1, f.property.2.2.2]
 
 /-- The length of a path is the variation of its extension on `[0,1]`. -/

@@ -297,13 +297,31 @@ def continuousFixEndsSubmonoid : Submonoid (Function.End I) where
     rintro f g hf hg
     exact ⟨hf.1.comp hg.1, fixEndsSubmonoid.mul_mem' hf.2 hg.2⟩
 
-theorem continuousFixEndsSubmonoid_le_fixEndsSubmonoid :
-    continuousFixEndsSubmonoid ≤ fixEndsSubmonoid :=
-  fun _ hf => ⟨hf.2.1, hf.2.2⟩
+/-- Build an element of `continuousFixEndsSubmonoid` from a continuous map fixing both
+endpoints. -/
+def mkContinuousFixEndsSubmonoid (f : I → I) (hf : Continuous f) (h₀ : f 0 = 0) (h₁ : f 1 = 1) :
+    continuousFixEndsSubmonoid := ⟨f, hf, h₀, h₁⟩
 
-/-- The submonoid of `Function.End I` consisting of continuous monotone maps fixing both
-endpoints. These are the monotone reparametrisations of paths; such a map is automatically
-surjective, by the intermediate value theorem. Reparametrising a path by an element of this
+@[simp]
+theorem coe_mkContinuousFixEndsSubmonoid (f : I → I) (hf : Continuous f) (h₀ : f 0 = 0)
+    (h₁ : f 1 = 1) : (mkContinuousFixEndsSubmonoid f hf h₀ h₁).val = f := rfl
+
+theorem continuousFixEndsSubmonoid_le_fixEndsSubmonoid :
+    continuousFixEndsSubmonoid ≤ fixEndsSubmonoid := fun _ hf => ⟨hf.2.1, hf.2.2⟩
+
+instance : CoeFun (↥continuousFixEndsSubmonoid) (fun _ => I → I) := ⟨fun f t => f.val t⟩
+
+/-- An element of `continuousFixEndsSubmonoid` is a surjective map, by the intermediate value
+theorem. -/
+theorem continuousFixEndsSubmonoid_surjective (f : continuousFixEndsSubmonoid) :
+    Function.Surjective ⇑f := by
+  have h := (f.property.1.continuousOn (s := univ)).surjOn_Icc (Set.mem_univ (0 : I))
+    (Set.mem_univ (1 : I))
+  rw [f.property.2.1, f.property.2.2, ← univ_eq_Icc] at h
+  exact Set.surjOn_univ.mp h
+
+/-- The submonoid of `Function.End I` consisting of continuous monotone maps fixing both endpoints.
+These are the monotone reparametrisations of paths. Reparametrising a path by an element of this
 submonoid preserves its length (`Path.length`). -/
 def continuousMonotoneFixEndsSubmonoid : Submonoid (Function.End I) where
   carrier := {f | Continuous f ∧ Monotone f ∧ f 0 = 0 ∧ f 1 = 1}
@@ -312,31 +330,23 @@ def continuousMonotoneFixEndsSubmonoid : Submonoid (Function.End I) where
     rintro f g hf hg
     exact ⟨hf.1.comp hg.1, hf.2.1.comp hg.2.1, fixEndsSubmonoid.mul_mem' hf.2.2 hg.2.2⟩
 
+/-- Build an element of `continuousMonotoneFixEndsSubmonoid` from a continuous monotone map fixing
+both endpoints. -/
+def mkContinuousMonotoneFixEndsSubmonoid (f : I → I) (hf : Continuous f) (hm : Monotone f)
+    (h₀ : f 0 = 0) (h₁ : f 1 = 1) : continuousMonotoneFixEndsSubmonoid := ⟨f, hf, hm, h₀, h₁⟩
+
+@[simp]
+theorem coe_mkContinuousMonotoneFixEndsSubmonoid (f : I → I) (hf : Continuous f) (hm : Monotone f)
+    (h₀ : f 0 = 0) (h₁ : f 1 = 1) :
+    (mkContinuousMonotoneFixEndsSubmonoid f hf hm h₀ h₁).val = f := rfl
+
 theorem continuousMonotoneFixEndsSubmonoid_le_continuousFixEndsSubmonoid :
-    continuousMonotoneFixEndsSubmonoid ≤ continuousFixEndsSubmonoid :=
-  fun _ hf => ⟨hf.1, hf.2.2⟩
+    continuousMonotoneFixEndsSubmonoid ≤ continuousFixEndsSubmonoid := fun _ hf => ⟨hf.1, hf.2.2⟩
 
 theorem continuousMonotoneFixEndsSubmonoid_le_monotoneSubmonoid :
-    continuousMonotoneFixEndsSubmonoid ≤ monotoneSubmonoid :=
-  fun _ hf => hf.2.1
+    continuousMonotoneFixEndsSubmonoid ≤ monotoneSubmonoid := fun _ hf => hf.2.1
 
-instance : CoeFun (↥continuousFixEndsSubmonoid) (fun _ => I → I) :=
-  ⟨fun f t => f.val t⟩
-
-instance : CoeFun (↥continuousMonotoneFixEndsSubmonoid) (fun _ => I → I) :=
-  ⟨fun f t => f.val t⟩
-
-/-- The subgroup of homeomorphisms of `I` fixing both endpoints. -/
-def fixEndsSubgroup : Subgroup (I ≃ₜ I) where
-  carrier := {e | e 0 = 0 ∧ e 1 = 1}
-  one_mem' := by simp
-  mul_mem' := by
-    rintro e₁ e₂ ⟨h₁₀, h₁₁⟩ ⟨h₂₀, h₂₁⟩
-    exact ⟨by rw [Homeomorph.mul_apply, h₂₀, h₁₀], by rw [Homeomorph.mul_apply, h₂₁, h₁₁]⟩
-  inv_mem' := by
-    rintro e ⟨h₀, h₁⟩
-    exact ⟨(congr_arg (⇑e.symm) h₀).symm.trans (e.left_inv 0),
-      (congr_arg (⇑e.symm) h₁).symm.trans (e.left_inv 1)⟩
+instance : CoeFun (↥continuousMonotoneFixEndsSubmonoid) (fun _ => I → I) := ⟨fun f t => f.val t⟩
 
 end unitInterval
 
