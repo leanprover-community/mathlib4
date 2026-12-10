@@ -12,6 +12,9 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Topology.Algebra.Indicator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Cozero sets
 
 In this file we define cozero sets as sets that are the support of a continuous function to `ℝ`. In
@@ -29,9 +32,9 @@ general it is a stronger property.
 
 ## References
 
-* [Gillman and Jerison, *Rings of Continuous Functions*][Gillman1960]
-* [Engelking, *General Topology*][engelking1989] (though note that this book uses the less common
-  term "functionally open sets")
+* {cite "Gillman1960"}[Gillman and Jerison, *Rings of Continuous Functions*]
+* {cite "engelking1989"}[Engelking, *General Topology*] (though note that this book uses the less
+  common term "functionally open sets")
 -/
 
 public section
