@@ -158,7 +158,7 @@ theorem card_roots_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a 
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
   simpa [tarskiQueryOn] using sturm_tarski (q := 1) hab hpa hpb
 
-theorem sturm_tarski_Ioi (p q : ℝ[X]) (a : ℝ) (ha : p.eval a ≠ 0) :
+theorem sturmSignVariations_sub_tarskiQueryOn_eq (p q : ℝ[X]) (a : ℝ) (ha : p.eval a ≠ 0) :
     sturmSignVariations p (p.derivative * q) (sign ∘ eval a) - tarskiQueryOn p q (Ioi a) =
       sturmSignVariations p (p.derivative * q) (sign ∘ leadingCoeff) := by
   have hp : p ≠ 0 := by rintro rfl; simp at ha
