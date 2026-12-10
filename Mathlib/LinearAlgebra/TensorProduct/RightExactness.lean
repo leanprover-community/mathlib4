@@ -51,7 +51,6 @@ In the case of a tensor product of algebras, these results can be particularized
 to compute some kernels.
 
 * `Algebra.TensorProduct.ker_map` computes the kernel of `Algebra.TensorProduct.map f g`
-
 * `Algebra.TensorProduct.lTensor_ker` and `Algebra.TensorProduct.rTensor_ker`
   compute the kernels of `Algebra.TensorProduct.map f id` and `Algebra.TensorProduct.map id g`
 
@@ -59,14 +58,12 @@ to compute some kernels.
 
 * All kernels are computed by applying the first isomorphism theorem and
   establishing some isomorphisms.
-
 * The proofs are essentially done twice,
   once for `lTensor` and then for `rTensor`.
   It is possible to apply `TensorProduct.flip` to deduce one of them
   from the other.
   However, this approach will lead to different isomorphisms,
   and it is not quicker.
-
 * The proofs of `Ideal.map_includeLeft_eq` and `Ideal.map_includeRight_eq`
   could be easier if `I ⊗[R] B` was naturally an `A ⊗[R] B` module,
   and the map to `A ⊗[R] B` was known to be linear.
@@ -76,7 +73,6 @@ to compute some kernels.
 ## TODO
 
 * Treat the noncommutative case
-
 * Treat the case of modules over semirings
   (For a possible definition of an exact sequence of commutative semigroups, see
   [Grillet-1969b], Pierre-Antoine Grillet,

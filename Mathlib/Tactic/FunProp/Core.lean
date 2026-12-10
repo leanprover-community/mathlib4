@@ -170,7 +170,7 @@ def tryTheorem? (e : Expr) (thmOrigin : Origin) (funProp : Expr → FunPropM (Op
   tryTheoremWithHint? e thmOrigin #[] funProp newMCtxDepth
 
 /--
-Try to prove `e` using the *identity lambda theorem*.
+Try to prove `e` using the _identity lambda theorem_.
 
 For example, `e = q(Continuous fun x ↦ x)` and `funPropDecl` is `FunPropDecl` for `Continuous`.
 -/
@@ -190,7 +190,7 @@ def applyIdRule (funPropDecl : FunPropDecl) (e : Expr)
   return none
 
 /--
-Try to prove `e` using the *constant lambda theorem*.
+Try to prove `e` using the _constant lambda theorem_.
 
 For example, `e = q(Continuous fun x ↦ y)` and `funPropDecl` is `FunPropDecl` for `Continuous`.
 -/
@@ -210,7 +210,7 @@ def applyConstRule (funPropDecl : FunPropDecl) (e : Expr)
   return none
 
 /--
-Try to prove `e` using the *apply lambda theorem*.
+Try to prove `e` using the _apply lambda theorem_.
 
 For example, `e = q(Continuous fun f ↦ f x)` and `funPropDecl` is `FunPropDecl` for `Continuous`.
 -/
@@ -248,7 +248,7 @@ def applyCompRule (funPropDecl : FunPropDecl) (e f g : Expr)
   return none
 
 /--
-Try to prove `e` using *pi lambda theorem*.
+Try to prove `e` using _pi lambda theorem_.
 
 For example, `e = q(Continuous fun x y ↦ f x y)` and `funPropDecl` is `FunPropDecl` for
 `Continuous`
@@ -344,7 +344,7 @@ def applyMorRules (funPropDecl : FunPropDecl) (e : Expr) (fData : FunctionData)
     trace[Debug.Meta.Tactic.fun_prop] "no theorem matched"
     return none
 
-/-- Prove function property of using *transition theorems*. -/
+/-- Prove function property of using _transition theorems_. -/
 def applyTransitionRules (e : Expr) (funProp : Expr → FunPropM (Option Result)) :
     FunPropM (Option Result) := do
   withIncreasedTransitionDepth do

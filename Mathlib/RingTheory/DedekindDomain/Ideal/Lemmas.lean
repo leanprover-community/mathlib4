@@ -19,7 +19,7 @@ The unique factorization of ideals and invertibility of fractional ideals can be
 
 ## Main definitions
 
-- `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
+* `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
 
 ## Implementation notes
 
@@ -501,7 +501,8 @@ alias asIdeal_inj := HeightOneSpectrum.ext
 The (nonzero) prime elements of the monoid with zero `Ideal R` correspond
 to an element of type `HeightOneSpectrum R`.
 
-See `IsDedekindDomain.HeightOneSpectrum.prime` for the inverse direction. -/
+See `IsDedekindDomain.HeightOneSpectrum.prime` for the inverse direction.
+-/
 @[simps]
 def ofPrime {p : Ideal R} (hp : Prime p) : HeightOneSpectrum R :=
   ⟨p, Ideal.isPrime_of_prime hp, hp.ne_zero⟩

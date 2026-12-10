@@ -16,7 +16,7 @@ namely that the only function to the empty set is from itself.
 
 We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
-Strictly speaking, this says that *any* initial object must be strict, rather than that strict
+Strictly speaking, this says that _any_ initial object must be strict, rather than that strict
 initial objects exist, which turns out to be a more useful notion to formalise.
 
 If the binary product of `X` with a strict initial object exists, it is also initial.

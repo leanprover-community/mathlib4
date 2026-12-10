@@ -112,9 +112,11 @@ syntax bigOpBinderCollection := bigOpBinderParenthesized+
 /-- A single (unparenthesized) binder, or a list of parenthesized binders -/
 syntax bigOpBinders := bigOpBinderCollection <|> (ppSpace bigOpBinder)
 
-/-- Collects additional binder/Finset pairs for the given `bigOpBinder`.
+/--
+Collects additional binder/Finset pairs for the given `bigOpBinder`.
 
-Note: this is not extensible at the moment, unlike the usual `bigOpBinder` expansions. -/
+Note: this is not extensible at the moment, unlike the usual `bigOpBinder` expansions.
+-/
 meta def processBigOpBinder (processed : (Array (Term × Term))) (binder : TSyntax ``bigOpBinder) :
     MacroM (Array (Term × Term)) :=
   set_option hygiene false in

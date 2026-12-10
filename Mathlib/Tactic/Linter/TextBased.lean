@@ -369,10 +369,12 @@ def findBadUnicode (s : String) : Array StyleError :=
 
 end UnicodeLinter
 
-/-- Lint a collection of input strings for disallowed unicode characters.
+/--
+Lint a collection of input strings for disallowed unicode characters.
 
 This is implemented using an allowlist, see
-`Mathlib.Linter.TextBased.UnicodeLinter.isAllowedCharacter`. -/
+`Mathlib.Linter.TextBased.UnicodeLinter.isAllowedCharacter`.
+-/
 public register_option linter.unicodeLinter : Bool := { defValue := true }
 
 @[inherit_doc linter.unicodeLinter]
@@ -540,7 +542,8 @@ def modulesNotUpperCamelCase (opts : LinterOptions) (modules : Array Lean.Name) 
 /-- Verify that no module name is forbidden according to Windows' filename rules. -/
 public register_option linter.modulesForbiddenWindows : Bool := { defValue := true }
 
-/-- Verifies that no module in `modules` contains CON, PRN, AUX, NUL, COM1, COM2, COM3, COM4, COM5,
+/--
+Verifies that no module in `modules` contains CON, PRN, AUX, NUL, COM1, COM2, COM3, COM4, COM5,
 COM6, COM7, COM8, COM9, COM¹, COM², COM³, LPT1, LPT2, LPT3, LPT4, LPT5, LPT6, LPT7, LPT8, LPT9,
 LPT¹, LPT² or LPT³ in its filename, as these are forbidden on Windows.
 
@@ -549,7 +552,8 @@ Also verify that module names contain no forbidden characters such as `*`, `?` (
 or `'` (causes shell escaping issues in scripts).
 
 Source: https://learn.microsoft.com/en-gb/windows/win32/fileio/naming-a-file.
-Return the number of module names violating this rule. -/
+Return the number of module names violating this rule.
+-/
 public def modulesOSForbidden (opts : LinterOptions) (modules : Array Lean.Name) : IO Nat := do
   unless getLinterValue linter.modulesForbiddenWindows opts do return 0
   let forbiddenNames := [

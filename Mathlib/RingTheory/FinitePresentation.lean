@@ -453,7 +453,8 @@ universe u v
 
 open Polynomial
 
-/-- Induction principle for finitely presented ring homomorphisms.
+/--
+Induction principle for finitely presented ring homomorphisms.
 
 For a property to hold for all finitely presented ring homs, it suffices for it to hold for
 `Polynomial.C : R → R[X]`, surjective ring homs with finitely generated kernels, and to be closed

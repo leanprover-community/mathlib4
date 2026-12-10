@@ -271,7 +271,8 @@ To achieve this, we maintain the invariant
 that all entries in the local context that we have introduced
 can be translated back to their original (pre-`visit`) types
 using the motive computed by `castBack?.motive`.
-(But we have not attempted to prove this.) -/
+(But we have not attempted to prove this.)
+-/
 partial def visitAndCast (e : Expr) (et? : Option Expr) : M Expr := do
   let e' ← visit e et?
   let some et := et? | return e'

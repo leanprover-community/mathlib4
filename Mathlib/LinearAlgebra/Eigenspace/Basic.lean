@@ -158,28 +158,34 @@ lemma genEigenspace_zero_nat (f : End R M) (k : ℕ) :
     f.genEigenspace 0 k = LinearMap.ker (f ^ k) := by
   ext; simp [mem_genEigenspace_nat]
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
 and let `μ : R` and `k : ℕ∞` be given.
 Then `x : M` satisfies `HasUnifEigenvector f μ k x` if
 `x ∈ f.genEigenspace μ k` and `x ≠ 0`.
 
-For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`. -/
+For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`.
+-/
 def HasUnifEigenvector (f : End R M) (μ : R) (k : ℕ∞) (x : M) : Prop :=
   x ∈ f.genEigenspace μ k ∧ x ≠ 0
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 Then `μ : R` and `k : ℕ∞` satisfy `HasUnifEigenvalue f μ k` if
 `f.genEigenspace μ k ≠ ⊥`.
 
-For `k = 1`, this means that `μ` is an eigenvalue of `f`. -/
+For `k = 1`, this means that `μ` is an eigenvalue of `f`.
+-/
 def HasUnifEigenvalue (f : End R M) (μ : R) (k : ℕ∞) : Prop :=
   f.genEigenspace μ k ≠ ⊥
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 For `k : ℕ∞`, we define `UnifEigenvalues f k` to be the type of all
 `μ : R` that satisfy `f.HasUnifEigenvalue μ k`.
 
-For `k = 1` this is the type of all eigenvalues of `f`. -/
+For `k = 1` this is the type of all eigenvalues of `f`.
+-/
 def UnifEigenvalues (f : End R M) (k : ℕ∞) : Type _ :=
   { μ : R // f.HasUnifEigenvalue μ k }
 
@@ -227,9 +233,11 @@ lemma HasUnifEigenvalue.pow {f : End R M} {μ : R} (h : f.HasUnifEigenvalue μ 1
   obtain ⟨m : M, hm⟩ := h.exists_hasUnifEigenvector
   exact ⟨m, by simpa [mem_genEigenspace_one] using hm.pow_apply n, hm.2⟩
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 lemma HasUnifEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasUnifEigenvalue μ 1) :
     IsNilpotent μ := by
@@ -505,9 +513,11 @@ theorem restrict_eigenspace (f : End R M) (μ : R) :
   ext x
   exact mem_eigenspace_iff.mp x.property
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 nonrec
 lemma HasEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasEigenvalue μ) :

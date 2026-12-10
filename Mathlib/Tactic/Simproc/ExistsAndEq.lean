@@ -334,7 +334,8 @@ example (f : β → α) {P Q : β → Prop} :
   refine And.intro ?_ a2          -- andLeft
   refine And.intro ?_ a3          -- andLeft
   exact rfl
-``` -/
+```
+-/
 def mkBeforeToAfter {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     {P' : Q(Prop)} (fvars : List VarQ) (path : Path) :
     MetaM <| Q((∃ a, $p a) → $P') := do
@@ -383,7 +384,8 @@ example (f : β → α) {P Q : β → Prop} :
   refine Exists.intro e2 ?_       -- existsBody
   refine And.intro ?_ a3          -- andLeft
   exact rfl
-``` -/
+```
+-/
 def mkAfterToBefore {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     {P' : Q(Prop)} (a' : Q($α)) (fvars : List VarQ) (path : Path) :
     MetaM <| Q($P' → (∃ a, $p a)) := do
@@ -393,7 +395,8 @@ def mkAfterToBefore {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
       return q(Exists.intro $a' $pf1)
     mkLambdaFVars #[h] pf
 
-/-- Runs `k` on `e` with the metavariables occurring in `e` replaced by local variables, and
+/--
+Runs `k` on `e` with the metavariables occurring in `e` replaced by local variables, and
 substitutes the metavariables back into the resulting `Simp.Step`. In some cases (e.g. under
 `aesop`) the goal contains metavariables, and this is needed to handle them properly: the proof
 built by `substCore` can only be instantiated when the goal contains none.
@@ -435,11 +438,13 @@ def existsAndEqCore (e : Expr) : MetaM Simp.Step := do
       let pf := q(propext ⟨$pfBeforeAfter, $pfAfterBefore⟩)
       return .visit <| Simp.ResultQ.mk _ <| some q($pf)
 
-/-- Triggers at goals of the form `∃ a, body` and checks if `body` allows a single value `a'`
+/--
+Triggers at goals of the form `∃ a, body` and checks if `body` allows a single value `a'`
 for `a`. If so, replaces `a` with `a'` and removes quantifier.
 
 It looks through nested quantifiers and conjunctions searching for a `a = a'`
-or `a' = a` subexpression. -/
+or `a' = a` subexpression.
+-/
 simproc ↓ existsAndEq (Exists _) := fun e => withAbstractMVars e existsAndEqCore
 
 end ExistsAndEq

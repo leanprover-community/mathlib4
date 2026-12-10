@@ -28,7 +28,7 @@ definability is needed for the proof of the First Incompleteness Theorem.
 
 ## Main result
 
-- `beta_unbeta_coe`: Gödel's Beta Function Lemma.
+* `beta_unbeta_coe`: Gödel's Beta Function Lemma.
 
 ## Implementation notes
 

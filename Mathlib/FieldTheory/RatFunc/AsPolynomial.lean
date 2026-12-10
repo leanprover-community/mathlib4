@@ -135,7 +135,8 @@ theorem eq_C_iff (f : K⟮X⟯) :
 
 variable [Field L]
 
-/-- Evaluate a rational function `p` given a ring hom `f` from the scalar field
+/--
+Evaluate a rational function `p` given a ring hom `f` from the scalar field
 to the target and a value `x` for the variable in the target.
 
 Fractions are reduced by clearing common denominators before evaluating:
@@ -172,7 +173,8 @@ theorem eval_algebraMap {S : Type*} [CommSemiring S] [Algebra S K[X]] (p : S) :
     eval f a (algebraMap _ _ p) = (algebraMap _ K[X] p).eval₂ f a := by
   simp [eval, IsScalarTower.algebraMap_apply S K[X] K⟮X⟯]
 
-/-- `eval` is an additive homomorphism except when a denominator evaluates to `0`.
+/--
+`eval` is an additive homomorphism except when a denominator evaluates to `0`.
 
 Counterexample: `eval _ 1 (X / (X-1)) + eval _ 1 (-1 / (X-1)) = 0`
 `... ≠ 1 = eval _ 1 ((X-1) / (X-1))`.
@@ -192,7 +194,8 @@ theorem eval_add {x y : K⟮X⟯} (hx : Polynomial.eval₂ f a (denom x) ≠ 0)
   congr 1
   apply num_denom_add
 
-/-- `eval` is a multiplicative homomorphism except when a denominator evaluates to `0`.
+/--
+`eval` is a multiplicative homomorphism except when a denominator evaluates to `0`.
 
 Counterexample: `eval _ 0 X * eval _ 0 (1/X) = 0 ≠ 1 = eval _ 0 1 = eval _ 0 (X * 1/X)`.
 
@@ -321,10 +324,12 @@ lemma valuation_monomial_eq_valuation_X_pow (n : ℕ) {a : K} (ha : a ≠ 0) :
     v (monomial n a) = v RatFunc.X ^ n := by
   simp_all [← RatFunc.algebraMap_eq_C, hv.eq_one]
 
-/-- If a valuation `v` is trivial on constants and `1 < v RatFunc.X` then for every polynomial `p`,
+/--
+If a valuation `v` is trivial on constants and `1 < v RatFunc.X` then for every polynomial `p`,
 `v p = v RatFunc.X ^ p.natDegree`.
 
-Note: The condition `1 < v RatFunc.X` is typically satisfied by the valuation at infinity. -/
+Note: The condition `1 < v RatFunc.X` is typically satisfied by the valuation at infinity.
+-/
 theorem valuation_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X
      (hlt : 1 < v RatFunc.X) {p : K[X]} (hp : p ≠ 0) : v p = v RatFunc.X ^ p.natDegree := by
   convert! valuation_aeval_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X .X hlt hp

@@ -38,9 +38,9 @@ to `∑ i : ι, v i`, which sends a combinatorial line to a homothetic copy of `
 
 ## Main results
 
-- `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
-- `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
-- `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
+* `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
+* `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
+* `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
 
 ## Implementation notes
 
@@ -76,7 +76,8 @@ variable {η α ι κ : Type*}
 
 namespace Combinatorics
 
-/-- The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
+/--
+The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
 defines a function `(η → α) → ι → α` from `η → α` to the hypercube, such that for each coordinate
 `i : ι` and direction `e : η`, the function `fun x ↦ l x i` is either `fun x ↦ x e` for some
 direction `e : η` or constant. We require subspaces to be non-degenerate in the sense that, for
@@ -86,7 +87,8 @@ Formally, a subspace is represented by a word `l.idxFun : ι → α ⊕ η` whic
 `fun x ↦ l x i` is `fun x ↦ x e` (corresponding to `l.idxFun i = Sum.inr e`) or constantly `a`
 (corresponding to `l.idxFun i = Sum.inl a`).
 
-When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function.
+-/
 @[ext]
 structure Subspace (η α ι : Type*) where
   /-- The word representing a combinatorial subspace. `l.idxfun i = Sum.inr e` means that
@@ -161,7 +163,8 @@ protected lemma IsMono.reindex {eη : η ≃ η'} {eα : α ≃ α'} {eι : ι �
 
 end Subspace
 
-/-- The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
+/--
+The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
 function `α → ι → α` from `α` to the hypercube, such that for each coordinate `i : ι`, the function
 `fun x ↦ l x i` is either `id` or constant. We require lines to be nontrivial in the sense that
 `fun x ↦ l x i` is `id` for at least one `i`.
@@ -170,7 +173,8 @@ Formally, a line is represented by a word `l.idxFun : ι → Option α` which sa
 `fun x ↦ l x i` is `id` (corresponding to `l.idxFun i = none`) or constantly `y` (corresponding to
 `l.idxFun i = some y`).
 
-When `α` has size `1` there can be many elements of `Line α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Line α ι` defining the same function.
+-/
 @[ext]
 structure Line (α ι : Type*) where
   /-- The word representing a combinatorial line. `l.idxfun i = none` means that

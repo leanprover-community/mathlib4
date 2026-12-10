@@ -24,18 +24,18 @@ which are linear sets with linearly independent submonoid generators (periods).
 
 ## Main Definitions
 
-- `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
-- `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
-- `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
+* `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
+* `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
+* `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
   independent.
-- `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
+* `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
 
 ## Main Results
 
-- `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
-- `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
+* `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
+* `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
   sets.
-- `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
+* `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
   ultimately periodic, i.e. periodic after some number `k`.
 
 ## Naming convention

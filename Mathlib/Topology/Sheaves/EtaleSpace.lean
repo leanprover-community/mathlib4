@@ -93,7 +93,8 @@ theorem exists_section_of_tendsto {α : Type*} {l : Filter α} {g : α → F.Eta
   use U, hU, s
   exact h.eventually <| g₀.eventually_nhds hU s hs
 
-/-- Let `F` be a `C`-valued presheaf on `X`.
+/--
+Let `F` be a `C`-valued presheaf on `X`.
 Let `U` be an open set on `X` such that for each `x ∈ U`, the `germ` map is bijective, i.e.,
 every germ can be extended to a unique section over `U`.
 
@@ -142,13 +143,15 @@ noncomputable def homeomorph (U : Opens X)
     use ιWV.le hz
     rw [← F.germ_res_apply ιWU z hz, hW, F.germ_res_apply]
 
-/-- Let `F` be a presheaf with the following property.
+/--
+Let `F` be a presheaf with the following property.
 
 For each `x`, there exists an open neighborhood `U ∋ x` such that for each `y ∈ U`,
 the map `Presheaf.germ F U y hyU` from sections of `F` over `U` to the stalk at `y`
 is bijective.
 
-Then the projection from the etale space of `F` to the base is a covering map. -/
+Then the projection from the etale space of `F` to the base is a covering map.
+-/
 theorem isCoveringMap_base
     (hF_bij : ∀ x, ∃ (U : Opens X), x ∈ U ∧ ∀ y (hyU : y ∈ U), Bijective (F.germ U y hyU)) :
     IsCoveringMap (base (F := F)) := by
