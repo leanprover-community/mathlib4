@@ -88,10 +88,10 @@ instance instCompleteLattice : CompleteLattice (Preorder α) where
   bot_le p a b h_a_eq_b := by rw [h_a_eq_b]
   __ := giReflTransGen.liftCompleteLattice
 
-@[simp] theorem inf_le_iff (p q : Preorder α) (a b : α) :
+theorem inf_le_iff (p q : Preorder α) (a b : α) :
     (p ⊓ q).le a b ↔ p.le a b ∧ q.le a b := Iff.rfl
 
-@[simp] theorem sup_le_iff (p q : Preorder α) (a b : α) :
+theorem sup_le_iff (p q : Preorder α) (a b : α) :
     (p ⊔ q).le a b ↔ Relation.ReflTransGen (fun x y ↦ p.le x y ∨ q.le x y) a b := Iff.rfl
 
 @[simp] theorem sInf_le_iff (s : Set (Preorder α)) (a b : α) :
@@ -133,7 +133,7 @@ def csInf {s : Set (PartialOrder α)} (hs : s.Nonempty) : PartialOrder α where
     rw [Preorders.sInf_le_iff, Set.forall_mem_image] at hab hba
     exact p.le_antisymm a b (hab hp) (hba hp)
 
-@[simp] theorem csInf_le_iff {s : Set (PartialOrder α)} (hs : s.Nonempty) (a b : α) :
+theorem csInf_le_iff {s : Set (PartialOrder α)} (hs : s.Nonempty) (a b : α) :
     (csInf hs).le a b ↔ ∀ p ∈ s, p.le a b := by
   simp
 
@@ -153,7 +153,7 @@ def csSup {s : Set (PartialOrder α)} (hs : BddAbove s) : PartialOrder α where
       sSup_le (by rw [Set.forall_mem_image]; intro _p hp; exact hq hp)
     exact q.le_antisymm a b (h a b hab) (h b a hba)
 
-@[simp] theorem csSup_le_iff {s : Set (PartialOrder α)} (hs : BddAbove s) (a b : α) :
+theorem csSup_le_iff {s : Set (PartialOrder α)} (hs : BddAbove s) (a b : α) :
     (csSup hs).le a b ↔ Relation.ReflTransGen (fun x y ↦ ∃ p ∈ s, p.le x y) a b := by
   simp
 
