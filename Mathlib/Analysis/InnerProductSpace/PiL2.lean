@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.Normed.Lp.Matrix
-public import Mathlib.Analysis.Normed.Order.Lattice
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Util.Superscript
 
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
 /-!
@@ -34,26 +34,26 @@ the last section, various properties of matrices are explored.
 
 ## Main definitions
 
-- `EuclideanSpace 𝕜 n`: defined to be `PiLp 2 (n → 𝕜)` for any `Fintype n`, i.e., the space
+* `EuclideanSpace 𝕜 n`: defined to be `PiLp 2 (n → 𝕜)` for any `Fintype n`, i.e., the space
   from functions to `n` to `𝕜` with the `L²` norm. We register several instances on it (notably
   that it is a finite-dimensional inner product space), and provide a `!ₚ[]` notation (for numeric
   subscripts like `₂`) for the case when the indexing type is `Fin n`.
 
-- `OrthonormalBasis 𝕜 ι`: defined to be an isometry to Euclidean space from a given
+* `OrthonormalBasis 𝕜 ι`: defined to be an isometry to Euclidean space from a given
   finite-dimensional inner product space, `E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι`.
 
-- `Basis.toOrthonormalBasis`: constructs an `OrthonormalBasis` for a finite-dimensional
+* `Basis.toOrthonormalBasis`: constructs an `OrthonormalBasis` for a finite-dimensional
   Euclidean space from a `Basis` which is `Orthonormal`.
 
-- `Orthonormal.exists_orthonormalBasis_extension`: provides an existential result of an
+* `Orthonormal.exists_orthonormalBasis_extension`: provides an existential result of an
   `OrthonormalBasis` extending a given orthonormal set
 
-- `exists_orthonormalBasis`: provides an orthonormal basis on a finite-dimensional vector space
+* `exists_orthonormalBasis`: provides an orthonormal basis on a finite-dimensional vector space
 
-- `stdOrthonormalBasis`: provides an arbitrarily-chosen `OrthonormalBasis` of a given
+* `stdOrthonormalBasis`: provides an arbitrarily-chosen `OrthonormalBasis` of a given
   finite-dimensional inner product space
 
-- `orthonormalBasisSingleton`: an orthonormal basis formed by a single unit vector in a
+* `orthonormalBasisSingleton`: an orthonormal basis formed by a single unit vector in a
   one-dimensional inner product space.
 
 For consequences in infinite dimension (Hilbert bases, etc.), see the file
@@ -61,7 +61,6 @@ For consequences in infinite dimension (Hilbert bases, etc.), see the file
 -/
 
 @[expose] public section
-
 
 open Module Real Set Filter RCLike Submodule Function Uniformity Topology NNReal ENNReal
   ComplexConjugate DirectSum WithLp
@@ -104,11 +103,13 @@ theorem PiLp.inner_apply {ι : Type*} [Fintype ι] {f : ι → Type*} [∀ i, No
     [∀ i, InnerProductSpace 𝕜 (f i)] (x y : PiLp 2 f) : ⟪x, y⟫ = ∑ i, ⟪x i, y i⟫ :=
   rfl
 
-/-- The standard real/complex Euclidean space, functions on a finite type. For an `n`-dimensional
+/--
+The standard real/complex Euclidean space, functions on a finite type. For an `n`-dimensional
 space use `EuclideanSpace 𝕜 (Fin n)`.
 
 For the case when `n = Fin _`, there is `!₂[x, y, ...]` notation for building elements of this type,
-analogous to `![x, y, ...]` notation. -/
+analogous to `![x, y, ...]` notation.
+-/
 @[wikidata Q17295]
 abbrev EuclideanSpace (𝕜 : Type*) (n : Type*) : Type _ :=
   PiLp 2 fun _ : n => 𝕜
@@ -128,10 +129,12 @@ section Notation
 open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
 open Mathlib.Tactic (subscriptTerm)
 
-/-- Notation for vectors in Lp space. `!₂[x, y, ...]` is a shorthand for
+/--
+Notation for vectors in Lp space. `!₂[x, y, ...]` is a shorthand for
 `WithLp.toLp 2 ![x, y, ...]`, of type `EuclideanSpace _ (Fin _)`.
 
-This also works for other subscripts. -/
+This also works for other subscripts.
+-/
 syntax (name := PiLp.vecNotation) "!" noWs subscriptTerm noWs "[" term,* "]" : term
 macro_rules | `(!$p:subscript[$e:term,*]) => do
   -- override the `Fin n.succ` to a literal
@@ -184,9 +187,11 @@ theorem EuclideanSpace.dist_sq_eq {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fint
     (x y : EuclideanSpace 𝕜 n) : dist x y ^ 2 = ∑ i, dist (x i) (y i) ^ 2 :=
   PiLp.dist_sq_eq_of_L2 x y
 
-theorem EuclideanSpace.nndist_eq {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n]
-    (x y : EuclideanSpace 𝕜 n) : nndist x y = NNReal.sqrt (∑ i, nndist (x i) (y i) ^ 2) :=
-  PiLp.nndist_eq_of_L2 x y
+theorem EuclideanSpace.nnDist_eq {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n]
+    (x y : EuclideanSpace 𝕜 n) : nnDist x y = NNReal.sqrt (∑ i, nnDist (x i) (y i) ^ 2) :=
+  PiLp.nnDist_eq_of_L2 x y
+
+@[deprecated (since := "2026-11-07")] alias EuclideanSpace.nndist_eq := EuclideanSpace.nnDist_eq
 
 theorem EuclideanSpace.edist_eq {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n]
     (x y : EuclideanSpace 𝕜 n) : edist x y = (∑ i, edist (x i) (y i) ^ 2) ^ (1 / 2 : ℝ) :=
@@ -251,7 +256,7 @@ def restrict₂ (hIJ : I ⊆ J) :
 
 @[simp]
 lemma restrict₂_apply (hIJ : I ⊆ J) (x : EuclideanSpace 𝕜 J) (i : I) :
-    EuclideanSpace.restrict₂ hIJ x i = x ⟨i.1, hIJ i.2⟩ := rfl
+    EuclideanSpace.restrict₂ hIJ x i = x ⟨i.val, hIJ i.property⟩ := rfl
 
 end restrict₂
 
@@ -344,11 +349,13 @@ end DecEq
 
 section finAddEquivProd
 
-/-- The canonical linear homeomorphism between `EuclideanSpace 𝕜 (ι ⊕ κ)` and
+/--
+The canonical linear homeomorphism between `EuclideanSpace 𝕜 (ι ⊕ κ)` and
 `EuclideanSpace 𝕜 ι × EuclideanSpace 𝕜 κ`.
 
 See `PiLp.sumPiLpEquivProdLpPiLp` for the isometry version,
-where the RHS is equipped with the Euclidean norm rather than the supremum norm. -/
+where the RHS is equipped with the Euclidean norm rather than the supremum norm.
+-/
 abbrev EuclideanSpace.sumEquivProd {𝕜 : Type*} [RCLike 𝕜] {ι κ : Type*} [Fintype ι] [Fintype κ] :
     EuclideanSpace 𝕜 (ι ⊕ κ) ≃L[𝕜] EuclideanSpace 𝕜 ι × EuclideanSpace 𝕜 κ :=
   (PiLp.sumPiLpEquivProdLpPiLp 2 _).toContinuousLinearEquiv.trans <|
@@ -395,8 +402,8 @@ instance instFunLike : FunLike (OrthonormalBasis ι 𝕜 E) ι E where
         have : k = k • (1 : 𝕜) := by rw [smul_eq_mul, mul_one]
         rw [this, Pi.single_smul]
         replace h := congr($h i)
-        simp only [LinearEquiv.comp_coe, map_smul, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
-          coe_symm_linearEquiv, PiLp.toLp_single,
+        simp only [LinearEquiv.comp_coe, map_smul, LinearEquiv.coe_toLinearMap,
+          LinearEquiv.trans_apply, coe_symm_linearEquiv, PiLp.toLp_single,
           LinearIsometryEquiv.coe_symm_toLinearEquiv] at h ⊢
         rw [h]
 
@@ -543,16 +550,10 @@ protected theorem orthogonalProjectionOnto_apply_eq_sum {U : Submodule 𝕜 E}
   simpa only [b.repr_apply_apply, inner_orthogonalProjectionOnto_eq_of_mem_left] using
     (b.sum_repr (U.orthogonalProjectionOnto x)).symm
 
-@[deprecated (since := "2026-05-05")] alias orthogonalProjection_apply_eq_sum :=
-  OrthonormalBasis.orthogonalProjectionOnto_apply_eq_sum
-
 protected theorem orthogonalProjectionOnto_eq_sum_rankOne {U : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] (b : OrthonormalBasis ι 𝕜 U) :
     U.orthogonalProjectionOnto = ∑ i, InnerProductSpace.rankOne 𝕜 (b i) (b i : E) := by
   ext; simp [b.orthogonalProjectionOnto_apply_eq_sum]
-
-@[deprecated (since := "2026-05-05")] alias orthogonalProjection_eq_sum_rankOne :=
-  OrthonormalBasis.orthogonalProjectionOnto_eq_sum_rankOne
 
 protected theorem starProjection_eq_sum_rankOne {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     (b : OrthonormalBasis ι 𝕜 U) :
@@ -908,7 +909,6 @@ open Module
 
 /-! ### Matrix representation of an orthonormal basis with respect to another -/
 
-
 section ToMatrix
 
 variable [DecidableEq ι]
@@ -984,7 +984,6 @@ end Real
 end ToMatrix
 
 /-! ### Existence of orthonormal basis, etc. -/
-
 
 section FiniteDimensional
 
@@ -1152,10 +1151,12 @@ variable {S : Submodule 𝕜 V} {L : S →ₗᵢ[𝕜] V}
 
 open Module
 
-/-- Let `S` be a subspace of a finite-dimensional complex inner product space `V`.  A linear
+/--
+Let `S` be a subspace of a finite-dimensional complex inner product space `V`.  A linear
 isometry mapping `S` into `V` can be extended to a full isometry of `V`.
 
-TODO:  The case when `S` is a finite-dimensional subspace of an infinite-dimensional `V`. -/
+TODO:  The case when `S` is a finite-dimensional subspace of an infinite-dimensional `V`.
+-/
 noncomputable def LinearIsometry.extend (L : S →ₗᵢ[𝕜] V) : V →ₗᵢ[𝕜] V := by
   -- Build an isometry from Sᗮ to L(S)ᗮ through `EuclideanSpace`
   let d := finrank 𝕜 Sᗮ

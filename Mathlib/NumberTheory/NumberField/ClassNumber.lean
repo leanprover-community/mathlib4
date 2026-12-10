@@ -20,18 +20,21 @@ the class group of its ring of integers. It also proves some elementary results
 on the class number.
 
 ## Main definitions
-We denote by `M K` the Minkowski bound of a number field `K`, defined as
-`(4 / π) ^ nrComplexPlaces K * ((finrank ℚ K)! / (finrank ℚ K) ^ (finrank ℚ K) * √|discr K|)`.
-- `NumberField.classNumber`: the class number of a number field is the (finite)
+
+* `NumberField.minkowskiNormBound`: the Minkowski bound of a number field `K`, defined as
+  `(4 / π) ^ nrComplexPlaces K * ((finrank ℚ K)! / (finrank ℚ K) ^ (finrank ℚ K) * √|discr K|)`.
+  Every class in the class group of `𝓞 K` contains an integral ideal of norm at most this bound.
+  In this file we denote it by `M K`.
+* `NumberField.classNumber`: the class number of a number field is the (finite)
   cardinality of the class group of its ring of integers
-- `isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc`: let `K`
+* `isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc`: let `K`
   be a number field. To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
   `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, all ideals `P` above `p` such that
   `p ^ (span ({p}).inertiaDeg P) ≤ ⌊(M K)⌋₊` are principal. This is the standard technique to prove
   that `𝓞 K` is principal, see [marcus1977number], discussion after Theorem 37.
   The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
   to deal with the finite number of primes `p` in the interval.
-- `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`: let `K`
+* `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`: let `K`
   be a number field such that `K/ℚ` is Galois. To show that `𝓞 K` is a PID it is enough to show
   that, for all (natural) primes `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, there is an ideal `P` above `p` such
   that either `⌊(M K)⌋₊ < p ^ (span ({p}).inertiaDeg P)` or `P` is principal. This is the standard
@@ -49,10 +52,23 @@ open Module NumberField InfinitePlace Ideal Nat
 
 variable (K : Type*) [Field K] [NumberField K]
 
-local notation "M " K:70 => (4 / π) ^ nrComplexPlaces K *
-  ((finrank ℚ K)! / (finrank ℚ K) ^ (finrank ℚ K) * √|discr K|)
-
 namespace NumberField
+
+/--
+The Minkowski bound of a number field `K`, i.e. the real number
+`(4 / π) ^ r₂ * (n ! / n ^ n * √|discr K|)`, where `n` is the degree of `K` over `ℚ` and `r₂` is the
+number of complex places of `K`. Every class in the class group of `𝓞 K` contains an integral ideal
+of norm at most `minkowskiNormBound K`, see `NumberField.exists_ideal_in_class_of_norm_le`.
+
+This should not be confused with `NumberField.mixedEmbedding.minkowskiBound`, the bound that appears
+in Minkowski's convex body theorem.
+-/
+noncomputable def minkowskiNormBound : ℝ :=
+  letI r₂ := nrComplexPlaces K
+  letI n := finrank ℚ K
+  (4 / π) ^ r₂ * (n ! / n ^ n * √|discr K|)
+
+@[inherit_doc] local notation "M " K:70 => minkowskiNormBound K
 
 namespace RingOfIntegers
 
@@ -212,7 +228,7 @@ open NumberField
 
 theorem classNumber_eq : NumberField.classNumber ℚ = 1 :=
   classNumber_eq_one_iff.mpr <| IsPrincipalIdealRing.of_surjective
-    Rat.ringOfIntegersEquiv.symm Rat.ringOfIntegersEquiv.symm.surjective
+    (Rat.ringOfIntegersEquiv.symm : ℤ →+* 𝓞 ℚ) Rat.ringOfIntegersEquiv.symm.surjective
 
 end Rat
 

@@ -20,19 +20,18 @@ a.k.a. the interval `[0, ∞)`. We also define the following operations and stru
 
 * the order on `ℝ≥0` is the restriction of the order on `ℝ`; these relations define a conditionally
   complete linear order with a bottom element, `ConditionallyCompleteLinearOrderBot`;
-
 * `a + b` and `a * b` are the restrictions of addition and multiplication of real numbers to `ℝ≥0`;
   these operations together with `0 = ⟨0, _⟩` and `1 = ⟨1, _⟩` turn `ℝ≥0` into a conditionally
   complete linear ordered archimedean commutative semifield; we have no typeclass for this in
   `mathlib` yet, so we define the following instances instead:
 
-  - `IsOrderedRing ℝ≥0`;
-  - `OrderedCommSemiring ℝ≥0`;
-  - `CanonicallyOrderedAdd ℝ≥0`;
-  - `LinearOrderedCommGroupWithZero ℝ≥0`;
-  - `CanonicallyLinearOrderedAddCommMonoid ℝ≥0`;
-  - `Archimedean ℝ≥0`;
-  - `ConditionallyCompleteLinearOrderBot ℝ≥0`.
+  * `IsOrderedRing ℝ≥0`;
+  * `OrderedCommSemiring ℝ≥0`;
+  * `CanonicallyOrderedAdd ℝ≥0`;
+  * `LinearOrderedCommGroupWithZero ℝ≥0`;
+  * `CanonicallyLinearOrderedAddCommMonoid ℝ≥0`;
+  * `Archimedean ℝ≥0`;
+  * `ConditionallyCompleteLinearOrderBot ℝ≥0`.
 
   These instances are derived from corresponding instances about the type `{x : α // 0 ≤ x}` in an
   appropriate ordered field/ring/group/monoid `α`, see `Mathlib/Algebra/Order/Nonneg/Ring.lean`.
@@ -68,10 +67,12 @@ namespace NNReal
 
 instance : Coe ℝ≥0 ℝ := ⟨toReal⟩
 
-/-- Constructor of ℝ≥0 from a nonnegative real number.
+/--
+Constructor of ℝ≥0 from a nonnegative real number.
 
 Important: You should use `NNReal.mk` instead of the anonymous constructor `⟨_, _⟩` to avoid abuse
-of the definitional equality between `ℝ≥0` and `{ r : ℝ // 0 ≤ r }`. -/
+of the definitional equality between `ℝ≥0` and `{ r : ℝ // 0 ≤ r }`.
+-/
 protected def mk (x : ℝ) (hx : 0 ≤ x) : ℝ≥0 := ⟨x, hx⟩
 
 instance : Zero ℝ≥0 := ⟨.mk 0 le_rfl⟩
@@ -97,16 +98,16 @@ example : (0 : ℝ≥0) = ⊥ := by with_reducible_and_instances rfl
 instance : NNRatCast ℝ≥0 where nnratCast r := ⟨r, r.cast_nonneg⟩
 
 noncomputable instance : Inv ℝ≥0 where
-  inv x := .mk (x : ℝ)⁻¹ (inv_nonneg.mpr x.2)
+  inv x := .mk (x : ℝ)⁻¹ (inv_nonneg.mpr x.property)
 
 noncomputable instance : Div ℝ≥0 where
-  div x y := .mk ((x : ℝ) / (y : ℝ)) (div_nonneg x.2 y.2)
+  div x y := .mk ((x : ℝ) / (y : ℝ)) (div_nonneg x.property y.property)
 
 noncomputable instance : SMul ℚ≥0 ℝ≥0 where
-  smul x y := .mk (x • (y : ℝ)) (by rw [NNRat.smul_def]; exact mul_nonneg x.cast_nonneg y.2)
+  smul x y := .mk (x • (y : ℝ)) (by rw [NNRat.smul_def]; exact mul_nonneg x.cast_nonneg y.property)
 
 noncomputable instance zpow : Pow ℝ≥0 ℤ where
-  pow x n := .mk ((x : ℝ) ^ n) (zpow_nonneg x.2 _)
+  pow x n := .mk ((x : ℝ) ^ n) (zpow_nonneg x.property _)
 
 /-- Redo the `Nonneg.semifield` instance, because this will get unfolded a lot,
 and ends up inserting the non-reducible defeq `ℝ≥0 = { x // x ≥ 0 }` in places where
@@ -124,7 +125,7 @@ instance : IsStrictOrderedRing ℝ≥0 :=
   Nonneg.isStrictOrderedRing
 
 noncomputable instance : LinearOrderedCommGroupWithZero ℝ≥0 where
-  bot_le h := h.2
+  bot_le h := h.property
 
 example {p q : ℝ≥0} (h1p : 0 < p) (h2p : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
   with_reducible_and_instances exact inv_anti₀ h1p h2p
@@ -167,7 +168,7 @@ theorem _root_.Real.toNNReal_of_nonneg {r : ℝ} (hr : 0 ≤ r) : r.toNNReal = .
 theorem _root_.Real.le_coe_toNNReal (r : ℝ) : r ≤ Real.toNNReal r :=
   le_max_left r 0
 
-@[bound] theorem coe_nonneg (r : ℝ≥0) : (0 : ℝ) ≤ r := r.2
+@[bound] theorem coe_nonneg (r : ℝ≥0) : (0 : ℝ) ≤ r := r.property
 @[simp] lemma not_toReal_neg {r : ℝ≥0} : ¬ r.toReal < 0 := r.coe_nonneg.not_gt
 
 @[simp, norm_cast] theorem coe_mk (a : ℝ) (ha) : toReal (.mk a ha) = a := rfl
@@ -198,7 +199,6 @@ protected theorem coe_injective : Injective ((↑) : ℝ≥0 → ℝ) := Subtype
 
 @[simp, norm_cast, basify_simp ←] lemma coe_inj {r₁ r₂ : ℝ≥0} : (r₁ : ℝ) = r₂ ↔ r₁ = r₂ :=
   NNReal.coe_injective.eq_iff
-
 
 @[simp, norm_cast, basify_op] lemma coe_zero : ((0 : ℝ≥0) : ℝ) = 0 := rfl
 
@@ -241,9 +241,11 @@ variable {r r₁ r₂ : ℝ≥0} {x y : ℝ}
 
 example : CommSemiring ℝ≥0 := by infer_instance
 
-/-- Coercion `ℝ≥0 → ℝ` as a `RingHom`.
+/--
+Coercion `ℝ≥0 → ℝ` as a `RingHom`.
 
-TODO: what if we define `Coe ℝ≥0 ℝ` using this function? -/
+TODO: what if we define `Coe ℝ≥0 ℝ` using this function?
+-/
 def toRealHom : ℝ≥0 →+* ℝ where
   toFun := (↑)
   map_one' := NNReal.coe_one
@@ -403,7 +405,7 @@ protected theorem _root_.Real.toNNReal_mono {r₁ r₂ : ℝ} (h : r₁ ≤ r₂
 
 @[simp]
 theorem _root_.Real.toNNReal_coe {r : ℝ≥0} : Real.toNNReal r = r :=
-  NNReal.eq <| max_eq_left r.2
+  NNReal.eq <| max_eq_left r.property
 
 @[simp]
 theorem mk_natCast (n : ℕ) : NNReal.mk (n : ℝ) (n.cast_nonneg) = n :=
@@ -412,8 +414,6 @@ theorem mk_natCast (n : ℕ) : NNReal.mk (n : ℝ) (n.cast_nonneg) = n :=
 @[simp]
 theorem _root_.Real.toNNReal_natCast (n : ℕ) : Real.toNNReal n = n :=
   NNReal.eq <| by simp [Real.coe_toNNReal]
-
-@[deprecated (since := "2026-05-19")] alias _root_.Real.toNNReal_coe_nat := Real.toNNReal_natCast
 
 @[simp]
 theorem _root_.Real.toNNReal_ofNat (n : ℕ) [n.AtLeastTwo] :
@@ -493,7 +493,7 @@ theorem bddAbove_coe {s : Set ℝ≥0} : BddAbove (((↑) : ℝ≥0 → ℝ) '' 
     fun ⟨b, hb⟩ => ⟨b, fun _ ⟨_, hx, eq⟩ => eq ▸ hb hx⟩
 
 theorem bddBelow_coe (s : Set ℝ≥0) : BddBelow (((↑) : ℝ≥0 → ℝ) '' s) :=
-  ⟨0, fun _ ⟨q, _, eq⟩ => eq ▸ q.2⟩
+  ⟨0, fun _ ⟨q, _, eq⟩ => eq ▸ q.property⟩
 
 noncomputable instance : ConditionallyCompleteLinearOrderBot ℝ≥0 :=
   fast_instance% Nonneg.conditionallyCompleteLinearOrderBot 0
@@ -504,7 +504,7 @@ theorem coe_sSup (s : Set ℝ≥0) : (↑(sSup s) : ℝ) = sSup (((↑) : ℝ≥
   · simp
   by_cases H : BddAbove s
   · exact @Set.OrdConnected.coe_sSup ℝ (Set.Ici 0) _ (_) _ s hs H
-  · simp only [csSup_of_not_bddAbove H, csSup_empty, bot_eq_zero', NNReal.coe_zero]
+  · simp only [csSup_of_not_bddAbove H, sSup_empty, bot_eq_zero', NNReal.coe_zero]
     apply (Real.sSup_of_not_bddAbove ?_).symm
     contrapose H
     exact bddAbove_coe.1 H
@@ -538,7 +538,7 @@ theorem lt_iff_exists_rat_btwn (a b : ℝ≥0) :
   Iff.intro
     (fun h : (↑a : ℝ) < (↑b : ℝ) =>
       let ⟨q, haq, hqb⟩ := exists_rat_btwn h
-      have : 0 ≤ (q : ℝ) := le_trans a.2 <| le_of_lt haq
+      have : 0 ≤ (q : ℝ) := le_trans a.property <| le_of_lt haq
       ⟨q, Rat.cast_nonneg.1 this, by
         simp [Real.coe_toNNReal _ this, NNReal.coe_lt_coe.symm, haq, hqb]⟩)
     fun ⟨_, _, haq, hqb⟩ => lt_trans haq hqb
@@ -561,7 +561,7 @@ theorem coe_min (x y : ℝ≥0) : ((min x y : ℝ≥0) : ℝ) = min (x : ℝ) (y
 
 @[simp]
 theorem zero_le_coe {q : ℝ≥0} : 0 ≤ (q : ℝ) :=
-  q.2
+  q.property
 
 instance instIsStrictOrderedModule {M : Type*} [AddCommMonoid M] [PartialOrder M]
     [Module ℝ M] [IsStrictOrderedModule ℝ M] :
@@ -740,6 +740,10 @@ theorem toNNReal_mul {p q : ℝ} (hp : 0 ≤ p) :
     Real.toNNReal (p * q) = Real.toNNReal p * Real.toNNReal q :=
   NNReal.eq <| by simp [mul_max_of_nonneg, hp]
 
+theorem toNNReal_mul' {p q : ℝ} (hq : 0 ≤ q) :
+    Real.toNNReal (p * q) = Real.toNNReal p * Real.toNNReal q := by
+  rw [mul_comm, toNNReal_mul hq, mul_comm]
+
 end ToNNReal
 
 end Real
@@ -872,22 +876,22 @@ end Inv
 theorem abs_eq (x : ℝ≥0) : |(x : ℝ)| = x :=
   abs_of_nonneg x.property
 
-section Csupr
+section ciSup
 
 open Set
 
 variable {ι : Sort*} {f : ι → ℝ≥0}
 
 theorem le_toNNReal_of_coe_le {x : ℝ≥0} {y : ℝ} (h : ↑x ≤ y) : x ≤ y.toNNReal :=
-  (le_toNNReal_iff_coe_le <| x.2.trans h).2 h
+  (le_toNNReal_iff_coe_le <| x.property.trans h).2 h
 
 nonrec theorem sSup_of_not_bddAbove {s : Set ℝ≥0} (hs : ¬BddAbove s) : SupSet.sSup s = 0 := by
-  grind [csSup_of_not_bddAbove, csSup_empty, bot_eq_zero']
+  grind [csSup_of_not_bddAbove, _root_.sSup_empty, bot_eq_zero']
 
 theorem iSup_of_not_bddAbove (hf : ¬BddAbove (range f)) : ⨆ i, f i = 0 :=
   sSup_of_not_bddAbove hf
 
-theorem iSup_empty [IsEmpty ι] (f : ι → ℝ≥0) : ⨆ i, f i = 0 := ciSup_of_empty f
+theorem iSup_empty [IsEmpty ι] (f : ι → ℝ≥0) : ⨆ i, f i = 0 := iSup_of_empty f
 
 theorem iInf_empty [IsEmpty ι] (f : ι → ℝ≥0) : ⨅ i, f i = 0 := by
   rw [_root_.iInf_of_isEmpty, sInf_empty]
@@ -902,7 +906,7 @@ theorem iInf_const_zero {α : Sort*} : ⨅ _ : α, (0 : ℝ≥0) = 0 := by
   rw [← coe_inj, coe_iInf]
   exact Real.iInf_const_zero
 
-end Csupr
+end ciSup
 
 end NNReal
 
@@ -917,7 +921,7 @@ theorem preimage_coe_nnreal_real (h : s.OrdConnected) : ((↑) ⁻¹' s : Set �
 
 theorem image_coe_nnreal_real (h : t.OrdConnected) : ((↑) '' t : Set ℝ).OrdConnected :=
   ⟨forall_mem_image.2 fun x hx =>
-      forall_mem_image.2 fun _y hy z hz => ⟨⟨z, x.2.trans hz.1⟩, h.out hx hy hz, rfl⟩⟩
+      forall_mem_image.2 fun _y hy z hz => ⟨⟨z, x.property.trans hz.1⟩, h.out hx hy hz, rfl⟩⟩
 
 -- TODO: does it generalize to a `GaloisInsertion`?
 theorem image_real_toNNReal (h : s.OrdConnected) : (Real.toNNReal '' s).OrdConnected := by
@@ -1087,7 +1091,6 @@ meta def evalRealNNAbs : PositivityExt where eval {u α} _zα pα? e :=
   | _, _, _ => throwError "not Real.nnabs"
 
 end Mathlib.Meta.Positivity
-
 
 /-- A `Subtype.mk`-free eliminator for `ℝ≥0`, exposing the underlying real and its nonnegativity.
 Used by the `basify` tactic: a goal mentioning `⟨x, hx⟩ : ℝ≥0` is not type-correct at the

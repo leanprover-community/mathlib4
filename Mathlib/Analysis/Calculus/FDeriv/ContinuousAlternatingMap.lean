@@ -6,16 +6,17 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
 
 /-!
 # Derivatives of operations on continuous alternating maps
 
 In this file we prove formulas for the derivatives of
 
-- `ContinuousAlternatingMap.compContinuousLinearMap`, the pullback of a continuous alternating map
+* `ContinuousAlternatingMap.compContinuousLinearMap`, the pullback of a continuous alternating map
   along a continuous linear map;
-- application of a `ContinuousAlternatingMap` as a function of both the map and the vectors.
+* application of a `ContinuousAlternatingMap` as a function of both the map and the vectors.
 -/
 
 public section

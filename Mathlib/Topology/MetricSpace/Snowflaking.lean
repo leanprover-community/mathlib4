@@ -45,6 +45,7 @@ However, if we change the metric on the first component to the one introduced in
 then these sets become balls, and we can apply Vitali theorem.
 
 ## References
+
 * [Carlos Gustavo T. de A. Moreira, *Hausdorff measures and the Morse-Sard theorem*][Moreira2001]
 -/
 
@@ -57,9 +58,11 @@ noncomputable section
 
 namespace Metric
 
-/-- A copy of a type with metric given by `dist x y = (dist x.val y.val) ^ α`.
+/--
+A copy of a type with metric given by `dist x y = (dist x.val y.val) ^ α`.
 
-This is defined as a one-field structure. -/
+This is defined as a one-field structure.
+-/
 @[ext]
 structure Snowflaking (X : Type*) (α : ℝ) (hα₀ : 0 < α) (hα₁ : α ≤ 1) where
   /-- The value wrapped in `x : Snowflaking X α hα₀ hα₁`. -/
@@ -84,7 +87,7 @@ theorem toSnowflaking.sizeOf_spec [SizeOf X] (x : X) :
     sizeOf (toSnowflaking x : Snowflaking X α hα₀ hα₁) = 1 + sizeOf x :=
   rfl
 
-attribute [nolint simpNF] mk.injEq
+attribute [nolint simpNF] mk.injEq mk.sizeOf_spec
 
 /-- This definition makes `cases x` and `induction x` use `toSnowflaking` instead of `mk`. -/
 @[elab_as_elim, cases_eliminator, induction_eliminator]

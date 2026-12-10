@@ -3,14 +3,14 @@
 #
 # Fast path: download the `tools-bin` artifact published by `publish_tools.yml`
 # from its latest successful `master` `push` run, unpack it, and install the
-# matching toolchain. The action uses the artifact only when its tool sources
-# match the tool sources at `github.workflow_sha`, the commit that holds the
-# calling workflow, so the tools match the workflow that invokes them.
-# Fallback: check out `tools_source_ref` and build from source. Any failure in the
-# lookup, the comparison, the download or the unpack also selects the fallback.
+# matching toolchain. Fallback: check out `tools_source_ref` and build from source
+# (the original behaviour). The fallback also triggers automatically if anything
+# about the download/verification fails, so this action can never make CI worse
+# than building from source.
 #
 # Requires (fast path only): `actions: read` permission and the `gh` CLI, which the
-# self-hosted runner image provides.
+# self-hosted runner image provides. Any lookup/download failure falls through to the
+# source build, so the fast path can never make CI worse.
 name: Get CI tools
 description: Download prebuilt CI tools from master, or build them from source.
 inputs:
@@ -47,44 +47,15 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github_token }}
-        WORKFLOW_SHA: ${{ github.workflow_sha }}
       run: |
         set -uo pipefail
         run_id=""
         if [[ "${{ inputs.use_artifact }}" == "true" && -n "${{ inputs.github_token }}" ]]; then
-          read -r run_id artifact_sha < <(gh run list \
+          run_id=$(gh run list \
             --repo "${{ inputs.artifact_repo }}" \
             --workflow "${{ inputs.artifact_workflow }}" \
             --branch master --status success --event push \
-            --limit 1 --json databaseId,headSha --jq '.[0] // empty | "\(.databaseId) \(.headSha)"' 2>/dev/null || true)
-
-          # The publisher builds its run's head commit. If the tool sources there
-          # differ from the tool sources at the calling workflow's commit, the
-          # prebuilt tools do not match the workflow that invokes them, so drop
-          # the artifact and build from source. These are the source paths that
-          # determine the bundled tools (the `cache` binary and the build-helper
-          # scripts in publish_tools.yml): the tool sources, and the Lake
-          # configuration, dependency revisions and toolchain that build the
-          # `cache` binary. They live here so callers don't have to duplicate the
-          # list. The comparison reads tree entries only, so the fetch skips all
-          # file contents.
-          if [[ -n "$run_id" ]]; then
-            tool_paths=(Cache scripts/lake-build-with-retry.sh scripts/lake-build-wrapper.py
-              lakefile.lean lake-manifest.json lean-toolchain)
-            repo_dir="${RUNNER_TEMP}/get-tools-trees"
-            rm -rf "$repo_dir"
-            # A failed command or an empty listing selects the source build.
-            if ! { git init -q --bare "$repo_dir" \
-                && git -C "$repo_dir" fetch -q --no-tags --depth=1 --filter=blob:none \
-                  "https://github.com/${{ inputs.artifact_repo }}.git" "$artifact_sha" "$WORKFLOW_SHA" \
-                && artifact_tools=$(git -C "$repo_dir" ls-tree "$artifact_sha" -- "${tool_paths[@]}") \
-                && workflow_tools=$(git -C "$repo_dir" ls-tree "$WORKFLOW_SHA" -- "${tool_paths[@]}") \
-                && [[ -n "$artifact_tools" && "$artifact_tools" == "$workflow_tools" ]]; }; then
-              echo "Tool sources at ${WORKFLOW_SHA} differ from the artifact's ${artifact_sha}, or the comparison failed; building from source."
-              run_id=""
-            fi
-            rm -rf "$repo_dir"
-          fi
+            --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
         fi
         echo "Resolved publisher run_id: '${run_id}'"
         echo "run_id=${run_id}" >> "$GITHUB_OUTPUT"
@@ -101,9 +72,9 @@ runs:
         github-token: ${{ inputs.github_token }}
 
     # Unpack the tools and install the toolchain the `cache` binary was linked
-    # against; on the source-build path, elan installs it when Lake runs. If the
-    # tarball is missing, the unpack fails, or the toolchain won't install, wipe
-    # any partial state and signal a source build.
+    # against (the one guarantee the old `lake build` of the tools gave us for
+    # free). If the tarball is missing, the unpack fails, or the toolchain won't
+    # install, wipe any partial state and signal a source build.
     - name: Unpack tools
       id: finalize
       shell: bash

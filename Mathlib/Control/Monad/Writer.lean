@@ -16,8 +16,9 @@ Common applications are logging monads where the monad logs messages as the
 computation progresses.
 
 ## References
-- https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
-- [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
+
+* https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
+* [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
 -/
 
 @[expose] public section
@@ -72,7 +73,8 @@ protected theorem ext {ω : Type u} (x x' : WriterT ω M α) (h : x.run = x'.run
 
 variable [Monad M]
 
-/-- Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
+/--
+Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
 
 Previously, this would have used an instance of `[Monoid ω]` as input.
 In practice, however, `WriterT` is used for logging and creating lists so restricting to

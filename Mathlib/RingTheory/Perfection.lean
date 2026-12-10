@@ -26,16 +26,17 @@ Define the valuation on the tilt, and define a characteristic predicate for the 
 
 @[expose] public section
 
-
 universe u₁ u₂ u₃ u₄
 
 open scoped NNReal
 
-/-- The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
+/--
+The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
 power maps `α → α` indexed by the natural numbers, implemented as
 `{ f : ℕ → M | ∀ n, f (n + 1) ^ p = f n }`.
 
-If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring. -/
+If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring.
+-/
 def Perfection (α : Type u₁) [Pow α ℕ] (p : ℕ) : Type u₁ :=
   { f : ℕ → α // ∀ n, f (n + 1) ^ p = f n }
 
@@ -56,13 +57,13 @@ variable (M : Type*) [CommMonoid M] (p : ℕ)
 
 /-- The `n`-th coefficient of an element of the perfection. -/
 def coeffMonoidHom (n : ℕ) : Perfection M p →* M where
-  toFun f := f.1 n
+  toFun f := f.val n
   map_one' := rfl
   map_mul' _ _ := rfl
 
 /-- The `p`-th root of an element of the perfection. -/
 def pthRootMonoidHom : Perfection M p →* Perfection M p where
-  toFun f := ⟨fun n => coeffMonoidHom M p (n + 1) f, fun _ => f.2 _⟩
+  toFun f := ⟨fun n => coeffMonoidHom M p (n + 1) f, fun _ => f.property _⟩
   map_one' := rfl
   map_mul' _ _ := rfl
 
@@ -84,12 +85,12 @@ attribute [local simp] coeffMonoidHom_pthRootMonoidHom
 
 theorem coeffMonoidHom_pow_p (f : Perfection M p) (n : ℕ) :
     coeffMonoidHom M p (n + 1) (f ^ p) = coeffMonoidHom M p n f := by
-  rw [map_pow]; exact f.2 n
+  rw [map_pow]; exact f.property n
 
 @[simp]
 theorem coeffMonoidHom_pow_p' (f : Perfection M p) (n : ℕ) :
     coeffMonoidHom M p (n + 1) f ^ p = coeffMonoidHom M p n f :=
-  f.2 n
+  f.property n
 
 instance : PerfectRing (Perfection M p) p where
   bijective_frobenius := Function.bijective_iff_has_inverse.mpr
@@ -207,9 +208,11 @@ def coeff (n : ℕ) : Perfection R p →+* R where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The `p`-th root of an element of the perfection.
+/--
+The `p`-th root of an element of the perfection.
 
-The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`. -/
+The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`.
+-/
 def pthRoot : Perfection R p →+* Perfection R p where
   __ := pthRootMonoidHom R p
   map_zero' := rfl
@@ -257,7 +260,7 @@ theorem coeff_pow_p (f : Perfection R p) (n : ℕ) :
 
 @[simp]
 theorem coeff_pow_p' (f : Perfection R p) (n : ℕ) : coeff R p (n + 1) f ^ p = coeff R p n f :=
-  f.2 n
+  f.property n
 
 @[simp]
 theorem coeff_frobenius (f : Perfection R p) (n : ℕ) :
@@ -428,7 +431,7 @@ variable {p R P}
 noncomputable def equiv {π : P →+* R} (m : PerfectionMap p π) : P ≃+* Perfection R p :=
   RingEquiv.ofBijective (Perfection.lift p P R π)
     ⟨fun _ _ hxy => m.injective fun n => congr(Perfection.coeff R p n $hxy), fun f =>
-      let ⟨x, hx⟩ := m.surjective f.1 f.2
+      let ⟨x, hx⟩ := m.surjective f.val f.property
       ⟨x, Perfection.ext hx⟩⟩
 
 theorem equiv_apply {π : P →+* R} (m : PerfectionMap p π) (x : P) :
@@ -766,8 +769,8 @@ theorem valAux_add (f g : PreTilt O p) :
   rcases le_max_iff.1
       (ModP.preVal_add hv (coeff (max (max m n) k) f)
       (coeff (max (max m n) k) g)) with h | h
-  · exact le_max_of_le_left (pow_le_pow_left' h _)
-  · exact le_max_of_le_right (pow_le_pow_left' h _)
+  · exact le_max_of_le_left (by gcongr)
+  · exact le_max_of_le_right (by gcongr)
 
 variable (K v O p)
 
