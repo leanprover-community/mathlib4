@@ -241,7 +241,8 @@ export IsSymmetricOrder (symm)
 attribute [to_dual self] IsSymmetricOrder.symm
 
 @[to_dual eq_of_ge]
-theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmetricOrder α] {a b : α} (hab : a ≤ b) : a = b :=
+theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmetricOrder α]
+    {a b : α} (hab : a ≤ b) : a = b :=
   ‹PartialOrder α›.le_antisymm a b hab (symm hab)
 
 @[to_dual ge_iff_eq]
