@@ -632,11 +632,13 @@ variable {R : Type*} [NormedRing R] [HasSummableGeomSeries R] [NormedAlgebra �
 
 open NormedRing ContinuousLinearMap Ring
 
-/-- At an invertible element `x` of a normed algebra `R`, the Fréchet derivative of the inversion
+/--
+At an invertible element `x` of a normed algebra `R`, the Fréchet derivative of the inversion
 operation is the linear map `fun t ↦ - x⁻¹ * t * x⁻¹`.
 
 TODO (low prio): prove a version without assumption `[HasSummableGeomSeries R]` but within the set
-of units. -/
+of units.
+-/
 @[fun_prop]
 theorem hasFDerivAt_ringInverse (x : Rˣ) :
     HasFDerivAt Ring.inverse (-mulLeftRight 𝕜 R ↑x⁻¹ ↑x⁻¹) x := by
