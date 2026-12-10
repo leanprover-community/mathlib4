@@ -37,14 +37,14 @@ instance instPartialOrder : PartialOrder (Preorder α) :=
 @[simp] theorem le_eq (p q : Preorder α) : p ≤ q ↔ ∀ a b, p.le a b → q.le a b := Iff.rfl
 
 @[instance_reducible]
-def preorder_of_relation (r : α → α → Prop) : Preorder α where
+def Preorder.reflTransGen (r : α → α → Prop) : Preorder α where
   le := Relation.ReflTransGen r
   le_refl a := Relation.ReflTransGen.refl
   le_trans _ _ _ := Relation.ReflTransGen.trans
 
 /-- Reflexive transitive closure is lower adjoint to taking the `le` relation. -/
 def gi_relation_to_preorder :
-    GaloisInsertion (preorder_of_relation) (fun p : Preorder α ↦ p.le) where
+    GaloisInsertion (Preorder.reflTransGen) (fun p : Preorder α ↦ p.le) where
   choice r h : Preorder α :=
     have r_of_reflTransGen {a b : α} (hab : Relation.ReflTransGen r a b) : r a b := h a b hab
     {
