@@ -26,13 +26,13 @@ spaces.
 
 ## Main definitions
 
-- `empiricalMeasure`: an empirical measure for `n` iterations of a map `f` starting at a point `x`.
+* `empiricalMeasure`: an empirical measure for `n` iterations of a map `f` starting at a point `x`.
 
 ## Main results
 
-- `exists_measurePreserving_probabilityMeasure` gives an invariant probability measure for
+* `exists_measurePreserving_probabilityMeasure` gives an invariant probability measure for
   a continuous map on a compact Hausdorff space. This is the classical Krylov-Bogolyubov theorem.
-- `exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant` gives an invariant
+* `exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant` gives an invariant
   probability measure defined over a (not necessarily compact) ambient space, supported on a
   compact, forward invariant subset.
 -/

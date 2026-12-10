@@ -37,7 +37,6 @@ import Mathlib.Logic.Encodable.Lattice
 
 * `generatePiSystem g` gives the minimal π-system containing `g`.
   This can be considered a Galois insertion into both measurable spaces and sets.
-
 * `generateFrom_generatePiSystem_eq` proves that if you start from a collection of sets `g`,
   take the generated π-system, and then the generated σ-algebra, you get the same result as
   the σ-algebra generated from `g`. This is useful because there are connections between
@@ -701,10 +700,10 @@ end DynkinSystem
 If `s` is a π-system that generates the product `σ`-algebra on `α`
 and a predicate `C` defined on measurable sets is true
 
-- on the empty set;
-- on each set `t ∈ s`;
-- on the complement of a measurable set that satisfies `C`;
-- on the union of a sequence of pairwise disjoint measurable sets that satisfy `C`,
+* on the empty set;
+* on each set `t ∈ s`;
+* on the complement of a measurable set that satisfies `C`;
+* on the union of a sequence of pairwise disjoint measurable sets that satisfy `C`,
 
 then it is true on all measurable sets in `α`. -/
 @[elab_as_elim]

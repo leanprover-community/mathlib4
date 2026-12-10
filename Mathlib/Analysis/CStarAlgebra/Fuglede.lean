@@ -39,10 +39,10 @@ but the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
 
 ## Main results
 
-+ `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
+* `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
   are interwined by `x` (i.e., `SemiconjBy x a b`, that is, `x * a = b * x`), then `star a` and
   `star b` are also intertwined by `x`.
-+ `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
+* `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
   C⋆-algebra in terms of exponentials.
 
 ## References

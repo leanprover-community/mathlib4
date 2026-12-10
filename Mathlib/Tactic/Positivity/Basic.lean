@@ -16,7 +16,7 @@ public import Mathlib.Data.PNat.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Positivity.Core
 
 /-!
-## `positivity` core extensions
+# `positivity` core extensions
 
 This file sets up the basic `positivity` extensions tagged with the `@[positivity]` attribute.
 -/
@@ -455,21 +455,20 @@ meta def evalNatAbs : PositivityExt where eval {u α} _zα pα? e :=
   | _, _, _ => throwError "not Int.natAbs"
 
 /-- Extension for the `positivity` tactic: `Nat.cast` is always non-negative,
-and positive when its input is. -/
+and positive when its input is. Without an order, it is nonzero when its input is. -/
 @[positivity Nat.cast _]
 meta def evalNatCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Nat.cast _ (_) ($a : ℕ)) := e | throwError "not Nat.cast"
   let zα' : Q(Zero Nat) := q(inferInstance)
+  let pα' : Q(PartialOrder Nat) := q(inferInstance)
   let (_i1 : Q(AddMonoidWithOne $α)) ← synthInstanceQ q(AddMonoidWithOne $α)
   match (dependent := true) pα? with
   | none =>
     let (_cz : Q(CharZero $α)) ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
-    match ← core zα' .none a with
-    | .nonzero nza => pure (.nonzero q(Nat.cast_ne_zero.2 $nza))
-    | _ => pure .none
+    let some nza := (← core zα' pα' a).toNonzero | pure .none
+    pure (.nonzero q(Nat.cast_ne_zero.2 $nza))
   | some _pα =>
-    let pα' : Q(PartialOrder Nat) := q(inferInstance)
     let (_i2 : Q(AddLeftMono $α)) ← synthInstanceQ q(AddLeftMono $α)
     let (_i3 : Q(ZeroLEOneClass $α)) ← synthInstanceQ q(ZeroLEOneClass $α)
     assumeInstancesCommute
@@ -483,8 +482,8 @@ meta def evalNatCast : PositivityExt where eval {u α} _zα pα? e := do
     | _ =>
       pure (.nonnegative q(Nat.cast_nonneg' _))
 
-/-- Extension for the `positivity` tactic: `Int.cast` is positive (resp. non-negative)
-if its input is. -/
+/-- Extension for the `positivity` tactic: `Int.cast` is positive (resp. non-negative, nonzero)
+if its input is. Without an order, it is nonzero when its input is positive or nonzero. -/
 @[positivity Int.cast _]
 meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Int.cast _ (_) ($a : ℤ)) := e | throwError "not Int.cast"
@@ -504,13 +503,12 @@ meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
     let _nt ← synthInstanceQ q(Nontrivial $α)
     assumeInstancesCommute
     pure (.nonnegative q(Int.cast_nonneg $pa))
-  | .nonzero pa, _ =>
+  | _, _ =>
+    let some pa := ra.toNonzero | pure .none
     let _oα ← synthInstanceQ q(AddGroupWithOne $α)
     let _nt ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
     pure (.nonzero q(Int.cast_ne_zero.mpr $pa))
-  | _ , _ =>
-    pure .none
 
 /-- Extension for `Nat.succ`. -/
 @[positivity Nat.succ _]

@@ -149,13 +149,13 @@ lemma hom_inv_apply {X Y : Lat} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s := b
 
 instance hasForgetToPartOrd : HasForget₂ Lat PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom f.hom
+  forget₂.map f := PartOrd.ofHom f.hom.toOrderHom
 
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Lat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toLatticeHom
+  inv := ofHom e.symm.toLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

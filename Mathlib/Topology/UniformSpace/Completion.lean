@@ -31,7 +31,6 @@ In this file we introduce the following concepts:
 
 * `CauchyFilter α` the uniform completion of the uniform space `α` (using Cauchy filters).
   These are not minimal filters.
-
 * `Completion α := Quotient (separationSetoid (CauchyFilter α))` the Hausdorff completion.
 
 ## References
@@ -51,7 +50,8 @@ open scoped SetRel Uniformity Topology
 
 universe u v w
 
-/-- Space of Cauchy filters
+/--
+Space of Cauchy filters
 
 This is essentially the completion of a uniform space. The embeddings are the neighbourhood filters.
 This space is not minimal, the separated uniform space (i.e. quotiented on the intersection of all

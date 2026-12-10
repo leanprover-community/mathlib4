@@ -29,22 +29,15 @@ vertical line if its projection onto the x-axis contains `0`.
 
 We define a random variable `N : Ω → ℝ` that is `1` if the needle crosses a vertical line, and `0`
 otherwise. This is defined as `fun ω => Set.indicator (needleProjX l (B ω).1 (B ω).2) 1 0`.
-f
-As in many references, the problem is split into two cases, `l ≤ d` (`buffon_short`), and `d ≤ l`
-(`buffon_long`). For both cases, we show that
+
+As in many references, the result is stated in two cases, `l ≤ d` (`buffon_short`), and `d ≤ l`
+(`buffon_long`). We first show that
 ```lean
 ℙ[N] = (d * π) ⁻¹ *
     ∫ θ in 0..π,
       ∫ x in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
-In the short case `l ≤ d`, we show that `[-l * θ.sin/2, l * θ.sin/2] ⊆ [-d/2, d/2]`
-(`short_needle_inter_eq`), and therefore the inner integral simplifies to
-```lean
-∫ x in (-θ.sin * l / 2)..(θ.sin * l / 2), 1 = θ.sin * l
-```
-Which then concludes in the short case being `ℙ[N] = (2 * l) / (d * π)`.
-
-In the long case, `l ≤ d` (`buffon_long`), we show the outer integral simplifies to
+Then we show the outer integral simplifies to
 ```lean
 ∫ θ in 0..π, min d (θ.sin * l)
 ```
@@ -60,6 +53,10 @@ We then show the two integrals equal their respective values `l - √(l^2 - d^2)
 ```lean
 ℙ[N] = (2 * l) / (d * π) - 2 / (d * π) * (√(l^2 - d^2) + d * (d / l).arcsin) + 1
 ```
+Because of Mathlib's conventions about junk values of `Real.arcsin` and `Real.sqrt`,
+the computation above does not actually use `d ≤ l`,
+so we prove `buffon_long` without this assumption,
+then use it to deduce `buffon_short` in the case `l ≤ d`.
 
 ## References
 
@@ -188,8 +185,6 @@ needle crossing a line to a double integral.
 ∫ (θ : ℝ) in Set.Icc 0 π,
   ∫ (x : ℝ) in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
-The domain of the inner integral is simpler in the short case, where the intersection is
-equal to `Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2)` by `short_needle_inter_eq`.
 -/
 lemma buffon_integral :
     𝔼[N l B] = (d * π)⁻¹ *
@@ -235,33 +230,14 @@ From `buffon_integral`, in both the short and the long case, we have
 With this lemma, in the short case, the inner integral's domain simplifies to
 `Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2)`.
 -/
+@[deprecated "No replacement: `buffon_short` is now derived from `buffon_long`."
+  (since := "2026-12-05")]
 lemma short_needle_inter_eq (h : l ≤ d) (θ : ℝ) :
     Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2) =
     Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2) := by
   rw [Set.Icc_inter_Icc, max_div_div_right zero_le_two,
     min_div_div_right zero_le_two, neg_mul, max_neg_neg, mul_comm,
     min_eq_right ((mul_le_of_le_one_right hl.le θ.sin_le_one).trans h)]
-
-include hd hBₘ hB hl in
-/--
-Buffon's Needle, the short case (`l ≤ d`). The probability of the needle crossing a line
-equals `(2 * l) / (d * π)`.
--/
-theorem buffon_short (h : l ≤ d) : ℙ[N l B] = (2 * l) * (d * π)⁻¹ := by
-  simp_rw [buffon_integral d l hd B hBₘ hB, short_needle_inter_eq d l hl h _,
-    MeasureTheory.setIntegral_const, MeasureTheory.measureReal_def,
-    Real.volume_Icc, smul_eq_mul, mul_one, mul_comm (d * π)⁻¹ _,
-    mul_eq_mul_right_iff]
-  apply Or.inl
-  ring_nf
-  have : ∀ᵐ θ, θ ∈ Set.Icc 0 π → ENNReal.toReal (ENNReal.ofReal (θ.sin * l)) = θ.sin * l := by
-    have (θ : ℝ) (hθ : θ ∈ Set.Icc 0 π) : 0 ≤ θ.sin * l :=
-      mul_nonneg (Real.sin_nonneg_of_mem_Icc hθ) hl.le
-    simp_rw [ENNReal.toReal_ofReal_eq_iff, MeasureTheory.ae_of_all _ this]
-  simp_rw [MeasureTheory.setIntegral_congr_ae measurableSet_Icc this,
-    ← smul_eq_mul, integral_smul_const, smul_eq_mul, mul_comm, mul_eq_mul_left_iff,
-    MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le Real.pi_pos.le,
-    integral_sin, Real.cos_zero, Real.cos_pi, sub_neg_eq_add, one_add_one_eq_two, true_or]
 
 /--
 The integrand in the long case is `min d (θ.sin * l)` and its integrability is necessary for
@@ -308,24 +284,22 @@ include hl in
 The second of two adjacent integrals in the long case. In the range `(d / l).arcsin..(π / 2)`, we
 have that `d ≤ θ.sin * l`, and thus the integral is `∫ θ in (d / l).arcsin..(π / 2), d`.
 -/
-lemma integral_arcsin_to_pi_div_two_min (h : d ≤ l) :
+lemma integral_arcsin_to_pi_div_two_min :
     ∫ θ in (d / l).arcsin..(π / 2), min d (θ.sin * l) = (π / 2 - (d / l).arcsin) * d := by
-  have : Set.EqOn (fun θ => min d (θ.sin * l)) (fun _ => d) (Set.uIcc (d / l).arcsin (π / 2)) := by
-    intro θ ⟨hθ₁, hθ₂⟩
-    wlog hθ_ne_pi_div_two : θ ≠ π / 2
-    · simp only [ne_eq, not_not] at hθ_ne_pi_div_two
-      simp only [hθ_ne_pi_div_two, Real.sin_pi_div_two, one_mul, min_eq_left h]
-    simp only [min_eq_left (d / l).arcsin_le_pi_div_two,
-      max_eq_right (d / l).arcsin_le_pi_div_two] at hθ₁ hθ₂
-    have hθ_mem : θ ∈ Set.Ico (-(π / 2)) (π / 2) := by
-      exact ⟨le_trans (Real.arcsin_mem_Icc (d / l)).left hθ₁, lt_of_le_of_ne hθ₂ hθ_ne_pi_div_two⟩
-    simp_rw [min_eq_left ((div_le_iff₀ hl).mp ((Real.arcsin_le_iff_le_sin' hθ_mem).mp hθ₁))]
-  rw [intervalIntegral.integral_congr this, intervalIntegral.integral_const, smul_eq_mul]
+  have : Set.EqOn (fun θ => min d (θ.sin * l)) (fun _ => d) (Set.Ioo (d / l).arcsin (π / 2)) := by
+    rintro θ  ⟨hlt_θ, hθ_lt⟩
+    have hθ_mem : θ ∈ Set.Ico (-(π / 2)) (π / 2) :=
+      ⟨(d / l).neg_pi_div_two_le_arcsin.trans hlt_θ.le, hθ_lt⟩
+    simpa [arcsin_le_iff_le_sin' hθ_mem, div_le_iff₀ hl] using hlt_θ.le
+  simp [intervalIntegral.integral_congr_Ioo_of_le (d / l).arcsin_le_pi_div_two this]
 
-set_option linter.style.whitespace false in
 include hd hBₘ hB hl in
-/-- Buffon's Needle, the long case (`d ≤ l`) -/
-theorem buffon_long (h : d ≤ l) :
+/-- Buffon's Needle, the long case (`d ≤ l`).
+
+Formally, this theorem applies in the case of a short needle (`l < d`) as well,
+but this works only because of Mathlib's conventions about junk values
+(e.g., `Real.arcsin 2 = π / 2`). -/
+theorem buffon_long :
     ℙ[N l B] = (2 * l) / (d * π) - 2 / (d * π) * (√(l ^ 2 - d ^ 2) + d * (d / l).arcsin) + 1 := by
   simp only [
     buffon_integral d l hd B hBₘ hB, MeasureTheory.integral_const, smul_eq_mul, mul_one,
@@ -346,9 +320,19 @@ theorem buffon_long (h : d ≤ l) :
     ← intervalIntegral.integral_of_le Real.pi_pos.le, integral_min_eq_two_mul,
     ← intervalIntegral.integral_add_adjacent_intervals
       (intervalIntegrable_min_const_sin_mul d l _ _) (intervalIntegrable_min_const_sin_mul d l _ _),
-    integral_zero_to_arcsin_min d l hd hl, integral_arcsin_to_pi_div_two_min d l hl h]
+    integral_zero_to_arcsin_min d l hd hl, integral_arcsin_to_pi_div_two_min d l hl]
   field_simp
   simp (disch := positivity)
   field
+
+include hd hBₘ hB hl in
+/--
+Buffon's Needle, the short case (`l ≤ d`). The probability of the needle crossing a line
+equals `(2 * l) / (d * π)`.
+-/
+theorem buffon_short (h : l ≤ d) : ℙ[N l B] = (2 * l) * (d * π)⁻¹ := by
+  rw [buffon_long d l hd hl B hBₘ hB, Real.arcsin_of_one_le (by simpa [le_div_iff₀ hl]),
+    Real.sqrt_eq_zero_of_nonpos (by nlinarith)]
+  simp [field]
 
 end BuffonsNeedle

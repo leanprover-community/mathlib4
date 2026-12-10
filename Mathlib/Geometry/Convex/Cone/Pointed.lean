@@ -112,6 +112,10 @@ instance : Coe (PointedCone R E) (ConvexCone R E) where
 theorem toConvexCone_injective : Injective ((↑) : PointedCone R E → ConvexCone R E) :=
   fun _ _ => by simp [toConvexCone]
 
+@[simp, norm_cast]
+theorem toConvexCone_inj : (C₁ : ConvexCone R E) = C₂ ↔ C₁ = C₂ :=
+  toConvexCone_injective.eq_iff
+
 @[simp]
 theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointed := by
   simp [toConvexCone, ConvexCone.Pointed]
@@ -178,10 +182,12 @@ def ofConeComb (C : Set E) (nonempty : C.Nonempty)
   .ofLinearComb C nonempty fun x hx y hy ⟨a, ha⟩ ⟨b, hb⟩ => coneComb x hx y hy a ha b hb
 
 variable (R) in
-/-- The cone hull of a set `s` is the smallest pointed cone that contains `s`.
+/--
+The cone hull of a set `s` is the smallest pointed cone that contains `s`.
 
 Pointed cones being defined as submodules over nonnegative scalars, this is implemented as
-the submodule span of `s` w.r.t. nonnegative scalars. -/
+the submodule span of `s` w.r.t. nonnegative scalars.
+-/
 abbrev hull (s : Set E) : PointedCone R E := span R≥0 s
 
 lemma subset_hull {s : Set E} : s ⊆ PointedCone.hull R s := subset_span
