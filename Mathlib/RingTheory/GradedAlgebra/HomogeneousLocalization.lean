@@ -56,10 +56,8 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
   `f.den_mem_deg` is a proof that `f.den ∈ 𝒜 f.deg`.
 * `HomogeneousLocalization.eq_num_div_den`: if `f : HomogeneousLocalization 𝒜 x`, then
   `f.val : Aₓ` is equal to `f.num / f.den`.
-
 * `HomogeneousLocalization.isLocalRing`: `HomogeneousLocalization 𝒜 x` is a local ring when `x` is
   the complement of some prime ideals.
-
 * `HomogeneousLocalization.map`: Let `A` and `B` be two graded rings and `g : A → B` a
   grading-preserving ring map. If `P ≤ A` and `Q ≤ B` are submonoids such that `P ≤ g⁻¹(Q)`, then
   `g` induces a ring map between the homogeneous localization of `A` at `P` and the homogeneous

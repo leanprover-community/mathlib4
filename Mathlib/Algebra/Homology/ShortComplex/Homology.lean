@@ -28,7 +28,7 @@ have homology data.
 Note: This definition arose by the end of the Liquid Tensor Experiment which
 contained a structure `has_homology` which is quite similar to `S.HomologyData`.
 After the category `ShortComplex C` was introduced by J. Riou, A. Topaz suggested
-such a structure could be used as a basis for the *definition* of homology.
+such a structure could be used as a basis for the _definition_ of homology.
 -/
 
 @[expose] public section
@@ -510,13 +510,13 @@ lemma homologyMap'_comp (φ₁ : S₁ ⟶ S₂) (φ₂ : S₂ ⟶ S₃)
     (h₁ : S₁.HomologyData) (h₂ : S₂.HomologyData) (h₃ : S₃.HomologyData) :
     homologyMap' (φ₁ ≫ φ₂) h₁ h₃ = homologyMap' φ₁ h₁ h₂ ≫
       homologyMap' φ₂ h₂ h₃ :=
-  leftHomologyMap'_comp _ _ _ _ _
+  leftHomologyMap'_comp ..
 
 @[simp, reassoc]
 lemma homologyMap_comp [HasHomology S₁] [HasHomology S₂] [HasHomology S₃]
     (φ₁ : S₁ ⟶ S₂) (φ₂ : S₂ ⟶ S₃) :
     homologyMap (φ₁ ≫ φ₂) = homologyMap φ₁ ≫ homologyMap φ₂ :=
-  homologyMap'_comp _ _ _ _ _
+  homologyMap'_comp ..
 
 /-- Given an isomorphism `S₁ ≅ S₂` of short complexes and homology data `h₁` and `h₂`
 for `S₁` and `S₂` respectively, this is the induced homology isomorphism `h₁.left.H ≅ h₁.left.H`. -/

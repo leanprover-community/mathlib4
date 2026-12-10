@@ -19,7 +19,7 @@ group law, with `𝓞` as the identity nonsingular point, which is uniquely dete
 in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Formula.lean`.
 
 With this description, there is an addition-preserving injection from the nonsingular points to the
-ideal class group of the *affine coordinate ring* `F[W] := F[X, Y] / ⟨W(X, Y)⟩`. This is given by
+ideal class group of the _affine coordinate ring_ `F[W] := F[X, Y] / ⟨W(X, Y)⟩`. This is given by
 mapping `𝓞` to the trivial ideal class and a nonsingular affine point `(x, y)` to the ideal class of
 the invertible ideal `⟨X - x, Y - y⟩`. Proving that this is well-defined and preserves addition
 reduces to equalities of ideals checked in `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul`
@@ -616,9 +616,11 @@ lemma zero_def : 0 = (zero : W'.Point) :=
 lemma some_ne_zero {x y : R} (h : W'.Nonsingular x y) : some _ _ h ≠ 0 := by
   rintro (_ | _)
 
-/-- The negation of a nonsingular point on a Weierstrass curve in affine coordinates.
+/--
+The negation of a nonsingular point on a Weierstrass curve in affine coordinates.
 
-Given a nonsingular point `P` in affine coordinates, use `-P` instead of `neg P`. -/
+Given a nonsingular point `P` in affine coordinates, use `-P` instead of `neg P`.
+-/
 def neg : W'.Point → W'.Point
   | 0 => 0
   | some _ _ h => some _ _ <| (nonsingular_neg ..).mpr h
@@ -652,9 +654,11 @@ lemma X_eq_iff {x₁ y₁ x₂ y₂ : F} {h₁ : W.Nonsingular x₁ y₁} {h₂ 
 
 variable [DecidableEq F] [DecidableEq K] [DecidableEq L]
 
-/-- The addition of two nonsingular points on a Weierstrass curve in affine coordinates.
+/--
+The addition of two nonsingular points on a Weierstrass curve in affine coordinates.
 
-Given two nonsingular points `P` and `Q` in affine coordinates, use `P + Q` instead of `add P Q`. -/
+Given two nonsingular points `P` and `Q` in affine coordinates, use `P + Q` instead of `add P Q`.
+-/
 def add : W.Point → W.Point → W.Point
   | 0, P => P
   | P, 0 => P
@@ -875,14 +879,16 @@ by producing a coordinate vector in `Fin 2 → R` that represents the projective
 
 namespace Point
 
-/-- This map sends a point `P` on a Weierstrass curve `W'` in affine coordinates
+/--
+This map sends a point `P` on a Weierstrass curve `W'` in affine coordinates
 to a representative of its image on ℙ¹ under the x-coordinate map.
 We take `![1, 0]` for the point at infinity and `![x, 1]`,
 where `x` is the x-coordinate of `P`, for an affine point.
 
 We define it in the general setting of a commutative base ring, even though the definition
 of points in this setting is not really correct. For Weierstrass curves over fields, this
-gives the correct notion. -/
+gives the correct notion.
+-/
 noncomputable def xRep : W'.Point → Fin 2 → R
   | 0 => ![1, 0]
   | some x _ _ => ![x, 1]

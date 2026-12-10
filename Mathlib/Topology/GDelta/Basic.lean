@@ -20,7 +20,6 @@ In this file we define `Gδ` sets and prove their basic properties.
 
 * `IsGδ`: a set `s` is a `Gδ` set if it can be represented as an intersection
   of countably many open sets;
-
 * `residual`: the σ-filter of residual sets. A set `s` is called *residual* if it includes a
   countable intersection of dense open sets.
 
@@ -159,7 +158,7 @@ section residual
 
 variable [TopologicalSpace X]
 
-/-- A set `s` is called *residual* if it includes a countable intersection of dense open sets. -/
+/-- A set `s` is called _residual_ if it includes a countable intersection of dense open sets. -/
 @[wikidata Q97623888]
 def residual (X : Type*) [TopologicalSpace X] : Filter X :=
   Filter.countableGenerate { t | IsOpen t ∧ Dense t }

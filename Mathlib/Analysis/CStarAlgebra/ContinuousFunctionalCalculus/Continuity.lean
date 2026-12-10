@@ -19,7 +19,7 @@ which operates on bare functions `f : R → R` instead and takes a junk value wh
 continuous on the spectrum of `a`.  In this file we provide some lemma concerning the continuity
 of `cfc`, subject to natural hypotheses.
 
-However, the continuous functional calculus is *also* continuous in the variable `a`, but there
+However, the continuous functional calculus is _also_ continuous in the variable `a`, but there
 are some conditions that must be satisfied. In particular, given a function `f : R → R` the map
 `a ↦ cfc f a` is continuous so long as `a` varies over a collection of elements satisfying the
 predicate `p` and their spectra are collectively contained in a compact set on which `f` is
@@ -243,12 +243,14 @@ theorem continuousOn_cfc {s : Set 𝕜} (hs : IsCompact s) (f : 𝕜 → 𝕜)
     congr!
 
 open UniformOnFun in
-/-- Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
+/--
+Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
 continuous on `s` and `spectrum 𝕜 a ⊆ s` and `a` satisfies the predicate `p a` for the continuous
 functional calculus.
 
 Then `cfc` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfc_setProd {s : Set 𝕜} (hs : IsCompact s) :
     ContinuousOn (fun fa : (𝕜 →ᵤ[{s}] 𝕜) × A ↦ cfc (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s} ×ˢ {a | p a ∧ spectrum 𝕜 a ⊆ s}) :=
@@ -427,11 +429,13 @@ theorem continuousOn_cfc_nnreal {s : Set ℝ≥0} (hs : IsCompact s)
   exact Set.image_mono ha.2
 
 open UniformOnFun in
-/-- Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
+/--
+Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
 continuous on `s` and `spectrum ℝ≥0 a ⊆ s` and `0 ≤ a`.
 
 Then `cfc` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfc_nnreal_setProd {s : Set ℝ≥0} (hs : IsCompact s) :
     ContinuousOn (fun fa : (ℝ≥0 →ᵤ[{s}] ℝ≥0) × A ↦ cfc (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s} ×ˢ {a | 0 ≤ a ∧ spectrum ℝ≥0 a ⊆ s}) :=
@@ -781,12 +785,14 @@ theorem continuousOn_cfcₙ {s : Set 𝕜} (hs : IsCompact s) (f : 𝕜 → 𝕜
     exact fun a ha ↦ hs0 <| ha.2 <| quasispectrum.zero_mem 𝕜 a
 
 open UniformOnFun in
-/-- Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
+/--
+Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
 continuous on `s`, maps zero itself, and `quasispectrum 𝕜 a ⊆ s` and `a` satisfies the predicate
 `p a` for the continuous functional calculus.
 
 Then `cfcₙ` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfcₙ_setProd {s : Set 𝕜} (hs : IsCompact s) :
     ContinuousOn (fun fa : (𝕜 →ᵤ[{s}] 𝕜) × A ↦ cfcₙ (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s ∧ f 0 = 0} ×ˢ {a | p a ∧ quasispectrum 𝕜 a ⊆ s}) :=
@@ -977,11 +983,13 @@ theorem continuousOn_cfcₙ_nnreal {s : Set ℝ≥0} (hs : IsCompact s) (f : ℝ
   exact Set.image_mono ha.2
 
 open UniformOnFun in
-/-- Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
+/--
+Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
 continuous on `s`, maps zero to itself, `spectrum ℝ≥0 a ⊆ s` and `0 ≤ a`.
 
 Then `cfcₙ` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfcₙ_nnreal_setProd {s : Set ℝ≥0} (hs : IsCompact s) :
     ContinuousOn (fun fa : (ℝ≥0 →ᵤ[{s}] ℝ≥0) × A ↦ cfcₙ (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s ∧ f 0 = 0} ×ˢ {a | 0 ≤ a ∧ quasispectrum ℝ≥0 a ⊆ s}) :=

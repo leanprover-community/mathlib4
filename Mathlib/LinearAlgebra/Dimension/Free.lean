@@ -70,6 +70,7 @@ theorem rank_mul_rank (A : Type v) [AddCommMonoid A]
 $\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
 
 For non-free modules over domains, there are the following variants:
+
 - `Algebra.IsAlgebraic.finrank_mul_finrank` for when `S/R` is algebraic.
 - `Module.IsTorsionFree.finrank_mul_finrank` for when the top module is torsion-free.
 -/

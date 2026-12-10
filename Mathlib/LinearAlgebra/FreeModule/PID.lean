@@ -137,7 +137,8 @@ theorem generator_maximal_submoduleImage_dvd {N O : Submodule R M} (hNO : N ≤ 
 
 variable [IsDomain R]
 
-/-- The induction hypothesis of `Submodule.basisOfPid` and `Submodule.smithNormalForm`.
+/--
+The induction hypothesis of `Submodule.basisOfPid` and `Submodule.smithNormalForm`.
 
 Basically, it says: let `N ≤ M` be a pair of submodules, then we can find a pair of
 submodules `N' ≤ M'` of strictly smaller rank, whose basis we can extend to get a basis
@@ -267,7 +268,8 @@ theorem Submodule.basis_of_pid_aux [Finite ι] {O : Type*} [AddCommGroup O] [Mod
   · rw [Fin.castLE_succ]
     simp only [Fin.cons_succ, Function.comp_apply, coe_inclusion, h i]
 
-/-- A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 This is a `lemma` to make the induction a bit easier. To actually access the basis,
@@ -290,7 +292,8 @@ theorem Submodule.nonempty_basis_of_pid {ι : Type*} [Finite ι] (b : Basis ι R
   obtain ⟨bN, _hbN⟩ := h' n' bN'
   exact ⟨n' + 1, ⟨bN⟩⟩
 
-/-- A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 See also the stronger version `Submodule.smithNormalForm`.
@@ -306,7 +309,8 @@ theorem Submodule.basisOfPid_bot {ι : Type*} [Finite ι] (b : Basis ι R M) :
   obtain rfl : n = 0 := by simpa using Fintype.card_eq.mpr ⟨e⟩
   exact Sigma.eq rfl (Basis.eq_of_apply_eq finZeroElim)
 
-/-- A submodule inside a free `R`-submodule of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule inside a free `R`-submodule of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 See also the stronger version `Submodule.smithNormalFormOfLE`.
@@ -450,7 +454,8 @@ end Module.Basis.SmithNormalForm
 
 variable [IsDomain R] [IsPrincipalIdealRing R]
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -477,7 +482,8 @@ theorem Submodule.exists_smith_normal_form_of_le [Finite ι] (b : Basis ι R M) 
   obtain ⟨as, has⟩ := h'' as' has'
   exact ⟨_, _, hmn, bM, bN, as, has⟩
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -496,7 +502,8 @@ noncomputable def Submodule.smithNormalFormOfLE [Finite ι] (b : Basis ι R M) (
   simp only [snf, Basis.map_apply, Submodule.comapSubtypeEquivOfLe_symm_apply,
     Submodule.coe_smul_of_tower, Fin.castLEEmb_apply]
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -566,6 +573,7 @@ theorem Submodule.exists_smith_normal_form_of_rank_eq (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; this is the basis for `M`. See:
+
 * `Submodule.smithNormalFormBotBasis` for the basis on `N`,
 * `Submodule.smithNormalFormCoeffs` for the entries of the diagonal matrix
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -579,6 +587,7 @@ noncomputable def Submodule.smithNormalFormTopBasis (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; this is the basis for `N`. See:
+
 * `Submodule.smithNormalFormTopBasis` for the basis on `M`,
 * `Submodule.smithNormalFormCoeffs` for the entries of the diagonal matrix
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -592,6 +601,7 @@ noncomputable def Submodule.smithNormalFormBotBasis (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; these are the entries of the diagonal matrix. See:
+
 * `Submodule.smithNormalFormTopBasis` for the basis on `M`,
 * `Submodule.smithNormalFormBotBasis` for the basis on `N`,
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -630,7 +640,8 @@ theorem Ideal.finrank_eq_finrank [Finite ι] (b : Basis ι R S) (I : Ideal S) (h
   rw [Module.finrank_eq_card_basis bS, Module.finrank_eq_card_basis bI]
   exact Ideal.rank_eq bS hI (bI.map ((restrictScalarsEquiv R S S I).restrictScalars R))
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix.
@@ -646,7 +657,8 @@ noncomputable def Ideal.smithNormalForm [Fintype ι] (b : Basis ι R S) (I : Ide
 
 variable [Finite ι]
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix.
@@ -665,6 +677,7 @@ theorem Ideal.exists_smith_normal_form (b : Basis ι R S) (I : Ideal S) (hI : I 
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `S`. See
+
 * `Ideal.selfBasis` for the basis on `I`,
 * `Ideal.smithCoeffs` for the entries of the diagonal matrix
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.
@@ -676,6 +689,7 @@ noncomputable def Ideal.ringBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ �
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `I`. See:
+
 * `Ideal.ringBasis` for the basis on `S`,
 * `Ideal.smithCoeffs` for the entries of the diagonal matrix
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.
@@ -687,6 +701,7 @@ noncomputable def Ideal.selfBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ �
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; these are the entries of the diagonal matrix. See :
+
 * `Ideal.ringBasis` for the basis on `S`,
 * `Ideal.selfBasis` for the basis on `I`,
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.

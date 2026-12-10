@@ -1099,6 +1099,7 @@ lemma embed_mk [v.Compatible] (x : R) (s : posSubmonoid R) :
 
 /--
 The triangle in the following diagram is commutative:
+
 ```
       restrict₀ v                embedding
     R –––––––––––> ValueGroup₀ v –––––––––> Γ
@@ -1108,6 +1109,7 @@ The triangle in the following diagram is commutative:
     ∨             /
 ValueGroupWithZero R
 ```
+
 where the first row is the map `v` factored through its image group (with zero) in `Γ`.
 -/
 @[simp]
@@ -1119,6 +1121,7 @@ lemma embed_valuation_eq_restrict₀ [v.Compatible] (x : R) :
 /--
 When `v` is `valuation R`, in the following commutative diagram where the first row is the map `v`
 factored through its image group (with zero),
+
 ```
                                  embedding
     R –––––––––––> ValueGroup₀ v –––––-–––> ValueGroupWithZero R
@@ -1128,6 +1131,7 @@ factored through its image group (with zero),
     ∨             /
 ValueGroupWithZero R
 ```
+
 the map from `ValueGroupWithZero R` to itself is identity.
 -/
 @[simp]
@@ -1158,6 +1162,7 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
 /--
 When we have `h : w.IsEquiv v`, the image group (with zero) of `v` is
 isomorphic to that of `w` via `h.orderMonoidIso`. Then the following diagram is commutative:
+
 ```
               ValueGroup₀ w
                 ∧      |

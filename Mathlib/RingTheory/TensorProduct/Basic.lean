@@ -223,6 +223,13 @@ def includeLeftRingHom : A →+* A ⊗[R] B where
   map_one' := rfl
   map_mul' := by simp
 
+/-- The ring morphism `B →+* A ⊗[R] B` sending `b` to `1 ⊗ₜ b`. -/
+@[simps!]
+def includeRightRingHom : B →+* A ⊗[R] B where
+  __ := (AlgebraTensorModule.mk R R A B) 1 |>.toAddMonoidHom
+  map_one' := rfl
+  map_mul' := by simp
+
 variable [CommSemiring S] [Algebra S A]
 
 set_option backward.defeqAttrib.useBackward true in
@@ -545,7 +552,8 @@ theorem moduleAux_apply (a : A) (b : B) (m : M) : moduleAux (a ⊗ₜ[R] b) m = 
 
 variable [SMulCommClass A B M]
 
-/-- If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
+/--
+If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
 then it is a representation the `R`-algebra `A ⊗[R] B`.
 
 An important example arises from a semiring `S`; allowing `S` to act on itself via left and right

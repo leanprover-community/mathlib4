@@ -67,7 +67,7 @@ properties of Hausdorff dimension.
 We use the following notation localized in `MeasureTheory`. It is defined in
 `MeasureTheory.Measure.Hausdorff`.
 
-- `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
+* `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
 
 ## Implementation notes
 
@@ -77,7 +77,6 @@ We use the following notation localized in `MeasureTheory`. It is defined in
 
   Lemma `dimH_def` unfolds this definition using whatever `[MeasurableSpace X]` instance we have in
   the environment (as long as it is equal to `borel X`).
-
 * The definition `dimH` is irreducible; use API lemmas or `dimH_def` instead.
 
 ## Tags

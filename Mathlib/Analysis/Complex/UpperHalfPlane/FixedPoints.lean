@@ -97,7 +97,8 @@ theorem exists_gl_smul_eq_self_iff_trace_eq_zero (h : g.val.det < 0) :
       simp [gl_smul_eq_self_iff_dist_sq_eq, *, dist_eq_norm, ← Complex.normSq_eq_norm_sq,
         Complex.normSq_apply, ← pow_two, div_pow, h.le]
 
-/-- If `g` is an orientation-preserving map,
+/--
+If `g` is an orientation-preserving map,
 then the fixed points of its action on the upper half-plane
 can be found from a quadratic equation.
 

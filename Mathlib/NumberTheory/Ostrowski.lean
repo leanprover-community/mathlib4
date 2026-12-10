@@ -21,7 +21,7 @@ Ostrowski's Theorem for the field `ℚ`: every absolute value on `ℚ` is equiva
 
 ## Main results
 
-- `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
+* `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
   to the standard Archimedean (Euclidean) absolute value `Rat.AbsoluteValue.real` or to a `p`-adic
   absolute value `Rat.AbsoluteValue.padic p` for a unique prime number `p`.
 
@@ -284,7 +284,7 @@ lemma apply_le_sum_digits (n : ℕ) {m : ℕ} (hm : 1 < m) :
   replace hia := List.mem_zipIdx hia
   simp only [Function.comp_apply, Nat.cast_mul, Nat.cast_pow, AbsoluteValue.map_mul,
     AbsoluteValue.map_pow]
-  refine mul_le_mul_of_nonneg_right ?_ <| pow_nonneg (f.nonneg _) i
+  gcongr
   simp only [zero_le, zero_add, true_and] at hia
   exact (hcoef (List.mem_iff_get.mpr ⟨⟨i, hia.1⟩, hia.2.symm⟩)).le
 

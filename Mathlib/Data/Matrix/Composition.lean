@@ -34,6 +34,7 @@ variable (I J K L R R' : Type*)
 an `I × K` by `J × L` matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.compAddEquiv`
 * `Matrix.compLinearEquiv`
 * `Matrix.compRingEquiv`
@@ -82,7 +83,7 @@ theorem comp_symm_single
     [DecidableEq I] [DecidableEq J] [DecidableEq K] [DecidableEq L] [Zero R] (ii jj r) :
     (comp I J K L R).symm (single ii jj r) =
       (single ii.1 jj.1 (single ii.2 jj.2 r)) :=
-  (comp I J K L R).symm_apply_eq.2 <| comp_single_single _ _ _ _ _ |>.symm
+  (comp I J K L R).symm_apply_eq.2 <| comp_single_single .. |>.symm
 
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
@@ -198,7 +199,7 @@ theorem isUnit_comp_iff [DecidableEq I] [DecidableEq J]
 
 @[simp]
 theorem isUnit_comp_symm_iff [DecidableEq I] [DecidableEq J] {M : Matrix (I × J) (I × J) R} :
-    IsUnit (comp _ _ _ _ _ |>.symm M) ↔ IsUnit M :=
+    IsUnit (comp .. |>.symm M) ↔ IsUnit M :=
   isUnit_map_iff (compAlgEquiv _ _ _ ℕ).symm M
 
 end Algebra

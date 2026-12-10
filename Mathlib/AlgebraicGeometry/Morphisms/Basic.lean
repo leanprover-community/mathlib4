@@ -113,6 +113,7 @@ namespace IsZariskiLocalAtTarget
 
 /--
 `P` is local at the target if
+
 1. `P` respects isomorphisms.
 2. If `P` holds for `f : X ⟶ Y`, then `P` holds for `f ∣_ U` for any `U`.
 3. If `P` holds for `f ∣_ U` for an open cover `U` of `Y`, then `P` holds for `f`.
@@ -224,6 +225,7 @@ namespace IsZariskiLocalAtSource
 set_option backward.defeqAttrib.useBackward true in
 /--
 `P` is local at the source if
+
 1. `P` respects isomorphisms.
 2. If `P` holds for `f : X ⟶ Y`, then `P` holds for `U.ι ≫ f` for any `U`.
 3. If `P` holds for `U.ι ≫ f` for an open cover `U` of `X`, then `P` holds for `f`.
@@ -470,6 +472,7 @@ instance (P : AffineTargetMorphismProperty) [P.toProperty.RespectsIso] :
 `HasAffineProperty P Q` is a type class asserting that `P` is local at the target, and over affine
 schemes, it is equivalent to `Q : AffineTargetMorphismProperty`.
 To make the proofs easier, we state it instead as
+
 1. `Q` is local at the target
 2. `P f` if and only if `∀ U, Q (f ∣_ U)` ranging over all affine opens of the target of `f`.
 
