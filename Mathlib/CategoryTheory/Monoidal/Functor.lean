@@ -637,12 +637,6 @@ def commTensorRight (X : C) :
     F ⋙ tensorRight (F.obj X) ≅ tensorRight X ⋙ F :=
   NatIso.ofComponents (fun Y => μIso F Y X)
 
-variable {F} in
-/-- A functor that is isomorphic to a monoidal functor is monoidal. -/
-abbrev ofIso {G : C ⥤ D} (e : F ≅ G) : G.Monoidal where
-  toLaxMonoidal := .ofIso e
-  toOplaxMonoidal := .ofIso e
-
 end
 
 instance : (𝟭 C).Monoidal where
@@ -1392,7 +1386,7 @@ variable {C D}
 /--
 Auxiliary definition for `Functor.Monoidal.transport`
 -/
-@[simps!]
+@[simps!, deprecated "No replacement, see `Functor.Monoidal.transport`" (since := "2026-12-10")]
 def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMonoidal where
   εIso := εIso F ≪≫ i.app _
   μIso X Y := tensorIso (i.symm.app _) (i.symm.app _) ≪≫ μIso F X Y ≪≫ i.app _
@@ -1433,12 +1427,13 @@ def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMon
 Transport the structure of a monoidal functor along a natural isomorphism of functors.
 -/
 @[instance_reducible]
-def transport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.Monoidal :=
-  (coreMonoidalTransport i).toMonoidal
+def transport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.Monoidal where
+  toLaxMonoidal := .ofIso i
+  toOplaxMonoidal := .ofIso i
 
 @[reassoc]
 lemma transport_ε {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : letI := transport i
-    LaxMonoidal.ε G = LaxMonoidal.ε F ≫ i.hom.app (𝟙_ C) :=
+    LaxMonoidal.ε G = LaxMonoidal.ε F ≫ i.hom.app (𝟙_ C) := by
   rfl
 
 @[reassoc]
@@ -1455,7 +1450,7 @@ lemma transport_μ {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) (X Y : C) : letI :
 lemma transport_δ {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) (X Y : C) : letI := transport i
     OplaxMonoidal.δ G X Y =
       i.inv.app (X ⊗ Y) ≫ OplaxMonoidal.δ F X Y ≫ (i.hom.app X ⊗ₘ i.hom.app Y) :=
-  coreMonoidalTransport_μIso_inv _ _ _
+  rfl
 
 end Functor.Monoidal
 
