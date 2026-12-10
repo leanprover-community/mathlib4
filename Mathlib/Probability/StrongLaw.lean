@@ -356,9 +356,10 @@ theorem sum_variance_truncation_le {X : Ω → ℝ} (hint : Integrable X) (hnonn
       swap; · exact (continuous_const.mul continuous_id').intervalIntegrable _ _
       rw [intervalIntegral.integral_const_mul]
       norm_cast
-    _ ≤ 2 * 𝔼[X] := mul_le_mul_of_nonneg_left (by
+    _ ≤ 2 * 𝔼[X] := by
+      gcongr
       rw [← integral_truncation_eq_intervalIntegral_of_nonneg hint.1 hnonneg]
-      exact integral_truncation_le_integral_of_nonneg hint hnonneg) zero_le_two
+      exact integral_truncation_le_integral_of_nonneg hint hnonneg
 
 end MomentEstimates
 
@@ -485,7 +486,7 @@ theorem strong_law_aux2 {c : ℝ} (c_one : 1 < c) :
   obtain ⟨i, hi⟩ : ∃ i, v i < ε := ((tendsto_order.1 v_lim).2 ε εpos).exists
   filter_upwards [hω i] with n hn
   simp only [Real.norm_eq_abs, Nat.abs_cast]
-  exact hn.le.trans (mul_le_mul_of_nonneg_right hi.le (Nat.cast_nonneg _))
+  grw [hn, hi]
 
 include hint hident in
 /-- The expectation of the truncated version of `Xᵢ` behaves asymptotically like the whole
