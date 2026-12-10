@@ -127,7 +127,7 @@ section DiscreteMeasure
 lemma lintegral_discreteMeasure {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α}
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] (f : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂discreteMeasure p x = ∑' i, p i * f (x i) := by
-  rw [discreteMeasure, lintegral_sum_measure]
+  rw [discreteMeasure_def, lintegral_sum_measure]
   refine tsum_congr fun i ↦ ?_
   by_cases hi : p i = 0
   · simp [hi]

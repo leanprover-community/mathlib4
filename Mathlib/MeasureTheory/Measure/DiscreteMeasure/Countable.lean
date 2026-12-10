@@ -86,7 +86,7 @@ lemma isDiscreteMeasure_of_measure_compl_eq_zero : IsDiscreteMeasure μ := by
 
 lemma sFinite_of_countable : SFinite μ := by
   have : Countable C := hC.to_subtype
-  rw [eq_discreteMeasure_of_countable hC hCm hμ, discreteMeasure]
+  rw [eq_discreteMeasure_of_countable hC hCm hμ, discreteMeasure_def]
   infer_instance
 
 lemma measurableSingletonClass_nullMeasurableSpace_of_countable :
