@@ -5,9 +5,9 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.Tactic.PolynomialIrred.MulMod
+public meta import Mathlib.Tactic.PolynomialIrred.AdjoinRoot
 public meta import Mathlib.Util.Qq
-public import Mathlib.Tactic.PolynomialIrred.MulMod
+public import Mathlib.Tactic.PolynomialIrred.AdjoinRoot
 public import Mathlib.Tactic.Primality
 
 import Mathlib.Data.List.GetD
@@ -21,7 +21,7 @@ A primitive `f : ℤ[X]` of degree `n` is irreducible if Rabin's test shows it i
 prime `p` that does not divide its leading coefficient, by checking that `f` divides
 `X ^ p ^ n - X` and is coprime to `X ^ p ^ m - X` modulo `p` for every proper divisor `m` of `n`.
 `proveRabin` proves these facts for one `m` after another, each power `X ^ p ^ (m + 1)` from the
-one before it, and `RabinHelper.irreducible` concludes.
+one before it, and `RabinInvariant.irreducible` concludes.
 -/
 
 open Polynomial
@@ -34,24 +34,24 @@ variable {p n m : ℕ} {f : List ℤ} {g g' : List ℕ}
 
 /-- Modulo `p` and `f`, the power `X ^ p ^ m` is `g` and `X ^ p ^ j - X` is a unit for every
 divisor `j < m` of `n`. -/
-structure RabinHelper (p : ℕ) (f : List ℤ) (n m : ℕ) (g : List ℕ) : Prop where
+structure RabinInvariant (p : ℕ) (f : List ℤ) (n m : ℕ) (g : List ℕ) : Prop where
   pow_eq : adjoinRootMk p f [0, 1] ^ p ^ m = adjoinRootMk p f g
   isUnit ⦃j : ℕ⦄ (hj : j < m) (hjn : j ∣ n) :
     IsUnit (adjoinRootMk p f [0, 1] ^ p ^ j - adjoinRootMk p f [0, 1])
 
-theorem RabinHelper.zero (p : ℕ) (f : List ℤ) (n : ℕ) : RabinHelper p f n 0 [0, 1] :=
+theorem RabinInvariant.zero (p : ℕ) (f : List ℤ) (n : ℕ) : RabinInvariant p f n 0 [0, 1] :=
   ⟨by rw [pow_zero, pow_one], fun _ hj ↦ absurd hj (Nat.not_lt_zero _)⟩
 
-theorem RabinHelper.add_one (hm : RabinHelper p f n m g)
+theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
     (hg : adjoinRootMk p f g ^ p = adjoinRootMk p f g')
     (hu : m ∣ n → IsUnit (adjoinRootMk p f g - adjoinRootMk p f [0, 1])) :
-    RabinHelper p f n (m + 1) g' := by
+    RabinInvariant p f n (m + 1) g' := by
   refine ⟨by rw [pow_succ, pow_mul, hm.pow_eq, hg], fun j hj hjn ↦ ?_⟩
   rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
   · exact hm.isUnit hj hjn
   · exact hm.pow_eq ▸ hu hjn
 
-theorem RabinHelper.irreducible (h : RabinHelper p f n n g) (hp : p.Prime)
+theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
     (hprim : coeffGcd f = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
     (hn : f.length = n + 1) (hn0 : n ≠ 0)
     (hg : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f [0, 1]) :
@@ -93,28 +93,34 @@ open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- Proves `RabinHelper p f n n g'` for some `g'`, from the proof `hm` of
-`RabinHelper p f n m g` (`none` when some `X ^ p ^ j - X` is not a unit, in which case the
-polynomial is not irreducible modulo `p`). -/
-partial def proveRabinHelper {p : ℕ} (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ))
-    (hp : Q($p ≠ 0)) (n m : ℕ) (g : CoeffListLit) (hm : Q(RabinHelper $p $fQ $n $m $(g.lit))) :
-    MetaM (Option ((g : CoeffListLit) × Q(RabinHelper $p $fQ $n $n $(g.lit)))) := do
-  if m = n then
-    have hm : Q(RabinHelper $p $fQ $n $n $(g.lit)) := hm
-    return some ⟨g, hm⟩
+/-- The state of the loop after `m` rounds, with the power `X ^ p ^ m` as `g` and a proof of the
+invariant. -/
+structure RabinState (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) where
+  /-- The number of rounds done. -/
+  m : ℕ
+  /-- The coefficients of `X ^ p ^ m` modulo `p` and `f`. -/
+  g : CoeffListLit
+  /-- The proof of the invariant. -/
+  proof : Q(RabinInvariant $p $fQ $n $m $(g.lit))
+
+/-- The state before the first round. -/
+def RabinState.init (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) : RabinState p fQ n :=
+  ⟨0, ⟨[0, 1], q([0, 1])⟩, q(.zero _ _ _)⟩
+
+/-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not a
+unit, in which case the polynomial is not irreducible modulo `p`). -/
+def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ n) (b : ℕ)
+    (f : List (ZMod p)) (hp : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
+  let ⟨m, g, hm⟩ := s
   let hu : Q($m ∣ $n → IsUnit (adjoinRootMk $p $fQ $(g.lit) - adjoinRootMk $p $fQ [0, 1])) ←
     if m ∣ n then
-      let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.coeffs
-      have u := CoeffListLit.ofCoeffs (invMod f d)
-      let (quot, rem) := divMod (coeffMul u.coeffs d) f
-      unless rem == [1] do return none
-      have hmul := certifyMul b f fQ hp u g quot ⟨1 :: u.vals, q(1 :: $(u.lit))⟩
-      pure q(fun _ ↦ isUnit_adjoinRootMk_sub_of_mul_eq $hmul)
+      let some hu := proveIsUnitSubX? b f fQ hp g | return none
+      pure q(fun _ ↦ $hu)
     else
       let hd ← mkDecideProofQ q(¬ $m ∣ $n)
       pure q(fun hmn ↦ absurd hmn $hd)
   let ⟨g', hg⟩ := provePow b f fQ hp g p
-  proveRabinHelper b f fQ hp n (m + 1) g' q(($hm).add_one $hg $hu)
+  return some ⟨m + 1, g', q(($hm).add_one $hg $hu)⟩
 
 /-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when `l` is
 constant, `p` divides its leading coefficient or it is not irreducible modulo `p`). -/
@@ -132,11 +138,14 @@ def proveRabin (p : ℕ) (l : List ℤ) : MetaM (Option Q(Irreducible (ofCoeffLi
   -- Both sides of every product checked below have a value at `1` below `b`.
   have b : ℕ := 2 * (l.length * p) ^ 2
   have hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
-  let some ⟨g, h⟩ ← proveRabinHelper b f lQ hp0 n 0 ⟨[0, 1], q([0, 1])⟩ q(.zero _ _ _) |
-    return none
-  let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
-  unless rem.isEmpty do return none
-  have hg := certifyMul b f lQ hp0 g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
+  let mut s := RabinState.init p lQ n
+  for _ in 0...n do
+    let some s' ← s.next? b f hp0 | return none
+    s := s'
+  let ⟨_, g, h⟩ := s
+  -- After `n` rounds the state is at `m = n`.
+  have h : Q(RabinInvariant $p $lQ $n $n $(g.lit)) := h
+  let some hg := proveEqX? b f lQ hp0 g | return none
   let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
   have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
   let hn0 ← mkDecideProofQ q($n ≠ 0)

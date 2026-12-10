@@ -254,4 +254,25 @@ partial def provePow (g : CoeffListLit) (e : ℕ) :
       let ⟨w, hw⟩ := proveMul b f fQ hp z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
+/-- Proves that `g - X` is a unit modulo `p` and `f` (`none` when it is not), from its inverse
+`u` and the product `u * g = 1 + X * u`. -/
+def proveIsUnitSubX? (g : CoeffListLit) :
+    Option Q(IsUnit (adjoinRootMk $p $fQ $(g.lit) - adjoinRootMk $p $fQ [0, 1])) :=
+  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.coeffs
+  have u := CoeffListLit.ofCoeffs (invMod f d)
+  let (quot, rem) := divMod (coeffMul u.coeffs d) f
+  if rem == [1] then
+    have hmul := certifyMul b f fQ hp u g quot ⟨1 :: u.vals, q(1 :: $(u.lit))⟩
+    some q(isUnit_adjoinRootMk_sub_of_mul_eq $hmul)
+  else none
+
+/-- Proves that `g` is `X` modulo `p` and `f` (`none` when it is not), as the product
+`g * 1 = X`. -/
+def proveEqX? (g : CoeffListLit) :
+    Option Q((adjoinRootMk $p $fQ $(g.lit)) * (adjoinRootMk $p $fQ [1]) =
+      adjoinRootMk $p $fQ [0, 1]) :=
+  let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
+  if rem.isEmpty then some (certifyMul b f fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩)
+  else none
+
 end Mathlib.Tactic.PolynomialIrred

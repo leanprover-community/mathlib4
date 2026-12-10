@@ -7920,7 +7920,7 @@ public import Mathlib.Tactic.Peel
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.Polynomial.Core
 public import Mathlib.Tactic.PolynomialIrred
-public import Mathlib.Tactic.PolynomialIrred.MulMod
+public import Mathlib.Tactic.PolynomialIrred.AdjoinRoot
 public import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Polyrith
 public import Mathlib.Tactic.Positivity
