@@ -386,6 +386,16 @@ theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
     (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
   (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le ..)
 
+theorem card_le_cRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : (Fintype.card l : Cardinal) ≤ A.cRank :=
+  A.card_le_cRank_of_det_submatrix_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
+
+theorem card_le_eRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : ENat.card l ≤ A.eRank :=
+  A.card_le_eRank_of_det_submatrix_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
+
 theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
     [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
