@@ -60,24 +60,20 @@ for the inverse of `e`).
 * `IndepMatroid.ofFinitary` constructs an `IndepMatroid` whose associated `Matroid` is `Finitary`
   in the special case where independence of a set is determined only by that of its
   finite subsets. This construction uses Zorn's lemma.
-
 * `IndepMatroid.ofFinitaryCardAugment` is a variant of `IndepMatroid.ofFinitary` where the
   augmentation axiom resembles the finite augmentation axiom.
 * `IndepMatroid.ofBdd` constructs an `IndepMatroid` in the case where there is some known
   absolute upper bound on the size of an independent set. This uses the infinite version of
   the augmentation axiom; the corresponding `Matroid` is `RankFinite`.
-
 * `IndepMatroid.ofBddAugment` is the same as the above, but with a finite augmentation axiom.
 * `IndepMatroid.ofFinite` constructs an `IndepMatroid` from a finite ground set in terms of
   its independent sets.
 * `IndepMatroid.ofFinset` constructs an `IndepMatroid α` whose corresponding matroid is `Finitary`
   from an independence predicate on `Finset α`.
-
 * `Matroid.ofExistsMatroid` constructs a 'copy' of a matroid that is known only
   existentially, but whose independence predicate is known explicitly.
 * `Matroid.ofExistsFiniteIsBase` constructs a matroid from its bases, if it is known that one
   of them is finite. This gives a `RankFinite` matroid.
-
 * `Matroid.ofIsBaseOfFinite` constructs a `Finite` matroid from its bases.
 -/
 

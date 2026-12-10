@@ -40,7 +40,6 @@ See `Mathlib/MeasureTheory/Function/L1Space/AEEqFun.lean` for `L¹` space.
 
   See `mk_add_mk`, `neg_mk`, `mk_sub`, `smul_mk`,
   `coeFn_add`, `coeFn_neg`, `coeFn_sub`, `coeFn_smul`
-
 * The order structure of `L⁰` :
   `≤` can be defined in a similar way: `[f] ≤ [g]` if `f a ≤ g a` for almost all `a` in domain.
   And `α →ₘ β` inherits the preorder and partial order of `β`.

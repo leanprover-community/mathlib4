@@ -31,7 +31,6 @@ fibre `W x`), the construction produces a continuous linear map `V x →L[𝕜] 
   `V` is tensorial.
 * `TensorialAt.mkHom`: An operation on sections of `V` which is tensorial at `x` defines a
   continuous linear map out of `V x`.
-
 * `TensorialAt.mkHom₂`: An operation on sections of `V` and `V'` which is tensorial at `x` in both
   arguments defines a continuous bilinear map out of `V x` and `V' x`.
 -/

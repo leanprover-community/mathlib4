@@ -30,7 +30,6 @@ and prove two versions of the inverse function theorem:
 * `HasStrictFDerivAt.to_localInverse`: if `f` has an invertible derivative `f'` at `a` in the
   strict sense (`hf`), then `hf.localInverse f f' a` has derivative `f'.symm` at `f a` in the
   strict sense;
-
 * `HasStrictFDerivAt.to_local_left_inverse`: if `f` has an invertible derivative `f'` at `a` in
   the strict sense and `g` is locally left inverse to `f` near `a`, then `g` has derivative
   `f'.symm` at `f a` in the strict sense.

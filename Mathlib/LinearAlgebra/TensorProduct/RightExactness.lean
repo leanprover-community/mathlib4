@@ -64,7 +64,6 @@ to compute some kernels.
   from the other.
   However, this approach will lead to different isomorphisms,
   and it is not quicker.
-
 * The proofs of `Ideal.map_includeLeft_eq` and `Ideal.map_includeRight_eq`
   could be easier if `I ⊗[R] B` was naturally an `A ⊗[R] B` module,
   and the map to `A ⊗[R] B` was known to be linear.

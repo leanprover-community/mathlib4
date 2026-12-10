@@ -28,7 +28,6 @@ relations and morphisms for rings and semirings
   `RingCon.comapQuotientEquivRangeₐ` : the second isomorphism theorem
   for semirings (using `RingHom.rangeS`), rings (using `RingHom.range`)
   and algebras (using `AlgHom.range`).
-
 * `RingCon.quotientQuotientEquivQuotient`, `RingCon.quotientQuotientEquivQuotientₐ` :
   the third isomorphism theorem for semirings (or rings) and algebras
 

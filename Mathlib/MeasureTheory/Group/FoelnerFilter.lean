@@ -33,12 +33,10 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 * `IsFoelner.amenable` : If there exists a non-trivial Følner filter with respect to some
   group `G` acting on a measure space `X`, then there exists a `G`-invariant finitely additive
   probability measure on `X`.
-
 * `isFoelner_iff_tendsto` : A sequence of sets is Følner if and only if it tends to the
   maximal Følner filter.
   The attribute "maximal" of the latter comes from the direct implication of this theorem :
   if `IsFoelner G μ l F` then the push-forward filter `map F l ≤ maxFoelner G μ`.
-
 * `amenable_of_maxFoelner_neBot` : If the maximal Følner filter is non-trivial,
   then there exists a `G`-invariant finitely additive probability measure on `X`.
 

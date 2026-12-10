@@ -21,7 +21,6 @@ In this file we prove simple properties of `Nat.iterate f n` a.k.a. `f^[n]`:
 * `LeftInverse.iterate`, `RightInverse.iterate`, `Commute.iterate_left`, `Commute.iterate_right`,
   `Commute.iterate_iterate`:
   some properties of pairs of functions survive under iterations
-
 * `iterate_fixed`, `Function.Semiconj.iterate_*`, `Function.Semiconj₂.iterate`:
   if `f` fixes a point (resp., semiconjugates unary/binary operations), then so does `f^[n]`.
 -/

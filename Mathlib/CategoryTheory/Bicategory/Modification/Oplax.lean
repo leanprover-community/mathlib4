@@ -28,14 +28,12 @@ Given two oplax functors `F` and `G`, we define:
   between `F` and `G`, where composition is given by vertical composition. Note that this a scoped
   instance in the `Oplax.LaxTrans` namespace, so you need to run `open scoped Oplax.LaxTrans`
   to access it.
-
 * `OplaxTrans.Modification η θ`: modifications between oplax transformations `η` and `θ` between
   `F` and `G`.
 * `OplaxTrans.homCategory F G`: the category structure on the oplax transformations
   between `F` and `G`, where composition is given by vertical composition. Note that this a scoped
   instance in the `Oplax.OplaxTrans` namespace, so you need to run `open scoped Oplax.OplaxTrans`
   to access it.
-
 * `StrongTrans.Modification η θ`: modifications between strong transformations `η` and `θ` between
   `F` and `G`.
 * `StrongTrans.homCategory F G`: the category structure on the strong transformations

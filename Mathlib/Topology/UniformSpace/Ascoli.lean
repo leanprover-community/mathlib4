@@ -41,11 +41,9 @@ a family of compact subsets of `X`, and `α` is a uniform space.
   one would rarely work with `X →ᵤ[𝔖] α` directly, so we need to provide API for bringing back the
   statements to various other types, such as `C(X, Y)` or `E →L[𝕜] F`. To counteract this, all
   statements (as well as most proofs!) are documented quite thoroughly.
-
 * A lot of statements assume `∀ K ∈ 𝔖, EquicontinuousOn F K` instead of the more natural
   `EquicontinuousOn F (⋃₀ 𝔖)`. This is in order to keep the most generality, as the first statement
   is strictly weaker.
-
 * In Bourbaki, the usual Arzela-Ascoli compactness theorem follows from a similar total boundedness
   result. Here we go directly for the compactness result, which is the most useful in practice, but
   this will be an easy addition/refactor if we ever need it.

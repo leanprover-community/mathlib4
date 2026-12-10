@@ -234,7 +234,6 @@ def elabChoose (nondep : Bool) (h : Option Expr) :
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
-
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get

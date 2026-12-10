@@ -28,7 +28,6 @@ We also prove the following facts.
   refinement with sets in a given collection of filter bases of `𝓝 x`, `x : X`, see
   `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis`. For example, in a proper metric space
   every open covering `⋃ i, s i` admits a refinement `⋃ i, Metric.ball (c i) (r i)`.
-
 * Every paracompact Hausdorff space is normal. This statement is not an instance to avoid loops in
   the instance graph.
 * Every `EMetricSpace` is a paracompact space, see instance `EMetric.instParacompactSpace` in

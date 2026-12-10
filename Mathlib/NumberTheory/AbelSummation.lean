@@ -22,7 +22,6 @@ We prove several versions of Abel's summation formula.
   (nonnegative) reals `a` and `b`.
 * `sum_mul_eq_sub_integral_mul`: a specialized version of `sum_mul_eq_sub_sub_integral_mul` for
   the case `a = 0`.
-
 * `sum_mul_eq_sub_integral_mul₀`: a specialized version of `sum_mul_eq_sub_integral_mul` for
   when the first coefficient of the sequence is `0`. This is useful for `ArithmeticFunction`.
 

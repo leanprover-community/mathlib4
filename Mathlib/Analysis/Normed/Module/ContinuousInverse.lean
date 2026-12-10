@@ -40,7 +40,6 @@ This concept is used to give an equivalent definition of immersions and submersi
 * `ContinuousLinearMap.HasLeftInverse.of_injective_of_isClosed_range_of_closedComplement_range`:
   if `f` is injective and has closed range with a closed complement, it admits a continuous left
   inverse
-
 * `ContinuousLinearEquiv.hasLeftInverse` and `ContinuousLinearEquiv.hasRightInverse`:
   a continuous linear equivalence admits a continuous left (resp. right) inverse
 * `ContinuousLinearMap.HasLeftInverse.comp`, `ContinuousLinearMap.HasRightInverse.comp`:

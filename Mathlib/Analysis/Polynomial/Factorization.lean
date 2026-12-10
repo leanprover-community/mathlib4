@@ -16,7 +16,6 @@ This file contains two main results:
 * `Polynomial.IsMonicOfDegree.eq_mul_isMonicOfDegree_one_isMonicOfDegree`
   shows that a monic polynomial of positive degree over an algebraically closed field
   can be written as a monic polynomial of degree 1 times another monic factor.
-
 * `Polynomial.IsMonicOfDegree.eq_mul_isMonicOfDegree_two_isMonicOfDegree`
   shows that a monic polynomial of degree at least two over `ℝ` can be written as
   a monic polynomial of degree two times another monic factor.

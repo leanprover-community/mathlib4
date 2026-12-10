@@ -25,7 +25,6 @@ mixed space that is a fundamental domain for the action of `(𝓞 K)ˣ` modulo t
   by multiplication by a nonzero real number, see `smul_mem_of_mem`, that is also a fundamental
   domain for the action of `(𝓞 K)ˣ` modulo torsion, see `exists_unit_smul_mem` and
   `torsion_unit_smul_mem_of_mem`.
-
 * `NumberField.mixedEmbedding.fundamentalCone.idealSet`: for `J` an integral ideal, the intersection
   between the fundamental cone and the `idealLattice` defined by the image of `J`.
 * `NumberField.mixedEmbedding.fundamentalCone.idealSetEquivNorm`: for `J` an integral ideal and `n`

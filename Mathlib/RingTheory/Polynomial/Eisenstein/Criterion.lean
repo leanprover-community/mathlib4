@@ -46,7 +46,6 @@ There are two obstructions, though :
 * Usually, one will only obtain irreducibility in `F[X]`, where `F` is the field
   of fractions of `R`. (If `R` is a UFD, this will be close to what is wanted,
   but not in general.)
-
 * The mod `P ^ 2` hypothesis will have to be rephrased to a condition
   in the second symbolic power of `P`. When `P` is a maximal ideal,
   that symbolic power coincides with `P ^ 2`, but not in general.

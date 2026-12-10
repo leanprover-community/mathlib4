@@ -27,7 +27,6 @@ with respect to the neighbourhood filter `𝓝 x`.
   `A : set X`, build a new predicate on germs `restrictGermPredicate P A` such that
   `(∀ x, RestrictGermPredicate P A x f) ↔ ∀ᶠ x near A, P x f`;
   `forall_restrictGermPredicate_iff` is this equivalence.
-
 * `Filter.Germ.sliceLeft, sliceRight`: map the germ of functions `X × Y → Z` at `p = (x,y) ∈ X × Y`
   to the corresponding germ of functions `X → Z` at `x ∈ X` resp. `Y → Z` at `y ∈ Y`.
 * `eq_of_germ_isConstant`: if each germ of `f : X → Y` is constant and `X` is pre-connected,

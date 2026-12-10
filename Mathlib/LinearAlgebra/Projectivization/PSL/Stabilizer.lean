@@ -18,7 +18,6 @@ showing it has an Iwasawa structure.
 * `Matrix.SpecialLinearGroup.lineStab` : the unipotent radical attached to a subspace `L ⊆ ι → F`
   defined as the subgroup of `SL ι F` consisting of matrices `A` such that `A - 1`
   sends every vector into `L`.
-
 * `PSL.iwasawaT` : the candidate family of subgroups for the Iwasawa structure on
   `PSL ι F` acting on the projective space `ℙ F (ι → F)` from `Matrix.SpecialLinearGroup.lineStab`.
 -/

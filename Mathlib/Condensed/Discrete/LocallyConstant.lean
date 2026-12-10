@@ -41,7 +41,6 @@ naturality proofs in this file (both lemmas are in the `CompHausLike.LocallyCons
   inclusion map `ιᵢ : Sᵢ ⟶ S`, `X(ιᵢ)(x) = X(ιᵢ)(y)`.
   Here it is important that we set everything up in such a way that the `Sᵢ` are literally subtypes
   of `S`.
-
 * `incl_of_counitAppApp`: given  `S`, `Y` and `f : LocallyConstant S Y(*)` like above, we have
   `Y(ιᵢ)(ε_{S, Y}(f)) = gᵢ(yᵢ)` where `ε` denotes the counit and the other notation is like above.
 

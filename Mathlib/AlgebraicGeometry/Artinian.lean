@@ -27,7 +27,6 @@ We define and prove basic properties about Artinian and locally Artinian Schemes
   locally Artinian if and only if it is LocallyNoetherian and it has the discrete topology.
 * `AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology`: A scheme is Artinian
   if and only if it is Noetherian and has the discrete topology.
-
 * `AlgebraicGeometry.IsArtinianScheme.finite`: An Artinian scheme is finite.
 * `AlgebraicGeometry.Scheme.isArtinianScheme_Spec`: A commutative ring R is Artinian if and only if
   Spec R is Artinian.

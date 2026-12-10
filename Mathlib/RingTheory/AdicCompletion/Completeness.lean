@@ -30,7 +30,6 @@ when the ideal `I` is finitely generated.
   of the evaluation map `eval I M n` when `I` is finitely generated.
 * `AdicCompletion.isAdicComplete`: `AdicCompletion I M` is `I`-adically complete if `I` is
   finitely generated.
-
 * `MvPowerSeries.isAdicComplete`: Multivariate power series is adic complete with respect to
   the ideal spanned by all variables when the index is finite.
 -/

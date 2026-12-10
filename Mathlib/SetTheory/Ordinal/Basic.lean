@@ -36,7 +36,6 @@ initial segment (or, equivalently, in any way). This total order is well founded
   and so that the omega function can be named `Ordinal.omega`. This definition is universe
   polymorphic: `Ordinal.omega0.{u} : Ordinal.{u}` (contrast with `ℕ : Type`, which lives in
   a specific universe). In some cases the universe level has to be given explicitly.
-
 * `o₁ + o₂` is the order on the disjoint union of `o₁` and `o₂` obtained by declaring that
   every element of `o₁` is smaller than every element of `o₂`.
   The main properties of addition (and the other operations on ordinals) are stated and proved in

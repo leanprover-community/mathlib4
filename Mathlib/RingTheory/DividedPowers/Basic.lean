@@ -58,7 +58,6 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
   but several ideals of the same ring might be considered.
   Without any explicit mention of the ideal, it is not clear whether such structures
   should be provided as instances.
-
 * We do not provide any notation such as `a ^[n]` for `dpow a n`.
 -/
 

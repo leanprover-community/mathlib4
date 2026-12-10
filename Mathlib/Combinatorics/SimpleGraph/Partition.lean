@@ -30,7 +30,6 @@ graph colorings and back is the identity.
   (a partition with at most `n` parts).
 * `SimpleGraph.Partitionable n` is whether a given graph is `n`-partite.
 * `SimpleGraph.Partition.toColoring` creates colorings from partitions.
-
 * `SimpleGraph.Coloring.toPartition` creates partitions from colorings.
 
 ## Main statements

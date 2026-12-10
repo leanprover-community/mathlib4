@@ -24,16 +24,13 @@ In what follows, `V` is assumed to be a free `R`-module.
   if an endomorphism `f : V →ₗ[R] V` commutes with every elementary transvection
   (in a given basis), then it is a homothety with central ratio.
   (Assumes that the basis is provided and has a non trivial set of indices.)
-
 * `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`:
   over a commutative ring `R` which is a domain, an endomorphism `f : V →ₗ[R] V`
   of a free module such that `v` and `f v` are not linearly independent,
   for all `v : V`, is a homothety.
-
 * `LinearMap.exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent`:
   a variant that does not assume that `R` is commutative.
   Then the homothety has central ratio.
-
 * `LinearMap.exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis`:
   a variant that does not assume that `R` has the strong rank condition,
   but requires a basis.
