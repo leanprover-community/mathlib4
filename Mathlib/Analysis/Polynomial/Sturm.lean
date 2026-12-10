@@ -152,7 +152,7 @@ theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab
 /-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
 the number at `b`. -/
-theorem sturm {a b : ℝ} {p : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+theorem card_roots_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     #{ x ∈ p.roots.toFinset | x ∈ Ioo a b } =
       (sturmSignVariations p (derivative p) (sign ∘ eval a) : ℤ) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
