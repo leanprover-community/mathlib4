@@ -74,7 +74,7 @@ theorem subsingleton_of_finrank_eq_one [Module.Free R V] (d1 : Module.finrank R 
       (LinearMap.det_eq_one_iff_eq_id_of_finrank_eq_one d1 _).mp <| by
         rw [← LinearEquiv.coe_det, w.prop, Units.val_one]
     ext x
-    simp [← LinearEquiv.coe_coe, this]
+    simp [← LinearEquiv.coe_toLinearMap, this]
 
 end rankOne
 

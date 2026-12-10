@@ -49,6 +49,8 @@ public section
 
 open NumberField
 
+open scoped QuadraticAlgebra
+
 namespace NumberField.QuadraticField
 
 /-- If the ring of integers of `K` is `QuadraticAlgebra ℤ a b`, then the discriminant

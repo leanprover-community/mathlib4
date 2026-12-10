@@ -751,8 +751,9 @@ variable {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S']
 theorem IsUnramifiedIn.of_algEquiv (e : S ≃ₐ[R] S') {𝔭 : Ideal R}
     (h : Algebra.IsUnramifiedIn S 𝔭) : Algebra.IsUnramifiedIn S' 𝔭 := by
   intro 𝔔 _ hlo
-  have : IsUnramifiedAt R (𝔔.comap e) := h _ inferInstance inferInstance
-  exact FormallyUnramified.of_equiv (Localization.localAlgEquiv (𝔔.comap e) 𝔔 e rfl)
+  have : IsUnramifiedAt R (𝔔.comap (e : S →ₐ[R] S')) := h _ inferInstance inferInstance
+  exact FormallyUnramified.of_equiv <|
+    Localization.localAlgEquiv (𝔔.comap (e : S →ₐ[R] S')) 𝔔 e rfl
 
 /-- Unramifiedness descends to the bottom of a tower `R → S → T`: if a prime `𝔭` of `R` is
 unramified in the top ring `T`, then it is unramified in the intermediate ring `S`. This is the

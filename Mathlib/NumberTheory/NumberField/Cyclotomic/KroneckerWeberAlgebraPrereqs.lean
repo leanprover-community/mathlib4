@@ -236,9 +236,9 @@ open NumberField
 @[simps]
 def Ideal.mapEquiv {R S F : Type*} [CommSemiring R] [CommSemiring S] [EquivLike F R S]
     [RingHomClass F R S] (e : F) : Ideal R ≃+* Ideal S where
-  toFun := Ideal.map e
-  invFun := Ideal.comap e
-  __ := Ideal.mapHom e
+  toFun := Ideal.map (e : R →+* S)
+  invFun := Ideal.comap (e : R →+* S)
+  __ := Ideal.mapHom (e : R →+* S)
   left_inv _ := by simpa using comap_map_of_bijective _ (EquivLike.bijective e)
   right_inv _ := by simpa using Ideal.map_comap_of_surjective _ (EquivLike.surjective e) _
 
@@ -285,50 +285,13 @@ theorem Ideal.pointwise_smul_def' {M R : Type*} [Group M] [CommSemiring R] [MulS
     {a : M} (S : Ideal R) :
     a • S = mapEquiv (MulSemiringAction.toRingEquiv M R a) S := rfl
 
-/-- Let `w` be a prime of `S` above a nonzero prime `v` of `R`. The multiplicity of `w` in the
-extension of an ideal `I` is the ramification index of `w` times the multiplicity of `v` in `I`. -/
-theorem Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx_mul' {R : Type*} [CommRing R]
-    {S : Type*} [CommRing S] [Algebra R S] [IsDedekindDomain S] [IsDedekindDomain R]
-    [FaithfulSMul R S] {v : Ideal R} {w : Ideal S} (I : Ideal R) (hv : v ≠ ⊥) [w.IsPrime]
-    (hw : w ≠ ⊥) [w.LiesOver v] :
-    emultiplicity w (map (algebraMap R S) I) = w.ramificationIdx R * emultiplicity v I := by
-  have := isPrime_of_liesOver w v
-  rw [← Ideal.ramificationIdx'_eq_ramificationIdx v w hv]
-  by_cases hI : I = ⊥
-  · rw [hI, map_bot, ← zero_eq_bot, ← zero_eq_bot, emultiplicity_zero_right,
-    emultiplicity_zero_right, ENat.mul_top]
-    simp only [ne_eq, Nat.cast_eq_zero]
-    apply ramificationIdx'_ne_zero (map_ne_bot_of_ne_bot hv) ‹_›
-    rw [map_le_iff_le_comap, over_def w v]
-  · exact emultiplicity_map_eq_ramificationIdx'_mul hI
-      (irreducible_iff_prime.mpr ((prime_iff_isPrime hv).mpr ‹_›))
-      (irreducible_iff_prime.mpr ((prime_iff_isPrime hw).mpr ‹_›)) hw
-
-/-- Version of `Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx_mul'` for
-`multiplicity`. -/
-theorem Ideal.IsDedekindDomain.multiplicity_map_eq_ramificationIdx_mul {R : Type*} [CommRing R]
-    {S : Type*} [CommRing S] [Algebra R S] [IsDedekindDomain S] [IsDedekindDomain R]
-    [FaithfulSMul R S] {v : Ideal R} {w : Ideal S} (I : Ideal R) (hv : v ≠ ⊥) [w.IsPrime]
-    (hw : w ≠ ⊥) [w.LiesOver v] :
-    multiplicity w (map (algebraMap R S) I) = w.ramificationIdx R * multiplicity v I := by
-  by_cases hI : I = ⊥
-  · simp [hI]
-  have := isPrime_of_liesOver w v
-  have h := emultiplicity_map_eq_ramificationIdx_mul' I hv hw
-  rw [(FiniteMultiplicity.of_not_isUnit (isUnit_iff.not.mpr IsPrime.ne_top')
-      (map_ne_bot_of_ne_bot hI)).emultiplicity_eq_multiplicity,
-    (FiniteMultiplicity.of_not_isUnit (isUnit_iff.not.mpr IsPrime.ne_top')
-      hI).emultiplicity_eq_multiplicity] at h
-  exact mod_cast h
-
 /-- Version of `Ideal.IsDedekindDomain.multiplicity_map_eq_ramificationIdx_mul` with the prime
 below `w` written as `under R w`. -/
 theorem Ideal.IsDedekindDomain.ramificationIdx_mul_multiplicity_under_eq {R : Type*} [CommRing R]
     {S : Type*} [CommRing S] [Algebra R S] [IsDedekindDomain S] [IsDedekindDomain R]
-    [FaithfulSMul R S] [Algebra.IsIntegral R S] {w : Ideal S} [w.IsPrime] (hw : w ≠ ⊥)
-    {I : Ideal R} :
+    {w : Ideal S} [w.IsPrime] (hw : w ≠ ⊥) {I : Ideal R} :
     w.ramificationIdx R * multiplicity (under R w) I = multiplicity w (map (algebraMap R S) I) :=
-  (multiplicity_map_eq_ramificationIdx_mul I (under_ne_bot R hw) hw).symm
+  (multiplicity_map_eq_ramificationIdx_mul (under R w) w hw I).symm
 
 open Pointwise in
 /-- The image of an ideal under a group element is `⊥` if and only if the ideal is `⊥`. -/
@@ -611,7 +574,7 @@ theorem FractionalIdeal.count_coe_eq_multiplicity (J : Ideal R) :
   obtain rfl | hJ := eq_or_ne J 0
   · simp [FractionalIdeal.count_zero]
   rw [count_coeIdeal K v hJ, Ideal.count_associates_factors_eq hJ v.isPrime v.ne_bot,
-    count_normalizedFactors_eq_multiplicity hJ]
+    Ideal.count_normalizedFactors_eq_multiplicity]
 
 /-- The `v`-adic valuation of `I * J⁻¹`, for nonzero ideals `I` and `J`, is the difference of the
 multiplicities of `v` in `I` and `J`. -/
@@ -699,9 +662,8 @@ divided by the image of its denominator. -/
 theorem FractionalIdeal.ringEquivOfRingEquiv_eq_map_num_mul_inv [IsDomain R] (f : R ≃+* S)
     (I : FractionalIdeal R⁰ K) :
     ringEquivOfRingEquiv K L f I =
-      (I.num.map f) * (Ideal.span {f I.den} : FractionalIdeal S⁰ L)⁻¹ := by
-  rw [ringEquivOfRingEquiv_eq_extended, extended_eq_map_num_mul_inv, Ideal.map_coe,
-    RingEquiv.coe_toRingHom]
+      (I.num.map (f : R →+* S)) * (Ideal.span {f I.den} : FractionalIdeal S⁰ L)⁻¹ := by
+  rw [ringEquivOfRingEquiv_eq_extended, extended_eq_map_num_mul_inv, RingHom.coe_coe]
 
 /-- The valuation of `ringEquivOfRingEquiv K L f I` at the image of `v` is the valuation of `I`
 at `v`. -/
@@ -712,7 +674,8 @@ theorem FractionalIdeal.count_ringEquivOfRingEquiv [IsDedekindDomain R] (f : R �
   · simp [hI, count_zero]
   rw [ringEquivOfRingEquiv_eq_map_num_mul_inv, ← Ideal.mapEquiv_apply, count_mul, count_inv,
     count_coe_eq_multiplicity, count_coe_eq_multiplicity, equivOfRingEquiv_apply_asIdeal,
-    ← Set.image_singleton, ← Ideal.map_span, ← Ideal.mapEquiv_apply, ← Ideal.mapEquiv_apply,
+    ← Set.image_singleton, ← RingHom.coe_coe f, ← Ideal.map_span, ← Ideal.mapEquiv_apply,
+    ← Ideal.mapEquiv_apply,
     multiplicity_map_eq, multiplicity_map_eq, Int.add_neg_eq_sub,
     ← count_eq_multiplicity_num_sub _ _ hI]
   · rw [coeIdeal_ne_zero, ne_eq, Ideal.mapEquiv_eq_bot_iff]
