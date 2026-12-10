@@ -537,13 +537,13 @@ def test_config : IO Unit := do
       "Mathlib.C 6eb0234ca88bfc3d.ltar")
     let default := toString [top, b, c]
     assertEq "a checkout without the file has the pinned hashes" default (← hashesOf none)
-    for config in ["{}", "{\"generation\": 5}", "{\"moduleRoots\": [\"Mathlib\", \"Other\"]}",
+    for config in ["{}", "{\"rootHashGeneration\": 5}", "{\"moduleRoots\": [\"Mathlib\", \"Other\"]}",
         "{\"rootHashFiles\": [\"lakefile.lean\", \"lean-toolchain\", \"lake-manifest.json\"]}"] do
       assertEq s!"{config} gives the same hashes" default (← hashesOf config)
     let changed (hashes : String) (entries : List String) : Bool :=
       entries.all fun entry => (hashes.splitOn entry).length == 1
     assertTrue "another generation changes every hash"
-      (changed (← hashesOf "{\"generation\": 6}") [top, b, c])
+      (changed (← hashesOf "{\"rootHashGeneration\": 6}") [top, b, c])
     assertTrue "another list of root hash files changes every hash"
       (changed (← hashesOf "{\"rootHashFiles\": [\"lean-toolchain\"]}") [top, b, c])
     assertTrue "a copy of a root hash file at another path changes every hash"
@@ -594,8 +594,8 @@ def test_config : IO Unit := do
     let withNone ← loadError none
     assertTrue "cache fails on a checkout without the file, and shows every change"
       (has withNone "  * CI uploads to bucket A." && has withNone "  * CI reads index B.")
-    for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibility\": \"1\"}", "{\"generation\": \"6\"}", "{\"generation\": -1}",
-        "{\"generation\": 6, \"scheme\": \"x\"}", "{\"moduleRoots\": [\"Mathlib.B\"]}",
+    for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibility\": \"1\"}", "{\"rootHashGeneration\": \"6\"}", "{\"rootHashGeneration\": -1}",
+        "{\"rootHashGeneration\": 6, \"scheme\": \"x\"}", "{\"moduleRoots\": [\"Mathlib.B\"]}",
         "{\"rootHashFiles\": [\"../lean-toolchain\"]}", "{\"rootHashFiles\": [\"/etc/hostname\"]}",
         "{\"buildFiles\": []}",
         "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"olean\", \"required\": true}]}",

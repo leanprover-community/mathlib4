@@ -1,6 +1,6 @@
 {
   "compatibility": 0,
-  "generation": 5,
+  "rootHashGeneration": 5,
   "moduleRoots": [
     "Mathlib",
     "Batteries",

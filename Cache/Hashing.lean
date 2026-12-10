@@ -72,7 +72,7 @@ def getRootHash (config : Config) : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
   let hashes ← config.rootHashFiles.toList.mapM fun (path : String) =>
     hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
-  return hash (config.generation :: hashes ++ config.listsHash?.toList)
+  return hash (config.rootHashGeneration :: hashes ++ config.listsHash?.toList)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash of `mod`.

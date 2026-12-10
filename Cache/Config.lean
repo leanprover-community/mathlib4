@@ -29,7 +29,7 @@ keep the hashes of another checkout and change what they cover.
 The file is a JSON object. Every field is optional:
 
 * `compatibility`: a natural number. See `requiredChanges`.
-* `generation`: a natural number. See `Config.generation`.
+* `rootHashGeneration`: a natural number. See `Config.rootHashGeneration`.
 * `moduleRoots`: an array of module names without a dot. See `Config.moduleRoots`.
 * `rootHashFiles`: an array of paths relative to the checkout, with `/` between the
   components. See `Config.rootHashFiles`.
@@ -95,7 +95,7 @@ structure Config where
   A number in the root hash. A new number gives a new name to every `.ltar` file. Change it
   when the `.ltar` files in the cache are wrong and no other input of the root hash changes.
   -/
-  generation : UInt64 := 5
+  rootHashGeneration : UInt64 := 5
   /--
   The roots of the modules in the Mathlib cache. A module is in the cache when the first
   component of its name is in this array. The hash of a module mixes the hashes of the modules
@@ -222,7 +222,7 @@ private def parseBuildFile (json : Json) : Except String BuildFile := do
 /-- The configuration in the JSON value `json` (see the module documentation). -/
 def ofJson (json : Json) : Except String Config := do
   let obj ← getFields json
-    ["compatibility", "generation", "moduleRoots", "rootHashFiles", "buildFiles"]
+    ["compatibility", "rootHashGeneration", "moduleRoots", "rootHashFiles", "buildFiles"]
   let field {α} (key : String) (default : α) (parse : Json → Except String α) :
       Except String α :=
     match obj.get? key with
@@ -236,7 +236,8 @@ def ofJson (json : Json) : Except String Config := do
     throw "field `buildFiles`: the first build file is not the required `trace` file in `lib`"
   return {
     compatibility := ← field "compatibility" default.compatibility (·.getNat?)
-    generation := ← field "generation" default.generation parseGeneration
+    rootHashGeneration := ←
+      field "rootHashGeneration" default.rootHashGeneration parseGeneration
     moduleRoots := ← field "moduleRoots" default.moduleRoots (array parseModuleRoot)
     rootHashFiles := ← field "rootHashFiles" default.rootHashFiles (array parseRootHashFile)
     buildFiles }
