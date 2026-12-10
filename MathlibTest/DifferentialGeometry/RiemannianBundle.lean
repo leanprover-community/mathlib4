@@ -62,7 +62,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-set_option maxHeartbeats 1000 in -- uses about 320 as of 2026-12-11
+set_option maxHeartbeats 1000 in -- uses about 320 as of 2026-12-10
 example : IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x) := inferInstance
 
 end Speed
