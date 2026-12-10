@@ -65,7 +65,7 @@ end DivisionSemiring
 
 section
 
-variable {R M : Type*} [Preorder R] [PartialOrder M] [IsDiscreteOrder M]
+variable {R M : Type*} [Preorder R] [Preorder M] [IsDiscreteOrder M]
 
 instance (priority := low) IsDiscreteOrder.toPosSMulMono
     [Zero R] [SMul R M] : PosSMulMono R M where
