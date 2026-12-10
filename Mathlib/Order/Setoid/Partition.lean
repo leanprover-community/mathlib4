@@ -14,6 +14,7 @@ import Mathlib.Data.Set.Finite.Range
 
 This file comprises properties of equivalence relations viewed as partitions.
 There are two implementations of partitions here:
+
 * A collection `c : Set (Set α)` of sets is a partition of `α` if `∅ ∉ c` and each element `a : α`
   belongs to a unique set `b ∈ c`. This is expressed as `IsPartition c`
 * An indexed partition is a map `s : ι → Set α` whose image is a partition. This is
@@ -36,7 +37,6 @@ setoid, equivalence, iseqv, relation, equivalence relation, partition, equivalen
 -/
 
 @[expose] public section
-
 
 namespace Setoid
 
@@ -436,18 +436,18 @@ theorem out_proj (x : α) : hs.out (hs.proj x) = hs.some (hs.index x) :=
 
 /-- The indices of `Quotient.out` and `IndexedPartition.out` are equal. -/
 theorem index_out (x : hs.Quotient) : hs.index x.out = hs.index (hs.out x) :=
-  Quotient.inductionOn' x fun x => (Setoid.ker_apply_mk_out x).trans (hs.index_some _).symm
+  Quotient.inductionOn x fun x => (Setoid.ker_apply_mk_out x).trans (hs.index_some _).symm
 
 /-- This lemma is analogous to `Quotient.out_eq'`. -/
 @[simp]
 theorem proj_out (x : hs.Quotient) : hs.proj (hs.out x) = x :=
-  Quotient.inductionOn' x fun x => Quotient.sound' <| hs.some_index x
+  Quotient.inductionOn x fun x => Quotient.sound' <| hs.some_index x
 
 theorem class_of {x : α} : Set.ofPred (hs.setoid x) = s (hs.index x) :=
   Set.ext fun _y => eq_comm.trans hs.mem_iff_index_eq.symm
 
 theorem proj_fiber (x : hs.Quotient) : hs.proj ⁻¹' {x} = s (hs.equivQuotient.symm x) :=
-  Quotient.inductionOn' x fun x => by
+  Quotient.inductionOn x fun x => by
     ext y
     simp only [Set.mem_preimage, hs.mem_iff_index_eq]
     exact Quotient.eq''

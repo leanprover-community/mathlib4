@@ -52,7 +52,6 @@ diamonds, as `Fintype` carries data.
 
 @[expose] public section
 
-
 variable {K : Type*} {R : Type*}
 
 local notation "q" => Fintype.card K
@@ -274,6 +273,7 @@ lemma isPrimePow_card : IsPrimePow (Fintype.card K) := by
   obtain ⟨p, _, n, hp, hn⟩ := card' K
   exact ⟨p, n, Nat.prime_iff.mp hp, n.prop, hn.symm⟩
 
+@[deprecated Nat.cast_card_eq_zero +typeChanged (since := "2026-12-02")]
 theorem cast_card_eq_zero : (q : K) = 0 := by
   simp
 
@@ -289,7 +289,7 @@ theorem forall_pow_eq_one_iff (i : ℕ) : (∀ x : Kˣ, x ^ i = 1) ↔ q - 1 ∣
     rw [← pow_mul, mul_comm, pow_mul, h, one_pow]
 
 /-- The sum of `x ^ i` as `x` ranges over the units of a finite field of cardinality `q`
-is equal to `0` unless `(q - 1) ∣ i`, in which case the sum is `-1`. -/
+is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
 theorem sum_pow_units [DecidableEq K] (i : ℕ) :
     (∑ x : Kˣ, (x ^ i : K)) = if q - 1 ∣ i then -1 else 0 := by
   let φ : Kˣ →* K :=
@@ -304,34 +304,33 @@ theorem sum_pow_units [DecidableEq K] (i : ℕ) :
           split_ifs; swap
           · exact Nat.cast_zero
           · rw [Fintype.card_units, Nat.cast_sub,
-              cast_card_eq_zero, Nat.cast_one, zero_sub]
+              Nat.cast_card_eq_zero K, Nat.cast_one, zero_sub]
             show 1 ≤ q; exact Fintype.card_pos_iff.mpr ⟨0⟩
         rw [← forall_pow_eq_one_iff, DFunLike.ext_iff]
         apply forall_congr'; intro x; simp [φ, Units.ext_iff]
 
-/-- The sum of `x ^ i`, with `i ≠ 0`, as `x` ranges over a finite field of cardinality `q`
+/-- For `i ≠ 0`, the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
 is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
 theorem sum_pow_of_ne_zero (i : ℕ) (hi : i ≠ 0) :
     ∑ x : K, x ^ i = if q - 1 ∣ i then -1 else 0 := by
   classical
-  rw [Fintype.sum_eq_sum_compl_add 0, zero_pow hi, add_zero, Fintype.sum_compl_zero,
-    sum_pow_units]
+  rw [Fintype.sum_eq_sum_compl_add 0, zero_pow hi, add_zero, Fintype.sum_compl_zero, sum_pow_units]
 
-/-- The sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
-is equal to `0` if `i < q - 1`. -/
+/-- If `i < q - 1`, then the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
+is equal to `0`. -/
 theorem sum_pow_lt_card_sub_one (i : ℕ) (h : i < q - 1) : ∑ x : K, x ^ i = 0 := by
   obtain rfl | hi := eq_or_ne i 0
   · simp
   simp [sum_pow_of_ne_zero K _ hi, Nat.not_dvd_of_pos_of_lt (by lia) h]
 
-/-- The sum of all the elements of a finite field of cardinality `q` is equal to `1` if `q = 2`,
-and to `0` otherwise. -/
+/-- The sum of `x` as `x` ranges over a finite field of cardinality `q`
+is equal to `1` if `q = 2`, and to `0` otherwise. -/
 theorem sum_univ_id_eq_ite :
     ∑ x : K, x = if q = 2 then 1 else 0 := by
   rw [show ∑ x : K, x = ∑ x : K, x ^ 1 by simp, sum_pow_of_ne_zero K 1 one_ne_zero]
   simp only [Nat.dvd_one, Nat.pred_eq_succ_iff, zero_add]
   split_ifs with hq
-  · rw [neg_eq_iff_add_eq_zero, one_add_one_eq_two, ← Nat.cast_ofNat, ← hq, cast_card_eq_zero]
+  · rw [neg_eq_iff_add_eq_zero, one_add_one_eq_two, ← Nat.cast_ofNat, ← hq, Nat.cast_card_eq_zero K]
   · rfl
 
 section frobenius
@@ -473,9 +472,6 @@ theorem Polynomial.expand_card (f : K[X]) : expand K q f = f ^ q := by
   dsimp at hn
   rw [hn, ← map_iterateFrobenius_expand, iterateFrobenius_eq_pow,
     frobenius_pow hn, RingHom.one_def, map_id]
-
-@[deprecated (since := "2026-05-11")]
-alias expand_card := Polynomial.expand_card
 
 end FiniteField
 
