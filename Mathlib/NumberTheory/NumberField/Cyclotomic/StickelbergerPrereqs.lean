@@ -22,6 +22,14 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 This file gathers, for the time being, the results needed in
 `Mathlib.NumberTheory.NumberField.Cyclotomic.Stickelberger` that are not yet in Mathlib. They are
 meant to be moved to their proper places.
+
+The results already submitted to Mathlib are in sections named after their PR:
+* `PR47151`: digits of `b ^ l - 1` and rotations of digits (#47151);
+* `PR46051`: degrees of the compositum and of the intersection with a Galois extension (#46051);
+* `PR46386_PR46402`: pointwise group actions on fractional ideals and on the class group
+  (#46386 and #46402, which state these results with a different API).
+
+All the other sections contain results that have not been submitted yet.
 -/
 
 public section
@@ -109,7 +117,8 @@ end FiniteField
 
 end ZModFiniteField
 
-section Arithmetic
+-- Submitted as #47151.
+section PR47151
 
 theorem Nat.digits_base_pow_sub_one {b : ℕ} (hb : 1 < b) (l : ℕ) :
     b.digits (b ^ l - 1) = List.replicate l (b - 1) := by
@@ -229,7 +238,7 @@ theorem Nat.sub_one_mul_sum_mul_pow_mod_eq {b l x : ℕ} (hb : 1 < b) (hx : x < 
     _ = (b ^ l - 1) * (b.digits x).sum := by
       rw [digitsAppend_sum_eq_digits_sum, mul_assoc, geom_sum_mul_of_one_le hb.le, hl, mul_comm]
 
-end Arithmetic
+end PR47151
 
 section FieldTheory
 
@@ -253,6 +262,18 @@ theorem IntermediateField.linearDisjoint_iff_linearDisjoint_fieldRange {F E : Ty
     [Algebra L E] [IsScalarTower F L E] :
     A.LinearDisjoint L ↔ A.LinearDisjoint (IsScalarTower.toAlgHom F L E).fieldRange := by
   rw [linearDisjoint_iff', AlgHom.fieldRange_toSubalgebra]
+
+/-- `restrictHom` is `AlgEquiv.restrictNormal`. -/
+theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [Field E] [Field L]
+    [Algebra K E] [Algebra K L] [Algebra E L] [IsScalarTower K E L] [FiniteDimensional K L]
+    [FiniteDimensional K E] [IsGalois K L] [IsGalois K E] (σ : Gal(L/K)) :
+    IsGaloisGroup.restrictHom Gal(L/K) Gal(E/K) K E L σ = σ.restrictNormal E :=
+  DFunLike.congr_fun (IsGaloisGroup.restrictHom_eq_restrictNormalHom K L E) σ
+
+end FieldTheory
+
+-- Submitted as #46051.
+section PR46051
 
 open Module in
 lemma IntermediateField.finrank_sup_eq_of_inf_eq_bot {F E : Type*} [Field F] [Field E] [Algebra F E]
@@ -309,17 +330,7 @@ theorem IntermediateField.finrank_sup_mul_finrank_inf_eq {k L : Type*} [Field k]
   · rw [LinearEquiv.finrank_eq (M := ↑(E ⊔ F)) (N := ↑(E' ⊔ F'))]
     exact (LinearEquiv.refl ↑(E ⊓ F) ↑(E ⊔ F)).trans h.symm
 
-/-- `restrictHom` is `AlgEquiv.restrictNormal`. -/
-theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [Field E] [Field L]
-    [Algebra K E] [Algebra K L] [Algebra E L] [IsScalarTower K E L] [FiniteDimensional K L]
-    [FiniteDimensional K E] [IsGalois K L] [IsGalois K E] (σ : Gal(L/K)) :
-    IsGaloisGroup.restrictHom Gal(L/K) Gal(E/K) K E L σ = σ.restrictNormal E := by
-  ext x
-  apply (algebraMap E L).injective
-  rw [← AlgEquiv.smul_def, IsGaloisGroup.algebraMap_restrictHom_smul, AlgEquiv.smul_def,
-    AlgEquiv.restrictNormal_commutes]
-
-end FieldTheory
+end PR46051
 
 section Ideals
 
@@ -420,7 +431,8 @@ end Ideal
 
 end Ideals
 
-section ClassGroupAction
+-- Submitted, with a different API, as #46386 (fractional ideals) and #46402 (class group).
+section PR46386_PR46402
 
 namespace FractionalIdeal
 
@@ -591,7 +603,7 @@ noncomputable instance : MulDistribMulAction G (ClassGroup R) where
 
 end ClassGroup
 
-end ClassGroupAction
+end PR46386_PR46402
 
 section Cyclotomic
 
