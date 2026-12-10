@@ -25,6 +25,7 @@ equivalent to saying that there is a graph embedding `G ↪ H`.
 ## Main declarations
 
 Containment:
+
 * `SimpleGraph.Copy G H` is the type of copies of `G` in `H`, implemented as the subtype of
   *injective* homomorphisms.
 * `SimpleGraph.IsContained G H`, `G ⊑ H` is the relation that `H` contains a copy of `G`, that
@@ -43,12 +44,14 @@ Containment:
   graph embeddings from `H` to `G`.
 
 Induced containment:
+
 * Induced copies of `G` inside `H` are already defined as `G ↪g H`.
 * `SimpleGraph.IsIndContained G H` : `G` is contained as an induced subgraph in `H`.
 
 ## Notation
 
 The following notation is declared in scope `SimpleGraph`:
+
 * `G ⊑ H` for `SimpleGraph.IsContained G H`.
 * `G ⊴ H` for `SimpleGraph.IsIndContained G H`.
 
@@ -325,14 +328,10 @@ theorem Copy.maxDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [Decida
   obtain ⟨v, h⟩ := exists_maximal_degree_vertex G
   grind [degree_le_maxDegree H (f v), f.degree_le v]
 
-@[deprecated (since := "2026-05-20")] alias Copy.max_degree_le := Copy.maxDegree_mono
-
 theorem IsContained.maxDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel H.Adj]
     (h : G ⊑ H) : G.maxDegree ≤ H.maxDegree := by
   have ⟨f⟩ := h
   exact f.maxDegree_mono
-
-@[deprecated (since := "2026-05-20")] alias IsContained.max_degree_le := IsContained.maxDegree_mono
 
 @[gcongr]
 lemma maxDegree_mono {H : SimpleGraph V} [Fintype V] [DecidableRel G.Adj] [DecidableRel H.Adj]
@@ -347,13 +346,9 @@ theorem Copy.minDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [Decida
   obtain ⟨v, rfl⟩ := hf w
   grw [← f.degree_le, ← minDegree_le_degree]
 
-@[deprecated (since := "2026-05-20")] alias Copy.minDegree_le := Copy.minDegree_mono
-
 theorem Hom.minDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel H.Adj]
     {f : G →g H} (hf : Function.Bijective f) : G.minDegree ≤ H.minDegree :=
   Copy.minDegree_mono (f := ⟨f, hf.injective⟩) hf.surjective
-
-@[deprecated (since := "2026-05-20")] alias Hom.minDegree_le := Hom.minDegree_mono
 
 theorem maxDegree_induce_of_support_subset [Fintype V] [DecidableRel G.Adj] {s : Set V}
     [DecidablePred (· ∈ s)] (h : G.support ⊆ s) : (G.induce s).maxDegree = G.maxDegree := by
@@ -695,7 +690,7 @@ lemma le_card_edgeFinset_killCopies [Fintype V] :
     _ = #(G.killCopies H).edgeFinset := ?_
   congr 1
   ext e
-  induction e using Sym2.inductionOn with | hf v w
+  induction e using Sym2.inductionOn with | mk v w
   simp [mem_edgeSet, killCopies_of_ne_bot hH, f, eq_comm]
 
 /-- Removing an edge from `H` for each subgraph isomorphic to `G` means that the number of edges

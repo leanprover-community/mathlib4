@@ -28,6 +28,7 @@ measure is continuous.
 ## Main definitions
 
 The main definitions are
+
 * `MeasureTheory.FiniteMeasure Ω`: The type of finite measures on `Ω` with the topology of weak
   convergence of measures.
 * `MeasureTheory.FiniteMeasure.toWeakDualBCNN : FiniteMeasure Ω → (WeakDual ℝ≥0 (Ω →ᵇ ℝ≥0))`:
@@ -67,6 +68,7 @@ The implementation of `MeasureTheory.FiniteMeasure Ω` and is directly as a subt
 and the coercion to function of `MeasureTheory.Measure Ω`. Another alternative would have been to
 use a bijection with `MeasureTheory.VectorMeasure Ω ℝ≥0` as an intermediate step. Some
 considerations:
+
 * Potential advantages of using the `NNReal`-valued vector measure alternative:
   * The coercion to function would avoid need to compose with `ENNReal.toNNReal`, the
     `NNReal`-valued API could be more directly available.
@@ -86,7 +88,6 @@ weak convergence of measures, finite measure
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -111,7 +112,6 @@ measures `μ` on `Ω` with continuous bounded nonnegative functions `f : Ω →�
 and using the associated weak topology (essentially the weak-star topology on the dual of
 `Ω →ᵇ ℝ≥0`).
 -/
-
 
 variable {Ω : Type*} [MeasurableSpace Ω] {s t : Set Ω}
 
@@ -453,20 +453,20 @@ theorem testAgainstNN_smul [IsScalarTower R ℝ≥0 ℝ≥0] [PseudoMetricSpace 
   exact lintegral_const_mul (c • (1 : ℝ≥0∞)) f.measurable_coe_ennreal_comp
 
 theorem testAgainstNN_lipschitz_estimate (μ : FiniteMeasure Ω) (f g : Ω →ᵇ ℝ≥0) :
-    μ.testAgainstNN f ≤ μ.testAgainstNN g + nndist f g * μ.mass := by
-  simp only [← μ.testAgainstNN_const (nndist f g), ← testAgainstNN_add, ← ENNReal.coe_le_coe,
+    μ.testAgainstNN f ≤ μ.testAgainstNN g + nnDist f g * μ.mass := by
+  simp only [← μ.testAgainstNN_const (nnDist f g), ← testAgainstNN_add, ← ENNReal.coe_le_coe,
     FunLike.coe_add, const_apply, ENNReal.coe_add, Pi.add_apply,
-    coe_nnreal_ennreal_nndist, testAgainstNN_coe_eq]
+    coe_nnreal_ennreal_nnDist, testAgainstNN_coe_eq]
   apply lintegral_mono
-  have le_dist : ∀ ω, dist (f ω) (g ω) ≤ nndist f g := BoundedContinuousFunction.dist_coe_le_dist
+  have le_dist : ∀ ω, dist (f ω) (g ω) ≤ nnDist f g := BoundedContinuousFunction.dist_coe_le_dist
   intro ω
-  have le' : f ω ≤ g ω + nndist f g := by
+  have le' : f ω ≤ g ω + nnDist f g := by
     calc f ω
-     _ ≤ g ω + nndist (f ω) (g ω) := NNReal.le_add_nndist (f ω) (g ω)
-     _ ≤ g ω + nndist f g := (add_le_add_iff_left (g ω)).mpr (le_dist ω)
-  have le : (f ω : ℝ≥0∞) ≤ (g ω : ℝ≥0∞) + nndist f g := by
+     _ ≤ g ω + nnDist (f ω) (g ω) := NNReal.le_add_nnDist (f ω) (g ω)
+     _ ≤ g ω + nnDist f g := (add_le_add_iff_left (g ω)).mpr (le_dist ω)
+  have le : (f ω : ℝ≥0∞) ≤ (g ω : ℝ≥0∞) + nnDist f g := by
     simpa only [← ENNReal.coe_add] using (mod_cast le')
-  rwa [coe_nnreal_ennreal_nndist] at le
+  rwa [coe_nnreal_ennreal_nnDist] at le
 
 theorem testAgainstNN_lipschitz (μ : FiniteMeasure Ω) :
     LipschitzWith μ.mass fun f : Ω →ᵇ ℝ≥0 ↦ μ.testAgainstNN f := by
@@ -479,7 +479,7 @@ theorem testAgainstNN_lipschitz (μ : FiniteMeasure Ω) :
   · have key := μ.testAgainstNN_lipschitz_estimate f₂ f₁
     rw [mul_comm] at key
     suffices ↑(μ.testAgainstNN f₂) ≤ ↑(μ.testAgainstNN f₁) + ↑μ.mass * dist f₁ f₂ by linarith
-    simpa [nndist_comm] using NNReal.coe_mono key
+    simpa [nnDist_comm] using NNReal.coe_mono key
   · have key := μ.testAgainstNN_lipschitz_estimate f₁ f₂
     rw [mul_comm] at key
     suffices ↑(μ.testAgainstNN f₁) ≤ ↑(μ.testAgainstNN f₂) + ↑μ.mass * dist f₁ f₂ by linarith
@@ -516,7 +516,7 @@ theorem continuous_testAgainstNN_eval (f : Ω →ᵇ ℝ≥0) :
     Continuous fun μ : FiniteMeasure Ω ↦ μ.testAgainstNN f := by
   change Continuous ((fun φ : WeakDual ℝ≥0 (Ω →ᵇ ℝ≥0) ↦ φ f) ∘ toWeakDualBCNN)
   refine Continuous.comp ?_ (toWeakDualBCNN_continuous (Ω := Ω))
-  exact WeakBilin.eval_continuous _ _
+  exact WeakDual.continuous_eval continuous_id _
 
 /-- The total mass of a finite measure depends continuously on the measure. -/
 @[fun_prop] theorem continuous_mass : Continuous fun μ : FiniteMeasure Ω ↦ μ.mass := by
@@ -536,7 +536,7 @@ theorem tendsto_iff_forall_toWeakDualBCNN_tendsto {γ : Type*} {F : Filter γ}
     {μs : γ → FiniteMeasure Ω} {μ : FiniteMeasure Ω} :
     Tendsto μs F (𝓝 μ) ↔
       ∀ f : Ω →ᵇ ℝ≥0, Tendsto (fun i ↦ (μs i).toWeakDualBCNN f) F (𝓝 (μ.toWeakDualBCNN f)) := by
-  rw [tendsto_iff_weakDual_tendsto, tendsto_iff_forall_eval_tendsto_topDualPairing]; rfl
+  rw [tendsto_iff_weakDual_tendsto, WeakDual.tendsto_iff_forall_eval_tendsto]
 
 theorem tendsto_iff_forall_testAgainstNN_tendsto {γ : Type*} {F : Filter γ}
     {μs : γ → FiniteMeasure Ω} {μ : FiniteMeasure Ω} :
@@ -555,9 +555,9 @@ theorem tendsto_zero_testAgainstNN_of_tendsto_zero_mass {γ : Type*} {F : Filter
   have obs := fun i ↦ (μs i).testAgainstNN_lipschitz_estimate f 0
   simp_rw [testAgainstNN_zero, zero_add] at obs
   simp_rw [show ∀ i, dist ((μs i).testAgainstNN f) 0 = (μs i).testAgainstNN f by
-      simp only [dist_nndist, NNReal.nndist_zero_eq_val', imp_true_iff]]
+      simp only [dist_nnDist, NNReal.nnDist_zero_eq_val', imp_true_iff]]
   apply squeeze_zero (fun i ↦ NNReal.coe_nonneg _) obs
-  have lim_pair : Tendsto (fun i ↦ (⟨nndist f 0, (μs i).mass⟩ : ℝ × ℝ)) F (𝓝 ⟨nndist f 0, 0⟩) :=
+  have lim_pair : Tendsto (fun i ↦ (⟨nnDist f 0, (μs i).mass⟩ : ℝ × ℝ)) F (𝓝 ⟨nnDist f 0, 0⟩) :=
     (Prod.tendsto_iff _ _).mpr ⟨tendsto_const_nhds, (NNReal.continuous_coe.tendsto 0).comp mass_lim⟩
   simpa using! tendsto_mul.comp lim_pair
 
@@ -627,7 +627,6 @@ section FiniteMeasureBoundedConvergence
 This section is about bounded convergence theorems for finite measures.
 -/
 
-
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 
 /-- A bounded convergence theorem for a finite measure:
@@ -650,6 +649,7 @@ theorem tendsto_lintegral_nn_of_le_const (μ : FiniteMeasure Ω) {fs : ℕ → �
 If bounded continuous non-negative functions are uniformly bounded by a constant and tend to a
 limit, then their integrals against the finite measure tend to the integral of the limit.
 This formulation assumes:
+
 * the functions tend to a limit along a countably generated filter;
 * the limit is in the almost everywhere sense;
 * boundedness holds almost everywhere;
@@ -673,6 +673,7 @@ tend pointwise to a limit, then their integrals (`MeasureTheory.FiniteMeasure.te
 against the finite measure tend to the integral of the limit.
 
 Related results:
+
 * `MeasureTheory.FiniteMeasure.tendsto_testAgainstNN_filter_of_le_const`:
   more general assumptions
 * `MeasureTheory.FiniteMeasure.tendsto_lintegral_nn_of_le_const`:
@@ -696,7 +697,6 @@ section FiniteMeasureConvergenceByBoundedContinuousFunctions
 In this section we characterize the weak convergence of finite measures by the usual (defining)
 condition that the integrals of all bounded continuous real-valued functions converge.
 -/
-
 
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 
@@ -856,12 +856,13 @@ omit [MeasurableSpace X] [OpensMeasurableSpace X] in
 of continuous scalar functions multiplied by vectors, where the approximation is good for points
 landing in a given compact set, and deteriorates as a continuous function away from the
 compact set. -/
-private lemma exists_sum_eq_of_isCompact (g : T) {L : Set E}
+private lemma exists_norm_sub_sum_le_of_isCompact (g : T) {L : Set E}
     {ε : ℝ} (hε : 0 < ε) (hL : IsCompact L) :
     ∃ (t : Finset E) (ψ : t → X → ℝ),
       (∀ v, Continuous (ψ v)) ∧ (∀ v x, 0 ≤ ψ v x) ∧ (∀ x, ∑ v, ψ v x ≤ 1) ∧
       (∀ x, g x ∈ L → ∑ v, ψ v x = 1) ∧
-      (∀ x, ‖g x - ∑ v, ψ v x • (v : E)‖ ≤ ε + ‖(g : X →ᵇ E)‖ * (1 - ∑ v, ψ v x)) := by
+      (∀ x, ‖g x - ∑ v, ψ v x • (v : E)‖ ≤
+        ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - ∑ v, ψ v x)) := by
   /- This is proved by taking a finite partition of unity on the target compact set `L` and
   composing it with `g`. If the elements of the partition of unity are supported on balls of
   radius at most `ε`, the estimate follows readily. -/
@@ -883,7 +884,7 @@ private lemma exists_sum_eq_of_isCompact (g : T) {L : Set E}
     ‖g x - ∑ v, ψ v x • (v : E)‖
     _ = ‖∑ v, ψ v x • (g x - v) + (1 - ∑ v, ψ v x) • g x‖ := by
       simp [sub_smul, smul_sub, Finset.sum_smul]
-    _ ≤ ∑ v, ‖ψ v x • (g x - v)‖ + (1 - ∑ v, ψ v x) * ‖(g : X →ᵇ E)‖ := by
+    _ ≤ ∑ v, ‖ψ v x • (g x - v)‖ + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
       apply (norm_add_le _ _).trans
       gcongr
       · exact norm_sum_le Finset.univ _
@@ -891,8 +892,8 @@ private lemma exists_sum_eq_of_isCompact (g : T) {L : Set E}
         have : 0 ≤ 1 - ∑ v, ψ v x := by linarith [hsum_le_one x]
         gcongr
         · simp only [Real.norm_eq_abs, abs_of_nonneg this, le_of_eq]
-        · exact (g : X →ᵇ E).norm_coe_le_norm x
-    _ ≤ ∑ v, ψ v x * ε + (1 - ∑ v, ψ v x) * ‖(g : X →ᵇ E)‖ := by
+        · exact (BoundedContinuousFunction.ofClass g).norm_coe_le_norm x
+    _ ≤ ∑ v, ψ v x * ε + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
       gcongr with v
       have hnn : 0 ≤ ψ v x := by simp [ψ, ρ.nonneg]
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hnn]
@@ -901,11 +902,11 @@ private lemma exists_sum_eq_of_isCompact (g : T) {L : Set E}
       · gcongr
         have : g x ∈ tsupport (ρ v) := subset_tsupport _ (by simpa using hvx)
         exact (mem_ball_iff_norm.mp (hρ v this)).le
-    _ ≤ 1 * ε + (1 - ∑ v, ψ v x) * ‖(g : X →ᵇ E)‖ := by
+    _ ≤ 1 * ε + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
       rw [← Finset.sum_mul]
       gcongr
       exact hsum_le_one x
-    _ = ε + ‖(g : X →ᵇ E)‖ * (1 - ∑ v, ψ v x) := by ring
+    _ = ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - ∑ v, ψ v x) := by ring
 
 /-- The integral of a bounded continuous function with values in a normed space converges along a
 converging family of finite measures.
@@ -923,20 +924,17 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
   make sure that the error term is uniformly small.
   With high probability for `ν`, the function `g` takes its values in a compact set `L`. Using
   a partition of unity on `L` gives an approximation as above which is uniformly small on `L`,
-  see the lemma `exists_sum_eq_of_isCompact`.
+  see the lemma `exists_norm_sub_sum_le_of_isCompact`.
   The error is controlled by the function `1 - ∑ v, ψ v x`, which has a small integral for `ν`.
   By the convergence for scalar functions, it also has a small integral for `μs i` for large `i`,
   which gives the required control. -/
-  apply Metric.tendsto_nhds.2 (fun η ηpos ↦ ?_)
-  let m : ℝ := (ν : Measure X).real univ
-  obtain ⟨ε, εpos, hε⟩ : ∃ ε > 0, (2 * m + 4 * ‖(g : X →ᵇ E)‖ + 3) * ε < η := by
-    refine ⟨η / 2 / (2 * m + 4 * ‖(g : X →ᵇ E)‖ + 3), by positivity, ?_⟩
-    apply lt_of_le_of_lt ?_ (half_lt_self ηpos)
-    rw [mul_div, mul_div_cancel_left₀ _ (by positivity)]
-  obtain ⟨L, hL, hLν⟩ := AEStronglyMeasurable.exists_isCompact_measureReal_preimage_compl_le
-    (ν : Measure X) hmeasν εpos
+  refine Metric.tendsto_nhds.2 (fun η ηpos ↦ ?_)
+  obtain ⟨ε, εpos, hε⟩ :=
+    exists_pos_mul_lt ηpos (2 * (ν.mass : ℝ) + 4 * ‖BoundedContinuousFunction.ofClass g‖ + 3)
+  obtain ⟨L, hL, hLν⟩ : ∃ L, IsCompact L ∧ (ν : Measure X).real (g ⁻¹' L)ᶜ < ε :=
+    AEStronglyMeasurable.exists_isCompact_measureReal_preimage_compl_le (ν : Measure X) hmeasν εpos
   obtain ⟨t, ψ, ψ_cont, ψ_nonneg, hsum_le_one, hsum_eq_one, happrox⟩ :=
-    exists_sum_eq_of_isCompact g εpos hL
+    exists_norm_sub_sum_le_of_isCompact g εpos hL
   have ψ_le_one (v x) : ψ v x ≤ 1 :=
     (Finset.single_le_sum (fun i hi ↦ ψ_nonneg i x) (Finset.mem_univ _)).trans (hsum_le_one x)
   have abs_ψ_le_one (v x) : |ψ v x| ≤ 1 :=
@@ -970,21 +968,11 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
     have : Tendsto (fun i ↦ ∫ x, 1 - θ x ∂(μs i)) F (𝓝 (∫ x, 1 - θ x ∂ν)) := by
       apply tendsto_integral_of_continuous_of_norm_le_of_real 1 _ (by fun_prop) (fun x ↦ ?_) hμ
       grind [θ_nonneg x, θ_le_one x, Real.norm_eq_abs]
-    filter_upwards [Metric.tendsto_nhds.1 this ε εpos] with i hi
-    rw [Real.dist_eq] at hi
-    have hi' := (abs_lt.1 hi).2
-    linarith
+    filter_upwards [(tendsto_order.1 this).2 (2 * ε) (by linarith)] with i hi using hi.le
   -- asymptotically, the total mass is controlled
-  have h_mass_control : ∀ᶠ i in F, (μs i : Measure X).real univ ≤ m + 1 := by
-    have hmass : Tendsto (fun i ↦ (μs i : Measure X).real univ) F
-        (𝓝 ((ν : Measure X).real univ)) := by
-      have h := (FiniteMeasure.tendsto_iff_forall_integral_tendsto.1 hμ) (1 : X →ᵇ ℝ)
-      simpa only [FunLike.coe_one, Pi.one_apply, integral_const, smul_eq_mul,
-        mul_one] using h
-    have hevent := (Metric.tendsto_nhds.1 hmass) 1 one_pos
-    filter_upwards [hevent] with i hi
-    rw [Real.dist_eq] at hi
-    linarith [(abs_lt.1 hi).2]
+  have h_mass_control : ∀ᶠ i in F, ((μs i).mass : ℝ) ≤ ν.mass + 1 := by
+    filter_upwards [(tendsto_order.1 (NNReal.tendsto_coe.2 hμ.mass)).2 _ (lt_add_one _)]
+      with i hi using hi.le
   filter_upwards [h_sum_control, h_θ_control, h_mass_control] with i hi_sum hi_θ hi_mass
   simp only [dist_eq_norm] at hi_sum ⊢
   -- rewriting the integral of `g` as the sum of scalar functions plus the error term
@@ -999,25 +987,26 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
     · simp_rw [integral_smul_const]
       abel
     · exact fun v hv ↦ I v
-    · exact Integrable.of_bound hρ ‖(g : X →ᵇ E)‖
-        (by filter_upwards with x using norm_coe_le_norm (g : X →ᵇ E) x)
+    · exact Integrable.of_bound hρ ‖BoundedContinuousFunction.ofClass g‖
+        (by filter_upwards with x using norm_coe_le_norm (BoundedContinuousFunction.ofClass g) x)
     · exact integrable_finsetSum _ (fun v hv ↦ I v)
   -- control of the integral of the error term
-  have M' {ρ : FiniteMeasure X} (h : ρ.mass ≤ m + 1) (h' : ∫ x, 1 - θ x ∂ρ ≤ 2 * ε):
-      ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖ ≤ (m + 1) * ε + ‖(g : X →ᵇ E)‖ * (2 * ε) := by
+  have M' {ρ : FiniteMeasure X} (h : (ρ.mass : ℝ) ≤ ν.mass + 1) (h' : ∫ x, 1 - θ x ∂ρ ≤ 2 * ε) :
+      ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖ ≤
+        (ν.mass + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε) := by
     have I :  Integrable (fun x ↦ 1 - θ x) ρ := by
       apply Integrable.of_bound (by fun_prop) 1
       filter_upwards with x
       grind [θ_nonneg x, θ_le_one x, Real.norm_eq_abs]
     calc ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖
-    _ ≤ ∫ x, ε + ‖(g : X →ᵇ E)‖ * (1 - θ x) ∂ρ := by
+    _ ≤ ∫ x, ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - θ x) ∂ρ := by
       apply norm_integral_le_of_norm_le (by fun_prop)
       filter_upwards with x using happrox x
-    _ = ∫ x, ε ∂(ρ : Measure X) + ‖(g : X →ᵇ E)‖ * ∫ x, (1 - θ x) ∂ρ := by
+    _ = ∫ x, ε ∂(ρ : Measure X) + ‖BoundedContinuousFunction.ofClass g‖ * ∫ x, (1 - θ x) ∂ρ := by
       rw [integral_add, integral_const_mul]
       · simp
       · apply I.const_mul
-    _ ≤ (m + 1) * ε + ‖(g : X →ᵇ E)‖ * (2 * ε) := by
+    _ ≤ (ν.mass + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε) := by
       gcongr
       simp only [integral_const, measureReal_eq_coe_coeFn, smul_eq_mul]
       gcongr
@@ -1034,29 +1023,26 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
         + ‖∫ (x : X), (g x - ∑ v, ψ v x • (v : E)) ∂ν‖
         + ‖∑ v, (∫ (x : X), ψ v x ∂(μs i)) • (v : E) - ∑ v, (∫ (x : X), ψ v x ∂ν) • (v : E)‖ :=
       norm_add₃_le.trans (by simp)
-    _ ≤ ((m + 1) * ε + ‖(g : X →ᵇ E)‖ * (2 * ε)) + ((m + 1) * ε + ‖(g : X →ᵇ E)‖ * (2 * ε))
-        + ε := by
+    _ ≤ ((ν.mass + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε))
+        + ((ν.mass + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε)) + ε := by
       gcongr
       · exact M' hi_mass hi_θ
-      · apply M'
-        · change m ≤ m + 1
-          linarith
-        · exact hεν.trans (by linarith)
-    _ = (2 * m + 4 * ‖(g : X →ᵇ E)‖ + 3) * ε := by ring
+      · exact M' (by linarith) (hεν.trans (by linarith))
+    _ = (2 * ν.mass + 4 * ‖BoundedContinuousFunction.ofClass g‖ + 3) * ε := by ring
     _ < η := hε
 
 theorem tendsto_integral [SecondCountableTopologyEither X E] (g : T) (hμ : Tendsto μs F (𝓝 ν)) :
     Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
   tendsto_integral_of_aestronglyMeasurable g hμ
-    (fun _ ↦ (g : X →ᵇ E).continuous.aestronglyMeasurable)
-    (g : X →ᵇ E).continuous.aestronglyMeasurable
+    (fun _ ↦ (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable)
+    (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable
 
 theorem tendsto_integral_of_compactSpace [CompactSpace X] (g : T') (hμ : Tendsto μs F (𝓝 ν)) :
     Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
   tendsto_integral_of_aestronglyMeasurable
-    (ContinuousMap.equivBoundedOfCompact X E (g : C(X, E))) hμ
-    (fun _ ↦ (g : C(X, E)).continuous.aestronglyMeasurable_of_compactSpace)
-    (g : C(X, E)).continuous.aestronglyMeasurable_of_compactSpace
+    (ContinuousMap.equivBoundedOfCompact X E (ContinuousMap.ofClass g)) hμ
+    (fun _ ↦ (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace)
+    (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace
 
 theorem tendsto_integral_of_continuous_of_norm_le [SecondCountableTopologyEither X E]
     (C : ℝ) {f : X → E} (hf : Continuous f) (h'f : ∀ x, ‖f x‖ ≤ C) (hμ : Tendsto μs F (𝓝 ν)) :
@@ -1068,7 +1054,6 @@ theorem tendsto_integral_of_continuous_of_compactSpace [CompactSpace X]
     Tendsto (fun i ↦ ∫ x, f x ∂(μs i)) F (𝓝 (∫ x, f x ∂ν)) :=
   tendsto_integral_of_compactSpace (⟨f, hf⟩ : C(X, E)) hμ
 
-@[fun_prop]
 theorem continuous_integral [SecondCountableTopologyEither X E] (g : T) :
     Continuous (fun (μ : FiniteMeasure X) ↦ ∫ x, g x ∂μ) :=
   continuous_iff_continuousAt.2 (fun _ ↦ tendsto_integral _ tendsto_id)
@@ -1090,6 +1075,7 @@ theorem continuous_integral_of_continuous_of_norm_le [SecondCountableTopologyEit
   continuous_iff_continuousAt.2
     (fun _ ↦ tendsto_integral_of_continuous_of_norm_le C hf h'f tendsto_id)
 
+@[fun_prop]
 theorem continuous_integral_of_continuous_of_compactSpace [CompactSpace X]
     {f : X → E} (hf : Continuous f) :
     Continuous (fun (μ : FiniteMeasure X) ↦ ∫ x, f x ∂μ) :=
@@ -1213,8 +1199,9 @@ lemma tendsto_map_of_tendsto_of_continuous {ι : Type*} {L : Filter ι}
     Tendsto (fun i ↦ (νs i).map f) L (𝓝 (ν.map f)) := by
   rw [FiniteMeasure.tendsto_iff_forall_lintegral_tendsto] at lim ⊢
   intro g
-  convert! lim (g.compContinuous ⟨f, f_cont⟩) <;>
-  · simp only [map, compContinuous_apply, ContinuousMap.coe_mk]
+  convert! lim (g.compContinuous ⟨f, f_cont⟩)
+  all_goals
+    simp only [map, compContinuous_apply, ContinuousMap.coe_mk]
     refine lintegral_map ?_ f_cont.measurable
     exact (ENNReal.continuous_coe.comp g.continuous).measurable
 

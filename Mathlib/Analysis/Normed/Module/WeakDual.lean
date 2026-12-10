@@ -34,6 +34,7 @@ We establish the Banach-Alaoglu theorem about the compactness of closed balls in
 
 The first main result concerns the comparison of the operator norm topology on `StrongDual 𝕜 E` and
 the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
+
 * `dual_norm_topology_le_weak_dual_topology`: The weak-\* topology on the dual of a normed space is
   coarser (not necessarily strictly) than the operator norm topology.
 * `WeakDual.isCompact_polar` (a version of the Banach-Alaoglu theorem): The polar set of a
@@ -199,15 +200,15 @@ $E$ is a Banach space.
 
 variable (𝕜 E) in
 /-- The family of seminorms on `WeakDual 𝕜 E` given by `fun x f ↦ ‖f x‖`, indexed by `E`.
-This is the seminorm family associated to the weak-\* topology via `topDualPairing`. -/
-def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (topDualPairing 𝕜 E).toSeminormFamily
+This is the seminorm family associated to the weak-\* topology via `WeakDual.pairing`. -/
+def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (pairing 𝕜 E).toSeminormFamily
 
 @[simp]
 lemma seminormFamily_apply (x : E) (f : WeakDual 𝕜 E) : seminormFamily 𝕜 E x f = ‖f x‖ := rfl
 
 variable (𝕜 E) in
 lemma withSeminorms : WithSeminorms (seminormFamily 𝕜 E) :=
-  (topDualPairing 𝕜 E).weakBilin_withSeminorms
+  LinearMap.IsWeak.withSeminorms (pairing 𝕜 E)
 
 /-- By the Uniform Boundedness Principle, norm-boundedness (the default bornology)
 and pointwise-boundedness (`IsVonNBounded`) coincide on the weak dual of a Banach space. -/
@@ -290,7 +291,7 @@ theorem polar_def (s : Set M) : polar 𝕜 s = { f : WeakDual 𝕜 M | ∀ x ∈
 is used. -/
 theorem isClosed_polar (s : Set M) : IsClosed (polar 𝕜 s) := by
   simp only [polar_def, ofPred_forall]
-  exact isClosed_biInter fun x hx => isClosed_Iic.preimage (WeakBilin.eval_continuous _ _).norm
+  exact isClosed_biInter fun x hx => isClosed_Iic.preimage (continuous_eval continuous_id x).norm
 
 /-- Polar sets of neighborhoods of the origin are bounded in the weak dual. -/
 theorem isBounded_polar {s : Set E} (s_nhds : s ∈ 𝓝 (0 : E)) : IsBounded (polar 𝕜 s) :=
@@ -332,7 +333,7 @@ lemma exists_countable_separating : ∃ (gs : ℕ → (WeakDual 𝕜 E) → 𝕜
     (∀ n, Continuous (gs n)) ∧ (∀ ⦃x y⦄, x ≠ y → ∃ n, gs n x ≠ gs n y) := by
   use (fun n φ ↦ φ (denseSeq E n))
   constructor
-  · exact fun _ ↦ eval_continuous _
+  · fun_prop
   · intro w y w_ne_y
     contrapose! w_ne_y
     exact DFunLike.ext'_iff.mpr <| (map_continuous w).ext_on
@@ -414,9 +415,9 @@ the weak duals. -/
 noncomputable def extendRCLikeL : WeakDual ℝ F ≃L[ℝ] WeakDual 𝕜 F where
   toLinearEquiv := toStrongDual ≪≫ₗ extendRCLikeₗ ≪≫ₗ toWeakDual.restrictScalars ℝ
   continuous_toFun := continuous_of_continuous_eval_re fun x ↦ by
-    simpa [extendRCLikeₗ_apply] using eval_continuous x
-  continuous_invFun :=
-    continuous_of_continuous_eval fun x ↦ RCLike.continuous_re.comp (eval_continuous x)
+    simpa [extendRCLikeₗ_apply] using continuous_eval continuous_id x
+  continuous_invFun := continuous_of_continuous_eval fun x ↦
+    RCLike.continuous_re.comp (continuous_eval continuous_id x)
 
 @[simp]
 lemma toLinearEquiv_extendRCLikeL :
