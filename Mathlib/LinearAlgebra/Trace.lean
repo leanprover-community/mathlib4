@@ -138,7 +138,7 @@ lemma trace_mul_cycle_assoc (f g h : M →ₗ[R] M) :
     trace R M (f * (g * h)) = trace R M (h * (f * g)) := by
   rw [← mul_assoc, trace_mul_comm]
 
-@[deprecated (since := "2026-12-05")]
+@[deprecated (since := "2026-12-10")]
 alias trace_mul_cycle' := trace_mul_cycle_assoc
 
 lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -151,7 +151,7 @@ theorem trace_conj_inv_right (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f * g * f⁻¹) = trace R M g := by
   simp [trace_mul_cycle R f g]
 
-@[deprecated (since := "2026-12-05")]
+@[deprecated (since := "2026-12-10")]
 alias trace_conj := trace_conj_inv_right
 
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
@@ -326,7 +326,7 @@ lemma trace_comp_cycle_assoc (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →�
     trace R P ((g ∘ₗ f) ∘ₗ h) = trace R M ((h ∘ₗ g) ∘ₗ f) := by
   rw [trace_comp_comm', ← comp_assoc]
 
-@[deprecated (since := "2026-12-05")]
+@[deprecated (since := "2026-12-10")]
 alias trace_comp_cycle' := trace_comp_cycle_assoc
 
 @[simp]
@@ -346,7 +346,7 @@ theorem trace_linearEquivConj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) :
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
-@[deprecated (since := "2026-12-05")]
+@[deprecated (since := "2026-12-10")]
 alias trace_conj' := trace_linearEquivConj
 
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
