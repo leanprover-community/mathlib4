@@ -50,6 +50,7 @@ with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = 
 `b, c, d ∈ R`. This will be called the *canonical example of a normalised EDS* in this file.
 
 Some examples of EDSs include
+
 * the identity sequence,
 * certain terms of Lucas sequences, and
 * division polynomials of elliptic curves.
@@ -509,10 +510,12 @@ lemma preNormEDS'_odd (m : ℕ) : preNormEDS' b c d (2 * (m + 2) + 1) =
       preNormEDS' b c d (m + 1) * preNormEDS' b c d (m + 3) ^ 3 * (if Even m then 1 else b) := by
   grind [preNormEDS']
 
-/-- The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
+/--
+The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
 `W(0) = 0`, `W(1) = 1`, `W(2) = 1`, `W(3) = c`, and `W(4) = d` and extra parameter `b`.
 
-This extends `preNormEDS'` by defining its values at negative integers. -/
+This extends `preNormEDS'` by defining its values at negative integers.
+-/
 def preNormEDS (n : ℤ) : R :=
   n.sign * preNormEDS' b c d n.natAbs
 
@@ -564,9 +567,11 @@ lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
     simpa [← preNormEDS_ofNat, add_assoc, add_sub_assoc] using preNormEDS'_odd b c d m
   | neg ih m => grind only [ih <| m - 1, preNormEDS_neg b c d <| -_, Int.even_iff]
 
-/-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`. Note that this is
-defined in terms of `preNormEDS`. -/
+defined in terms of `preNormEDS`.
+-/
 def complEDS₂ (k : ℤ) : R :=
   (preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) -
     preNormEDS (b ^ 4) c d (k - 2) * preNormEDS (b ^ 4) c d (k + 1) ^ 2) * if Even k then 1 else b
@@ -606,9 +611,11 @@ end PreNormEDS
 
 section NormEDS
 
-/-- The canonical example of a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`,
+/--
+The canonical example of a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`,
 `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is defined in terms of
-`preNormEDS` whose even terms differ by a factor of `b`. -/
+`preNormEDS` whose even terms differ by a factor of `b`.
+-/
 def normEDS (n : ℤ) : R :=
   preNormEDS (b ^ 4) c d n * if Even n then b else 1
 
@@ -684,6 +691,7 @@ lemma normEDS_rel_odd (m : ℤ) : IsEllipticNet.rel (normEDS b c d) (m + 1) m 1 
 
 /--
 Strong recursion principle for a normalised EDS: if we have
+
 * `P 0`, `P 1`, `P 2`, `P 3`, and `P 4`,
 * for all `m : ℕ` we can prove `P (2 * (m + 3))` from `P k` for all `k < 2 * (m + 3)`, and
 * for all `m : ℕ` we can prove `P (2 * (m + 2) + 1)` from `P k` for all `k < 2 * (m + 2) + 1`,
@@ -721,9 +729,11 @@ section ComplEDS
 
 variable (k : ℤ)
 
-/-- The complement sequence `Wᶜ : ℤ × ℕ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The complement sequence `Wᶜ : ℤ × ℕ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`. Note that this
-is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`. -/
+is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`.
+-/
 def complEDS' : ℕ → R
   | 0 => 0
   | 1 => 1
@@ -752,10 +762,12 @@ lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
           * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) := by
   grind (gen := 2) [complEDS']
 
-/-- The complement sequence `Wᶜ : ℤ × ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The complement sequence `Wᶜ : ℤ × ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`.
 
-This extends `complEDS'` by defining its values at negative integers. -/
+This extends `complEDS'` by defining its values at negative integers.
+-/
 def complEDS (n : ℤ) : R :=
   n.sign * complEDS' b c d k n.natAbs
 

@@ -32,12 +32,14 @@ functions.
 ## Main definitions and results
 
 We introduce 4 generic definitions related to semicontinuity:
+
 * `SemicontinuousWithinAt r s x`
 * `SemicontinuousAt r x`
 * `SemicontinuousOn r s`
 * `Semicontinuous r`
 
 We build a basic API using dot notation around these notions, and we prove that
+
 * constant functions are semicontinuous;
 * right composition with continuous functions preserves semicontinuity;
 
@@ -83,11 +85,13 @@ each `x ∈ s`. -/
 def SemicontinuousOn (r : α → β → Prop) (s : Set α) :=
   ∀ x ∈ s, SemicontinuousWithinAt r s x
 
-/-- A relation `r : α → β → Prop` is semicontinuous at `x : α`, if whenever `r x y`
+/--
+A relation `r : α → β → Prop` is semicontinuous at `x : α`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
-lower and upper hemicontinuity of set-valued correspondences. -/
+lower and upper hemicontinuity of set-valued correspondences.
+-/
 def SemicontinuousAt (r : α → β → Prop) (x : α) : Prop :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝 x, r x' y
 

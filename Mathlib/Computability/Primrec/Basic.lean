@@ -32,9 +32,9 @@ other design choices in this formalization, see [carneiro2019].
 
 ## Main definitions
 
-- `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
-- `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
-- `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
+* `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
+* `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
+* `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
   the encoding functions adds no computational power
 
 ## References
@@ -118,7 +118,8 @@ end Primrec
 
 end Nat
 
-/-- A `Primcodable` type is, essentially, an `Encodable` type for which
+/--
+A `Primcodable` type is, essentially, an `Encodable` type for which
 the encode/decode functions are primitive recursive.
 However, such a definition is circular.
 
@@ -127,7 +128,8 @@ Instead, we ask that the composition of `decode : ℕ → Option α` with
 the identity function, restricted to the image of `encode`.
 Thus, in a way, the added requirement ensures that no predicates
 can be smuggled in through a cunning choice of the subset of `ℕ` into
-which the type is encoded. -/
+which the type is encoded.
+-/
 class Primcodable (α : Type*) extends Encodable α where
   prim (α) : Nat.Primrec fun n => Encodable.encode (decode n)
 

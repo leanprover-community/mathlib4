@@ -148,10 +148,12 @@ theorem domRestrict_apply (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) (
 lemma coe_domRestrict (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) :
     ⇑(f.domRestrict p) = Set.domRestrict p f := rfl
 
-/-- A linear map `f : M₂ → M` whose values lie in a submodule `p ⊆ M` can be restricted to a
+/--
+A linear map `f : M₂ → M` whose values lie in a submodule `p ⊆ M` can be restricted to a
 linear map M₂ → p.
 
-See also `LinearMap.codLift`. -/
+See also `LinearMap.codLift`.
+-/
 def codRestrict (p : Submodule R₂ M₂) (f : M →ₛₗ[σ₁₂] M₂) (h : ∀ c, f c ∈ p) : M →ₛₗ[σ₁₂] p where
   toFun c := ⟨f c, h c⟩
   map_add' _ _ := by simp
@@ -210,11 +212,6 @@ def restrict (f : M →ₛₗ[σ₁₂] M₂) {p : Submodule R M} {q : Submodule
 
 @[simp]
 theorem coe_restrict_apply {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {q : Submodule R₂ M₂}
-    (hf : ∀ x ∈ p, f x ∈ q) (x : p) : ↑(f.restrict hf x) = f x :=
-  rfl
-
-@[deprecated coe_restrict_apply (since := "2026-05-13")]
-theorem restrict_coe_apply (f : M →ₛₗ[σ₁₂] M₂) {p : Submodule R M} {q : Submodule R₂ M₂}
     (hf : ∀ x ∈ p, f x ∈ q) (x : p) : ↑(f.restrict hf x) = f x :=
   rfl
 

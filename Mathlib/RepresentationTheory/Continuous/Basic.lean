@@ -25,7 +25,6 @@ related basic results.
 
 * `ContIntertwiningMap π₁ π₂` is the type of continuous intertwining maps between two continuous
   representations `π₁` and `π₂`.
-
 * `ContRepresentation.coind φ π`. If `H` is a topological group, `G` is a group with a topology,
   `φ : G →ₜ* H` is a continuous homomorphism and `π` is a continuous representation of `G` on
   `V`, then `π.coind φ` is the coinduced continuous representation of `H` on the submodule of

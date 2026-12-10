@@ -16,12 +16,12 @@ direct product of the infinite adele ring and the finite adele ring.
 
 ## Main definitions
 
-- `NumberField.AdeleRing K` is the adele ring of a number field `K`.
-- `NumberField.AdeleRing.principalSubgroup K` is the subgroup of principal adeles `(x)ᵥ`.
+* `NumberField.AdeleRing K` is the adele ring of a number field `K`.
+* `NumberField.AdeleRing.principalSubgroup K` is the subgroup of principal adeles `(x)ᵥ`.
 
 ## Main results
 
-- `NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero` is the idelic product formula.
+* `NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero` is the idelic product formula.
 
 ## References
 

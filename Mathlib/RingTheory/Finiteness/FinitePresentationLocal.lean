@@ -16,7 +16,7 @@ In this file we show that being a finitely presented algebra is local.
 
 ## Main results
 
-- `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
+* `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
   (algebraic) target
 -/
 

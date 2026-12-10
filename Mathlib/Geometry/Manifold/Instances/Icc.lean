@@ -21,17 +21,18 @@ the interval in `ℝ` (see `contMDiffOn_comp_projIcc_iff` and friends).
 
 We also define `1 : TangentSpace (𝓡∂ 1) z`, and relate it to `1` in the real line.
 
-- `isSmoothEmbedding_subtypeVal_Icc`: the inclusion `Icc x y → ℝ` is a smooth embedding,
+* `isSmoothEmbedding_subtypeVal_Icc`: the inclusion `Icc x y → ℝ` is a smooth embedding,
   and in particular smooth (`contMDiff_subtypeVal_Icc`)
-- `contMDiff_iff_comp_subtypeVal_Icc`: a function `f : M → Icc x y` is smooth iff
+* `contMDiff_iff_comp_subtypeVal_Icc`: a function `f : M → Icc x y` is smooth iff
   its composition with the inclusion into `ℝ` is smooth
 
 ## TODO
 
 This file can be thoroughly rewritten once mathlib has a good theory of smooth submersions.
 Once this is done,
-- prove the projection `ℝ → Icc x y` is a smooth submersion, hence smooth
-- use this to simplify the proof that `f : Icc x y → M` is smooth iff the composition `ℝ → M`
+
+* prove the projection `ℝ → Icc x y` is a smooth submersion, hence smooth
+* use this to simplify the proof that `f : Icc x y → M` is smooth iff the composition `ℝ → M`
   with the projection `ℝ → Icc x y` is
 -/
 

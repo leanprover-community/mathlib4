@@ -15,7 +15,7 @@ The endomorphism `WittVector.frobenius` lifts to `φ : K(p, k) → K(p, k)`; if 
 an automorphism.
 
 Let `k` be a perfect integral domain. Let `V` be a vector space over `K(p,k)`.
-An *isocrystal* is a bijective map `V → V` that is `φ`-semilinear.
+An _isocrystal_ is a bijective map `V → V` that is `φ`-semilinear.
 A theorem of Dieudonné and Manin classifies the finite-dimensional isocrystals over algebraically
 closed fields. In the one-dimensional case, this classification states that the isocrystal
 structures are parametrized by their "slope" `m : ℤ`.
@@ -35,6 +35,7 @@ The construction is described in Dupuis, Lewis, and Macbeth,
 ## Notation
 
 This file introduces notation in the scope `Isocrystal`.
+
 * `K(p, k)`: `FractionRing (WittVector p k)`
 * `φ(p, k)`: `WittVector.FractionRing.frobeniusRingHom p k`
 * `M →ᶠˡ[p, k] M₂`: `LinearMap (WittVector.FractionRing.frobeniusRingHom p k) M M₂`
@@ -128,9 +129,11 @@ Notation `M →ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
 structure IsocrystalHom extends V →ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearMap x) = toLinearMap (Φ(p, k) x)
 
-/-- An isomorphism between isocrystals respects the Frobenius map.
+/--
+An isomorphism between isocrystals respects the Frobenius map.
 
-Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
+Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace.
+-/
 structure IsocrystalEquiv extends V ≃ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearEquiv x) = toLinearEquiv (Φ(p, k) x)
 
