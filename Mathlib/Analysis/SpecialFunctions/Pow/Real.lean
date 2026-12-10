@@ -1058,9 +1058,9 @@ theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a
   rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
 /-- Given proofs
-- that `a` is a natural number `m`
-- that `b` is a nonnegative rational number `n / d`
-- that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
+* that `a` is a natural number `m`
+* that `b` is a nonnegative rational number `n / d`
+* that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
 
 prove that `a ^ b = r`.
 -/
@@ -1088,14 +1088,14 @@ theorem rpow_isRat_eq_inv_rpow (a b : ℝ) (n d : ℕ) (hb : IsRat b (Int.negOfN
 
 open Lean in
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
 
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/
@@ -1112,12 +1112,14 @@ meta def proveIsNatRPowIsNNRat
   have hcd : Q($c = $d) := (q(Eq.refl $c) : Expr)
   return (r, ⟨er, q(IsNat.rpow_isNNRat $pa $pb $c $pc $d $pd $hcd)⟩)
 
-/-- Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
+/--
+Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
 Works if `a`, `b`, and `a ^ b` are in fact rational numbers,
 except for the case `a < 0`, `b` isn't integer.
 
 TODO: simplify terms like  `(-a : ℝ) ^ (b / 3 : ℝ)` and `(-a : ℝ) ^ (b / 2 : ℝ)` too,
-possibly after first considering changing the junk value. -/
+possibly after first considering changing the junk value.
+-/
 @[norm_num (_ : ℝ) ^ (_ : ℝ)]
 meta def evalRPow : NormNumExt where eval {u αR} e := do
   match u, αR, e with

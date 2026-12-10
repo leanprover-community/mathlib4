@@ -24,17 +24,17 @@ Approximation*][MR3156076] for a detailed discussion.
 
 ## Implementation notes
 
-- This file defines the logarithmic counting function first for functions with locally finite
+* This file defines the logarithmic counting function first for functions with locally finite
   support on `𝕜` and then specializes to the setting where the function with locally finite support
   is the pole or zero-divisor of a meromorphic function.
 
-- Even though value distribution theory is best developed for meromorphic functions on the complex
+* Even though value distribution theory is best developed for meromorphic functions on the complex
   plane (and therefore placed in the complex analysis section of Mathlib), we introduce the
   logarithmic counting function for arbitrary normed fields.
 
 ## TODO
 
-- Discuss the logarithmic counting function for rational functions, add a forward reference to the
+* Discuss the logarithmic counting function for rational functions, add a forward reference to the
   upcoming converse, formulated in terms of the Nevanlinna height.
 -/
 
@@ -578,9 +578,9 @@ an inequality between functions. This could be interpreted as claiming that the 
 ALL values of `r`, which is not true. For a counterexample, take `f₁ : z → z` and `f₂ : z → z⁻¹`.
 Then,
 
-- `logCounting f₁ 0 = log`
-- `logCounting f₂ 0 = 0`
-- `logCounting (f₁ * f₂) 0 = 0`
+* `logCounting f₁ 0 = log`
+* `logCounting f₂ 0 = 0`
+* `logCounting (f₁ * f₂) 0 = 0`
 
 But `log r` is negative for small `r`.
 -/

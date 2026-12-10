@@ -18,7 +18,7 @@ a finite ring or field.
 
 ## Main definitions and results
 
-We define an additive character `ψ` to be *primitive* if `mulShift ψ a` is trivial only when
+We define an additive character `ψ` to be _primitive_ if `mulShift ψ a` is trivial only when
 `a = 0`.
 
 We show that when `ψ` is primitive, then the map `a ↦ mulShift ψ a` is injective

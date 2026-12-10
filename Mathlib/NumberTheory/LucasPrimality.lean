@@ -20,7 +20,7 @@ certificate.
 
 ## TODO
 
-- Integrate Pratt primality certificates into the `norm_num` primality verifier
+* Integrate Pratt primality certificates into the `norm_num` primality verifier
 
 ## Implementation notes
 

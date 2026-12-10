@@ -47,7 +47,7 @@ This file only contains the final result. The supporting material is spread acro
   Check that density between non-uniform parts increases, and that density between uniform parts
   doesn't decrease too much.
 * `Combinatorics/SimpleGraph/Regularity/Increment`: Gather all those broken up parts into the new
-  equipartition (aka *increment partition*). Check that energy increases by at least a fixed amount.
+  equipartition (aka _increment partition_). Check that energy increases by at least a fixed amount.
 * `Combinatorics/SimpleGraph/Regularity/Lemma`: Wrap everything up into an induction on the energy.
 
 ## TODO

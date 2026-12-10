@@ -14,9 +14,7 @@ A set `s` is said to be a *fundamental domain* of an action of a group `G` on a 
 with respect to a measure `μ` if
 
 * `s` is a measurable set;
-
 * the sets `g • s` over all `g : G` cover almost all points of the whole space;
-
 * the sets `g • s`, are pairwise a.e. disjoint, i.e., `μ (g₁ • s ∩ g₂ • s) = 0` whenever `g₁ ≠ g₂`;
   we require this for `g₂ = 1` in the definition, then deduce it for any two `g₁ ≠ g₂`.
 
@@ -29,7 +27,6 @@ We also generate additive versions of all theorems in this file using the `to_ad
 * We define the `HasFundamentalDomain` typeclass, in particular to be able to define the `covolume`
   of a quotient of `α` by a group `G`, which under reasonable conditions does not depend on the
   choice of fundamental domain.
-
 * We define the `QuotientMeasureEqMeasurePreimage` typeclass to describe a situation in which a
   measure `μ` on `α ⧸ G` can be computed by taking a measure `ν` on `α` of the intersection of the
   pullback with a fundamental domain.

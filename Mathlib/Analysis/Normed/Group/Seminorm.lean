@@ -118,10 +118,12 @@ structure NonarchAddGroupNorm (G : Type*) [AddGroup G] extends NonarchAddGroupSe
   /-- If the image under the norm is zero, then the argument is zero. -/
   protected eq_zero_of_map_eq_zero' : ∀ x, toFun x = 0 → x = 0
 
-/-- `NonarchAddGroupSeminormClass F α` states that `F` is a type of nonarchimedean seminorms on
+/--
+`NonarchAddGroupSeminormClass F α` states that `F` is a type of nonarchimedean seminorms on
 the additive group `α`.
 
-You should extend this class when you extend `NonarchAddGroupSeminorm`. -/
+You should extend this class when you extend `NonarchAddGroupSeminorm`.
+-/
 class NonarchAddGroupSeminormClass (F : Type*) (α : outParam Type*)
     [AddGroup α] [FunLike F α ℝ] : Prop
     extends NonarchimedeanHomClass F α ℝ where
@@ -130,10 +132,12 @@ class NonarchAddGroupSeminormClass (F : Type*) (α : outParam Type*)
   /-- The seminorm is invariant under negation. -/
   protected map_neg_eq_map' (f : F) (a : α) : f (-a) = f a
 
-/-- `NonarchAddGroupNormClass F α` states that `F` is a type of nonarchimedean norms on the
+/--
+`NonarchAddGroupNormClass F α` states that `F` is a type of nonarchimedean norms on the
 additive group `α`.
 
-You should extend this class when you extend `NonarchAddGroupNorm`. -/
+You should extend this class when you extend `NonarchAddGroupNorm`.
+-/
 class NonarchAddGroupNormClass (F : Type*) (α : outParam Type*) [AddGroup α] [FunLike F α ℝ] : Prop
     extends NonarchAddGroupSeminormClass F α where
   /-- If the image under the norm is zero, then the argument is zero. -/

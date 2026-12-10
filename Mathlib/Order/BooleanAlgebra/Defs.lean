@@ -22,7 +22,7 @@ example in mathlib is `Finset α`, the type of all finite subsets of an arbitrar
 (not-necessarily-finite) type `α`.
 
 `GeneralizedBooleanAlgebra α` is defined to be a distributive lattice with bottom (`⊥`) admitting
-a *relative* complement operator, written using "set difference" notation as `x \ y` (`sdiff x y`).
+a _relative_ complement operator, written using "set difference" notation as `x \ y` (`sdiff x y`).
 For convenience, the `BooleanAlgebra` type class is defined to extend `GeneralizedBooleanAlgebra`
 so that it is also bundled with a `\` operator.
 

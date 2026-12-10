@@ -59,7 +59,7 @@ one because the target depends on what is registered: `ℕ` for `ℕ∞`, `ℝ` 
 * `lift` is the per-variable version of the interesting branch of a split: `lift a to ℝ≥0 using ha`
   is what one writes by hand once `a ≠ ⊤` is known. `basify` splits on it instead, and discharges
   the other branch.
-* `norm_cast` removes coercions and therefore lands in the *smallest* type of a cast tower, which
+* `norm_cast` removes coercions and therefore lands in the _smallest_ type of a cast tower, which
   for `ℝ≥0∞` is `ℝ≥0`, not `ℝ`. Reaching `ℝ` means travelling down one coercion and up another,
   which is why `basify_simp` holds `←` lemmas for the extension layer and forward ones for the
   subtype layer.

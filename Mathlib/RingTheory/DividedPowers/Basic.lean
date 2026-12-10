@@ -45,13 +45,11 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 * [P. Berthelot (1974), *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-
 * [P. Berthelot and A. Ogus (1978), *Notes on crystalline
   cohomology*][BerthelotOgus-1978]
 
 * [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
   modules*][Roby-1963]
-
 * [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
 
 ## Discussion
@@ -60,7 +58,6 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
   but several ideals of the same ring might be considered.
   Without any explicit mention of the ideal, it is not clear whether such structures
   should be provided as instances.
-
 * We do not provide any notation such as `a ^[n]` for `dpow a n`.
 -/
 

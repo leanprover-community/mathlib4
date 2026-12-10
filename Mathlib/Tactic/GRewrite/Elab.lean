@@ -17,11 +17,11 @@ import Lean.Elab.ConfigEval
 
 This file defines the tactics that use the backend defined in `Mathlib.Tactic.GRewrite.Core`:
 
-- `grewrite`
-- `grw`
-- `apply_rw`
-- `nth_grewrite`
-- `nth_grw`
+* `grewrite`
+* `grw`
+* `apply_rw`
+* `nth_grewrite`
+* `nth_grw`
 -/
 
 meta section
