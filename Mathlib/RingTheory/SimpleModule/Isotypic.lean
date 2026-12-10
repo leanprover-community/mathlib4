@@ -20,12 +20,9 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 
 * `IsIsotypic R M` means that all simple submodules of the `R`-module `M`
   are isomorphic to each other.
-
 * `isotypicComponent R M S` is the sum of all submodules of `M` isomorphic to `S`.
-
 * `isotypicComponents R M` is the set of all nontrivial isotypic components of `M`
   (where `S` is taken to be simple submodules).
-
 * `Submodule.IsFullyInvariant N` means that the submodule `N` of an `R`-module `M` is mapped into
   itself by all endomorphisms of `M`. The `fullyInvariantSubmodule`s of `M` form a complete
   lattice, which is atomic if `M` is semisimple, in which case the atoms are the isotypic

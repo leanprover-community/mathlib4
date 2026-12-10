@@ -30,7 +30,6 @@ counterpart of this statement for the least element.
   to avoid assumption `[DecidablePred P]`. See `Int.leastOfBdd` for a constructive counterpart.
 
 * `Int.coe_leastOfBdd_eq`: `(Int.leastOfBdd b Hb Hinh : ℤ)` does not depend on `b`.
-
 * `Int.exists_greatest_of_bdd`, `Int.coe_greatest_of_bdd_eq`: versions of the above lemmas with all
   inequalities reversed.
 

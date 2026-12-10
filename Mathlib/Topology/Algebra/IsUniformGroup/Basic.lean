@@ -19,7 +19,6 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 ## Main results
 
 * extension of ℤ-bilinear maps to complete groups (useful for ring completions)
-
 * `QuotientGroup.completeSpace_left` and `QuotientAddGroup.completeSpace_left` guarantee that
   quotients of first countable topological groups by normal subgroups are themselves complete, for
   the left uniformity. We also give versions for the right uniformity. In particular,

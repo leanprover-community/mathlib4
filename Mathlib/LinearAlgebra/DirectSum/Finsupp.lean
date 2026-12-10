@@ -13,13 +13,11 @@ public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
 * `TensorProduct.finsuppLeft`, the tensor product of `ι →₀ M` and `N`
   is linearly equivalent to `ι →₀ M ⊗[R] N`
-
 * `TensorProduct.finsuppScalarLeft`, the tensor product of `ι →₀ R` and `N`
   is linearly equivalent to `ι →₀ N`
 
 * `TensorProduct.finsuppRight`, the tensor product of `M` and `ι →₀ N`
   is linearly equivalent to `ι →₀ M ⊗[R] N`
-
 * `TensorProduct.finsuppScalarRight`, the tensor product of `M` and `ι →₀ R`
   is linearly equivalent to `ι →₀ N`
 

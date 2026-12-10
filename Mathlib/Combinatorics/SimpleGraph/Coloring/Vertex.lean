@@ -30,14 +30,12 @@ the colors.
 
 * `G.Colorable n` is the proposition that `G` is `n`-colorable, which
   is whether there exists a coloring with at most *n* colors.
-
 * `G.chromaticNumber` is the minimal `n` such that `G` is `n`-colorable,
   or `⊤` if it cannot be colored with finitely many colors.
   (Cardinal-valued chromatic numbers are more niche, so we stick to `ℕ∞`.)
   We write `G.chromaticNumber ≠ ⊤` to mean a graph is colorable with finitely many colors.
 
 * `C.colorClass c` is the set of vertices colored by `c : α` in the coloring `C : G.Coloring α`.
-
 * `C.colorClasses` is the set containing all color classes.
 
 ## TODO

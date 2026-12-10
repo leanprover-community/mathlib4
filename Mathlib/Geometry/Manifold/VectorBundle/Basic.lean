@@ -32,7 +32,6 @@ fields, etc.
 
 * `FiberBundle.chartedSpace`: A fiber bundle `E` over a base `B` with model fiber `F` is naturally
   a charted space modelled on `B × F`.
-
 * `FiberBundle.chartedSpace'`: Let `B` be a charted space modelled on `HB`.  Then a fiber bundle
   `E` over a base `B` with model fiber `F` is naturally a charted space modelled on `HB.prod F`.
 
@@ -46,7 +45,6 @@ fields, etc.
   structure groupoid `contMDiffFiberwiseLinear`.
 
 * `Bundle.TotalSpace.isManifold`: A `C^n` vector bundle is naturally a `C^n` manifold.
-
 * `VectorBundleCore.instContMDiffVectorBundle`: If a (topological) `VectorBundleCore` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorBundleCore.IsContMDiff`),
   then the vector bundle constructed from it is a `C^n` vector bundle.

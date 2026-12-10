@@ -22,7 +22,6 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 
 * `IsFoelner.mean μ u F s` : The limit along an ultrafilter `u` of the density of a set `s`
   with respect to a Følner sequence `F` in the measure space `X`.
-
 * `maxFoelner G μ` : The maximal Følner filter with respect to some group `G` acting on a
   measure space `X` is the pullback of `𝓝 0` along the map `s ↦ μ (g • s) / μ s` over measurable
   sets of finite non-zero measure.

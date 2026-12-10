@@ -23,7 +23,6 @@ into the type `(K →+* ℂ) → ℂ` of `ℂ`-vectors indexed by the complex em
 
 * `NumberField.canonicalEmbedding`: the ring homomorphism `K →+* ((K →+* ℂ) → ℂ)` defined by
   sending `x : K` to the vector `(φ x)` indexed by `φ : K →+* ℂ`.
-
 * `NumberField.canonicalEmbedding.integerLattice.inter_ball_finite`: the intersection of the
   image of the ring of integers by the canonical embedding and any ball centered at `0` of finite
   radius is finite.

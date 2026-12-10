@@ -17,7 +17,6 @@ case.
 
 * `SimpleGraph.deleteEdges G s` is the simple graph `G` with the edges `s : Set (Sym2 V)` removed
   from the edge set.
-
 * `SimpleGraph.deleteIncidenceSet G v` is the simple graph `G` with the incidence set of `v`
   removed from the edge set.
 

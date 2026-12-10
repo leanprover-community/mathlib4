@@ -43,12 +43,10 @@ All the following definitions are in the `AddSubgroup` namespace. Hence we can a
 
 * `seminormedAddCommGroupQuotient` : The seminormed group structure on the quotient by
     an additive subgroup. This is an instance so there is no need to explicitly use it.
-
 * `normedAddCommGroupQuotient` : The normed group structure on the quotient by
     a closed additive subgroup. This is an instance so there is no need to explicitly use it.
 
 * `normedMk S` : the normed group hom from `M` to `M ⧸ S`.
-
 * `lift S f hf`: implements the universal property of `M ⧸ S`. Here
     `(f : NormedAddGroupHom M N)`, `(hf : ∀ s ∈ S, f s = 0)` and
     `lift S f hf : NormedAddGroupHom (M ⧸ S) N`.
@@ -60,7 +58,6 @@ All the following definitions are in the `AddSubgroup` namespace. Hence we can a
 ## Main results
 
 * `norm_normedMk` : the operator norm of the projection is `1` if the subspace is not dense.
-
 * `IsQuotient.norm_lift`: Provided `f : normed_hom M N` satisfies `IsQuotient f`, for every
      `n : N` and positive `ε`, there exists `m` such that `f m = n ∧ ‖m‖ < ‖n‖ + ε`.
 

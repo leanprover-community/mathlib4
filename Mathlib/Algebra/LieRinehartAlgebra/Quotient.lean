@@ -16,7 +16,6 @@ structure of a Lie-Rinehart algebra.
 ## Main statements:
 
 * The quotient of a Lie-Rinehart algebra by a strict Lie-Rinehart ideal is a Lie-Rinehart algebra.
-
 * The quotient map `mk'` is a Lie-Rinehart algebra homomorphism.
 
 ## Implementation notes

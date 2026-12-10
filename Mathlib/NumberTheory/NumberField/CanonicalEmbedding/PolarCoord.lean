@@ -29,7 +29,6 @@ mixed space with enough symmetries, see `volume_eq_two_pi_pow_mul_integral` and
 
 * `mixedEmbedding.integral_comp_polarCoord_symm`: the change of variables formula for
   `mixedEmbedding.polarCoord`
-
 * `mixedEmbedding.polarSpaceCoord`: the polar coordinate change of variables between the mixed
   space `ℝ^r₁ × ℂ^r₂` and the polar space `ℝ^(r₁ + r₂) × ℝ^r₂` defined by sending `x` to
   `x w` or `‖x w‖` depending on whether `w` is real or complex for the first component, and
@@ -37,7 +36,6 @@ mixed space with enough symmetries, see `volume_eq_two_pi_pow_mul_integral` and
 
 * `mixedEmbedding.integral_comp_polarSpaceCoord_symm`: the change of variables formula for
   `mixedEmbedding.polarSpaceCoord`
-
 * `mixedEmbedding.volume_eq_two_pi_pow_mul_integral`: if the measurable set `A` of the mixed space
   is norm-stable at complex places in the sense that
   `normAtComplexPlaces⁻¹ (normAtComplexPlaces '' A) = A`, then its volume can be computed via an

@@ -20,7 +20,6 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
 
 * `alternatingGroup.normal_subgroup_eq_bot_or_eq_top`:
   If `α` has at least 5 elements, then a nontrivial normal subgroup of `alternatingGroup` is `⊤`.
-
 * `alternatingGroup.isSimpleGroup`:
   If `α` has at least 5 elements, then `alternatingGroup α` is a simple group.
 

@@ -25,7 +25,6 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 * `IsArtinianRing.localization_surjective`: the canonical homomorphism from a commutative Artinian
   ring to any localization of itself is surjective.
-
 * `IsArtinianRing.isNilpotent_jacobson`: the Jacobson radical of a commutative Artinian ring
   is a nilpotent ideal.
 

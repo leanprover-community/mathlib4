@@ -47,7 +47,6 @@ We compute this subgroup as follows.
 
 * This action defines a group morphism `Equiv.Perm.OnCycleFactors.toPermHom g`
   from `Subgroup.centralizer {g}` to `Equiv.Perm g.cycleFactorsFinset`.
-
 * `Equiv.Perm.OnCycleFactors.range_toPermHom'` is the subgroup of
   `Equiv.Perm g.cycleFactorsFinset` consisting of permutations that
   preserve the cardinality of the support.
@@ -82,13 +81,11 @@ injectivity `Equiv.Perm.OnCycleFactors.kerParam_injective`, its range
 
 * `Equiv.Perm.OnCycleFactors.sign_kerParam_apply_apply` computes the signature
   of the permutation induced given by `Equiv.Perm.OnCycleFactors.kerParam`.
-
 * `Equiv.Perm.nat_card_centralizer g` computes the cardinality
   of the centralizer of `g`.
 
 * `Equiv.Perm.card_isConj_mul_eq g` computes the cardinality
   of the conjugacy class of `g`.
-
 * We now can compute the cardinality of the set of permutations with given cycle type.
   The condition for this cardinality to be zero is given by
   `Equiv.Perm.card_of_cycleType_eq_zero_iff`

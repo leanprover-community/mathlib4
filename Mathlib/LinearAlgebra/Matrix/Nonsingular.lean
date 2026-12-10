@@ -23,7 +23,6 @@ a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 * `Matrix.Nonsingular.of_linearIndependent_col`: if the columns of a square matrix are linearly
   independent, then the matrix is nonsingular. Corollary 3.2(1) of [Tan2016].
-
 * `Matrix.Nonsingular.linearIndependent_col`: if a matrix over a commutative semiring with
   cancellative addition is nonsingular, then its columns are linearly independent.
   Corollary 3.2(2) of [Tan2016].

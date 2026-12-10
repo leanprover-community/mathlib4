@@ -48,7 +48,6 @@ Given `M : Matroid α` ...
 * `RankPos M` means that the bases of `M` are nonempty.
 * `Finitary M` means that a set is independent if and only if all its finite subsets are
     independent.
-
 * `aesop_mat` : a tactic designed to prove `X ⊆ M.E` for some set `X` and matroid `M`.
 
 ## Implementation notes

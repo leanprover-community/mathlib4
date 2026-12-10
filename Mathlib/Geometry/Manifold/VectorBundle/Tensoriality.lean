@@ -29,7 +29,6 @@ fibre `W x`), the construction produces a continuous linear map `V x →L[𝕜] 
 
 * `TensorialAt`: Propositional structure stating that an operation on sections of a vector bundle
   `V` is tensorial.
-
 * `TensorialAt.mkHom`: An operation on sections of `V` which is tensorial at `x` defines a
   continuous linear map out of `V x`.
 

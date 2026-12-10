@@ -20,7 +20,6 @@ a.k.a. the interval `[0, ∞)`. We also define the following operations and stru
 
 * the order on `ℝ≥0` is the restriction of the order on `ℝ`; these relations define a conditionally
   complete linear order with a bottom element, `ConditionallyCompleteLinearOrderBot`;
-
 * `a + b` and `a * b` are the restrictions of addition and multiplication of real numbers to `ℝ≥0`;
   these operations together with `0 = ⟨0, _⟩` and `1 = ⟨1, _⟩` turn `ℝ≥0` into a conditionally
   complete linear ordered archimedean commutative semifield; we have no typeclass for this in

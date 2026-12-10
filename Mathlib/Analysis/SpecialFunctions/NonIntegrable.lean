@@ -29,7 +29,6 @@ latter lemma to prove that the function `fun x => x⁻¹` is integrable on `a..b
 
 * `not_intervalIntegrable_of_sub_inv_isBigO_punctured`: if `1 / (x - c) = O(f)` as `x → c`, `x ≠ c`,
   then `f` is not interval integrable on any nontrivial interval `a..b`, `c ∈ [a, b]`;
-
 * `intervalIntegrable_sub_inv_iff`, `intervalIntegrable_inv_iff`: integrability conditions for
   `(x - c)⁻¹` and `x⁻¹`.
 

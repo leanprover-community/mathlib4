@@ -15,7 +15,6 @@ import Mathlib.Topology.MetricSpace.Pseudo.Basic
 ## Main definitions and results
 
 * `ProperSpace α`: a `PseudoMetricSpace` where all closed balls are compact
-
 * `isCompact_sphere`: any sphere in a proper space is compact.
 * `proper_of_compact`: compact spaces are proper.
 * `secondCountable_of_proper`: proper spaces are sigma-compact, hence second countable.

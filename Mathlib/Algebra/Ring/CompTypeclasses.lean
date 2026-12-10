@@ -35,7 +35,6 @@ Instances of these typeclasses mostly involving `RingHom.id` are also provided:
 
 * For the typeclass `RingHomInvPair σ₁₂ σ₂₁`, `σ₂₁` is marked as an `outParam`,
   as it must typically be found via the typeclass inference system.
-
 * Likewise, for `RingHomCompTriple σ₁₂ σ₂₃ σ₁₃`, `σ₁₃` is marked as an `outParam`,
   for the same reason.
 

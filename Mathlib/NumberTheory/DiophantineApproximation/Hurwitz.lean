@@ -30,7 +30,6 @@ repeatedly constructing smaller intervals around $\xi$, infinitude is achieved.
 
 * `Real.Hurwitz.IsFarey`, defining a Farey interval on 4 integers `p, q, r, s` such that `0 < q, s`
   and `p/q < ξ < r/s` with `q*r - p*s = 1`.
-
 * `Real.Hurwitz.IsGoodApprox` defines a good approximation as one satisfying the Hurwitz bound
   without using division for simplicity. It can be accessed using `Real.Hurwitz.isGoodApprox_iff`.
 

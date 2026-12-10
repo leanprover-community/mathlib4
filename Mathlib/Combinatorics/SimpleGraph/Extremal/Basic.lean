@@ -17,7 +17,6 @@ This file introduces basic definitions for extremal graph theory, including extr
 
 * `SimpleGraph.IsExtremal` is the predicate that `G` has the maximum number of edges of any simple
   graph, with fixed vertices, satisfying `p`.
-
 * `SimpleGraph.extremalNumber` is the maximum number of edges in a `H`-free simple graph on `n`
   vertices.
 

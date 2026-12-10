@@ -16,7 +16,6 @@ We study results about integral ideals of a number field `K`.
 
 * `Ideal.rootsOfUnityMapQuot` : For `I` an integral ideal of `K`, the group morphism from the
   group of roots of unity of `K` of order `n` to `(𝓞 K ⧸ I)ˣ`.
-
 * `Ideal.rootsOfUnityMapQuot_injective`: If the ideal `I` is nontrivial and its norm is coprime
   with `n`, then the map `Ideal.rootsOfUnityMapQuot` is injective.
 

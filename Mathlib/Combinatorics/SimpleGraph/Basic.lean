@@ -21,11 +21,8 @@ This module defines simple graphs on a vertex type `V` as an irreflexive symmetr
 ## Main definitions
 
 * `SimpleGraph` is a structure for symmetric, irreflexive relations.
-
 * `SimpleGraph.neighborSet` is the `Set` of vertices adjacent to a given vertex.
-
 * `SimpleGraph.commonNeighbors` is the intersection of the neighbor sets of two given vertices.
-
 * `SimpleGraph.incidenceSet` is the `Set` of edges containing a given vertex.
 
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `SimpleGraph` forms a

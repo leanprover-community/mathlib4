@@ -121,7 +121,6 @@ directed union is in bijection with the good products w.r.t. `π C (ord I · < o
 ### Main definitions
 
 * `GoodProducts.smaller` is the image of good products coming from a smaller ordinal.
-
 * `GoodProducts.range_equiv`: The image of the `GoodProducts` in `C` is equivalent to the union of
   `smaller C o'` over all ordinals `o' < o`.
 

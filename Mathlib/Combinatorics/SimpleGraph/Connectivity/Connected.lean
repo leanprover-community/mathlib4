@@ -15,14 +15,12 @@ public import Mathlib.Combinatorics.SimpleGraph.Paths
 
 * `SimpleGraph.Reachable` for the relation of whether there exists
   a walk between a given pair of vertices
-
 * `SimpleGraph.Preconnected` and `SimpleGraph.Connected` are predicates
   on simple graphs for whether every vertex can be reached from every other,
   and in the latter case, whether the vertex type is nonempty.
 
 * `SimpleGraph.ConnectedComponent` is the type of connected components of
   a given graph.
-
 * `SimpleGraph.IsBridge` for whether an edge is a bridge edge
 
 ## Main statements

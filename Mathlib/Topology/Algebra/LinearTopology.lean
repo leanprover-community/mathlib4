@@ -39,7 +39,6 @@ hence our definition agrees with [N. Bourbaki, *Algebra II*, chapter 4, §2, n°
   witnessing `R`-linearity and `R'`-linearity may have nothing to do with each other
 * `IsLinearTopology.tendsto_smul_zero`: assume that the topology on `M` is linear.
   For `m : ι → M` such that `m i` tends to 0, `r i • m i` still tends to 0 for any `r : ι → R`.
-
 * `IsLinearTopology.hasBasis_twoSidedIdeal`: if the ring `R` is linearly topologized,
   in the sense that we have both `IsLinearTopology R R` and `IsLinearTopology Rᵐᵒᵖ R`,
   then there exists a basis of neighborhoods of 0 consisting of two-sided ideals.

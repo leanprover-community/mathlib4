@@ -22,7 +22,6 @@ associated to a number field of signature `K` and proves several existence theor
 
 * `NumberField.mixedEmbedding.convexBodyLT`: The set of points `x` such that `‖x w‖ < f w` for all
   infinite places `w` with `f : InfinitePlace K → ℝ≥0`.
-
 * `NumberField.mixedEmbedding.convexBodySum`: The set of points `x` such that
   `∑ w real, ‖x w‖ + 2 * ∑ w complex, ‖x w‖ ≤ B`
 

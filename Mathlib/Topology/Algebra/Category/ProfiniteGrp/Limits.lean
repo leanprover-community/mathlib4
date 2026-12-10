@@ -20,7 +20,6 @@ its quotients by open normal subgroups.
 
 * `toFiniteQuotientFunctor` : The functor from `OpenNormalSubgroup P` to `FiniteGrp`
   sending an open normal subgroup `U` to `P ⧸ U`, where `P : ProfiniteGrp`.
-
 * `toLimit` : The continuous homomorphism from a profinite group `P` to
   the projective limit of its quotients by open normal subgroups ordered by inclusion.
 

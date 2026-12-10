@@ -103,7 +103,6 @@ hold true.
 
 * `H_ind` : Consider a smaller box `J ≤ I`. The hyperplanes passing through the center of `J` split
   it into `2 ^ n` boxes. If `p` holds true on each of these boxes, then it true on `J`.
-
 * `H_nhds` : For each `z` in the closed box `I.Icc` there exists a neighborhood `U` of `z` within
   `I.Icc` such that for every box `J ≤ I` such that `z ∈ J.Icc ⊆ U`, if `J` is homothetic to `I`
   with a coefficient of the form `1 / 2 ^ m`, then `p` is true on `J`.

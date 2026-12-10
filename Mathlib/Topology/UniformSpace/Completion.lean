@@ -31,7 +31,6 @@ In this file we introduce the following concepts:
 
 * `CauchyFilter α` the uniform completion of the uniform space `α` (using Cauchy filters).
   These are not minimal filters.
-
 * `Completion α := Quotient (separationSetoid (CauchyFilter α))` the Hausdorff completion.
 
 ## References

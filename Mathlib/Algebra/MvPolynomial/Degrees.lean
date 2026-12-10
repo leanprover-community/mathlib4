@@ -25,7 +25,6 @@ monomial of $P$.
 
 * `MvPolynomial.degreeOf n p : ℕ` : the total degree of `p` with respect to the variable `n`.
   For example if `p = x⁴y+yz` then `degreeOf y p = 1`.
-
 * `MvPolynomial.totalDegree p : ℕ` :
   the max of the sizes of the multisets `s` whose monomials `X^s` occur in `p`.
   For example if `p = x⁴y+yz` then `totalDegree p = 5`.

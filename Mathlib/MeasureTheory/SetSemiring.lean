@@ -34,7 +34,6 @@ A ring of sets is a set of sets containing `∅`, stable by union, set differenc
   `s \ ⋃₀ I = ⋃₀ hC.disjointOfDiffUnion hs hI`.
 * `MeasureTheory.IsSetSemiring.disjointOfUnion hJ`: for `hJ ⊆ C`, this is a
   `Finset` of pairwise disjoint sets such that `⋃₀ J = ⋃₀ hC.disjointOfUnion hJ`.
-
 * `MeasureTheory.IsSetRing`: property of being a ring of sets.
 
 ## Main statements

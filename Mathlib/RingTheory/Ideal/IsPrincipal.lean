@@ -15,10 +15,8 @@ This file deals with the set of principal ideals of a `CommRing R`.
 ## Main definitions and results
 
 * `Ideal.isPrincipalSubmonoid`: the submonoid of `Ideal R` formed by the principal ideals of `R`.
-
 * `Ideal.isPrincipalNonZeroDivisorsSubmonoid`: the submonoid of `(Ideal R)⁰` formed by the
   non-zero-divisors principal ideals of `R`.
-
 * `Ideal.associatesMulEquivIsPrincipal`: the `MulEquiv` between the monoid of `Associates R` and
   the submonoid of principal ideals of `R`.
 

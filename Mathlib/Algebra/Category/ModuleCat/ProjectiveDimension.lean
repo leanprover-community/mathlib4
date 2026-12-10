@@ -26,7 +26,6 @@ all universe level where the ring `R` is small.
 
 * `ModuleCat.projectiveDimension_eq_of_semiLinearEquiv`: `projectiveDimension` is preserved
   under arbitrary semi-linear equivalence.
-
 * `ModuleCat.hasProjectiveDimensionLE_of_linearEquiv`: a module `N` satisfy
   `HasProjectiveDimensionLE N n` if it is linear equivalent to a module `M` that
   `HasProjectiveDimensionLE M n`.

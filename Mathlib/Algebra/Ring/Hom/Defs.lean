@@ -30,7 +30,6 @@ groups, we use the same structure `RingHom a β`, a.k.a. `α →+* β`, for both
 
 * There's a coercion from bundled homs to fun, and the canonical notation is to
   use the bundled hom as a function via this coercion.
-
 * There is no `SemiringHom` -- the idea is that `RingHom` is used.
   The constructor for a `RingHom` between semirings needs a proof of `map_zero`,
   `map_one` and `map_add` as well as `map_mul`; a separate constructor

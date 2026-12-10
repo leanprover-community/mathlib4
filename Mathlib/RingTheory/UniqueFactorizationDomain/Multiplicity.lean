@@ -22,7 +22,6 @@ import Mathlib.Algebra.FiniteSupport.Basic
 
 * `UniqueFactorizationMonoid.dvd_iff_multiplicity_le`: A nonzero element divides a nonzero element
   iff its multiplicity at every prime is at most that of the other.
-
 * `UniqueFactorizationMonoid.associated_iff_multiplicity_eq`: Two nonzero elements are associated
   iff they have the same multiplicity at every prime.
 -/

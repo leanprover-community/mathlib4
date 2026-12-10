@@ -16,9 +16,7 @@ A graph is complete multipartite iff non-adjacency is transitive.
 ## Main declarations
 
 * `SimpleGraph.IsCompleteMultipartite`: predicate for a graph to be complete multipartite.
-
 * `SimpleGraph.IsCompleteMultipartite.setoid`: the `Setoid` given by non-adjacency.
-
 * `SimpleGraph.IsCompleteMultipartite.iso`: the graph isomorphism from a graph that
   `IsCompleteMultipartite` to the corresponding `completeMultipartiteGraph`.
 
@@ -32,7 +30,6 @@ A graph is complete multipartite iff non-adjacency is transitive.
 
 * `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of *equal*
   size such that two vertices are adjacent if and only if they are in different parts.
-
 * `SimpleGraph.CompleteEquipartiteSubgraph G r t` is a complete equipartite subgraph, that is,
   `r` subsets of vertices each of size `t` such that the vertices in distinct subsets are
   adjacent.

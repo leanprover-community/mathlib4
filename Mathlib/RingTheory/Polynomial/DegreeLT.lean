@@ -20,7 +20,6 @@ This file contains the properties of the submodule of polynomials of degree less
 
 * `degreeLT.basis R n`: a basis for `R[X]_n` the submodule of polynomials with degree `< n`,
   given by the monomials `X^i` for `i < n`.
-
 * `degreeLT.basisProd R m n`: a basis for `R[X]_m × R[X]_n`, which is the sum of two instances of
   the basis given above.
 

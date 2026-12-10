@@ -25,7 +25,6 @@ essential image of the constant sheaf functor.
 
 * `Sheaf.isConstant_iff_of_equivalence` : The property of a sheaf of being constant is invariant
   under equivalence of sheaf categories.
-
 * `Sheaf.isConstant_iff_forget` : Given a "forgetful" functor `U : D ⥤ B` a sheaf `F : Sheaf J D` is
   constant if and only if the sheaf given by postcomposition with `U` is constant.
 -/

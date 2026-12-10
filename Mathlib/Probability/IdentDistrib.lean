@@ -38,7 +38,6 @@ instance:
   are the same.
 * `IdentDistrib.variance_eq`: if `f` and `g` are identically distributed, then their variances
   are the same.
-
 * `IdentDistrib.aestronglyMeasurable_snd`: if `f` and `g` are identically distributed and `f`
   is almost everywhere strongly measurable, then so is `g`.
 * `IdentDistrib.memLp_snd`: if `f` and `g` are identically distributed and `f`

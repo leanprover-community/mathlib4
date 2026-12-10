@@ -21,13 +21,11 @@ This induces a `MulAction G (powersetCard α n)` instance. Then:
 
 * `Set.powerSetCard.mulActionHom_of_embedding`:
   the equivariant map from `Fin n ↪ α` to `powersetCard α n`.
-
 * `Set.powersetCard.isPretransitive_of_isMultiplyPretransitive`
   shows the pretransitivity of that action if the action of `G` on `α` is `n`-pretransitive.
 
 * `Set.powersetCard.isPretransitive` shows that `Equiv.Perm α`
   acts pretransitively on `powersetCard α n`, for all `n`.
-
 * `Set.powersetCard.compl`: Given an equality `m + n = Fintype.card α`,
   the complement of an `n`-combination, as an `m`-combination.
   This map is an equivariant map with respect to a group action on `α`.

@@ -21,9 +21,7 @@ multiplication, and an `R`-module under rescaling.
 
 * `PowerSeries.IsExponential` : for `f : R⟦X⟧`, `IsExponential f` says that `f` is of
   exponential type.
-
 * `PowerSeries.ExponentialModule R` : the exponential module of the commutative ring `R`.
-
 * `PowerSeries.ExponentialModule.linearMap`: for an `A`-algebra map `f : R →ₐ[A] S`, we define
   the induced `linearMap f : ExponentialModule R →ₗ[A] ExponentialModule S`.
 
@@ -31,7 +29,6 @@ multiplication, and an `R`-module under rescaling.
 
 * `PowerSeries.IsExponential.neg` : if `f : R⟦X⟧` is an exponential power series, then the power
   series `f(-X)` is exponential.
-
 * `PowerSeries.IsExponential.invOfUnit_eq_rescale_neg_one` : if `f : R⟦X⟧` is of exponential type,
   then the inverse of `f` is equal to the power series `f(-X)`.
 

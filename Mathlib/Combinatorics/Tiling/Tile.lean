@@ -49,9 +49,7 @@ be used with the theory here.
 
 * `Prototile G X`: A prototile in `X` as acted on by `G`, carrying the information of a subgroup of
   the stabilizer that says when two copies of the prototile are considered the same.
-
 * `Protoset G X ιₚ`: An indexed family of prototiles.
-
 * `PlacedTile ps`: An image of a tile in the protoset `ps`.
 
 ## References

@@ -29,7 +29,6 @@ in general, but we can still register them as `PartialEquiv`s.
 
 * `ModelWithCorners.contDiffOn_extendCoordChange`: if `f` and `f'` lie in the maximal atlas on `M`,
   `I.extendCoordChange f f'` is Cⁿ on its source
-
 * `contDiffOn_ext_coord_change`: for `x x' : M`, the coordinate change
   `(extChartAt I x').symm ≫ extChartAt I x` is continuous on its source
 

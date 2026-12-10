@@ -18,7 +18,6 @@ public import Mathlib.Topology.Ultrafilter
 
 * `isCompact_univ_pi`: **Tychonov's theorem** - an arbitrary product of compact sets
   is compact.
-
 * `isCompact_generateFrom`: **Alexander's subbasis theorem** - suppose `X` is a topological space
   with a subbasis `S` and `s` is a subset of `X`, then `s` is compact if for any open cover of `s`
   with all elements taken from `S`, there is a finite subcover.
