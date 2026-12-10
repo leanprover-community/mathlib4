@@ -24,8 +24,8 @@ continuous affine maps.
 public section
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+  {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
   (f : E →ᴬ[𝕜] F) {x : E} {s : Set E} {L : Filter (E × E)}
 
 namespace ContinuousAffineMap
@@ -33,6 +33,10 @@ namespace ContinuousAffineMap
 /-!
 ### Continuous affine maps
 -/
+
+section hasFDeriv
+
+variable [IsTopologicalAddTorsor E] [IsTopologicalAddTorsor F]
 
 protected theorem hasFDerivAtFilter : HasFDerivAtFilter f f.contLinear L := by
   refine .of_isLittleOTVS <| .congr_left (.zero _ _) ?_
@@ -58,6 +62,21 @@ protected theorem differentiableAt : DifferentiableAt 𝕜 f x :=
 protected theorem differentiableWithinAt : DifferentiableWithinAt 𝕜 f s x :=
   f.differentiableAt.differentiableWithinAt
 
+@[simp, fun_prop]
+protected theorem differentiable : Differentiable 𝕜 f := fun _ =>
+  f.differentiableAt
+
+@[fun_prop]
+protected theorem differentiableOn : DifferentiableOn 𝕜 f s :=
+  f.differentiable.differentiableOn
+
+end hasFDeriv
+
+section fderiv
+
+variable [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
+  [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [T2Space F]
+
 @[simp]
 protected theorem fderiv : fderiv 𝕜 f x = f.contLinear :=
   f.hasFDerivAt.fderiv
@@ -67,12 +86,6 @@ protected theorem fderivWithin (hxs : UniqueDiffWithinAt 𝕜 s x) :
   rw [DifferentiableAt.fderivWithin f.differentiableAt hxs]
   exact f.fderiv
 
-@[simp, fun_prop]
-protected theorem differentiable : Differentiable 𝕜 f := fun _ =>
-  f.differentiableAt
-
-@[fun_prop]
-protected theorem differentiableOn : DifferentiableOn 𝕜 f s :=
-  f.differentiable.differentiableOn
+end fderiv
 
 end ContinuousAffineMap
