@@ -5,9 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Module.Opposite
-public import Mathlib.Topology.UniformSpace.Completion
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+public import Mathlib.Topology.UniformSpace.Completion
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multiplicative action on the completion of a uniform space
@@ -17,6 +19,7 @@ In this file we define typeclasses `UniformContinuousConstVAdd` and
 continuous `(•) c` can be extended to a multiplicative action on `UniformSpace.Completion X`.
 
 In later files once the additive group structure is set up, we provide
+
 * `UniformSpace.Completion.DistribMulAction`
 * `UniformSpace.Completion.MulActionWithZero`
 * `UniformSpace.Completion.Module`
@@ -24,8 +27,7 @@ In later files once the additive group structure is set up, we provide
 TODO: Generalise the results here from the concrete `Completion` to any `AbstractCompletion`.
 -/
 
-@[expose] public section
-
+public section
 
 universe u v w x y
 

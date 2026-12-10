@@ -6,10 +6,8 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
-public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.FiniteSupport.Basic
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 import Mathlib.RingTheory.Nilpotent.Defs
@@ -23,6 +21,7 @@ We aim at a level of generality that allows to apply the theory to algebraic num
 and to function fields (and possibly beyond).
 
 The general set-up for heights is the following. Let `K` be a field.
+
 * We have a `Multiset` of archimedean absolute values on `K` (with values in `ℝ`).
 * We also have a `Set` of non-archimedean (i.e., `|x+y| ≤ max |x| |y|`) absolute values.
 * For a given `x ≠ 0` in `K`, `|x|ᵥ = 1` for all but finitely many (non-archimedean) `v`.
@@ -40,6 +39,7 @@ duplication (in the definitions and statements; the proofs are reduced to those 
 multiplicative height), which is justified, as both versions are frequently used.
 
 We define the following variants.
+
 * `Height.mulHeight₁ x` and `Height.logHeight₁ x` for `x : K`.
   This is the height of an element of `K`.
 * `Height.mulHeight x` and `Height.logHeight x` for `x : ι → K` with `ι` finite. This is the height
@@ -61,7 +61,6 @@ We define the following variants.
 ## Tags
 
 Height, absolute value
-
 -/
 
 @[expose] public noncomputable section
@@ -90,9 +89,6 @@ class AdmissibleAbsValues (K : Type*) [Field K] where
       (archAbsVal.map (· x)).prod * ∏ᶠ v : nonarchAbsVal, v.val x = 1
 
 open AdmissibleAbsValues Real Function
-
-@[deprecated (since := "2026-03-03")] alias
-  AdmissibleAbsValues.mulSupport_finite := AdmissibleAbsValues.hasFiniteMulSupport
 
 attribute [fun_prop] hasFiniteMulSupport
 
@@ -221,7 +217,6 @@ which allows to avoid the condition `x ≠ 0` in most of the results.
 For a finitely supported function `x : ι →₀ K`, we define the height as the height of `x`
 restricted to its support.
 -/
-
 
 namespace Height
 
@@ -382,7 +377,7 @@ lemma mulHeight_comp_le (f : ι → ι') (x : ι' → K) :
   · exact Multiset.prod_map_nonneg fun v _ ↦ Real.iSup_nonneg_of_nonnegHomClass v _
   · exact Multiset.prod_map_le_prod_map₀ _ _ (fun v _ ↦ Real.iSup_nonneg_of_nonnegHomClass v _)
       fun v _ ↦ H v
-  · exact finprod_le_finprod (hasFiniteMulSupport_iSup_nonarchAbsVal h₀)
+  · exact finprod_le_finprod₀ (hasFiniteMulSupport_iSup_nonarchAbsVal h₀)
       (fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _)
       (hasFiniteMulSupport_iSup_nonarchAbsVal hx) fun v ↦ H v.val
 
@@ -439,7 +434,7 @@ lemma mulHeight_eq_one_of_subsingleton {ι : Type*} [Subsingleton ι] (x : ι �
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
   have : Nonempty ι := .intro i
   rw [← mulHeight_smul_eq_mulHeight x (inv_ne_zero hi)]
-  convert! mulHeight_one
+  convert mulHeight_one
   ext1 j
   simpa [Subsingleton.elim j i] using inv_mul_cancel₀ hi
 
@@ -546,7 +541,7 @@ namespace Height
 
 open AdmissibleAbsValues Real Function
 
-variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} {α : Type*} [Finite ι]
+variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} [Finite ι]
 
 /-- The logarithmic height of a tuple does not change under scaling. -/
 lemma logHeight_smul_eq_logHeight (x : ι → K) {c : K} (hc : c ≠ 0) :
@@ -759,7 +754,7 @@ lemma mulHeight_mul_le (x y : ι → K) : mulHeight (x * y) ≤ mulHeight x * mu
   rcases eq_or_ne y 0 with rfl | hy
   · simpa using one_le_mulHeight x
   rw [← mulHeight_fun_mul_eq hx hy,
-    show x * y = (fun a ↦ x a.1 * y a.2) ∘ fun i ↦ (i, i) by ext1; simp]
+    show x * y = (fun a ↦ x a.1 * y a.2) ∘ Function.diag by ext1; simp]
   exact mulHeight_comp_le ..
 
 open Real in
@@ -834,7 +829,7 @@ lemma max_abv_sum_one_le [CharZero S] (v : AbsoluteValue R S) {ι : Type*} {s : 
   · nth_rewrite 1 [← mul_one 1]
     gcongr
     · simp [hs]
-    · exact s.one_le_prod fun _ _ ↦ le_max_right ..
+    · exact s.one_le_prod₀ fun _ _ ↦ le_max_right ..
 
 /-- The "local" version of the height bound for arbitrary sums for nonarchimedean
 absolute values. -/
@@ -843,7 +838,7 @@ lemma max_abv_sum_one_le_of_isNonarchimedean {v : AbsoluteValue R S} (hv : IsNon
     max (v (∑ i ∈ s, x i)) 1 ≤ ∏ i ∈ s, max (v (x i)) 1 := by
   rcases s.eq_empty_or_nonempty with rfl | hs
   · simp
-  refine sup_le ?_ <| s.one_le_prod fun _ _ ↦ le_max_right ..
+  refine sup_le ?_ <| s.one_le_prod₀ fun _ _ ↦ le_max_right ..
   grw [hv.apply_sum_le_sup hs]
   exact sup'_le hs (fun i ↦ v (x i)) fun i hi ↦ le_prod_max_one hi fun i ↦ v (x i)
 
@@ -869,16 +864,18 @@ lemma mulHeight₁_sum_le {α : Type*} {s : Finset α} (hs : s.Nonempty) (x : α
   · exact finprod_nonneg fun _ ↦ by positivity
   · exact prod_map_nonneg fun _ h ↦ by positivity
   · exact prod_map_le_prod_map₀ _ _ (fun _ _ ↦ by positivity) fun _ _ ↦ max_abv_sum_one_le _ hs x
-  · exact finprod_le_finprod (by fun_prop) (fun _ ↦ by grind) (by fun_prop) <|
+  · exact finprod_le_finprod₀ (by fun_prop) (fun _ ↦ by grind) (by fun_prop) <|
       fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.prop) _ x
 
 open Finset in
-/-- The logarithmic height of a finite sum of field elements is at most
+/--
+The logarithmic height of a finite sum of field elements is at most
 `totalWeight K * log n` plus the sum of the individual logarithmic heights,
 where `n` is the number of terms.
 
 (Note that here we do not need to assume that `s` is nonempty, due to the convenient
-junk value `log 0 = 0`.) -/
+junk value `log 0 = 0`.)
+-/
 lemma logHeight₁_sum_le {α : Type*} (s : Finset α) (x : α → K) :
     logHeight₁ (∑ a ∈ s, x a) ≤ (totalWeight K) * log #s + ∑ a ∈ s, logHeight₁ (x a) := by
   rcases s.eq_empty_or_nonempty with rfl | hs

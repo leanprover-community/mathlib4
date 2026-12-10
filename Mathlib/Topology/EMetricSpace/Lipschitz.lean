@@ -6,7 +6,6 @@ Authors: Rohan Mitta, Kevin Buzzard, Alistair Tucker, Johannes Hölzl, Yury Kudr
 module
 
 public import Mathlib.Algebra.Group.End
-public import Mathlib.Tactic.Finiteness
 public import Mathlib.Topology.EMetricSpace.Diam
 
 /-!
@@ -34,7 +33,6 @@ uniformly continuous, and that locally Lipschitz functions are continuous.
 * `LocallyLipschitzOn f s`: states that `f` is locally Lipschitz on `s`.
 * `LocallyLipschitz.continuous`: a locally Lipschitz function is continuous.
 
-
 ## Implementation notes
 
 The parameter `K` has type `ℝ≥0`. This way we avoid conjunction in the definition and have
@@ -46,7 +44,9 @@ argument, and return `LipschitzWith (Real.toNNReal K) f`.
 
 universe u v w x
 
-open Filter Function Set Topology NNReal ENNReal Bornology
+open Filter Function Set NNReal ENNReal
+
+open scoped Topology
 
 variable {α : Type u} {β : Type v} {γ : Type w} {ι : Type x}
 
@@ -78,9 +78,11 @@ theorem lipschitzOnWith_empty (K : ℝ≥0) (f : α → β) : LipschitzOnWith K 
 @[simp] lemma locallyLipschitzOn_empty (f : α → β) : LocallyLipschitzOn ∅ f := fun _ ↦ False.elim
 
 /-- Being Lipschitz on a set is monotone w.r.t. that set. -/
+@[gcongr]
 theorem LipschitzOnWith.mono (hf : LipschitzOnWith K f t) (h : s ⊆ t) : LipschitzOnWith K f s :=
   fun _x x_in _y y_in => hf (h x_in) (h y_in)
 
+@[gcongr]
 lemma LocallyLipschitzOn.mono (hf : LocallyLipschitzOn t f) (h : s ⊆ t) : LocallyLipschitzOn s f :=
   fun x hx ↦ by obtain ⟨K, u, hu, hfu⟩ := hf (h hx); exact ⟨K, u, nhdsWithin_mono _ h hu, hfu⟩
 
@@ -94,15 +96,16 @@ lemma LocallyLipschitzOn.mono (hf : LocallyLipschitzOn t f) (h : s ⊆ t) : Loca
 protected lemma LocallyLipschitz.locallyLipschitzOn (h : LocallyLipschitz f) :
     LocallyLipschitzOn s f := (locallyLipschitzOn_univ.2 h).mono s.subset_univ
 
-theorem lipschitzOnWith_iff_restrict : LipschitzOnWith K f s ↔ LipschitzWith K (s.restrict f) := by
+theorem lipschitzOnWith_iff_restrict :
+    LipschitzOnWith K f s ↔ LipschitzWith K (s.domRestrict f) := by
   simp [LipschitzOnWith, LipschitzWith]
 
 lemma lipschitzOnWith_restrict {t : Set s} :
-    LipschitzOnWith K (s.restrict f) t ↔ LipschitzOnWith K f (s ∩ Subtype.val '' t) := by
+    LipschitzOnWith K (s.domRestrict f) t ↔ LipschitzOnWith K f (s ∩ Subtype.val '' t) := by
   simp [LipschitzOnWith]
 
 lemma locallyLipschitzOn_iff_restrict :
-    LocallyLipschitzOn s f ↔ LocallyLipschitz (s.restrict f) := by
+    LocallyLipschitzOn s f ↔ LocallyLipschitz (s.domRestrict f) := by
   simp only [LocallyLipschitzOn, LocallyLipschitz, SetCoe.forall',
     lipschitzOnWith_restrict,
     nhds_subtype_eq_comap_nhdsWithin, mem_comap]
@@ -148,14 +151,8 @@ theorem edist_lt_mul_of_lt (h : LipschitzWith K f) (hK : K ≠ 0) (hr : edist x 
 theorem mapsTo_closedEBall (h : LipschitzWith K f) (x : α) (r : ℝ≥0∞) :
     MapsTo f (closedEBall x r) (closedEBall (f x) (K * r)) := fun _y hy => h.edist_le_mul_of_le hy
 
-@[deprecated (since := "2026-01-24")]
-alias mapsTo_emetric_closedBall := mapsTo_closedEBall
-
 theorem mapsTo_eball (h : LipschitzWith K f) (hK : K ≠ 0) (x : α) (r : ℝ≥0∞) :
     MapsTo f (eball x r) (eball (f x) (K * r)) := fun _y hy => h.edist_lt_mul_of_lt hK hy
-
-@[deprecated (since := "2026-01-24")]
-alias mapsTo_emetric_ball := mapsTo_eball
 
 theorem edist_lt_top (hf : LipschitzWith K f) {x y : α} (h : edist x y ≠ ⊤) :
     edist (f x) (f y) < ⊤ :=
@@ -209,8 +206,11 @@ protected theorem id : LipschitzWith 1 (@id α) :=
   LipschitzWith.of_edist_le fun _ _ => le_rfl
 
 /-- The inclusion of a subset is 1-Lipschitz. -/
-protected theorem subtype_val (s : Set α) : LipschitzWith 1 (Subtype.val : s → α) :=
+protected theorem subtypeVal (s : Set α) : LipschitzWith 1 (Subtype.val : s → α) :=
   LipschitzWith.of_edist_le fun _ _ => le_rfl
+
+@[deprecated (since := "2026-11-10")]
+protected alias subtype_val := LipschitzWith.subtypeVal
 
 theorem subtype_mk (hf : LipschitzWith K f) {p : β → Prop} (hp : ∀ x, p (f x)) :
     LipschitzWith K (fun x => ⟨f x, hp x⟩ : α → { y // p y }) :=
@@ -218,11 +218,11 @@ theorem subtype_mk (hf : LipschitzWith K f) {p : β → Prop} (hp : ∀ x, p (f 
 
 protected theorem eval {α : ι → Type u} [∀ i, PseudoEMetricSpace (α i)] [Fintype ι] (i : ι) :
     LipschitzWith 1 (Function.eval i : (∀ i, α i) → α i) :=
-  LipschitzWith.of_edist_le fun f g => by convert! edist_le_pi_edist f g i
+  LipschitzWith.of_edist_le fun f g => by convert edist_le_pi_edist f g i
 
 /-- The restriction of a `K`-Lipschitz function is `K`-Lipschitz. -/
-protected theorem restrict (hf : LipschitzWith K f) (s : Set α) : LipschitzWith K (s.restrict f) :=
-  fun x y => hf x y
+protected theorem restrict (hf : LipschitzWith K f) (s : Set α) :
+    LipschitzWith K (s.domRestrict f) := fun x y => hf x y
 
 /-- The composition of Lipschitz functions is Lipschitz. -/
 protected theorem comp {Kf Kg : ℝ≥0} {f : β → γ} {g : α → β} (hf : LipschitzWith Kf f)
@@ -418,17 +418,19 @@ namespace LocallyLipschitzOn
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] {f : α → β} {s : Set α}
 
 protected lemma continuousOn (hf : LocallyLipschitzOn s f) : ContinuousOn f s :=
-  continuousOn_iff_continuous_restrict.2 hf.restrict.continuous
+  continuousOn_iff_continuous_domRestrict.2 hf.restrict.continuous
 
 end LocallyLipschitzOn
 
-/-- Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical fiber”
+/--
+Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical fiber”
 `{a} × t`, `a ∈ s`, and is Lipschitz continuous on each “horizontal fiber” `s × {b}`, `b ∈ t`
 with the same Lipschitz constant `K`. Then it is continuous on `s × t`. Moreover, it suffices
 to require continuity on vertical fibers for `a` from a subset `s' ⊆ s` that is dense in `s`.
 
 The actual statement uses (Lipschitz) continuity of `fun y ↦ f (a, y)` and `fun x ↦ f (x, b)`
-instead of continuity of `f` on subsets of the product space. -/
+instead of continuity of `f` on subsets of the product space.
+-/
 theorem continuousOn_prod_of_subset_closure_continuousOn_lipschitzOnWith [PseudoEMetricSpace α]
     [TopologicalSpace β] [PseudoEMetricSpace γ] (f : α × β → γ) {s s' : Set α} {t : Set β}
     (hs' : s' ⊆ s) (hss' : s ⊆ closure s') (K : ℝ≥0)
@@ -459,12 +461,14 @@ theorem continuousOn_prod_of_subset_closure_continuousOn_lipschitzOnWith [Pseudo
     _ ≤ ε / 2 + ε / 2 := by gcongr
     _ = ε := ENNReal.add_halves _
 
-/-- Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical fiber”
+/--
+Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical fiber”
 `{a} × t`, `a ∈ s`, and is Lipschitz continuous on each “horizontal fiber” `s × {b}`, `b ∈ t`
 with the same Lipschitz constant `K`. Then it is continuous on `s × t`.
 
 The actual statement uses (Lipschitz) continuity of `fun y ↦ f (a, y)` and `fun x ↦ f (x, b)`
-instead of continuity of `f` on subsets of the product space. -/
+instead of continuity of `f` on subsets of the product space.
+-/
 theorem continuousOn_prod_of_continuousOn_lipschitzOnWith [PseudoEMetricSpace α]
     [TopologicalSpace β] [PseudoEMetricSpace γ] (f : α × β → γ) {s : Set α} {t : Set β} (K : ℝ≥0)
     (ha : ∀ a ∈ s, ContinuousOn (fun y => f (a, y)) t)
@@ -472,13 +476,15 @@ theorem continuousOn_prod_of_continuousOn_lipschitzOnWith [PseudoEMetricSpace α
   continuousOn_prod_of_subset_closure_continuousOn_lipschitzOnWith
     f Subset.rfl subset_closure K ha hb
 
-/-- Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical section”
+/--
+Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical section”
 `{a} × univ` for `a : α` from a dense set. Suppose that it is Lipschitz continuous on each
 “horizontal section” `univ × {b}`, `b : β` with the same Lipschitz constant `K`. Then it is
 continuous.
 
 The actual statement uses (Lipschitz) continuity of `fun y ↦ f (a, y)` and `fun x ↦ f (x, b)`
-instead of continuity of `f` on subsets of the product space. -/
+instead of continuity of `f` on subsets of the product space.
+-/
 theorem continuous_prod_of_dense_continuous_lipschitzWith [PseudoEMetricSpace α]
     [TopologicalSpace β] [PseudoEMetricSpace γ] (f : α × β → γ) (K : ℝ≥0) {s : Set α}
     (hs : Dense s) (ha : ∀ a ∈ s, Continuous fun y => f (a, y))
@@ -487,12 +493,14 @@ theorem continuous_prod_of_dense_continuous_lipschitzWith [PseudoEMetricSpace α
   exact continuousOn_prod_of_subset_closure_continuousOn_lipschitzOnWith f (subset_univ _)
     hs.closure_eq.ge K ha fun b _ => hb b
 
-/-- Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical section”
+/--
+Consider a function `f : α × β → γ`. Suppose that it is continuous on each “vertical section”
 `{a} × univ`, `a : α`, and is Lipschitz continuous on each “horizontal section”
 `univ × {b}`, `b : β` with the same Lipschitz constant `K`. Then it is continuous.
 
 The actual statement uses (Lipschitz) continuity of `fun y ↦ f (a, y)` and `fun x ↦ f (x, b)`
-instead of continuity of `f` on subsets of the product space. -/
+instead of continuity of `f` on subsets of the product space.
+-/
 theorem continuous_prod_of_continuous_lipschitzWith [PseudoEMetricSpace α] [TopologicalSpace β]
     [PseudoEMetricSpace γ] (f : α × β → γ) (K : ℝ≥0) (ha : ∀ a, Continuous fun y => f (a, y))
     (hb : ∀ b, LipschitzWith K fun x => f (x, b)) : Continuous f :=

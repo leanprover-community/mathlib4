@@ -5,10 +5,11 @@ Authors: Johan Commelin, Floris van Doorn, Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Data.Set.NAry
+
+import Mathlib.Algebra.Group.Equiv.Basic
 
 /-!
 # Pointwise operations of sets
@@ -18,6 +19,7 @@ This file defines pointwise algebraic operations on sets.
 ## Main declarations
 
 For sets `s` and `t` and scalar `a`:
+
 * `s * t`: Multiplication, set of all `x * y` where `x ∈ s` and `y ∈ t`.
 * `s + t`: Addition, set of all `x + y` where `x ∈ s` and `y ∈ t`.
 * `s⁻¹`: Inversion, set of all `x⁻¹` where `x ∈ s`.
@@ -67,7 +69,7 @@ nat and int actions.
 
 open Function MulOpposite
 
-variable {F α β γ : Type*}
+variable {F α β : Type*}
 
 namespace Set
 
@@ -139,7 +141,6 @@ end One
 
 /-! ### Set negation/inversion -/
 
-
 section Inv
 
 /-- The pointwise inversion of set `s⁻¹` is defined as `{x | x⁻¹ ∈ s}` in scope `Pointwise`. It is
@@ -156,11 +157,14 @@ open scoped Pointwise
 
 section Inv
 
-variable {ι : Sort*} [Inv α] {s t : Set α} {a : α}
+variable [Inv α] {s t : Set α} {a : α}
 
 @[to_additive (attr := simp)]
-theorem inv_setOf (p : α → Prop) : {x | p x}⁻¹ = {x | p x⁻¹} :=
+theorem inv_ofPred (p : α → Prop) : {x | p x}⁻¹ = {x | p x⁻¹} :=
   rfl
+
+@[deprecated (since := "2026-07-09")] alias inv_setOf := inv_ofPred
+@[deprecated (since := "2026-07-09")] alias neg_setOf := neg_ofPred
 
 @[to_additive (attr := simp, push)]
 theorem mem_inv : a ∈ s⁻¹ ↔ a⁻¹ ∈ s :=
@@ -212,15 +216,19 @@ theorem Nonempty.inv (h : s.Nonempty) : s⁻¹.Nonempty :=
 
 @[to_additive (attr := simp)]
 theorem image_inv_eq_inv : (·⁻¹) '' s = s⁻¹ :=
-  congr_fun (image_eq_preimage_of_inverse inv_involutive.leftInverse inv_involutive.rightInverse) _
+  congr($(image_eq_preimage_of_inverse inv_involutive.leftInverse inv_involutive.rightInverse) _)
 
 @[to_additive (attr := simp)]
 theorem inv_eq_empty : s⁻¹ = ∅ ↔ s = ∅ := by
   rw [← image_inv_eq_inv, image_eq_empty]
 
-@[to_additive (attr := simp)]
-instance involutiveInv : InvolutiveInv (Set α) where
+/-- Pointwise inversion of sets is involutive in scope `Pointwise`. -/
+@[to_additive (attr := simp, instance_reducible)
+  /-- Pointwise negation of sets is involutive in scope `Pointwise`. -/]
+def involutiveInv : InvolutiveInv (Set α) where
   inv_inv s := by simp only [← inv_preimage, preimage_preimage, inv_inv, preimage_id']
+
+scoped [Pointwise] attribute [instance] Set.involutiveInv Set.involutiveNeg
 
 @[to_additive (attr := simp)]
 theorem inv_subset_inv : s⁻¹ ⊆ t⁻¹ ↔ s ⊆ t :=
@@ -283,10 +291,9 @@ open scoped Pointwise
 
 /-! ### Set addition/multiplication -/
 
-
 section Mul
 
-variable {ι : Sort*} {κ : ι → Sort*} [Mul α] {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
+variable [Mul α] {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
 
 /-- The pointwise multiplication of sets `s * t` and `t` is defined as `{x * y | x ∈ s, y ∈ t}` in
 scope `Pointwise`. -/
@@ -425,10 +432,9 @@ end Mul
 
 /-! ### Set subtraction/division -/
 
-
 section Div
 
-variable {ι : Sort*} {κ : ι → Sort*} [Div α] {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
+variable [Div α] {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
 
 /-- The pointwise division of sets `s / t` is defined as `{x / y | x ∈ s, y ∈ t}` in locale
 `Pointwise`. -/
@@ -749,7 +755,7 @@ lemma Nontrivial.mul_right : s.Nontrivial → t.Nonempty → (s * t).Nontrivial 
 end IsRightCancelMul
 
 section CancelMonoid
-variable [CancelMonoid α] {s t : Set α} {a : α} {n : ℕ}
+variable [CancelMonoid α] {s : Set α} {a : α} {n : ℕ}
 
 @[to_additive]
 lemma Nontrivial.pow (hs : s.Nontrivial) : ∀ {n}, n ≠ 0 → (s ^ n).Nontrivial
@@ -867,7 +873,6 @@ section Group
 variable [Group α] {s t : Set α} {a b : α}
 
 /-! Note that `Set` is not a `Group` because `s / s ≠ 1` in general. -/
-
 
 @[to_additive (attr := simp)]
 theorem one_mem_div_iff : (1 : α) ∈ s / t ↔ ¬Disjoint s t := by
@@ -1069,7 +1074,6 @@ lemma MapsTo.mul [Mul β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → 
 lemma MapsTo.inv [InvolutiveInv β] {A : Set α} {B : Set β} {f : α → β} (h : MapsTo f A B) :
     MapsTo (f⁻¹) A (B⁻¹) :=
   fun _ ha => inv_mem_inv.2 (h ha)
-
 
 @[to_additive]
 lemma MapsTo.div [Div β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → β}

@@ -31,21 +31,27 @@ Create separate definitions for `sInf_mem` and `HImpClosed` (also useful for `Co
 variable {X : Type*} [Order.Frame X]
 open Set
 
-/-- A sublocale of a locale `X` is a set `S` which is closed under all meets and such that
+/--
+A sublocale of a locale `X` is a set `S` which is closed under all meets and such that
 `x ⇨ s ∈ S` for all `x : X` and `s ∈ S`.
 
 Note that locales are the same thing as frames, but with reverse morphisms, which is why we assume
-`Frame X`. We only need to define locales categorically. See `Locale`. -/
+`Frame X`. We only need to define locales categorically. See `Locale`.
+-/
 structure Sublocale (X : Type*) [Order.Frame X] where
   /-- The set corresponding to the sublocale. -/
   carrier : Set X
-  /-- A sublocale is closed under all meets.
+  /--
+  A sublocale is closed under all meets.
 
-  Do NOT use directly. Use `Sublocale.sInf_mem` instead. -/
+  Do NOT use directly. Use `Sublocale.sInf_mem` instead.
+  -/
   sInf_mem' : ∀ s ⊆ carrier, sInf s ∈ carrier
-  /-- A sublocale is closed under heyting implication.
+  /--
+  A sublocale is closed under heyting implication.
 
-  Do NOT use directly. Use `Sublocale.himp_mem` instead. -/
+  Do NOT use directly. Use `Sublocale.himp_mem` instead.
+  -/
   himp_mem' : ∀ a b, b ∈ carrier → a ⇨ b ∈ carrier
 
 namespace Sublocale
@@ -56,7 +62,7 @@ instance instSetLike : SetLike (Sublocale X) X where
   coe x := x.carrier
   coe_injective s1 s2 h := by cases s1; congr
 
-instance : PartialOrder (Sublocale X) := .ofSetLike (Sublocale X) X
+instance : PartialOrder (Sublocale X) := .ofSetLike (Sublocale X)
 
 @[simp] lemma mem_carrier : a ∈ S.carrier ↔ a ∈ S := .rfl
 
@@ -88,7 +94,7 @@ instance carrier.instSemilatticeInf : SemilatticeInf S := Subtype.semilatticeInf
 
 instance carrier.instOrderTop : OrderTop S := Subtype.orderTop top_mem
 
-instance carrier.instHImp : HImp S where himp a b := ⟨a ⇨ b, S.himp_mem b.2⟩
+instance carrier.instHImp : HImp S where himp a b := ⟨a ⇨ b, S.himp_mem b.property⟩
 
 instance carrier.instInfSet : InfSet S where
   sInf x := ⟨sInf (Subtype.val '' x), S.sInf_mem' _
@@ -121,7 +127,6 @@ private def restrictAux (S : Sublocale X) (a : X) : S := sInf {s : S | a ≤ s}
 
 private lemma le_restrictAux : a ≤ S.restrictAux a := by simp +contextual [restrictAux]
 
-set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
 /-- See `Sublocale.giRestrict` for the public-facing version. -/
 private def giAux (S : Sublocale X) : GaloisInsertion S.restrictAux Subtype.val where
@@ -215,7 +220,6 @@ lemma mem_toSublocale {n : Nucleus X} {x : X} : x ∈ n.toSublocale ↔ ∃ y, n
 
 end Nucleus
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The nuclei on a frame corresponds exactly to the sublocales on this frame.
 The sublocales are ordered dually to the nuclei. -/
 def nucleusIsoSublocale : (Nucleus X)ᵒᵈ ≃o Sublocale X where
@@ -233,10 +237,7 @@ instance Sublocale.instCompleteLattice : CompleteLattice (Sublocale X) :=
   nucleusIsoSublocale.toGaloisInsertion.liftCompleteLattice
 
 set_option backward.isDefEq.respectTransparency false in
-instance Sublocale.instCoframeMinimalAxioms : Order.Coframe.MinimalAxioms (Sublocale X) where
+instance Sublocale.instCoframe : Order.Coframe (Sublocale X) := .ofMinimalAxioms {
   iInf_sup_le_sup_sInf a s := by simp [← toNucleus_le_toNucleus,
     nucleusIsoSublocale.symm_eq_toNucleus, nucleusIsoSublocale.symm.map_sup,
-    nucleusIsoSublocale.symm.map_sInf, sup_iInf_eq, nucleusIsoSublocale.symm.map_iInf]
-
-instance Sublocale.instCoframe : Order.Coframe (Sublocale X) :=
-  .ofMinimalAxioms instCoframeMinimalAxioms
+    nucleusIsoSublocale.symm.map_sInf, sup_iInf_eq, nucleusIsoSublocale.symm.map_iInf] }

@@ -32,14 +32,13 @@ dual, Lax-Milgram
 
 @[expose] public section
 
-
 noncomputable section
 
 open RCLike LinearMap ContinuousLinearMap InnerProductSpace
 
 open LinearMap (ker range)
 
-open RealInnerProductSpace NNReal
+open NNReal
 
 universe u
 

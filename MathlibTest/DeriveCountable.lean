@@ -1,6 +1,8 @@
-import Mathlib.Tactic.DeriveCountable
-import Mathlib.Data.Countable.Basic
-import Mathlib.Logic.Equiv.List
+module
+
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Tactic.DeriveCountable
 
 /-!
 # Tests of the `Countable` deriving handler
@@ -77,7 +79,6 @@ end
 
 example : Countable T1 := inferInstance
 example : Countable T2 := inferInstance
-
 
 /-!
 Not supported: nested inductive types

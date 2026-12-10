@@ -89,8 +89,7 @@ abbrev Function.Injective.linearOrderedCommMonoidWithZero {β : Type*} [Zero β]
   isBot_zero _ := le.1 <| zero ▸ zero_le
   bot_le _ := le.1 <| bot ▸ bot_le
 
-instance (priority := 100) LinearOrderedCommMonoidWithZero.toIsMulTorsionFree :
-    IsMulTorsionFree α where
+instance (priority := 100) LinearOrderedCommMonoidWithZero.toHasUniqueRoots : HasUniqueRoots α where
   pow_left_injective n hn := by simpa using (pow_left_strictMonoOn₀ (M₀ := α) hn).injOn
 
 instance instLinearOrderedAddCommMonoidWithTopAdditiveOrderDual :
@@ -98,13 +97,10 @@ instance instLinearOrderedAddCommMonoidWithTopAdditiveOrderDual :
   top_add' a := by ext; simp [bot_eq_zero]
   isAddLeftRegular_of_ne_top := by simp +contextual [IsRegular.of_ne_zero, bot_eq_zero]
 
-set_option backward.isDefEq.respectTransparency false in
 instance instLinearOrderedAddCommMonoidWithTopOrderDualAdditive :
     LinearOrderedAddCommMonoidWithTop (Additive α)ᵒᵈ where
   top_add' a := by ext; simp; simp [bot_eq_zero (α := α)]
   isAddLeftRegular_of_ne_top := by simp; simp +contextual [bot_eq_zero, IsRegular.of_ne_zero]
-
-variable [NoZeroDivisors α]
 
 lemma pow_pos_iff (hn : n ≠ 0) : 0 < a ^ n ↔ 0 < a := by
   simp_rw [pos_iff_ne_zero, pow_ne_zero_iff hn]
@@ -112,7 +108,7 @@ lemma pow_pos_iff (hn : n ≠ 0) : 0 < a ^ n ↔ 0 < a := by
 end LinearOrderedCommMonoidWithZero
 
 section LinearOrderedCommGroupWithZero
-variable [LinearOrderedCommGroupWithZero α] {a b c d : α} {m n : ℕ}
+variable [LinearOrderedCommGroupWithZero α] {a b c d : α} {n : ℕ}
 
 @[simp]
 theorem Units.zero_lt (u : αˣ) : (0 : α) < u :=
@@ -160,7 +156,7 @@ lemma denselyOrdered_iff_denselyOrdered_units_and_nontrivial_units :
   · refine ⟨fun x y h ↦ ?_⟩
     lift y to αˣ using (ne_zero_of_lt h).isUnit
     obtain rfl | hx := eq_zero_or_pos x
-    · obtain ⟨z, hz⟩ := exists_one_lt' (α := αˣ)
+    · obtain ⟨z, hz⟩ := exists_one_lt (α := αˣ)
       exact ⟨(y * z⁻¹ : αˣ), by simp, Units.val_lt_val.mpr <| by simp [hz]⟩
     · lift x to αˣ using hx.ne'.isUnit
       obtain ⟨z, hz, hz'⟩ := H₂.dense x y (Units.val_lt_val.mpr h)
@@ -210,7 +206,7 @@ section Bot
 instance instBot : Bot (WithZero α) :=
   ⟨none⟩
 
-@[simp← ]
+@[simp ←]
 lemma zero_eq_bot : (0 : WithZero α) = ⊥ := rfl
 
 end Bot
@@ -233,9 +229,6 @@ instance instBoundedOrder [OrderTop α] : BoundedOrder (WithZero α) :=
 
 instance : IsBotZeroClass (WithZero α) where
   isBot_zero _ := bot_le
-
-@[deprecated _root_.zero_le (since := "2026-05-06")]
-protected lemma zero_le (a : WithZero α) : 0 ≤ a := by simp
 
 /-- There is a general version `le_zero_iff`, but this lemma does not require a `PartialOrder`. -/
 @[simp]
@@ -402,7 +395,6 @@ instance instMulLeftReflectLT [Mul α] [MulLeftReflectLT α] :
 
 end PartialOrder
 
-
 section Lattice
 
 instance semilatticeSup [SemilatticeSup α] : SemilatticeSup (WithZero α) where
@@ -525,25 +517,38 @@ variable {G : Type*} [Preorder G] {a b : G}
 
 @[simp] lemma exp_pos : 0 < exp a := by simp [exp]
 
+section AddMonoid
+variable [AddMonoid G]
+
+@[simp] lemma exp_le_one_iff : exp a ≤ 1 ↔ a ≤ 0 := by rw [← exp_zero (M := G), exp_le_exp]
+
+@[simp] lemma exp_lt_one_iff : exp a < 1 ↔ a < 0 := by rw [← exp_zero (M := G), exp_lt_exp]
+
+@[simp] lemma one_le_exp_iff : 1 ≤ exp a ↔ 0 ≤ a := by rw [← exp_zero (M := G), exp_le_exp]
+
+@[simp] lemma one_lt_exp_iff : 1 < exp a ↔ 0 < a := by rw [← exp_zero (M := G), exp_lt_exp]
+
+end AddMonoid
+
 variable [AddGroup G] {x y : Gᵐ⁰}
 
-@[simp] lemma log_le_log (hx : x ≠ 0) (hy : y ≠ 0) : log x ≤ log y ↔ x ≤ y := by
-  lift x to Multiplicative G using hx; lift y to Multiplicative G using hy; simp [log]
-
-@[simp] lemma log_lt_log (hx : x ≠ 0) (hy : y ≠ 0) : log x < log y ↔ x < y := by
-  lift x to Multiplicative G using hx; lift y to Multiplicative G using hy; simp [log]
-
 lemma log_le_iff_le_exp (hx : x ≠ 0) : log x ≤ a ↔ x ≤ exp a := by
-  lift x to Multiplicative G using hx; simpa [log, exp] using .rfl
+  rw [← toAdd_unzero_eq_log hx, ← le_ofAdd_iff hx, exp]
 
 lemma log_lt_iff_lt_exp (hx : x ≠ 0) : log x < a ↔ x < exp a := by
-  lift x to Multiplicative G using hx; simpa [log, exp] using .rfl
+  rw [← toAdd_unzero_eq_log hx, ← lt_ofAdd_iff hx, exp]
+
+@[simp] lemma log_le_log (hx : x ≠ 0) (hy : y ≠ 0) : log x ≤ log y ↔ x ≤ y := by
+  rw [log_le_iff_le_exp hx, exp_log hy]
+
+@[simp] lemma log_lt_log (hx : x ≠ 0) (hy : y ≠ 0) : log x < log y ↔ x < y := by
+  rw [log_lt_iff_lt_exp hx, exp_log hy]
 
 lemma le_log_iff_exp_le (hx : x ≠ 0) : a ≤ log x ↔ exp a ≤ x := by
-  lift x to Multiplicative G using hx; simpa [log, exp] using .rfl
+  rw [← log_le_log exp_ne_zero hx, log_exp]
 
 lemma lt_log_iff_exp_lt (hx : x ≠ 0) : a < log x ↔ exp a < x := by
-  lift x to Multiplicative G using hx; simpa [log, exp] using .rfl
+  rw [← log_lt_log exp_ne_zero hx, log_exp]
 
 lemma le_exp_of_log_le (hxa : log x ≤ a) : x ≤ exp a := by
   obtain rfl | hx := eq_or_ne x 0 <;> simp [← log_le_iff_le_exp, *]
@@ -614,7 +619,7 @@ end LE
 
 section LT
 
-variable [LT α] {x y : WithZero α} {a b : α}
+variable [LT α] {x : WithZero α} {a b : α}
 
 lemma lt_unzeroD_iff (hx : x ≠ 0) : b < x.unzeroD a ↔ b < x := by
   lift x to α using hx; simp
@@ -626,7 +631,7 @@ end LT
 
 section Preorder
 
-variable [Preorder α] {x y : WithZero α} {a b : α}
+variable [Preorder α] {x : WithZero α} {b : α}
 
 theorem le_coe_unzeroD (x : WithZero α) (b : α) : x ≤ x.unzeroD b := by cases x <;> simp
 
@@ -634,7 +639,7 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder α] {x y : WithZero α} {a b : α}
+variable [PartialOrder α] {y : WithZero α} {a b : α}
 
 lemma le_unzeroD (hy : b ≤ y) : b ≤ y.unzeroD a := by
   have hne : y ≠ 0 := ne_bot_of_le_ne_bot WithZero.coe_ne_zero hy

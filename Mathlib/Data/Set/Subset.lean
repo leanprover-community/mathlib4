@@ -5,7 +5,6 @@ Authors: Miguel Marco
 -/
 module
 
-public import Mathlib.Data.Set.Function
 public import Mathlib.Data.Set.Functor
 
 /-!
@@ -28,7 +27,6 @@ Let `α` be a `Type`, `A B : Set α` two sets in `α`, and `C : Set A` a set in 
 This notation, (together with the `↑` notation for `Set.CoeHead`)
 is defined in `Mathlib/Data/Set/Notation.lean` and is scoped to the `Set.Notation` namespace.
 To enable it, use `open Set.Notation`.
-
 
 ## Naming conventions
 
@@ -91,7 +89,7 @@ lemma image_val_sdiff : (↑(D \ E) : Set α) = ↑D \ ↑E := image_sdiff Subty
 
 @[simp]
 lemma image_val_compl : ↑(Dᶜ) = A \ ↑D := by
-  rw [compl_eq_univ_sdiff, image_val_sdiff, image_univ, Subtype.range_coe_subtype, setOf_mem_eq]
+  rw [compl_eq_univ_sdiff, image_val_sdiff, image_univ, Subtype.range_coe_subtype, ofPred_mem_eq]
 
 @[simp]
 lemma image_val_sUnion : ↑(⋃₀ T) = ⋃₀ { (B : Set α) | B ∈ T} := by
@@ -108,21 +106,13 @@ lemma image_val_sInter (hT : T.Nonempty) : (↑(⋂₀ T) : Set α) = ⋂₀ { (
 lemma image_val_iInter [Nonempty ι] : (↑(⋂ i, t i) : Set α) = ⋂ i, (↑(t i) : Set α) :=
   Subtype.val_injective.injOn.image_iInter_eq
 
-@[simp]
-lemma image_val_union_self_right_eq : A ∪ ↑D = A :=
-  union_eq_left.2 image_val_subset
+lemma image_val_union_self_right_eq : A ∪ ↑D = A := by simp
 
-@[simp]
-lemma image_val_union_self_left_eq : ↑D ∪ A = A :=
-  union_eq_right.2 image_val_subset
+lemma image_val_union_self_left_eq : ↑D ∪ A = A := by simp
 
-@[simp]
-lemma image_val_inter_self_right_eq_coe : A ∩ ↑D = ↑D :=
-  inter_eq_right.2 image_val_subset
+lemma image_val_inter_self_right_eq_coe : A ∩ ↑D = ↑D := by simp
 
-@[simp]
-lemma image_val_inter_self_left_eq_coe : ↑D ∩ A = ↑D :=
-  inter_eq_left.2 image_val_subset
+lemma image_val_inter_self_left_eq_coe : ↑D ∩ A = ↑D := by simp
 
 lemma subset_preimage_val_image_val_iff : D ⊆ A ↓∩ ↑E ↔ D ⊆ E := by
   rw [preimage_image_eq _ Subtype.val_injective]

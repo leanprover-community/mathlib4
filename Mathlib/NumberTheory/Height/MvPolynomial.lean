@@ -5,11 +5,12 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Homogenize
 public import Mathlib.NumberTheory.Height.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
+
 import all Mathlib.NumberTheory.Height.Basic
 
 /-!
@@ -32,7 +33,7 @@ private lemma Height.iSup_fun_eq_max (f : Fin 2 → ℝ) : iSup f = max (f 0) (f
 
 namespace IsNonarchimedean
 
-variable {R α β F : Type*} [CommRing R] [AddCommMonoid β] [FunLike F β ℝ] [NonnegHomClass F β ℝ]
+variable {α β F : Type*} [AddCommMonoid β] [FunLike F β ℝ] [NonnegHomClass F β ℝ]
     [ZeroHomClass F β ℝ] {v : F} {l : α → β}
 
 -- NOTE: The following cannot be moved to Mathlib.Algebra.Order.Ring.IsNonarchimedean,
@@ -113,18 +114,20 @@ variable [AdmissibleAbsValues K]
 open AdmissibleAbsValues
 
 open Multiset in
-/-- Let `A : ι' × ι → K`, which we can interpret as a linear map from `ι → K` to `ι' → K`.
+/--
+Let `A : ι' × ι → K`, which we can interpret as a linear map from `ι → K` to `ι' → K`.
 Let `x : ι → K` be a tuple. Then the multiplicative height of `A x` is bounded by
 `#ι ^ totalWeight K * mulHeight A * mulHeight x` (if `ι` is nonempty).
 
-Note: We use the uncurried form of `A` so that we can write `mulHeight A`. -/
+Note: We use the uncurried form of `A` so that we can write `mulHeight A`.
+-/
 theorem mulHeight_linearMap_apply_le [Nonempty ι] (A : ι' × ι → K) (x : ι → K) :
     mulHeight (fun j ↦ ∑ i, A (j, i) * x i) ≤
       Nat.card ι ^ totalWeight K * mulHeight A * mulHeight x := by
   have H₀ : 1 ≤ Nat.card ι ^ totalWeight K * mulHeight A * mulHeight x := by
     rw [show (1 : ℝ) = 1 * 1 * 1 by ring]
     gcongr
-    · exact_mod_cast Nat.one_le_pow _ _ Nat.card_pos
+    · exact mod_cast Nat.one_le_pow _ _ Nat.card_pos
     · exact one_le_mulHeight _
     · exact one_le_mulHeight _
   rcases isEmpty_or_nonempty ι' with hι' | hι'
@@ -148,17 +151,19 @@ theorem mulHeight_linearMap_apply_le [Nonempty ι] (A : ι' × ι → K) (x : ι
     exact v.iSup_abv_linearMap_apply_le A x
   · -- nonarchimedean part: reduce to "local" statement `linearMap_apply_bound_of_isNonarchimedean`
     rw [← finprod_mul_distrib (by fun_prop) (by fun_prop)]
-    refine finprod_le_finprod (by fun_prop)
+    refine finprod_le_finprod₀ (by fun_prop)
       (fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _) (by fun_prop) fun v ↦ ?_
     exact (isNonarchimedean _ v.prop).iSup_abv_linearMap_apply_le A x
 
 open Real in
-/-- Let `A : ι' × ι → K`, which we can interpret as a linear map from `ι → K` to `ι' → K`.
+/--
+Let `A : ι' × ι → K`, which we can interpret as a linear map from `ι → K` to `ι' → K`.
 Let `x : ι → K` be a tuple. Then the logarithmic height of `A x` is bounded by
 `totalWeight K * log #ι + logHeight A + logHeight x`.
 
 (Note that here we do not need to assume that `ι` is nonempty, due to the convenient
-junk value `log 0 = 0`.) -/
+junk value `log 0 = 0`.)
+-/
 theorem logHeight_linearMap_apply_le (A : ι' × ι → K) (x : ι → K) :
     logHeight (fun j ↦ ∑ i, A (j, i) * x i) ≤
       totalWeight K * log (Nat.card ι) + logHeight A + logHeight x := by
@@ -201,12 +206,12 @@ lemma AbsoluteValue.eval_mvPolynomial_le [Finite ι] (v : AbsoluteValue K ℝ)
 -- The "local" version of the height bound for nonarchimedean absolute values.
 lemma IsNonarchimedean.eval_mvPolynomial_le [Finite ι] {v : AbsoluteValue K ℝ}
     (hv : IsNonarchimedean v) {p : MvPolynomial ι K} {N : ℕ} (hp : p.IsHomogeneous N) (x : ι → K) :
-    v (p.eval x) ≤ (⨆ s : p.support, v (coeff s p)) * (⨆ i, v (x i)) ^ N := by
+    v (p.eval x) ≤ (⨆ s : p.support, v (p.coeff s)) * (⨆ i, v (x i)) ^ N := by
   rcases eq_or_ne p 0 with rfl | hp₀
   · simp_all
   rw [eval_eq]
   obtain ⟨s, hs₁, hs₂⟩ :=
-    hv.finset_image_add_of_nonempty (fun d ↦ coeff d p * ∏ i ∈ d.support, x i ^ d i)
+    hv.finset_image_add_of_nonempty (fun d ↦ p.coeff d * ∏ i ∈ d.support, x i ^ d i)
       (support_nonempty.mpr hp₀)
   grw [hs₂]
   simp_rw [v.map_mul, v.map_prod, v.map_pow]
@@ -229,18 +234,18 @@ open AdmissibleAbsValues
 @[expose] noncomputable
 def mulHeightBound (p : ι' → MvPolynomial ι K) : ℝ :=
   (archAbsVal.map fun v ↦ ⨆ j, (AddMonoidAlgebra.coeff <| p j).sum (fun _ c ↦ v c)).prod *
-    ∏ᶠ v : nonarchAbsVal, ⨆ j, max (⨆ s : (p j).support, v.val (coeff s (p j))) 1
+    ∏ᶠ v : nonarchAbsVal, ⨆ j, max (⨆ s : (p j).support, v.val ((p j).coeff s)) 1
 
 lemma mulHeightBound_eq (p : ι' → MvPolynomial ι K) :
     mulHeightBound p =
      (archAbsVal.map fun v ↦ ⨆ j, (AddMonoidAlgebra.coeff <| p j).sum (fun _ c ↦ v c)).prod *
-        ∏ᶠ v : nonarchAbsVal, ⨆ j, max (⨆ s : (p j).support, v.val (coeff s (p j))) 1 :=
+        ∏ᶠ v : nonarchAbsVal, ⨆ j, max (⨆ s : (p j).support, v.val ((p j).coeff s)) 1 :=
   rfl
 
 variable (K ι ι') in
 lemma max_mulHeightBound_zero_one_eq_one :
     max (mulHeightBound (0 : ι' → MvPolynomial ι K)) 1 = 1 := by
-  simp only [mulHeightBound_eq, Pi.zero_apply, support_zero, coeff_zero, AbsoluteValue.map_zero,
+  simp only [mulHeightBound_eq, Pi.zero_apply, support_zero,
     Real.iSup_of_isEmpty, zero_le_one, sup_of_le_right, AddMonoidAlgebra.coeff_zero,
     Finsupp.sum_zero_index, Real.iSup_const_zero, Multiset.map_const', Multiset.prod_replicate,
     sup_eq_right, zero_pow_eq]
@@ -257,11 +262,11 @@ open Function in
 @[fun_prop]
 private lemma hasFiniteMulSupport_iSup_max_iSup_one (h : Nonempty ι') (p : ι' → MvPolynomial ι K) :
     (fun v : nonarchAbsVal ↦
-      ⨆ j, max (⨆ s : (p j).support, v.val (coeff s.val (p j))) 1).HasFiniteMulSupport := by
+      ⨆ j, max (⨆ s : (p j).support, v.val ((p j).coeff s.val)) 1).HasFiniteMulSupport := by
   refine HasFiniteMulSupport.iSup fun j ↦ ?_
   rcases isEmpty_or_nonempty (p j).support with hs₀ | hs₀
   · simp [hasFiniteMulSupport_one]
-  have H (s : (p j).support) : coeff s.val (p j) ≠ 0 := mem_support_iff.mp s.prop
+  have H (s : (p j).support) : (p j).coeff s.val ≠ 0 := mem_support_iff.mp s.prop
   fun_prop (disch := simp [H])
 
 open Real Multiset Finsupp in
@@ -278,11 +283,11 @@ private lemma mulHeight_constantCoeff_le_mulHeightBound {p : ι' → MvPolynomia
     exact prod_map_le_prod_map₀ _ _ (fun v _ ↦ Real.iSup_nonneg_of_nonnegHomClass ..)
       fun v _ ↦ Finite.ciSup_mono (H v)
   · have := (Function.ne_iff.mp h).nonempty
-    refine finprod_le_finprod (by fun_prop)
+    refine finprod_le_finprod₀ (by fun_prop)
       (fun v ↦ Real.iSup_nonneg_of_nonnegHomClass ..) (by fun_prop) ?_
     refine fun v ↦ Finite.ciSup_mono fun j ↦ ?_
-    rw [show constantCoeff (p j) = coeff 0 (p j) from rfl]
-    rcases eq_or_ne (coeff 0 (p j)) 0 with h₀ | h₀
+    rw [show constantCoeff (p j) = (p j).coeff 0 from rfl]
+    rcases eq_or_ne ((p j).coeff 0) 0 with h₀ | h₀
     · simp [h₀]
     · exact le_sup_of_le_left <| Finite.le_ciSup_of_le ⟨0, by simp [h₀]⟩ le_rfl
 
@@ -337,7 +342,7 @@ theorem mulHeight_eval_le {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i,
     have := (Function.ne_iff.mp h₀).nonempty
     have F := hasFiniteMulSupport_iSup_nonarchAbsVal hx
     rw [finprod_pow F, ← finprod_mul_distrib (by fun_prop) (by fun_prop)]
-    refine finprod_le_finprod (by fun_prop)
+    refine finprod_le_finprod₀ (by fun_prop)
       (fun _ ↦ Real.iSup_nonneg_of_nonnegHomClass ..) (by fun_prop) fun v ↦ Real.iSup_le
       (fun j ↦ ?_) ?_
     · grw [(isNonarchimedean _ v.prop).eval_mvPolynomial_le (hp j) x]
@@ -346,14 +351,16 @@ theorem mulHeight_eval_le {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i,
       · grw [← HH₂, ← le_max_left]
     · exact mul_nonneg (iSup_nonneg fun _ ↦ by positivity) <| by simp only [HH₁]
 
-/-- Let `K` be a field with an admissible family of absolute values (giving rise
+/--
+Let `K` be a field with an admissible family of absolute values (giving rise
 to a multiplicative height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,
 the multiplicative height of `fun j : ι' ↦ eval x (p j)` is bounded by a positive constant
 times `mulHeight x ^ N`.
 
-The difference to `mulHeight_eval_le` is that the constant is not made explicit. -/
+The difference to `mulHeight_eval_le` is that the constant is not made explicit.
+-/
 theorem mulHeight_eval_le' {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i, (p i).IsHomogeneous N) :
     ∃ C > 0, ∀ (x : ι → K), mulHeight (fun j ↦ (p j).eval x) ≤ C * mulHeight x ^ N :=
   ⟨_, by positivity, mulHeight_eval_le hp⟩
@@ -372,14 +379,16 @@ theorem logHeight_eval_le {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i,
   pull (disch := positivity) log
   exact (log_le_log <| by positivity) <| mulHeight_eval_le hp x
 
-/-- Let `K` be a field with an admissible family of absolute values (giving rise
+/--
+Let `K` be a field with an admissible family of absolute values (giving rise
 to a logarithmic height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,
 the logarithmic height of `fun j : ι' ↦ eval x (p j)` is bounded by a constant
 plus `N * logHeight x`.
 
-The difference to `logHeight_eval_le` is that the constant is not made explicit. -/
+The difference to `logHeight_eval_le` is that the constant is not made explicit.
+-/
 theorem logHeight_eval_le' {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i, (p i).IsHomogeneous N) :
     ∃ C, ∀ (x : ι → K), logHeight (fun j ↦ (p j).eval x) ≤ C + N * logHeight x :=
   ⟨_, logHeight_eval_le hp⟩
@@ -390,6 +399,7 @@ end Height
 ### Lower bound for the height of the image under a polynomial map
 
 If
+
 * `p : ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `N`,
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,
 * `x : ι → K` is such that for all `k : ι`,
@@ -420,7 +430,7 @@ private lemma mulHeight_eval_ge_aux {M N : ℕ} {q : ι × ι' → MvPolynomial 
     x = 0 := by
   ext i
   simp only [Finset.univ_eq_empty, Finset.sum_empty] at h
-  exact eq_zero_of_pow_eq_zero <| (h i).symm
+  exact eq_zero_of_pow_eq_zero (h i).symm
 
 variable [AdmissibleAbsValues K] [Finite ι]
 
@@ -434,7 +444,8 @@ open AdmissibleAbsValues
   `∑ j, (q (k, j)).eval x * (p j).eval x = (x k) ^ (M + N)`,
 
 then the multiplicative height of `fun j ↦ (p j).eval x` is bounded below by an (explicit) positive
-constant depending only on `q` times the `N`th power of the multiplicative height of `x`. -/
+constant depending only on `q` times the `N`th power of the multiplicative height of `x`.
+-/
 theorem mulHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
     (hq : ∀ a, (q a).IsHomogeneous M) (p : ι' → MvPolynomial ι K) {x : ι → K}
     (h : ∀ k, ∑ j, (q (k, j)).eval x * (p j).eval x = (x k) ^ (M + N)) :
@@ -467,7 +478,8 @@ theorem mulHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
 then the multiplicative height of `fun j ↦ (p j).eval x` is bounded below by a positive
 constant depending only on `q` times the `N`th power of the multiplicative height of `x`.
 
-The difference to `mulHeight_eval_ge` is that the constant is not made explicit. -/
+The difference to `mulHeight_eval_ge` is that the constant is not made explicit.
+-/
 theorem mulHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
     (hq : ∀ a, (q a).IsHomogeneous M) :
     ∃ C > 0, ∀ (p : ι' → MvPolynomial ι K) {x : ι → K}
@@ -487,7 +499,8 @@ open Real in
   `∑ j, (q (k, j)).eval x * (p j).eval x = (x k) ^ (M + N)`,
 
 then the logarithmic height of `fun j ↦ (p j).eval x` is bounded below by an (explicit)
-constant depending only on `q` plus `N` times the logarithmic height of `x`. -/
+constant depending only on `q` plus `N` times the logarithmic height of `x`.
+-/
 theorem logHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
     (hq : ∀ a, (q a).IsHomogeneous M) (p : ι' → MvPolynomial ι K) {x : ι → K}
     (h : ∀ k, ∑ j, (q (k, j)).eval x * (p j).eval x = (x k) ^ (M + N)) :
@@ -511,7 +524,8 @@ theorem logHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
 then the logarithmic height of `fun j ↦ (p j).eval x` is bounded below by a
 constant plus `N` times the logarithmic height of `x`.
 
-The difference to `logHeight_eval_ge` is that the constant is not made explicit. -/
+The difference to `logHeight_eval_ge` is that the constant is not made explicit.
+-/
 theorem logHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
     (hq : ∀ a, (q a).IsHomogeneous M) :
     ∃ C, ∀ (p : ι' → MvPolynomial ι K) {x : ι → K}
@@ -558,14 +572,14 @@ lemma mulHeight_sym2_le :
   simp only [pow_one] at hC
   refine ⟨max C 1, by grind, fun a b c d ↦ ?_⟩
   by_cases hab : ![a, b] = 0
-  · rw [hab, mulHeight_zero, mul_one, show a = 0 from congrFun hab 0,
-      show b = 0 from congrFun hab 1,
+  · rw [hab, mulHeight_zero, mul_one, show a = 0 from congr($hab 0),
+      show b = 0 from congr($hab 1),
       show ![0 * c, 0 * d + 0 * c, 0 * d] = 0 by ext i; fin_cases i <;> simp, mulHeight_zero]
     grw [← one_le_mulHeight]
     grind
   by_cases hcd : ![c, d] = 0
-  · rw [hcd, mulHeight_zero, mul_one, show c = 0 from congrFun hcd 0,
-      show d = 0 from congrFun hcd 1,
+  · rw [hcd, mulHeight_zero, mul_one, show c = 0 from congr($hcd 0),
+      show d = 0 from congr($hcd 1),
       show ![a * 0, a * 0 + b * 0, b * 0] = 0 by ext i; fin_cases i <;> simp, mulHeight_zero]
     grw [← one_le_mulHeight]
     grind

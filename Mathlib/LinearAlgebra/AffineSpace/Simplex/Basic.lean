@@ -18,15 +18,12 @@ This file defines n-dimensional simplices in affine space.
 
 * `Simplex` is a bundled type with collection of `n + 1` points in affine space that are affinely
   independent, where `n` is the dimension of the simplex.
-
 * `Triangle` is a simplex with three points, defined as an abbreviation for simplex with `n = 2`.
-
 * `face` is a simplex with a subset of the points of the original simplex.
 
 ## References
 
 * https://en.wikipedia.org/wiki/Simplex
-
 -/
 
 @[expose] public section
@@ -71,7 +68,7 @@ instance [Inhabited P] : Inhabited (Simplex k P 0) :=
   ⟨mkOfPoint k default⟩
 
 instance nonempty : Nonempty (Simplex k P 0) :=
-  ⟨mkOfPoint k <| AddTorsor.nonempty.some⟩
+  ⟨mkOfPoint k AddTorsor.nonempty.some⟩
 
 -- Although `simp` can prove this, it is still useful as a `simp` lemma, since the `simp`-generated
 -- proof uses `range_eq_singleton_iff`, which does not apply when the LHS of this lemma appears
@@ -186,6 +183,10 @@ instance {α} [Nontrivial α] (i : α) : Nonempty ({i}ᶜ : Set _) :=
     s.points i ∈ affineSpan k (s.points '' fs) ↔ i ∈ fs :=
   s.independent.mem_affineSpan_iff _ _
 
+lemma mem_affineSpan_range {n : ℕ} (s : Simplex k P n) (i : Fin (n + 1)) :
+    s.points i ∈ affineSpan k (Set.range s.points) :=
+  mem_affineSpan k (Set.mem_range_self i)
+
 lemma affineCombination_mem_affineSpan_faceOpposite_iff {n : ℕ} [NeZero n] {s : Simplex k P n}
     {w : Fin (n + 1) → k} (hw : ∑ i, w i = 1) {i : Fin (n + 1)} :
     Finset.univ.affineCombination k s.points w ∈
@@ -275,7 +276,6 @@ theorem reindex_map {m n : ℕ} (s : Simplex k P m) (e : Fin (m + 1) ≃ Fin (n 
     (s.map f hf).reindex e = (s.reindex e).map f hf :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 lemma range_face_reindex {m n : ℕ} (s : Simplex k P m) (e : Fin (m + 1) ≃ Fin (n + 1))
     {fs : Finset (Fin (n + 1))} {n' : ℕ} (h : #fs = n' + 1) :
     Set.range ((s.reindex e).face h).points =
@@ -327,7 +327,7 @@ theorem restrict_map_restrict
     (hS₁ : affineSpan k (Set.range s.points) ≤ S₁) (hfS : AffineSubspace.map f S₁ ≤ S₂) :
     letI := Nonempty.map (AffineSubspace.inclusion hS₁) inferInstance
     letI := Nonempty.map (AffineSubspace.inclusion hfS) inferInstance
-    (s.restrict S₁ hS₁).map (f.restrict hfS) (AffineMap.restrict.injective hf _) =
+    (s.restrict S₁ hS₁).map (f.restrict hfS) (AffineMap.restrict_injective hf _) =
       (s.map f hf).restrict S₂ (Eq.trans_le
           (by simp [AffineSubspace.map_span, Set.range_comp])
           (AffineSubspace.map_mono f hS₁) |>.trans hfS) := by
@@ -516,7 +516,7 @@ lemma closedInterior_subset_affineSpan {n : ℕ} {s : Simplex k P n} :
 @[simp] lemma interior_eq_empty (s : Simplex k P 0) : s.interior = ∅ := by
   ext p
   simp only [Simplex.interior, Simplex.setInterior, Nat.reduceAdd, univ_unique, Fin.default_eq_zero,
-    Fin.isValue, sum_singleton, Set.mem_Ioo, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false,
+    Fin.isValue, sum_singleton, Set.mem_Ioo, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false,
     not_exists, not_and]
   intro w h hi
   simpa [h] using hi 0
@@ -525,7 +525,7 @@ lemma closedInterior_subset_affineSpan {n : ℕ} {s : Simplex k P n} :
     s.closedInterior = {s.points 0} := by
   ext p
   simp only [Simplex.closedInterior, Simplex.setInterior, Nat.reduceAdd, univ_unique,
-    Fin.default_eq_zero, Fin.isValue, sum_singleton, Set.mem_Icc, Set.mem_setOf_eq,
+    Fin.default_eq_zero, Fin.isValue, sum_singleton, Set.mem_Icc, Set.mem_ofPred_eq,
     Set.mem_singleton_iff]
   constructor
   · rintro ⟨w, h0, hi, rfl⟩
@@ -556,11 +556,10 @@ lemma affineCombination_mem_setInterior_face_iff_mem (I : Set k) {n : ℕ} (s : 
         (fun i hi ↦ hi0 _ (by simpa using hi)) (fun _ ↦ rfl), hw]
     have hw'01 (i) : w' i ∈ I := hii (fs.orderEmbOfFin h i) (by simp)
     rw [← (s.face h).affineCombination_mem_setInterior_iff hw'] at hw'01
-    convert! hw'01
+    convert hw'01
     convert! Finset.univ.affineCombination_map (fs.orderEmbOfFin h).toEmbedding w s.points using 1
     simp only [map_orderEmbOfFin_univ, Finset.affineCombination_indicator_subset _ _ fs.subset_univ]
-    congr
-    grind [Set.indicator_eq_self, mem_support]
+    grind [Set.indicator_eq_self]
 
 lemma affineCombination_mem_interior_face_iff_mem_Ioo {n : ℕ} (s : Simplex k P n)
     {fs : Finset (Fin (n + 1))} {m : ℕ} (h : #fs = m + 1) {w : Fin (n + 1) → k}
@@ -653,7 +652,7 @@ theorem disjoint_interior_closedInterior_face {n : ℕ}
     Disjoint s.interior (s.face h).closedInterior := by
   refine Set.disjoint_left.mpr fun p hleft hright ↦ ?_
   have hp : p ∈ affineSpan k (Set.range s.points) :=
-    Set.mem_of_mem_of_subset hleft <| s.interior_subset_closedInterior.trans <|
+    Set.mem_of_mem_of_subset hleft <| s.interior_subset_closedInterior.trans
       s.closedInterior_subset_affineSpan
   grind [affineCombination_mem_interior_iff, affineCombination_mem_closedInterior_face_iff_mem_Icc,
     eq_affineCombination_of_mem_affineSpan_of_fintype]

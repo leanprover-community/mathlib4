@@ -6,6 +6,7 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Algebra.Star.Basic
+
 /-!
 # Morphisms of star monoids
 
@@ -49,6 +50,7 @@ namespace StarMonoidHom
 
 variable [Monoid A] [Star A] [Monoid B] [Star B]
 
+@[macro_inline]
 instance : FunLike (A →⋆* B) A B where
   coe f := f.toFun
   coe_injective f g h := by cases f; cases g; simp_all
@@ -67,7 +69,7 @@ initialize_simps_projections StarMonoidHom (toFun → coe)
 
 /-- Construct a `StarMonoidHom` from a morphism in some type which preserves `1`, `*` and `star`. -/
 @[simps]
-def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
     A →⋆* B where
   toFun := f
   map_one' := map_one f
@@ -184,6 +186,7 @@ section Basic
 variable [Mul A] [Mul B] [Mul C] [Mul D]
 variable [Star A] [Star B] [Star C] [Star D]
 
+@[macro_inline]
 instance : EquivLike (A ≃⋆* B) A B where
   coe e := e.toFun
   inv e := e.invFun
@@ -221,7 +224,7 @@ nonrec def symm (e : A ≃⋆* B) : B ≃⋆* A :=
   { e.symm with
     map_star' := fun b => by
       simpa only [EquivLike.apply_inv_apply, EquivLike.inv_apply_apply] using!
-        congr_arg (EquivLike.inv e) (map_star e (EquivLike.inv e b)).symm }
+        congr(EquivLike.inv e $((map_star e (EquivLike.inv e b)).symm)) }
 
 /-- See Note [custom simps projection] -/
 def Simps.apply (e : A ≃⋆* B) : A → B := e
@@ -246,7 +249,7 @@ theorem coe_mk (e h₁) : ⇑(⟨e, h₁⟩ : A ≃⋆* B) = e := rfl
 
 /-- Construct a `StarMulEquiv` from an equivalence in some type which preserves `*` and `star`. -/
 @[simps]
-def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
     A ≃⋆* B where
   toFun := f
   invFun := EquivLike.inv f
@@ -333,10 +336,9 @@ def ofStarMonoidHom (f : A →⋆* B) (g : B →⋆* A) (h₁ : g.comp f = .id _
   map_star' := map_star f
 
 /-- Promote a bijective star monoid homomorphism to a star monoid equivalence. -/
-noncomputable def ofBijective (f : A →⋆* B) (hf : Function.Bijective f) : A ≃⋆* B :=
-  { MulEquiv.ofBijective f (hf : Function.Bijective (f : A → B)) with
-    toFun := f
-    map_star' := map_star f }
+noncomputable def ofBijective (f : A →⋆* B) (hf : Function.Bijective f) : A ≃⋆* B where
+  toMulEquiv := .ofBijective f hf
+  map_star' := map_star f
 
 @[simp]
 theorem coe_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
@@ -346,6 +348,10 @@ theorem coe_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
 theorem ofBijective_apply {f : A →⋆* B} (hf : Function.Bijective f) (a : A) :
     StarMulEquiv.ofBijective f hf a = f a :=
   rfl
+
+@[simp]
+lemma toMulEquiv_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
+    (ofBijective f hf).toMulEquiv = .ofBijective f hf := rfl
 
 end Bijective
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subtraction of measures
 
@@ -18,7 +21,7 @@ Specifically, note that if you have `α = {1,2}`, and `μ {1} = 2`, `μ {2} = 0`
 `ν univ ≠ ∞`, then `(μ - ν) + ν = μ`.
 -/
 
-@[expose] public section
+public section
 
 open Set
 
@@ -60,7 +63,6 @@ protected theorem zero_sub : 0 - μ = 0 :=
 protected theorem sub_self : μ - μ = 0 :=
   sub_eq_zero_of_le le_rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 protected theorem sub_zero : μ - 0 = μ := by
   rw [sub_def]
@@ -83,7 +85,7 @@ theorem sub_apply [IsFiniteMeasure ν] (h₁ : MeasurableSet s) (h₂ : ν ≤ �
   -- Now, we demonstrate `μ - ν = measure_sub`, and apply it.
   have h_measure_sub_add : ν + measure_sub = μ := by
     ext1 t h_t_measurable_set
-    simp only [Pi.add_apply, coe_add]
+    simp only [add_apply]
     rw [MeasureTheory.Measure.ofMeasurable_apply _ h_t_measurable_set, add_comm,
       tsub_add_cancel_of_le (h₂ t)]
   have h_measure_sub_eq : μ - ν = measure_sub := by
@@ -93,7 +95,7 @@ theorem sub_apply [IsFiniteMeasure ν] (h₁ : MeasurableSet s) (h₂ : ν ≤ �
       simp [add_comm, h_measure_sub_add]
     apply le_sInf
     intro d h_d
-    rw [← h_measure_sub_add, mem_setOf_eq, add_comm d] at h_d
+    rw [← h_measure_sub_add, mem_ofPred_eq, add_comm d] at h_d
     apply Measure.le_of_add_le_add_left h_d
   rw [h_measure_sub_eq]
   apply Measure.ofMeasurable_apply _ h₁
@@ -116,13 +118,13 @@ theorem restrict_sub_eq_restrict_sub_restrict (h_meas_s : MeasurableSet s) :
   apply le_antisymm
   · refine sInf_le_sInf_of_isCoinitialFor ?_
     intro ν' h_ν'_in
-    rw [mem_setOf_eq] at h_ν'_in
+    rw [mem_ofPred_eq] at h_ν'_in
     refine ⟨ν'.restrict s, ?_, restrict_le_self⟩
     refine ⟨ν' + (⊤ : Measure α).restrict sᶜ, ?_, ?_⟩
-    · rw [mem_setOf_eq, add_right_comm, Measure.le_iff]
+    · rw [mem_ofPred_eq, add_right_comm, Measure.le_iff]
       intro t h_meas_t
       repeat rw [← measure_inter_add_sdiff t h_meas_s]
-      refine add_le_add ?_ ?_
+      gcongr ?_ + ?_
       · rw [add_apply, add_apply]
         apply le_add_right _
         rw [← restrict_eq_self μ inter_subset_right,
@@ -136,7 +138,7 @@ theorem restrict_sub_eq_restrict_sub_restrict (h_meas_s : MeasurableSet s) :
       simp [restrict_apply h_meas_t, restrict_apply (h_meas_t.inter h_meas_s), inter_assoc]
   · refine sInf_le_sInf_of_isCoinitialFor ?_
     refine forall_mem_image.2 fun t h_t_in => ⟨t.restrict s, ?_, le_rfl⟩
-    rw [Set.mem_setOf_eq, ← restrict_add]
+    rw [Set.mem_ofPred_eq, ← restrict_add]
     exact restrict_mono Subset.rfl h_t_in
 
 theorem sub_apply_eq_zero_of_restrict_le_restrict (h_le : μ.restrict s ≤ ν.restrict s)

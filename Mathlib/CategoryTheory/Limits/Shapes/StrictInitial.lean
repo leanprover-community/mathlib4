@@ -5,7 +5,7 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
 /-!
 # Strict initial objects
@@ -16,7 +16,7 @@ namely that the only function to the empty set is from itself.
 
 We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
-Strictly speaking, this says that *any* initial object must be strict, rather than that strict
+Strictly speaking, this says that _any_ initial object must be strict, rather than that strict
 initial objects exist, which turns out to be a more useful notion to formalise.
 
 If the binary product of `X` with a strict initial object exists, it is also initial.
@@ -34,11 +34,11 @@ The dual notion (strict terminal objects) occurs much less frequently in practic
 * Show Cartesian closed categories have strict initials
 
 ## References
+
 * https://ncatlab.org/nlab/show/strict+initial+object
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -200,8 +200,6 @@ theorem IsTerminal.subsingleton_to (hI : IsTerminal I) {A : C} : Subsingleton (I
 
 variable {J : Type v} [SmallCategory J]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- If all but one object in a diagram is strict terminal, then the limit is isomorphic to the
 said object via `limit.π`. -/
 theorem limit_π_isIso_of_is_strict_terminal (F : J ⥤ C) [HasLimit F] (i : J)

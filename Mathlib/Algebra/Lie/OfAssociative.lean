@@ -5,10 +5,7 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Lie.Basic
-public import Mathlib.Algebra.Lie.Subalgebra
 public import Mathlib.Algebra.Lie.Submodule
-public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
 /-!
 # Lie algebras of associative algebras
@@ -35,7 +32,6 @@ lie algebra, ring commutator, adjoint action
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -69,7 +65,6 @@ section AssociativeModule
 
 variable {M : Type w} [AddCommGroup M] [Module A M]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- We can regard a module over an associative ring `A` as a Lie ring module over `A` with Lie
 bracket equal to its ring commutator.
 
@@ -97,7 +92,6 @@ section LieAlgebra
 
 variable {R : Type u} [CommRing R] [Algebra R A]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An associative algebra gives rise to a Lie algebra by taking the bracket to be the ring
 commutator. -/
 instance (priority := 100) LieAlgebra.ofAssociativeAlgebra : LieAlgebra R A where
@@ -111,11 +105,13 @@ section AssociativeRepresentation
 
 variable {M : Type w} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A representation of an associative algebra `A` is also a representation of `A`, regarded as a
+/--
+A representation of an associative algebra `A` is also a representation of `A`, regarded as a
 Lie algebra via the ring commutator.
 
 See the comment at `LieRingModule.ofAssociativeModule` for why the possibility `M = A` means
-this cannot be a global instance. -/
+this cannot be a global instance.
+-/
 theorem LieModule.ofAssociativeModule : LieModule R A M where
   smul_lie := smul_assoc
   lie_smul := smul_algebra_smul_comm
@@ -143,7 +139,6 @@ namespace AlgHom
 variable {B : Type w} {C : Type w₁} [Ring B] [Ring C] [Algebra R B] [Algebra R C]
 variable (f : A →ₐ[R] B) (g : B →ₐ[R] C)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The map `ofAssociativeAlgebra` associating a Lie algebra to an associative algebra is
 functorial. -/
 def toLieHom : A →ₗ⁅R⁆ B :=
@@ -169,7 +164,7 @@ theorem toLieHom_comp : (g.comp f : A →ₗ⁅R⁆ C) = (g : B →ₗ⁅R⁆ C)
   rfl
 
 theorem toLieHom_injective {f g : A →ₐ[R] B} (h : (f : A →ₗ⁅R⁆ B) = (g : A →ₗ⁅R⁆ B)) : f = g := by
-  ext a; exact LieHom.congr_fun h a
+  ext a; congrm $h a
 
 end AlgHom
 
@@ -185,9 +180,11 @@ variable (R : Type u) (L : Type v) (M : Type w)
 variable [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
+/--
+A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
 
-See also `LieModule.toModuleHom`. -/
+See also `LieModule.toModuleHom`.
+-/
 @[simps]
 def LieModule.toEnd : L →ₗ⁅R⁆ Module.End R M where
   toFun x :=
@@ -225,7 +222,7 @@ open Function
 
 namespace LieModule
 
-/-- A Lie module is *faithful* if the associated map `L → End M` is injective. -/
+/-- A Lie module is _faithful_ if the associated map `L → End M` is injective. -/
 @[mk_iff]
 class IsFaithful : Prop where
   injective_toEnd : Injective <| toEnd R L M
@@ -240,7 +237,6 @@ lemma ext_of_isFaithful [IsFaithful R L M] {x y : L} (h : ∀ m : M, ⁅x, m⁆ 
     x = y :=
   (toEnd_eq_iff R L M).mp <| LinearMap.ext h
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma toEnd_eq_zero_iff [IsFaithful R L M] {x : L} :
     toEnd R L M x = 0 ↔ x = 0 := by
@@ -267,7 +263,6 @@ end LieModule
 
 end IsFaithful
 
-
 section
 
 open LieAlgebra LieModule
@@ -279,7 +274,7 @@ lemma LieSubmodule.coe_toEnd_pow (N : LieSubmodule R L M) (x : L) (y : N) (n : �
     ((toEnd R L N x ^ n) y : M) = (toEnd R L M x ^ n) y := by
   induction n generalizing y with
   | zero => rfl
-  | succ n ih => simp only [pow_succ', Module.End.mul_apply, ih, LieSubmodule.coe_toEnd]
+  | succ n ih => simp only [pow_succ', mul_apply_eq_comp, ih, LieSubmodule.coe_toEnd]
 
 lemma LieSubalgebra.coe_ad (H : LieSubalgebra R L) (x y : H) :
     (ad R H x y : L) = ad R L x y := rfl
@@ -309,7 +304,7 @@ lemma LieModule.toEnd_pow_lie (x y : L) (z : M) (n : ℕ) :
   | succ n ih =>
     rw [Finset.sum_antidiagonal_choose_succ_nsmul
       (fun i j ↦ ⁅((ad R L x) ^ i) y, ((φ x) ^ j) z⁆) n]
-    simp only [pow_succ', Module.End.mul_apply, ih, map_sum, map_nsmul,
+    simp only [pow_succ', mul_apply_eq_comp, ih, map_sum, map_nsmul,
       toEnd_lie, nsmul_add, sum_add_distrib]
     rw [add_comm, add_left_cancel_iff, sum_congr rfl]
     rintro ⟨i, j⟩ hij
@@ -339,7 +334,7 @@ lemma toEnd_pow_comp_lieHom :
 
 lemma toEnd_pow_apply_map (m : M) :
     (toEnd R L M₂ x ^ k) (f m) = f ((toEnd R L M x ^ k) m) :=
-  LinearMap.congr_fun (toEnd_pow_comp_lieHom f k x) m
+  congr($(toEnd_pow_comp_lieHom f k x) m)
 
 end LieModule
 
@@ -367,14 +362,13 @@ theorem toEnd_restrict_eq_toEnd (h := N.toEnd_comp_subtype_mem x) :
 
 lemma mapsTo_pow_toEnd_sub_algebraMap {φ : R} {k : ℕ} {x : L} :
     MapsTo ((toEnd R L M x - algebraMap R (Module.End R M) φ) ^ k) N N := by
-  rw [Module.End.coe_pow]
+  rw [FunLike.coe_pow_eq_iterate]
   exact MapsTo.iterate (fun m hm ↦ N.sub_mem (N.lie_mem hm) (N.smul_mem _ hm)) k
 
 end LieSubmodule
 
 open LieAlgebra
 
-set_option backward.isDefEq.respectTransparency false in
 theorem LieAlgebra.ad_eq_lmul_left_sub_lmul_right (A : Type v) [Ring A] [Algebra R A] :
     (ad R A : A → Module.End R A) = LinearMap.mulLeft R - LinearMap.mulRight R := by
   ext a b; simp [LieRing.of_associative_ring_bracket]
@@ -387,7 +381,6 @@ theorem LieSubalgebra.ad_comp_incl_eq (K : LieSubalgebra R L) (x : K) :
 
 end AdjointAction
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A subalgebra of an associative algebra is a Lie subalgebra of the associated Lie algebra. -/
 def lieSubalgebraOfSubalgebra (R : Type u) [CommRing R] (A : Type v) [Ring A] [Algebra R A]
     (A' : Subalgebra R A) : LieSubalgebra R A :=
@@ -429,7 +422,6 @@ variable {R : Type u} {A₁ : Type v} {A₂ : Type w}
 variable [CommRing R] [Ring A₁] [Ring A₂] [Algebra R A₁] [Algebra R A₂]
 variable (e : A₁ ≃ₐ[R] A₂)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An equivalence of associative algebras is an equivalence of associated Lie algebras. -/
 def toLieEquiv : A₁ ≃ₗ⁅R⁆ A₂ :=
   { e.toLinearEquiv with

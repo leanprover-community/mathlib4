@@ -5,8 +5,8 @@ Authors: Calle Sönne
 -/
 module
 
-public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Modification.Oplax
+public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
 /-!
 # Modifications between transformations of pseudofunctors
@@ -24,7 +24,6 @@ Given two pseudofunctors `F` and `G`, we define:
   between `F` and `G`, where the morphisms are modifications, and composition is given by vertical
   composition of modifications. Note that this a scoped instance in the `Pseudofunctor.StrongTrans`
   namespace, so you need to run `open scoped Pseudofunctor.StrongTrans` to access it.
-
 -/
 
 @[expose] public section
@@ -65,7 +64,6 @@ namespace Modification
 variable (Γ : Modification η θ)
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The modification between the corresponding strong transformation of the underlying oplax
 functors. -/
 @[simps]
@@ -134,9 +132,11 @@ structure Hom where
   /-- The underlying modification of strong transformations. -/
   as : Modification η θ
 
-/-- Category structure on the strong transformations between pseudofunctors.
+/--
+Category structure on the strong transformations between pseudofunctors.
 
-Note that this a scoped instance in the `Pseudofunctor.StrongTrans` namespace. -/
+Note that this a scoped instance in the `Pseudofunctor.StrongTrans` namespace.
+-/
 @[simps!]
 scoped instance homCategory : Category (F ⟶ G) where
   Hom := Hom

@@ -17,10 +17,10 @@ as a Noetherian integrally closed commutative ring (domain) of Krull dimension a
 
 ## Main definitions
 
-- `IsDedekindRing` defines a Dedekind ring as a commutative ring that is
+* `IsDedekindRing` defines a Dedekind ring as a commutative ring that is
   Noetherian, integrally closed in its field of fractions and has Krull dimension at most one.
   `isDedekindRing_iff` shows that this does not depend on the choice of field of fractions.
-- `IsDedekindDomain` defines a Dedekind domain as a Dedekind ring that is a domain.
+* `IsDedekindDomain` defines a Dedekind domain as a Dedekind ring that is a domain.
 
 ## Implementation notes
 
@@ -48,7 +48,6 @@ dedekind domain, dedekind ring
 
 public section
 
-
 variable (R A K : Type*) [CommRing R] [CommRing A] [Field K]
 
 open scoped nonZeroDivisors Polynomial
@@ -63,6 +62,11 @@ theorem Ideal.IsPrime.isMaximal {R : Type*} [CommRing R] [DimensionLEOne R]
     {p : Ideal R} (h : p.IsPrime) (hp : p ≠ ⊥) : p.IsMaximal :=
   DimensionLEOne.maximalOfPrime hp h
 
+theorem Ideal.mem_minimalPrimes_of_ne_bot {R : Type*} [CommRing R] [Ring.DimensionLEOne R]
+    {p q : Ideal R} [q.IsPrime] (hp : p ≠ ⊥) (hpq : p ≤ q) : q ∈ p.minimalPrimes :=
+  ⟨⟨‹_›, hpq⟩, fun r ⟨hr1, hr2⟩ h ↦
+    ((hr1.isMaximal (ne_bot_of_le_ne_bot hp hr2)).eq_of_le Ideal.IsPrime.ne_top' h).ge⟩
+
 namespace Ring.DimensionLEOne
 
 instance principal_ideal_ring [IsDomain A] [IsPrincipalIdealRing A] :
@@ -74,10 +78,8 @@ theorem of_isIntegral (B : Type*) [CommRing B] [IsDomain B] [Nontrivial R]
     [Algebra R B] [Algebra.IsIntegral R B] [DimensionLEOne R] :
     DimensionLEOne B where
   maximalOfPrime := fun {p} ne_bot _ =>
-    IsIntegral.isMaximal_of_isMaximal_comap p
-      (Ideal.IsPrime.isMaximal inferInstance (IsIntegral.comap_ne_bot R ne_bot))
-
-@[deprecated (since := "2026-05-08")] alias isIntegralClosure := of_isIntegral
+    IsIntegral.isMaximal_of_isMaximal_under p
+      (Ideal.IsPrime.isMaximal inferInstance (IsIntegral.under_ne_bot R ne_bot))
 
 nonrec instance integralClosure [Nontrivial R] [IsDomain A] [Algebra R A] [DimensionLEOne R] :
     DimensionLEOne (integralClosure R A) :=
@@ -98,8 +100,9 @@ theorem of_ringEquiv [hA : Ring.DimensionLEOne A] (e : R ≃+* A) : Ring.Dimensi
   maximalOfPrime {P} hP_ne hP_prime := by
     rw [← Ideal.map_comap_eq_self_of_equiv e.symm P,
       Ideal.isMaximal_map_iff_of_bijective _ e.symm.bijective]
-    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime e.symm)
-    simp [Ideal.map_eq_bot_iff_of_injective e.injective, hP_ne]
+    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime (e.symm : A →+* R))
+    rwa [comap_symm, ne_eq, Ideal.map_eq_bot_iff_of_injective]
+    exact e.injective
 
 -- TODO: replace `Ring.DimensionLEOne` with `Ring.KrullDimLE`.
 instance (priority := low) {R : Type*} [CommRing R] [Ring.DimensionLEOne R] : Ring.KrullDimLE 1 R :=
@@ -107,7 +110,8 @@ instance (priority := low) {R : Type*} [CommRing R] [Ring.DimensionLEOne R] : Ri
 
 end Ring.DimensionLEOne
 
-/-- A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
+/--
+A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
 This is exactly `IsDedekindDomain` minus the `IsDomain` hypothesis.
@@ -116,7 +120,7 @@ The integral closure condition is independent of the choice of field of fraction
 use `isDedekindRing_iff` to prove `IsDedekindRing` for a given `fraction_map`.
 -/
 class IsDedekindRing : Prop
-  extends IsNoetherian A A, DimensionLEOne A, IsIntegralClosure A A (FractionRing A)
+  extends IsNoetherianRing A, DimensionLEOne A, IsIntegralClosure A A (FractionRing A)
 
 /-- An integral domain is a Dedekind domain if and only if it is
 Noetherian, has dimension ≤ 1, and is integrally closed in a given fraction field.
@@ -139,15 +143,16 @@ This is exactly `IsDedekindRing` plus the `IsDomain` hypothesis.
 The integral closure condition is independent of the choice of field of fractions:
 use `isDedekindDomain_iff` to prove `IsDedekindDomain` for a given `fraction_map`.
 
-This is the default implementation, but there are equivalent definitions,
-`IsDedekindDomainDvr` and `IsDedekindDomainInv`.
+See also `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` and
+`isDedekindDomain_iff_mul_inv_cancel`.
 -/
 class IsDedekindDomain : Prop
   extends IsDomain A, IsDedekindRing A
 
 attribute [instance 90] IsDedekindDomain.toIsDomain
 
-/-- Make a Dedekind domain from a Dedekind ring given that it is a domain.
+/--
+Make a Dedekind domain from a Dedekind ring given that it is a domain.
 
 `IsDedekindRing` and `IsDedekindDomain` form a cycle in the typeclass hierarchy:
 `IsDedekindRing R + IsDomain R` imply `IsDedekindDomain R`, which implies `IsDedekindRing R`.

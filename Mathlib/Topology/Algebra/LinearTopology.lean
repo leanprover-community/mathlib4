@@ -6,7 +6,6 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández, Anatole Dedec
 module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
-public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
 /-! # Linear topologies on modules and rings
@@ -40,7 +39,6 @@ hence our definition agrees with [N. Bourbaki, *Algebra II*, chapter 4, §2, n°
   witnessing `R`-linearity and `R'`-linearity may have nothing to do with each other
 * `IsLinearTopology.tendsto_smul_zero`: assume that the topology on `M` is linear.
   For `m : ι → M` such that `m i` tends to 0, `r i • m i` still tends to 0 for any `r : ι → R`.
-
 * `IsLinearTopology.hasBasis_twoSidedIdeal`: if the ring `R` is linearly topologized,
   in the sense that we have both `IsLinearTopology R R` and `IsLinearTopology Rᵐᵒᵖ R`,
   then there exists a basis of neighborhoods of 0 consisting of two-sided ideals.
@@ -134,12 +132,14 @@ lemma mk_of_hasBasis' {ι : Sort*} {S : Type*} [SetLike S M]
     (fun _ ↦ h.mem_iff.mp)
 
 variable (R) in
-/-- To show that `M` is linearly-topologized as an `R`-module, it suffices to show
+/--
+To show that `M` is linearly-topologized as an `R`-module, it suffices to show
 that it has a basis of neighborhoods of zero made of `R`-submodules.
 
 Note: for technical reasons detailed in the module docstring, Lean sometimes struggles to find the
 right `SMulMemClass` instance. See `IsLinearTopology.mk_of_hasBasis'` for a more
-explicit variant. -/
+explicit variant.
+-/
 lemma mk_of_hasBasis {ι : Sort*} {S : Type*} [SetLike S M]
     [SMulMemClass S R M] [AddSubmonoidClass S M]
     {p : ι → Prop} {s : ι → S}
@@ -170,7 +170,7 @@ open Set Pointwise in
 is linear with respect to each of these rings. Then, it has a basis of neighborhoods of zero
 made of sub-`(R, R')`-bimodules.
 
-The proof is inspired by lemma 9 in [I. Kaplansky, *Topological Rings*](kaplansky_topological_1947).
+The proof is inspired by lemma 9 in [I. Kaplansky, *Topological Rings*][kaplansky_topological_1947].
 TODO: Formalize the lemma in its full strength.
 
 Note: due to the lack of a satisfying theory of sub-bimodules, we use `AddSubgroup`s with
@@ -292,7 +292,6 @@ theorem hasBasis_right_ideal [IsLinearTopology Rᵐᵒᵖ R] :
     (𝓝 0).HasBasis (fun I : Submodule Rᵐᵒᵖ R ↦ (I : Set R) ∈ 𝓝 0) (fun I ↦ (I : Set R)) :=
   hasBasis_submodule Rᵐᵒᵖ
 
-set_option backward.isDefEq.respectTransparency false in
 open Set Pointwise in
 /-- If a ring `R` is linearly ordered as a left *and* right module over itself,
 then it has a basis of neighborhoods of zero made of *two-sided* ideals.
@@ -345,7 +344,7 @@ end Ring
 
 section CommRing
 
-variable {R M : Type*} [CommRing R] [TopologicalSpace R]
+variable {R : Type*} [CommRing R] [TopologicalSpace R]
 
 /-- If `R` is commutative and left-linearly topologized, it is also right-linearly topologized. -/
 instance (priority := 100) [IsLinearTopology R R] :

@@ -5,13 +5,12 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Order.Lattice
 public import Mathlib.Order.ModularLattice
-public import Mathlib.Data.List.Sort
-public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Logic.Equiv.Functor
-public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Order.RelSeries
+
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Logic.Equiv.Functor
 
 /-!
 # Jordan-Hölder Theorem
@@ -22,6 +21,7 @@ this file. Examples of `JordanHolderLattice` include `Subgroup G` if `G` is a gr
 separately for both groups and modules, the proof in this file can be applied to both.
 
 ## Main definitions
+
 The main definitions in this file are `JordanHolderLattice` and `CompositionSeries`,
 and the relation `Equivalent` on `CompositionSeries`
 
@@ -58,18 +58,19 @@ Provide instances of `JordanHolderLattice` for subgroups.
 
 @[expose] public section
 
-
 universe u
 
 open Set RelSeries
 
-/-- A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
+/--
+A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
 Jordan Hölder lattice is a lattice equipped with a notion of maximality, `IsMaximal`.
 
 Examples include `Subgroup G` if `G` is a group, and `Submodule R M` if `M` is an `R`-module.
 
 In the example of subgroups, `IsMaximal H K` means that `H` is a maximal normal subgroup of `K`.
-In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`. -/
+In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`.
+-/
 class JordanHolderLattice (X : Type u) [Lattice X] where
   IsMaximal : X → X → Prop
   lt_of_isMaximal : ∀ {x y}, IsMaximal x y → x < y
@@ -79,8 +80,8 @@ class JordanHolderLattice (X : Type u) [Lattice X] where
 
 namespace JordanHolderLattice
 
-/-- Every modular lattice is a Jordan Hölder lattice. -/
-instance (X : Type u) [Lattice X] [IsModularLattice X] : JordanHolderLattice X where
+/-- Every weakly lower modular lattice is a Jordan Hölder lattice. -/
+instance (X : Type u) [Lattice X] [IsWeakLowerModularLattice X] : JordanHolderLattice X where
   IsMaximal := (· ⋖ ·)
   lt_of_isMaximal := CovBy.lt
   sup_eq_of_isMaximal hxz hyz := hxz.wcovBy.sup_eq hyz.wcovBy
@@ -116,7 +117,7 @@ theorem Iso.rel
     (h_rel : ∀ {x y}, IsMaximal x (x ⊔ y) → e (x, x ⊔ y) (x ⊓ y, y))
     {x y : X × X} (h_iso : Iso x y) : e x y := by
   have : IsEquiv (X × X) e := { refl _ := h_refl, symm _ _ := h_symm, trans _ _ _ := h_trans }
-  refine Relation.EqvGen.eqvGen_le ?_ h_iso
+  refine Relation.eqvGen_le ?_ _ _ h_iso
   rintro ⟨a, b⟩ ⟨c, d⟩ ⟨h, rfl : b = a ⊔ d, rfl : c = a ⊓ d⟩
   exact h_rel h
 
@@ -222,7 +223,7 @@ theorem mem_eraseLast_of_ne_of_mem {s : CompositionSeries X} {x : X}
   have hi : (i : ℕ) < (s.length - 1).succ := by
     conv_rhs => rw [← Nat.succ_sub (length_pos_of_nontrivial ⟨_, ⟨i, rfl⟩, _, s.last_mem, hx⟩),
       Nat.add_one_sub_one]
-    exact lt_of_le_of_ne (Nat.le_of_lt_succ i.2) (by simpa [last, s.inj, Fin.ext_iff] using hx)
+    exact lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) (by simpa [last, s.inj, Fin.ext_iff] using hx)
   exact ⟨⟨↑i, hi⟩, by simp⟩
 
 theorem mem_eraseLast {s : CompositionSeries X} {x : X} (h : 0 < s.length) :
@@ -243,11 +244,10 @@ theorem isMaximal_eraseLast_last {s : CompositionSeries X} (h : 0 < s.length) :
     IsMaximal s.eraseLast.last s.last := by
   rw [last_eraseLast, last]
   have := s.step ⟨s.length - 1, by lia⟩
-  simp only [Fin.castSucc_mk, Fin.succ_mk, mem_setOf_eq] at this
-  convert! this using 3
+  simp only [Fin.castSucc_mk, Fin.succ_mk, mem_ofPred_eq] at this
+  convert this using 3
   exact (tsub_add_cancel_of_le h).symm
 
-set_option backward.isDefEq.respectTransparency false in
 theorem eq_snoc_eraseLast {s : CompositionSeries X} (h : 0 < s.length) :
     s = snoc (eraseLast s) s.last (isMaximal_eraseLast_last h) := by
   ext x
@@ -389,7 +389,7 @@ theorem length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero
     {s₁ s₂ : CompositionSeries X} (hb : s₁.head = s₂.head)
     (ht : s₁.last = s₂.last) (hs₁ : s₁.length = 0) : s₂.length = 0 := by
   have : Fin.last s₂.length = (0 : Fin s₂.length.succ) :=
-    s₂.injective (hb.symm.trans ((congr_arg s₁ (Fin.ext (by simp [hs₁]))).trans ht)).symm
+    s₂.injective (hb.symm.trans (congr(s₁ $(Fin.ext (by simp [hs₁]))).trans ht)).symm
   simpa [Fin.ext_iff]
 
 theorem length_pos_of_head_eq_head_of_last_eq_last_of_length_pos {s₁ s₂ : CompositionSeries X}
@@ -412,7 +412,6 @@ theorem eq_of_head_eq_head_of_last_eq_last_of_length_eq_zero {s₁ s₂ : Compos
   ext
   simp [*]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a `CompositionSeries`, `s`, and an element `x`
 such that `x` is maximal inside `s.last` there is a series, `t`,
 such that `t.last = x`, `t.head = s.head`

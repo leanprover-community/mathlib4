@@ -26,11 +26,9 @@ will always pick the later typeclass in this situation, and does not care whethe
 example {M1 : MeasurableSpace Ω} [M2 : MeasurableSpace Ω] {μ : Measure Ω} : sorry := sorry
 example [M1 : MeasurableSpace Ω] {M2 : MeasurableSpace Ω} {μ : Measure Ω} : sorry := sorry
 ```
-
 -/
 
 public section
-
 
 open Set MeasureTheory ENNReal
 
@@ -150,10 +148,12 @@ section Integral
 
 variable {𝓧 𝓨 E F G : Type*} [MeasurableSpace 𝓧] [MeasurableSpace 𝓨]
 
-/-- If `X` and `Y` are two independent and integrable random variables, and `B` is a function of
+/--
+If `X` and `Y` are two independent and integrable random variables, and `B` is a function of
 two variables such that `‖B x y‖ₑ ≤ C * ‖x‖ₑ * ‖y‖ₑ`, then `B X Y` is integrable.
 
-This is useful in particular if `B` is a continuous bilinear map. -/
+This is useful in particular if `B` is a continuous bilinear map.
+-/
 theorem IndepFun.integrable_op
     [TopologicalSpace E] [ContinuousENorm E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [TopologicalSpace F] [ContinuousENorm F] [MeasurableSpace F] [OpensMeasurableSpace F]
@@ -169,8 +169,8 @@ theorem IndepFun.integrable_op
     gcongr with ω
     simp [← mul_assoc, hB]
   _ = C * ((∫⁻ ω, ‖X ω‖ₑ ∂μ) * (∫⁻ ω, ‖Y ω‖ₑ ∂μ)) := by
-    rw [lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun'' hX.1.enorm hY.1.enorm
-        (hXY.comp measurable_enorm measurable_enorm)]
+    rw [lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun'' hX.1.eNorm hY.1.eNorm
+        (hXY.comp measurable_eNorm measurable_eNorm)]
   _ < ∞ := mul_lt_top (by finiteness) (mul_lt_top hX.2 hY.2)
 
 /-- A continuous bilinear map applied to two independent and integrable random variables
@@ -186,11 +186,13 @@ theorem IndepFun.integrable_bilin {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   rw [← toReal_le_toReal (by finiteness) (by finiteness)]
   simp [B.le_opNorm₂]
 
-/-- If `X` and `Y` are two independent random variables, `B X Y` is integrable, `Y` is not
+/--
+If `X` and `Y` are two independent random variables, `B X Y` is integrable, `Y` is not
 almost-surely `0` and `c * ‖x‖ₑ * ‖y‖ₑ ≤ ‖B x y‖ₑ`, then `X` is integrable.
 
 This is useful for the case where `B` is scalar multiplication, as it will allow to drop
-integrability hypotheses. -/
+integrability hypotheses.
+-/
 theorem IndepFun.integrable_left_of_integrable_op
     [TopologicalSpace E] [ContinuousENorm E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [NormedAddGroup F] [MeasurableSpace F] [OpensMeasurableSpace F]
@@ -202,28 +204,30 @@ theorem IndepFun.integrable_left_of_integrable_op
     Integrable X μ := by
   refine ⟨hX, ?_⟩
   have I : (∫⁻ ω, ‖Y ω‖ₑ ∂μ) ≠ 0 := fun H ↦ by
-    have I : (fun ω => ‖Y ω‖ₑ : Ω → ℝ≥0∞) =ᵐ[μ] 0 := (lintegral_eq_zero_iff' hY.enorm).1 H
+    have I : (fun ω => ‖Y ω‖ₑ : Ω → ℝ≥0∞) =ᵐ[μ] 0 := (lintegral_eq_zero_iff' hY.eNorm).1 H
     apply h'Y
     filter_upwards [I] with ω hω
     simpa using hω
-  refine hasFiniteIntegral_iff_enorm.mpr <| lt_top_iff_ne_top.2 fun H => ?_
-  have J : (‖X ·‖ₑ) ⟂ᵢ[μ] (‖Y ·‖ₑ) := hXY.comp measurable_enorm measurable_enorm
+  refine hasFiniteIntegral_iff_eNorm.mpr <| lt_top_iff_ne_top.2 fun H => ?_
+  have J : (‖X ·‖ₑ) ⟂ᵢ[μ] (‖Y ·‖ₑ) := hXY.comp measurable_eNorm measurable_eNorm
   have : ∞ < ∞ := calc
     ∞ = c * ((∫⁻ ω, ‖X ω‖ₑ ∂μ) * (∫⁻ ω, ‖Y ω‖ₑ ∂μ)) := by
       rw [H, top_mul I, mul_top (by simpa)]
     _ ≤ ∫⁻ ω, ‖B (X ω) (Y ω)‖ₑ ∂μ := by
-      rw [← lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun'' hX.enorm hY.enorm J,
+      rw [← lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun'' hX.eNorm hY.eNorm J,
         ← lintegral_const_mul'' _ (by fun_prop)]
       gcongr with ω
       simp [hB, ← mul_assoc]
     _ < ∞ := h'XY.2
   contradiction
 
-/-- If `X` and `Y` are two independent random variables, `B X Y` is integrable, `X` is not
+/--
+If `X` and `Y` are two independent random variables, `B X Y` is integrable, `X` is not
 almost-surely `0` and `c * ‖x‖ₑ * ‖y‖ₑ ≤ ‖B x y‖ₑ`, then `Y` is integrable.
 
 This is useful for the case where `B` is scalar multiplication, as it will allow to drop
-integrability hypotheses. -/
+integrability hypotheses.
+-/
 theorem IndepFun.integrable_right_of_integrable_op
     [NormedAddGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [TopologicalSpace F] [ContinuousENorm F] [MeasurableSpace F] [OpensMeasurableSpace F]
@@ -264,13 +268,15 @@ theorem IndepFun.integral_bilin_comp_comp
   exact Continuous.comp_aestronglyMeasurable₂ (g := (B · ·)) (by fun_prop)
     hf.1.comp_fst hg.1.comp_snd
 
-/-- If `X` and `Y` are random variables and `B` is a continuous bilinear map
+/--
+If `X` and `Y` are random variables and `B` is a continuous bilinear map
 such that `∀ x y, c * ‖x‖ * ‖y‖ ≤ ‖B x y‖`, then
 `∫ ω, B (f (X ω)) (g (Y ω)) ∂μ = B (∫ ω, f (X ω) ∂μ) (∫ ω, g (Y ω) ∂μ).`
 
 The assumption on `B` allows to drop the integrability condition in
 `IndepFun.integral_bilin_comp_comp`, which is useful for the versions where `B` is the scalar
-multiplication or the multiplication. -/
+multiplication or the multiplication.
+-/
 theorem IndepFun.integral_bilin_comp_comp'
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [CompleteSpace F]
@@ -326,12 +332,14 @@ theorem IndepFun.integral_bilin
     ((integrable_map_measure hY.aestronglyMeasurable.aestronglyMeasurable_id_map hY.aemeasurable).2
       hY) B
 
-/-- If `X` and `Y` are random variables and `B` is a continuous bilinear map
+/--
+If `X` and `Y` are random variables and `B` is a continuous bilinear map
 such that `∀ x y, c * ‖x‖ * ‖y‖ ≤ ‖B x y‖`, then `∫ ω, B (X ω) (Y ω) ∂μ = B μ[X] μ[Y].`
 
 The assumption on `B` allows to drop the integrability condition in
 `IndepFun.integral_bilin'`, which is useful for the versions where `B` is the scalar
-multiplication or the multiplication. -/
+multiplication or the multiplication.
+-/
 theorem IndepFun.integral_bilin'
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [MeasurableSpace E] [BorelSpace E]
@@ -352,7 +360,7 @@ theorem IndepFun.integrable_smul
     [SMul E F] [ContinuousSMul E F] [ENormSMulClass E F]
     {X : Ω → E} {Y : Ω → F} (hXY : X ⟂ᵢ[μ] Y) (hX : Integrable X μ) (hY : Integrable Y μ) :
     Integrable (fun ω ↦ (X ω) • (Y ω)) μ :=
-  hXY.integrable_op hX hY (· • ·) (by fun_prop) 1 (by simp [enorm_smul])
+  hXY.integrable_op hX hY (· • ·) (by fun_prop) 1 (by simp [eNorm_smul])
 
 /-- The product of two independent and integrable random variables is integrable. -/
 theorem IndepFun.integrable_mul
@@ -360,12 +368,6 @@ theorem IndepFun.integrable_mul
     [MeasurableSpace E] [OpensMeasurableSpace E]
     {X Y : Ω → E} (hXY : X ⟂ᵢ[μ] Y) (hX : Integrable X μ) (hY : Integrable Y μ) :
     Integrable (X * Y) μ := hXY.integrable_smul hX hY
-
-@[deprecated (since := "2026-04-30")] alias IndepFun.integrable_left_of_integrable_mul :=
-  IndepFun.integrable_left_of_integrable_op
-
-@[deprecated (since := "2026-04-30")] alias IndepFun.integrable_right_of_integrable_mul :=
-  IndepFun.integrable_right_of_integrable_op
 
 lemma IndepFun.integral_fun_comp_smul_comp
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
@@ -375,7 +377,7 @@ lemma IndepFun.integral_fun_comp_smul_comp
     ∫ ω, f (X ω) • g (Y ω) ∂μ = (∫ ω, f (X ω) ∂μ) • (∫ ω, g (Y ω) ∂μ) := by
   by_cases hE : CompleteSpace E
   · exact hXY.integral_bilin_comp_comp' hX hY hf hg (.lsmul ℝ 𝕜) 1 (by simp) (by simp [norm_smul])
-  · simp [integral, hE]
+  · simp [integral_of_not_completeSpace hE]
 
 lemma IndepFun.integral_fun_comp_mul_comp
     {X : Ω → 𝓧} {Y : Ω → 𝓨} {f : 𝓧 → 𝕜} {g : 𝓨 → 𝕜}
@@ -406,7 +408,7 @@ lemma IndepFun.integral_smul_eq_smul_integral
     μ[X • Y] = μ[X] • μ[Y] := by
   by_cases hE : CompleteSpace E
   · exact hXY.integral_bilin' hX hY (.lsmul ℝ 𝕜) 1 (by simp) (by simp [norm_smul])
-  · simp [integral, hE]
+  · simp [integral_of_not_completeSpace hE]
 
 lemma IndepFun.integral_mul_eq_mul_integral
     (hXY : X ⟂ᵢ[μ] Y) (hX : AEStronglyMeasurable X μ) (hY : AEStronglyMeasurable Y μ) :
@@ -482,5 +484,38 @@ lemma iIndepFun.integral_fun_prod_eq_prod_integral
     (hX : iIndepFun X μ) (mX : ∀ i, AEStronglyMeasurable (X i) μ) :
     ∫ ω, ∏ i, X i ω ∂μ = ∏ i, μ[X i] :=
   hX.integral_fun_prod_comp (fun i ↦ (mX i).aemeasurable) (fun _ ↦ aestronglyMeasurable_id)
+
+section SetIntegral
+
+variable {Ω 𝓧 : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω} [m𝓧 : MeasurableSpace 𝓧]
+  {X : Ω → 𝓧} {A : Set Ω}
+
+/-- If a random variable `X` is independent of a sigma-algebra `m` and `A` is a set in `m`
+then `∫ ω in A, f (X ω) ∂P = P.real A • ∫ ω, f (X ω) ∂P` for a measurable function `f : 𝓧 → E`. -/
+lemma Indep.setIntegral_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (hm : m ≤ mΩ) {f : 𝓧 → E} (hA1 : Indep m (m𝓧.comap X) P)
+    (hX : AEMeasurable X P) (hA2 : MeasurableSet[m] A)
+    (hf : AEStronglyMeasurable f (P.map X)) :
+    ∫ ω in A, f (X ω) ∂P = P.real A • ∫ ω, f (X ω) ∂P :=
+  calc ∫ ω in A, f (X ω) ∂P
+    = ∫ ω, id (A.indicator (1 : Ω → ℝ) ω) • f (X ω) ∂P := by
+        rw [← integral_indicator (hm A hA2)]
+        congr with ω
+        by_cases hω : ω ∈ A <;> simp [hω]
+  _ = P.real A • ∫ ω, f (X ω) ∂P := by
+    rw [IndepFun.integral_fun_comp_smul_comp _ _ hX (by fun_prop) hf]
+    · simp [hm A hA2]
+    · exact hA1.indicator_indepFun 1 hA2
+    · exact (aemeasurable_indicator_const_iff 1).2 (hm A hA2).nullMeasurableSet
+
+/-- If a random variable `X` is independent of a sigma-algebra `m` and `A` is a set in `m`
+then `∫ ω in A, f (X ω) ∂P = P.real A * ∫ ω, f (X ω) ∂P` for a measurable function `f : 𝓧 → ℝ`. -/
+lemma Indep.setIntegral_eq_mul (hm : m ≤ mΩ) {f : 𝓧 → ℝ} (hA1 : Indep m (m𝓧.comap X) P)
+    (hX : AEMeasurable X P) (hA : MeasurableSet[m] A)
+    (hf : AEStronglyMeasurable f (P.map X)) :
+    ∫ ω in A, f (X ω) ∂P = P.real A * ∫ ω, f (X ω) ∂P :=
+  hA1.setIntegral_eq_smul hm hX hA hf
+
+end SetIntegral
 
 end ProbabilityTheory

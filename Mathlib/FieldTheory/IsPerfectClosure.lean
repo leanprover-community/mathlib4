@@ -5,11 +5,10 @@ Authors: Jz Pan
 -/
 module
 
-public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.FieldTheory.PerfectClosure
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 /-!
-
 # `IsPerfectClosure` predicate
 
 This file contains `IsPerfectClosure` which asserts that `L` is a perfect closure of `K` under a
@@ -59,12 +58,11 @@ ring homomorphism `i : K →+* L`, as well as its basic properties.
 ## Tags
 
 perfect ring, perfect closure, purely inseparable
-
 -/
 
 @[expose] public section
 
-open Module Polynomial IntermediateField Field
+open Field
 
 noncomputable section
 
@@ -77,14 +75,14 @@ def pNilradical (R : Type*) [CommSemiring R] (p : ℕ) : Ideal R := if 1 < p the
 theorem pNilradical_le_nilradical {R : Type*} [CommSemiring R] {p : ℕ} :
     pNilradical R p ≤ nilradical R := by
   by_cases hp : 1 < p
-  · rw [pNilradical, if_pos hp]
-  simp_rw [pNilradical, if_neg hp, bot_le]
+  · rw [pNilradical, ite_eq_left hp]
+  simp_rw [pNilradical, ite_eq_right hp, bot_le]
 
 theorem pNilradical_eq_nilradical {R : Type*} [CommSemiring R] {p : ℕ} (hp : 1 < p) :
-    pNilradical R p = nilradical R := by rw [pNilradical, if_pos hp]
+    pNilradical R p = nilradical R := by rw [pNilradical, ite_eq_left hp]
 
 theorem pNilradical_eq_bot {R : Type*} [CommSemiring R] {p : ℕ} (hp : ¬ 1 < p) :
-    pNilradical R p = ⊥ := by rw [pNilradical, if_neg hp]
+    pNilradical R p = ⊥ := by rw [pNilradical, ite_eq_right hp]
 
 theorem pNilradical_eq_bot' {R : Type*} [CommSemiring R] {p : ℕ} (hp : p ≤ 1) :
     pNilradical R p = ⊥ := pNilradical_eq_bot (not_lt.2 hp)
@@ -180,14 +178,16 @@ theorem IsPRadical.trans [IsPRadical i p] [IsPRadical f p] :
     rw [RingHom.mem_ker, RingHom.comp_apply, ← RingHom.mem_ker] at h
     simpa only [← Ideal.mem_comap, comap_pNilradical] using ker_le f p h
 
-/-- If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
+/--
+If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
 of `K`, if `L` is perfect.
 In this case the kernel of `i` is equal to the `p`-nilradical of `K`
 (see `IsPerfectClosure.ker_eq`).
 
 Our definition makes it synonymous to `IsPRadical` if `PerfectRing L p` is present. A caveat is
 that you need to write `[PerfectRing L p] [IsPerfectClosure i p]`. This is similar to
-`PerfectRing` which has `ExpChar` as a prerequisite. -/
+`PerfectRing` which has `ExpChar` as a prerequisite.
+-/
 @[nolint unusedArguments]
 abbrev IsPerfectClosure [ExpChar L p] [PerfectRing L p] := IsPRadical i p
 
@@ -251,7 +251,6 @@ variable [CommRing K] [CommRing L] [CommRing M] [CommRing N]
   (i : K →+* L) (j : K →+* M) (k : K →+* N) (f : L →+* M) (g : L →+* N)
   (p : ℕ) [ExpChar M p]
 
-
 namespace IsPRadical
 
 /-- If `i : K →+* L` is `p`-radical, then for any ring `M` of exponential characteristic `p` whose
@@ -261,7 +260,7 @@ theorem injective_comp_of_pNilradical_eq_bot [IsPRadical i p] (h : pNilradical M
   ext x
   obtain ⟨n, y, hx⟩ := IsPRadical.pow_mem i p x
   apply_fun _ using pow_expChar_pow_inj_of_pNilradical_eq_bot M p h n
-  simpa only [← map_pow, ← hx] using! congr($(heq) y)
+  simpa only [← map_pow, ← hx] using! congr($heq y)
 
 variable (M)
 
@@ -294,7 +293,7 @@ theorem liftAux_apply (x : L) (n : ℕ) (y : K) (h : i y = x ^ p ^ n) :
   rw [liftAux]
   have h' := Classical.choose_spec (lift_aux i p x)
   set n' := (Classical.choose (lift_aux i p x)).1
-  replace h := congr($(h.symm) ^ p ^ n')
+  replace h := congr($h.symm ^ p ^ n')
   rw [← pow_mul, mul_comm, pow_mul, ← h', ← map_pow, ← map_pow, ← sub_eq_zero, ← map_sub,
     ← RingHom.mem_ker] at h
   obtain ⟨m, h⟩ := mem_pNilradical.1 (IsPRadical.ker_le i p h)

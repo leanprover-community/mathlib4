@@ -20,21 +20,21 @@ to an `m'` by `n'` matrix, as long as `m ≃ m'` and `n ≃ n'`.
 * `Matrix.reindexLinearEquiv R A`: `Matrix.reindex` is an `R`-linear equivalence between
   `A`-matrices.
 * `Matrix.reindexAlgEquiv R A`: `Matrix.reindex` is an `R`-algebra equivalence between `A`-matrices.
+* `Matrix.reindexStarAlgEquiv R A`: `Matrix.reindex` is an `R`-⋆-algebra equivalence between
+  `A`-matrices.
 
 ## Tags
 
 matrix, reindex
-
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
 open Equiv Matrix
 
-variable {l m n o : Type*} {l' m' n' o' : Type*} {m'' n'' : Type*}
+variable {m n o : Type*} {m' n' o' : Type*} {m'' n'' : Type*}
 variable (R A : Type*)
 
 section Add
@@ -137,7 +137,7 @@ theorem toAddEquiv_reindexLinearEquiv (eₘ : m ≃ m') (eₙ : n ≃ n') :
     reindexLinearEquiv R A eₘ eₙ = reindexAddEquiv A eₘ eₙ :=
   rfl
 
-@[deprecated coe_reindexLinearEquiv (since := "2026-06-06")]
+@[deprecated coe_reindexLinearEquiv +typeChanged (since := "2026-06-06")]
 theorem reindexLinearEquiv_apply (eₘ : m ≃ m') (eₙ : n ≃ n') (M : Matrix m n A) :
     reindexLinearEquiv R A eₘ eₙ M = reindex eₘ eₙ M := by
   simp
@@ -202,15 +202,14 @@ end Semiring
 
 section Algebra
 
-variable [CommSemiring R] [Fintype n] [Fintype m] [Fintype o] [DecidableEq m] [DecidableEq n]
-  [DecidableEq o] [Semiring A] [Algebra R A]
+variable [CommSemiring R] [Fintype n] [Fintype m] [Fintype o] [Semiring A] [Algebra R A]
 
 /-- For square matrices with coefficients in an algebra over a commutative semiring, the natural
 map that reindexes a matrix's rows and columns with equivalent types,
 `Matrix.reindex`, is an equivalence of algebras. -/
 def reindexAlgEquiv (e : m ≃ n) : Matrix m m A ≃ₐ[R] Matrix n n A where
   __ := reindexRingEquiv A e
-  commutes' _ := by simp [algebraMap]
+  map_smul' := by simp [submatrix_smul]
 
 @[simp]
 theorem coe_reindexAlgEquiv (e : m ≃ n) : ⇑(reindexAlgEquiv R A e) = reindex e e :=
@@ -234,7 +233,7 @@ theorem toLinearEquiv_reindexAlgEquiv (e : m ≃ n) :
     reindexAlgEquiv R A e = reindexLinearEquiv R A e e :=
   rfl
 
-@[deprecated coe_reindexAlgEquiv (since := "2026-06-06")]
+@[deprecated coe_reindexAlgEquiv +typeChanged (since := "2026-06-06")]
 theorem reindexAlgEquiv_apply (e : m ≃ n) (M : Matrix m m A) :
     reindexAlgEquiv R A e M = reindex e e M := by
   simp
@@ -255,14 +254,71 @@ theorem reindexAlgEquiv_trans_reindexAlgEquiv (e : m ≃ n) (e' : n ≃ o) :
     .trans (reindexAlgEquiv R A e) (reindexAlgEquiv R A e') = reindexAlgEquiv R A (.trans e e') :=
   rfl
 
-@[deprecated map_mul (since := "2026-06-06")]
+@[deprecated map_mul +typeChanged (since := "2026-06-06")]
 theorem reindexAlgEquiv_mul (e : m ≃ n) (M : Matrix m m A) (N : Matrix m m A) :
     reindexAlgEquiv R A e (M * N) = reindexAlgEquiv R A e M * reindexAlgEquiv R A e N :=
   map_mul ..
 
 end Algebra
 
-/-- Reindexing both indices along the same equivalence preserves the determinant.
+section StarAlgebra
+
+variable [Semiring R] [Fintype n] [Fintype m] [Fintype o] [NonUnitalNonAssocSemiring A] [Module R A]
+  [Star A]
+
+/-- For square matrices with coefficients in a (non-unital, non-associative) semiring `A` with a
+star operation and an `R`-module structure, the natural map that reindexes a matrix's rows and
+columns with equivalent types, `Matrix.reindex`, is an equivalence of ⋆-algebras. -/
+def reindexStarAlgEquiv (e : m ≃ n) : Matrix m m A ≃⋆ₐ[R] Matrix n n A where
+  __ := reindexRingEquiv A e
+  __ := reindexLinearEquiv R A e e
+  map_star' _ := rfl
+
+@[simp]
+theorem coe_reindexStarAlgEquiv (e : m ≃ n) : ⇑(reindexStarAlgEquiv R A e) = reindex e e :=
+  rfl
+
+@[simp]
+theorem toEquiv_reindexStarAlgEquiv (e : m ≃ n) :
+    (reindexStarAlgEquiv R A e : Matrix m m A ≃ Matrix n n A) = reindex e e :=
+  rfl
+
+@[simp]
+theorem toAddEquiv_reindexStarAlgEquiv (e : m ≃ n) :
+    (reindexStarAlgEquiv R A e : Matrix m m A ≃+ Matrix n n A) = reindexAddEquiv A e e :=
+  rfl
+
+@[simp]
+theorem toRingEquiv_reindexStarAlgEquiv (e : m ≃ n) :
+    (reindexStarAlgEquiv R A e).toRingEquiv = reindexRingEquiv A e :=
+  rfl
+
+@[simp]
+theorem symm_reindexStarAlgEquiv (e : m ≃ n) :
+    (reindexStarAlgEquiv R A e).symm = reindexStarAlgEquiv R A e.symm :=
+  rfl
+
+@[simp]
+theorem reindexStarAlgEquiv_refl :
+    reindexStarAlgEquiv R A (Equiv.refl m) = StarAlgEquiv.refl .. :=
+  rfl
+
+@[simp]
+theorem reindexStarAlgEquiv_trans_reindexStarAlgEquiv (e : m ≃ n) (e' : n ≃ o) :
+    .trans (reindexStarAlgEquiv R A e) (reindexStarAlgEquiv R A e') =
+      reindexStarAlgEquiv R A (.trans e e') :=
+  rfl
+
+end StarAlgebra
+
+@[simp]
+theorem toAlgEquiv_reindexStarAlgEquiv [CommSemiring R] [Fintype m] [Fintype n] [Semiring A]
+    [Algebra R A] [Star A] (e : m ≃ n) :
+    (reindexStarAlgEquiv R A e).toAlgEquiv = reindexAlgEquiv R A e :=
+  rfl
+
+/--
+Reindexing both indices along the same equivalence preserves the determinant.
 
 For the `simp` version of this lemma, see `det_submatrix_equiv_self`.
 -/
@@ -270,7 +326,8 @@ theorem det_reindexLinearEquiv_self [CommRing R] [Fintype m] [DecidableEq m] [Fi
     [DecidableEq n] (e : m ≃ n) (M : Matrix m m R) : det (reindexLinearEquiv R R e e M) = det M :=
   det_reindex_self e M
 
-/-- Reindexing both indices along the same equivalence preserves the determinant.
+/--
+Reindexing both indices along the same equivalence preserves the determinant.
 
 For the `simp` version of this lemma, see `det_submatrix_equiv_self`.
 -/

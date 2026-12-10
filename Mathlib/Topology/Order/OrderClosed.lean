@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Separation.Hausdorff
 
@@ -112,7 +113,7 @@ section Preorder
 
 variable [TopologicalSpace α] [Preorder α] [ClosedIicTopology α] {f : β → α} {a b : α} {s : Set α}
 
-@[to_dual]
+@[to_dual (attr := closedness .)]
 theorem isClosed_Iic : IsClosed (Iic a) :=
   ClosedIicTopology.isClosed_Iic a
 
@@ -120,7 +121,7 @@ theorem isClosed_Iic : IsClosed (Iic a) :=
 instance : ClosedIciTopology αᵒᵈ where
   isClosed_Ici _ := isClosed_Iic (α := α)
 
-@[to_dual (attr := simp)]
+@[to_dual (attr := simp, closedness =)]
 theorem closure_Iic (a : α) : closure (Iic a) = Iic a :=
   isClosed_Iic.closure_eq
 
@@ -179,9 +180,6 @@ theorem disjoint_nhds_atBot (a : α) : Disjoint (𝓝 a) atBot := by simp
 @[to_dual (attr := simp) nhds_inf_atTop]
 theorem nhds_inf_atBot (a : α) : 𝓝 a ⊓ atBot = ⊥ := (disjoint_nhds_atBot a).eq_bot
 
-@[deprecated (since := "2026-04-07")] alias inf_nhds_atBot := nhds_inf_atBot
-@[deprecated (since := "2026-04-07")] alias inf_nhds_atTop := nhds_inf_atTop
-
 @[to_dual]
 theorem not_tendsto_nhds_of_tendsto_atBot (hf : Tendsto f l atBot) (a : α) : ¬Tendsto f l (𝓝 a) :=
   hf.not_tendsto (disjoint_nhds_atBot a).symm
@@ -192,13 +190,14 @@ theorem not_tendsto_atBot_of_tendsto_nhds (hf : Tendsto f l (𝓝 a)) : ¬Tendst
 
 end NoBotOrder
 
+@[to_dual]
 theorem iSup_eq_of_forall_le_of_tendsto {ι : Type*} {F : Filter ι} [Filter.NeBot F]
     [ConditionallyCompleteLattice α] [TopologicalSpace α] [ClosedIicTopology α]
     {a : α} {f : ι → α} (hle : ∀ i, f i ≤ a) (hlim : Filter.Tendsto f F (𝓝 a)) :
     ⨆ i, f i = a :=
-  have := F.nonempty_of_neBot
-  (IsLUB.range_of_tendsto hle hlim).ciSup_eq
+  (IsLUB.range_of_tendsto hle hlim).iSup_eq
 
+@[to_dual]
 theorem iUnion_Iic_eq_Iio_of_lt_of_tendsto {ι : Type*} {F : Filter ι} [F.NeBot]
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [ClosedIicTopology α]
     {a : α} {f : ι → α} (hlt : ∀ i, f i < a) (hlim : Tendsto f F (𝓝 a)) :
@@ -326,11 +325,11 @@ theorem Icc_mem_nhdsLT (H : a < b) : Icc a b ∈ 𝓝[<] b := Icc_mem_nhdsLT_of_
 
 @[to_dual (attr := simp)]
 theorem nhdsWithin_Ico_eq_nhdsLT (h : a < b) : 𝓝[Ico a b] b = 𝓝[<] b :=
-  nhdsWithin_inter_of_mem <| nhdsWithin_le_nhds <| Ici_mem_nhds h
+  nhdsWithin_inter_of_mem (t := Iio b) <| nhdsWithin_le_nhds <| Ici_mem_nhds h
 
 @[to_dual (attr := simp)]
 theorem nhdsWithin_Ioo_eq_nhdsLT (h : a < b) : 𝓝[Ioo a b] b = 𝓝[<] b :=
-  nhdsWithin_inter_of_mem <| nhdsWithin_le_nhds <| Ioi_mem_nhds h
+  nhdsWithin_inter_of_mem (t := Iio b) <| nhdsWithin_le_nhds <| Ioi_mem_nhds h
 
 @[to_dual (attr := simp)]
 theorem continuousWithinAt_Ico_iff_Iio (h : a < b) :
@@ -348,11 +347,11 @@ theorem continuousWithinAt_Ioo_iff_Iio (h : a < b) :
 
 @[to_dual]
 protected theorem CovBy.nhdsLE (H : a ⋖ b) : 𝓝[≤] b = pure b := by
-  rw [← Iio_insert, nhdsWithin_insert, H.nhdsLT, sup_bot_eq]
+  rw [← insert_Iio, nhdsWithin_insert, H.nhdsLT, sup_bot_eq]
 
 @[to_dual]
 protected theorem PredOrder.nhdsLE [PredOrder α] : 𝓝[≤] b = pure b := by
-  rw [← Iio_insert, nhdsWithin_insert, PredOrder.nhdsLT, sup_bot_eq]
+  rw [← insert_Iio, nhdsWithin_insert, PredOrder.nhdsLT, sup_bot_eq]
 
 @[to_dual]
 theorem Ioc_mem_nhdsLE (H : a < b) : Ioc a b ∈ 𝓝[≤] b :=
@@ -379,11 +378,11 @@ theorem Icc_mem_nhdsLE (H : a < b) : Icc a b ∈ 𝓝[≤] b := Icc_mem_nhdsLE_o
 
 @[to_dual (attr := simp)]
 theorem nhdsWithin_Icc_eq_nhdsLE (h : a < b) : 𝓝[Icc a b] b = 𝓝[≤] b :=
-  nhdsWithin_inter_of_mem <| nhdsWithin_le_nhds <| Ici_mem_nhds h
+  nhdsWithin_inter_of_mem (t := Iic b) <| nhdsWithin_le_nhds <| Ici_mem_nhds h
 
 @[to_dual (attr := simp)]
 theorem nhdsWithin_Ioc_eq_nhdsLE (h : a < b) : 𝓝[Ioc a b] b = 𝓝[≤] b :=
-  nhdsWithin_inter_of_mem <| nhdsWithin_le_nhds <| Ioi_mem_nhds h
+  nhdsWithin_inter_of_mem (t := Iic b) <| nhdsWithin_le_nhds <| Ioi_mem_nhds h
 
 @[to_dual (attr := simp)]
 theorem continuousWithinAt_Icc_iff_Iic (h : a < b) :
@@ -399,24 +398,6 @@ end LinearOrder
 
 end ClosedIicTopology
 
-section ClosedIciTopology
-
--- TODO: we're missing some to_dual tags for conditionally complete lattices
-
-@[to_dual existing]
-theorem iInf_eq_of_forall_le_of_tendsto {ι : Type*} {F : Filter ι} [F.NeBot]
-    [ConditionallyCompleteLattice α] [TopologicalSpace α] [ClosedIciTopology α]
-    {a : α} {f : ι → α} (hle : ∀ i, a ≤ f i) (hlim : Tendsto f F (𝓝 a)) :
-    ⨅ i, f i = a :=
-  iSup_eq_of_forall_le_of_tendsto (α := αᵒᵈ) hle hlim
-
-@[to_dual existing]
-theorem iUnion_Ici_eq_Ioi_of_lt_of_tendsto {ι : Type*} {F : Filter ι} [F.NeBot]
-    [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [ClosedIciTopology α]
-    {a : α} {f : ι → α} (hlt : ∀ i, a < f i) (hlim : Tendsto f F (𝓝 a)) :
-    ⋃ i : ι, Ici (f i) = Ioi a :=
-  iUnion_Iic_eq_Iio_of_lt_of_tendsto (α := αᵒᵈ) hlt hlim
-
 section OrderClosedTopology
 
 section Preorder
@@ -428,17 +409,18 @@ namespace Subtype
 -- todo: add `OrderEmbedding.orderClosedTopology`
 instance {p : α → Prop} : OrderClosedTopology (Subtype p) :=
   have : Continuous fun p : Subtype p × Subtype p => ((p.fst : α), (p.snd : α)) :=
-    continuous_subtype_val.prodMap continuous_subtype_val
+    continuous_subtypeVal.prodMap continuous_subtypeVal
   OrderClosedTopology.mk (t.isClosed_le'.preimage this)
 
 end Subtype
 
 -- The binder info on both theorems is slightly different, see
 -- https://github.com/leanprover/lean4/issues/9727
+@[closedness .]
 theorem isClosed_le_prod : IsClosed { p : α × α | p.1 ≤ p.2 } :=
   t.isClosed_le'
 
-@[to_dual existing isClosed_le_prod]
+@[to_dual existing isClosed_le_prod, closedness .]
 theorem isClosed_le_prod' : IsClosed { p : α × α | p.2 ≤ p.1 } :=
   (isClosed_le_prod (α := α)).preimage continuous_swap
 
@@ -454,11 +436,11 @@ instance : ClosedIicTopology α where
 instance : OrderClosedTopology αᵒᵈ :=
   ⟨isClosed_le_prod' (α := α)⟩
 
-@[to_dual self]
+@[to_dual self, closedness .]
 theorem isClosed_Icc {a b : α} : IsClosed (Icc a b) :=
   IsClosed.inter isClosed_Ici isClosed_Iic
 
-@[to_dual self, simp]
+@[to_dual self, simp, closedness =]
 theorem closure_Icc (a b : α) : closure (Icc a b) = Icc a b :=
   isClosed_Icc.closure_eq
 
@@ -569,15 +551,37 @@ end Preorder
 
 section PartialOrder
 
-variable [TopologicalSpace α] [PartialOrder α] [t : OrderClosedTopology α]
+variable [TopologicalSpace α] [PartialOrder α]
 
 -- see Note [lower instance priority]
-instance (priority := 90) OrderClosedTopology.to_t2Space : T2Space α :=
+@[to_dual]
+instance (priority := 90) ClosedIicTopology.to_t0Space [ClosedIicTopology α] : T0Space α where
+  t0 x y h := by
+    apply le_antisymm
+    · simpa using h.mem_closed_iff (isClosed_Iic y)
+    · simpa using h.mem_closed_iff (isClosed_Iic x)
+
+-- see Note [lower instance priority]
+instance (priority := 90) OrderClosedTopology.to_t2Space [t : OrderClosedTopology α] : T2Space α :=
   t2_iff_isClosed_diagonal.2 <| by
     simpa only [diagonal, le_antisymm_iff] using!
       t.isClosed_le'.inter (isClosed_le continuous_snd continuous_fst)
 
 end PartialOrder
+
+section Lattice
+
+variable [TopologicalSpace α] [Lattice α] [OrderClosedTopology α]
+
+@[closedness .]
+theorem isClosed_uIcc {a b : α} : IsClosed (uIcc a b) :=
+  isClosed_Icc
+
+@[simp, closedness =]
+lemma closure_uIcc {a b : α} : closure (uIcc a b) = uIcc a b :=
+  isClosed_uIcc.closure_eq
+
+end Lattice
 
 section LinearOrder
 
@@ -618,12 +622,14 @@ theorem Ioc_mem_nhds {a b x : α} (ha : a < x) (hb : x < b) : Ioc a b ∈ 𝓝 x
 theorem Icc_mem_nhds {a b x : α} (ha : a < x) (hb : x < b) : Icc a b ∈ 𝓝 x :=
   mem_of_superset (Ioo_mem_nhds ha hb) Ioo_subset_Icc_self
 
-/-- The only order closed topology on a linear order which is a `PredOrder` and a `SuccOrder`
+/--
+The only order closed topology on a linear order which is a `PredOrder` and a `SuccOrder`
 is the discrete topology.
 
 This theorem is not an instance,
 because it causes searches for `PredOrder` and `SuccOrder` with their `Preorder` arguments
-and very rarely matches. -/
+and very rarely matches.
+-/
 @[to_dual self (reorder := 5 6)]
 theorem DiscreteTopology.of_predOrder_succOrder [PredOrder α] [SuccOrder α] :
     DiscreteTopology α := by
@@ -652,7 +658,7 @@ theorem frontier_le_subset_eq (hf : Continuous f) (hg : Continuous g) :
   rw [frontier_eq_closure_inter_closure, closure_le_eq hf hg]
   rintro b ⟨hb₁, hb₂⟩
   refine le_antisymm hb₁ (closure_lt_subset_le hg hf ?_)
-  convert! hb₂ using 2; simp only [not_le.symm]; rfl
+  convert hb₂ using 2; simp only [not_le.symm]; rfl
 
 @[to_dual]
 theorem frontier_Iic_subset (a : α) : frontier (Iic a) ⊆ {a} :=
@@ -661,7 +667,7 @@ theorem frontier_Iic_subset (a : α) : frontier (Iic a) ⊆ {a} :=
 @[to_dual (reorder := f g, hf hg) frontier_gt_subset_eq]
 theorem frontier_lt_subset_eq (hf : Continuous f) (hg : Continuous g) :
     frontier { b | f b < g b } ⊆ { b | f b = g b } := by
-  simpa only [← not_lt, ← compl_setOf, frontier_compl, eq_comm] using frontier_le_subset_eq hg hf
+  simpa only [← not_lt, ← compl_ofPred, frontier_compl, eq_comm] using frontier_le_subset_eq hg hf
 
 @[to_dual none]
 theorem continuous_if_le [TopologicalSpace γ] [∀ x, Decidable (f x ≤ g x)] {f' g' : β → γ}
@@ -755,9 +761,27 @@ instance [Preorder α] [TopologicalSpace α] [OrderClosedTopology α] [Preorder 
 instance {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] [∀ i, TopologicalSpace (α i)]
     [∀ i, OrderClosedTopology (α i)] : OrderClosedTopology (∀ i, α i) := by
   constructor
-  simp only [Pi.le_def, setOf_forall]
+  simp only [Pi.le_def, ofPred_forall]
   exact isClosed_iInter fun i => isClosed_le (continuous_apply i).fst' (continuous_apply i).snd'
 
 instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClosedTopology β] :
     OrderClosedTopology (α → β) :=
   inferInstance
+
+section IsDiscreteOrder
+
+variable {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
+
+@[to_dual]
+theorem Ici_eq_singleton_of_isDiscreteOrder (a : α) : Set.Ici a = {a} := by ext; simp [ge_iff_eq]
+
+@[to_dual]
+instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
+    ClosedIciTopology α where
+  isClosed_Ici a := by rw [Ici_eq_singleton_of_isDiscreteOrder]; exact isClosed_singleton
+
+instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [T2Space α] :
+    OrderClosedTopology α where
+  isClosed_le' := by simp_rw [le_iff_eq]; exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
+
+end IsDiscreteOrder

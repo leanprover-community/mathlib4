@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
 /-!
-
 # Internal projectivity
 
 This file defines internal projectivity of objects `P` in a category `C` as a class
@@ -35,13 +34,13 @@ namespace CategoryTheory
 variable {C : Type*} [Category* C] [MonoidalCategory C] [MonoidalClosed C]
 
 /--
-An object `P : C` is *internally projective* if the functor `P ⟶[C] -` taking internal homs
+An object `P : C` is _internally projective_ if the functor `P ⟶[C] -` taking internal homs
 out of `P` preserves epimorphisms.
 -/
 def isInternallyProjective : ObjectProperty C := fun P ↦ (ihom P).PreservesEpimorphisms
 
 /--
-An object `P : C` is *internally projective* if the functor `P ⟶[C] -` taking internal homs
+An object `P : C` is _internally projective_ if the functor `P ⟶[C] -` taking internal homs
 out of `P` preserves epimorphisms.
 -/
 abbrev InternallyProjective (P : C) := isInternallyProjective.Is P
@@ -54,7 +53,7 @@ instance : (isInternallyProjective (C := C)).IsStableUnderRetracts where
   of_retract {Y X} r h :=
     have : InternallyProjective X := ⟨h⟩
     have : Retract (ihom Y) (ihom X) := r.op.map internalHom
-    preservesEpimorphisms.ofRetract this
+    PreservesEpimorphisms.ofRetract this
 
 namespace InternallyProjective
 

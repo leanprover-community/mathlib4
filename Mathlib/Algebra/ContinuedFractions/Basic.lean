@@ -5,8 +5,8 @@ Authors: Kevin Kappelmann
 -/
 module
 
-public import Mathlib.Data.Seq.Defs
 public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Data.Seq.Defs
 
 /-!
 # Basic Definitions/Theorems for Continued Fractions
@@ -215,7 +215,7 @@ instance : Coe (SimpContFract α) (GenContFract α) :=
 end SimpContFract
 
 /--
-A simple continued fraction is a *(regular) continued fraction* ((r)cf) if all partial denominators
+A simple continued fraction is a _(regular) continued fraction_ ((r)cf) if all partial denominators
 `bᵢ` are positive, i.e. `0 < bᵢ`.
 -/
 def SimpContFract.IsContFract [One α] [Zero α] [LT α]
@@ -269,6 +269,7 @@ variable {K : Type*} [DivisionRing K]
 
 /-!
 We start with the definition of the recurrence relation. Given a gcf `g`, for all `n ≥ 1`, we define
+
 - `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and
 - `B₋₁ = 0,  B₀ = 1,  Bₙ = bₙ₋₁ * Bₙ₋₁ + aₙ₋₁ * Bₙ₋₂`.
 

@@ -28,7 +28,6 @@ change the associated topology.
 Finally, it defines `WithIdeal`, a class registering an ideal in a ring and providing the
 corresponding adic topology to the type class inference system.
 
-
 ## Main definitions and results
 
 * `Ideal.adic_basis`: the basis of submodules given by powers of an ideal.
@@ -43,17 +42,17 @@ corresponding adic topology to the type class inference system.
 
 The `I`-adic topology on a ring `R` has a contrived definition using `I^n • ⊤` instead of `I`
 to make sure it is definitionally equal to the `I`-topology on `R` seen as an `R`-module.
-
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommRing R]
 
 open Set IsTopologicalAddGroup Submodule Filter
 
-open Topology Pointwise
+open Pointwise
+
+open scoped Topology
 
 namespace Ideal
 
@@ -64,15 +63,14 @@ theorem adic_basis (I : Ideal R) : SubmodulesRingBasis fun n : ℕ => (I ^ n •
       intro i j
       exact ⟨max i j, pow_le_pow_right (le_max_left i j), pow_le_pow_right (le_max_right i j)⟩
     leftMul := by
-      suffices ∀ (a : R) (i : ℕ), ∃ j : ℕ, a • I ^ j ≤ I ^ i by
-        simpa only [smul_top_eq_map, Algebra.algebraMap_self, map_id] using! this
+      suffices ∀ (a : R) (i : ℕ), ∃ j : ℕ, a • I ^ j ≤ I ^ i by simpa using! this
       intro r n
       use n
       rintro a ⟨x, hx, rfl⟩
       exact (I ^ n).smul_mem r hx
     mul := by
       suffices ∀ i : ℕ, ∃ j : ℕ, (↑(I ^ j) * ↑(I ^ j) : Set R) ⊆ (↑(I ^ i) : Set R) by
-        simpa only [smul_top_eq_map, Algebra.algebraMap_self, map_id] using! this
+        simpa using! this
       intro n
       use n
       rintro a ⟨x, _hx, b, hb, rfl⟩
@@ -143,7 +141,7 @@ on an `R`-module `M`, seen as open additive subgroups of `M`. -/
 def openAddSubgroup (n : ℕ) : @OpenAddSubgroup R _ I.adicTopology := by
   letI := I.adicTopology
   refine ⟨(I ^ n).toAddSubgroup, ?_⟩
-  convert! (I.adic_basis.toRing_subgroups_basis.openAddSubgroup n).isOpen
+  convert (I.adic_basis.toRing_subgroups_basis.openAddSubgroup n).isOpen
   change (↑(I ^ n) : Set R) = ↑(I ^ n • (⊤ : Ideal R))
   simp
 
@@ -174,7 +172,7 @@ theorem isAdic_iff [top : TopologicalSpace R] [IsTopologicalRing R] {J : Ideal R
       simpa using J.hasBasis_nhds_zero_adic.mem_iff.mp hs
   · rintro ⟨H₁, H₂⟩
     apply IsTopologicalAddGroup.ext
-    · apply @IsTopologicalRing.to_topologicalAddGroup
+    · apply IsTopologicalRing.isTopologicalAddGroup
     · apply (RingSubgroupsBasis.toRingFilterBasis _).toAddGroupFilterBasis.isTopologicalAddGroup
     · ext s
       let := Ideal.adic_basis J
@@ -265,10 +263,10 @@ variable {R} in
 /-- A ring equivalence induces a uniform equivalence with respect to the adic topologies,
 provided it preserves the defining ideals. -/
 def uniformEquiv {S : Type*} [CommRing S] [WithIdeal S] (e : R ≃+* S)
-    (h : i.map e.toRingHom = i) : UniformEquiv R S where
+    (h : i.map (e : R →+* S) = i) : UniformEquiv R S where
   __ := e
-  uniformContinuous_toFun := uniformContinuous_of_map_le (f := e.toRingHom) (by rw [h])
-  uniformContinuous_invFun := uniformContinuous_of_map_le (f := e.symm.toRingHom) (by simp [← h])
+  uniformContinuous_toFun := uniformContinuous_of_map_le (f := (e : R →+* S)) (by simp [h])
+  uniformContinuous_invFun := uniformContinuous_of_map_le (f := (e.symm : S →+* R)) (by simp [← h])
 
 variable {R} in
 lemma isTopologicallyNilpotent_of_mem {a : R} (ha : a ∈ i) : IsTopologicallyNilpotent a := by

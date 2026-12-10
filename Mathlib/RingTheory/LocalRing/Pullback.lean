@@ -6,8 +6,10 @@ Authors: Bingyu Xia
 
 module
 
-public import Mathlib.Algebra.Torsor.Defs
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.Algebra.Algebra.Prod
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.LocalRing.Defs
 
 import Mathlib.Algebra.Ring.Subring.Units
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
@@ -23,7 +25,6 @@ suitable conditions.
 
 * `RingHom.pullback`: The pullback of two ring homomorphisms `f : R →+* T` and `g : S →+* T`,
   defined as the subring of `R × S` consisting of pairs `(r, s)` such that `f r = g s`.
-
 * `RingHom.pullbackFst`, `RingHom.pullbackSnd`: The canonical projection maps from the
   pullback to `R` and `S`.
 
@@ -31,13 +32,11 @@ suitable conditions.
 
 * `RingHom.isLocalRing_eqLocus`: The equalizer of two ring homomorphisms from a local
   ring is again a local ring.
-
 * `RingHom.isLocalRing_pullback`: The pullback of `f : R →+* T` and `g : S →+* T` is a
   local ring, provided that `R` is a local ring and `g` is a local homomorphism.
-
 -/
 
-@[expose] public section
+public section
 
 namespace RingHom
 

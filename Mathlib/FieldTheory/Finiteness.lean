@@ -8,28 +8,27 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A module over a division ring is Noetherian if and only if it is finite.
-
 -/
 
 @[expose] public section
 
-
 universe u v
 
-open Cardinal Submodule Module Function
+open Cardinal Submodule Module
 
 namespace IsNoetherian
 
 variable {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- A module over a division ring is Noetherian if and only if
-its dimension (as a cardinal) is strictly less than the first infinite cardinal `ℵ₀`.
--/
+/-- A module over a division ring is Noetherian if and only if it has finite dimension. -/
 theorem iff_rank_lt_aleph0 : IsNoetherian K V ↔ Module.rank K V < ℵ₀ := by
   let b := Basis.ofVectorSpace K V
-  rw [← b.mk_eq_rank'', lt_aleph0_iff_set_finite]
+  rw [← b.mk_eq_rank'', mk_set_lt_aleph0_iff]
   constructor
   · intro
     exact (Basis.ofVectorSpaceIndex.linearIndependent K V).set_finite_of_isNoetherian
@@ -41,9 +40,11 @@ theorem iff_rank_lt_aleph0 : IsNoetherian K V ↔ Module.rank K V < ℵ₀ := by
     rw [Set.Finite.coe_toFinset, ← b.span_eq, Basis.coe_ofVectorSpace, Subtype.range_coe]
 
 /-- In a Noetherian module over a division ring, all bases are indexed by a finite type. -/
+-- TODO: state in terms of `Finite`
 @[instance_reducible]
 noncomputable def fintypeBasisIndex {ι : Type*} [IsNoetherian K V] (b : Basis ι K V) : Fintype ι :=
-  b.fintypeIndexOfRankLtAleph0 (rank_lt_aleph0 K V)
+  have := b.finite_index_of_rank_lt_aleph0 (rank_lt_aleph0 K V)
+  Fintype.ofFinite ι
 
 /-- In a Noetherian module over a division ring,
 `Basis.ofVectorSpace` is indexed by a finite type. -/

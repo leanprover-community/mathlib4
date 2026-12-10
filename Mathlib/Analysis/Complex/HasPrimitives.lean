@@ -6,7 +6,8 @@ Authors: Ian Jauslin, Alex Kontorovich, Oliver Nash
 module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.Complex.Convex
+
+import Mathlib.Analysis.Complex.Convex
 
 /-!
 # Primitives of Holomorphic Functions
@@ -33,8 +34,9 @@ TODO: Extend to holomorphic functions on simply connected domains.
 
 noncomputable section
 
-open Complex MeasureTheory Metric Set Topology
-open scoped Interval
+open Complex MeasureTheory Metric Set
+
+open scoped Topology Interval
 
 namespace Complex
 
@@ -109,9 +111,11 @@ lemma wedgeIntegral_add_wedgeIntegral_eq (z w : ℂ) (f : ℂ → E) :
 def IsConservativeOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∀ z w, Rectangle z w ⊆ U → wedgeIntegral z w f = - wedgeIntegral w z f
 
-/-- A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
+/--
+A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
 
-In complex variable theory, this is also referred to as "having a primitive". -/
+In complex variable theory, this is also referred to as "having a primitive".
+-/
 def IsExactOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∃ g, ∀ z ∈ U, HasDerivAt g (f z) z
 
@@ -232,7 +236,7 @@ private lemma hasDerivAt_wedgeIntegral_im_aux :
   have : (fun w ↦ f w - f z) =o[𝓝 z] fun _ ↦ (1 : ℝ) := by
     rw [Asymptotics.isLittleO_one_iff, tendsto_sub_nhds_zero_iff]
     exact f_cont.continuousAt <| _root_.mem_nhds_iff.mpr ⟨ball c r, le_refl _, isOpen_ball, hz⟩
-  rw [Asymptotics.IsLittleO] at this ⊢
+  rw [Asymptotics.isLittleO_iff_forall_isBigOWith] at this ⊢
   intro ε ε_pos
   replace := this ε_pos
   simp only [Asymptotics.isBigOWith_iff, norm_one, mul_one] at this ⊢

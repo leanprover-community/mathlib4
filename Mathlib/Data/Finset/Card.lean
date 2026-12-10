@@ -5,9 +5,9 @@ Authors: Leonardo de Moura, Jeremy Avigad
 -/
 module
 
-public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
-public import Mathlib.Data.Finset.Lattice.Lemmas
+
+import Mathlib.Data.Finset.Basic
 
 /-!
 # Cardinality of a finite set
@@ -35,24 +35,26 @@ assert_not_exists Monoid
 
 open Function Multiset Nat
 
-variable {α β R : Type*}
+variable {α β : Type*}
 
 namespace Finset
 
 variable {s t : Finset α} {a b c : α}
 
-/-- `s.card` is the number of elements of `s`, aka its cardinality.
+/--
+`s.card` is the number of elements of `s`, aka its cardinality.
 
-The notation `#s` can be accessed in the `Finset` locale. -/
+The notation `#s` can be accessed in the `Finset` locale.
+-/
 def card (s : Finset α) : ℕ :=
-  Multiset.card s.1
+  Multiset.card s.val
 
 @[inherit_doc] scoped prefix:arg "#" => Finset.card
 
-theorem card_def (s : Finset α) : #s = Multiset.card s.1 :=
+theorem card_def (s : Finset α) : #s = Multiset.card s.val :=
   rfl
 
-@[simp] lemma card_val (s : Finset α) : Multiset.card s.1 = #s := rfl
+@[simp] lemma card_val (s : Finset α) : Multiset.card s.val = #s := rfl
 
 @[simp]
 theorem card_mk {m nodup} : #(⟨m, nodup⟩ : Finset α) = Multiset.card m :=
@@ -74,8 +76,8 @@ local grind_pattern card_le_card => #s, #t
 theorem card_mono : Monotone (@card α) := by apply card_le_card
 
 @[simp] lemma card_eq_zero : #s = 0 ↔ s = ∅ := Multiset.card_eq_zero.trans val_eq_zero
-lemma card_ne_zero : #s ≠ 0 ↔ s.Nonempty := card_eq_zero.ne.trans nonempty_iff_ne_empty.symm
-@[simp] lemma card_pos : 0 < #s ↔ s.Nonempty := Nat.pos_iff_ne_zero.trans card_ne_zero
+lemma card_ne_zero : #s ≠ 0 ↔ s.Nonempty := by simp
+@[simp, grind =] lemma card_pos : 0 < #s ↔ s.Nonempty := Nat.pos_iff_ne_zero.trans card_ne_zero
 @[simp] lemma one_le_card : 1 ≤ #s ↔ s.Nonempty := card_pos
 
 alias ⟨_, Nonempty.card_pos⟩ := card_pos
@@ -194,7 +196,7 @@ theorem Multiset.toFinset_card_le : #m.toFinset ≤ Multiset.card m :=
 
 theorem Multiset.toFinset_card_of_nodup {m : Multiset α} (h : m.Nodup) :
     #m.toFinset = Multiset.card m :=
-  congr_arg card <| Multiset.dedup_eq_self.mpr h
+  congr(card $(Multiset.dedup_eq_self.mpr h))
 
 theorem Multiset.dedup_card_eq_card_iff_nodup {m : Multiset α} :
     card m.dedup = card m ↔ m.Nodup :=
@@ -202,6 +204,9 @@ theorem Multiset.dedup_card_eq_card_iff_nodup {m : Multiset α} :
 
 theorem Multiset.toFinset_card_eq_card_iff_nodup {m : Multiset α} :
     #m.toFinset = card m ↔ m.Nodup := dedup_card_eq_card_iff_nodup
+
+theorem nodup_iff_le_length_dedup : m.Nodup ↔ m.card ≤ m.dedup.card := by
+  rw [← dedup_card_eq_card_iff_nodup, card_le_card m.dedup_le |>.ge_iff_eq]
 
 theorem List.card_toFinset : #l.toFinset = l.dedup.length :=
   rfl
@@ -211,6 +216,11 @@ theorem List.toFinset_card_le : #l.toFinset ≤ l.length :=
 
 theorem List.toFinset_card_of_nodup {l : List α} (h : l.Nodup) : #l.toFinset = l.length :=
   Multiset.toFinset_card_of_nodup h
+
+lemma List.Nodup.card_eq_countP {l : List α} {P : α → Prop} [DecidablePred P] (h : l.Nodup) :
+    (l.toFinset.filter P).card = countP P l := by
+  rw [l.countP_eq_length_filter, l.filter_toFinset P]
+  exact toFinset_card_of_nodup (h.filter P)
 
 end ToMultiset
 
@@ -223,7 +233,7 @@ theorem length_toList (s : Finset α) : s.toList.length = #s := by
   rw [toList, ← Multiset.coe_card, Multiset.coe_toList, card_def]
 
 theorem card_image_le [DecidableEq β] : #(s.image f) ≤ #s := by
-  simpa only [card_map] using! (s.1.map f).toFinset_card_le
+  simpa only [card_map] using! (s.val.map f).toFinset_card_le
 
 grind_pattern card_image_le => #(s.image f)
 grind_pattern card_image_le => s.image f, #s
@@ -234,7 +244,7 @@ theorem card_image_of_injOn [DecidableEq β] (H : Set.InjOn f s) : #(s.image f) 
 theorem injOn_of_card_image_eq [DecidableEq β] (H : #(s.image f) = #s) : Set.InjOn f s := by
   rw [card_def, card_def, image, toFinset] at H
   dsimp only at H
-  have : (s.1.map f).dedup = s.1.map f := by
+  have : (s.val.map f).dedup = s.val.map f := by
     refine Multiset.eq_of_le_of_card_le (Multiset.dedup_le _) ?_
     simp only [H, Multiset.card_map, le_rfl]
   rw [Multiset.dedup_eq_self] at this
@@ -256,8 +266,8 @@ theorem fiber_card_ne_zero_iff_mem_image (s : Finset α) (f : α → β) [Decida
 
 lemma card_filter_le_iff (s : Finset α) (P : α → Prop) [DecidablePred P] (n : ℕ) :
     #(s.filter P) ≤ n ↔ ∀ s' ⊆ s, n < #s' → ∃ a ∈ s', ¬ P a :=
-  (s.1.card_filter_le_iff P n).trans ⟨fun H s' hs' h ↦ H s'.1 (by simp_all) h,
-    fun H s' hs' h ↦ H ⟨s', nodup_of_le hs' s.2⟩ (fun _ hx ↦ Multiset.subset_of_le hs' hx) h⟩
+  (s.val.card_filter_le_iff P n).trans ⟨fun H s' hs' h ↦ H s'.val (by simp_all) h,
+    fun H s' hs' h ↦ H ⟨s', nodup_of_le hs' s.nodup⟩ (fun _ hx ↦ Multiset.subset_of_le hs' hx) h⟩
 
 @[simp, grind =]
 theorem card_map (f : α ↪ β) : #(s.map f) = #s :=
@@ -319,7 +329,7 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
     (hf' : ∀ i (h : i < n), f i h ∈ s)
     (f_inj : ∀ i j (hi : i < n) (hj : j < n), f i hi = f j hj → i = j) : #s = n := by
   classical
-  have : s = (range n).attach.image fun i => f i.1 (mem_range.1 i.2) := by
+  have : s = (range n).attach.image fun i => f i.val (mem_range.1 i.property) := by
     ext a
     suffices _ : a ∈ s ↔ ∃ (i : _) (hi : i ∈ range n), f i (mem_range.1 hi) = a by
       simpa only [mem_image, mem_attach, true_and, Subtype.exists]
@@ -327,7 +337,7 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
     · intro ha; obtain ⟨i, hi, rfl⟩ := hf a ha; use i, mem_range.2 hi
     · rintro ⟨i, hi, rfl⟩; apply hf'
   calc
-    #s = #((range n).attach.image fun i => f i.1 (mem_range.1 i.2)) := by rw [this]
+    #s = #((range n).attach.image fun i => f i.val (mem_range.1 i.property)) := by rw [this]
     _ = #(range n).attach := ?_
     _ = #(range n) := card_attach
     _ = n := card_range n
@@ -337,21 +347,23 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
 
 variable {t : Finset β}
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_bij'` is that the bijection is specified as a surjective injection,
 rather than by an inverse function.
 
 The difference with `Finset.card_nbij` is that the bijection is allowed to use membership of the
-domain, rather than being a non-dependent function. -/
+domain, rather than being a non-dependent function.
+-/
 lemma card_bij (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
     (i_inj : ∀ a₁ ha₁ a₂ ha₂, i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
     (i_surj : ∀ b ∈ t, ∃ a ha, i a ha = b) : #s = #t := by
   classical
   calc
     #s = #s.attach := card_attach.symm
-    _ = #(s.attach.image fun a ↦ i a.1 a.2) := Eq.symm ?_
+    _ = #(s.attach.image fun a ↦ i a.val a.property) := Eq.symm ?_
     _ = #t := ?_
   · apply card_image_of_injective
     intro ⟨_, _⟩ ⟨_, _⟩ h
@@ -362,14 +374,16 @@ lemma card_bij (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
     · obtain ⟨_, _, rfl⟩ := mem_image.1 h; apply hi
     · obtain ⟨a, ha, rfl⟩ := i_surj b h; exact mem_image.2 ⟨⟨a, ha⟩, by simp⟩
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_bij` is that the bijection is specified with an inverse, rather
 than as a surjective injection.
 
 The difference with `Finset.card_nbij'` is that the bijection and its inverse are allowed to use
-membership of the domains, rather than being non-dependent functions. -/
+membership of the domains, rather than being non-dependent functions.
+-/
 lemma card_bij' (i : ∀ a ∈ s, β) (j : ∀ a ∈ t, α) (hi : ∀ a ha, i a ha ∈ t)
     (hj : ∀ a ha, j a ha ∈ s) (left_inv : ∀ a ha, j (i a ha) (hi a ha) = a)
     (right_inv : ∀ a ha, i (j a ha) (hj a ha) = a) : #s = #t := by
@@ -377,19 +391,22 @@ lemma card_bij' (i : ∀ a ∈ s, β) (j : ∀ a ∈ t, α) (hi : ∀ a ha, i a 
   rw [← left_inv a1 h1, ← left_inv a2 h2]
   simp only [eq]
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_nbij'` is that the bijection is specified as a surjective
 injection, rather than by an inverse function.
 
 The difference with `Finset.card_bij` is that the bijection is a non-dependent function, rather than
-being allowed to use membership of the domain. -/
+being allowed to use membership of the domain.
+-/
 lemma card_nbij (i : α → β) (hi : Set.MapsTo i s t) (i_inj : (s : Set α).InjOn i)
     (i_surj : (s : Set α).SurjOn i t) : #s = #t :=
   card_bij (fun a _ ↦ i a) hi i_inj (by simpa using! i_surj)
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_nbij` is that the bijection is specified with an inverse, rather
@@ -399,20 +416,25 @@ The difference with `Finset.card_bij'` is that the bijection and its inverse are
 functions, rather than being allowed to use membership of the domains.
 
 The difference with `Finset.card_equiv` is that bijectivity is only required to hold on the domains,
-rather than on the entire types. -/
+rather than on the entire types.
+-/
 lemma card_nbij' (i : α → β) (j : β → α) (hi : Set.MapsTo i s t) (hj : Set.MapsTo j t s)
     (left_inv : Set.LeftInvOn j i s) (right_inv : Set.RightInvOn j i t) : #s = #t :=
   card_bij' (fun a _ ↦ i a) (fun b _ ↦ j b) hi hj left_inv right_inv
 
-/-- Specialization of `Finset.card_nbij'` that automatically fills in most arguments.
+/--
+Specialization of `Finset.card_nbij'` that automatically fills in most arguments.
 
-See `Fintype.card_equiv` for the version where `s` and `t` are `univ`. -/
+See `Fintype.card_equiv` for the version where `s` and `t` are `univ`.
+-/
 lemma card_equiv (e : α ≃ β) (hst : ∀ i, i ∈ s ↔ e i ∈ t) : #s = #t := by
   refine card_nbij' e e.symm ?_ ?_ ?_ ?_ <;> simp [hst, Set.MapsTo, Set.LeftInvOn, Set.RightInvOn]
 
-/-- Specialization of `Finset.card_nbij` that automatically fills in most arguments.
+/--
+Specialization of `Finset.card_nbij` that automatically fills in most arguments.
 
-See `Fintype.card_bijective` for the version where `s` and `t` are `univ`. -/
+See `Fintype.card_bijective` for the version where `s` and `t` are `univ`.
+-/
 lemma card_bijective (e : α → β) (he : e.Bijective) (hst : ∀ i, i ∈ s ↔ e i ∈ t) :
     #s = #t := card_equiv (.ofBijective e he) hst
 
@@ -444,10 +466,23 @@ grind_pattern card_le_card_of_injective => f.Injective, #t
 lemma card_le_card_of_surjOn (f : α → β) (hf : Set.SurjOn f s t) : #t ≤ #s := by
   classical unfold Set.SurjOn at hf; exact (card_le_card (mod_cast hf)).trans card_image_le
 
-/-- If there are more pigeons than pigeonholes, then there are two pigeons in the same pigeonhole.
+lemma card_le_card_of_surjective {f : s → t} (hf : f.Surjective) : #t ≤ #s := by
+  rcases t.eq_empty_or_nonempty with rfl | ⟨b₀, hb₀⟩
+  · simp
+  · classical apply card_le_card_of_surjOn (fun a ↦ if ha : a ∈ s then (f ⟨a, ha⟩ : β) else b₀)
+    intro b hb
+    obtain ⟨⟨a, ha⟩, hab⟩ := hf ⟨b, hb⟩
+    grind
+
+grind_pattern card_le_card_of_surjective => f.Surjective, #s
+grind_pattern card_le_card_of_surjective => f.Surjective, #t
+
+/--
+If there are more pigeons than pigeonholes, then there are two pigeons in the same pigeonhole.
 
 See also `Set.exists_ne_map_eq_of_encard_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`.
+-/
 theorem exists_ne_map_eq_of_card_lt_of_maps_to (hc : #t < #s) {f : α → β}
     (hf : Set.MapsTo f s t) : ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by
   by_contra! hz
@@ -496,12 +531,13 @@ See `Finset.surjOn_of_injOn_of_card_le` for the version where `f` is a non-depen
 lemma surj_on_of_inj_on_of_card_le (f : ∀ a ∈ s, β) (hf : ∀ a ha, f a ha ∈ t)
     (hinj : ∀ a₁ a₂ ha₁ ha₂, f a₁ ha₁ = f a₂ ha₂ → a₁ = a₂) (hst : #t ≤ #s) :
     ∀ b ∈ t, ∃ a ha, b = f a ha := by
-  let f' : s → β := fun a ↦ f a a.2
-  have hinj' : Set.InjOn f' s.attach := fun x hx y hy hxy ↦ Subtype.ext (hinj _ _ x.2 y.2 hxy)
+  let f' : s → β := fun a ↦ f a a.property
+  have hinj' : Set.InjOn f' s.attach := fun x hx y hy hxy ↦
+    Subtype.ext (hinj _ _ x.property y.property hxy)
   have hmapsto' : Set.MapsTo f' s.attach t := fun x hx ↦ hf _ _
   intro b hb
   obtain ⟨a, ha, rfl⟩ := surjOn_of_injOn_of_card_le _ hmapsto' hinj' (by rwa [card_attach]) hb
-  exact ⟨a, a.2, rfl⟩
+  exact ⟨a, a.property, rfl⟩
 
 /--
 Given a surjective map `f` from a finite set `s` to another finite set `t`, if `s` is no larger
@@ -525,7 +561,7 @@ See `Finset.injOn_of_surjOn_of_card_le` for the version where `f` is a non-depen
 theorem inj_on_of_surj_on_of_card_le (f : ∀ a ∈ s, β) (hf : ∀ a ha, f a ha ∈ t)
     (hsurj : ∀ b ∈ t, ∃ a ha, f a ha = b) (hst : #s ≤ #t) ⦃a₁⦄ (ha₁ : a₁ ∈ s) ⦃a₂⦄
     (ha₂ : a₂ ∈ s) (ha₁a₂ : f a₁ ha₁ = f a₂ ha₂) : a₁ = a₂ := by
-  let f' : s → β := fun a ↦ f a a.2
+  let f' : s → β := fun a ↦ f a a.property
   have hsurj' : Set.SurjOn f' s.attach t := fun x hx ↦ by simpa [f'] using hsurj x hx
   have hinj' := injOn_of_surjOn_of_card_le f' (fun x hx ↦ hf _ _) hsurj' (by simpa)
   exact congrArg Subtype.val (@hinj' ⟨a₁, ha₁⟩ (by simp) ⟨a₂, ha₂⟩ (by simp) ha₁a₂)
@@ -671,7 +707,6 @@ theorem exists_subset_or_subset_of_two_mul_lt_card [DecidableEq α] {X Y : Finse
 
 /-! ### Explicit description of a finset from its card -/
 
-
 theorem card_eq_one : #s = 1 ↔ ∃ a, s = {a} := by
   cases s
   simp only [Multiset.card_eq_one, Finset.card, ← val_inj, singleton_val]
@@ -736,6 +771,10 @@ theorem one_lt_card_iff : 1 < #s ↔ ∃ a b, a ∈ s ∧ b ∈ s ∧ a ≠ b :=
 theorem one_lt_card_iff_nontrivial : 1 < #s ↔ s.Nontrivial := by
   rw [← not_iff_not, not_lt, Finset.Nontrivial, ← Set.nontrivial_coe_sort,
     not_nontrivial_iff_subsingleton, card_le_one_iff_subsingleton_coe, coe_sort_coe]
+
+lemma Nontrivial.one_lt_card (hs : s.Nontrivial) : 1 < #s := s.one_lt_card_iff_nontrivial.mpr hs
+
+lemma Nontrivial.two_le_card (hs : s.Nontrivial) : 2 ≤ #s := s.one_lt_card_iff_nontrivial.mpr hs
 
 /-- Given an injective map `f : α → β` for finite sets `s ⊂ α` and `t ⊂ β` such that `t` has
     cardinality one more than `s`, there exists a unique element of `t` not in `f(s)`. -/
@@ -827,7 +866,6 @@ theorem three_lt_card : 3 < #s ↔ ∃ a ∈ s, ∃ b ∈ s, ∃ c ∈ s, ∃ d 
 
 /-! ### Inductions -/
 
-
 /-- Suppose that, given objects defined on all strict subsets of any finset `s`, one knows how to
 define an object on `s`. Then one can inductively define an object on all finsets, starting from
 the empty set and iterating. This can be used either to define data, or to prove properties. -/
@@ -861,13 +899,15 @@ theorem case_strong_induction_on [DecidableEq α] {p : Finset α → Prop} (s : 
     Finset.induction_on s (fun _ => h₀) fun a s n _ ih =>
       (h₁ a s n) fun t ss => ih _ (lt_of_le_of_lt ss (ssubset_insert n) : t < _)
 
-/-- Suppose that, given objects defined on all nonempty strict subsets of any nontrivial finset `s`,
+/--
+Suppose that, given objects defined on all nonempty strict subsets of any nontrivial finset `s`,
 one knows how to define an object on `s`. Then one can inductively define an object on all finsets,
 starting from singletons and iterating.
 
 TODO: Currently this can only be used to prove properties.
 Replace `Finset.Nonempty.exists_eq_singleton_or_nontrivial` with computational content
-in order to let `p` be `Sort`-valued. -/
+in order to let `p` be `Sort`-valued.
+-/
 @[elab_as_elim]
 protected lemma Nonempty.strong_induction {p : ∀ s, s.Nonempty → Prop}
     (h₀ : ∀ a, p {a} (singleton_nonempty _))
@@ -917,7 +957,7 @@ theorem strongDownwardInductionOn_eq {p : Finset α → Sort*} (s : Finset α)
 theorem lt_wf {α} : WellFounded (@LT.lt (Finset α) _) :=
   have H : Subrelation (@LT.lt (Finset α) _) (InvImage (· < ·) card) := fun {_ _} hxy =>
     card_lt_card hxy
-  Subrelation.wf H <| InvImage.wf _ <| (Nat.lt_wfRel).2
+  Subrelation.wf H <| InvImage.wf _ (Nat.lt_wfRel).wf
 
 /--
 To prove a proposition for an arbitrary `Finset α`,
@@ -931,5 +971,39 @@ only requires removing single elements at a time.
 theorem eraseInduction [DecidableEq α] {p : Finset α → Prop}
     (H : (S : Finset α) → (∀ s ∈ S, p (S.erase s)) → p S) (S : Finset α) : p S :=
   S.strongInduction fun S ih => H S fun _ hs => ih _ (erase_ssubset hs)
+
+/--
+Given a function `f` which sends the finite set `s` to itself, the sequence of images of `s` under
+iterates of `f` is eventually constant. Furthermore, the sequence of images stabilises in fewer
+than `#s` steps.
+-/
+theorem image_iterate_stabilises_lt_card [DecidableEq α] {f : α → α} {s : Finset α}
+    (hs : Set.MapsTo f s s) (hs₀ : s.Nonempty) :
+    ∃ n < #s, ∀ m, n ≤ m → s.image f^[m] = s.image f^[n] := by
+  let g (i : ℕ) : Finset α := s.image f^[i]
+  have (i : ℕ) : 0 < #(g i) := (hs₀.image _).card_pos
+  have hg : Antitone g := antitone_nat_of_succ_le <| fun i ↦ by
+    simp_rw [g, Function.iterate_succ, ← image_image]
+    grw [hs.finsetImage_subset]
+  have eq_iff (i j : ℕ) : #(g i) - 1 = #(g j) - 1 ↔ g i = g j := by
+    wlog hij : j ≤ i generalizing i j
+    · grind
+    exact ⟨fun h ↦ eq_of_subset_of_card_le (hg hij) (by grind), by grind⟩
+  have hG : Antitone (fun i ↦ #(g i) - 1) := fun i j h ↦ by dsimp; gcongr #?_ - 1; exact hg h
+  rcases Nat.stabilises_of_antitone hG (by grind [=_ image_image, iterate_succ']) with ⟨n, hn, hn'⟩
+  exact ⟨n, by grind⟩
+
+/--
+Given a function `f` which sends the finite set `s` to itself, the sequence of images of `s` under
+iterates of `f` is eventually constant. Furthermore, the sequence of images stabilises in at most
+`#s` steps.
+-/
+theorem image_iterate_stabilises_le_card [DecidableEq α] {f : α → α} {s : Finset α}
+    (hs : Set.MapsTo f s s) :
+    ∃ n ≤ #s, ∀ m, n ≤ m → s.image f^[m] = s.image f^[n] := by
+  obtain rfl | hs₀ := s.eq_empty_or_nonempty
+  · simp
+  obtain ⟨n, hn', hn⟩ := image_iterate_stabilises_lt_card hs hs₀
+  exact ⟨n, hn'.le, hn⟩
 
 end Finset

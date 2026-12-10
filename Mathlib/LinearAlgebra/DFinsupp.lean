@@ -5,8 +5,8 @@ Authors: Johannes Hölzl, Kenny Lau
 -/
 module
 
-public import Mathlib.Data.DFinsupp.Submonoid
 public import Mathlib.Data.DFinsupp.Sigma
+public import Mathlib.Data.DFinsupp.Submonoid
 public import Mathlib.Data.Finsupp.ToDFinsupp
 public import Mathlib.LinearAlgebra.Finsupp.SumProd
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
@@ -20,11 +20,8 @@ is defined in `Mathlib/Data/DFinsupp/Module.lean`.
 In this file we define `LinearMap` versions of various maps:
 
 * `DFinsupp.lsingle a : M →ₗ[R] Π₀ i, M i`: `DFinsupp.single a` as a linear map;
-
 * `DFinsupp.lmk s : (Π i : (↑s : Set ι), M i) →ₗ[R] Π₀ i, M i`: `DFinsupp.mk` as a linear map;
-
 * `DFinsupp.lapply i : (Π₀ i, M i) →ₗ[R] M`: the map `fun f ↦ f i` as a linear map;
-
 * `DFinsupp.lsum`: `DFinsupp.sum` or `DFinsupp.liftAddHom` as a `LinearMap`.
 
 ## Implementation notes
@@ -97,7 +94,7 @@ theorem lapply_apply (i : ι) (f : Π₀ i, M i) : (lapply i : (Π₀ i, M i) �
   rfl
 
 theorem injective_pi_lapply : Function.Injective (LinearMap.pi (R := R) <| lapply (M := M)) :=
-  fun _ _ h ↦ ext fun _ ↦ congr_fun h _
+  fun _ _ h ↦ ext fun _ ↦ congr($h _)
 
 @[simp]
 theorem lapply_comp_lsingle_same [DecidableEq ι] (i : ι) :
@@ -112,24 +109,29 @@ section Lsum
 variable (S)
 variable [DecidableEq ι]
 
+@[macro_inline]
 instance {R : Type*} {S : Type*} [Semiring R] [Semiring S] (σ : R →+* S)
     {σ' : S →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ] (M : Type*) (M₂ : Type*)
     [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module S M₂] :
     EquivLike (LinearEquiv σ M M₂) M M₂ :=
   inferInstance
 
-/-- `DFinsupp.equivCongrLeft` as a linear equivalence.
+/--
+`DFinsupp.equivCongrLeft` as a linear equivalence.
 
-This is the `DFinsupp` version of `Finsupp.domLCongr`. -/
+This is the `DFinsupp` version of `Finsupp.domLCongr`.
+-/
 @[simps! apply]
 def domLCongr (e : ι ≃ ι') : (Π₀ i, M i) ≃ₗ[R] (Π₀ i, M (e.symm i)) where
   __ := DFinsupp.equivCongrLeft e
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
 
-/-- `DFinsupp.sigmaCurryEquiv` as a linear equivalence.
+/--
+`DFinsupp.sigmaCurryEquiv` as a linear equivalence.
 
-This is the `DFinsupp` version of `Finsupp.curryLinearEquiv`. -/
+This is the `DFinsupp` version of `Finsupp.curryLinearEquiv`.
+-/
 @[simps! apply symm_apply]
 def sigmaCurryLEquiv {α : ι → Type*} {M : (i : ι) → α i → Type*}
     [Π i j, AddCommMonoid (M i j)] [Π i j, Module R (M i j)] :
@@ -138,9 +140,11 @@ def sigmaCurryLEquiv {α : ι → Type*} {M : (i : ι) → α i → Type*}
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
 
-/-- `DFinsupp.equivFunOnFintype` as a linear equivalence.
+/--
+`DFinsupp.equivFunOnFintype` as a linear equivalence.
 
-This is the `DFinsupp` version of `Finsupp.linearEquivFunOnFintype`. -/
+This is the `DFinsupp` version of `Finsupp.linearEquivFunOnFintype`.
+-/
 @[simps! apply symm_apply]
 def linearEquivFunOnFintype [Fintype ι] : (Π₀ i, M i) ≃ₗ[R] (Π i, M i) where
   __ := equivFunOnFintype
@@ -247,7 +251,6 @@ def mapRange.linearMap (f : ∀ i, β₁ i →ₗ[R] β₂ i) : (Π₀ i, β₁ 
     toFun := mapRange (fun i x => f i x) fun i => (f i).map_zero
     map_smul' := fun r => mapRange_smul _ (fun i => (f i).map_zero) _ fun i => (f i).map_smul r }
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem mapRange.linearMap_id :
     (mapRange.linearMap fun i => (LinearMap.id : β₂ i →ₗ[R] _)) = LinearMap.id := by
@@ -375,7 +378,7 @@ theorem iSup_eq_range_dfinsupp_lsum (p : ι → Submodule R N) :
     simp only [LinearMap.mem_range, lsum_apply_apply]
     exact ⟨DFinsupp.single i ⟨y, hy⟩, DFinsupp.sumAddHom_single _ _ _⟩
   · rintro x ⟨v, rfl⟩
-    exact dfinsuppSumAddHom_mem _ v _ fun i _ => (le_iSup p i : p i ≤ _) (v i).2
+    exact dfinsuppSumAddHom_mem _ v _ fun i _ => (le_iSup p i : p i ≤ _) (v i).property
 
 /-- The bounded supremum of a family of commutative additive submonoids is equal to the range of
 `DFinsupp.sumAddHom` composed with `DFinsupp.filter_add_monoid_hom`; that is, every element in the
@@ -398,17 +401,21 @@ theorem biSup_eq_range_dfinsupp_lsum (p : ι → Prop) [DecidablePred p] (S : ι
     · simp [hp]
     · simp [hp]
 
-/-- A characterisation of the span of a family of submodules.
+/--
+A characterisation of the span of a family of submodules.
 
-See also `Submodule.mem_iSup_iff_exists_finsupp`. -/
+See also `Submodule.mem_iSup_iff_exists_finsupp`.
+-/
 theorem mem_iSup_iff_exists_dfinsupp (p : ι → Submodule R N) (x : N) :
     x ∈ iSup p ↔
       ∃ f : Π₀ i, p i, DFinsupp.lsum ℕ (fun i => (p i).subtype) f = x :=
   SetLike.ext_iff.mp (iSup_eq_range_dfinsupp_lsum p) x
 
-/-- A variant of `Submodule.mem_iSup_iff_exists_dfinsupp` with the RHS fully unfolded.
+/--
+A variant of `Submodule.mem_iSup_iff_exists_dfinsupp` with the RHS fully unfolded.
 
-See also `Submodule.mem_iSup_iff_exists_finsupp`. -/
+See also `Submodule.mem_iSup_iff_exists_finsupp`.
+-/
 theorem mem_iSup_iff_exists_dfinsupp' (p : ι → Submodule R N) [∀ (i) (x : p i), Decidable (x ≠ 0)]
     (x : N) : x ∈ iSup p ↔ ∃ f : Π₀ i, p i, (f.sum fun _ xi => ↑xi) = x := by
   rw [mem_iSup_iff_exists_dfinsupp]
@@ -477,11 +484,13 @@ section Semiring
 
 variable [DecidableEq ι] [Semiring R] [AddCommMonoid N] [Module R N]
 
-/-- Independence of a family of submodules can be expressed as a quantifier over `DFinsupp`s.
+/--
+Independence of a family of submodules can be expressed as a quantifier over `DFinsupp`s.
 
 This is an intermediate result used to prove
 `iSupIndep_of_dfinsupp_lsum_injective` and
-`iSupIndep.dfinsupp_lsum_injective`. -/
+`iSupIndep.dfinsupp_lsum_injective`.
+-/
 theorem iSupIndep_iff_forall_dfinsupp (p : ι → Submodule R N) :
     iSupIndep p ↔
       ∀ (i) (x : p i) (v : Π₀ i : ι, ↥(p i)),
@@ -536,13 +545,15 @@ theorem iSupIndep_of_dfinsuppSumAddHom_injective' (p : ι → AddSubgroup N)
   rw [← iSupIndep_map_orderIso_iff (AddSubgroup.toIntSubmodule : AddSubgroup N ≃o _)]
   exact iSupIndep_of_dfinsupp_lsum_injective _ h
 
-/-- The canonical map out of a direct sum of a family of submodules is injective when the submodules
+/--
+The canonical map out of a direct sum of a family of submodules is injective when the submodules
 are `iSupIndep`.
 
 Note that this is not generally true for `[Semiring R]`, for instance when `A` is the
 `ℕ`-submodules of the positive and negative integers.
 
-See `Counterexamples/DirectSumIsInternal.lean` for a proof of this fact. -/
+See `Counterexamples/DirectSumIsInternal.lean` for a proof of this fact.
+-/
 theorem iSupIndep.dfinsupp_lsum_injective {p : ι → Submodule R N} (h : iSupIndep p) :
     Function.Injective (lsum ℕ fun i => (p i).subtype) := by
   -- simplify everything down to binders over equalities in `N`
@@ -568,11 +579,13 @@ theorem iSupIndep.dfinsuppSumAddHom_injective {p : ι → AddSubgroup N} (h : iS
   rw [← iSupIndep_map_orderIso_iff (AddSubgroup.toIntSubmodule : AddSubgroup N ≃o _)] at h
   exact h.dfinsupp_lsum_injective
 
-/-- A family of submodules over an additive group are independent if and only iff `DFinsupp.lsum`
+/--
+A family of submodules over an additive group are independent if and only iff `DFinsupp.lsum`
 applied with `Submodule.subtype` is injective.
 
 Note that this is not generally true for `[Semiring R]`; see
-`iSupIndep.dfinsupp_lsum_injective` for details. -/
+`iSupIndep.dfinsupp_lsum_injective` for details.
+-/
 theorem iSupIndep_iff_dfinsupp_lsum_injective (p : ι → Submodule R N) :
     iSupIndep p ↔ Function.Injective (lsum ℕ fun i => (p i).subtype) :=
   ⟨iSupIndep.dfinsupp_lsum_injective, iSupIndep_of_dfinsupp_lsum_injective p⟩
@@ -588,7 +601,7 @@ theorem iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero (p : ι → Submodule R N) :
     apply h _ _ (hv i hi)
     rw [← s.add_sum_erase _ hi, add_eq_zero_iff_neg_eq] at hv0
     rw [← Submodule.neg_mem_iff, hv0]
-    exact SetLike.le_def.mp (biSup_mono <| by grind) (Submodule.sum_mem_biSup <| by grind)
+    exact mem_of_le_of_mem (biSup_mono <| by grind) (Submodule.sum_mem_biSup <| by grind)
   · intro h i x hx hsup
     obtain ⟨f, hf, rfl⟩ := (Submodule.mem_iSup_iff_exists_finsupp ..).mp hsup
     contrapose! h
@@ -602,9 +615,6 @@ theorem iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero (p : ι → Submodule R N) :
       simp at hf
       grind [Finsupp.sum, Finset.sum_congr]
 
-@[deprecated (since := "2026-04-08")]
-alias iSupIndep_iff_finset_sum_eq_zero_imp_eq_zero := iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero
-
 omit [DecidableEq ι] in
 theorem iSupIndep_iff_finsetSum_eq_imp_eq (p : ι → Submodule R N) :
     iSupIndep p ↔ ∀ (s : Finset ι) (v w : ι → N),
@@ -616,9 +626,6 @@ theorem iSupIndep_iff_finsetSum_eq_imp_eq (p : ι → Submodule R N) :
   · intro h s v hv hv0
     specialize h s v 0
     simp_all
-
-@[deprecated (since := "2026-04-08")]
-alias iSupIndep_iff_finset_sum_eq_imp_eq := iSupIndep_iff_finsetSum_eq_imp_eq
 
 /-- A family of additive subgroups over an additive group are independent if and only if
 `DFinsupp.sumAddHom` applied with `AddSubgroup.subtype` is injective. -/
@@ -639,10 +646,12 @@ theorem iSupIndep.linearEquiv_symm_apply {p : ι → Submodule R N} (ind : iSupI
     (ind.linearEquiv iSup_top).symm x = .single i ⟨x, h⟩ := by
   simp [← LinearEquiv.eq_symm_apply, iSupIndep.linearEquiv]
 
-/-- If a family of submodules is independent, then a choice of nonzero vector from each submodule
+/--
+If a family of submodules is independent, then a choice of nonzero vector from each submodule
 forms a linearly independent family.
 
-See also `iSupIndep.linearIndependent'`. -/
+See also `iSupIndep.linearIndependent'`.
+-/
 theorem iSupIndep.linearIndependent [IsDomain R] [IsTorsionFree R N] {ι : Type*}
     (p : ι → Submodule R N) (hp : iSupIndep p) {v : ι → N} (hv : ∀ i, v i ∈ p i)
     (hv' : ∀ i, v i ≠ 0) : LinearIndependent R v := by
@@ -681,8 +690,6 @@ variable [AddCommMonoid M] [AddCommMonoid M₂]
 variable {σ₁₂ : R →+* R₂}
 variable [Module R M] [Module R₂ M₂]
 
-open Submodule
-
 section DFinsupp
 
 open DFinsupp
@@ -699,7 +706,7 @@ theorem coe_dfinsuppSum (t : Π₀ i, γ i) (g : ∀ i, γ i → M →ₛₗ[σ�
 @[simp]
 theorem dfinsuppSum_apply (t : Π₀ i, γ i) (g : ∀ i, γ i → M →ₛₗ[σ₁₂] M₂) (b : M) :
     (t.sum g) b = t.sum fun i d => g i d b :=
-  sum_apply _ _ _
+  LinearMap.sum_apply _ _ _
 
 end Sum
 

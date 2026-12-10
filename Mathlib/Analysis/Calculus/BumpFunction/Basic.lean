@@ -16,8 +16,8 @@ that is equal to `1` on a ball of smaller radius.
 
 These functions have many uses in real analysis. E.g.,
 
-- they can be used to construct a smooth partition of unity which is a very useful tool;
-- they can be used to approximate a continuous function by infinitely smooth functions.
+* they can be used to construct a smooth partition of unity which is a very useful tool;
+* they can be used to approximate a continuous function by infinitely smooth functions.
 
 There are two classes of spaces where bump functions are guaranteed to exist:
 inner product spaces and finite-dimensional spaces.
@@ -29,22 +29,22 @@ We also define a structure `ContDiffBump` that holds the center and radii of the
 An element `f : ContDiffBump c` can be coerced to a function which is an infinitely smooth function
 such that
 
-- `f` is equal to `1` in `Metric.closedBall c f.rIn`;
-- `support f = Metric.ball c f.rOut`;
-- `0 ≤ f x ≤ 1` for all `x`.
+* `f` is equal to `1` in `Metric.closedBall c f.rIn`;
+* `support f = Metric.ball c f.rOut`;
+* `0 ≤ f x ≤ 1` for all `x`.
 
 ## Main Definitions
 
-- `ContDiffBump (c : E)`: a structure holding data needed to construct
+* `ContDiffBump (c : E)`: a structure holding data needed to construct
   an infinitely smooth bump function.
-- `ContDiffBumpBase (E : Type*)`: a family of infinitely smooth bump functions
+* `ContDiffBumpBase (E : Type*)`: a family of infinitely smooth bump functions
   that can be used to construct coercion of a `ContDiffBump (c : E)`
   to a function.
-- `HasContDiffBump (E : Type*)`: a typeclass saying that `E` has a `ContDiffBumpBase`.
+* `HasContDiffBump (E : Type*)`: a typeclass saying that `E` has a `ContDiffBumpBase`.
   Two instances of this typeclass (for inner product spaces and for finite-dimensional spaces)
   are provided elsewhere.
 
-## Keywords
+## Tags
 
 smooth function, smooth bump function
 -/
@@ -157,8 +157,8 @@ theorem support_eq : Function.support f = Metric.ball c f.rOut := by
 theorem tsupport_eq : tsupport f = closedBall c f.rOut := by
   simp_rw [tsupport, f.support_eq, closure_ball _ f.rOut_pos.ne']
 
-theorem pos_of_mem_ball (hx : x ∈ ball c f.rOut) : 0 < f x :=
-  f.nonneg.lt_of_ne' <| by rwa [← support_eq, mem_support] at hx
+theorem pos_of_mem_ball (hx : x ∈ ball c f.rOut) : 0 < f x := by
+  grind [f.nonneg.lt_of_ne', support_eq]
 
 theorem zero_of_le_dist (hx : f.rOut ≤ dist x c) : f x = 0 := by
   rwa [← notMem_support, support_eq, mem_ball, not_lt]

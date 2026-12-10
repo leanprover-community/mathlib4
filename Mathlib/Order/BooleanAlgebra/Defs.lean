@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Bryan Gin-ge Chen
 -/
 module
 
-public import Aesop
+public meta import Aesop
 public import Mathlib.Order.Heyting.Basic
 
 /-!
@@ -22,7 +22,7 @@ example in mathlib is `Finset α`, the type of all finite subsets of an arbitrar
 (not-necessarily-finite) type `α`.
 
 `GeneralizedBooleanAlgebra α` is defined to be a distributive lattice with bottom (`⊥`) admitting
-a *relative* complement operator, written using "set difference" notation as `x \ y` (`sdiff x y`).
+a _relative_ complement operator, written using "set difference" notation as `x \ y` (`sdiff x y`).
 For convenience, the `BooleanAlgebra` type class is defined to extend `GeneralizedBooleanAlgebra`
 so that it is also bundled with a `\` operator.
 
@@ -62,11 +62,9 @@ generalized Boolean algebras, Boolean algebras, lattices, sdiff, compl
 
 assert_not_exists RelIso
 
-open Function OrderDual
-
 universe u v
 
-variable {α : Type u} {β : Type*} {x y z : α}
+variable {α : Type u} {x y z : α}
 
 /-!
 ### Generalized Boolean algebras
@@ -87,7 +85,6 @@ class GeneralizedBooleanAlgebra (α : Type u) extends DistribLattice α, SDiff �
 /-!
 ### Boolean algebras
 -/
-
 
 /-- A Boolean algebra is a bounded distributive lattice with a complement operator `ᶜ` such that
 `x ⊓ xᶜ = ⊥` and `x ⊔ xᶜ = ⊤`. For convenience, it must also provide a set difference operation `\`

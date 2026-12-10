@@ -15,7 +15,8 @@ public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 When the coefficients are a field, root pairings behave well with respect to restriction and
 extension of scalars.
 
-## Main results:
+## Main results
+
 * `RootPairing.restrict`: if `RootPairing.pairing` takes values in a subfield, we may restrict to
   get a root _system_ with coefficients in the subfield. Of particular interest is the case when
   the pairing takes values in its prime subfield (which happens for crystallographic pairings).
@@ -25,7 +26,6 @@ extension of scalars.
 * Extension of scalars
 * Crystallographic root systems are isomorphic to base changes of root systems over `ℤ`: Take
   `M₀` and `N₀` to be the `ℤ`-span of roots and coroots.
-
 -/
 
 @[expose] public section
@@ -33,14 +33,16 @@ extension of scalars.
 noncomputable section
 
 open Set Function
-open Submodule (span injective_subtype span subset_span span_setOf_mem_eq_top)
+open Submodule (span injective_subtype span subset_span span_setOfPred_mem_eq_top)
 
 namespace RootPairing
 
-/-- We say a root pairing is balanced if the root span and coroot span are perfectly
+/--
+We say a root pairing is balanced if the root span and coroot span are perfectly
 complementary.
 
-All root systems are balanced and all finite root pairings over a field are balanced. -/
+All root systems are balanced and all finite root pairings over a field are balanced.
+-/
 class IsBalanced {ι R M N : Type*} [AddCommGroup M] [AddCommGroup N]
     [CommRing R] [Module R M] [Module R N] (P : RootPairing ι R M N) : Prop where
   isPerfectCompl : P.toLinearMap.IsPerfectCompl (P.rootSpan R) (P.corootSpan R)
@@ -65,9 +67,11 @@ section SubfieldValued
 variable [P.IsValuedIn K]
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- Restriction of scalars for a root pairing taking values in a subfield.
+/--
+Restriction of scalars for a root pairing taking values in a subfield.
 
-See also `RootPairing.restrictScalars`. -/
+See also `RootPairing.restrictScalars`.
+-/
 def restrictScalars' :
     RootPairing ι K (span K (range P.root)) (span K (range P.coroot)) where
   toLinearMap := .restrictScalarsRange₂ (R := L)
@@ -91,12 +95,12 @@ def restrictScalars' :
 set_option backward.isDefEq.respectTransparency.types false in
 instance : (P.restrictScalars' K).IsRootSystem where
   span_root_eq_top := by
-    rw [← span_setOf_mem_eq_top]
+    rw [← span_setOfPred_mem_eq_top]
     congr
     ext ⟨x, hx⟩
     simp [restrictScalars']
   span_coroot_eq_top := by
-    rw [← span_setOf_mem_eq_top]
+    rw [← span_setOfPred_mem_eq_top]
     congr
     ext ⟨x, hx⟩
     simp [restrictScalars']

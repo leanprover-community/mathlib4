@@ -5,8 +5,8 @@ Authors: Gaëtan Serré
 -/
 module
 
-public import Mathlib.CategoryTheory.MarkovCategory.Basic
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic
+public import Mathlib.CategoryTheory.MarkovCategory.Basic
 
 /-!
 # Positive Categories
@@ -23,7 +23,6 @@ Markov categories where deletion is natural for all morphisms.
 * `copy_comp_natural` - Given morphisms `f : X ⟶ Y` and `g : Y ⟶ Z`, if their composition is
   deterministic, then process `f`, copy and then process `g` equals copy and process `f` and `g`
   independently.
-
 * All isomorphisms in a positive Markov category are deterministic.
 
 ## Implementation notes
@@ -42,7 +41,7 @@ deterministic process.
 * [Moss and Perrone, *A category-theoretic proof of the ergodic decomposition theorem*][moss2023]
 -/
 
-@[expose] public section
+public section
 
 universe v u
 

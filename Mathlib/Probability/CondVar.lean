@@ -5,10 +5,11 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Probability.Moments.Variance
+
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 
 /-!
 # Conditional variance
@@ -28,12 +29,13 @@ open MeasureTheory Filter
 open scoped ENNReal
 
 namespace ProbabilityTheory
-variable {Ω : Type*} {m₀ m m' : MeasurableSpace Ω} {hm : m ≤ m₀} {X Y : Ω → ℝ} {μ : Measure[m₀] Ω}
+variable {Ω : Type*} {m₀ m : MeasurableSpace Ω} {hm : m ≤ m₀} {X Y : Ω → ℝ} {μ : Measure[m₀] Ω}
   {s : Set Ω}
 
 variable (m X μ) in
 /-- Conditional variance of a real-valued random variable. It is defined as `0` if any one of the
 following conditions is true:
+
 - `m` is not a sub-σ-algebra of `m₀`,
 - `μ` is not σ-finite with respect to `m`,
 - `X - μ[X | m]` is not square-integrable. -/
@@ -43,6 +45,7 @@ noncomputable def condVar : Ω → ℝ := μ[(X - μ[X | m]) ^ 2 | m]
 
 /-- Conditional variance of a real-valued random variable. It is defined as `0` if any one of the
 following conditions is true:
+
 - `m` is not a sub-σ-algebra of `m₀`,
 - `volume` is not σ-finite with respect to `m`,
 - `X - 𝔼[X | m]` is not square-integrable. -/
@@ -114,7 +117,7 @@ lemma condVar_ae_eq_condExp_sq_sub_sq_condExp (hm : m ≤ m₀) [IsFiniteMeasure
       have aux₀ : Integrable (X ^ 2) μ := hX.integrable_sq
       have aux₁ : Integrable (2 * X * μ[X | m]) μ := by
         rw [mul_assoc]
-        exact (memLp_one_iff_integrable.1 <| (hX.condExp one_le_two).mul hX).const_mul _
+        exact (memLp_one_iff_integrable.1 <| hX.mul (hX.condExp one_le_two)).const_mul _
       have aux₂ : Integrable (μ[X | m] ^ 2) μ := (hX.condExp one_le_two).integrable_sq
       filter_upwards [condExp_add (m := m) (aux₀.sub aux₁) aux₂, condExp_sub (m := m) aux₀ aux₁,
         condExp_mul_of_stronglyMeasurable_right stronglyMeasurable_condExp aux₁

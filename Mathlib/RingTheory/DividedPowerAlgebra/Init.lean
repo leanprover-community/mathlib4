@@ -5,10 +5,10 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos—Fernández
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Congruence.Hom
-public import Mathlib.RingTheory.Congruence.BigOperators
 public import Mathlib.RingTheory.DividedPowers.Basic
+
+import Mathlib.RingTheory.Congruence.BigOperators
 
 /-!
 # The universal divided power algebra
@@ -24,10 +24,8 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * `DividedPowerAlgebra.Rel`: the type coding the basic relations that will give rise to the
   divided power algebra.
-
 * `DividedPowerAlgebra R M`: the universal divided power algebra of the `R`-module `M`,
   defined as `RingCon.Quotient` of `DividedPowerAlgebra.ringCon R M`.
-
 * `DividedPowerAlgebra.dp R n m`: for `n : ℕ` and `m : M`, this is the equivalence class of
   `MvPolynomial.X (⟨n, m⟩)` in `DividedPowerAlgebra R M`.
 
@@ -36,9 +34,7 @@ divided powers (`DividedPowerAlgebra.lift`).
   the `n`th divided power of the image of `m`.
 
   The API will be setup so that it is never (never say never…) necessary to lift to `MvPolynomial`.
-
 * `DividedPowerAlgebra.lift`: the weak universal property of `DividedPowerAlgebra R M`.
-
 * `DividedPowerAlgebra.map`: the functoriality map between divided power algebras
   associated with a linear map of the underlying modules.
   Given an `R`-algebra `S`, an `S`-module `N` and an `R`-linear map `f : M →ₗ[R] N`,
@@ -49,20 +45,16 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * [P. Berthelot (1974), *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-
 * [P. Berthelot and A. Ogus (1978), *Notes on crystalline
   cohomology*][BerthelotOgus-1978]
 
 * [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
   modules*][Roby-1963]
-
 * [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
 
 ## TODO
 
 * Show in upcoming files that `DividedPowerAlgebra R M` has divided powers.
-
-
 -/
 
 @[expose] public section
@@ -95,7 +87,7 @@ end DividedPowerAlgebra
 
 /-- The divided power algebra of a module M is defined as the ring quotient of the polynomial ring
   in the variables `ℕ × M` by the ring relation defined by `DividedPowerAlgebra.Rel`.
-  We will later show that that `DividedPowerAlgebra R M` has divided powers.
+  We will later show that `DividedPowerAlgebra R M` has divided powers.
   It satisfies a weak universal property for morphisms to rings with divided powers. -/
 abbrev DividedPowerAlgebra := DividedPowerAlgebra.ringCon R M |>.Quotient
 
@@ -113,12 +105,12 @@ lemma coe_C (a : R) :
     ↑(C (σ := ℕ × M) a) = algebraMap R (DividedPowerAlgebra R M) a := by
   rw [← MvPolynomial.algebraMap_eq, RingCon.coe_algebraMap]
 
-@[deprecated coe_C (since := "2026-06-19")]
+@[deprecated coe_C +typeChanged (since := "2026-06-19")]
 lemma mkAlgHom_C (a : R) :
     RingCon.mkₐ R (ringCon R M) (C a) = algebraMap R (DividedPowerAlgebra R M) a := by
   rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes]
 
-@[deprecated coe_C (since := "2026-06-19")]
+@[deprecated coe_C +typeChanged (since := "2026-06-19")]
 lemma mkRingHom_C (a : R) :
     RingCon.mk' (ringCon R M) (C a) = algebraMap R (DividedPowerAlgebra R M) a :=
   mkAlgHom_C _
@@ -161,13 +153,13 @@ theorem dp_smul {r : R} {n : ℕ} {m : M} : dp R n (r • m) = r ^ n • dp R n 
 theorem dp_null {n : ℕ} : dp R n (0 : M) = if n = 0 then 1 else 0 := by
   cases Nat.eq_zero_or_pos n with
   | inl hn =>
-    rw [if_pos hn, hn, dp_zero]
+    rw [ite_eq_left hn, hn, dp_zero]
   | inr hn =>
-    rw [if_neg (ne_of_gt hn), ← zero_smul R (0 : M), dp_smul]
+    rw [ite_eq_right (ne_of_gt hn), ← zero_smul R (0 : M), dp_smul]
     rw [zero_pow (Nat.pos_iff_ne_zero.mp hn), zero_smul]
 
 theorem dp_null_of_ne_zero {n : ℕ} (hn : n ≠ 0) : dp R n (0 : M) = 0 := by
-  rw [dp_null, if_neg hn]
+  rw [dp_null, ite_eq_right hn]
 
 theorem dp_mul {n p : ℕ} {m : M} :
     dp R n m * dp R p m = (n + p).choose n • dp R (n + p) m := by
@@ -307,7 +299,7 @@ private theorem lift'_imp {f : ℕ × M → A} (hf_zero : ∀ m, f (0, m) = 1)
     (hf_mul : ∀ n p m, f ⟨n, m⟩ * f ⟨p, m⟩ = (n + p).choose n • f ⟨n + p, m⟩)
     (hf_add : ∀ n u v, f ⟨n, u + v⟩ = (antidiagonal n).sum fun (k, l) ↦ f ⟨k, u⟩ * f ⟨l, v⟩)
     (p q : MvPolynomial (ℕ × M) R) (h : (Rel R M) p q) :
-    eval₂AlgHom R f p = eval₂AlgHom R f q := by
+    aeval f p = aeval f q := by
   rcases h <;>
   simp_all
 
@@ -319,7 +311,7 @@ def lift' {f : ℕ × M → A} (hf_zero : ∀ m, f (0, m) = 1)
     (hf_mul : ∀ n p m, f ⟨n, m⟩ * f ⟨p, m⟩ = (n + p).choose n • f ⟨n + p, m⟩)
     (hf_add : ∀ n u v, f ⟨n, u + v⟩ = (antidiagonal n).sum fun (k, l) ↦ f ⟨k, u⟩ * f ⟨l, v⟩) :
     DividedPowerAlgebra R M →ₐ[R] A :=
-  RingCon.liftₐ _ (eval₂AlgHom R f) <| by
+  RingCon.liftₐ _ (aeval f) <| by
     grw [ringCon, RingCon.ringConGen_le]
     exact lift'_imp R M hf_zero hf_smul hf_mul hf_add
 

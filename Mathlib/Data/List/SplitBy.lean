@@ -6,7 +6,8 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.Data.List.Chain
-public import Mathlib.Data.List.Flatten
+
+import Mathlib.Data.List.Flatten
 
 /-!
 # Split a list into contiguous runs of elements which pairwise satisfy a relation.
@@ -195,7 +196,8 @@ theorem splitBy_flatten {r : α → α → Bool} {l : List (List α)} (hn : [] �
     obtain ⟨_, _, H⟩ := hc'.1 (l.head (ne_nil_of_mem hx)) (head_mem_head? _)
     rwa [head_flatten_eq_head_head]
 
-/-- A characterization of `splitBy m r` as the unique list `l` such that:
+/--
+A characterization of `splitBy m r` as the unique list `l` such that:
 
 * The lists of `l` join to `m`.
 * It does not contain the empty list.

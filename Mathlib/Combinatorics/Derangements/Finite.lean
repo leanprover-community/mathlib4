@@ -5,10 +5,11 @@ Authors: Henry Swanson
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.Derangements.Basic
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Ring
 
 /-!
 # Derangements on fintypes
@@ -29,16 +30,13 @@ This file contains lemmas that describe the cardinality of `derangements α` whe
 
 @[expose] public section
 
-
 open derangements Equiv Fintype
 
 variable {α : Type*} [DecidableEq α] [Fintype α]
 
 instance : DecidablePred (· ∈ derangements α) := fun _ => Fintype.decidableForallFintype
 
-instance : Fintype (derangements α) :=
-  inferInstanceAs <| Fintype { f : Perm α | ∀ x : α, f x ≠ x }
-
+example : Fintype (derangements α) := inferInstance
 
 theorem card_derangements_invariant {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
     [DecidableEq β] (h : card α = card β) : card (derangements α) = card (derangements β) :=
@@ -63,6 +61,7 @@ theorem card_derangements_fin_add_two (n : ℕ) :
     mul_add, Nat.cast_id]
 
 /-- The number of derangements of an `n`-element set. -/
+@[oeis A000166]
 def numDerangements : ℕ → ℕ
   | 0 => 1
   | 1 => 0

@@ -22,20 +22,16 @@ of the gcd of `a` and `b`. More precisely, the computation is done in the follow
 
 * Use `J(a | 0) = 1` (an artifact of the definition) and `J(a | 1) = 1` to deal
   with corner cases.
-
 * Use `J(a | b) = J(a % b | b)` to reduce to the case that `a` is a natural number.
   We define a version of the Jacobi symbol restricted to natural numbers for use in
   the following steps; see `NormNum.jacobiSymNat`. (But we'll continue to write `J(a | b)`
   in this description.)
-
 * Remove powers of two from `b`. This is done via `J(2a | 2b) = 0` and
   `J(2a+1 | 2b) = J(2a+1 | b)` (another artifact of the definition).
-
 * Now `0 ≤ a < b` and `b` is odd. If `b = 1`, then the value is `1`.
   If `a = 0` (and `b > 1`), then the value is `0`. Otherwise, we remove powers of two from `a`
   via `J(4a | b) = J(a | b)` and `J(2a | b) = ±J(a | b)`, where the sign is determined
   by the residue class of `b` mod 8, to reduce to `a` odd.
-
 * Once `a` is odd, we use Quadratic Reciprocity (QR) in the form
   `J(a | b) = ±J(b % a | a)`, where the sign is determined by the residue classes
   of `a` and `b` mod 4. We are then back in the previous case.
@@ -47,7 +43,6 @@ are the ones occurring in the use of QR above.
 -/
 
 public section
-
 
 section Lemmas
 
@@ -63,7 +58,6 @@ def jacobiSymNat (a b : ℕ) : ℤ :=
 We repeat part of the API for `jacobiSym` with `NormNum.jacobiSymNat` and without implicit
 arguments, in a form that is suitable for constructing proofs in `norm_num`.
 -/
-
 
 /-- Base cases: `b = 0`, `b = 1`, `a = 0`, `a = 1`. -/
 theorem jacobiSymNat.zero_right (a : ℕ) : jacobiSymNat a 0 = 1 := by
@@ -133,25 +127,25 @@ We give one version for each of the four odd residue classes mod `8`. -/
 theorem jacobiSymNat.even_odd₁ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 1)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_neg (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_right (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₇ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 7)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_neg (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_right (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₃ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 3)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = -r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_pos (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_left (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₅ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 5)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = -r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_pos (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_left (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 /-- Use quadratic reciprocity to reduce to smaller `b`. -/
@@ -187,7 +181,6 @@ theorem isInt_jacobiSymNat : {a na : ℕ} → {b nb : ℕ} → {r : ℤ} →
     IsNat a na → IsNat b nb → jacobiSymNat na nb = r → IsInt (jacobiSymNat a b) r
   | _, _, _, _, _, ⟨rfl⟩, ⟨rfl⟩, rfl => ⟨rfl⟩
 
-
 end Mathlib.Meta.NormNum
 
 end Lemmas
@@ -202,7 +195,6 @@ section Evaluation
 The following functions recursively evaluate a Jacobi symbol and construct the
 corresponding proof term.
 -/
-
 
 namespace Mathlib.Meta.NormNum
 
@@ -359,7 +351,6 @@ section Tactic
 /-!
 ### The `norm_num` plug-in
 -/
-
 
 namespace Tactic
 

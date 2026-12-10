@@ -5,8 +5,9 @@ Authors: Mario Carneiro, Aurélien Saue, Anne Baanen
 -/
 module
 
-public import Mathlib.Tactic.Ring.Common
 public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat` instance
+public meta import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Ring.Common
 
 /-!
 # `ring` tactic
@@ -16,6 +17,7 @@ where the exponents can also contain variables.
 Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
 
 More precisely, expressions of the following form are supported:
+
 - constants (non-negative integers)
 - variables
 - coefficients (any rational number, embedded into the (semi)ring)
@@ -33,7 +35,7 @@ even though it is not strictly speaking an equation in the language of commutati
 The basic approach to prove equalities is to normalise both sides and check for equality.
 We use `Mathlib.Tactic.Ring.Common` to implement the normal forms and normalization procedure.
 
-This file defines the evaluation of basic operations such as addition and multipication of the
+This file defines the evaluation of basic operations such as addition and multiplication of the
 rational coefficients as embedded inside the (semi)ring. This is done using `norm_num`.
 
 It further implements the core `ring1` tactic.
@@ -142,7 +144,8 @@ def ExProd.mkNegNNRat (_ : Q(DivisionRing $α)) (q : ℚ) (n : Q(ℕ)) (d : Q(�
   ⟨q(Rat.rawCast (.negOfNat $n) $d : $α), .const ⟨q, h⟩⟩
 end
 
-/-- Converts a proof by `norm_num` that `e` is a numeral, into a normalization as a monomial:
+/--
+Converts a proof by `norm_num` that `e` is a numeral, into a normalization as a monomial:
 
 * `e = 0` if `norm_num` returns `IsNat e 0`
 * `e = Nat.rawCast n + 0` if `norm_num` returns `IsNat e n`
@@ -193,7 +196,8 @@ mutual -- partial only to speed up compilation
 variable {v : Lean.Level} {β : Q(Type v)} (sβ : Q(CommSemiring $β))
   (_ : v =QL 0) (_ : $β =Q ℕ) (_ : $sβ =Q inferInstance)
 
-/-- Applies `Nat.cast` to a nat polynomial to produce a polynomial in `α`.
+/--
+Applies `Nat.cast` to a nat polynomial to produce a polynomial in `α`.
 
 * An atom `e` causes `↑e` to be allocated as a new atom.
 * A sum delegates to `ExSum.evalNatCast`.
@@ -207,7 +211,8 @@ partial def ExBase.evalNatCast {a : Q(ℕ)} (va : ExBase sβ a) : AtomM (Result 
     let ⟨_, vc, p⟩ ← ExSum.evalNatCast va
     pure ⟨_, .sum vc, p⟩
 
-/-- Applies `Nat.cast` to a nat monomial to produce a monomial in `α`.
+/--
+Applies `Nat.cast` to a nat monomial to produce a monomial in `α`.
 
 * `↑c = c` if `c` is a numeric literal
 * `↑(a ^ n * b) = ↑a ^ n * ↑b`
@@ -224,7 +229,8 @@ partial def ExProd.evalNatCast {a : Q(ℕ)} (va : ExProd sβ a) : AtomM (Result 
     assumeInstancesCommute
     pure ⟨_, .mul vb₁ va₂ vb₃, q(natCast_mul $a₂ $pb₁ $pb₃)⟩
 
-/-- Applies `Nat.cast` to a nat polynomial to produce a polynomial in `α`.
+/--
+Applies `Nat.cast` to a nat polynomial to produce a polynomial in `α`.
 
 * `↑0 = 0`
 * `↑(a + b) = ↑a + ↑b`
@@ -257,13 +263,13 @@ theorem intCast_add {R} [CommRing R] {b₁ b₂ : R} {a₁ a₂ : ℤ}
     (_ : ((a₁ : ℤ) : R) = b₁) (_ : ((a₂ : ℤ) : R) = b₂) : ((a₁ + a₂ : ℤ) : R) = b₁ + b₂ := by
   subst_vars; simp
 
-
 mutual
 
 variable {v : Lean.Level} {β : Q(Type v)} (sβ : Q(CommSemiring $β))
   (_ : v =QL 0) (_ : $β =Q ℤ) (_ : $sβ =Q inferInstance)
 
-/-- Applies `Int.cast` to an int polynomial to produce a polynomial in `α`.
+/--
+Applies `Int.cast` to an int polynomial to produce a polynomial in `α`.
 
 * An atom `e` causes `↑e` to be allocated as a new atom.
 * A sum delegates to `ExSum.evalIntCast`.
@@ -278,7 +284,6 @@ def ExBase.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α)) (va : ExBase sβ a) 
   | .sum va => do
     let ⟨_, vc, p⟩ ← ExSum.evalIntCast rα va
     pure ⟨_, .sum vc, p⟩
-
 
 /-- Applies `Int.cast` to an int monomial to produce a monomial in `α`.
 
@@ -301,7 +306,8 @@ def ExProd.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α)) (va : ExProd sβ a) 
     assumeInstancesCommute
     pure ⟨_, .mul vb₁ va₂ vb₃, (q(intCast_mul $a₂ $pb₁ $pb₃))⟩
 
-/-- Applies `Int.cast` to an int polynomial to produce a polynomial in `α`.
+/--
+Applies `Int.cast` to an int polynomial to produce a polynomial in `α`.
 
 * `↑0 = 0`
 * `↑(a + b) = ↑a + ↑b`
@@ -320,7 +326,6 @@ def ExSum.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α))
     pure ⟨_, .add vb₁ vb₂, (q(intCast_add $pb₁ $pb₂))⟩
 
 end
-
 
 mutual
 
@@ -431,9 +436,11 @@ partial def neg {u : Lean.Level} {α : Q(Type u)}
   let ⟨_, vc, pc⟩ ← RatCoeff.ofResult res
   return ⟨_, vc, q($pc)⟩
 
-/-- Raise a rational number expression to the power of a natural number.
+/--
+Raise a rational number expression to the power of a natural number.
 
-Fails if the exponent is not a literal. -/
+Fails if the exponent is not a literal.
+-/
 partial def pow {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
     {a : Q($α)} {b : Q(ℕ)} (za : RatCoeff a)
     (vb : Common.ExProdNat q($b)) :
@@ -479,7 +486,7 @@ partial def isOne {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
   else
     failure
 
-/-- The comarisons on the basetype used to compare normalized ring expressions. -/
+/-- The comparisons on the basetype used to compare normalized ring expressions. -/
 partial def _root_.Mathlib.Tactic.Ring.ringCompare {u : Lean.Level} {α : Q(Type u)} :
     Common.RingCompare (α := α) RatCoeff where
   eq zx zy := zx.value == zy.value
@@ -530,7 +537,7 @@ instance (priority := low) {α β} [CSLift α β] (a : α) : CSLiftVal a (CSLift
 
 theorem of_lift {α β} [inst : CSLift α β] {a b : α} {a' b' : β}
     [h1 : CSLiftVal a a'] [h2 : CSLiftVal b b'] (h : a' = b') : a = b :=
-  inst.2 <| by rwa [← h1.1, ← h2.1]
+  inst.inj <| by rwa [← h1.eq, ← h2.eq]
 
 open Lean Parser.Tactic Elab Command Elab.Tactic
 
@@ -585,7 +592,7 @@ where
       return q(of_eq $pa $pb)
 
 /--
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.

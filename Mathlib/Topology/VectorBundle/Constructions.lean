@@ -5,9 +5,9 @@ Authors: Nicolò Cavalleri, Sébastien Gouëzel, Heather Macbeth, Floris van Doo
 -/
 module
 
+public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Basic
-public import Mathlib.Analysis.Normed.Operator.Prod
 
 /-!
 # Standard constructions on vector bundles
@@ -16,7 +16,6 @@ This file contains several standard constructions on vector bundles:
 
 * `Bundle.Trivial.vectorBundle 𝕜 B F`: the trivial vector bundle with scalar field `𝕜` and model
   fiber `F` over the base `B`
-
 * `VectorBundle.prod`: for vector bundles `E₁` and `E₂` with scalar field `𝕜` over a common base,
   a vector bundle structure on their direct sum `E₁ ×ᵇ E₂` (the notation stands for
   `fun x ↦ E₁ x × E₂ x`).
@@ -25,6 +24,7 @@ This file contains several standard constructions on vector bundles:
   pullback `f *ᵖ E` by a map `f : B' → B` (the notation is a type synonym for `E ∘ f`).
 
 ## Tags
+
 Vector bundle, direct sum, pullback
 -/
 
@@ -171,7 +171,7 @@ theorem Bundle.Trivialization.continuousLinearEquivAt_prod {e₁ : Trivializatio
   ext v : 2
   obtain ⟨v₁, v₂⟩ := v
   rw [(e₁.prod e₂).continuousLinearEquivAt_apply 𝕜, Trivialization.prod]
-  exact (congr_arg Prod.snd (prod_apply' 𝕜 hx.1 hx.2 v₁ v₂) :)
+  congrm $(prod_apply' 𝕜 hx.1 hx.2 v₁ v₂).snd
 
 end
 
@@ -180,6 +180,11 @@ end
 section
 
 variable (R 𝕜 : Type*) {B : Type*} (F : Type*) (E : B → Type*) {B' : Type*} (f : B' → B)
+
+-- This instance exists to avoid an nsmul diamond.
+instance [Semiring R] [∀ x : B, AddCommMonoid (E x)] [i : ∀ x, Module R (E x)] (x : B') :
+    SMul R ((f *ᵖ E) x) :=
+  inferInstanceAs <| SMul R (E (f x))
 
 instance [i : ∀ x : B, AddCommMonoid (E x)] (x : B') : AddCommMonoid ((f *ᵖ E) x) :=
   inferInstanceAs <| AddCommMonoid (E (f x))

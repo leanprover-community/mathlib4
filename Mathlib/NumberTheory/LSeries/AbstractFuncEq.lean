@@ -25,7 +25,7 @@ for some constants `k ∈ ℝ` and `ε ∈ ℂ`. (Modular forms give rise to nat
 with `k` being the weight and `ε` the global root number; hence the notation.) We could arrange
 `ε = 1` by scaling `g`; but this is inconvenient in applications so we set things up more generally.
 
-A *strong FE-pair* is a weak FE-pair where the constant terms of `f` and `g` at `∞` are both 0.
+A _strong FE-pair_ is a weak FE-pair where the constant terms of `f` and `g` at `∞` are both 0.
 
 The main property of these pairs is the following: if `f`, `g` are a weak FE-pair, with constant
 terms `f₀` and `g₀` at `∞`, then the Mellin transforms `Λ` and `Λ'` of `f - f₀` and `g - g₀`
@@ -58,7 +58,6 @@ See the sections *Main theorems on weak FE-pairs* and
 
 @[expose] public section
 
-
 /- TODO: Consider extending the results to allow functional equations of the form
 `f (N / x) = (const) • x ^ k • g x` for a real parameter `0 < N`. This could be done either by
 generalising the existing proofs in situ, or by a separate wrapper `FEPairWithLevel` which just
@@ -67,7 +66,9 @@ applies a scaling factor to `f` and `g` to reduce to the `N = 1` case.
 
 noncomputable section
 
-open Real Complex Filter Topology Asymptotics Set MeasureTheory
+open Real Complex Filter Asymptotics Set MeasureTheory
+
+open scoped Topology
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
@@ -96,7 +97,7 @@ structure WeakFEPair where
 
 variable {E}
 
-/-- A *strong FE-pair* is a weak FE-pair in which `f₀` and `g₀` are zero. -/
+/-- A _strong FE-pair_ is a weak FE-pair in which `f₀` and `g₀` are zero. -/
 structure IsStrongFEPair (P : WeakFEPair E) : Prop where
   hf₀ : P.f₀ = 0
   hg₀ : P.g₀ = 0
@@ -107,7 +108,7 @@ section symmetry
 lemma WeakFEPair.h_feq' (P : WeakFEPair E) (x : ℝ) (hx : 0 < x) :
     P.g (1 / x) = (P.ε⁻¹ * ↑(x ^ P.k)) • P.f x := by
   rw [(div_div_cancel₀ (one_ne_zero' ℝ) ▸ P.h_feq (1 / x) (one_div_pos.mpr hx) :), ← mul_smul]
-  convert! (one_smul ℂ (P.g (1 / x))).symm using 2
+  convert (one_smul ℂ (P.g (1 / x))).symm using 2
   rw [one_div, inv_rpow hx.le, ofReal_inv]
   field [P.hε, (rpow_pos_of_pos hx _).ne']
 
@@ -150,7 +151,7 @@ variable (P : WeakFEPair E)
 lemma hf_zero (r : ℝ) :
     (fun x ↦ P.f x - (P.ε * ↑(x ^ (-P.k))) • P.g₀) =O[𝓝[>] 0] (· ^ r) := by
   have := (P.hg_top (-(r + P.k))).comp_tendsto tendsto_inv_nhdsGT_zero
-  simp_rw [IsBigO, IsBigOWith, eventually_nhdsWithin_iff] at this ⊢
+  simp_rw [isBigO_iff, eventually_nhdsWithin_iff] at this ⊢
   obtain ⟨C, hC⟩ := this
   use ‖P.ε‖ * C
   filter_upwards [hC] with x hC' (hx : 0 < x)
@@ -160,7 +161,7 @@ lemma hf_zero (r : ℝ) :
   simp_rw [Function.comp_apply, ← one_div, P.h_feq' _ hx] at hC'
   rw [← ((mul_inv_cancel₀ h_nv).symm ▸ one_smul ℂ P.g₀ :), mul_smul _ _ P.g₀, ← smul_sub, norm_smul,
     ← le_div_iff₀' (lt_of_le_of_ne (norm_nonneg _) (norm_ne_zero_iff.mpr h_nv).symm)] at hC'
-  convert! hC' using 1
+  convert hC' using 1
   · congr 3
     rw [rpow_neg hx.le]
     simp [field]
@@ -290,11 +291,13 @@ lemma hf_modif_top (r : ℝ) :
   filter_upwards [eventually_gt_atTop 1] with x hx
   simp [f_modif, mem_Ioi.mpr hx, notMem_Ioo_of_ge hx.le]
 
-/-- Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
+/--
+Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
 correction terms from `f` and `g`.
 
 (See `WeakFEPair.isStrongFEPair_toStrongFEPair` for the proof that this is actually a strong
-FE-pair.) -/
+FE-pair.)
+-/
 def toStrongFEPair : WeakFEPair E where
   f := P.f_modif
   g := P.symm.f_modif
@@ -314,7 +317,7 @@ lemma isStrongFEPair_toStrongFEPair : IsStrongFEPair P.toStrongFEPair where
   hf₀ := rfl
   hg₀ := rfl
 
-/- Alternative form for the difference between `f - f₀` and its modified term. -/
+/-- Alternative form for the difference between `f - f₀` and its modified term. -/
 lemma f_modif_aux1 : EqOn (fun x ↦ P.f_modif x - P.f x + P.f₀)
     ((Ioo 0 1).indicator (fun x : ℝ ↦ P.f₀ - (P.ε * ↑(x ^ (-P.k))) • P.g₀)
     + ({1} : Set ℝ).indicator (fun _ ↦ P.f₀ - P.f 1)) (Ioi 0) := by
@@ -482,7 +485,7 @@ lemma symm_Λ_eq : P.symm.Λ = mellin P.g := hP.symm.Λ_eq
 
 /-- The Mellin transform of `f` is well-defined and equal to `P.Λ s`, for all `s`. -/
 theorem hasMellin (s : ℂ) : HasMellin P.f s (P.Λ s) :=
-  ⟨hP.mellinConvergent s, congr_fun hP.Λ_eq.symm s⟩
+  ⟨hP.mellinConvergent s, congr($hP.Λ_eq.symm s)⟩
 
 /-- If `P` is a strong FE pair, then `P.Λ` is entire. -/
 theorem differentiable_Λ : Differentiable ℂ P.Λ :=

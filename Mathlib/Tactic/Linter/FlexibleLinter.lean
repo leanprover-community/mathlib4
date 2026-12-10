@@ -6,13 +6,13 @@ Authors: Damiano Testa
 module
 
 public meta import Lean.Elab.Command
+public meta import Lean.Elab.InfoTree.Util
 public meta import Lean.Elab.Tactic.Simp
 public meta import Lean.Meta.Tactic.TryThis
-public meta import Lean.Server.InfoUtils
+public meta import Lean.Parser.Term
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public import Lean.Parser.Term
 
 /-!
 # The "flexible" linter
@@ -22,6 +22,7 @@ output of a "flexible" tactic (such as `simp`).
 
 For example, this ensures that, if you want to use `simp [...]` in the middle of a proof,
 then you should replace `simp [...]` by one of
+
 * a `suffices \"expr after simp\" by simpa` line;
 * the output of `simp? [...]`, so that the final code contains `simp only [...]`;
 * something else that does not involve `simp`!
@@ -30,6 +31,7 @@ Otherwise, the linter will complain.
 
 Simplifying and appealing to a geometric intuition, you can imagine a (tactic) proof like a
 directed graph, where
+
 * each node is a local hypothesis or a goal in some metavariable and
 * two hypotheses/goals are connected by an arrow if there is a tactic that modifies the source
   of the arrow into the target (this does not apply well to all tactics, but it does apply to
@@ -43,6 +45,7 @@ is possibly unpredictable: if later modifications adds a `simp`-lemma or some in
 `simp` changes, the output of `simp` may change as well.
 Such a tactic is `flexible`. Other examples are `split`, `abel`, `norm_cast`,...
 Let's go back to the graph picture above.
+
 * ✅️ [`rigid` --> `flexible`]
   A sequence `rw [lemma]; simp` is unlikely to break, since `rw [lemma]` produces the same output
   unless some *really major* change happens!
@@ -71,12 +74,15 @@ Future modifications of the linter may increase the scope of the `flexible?` pre
 forbid a wider range of combinations.
 
 ## TODO
+
 The example
+
 ```lean
 example (h : 0 = 0) : True := by
   simp at h
   assumption
 ```
+
 should trigger the linter, since `assumption` uses `h` that has been "stained" by `simp at h`.
 However, `assumption` contains no syntax information for the location `h`, so the linter in its
 current form does not catch this.
@@ -86,6 +92,7 @@ current form does not catch this.
 A large part of the code is devoted to tracking `FVar`s and `MVar`s between tactics.
 
 For the `FVar`s, this follows the following heuristic:
+
 * if the unique name of the `FVar` is preserved, then we use that;
 * otherwise, if the `userName` of the `FVar` is preserved, then we use that;
 * if neither is preserved, we drop the ball and stop tracking the `FVarId`.
@@ -110,16 +117,27 @@ public register_option linter.flexible : Bool := {
   descr := "enable the flexible linter"
 }
 
-/-- `flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
+/--
+`flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
 inputs and modifies them in possibly unpredictable ways.
 
 The prototypical flexible tactic is `simp`.
 The prototypical non-flexible tactic `rw`.
-`simp only` is also non-flexible. -/
+`simp only` is also non-flexible.
+-/
 --  TODO: adding more entries here, allows to consider more tactics to be flexible
 def flexible? : Syntax → Bool
-  | .node _ ``Lean.Parser.Tactic.simp #[_, _, _, only?, _, _] => only?[0].getAtomVal != "only"
-  | .node _ ``Lean.Parser.Tactic.simpAll #[_, _, _, only?, _] => only?[0].getAtomVal != "only"
+  | .node _ ``Lean.Parser.Tactic.simp #[_, _, _, only?, _, _]
+  | .node _ ``Lean.Parser.Tactic.simpAutoUnfold #[_, _, _, only?, _, _]
+  | .node _ ``Lean.Parser.Tactic.simpAll #[_, _, _, only?, _]
+  | .node _ ``Lean.Parser.Tactic.simpAllAutoUnfold #[_, _, _, only?, _] =>
+    only?[0].getAtomVal != "only"
+  | .node _ ``Lean.Parser.Tactic.simpTrace #[_, _, rest]
+  | .node _ ``Lean.Parser.Tactic.simpAllTrace #[_, _, rest]
+  | .node _ ``Lean.Parser.Tactic.tacticSimp?!_ #[_, rest]
+  | .node _ ``Lean.Parser.Tactic.tacticSimp_all?!_ #[_, rest] =>
+    rest[2][0].getAtomVal != "only"
+  | .node _ ``Lean.Parser.Tactic.cbv _ => true
   | _ => false
 
 end Mathlib.Linter
@@ -211,8 +229,12 @@ The function is used to extract "location" information about `stx`: either expli
 `rw [] at locations` or implicit ones as `rw [h]`.
 
 Whether or not what this function extracts really is a location will be determined by the linter
-using data embedded in the `InfoTree`s. -/
+using data embedded in the `InfoTree`s.
+-/
 partial def toStained : Syntax → Std.HashSet Stained
+  -- A declaration's name introduces a local, rather than referring to an existing one.
+  | .node _ ``Lean.Parser.Term.letIdDecl arg =>
+    ((arg.extract 1 arg.size).map toStained).foldl (.union) {}
   | .node _ _ arg => (arg.map toStained).foldl (.union) {}
   | .ident _ _ val _ => {.name val}
   | .atom _ val => match val with
@@ -222,11 +244,13 @@ partial def toStained : Syntax → Std.HashSet Stained
                   | _ => {}
   | _ => {}
 
-/-- `getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained` to the output of `getLocs`.
 
-See `getStained!` for a similar function. -/
+See `getStained!` for a similar function.
+-/
 partial
 def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.HashSet Stained :=
   match stx with
@@ -235,7 +259,8 @@ def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.
     | .node _ _ args => (args.map (getStained · all?)).foldl (·.union) {}
     | _ => default
 
-/-- `getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained!` to the output of `getLocs`.
 
@@ -303,7 +328,7 @@ def stoppers : Std.HashSet Name :=
 
 /-- `SyntaxNodeKind`s that are allowed to follow a flexible tactic:
   `simp`, `simp_all`, `simpa`, `dsimp`, `grind`, `constructor`, `congr`, `done`, `rfl`, `ac_rfl`,
-  `omega` and `lia`, `grobner`
+  `omega` and `lia`, `grobner`, `cbv`,
   `abel` and `abel!`, `group`, `ring` and `ring!`, `module`, `field_simp` and `field`, `norm_num`,
   `linarith`, `nlinarith` and `nlinarith!`, `norm_cast`, `tauto`,
   `aesop`, `cfc_tac` (and `cfc_zero_tac` and `cfc_cont_tac`),
@@ -322,6 +347,7 @@ def flexible : Std.HashSet Name :=
     ``Lean.Parser.Tactic.tacticRfl,
     ``Lean.Parser.Tactic.acRfl,
     ``Lean.Parser.Tactic.omega,
+    ``Lean.Parser.Tactic.cbv,
     `Mathlib.Tactic.Abel.abel,
     `Mathlib.Tactic.Abel.tacticAbel!,
     `Mathlib.Tactic.Group.group,
@@ -374,12 +400,14 @@ def usesGoal? : SyntaxNodeKind → Bool
   | ``Lean.Parser.Tactic.induction => false
   | _ => true
 
-/-- `getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
+/--
+`getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
 It returns an array of guesses for a "best fit" `FVarId` in the given `LocalContext`.
 The first entry of the array is the input `FVarId` `fv`, if it is present.
 The next entry of the array is the `FVarId` with the given `Name`, if present.
 
-Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`. -/
+Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`.
+-/
 def getFVarIdCandidates (fv : FVarId) (name : Name) (lctx : LocalContext) : Array FVarId :=
   #[lctx.find? fv, lctx.findFromUserName? name].reduceOption.map (·.fvarId)
 
@@ -479,8 +507,9 @@ def flexibleLinter : Linter where run := withSetOptionIn fun _stx => do
     let mvs0 := td.goalsTargetedBy
     let mvs1 := td.goalsCreatedBy
     let skind := s.getKind
-    if stoppers.contains skind then continue
     let shouldStain? := flexible? s && mvs1.length == mvs0.length
+    if !shouldStain? && stains.isEmpty then continue
+    if stoppers.contains skind then continue
     for d in getStained! s do
       if shouldStain? then
         for currMVar1 in mvs1 do
@@ -534,6 +563,26 @@ def flexibleLinter : Linter where run := withSetOptionIn fun _stx => do
         m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
           Try `simp_all?` and use the suggested `simp_all only [...]`. \
           Alternatively, use `suffices` to explicitly state the simplified form."
+      | ``Lean.Parser.Tactic.simpAutoUnfold =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Try `simp?!` and use the suggested `simp! only [...]`. \
+          Alternatively, use `suffices` to explicitly state the simplified form."
+      | ``Lean.Parser.Tactic.simpAllAutoUnfold =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Try `simp_all?!` and use the suggested `simp_all! only [...]`. \
+          Alternatively, use `suffices` to explicitly state the simplified form."
+      | ``Lean.Parser.Tactic.simpTrace =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Use the suggested `simp only [...]` string."
+      | ``Lean.Parser.Tactic.simpAllTrace =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Use the suggested `simp_all only [...]` string."
+      | ``Lean.Parser.Tactic.tacticSimp?!_ =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Use the suggested `simp! only [...]` string."
+      | ``Lean.Parser.Tactic.tacticSimp_all?!_ =>
+        m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
+          Use the suggested `simp_all! only [...]` string."
       | `Aesop.Frontend.Parser.aesopTactic =>
         m!"`{stainStr}` is a flexible tactic modifying `{d}`. \
           Try `aesop?` and use the suggested proof."

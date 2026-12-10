@@ -42,14 +42,16 @@ open MonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C] [CopyDiscardCategory.{v} C]
 
-/-- A morphism is deterministic if it preserves the comonoid structure.
+/--
+A morphism is deterministic if it preserves the comonoid structure.
 
-In probabilistic contexts, these are morphisms without randomness. -/
+In probabilistic contexts, these are morphisms without randomness.
+-/
 abbrev Deterministic {X Y : C} (f : X ⟶ Y) := IsComonHom f
 
 namespace Deterministic
 
-variable {X Y Z : C}
+variable {X Y : C}
 
 /-- Deterministic morphisms commute with copying. -/
 lemma copy_natural (f : X ⟶ Y) [Deterministic f] : f ≫ Δ[Y] = Δ[X] ≫ (f ⊗ₘ f) :=

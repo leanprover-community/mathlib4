@@ -5,9 +5,10 @@ Authors: Nailin Guan, Youle Fang, Jujian Zhang, Yuyang Zhao
 -/
 module
 
-public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
+
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
 /-!
 # A profinite group is the projective limit of finite groups
@@ -19,10 +20,8 @@ its quotients by open normal subgroups.
 
 * `toFiniteQuotientFunctor` : The functor from `OpenNormalSubgroup P` to `FiniteGrp`
   sending an open normal subgroup `U` to `P ⧸ U`, where `P : ProfiniteGrp`.
-
 * `toLimit` : The continuous homomorphism from a profinite group `P` to
   the projective limit of its quotients by open normal subgroups ordered by inclusion.
-
 * `ContinuousMulEquivLimittoFiniteQuotientFunctor` : The `toLimit` is a
   `ContinuousMulEquiv`
 
@@ -30,7 +29,6 @@ its quotients by open normal subgroups.
 
 * `OpenNormalSubgroupSubClopenNhdsOfOne` : For any open neighborhood of `1` there is an
   open normal subgroup contained in it.
-
 -/
 
 @[expose] public section
@@ -46,10 +44,10 @@ where `P : ProfiniteGrp`. -/
 @[to_additive /-- The functor from `OpenNormalAddSubgroup P` to `FiniteAddGrp` sending `U` to
 `P ⧸ U`, where `P : ProfiniteAddGrp`. -/]
 def toFiniteQuotientFunctor (P : ProfiniteGrp) : OpenNormalSubgroup P ⥤ FiniteGrp where
-  obj := fun H => FiniteGrp.of (P ⧸ H.toSubgroup)
+  obj := fun H => ↧(P ⧸ H.toSubgroup)
   map := fun fHK => FiniteGrp.ofHom (QuotientGroup.map _ _ (.id _) (leOfHom fHK))
   map_id _ := ConcreteCategory.ext <| QuotientGroup.map_id _
-  map_comp f g := ConcreteCategory.ext <| (QuotientGroup.map_comp_map
+  map_comp f g := ConcreteCategory.ext (QuotientGroup.map_comp_map
     _ _ _ (.id _) (.id _) (leOfHom f) (leOfHom g)).symm
 
 /-- The diagram of finite quotients of `P` viewed in `ProfiniteGrp`. -/
@@ -73,13 +71,13 @@ lemma toLimitFun_continuous (P : ProfiniteGrp.{u}) : Continuous (toLimitFun P) :
   apply continuous_induced_rng.mpr (continuous_pi _)
   intro H
   dsimp only [Functor.comp_obj, CompHausLike.coe_of, Functor.comp_map,
-    CompHausLike.toCompHausLike_map, CompHausLike.compHausLikeToTop_map, Set.mem_setOf_eq,
+    CompHausLike.toCompHausLike_map, CompHausLike.compHausLikeToTop_map, Set.mem_ofPred_eq,
     toLimitFun, MonoidHom.coe_mk, OneHom.coe_mk, Function.comp_apply]
   apply Continuous.mk
   intro s _
   rw [← (Set.biUnion_preimage_singleton QuotientGroup.mk s)]
   refine isOpen_iUnion (fun i ↦ isOpen_iUnion (fun _ ↦ ?_))
-  convert! IsOpen.leftCoset H.toOpenSubgroup.isOpen' (Quotient.out i)
+  convert IsOpen.leftCoset H.toOpenSubgroup.isOpen' (Quotient.out i)
   ext x
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
   nth_rw 1 [← QuotientGroup.out_eq' i, eq_comm, QuotientGroup.eq]
@@ -93,17 +91,18 @@ def toLimit (P : ProfiniteGrp.{u}) : P ⟶ limit (diagram P) :=
   ofHom { toLimitFun P with
   continuous_toFun := toLimitFun_continuous P }
 
-/-- An auxiliary result, superseded by `toLimit_surjective` -/
-theorem denseRange_toLimit (P : ProfiniteGrp.{u}) : DenseRange (toLimit P) := by
+-- An auxiliary result, superseded by `toLimit_surjective`
+@[to_additive]
+private theorem denseRange_toLimit (P : ProfiniteGrp.{u}) : DenseRange (toLimit P) := by
   apply dense_iff_inter_open.mpr
   rintro U ⟨s, hsO, hsv⟩ ⟨⟨spc, hspc⟩, uDefaultSpec⟩
   simp_rw [← hsv, Set.mem_preimage] at uDefaultSpec
   rcases (isOpen_pi_iff.mp hsO) _ uDefaultSpec with ⟨J, fJ, hJ1, hJ2⟩
-  let M := iInf (fun (j : J) => j.1.1.1)
-  have hM : M.Normal := Subgroup.normal_iInf_normal fun j => j.1.isNormal'
+  let M := iInf (fun (j : J) => j.val.toOpenSubgroup.toSubgroup)
+  have hM : M.Normal := Subgroup.normal_iInf_normal fun j => j.val.isNormal'
   have hMOpen : IsOpen (M : Set P) := by
     rw [Subgroup.coe_iInf]
-    exact isOpen_iInter_of_finite fun i => i.1.1.isOpen'
+    exact isOpen_iInter_of_finite fun i => i.val.toOpenSubgroup.isOpen'
   let m : OpenNormalSubgroup P := { M with isOpen' := hMOpen }
   rcases QuotientGroup.mk'_surjective M (spc m) with ⟨origin, horigin⟩
   use (toLimit P) origin
@@ -111,12 +110,13 @@ theorem denseRange_toLimit (P : ProfiniteGrp.{u}) : DenseRange (toLimit P) := by
   rw [← hsv]
   apply hJ2
   intro a a_in_J
-  let M_to_Na : m ⟶ a := (iInf_le (fun (j : J) => j.1.1.1) ⟨a, a_in_J⟩).hom
+  let M_to_Na : m ⟶ a := (iInf_le (fun (j : J) => j.val.toOpenSubgroup.toSubgroup) ⟨a, a_in_J⟩).hom
   rw [← (P.toLimit origin).property M_to_Na]
   change (P.toFiniteQuotientFunctor.map M_to_Na) (QuotientGroup.mk' M origin) ∈ _
   rw [horigin]
   exact Set.mem_of_eq_of_mem (hspc M_to_Na) (hJ1 a a_in_J).2
 
+@[to_additive]
 theorem toLimit_surjective (P : ProfiniteGrp.{u}) : Function.Surjective (toLimit P) := by
   have : IsClosed (Set.range P.toLimit) :=
     P.toLimit.hom.continuous_toFun.isClosedMap.isClosed_range
@@ -131,10 +131,13 @@ theorem toLimit_injective (P : ProfiniteGrp.{u}) : Function.Injective (toLimit P
   by_contra xne1
   rcases exist_openNormalSubgroup_sub_open_nhds_of_one (isOpen_compl_singleton)
     (Set.mem_compl_singleton_iff.mpr fun a => xne1 a.symm) with ⟨H, hH⟩
-  exact hH ((QuotientGroup.eq_one_iff x).mp (congrFun (Subtype.val_inj.mpr h) H)) rfl
+  exact hH ((QuotientGroup.eq_one_iff x).mp congr($(Subtype.val_inj.mpr h) H)) rfl
 
 /-- The topological group isomorphism between a profinite group and the projective limit of
-its quotients by open normal subgroups -/
+its quotients by open normal subgroups. -/
+@[to_additive
+/-- The topological group isomorphism between an additive profinite group and the projective limit
+of its quotients by open normal subgroups. -/]
 noncomputable def continuousMulEquivLimittoFiniteQuotientFunctor (P : ProfiniteGrp.{u}) :
     P ≃ₜ* (limit <| diagram P) := {
   (Continuous.homeoOfEquivCompactToT2
@@ -142,12 +145,16 @@ noncomputable def continuousMulEquivLimittoFiniteQuotientFunctor (P : ProfiniteG
     P.toLimit.hom.continuous_toFun) with
   map_mul' := (toLimit P).hom.map_mul' }
 
+@[to_additive]
 instance isIso_toLimit (P : ProfiniteGrp.{u}) : IsIso (toLimit P) := by
   rw [CategoryTheory.ConcreteCategory.isIso_iff_bijective]
   exact ⟨toLimit_injective P, toLimit_surjective P⟩
 
-/-- The isomorphism in the category of profinite group between a profinite group and
-the projective limit of its quotients by open normal subgroups -/
+/-- The isomorphism in the category of profinite groups between a profinite group and
+the projective limit of its quotients by open normal subgroups. -/
+@[to_additive
+/-- The isomorphism in the category of additive profinite groups between an additive profinite group
+and the projective limit of its quotients by open normal subgroups. -/]
 noncomputable def isoLimittoFiniteQuotientFunctor (P : ProfiniteGrp.{u}) :
     P ≅ (limit <| diagram P) :=
   ContinuousMulEquiv.toProfiniteGrpIso (continuousMulEquivLimittoFiniteQuotientFunctor P)
@@ -164,15 +171,14 @@ def proj {P : ProfiniteGrp.{u}} (U : OpenNormalSubgroup P) : P ⟶ (diagram P).o
       fun_prop
   }
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical cone over `diagram P` with point `P`. -/
 @[to_additive (attr := simps) /-- The canonical cone over `diagram P` with point `P`. -/]
 def cone (P : ProfiniteGrp.{u}) : Limits.Cone (diagram P) where
   pt := P
   π := { app := proj }
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical cone over `diagram P` is a limit cone. -/
+@[to_additive /-- The canonical cone over `diagram P` is a limit cone. -/]
 noncomputable def isLimitCone (P : ProfiniteGrp.{u}) : Limits.IsLimit P.cone :=
   Limits.IsLimit.ofIsoLimit (limitConeIsLimit _) <| .symm <|
     Limits.Cone.ext (isoLimittoFiniteQuotientFunctor _) fun _ => rfl

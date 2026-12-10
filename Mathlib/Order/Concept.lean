@@ -5,7 +5,7 @@ Authors: Yaël Dillies, Wrenna Robson, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Closure
 
 /-!
@@ -36,10 +36,9 @@ concept, formal concept analysis, intent, extent, object, attribute
 
 @[expose] public section
 
-
 open Function OrderDual Order Set
 
-variable {ι : Sort*} {α β γ : Type*} {κ : ι → Sort*} (r : α → β → Prop) {s : Set α} {t : Set β}
+variable {ι : Sort*} {α β : Type*} {κ : ι → Sort*} (r : α → β → Prop) {s : Set α} {t : Set β}
 
 /-! ### Lower and upper polars -/
 
@@ -176,8 +175,8 @@ variable {r}
 /--
 A set is an extent when either of the following equivalent definitions holds:
 
-- The `lowerPolar` of its `upperPolar` is itself.
-- The set is the `lowerPolar` of some other set.
+* The `lowerPolar` of its `upperPolar` is itself.
+* The set is the `lowerPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsExtent.eq`.
 -/
@@ -216,8 +215,8 @@ theorem IsExtent.lowerPolar_upperPolar_subset {s' : Set α} (h : IsExtent r s) (
 /--
 A set is an intent when either of the following equivalent definitions holds:
 
-- The `upperPolar` of its `lowerPolar` is itself.
-- The set is the `upperPolar` of some other set.
+* The `upperPolar` of its `lowerPolar` is itself.
+* The set is the `upperPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsIntent.eq`.
 -/

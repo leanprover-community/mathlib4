@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-!
 # Ordinary hypergeometric function in a Banach algebra
@@ -34,9 +35,9 @@ that `-n < a` for the `n`-th term, and similarly for `b` and `c`.
 If we have `[RCLike 𝕂]`, then we show that the latter result is an iff, and hence prove that the
 radius of convergence of the series is unity if the series is infinite, or `⊤` otherwise.
 
-- `ordinaryHypergeometricSeries_eq_zero_iff` is iff variant of
+* `ordinaryHypergeometricSeries_eq_zero_iff` is iff variant of
   `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int`
-- `ordinaryHypergeometricSeries_radius_eq_one` proves that the radius of convergence of the
+* `ordinaryHypergeometricSeries_radius_eq_one` proves that the radius of convergence of the
   `ordinaryHypergeometricSeries` is unity under non-trivial parameters
 
 ## Notation
@@ -72,10 +73,11 @@ noncomputable def ordinaryHypergeometricSeries (a b c : 𝕂) : FormalMultilinea
 
 variable {𝔸} (a b c : 𝕂)
 
-/-- `ordinaryHypergeometric (a b c : 𝕂) : 𝔸 → 𝔸`, denoted `₂F₁`, is the ordinary hypergeometric map,
+/--
+`ordinaryHypergeometric (a b c : 𝕂) : 𝔸 → 𝔸`, denoted `₂F₁`, is the ordinary hypergeometric map,
 defined as the sum of the `FormalMultilinearSeries` `ordinaryHypergeometricSeries 𝔸 a b c`.
 
-Note that this takes the junk value `0` outside the radius of convergence.
+Note that this takes the junk value `0` outside the radius of convergence and for the poles.
 -/
 noncomputable def ordinaryHypergeometric (x : 𝔸) : 𝔸 :=
   (ordinaryHypergeometricSeries 𝔸 a b c).sum x
@@ -121,8 +123,13 @@ theorem ordinaryHypergeometricSeries_symm :
   unfold ordinaryHypergeometricSeries ordinaryHypergeometricCoefficient
   simp [mul_assoc, mul_left_comm]
 
-/-- If any parameter to the series is a sufficiently large nonpositive integer, then the series
-term is zero. -/
+/--
+If any parameter to the series is a sufficiently large nonpositive integer, then the series
+term is zero.
+
+In the case of the first two parameters these are usual zeros, whereas `c = -k` is a pole and its
+junk value is taken to be zero.
+-/
 lemma ordinaryHypergeometricSeries_eq_zero_of_neg_nat {n k : ℕ} (habc : k = -a ∨ k = -b ∨ k = -c)
     (hk : k < n) : ordinaryHypergeometricSeries 𝔸 a b c n = 0 := by
   rw [ordinaryHypergeometricSeries, ofScalars]
@@ -135,7 +142,7 @@ end Field
 
 section RCLike
 
-open Asymptotics Filter Real Set Nat
+open Filter Real Nat
 
 open scoped Topology
 
@@ -152,6 +159,7 @@ theorem ordinaryHypergeometric_radius_top_of_neg_nat₂ {k : ℕ} :
   rw [ordinaryHypergeometricSeries_symm]
   exact ordinaryHypergeometric_radius_top_of_neg_nat₁ 𝔸 a c
 
+/-- The convergence radius for `c = -k` is infinite, because the junk value at poles is `0`. -/
 theorem ordinaryHypergeometric_radius_top_of_neg_nat₃ {k : ℕ} :
     (ordinaryHypergeometricSeries 𝔸 a b (-(k : 𝕂))).radius = ⊤ := by
   refine FormalMultilinearSeries.radius_eq_top_of_forall_image_add_eq_zero _ (1 + k) fun n ↦ ?_
@@ -203,7 +211,7 @@ theorem ordinaryHypergeometricSeries_radius_eq_one
   suffices Tendsto (fun k : ℕ ↦ (a + k)⁻¹ * (b + k)⁻¹ * (c + k) * ((1 : 𝕂) + k)) atTop (𝓝 1) by
     simp_rw [ordinaryHypergeometricSeries_norm_div_succ_norm a b c _ (fun n _ ↦ habc n)]
     simp only [← norm_inv, ← norm_mul, NNReal.coe_one]
-    convert! Filter.Tendsto.norm this
+    convert Filter.Tendsto.norm this
     exact norm_one.symm
   have (k : ℕ) : (a + k)⁻¹ * (b + k)⁻¹ * (c + k) * ((1 : 𝕂) + k) =
         (c + k) / (a + k) * ((1 + k) / (b + k)) := by field

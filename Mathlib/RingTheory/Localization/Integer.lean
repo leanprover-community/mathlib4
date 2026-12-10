@@ -21,15 +21,17 @@ public import Mathlib.RingTheory.Localization.Defs
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
+open scoped Finset
+
 @[expose] public section
 
-
 variable {R : Type*} [CommSemiring R] {M : Submonoid R} {S : Type*} [CommSemiring S]
-variable [Algebra R S] {P : Type*} [CommSemiring P]
+variable [Algebra R S]
 
 open Function
 
@@ -67,7 +69,8 @@ theorem isInteger_smul {a : R} {b : S} (hb : IsInteger R b) : IsInteger R (a •
 variable (M)
 variable [IsLocalization M S]
 
-/-- Each element `a : S` has an `M`-multiple which is an integer.
+/--
+Each element `a : S` has an `M`-multiple which is an integer.
 
 This version multiplies `a` on the right, matching the argument order in `LocalizationMap.surj`.
 -/
@@ -75,7 +78,8 @@ theorem exists_integer_multiple' (a : S) : ∃ b : M, IsInteger R (a * algebraMa
   let ⟨⟨Num, denom⟩, h⟩ := IsLocalization.surj _ a
   ⟨denom, Set.mem_range.mpr ⟨Num, h.symm⟩⟩
 
-/-- Each element `a : S` has an `M`-multiple which is an integer.
+/--
+Each element `a : S` has an `M`-multiple which is an integer.
 
 This version multiplies `a` on the left, matching the argument order in the `SMul` instance.
 -/
@@ -124,6 +128,16 @@ theorem map_integerMultiple {ι : Type*} (s : Finset ι) (f : ι → S) (i : s) 
     algebraMap R S (integerMultiple M s f i) = commonDenom M s f • f i :=
   ((exist_integer_multiples M s f).choose_spec _ i.prop).choose_spec
 
+theorem integerMultiple_injective {ι : Type*} (s : Finset ι) (f : ι → S)
+    (hf : Function.Injective f) : Function.Injective (integerMultiple M s f) := by
+  intro i j h
+  rw [← SetLike.coe_eq_coe, ← hf.eq_iff,
+    ← (IsLocalization.smul_bijective S (commonDenom M s f)).injective.eq_iff,
+    ← map_integerMultiple M s f i, ← map_integerMultiple M s f j, h]
+
+@[deprecated (since := "2026-07-18")] alias integerMultipleMultiple_injective :=
+  integerMultiple_injective
+
 /-- A choice of a common multiple of the denominators of a finite set of fractions. -/
 noncomputable def commonDenomOfFinset (s : Finset S) : M :=
   commonDenom M s id
@@ -145,5 +159,11 @@ theorem finsetIntegerMultiple_image [DecidableEq R] (s : Finset S) :
     exact Set.mem_image_of_mem _ x.prop
   · rintro ⟨x, hx, rfl⟩
     exact ⟨_, ⟨⟨x, hx⟩, s.mem_attach _, rfl⟩, map_integerMultiple M s id _⟩
+
+@[simp]
+theorem card_finsetIntegerMultiple [DecidableEq R] (s : Finset S) :
+    #(finsetIntegerMultiple M s) = #s :=
+  (Finset.card_image_of_injective _ (integerMultiple_injective M s id injective_id)).trans
+    Finset.card_attach
 
 end IsLocalization

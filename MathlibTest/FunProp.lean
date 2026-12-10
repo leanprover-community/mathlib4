@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Meromorphic.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Meromorphic.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-! # Main test file for fun_prop
 
@@ -21,7 +25,6 @@ example : ContinuousOn foo {0}ᶜ := by
 
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x => x * (Real.log x) ^ 2 - Real.exp x / x) y := by
   fun_prop (disch := aesop)
-
 
 example : DifferentiableOn ℝ foo {0}ᶜ := by
   fun_prop (disch := aesop) [foo] -- equivalent to `unfold foo; fun_prop (disch := aesop)`
@@ -53,8 +56,6 @@ example : Measurable (fun x ↦ x * (Real.log x) ^ 2 - Real.exp x / x) := by
 example : AEMeasurable (fun x ↦ x * (Real.log x) ^ 2 - Real.exp x / x) := by
   fun_prop (maxTransitionDepth := 2)
 
-
-
 private noncomputable def S (a b c d : ℝ) : ℝ :=
     a / (a + b + d) + b / (a + b + c) +
     c / (b + c + d) + d / (a + c + d)
@@ -64,7 +65,6 @@ private noncomputable def T (t : ℝ) : ℝ := S 1 (1 - t) t (t * (1 - t))
 example : ContinuousOn T (Set.Icc 0 1) := by
   unfold T S
   fun_prop (disch := (rintro x ⟨a,b⟩; nlinarith))
-
 
 example : DifferentiableOn ℝ T (Set.Icc 0 1) := by
   unfold T S
@@ -87,6 +87,40 @@ example (z : ℂ) : MeromorphicAt (fun t ↦ Complex.cosh t) z := by
 
 example (z : ℂ) : MeromorphicAt (fun t ↦ Complex.cosh (2 * t)) z := by
   fun_prop
+
+/-! ### `MeromorphicOn` -/
+
+section MeromorphicOn
+
+variable {U V : Set ℂ} {f g : ℂ → ℂ}
+
+example : MeromorphicOn (fun z ↦ z) U := by fun_prop
+
+example (c : ℂ) : MeromorphicOn (fun _ ↦ c) U := by fun_prop
+
+-- Unlike `DifferentiableOn`, meromorphic `inv` and `div` are unconditional, so no discharger.
+example (hf : MeromorphicOn f U) (hg : MeromorphicOn g U) :
+    MeromorphicOn (fun z ↦ f z * (g z)⁻¹ + f z / g z - 3 * g z ^ 2) U := by fun_prop
+
+-- Analytic leaves are reached through the `AnalyticOnNhd.meromorphicOn` transition.
+example : MeromorphicOn (fun z ↦ Complex.exp z / (z ^ 2 - 1)) U := by fun_prop
+
+example (hf : Meromorphic f) : MeromorphicOn (fun z ↦ f z + Complex.sin z) U := by fun_prop
+
+-- Composition: the outer function must be the meromorphic one.
+example (hf : Meromorphic f) : MeromorphicOn (fun z ↦ f (z ^ 2 + 1)) U := by fun_prop
+
+example (N : Finset ℕ) (F : ℕ → ℂ → ℂ) (h : ∀ n ∈ N, MeromorphicOn (F n) U) :
+    MeromorphicOn (fun z ↦ ∑ n ∈ N, F n z) U := by fun_prop
+
+example (hf : MeromorphicOn f U) : MeromorphicOn (logDeriv f) U := by fun_prop
+
+-- `Γ` and `ψ` were previously out of reach for `fun_prop` entirely.
+example : MeromorphicOn (fun z ↦ Complex.Gamma z / Complex.digamma z) U := by fun_prop
+
+example : MeromorphicOn (fun z ↦ Complex.Gamma (z ^ 2 + 1)) U := by fun_prop
+
+end MeromorphicOn
 
 private theorem t1 : (5: ℕ) + (1 : ℕ∞) ≤ (12 : WithTop ℕ∞) := by norm_cast
 

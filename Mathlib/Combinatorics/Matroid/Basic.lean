@@ -6,10 +6,10 @@ Authors: Peter Nelson
 module
 
 public import Mathlib.Combinatorics.Matroid.Init
-public import Mathlib.Data.Finite.Prod
 public import Mathlib.Data.Set.Card
-public import Mathlib.Data.Set.Finite.Powerset
 public import Mathlib.Order.UpperLower.Closure
+
+import Mathlib.Data.Set.Finite.Powerset
 
 /-!
 # Matroids
@@ -48,10 +48,9 @@ Given `M : Matroid α` ...
 * `RankPos M` means that the bases of `M` are nonempty.
 * `Finitary M` means that a set is independent if and only if all its finite subsets are
     independent.
-
 * `aesop_mat` : a tactic designed to prove `X ⊆ M.E` for some set `X` and matroid `M`.
 
-## Implementation details
+## Implementation notes
 
 There are a few design decisions worth discussing.
 
@@ -179,7 +178,8 @@ def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=
 def Matroid.ExistsMaximalSubsetProperty {α : Type*} (P : Set α → Prop) (X : Set α) : Prop :=
   ∀ I, P I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun K ↦ P K ∧ K ⊆ X) J
 
-/-- A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
+/--
+A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
 satisfying the exchange property and the maximal subset property. Each such set is called a
 `Base` of `M`. An `Indep`endent set is just a set contained in a base, but we include this
 predicate as a structure field for better definitional properties.
@@ -452,7 +452,7 @@ theorem empty_not_isBase [h : RankPos M] : ¬M.IsBase ∅ :=
   h.empty_not_isBase
 
 theorem IsBase.nonempty [RankPos M] (hB : M.IsBase B) : B.Nonempty := by
-  rw [nonempty_iff_ne_empty]; rintro rfl; exact M.empty_not_isBase hB
+  by_contra! rfl; exact M.empty_not_isBase hB
 
 theorem IsBase.rankPos_of_nonempty (hB : M.IsBase B) (h : B.Nonempty) : M.RankPos := by
   rw [rankPos_iff]
@@ -534,15 +534,21 @@ theorem indep_iff : M.Indep I ↔ ∃ B, M.IsBase B ∧ I ⊆ B :=
   M.indep_iff' (I := I)
 
 set_option backward.isDefEq.respectTransparency false in
-theorem setOf_indep_eq (M : Matroid α) : {I | M.Indep I} = lowerClosure ({B | M.IsBase B}) := by
-  simp_rw [indep_iff, lowerClosure, LowerSet.coe_mk, mem_setOf]
+theorem setOfPred_indep_eq (M : Matroid α) : {I | M.Indep I} = lowerClosure ({B | M.IsBase B}) := by
+  simp_rw [indep_iff, lowerClosure, LowerSet.coe_mk, mem_ofPred]
+
+@[deprecated (since := "2026-07-09")]
+alias setOf_indep_eq := setOfPred_indep_eq
 
 theorem Indep.exists_isBase_superset (hI : M.Indep I) : ∃ B, M.IsBase B ∧ I ⊆ B :=
   indep_iff.1 hI
 
 theorem dep_iff : M.Dep D ↔ ¬M.Indep D ∧ D ⊆ M.E := Iff.rfl
 
-theorem setOf_dep_eq (M : Matroid α) : {D | M.Dep D} = {I | M.Indep I}ᶜ ∩ Iic M.E := rfl
+theorem setOfPred_dep_eq (M : Matroid α) : {D | M.Dep D} = {I | M.Indep I}ᶜ ∩ Iic M.E := rfl
+
+@[deprecated (since := "2026-07-09")]
+alias setOf_dep_eq := setOfPred_dep_eq
 
 @[aesop unsafe 30% (rule_sets := [Matroid])]
 theorem Indep.subset_ground (hI : M.Indep I) : I ⊆ M.E := by
@@ -593,7 +599,7 @@ theorem IsBase.indep (hB : M.IsBase B) : M.Indep B :=
   Exists.elim M.exists_isBase (fun _ hB ↦ hB.indep.subset (empty_subset _))
 
 theorem Dep.nonempty (hD : M.Dep D) : D.Nonempty := by
-  rw [nonempty_iff_ne_empty]; rintro rfl; exact hD.not_indep M.empty_indep
+  by_contra! rfl; exact hD.not_indep M.empty_indep
 
 theorem Indep.finite [RankFinite M] (hI : M.Indep I) : I.Finite :=
   let ⟨_, hB, hIB⟩ := hI.exists_isBase_superset
@@ -664,7 +670,7 @@ theorem IsBase.exchange_isBase_of_indep (hB : M.IsBase B) (hf : f ∉ B)
   rw [h, encard_singleton, encard_eq_one] at hcard
   obtain ⟨x, hx⟩ := hcard
   obtain (rfl : f = x) := hx.subset ⟨hfB, hf⟩
-  simp_rw [← h, ← singleton_union, ← hx, _root_.sdiff_sdiff_right_self, inf_eq_inter, inter_comm B,
+  simp_rw [← h, ← singleton_union, ← hx, _root_.sdiff_sdiff_right_self, inter_comm B,
     sdiff_union_inter]
   exact hB'
 
@@ -846,13 +852,12 @@ theorem IsBasis'.isBasis (hI : M.IsBasis' I X) (hX : X ⊆ M.E := by aesop_mat) 
 theorem IsBasis'.subset (hI : M.IsBasis' I X) : I ⊆ X :=
   hI.1.2
 
-
 @[aesop unsafe 15% (rule_sets := [Matroid])]
 theorem IsBasis.subset_ground (hI : M.IsBasis I X) : X ⊆ M.E :=
   hI.2
 
 theorem IsBasis.isBasis_inter_ground (hI : M.IsBasis I X) : M.IsBasis I (X ∩ M.E) := by
-  convert! hI
+  convert hI
   rw [inter_eq_self_of_subset_left hI.subset_ground]
 
 @[aesop unsafe 15% (rule_sets := [Matroid])]
@@ -1028,7 +1033,7 @@ theorem IsBasis.iUnion_isBasis_iUnion {ι : Type _} (X I : ι → Set α)
 
 theorem IsBasis.isBasis_iUnion {ι : Type _} [Nonempty ι] (X : ι → Set α)
     (hI : ∀ i, M.IsBasis I (X i)) : M.IsBasis I (⋃ i, X i) := by
-  convert! IsBasis.iUnion_isBasis_iUnion X (fun _ ↦ I) (fun i ↦ hI i) _ <;> rw [iUnion_const]
+  convert IsBasis.iUnion_isBasis_iUnion X (fun _ ↦ I) (fun i ↦ hI i) _ <;> rw [iUnion_const]
   exact (hI (Classical.arbitrary ι)).indep
 
 theorem IsBasis.isBasis_sUnion {Xs : Set (Set α)} (hne : Xs.Nonempty)
@@ -1037,27 +1042,30 @@ theorem IsBasis.isBasis_sUnion {Xs : Set (Set α)} (hne : Xs.Nonempty)
   have := Iff.mpr nonempty_coe_sort hne
   exact IsBasis.isBasis_iUnion _ fun X ↦ h X X.prop
 
-theorem Indep.isBasis_setOf_insert_isBasis (hI : M.Indep I) :
+theorem Indep.isBasis_setOfPred_insert_isBasis (hI : M.Indep I) :
     M.IsBasis I {x | M.IsBasis I (insert x I)} := by
   refine hI.isBasis_of_forall_insert (fun e he ↦ (?_ : M.IsBasis _ _))
     (fun e he ↦ ⟨fun hu ↦ he.2 ?_, he.1.subset_ground⟩)
   · rw [insert_eq_of_mem he]; exact hI.isBasis_self
   simpa using (hu.eq_of_isBasis he.1).symm
 
+@[deprecated (since := "2026-07-09")]
+alias Indep.isBasis_setOf_insert_isBasis := Indep.isBasis_setOfPred_insert_isBasis
+
 theorem IsBasis.union_isBasis_union (hIX : M.IsBasis I X) (hJY : M.IsBasis J Y)
     (h : M.Indep (I ∪ J)) : M.IsBasis (I ∪ J) (X ∪ Y) := by
   rw [union_eq_iUnion, union_eq_iUnion]
   refine IsBasis.iUnion_isBasis_iUnion _ _ ?_ ?_
-  · simp only [Bool.forall_bool, cond_false, cond_true]; exact ⟨hJY, hIX⟩
+  · simp only [Bool.forall_bool, Bool.cond_false, Bool.cond_true]; exact ⟨hJY, hIX⟩
   rwa [← union_eq_iUnion]
 
 theorem IsBasis.isBasis_union (hIX : M.IsBasis I X) (hIY : M.IsBasis I Y) :
     M.IsBasis I (X ∪ Y) := by
-  convert! hIX.union_isBasis_union hIY _ <;> rw [union_self]; exact hIX.indep
+  convert hIX.union_isBasis_union hIY _ <;> rw [union_self]; exact hIX.indep
 
 theorem IsBasis.isBasis_union_of_subset (hI : M.IsBasis I X) (hJ : M.Indep J) (hIJ : I ⊆ J) :
     M.IsBasis J (J ∪ X) := by
-  convert! hJ.isBasis_self.union_isBasis_union hI _ <;>
+  convert hJ.isBasis_self.union_isBasis_union hI _ <;>
   rw [union_eq_self_of_subset_right hIJ]
   assumption
 
@@ -1105,7 +1113,8 @@ end IsBasis
 section Finite
 
 /-- For finite `E`, finitely many matroids have ground set contained in `E`. -/
-theorem finite_setOf_matroid {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E ⊆ E}.Finite := by
+theorem finite_setOfPred_matroid {E : Set α} (hE : E.Finite) :
+    {M : Matroid α | M.E ⊆ E}.Finite := by
   set f : Matroid α → Set α × (Set (Set α)) := fun M ↦ ⟨M.E, {B | M.IsBase B}⟩
   have hf : f.Injective := by
     refine fun M M' hMM' ↦ ?_
@@ -1114,12 +1123,18 @@ theorem finite_setOf_matroid {E : Set α} (hE : E.Finite) : {M : Matroid α | M.
   rw [← Set.finite_image_iff hf.injOn]
   refine (hE.finite_subsets.prod hE.finite_subsets.finite_subsets).subset ?_
   rintro _ ⟨M, hE : M.E ⊆ E, rfl⟩
-  simp only [Set.mem_prod, Set.mem_setOf_eq]
+  simp only [Set.mem_prod, Set.mem_ofPred_eq]
   exact ⟨hE, fun B hB ↦ hB.subset_ground.trans hE⟩
 
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_matroid := finite_setOfPred_matroid
+
 /-- For finite `E`, finitely many matroids have ground set `E`. -/
-theorem finite_setOf_matroid' {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E = E}.Finite :=
-  (finite_setOf_matroid hE).subset (fun M ↦ by rintro rfl; exact subset_refl M.E)
+theorem finite_setOfPred_matroid' {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E = E}.Finite :=
+  (finite_setOfPred_matroid hE).subset (fun M ↦ by rintro rfl; exact subset_refl M.E)
+
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_matroid' := finite_setOfPred_matroid'
 
 end Finite
 

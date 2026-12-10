@@ -36,7 +36,6 @@ lie algebra, universal enveloping algebra, tensor algebra
 
 @[expose] public section
 
-
 universe u₁ u₂ u₃
 
 variable (R : Type u₁) (L : Type u₂)
@@ -75,7 +74,6 @@ def mkAlgHom : TensorAlgebra R L →ₐ[R] UniversalEnvelopingAlgebra R L :=
 variable {L}
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural Lie algebra morphism from a Lie algebra to its universal enveloping algebra. -/
 @[simps!]
 def ι : L →ₗ⁅R⁆ UniversalEnvelopingAlgebra R L :=
@@ -139,7 +137,7 @@ theorem lift_ι_apply' (x : L) :
 
 theorem lift_unique (g : UniversalEnvelopingAlgebra R L →ₐ[R] A) : g ∘ ι R = f ↔ g = lift R f := by
   refine Iff.trans ?_ (lift R).symm_apply_eq
-  constructor <;> · intro h; ext; simp [← h]
+  constructor <;> intro h <;> ext <;> simp [← h]
 
 /-- See note [partially-applied ext lemmas]. -/
 @[ext]

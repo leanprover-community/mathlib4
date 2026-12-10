@@ -25,7 +25,6 @@ This module defines the eccentricity of vertices, the diameter, and the radius o
 - `SimpleGraph.radius`: the graph radius, which is the minimum eccentricity. It is `ℕ∞`-valued.
 
 - `SimpleGraph.center`: the set of vertices with eccentricity equal to the graph's radius.
-
 -/
 
 @[expose] public section
@@ -277,7 +276,7 @@ lemma nontrivial_of_diam_ne_zero (h : G.diam ≠ 0) : Nontrivial α := by
 
 lemma diam_eq_zero_of_not_connected (h : ¬ G.Connected) : G.diam = 0 := by
   cases isEmpty_or_nonempty α
-  · rw [diam, ediam, ciSup_of_empty, bot_eq_zero']; rfl
+  · rw [diam, ediam, iSup_of_empty, bot_eq_zero']; rfl
   · rw [diam, ediam_eq_top_of_not_connected h, ENat.toNat_top]
 
 lemma diam_eq_zero_of_ediam_eq_top (h : G.ediam = ⊤) : G.diam = 0 := by
@@ -313,6 +312,9 @@ lemma diam_bot : (⊥ : SimpleGraph α).diam = 0 := by
 @[simp]
 lemma diam_top [Nontrivial α] : (⊤ : SimpleGraph α).diam = 1 := by
   rw [diam, ediam_top, ENat.toNat_one]
+
+lemma natCast_diam_eq_ediam_iff : G.diam = G.ediam ↔ G.ediam ≠ ⊤ :=
+  ENat.natCast_toNat_eq_self
 
 @[simp]
 lemma diam_eq_zero : G.diam = 0 ↔ G.ediam = ⊤ ∨ Subsingleton α := by
@@ -391,7 +393,7 @@ lemma ediam_eq_top_iff_radius_eq_top [Nonempty α] : G.ediam = ⊤ ↔ G.radius 
   intro hr
   obtain ⟨w, hw⟩ := G.exists_eccent_eq_radius
   have hdiam : G.ediam ≤ 2 * G.eccent w := ediam_le_two_mul_eccent w
-  exact ne_top_of_lt <| lt_of_le_of_lt hdiam <| WithTop.mul_lt_top (ENat.coe_lt_top 2) <|
+  exact ne_top_of_lt <| lt_of_le_of_lt hdiam <| WithTop.mul_lt_top (ENat.natCast_lt_top 2) <|
     lt_top_iff_ne_top.mpr (hw ▸ hr)
 
 lemma ediam_le_two_mul_radius : G.ediam ≤ 2 * G.radius := by

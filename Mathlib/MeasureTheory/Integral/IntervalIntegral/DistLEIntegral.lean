@@ -6,8 +6,8 @@ Authors: Yury G. Kudryashov
 module
 
 public import Mathlib.Analysis.Calculus.DiffContOnCl
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -19,10 +19,9 @@ In this file we prove several version of the following fact:
 the displacement (`dist (f a) (f b)`) is at most the integral of `‖deriv f‖` over `[a, b]`.
 -/
 
-
 public section
 
-open Filter Set MeasureTheory Measure Metric
+open Filter Set MeasureTheory Metric
 open scoped Topology
 
 variable {E F : Type*}
@@ -32,7 +31,8 @@ section Line
 
 variable {f : ℝ → E} {a b : ℝ}
 
-/-- Displacement is at most the integral of an upper estimate on the speed.
+/--
+Displacement is at most the integral of an upper estimate on the speed.
 
 Let `f : ℝ → E` be a function which is continuous on a closed interval `[a, b]`
 and is differentiable on the open interval `(a, b)`.
@@ -53,8 +53,8 @@ lemma norm_sub_le_integral_of_norm_deriv_le_of_le {B : ℝ → ℝ} (hab : a ≤
       UniformSpace.Completion.toComplL.differentiable.comp_differentiableOn hfd
     have hdg t (ht : t ∈ Ioo a b) : deriv g t = deriv f t := by
       have : HasFDerivAt (𝕜 := ℝ) (↑) UniformSpace.Completion.toComplL (f t) := by
-        rw [← UniformSpace.Completion.coe_toComplL (𝕜 := ℝ)]
-        exact (UniformSpace.Completion.toComplL (E := E) (𝕜 := ℝ)).hasFDerivAt
+        rw [← UniformSpace.Completion.coe_toComplL (S := ℝ)]
+        exact (UniformSpace.Completion.toComplL (α := E) (S := ℝ)).hasFDerivAt
       have hdft : HasDerivAt f (deriv f t) t := hfd.hasDerivAt <| Ioo_mem_nhds ht.1 ht.2
       rw [hg, (this.comp_hasDerivAt t hdft).deriv, UniformSpace.Completion.coe_toComplL]
     have hgn : ∀ᵐ t, t ∈ Ioo a b → ‖deriv g t‖ ≤ B t :=
@@ -76,12 +76,14 @@ lemma norm_sub_le_integral_of_norm_deriv_le_of_le {B : ℝ → ℝ} (hab : a ≤
   · apply hBi.mono_fun (aestronglyMeasurable_deriv _ _)
     exact hfB'.trans <| .of_forall fun _ ↦ le_abs_self _
 
-/-- Let `f : ℝ → E` be a function which is continuous on `[a, b]` and is differentiable on `(a, b)`.
+/--
+Let `f : ℝ → E` be a function which is continuous on `[a, b]` and is differentiable on `(a, b)`.
 Suppose that `‖f' t‖ ≤ C` for a.e. `t ∈ (a, b)`.
 Then the distance between `f a` and `f b`
 is at most `C` times the measure of `x ∈ (a, b)` such that `f' x ≠ 0`.
 
-This lemma is useful, if `f` is known to have zero derivative at most points of `[a, b]`. -/
+This lemma is useful, if `f` is known to have zero derivative at most points of `[a, b]`.
+-/
 lemma norm_sub_le_mul_volume_of_norm_deriv_le_of_le {C : ℝ} (hab : a ≤ b)
     (hfc : ContinuousOn f (Icc a b)) (hfd : DifferentiableOn ℝ f (Ioo a b))
     (hnorm : ∀ᵐ t, t ∈ Ioo a b → ‖deriv f t‖ ≤ C) :
@@ -103,8 +105,8 @@ lemma norm_sub_le_mul_volume_of_norm_deriv_le_of_le {C : ℝ} (hab : a ≤ b)
         integral_indicator hsm, Measure.restrict_restrict hsm,
         setIntegral_const, smul_eq_mul, mul_comm]
       simp only [s, Measure.real,
-        Measure.measure_toMeasurable_inter_of_sFinite measurableSet_Ioo]
-      simp only [inter_def, mem_setOf_eq, and_comm]
+        Measure.measure_toMeasurable_inter_of_sfinite measurableSet_Ioo]
+      simp only [inter_def, mem_ofPred_eq, and_comm]
 
 end Line
 
@@ -113,13 +115,14 @@ section NormedSpace
 open AffineMap
 variable {f : E → F} {a b : E} {C r : ℝ} {s : Set E}
 
-set_option backward.isDefEq.respectTransparency.types false in
-/-- Consider a function `f : E → F` continuous on a segment `[a, b]`
+/--
+Consider a function `f : E → F` continuous on a segment `[a, b]`
 and line differentiable in the direction `b - a` at all points of the open segment `(a, b)`.
 
 If `‖∂_{b - a} f‖ ≤ C` at a.e. all points of the open segment,
 then `‖f b - f a‖ ≤ C * volume s`, where `s` is the set of points `t ∈ Ioo 0 1`
-such that `f` has nonzero line derivative in the direction `b - a` at `lineMap a b t`. -/
+such that `f` has nonzero line derivative in the direction `b - a` at `lineMap a b t`.
+-/
 lemma norm_sub_le_mul_volume_of_norm_lineDeriv_le
     (hfc : ContinuousOn f (segment ℝ a b))
     (hfd : ∀ t ∈ Ioo (0 : ℝ) 1, LineDifferentiableAt ℝ f (lineMap a b t) (b - a))
@@ -135,7 +138,7 @@ lemma norm_sub_le_mul_volume_of_norm_lineDeriv_le
     have := (hfd t ht).hasLineDerivAt.scomp_of_eq (𝕜 := ℝ) t ((hasDerivAt_id t).sub_const t)
     simpa [g, lineMap_apply_module', Function.comp_def, sub_smul, add_comm _ a] using this
   suffices ‖g 1 - g 0‖ ≤ C * volume.real {t ∈ Ioo 0 1 | deriv g t ≠ 0} by
-    convert! this using 1
+    convert this using 1
     · simp [g]
     · congr 2 with t
       simp +contextual [(hdg _ _).deriv]
@@ -143,13 +146,14 @@ lemma norm_sub_le_mul_volume_of_norm_lineDeriv_le
   · exact fun t ht ↦ (hdg t ht).differentiableAt.differentiableWithinAt
   · exact hf'.mono fun t ht ht_mem ↦ by simpa only [(hdg t ht_mem).deriv] using ht ht_mem
 
-set_option backward.isDefEq.respectTransparency.types false in
-/-- Let `f : E → F` be a function differentiable on a set `s` and continuous on its closure.
+/--
+Let `f : E → F` be a function differentiable on a set `s` and continuous on its closure.
 Let `a`, `b` be two points such that the open segment connecting `a` to `b` is a subset of `s`.
 
 If `‖Df‖ ≤ C` everywhere on `s` then `‖f b - f a‖ ≤ C * volume u`,
 where `u` is the set of points `t ∈ Ioo 0 1`
-such that `f` has nonzero derivative at `lineMap a b t`. -/
+such that `f` has nonzero derivative at `lineMap a b t`.
+-/
 lemma norm_sub_le_mul_volume_of_norm_fderiv_le (hs : IsOpen s) (hf : DiffContOnCl ℝ f s)
     (hab : openSegment ℝ a b ⊆ s) (hC : ∀ x ∈ s, ‖fderiv ℝ f x‖ ≤ C) :
     ‖f b - f a‖ ≤
@@ -168,7 +172,7 @@ lemma norm_sub_le_mul_volume_of_norm_fderiv_le (hs : IsOpen s) (hf : DiffContOnC
     · exact hf.differentiableAt hs <| hmem_s t ht
   refine norm_sub_le_mul_volume_of_norm_lineDeriv_le hfc hfd (.of_forall hfC) |>.trans ?_
   gcongr
-  · refine ne_top_of_le_ne_top ?_ (measure_mono inter_subset_left)
+  · refine ne_top_of_le_ne_top ?_ (measure_mono fun t ht ↦ ht.1)
     simp
   · simp +contextual [(hf.differentiableAt hs <| hmem_s _ ‹_›).lineDeriv_eq_fderiv]
 
@@ -179,7 +183,7 @@ theorem sub_isBigO_norm_rpow_add_one_of_fderiv (hr : 0 ≤ r)
     (hdf : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x) (hderiv : fderiv ℝ f =O[𝓝 a] (‖· - a‖ ^ r)) :
     (f · - f a) =O[𝓝 a] (‖· - a‖ ^ (r + 1)) := by
   rcases hderiv.exists_pos with ⟨C, hC₀, hC⟩
-  rw [Asymptotics.IsBigOWith_def] at hC
+  rw [Asymptotics.isBigOWith_iff] at hC
   rcases eventually_nhds_iff_ball.mp (hdf.and hC) with ⟨ε, hε₀, hε⟩
   refine .of_bound C ?_
   rw [eventually_nhds_iff_ball]

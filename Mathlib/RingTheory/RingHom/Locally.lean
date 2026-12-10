@@ -6,8 +6,8 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
-public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.Localization.Away.Lemmas
+
+import Mathlib.RingTheory.Localization.Away.Lemmas
 
 /-!
 # Target local closure of ring homomorphism properties
@@ -28,18 +28,17 @@ composition, base change, etc., so is `Locally P`.
 
 ## Main results
 
-- `RingHom.locally_ofLocalizationSpanTarget`: `Locally P` is local on the target.
-- `RingHom.locally_holdsForLocalizationAway`: `Locally P` holds for localization away maps
+* `RingHom.locally_ofLocalizationSpanTarget`: `Locally P` is local on the target.
+* `RingHom.locally_holdsForLocalizationAway`: `Locally P` holds for localization away maps
   if `P` does.
-- `RingHom.locally_isStableUnderBaseChange`: `Locally P` is stable under base change if `P` is.
-- `RingHom.locally_stableUnderComposition`: `Locally P` is stable under composition
+* `RingHom.locally_isStableUnderBaseChange`: `Locally P` is stable under base change if `P` is.
+* `RingHom.locally_stableUnderComposition`: `Locally P` is stable under composition
   if `P` is and `P` is preserved under localizations.
-- `RingHom.locally_stableUnderCompositionWithLocalizationAwayTarget` and
+* `RingHom.locally_stableUnderCompositionWithLocalizationAwayTarget` and
   `RingHom.locally_stableUnderCompositionWithLocalizationAwaySource`: `Locally P` is stable under
   composition with localization away maps if `P` is.
-- `RingHom.locally_localizationPreserves`: If `P` is preserved by localizations, then so is
+* `RingHom.locally_localizationPreserves`: If `P` is preserved by localizations, then so is
   `Locally P`.
-
 -/
 
 @[expose] public section
@@ -181,7 +180,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma locally_respectsIso (hPi : RespectsIso P) : RespectsIso (Locally P) where
   left {R S T} _ _ _ f e := fun ⟨s, hsone, hs⟩ ↦ by
     refine ⟨e '' s, ?_, ?_⟩
-    · rw [← Ideal.map_span, hsone, Ideal.map_top]
+    · rw [← RingHom.coe_coe, ← Ideal.map_span, hsone, Ideal.map_top]
     · rintro - ⟨a, ha, rfl⟩
       let e' : Localization.Away a ≃+* Localization.Away (e a) :=
         IsLocalization.ringEquivOfRingEquiv _ _ e (Submonoid.map_powers e a)
@@ -272,10 +271,6 @@ lemma locally_stableUnderCompositionWithLocalizationAwayTarget
     apply hPa _ (algebraMap S (Localization.Away a) t)
     apply hs a ha
 
-@[deprecated (since := "2026-02-11")]
-alias locally_StableUnderCompositionWithLocalizationAwayTarget :=
-  locally_stableUnderCompositionWithLocalizationAwayTarget
-
 /-- If `P` is stable under composition with localization away maps on the left,
 then so is `Locally P`. -/
 lemma locally_stableUnderCompositionWithLocalizationAwaySource
@@ -286,21 +281,18 @@ lemma locally_stableUnderCompositionWithLocalizationAwaySource
   rw [← comp_assoc]
   exact hPa _ r _ (hs t ht)
 
-@[deprecated (since := "2026-02-11")]
-alias locally_StableUnderCompositionWithLocalizationAwaySource :=
-  locally_stableUnderCompositionWithLocalizationAwaySource
-
 /-- If `P` is stable under base change, then so is `Locally P`. -/
 lemma locally_isStableUnderBaseChange (hPi : RespectsIso P) (hPb : IsStableUnderBaseChange P) :
     IsStableUnderBaseChange (Locally P) := by
   apply IsStableUnderBaseChange.mk (locally_respectsIso hPi)
   introv hf
-  rw [locally_iff_span_eq_top, eq_top_iff, ← Ideal.map_top Algebra.TensorProduct.includeRight,
+  rw [locally_iff_span_eq_top, eq_top_iff,
+    ← Ideal.map_top (RingHomClass.toRingHom Algebra.TensorProduct.includeRight),
     ← hf.span_eq_top, Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg
   apply Ideal.subset_span
-  simp only [Set.mem_setOf_eq, Algebra.TensorProduct.includeRight_apply,
-    ← IsScalarTower.algebraMap_eq] at hg ⊢
+  simp only [← IsScalarTower.algebraMap_eq, Set.mem_ofPred_eq, coe_coe,
+    Algebra.TensorProduct.includeRight_apply] at hg ⊢
   let e := IsLocalization.Away.tensorProductEquivTMulRight R S g (Localization.Away g)
   rw [← e.toAlgHom.comp_algebraMap]
   exact hPi.left _ _ (hPb.tensorProduct _ hg)
@@ -318,7 +310,7 @@ lemma locally_localizationAwayPreserves (hPl : LocalizationAwayPreserves P) :
     inferInstanceAs (IsLocalization.Away (rₐ a) (Sₐ a))
   have (a : s) : IsLocalization (Algebra.algebraMapSubmonoid (Localization.Away a.val)
     (Submonoid.map f (Submonoid.powers r))) (Sₐ a) := by
-    convert! (inferInstance : IsLocalization.Away (rₐ a) (Sₐ a))
+    convert (inferInstance : IsLocalization.Away (rₐ a) (Sₐ a))
     simp [rₐ, Algebra.algebraMapSubmonoid]
   have H (a : s) : Submonoid.powers (f r) ≤
       (Submonoid.powers (rₐ a)).comap (algebraMap S (Localization.Away a.val)) := by
@@ -330,12 +322,12 @@ lemma locally_localizationAwayPreserves (hPl : LocalizationAwayPreserves P) :
   refine ⟨s, fun a ↦ algebraMap S S' a.val, ?_, Sₐ,
       inferInstance, inferInstance, fun a ↦ ?_, fun a ↦ ?_⟩
   · rw [← Set.image_eq_range, ← Ideal.map_span, hsone, Ideal.map_top]
-  · convert!
+  · convert
     IsLocalization.commutes (T := Sₐ a) (M₁ := (Submonoid.powers r).map f) (S₁ := S') (S₂ :=
       Localization.Away a.val) (M₂ := Submonoid.powers a.val)
     simp [Algebra.algebraMapSubmonoid]
   · rw [algebraMap_toAlgebra, IsLocalization.Away.map, IsLocalization.map_comp_map]
-    exact hPl ((algebraMap _ (Localization.Away a.val)).comp f) r R' (Sₐ a) (hs _ a.2)
+    exact hPl ((algebraMap _ (Localization.Away a.val)).comp f) r R' (Sₐ a) (hs _ a.property)
 
 /-- If `P` is preserved by localizations, then so is `Locally P`. -/
 lemma locally_localizationPreserves (hPl : LocalizationPreserves P) :
@@ -363,7 +355,7 @@ lemma locally_localizationPreserves (hPl : LocalizationPreserves P) :
   refine ⟨s, fun a ↦ algebraMap S S' a.val, ?_, Sₐ,
       inferInstance, inferInstance, fun a ↦ ?_, fun a ↦ ?_⟩
   · rw [← Set.image_eq_range, ← Ideal.map_span, hsone, Ideal.map_top]
-  · convert!
+  · convert
     IsLocalization.commutes (T := Sₐ a) (M₁ := M.map f) (S₁ := S') (S₂ := Localization.Away a.val)
       (M₂ := Submonoid.powers a.val)
     simp [Algebra.algebraMapSubmonoid]

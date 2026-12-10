@@ -6,7 +6,8 @@ Authors: Chris Wong
 module
 
 public import Mathlib.Computability.DFA
-public import Mathlib.Data.Set.Finite.Basic
+
+import Mathlib.Data.Set.Finite.Basic
 
 /-!
 # Myhill–Nerode theorem
@@ -31,7 +32,7 @@ variable {α : Type u} {σ : Type v} {L : Language α}
 namespace Language
 
 variable (L) in
-/-- The *left quotient* of `x` is the set of suffixes `y` such that `x ++ y` is in `L`. -/
+/-- The _left quotient_ of `x` is the set of suffixes `y` such that `x ++ y` is in `L`. -/
 def leftQuotient (x : List α) : Language α := { y | x ++ y ∈ L }
 
 variable (L) in

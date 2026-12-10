@@ -5,8 +5,8 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Topology.Constructions.SumProd
 
 /-!
 # Topological monoids - definitions
@@ -32,23 +32,27 @@ public section
 
 open scoped Topology
 
-/-- Basic hypothesis to talk about a topological additive monoid or a topological additive
+/--
+Basic hypothesis to talk about a topological additive monoid or a topological additive
 semigroup. A topological additive monoid over `M`, for example, is obtained by requiring both the
 instances `AddMonoid M` and `ContinuousAdd M`.
 
 Continuity in each argument separately can be stated using `SeparatelyContinuousAdd α`. If one wants
 only continuity in either the left or right argument, but not both one can use
-`ContinuousConstVAdd α α`/`ContinuousConstVAdd αᵐᵒᵖ α`. -/
+`ContinuousConstVAdd α α`/`ContinuousConstVAdd αᵐᵒᵖ α`.
+-/
 class ContinuousAdd (M : Type*) [TopologicalSpace M] [Add M] : Prop where
   continuous_add : Continuous fun p : M × M => p.1 + p.2
 
-/-- Basic hypothesis to talk about a topological monoid or a topological semigroup.
+/--
+Basic hypothesis to talk about a topological monoid or a topological semigroup.
 A topological monoid over `M`, for example, is obtained by requiring both the instances `Monoid M`
 and `ContinuousMul M`.
 
 Continuity in each argument separately can be stated using `SeparatelyContinuousMul α`. If one wants
 only continuity in either the left or right argument, but not both one can use
-`ContinuousConstSMul α α`/`ContinuousConstSMul αᵐᵒᵖ α`. -/
+`ContinuousConstSMul α α`/`ContinuousConstSMul αᵐᵒᵖ α`.
+-/
 @[to_additive]
 class ContinuousMul (M : Type*) [TopologicalSpace M] [Mul M] : Prop where
   continuous_mul : Continuous fun p : M × M => p.1 * p.2
@@ -59,7 +63,7 @@ class SeparatelyContinuousAdd (M : Type*) [TopologicalSpace M] [Add M] : Prop wh
   continuous_const_add {a : M} : Continuous (a + ·)
   continuous_add_const {a : M} : Continuous (· + a)
 
-/-- A type class encoding that addition is continuous in each argument. This is weaker than
+/-- A type class encoding that multiplication is continuous in each argument. This is weaker than
 `ContinuousMul`. -/
 @[to_additive]
 class SeparatelyContinuousMul (M : Type*) [TopologicalSpace M] [Mul M] : Prop where
@@ -138,7 +142,7 @@ theorem Filter.Tendsto.mul_const {α : Type*} {f : α → M} {x : Filter α} {a 
     (b : M) (hf : Tendsto f x (𝓝 a)) : Tendsto (f · * b) x (𝓝 (a * b)) :=
   continuous_mul_const b |>.tendsto _ |>.comp hf
 
-variable {X : Type*} [TopologicalSpace X] {f g : X → M} {s : Set X} {x : X}
+variable {X : Type*} [TopologicalSpace X] {f : X → M} {s : Set X} {x : X}
 
 @[to_additive (attr := continuity, fun_prop)]
 theorem Continuous.mul_const (hf : Continuous f) (b : M) : Continuous (f · * b) :=

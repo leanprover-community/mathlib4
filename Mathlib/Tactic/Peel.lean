@@ -6,9 +6,9 @@ Authors: Jireh Loreaux
 module
 
 public meta import Mathlib.Tactic.Basic
-public import Mathlib.Order.Filter.Basic
 public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Order.Filter.Basic
 
 /-!
 # The `peel` tactic
@@ -45,6 +45,7 @@ Peels matching quantifiers off of a given term and the goal and introduces the r
 - `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
+
 - `peel n` peels `n` quantifiers in an iff.
 - `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
@@ -54,11 +55,14 @@ with `∃`, as well as `∀ᶠ` and `∃ᶠ`, and it can even be applied to a se
 that this is a logically weaker setup, so using this tactic is not always feasible.
 
 For a more complex example, given a hypothesis and a goal:
+
 ```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ⊢ ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) ≤ ε
 ```
+
 (which differ only in `<`/`≤`), applying `peel h with ε hε N n hn h_peel` will yield a tactic state:
+
 ```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ε : ℝ
@@ -89,6 +93,8 @@ This tactic works by repeatedly applying lemmas such as `forall_imp`, `Exists.im
 syntax (name := peel)
   "peel" (num)? (ppSpace colGt term)?
   (" with" (ppSpace colGt (ident <|> hole))+)? (usingArg)? : tactic
+
+deprecated_syntax peel "use `gconvert` or `congr!` instead of `peel`" (since := "2026-08-03")
 
 lemma and_imp_left_of_imp_imp {p q r : Prop} (h : r → p → q) : r ∧ p → r ∧ q := by tauto
 
@@ -133,12 +139,14 @@ and otherwise choose a new hygienic name. -/
 def mkFreshBinderName (f : Expr) : MetaM Name :=
   mkFreshUserName (if let .lam n .. := f then n else `a)
 
-/-- Applies a "peel theorem" with two main arguments, where the first is the new goal
+/--
+Applies a "peel theorem" with two main arguments, where the first is the new goal
 and the second can be filled in using `e`. Then it intros two variables with the
 provided names.
 
 If, for example, `goal : ∃ y : α, q y` and `thm := Exists.imp`, the metavariable returned has
-type `q x` where `x : α` has been introduced into the context. -/
+type `q x` where `x : α` has been introduced into the context.
+-/
 def applyPeelThm (thm : Name) (goal : MVarId)
     (e : Expr) (ty target : Expr) (n : Name) (n' : Name) :
     MetaM (FVarId × List MVarId) := do
@@ -148,13 +156,15 @@ def applyPeelThm (thm : Name) (goal : MVarId)
   let (fvars, new_goal) ← new_goal.introN 2 [n, n']
   return (fvars[1]!, [new_goal])
 
-/-- This is the core to the `peel` tactic.
+/--
+This is the core to the `peel` tactic.
 
 It tries to match `e` and `goal` as quantified statements (using `∀` and the quantifiers in
 the `quantifiers` list), then applies "peel theorems" using `applyPeelThm`.
 
 We treat `∧` as a quantifier for sake of dealing with quantified statements
-like `∃ δ > (0 : ℝ), q δ`, which is notation for `∃ δ, δ > (0 : ℝ) ∧ q δ`. -/
+like `∃ δ > (0 : ℝ), q δ`, which is notation for `∃ δ, δ > (0 : ℝ) ∧ q δ`.
+-/
 def peelCore (goal : MVarId) (e : Expr) (n? : Option Name) (n' : Name) (unfold : Bool) :
     MetaM (FVarId × List MVarId) := goal.withContext do
   let ty ← whnfQuantifier (← inferType e) unfold

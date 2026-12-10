@@ -5,8 +5,8 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.ElementarySubstructures
 public import Mathlib.CategoryTheory.ConcreteCategory.Bundled
+public import Mathlib.ModelTheory.ElementarySubstructures
 
 /-!
 # Bundled First-Order Structures
@@ -15,16 +15,15 @@ This file bundles types together with their first-order structure.
 
 ## Main Definitions
 
-- `FirstOrder.Language.Theory.ModelType` is the type of nonempty models of a particular theory.
-- `FirstOrder.Language.equivSetoid` is the isomorphism equivalence relation on bundled structures.
+* `FirstOrder.Language.Theory.ModelType` is the type of nonempty models of a particular theory.
+* `FirstOrder.Language.equivSetoid` is the isomorphism equivalence relation on bundled structures.
 
 ## TODO
 
-- Define category structures on bundled structures and models.
+* Define category structures on bundled structures and models.
 -/
 
 @[expose] public section
-
 
 universe u v w w' x
 
@@ -34,7 +33,7 @@ protected instance CategoryTheory.Bundled.structure {L : FirstOrder.Language.{u,
     (M : CategoryTheory.Bundled.{w} L.Structure) : L.Structure M :=
   M.str
 
-open FirstOrder Cardinal
+open FirstOrder
 
 namespace Equiv
 

@@ -6,10 +6,9 @@ Yongxi Lin, Louis (Yiyang) Liu
 -/
 module
 
-public import Mathlib.Topology.Order.OrderClosedExtr
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Order.Interval.Set.Basic
-public import Mathlib.LinearAlgebra.AffineSpace.Ordered
+
+import Mathlib.LinearAlgebra.AffineSpace.Ordered
 
 /-!
 # The First- and Second-Derivative Tests
@@ -32,15 +31,10 @@ Source: [Wikipedia](https://en.wikipedia.org/wiki/Derivative_test#Proof_of_the_s
   If there exists a positive number `r > 0` such that for every `x` in `Ioo (a − r) a`
   we have `f′(x) ≥ 0`, and for every `x` in `Ioo a (a + r)` we have `f′(x) ≤ 0`,
   then `f` has a local maximum at `a`.
-
 * `isLocalMin_of_deriv_Ioo`: The dual of `first_derivative_max`, for minima.
-
 * `isLocalMax_of_deriv`: 1st derivative test for maxima using filters.
-
 * `isLocalMin_of_deriv`: 1st derivative test for minima using filters.
-
 * `isLocalMin_of_deriv_deriv_pos`: The second-derivative test, minimum version.
-
 
 ## Tags
 
@@ -49,8 +43,9 @@ derivative test, first-derivative test, second-derivative test, calculus
 
 public section
 
+open Set
 
-open Set Topology
+open scoped Topology
 
 /-- If `f` is continuous at `b` and differentiable on `Ioo a b`, then `f` is continuous on
 `Ioc a b`. -/

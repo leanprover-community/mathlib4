@@ -5,8 +5,8 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Topology.UniformSpace.Equicontinuity
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.UniformSpace.Equicontinuity
 
 /-!
 # Equicontinuity in metric spaces
@@ -23,10 +23,10 @@ and we prove that functions sharing a common (local or global) continuity modulu
   between (pseudo) metric spaces.
 * `Metric.equicontinuousAt_of_continuity_modulus`: convenient way to prove equicontinuity at a
   point of a family of functions to a (pseudo) metric space by showing that they share a common
-  *local* continuity modulus.
+  _local_ continuity modulus.
 * `Metric.uniformEquicontinuous_of_continuity_modulus`: convenient way to prove uniform
   equicontinuity of a family of functions to a (pseudo) metric space by showing that they share a
-  common *global* continuity modulus.
+  common _global_ continuity modulus.
 
 ## Tags
 
@@ -35,8 +35,9 @@ equicontinuity, continuity modulus
 
 public section
 
+open Filter
 
-open Filter Topology Uniformity
+open scoped Topology Uniformity
 
 variable {α β ι : Type*} [PseudoMetricSpace α]
 

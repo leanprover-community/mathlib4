@@ -8,14 +8,13 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.Ker
-public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Subring.Basic
-public import Mathlib.Data.Nat.Cast.Order.Basic
-public import Mathlib.Data.Int.CharZero
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.Data.Int.CharZero
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # Further basic results about `Algebra`.
@@ -128,7 +127,7 @@ variable {S : Type*} [Semiring S] [Algebra R S]
 
 theorem mem_algebraMapSubmonoid_of_mem {M : Submonoid R}
     (x : M) : algebraMap R S x ∈ algebraMapSubmonoid S M :=
-  Set.mem_image_of_mem (algebraMap R S) x.2
+  Set.mem_image_of_mem (algebraMap R S) x.property
 
 @[simp]
 lemma algebraMapSubmonoid_self (M : Submonoid R) : Algebra.algebraMapSubmonoid R M = M :=
@@ -187,7 +186,7 @@ instance {R : Type*} [Ring R] : Algebra (Subring.center R) R where
     map_mul' _ _ := rfl
     map_zero' := rfl
     map_add' _ _ := rfl }
-  commutes' r x := (Subring.mem_center_iff.1 r.2 x).symm
+  commutes' r x := (Subring.mem_center_iff.1 r.property x).symm
   smul_def' _ _ := rfl
 
 end Ring
@@ -313,6 +312,13 @@ instance int_algebra_subsingleton : Subsingleton (Algebra ℤ R) :=
 lemma algebraMap_comp_intCast (R A : Type*) [CommRing R] [Ring A] [Algebra R A] :
     algebraMap R A ∘ Int.cast = Int.cast := by
   ext; simp
+
+/-- If all prime numbers are not units in `R`, then the only natural number that is a unit in `R`
+is `1`. -/
+@[simp]
+theorem isUnit_natCast_iff_eq_one [IsLocalHom (algebraMap ℤ R)] {n : ℕ} :
+    IsUnit (n : R) ↔ n = 1 := by
+  rw [← map_natCast (algebraMap ℤ R), isUnit_map_iff, Int.ofNat_isUnit, Nat.isUnit_iff]
 
 end Int
 
@@ -488,12 +494,6 @@ lemma isTorsionFree_iff_algebraMap_injective : IsTorsionFree R A ↔ Injective (
 
 end Module
 
-@[deprecated (since := "2026-01-21")]
-alias NoZeroSMulDivisors.iff_algebraMap_injective := isTorsionFree_iff_algebraMap_injective
-
-@[deprecated (since := "2026-01-21")]
-alias NoZeroSMulDivisors.iff_faithfulSMul := isTorsionFree_iff_faithfulSMul
-
 example {R A} [CommSemiring R] [Semiring A] [Module R A] [SMulCommClass R A A]
     [IsScalarTower R A A] : Algebra R A :=
   Algebra.ofModule smul_mul_assoc mul_smul_comm
@@ -546,12 +546,14 @@ theorem surjective_algebraMap_of_linearMap (hb : Surjective b) :
     ← smul_eq_mul, map_smul, hz, one_mul, ← map_smul, smul_eq_mul, mul_one, smul_smul,
     ← Algebra.algebraMap_eq_smul_one] at hy
 
-/-- If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
+/--
+If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
 then the algebra map from `F` to `E` is also bijective.
 
 NOTE: The same result can also be obtained if there are two `F`-linear maps from `F` to `E`,
 one is injective, the other one is surjective. In this case, use
-`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately. -/
+`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately.
+-/
 theorem bijective_algebraMap_of_linearMap (hb : Bijective b) :
     Bijective (algebraMap F E) :=
   ⟨injective_algebraMap_of_linearMap b hb.1, surjective_algebraMap_of_linearMap b hb.2⟩

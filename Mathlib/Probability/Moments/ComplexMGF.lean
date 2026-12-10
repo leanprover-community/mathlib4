@@ -5,11 +5,13 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ParametricIntegral
-public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
+
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # The complex-valued moment-generating function
@@ -29,7 +31,6 @@ properties of the mgf from those of the characteristic function).
 ## Main results
 
 * `complexMGF_ofReal`: for `x : ℝ`, `complexMGF X μ x = mgf X μ x`.
-
 * `hasDerivAt_complexMGF`: for all `z : ℂ` such that the real part `z.re` belongs to the interior
   of the interval of definition of the mgf, `complexMGF X μ` is differentiable at `z`
   with derivative `μ[X * exp (z * X)]`.
@@ -37,14 +38,12 @@ properties of the mgf from those of the characteristic function).
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
 * `analyticOn_complexMGF`: `complexMGF X μ` is analytic on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
-
 * `eqOn_complexMGF_of_mgf`: if two random variables have the same moment-generating function,
   then they have the same `complexMGF` on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
   Once we know that equal `mgf` implies equal distributions, we will be able to show that
   the `complexMGF` are equal everywhere, not only on the strip.
   This lemma will be used in the proof of the equality of distributions.
-
 * `ext_of_complexMGF_eq`: If the complex moment-generating functions of two random variables `X`
   and `Y` with respect to the finite measures `μ`, `μ'`, respectively, coincide, then
   `μ.map X = μ'.map Y`. In other words, complex moment-generating functions separate the
@@ -53,19 +52,17 @@ properties of the mgf from those of the characteristic function).
 ## TODO
 
 * Prove that if two random variables have the same `mgf`, then the have the same `complexMGF`.
-
 -/
 
 @[expose] public section
 
-
-open MeasureTheory Filter Finset Real Complex
+open MeasureTheory Filter Real Complex
 
 open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
 
 namespace ProbabilityTheory
 
-variable {Ω ι : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t u v : ℝ} {z ε : ℂ}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t u : ℝ} {z ε : ℂ}
 
 /-- Complex extension of the moment-generating function. -/
 noncomputable
@@ -161,7 +158,7 @@ lemma hasDerivAt_integral_pow_mul_exp (hz : z.re ∈ interior (integrableExpSet 
     simp_rw [pow_succ, mul_assoc]
     refine HasDerivAt.const_mul _ ?_
     simp_rw [← smul_eq_mul, Complex.exp_eq_exp_ℂ]
-    convert! hasDerivAt_exp_smul_const (X ω : ℂ) ε using 1
+    convert hasDerivAt_exp_smul_const (X ω : ℂ) ε using 1
     rw [smul_eq_mul, mul_comm]
 
 /-- For all `z : ℂ` with `z.re ∈ interior (integrableExpSet X μ)`,
@@ -211,7 +208,8 @@ lemma hasDerivAt_iteratedDeriv_complexMGF (hz : z.re ∈ interior (integrableExp
     have : deriv (iteratedDeriv n (complexMGF X μ))
         =ᶠ[𝓝 z] fun z ↦ μ[fun ω ↦ X ω ^ (n + 1) * cexp (z * X ω)] := by
       have h_mem : ∀ᶠ y in 𝓝 z, y.re ∈ interior (integrableExpSet X μ) := by
-        refine IsOpen.eventually_mem ?_ hz
+        refine IsOpen.eventually_mem (s := Complex.re ⁻¹' interior (integrableExpSet X μ))
+          ?_ hz
         exact isOpen_interior.preimage Complex.continuous_re
       filter_upwards [h_mem] with y hy using HasDerivAt.deriv (hn hy)
     rw [EventuallyEq.hasDerivAt_iff this]
@@ -241,7 +239,7 @@ the same `integrableExpSet`. -/
 lemma integrableExpSet_eq_of_mgf' (hXY : mgf X μ = mgf Y μ') (hμμ' : μ = 0 ↔ μ' = 0) :
     integrableExpSet X μ = integrableExpSet Y μ' := by
   ext t
-  simp only [integrableExpSet, Set.mem_setOf_eq]
+  simp only [integrableExpSet, Set.mem_ofPred_eq]
   by_cases hμ : μ = 0
   · simp [hμ, hμμ'.mp hμ]
   have : NeZero μ := ⟨hμ⟩
@@ -261,17 +259,19 @@ lemma integrableExpSet_eq_of_mgf [IsProbabilityMeasure μ]
   rw [← hXY]
   exact (mgf_pos (by simp)).ne'
 
-/-- If two random variables have the same moment-generating function then they have
+/--
+If two random variables have the same moment-generating function then they have
 the same `complexMGF` on the vertical strip `{z | z.re ∈ interior (integrableExpSet X μ)}`.
 
 TODO: once we know that equal `mgf` implies equal distributions, we will be able to show that
 the `complexMGF` are equal everywhere, not only on the strip.
-This lemma will be used in the proof of the equality of distributions. -/
+This lemma will be used in the proof of the equality of distributions.
+-/
 lemma eqOn_complexMGF_of_mgf' (hXY : mgf X μ = mgf Y μ') (hμμ' : μ = 0 ↔ μ' = 0) :
     Set.EqOn (complexMGF X μ) (complexMGF Y μ') {z | z.re ∈ interior (integrableExpSet X μ)} := by
   by_cases h_empty : interior (integrableExpSet X μ) = ∅
   · simp [h_empty]
-  rw [← ne_eq, ← Set.nonempty_iff_ne_empty] at h_empty
+  rw [← ne_eq, Set.ne_empty_iff_nonempty] at h_empty
   obtain ⟨t, ht⟩ := h_empty
   have hX : AnalyticOnNhd ℂ (complexMGF X μ) {z | z.re ∈ interior (integrableExpSet X μ)} :=
     analyticOnNhd_complexMGF
@@ -313,7 +313,6 @@ section ext
 
 variable {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {Y : Ω' → ℝ} {μ' : Measure Ω'}
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- If the complex moment-generating functions of two random variables `X` and `Y` with respect to
 the finite measures `μ`, `μ'`, respectively, coincide, then `μ.map X = μ'.map Y`. In other words,
 complex moment-generating functions separate the distributions of random variables. -/
@@ -323,8 +322,9 @@ theorem _root_.MeasureTheory.Measure.ext_of_complexMGF_eq [IsFiniteMeasure μ]
     μ.map X = μ'.map Y := by
   have inner_ne_zero (x : ℝ) (h : x ≠ 0) : innerₗ ℝ x ≠ 0 :=
     DFunLike.ne_iff.mpr ⟨x, inner_self_ne_zero.mpr h⟩
+  have h_cont : Continuous fun p : ℝ × ℝ ↦ innerₗ ℝ p.1 p.2 := continuous_inner
   apply MeasureTheory.ext_of_integral_char_eq continuous_probChar probChar_ne_one inner_ne_zero
-    continuous_inner (fun w ↦ ?_)
+    h_cont (fun w ↦ ?_)
   rw [funext_iff] at h
   specialize h (Multiplicative.toAdd w * I)
   simp_rw [complexMGF, mul_assoc, mul_comm I, ← mul_assoc] at h

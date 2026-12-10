@@ -7,15 +7,13 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
-public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Adjunction
-public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.Condensed.Light.Basic
 public import Mathlib.Condensed.Light.Instances
-/-!
 
+/-!
 # Light condensed `R`-modules
 
 This file defines light condensed modules over a ring `R`.
@@ -23,13 +21,11 @@ This file defines light condensed modules over a ring `R`.
 ## Main results
 
 * Light condensed `R`-modules form an abelian category.
-
 * The forgetful functor from light condensed `R`-modules to light condensed sets has a left
   adjoint, sending a light condensed set to the corresponding *free* light condensed `R`-module.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -63,7 +59,7 @@ lemma LightCondensed.forget_map_hom_app_hom_apply
   rfl
 
 /--
-The left adjoint to the forgetful functor. The *free light condensed `R`-module* on a light
+The left adjoint to the forgetful functor. The _free light condensed `R`-module_ on a light
 condensed set.
 -/
 noncomputable

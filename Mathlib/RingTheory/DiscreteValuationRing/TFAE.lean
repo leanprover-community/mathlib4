@@ -7,16 +7,15 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.KrullDimension.Zero
 
 /-!
-
 # Equivalent conditions for DVR
 
 In `IsDiscreteValuationRing.TFAE`, we show that the following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
+
 - `R` is a discrete valuation ring
 - `R` is a valuation ring
 - `R` is a Dedekind domain
@@ -29,7 +28,6 @@ Also see `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain` for a version wit
 -/
 
 public section
-
 
 variable (R : Type*) [CommRing R]
 
@@ -56,10 +54,10 @@ theorem exists_maximalIdeal_pow_eq_of_principal [IsNoetherianRing R] [IsLocalRin
   have hx' := IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal x this hx
   have H' : ∀ r : R, r ≠ 0 → r ∈ nonunits R → ∃ n : ℕ, Associated (x ^ n) r := by
     intro r hr₁ hr₂
-    obtain ⟨f, hf₁, rfl, hf₂⟩ := (WfDvdMonoid.not_unit_iff_exists_factors_eq r hr₁).mp hr₂
+    obtain ⟨f, hf₁, rfl, hf₂⟩ := (WfDvdMonoid.not_isUnit_iff_exists_factors_eq r hr₁).mp hr₂
     have : ∀ b ∈ f, Associated x b := by
       intro b hb
-      exact Irreducible.associated_of_dvd hx' (hf₁ b hb) ((H b).mp (hf₁ b hb).1)
+      exact Irreducible.associated_of_dvd hx' (hf₁ b hb) ((H b).mp (hf₁ b hb).not_isUnit)
     clear hr₁ hr₂ hf₁
     induction f using Multiset.induction with
     | empty => exact (hf₂ rfl).elim
@@ -156,6 +154,7 @@ theorem maximalIdeal_isPrincipal_of_isDedekindDomain [IsLocalRing R] [IsDedekind
 Let `(R, m, k)` be a Noetherian local domain (possibly a field).
 The following are equivalent:
 0. `R` is a PID
+
 1. `R` is a valuation ring
 2. `R` is a Dedekind domain
 3. `R` is integrally closed with at most one non-zero prime ideal
@@ -174,7 +173,7 @@ theorem tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
         finrank (ResidueField R) (CotangentSpace R) ≤ 1,
         ∀ I ≠ ⊥, ∃ n : ℕ, I = maximalIdeal R ^ n] := by
   tfae_have 1 → 2 := fun _ ↦ inferInstance
-  tfae_have 2 → 1 := fun _ ↦ ((IsBezout.TFAE (R := R)).out 0 1).mp ‹_›
+  tfae_have 2 → 1 := fun _ ↦ ((IsBezout.tfae (R := R)).out 1 2).mp ‹_›
   tfae_have 1 → 4
   | H => ⟨inferInstance, fun P hP hP' ↦ eq_maximalIdeal (hP'.isMaximal hP)⟩
   tfae_have 4 → 3 :=
@@ -198,6 +197,7 @@ theorem tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
 The following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
 0. `R` is a discrete valuation ring
+
 1. `R` is a valuation ring
 2. `R` is a Dedekind domain
 3. `R` is integrally closed with a unique non-zero prime ideal
@@ -219,7 +219,7 @@ theorem IsDiscreteValuationRing.TFAE [IsNoetherianRing R] [IsLocalRing R] [IsDom
     simp [Nat.le_one_iff_eq_zero_or_eq_one, finrank_cotangentSpace_eq_zero_iff, h]
   rw [this]
   have : maximalIdeal R ≠ ⊥ := isField_iff_maximalIdeal_eq.not.mp h
-  convert! tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R
+  convert tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R
   · exact ⟨fun _ ↦ inferInstance, fun h ↦ { h with not_a_field' := this }⟩
   · exact ⟨fun h P h₁ h₂ ↦ h.unique ⟨h₁, h₂⟩ ⟨this, inferInstance⟩,
       fun H ↦ ⟨_, ⟨this, inferInstance⟩, fun P hP ↦ H P hP.1 hP.2⟩⟩
@@ -231,8 +231,8 @@ lemma IsLocalRing.finrank_CotangentSpace_eq_one_iff [IsNoetherianRing R] [IsLoca
   by_cases hR : IsField R
   · let := hR.toField
     simp only [finrank_cotangentSpace_eq_zero, zero_ne_one, false_iff]
-    exact fun h ↦ h.3 maximalIdeal_eq_bot
-  · exact (IsDiscreteValuationRing.TFAE R hR).out 5 0
+    exact fun h ↦ h.not_a_field' maximalIdeal_eq_bot
+  · exact (IsDiscreteValuationRing.TFAE R hR).out 6 1
 
 variable (R)
 
@@ -259,4 +259,4 @@ instance [IsDomain R] [IsDiscreteValuationRing R] : KrullDimLE 1 R :=
 
 instance (priority := 100) IsDedekindDomain.isPrincipalIdealRing
     [IsLocalRing R] [IsDedekindDomain R] : IsPrincipalIdealRing R :=
-  ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 2 0).mp ‹_›
+  ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 3 1).mp ‹_›

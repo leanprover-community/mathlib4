@@ -5,14 +5,12 @@ Authors: Johannes Hölzl, Mario Carneiro, Jeremy Avigad
 -/
 module
 
+public import Mathlib.Data.Nat.Notation
 public import Mathlib.Order.SetNotation
 public import Mathlib.Tactic.Continuity
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.MkIffOfInductiveProp
-public import Mathlib.Data.Nat.Notation
-
-public meta import Mathlib.Util.DelabNonCanonical
+public import Mathlib.Util.DelabNonCanonical
 
 /-!
 # Basic definitions about topological spaces
@@ -30,32 +28,26 @@ other than `Mathlib/Data/Set/Lattice.lean`.
   - `isOpen_sUnion`: the union of a family of open sets is an open set.
 
 * `IsOpen s`: predicate saying that `s` is an open set, same as `TopologicalSpace.IsOpen`.
-
 * `IsClosed s`: a set is called *closed*, if its complement is an open set.
   For technical reasons, this is a typeclass.
-
 * `IsClopen s`: a set is *clopen* if it is both closed and open.
-
 * `interior s`: the *interior* of a set `s` is the maximal open set that is included in `s`.
 
 * `closure s`: the *closure* of a set `s` is the minimal closed set that includes `s`.
-
 * `frontier s`: the *frontier* of a set is the set difference `closure s \ interior s`.
   A point `x` belongs to `frontier s`, if any neighborhood of `x`
   contains points both from `s` and `sᶜ`.
 
 * `Dense s`: a set is *dense* if its closure is the whole space.
   We define it as `∀ x, x ∈ closure s` so that one can write `(h : Dense s) x`.
-
 * `DenseRange f`: a function has *dense range*, if `Set.range f` is a dense set.
-
 * `Continuous f`: a map is *continuous*, if the preimage of any open set is an open set.
 
 * `IsOpenMap f`: a map is an *open map*, if the image of any open set is an open set.
-
 * `IsClosedMap f`: a map is a *closed map*, if the image of any closed set is a closed set.
 
-** Notation
+
+## Notation
 
 We introduce notation `IsOpen[t]`, `IsClosed[t]`, `closure[t]`, `Continuous[t₁, t₂]`
 that allow passing custom topologies to these predicates and functions without using `@`.
@@ -69,7 +61,7 @@ universe u v
 open Set
 
 /-- A topology on `X`. -/
-@[to_dual_dont_translate]
+@[to_dual_dont_translate, wikidata Q179899]
 class TopologicalSpace (X : Type u) where
   /-- A predicate saying that a set is an open set. Use `IsOpen` in the root namespace instead. -/
   protected IsOpen : Set X → Prop
@@ -103,11 +95,13 @@ theorem isOpen_sUnion {s : Set (Set X)} (h : ∀ t ∈ s, IsOpen t) : IsOpen (�
   TopologicalSpace.isOpen_sUnion s h
 
 /-- A set is closed if its complement is open -/
+@[wikidata Q320357]
 class IsClosed (s : Set X) : Prop where
   /-- The complement of a closed set is an open set. -/
   isOpen_compl : IsOpen sᶜ
 
 /-- A set is clopen if it is both closed and open. -/
+@[wikidata Q320369]
 def IsClopen (s : Set X) : Prop :=
   IsClosed s ∧ IsOpen s
 
@@ -118,14 +112,17 @@ Also see `isLocallyClosed_tfae` and other lemmas in `Mathlib/Topology/LocallyClo
 def IsLocallyClosed (s : Set X) : Prop := ∃ (U Z : Set X), IsOpen U ∧ IsClosed Z ∧ s = U ∩ Z
 
 /-- The interior of a set `s` is the largest open subset of `s`. -/
+@[wikidata Q862761]
 def interior (s : Set X) : Set X :=
   ⋃₀ { t | IsOpen t ∧ t ⊆ s }
 
 /-- The closure of `s` is the smallest closed set containing `s`. -/
+@[wikidata Q320346]
 def closure (s : Set X) : Set X :=
   ⋂₀ { t | IsClosed t ∧ s ⊆ t }
 
 /-- The frontier of a set is the set of points between the closure and interior. -/
+@[wikidata Q875399]
 def frontier (s : Set X) : Set X :=
   closure s \ interior s
 
@@ -142,6 +139,7 @@ def coborder (s : Set X) : Set X :=
   (closure s \ s)ᶜ
 
 /-- A set is dense in a topological space if every point belongs to its closure. -/
+@[wikidata Q673444]
 def Dense (s : Set X) : Prop :=
   ∀ x, x ∈ closure s
 
@@ -158,10 +156,12 @@ structure Continuous (f : X → Y) : Prop where
 
 /-- A map `f : X → Y` is said to be an *open map*,
 if the image of any open `U : Set X` is open in `Y`. -/
+@[wikidata Q56653513]
 def IsOpenMap (f : X → Y) : Prop := ∀ U : Set X, IsOpen U → IsOpen (f '' U)
 
 /-- A map `f : X → Y` is said to be a *closed map*,
 if the image of any closed `U : Set X` is closed in `Y`. -/
+@[wikidata Q3754530]
 def IsClosedMap (f : X → Y) : Prop := ∀ U : Set X, IsClosed U → IsClosed (f '' U)
 
 /-- An open quotient map is an open map `f : X → Y` which is both an open map and a quotient map.
@@ -198,6 +198,9 @@ scoped notation (name := IsOpen_of) "IsOpen[" t "]" => @IsOpen _ t
 /-- Notation for `IsClosed` with respect to a non-standard topology. -/
 scoped notation (name := IsClosed_of) "IsClosed[" t "]" => @IsClosed _ t
 
+/-- Notation for `IsClopen` with respect to a non-standard topology. -/
+scoped notation (name := IsClopen_of) "IsClopen[" t "]" => @IsClopen _ t
+
 /-- Notation for `closure` with respect to a non-standard topology. -/
 scoped notation (name := closure_of) "closure[" t "]" => @closure _ t
 
@@ -205,7 +208,7 @@ scoped notation (name := closure_of) "closure[" t "]" => @closure _ t
 scoped notation (name := Continuous_of) "Continuous[" t₁ ", " t₂ "]" =>
   @Continuous _ _ t₁ t₂
 
-open Topology Lean.PrettyPrinter.Delaborator Delab.Noncanonical
+open Lean.PrettyPrinter.Delaborator Delab.Noncanonical
 
 /-- Delaborator for `IsOpen[_]`. -/
 @[scoped app_delab IsOpen] meta def delabIsOpen : Delab := delabUnary 2 1 fun x ↦ `(IsOpen[$x])
@@ -213,6 +216,10 @@ open Topology Lean.PrettyPrinter.Delaborator Delab.Noncanonical
 /-- Delaborator for `IsClosed[_]`. -/
 @[scoped app_delab IsClosed]
 meta def delabIsClosed : Delab := delabUnary 2 1 fun x ↦ `(IsClosed[$x])
+
+/-- Delaborator for `IsClopen[_]`. -/
+@[scoped app_delab IsClopen]
+meta def delabIsClopen : Delab := delabUnary 2 1 fun x ↦ `(IsClopen[$x])
 
 /-- Delaborator for `closure[_]`. -/
 @[scoped app_delab closure] meta def delabClosure : Delab := delabUnary 2 1 fun x ↦ `(closure[$x])
@@ -228,6 +235,7 @@ end Topology
 any countable intersection of open dense subsets is dense.
 Formulated here when the source space is ℕ.
 Use `dense_iInter_of_isOpen` which works for any countable index type instead. -/
+@[mk_iff, wikidata Q1150180, pibase topology P000064]
 class BaireSpace (X : Type*) [TopologicalSpace X] : Prop where
   baire_property : ∀ f : ℕ → Set X, (∀ n, IsOpen (f n)) → (∀ n, Dense (f n)) → Dense (⋂ n, f n)
 

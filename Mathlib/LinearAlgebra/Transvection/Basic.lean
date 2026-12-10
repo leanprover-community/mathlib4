@@ -6,7 +6,6 @@ Authors: Antoine Chambert-Loir
 
 module
 
-public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -17,18 +16,14 @@ public import Mathlib.LinearAlgebra.FixedSubmodule
 
 * When `f : Module.Dual R V` and `v : V`,
   `LinearMap.transvection f v` is the linear map given by `x ↦ x + f x • v`,
-
 * `LinearMap.transvection.det` shows that the determinant of
   `LinearMap.transvection f v` is equal to `1 + f v`.
 
 * If, moreover, `f v = 0`, then `LinearEquiv.transvection` shows that it is
   a linear equivalence.
-
 * `LinearMap.transvections R V`: the set of transvections.
-
 * `LinearEquiv.dilatransvections R V`: the set of linear equivalences
   whose associated linear map is of the form `LinearMap.transvection f v`.
-
 * `LinearEquiv.transvection.det` shows that it has determinant `1`.
 
 ## Note on terminology
@@ -39,7 +34,6 @@ called “dilations” (especially if `f v ≠ -1`).
 
 The definition is almost the same as that of `Module.preReflection f v`,
 up to a sign change, which are interesting when `f v = 2`, because they give “reflections”.
-
 -/
 
 @[expose] public section
@@ -50,10 +44,12 @@ open Module
 
 variable {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The transvection associated with a linear form `f` and a vector `v`.
+/--
+The transvection associated with a linear form `f` and a vector `v`.
 
 NB. In mathematics, these linear maps are only called “transvections” when `f v = 0`.
-See also `Module.preReflection` for a similar definition, up to a sign. -/
+See also `Module.preReflection` for a similar definition, up to a sign.
+-/
 def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
   toFun x := x + f x • v
   map_add' x y := by simp [add_add_add_comm, add_smul]
@@ -61,7 +57,7 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open Submodule LinearMap
+open LinearMap
 
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
@@ -263,11 +259,13 @@ theorem transvections_pow_mono :
   Set.pow_right_monotone one_mem_transvections
 
 variable (R V) in
-/-- Dilatransvections are linear equivalences `V ≃ₗ[R] V` whose associated linear map are given by
+/--
+Dilatransvections are linear equivalences `V ≃ₗ[R] V` whose associated linear map are given by
 `LinearMap.transvection`, i.e., are of the form `x ↦ x + f x • v` for `f : Dual R V` and `v : V`.
 
 Over a division ring, `LinearEquiv.mem_dilatransvections_iff_rank` shows that they correspond
-to the linear equivalences which differ from the identity map by a linear map of rank at most 1. -/
+to the linear equivalences which differ from the identity map by a linear map of rank at most 1.
+-/
 def dilatransvections : Set (V ≃ₗ[R] V) :=
   { e : V ≃ₗ[R] V | ∃ (f : Dual R V) (v : V), e = LinearMap.transvection f v }
 
@@ -302,7 +300,7 @@ theorem symm_mem_dilatransvections_iff {e : V ≃ₗ[R] V} :
   ext x
   suffices x = e x - f x • v by
     simpa [LinearMap.transvection.apply, ← sub_eq_add_neg, symm_apply_eq]
-  rw [eq_comm, sub_eq_iff_eq_add, ← coe_coe, he, LinearMap.transvection.apply]
+  rw [eq_comm, sub_eq_iff_eq_add, ← coe_toLinearMap, he, LinearMap.transvection.apply]
 
 @[simp]
 theorem inv_mem_dilatransvections_iff {e : V ≃ₗ[R] V} :
@@ -349,7 +347,7 @@ theorem dilatransvection.apply {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} {x 
 @[simp]
 theorem dilatransvection_mem_dilatransvections {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} :
     dilatransvection h ∈ dilatransvections R V := by
-  simp only [dilatransvections, Set.mem_setOf_eq]
+  simp only [dilatransvections, Set.mem_ofPred_eq]
   refine ⟨f, v, by simp⟩
 
 open scoped Pointwise in
@@ -361,23 +359,25 @@ section divisionRing
 
 variable {K : Type*} [DivisionRing K] [Module K V]
 
-/-- Over a division ring, `dilatransvections` correspond to linear
+/--
+Over a division ring, `dilatransvections` correspond to linear
 equivalences `e` such that the linear map `e - id` has rank at most 1.
 
-See also `LinearEquiv.mem_dilatransvections_iff_finrank`. -/
+See also `LinearEquiv.mem_dilatransvections_iff_finrank`.
+-/
 theorem mem_dilatransvections_iff_rank {e : V ≃ₗ[K] V} :
     e ∈ dilatransvections K V ↔
       Module.rank K (range ((e : V →ₗ[K] V) - LinearMap.id (R := K))) ≤ 1 := by
   simp only [dilatransvections]
   constructor
-  · simp only [Set.mem_setOf_eq]
+  · simp only [Set.mem_ofPred_eq]
     rintro ⟨f, v, he⟩
     apply le_trans (rank_mono (t := K ∙ v) ?_)
     · apply le_trans (rank_span_le _) (by simp)
     rintro _ ⟨x, rfl⟩
     simp [mem_span_singleton, he, LinearMap.transvection.apply]
   · intro he
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     set u := (e : V →ₗ[K] V) - LinearMap.id with hu
     rw [eq_sub_iff_add_eq] at hu
     by_cases hr : Module.rank K (range u) = 0
@@ -402,10 +402,12 @@ theorem mem_dilatransvections_iff_rank {e : V ≃ₗ[K] V} :
     exact codRestrict_apply (range u) u x
 
 open Cardinal in
-/-- Over a division ring, `dilatransvections` correspond to linear
+/--
+Over a division ring, `dilatransvections` correspond to linear
 equivalences `e` such that the linear map `e - id` has rank at most 1.
 
-See also `LinearEquiv.mem_dilatransvections_iff_rank`. -/
+See also `LinearEquiv.mem_dilatransvections_iff_rank`.
+-/
 theorem mem_dilatransvections_iff_finrank [Module.Finite K V] {e : V ≃ₗ[K] V} :
     e ∈ dilatransvections K V ↔
       finrank K (range ((e : V →ₗ[K] V) - LinearMap.id (R := K))) ≤ 1 := by
@@ -441,7 +443,7 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
     have hefixed_ne_top : e.fixedSubmodule ≠ ⊤ := by
       rwa [ne_eq, LinearEquiv.fixedSubmodule_eq_top_iff]
     obtain ⟨w : V, hw : w ∉ e.fixedSubmodule⟩ :=
-      SetLike.exists_not_mem_of_ne_top e.fixedSubmodule hefixed_ne_top rfl
+      SetLike.exists_notMem_of_ne_top e.fixedSubmodule hefixed_ne_top rfl
     obtain ⟨f, hfw, hf⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hw inferInstance
     rw [mem_dilatransvections_iff_finrank_quotient] at he
     have hf' : e.fixedSubmodule = LinearMap.ker f := by
@@ -471,7 +473,7 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
         ← sub_eq_zero, ← LinearMap.ker_eq_top, eq_top_iff, ← eq_top]
       simp only [LinearEquiv.transvection.coe_toLinearMap,
         sup_le_iff, Submodule.span_singleton_le_iff_mem, LinearMap.mem_ker, LinearMap.sub_apply,
-        LinearEquiv.coe_coe]
+        coe_toLinearMap]
       constructor
       · intro x hx
         suffices f x = 0 by
@@ -511,7 +513,6 @@ theorem IsBaseChange.transvection (f : Dual R V) (v : V) :
     ibc.endHom (transvection f v) = transvection (ibc.toDual f) (ε v) := by
   ext w
   induction w using ibc.inductionOn with
-  | zero => simp
   | add x y hx hy => simp [hx, hy]
   | smul a w hw => simp [hw]
   | tmul x => simp [LinearMap.transvection.apply, endHom_comp_apply, toDual_comp_apply]
@@ -547,7 +548,7 @@ section determinant
 
 namespace LinearMap.transvection
 
-open Polynomial Module
+open Module
 
 open scoped TensorProduct
 
@@ -555,9 +556,11 @@ section Field
 
 variable {K : Type*} {V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- Determinant of transvections, over a field.
+/--
+Determinant of transvections, over a field.
 
-See `LinearMap.Transvection.det` for the general result. -/
+See `LinearMap.Transvection.det` for the general result.
+-/
 private theorem det_ofField [FiniteDimensional K V] (f : Dual K V) (v : V) :
     (LinearMap.transvection f v).det = 1 + f v := by
   classical
@@ -602,13 +605,13 @@ private theorem det_ofField [FiniteDimensional K V] (f : Dual K V) (v : V) :
     simp only [map_add, Basis.repr_self, map_smul, Finsupp.coe_add, Finsupp.coe_smul,
       Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.of_apply]
     rw [hv, Function.update_apply, Basis.repr_self, Pi.one_apply, hf]
-    simp only [smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul,
+    simp only [LinearMap.smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul,
       Finsupp.single_eq_same, mul_one]
     split_ifs with hxy hxi
     · simp [← hxy, hxi]
     · rw [Finsupp.single_eq_of_ne hxi]; simp [hxy]
     · rw [Finsupp.single_eq_of_ne hxy, zero_add, mul_assoc]
-      convert! mul_zero _
+      convert mul_zero _
       by_cases hxi : x = i
       · simp [← hxi, Finsupp.single_eq_of_ne hxy]
       · simp [Finsupp.single_eq_of_ne hxi]
@@ -617,9 +620,11 @@ end Field
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- Determinant of a transvection, over a domain.
+/--
+Determinant of a transvection, over a domain.
 
-See `LinearMap.transvection.det` for the general case. -/
+See `LinearMap.transvection.det` for the general case.
+-/
 private theorem det_ofDomain [Free R V] [Module.Finite R V] [IsDomain R] (f : Dual R V) (v : V) :
     (transvection f v).det = 1 + f v := by
   let K := FractionRing R
@@ -669,10 +674,12 @@ open IsBaseChange
   rw [← hf, ← hv, ← IsBaseChange.transvection, det_endHom, det_ofDomain]
   rw [map_add, map_one, add_right_inj, toDual_comp_apply]
 
-/-- Determinant of a transvection.
+/--
+Determinant of a transvection.
 
 It is not necessary to assume that the module is finite and free
-because `LinearMap.det` is identically 1 otherwise. -/
+because `LinearMap.det` is identically 1 otherwise.
+-/
 @[simp] theorem _root_.LinearEquiv.transvection.det_eq_one
     {f : Dual R V} {v : V} (hfv : f v = 0) :
     (LinearEquiv.transvection hfv).det = 1 := by

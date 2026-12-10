@@ -5,7 +5,7 @@ Authors: Aaron Anderson, Gabin Kolly
 -/
 module
 
-public import Mathlib.Data.Finite.Sum
+public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Data.Fintype.Order
 public import Mathlib.ModelTheory.FinitelyGenerated
 public import Mathlib.ModelTheory.Quotients
@@ -18,17 +18,16 @@ This file constructs the direct limit of a directed system of first-order embedd
 
 ## Main Definitions
 
-- `FirstOrder.Language.DirectLimit G f` is the direct limit of the directed system `f` of
+* `FirstOrder.Language.DirectLimit G f` is the direct limit of the directed system `f` of
   first-order embeddings between the structures indexed by `G`.
-- `FirstOrder.Language.DirectLimit.lift` is the universal property of the direct limit: maps
+* `FirstOrder.Language.DirectLimit.lift` is the universal property of the direct limit: maps
   from the components to another module that respect the directed system structure give rise to
   a unique map out of the direct limit.
-- `FirstOrder.Language.DirectLimit.equiv_lift` is the equivalence between limits of
+* `FirstOrder.Language.DirectLimit.equiv_lift` is the equivalence between limits of
   isomorphic direct systems.
 -/
 
 @[expose] public section
-
 
 universe v w w' u₁ u₂
 
@@ -74,7 +73,8 @@ instance natLERec.directedSystem : DirectedSystem G' fun i j h => natLERec f' i 
 end DirectedSystem
 
 set_option linter.unusedVariables false in
-/-- Alias for `Σ i, G i`.
+/--
+Alias for `Σ i, G i`.
 
 Instead of `Σ i, G i`, we use the alias `Language.Structure.Sigma` which depends on `f`.
 This way, Lean can infer what `L` and `f` are in the `Setoid` instance.
@@ -171,7 +171,7 @@ theorem equiv_iff {x y : Σˣ f} {i : ι} (hx : x.1 ≤ i) (hy : y.1 ≤ i) :
   refine ⟨fun xy => ?_, fun xy => ⟨i, hx, hy, xy⟩⟩
   obtain ⟨j, _, _, h⟩ := xy
   obtain ⟨k, ik, jk⟩ := directed_of (· ≤ ·) i j
-  have h := congr_arg (f j k jk) h
+  have h := congr(f j k jk $h)
   apply (f i k ik).injective
   rw [DirectedSystem.map_map, DirectedSystem.map_map] at *
   exact h
@@ -279,8 +279,6 @@ noncomputable def of (i : ι) : G i ↪[L] DirectLimit G f where
     change RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) ↔ _
     simp only [relMap_quotient_mk'_sigma_mk']
 
-
-
 variable {L ι G f}
 
 @[simp]
@@ -317,13 +315,13 @@ substructure in some component of the directed system. -/
 theorem exists_fg_substructure_in_Sigma (S : L.Substructure (DirectLimit G f)) (S_fg : S.FG) :
     ∃ i, ∃ T : L.Substructure (G i), T.map (of L ι G f i).toHom = S := by
   let ⟨A, A_closure⟩ := S_fg
-  let ⟨i, y, eq_y⟩ := exists_quotient_mk'_sigma_mk'_eq G _ (fun a : A ↦ a.1)
+  let ⟨i, y, eq_y⟩ := exists_quotient_mk'_sigma_mk'_eq G _ (fun a : A ↦ a.val)
   use i
   use Substructure.closure L (range y)
   rw [Substructure.map_closure]
   simp only [Embedding.coe_toHom, of_apply]
   rw [← image_univ, image_image, image_univ, ← eq_y,
-    Subtype.range_coe_subtype, Finset.setOf_mem, A_closure]
+    Subtype.range_coe_subtype, Finset.setOfPred_mem, A_closure]
 
 variable {P : Type u₁} [L.Structure P]
 

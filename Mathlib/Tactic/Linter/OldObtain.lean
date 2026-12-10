@@ -5,11 +5,7 @@ Authors: Michael Rothgang
 -/
 module
 
-public meta import Lean.Elab.Command
--- Import this linter explicitly to ensure that
--- this file has a valid copyright header and module docstring.
-public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public import Lean.Message
+public import Mathlib.Init
 
 /-!
 # The `oldObtain` linter, against stream-of-consciousness `obtain`
@@ -20,6 +16,7 @@ i.e. uses of the `obtain` tactic which do not immediately provide a proof.
 ## Example
 
 There are six different kinds of `obtain` uses. In one example, they look like this.
+
 ```
 theorem foo : True := by
   -- These cases are fine.
@@ -39,6 +36,7 @@ We allow the first four (since an explicit proof is provided), but lint against 
 
 This is similar to removing all uses of `Tactic.Replace` and `Tactic.Have`
 from mathlib: in summary,
+
 - this version is a Lean3-ism, which can be unlearned now
 - the syntax `obtain foo : type := proof` is slightly shorter;
   particularly so when the first tactic of the proof is `exact`
@@ -52,35 +50,5 @@ from mathlib: in summary,
   could also be used, as was in fact clearer.
 -/
 
-meta section
-
-open Lean Elab Linter
-
-namespace Mathlib.Linter.Style
-
-/-- Whether a syntax element is an `obtain` tactic call without a provided proof. -/
-def isObtainWithoutProof : Syntax → Bool
-  -- Using the `obtain` tactic without a proof requires proving a type;
-  -- a pattern is optional.
-  | `(tactic|obtain : $_type) | `(tactic|obtain $_pat : $_type) => true
-  | _ => false
-
-/-- The `oldObtain` linter emits a warning upon uses of the "stream-of-consciousness" variants
-of the `obtain` tactic, i.e. with the proof postponed. -/
-public register_option linter.oldObtain : Bool := {
-  defValue := false
-  descr := "enable the `oldObtain` linter"
-}
-
-/-- The `oldObtain` linter: see docstring above -/
-def oldObtainLinter : Linter where run := withSetOptionIn fun stx => do
-    unless getLinterValue linter.oldObtain (← getLinterOptions) do
-      return
-    if (← MonadState.get).messages.hasErrors then
-      return
-    if let some head := stx.find? isObtainWithoutProof then
-      Linter.logLint linter.oldObtain head m!"Please remove stream-of-consciousness `obtain` syntax"
-
-initialize addLinter oldObtainLinter
-
-end Mathlib.Linter.Style
+deprecated_module "This linter is now in `Mathlib.Tactic.Linter.SyntaxBased`"
+  (since := "2026-10-05")

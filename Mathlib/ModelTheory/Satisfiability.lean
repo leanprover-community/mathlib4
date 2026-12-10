@@ -5,10 +5,11 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.Ultraproducts
 public import Mathlib.ModelTheory.Bundled
-public import Mathlib.ModelTheory.Skolem
-public import Mathlib.Order.Filter.AtTopBot.Basic
+
+import Mathlib.ModelTheory.Skolem
+import Mathlib.ModelTheory.Ultraproducts
+import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # First-Order Satisfiability
@@ -17,35 +18,33 @@ This file deals with the satisfiability of first-order theories, as well as equi
 
 ## Main Definitions
 
-- `FirstOrder.Language.Theory.IsSatisfiable`: `T.IsSatisfiable` indicates that `T` has a nonempty
+* `FirstOrder.Language.Theory.IsSatisfiable`: `T.IsSatisfiable` indicates that `T` has a nonempty
   model.
-- `FirstOrder.Language.Theory.IsFinitelySatisfiable`: `T.IsFinitelySatisfiable` indicates that
+* `FirstOrder.Language.Theory.IsFinitelySatisfiable`: `T.IsFinitelySatisfiable` indicates that
   every finite subset of `T` is satisfiable.
-- `FirstOrder.Language.Theory.IsComplete`: `T.IsComplete` indicates that `T` is satisfiable and
+* `FirstOrder.Language.Theory.IsComplete`: `T.IsComplete` indicates that `T` is satisfiable and
   models each sentence or its negation.
-- `Cardinal.Categorical`: A theory is `κ`-categorical if all models of size `κ` are isomorphic.
+* `Cardinal.Categorical`: A theory is `κ`-categorical if all models of size `κ` are isomorphic.
 
 ## Main Results
 
-- The Compactness Theorem, `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`,
+* The Compactness Theorem, `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`,
   shows that a theory is satisfiable iff it is finitely satisfiable.
-- `FirstOrder.Language.completeTheory.isComplete`: The complete theory of a structure is
+* `FirstOrder.Language.completeTheory.isComplete`: The complete theory of a structure is
   complete.
-- `FirstOrder.Language.Theory.exists_large_model_of_infinite_model` shows that any theory with an
+* `FirstOrder.Language.Theory.exists_large_model_of_infinite_model` shows that any theory with an
   infinite model has arbitrarily large models.
-- `FirstOrder.Language.Theory.exists_elementaryEmbedding_card_eq`: The Upward Löwenheim–Skolem
+* `FirstOrder.Language.Theory.exists_elementaryEmbedding_card_eq`: The Upward Löwenheim–Skolem
   Theorem: If `κ` is a cardinal greater than the cardinalities of `L` and an infinite `L`-structure
   `M`, then `M` has an elementary extension of cardinality `κ`.
 
-## Implementation Details
+## Implementation notes
 
-- Satisfiability of an `L.Theory` `T` is defined in the minimal universe containing all the symbols
+* Satisfiability of an `L.Theory` `T` is defined in the minimal universe containing all the symbols
   of `L`. By Löwenheim-Skolem, this is equivalent to satisfiability in any universe.
 -/
 
 @[expose] public section
-
-
 
 universe u v w w'
 
@@ -149,7 +148,7 @@ theorem isSatisfiable_union_distinctConstantsTheory_of_infinite (T : L.Theory) (
   rw [distinctConstantsTheory_eq_iUnion, Set.union_iUnion, isSatisfiable_directed_union_iff]
   · exact fun t =>
       isSatisfiable_union_distinctConstantsTheory_of_card_le T _ M
-        ((lift_le_aleph0.2 (finset_card_lt_aleph0 _).le).trans
+        ((lift_le_aleph0.2 (mk_finset_lt_aleph0 _).le).trans
           (aleph0_le_lift.2 (aleph0_le_mk M)))
   · apply Monotone.directed_le
     refine monotone_const.union (monotone_distinctConstantsTheory.comp ?_)
@@ -411,7 +410,7 @@ theorem realize_sentence_iff (h : T.IsComplete) (φ : L.Sentence) (M : Type*) [L
 theorem eq_complete_theory (h : T.IsComplete) (M : Type*) [L.Structure M] [M ⊨ T] [Nonempty M] :
     {φ | T ⊨ᵇ φ} = L.completeTheory M := by
   ext φ
-  simp only [Set.mem_setOf_eq, L.mem_completeTheory]
+  simp only [Set.mem_ofPred_eq, L.mem_completeTheory]
   refine ⟨fun h_models => h_models.realize_sentence M, fun h_realize => ?_⟩
   cases h.2 φ with
   | inl hT => exact hT
@@ -480,7 +479,7 @@ theorem isSatisfiable [Nonempty M] : (L.completeTheory M).IsSatisfiable :=
   Theory.Model.isSatisfiable M
 
 theorem mem_or_not_mem (φ : L.Sentence) : φ ∈ L.completeTheory M ∨ φ.not ∈ L.completeTheory M := by
-  simp_rw [completeTheory, Set.mem_setOf_eq, Sentence.Realize, Formula.realize_not, or_not]
+  simp_rw [completeTheory, Set.mem_ofPred_eq, Sentence.Realize, Formula.realize_not, or_not]
 
 theorem isMaximal [Nonempty M] : (L.completeTheory M).IsMaximal :=
   ⟨isSatisfiable L M, mem_or_not_mem L M⟩
@@ -523,8 +522,8 @@ theorem Categorical.isComplete (h : κ.Categorical T) (h1 : ℵ₀ ≤ κ)
       ((MNT.realize_sentence φ).trans
         ((StrongHomClass.realize_sentence TF φ).trans (MNF.realize_sentence φ).symm)).1 hMT⟩
 
-theorem empty_theory_categorical (T : Language.empty.Theory) : κ.Categorical T := fun M N hM hN =>
-  by rw [empty.nonempty_equiv_iff, hM, hN]
+theorem empty_theory_categorical (T : Language.empty.Theory) : κ.Categorical T := fun M N hM hN ↦ by
+  rw [empty.nonempty_equiv_iff, hM, hN]
 
 theorem empty_infinite_Theory_isComplete : Language.empty.infiniteTheory.IsComplete :=
   (empty_theory_categorical.{0} ℵ₀ _).isComplete ℵ₀ _ le_rfl (by simp)

@@ -44,7 +44,7 @@ a `Fintype` instance must be supplied for true NFAs.
 
 open Set
 
-open Computability
+open scoped Computability
 
 universe u v
 
@@ -103,7 +103,6 @@ theorem evalFrom_nil (S : Set σ) : M.evalFrom S [] = S :=
   rfl
 
 variable (M) in
-@[simp]
 theorem evalFrom_singleton (S : Set σ) (a : α) : M.evalFrom S [a] = M.stepSet S a :=
   rfl
 
@@ -207,7 +206,7 @@ theorem acceptsFrom_iUnion {ι : Sort*} (s : ι → Set σ) :
     M.acceptsFrom (⋃ i, s i) = ⋃ i, M.acceptsFrom (s i) := by
   ext x
   simp only [acceptsFrom, evalFrom_iUnion, mem_iUnion]
-  simp_rw [↑mem_iUnion, ↑mem_setOf_eq]; tauto
+  simp_rw [↑mem_iUnion, ↑mem_ofPred_eq]; tauto
 
 set_option backward.isDefEq.respectTransparency false in
 variable (M) in
@@ -220,11 +219,11 @@ variable (M) in
 private theorem mem_acceptsFrom_sep_fact {S : Set σ} {p : Prop} {x : List α} :
     x ∈ M.acceptsFrom {s ∈ S | p} ↔ x ∈ M.acceptsFrom S ∧ p := by
   induction x generalizing S with
-  | nil => simp only [nil_mem_acceptsFrom, mem_setOf_eq]; tauto
+  | nil => simp only [nil_mem_acceptsFrom, mem_ofPred_eq]; tauto
   | cons a x ih =>
     have h : M.stepSet {s ∈ S | p} a = {s ∈ M.stepSet S a | p} := by
-      ext s; simp only [stepSet, mem_setOf_eq, mem_iUnion, exists_prop]; tauto
-    simp [h, ih]
+      ext s; simp only [stepSet, mem_ofPred_eq, mem_iUnion, exists_prop]; tauto
+    simp [*]
 
 variable (M) in
 /-- `M.eval x` computes all possible paths though `M` with input `x` starting at an element of
@@ -258,14 +257,16 @@ theorem mem_accepts {x : List α} : x ∈ M.accepts ↔ ∃ S ∈ M.accept, S �
 theorem accepts_eq_acceptsFrom_start : M.accepts = M.acceptsFrom M.start := rfl
 
 variable (M) in
-/-- `M.Path` represents a concrete path through the NFA from a start state to an end state
+/--
+`M.Path` represents a concrete path through the NFA from a start state to an end state
 for a particular word.
 
 Note that due to the non-deterministic nature of the automata, there can be more than one `Path`
 for a given word.
 
 Also note that this is `Type` and not a `Prop`, so that we can speak about the properties
-of a particular `Path`, such as the set of states visited along the way (defined as `Path.supp`). -/
+of a particular `Path`, such as the set of states visited along the way (defined as `Path.supp`).
+-/
 inductive Path : σ → σ → List α → Type (max u v)
   | nil (s : σ) : Path s s []
   | cons (t s u : σ) (a : α) (x : List α) :
@@ -312,7 +313,7 @@ def toDFA : DFA α (Set σ) where
 theorem toDFA_correct : M.toDFA.accepts = M.accepts := by
   ext x
   rw [mem_accepts, DFA.mem_accepts]
-  constructor <;> · exact fun ⟨w, h2, h3⟩ => ⟨w, h3, h2⟩
+  constructor <;> exact fun ⟨w, h2, h3⟩ => ⟨w, h3, h2⟩
 
 theorem pumping_lemma [Fintype σ] {x : List α} (hx : x ∈ M.accepts)
     (hlen : Fintype.card (Set σ) ≤ List.length x) :
@@ -374,7 +375,7 @@ theorem reverse_reverse : M.reverse.reverse = M := by
 theorem disjoint_stepSet_reverse {a : α} {S S' : Set σ} :
     Disjoint S (M.reverse.stepSet S' a) ↔ Disjoint S' (M.stepSet S a) := by
   rw [← not_iff_not]
-  simp only [Set.not_disjoint_iff, mem_stepSet, reverse_step, Set.mem_setOf_eq]
+  simp only [Set.not_disjoint_iff, mem_stepSet, reverse_step, Set.mem_ofPred_eq]
   tauto
 
 theorem disjoint_evalFrom_reverse {x : List α} {S S' : Set σ}

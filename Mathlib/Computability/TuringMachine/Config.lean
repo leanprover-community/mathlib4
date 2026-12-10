@@ -6,7 +6,7 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Computability.PartrecBasis
-public import Mathlib.Computability.TuringMachine.PostTuringMachine
+public import Mathlib.Computability.StateTransition
 
 /-!
 # Modelling partial recursive functions using Turing machines
@@ -67,7 +67,6 @@ from the traditional basis for partial recursive functions is absent - but it re
 compositional semantics. The first step in transitioning to Turing machines is to make a sequential
 evaluator for this basis, which we take up in the next section.
 -/
-
 
 namespace ToPartrec
 
@@ -210,7 +209,8 @@ it calls `f (n :: v)` as the exit test and `n+1 :: v` as the next state. At the 
 def rfind (f : Code) : Code :=
   comp pred <| comp (fix <| cons f <| cons succ tail) zero'
 
-/-- `prec f g` implements the `prec` (primitive recursion) operation of partial recursive
+/--
+`prec f g` implements the `prec` (primitive recursion) operation of partial recursive
 functions. `prec f g` evaluates as:
 
 * `prec f g [] = [f []]`
@@ -231,7 +231,8 @@ we evaluate the function from the bottom up, with initial state `0 :: n :: f v :
 number counts up, providing arguments for the applications to `g`, while the second number counts
 down, providing the exit condition (this is the initial `b` in the return value of `G`, which is
 stripped by `fix`). After the `fix` is complete, the final state is `n :: 0 :: res :: v` where
-`res` is the desired result, and the rest reduces this to `[res]`. -/
+`res` is the desired result, and the rest reduces this to `[res]`.
+-/
 def prec (f g : Code) : Code :=
   let G :=
     cons tail <|
@@ -241,17 +242,16 @@ def prec (f g : Code) : Code :=
   let F := case id <| comp (comp (comp tail tail) (fix G)) zero'
   cons (comp F (cons head <| cons (comp f tail) tail)) nil
 
-attribute [-simp] Part.bind_eq_bind Part.map_eq_map Part.pure_eq_some
-
+attribute [-simp] Part.bind_eq_bind Part.map_eq_map in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_code.comp {m n} {f : List.Vector ℕ n →. ℕ} {g : Fin n → List.Vector ℕ m →. ℕ}
-    (hf : ∃ c : Code, ∀ v : List.Vector ℕ n, c.eval v.1 = pure <$> f v)
-    (hg : ∀ i, ∃ c : Code, ∀ v : List.Vector ℕ m, c.eval v.1 = pure <$> g i v) :
+    (hf : ∃ c : Code, ∀ v : List.Vector ℕ n, c.eval v.val = pure <$> f v)
+    (hg : ∀ i, ∃ c : Code, ∀ v : List.Vector ℕ m, c.eval v.val = pure <$> g i v) :
     ∃ c : Code, ∀ v : List.Vector ℕ m,
-      c.eval v.1 = pure <$> ((List.Vector.mOfFn fun i => g i v) >>= f) := by
+      c.eval v.val = pure <$> ((List.Vector.mOfFn fun i => g i v) >>= f) := by
   rsuffices ⟨cg, hg⟩ :
     ∃ c : Code, ∀ v : List.Vector ℕ m,
-      c.eval v.1 = Subtype.val <$> List.Vector.mOfFn fun i => g i v
+      c.eval v.val = Subtype.val <$> List.Vector.mOfFn fun i => g i v
   · obtain ⟨cf, hf⟩ := hf
     exact
       ⟨cf.comp cg, fun v => by
@@ -269,10 +269,8 @@ theorem exists_code.comp {m n} {f : List.Vector ℕ n →. ℕ} {g : Fin n → L
         rfl⟩
 
 set_option backward.isDefEq.respectTransparency false in
--- TODO: fix non-terminal simp (operates on two goals, with long simp sets)
-set_option linter.flexible false in
 theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
-    ∃ c : Code, ∀ v : List.Vector ℕ n, c.eval v.1 = pure <$> f v := by
+    ∃ c : Code, ∀ v : List.Vector ℕ n, c.eval v.val = pure <$> f v := by
   induction hf with
   | prim hf =>
     induction hf with
@@ -294,11 +292,10 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
       specialize hf v.tail
       replace hg := fun a b => hg (a ::ᵥ b ::ᵥ v.tail)
       simp only [Vector.cons_val, Vector.tail_val] at hf hg
-      simp only [Part.map_eq_map, Part.map_some, Vector.cons_val, Vector.tail_cons,
-        Vector.head_cons, PFun.coe_val, Vector.tail_val]
+      simp only [Part.map_eq_map, Part.map_some, Vector.cons_val, PFun.coe_val, Vector.tail_val]
       simp only [← Part.pure_eq_some] at hf hg ⊢
       induction v.head with
-        simp [prec, hf, Part.bind_assoc, ← Part.bind_some_eq_map, Part.bind_some, Bind.bind]
+      | zero => simp [prec, hf, Bind.bind]
       | succ n _ =>
       suffices ∀ a b, a + b = n →
         (n.succ :: 0 ::
@@ -313,6 +310,7 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
                   (v.headI.succ :: v.tail.headI.pred :: x.headI :: v.tail.tail.tail))))
             (a :: b :: Nat.rec (f v.tail) (fun y IH => g (y ::ᵥ IH ::ᵥ v.tail)) a :: v.val.tail) by
         have := Part.eq_some_iff.mpr (this _ _ (zero_add _))
+        simp [prec, Part.bind_assoc, Bind.bind]
         simp_all
       intro a b e
       induction b generalizing a with
@@ -362,8 +360,8 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
         obtain h | rfl := Nat.lt_succ_iff_lt_or_eq.1 h'
         exacts [hm _ h, h]
     · rintro ⟨n, ⟨hn, hm⟩, rfl⟩
-      refine ⟨n.succ::v.1, ?_, rfl⟩
-      have : (n.succ::v.1 : List ℕ) ∈
+      refine ⟨n.succ::v.val, ?_, rfl⟩
+      have : (n.succ::v.val : List ℕ) ∈
         PFun.fix (fun v =>
           (cf.eval v).bind fun y =>
             Part.some <|
@@ -371,14 +369,14 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
                 else Sum.inr (v.headI.succ :: v.tail))
             (n::v.val) :=
         PFun.mem_fix_iff.2 (Or.inl (by simp [hf, hn]))
-      generalize (n.succ :: v.1 : List ℕ) = w at this ⊢
+      generalize (n.succ :: v.val : List ℕ) = w at this ⊢
       clear hn
       induction n with
       | zero => exact this
       | succ n IH =>
         refine IH (fun {m} h' => hm (Nat.lt_succ_of_lt h'))
           (PFun.mem_fix_iff.2 (Or.inr ⟨_, ?_, this⟩))
-        simp only [hf, hm n.lt_succ_self, Part.bind_some, List.headI, if_false,
+        simp only [hf, hm n.lt_succ_self, Part.bind_some, List.headI, ite_false,
           Part.mem_some_iff, List.tail_cons]
 
 end Code
@@ -419,7 +417,6 @@ The main theorem of this section is that for each code `c`, the state `stepNorma
 to `v'` in finitely many steps if and only if `Code.eval c v = some v'`.
 -/
 
-
 /-- The type of continuations, built up during evaluation of a `Code` expression. -/
 inductive Cont
   | halt
@@ -439,19 +436,22 @@ def Cont.eval : Cont → List ℕ →. List ℕ
   | Cont.comp f k => fun v => Code.eval f v >>= Cont.eval k
   | Cont.fix f k => fun v => if v.headI = 0 then k.eval v.tail else f.fix.eval v.tail >>= k.eval
 
-/-- The set of configurations of the machine:
+/--
+The set of configurations of the machine:
 
 * `halt v`: The machine is about to stop and `v : List ℕ` is the result.
 * `ret k v`: The machine is about to pass `v : List ℕ` to continuation `k : Cont`.
 
 We don't have a state corresponding to normal evaluation because these are evaluated immediately
-to a `ret` "in zero steps" using the `stepNormal` function. -/
+to a `ret` "in zero steps" using the `stepNormal` function.
+-/
 inductive Cfg
   | halt : List ℕ → Cfg
   | ret : Cont → List ℕ → Cfg
   deriving Inhabited
 
-/-- Evaluating `c : Code` in a continuation `k : Cont` and input `v : List ℕ`. This goes by
+/--
+Evaluating `c : Code` in a continuation `k : Cont` and input `v : List ℕ`. This goes by
 recursion on `c`, building an augmented continuation and a value to pass to it.
 
 * `zero' v = 0 :: v` evaluates immediately, so we return it to the parent continuation
@@ -478,7 +478,8 @@ def stepNormal : Code → Cont → List ℕ → Cfg
     v.headI.rec (stepNormal f k v.tail) fun y _ => stepNormal g k (y::v.tail)
   | Code.fix f => fun k v => stepNormal f (Cont.fix f k) v
 
-/-- Evaluating a continuation `k : Cont` on input `v : List ℕ`. This is the second part of
+/--
+Evaluating a continuation `k : Cont` on input `v : List ℕ`. This is the second part of
 evaluation, when we receive results from continuations built by `stepNormal`.
 
 * `Cont.halt v = v`, so we are done and transition to the `Cfg.halt v` state
@@ -505,7 +506,8 @@ def step : Cfg → Option Cfg
   | Cfg.halt _ => none
   | Cfg.ret k v => some (stepRet k v)
 
-/-- In order to extract a compositional semantics from the sequential execution behavior of
+/--
+In order to extract a compositional semantics from the sequential execution behavior of
 configurations, we observe that continuations have a monoid structure, with `Cont.halt` as the unit
 and `Cont.then` as the multiplication. `Cont.then k₁ k₂` runs `k₁` until it halts, and then takes
 the result of `k₁` and passes it to `k₂`.
@@ -573,13 +575,15 @@ theorem stepRet_then {k k' : Cont} {v} : stepRet (k.then k') v = (stepRet k v).t
 
 open StateTransition
 
-/-- This is a temporary definition, because we will prove in `code_is_ok` that it always holds.
+/--
+This is a temporary definition, because we will prove in `code_is_ok` that it always holds.
 It asserts that `c` is semantically correct; that is, for any `k` and `v`,
 `eval (stepNormal c k v) = eval (Cfg.ret k (Code.eval c v))`, as an equality of partial values
 (so one diverges iff the other does).
 
 In particular, we can let `k = Cont.halt`, and then this asserts that `stepNormal c Cont.halt v`
-evaluates to `Cfg.halt (Code.eval c v)`. -/
+evaluates to `Cfg.halt (Code.eval c v)`.
+-/
 def Code.Ok (c : Code) :=
   ∀ k v, StateTransition.eval step (stepNormal c k v) =
     Code.eval c v >>= fun v => StateTransition.eval step (Cfg.ret k v)
@@ -595,7 +599,7 @@ theorem stepNormal.is_ret (c k v) : ∃ k' v', stepNormal c k v = Cfg.ret k' v' 
   | comp f _g _IHf IHg => apply IHg
   | case f g IHf IHg =>
     rw [stepNormal]
-    simp only []
+    simp only
     cases v.headI <;> [apply IHf; apply IHg]
   | fix f IHf => apply IHf
   | _ => exact ⟨_, _, rfl⟩
@@ -620,7 +624,7 @@ theorem cont_eval_fix {f k v} (fok : Code.Ok f) :
         exact Or.inl (Part.mem_some _)
       · exact Or.inr ⟨_, Part.mem_some _, hv₂⟩
     refine fun c he => evalInduction he fun y h IH => ?_
-    rintro v (⟨v'⟩ | ⟨k', v'⟩) rfl hr <;> rw [Cfg.then] at h IH <;> simp only [] at h IH
+    rintro v (⟨v'⟩ | ⟨k', v'⟩) rfl hr <;> rw [Cfg.then] at h IH <;> simp only at h IH
     · have := mem_eval.2 ⟨hr, rfl⟩
       rw [fok, Part.bind_eq_bind, Part.mem_bind_iff] at this
       obtain ⟨v'', h₁, h₂⟩ := this
@@ -631,7 +635,7 @@ theorem cont_eval_fix {f k v} (fok : Code.Ok f) :
       refine ⟨v', h₁, ?_⟩
       rw [stepRet] at h
       revert h
-      by_cases he : v'.headI = 0 <;> simp only [if_pos, if_false, he] <;> intro h
+      by_cases he : v'.headI = 0 <;> simp only [ite_eq_left, ite_false, he] <;> intro h
       · refine ⟨_, Part.mem_some _, ?_⟩
         rw [reaches_eval]
         · exact h
@@ -639,13 +643,13 @@ theorem cont_eval_fix {f k v} (fok : Code.Ok f) :
       · obtain ⟨k₀, v₀, e₀⟩ := stepNormal.is_ret f Cont.halt v'.tail
         have e₁ := stepNormal_then f Cont.halt (Cont.fix f k) v'.tail
         rw [e₀, Cont.then, Cfg.then] at e₁
-        simp only [] at e₁
+        simp only at e₁
         obtain ⟨v₁, hv₁, v₂, hv₂, h₃⟩ :=
-          IH (stepRet (k₀.then (Cont.fix f k)) v₀) (by rw [stepRet, if_neg he, e₁]; rfl)
+          IH (stepRet (k₀.then (Cont.fix f k)) v₀) (by rw [stepRet, ite_eq_right he, e₁]; rfl)
             v'.tail _ stepRet_then (by apply ReflTransGen.single; rw [e₀]; rfl)
         refine ⟨_, PFun.mem_fix_iff.2 ?_, h₃⟩
         simp only [Part.eq_some_iff.2 hv₁, Part.map_some, Part.mem_some_iff]
-        split_ifs at hv₂ ⊢ <;> [exact Or.inl (congr_arg Sum.inl (Part.mem_some_iff.1 hv₂));
+        split_ifs at hv₂ ⊢ <;> [exact Or.inl congr(Sum.inl $(Part.mem_some_iff.1 hv₂));
           exact Or.inr ⟨_, rfl, hv₂⟩]
     · exact IH _ rfl _ _ stepRet_then (ReflTransGen.tail hr rfl)
   · rintro ⟨v', he, hr⟩
@@ -661,7 +665,7 @@ theorem cont_eval_fix {f k v} (fok : Code.Ok f) :
       rw [reaches_eval]
       swap
       · exact ReflTransGen.single rfl
-      rwa [stepRet, if_pos h]
+      rwa [stepRet, ite_eq_left h]
     · obtain ⟨v₁, he₁, he₂⟩ := (Part.mem_map_iff _).1 he₁'
       split_ifs at he₂ with h; cases he₂
       clear he₁'
@@ -669,8 +673,8 @@ theorem cont_eval_fix {f k v} (fok : Code.Ok f) :
       rw [reaches_eval]
       swap
       · exact ReflTransGen.single rfl
-      rw [stepRet, if_neg h]
-      exact IH v₁.tail ((Part.mem_map_iff _).2 ⟨_, he₁, if_neg h⟩)
+      rw [stepRet, ite_eq_right h]
+      exact IH v₁.tail ((Part.mem_map_iff _).2 ⟨_, he₁, ite_eq_right h⟩)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem code_is_ok (c) : Code.Ok c := by

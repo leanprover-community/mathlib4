@@ -5,11 +5,9 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
+public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.Transport
-public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
-public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
 /-!
 # The category of comonoids in a monoidal category.
@@ -23,6 +21,7 @@ An oplax monoidal functor takes comonoid objects to comonoid objects.
 That is, an oplax monoidal functor `F : C ⥤ D` induces a functor `Comon C ⥤ Comon D`.
 
 ## TODO
+
 * Comonoid objects in `C` are "just"
   oplax monoidal functors from the trivial monoidal category to `C`.
 -/
@@ -36,7 +35,8 @@ open CategoryTheory MonoidalCategory
 namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 
-/-- A comonoid object internal to a monoidal category.
+/--
+A comonoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called a "coalgebra object".
 -/
@@ -92,7 +92,8 @@ instance (f : M ≅ N) [IsComonHom f.hom] : IsComonHom f.inv where
 instance (f : M ⟶ N) [IsComonHom f] [IsIso f] : IsComonHom (inv f) where
 
 variable (C) in
-/-- A comonoid object internal to a monoidal category.
+/--
+A comonoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called a "coalgebra object".
 -/
@@ -272,7 +273,7 @@ The contravariant functor turning comonoid objects into monoid objects in the op
 -/
 @[simps] def ComonToMonOpOp : Comon C ⥤ (Mon Cᵒᵖ)ᵒᵖ where
   obj A := op (ComonToMonOpOpObj A)
-  map := fun f => op <|
+  map := fun f => op
     { hom := f.hom.op
       isMonHom_hom.one_hom := by apply Quiver.Hom.unop_inj; simp
       isMonHom_hom.mul_hom := by apply Quiver.Hom.unop_inj; simp }
@@ -309,7 +310,6 @@ def MonOpOpToComon : (Mon Cᵒᵖ)ᵒᵖ ⥤ Comon C where
       isComonHom_hom.hom_counit := by apply Quiver.Hom.op_inj; simp
       isComonHom_hom.hom_comul := by apply Quiver.Hom.op_inj; simp [op_tensorHom] }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /--
 Comonoid objects are contravariantly equivalent to monoid objects in the opposite category.
@@ -425,7 +425,7 @@ attribute [local instance] obj.instComonObj
     Δ[F.obj X] = F.map Δ ≫ δ F _ _ :=
   rfl
 
-instance map.instIsComon_Hom
+instance map.instIsComonHom
     (F : C ⥤ D) [F.OplaxMonoidal]
     {X Y : C} [ComonObj X] [ComonObj Y] (f : X ⟶ Y) [IsComonHom f] :
     IsComonHom (F.map f) where
@@ -434,7 +434,8 @@ instance map.instIsComon_Hom
     dsimp
     rw [Category.assoc, δ_natural, ← F.map_comp_assoc, ← F.map_comp_assoc, hom_comul]
 
-/-- An oplax monoidal functor takes comonoid objects to comonoid objects.
+/--
+An oplax monoidal functor takes comonoid objects to comonoid objects.
 
 That is, an oplax monoidal functor `F : C ⥤ D` induces a functor `Comon C ⥤ Comon D`.
 -/

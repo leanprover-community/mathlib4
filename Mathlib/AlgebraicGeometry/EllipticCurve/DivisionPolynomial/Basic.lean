@@ -19,6 +19,7 @@ These are defined in terms of the auxiliary sequences for normalised elliptic di
 
 Let `W` be a Weierstrass curve over a commutative ring `R`. The sequence of `n`-division polynomials
 `ψₙ ∈ R[X, Y]` of `W` is the normalised EDS with initial values
+
 * `ψ₀ := 0`,
 * `ψ₁ := 1`,
 * `ψ₂ := 2Y + a₁X + a₃`,
@@ -26,6 +27,7 @@ Let `W` be a Weierstrass curve over a commutative ring `R`. The sequence of `n`-
 * `ψ₄ := ψ₂ ⬝ (2X⁶ + b₂X⁵ + 5b₄X⁴ + 10b₆X³ + 10b₈X² + (b₂b₈ - b₄b₆)X + (b₄b₈ - b₆²))`.
 
 Furthermore, define the associated sequences `φₙ, ωₙ ∈ R[X, Y]` by
+
 * `φₙ := Xψₙ² - ψₙ₊₁ ⬝ ψₙ₋₁`, and
 * `ωₙ := (ψ₂ₙ / ψₙ - ψₙ ⬝ (a₁φₙ + a₃ψₙ²)) / 2`.
 
@@ -41,6 +43,7 @@ Now, in the coordinate ring `R[W]`, note that `ψ₂²` is congruent to the poly
 `Ψ₂Sq := 4X³ + b₂X² + 2b₄X + b₆ ∈ R[X]`. As such, the recurrences of a normalised EDS show that
 `ψₙ / ψ₂` are congruent to certain polynomials in `R[W]`. In particular, define `preΨₙ ∈ R[X]` as
 the auxiliary sequence for a normalised EDS with extra parameter `Ψ₂Sq²` and initial values
+
 * `preΨ₀ := 0`,
 * `preΨ₁ := 1`,
 * `preΨ₂ := 1`,
@@ -48,10 +51,12 @@ the auxiliary sequence for a normalised EDS with extra parameter `Ψ₂Sq²` and
 * `preΨ₄ := ψ₄ / ψ₂`.
 
 The corresponding normalised EDS `Ψₙ ∈ R[X, Y]` is then given by
+
 * `Ψₙ := preΨₙ ⬝ ψ₂` if `n` is even, and
 * `Ψₙ := preΨₙ` if `n` is odd.
 
 Furthermore, define the associated sequences `ΨSqₙ, Φₙ ∈ R[X]` by
+
 * `ΨSqₙ := preΨₙ² ⬝ Ψ₂Sq` if `n` is even,
 * `ΨSqₙ := preΨₙ²` if `n` is odd,
 * `Φₙ := XΨSqₙ - preΨₙ₊₁ ⬝ preΨₙ₋₁` if `n` is even, and
@@ -273,12 +278,12 @@ lemma ΨSq_neg (n : ℤ) : W.ΨSq (-n) = W.ΨSq n := by
 lemma ΨSq_even (m : ℤ) : W.ΨSq (2 * m) =
     (W.preΨ (m - 1) ^ 2 * W.preΨ m * W.preΨ (m + 2) -
       W.preΨ (m - 2) * W.preΨ m * W.preΨ (m + 1) ^ 2) ^ 2 * W.Ψ₂Sq := by
-  rw [ΨSq, preΨ_even, if_pos <| even_two_mul m]
+  rw [ΨSq, preΨ_even, ite_eq_left <| even_two_mul m]
 
 lemma ΨSq_odd (m : ℤ) : W.ΨSq (2 * m + 1) =
     (W.preΨ (m + 2) * W.preΨ m ^ 3 * (if Even m then W.Ψ₂Sq ^ 2 else 1) -
       W.preΨ (m - 1) * W.preΨ (m + 1) ^ 3 * (if Even m then 1 else W.Ψ₂Sq ^ 2)) ^ 2 := by
-  rw [ΨSq, preΨ_odd, if_neg m.not_even_two_mul_add_one, mul_one]
+  rw [ΨSq, preΨ_odd, ite_eq_right m.not_even_two_mul_add_one, mul_one]
 
 end ΨSq
 
@@ -322,8 +327,8 @@ lemma Ψ_neg (n : ℤ) : W.Ψ (-n) = -W.Ψ n := by
 
 lemma Ψ_even (m : ℤ) : W.Ψ (2 * m) * W.ψ₂ =
     W.Ψ (m - 1) ^ 2 * W.Ψ m * W.Ψ (m + 2) - W.Ψ (m - 2) * W.Ψ m * W.Ψ (m + 1) ^ 2 := by
-  simp_rw [Ψ, preΨ_even, if_pos <| even_two_mul m, Int.even_add, Int.even_sub, even_two, iff_true,
-    Int.not_even_one, iff_false]
+  simp_rw [Ψ, preΨ_even, ite_eq_left <| even_two_mul m, Int.even_add, Int.even_sub, even_two,
+    iff_true, Int.not_even_one, iff_false]
   split_ifs <;> C_simp <;> ring1
 
 lemma Ψ_odd (m : ℤ) : W.Ψ (2 * m + 1) =
@@ -331,8 +336,8 @@ lemma Ψ_odd (m : ℤ) : W.Ψ (2 * m + 1) =
       W.toAffine.polynomial * (16 * W.toAffine.polynomial - 8 * W.ψ₂ ^ 2) *
         C (if Even m then W.preΨ (m + 2) * W.preΨ m ^ 3
             else -W.preΨ (m - 1) * W.preΨ (m + 1) ^ 3) := by
-  simp_rw [Ψ, preΨ_odd, if_neg m.not_even_two_mul_add_one, Int.even_add, Int.even_sub, even_two,
-    iff_true, Int.not_even_one, iff_false]
+  simp_rw [Ψ, preΨ_odd, ite_eq_right m.not_even_two_mul_add_one, Int.even_add, Int.even_sub,
+    even_two, iff_true, Int.not_even_one, iff_false]
   split_ifs <;> C_simp <;> rw [C_Ψ₂Sq] <;> ring1
 
 lemma Affine.CoordinateRing.mk_Ψ_sq (n : ℤ) : mk W (W.Ψ n) ^ 2 = mk W (C <| W.ΨSq n) := by
@@ -369,21 +374,21 @@ lemma Φ_one : W.Φ 1 = X := by
 
 @[simp]
 lemma Φ_two : W.Φ 2 = X ^ 4 - C W.b₄ * X ^ 2 - C (2 * W.b₆) * X - C W.b₈ := by
-  rw [show 2 = ((1 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_two, if_neg Nat.not_even_one, Ψ₂Sq,
-    preΨ'_three, preΨ'_one, if_neg Nat.not_even_one, Ψ₃]
+  rw [show 2 = ((1 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_two, ite_eq_right Nat.not_even_one, Ψ₂Sq,
+    preΨ'_three, preΨ'_one, ite_eq_right Nat.not_even_one, Ψ₃]
   C_simp
   ring1
 
 @[simp]
 lemma Φ_three : W.Φ 3 = X * W.Ψ₃ ^ 2 - W.preΨ₄ * W.Ψ₂Sq := by
-  rw [show 3 = ((2 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_three, if_pos <| by decide, mul_one,
-    preΨ'_four, preΨ'_two, mul_one, if_pos even_two]
+  rw [show 3 = ((2 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_three, ite_eq_left <| by decide, mul_one,
+    preΨ'_four, preΨ'_two, mul_one, ite_eq_left even_two]
 
 @[simp]
 lemma Φ_four : W.Φ 4 = X * W.preΨ₄ ^ 2 * W.Ψ₂Sq - W.Ψ₃ * (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) := by
-  rw [show 4 = ((3 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_four, if_neg <| by decide,
-    show 3 + 2 = 2 * 2 + 1 by rfl, preΨ'_odd, preΨ'_four, preΨ'_two, if_pos Even.zero, preΨ'_one,
-    preΨ'_three, if_pos Even.zero, if_neg <| by decide]
+  rw [show 4 = ((3 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, preΨ'_four, ite_eq_right <| by decide,
+    show 3 + 2 = 2 * 2 + 1 by rfl, preΨ'_odd, preΨ'_four, preΨ'_two, ite_eq_left Even.zero,
+    preΨ'_one, preΨ'_three, ite_eq_left Even.zero, ite_eq_right <| by decide]
   ring1
 
 @[simp]
