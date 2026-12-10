@@ -451,7 +451,7 @@ def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
     toFun := adjunction.homEquivToFun
     invFun := adjunction.homEquivInvFun
     left_inv _:= by cat_disch
-    right_inv _ := by cat_disch } , by cat_disch, by cat_disch⟩
+    right_inv _ := by cat_disch }, by cat_disch, by cat_disch⟩
 
 @[simp]
 lemma adjunction_unit_app_app_πToPresheafObj (F : Presheaf A X) (U : (Opens X)ᵒᵖ)
