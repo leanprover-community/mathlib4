@@ -248,6 +248,22 @@ theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] 
     LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors hA),
     Module.finrank_eq_card_basis (Pi.basisFun R m)]
 
+theorem rank_eq_natCard_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R]
+    [Fintype m] [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.rank = Nat.card m :=
+  (rank_of_det_mem_nonZeroDivisors hA).trans Fintype.card_eq_nat_card
+
+theorem cRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
+    {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.cRank = Fintype.card m := by
+  have hlt : A.cRank < ℵ₀ := (cRank_le_card_height A).trans_lt natCast_lt_aleph0
+  rw [← cast_toNat_of_lt_aleph0 hlt, cRank_toNat_eq_rank, rank_of_det_mem_nonZeroDivisors hA]
+
+theorem eRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
+    {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.eRank = ENat.card m := by
+  simp [← toENat_cRank, cRank_of_det_mem_nonZeroDivisors hA, ENat.card_eq_coe_fintype_card]
+
 theorem rank_of_det_ne_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype m] [DecidableEq m]
     {A : Matrix m m R} (h : A.det ≠ 0) : A.rank = Fintype.card m :=
   rank_of_det_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
