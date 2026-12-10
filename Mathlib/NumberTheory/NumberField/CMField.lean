@@ -5,11 +5,10 @@ Authors: Xavier Roblot
 -/
 module
 
-public import Mathlib.FieldTheory.Galois.Abelian
-public import Mathlib.FieldTheory.Galois.IsGaloisGroup
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
+
+import Mathlib.FieldTheory.Galois.IsGaloisGroup
 
 /-!
 # CM-extension of number fields
@@ -43,7 +42,7 @@ subfield `F` is (isomorphic to) the maximal real subfield `K⁺` of `K`.
 
 * `IsCyclotomicExtension.Rat.isCMField`: A nontrivial cyclotomic extension of `ℚ` is CM.
 
-## Implementation note
+## Implementation notes
 
 Most results are proved for the case of a CM field, that is `K` is totally complex quadratic
 extension of its totally real. These results live in the `NumberField.IsCMField` namespace. Some
@@ -51,7 +50,6 @@ results deal with the general case `K/F`, where `K` is totally complex, `F` is t
 `K` is a quadratic extension of `F`, and live in the `NumberField.CMExtension` namespace. Note that
 results for the general case can be deduced for the CM case by using the isomorphism
 `equivMaximalRealSubfield` between `F` and `K⁺` mentioned above.
-
 -/
 
 @[expose] public section
@@ -198,7 +196,7 @@ An element of `K` is fixed by the complex conjugation iff it lies in `K⁺`.
 @[simp]
 theorem complexConj_eq_self_iff (x : K) :
     complexConj K x = x ↔ x ∈ K⁺ := by
-  convert! (IntermediateField.mem_fixedField_iff (⊤ : Subgroup (K ≃ₐ[K⁺] K)) x).symm using 1
+  convert (IntermediateField.mem_fixedField_iff (⊤ : Subgroup (K ≃ₐ[K⁺] K)) x).symm using 1
   · rw [← zpowers_complexConj_eq_top, Subgroup.forall_mem_zpowers]
     exact (MulAction.mem_fixedBy_zpowers_iff_mem_fixedBy (g := (complexConj K))).symm
   · rw [IsGalois.fixedField_top, IntermediateField.mem_bot]
@@ -272,7 +270,7 @@ def realUnits : Subgroup (𝓞 K)ˣ := (Units.map (algebraMap (𝓞 K⁺) (𝓞 
 omit [IsCMField K] [CharZero K] in
 theorem mem_realUnits_iff (u : (𝓞 K)ˣ) :
     u ∈ realUnits K ↔ ∃ v : (𝓞 K⁺)ˣ, algebraMap (𝓞 K⁺) (𝓞 K) v = u := by
-  simp [realUnits, MonoidHom.mem_range, RingHom.toMonoidHom_eq_coe, Units.ext_iff]
+  simp [realUnits, RingHom.toMonoidHom_eq_coe, Units.ext_iff]
 
 theorem unitsComplexConj_eq_self_iff [Algebra.IsIntegral ℚ K] (u : (𝓞 K)ˣ) :
     unitsComplexConj K u = u ↔ u ∈ realUnits K := by
@@ -361,7 +359,7 @@ noncomputable abbrev indexRealUnits : ℕ := (realUnits K ⊔ torsion K).index
 theorem indexRealUnits_mul_eq :
     indexRealUnits K * (unitsMulComplexConjInv K).range.index = 2 := by
   rw [indexRealUnits, sup_comm]
-  convert! (Subgroup.index_map (torsion K) (unitsMulComplexConjInv K)).symm
+  convert (Subgroup.index_map (torsion K) (unitsMulComplexConjInv K)).symm
   · rw [unitsMulComplexConjInv_ker]
   · rw [map_unitsMulComplexConjInv_torsion, IsCyclic.index_powMonoidHom_range, Nat.gcd_eq_right]
     exact even_iff_two_dvd.mp (even_torsionOrder K)
@@ -433,7 +431,7 @@ theorem regOfFamily_realFunSystem :
     ← abs_mul, ← Matrix.det_mul_column, ← Matrix.det_reindex_self f, Matrix.reindex_apply]
   congr; ext i w
   rw [Matrix.submatrix_apply, Matrix.of_apply, Matrix.of_apply,
-    show f.symm w = (equivInfinitePlace K).symm w.1 by rfl,
+    show f.symm w = (equivInfinitePlace K).symm w.val by rfl,
     show algebraMap (𝓞 K) K _ = algebraMap K⁺ K _ by rfl, equivInfinitePlace_symm_apply]
   simp [f, g]
 

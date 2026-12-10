@@ -14,17 +14,20 @@ This file contains the construction of a simple graph on `α ⊕ β ⊕ γ` from
 `(a, b, c)` (with `a` in the first component, `b` in the second, `c` in the third).
 
 We call
+
 * `t : Finset (α × β × γ)` the set of *triangle indices* (its elements are not triangles within the
   graph but instead index them).
 * *explicit* a triangle of the constructed graph coming from a triangle index.
 * *accidental* a triangle of the constructed graph not coming from a triangle index.
 
 The two important properties of this construction are:
+
 * `SimpleGraph.TripartiteFromTriangles.ExplicitDisjoint`: Whether the explicit triangles are
   edge-disjoint.
 * `SimpleGraph.TripartiteFromTriangles.NoAccidental`: Whether all triangles are explicit.
 
 This construction shows up unrelatedly twice in the theory of Roth numbers:
+
 * The lower bound of the Ruzsa-Szemerédi problem: From a set `s` in a finite abelian group `G` of
   odd order, we construct a tripartite graph on `G ⊕ G ⊕ G`. The triangle indices are
   `(x, x + a, x + 2 * a)` for `x` any element and `a ∈ s`. The explicit triangles are always
@@ -159,7 +162,7 @@ lemma graph_triple ⦃x y z⦄ :
     ({in₀ a, in₁ b, in₂ c} : Finset (α ⊕ β ⊕ γ)) = {x, y, z} ∧ (graph t).Adj (in₀ a) (in₁ b) ∧
       (graph t).Adj (in₀ a) (in₂ c) ∧ (graph t).Adj (in₁ b) (in₂ c) := by
   rintro (_ | _ | _) (_ | _ | _) (_ | _ | _) <;>
-    refine ⟨_, _, _, by ext; simp only [Finset.mem_insert, Finset.mem_singleton]; try tauto,
+    refine ⟨_, _, _, by ext; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto,
       ?_, ?_, ?_⟩ <;> constructor <;> assumption
 
 /-- The map that turns a triangle index into an explicit triangle. -/
@@ -247,7 +250,7 @@ lemma locallyLinear [ExplicitDisjoint t] [NoAccidental t] : (graph t).LocallyLin
   classical
   refine ⟨?_, fun x y hxy ↦ ?_⟩
   · unfold EdgeDisjointTriangles
-    convert! map_toTriangle_disjoint t
+    convert map_toTriangle_disjoint t
     rw [cliqueSet_eq_image, coe_map]
   · obtain ⟨z, hz, hxy⟩ := exists_mem_toTriangle hxy
     exact ⟨_, toTriangle_is3Clique hz, hxy⟩

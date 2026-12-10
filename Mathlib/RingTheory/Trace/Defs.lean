@@ -5,7 +5,6 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Trace
 
@@ -40,11 +39,9 @@ For now, the definitions assume `S` is commutative, so the choice doesn't matter
 ## References
 
 * https://en.wikipedia.org/wiki/Field_trace
-
 -/
 
 @[expose] public section
-
 
 universe w
 
@@ -95,7 +92,6 @@ theorem trace_algebraMap_of_basis (b : Basis ι R S) (x : R) :
   rw [trace_apply, LinearMap.trace_eq_matrix_trace R b, Matrix.trace]
   convert! Finset.sum_const x
   simp [-coe_lmul_eq_mul]
-
 
 /-- The trace map from `R` to itself is the identity map. -/
 @[simp] theorem trace_self : trace R R = LinearMap.id := by

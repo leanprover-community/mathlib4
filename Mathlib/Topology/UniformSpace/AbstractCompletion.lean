@@ -5,8 +5,10 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.Topology.UniformSpace.Equiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Abstract theory of Hausdorff completions of uniform spaces
@@ -46,7 +48,6 @@ uniform spaces, completion, universal property
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -289,7 +290,6 @@ theorem uniformContinuous_compareEquiv : UniformContinuous (pkg.compareEquiv pkg
 @[fun_prop]
 theorem uniformContinuous_compareEquiv_symm : UniformContinuous (pkg.compareEquiv pkg').symm :=
   pkg'.uniformContinuous_compare pkg
-
 
 open scoped Topology
 

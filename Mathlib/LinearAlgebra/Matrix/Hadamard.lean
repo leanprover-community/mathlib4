@@ -6,7 +6,6 @@ Authors: Lu-Ming Zhang
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.Data.Matrix.Basic
 
 /-!
 # Hadamard product of matrices
@@ -33,7 +32,6 @@ hadamard product, hadamard
 -/
 
 @[expose] public section
-
 
 variable {α m n R : Type*}
 

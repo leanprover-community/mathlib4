@@ -6,7 +6,6 @@ Authors: Frédéric Dupuis
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.Normed.Group.NullSubmodule
 public import Mathlib.Topology.Algebra.Module.PerfectPairing
 
@@ -26,11 +25,10 @@ For a bounded sesquilinear form `B : E →L⋆[𝕜] E →L[𝕜] 𝕜`,
 we define a map `InnerProductSpace.continuousLinearMapOfBilin B : E →L[𝕜] E`,
 given by substituting `E →L[𝕜] 𝕜` with `E` using `toDual`.
 
-
 ## References
 
-* [M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*]
-  [EinsiedlerWard2017]
+* [M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and
+  Applications*][EinsiedlerWard2017]
 
 ## Tags
 

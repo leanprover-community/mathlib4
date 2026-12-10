@@ -6,7 +6,6 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Finset.Pi
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -62,9 +61,6 @@ theorem piFinset_empty [Nonempty α] : piFinset (fun _ => ∅ : ∀ i, Finset (�
 
 @[simp]
 lemma piFinset_nonempty : (piFinset s).Nonempty ↔ ∀ a, (s a).Nonempty := by simp [piFinset]
-
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-alias ⟨_, Aesop.piFinset_nonempty_of_forall_nonempty⟩ := piFinset_nonempty
 
 lemma _root_.Finset.Nonempty.piFinset_const {ι : Type*} [Fintype ι] [DecidableEq ι] {s : Finset β}
     (hs : s.Nonempty) : (piFinset fun _ : ι ↦ s).Nonempty := piFinset_nonempty.2 fun _ ↦ hs
@@ -154,7 +150,7 @@ noncomputable instance _root_.Function.Embedding.fintype {α β} [Fintype α] [F
 instance RelHom.instFintype {α β} [Fintype α] [Fintype β] [DecidableEq α] {r : α → α → Prop}
     {s : β → β → Prop} [DecidableRel r] [DecidableRel s] : Fintype (r →r s) :=
   Fintype.ofEquiv {f : α → β // ∀ {x y}, r x y → s (f x) (f y)} <| Equiv.mk
-    (fun f ↦ ⟨f.1, f.2⟩) (fun f ↦ ⟨f.1, f.2⟩) (fun _ ↦ rfl) (fun _ ↦ rfl)
+    (fun f ↦ ⟨f.val, f.property⟩) (fun f ↦ ⟨f.toFun, f.map_rel'⟩) (fun _ ↦ rfl) (fun _ ↦ rfl)
 
 noncomputable instance RelEmbedding.instFintype {α β} [Fintype α] [Fintype β]
     {r : α → α → Prop} {s : β → β → Prop} : Fintype (r ↪r s) :=
@@ -189,7 +185,6 @@ Every constructor here should have a corresponding `Fintype` instance in the pre
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 

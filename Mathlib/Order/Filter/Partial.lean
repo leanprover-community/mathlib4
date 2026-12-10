@@ -5,8 +5,8 @@ Authors: Jeremy Avigad
 -/
 module
 
-public import Mathlib.Order.Filter.Tendsto
 public import Mathlib.Data.PFun
+public import Mathlib.Order.Filter.Tendsto
 
 /-!
 # `Tendsto` for relations and partial functions
@@ -44,7 +44,6 @@ cases of the definitions for relations.
 
 @[expose] public section
 
-
 universe u v w
 
 namespace Filter
@@ -55,7 +54,6 @@ open Filter
 
 /-! ### Relations -/
 
-
 /-- The forward map of a filter under a relation. Generalization of `Filter.map` to relations. Note
 that `Rel.core` generalizes `Set.preimage`. -/
 def rmap (r : SetRel α β) (l : Filter α) : Filter β where
@@ -64,7 +62,7 @@ def rmap (r : SetRel α β) (l : Filter α) : Filter β where
   sets_of_superset hs st := mem_of_superset hs (SetRel.core_mono st)
   inter_sets hs ht := by
     simp only [Set.mem_ofPred_eq]
-    convert! inter_mem hs ht
+    convert inter_mem hs ht
     rw [← SetRel.core_inter]
 
 theorem rmap_sets (r : SetRel α β) (l : Filter α) : (l.rmap r).sets = r.core ⁻¹' l.sets :=
@@ -192,7 +190,6 @@ theorem tendsto_iff_rtendsto' (l₁ : Filter α) (l₂ : Filter β) (f : α → 
   simp [tendsto_def, Function.graph, rtendsto'_def, SetRel.preimage, Set.preimage]
 
 /-! ### Partial functions -/
-
 
 /-- The forward map of a filter under a partial function. Generalization of `Filter.map` to partial
 functions. -/

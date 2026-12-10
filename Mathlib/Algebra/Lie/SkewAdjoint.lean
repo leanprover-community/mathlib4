@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Matrix
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
-public import Mathlib.Tactic.NoncommRing
+
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Lie algebras of skew-adjoint endomorphisms of a bilinear form
@@ -33,7 +34,6 @@ lie algebra, skew-adjoint, bilinear form
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 

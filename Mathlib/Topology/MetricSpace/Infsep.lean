@@ -22,13 +22,12 @@ space.
 All lemmas and definitions are in the `Set` namespace to give access to dot notation.
 
 ## Main definitions
+
 * `Set.einfsep`: Extended infimum separation of a set.
 * `Set.infsep`: Infimum separation of a set (when in a pseudometric space).
-
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 
@@ -177,7 +176,7 @@ variable [PseudoEMetricSpace α] {x y z : α} {s : Set α}
 
 theorem einfsep_pair (hxy : x ≠ y) : ({x, y} : Set α).einfsep = edist x y := by
   nth_rw 1 [← min_self (edist x y)]
-  convert! einfsep_pair_eq_inf hxy using 2
+  convert einfsep_pair_eq_inf hxy using 2
   rw [edist_comm]
 
 theorem einfsep_insert : einfsep (insert x s) =

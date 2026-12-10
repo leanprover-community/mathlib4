@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Defs
-public import Mathlib.Tactic.TautoSet
 
 /-!
 # Compact separated uniform spaces
@@ -38,7 +37,6 @@ variable {γ : Type*}
 /-!
 ### Uniformity on compact spaces
 -/
-
 
 /-- The unique uniform structure inducing a given compact topological structure. -/
 @[instance_reducible]

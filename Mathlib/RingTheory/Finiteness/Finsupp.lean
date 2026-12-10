@@ -9,13 +9,10 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
 public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.LinearAlgebra.BilinearMap
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
 # Finiteness of (sub)modules and finitely supported functions
-
 -/
 
 public section
@@ -193,13 +190,13 @@ instance moduleFinite : Module.Finite R S[M] := .equiv <| .symm <| coeffLinearEq
 
 end MonoidAlgebra
 
-namespace FreeAbelianGroup
+namespace FreeAddCommGroup
 variable {σ : Type*} [Finite σ]
 
-instance : Module.Finite ℤ (FreeAbelianGroup σ) :=
-  .of_surjective _ (FreeAbelianGroup.equivFinsupp σ).toIntLinearEquiv.symm.surjective
+instance : Module.Finite ℤ (FreeAddCommGroup σ) :=
+  .of_surjective _ (FreeAddCommGroup.equivFinsupp σ).toIntLinearEquiv.symm.surjective
 
-instance : AddMonoid.FG (FreeAbelianGroup σ) := by
-  rw [← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]; infer_instance
+instance : IsAddFG (FreeAddCommGroup σ) := by
+  rw [← Module.Finite.iff_addGroup_fg]; infer_instance
 
-end FreeAbelianGroup
+end FreeAddCommGroup

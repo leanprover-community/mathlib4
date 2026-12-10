@@ -6,11 +6,10 @@ Authors: María Inés de Frutos-Fernández
 module
 
 public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
-public import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 public import Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
+import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 
 /-!
 # Basis.norm
@@ -20,10 +19,12 @@ with a nonarchimedean power-multiplicative norm and `L/K` is a finite extension,
 at least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`.
 
 ## Main Definitions
+
 * `Basis.norm` : the function sending an element `x : L` to the maximum of the norms of its
   coefficients with respect to the `K`-basis `B` of `L`.
 
 ## Main Results
+
 * `norm_mul_le_const_mul_norm` : For any `K`-basis of `L`, `B.norm` is bounded with respect to
   multiplication. That is, `∃ (c : ℝ), c > 0` such that
   ` ∀ (x y : L), B.norm (x * y) ≤ c * B.norm x * B.norm y`.
@@ -33,6 +34,7 @@ at least one power-multiplicative `K`-algebra norm on `L` extending the norm on 
   [BGR, Lemma 3.2.1./3].
 
 ## References
+
 * [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
 
 ## Tags
@@ -126,12 +128,12 @@ theorem norm_mul_le_const_mul_norm {i : ι} (hBi : B i = (1 : L))
     apply le_trans hk
     -- We use the above property again.
     obtain ⟨k', hk'⟩ : ∃ (k' : ι),
-        ‖∑ j : ι, B.repr y j • B.repr (B k * B j) ixy‖ ≤
+        ‖∑ j : ι, B.repr y j * B.repr (B k * B j) ixy‖ ≤
           ‖B.repr y k' • B.repr (B k * B k') ixy‖ := by
       obtain ⟨k, hk0, hk⟩ := hna'.finset_image_add _ (univ : Finset ι)
         (map_zero_le (NormedField.toMulRingNorm K))
       exact ⟨k, hk⟩
-    apply le_trans (mul_le_mul_of_nonneg_left hk' (norm_nonneg _))
+    grw [hk']
     -- Now an easy computation leads to the desired conclusion.
     rw [norm_smul, mul_assoc, mul_comm (B.norm (B c.fst * B c.snd)), ← mul_assoc]
     exact mul_le_mul (mul_le_mul (B.norm_repr_le_norm _) (B.norm_repr_le_norm _)

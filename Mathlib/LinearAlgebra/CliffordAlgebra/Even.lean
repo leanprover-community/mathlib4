@@ -6,7 +6,6 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 
 /-!
 # The universal property of the even subalgebra
@@ -35,7 +34,6 @@ choosing `S` to itself be a submodule of morphisms.
 -/
 
 @[expose] public section
-
 
 namespace CliffordAlgebra
 
@@ -141,7 +139,7 @@ private def fFold : M →ₗ[R] A × S f →ₗ[R] A × S f :=
         don't have any prod or subtype combinators to deal with n-linear maps of this degree.
         ```lean
         (LinearMap.lcomp R _ (Algebra.lmul R A).to_linear_map.flip).comp <|
-          (LinearMap.llcomp R M A A).flip.comp f.flip : M →ₗ[R] A →ₗ[R] M →ₗ[R] A)
+          (LinearMap.llcomp R M A A).flip.comp f.flip : M →ₗ[R] A →ₗ[R] M →ₗ[R] A
         ```
         -/
       (acc.2.val m,
@@ -212,14 +210,14 @@ theorem aux_ι (m₁ m₂ : M) : aux f ((even.ι Q).bilin m₁ m₂) = f.bilin m
 @[simp]
 theorem aux_algebraMap (r) :
     aux f (algebraMap R (even Q) r) = algebraMap R A r :=
-  (congr_arg Prod.fst (foldr_algebraMap _ _ _ _ _)).trans (Algebra.algebraMap_eq_smul_one r).symm
+  (congr_arg Prod.fst (foldr_algebraMap ..)).trans (Algebra.algebraMap_eq_smul_one r).symm
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem aux_mul (x y : even Q) : aux f (x * y) = aux f x * aux f y := by
   obtain ⟨x, x_property⟩ := x
   cases y
-  refine (congr_arg Prod.fst (foldr_mul _ _ _ _ _ _)).trans ?_
+  refine (congr_arg Prod.fst (foldr_mul ..)).trans ?_
   dsimp only
   induction x, x_property using even_induction Q with
   | algebraMap r =>

@@ -6,7 +6,6 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.Nilpotent
-public import Mathlib.Algebra.Lie.Normalizer
 
 /-!
 # Cartan subalgebras
@@ -26,7 +25,6 @@ lie subalgebra, normalizer, idealizer, cartan subalgebra
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
