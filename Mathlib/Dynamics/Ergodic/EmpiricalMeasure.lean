@@ -276,9 +276,9 @@ theorem tendstoUniformlyOn_birkhoffAverage [TopologicalSpace X] [BorelSpace X] [
     have H : ν.map ι = μ := by
       apply h
       · exact MeasurePreserving.of_semiconj (f := ι)
-          (Measurable.measurePreserving measurable_subtype_coe ν) hνmap hsemi hfmeas
+          (Measurable.measurePreserving measurable_subtypeVal ν) hνmap hsemi hfmeas
       · have : (ν.map ι).InnerRegular :=
-          Measure.InnerRegular.map_of_continuous continuous_subtype_val
+          Measure.InnerRegular.map_of_continuous continuous_subtypeVal
         infer_instance
       · infer_instance
       · refine Measure.support_subset_of_isClosed hcomp.isClosed ?_
@@ -286,7 +286,7 @@ theorem tendstoUniformlyOn_birkhoffAverage [TopologicalSpace X] [BorelSpace X] [
         apply MeasureTheory.ae_map_mem_range ?_ (by fun_prop)
         rw [← ιrange]
         exact hcomp.measurableSet
-    have : MeasurableEmbedding ι := MeasurableEmbedding.subtype_coe hcomp.measurableSet
+    have : MeasurableEmbedding ι := MeasurableEmbedding.subtypeVal hcomp.measurableSet
     simp [μK, ← H, this.comap_map]
   -- use unique ergodicity on `K` to obtain uniform convergence there
   have L : TendstoUniformly (birkhoffAverage ℝ fK (g ∘ ι)) (fun _ ↦ ∫ y, g (ι y) ∂μK) atTop := by
