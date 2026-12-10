@@ -45,7 +45,7 @@ non-Riemann filter (e.g., Henstock-Kurzweil and McShane).
 
 ## Notation
 
-- `ℝⁿ`: local notation for `ι → ℝ`
+* `ℝⁿ`: local notation for `ι → ℝ`
 
 ## Tags
 

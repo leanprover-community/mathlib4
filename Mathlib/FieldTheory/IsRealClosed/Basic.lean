@@ -31,7 +31,7 @@ TODO (Artie Khovanov) : real algebraic numbers, hyperreals form a real closed fi
 
 ## Main Definitions
 
-- `IsRealClosed R` is the typeclass saying `R` is a real closed field.
+* `IsRealClosed R` is the typeclass saying `R` is a real closed field.
 
 ## Tags
 

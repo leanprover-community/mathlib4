@@ -30,9 +30,9 @@ For an example, refer to `IntFractPair.stream`.
 
 ## Main definitions
 
-- `GenContFract.IntFractPair.stream`: computes the stream of integer and fractional parts of a given
+* `GenContFract.IntFractPair.stream`: computes the stream of integer and fractional parts of a given
   value as described in the summary.
-- `GenContFract.of`: computes the generalised continued fraction of a value `v`.
+* `GenContFract.of`: computes the generalised continued fraction of a value `v`.
   In fact, it computes a regular continued fraction that terminates if and only if `v` is rational.
 
 ## Implementation notes

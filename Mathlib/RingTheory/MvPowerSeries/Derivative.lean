@@ -20,18 +20,18 @@ See also `PowerSeries.derivative` for the univariate setting.
 
 ## Main definitions
 
-- `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
+* `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
 
 ## Main results
 
-- `MvPowerSeries.coeff_pderiv`: coefficient formula
+* `MvPowerSeries.coeff_pderiv`: coefficient formula
   `coeff n (pderiv R i f) = coeff (n + single i 1) f * (n i + 1)`.
-- `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
-- `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
-- `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
+* `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
+* `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
+* `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
   derivatives.
-- `MvPowerSeries.pderiv_pow`: power rule.
-- `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
+* `MvPowerSeries.pderiv_pow`: power rule.
+* `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
 -/
 
 @[expose] public section

@@ -38,9 +38,9 @@ is defined as `m.toFinsupp.multinomial`.
 As an example, one has `Multiset.multinomial {1, 2, 2} = 30`,
 while `Multiset.countPerms {1, 2, 2} = 3`.
 
-- `Multiset.multinomial_cons` proves that
+* `Multiset.multinomial_cons` proves that
   `(x ::ₘ m).multinomial = Nat.choose (x + m.sum) x * m.multinomial`
-- `Multiset.multinomial_add` proves that
+* `Multiset.multinomial_add` proves that
   `(m + m').multinomial = Nat.choose (m + m').sum m.sum * m.multinomial * m'.multinomial`
 
 ## Implementation note for `Multiset.multinomial`.
