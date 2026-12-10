@@ -27,10 +27,6 @@ def Nat.toHexDigits (n : Nat) : Nat → (res : String := "") → String
     Nat.toHexDigits n len <|
       s.push (Nat.digitChar (b >>> 4).toNat) |>.push (Nat.digitChar (b &&& 15).toNat)
 
-/-- Format hash as hex digit with extension `.ltar` -/
-def UInt64.asLTar (n : UInt64) : String :=
-  s!"{Nat.toHexDigits n.toNat 8}.ltar"
-
 /-- Parse a single hex digit character to its numeric value. -/
 def Char.hexDigitToNat? (c : Char) : Option Nat :=
   if '0' ≤ c ∧ c ≤ '9' then some (c.toNat - '0'.toNat)
