@@ -6,9 +6,9 @@ Authors: María Inés de Frutos-Fernández, Xavier Généreux
 module
 
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
-public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 public import Mathlib.RingTheory.Valuation.Quotient
+public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 
 /-! # Valuations on a quotient ring and its fraction field
 
@@ -117,7 +117,7 @@ lemma onQuotSuppExtend_isRankOneDiscrete [hv : IsRankOneDiscrete v] :
       fun ⟨x, y, hx0, hy0, h⟩ ↦ ?_⟩
     · rw [h]
       ext
-      simp [valueGroup.mk_eq_div _]
+      simp
     obtain ⟨nx, dx, hdx0, hx⟩ := IsFractionRing.div_surjective (R ⧸ vr.supp) x
     obtain ⟨ny, dy, hdy0, hy⟩ := IsFractionRing.div_surjective (R ⧸ vr.supp) y
     simp only [← hx, map_div₀, onQuotSuppExtend_algebraMap',  div_eq_zero_iff, not_or, ← hy]
