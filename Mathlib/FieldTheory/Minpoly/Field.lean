@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal polynomials on an algebra over a field
 
@@ -17,7 +20,6 @@ are irreducible, and uniquely determined by their defining property.
 -/
 
 @[expose] public section
-
 
 open Polynomial Set Function minpoly
 
@@ -125,9 +127,9 @@ theorem map_algebraMap {F E A : Type*} [Field F] [Field E] [CommRing A]
 stronger assumptions on `B`. -/
 @[simp]
 lemma ker_aeval_eq_span_minpoly :
-    RingHom.ker (Polynomial.aeval x) = A[X] ∙ minpoly A x := by
+    RingHom.ker (RingHomClass.toRingHom <| Polynomial.aeval x) = A[X] ∙ minpoly A x := by
   ext p
-  simp_rw [RingHom.mem_ker, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
+  simp_rw [RingHom.mem_ker, RingHom.coe_coe, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
     dvd_iff_exists_eq_mul_left, smul_eq_mul, eq_comm (a := p)]
 
 variable {A x}
@@ -231,7 +233,7 @@ variable (F E K : Type*) [Field F] [Ring E] [CommRing K] [IsDomain K] [Algebra F
 /-- Function from `Hom_K(E,L)` to pi type Π (x : basis), roots of min poly of x -/
 def rootsOfMinPolyPiType (φ : E →ₐ[F] K)
     (x : range (Module.finBasis F E : _ → E)) :
-    { l : K // l ∈ (minpoly F x.1).aroots K } :=
+    { l : K // l ∈ (minpoly F x.val).aroots K } :=
   ⟨φ x, by
     rw [mem_roots_map (minpoly.ne_zero_of_finite F x.val),
       ← aeval_def, aeval_algHom_apply, minpoly.aeval, map_zero]⟩

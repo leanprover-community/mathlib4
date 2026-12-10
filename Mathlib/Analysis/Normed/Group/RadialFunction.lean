@@ -31,7 +31,7 @@ variable {D E F : Type*}
 
 namespace Function
 
-/-- A function on a space with a norm is *radial* if it factors through the norm. -/
+/-- A function on a space with a norm is _radial_ if it factors through the norm. -/
 @[fun_prop]
 def IsRadial [Norm E] (f : E → F) : Prop := f.FactorsThrough (‖·‖ : E → ℝ)
 

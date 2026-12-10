@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
@@ -17,8 +19,8 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 (with respect to `m`): we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`.
 
 * `MonomialOrder.div hb f` furnishes
-  - a finitely supported family `g : ι →₀ MvPolynomial σ R`
-  - and a “remainder” `r : MvPolynomial σ R`
+  * a finitely supported family `g : ι →₀ MvPolynomial σ R`
+  * and a “remainder” `r : MvPolynomial σ R`
     such that the three properties hold:
     1. One has `f = ∑ (g i) * (b i) + r`
     2. For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
@@ -28,16 +30,14 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 The proof is done by induction, using two standard constructions
 
 * `MonomialOrder.subLTerm f` deletes the leading term of a polynomial `f`
-
 * `MonomialOrder.reduce hb f` subtracts from `f` the appropriate multiple of `b : MvPolynomial σ R`,
   provided `IsUnit (m.leadingCoeff b)`.
-
 * `MonomialOrder.div_set` is the variant of `MonomialOrder.div` for a set of polynomials.
-
 * `MonomialOrder.div_single` is the variant of `MonomialOrder.div` for a single polynomial.
 
+## References
 
-## Reference : [Becker-Weispfenning1993]
+[Becker-Weispfenning1993]
 -/
 
 @[expose] public section
@@ -98,7 +98,7 @@ theorem degree_reduce_lt {f b : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff 
       apply hf
       simp [hf0]
   have H' : (m.reduce hb f).coeff (m.degree f) = 0 := by
-    simp only [reduce, coeff_sub, sub_eq_zero]
+    simp only [reduce, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero]
     nth_rewrite 3 [H]
     rw [coeff_mul_of_degree_add (m := m), leadingCoeff_monomial, mul_comm, ← mul_assoc,
       IsUnit.mul_val_inv, one_mul, ← leadingCoeff]
@@ -245,10 +245,22 @@ theorem div_single {b : MvPolynomial σ R}
   simp only [Set.mem_singleton_iff, forall_eq] at h2
   simp only at h1
   refine ⟨q, r, ?_, h1, h2⟩
-  rw [hgr]
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id_eq, smul_eq_mul, add_left_inj]
-  rw [Finsupp.sum_eq_single ⟨b, by simp⟩ _ (by simp)]
-  simp +contextual
+  simp [Finsupp.linearCombination, Finsupp.sum_eq_single (⟨b, by simp⟩ : ({b} : Set _)), q, hgr]
+
+theorem div_single_of_isWeightedHomogeneous {M : Type*} [AddCommMonoid M] [PartialOrder M]
+    [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {w : σ → M} {i n : M}
+    {b f : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff b)) (hbi : b.IsWeightedHomogeneous w i)
+    (hf : f.IsWeightedHomogeneous w n) (hin : i ≤ n) :
+    ∃ g r : MvPolynomial σ R, g.IsWeightedHomogeneous w (n - i) ∧ r.IsWeightedHomogeneous w n ∧
+      f = g * b + r ∧ ∀ c ∈ r.support, ¬m.degree b ≤ c := by
+  classical
+  obtain ⟨g, r, hgr, -, hr⟩ := m.div_single hb f
+  apply_fun weightedHomogeneousComponent w n at hgr
+  rw [hf.weightedHomogeneousComponent_same, map_add,
+    weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right hbi hin] at hgr
+  refine ⟨_, _, weightedHomogeneousComponent_isWeightedHomogeneous (n - i) g,
+    weightedHomogeneousComponent_isWeightedHomogeneous n r, hgr, fun c hc ↦ ?_⟩
+  rw [support_weightedHomogeneousComponent, Finset.mem_filter] at hc
+  exact hr c hc.1
 
 end MonomialOrder

@@ -16,10 +16,8 @@ If `f : Module.Dual R V` and `Algebra R A`, then
 
 * `Module.Dual.baseChange A f` is the element
   of `Module.Dual A (A ⊗[R] V)` deduced by base change.
-
 * `Module.Dual.baseChangeHom` is the `R`-linear map
   given by `Module.Dual.baseChange`.
-
 * `IsBaseChange.dual` : for finite free modules, taking dual commutes with base change.
 -/
 
@@ -115,7 +113,7 @@ noncomputable def toDualBaseChange :
     this ▸ LinearEquiv.bijective _
   ext f w
   simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, LinearEquiv.trans_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply]
   induction w using ibc.inductionOn with
   | tmul v =>
     simp only [toDualBaseChangeAux_tmul, one_mul]

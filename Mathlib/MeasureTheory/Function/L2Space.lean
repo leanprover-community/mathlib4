@@ -168,7 +168,8 @@ theorem mem_L1_inner (f g : α →₂[μ] E) :
     AEEqFun.mk (fun x => ⟪f x, g x⟫)
         ((Lp.aestronglyMeasurable f).inner (Lp.aestronglyMeasurable g)) ∈
       Lp 𝕜 1 μ := by
-  simp_rw [mem_Lp_iff_eLpNorm_lt_top, eLpNorm_aeeqFun]; exact eLpNorm_inner_lt_top f g
+  simp_rw [mem_Lp_iff_eLpNorm_lt_top_of_pos zero_lt_one, eLpNorm_aeeqFun]
+  exact eLpNorm_inner_lt_top f g
 
 theorem integrable_inner (f g : α →₂[μ] E) : Integrable (fun x : α => ⟪f x, g x⟫) μ :=
   (integrable_congr
@@ -251,7 +252,7 @@ lemma real_inner_indicatorConstLp_one_indicatorConstLp_one
     ⟪indicatorConstLp 2 hs hμs (1 : ℝ), indicatorConstLp 2 ht hμt (1 : ℝ)⟫_ℝ = μ.real (s ∩ t) := by
   simp [inner_indicatorConstLp_indicatorConstLp]
 
-lemma _root_.MeasureTheory.posSemidef_matrix_measure_inter {ι : Type*} [Finite ι] {s : ι → (Set α)}
+lemma _root_.MeasureTheory.posSemidef_matrix_measure_inter {ι : Type*} {s : ι → (Set α)}
     (mv : ∀ j, MeasurableSet (s j)) (hv : ∀ j, μ (s j) ≠ ∞ := by finiteness) :
     Matrix.PosSemidef (Matrix.of fun i j : ι ↦ μ.real (s i ∩ s j)) := by
   simp only [mv, ne_eq, hv, not_false_eq_true,

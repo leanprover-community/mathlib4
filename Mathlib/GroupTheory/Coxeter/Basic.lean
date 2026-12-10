@@ -39,7 +39,7 @@ product $s_{i_1} \cdots s_{i_\ell} \in W$ (`CoxeterSystem.wordProd`). Every elem
 product of some word (`CoxeterSystem.wordProd_surjective`). The words that alternate between two
 elements of $B$ (`CoxeterSystem.alternatingWord`) are particularly important.
 
-## Implementation details
+## Implementation notes
 
 Much of the literature on Coxeter groups conflates the set $S = \{s_i : i \in B\} \subseteq W$ of
 simple reflections with the set $B$ that indexes the simple reflections. This is usually permissible
@@ -63,7 +63,6 @@ reflections unless necessary; instead, we state our results in terms of $B$ wher
 
 * [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] chapter IV
   pages 4--5, 13--15
-
 * [J. Baez, *Coxeter and Dynkin Diagrams*](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 
 ## TODO
@@ -245,6 +244,7 @@ theorem subgroupClosure_range_simple : Subgroup.closure (range cs.simple) = ⊤ 
 @[deprecated (since := "2026-11-08")]
 alias subgroup_closure_range_simple := subgroupClosure_range_simple
 
+open scoped Pointwise in
 /-- The simple reflections of `W` generate `W` as a monoid. -/
 theorem submonoidClosure_range_simple : Submonoid.closure (range cs.simple) = ⊤ := by
   have : range cs.simple = range cs.simple ∪ (range cs.simple)⁻¹ := by
