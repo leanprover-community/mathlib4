@@ -112,7 +112,7 @@ theorem expand_eq_C {p : ℕ} (hp : 0 < p) {f : MvPolynomial σ R} {r : R} :
 
 theorem expand_aeval [Algebra R S] (f : σ → MvPolynomial τ S) (φ : MvPolynomial σ R) :
     expand p (aeval f φ) = aeval (fun i ↦ expand p (f i)) φ := by
-  rw [← AlgHom.restrictScalars_apply R, ← AlgHom.comp_apply]
+  rw [← AlgHom.restrictScalars_apply R (expand p), ← AlgHom.comp_apply]
   congr
   ext1 i
   simp
