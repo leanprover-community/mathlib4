@@ -1472,6 +1472,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `Unit`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `Unit` among local instances.
 [Elab.DiffGeo.MDiff] 💥️ Manifold
+  [Elab.DiffGeo.MDiff] `Unit` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `ChartedSpace` structure on `Unit` among local instances, and `Unit` is not the charted space of some type in the local context either.
