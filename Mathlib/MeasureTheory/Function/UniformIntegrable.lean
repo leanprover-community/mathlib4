@@ -82,7 +82,7 @@ structure UniformIntegrable (f : ι → α → β) (p : ℝ≥0∞) (μ : Measur
 /-- A family of functions has `UnifLpTail` if the `inhmgELpNorm` carried by the tail subsets
 `{ x | M ≤ ‖f i x‖ₑ }` decays uniformly to `0`. -/
 def UnifLpTail (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
-  Tendsto (fun M ↦ ⨆ (i : ι), inhmgELpNorm (f i) p (μ.restrict { x | M ≤ ‖f i x‖ₑ })) (𝓝 ∞) (𝓝 0)
+  Tendsto (fun M ↦ ⨆ i, inhmgELpNorm (f i) p (μ.restrict { x | M ≤ ‖f i x‖ₑ })) (𝓝 ∞) (𝓝 0)
 
 /-! ### Basic properties -/
 
@@ -92,8 +92,8 @@ theorem unifIntegrable_iff_tendsto :
     UnifIntegrable f p μ ↔ Tendsto (fun ε ↦ ⨆ (i : ι) (s : Set α) (_ : MeasurableSet s)
       (_ : μ s ≤ ε), eLpNorm (f i) p (μ.restrict s)) (𝓝 0) (𝓝 0) := by
   rw [UnifIntegrable]
-  congrm Tendsto (fun ε ↦ ⨆ i, ?_) _ _
-  refine le_antisymm (iSup₂_le fun s hsμ ↦ ?_) (iSup₂_le_iSup _ _)
+  congrm Tendsto (fun ε ↦ ⨆ i, ?_) ..
+  refine le_antisymm (iSup₂_le fun s hsμ ↦ ?_) (iSup₂_le_iSup ..)
   obtain ⟨t, hst, ht, hμt⟩ : ∃ t, s ⊆ t ∧ MeasurableSet t ∧ μ t = μ s :=
     exists_measurable_superset μ s
   grw [← le_iSup₂ t ht, ← le_iSup _ (hμt ▸ hsμ), eLpNorm_mono_measure _ (μ.restrict_mono_set hst)]
@@ -168,7 +168,8 @@ protected theorem ae_mono (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hg : Unif
 
 protected theorem ae_eq (hf : UnifIntegrable f p μ) (hfg : ∀ i, f i =ᵐ[μ] g i) :
     UnifIntegrable g p μ := by
-  refine hf.congr fun M ↦ iSup_congr fun i ↦ biSup_congr fun s _ ↦ ?_
+  refine hf.congr fun M ↦ ?_
+  congrm ⨆ i, ⨆ s, ⨆ _, ?_
   exact eLpNorm_congr_ae ((hfg i).filter_mono ae_restrict_le)
 
 /-- Uniform integrability is preserved by restriction of the functions to a set. -/
@@ -193,16 +194,18 @@ protected theorem comp {ι' : Type*} (g : ι' → ι) (hf : UnifIntegrable f p �
     UnifIntegrable (f ∘ g) p μ := by
   refine tendsto_nhds_bot_mono hf (Eventually.of_forall fun ε ↦ ?_)
   simp only [Function.comp_apply]
-  exact iSup_comp_le (f := fun i ↦  ⨆ (s : Set α) (_ : μ s ≤ ε), eLpNorm (f i) p (μ.restrict s)) _
+  exact iSup_comp_le (f := fun i ↦ ⨆ (s : Set α) (_ : μ s ≤ ε), eLpNorm (f i) p (μ.restrict s)) _
 
 end UnifIntegrable
 
 theorem unifIntegrable_congr_ae (hfg : ∀ i, f i =ᵐ[μ] g i) :
     UnifIntegrable f p μ ↔ UnifIntegrable g p μ :=
-  ⟨fun hf => hf.ae_eq hfg, fun hg => hg.ae_eq fun n => (hfg n).symm⟩
+  ⟨fun hf ↦ hf.ae_eq hfg, fun hg ↦ hg.ae_eq fun n ↦ (hfg n).symm⟩
 
+@[simp]
 theorem unifIntegrable_of_isEmpty [IsEmpty ι] : UnifIntegrable f p μ := by simp [UnifIntegrable]
 
+@[simp]
 theorem unifIntegrable_zero_meas : UnifIntegrable f p (0 : Measure α) := by
   simp [UnifIntegrable]
 
@@ -215,8 +218,7 @@ protected theorem ae_mono' (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hg : Uni
   obtain ⟨j, hj⟩ := hfg i
   use j
   apply (inhmgELpNorm_mono_eNorm_ae (hf i).restrict (ae_restrict_of_ae hj)).trans
-  apply inhmgELpNorm_mono_measure
-  apply μ.restrict_mono_ae
+  refine inhmgELpNorm_mono_measure (g j) (μ.restrict_mono_ae ?_)
   filter_upwards [hj] with x hfg hMf using hMf.trans hfg
 
 protected theorem ae_mono (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hg : UnifLpTail g p μ)
@@ -236,8 +238,7 @@ protected theorem congr_ae (hf : UnifLpTail f p μ) (hfg : ∀ i, f i =ᵐ[μ] g
 protected theorem mono_measure {ν : Measure α} (hf : UnifLpTail f p μ) (h : ν ≤ μ) :
     UnifLpTail f p ν := by
   refine tendsto_nhds_bot_mono hf (Eventually.of_forall fun M ↦ iSup_mono fun i ↦ ?_)
-  apply inhmgELpNorm_mono_measure
-  exact ν.restrict_mono_measure h _
+  exact inhmgELpNorm_mono_measure (f i) (ν.restrict_mono_measure h _)
 
 protected theorem restrict (h : UnifLpTail f p μ) (s : Set α) : UnifLpTail f p (μ.restrict s) :=
   h.mono_measure μ.restrict_le_self
@@ -256,17 +257,17 @@ theorem unifLpTail_zero_meas : UnifLpTail f p (0 : Measure α) := by simp [UnifL
 
 theorem unifLpTail_iff_tendsto_iSup_eLpNorm_zero (h : p ≠ 0) :
     UnifLpTail f p μ ↔ Tendsto
-      (fun M ↦ ⨆ (i : ι), eLpNorm (f i) p (μ.restrict { x | M ≤ ‖f i x‖ₑ })) (𝓝 ∞) (𝓝 0) := by
+      (fun M ↦ ⨆ i, eLpNorm (f i) p (μ.restrict { x | M ≤ ‖f i x‖ₑ })) (𝓝 ∞) (𝓝 0) := by
   by_cases hp : 1 ≤ p
   · simp [UnifLpTail, inhmgELpNorm_eq_eLpNorm hp]
   rw [not_le] at hp
-  have h₀ : 0 < p.toReal := toReal_pos h (hp.trans_le le_top).ne
-  simp only [UnifLpTail, inhmgELpNorm_eq_eLpNorm_pow hp.le h, ← iSup_rpow_of_pos h₀]
-  nth_rw 1 [← zero_rpow_of_pos h₀]
-  exact (ENNReal.tendsto_rpow_const_iff_tendsto h₀.ne').symm
+  have hp₀ : 0 < p.toReal := p.toReal_pos h (ne_top_of_lt hp)
+  simp only [UnifLpTail, inhmgELpNorm_eq_eLpNorm_pow hp.le h, ← iSup_rpow_of_pos hp₀]
+  nth_rw 1 [← zero_rpow_of_pos hp₀]
+  exact (ENNReal.tendsto_rpow_const_iff_tendsto hp₀.ne').symm
 
 theorem unifLpTail_exponent_zero_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
-    UnifLpTail f 0 μ ↔ Tendsto (fun M ↦ ⨆ (i : ι), μ { x | M ≤ ‖f i x‖ₑ }) (𝓝 ∞) (𝓝 0) := by
+    UnifLpTail f 0 μ ↔ Tendsto (fun M ↦ ⨆ i, μ { x | M ≤ ‖f i x‖ₑ }) (𝓝 ∞) (𝓝 0) := by
   rw [UnifLpTail]
   apply tendsto_congr'
   filter_upwards [ENNReal.nhds_top_basis.mem_of_mem zero_lt_top] with M hM
@@ -354,7 +355,7 @@ theorem uniformIntegrable_of_isEmpty [IsEmpty ι] : UniformIntegrable f p μ :=
   ⟨unifIntegrable_of_isEmpty, by simp⟩
 
 @[simp]
-theorem uniformIntegrable_zero_meas [MeasurableSpace α] : UniformIntegrable f p (0 : Measure α) :=
+theorem uniformIntegrable_zero_meas : UniformIntegrable f p (0 : Measure α) :=
   ⟨unifIntegrable_zero_meas, by simp⟩
 
 end
