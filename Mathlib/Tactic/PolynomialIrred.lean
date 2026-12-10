@@ -5,6 +5,7 @@ Authors: Rao Xiaojia
 -/
 module
 
+public meta import Mathlib.Tactic.PolynomialIrred.Rabin
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.PolynomialIrred.Rabin
@@ -26,7 +27,8 @@ namespace Mathlib.Tactic.PolynomialIrred
 
 /-- A certificate for the irreducibility of a polynomial. -/
 inductive Cert where
-  /-- The polynomial is irreducible modulo the prime `p`, by Rabin's test. -/
+  /-- The polynomial is irreducible modulo the prime `p` by Rabin's test, and `p` does not divide
+  its leading coefficient. -/
   | rabin (p : ℕ)
 
 /-- The search tries the primes below this bound. -/
@@ -37,15 +39,17 @@ cert found when `cert` is `none`, up to `rabinSearchBound`). -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
   unless 2 ≤ l.length do throwError "the polynomial is constant"
+  let hprim : Q(coeffGcd $l = 1) ←
+    if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
+    else throwError "the polynomial is not primitive"
   match cert with
-  | some (.rabin p) =>
-    let some pf ← proveRabin p l | throwError "the polynomial is not irreducible modulo {p}"
-    return pf
+  | some (.rabin p) => ofExcept (← proveRabin p l hprim)
   | none =>
     let smallPrimes := Primality.smallPrimes rabinSearchBound
     for p in smallPrimes do
-      if let some pf ← proveRabin p l then return pf
-    throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound}"
+      if let .ok pf ← proveRabin p l hprim then return pf
+    throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound} \
+      that does not divide its leading coefficient"
 
 section CoeffList
 

@@ -13,15 +13,14 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.AdjoinRoot
-public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
-# Products of polynomials modulo a prime and a polynomial
+# Arithmetic modulo a prime and a polynomial
 
 `mulModCheck` checks a product of polynomials modulo a prime `p` and a polynomial `f` on lists of
 coefficients, by evaluating both sides of an equation over `ℕ` at one large number.
-`proveMul` and `provePow` use it to prove equations between products and powers in
-`AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`.
+`proveMul`, `provePow`, `proveIsUnitSubX?` and `proveEqX?` use it to prove products, powers, units
+and equations in `AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`.
 -/
 
 open Polynomial
@@ -32,12 +31,7 @@ namespace Mathlib.Tactic.PolynomialIrred
 theorem map_ofCoeffList_emod_toNat {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
     (ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat)).map (Nat.castRingHom (ZMod p)) =
       (ofCoeffList f).map (Int.castRingHom (ZMod p)) := by
-  rw [map_ofCoeffList, map_ofCoeffList, List.map_map]
-  congr 1
-  refine List.map_congr_left fun a _ ↦ ?_
-  change ((a % (p : ℤ)).toNat : ZMod p) = (a : ZMod p)
-  rw [← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg a (by exact_mod_cast hp)),
-    ZMod.intCast_mod]
+  simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp]
 
 end Mathlib.Tactic.PolynomialIrred
 
@@ -46,9 +40,7 @@ public section
 namespace Polynomial
 
 theorem eval_ofCoeffList (l : List ℕ) (b : ℕ) : (ofCoeffList l).eval b = Nat.ofDigits b l := by
-  induction l with
-  | nil => simp
-  | cons a l ih => simp [ofCoeffList_cons, Nat.ofDigits_cons, ih]
+  induction l <;> simp_all [ofCoeffList_cons, Nat.ofDigits_cons]
 
 /-- The digits in base `b` of the value at `b` of a polynomial over `ℕ` with coefficients below
 `b` are its coefficients. -/
@@ -58,17 +50,14 @@ theorem digits_eval {b : ℕ} {p : ℕ[X]} (hp : ∀ i, p.coeff i < b) :
   · simp
   have hb : 1 < b := (Nat.one_le_iff_ne_zero.mpr (leadingCoeff_ne_zero.mpr h0)).trans_lt (hp _)
   conv_lhs => rw [← ofCoeffList_reverse_coeffList p, eval_ofCoeffList]
-  refine Nat.digits_ofDigits b hb _ (fun c hc ↦ ?_) fun hne ↦ ?_
-  · obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hc
-    rw [List.getElem_eq_getD 0, ← coeff_ofCoeffList, ofCoeffList_reverse_coeffList]
-    exact hp i
-  · rw [List.getLast_reverse, head_coeffList]
-    exact leadingCoeff_ne_zero.mpr h0
+  refine Nat.digits_ofDigits b hb _ (fun c hc ↦ ?_) fun _ ↦ by simpa using h0
+  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hc
+  rw [List.getElem_eq_getD 0, ← coeff_ofCoeffList, ofCoeffList_reverse_coeffList]
+  exact hp i
 
 theorem coeff_le_eval_one (p : ℕ[X]) (i : ℕ) : p.coeff i ≤ p.eval 1 := by
   by_cases hi : i ∈ p.support
-  · simpa [eval_eq_sum, Polynomial.sum] using
-      Finset.single_le_sum (f := p.coeff) (fun _ _ ↦ Nat.zero_le _) hi
+  · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
   · simp [notMem_support_iff.mp hi]
 
 /-- Polynomials over `ℕ` that agree at `b` are equal when their values at `1` are below `b`. -/
@@ -108,7 +97,7 @@ theorem adjoinRootMk_X (p : ℕ) (f : List ℤ) : adjoinRootMk p f [0, 1] = Adjo
 theorem adjoinRootMk_mul_of_mulModCheck (hp : p ≠ 0)
     (hc : mulModCheck b p f g h q r c = true) :
     adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r := by
-  simp only [mulModCheck, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
+  simp only [mulModCheck, Bool.and_eq_true] at hc
   have key : ofCoeffList g * ofCoeffList h +
       ofCoeffList q * ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat) =
         ofCoeffList r + C p * ofCoeffList c :=
@@ -126,21 +115,10 @@ theorem isUnit_adjoinRootMk_sub_of_mul_eq
   rw [mul_sub, hmul]
   simp [adjoinRootMk, ofCoeffList_cons, mul_comm]
 
--- TODO: find a better home for `coeffGcd` and `isPrimitive_ofCoeffList`.
-
-/-- The gcd of the coefficients `f`. -/
-@[expose] def coeffGcd (f : List ℤ) : ℕ := f.foldr (fun a d ↦ Int.gcd a d) 0
-
-theorem isPrimitive_ofCoeffList (h : coeffGcd f = 1) : (ofCoeffList f).IsPrimitive := by
-  intro k hk
-  have hmem (a : ℤ) (ha : a ∈ f) : k ∣ a := by
-    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
-    simpa [coeff_ofCoeffList, hi] using (C_dvd_iff_dvd_coeff k _).mp hk i
-  have key (l : List ℤ) (hl : ∀ a ∈ l, k ∣ a) : k ∣ (coeffGcd l : ℤ) := by
-    induction l with
-    | nil => simp [coeffGcd]
-    | cons a l ih => exact Int.dvd_coe_gcd (hl a (by simp)) (ih fun b hb ↦ hl b (by simp [hb]))
-  exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
+theorem adjoinRootMk_eq_of_mul_one_eq
+    (h : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f r) :
+    adjoinRootMk p f g = adjoinRootMk p f r := by
+  rwa [adjoinRootMk_one, mul_one] at h
 
 variable {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
 
@@ -164,11 +142,13 @@ namespace Mathlib.Tactic.PolynomialIrred
 
 section CommRing
 
+-- These are the classes that `ZMod p` has for every `p`, so that the tactic needs no
+-- `Fact p.Prime` to compute in `ZMod p`.
 variable {K : Type*} [CommRing K] [Inv K] [DecidableEq K]
 
 -- TODO: share `divMod` with `Mathlib.Tactic.RealRootCount`.
 
-/-- Compute the division of the polynomials that `p` and `q` represent, over a field `K`.
+/-- Compute the division of the polynomials that `p` and `q` represent, when `K` is a field.
 
 Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
 Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
@@ -213,6 +193,9 @@ def CoeffListLit.ofCoeffs {p : ℕ} (g : List (ZMod p)) : CoeffListLit :=
 /-- The coefficients of `g` modulo `p`. -/
 def CoeffListLit.coeffs {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.vals.map Nat.cast
 
+/- The functions below take the modulus twice. Their statements share the term `fQ` for its
+integer coefficients, and their computations use the values `f` of those coefficients modulo `p`.
+Every `mulModCheck` evaluates at `b`. -/
 variable {p : ℕ} (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ)) (hp : Q($p ≠ 0))
 
 /-- Proves `adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r`, where `quot` is the
@@ -266,13 +249,14 @@ def proveIsUnitSubX? (g : CoeffListLit) :
     some q(isUnit_adjoinRootMk_sub_of_mul_eq $hmul)
   else none
 
-/-- Proves that `g` is `X` modulo `p` and `f` (`none` when it is not), as the product
+/-- Proves that `g` is `X` modulo `p` and `f` (`none` when it is not), from the product
 `g * 1 = X`. -/
 def proveEqX? (g : CoeffListLit) :
-    Option Q((adjoinRootMk $p $fQ $(g.lit)) * (adjoinRootMk $p $fQ [1]) =
-      adjoinRootMk $p $fQ [0, 1]) :=
+    Option Q(adjoinRootMk $p $fQ $(g.lit) = adjoinRootMk $p $fQ [0, 1]) :=
   let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
-  if rem.isEmpty then some (certifyMul b f fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩)
+  if rem.isEmpty then
+    have hmul := certifyMul b f fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
+    some q(adjoinRootMk_eq_of_mul_one_eq $hmul)
   else none
 
 end Mathlib.Tactic.PolynomialIrred

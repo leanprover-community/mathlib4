@@ -7,11 +7,11 @@ module
 
 public meta import Mathlib.Tactic.PolynomialIrred.AdjoinRoot
 public meta import Mathlib.Util.Qq
+public import Mathlib.RingTheory.Polynomial.Content
 public import Mathlib.Tactic.PolynomialIrred.AdjoinRoot
 public import Mathlib.Tactic.Primality
 
 import Mathlib.Data.List.GetD
-import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Extension
 
 /-!
@@ -51,28 +51,36 @@ theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
   · exact hm.isUnit hj hjn
   · exact hm.pow_eq ▸ hu hjn
 
+/-- The gcd of the coefficients `f`. -/
+@[expose] def coeffGcd (f : List ℤ) : ℕ := f.foldr (fun a d ↦ Int.gcd a d) 0
+
+theorem isPrimitive_ofCoeffList (h : coeffGcd f = 1) : (ofCoeffList f).IsPrimitive := by
+  intro k hk
+  have hmem (a : ℤ) (ha : a ∈ f) : k ∣ a := by
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
+    simpa [hi] using (C_dvd_iff_dvd_coeff k _).mp hk i
+  have key (l : List ℤ) (hl : ∀ a ∈ l, k ∣ a) : k ∣ (coeffGcd l : ℤ) := by
+    induction l <;> simp_all [coeffGcd, Int.dvd_coe_gcd_iff]
+  exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
+
 theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
     (hprim : coeffGcd f = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
-    (hn : f.length = n + 1) (hn0 : n ≠ 0)
-    (hg : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f [0, 1]) :
+    (hn : f.length = n + 1) (hn0 : n ≠ 0) (hg : adjoinRootMk p f g = adjoinRootMk p f [0, 1]) :
     Irreducible (ofCoeffList f) := by
   have := Fact.mk hp
-  have hc : Int.castRingHom (ZMod p) ((ofCoeffList f).coeff n) ≠ 0 := by
-    rwa [coeff_ofCoeffList, eq_intCast, Ne, ZMod.intCast_zmod_eq_zero_iff_dvd, Int.natCast_dvd,
-      Nat.dvd_iff_mod_eq_zero]
   have hnat : (ofCoeffList f).natDegree = n := by
-    refine natDegree_eq_of_le_of_coeff_ne_zero ?_ fun h0 ↦ hc (by rw [h0, map_zero])
+    refine natDegree_eq_of_le_of_coeff_ne_zero ?_ fun h0 ↦ hlc (by simp_all)
     exact natDegree_le_iff_coeff_eq_zero.mpr fun m hm ↦ by
       rw [coeff_ofCoeffList, List.getD_eq_default _ _ (by lia)]
-  have hφ : Int.castRingHom (ZMod p) (ofCoeffList f).leadingCoeff ≠ 0 := by rwa [leadingCoeff, hnat]
-  have hdeg : ((ofCoeffList f).map (Int.castRingHom (ZMod p))).natDegree = n := by
-    rw [natDegree_map_of_leadingCoeff_ne_zero _ hφ, hnat]
+  have hlead : Int.castRingHom (ZMod p) (ofCoeffList f).leadingCoeff ≠ 0 := by
+    rwa [leadingCoeff, hnat, coeff_ofCoeffList, eq_intCast, Ne, ZMod.intCast_zmod_eq_zero_iff_dvd,
+      Int.natCast_dvd, Nat.dvd_iff_mod_eq_zero]
   refine (isPrimitive_ofCoeffList hprim).irreducible_of_irreducible_map_of_leadingCoeff_ne_zero
-    hφ ?_
-  rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, Nat.card_zmod, hdeg]
+    hlead ?_
+  rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, Nat.card_zmod,
+    natDegree_map_of_leadingCoeff_ne_zero _ hlead, hnat]
   refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦ ?_⟩
-  · rw [adjoinRootMk_one, mul_one] at hg
-    rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← adjoinRootMk_X, h.pow_eq,
+  · rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← adjoinRootMk_X, h.pow_eq,
       hg, sub_self]
   · obtain ⟨u, hu⟩ :=
       (h.isUnit ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm).exists_left_inv
@@ -89,16 +97,14 @@ end
 public meta section
 
 open Lean Meta Qq
-open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- The state of the loop after `m` rounds, with the power `X ^ p ^ m` as `g` and a proof of the
-invariant. -/
+/-- The state of Rabin's test modulo `p` on the polynomial with coefficients `fQ` and degree `n`. -/
 structure RabinState (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) where
   /-- The number of rounds done. -/
   m : ℕ
-  /-- The coefficients of `X ^ p ^ m` modulo `p` and `f`. -/
+  /-- The coefficients of `X ^ p ^ m` modulo `p` and `fQ`. -/
   g : CoeffListLit
   /-- The proof of the invariant. -/
   proof : Q(RabinInvariant $p $fQ $n $m $(g.lit))
@@ -122,35 +128,38 @@ def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ
   let ⟨g', hg⟩ := provePow b f fQ hp g p
   return some ⟨m + 1, g', q(($hm).add_one $hg $hu)⟩
 
-/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when `l` is
-constant, `p` divides its leading coefficient or it is not irreducible modulo `p`). -/
-def proveRabin (p : ℕ) (l : List ℤ) : MetaM (Option Q(Irreducible (ofCoeffList $l))) := do
+/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo `p`, for a list `l` of at least two
+coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives no
+certificate, and throws when `p` is not prime. -/
+def proveRabin (p : ℕ) (l : List ℤ) (hprim : Q(coeffGcd $l = 1)) :
+    MetaM (Except MessageData Q(Irreducible (ofCoeffList $l))) := do
   let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
-  unless 2 ≤ l.length do return none
+  if (l.getLastD 0).natAbs % p == 0 then
+    return .error m!"{p} divides the leading coefficient of the polynomial"
+  let notIrreducible := m!"the polynomial is not irreducible modulo {p}"
   -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
   have lQ : Q(List ℤ) := toExpr l
-  let hprim : Q(coeffGcd $lQ = 1) ←
-    if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
-    else throwError "the polynomial is not primitive"
-  if (l.getLastD 0).natAbs % p == 0 then return none
+  have hprim : Q(coeffGcd $lQ = 1) := hprim
   let f : List (ZMod p) := l.map Int.cast
   have n : ℕ := l.length - 1
-  -- Both sides of every product checked below have a value at `1` below `b`.
+  -- The two sides of every equation that `mulModCheck` tests below have a value at `1` below `b`
+  -- (the left side is a sum of two products of polynomials with at most `l.length` coefficients,
+  -- all below `p`, and the right side equals it).
   have b : ℕ := 2 * (l.length * p) ^ 2
   have hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
   let mut s := RabinState.init p lQ n
   for _ in 0...n do
-    let some s' ← s.next? b f hp0 | return none
+    let some s' ← s.next? b f hp0 | return .error notIrreducible
     s := s'
   let ⟨_, g, h⟩ := s
   -- After `n` rounds the state is at `m = n`.
   have h : Q(RabinInvariant $p $lQ $n $n $(g.lit)) := h
-  let some hg := proveEqX? b f lQ hp0 g | return none
+  let some hg := proveEqX? b f lQ hp0 g | return .error notIrreducible
   let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
   have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
   let hn0 ← mkDecideProofQ q($n ≠ 0)
   have pf : Q(Irreducible (ofCoeffList $l)) :=
     (q(($h).irreducible $hp $hprim $hlc $hn $hn0 $hg) : Expr)
-  return some pf
+  return .ok pf
 
 end Mathlib.Tactic.PolynomialIrred

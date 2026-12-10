@@ -54,7 +54,7 @@ example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 5)
 
 -- The prime divides the leading coefficient.
-/-- error: the polynomial is not irreducible modulo 2 -/
+/-- error: 2 divides the leading coefficient of the polynomial -/
 #guard_msgs in
 example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
@@ -73,7 +73,10 @@ example : Irreducible (1 : ℤ[X]) := by
 example : Irreducible (X ^ 2 + 1 : ℤ[X]) := by
   polynomial_irred
 
-/-- error: the polynomial is not irreducible modulo any prime below 200 -/
+/--
+error: the polynomial is not irreducible modulo any prime below 200 that does not divide its
+leading coefficient
+-/
 #guard_msgs in
 example : Irreducible (X ^ 4 + 1 : ℤ[X]) := by
   polynomial_irred
