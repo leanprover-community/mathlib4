@@ -11,20 +11,19 @@ public import Cache.Lean
 # The cache configuration of a Mathlib checkout
 
 `Cache/config.json` in a Mathlib checkout holds the values that give each `.ltar` file its name
-and its content: the generation number, the module roots of the cache, the files of the root
-hash, and the build files of a module. It also holds the compatibility version of the checkout.
+and its content: the generation number, the module roots of the cache, the root hash files, and
+the build files of a module. It also holds the compatibility version of the checkout.
 `Config.load` reads the file.
 
-These values are in the checkout, and not in `cache`, because `cache` can run on a checkout that
-is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of
-a pull request. Thus the hashes and the `.ltar` files of a checkout do not depend on which
-`cache` computes them, and a new value changes a branch only when the branch merges it.
+CI runs the `cache` of `master` on the checkout of a fork pull request. Because `cache` reads
+these values from the checkout, the hashes of a checkout do not depend on the `cache` that
+computes them, and a branch gets a new value only when it merges the change.
 
 The checkout of a pull request is not trusted, so the name of an `.ltar` file covers every value
-that the checkout can set. The root hash mixes the generation number, the content of the root
-hash files, and the lists `rootHashFiles` and `buildFiles` themselves (`Config.listsHash?`). The
-module roots select the imports that the hash of a module mixes. A checkout therefore cannot
-keep the hashes of another checkout and change what they cover.
+that changes its content. The root hash mixes the generation number, the content of the root
+hash files, and the lists `rootHashFiles` and `buildFiles` (`Config.listsHash?`). The module
+roots select the imports that the hash of a module mixes. A checkout therefore cannot keep the
+hashes of another checkout and change what they cover.
 
 The file is a JSON object. Every field is optional:
 
@@ -37,8 +36,8 @@ The file is a JSON object. Every field is optional:
   `required`. See `Config.buildFiles`.
 
 `cache` rejects a file with any other field, because it cannot compute the hashes that a newer
-`cache` gives to that checkout. A new field therefore needs two steps: `cache` on the trusted
-branch reads the field first, and then a checkout can have it.
+`cache` gives to that checkout. A new field therefore needs two PRs: the first teaches `cache`
+the field, and the second adds the field to the file.
 -/
 
 public section
@@ -55,10 +54,8 @@ def CONFIGFILE : FilePath := "Cache" / "config.json"
 The lowest compatibility version (`Config.compatibilityVersion`) of a Mathlib checkout that
 this `cache` accepts. `cache` fails on an older checkout and tells the user to merge `master`.
 
-`cache` is older or newer than the checkout only where a workflow runs the `cache` of another
-branch: CI runs the `cache` of `master` on the checkout of a fork pull request. A change that
-needs every such branch to merge `master` adds 1 to this number and sets
-`compatibilityVersion` in `CONFIGFILE` to the new number, in one PR.
+A change that every fork pull request must merge before CI can run on it adds 1 to this number
+and sets `compatibilityVersion` in `CONFIGFILE` to the new number, in the same PR.
 -/
 def minCompatibilityVersion : Nat := 0
 
@@ -82,13 +79,13 @@ structure BuildFile where
 The cache configuration of a Mathlib checkout (`CONFIGFILE`).
 
 The default of a field is the value for a checkout without the file or without the field.
-A change to a default changes the hashes of every such checkout, so the defaults are constant.
+Do not change a default: the change gives new hashes to every such checkout.
 -/
 structure Config where
   /-- The compatibility version of the checkout. See `minCompatibilityVersion`. -/
   compatibilityVersion : Nat := 0
   /--
-  A number in the root hash. A new number gives a new name to every `.ltar` file. Change it
+  A number in the root hash. A new number gives a new name to every `.ltar` file. Increase it
   when the `.ltar` files in the cache are wrong and no other input of the root hash changes.
   -/
   rootHashGeneration : UInt64 := 5
@@ -96,7 +93,7 @@ structure Config where
   The roots of the modules in the Mathlib cache. A module is in the cache when the first
   component of its name is in this array. The hash of a module mixes the hashes of the modules
   in the cache that it imports, so a new root changes the hashes of exactly the modules that
-  import it, transitively.
+  import a module of the root, transitively.
   -/
   moduleRoots : Array Name := #[
     `Mathlib,
@@ -155,9 +152,9 @@ def inCache (config : Config) (mod : Name) : Bool :=
   config.moduleRoots.contains mod.getRoot
 
 /--
-The hash of the lists `rootHashFiles` and `buildFiles`, which the root hash mixes. Without it, a
-checkout could list copies of the root hash files of another checkout, or pack other build
-files, and keep the hashes of that checkout.
+The hash of the lists `rootHashFiles` and `buildFiles`, which the root hash mixes. A checkout
+that lists copies of the root hash files of another checkout, or packs other build files,
+therefore gets other hashes than that checkout.
 
 `none` for the default lists, so the default configuration has the root hash of a checkout
 without `CONFIGFILE`.

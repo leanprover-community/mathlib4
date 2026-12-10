@@ -218,11 +218,9 @@ The pre-built outputs of mathlib reach a project only through `lake exe cache ge
 Each Lean file's cache is identified by a hash computed from:
 
 1. **Root hash**: A combination of:
-   - `lakefile.lean` content
-   - `lean-toolchain` content
-   - `lake-manifest.json` content
+   - The content of the root hash files: `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` by default
    - The generation number (bumped to invalidate all caches)
-   - The lists `rootHashFiles` and `buildFiles` of the cache configuration, when they differ from the defaults
+   - The lists `rootHashFiles` and `buildFiles` of the [cache configuration](#cache-configuration), when they differ from the defaults
 
 2. **File hash**: Mixing:
    - The root hash
@@ -234,19 +232,19 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 ### Cache Configuration
 
-`Cache/config.json` in the Mathlib checkout holds the values that give each `.ltar` file its name and its content. `cache` reads them from the checkout that it runs on, so the result does not depend on the version of `cache`: CI runs the `cache` of `master` on the checkout of each fork PR. Every field is optional. A checkout without the file, or without a field, has a default value, which is a constant of `cache`.
+`Cache/config.json` in the Mathlib checkout holds the values that give each `.ltar` file its name and its content. `cache` reads them from the checkout that it runs on, so the hashes of a checkout do not depend on the `cache` that computes them. Every field is optional. A checkout without the file, or without a field, has a default value, which is a constant of `cache`.
 
 | Field | Description |
 |-------|-------------|
-| `compatibilityVersion` | The compatibility version of the checkout. `cache` fails on a checkout with a version lower than its minimum (`minCompatibilityVersion` in `Cache/Config.lean`), and tells the user to merge `master`. |
+| `compatibilityVersion` | The compatibility version of the checkout. See below. |
 | `rootHashGeneration` | A number in the root hash. A new number gives a new name to every `.ltar` file. |
 | `moduleRoots` | The first name components of the modules in the cache, such as `Mathlib` and `Batteries`. The hash of a module mixes only the imports with these roots. A package that Mathlib requires should have its library roots here. |
 | `rootHashFiles` | The files whose content the root hash mixes, as paths in the checkout. |
 | `buildFiles` | The build files of a module that an `.ltar` file holds: the directory (`lib` for `.lake/build/lib/lean`, `ir` for `.lake/build/ir`), the extension, and whether `cache` needs the file to pack the module. The `trace` file is first. |
 
-The name of an `.ltar` file covers every value in the file. A change to `rootHashGeneration`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
+The name of an `.ltar` file covers every field except `compatibilityVersion`, which does not change the content of the file. A change to `rootHashGeneration`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
 
-CI runs the `cache` of `master` on the checkout of each fork PR. When a change needs every such branch to merge `master`, the PR with the change should add 1 to `minCompatibilityVersion` and set `compatibilityVersion` to the new number. The CI of a branch without the change then fails and tells the author to merge `master`.
+CI runs the `cache` of `master` on the checkout of each fork PR. `cache` fails on a checkout with a `compatibilityVersion` lower than its `minCompatibilityVersion` (in `Cache/Config.lean`), and tells the user to merge `master`. When every fork PR must merge a change before CI can run on it, the PR with the change should add 1 to `minCompatibilityVersion` and set `compatibilityVersion` to the new number.
 
 `cache` rejects a file with a field that it does not know. A new field therefore needs two PRs: the first teaches `cache` the field, and the second adds the field to the file.
 

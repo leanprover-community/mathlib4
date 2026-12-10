@@ -308,8 +308,8 @@ def hashes (hashMap : ModuleHashMap) : Std.TreeSet UInt64 compare :=
 end ModuleHashMap
 
 /--
-The paths of the build files `buildFiles` of the module `mod` (see `Config.buildFiles`).
-Each build file also has a `Bool` indicating whether that file is required for caching to proceed.
+The paths of the build files `buildFiles` of the module `mod` (see `Config.buildFiles`). The
+`Bool` of a path is `true` when `cache` needs the file to pack the module.
 -/
 def mkBuildPaths (buildFiles : Array BuildFile) (mod : Name) :
     CacheM <| List (FilePath × Bool) := do
@@ -343,8 +343,8 @@ private structure PackTask where
   zip : String
   task? : Option (Task (Except IO.Error Unit))
 
-/-- Compresses the build files `buildFiles` of each module into the local cache and returns an
-array with the compressed files -/
+/-- Compresses the build files `buildFiles` of each module into the local cache, and returns the
+names of the compressed files. -/
 def packCache (buildFiles : Array BuildFile) (hashMap : ModuleHashMap)
     (overwrite verbose unpackedOnly : Bool) (comment : Option String := none) :
     CacheM <| Array String := do
