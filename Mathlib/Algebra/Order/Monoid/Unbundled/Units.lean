@@ -59,7 +59,7 @@ alias ⟨le_of_inv_mul_le_one, inv_mul_le_one_of_le⟩ := inv_mul_le_one
 @[to_additive]
 instance (priority := 100) {M : Type*} [Monoid M] [PartialOrder M] [MulLeftMono M]
     [IsBotOneClass M] : Unique Mˣ where
-  uniq a := Units.ext <| (mul_eq_one_iff_of_one_le one_le one_le).mp a.val_inv |>.1
+  uniq a := Units.ext <| (mul_eq_one_iff_of_one_le_left one_le one_le).mp a.val_inv |>.1
 
 end MulLeftMono
 
@@ -90,7 +90,7 @@ alias ⟨le_of_mul_inv_le_one, mul_inv_le_one_of_le⟩ := mul_inv_le_one
 @[to_additive]
 instance (priority := 100) {M : Type*} [Monoid M] [PartialOrder M] [MulRightMono M]
     [IsBotOneClass M] : Unique Mˣ where
-  uniq a := Units.ext <| (mul_eq_one_iff_of_one_le' one_le one_le).mp a.val_inv |>.1
+  uniq a := Units.ext <| (mul_eq_one_iff_of_one_le_right one_le one_le).mp a.val_inv |>.1
 
 end MulRightMono
 
