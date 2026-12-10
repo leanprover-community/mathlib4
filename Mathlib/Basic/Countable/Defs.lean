@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Bool.Basic
+
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -76,7 +77,6 @@ instance {β : Type v} [Countable β] : Countable (ULift.{u} β) :=
 /-!
 ### Operations on `Sort*`s
 -/
-
 
 instance [Countable α] : Countable (PLift α) :=
   Equiv.plift.injective.countable

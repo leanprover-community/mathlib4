@@ -5,9 +5,10 @@ Authors: Patrick Massot, Michael Rothgang, Heather Macbeth
 -/
 module
 
-import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # The Levi-Civita connection on a Riemannian manifold
@@ -26,13 +27,11 @@ connection is a `C^n` connection.
 
 * `CovariantDerivative.IsLeviCivitaConnection`: a covariant derivative `∇` on `(M, g)` is a
   Levi-Civita connection if and only if it is both torsion-free and compatible with `g`
-
 * `CovariantDerivative.IsLeviCivitaConnection.apply_eq`: the **Koszul formula**, expressing the term
   `⟨∇ X Y, Z⟩` for all differentiable vector fields `X`, `Y` and `Z`, without reference to `∇`.
 
 * `CovariantDerivative.IsLeviCivitaConnection.uniqueness`: a Levi-Civita connection on `(M, g)` is
   uniquely determined on differentiable vector fields
-
 * `CovariantDerivative.leviCivitaConnection`: a choice of Levi-Civita connection on the tangent
   bundle `TM` of a Riemannian manifold `(M, g)`: this is unique up to the value on
   non-differentiable vector fields.
@@ -56,7 +55,6 @@ connection is a `C^n` connection.
 ## Tags
 
 Levi-Civita connection, metric, torsion-free, Koszul formula, musical isomorphism
-
 -/
 
 open Bundle FiberBundle Function NormedSpace VectorField
@@ -92,7 +90,7 @@ variable
 variable (IB F E) in
 /-- A vector in `E x` is uniquely determined by its scalar product with sections that
 are differentiable at `x` -/
-public lemma injective_inner_mdifferentiableAt_section  (x : B) :
+public lemma injective_inner_mdifferentiableAt_section (x : B) :
     Function.Injective
       (fun X₀ : E x ↦
         fun (Z : Π x, E x) (_ : MDiffAt (T% Z) x) ↦ (⟪X₀, Z x⟫)) := by
@@ -224,9 +222,9 @@ public lemma IsLeviCivitaConnection.apply_eq
   have eq2a := h.isMetricCompatible.mvfderiv_inner_eq Y hZ hX
   have eq3a := h.isMetricCompatible.mvfderiv_inner_eq Z hX hY
   -- use the torsion-freeness in three ways
-  have eq1b := congr(inner ℝ (Y x) ($(h.2) x (X x) (Z x)))
-  have eq2b := congr(inner ℝ (Z x) ($(h.2) x (Y x) (X x)))
-  have eq3b := congr(inner ℝ (X x) ($(h.2) x (Z x) (Y x)))
+  have eq1b := congr(inner ℝ (Y x) ($(h.torsion) x (X x) (Z x)))
+  have eq2b := congr(inner ℝ (Z x) ($(h.torsion) x (Y x) (X x)))
+  have eq3b := congr(inner ℝ (X x) ($(h.torsion) x (Z x) (Y x)))
   -- combine
   simp (disch := fun_prop) [real_inner_comm, inner_sub_right, torsion_apply] at *
   linear_combination - (eq1a + eq1b + eq2a + eq2b - eq3a - eq3b) / 2
@@ -248,10 +246,12 @@ public lemma IsLeviCivitaConnection.apply_eq_extend
   simp_rw [h.apply_eq _ (mdifferentiableAt_extend _ _ X₀) hY hZ]
   simp
 
-/-- The Levi-Civita connection on `(M, g)` is uniquely determined on differentiable vector fields.
+/--
+The Levi-Civita connection on `(M, g)` is uniquely determined on differentiable vector fields.
 
 Note that the differentiability hypothesis on `Y` is required, since `CovariantDerivative` objects
-are unconstrained in their behaviour on non-differentiable vector fields. -/
+are unconstrained in their behaviour on non-differentiable vector fields.
+-/
 public theorem IsLeviCivitaConnection.uniqueness
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hY : MDiffAt (T% Y) x) (X₀ : TangentSpace% x) :

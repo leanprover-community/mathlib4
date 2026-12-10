@@ -5,10 +5,10 @@ Authors: Jeremy Avigad, Leonardo de Moura
 -/
 module
 
-public import Mathlib.Lean.Meta.Simp
+public meta import Mathlib.Lean.Meta.Simp
+public meta import Mathlib.Tactic.Attr.Register
 public import Batteries.Logic
 public import Batteries.Util.LibraryNote
-public import Mathlib.Tactic.Attr.Register
 
 /-!
 # Basic logic properties
@@ -34,7 +34,8 @@ open Lean Meta Simp
 theorem eq_comm_eq {α : Sort*} (a b : α) : (a = b) = (b = a) := by rw [@eq_comm _ a b]
 theorem iff_comm_eq (a b : Prop) : (a ↔ b) = (b ↔ a) := by rw [@iff_comm a b]
 
-/-- On a goal of the form of `x = y`, also try to simplify `y = x`.
+/--
+On a goal of the form of `x = y`, also try to simplify `y = x`.
 
 If simplifying `y = x` gives `y' = x'` then this simproc returns `x' = y'` (so that the use of
 commutativity is transparent), otherwise it returns the result of simplifying `y = x` unmodified.
@@ -67,7 +68,8 @@ simproc_decl eqComm (_ = _) := fun e => do
       { expr := ← mkEq x' y', proof? := ← mkAppM ``eq_comm_eq #[y', x'] })
   | _ => return .done symmR
 
-/-- On a goal of the form of `x ↔ y`, also try to simplify `y ↔ x`.
+/--
+On a goal of the form of `x ↔ y`, also try to simplify `y ↔ x`.
 
 If simplifying `y ↔ x` gives `y' ↔ x'` then this simproc returns `x' ↔ y'` (so that the use of
 commutativity is transparent), otherwise it returns the result of simplifying `y ↔ x` unmodified.
@@ -149,7 +151,8 @@ theorem dcongr_heq.{u, v}
 lemma ne_and_eq_iff_right {a b c : α} (h : b ≠ c) : a ≠ b ∧ a = c ↔ a = c :=
   and_iff_right_of_imp (fun h2 => h2.symm ▸ h.symm)
 
-/-- Wrapper for adding elementary propositions to the type class systems.
+/--
+Wrapper for adding elementary propositions to the type class systems.
 Warning: this can easily be abused. See the rest of this docstring for details.
 
 Certain propositions should not be treated as a class globally,
@@ -165,7 +168,8 @@ and it is questionable whether making `Nat.Prime` a class is desirable at all.
 The compromise is to add the assumption `[Fact p.Prime]` to `ZMod.instField`.
 
 In particular, this class is not intended for turning the type class system
-into an automated theorem prover for first-order logic. -/
+into an automated theorem prover for first-order logic.
+-/
 class Fact (p : Prop) : Prop where
   /-- `Fact.out` contains the unwrapped witness for the fact represented by the instance of
   `Fact p`. -/
@@ -177,8 +181,8 @@ advanced proof search engine, and adding any such instance has the potential to 
 slowdowns everywhere. We instead declare them as lemmata and make them local instances as required.
 -/
 
-theorem Fact.elim {p : Prop} (h : Fact p) : p := h.1
-theorem fact_iff {p : Prop} : Fact p ↔ p := ⟨fun h ↦ h.1, fun h ↦ ⟨h⟩⟩
+theorem Fact.elim {p : Prop} (h : Fact p) : p := h.out
+theorem fact_iff {p : Prop} : Fact p ↔ p := ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
 
 instance {p : Prop} [Decidable p] : Decidable (Fact p) :=
   decidable_of_iff _ fact_iff.symm
@@ -298,8 +302,6 @@ lemma Iff.ne_right {α β : Sort*} {a b : α} {c d : β} : (a ≠ b ↔ c = d) �
 /-- `Xor a b` is the exclusive-or of propositions. -/
 def Xor (a b : Prop) := (a ∧ ¬b) ∨ (b ∧ ¬a)
 
-@[deprecated (since := "2026-04-27")] alias Xor' := Xor
-
 @[grind =] theorem xor_def {a b : Prop} : Xor a b ↔ (a ∧ ¬b) ∨ (b ∧ ¬a) := Iff.rfl
 
 instance [Decidable a] [Decidable b] : Decidable (Xor a b) := inferInstanceAs (Decidable (Or ..))
@@ -327,9 +329,6 @@ instance : Std.Irrefl Xor where
 theorem xor_not_not : Xor (¬a) (¬b) ↔ Xor a b := by grind
 
 protected theorem Xor.or (h : Xor a b) : a ∨ b := by grind
-
-@[deprecated (since := "2026-04-27")]
-protected alias Xor'.or := Xor.or
 
 /-! ### Declarations about `and` -/
 
@@ -541,13 +540,9 @@ end Dependent
 
 variable {α β : Sort*} {p : α → Prop}
 
-@[deprecated (since := "2026-03-25")] alias forall_swap := forall_comm
-
 theorem forall₂_comm
     {ι₁ ι₂ : Sort*} {κ₁ : ι₁ → Sort*} {κ₂ : ι₂ → Sort*} {p : ∀ i₁, κ₁ i₁ → ∀ i₂, κ₂ i₂ → Prop} :
     (∀ i₁ j₁ i₂ j₂, p i₁ j₁ i₂ j₂) ↔ ∀ i₂ j₂ i₁ j₁, p i₁ j₁ i₂ j₂ := ⟨swap₂, swap₂⟩
-
-@[deprecated (since := "2026-03-25")] alias forall₂_swap := forall₂_comm
 
 /-- We intentionally restrict the type of `α` in this lemma so that this is safer to use in simp
 than `forall_comm`. -/
@@ -556,8 +551,6 @@ theorem imp_forall_iff {α : Type*} {p : Prop} {q : α → Prop} : (p → ∀ x,
 
 lemma imp_forall_iff_forall (A : Prop) (B : A → Prop) : (A → ∀ h : A, B h) ↔ ∀ h : A, B h := by
   by_cases h : A <;> simp [h]
-
-@[deprecated (since := "2026-03-25")] alias exists_swap := exists_comm
 
 theorem exists_and_exists_comm {P : α → Prop} {Q : β → Prop} :
     (∃ a, P a) ∧ (∃ b, Q b) ↔ ∃ a b, P a ∧ Q b :=
@@ -834,9 +827,11 @@ theorem BEx.elim {b : Prop} : (∃ x h, P x h) → (∀ a h, P a h → b) → b
 theorem BEx.intro (a : α) (h₁ : p a) (h₂ : P a h₁) : ∃ (x : _) (h : p x), P x h :=
   ⟨a, h₁, h₂⟩
 
+@[deprecated forall₂_imp +typeChanged (since := "2026-11-16")]
 theorem BAll.imp_right (H : ∀ x h, P x h → Q x h) (h₁ : ∀ x h, P x h) (x h) : Q x h :=
   H _ _ <| h₁ _ _
 
+@[deprecated Exists₂.imp +typeChanged (since := "2026-11-16")]
 theorem BEx.imp_right (H : ∀ x h, P x h → Q x h) : (∃ x h, P x h) → ∃ x h, Q x h
   | ⟨_, _, h'⟩ => ⟨_, _, H _ _ h'⟩
 
@@ -1078,7 +1073,6 @@ theorem beq_ext {α : Type*} (inst1 : BEq α) (inst2 : BEq α)
   funext x y
   exact h x y
 
-set_option linter.overlappingInstances false in
 theorem lawful_beq_subsingleton {α : Type*} (inst1 : BEq α) (inst2 : BEq α)
     [@LawfulBEq α inst1] [@LawfulBEq α inst2] :
     inst1 = inst2 := by

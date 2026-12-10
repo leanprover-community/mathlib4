@@ -62,11 +62,13 @@ lemma abs_logHeight_sym2x_sub_le :
 
 variable [W.IsElliptic]
 
-/-- If `W` is a Weierstrass curve over `F`, then the map `Φ : ℙ² → ℙ²` given by `addSubMap W`
+/--
+If `W` is a Weierstrass curve over `F`, then the map `Φ : ℙ² → ℙ²` given by `addSubMap W`
 is a morphism.
 
 This implies that `|logHeight (Φ x) - 2 * logHeight x| ≤ C` for a constant `C`,
-where `x = ![s, t, u]` and `Φ` acts on the coordinate vector. -/
+where `x = ![s, t, u]` and `Φ` acts on the coordinate vector.
+-/
 theorem abs_logHeight_addSubMap_sub_two_mul_logHeight_le :
     ∃ C, ∀ x : Fin 3 → F,
       |logHeight (fun i ↦ (addSubMap W i).eval x) - 2 * logHeight x| ≤ C := by
@@ -89,11 +91,6 @@ theorem approx_parallelogram_law [DecidableEq F] :
   have hPQ := hC₁ P Q
   have haddsub := hC₁ (P + Q) (P - Q)
   have hC := ht ▸ hC₂ (P.sym2x Q)
-  -- speed up `grind` below by reducing to the essentials
-  generalize (P + Q).naiveHeight + (P - Q).naiveHeight = A at haddsub ⊢
-  generalize logHeight ((P + Q).sym2x (P - Q)) = B at hC haddsub
-  generalize logHeight (P.sym2x Q) = B' at hPQ hC
-  generalize P.naiveHeight + Q.naiveHeight = A' at hPQ ⊢
   grind only [= abs.eq_1, = max_def]
 
 end NaiveHeight

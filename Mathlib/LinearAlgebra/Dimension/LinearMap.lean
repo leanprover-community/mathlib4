@@ -5,20 +5,21 @@ Authors: Johannes Hölzl
 -/
 module
 
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 /-!
 # The rank of a linear map
 
-## Main Definition
--  `LinearMap.rank`: The rank of a linear map.
+## Main definition
+
+- `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
-
 
 noncomputable section
 
@@ -71,9 +72,11 @@ variable [AddCommGroup V'₁] [Module K V'₁]
 theorem rank_comp_le_right (g : V →ₗ[K] V') (f : V' →ₗ[K] V'₁) : rank (f.comp g) ≤ rank g := by
   simpa only [Cardinal.lift_id] using lift_rank_comp_le_right g f
 
-/-- The rank of the composition of two maps is less than the minimum of their ranks.
+/--
+The rank of the composition of two maps is less than the minimum of their ranks.
 
-See `lift_rank_comp_le` for the universe-polymorphic version. -/
+See `lift_rank_comp_le` for the universe-polymorphic version.
+-/
 theorem rank_comp_le (g : V →ₗ[K] V') (f : V' →ₗ[K] V'₁) :
     rank (f.comp g) ≤ min (rank f) (rank g) := by
   simpa only [Cardinal.lift_id] using lift_rank_comp_le g f
@@ -96,11 +99,8 @@ theorem rank_add_le (f g : V →ₗ[K] V') : rank (f + g) ≤ rank f + rank g :=
 
 theorem rank_finsetSum_le {η} (s : Finset η) (f : η → V →ₗ[K] V') :
     rank (∑ d ∈ s, f d) ≤ ∑ d ∈ s, rank (f d) :=
-  have := nontrivial_of_hasRankNullity K
   @Finset.sum_hom_rel _ _ _ _ _ (fun a b => rank a ≤ b) f (fun d => rank (f d)) s
     (le_of_eq rank_zero) fun _ _ _ h => le_trans (rank_add_le _ _) (by gcongr)
-
-@[deprecated (since := "2026-04-08")] alias rank_finset_sum_le := rank_finsetSum_le
 
 end HasRankNullity
 
@@ -126,7 +126,7 @@ theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'}
   · rintro ⟨s, hsc, si⟩
     have : LinearIndepOn K f.rangeRestrict s :=
       LinearIndependent.of_comp (LinearMap.range f).subtype (by convert! si)
-    convert! this.id_image.cardinal_le_rank
+    convert this.id_image.cardinal_le_rank
     rw [← Cardinal.lift_inj, ← hsc, Cardinal.mk_image_eq_of_injOn_lift]
     exact injOn_iff_injective.2 this.injective
 

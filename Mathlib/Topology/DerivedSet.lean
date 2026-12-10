@@ -5,15 +5,14 @@ Authors: Daniel Weber
 -/
 module
 
-public import Mathlib.Topology.Perfect
 public import Mathlib.Tactic.Peel
+public import Mathlib.Topology.Perfect
 
 /-!
 # Derived set
 
 This file defines the derived set of a set, the set of all `AccPt`s of its principal filter,
 and proves some properties of it.
-
 -/
 
 @[expose] public section
@@ -62,7 +61,7 @@ theorem Continuous.image_derivedSet {β : Type*} [TopologicalSpace β] {A : Set 
   intro x hx
   simp only [Set.mem_image, mem_derivedSet] at hx
   obtain ⟨y, hy1, rfl⟩ := hx
-  convert! hy1.map hf1.continuousAt hf2
+  convert hy1.map hf1.continuousAt hf2
   simp
 
 lemma derivedSet_subset_closure (A : Set X) : derivedSet A ⊆ closure A :=
@@ -86,12 +85,14 @@ lemma closure_eq_self_union_derivedSet (A : Set X) : closure A = A ∪ derivedSe
   ext
   simp [closure_eq_cluster_pts, clusterPt_principal]
 
-/-- In a `T1Space`, the `derivedSet` of the closure of a set is equal to the derived set of the
+/--
+In a `T1Space`, the `derivedSet` of the closure of a set is equal to the derived set of the
 set itself.
 
 Note: this doesn't hold in a space with the indiscrete topology. For example, if `X` is a type with
 two elements, `x` and `y`, and `A := {x}`, then `closure A = Set.univ` and `derivedSet A = {y}`,
-but `derivedSet Set.univ = Set.univ`. -/
+but `derivedSet Set.univ = Set.univ`.
+-/
 lemma derivedSet_closure [T1Space X] (A : Set X) : derivedSet (closure A) = derivedSet A := by
   refine le_antisymm (fun x hx => ?_) (derivedSet_mono _ _ subset_closure)
   rw [mem_derivedSet, AccPt, (nhdsWithin_basis_open x {x}ᶜ).inf_principal_neBot_iff] at hx ⊢

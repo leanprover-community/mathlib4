@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -20,7 +21,8 @@ term of the Λ² sieve.
 We mostly follow the treatment outlined by Heath-Brown in the notes to an old graduate course. One
 minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(n)}{n}$.
 
-## Results
+## Main statements
+
 * `siftedSum_le_mainSum_errSum_of_UpperBoundSieve` - Every upper bound sieve gives an upper bound
   on the size of the sifted set in terms of `mainSum` and `errSum`
 * `upperMoebius_of_lambda_sq` - Lambda squared weights produce upper bound sieves
@@ -30,7 +32,6 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 * [Heath-Brown, *Lectures on sieves*][heathbrown2002lecturessieves]
 * [Koukoulopoulos, *The Distribution of Prime Numbers*][MR3971232]
-
 -/
 
 @[expose] public section
@@ -41,7 +42,8 @@ open scoped ArithmeticFunction.Moebius
 
 open Finset Real Nat ArithmeticFunction
 
-/-- We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
+/--
+We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
 are weighted by a sequence `a n`. Also take a finite set of primes `P`, represented by a squarefree
 natural number. These are the primes that we will sift from our set `A`. Suppose we can approximate
 `∑ n ∈ A with d ∣ n, a n = ν d * X + R d`, where `X` is an approximation to the total size of `A`
@@ -49,7 +51,8 @@ and `ν` is a multiplicative arithmetic function such that `0 < ν p < 1` for al
 
 Then a sieve-type theorem will give us an upper (or lower) bound on the size of the sifted sum
 `∑ n ∈ support with n.Coprime P, a n`, obtained by removing any elements of `A` that are a
-multiple of a prime in `P`. -/
+multiple of a prime in `P`.
+-/
 structure BoundingSieve where
   /-- The set of natural numbers that is to be sifted. The fundamental lemma yields an upper bound
   on the size of this set after the multiples of small primes have been removed. -/
@@ -161,7 +164,6 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
 @[simp]
 def multSum (d : ℕ) : ℝ := ∑ n ∈ s.support, if d ∣ n then s.weights n else 0
 
-
 /-- The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
   fails to approximate the proportion of the weight that is a multiple of `d`. -/
 @[simp]
@@ -207,8 +209,8 @@ theorem siftedSum_le_sum_of_upperMoebius (muPlus : ℕ → ℝ) (h : IsUpperMoeb
     simp_rw [mul_sum, ← sum_filter]
     congr with n
     congr
-    · rw [← divisors_filter_dvd_of_dvd prodPrimes_ne_zero (Nat.gcd_dvd_left _ _)]
-      ext x; simp +contextual [dvd_gcd_iff]
+    rw [← divisors_filter_dvd_of_dvd prodPrimes_ne_zero (Nat.gcd_dvd_left _ _)]
+    ext x; simp +contextual [dvd_gcd_iff]
   case caseC =>
     rw [sum_comm]
     simp_rw [multSum, ← sum_filter, mul_sum, mul_comm]
@@ -301,7 +303,7 @@ theorem inv_selbergTerms_eq_sum_divisors_moebius_nu {l : ℕ} (hl : Squarefree l
     (hnu_nonzero : s.nu l ≠ 0) :
     (s.selbergTerms l)⁻¹ = ∑ ⟨d, e⟩ ∈ l.divisorsAntidiagonal, (μ d) * (s.nu e)⁻¹ := by
   simp only [selbergTerms_apply, mul_inv, inv_inv,
-    Finset.prod_inv_distrib, s.nu_mult.prodPrimeFactors_one_sub_of_squarefree _ hl, mul_sum]
+    Finset.prod_inv_distrib, s.nu_mult.prodPrimeFactors_one_sub _ hl.ne_zero, mul_sum]
   rw [← Nat.sum_divisorsAntidiagonal fun i _ : ℕ ↦ (s.nu l)⁻¹ * (↑(μ i) * s.nu i)]
   congr! 1 with ⟨d, e⟩ hd
   obtain ⟨rfl, -⟩ : d * e = l ∧ _ := by simpa using hd
@@ -314,7 +316,8 @@ theorem nu_inv_eq_sum_divisors_inv_selbergTerms {d : ℕ} (hdP : d ∣ s.prodPri
   rw [eq_comm, ← sum_filter, Nat.divisors_filter_dvd_of_dvd prodPrimes_ne_zero hdP]
   have hd_pos : 0 < d := Nat.pos_of_ne_zero <| ne_zero_of_dvd_ne_zero prodPrimes_ne_zero hdP
   revert hdP; revert d
-  apply (ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq_on _ (fun _ _ ↦ Nat.dvd_trans)).mpr
+  apply (ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq_on {d | d ∣ s.prodPrimes}
+    (fun _ _ ↦ Nat.dvd_trans)).mpr
   intro l _ hlP
   exact inv_selbergTerms_eq_sum_divisors_moebius_nu
     (Squarefree.squarefree_of_dvd hlP s.prodPrimes_squarefree)

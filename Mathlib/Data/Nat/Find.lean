@@ -6,6 +6,7 @@ Authors: Leonardo de Moura, Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Data.Nat.Basic
+
 import Mathlib.Tactic.Push
 
 /-!
@@ -52,7 +53,8 @@ protected def findX : { n // p n ∧ ∀ m < n, ¬p m } :=
         IH _ ⟨rfl, this⟩ fun n h => this n <| Nat.le_of_succ_le_succ h)
     0 fun _ h => absurd h (Nat.not_lt_zero _)
 
-/-- If `p` is a (decidable) predicate on `ℕ` and `hp : ∃ (n : ℕ), p n` is a proof that
+/--
+If `p` is a (decidable) predicate on `ℕ` and `hp : ∃ (n : ℕ), p n` is a proof that
 there exists some natural number satisfying `p`, then `Nat.find hp` is the
 smallest natural number satisfying `p`. Note that `Nat.find` is protected,
 meaning that you can't just write `find`, even if the `Nat` namespace is open.
@@ -64,15 +66,15 @@ The API for `Nat.find` is:
 * `Nat.find_min'` is the proof that if `m` does satisfy `p` then `Nat.find hp ≤ m`.
 -/
 protected def find : ℕ :=
-  (Nat.findX H).1
+  (Nat.findX H).val
 
 protected theorem find_spec : p (Nat.find H) :=
-  (Nat.findX H).2.left
+  (Nat.findX H).property.left
 
 grind_pattern Nat.find_spec => Nat.find H
 
 protected theorem find_min : ∀ {m : ℕ}, m < Nat.find H → ¬p m :=
-  @(Nat.findX H).2.right
+  @(Nat.findX H).property.right
 
 protected theorem find_min' {m : ℕ} (h : p m) : Nat.find H ≤ m :=
   Nat.le_of_not_gt fun l => Nat.find_min H l h

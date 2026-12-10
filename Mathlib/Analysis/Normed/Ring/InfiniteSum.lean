@@ -5,9 +5,10 @@ Authors: Anatole Dedecker
 -/
 module
 
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 /-! # Multiplying two infinite sums in a normed ring
 
@@ -21,7 +22,6 @@ We first establish results about arbitrary index types, `ι` and `ι'`, and then
 -/
 
 public section
-
 
 variable {R : Type*} {ι : Type*} {ι' : Type*} [NormedRing R]
 
@@ -86,7 +86,8 @@ We prove two versions of the Cauchy product formula. The first one is
 In order to avoid `Nat` subtraction, we also provide
 `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm`,
 where the `n`-th term is a sum over all pairs `(k, l)` such that `k+l=n`, which corresponds to the
-`Finset` `Finset.antidiagonal n`. -/
+`Finset` `Finset.antidiagonal n`.
+-/
 
 section Nat
 
@@ -152,7 +153,7 @@ theorem tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm [CompleteSpace R] {f g 
 theorem hasSum_sum_range_mul_of_summable_norm [CompleteSpace R] {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) :
     HasSum (fun n ↦ ∑ k ∈ range (n + 1), f k * g (n - k)) ((∑' n, f n) * ∑' n, g n) := by
-  convert! (summable_norm_sum_mul_range_of_summable_norm hf hg).of_norm.hasSum
+  convert (summable_norm_sum_mul_range_of_summable_norm hf hg).of_norm.hasSum
   exact tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm hf hg
 
 theorem tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' {f g : ℕ → R}
@@ -166,7 +167,7 @@ theorem hasSum_sum_range_mul_of_summable_norm' {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     HasSum (fun n ↦ ∑ k ∈ range (n + 1), f k * g (n - k)) ((∑' n, f n) * ∑' n, g n) := by
-  convert! (summable_sum_mul_range_of_summable_norm' hf h'f hg h'g).hasSum
+  convert (summable_sum_mul_range_of_summable_norm' hf h'f hg h'g).hasSum
   exact tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' hf h'f hg h'g
 
 end Nat

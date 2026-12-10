@@ -5,13 +5,14 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-import Mathlib.Order.Interval.Set.ProjIcc
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import Mathlib.Tactic.Bound
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Order.LeftRightLim
 public import Mathlib.Topology.Semicontinuity.Defs
-public import Mathlib.Tactic.Bound
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+
+import Mathlib.Data.Finset.Sort
+import Mathlib.Order.Interval.Set.ProjIcc
 
 /-!
 # Functions of bounded variation
@@ -28,7 +29,6 @@ almost everywhere.
 * `LocallyBoundedVariationOn f s` registers that `f` has finite variation on any compact
   subinterval of `s`.
 * `variationOnFromTo f s a b` is the signed variation of `f` on `s ∩ Icc a b`, converted to `ℝ`.
-
 * `eVariationOn.Icc_add_Icc` states that the variation of `f` on `[a, c]` is the sum of its
   variations on `[a, b]` and `[b, c]`.
 * `LocallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn` proves that a function
@@ -59,7 +59,7 @@ the supremum of the sum of `edist (f (u (i+1))) (f (u i))` over all finite incre
 sequences `u` in `s`. -/
 noncomputable def eVariationOn (f : α → E) (s : Set α) : ℝ≥0∞ :=
   ⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
-    ∑ i ∈ Finset.range p.1, edist (f (p.2.1 (i + 1))) (f (p.2.1 i))
+    ∑ i ∈ Finset.range p.1, edist (f (p.2.val (i + 1))) (f (p.2.val i))
 
 /-- A function has bounded variation on a set `s` if its total variation there is finite. -/
 def BoundedVariationOn (f : α → E) (s : Set α) :=
@@ -111,7 +111,8 @@ theorem sum_le_of_monotoneOn_Icc {f : α → E} {s : Set α} {m n : ℕ} {u : �
     _ ≤ ∑ i ∈ Finset.range n, edist (f (v (i + 1))) (f (v i)) :=
       Finset.sum_mono_set _ (Nat.Iio_eq_range n ▸ Finset.Ico_subset_Iio_self)
     _ ≤ eVariationOn f s :=
-      sum_le (fun i j h ↦ hu (π i).2 (π j).2 (monotone_projIcc hmn h)) fun i ↦ us _ (π i).2
+      sum_le (fun i j h ↦ hu (π i).property (π j).property (monotone_projIcc hmn h))
+        fun i ↦ us _ (π i).property
 
 theorem sum_le_of_monotoneOn_Iic {f : α → E} {s : Set α} {n : ℕ} {u : ℕ → α}
     (hu : MonotoneOn u (Iic n)) (us : ∀ i ≤ n, u i ∈ s) :
@@ -124,7 +125,7 @@ it is sometimes handy. -/
 theorem eVariationOn_eq_strictMonoOn (f : α → E) (s : Set α) :
     eVariationOn f s =
       ⨆ p : (n : ℕ) × { u : ℕ → α // StrictMonoOn u (Iic n) ∧ ∀ i ∈ Iic n, u i ∈ s },
-        ∑ i ∈ Finset.range p.1, edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) := by
+        ∑ i ∈ Finset.range p.1, edist (f (p.2.val (i + 1))) (f (p.2.val i)) := by
   apply le_antisymm
   · apply iSup_le
     rintro ⟨n, u, u_mono, u_mem⟩
@@ -336,7 +337,7 @@ theorem add_point (f : α → E) {s : Set α} {x : α} (hx : x ∈ s) (u : ℕ �
       _ ≤ ((∑ i ∈ Finset.Ico 0 (N - 1), edist (f (w (i + 1))) (f (w i))) +
               ∑ i ∈ Finset.Ico (N - 1) (N + 1), edist (f (w (i + 1))) (f (w i))) +
             ∑ i ∈ Finset.Ico (N + 1) (n + 1), edist (f (w (i + 1))) (f (w i)) := by
-        refine add_le_add (add_le_add le_rfl ?_) le_rfl
+        gcongr
         have A : N - 1 + 1 = N := Nat.succ_pred_eq_of_pos Npos
         have B : N - 1 + 1 < N + 1 := A.symm ▸ N.lt_succ_self
         have C : N - 1 < N + 1 := lt_of_le_of_lt N.pred_le N.lt_succ_self
@@ -353,11 +354,11 @@ theorem add_le_union (f : α → E) {s t : Set α} (h : ∀ x ∈ s, ∀ y ∈ t
   by_cases hs : s = ∅
   · simp [hs]
   have : Nonempty { u // Monotone u ∧ ∀ i : ℕ, u i ∈ s } :=
-    nonempty_monotone_mem (nonempty_iff_ne_empty.2 hs)
+    nonempty_monotone_mem (ne_empty_iff_nonempty.1 hs)
   by_cases ht : t = ∅
   · simp [ht]
   have : Nonempty { u // Monotone u ∧ ∀ i : ℕ, u i ∈ t } :=
-    nonempty_monotone_mem (nonempty_iff_ne_empty.2 ht)
+    nonempty_monotone_mem (ne_empty_iff_nonempty.1 ht)
   refine ENNReal.iSup_add_iSup_le ?_
   /- We start from two sequences `u` and `v` along `s` and `t` respectively, and we build a new
     sequence `w` along `s ∪ t` by juxtaposing them. Its variation is larger than the sum of the
@@ -377,7 +378,7 @@ theorem add_le_union (f : α → E) {s t : Set α} (h : ∀ x ∈ s, ∀ y ∈ t
           ∑ i ∈ Finset.Ico (n + 1) (n + 1 + m), edist (f (w (i + 1))) (f (w i)) := by
       congr 1
       rw [Finset.range_eq_Ico]
-      convert!
+      convert
           Finset.sum_Ico_add (fun i : ℕ => edist (f (w (i + 1))) (f (w i))) 0 m (n + 1) using 3 <;>
         abel
     _ ≤ ∑ i ∈ Finset.range (n + 1 + m), edist (f (w (i + 1))) (f (w i)) := by
@@ -408,31 +409,56 @@ theorem Icc_add_Icc (f : α → E) {s : Set α} {a b c : α} (hab : a ≤ b) (hb
     ⟨⟨hb, le_rfl, hbc⟩, inter_subset_right.trans Icc_subset_Ici_self⟩
   rw [← eVariationOn.union f A B, ← inter_union_distrib_left, Icc_union_Icc_eq_Icc hab hbc]
 
+section SuccOrder
+
+variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [SuccOrder ι]
+
+/-- A version of `eVariationOn.sum` indexed by any locally finite linear successor order, such as
+`ℤ`, `ℕ+` or `Fin n`. -/
+theorem sum_Ico (f : α → E) {s : Set α} {u : ι → α} {m n : ι} (hmn : m ≤ n)
+    (hu : MonotoneOn u (Icc m n)) (hs : ∀ i ∈ Ioo m n, u i ∈ s) :
+    ∑ i ∈ Finset.Ico m n, eVariationOn f (s ∩ Icc (u i) (u (Order.succ i))) =
+      eVariationOn f (s ∩ Icc (u m) (u n)) := by
+  induction hmn using Succ.rec with
+  | rfl => simp [Subsingleton.inter_singleton]
+  | succ n hmn ih =>
+    obtain hmax | hmax := em (IsMax n)
+    · rw [hmax.succ_eq] at hu hs ⊢
+      exact ih hu hs
+    have hn := Order.lt_succ_of_not_isMax hmax
+    obtain rfl | hmn := hmn.eq_or_lt
+    · simp [Finset.Ico_succ_right_eq_Icc_of_not_isMax hmax]
+    have hu' := hu.mono <| Icc_subset_Icc_right hn.le
+    calc
+      _ = eVariationOn f (s ∩ Icc (u m) (u n)) +
+            eVariationOn f (s ∩ Icc (u n) (u (Order.succ n))) := by
+        rw [← Finset.insert_Ico_right_eq_Ico_succ_of_not_isMax hmn.le hmax,
+          Finset.sum_insert (by simp), add_comm, ih hu' fun i hi ↦ hs i ⟨hi.1, hi.2.trans hn⟩]
+      _ = eVariationOn f (s ∩ Icc (u m) (u (Order.succ n))) :=
+        Icc_add_Icc f (hu' ⟨le_rfl, hmn.le⟩ ⟨hmn.le, le_rfl⟩ hmn.le)
+          (hu ⟨hmn.le, hn.le⟩ ⟨hmn.le.trans hn.le, le_rfl⟩ hn.le) (hs n ⟨hmn, hn⟩)
+
+/-- A version of `eVariationOn.sum'` indexed by any locally finite linear successor order, such as
+`ℤ`, `ℕ+` or `Fin n`. -/
+theorem sum_Ico' (f : α → E) {u : ι → α} {m n : ι} (hmn : m ≤ n) (hu : MonotoneOn u (Icc m n)) :
+    ∑ i ∈ Finset.Ico m n, eVariationOn f (Icc (u i) (u (Order.succ i))) =
+      eVariationOn f (Icc (u m) (u n)) := by
+  simpa using sum_Ico f (s := univ) hmn hu (by simp)
+
+end SuccOrder
+
 theorem sum (f : α → E) {s : Set α} {E : ℕ → α} (hE : Monotone E) {n : ℕ}
     (hn : ∀ i, 0 < i → i < n → E i ∈ s) :
     ∑ i ∈ Finset.range n, eVariationOn f (s ∩ Icc (E i) (E (i + 1))) =
       eVariationOn f (s ∩ Icc (E 0) (E n)) := by
-  induction n with
-  | zero => simp [Subsingleton.inter_singleton]
-  | succ n ih =>
-    by_cases hn₀ : n = 0
-    · simp [hn₀]
-    rw [← Icc_add_Icc (b := E n)]
-    · rw [← ih (by intros; apply hn <;> omega), Finset.sum_range_succ]
-    · apply hE; lia
-    · apply hE; lia
-    · apply hn <;> omega
+  rw [Finset.range_eq_Ico]
+  exact sum_Ico f (Nat.zero_le n) (hE.monotoneOn _) fun i hi ↦ hn i hi.1 hi.2
 
 theorem sum' (f : α → E) {I : ℕ → α} (hI : Monotone I) {n : ℕ} :
     ∑ i ∈ Finset.range n, eVariationOn f (Icc (I i) (I (i + 1)))
      = eVariationOn f (Icc (I 0) (I n)) := by
-  convert!
-      sum f hI (s := Icc (I 0) (I n)) (n := n)
-        (hn := by intros; rw [mem_Icc]; constructor <;> (apply hI; lia))
-    with i hi
-  · simp only [right_eq_inter]
-    gcongr <;> (apply hI; rw [Finset.mem_range] at hi; lia)
-  · simp
+  rw [Finset.range_eq_Ico]
+  exact sum_Ico' f (Nat.zero_le n) (hI.monotoneOn _)
 
 /-- The variation of `f` on a two-point set `{a, b}` is the distance between its two values. -/
 @[simp]
@@ -534,7 +560,7 @@ theorem comp_inter_Icc_eq_of_monotoneOn (f : α → E) {t : Set β} (φ : β →
     {x y : β} (hx : x ∈ t) (hy : y ∈ t) :
     eVariationOn (f ∘ φ) (t ∩ Icc x y) = eVariationOn f (φ '' t ∩ Icc (φ x) (φ y)) := by
   rcases le_total x y with (h | h)
-  · convert! comp_eq_of_monotoneOn f φ (hφ.mono Set.inter_subset_left)
+  · convert comp_eq_of_monotoneOn f φ (hφ.mono Set.inter_subset_left)
     apply le_antisymm
     · rintro _ ⟨⟨u, us, rfl⟩, vφx, vφy⟩
       rcases le_total x u with (xu | ux)
@@ -567,7 +593,7 @@ open OrderDual
 
 @[simp] theorem comp_ofDual (f : α → E) (s : Set α) :
     eVariationOn (f ∘ ofDual) (ofDual ⁻¹' s) = eVariationOn f s := by
-  convert! comp_eq_of_antitoneOn f ofDual fun _ _ _ _ => id
+  convert comp_eq_of_antitoneOn f ofDual fun _ _ _ _ => id
   simp only [Equiv.image_preimage]
 
 protected lemma _root_.BoundedVariationOn.ofDual
@@ -663,6 +689,7 @@ theorem eVariationOn_on_inter_Iic_eq_Iio_add_edist
 /-- The variation of a function on `Ici a` is the sum of the variation on `Ioi a` and the
 contribution of `a`, i.e., the distance between the right limit and the value at `a`.
 We give a version relative to a set `s`. -/
+@[to_dual existing]
 theorem eVariationOn_on_inter_Ici_eq_Ioi_add_edist
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {a : α} {l : M}
     (h : (𝓝[s ∩ Ioi a] a).NeBot) (ha : a ∈ s)
@@ -673,6 +700,8 @@ theorem eVariationOn_on_inter_Ici_eq_Ioi_add_edist
 
 /-- If a function is continuous on the left at a point `a`, then its variations on `Iio a` and
 on `Iic a` coincide. We give a version relative to a set `s`. -/
+@[to_dual /-- If a function is continuous on the right at a point `a`, then its variations on
+`Ioi a` and on `Ici a` coincide. We give a version relative to a set `s`. -/]
 lemma eVariationOn_inter_Iio_eq_inter_Iic_of_continuousWithinAt
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {a : α}
     (h : (𝓝[s ∩ Iio a] a).NeBot) (h' : ContinuousWithinAt f (s ∩ Iic a) a) :
@@ -683,15 +712,7 @@ lemma eVariationOn_inter_Iio_eq_inter_Iic_of_continuousWithinAt
   · congr 1
     grind
 
-/-- If a function is continuous on the right at a point `a`, then its variations on `Ioi a` and
-on `Ici a` coincide. We give a version relative to a set `s`. -/
-lemma eVariationOn_inter_Ioi_eq_inter_Ici_of_continuousWithinAt
-    [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {a : α}
-    (h : (𝓝[s ∩ Ioi a] a).NeBot) (h' : ContinuousWithinAt f (s ∩ Ici a) a) :
-    eVariationOn f (s ∩ Ioi a) = eVariationOn f (s ∩ Ici a) := by
-  rw [← comp_ofDual f, ← comp_ofDual f]
-  exact eVariationOn_inter_Iio_eq_inter_Iic_of_continuousWithinAt h h'
-
+@[to_dual]
 lemma eVariationOn_Ioc_eq_Icc_of_continuousWithinAt'
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {a b : α}
     [h : (𝓝[>] a).NeBot] (h' : ContinuousWithinAt f (Ici a) a) :
@@ -704,6 +725,7 @@ lemma eVariationOn_Ioc_eq_Icc_of_continuousWithinAt'
   convert eVariationOn_inter_Ioi_eq_inter_Ici_of_continuousWithinAt this
     (h'.mono inter_subset_right) <;> grind
 
+@[to_dual]
 lemma eVariationOn_Ioc_eq_Icc_of_continuousWithinAt
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] {f : α → M} {a b : α}
     (h' : ContinuousWithinAt f (Ici a) a) :
@@ -712,20 +734,6 @@ lemma eVariationOn_Ioc_eq_Icc_of_continuousWithinAt
   · simp [hab]
   have : (𝓝[Ioi a] a).NeBot := nhdsGT_neBot_of_exists_gt ⟨b, hab⟩
   exact eVariationOn_Ioc_eq_Icc_of_continuousWithinAt' h'
-
-lemma eVariationOn_Ico_eq_Icc_of_continuousWithinAt'
-    [TopologicalSpace α] [OrderTopology α] {f : α → M} {a b : α}
-    [h : (𝓝[<] a).NeBot] (h' : ContinuousWithinAt f (Iic a) a) :
-    eVariationOn f (Ico b a) = eVariationOn f (Icc b a) := by
-  rw [← comp_ofDual f, ← comp_ofDual f, ← Ioc_toDual, ← Icc_toDual]
-  exact eVariationOn_Ioc_eq_Icc_of_continuousWithinAt' h'
-
-lemma eVariationOn_Ico_eq_Icc_of_continuousWithinAt
-    [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] {f : α → M} {a b : α}
-    (h' : ContinuousWithinAt f (Iic a) a) :
-    eVariationOn f (Ico b a) = eVariationOn f (Icc b a) := by
-  rw [← comp_ofDual f, ← comp_ofDual f, ← Ioc_toDual, ← Icc_toDual]
-  exact eVariationOn_Ioc_eq_Icc_of_continuousWithinAt h'
 
 lemma exists_lt_eVariationOn_inter_Icc {f : α → E} {ε : ℝ≥0∞} {s : Set α}
     (h : ε < eVariationOn f s) : ∃ a ∈ s, ∃ b ∈ s, a < b ∧ ε < eVariationOn f (s ∩ Icc a b) := by
@@ -844,6 +852,7 @@ theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Ico_zero
 
 /-- If a function has bounded variation, then the variation on small open-closed
 intervals to the right of any point tends to `0`. -/
+@[to_dual existing]
 theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Ioc_zero [TopologicalSpace α]
     [OrderTopology α] {f : α → E} {s : Set α} (hf : BoundedVariationOn f s) (x : α) :
     Tendsto (fun y ↦ eVariationOn f (s ∩ Ioc x y)) (𝓝[s] x) (𝓝 0) := by
@@ -865,12 +874,14 @@ theorem _root_.BoundedVariationOn.exists_tendsto_left [CompleteSpace M] [Topolog
     (hf.mono inter_subset_left) _ (fun y hy ↦ inter_mem_nhdsWithin _ (Ici_mem_nhds hy.2)) hs
 
 /-- A bounded variation function has a limit on its right within a set. -/
+@[to_dual existing exists_tendsto_left]
 theorem _root_.BoundedVariationOn.exists_tendsto_right [CompleteSpace M] [TopologicalSpace α]
     [OrderTopology α] {f : α → M} {s : Set α} (hf : BoundedVariationOn f s) (x : α) :
     ∃ l, Tendsto f (𝓝[s ∩ Ioi x] x) (𝓝 l) :=
   hf.ofDual.exists_tendsto_left (toDual x)
 
 /-- A bounded variation function tends to its left-limit on its left. -/
+@[to_dual /-- A bounded variation function tends to its left-limit on its left. -/]
 theorem _root_.BoundedVariationOn.tendsto_leftLim [CompleteSpace M] [TopologicalSpace α]
     [OrderTopology α] {f : α → M} (hf : BoundedVariationOn f univ) (x : α) :
     Tendsto f (𝓝[<] x) (𝓝 (f.leftLim x)) := by
@@ -878,12 +889,7 @@ theorem _root_.BoundedVariationOn.tendsto_leftLim [CompleteSpace M] [Topological
   convert! hf.exists_tendsto_left x
   simp
 
-/-- A bounded variation function tends to its right-limit on its right. -/
-theorem _root_.BoundedVariationOn.tendsto_rightLim [CompleteSpace M] [TopologicalSpace α]
-    [OrderTopology α] {f : α → M} (hf : BoundedVariationOn f univ) (x : α) :
-    Tendsto f (𝓝[>] x) (𝓝 (f.rightLim x)) :=
-  hf.ofDual.tendsto_leftLim x
-
+@[to_dual]
 theorem _root_.BoundedVariationOn.eVariationOn_Iic_eq_Iio_add_edist [CompleteSpace M]
     [DenselyOrdered α] {f : α → M} {a : α} (hf : BoundedVariationOn f univ) :
     eVariationOn f (Iic a) = eVariationOn f (Iio a) + edist (f a) (f.leftLim a) := by
@@ -900,15 +906,12 @@ theorem _root_.BoundedVariationOn.eVariationOn_Iic_eq_Iio_add_edist [CompleteSpa
     simpa only [univ_inter] using hf.tendsto_leftLim _
   simpa using this
 
-theorem _root_.BoundedVariationOn.eVariationOn_Ici_eq_Ioi_add_edist [CompleteSpace M]
-    [DenselyOrdered α] {f : α → M} {a : α} (hf : BoundedVariationOn f univ) :
-    eVariationOn f (Ici a) = eVariationOn f (Ioi a) + edist (f a) (f.rightLim a) := by
-  rw [← eVariationOn.comp_ofDual f, ← eVariationOn.comp_ofDual f]
-  exact hf.ofDual.eVariationOn_Iic_eq_Iio_add_edist (a := toDual a)
-
 /-- If a function has bounded variation, then the variation on
 small closed intervals to the left of this point tends to the contribution of the point, i.e.,
-the distance between the left limit and the value at the point -/
+the distance between the left limit and the value at the point. -/
+@[to_dual tendsto_eVariationOn_Icc_right /-- If a function has bounded variation, then the variation
+on small closed intervals to the right of this point tends to the contribution of the point, i.e.,
+the distance between the right limit and the value at the point. -/]
 theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_left
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {l : M}
     (hf : BoundedVariationOn f s) {x : α} (h'f : Tendsto f (𝓝[s ∩ Iio x] x) (𝓝 l)) (hx : x ∈ s) :
@@ -932,23 +935,9 @@ theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_left
   apply Tendsto.add ?_ tendsto_const_nhds
   exact (hf.tendsto_eVariationOn_Ico_zero x).mono_left (nhdsWithin_mono _ inter_subset_left)
 
-/-- If a function has bounded variation, then the variation on
-small closed intervals to the right of this point tends to the contribution of the point, i.e.,
-the distance between the right limit and the value at the point -/
-theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_right
-    [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {l : M}
-    (hf : BoundedVariationOn f s) {x : α} (h'f : Tendsto f (𝓝[s ∩ Ioi x] x) (𝓝 l)) (hx : x ∈ s) :
-    Tendsto (fun y ↦ eVariationOn f (s ∩ Icc x y)) (𝓝[s ∩ Ioi x] x) (𝓝 (edist (f x) l)) := by
-  have : (fun y ↦ eVariationOn f (s ∩ Icc x y)) =
-      (fun y ↦ eVariationOn (f ∘ ofDual) (ofDual ⁻¹' s ∩ Icc (toDual y) (toDual x))) := by
-    ext y
-    rw [Icc_toDual, ← preimage_inter, comp_ofDual]
-  rw [this]
-  exact hf.ofDual.tendsto_eVariationOn_Icc_left h'f hx
-
 /-- If a function has locally bounded variation, then the variation on
 small closed intervals to the left of this point tends to the contribution of the point, i.e.,
-the distance between the left limit and the value at the point -/
+the distance between the left limit and the value at the point. -/
 theorem _root_.LocallyBoundedVariationOn.tendsto_eVariationOn_Icc_left
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {l : M}
     (hf : LocallyBoundedVariationOn f s) {x : α}
@@ -969,7 +958,8 @@ theorem _root_.LocallyBoundedVariationOn.tendsto_eVariationOn_Icc_left
 
 /-- If a function has locally bounded variation, then the variation on
 small closed intervals to the right of this point tends to the contribution of the point, i.e.,
-the distance between the right limit and the value at the point -/
+the distance between the right limit and the value at the point. -/
+@[to_dual existing tendsto_eVariationOn_Icc_left]
 theorem _root_.LocallyBoundedVariationOn.tendsto_eVariationOn_Icc_right
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α} {l : M}
     (hf : LocallyBoundedVariationOn f s) {x : α}
@@ -984,6 +974,9 @@ theorem _root_.LocallyBoundedVariationOn.tendsto_eVariationOn_Icc_right
 
 /-- If a function has bounded variation and is left-continuous at a point, then the variation on
 small closed intervals to the left of this point tends to `0`. -/
+@[to_dual tendsto_eVariationOn_Icc_zero_right /-- If a function has bounded variation and is
+right-continuous at a point, then the variation on small closed intervals to the right of this point
+tends to `0`. -/]
 theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_zero_left
     [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α}
     (hf : BoundedVariationOn f s) {x : α} (h : ContinuousWithinAt f (s ∩ Iic x) x) :
@@ -1001,24 +994,11 @@ theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_zero_left
       grind [Set.Subsingleton]
   have W := eVariationOn_inter_Iio_eq_inter_Iic_of_continuousWithinAt (f := f)
     (s := s ∩ Icc y x) (a := x) ?_ ?_
-  · convert! W using 2 <;> grind
+  · convert W using 2 <;> grind
   · rwa [show s ∩ Icc y x ∩ Iio x = (s ∩ Iio x) ∩ Ici y by grind, nhdsWithin_inter_of_mem']
     apply mem_nhdsWithin_of_mem_nhds
     exact Ici_mem_nhds hy
   · apply h.mono (by grind)
-
-/-- If a function has bounded variation and is right-continuous at a point, then the variation on
-small closed intervals to the right of this point tends to `0`. -/
-theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_zero_right
-    [TopologicalSpace α] [OrderTopology α] {f : α → M} {s : Set α}
-    (hf : BoundedVariationOn f s) {x : α} (h : ContinuousWithinAt f (s ∩ Ici x) x) :
-    Tendsto (fun y ↦ eVariationOn f (s ∩ Icc x y)) (𝓝[s] x) (𝓝 0) := by
-  have : (fun y ↦ eVariationOn f (s ∩ Icc x y)) =
-      (fun y ↦ eVariationOn (f ∘ ofDual) (ofDual ⁻¹' s ∩ Icc (toDual y) (toDual x))) := by
-    ext y
-    rw [Icc_toDual, ← preimage_inter, comp_ofDual]
-  rw [this]
-  exact hf.ofDual.tendsto_eVariationOn_Icc_zero_left h
 
 /-- If a function `g` is at each point `x` a limit of `f` to the left or to the right (or more
 generally a cluster point of the values of `f` around `x`) then the variation of `g` is bounded
@@ -1073,6 +1053,7 @@ private lemma eVariationOn_le_of_mapClusterPt
     grind
   exact sum_le_of_monotoneOn_Iic v_mono.monotoneOn (by grind)
 
+@[to_dual]
 lemma eVariationOn_leftLim_le [TopologicalSpace α] [OrderTopology α] {f : α → M}
     {s : Set α} (hs : IsOpen s) :
     eVariationOn f.leftLim s ≤ eVariationOn f s := by
@@ -1080,32 +1061,18 @@ lemma eVariationOn_leftLim_le [TopologicalSpace α] [OrderTopology α] {f : α �
   rw [IsOpen.nhdsWithin_eq hs hx]
   exact (mapClusterPt_leftLim f x).mono nhdsWithin_le_nhds
 
-lemma eVariationOn_rightLim_le [TopologicalSpace α] [OrderTopology α] {f : α → M}
-    {s : Set α} (hs : IsOpen s) :
-    eVariationOn f.rightLim s ≤ eVariationOn f s := by
-  apply eVariationOn_le_of_mapClusterPt (fun x hx ↦ ?_)
-  rw [IsOpen.nhdsWithin_eq hs hx]
-  exact (mapClusterPt_rightLim f x).mono nhdsWithin_le_nhds
-
+@[to_dual]
 lemma _root_.BoundedVariationOn.leftLim [TopologicalSpace α] [OrderTopology α] {f : α → M}
     (hf : BoundedVariationOn f univ) : BoundedVariationOn f.leftLim univ :=
   ((eVariationOn_leftLim_le isOpen_univ).trans_lt hf.lt_top).ne
 
-lemma _root_.BoundedVariationOn.rightLim [TopologicalSpace α] [OrderTopology α] {f : α → M}
-    (hf : BoundedVariationOn f univ) : BoundedVariationOn f.rightLim univ :=
-  ((eVariationOn_rightLim_le isOpen_univ).trans_lt hf.lt_top).ne
-
+@[to_dual]
 lemma _root_.BoundedVariationOn.continuousWithinAt_leftLim [TopologicalSpace α] [OrderTopology α]
     [CompleteSpace M] [T3Space M] {f : α → M} (hf : BoundedVariationOn f univ) {x : α} :
     ContinuousWithinAt f.leftLim (Iic x) x := by
   have : Tendsto f.leftLim (𝓝[<] x) (𝓝 (f.leftLim.leftLim x)) := hf.leftLim.tendsto_leftLim x
   rw [leftLim_leftLim (hf.tendsto_leftLim x)] at this
   exact continuousWithinAt_Iio_iff_Iic.1 this
-
-lemma _root_.BoundedVariationOn.continuousWithinAt_rightLim [TopologicalSpace α] [OrderTopology α]
-    [CompleteSpace M] [T3Space M] {f : α → M} (hf : BoundedVariationOn f univ) {x : α} :
-    ContinuousWithinAt f.rightLim (Ici x) x :=
-  BoundedVariationOn.continuousWithinAt_leftLim hf.ofDual
 
 /-! ### Limits of bounded variation functions as `± ∞` -/
 
@@ -1119,6 +1086,7 @@ theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Ici_zero
 
 /-- If a function has bounded variation, then the variation on semi-infinite closed
 intervals tends to `0` at `-∞`. -/
+@[to_dual existing]
 theorem _root_.BoundedVariationOn.tendsto_eVariationOn_Iic_zero
     {f : α → E} {s : Set α} (hf : BoundedVariationOn f s) :
     Tendsto (fun y ↦ eVariationOn f (s ∩ Iic y)) (𝓟 s ⊓ atBot) (𝓝 0) := by
@@ -1139,20 +1107,17 @@ theorem _root_.BoundedVariationOn.exists_tendsto_atTop [CompleteSpace M] [hM : N
       (fun y hy ↦ inter_mem_inf (mem_principal_self s) (Ici_mem_atTop _)) hs
 
 /-- A bounded variation function has a limit at `-∞`. -/
+@[to_dual existing]
 theorem _root_.BoundedVariationOn.exists_tendsto_atBot [CompleteSpace M] [hM : Nonempty M]
     {f : α → M} {s : Set α} (hf : BoundedVariationOn f s) :
     ∃ l, Tendsto f (𝓟 s ⊓ atBot) (𝓝 l) :=
   hf.ofDual.exists_tendsto_atTop
 
+@[to_dual]
 theorem _root_.BoundedVariationOn.tendsto_atTop_limUnder [CompleteSpace M] [hM : Nonempty M]
     {f : α → M} (hf : BoundedVariationOn f univ) :
     Tendsto f atTop (𝓝 (limUnder atTop f)) :=
   tendsto_nhds_limUnder (by simpa using hf.exists_tendsto_atTop)
-
-theorem _root_.BoundedVariationOn.tendsto_atBot_limUnder [CompleteSpace M] [hM : Nonempty M]
-    {f : α → M} (hf : BoundedVariationOn f univ) :
-    Tendsto f atBot (𝓝 (limUnder atBot f)) :=
-  tendsto_nhds_limUnder (by simpa using hf.exists_tendsto_atBot)
 
 end eVariationOn
 

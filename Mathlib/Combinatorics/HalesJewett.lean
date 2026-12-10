@@ -5,11 +5,12 @@ Authors: David Wärn
 -/
 module
 
+public import Mathlib.Data.Fintype.Sum
+
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Shrink
-public import Mathlib.Data.Fintype.Sum
 
 /-!
 # The Hales-Jewett theorem
@@ -37,11 +38,11 @@ to `∑ i : ι, v i`, which sends a combinatorial line to a homothetic copy of `
 
 ## Main results
 
-- `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
-- `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
-- `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
+* `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
+* `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
+* `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
 
-## Implementation details
+## Implementation notes
 
 For convenience, we work directly with finite types instead of natural numbers. That is, we write
 `α, ι, κ` for (finite) types where one might traditionally use natural numbers `n, H, c`. This
@@ -50,10 +51,10 @@ allows us to work directly with `α`, `Option α`, `(ι → α) → κ`, and `ι
 
 ## TODO
 
-- Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
+* Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
   current proof).
 
-- One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
+* One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
   coordinates needed.
 
 ## Tags
@@ -63,7 +64,6 @@ combinatorial line, Ramsey theory, arithmetic progression
 ### References
 
 * https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem
-
 -/
 
 @[expose] public section
@@ -76,7 +76,8 @@ variable {η α ι κ : Type*}
 
 namespace Combinatorics
 
-/-- The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
+/--
+The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
 defines a function `(η → α) → ι → α` from `η → α` to the hypercube, such that for each coordinate
 `i : ι` and direction `e : η`, the function `fun x ↦ l x i` is either `fun x ↦ x e` for some
 direction `e : η` or constant. We require subspaces to be non-degenerate in the sense that, for
@@ -86,7 +87,8 @@ Formally, a subspace is represented by a word `l.idxFun : ι → α ⊕ η` whic
 `fun x ↦ l x i` is `fun x ↦ x e` (corresponding to `l.idxFun i = Sum.inr e`) or constantly `a`
 (corresponding to `l.idxFun i = Sum.inl a`).
 
-When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function.
+-/
 @[ext]
 structure Subspace (η α ι : Type*) where
   /-- The word representing a combinatorial subspace. `l.idxfun i = Sum.inr e` means that
@@ -161,7 +163,8 @@ protected lemma IsMono.reindex {eη : η ≃ η'} {eα : α ≃ α'} {eι : ι �
 
 end Subspace
 
-/-- The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
+/--
+The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
 function `α → ι → α` from `α` to the hypercube, such that for each coordinate `i : ι`, the function
 `fun x ↦ l x i` is either `id` or constant. We require lines to be nontrivial in the sense that
 `fun x ↦ l x i` is `id` for at least one `i`.
@@ -170,7 +173,8 @@ Formally, a line is represented by a word `l.idxFun : ι → Option α` which sa
 `fun x ↦ l x i` is `id` (corresponding to `l.idxFun i = none`) or constantly `y` (corresponding to
 `l.idxFun i = some y`).
 
-When `α` has size `1` there can be many elements of `Line α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Line α ι` defining the same function.
+-/
 @[ext]
 structure Line (α ι : Type*) where
   /-- The word representing a combinatorial line. `l.idxfun i = none` means that
@@ -260,9 +264,9 @@ instance {α ι κ : Type*} [Nonempty ι] [Inhabited κ] :
       has_color := fun _ ↦ rfl}⟩
 
 /-- The type of collections of lines such that
-- each line is only one color except possibly at its endpoint
-- the lines all have the same endpoint
-- the colors of the lines are distinct.
+* each line is only one color except possibly at its endpoint
+* the lines all have the same endpoint
+* the colors of the lines are distinct.
 
 Used in the proof `exists_mono_in_high_dimension`. -/
 structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where

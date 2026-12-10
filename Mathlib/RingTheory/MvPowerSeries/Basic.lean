@@ -5,10 +5,10 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Tactic.NormNum
 
 /-!
@@ -23,36 +23,36 @@ We provide the natural inclusion from multivariate polynomials to multivariate f
 
 ## Main definitions
 
-- `MvPowerSeries.C`: constant power series
+* `MvPowerSeries.C`: constant power series
 
-- `MvPowerSeries.X`: the indeterminates
+* `MvPowerSeries.X`: the indeterminates
 
-- `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
+* `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
   the coefficients of a `MvPowerSeries`, its constant coefficient
 
-- `MvPowerSeries.monomial`: the monomials
+* `MvPowerSeries.monomial`: the monomials
 
-- `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
+* `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
 
-- `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
+* `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
 
-- `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
+* `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
 
-- `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
+* `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
   of a `MvPowerSeries` is nilpotent, then some coefficients of its powers are automatically zero
 
-- `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
+* `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
 
-- `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
+* `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
   conditions for (a power of) an indeterminate to divide a `MvPowerSeries`
 
-- `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
-
+* `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
 
 ## Note
 
 This file sets up the (semi)ring structure on multivariate power series:
 additional results are in:
+
 * `Mathlib/RingTheory/MvPowerSeries/Inverse.lean` : invertibility,
   formal power series over a local ring form a local ring;
 * `Mathlib/RingTheory/MvPowerSeries/Trunc.lean`: truncation of power series.
@@ -71,11 +71,9 @@ Unfortunately there is not yet enough API to show that they are the completion
 of the ring of multivariate polynomials. However, we provide most of the infrastructure
 that is needed to do this. Once I-adic completion (topological or algebraic) is available
 it should not be hard to fill in the details.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -154,7 +152,7 @@ theorem monomial_def [DecidableEq σ] (n : σ →₀ ℕ) :
     monomial n = LinearMap.single R (fun _ ↦ R) n := by
   rw [monomial]
   -- unify the `Decidable` arguments
-  convert! rfl
+  convert rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem coeff_monomial [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
@@ -759,7 +757,7 @@ theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : �
   simp only [add_comm m, Nat.add_le_add_iff_right, ← hk.1,
     ← sum_sdiff (hs), sum_eq_zero (s := s) hs'', add_zero]
   rw [← hs_def]
-  convert! Finset.card_nsmul_le_sum (range n \ s) (fun x ↦ degree (k x)) 1 _
+  convert Finset.card_nsmul_le_sum (range n \ s) (fun x ↦ degree (k x)) 1 _
   · simp only [smul_eq_mul, mul_one]
   · simp only [degree_eq_weight_one, map_sum]
   · simp only [hs_def, mem_filter, mem_sdiff, mem_range, not_and, and_imp]
@@ -816,7 +814,6 @@ instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries 
       simp [algebraMap_apply, coeff_C]⟩⟩
 
 end Algebra
-
 
 end MvPowerSeries
 

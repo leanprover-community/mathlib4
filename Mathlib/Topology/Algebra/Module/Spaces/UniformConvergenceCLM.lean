@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Topology.Hom.ContinuousEvalConst
-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-import Mathlib.Topology.Algebra.SeparationQuotient.Section
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
+import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
 /-!
 # Topologies of uniform convergence on the space of continuous linear maps
@@ -25,14 +25,15 @@ vector space topology if the continuous linear image of any element of `𝔖` is
 of `Bornology.IsVonNBounded`).
 
 The most important examples for such topologies are:
-- the topology of bounded convergence (also called the "strong topology" on the dual space),
+
+* the topology of bounded convergence (also called the "strong topology" on the dual space),
   when `𝔖` is the set of `IsVonNBounded` subsets.
   This coincides with the operator norm topology in the case of `NormedSpace`s,
   and is declared as an instance on `E →L[𝕜] F`
-- the topology of pointwise convergence (also called "weak-\* topology"
+* the topology of pointwise convergence (also called "weak-\* topology"
   or "strong-operator topology" depending on the context), when `𝔖` is the set of finite
   sets or the set of singletons. This is declared as an instance on `PointwiseConvergenceCLM`.
-- the topology of compact convergence, when `𝔖` is the set of compact
+* the topology of compact convergence, when `𝔖` is the set of compact
   sets. This is declared as an instance on `CompactConvergenceCLM`.
 
 ## Main definitions
@@ -74,12 +75,14 @@ variable {𝕜₁ 𝕜₂ : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] (
   [AddCommGroup F] [Module 𝕜₂ F]
 variable (F)
 
-/-- Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
+/--
+Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
 `UniformConvergenceCLM σ F 𝔖` (denoted `E →SLᵤ[σ, 𝔖] F`) is a type synonym of `E →SL[σ] F` equipped
 with the "topology of uniform convergence on the elements of `𝔖`".
 
 If the continuous linear image of any element of `𝔖` is bounded, this makes `E →SL[σ] F` a
-topological vector space. -/
+topological vector space.
+-/
 @[nolint unusedArguments]
 def UniformConvergenceCLM [TopologicalSpace F] (_ : Set (Set E)) := E →SL[σ] F
 
@@ -173,24 +176,24 @@ instance instAddCommGroup [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 :
   inferInstanceAs <| AddCommGroup (E →SL[σ] F)
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsNegApply (E →SLᵤ[σ, 𝔖] F) E F where
+    IsNegApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias neg_apply := neg_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsAddApply (E →SLᵤ[σ, 𝔖] F) E F where
+    IsAddApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias add_apply := add_apply
 
 @[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsSubApply (E →SLᵤ[σ, 𝔖] F) E F where
+    IsSubApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias sub_apply := sub_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsZeroApply (E →SLᵤ[σ, 𝔖] F) E F where
+    IsZeroApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias coe_zero := FunLike.coe_zero
 
@@ -229,7 +232,7 @@ instance instDistribMulAction (M : Type*) [Monoid M] [DistribMulAction M F] [SMu
 
 instance {M : Type*} [Monoid M] [DistribMulAction M F] [SMulCommClass 𝕜₂ M F]
     [TopologicalSpace F] [ContinuousConstSMul M F] (𝔖 : Set (Set E)) :
-    IsSMulApply M (E →SLᵤ[σ, 𝔖] F) E F where
+    IsSMulApply M (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias smul_apply := smul_apply
 
@@ -392,7 +395,7 @@ theorem completeSpace [UniformSpace F] [IsUniformAddGroup F] [ContinuousSMul �
   apply IsClosed.isComplete
   have H₁ : IsClosed {f : E →ᵤ[𝔖] F | Continuous ((UniformOnFun.toFun 𝔖) f)} :=
     UniformOnFun.isClosed_setOfPred_continuous h𝔖
-  convert!
+  convert
     H₁.inter <|
       (LinearMap.isClosed_range_coe E F σ).preimage
         (UniformOnFun.uniformContinuous_toFun h𝔖U).continuous
@@ -403,7 +406,7 @@ variable {𝔖₁ 𝔖₂ : Set (Set E)}
 theorem uniformSpace_mono [UniformSpace F] [IsUniformAddGroup F] (h : 𝔖₂ ⊆ 𝔖₁) :
     instUniformSpace σ F 𝔖₁ ≤ instUniformSpace σ F 𝔖₂ := by
   simp_rw [uniformSpace_eq]
-  exact UniformSpace.comap_mono (UniformOnFun.mono (le_refl _) h)
+  exact UniformSpace.comap_monotone (UniformOnFun.mono (le_refl _) h)
 
 theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h : 𝔖₂ ⊆ 𝔖₁) :
     instTopologicalSpace σ F 𝔖₁ ≤ instTopologicalSpace σ F 𝔖₂ := by

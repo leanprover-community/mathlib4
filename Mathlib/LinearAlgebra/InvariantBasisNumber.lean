@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 Let `R` be a (not necessary commutative) ring.
 
-- `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
+* `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
   implies `n = m`, a property known as the *invariant basis number property.*
 
   This assumption implies that there is a well-defined notion of the rank
@@ -35,45 +35,42 @@ It is also useful to consider the following stronger conditions:
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 
-
 ## Instances
 
-- `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
+* `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
   any left-Noetherian ring satisfies the Orzech property.
   This applies in particular to division rings.
 
-- `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
+* `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
   (for non-trivial rings).
 
-- `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
+* `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
   strong rank condition (and so in particular every division ring or field).
 
-- `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
+* `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
 
-- `invariantBasisNumber_of_rankCondition` : the rank condition implies the
+* `invariantBasisNumber_of_rankCondition` : the rank condition implies the
   invariant basis number property.
 
-- `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
+* `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
   the invariant basis number property.
 
 More generally, every commutative ring satisfies the Orzech property,
 hence the strong rank condition, which is proved in `Mathlib/RingTheory/FiniteType.lean`.
 We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports fewer files.
 
-
 ## Counterexamples to converse results
 
 The following examples can be found in the book of Lam [lam_1999]
 (see also <https://math.stackexchange.com/questions/4711904>):
 
-- Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
+* Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
-- The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
+* The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
   two-sided ideal `(ac − 1, bd − 1, ab, cd)` satisfies the invariant basis number property
   but not the rank condition.
 
-
-## Future work
+## TODO
 
 So far, there is no API at all for the `InvariantBasisNumber` class. There are several natural
 ways to formulate that a module `M` is finitely generated and free, for example
@@ -98,7 +95,6 @@ variants) should be formalized.
 ## Tags
 
 free module, rank, Orzech property, (strong) rank condition, invariant basis number, IBN
-
 -/
 
 public section
@@ -133,7 +129,7 @@ theorem strongRankCondition_iff_succ :
   · exact Nat.not_succ_le_self n (le_of_fin_injective R f hf)
   · by_contra H
     exact
-      h m (f.comp (Function.ExtendByZero.linearMap R (Fin.castLE (not_le.1 H))))
+      h m (f.comp (Function.ExtendByZero.linearMap R R (Fin.castLE (not_le.1 H))))
         (hf.comp (Function.extend_injective (Fin.strictMono_castLE _).injective _))
 
 /-- Any nontrivial ring satisfying Orzech property also satisfies strong rank condition. -/
@@ -232,9 +228,12 @@ theorem card_eq_of_linearEquiv {α β : Type*} [Fintype α] [Fintype β] (f : (�
     (.funCongrLeft R R (Fintype.equivFin α) ≪≫ₗ f ≪≫ₗ
       .symm (.funCongrLeft R R (Fintype.equivFin β)))
 
-theorem nontrivial_of_invariantBasisNumber : Nontrivial R := by
+instance (priority := 100) : Nontrivial R := by
   by_contra! h
   exact zero_ne_one (eq_of_fin_equiv R <| .ofSubsingleton ..)
+
+@[deprecated "use infer_instance instead" (since := "2026-10-08")]
+theorem nontrivial_of_invariantBasisNumber : Nontrivial R := inferInstance
 
 end
 
@@ -258,11 +257,10 @@ end
   We construct the isomorphism in two steps:
   1. We construct the ring `R^n/I^n`, show that it is an `R/I`-module and show that there is an
      isomorphism of `R/I`-modules `R^n/I^n ≃ (R/I)^n`. This isomorphism is called
-    `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
+     `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
   2. We construct an isomorphism of `R/I`-modules `R^n/I^n ≃ R^m/I^m` using the isomorphism
      `R^n ≃ R^m`.
 -/
-
 
 section
 

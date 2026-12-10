@@ -5,9 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Instances.Rat
+
+import Mathlib.Topology.Instances.Irrational
 import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
@@ -19,18 +20,17 @@ compactification.
 
 ## Main statements
 
-- `Rat.TotallyDisconnectedSpace`: `ℚ` is a totally disconnected space;
+* `Rat.TotallyDisconnectedSpace`: `ℚ` is a totally disconnected space;
 
-- `Rat.not_countably_generated_nhds_infty_opc`: the filter of neighbourhoods of infinity in
+* `Rat.not_countably_generated_nhds_infty_opc`: the filter of neighbourhoods of infinity in
   `OnePoint ℚ` is not countably generated.
 
 ## Notation
 
-- `ℚ∞` is used as a local notation for `OnePoint ℚ`
+* `ℚ∞` is used as a local notation for `OnePoint ℚ`
 -/
 
 public section
-
 
 open Set Filter TopologicalSpace
 

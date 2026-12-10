@@ -5,9 +5,9 @@ Authors: Joseph Hua
 -/
 module
 
+public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
-public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Localization.Predicate
 
 /-!
@@ -20,16 +20,16 @@ extension as a functor from the free groupoid, and proves uniqueness of this ext
 
 Given a type `C` and a category instance on `C`:
 
-- `CategoryTheory.FreeGroupoid C`: the underlying type of the free groupoid on `C`.
-- `CategoryTheory.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `FreeGroupoid C`.
-- `CategoryTheory.FreeGroupoid.lift`: the lifting of a functor `C ⥤ G` where `G` is a
+* `CategoryTheory.FreeGroupoid C`: the underlying type of the free groupoid on `C`.
+* `CategoryTheory.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `FreeGroupoid C`.
+* `CategoryTheory.FreeGroupoid.lift`: the lifting of a functor `C ⥤ G` where `G` is a
   groupoid, to a functor `CategoryTheory.FreeGroupoid C ⥤ G`.
-- `CategoryTheory.FreeGroupoid.lift_spec` and
+* `CategoryTheory.FreeGroupoid.lift_spec` and
   `CategoryTheory.FreeGroupoid.lift_unique`:
   the proofs that, respectively, `CategoryTheory.FreeGroupoid.lift` indeed is a lifting
   and is the unique one.
-- `CategoryTheory.Grpd.free`: the free functor from `Grpd` to `Cat`
-- `CategoryTheory.Grpd.freeForgetAdjunction`: that `free` is left adjoint to
+* `CategoryTheory.Grpd.free`: the free functor from `Grpd` to `Cat`
+* `CategoryTheory.Grpd.freeForgetAdjunction`: that `free` is left adjoint to
   `Grpd.forgetToCat`.
 
 ## Implementation notes
@@ -37,7 +37,6 @@ Given a type `C` and a category instance on `C`:
 The free groupoid on a category `C` is first defined by taking the free groupoid `G`
 on the underlying *quiver* of `C`. Then the free groupoid on the *category* `C` is defined as
 the quotient of `G` by the relation that makes the inclusion prefunctor `C ⥤q G` a functor.
-
 -/
 
 @[expose] public section
@@ -141,7 +140,6 @@ lemma lift_obj_mk {E : Type u₂} [Groupoid.{v₂} E] (φ : C ⥤ E) (X : C) :
     (lift φ).obj (mk X) = φ.obj X := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma lift_map_homMk {E : Type u₂} [Groupoid.{v₂} E] (φ : C ⥤ E) {X Y : C} (f : X ⟶ Y) :
     (lift φ).map (homMk f) = φ.map f := by

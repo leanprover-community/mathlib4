@@ -5,8 +5,9 @@ Authors: Kenny Lau, Eric Wieser, Antoine Chambert-Loir, María-Inés de Frutos-F
 -/
 module
 
-public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.LinearAlgebra.Prod
+
 import Mathlib.Algebra.Order.Group.Nat
 
 /-!
@@ -20,15 +21,19 @@ It is a square-zero extension because `M^2 = 0`.
 
 Note that expressing this requires bimodules; we write these in general for a
 not-necessarily-commutative `R` as:
+
 ```lean
 variable {R M : Type*} [Semiring R] [AddCommMonoid M]
 variable [Module R M] [Module Rᵐᵒᵖ M] [SMulCommClass R Rᵐᵒᵖ M]
 ```
+
 If we instead work with a commutative `R'` acting symmetrically on `M`, we write
+
 ```lean
 variable {R' M : Type*} [CommSemiring R'] [AddCommMonoid M]
 variable [Module R' M] [Module R'ᵐᵒᵖ M] [IsCentralScalar R' M]
 ```
+
 noting that in this context `IsCentralScalar R' M` implies `SMulCommClass R' R'ᵐᵒᵖ M`.
 
 Many of the later results in this file are only stated for the commutative `R'` for simplicity.
@@ -49,14 +54,14 @@ Many of the later results in this file are only stated for the commutative `R'` 
 * `TrivSqZeroExt.lift`: the universal property of the trivial square-zero extension; algebra
   morphisms `TrivSqZeroExt R M →ₐ[R] A` are uniquely defined by linear maps `M →ₗ[R] A` for
   which the product of any two elements in the range is zero.
-
 -/
 
 @[expose] public section
 
 universe u v w
 
-/-- "Trivial Square-Zero Extension".
+/--
+"Trivial Square-Zero Extension".
 
 Given a module `M` over a ring `R`, the trivial square-zero extension of `M` over `R` is defined
 to be the `R`-algebra `R × M` with multiplication given by
@@ -168,7 +173,6 @@ end Basic
 /-! ### Structures inherited from `Prod`
 
 Additive operators and scalar multiplication operate elementwise. -/
-
 
 section Additive
 
@@ -395,7 +399,6 @@ def sndHom [Semiring R] [AddCommMonoid M] [Module R M] : tsze R M →ₗ[R] M :=
 end Additive
 
 /-! ### Multiplicative structure -/
-
 
 section Mul
 
@@ -707,7 +710,7 @@ abbrev invertibleFstOfInvertible (x : tsze R M) [Invertible x] : Invertible x.fs
 
 theorem fst_invOf (x : tsze R M) [Invertible x] [Invertible x.fst] : (⅟x).fst = ⅟(x.fst) := by
   let := invertibleFstOfInvertible x
-  convert! (rfl : _ = ⅟x.fst)
+  convert (rfl : _ = ⅟x.fst)
 
 theorem mul_left_eq_one (r : R) (x : tsze R M) (h : r * x.fst = 1) :
     (inl r + inr (-((r •> x.snd) <• r))) * x = 1 := by
@@ -729,17 +732,17 @@ set_option backward.isDefEq.respectTransparency false in
 abbrev invertibleOfInvertibleFst (x : tsze R M) [Invertible x.fst] : Invertible x where
   invOf := (⅟x.fst, -(⅟x.fst •> x.snd <• ⅟x.fst))
   invOf_mul_self := by
-    convert! mul_left_eq_one _ _ (invOf_mul_self x.fst)
+    convert mul_left_eq_one _ _ (invOf_mul_self x.fst)
     ext <;> simp
   mul_invOf_self := by
-    convert! mul_right_eq_one _ _ (mul_invOf_self x.fst)
+    convert mul_right_eq_one _ _ (mul_invOf_self x.fst)
     ext <;> simp [smul_comm]
 
 theorem snd_invOf (x : tsze R M) [Invertible x] [Invertible x.fst] :
     (⅟x).snd = -(⅟x.fst •> x.snd <• ⅟x.fst) := by
   let := invertibleOfInvertibleFst x
   convert! congr(TrivSqZeroExt.snd (R := R) (M := M) $((_ : _ = ⅟x)))
-  convert! rfl
+  convert rfl
 
 /-- Together `TrivSqZeroExt.detInvertibleOfInvertible` and `TrivSqZeroExt.invertibleOfDetInvertible`
 form an equivalence, although both sides of the equiv are subsingleton anyway. -/
@@ -940,7 +943,8 @@ See `TrivSqZeroExt.liftEquiv` for this as an equiv; namely that any such algebra
 factored in this way.
 
 When `R` is commutative, this can be invoked with `f = Algebra.ofId R A`, which satisfies `hfg` and
-`hgf`. This version is captured as an equiv by `TrivSqZeroExt.liftEquivOfComm`. -/
+`hgf`. This version is captured as an equiv by `TrivSqZeroExt.liftEquivOfComm`.
+-/
 def lift (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     (hg : ∀ x y, g x * g y = 0)
     (hfg : ∀ r x, g (r •> x) = f r * g x)
@@ -1001,8 +1005,7 @@ theorem lift_inlAlgHom_inrHom :
     lift (inlAlgHom _ _ _) (inrHom R M |>.restrictScalars S)
       (inr_mul_inr R) (fun _ _ => (inl_mul_inr _ _).symm) (fun _ _ => (inr_mul_inl _ _).symm) =
     AlgHom.id S (tsze R M) :=
-  algHom_ext' (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
-
+  algHom_ext' (lift_comp_inlHom ..) (lift_comp_inrHom ..)
 
 @[simp]
 theorem range_inlAlgHom_sup_adjoin_range_inr :
@@ -1023,12 +1026,14 @@ theorem range_liftAux (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     AlgHom.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
     lift_apply_inr, Algebra.map_top]
 
-/-- A universal property of the trivial square-zero extension, providing a unique
+/--
+A universal property of the trivial square-zero extension, providing a unique
 `TrivSqZeroExt R M →ₐ[R] A` for every pair of maps `f : R →ₐ[S] A` and `g : M →ₗ[S] A`,
 where the range of `g` has no non-zero products, and scaling the input to `g` on the left or right
 amounts to a corresponding multiplication by `f` in the output.
 
-This isomorphism is named to match the very similar `Complex.lift`. -/
+This isomorphism is named to match the very similar `Complex.lift`.
+-/
 @[simps! apply symm_apply_coe]
 def liftEquiv :
     {fg : (R →ₐ[S] A) × (M →ₗ[S] A) //
@@ -1042,8 +1047,8 @@ def liftEquiv :
         (map_mul F _ _).symm.trans <| (F.congr_arg <| inr_mul_inr _ _ _).trans (map_zero F)),
       (fun _r _x => (F.congr_arg (inl_mul_inr _ _).symm).trans (map_mul F _ _)),
       (fun _r _x => (F.congr_arg (inr_mul_inl _ _).symm).trans (map_mul F _ _))⟩
-  left_inv _f := Subtype.ext <| Prod.ext (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
-  right_inv _F := algHom_ext' (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
+  left_inv _f := Subtype.ext <| Prod.ext (lift_comp_inlHom ..) (lift_comp_inrHom ..)
+  right_inv _F := algHom_ext' (lift_comp_inlHom ..) (lift_comp_inrHom ..)
 
 /-- A simplified version of `TrivSqZeroExt.liftEquiv` for the commutative case. -/
 @[simps! apply symm_apply_coe]
@@ -1061,7 +1066,8 @@ section map
 variable {N P : Type*} [AddCommMonoid N] [Module R' N] [Module R'ᵐᵒᵖ N] [IsCentralScalar R' N]
   [AddCommMonoid P] [Module R' P] [Module R'ᵐᵒᵖ P] [IsCentralScalar R' P]
 
-/-- Functoriality of `TrivSqZeroExt` when the ring is commutative: a linear map
+/--
+Functoriality of `TrivSqZeroExt` when the ring is commutative: a linear map
 `f : M →ₗ[R'] N` induces a morphism of `R'`-algebras from `TrivSqZeroExt R' M` to
 `TrivSqZeroExt R' N`.
 

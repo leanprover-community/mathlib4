@@ -6,7 +6,6 @@ Authors: Kyle Miller
 module
 
 public meta import Lean.Meta.Tactic.Refl
-
 public import Mathlib.Basic.Logic.Basic
 
 /-!
@@ -114,11 +113,14 @@ fact that the type(s) of `x` and `y` are *subsingletons* (a type with exactly ze
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
-- proof irrelevance
-- heterogeneous proof irrelevance (via `proof_irrel_heq`)
-- using `Subsingleton` (via `Subsingleton.elim`)
-- proving instances of the type `BEq α` are equal if they are both lawful
+
+* proof irrelevance
+* heterogeneous proof irrelevance (via `proof_irrel_heq`)
+* using `Subsingleton` (via `Subsingleton.elim`)
+* proving instances of the type `BEq α` are equal if they are both lawful
   (via `lawful_beq_subsingleton`)
+
+In addition:
 
 * `subsingleton [inst1, inst2, ...]` can be used to add additional `Subsingleton` instances
   to the local context. This can be more flexible than

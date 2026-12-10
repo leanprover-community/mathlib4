@@ -24,7 +24,7 @@ require that, for every `x y  : R` such that `x ≤ y`, there exist some `s` suc
 This is because we need this type class to work for `ℝ≥0` for the
 continuous functional calculus. We could instead assume `[OrderedSub R] [ContinuousSub R]`, but that
 would lead to a proliferation of type class assumptions in the general case of the continuous
-functional calculus, which we want to avoid because there is *already* a proliferation of type
+functional calculus, which we want to avoid because there is _already_ a proliferation of type
 classes there. At the moment, we only expect this class to be used in that context so this is a
 reasonable compromise.
 
@@ -81,8 +81,8 @@ instance instStarOrderedRing {R : Type*}
     StarOrderedRing C(α, R)₀ where
   le_iff f g := by
     constructor
-    · rw [le_def, ← ContinuousMap.coe_coe, ← ContinuousMap.coe_coe g, ← ContinuousMap.le_def,
-        StarOrderedRing.le_iff]
+    · rw [le_def, ← ContinuousMap.coe_ofClass, ← ContinuousMap.coe_ofClass g,
+        ← ContinuousMap.le_def, StarOrderedRing.le_iff]
       rintro ⟨p, hp_mem, hp⟩
       induction hp_mem using AddSubmonoid.closure_induction_left generalizing f g with
       | zero => exact ⟨0, zero_mem _, by ext x; congrm($(hp) x)⟩

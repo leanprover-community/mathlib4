@@ -7,7 +7,7 @@ module
 
 public meta import Mathlib.LinearAlgebra.Matrix.Notation -- shake: keep (!![] elaboration)
 public import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Attr
+
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.ContinuousFunctionalCalculus
@@ -25,7 +25,7 @@ it if the array form can be read directly.
 
 ## Main definitions
 
-- `matchMatrixLit?`: match a matrix literal, closed by default.
+* `matchMatrixLit?`: match a matrix literal, closed by default.
 -/
 
 public meta section

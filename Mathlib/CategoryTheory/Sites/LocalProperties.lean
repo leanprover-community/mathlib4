@@ -5,8 +5,8 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
+public import Mathlib.CategoryTheory.Sites.Over
 
 /-!
 # Local properties of sheaves
@@ -15,7 +15,7 @@ In this file we study properties of sheaves that can be checked on a covering fa
 
 ## Main results
 
-- `CategoryTheory.Sheaf.isIso_iff_of_coversTop`: A morphism of sheaves is an isomorphism if it
+* `CategoryTheory.Sheaf.isIso_iff_of_coversTop`: A morphism of sheaves is an isomorphism if it
   is one on a cover.
 -/
 public section

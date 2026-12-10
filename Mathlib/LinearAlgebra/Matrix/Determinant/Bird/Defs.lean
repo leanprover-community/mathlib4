@@ -5,12 +5,11 @@ Authors: Paul Cadman
 -/
 module
 
-public import Mathlib.Order.Interval.Finset.Fin
-public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.Order.Interval.Finset.Fin
 
 /-!
-
 # A division-free determinant algorithm
 
 This file defines `birdDet`and `Spec.birdDet`, implementations of an
@@ -22,16 +21,15 @@ This determinant algorithm comes from
 
 ## Main definitions
 
-- `BirdDet.birdDet`: The entrypoint for the determinant calculation.
-- `BirdDet.get`: matrix entry lookup.
-- `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
-- `BirdDet.stepEntry`: One scalar recurrence step.
-- `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
+* `BirdDet.birdDet`: The entrypoint for the determinant calculation.
+* `BirdDet.get`: matrix entry lookup.
+* `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
+* `BirdDet.stepEntry`: One scalar recurrence step.
+* `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
 
 ## Main lemmas
 
 The lemmas in this file are unfolding equations.
-
 -/
 
 public section

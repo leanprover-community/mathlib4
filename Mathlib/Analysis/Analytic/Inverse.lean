@@ -6,11 +6,11 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.Linear
 public import Mathlib.Tactic.Positivity
 
-/-!
+import Mathlib.Analysis.Analytic.Linear
 
+/-!
 # Inverse of analytic functions
 
 We construct the left and right inverse of a formal multilinear series with invertible linear term,
@@ -28,7 +28,6 @@ inverse of an analytic open partial homeomorphism is analytic.
 * `p.leftInv_eq_rightInv`: the two inverses coincide.
 * `p.radius_rightInv_pos_of_radius_pos`: if a power series has a positive radius of convergence,
   then so does its inverse.
-
 * `OpenPartialHomeomorph.hasFPowerSeriesAt_symm` shows that, if an open partial homeomorph has a
   power series `p` at a point, with invertible linear part, then the inverse also has a power series
   at the image point, given by `p.leftInv`.
@@ -48,7 +47,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 namespace FormalMultilinearSeries
 
 /-! ### The left inverse of a formal multilinear series -/
-
 
 /-- The left inverse of a formal multilinear series, where the `n`-th term is defined inductively
 in terms of the previous ones to make sure that `(leftInv p i) ∘ p = id`. For this, the linear term
@@ -133,7 +131,7 @@ theorem leftInv_comp (p : FormalMultilinearSeries 𝕜 E F) (i : E ≃L[𝕜] F)
         -∑ c ∈ {c : Composition (n + 2) | c.length < n + 2}.toFinset,
             (p.leftInv i x c.length) (p.applyComposition c v) := by
       simp only [leftInv, _root_.neg_apply, neg_inj, _root_.sum_apply]
-      convert!
+      convert
         (sum_toFinset_eq_subtype (fun c : Composition (n + 2) => c.length < n + 2)
               (fun c : Composition (n + 2) =>
                 (ContinuousMultilinearMap.compAlongComposition
@@ -151,7 +149,6 @@ theorem leftInv_comp (p : FormalMultilinearSeries 𝕜 E F) (i : E ≃L[𝕜] F)
       applyComposition_ones, C, D, -Set.toFinset_ofPred, -Finset.union_singleton]
 
 /-! ### The right inverse of a formal multilinear series -/
-
 
 /-- The right inverse of a formal multilinear series, where the `n`-th term is defined inductively
 in terms of the previous ones to make sure that `p ∘ (rightInv p i) = id`. For this, the linear
@@ -279,7 +276,6 @@ theorem rightInv_coeff (p : FormalMultilinearSeries 𝕜 E F) (i : E ≃L[𝕜] 
 
 /-! ### Coincidence of the left and the right inverse -/
 
-
 theorem leftInv_eq_rightInv (p : FormalMultilinearSeries 𝕜 E F) (i : E ≃L[𝕜] F) (x : E)
     (h : p 1 = (continuousMultilinearCurryFin1 𝕜 E F).symm i) :
     leftInv p i x = rightInv p i x :=
@@ -359,7 +355,6 @@ By induction, we deduce `Sₙ ≤ K a` for all `n`, which gives in particular th
 remains bounded.
 -/
 
-
 /-- First technical lemma to control the growth of coefficients of the inverse. Bound the explicit
 expression for `∑_{k<n+1} aᵏ Qₖ` in terms of a sum of powers of the same sum one step before,
 in a general abstract setup. -/
@@ -414,7 +409,7 @@ theorem radius_right_inv_pos_of_radius_pos_aux1 (n : ℕ) (p : ℕ → ℝ) (hp 
           (fun k : ℕ => (Fintype.piFinset fun _ : Fin k => Ico 1 n : Finset (Fin k → ℕ)))
           (fun n e => ∏ j : Fin n, r * (a ^ e j * p (e j)))]
       congr! with j
-      simp only [← @MultilinearMap.mkPiAlgebra_apply ℝ (Fin j) _ ℝ]
+      simp only [← @MultilinearMap.mkPiAlgebra_apply ℝ (Fin j) ℝ]
       simp only [←
         MultilinearMap.map_sum_finset (MultilinearMap.mkPiAlgebra ℝ (Fin j) ℝ) fun _ (m : ℕ) =>
           r * (a ^ m * p m)]
@@ -575,7 +570,7 @@ lemma HasFPowerSeriesAt.tendsto_partialSum_prod_of_comp
   rcases q.comp_summable_nnreal p hq hp with ⟨r1, r1_pos : 0 < r1, hr1⟩
   let r : ℝ≥0∞ := min r0 r1
   have : Metric.eball (0 : E) r ∈ 𝓝 0 :=
-    Metric.eball_mem_nhds 0 (lt_min h0.r_pos (by exact_mod_cast r1_pos))
+    Metric.eball_mem_nhds 0 (lt_min h0.r_pos (mod_cast r1_pos))
   filter_upwards [this] with y hy
   have hy0 : y ∈ Metric.eball 0 r0 := Metric.eball_subset_eball (min_le_left _ _) hy
   have A : HasSum (fun i : Σ n, Composition n => q.compAlongComposition p i.2 fun _j => y)
@@ -583,19 +578,17 @@ lemma HasFPowerSeriesAt.tendsto_partialSum_prod_of_comp
     have cau : CauchySeq fun s : Finset (Σ n, Composition n) =>
         ∑ i ∈ s, q.compAlongComposition p i.2 fun _j => y := by
       apply cauchySeq_finset_of_norm_bounded (NNReal.summable_coe.2 hr1) _
-      simp only [coe_nnnorm, NNReal.coe_mul, NNReal.coe_pow]
+      simp only [coe_nnNorm, NNReal.coe_mul, NNReal.coe_pow]
       rintro ⟨n, c⟩
       calc
         ‖(compAlongComposition q p c) fun _j : Fin n => y‖ ≤
             ‖compAlongComposition q p c‖ * ∏ _j : Fin n, ‖y‖ := by
           apply ContinuousMultilinearMap.le_opNorm
         _ ≤ ‖compAlongComposition q p c‖ * (r1 : ℝ) ^ n := by
-          apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
           rw [Finset.prod_const, Finset.card_fin]
           gcongr
-          rw [Metric.mem_eball, edist_zero_right] at hy
-          have := le_trans (le_of_lt hy) (min_le_right _ _)
-          rwa [enorm_le_coe, ← NNReal.coe_le_coe, coe_nnnorm] at this
+          rw [Metric.mem_eball, edist_zero_right, lt_min_iff, eNorm_lt_coe] at hy
+          exact mod_cast hy.right.le
     apply HasSum.of_sigma (fun b ↦ hasSum_fintype _) ?_ cau
     simpa [FormalMultilinearSeries.comp] using h0.hasSum hy0
   have B : Tendsto (fun (n : ℕ × ℕ) => ∑ i ∈ compPartialSumTarget 0 n.1 n.2,
@@ -641,7 +634,7 @@ lemma HasFPowerSeriesAt.eventually_hasSum_of_comp {f : E → F} {g : F → G}
         (partialSum_continuous q a).continuousAt
       apply this.tendsto.comp
       apply Tendsto.sub h'y
-      convert! tendsto_const_nhds
+      convert tendsto_const_nhds
       exact (HasFPowerSeriesAt.coeff_zero hf fun _ ↦ 0).symm
     apply u_closed.mem_of_tendsto this
     filter_upwards [Ici_mem_atTop b₀] with b hb using vu (hab _ _ ha hb)
@@ -687,7 +680,7 @@ theorem OpenPartialHomeomorph.hasFPowerSeriesAt_symm (f : OpenPartialHomeomorph 
   refine ⟨min r (p.leftInv i a).radius, min_le_right _ _,
     lt_min r_pos (radius_leftInv_pos_of_radius_pos h.radius_pos hp), fun {y} hy ↦ ?_⟩
   have : y + f a ∈ Metric.eball (f a) r := by
-    simp only [Metric.mem_eball, edist_eq_enorm_sub, sub_zero, lt_min_iff,
+    simp only [Metric.mem_eball, eDist_eq_eNorm_sub, sub_zero, lt_min_iff,
       add_sub_cancel_right] at hy ⊢
     exact hy.1
   simpa [add_comm] using! hr this

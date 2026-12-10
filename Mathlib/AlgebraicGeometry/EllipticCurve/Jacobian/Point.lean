@@ -162,10 +162,12 @@ lemma addXYZ_neg {P : Fin 3 → R} (hP : W'.Equation P) :
   simp +decide [fin3_def_ext, Odd.neg_pow]
 
 variable (W') in
-/-- The negation of a Jacobian point class on a Weierstrass curve `W`.
+/--
+The negation of a Jacobian point class on a Weierstrass curve `W`.
 
 If `P` is a Jacobian point representative on `W`, then `W.negMap ⟦P⟧` is definitionally equivalent
-to `W.neg P`. -/
+to `W.neg P`.
+-/
 def negMap (P : PointClass R) : PointClass R :=
   P.map W'.neg fun _ _ => neg_equiv
 
@@ -304,10 +306,12 @@ lemma nonsingular_add {P Q : Fin 3 → F} (hP : W.Nonsingular P) (hQ : W.Nonsing
             nonsingular_smul _ <| isUnit_addZ_of_X_ne hx]
 
 variable (W') in
-/-- The addition of two Jacobian point classes on a Weierstrass curve `W`.
+/--
+The addition of two Jacobian point classes on a Weierstrass curve `W`.
 
 If `P` and `Q` are two Jacobian point representatives on `W`, then `W.addMap ⟦P⟧ ⟦Q⟧` is
-definitionally equivalent to `W.add P Q`. -/
+definitionally equivalent to `W.add P Q`.
+-/
 noncomputable def addMap (P Q : PointClass R) : PointClass R :=
   Quotient.map₂ W'.add (fun _ _ hP _ _ hQ => add_equiv hP hQ) P Q
 
@@ -409,9 +413,11 @@ lemma fromAffine_some_ne_zero [Nontrivial R] {X Y : R} (h : W'.toAffine.Nonsingu
     fromAffine (.some _ _ h) ≠ 0 :=
   mk_ne_zero <| (nonsingularLift_some ..).mpr h
 
-/-- The negation of a nonsingular Jacobian point on a Weierstrass curve `W`.
+/--
+The negation of a nonsingular Jacobian point on a Weierstrass curve `W`.
 
-Given a nonsingular Jacobian point `P` on `W`, use `-P` instead of `neg P`. -/
+Given a nonsingular Jacobian point `P` on `W`, use `-P` instead of `neg P`.
+-/
 def neg (P : W.Point) : W.Point :=
   ⟨nonsingularLift_negMap P.nonsingular⟩
 
@@ -424,9 +430,11 @@ lemma neg_def (P : W.Point) : -P = P.neg :=
 lemma neg_point (P : W.Point) : (-P).point = W.negMap P.point :=
   rfl
 
-/-- The addition of two nonsingular Jacobian points on a Weierstrass curve `W`.
+/--
+The addition of two nonsingular Jacobian points on a Weierstrass curve `W`.
 
-Given two nonsingular Jacobian points `P` and `Q` on `W`, use `P + Q` instead of `add P Q`. -/
+Given two nonsingular Jacobian points `P` and `Q` on `W`, use `P + Q` instead of `add P Q`.
+-/
 noncomputable def add (P Q : W.Point) : W.Point :=
   ⟨nonsingularLift_addMap P.nonsingular Q.nonsingular⟩
 
@@ -528,11 +536,13 @@ lemma toAffine_add [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Nonsingular P) (h
             toAffine_smul _ <| isUnit_dblZ_of_Y_ne' hP.left hQ.left hPz hx <| not_and.mp hxy hx]
         · rwa [add_of_X_ne hP.left hQ.left hPz hQz hx, toAffine_smul _ <| isUnit_addZ_of_X_ne hx]
 
-/-- The natural map from a nonsingular Jacobian point on a Weierstrass curve `W` to its
+/--
+The natural map from a nonsingular Jacobian point on a Weierstrass curve `W` to its
 corresponding nonsingular point in affine coordinates.
 
 If `hP` is the nonsingular condition underlying a nonsingular Jacobian point `P` on `W`, then
-`toAffineLift ⟨hP⟩` is definitionally equivalent to `toAffine W P`. -/
+`toAffineLift ⟨hP⟩` is definitionally equivalent to `toAffine W P`.
+-/
 noncomputable def toAffineLift (P : W.Point) : W.toAffine.Point :=
   P.point.lift _ fun _ _ => toAffine_of_equiv
 
@@ -564,7 +574,6 @@ lemma toAffineLift_add [DecidableEq F] (P Q : W.Point) :
   rcases P, Q with ⟨@⟨⟨_⟩, hP⟩, @⟨⟨_⟩, hQ⟩⟩
   exact toAffine_add hP hQ
 
-set_option backward.isDefEq.respectTransparency false in
 variable (W) in
 /-- The addition-preserving equivalence between the type of nonsingular Jacobian points on a
 Weierstrass curve `W` and the type of nonsingular points in affine coordinates. -/
@@ -573,7 +582,8 @@ noncomputable def toAffineAddEquiv [DecidableEq F] : W.Point ≃+ W.toAffine.Poi
   toFun := toAffineLift
   invFun := fromAffine
   left_inv := by
-    rintro @⟨⟨P⟩, hP⟩
+    rintro @⟨P, hP⟩
+    induction P using Quotient.inductionOn with | h P => ?_
     by_cases hPz : P z = 0
     · rw [Point.ext_iff, toAffineLift_eq, toAffine_of_Z_eq_zero hPz]
       exact Quotient.eq.mpr <| Setoid.symm <| equiv_zero_of_Z_eq_zero hP hPz

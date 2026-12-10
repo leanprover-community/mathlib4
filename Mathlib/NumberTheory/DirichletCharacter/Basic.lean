@@ -16,12 +16,12 @@ Let `R` be a commutative monoid with zero. A Dirichlet character `χ` of level `
 multiplicative character from `ZMod n` to `R` sending non-units to 0. We then obtain some properties
 of `toUnitHom χ`, the restriction of `χ` to a group homomorphism `(ZMod n)ˣ →* Rˣ`.
 
-Main definitions:
+Main definitions
 
-- `DirichletCharacter`: The type representing a Dirichlet character.
-- `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
-- `conductor`: The conductor of a Dirichlet character.
-- `IsPrimitive`: If the level is equal to the conductor.
+* `DirichletCharacter`: The type representing a Dirichlet character.
+* `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
+* `conductor`: The conductor of a Dirichlet character.
+* `IsPrimitive`: If the level is equal to the conductor.
 
 ## Tags
 
@@ -51,7 +51,7 @@ lemma toUnitHom_inj (ψ : DirichletCharacter R n) : toUnitHom χ = toUnitHom ψ 
 lemma eval_modulus_sub (x : ZMod n) : χ (n - x) = χ (-x) := by simp
 
 lemma apply_ne_zero_iff [Nontrivial R] (a : ℤ) : χ a ≠ 0 ↔ IsCoprime a n := by
-  rw [MulChar.apply_ne_zero_iff, ZMod.coe_int_isUnit_iff_isCoprime, isCoprime_comm]
+  rw [MulChar.apply_ne_zero_iff, ZMod.isUnit_intCast_iff_isCoprime, isCoprime_comm]
 
 lemma apply_eq_zero_iff [Nontrivial R] (a : ℤ) : χ a = 0 ↔ ¬ IsCoprime a n := by
   rw [← (apply_ne_zero_iff χ a).not, ne_eq, not_not]
@@ -313,7 +313,7 @@ theorem changeLevel_primitiveCharacter :
 lemma primitiveCharacter_isPrimitive : IsPrimitive (χ.primitiveCharacter) := by
   by_cases h : χ.conductor = 0
   · rw [isPrimitive_def]
-    convert! conductor_eq_zero_iff_level_eq_zero.mpr h
+    convert conductor_eq_zero_iff_level_eq_zero.mpr h
   · exact le_antisymm (Nat.le_of_dvd (Nat.pos_of_ne_zero h) (conductor_dvd_level _)) <|
       conductor_le_conductor_mem_conductorSet <| conductor_mem_conductorSet χ
 
@@ -408,6 +408,11 @@ theorem conductor_inv (χ : DirichletCharacter R n) :
   nth_rewrite 1 [← inv_inv χ, ← zpow_neg_one, ← zpow_neg_one]
   exact conductor_zpow_dvd ..
 
+variable {χ} in
+/-- The inverse of a primitive Dirichlet character is primitive. -/
+theorem IsPrimitive.inv (hχ : χ.IsPrimitive) : χ⁻¹.IsPrimitive := by
+  grind [isPrimitive_def, conductor_inv]
+
 /-- Dirichlet character associated to multiplication of Dirichlet characters,
 after changing both levels to the same -/
 noncomputable def mul {m : ℕ} (χ₁ : DirichletCharacter R n) (χ₂ : DirichletCharacter R m) :
@@ -484,12 +489,14 @@ theorem mem_annihilator_iff {H : Set (ZMod n)ˣ} {χ : DirichletCharacter R n} :
   simp [map_mul, ha, hb]
 
 variable (R n) in
-/-- The subgroup of Dirichlet characters of level `n` whose primitive character sends the prime `p`
+/--
+The subgroup of Dirichlet characters of level `n` whose primitive character sends the prime `p`
 to `1`. See `mem_subgroupOfPrimitiveMapToOne_iff` for this characterization.
 
 TODO: Generalize to an arbitrary nonzero integer `d`, replacing the hypothesis `p.Prime` with
 a coprimality condition and `n / p ^ n.factorization p` with the largest factor of `n` coprime
-to `d`. This would require additional Mathlib API for that construction. -/
+to `d`. This would require additional Mathlib API for that construction.
+-/
 noncomputable def subgroupOfPrimitiveMapToOne [NeZero n] (p : ℕ) [hp : Fact p.Prime] :
     Subgroup (DirichletCharacter R n) :=
   (annihilator R (n := n / p ^ n.factorization p)
@@ -537,6 +544,9 @@ def Even : Prop := ψ (-1) = 1
 lemma even_or_odd [NoZeroDivisors S] : ψ.Even ∨ ψ.Odd := by
   suffices ψ (-1) ^ 2 = 1 by convert! sq_eq_one_iff.mp this
   rw [← map_pow _, neg_one_sq, map_one]
+
+/-- The trivial Dirichlet character is even. -/
+@[simp] lemma even_one : (1 : DirichletCharacter S m).Even := MulChar.one_apply (by simp)
 
 lemma not_even_and_odd [NeZero (2 : S)] : ¬(ψ.Even ∧ ψ.Odd) := by
   rintro ⟨(h : _ = 1), (h' : _ = -1)⟩

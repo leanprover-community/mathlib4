@@ -19,7 +19,7 @@ group law, with `𝓞` as the identity nonsingular point, which is uniquely dete
 in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Formula.lean`.
 
 With this description, there is an addition-preserving injection from the nonsingular points to the
-ideal class group of the *affine coordinate ring* `F[W] := F[X, Y] / ⟨W(X, Y)⟩`. This is given by
+ideal class group of the _affine coordinate ring_ `F[W] := F[X, Y] / ⟨W(X, Y)⟩`. This is given by
 mapping `𝓞` to the trivial ideal class and a nonsingular affine point `(x, y)` to the ideal class of
 the invertible ideal `⟨X - x, Y - y⟩`. Proving that this is well-defined and preserves addition
 reduces to equalities of ideals checked in `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul`
@@ -114,10 +114,10 @@ open scoped Classical in
 variable (W') in
 /-- The power basis `{1, Y}` for `R[W]` over `R[X]`. -/
 protected noncomputable def basis : Basis (Fin 2) R[X] W'.CoordinateRing :=
-  (subsingleton_or_nontrivial R).by_cases (fun _ => default) fun _ =>
-    (AdjoinRoot.powerBasis' monic_polynomial).basis.reindex <| finCongr natDegree_polynomial
+  subsingleton_or_nontrivial R |>.by_cases (fun _ => default) fun _ =>
+    AdjoinRoot.powerBasis' monic_polynomial |>.basis.reindex <| finCongr <|
+      AdjoinRoot.powerBasis'_dim _ |>.trans natDegree_polynomial
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma basis_apply (n : Fin 2) :
     CoordinateRing.basis W' n = (AdjoinRoot.powerBasis' monic_polynomial).gen ^ (n : ℕ) := by
   classical
@@ -312,7 +312,7 @@ lemma XYIdeal_neg_mul {x y : F} (h : W.Nonsingular x y) :
   convert! mul_top (_ : Ideal W.CoordinateRing) using 2
   on_goal 2 => infer_instance
   simp_rw [← Set.image_singleton (f := mk W), ← Set.image_insert_eq, ← map_span]
-  convert! map_top (R := F[X][Y]) (mk W) using 1
+  convert map_top (R := F[X][Y]) (mk W) using 1
   apply congr_arg
   simp_rw [eq_top_iff_one, mem_span_insert', mem_span_singleton']
   rcases ((nonsingular_iff' ..).mp h).right with hx | hy
@@ -349,7 +349,7 @@ lemma XYIdeal_mul_XYIdeal [DecidableEq F] {x₁ x₂ y₁ y₂ : F}
     ← sub_eq_add_neg, ← sub_mul, ← map_sub <| mk W, sub_sub_sub_cancel_right, span_insert,
     ← span_singleton_mul_span_singleton, ← sup_rw, ← Ideal.sup_mul, ← Ideal.sup_mul]
   apply congr_arg (_ ∘ _)
-  convert! top_mul (_ : Ideal W.CoordinateRing)
+  convert top_mul (_ : Ideal W.CoordinateRing)
   simp_rw [XClass, ← Set.image_singleton (f := mk W), ← map_span, ← Ideal.map_sup, eq_top_iff_one,
     mem_map_iff_of_surjective _ AdjoinRoot.mk_surjective, ← span_insert, mem_span_insert',
     mem_span_singleton']
@@ -379,7 +379,7 @@ noncomputable def XYIdeal' {x y : F} (h : W.Nonsingular x y) :
   Units.mkOfMulEqOne (XYIdeal W x (C y)) (XYIdeal W x (C <| W.negY x y) *
       (XIdeal W x : FractionalIdeal W.CoordinateRing⁰ W.FunctionField)⁻¹) <| by
     rw [← mul_assoc, ← coeIdeal_mul, mul_comm <| XYIdeal W .., XYIdeal_neg_mul h, XIdeal,
-      FractionalIdeal.coe_ideal_span_singleton_mul_inv W.FunctionField <| XClass_ne_zero x]
+      FractionalIdeal.coeIdeal_span_singleton_mul_inv W.FunctionField <| XClass_ne_zero x]
 
 lemma XYIdeal'_eq {x y : F} (h : W.Nonsingular x y) :
     (XYIdeal' h : FractionalIdeal W.CoordinateRing⁰ W.FunctionField) = XYIdeal W x (C y) :=
@@ -440,14 +440,14 @@ lemma degree_norm_smul_basis [IsDomain R] (p q : R[X]) :
         · exact (hq hq').elim -- `hq'` should be `rfl`
         · rw [hq'] at hdpq hdq -- line should be redundant
           rcases le_or_gt dp (dq + 1) with hpq | hpq
-          · convert!
+          · convert
             (degree_sub_eq_right_of_degree_lt <|
                   (degree_sub_le _ _).trans_lt <|
                     max_lt_iff.mpr ⟨hdp.trans_lt _, hdpq.trans_lt _⟩).trans
               (max_eq_right_of_lt _).symm <;> rw [hdq] <;>
                 exact WithBot.coe_lt_coe.mpr <| by dsimp; linarith only [hpq]
           · rw [sub_sub]
-            convert!
+            convert
               (degree_sub_eq_left_of_degree_lt <|
                     (degree_add_le _ _).trans_lt <|
                       max_lt_iff.mpr ⟨hdpq.trans_lt _, hdq.trans_lt _⟩).trans
@@ -616,9 +616,11 @@ lemma zero_def : 0 = (zero : W'.Point) :=
 lemma some_ne_zero {x y : R} (h : W'.Nonsingular x y) : some _ _ h ≠ 0 := by
   rintro (_ | _)
 
-/-- The negation of a nonsingular point on a Weierstrass curve in affine coordinates.
+/--
+The negation of a nonsingular point on a Weierstrass curve in affine coordinates.
 
-Given a nonsingular point `P` in affine coordinates, use `-P` instead of `neg P`. -/
+Given a nonsingular point `P` in affine coordinates, use `-P` instead of `neg P`.
+-/
 def neg : W'.Point → W'.Point
   | 0 => 0
   | some _ _ h => some _ _ <| (nonsingular_neg ..).mpr h
@@ -652,9 +654,11 @@ lemma X_eq_iff {x₁ y₁ x₂ y₂ : F} {h₁ : W.Nonsingular x₁ y₁} {h₂ 
 
 variable [DecidableEq F] [DecidableEq K] [DecidableEq L]
 
-/-- The addition of two nonsingular points on a Weierstrass curve in affine coordinates.
+/--
+The addition of two nonsingular points on a Weierstrass curve in affine coordinates.
 
-Given two nonsingular points `P` and `Q` in affine coordinates, use `P + Q` instead of `add P Q`. -/
+Given two nonsingular points `P` and `Q` in affine coordinates, use `P + Q` instead of `add P Q`.
+-/
 def add : W.Point → W.Point → W.Point
   | 0, P => P
   | P, 0 => P
@@ -744,18 +748,17 @@ theorem isRoot_twoTorsionPolynomial_iff (h2 : NeZero (2 : F)) (hΔ : W.Δ ≠ 0)
   · rintro ⟨y, hns, hP⟩
     exact isRoot_twoTorsionPolynomial_of_add_self hns hP
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The group homomorphism mapping a nonsingular affine point `(x, y)` of a Weierstrass curve `W` to
 the class of the non-zero fractional ideal `⟨X - x, Y - y⟩` in the ideal class group of `F[W]`. -/
 @[simps]
 noncomputable def toClass : W.Point →+ Additive (ClassGroup W.CoordinateRing) where
   toFun P := match P with
     | 0 => 0
-    | some _ _ h => ClassGroup.mk W.FunctionField <| CoordinateRing.XYIdeal' h
+    | some _ _ h => .ofMul <| ClassGroup.mk W.FunctionField <| CoordinateRing.XYIdeal' h
   map_zero' := rfl
   map_add' := by
     rintro (_ | ⟨x₁, y₁, h₁⟩) (_ | ⟨x₂, y₂, h₂⟩)
-    any_goals simp only [← zero_def, zero_add, add_zero]
+    all_goals simp only [← zero_def, zero_add, add_zero]
     by_cases hxy : x₁ = x₂ ∧ y₁ = W.negY x₂ y₂
     · simp only [hxy.left, hxy.right, add_of_Y_eq rfl rfl]
       exact (CoordinateRing.mk_XYIdeal'_neg_mul h₂).symm
@@ -863,7 +866,7 @@ noncomputable abbrev baseChange [Algebra F K] [IsScalarTower R F K] :
 lemma map_baseChange [Algebra F K] [IsScalarTower R F K] [Algebra F L] [IsScalarTower R F L]
     (f : K →ₐ[F] L) (P : (W'⁄F).Point) : map f (baseChange F K P) = baseChange F L P := by
   have : Subsingleton (F →ₐ[F] L) := inferInstance
-  convert! map_map (Algebra.ofId F K) f P
+  convert map_map (Algebra.ofId F K) f P
 
 end Point
 
@@ -876,14 +879,16 @@ by producing a coordinate vector in `Fin 2 → R` that represents the projective
 
 namespace Point
 
-/-- This map sends a point `P` on a Weierstrass curve `W'` in affine coordinates
+/--
+This map sends a point `P` on a Weierstrass curve `W'` in affine coordinates
 to a representative of its image on ℙ¹ under the x-coordinate map.
 We take `![1, 0]` for the point at infinity and `![x, 1]`,
 where `x` is the x-coordinate of `P`, for an affine point.
 
 We define it in the general setting of a commutative base ring, even though the definition
 of points in this setting is not really correct. For Weierstrass curves over fields, this
-gives the correct notion. -/
+gives the correct notion.
+-/
 noncomputable def xRep : W'.Point → Fin 2 → R
   | 0 => ![1, 0]
   | some x _ _ => ![x, 1]

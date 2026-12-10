@@ -5,8 +5,9 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
+public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
+
 import Mathlib.CategoryTheory.GuitartExact.KanExtension
 
 /-!
@@ -20,7 +21,7 @@ Then, the lemma `hasPointwiseLeftDerivedFunctor_iff_of_isLeftDerivabilityStructu
 says that `F` has a pointwise left derived functor with respect to `W₂`
 if and only if `Φ.functor ⋙ F` has a pointwise left derived functor
 with respect to `W₁`. This is essentially the Proposition 5.5 from the article
-*Structures de dérivabilité* by Bruno Kahn and Georges Maltsiniotis (there,
+_Structures de dérivabilité_ by Bruno Kahn and Georges Maltsiniotis (there,
 it was stated in terms of absolute derived functors).
 
 In particular, if `Φ.functor ⋙ F` inverts `W₁`, it follows that the
@@ -30,8 +31,8 @@ This file contains the dual results to those obtained in the file
 `Mathlib/CategoryTheory/Localization/DerivabilityStructure/PointwiseRightDerived.lean`.
 
 ## References
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
 
+* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
 -/
 
 @[expose] public section
@@ -81,7 +82,6 @@ lemma leftDerivedFunctorComparison_fac_app (X : C₁) :
 
 variable [Φ.IsLeftDerivabilityStructure]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma hasPointwiseLeftDerivedFunctorAt_iff_of_isLeftDerivabilityStructure (X : C₁) :
     (Φ.functor ⋙ F).HasPointwiseLeftDerivedFunctorAt W₁ X ↔
       F.HasPointwiseLeftDerivedFunctorAt W₂ (Φ.functor.obj X) := by

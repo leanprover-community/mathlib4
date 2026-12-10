@@ -5,10 +5,10 @@ Authors: David Loeffler
 -/
 module
 
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.LiminfLimsup
 
+import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
 /-!
 # Summation filters
@@ -117,10 +117,12 @@ end has_support
 
 section map_comap
 
-/-- Pushforward of a summation filter along an embedding.
+/--
+Pushforward of a summation filter along an embedding.
 
 (We define this only for embeddings, rather than arbitrary maps, since this is the only case needed
-for the intended applications, and this avoids requiring a `DecidableEq` instance on `γ`.) -/
+for the intended applications, and this avoids requiring a `DecidableEq` instance on `γ`.)
+-/
 @[simps] def map (L : SummationFilter β) (f : β ↪ γ) : SummationFilter γ where
   filter := L.filter.map (Finset.map f)
 
@@ -251,7 +253,7 @@ lemma conditional_filter_eq_map_range : (conditional ℕ).filter = atTop.map Fin
       simp only [tendsto_atTop', mem_map, mem_atTop_sets, mem_preimage] <;>
       rintro s ⟨a, ha⟩
   · exact ⟨a + 1, fun b hb ↦ ha (b + 1) (by lia)⟩
-  · exact ⟨a + 1, fun b hb ↦ by convert! ha (b - 1) (by lia); lia⟩
+  · exact ⟨a + 1, fun b hb ↦ by convert ha (b - 1) (by lia); lia⟩
 
 end conditionalTop
 

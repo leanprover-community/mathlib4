@@ -7,10 +7,10 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.Basis
-public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
@@ -41,7 +41,6 @@ basis, det, determinant
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -89,9 +88,11 @@ theorem det_comm' [DecidableEq m] [DecidableEq n] {M : Matrix n m A} {N : Matrix
   rw [← det_submatrix_equiv_self e, ← submatrix_mul_equiv _ _ _ (Equiv.refl n) _, det_comm,
     submatrix_mul_equiv, Equiv.coe_refl, submatrix_id_id]
 
-/-- If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
+/--
+If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
 
-See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa. -/
+See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa.
+-/
 theorem det_conj_of_mul_eq_one [DecidableEq m] [DecidableEq n] {M : Matrix m n A}
     {M' : Matrix n m A} {N : Matrix n n A} (hMM' : M * M' = 1) (hM'M : M' * M = 1) :
     det (M * N * M') = det N := by
@@ -105,7 +106,6 @@ namespace LinearMap
 
 /-! ### Determinant of a linear map -/
 
-
 variable {A : Type*} [CommRing A] [Module A M]
 variable {κ : Type*} [Fintype κ]
 
@@ -116,7 +116,6 @@ theorem det_toMatrix_eq_det_toMatrix [DecidableEq κ] (b : Basis ι A M) (c : Ba
       Matrix.det_conj_of_mul_eq_one] <;>
     rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]
 
-
 /-- The determinant of an endomorphism given a basis.
 
 See `LinearMap.det` for a version that populates the basis non-computably.
@@ -126,25 +125,18 @@ there is no good way to generalize over universe parameters, so we can't fully s
 type that it does not depend on the choice of basis. Instead you can use the `detAux_def''` lemma,
 or avoid mentioning a basis at all using `LinearMap.det`.
 -/
-irreducible_def detAux : Trunc (Basis ι A M) → (M →ₗ[A] M) →* A :=
+@[no_expose] def detAux : Trunc (Basis ι A M) → (M →ₗ[A] M) →* A :=
   Trunc.lift
     (fun b : Basis ι A M => detMonoidHom.comp (toMatrixAlgEquiv b : (M →ₗ[A] M) →* Matrix ι ι A))
     fun b c => MonoidHom.ext <| det_toMatrix_eq_det_toMatrix b c
 
-/-- Unfold lemma for `detAux`.
+/--
+Unfold lemma for `detAux`.
 
 See also `detAux_def''` which allows you to vary the basis.
 -/
 theorem detAux_def' (b : Basis ι A M) (f : M →ₗ[A] M) :
-    LinearMap.detAux (Trunc.mk b) f = Matrix.det (LinearMap.toMatrix b b f) := by
-  #adaptation_note /-- Proof repaired after leanprover/lean4#13492.
-  The first line below was previously just `rw [detAux]`.
-  The replacement proof is a short-term fix, and we request that the authors/maintainers of
-  this file review the proof, and either approve it by removing this note, revise
-  the proof or the prerequisites appropriately, or minimize a problem in lean4 that still
-  needs addressing. -/
-  simp only [detAux_def, Trunc.lift_mk]
-  rfl
+    LinearMap.detAux (Trunc.mk b) f = Matrix.det (LinearMap.toMatrix b b f) := (rfl)
 
 theorem detAux_def'' {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (tb : Trunc <| Basis ι A M)
     (b' : Basis ι' A M) (f : M →ₗ[A] M) :
@@ -164,15 +156,21 @@ theorem detAux_comp (b : Trunc <| Basis ι A M) (f g : M →ₗ[A] M) :
 section
 
 open scoped Classical in
--- Discourage the elaborator from unfolding `det` and producing a huge term by marking it
--- as irreducible.
-/-- The determinant of an endomorphism independent of basis.
+-- Stop the elaborator from unfolding `det` and producing a huge term by marking it `no_expose`.
+/--
+The determinant of an endomorphism independent of basis.
 
 If there is no finite basis on `M`, the result is `1` instead.
 -/
-protected irreducible_def det : (M →ₗ[A] M) →* A :=
+@[no_expose] protected def det : (M →ₗ[A] M) →* A :=
   if H : ∃ s : Finset M, Nonempty (Basis s A M) then LinearMap.detAux (Trunc.mk H.choose_spec.some)
   else 1
+
+open scoped Classical in
+lemma det_def : LinearMap.det =
+    if H : ∃ s : Finset M, Nonempty (Basis s A M)
+    then LinearMap.detAux (Trunc.mk H.choose_spec.some) else 1 :=
+  (rfl)
 
 open scoped Classical in
 theorem coe_det [DecidableEq M] :
@@ -181,7 +179,7 @@ theorem coe_det [DecidableEq M] :
         LinearMap.detAux (Trunc.mk H.choose_spec.some)
       else 1 := by
   ext
-  rw [LinearMap.det_def]
+  rw [LinearMap.det]
   split_ifs
   · congr -- use the correct `DecidableEq` instance
   rfl
@@ -219,8 +217,12 @@ theorem det_toLin (b : Basis ι R M) (f : Matrix ι ι R) :
   rw [← LinearMap.det_toMatrix b, LinearMap.toMatrix_toLin]
 
 @[simp]
+theorem _root_.Matrix.det_mulVecLin (f : Matrix ι ι R) : f.mulVecLin.det = Matrix.det f := by
+  simp only [← f.toLin'_apply', ← toLin_eq_toLin', det_toLin]
+
+@[deprecated Matrix.det_mulVecLin +typeChanged (since := "2026-11-25")]
 theorem det_toLin' (f : Matrix ι ι R) : LinearMap.det (Matrix.toLin' f) = Matrix.det f := by
-  simp only [← toLin_eq_toLin', det_toLin]
+  simp
 
 /-- To show `P (LinearMap.det f)` it suffices to consider `P (Matrix.det (toMatrix _ _ f))` and
 `P 1`. -/
@@ -233,7 +235,7 @@ theorem det_cases [DecidableEq M] {P : A → Prop} (f : M →ₗ[A] M)
     rw [← det_toMatrix b]
     exact hb s b
   else
-    rwa [LinearMap.det_def, dite_eq_right H]
+    rwa [LinearMap.det, dite_eq_right H]
 
 @[simp]
 theorem det_comp (f g : M →ₗ[A] M) :
@@ -373,12 +375,21 @@ lemma det_mulLeft (a : R) : (mulLeft R a).det = a := by simp
 lemma det_mulRight (a : R) : (mulRight R a).det = a := by simp
 
 theorem det_prodMap [Module.Free R M] [Module.Free R M'] [Module.Finite R M] [Module.Finite R M']
-    (f : Module.End R M) (f' : Module.End R M') :
+    (f : M →ₗ[R] M) (f' : M' →ₗ[R] M') :
     (prodMap f f').det = f.det * f'.det := by
   let b := Module.Free.chooseBasis R M
   let b' := Module.Free.chooseBasis R M'
   rw [← det_toMatrix (b.prod b'), ← det_toMatrix b, ← det_toMatrix b', toMatrix_prodMap,
     det_fromBlocks_zero₂₁, det_toMatrix]
+
+/-- The determinant of an endomorphism preserving a pair of complementary submodules is the
+product of the determinants of its restrictions. -/
+theorem det_eq_det_restrict_mul_of_isCompl {p q : Submodule R M} (h : IsCompl p q)
+    [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
+    {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
+    f.det = (f.restrict hp).det * (f.restrict hq).det := by
+  rw [← det_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
+    LinearEquiv.conj_apply, comp_assoc, LinearMap.det_conj]
 
 omit [DecidableEq ι] in
 theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) :
@@ -569,7 +580,7 @@ abbrev LinearMap.equivOfDetNeZero {𝕜 : Type*} [Field 𝕜] {M : Type*} [AddCo
 theorem LinearMap.associated_det_of_eq_comp (e : M ≃ₗ[R] M) (f f' : M →ₗ[R] M)
     (h : ∀ x, f x = f' (e x)) : Associated (LinearMap.det f) (LinearMap.det f') := by
   suffices Associated (LinearMap.det (f' ∘ₗ ↑e)) (LinearMap.det f') by
-    convert! this using 2
+    convert this using 2
     ext x
     exact h x
   rw [← mul_one (LinearMap.det f'), LinearMap.det_comp]
@@ -580,7 +591,7 @@ theorem LinearMap.associated_det_comp_equiv {N : Type*} [AddCommGroup N] [Module
     Associated (LinearMap.det (f ∘ₗ ↑e)) (LinearMap.det (f ∘ₗ ↑e')) := by
   refine LinearMap.associated_det_of_eq_comp (e.trans e'.symm) _ _ ?_
   intro x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
 
 namespace Module.Basis
@@ -628,7 +639,7 @@ theorem is_basis_iff_det {v : ι → M} :
   · rintro ⟨hli, hspan⟩
     set v' := Basis.mk hli hspan.ge
     rw [e.det_apply]
-    convert! LinearEquiv.isUnit_det (LinearEquiv.refl R M) v' e using 2
+    convert LinearEquiv.isUnit_det (LinearEquiv.refl R M) v' e using 2
     ext i j
     simp [v']
   · intro h
@@ -660,7 +671,7 @@ theorem AlternatingMap.map_basis_eq_zero_iff {ι : Type*} [Finite ι] (e : Basis
     cases nonempty_fintype ι
     let := Classical.decEq ι
     simpa [h] using f.eq_smul_basis_det e,
-   fun h => h.symm ▸ AlternatingMap.zero_apply _⟩
+   fun h => h.symm ▸ zero_apply _⟩
 
 theorem AlternatingMap.map_basis_ne_zero_iff {ι : Type*} [Finite ι] (e : Basis ι R M)
     (f : M [⋀^ι]→ₗ[R] R) : f e ≠ 0 ↔ f ≠ 0 :=
