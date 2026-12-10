@@ -37,28 +37,28 @@ In Mathlib, the quasispectrum is the domain of the continuous functions associat
 
 ## Main definitions
 
-+ `PreQuasiregular R`: a structure wrapping `R` that inherits a distinct `Monoid` instance when `R`
+* `PreQuasiregular R`: a structure wrapping `R` that inherits a distinct `Monoid` instance when `R`
   is a non-unital semiring.
-+ `Unitization.unitsFstOne`: the subgroup with carrier `{ x : (Unitization R A)ˣ | x.fst = 1 }`.
-+ `unitsFstOne_mulEquiv_quasiregular`: the group isomorphism between
+* `Unitization.unitsFstOne`: the subgroup with carrier `{ x : (Unitization R A)ˣ | x.fst = 1 }`.
+* `unitsFstOne_mulEquiv_quasiregular`: the group isomorphism between
   `Unitization.unitsFstOne` and the units of `PreQuasiregular` (i.e., the quasiregular elements)
   which sends `(1, x) ↦ x`.
-+ `IsQuasiregular x`: the proposition that `x : R` is a unit with respect to the monoid structure on
+* `IsQuasiregular x`: the proposition that `x : R` is a unit with respect to the monoid structure on
   `PreQuasiregular R`, i.e., there is some `u : (PreQuasiregular R)ˣ` such that `u.val` is
   identified with `x` (via the natural equivalence between `R` and `PreQuasiregular R`).
-+ `quasispectrum R a`: in an algebra over the semifield `R`, this is the set
+* `quasispectrum R a`: in an algebra over the semifield `R`, this is the set
   `{r : R | (hr : IsUnit r) → ¬ IsQuasiregular (-(hr.unit⁻¹ • a))}`, which should be thought of
   as a version of the `spectrum` which is applicable in non-unital algebras.
 
 ## Main theorems
 
-+ `isQuasiregular_iff_isUnit`: in a unital ring, `x` is quasiregular if and only if `1 + x` is
+* `isQuasiregular_iff_isUnit`: in a unital ring, `x` is quasiregular if and only if `1 + x` is
   a unit.
-+ `quasispectrum_eq_spectrum_union_zero`: in a unital algebra `A` over a semifield `R`, the
+* `quasispectrum_eq_spectrum_union_zero`: in a unital algebra `A` over a semifield `R`, the
   quasispectrum of `a : A` is the `spectrum` with zero added.
-+ `Unitization.isQuasiregular_inr_iff`: `a : A` is quasiregular if and only if it is quasiregular
+* `Unitization.isQuasiregular_inr_iff`: `a : A` is quasiregular if and only if it is quasiregular
   in `Unitization R A` (via the coercion `Unitization.inr`).
-+ `Unitization.quasispectrum_eq_spectrum_inr`: the quasispectrum of `a` in a non-unital `R`-algebra
+* `Unitization.quasispectrum_eq_spectrum_inr`: the quasispectrum of `a` in a non-unital `R`-algebra
   `A` is precisely the spectrum of `a` in `Unitization R A` (via the coercion `Unitization.inr`).
 -/
 

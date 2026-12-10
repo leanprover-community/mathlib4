@@ -40,9 +40,9 @@ users don't have to convert between `f` and `fun x ↦ ContinuousMap.mkD (f x) g
 We claim that using "constructors with default values" such as `ContinuousMap.mkD` is the right way
 to approach integration valued in a functional space `ℱ`. More precisely:
 
-- if you happen to start from a bundled `f : X → ℱ` function, you should be able to use
+* if you happen to start from a bundled `f : X → ℱ` function, you should be able to use
   the general theory without any issues.
-- if instead you start with a family of bare functions `f : X → Y → E`, to integrate it in `ℱ`, you
+* if instead you start with a family of bare functions `f : X → Y → E`, to integrate it in `ℱ`, you
   should always consider the family `fun x ↦ ℱ.mkD (f x) 0`, *even if your `f` always lands in `ℱ`*.
   This allows for a unified setting with the case where `f x` belongs to `ℱ` for *almost every `x`*,
   and also avoids entering dependent-types hell.

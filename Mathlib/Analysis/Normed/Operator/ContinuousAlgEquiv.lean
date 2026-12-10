@@ -17,7 +17,7 @@ The proof follows the same idea as the non-continuous version.
 
 ### TODO
 
-- when `V = W`, we can state that the group homomorphism
+* when `V = W`, we can state that the group homomorphism
   `(V →L[𝕜] V)ˣ →* ((V →L[𝕜] V) ≃A[𝕜] (V →L[𝕜] V))` is surjective,
   see `Module.End.mulSemiringActionToAlgEquiv_conjAct_surjective` for the non-continuous
   version of this.

@@ -18,10 +18,10 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 ## Main declarations
 
-- `Submodule.FG`, `Ideal.FG`
+* `Submodule.FG`, `Ideal.FG`
   These express that some object is finitely generated as *submodule* over some base ring.
 
-- `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
+* `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
   all of these express that some object is finitely generated *as module* over some base ring.
 
 ## TODO

@@ -1058,9 +1058,9 @@ theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a
   rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
 /-- Given proofs
-- that `a` is a natural number `m`
-- that `b` is a nonnegative rational number `n / d`
-- that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
+* that `a` is a natural number `m`
+* that `b` is a nonnegative rational number `n / d`
+* that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
 
 prove that `a ^ b = r`.
 -/
@@ -1088,14 +1088,14 @@ theorem rpow_isRat_eq_inv_rpow (a b : ℝ) (n d : ℕ) (hb : IsRat b (Int.negOfN
 
 open Lean in
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
 
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/

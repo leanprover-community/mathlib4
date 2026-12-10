@@ -23,12 +23,12 @@ topology does not coincide with the lower topology.
 
 ## Main statements
 
-- `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
-- `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
-- `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
-- `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
+* `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
+* `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
+* `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
+* `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
   functions
-- `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
+* `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
   set topology to a preorder with the upper topology is continuous.
 
 We provide the upper set topology in three ways (and similarly for the lower set topology):

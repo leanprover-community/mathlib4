@@ -15,8 +15,8 @@ Given a not-necessarily-unital normed `𝕜`-algebra `A`, it is frequently of in
 `Unitization` with a norm which simultaneously makes it into a normed algebra and also satisfies
 two properties:
 
-- `‖1‖ = 1` (i.e., `NormOneClass`)
-- The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
+* `‖1‖ = 1` (i.e., `NormOneClass`)
+* The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
 
 One way to do this is to pull back the norm from `WithLp 1 (𝕜 × A)`, that is,
 `‖(k, a)‖ = ‖k‖ + ‖a‖` using `Unitization.addEquiv` (i.e., the identity map).

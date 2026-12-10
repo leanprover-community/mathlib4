@@ -21,10 +21,10 @@ It contains theorems relating these to each other, as well as to `LinearMap.ker`
 
 ## Main definitions
 
-- pi types in the codomain:
-  - `LinearMap.single`
-- pi types in the domain:
-  - `LinearMap.diag`
+* pi types in the codomain:
+  * `LinearMap.single`
+* pi types in the domain:
+  * `LinearMap.diag`
 -/
 
 @[expose] public section

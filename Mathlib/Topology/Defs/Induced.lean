@@ -117,9 +117,9 @@ variable {X Y : Type*} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
 generates the original topology,
 if either of the following equivalent conditions hold:
 
-- a set which is relatively open in each `s ∈ S` is open;
-- a set which is relatively closed in each `s ∈ S` is closed;
-- for any topological space `Y`, a function `f : X → Y` is continuous
+* a set which is relatively open in each `s ∈ S` is open;
+* a set which is relatively closed in each `s ∈ S` is closed;
+* for any topological space `Y`, a function `f : X → Y` is continuous
   provided that it is continuous on each `s ∈ S`.
 -/
 structure IsCoherentWith (S : Set (Set X)) : Prop where

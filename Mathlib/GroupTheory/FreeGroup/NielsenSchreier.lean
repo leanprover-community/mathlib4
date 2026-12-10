@@ -66,9 +66,9 @@ def IsFreeGroupoid.Generators (G) [Groupoid G] :=
 /--
 A groupoid `G` is free when we have the following data:
 
-- a quiver on `IsFreeGroupoid.Generators G` (a type synonym for `G`)
-- a function `of` taking a generating arrow to a morphism in `G`
-- such that a functor from `G` to any group `X` is uniquely determined
+* a quiver on `IsFreeGroupoid.Generators G` (a type synonym for `G`)
+* a function `of` taking a generating arrow to a morphism in `G`
+* such that a functor from `G` to any group `X` is uniquely determined
   by assigning labels in `X` to the generating arrows.
 
 This definition is nonstandard. Normally one would require that functors `G ⥤ X`

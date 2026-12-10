@@ -19,11 +19,11 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `x` is an element of type `G`
+* `x` is an element of type `G`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
 Definitions in the file:
 

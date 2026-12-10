@@ -21,8 +21,8 @@ For an `R`-algebra `S`, `f : MvPowerSeries σ R` and `a : σ → MvPowerSeries �
 It is only well defined under one of the two following conditions:
   * `f` is a polynomial, in which case it is the classical evaluation;
   * or the condition `MvPowerSeries.HasSubst a` holds, which means:
-    - For every `s`, the constant coefficient of `a s` is nilpotent;
-    - For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
+    * For every `s`, the constant coefficient of `a s` is nilpotent;
+    * For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
       `(a s).coeff d` vanish.
 
 In the other cases, it is defined as 0 (dummy value).

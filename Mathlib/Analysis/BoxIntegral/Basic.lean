@@ -391,8 +391,8 @@ Instead of using predicate assumptions on `r`, we define
 `BoxIntegral.Integrable.convergenceR (h : integrable I l f vol) (ε : ℝ) (c : ℝ≥0) : ℝⁿ → (0, ∞)`
 to be a function `r` such that
 
-- if `l.bRiemann`, then `r` is a constant;
-- if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
+* if `l.bRiemann`, then `r` is a constant;
+* if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
   satisfying the predicate `l.mem_base_set I c r`), the integral sum of `f` over `π` differs from
   the integral of `f` over `I` by at most `ε`.
 
@@ -433,8 +433,8 @@ prepartitions differ from each other by at most `ε₁ + ε₂`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion.
 
@@ -517,11 +517,11 @@ covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
-- takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
+* takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
   using `π.to_prepartition`.
 -/
 theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integrable I l f vol)
@@ -577,8 +577,8 @@ covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
 -/
@@ -865,8 +865,8 @@ countable set `s` with the following property.
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε` if `x ∈ s` and is less than or equal to `ε * B J` otherwise.
@@ -890,8 +890,8 @@ theorem HasIntegral.of_le_Henstock_of_forall_isLittleO (hl : l ≤ Henstock) (B 
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε * B J`.

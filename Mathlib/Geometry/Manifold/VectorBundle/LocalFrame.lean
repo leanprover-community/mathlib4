@@ -126,8 +126,8 @@ variable (I F n) in
 /--
 A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff
 
-- the section values `s i x` form a basis for each `x ∈ U`,
-- each section `s i` is `C^k` on `U`.
+* the section values `s i x` form a basis for each `x ∈ U`,
+* each section `s i` is `C^k` on `U`.
 -/
 structure IsLocalFrameOn (s : ι → (x : M) → V x) (u : Set M) where
   linearIndependent {x : M} (hx : x ∈ u) : LinearIndependent 𝕜 (s · x)

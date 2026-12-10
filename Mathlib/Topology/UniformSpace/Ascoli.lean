@@ -20,17 +20,17 @@ a family of compact subsets of `X`, and `α` is a uniform space.
 * If `X` is a compact space, then the uniform structures of uniform convergence and pointwise
   convergence coincide on equicontinuous subsets. This is the key fact that makes equicontinuity
   important in functional analysis. We state various versions of it:
-  - as an equality of `UniformSpace`s: `Equicontinuous.comap_uniformFun_eq`
-  - in terms of `IsUniformInducing`: `Equicontinuous.isUniformInducing_uniformFun_iff_pi`
-  - in terms of `IsInducing`: `Equicontinuous.inducing_uniformFun_iff_pi`
-  - in terms of convergence along a filter: `Equicontinuous.tendsto_uniformFun_iff_pi`
+  * as an equality of `UniformSpace`s: `Equicontinuous.comap_uniformFun_eq`
+  * in terms of `IsUniformInducing`: `Equicontinuous.isUniformInducing_uniformFun_iff_pi`
+  * in terms of `IsInducing`: `Equicontinuous.inducing_uniformFun_iff_pi`
+  * in terms of convergence along a filter: `Equicontinuous.tendsto_uniformFun_iff_pi`
 * As a consequence, if `𝔖` is a family of compact subsets of `X`, then the uniform structures of
   uniform convergence on `𝔖` and pointwise convergence on `⋃₀ 𝔖` coincide on equicontinuous
   subsets. Again, we prove multiple variations:
-  - as an equality of `UniformSpace`s: `EquicontinuousOn.comap_uniformOnFun_eq`
-  - in terms of `IsUniformInducing`: `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'`
-  - in terms of `IsInducing`: `EquicontinuousOn.inducing_uniformOnFun_iff_pi'`
-  - in terms of convergence along a filter: `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'`
+  * as an equality of `UniformSpace`s: `EquicontinuousOn.comap_uniformOnFun_eq`
+  * in terms of `IsUniformInducing`: `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'`
+  * in terms of `IsInducing`: `EquicontinuousOn.inducing_uniformOnFun_iff_pi'`
+  * in terms of convergence along a filter: `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'`
 * The **Arzela-Ascoli theorem** follows from the previous fact and Tykhonov's theorem.
   All of its variations can be found under the `ArzelaAscoli` namespace.
 

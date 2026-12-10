@@ -13,9 +13,9 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 
 In this file we introduce a typeclass `HasFibers` for a functor `p : 𝒳 ⥤ 𝒮`, consisting of:
 
-- A collection of categories `Fib S` for every `S` in `𝒮` (the fiber categories)
-- Functors `ι : Fib S ⥤ 𝒳` such that `ι ⋙ p = const (Fib S) S`
-- The induced functor `Fib S ⥤ Fiber p S` is an equivalence.
+* A collection of categories `Fib S` for every `S` in `𝒮` (the fiber categories)
+* Functors `ι : Fib S ⥤ 𝒳` such that `ι ⋙ p = const (Fib S) S`
+* The induced functor `Fib S ⥤ Fiber p S` is an equivalence.
 
 We also provide a canonical `HasFibers` instance, which uses the standard fibers `Fiber p S`
 (see `Mathlib/CategoryTheory/FiberedCategory/Fiber.lean`). This makes it so that any result proven
@@ -38,15 +38,15 @@ categories `F(S)` and the functor `ι` sends `a : F(S)` to `(S, a)` in the fiber
 The following API is developed so that the fibers from a `HasFibers` instance can be used
 analogously to the standard fibers.
 
-- `Fib.homMk φ` is a lift of a morphism `φ : (ι S).obj a ⟶ (ι S).obj b` in `𝒳`, which lies over
+* `Fib.homMk φ` is a lift of a morphism `φ : (ι S).obj a ⟶ (ι S).obj b` in `𝒳`, which lies over
   `𝟙 S`, to a morphism in the fiber over `S`.
-- `Fib.mk` gives an object in the fiber over `S` which is isomorphic to a given `a : 𝒳` that
+* `Fib.mk` gives an object in the fiber over `S` which is isomorphic to a given `a : 𝒳` that
   satisfies `p(a) = S`. The isomorphism is given by `Fib.mkIsoSelf`.
-- `HasFibers.mkPullback` is a version of `IsPreFibered.mkPullback` which ensures that the object
+* `HasFibers.mkPullback` is a version of `IsPreFibered.mkPullback` which ensures that the object
   lies in a given fiber. The corresponding Cartesian morphism is given by `HasFibers.pullbackMap`.
-- `HasFibers.inducedMap` is a version of `IsCartesian.inducedMap` which gives the corresponding
+* `HasFibers.inducedMap` is a version of `IsCartesian.inducedMap` which gives the corresponding
   morphism in the fiber category.
-- `fiber_factorization` is the statement that any morphism in `𝒳` can be factored as a morphism in
+* `fiber_factorization` is the statement that any morphism in `𝒳` can be factored as a morphism in
   some fiber followed by a pullback.
 -/
 

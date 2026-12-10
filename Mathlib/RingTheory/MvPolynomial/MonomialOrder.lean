@@ -1129,10 +1129,10 @@ variable (m) in
 
 Denoting
 
-- the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
-- the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
+* the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
+* the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
   (formalized as `m.leadingCoeff f` and `m.leadingCoeff g`), and
-- the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
+* the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
 
 the S-polynomial of $f$ and $g$ is defined as
 $$sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.$$

@@ -19,12 +19,12 @@ This file defines completely positive maps and develops their basic API.
 
 ## Main results
 
-+ `NonUnitalStarAlgHomClass.instCompletelyPositiveMapClass`: Non-unital star algebra
+* `NonUnitalStarAlgHomClass.instCompletelyPositiveMapClass`: Non-unital star algebra
   homomorphisms are completely positive.
 
 ## Notation
 
-+ `A₁ →CP A₂` denotes the type of CP maps from `A₁` to `A₂`. This notation is scoped to
+* `A₁ →CP A₂` denotes the type of CP maps from `A₁` to `A₂`. This notation is scoped to
   `CStarAlgebra`.
 
 ## Implementation notes

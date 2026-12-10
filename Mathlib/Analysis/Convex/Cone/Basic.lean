@@ -31,11 +31,11 @@ assuming `𝕜` is a dense topological field.
 
 The next steps are:
 
-- Add `ConvexConeClass` that extends `SetLike` and replace the below instance
-- Define primal and dual cone programs and prove weak duality.
-- Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
-- Define linear programs and prove LP duality as a special case of cone duality.
-- Find a better reference (textbook instead of lecture notes).
+* Add `ConvexConeClass` that extends `SetLike` and replace the below instance
+* Define primal and dual cone programs and prove weak duality.
+* Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
+* Define linear programs and prove LP duality as a special case of cone duality.
+* Find a better reference (textbook instead of lecture notes).
 
 ## References
 

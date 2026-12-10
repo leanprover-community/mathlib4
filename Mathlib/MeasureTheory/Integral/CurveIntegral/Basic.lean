@@ -21,9 +21,9 @@ and prove basic properties of this operation.
 The integral `∫ᶜ x in γ, ω x` is defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
 More precisely, we use
 
-- `Path.extend γ t` instead of `γ t`, because both derivatives and `intervalIntegral`
+* `Path.extend γ t` instead of `γ t`, because both derivatives and `intervalIntegral`
   expect globally defined functions;
-- `derivWithin γ.extend (Set.Icc 0 1) t`, not `deriv γ.extend t`, for the derivative,
+* `derivWithin γ.extend (Set.Icc 0 1) t`, not `deriv γ.extend t`, for the derivative,
   so that it takes meaningful values at `t = 0` and `t = 1`,
   even though this does not affect the integral.
 
@@ -59,10 +59,10 @@ is called “line integral”, “path integral”, “curve integral”, or “
 
 We use the name “curve integral” instead of other names for the following reasons:
 
-- for many people whose mother tongue is not English,
+* for many people whose mother tongue is not English,
   “line integral” sounds like an integral along a straight line;
 
-- we reserve the name "path integral" for Feynman-style integrals over the space of paths.
+* we reserve the name "path integral" for Feynman-style integrals over the space of paths.
 
 ### Usage of `ContinuousLinearMap`s for 1-forms
 

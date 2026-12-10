@@ -114,10 +114,10 @@ If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
 
-- proof irrelevance
-- heterogeneous proof irrelevance (via `proof_irrel_heq`)
-- using `Subsingleton` (via `Subsingleton.elim`)
-- proving instances of the type `BEq α` are equal if they are both lawful
+* proof irrelevance
+* heterogeneous proof irrelevance (via `proof_irrel_heq`)
+* using `Subsingleton` (via `Subsingleton.elim`)
+* proving instances of the type `BEq α` are equal if they are both lawful
   (via `lawful_beq_subsingleton`)
 
 * `subsingleton [inst1, inst2, ...]` can be used to add additional `Subsingleton` instances
