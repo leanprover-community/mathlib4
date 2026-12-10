@@ -73,10 +73,10 @@ If `x = x0 + p * x1 + p^2 * x2 + ...`, where each `xi` satisfies `xi ^ p = xi`,
 and `ci` is a family of variables with `ci ≡ xi (mod p)` for each `0 ≤ i ≤ n`,
 then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`. -/
 noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
-  ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p ^ i : ℕ) : R)
+  ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
 theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
-    wittPolynomial p R n = ∑ i ∈ range (n + 1), C ((p ^ i : ℕ) : R) * X i ^ p ^ (n - i) := by
+    wittPolynomial p R n = ∑ i ∈ range (n + 1), C ((p : R) ^ i) * X i ^ p ^ (n - i) := by
   simp [wittPolynomial, monomial_eq]
 
 /- We set up notation locally to this file, to keep statements short and comprehensible.
@@ -124,10 +124,10 @@ by expanding the `n`th Witt polynomial by `p`. -/
 theorem wittPolynomial_zmod_self (n : ℕ) :
     W_ (ZMod (p ^ (n + 1))) (n + 1) = expand p (W_ (ZMod (p ^ (n + 1))) n) := by
   rw [wittPolynomial_eq_sum_C_mul_X_pow, wittPolynomial_eq_sum_C_mul_X_pow,
-    sum_range_succ, (ZMod.charP _).cast_eq_zero, map_zero, zero_mul, add_zero,
+    sum_range_succ, ← Nat.cast_pow, (ZMod.charP _).cast_eq_zero, map_zero, zero_mul, add_zero,
     map_sum]
   refine Finset.sum_congr rfl fun k hk => ?_
-  rw [map_mul, expand_C, map_pow, expand_X, ← pow_mul, ← pow_succ',
+  rw [map_mul, expand_C, map_pow, map_natCast, map_pow, expand_X, ← pow_mul, ← pow_succ',
     Nat.sub_add_comm (Finset.mem_range_succ_iff.1 hk)]
 
 section PPrime
@@ -135,9 +135,9 @@ section PPrime
 theorem vars_wittPolynomial [hp : NeZero p] [CharZero R] (n : ℕ) :
     (wittPolynomial p R n).vars = range (n + 1) := by
   unfold wittPolynomial
-  set mn := fun i : Nat => monomial (Finsupp.single i (p ^ (n - i))) ((p ^ i : ℕ) : R)
+  set mn := fun i : Nat => monomial (Finsupp.single i (p ^ (n - i))) ((p : R) ^ i)
   have hm (i : Nat) : (mn i).vars = {i} :=
-    vars_monomial_single i (pow_ne_zero _ hp.out) (Nat.cast_ne_zero.2 (Nat.pow_pos hp.pos).ne')
+    vars_monomial_single i (pow_ne_zero _ hp.out) (mod_cast (Nat.pow_pos hp.pos).ne')
   rw [vars_sum_of_disjoint _ mn (by simp [Pairwise, hm])]
   simp [hm]
 
@@ -171,10 +171,10 @@ The polynomials `xInTermsOfW` give the coordinate transformation in the backward
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
 noncomputable def xInTermsOfW [Invertible (p : R)] (n : ℕ) : MvPolynomial ℕ R :=
-  (X n - ∑ i : Fin n, C ((p ^ i.val : ℕ) : R) * xInTermsOfW i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
+  (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
 
 theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
-    (X n - ∑ i ∈ range n, C ((p ^ i : ℕ) : R) *
+    (X n - ∑ i ∈ range n, C ((p : R) ^ i) *
       xInTermsOfW p R i ^ p ^ (n - i)) * C ((⅟p : R) ^ n) := by
   rw [xInTermsOfW, ← Fin.sum_univ_eq_sum_range]
 
@@ -215,7 +215,7 @@ theorem xInTermsOfW_vars_aux (n : ℕ) :
     replace H := vars_sum_subset _ _ H
     rw [mem_biUnion] at H
     rcases H with ⟨j, hj, H⟩
-    rw [vars_C_mul _ (Nat.cast_ne_zero.2 (Nat.pow_pos hp.out.pos).ne')] at H
+    rw [vars_C_mul _ (mod_cast (Nat.pow_pos hp.out.pos).ne')] at H
     rw [mem_range] at hj
     replace H := (ih j hj).2 (vars_pow _ _ H)
     rw [mem_range] at H
@@ -229,9 +229,9 @@ theorem xInTermsOfW_vars_subset (n : ℕ) : (xInTermsOfW p ℚ n).vars ⊆ range
 end PPrime
 
 theorem xInTermsOfW_aux [Invertible (p : R)] (n : ℕ) :
-    xInTermsOfW p R n * C ((p ^ n : ℕ) : R) =
-      X n - ∑ i ∈ range n, C ((p ^ i : ℕ) : R) * xInTermsOfW p R i ^ p ^ (n - i) := by
-  rw [xInTermsOfW_eq, mul_assoc, ← map_mul, Nat.cast_pow, ← mul_pow, invOf_mul_self,
+    xInTermsOfW p R n * C ((p : R) ^ n) =
+      X n - ∑ i ∈ range n, C ((p : R) ^ i) * xInTermsOfW p R i ^ p ^ (n - i) := by
+  rw [xInTermsOfW_eq, mul_assoc, ← map_mul, ← mul_pow, invOf_mul_self,
     one_pow, map_one, mul_one]
 
 @[simp]
@@ -239,8 +239,9 @@ theorem aeval_xInTermsOfW_wittPolynomial [Invertible (p : R)] (k : ℕ) :
     aeval (xInTermsOfW p R) (W_ R k) = X k := by
   rw [wittPolynomial_eq_sum_C_mul_X_pow, map_sum]
   simp only [map_pow, map_mul, algHom_C, algebraMap_eq]
-  rw [sum_range_succ_comm, Nat.sub_self, pow_zero, pow_one, aeval_X, mul_comm, xInTermsOfW_aux]
-  simp_rw [aeval_X, sub_add_cancel]
+  rw [sum_range_succ_comm, Nat.sub_self, pow_zero, pow_one, aeval_X, mul_comm,
+    ← map_pow, xInTermsOfW_aux]
+  simp
 
 @[deprecated aeval_xInTermsOfW_wittPolynomial +typeChanged (since := "2026-09-02")]
 theorem bind₁_xInTermsOfW_wittPolynomial [Invertible (p : R)] (k : ℕ) :
@@ -254,7 +255,7 @@ theorem aeval_wittPolynomial_xInTermsOfW [Invertible (p : R)] (n : ℕ) :
   rw [xInTermsOfW_eq, map_mul, map_sub, aeval_X, aeval_C, algebraMap_eq, mul_comm,
     map_sum, wittPolynomial_eq_sum_C_mul_X_pow, sum_range_succ_comm, add_sub_assoc,
     ← sum_sub_distrib, mul_add, mul_sum, Nat.sub_self, pow_zero, pow_one,
-    ← mul_assoc, ← map_mul, Nat.cast_pow, ← mul_pow, invOf_mul_self, one_pow, map_one, one_mul,
+    ← mul_assoc, ← map_mul, ← mul_pow, invOf_mul_self, one_pow, map_one, one_mul,
     add_eq_left]
   refine sum_eq_zero fun i hi => ?_
   rw [map_mul, aeval_C, algebraMap_eq, ← mul_sub, map_pow (aeval _),
