@@ -94,6 +94,7 @@ that `|x / N| < 2 ^ (-1 - k)` to make the Taylor series converge quickly. The in
 outward after the power to drop the redundant bits for the consumers.
 
 Some relevant precision constants are chosen as follows:
+
 - `m = ⌊2 |x|⌋ + 1` to shrink the exponent below `1/2`.
 - `k`, the number of squarings, is an argument with default `⌊√prec⌋`, which balances the cost of
   the squarings against that of the Taylor terms. `powerBits` and `taylorTerms` below are computed

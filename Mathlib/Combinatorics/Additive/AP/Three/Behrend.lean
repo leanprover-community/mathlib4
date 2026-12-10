@@ -365,7 +365,7 @@ theorem dValue_pos (hN₃ : 8 ≤ N) : 0 < dValue N := by
       apply le_sqrt_of_sq_le
       rw [one_pow, le_log_iff_exp_le hN₀]
       exact (exp_one_lt_d9.le.trans <| by norm_num).trans (cast_le.2 hN₃)
-    apply (mul_le_mul_of_nonneg_left this <| log_nonneg one_le_two).trans _
+    grw [this]
     rw [← mul_assoc, ← le_div_iff₀ (Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 _), div_sqrt]
     · apply log_two_mul_two_le_sqrt_log_eight.trans
       apply Real.sqrt_le_sqrt
