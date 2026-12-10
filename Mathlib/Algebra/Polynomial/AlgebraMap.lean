@@ -650,6 +650,23 @@ theorem aeval_neg {p : R[X]} [Ring A] [Algebra R A] (x : A) :
 theorem aeval_sub {p q : R[X]} [Ring A] [Algebra R A] (x : A) :
     aeval x (p - q) = aeval x p - aeval x q := map_sub ..
 
+theorem algebraMap_sub_dvd_aeval_sub [CommRing A] [Algebra R A] (a b : A) (p : R[X]) :
+    a - b ∣ p.aeval a - p.aeval b := by
+  induction p using Polynomial.induction_on with
+  | C => simp
+  | add p q ihp ihq =>
+    rw [map_add, map_add, add_sub_add_comm]
+    exact dvd_add ihp ihq
+  | monomial n r =>
+    rw [map_mul, map_mul, aeval_C, aeval_C, aeval_X_pow, aeval_X_pow, ← mul_sub]
+    apply dvd_mul_of_dvd_right
+    rw [← add_sub_cancel b a, add_pow, add_sub_cancel, sum_range_succ,
+      Nat.sub_self, Nat.choose_self, pow_zero, Nat.cast_one, mul_one, mul_one, add_sub_cancel_right]
+    refine dvd_sum fun i hi => ?_
+    apply dvd_mul_of_dvd_left
+    apply dvd_mul_of_dvd_right
+    exact dvd_pow_self (a - b) (Nat.sub_ne_zero_of_lt (mem_range.1 hi))
+
 theorem aeval_endomorphism {M : Type*} [AddCommGroup M] [Module R M] (f : M →ₗ[R] M)
     (v : M) (p : R[X]) : aeval f p v = p.sum fun n b => b • (f ^ n) v := by
   rw [aeval_def, eval₂_eq_sum]
