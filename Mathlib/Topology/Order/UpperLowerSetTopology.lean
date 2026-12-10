@@ -58,9 +58,11 @@ variable {α β γ : Type*}
 
 namespace Topology
 
-/-- Topology whose open sets are upper sets.
+/--
+Topology whose open sets are upper sets.
 
-Note: In general the upper set topology does not coincide with the upper topology. -/
+Note: In general the upper set topology does not coincide with the upper topology.
+-/
 @[instance_reducible]
 def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsUpperSet
@@ -68,9 +70,11 @@ def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   isOpen_inter _ _ := IsUpperSet.inter
   isOpen_sUnion _ := isUpperSet_sUnion
 
-/-- Topology whose open sets are lower sets.
+/--
+Topology whose open sets are lower sets.
 
-Note: In general the lower set topology does not coincide with the lower topology. -/
+Note: In general the lower set topology does not coincide with the lower topology.
+-/
 @[instance_reducible]
 def lowerSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsLowerSet

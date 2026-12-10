@@ -46,7 +46,8 @@ syntax (name := to_dual_do_translate) "to_dual_do_translate" : attr
 @[inherit_doc TranslateData.dontTranslateAttr]
 syntax (name := to_dual_dont_translate) "to_dual_dont_translate" : attr
 
-/-- The attribute `to_dual` can be used to automatically transport theorems
+/--
+The attribute `to_dual` can be used to automatically transport theorems
 and definitions (but not inductive types and structures) to their dual version.
 It uses the same implementation as `to_additive`.
 
@@ -88,6 +89,7 @@ Use the `to_dual existing` syntax to use an existing dual declaration,
 instead of automatically generating it.
 
 Use the `(attr := ...)` syntax to apply attributes to both the original and the dual version:
+
 ```
 @[to_dual (attr := simp)] lemma min_self (a : α) : min a a = a := sorry
 ```

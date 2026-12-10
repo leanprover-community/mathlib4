@@ -33,9 +33,11 @@ section Monoid
 
 variable [Monoid M] [Monoid N] [Semiring R] [MulSemiringAction M R] [MulSemiringAction N R]
 
-/-- The action on an ideal corresponding to applying the action to every element.
+/--
+The action on an ideal corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseDistribMulAction : DistribMulAction M (Ideal R) where
   smul a := Ideal.map (MulSemiringAction.toRingHom _ _ a)
@@ -49,9 +51,11 @@ scoped[Pointwise] attribute [instance] Ideal.pointwiseDistribMulAction
 
 open scoped Pointwise
 
-/-- The action on an ideal corresponding to applying the action to every element.
+/--
+The action on an ideal corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulSemiringAction {R : Type*} [CommRing R] [MulSemiringAction M R] :
     MulSemiringAction M (Ideal R) where

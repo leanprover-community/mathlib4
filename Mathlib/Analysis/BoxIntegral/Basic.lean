@@ -22,7 +22,7 @@ box `(l, u]` in `ℝⁿ` is defined to be the set `{x : ι → ℝ | ∀ i, l i 
 `BoxIntegral.Box`.
 
 Let `vol` be a box-additive function on boxes in `ℝⁿ` with codomain `E →L[ℝ] F`. Given a function
-`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the *integral sum* of `f` over `π`
+`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the _integral sum_ of `f` over `π`
 with respect to the volume `vol` is the sum of `vol J (f (π.tag J))` over all boxes of `π`. Here
 `π.tag J` is the point (tag) in `ℝⁿ` associated with the box `J`.
 
@@ -45,7 +45,7 @@ non-Riemann filter (e.g., Henstock-Kurzweil and McShane).
 
 ## Notation
 
-- `ℝⁿ`: local notation for `ι → ℝ`
+* `ℝⁿ`: local notation for `ι → ℝ`
 
 ## Tags
 
@@ -598,11 +598,13 @@ theorem tendsto_integralSum_sum_integral (h : Integrable I l f vol) (π₀ : Pre
   rintro π ⟨c, hc, hU⟩
   exact h.dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq ε0 hc hU
 
-/-- If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
+/--
+If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
 `I`: if `π₁`, `π₂` are two prepartitions of `I` covering the same part of `I`, the sum of integrals
 of `f` over the boxes of `π₁` is equal to the sum of integrals of `f` over the boxes of `π₂`.
 
-See also `BoxIntegral.Integrable.toBoxAdditive` for a bundled version. -/
+See also `BoxIntegral.Integrable.toBoxAdditive` for a bundled version.
+-/
 theorem sum_integral_congr (h : Integrable I l f vol) {π₁ π₂ : Prepartition I}
     (hU : π₁.iUnion = π₂.iUnion) :
     ∑ J ∈ π₁.boxes, integral J l f vol = ∑ J ∈ π₂.boxes, integral J l f vol := by
@@ -610,11 +612,13 @@ theorem sum_integral_congr (h : Integrable I l f vol) {π₁ π₂ : Prepartitio
   rw [l.toFilteriUnion_congr _ hU]
   exact h.tendsto_integralSum_sum_integral π₂
 
-/-- If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
+/--
+If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
 `I`: if `π₁`, `π₂` are two prepartitions of `I` covering the same part of `I`, the sum of integrals
 of `f` over the boxes of `π₁` is equal to the sum of integrals of `f` over the boxes of `π₂`.
 
-See also `BoxIntegral.Integrable.sum_integral_congr` for an unbundled version. -/
+See also `BoxIntegral.Integrable.sum_integral_congr` for an unbundled version.
+-/
 @[simps]
 def toBoxAdditive (h : Integrable I l f vol) : ι →ᵇᵃ[I] F where
   toFun J := integral J l f vol
@@ -740,11 +744,13 @@ theorem integrable_of_bounded_and_ae_continuousWithinAt [CompleteSpace E] {I : B
       simp_rw [iUnion_subset_iff]
       exact fun J hJ ↦ (mem_filter.1 hJ).2
 
-/-- A function that is bounded on a box `I` and a.e. continuous is integrable on `I`.
+/--
+A function that is bounded on a box `I` and a.e. continuous is integrable on `I`.
 
 This is a version of `integrable_of_bounded_and_ae_continuousWithinAt` with a stronger continuity
 assumption so that the user does not need to specialize the continuity assumption to each box on
-which the theorem is to be applied. -/
+which the theorem is to be applied.
+-/
 theorem integrable_of_bounded_and_ae_continuous [CompleteSpace E] {I : Box ι} {f : ℝⁿ → E}
     (hb : ∃ C : ℝ, ∀ x ∈ Box.Icc I, ‖f x‖ ≤ C) (μ : Measure ℝⁿ) [IsLocallyFiniteMeasure μ]
     (hc : ∀ᵐ x ∂μ, ContinuousAt f x) : Integrable I l f μ.toBoxAdditive.toSMul :=
@@ -753,7 +759,8 @@ theorem integrable_of_bounded_and_ae_continuous [CompleteSpace E] {I : Box ι} {
 
 /-- A continuous function is box-integrable with respect to any locally finite measure.
 
-This is true for any volume with bounded variation. -/
+This is true for any volume with bounded variation.
+-/
 theorem integrable_of_continuousOn [CompleteSpace E] {I : Box ι} {f : ℝⁿ → E}
     (hc : ContinuousOn f (Box.Icc I)) (μ : Measure ℝⁿ) [IsLocallyFiniteMeasure μ] :
     Integrable.{u, v, v} I l f μ.toBoxAdditive.toSMul := by
@@ -845,7 +852,8 @@ theorem HasIntegral.of_bRiemann_eq_false_of_forall_isLittleO (hl : l.bRiemann = 
     _ = B I * ε' := by rw [← mul_sum, B.sum_partition_boxes le_rfl hπp, mul_comm]
     _ ≤ ε / 2 := hεI.le
 
-/-- A function `f` has Henstock (or `⊥`) integral over `I` is equal to the value of a box-additive
+/--
+A function `f` has Henstock (or `⊥`) integral over `I` is equal to the value of a box-additive
 function `g` on `I` provided that `vol J (f x)` is sufficiently close to `g J` for sufficiently
 small boxes `J ∋ x`. This lemma is useful to prove, e.g., to prove the Divergence theorem for
 integral along `⊥`.

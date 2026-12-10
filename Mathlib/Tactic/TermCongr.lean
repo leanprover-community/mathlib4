@@ -98,7 +98,8 @@ For a `Nat` recording how old this congruence hole is, to prevent reprocessing t
 if they leak into the local context. -/
 private def congrHoleIndex : Name := decl_name%
 
-/-- For holding onto the hole's value along with the value of either the LHS or RHS of the hole.
+/--
+For holding onto the hole's value along with the value of either the LHS or RHS of the hole.
 These occur wrapped in metadata so that they always appear as function application
 with exactly four arguments.
 
@@ -107,7 +108,8 @@ We need to decouple these to support letting the proof's elaboration be deferred
 we know whether we want an iff, eq, or heq, while also allowing it to choose
 to elaborate as an iff, eq, or heq.
 Later, the congruence generator handles any discrepancies.
-See `CongrResult` below. -/
+See `CongrResult` below.
+-/
 @[reducible, nolint unusedArguments, expose]
 def cHole {α : Sort u} (val : α) {p : Prop} (_pf : p) : α := val
 
@@ -117,10 +119,12 @@ We can still see that it is a hole in the info view on mouseover. -/
   | `($_ $val $_) => pure val
   | _ => throw ()
 
-/-- Create the congruence hole. Used by `elabCHole`.
+/--
+Create the congruence hole. Used by `elabCHole`.
 
 Saves the current mvarCounter as a proxy for age. We use this to avoid
-reprocessing old congruence holes that happened to leak into the local context. -/
+reprocessing old congruence holes that happened to leak into the local context.
+-/
 def mkCHole (forLhs : Bool) (val pf : Expr) : MetaM Expr := do
   -- Create a metavariable to bump the mvarCounter.
   discard mkFreshTypeMVar
@@ -320,11 +324,13 @@ def CongrResult.trans (res1 res2 : CongrResult) : CongrResult where
         | .eq => do mkEqTrans (← res1.eq) (← res2.eq)
         | .heq => do mkHEqTrans (← res1.heq) (← res2.heq)
 
-/-- Make a `CongrResult` from an LHS, an RHS, and a proof of an Iff, Eq, or HEq.
+/--
+Make a `CongrResult` from an LHS, an RHS, and a proof of an Iff, Eq, or HEq.
 The proof is allowed to have a metavariable for its type.
 Validates the inputs and throws errors in the `pf?` function.
 
-The `pf?` function is responsible for finally unifying the type of `pf` with `lhs` and `rhs`. -/
+The `pf?` function is responsible for finally unifying the type of `pf` with `lhs` and `rhs`.
+-/
 def CongrResult.mk' (lhs rhs : Expr) (pf : Expr) : CongrResult where
   lhs := lhs
   rhs := rhs
@@ -567,7 +573,7 @@ partial def mkCongrOfAux (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
 
 /--
 Generate congruence for applications `lhs` and `rhs`.
-Key detail: functions might be *overapplied* due to the values of their arguments.
+Key detail: functions might be _overapplied_ due to the values of their arguments.
 For example, `id id 2` is overapplied.
 To handle these, we need to segment the applications into their natural arities,
 since `mkHCongrWithArity'` does not know how to generate congruence lemmas for the overapplied case.

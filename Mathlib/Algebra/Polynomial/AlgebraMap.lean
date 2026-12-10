@@ -63,7 +63,8 @@ theorem ofFinsupp_algebraMap (r : R) :
     (ofFinsupp (algebraMap R _ r) : A[X]) = algebraMap R A[X] r :=
   toFinsupp_injective (toFinsupp_algebraMap _).symm
 
-/-- When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
+/--
+When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
 
 (But note that `C` is defined when `R` is not necessarily commutative, in which case
 `algebraMap` is not available.)
@@ -144,9 +145,11 @@ theorem eval₂_intCastRingHom_X {R : Type*} [Ring R] (p : ℤ[X]) (f : ℤ[X] �
     eval₂ (Int.castRingHom R) (f X) p = f p :=
   eval₂_algebraMap_X p f.toIntAlgHom
 
-/-- `Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
+/--
+`Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
 
-This is `Polynomial.eval₂RingHom'` for `AlgHom`s. -/
+This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
+-/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
   toRingHom := eval₂RingHom' f b hf
@@ -242,10 +245,12 @@ def aevalEquiv : A ≃ (R[X] →ₐ[R] A) where
   left_inv := eval₂_X _
   right_inv _ := algHom_ext' (Subsingleton.elim ..) <| eval₂_X ..
 
-/-- Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
+/--
+Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
 the unique `R`-algebra homomorphism from `R[X]` to `A` sending `X` to `x`.
 
-This is a stronger variant of the linear map `Polynomial.leval`. -/
+This is a stronger variant of the linear map `Polynomial.leval`.
+-/
 def aeval : R[X] →ₐ[R] A :=
   aevalEquiv R A x
 
@@ -626,7 +631,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
+/--
+The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
 but nevertheless any polynomial of the form `p * (X - C r)` is sent to zero when evaluated at `r`.
 
 This is the key step in our proof of the Cayley-Hamilton theorem.

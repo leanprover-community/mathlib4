@@ -461,10 +461,12 @@ lemma contMDiffOn_isOpenEmbedding_symm [Nonempty M] :
 variable [ChartedSpace H M]
 variable [Nonempty M'] {e' : M' → H'} (h' : IsOpenEmbedding e')
 
-/-- Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
+/--
+Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
 space `H'`. If `e' ∘ f : M → H'` is `C^n`, then `f` is `C^n`.
 
-This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`. -/
+This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`.
+-/
 lemma ContMDiff.of_comp_isOpenEmbedding {f : M → M'} (hf : ContMDiff I I' n (e' ∘ f)) :
     haveI := h'.singletonChartedSpace; ContMDiff I I' n f := by
   have : f = (h'.toOpenPartialHomeomorph e').symm ∘ e' ∘ f := by

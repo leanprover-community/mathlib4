@@ -31,7 +31,8 @@ open Nat
 
 namespace List
 
-/-- `Ico n m` is the list of natural numbers `n ≤ x < m`.
+/--
+`Ico n m` is the list of natural numbers `n ≤ x < m`.
 (Ico stands for "interval, closed-open".)
 
 See also `Mathlib/Order/Interval/Basic.lean` for modelling intervals in general preorders, as well

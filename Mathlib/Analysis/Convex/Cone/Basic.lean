@@ -63,9 +63,11 @@ namespace ProperCone
 section Module
 variable {C C₁ C₂ : ProperCone R E} {r : R} {x : E}
 
-/-- Any proper cone can be seen as a pointed cone.
+/--
+Any proper cone can be seen as a pointed cone.
 
-This is an alias of `ClosedSubmodule.toSubmodule` for convenience and discoverability. -/
+This is an alias of `ClosedSubmodule.toSubmodule` for convenience and discoverability.
+-/
 @[coe] abbrev toPointedCone (C : ProperCone R E) : PointedCone R E := C.toSubmodule
 
 instance : Coe (ProperCone R E) (PointedCone R E) := ⟨toPointedCone⟩
@@ -129,9 +131,11 @@ lemma mem_comap {C : ProperCone R F} {f : E →L[R] F} : x ∈ C.comap f ↔ f x
 
 variable [ContinuousAdd F] [ContinuousConstSMul R F]
 
-/-- The closure of image of a proper cone under a linear map is a proper cone.
+/--
+The closure of image of a proper cone under a linear map is a proper cone.
 
-We use continuous maps here to match `ProperCone.comap`. -/
+We use continuous maps here to match `ProperCone.comap`.
+-/
 abbrev map (f : E →L[R] F) (C : ProperCone R E) : ProperCone R F :=
   ClosedSubmodule.map (f.restrictScalars R≥0) C
 

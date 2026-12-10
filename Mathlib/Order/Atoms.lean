@@ -20,10 +20,12 @@ which are lattices with only two elements, and related ideas.
 ## Main definitions
 
 ### Atoms and Coatoms
+
 * `IsAtom a` indicates that the only element below `a` is `⊥`.
 * `IsCoatom a` indicates that the only element above `a` is `⊤`.
 
 ### Atomic and Atomistic Lattices
+
 * `IsAtomic` indicates that every element other than `⊥` is above an atom.
 * `IsCoatomic` indicates that every element other than `⊤` is below a coatom.
 * `IsAtomistic` indicates that every element is the `sSup` of a set of atoms.
@@ -32,6 +34,7 @@ which are lattices with only two elements, and related ideas.
 * `IsStronglyCoatomic` indicates that for all `a < b`, there is some `x` with `a ≤ x ⋖ b`.
 
 ### Simple Lattices
+
 * `IsSimpleOrder` indicates that an order has only two unique elements, `⊥` and `⊤`.
 * `IsSimpleOrder.boundedOrder`
 * `IsSimpleOrder.distribLattice`
@@ -429,9 +432,11 @@ end BooleanAlgebra
 
 namespace CompleteBooleanAlgebra
 
-/-- Every atomic complete Boolean algebra is completely atomic.
+/--
+Every atomic complete Boolean algebra is completely atomic.
 
-This is not made an instance to avoid typeclass loops. -/
+This is not made an instance to avoid typeclass loops.
+-/
 -- See note [reducible non-instances]
 abbrev toCompleteAtomicBooleanAlgebra {α} [CompleteBooleanAlgebra α] [IsAtomic α] :
     CompleteAtomicBooleanAlgebra α where

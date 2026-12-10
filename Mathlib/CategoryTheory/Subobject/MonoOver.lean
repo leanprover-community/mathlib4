@@ -54,7 +54,8 @@ variable {D : Type u₂} [Category.{v₂} D]
 abbrev Over.isMono (X : C) : ObjectProperty (Over X) :=
   fun f : Over X => Mono f.hom
 
-/-- The category of monomorphisms into `X` as a full subcategory of the over category.
+/--
+The category of monomorphisms into `X` as a full subcategory of the over category.
 This isn't skeletal, so it's not a partial order.
 
 Later we define `Subobject X` as the quotient of this by isomorphisms.
