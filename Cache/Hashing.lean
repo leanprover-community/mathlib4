@@ -62,14 +62,31 @@ def hashFileContents (contents : String) : UInt64 :=
   -- revert potential file transformation by git's `autocrlf`
   hash contents.crlfToLf
 
+/-- Reads the generation number of the root hash from the Mathlib checkout (see `ROOTHASHFILE`). -/
+def getRootHashGeneration : CacheM UInt64 := do
+  let file := (← read).mathlibDepPath / ROOTHASHFILE
+  unless ← file.pathExists do return defaultRootHashGeneration
+  let contents ← IO.FS.readFile file
+  let generation? : Except String Nat := do
+    let json ← Json.parse contents
+    unless (← json.getObj?).keys == ["generation"] do
+      throw "expected exactly the field `generation`"
+    json.getObjValAs? Nat "generation"
+  match generation? with
+  | .ok generation =>
+    unless generation < UInt64.size do
+      throw <| IO.userError s!"The generation number in {file} is too large."
+    return generation.toUInt64
+  | .error e =>
+    throw <| IO.userError s!"{file} is not a JSON object of the form \{\"generation\": 5}: {e}"
+
 /--
-Computes the root hash, which mixes the hashes of the content of:
+Computes the root hash, which mixes the generation number (`getRootHashGeneration`) and the
+hashes of the content of:
 
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
-
-and the hash of `Lean.githash`.
 -/
 def getRootHash : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
@@ -79,7 +96,7 @@ def getRootHash : CacheM UInt64 := do
     mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
     hashFileContents <$> IO.FS.readFile path
-  return hash (rootHashGeneration :: hashes)
+  return hash ((← getRootHashGeneration) :: hashes)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash of `mod`.

@@ -221,8 +221,7 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The Lean compiler's git hash
-   - A generation counter (bumped to invalidate all caches)
+   - The generation number in `Cache/root-hash.json` (bumped to invalidate all caches)
 
 2. **File hash**: Mixing:
    - The root hash

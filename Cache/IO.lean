@@ -150,15 +150,26 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   stdin.putStr <| Lean.Json.compress <| .arr config
   child.wait
 
-/-- Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
-It is not a global counter, and can be reset to 0 as long as the lean githash or lake manifest has
-changed since the last time this counter was touched.
+/--
+The path, in the Mathlib checkout, of the file with the generation number of the root hash. The
+file is a JSON object with one field, `generation`, a natural number.
+
+Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
 
 NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
 the file hash! This means any such change needs to be accompanied by a change
 to the root hash affecting *all* files
-(e.g. any modification to lakefile, lean-toolchain or manifest). -/
-def rootHashGeneration : UInt64 := 5
+(e.g. any modification to this file, lakefile, lean-toolchain or manifest).
+
+The number is in the checkout, and not in `cache`, because `cache` can run on a checkout that
+is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of
+a pull request. Thus the hashes of a checkout do not depend on which `cache` computes them, and
+a new number changes the hashes of a branch only when the branch merges it.
+-/
+def ROOTHASHFILE : FilePath := "Cache" / "root-hash.json"
+
+/-- The generation number of a checkout without `ROOTHASHFILE`. -/
+def defaultRootHashGeneration : UInt64 := 5
 
 /--
 `CacheM` stores the following information:

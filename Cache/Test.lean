@@ -497,6 +497,50 @@ def test_hash_roundtrip : IO Unit := do
 
 end RoundTrip
 
+section RootHashGeneration
+
+open Cache.Hashing in
+/-- The generation number of the root hash comes from `Cache/root-hash.json` in the checkout.
+
+The expected hashes are the hashes that `cache` gave to this checkout when the number was the
+constant 5 in `cache`. A checkout without the file, or with the number 5, has these hashes, so
+the files in the cache keep their names. -/
+def test_rootHashGeneration : IO Unit := do
+  IO.println "root hash generation (getHashMemo):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", "-- lakefile\n"),
+        ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let hashes : IO String := do
+      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
+        { mathlibDepPath := dir, srcSearchPath := [dir] }
+      return toString <|
+        memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
+    let generation5 := toString ["Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar"]
+    assertEq "a checkout without the file has generation 5" generation5 (← hashes)
+    IO.FS.createDirAll (dir / "Cache")
+    let file := dir / Cache.IO.ROOTHASHFILE
+    IO.FS.writeFile file "{\"generation\": 5}\n"
+    assertEq "the number 5 in the file gives the same hashes" generation5 (← hashes)
+    IO.FS.writeFile file "{\"generation\": 6}\n"
+    let generation6 ← hashes
+    assertTrue "another number changes every hash"
+      (["88c011206e6196cb", "e1a95ba026934b10"].all fun hash =>
+        (generation6.splitOn hash).length == 1)
+    for content in ["6\n", "{}", "{\"generation\": \"6\"}", "{\"generation\": -1}",
+        "{\"generation\": 6, \"scheme\": \"x\"}", "<<<<<<< HEAD\n"] do
+      IO.FS.writeFile file content
+      let failed ← try discard hashes; pure false catch _ => pure true
+      assertTrue s!"cache rejects the file content {content.quote}" failed
+  finally
+    IO.FS.removeDirAll dir
+
+end RootHashGeneration
+
 section ModuleSelection
 
 open Cache.Hashing in
@@ -2086,6 +2130,7 @@ def runAll : IO Unit := do
   test_isRemoteURL
   test_UInt64_asLTar
   test_hash_roundtrip
+  test_rootHashGeneration
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
