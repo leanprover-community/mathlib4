@@ -174,9 +174,11 @@ instance span_pair_isPrincipal [IsBezout R] (x y : R) : (Ideal.span {x, y}).IsPr
 
 variable (x y : R) [(Ideal.span {x, y}).IsPrincipal]
 
-/-- A choice of gcd of two elements in a Bézout domain.
+/--
+A choice of gcd of two elements in a Bézout domain.
 
-Note that the choice is usually not unique. -/
+Note that the choice is usually not unique.
+-/
 noncomputable def gcd : R := Submodule.IsPrincipal.generator (Ideal.span {x, y})
 
 theorem span_gcd : Ideal.span {gcd x y} = Ideal.span {x, y} :=
@@ -521,11 +523,13 @@ variable {R}
 theorem nonPrincipals_eq_empty_iff : nonPrincipals R = ∅ ↔ IsPrincipalIdealRing R := by
   simp [Set.eq_empty_iff_forall_notMem, isPrincipalIdealRing_iff]
 
-/-- Any chain in the set of non-principal ideals has an upper bound which is non-principal.
+/--
+Any chain in the set of non-principal ideals has an upper bound which is non-principal.
 (Namely, the union of the chain is such an upper bound.)
 
 If you want the existence of a maximal non-principal ideal see
-`Ideal.exists_maximal_not_isPrincipal`. -/
+`Ideal.exists_maximal_not_isPrincipal`.
+-/
 theorem nonPrincipals_zorn (hR : ¬IsPrincipalIdealRing R) (c : Set (Ideal R))
     (hs : c ⊆ nonPrincipals R) (hchain : IsChain (· ≤ ·) c) :
     ∃ I ∈ nonPrincipals R, ∀ J ∈ c, J ≤ I := by

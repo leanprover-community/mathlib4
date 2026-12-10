@@ -456,7 +456,8 @@ section EdgeSet
 
 variable {G₁ G₂ : SimpleGraph V}
 
-/-- The edges of G consist of the unordered pairs of vertices related by
+/--
+The edges of G consist of the unordered pairs of vertices related by
 `G.Adj`. This is the order embedding; for the edge set of a particular graph, see
 `SimpleGraph.edgeSet`.
 

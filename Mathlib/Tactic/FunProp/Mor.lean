@@ -68,11 +68,13 @@ def isMorApp? (e : Expr) : MetaM (Option App) := do
   else
     return none
 
-/-- Previously, `fun_prop` incorrectly switched to default transparency when reducing an
+/--
+Previously, `fun_prop` incorrectly switched to default transparency when reducing an
 expression if a projection was applied to it. Setting this option to true restores this
 behavior.
 
-Note that this option is only for backward compatibility and will be removed in the future. -/
+Note that this option is only for backward compatibility and will be removed in the future.
+-/
 register_option fun_prop.projDefaultTransparency : Bool := {
   descr := "Previously, `fun_prop` incorrectly switched to default transparency when reducing an \
     expression if a projection was applied to it. Setting this option to true restores this \

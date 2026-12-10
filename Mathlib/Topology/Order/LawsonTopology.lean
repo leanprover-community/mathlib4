@@ -68,7 +68,8 @@ def lawson (α : Type*) [Preorder α] : TopologicalSpace α := lower α ⊓ scot
 
 variable (α) [Preorder α] [TopologicalSpace α]
 
-/-- Predicate for an ordered topological space to be equipped with its Lawson topology.
+/--
+Predicate for an ordered topological space to be equipped with its Lawson topology.
 
 The Lawson topology is defined as the meet of `Topology.lower` and the `Topology.scott`.
 -/

@@ -92,11 +92,13 @@ theorem isEuler_euler : IsEuler (euler h ρ) := by
     obtain ⟨ρ, _, rfl, rfl⟩ := hn
     simp
 
-/-- This lemma shows that `IsEuler g` means that `g` is an Euler continued fraction in the sense
+/--
+This lemma shows that `IsEuler g` means that `g` is an Euler continued fraction in the sense
 that there exists coefficients `ρ` such that `g = euler g.h ρ`.
 
 It is not derived from `IsEuler.toEuler` because that lemma depends on `dens_eq_one`,
-which itself requires this lemma to extract the coefficients. -/
+which itself requires this lemma to extract the coefficients.
+-/
 private theorem IsEuler.exists_euler (h : g.IsEuler) : ∃ ρ, euler g.h ρ = g := by
   simp only [eq_comm]
   use g.s.enum.map fun (n, ⟨a, b⟩) => n.casesOn a fun _ => -a

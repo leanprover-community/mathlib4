@@ -241,7 +241,8 @@ section default
 
 variable (A : Type*) {B : Type*}
 
-/-- The order induced from a `Membership` instance by inclusion.
+/--
+The order induced from a `Membership` instance by inclusion.
 
 An order defined this way automatically makes available an instance of `IsMemLE`.
 -/
@@ -253,7 +254,8 @@ An order defined this way automatically makes available an instance of `IsMemLE`
 instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
   letI := LE.ofMembership A; { le_iff_mem_imp_mem := .rfl }
 
-/-- The preorder induced from a `Membership` instance by inclusion.
+/--
+The preorder induced from a `Membership` instance by inclusion.
 
 A preorder defined this way automatically makes available an instance of `IsMemLE`.
 -/
@@ -262,7 +264,8 @@ A preorder defined this way automatically makes available an instance of `IsMemL
   le_refl _ _ h := h
   le_trans _ _ _ h₁ h₂ _ h₃ := h₂ (h₁ h₃)
 
-/-- The partial order induced from a `SetLike` instance by inclusion.
+/--
+The partial order induced from a `SetLike` instance by inclusion.
 
 A partial order defined this way automatically makes available an instance of `IsMemLE`.
 -/

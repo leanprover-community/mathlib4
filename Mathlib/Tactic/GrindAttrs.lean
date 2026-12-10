@@ -62,9 +62,11 @@ that involve other properties, e.g. `IsCompact.inter_left`
 
 open Lean Parser Tactic
 
-/-- A hash set of the grind attributes in Mathlib.
+/--
+A hash set of the grind attributes in Mathlib.
 
-When adding a new grind attribute, manually add it to this hash set as well. -/
+When adding a new grind attribute, manually add it to this hash set as well.
+-/
 def Mathlib.grindAttrs : Std.HashSet Name :=
  {`compactness, `closedness, `membership}
 

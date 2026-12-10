@@ -250,10 +250,12 @@ lemma closure_eq_preimage_closure_image (hf : IsEmbedding f) (s : Set X) :
     closure s = f ⁻¹' closure (f '' s) :=
   hf.toIsInducing.closure_eq_preimage_closure_image s
 
-/-- The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
+/--
+The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
 is the discrete topology on `X`.
 
-See also `DiscreteTopology.of_continuous_injective`. -/
+See also `DiscreteTopology.of_continuous_injective`.
+-/
 lemma discreteTopology [DiscreteTopology Y] (hf : IsEmbedding f) : DiscreteTopology X :=
   .of_continuous_injective hf.continuous hf.injective
 

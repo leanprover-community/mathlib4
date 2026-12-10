@@ -56,10 +56,12 @@ def getEquiv (l : List α) (H : Nodup l) : Fin (length l) ≃ { x // x ∈ l } w
   left_inv i := by simp only [List.get_idxOf, Fin.eta, H]
   right_inv x := by simp
 
-/-- If `l` lists all the elements of `α` without duplicates, then `List.get` defines
+/--
+If `l` lists all the elements of `α` without duplicates, then `List.get` defines
 an equivalence between `Fin l.length` and `α`.
 
-See `List.Nodup.getBijectionOfForallMemList` for a version without decidable equality. -/
+See `List.Nodup.getBijectionOfForallMemList` for a version without decidable equality.
+-/
 @[simps]
 def getEquivOfForallMemList (l : List α) (nd : l.Nodup) (h : ∀ x : α, x ∈ l) :
     Fin l.length ≃ α where

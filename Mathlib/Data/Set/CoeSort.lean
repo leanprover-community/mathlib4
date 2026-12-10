@@ -27,7 +27,8 @@ universe u v w
 
 variable {α : Type u}
 
-/-- Given the set `s`, `Elem s` is the `Type` of element of `s`.
+/--
+Given the set `s`, `Elem s` is the `Type` of element of `s`.
 
 It is currently an abbreviation so that instance coming from `Subtype` are available.
 If you're interested in making it a `def`, as it probably should be,

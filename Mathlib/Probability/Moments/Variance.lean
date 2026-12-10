@@ -63,25 +63,33 @@ to `evariance`. -/
 @[wikidata Q175199]
 def variance : ℝ := (evariance X μ).toReal
 
-/-- The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the measure `μ`.
+/--
+The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the measure `μ`.
 
-This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`. -/
+This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`.
+-/
 scoped notation "eVar[" X "; " μ "]" => ProbabilityTheory.evariance X μ
 
-/-- The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the volume
+/--
+The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the volume
 measure.
 
-This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`. -/
+This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`.
+-/
 scoped notation "eVar[" X "]" => eVar[X; MeasureTheory.MeasureSpace.volume]
 
-/-- The `ℝ`-valued variance of the real-valued random variable `X` according to the measure `μ`.
+/--
+The `ℝ`-valued variance of the real-valued random variable `X` according to the measure `μ`.
 
-It is set to `0` if `X` has infinite variance. -/
+It is set to `0` if `X` has infinite variance.
+-/
 scoped notation "Var[" X "; " μ "]" => ProbabilityTheory.variance X μ
 
-/-- The `ℝ`-valued variance of the real-valued random variable `X` according to the volume measure.
+/--
+The `ℝ`-valued variance of the real-valued random variable `X` according to the volume measure.
 
-It is set to `0` if `X` has infinite variance. -/
+It is set to `0` if `X` has infinite variance.
+-/
 scoped notation "Var[" X "]" => Var[X; MeasureTheory.MeasureSpace.volume]
 
 theorem evariance_congr (h : X =ᵐ[μ] Y) : eVar[X; μ] = eVar[Y; μ] := by

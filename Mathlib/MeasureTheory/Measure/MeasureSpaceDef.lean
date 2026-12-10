@@ -67,7 +67,8 @@ variable {α β δ : Type*} {ι : Sort*}
 
 namespace MeasureTheory
 
-/-- A measure is defined to be an outer measure that is countably additive on
+/--
+A measure is defined to be an outer measure that is countably additive on
 measurable sets, with the additional assumption that the outer measure is the canonical
 extension of the restricted measure.
 
@@ -374,16 +375,20 @@ add_decl_doc volume
 
 section MeasureSpace
 
-/-- `∀ᵐ a, p a` means that `p a` for a.e. `a`, i.e. `p` holds true away from a null set.
+/--
+`∀ᵐ a, p a` means that `p a` for a.e. `a`, i.e. `p` holds true away from a null set.
 
-This is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`. -/
+This is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`.
+-/
 notation3 "∀ᵐ "(...)", "r:(scoped P =>
   Filter.Eventually P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
-/-- `∃ᵐ a, p a` means that `p` holds frequently, i.e. on a set of positive measure,
+/--
+`∃ᵐ a, p a` means that `p` holds frequently, i.e. on a set of positive measure,
 w.r.t. the volume measure.
 
-This is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`. -/
+This is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`.
+-/
 notation3 "∃ᵐ "(...)", "r:(scoped P =>
   Filter.Frequently P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
@@ -411,11 +416,13 @@ function. We define this property, called `AEMeasurable f μ`. It's properties a
 
 variable {m : MeasurableSpace α} [MeasurableSpace β] {f g : α → β} {μ : Measure α}
 
-/-- A function is almost everywhere measurable if it coincides almost everywhere with a measurable
+/--
+A function is almost everywhere measurable if it coincides almost everywhere with a measurable
 function.
 
 A similar notion is `MeasureTheory.NullMeasurable`. That notion is equivalent to `AEMeasurable` if
-the σ-algebra on the codomain is countably generated, but weaker in general. -/
+the σ-algebra on the codomain is countably generated, but weaker in general.
+-/
 @[fun_prop]
 def AEMeasurable {_m : MeasurableSpace α} (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∃ g : α → β, Measurable g ∧ f =ᵐ[μ] g

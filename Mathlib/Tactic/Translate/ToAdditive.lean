@@ -33,7 +33,8 @@ syntax (name := to_additive_do_translate) "to_additive_do_translate" : attr
 @[inherit_doc TranslateData.dontTranslateAttr]
 syntax (name := to_additive_dont_translate) "to_additive_dont_translate" : attr
 
-/-- The attribute `to_additive` can be used to automatically transport theorems
+/--
+The attribute `to_additive` can be used to automatically transport theorems
 and definitions (but not inductive types and structures) from a multiplicative
 theory to an additive theory.
 

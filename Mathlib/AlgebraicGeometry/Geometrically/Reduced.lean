@@ -119,10 +119,12 @@ lemma GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
     exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   exact isReduced_of_flat_of_finite_irreducibleComponents (pullback.snd _ _)
 
-/-- If `X` is geometrically reduced over `S`, and `Y` is both reduced and locally noetherian,
+/--
+If `X` is geometrically reduced over `S`, and `Y` is both reduced and locally noetherian,
 then `X ×ₛ Y` is also reduced.
 
-TODO: get rid of the noetherian hypothesis. -/
+TODO: get rid of the noetherian hypothesis.
+-/
 instance [GeometricallyReduced f] [Flat f] [IsReduced Y] [IsLocallyNoetherian Y] :
     IsReduced (pullback f g) :=
   GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian (pullback.snd _ _)

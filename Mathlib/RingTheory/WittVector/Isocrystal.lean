@@ -129,9 +129,11 @@ Notation `M →ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
 structure IsocrystalHom extends V →ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearMap x) = toLinearMap (Φ(p, k) x)
 
-/-- An isomorphism between isocrystals respects the Frobenius map.
+/--
+An isomorphism between isocrystals respects the Frobenius map.
 
-Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
+Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace.
+-/
 structure IsocrystalEquiv extends V ≃ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearEquiv x) = toLinearEquiv (Φ(p, k) x)
 

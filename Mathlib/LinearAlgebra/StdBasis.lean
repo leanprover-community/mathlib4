@@ -66,7 +66,8 @@ variable [Fintype η]
 
 open LinearEquiv
 
-/-- `Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
+/--
+`Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
 given by `s j` on each component.
 
 For the standard basis over `R` on the finite-dimensional space `η → R` see `Pi.basisFun`.

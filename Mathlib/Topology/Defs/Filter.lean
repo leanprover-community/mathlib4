@@ -190,7 +190,8 @@ when it's continuous at every point of `s` within `s`. -/
 def ContinuousOn (f : X → Y) (s : Set X) : Prop :=
   ∀ x ∈ s, ContinuousWithinAt f s x
 
-/-- `x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
+/--
+`x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
 hold:
 
 * `𝓝 x ≤ 𝓝 y`; this property is used as the definition;

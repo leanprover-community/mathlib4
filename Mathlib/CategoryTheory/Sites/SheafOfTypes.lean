@@ -66,7 +66,8 @@ variable (J J₂ : GrothendieckTopology C)
 def IsSeparated (P : Cᵒᵖ ⥤ Type w) : Prop :=
   ∀ ⦃X⦄ (S : Sieve X), S ∈ J X → IsSeparatedFor P (S : Presieve X)
 
-/-- A presheaf is a sheaf for a topology if it is a sheaf for every sieve in the topology.
+/--
+A presheaf is a sheaf for a topology if it is a sheaf for every sieve in the topology.
 
 If the given topology is given by a pretopology, `isSheaf_pretopology` shows it suffices to
 check the sheaf condition at presieves in the pretopology.

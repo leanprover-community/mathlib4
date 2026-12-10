@@ -72,10 +72,12 @@ instance : SMul ℕ (presburger.Term α) where
 
 @[simp] theorem succ_nsmul {n : ℕ} : (n + 1) • t = n • t + t := rfl
 
-/-- Summation over a finite set of terms in Presburger arithmetic.
+/--
+Summation over a finite set of terms in Presburger arithmetic.
 
 It is defined via choice, so the result only makes sense when the structure satisfies
-commutativity (see `realize_sum`). -/
+commutativity (see `realize_sum`).
+-/
 noncomputable def sum {β : Type*} (s : Finset β) (f : β → presburger.Term α) : presburger.Term α :=
   (s.toList.map f).sum
 

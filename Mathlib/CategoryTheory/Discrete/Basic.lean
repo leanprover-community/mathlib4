@@ -88,10 +88,12 @@ to_dual_for Discrete.Hom.eq := self.eq.symm
 to_dual_for Discrete.Hom.mk := ⟨eq.symm⟩
 to_dual_for Discrete.Hom.casesOn := t.casesOn (mk ·.symm)
 
-/-- The "Discrete" category on a type, whose morphisms are equalities.
+/--
+The "Discrete" category on a type, whose morphisms are equalities.
 
 Because we do not allow morphisms in `Prop` (only in `Type`),
-somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`. -/
+somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`.
+-/
 @[stacks 001A]
 instance discreteCategory (α : Type u₁) : SmallCategory (Discrete α) where
   Hom X Y := Discrete.Hom X.as Y.as

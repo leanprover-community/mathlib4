@@ -20,7 +20,8 @@ namespace Lean.Meta
 
 initialize registerTraceClass `Meta.CongrTheorems
 
-/-- Generates a congruence lemma for a function `f` for `numArgs` of its arguments.
+/--
+Generates a congruence lemma for a function `f` for `numArgs` of its arguments.
 The only `Lean.Meta.CongrArgKind` kinds that appear in such a lemma
 are `.eq`, `.heq`, and `.subsingletonInst`.
 The resulting lemma proves either an `Eq` or a `HEq` depending on whether the types
@@ -31,7 +32,8 @@ It transforms the resulting congruence lemma by trying to automatically prove hy
 using subsingleton lemmas, and if they are so provable they are recorded with `.subsingletonInst`.
 Note that this is slightly abusing `.subsingletonInst` since
 (1) the argument might not be for a `Decidable` instance and
-(2) the argument might not even be an instance. -/
+(2) the argument might not even be an instance.
+-/
 def mkHCongrWithArity' (f : Expr) (numArgs : Nat) : MetaM CongrTheorem := do
   let thm ← mkHCongrWithArity f numArgs
   process thm thm.type thm.argKinds.toList #[] #[] #[] #[]

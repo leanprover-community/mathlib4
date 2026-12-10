@@ -294,9 +294,11 @@ theorem comap_mk_uniformity : (𝓤 (SeparationQuotient α)).comap (Prod.map mk 
   comap_map_mk_uniformity
 
 open scoped Classical in
-/-- Factoring functions to a separated space through the separation quotient.
+/--
+Factoring functions to a separated space through the separation quotient.
 
-TODO: unify with `SeparationQuotient.lift`. -/
+TODO: unify with `SeparationQuotient.lift`.
+-/
 def lift' [T0Space β] (f : α → β) : SeparationQuotient α → β :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)

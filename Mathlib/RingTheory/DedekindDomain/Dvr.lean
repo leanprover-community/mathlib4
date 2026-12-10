@@ -46,7 +46,8 @@ open scoped nonZeroDivisors Polynomial
 
 public section
 
-/-- Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
+/--
+Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
 
 Note that the same proof can/should be generalized to preserving any Krull dimension,
 once we have a suitable definition.

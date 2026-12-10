@@ -901,9 +901,11 @@ protected theorem padicNormE.is_rat (q : ℚ_[p]) : ∃ q' : ℚ, ‖q‖ = q' :
     let ⟨n, hn⟩ := padicNormE.image h
     ⟨_, hn⟩
 
-/-- `ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
+/--
+`ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
 
-The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`. -/
+The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`.
+-/
 def ratNorm (q : ℚ_[p]) : ℚ :=
   Classical.choose (padicNormE.is_rat q)
 

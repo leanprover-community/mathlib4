@@ -336,7 +336,8 @@ theorem of_has_biproduct₁ [HasBinaryBiproduct X Y] :
     BicartesianSq biprod.fst biprod.snd (0 : X ⟶ 0) (0 : Y ⟶ 0) := by
   convert of_is_biproduct₁ (BinaryBiproduct.isBilimit X Y)
 
-/-- ```
+/--
+```
    0 -----0---> X
    |            |
    0           inl

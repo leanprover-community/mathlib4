@@ -365,7 +365,8 @@ end Nodup
 
 section SizeOf
 
-/-- Defines a size for a multiset by referring to the size of the underlying list.
+/--
+Defines a size for a multiset by referring to the size of the underlying list.
 
 This has to be defined before the definition of `Finset`, otherwise its automatically generated
 `SizeOf` instance will be wrong.

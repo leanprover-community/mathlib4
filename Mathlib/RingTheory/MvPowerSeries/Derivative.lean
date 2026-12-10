@@ -162,10 +162,12 @@ theorem pderiv_pow {i : σ} (g : MvPowerSeries σ R) (n : ℕ) :
 
 end CommSemiring
 
-/-- If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
+/--
+If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
 
 The `CommRing` assumption is needed because the proof uses `smul_right_inj`, which requires
-cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice. -/
+cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice.
+-/
 theorem pderiv.ext [CommRing R] [HasUniqueDiv R] {f g : MvPowerSeries σ R}
     (hD : ∀ i, pderiv i f = pderiv i g) (hc : constantCoeff f = constantCoeff g) : f = g := by
   ext n

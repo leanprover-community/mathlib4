@@ -250,9 +250,11 @@ theorem aeval_eq_aeval_mod_charpoly (M : Matrix n n R) (p : R[X]) :
     aeval M p = aeval M (p %ₘ M.charpoly) :=
   (aeval_modByMonic_eq_self_of_root M.aeval_self_charpoly).symm
 
-/-- Any matrix power can be computed as the sum of matrix powers less than `Fintype.card n`.
+/--
+Any matrix power can be computed as the sum of matrix powers less than `Fintype.card n`.
 
-TODO: add the statement for negative powers phrased with `zpow`. -/
+TODO: add the statement for negative powers phrased with `zpow`.
+-/
 theorem pow_eq_aeval_mod_charpoly (M : Matrix n n R) (k : ℕ) :
     M ^ k = aeval M (X ^ k %ₘ M.charpoly) := by rw [← aeval_eq_aeval_mod_charpoly, map_pow, aeval_X]
 
@@ -281,11 +283,13 @@ section reverse
 
 open LaurentPolynomial hiding C
 
-/-- The reverse of the characteristic polynomial of a matrix.
+/--
+The reverse of the characteristic polynomial of a matrix.
 
 It has some advantages over the characteristic polynomial, including the fact that it can be
 extended to infinite dimensions (for appropriate operators). In such settings it is known as the
-"characteristic power series". -/
+"characteristic power series".
+-/
 def charpolyRev (M : Matrix n n R) : R[X] := det (1 - (X : R[X]) • M.map C)
 
 lemma reverse_charpoly (M : Matrix n n R) :

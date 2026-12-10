@@ -47,11 +47,13 @@ section PreGNS
 variable [NonUnitalRing A] [PartialOrder A] [Module ℂ A] (f : A →ₚ[ℂ] ℂ)
 
 set_option linter.unusedVariables false in
-/-- The Gelfand─Naimark─Segal (GNS) space constructed from a positive linear functional on a
+/--
+The Gelfand─Naimark─Segal (GNS) space constructed from a positive linear functional on a
 non-unital C⋆-algebra. This is a type synonym of `A`.
 
 This space is only a pre-inner product space. Its Hilbert space completion is
-`PositiveLinearMap.GNS`. -/
+`PositiveLinearMap.GNS`.
+-/
 @[nolint unusedArguments]
 def PreGNS (f : A →ₚ[ℂ] ℂ) := A
 

@@ -212,12 +212,14 @@ def decideStronglyConnected (adjMatrix : Array (Array Bool)) : StrongConnectivit
   if !toRoot.all id then .disconnected (toRoot.map not) else
   .connected outTree inTree
 
-/-- The Boolean adjacency matrix of the matrix with rows `lit` evaluated by the kernel. Returns
+/--
+The Boolean adjacency matrix of the matrix with rows `lit` evaluated by the kernel. Returns
 `none` if the kernel cannot decide which entries are zero.
 
 The kernel evaluates the packed number `packRows n lit` and then unpacks the boolean adjacency
 matrix from the bits. This round trip evaluates every entry in one `Kernel.whnf` call instead
-of needing a call per cell (about 2.5x the cost). -/
+of needing a call per cell (about 2.5x the cost).
+-/
 def evalAdjMatrix? {u : Level} {α : Q(Type u)} (zα : Q(Zero $α)) (dα : Q(DecidableEq $α)) (n : Nat)
     (lit : Q(List (List $α))) : MetaM (Option (Array (Array Bool))) := do
   let .ok (.lit (.natVal bits)) := Kernel.whnf (← getEnv) {} q(packRows $n $lit) | return none

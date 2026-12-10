@@ -56,9 +56,11 @@ structure Seminorm (𝕜 : Type*) (E : Type*) [SeminormedRing 𝕜] [AddGroup E]
 
 attribute [nolint docBlame] Seminorm.toAddGroupSeminorm
 
-/-- `SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
+/--
+`SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
 
-You should extend this class when you extend `Seminorm`. -/
+You should extend this class when you extend `Seminorm`.
+-/
 class SeminormClass (F : Type*) (𝕜 E : outParam Type*) [SeminormedRing 𝕜] [AddGroup E]
   [SMul 𝕜 E] [FunLike F E ℝ] : Prop extends AddGroupSeminormClass F E ℝ where
   /-- The seminorm of a scalar multiplication is the product of the absolute value of the scalar
@@ -582,13 +584,15 @@ private theorem isLUB_sSup (s : Set (Seminorm 𝕜 E)) (hs₁ : BddAbove s) (hs�
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- `Seminorm 𝕜 E` is a conditionally complete lattice.
+/--
+`Seminorm 𝕜 E` is a conditionally complete lattice.
 
 Note that, while `inf`, `sup` and `sSup` have good definitional properties (corresponding to
 the instances given here for `Inf`, `Sup` and `SupSet` respectively), `sInf s` is just
 defined as the supremum of the lower bounds of `s`, which is not really useful in practice. If you
 need to use `sInf` on seminorms, then you should probably provide a more workable definition first,
-but this is unlikely to happen so we keep the "bad" definition for now. -/
+but this is unlikely to happen so we keep the "bad" definition for now.
+-/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (Seminorm 𝕜 E) :=
   conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup fun _ ↦

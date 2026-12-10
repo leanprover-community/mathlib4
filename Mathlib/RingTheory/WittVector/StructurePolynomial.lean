@@ -134,7 +134,8 @@ These polynomials turn out to have integral coefficients,
 but it requires some effort to show this.
 See `wittStructureInt` for the version with integral coefficients,
 and `map_wittStructureInt` for the fact that it is equal to `wittStructureRat`
-when mapped to polynomials over the rationals. -/
+when mapped to polynomials over the rationals.
+-/
 noncomputable def wittStructureRat (Φ : MvPolynomial idx ℚ) (n : ℕ) : MvPolynomial (idx × ℕ) ℚ :=
   aeval (fun k => aeval (fun i => rename (Prod.mk i) (W_ ℚ k)) Φ) (xInTermsOfW p ℚ n)
 

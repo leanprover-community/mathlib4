@@ -54,12 +54,14 @@ namespace IsZero
 
 variable {X Y : C}
 
-/-- If `h : IsZero X`, then `h.to_ Y` is a choice of unique morphism `X → Y`.
+/--
+If `h : IsZero X`, then `h.to_ Y` is a choice of unique morphism `X → Y`.
 
 `to` is a reserved word, it was replaced by `to_`
 -/
 @[no_expose, to_dual
-/-- If `h : is_zero X`, then `h.from_ Y` is a choice of unique morphism `Y → X`.
+/--
+If `h : is_zero X`, then `h.from_ Y` is a choice of unique morphism `Y → X`.
 
 `from` is a reserved word, it was replaced by `from_`
 -/]
