@@ -118,7 +118,7 @@ def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.
 /-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
 neighbourhood of `K`, and `F`a presheaf over `X`.
 
-Then `ιToKPresheafObj U` coresponds to the canonical map from `F.obj (op U.val)` to
+Then `ιToKPresheafObj U` corresponds to the canonical map from `F.obj (op U.val)` to
 `F.toKPresheafObj K`. -/
 @[no_expose]
 def ιToKPresheafObj (U : K.openNhds) :
@@ -163,12 +163,12 @@ lemma toKPresheafObj_ι_desc {K : Compacts X}
 /-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
 neighbourhood of `K`, and `F`a presheaf over `X`.
 
-Then `ιToKPresheafObjRc U` coresponds to the canonical map from `F.obj (op U.val)` to
+Then `ιToKPresheafObjRc U` corresponds to the canonical map from `F.obj (op U.val)` to
 `F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that Ù` is relatively comapct.
 
 In particular, this will allow to prove that the adjunction below is an equivalence of categories
 at the level of (K-)sheaves. -/
-def ιToKPresheafObjRc (U : K.openRcNhds) :
+abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
 
@@ -293,7 +293,7 @@ def toPresheafObj (U : Opens X) : A :=
 
 /-- Let `U` be an open subset of a topological space `X`, and `K` be a compact inside `U`.
 
-Then `πToPresheafObj K` coresponds to the canonical map from `G.toPresheafObj U` to
+Then `πToPresheafObj K` corresponds to the canonical map from `G.toPresheafObj U` to
 `G.obj (op K.val)`. -/
 @[no_expose]
 def πToPresheafObj (K : U.compactsInside) :
@@ -448,15 +448,14 @@ def homEquivInvFun : F.toKPresheaf ⟶ G where
 end adjunction
 
 /-- The adjunction between `toKPresheafFunctor` and `toPresheafFunctor` -/
-@[no_expose]
+@[no_expose, local simp]
 def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
   Adjunction.mkOfHomEquiv ⟨fun _ _ => {
     toFun := adjunction.homEquivToFun
-    invFun :=  adjunction.homEquivInvFun
+    invFun := adjunction.homEquivInvFun
     left_inv _:= by aesop
     right_inv _ := by aesop} , by aesop, by aesop⟩
 
-attribute [local simp] adjunction in
 @[simp]
 lemma adjunction_unit_app_app_πToPresheafObj (F : Presheaf A X) (U : (Opens X)ᵒᵖ)
     (K : U.unop.compactsInside) :
@@ -464,7 +463,6 @@ lemma adjunction_unit_app_app_πToPresheafObj (F : Presheaf A X) (U : (Opens X)�
     F.ιToKPresheafObj (openNhdsOfCompactsInside K):= by
   aesop
 
-attribute [local simp] adjunction in
 @[simp]
 lemma ιToKPresheafObj_adjunction_counit_app_app (G : KPresheaf A X) (K : (Compacts X)ᵒᵖ)
      (U : K.unop.openNhds) :
