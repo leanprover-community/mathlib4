@@ -59,7 +59,7 @@ def dual (s : Set M) : PointedCone R N where
 
 @[simp] lemma dual_empty : dual p ∅ = ⊤ := by ext; simp
 @[simp] lemma dual_zero : dual p 0 = ⊤ := by ext; simp
-@[simp] lemma dual_singleton_zero : dual p {0} = ⊤ := dual_zero
+lemma dual_singleton_zero : dual p {0} = ⊤ := dual_zero
 @[simp] lemma dual_ker : dual p (ker p) = ⊤ := by ext; simp +contextual
 
 @[gcongr] lemma dual_anti (h : t ⊆ s) : dual p s ≤ dual p t := fun _y hy _x hx ↦ hy (h hx)
@@ -68,9 +68,9 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
-linear map `p x`. -/
-lemma dual_singleton (x : M) : dual p {x} = (positive R R).comap (p x) := by ext; simp
+/-- The dual cone of a singleton `{x}` is the nonnegative cone (or halfspace) of the linear
+form `p x`. -/
+@[simp] lemma dual_singleton (x : M) : dual p {x} = (p x).nonneg := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
@@ -83,9 +83,16 @@ lemma dual_iUnion {ι : Sort*} (f : ι → Set M) : dual p (⋃ i, f i) = ⨅ i,
 lemma dual_sUnion (S : Set (Set M)) : dual p (⋃₀ S) = sInf (dual p '' S) := by
   ext; simp [forall_comm (α := M)]
 
-/-- The dual cone of `s` equals the intersection of dual cones of the points in `s`. -/
-lemma dual_eq_iInter_dual_singleton (s : Set M) :
-    dual p s = ⋂ i : s, (dual p {i.val} : Set N) := by ext; simp
+/-- The dual cone of `s` is the intersection of the nonnegative cones (or halfspaces) of the
+forms `p x` for `x ∈ s`. -/
+lemma dual_eq_iInter_nonneg (s : Set M) :
+    dual p s = ⋂ i : s, ((p i).nonneg : Set N) := by ext; simp
+
+@[deprecated (since := "2026-12-08")]
+alias dual_eq_iInter_dual_singleton := dual_eq_iInter_nonneg
+
+@[simp] lemma biInf_nonneg_eq_dual_id (s : Set (M →ₗ[R] R)) :
+    ⨅ f ∈ s, f.nonneg = dual .id s := by ext; simp
 
 /-- Any set is a subset of its double dual cone. -/
 lemma subset_dual_dual : s ⊆ dual p.flip (dual p s) := fun _x hx _y hy ↦ hy hx
@@ -103,13 +110,8 @@ variable (s) in
 
 @[simp]
 lemma dual_hull (s : Set M) : dual p (hull R s) = dual p s := by
-  refine le_antisymm (dual_anti Submodule.subset_span) (fun x hx y hy => ?_)
-  induction hy using Submodule.span_induction with
-  | mem _y h => exact hx h
-  | zero => simp
-  | add y z _hy _hz hy hz => rw [map_add, LinearMap.add_apply]; exact add_nonneg hy hz
-  | smul t y _hy hy =>
-    rw [map_smul_of_tower, Nonneg.mk_smul, LinearMap.smul_apply]; exact mul_nonneg t.property hy
+  ext x
+  exact hull_le_nonneg_iff (f := p.flip x)
 
 @[simp] lemma dual_sup (C D : PointedCone R M) : dual p (C ⊔ D : PointedCone R M) = dual p (C ∪ D)
   := by simp [← dual_hull]

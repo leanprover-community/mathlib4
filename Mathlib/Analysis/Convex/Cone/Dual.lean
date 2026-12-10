@@ -88,7 +88,7 @@ def dual (s : Set M) : ProperCone R N where
 /-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
 linear map `p x`. -/
 lemma dual_singleton [IsTopologicalRing R] [OrderClosedTopology R] (x : M) :
-    dual p {x} = (positive R R).comap (p.toContPerfPair x) := by ext; simp
+    dual p {x} = (nonneg R R).comap (p.toContPerfPair x) := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
