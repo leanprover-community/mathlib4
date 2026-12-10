@@ -56,6 +56,7 @@ of cardinality `n`.
 ## TODO
 
 Further results in Elliot's paper:
+
 * A CommRing is binomial if and only if it admits a λ-ring structure with trivial Adams operations.
 * The free commutative binomial ring on a set `X` is the ring of integer-valued polynomials in the
   variables `X`.  (also, noncommutative version?)

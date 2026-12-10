@@ -63,8 +63,8 @@ instance Endofunctor.algebraPreadditive : Preadditive (Endofunctor.Algebra F) wh
       zsmul_neg' _ _ := Algebra.Hom.ext <| SubNegMonoid.zsmul_neg' _ _
       neg_add_cancel _ := Algebra.Hom.ext <| neg_add_cancel _
       add_comm _ _ :=  Algebra.Hom.ext <| add_comm _ _ }
-  add_comp _ _ _ _ _ _ := Algebra.Hom.ext <| add_comp _ _ _ _ _ _
-  comp_add _ _ _ _ _ _ := Algebra.Hom.ext <| comp_add _ _ _ _ _ _
+  add_comp _ _ _ _ _ _ := Algebra.Hom.ext <| add_comp ..
+  comp_add _ _ _ _ _ _ := Algebra.Hom.ext <| comp_add ..
 
 instance Algebra.forget_additive : (Endofunctor.Algebra.forget F).Additive where
 
@@ -100,8 +100,8 @@ instance Endofunctor.coalgebraPreadditive : Preadditive (Endofunctor.Coalgebra F
       zsmul_neg' _ _ := Coalgebra.Hom.ext <| SubNegMonoid.zsmul_neg' _ _
       neg_add_cancel _ := Coalgebra.Hom.ext <| neg_add_cancel _
       add_comm _ _ := Coalgebra.Hom.ext <| add_comm _ _ }
-  add_comp _ _ _ _ _ _ := Coalgebra.Hom.ext <| add_comp _ _ _ _ _ _
-  comp_add _ _ _ _ _ _ := Coalgebra.Hom.ext <| comp_add _ _ _ _ _ _
+  add_comp _ _ _ _ _ _ := Coalgebra.Hom.ext <| add_comp ..
+  comp_add _ _ _ _ _ _ := Coalgebra.Hom.ext <| comp_add ..
 
 instance Coalgebra.forget_additive : (Endofunctor.Coalgebra.forget F).Additive where
 

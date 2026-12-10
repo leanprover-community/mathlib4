@@ -51,12 +51,13 @@ you should parametrize over `(F : Type*) [OrderRingHomClass F α β] (f : F)`.
 
 When you extend this structure, make sure to extend `OrderRingHomClass`. -/
 structure OrderRingHom (α β : Type*) [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
-  [Preorder β] extends α →+* β where
-  /-- The proposition that the function preserves the order. -/
-  monotone' : Monotone toFun
+  [Preorder β] extends α →+* β, α →o β where
 
 /-- Reinterpret an ordered ring homomorphism as a ring homomorphism. -/
 add_decl_doc OrderRingHom.toRingHom
+
+/-- Reinterpret an ordered ring homomorphism as an order homomorphism. -/
+add_decl_doc OrderRingHom.toOrderHom
 
 @[inherit_doc]
 infixl:25 " →+*o " => OrderRingHom
@@ -84,7 +85,7 @@ variable [FunLike F α β]
 
 /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `RingHomClass F α β`
 into an actual `OrderRingHom`. -/
-def OrderRingHom.ofClass [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
+protected def OrderRingHom.ofClass [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
     [Preorder β] [OrderHomClass F α β] [RingHomClass F α β] (f : F) : α →+*o β :=
   { (f : α →+* β) with monotone' := OrderHomClass.monotone f }
 
@@ -98,7 +99,7 @@ variable [EquivLike F α β]
 
 /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `RingEquivClass F α β`
 into an actual `OrderRingIso`. -/
-def OrderRingIso.ofClass [Mul α] [Add α] [LE α] [Mul β] [Add β] [LE β]
+protected def OrderRingIso.ofClass [Mul α] [Add α] [LE α] [Mul β] [Add β] [LE β]
     [OrderIsoClass F α β] [RingEquivClass F α β] (f : F) : α ≃+*o β :=
   { RingEquiv.ofClass f with map_le_map_iff' := map_le_map_iff f }
 
@@ -143,7 +144,7 @@ instance : RingHomClass (α →+*o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] [RingHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderRingHom.ofClass f) = f := rfl
 
 theorem toFun_eq_coe (f : α →+*o β) : f.toFun = f :=
   rfl
@@ -333,7 +334,7 @@ instance : CoeOut (α ≃+*o β) (α ≃+* β) where coe := toRingEquiv
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F α β] [OrderIsoClass F α β]
     [RingEquivClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderRingIso.ofClass f) = f := rfl
 
 theorem toFun_eq_coe (f : α ≃+*o β) : f.toFun = f :=
   rfl
