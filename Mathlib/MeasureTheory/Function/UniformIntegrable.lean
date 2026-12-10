@@ -537,7 +537,7 @@ private theorem MemLp.eLpNorm_indicator_le' (hp_one : 1 ≤ p) (hp_top : p ≠ �
   · rw [eLpNorm_indicator_eq_eLpNorm_restrict hs]
     refine le_trans (eLpNorm_add_le hp_one) ?_
     rw [two_mul]
-    refine add_le_add ((eLpNorm_restrict_le _ _ _ _).trans hM) ?_
+    refine add_le_add ((eLpNorm_restrict_le ..).trans hM) ?_
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs]
     exact hδ s hs hμs
   · ext x
