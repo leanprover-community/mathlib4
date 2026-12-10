@@ -120,6 +120,8 @@ Techniques the `subsingleton` tactic can apply:
 * proving instances of the type `BEq α` are equal if they are both lawful
   (via `lawful_beq_subsingleton`)
 
+In addition:
+
 * `subsingleton [inst1, inst2, ...]` can be used to add additional `Subsingleton` instances
   to the local context. This can be more flexible than
   `have := inst1; have := inst2; ...; subsingleton` since the tactic does not require that

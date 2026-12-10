@@ -144,6 +144,8 @@ there will be two additional assumptions:
 * `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
 
+In addition:
+
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
   goal. In this way, the wlog-claim `this` can be applied to `x` and `y` in different orders
