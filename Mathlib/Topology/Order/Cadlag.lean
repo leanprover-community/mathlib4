@@ -224,12 +224,12 @@ lemma IsRightContinuousOn.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul
 
 end IsRightContinuousOn
 
-/-- A function is *càglàd* if it is left-continuous and has right limits. -/
+/-- A function is _càglàd_ if it is left-continuous and has right limits. -/
 structure IsCaglad (f : X → Y) : Prop where
   isLeftContinuous : IsLeftContinuous f
   tendsto_nhdsGT : ∀ x, ∃ l, Tendsto f (𝓝[>] x) (𝓝 l)
 
-/-- A function is *càdlàg* if it is right-continuous and has left limits. -/
+/-- A function is _càdlàg_ if it is right-continuous and has left limits. -/
 @[to_dual existing]
 structure IsCadlag (f : X → Y) : Prop where
   isRightContinuous : IsRightContinuous f
@@ -339,10 +339,10 @@ variable [LinearOrder X] [PseudoMetricSpace Y]
 /-- A càdlàg function is locally bounded. -/
 @[to_dual /-- A càglàd function is locally bounded. -/]
 lemma IsCadlag.isLocallyBounded (hf : IsCadlag f) (x : X) : ∃ t ∈ 𝓝 x, IsBounded (f '' t) := by
-  obtain ⟨l, hl⟩ := hf.2 x
+  obtain ⟨l, hl⟩ := hf.tendsto_nhdsLT x
   obtain ⟨-, ⟨⟨A, ⟨hA, ⟨W, hW, rfl⟩⟩⟩, hAW⟩⟩ := Metric.exists_isBounded_image_of_tendsto hl
   obtain ⟨-, ⟨⟨B, ⟨hB, ⟨R, hR, rfl⟩⟩⟩, hBR⟩⟩ :=
-    Metric.exists_isBounded_image_of_tendsto (hf.1 x).tendsto
+    Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hA hB, ?_⟩
   apply ((hAW.union hBR).union (isBounded_singleton (x := f x))).subset
   rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩

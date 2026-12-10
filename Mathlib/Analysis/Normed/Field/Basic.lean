@@ -17,10 +17,12 @@ In this file we define normed fields, and (more generally) normed division rings
 some theorems about these definitions.
 
 Some useful results that relate the topology of the normed field to the discrete topology include:
+
 * `norm_eq_one_iff_ne_zero_of_discrete`
 
 Methods for constructing a normed field instance from a given real absolute value on a field are
 given in:
+
 * AbsoluteValue.toNormedField
 -/
 
@@ -106,9 +108,11 @@ theorem dist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
   rw [dist_eq_norm, inv_sub_inv' hz hw, norm_mul, norm_mul, norm_inv, norm_inv, mul_comm ‖z‖⁻¹,
     mul_assoc, dist_eq_norm', div_eq_mul_inv, mul_inv]
 
-theorem nndist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
-    nndist z⁻¹ w⁻¹ = nndist z w / (‖z‖₊ * ‖w‖₊) :=
+theorem nnDist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
+    nnDist z⁻¹ w⁻¹ = nnDist z w / (‖z‖₊ * ‖w‖₊) :=
   NNReal.eq <| dist_inv_inv₀ hz hw
+
+@[deprecated (since := "2026-11-07")] alias nndist_inv_inv₀ := nnDist_inv_inv₀
 
 lemma norm_commutator_sub_one_le (ha : a ≠ 0) (hb : b ≠ 0) :
     ‖a * b * a⁻¹ * b⁻¹ - 1‖ ≤ 2 * ‖a‖⁻¹ * ‖b‖⁻¹ * ‖a - 1‖ * ‖b - 1‖ := by

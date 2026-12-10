@@ -24,12 +24,10 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 public section
-
 
 namespace WittVector
 
@@ -150,7 +148,6 @@ theorem verschiebung_frobenius_comm [CharP R p] :
 /-!
 ## Iteration lemmas
 -/
-
 
 open Function
 

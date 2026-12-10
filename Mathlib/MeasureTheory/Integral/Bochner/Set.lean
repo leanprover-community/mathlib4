@@ -5,11 +5,12 @@ Authors: Zhouhang Zhou, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.MetricSpace.ThickenedIndicator
+
+import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 
 /-!
 # Set integral
@@ -32,6 +33,7 @@ some set `s ∈ l`.
 ## Notation
 
 We provide the following notations for expressing the integral of a function on a set :
+
 * `∫ x in s, f x ∂μ` is `MeasureTheory.integral (μ.restrict s) f`
 * `∫ x in s, f x` is `∫ x in s, f x ∂volume`
 

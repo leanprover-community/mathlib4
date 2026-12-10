@@ -21,7 +21,7 @@ normalization tactic.
 Over ordered algebraic objects (such as `LinearOrderedCommRing`), taking linear combinations of
 inequalities is also supported.
 
-## Implementation Notes
+## Implementation notes
 
 This tactic works by creating a weighted sum of the given equations with the
 given coefficients.  Then, it subtracts the right side of the weighted sum
@@ -51,6 +51,7 @@ inductive Expanded
 /-- The handling in `linear_combination` of left- and right-multiplication and scalar-multiplication
 and of division all five proceed according to the same logic, specified here: given a proof `p` of
 an (in)equality and a constant `c`,
+
 * if `p` is a proof of an equation, multiply/divide through by `c`;
 * if `p` is a proof of a non-strict inequality, run `positivity` to find a proof that `c` is
   nonnegative, then multiply/divide through by `c`, invoking the nonnegativity of `c` where needed;
@@ -59,7 +60,8 @@ an (in)equality and a constant `c`,
   positivity or nonnegativity of `c` where needed.
 
 This generic logic takes as a parameter the object `lems`: the four lemmas corresponding to the four
-cases. -/
+cases.
+-/
 def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term) :
     Ineq → TermElabM Expanded
   | eq => do
@@ -68,11 +70,11 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
   | le => do
     let i := mkIdent <| lems .le
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let hc₂ ← Meta.Positivity.proveNonneg e₂
+    let hc₂ ← (Meta.Positivity.proveNonneg e₂).run' {}
     .proof le <$> ``($i $p $(← hc₂.toSyntax))
   | lt => do
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let (strict, hc₂) ← Meta.Positivity.bestResult e₂
+    let (strict, hc₂) ← (Meta.Positivity.bestResult e₂).run' {}
     let i := mkIdent <| lems (.lt strict)
     let p' : Term ← ``($i $p $(← hc₂.toSyntax))
     if strict then pure (.proof lt p') else pure (.proof le p')
@@ -80,6 +82,7 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
 /--
 Performs macro expansion of a linear combination expression,
 using `+`/`-`/`*`/`/` on equations and values.
+
 * `.proof eq p` means that `p` is a syntax corresponding to a proof of an equation.
   For example, if `h : a = b` then `expandLinearCombo (2 * h)` returns `.proof (c_add_pf 2 h)`
   which is a proof of `2 * a = 2 * b`.
@@ -225,6 +228,7 @@ specified linear combination of (in)equality hypotheses, or other (in)equality p
 which by default is ring-normalization.
 
 Example usage:
+
 ```
 example {a b : ℚ} (h1 : a = 1) (h2 : b = 3) : (a + b) / 2 = 2 := by
   linear_combination (h1 + h2) / 2
@@ -274,6 +278,7 @@ call.
 
 The variant `linear_combination (norm := tac) e` specifies explicitly the "normalization tactic"
 `tac` to be run on the subgoal(s) after constructing the linear combination.
+
 * The default normalization tactic is `ring1` (for equalities) or `Mathlib.Tactic.Ring.prove{LE,LT}`
   (for inequalities). These are finishing tactics: they close the goal or fail.
 * When working in algebraic categories other than commutative rings -- for example fields, abelian

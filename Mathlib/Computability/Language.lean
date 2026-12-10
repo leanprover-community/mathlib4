@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Star.Free
 public import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Languages
 

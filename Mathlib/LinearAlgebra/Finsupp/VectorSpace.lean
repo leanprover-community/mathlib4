@@ -21,7 +21,6 @@ This file contains results on the `R`-module structure on functions of finite su
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set LinearMap Module Submodule
@@ -33,9 +32,11 @@ namespace DFinsupp
 variable {ι : Type*} {R : Type*} {M : ι → Type*}
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The direct sum of free modules is free.
+/--
+The direct sum of free modules is free.
 
-Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq. -/
+Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq.
+-/
 noncomputable def basis {η : ι → Type*} (b : ∀ i, Basis (η i) R (M i)) :
     Basis (Σ i, η i) R (Π₀ i, M i) :=
   .ofRepr
@@ -152,7 +153,8 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
         (lmapDomain _ _ u) (mapDomain_injective hu) (isCompl_range_lmapDomain_span h) := by
   classical
   refine Finsupp.basisSingleOne.ext fun i ↦ ?_
-  obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ : i ∈ Set.range u ⊔ .range v := by rw [codisjoint_iff.mp h.2]; trivial
+  obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ : i ∈ Set.range u ⊔ .range v := by
+    rw [codisjoint_iff.mp h.codisjoint]; trivial
   · have : single (u i) 1 = lmapDomain R R u (.single i 1) := by simp
     simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_single]
     rw [this, LinearMap.linearProjOfIsCompl_apply_left]
@@ -161,7 +163,7 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
       simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_apply, single_apply,
         coe_zero, Pi.zero_apply, ite_eq_right_iff]
       intro hij
-      exact (Set.disjoint_range_iff.mp h.1 j i hij.symm).elim
+      exact (Set.disjoint_range_iff.mp h.disjoint j i hij.symm).elim
     · exact Submodule.subset_span ⟨i, rfl⟩
 
 end Ring
@@ -178,7 +180,6 @@ lemma Module.Free.trans {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R
   .of_equiv e.symm
 
 /-! TODO: move this section to an earlier file. -/
-
 
 namespace Basis
 

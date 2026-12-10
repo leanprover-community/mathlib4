@@ -6,7 +6,8 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-!
 # Unimodular elements and completion to a basis
@@ -84,7 +85,7 @@ section Algebra
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Nontrivial A] [Algebra R A]
 
-/-- In a nonzero algebra that is free as a module, `1` is *unimodular*. -/
+/-- In a nonzero algebra that is free as a module, `1` is _unimodular_. -/
 theorem _root_.Module.Free.isUnimodular_one [Module.Free R A] : IsUnimodular R (1 : A) :=
   isUnimodular_iff_span_repr_eq_top.mpr (Module.Free.chooseBasis R A).span_repr_one_eq_top
 
