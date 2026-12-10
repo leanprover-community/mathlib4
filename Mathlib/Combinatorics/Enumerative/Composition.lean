@@ -36,6 +36,7 @@ between the two types.
   nat subtraction).
 
 Let `c : Composition n` be a composition of `n`. Then
+
 * `c.blocks` is the list of blocks in `c`.
 * `c.length` is the number of blocks in the composition.
 * `c.blocksFun : Fin c.length → ℕ` is the realization of `c.blocks` as a function on
@@ -51,6 +52,7 @@ Let `c : Composition n` be a composition of `n`. Then
 
 Compositions can also be used to split lists. Let `l` be a list of length `n` and `c` a composition
 of `n`.
+
 * `l.splitWrtComposition c` is a list of lists, made of the slices of `l` corresponding to the
   blocks of `c`.
 * `join_splitWrtComposition` states that splitting a list and then joining it gives back the

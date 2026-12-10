@@ -129,9 +129,12 @@ def range (f : IntertwiningMap ρ σ) : Subrepresentation σ where
   apply_mem_toSubmodule g {w} := fun ⟨v, hv⟩ ↦ ⟨(ρ g) v, by
     simp [f.isIntertwining, (f.toLinearMap_apply _ _ _).symm.trans hv]⟩
 
-@[simp]
 lemma mem_range (f : IntertwiningMap ρ σ) (w : W) :
     w ∈ f.range ↔ ∃ v, f v = w := Iff.rfl
+
+@[simp]
+lemma mem_range' (f : IntertwiningMap ρ σ) (w : W) :
+    w ∈ f.range ↔ w ∈ Set.range ⇑f := Iff.rfl
 
 /-- The kernel of an intertwining map from `V` to `W` as a subrepresentation of `V`. -/
 @[simps]
@@ -856,19 +859,14 @@ end Monoid
 
 namespace Equiv
 
-section Group
-
-variable {G k V W : Type*} [Group G] [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
-    (ρ : Representation k G V) (σ : Representation k G W)
-
 /-- dualTensorHom as an equivalence of representations. -/
-@[simps!] noncomputable def dualTensorHom : Equiv (tprod ρ.dual σ) (linHom ρ σ) where
+@[simps!] noncomputable def dualTensorHom {G k V W : Type*} [Group G] [CommRing k] [AddCommGroup V]
+    [Module k V] [AddCommGroup W] [Module k W] [Module.Projective k V] [Module.Finite k V]
+    (ρ : Representation k G V) (σ : Representation k G W) :
+    Equiv (tprod ρ.dual σ) (linHom ρ σ) where
   toLinearEquiv := dualTensorHomEquiv (R := k) (M := V) (N := W)
   isIntertwining' g := by
     ext v' w v; simp [Module.Dual.transpose_apply]
-
-end Group
 
 end Equiv
 

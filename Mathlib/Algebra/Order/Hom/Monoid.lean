@@ -128,7 +128,7 @@ into an actual `OrderMonoidHom`. -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `AddMonoidHomClass F α β`
   into an actual `OrderAddMonoidHom`. -/]
-def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
+protected def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
     α →*o β :=
   { (f : α →* β) with monotone' := OrderHomClass.monotone f }
 
@@ -156,8 +156,8 @@ into an actual `OrderMonoidIso` -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `AddEquivClass F α β`
   into an actual `OrderAddMonoidIso`. -/]
-def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β] [EquivLike F α β]
-    [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
+protected def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β]
+    [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
   { (f : α ≃* β) with map_le_map_iff' := OrderIsoClass.map_le_map_iff f }
 
 @[to_additive (attr := deprecated (since := "2026-11-26"))] alias
@@ -280,7 +280,7 @@ instance : MonoidHomClass (α →*o β) α β where
 
 @[to_additive (attr := simp)]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] [MonoidHomClass F α β]
-    (f : F) : ⇑(ofClass f) = f := rfl
+    (f : F) : ⇑(OrderMonoidHom.ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]
@@ -313,9 +313,11 @@ theorem coe_toMonoidHom (f : α →*o β) : ((f : α →* β) : α → β) = f :
 @[to_additive (attr := deprecated (since := "2026-09-15"))]
 alias coe_monoidHom := coe_toMonoidHom
 
--- `nolint` needed while this uses `OrderHom.ofClass`
-@[to_additive (attr := simp, nolint simpNF)]
-theorem coe_orderHom (f : α →*o β) : ((f : α →o β) : α → β) = f :=
+@[to_additive (attr := simp)]
+theorem coe_toOrderHom (f : α →*o β) : ⇑f.toOrderHom = f := rfl
+
+@[to_additive (attr := deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-12-04"))]
+theorem coe_orderHom (f : α →*o β) : ((.ofClass f : α →o β) : α → β) = f :=
   rfl
 
 @[to_additive]
@@ -361,7 +363,7 @@ variable {α}
 /-- Composition of `OrderMonoidHom`s as an `OrderMonoidHom`. -/
 @[to_additive /-- Composition of `OrderAddMonoidHom`s as an `OrderAddMonoidHom` -/]
 def comp (f : β →*o γ) (g : α →*o β) : α →*o γ :=
-  { f.toMonoidHom.comp (g : α →* β), f.toOrderHom.comp (g : α →o β) with }
+  { f.toMonoidHom.comp (g : α →* β), f.toOrderHom.comp g.toOrderHom with }
 
 @[to_additive (attr := simp)]
 theorem coe_comp (f : β →*o γ) (g : α →*o β) : (f.comp g : α → γ) = f ∘ g :=
@@ -380,8 +382,13 @@ theorem toMonoidHom_comp (f : β →*o γ) (g : α →*o β) :
 alias coe_comp_monoidHom := toMonoidHom_comp
 
 @[to_additive]
+theorem toOrderHom_comp (f : β →*o γ) (g : α →*o β) :
+    (f.comp g).toOrderHom = f.toOrderHom.comp g.toOrderHom :=
+  rfl
+
+@[to_additive (attr := deprecated toOrderHom_comp +typeChanged (since := "2026-12-04"))]
 theorem coe_comp_orderHom (f : β →*o γ) (g : α →*o β) :
-    (f.comp g : α →o γ) = (f : β →o γ).comp g :=
+    OrderHom.ofClass (f.comp g) = (OrderHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -471,9 +478,12 @@ variable {_ : Preorder α} {_ : Preorder β} {_ : MulOneClass α} {_ : MulOneCla
 theorem toMonoidHom_eq_coe (f : α →*o β) : f.toMonoidHom = f :=
   rfl
 
-@[to_additive (attr := simp)]
-theorem toOrderHom_eq_coe (f : α →*o β) : f.toOrderHom = f :=
+@[to_additive]
+theorem toOrderHom_eq_ofClass (f : α →*o β) : f.toOrderHom = .ofClass f :=
   rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-04"))] alias toOrderHom_eq_coe :=
+  toOrderHom_eq_ofClass
 
 end OrderedCommMonoid
 
@@ -520,7 +530,7 @@ instance : MulEquivClass (α ≃*o β) α β where
 
 @[to_additive (attr := simp)]
 protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β]
-    (f : F) : ⇑(ofClass f) = f := rfl
+    (f : F) : ⇑(OrderMonoidIso.ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]
@@ -549,9 +559,11 @@ def toOrderIso (f : α ≃*o β) : α ≃o β :=
 theorem coe_mulEquiv (f : α ≃*o β) : ((f : α ≃* β) : α → β) = f :=
   rfl
 
--- `nolint` needed while this uses `OrderHom.ofClass`
-@[to_additive (attr := simp, nolint simpNF)]
-theorem coe_orderIso (f : α ≃*o β) : ((f : α →o β) : α → β) = f :=
+@[simp]
+theorem coe_toOrderIso (f : α ≃*o β) : ⇑f.toOrderIso = f := rfl
+
+@[to_additive (attr := deprecated OrderIso.coe_ofClass +typeChanged (since := "2026-12-04"))]
+theorem coe_orderIso (f : α ≃*o β) : ((.ofClass f : α ≃o β) : α → β) = f :=
   rfl
 
 @[to_additive]
