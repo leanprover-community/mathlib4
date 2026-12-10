@@ -62,9 +62,10 @@ open Finset hiding map
 
 open Finsupp (single)
 
-variable (p : ℕ)
+variable (p : ℕ) [hp : Fact p.Prime]
 variable (R : Type*) [CommRing R]
 
+set_option linter.overlappingInstances false in
 /--
 `wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
@@ -73,7 +74,9 @@ If `x = x0 + p * x1 + p^2 * x2 + ...`, where each `xi` satisfies `xi ^ p = xi`,
 and `ci` is a family of variables with `ci ≡ xi (mod p)` for each `0 ≤ i ≤ n`,
 then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`.
 -/
-noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
+-- this definition only makes sense when `p` is prime
+@[nolint unusedArguments]
+noncomputable def wittPolynomial [Fact (Nat.Prime p)] (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
 theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
@@ -103,7 +106,7 @@ theorem map_wittPolynomial (f : R →+* S) (n : ℕ) : map f (W n) = W n := by
 variable (R)
 
 @[simp]
-theorem constantCoeff_wittPolynomial [NeZero p] (n : ℕ) :
+theorem constantCoeff_wittPolynomial (n : ℕ) :
     constantCoeff (wittPolynomial p R n) = 0 := by
   simp [wittPolynomial_eq_sum_C_mul_X_pow, zero_pow (Nat.pow_pos (Nat.pos_of_neZero p)).ne']
 
@@ -169,9 +172,11 @@ of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
 
+set_option linter.overlappingInstances false in
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
-noncomputable def xInTermsOfW [Invertible (p : R)] (n : ℕ) : MvPolynomial ℕ R :=
+@[nolint unusedArguments] noncomputable
+def xInTermsOfW [Fact (Nat.Prime p)] [Invertible (p : R)] (n : ℕ) : MvPolynomial ℕ R :=
   (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
 
 theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
@@ -197,8 +202,6 @@ theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
   simp
 
 section PPrime
-
-variable [hp : Fact p.Prime]
 
 theorem xInTermsOfW_vars_aux (n : ℕ) :
     n ∈ (xInTermsOfW p ℚ n).vars ∧ (xInTermsOfW p ℚ n).vars ⊆ range (n + 1) := by
