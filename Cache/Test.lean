@@ -38,11 +38,12 @@ These tests cover the pure logic of the cache system, including:
   (`getHashMemo`, `filterByRootModules`)
 - Module arguments whose root is also a directory of a dependency
   (`leanModulesFromSpec`)
+- Packing and unpacking dependency artifacts with default and custom package directories
 
 Anything that touches the network is left to CI, which exercises the
 `cache get`/`put` paths end-to-end on real containers. The unit tests spawn
-local processes only: `curl --version`, one curl `file://` copy, and one
-leantar run on a nonexistent archive; none makes a network request.
+local processes only: curl and git checks, a tiny Lean compilation, and leantar
+round trips; none makes a network request.
 
 ## Invariants these tests defend
 
@@ -1920,18 +1921,108 @@ end ReadLocationPolicy
 
 section DecompPipeline
 
-/-- Shared `DecompConfig` for the pipeline tests. `hashToMod` is unused here;
-`isMathlibRoot := true` makes `decompressBatch` treat pending paths as plain
-entries, so `mathlibDepPath` is unused too. -/
+/-- Shared `DecompConfig` for the pipeline tests. No package sources or valid archives are
+needed for the counter and failure cases below. -/
 private def testDecompConfig : DecompConfig :=
-  { hashToMod := ∅, force := false, isMathlibRoot := true, mathlibDepPath := "." }
+  { hashToMod := ∅, force := false, srcSearchPath := [] }
+
+/-- Run in a child process with an isolated `MATHLIB_CACHE_DIR`. Pack a dependency in the
+usual upstream layout, then unpack it into each downstream layout through both decompression
+paths. The fixture has a real olean, since leantar treats oleans specially. -/
+def test_packagePaths_roundtrip : IO Unit := do
+  let dir ← IO.Process.getCurrentDir
+  let producer := dir / "producer"
+  IO.FS.createDirAll producer
+  IO.Process.setCurrentDir producer
+  let packageDir : System.FilePath := ".lake" / "packages" / "batteries"
+  let mod := `Batteries.CachePathFixture
+  let source := Lean.modToFilePath packageDir mod "lean"
+  let sourceText := "def cachePathFixture : Nat := 42\n"
+  IO.FS.createDirAll (packageDir / "Batteries")
+  IO.FS.createDirAll (packageDir / ".lake")
+  IO.FS.writeFile source sourceText
+  let ctx : IO.CacheM.Context := { mathlibDepPath := ".", srcSearchPath := [packageDir] }
+  let paths ← ReaderT.run (IO.mkBuildPaths mod) ctx
+  let trace : Lean.Json := .mkObj [
+    ("schemaVersion", "2025-09-10"), ("depHash", "0000000000001234"),
+    ("outputs", .mkObj [("o", .arr #["0000000000000009.olean"]),
+      ("i", "0000000000000009.ilean"), ("c", "0000000000000009.c")])]
+  for (path, required) in paths do
+    if required then
+      if let some parent := path.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile path <| if path.extension == some "trace" then trace.compress else "9"
+  let output (ext : String) := Lean.modToFilePath (packageDir / IO.LIBDIR) mod ext
+  discard <| IO.runCmd "lean" #[s!"--root={packageDir}",
+    "-o", (output "olean").toString, "-i", (output "ilean").toString,
+    "-c", (Lean.modToFilePath (packageDir / IO.IRDIR) mod "c").toString, source.toString]
+  let expected ← (paths.filter fun (path, _) => path.extension != some "trace").filterM
+    fun (path, _) => path.pathExists
+  let expected ← expected.mapM fun (path, _) => do
+    return (path.withoutParent packageDir, ← IO.FS.readBinFile path)
+  let hashes : IO.ModuleHashMap := .ofList [(mod, 0x1234)]
+  let packed ← withSuppressedOutput <| ReaderT.run (IO.packCache hashes false false false) ctx
+  assertTrue "packCache packs the dependency" (packed == #[(0x1234 : UInt64).asLTar])
+  let archive := IO.CACHEDIR / (0x1234 : UInt64).asLTar
+  let downstream := dir / "downstream"
+  IO.FS.createDirAll downstream
+  IO.Process.setCurrentDir downstream
+  IO.FS.removeDirAll producer
+  let layouts : List (String × System.FilePath) := [
+    ("default", ".lake" / "packages"),
+    ("relative external", ".." / "relative packages"),
+    ("absolute external", dir / "absolute packages")]
+  for (layout, packagesDir) in layouts do
+    let target := packagesDir / "batteries"
+    IO.FS.createDirAll (target / "Batteries")
+    IO.FS.writeFile (Lean.modToFilePath target mod "lean") sourceText
+    let targetCtx : IO.CacheM.Context := { mathlibDepPath := ".", srcSearchPath := [target] }
+    for streaming in [false, true] do
+      let route := if streaming then "streaming" else "local cache"
+      if streaming then
+        withSuppressedOutput <| decompressBatch #[(archive, mod)] true [target]
+      else
+        withSuppressedOutput <| ReaderT.run (IO.unpackCache hashes true) targetCtx
+      for (relativePath, bytes) in expected do
+        let file := target / relativePath
+        let actual ← if ← file.pathExists then some <$> IO.FS.readBinFile file else pure none
+        assertTrue s!"{layout}, {route}: {relativePath} is restored" (actual == some bytes)
+      let trace := Lean.modToFilePath (target / IO.LIBDIR) mod "trace"
+      assertTrue s!"{layout}, {route}: the trace hash is restored"
+        ((← IO.readTraceHash trace) == some 0x1234)
+      if layout != "default" then
+        let wrongPath := Lean.modToFilePath
+          (System.FilePath.mk ".lake" / "packages" / "batteries" / IO.LIBDIR) mod "olean"
+        assertTrue s!"{layout}, {route}: nothing is unpacked into the default packages directory"
+          (!(← wrongPath.pathExists))
+      let buildDir := target / ".lake" / "build"
+      if ← buildDir.pathExists then IO.FS.removeDirAll buildDir
+
+/-- Isolate the initialized cache directory and working-directory changes from other tests and
+from the user's cache. This subprocess performs only local compilation and archive operations. -/
+def test_packagePaths : IO Unit := do
+  IO.println "package paths (packCache, unpackCache, decompressBatch):"
+  let exe ← IO.appPath
+  let dir ← IO.FS.createTempDir
+  try
+    let out ← IO.Process.output {
+      cmd := exe.toString
+      args := #["--test-package-paths"]
+      env := #[("MATHLIB_CACHE_DIR", some (dir / "cache").toString)]
+      cwd := dir }
+    if out.exitCode != 0 then
+      IO.eprintln out.stdout
+      IO.eprintln out.stderr
+    assertTrue "both decompression paths respect default, relative and absolute package locations"
+      (out.exitCode == 0)
+  finally
+    IO.FS.removeDirAll dir
 
 /-- `finalizeDecomp` drains the decompression pipeline after the last download
 round: it harvests the in-flight leantar batch, then decompresses the pending
 files. A pipeline dropped at a round boundary leaves downloaded files
 compressed on disk, forcing a rebuild. This test pins the harvest/counter
-logic and the pending-drain failure path; successful pending decompression
-needs real archives and is covered by CI. -/
+logic and the pending-drain failure path; `test_packagePaths` covers successful
+decompression with real archives. -/
 def test_finalizeDecomp : IO Unit := do
   IO.println "finalizeDecomp:"
   -- An empty pipeline passes the counters through unchanged.
@@ -2133,6 +2224,7 @@ def runAll : IO Unit := do
   test_rcloneEnv
   test_putStagedViaRclone
   test_readLocationsFrom
+  test_packagePaths
   test_finalizeDecomp
   test_monitorCurl_carries_decomp_state
   test_monitorCurl_counts_unreported_transfers
@@ -2144,6 +2236,9 @@ end Cache.Test
 
 open Cache Cache.Test Cache.Requests in
 public def main (args : List String) : IO UInt32 := do
+  if args == ["--test-package-paths"] then
+    test_packagePaths_roundtrip
+    return if (← failures.get) == 0 then 0 else 1
   if let "--test-lake-dispatch" :: args := args then
     let (options, args) := args.partition (·.startsWith "--")
     let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := ".", srcSearchPath := [] }
