@@ -188,9 +188,8 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
   let filePath := mkFilePath (mod.components.map toString) |>.withExtension "lean"
   let { scheme, rootHash, .. } ← get
   let contentHash := Task.spawn fun _ => scheme.ofContents content
-  let fileHash := Task.mapList (tasks := contentHash :: importHashes.toList) fun
-    | content :: imports => scheme.moduleHash rootHash filePath content imports
-    | [] => .empty -- not reached: the list starts with `contentHash`
+  let fileHash := contentHash.bind fun content =>
+    Task.mapList (tasks := importHashes.toList) (scheme.moduleHash rootHash filePath content)
   modify fun stt => { stt with hashes := stt.hashes.insert mod fileHash }
   return some fileHash
 

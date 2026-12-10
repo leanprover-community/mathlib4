@@ -11,6 +11,10 @@ module
 `Cache.Sha256.hash` computes the SHA-256 digest of a byte array (FIPS 180-4).
 The Lean toolchain has no cryptographic hash, and `cache` must not depend on a
 program outside the toolchain.
+
+Each array access has a proof that its index is in range. An access without a
+proof gives a default value for an index out of range, which would give a wrong
+digest and no error.
 -/
 
 public section
@@ -19,7 +23,7 @@ namespace Cache.Sha256
 
 /-- The round constants: the first 32 bits of the fractional parts of the cube
 roots of the first 64 primes. -/
-private def roundConstants : Array UInt32 := #[
+private def roundConstants : Vector UInt32 64 := #v[
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
   0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
   0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
@@ -50,57 +54,63 @@ private def State.init : State :=
     0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19⟩
 
 /-- The big-endian 32-bit word at byte `i` of `data`. -/
-@[inline] private def word (data : ByteArray) (i : Nat) : UInt32 :=
-  (data.get! i).toUInt32 <<< 24 ||| (data.get! (i + 1)).toUInt32 <<< 16 |||
-    (data.get! (i + 2)).toUInt32 <<< 8 ||| (data.get! (i + 3)).toUInt32
+@[inline] private def word (data : ByteArray) (i : Nat) (h : i + 4 ≤ data.size) : UInt32 :=
+  data[i].toUInt32 <<< 24 ||| data[i + 1].toUInt32 <<< 16 |||
+    data[i + 2].toUInt32 <<< 8 ||| data[i + 3].toUInt32
 
-/-- Write the message schedule of the 64-byte block at `off` into `w`, which has 64 entries. -/
-private def schedule (data : ByteArray) (off : Nat) (w : Array UInt32) : Array UInt32 := Id.run do
+/-- Write the message schedule of the 64-byte block at `off` into `w`. -/
+private def schedule (data : ByteArray) (off : Nat) (h : off + 64 ≤ data.size)
+    (w : Vector UInt32 64) : Vector UInt32 64 := Id.run do
   let mut w := w
-  for i in [0:16] do
-    w := w.set! i (word data (off + 4 * i))
-  for i in [16:64] do
-    let x := w[i - 15]!
-    let y := w[i - 2]!
+  for hi : i in [0:16] do
+    have : i < 16 := hi.upper
+    w := w.set i (word data (off + 4 * i) (by omega))
+  for hi : i in [16:64] do
+    have : 16 ≤ i := hi.lower
+    have : i < 64 := hi.upper
+    let x := w[i - 15]
+    let y := w[i - 2]
     let s0 := rotr x 7 ^^^ rotr x 18 ^^^ (x >>> 3)
     let s1 := rotr y 17 ^^^ rotr y 19 ^^^ (y >>> 10)
-    w := w.set! i (w[i - 16]! + s0 + w[i - 7]! + s1)
+    w := w.set i (w[i - 16] + s0 + w[i - 7] + s1)
   return w
 
 /-- The 64 rounds of the compression function, from round `i`. -/
-private def rounds (w : Array UInt32) (i : Nat) (a b c d e f g h : UInt32) : State :=
-  if i < 64 then
+private def rounds (w : Vector UInt32 64) (i : Nat) (a b c d e f g h : UInt32) : State :=
+  if _ : i < 64 then
     let t1 := h + (rotr e 6 ^^^ rotr e 11 ^^^ rotr e 25) + ((e &&& f) ^^^ (~~~e &&& g)) +
-      roundConstants[i]! + w[i]!
+      roundConstants[i] + w[i]
     let t2 := (rotr a 2 ^^^ rotr a 13 ^^^ rotr a 22) + ((a &&& b) ^^^ (a &&& c) ^^^ (b &&& c))
     rounds w (i + 1) (t1 + t2) a b c (d + t1) e f g
   else
     ⟨a, b, c, d, e, f, g, h⟩
 termination_by 64 - i
 
-/-- Mix the 64-byte block at `off` of `data` into `s`. `w` is scratch space with 64 entries. -/
-private def compress (data : ByteArray) (off : Nat) (s : State) (w : Array UInt32) :
-    State × Array UInt32 :=
-  let w := schedule data off w
+/-- Mix the 64-byte block at `off` of `data` into `s`. `w` is scratch space. -/
+private def compress (data : ByteArray) (off : Nat) (h : off + 64 ≤ data.size) (s : State)
+    (w : Vector UInt32 64) : State × Vector UInt32 64 :=
+  let w := schedule data off h w
   let r := rounds w 0 s.a s.b s.c s.d s.e s.f s.g s.h
   (⟨s.a + r.a, s.b + r.b, s.c + r.c, s.d + r.d, s.e + r.e, s.f + r.f, s.g + r.g, s.h + r.h⟩, w)
 
 /-- The SHA-256 digest of `data`: 32 bytes. -/
 def hash (data : ByteArray) : ByteArray := Id.run do
   let mut s := State.init
-  let mut w : Array UInt32 := Array.replicate 64 0
-  let blocks := data.size / 64
-  for block in [0:blocks] do
-    (s, w) := compress data (64 * block) s w
+  let mut w : Vector UInt32 64 := .replicate 64 0
+  for hb : block in [0:data.size / 64] do
+    have : block < data.size / 64 := hb.upper
+    (s, w) := compress data (64 * block) (by omega) s w
   -- The padding: the bit 1, zeros, and the bit length of `data` as 64 bits, big-endian.
-  let mut tail := (data.extract (64 * blocks) data.size).push 0x80
+  let mut tail := (data.extract (64 * (data.size / 64)) data.size).push 0x80
   while tail.size % 64 != 56 do
     tail := tail.push 0
   let bits := data.size.toUInt64 * 8
   for i in [0:8] do
     tail := tail.push (bits >>> (56 - 8 * i).toUInt64).toUInt8
-  for block in [0:tail.size / 64] do
-    (s, w) := compress tail (64 * block) s w
+  let padded := tail
+  for hb : block in [0:padded.size / 64] do
+    have : block < padded.size / 64 := hb.upper
+    (s, w) := compress padded (64 * block) (by omega) s w
   let mut digest := ByteArray.emptyWithCapacity 32
   for x in [s.a, s.b, s.c, s.d, s.e, s.f, s.g, s.h] do
     digest := digest.push (x >>> 24).toUInt8 |>.push (x >>> 16).toUInt8
