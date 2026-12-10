@@ -5,6 +5,7 @@ Authors: Fabrizio Barroero
 -/
 module
 
+public import Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.DedekindDomain.SInteger
@@ -54,19 +55,11 @@ for some `v : HeightOneSpectrum (𝓞 K)`. -/
 open Finset Polynomial in
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
+@[deprecated IsPowMul.ofHom +typeChanged (since := "2026-12-10")]
 lemma IsNonarchimedean.apply_le_one_of_isIntegral {R K : Type*} [CommRing R] [CommRing K]
-    [Nontrivial K] [Algebra R K] {f : AbsoluteValue K ℝ} (hf : IsNonarchimedean f)
-    (hR : ∀ r, f (algebraMap R K r) ≤ 1) {x : K} (hx : IsIntegral R x) : f x ≤ 1 := by
-  obtain ⟨p, hp, hpx⟩ := hx
-  by_contra! h
-  suffices f (∑ i ∈ range (p.natDegree + 1), (algebraMap R K) (p.coeff i) * x ^ i) =
-      f ((algebraMap R K) (p.coeff p.natDegree) * x ^ p.natDegree) by
-    refine (pow_pos (one_pos.trans h) p.natDegree).ne ?_
-    simpa [← eval₂_eq_sum_range, hpx, hp.coeff_natDegree] using this
-  refine hf.apply_sum_eq_of_lt (fun i ↦ algebraMap R K (p.coeff i) * x ^ i) (map_neg_eq_map f)
-    (self_mem_range_succ p.natDegree) fun j hj hjn ↦ ?_
-  simp only [map_mul, map_pow, hp.coeff_natDegree, map_one, one_mul]
-  exact (mul_le_of_le_one_left (by positivity) (hR _)).trans_lt (pow_lt_pow_right₀ h (by grind))
+    [Nontrivial K] [Algebra R K] {f : AbsoluteValue K ℝ} (_ : IsNonarchimedean f)
+    (hR : ∀ r, f (algebraMap R K r) ≤ 1) {x : K} (hx : IsIntegral R x) : f x ≤ 1 :=
+  (IsPowMul.ofHom f).map_le_one_of_isIntegral hR hx
 
 variable {K : Type*} [Field K]
 variable {f : AbsoluteValue K ℝ} (hfna : IsNonarchimedean f) (hf_nontriv : f.IsNontrivial)
@@ -75,7 +68,7 @@ include hfna in
 open NumberField in
 /-- Algebraic integers are contained in the closed unit ball of a non-archimedean absolute value. -/
 lemma RingOfIntegers.absoluteValue_le_one (x : 𝓞 K) : f x ≤ 1 :=
-  hfna.apply_le_one_of_isIntegral
+  (IsPowMul.ofHom f).map_le_one_of_isIntegral
     (fun _ ↦ by simpa using hfna.apply_intCast_le_one (map_zero_le f 1) (map_one f) f.map_neg)
     x.isIntegral_coe
 
