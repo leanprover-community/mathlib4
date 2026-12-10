@@ -98,7 +98,7 @@ lemma FormallySmooth.comp_surjective [FormallySmooth R A] (I : Ideal B) (hI : I 
   let l : P.Ring ⧸ (RingHom.ker (algebraMap P.Ring A)) ^ 2 →ₐ[R] B :=
     Ideal.Quotient.liftₐ _ (aeval (σ ∘ f)) <|
       have : RingHom.ker (algebraMap P.Ring A) ≤ I.comap (aeval (σ ∘ f)).toRingHom := fun x hx ↦ by
-        simp_all [← Ideal.Quotient.eq_zero_iff_mem (I := I), -map_aeval]
+        simp_all [← Ideal.Quotient.eq_zero_iff_mem (I := I)]
       show RingHom.ker _ ^ 2 ≤ RingHom.ker _ from
         (Ideal.pow_right_mono this 2).trans ((Ideal.le_comap_pow _ _).trans_eq (hI ▸ rfl))
   have : f.comp (IsScalarTower.toAlgHom R P.Ring A).kerSquareLift =
