@@ -37,19 +37,16 @@ this instance in `Submodule.Quotient.completeSpace` so that it applies to these 
 
 ## Main definitions
 
-
 We use `M` and `N` to denote seminormed groups and `S : AddSubgroup M`.
 All the following definitions are in the `AddSubgroup` namespace. Hence we can access
 `AddSubgroup.normedMk S` as `S.normedMk`.
 
 * `seminormedAddCommGroupQuotient` : The seminormed group structure on the quotient by
     an additive subgroup. This is an instance so there is no need to explicitly use it.
-
 * `normedAddCommGroupQuotient` : The normed group structure on the quotient by
     a closed additive subgroup. This is an instance so there is no need to explicitly use it.
 
 * `normedMk S` : the normed group hom from `M` to `M ⧸ S`.
-
 * `lift S f hf`: implements the universal property of `M ⧸ S`. Here
     `(f : NormedAddGroupHom M N)`, `(hf : ∀ s ∈ S, f s = 0)` and
     `lift S f hf : NormedAddGroupHom (M ⧸ S) N`.
@@ -61,12 +58,10 @@ All the following definitions are in the `AddSubgroup` namespace. Hence we can a
 ## Main results
 
 * `norm_normedMk` : the operator norm of the projection is `1` if the subspace is not dense.
-
 * `IsQuotient.norm_lift`: Provided `f : normed_hom M N` satisfies `IsQuotient f`, for every
      `n : N` and positive `ε`, there exists `m` such that `f m = n ∧ ‖m‖ < ‖n‖ + ε`.
 
-
-## Implementation details
+## Implementation notes
 
 For any `SeminormedAddCommGroup M` and any `S : AddSubgroup M` we define a norm on `M ⧸ S` by
 `‖x‖ = sInf (norm '' {m | mk' S m = x})`. This formula is really an implementation detail, it
@@ -94,7 +89,6 @@ the previous paragraph kicks in.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

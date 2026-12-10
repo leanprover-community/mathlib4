@@ -25,7 +25,7 @@ conditions, see the file `Mathlib/Topology/Separation/Hausdorff.lean`.
   `hasSeparatingCovers_iff_separatedNhds` to witness when two `Set`s have `SeparatedNhds`.
 * `T0Space`: A T₀/Kolmogorov space is a space where, for every two points `x ≠ y`,
   there is an open set that contains one, but not the other.
-* `R0Space`: An R₀ space (sometimes called a *symmetric space*) is a topological space
+* `R0Space`: An R₀ space (sometimes called a _symmetric space_) is a topological space
   such that the `Specializes` relation is symmetric.
 * `T1Space`: A T₁/Fréchet space is a space where every singleton set is closed.
   This is equivalent to, for every pair `x ≠ y`, there existing an open set containing `x`
@@ -147,7 +147,7 @@ def specializationOrder (X) [TopologicalSpace X] [T0Space X] : PartialOrder X :=
   { specializationPreorder X, PartialOrder.lift (OrderDual.toDual ∘ 𝓝) nhds_injective with }
 
 instance SeparationQuotient.instT0Space : T0Space (SeparationQuotient X) :=
-  ⟨fun x y => Quotient.inductionOn₂' x y fun _ _ h =>
+  ⟨fun x y => Quotient.inductionOn₂ x y fun _ _ h =>
     SeparationQuotient.mk_eq_mk.2 <| SeparationQuotient.isInducing_mk.inseparable_iff.1 h⟩
 
 theorem minimal_nonempty_closed_subsingleton [T0Space X] {s : Set X} (hs : IsClosed s)
@@ -271,10 +271,12 @@ theorem nontrivial_iff_nontrivialTopology [T0Space X] : Nontrivial X ↔ Nontriv
   rw [← not_subsingleton_iff_nontrivial, ← not_indiscrete_iff, not_iff_not]
   exact subsingleton_iff_indiscreteTopology
 
-/-- A topological space is called an R₀ space, if `Specializes` relation is symmetric.
+/--
+A topological space is called an R₀ space, if `Specializes` relation is symmetric.
 
 In other words, given two points `x y : X`,
-if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`. -/
+if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
+-/
 @[mk_iff]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
@@ -367,6 +369,11 @@ class T1Space (X : Type u) [TopologicalSpace X] : Prop where
 @[closedness .]
 theorem isClosed_singleton [T1Space X] {x : X} : IsClosed ({x} : Set X) :=
   T1Space.t1 x
+
+@[closedness .]
+protected theorem IsClosed.insert [T1Space X] (x : X) {s : Set X} (hs : IsClosed s) :
+    IsClosed (insert x s) :=
+  isClosed_singleton.union hs
 
 theorem isOpen_compl_singleton [T1Space X] {x : X} : IsOpen ({x}ᶜ : Set X) :=
   isClosed_singleton.isOpen_compl
@@ -982,9 +989,11 @@ theorem r1_separation {x y : X} (h : ¬Inseparable x y) :
   obtain ⟨u, ⟨hxu, hu⟩, v, ⟨hyv, hv⟩, huv⟩ := h
   exact ⟨u, v, hu, hv, hxu, hyv, huv⟩
 
-/-- Limits are unique up to separability.
+/--
+Limits are unique up to separability.
 
-A weaker version of `tendsto_nhds_unique` for `R1Space`. -/
+A weaker version of `tendsto_nhds_unique` for `R1Space`.
+-/
 theorem tendsto_nhds_unique_inseparable {f : Y → X} {l : Filter Y} {a b : X} [NeBot l]
     (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : Inseparable a b :=
   .of_nhds_neBot <| neBot_of_le <| le_inf ha hb

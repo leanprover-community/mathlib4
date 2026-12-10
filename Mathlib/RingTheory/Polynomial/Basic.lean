@@ -11,10 +11,14 @@ public import Mathlib.RingTheory.Noetherian.Basic
 
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring-theoretic supplement of Algebra.Polynomial.
 
 ## Main results
+
 * `MvPolynomial.isDomain`:
   If a ring is an integral domain, then so is its polynomial ring over finitely many variables.
 * `Polynomial.isNoetherianRing`:
@@ -569,7 +573,7 @@ theorem isPrime_map_C_iff_isPrime (P : Ideal R) :
   -- `(Quotient.isDomain_iff_prime (map C P : Ideal R[X]))`
   constructor
   · intro H
-    have := comap_isPrime C (map C P)
+    have := comap_isPrime (map C P) C
     convert this using 1
     ext x
     simp only [mem_comap, mem_map_C_iff]
@@ -908,7 +912,7 @@ lemma aeval_natDegree_le {R : Type*} [CommSemiring R] {m n : ℕ}
   apply (Finset.sum_le_sum _).trans this
   rintro i -
   apply Polynomial.natDegree_pow_le.trans
-  exact mul_le_mul' le_rfl (hf i)
+  grw [hf i]
 
 theorem isNoetherianRing_fin_0 [IsNoetherianRing R] :
     IsNoetherianRing (MvPolynomial (Fin 0) R) := by
@@ -994,7 +998,8 @@ theorem ker_map (f : R →+* S) :
 
 lemma ker_mapAlgHom {S₁ S₂ σ : Type*} [CommRing S₁] [CommRing S₂] [Algebra R S₁]
     [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
-    RingHom.ker (MvPolynomial.mapAlgHom (σ := σ) f) = Ideal.map MvPolynomial.C (RingHom.ker f) :=
+    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.mapAlgHom (σ := σ) f) =
+      Ideal.map MvPolynomial.C (RingHom.ker (f : S₁ →+* S₂)) :=
   MvPolynomial.ker_map (f.toRingHom : S₁ →+* S₂)
 
 end MvPolynomial

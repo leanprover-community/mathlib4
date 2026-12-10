@@ -21,12 +21,10 @@ and Verschiebung is equal to multiplication by `p`.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 namespace WittVector
 

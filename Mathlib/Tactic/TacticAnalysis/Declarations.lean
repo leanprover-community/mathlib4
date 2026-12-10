@@ -109,7 +109,6 @@ def terminalReplacement (oldTacticName newTacticName : String) (oldTacticKind : 
         return none
     }
 
-
 /-- Convert a term syntax to a grindParam syntax (wrapping in grindLemma).
 If the term is a simple identifier (like `pi_pos`), wrap it in an explicit application
 `(id pi_pos)` so grind treats it as a term rather than an e-matching theorem. -/
@@ -393,7 +392,8 @@ register_option linter.tacticAnalysis.tryAtEachStep.selfReplacements : Bool := {
   defValue := true
 }
 
-/-- Run a tactic at each proof step, with optional timing.
+/--
+Run a tactic at each proof step, with optional timing.
 
 `label` is an optional human-readable name for output. If `none`, the tactic syntax is used.
 
@@ -453,7 +453,8 @@ def Mathlib.TacticAnalysis.tryAtEachStep
     (tac : Syntax → MVarId → CommandElabM (TSyntax `tactic)) : TacticAnalysis.Config :=
   tryAtEachStepCore tac
 
-/-- Run a tactic (given as a string) at each proof step, with optional timing.
+/--
+Run a tactic (given as a string) at each proof step, with optional timing.
 
 `label` is the human-readable name shown in output (e.g., "grind").
 `tacticStr` is the tactic syntax as a string (e.g., "grind").
@@ -483,6 +484,7 @@ def Mathlib.TacticAnalysis.tryAtEachStepFromStrings
 /-- Run a custom tactic at each proof step, configured via environment variables.
 
 Reads from environment variables:
+
 - `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
 - `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
 
@@ -556,7 +558,8 @@ register_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions : Bool := 
    inherit_doc linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions]
 def tryAtEachStepSimpAllSuggestions := tryAtEachStep fun _ _ => `(tactic| simp_all? +suggestions)
 
-/-- Run a custom tactic at every step in proofs, configured via environment variables.
+/--
+Run a custom tactic at every step in proofs, configured via environment variables.
 
 Set `TRY_AT_EACH_STEP_TACTIC` to the tactic syntax to try (required).
 Set `TRY_AT_EACH_STEP_LABEL` to the label for output messages (optional, defaults to tactic).
@@ -631,11 +634,13 @@ private def parseSuggestionToTactic (s : Lean.Meta.Tactic.TryThis.Suggestion) :
       `(tactic| ($tacSeq:tacticSeq))
     | .error err => throwError "Failed to parse suggestion: {str}\n{err}"
 
-/-- Verify that TryThis suggestions from a tactic actually work.
+/--
+Verify that TryThis suggestions from a tactic actually work.
 
 Runs the given tactic at each proof step, captures any "Try this:" suggestions,
 then re-runs the suggested tactic to verify it succeeds.
-Only reports failures (where the suggestion doesn't close the goal). -/
+Only reports failures (where the suggestion doesn't close the goal).
+-/
 def Mathlib.TacticAnalysis.verifyTryThisSuggestions
     (tac : Syntax → MVarId → CommandElabM (Option (TSyntax `tactic)))
     (label : String) : TacticAnalysis.Config where

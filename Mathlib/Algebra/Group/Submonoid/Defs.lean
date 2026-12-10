@@ -9,6 +9,9 @@ module
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 public import Mathlib.Data.Set.Insert
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Submonoids: definition
 
@@ -43,6 +46,7 @@ This file is designed to have very few dependencies. In particular, it should no
 numbers. `Submonoid` is implemented by extending `Subsemigroup` requiring `one_mem'`.
 
 ## Tags
+
 submonoid, submonoids
 -/
 
@@ -152,7 +156,8 @@ initialize_simps_projections AddSubmonoid (carrier → coe, as_prefix coe)
 /-- The actual `Submonoid` obtained from an element of a `SubmonoidClass` -/
 @[to_additive (attr := simps) /-- The actual `AddSubmonoid` obtained from an element of a
 `AddSubmonoidClass` -/]
-def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) : Submonoid M :=
+protected def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) :
+    Submonoid M :=
   ⟨⟨s, MulMemClass.mul_mem⟩, OneMemClass.one_mem s⟩
 
 @[to_additive]
@@ -447,7 +452,7 @@ instance one : One S :=
 theorem coe_mul (x y : S) : (↑(x * y) : M) = ↑x * ↑y :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
+@[to_additive]
 theorem coe_one : ((1 : S) : M) = 1 :=
   rfl
 
