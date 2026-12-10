@@ -20,12 +20,13 @@ In this file, we prove triviality of power-multiplicative norms over trivially n
 
 ## Main Results
 
-* `AlgebraNorm.le_one_of_norm_le`: if `A` is a commutative normed ring with bounded norm,
-  and `f` is a power-multiplicative algebra norm on an extension `B` of `A`, then `f` is bounded
-  by `1` on integral elements of `B`.
-* `AlgebraNorm.eq_one_of_norm_le`: if `K` is a commutative normed ring with bounded norm,
-  and `f` is a power-multiplicative algebra norm on a division ring `L` integral over `K`, then `f`
-  is trivial.
+* `IsPowMul.map_le_one_of_isIntegral`: if a power-multiplicative ring norm on an extension `B`
+  of `A` is bounded on the image of `A`, then `f` is bounded by `1` on integral elements of `B`.
+* `IsPowMul.map_eq_one_of_isIntegral`: if a power-multiplicative ring norm on an
+  integral extension `L` of `K` is bounded on the image of `K`, then `f` is trivial.
+
+When `f` is a seminorm, the assumption that `f` is bounded on the image of `A` (resp. `K`) is
+equivalent to `A` (resp. `L`) having bounded norm. Thus, a "power"
 -/
 
 public section
@@ -36,8 +37,8 @@ section Ring
 
 variable {A B : Type*} [CommRing A] [Ring B] [Algebra A B] [FunLike F B S] [RingSeminormClass F B S]
 
-/-- If `A` is a commutative normed ring with bounded norm, and `f` is a power-multiplicative
-algebra norm on an extension `B` of `A`, then `f` is bounded by `1` on integral elements of `B`. -/
+/-- If a power-multiplicative ring norm on an extension `B` of `A` is bounded
+on the image of `A`, then `f` is bounded by `1` on integral elements of `B`. -/
 theorem IsPowMul.map_le_one_of_isIntegral {f : F} (hf : IsPowMul f)
     {M : S} (hK : ∀ x, f (algebraMap A B x) ≤ M) {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
   let S := Algebra.adjoin A {x}
@@ -76,8 +77,8 @@ section DivisionRing
 variable {K L : Type*} [CommRing K] [DivisionRing L] [Algebra K L] [Algebra.IsIntegral K L]
   [FunLike F L S] [RingNormClass F L S]
 
-/-- If `K` is a commutative normed ring with bounded norm, and `f` is a power-multiplicative
-algebra norm on a division ring `L` integral over `K`, then `f` is trivial. -/
+/-- If a power-multiplicative ring norm on an integral extension
+`L` of `K` is bounded on the image of `K`, then `f` is trivial. -/
 theorem IsPowMul.map_eq_one_of_isIntegral {f : F} (hf : IsPowMul f)
     {M : S} (hK : ∀ x, f (algebraMap K L x) ≤ M) {x : L} (hx : x ≠ 0) : f x = 1 := by
   refine le_antisymm (hf.map_le_one_of_isIntegral hK (Algebra.IsIntegral.isIntegral x)) ?_
