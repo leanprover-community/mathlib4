@@ -38,25 +38,25 @@ results in the variable `a` come in two flavors: those for `RCLike 𝕜` and tho
 
 ## Main results
 
-+ `tendsto_cfc_fun`: If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and
+* `tendsto_cfc_fun`: If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and
   all these functions are continuous on the spectrum, then `fun x ↦ cfc (F x) a` tends
   to `cfc f a`.
-+ `Filter.Tendsto.cfc`: If `f : 𝕜 → 𝕜` is continuous on a compact set `s` and `a : X → A` tends to
+* `Filter.Tendsto.cfc`: If `f : 𝕜 → 𝕜` is continuous on a compact set `s` and `a : X → A` tends to
   `a₀ : A` along a filter `l` (such that eventually `a x` satisfies the predicate `p` associated to
   `𝕜` and has spectrum contained in `s`, as does `a₀`), then `fun x ↦ cfc f (a x)` tends to
   `cfc f a₀`.
-+ `lipschitzOnWith_cfc_fun`: The function `f ↦ cfc f a` is Lipschitz with constant with constant 1
+* `lipschitzOnWith_cfc_fun`: The function `f ↦ cfc f a` is Lipschitz with constant with constant 1
   with respect to supremum metric (on `R →ᵤ[{spectrum R a}] R`) on those functions which are
   continuous on the spectrum.
-+ `continuousOn_cfc`: For `f : 𝕜 → 𝕜` continuous on a compact set `s`, `cfc f` is continuous on the
+* `continuousOn_cfc`: For `f : 𝕜 → 𝕜` continuous on a compact set `s`, `cfc f` is continuous on the
   set of `a : A` satisfying the predicate `p` (associated to `𝕜`) and whose `𝕜`-spectrum is
   contained in `s`.
-+ `continuousOn_cfc_setProd`: Let `s : Set 𝕜` be a compact set and consider pairs
+* `continuousOn_cfc_setProd`: Let `s : Set 𝕜` be a compact set and consider pairs
   `(f, a) : (𝕜 → 𝕜) × A` where `f` is continuous on `s` and `spectrum 𝕜 a ⊆ s` and `a` satisfies
   the predicate `p a` for the continuous functional calculus. Then `cfc` is jointly continuous in
   both variables (i.e., continuous in its uncurried form) on this set of pairs when the function
   space is equipped with the topology of uniform convergence on `s`.
-+ Versions of all of the above for non-unital algebras, and versions over `ℝ≥0` as well.
+* Versions of all of the above for non-unital algebras, and versions over `ℝ≥0` as well.
 -/
 
 public section

@@ -28,19 +28,19 @@ and it is locally compact and non-discrete.
 
 This implies the following typeclasses via `inferInstance`
 
-- `IsValuativeTopology K`
-- `LocallyCompactSpace K`
-- `IsTopologicalDivisionRing K`
-- `ValuativeRel.IsNontrivial K`
-- `ValuativeRel.IsRankLeOne K`
-- `ValuativeRel.IsDiscrete K`
-- `IsDiscreteValuationRing 𝒪[K]`
-- `Finite 𝓀[K]`
+* `IsValuativeTopology K`
+* `LocallyCompactSpace K`
+* `IsTopologicalDivisionRing K`
+* `ValuativeRel.IsNontrivial K`
+* `ValuativeRel.IsRankLeOne K`
+* `ValuativeRel.IsDiscrete K`
+* `IsDiscreteValuationRing 𝒪[K]`
+* `Finite 𝓀[K]`
 
 Assuming we have a compatible `UniformSpace K` instance
 (e.g. via `IsTopologicalAddGroup.toUniformSpace` and `isUniformAddGroup_of_addCommGroup`) then
-- `CompleteSpace K`
-- `CompleteSpace 𝒪[K]`
+* `CompleteSpace K`
+* `CompleteSpace 𝒪[K]`
 -/
 class IsNonarchimedeanLocalField
     (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] : Prop extends

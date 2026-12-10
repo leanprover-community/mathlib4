@@ -17,11 +17,11 @@ import Mathlib.Algebra.Group.Submonoid.Finsupp
 
 ## Notation
 
-- `ι` is a commutative monoid;
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ι → σ` is the grading of `A`;
-- `x : Submonoid A` is a submonoid
+* `ι` is a commutative monoid;
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ι → σ` is the grading of `A`;
+* `x : Submonoid A` is a submonoid
 
 ## Main definitions and results
 

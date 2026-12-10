@@ -21,9 +21,9 @@ This file defines a function field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `FunctionField F K` states that `K` is a function field over the field `F`,
+* `FunctionField F K` states that `K` is a function field over the field `F`,
   i.e. it is a finite extension of the field of rational functions in one variable over `F`.
-- `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
+* `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
   as the integral closure of `F[X]` in the function field.
 
 ## Implementation notes

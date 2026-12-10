@@ -21,11 +21,11 @@ the set of germs of `s` at points `x ∈ U` is an open set in the etale space.
 
 ## Main results
 
-- `TopCat.Presheaf.EtaleSpace.eventually_nhds`. If `s` is a section of `F` over `U`
+* `TopCat.Presheaf.EtaleSpace.eventually_nhds`. If `s` is a section of `F` over `U`
   with germ at `g.base` equal to `g.germ`,
   then a neighborhood of `g` consists of germs of `s` at points `x ∈ U`.
 
-- `TopCat.Presheaf.EtaleSpace.isCoveringMap_base`.
+* `TopCat.Presheaf.EtaleSpace.isCoveringMap_base`.
   Let `F` be a presheaf with the following property.
 
   For each `x`, there exists an open neighborhood `U ∋ x` such that for each `y ∈ U`,

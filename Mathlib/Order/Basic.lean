@@ -25,9 +25,9 @@ classes and allows to transfer order instances.
 
 ### Transferring orders
 
-- `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
+* `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
   using a function `f : α → β`.
-- `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
+* `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
   partial (resp., linear) order on `α` using an injective function `f`.
 
 ### Extra class

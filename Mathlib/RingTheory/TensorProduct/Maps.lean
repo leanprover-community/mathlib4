@@ -15,12 +15,12 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## Main declarations
 
-- the structure isomorphisms
+* the structure isomorphisms
   * `Algebra.TensorProduct.lid : R ⊗[R] A ≃ₐ[R] A`
   * `Algebra.TensorProduct.rid : A ⊗[R] R ≃ₐ[S] A` (usually used with `S = R` or `S = A`)
   * `Algebra.TensorProduct.comm : A ⊗[R] B ≃ₐ[R] B ⊗[R] A`
   * `Algebra.TensorProduct.assoc : ((A ⊗[S] C) ⊗[R] D) ≃ₐ[T] (A ⊗[S] (C ⊗[R] D))`
-- `Algebra.TensorProduct.liftEquiv`: a universal property for the tensor product of algebras.
+* `Algebra.TensorProduct.liftEquiv`: a universal property for the tensor product of algebras.
 
 ## References
 

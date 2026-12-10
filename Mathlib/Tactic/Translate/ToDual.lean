@@ -15,12 +15,12 @@ See the docstrings of `to_dual` and `to_additive` for more information.
 
 Known limitations:
 
-- When combining `to_additive` and `to_dual`, we need to make sure that all translations are added.
+* When combining `to_additive` and `to_dual`, we need to make sure that all translations are added.
   For example `attribute [to_dual (attr := to_additive) le_mul] mul_le` should generate
   `le_mul`, `le_add` and `add_le`, and in particular should realize that `le_add` and `add_le`
   are dual to each other. Currently, this requires writing
   `attribute [to_dual existing le_add] add_le`.
-- It is currently not possible for a constant to have multiple possible duals.
+* It is currently not possible for a constant to have multiple possible duals.
   This would be useful for constants that have orders on different types, such as `Monotone f`.
   If the domain and codomain of `f` are both dualized, then `Monotone f` is simply dual to itself.
   But there are also cases where only the domain or only the codomain should be dualized.
@@ -105,9 +105,9 @@ will translate `lemma min_foo (x y z : α) ...` to `lemma max_foo (a z y : α) .
 
 Some definitions are dual to something other than the dual of their value. Some examples:
 
-- `Ico a b := { x | a ≤ x ∧ x < b }` is dual to `Ioc b a := { x | b < x ∧ x ≤ a }`.
-- `Monotone f := ∀ ⦃a b⦄, a ≤ b → f a ≤ f b` is dual to itself.
-- `DecidableLE α := ∀ a b : α, Decidable (a ≤ b)` is dual to itself.
+* `Ico a b := { x | a ≤ x ∧ x < b }` is dual to `Ioc b a := { x | b < x ∧ x ≤ a }`.
+* `Monotone f := ∀ ⦃a b⦄, a ≤ b → f a ≤ f b` is dual to itself.
+* `DecidableLE α := ∀ a b : α, Decidable (a ≤ b)` is dual to itself.
 
 To be able to translate a term involving such constants, `to_dual` needs to insert casts,
 so that the term's correctness doesn't rely on unfolding them.

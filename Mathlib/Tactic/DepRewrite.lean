@@ -153,8 +153,8 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 
 The cache stores results of `visit` together with
 
-- the `Nat` state before the cached call; and
-- the difference in the state resulting from the call.
+* the `Nat` state before the cached call; and
+* the difference in the state resulting from the call.
 
 We store these because even if the cache hits,
 we must update the state as if the call had been made.
@@ -253,8 +253,8 @@ def castFwd (e te p x h : Expr) (Δ : Array (FVarId × Expr)) (δ : Std.HashSet 
 mutual
 
 /-- Given `e`, return `e'` where `e'` has had
-- the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
-- subterms cast as appropriate in order to make `e'` type-correct.
+* the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
+* subterms cast as appropriate in order to make `e'` type-correct.
 
 If `et?` is not `none`, the output is guaranteed to have type (defeq to) `et?`.
 

@@ -18,13 +18,13 @@ and primitive polynomials.
 
 Let `p : R[X]`.
 
-- `p.content` is the `gcd` of the coefficients of `p`.
-- `p.IsPrimitive` indicates that `p.content = 1`.
+* `p.content` is the `gcd` of the coefficients of `p`.
+* `p.IsPrimitive` indicates that `p.content = 1`.
 
 ## Main Results
 
-- `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
-- `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
+* `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
+* `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
 
 ## Note
 

@@ -120,9 +120,9 @@ open Lean Elab Term Tactic Meta
 
 /-- The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
-- if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
+* if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
   `borelize α` replaces the former instance by `borel α`;
-- otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
+* otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
 
 Finally, `borelize α β γ` runs `borelize α; borelize β; borelize γ`.
 -/

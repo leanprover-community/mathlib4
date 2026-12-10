@@ -35,14 +35,14 @@ differs from their approach of using multivariate functions.
 The important bounds we show during the main inductive proof (`exists_lt_ack_of_nat_primrec`)
 are the following. Assuming `∀ n, f n < ack a n` and `∀ n, g n < ack b n`, we have:
 
-- `∀ n, pair (f n) (g n) < ack (max a b + 3) n`.
-- `∀ n, g (f n) < ack (max a b + 2) n`.
-- `∀ n, Nat.rec (f n.unpair.1) (fun (y IH : ℕ) => g (pair n.unpair.1 (pair y IH)))
+* `∀ n, pair (f n) (g n) < ack (max a b + 3) n`.
+* `∀ n, g (f n) < ack (max a b + 2) n`.
+* `∀ n, Nat.rec (f n.unpair.1) (fun (y IH : ℕ) => g (pair n.unpair.1 (pair y IH)))
   n.unpair.2 < ack (max a b + 9) n`.
 
 The last one is evidently the hardest. Using `unpair_add_le`, we reduce it to the more manageable
 
-- `∀ m n, rec (f m) (fun (y IH : ℕ) => g (pair m (pair y IH))) n <
+* `∀ m n, rec (f m) (fun (y IH : ℕ) => g (pair m (pair y IH))) n <
   ack (max a b + 9) (m + n)`.
 
 We then prove this by induction on `n`. Our proof crucially depends on `ack_pair_lt`, which is
@@ -56,9 +56,9 @@ open Nat
 
 /-- The two-argument Ackermann function, defined so that
 
-- `ack 0 n = n + 1`
-- `ack (m + 1) 0 = ack m 1`
-- `ack (m + 1) (n + 1) = ack m (ack (m + 1) n)`.
+* `ack 0 n = n + 1`
+* `ack (m + 1) 0 = ack m 1`
+* `ack (m + 1) (n + 1) = ack m (ack (m + 1) n)`.
 
 This is of interest as both a fast-growing function, and as an example of a recursive function that
 isn't primitive recursive. -/

@@ -32,9 +32,9 @@ other design choices in this formalization, see [carneiro2019].
 
 ## Main definitions
 
-- `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
-- `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
-- `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
+* `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
+* `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
+* `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
   the encoding functions adds no computational power
 
 ## References

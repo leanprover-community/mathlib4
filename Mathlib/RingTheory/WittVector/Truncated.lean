@@ -18,13 +18,13 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 
 ## Main declarations
 
-- `TruncatedWittVector`: the underlying type of the ring of truncated Witt vectors
-- `TruncatedWittVector.instCommRing`: the ring structure on truncated Witt vectors
-- `WittVector.truncate`: the quotient homomorphism that truncates a Witt vector,
+* `TruncatedWittVector`: the underlying type of the ring of truncated Witt vectors
+* `TruncatedWittVector.instCommRing`: the ring structure on truncated Witt vectors
+* `WittVector.truncate`: the quotient homomorphism that truncates a Witt vector,
   to obtain a truncated Witt vector
-- `TruncatedWittVector.truncate`: the homomorphism that truncates
+* `TruncatedWittVector.truncate`: the homomorphism that truncates
   a truncated Witt vector of length `n` to one of length `m` (for some `m ≤ n`)
-- `WittVector.lift`: the unique ring homomorphism into the ring of Witt vectors
+* `WittVector.lift`: the unique ring homomorphism into the ring of Witt vectors
   that is compatible with a family of ring homomorphisms to the truncated Witt vectors:
   this realizes the ring of Witt vectors as projective limit of the rings of truncated Witt vectors
 

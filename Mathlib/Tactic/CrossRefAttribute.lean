@@ -567,7 +567,7 @@ initialize Lean.registerBuiltinAttribute {
 -- This parser should track the possible values of `PiBaseTopic`.
 /-- The topic identifying a π-Base database. Possible values:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future. -/
 syntax pibaseTopic := &"topology"
@@ -583,7 +583,7 @@ the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
 
 Each `<topic>` identifies a different π-Base database. The possible values of `<topic>` are:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future.
 

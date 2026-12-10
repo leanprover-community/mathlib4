@@ -96,13 +96,13 @@ The leading principal submatrices `Hᵢ` are also upper Hessenberg, so the same 
 
 In the formalization:
 
-- `Matrix.leadingBlock` defines the leading principal submatrix.
-- `IsUpperHessenberg.charmatrix` and `charmatrix_leadingBlock` show that `CH` is upper Hessenberg
+* `Matrix.leadingBlock` defines the leading principal submatrix.
+* `IsUpperHessenberg.charmatrix` and `charmatrix_leadingBlock` show that `CH` is upper Hessenberg
   with `Mₖ` the characteristic matrix of `Hₖ`.
-- `det_lastColMinor` is the formula for `det Hᵢ`.
-- `det_eq_sum_of_isUpperHessenberg` is the expansion of `det CH` along its last column.
-- `charpoly_isUpperHessenberg` specializes the determinant expansion to `CH`.
-- `hessP_eq_charpoly` is the proof of the recurrence formula.
+* `det_lastColMinor` is the formula for `det Hᵢ`.
+* `det_eq_sum_of_isUpperHessenberg` is the expansion of `det CH` along its last column.
+* `charpoly_isUpperHessenberg` specializes the determinant expansion to `CH`.
+* `hessP_eq_charpoly` is the proof of the recurrence formula.
 
 ## References
 
