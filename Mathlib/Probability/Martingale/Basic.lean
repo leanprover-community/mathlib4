@@ -183,7 +183,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ)
   integrable i := (hf.integrable i).add (hg.integrable i)
   condExp_ae_le {i j} hij := by
     refine (condExp_add (hf.integrable j) (hg.integrable j) _).le.trans ?_
-    exact (hf.condExp_ae_le i j hij).add_le_add (hg.condExp_ae_le i j hij)
+    exact (hf.condExp_ae_le hij).add_le_add (hg.condExp_ae_le hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E]
     (hf : Supermartingale f ℱ μ) (hg : Martingale g ℱ μ) : Supermartingale (f + g) ℱ μ :=
@@ -226,7 +226,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
   integrable i := (hf.integrable i).add (hg.integrable i)
   condExp_ae_ge {i j} hij := by
     refine EventuallyLE.trans ?_ (condExp_add (hf.integrable j) (hg.integrable j) _).symm.le
-    exact (hf.condExp_ae_ge i j hij).add_le_add (hg.condExp_ae_ge i j hij)
+    exact (hf.condExp_ae_ge hij).add_le_add (hg.condExp_ae_ge hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Martingale g ℱ μ) : Submartingale (f + g) ℱ μ :=
