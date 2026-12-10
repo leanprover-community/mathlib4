@@ -1002,7 +1002,7 @@ def powerlt (a b : Cardinal.{u}) : Cardinal.{u} :=
 @[inherit_doc]
 infixl:80 " ^< " => powerlt
 
-theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : (a ^ c) ≤ a ^< b := by
+theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : a ^ c ≤ a ^< b := by
   refine le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) ?_ ⟨c, h⟩
   rw [← image_eq_range]
   exact bddAbove_image.{u, u} _ bddAbove_Iio
@@ -1050,10 +1050,11 @@ theorem powerlt_zero {a : Cardinal} : a ^< 0 = 0 := by
 theorem powerlt_one {a : Cardinal} (h : a ≠ 0) : a ^< 1 = 1 := by
   conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
 
+@[simp]
 theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
-  rcases (zero_le (a := b)).eq_or_lt with rfl | hb
+  rcases eq_zero_or_pos b with rfl | hb
   · simp
-  rcases (zero_le (a := a)).eq_or_lt with rfl | ha
+  rcases eq_zero_or_pos a with rfl | ha
   · simp [hb.ne', zero_powerlt hb.ne']
   · simp only [hb.ne', iff_false, ← pos_iff_ne_zero]
     rw [← Cardinal.one_le_iff_pos] at hb ⊢

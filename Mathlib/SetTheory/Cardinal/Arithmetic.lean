@@ -864,7 +864,7 @@ theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
 
 theorem mk_bounded_subset_le_powerlt {α : Type u} (s : Set α) (c : Cardinal.{u}) :
     #{ t : Set α // t ⊆ s ∧ #t < c } ≤ max #s ℵ₀ ^< c := by
-  apply (mk_bounded_set_le_powerlt s c).trans'
+  grw [← mk_bounded_set_le_powerlt s c]
   refine ⟨.codRestrict {t : Set s | #t < c} ⟨fun t => (↑) ⁻¹' t.val, ?_⟩ ?_⟩
   · rintro ⟨t, ht1, ht2⟩ ⟨t', h1t', h2t'⟩ h
     apply Subtype.ext
