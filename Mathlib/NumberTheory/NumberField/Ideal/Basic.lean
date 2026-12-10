@@ -17,11 +17,9 @@ We study results about integral ideals of a number field `K`.
 
 * `Ideal.torsionMapQuot_injective`: If the ideal `I` is nontrivial and its norm is coprime
   with `torsionOrder K`, then the map `Ideal.torsionMapQuot` is injective.
-
 * `NumberField.torsionOrder_dvd_absNorm_sub_one`: If the norm of the (nonzero) prime ideal `P` is
   coprime with the order of the torsion of `K`, then the norm of `P` is congruent to `1` modulo
   `torsionOrder K`.
-
 * `NumberField.torsionOrder_dvd_absNorm_sub_one'`: If the prime ideal `P` is unramified over `ℤ`
   and the norm of the prime of `ℤ` lying under `P` is different from `2`, then the norm of `P` is
   congruent to `1` modulo `torsionOrder K`.

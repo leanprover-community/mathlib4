@@ -18,16 +18,18 @@ $$
 H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0
 $$
 The maps in the sequence are
-- `Algebra.H1Cotangent.map`
-- `Algebra.H1Cotangent.δ`
-- `KaehlerDifferential.mapBaseChange`
-- `KaehlerDifferential.map`
+
+* `Algebra.H1Cotangent.map`
+* `Algebra.H1Cotangent.δ`
+* `KaehlerDifferential.mapBaseChange`
+* `KaehlerDifferential.map`
 
 The exactness lemmas are
-- `Algebra.H1Cotangent.exact_map_δ`
-- `Algebra.H1Cotangent.exact_δ_mapBaseChange`
-- `KaehlerDifferential.exact_mapBaseChange_map`
-- `KaehlerDifferential.map_surjective`
+
+* `Algebra.H1Cotangent.exact_map_δ`
+* `Algebra.H1Cotangent.exact_δ_mapBaseChange`
+* `KaehlerDifferential.exact_mapBaseChange_map`
+* `KaehlerDifferential.map_surjective`
 
 When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
@@ -77,10 +79,11 @@ lemma Cotangent.surjective_map_ofComp :
   intro x
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
-  rw [← map_ofComp_ker Q P, Ideal.mem_map_iff_of_surjective
-    _ (toAlgHom_ofComp_surjective Q P)] at this
-  obtain ⟨x, hx', rfl⟩ := this
-  exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  rw [← map_ofComp_ker Q P,
+    Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
+  · obtain ⟨x, hx', rfl⟩ := this
+    exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  · exact toAlgHom_ofComp_surjective Q P
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -111,8 +114,9 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← Ideal.map_mul, Ideal.mem_map_iff_of_surjective
-      _ (toAlgHom_ofComp_surjective Q P)] at hx
+    rw [pow_two, ← map_ofComp_ker (P := P), ← RingHom.coe_coe, ← Ideal.map_mul,
+      Ideal.mem_map_iff_of_surjective] at hx
+    swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
     rw [eq_comm, ← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ← map_toComp_ker] at e
     rw [LinearMap.range_liftBaseChange]
@@ -133,7 +137,7 @@ lemma Cotangent.exact :
       Subtype.exists, exists_and_right, exists_eq_right,
       toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl
@@ -326,6 +330,7 @@ The connecting homomorphism in the Jacobi-Zariski sequence for given presentatio
 Given representations `0 → I → R[X] → S → 0` and `0 → K → S[Y] → T → 0`,
 we may consider the induced representation `0 → J → R[X, Y] → T → 0`,
 and this map is obtained by applying snake lemma to the following diagram
+
 ```
     T ⊗[S] Ω[S/R]    →          Ω[T/R]        →   Ω[T/S]  → 0
         ↑                         ↑                 ↑
@@ -336,6 +341,7 @@ and this map is obtained by applying snake lemma to the following diagram
                              H¹(L_{T/R})      → H¹(L_{T/S})
 
 ```
+
 This is independent from the presentations chosen. See `H1Cotangent.δ_comp_equiv`.
 -/
 noncomputable
@@ -472,8 +478,7 @@ lemma liftBaseChange_range_le :
   ext; suffices (Q.ofComp P).toAlgHom ((Q.toComp P).toAlgHom x) ∈ Q.toExtension.ker ^ 2 by
     simpa [Ideal.toCotangent_eq_zero]
   rw [← Generators.ker, Generators.ker_eq_ker_aeval_val] at x_in
-  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, RingHom.coe_coe,
-    x_in, RingHom.map_zero]
+  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, x_in, RingHom.map_zero]
   exact Ideal.zero_mem _
 
 set_option backward.isDefEq.respectTransparency.types false in

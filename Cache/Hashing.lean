@@ -64,6 +64,7 @@ def hashFileContents (contents : String) : UInt64 :=
 
 /--
 Computes the root hash, which mixes the hashes of the content of:
+
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
@@ -83,6 +84,7 @@ def getRootHash : CacheM UInt64 := do
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash of `mod`.
 The hash of a module in the Mathlib cache mixes:
+
 * The root hash
 * The hash of its relative path (inside its package directory)
 * The hash of its content

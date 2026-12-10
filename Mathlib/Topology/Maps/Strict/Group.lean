@@ -19,6 +19,7 @@ of `Topology.IsStrictMap`.
 We provide specialized variations of general facts about `IsStrictMap` for convenience.
 But we also show that strict group homomorphisms enjoy some extra properties compared to general
 strict maps. Namely, we provide:
+
 * `isStrictMap_iff_isOpenQuotientMap_rangeRestrict`: `f` is a strict group homomorphism if
   and only if the `rangeRestrict` of `f` is an *open* quotient map. This ultimately relies
   on `MonoidHom.isOpenQuotientMap_of_isQuotientMap`.
