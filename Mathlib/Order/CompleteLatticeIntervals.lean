@@ -194,6 +194,20 @@ theorem Set.OrdConnected.sSup_empty_of_noBotOrder [NoBotOrder s] : sSup (∅ : S
 theorem Set.OrdConnected.sInf_empty_of_noTopOrder [NoTopOrder s] : sInf (∅ : Set s) = default :=
   OrderInfSet.chooseTop_sInf_empty_of_noTopOrder
 
+theorem Set.OrdConnected.coe_sSup_of_bot_mem [OrderBot α] (hs : ⊥ ∈ s)
+    {t : Set s} (ht : BddAbove t) : ((sSup t : s) : α) = sSup ((↑) '' t : Set α) := by
+  rcases t.eq_empty_or_nonempty with rfl | h
+  · have h : IsLUB (∅ : Set s) ⟨⊥, hs⟩ := isLUB_empty_iff.mpr fun x => bot_le
+    simp [h.sSup_eq]
+  · exact Set.OrdConnected.coe_sSup s h ht
+
+theorem Set.OrdConnected.coe_sInf_of_top_mem [OrderTop α] (hs : ⊤ ∈ s)
+    {t : Set s} (ht : BddBelow t) : ((sInf t : s) : α) = sInf ((↑) '' t : Set α) := by
+  rcases t.eq_empty_or_nonempty with rfl | h
+  · have h : IsGLB (∅ : Set s) ⟨⊤, hs⟩ := isGLB_empty_iff.mpr fun x => le_top
+    simp [h.sInf_eq]
+  · exact Set.OrdConnected.coe_sInf s h ht
+
 end OrdConnected
 
 section Icc
