@@ -45,7 +45,7 @@ def Preorder.reflTransGen (r : α → α → Prop) : Preorder α where
 
 /-- Reflexive transitive closure is lower adjoint to taking the `le` relation. -/
 def giReflTransGen :
-    GaloisInsertion (Preorder.reflTransGen) (fun p : Preorder α ↦ p.le) where
+    GaloisInsertion Preorder.reflTransGen (fun p : Preorder α ↦ p.le) where
   choice r h : Preorder α :=
     have r_of_reflTransGen {a b : α} (hab : Relation.ReflTransGen r a b) : r a b := h a b hab
     {
