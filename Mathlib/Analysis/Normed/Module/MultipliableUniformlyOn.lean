@@ -50,12 +50,14 @@ lemma Summable.tendstoUniformlyOn_tsum_nat_log_one_add {f : ℕ → α → ℂ} 
   rw [← Nat.cofinite_eq_atTop] at h
   exact (hu.hasSumUniformlyOn_log_one_add h).tendstoUniformlyOn_finsetRange
 
-/-- If `x ↦ ∑' i, log (f i x)` is uniformly convergent on `𝔖`, its sum has bounded-above real part
+/--
+If `x ↦ ∑' i, log (f i x)` is uniformly convergent on `𝔖`, its sum has bounded-above real part
 on each set in `𝔖`, and the functions `f i x` have no zeroes, then  `∏' i, f i x` is uniformly
 convergent on `𝔖`.
 
 Note that the non-vanishing assumption is really needed here: if this assumption is dropped then
-one obtains a counterexample if `ι = α = ℕ` and `f i x` is `0` if `i = x` and `1` otherwise. -/
+one obtains a counterexample if `ι = α = ℕ` and `f i x` is `0` if `i = x` and `1` otherwise.
+-/
 lemma hasProdUniformlyOn_of_clog (hf : SummableUniformlyOn (fun i x ↦ log (f i x)) s)
     (hfn : ∀ x ∈ s, ∀ i, f i x ≠ 0)
     (hg : BddAbove <| (fun x ↦ (∑' i, log (f i x)).re) '' s) :
@@ -101,7 +103,7 @@ lemma hasProdUniformlyOn_one_add (hK : IsCompact K) (hu : Summable u)
       multipliable_one_add_of_summable (hu.of_norm_bounded_eventually (by simpa using hf'_bd))
     convert! ContinuousMap.tendsto_iff_tendstoUniformly.mp hM.hasProd
     · simp [f']
-    · exact funext fun k ↦ ContinuousMap.tprod_apply hM k
+    · exact funext fun k ↦ (tprod_apply hM k).symm
 
 lemma multipliableUniformlyOn_one_add (hK : IsCompact K) (hu : Summable u)
     (h : ∀ᶠ i in cofinite, ∀ x ∈ K, ‖f i x‖ ≤ u i) (hcts : ∀ i, ContinuousOn (f i) K) :

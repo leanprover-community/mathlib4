@@ -14,17 +14,17 @@ public import Mathlib.Data.List.GetD
 
 ## Main definitions
 
-- `List.toFinsupp`: Interpret a list as a finitely supported function, where the indexing type is
+* `List.toFinsupp`: Interpret a list as a finitely supported function, where the indexing type is
   `ℕ`, and the values are either the elements of the list (accessing by indexing) or `0` outside of
   the list.
 
 ## Main theorems
 
-- `List.toFinsupp_eq_sum_map_enum_single`: A `l : List M` over `M` an `AddMonoid`, when interpreted
+* `List.toFinsupp_eq_sum_map_enum_single`: A `l : List M` over `M` an `AddMonoid`, when interpreted
   as a finitely supported function, is equal to the sum of `Finsupp.single` produced by mapping over
   `List.enum l`.
 
-## Implementation details
+## Implementation notes
 
 The functions defined here rely on a decidability predicate that each element in the list
 can be decidably determined to be not equal to zero or that one can decide one is out of the
@@ -39,7 +39,8 @@ namespace List
 
 variable {M : Type*} [Zero M] (l : List M) [DecidablePred (getD l · 0 ≠ 0)] (n : ℕ)
 
-/-- Indexing into a `l : List M`, as a finitely-supported function,
+/--
+Indexing into a `l : List M`, as a finitely-supported function,
 where the support are all the indices within the length of the list
 that index to a non-zero value. Indices beyond the end of the list are sent to 0.
 
@@ -120,7 +121,6 @@ theorem toFinsupp_concat_eq_toFinsupp_add_single {R : Type*} [AddZeroClass R] (x
     toFinsupp (xs ++ [x]) = toFinsupp xs + Finsupp.single xs.length x := by
   classical rw [toFinsupp_append, toFinsupp_singleton, Finsupp.embDomain_single,
     addLeftEmbedding_apply, add_zero]
-
 
 theorem toFinsupp_eq_sum_mapIdx_single {R : Type*} [AddMonoid R] (l : List R)
     [DecidablePred (getD l · 0 ≠ 0)] :

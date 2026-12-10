@@ -14,6 +14,7 @@ import Mathlib.Algebra.Group.Subsemigroup.Operations
 # Lemmas about the `sup` and `inf` of the support of `AddMonoidAlgebra`
 
 ## TODO
+
 The current plan is to state and prove lemmas about `Finset.sup (Finsupp.support f) D` with a
 "generic" degree/weight function `D` from the grading Type `A` to a somewhat ordered Type `B`.
 
@@ -21,7 +22,6 @@ Next, the general lemmas get specialized for some yet-to-be-defined `degree`s.
 -/
 
 @[expose] public section
-
 
 variable {R R' A T B ι : Type*}
 
@@ -32,17 +32,20 @@ namespace AddMonoidAlgebra
 
 Let `R` be a semiring and let `A` be a `SemilatticeSup`.
 For an element `f : R[A]`, this file defines
+
 * `AddMonoidAlgebra.supDegree`: the sup-degree taking values in `WithBot A`,
 * `AddMonoidAlgebra.infDegree`: the inf-degree taking values in `WithTop A`.
 
 If the grading type `A` is a linearly ordered additive monoid, then these two notions of degree
 coincide with the standard one:
+
 * the sup-degree is the maximum of the exponents of the monomials that appear with non-zero
   coefficient in `f`, or `⊥`, if `f = 0`;
 * the inf-degree is the minimum of the exponents of the monomials that appear with non-zero
   coefficient in `f`, or `⊤`, if `f = 0`.
 
 The main results are
+
 * `AddMonoidAlgebra.supDegree_mul_le`:
   the sup-degree of a product is at most the sum of the sup-degrees,
 * `AddMonoidAlgebra.le_infDegree_mul`:
@@ -57,6 +60,7 @@ The main results are
 The current plan is to state and prove lemmas about `Finset.sup (Finsupp.support f) D` with a
 "generic" degree/weight function `D` from the grading Type `A` to a somewhat ordered Type `B`.
 Next, the general lemmas get specialized twice:
+
 * once for `supDegree` (essentially a simple application) and
 * once for `infDegree` (a simple application, via `OrderDual`).
 
@@ -65,7 +69,6 @@ These final lemmas are the ones that likely get used the most.  The generic lemm
 To see this in action, you can look at the triple
 `(sup_support_mul_le, maxDegree_mul_le, le_minDegree_mul)`.
 -/
-
 
 section GeneralResultsAssumingSemilatticeSup
 
@@ -81,7 +84,6 @@ section ExplicitDegrees
 In this section, we use `degb` and `degt` to denote "degree functions" on `A` with values in
 a type with *b*ot or *t*op respectively.
 -/
-
 
 variable (degb : A → B) (degt : A → T) (f g : R[A])
 
@@ -178,7 +180,7 @@ theorem sup_support_coeff_multisetProd_le (degb0 : degb 0 ≤ 0)
     (degbm : ∀ a b, degb (a + b) ≤ degb a + degb b) (m : Multiset R[A]) :
     m.prod.coeff.support.sup degb ≤ (m.map fun f : R[A] => f.coeff.support.sup degb).sum := by
   induction m using Quot.inductionOn
-  rw [Multiset.quot_mk_to_coe'', Multiset.map_coe, Multiset.sum_coe, Multiset.prod_coe]
+  rw [Multiset.quot_mk_to_coe', Multiset.map_coe, Multiset.sum_coe, Multiset.prod_coe]
   exact sup_support_list_prod_le degb0 degbm _
 
 @[deprecated (since := "2026-06-18")]
@@ -216,11 +218,9 @@ end CommutativeLemmas
 
 end GeneralResultsAssumingSemilatticeSup
 
-
 /-! ### Shorthands for special cases
 Note that these definitions are reducible, in order to make it easier to apply the more generic
 lemmas above. -/
-
 
 section Degrees
 
@@ -230,7 +230,8 @@ section SupDegree
 
 variable [SemilatticeSup B] [OrderBot B] (D : A → B)
 
-/-- Let `R` be a semiring, let `A` be an `AddZeroClass`, let `B` be an `OrderBot`,
+/--
+Let `R` be a semiring, let `A` be an `AddZeroClass`, let `B` be an `OrderBot`,
 and let `D : A → B` be a "degree" function.
 For an element `f : R[A]`, the element `supDegree f : B` is the supremum of all the elements in the
 support of `f`, or `⊥` if `f` is zero.
@@ -243,7 +244,8 @@ the induced linear order on `Lex A` equips `MvPolynomial` ring with a
 [monomial order](https://en.wikipedia.org/wiki/Monomial_order) (i.e. a linear order on `A`, the
 type of (monic) monomials in `R[A]`, that respects addition). We make use of this monomial order
 by taking `D := toLex`, and different monomial orders could be accessed via different type
-synonyms once they are added. -/
+synonyms once they are added.
+-/
 abbrev supDegree (f : R[A]) : B :=
   f.coeff.support.sup D
 

@@ -59,7 +59,7 @@ theorem isLocalizedModule_iff_isBaseChange : IsLocalizedModule S f ↔ IsBaseCha
   let e := (this.equiv.symm.trans h.equiv).restrictScalars R
   convert IsLocalizedModule.of_linearEquiv S (LocalizedModule.mkLinearMap S M) e
   ext
-  rw [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.restrictScalars_apply, LinearEquiv.trans_apply, IsBaseChange.equiv_symm_apply,
     IsBaseChange.equiv_tmul, one_smul]
 
@@ -448,7 +448,7 @@ lemma IsLocalization.Away.tensorProductEquivTMulRight_tmul (g : A) (B : Type*) [
       (Localization.Away ((1 : S) ⊗ₜ[R] g)) := by
     simp only [Submonoid.map_powers, Algebra.TensorProduct.includeRight_apply]
     infer_instance
-  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul _ _ _ _ _ _
+  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul ..
 
 namespace IsLocalization.Away
 
