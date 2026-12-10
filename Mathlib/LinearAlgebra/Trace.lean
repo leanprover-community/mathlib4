@@ -45,38 +45,67 @@ variable {κ : Type*} [DecidableEq κ] [Fintype κ]
 variable (b : Basis ι R M) (c : Basis κ R M)
 
 /-- The trace of an endomorphism given a basis. -/
+@[deprecated "`LinearMap.trace` no longer uses this helper. If this was being used downstream it
+  can be replaced with `Matrix.traceLinearMap ι R R ∘ₗ LinearMap.toMatrix b b`"
+  (since := "2026-12-10")]
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
-  Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b
+  Matrix.traceLinearMap ι R R ∘ₗ ↑(LinearMap.toMatrix b b)
 
-@[simp]
+-- Can't be `simp` because it would cause a loop.
+@[deprecated "`LinearMap.traceAux` is being deprecated." (since := "2026-12-10")]
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
-    traceAux R b f = (toMatrix b b f).trace := rfl
+    traceAux R b f = Matrix.trace (LinearMap.toMatrix b b f) :=
+  rfl
 
-theorem traceAux_eq : traceAux R b = traceAux R c := by
-  ext f
+/-- The `Matrix.trace` of a linear map is independent of basis. -/
+theorem toMatrix_trace_eq (f : M →ₗ[R] M) : (toMatrix b b f).trace = (toMatrix c c f).trace := by
   trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
   · simp [← toMatrix_comp]
   · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c]
+
+/-- `LinearMap.toMatrix_trace_eq` as an equivalence of linear maps. -/
+theorem traceLinearMap_comp_toMatrix_eq : Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b =
+    Matrix.traceLinearMap κ R R ∘ₗ (toMatrix c c).toLinearMap :=
+  LinearMap.ext (fun f ↦ toMatrix_trace_eq R b c f)
+
+@[deprecated "`LinearMap.traceAux` is being deprecated, `LinearMap.traceLinearMap_comp_toMatrix_eq`
+  now proves this result (with `traceAux` unfolded)" (since := "2026-12-10")]
+theorem traceAux_eq : traceAux R b = traceAux R c :=
+  LinearMap.ext fun f =>
+    calc
+      Matrix.trace (LinearMap.toMatrix b b f) =
+          Matrix.trace (LinearMap.toMatrix b b ((LinearMap.id.comp f).comp LinearMap.id)) := by
+        rw [LinearMap.id_comp, LinearMap.comp_id]
+      _ = Matrix.trace (LinearMap.toMatrix c b LinearMap.id * LinearMap.toMatrix c c f *
+          LinearMap.toMatrix b c LinearMap.id) := by
+        rw [LinearMap.toMatrix_comp _ c, LinearMap.toMatrix_comp _ c]
+      _ = Matrix.trace (LinearMap.toMatrix c c f * LinearMap.toMatrix b c LinearMap.id *
+          LinearMap.toMatrix c b LinearMap.id) := by
+        rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
+      _ = Matrix.trace (LinearMap.toMatrix c c ((f.comp LinearMap.id).comp LinearMap.id)) := by
+        rw [LinearMap.toMatrix_comp _ b, LinearMap.toMatrix_comp _ c]
+      _ = Matrix.trace (LinearMap.toMatrix c c f) := by rw [LinearMap.comp_id, LinearMap.comp_id]
 
 variable (M) in
 open scoped Classical in
 /-- Trace of an endomorphism independent of basis. -/
 def trace : (M →ₗ[R] M) →ₗ[R] R :=
-  if H : ∃ s : Finset M, Nonempty (Basis s R M) then traceAux R H.choose_spec.some else 0
+  if H : ∃ s : Finset M, Nonempty (Basis s R M) then
+    Matrix.traceLinearMap H.choose R R ∘ₗ toMatrix H.choose_spec.some H.choose_spec.some
+  else 0
 
 open scoped Classical in
 /-- Auxiliary lemma for `trace_eq_matrix_trace`. -/
 theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
-  rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩, ← traceAux_def]
-  congr 1
-  apply traceAux_eq
+  rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩]
+  apply toMatrix_trace_eq
 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
-  simp_rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange, ← traceAux_def,
-    traceAux_eq R b b.reindexFinsetRange]
+  simp_rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
+    toMatrix_trace_eq R b.reindexFinsetRange b]
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
