@@ -15,8 +15,8 @@ canonical map that sends a one by one matrix `!![a]` to `a`.
 
 ## Main results
 
-- `Matrix.uniqueRingEquiv`
-- `Matrix.uniqueAlgEquiv`
+* `Matrix.uniqueRingEquiv`
+* `Matrix.uniqueAlgEquiv`
 
 ## Tags
 

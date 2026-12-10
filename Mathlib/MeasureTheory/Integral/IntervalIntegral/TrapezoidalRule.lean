@@ -21,7 +21,7 @@ an error bound in terms of a bound on the second derivative of the integrand.
 
 ## Main results
 
-- `trapezoidal_error_le`: the convergence theorem for the trapezoidal rule.
+* `trapezoidal_error_le`: the convergence theorem for the trapezoidal rule.
 
 ## References
 

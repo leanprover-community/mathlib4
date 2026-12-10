@@ -16,7 +16,7 @@ We develop Hilbert's theory of the splitting of a prime ideal in a Galois extens
 throughout at the level of rings.
 
 Let `A ⊆ B` be commutative rings with `B` Galois over `A` with group `G`, let `p` be a prime of `A`
-and `P` a prime of `B` lying over `p`. The *decomposition ring* `R` and the *inertia ring* `R'` of
+and `P` a prime of `B` lying over `p`. The _decomposition ring_ `R` and the _inertia ring_ `R'` of
 `P` are the intermediate rings fixed by the decomposition and inertia subgroups of `P`; since the
 inertia group is contained in the decomposition group, they fit into a tower `A ⊆ R ⊆ R' ⊆ B`.
 
@@ -49,7 +49,7 @@ degree            ramif. index   inertia deg.
 
 In the classical setting `L/K` is a Galois extension of fields with `G = Gal(L/K)`, and `A`, `B` are
 subrings of `K`, `L` with `K` the fraction field of `A`, `L` that of `B`, and `B` the integral
-closure of `A` in `L`. The decomposition (resp. inertia) *field* is the subfield of `L` fixed by the
+closure of `A` in `L`. The decomposition (resp. inertia) _field_ is the subfield of `L` fixed by the
 decomposition (resp. inertia) group of `P`, and the associated ring is the integral closure of `A`
 in this field. Decomposition and inertia rings arising this way are provided by
 `Ideal.IsDecompositionRing.of_isFractionRing` and `Ideal.IsInertiaRing.of_isFractionRing`, and the
