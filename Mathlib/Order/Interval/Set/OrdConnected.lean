@@ -38,7 +38,8 @@ section Preorder
 variable {α β : Type*} [Preorder α] [Preorder β] {s : Set α}
 
 @[to_dual self (reorder := x y, _hx _hy)]
-theorem OrdConnected.out (h : OrdConnected s) : ∀ ⦃x⦄ (_hx : x ∈ s) ⦃y⦄ (_hy : y ∈ s), Icc x y ⊆ s :=
+theorem OrdConnected.out (h : OrdConnected s) :
+    ∀ ⦃x⦄ (_hx : x ∈ s) ⦃y⦄ (_hy : y ∈ s), Icc x y ⊆ s :=
   h.out'
 
 theorem ordConnected_def : OrdConnected s ↔ ∀ ⦃x⦄ (_ : x ∈ s) ⦃y⦄ (_ : y ∈ s), Icc x y ⊆ s :=
