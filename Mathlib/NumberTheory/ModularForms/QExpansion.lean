@@ -713,9 +713,14 @@ lemma qExpansionAlgHom_apply [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictP
 
 open scoped DirectSum in
 @[simp]
+lemma toRingHom_qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
+    (qExpansionAlgHom h hh hΓ).toRingHom = qExpansionRingHom h hh hΓ :=
+  rfl
+
+open scoped DirectSum in
+@[deprecated toRingHom_qExpansionAlgHom +typeChanged (since := "2026-12-10")]
 lemma qExpansionAlgHom_toRingHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
-    (qExpansionAlgHom h hh hΓ : (⨁ k, ModularForm Γ k) →+* PowerSeries ℂ) =
-      qExpansionRingHom h hh hΓ :=
+    RingHom.ofClass (qExpansionAlgHom h hh hΓ) = qExpansionRingHom h hh hΓ :=
   rfl
 
 lemma qExpansion_of_mul [Γ.HasDetPlusMinusOne] (hh : 0 < h)

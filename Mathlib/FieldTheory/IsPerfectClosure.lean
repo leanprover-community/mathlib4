@@ -473,7 +473,7 @@ theorem equiv_comp_apply (x : K) : equiv i j p (i x) = j x :=
   PerfectRing.lift_comp_apply i j p x
 
 @[simp]
-theorem equiv_comp : RingHom.comp (equiv i j p) i = j :=
+theorem equiv_comp : RingHom.comp (equiv i j p).toRingHom i = j :=
   RingHom.ext (equiv_comp_apply i j p)
 
 section comp

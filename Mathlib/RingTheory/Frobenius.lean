@@ -75,14 +75,14 @@ lemma card_pos : 0 < Nat.card (R ⧸ Q.under R) :=
   have := H.finite_quotient
   Nat.card_pos
 
-lemma le_comap : Q ≤ Q.comap φ := by
+lemma le_comap : Q ≤ Q.comap φ.toRingHom := by
   intro x hx
   simp_all only [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem (I := Q), H.mk_apply,
-    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, RingHom.coe_coe]
+    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, AlgHom.coe_toRingHom]
 
 /-- A Frobenius element at `Q` restricts to the Frobenius map on `S ⧸ Q`. -/
 def restrict : S ⧸ Q →ₐ[R ⧸ Q.under R] S ⧸ Q where
-  toRingHom := Ideal.quotientMap Q φ H.le_comap
+  toRingHom := Ideal.quotientMap Q φ.toRingHom H.le_comap
   commutes' x := by
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     congrm Ideal.Quotient.mk Q $(φ.commutes x)
@@ -100,10 +100,10 @@ lemma restrict_injective [Q.IsPrime] :
   intro x hx
   simpa [restrict_apply, H.card_pos.ne'] using hx
 
-lemma comap_eq [Q.IsPrime] : Q.comap φ = Q := by
+lemma comap_eq [Q.IsPrime] : Q.comap φ.toRingHom = Q := by
   refine le_antisymm (fun x hx ↦ ?_) H.le_comap
   rwa [← Ideal.Quotient.eq_zero_iff_mem, ← H.restrict_injective.eq_iff, map_zero, restrict_mk,
-    Ideal.Quotient.eq_zero_iff_mem, ← RingHom.coe_coe, ← Ideal.mem_comap]
+    Ideal.Quotient.eq_zero_iff_mem, ← AlgHom.coe_toRingHom, ← Ideal.mem_comap]
 
 /-- Suppose `S` is a domain, and `φ : S →ₐ[R] S` is a Frobenius at `Q : Ideal S`.
 Let `ζ` be a `m`-th root of unity with `Q ∤ m`, then `φ` sends `ζ` to `ζ ^ q`. -/
@@ -136,7 +136,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- A Frobenius element at `Q` restricts to an automorphism of `S_Q`. -/
 noncomputable
 def localize [Q.IsPrime] : Localization.AtPrime Q →ₐ[R] Localization.AtPrime Q where
-  toRingHom := Localization.localRingHom _ _ φ H.comap_eq.symm
+  toRingHom := Localization.localRingHom _ _ φ.toRingHom H.comap_eq.symm
   commutes' x := by
     simp [IsScalarTower.algebraMap_apply R S (Localization.AtPrime Q),
       Localization.localRingHom_to_map]
@@ -156,7 +156,7 @@ lemma isArithFrobAt_localize [Q.IsPrime] : H.localize.IsArithFrobAt (maximalIdea
     rw [← Ideal.under_def, ← Ideal.under_under (B := S), Localization.AtPrime.under_maximalIdeal]
   intro x
   obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq Q.primeCompl x
-  simp only [localize, coe_mk, Localization.localRingHom_mk', RingHom.coe_coe, h,
+  simp only [localize, coe_mk, Localization.localRingHom_mk', AlgHom.coe_toRingHom, h,
     ← IsLocalization.mk'_pow]
   rw [← IsLocalization.mk'_sub,
     IsLocalization.AtPrime.mk'_mem_maximal_iff (Localization.AtPrime Q) Q]
@@ -208,7 +208,7 @@ lemma mul_inv_mem_inertia (H : IsArithFrobAt R σ Q) (H' : IsArithFrobAt R σ' Q
 
 lemma conj (H : IsArithFrobAt R σ Q) (τ : G) : IsArithFrobAt R (τ * σ * τ⁻¹) (τ • Q) := by
   intro x
-  have : (Q.map (MulSemiringAction.toRingEquiv G S τ : S →+* S)).under R = Q.under R := by
+  have : (Q.map (MulSemiringAction.toRingEquiv G S τ).toRingHom).under R = Q.under R := by
     rw [← Ideal.comap_symm, Ideal.under, Ideal.comap_comap]
     congr 1
     exact (MulSemiringAction.toAlgEquiv R S τ).symm.toAlgHom.comp_algebraMap
