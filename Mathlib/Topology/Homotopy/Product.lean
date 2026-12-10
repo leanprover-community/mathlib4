@@ -5,7 +5,6 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homotopy.Path
 
 /-!
@@ -48,7 +47,6 @@ of products.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

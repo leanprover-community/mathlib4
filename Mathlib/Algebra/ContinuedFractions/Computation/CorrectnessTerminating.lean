@@ -6,11 +6,11 @@ Authors: Kevin Kappelmann
 module
 
 public import Mathlib.Algebra.ContinuedFractions.Computation.Translations
-public import Mathlib.Algebra.ContinuedFractions.TerminatedStable
-public import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
+import Mathlib.Algebra.ContinuedFractions.TerminatedStable
+import Mathlib.Tactic.Ring
 
 /-!
 # Correctness of Terminating Continued Fraction Computations (`GenContFract.of`)
@@ -92,6 +92,7 @@ The correctness might be seen more readily if one uses `convs'` to evaluate the 
 fraction. Here is an example to illustrate the idea:
 
 Let `(v : ℚ) := 3.4`. We have
+
 - `GenContFract.IntFractPair.stream v 0 = some ⟨3, 0.4⟩`, and
 - `GenContFract.IntFractPair.stream v 1 = some ⟨2, 0.5⟩`.
 

@@ -6,10 +6,9 @@ Authors: Jireh Loreaux
 module
 
 public meta import Mathlib.Tactic.Basic
-public import Mathlib.Order.Filter.Basic
 public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
-public import Mathlib.Tactic.Basic
+public import Mathlib.Order.Filter.Basic
 
 /-!
 # The `peel` tactic
@@ -46,6 +45,7 @@ Peels matching quantifiers off of a given term and the goal and introduces the r
 - `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
+
 - `peel n` peels `n` quantifiers in an iff.
 - `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 

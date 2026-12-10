@@ -5,9 +5,7 @@ Authors: Blake Farman
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
 public import Mathlib.CategoryTheory.Abelian.Preradical.Colon
-public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 
 /-!
 # Radicals
@@ -20,7 +18,6 @@ Following Stenström, a preradical `Φ` is called radical if it coincides with i
 We encode this as the property that the natural transformation `toColon Φ Φ : Φ ⟶ Φ.colon Φ`
 is an isomorphism, and we prove a basic characterization of radicals in terms
 of the vanishing of `Φ.r` on `Φ.quotient`.
-
 
 ## Main definitions
 
