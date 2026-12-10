@@ -40,7 +40,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1]
 -/
 
 @[expose] public section

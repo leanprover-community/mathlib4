@@ -49,7 +49,7 @@ in the set), but we have the following inequality:
 
 ## References
 
-* [R. Vershynin, *High-dimensional probability*][vershynin2018high]
+* [R. Vershynin, _High-dimensional probability_][vershynin2018high]
 -/
 
 @[expose] public section

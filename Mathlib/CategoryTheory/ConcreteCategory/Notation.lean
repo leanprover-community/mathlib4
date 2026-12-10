@@ -43,7 +43,7 @@ open Lean Elab Term Meta PrettyPrinter Delaborator SubExpr
 namespace OfNotation
 
 /-- The number of explicit arguments of a declaration of type `ty`, together with the index of the
-last one among *all* of its arguments.
+last one among _all_ of its arguments.
 
 Metadata is ignored. Returns `none` if `ty` takes no explicit argument. -/
 def explicitArgs? (ty : Expr) : Option (Nat × Nat) := go ty 0 0 none where

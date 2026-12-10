@@ -27,7 +27,7 @@ then `f` is injective. This is the key result for establishing the strong rank c
 for Noetherian rings.
 
 The construction here is adapted from the proof in Djoković's paper
-*Epimorphisms of modules which must be isomorphisms* [djokovic1973].
+_Epimorphisms of modules which must be isomorphisms_ [djokovic1973].
 -/
 
 @[expose] public section

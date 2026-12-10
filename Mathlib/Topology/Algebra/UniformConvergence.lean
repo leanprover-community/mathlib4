@@ -30,8 +30,8 @@ to `β` endowed with the structures of uniform convergence and `𝔖`-convergenc
 
 ## References
 
-* [N. Bourbaki, *General Topology, Chapter X*][bourbaki1966]
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
+* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## Tags
 

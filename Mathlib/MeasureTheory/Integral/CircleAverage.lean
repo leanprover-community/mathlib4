@@ -62,7 +62,7 @@ lemma circleAverage_def :
     circleAverage f c R = (2 * π)⁻¹ • ∫ θ in 0..2 * π, f (circleMap c R θ) := rfl
 
 /--
-If 'f' is *not* circle integrable, then the circle average is zero by definition.
+If 'f' is _not_ circle integrable, then the circle average is zero by definition.
 -/
 theorem circleAverage.integral_undef (hf : ¬CircleIntegrable f c R) :
     circleAverage f c R = 0 := by

@@ -32,7 +32,7 @@ functor is `shiftFunctor Cᵒᵖ n` and whose inverse functor is `(shiftFunctor 
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+* [Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_][verdier1996]
 -/
 
 @[expose] public section
@@ -82,7 +82,7 @@ def shiftFunctorOpIso (n m : ℤ) (hnm : n + m = 0) :
 
 variable {C}
 
-/-- `shiftFunctor Cᵒᵖ n` is *definitionally* `(shiftFunctor C (-n)).op`, but the projection out of
+/-- `shiftFunctor Cᵒᵖ n` is _definitionally_ `(shiftFunctor C (-n)).op`, but the projection out of
 the `HasShift Cᵒᵖ ℤ` instance does not reduce at the transparency `rw` and `simp` use, so a goal
 mixing the two spellings of an object is defeq without being syntactically equal. Normalising with
 this lemma (which `dsimp` can apply, as it is `rfl`) is what lets the proofs below use `rw`/`simp`

@@ -18,7 +18,7 @@ import Mathlib.CategoryTheory.Limits.Preserves.Grothendieck
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.1.8
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Proposition 3.1.8
 -/
 
 public section

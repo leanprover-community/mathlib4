@@ -15,10 +15,10 @@ public import Mathlib.Analysis.Normed.Module.Bases
 Given a family `(G : ι → Type*) [Π i, InnerProductSpace 𝕜 (G i)]` of inner product spaces, this
 file equips `lp G 2` with an inner product space structure, where `lp G 2` consists of those
 dependent functions `f : Π i, G i` for which `∑' i, ‖f i‖ ^ 2`, the sum of the norms-squared, is
-summable.  This construction is sometimes called the *Hilbert sum* of the family `G`.  By choosing
+summable.  This construction is sometimes called the _Hilbert sum_ of the family `G`.  By choosing
 `G` to be `ι → 𝕜`, the Hilbert space `ℓ²(ι, 𝕜)` may be seen as a special case of this construction.
 
-We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →ₗᵢ[𝕜] E`, expressing that
+We also define a _predicate_ `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →ₗᵢ[𝕜] E`, expressing that
 `V` is an `OrthogonalFamily` and that the associated map `lp G 2 →ₗᵢ[𝕜] E` is surjective.
 
 ## Main definitions
@@ -37,7 +37,7 @@ We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
   inner product spaces `G i` with respect to the family `V : Π i, G i →ₗᵢ[𝕜] E`, then the
   corresponding `OrthogonalFamily.linearIsometry` can be upgraded to a `LinearIsometryEquiv`.
 
-* `HilbertBasis`: We define a *Hilbert basis* of a Hilbert space `E` to be a structure whose single
+* `HilbertBasis`: We define a _Hilbert basis_ of a Hilbert space `E` to be a structure whose single
   field `HilbertBasis.repr` is an isometric isomorphism of `E` with `ℓ²(ι, 𝕜)` (i.e., the Hilbert
   sum of `ι` copies of `𝕜`).  This parallels the definition of `Basis`, in `LinearAlgebra.Basis`,
   as an isomorphism of an `R`-module with `ι →₀ R`.
@@ -284,7 +284,7 @@ theorem IsHilbertSum.mkInternal [∀ i, CompleteSpace <| F i]
     IsHilbertSum 𝕜 (fun i => F i) fun i => (F i).subtypeₗᵢ :=
   IsHilbertSum.mk hFortho (by simpa [subtypeₗᵢ_toLinearMap, range_subtype] using hFtotal)
 
-/-- *A* Hilbert sum `(E, V)` of `G` is canonically isomorphic to *the* Hilbert sum of `G`,
+/-- _A_ Hilbert sum `(E, V)` of `G` is canonically isomorphic to _the_ Hilbert sum of `G`,
 i.e `lp G 2`.
 
 Note that this goes in the opposite direction from `OrthogonalFamily.linearIsometry`. -/

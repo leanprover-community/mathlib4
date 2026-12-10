@@ -63,7 +63,7 @@ the measures but discarding the assumption that they are finite on compact sets.
 ## References
 
 [Halmos, Measure Theory][halmos1950measure]
-[Fremlin, *Measure Theory* (volume 4)][fremlin_vol4]
+[Fremlin, _Measure Theory_ (volume 4)][fremlin_vol4]
 -/
 
 @[expose] public section

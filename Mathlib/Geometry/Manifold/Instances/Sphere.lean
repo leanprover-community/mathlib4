@@ -35,10 +35,10 @@ isometries from `(ℝ ∙ v)ᗮ` to Euclidean space.
 We prove two lemmas about `C^n` maps:
 
 * `contMDiff_coe_sphere` states that the coercion map from the sphere into `E` is analytic;
-  this is a useful tool for constructing smooth maps *from* the sphere.
+  this is a useful tool for constructing smooth maps _from_ the sphere.
 * `contMDiff.codRestrict_sphere` states that a map from a manifold into the sphere is
   `C^m` if its lift to a map to `E` is `C^m`; this is a useful tool for constructing `C^m` maps
-  *to* the sphere.
+  _to_ the sphere.
 
 As an application we prove `contMDiffNegSphere`, that the antipodal map is analytic.
 

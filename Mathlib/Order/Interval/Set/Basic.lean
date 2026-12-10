@@ -29,7 +29,7 @@ This file contains basic facts on inclusion of and set operations on intervals
 statements requiring `LinearOrder` are in `Mathlib/Order/Interval/Set/LinearOrder.lean`).
 
 A conscious decision was made not to list all possible inclusion relations.
-Monotonicity results and "self" results *are* included.
+Monotonicity results and "self" results _are_ included.
 Most use cases can suffice with a transitive combination of those, for example:
 ```
 theorem Ico_subset_Ici (h : a₂ ≤ a₁) : Ico a₁ b₁ ⊆ Ici a₂ :=

@@ -16,7 +16,7 @@ import Mathlib.Algebra.CharP.Basic
 # Multiplicative characters of finite rings and fields
 
 Let `R` and `R'` be commutative rings.
-A *multiplicative character* of `R` with values in `R'` is a morphism of
+A _multiplicative character_ of `R` with values in `R'` is a morphism of
 monoids from the multiplicative monoid of `R` into that of `R'`
 that sends non-units to zero.
 

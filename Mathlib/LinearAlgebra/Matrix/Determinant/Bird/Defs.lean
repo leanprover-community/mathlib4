@@ -17,7 +17,7 @@ division-free algorithm for computing determinants. The algorithm runs in O(n^4)
 for an n-by-n matrix.
 
 This determinant algorithm comes from
-[Richard S. Bird, *A simple division-free algorithm for computing determinants*][bird2011].
+[Richard S. Bird, _A simple division-free algorithm for computing determinants_][bird2011].
 
 ## Main definitions
 

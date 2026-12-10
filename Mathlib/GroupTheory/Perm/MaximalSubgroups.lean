@@ -15,7 +15,7 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
   then `MulAction.stabilizer (Equiv.Perm α) s` is
   a maximal subgroup of the symmetric group `Equiv.Perm α`.
 
-  This is the *intransitive case* of the O'Nan-Scott classification.
+  This is the _intransitive case_ of the O'Nan-Scott classification.
 
 ## TODO
 
@@ -23,13 +23,13 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
     of `Equiv.Perm α` on finite combinations of `α`.
 
   * Formalize the other cases of the classification.
-    The next one should be the *imprimitive case*.
+    The next one should be the _imprimitive case_.
 
 ## References
 
 The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
-*A classification of the maximal subgroups of the finite
-alternating and symmetric groups*, 1987][LiebeckPraegerSaxl-1987].
+_A classification of the maximal subgroups of the finite
+alternating and symmetric groups_, 1987][LiebeckPraegerSaxl-1987].
 -/
 
 public section

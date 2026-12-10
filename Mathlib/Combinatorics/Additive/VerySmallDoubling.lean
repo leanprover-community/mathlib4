@@ -15,7 +15,7 @@ import Mathlib.Tactic.Qify
 /-!
 # Sets with very small doubling
 
-For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file characterises sets with
+For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file characterises sets with
 
 * no doubling as the sets which are either empty or translates of a subgroup.
   For the converse, use the existing facts from the pointwise API: `∅ ^ 2 = ∅` (`Finset.empty_pow`),
@@ -33,8 +33,8 @@ For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file charac
 
 ## References
 
-* [*An elementary non-commutative Freiman theorem*, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
-* [*Introduction to approximate groups*, Matthew Tointon][tointon2020]
+* [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
+* [_Introduction to approximate groups_, Matthew Tointon][tointon2020]
 -/
 
 @[expose] public section

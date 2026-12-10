@@ -172,7 +172,7 @@ namespace Lp
 
 /-! ### Heterogeneous scalar multiplication
 
-While the previous section is *nominally* more general than this one, and indeed, we could
+While the previous section is _nominally_ more general than this one, and indeed, we could
 use the constructions of the previous section to define the scalar multiplication herein,
 we would lose some slight generality as we would need to require that `𝕜` is a nontrivially
 normed field everywhere. Moreover, it would only simplify a few proofs.

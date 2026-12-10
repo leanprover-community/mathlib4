@@ -16,7 +16,7 @@ We
 
 * prove that `ℝ` and `ℝ≥0` are equipped with the order topology and bornology,
 * endow `EReal` with the order topology (and prove some very basic lemmas),
-* define the topology `ℝ≥0∞` (which is the order topology, *not* the `EMetricSpace` topology)
+* define the topology `ℝ≥0∞` (which is the order topology, _not_ the `EMetricSpace` topology)
 -/
 
 public section

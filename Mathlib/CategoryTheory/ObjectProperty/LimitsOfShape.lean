@@ -41,7 +41,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `limit F` for some
+/-- The property of objects that are _equal_ to `limit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictLimitsOfShape : ObjectProperty C
   | limit (F : J ⥤ C) [HasLimit F] (hF : ∀ j, P (F.obj j)) :

@@ -352,7 +352,7 @@ def of (P : MorphismProperty Scheme) : AffineTargetMorphismProperty :=
   fun _ _ f _ ↦ P f
 
 /-- An `AffineTargetMorphismProperty` can be extended to a `MorphismProperty` such that it
-*never* holds when the target is not affine -/
+_never_ holds when the target is not affine -/
 def toProperty (P : AffineTargetMorphismProperty) :
     MorphismProperty Scheme := fun _ _ f => ∃ h, @P _ _ f h
 

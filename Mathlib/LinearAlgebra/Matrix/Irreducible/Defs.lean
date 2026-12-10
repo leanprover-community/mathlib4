@@ -58,7 +58,7 @@ is paths in digraphs.
 
 ## References
 
-* [E. Seneta, *Non-negative Matrices and Markov Chains*][seneta2006]
+* [E. Seneta, _Non-negative Matrices and Markov Chains_][seneta2006]
 
 ## Tags
 

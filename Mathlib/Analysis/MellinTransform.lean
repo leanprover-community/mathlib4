@@ -102,7 +102,7 @@ theorem mellin_cpow_smul (f : ℝ → E) (s a : ℂ) :
   simp_rw [← sub_add_eq_add_sub, cpow_add _ _ (ofReal_ne_zero.2 <| ne_of_gt ht), mul_smul]
 
 /-- Compatibility with scalar multiplication by a normed field. For scalar multiplication by more
-general rings assuming *a priori* that the Mellin transform is defined, see
+general rings assuming _a priori_ that the Mellin transform is defined, see
 `hasMellin_const_smul`. -/
 theorem mellin_const_smul (f : ℝ → E) (s : ℂ) {𝕜 : Type*}
     [NormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℂ 𝕜 E] (c : 𝕜) :

@@ -693,7 +693,7 @@ end CancelMonoid
 
 /-! We initialize the projections for the monoid structures for `@[simps]` here.
 
-The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
+The lemmas generated for the `npow`/`zpow` projections will _not_ apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
 lemmas are correct. -/
 initialize_simps_projections Monoid

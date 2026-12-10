@@ -37,8 +37,8 @@ and is closed under pairing, composition, primitive recursion, and μ-recursion.
 ## References
 
 * [Piergiorgio Odifreddi,
-  *Classical Recursion Theory: The Theory of Functions and Sets of Natural
-  Numbers*][odifreddi1989]
+  _Classical Recursion Theory: The Theory of Functions and Sets of Natural
+  Numbers_][odifreddi1989]
 
 ## Tags
 

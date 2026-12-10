@@ -35,8 +35,8 @@ so that we can apply basic API on Artinian modules to division rings without a h
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
+* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
 
 ## Tags
 

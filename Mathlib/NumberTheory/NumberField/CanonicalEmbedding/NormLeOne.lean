@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, *Number Fields*][marcus1977number].
+The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,

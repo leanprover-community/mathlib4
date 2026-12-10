@@ -376,7 +376,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  [J. Okniński, *Semigroup Algebras*][Okninski1991]. -/
+  [J. Okniński, _Semigroup Algebras_][Okninski1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by

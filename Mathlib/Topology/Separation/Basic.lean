@@ -54,7 +54,7 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 ## References
 
 * <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's *General Topology*][zbMATH02107988]
+* [Willard's _General Topology_][zbMATH02107988]
 -/
 
 @[expose] public section
@@ -816,7 +816,7 @@ theorem ContinuousWithinAt.eqOn_const_closure [TopologicalSpace Y] [T1Space Y]
   apply ContinuousWithinAt.eq_const_of_mem_closure (h x hx) hx ht
 
 /-- To prove a function to a `T1Space` is continuous at some point `x`, it suffices to prove that
-`f` admits *some* limit at `x`. -/
+`f` admits _some_ limit at `x`. -/
 theorem continuousAt_of_tendsto_nhds [TopologicalSpace Y] [T1Space Y] {f : X → Y} {x : X} {y : Y}
     (h : Tendsto f (𝓝 x) (𝓝 y)) : ContinuousAt f x := by
   rwa [ContinuousAt, eq_of_tendsto_nhds h]
@@ -950,7 +950,7 @@ lemma Function.update_eventuallyEq_nhdsNE
 
 section R1Space
 
-/-- A topological space is called a *preregular* (a.k.a. R₁) space,
+/-- A topological space is called a _preregular_ (a.k.a. R₁) space,
 if any two topologically distinguishable points have disjoint neighbourhoods. -/
 @[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where

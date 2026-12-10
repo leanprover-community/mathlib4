@@ -14,7 +14,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 # Star-orthogonality
 
 This file develops the basic API for `IsStarOrtho`, the predicate that two elements `p` and `q`
-of a ⋆-ring are *star-orthogonal*, i.e., `p * star q = 0` and `star q * p = 0`. This is denoted
+of a ⋆-ring are _star-orthogonal_, i.e., `p * star q = 0` and `star q * p = 0`. This is denoted
 `p ⋆⟂ q` with the notation available in the `StarRing` namespace. The definition is in
 `Mathlib/Algebra/Star/Basic.lean`.
 

@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Nilpotent.Exp
 /-!
 # Lie derivations
 
-This file defines *Lie derivations* and establishes some basic properties.
+This file defines _Lie derivations_ and establishes some basic properties.
 
 ## Main definitions
 

@@ -20,7 +20,7 @@ The metric space determined by this new metric is said to be the `α`-snowflakin
 of `X`. In this file we define `Metric.Snowflaking X α hα₀ hα₁` to be a one-field structure wrapper
 around `X` with metric given by this formula.
 
-The use of the term *snowflaking* arises from the fact that if one chooses `X := Set.Icc 0 1` and
+The use of the term _snowflaking_ arises from the fact that if one chooses `X := Set.Icc 0 1` and
 `α := log 3 / log 4`, then `Metric.Snowflaking X α … …` is isometric to the von Koch snowflake,
 where we equip that space with the natural metric induced by the `α⁻¹`-Hausdorff measure of paths.
 
@@ -46,7 +46,7 @@ then these sets become balls, and we can apply Vitali theorem.
 
 ## References
 
-* [Carlos Gustavo T. de A. Moreira, *Hausdorff measures and the Morse-Sard theorem*][Moreira2001]
+* [Carlos Gustavo T. de A. Moreira, _Hausdorff measures and the Morse-Sard theorem_][Moreira2001]
 -/
 
 @[expose] public section

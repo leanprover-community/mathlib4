@@ -28,8 +28,8 @@ inequality.
 
 ## References
 
-* [Giorgis Petridis, *The Plünnecke-Ruzsa inequality: an overview*][petridis2014]
-* [Terence Tao, Van Vu, *Additive Combinatorics*][tao-vu]
+* [Giorgis Petridis, _The Plünnecke-Ruzsa inequality: an overview_][petridis2014]
+* [Terence Tao, Van Vu, _Additive Combinatorics_][tao-vu]
 
 ## See also
 

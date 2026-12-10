@@ -43,7 +43,7 @@ variable (R : Type*)
 /-- A topological semiring is a semiring `R` where addition and multiplication are continuous.
 We allow for non-unital and non-associative semirings as well.
 
-The `IsTopologicalSemiring` class should *only* be instantiated in the presence of a
+The `IsTopologicalSemiring` class should _only_ be instantiated in the presence of a
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsTopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes are
 mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or
@@ -63,7 +63,7 @@ class IsTopologicalRing [TopologicalSpace R] [NonUnitalNonAssocRing R] : Prop
 multiplication is continuous in each variable separately.
 We allow for non-unital and non-associative semirings as well.
 
-The `IsSemitopologicalSemiring` class should *only* be instantiated in the presence of a
+The `IsSemitopologicalSemiring` class should _only_ be instantiated in the presence of a
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsSemitopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes
 are mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or

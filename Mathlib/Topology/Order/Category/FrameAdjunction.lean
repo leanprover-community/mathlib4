@@ -15,7 +15,7 @@ and proves that it is right adjoint to the forgetful functor from topological sp
 
 ## Main declarations
 
-* `Locale.pt`: the *points* functor from the category of locales to the category of topological
+* `Locale.pt`: the _points_ functor from the category of locales to the category of topological
   spaces.
 * `Locale.adjunctionTopToLocalePT`: the adjunction between the functors `topToLocale` and `pt`.
 
@@ -25,8 +25,8 @@ This adjunction provides a framework in which several Stone-type dualities fit.
 
 ## Implementation notes
 
-* In naming the various functions below, we follow common terminology and reserve the word *point*
-  for an inhabitant of a type `X` which is a topological space, while we use the word *element* for
+* In naming the various functions below, we follow common terminology and reserve the word _point_
+  for an inhabitant of a type `X` which is a topological space, while we use the word _element_ for
   an inhabitant of a type `L` which is a locale.
 
 ## References
@@ -49,7 +49,7 @@ section pt_definition
 
 variable (L : Type*) [CompleteLattice L]
 
-/-- The type of points of a complete lattice `L`, where a *point* of a complete lattice is,
+/-- The type of points of a complete lattice `L`, where a _point_ of a complete lattice is,
 by definition, a frame homomorphism from `L` to `Prop`. -/
 abbrev PT := FrameHom L Prop
 

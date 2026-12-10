@@ -18,7 +18,7 @@ If `f : ℂ → ℂ` is meromorphic, this file establishes a presentation of the
 and logarithmic counting functions, and is one of the key ingredients in the proof of Cartan's
 classic formula for the characteristic function.
 
-See Section VI.2 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
+See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
 discussion.
 -/
 

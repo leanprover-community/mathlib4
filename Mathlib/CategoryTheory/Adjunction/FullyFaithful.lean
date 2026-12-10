@@ -22,7 +22,7 @@ A right adjoint is
 * full, if and only if the counit is a split monomorphism
 * fully faithful, if and only if the counit is an isomorphism
 
-This is Lemma 4.5.13 in Riehl's *Category Theory in Context* [riehl2017].
+This is Lemma 4.5.13 in Riehl's _Category Theory in Context_ [riehl2017].
 See also https://stacks.math.columbia.edu/tag/07RB for the statements about fully faithful functors.
 
 In the file `Mathlib/CategoryTheory/Monad/Adjunction.lean`, we prove that in fact, if there exists

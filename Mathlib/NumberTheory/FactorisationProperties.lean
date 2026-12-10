@@ -43,7 +43,7 @@ relations with prime and perfect numbers.
 
 ## References
 
-* [R. W. Prielipp, *PERFECT NUMBERS, ABUNDANT NUMBERS, AND DEFICIENT NUMBERS*][Prielipp1970]
+* [R. W. Prielipp, _PERFECT NUMBERS, ABUNDANT NUMBERS, AND DEFICIENT NUMBERS_][Prielipp1970]
 
 ## Tags
 

@@ -32,19 +32,19 @@ differentiability at all but countably many points of the set mentioned below.
 ### Rectangle integrals
 
 * `Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable`: If a function
-  `f : ℂ → E` is continuous on a closed rectangle and *real* differentiable on its interior, then
+  `f : ℂ → E` is continuous on a closed rectangle and _real_ differentiable on its interior, then
   its integral over the boundary of this rectangle is equal to the integral of
   `I • f' (x + y * I) 1 - f' (x + y * I) I` over the rectangle, where `f' z w : E` is the derivative
   of `f` at `z` in the direction `w` and `I = Complex.I` is the imaginary unit.
 
 * `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`: If a function
-  `f : ℂ → E` is continuous on a closed rectangle and is *complex* differentiable on its interior,
+  `f : ℂ → E` is continuous on a closed rectangle and is _complex_ differentiable on its interior,
   then its integral over the boundary of this rectangle is equal to zero.
 
 ### Unbounded rectangle integrals
 
 * `Complex.integral_boundary_unbounded_rect_eq_zero_of_differentiable_on_off_countable`: If a
-  function `f : ℂ → E` is continuous on an unbounded rectangle `[[x₁, x₂]] ×ℂ Ici y`, is *complex*
+  function `f : ℂ → E` is continuous on an unbounded rectangle `[[x₁, x₂]] ×ℂ Ici y`, is _complex_
   differentiable on its interior, tends to zero as the imaginary part of its argument tends to
   infinity inside the strip `[[x₁, x₂]] ×ℂ Ici y`, and its integrals along the two vertical sides
   converge, then its integral over the boundary of this rectangle is equal to zero.
@@ -114,9 +114,9 @@ above deal with a function that is
 * differentiable at all but countably many points of its interior;
 * have divergence integrable over the closed box/rectangle.
 
-First, we reformulate the theorem for a *real*-differentiable map `ℂ → E`, and relate the integral
+First, we reformulate the theorem for a _real_-differentiable map `ℂ → E`, and relate the integral
 of `f` over the boundary of a rectangle in `ℂ` to the integral of the derivative
-$\frac{\partial f}{\partial \bar z}$ over the interior of this box. In particular, for a *complex*
+$\frac{\partial f}{\partial \bar z}$ over the interior of this box. In particular, for a _complex_
 differentiable function, the latter derivative is zero, hence the integral over the boundary of a
 rectangle is zero. Thus we get the Cauchy-Goursat theorem for a rectangle in `ℂ`.
 
@@ -194,7 +194,7 @@ section rectangle
 -/
 
 /-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
-`z w : ℂ`, is *real* differentiable at all but countably many points of the corresponding open
+`z w : ℂ`, is _real_ differentiable at all but countably many points of the corresponding open
 rectangle, and $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then the
 integral of `f` over the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$
@@ -238,7 +238,7 @@ theorem integral_boundary_rect_of_hasFDerivAt_real_off_countable (f : ℂ → E)
   simpa only [hF'] using! Hi.neg
 
 /-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
-`z w : ℂ`, is *real* differentiable on the corresponding open rectangle, and
+`z w : ℂ`, is _real_ differentiable on the corresponding open rectangle, and
 $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then the integral of `f` over
 the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$
@@ -255,7 +255,7 @@ theorem integral_boundary_rect_of_continuousOn_of_hasFDerivAt_real (f : ℂ → 
   integral_boundary_rect_of_hasFDerivAt_real_off_countable f f' z w ∅ countable_empty Hc
     (fun x hx => Hd x hx.1) Hi
 
-/-- Suppose that a function `f : ℂ → E` is *real* differentiable on a closed rectangle with opposite
+/-- Suppose that a function `f : ℂ → E` is _real_ differentiable on a closed rectangle with opposite
 corners at `z w : ℂ` and $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then
 the integral of `f` over the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$

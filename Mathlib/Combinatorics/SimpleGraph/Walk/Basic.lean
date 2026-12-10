@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 /-!
 # Walks
 
-In a simple graph, a *walk* is a finite sequence of adjacent vertices, and can be
+In a simple graph, a _walk_ is a finite sequence of adjacent vertices, and can be
 thought of equally well as a sequence of directed edges.
 
 **Warning:** graph theorists mean something different by "path" than
@@ -47,7 +47,7 @@ variable {V : Type u} (G : SimpleGraph V) {u v w : V}
 /-- A walk is a sequence of adjacent vertices.  For vertices `u v : V`,
 the type `walk u v` consists of all walks starting at `u` and ending at `v`.
 
-We say that a walk *visits* the vertices it contains.  The set of vertices a
+We say that a walk _visits_ the vertices it contains.  The set of vertices a
 walk visits is `SimpleGraph.Walk.support`.
 
 See `SimpleGraph.Walk.nil'` and `SimpleGraph.Walk.cons'` for patterns that

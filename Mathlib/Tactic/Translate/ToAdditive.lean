@@ -144,7 +144,7 @@ and this usually doesn't make sense if this is on a fixed type.
 
 Identifiers that have the `@[to_additive]` attribute are ignored.
 For example, multiplication in `↥Semigroup` is replaced by addition in `↥AddSemigroup`.
-You can turn this behavior off by *also* adding the `@[to_additive_dont_translate]` attribute.
+You can turn this behavior off by _also_ adding the `@[to_additive_dont_translate]` attribute.
 
 ### Troubleshooting
 

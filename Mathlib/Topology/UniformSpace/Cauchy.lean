@@ -30,7 +30,7 @@ variable {α : Type u} {β : Type v} [uniformSpace : UniformSpace α]
 def Cauchy (f : Filter α) :=
   NeBot f ∧ f ×ˢ f ≤ 𝓤 α
 
-/-- A set `s` is called *complete*, if any Cauchy filter `f` such that `s ∈ f`
+/-- A set `s` is called _complete_, if any Cauchy filter `f` such that `s ∈ f`
 has a limit in `s` (formally, it satisfies `f ≤ 𝓝 x` for some `x ∈ s`). -/
 def IsComplete (s : Set α) :=
   ∀ f, Cauchy f → f ≤ 𝓟 s → ∃ x ∈ s, f ≤ 𝓝 x

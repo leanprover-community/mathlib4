@@ -54,7 +54,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Point.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 

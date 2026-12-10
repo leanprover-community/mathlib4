@@ -21,7 +21,7 @@ The main constructions are the following.
 
 ## References
 
-* [Kelly G.M., *Basic concepts of enriched category theory*][kelly2005]:
+* [Kelly G.M., _Basic concepts of enriched category theory_][kelly2005]:
   See section 3.8 for a similar treatment, although the content of this file is not directly
   adapted from there.
 

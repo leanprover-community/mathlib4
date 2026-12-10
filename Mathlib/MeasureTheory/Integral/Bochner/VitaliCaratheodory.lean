@@ -64,7 +64,7 @@ See result `MeasureTheory.Lp.boundedContinuousFunction_dense`, in the file
 
 ## References
 
-[Rudin, *Real and Complex Analysis* (Theorem 2.24)][rudin1987]
+[Rudin, _Real and Complex Analysis_ (Theorem 2.24)][rudin1987]
 -/
 
 public section

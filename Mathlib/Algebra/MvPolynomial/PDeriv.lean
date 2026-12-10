@@ -11,7 +11,7 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 /-!
 # Partial derivatives of polynomials
 
-This file defines the notion of the formal *partial derivative* of a polynomial,
+This file defines the notion of the formal _partial derivative_ of a polynomial,
 the derivative with respect to a single variable.
 This derivative is not connected to the notion of derivative from analysis.
 It is based purely on the polynomial exponents and coefficients.

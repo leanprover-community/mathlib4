@@ -373,7 +373,7 @@ variable {iM : Q(AddCommMonoid $M)}
   {u₁ : Level} {R₁ : Q(Type u₁)} {iR₁ : Q(Semiring $R₁)} (iRM₁ : Q(@Module $R₁ $M $iR₁ $iM))
   {u₂ : Level} {R₂ : Q(Type u₂)} (iR₂ : Q(Semiring $R₂)) (iRM₂ : Q(@Module $R₂ $M $iR₂ $iM))
 
-/-- Given an expression `M` representing a type which is an `AddCommMonoid` and a module over *two*
+/-- Given an expression `M` representing a type which is an `AddCommMonoid` and a module over _two_
 semirings `R₁` and `R₂`, find the "bigger" of the two semirings.  That is, we assume that it will
 turn out to be the case that either (1) `R₁` is an `R₂`-algebra and the `R₂` scalar action on `M` is
 induced from `R₁`'s scalar action on `M`, or (2) vice versa; we return the semiring `R₁` in the

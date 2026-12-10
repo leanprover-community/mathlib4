@@ -13,7 +13,7 @@ public import Mathlib.Topology.Defs.Induced
 
 Topologies on a fixed type `α` are ordered, by reverse inclusion.  That is, for topologies `t₁` and
 `t₂` on `α`, we write `t₁ ≤ t₂` if every set open in `t₂` is also open in `t₁`.  (One also calls
-`t₁` *finer* than `t₂`, and `t₂` *coarser* than `t₁`.)
+`t₁` _finer_ than `t₂`, and `t₂` _coarser_ than `t₁`.)
 
 Any function `f : α → β` induces
 

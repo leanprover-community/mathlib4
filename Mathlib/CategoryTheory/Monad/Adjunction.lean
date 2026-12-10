@@ -245,7 +245,7 @@ instance (G : Comonad C) : (Comonad.comparison G.adj).EssSurj where
         coassoc := by simpa using X.coassoc },
       ⟨Comonad.Coalgebra.isoMk (Iso.refl _)⟩⟩
 
-/-- A right adjoint functor `R : D ⥤ C` is *monadic* if the comparison functor `Monad.comparison R`
+/-- A right adjoint functor `R : D ⥤ C` is _monadic_ if the comparison functor `Monad.comparison R`
 from `D` to the category of Eilenberg-Moore algebras for the adjunction is an equivalence.
 -/
 class MonadicRightAdjoint (R : D ⥤ C) where

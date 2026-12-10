@@ -35,7 +35,7 @@ at least one power-multiplicative `K`-algebra norm on `L` extending the norm on 
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
 
 ## Tags
 

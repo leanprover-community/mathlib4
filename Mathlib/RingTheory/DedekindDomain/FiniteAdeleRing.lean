@@ -28,7 +28,7 @@ field, its finite adèle ring is just defined to be the trivial ring.
 
 ## References
 
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
+* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
 
 ## Tags
 

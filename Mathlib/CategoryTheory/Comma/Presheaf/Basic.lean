@@ -60,7 +60,7 @@ possible.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Lemma 1.4.12
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Lemma 1.4.12
 
 ## Tags
 

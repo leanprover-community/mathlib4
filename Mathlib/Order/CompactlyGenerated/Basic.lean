@@ -52,7 +52,7 @@ We also show well-founded lattices are compactly generated
 
 ## References
 
-- [G. Călugăreanu, *Lattice Concepts of Module Theory*][calugareanu]
+- [G. Călugăreanu, _Lattice Concepts of Module Theory_][calugareanu]
 
 ## Tags
 

@@ -28,7 +28,7 @@ as the data of a morphism `F.X p ⟶ G.X q` for all triplets
 If `α : Cochain F G n`, we shall define `α.v p q hpq : F.X p ⟶ G.X q`.
 
 We follow the signs conventions appearing in the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000].
+[Brian Conrad's book _Grothendieck duality and base change_][conrad2000].
 
 ## References
 

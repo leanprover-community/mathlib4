@@ -13,7 +13,7 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 
 This file establishes many results about the degree of a multivariate polynomial.
 
-The *degree set* of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
+The _degree set_ of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
 variable set, $n$ copies of $x$, where $n$ is the maximum number of copies of $x$ appearing in a
 monomial of $P$.
 

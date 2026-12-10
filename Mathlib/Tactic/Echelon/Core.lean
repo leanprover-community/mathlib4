@@ -46,8 +46,8 @@ so `L` is conjugated by the matrix of `τ`, as in LU factorisation with partial 
 
 ## References
 
-* [Bareiss, *Sylvester's identity and multistep integer-preserving Gaussian
-  elimination*][bareiss1968]
+* [Bareiss, _Sylvester's identity and multistep integer-preserving Gaussian
+  elimination_][bareiss1968]
 -/
 
 public meta section

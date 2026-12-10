@@ -42,7 +42,7 @@ namespace Condensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology CompHaus.{u}) C]
 
 /--
-A condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
+A condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
 -/
 abbrev IsDiscrete (X : Condensed.{u} C) := X.IsConstant (coherentTopology CompHaus)
 

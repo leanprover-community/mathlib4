@@ -22,7 +22,7 @@ TODO : Add the three more definitions and prove they are equivalent:
 
 ## References
 
-* [Benson Farb, R. Keith Dennis, *Noncommutative Algebra*][bensonfarb1993]
+* [Benson Farb, R. Keith Dennis, _Noncommutative Algebra_][bensonfarb1993]
 
 ## Tags
 

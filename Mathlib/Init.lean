@@ -45,7 +45,7 @@ public import Batteries.Tactic.Alias
 public import Batteries.Util.ProofWanted
 
 /-!
-This is the root file in Mathlib: it is imported by virtually *all* Mathlib files.
+This is the root file in Mathlib: it is imported by virtually _all_ Mathlib files.
 For this reason, the imports of this file are carefully curated.
 Any modification involving a change in the imports of this file should be discussed beforehand.
 
