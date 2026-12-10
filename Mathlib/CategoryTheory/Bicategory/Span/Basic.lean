@@ -22,6 +22,7 @@ l |      | r
   x₃ --> x₄
      b
 ```
+
 in `C` such that `t` satisfies `Wₗ` and `l` satisfies `Wᵣ`,
 we construct the bicategory of spans in `C` with left morphism in `Wₗ` and right morphism
 in `Wᵣ`.
@@ -126,6 +127,7 @@ total span
  /  \   /  \
 c     c'    c''
 ```
+
 where the top diamond is a pullback square
 -/
 @[simps (attr := grind =), implicit_reducible]
@@ -217,7 +219,8 @@ abbrev mkIso₂ {X Y : SpanBicat C Wₗ Wᵣ} {S S' : X ⟶ Y}
 
 section compAPI
 
-/-! The goal of this section is to abstract as much as possible the fact that the
+/-!
+The goal of this section is to abstract as much as possible the fact that the
 composition uses an arbitrary pullback, and provides some "proxy" for working
 with the fact that apices of compositions of spans are pullbacks.
 
@@ -228,7 +231,8 @@ as long as they are careful to use the API provided here.
 The primitives of this API are the data of the two projections
 `πₗ : (S₁ ≫ S₂).apex ⟶ S₁.apex` and `πᵣ : (S₁ ≫ S₂).apex ⟶ S₂.apex`, the
 equalities `(S₁ ≫ S₂).l = πₗ ≫ S₁.l` and `(S₁ ≫ S₂).r = πᵣ ≫ S₂.r`,
-the commutative square `πₗ ≫ S₁.r = πᵣ ≫ S₂.l` and the fact that this defines a pullback square. -/
+the commutative square `πₗ ≫ S₁.r = πᵣ ≫ S₂.l` and the fact that this defines a pullback square.
+-/
 
 variable {X Y Z : SpanBicat C Wₗ Wᵣ} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z)
 

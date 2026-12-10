@@ -21,6 +21,7 @@ import Mathlib.Order.ZornAtoms
 
 Throughout this file, `P` is at least a preorder, but some sections require more
 structure, such as a bottom element, a top element, or a join-semilattice structure.
+
 - `Order.Ideal P`: the type of nonempty, upward directed, and downward closed subsets of `P`.
   Dual to the notion of a filter on a preorder.
 - `Order.IsIdeal I`: a predicate for when a `Set P` is an ideal.
@@ -179,10 +180,12 @@ theorem isProper_of_notMem {I : Ideal P} {p : P} (notMem : p ∉ I) : IsProper I
     rw [← hp] at this
     exact notMem this⟩
 
-/-- An ideal is maximal if it is maximal in the collection of proper ideals.
+/--
+An ideal is maximal if it is maximal in the collection of proper ideals.
 
 Note that `IsCoatom` is less general because ideals only have a top element when `P` is directed
-and nonempty. -/
+and nonempty.
+-/
 @[mk_iff]
 class IsMaximal (I : Ideal P) : Prop extends IsProper I where
   /-- This ideal is maximal in the collection of proper ideals. -/

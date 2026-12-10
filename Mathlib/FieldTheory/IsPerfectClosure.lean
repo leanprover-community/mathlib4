@@ -178,14 +178,16 @@ theorem IsPRadical.trans [IsPRadical i p] [IsPRadical f p] :
     rw [RingHom.mem_ker, RingHom.comp_apply, ← RingHom.mem_ker] at h
     simpa only [← Ideal.mem_comap, comap_pNilradical] using ker_le f p h
 
-/-- If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
+/--
+If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
 of `K`, if `L` is perfect.
 In this case the kernel of `i` is equal to the `p`-nilradical of `K`
 (see `IsPerfectClosure.ker_eq`).
 
 Our definition makes it synonymous to `IsPRadical` if `PerfectRing L p` is present. A caveat is
 that you need to write `[PerfectRing L p] [IsPerfectClosure i p]`. This is similar to
-`PerfectRing` which has `ExpChar` as a prerequisite. -/
+`PerfectRing` which has `ExpChar` as a prerequisite.
+-/
 @[nolint unusedArguments]
 abbrev IsPerfectClosure [ExpChar L p] [PerfectRing L p] := IsPRadical i p
 

@@ -210,7 +210,7 @@ noncomputable def basisKaehlerOfIsCompl {κ : Type*} {f : κ → ι}
     ext i j
     simp only [Function.comp_apply, Basis.repr_self, Finsupp.linearEquivFunOnFinite_apply,
       Pi.basisFun_apply]
-    simp [Finsupp.single_eq_pi_single]
+    simp [Finsupp.coe_single]
   · exact hcompl.codisjoint
 
 @[simp]
@@ -279,10 +279,12 @@ variable (S) in
 The basis of `(g * X - 1) / (g * X - 1)²` given by the image of `g * X - 1`.
 
 This is def-eq to `(SubmersivePresentation.localizationAway T g).basisCotangent`, but
+
 ```
 (SubmersivePresentation.localizationAway T g).toExtension =
   (Generators.localizationAway T g).toExtension
 ```
+
 is not reducibly def-eq. Hence using the general `SubmersivePresentation.basisCotangent` leads
 to `erw` hell.
 -/

@@ -168,10 +168,12 @@ theorem emultiplicity_le_one_of_separable {p q : R[X]} (hq : ¬IsUnit q) (hsep :
   apply pow_dvd_of_le_emultiplicity
   exact Order.add_one_le_of_lt hq
 
-/-- A separable polynomial is square-free.
+/--
+A separable polynomial is square-free.
 
 See `PerfectField.separable_iff_squarefree` for the converse when the coefficients are a perfect
-field. -/
+field.
+-/
 theorem Separable.squarefree {p : R[X]} (hsep : Separable p) : Squarefree p := by
   rw [squarefree_iff_emultiplicity_le_one p]
   exact fun f => or_iff_not_imp_right.mpr fun hunit => emultiplicity_le_one_of_separable hunit hsep

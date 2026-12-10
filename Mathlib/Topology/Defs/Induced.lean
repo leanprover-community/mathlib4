@@ -28,20 +28,18 @@ as well as topology inducing maps, topological embeddings, and quotient maps.
 
 * `IsInducing`: a map `f : X → Y` is called *inducing*,
   if the topology on the domain is equal to the induced topology.
-
 * `IsCoinducing`: a map `f : X → Y` is called *coinducing*,
   if the topology on the codomain is equal to the coinduced topology.
 
 * `IsEmbedding`: a map `f : X → Y` is an *embedding*,
   if it is a topology inducing map and it is injective.
-
 * `IsOpenEmbedding`: a map `f : X → Y` is an *open embedding*,
   if it is an embedding and its range is open.
   An open embedding is an open map.
 
-* `IsClosedEmbedding`: a map `f : X → Y` is an *open embedding*,
-  if it is an embedding and its range is open.
-  An open embedding is an open map.
+* `IsClosedEmbedding`: a map `f : X → Y` is a *closed embedding*,
+  if it is an embedding and its range is closed.
+  A closed embedding is a closed map.
 
 * `IsQuotientMap`: a map `f : X → Y` is a *quotient map*,
   if it is surjective

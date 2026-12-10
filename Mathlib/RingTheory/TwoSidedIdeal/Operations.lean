@@ -76,11 +76,13 @@ lemma span_le {s : Set R} {I : TwoSidedIdeal R} : span s ≤ I ↔ s ⊆ I := by
   rw [TwoSidedIdeal.ringCon_le_iff, RingCon.gi _ |>.gc]
   exact ⟨fun h x hx ↦ by aesop, fun h x y hxy ↦ (rel_iff I x y).mpr (h hxy)⟩
 
-/-- An induction principle for span membership.
+/--
+An induction principle for span membership.
 
 If `p` holds for 0 and all elements of `s`,
 and is preserved under addition and left and right multiplication,
-then `p` holds for all elements of the span of `s`. -/
+then `p` holds for all elements of the span of `s`.
+-/
 @[elab_as_elim]
 theorem span_induction {s : Set R}
     {p : (x : R) → x ∈ TwoSidedIdeal.span s → Prop}

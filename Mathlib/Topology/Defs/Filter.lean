@@ -35,7 +35,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `nhdsSetWithin s t`: the filter of neighborhoods of a set `s` within another set `t`,
   defined as `𝓝ˢ s ⊓ 𝓟 t` and denoted by `𝓝ˢ[t] s` in the `Topology` scope.
-
 * `nhdsKer s`: The *neighborhoods kernel* of a set is the intersection of all its neighborhoods.
   In an Alexandrov-discrete space, this is the smallest neighborhood of the set.
 
@@ -46,10 +45,8 @@ as well as other definitions that rely on `Filter`s.
 
 * `ContinuousAt f x`: a function `f` is continuous at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝 x`.
-
 * `ContinuousWithinAt f s x`: a function `f` is continuous within a set `s` at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝[s] x`.
-
 * `ContinuousOn f s`: a function `f : X → Y` is continuous on a set `s`,
   if it is continuous within `s` at every point of `s`.
 
@@ -71,7 +68,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `ClusterPt x F`: a point `x` is a *cluster point* of a filter `F`,
   if `𝓝 x` is not disjoint with `F`.
-
 * `MapClusterPt x F u`: a point `x` is a *cluster point* of a function `u` along a filter `F`,
   if it is a cluster point of the filter `Filter.map u F`.
 
@@ -86,7 +82,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `CompactSpace`, `NoncompactSpace`: typeclasses saying that the whole space
   is a compact set / is not a compact set, respectively.
-
 * `WeaklyLocallyCompactSpace X`: typeclass saying that every point of `X`
   has a compact neighborhood.
 
@@ -194,7 +189,8 @@ when it's continuous at every point of `s` within `s`. -/
 def ContinuousOn (f : X → Y) (s : Set X) : Prop :=
   ∀ x ∈ s, ContinuousWithinAt f s x
 
-/-- `x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
+/--
+`x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
 hold:
 
 * `𝓝 x ≤ 𝓝 y`; this property is used as the definition;
@@ -336,8 +332,8 @@ This is a technical assumption that appears in several theorems,
 most notably in `ContinuousMap.continuous_comp'` and `ContinuousMap.continuous_eval`.
 It is satisfied in two cases:
 
-- if `X` is a locally compact topological space, for obvious reasons;
-- if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
+* if `X` is a locally compact topological space, for obvious reasons;
+* if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
   this fact is a simple generalization of the theorem
   saying that a weakly locally compact R₁ topological space is locally compact.
 -/
