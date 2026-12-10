@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `funProp` environment extension that stores all registered function properties
 -/

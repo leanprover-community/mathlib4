@@ -10,6 +10,8 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Lex
 public import Mathlib.Order.WithBot
 
+set_option doc.verso false
+
 /-!
 # Orders on a sum type
 

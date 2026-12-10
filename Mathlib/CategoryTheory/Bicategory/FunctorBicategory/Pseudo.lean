@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
 
+set_option doc.verso false
+
 /-!
 # The bicategory of pseudofunctors
 

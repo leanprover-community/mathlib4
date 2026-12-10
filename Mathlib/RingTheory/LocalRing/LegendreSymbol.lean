@@ -11,6 +11,8 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+set_option doc.verso false
+
 /-!
 # The Legendre Symbol for Local Rings with Finite Reside Field
 

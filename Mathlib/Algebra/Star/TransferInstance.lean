@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.TransferInstance
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso false
+
 /-! # Transfer star (algebraic) structures across `Equiv`s
 
 This continues the pattern set in `Mathlib/Algebra/Group/TransferInstance.lean`.

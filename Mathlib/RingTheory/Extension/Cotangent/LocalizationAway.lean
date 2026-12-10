@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Kaehler.JacobiZariski
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 
+set_option doc.verso false
+
 /-!
 # Cotangent and localization away
 

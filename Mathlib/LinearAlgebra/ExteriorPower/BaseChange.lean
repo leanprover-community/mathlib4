@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso false
+
 /-!
 # Base change of exterior powers
 

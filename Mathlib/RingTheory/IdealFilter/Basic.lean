@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.PFilter
 public import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso false
+
 /-!
 # Ideal Filters
 

@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso false
+
 /-!
 # Laurent Series
 

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.Subsingleton
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 
+set_option doc.verso false
+
 /-!
 # Lemmas about rank and `finrank` in rings satisfying strong rank condition.
 

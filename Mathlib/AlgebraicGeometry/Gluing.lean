@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.LocallyDirected
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing
 
+set_option doc.verso false
+
 /-!
 # Gluing Schemes
 

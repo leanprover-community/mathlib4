@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.BoundedOrder.Basic
 
+set_option doc.verso false
+
 /-!
 # Discrete partial order
 

@@ -11,6 +11,8 @@ public import Mathlib.Data.Sym.Card
 
 import Mathlib.Data.Set.Card
 
+set_option doc.verso false
+
 /-!
 # Definitions for finite and locally finite graphs
 

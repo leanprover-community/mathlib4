@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.ClassNumber.AdmissibleCardPowDegree
 public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.FunctionField
 
+set_option doc.verso false
+
 /-!
 # Class numbers of function fields
 

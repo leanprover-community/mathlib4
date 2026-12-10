@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso false
+
 /-!
 # Pull-out property of the conditional expectation
 

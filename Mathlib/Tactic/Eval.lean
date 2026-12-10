@@ -8,6 +8,8 @@ module
 public meta import Qq.Macro
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `eval%` term elaborator
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 
+set_option doc.verso false
+
 /-!
 # Wronskian of a pair of polynomial
 

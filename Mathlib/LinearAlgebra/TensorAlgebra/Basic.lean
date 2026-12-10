@@ -10,6 +10,8 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import Mathlib.RingTheory.Congruence.Hom
 
+set_option doc.verso false
+
 /-!
 # Tensor Algebras
 

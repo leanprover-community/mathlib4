@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Linear.Basic
 
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso false
+
 /-!
 # Linear Functors
 

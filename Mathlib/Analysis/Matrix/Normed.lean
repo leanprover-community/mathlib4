@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso false
+
 /-!
 # Matrices as a normed space
 

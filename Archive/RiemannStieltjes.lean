@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Basic
 
+set_option doc.verso false
+
 /-! # Riemann–Stieltjes and Riemann integrals
 
 In this file we give some API for intervals (using the type `BoxIntegral.Box (Fin 1)`), and

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+set_option doc.verso false
+
 /-!
 # Creating (co)limits
 

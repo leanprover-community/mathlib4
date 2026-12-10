@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 
 import Mathlib.Algebra.CharP.Algebra
 
+set_option doc.verso false
+
 /-!
 # Characteristic of the ring of linear Maps
 

@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso false
+
 /-!
 # Extension of field embeddings
 

@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
+set_option doc.verso false
+
 /-! # Star ordered rings
 
 We define the class `StarOrderedRing R`, which says that the order on `R` respects the

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso false
+
 /-!
 # Open subgroups of a topological group
 

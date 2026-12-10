@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Pairwise.Basic
 
+set_option doc.verso false
+
 /-!
 # General interface for graph-like structures
 

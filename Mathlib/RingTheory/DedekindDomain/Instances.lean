@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.DedekindDomain.PID
 
 import Mathlib.RingTheory.Localization.Finiteness
 
+set_option doc.verso false
+
 /-!
 # Instances for Dedekind domains
 

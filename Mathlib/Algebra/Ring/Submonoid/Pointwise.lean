@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.Nat.Cast.Basic
 
+set_option doc.verso false
+
 /-!
 # Elementwise monoid structure of additive submonoids
 

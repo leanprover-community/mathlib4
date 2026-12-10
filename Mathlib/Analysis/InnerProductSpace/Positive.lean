@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
+set_option doc.verso false
+
 /-!
 # Positive operators
 

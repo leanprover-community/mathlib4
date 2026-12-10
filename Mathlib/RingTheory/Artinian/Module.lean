@@ -15,6 +15,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # Artinian rings and modules
 

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.Stalk
 
+set_option doc.verso false
+
 /-!
 # Spreading out morphisms
 

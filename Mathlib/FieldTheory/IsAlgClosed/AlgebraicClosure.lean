@@ -9,6 +9,8 @@ public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.SplittingField.Construction
 
+set_option doc.verso false
+
 /-!
 # Algebraic Closure
 

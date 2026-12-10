@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.Egorov
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso false
+
 /-!
 # Convergence in measure
 

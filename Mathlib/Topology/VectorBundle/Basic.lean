@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.FiberBundle.Basic
 
+set_option doc.verso false
+
 /-!
 # Vector bundles
 

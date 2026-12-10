@@ -12,6 +12,8 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Algebra.Group.Submonoid.Finite
 
+set_option doc.verso false
+
 /-!
 # Subgroups
 

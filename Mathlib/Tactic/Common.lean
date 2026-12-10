@@ -127,6 +127,8 @@ public meta import Lean.Meta.Tactic.Try.Collect
 -- Preserve custom import ordering:
 set_option linter.style.header.imports false
 
+set_option doc.verso false
+
 /-!
 # Common tactics, linters, and utilities
 

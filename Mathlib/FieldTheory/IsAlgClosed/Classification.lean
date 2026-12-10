@@ -13,6 +13,8 @@ import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.Algebra.MvPolynomial.Cardinal
 import Mathlib.RingTheory.Algebraic.Cardinality
 
+set_option doc.verso false
+
 /-!
 # Classification of Algebraically closed fields
 

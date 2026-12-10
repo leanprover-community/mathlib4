@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Ring.Torsion
 
+set_option doc.verso false
+
 /-!
 # The basics of valuation theory.
 

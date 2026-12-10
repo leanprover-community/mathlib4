@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.ContinuousMap.Star
 
+set_option doc.verso false
+
 /-!
 # Star structures on bounded continuous functions
 -/

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.Group.Units.Basic
 
+set_option doc.verso false
+
 /-!
 # Monoid homomorphisms and units
 

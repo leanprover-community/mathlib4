@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
+set_option doc.verso false
+
 /-! # Mutually singular measures
 
 Two measures `μ`, `ν` are said to be mutually singular (`MeasureTheory.Measure.MutuallySingular`,

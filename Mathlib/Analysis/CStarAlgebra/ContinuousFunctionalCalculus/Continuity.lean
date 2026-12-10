@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
+set_option doc.verso false
+
 /-! # Continuity of the continuous functional calculus in each variable
 
 The continuous functional calculus is a map which takes a pair `a : A` (`A` is a C⋆-algebra) and

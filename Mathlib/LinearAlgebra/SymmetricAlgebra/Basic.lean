@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Symmetric Algebras
 

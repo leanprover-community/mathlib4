@@ -14,6 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso false
+
 /-!
 # Integrability of Functions Prominently Involving the Logarithm
 

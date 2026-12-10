@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.ContinuousMap.Defs
 
+set_option doc.verso false
+
 /-!
 # Continuous order homomorphisms
 

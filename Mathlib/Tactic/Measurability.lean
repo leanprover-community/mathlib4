@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.FunProp.Decl
 public import Mathlib.Tactic.Measurability.Init
 
+set_option doc.verso false
+
 /-!
 # Measurability
 

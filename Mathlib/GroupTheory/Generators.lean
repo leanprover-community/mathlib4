@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Finiteness
 
+set_option doc.verso false
+
 /-!
 # Group generators as data
 

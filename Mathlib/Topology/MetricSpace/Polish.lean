@@ -11,6 +11,8 @@ public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.GDelta.Basic
 
+set_option doc.verso false
+
 /-!
 # Polish spaces
 

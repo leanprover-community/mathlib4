@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.RingTheory.Derivation.Basic
 
+set_option doc.verso false
+
 /-!
 # Lie Algebra Structure on Derivations
 

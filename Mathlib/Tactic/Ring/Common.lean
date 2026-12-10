@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Pow
 
+set_option doc.verso false
+
 /-!
 # `ring`-like tactics
 

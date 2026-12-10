@@ -12,6 +12,8 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # SetLike Rule Set
 

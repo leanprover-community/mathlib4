@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 public import Mathlib.CategoryTheory.Localization.Quotient
 
+set_option doc.verso false
+
 /-!
 # Left homotopies in model categories
 

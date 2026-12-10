@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Finsupp.Lex
 
+set_option doc.verso false
+
 /-!
 # Variables of polynomials
 

@@ -9,6 +9,8 @@ public import Mathlib.Topology.DiscreteSubset
 
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso false
+
 /-!
 # Irreducibility in topological spaces
 

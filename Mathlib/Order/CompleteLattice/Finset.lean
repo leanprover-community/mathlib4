@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Set.Lattice.Image
 
+set_option doc.verso false
+
 /-!
 # Lattice operations on finsets
 

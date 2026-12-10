@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
+set_option doc.verso false
+
 /-!
 # Markov's inequality
 

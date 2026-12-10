@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Probability.Independence.Integrable
 public import Mathlib.Probability.Notation
 
+set_option doc.verso false
+
 /-!
 # Integration in Probability Theory
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso false
+
 /-!
 # Definitions about filters
 

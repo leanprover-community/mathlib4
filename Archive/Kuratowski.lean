@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Closure
 
+set_option doc.verso false
+
 /-!
 # The Kuratowski closure-complement theorem
 

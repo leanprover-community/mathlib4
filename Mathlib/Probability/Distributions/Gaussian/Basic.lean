@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
+set_option doc.verso false
+
 /-!
 # Gaussian distributions in Banach spaces
 

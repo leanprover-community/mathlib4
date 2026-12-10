@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
+set_option doc.verso false
+
 /-!
 # `compute_degree` and `monicity`: tactics for explicit polynomials
 

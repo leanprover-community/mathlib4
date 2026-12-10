@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.Subalgebra
 
+set_option doc.verso false
+
 /-!
 # Lie-Rinehart ideals
 

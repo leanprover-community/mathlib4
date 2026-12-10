@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso false
+
 /-!
 # Biproducts and binary biproducts
 

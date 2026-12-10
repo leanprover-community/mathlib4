@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.IdealOperations
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso false
+
 /-!
 # Trivial Lie modules and Abelian Lie algebras
 

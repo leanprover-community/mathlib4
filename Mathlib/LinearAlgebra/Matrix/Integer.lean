@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso false
+
 /-!
 # Lemmas on integer matrices
 

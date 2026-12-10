@@ -13,6 +13,8 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso false
+
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define

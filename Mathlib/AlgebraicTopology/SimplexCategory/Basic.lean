@@ -11,6 +11,8 @@ public import Mathlib.Order.Category.NonemptyFinLinOrd
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso false
+
 /-! # Basic properties of the simplex category
 
 In `Mathlib/AlgebraicTopology/SimplexCategory/Defs.lean`, we define the simplex

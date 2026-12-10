@@ -8,6 +8,8 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso false
+
 /-! # Measurability and integrability of Birkhoff sums
 
 In this file we prove that Birkhoff sums and Birkhoff averages are (almost everywhere) measurable

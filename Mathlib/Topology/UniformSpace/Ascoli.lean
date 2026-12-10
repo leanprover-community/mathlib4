@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso false
+
 /-!
 # Ascoli Theorem
 

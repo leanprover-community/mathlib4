@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Penrose programs for string diagrams
 

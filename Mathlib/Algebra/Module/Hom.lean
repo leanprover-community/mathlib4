@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Module.End
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
+set_option doc.verso false
+
 /-!
 # Bundled Hom instances for module and multiplicative actions
 

@@ -13,6 +13,8 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso false
+
 /-!
 # IMO 2024 Q5
 

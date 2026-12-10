@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
+set_option doc.verso false
+
 /-!
 # `IsRepresentedBy` predicate
 

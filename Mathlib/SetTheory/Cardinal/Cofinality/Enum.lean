@@ -9,6 +9,8 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
 public import Mathlib.SetTheory.Ordinal.Family
 public import Mathlib.SetTheory.Ordinal.Univ
 
+set_option doc.verso false
+
 /-!
 # Enumerating a cofinal set
 

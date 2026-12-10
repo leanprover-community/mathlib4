@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.RingTheory.SimpleRing.Basic
 
+set_option doc.verso false
+
 /-!
 # Subalgebras over Commutative Semiring
 

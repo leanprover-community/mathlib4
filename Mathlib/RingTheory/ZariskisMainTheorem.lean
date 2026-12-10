@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.QuasiFinite.Polynomial
 import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.IntegralClosure.GoingDown
 
+set_option doc.verso false
+
 /-!
 # Algebraic Zariski's Main Theorem
 

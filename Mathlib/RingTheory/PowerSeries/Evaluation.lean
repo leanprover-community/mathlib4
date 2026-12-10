@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 
+set_option doc.verso false
+
 /-! # Evaluation of power series
 
 Power series in one indeterminate are the particular case of multivariate power series,

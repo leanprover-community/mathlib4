@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
 
+set_option doc.verso false
+
 /-!
 # Residually Finite Groups
 

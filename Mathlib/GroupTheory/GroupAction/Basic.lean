@@ -18,6 +18,8 @@ public import Mathlib.Order.Setoid.Basic
 import Mathlib.Algebra.Group.Action.End
 import Mathlib.Algebra.Group.Subgroup.Map
 
+set_option doc.verso false
+
 /-!
 # Basic properties of group actions
 

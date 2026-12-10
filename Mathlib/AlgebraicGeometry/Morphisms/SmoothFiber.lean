@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+set_option doc.verso false
+
 /-!
 # Smooth morphisms and their fibers
 

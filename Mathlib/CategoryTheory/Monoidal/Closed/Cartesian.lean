@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso false
+
 /-!
 # Cartesian closed categories
 

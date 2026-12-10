@@ -14,6 +14,8 @@ public import Mathlib.Data.ZMod.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 
+set_option doc.verso false
+
 /-!
 # Freiman homomorphisms
 

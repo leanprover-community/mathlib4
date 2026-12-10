@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Data.Nat.Cast.Order.Field
 public import Mathlib.Data.Nat.Squarefree
 
+set_option doc.verso false
+
 /-!
 # Divergence of the Prime Reciprocal Series
 

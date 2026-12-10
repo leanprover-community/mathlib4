@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
+set_option doc.verso false
+
 /-!
 # The General Linear group $GL(n, R)$
 

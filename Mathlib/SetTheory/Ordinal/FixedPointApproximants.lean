@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 
+set_option doc.verso false
+
 /-!
 # Ordinal Approximants for the Fixed points on complete lattices
 

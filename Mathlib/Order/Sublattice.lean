@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.SupClosed
 
+set_option doc.verso false
+
 /-!
 # Sublattices
 

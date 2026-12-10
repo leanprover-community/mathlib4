@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.CategoryTheory.Sites.JointlySurjective
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 
+set_option doc.verso false
+
 /-!
 # Site defined by a morphism property
 

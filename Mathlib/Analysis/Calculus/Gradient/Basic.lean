@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso false
+
 /-!
 # Gradient
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Indicator
 public import Mathlib.Data.Finsupp.Defs
 
+set_option doc.verso false
+
 /-!
 # Finitely supported functions on exactly one point
 

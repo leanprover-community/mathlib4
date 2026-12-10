@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 import Mathlib.Combinatorics.Pigeonhole
 
+set_option doc.verso false
+
 /-!
 # Conservative systems
 

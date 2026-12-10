@@ -20,6 +20,8 @@ public import Mathlib.Tactic.NormNum.Ineq
 
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 
+set_option doc.verso false
+
 /-!
 # Sign of a permutation
 

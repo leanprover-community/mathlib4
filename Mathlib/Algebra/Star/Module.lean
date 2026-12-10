@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso false
+
 /-!
 # The star operation, bundled as a star-linear equiv
 

@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Ring
 
 import all Init.Data.Repr  -- for exposing `toDigitsCore`
 
+set_option doc.verso false
+
 /-!
 # Digits of a natural number
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
+set_option doc.verso false
+
 /-!
 # Selmer groups of fraction fields of Dedekind domains
 

@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Lift
 
 import Mathlib.Data.Option.Basic
 
+set_option doc.verso false
+
 /-!
 # `WithBot`, `WithTop`
 

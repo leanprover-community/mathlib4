@@ -12,6 +12,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Topology.MetricSpace.Bilipschitz
 
+set_option doc.verso false
+
 /-! # Constructions of Hilbert C⋆-modules
 
 In this file we define the following constructions of `CStarModule`s where `A` denotes a C⋆-algebra.

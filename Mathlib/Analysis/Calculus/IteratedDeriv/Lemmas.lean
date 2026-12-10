@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
+set_option doc.verso false
+
 /-!
 # One-dimensional iterated derivatives
 

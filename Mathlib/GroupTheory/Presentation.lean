@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
 public import Mathlib.GroupTheory.Generators
 
+set_option doc.verso false
+
 /-!
 # Group presentations as data
 

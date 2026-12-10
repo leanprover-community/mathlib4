@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.AlgebraicTopology.SimplicialSet.CategoryWithFibrations
 
+set_option doc.verso false
+
 /-!
 # Kan complexes
 

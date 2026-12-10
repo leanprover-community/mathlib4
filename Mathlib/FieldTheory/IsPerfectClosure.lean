@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.PerfectClosure
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
+set_option doc.verso false
+
 /-!
 # `IsPerfectClosure` predicate
 

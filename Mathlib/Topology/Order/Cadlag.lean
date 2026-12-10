@@ -11,6 +11,8 @@ public import Mathlib.Topology.Order.LeftRightLim
 
 import Mathlib.Topology.MetricSpace.Bounded
 
+set_option doc.verso false
+
 /-! # Càdlàg functions
 
 This file defines *càdlàg functions*, i.e. right-continuous functions with left limits. These

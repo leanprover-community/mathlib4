@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
 
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
+set_option doc.verso false
+
 /-!
 # Irreducibility of Selmer Polynomials
 

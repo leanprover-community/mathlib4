@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # Idempotents in topological semigroups
 

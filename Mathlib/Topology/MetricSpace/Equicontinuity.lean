@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso false
+
 /-!
 # Equicontinuity in metric spaces
 

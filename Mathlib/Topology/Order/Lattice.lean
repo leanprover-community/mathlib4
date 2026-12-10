@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso false
+
 /-!
 # Topological lattices
 

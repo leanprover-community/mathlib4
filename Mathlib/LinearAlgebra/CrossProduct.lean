@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso false
+
 /-!
 # Cross products
 

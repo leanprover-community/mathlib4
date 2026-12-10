@@ -11,6 +11,8 @@ import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 import Mathlib.RingTheory.Smooth.Pi
 import Mathlib.RingTheory.Unramified.Pi
 
+set_option doc.verso false
+
 /-!
 # Formal-étaleness of finite products of rings
 

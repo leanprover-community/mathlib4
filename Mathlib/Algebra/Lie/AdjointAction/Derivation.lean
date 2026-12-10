@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Derivation.Basic
 
+set_option doc.verso false
+
 /-!
 # Adjoint action of a Lie algebra on itself
 

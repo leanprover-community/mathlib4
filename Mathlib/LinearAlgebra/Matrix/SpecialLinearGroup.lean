@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso false
+
 /-!
 # The Special Linear group $SL(n, R)$
 

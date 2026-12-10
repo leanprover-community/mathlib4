@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 
+set_option doc.verso false
+
 /-!
 # The set of Fredholm operators is open, and the index is locally constant
 

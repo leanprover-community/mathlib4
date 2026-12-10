@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Indization.ParallelPair
 
 import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
 
+set_option doc.verso false
+
 /-!
 # Equalizers of ind-objects
 

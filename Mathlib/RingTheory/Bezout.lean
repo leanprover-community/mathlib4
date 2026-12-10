@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso false
+
 /-!
 # Bézout rings
 

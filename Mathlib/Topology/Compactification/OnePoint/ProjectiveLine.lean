@@ -11,6 +11,8 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 import Mathlib.Algebra.QuadraticDiscriminant
 
+set_option doc.verso false
+
 /-!
 # One-point compactification and projectivization
 

@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.MeasureTheory.Covering.Besicovitch
 
+set_option doc.verso false
+
 /-!
 # The trapezoidal rule
 

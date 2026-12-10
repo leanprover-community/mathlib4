@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Iso
 
+set_option doc.verso false
+
 /-!
 # Conjugate morphisms by isomorphisms
 

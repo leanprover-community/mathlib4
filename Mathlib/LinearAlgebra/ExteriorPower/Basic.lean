@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Presentation.Basic
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
 
+set_option doc.verso false
+
 /-!
 # Exterior powers
 

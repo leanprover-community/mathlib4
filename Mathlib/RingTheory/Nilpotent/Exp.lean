@@ -12,6 +12,8 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso false
+
 /-!
 # Exponential map on algebras
 

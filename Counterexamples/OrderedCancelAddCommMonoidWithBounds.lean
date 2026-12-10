@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Order.BoundedOrder.Lattice
 
+set_option doc.verso false
+
 /-!
 # Do not combine `IsOrderedCancelAddMonoid` with `BoundedOrder`
 

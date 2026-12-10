@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Prime
 
+set_option doc.verso false
+
 /-!
 # Prime spectrum of a commutative (semi)ring as a type
 

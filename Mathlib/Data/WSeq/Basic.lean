@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Seq.Basic
 
+set_option doc.verso false
+
 /-!
 # Partially defined possibly infinite lists
 

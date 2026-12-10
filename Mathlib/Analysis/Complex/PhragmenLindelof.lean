@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Complex.AbsMax
 
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
+set_option doc.verso false
+
 /-!
 # Phragmen-Lindelöf principle
 

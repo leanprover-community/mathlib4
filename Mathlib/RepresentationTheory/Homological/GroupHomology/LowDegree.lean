@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
+set_option doc.verso false
+
 /-!
 # The low-degree homology of a `k`-linear `G`-representation
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for finite measures
 

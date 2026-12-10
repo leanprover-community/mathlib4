@@ -12,6 +12,8 @@ import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Order.Interval.Set.Pi
 
+set_option doc.verso false
+
 /-!
 # Parallelepipeds
 

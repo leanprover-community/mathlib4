@@ -9,6 +9,8 @@ public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Order.Atoms
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
+set_option doc.verso false
+
 /-!
 # Chains of divisors
 

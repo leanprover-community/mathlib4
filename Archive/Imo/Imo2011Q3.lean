@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-!
 # IMO 2011 Q3
 

@@ -17,6 +17,8 @@ public import Mathlib.Tactic.Spread
 
 import Mathlib.Order.Notation
 
+set_option doc.verso false
+
 /-!
 # Basic definitions about `≤` and `<`
 

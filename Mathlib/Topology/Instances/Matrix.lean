@@ -14,6 +14,8 @@ public import Mathlib.Topology.Algebra.Star
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
+set_option doc.verso false
+
 /-!
 # Topological properties of matrices
 

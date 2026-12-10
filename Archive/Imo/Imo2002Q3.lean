@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso false
+
 /-!
 # IMO 2002 Q3
 

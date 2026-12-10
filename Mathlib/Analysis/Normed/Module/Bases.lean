@@ -15,6 +15,8 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso false
+
 /-!
 # Schauder Bases and Generalized Bases
 

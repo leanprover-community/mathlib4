@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.GroupTheory.Congruence.Defs
 
+set_option doc.verso false
+
 /-!
 # Congruence relations on rings
 

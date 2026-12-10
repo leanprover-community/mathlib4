@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 
+set_option doc.verso false
+
 /-!
 # Alternative constructor for points
 

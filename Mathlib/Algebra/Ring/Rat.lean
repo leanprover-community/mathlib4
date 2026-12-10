@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Rat.Defs
 
+set_option doc.verso false
+
 /-!
 # The rational numbers are a commutative ring
 

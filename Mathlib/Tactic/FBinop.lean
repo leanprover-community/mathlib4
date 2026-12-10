@@ -9,6 +9,8 @@ public meta import Lean.Elab.App
 public meta import Lean.Elab.BuiltinNotation
 public import Mathlib.Tactic.ToExpr
 
+set_option doc.verso false
+
 /-! # Elaborator for functorial binary operators
 
 `fbinop% f x y` elaborates `f x y` for `x : S α` and `y : S' β`, taking into account

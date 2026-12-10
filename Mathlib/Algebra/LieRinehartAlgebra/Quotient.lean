@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.StrictIdeal
 
+set_option doc.verso false
+
 /-!
 # Quotients of Lie-Rinehart algebras by strict Lie-Rinehart ideals
 

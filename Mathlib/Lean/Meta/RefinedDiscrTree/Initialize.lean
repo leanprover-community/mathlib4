@@ -10,6 +10,8 @@ public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 
 import Lean.Meta.CompletionName
 
+set_option doc.verso false
+
 /-!
 # Constructing a RefinedDiscrTree
 

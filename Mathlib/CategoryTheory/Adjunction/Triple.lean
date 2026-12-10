@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monad.Adjunction
 
 import Mathlib.CategoryTheory.Adjunction.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoint triples
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso false
+
 /-!
 # Derivations into Square-Zero Ideals
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.ExteriorPower.BilinForm
 
 import Mathlib.LinearAlgebra.ExteriorPower.Orientation
 
+set_option doc.verso false
+
 /-!
 # Hodge star on exterior powers
 

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Span.Basic
 
 import Mathlib.Algebra.Group.Graph
 
+set_option doc.verso false
+
 /-! # Products of modules
 
 This file defines constructors for linear maps whose domains or codomains are products.

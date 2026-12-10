@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.PFunctor.Univariate.M
 
+set_option doc.verso false
+
 /-!
 # Quotients of Polynomial Functors
 

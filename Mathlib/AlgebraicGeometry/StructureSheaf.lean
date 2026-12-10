@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+set_option doc.verso false
+
 /-!
 # The structure sheaf on `PrimeSpectrum R`.
 

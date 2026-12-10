@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso false
+
 /-!
 # Norm for (finite) ring extensions
 

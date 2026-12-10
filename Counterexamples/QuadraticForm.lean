@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
+set_option doc.verso false
+
 /-!
 # `QuadraticForm R M` and `Subtype LinearMap.IsSymm` are distinct notions in characteristic 2
 

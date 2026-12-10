@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Data.Fintype.Defs
 import Mathlib.LinearAlgebra.Matrix.Defs
 
+set_option doc.verso false
+
 /-!
 # Row echelon forms
 

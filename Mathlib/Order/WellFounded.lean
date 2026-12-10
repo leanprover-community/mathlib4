@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso false
+
 /-!
 # Well-founded relations
 

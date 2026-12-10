@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 public import Mathlib.Topology.Algebra.StarSubalgebra
 
+set_option doc.verso false
+
 /-! # Classes of C⋆-algebras
 
 This file defines classes for complex C⋆-algebras. These are (unital or non-unital, commutative or

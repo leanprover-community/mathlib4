@@ -10,6 +10,8 @@ public import Mathlib.Control.Basic
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.FreeGroup.Basic
 
+set_option doc.verso false
+
 /-!
 # Free abelian groups
 

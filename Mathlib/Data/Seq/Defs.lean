@@ -11,6 +11,8 @@ public import Mathlib.Data.Option.NAry
 public import Mathlib.Data.Seq.Computation
 public import Mathlib.Data.Subtype
 
+set_option doc.verso false
+
 /-!
 # Possibly infinite lists
 

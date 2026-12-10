@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.RingTheory.MvPowerSeries.Basic  -- shake: keep (tactic dependency)
 
+set_option doc.verso false
+
 /-!
 # The `name_power_vars` command
 

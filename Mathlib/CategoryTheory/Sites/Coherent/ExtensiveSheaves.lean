@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Sites.Coherent.Basic
 
 import Mathlib.CategoryTheory.Sites.Preserves
 
+set_option doc.verso false
+
 /-!
 # Sheaves for the extensive topology
 

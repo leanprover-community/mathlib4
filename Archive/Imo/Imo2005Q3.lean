@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # IMO 2005 Q3
 

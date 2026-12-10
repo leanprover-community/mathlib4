@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Ordinal
 
+set_option doc.verso false
+
 /-!
 # Veblen hierarchy
 

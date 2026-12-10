@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 
+set_option doc.verso false
+
 /-! # The derived category of an abelian category
 
 In this file, we construct the derived category `DerivedCategory C` of an

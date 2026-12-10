@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.NatFib
 public import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso false
+
 /-!
 # The golden ratio and its conjugate
 

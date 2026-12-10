@@ -10,6 +10,8 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Inseparable
 public import Mathlib.Topology.Piecewise
 
+set_option doc.verso false
+
 /-!
 # Separation properties of topological spaces
 

@@ -11,6 +11,8 @@ public import Mathlib.Order.Closure
 
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso false
+
 /-!
 # First-Order Substructures
 

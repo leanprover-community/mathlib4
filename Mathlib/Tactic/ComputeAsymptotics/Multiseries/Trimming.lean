@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
 
+set_option doc.verso false
+
 /-!
 # Trimming of multiseries
 

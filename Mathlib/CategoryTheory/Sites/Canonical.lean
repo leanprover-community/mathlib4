@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
+set_option doc.verso false
+
 /-!
 # The canonical topology on a category
 

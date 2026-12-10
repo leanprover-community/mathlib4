@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Process.Adapted
 
+set_option doc.verso false
+
 /-!
 # Predictable σ-algebra
 

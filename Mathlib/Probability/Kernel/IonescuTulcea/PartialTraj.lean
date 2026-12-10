@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict
 public import Mathlib.Probability.Kernel.Composition.Prod
 public import Mathlib.Probability.Kernel.IonescuTulcea.Maps
 
+set_option doc.verso false
+
 /-!
 # Consecutive composition of kernels
 

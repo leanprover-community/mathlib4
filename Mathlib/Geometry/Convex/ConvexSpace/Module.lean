@@ -13,6 +13,8 @@ public import Mathlib.Tactic.NormNum.Basic
 
 import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso false
+
 /-!
 # Modules are convex spaces
 

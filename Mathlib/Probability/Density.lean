@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Probability.Independence.Basic
 
+set_option doc.verso false
+
 /-!
 # Probability density function
 

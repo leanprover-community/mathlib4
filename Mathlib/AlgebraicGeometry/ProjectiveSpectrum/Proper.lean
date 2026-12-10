@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso false
+
 /-!
 # Properness of `Proj A`
 

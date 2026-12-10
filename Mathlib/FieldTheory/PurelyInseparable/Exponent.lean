@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
+set_option doc.verso false
+
 /-!
 # The exponent of purely inseparable extensions
 

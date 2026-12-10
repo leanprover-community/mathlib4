@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
+set_option doc.verso false
+
 /-!
 # Coherence tactic for bicategories
 

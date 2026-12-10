@@ -17,6 +17,8 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso false
+
 /-!
 # Rank of matrices
 

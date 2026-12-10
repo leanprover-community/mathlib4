@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso false
+
 /-!
 # Finite-dimensional vector spaces
 

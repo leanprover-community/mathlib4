@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Interval.Set.Basic
 
+set_option doc.verso false
+
 /-!
 # Interval properties in linear orders
 

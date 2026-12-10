@@ -12,6 +12,8 @@ public import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Combinatorics.Pigeonhole
 
+set_option doc.verso false
+
 /-!
 # Behrend's bound on Roth numbers
 

@@ -15,6 +15,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso false
+
 /-! # Functions and measures of temperate growth -/
 
 @[expose] public section

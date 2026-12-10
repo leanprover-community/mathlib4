@@ -9,6 +9,8 @@ public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso false
+
 /-!
 # Von Neumann Boundedness
 

@@ -8,6 +8,8 @@ module
 public meta import Aesop
 public import Mathlib.Order.Heyting.Basic
 
+set_option doc.verso false
+
 /-!
 # (Generalized) Boolean algebras
 

@@ -14,6 +14,8 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
+set_option doc.verso false
+
 /-!
 # Number field discriminant
 

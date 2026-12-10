@@ -12,6 +12,8 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso false
+
 /-!
 # Liouville's theorem
 

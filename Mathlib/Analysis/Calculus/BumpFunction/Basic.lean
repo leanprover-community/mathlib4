@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso false
+
 /-!
 # Infinitely smooth "bump" functions
 

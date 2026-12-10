@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Category.CompHaus.EffectiveEpi
 
+set_option doc.verso false
+
 /-!
 # Condensed Objects
 

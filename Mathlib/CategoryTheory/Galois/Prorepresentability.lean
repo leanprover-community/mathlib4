@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 
+set_option doc.verso false
+
 /-!
 # Pro-Representability of fiber functors
 

@@ -13,6 +13,8 @@ public import Mathlib.Topology.UniformSpace.Equiv
 
 import Mathlib.Topology.Algebra.UniformRing  -- shake: keep (used in `example` only)
 
+set_option doc.verso false
+
 /-!
 # Adic topology
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Function
 
+set_option doc.verso false
+
 /-!
 # Relations holding pairwise
 

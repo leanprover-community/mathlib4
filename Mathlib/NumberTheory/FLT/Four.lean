@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.PythagoreanTriples
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Fermat's Last Theorem for the case n = 4
 

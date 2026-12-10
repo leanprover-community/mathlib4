@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Orthogonal
 
+set_option doc.verso false
+
 /-!
 # Ordering star projections in star-ordered rings
 

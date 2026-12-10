@@ -8,6 +8,8 @@ module
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # ω-limits
 

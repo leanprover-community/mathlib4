@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Dilation
 
+set_option doc.verso false
+
 /-!
 # Dilation equivalence
 

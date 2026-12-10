@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.LocallyCartesianClosed.Over
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso false
+
 /-!
 # The section functor as a right adjoint to the toOver functor
 

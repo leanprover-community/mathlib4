@@ -12,6 +12,8 @@ public import Mathlib.Order.Partition.Equipartition
 import Mathlib.Data.Nat.Cast.Order.Field
 import Mathlib.SetTheory.Cardinal.Order
 
+set_option doc.verso false
+
 /-!
 # Graph uniformity and uniform partitions
 

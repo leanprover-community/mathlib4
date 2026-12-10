@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Comma.CardinalArrow
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
+set_option doc.verso false
+
 /-! # κ-filtered category
 
 If `κ` is a regular cardinal, we introduce the notion of `κ`-filtered

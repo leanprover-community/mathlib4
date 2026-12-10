@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Data.Set.Piecewise
 
+set_option doc.verso false
+
 /-!
 # Indicator function
 

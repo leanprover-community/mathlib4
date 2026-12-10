@@ -11,6 +11,8 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 import Mathlib.Topology.Order.LiminfLimsup
 
+set_option doc.verso false
+
 /-!
 # Compatibility of algebraic operations with metric space structures
 

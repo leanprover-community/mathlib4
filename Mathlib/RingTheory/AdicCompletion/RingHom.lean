@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 
+set_option doc.verso false
+
 /-!
 # Lift of ring homomorphisms to adic completions
 

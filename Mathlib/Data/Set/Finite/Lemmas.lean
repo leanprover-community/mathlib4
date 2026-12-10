@@ -11,6 +11,8 @@ public import Mathlib.Logic.Embedding.Set
 
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso false
+
 /-!
 # Lemmas on finiteness of sets
 

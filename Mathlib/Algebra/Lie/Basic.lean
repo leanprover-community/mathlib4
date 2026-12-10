@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso false
+
 /-!
 # Lie algebras
 

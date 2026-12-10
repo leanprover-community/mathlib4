@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
+set_option doc.verso false
+
 /-!
 # Internal projectivity
 

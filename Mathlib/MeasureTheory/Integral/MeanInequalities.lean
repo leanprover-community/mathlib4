@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
+set_option doc.verso false
+
 /-!
 # Mean value inequalities for integrals
 

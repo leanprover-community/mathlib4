@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 
+set_option doc.verso false
+
 /-! # Limits in categories of presheaves of modules
 
 In this file, it is shown that under suitable assumptions,

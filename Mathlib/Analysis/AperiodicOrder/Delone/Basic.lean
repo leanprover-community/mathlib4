@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Cover
 
+set_option doc.verso false
+
 /-!
 # Delone sets
 

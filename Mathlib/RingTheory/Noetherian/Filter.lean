@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.RingTheory.Noetherian.Defs
 
+set_option doc.verso false
+
 /-!
 # Noetherian modules and finiteness of chains
 

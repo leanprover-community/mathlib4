@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
+set_option doc.verso false
+
 /-! # Metric connections
 
 This file defines connections on a Riemannian vector bundle which are compatible with the ambient

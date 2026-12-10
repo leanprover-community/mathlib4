@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.RingTheory.TotallySplit
 
+set_option doc.verso false
+
 /-!
 # Category of finite étale `R`-algebras
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Oplax
 
+set_option doc.verso false
+
 /-!
 # Strong transformations of pseudofunctors
 

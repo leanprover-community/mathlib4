@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso false
+
 /-!
 # Additive energy
 

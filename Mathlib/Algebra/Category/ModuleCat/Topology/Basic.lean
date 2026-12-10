@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso false
+
 /-!
 # The category `TopModuleCat R` of topological modules
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso false
+
 /-!
 # Orthogonal
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Group.PiLex
 public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Algebra.Polynomial.Reverse
 
+set_option doc.verso false
+
 /-!
 # Floors and ceils aren't preserved under ordered ring homomorphisms
 

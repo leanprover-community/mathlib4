@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Hom.BoundedLattice
 
+set_option doc.verso false
+
 /-!
 # Complete lattice homomorphisms
 

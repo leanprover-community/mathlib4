@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
+set_option doc.verso false
+
 /-!
 # Conditionally complete lattices and finite sets.
 -/

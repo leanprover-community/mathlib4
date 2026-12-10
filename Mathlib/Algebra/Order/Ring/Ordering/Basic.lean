@@ -12,6 +12,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Ring orderings
 

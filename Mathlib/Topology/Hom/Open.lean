@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso false
+
 /-!
 # Continuous open maps
 

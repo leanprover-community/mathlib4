@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Convolution product on Hopf algebra maps
 

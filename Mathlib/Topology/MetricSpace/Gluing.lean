@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Isometry
 
 import Mathlib.Order.ConditionallyCompleteLattice.Group
 
+set_option doc.verso false
+
 /-!
 # Metric space gluing
 

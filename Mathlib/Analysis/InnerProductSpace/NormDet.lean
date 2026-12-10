@@ -12,6 +12,8 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
+set_option doc.verso false
+
 /-!
 # Norm determinant of a linear map
 

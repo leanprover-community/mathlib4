@@ -14,6 +14,8 @@ import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.Topology.Algebra.Valued.ValuedField
 
+set_option doc.verso false
+
 /-!
 # Function fields
 

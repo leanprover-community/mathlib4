@@ -13,6 +13,8 @@ public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 import Mathlib.Tactic.Peel
 
+set_option doc.verso false
+
 /-!
 # p-adic numbers
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso false
+
 /-!
 # The roots of cubic and quartic polynomials
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso false
+
 /-!
 # Local extrema of functions on topological spaces
 

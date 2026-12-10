@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
 import Mathlib.Tactic.Ring.NamePolyVars
 
+set_option doc.verso false
+
 /-!
 # Weierstrass equations and the nonsingular condition in Jacobian coordinates
 

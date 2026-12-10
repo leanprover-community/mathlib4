@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Multiset.ZeroCons
 
+set_option doc.verso false
+
 /-!
 # Basic results on multisets
 -/

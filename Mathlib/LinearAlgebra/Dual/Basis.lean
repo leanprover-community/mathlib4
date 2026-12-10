@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dual.Defs
 
+set_option doc.verso false
+
 /-!
 # Bases of dual vector spaces
 

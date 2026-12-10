@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.RingHom.OpenImmersion
 
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso false
+
 /-!
 # Local isomorphisms
 

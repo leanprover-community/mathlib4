@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 public import Mathlib.LinearAlgebra.Alternating.Curry
 
+set_option doc.verso false
+
 /-!
 # Currying continuous alternating forms
 

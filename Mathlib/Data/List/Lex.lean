@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Order.RelClasses
 
+set_option doc.verso false
+
 /-!
 # Lexicographic ordering of lists.
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso false
+
 /-!
 # Equivalence relations
 

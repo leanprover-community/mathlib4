@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.RingHomProperties
 
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso false
+
 /-!
 # Local properties of commutative rings
 

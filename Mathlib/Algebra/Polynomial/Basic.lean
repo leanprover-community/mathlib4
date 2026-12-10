@@ -13,6 +13,8 @@ public import Mathlib.Data.Finset.Sort
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso false
+
 /-!
 # Theory of univariate polynomials
 

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 
+set_option doc.verso false
+
 /-!
 # Segments in vector spaces
 

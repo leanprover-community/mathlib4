@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
+set_option doc.verso false
+
 /-! # Pullbacks of `C^n` vector bundles
 
 This file defines pullbacks of `C^n` vector bundles over a manifold.

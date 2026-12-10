@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
+set_option doc.verso false
+
 /-!
 # Diagonalizable Hopf algebras
 

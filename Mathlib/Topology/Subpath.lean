@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 import Batteries.Data.Fin.Fold
 
+set_option doc.verso false
+
 /-!
 # Subpaths and concatenation of paths
 

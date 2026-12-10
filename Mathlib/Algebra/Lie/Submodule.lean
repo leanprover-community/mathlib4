@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Subalgebra
 
+set_option doc.verso false
+
 /-!
 # Lie submodules of a Lie algebra
 

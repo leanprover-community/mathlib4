@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 public import Mathlib.CategoryTheory.Sites.Plus
 
+set_option doc.verso false
+
 /-!
 # Sheafification
 

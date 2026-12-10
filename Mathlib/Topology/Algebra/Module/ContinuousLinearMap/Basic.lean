@@ -18,6 +18,8 @@ public import Mathlib.Topology.Algebra.Module.Basic
 
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso false
+
 /-!
 # Continuous linear maps
 

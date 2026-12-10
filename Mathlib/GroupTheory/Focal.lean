@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.Transfer
 
 import Mathlib.GroupTheory.Abelianization.Defs
 
+set_option doc.verso false
+
 /-!
 # Focal Subgroup Theorem
 

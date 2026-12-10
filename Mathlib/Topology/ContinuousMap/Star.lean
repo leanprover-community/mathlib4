@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso false
+
 /-!
 # Star structures on continuous maps.
 -/

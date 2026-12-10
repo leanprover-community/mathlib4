@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
+set_option doc.verso false
+
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.

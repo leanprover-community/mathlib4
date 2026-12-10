@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Convex.Set
 
+set_option doc.verso false
+
 /-!
 # Star-convex sets
 

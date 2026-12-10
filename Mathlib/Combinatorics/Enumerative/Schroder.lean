@@ -18,6 +18,8 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.NormNum.Pow
 
+set_option doc.verso false
+
 /-!
 # Schröder numbers
 

@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso false
+
 /-!
 # Essentially of finite type algebras
 

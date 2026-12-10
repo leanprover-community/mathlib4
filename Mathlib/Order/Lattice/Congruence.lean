@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Hom.Lattice
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso false
+
 /-!
 # Lattice Congruences
 

@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
+set_option doc.verso false
+
 /-!
 # (Local) homeomorphism between a normed space and a ball
 

@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.Perm.Option
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso false
+
 /-!
 # Permutations of `Fin n`
 -/

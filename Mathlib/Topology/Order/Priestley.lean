@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso false
+
 /-!
 # Priestley spaces
 

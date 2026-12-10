@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 
+set_option doc.verso false
+
 /-!
 # σ-algebra of sets invariant under a self-map
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Limits.Cones
 
+set_option doc.verso false
+
 /-!
 # Limits and colimits
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Push
 
+set_option doc.verso false
+
 /-! # Contrapose
 
 The `contrapose` tactic transforms the goal into its contrapositive when that goal is an

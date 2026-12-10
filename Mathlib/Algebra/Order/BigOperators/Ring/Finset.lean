@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Big operators on a finset in ordered rings
 

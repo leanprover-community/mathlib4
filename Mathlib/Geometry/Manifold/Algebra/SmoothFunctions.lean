@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 
+set_option doc.verso false
+
 /-!
 # Algebraic structures over `C^n` functions
 

@@ -13,6 +13,8 @@ public import Mathlib.Data.Set.SymmDiff
 
 import Batteries.Tactic.SeqFocus
 
+set_option doc.verso false
+
 /-!
 # Images and preimages of sets
 

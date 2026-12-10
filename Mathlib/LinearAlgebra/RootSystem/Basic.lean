@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 
+set_option doc.verso false
+
 /-!
 # Root data and root systems
 

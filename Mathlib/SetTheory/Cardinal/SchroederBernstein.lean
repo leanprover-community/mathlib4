@@ -10,9 +10,6 @@ public import Mathlib.Order.Zorn
 
 import Mathlib.Data.Set.Piecewise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schröder-Bernstein theorem, well-ordering of cardinals
 

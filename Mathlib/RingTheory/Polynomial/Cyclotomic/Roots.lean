@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Minpoly
 
+set_option doc.verso false
+
 /-!
 # Roots of cyclotomic polynomials.
 

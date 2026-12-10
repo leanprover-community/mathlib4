@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Nonunits
 public import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso false
+
 /-!
 # Spectrum of an element in an algebra
 

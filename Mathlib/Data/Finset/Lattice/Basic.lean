@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.FinsetOps
 
+set_option doc.verso false
+
 /-!
 # Lattice structure on finite sets
 

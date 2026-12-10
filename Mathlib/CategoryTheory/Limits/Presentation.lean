@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso false
+
 /-!
 # (Co)limit presentations
 

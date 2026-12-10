@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+set_option doc.verso false
+
 /-!
 # Pushouts in `Type`
 

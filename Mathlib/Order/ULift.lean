@@ -8,6 +8,8 @@ module
 public import Mathlib.Logic.Function.ULift
 public import Mathlib.Order.Basic
 
+set_option doc.verso false
+
 /-! # Ordered structures on `ULift.{v} α`
 
 Once these basic instances are setup, the instances of more complex typeclasses should live next to

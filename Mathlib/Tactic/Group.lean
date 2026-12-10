@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Commutator  -- shake: keep (tactic dependenc
 public import Mathlib.Algebra.Order.Sub.Basic  -- shake: keep (tactic dependency)
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # `group` tactic
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
+set_option doc.verso false
+
 /-!
 # Constructions related to weakly initial objects
 

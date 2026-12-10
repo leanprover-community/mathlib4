@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
+set_option doc.verso false
+
 /-!
 # circleMap
 

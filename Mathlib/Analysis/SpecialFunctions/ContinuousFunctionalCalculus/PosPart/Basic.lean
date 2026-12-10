@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique
 public import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
+set_option doc.verso false
+
 /-! # The positive (and negative) parts of a selfadjoint element in a C⋆-algebra
 
 This file defines the positive and negative parts of a selfadjoint element in a C⋆-algebra via

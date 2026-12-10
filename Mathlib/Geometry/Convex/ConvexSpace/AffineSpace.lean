@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 
+set_option doc.verso false
+
 /-!
 # Affine spaces are convex spaces
 

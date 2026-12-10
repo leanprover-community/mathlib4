@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Preorder.Chain
 
+set_option doc.verso false
+
 /-!
 # Hausdorff's maximality principle
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 
+set_option doc.verso false
+
 /-!
 # A linear map which is locally an embedding is an embedding
 

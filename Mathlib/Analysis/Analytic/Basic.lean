@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 
+set_option doc.verso false
+
 /-!
 # Analytic functions
 

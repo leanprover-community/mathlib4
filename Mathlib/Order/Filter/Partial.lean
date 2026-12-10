@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.PFun
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso false
+
 /-!
 # `Tendsto` for relations and partial functions
 

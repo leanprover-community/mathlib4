@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
+set_option doc.verso false
+
 /-!
 # Additive Functors
 

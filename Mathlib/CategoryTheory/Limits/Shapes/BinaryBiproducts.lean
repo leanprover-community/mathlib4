@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 
+set_option doc.verso false
+
 /-!
 # Binary biproducts
 

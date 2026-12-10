@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+set_option doc.verso false
+
 /-!
 # Dominant rational maps
 

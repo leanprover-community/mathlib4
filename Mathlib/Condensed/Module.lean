@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Adjunction
 public import Mathlib.Condensed.Basic
 
+set_option doc.verso false
+
 /-!
 # Condensed `R`-modules
 

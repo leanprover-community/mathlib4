@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso false
+
 /-!
 # Partial sums of geometric series in an ordered ring
 

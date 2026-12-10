@@ -14,6 +14,8 @@ public import Mathlib.Order.UpperLower.Principal
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Order.ZornAtoms
 
+set_option doc.verso false
+
 /-!
 # Order ideals, cofinal sets, and the Rasiowa–Sikorski lemma
 

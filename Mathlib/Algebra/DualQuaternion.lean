@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Quaternion
 
+set_option doc.verso false
+
 /-!
 # Dual quaternions
 

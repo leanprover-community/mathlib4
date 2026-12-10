@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Subring.Pointwise
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso false
+
 /-!
 # Valuation subrings of a field
 

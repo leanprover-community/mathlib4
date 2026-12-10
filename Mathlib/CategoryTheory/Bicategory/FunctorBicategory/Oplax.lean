@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Oplax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bicategories of oplax functors
 

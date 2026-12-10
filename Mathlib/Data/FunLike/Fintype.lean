@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso false
+
 /-!
 # Finiteness of `DFunLike` types
 

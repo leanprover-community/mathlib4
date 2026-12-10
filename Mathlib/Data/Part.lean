@@ -9,6 +9,8 @@ public meta import Aesop
 public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Tactic.ToAdditive
 
+set_option doc.verso false
+
 /-!
 # Partial values of a type
 

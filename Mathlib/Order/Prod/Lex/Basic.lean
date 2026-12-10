@@ -11,6 +11,8 @@ public import Mathlib.Order.Lattice
 public import Mathlib.Order.Lex
 public import Mathlib.Tactic.Tauto
 
+set_option doc.verso false
+
 /-!
 # Lexicographic order
 

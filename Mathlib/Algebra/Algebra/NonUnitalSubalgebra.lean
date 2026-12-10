@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso false
+
 /-!
 # Non-unital Subalgebras over Commutative Semirings
 

@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Euclidean.PerpBisector
 
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+set_option doc.verso false
+
 /-!
 # Orthogonal projection in affine spaces
 

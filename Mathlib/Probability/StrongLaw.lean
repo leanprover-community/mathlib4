@@ -13,6 +13,8 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.FloorPow
 import Mathlib.Probability.Independence.Integrable
 
+set_option doc.verso false
+
 /-!
 # The strong law of large numbers
 

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso false
+
 /-!
 # The integers are a ring
 

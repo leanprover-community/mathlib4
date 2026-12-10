@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary
 
+set_option doc.verso false
+
 /-!
 # Strict pseudofunctors
 

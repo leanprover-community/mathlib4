@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Units.Equiv
 
 import Mathlib.Algebra.Group.Commute.Units
 
+set_option doc.verso false
+
 /-!
 # More lemmas about irreducible elements
 -/

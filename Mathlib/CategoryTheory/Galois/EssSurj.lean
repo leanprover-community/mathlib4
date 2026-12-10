@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Galois.Full
 public import Mathlib.CategoryTheory.Galois.Topology
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso false
+
 /-!
 # Essential surjectivity of fiber functors
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Basic.ENNReal.Action
 public import Mathlib.Topology.MetricSpace.Algebra
 
+set_option doc.verso false
+
 /-!
 # Lemmas for `IsBoundedSMul` over normed additive groups
 

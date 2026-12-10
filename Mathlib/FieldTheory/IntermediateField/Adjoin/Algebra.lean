@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.EssentialFiniteness
 
 import Mathlib.RingTheory.Adjoin.Singleton
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining Elements to Fields
 

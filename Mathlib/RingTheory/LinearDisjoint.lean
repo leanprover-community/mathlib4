@@ -19,6 +19,8 @@ import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.RingTheory.Adjoin.Dimension
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
+set_option doc.verso false
+
 /-!
 # Linearly disjoint subalgebras
 

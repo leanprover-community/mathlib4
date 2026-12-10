@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Homomorphisms of `R`-algebras
 

@@ -10,6 +10,8 @@ public import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Order.PiLex
 
+set_option doc.verso false
+
 /-!
 # "Bubble sort" induction
 

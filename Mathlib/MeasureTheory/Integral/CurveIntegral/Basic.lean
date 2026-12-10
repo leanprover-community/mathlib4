@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.Field.Pointwise
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Shift
 
+set_option doc.verso false
+
 /-!
 # Integral of a 1-form along a path
 

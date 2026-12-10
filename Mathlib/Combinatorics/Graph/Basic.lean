@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
+set_option doc.verso false
+
 /-!
 # Multigraphs
 

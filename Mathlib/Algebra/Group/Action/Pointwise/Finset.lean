@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 
+set_option doc.verso false
+
 /-!
 # Pointwise actions of finsets
 -/

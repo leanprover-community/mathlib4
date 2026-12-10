@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso false
+
 /-!
 # Nilpotent elements
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
 
+set_option doc.verso false
+
 /-!
 # Well-formed bases
 

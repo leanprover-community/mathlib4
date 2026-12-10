@@ -9,6 +9,8 @@ public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso false
+
 /-!
 # The complete lattice structure on `UpperSet`/`LowerSet`
 

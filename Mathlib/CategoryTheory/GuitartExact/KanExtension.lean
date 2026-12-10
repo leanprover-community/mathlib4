@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.GuitartExact.Basic
 
+set_option doc.verso false
+
 /-!
 # Guitart exact squares and Kan extensions
 

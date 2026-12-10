@@ -14,6 +14,8 @@ public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Order.Directed
 
+set_option doc.verso false
+
 /-!
 # Basic lemmas on finite sets
 

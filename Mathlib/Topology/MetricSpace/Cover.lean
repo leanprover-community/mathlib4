@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.MetricSeparated
 public import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso false
+
 /-!
 # Covers in a metric space
 

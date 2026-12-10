@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.GradedObject.Trifunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The associator for actions of bifunctors on graded objects
 

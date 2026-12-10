@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
+set_option doc.verso false
+
 /-!
 # Fundamental sequences
 

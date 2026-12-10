@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Commute.Defs
 
+set_option doc.verso false
+
 /-!
 # Units (i.e., invertible elements) of a monoid
 

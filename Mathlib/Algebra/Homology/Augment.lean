@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.Single
 
+set_option doc.verso false
+
 /-!
 # Augmentation and truncation of `ℕ`-indexed (co)chain complexes.
 -/

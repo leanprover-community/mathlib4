@@ -8,6 +8,8 @@ module
 public meta import Lean.Util.Trace
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Explode command: datatypes
 

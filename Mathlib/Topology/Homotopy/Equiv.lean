@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 
+set_option doc.verso false
+
 /-!
 # Homotopy equivalences between topological spaces
 

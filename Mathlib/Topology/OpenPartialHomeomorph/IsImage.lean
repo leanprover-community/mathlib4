@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso false
+
 /-!
 # Partial homeomorphisms: Images of sets
 

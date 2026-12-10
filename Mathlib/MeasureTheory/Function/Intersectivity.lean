@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Average
 
+set_option doc.verso false
+
 /-!
 # Bergelson's intersectivity lemma
 

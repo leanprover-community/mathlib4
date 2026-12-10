@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Squarefree.Basic
 
 import Mathlib.Algebra.Order.Group.Finset
 
+set_option doc.verso false
+
 /-!
 # Radical of an element of a unique factorization normalization monoid
 

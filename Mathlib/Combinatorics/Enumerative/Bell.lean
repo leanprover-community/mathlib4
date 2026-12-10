@@ -9,6 +9,8 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
 
+set_option doc.verso false
+
 /-! # Bell numbers for multisets
 
 For `n : ℕ`, the `n`th Bell number is the number of partitions of a set of cardinality `n`.

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
+set_option doc.verso false
+
 /-!
 # The Fréchet derivative: congruence properties
 

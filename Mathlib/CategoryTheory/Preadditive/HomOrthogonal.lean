@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
 import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+set_option doc.verso false
+
 /-!
 # Hom orthogonal families.
 

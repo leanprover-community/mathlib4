@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Finite
 
+set_option doc.verso false
+
 /-!
 # Subcomplexes
 

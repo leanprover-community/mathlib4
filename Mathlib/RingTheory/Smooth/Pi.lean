@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Smooth.Basic
 
+set_option doc.verso false
+
 /-!
 # Formal-smoothness of finite products of rings
 

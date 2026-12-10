@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Shift.CommShift
 
+set_option doc.verso false
+
 /-! # Sequences of functors from a category equipped with a shift
 
 Let `F : C ⥤ A` be a functor from a category `C` that is equipped with a

@@ -8,6 +8,8 @@ module -- shake: keep-all
 public import Mathlib.NumberTheory.RamificationInertia.Inertia
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 
+set_option doc.verso false
+
 /-!
 # Ramification index and inertia degree
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.QuotSMulTop
 
+set_option doc.verso false
+
 /-!
 # Lemmas about the `IsSMulRegular` Predicate
 

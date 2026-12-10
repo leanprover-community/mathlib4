@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.LSeries.Convergence
 import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso false
+
 /-!
 # Differentiability and derivatives of L-series
 

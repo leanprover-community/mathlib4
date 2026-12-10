@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Units.Basic
 
+set_option doc.verso false
+
 /-!
 # Divisibility and units
 

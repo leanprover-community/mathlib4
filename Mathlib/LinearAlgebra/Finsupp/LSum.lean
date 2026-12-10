@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.LinearMap
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 
+set_option doc.verso false
+
 /-!
 # Sums as a linear map
 

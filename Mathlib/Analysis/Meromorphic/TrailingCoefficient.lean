@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
+set_option doc.verso false
+
 /-!
 # The Trailing Coefficient of a Meromorphic Function
 

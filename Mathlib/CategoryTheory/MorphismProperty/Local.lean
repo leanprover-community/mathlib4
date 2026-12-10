@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
+set_option doc.verso false
+
 /-!
 # Locality conditions on morphism properties
 

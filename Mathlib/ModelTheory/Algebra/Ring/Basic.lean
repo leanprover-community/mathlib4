@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.ModelTheory.Semantics
 
+set_option doc.verso false
+
 /-!
 # First-Order Language of Rings
 

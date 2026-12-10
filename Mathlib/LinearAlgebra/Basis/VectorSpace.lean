@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Field
 
 import Mathlib.LinearAlgebra.LinearPMap
 
+set_option doc.verso false
+
 /-!
 # Bases in a vector space
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso false
+
 /-!
 # Trace of a matrix
 

@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Data.Nat.Factorization.Basic
 
+set_option doc.verso false
+
 /-!
 # Factorization of Binomial Coefficients
 

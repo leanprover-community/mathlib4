@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 import Mathlib.Order.Monotone.Odd
 
+set_option doc.verso false
+
 /-!
 # Differentiability of hyperbolic trigonometric functions
 

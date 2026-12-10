@@ -13,6 +13,8 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
+set_option doc.verso false
+
 /-!
 # Flows and invariant sets
 

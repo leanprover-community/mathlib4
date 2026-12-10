@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
+set_option doc.verso false
+
 /-!
 # Implicit function theorem
 

@@ -8,6 +8,8 @@ module
 public import Archive.Examples.IfNormalization.Statement
 public import Mathlib.Data.List.AList
 
+set_option doc.verso false
+
 /-!
 # A variant of Chris Hughes' solution for the if normalization challenge.
 

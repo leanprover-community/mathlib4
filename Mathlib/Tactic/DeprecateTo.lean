@@ -10,6 +10,8 @@ public meta import Std.Time.Format
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `#deprecate to` -- a deprecation tool
 

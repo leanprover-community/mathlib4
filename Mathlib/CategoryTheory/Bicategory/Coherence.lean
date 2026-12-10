@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Free
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # The coherence theorem for bicategories
 

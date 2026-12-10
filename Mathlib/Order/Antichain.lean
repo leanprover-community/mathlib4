@@ -9,6 +9,8 @@ public import Mathlib.Order.Preorder.Chain
 
 import Mathlib.Order.Bounds.Basic
 
+set_option doc.verso false
+
 /-!
 # Antichains
 

@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Ring.Basic
 
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso false
+
 /-! # Lemmas for the `algebra` tactic.
 -/
 

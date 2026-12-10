@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso false
+
 /-!
 # Extended charts in smooth manifolds
 

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Module.Basic
 
 import Mathlib.Analysis.Asymptotics.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotic equivalence up to a constant
 

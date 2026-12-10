@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fintype.Quotient
 public import Mathlib.ModelTheory.Semantics
 
+set_option doc.verso false
+
 /-!
 # Quotients of First-Order Structures
 

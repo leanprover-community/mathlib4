@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso false
+
 /-!
 # Fréchet derivative of constant functions
 

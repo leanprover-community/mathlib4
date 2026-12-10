@@ -14,6 +14,8 @@ public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.NotNormal
 
+set_option doc.verso false
+
 /-!
 # Sorgenfrey line
 

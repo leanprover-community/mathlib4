@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.Basic
 
+set_option doc.verso false
+
 /-!
 # Teichmüller lifts
 

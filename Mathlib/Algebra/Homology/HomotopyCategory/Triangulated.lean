@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 
+set_option doc.verso false
+
 /-! # The triangulated structure on the homotopy category of complexes
 
 In this file, we show that for any additive category `C`,

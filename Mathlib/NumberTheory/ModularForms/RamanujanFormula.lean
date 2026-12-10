@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.ModularForms.Derivative
 
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
+set_option doc.verso false
+
 /-!
 # Ramanujan's formulas for derivatives of Eisenstein series
 

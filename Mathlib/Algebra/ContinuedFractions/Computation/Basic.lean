@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Basic
 public import Mathlib.Algebra.Order.Floor.Defs
 
+set_option doc.verso false
+
 /-!
 # Computable Continued Fractions
 

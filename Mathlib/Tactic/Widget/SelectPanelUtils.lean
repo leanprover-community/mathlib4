@@ -11,6 +11,8 @@ public meta import ProofWidgets.Component.MakeEditLink
 public meta import ProofWidgets.Data.Html
 public import Mathlib.Tactic.Widget.SelectInsertParamsClass
 
+set_option doc.verso false
+
 /-! # Selection panel utilities
 
 The main declaration is `mkSelectionPanelRPC` which helps creating rpc methods for widgets

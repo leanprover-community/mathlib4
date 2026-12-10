@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import Mathlib.RingTheory.Localization.Basic
 
+set_option doc.verso false
+
 /-!
 # Fraction ring / fraction field Frac(R) as localization
 

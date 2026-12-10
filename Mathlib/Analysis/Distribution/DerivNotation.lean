@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 
+set_option doc.verso false
+
 /-! # Type classes for derivatives and the Laplacian
 
 In this file we define notation type classes for line derivatives, also known as partial

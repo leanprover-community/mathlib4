@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.Order
 
 import Mathlib.Basic.Real.Basic
 
+set_option doc.verso false
+
 /-!
 # Arithmetic on `OrderType`s
 

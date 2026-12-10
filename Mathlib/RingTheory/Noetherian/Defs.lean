@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso false
+
 /-!
 # Noetherian rings and modules
 

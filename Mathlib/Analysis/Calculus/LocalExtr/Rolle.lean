@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 import Mathlib.Topology.Order.Rolle
 
+set_option doc.verso false
+
 /-!
 # Rolle's Theorem
 

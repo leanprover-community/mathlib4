@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
+set_option doc.verso false
+
 /-!
 # Wedge pairing on exterior powers
 

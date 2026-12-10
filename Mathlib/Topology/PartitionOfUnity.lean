@@ -11,6 +11,8 @@ public import Mathlib.Topology.UrysohnsLemma
 
 import Mathlib.Topology.ShrinkingLemma
 
+set_option doc.verso false
+
 /-!
 # Continuous partition of unity
 

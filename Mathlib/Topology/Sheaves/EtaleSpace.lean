@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso false
+
 /-!
 # Etale space of a presheaf
 

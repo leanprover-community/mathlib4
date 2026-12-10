@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Pairing
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
 
+set_option doc.verso false
+
 /-!
 # Helper structure in order to construct pairings
 

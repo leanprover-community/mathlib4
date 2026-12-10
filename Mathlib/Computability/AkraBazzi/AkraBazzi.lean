@@ -9,6 +9,8 @@ public import Mathlib.Computability.AkraBazzi.SumTransform
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso false
+
 /-!
 # Divide-and-conquer recurrences and the Akra-Bazzi theorem
 

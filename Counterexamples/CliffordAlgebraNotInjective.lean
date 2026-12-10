@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.Tactic.Ring.NamePolyVars
 
+set_option doc.verso false
+
 /-! # `algebraMap R (CliffordAlgebra Q)` is not always injective.
 
 A formalization of [Darij Grinberg's answer](https://mathoverflow.net/questions/60596/clifford-pbw-theorem-for-quadratic-form/87958#87958)

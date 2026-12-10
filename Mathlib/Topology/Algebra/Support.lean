@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # The topological support of a function
 

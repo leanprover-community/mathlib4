@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso false
+
 /-!
 # Convolution of functions
 

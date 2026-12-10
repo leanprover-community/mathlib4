@@ -14,6 +14,8 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.RingTheory.Nakayama
 import Mathlib.Tactic.Continuity
 
+set_option doc.verso false
+
 /-!
 # Ramification index
 

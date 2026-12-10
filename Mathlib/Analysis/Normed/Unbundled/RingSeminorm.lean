@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso false
+
 /-!
 # Seminorms and norms on rings
 

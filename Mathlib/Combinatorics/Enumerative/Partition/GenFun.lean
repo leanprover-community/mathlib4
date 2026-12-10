@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 
+set_option doc.verso false
+
 /-!
 # Generating functions for partitions
 

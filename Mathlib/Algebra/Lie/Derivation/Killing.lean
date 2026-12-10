@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.AdjointAction.Derivation
 public import Mathlib.Algebra.Lie.Killing
 
+set_option doc.verso false
+
 /-!
 # Derivations of finite-dimensional Killing Lie algebras
 

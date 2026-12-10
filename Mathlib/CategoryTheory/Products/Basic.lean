@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.Functor.Const
 public import Mathlib.Data.Prod.Basic
 
+set_option doc.verso false
+
 /-!
 # Cartesian products of categories
 

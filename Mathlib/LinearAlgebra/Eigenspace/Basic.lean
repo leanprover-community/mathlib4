@@ -13,6 +13,8 @@ import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Tactic.Peel
 
+set_option doc.verso false
+
 /-!
 # Eigenvectors and eigenvalues
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.PFilter
 
+set_option doc.verso false
+
 /-!
 # Prime ideals
 

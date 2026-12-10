@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
+set_option doc.verso false
+
 /-!
 # functors between categories of sheaves
 

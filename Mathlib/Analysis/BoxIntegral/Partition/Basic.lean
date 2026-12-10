@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Box.Basic
 
+set_option doc.verso false
+
 /-!
 # Partitions of rectangular boxes in `ℝⁿ`
 

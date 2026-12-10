@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Group.Basic
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Order.Interval.Set.Basic
 
+set_option doc.verso false
+
 /-! # Lemmas about arithmetic operations and intervals -/
 
 public section

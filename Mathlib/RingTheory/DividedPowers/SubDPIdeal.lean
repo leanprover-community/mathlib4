@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso false
+
 /-! # Sub-divided power-ideals
 
 Let `A` be a commutative (semi)ring and let `I` be an ideal of `A` with a divided power

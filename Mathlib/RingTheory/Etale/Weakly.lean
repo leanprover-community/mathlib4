@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Smooth.Flat
 
+set_option doc.verso false
+
 /-!
 # Weakly étale algebras
 

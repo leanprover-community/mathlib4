@@ -12,6 +12,8 @@ public import Mathlib.Tactic.FunProp.Attr
 import Mathlib.Order.Bounds.Image
 import Mathlib.Tactic.ToFun
 
+set_option doc.verso false
+
 /-!
 # Scott continuity
 

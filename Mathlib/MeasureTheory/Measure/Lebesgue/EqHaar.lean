@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso false
+
 /-!
 # Relationship between the Haar and Lebesgue measures
 

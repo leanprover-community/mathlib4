@@ -14,6 +14,8 @@ public import Mathlib.Order.Nat
 
 import Mathlib.Algebra.Group.Commute.Basic
 
+set_option doc.verso false
+
 /-!
 # Casts for Rational Numbers
 

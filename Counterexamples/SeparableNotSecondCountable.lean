@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Real.Cardinality
 
+set_option doc.verso false
+
 /-!
 # Example of a linear order which is a separable space but is not a second countable topology
 

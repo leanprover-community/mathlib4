@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Nontriviality.Core
 
 import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
 
+set_option doc.verso false
+
 /-!
 # Atoms, Coatoms, and Simple Lattices
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso false
+
 /-!
 # Adjoints of fully faithful functors
 

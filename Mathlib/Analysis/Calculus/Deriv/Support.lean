@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
+set_option doc.verso false
+
 /-!
 # Support of the derivative of a function
 

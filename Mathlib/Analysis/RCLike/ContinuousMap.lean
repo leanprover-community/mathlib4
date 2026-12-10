@@ -11,6 +11,8 @@ public import Mathlib.Topology.ContinuousMap.Ordered
 
 import Mathlib.Topology.ContinuousMap.Units
 
+set_option doc.verso false
+
 /-! # Mapping `C(X, ℝ)` to `C(X, 𝕜)` and back
 
 This file contains the definitions for `ContinuousMap.realToRCLike` and

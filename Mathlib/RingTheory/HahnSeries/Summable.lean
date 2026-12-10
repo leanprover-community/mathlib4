@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Ring.Action.Rat
 public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
+set_option doc.verso false
+
 /-!
 # Summable families of Hahn Series
 

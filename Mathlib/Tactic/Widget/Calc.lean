@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 
 meta import ProofWidgets.Component.Basic
 
+set_option doc.verso false
+
 /-! # Calc widget
 
 This file redefines the `calc` tactic so that it displays a widget panel allowing to create

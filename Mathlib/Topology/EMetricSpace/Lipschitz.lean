@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Topology.EMetricSpace.Diam
 
+set_option doc.verso false
+
 /-!
 # Lipschitz continuous functions
 

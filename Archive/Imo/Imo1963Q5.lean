@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
+set_option doc.verso false
+
 /-!
 # IMO 1963 Q5
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Dynamics.BirkhoffSum.Basic
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso false
+
 /-!
 # Birkhoff average
 

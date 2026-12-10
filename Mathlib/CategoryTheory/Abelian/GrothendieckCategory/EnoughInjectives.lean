@@ -17,6 +17,8 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms
 import Mathlib.CategoryTheory.Preadditive.Injective.LiftingProperties
 import Mathlib.CategoryTheory.Subobject.HasCardinalLT
 
+set_option doc.verso false
+
 /-!
 # Grothendieck abelian categories have enough injectives
 

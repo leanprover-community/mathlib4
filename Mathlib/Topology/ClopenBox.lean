@@ -10,6 +10,8 @@ public import Mathlib.Topology.Sets.Closeds
 
 import Mathlib.Topology.Compactness.Bases
 
+set_option doc.verso false
+
 /-!
 # Clopen subsets in Cartesian products
 

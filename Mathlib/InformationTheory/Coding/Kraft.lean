@@ -12,6 +12,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso false
+
 /-!
 # Kraft's Inequality
 

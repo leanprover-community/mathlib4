@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi
 
+set_option doc.verso false
+
 /-!
 # Real powers defined via the continuous functional calculus
 

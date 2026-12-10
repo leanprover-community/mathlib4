@@ -13,6 +13,8 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
+set_option doc.verso false
+
 /-!
 # Bernstein polynomials
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.PropInstances
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso false
+
 /-!
 # Basic properties of sets
 

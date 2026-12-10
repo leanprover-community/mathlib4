@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 
+set_option doc.verso false
+
 /-!
 # Lemmas for calculating the degree of univariate polynomials
 

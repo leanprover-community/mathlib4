@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
+set_option doc.verso false
+
 /-!
 # Kernel of a linear map
 

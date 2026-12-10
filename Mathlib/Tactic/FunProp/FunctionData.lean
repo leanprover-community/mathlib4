@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.FunProp.Mor
 public import Mathlib.Tactic.FunProp.Mor
 public import Mathlib.Tactic.FunProp.ToBatteries
 
+set_option doc.verso false
+
 /-!
 # `funProp` data structure holding information about a function
 

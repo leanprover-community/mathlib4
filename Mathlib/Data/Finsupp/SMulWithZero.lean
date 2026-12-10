@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 
+set_option doc.verso false
+
 /-!
 # Scalar multiplication on `Finsupp`
 

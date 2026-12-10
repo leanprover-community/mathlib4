@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 public import Mathlib.Algebra.Group.End
 
+set_option doc.verso false
+
 /-!
 # Disjoint permutations
 

@@ -13,6 +13,8 @@ public import Mathlib.Tactic.OfNat
 
 import Mathlib.Data.Nat.Basic
 
+set_option doc.verso false
+
 /-!
 # Basic operations on the integers
 

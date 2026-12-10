@@ -17,6 +17,8 @@ public import Mathlib.Tactic.TFAE
 import Mathlib.Order.Interval.Set.OrderIso
 import Mathlib.Order.OrderIsoNat
 
+set_option doc.verso false
+
 /-!
 # Compactness properties for complete lattices
 

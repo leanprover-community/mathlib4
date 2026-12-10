@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso false
+
 /-!
 # Degree-sum formula and handshaking lemma
 

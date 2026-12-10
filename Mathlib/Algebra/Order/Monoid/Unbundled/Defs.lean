@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Order.Monotone.Defs
 
+set_option doc.verso false
+
 /-!
 # Covariants and contravariants
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 
+set_option doc.verso false
+
 /-!
 # Local properties of sheaves
 

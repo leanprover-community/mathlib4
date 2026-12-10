@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso false
+
 /-!
 # Bounded order homomorphisms
 

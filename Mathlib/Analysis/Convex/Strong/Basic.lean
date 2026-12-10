@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.Uniform.Function
 
+set_option doc.verso false
+
 /-!
 # Strongly convex functions
 

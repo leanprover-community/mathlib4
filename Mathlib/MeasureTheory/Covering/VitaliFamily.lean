@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 
+set_option doc.verso false
+
 /-!
 # Vitali families
 

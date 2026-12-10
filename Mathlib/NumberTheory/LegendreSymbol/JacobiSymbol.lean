@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
+set_option doc.verso false
+
 /-!
 # The Jacobi Symbol
 

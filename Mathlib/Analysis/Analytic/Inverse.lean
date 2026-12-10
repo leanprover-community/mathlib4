@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Positivity
 
 import Mathlib.Analysis.Analytic.Linear
 
+set_option doc.verso false
+
 /-!
 # Inverse of analytic functions
 

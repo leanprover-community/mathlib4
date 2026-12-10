@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 import Mathlib.CategoryTheory.Products.Bifunctor
 
+set_option doc.verso false
+
 /-!
 # Filtered colimits commute with finite limits.
 

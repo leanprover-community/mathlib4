@@ -12,6 +12,8 @@ public import Mathlib.NumberTheory.RamificationInertia.Galois
 
 import Mathlib.RingTheory.Ideal.IsPrincipal
 
+set_option doc.verso false
+
 /-!
 # Class numbers of number fields
 

@@ -12,6 +12,8 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.PUnit
 import Mathlib.CategoryTheory.PUnit
 
+set_option doc.verso false
+
 /-!
 # Simply connected spaces
 

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.CategoryTheory.PEmpty
 
+set_option doc.verso false
+
 /-!
 # Initial and terminal objects in a category.
 

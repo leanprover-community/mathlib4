@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.Eval.Algebra
 
 import Mathlib.Algebra.Algebra.Basic
 
+set_option doc.verso false
+
 /-!
 # The Pochhammer polynomials
 

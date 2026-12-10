@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # 2-commutative squares of functors
 

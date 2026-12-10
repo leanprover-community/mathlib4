@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
 import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso false
+
 /-!
 # Circumcenter and circumradius
 

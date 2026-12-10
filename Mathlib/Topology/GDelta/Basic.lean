@@ -11,6 +11,8 @@ public import Mathlib.Topology.Defs.Induced
 
 import Mathlib.Topology.Constructions
 
+set_option doc.verso false
+
 /-!
 # `Gδ` sets
 

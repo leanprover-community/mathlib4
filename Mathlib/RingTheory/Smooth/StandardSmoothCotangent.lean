@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Basis.Exact
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Smooth.StandardSmooth
 
+set_option doc.verso false
+
 /-!
 # Cotangent complex of a submersive presentation
 

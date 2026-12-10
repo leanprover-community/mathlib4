@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.SetLike.Basic
 
+set_option doc.verso false
+
 /-!
 # Lattice operations agreeing with set operations
 

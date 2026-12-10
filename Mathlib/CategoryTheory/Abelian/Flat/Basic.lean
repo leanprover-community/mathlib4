@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.LeftResolution.Basic
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
+set_option doc.verso false
+
 /-!
 # Flat objects
 

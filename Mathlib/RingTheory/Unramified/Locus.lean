@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Support
 
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
+set_option doc.verso false
+
 /-!
 # Unramified locus of an algebra
 

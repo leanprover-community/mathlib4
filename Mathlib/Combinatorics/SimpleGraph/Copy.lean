@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 
+set_option doc.verso false
+
 /-!
 # Containment of graphs
 

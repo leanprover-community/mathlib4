@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.Nat.GCD.BigOperators
 public import Mathlib.Data.Nat.ModEq
 
+set_option doc.verso false
+
 /-!
 # Chinese Remainder Theorem
 

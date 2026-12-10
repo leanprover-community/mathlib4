@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso false
+
 /-!
 # Higher differentiability over `ℝ` or `ℂ`
 -/

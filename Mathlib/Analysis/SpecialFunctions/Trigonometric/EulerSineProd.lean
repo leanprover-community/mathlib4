@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.PeakFunction
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso false
+
 /-! # Euler's infinite product for the sine function
 
 This file proves the infinite product formula

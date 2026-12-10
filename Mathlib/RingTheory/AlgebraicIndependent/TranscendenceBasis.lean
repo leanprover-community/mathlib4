@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Matroid.Rank.Cardinal
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
+set_option doc.verso false
+
 /-!
 # Transcendence basis
 

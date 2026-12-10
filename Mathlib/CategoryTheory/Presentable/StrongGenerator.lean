@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsCardinalClosure
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
+set_option doc.verso false
+
 /-!
 # Locally presentable categories and strong generators
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
+set_option doc.verso false
+
 /-!
 # Smooth locus of an algebra
 

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso false
+
 /-!
 # Lie algebras of skew-adjoint endomorphisms of a bilinear form
 

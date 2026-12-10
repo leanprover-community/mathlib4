@@ -9,6 +9,8 @@ public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso false
+
 /-!
 # Characteristics of algebras
 

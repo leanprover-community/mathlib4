@@ -13,9 +13,6 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.RootSystem.Irreducible
 import Mathlib.LinearAlgebra.RootSystem.Reduced
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Realisations of Cartan Matrices
 

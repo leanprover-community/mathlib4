@@ -10,6 +10,8 @@ public import Mathlib.Analysis.LocallyConvex.Polar
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Analysis.RCLike.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Polar sets in the strong dual of a normed space
 

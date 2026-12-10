@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 
+set_option doc.verso false
+
 /-!
 # Basic properties of asymptotic relations
 

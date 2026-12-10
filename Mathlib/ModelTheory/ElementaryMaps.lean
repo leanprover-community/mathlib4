@@ -7,6 +7,8 @@ module
 
 public import Mathlib.ModelTheory.Substructures
 
+set_option doc.verso false
+
 /-!
 # Elementary Maps Between First-Order Structures
 

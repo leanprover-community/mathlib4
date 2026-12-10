@@ -14,6 +14,8 @@ public import Mathlib.Data.Fintype.Sigma
 
 import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
+set_option doc.verso false
+
 /-!
 # Constructing limits from products and equalizers.
 

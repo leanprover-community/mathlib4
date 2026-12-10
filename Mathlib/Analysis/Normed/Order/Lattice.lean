@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Group.Rat
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Order.Lattice
 
+set_option doc.verso false
+
 /-!
 # Normed lattice ordered groups
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
+set_option doc.verso false
+
 /-!
 # Coalgebras
 

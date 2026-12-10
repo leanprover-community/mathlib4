@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Smooth.Flat
 import Mathlib.RingTheory.Flat.Rank
 import Mathlib.RingTheory.TensorProduct.Pi
 
+set_option doc.verso false
+
 /-!
 # Totally split algebras
 

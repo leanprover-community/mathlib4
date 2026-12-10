@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Polynomial.Subring
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Artinian.Algebra
 
+set_option doc.verso false
+
 /-!
 # Algebraic elements and integral elements
 

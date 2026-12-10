@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 
+set_option doc.verso false
+
 /-!
 # Kähler differential module under base change
 

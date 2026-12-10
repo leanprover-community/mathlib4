@@ -13,6 +13,8 @@ import Mathlib.Data.Nat.Basic
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso false
+
 /-!
 # Basics for the Rational Numbers
 

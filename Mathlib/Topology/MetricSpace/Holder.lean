@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.NNReal
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso false
+
 /-!
 # Hölder continuous functions
 

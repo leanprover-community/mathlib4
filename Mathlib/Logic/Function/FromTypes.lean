@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso false
+
 /-! # Function types of a given heterogeneous arity
 
 This provides `Function.FromTypes`, such that `FromTypes ![α, β] τ = α → β → τ`.

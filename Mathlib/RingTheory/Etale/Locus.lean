@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Smooth.Locus
 public import Mathlib.RingTheory.Unramified.Locus
 
+set_option doc.verso false
+
 /-!
 # Etale locus of an algebra
 

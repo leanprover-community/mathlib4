@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 
+set_option doc.verso false
+
 /-!
 # Basic results on integral ideals of a number field
 

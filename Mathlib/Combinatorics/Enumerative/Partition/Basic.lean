@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Combinatorics.Enumerative.Composition
 
+set_option doc.verso false
+
 /-!
 # Partitions
 

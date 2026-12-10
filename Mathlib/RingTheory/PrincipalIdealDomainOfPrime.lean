@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Ideal.Oka
 
 import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso false
+
 /-!
 # Principal ideal domains and prime ideals
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.Filter
 
+set_option doc.verso false
+
 /-!
 # Erasing an element from a finite set
 

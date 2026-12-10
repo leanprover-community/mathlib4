@@ -13,6 +13,8 @@ public import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Order.Sub.Basic
 
+set_option doc.verso false
+
 /-!
 # Periodic points
 

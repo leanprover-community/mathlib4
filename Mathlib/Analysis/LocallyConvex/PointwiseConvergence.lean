@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
 import Mathlib.Analysis.LocallyConvex.StrongTopology
 
+set_option doc.verso false
+
 /-!
 # The topology of pointwise convergence is locally convex
 

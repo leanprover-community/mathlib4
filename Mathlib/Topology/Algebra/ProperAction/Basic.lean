@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 
 import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso false
+
 /-!
 # Proper group action
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso false
+
 /-!
 # Maximal length of chains
 

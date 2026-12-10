@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 
+set_option doc.verso false
+
 /-!
 # Simplicial homotopies of simplicial objects
 

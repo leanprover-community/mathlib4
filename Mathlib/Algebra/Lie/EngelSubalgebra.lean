@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Engel
 
+set_option doc.verso false
+
 /-!
 # Engel subalgebras
 

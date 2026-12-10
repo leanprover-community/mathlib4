@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.WSeq.Relation
 
+set_option doc.verso false
+
 /-!
 # Parallel computation
 

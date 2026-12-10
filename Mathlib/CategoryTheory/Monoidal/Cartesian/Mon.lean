@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 
 import Mathlib.Algebra.Group.IsCommutative
 
+set_option doc.verso false
+
 /-!
 # Yoneda embedding of `Mon C`
 

@@ -12,6 +12,8 @@ public import Mathlib.Order.SupClosed
 
 import Mathlib.Data.Int.Cast.Pi
 
+set_option doc.verso false
+
 /-!
 # Measurable spaces and measurable functions
 

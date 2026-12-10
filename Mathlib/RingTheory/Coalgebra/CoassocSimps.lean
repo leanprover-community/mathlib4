@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Coalgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Tactic to reassociate comultiplication in a coalgebra
 

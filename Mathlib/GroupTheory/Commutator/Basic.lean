@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 
+set_option doc.verso false
+
 /-!
 # Commutators of Subgroups
 

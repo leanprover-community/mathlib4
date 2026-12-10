@@ -9,6 +9,8 @@ public import Mathlib.Order.Partition.Finpartition
 
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso false
+
 /-!
 # Equivalence relations: partitions
 

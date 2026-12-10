@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import Mathlib.RingTheory.Coalgebra.Convolution
 
+set_option doc.verso false
+
 /-!
 # Convolution product on bialgebra homs
 

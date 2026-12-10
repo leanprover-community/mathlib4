@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso false
+
 /-!
 # Basic theory of bornology
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 public import Mathlib.CategoryTheory.Products.Basic
 
+set_option doc.verso false
+
 /-!
 # Monoidal categories
 

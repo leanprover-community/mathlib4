@@ -15,6 +15,8 @@ public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Normalize
 
+set_option doc.verso false
+
 /-!
 # String Diagram Widget
 

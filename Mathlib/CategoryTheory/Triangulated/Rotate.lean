@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Basic
 
+set_option doc.verso false
+
 /-!
 # Rotate
 

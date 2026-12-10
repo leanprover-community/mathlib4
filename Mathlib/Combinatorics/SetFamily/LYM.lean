@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Cast.Order.Ring
 
+set_option doc.verso false
+
 /-!
 # Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem
 

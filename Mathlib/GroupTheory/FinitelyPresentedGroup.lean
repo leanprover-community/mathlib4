@@ -9,6 +9,8 @@ module
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.GroupTheory.Schreier
 
+set_option doc.verso false
+
 /-!
 # Finitely Presented Groups
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Defs.Basic
 
 import Mathlib.Tactic.IrreducibleDef
 
+set_option doc.verso false
+
 /-!
 # Definitions about filters in topological spaces
 

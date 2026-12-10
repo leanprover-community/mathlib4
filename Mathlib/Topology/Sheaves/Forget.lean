@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.Sheaf
 
+set_option doc.verso false
+
 /-!
 # Checking the sheaf condition on the underlying presheaf of types.
 

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 import Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects
 
+set_option doc.verso false
+
 /-!
 # Bi-Cartesian squares
 

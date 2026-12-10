@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
+set_option doc.verso false
+
 /-!
 # Limits of `P(x) / e ^ x` for a polynomial `P`
 

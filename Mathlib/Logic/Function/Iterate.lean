@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Logic.Function.Conjugate
 
+set_option doc.verso false
+
 /-!
 # Iterations of a function
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.BooleanAlgebra
 
+set_option doc.verso false
+
 /-!
 # Disjoint indexed families of sets
 

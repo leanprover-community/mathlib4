@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Quaternion
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Basis on a quaternion-like algebra
 

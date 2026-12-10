@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Free
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Free algebras
 

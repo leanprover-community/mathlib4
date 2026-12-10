@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso false
+
 /-!
 # Actions by matrices on vectors through `*ᵥ` and `ᵥ*`, cast as `Module`s
 

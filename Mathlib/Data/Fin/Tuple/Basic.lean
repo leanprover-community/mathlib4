@@ -11,6 +11,8 @@ public import Mathlib.Order.Fin.Basic
 
 import Mathlib.Data.Set.Insert
 
+set_option doc.verso false
+
 /-!
 # Operation on tuples
 

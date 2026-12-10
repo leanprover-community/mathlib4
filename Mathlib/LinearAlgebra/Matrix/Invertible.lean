@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso false
+
 /-! # Extra lemmas about invertible matrices
 
 A few of the `Invertible` lemmas generalize to multiplication of rectangular matrices.

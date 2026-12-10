@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
+set_option doc.verso false
+
 open MulAction SubMulAction Subgroup
 
 section Jordan

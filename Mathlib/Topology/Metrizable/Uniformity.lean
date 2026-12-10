@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
+set_option doc.verso false
+
 /-!
 # Metrizable uniform spaces
 

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.ContinuousMap.Star
 public import Mathlib.Topology.UnitInterval
 
+set_option doc.verso false
+
 /-!
 # Constructions relating polynomial functions and continuous functions.
 

@@ -14,6 +14,8 @@ public import Mathlib.Tactic.MinImports
 
 meta import Lean.Elab.Command
 
+set_option doc.verso false
+
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
 

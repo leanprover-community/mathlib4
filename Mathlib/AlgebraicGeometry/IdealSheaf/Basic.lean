@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Properties
 
+set_option doc.verso false
+
 /-!
 # Ideal sheaves on schemes
 

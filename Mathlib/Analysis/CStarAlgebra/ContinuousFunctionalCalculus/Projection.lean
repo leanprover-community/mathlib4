@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnit
 
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 
+set_option doc.verso false
+
 /-! # Continuous functional calculus and projections
 
 This file collects some results related to projections, idempotents,

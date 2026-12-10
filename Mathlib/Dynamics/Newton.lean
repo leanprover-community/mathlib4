@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Newton-Raphson method
 

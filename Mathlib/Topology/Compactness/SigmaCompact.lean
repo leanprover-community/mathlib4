@@ -9,6 +9,8 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
+set_option doc.verso false
+
 /-!
 # Sigma-compactness in topological spaces
 

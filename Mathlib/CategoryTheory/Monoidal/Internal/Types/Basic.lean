@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.MonCat.Basic
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
+set_option doc.verso false
+
 /-!
 # `Mon Type u ≌ MonCat.{u}`
 

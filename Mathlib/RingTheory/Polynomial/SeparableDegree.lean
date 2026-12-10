@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Separable
 
+set_option doc.verso false
+
 /-!
 # Separable degree
 

@@ -16,6 +16,8 @@ import Mathlib.Order.Booleanisation
 import Mathlib.Order.Sublattice
 import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso false
+
 /-!
 # The four functions theorem and corollaries
 

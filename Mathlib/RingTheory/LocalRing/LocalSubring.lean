@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso false
+
 /-!
 # Local subrings of fields
 

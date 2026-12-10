@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Disintegration.Integral
 
+set_option doc.verso false
+
 /-!
 # Uniqueness of the conditional kernel
 

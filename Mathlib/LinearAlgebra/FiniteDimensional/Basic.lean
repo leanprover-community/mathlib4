@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.RingTheory.Finiteness.Lattice
 
+set_option doc.verso false
+
 /-!
 # Finite-dimensional vector spaces
 

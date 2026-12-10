@@ -10,6 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Completion
 
+set_option doc.verso false
+
 /-!
 # The GNS (Gelfand-Naimark-Segal) construction
 

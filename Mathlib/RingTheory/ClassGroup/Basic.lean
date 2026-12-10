@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 
+set_option doc.verso false
+
 /-!
 # The ideal class group
 

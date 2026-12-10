@@ -9,6 +9,8 @@ public import Mathlib.RepresentationTheory.Semisimple
 
 import Mathlib.Algebra.Group.TypeTags.Finite
 
+set_option doc.verso false
+
 /-!
 # Maschke's theorem
 

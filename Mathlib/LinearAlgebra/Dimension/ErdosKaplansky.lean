@@ -11,6 +11,8 @@ public import Mathlib.SetTheory.Cardinal.Subfield
 import Mathlib.Algebra.Field.Opposite
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso false
+
 /-!
 # Erdős-Kaplansky theorem
 

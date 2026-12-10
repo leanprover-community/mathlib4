@@ -8,6 +8,8 @@ module
 public import Mathlib.Computability.Primrec.Basic
 public import Mathlib.Logic.Encodable.Pi
 
+set_option doc.verso false
+
 /-!
 # Primitive recursive functions on Lists
 

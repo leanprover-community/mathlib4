@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Multivariate polynomials
 

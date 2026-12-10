@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
+set_option doc.verso false
+
 /-!
 # Solvable Lie algebras
 

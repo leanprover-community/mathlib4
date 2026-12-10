@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 public import Mathlib.RepresentationTheory.Rep.Res
 
+set_option doc.verso false
+
 /-!
 # Coinduced representations
 

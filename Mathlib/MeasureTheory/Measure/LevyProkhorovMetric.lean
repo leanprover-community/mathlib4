@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Portmanteau
 
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso false
+
 /-!
 # The Lévy-Prokhorov distance on spaces of finite measures and probability measures
 

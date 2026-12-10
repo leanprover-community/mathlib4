@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Triangulated.TriangleShift
 
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+set_option doc.verso false
+
 /-!
 # Pretriangulated Categories
 

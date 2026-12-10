@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Disintegration.Density
 public import Mathlib.Probability.Kernel.WithDensity
 
+set_option doc.verso false
+
 /-!
 # Radon-Nikodym derivative and Lebesgue decomposition for kernels
 

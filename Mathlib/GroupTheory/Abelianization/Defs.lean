@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Commutator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The abelianization of a group
 

@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.MeasureTheory.Covering.OneDim
 
+set_option doc.verso false
+
 /-!
 # Lebesgue Differentiation Theorem (Interval Version)
 

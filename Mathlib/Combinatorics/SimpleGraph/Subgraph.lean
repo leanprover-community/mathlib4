@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
+set_option doc.verso false
+
 /-!
 # Subgraphs of a simple graph
 

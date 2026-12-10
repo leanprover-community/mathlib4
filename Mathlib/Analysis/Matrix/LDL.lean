@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.Analysis.Matrix.PosDef
 
+set_option doc.verso false
+
 /-! # LDL decomposition
 
 This file proves the LDL-decomposition of matrices: Any positive definite matrix `S` can be

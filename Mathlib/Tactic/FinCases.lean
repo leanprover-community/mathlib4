@@ -10,6 +10,8 @@ public meta import Mathlib.Tactic.Core
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso false
+
 /-!
 # The `fin_cases` tactic.
 

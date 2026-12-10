@@ -11,6 +11,8 @@ public import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.Instances.Irrational
 import Mathlib.Topology.Metrizable.Uniformity
 
+set_option doc.verso false
+
 /-!
 # Additional lemmas about the topology on rational numbers
 

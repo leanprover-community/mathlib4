@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
+set_option doc.verso false
+
 /-!
 # One-dimensional iterated derivatives
 

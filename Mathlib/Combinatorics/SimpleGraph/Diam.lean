@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 
+set_option doc.verso false
+
 /-!
 # Diameter of a simple graph
 

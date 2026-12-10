@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso false
+
 /-!
 # Universal colimits and van Kampen colimits
 

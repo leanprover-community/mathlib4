@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso false
+
 /-!
 # Rank of various constructions
 

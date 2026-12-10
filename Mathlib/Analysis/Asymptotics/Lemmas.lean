@@ -13,6 +13,8 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 
+set_option doc.verso false
+
 /-!
 # Further basic lemmas about asymptotics
 -/

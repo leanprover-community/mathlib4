@@ -11,6 +11,8 @@ public meta import Mathlib.Lean.Meta
 public meta import Mathlib.Lean.Name
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # mk_iff_of_inductive_prop
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 
+set_option doc.verso false
+
 /-!
 # The base change of a clifford algebra
 

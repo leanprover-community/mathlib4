@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 
+set_option doc.verso false
+
 /-!
 # HomLift
 

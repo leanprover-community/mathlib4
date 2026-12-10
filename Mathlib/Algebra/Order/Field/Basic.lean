@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Lemmas about (linear) ordered (semi)fields
 -/

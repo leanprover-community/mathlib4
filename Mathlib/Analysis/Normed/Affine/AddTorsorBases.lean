@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+set_option doc.verso false
+
 /-!
 # Bases in normed affine spaces.
 

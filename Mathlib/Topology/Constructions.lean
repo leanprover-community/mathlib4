@@ -14,6 +14,8 @@ public import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Order.Filter.Curry
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso false
+
 /-!
 # Constructions of new topological spaces from old ones
 

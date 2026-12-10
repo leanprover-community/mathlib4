@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Generator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generator of Type
 

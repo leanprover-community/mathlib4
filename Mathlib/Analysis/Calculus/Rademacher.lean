@@ -12,6 +12,8 @@ import Mathlib.Analysis.BoundedVariation
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option doc.verso false
+
 /-!
 # Rademacher's theorem: a Lipschitz function is differentiable almost everywhere
 

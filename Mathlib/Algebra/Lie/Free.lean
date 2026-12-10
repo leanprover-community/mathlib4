@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.UniversalEnveloping
 public import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso false
+
 /-!
 # Free Lie algebras
 

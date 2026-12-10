@@ -9,6 +9,8 @@ public meta import Lean.Elab.Tactic.Location
 public meta import Mathlib.Lean.Expr.Basic
 public import Mathlib.Util.Tactic
 
+set_option doc.verso false
+
 /-!
 # The `rename_bvar` tactic
 

@@ -9,6 +9,8 @@ public import Mathlib.Data.List.TakeWhile
 
 import Mathlib.Data.List.Induction
 
+set_option doc.verso false
+
 /-!
 # Dropping or taking from lists on the right
 

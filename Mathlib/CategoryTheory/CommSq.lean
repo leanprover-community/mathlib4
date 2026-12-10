@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Arrow
 
+set_option doc.verso false
+
 /-!
 # Commutative squares
 

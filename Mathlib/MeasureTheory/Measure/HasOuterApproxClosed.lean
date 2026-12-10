@@ -10,6 +10,8 @@ public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso false
+
 /-!
 # Spaces where indicators of closed sets have decreasing approximations by continuous functions
 

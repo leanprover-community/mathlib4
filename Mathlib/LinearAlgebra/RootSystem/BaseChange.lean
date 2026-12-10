@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 
+set_option doc.verso false
+
 /-!
 # Base change for root pairings
 

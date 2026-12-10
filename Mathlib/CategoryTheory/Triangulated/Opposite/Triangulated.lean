@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 
+set_option doc.verso false
+
 /-!
 # The opposite of a triangulated category is triangulated
 

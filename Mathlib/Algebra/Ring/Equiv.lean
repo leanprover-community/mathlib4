@@ -15,6 +15,8 @@ public import Mathlib.Util.Delaborators
 import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Tactic.DSimpPercent
 
+set_option doc.verso false
+
 /-!
 # (Semi)ring equivs
 

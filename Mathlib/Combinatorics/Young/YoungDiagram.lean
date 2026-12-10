@@ -11,6 +11,8 @@ public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Young diagrams
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 
+set_option doc.verso false
+
 /-!
 # Pullback and pushout squares
 

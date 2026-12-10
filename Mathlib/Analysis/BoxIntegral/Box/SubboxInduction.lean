@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Box.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso false
+
 /-!
 # Induction on subboxes
 

@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso false
+
 /-!
 # Topological complements of submodules
 

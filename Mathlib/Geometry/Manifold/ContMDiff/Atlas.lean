@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
+set_option doc.verso false
+
 /-!
 # Smoothness of charts and local structomorphisms
 

@@ -12,6 +12,8 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
+set_option doc.verso false
+
 /-!
 # Sum of iterated derivatives
 

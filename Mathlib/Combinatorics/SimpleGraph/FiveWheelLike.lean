@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-!
 # Five-wheel like graphs
 

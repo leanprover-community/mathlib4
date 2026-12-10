@@ -9,6 +9,8 @@ public import Mathlib.Analysis.ODE.PicardLindelof
 
 import Mathlib.Analysis.ODE.Gronwall
 
+set_option doc.verso false
+
 /-!
 # Existence and uniqueness of solutions to ODEs
 

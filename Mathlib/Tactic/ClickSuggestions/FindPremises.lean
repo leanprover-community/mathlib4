@@ -12,6 +12,8 @@ public import Mathlib.Tactic.ClickSuggestions.ApplyAt
 public import Mathlib.Tactic.ClickSuggestions.GRewrite
 public import Mathlib.Tactic.ClickSuggestions.Rewrite
 
+set_option doc.verso false
+
 /-!
 # Generating a shortlist of candidate lemmas for suggestions
 

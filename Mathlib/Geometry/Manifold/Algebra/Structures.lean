@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
+set_option doc.verso false
+
 /-!
 # `C^n` structures
 

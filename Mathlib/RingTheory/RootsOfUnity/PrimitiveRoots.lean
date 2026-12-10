@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 
 import Mathlib.Algebra.Group.TypeTags.Finite
 
+set_option doc.verso false
+
 /-!
 # Primitive roots of unity
 

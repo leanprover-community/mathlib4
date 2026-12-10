@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Degree
 public import Mathlib.Algebra.MvPolynomial.Rename
 
+set_option doc.verso false
+
 /-!
 # Degrees of polynomials
 

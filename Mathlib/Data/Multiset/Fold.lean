@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Multiset.Dedup
 
+set_option doc.verso false
+
 /-!
 # The fold operation for a commutative associative operation over a multiset.
 -/

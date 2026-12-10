@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Filtered.Final
 
 import Mathlib.CategoryTheory.Comma.StructuredArrow.CommaMap
 
+set_option doc.verso false
+
 /-!
 # Finality of Projections in Comma Categories
 

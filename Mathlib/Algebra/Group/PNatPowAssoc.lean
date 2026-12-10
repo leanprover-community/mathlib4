@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.PNat.Basic
 
+set_option doc.verso false
+
 /-!
 # Typeclasses for power-associative structures
 

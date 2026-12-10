@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
+set_option doc.verso false
+
 /-!
 # The Grothendieck and CoGrothendieck constructions
 

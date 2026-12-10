@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Pi
 public import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # Fintype instances for pi types
 -/

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Semigroup
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Logic.Relation
 
+set_option doc.verso false
+
 /-!
 # Shapes of homological complexes
 

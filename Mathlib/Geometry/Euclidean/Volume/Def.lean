@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Euclidean.Altitude
 
+set_option doc.verso false
+
 /-!
 # Volume of a simplex
 

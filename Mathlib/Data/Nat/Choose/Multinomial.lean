@@ -12,6 +12,8 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Data.Nat.Factorial.BigOperators
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
+set_option doc.verso false
+
 /-!
 # Multinomial
 

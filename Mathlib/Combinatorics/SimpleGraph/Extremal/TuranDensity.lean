@@ -13,6 +13,8 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.Bound
 import Mathlib.Topology.Instances.Real.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Turán density
 

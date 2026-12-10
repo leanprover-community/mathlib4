@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Topology.Algebra.UniformMulAction
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+set_option doc.verso false
+
 /-!
 # Algebraic facts about the topology of uniform convergence
 

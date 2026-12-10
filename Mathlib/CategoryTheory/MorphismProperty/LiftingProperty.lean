@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.Retract
 
 import Mathlib.CategoryTheory.LiftingProperties.Limits
 
+set_option doc.verso false
+
 /-!
 # Left and right lifting properties
 

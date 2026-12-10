@@ -9,6 +9,8 @@ public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
 
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
+set_option doc.verso false
+
 /-!
 # Gaussian processes
 

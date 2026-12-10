@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.Identities
 
+set_option doc.verso false
+
 /-!
 # Witt vectors over a domain
 

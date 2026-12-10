@@ -11,6 +11,8 @@ public import Mathlib.Probability.Kernel.RadonNikodym
 import Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous
 import Mathlib.Probability.Kernel.Composition.WithDensity
 
+set_option doc.verso false
+
 /-!
 # Radon-Nikodym derivative of a composition product
 

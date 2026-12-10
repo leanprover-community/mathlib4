@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.Dimension.Free
 
+set_option doc.verso false
+
 /-!
 # Exact sequences with free modules
 

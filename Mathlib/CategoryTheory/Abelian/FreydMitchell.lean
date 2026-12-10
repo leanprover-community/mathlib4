@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Indization
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.Opposite
 
+set_option doc.verso false
+
 /-!
 # The Freyd-Mitchell embedding theorem
 

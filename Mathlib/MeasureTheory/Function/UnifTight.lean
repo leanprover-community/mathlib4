@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 
+set_option doc.verso false
+
 /-!
 # Uniform tightness
 

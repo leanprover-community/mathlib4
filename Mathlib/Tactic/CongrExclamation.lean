@@ -12,6 +12,8 @@ public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Lean.Meta.CongrTheorems
 public import Mathlib.Tactic.Relation.Rfl
 
+set_option doc.verso false
+
 /-!
 # The `congr!` tactic
 

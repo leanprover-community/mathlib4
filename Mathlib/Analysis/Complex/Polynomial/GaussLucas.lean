@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Gauss-Lucas Theorem
 

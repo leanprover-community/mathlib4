@@ -9,6 +9,8 @@ public meta import Mathlib.Algebra.GroupWithZero.Nat
 public meta import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Tactic.Linarith.Datatypes
 
+set_option doc.verso false
+
 /-!
 # Parsing input expressions into linear form
 

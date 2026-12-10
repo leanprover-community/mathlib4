@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Algebra.GroupWithZero.Idempotent
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
+set_option doc.verso false
+
 /-!
 # Adjacency Matrices
 

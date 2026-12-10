@@ -12,6 +12,8 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Combinatorics.SimpleGraph.Triangle.Counting
 import Mathlib.Data.Finset.CastCard
 
+set_option doc.verso false
+
 /-!
 # Triangle removal lemma
 

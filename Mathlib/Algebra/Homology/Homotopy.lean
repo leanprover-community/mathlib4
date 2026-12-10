@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Linear
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
+set_option doc.verso false
+
 /-!
 # Chain homotopies
 

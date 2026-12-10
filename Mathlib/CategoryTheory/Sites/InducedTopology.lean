@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
+set_option doc.verso false
+
 /-!
 # Induced topologies
 

@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Tactic.Translate.Core
 
+set_option doc.verso false
+
 /-!
 # The `@[to_additive]` attribute.
 

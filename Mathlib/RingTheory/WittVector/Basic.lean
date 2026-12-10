@@ -9,6 +9,8 @@ public import Mathlib.Algebra.MvPolynomial.Counit
 public import Mathlib.Algebra.MvPolynomial.Invertible
 public import Mathlib.RingTheory.WittVector.Defs
 
+set_option doc.verso false
+
 /-!
 # Witt vectors
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+set_option doc.verso false
+
 /-!
 # Derived adjunction
 

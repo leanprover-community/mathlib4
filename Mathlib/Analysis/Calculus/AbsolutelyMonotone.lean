@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso false
+
 /-!
 # Absolutely monotone functions
 

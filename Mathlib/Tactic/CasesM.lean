@@ -8,6 +8,8 @@ module
 public meta import Lean.Elab.Tactic.Conv.Pattern
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `casesm`, `cases_type`, `constructorm` tactics
 

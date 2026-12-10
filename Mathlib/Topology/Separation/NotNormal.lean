@@ -8,6 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso false
+
 /-!
 # Not normal topological spaces
 

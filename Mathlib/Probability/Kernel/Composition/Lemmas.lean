@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
+set_option doc.verso false
+
 /-!
 # Lemmas relating different ways to compose measures and kernels
 

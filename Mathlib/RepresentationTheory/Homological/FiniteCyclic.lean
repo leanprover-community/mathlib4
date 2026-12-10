@@ -12,6 +12,8 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 
 import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso false
+
 /-!
 # Projective resolution of `k` as a trivial `k`-linear representation of a finite cyclic group
 

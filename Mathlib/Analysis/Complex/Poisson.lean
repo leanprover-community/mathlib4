@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.MeanValue
 
+set_option doc.verso false
+
 /-!
 # Poisson Integral Formula
 

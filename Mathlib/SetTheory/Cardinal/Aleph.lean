@@ -11,6 +11,8 @@ public import Mathlib.SetTheory.Cardinal.ToNat
 
 import Mathlib.SetTheory.Ordinal.Principal
 
+set_option doc.verso false
+
 /-!
 # Omega, aleph, and beth functions
 

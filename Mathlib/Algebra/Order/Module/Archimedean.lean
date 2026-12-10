@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Algebra.Order.Archimedean.Class
 public import Mathlib.Algebra.Order.Module.Basic
 
+set_option doc.verso false
+
 /-!
 # Archimedean classes for ordered module
 

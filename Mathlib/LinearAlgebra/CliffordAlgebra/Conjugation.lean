@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 
+set_option doc.verso false
+
 /-!
 # Conjugations
 

@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Ideal.Colon
 
 import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso false
+
 /-!
 # Primary submodules
 

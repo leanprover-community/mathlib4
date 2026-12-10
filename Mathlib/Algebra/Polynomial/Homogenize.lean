@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finsupp.Notation
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso false
+
 /-!
 # Homogenize a univariate polynomial
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso false
+
 /-!
 # Undirected hypergraphs
 

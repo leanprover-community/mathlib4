@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Duality for finite abelian groups
 

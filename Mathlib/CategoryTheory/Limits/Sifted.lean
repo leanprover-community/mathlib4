@@ -14,6 +14,8 @@ public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Products.Associator
 
+set_option doc.verso false
+
 /-!
 # Sifted categories
 

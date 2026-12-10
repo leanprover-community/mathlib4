@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Analysis.Normed.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Subgroups of normed (semi)groups
 

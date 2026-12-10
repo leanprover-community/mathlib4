@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation
 
+set_option doc.verso false
+
 /-!
 # Locally presentable and accessible categories
 

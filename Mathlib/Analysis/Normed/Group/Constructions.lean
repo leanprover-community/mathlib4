@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.ULift
 public import Mathlib.Analysis.Normed.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Product of normed groups and other constructions
 

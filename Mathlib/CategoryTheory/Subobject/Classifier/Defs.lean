@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Subobject.Presheaf
 
 import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
+set_option doc.verso false
+
 /-!
 # Subobject Classifier
 

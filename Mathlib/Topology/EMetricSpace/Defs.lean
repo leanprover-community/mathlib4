@@ -10,6 +10,8 @@ public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Topology.UniformSpace.Basic
 public import Mathlib.Topology.UniformSpace.OfFun
 
+set_option doc.verso false
+
 /-!
 # Extended metric spaces
 

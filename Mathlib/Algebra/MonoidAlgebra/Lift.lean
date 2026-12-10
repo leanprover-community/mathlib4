@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 
+set_option doc.verso false
+
 /-!
 # Lifting monoid algebras
 

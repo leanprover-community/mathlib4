@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 
 import Mathlib.RingTheory.LocalProperties.Reduced
 
+set_option doc.verso false
+
 /-!
 # Strongly transcendental elements
 

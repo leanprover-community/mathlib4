@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.RecursiveIn
 
+set_option doc.verso false
+
 /-!
 # Turing degrees
 

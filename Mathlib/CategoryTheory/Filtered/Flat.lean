@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Functor.Flat
 
 import Mathlib.CategoryTheory.Filtered.CostructuredArrow
 
+set_option doc.verso false
+
 /-!
 # Pulling back filteredness along representably flat functors
 

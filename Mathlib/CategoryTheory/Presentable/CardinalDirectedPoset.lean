@@ -11,6 +11,8 @@ public import Mathlib.Order.Category.PartOrdEmb
 
 import Mathlib.Order.Hom.WithTopBot
 
+set_option doc.verso false
+
 /-!
 # The κ-accessible category of κ-directed posets
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Loop
 
+set_option doc.verso false
+
 /-!
 # Matroid Deletion
 

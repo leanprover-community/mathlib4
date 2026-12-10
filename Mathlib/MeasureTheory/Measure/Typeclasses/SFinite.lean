@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
+set_option doc.verso false
+
 /-!
 # Classes for s-finite measures
 

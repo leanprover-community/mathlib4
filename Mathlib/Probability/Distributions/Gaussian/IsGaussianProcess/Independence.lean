@@ -12,6 +12,8 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Independence.Process.Basic
 
+set_option doc.verso false
+
 /-!
 # Independence of Gaussian processes
 

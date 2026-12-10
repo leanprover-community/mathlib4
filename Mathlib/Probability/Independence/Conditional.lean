@@ -10,6 +10,8 @@ public import Mathlib.Probability.Kernel.Condexp
 
 import Mathlib.Probability.Kernel.CompProdEqIff
 
+set_option doc.verso false
+
 /-!
 # Conditional Independence
 

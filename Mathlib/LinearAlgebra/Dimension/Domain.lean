@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Algebraic.Basic
 
 import Mathlib.RingTheory.Algebraic.Integral
 
+set_option doc.verso false
+
 /-!
 # Rank theorems over domains
 

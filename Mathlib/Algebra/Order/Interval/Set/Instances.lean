@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Set.Basic
 
 import Mathlib.Algebra.Ring.Regular
 
+set_option doc.verso false
+
 /-!
 # Algebraic instances for unit intervals
 

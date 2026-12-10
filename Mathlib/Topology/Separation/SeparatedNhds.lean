@@ -9,6 +9,8 @@ public import Mathlib.Topology.NhdsSet
 
 import Mathlib.Topology.Continuous
 
+set_option doc.verso false
+
 /-!
 # Separated neighbourhoods
 

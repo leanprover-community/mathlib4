@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Star.Rat
 
 import Mathlib.Algebra.HierarchyDesign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Self-adjoint, skew-adjoint and normal elements of a star additive group
 

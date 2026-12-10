@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 
+set_option doc.verso false
+
 /-!
 # Projections in C⋆-algebras
 

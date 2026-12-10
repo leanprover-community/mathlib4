@@ -11,9 +11,6 @@ public import Mathlib.Probability.Notation
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.Composition.RadonNikodym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chain rule for the Kullback-Leibler divergence
 

@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.Perm.Option
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso false
+
 /-!
 # Derangements on types
 

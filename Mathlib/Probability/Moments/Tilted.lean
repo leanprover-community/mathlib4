@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Tilted
 public import Mathlib.Probability.Moments.MGFAnalytic
 
+set_option doc.verso false
+
 /-!
 # Results relating `Measure.tilted` to `mgf` and `cgf`
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Integral.Average
 
+set_option doc.verso false
+
 /-!
 # Jensen's inequality for integrals
 

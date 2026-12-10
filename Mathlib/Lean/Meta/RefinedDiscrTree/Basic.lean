@@ -8,6 +8,8 @@ module
 public import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Basic Definitions for `RefinedDiscrTree`
 

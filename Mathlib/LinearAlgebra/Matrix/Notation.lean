@@ -9,6 +9,8 @@ public meta import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
+set_option doc.verso false
+
 /-!
 # Matrix and vector notation
 

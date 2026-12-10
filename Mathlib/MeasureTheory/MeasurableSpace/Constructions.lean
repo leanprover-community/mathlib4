@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
 
+set_option doc.verso false
+
 /-!
 # Constructions for measurable spaces and functions
 

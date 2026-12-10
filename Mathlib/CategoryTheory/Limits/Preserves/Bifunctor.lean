@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Fubini
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+set_option doc.verso false
+
 /-!
 # Preservations of limits for bifunctors
 

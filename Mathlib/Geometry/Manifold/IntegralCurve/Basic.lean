@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
+set_option doc.verso false
+
 /-!
 # Integral curves of vector fields on a manifold
 

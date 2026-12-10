@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso false
+
 /-!
 # Coverages
 

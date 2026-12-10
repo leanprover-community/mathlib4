@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Parity
 
+set_option doc.verso false
+
 /-!
 # The natural numbers form an ordered semiring
 

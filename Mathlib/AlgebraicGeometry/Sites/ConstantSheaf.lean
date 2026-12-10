@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
+set_option doc.verso false
+
 /-!
 # Sheaf of continuous maps associated to topological space
 

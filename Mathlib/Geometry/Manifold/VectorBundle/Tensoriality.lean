@@ -14,6 +14,8 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
+set_option doc.verso false
+
 /-!
 # The tensoriality criterion
 

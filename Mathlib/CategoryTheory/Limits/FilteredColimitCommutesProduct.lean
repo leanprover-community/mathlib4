@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 import Mathlib.CategoryTheory.Limits.Types.Products
 
+set_option doc.verso false
+
 /-!
 # The IPC property
 

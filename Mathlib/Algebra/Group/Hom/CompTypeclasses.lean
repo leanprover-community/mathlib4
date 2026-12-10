@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Logic.Function.CompTypeclasses
 
+set_option doc.verso false
+
 /-!
 # Propositional typeclasses on several monoid homs
 

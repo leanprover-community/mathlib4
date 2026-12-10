@@ -10,6 +10,8 @@ public import Mathlib.Topology.EMetricSpace.Defs
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso false
+
 /-!
 # Pseudo-metric spaces
 

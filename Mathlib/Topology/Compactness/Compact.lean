@@ -11,6 +11,8 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Defs.Ultrafilter
 public import Mathlib.Topology.Ultrafilter
 
+set_option doc.verso false
+
 /-!
 # Compact sets and compact spaces
 

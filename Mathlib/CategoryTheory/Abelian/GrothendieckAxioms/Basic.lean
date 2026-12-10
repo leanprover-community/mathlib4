@@ -15,6 +15,8 @@ import Mathlib.CategoryTheory.Abelian.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.Logic.Equiv.List
 
+set_option doc.verso false
+
 /-!
 # Grothendieck Axioms
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 import Mathlib.GroupTheory.ArchimedeanDensely
 
+set_option doc.verso false
+
 /-!
 # Reduction of Weierstrass curves over local fields
 

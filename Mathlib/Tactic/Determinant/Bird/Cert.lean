@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.Determinant.Bird.Meta
 public meta import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Determinant.Bird.Meta
 
+set_option doc.verso false
+
 /-!
 # Certificate-chain evaluator for `BirdDet.birdDet`
 

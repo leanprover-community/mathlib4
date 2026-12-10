@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.GaussSum
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
+set_option doc.verso false
+
 /-!
 # Quadratic characters of finite fields
 

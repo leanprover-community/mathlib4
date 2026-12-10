@@ -12,6 +12,8 @@ public import Mathlib.Data.Finset.Sym
 
 import Mathlib.Algebra.Group.Pi.Torsion
 
+set_option doc.verso false
+
 /-!
 # Antidiagonal of functions as finsets
 

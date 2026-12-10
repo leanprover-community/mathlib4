@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Height
 public import Mathlib.RingTheory.KrullDimension.Zero
 public import Mathlib.RingTheory.LocalProperties.Reduced
 
+set_option doc.verso false
+
 /-!
 # Basic properties of schemes
 

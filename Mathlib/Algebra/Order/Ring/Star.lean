@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Star.Basic
 
+set_option doc.verso false
+
 /-!
 # Commutative star-ordered rings are ordered rings
 

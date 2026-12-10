@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 
+set_option doc.verso false
+
 /-!
 # Smoothness of series
 

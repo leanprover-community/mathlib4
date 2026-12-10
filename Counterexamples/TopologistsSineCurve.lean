@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Topology.Connected.PathConnected
 
+set_option doc.verso false
+
 /-!
 # The "topologist's sine curve" is connected but not path-connected
 

@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso false
+
 /-! # Equivalence of smoothness with the basic definition for functions between vector spaces
 
 * `contMDiff_iff_contDiff`: for functions between vector spaces,

@@ -10,6 +10,8 @@ public import Mathlib.Init
 
 meta import Qq.Typ
 
+set_option doc.verso false
+
 /-!
 # Simprocs for `∃ a', ... ∧ a' = a ∧ ...` and `∀ a', ... → a' = a → ...`
 

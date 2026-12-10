@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso false
+
 /-!
 # Flat modules
 

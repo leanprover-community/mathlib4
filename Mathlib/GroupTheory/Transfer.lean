@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso false
+
 /-!
 # The Transfer Homomorphism
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 
+set_option doc.verso false
+
 /-!
 # Convex cones
 

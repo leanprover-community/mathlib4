@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Geometry.Convex.AffineMap.Defs
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 
+set_option doc.verso false
+
 /-!
 # The module of affine maps from a convex space to a module
 

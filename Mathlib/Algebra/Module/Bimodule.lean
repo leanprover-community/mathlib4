@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso false
+
 /-!
 # Bimodules
 

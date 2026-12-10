@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
+set_option doc.verso false
+
 /-!
 # Slash action on E2
 

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
+set_option doc.verso false
+
 /-!
 # Étale morphisms
 

@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # IMO 2008 Q2
 

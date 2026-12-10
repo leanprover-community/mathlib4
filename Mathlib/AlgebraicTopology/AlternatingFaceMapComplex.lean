@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Preadditive.Opposite
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 
+set_option doc.verso false
+
 /-!
 # The alternating face map complex of a simplicial object in a preadditive category
 

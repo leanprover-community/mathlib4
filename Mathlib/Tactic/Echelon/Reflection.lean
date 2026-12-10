@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Sort
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
 public import Mathlib.Tactic.Matrix.OfLists
 
+set_option doc.verso false
+
 /-!
 # Reflection certificates for the echelon decomposition
 

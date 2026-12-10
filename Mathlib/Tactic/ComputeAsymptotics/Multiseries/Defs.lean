@@ -9,6 +9,8 @@ public import Mathlib.Data.Seq.Basic
 public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
 public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized
 
+set_option doc.verso false
+
 /-!
 # Multiseries definitions
 

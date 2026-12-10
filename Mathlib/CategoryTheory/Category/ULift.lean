@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.EqToHom
 
 import Mathlib.Data.ULift
 
+set_option doc.verso false
+
 /-!
 # Basic API for ULift
 

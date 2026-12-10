@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Hom.Lex
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso false
+
 /-!
 # Initial and principal segments
 

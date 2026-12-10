@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Category.TopCat.Sphere
 
+set_option doc.verso false
+
 /-!
 # CW-complexes
 

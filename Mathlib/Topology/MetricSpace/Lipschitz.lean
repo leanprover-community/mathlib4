@@ -11,6 +11,8 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 
+set_option doc.verso false
+
 /-!
 # Lipschitz continuous functions
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Over
 
+set_option doc.verso false
+
 /-! # Lemmas about `primesOver` in quotient rings. -/
 
 public section

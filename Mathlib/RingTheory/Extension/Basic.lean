@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso false
+
 /-!
 # Extension of algebras
 

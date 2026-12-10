@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Triangulated.Basic
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 
+set_option doc.verso false
+
 /-!
 # Triangles in the opposite category of a (pre)triangulated category
 

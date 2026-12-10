@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
+set_option doc.verso false
+
 /-!  # Derivatives of parametric circle integrals
 
 In this file we restate theorems about derivatives of integrals depending on parameters for circle

@@ -10,6 +10,8 @@ public import Mathlib.Probability.Kernel.Composition.MapComap
 
 import Mathlib.Probability.Decision.Risk.Basic
 
+set_option doc.verso false
+
 /-!
 # Risk increase (or statistical information)
 

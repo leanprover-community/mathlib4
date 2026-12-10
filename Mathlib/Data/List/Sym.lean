@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
+set_option doc.verso false
+
 /-! # Unordered tuples of elements of a list
 
 Defines `List.sym` and the specialized `List.sym2` for computing lists of all unordered n-tuples

@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Module.Torsion.Free
 
 import Mathlib.Algebra.Group.PowIterate
 
+set_option doc.verso false
+
 /-!
 # Endomorphisms of a module
 

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso false
+
 /-!
 # Sesquilinear maps
 

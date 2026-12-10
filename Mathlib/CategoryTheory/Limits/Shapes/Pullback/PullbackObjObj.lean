@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Parametrized
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso false
+
 /-!
 # Leibniz Constructions
 

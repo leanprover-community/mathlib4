@@ -10,6 +10,8 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Dynamics.FixedPoints.Topology
 
+set_option doc.verso false
+
 /-!
 # Contracting maps
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso false
+
 /-!
 # Continuously differentiable functions supported in a given compact set
 

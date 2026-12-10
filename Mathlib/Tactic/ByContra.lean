@@ -8,6 +8,8 @@ module
 public import Batteries.Tactic.Init
 public import Mathlib.Tactic.Push
 
+set_option doc.verso false
+
 /-!
 # The `by_contra` tactic
 

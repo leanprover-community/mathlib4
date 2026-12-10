@@ -12,6 +12,8 @@ public import Mathlib.Topology.Category.TopCat.Opens
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso false
+
 /-!
 # Gluing Topological spaces
 

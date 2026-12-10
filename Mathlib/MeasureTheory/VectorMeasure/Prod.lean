@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 
 import Mathlib.MeasureTheory.VectorMeasure.Variation.Semivariation
 
+set_option doc.verso false
+
 /-!
 # Product of vector measures
 

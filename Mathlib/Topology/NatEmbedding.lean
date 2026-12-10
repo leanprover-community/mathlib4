@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Infinite Hausdorff topological spaces
 

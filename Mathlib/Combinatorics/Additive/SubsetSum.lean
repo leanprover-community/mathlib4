@@ -15,6 +15,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso false
+
 /-!
 # Subset sums
 

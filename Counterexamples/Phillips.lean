@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
+set_option doc.verso false
+
 /-!
 # A counterexample on Pettis integrability
 

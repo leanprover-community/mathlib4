@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 
+set_option doc.verso false
+
 /-!
 # Basic lemmas on prime factorizations
 -/

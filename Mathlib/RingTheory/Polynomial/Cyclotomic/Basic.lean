@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso false
+
 /-!
 # Cyclotomic polynomials.
 

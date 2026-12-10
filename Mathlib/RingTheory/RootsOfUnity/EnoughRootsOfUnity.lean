@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso false
+
 /-!
 # Commutative monoids with enough roots of unity
 

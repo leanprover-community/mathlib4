@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 
+set_option doc.verso false
+
 /-!
 # Reduced root pairings
 

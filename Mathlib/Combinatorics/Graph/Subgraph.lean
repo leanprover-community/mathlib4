@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Graph.Basic
 public import Mathlib.Tactic.TFAE
 
+set_option doc.verso false
+
 /-!
 # Subgraphs of multigraphs
 

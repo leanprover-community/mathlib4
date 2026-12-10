@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.KPresheaf
 
+set_option doc.verso false
+
 /-!
 # K-sheaves
 

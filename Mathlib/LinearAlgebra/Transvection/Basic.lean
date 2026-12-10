@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FixedSubmodule
 
+set_option doc.verso false
+
 /-!
 # Transvections in a module
 

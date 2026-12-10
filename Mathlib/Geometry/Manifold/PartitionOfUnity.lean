@@ -12,6 +12,8 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Topology.ShrinkingLemma
 
+set_option doc.verso false
+
 /-!
 # Smooth partition of unity
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Group  -- shake: keep
 -- tactic dependency: `addCommutatorElement_def`, `_zsmul_trick` lemmas
 
+set_option doc.verso false
+
 /-!
 # `add_group` tactic
 

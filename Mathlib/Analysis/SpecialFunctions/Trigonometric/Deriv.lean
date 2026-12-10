@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso false
+
 /-!
 # Differentiability of trigonometric functions
 

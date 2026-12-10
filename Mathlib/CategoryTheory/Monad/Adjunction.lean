@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Monad.Algebra
 
+set_option doc.verso false
+
 /-!
 # Adjunctions and (co)monads
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Hom
 
+set_option doc.verso false
+
 /-!
 # The Yoneda embedding
 

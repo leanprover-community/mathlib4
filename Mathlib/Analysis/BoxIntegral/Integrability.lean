@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso false
+
 /-!
 # McShane integrability vs Bochner integrability
 

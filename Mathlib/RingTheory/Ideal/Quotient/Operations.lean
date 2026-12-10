@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Fin
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
+set_option doc.verso false
+
 /-!
 # More operations on modules and ideals related to quotients
 

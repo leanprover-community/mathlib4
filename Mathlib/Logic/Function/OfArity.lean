@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Function.FromTypes
 
+set_option doc.verso false
+
 /-! # Function types of a given arity
 
 This provides `Function.OfArity`, such that `OfArity α β 2 = α → α → β`.

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 
 import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 
+set_option doc.verso false
+
 /-!
 # Serre classes
 

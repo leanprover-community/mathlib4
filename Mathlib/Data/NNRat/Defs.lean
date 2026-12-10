@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.GaloisConnection.Defs
 
+set_option doc.verso false
+
 /-!
 # Nonnegative rationals
 

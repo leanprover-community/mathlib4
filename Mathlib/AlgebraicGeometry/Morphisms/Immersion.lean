@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
+set_option doc.verso false
+
 /-!
 # Immersions of schemes
 

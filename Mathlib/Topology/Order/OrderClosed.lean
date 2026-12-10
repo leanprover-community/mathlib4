@@ -9,6 +9,8 @@ public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # Order-closed topologies
 

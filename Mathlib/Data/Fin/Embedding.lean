@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Logic.Embedding.Basic
 
+set_option doc.verso false
+
 /-!
 # Embeddings of `Fin n`
 

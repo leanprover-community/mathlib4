@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Independence.Conditional
 
+set_option doc.verso false
+
 /-!
 # Kolmogorov's 0-1 law
 

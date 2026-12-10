@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Factorization.LCM
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.Peel
 
+set_option doc.verso false
+
 /-!
 # Exponent of a group
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso false
+
 /-!
 # Abelian categories with enough projectives have projective resolutions
 

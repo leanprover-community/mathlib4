@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
 import Mathlib.CategoryTheory.Comma.CatCommSq
 
+set_option doc.verso false
+
 /-!
 # Resolutions for a morphism of localizers
 

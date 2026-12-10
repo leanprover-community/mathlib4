@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
 
+set_option doc.verso false
+
 /-!
 # The empty category
 

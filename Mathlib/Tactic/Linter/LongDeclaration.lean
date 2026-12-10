@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Elab.Command
 
+set_option doc.verso false
+
 /-!
 # A linter for long commands
 

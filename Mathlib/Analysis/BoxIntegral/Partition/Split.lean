@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Partition.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Split a box along one or more hyperplanes
 

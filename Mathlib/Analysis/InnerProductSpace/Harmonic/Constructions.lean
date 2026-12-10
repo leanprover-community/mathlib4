@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
+set_option doc.verso false
+
 /-!
 # Construction of Harmonic Functions
 

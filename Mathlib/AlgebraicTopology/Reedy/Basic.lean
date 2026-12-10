@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.Order.SuccPred.Basic
 
+set_option doc.verso false
+
 /-!
 # Reedy categories
 

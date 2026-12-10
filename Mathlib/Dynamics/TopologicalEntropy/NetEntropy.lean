@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 
+set_option doc.verso false
+
 /-!
 # Topological entropy via nets
 

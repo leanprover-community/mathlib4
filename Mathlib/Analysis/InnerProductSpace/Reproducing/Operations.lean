@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.Reproducing
 
+set_option doc.verso false
+
 /-!
 # Operations on RKHS
 

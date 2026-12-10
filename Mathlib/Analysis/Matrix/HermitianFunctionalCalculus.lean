@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Matrix.Spectrum
 
 import Mathlib.Topology.ContinuousMap.Units
 
+set_option doc.verso false
+
 /-!
 # Continuous Functional Calculus for Hermitian Matrices
 

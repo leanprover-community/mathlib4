@@ -9,6 +9,8 @@ public import Mathlib.Probability.Kernel.Basic
 
 import Mathlib.Tactic.Peel
 
+set_option doc.verso false
+
 /-!
 # Independence of families of sets with respect to a kernel and a measure
 

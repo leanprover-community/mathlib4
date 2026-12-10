@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 
+set_option doc.verso false
+
 /-!
 # Linear maps on inner product spaces
 

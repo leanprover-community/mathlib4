@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
 
+set_option doc.verso false
+
 /-!
 # `comap` operation on `MvPolynomial`
 

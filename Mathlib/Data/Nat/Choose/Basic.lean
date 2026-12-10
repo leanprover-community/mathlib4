@@ -9,6 +9,8 @@ module
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Monotone.Defs
 
+set_option doc.verso false
+
 /-!
 # Binomial coefficients
 

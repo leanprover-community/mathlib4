@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso false
+
 /-!
 # Operations on `Subsemigroup`s
 

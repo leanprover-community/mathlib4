@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Basic
 
+set_option doc.verso false
+
 /-!
 # Finite dimension of vector spaces
 

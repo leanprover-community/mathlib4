@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso false
+
 /-!
 # Topological Kőnig's lemma
 

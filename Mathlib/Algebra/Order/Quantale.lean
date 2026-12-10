@@ -10,6 +10,8 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Tactic.Variable
 
+set_option doc.verso false
+
 /-!
 # Theory of quantales
 

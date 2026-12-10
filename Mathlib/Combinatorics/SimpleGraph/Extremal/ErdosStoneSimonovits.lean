@@ -12,6 +12,8 @@ import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # The Erdős-Stone-Simonovits theorem
 

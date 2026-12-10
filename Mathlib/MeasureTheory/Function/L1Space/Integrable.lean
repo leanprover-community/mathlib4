@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral
 public import Mathlib.MeasureTheory.Function.LpOrder
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Integrable functions
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Grade
 public import Mathlib.Data.Finset.Sups
 
+set_option doc.verso false
+
 /-!
 # Shadows
 

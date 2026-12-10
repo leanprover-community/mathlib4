@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 import Mathlib.Algebra.Group.Units.Hom
 import Mathlib.Data.Set.Function
 
+set_option doc.verso false
+
 /-!
 # Pointwise actions of equivariant maps
 

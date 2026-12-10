@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 
+set_option doc.verso false
+
 /-!
 # Markov Kernels
 

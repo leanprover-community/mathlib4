@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso false
+
 /-!
 # Adjoint of operators on Hilbert spaces
 

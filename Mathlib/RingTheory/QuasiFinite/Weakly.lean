@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.QuasiFinite.Basic
 
+set_option doc.verso false
+
 /-!
 # Weakly Quasi-finite primes
 

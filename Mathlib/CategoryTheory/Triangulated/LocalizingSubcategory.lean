@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Triangulated.Opposite.Subcategory
 
 import Mathlib.CategoryTheory.Triangulated.Opposite.Triangulated
 
+set_option doc.verso false
+
 /-!
 # Localizing subcategories
 

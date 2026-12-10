@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.Data.Set.Image
 
+set_option doc.verso false
+
 /-!
 # Discrete categories
 

@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso false
+
 /-!
 # Integration of specific interval integrals
 

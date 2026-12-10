@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.GroupWithZero.Torsion
 
+set_option doc.verso false
+
 /-!
 # Factorization of ideals and fractional ideals of Dedekind domains
 

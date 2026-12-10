@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Monovary
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 
+set_option doc.verso false
+
 /-!
 # Chebyshev's sum inequality and Abel's inequality
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso false
+
 /-!
 # Fundamental theorem of calculus for set integrals
 

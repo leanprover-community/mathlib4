@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Square root of a real number
 

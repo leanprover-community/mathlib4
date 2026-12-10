@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Expand
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso false
+
 /-!
 # Expand power series
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso false
+
 /-!
 # Orthogonal complements of submodules
 

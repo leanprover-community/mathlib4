@@ -13,6 +13,8 @@ public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 import Mathlib.RingTheory.PowerSeries.Ideal
 
+set_option doc.verso false
+
 /-!
 # Equivalences related to power series rings
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.SpectralObject.Basic
 
 import Mathlib.CategoryTheory.Abelian.Exact
 
+set_option doc.verso false
+
 /-!
 # Kernel and cokernel of the differential of a spectral object
 

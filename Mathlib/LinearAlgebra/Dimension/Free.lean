@@ -11,6 +11,8 @@ public import Mathlib.SetTheory.Cardinal.Finsupp
 
 import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso false
+
 /-!
 # Rank of free modules
 

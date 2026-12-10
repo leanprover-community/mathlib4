@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Conversion between `AddMonoidAlgebra` and homogeneous `DirectSum`
 

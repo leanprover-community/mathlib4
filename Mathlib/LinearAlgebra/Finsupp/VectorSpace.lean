@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Finsupp.Span
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso false
+
 /-!
 # Linear structures on function with finite support `ι →₀ M`
 

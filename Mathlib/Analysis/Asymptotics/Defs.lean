@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Real
 
+set_option doc.verso false
+
 /-!
 # Asymptotics
 

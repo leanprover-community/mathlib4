@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Minpoly
 
+set_option doc.verso false
+
 /-!
 # Construction of an algebraic number that is not solvable by radicals
 

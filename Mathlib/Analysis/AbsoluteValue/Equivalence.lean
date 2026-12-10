@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Field.WithAbs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso false
+
 /-!
 # Equivalence of real-valued absolute values
 

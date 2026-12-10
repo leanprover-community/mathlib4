@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso false
+
 /-!
 # Localizations of commutative rings
 

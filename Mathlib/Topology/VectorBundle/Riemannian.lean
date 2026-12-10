@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 
+set_option doc.verso false
+
 /-! # Riemannian vector bundles
 
 Given a real vector bundle over a topological space whose fibers are all endowed with an inner

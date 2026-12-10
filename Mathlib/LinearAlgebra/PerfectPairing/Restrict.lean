@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Matrix.BaseChange
 import Mathlib.LinearAlgebra.Matrix.Basis
 
+set_option doc.verso false
+
 /-!
 # Restriction to submodules and restriction of scalars for perfect pairings.
 

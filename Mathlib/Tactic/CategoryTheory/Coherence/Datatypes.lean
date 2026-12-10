@@ -8,6 +8,8 @@ module
 public meta import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Datatypes for bicategory like structures
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.LinearDisjoint
 
 import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
 
+set_option doc.verso false
+
 /-!
 # Linearly disjoint fields
 

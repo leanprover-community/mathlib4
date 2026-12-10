@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 
+set_option doc.verso false
+
 /-!
 # Translation and scaling of integral curves
 

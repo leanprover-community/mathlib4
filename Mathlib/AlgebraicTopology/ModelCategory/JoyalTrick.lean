@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso false
+
 /-!
 # A trick by Joyal
 

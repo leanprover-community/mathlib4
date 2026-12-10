@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Order.Interval.Set.Disjoint
 
+set_option doc.verso false
+
 /-!
 # The real numbers are an Archimedean floor ring, and a conditionally complete linear order.
 -/

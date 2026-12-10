@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Trim
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
+set_option doc.verso false
+
 /-! # Functions a.e. measurable with respect to a sub-σ-algebra
 
 A function `f` verifies `AEStronglyMeasurable[m] f μ` if it is `μ`-a.e. equal to

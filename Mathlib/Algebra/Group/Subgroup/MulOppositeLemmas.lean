@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.MulOpposite
 public import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso false
+
 /-!
 # Mul-opposite subgroups
 

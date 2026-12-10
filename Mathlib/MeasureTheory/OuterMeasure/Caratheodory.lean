@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
 public import Mathlib.MeasureTheory.PiSystem
 
+set_option doc.verso false
+
 /-!
 # The Carathéodory σ-algebra of an outer measure
 

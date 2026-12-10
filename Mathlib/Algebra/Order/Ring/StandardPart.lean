@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
+set_option doc.verso false
+
 /-!
 # Standard part function
 

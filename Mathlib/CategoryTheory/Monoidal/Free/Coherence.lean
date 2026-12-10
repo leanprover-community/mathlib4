@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 
+set_option doc.verso false
+
 /-!
 # The monoidal coherence theorem
 

@@ -11,6 +11,8 @@ public meta import Lean.Elab.InfoTree.Main
 public meta import Lean.Meta.Eqns
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-! # The `@[eqns]` attribute
 
 This file provides the `eqns` attribute as a way of overriding the default equation lemmas. For

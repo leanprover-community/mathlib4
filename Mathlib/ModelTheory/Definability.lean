@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.ModelTheory.Semantics
 
+set_option doc.verso false
+
 /-!
 # Definable Sets
 

@@ -10,6 +10,8 @@ public meta import Lean.Meta.Tactic.Refl
 public meta import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Basic.IsEmpty.Defs
 
+set_option doc.verso false
+
 /-!
 # Additions to `Lean.Meta.CongrTheorems`
 -/

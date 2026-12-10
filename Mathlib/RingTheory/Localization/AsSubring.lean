@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso false
+
 /-!
 # Localizations of domains as subalgebras of the fraction field.
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
+set_option doc.verso false
+
 /-!
 # Counting walks of a given length
 

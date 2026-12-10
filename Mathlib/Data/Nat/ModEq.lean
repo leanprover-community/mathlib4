@@ -13,6 +13,8 @@ public import Mathlib.Data.Nat.GCD.Basic
 
 import Mathlib.Data.Nat.Cast.Basic
 
+set_option doc.verso false
+
 /-!
 # Congruences modulo a natural number
 

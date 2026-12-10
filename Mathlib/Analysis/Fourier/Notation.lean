@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso false
+
 /-! # Type classes for the Fourier transform
 
 In this file we define type classes for the Fourier transform and the inverse Fourier transform.

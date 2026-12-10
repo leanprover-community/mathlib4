@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Primality.Producers
 
+set_option doc.verso false
+
 /-!
 # `primality`
 

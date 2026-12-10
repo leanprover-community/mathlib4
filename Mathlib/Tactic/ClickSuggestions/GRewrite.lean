@@ -9,6 +9,8 @@ public meta import Lean.Meta.ExprLens
 public meta import Mathlib.Tactic.ClickSuggestions.Util
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
+set_option doc.verso false
+
 /-!
 # Support for `grw` suggestions in `#click_suggestions`
 -/

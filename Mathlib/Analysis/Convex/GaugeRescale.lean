@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Gauge
 
 import Mathlib.Analysis.Normed.Module.Convex
 
+set_option doc.verso false
+
 /-!
 # "Gauge rescale" homeomorphism between convex sets
 

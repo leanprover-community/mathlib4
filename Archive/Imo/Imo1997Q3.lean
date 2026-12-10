@@ -12,6 +12,8 @@ public import Mathlib.Basic.Sign.Defs
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-!
 # IMO 1997 Q3
 

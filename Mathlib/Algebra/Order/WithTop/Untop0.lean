@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.AddGroupWithTop
 public import Mathlib.Algebra.Order.Ring.WithTop
 
+set_option doc.verso false
+
 /-!
 # Conversion from WithTop to Base Type
 

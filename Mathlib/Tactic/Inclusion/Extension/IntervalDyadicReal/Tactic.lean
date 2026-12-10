@@ -13,6 +13,8 @@ public meta import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
 
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
 
+set_option doc.verso false
+
 /-!
 # The `dyadic_interval` tactic
 

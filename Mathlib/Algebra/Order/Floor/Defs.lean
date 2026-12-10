@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Ring.Cast
 
 import Mathlib.Order.Int.LeastGreatest
 
+set_option doc.verso false
+
 /-!
 # Floor and ceil
 

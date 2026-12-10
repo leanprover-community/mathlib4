@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso false
+
 /-!
 # Spectrum mapping theorem
 

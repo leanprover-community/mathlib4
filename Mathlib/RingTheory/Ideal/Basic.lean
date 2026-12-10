@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso false
+
 /-!
 # Ideals over a ring
 

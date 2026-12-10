@@ -17,6 +17,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso false
+
 /-!
 # Divisor Finsets
 

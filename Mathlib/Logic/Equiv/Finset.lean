@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Logic.Equiv.Multiset
 
+set_option doc.verso false
+
 /-!
 # `Encodable` and `Denumerable` instances for `Finset`
 -/

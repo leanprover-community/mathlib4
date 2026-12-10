@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Data.Finsupp.Option
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 
+set_option doc.verso false
+
 /-!
 # `Finsupp.linearCombination`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Order.LeftRightNhds
 
+set_option doc.verso false
+
 /-!
 # Continuity of monotone functions
 

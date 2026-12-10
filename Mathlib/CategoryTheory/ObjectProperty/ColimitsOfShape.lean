@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso false
+
 /-!
 # Objects that are colimits of objects satisfying a certain property
 

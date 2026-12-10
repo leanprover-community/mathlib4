@@ -9,6 +9,8 @@ public import Mathlib.Computability.DFA
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # Myhill–Nerode theorem
 

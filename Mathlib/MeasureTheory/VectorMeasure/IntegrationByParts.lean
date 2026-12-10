@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 
 import Mathlib.MeasureTheory.VectorMeasure.Prod
 
+set_option doc.verso false
+
 /-!
 # Integration by parts for vector measures associated to bounded variation functions
 

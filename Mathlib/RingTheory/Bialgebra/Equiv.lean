@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.RingTheory.Coalgebra.Equiv
 
+set_option doc.verso false
+
 /-!
 # Isomorphisms of `R`-bialgebras
 

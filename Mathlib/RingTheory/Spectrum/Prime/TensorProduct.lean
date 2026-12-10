@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso false
+
 /-!
 # Lemmas regarding the prime spectrum of tensor products
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.CondDistrib
 
+set_option doc.verso false
+
 /-!
 # Kernel associated with a conditional expectation
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.Valuation.Basic
 
+set_option doc.verso false
+
 /-!
 # Extending valuations to a localization
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Coeff
 
+set_option doc.verso false
+
 /-!
 # Vandermonde's identity
 

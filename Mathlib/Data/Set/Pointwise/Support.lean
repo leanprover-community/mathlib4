@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Algebra.Notation.Support
 
+set_option doc.verso false
+
 /-!
 # Support of a function composed with a scalar action
 

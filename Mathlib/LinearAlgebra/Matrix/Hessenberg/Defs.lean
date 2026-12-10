@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Order.SuccPred.Fin
 
+set_option doc.verso false
+
 /-!
 # Upper Hessenberg matrices
 

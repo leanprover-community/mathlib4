@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Int.Interval
 public import Mathlib.GroupTheory.Perm.Fin
 
+set_option doc.verso false
+
 /-!
 # IMO 2001 Q4
 

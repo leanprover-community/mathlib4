@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.GroupTheory.Congruence.Basic
 
+set_option doc.verso false
+
 /-!
 # Coproduct (free product) of two monoids or groups
 

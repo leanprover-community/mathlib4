@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
+set_option doc.verso false
+
 /-!
 # Sesquilinear form
 

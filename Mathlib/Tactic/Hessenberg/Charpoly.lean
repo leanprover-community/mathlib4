@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Array
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hessenberg.Defs
 
+set_option doc.verso false
+
 /-!
 # The characteristic polynomial recurrence for upper Hessenberg matrices
 

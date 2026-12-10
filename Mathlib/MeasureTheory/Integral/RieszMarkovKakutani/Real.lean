@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
 
 import Mathlib.Order.Interval.Set.Union
 
+set_option doc.verso false
+
 /-!
 # Riesz–Markov–Kakutani representation theorem for real-linear functionals
 

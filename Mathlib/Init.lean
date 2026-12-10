@@ -44,6 +44,8 @@ public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
 
+set_option doc.verso false
+
 /-!
 This is the root file in Mathlib: it is imported by virtually *all* Mathlib files.
 For this reason, the imports of this file are carefully curated.

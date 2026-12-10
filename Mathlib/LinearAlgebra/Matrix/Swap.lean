@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
+set_option doc.verso false
+
 /-!
 # Swap matrices
 

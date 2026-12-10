@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
 public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 
+set_option doc.verso false
+
 /-!
 # Colimit of representables
 

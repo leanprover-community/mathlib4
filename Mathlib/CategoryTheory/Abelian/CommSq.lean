@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.CommSq
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso false
+
 /-!
 # The exact sequence attached to a pushout square
 

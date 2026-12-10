@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
+set_option doc.verso false
+
 /-!
 # Laurent expansions of rational functions
 

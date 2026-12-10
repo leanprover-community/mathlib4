@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso false
+
 /-!
 # Factorized Rational Functions
 

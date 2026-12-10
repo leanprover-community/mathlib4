@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 2024 Q2
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Group.OrderIso
 
+set_option doc.verso false
+
 /-!
 # Lattice ordered groups
 

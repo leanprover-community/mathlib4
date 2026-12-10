@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Data.Nat.Prime.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 1959 Q1
 

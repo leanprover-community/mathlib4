@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso false
+
 /-!
 # Gershgorin's circle theorem
 

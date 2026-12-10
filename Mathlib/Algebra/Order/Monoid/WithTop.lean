@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 
+set_option doc.verso false
+
 /-! # Adjoining top/bottom elements to ordered monoids.
 -/
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Finiteness
 
+set_option doc.verso false
+
 /-!
 # Locality of `Algebra.FiniteType`
 

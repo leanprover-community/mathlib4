@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso false
+
 /-!
 # Theorems about membership of elements in vectors
 

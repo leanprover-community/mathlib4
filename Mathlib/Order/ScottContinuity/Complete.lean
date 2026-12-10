@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.ScottContinuity.Prod
 
+set_option doc.verso false
+
 /-!
 # Scott continuity on complete lattices
 

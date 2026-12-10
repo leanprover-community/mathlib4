@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso false
+
 /-!
 # Class numbers of global fields
 

@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.LocalProperties.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
+set_option doc.verso false
+
 /-!
 # `IsIntegrallyClosed` is a local property
 

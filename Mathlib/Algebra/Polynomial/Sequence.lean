@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Polynomial sequences
 

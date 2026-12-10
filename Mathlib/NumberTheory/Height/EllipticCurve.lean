@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.AddSubMap
 public import Mathlib.GroupTheory.Descent
 public import Mathlib.NumberTheory.Height.MvPolynomial
 
+set_option doc.verso false
+
 /-!
 # The naïve height and the approximate parallelogram law
 

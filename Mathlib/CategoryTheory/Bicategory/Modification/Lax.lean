@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Lax
 
+set_option doc.verso false
+
 /-!
 # Modifications between transformations of lax functors
 

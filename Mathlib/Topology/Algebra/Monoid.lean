@@ -11,6 +11,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 import Mathlib.Topology.Algebra.Monoid.Defs
 
+set_option doc.verso false
+
 /-!
 # Theory of topological monoids
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 import Mathlib.Topology.Order.ProjIcc
 
+set_option doc.verso false
+
 /-!
 # Inverse trigonometric functions.
 

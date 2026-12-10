@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso false
+
 /-!
 # Subobjects
 

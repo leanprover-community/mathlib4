@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
+set_option doc.verso false
+
 /-!
 # Smoothness of group schemes
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso false
+
 /-!
 # Local diffeomorphisms between manifolds
 

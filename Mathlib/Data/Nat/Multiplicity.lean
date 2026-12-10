@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Choose.Factorization
 
+set_option doc.verso false
+
 /-!
 # Natural number multiplicity
 

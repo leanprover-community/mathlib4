@@ -10,6 +10,8 @@ public import Mathlib.Probability.Martingale.BorelCantelli
 
 import Mathlib.Probability.ConditionalExpectation
 
+set_option doc.verso false
+
 /-!
 # The second Borel-Cantelli lemma
 

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
+set_option doc.verso false
+
 /-!
 # Strongly measurable and finitely strongly measurable functions
 

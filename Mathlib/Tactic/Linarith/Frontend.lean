@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Linarith.Verification
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso false
+
 /-!
 # `linarith`: solving linear arithmetic goals
 

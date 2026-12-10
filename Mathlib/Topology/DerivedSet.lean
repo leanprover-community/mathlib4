@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Peel
 public import Mathlib.Topology.Perfect
 
+set_option doc.verso false
+
 /-!
 # Derived set
 

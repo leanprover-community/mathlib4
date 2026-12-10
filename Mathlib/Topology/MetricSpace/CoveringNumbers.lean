@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Topology.MetricSpace.Cover
 
+set_option doc.verso false
+
 /-!
 # Covering numbers
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 
 import Mathlib.Analysis.Asymptotics.Theta
 
+set_option doc.verso false
+
 /-!
 # Asymptotic equivalence
 

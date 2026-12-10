@@ -9,6 +9,8 @@ public meta import Lean.Meta.Tactic.Apply
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
+set_option doc.verso false
+
 /-!
 # Coherence tactic
 

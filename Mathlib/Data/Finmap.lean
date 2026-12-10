@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Sigma
 public import Mathlib.Data.List.AList
 public import Mathlib.Data.Part
 
+set_option doc.verso false
+
 /-!
 # Finite maps over `Multiset`
 -/

@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Trace.Defs
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
+set_option doc.verso false
+
 /-!
 # Trace for (finite) ring extensions.
 

@@ -11,6 +11,8 @@ import Mathlib.Topology.Algebra.UniformField
 import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 import Mathlib.Topology.Algebra.WithZeroTopology
 
+set_option doc.verso false
+
 /-!
 # Valued fields and their completions
 

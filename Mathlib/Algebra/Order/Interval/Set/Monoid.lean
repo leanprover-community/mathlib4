@@ -11,6 +11,8 @@ public import Mathlib.Order.Interval.Set.Basic
 
 import Mathlib.Data.Set.Function
 
+set_option doc.verso false
+
 /-!
 # Images of intervals under `(+ d)`
 

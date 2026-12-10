@@ -9,6 +9,8 @@ public meta import Mathlib.Lean.Expr.Basic
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Associativity of products
 

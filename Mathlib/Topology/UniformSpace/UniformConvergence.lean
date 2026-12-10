@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
 
+set_option doc.verso false
+
 /-!
 # Uniform convergence
 

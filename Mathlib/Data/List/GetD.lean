@@ -10,6 +10,8 @@ public import Mathlib.Data.List.Defs
 
 import Mathlib.Basic.Logic.Basic
 
+set_option doc.verso false
+
 /-! # getD and getI
 
 This file provides theorems for working with the `getD` and `getI` functions. These are used to

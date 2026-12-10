@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
+set_option doc.verso false
+
 /-!
 # Locally fully faithful functors into sites
 

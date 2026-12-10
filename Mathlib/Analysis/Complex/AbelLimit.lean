@@ -11,6 +11,8 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso false
+
 /-!
 # Abel's limit theorem
 

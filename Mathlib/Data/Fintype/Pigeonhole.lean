@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.EquivFin
 
 import Mathlib.Data.Finset.Union
 
+set_option doc.verso false
+
 /-!
 # Pigeonhole principles in finite types
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Analytic.CPolynomialDef
 public import Mathlib.Combinatorics.Enumerative.Composition
 
+set_option doc.verso false
+
 /-!
 # Composition of analytic functions
 

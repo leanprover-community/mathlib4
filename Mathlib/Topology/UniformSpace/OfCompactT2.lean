@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso false
+
 /-!
 # Compact separated uniform spaces
 

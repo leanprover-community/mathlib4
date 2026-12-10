@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.BinaryRec
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.Push.Attr
 
+set_option doc.verso false
+
 /-!
 # Monoids
 

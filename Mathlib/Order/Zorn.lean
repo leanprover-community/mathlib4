@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.CompleteLattice.Chain
 public import Mathlib.Order.Minimal
 
+set_option doc.verso false
+
 /-!
 # Zorn's lemmas
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso false
+
 /-!
 # Equivalence relations
 

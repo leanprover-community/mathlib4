@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.PSub
 public import Mathlib.Data.Tree.Basic
 public import Mathlib.Order.Compare
 
+set_option doc.verso false
+
 /-!
 # Ordered sets
 
@@ -61,6 +63,7 @@ Ported from Haskell's `Data.Set`.
 
 ordered map, ordered set, data structure
 -/
+set_option linter.style.longFile 1700
 
 @[expose] public section
 

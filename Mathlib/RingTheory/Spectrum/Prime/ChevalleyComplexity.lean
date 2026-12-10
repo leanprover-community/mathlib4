@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Polynomial
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.DFinsupp.WellFounded
 
+set_option doc.verso false
+
 /-!
 # Chevalley's theorem with complexity bound
 

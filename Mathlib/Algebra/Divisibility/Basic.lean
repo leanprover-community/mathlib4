@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Common
 
 import Batteries.Tactic.SeqFocus
 
+set_option doc.verso false
+
 /-!
 # Divisibility
 

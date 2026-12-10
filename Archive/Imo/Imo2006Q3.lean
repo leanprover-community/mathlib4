@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso false
+
 /-!
 # IMO 2006 Q3
 

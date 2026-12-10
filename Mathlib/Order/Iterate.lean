@@ -8,6 +8,8 @@ module
 public meta import Aesop
 public import Mathlib.Order.Monotone.Basic
 
+set_option doc.verso false
+
 /-!
 # Inequalities on iterates
 

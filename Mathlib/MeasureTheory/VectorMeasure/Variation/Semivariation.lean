@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso false
+
 /-!
 # The semivariation of a vector measure
 

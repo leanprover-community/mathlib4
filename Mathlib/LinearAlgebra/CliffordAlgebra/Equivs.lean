@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso false
+
 /-!
 # Other constructions isomorphic to Clifford Algebras
 

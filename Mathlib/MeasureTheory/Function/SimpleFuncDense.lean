@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 
+set_option doc.verso false
+
 /-!
 # Density of simple functions
 

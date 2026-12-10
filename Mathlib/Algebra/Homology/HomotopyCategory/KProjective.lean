@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.CochainComplexOpposite
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 
+set_option doc.verso false
+
 /-!
 # K-projective cochain complexes
 

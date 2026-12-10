@@ -10,6 +10,8 @@ public meta import Qq
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-! # Additional simp utilities
 
 This file adds additional tools for metaprogramming with the `simp` tactic

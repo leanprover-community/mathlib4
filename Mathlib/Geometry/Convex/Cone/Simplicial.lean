@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
+set_option doc.verso false
+
 /-!
 # Simplicial cones
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Logic.Equiv.PartialEquiv
 
+set_option doc.verso false
+
 /-!
 # Equidecompositions
 

@@ -14,6 +14,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormDet
 import Mathlib.Tactic.Simproc.IsIndecomposable
 
+set_option doc.verso false
+
 /-!
 # Cartan matrices
 

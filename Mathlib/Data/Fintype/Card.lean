@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Basic
 
+set_option doc.verso false
+
 /-!
 # Cardinalities of finite types
 

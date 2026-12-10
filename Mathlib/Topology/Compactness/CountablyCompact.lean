@@ -9,6 +9,8 @@ public import Mathlib.Topology.Sequences
 
 import Mathlib.Topology.Perfect
 
+set_option doc.verso false
+
 /-!
 # Countably compact sets
 

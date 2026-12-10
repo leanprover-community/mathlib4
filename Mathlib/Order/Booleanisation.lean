@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Order.Hom.Lattice
 
+set_option doc.verso false
+
 /-!
 # Adding complements to a generalized Boolean algebra
 

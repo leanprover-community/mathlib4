@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso false
+
 /-!
 # Topological monoids with open units
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Ring.Equiv
 
+set_option doc.verso false
+
 /-!
 # Propositional typeclasses on several ring homs
 

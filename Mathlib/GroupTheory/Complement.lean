@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso false
+
 /-!
 # Complements
 

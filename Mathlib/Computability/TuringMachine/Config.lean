@@ -8,6 +8,8 @@ module
 public import Mathlib.Computability.PartrecBasis
 public import Mathlib.Computability.StateTransition
 
+set_option doc.verso false
+
 /-!
 # Modelling partial recursive functions using Turing machines
 

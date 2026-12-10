@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
+set_option doc.verso false
+
 /-!
 # Day functors
 

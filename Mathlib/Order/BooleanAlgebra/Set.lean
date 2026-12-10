@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Insert
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Tactic.Tauto
 
+set_option doc.verso false
+
 /-!
 # Boolean algebra of sets
 

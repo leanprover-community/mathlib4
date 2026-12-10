@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 
 import Mathlib.Algebra.Order.Module.PositiveLinearMap
 
+set_option doc.verso false
+
 /-! # Completely positive maps
 
 A linear map `φ : A₁ →ₗ[ℂ] A₂` (where `A₁` and `A₂` are C⋆-algebras) is called

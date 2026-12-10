@@ -11,6 +11,8 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Edge density
 

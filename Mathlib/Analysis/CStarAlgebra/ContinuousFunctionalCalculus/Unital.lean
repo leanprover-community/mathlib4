@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Algebra.Star.Real
 public import Mathlib.Topology.ContinuousMap.StarOrdered
 
+set_option doc.verso false
+
 /-!
 # The continuous functional calculus
 

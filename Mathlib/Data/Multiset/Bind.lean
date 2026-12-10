@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 public import Mathlib.Data.Multiset.Fold
 
+set_option doc.verso false
+
 /-!
 # Bind operation for multisets
 

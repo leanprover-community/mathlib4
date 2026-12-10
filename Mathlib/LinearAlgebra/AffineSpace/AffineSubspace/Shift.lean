@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso false
+
 /-!
 # Shifting an affine subspace towards a point
 

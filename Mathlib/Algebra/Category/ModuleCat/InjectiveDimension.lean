@@ -11,6 +11,8 @@ import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso false
+
 /-!
 # Injective Dimension in ModuleCat
 

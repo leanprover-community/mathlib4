@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Finite
 public import Mathlib.Data.Finset.NAry
 
+set_option doc.verso false
+
 /-!
 # Pointwise operations of finsets
 

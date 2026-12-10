@@ -15,6 +15,8 @@ public import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Module.Shrink
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso false
+
 /-!
 # Injective modules
 

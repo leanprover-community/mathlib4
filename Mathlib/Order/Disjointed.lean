@@ -12,6 +12,8 @@ public import Mathlib.Order.SuccPred.LinearLocallyFinite
 import Mathlib.Data.Finset.Lattice.Union
 import Mathlib.Order.Interval.Finset.SuccPred
 
+set_option doc.verso false
+
 /-!
 # Making a sequence disjoint
 

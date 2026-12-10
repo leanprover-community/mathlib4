@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Order.Restriction
 
+set_option doc.verso false
+
 /-! # Auxiliary maps for Ionescu-Tulcea theorem
 
 This file contains auxiliary maps which are used to prove the Ionescu-Tulcea theorem.

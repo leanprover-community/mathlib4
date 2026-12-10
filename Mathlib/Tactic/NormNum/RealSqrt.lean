@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso false
+
 /-! # `norm_num` extension for `Real.sqrt`
 
 This module defines a `norm_num` extension for `Real.sqrt` and `NNReal.sqrt`.

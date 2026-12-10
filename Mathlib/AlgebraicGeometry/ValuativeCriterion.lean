@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import Mathlib.RingTheory.RingHom.Injective
 
+set_option doc.verso false
+
 /-!
 # Valuative criterion
 

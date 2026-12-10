@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.List.SignVariations
 
+set_option doc.verso false
+
 /-!
 # A certificate for a Sturm sequence
 

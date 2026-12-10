@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+set_option doc.verso false
+
 /-!
 # Bases and scalar multiplication
 

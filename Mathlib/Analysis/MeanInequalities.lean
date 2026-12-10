@@ -12,6 +12,8 @@ public import Mathlib.Basic.Real.ConjExponents
 
 import Mathlib.Analysis.Convex.Jensen
 
+set_option doc.verso false
+
 /-!
 # Mean value inequalities
 

@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso false
+
 /-!
 # Units of a number field
 

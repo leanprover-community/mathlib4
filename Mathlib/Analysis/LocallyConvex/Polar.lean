@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 
+set_option doc.verso false
+
 /-!
 # Polar set
 

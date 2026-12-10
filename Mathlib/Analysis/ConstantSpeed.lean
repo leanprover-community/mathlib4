@@ -11,6 +11,8 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 
+set_option doc.verso false
+
 /-!
 # Constant speed
 

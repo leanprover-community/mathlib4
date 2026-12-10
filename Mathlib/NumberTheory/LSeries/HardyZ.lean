@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 
+set_option doc.verso false
+
 /-!
 # Hardy's Z function
 

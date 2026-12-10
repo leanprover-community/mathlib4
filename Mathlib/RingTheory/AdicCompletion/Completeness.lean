@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 import Mathlib.RingTheory.AdicCompletion.Topology
 
+set_option doc.verso false
+
 /-!
 # Completeness of the Adic Completion for Finitely Generated Ideals
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso false
+
 /-!
 # Cofinality of an order
 

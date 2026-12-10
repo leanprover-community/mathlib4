@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Norm.Defs
 
+set_option doc.verso false
+
 /-!
 # Norms on free modules over principal ideal domains
 -/

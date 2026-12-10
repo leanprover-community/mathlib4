@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.Probability.Kernel.Disintegration.CDFToKernel
 
+set_option doc.verso false
+
 /-!
 # Conditional cumulative distribution function
 

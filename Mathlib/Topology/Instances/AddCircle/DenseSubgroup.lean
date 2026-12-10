@@ -11,6 +11,8 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 
+set_option doc.verso false
+
 /-!
 # Irrational rotation is minimal
 

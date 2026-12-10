@@ -12,6 +12,8 @@ public import Mathlib.NumberTheory.LSeries.Basic
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso false
+
 /-!
 # The L-function of a Weierstrass curve
 

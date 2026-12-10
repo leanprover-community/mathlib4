@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.Translate.Core
 public import Mathlib.Tactic.Translate.Core
 
+set_option doc.verso false
+
 /-!
 # Tagging of unfold boundaries for translation attributes
 

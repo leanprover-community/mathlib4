@@ -11,6 +11,8 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso false
+
 /-!
 # Big operators and `Fin`
 

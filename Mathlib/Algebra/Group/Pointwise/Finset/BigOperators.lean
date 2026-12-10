@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Pointwise big operators on finsets
 

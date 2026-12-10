@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso false
+
 /-!
 # Derivatives of polynomials
 

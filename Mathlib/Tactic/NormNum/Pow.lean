@@ -9,6 +9,8 @@ public meta import Mathlib.Util.Qq
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 
+set_option doc.verso false
+
 /-!
 # `norm_num` plugin for `^`
 -/

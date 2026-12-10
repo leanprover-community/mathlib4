@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso false
+
 /-!
 # Integral average of a function
 

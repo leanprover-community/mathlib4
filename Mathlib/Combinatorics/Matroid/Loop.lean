@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Circuit
 
+set_option doc.verso false
+
 /-!
 # Matroid loops and coloops
 

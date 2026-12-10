@@ -9,6 +9,8 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
+set_option doc.verso false
+
 /-!
 # The zero and limit cases in the induction for Nöbeling's theorem
 

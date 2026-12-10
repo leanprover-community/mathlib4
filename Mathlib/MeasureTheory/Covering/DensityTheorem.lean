@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Covering.Differentiation
 public import Mathlib.MeasureTheory.Covering.Vitali
 
+set_option doc.verso false
+
 /-!
 # Uniformly locally doubling measures and Lebesgue's density theorem
 

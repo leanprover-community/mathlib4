@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
+set_option doc.verso false
+
 /-!
 # p-adic norm
 

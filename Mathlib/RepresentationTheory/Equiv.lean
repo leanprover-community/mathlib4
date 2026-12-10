@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RepresentationTheory.Intertwining
 
+set_option doc.verso false
+
 /-!
 ## Main purpose
 

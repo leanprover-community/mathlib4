@@ -8,6 +8,8 @@ module
 public import Mathlib.Condensed.Equivalence
 public import Mathlib.Condensed.Module
 
+set_option doc.verso false
+
 /-!
 # The explicit sheaf condition for condensed sets
 

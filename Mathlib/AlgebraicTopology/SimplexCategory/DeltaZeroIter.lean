@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Iterations of `δ 0` and `σ 0`
 

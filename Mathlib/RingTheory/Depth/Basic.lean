@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Depth.Rees
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 
+set_option doc.verso false
+
 /-!
 # The Definition of Depth
 

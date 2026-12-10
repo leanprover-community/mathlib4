@@ -9,6 +9,8 @@ public meta import Lean.Elab.SyntheticMVars
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `clean%` term elaborator
 

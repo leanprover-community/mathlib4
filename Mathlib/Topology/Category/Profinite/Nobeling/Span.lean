@@ -11,6 +11,8 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
+set_option doc.verso false
+
 /-!
 # The good products span
 

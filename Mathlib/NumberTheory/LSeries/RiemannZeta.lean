@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.LSeries.HurwitzZeta
 
 import Mathlib.Analysis.PSeriesComplex
 
+set_option doc.verso false
+
 /-!
 # Definition of the Riemann zeta function
 

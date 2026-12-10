@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso false
+
 /-!
 # Cyclic permutations on `Fin n`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Congruence.Opposite
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso false
+
 /-!
 # Two Sided Ideals
 

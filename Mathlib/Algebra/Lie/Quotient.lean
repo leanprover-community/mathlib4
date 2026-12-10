@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Ideal
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso false
+
 /-!
 # Quotients of Lie algebras and Lie modules
 

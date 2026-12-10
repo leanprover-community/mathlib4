@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 import Mathlib.Data.Nat.Cast.Field
 
+set_option doc.verso false
+
 /-!
 # The von Mangoldt Function
 

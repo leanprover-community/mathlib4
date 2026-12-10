@@ -14,6 +14,8 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso false
+
 /-!
 # Integral over a circle in `ℂ`
 

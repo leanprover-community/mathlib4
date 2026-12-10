@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Dual
 
+set_option doc.verso false
+
 /-!
 # Matroid Restriction
 

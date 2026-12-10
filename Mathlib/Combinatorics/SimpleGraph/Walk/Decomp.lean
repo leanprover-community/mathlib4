@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks
 
+set_option doc.verso false
+
 /-!
 # Decomposing walks
 

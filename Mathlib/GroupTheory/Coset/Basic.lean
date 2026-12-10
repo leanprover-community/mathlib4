@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso false
+
 /-!
 # Cosets
 

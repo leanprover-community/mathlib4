@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 
+set_option doc.verso false
+
 /-!
 # Composing modules with a ring hom
 

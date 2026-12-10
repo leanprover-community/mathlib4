@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # The Frobenius operator
 

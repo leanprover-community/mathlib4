@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Geometry.Group.WordProd
 
+set_option doc.verso false
+
 /-!
 # The word metric
 

@@ -12,6 +12,8 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.MeanValue
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso false
+
 /-!
 # First and second mean value theorems for interval integrals
 

@@ -11,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso false
+
 /-!
 # Fourier transform of the Gaussian
 

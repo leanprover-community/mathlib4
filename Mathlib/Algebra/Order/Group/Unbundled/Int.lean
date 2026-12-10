@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 
 import Mathlib.Data.Int.Basic
 
+set_option doc.verso false
+
 /-!
 # Facts about `ℤ` as an (unbundled) ordered group
 

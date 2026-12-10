@@ -8,6 +8,8 @@ module
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso false
+
 /-!
 # Partial homeomorphisms: definitions
 

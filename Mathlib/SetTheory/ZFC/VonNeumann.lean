@@ -8,6 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.ZFC.Ordinal
 
+set_option doc.verso false
+
 /-!
 # Von Neumann hierarchy
 

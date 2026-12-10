@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.L1Space.AEEqFun
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
+set_option doc.verso false
+
 /-!
 # Density of simple functions
 

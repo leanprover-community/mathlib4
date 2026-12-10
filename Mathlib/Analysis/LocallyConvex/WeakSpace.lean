@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso false
+
 /-! # Closures of convex sets in locally convex spaces
 
 This file contains the standard result that if `E` is a vector space with two locally convex

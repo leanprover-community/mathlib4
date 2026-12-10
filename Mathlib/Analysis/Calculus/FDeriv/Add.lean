@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+set_option doc.verso false
+
 /-!
 # Additive operations on derivatives
 

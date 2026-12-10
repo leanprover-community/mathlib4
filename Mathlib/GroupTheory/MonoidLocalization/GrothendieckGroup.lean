@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.MonoidLocalization.Maps
 
+set_option doc.verso false
+
 /-!
 # Grothendieck group
 

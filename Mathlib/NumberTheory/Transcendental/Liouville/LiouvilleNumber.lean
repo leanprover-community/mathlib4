@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
 
+set_option doc.verso false
+
 /-!
 # Liouville constants
 

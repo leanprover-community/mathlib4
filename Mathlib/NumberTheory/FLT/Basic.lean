@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Algebra.Order.Ring.Abs
 
+set_option doc.verso false
+
 /-!
 # Statement of Fermat's Last Theorem
 

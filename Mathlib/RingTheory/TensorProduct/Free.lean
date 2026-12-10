@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso false
+
 /-!
 # Results on bases of tensor products
 

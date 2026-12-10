@@ -10,6 +10,8 @@ public import Mathlib.Condensed.TopComparison
 public import Mathlib.Topology.Category.CompHausLike.SigmaComparison
 public import Mathlib.Topology.FiberPartition
 
+set_option doc.verso false
+
 /-!
 # The sheaf of locally constant maps on `CompHausLike P`
 

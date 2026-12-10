@@ -13,6 +13,8 @@ public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Order.Notation
 
+set_option doc.verso false
+
 /-!
 # Basic definitions about sets
 

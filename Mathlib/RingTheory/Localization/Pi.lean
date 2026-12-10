@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 import Mathlib.Algebra.Divisibility.Prod
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso false
+
 /-!
 # Localizing a product of commutative rings
 

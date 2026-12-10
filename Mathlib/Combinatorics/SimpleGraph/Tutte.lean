@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.UniversalVerts
 
 import Mathlib.Combinatorics.SimpleGraph.Metric
 
+set_option doc.verso false
+
 /-!
 # Tutte's theorem
 

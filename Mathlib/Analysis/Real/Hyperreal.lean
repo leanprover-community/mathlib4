@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Module.Field
 import Mathlib.Data.EReal.Inv
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 
+set_option doc.verso false
+
 /-!
 # Construction of the hyperreal numbers as an ultraproduct of real sequences
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
 import Mathlib.Data.Finset.Lattice.Prod
 
+set_option doc.verso false
+
 /-!
 # Sets closed under join/meet
 

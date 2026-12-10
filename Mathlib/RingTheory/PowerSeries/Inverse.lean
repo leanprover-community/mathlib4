@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
+set_option doc.verso false
+
 /-! # Formal power series - Inverses
 
 If the constant coefficient of a formal (univariate) power series is invertible,

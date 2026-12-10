@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.OrderDual
 
+set_option doc.verso false
+
 /-!
 # Minimal/maximal and bottom/top elements
 

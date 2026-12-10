@@ -10,6 +10,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso false
+
 /-!
 # Saddle points of a map
 

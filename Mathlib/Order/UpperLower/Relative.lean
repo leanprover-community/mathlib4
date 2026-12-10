@@ -11,9 +11,6 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Data.Set.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of relative upper/lower sets
 

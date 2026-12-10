@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 
+set_option doc.verso false
+
 /-!
 # Triangulated Categories
 

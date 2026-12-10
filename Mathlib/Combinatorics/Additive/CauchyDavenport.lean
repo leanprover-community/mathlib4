@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Additive.ETransform
 public import Mathlib.GroupTheory.Order.Min
 
+set_option doc.verso false
+
 /-!
 # The Cauchy-Davenport theorem
 

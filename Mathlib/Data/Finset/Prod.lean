@@ -10,6 +10,8 @@ public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.List.OffDiag
 public import Mathlib.Data.Nat.Choose.Basic
 
+set_option doc.verso false
+
 /-!
 # Finsets in product types
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Prod
 public import Mathlib.Data.Set.Restrict
 
+set_option doc.verso false
+
 /-!
 # Functions over sets
 

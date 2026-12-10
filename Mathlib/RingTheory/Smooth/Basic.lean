@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Smooth morphisms
 

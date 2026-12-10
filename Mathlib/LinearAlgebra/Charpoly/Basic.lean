@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso false
+
 /-!
 # Characteristic polynomial
 

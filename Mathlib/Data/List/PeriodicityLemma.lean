@@ -9,6 +9,8 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso false
+
 /-! # Periods of words (Lists)
 
 This file defines the notion of a period of a word (list) and proves the Periodicity Lemma.

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.ModelTheory.Syntax
 
+set_option doc.verso false
+
 /-!
 # Basics on First-Order Semantics
 

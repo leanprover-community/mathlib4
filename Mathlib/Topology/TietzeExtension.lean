@@ -10,6 +10,8 @@ public import Mathlib.Topology.UrysohnsBounded
 
 import Mathlib.Order.Interval.Set.IsoIoo
 
+set_option doc.verso false
+
 /-!
 # Tietze extension theorem
 

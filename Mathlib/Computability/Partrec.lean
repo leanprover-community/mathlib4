@@ -9,6 +9,8 @@ public import Mathlib.Computability.Primrec.List
 public import Mathlib.Data.Nat.PSub
 public import Mathlib.Data.PFun
 
+set_option doc.verso false
+
 /-!
 # The partial recursive functions
 

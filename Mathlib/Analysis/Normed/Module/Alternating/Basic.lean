@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Topology.Algebra.Module.Alternating.Topology
 
+set_option doc.verso false
+
 /-!
 # Operator norm on the space of continuous alternating maps
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `fast_instance%` and `inferInstanceAs%` term elaborators
 -/

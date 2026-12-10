@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
+set_option doc.verso false
+
 /-!
 # Topology of compact convergence on the space of continuous linear maps
 

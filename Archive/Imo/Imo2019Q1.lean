@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # IMO 2019 Q1
 

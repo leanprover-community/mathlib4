@@ -13,6 +13,8 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Functor
 
+set_option doc.verso false
+
 /-!
 # Matchings
 

@@ -12,6 +12,8 @@ import Mathlib.Analysis.Asymptotics.Theta
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.EReal.Inv
 
+set_option doc.verso false
+
 /-!
 # Order at infinity
 

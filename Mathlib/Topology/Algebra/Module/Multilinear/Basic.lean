@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso false
+
 /-!
 # Continuous multilinear maps
 

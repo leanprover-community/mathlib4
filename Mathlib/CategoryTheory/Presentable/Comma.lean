@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Presentable.Uniformization
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Presentable.IsDiscrete
 
+set_option doc.verso false
+
 /-!
 # Comma categories are accessible
 

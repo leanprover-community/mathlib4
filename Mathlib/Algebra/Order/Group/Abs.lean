@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
+set_option doc.verso false
+
 /-!
 # Absolute values in ordered groups
 

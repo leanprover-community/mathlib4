@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.Map
 
+set_option doc.verso false
+
 /-!
 # Kernel of a filter
 

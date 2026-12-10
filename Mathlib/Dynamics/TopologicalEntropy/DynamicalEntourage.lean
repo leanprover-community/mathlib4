@@ -9,6 +9,8 @@ public import Mathlib.Topology.UniformSpace.Basic
 
 import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso false
+
 /-!
 # Dynamical entourages
 

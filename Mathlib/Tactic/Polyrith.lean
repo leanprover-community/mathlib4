@@ -9,6 +9,8 @@ public meta import Lean.Elab.Tactic.Basic
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # polyrith Tactic
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 
+set_option doc.verso false
+
 /-!
 # Filtered colimits in the category of types.
 

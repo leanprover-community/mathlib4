@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Properties
 
+set_option doc.verso false
+
 /-!
 # Geometrically-`P` schemes over a field
 

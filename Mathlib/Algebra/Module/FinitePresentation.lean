@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Finiteness.Projective
 
+set_option doc.verso false
+
 /-!
 # Finitely Presented Modules
 

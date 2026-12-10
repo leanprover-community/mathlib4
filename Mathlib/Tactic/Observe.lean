@@ -11,6 +11,8 @@ public meta import Lean.Meta.Tactic.TryThis
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `observe` tactic.
 

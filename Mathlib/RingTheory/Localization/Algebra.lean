@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PolynomialAlgebra
 
 import Mathlib.RingTheory.Localization.Ideal
 
+set_option doc.verso false
+
 /-!
 # Localization of algebra maps
 

@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.MeasureTheory.Group.LIntegral
 
+set_option doc.verso false
+
 /-!
 # Lebesgue measure on the real line and on `ℝⁿ`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Split
 public import Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction
 
+set_option doc.verso false
+
 /-!
 # Filters used in box-based integrals
 

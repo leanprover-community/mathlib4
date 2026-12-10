@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.ModelTheory.Satisfiability
 
+set_option doc.verso false
+
 /-!
 # First-Order Structures in Graph Theory
 

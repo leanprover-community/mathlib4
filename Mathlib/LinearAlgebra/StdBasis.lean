@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
+set_option doc.verso false
+
 /-!
 # The standard basis
 

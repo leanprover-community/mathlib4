@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
+set_option doc.verso false
+
 /-!
 # Grassmannians
 

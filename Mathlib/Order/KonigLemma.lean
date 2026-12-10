@@ -10,6 +10,8 @@ public import Mathlib.Order.Grade
 
 import Mathlib.Data.Fintype.Pigeonhole
 
+set_option doc.verso false
+
 /-!
 # Kőnig's infinity lemma
 

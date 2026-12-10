@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso false
+
 /-!
 # Greatest prime factor of a natural number
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Process.Stopping
 
+set_option doc.verso false
+
 /-! # Local properties of processes
 
 This file defines local and stable properties of stochastic processes with respect to a filtration.

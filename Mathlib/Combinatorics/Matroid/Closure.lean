@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Matroid.Map
 public import Mathlib.Order.Closure
 public import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso false
+
 /-!
 # Matroid Closure
 

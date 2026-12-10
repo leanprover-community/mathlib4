@@ -11,6 +11,8 @@ import Mathlib.CategoryTheory.Filtered.Small
 import Mathlib.CategoryTheory.Limits.ConeCategory
 import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
 
+set_option doc.verso false
+
 /-!
 # Ind-objects
 

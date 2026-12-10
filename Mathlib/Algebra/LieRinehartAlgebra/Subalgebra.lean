@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.Defs
 
+set_option doc.verso false
+
 /-!
 # Lie-Rinehart subalgebras
 

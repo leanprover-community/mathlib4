@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Algebraic.Integral
 
 import Mathlib.Algebra.CharP.Algebra
 
+set_option doc.verso false
+
 /-!
 # The field structure of rational functions
 

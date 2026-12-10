@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
+set_option doc.verso false
+
 /-!
 # Zero objects
 

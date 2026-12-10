@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Lax
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 
+set_option doc.verso false
+
 /-!
 # Pseudofunctors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
+set_option doc.verso false
+
 /-! # Beta distributions over ℝ
 
 Define the beta distribution over the reals.

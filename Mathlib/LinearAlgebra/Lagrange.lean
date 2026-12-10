@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Lagrange interpolation
 

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Group.Measure
 
 import Mathlib.Topology.UrysohnsLemma
 
+set_option doc.verso false
+
 /-!
 # Everywhere positive sets in measure spaces
 

@@ -14,6 +14,8 @@ public meta import Lean.Util.CollectAxioms
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso false
+
 /-! # `#min_imports in` a command to find minimal imports
 
 `#min_imports in stx` scans the syntax `stx` to find a collection of minimal imports that should be

@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso false
+
 /-!
 # The Motzkin polynomial
 

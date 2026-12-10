@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 
 import Mathlib.Algebra.FiniteSupport.Basic
 
+set_option doc.verso false
+
 /-!
 # The finite adele ring of a number field
 

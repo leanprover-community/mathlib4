@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Opposites
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso false
+
 /-!
 # Pulling back rings along injective maps, and pushing them forward along surjective maps
 

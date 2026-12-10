@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso false
+
 /-! # Linear topologies on modules and rings
 
 Let `M` be a (left) module over a ring `R`. Following

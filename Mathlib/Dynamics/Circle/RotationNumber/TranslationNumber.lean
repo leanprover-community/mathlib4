@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.SemiconjSup
 
+set_option doc.verso false
+
 /-!
 # Translation number of a monotone real map that commutes with `x ↦ x + 1`
 

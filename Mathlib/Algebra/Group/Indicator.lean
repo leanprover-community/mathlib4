@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Notation.Indicator
 
+set_option doc.verso false
+
 /-!
 # Indicator function
 

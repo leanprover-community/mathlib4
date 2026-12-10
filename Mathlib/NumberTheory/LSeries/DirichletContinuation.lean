@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.LSeries.ZMod
 
 import Mathlib.Analysis.Analytic.Uniqueness
 
+set_option doc.verso false
+
 /-!
 # Analytic continuation of Dirichlet L-functions
 

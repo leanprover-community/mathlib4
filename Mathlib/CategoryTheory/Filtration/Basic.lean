@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso false
+
 /-!
 # Filtrations
 

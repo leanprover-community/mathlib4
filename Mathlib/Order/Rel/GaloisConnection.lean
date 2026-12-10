@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.Rel
 
+set_option doc.verso false
+
 /-!
 # The Galois Connection Induced by a Relation
 

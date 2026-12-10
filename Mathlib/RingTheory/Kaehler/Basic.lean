@@ -12,6 +12,8 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.RingTheory.IsTensorProduct
 
+set_option doc.verso false
+
 /-!
 # The module of Kähler differentials
 

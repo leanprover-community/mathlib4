@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Real.ConjExponents
 public import Mathlib.NumberTheory.Real.Irrational
 
+set_option doc.verso false
+
 /-!
 # Rayleigh's theorem on Beatty sequences
 

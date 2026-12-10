@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Bounded
 
 import Mathlib.Topology.Sequences
 
+set_option doc.verso false
+
 /-!
 # Sequential compacts in metric spaces
 

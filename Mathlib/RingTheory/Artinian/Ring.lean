@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.Algebra.Field.Equiv
 
+set_option doc.verso false
+
 /-!
 # Artinian rings
 

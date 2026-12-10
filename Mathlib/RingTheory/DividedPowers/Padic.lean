@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
+set_option doc.verso false
+
 /-! # Divided powers on `ℤ_[p]`
 
 Given a divided power algebra `(B, J, δ)` and an injective ring morphism `f : A →+* B`, if `I` is

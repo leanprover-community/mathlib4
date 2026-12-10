@@ -9,6 +9,8 @@ public import Mathlib.Order.Filter.AtTopBot.Finite
 public import Mathlib.Order.Filter.AtTopBot.Prod
 public import Mathlib.Order.Filter.CountablyGenerated
 
+set_option doc.verso false
+
 /-!
 # Convergence to infinity and countably generated filters
 

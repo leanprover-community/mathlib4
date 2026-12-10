@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Yoneda
 
+set_option doc.verso false
+
 /-!
 # Final and initial functors
 

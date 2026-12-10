@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Path
 
+set_option doc.verso false
+
 /-!
 # Path connectedness
 

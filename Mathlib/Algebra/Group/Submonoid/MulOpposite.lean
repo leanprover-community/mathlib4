@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Subsemigroup.MulOpposite
 
 import Mathlib.Algebra.Group.Opposite
 
+set_option doc.verso false
+
 /-!
 # Submonoid of opposite monoids
 

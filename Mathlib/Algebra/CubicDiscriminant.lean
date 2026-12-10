@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso false
+
 /-!
 # Cubics and discriminants
 

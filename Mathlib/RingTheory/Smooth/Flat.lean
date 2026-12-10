@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Smooth.NoetherianDescent
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Mathlib.RingTheory.Smooth.AdicCompletion
 
+set_option doc.verso false
+
 /-!
 # Smooth algebras are flat
 

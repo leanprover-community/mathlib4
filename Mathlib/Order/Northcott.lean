@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.TendstoCofinite
 
+set_option doc.verso false
+
 /-!
 # Northcott Functions
 

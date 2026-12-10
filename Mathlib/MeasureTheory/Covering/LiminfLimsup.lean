@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Covering.DensityTheorem
 
+set_option doc.verso false
+
 /-!
 # Liminf, limsup, and uniformly locally doubling measures.
 

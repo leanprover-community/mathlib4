@@ -10,6 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
+set_option doc.verso false
+
 /-! # Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the

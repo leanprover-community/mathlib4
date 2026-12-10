@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Map
 
+set_option doc.verso false
+
 /-!
 # Sums of matroids
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Free groupoid on a quiver
 

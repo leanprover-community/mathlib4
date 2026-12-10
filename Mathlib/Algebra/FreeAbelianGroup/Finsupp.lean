@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Module.End
 public import Mathlib.GroupTheory.FreeAbelianGroup
 
+set_option doc.verso false
+
 /-!
 # Isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.LocallyFinsupp
 public import Mathlib.Topology.Spectral.Prespectral
 
+set_option doc.verso false
+
 /-!
 # Pushforward of functions with locally finite support
 

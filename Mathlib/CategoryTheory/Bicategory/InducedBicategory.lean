@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso false
+
 /-!
 # Induced bicategories
 

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Util.Delaborators
 
+set_option doc.verso false
+
 /-!
 # Centers of magmas and semigroups
 

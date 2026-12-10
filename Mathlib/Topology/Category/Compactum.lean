@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monad.Types
 public import Mathlib.Topology.Category.Profinite.Basic
 
+set_option doc.verso false
+
 /-!
 # Compacta and Compact Hausdorff Spaces
 

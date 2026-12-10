@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Simps.NotationClass
 public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Util.AddRelatedDecl
 
+set_option doc.verso false
+
 /-!
 # Simps attribute
 

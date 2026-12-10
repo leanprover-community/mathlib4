@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso false
+
 /-!
 # Big operators indexed by intervals
 

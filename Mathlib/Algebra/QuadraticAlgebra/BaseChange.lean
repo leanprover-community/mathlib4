@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.IsTensorProduct
 
+set_option doc.verso false
+
 /-!
 # Quadratic algebras are stable under base change
 

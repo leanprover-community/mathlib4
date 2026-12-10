@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Type synonyms
 

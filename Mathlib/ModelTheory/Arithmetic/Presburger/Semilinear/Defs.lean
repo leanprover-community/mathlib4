@@ -12,6 +12,8 @@ import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.Dimension.Basic
 
+set_option doc.verso false
+
 /-!
 # Linear and semilinear sets
 

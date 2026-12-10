@@ -12,6 +12,8 @@ import Mathlib.RingTheory.Noetherian.OfPrime
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 
+set_option doc.verso false
+
 /-!
 # Ideals in power series.
 

@@ -12,6 +12,8 @@ import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Ordering.Lemmas
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso false
+
 /-!
 # Ordinal notation
 

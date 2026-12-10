@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.Coherent.Basic
 public import Mathlib.CategoryTheory.Sites.EffectiveEpimorphic
 
+set_option doc.verso false
+
 /-!
 # Sheaves for the regular topology
 

@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 import Mathlib.CategoryTheory.Abelian.Exact
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso false
+
 /-!
 # Abelian categories with enough injectives have injective resolutions
 

@@ -9,6 +9,8 @@ public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Tactic.TFAE
 
+set_option doc.verso false
+
 /-!
 # Locally closed sets
 

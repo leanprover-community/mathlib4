@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
+set_option doc.verso false
+
 /-!
 # Preservation of (co)limits in the functor category
 

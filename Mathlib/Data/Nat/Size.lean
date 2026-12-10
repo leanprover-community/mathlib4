@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Bits
 
+set_option doc.verso false
+
 /-! # Lemmas about `Nat.size` and `Nat.shiftLeft` -/
 
 public section

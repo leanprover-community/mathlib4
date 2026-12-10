@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.EReal.Basic
 
+set_option doc.verso false
+
 /-!
 # Addition, negation, subtraction and multiplication on extended real numbers
 

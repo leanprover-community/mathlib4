@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ExtremalEpi
 public import Mathlib.CategoryTheory.Generator.Basic
 
+set_option doc.verso false
+
 /-!
 # Strong generators
 

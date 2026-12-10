@@ -12,6 +12,8 @@ public import Mathlib.Order.Monotone.Monovary
 import Mathlib.Algebra.Order.Module.Synonym
 import Mathlib.Algebra.Order.Monoid.OrderDual
 
+set_option doc.verso false
+
 /-!
 # Monovarying functions and algebraic operations
 

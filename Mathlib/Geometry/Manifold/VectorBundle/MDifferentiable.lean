@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso false
+
 /-!
 # Differentiability of functions in vector bundles
 -/

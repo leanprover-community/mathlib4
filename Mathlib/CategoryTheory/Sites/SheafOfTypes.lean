@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.CategoryTheory.Sites.Pretopology
 
+set_option doc.verso false
+
 /-!
 # Sheaves of types on a Grothendieck topology
 

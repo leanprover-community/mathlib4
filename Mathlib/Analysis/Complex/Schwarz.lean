@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso false
+
 /-!
 # Schwarz lemma
 

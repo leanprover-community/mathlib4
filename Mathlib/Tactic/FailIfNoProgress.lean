@@ -9,6 +9,8 @@ public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Meta.Tactic.Util
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Fail if no progress
 

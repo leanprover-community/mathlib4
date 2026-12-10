@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Bilinear form
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option doc.verso false
+
 /-! # The Mellin transform
 
 We define the Mellin transform of a locally integrable function on `Ioi 0`, and show it is

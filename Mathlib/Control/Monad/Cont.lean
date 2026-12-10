@@ -12,6 +12,8 @@ import Batteries.Data.Except
 import Mathlib.Control.Lawful
 import Mathlib.Control.Monad.Basic
 
+set_option doc.verso false
+
 /-!
 # Continuation Monad
 

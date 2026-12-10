@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 
 import Mathlib.Geometry.Euclidean.Volume.MeasureSimplex
 
+set_option doc.verso false
+
 /-!
 # Volume of a simplex
 

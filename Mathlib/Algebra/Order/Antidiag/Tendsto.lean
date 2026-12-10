@@ -10,6 +10,8 @@ public import Mathlib.Order.Filter.Cofinite
 
 import Mathlib.Algebra.Group.Pointwise.Set.Finite
 
+set_option doc.verso false
+
 /-!
 # Antidiagonal tendsto
 

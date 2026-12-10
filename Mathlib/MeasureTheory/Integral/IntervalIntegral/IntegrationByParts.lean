@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.JacobianOneDim
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso false
+
 /-!
 # Integration by parts and by substitution
 

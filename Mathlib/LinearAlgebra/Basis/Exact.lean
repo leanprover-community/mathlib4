@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso false
+
 /-!
 # Basis from a split exact sequence
 

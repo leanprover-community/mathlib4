@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.CartanSubalgebra
 public import Mathlib.Algebra.Lie.Rank
 
+set_option doc.verso false
+
 /-!
 # Existence of Cartan subalgebras
 

@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Indicator
 public import Mathlib.Topology.Bornology.BoundedOperation
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso false
+
 /-!
 # Bounded continuous functions
 

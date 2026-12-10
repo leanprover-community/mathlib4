@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Transfer
 
+set_option doc.verso false
+
 /-!
 # The Schur-Zassenhaus Theorem
 

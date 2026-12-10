@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 
+set_option doc.verso false
+
 /-!
 # Topology on continuous alternating maps
 

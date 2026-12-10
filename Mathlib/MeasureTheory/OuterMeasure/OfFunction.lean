@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.OuterMeasure.Operations
 
+set_option doc.verso false
+
 /-!
 # Outer measures from functions
 

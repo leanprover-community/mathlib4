@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso false
+
 /-!
 # Trace for (finite) ring extensions.
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.W.Basic
 public import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso false
+
 /-!
 # W types
 

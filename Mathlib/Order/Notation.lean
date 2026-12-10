@@ -11,6 +11,8 @@ public meta import Qq
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.ToDual
 
+set_option doc.verso false
+
 /-!
 # Notation classes for lattice operations
 

@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Lattice.Union
 public import Mathlib.Data.Multiset.Powerset
 public import Mathlib.Data.Set.Pairwise.Lattice
 
+set_option doc.verso false
+
 /-!
 # The powerset of a finset
 -/

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
 
+set_option doc.verso false
+
 /-!
 # Algebraic Independence
 

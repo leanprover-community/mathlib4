@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Monotone.Basic
 
+set_option doc.verso false
+
 /-!
 # Monotone functions on bounded orders
 -/

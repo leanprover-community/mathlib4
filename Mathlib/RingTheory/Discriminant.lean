@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Trace.Basic
 
 import Mathlib.RingTheory.Norm.Transitivity
 
+set_option doc.verso false
+
 /-!
 # Discriminant of a family of vectors
 

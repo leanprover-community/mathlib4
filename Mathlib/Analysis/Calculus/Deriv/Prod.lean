@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso false
+
 /-!
 # Derivatives of functions taking values in product types
 

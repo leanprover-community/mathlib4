@@ -8,6 +8,8 @@ module
 public meta import Lean.Elab.DeclarationRange
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `addRelatedDecl`
 -/

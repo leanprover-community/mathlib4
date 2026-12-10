@@ -11,6 +11,8 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
 import Mathlib.CategoryTheory.Limits.Preorder
 
+set_option doc.verso false
+
 /-!
 # Open immersions of schemes
 -/

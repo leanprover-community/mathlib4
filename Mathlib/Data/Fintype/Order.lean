@@ -13,6 +13,8 @@ public import Mathlib.Order.Atoms
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
+set_option doc.verso false
+
 /-!
 # Order structures on finite types
 

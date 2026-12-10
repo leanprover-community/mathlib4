@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Absolute values
 

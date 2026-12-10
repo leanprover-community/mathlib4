@@ -12,6 +12,8 @@ public import Mathlib.Util.Delaborators
 
 import Mathlib.Basic.IsEmpty.Basic
 
+set_option doc.verso false
+
 /-!
 # Cardinal Numbers
 

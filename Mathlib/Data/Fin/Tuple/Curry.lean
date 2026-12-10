@@ -8,6 +8,8 @@ module
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Logic.Function.OfArity
 
+set_option doc.verso false
+
 /-!
 # Currying and uncurrying of n-ary functions
 

@@ -9,6 +9,8 @@ public import Mathlib.Order.Partition.Equipartition
 
 import Mathlib.Algebra.Order.Ring.Canonical
 
+set_option doc.verso false
+
 /-!
 # Equitabilising a partition
 

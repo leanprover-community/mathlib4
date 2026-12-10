@@ -17,6 +17,8 @@ public import Mathlib.Tactic.Abel
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso false
+
 /-!
 # Multilinear maps
 

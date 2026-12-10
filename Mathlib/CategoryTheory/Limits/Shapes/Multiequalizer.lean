@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.ConeCategory
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso false
+
 /-!
 # Multi-(co)equalizers
 

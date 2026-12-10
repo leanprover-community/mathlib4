@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
+set_option doc.verso false
+
 /-!
 # q-expansions of functions on the upper half plane
 

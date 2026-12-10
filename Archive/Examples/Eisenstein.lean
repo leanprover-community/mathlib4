@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.Tactic.ComputeDegree
 
+set_option doc.verso false
+
 /-! # Example of an application of the generalized Eisenstein criterion
 
 We show here how `Polynomial.generalizedEisenstein` can be applied

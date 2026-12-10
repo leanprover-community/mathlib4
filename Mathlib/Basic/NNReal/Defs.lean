@@ -12,6 +12,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso false
+
 /-!
 # Nonnegative real numbers
 

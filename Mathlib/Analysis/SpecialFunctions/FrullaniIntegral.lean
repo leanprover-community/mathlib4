@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso false
+
 /-!
 # Frullani's integral
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Lean.Meta.CongrTheorems
 
+set_option doc.verso false
+
 /-! # `congr(...)` congruence quotations
 
 This module defines a term elaborator for generating congruence lemmas

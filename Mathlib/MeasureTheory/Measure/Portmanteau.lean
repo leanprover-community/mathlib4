@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Tight
 
 import Mathlib.MeasureTheory.Integral.Layercake
 
+set_option doc.verso false
+
 /-!
 # Characterizations of weak convergence of finite measures and probability measures
 

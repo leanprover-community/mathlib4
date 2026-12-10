@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 
+set_option doc.verso false
+
 /-!
 # The reals are complete
 

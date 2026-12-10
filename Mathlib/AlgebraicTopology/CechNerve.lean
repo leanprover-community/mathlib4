@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso false
+
 /-!
 # The Čech Nerve
 

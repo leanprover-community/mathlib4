@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Action
 
+set_option doc.verso false
+
 /-!
 # A.e. stabilizer of a set
 

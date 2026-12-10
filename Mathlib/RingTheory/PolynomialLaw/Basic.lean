@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Congruence.Hom
 import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso false
+
 /-! # Polynomial laws on modules
 
 Let `M` and `N` be a modules over a commutative ring `R`.

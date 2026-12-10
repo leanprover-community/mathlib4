@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 
+set_option doc.verso false
+
 /-!
 # Rounding
 

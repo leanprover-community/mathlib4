@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Ring.Nat
 
 import Mathlib.Data.Nat.Cast.Pi
 
+set_option doc.verso false
+
 /-!
 # Cast of natural numbers (additional theorems)
 

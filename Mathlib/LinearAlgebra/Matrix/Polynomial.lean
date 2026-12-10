@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Tactic.ComputeDegree
 
+set_option doc.verso false
+
 /-!
 # Matrices of polynomials and polynomials of matrices
 

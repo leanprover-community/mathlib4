@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.GeomSum
 public import Mathlib.Algebra.Order.Ring.Defs
 
+set_option doc.verso false
+
 /-!
 # Partial sums of geometric series in an ordered field
 

@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.Algebra.Order.Antidiag.Tendsto
 import Mathlib.Algebra.Order.GroupWithZero.Finset
 
+set_option doc.verso false
+
 /-!
 # Multivariate restricted power series
 

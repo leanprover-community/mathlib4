@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
 
+set_option doc.verso false
+
 /-!
 # Splitting fields
 

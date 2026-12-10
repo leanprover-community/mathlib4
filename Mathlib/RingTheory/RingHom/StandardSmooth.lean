@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.RingHom.Etale
 
+set_option doc.verso false
+
 /-!
 # Standard smooth ring homomorphisms
 

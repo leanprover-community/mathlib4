@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Topology.Defs.Filter
 
+set_option doc.verso false
+
 /-!
 # Sequences in topological spaces
 

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Cover.Over
 public import Mathlib.AlgebraicGeometry.Sites.Pretopology
 public import Mathlib.CategoryTheory.MorphismProperty.CommaSites
 
+set_option doc.verso false
+
 /-!
 # Small sites
 

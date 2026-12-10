@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Opposite
 
+set_option doc.verso false
+
 /-!
 # Morphisms of localizers
 

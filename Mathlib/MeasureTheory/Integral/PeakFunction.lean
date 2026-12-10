@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso false
+
 /-!
 # Integrals against peak functions
 

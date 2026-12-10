@@ -13,6 +13,8 @@ public import Mathlib.Order.RelSeries
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso false
+
 /-!
 # Krull dimension of a preordered set and height of an element
 

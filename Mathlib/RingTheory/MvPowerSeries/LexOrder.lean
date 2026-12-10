@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finsupp.WellFounded
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
+set_option doc.verso false
+
 /-! # LexOrder of multivariate power series
 
 Given an ordering of `σ` such that `WellFoundedGT σ`,

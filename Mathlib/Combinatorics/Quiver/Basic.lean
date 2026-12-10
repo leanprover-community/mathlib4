@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.Opposite
 
+set_option doc.verso false
+
 /-!
 # Quivers
 

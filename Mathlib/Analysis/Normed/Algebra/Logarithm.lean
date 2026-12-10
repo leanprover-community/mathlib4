@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Analytic.OfScalars
 
 import Mathlib.Algebra.Algebra.TransferInstance
 
+set_option doc.verso false
+
 /-!
 # The logarithm in a topological algebra
 

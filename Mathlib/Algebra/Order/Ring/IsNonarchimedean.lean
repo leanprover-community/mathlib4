@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Choose.Sum
 
 import Mathlib.Algebra.Module.NatInt
 
+set_option doc.verso false
+
 /-!
 # Nonarchimedean functions
 

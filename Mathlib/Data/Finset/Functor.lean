@@ -10,6 +10,8 @@ public import Mathlib.Data.Multiset.Functor
 
 import Mathlib.Data.Finset.Lattice.Union
 
+set_option doc.verso false
+
 /-!
 # Functoriality of `Finset`
 

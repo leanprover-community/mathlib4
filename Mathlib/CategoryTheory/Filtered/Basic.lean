@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 
 import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso false
+
 /-!
 # Filtered categories
 

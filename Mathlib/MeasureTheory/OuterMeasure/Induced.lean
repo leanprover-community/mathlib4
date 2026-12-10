@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
 
 import Mathlib.Basic.ENNReal.Action
 
+set_option doc.verso false
+
 /-!
 # Induced Outer Measure
 

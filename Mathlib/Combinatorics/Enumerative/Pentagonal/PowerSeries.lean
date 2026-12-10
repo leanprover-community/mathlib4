@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.PowerSeries.PiTopology
 import Mathlib.Combinatorics.Enumerative.Pentagonal.Ring
 import Mathlib.RingTheory.Nilpotent.Basic
 
+set_option doc.verso false
+
 /-!
 # Pentagonal number theorem for power series
 

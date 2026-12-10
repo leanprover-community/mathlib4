@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Sets.OpenCover
 
+set_option doc.verso false
+
 /-!
 # Properties of maps that are local at the target or at the source.
 

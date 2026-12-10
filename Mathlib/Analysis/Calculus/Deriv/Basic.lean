@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso false
+
 /-!
 # One-dimensional derivatives
 

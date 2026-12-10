@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+set_option doc.verso false
+
 /-!
 # Limits and colimits of sheaves
 

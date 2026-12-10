@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.SuccPred.Int
 
+set_option doc.verso false
+
 /-!
 # Graded orders
 

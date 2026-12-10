@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.LinearAlgebra.SymplecticGroup
 
+set_option doc.verso false
+
 /-!
 # Classical Lie algebras
 

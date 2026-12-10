@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Filtered.Basic
 
+set_option doc.verso false
+
 /-!
 # A functor from a small category to a filtered category factors through a small filtered category
 

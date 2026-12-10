@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso false
+
 /-!
 # The Karoubi envelope of a category
 

@@ -10,6 +10,8 @@ public import Mathlib.Dynamics.Minimal
 public import Mathlib.MeasureTheory.Group.Defs
 public import Mathlib.MeasureTheory.Measure.Regular
 
+set_option doc.verso false
+
 /-!
 # Measures invariant under group actions
 

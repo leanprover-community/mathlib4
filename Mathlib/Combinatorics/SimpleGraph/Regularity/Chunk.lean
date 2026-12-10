@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Bound
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 
+set_option doc.verso false
+
 /-!
 # Chunk of the increment partition for Szemerédi Regularity Lemma
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
+set_option doc.verso false
+
 /-!
 # Deligne's archimedean Gamma-factors
 

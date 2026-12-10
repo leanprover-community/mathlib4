@@ -11,6 +11,8 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.Interval.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Birkhoff representation
 

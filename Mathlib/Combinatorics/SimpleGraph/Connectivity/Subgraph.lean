@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
 
+set_option doc.verso false
+
 /-!
 # Connectivity of subgraphs and induced graphs
 

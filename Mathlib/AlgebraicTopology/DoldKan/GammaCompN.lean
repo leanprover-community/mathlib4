@@ -11,6 +11,8 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 
+set_option doc.verso false
+
 /-! # The counit isomorphism of the Dold-Kan equivalence
 
 The purpose of this file is to construct natural isomorphisms

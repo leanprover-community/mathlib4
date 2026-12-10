@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Data.Set.Defs
 
+set_option doc.verso false
+
 /-!
 # Coercing sets to types.
 

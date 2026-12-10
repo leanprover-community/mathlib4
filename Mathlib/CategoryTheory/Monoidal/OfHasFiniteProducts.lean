@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+set_option doc.verso false
+
 /-!
 # The natural monoidal structure on any category with finite (co)products.
 

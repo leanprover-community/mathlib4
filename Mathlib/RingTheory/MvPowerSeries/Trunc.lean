@@ -10,6 +10,8 @@ public import Mathlib.Data.Finsupp.Interval
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
+set_option doc.verso false
+
 /-!
 # Formal (multivariate) power series - Truncation
 

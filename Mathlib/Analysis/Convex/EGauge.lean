@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso false
+
 /-!
 # The Minkowski functional, normed field version
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.LConvolution
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion
 
+set_option doc.verso false
+
 /-!
 # Measure with a given density with respect to another measure
 

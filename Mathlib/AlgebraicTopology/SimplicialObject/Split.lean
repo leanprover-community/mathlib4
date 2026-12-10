@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.Data.Fintype.Sigma
 
+set_option doc.verso false
+
 /-!
 # Split simplicial objects
 

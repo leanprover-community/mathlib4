@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Support
 public import Mathlib.RingTheory.Ideal.Prime
 
+set_option doc.verso false
+
 /-!
 # Ring orderings
 

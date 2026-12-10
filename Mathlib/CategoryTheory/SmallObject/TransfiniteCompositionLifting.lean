@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 public import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
+set_option doc.verso false
+
 /-!
 # The left lifting property is stable under transfinite composition
 

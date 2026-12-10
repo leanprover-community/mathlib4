@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso false
+
 /-!
 # Ultrametric (nonarchimedean) uniform spaces
 

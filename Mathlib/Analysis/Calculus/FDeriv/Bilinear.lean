@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso false
+
 /-!
 # The derivative of bounded bilinear maps
 

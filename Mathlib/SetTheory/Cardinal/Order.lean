@@ -14,6 +14,8 @@ public import Mathlib.SetTheory.Cardinal.SchroederBernstein
 
 import Mathlib.Order.Nat
 
+set_option doc.verso false
+
 /-!
 # Order on cardinal numbers
 

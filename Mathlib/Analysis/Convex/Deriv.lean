@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.Analysis.Convex.Slope
 
+set_option doc.verso false
+
 /-!
 # Convexity of functions and derivatives
 

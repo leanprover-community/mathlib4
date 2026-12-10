@@ -11,6 +11,8 @@ public meta import Mathlib.Lean.Expr.Basic
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso false
+
 /-!
 # Linters for Unused Instances in Types
 

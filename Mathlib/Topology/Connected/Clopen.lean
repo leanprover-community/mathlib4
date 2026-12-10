@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Subset
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Connected.Basic
 
+set_option doc.verso false
+
 /-!
 # Connected subsets and their relation to clopen sets
 

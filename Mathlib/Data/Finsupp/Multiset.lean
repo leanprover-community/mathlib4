@@ -10,6 +10,8 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Order.Preorder.Finsupp
 
+set_option doc.verso false
+
 /-!
 # Equivalence between `Multiset` and `ℕ`-valued finitely supported functions
 

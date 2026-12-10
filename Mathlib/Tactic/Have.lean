@@ -10,6 +10,8 @@ public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Assert
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Extending `have`, `let` and `suffices`
 

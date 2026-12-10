@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Weights.Basic
 
+set_option doc.verso false
+
 /-!
 # Lie modules with linear weights
 

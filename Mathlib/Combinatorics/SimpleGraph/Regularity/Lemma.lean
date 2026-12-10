@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Increment
 
+set_option doc.verso false
+
 /-!
 # Szemerédi's Regularity Lemma
 

@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 
 import Mathlib.LinearAlgebra.SModEq.Pointwise
 
+set_option doc.verso false
+
 /-!
 # Functoriality of adic completions
 

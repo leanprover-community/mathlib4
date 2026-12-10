@@ -14,6 +14,8 @@ public meta import Lean.Parser.Term
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso false
+
 /-!
 # The "flexible" linter
 

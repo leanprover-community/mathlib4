@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
+set_option doc.verso false
+
 /-!
 # Unique derivative sets in manifolds
 

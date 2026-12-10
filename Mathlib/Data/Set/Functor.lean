@@ -10,6 +10,8 @@ public import Mathlib.Control.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Data.Set.Notation
 
+set_option doc.verso false
+
 /-!
 # Functoriality of `Set`
 

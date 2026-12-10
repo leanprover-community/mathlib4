@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Field
 
+set_option doc.verso false
+
 /-!
 # Partial sums of series with rational term ratios for interval_dyadic_real
 

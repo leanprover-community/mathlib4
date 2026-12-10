@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ComplexShape
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.CategoryTheory.GradedObject.Trifunctor
 
+set_option doc.verso false
+
 /-! # Signs in constructions on homological complexes
 
 In this file, we shall introduce various typeclasses which will allow

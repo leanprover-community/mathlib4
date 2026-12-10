@@ -13,6 +13,8 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.Topology.MetricSpace.PiNat
 
+set_option doc.verso false
+
 /-!
 # Weak dual of normed space
 

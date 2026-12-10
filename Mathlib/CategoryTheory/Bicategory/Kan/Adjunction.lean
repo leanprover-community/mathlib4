@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Bicategory.Kan.HasKan
 public import Mathlib.Tactic.TFAE
 
+set_option doc.verso false
+
 /-!
 # Adjunctions as Kan extensions
 

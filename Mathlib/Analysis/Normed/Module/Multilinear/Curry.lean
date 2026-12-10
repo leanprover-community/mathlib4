@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 
+set_option doc.verso false
+
 /-!
 # Currying and uncurrying continuous multilinear maps
 

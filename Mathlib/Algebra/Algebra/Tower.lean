@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso false
+
 /-!
 # Towers of algebras
 

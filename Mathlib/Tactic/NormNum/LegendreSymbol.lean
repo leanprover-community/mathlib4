@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
+set_option doc.verso false
+
 /-!
 # A `norm_num` extension for Jacobi and Legendre symbols
 

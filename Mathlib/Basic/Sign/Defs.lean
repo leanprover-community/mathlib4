@@ -13,6 +13,8 @@ public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers no
 import Mathlib.Data.Fintype.Defs
 import Mathlib.Data.Multiset.Defs
 
+set_option doc.verso false
+
 /-!
 # Sign type
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.PFunctor.Multivariate.Basic
 
+set_option doc.verso false
+
 /-!
 # Multivariate quotients of polynomial functors.
 

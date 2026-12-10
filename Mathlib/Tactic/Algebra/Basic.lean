@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Tactic.Algebra.Lemmas  -- shake: keep (Qq output dependency)
 public import Mathlib.Tactic.Ring.RingNF  -- shake: keep (`initialize`s `Ring.ringCleanupRef`)
 
+set_option doc.verso false
+
 /-!
 # The `algebra` tactic
 

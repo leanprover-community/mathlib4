@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso false
+
 /-!
 # Stabilizer of a set under a pointwise action
 

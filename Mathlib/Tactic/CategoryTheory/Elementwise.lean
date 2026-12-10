@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.AddRelatedDecl
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Tools to reformulate category-theoretic lemmas in concrete categories
 

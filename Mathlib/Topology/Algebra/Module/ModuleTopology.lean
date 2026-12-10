@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
+set_option doc.verso false
+
 /-!
 # A "module topology" for modules over a topological ring
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso false
+
 /-!
 # Separation properties of topological spaces.
 

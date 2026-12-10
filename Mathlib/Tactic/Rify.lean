@@ -10,6 +10,8 @@ public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Tactic.Qify -- shake: keep (for `@[qify_simps]`)
 public import Mathlib.Tactic.Zify
 
+set_option doc.verso false
+
 /-!
 # `rify` tactic
 

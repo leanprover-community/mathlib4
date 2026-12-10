@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Monoid.Multiset
 
 import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 
+set_option doc.verso false
+
 /-!
 # Dershowitz-Manna ordering
 

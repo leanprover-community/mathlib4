@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
+set_option doc.verso false
+
 /-!
 # Exponential enclosures for interval_dyadic_real
 

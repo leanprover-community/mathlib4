@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan
 
+set_option doc.verso false
+
 /-!
 # PullbackCone
 

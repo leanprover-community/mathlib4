@@ -11,6 +11,8 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSe
 
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
+set_option doc.verso false
+
 /-!
 # Tate Cohomology
 

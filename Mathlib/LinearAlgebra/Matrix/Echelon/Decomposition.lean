@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
 
+set_option doc.verso false
+
 /-!
 # Echelon decomposition certificates
 

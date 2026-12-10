@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.CharacterModule
 import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 
+set_option doc.verso false
+
 /-!
 # Category of abelian groups has enough injectives
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Intertwining
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stabilizers in representations
 

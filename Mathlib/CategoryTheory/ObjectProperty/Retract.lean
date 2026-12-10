@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 
+set_option doc.verso false
+
 /-! # Properties of objects which are stable under retracts
 
 Given a category `C` and `P : ObjectProperty C` (i.e. `P : C → Prop`),

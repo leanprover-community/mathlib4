@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso false
+
 /-!
 # Factorial and variants
 

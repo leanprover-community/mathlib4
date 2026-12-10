@@ -12,6 +12,8 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.UniformSpace.Matrix
 
+set_option doc.verso false
+
 /-!
 # Lemmas about the matrix exponential
 

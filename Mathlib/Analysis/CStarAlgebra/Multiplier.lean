@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Unitization
 
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso false
+
 /-!
 # Multiplier Algebra of a C⋆-algebra
 

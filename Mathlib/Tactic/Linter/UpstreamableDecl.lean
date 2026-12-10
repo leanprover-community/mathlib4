@@ -8,6 +8,8 @@ module
 public import ImportGraph.Widget.GoToModule
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-! # The `upstreamableDecl` linter
 
 The `upstreamableDecl` linter detects declarations that could be moved to a file higher up in the

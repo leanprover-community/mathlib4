@@ -14,6 +14,8 @@ public import Mathlib.Control.Traversable.Lemmas
 import Mathlib.Control.Traversable.Instances
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso false
+
 /-!
 # List folds generalized to `Traversable`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 
+set_option doc.verso false
+
 /-!
 # Currying alternating forms
 

@@ -12,6 +12,8 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
+set_option doc.verso false
+
 /-!
 # The open mapping theorem for holomorphic functions
 

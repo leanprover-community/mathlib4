@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 
+set_option doc.verso false
+
 /-!
 # Submodules of presheaves of modules
 

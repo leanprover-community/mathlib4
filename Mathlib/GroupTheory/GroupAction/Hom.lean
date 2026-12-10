@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Algebra.Ring.Action.Basic
 
+set_option doc.verso false
+
 /-!
 # Equivariant homomorphisms
 

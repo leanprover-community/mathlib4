@@ -14,6 +14,8 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.EuclideanDomain.Field
 import Mathlib.Algebra.Polynomial.Roots
 
+set_option doc.verso false
+
 /-!
 # Dickson polynomials
 

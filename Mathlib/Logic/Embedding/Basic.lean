@@ -12,6 +12,8 @@ public import Mathlib.Logic.Equiv.Basic
 
 import Mathlib.Basic.IsEmpty.Basic
 
+set_option doc.verso false
+
 /-!
 # Injective functions
 -/

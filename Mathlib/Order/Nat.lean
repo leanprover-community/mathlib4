@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso false
+
 /-!
 # The natural numbers form a linear order
 

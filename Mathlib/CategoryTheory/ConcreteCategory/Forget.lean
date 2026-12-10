@@ -8,6 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Types.Basic
 
+set_option doc.verso false
+
 /-!
 # Forgetful functors
 

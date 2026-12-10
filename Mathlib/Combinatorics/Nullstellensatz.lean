@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.RingTheory.MvPolynomial.Groebner
 
+set_option doc.verso false
+
 /-! # Alon's Combinatorial Nullstellensatz
 
 This is a formalization of Noga Alon's Combinatorial Nullstellensatz. It follows [Alon_1999].

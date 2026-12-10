@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Functor
 public import Mathlib.Order.Hom.CompleteLattice
 public import Mathlib.Order.Sublattice
 
+set_option doc.verso false
+
 /-!
 # Complete Sublattices
 

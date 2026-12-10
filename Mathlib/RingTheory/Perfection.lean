@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Valuation.Integers
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.Algebra.CharP.Subring
 
+set_option doc.verso false
+
 /-!
 # Ring Perfection and Tilt
 

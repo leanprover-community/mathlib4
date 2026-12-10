@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.AdjoinRoot
 
+set_option doc.verso false
+
 /-!
 # Finitely presented algebras and finitely presented modules
 

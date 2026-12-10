@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.FiniteSupport.Basic
 
+set_option doc.verso false
+
 /-!
 # Unique factorization and multiplicity
 

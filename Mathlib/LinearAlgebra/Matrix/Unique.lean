@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+set_option doc.verso false
+
 /-!
 # One by one matrices
 

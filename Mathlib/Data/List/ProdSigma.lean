@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso false
+
 /-!
 # Lists in product and sigma types
 

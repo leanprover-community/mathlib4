@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 
 import Mathlib.LinearAlgebra.Dimension.Localization
 
+set_option doc.verso false
+
 /-!
 # Nondegeneracy of the polarization on a finite root pairing
 

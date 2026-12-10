@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.TwoSquare
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso false
+
 /-!
 # Guitart exact squares
 

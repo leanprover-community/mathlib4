@@ -14,6 +14,8 @@ public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Data.List.Basic
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso false
+
 /-!
 # Free monoid over a given alphabet
 

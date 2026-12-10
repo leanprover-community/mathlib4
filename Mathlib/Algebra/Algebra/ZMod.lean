@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso false
+
 /-!
 # The `ZMod n`-algebra structure on rings whose characteristic divides `n`
 -/

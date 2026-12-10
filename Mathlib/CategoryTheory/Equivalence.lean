@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Tactic.CategoryTheory.Slice
 
+set_option doc.verso false
+
 /-!
 # Equivalence of categories
 

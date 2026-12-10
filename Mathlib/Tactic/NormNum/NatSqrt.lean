@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso false
+
 /-! # `norm_num` extension for `Nat.sqrt`
 
 This module defines a `norm_num` extension for `Nat.sqrt`.

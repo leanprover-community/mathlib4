@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
+set_option doc.verso false
+
 /-! # Functions integrable on a set and at a filter
 
 We define `IntegrableOn f s μ := Integrable f (μ.restrict s)` and prove theorems like

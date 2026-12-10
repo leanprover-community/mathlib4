@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Perfection
 
 import Mathlib.LinearAlgebra.SModEq.Pow
 
+set_option doc.verso false
+
 /-! # Teichmüller map
 
 Let `R` be an `I`-adically complete ring, and `p` be a prime number with `p ∈ I`.

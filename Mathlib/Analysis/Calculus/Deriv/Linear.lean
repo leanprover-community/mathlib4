@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+set_option doc.verso false
+
 /-!
 # Derivatives of continuous linear maps from the base field
 

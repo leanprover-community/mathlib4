@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.L1
 public import Mathlib.MeasureTheory.Integral.SetToL1.ChangeMeasure
 public import Mathlib.MeasureTheory.Integral.SetToL1.DominatedConvergence
 
+set_option doc.verso false
+
 /-!
 # Bochner integral
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 
+set_option doc.verso false
+
 /-!
 # Order structure on vector measures
 

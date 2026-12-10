@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Cast.Order.Field
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso false
+
 /-!
 # The Oxford Invariants Puzzle Challenges - Summer 2021, Week 3, Problem 1
 

@@ -11,6 +11,8 @@ public import Mathlib.Combinatorics.Additive.SmallTripling
 
 import Mathlib.Combinatorics.Additive.RuzsaCovering
 
+set_option doc.verso false
+
 /-!
 # Approximate subgroups
 

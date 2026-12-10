@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.MapFold
 
+set_option doc.verso false
+
 /-!
 # Attaching a proof of membership to a finite set
 

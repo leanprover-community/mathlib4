@@ -13,9 +13,6 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniqueness of power-multiplicative norms
 

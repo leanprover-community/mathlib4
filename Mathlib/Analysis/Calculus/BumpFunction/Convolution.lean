@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
+set_option doc.verso false
+
 /-!
 # Convolution with a bump function
 

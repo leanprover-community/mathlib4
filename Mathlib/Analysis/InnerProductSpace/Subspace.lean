@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 
+set_option doc.verso false
+
 /-!
 # Subspaces of inner product spaces
 

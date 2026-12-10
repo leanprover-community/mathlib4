@@ -15,6 +15,8 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Module.LocalizedModule.Away
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso false
+
 /-!
 # Construction of M^~
 

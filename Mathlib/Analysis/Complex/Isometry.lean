@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 
 import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso false
+
 /-!
 # Isometries of the Complex Plane
 

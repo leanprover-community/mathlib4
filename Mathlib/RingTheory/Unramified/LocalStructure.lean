@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.ZariskisMainTheorem
 import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 import Mathlib.RingTheory.Unramified.LocalRing
 
+set_option doc.verso false
+
 /-!
 # Local structure of unramified algebras
 

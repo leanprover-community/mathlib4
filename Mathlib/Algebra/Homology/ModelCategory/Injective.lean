@@ -15,6 +15,8 @@ import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 import Mathlib.Algebra.Homology.ModelCategory.Lifting
 import Mathlib.CategoryTheory.Abelian.Exact
 
+set_option doc.verso false
+
 /-!
 # The model category structure on bounded below complexes
 

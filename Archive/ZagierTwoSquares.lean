@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-!
 # Zagier's "one-sentence proof" of Fermat's theorem on sums of two squares
 

@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Defs
 
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
+set_option doc.verso false
+
 /-!
 # Properties of variation
 

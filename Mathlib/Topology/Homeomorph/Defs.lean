@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Maps.OpenQuotient
 
+set_option doc.verso false
+
 /-!
 # Homeomorphisms
 

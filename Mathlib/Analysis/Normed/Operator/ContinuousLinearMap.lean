@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.DFinsupp
 
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso false
+
 /-! # Constructions of continuous linear maps between (semi-)normed spaces
 
 A fundamental fact about (semi-)linear maps between normed spaces over sensible fields is that

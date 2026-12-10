@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Analytic.ChangeOrigin
 
+set_option doc.verso false
+
 /-!
 # Continuously polynomial functions
 

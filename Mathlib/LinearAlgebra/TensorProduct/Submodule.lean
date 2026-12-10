@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 
+set_option doc.verso false
+
 /-!
 # Some results on tensor product of submodules
 

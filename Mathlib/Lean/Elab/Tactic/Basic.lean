@@ -7,6 +7,8 @@ module
 
 public meta import Mathlib.Lean.Meta
 
+set_option doc.verso false
+
 /-!
 # Additions to `Lean.Elab.Tactic.Basic`
 -/

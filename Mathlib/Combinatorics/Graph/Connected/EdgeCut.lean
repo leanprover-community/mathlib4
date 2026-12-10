@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Graph.Delete
 
+set_option doc.verso false
+
 /-!
 # Edge cuts and bridges of graphs
 

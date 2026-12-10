@@ -10,6 +10,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 
 import Mathlib.Algebra.BigOperators.Ring.Nat
 
+set_option doc.verso false
+
 /-!
 # Counting walks of a given length
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso false
+
 /-!
 # Abel's summation formula
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso false
+
 /-!
 # Binary tree
 

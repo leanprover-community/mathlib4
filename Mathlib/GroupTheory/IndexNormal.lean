@@ -11,6 +11,8 @@ public import Mathlib.Order.Atoms
 
 import Mathlib.Data.Finite.Perm
 
+set_option doc.verso false
+
 /-! # Subgroups of small index are normal
 
 * `Subgroup.normal_of_index_eq_smallest_prime_factor`: in a finite group `G`,

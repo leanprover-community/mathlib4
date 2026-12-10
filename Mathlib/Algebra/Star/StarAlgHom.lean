@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 
+set_option doc.verso false
+
 /-!
 # Morphisms of star algebras
 

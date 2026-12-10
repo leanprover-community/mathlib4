@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # IMO 1981 Q3
 

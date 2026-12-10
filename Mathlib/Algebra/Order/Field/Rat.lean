@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Ring.NNRat
 
 import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso false
+
 /-!
 # The rational numbers form a linear ordered field
 

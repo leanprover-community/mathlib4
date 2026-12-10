@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
+set_option doc.verso false
+
 /-!
 # Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
 

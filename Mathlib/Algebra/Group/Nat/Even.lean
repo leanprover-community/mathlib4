@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Data.Nat.Sqrt
 
+set_option doc.verso false
+
 /-!
 # `IsSquare` and `Even` for natural numbers
 -/

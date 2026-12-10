@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
+set_option doc.verso false
+
 /-!
 # The support of a permutation as a `Finset`
 

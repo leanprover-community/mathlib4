@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Continuity.Init
 
+set_option doc.verso false
+
 /-!
 # Continuity
 

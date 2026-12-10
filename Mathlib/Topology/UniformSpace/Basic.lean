@@ -9,6 +9,8 @@ public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso false
+
 /-!
 # Basic results on uniform spaces
 

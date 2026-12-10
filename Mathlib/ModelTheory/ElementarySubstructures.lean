@@ -8,6 +8,8 @@ module
 public import Mathlib.ModelTheory.Definability
 public import Mathlib.ModelTheory.ElementaryMaps
 
+set_option doc.verso false
+
 /-!
 # Elementary Substructures
 

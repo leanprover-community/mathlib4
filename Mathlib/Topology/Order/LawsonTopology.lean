@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Order.ScottTopology
 
+set_option doc.verso false
+
 /-!
 # Lawson topology
 

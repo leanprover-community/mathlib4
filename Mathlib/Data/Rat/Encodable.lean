@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Rat.Init
 public import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso false
+
 /-! # The rationals are `Encodable`.
 
 As a consequence we also get the instance `Countable ℚ`.

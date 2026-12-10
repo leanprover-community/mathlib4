@@ -13,6 +13,8 @@ public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Linarith.Datatypes
 public import Mathlib.Tactic.Zify
 
+set_option doc.verso false
+
 /-!
 # Linarith preprocessing
 

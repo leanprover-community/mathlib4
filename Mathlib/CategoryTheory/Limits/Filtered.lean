@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Yoneda
 
+set_option doc.verso false
+
 /-!
 # Filtered categories and limits
 

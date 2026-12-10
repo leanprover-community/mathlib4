@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso false
+
 /-!
 # Transitivity of algebra norm
 

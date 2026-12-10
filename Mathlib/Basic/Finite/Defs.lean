@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Definition of the `Finite` typeclass
 

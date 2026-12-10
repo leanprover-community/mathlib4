@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor
 
+set_option doc.verso false
+
 /-!
 # The right derivability structure attached to a model category
 

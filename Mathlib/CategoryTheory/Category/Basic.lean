@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
+set_option doc.verso false
+
 /-!
 # Categories
 

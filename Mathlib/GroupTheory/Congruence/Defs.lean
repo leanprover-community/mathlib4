@@ -11,6 +11,8 @@ public import Mathlib.Order.Setoid.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso false
+
 /-!
 # Congruence relations
 

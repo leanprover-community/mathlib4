@@ -10,6 +10,8 @@ public import Batteries.Util.LibraryNote -- For `library_note` command.
 public import Mathlib.Tactic.ExtendDoc
 public import Mathlib.Tactic.PPWithUniv
 
+set_option doc.verso false
+
 /-!
 # Basic tactics and utilities for tactic writing
 

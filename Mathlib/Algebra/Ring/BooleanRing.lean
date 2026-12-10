@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso false
+
 /-!
 # Boolean rings
 

@@ -16,6 +16,8 @@ public import Mathlib.Data.Int.Cast.Lemmas
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Star monoids, rings, and modules
 

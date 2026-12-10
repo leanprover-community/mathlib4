@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Periodic
 
 import Mathlib.Algebra.Field.Opposite
 
+set_option doc.verso false
+
 /-!
 # Periodic functions
 

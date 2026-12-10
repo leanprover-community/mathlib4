@@ -14,6 +14,8 @@ public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
 
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+set_option doc.verso false
+
 /-!
 # Extensive categories
 

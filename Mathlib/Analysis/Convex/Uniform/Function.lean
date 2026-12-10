@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Module.Basic
 
+set_option doc.verso false
+
 /-!
 # Uniformly convex functions
 

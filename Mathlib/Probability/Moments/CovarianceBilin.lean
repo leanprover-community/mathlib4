@@ -12,6 +12,8 @@ public import Mathlib.Probability.Moments.CovarianceBilinDual
 
 import Mathlib.Probability.Moments.Basic
 
+set_option doc.verso false
+
 /-!
 # Covariance in Hilbert spaces
 

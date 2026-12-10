@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.RightHomology
 
+set_option doc.verso false
+
 /-!
 # Homology of short complexes
 

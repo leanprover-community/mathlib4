@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso false
+
 /-!
 # Sums of translates of a continuous function is a period continuous function.
 -/

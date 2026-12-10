@@ -13,6 +13,8 @@ public import Mathlib.Order.SuccPred.Nat
 import Mathlib.Data.List.GetD
 import Mathlib.Order.Interval.Set.Monotone
 
+set_option doc.verso false
+
 /-!
 # The `n`th Number Satisfying a Predicate
 

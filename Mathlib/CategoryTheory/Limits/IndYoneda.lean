@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Opposites
 public import Mathlib.CategoryTheory.Limits.Yoneda
 
+set_option doc.verso false
+
 /-!
 # Ind- and pro- (co)yoneda lemmas
 

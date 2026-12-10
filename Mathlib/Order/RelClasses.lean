@@ -10,6 +10,8 @@ public import Mathlib.Order.OrderDual
 
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option doc.verso false
+
 /-!
 # Unbundled relation classes
 

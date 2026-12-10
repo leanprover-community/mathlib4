@@ -10,6 +10,8 @@ public import Mathlib.Algebra.FreeMonoid.UniqueProds
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 
+set_option doc.verso false
+
 /-!
 # Free Algebras
 

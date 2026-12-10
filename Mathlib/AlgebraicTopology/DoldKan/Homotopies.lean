@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.AlgebraicTopology.DoldKan.Notations
 
+set_option doc.verso false
+
 /-!
 # Construction of homotopies for the Dold-Kan correspondence
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
 import Mathlib.Algebra.Algebra.Rat
 
+set_option doc.verso false
+
 /-!
 # Number fields
 

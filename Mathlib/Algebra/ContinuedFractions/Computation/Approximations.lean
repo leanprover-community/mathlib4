@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Fib.Basic
 
 import Mathlib.Tactic.Monotonicity
 
+set_option doc.verso false
+
 /-!
 # Approximations for Continued Fraction Computations (`GenContFract.of`)
 

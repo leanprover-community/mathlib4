@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit
 
+set_option doc.verso false
+
 /-!
 # Basic inclusion extensions for interval_dyadic_real
 

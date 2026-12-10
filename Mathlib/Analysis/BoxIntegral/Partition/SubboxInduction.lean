@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Box.SubboxInduction
 public import Mathlib.Analysis.BoxIntegral.Partition.Tagged
 
+set_option doc.verso false
+
 /-!
 # Induction on subboxes
 

@@ -12,6 +12,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring.Basic
 import Mathlib.Tactic.Zify
 
+set_option doc.verso false
+
 /-!
 # Lemmas about `Nat.nthRoot`
 

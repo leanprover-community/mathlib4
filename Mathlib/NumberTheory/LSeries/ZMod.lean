@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 import Mathlib.Analysis.Analytic.Uniqueness
 
+set_option doc.verso false
+
 /-!
 # L-series of functions on `ZMod N`
 

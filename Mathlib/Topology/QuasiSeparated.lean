@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.NoetherianSpace
 
+set_option doc.verso false
+
 /-!
 # Quasi-separated spaces
 

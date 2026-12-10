@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.NNRat.Defs
 public import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso false
+
 /-! # The nonnegative rationals are `Encodable`.
 
 As a consequence we also get the instance `Countable ℚ≥0`.

@@ -14,6 +14,8 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso false
+
 /-!
 # Trace of a linear map
 

@@ -9,6 +9,8 @@ public import Mathlib.Data.Matrix.Basis
 public import Mathlib.GroupTheory.Congruence.BigOperators
 public import Mathlib.RingTheory.Jacobson.Ideal
 
+set_option doc.verso false
+
 /-!
 # Ideals in a matrix ring
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.Ring.Basic
 
+set_option doc.verso false
+
 /-!
 # Automation for proving inequalities in commutative (semi)rings
 

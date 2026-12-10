@@ -11,6 +11,8 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Algebra.Group.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/

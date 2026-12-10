@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.Algebra.MvPolynomial.Equiv
 
+set_option doc.verso false
+
 /-!
 # Partial derivatives of polynomials
 

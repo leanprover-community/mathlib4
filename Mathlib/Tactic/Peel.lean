@@ -10,6 +10,8 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Order.Filter.Basic
 
+set_option doc.verso false
+
 /-!
 # The `peel` tactic
 

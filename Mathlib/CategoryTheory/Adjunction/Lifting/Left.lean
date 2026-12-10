@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Coequalizer
 
+set_option doc.verso false
+
 /-!
 # Adjoint lifting
 

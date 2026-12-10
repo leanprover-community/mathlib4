@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
+set_option doc.verso false
+
 /-! # Augmentation ideals
 
 * `Ideal.IsAugmentation` :  An ideal `I` of an `A`-algebra `S` is an augmentation ideal

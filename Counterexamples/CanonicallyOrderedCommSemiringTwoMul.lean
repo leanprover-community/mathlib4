@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Order
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso false
+
 /-!
 # A canonically ordered commutative semiring where multiplication by 2 is not injective
 

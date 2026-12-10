@@ -11,6 +11,8 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso false
+
 /-!
 # `move_add` a tactic for moving summands in expressions
 

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
 import Mathlib.CategoryTheory.Limits.Elements
 
+set_option doc.verso false
+
 /-!
 # Finite-limit-preserving presheaves
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.SplittingField.Construction
 
+set_option doc.verso false
+
 /-!
 # Primitive Element Theorem
 

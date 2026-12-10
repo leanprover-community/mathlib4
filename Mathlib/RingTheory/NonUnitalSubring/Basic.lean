@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 
 import Mathlib.Order.CompleteLattice.Finset
 
+set_option doc.verso false
+
 /-!
 # `NonUnitalSubring`s
 

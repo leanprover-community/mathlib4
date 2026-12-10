@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.Polynomial.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Nilpotents and units in multivariate polynomial rings
 

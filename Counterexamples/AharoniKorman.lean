@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Setoid.Partition
 public import Mathlib.Order.WellFoundedSet
 
+set_option doc.verso false
+
 /-!
 # Disproof of the Aharoni–Korman conjecture
 

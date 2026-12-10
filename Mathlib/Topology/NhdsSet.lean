@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Topology.Neighborhoods
 
+set_option doc.verso false
+
 /-!
 # Neighborhoods of a set
 

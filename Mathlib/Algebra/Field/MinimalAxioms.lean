@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.MinimalAxioms
 
+set_option doc.verso false
+
 /-!
 # Minimal Axioms for a Field
 

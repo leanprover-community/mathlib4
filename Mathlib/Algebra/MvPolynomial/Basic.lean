@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Polynomial.Core
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import Mathlib.Algebra.MonoidAlgebra.Support
 
+set_option doc.verso false
+
 /-!
 # Multivariate polynomials
 

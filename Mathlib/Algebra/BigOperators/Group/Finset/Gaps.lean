@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.Interval.Finset.Gaps
 
+set_option doc.verso false
+
 /-!
 # Sum of gaps
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Jordan.Basic
 
+set_option doc.verso false
+
 /-!
 # Symmetrized algebra
 

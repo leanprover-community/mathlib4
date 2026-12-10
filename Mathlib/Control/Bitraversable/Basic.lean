@@ -8,6 +8,8 @@ module
 public import Mathlib.Control.Bifunctor
 public import Mathlib.Control.Traversable.Basic
 
+set_option doc.verso false
+
 /-!
 # Bitraversable type class
 

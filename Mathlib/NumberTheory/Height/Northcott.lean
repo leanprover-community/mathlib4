@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.Height.Basic
 public import Mathlib.Order.Northcott
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on the Northcott property for heights
 

@@ -12,6 +12,8 @@ public import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Chains of roots and weights
 

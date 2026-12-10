@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 
+set_option doc.verso false
+
 /-!
 # Faithful group actions
 

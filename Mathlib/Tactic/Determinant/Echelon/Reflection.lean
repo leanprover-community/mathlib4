@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Matrix.OfLists
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso false
+
 /-!
 # Reflection certificates for determinants of echelon decompositions
 

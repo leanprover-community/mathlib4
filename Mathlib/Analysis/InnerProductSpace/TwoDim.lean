@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Complex.Orientation
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.LinearAlgebra.Alternating.Curry
 
+set_option doc.verso false
+
 /-!
 # Oriented two-dimensional real inner product spaces
 

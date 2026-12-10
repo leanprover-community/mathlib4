@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.CompleteLattice.Finset
 public import Mathlib.Order.Filter.Basic
 
+set_option doc.verso false
+
 /-!
 # Results relating filters to finiteness
 

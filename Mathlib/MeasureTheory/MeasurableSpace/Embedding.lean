@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
+set_option doc.verso false
+
 /-!
 # Measurable embeddings and equivalences
 

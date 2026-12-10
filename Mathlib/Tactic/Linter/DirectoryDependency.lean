@@ -14,6 +14,8 @@ meta import Lean.Data.Json.FromToJson.Extra
 
 -- This file is imported by the Header linter, hence has no mathlib imports.
 
+set_option doc.verso false
+
 /-! # The `directoryDependency` linter
 
 The `directoryDependency` linter detects imports between directories that are supposed to be

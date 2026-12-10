@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
+set_option doc.verso false
+
 /-!
 # The category of comonoids in a monoidal category.
 

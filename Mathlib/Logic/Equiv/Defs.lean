@@ -9,6 +9,8 @@ public import Mathlib.Basic.FunLike.Equiv
 public import Mathlib.Data.Quot
 public import Mathlib.Data.Subtype
 
+set_option doc.verso false
+
 /-!
 # Equivalence between types
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 
+set_option doc.verso false
+
 /-!
 # Operations on two-sided ideals
 

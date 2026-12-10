@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.Profinite.AsLimit
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 import Mathlib.Topology.ClopenBox
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Light profinite spaces
 

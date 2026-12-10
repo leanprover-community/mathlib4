@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Extensive
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
+set_option doc.verso false
+
 /-!
 # Adhesive categories
 

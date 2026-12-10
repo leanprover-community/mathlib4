@@ -8,6 +8,8 @@ module
 public meta import Lean.Meta.Tactic.Refl
 public import Mathlib.Basic.Logic.Basic
 
+set_option doc.verso false
+
 /-!
 # `subsingleton` tactic
 

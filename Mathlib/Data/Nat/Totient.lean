@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
+set_option doc.verso false
+
 /-!
 # Euler's totient function
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.GroupWithZero.Opposite
 public import Mathlib.Algebra.Notation.Pi.Basic
 
+set_option doc.verso false
+
 /-!
 # Definitions of group actions
 

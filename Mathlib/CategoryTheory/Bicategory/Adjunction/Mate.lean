@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 public import Mathlib.CategoryTheory.HomCongr
 
+set_option doc.verso false
+
 /-!
 # Mates in bicategories
 

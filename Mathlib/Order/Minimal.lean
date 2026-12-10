@@ -9,6 +9,8 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.WellFounded
 
+set_option doc.verso false
+
 /-!
 # Minimality and Maximality
 

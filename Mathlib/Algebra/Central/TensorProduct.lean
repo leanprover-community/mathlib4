@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Flat.Basic
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso false
+
 /-!
 # Lemmas about tensor products of central algebras
 

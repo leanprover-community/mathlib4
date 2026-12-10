@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Euclidean.PerpBisector
 
 import Mathlib.Algebra.QuadraticDiscriminant
 
+set_option doc.verso false
+
 /-!
 # Euclidean spaces
 

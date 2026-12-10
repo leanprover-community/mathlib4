@@ -9,6 +9,8 @@ public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Order.KrullDimension
 public import Mathlib.RingTheory.Ideal.Operations
 
+set_option doc.verso false
+
 /-!
 # Maps on modules and ideals
 

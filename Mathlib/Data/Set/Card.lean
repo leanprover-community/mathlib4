@@ -9,6 +9,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.Set.Finite.Powerset
 
+set_option doc.verso false
+
 /-!
 # Noncomputable Set Cardinality
 

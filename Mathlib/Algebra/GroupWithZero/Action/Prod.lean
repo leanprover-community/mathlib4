@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Prod
 public import Mathlib.Algebra.GroupWithZero.Action.End
 
+set_option doc.verso false
+
 /-!
 # Prod instances for multiplicative actions with zero
 

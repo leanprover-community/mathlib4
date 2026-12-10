@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
+set_option doc.verso false
+
 /-!
 # Circle integral transform
 

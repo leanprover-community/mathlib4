@@ -13,6 +13,8 @@ public import Batteries.Tactic.Exact
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.GCongr.ForwardAttr
 
+set_option doc.verso false
+
 /-!
 # The `gcongr` ("generalized congruence") tactic
 

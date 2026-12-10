@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
+set_option doc.verso false
+
 /-!
 # Sturm sequences
 

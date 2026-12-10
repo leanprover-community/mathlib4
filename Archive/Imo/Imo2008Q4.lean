@@ -10,6 +10,8 @@ public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # IMO 2008 Q4
 

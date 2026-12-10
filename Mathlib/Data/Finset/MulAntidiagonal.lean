@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Data.Set.MulAntidiagonal
 
+set_option doc.verso false
+
 /-! # Multiplication antidiagonal as a `Finset`.
 
 We construct the `Finset` of all pairs

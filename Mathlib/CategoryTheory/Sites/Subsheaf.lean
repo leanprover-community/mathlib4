@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
 public import Mathlib.CategoryTheory.Subfunctor.Image
 public import Mathlib.CategoryTheory.Subfunctor.Sieves
 
+set_option doc.verso false
+
 /-!
 # Subsheaf of types
 

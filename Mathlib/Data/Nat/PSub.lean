@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Basic
 
 import Mathlib.Algebra.Group.Nat.Defs
 
+set_option doc.verso false
+
 /-!
 # Partial predecessor and partial subtraction on the natural numbers
 

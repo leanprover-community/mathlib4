@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.FiniteAbelian.Duality
 public import Mathlib.NumberTheory.MulChar.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Duality for multiplicative characters
 

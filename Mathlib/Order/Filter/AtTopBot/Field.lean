@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Order.Filter.AtTopBot.Ring
 
+set_option doc.verso false
+
 /-!
 # Convergence to ±infinity in linear ordered (semi)fields
 -/

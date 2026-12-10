@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 
 import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 
+set_option doc.verso false
+
 /-!
 # Locality conditions on object properties
 

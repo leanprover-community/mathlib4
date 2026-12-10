@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Affine
 
 import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
 
+set_option doc.verso false
+
 /-!
 # Topological properties of convex sets
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.RingHom.Etale
 
 import Mathlib.RingTheory.Extension.Cotangent.BaseChange
 
+set_option doc.verso false
+
 /-!
 # Etale descends along faithfully flat ring maps
 

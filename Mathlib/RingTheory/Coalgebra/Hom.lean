@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Homomorphisms of `R`-coalgebras
 

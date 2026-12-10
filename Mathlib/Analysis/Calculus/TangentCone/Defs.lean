@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.Filter.Pointwise
 
+set_option doc.verso false
+
 /-!
 # Tangent cone
 

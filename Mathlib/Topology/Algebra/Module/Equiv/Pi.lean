@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
+set_option doc.verso false
+
 /-!
 # Continuous linear equivalences on (dependent) product types
 

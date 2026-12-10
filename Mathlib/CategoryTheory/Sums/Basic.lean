@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 
+set_option doc.verso false
+
 /-!
 # Binary disjoint unions of categories
 

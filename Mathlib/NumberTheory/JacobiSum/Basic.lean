@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.GaussSum
 import Mathlib.NumberTheory.MulChar.Lemmas
 import Mathlib.RingTheory.RootsOfUnity.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Jacobi Sums
 

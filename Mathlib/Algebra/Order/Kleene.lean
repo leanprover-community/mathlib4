@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Prod
 
 import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso false
+
 /-!
 # Kleene algebras
 

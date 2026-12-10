@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
+set_option doc.verso false
+
 /-!
 # Quaternion Groups
 

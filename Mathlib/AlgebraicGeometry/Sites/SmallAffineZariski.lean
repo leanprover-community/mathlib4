@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
+set_option doc.verso false
+
 /-!
 # The small affine Zariski site
 

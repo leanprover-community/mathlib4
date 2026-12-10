@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Chain
 
 import Mathlib.Data.List.Flatten
 
+set_option doc.verso false
+
 /-!
 # Split a list into contiguous runs of elements which pairwise satisfy a relation.
 

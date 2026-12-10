@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Topology.UniformSpace.Matrix
 
+set_option doc.verso false
+
 /-!
 # Analytic properties of the `star` operation on matrices
 

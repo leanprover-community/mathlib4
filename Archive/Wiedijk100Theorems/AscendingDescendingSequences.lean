@@ -11,6 +11,8 @@ public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Set.Monotone
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso false
+
 /-!
 # Erdős–Szekeres theorem
 

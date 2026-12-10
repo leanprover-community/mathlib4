@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Combinatorics.Quiver.Push
 
+set_option doc.verso false
+
 /-!
 # Symmetric quivers and arrow reversal
 

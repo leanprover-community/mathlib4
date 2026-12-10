@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.Equiv
 public import Mathlib.RingTheory.Coalgebra.Convolution
 
+set_option doc.verso false
+
 /-!
 # Hopf algebras
 

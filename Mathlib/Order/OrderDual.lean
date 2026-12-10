@@ -8,6 +8,8 @@ module
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Basic
 
+set_option doc.verso false
+
 /-!
 # Order dual
 

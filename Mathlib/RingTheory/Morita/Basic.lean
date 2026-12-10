@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso false
+
 /-!
 # Morita equivalence
 

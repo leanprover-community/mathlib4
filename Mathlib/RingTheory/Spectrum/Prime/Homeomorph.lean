@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso false
+
 /-!
 # Purely inseparable extensions are universal homeomorphisms
 

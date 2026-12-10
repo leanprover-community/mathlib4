@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso false
+
 /-!
 # Density of a finite set
 

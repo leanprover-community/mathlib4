@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Tactic.Positivity.Core
 
+set_option doc.verso false
+
 /-!
 # Ordered algebras
 

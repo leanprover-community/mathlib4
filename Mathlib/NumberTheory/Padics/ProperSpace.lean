@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 
 import Mathlib.Analysis.Normed.Field.ProperSpace
 
+set_option doc.verso false
+
 /-!
 # Properness of the p-adic numbers
 

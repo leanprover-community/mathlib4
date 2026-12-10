@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Field.GeomSum
 public import Mathlib.Basic.NNReal.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset -- for `Finset.sq_sum_div_le_sum_sq_div`
 
+set_option doc.verso false
+
 /-!
 # IMO 1982 Q3
 

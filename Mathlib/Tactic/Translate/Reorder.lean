@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Reordering arguments in a translation
 

@@ -9,6 +9,8 @@ public meta import Lean.Elab.Command
 public meta import Lean.Elab.InfoTree.Util
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `have` vs `let` linter
 

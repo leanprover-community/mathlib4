@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Process.Filtration
 public import Mathlib.Probability.Process.Indistinguishable
 
+set_option doc.verso false
+
 /-!
 # Limit of a stochastic process
 

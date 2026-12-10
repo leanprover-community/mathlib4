@@ -9,6 +9,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Cover
 public import Mathlib.Order.Iterate
 
+set_option doc.verso false
+
 /-!
 # Successor and predecessor
 

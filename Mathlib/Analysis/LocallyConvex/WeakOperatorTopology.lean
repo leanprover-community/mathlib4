@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso false
+
 /-!
 # The weak operator topology
 

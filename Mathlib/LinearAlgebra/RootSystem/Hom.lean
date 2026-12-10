@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 
+set_option doc.verso false
+
 /-!
 # Morphisms of root pairings
 

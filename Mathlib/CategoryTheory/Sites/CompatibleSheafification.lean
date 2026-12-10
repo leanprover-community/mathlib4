@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.CompatiblePlus
 public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
 
+set_option doc.verso false
+
 /-!
 # Compatibility of sheafification with functors
 

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.SetSemiring
 
 import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso false
+
 /-!
 # Algebra of sets
 

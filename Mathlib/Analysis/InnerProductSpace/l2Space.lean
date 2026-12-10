@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 public import Mathlib.Analysis.Normed.Module.Bases
 
+set_option doc.verso false
+
 /-!
 # Hilbert sum of a family of inner product spaces
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.RingTheory.Finiteness.Ideal
 
+set_option doc.verso false
+
 /-!
 # Minimum Cardinality of generating set of a submodule
 

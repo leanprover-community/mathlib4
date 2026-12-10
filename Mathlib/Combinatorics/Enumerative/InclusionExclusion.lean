@@ -10,6 +10,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Module.BigOperators
 
+set_option doc.verso false
+
 /-!
 # Inclusion-exclusion principle
 

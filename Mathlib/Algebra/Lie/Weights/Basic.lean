@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Pi
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso false
+
 /-!
 # Weight spaces of Lie modules of nilpotent Lie algebras
 

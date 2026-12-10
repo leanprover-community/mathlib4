@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso false
+
 /-!
 # Quotients by submodules
 

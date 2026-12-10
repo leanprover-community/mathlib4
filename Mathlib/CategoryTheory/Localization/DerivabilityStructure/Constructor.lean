@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
+set_option doc.verso false
+
 /-!
 # Constructor for derivability structures
 

@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.Complex.Schwarz
 
+set_option doc.verso false
+
 /-!
 # Borel-Carathéodory theorem
 

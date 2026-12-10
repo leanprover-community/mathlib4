@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Generating "proxy types"
 

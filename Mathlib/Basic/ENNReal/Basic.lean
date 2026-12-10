@@ -13,6 +13,8 @@ public import Mathlib.Order.Interval.Set.WithBotTop
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso false
+
 /-!
 # Extended non-negative reals
 

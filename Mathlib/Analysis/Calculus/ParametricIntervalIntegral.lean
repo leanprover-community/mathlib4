@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso false
+
 /-!
 # Derivatives of interval integrals depending on parameters
 

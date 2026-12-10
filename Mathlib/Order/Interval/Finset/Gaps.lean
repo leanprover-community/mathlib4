@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Prod.Lex.Basic
 
+set_option doc.verso false
+
 /-!
 # Gaps of disjoint closed intervals
 

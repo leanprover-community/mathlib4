@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Polynomial.Derivative
 
 import Mathlib.Algebra.Group.Action.FunLike
 
+set_option doc.verso false
+
 /-!
 # Derivations
 

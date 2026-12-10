@@ -14,6 +14,8 @@ import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
+set_option doc.verso false
+
 /-!
 # `L²` inner product space structure on finite products of inner product spaces
 

@@ -15,6 +15,8 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.InjectiveObject
 import Mathlib.CategoryTheory.GuitartExact.Quotient
 import Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfLocalizedEquivalences
 
+set_option doc.verso false
+
 /-!
 # The injective derivability structure
 

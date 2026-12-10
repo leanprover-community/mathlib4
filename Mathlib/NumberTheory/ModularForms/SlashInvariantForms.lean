@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 public import Mathlib.NumberTheory.ModularForms.SlashActions
 
+set_option doc.verso false
+
 /-!
 # Slash invariant forms
 

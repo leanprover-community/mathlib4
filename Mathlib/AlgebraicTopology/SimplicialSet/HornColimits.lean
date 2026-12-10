@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Horns as colimits
 

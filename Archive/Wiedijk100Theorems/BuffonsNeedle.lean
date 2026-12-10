@@ -11,6 +11,8 @@ public import Mathlib.Probability.Density
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Notation
 
+set_option doc.verso false
+
 /-!
 # Freek № 99: Buffon's Needle
 

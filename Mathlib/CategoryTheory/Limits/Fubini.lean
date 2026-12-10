@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 
 import Mathlib.CategoryTheory.Products.Bifunctor
 
+set_option doc.verso false
+
 /-!
 # A Fubini theorem for categorical (co)limits
 

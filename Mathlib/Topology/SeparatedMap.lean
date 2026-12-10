@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 
+set_option doc.verso false
+
 /-!
 # Separated maps and locally injective maps out of a topological space.
 

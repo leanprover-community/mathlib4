@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Interval.Set.SuccPred
 
+set_option doc.verso false
+
 /-!
 # Finset intervals in a successor-predecessor order
 

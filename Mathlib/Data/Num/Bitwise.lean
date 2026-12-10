@@ -9,6 +9,8 @@ public import Mathlib.Data.Bool.Basic
 public import Mathlib.Data.Num.Basic
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso false
+
 /-!
 # Bitwise operations using binary representation of integers
 

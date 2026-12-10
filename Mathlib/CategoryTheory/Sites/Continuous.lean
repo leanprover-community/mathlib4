@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 
+set_option doc.verso false
+
 /-!
 # Continuous functors between sites.
 

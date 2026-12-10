@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
 public import Mathlib.Algebra.Order.Ring.Defs
 
+set_option doc.verso false
+
 /-!
 # Algebraic order homomorphism classes
 

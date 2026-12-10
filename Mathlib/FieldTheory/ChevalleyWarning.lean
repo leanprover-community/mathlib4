@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.MvPolynomial.CommRing
 
+set_option doc.verso false
+
 /-!
 # The Chevalley–Warning theorem
 

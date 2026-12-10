@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
 
+set_option doc.verso false
+
 /-!
 # Quadratic reciprocity.
 

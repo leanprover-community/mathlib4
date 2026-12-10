@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Abs
 
+set_option doc.verso false
+
 /-!
 # Further lemmas about the integers
 

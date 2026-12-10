@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 
+set_option doc.verso false
+
 /-!
 # Skew Monoid Algebras
 

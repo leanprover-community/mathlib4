@@ -16,6 +16,8 @@ public import Batteries.Util.ExtendedBinder
 public import Mathlib.Lean.Elab.Term
 public import Mathlib.Tactic.ScopedNS
 
+set_option doc.verso false
+
 /-!
 # The notation3 macro, simulating Lean 3's notation.
 -/

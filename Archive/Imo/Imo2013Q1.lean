@@ -11,6 +11,8 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity.Basic
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # IMO 2013 Q1
 

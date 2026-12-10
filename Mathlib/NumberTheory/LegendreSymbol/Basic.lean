@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
+set_option doc.verso false
+
 /-!
 # Legendre symbol
 

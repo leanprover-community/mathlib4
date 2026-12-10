@@ -9,6 +9,8 @@ public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Sets.Closeds
 
+set_option doc.verso false
+
 /-!
 # Locally constant functions
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso false
+
 /-!
 # Snowflaking of a metric space
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
+set_option doc.verso false
+
 /-!
 # Spaces orthogonal to the radius vector in spheres.
 

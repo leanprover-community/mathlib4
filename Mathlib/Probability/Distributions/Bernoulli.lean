@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso false
+
 /-!
 # Bernoulli distribution
 

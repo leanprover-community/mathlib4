@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 public import Mathlib.Topology.Algebra.WithZeroTopology
 
+set_option doc.verso false
+
 /-!
 # Valuative Relations as Valued
 

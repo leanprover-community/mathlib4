@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
+set_option doc.verso false
+
 /-!
 # Harmonic Functions
 

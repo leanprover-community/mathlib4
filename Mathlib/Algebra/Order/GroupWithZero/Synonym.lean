@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GroupWithZero.Defs
 public import Mathlib.Algebra.Order.Group.Synonym
 
+set_option doc.verso false
+
 /-!
 # Group with zero structure on the order type synonyms
 

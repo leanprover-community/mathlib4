@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Lean.Elab.Tactic.Basic
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `setm` tactic
 

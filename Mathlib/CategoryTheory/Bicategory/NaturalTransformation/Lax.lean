@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Lax
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Transformations between lax functors
 

@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso false
+
 /-!
 # Inverse function theorem
 

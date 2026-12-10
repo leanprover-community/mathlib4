@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Matroid.Minor.Delete
 
 import Mathlib.Tactic.TautoSet
 
+set_option doc.verso false
+
 /-!
 # Matroid Contraction
 

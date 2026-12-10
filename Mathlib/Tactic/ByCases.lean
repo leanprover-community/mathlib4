@@ -8,6 +8,8 @@ module
 public import Batteries.Tactic.PermuteGoals
 public import Mathlib.Tactic.Push
 
+set_option doc.verso false
+
 /-!
 # The `by_cases!` tactic
 

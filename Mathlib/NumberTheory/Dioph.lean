@@ -10,6 +10,8 @@ public import Mathlib.Data.PFun
 public import Mathlib.Data.Vector3
 public import Mathlib.NumberTheory.PellMatiyasevic
 
+set_option doc.verso false
+
 /-!
 # Diophantine functions and Matiyasevic's theorem
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Opposites
 
+set_option doc.verso false
+
 /-!
 # Morphisms from equations between objects.
 

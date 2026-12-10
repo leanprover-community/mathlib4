@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 
+set_option doc.verso false
+
 /-!
 # Lie brackets of vector fields on manifolds
 

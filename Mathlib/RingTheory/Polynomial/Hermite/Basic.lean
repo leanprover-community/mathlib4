@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
+set_option doc.verso false
+
 /-!
 # Hermite polynomials
 

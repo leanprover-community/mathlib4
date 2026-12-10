@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Finite
 
+set_option doc.verso false
+
 /-!
 # Presentation of a colimit of objects equipped with a presentation
 

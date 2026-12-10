@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.Cone.Basic
 
+set_option doc.verso false
+
 variable {𝕜 E : Type*} [AddCommGroup E] [TopologicalSpace E]
 
 namespace ConvexCone

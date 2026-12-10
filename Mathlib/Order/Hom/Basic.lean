@@ -9,6 +9,8 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso false
+
 /-!
 # Order homomorphisms
 
@@ -68,6 +70,7 @@ We also define two functions to convert other bundled maps to `α →o β`:
 
 monotone map, bundled morphism
 -/
+set_option linter.style.longFile 1700
 
 @[expose] public section
 

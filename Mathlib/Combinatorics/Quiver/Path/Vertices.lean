@@ -12,6 +12,8 @@ import Mathlib.Algebra.NeZero
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Set.Insert
 
+set_option doc.verso false
+
 /-!
 # Path Vertices
 

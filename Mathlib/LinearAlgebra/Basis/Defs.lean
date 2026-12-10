@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Bases
 

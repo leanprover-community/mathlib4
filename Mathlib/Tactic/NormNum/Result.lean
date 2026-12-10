@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Nat
 
 import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso false
+
 /-!
 # The `Result` type for `norm_num`
 

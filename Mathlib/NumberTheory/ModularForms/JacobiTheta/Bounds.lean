@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
+set_option doc.verso false
+
 /-!
 # Asymptotic bounds for Jacobi theta functions
 

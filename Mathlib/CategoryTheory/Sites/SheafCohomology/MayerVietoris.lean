@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.Biproducts
 public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+set_option doc.verso false
+
 /-!
 # The Mayer-Vietoris exact sequence in sheaf cohomology
 

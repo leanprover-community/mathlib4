@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.MulOpposite
 
+set_option doc.verso false
+
 /-!
 # Subring of opposite rings
 

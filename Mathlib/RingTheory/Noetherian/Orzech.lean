@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.OrzechProperty
 
 import Mathlib.Algebra.Module.Submodule.IterateMapComap
 
+set_option doc.verso false
+
 /-!
 # Noetherian rings have the Orzech property
 

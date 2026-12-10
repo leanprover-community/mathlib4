@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Nat.Cast.Field
 
+set_option doc.verso false
+
 /-!
 # Exponential Power Series
 

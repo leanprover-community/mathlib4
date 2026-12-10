@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 
+set_option doc.verso false
+
 /-!
 # Additivity on measurable sets with finite measure
 

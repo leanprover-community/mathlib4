@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso false
+
 /-!
 # Localization of Submodules
 

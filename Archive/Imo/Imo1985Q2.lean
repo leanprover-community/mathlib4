@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Data.Int.NatAbs
 public import Mathlib.Data.Nat.ModEq
 
+set_option doc.verso false
+
 /-!
 # IMO 1985 Q2
 

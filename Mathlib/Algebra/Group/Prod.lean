@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Logic.Equiv.Prod
 public import Mathlib.Tactic.TermCongr
 
+set_option doc.verso false
+
 /-!
 # Monoid, group etc. structures on `M × N`
 

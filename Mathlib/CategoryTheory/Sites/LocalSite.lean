@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Elements
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
+set_option doc.verso false
+
 /-!
 # Local sites
 

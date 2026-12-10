@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
 
+set_option doc.verso false
+
 /-! # Essential surjectivity of the functor induced on composable arrows
 
 Assuming that `L : C ⥤ D` is a localization functor for a class of morphisms `W`

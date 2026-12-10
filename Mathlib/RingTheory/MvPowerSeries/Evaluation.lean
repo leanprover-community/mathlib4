@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.UniformRing
 
 import Mathlib.RingTheory.Ideal.BigOperators
 
+set_option doc.verso false
+
 /-! # Evaluation of multivariate power series
 
 Let `σ`, `R`, `S` be types, with `CommRing R`, `CommRing S`.

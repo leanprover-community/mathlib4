@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Measure.Real
 
 import Mathlib.Analysis.Oscillation
 
+set_option doc.verso false
+
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
 

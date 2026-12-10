@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.Partrec
 
+set_option doc.verso false
+
 /-!
 # Oracle computability
 

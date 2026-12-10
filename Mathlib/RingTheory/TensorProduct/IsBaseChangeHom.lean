@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
+set_option doc.verso false
+
 /-! # Base change properties for modules of linear maps
 
 * `IsBaseChange.linearMapRight`:

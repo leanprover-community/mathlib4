@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 
+set_option doc.verso false
+
 /-!
 # Evaluation of polynomials and degrees
 

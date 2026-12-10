@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
 
+set_option doc.verso false
+
 /-!
 # Construct a tripartite graph from its triangles
 

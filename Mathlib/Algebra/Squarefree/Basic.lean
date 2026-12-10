@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
+set_option doc.verso false
+
 /-!
 # Squarefree elements of monoids
 

@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.PolynomialExp
 
+set_option doc.verso false
+
 /-!
 # Infinitely smooth transition function
 

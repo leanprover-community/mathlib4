@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Basic
 
+set_option doc.verso false
+
 /-!
 # Properties of the natural number square root function.
 -/

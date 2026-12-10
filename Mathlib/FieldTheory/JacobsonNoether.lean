@@ -13,6 +13,8 @@ import Mathlib.Algebra.CharP.LinearMaps
 import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.GroupWithZero.Conj
 
+set_option doc.verso false
+
 /-!
 # The Jacobson-Noether theorem
 

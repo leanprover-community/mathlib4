@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Quiver.Basic
 
 import Mathlib.Order.Notation
 
+set_option doc.verso false
+
 /-!
 # Wide subquivers
 

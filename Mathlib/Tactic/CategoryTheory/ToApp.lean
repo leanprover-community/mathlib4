@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.AddRelatedDecl
 public import Mathlib.CategoryTheory.Category.Cat
 
+set_option doc.verso false
+
 /-!
 # The `to_app` attribute
 

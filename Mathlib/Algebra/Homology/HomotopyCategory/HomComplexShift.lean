@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Module.Equiv.Basic
 
+set_option doc.verso false
+
 /-! # Shifting cochains
 
 Let `C` be a preadditive category. Given two cochain complexes (indexed by `ℤ`),

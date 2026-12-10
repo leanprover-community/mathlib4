@@ -11,6 +11,8 @@ public import Mathlib.Tactic.FunProp.Core
 meta import Lean.Elab.InfoTree.Main
 import Mathlib.Tactic.InferParam
 
+set_option doc.verso false
+
 /-!
 # `funProp` tactic syntax
 -/

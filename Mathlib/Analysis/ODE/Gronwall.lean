@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso false
+
 /-!
 # Grönwall's inequality
 

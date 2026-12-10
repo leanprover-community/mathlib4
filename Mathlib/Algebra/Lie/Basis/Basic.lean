@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import Mathlib.Algebra.Lie.Weights.Cartan
 
+set_option doc.verso false
+
 /-!
 # Bases of semisimple Lie algebras
 

@@ -12,6 +12,8 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 
+set_option doc.verso false
+
 /-!
 # Properties of the integral of `mulExpNegMulSq`
 

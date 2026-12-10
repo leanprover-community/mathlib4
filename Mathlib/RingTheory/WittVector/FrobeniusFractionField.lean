@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 
+set_option doc.verso false
+
 /-!
 # Solving equations about the Frobenius map on the field of fractions of `𝕎 k`
 

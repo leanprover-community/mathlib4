@@ -12,6 +12,8 @@ public import Mathlib.Tactic.GRewrite.Core
 meta import Mathlib.Tactic.GRewrite.Core
 import Lean.Elab.ConfigEval
 
+set_option doc.verso false
+
 /-!
 # The generalized rewriting tactic
 

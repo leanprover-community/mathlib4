@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
+set_option doc.verso false
+
 /-!
 # Hadamard product of matrices
 

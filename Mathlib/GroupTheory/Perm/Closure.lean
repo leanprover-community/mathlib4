@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 
+set_option doc.verso false
+
 /-!
 # Closure results for permutation groups
 

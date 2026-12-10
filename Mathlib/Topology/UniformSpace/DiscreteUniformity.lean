@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso false
+
 /-! # Discrete uniformity
 
 The discrete uniformity is the smallest possible uniformity, the one for which

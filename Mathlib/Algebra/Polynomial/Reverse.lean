@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 public import Mathlib.Algebra.Polynomial.EraseLead
 
+set_option doc.verso false
+
 /-!
 # Reverse of a univariate polynomial
 

@@ -11,6 +11,8 @@ public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Lean.Elab.Tactic.RCases
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Generally useful tactics.
 -/

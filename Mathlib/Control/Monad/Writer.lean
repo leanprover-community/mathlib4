@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Monoid
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso false
+
 /-!
 # Writer monads
 

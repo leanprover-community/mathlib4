@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Asymptotics.Basic
 
 import Mathlib.Analysis.Normed.Ring.Basic
 
+set_option doc.verso false
+
 /-!
 # Arithmetic operations on asymptotic relations
 

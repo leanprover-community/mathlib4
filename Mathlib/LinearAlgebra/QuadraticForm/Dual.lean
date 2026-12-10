@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso false
+
 /-!
 # Quadratic form structures related to `Module.Dual`
 

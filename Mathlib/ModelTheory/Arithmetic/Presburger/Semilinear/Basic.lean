@@ -19,6 +19,8 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso false
+
 /-!
 # Semilinear sets are closed under intersection, set difference and complement
 

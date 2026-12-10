@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso false
+
 /-!
 # The lattice structure on `Submodule`s
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Tactic.Push
 
+set_option doc.verso false
+
 /-!
 # `lrat_proof` command
 

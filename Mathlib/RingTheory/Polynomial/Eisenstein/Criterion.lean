@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso false
+
 /-! # The Eisenstein criterion
 
 - `Polynomial.generalizedEisenstein` :

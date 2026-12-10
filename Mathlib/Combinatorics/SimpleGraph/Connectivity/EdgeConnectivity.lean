@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
+set_option doc.verso false
+
 /-!
 # Edge Connectivity
 

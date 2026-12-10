@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso false
+
 /-!
 # Theory of filters on sets
 

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Algebra.Order.Sub.Defs
 public import Mathlib.Data.Multiset.Dedup
 
+set_option doc.verso false
+
 /-!
 # Multisets form an ordered monoid
 

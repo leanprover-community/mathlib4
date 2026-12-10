@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Finset.Grade
 
+set_option doc.verso false
+
 /-!
 # Intervals of finsets as finsets
 

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 
+set_option doc.verso false
+
 /-!
 # Geck's construction of a Lie algebra associated to a root system
 

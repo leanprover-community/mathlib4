@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
+set_option doc.verso false
+
 /-! # Isometric continuous functional calculus
 
 This file adds a class for an *isometric* continuous functional calculus. This is separate from the

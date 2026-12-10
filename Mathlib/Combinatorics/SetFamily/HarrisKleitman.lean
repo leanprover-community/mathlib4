@@ -11,6 +11,8 @@ public import Mathlib.Combinatorics.SetFamily.Compression.Down
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso false
+
 /-!
 # Harris-Kleitman inequality
 

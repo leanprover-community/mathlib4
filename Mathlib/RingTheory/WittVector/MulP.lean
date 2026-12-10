@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.IsPoly
 
+set_option doc.verso false
+
 /-!
 # Multiplication by `n` in the ring of Witt vectors
 

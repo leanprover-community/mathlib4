@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GroupWithZero.Units.Equiv
 public import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso false
+
 /-!
 # Topological group with zero
 

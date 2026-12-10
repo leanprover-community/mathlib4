@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Topology.Algebra.Group.Order
 
+set_option doc.verso false
+
 /-!
 # Conversion lemmas
 

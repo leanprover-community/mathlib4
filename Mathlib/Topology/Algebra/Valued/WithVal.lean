@@ -13,6 +13,8 @@ public import Mathlib.Topology.Algebra.Valued.ValuedField
 import Mathlib.Algebra.Order.Hom.Units
 import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 
+set_option doc.verso false
+
 /-!
 # Ring topologised by a valuation
 

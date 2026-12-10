@@ -11,6 +11,8 @@ public import Mathlib.Algebra.GroupWithZero.NeZero
 public import Mathlib.Basic.Unique
 public import Mathlib.Tactic.Conv
 
+set_option doc.verso false
+
 /-!
 # Groups with an adjoined zero element
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Category.Pairwise
 public import Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover
 
+set_option doc.verso false
+
 /-!
 # Equivalent formulations of the sheaf condition
 

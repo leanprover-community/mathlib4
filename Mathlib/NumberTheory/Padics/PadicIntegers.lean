@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
 import Mathlib.Tactic.Bound
 
+set_option doc.verso false
+
 /-!
 # p-adic integers
 

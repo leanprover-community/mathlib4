@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso false
+
 /-!
 # Comparing sums and integrals
 

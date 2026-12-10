@@ -10,6 +10,8 @@ public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 
+set_option doc.verso false
+
 /-!
 # The range of a strongly measurable function is almost compact
 

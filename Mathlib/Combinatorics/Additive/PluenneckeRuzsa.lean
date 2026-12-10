@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
+set_option doc.verso false
+
 /-!
 # The Plünnecke-Ruzsa inequality
 

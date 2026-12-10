@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.Defs
 import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 import Mathlib.Algebra.Ring.Int.Defs
 
+set_option doc.verso false
+
 /-!
 # The filtration on abelian groups and rings
 

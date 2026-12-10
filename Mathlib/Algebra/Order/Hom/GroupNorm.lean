@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Hom.Basic
 
+set_option doc.verso false
+
 /-!
 # Algebraic order homomorphism classes
 

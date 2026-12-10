@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Set of factors
 

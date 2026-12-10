@@ -8,6 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+set_option doc.verso false
+
 /-!
 # Concrete categories
 

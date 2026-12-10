@@ -11,6 +11,8 @@ public import Mathlib.Data.ENat.Lattice
 import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.ENatToNat
 
+set_option doc.verso false
+
 /-!
 # Vertex cover
 

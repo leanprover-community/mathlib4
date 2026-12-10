@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Finiteness.Attr
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso false
+
 /-!
 # ⊤ and ⊥, bounded lattices and variants
 

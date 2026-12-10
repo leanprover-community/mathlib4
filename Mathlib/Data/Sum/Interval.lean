@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sum.Order
 
+set_option doc.verso false
+
 /-!
 # Finite intervals in a disjoint union
 

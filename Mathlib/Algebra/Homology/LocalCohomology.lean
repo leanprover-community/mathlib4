@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 
+set_option doc.verso false
+
 /-!
 # Local cohomology.
 

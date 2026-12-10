@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso false
+
 /-!
 # Lifting algebraic data classes along injective/surjective maps
 

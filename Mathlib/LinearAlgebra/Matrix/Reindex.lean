@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso false
+
 /-!
 # Changing the index type of a matrix
 

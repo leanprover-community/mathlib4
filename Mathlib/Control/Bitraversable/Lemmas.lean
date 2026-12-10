@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Control.Bitraversable.Basic
 
+set_option doc.verso false
+
 /-!
 # Bitraversable Lemmas
 

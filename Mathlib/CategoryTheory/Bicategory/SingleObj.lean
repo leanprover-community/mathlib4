@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.End
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso false
+
 /-!
 # Promoting a monoidal category to a single object bicategory.
 

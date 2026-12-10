@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.Rel.Separated
 
+set_option doc.verso false
+
 /-!
 # Covers in a uniform space
 

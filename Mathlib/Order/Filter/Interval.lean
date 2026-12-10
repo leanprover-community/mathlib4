@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Set.OrdConnected
 
 import Mathlib.Order.Filter.Bases.Finite
 
+set_option doc.verso false
+
 /-!
 # Convergence of intervals
 

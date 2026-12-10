@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 
+set_option doc.verso false
+
 /-!
 # Marginals of multivariate functions
 

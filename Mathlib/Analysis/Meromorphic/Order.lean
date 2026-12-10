@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.WithTop.Untop0
 public import Mathlib.Analysis.Meromorphic.Basic
 
+set_option doc.verso false
+
 /-!
 # Orders of Meromorphic Functions
 

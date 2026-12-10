@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 
+set_option doc.verso false
+
 /-!
 # Definition of Cayley graphs
 

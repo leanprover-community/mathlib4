@@ -10,6 +10,8 @@ public import Mathlib.Data.Fintype.OfMap
 
 import Mathlib.Data.Fin.Basic
 
+set_option doc.verso false
+
 /-!
 # Cycles of a list
 

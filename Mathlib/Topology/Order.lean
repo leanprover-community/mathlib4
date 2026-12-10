@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Defs.Induced
 
+set_option doc.verso false
+
 /-!
 # Ordering on topologies and (co)induced topologies
 

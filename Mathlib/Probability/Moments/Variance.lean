@@ -10,6 +10,8 @@ public import Mathlib.Probability.Moments.Covariance
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.Probability.Independence.Integrable
 
+set_option doc.verso false
+
 /-!
 # Variance of random variables
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Measure.Regular
 
+set_option doc.verso false
+
 /-!
 # Support of a Measure
 

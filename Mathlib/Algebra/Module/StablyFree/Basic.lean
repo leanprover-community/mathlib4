@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Finiteness.Small
 
 import Mathlib.LinearAlgebra.Basis.Prod
 
+set_option doc.verso false
+
 /-!
 # Stably free modules
 

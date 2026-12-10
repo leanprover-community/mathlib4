@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.Ideal.Oka
 public import Mathlib.RingTheory.Noetherian.Defs
 
+set_option doc.verso false
+
 /-!
 # Noetherian rings and prime ideals
 

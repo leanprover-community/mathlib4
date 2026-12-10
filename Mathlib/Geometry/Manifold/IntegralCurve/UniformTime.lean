@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
+set_option doc.verso false
+
 /-!
 # Uniform time lemma for the global existence of integral curves
 

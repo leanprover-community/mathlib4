@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Presentation.Basic
 
+set_option doc.verso false
+
 /-!
 # The tautological presentation of a module
 

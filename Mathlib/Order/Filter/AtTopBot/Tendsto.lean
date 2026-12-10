@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Disjoint
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso false
+
 /-!
 # Limits of `Filter.atTop` and `Filter.atBot`
 

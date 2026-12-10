@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Tools for the unicode Linter
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso false
+
 /-!
 # Bialgebras
 

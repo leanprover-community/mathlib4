@@ -12,6 +12,8 @@ public import Mathlib.Topology.DenseEmbedding
 
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso false
+
 /-!
 # Further properties of homeomorphisms
 

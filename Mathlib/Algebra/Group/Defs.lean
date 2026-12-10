@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.DivInvMonoid
 
+set_option doc.verso false
+
 /-!
 # Groups
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.MetricSpace.Perfect
 
 import Mathlib.Topology.Separation.CountableSeparatingOn
 
+set_option doc.verso false
+
 /-!
 # The Borel sigma-algebra on Polish spaces
 

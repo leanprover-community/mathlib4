@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.ZMod.Defs
 
+set_option doc.verso false
+
 /-!
 # Basic Theorems About Bitvectors
 

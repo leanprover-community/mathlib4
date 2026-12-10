@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
+set_option doc.verso false
+
 /-!
 # Tower law for purely inseparable extensions
 

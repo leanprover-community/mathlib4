@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 
+set_option doc.verso false
+
 /-! # Basic results on conditionally complete partial orders
 
 This file contains some basic results on conditionally complete partial orders, and is intended

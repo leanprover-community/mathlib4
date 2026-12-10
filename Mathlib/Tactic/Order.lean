@@ -16,6 +16,8 @@ public import Mathlib.Tactic.Order.Preprocessing
 public import Mathlib.Tactic.Order.ToInt
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso false
+
 /-!
 # `order` tactic
 

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 
 import Mathlib.Tactic.Group
 
+set_option doc.verso false
+
 /-!
 # The topological abelianization of a group.
 

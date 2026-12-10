@@ -11,6 +11,8 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib.Topology.Category.Profinite.Nobeling.Successor
 import Mathlib.Topology.Category.Profinite.Nobeling.ZeroLimit
 
+set_option doc.verso false
+
 /-!
 # Nöbeling's theorem
 

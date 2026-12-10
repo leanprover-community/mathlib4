@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Order.SuccPred.Nat
 public import Mathlib.SetTheory.Ordinal.Basic
 
+set_option doc.verso false
+
 /-!
 # Ordinal arithmetic
 

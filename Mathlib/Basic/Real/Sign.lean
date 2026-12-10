@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.Real.Basic
 
+set_option doc.verso false
+
 /-!
 # Real sign function
 

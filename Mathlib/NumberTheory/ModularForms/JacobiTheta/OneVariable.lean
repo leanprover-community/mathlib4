@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
+set_option doc.verso false
+
 /-! # Jacobi's theta function
 
 This file defines the one-variable Jacobi theta function

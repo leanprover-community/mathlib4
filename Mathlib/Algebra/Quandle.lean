@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Racks and Quandles
 

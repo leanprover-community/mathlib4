@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
+set_option doc.verso false
+
 /-!
 # Various results about unramified algebras
 

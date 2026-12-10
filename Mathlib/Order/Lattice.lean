@@ -13,6 +13,8 @@ public import Mathlib.Order.ULift
 
 import Mathlib.Tactic.GRewrite
 
+set_option doc.verso false
+
 /-!
 # Basic properties of lattices
 

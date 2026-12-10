@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 
 import Mathlib.RingTheory.Localization.Integer
 
+set_option doc.verso false
+
 /-!
 # Matrices and linear equivalences
 

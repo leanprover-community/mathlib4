@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Constructors
 public import Mathlib.RingTheory.RingHom.Locally
 
+set_option doc.verso false
+
 /-!
 # Properties of morphisms from properties of ring homs.
 

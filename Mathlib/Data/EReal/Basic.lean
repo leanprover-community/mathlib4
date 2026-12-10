@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Order.Hom.WithTopBot
 
+set_option doc.verso false
+
 /-!
 # The extended real numbers
 

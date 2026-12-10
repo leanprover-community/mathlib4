@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso false
+
 /-!
 # Integral over a torus in `ℂⁿ`
 

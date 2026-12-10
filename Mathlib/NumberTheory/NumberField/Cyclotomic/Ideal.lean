@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
 import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
 
+set_option doc.verso false
+
 /-!
 # Ideals in cyclotomic fields
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
+set_option doc.verso false
+
 /-!
 # Cocontinuous functors between sites.
 

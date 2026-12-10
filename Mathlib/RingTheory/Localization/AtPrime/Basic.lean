@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Localization.Ideal
 
 import Mathlib.RingTheory.Localization.Basic
 
+set_option doc.verso false
+
 /-!
 # Localizations of commutative rings at the complement of a prime ideal
 

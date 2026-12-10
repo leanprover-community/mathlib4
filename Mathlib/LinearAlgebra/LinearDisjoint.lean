@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Submodule
 public import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso false
+
 /-!
 # Linearly disjoint submodules
 

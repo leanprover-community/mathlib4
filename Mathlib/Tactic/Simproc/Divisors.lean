@@ -15,6 +15,8 @@ import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 import Mathlib.Util.CompileInductive
 
+set_option doc.verso false
+
 /-! # Divisor Simprocs
 
 This file implements (d)simprocs to compute various objects related to divisors:

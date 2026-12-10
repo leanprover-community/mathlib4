@@ -12,6 +12,8 @@ import Mathlib.Data.List.Induction
 import Mathlib.Order.BoundedOrder.Lattice
 import Mathlib.Order.MinMax
 
+set_option doc.verso false
+
 /-!
 # Minimum and maximum of lists
 

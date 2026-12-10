@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
+set_option doc.verso false
+
 /-!
 # Abelian varieties
 

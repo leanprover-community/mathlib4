@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Shift
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso false
+
 /-!
 # Derivatives of `x ^ m`, `m : ℤ`
 

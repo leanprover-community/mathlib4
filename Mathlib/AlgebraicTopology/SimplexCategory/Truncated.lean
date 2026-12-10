@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso false
+
 /-! # Properties of the truncated simplex category
 
 We prove that for `n > 0`, the inclusion functor from the `n`-truncated simplex category to the

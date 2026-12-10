@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.FermatPsp
 import Mathlib.Data.Nat.Factorization.PrimePow
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso false
+
 /-!
 # Carmichael numbers
 

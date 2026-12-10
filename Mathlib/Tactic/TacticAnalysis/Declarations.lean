@@ -13,6 +13,8 @@ public import Mathlib.Tactic.ExtractGoal
 public import Mathlib.Tactic.TacticAnalysis
 public import Mathlib.Util.ParseCommand
 
+set_option doc.verso false
+
 /-!
 # Tactic linters
 

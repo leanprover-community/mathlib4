@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Finite
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Coset.Defs
 
+set_option doc.verso false
+
 /-!
 # Tiles for tilings
 

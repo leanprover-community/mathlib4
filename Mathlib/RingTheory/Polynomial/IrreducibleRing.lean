@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Polynomial.Nilpotent
 
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 
+set_option doc.verso false
+
 /-!
 # Polynomials over an irreducible ring
 

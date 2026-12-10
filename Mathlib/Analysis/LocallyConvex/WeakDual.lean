@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 
+set_option doc.verso false
+
 /-!
 # Weak Dual in Topological Vector Spaces
 

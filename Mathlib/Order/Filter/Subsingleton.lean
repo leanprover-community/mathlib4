@@ -10,6 +10,8 @@ public import Mathlib.Order.Filter.Prod
 
 import Mathlib.Order.Filter.Ultrafilter.Defs
 
+set_option doc.verso false
+
 /-!
 # Subsingleton filters
 

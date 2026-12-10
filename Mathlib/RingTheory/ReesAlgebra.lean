@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso false
+
 /-!
 # Rees algebra
 

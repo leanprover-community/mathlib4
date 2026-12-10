@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Prod
 
+set_option doc.verso false
+
 /-!
 # Prod instances for additive and multiplicative actions
 

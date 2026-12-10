@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Algebra.Order.Group.Cone
 public import Mathlib.Algebra.Order.Star.Basic
 
+set_option doc.verso false
+
 /-! # The star order on `Unitization R A`
 
 Suppose `A` is a non-unital star-ordered star-`R`-algebra and that `R` is also star-ordered with

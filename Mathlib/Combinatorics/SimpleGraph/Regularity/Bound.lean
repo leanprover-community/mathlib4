@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Partition.Equipartition
 
+set_option doc.verso false
+
 /-!
 # Numerical bounds for Szemerédi Regularity Lemma
 

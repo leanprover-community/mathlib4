@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # IMO 2013 Q5
 

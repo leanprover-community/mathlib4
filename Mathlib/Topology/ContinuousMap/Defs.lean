@@ -9,6 +9,8 @@ public import Mathlib.Basic.FunLike.Basic
 public import Mathlib.Tactic.Lift
 public import Mathlib.Topology.Defs.Basic
 
+set_option doc.verso false
+
 /-!
 # Continuous bundled maps
 

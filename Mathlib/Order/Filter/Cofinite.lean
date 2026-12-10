@@ -15,6 +15,8 @@ public import Mathlib.Order.Filter.Pi
 public import Mathlib.Order.Filter.Prod
 public import Mathlib.Order.Heyting.Boundary
 
+set_option doc.verso false
+
 /-!
 # The cofinite filter
 

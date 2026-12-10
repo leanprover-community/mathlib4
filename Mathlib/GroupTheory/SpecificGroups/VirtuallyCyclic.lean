@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Virtually cyclic groups
 

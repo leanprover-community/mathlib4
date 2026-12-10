@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.CategoryTheory.Localization.SmallShiftedHom
 
+set_option doc.verso false
+
 /-!
 # Ext groups in abelian categories
 

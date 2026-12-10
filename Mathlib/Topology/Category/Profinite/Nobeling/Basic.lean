@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Ordinal.Basic
 public import Mathlib.Topology.Category.Profinite.Product
 public import Mathlib.Topology.LocallyConstant.Algebra
 
+set_option doc.verso false
+
 /-!
 # Preliminaries for Nöbeling's theorem
 

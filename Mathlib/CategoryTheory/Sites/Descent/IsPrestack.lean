@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 public import Mathlib.CategoryTheory.Sites.Over
 
+set_option doc.verso false
+
 /-!
 # Prestacks: descent of morphisms
 

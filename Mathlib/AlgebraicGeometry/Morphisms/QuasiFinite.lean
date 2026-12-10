@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.RingHom.QuasiFinite
 
 import Mathlib.RingTheory.ZariskisMainTheorem
 
+set_option doc.verso false
+
 /-!
 # Quasi-finite morphisms
 

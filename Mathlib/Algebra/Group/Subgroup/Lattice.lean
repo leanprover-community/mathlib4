@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Group.Submonoid.Operations
 
+set_option doc.verso false
+
 /-!
 # Lattice structure of subgroups
 

@@ -9,6 +9,8 @@ public meta import Batteries.Data.Char
 public meta import Lean.Elab.Command
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Cross-reference attributes
 

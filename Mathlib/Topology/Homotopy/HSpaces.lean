@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Path
 
+set_option doc.verso false
+
 /-!
 # H-spaces
 

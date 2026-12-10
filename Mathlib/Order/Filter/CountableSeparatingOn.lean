@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.CountableInter
 
+set_option doc.verso false
+
 /-!
 # Filters with countable intersections and countable separating families
 

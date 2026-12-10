@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.CategoryTheory.Sites.Precoverage
 
+set_option doc.verso false
+
 /-!
 # Sheafification of subpresheafs for precoverages
 

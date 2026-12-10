@@ -16,6 +16,8 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Group.OrderIso
 import Mathlib.Order.Filter.Ultrafilter.Defs
 
+set_option doc.verso false
+
 /-!
 # Pointwise operations on filters
 

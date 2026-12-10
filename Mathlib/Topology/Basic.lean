@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Topology.Defs.Filter
 
+set_option doc.verso false
+
 /-!
 # Openness and closedness of a set
 

@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Affine combinations of points
 

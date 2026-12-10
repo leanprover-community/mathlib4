@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
+set_option doc.verso false
+
 /-!
 # Acyclic graphs and trees
 

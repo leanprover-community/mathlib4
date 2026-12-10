@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso false
+
 /-!
 # Standard constructions on vector bundles
 

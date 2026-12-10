@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Topology.Algebra.NonUnitalAlgebra
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso false
+
 /-!
 # Non-unital topological star (sub)algebras
 

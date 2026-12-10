@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.SimpleFunc
 
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
+set_option doc.verso false
+
 /-!
 # Strongly measurable and finitely strongly measurable functions
 

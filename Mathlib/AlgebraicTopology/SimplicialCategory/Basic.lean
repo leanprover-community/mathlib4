@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 
 import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso false
+
 /-!
 # Simplicial categories
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Bundled
 public import Mathlib.ModelTheory.ElementarySubstructures
 
+set_option doc.verso false
+
 /-!
 # Bundled First-Order Structures
 

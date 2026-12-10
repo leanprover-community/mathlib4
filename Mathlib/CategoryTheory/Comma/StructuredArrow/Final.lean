@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+set_option doc.verso false
+
 /-!
 # Finality on Costructured Arrow categories
 

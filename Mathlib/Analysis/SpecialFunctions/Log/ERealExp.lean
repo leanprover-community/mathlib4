@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 
+set_option doc.verso false
+
 /-!
 # Extended Nonnegative Real Exponential
 

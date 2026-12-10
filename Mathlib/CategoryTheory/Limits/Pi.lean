@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+set_option doc.verso false
+
 /-!
 # Limits in the category of indexed families of objects.
 

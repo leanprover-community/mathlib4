@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Polynomial.Nilpotent
 
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
+set_option doc.verso false
+
 /-!
 # Characteristic polynomials
 

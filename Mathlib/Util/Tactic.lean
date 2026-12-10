@@ -8,6 +8,8 @@ module
 public meta import Lean.MetavarContext
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Miscellaneous helper functions for tactics.
 

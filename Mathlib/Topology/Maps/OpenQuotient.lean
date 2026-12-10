@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Maps.Basic
 
+set_option doc.verso false
+
 /-!
 # Open quotient maps
 

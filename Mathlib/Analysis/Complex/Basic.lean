@@ -14,6 +14,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Instances.RealVectorSpace
 
+set_option doc.verso false
+
 /-!
 # Normed space structure on `ℂ`.
 

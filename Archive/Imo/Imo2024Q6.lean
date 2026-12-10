@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 2024 Q6
 

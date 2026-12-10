@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.TuringMachine.Computable
 
+set_option doc.verso false
+
 namespace Turing
 
 /--

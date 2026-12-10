@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Algebra.Module.Torsion.Prod
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
+set_option doc.verso false
+
 /-!
 # Quaternions
 

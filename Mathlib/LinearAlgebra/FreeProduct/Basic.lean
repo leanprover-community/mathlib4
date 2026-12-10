@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.ToTensorPower
 
+set_option doc.verso false
+
 /-!
 # The free product of $R$-algebras
 

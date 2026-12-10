@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.PowerSeries.CoeffMulMem
 
+set_option doc.verso false
+
 /-!
 # Weierstrass preparation theorem for power series over a complete local ring
 

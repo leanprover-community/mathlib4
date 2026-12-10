@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Lean.MessageData.Trace
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `#defeq_abuse` tactic and command combinators
 

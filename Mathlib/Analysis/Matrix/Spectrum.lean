@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
+set_option doc.verso false
+
 /-! # Spectral theory of Hermitian matrices
 
 This file proves the spectral theorem for matrices. The proof of the spectral theorem is based on

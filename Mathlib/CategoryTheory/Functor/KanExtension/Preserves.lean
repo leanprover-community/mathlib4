@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of Kan extensions
 

@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 
+set_option doc.verso false
+
 /-!
 # Sheaves taking values in a category
 

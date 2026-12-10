@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
+set_option doc.verso false
+
 /-!
 # Conformal Linear Maps
 

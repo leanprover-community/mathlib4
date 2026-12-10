@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.ProductMeasure
 
+set_option doc.verso false
+
 /-!
 # Independence of an infinite family of random variables
 

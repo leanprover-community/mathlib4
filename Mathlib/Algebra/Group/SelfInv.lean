@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Self-inverse elements
 

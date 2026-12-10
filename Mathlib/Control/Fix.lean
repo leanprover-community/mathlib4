@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Upto
 public import Mathlib.Data.Part
 public import Mathlib.Data.Stream.Defs
 
+set_option doc.verso false
+
 /-!
 # Fixed point
 

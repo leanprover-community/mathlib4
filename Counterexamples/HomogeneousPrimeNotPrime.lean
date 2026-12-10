@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Divisibility.Prod
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
+set_option doc.verso false
+
 /-!
 # A homogeneous ideal that is homogeneously prime but not prime
 

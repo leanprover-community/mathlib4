@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 
+set_option doc.verso false
+
 /-!
 # Uncurrying continuous alternating maps
 

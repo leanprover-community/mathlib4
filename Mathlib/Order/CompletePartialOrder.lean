@@ -9,6 +9,8 @@ public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 public import Mathlib.Order.OmegaCompletePartialOrder
 
+set_option doc.verso false
+
 /-!
 # Complete Partial Orders
 

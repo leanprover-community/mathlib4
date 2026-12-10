@@ -9,6 +9,8 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso false
+
 /-!
 # Totally unimodular matrices
 

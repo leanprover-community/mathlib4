@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
+set_option doc.verso false
+
 /-!
 # Standard smooth algebras
 

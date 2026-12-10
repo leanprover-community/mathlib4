@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Central.Defs
 
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso false
+
 /-!
 # Central Algebras
 

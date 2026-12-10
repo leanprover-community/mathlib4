@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
+set_option doc.verso false
+
 /-!
 # Ends and coends
 

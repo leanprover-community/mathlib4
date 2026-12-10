@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Euclidean.Triangle
 public import Mathlib.Topology.MetricSpace.Congruence
 
+set_option doc.verso false
+
 /-!
 # Triangle congruence
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplex
 
+set_option doc.verso false
+
 /-!
 # Nonsingular simplicial sets
 

@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Counting binary trees with Catalan numbers
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso false
+
 /-!
 # Tensoring with a flat module is an exact functor
 

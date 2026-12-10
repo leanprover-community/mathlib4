@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 import Mathlib.NumberTheory.LucasPrimality
 
+set_option doc.verso false
+
 /-!
 # Fermat numbers
 

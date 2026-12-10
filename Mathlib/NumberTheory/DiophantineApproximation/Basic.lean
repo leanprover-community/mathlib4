@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Real.Irrational
 
 import Mathlib.RingTheory.Int.Basic
 
+set_option doc.verso false
+
 /-!
 # Diophantine Approximation
 

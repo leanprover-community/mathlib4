@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subring.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso false
+
 /-! # Subrings invariant under an action
 
 If a monoid acts on a ring via a `MulSemiringAction`, then `IsInvariantSubring` is

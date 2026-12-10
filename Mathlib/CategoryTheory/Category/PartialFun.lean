@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Category.Pointed
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 public import Mathlib.Data.PFun
 
+set_option doc.verso false
+
 /-!
 # The category of types with partial functions
 

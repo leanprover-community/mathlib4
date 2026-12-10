@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso false
+
 /-!
 # Change Of Rings
 

@@ -9,6 +9,8 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Finset.Filter
 public import Mathlib.Order.Lex
 
+set_option doc.verso false
+
 /-!
 # Finite types
 

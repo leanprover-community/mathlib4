@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso false
+
 /-! # Local properties of smooth functions which depend on both the source and target
 
 In this file, we consider local properties of functions between manifolds, which depend on both the

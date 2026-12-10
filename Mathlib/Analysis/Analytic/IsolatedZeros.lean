@@ -12,6 +12,8 @@ public import Mathlib.Order.Filter.EventuallyConst
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
+set_option doc.verso false
+
 /-!
 # Principle of isolated zeros
 

@@ -12,6 +12,8 @@ import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Ring.CharZero
 
+set_option doc.verso false
+
 /-!
 # Lemmas about powers in ordered fields.
 -/

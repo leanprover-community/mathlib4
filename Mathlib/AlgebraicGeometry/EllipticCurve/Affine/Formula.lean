@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
+set_option doc.verso false
+
 /-!
 # Negation and addition formulae for nonsingular points in affine coordinates
 

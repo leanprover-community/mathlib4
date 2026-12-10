@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 public import Mathlib.Order.BourbakiWitt
 
+set_option doc.verso false
+
 /-!
 # Category of types with an omega complete partial order
 

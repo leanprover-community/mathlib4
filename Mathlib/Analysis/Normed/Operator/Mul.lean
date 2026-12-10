@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
+set_option doc.verso false
+
 /-!
 # Results about operator norms in normed algebras
 

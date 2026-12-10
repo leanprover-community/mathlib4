@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Opposites
 
+set_option doc.verso false
+
 /-!
 # Subsemigroup of opposite semigroups
 

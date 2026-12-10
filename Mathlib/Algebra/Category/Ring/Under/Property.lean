@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso false
+
 /-!
 # Properties of `P.Under ⊤ R` for `R : CommRingCat`
 

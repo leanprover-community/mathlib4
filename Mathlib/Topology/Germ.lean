@@ -12,6 +12,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.Module.LinearMap.Defs
 
+set_option doc.verso false
+
 /-! # Germs of functions between topological spaces
 
 In this file, we prove basic properties of germs of functions between topological spaces,

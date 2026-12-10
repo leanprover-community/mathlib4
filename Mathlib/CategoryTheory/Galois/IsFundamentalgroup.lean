@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Galois.Topology
 
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso false
+
 /-!
 # Universal property of fundamental group
 

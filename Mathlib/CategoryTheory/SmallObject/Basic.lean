@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument
 
+set_option doc.verso false
+
 /-!
 # The small object argument
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
+set_option doc.verso false
+
 /-! # Measurability of the line derivative
 
 We prove in `measurable_lineDeriv` that the line derivative of a function (with respect to a

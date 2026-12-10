@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 
+set_option doc.verso false
+
 /-!
 # The topology on a ring induced by a valuation
 

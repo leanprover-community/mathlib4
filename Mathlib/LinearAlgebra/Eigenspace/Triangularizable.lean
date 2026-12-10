@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso false
+
 /-!
 # Triangularizable linear endomorphisms
 

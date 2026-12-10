@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.Seq.Defs
 
+set_option doc.verso false
+
 /-!
 # Basic Definitions/Theorems for Continued Fractions
 

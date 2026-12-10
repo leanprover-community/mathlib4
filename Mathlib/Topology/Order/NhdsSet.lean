@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso false
+
 /-!
 # Set neighborhoods of intervals
 

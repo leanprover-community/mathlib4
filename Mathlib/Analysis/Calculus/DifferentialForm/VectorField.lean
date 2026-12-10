@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.VectorField
 
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
+set_option doc.verso false
+
 /-!
 # Evaluation of the derivative of differential forms on vector fields
 

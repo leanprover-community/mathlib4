@@ -13,6 +13,8 @@ public import Mathlib.Topology.Sets.OpenCover
 
 import Mathlib.Order.Disjointed
 
+set_option doc.verso false
+
 /-!
 # Disjoint covers of profinite spaces
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Balanced
 public import Mathlib.CategoryTheory.LiftingProperties.Basic
 
+set_option doc.verso false
+
 /-!
 # Strong epimorphisms
 

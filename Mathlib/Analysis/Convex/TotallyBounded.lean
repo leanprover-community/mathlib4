@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
+set_option doc.verso false
+
 /-!
 # Totally Bounded sets and Convex Hulls
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso false
+
 /-! # Approximate units
 
 An *approximate unit* is a filter `l` such that multiplication on the left (or right) by `m : α`

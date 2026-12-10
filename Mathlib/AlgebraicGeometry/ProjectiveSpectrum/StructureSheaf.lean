@@ -10,6 +10,8 @@ public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+set_option doc.verso false
+
 /-!
 # The structure sheaf on `ProjectiveSpectrum 𝒜`.
 

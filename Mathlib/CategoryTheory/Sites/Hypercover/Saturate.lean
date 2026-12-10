@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 public import Mathlib.CategoryTheory.Sites.Hypercover.Homotopy
 
+set_option doc.verso false
+
 /-!
 # Saturation of a `0`-hypercover
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Topology.Bornology.Absorbs
 
+set_option doc.verso false
+
 /-!
 # Local convexity
 

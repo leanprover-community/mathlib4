@@ -12,6 +12,8 @@ public import Mathlib.ModelTheory.Definability
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso false
+
 /-!
 # Presburger definability and semilinear sets
 

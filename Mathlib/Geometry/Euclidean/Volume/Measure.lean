@@ -13,6 +13,8 @@ import Mathlib.Geometry.Euclidean.Projection
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
+set_option doc.verso false
+
 /-!
 # Volume measure for Euclidean geometry
 

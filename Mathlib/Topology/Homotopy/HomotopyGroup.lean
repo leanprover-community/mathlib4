@@ -11,6 +11,8 @@ public import Mathlib.GroupTheory.EckmannHilton
 
 import Mathlib.Algebra.Group.Ext
 
+set_option doc.verso false
+
 /-!
 # `n`th homotopy group
 

@@ -7,6 +7,8 @@ module
 
 import Mathlib.Tactic.Translate.ToAdditive
 
+set_option doc.verso false
+
 /-!
 # Notations for operations involving order and algebraic structure
 

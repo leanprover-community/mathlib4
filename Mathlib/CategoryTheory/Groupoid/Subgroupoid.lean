@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Groupoid.Basic
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import Mathlib.Data.Set.Lattice.Indexed
 
+set_option doc.verso false
+
 /-!
 # Subgroupoid
 

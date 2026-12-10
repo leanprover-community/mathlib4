@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Stalk
 
 import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 
+set_option doc.verso false
+
 /-!
 # Residue fields of points
 

@@ -12,6 +12,8 @@ public import Mathlib.Topology.MetricSpace.UniformConvergence
 
 import Mathlib.Tactic.ENatToNat
 
+set_option doc.verso false
+
 /-!
 # Non-primitive corecursion for sequences
 

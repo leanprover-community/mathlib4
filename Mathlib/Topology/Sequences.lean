@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Defs.Sequences
 public import Mathlib.Topology.Metrizable.Basic
 
+set_option doc.verso false
+
 /-!
 # Sequences in topological spaces
 

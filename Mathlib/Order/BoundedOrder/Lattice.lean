@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Lattice
 
+set_option doc.verso false
+
 /-!
 # Bounded lattices
 

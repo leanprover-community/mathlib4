@@ -14,6 +14,8 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Connected
 import Mathlib.CategoryTheory.Preadditive.LiftToFinset
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 
+set_option doc.verso false
+
 /-!
 # The Gabriel-Popescu theorem
 

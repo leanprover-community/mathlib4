@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Algebra.Polynomial.Derivation
 
+set_option doc.verso false
+
 /-!
 # Formal derivatives of univariate power series
 

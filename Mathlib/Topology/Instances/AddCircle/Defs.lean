@@ -18,6 +18,8 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.GroupTheory.QuotientGroup.ModEq
 
+set_option doc.verso false
+
 /-!
 # The additive circle
 

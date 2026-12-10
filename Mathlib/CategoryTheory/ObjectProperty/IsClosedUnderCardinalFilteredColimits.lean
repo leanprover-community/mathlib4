@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Basic
 
+set_option doc.verso false
+
 /-!
 # Accessibly embedded full subcategories
 

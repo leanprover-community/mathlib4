@@ -10,6 +10,8 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso false
+
 /-! # Conditionally complete partial orders
 
 This file defines *conditionally complete partial orders* with suprema, infima or both. These are

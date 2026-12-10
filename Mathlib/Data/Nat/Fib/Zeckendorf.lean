@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Fib.Basic
 
+set_option doc.verso false
+
 /-!
 # Zeckendorf's Theorem
 

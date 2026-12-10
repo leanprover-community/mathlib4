@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso false
+
 /-! # Product topology on power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`

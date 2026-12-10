@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Expand
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
+set_option doc.verso false
+
 /-!
 # Expand multivariate power series
 

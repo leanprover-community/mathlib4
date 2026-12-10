@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Topology.Constructions.SumProd
 
+set_option doc.verso false
+
 /-!
 # Topological monoids - definitions
 

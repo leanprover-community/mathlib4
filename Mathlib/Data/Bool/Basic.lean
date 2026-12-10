@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso false
+
 /-!
 # Booleans
 

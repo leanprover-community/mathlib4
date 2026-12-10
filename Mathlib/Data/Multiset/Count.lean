@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.Multiset.ZeroCons
 
+set_option doc.verso false
+
 /-!
 # Counting multiplicity in a multiset
 -/

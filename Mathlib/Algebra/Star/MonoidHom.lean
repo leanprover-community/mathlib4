@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso false
+
 /-!
 # Morphisms of star monoids
 

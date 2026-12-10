@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
+set_option doc.verso false
+
 /-!
 # Separable closure
 

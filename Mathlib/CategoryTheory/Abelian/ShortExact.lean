@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 import Mathlib.CategoryTheory.Abelian.Exact
 
+set_option doc.verso false
+
 /-! # Short Exact Sequences in Abelian Categories
 
 This file contains lemmas about short exact sequences in abelian categories.

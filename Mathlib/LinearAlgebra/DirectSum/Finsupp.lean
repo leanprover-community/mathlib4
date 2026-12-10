@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
+set_option doc.verso false
+
 /-!
 # Results on finitely supported functions.
 

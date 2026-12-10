@@ -10,6 +10,8 @@ public import Mathlib.Order.SupClosed
 
 import Mathlib.Order.Bounds.Lattice
 
+set_option doc.verso false
+
 /-!
 # Sets closed under countable join/meet
 

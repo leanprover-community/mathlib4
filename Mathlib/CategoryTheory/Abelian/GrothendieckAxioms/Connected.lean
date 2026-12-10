@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 
+set_option doc.verso false
+
 /-!
 # Pulling back connected colimits
 

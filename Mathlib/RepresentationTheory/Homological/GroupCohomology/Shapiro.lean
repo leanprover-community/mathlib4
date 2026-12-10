@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Coinduced
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 
+set_option doc.verso false
+
 /-!
 # Shapiro's lemma for group cohomology
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.GroupTheory.Congruence.Hom
 
+set_option doc.verso false
+
 /-!
 # Congruence relations
 

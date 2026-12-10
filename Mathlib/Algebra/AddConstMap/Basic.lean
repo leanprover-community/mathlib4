@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Module.NatInt
 import Mathlib.Algebra.Order.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Maps (semi)conjugating a shift to a shift
 

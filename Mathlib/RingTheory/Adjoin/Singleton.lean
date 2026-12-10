@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Tower
 
+set_option doc.verso false
+
 /-!
 # Adjoin one single element
 

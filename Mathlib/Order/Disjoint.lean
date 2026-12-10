@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.BoundedOrder.Lattice
 
+set_option doc.verso false
+
 /-!
 # Disjointness and complements
 

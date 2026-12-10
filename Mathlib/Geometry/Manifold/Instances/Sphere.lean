@@ -16,6 +16,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso false
+
 /-!
 # Manifold structure on the sphere
 

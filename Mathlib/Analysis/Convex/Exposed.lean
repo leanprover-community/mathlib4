@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 import Mathlib.Analysis.Convex.Function
 
+set_option doc.verso false
+
 /-!
 # Exposed sets
 

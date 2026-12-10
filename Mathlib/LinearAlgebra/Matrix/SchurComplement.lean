@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso false
+
 /-! # 2×2 block matrices and the Schur complement
 
 This file proves properties of 2×2 block matrices `[A B; C D]` that relate to the Schur complement

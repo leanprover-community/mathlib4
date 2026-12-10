@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso false
+
 /-!
 # Unitization norms
 

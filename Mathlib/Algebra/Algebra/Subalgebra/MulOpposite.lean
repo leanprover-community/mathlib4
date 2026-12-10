@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Ring.Subring.MulOpposite
 
+set_option doc.verso false
+
 /-!
 # Subalgebras of opposite rings
 

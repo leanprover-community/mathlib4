@@ -10,6 +10,8 @@ public import Mathlib.Order.Notation
 
 import Mathlib.Tactic.GRewrite
 
+set_option doc.verso false
+
 /-!
 # (Semi-)lattices
 

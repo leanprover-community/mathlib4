@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.Algebra.Field.Equiv
 import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso false
+
 /-!
 # Quotients of polynomial rings
 -/

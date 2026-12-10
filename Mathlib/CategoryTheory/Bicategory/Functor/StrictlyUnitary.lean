@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso false
+
 /-!
 # Strictly unitary lax functors and pseudofunctors
 

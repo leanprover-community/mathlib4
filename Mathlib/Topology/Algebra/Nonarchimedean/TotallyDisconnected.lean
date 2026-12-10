@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
+set_option doc.verso false
+
 /-!
 # Total separatedness of nonarchimedean groups
 

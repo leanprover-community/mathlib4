@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 
 import Mathlib.Analysis.Complex.Convex
 
+set_option doc.verso false
+
 /-!
 # Primitives of Holomorphic Functions
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Martingale.Basic
 
+set_option doc.verso false
+
 /-!
 # Centering lemma for stochastic processes
 

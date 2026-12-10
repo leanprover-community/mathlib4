@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Topology
 
 import Mathlib.Analysis.Normed.Field.Basic
 
+set_option doc.verso false
+
 /-!
 # Unique differentiability property in real normed spaces
 

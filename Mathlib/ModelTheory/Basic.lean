@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.SetTheory.Cardinal.Order
 
+set_option doc.verso false
+
 /-!
 # Basics on First-Order Structures
 

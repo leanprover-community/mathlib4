@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 
+set_option doc.verso false
+
 /-!
 # Abelian subcategories of triangulated categories
 

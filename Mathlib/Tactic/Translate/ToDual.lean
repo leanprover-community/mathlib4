@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Translate.TagUnfoldBoundary
 
+set_option doc.verso false
+
 /-!
 # The `@[to_dual]` attribute.
 

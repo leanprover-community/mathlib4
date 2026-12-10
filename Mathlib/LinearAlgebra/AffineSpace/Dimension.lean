@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso false
+
 /-!
 # (Finite) Dimension of an affine subspace
 

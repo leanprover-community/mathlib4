@@ -12,6 +12,8 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Defs
 
 import Batteries.Data.List.Count
 
+set_option doc.verso false
+
 /-!
 # Prime factorizations
 

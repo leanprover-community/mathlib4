@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Algebra.Module.Torsion.Free
 
+set_option doc.verso false
+
 /-!
 # Submodules of a module
 

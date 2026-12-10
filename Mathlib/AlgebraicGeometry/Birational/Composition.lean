@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Birational.Birational
 public import Mathlib.AlgebraicGeometry.Birational.Dominant
 
+set_option doc.verso false
+
 /-!
 # Composition of rational maps
 

@@ -10,6 +10,8 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 import Mathlib.Data.EReal.Operations
 
+set_option doc.verso false
+
 /-!
 # Structure groupoids
 

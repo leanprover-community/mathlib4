@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso false
+
 /-!
 # Restriction of a measure to a sub-σ-algebra
 

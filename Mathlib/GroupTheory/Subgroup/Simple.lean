@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Order.Atoms
 
+set_option doc.verso false
+
 /-!
 # Simple groups
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import Mathlib.RingTheory.Adjoin.FG
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso false
+
 /-!
 # Finitely generated subalgebras of a base change obtained from an element
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
+set_option doc.verso false
+
 /-!
 # The Lemma on Logarithmic Derivatives
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso false
+
 /-!
 # Hitting times of paths
 

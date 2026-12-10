@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Euclidean.MongePoint
 import Mathlib.Geometry.Euclidean.Angle.Sphere
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
 
+set_option doc.verso false
+
 /-!
 # Nine-point circle
 

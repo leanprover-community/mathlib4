@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso false
+
 /-!
 # Successors and predecessors of integers
 

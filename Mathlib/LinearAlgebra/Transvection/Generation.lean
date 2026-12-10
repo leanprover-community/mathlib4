@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Transvection.Basic
 
 import Mathlib.LinearAlgebra.Center
 
+set_option doc.verso false
+
 /-!
 # Dilatransvections generate the special linear group
 

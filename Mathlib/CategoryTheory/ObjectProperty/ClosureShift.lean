@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.Shift
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso false
+
 /-! # Closure operators and shifts
 
 In this file, we collect facts relating being stable under shifts with

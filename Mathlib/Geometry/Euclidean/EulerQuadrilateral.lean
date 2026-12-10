@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 
+set_option doc.verso false
+
 /-!
 # Euler's quadrilateral theorem
 

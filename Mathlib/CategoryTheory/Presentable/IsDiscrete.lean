@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
+set_option doc.verso false
+
 /-! # Presentable objects in discrete categories
 
 The purpose of this file is to show that a category with a single

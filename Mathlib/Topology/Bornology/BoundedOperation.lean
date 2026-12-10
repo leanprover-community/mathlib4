@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Bounded operations
 

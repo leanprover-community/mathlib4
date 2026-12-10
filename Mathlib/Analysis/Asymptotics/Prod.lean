@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.Basic
 public import Mathlib.Analysis.Normed.Group.Constructions
 
+set_option doc.verso false
+
 /-!
 # Asymptotic relations and product types
 

@@ -9,6 +9,8 @@ public meta import Mathlib.Algebra.Order.Round
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Floor Function for Rational Numbers
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Image
 public import Mathlib.Util.Delaborators
 
+set_option doc.verso false
+
 /-!
 # Directed indexed families and sets
 

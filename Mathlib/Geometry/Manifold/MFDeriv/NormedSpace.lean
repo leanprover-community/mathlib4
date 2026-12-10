@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
+set_option doc.verso false
+
 /-! # Equivalence of manifold differentiability with the basic definition for functions between
 vector spaces
 

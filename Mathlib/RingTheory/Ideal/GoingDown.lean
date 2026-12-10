@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.RingTheory.Flat.Localization
 
+set_option doc.verso false
+
 /-!
 # Going down
 

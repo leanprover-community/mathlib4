@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Piecewise
 
+set_option doc.verso false
+
 /-!
 # Interaction of big operators with piecewise functions
 

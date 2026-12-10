@@ -10,6 +10,8 @@ public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 
+set_option doc.verso false
+
 /-!
 # Termination of Continued Fraction Computations (`GenContFract.of`)
 

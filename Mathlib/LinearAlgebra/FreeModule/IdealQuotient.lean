@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 
+set_option doc.verso false
+
 /-! # Ideals in free modules over PIDs
 
 ## Main results

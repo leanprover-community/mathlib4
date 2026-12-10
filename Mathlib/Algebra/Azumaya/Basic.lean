@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Central.TensorProduct
 
 import Mathlib.Algebra.Central.End
 
+set_option doc.verso false
+
 /-!
 # Basic properties of Azumaya algebras
 

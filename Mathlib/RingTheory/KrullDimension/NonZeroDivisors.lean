@@ -12,6 +12,8 @@ import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
+set_option doc.verso false
+
 /-!
 # Krull dimension and non-zero-divisors
 

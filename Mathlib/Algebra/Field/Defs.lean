@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Rat.Init
 
+set_option doc.verso false
+
 /-!
 # Division (semi)rings and (semi)fields
 

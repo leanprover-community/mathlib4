@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 
+set_option doc.verso false
+
 /-!
 # Ostrowski's Theorem for number fields
 

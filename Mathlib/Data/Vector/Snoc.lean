@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso false
+
 /-!
 # Appending to the back of a vector
 

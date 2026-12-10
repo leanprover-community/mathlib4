@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 
+set_option doc.verso false
+
 /-!
 # Convex and concave piecewise functions
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Bounds.Basic
 
+set_option doc.verso false
+
 /-!
 # Intervals in Lattices
 

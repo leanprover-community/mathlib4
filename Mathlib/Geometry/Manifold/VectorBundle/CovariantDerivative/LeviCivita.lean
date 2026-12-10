@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
 import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso false
+
 /-!
 # The Levi-Civita connection on a Riemannian manifold
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Analytic.Basic
 
+set_option doc.verso false
+
 /-!
 # Changing origin in a power series
 

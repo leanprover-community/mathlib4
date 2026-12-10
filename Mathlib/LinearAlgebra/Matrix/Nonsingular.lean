@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso false
+
 /-!
 # Linear independence and nonsingularity of matrices
 

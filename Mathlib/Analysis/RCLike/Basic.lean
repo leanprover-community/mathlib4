@@ -16,6 +16,8 @@ public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
 

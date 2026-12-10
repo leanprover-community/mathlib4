@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 import Mathlib.GroupTheory.QuotientGroup.Finite
 
+set_option doc.verso false
+
 /-!
 # Homology and exactness of short complexes of abelian groups
 

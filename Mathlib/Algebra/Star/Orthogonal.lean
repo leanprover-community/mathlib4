@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Star.StarProjection
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso false
+
 /-!
 # Star-orthogonality
 

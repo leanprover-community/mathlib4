@@ -12,6 +12,8 @@ import Mathlib.Algebra.GroupWithZero.Action.Center
 import Mathlib.GroupTheory.ClassEquation
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 
+set_option doc.verso false
+
 /-!
 # Wedderburn's Little Theorem
 

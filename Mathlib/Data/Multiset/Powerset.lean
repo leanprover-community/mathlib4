@@ -10,6 +10,8 @@ public import Mathlib.Data.List.Zip
 public import Mathlib.Data.Multiset.Bind
 public import Mathlib.Data.Multiset.Range
 
+set_option doc.verso false
+
 /-!
 # The powerset of a multiset
 -/

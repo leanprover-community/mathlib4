@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Condexp
 public import Mathlib.Probability.Moments.Tilted
 
+set_option doc.verso false
+
 /-!
 # Sub-Gaussian random variables
 

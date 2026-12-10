@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.LinearAlgebra.AffineSpace.Ordered
 
+set_option doc.verso false
+
 /-!
 # The First- and Second-Derivative Tests
 

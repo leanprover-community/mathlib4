@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Image
 
 import Mathlib.Data.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Cardinality of a finite set
 

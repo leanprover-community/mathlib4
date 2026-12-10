@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso false
+
 /-!
 # Extended Nonnegative Real Logarithm
 

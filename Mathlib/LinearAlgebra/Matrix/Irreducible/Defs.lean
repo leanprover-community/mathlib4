@@ -10,6 +10,8 @@ public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Combinatorics.Quiver.Path.Vertices
 
+set_option doc.verso false
+
 /-!
 # Irreducibility and primitivity of nonnegative matrices
 

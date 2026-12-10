@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 
+set_option doc.verso false
+
 /-!
 # Ordinary hypergeometric function in a Banach algebra
 

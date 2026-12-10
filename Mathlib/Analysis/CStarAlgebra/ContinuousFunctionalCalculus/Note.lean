@@ -9,6 +9,8 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Documentation concerning the continuous functional calculus
 

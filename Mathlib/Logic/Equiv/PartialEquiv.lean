@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso false
+
 /-!
 # Partial equivalences
 

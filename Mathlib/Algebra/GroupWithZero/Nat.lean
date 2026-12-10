@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.GroupWithZero.Defs
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso false
+
 /-!
 # The natural numbers form a cancellative `CommMonoidWithZero`
 

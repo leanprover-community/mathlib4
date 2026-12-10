@@ -14,6 +14,8 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Module.End
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso false
+
 /-!
 # Finite products and sums over types and sets
 

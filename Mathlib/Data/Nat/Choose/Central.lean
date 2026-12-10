@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Data.Nat.GCD.Basic
 
+set_option doc.verso false
+
 /-!
 # Central binomial coefficients
 

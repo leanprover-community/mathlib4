@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 
+set_option doc.verso false
+
 /-!
 # Gaussian integral
 

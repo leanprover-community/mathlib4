@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
 
+set_option doc.verso false
+
 /-!
 # The bialgebra structure on monoid algebras
 

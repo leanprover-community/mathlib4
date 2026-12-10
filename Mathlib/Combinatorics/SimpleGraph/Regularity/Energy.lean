@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Energy of a partition
 

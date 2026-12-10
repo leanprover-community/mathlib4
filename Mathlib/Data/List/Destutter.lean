@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Chain
 
 import Mathlib.Data.List.Dedup
 
+set_option doc.verso false
+
 /-!
 # Destuttering of Lists
 

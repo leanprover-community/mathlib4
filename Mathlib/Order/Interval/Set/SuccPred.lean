@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.SuccPred.Basic
 
+set_option doc.verso false
+
 /-!
 # Set intervals in a successor-predecessor order
 

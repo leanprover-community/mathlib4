@@ -9,6 +9,8 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso false
+
 /-!
 # Affine independence
 

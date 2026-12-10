@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.GuitartExact.Basic
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
+set_option doc.verso false
+
 /-!
 # Guitart exact squares involving `Over` categories
 

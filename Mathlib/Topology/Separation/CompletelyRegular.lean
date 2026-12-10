@@ -12,6 +12,8 @@ import Mathlib.Topology.Algebra.Indicator
 import Mathlib.Topology.Order.Lattice
 import Mathlib.Topology.UrysohnsLemma
 
+set_option doc.verso false
+
 /-!
 # Completely regular topological spaces.
 

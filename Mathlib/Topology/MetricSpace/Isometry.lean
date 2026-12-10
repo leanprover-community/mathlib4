@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
+set_option doc.verso false
+
 /-!
 # Isometries
 

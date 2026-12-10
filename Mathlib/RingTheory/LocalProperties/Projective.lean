@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.LocalProperties.Submodule
 
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
+set_option doc.verso false
+
 /-!
 # Being projective is a local property
 

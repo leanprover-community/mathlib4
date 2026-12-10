@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Order.Interval.Set.Instances
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso false
+
 /-!
 # Topological (sub)algebras
 

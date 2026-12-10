@@ -15,6 +15,8 @@ import Mathlib.RingTheory.Localization.Free
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
+set_option doc.verso false
+
 /-!
 # The free locus of a module
 

@@ -10,6 +10,8 @@ public import Mathlib.Data.Vector.Basic
 public import Mathlib.Order.Setoid.Basic
 public import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso false
+
 /-!
 # Symmetric powers
 

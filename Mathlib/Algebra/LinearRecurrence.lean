@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
+set_option doc.verso false
+
 /-!
 # Linear recurrence
 

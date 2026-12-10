@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Extending an alternating map to the exterior algebra
 

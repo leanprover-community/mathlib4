@@ -10,6 +10,8 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Order.Interval.Set.Disjoint
 
+set_option doc.verso false
+
 /-!
 # Dissection of Cubes
 

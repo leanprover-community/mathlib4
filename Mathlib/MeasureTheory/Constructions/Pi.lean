@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso false
+
 /-!
 # Indexed product measures
 

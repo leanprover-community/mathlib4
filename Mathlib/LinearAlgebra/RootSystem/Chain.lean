@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
 public import Mathlib.Order.Interval.Set.OrdConnectedLinear
 
+set_option doc.verso false
+
 /-!
 # Chains of roots
 

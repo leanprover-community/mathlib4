@@ -15,6 +15,8 @@ public import Mathlib.Algebra.Ring.Submonoid.Pointwise
 public import Mathlib.Data.Set.Semiring
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
 
+set_option doc.verso false
+
 /-!
 # Multiplication and division of submodules of an algebra.
 

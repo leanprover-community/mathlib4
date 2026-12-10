@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Positivity
 meta import Batteries.Data.Float.Rat  -- shake: keep (for `#eval` sanity check)
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
+set_option doc.verso false
+
 /-!
 # Chudnovsky's formula for π
 

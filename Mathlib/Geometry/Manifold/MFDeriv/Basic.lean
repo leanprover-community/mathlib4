@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso false
+
 /-!
 # Basic properties of the manifold Fréchet derivative
 

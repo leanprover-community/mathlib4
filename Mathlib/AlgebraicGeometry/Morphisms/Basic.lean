@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 
+set_option doc.verso false
+
 /-!
 # Properties of morphisms between Schemes
 

@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.WithTerminal.Cone
 
+set_option doc.verso false
+
 /-!
 # Monomorphisms over a fixed object
 

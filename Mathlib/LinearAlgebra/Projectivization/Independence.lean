@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 
+set_option doc.verso false
+
 /-!
 # Independence in Projective Space
 

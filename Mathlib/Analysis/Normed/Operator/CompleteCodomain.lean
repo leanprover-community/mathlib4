@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso false
+
 /-! # Completeness of spaces of linear and multilinear maps
 
 If `E` is a nontrivial normed space over a nontrivially normed field `𝕜`, and `E` has a

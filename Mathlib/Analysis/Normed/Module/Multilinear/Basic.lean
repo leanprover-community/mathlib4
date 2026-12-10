@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 
 import Mathlib.Data.Fintype.CardEmbedding
 
+set_option doc.verso false
+
 /-!
 # Operator norm on the space of continuous multilinear maps
 

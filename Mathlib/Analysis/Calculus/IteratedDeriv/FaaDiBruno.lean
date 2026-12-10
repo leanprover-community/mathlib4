@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
+set_option doc.verso false
+
 /-!
 # Iterated derivatives of compositions
 

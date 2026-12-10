@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 
 import Mathlib.RingTheory.Finiteness.Nakayama
 
+set_option doc.verso false
+
 /-!
 # Nakayama's lemma
 

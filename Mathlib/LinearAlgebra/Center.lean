@@ -8,6 +8,8 @@ module
 
 public import Mathlib.LinearAlgebra.Transvection.Basic
 
+set_option doc.verso false
+
 /-!
 # Center of the algebra of linear endomorphisms
 

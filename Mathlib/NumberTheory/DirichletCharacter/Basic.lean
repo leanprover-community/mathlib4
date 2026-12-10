@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.NumberTheory.MulChar.Basic
 
+set_option doc.verso false
+
 /-!
 # Dirichlet Characters
 

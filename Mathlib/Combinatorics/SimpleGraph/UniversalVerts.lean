@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Represents
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 
+set_option doc.verso false
+
 /-!
 # Universal Vertices
 

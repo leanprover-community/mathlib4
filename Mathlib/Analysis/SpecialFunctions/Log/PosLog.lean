@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso false
+
 /-!
 # The Positive Part of the Logarithm
 

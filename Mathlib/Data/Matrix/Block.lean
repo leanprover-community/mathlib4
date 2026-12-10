@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Matrix.Composition
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso false
+
 /-!
 # Block Matrices
 

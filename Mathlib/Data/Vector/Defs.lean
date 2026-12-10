@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Defs
 public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 
+set_option doc.verso false
+
 /-!
 # The type `List.Vector`
 

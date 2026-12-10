@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.CategoryTheory.Triangulated.Yoneda
 
+set_option doc.verso false
+
 /-!
 # Long exact sequences of `Ext`-groups
 

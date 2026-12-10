@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
+set_option doc.verso false
+
 /-!
 # Constructing examples of manifolds over ℝ
 

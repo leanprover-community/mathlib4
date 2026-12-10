@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso false
+
 /-!
 # Uniform approximation
 

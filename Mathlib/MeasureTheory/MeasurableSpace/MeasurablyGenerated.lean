@@ -13,6 +13,8 @@ import Mathlib.Order.Filter.AtTopBot.CompleteLattice
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso false
+
 /-!
 # Measurably generated filters
 

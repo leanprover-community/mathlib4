@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso false
+
 /-!
 # Limits and asymptotics of power functions at `+∞`
 

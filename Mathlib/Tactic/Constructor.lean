@@ -9,6 +9,8 @@ public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Constructor
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `fconstructor` and `econstructor` tactics
 

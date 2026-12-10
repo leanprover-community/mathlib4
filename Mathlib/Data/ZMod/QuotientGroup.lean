@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso false
+
 /-!
 # `ZMod n` and quotient groups / rings
 

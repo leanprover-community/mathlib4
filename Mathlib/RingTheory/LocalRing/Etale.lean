@@ -12,6 +12,8 @@ import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.RingTheory.Smooth.Flat
 
+set_option doc.verso false
+
 /-!
 # Étale extensions of local rings
 

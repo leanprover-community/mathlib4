@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.IsLocalHomeomorph
 
+set_option doc.verso false
+
 /-!
 # Covering Maps
 

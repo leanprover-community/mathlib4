@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso false
+
 /-!
 # Taylor's formula with an integral remainder in higher dimensions
 

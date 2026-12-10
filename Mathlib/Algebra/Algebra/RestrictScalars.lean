@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso false
+
 /-!
 # The `RestrictScalars` type alias
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
+set_option doc.verso false
+
 /-!
 # Relation of smoothness and `Ω[S⁄R]`
 

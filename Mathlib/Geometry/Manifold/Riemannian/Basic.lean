@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
+set_option doc.verso false
+
 /-! # Riemannian manifolds
 
 A Riemannian manifold `M` is a real manifold such that its tangent spaces are endowed with an

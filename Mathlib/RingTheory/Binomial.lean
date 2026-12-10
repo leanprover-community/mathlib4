@@ -16,6 +16,8 @@ public import Mathlib.Tactic.Module
 import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso false
+
 /-!
 # Binomial rings
 

@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso false
+
 /-! # Existence of embeddings from finite types
 
 Let `s : Set α` be a finite set.

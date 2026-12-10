@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.Filter.CountableInter
 
+set_option doc.verso false
+
 /-!
 # Measurability modulo a filter
 

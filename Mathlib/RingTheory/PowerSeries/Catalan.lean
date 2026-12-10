@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso false
+
 /-!
 # Catalan Power Series
 

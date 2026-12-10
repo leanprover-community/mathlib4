@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.UniformOn
 
+set_option doc.verso false
+
 /-!
 # Ballot problem
 

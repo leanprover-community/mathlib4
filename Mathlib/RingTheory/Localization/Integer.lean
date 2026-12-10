@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.RingTheory.Localization.Defs
 
+set_option doc.verso false
+
 /-!
 # Integer elements of a localization
 

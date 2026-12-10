@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
+set_option doc.verso false
+
 /-!
 # British flag theorem
 

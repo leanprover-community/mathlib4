@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Data.Finsupp.SMulWithZero
 
+set_option doc.verso false
+
 /-!
 # The pointwise product on `Finsupp`.
 

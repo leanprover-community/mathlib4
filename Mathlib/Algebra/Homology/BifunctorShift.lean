@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.Algebra.Homology.TotalComplexShift
 public import Mathlib.CategoryTheory.Shift.CommShiftTwo
 
+set_option doc.verso false
+
 /-!
 # Behavior of the action of a bifunctor on cochain complexes with respect to shifts
 

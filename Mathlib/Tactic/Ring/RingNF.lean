@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
+set_option doc.verso false
+
 /-!
 # `ring_nf` tactic
 

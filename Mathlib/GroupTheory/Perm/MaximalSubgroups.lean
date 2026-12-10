@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
+set_option doc.verso false
+
 /-! # Maximal subgroups of the symmetric groups
 
 * `Equiv.Perm.isCoatom_stabilizer`:

@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.RepresentationTheory.Coinduced
 public import Mathlib.RepresentationTheory.Induced
 
+set_option doc.verso false
+
 /-!
 # (Co)induced representations of a finite index subgroup
 

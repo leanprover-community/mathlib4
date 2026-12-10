@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 public import Mathlib.Algebra.Order.Star.Basic
 
+set_option doc.verso false
+
 /-!
 # Strictly positive elements of an algebra
 

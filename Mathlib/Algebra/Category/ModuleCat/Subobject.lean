@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
 public import Mathlib.CategoryTheory.Subobject.Limits
 
+set_option doc.verso false
+
 /-!
 # Subobjects in the category of `R`-modules
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
+set_option doc.verso false
+
 /-!
 # Recursive computation rules for the Clifford algebra
 

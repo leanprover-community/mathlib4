@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Perfect pairings
 

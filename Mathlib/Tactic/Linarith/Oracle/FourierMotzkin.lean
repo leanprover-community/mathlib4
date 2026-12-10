@@ -11,6 +11,8 @@ public meta import Std.Data.HashMap.AdditionalOperations
 public import Mathlib.Tactic.Linarith.Datatypes
 public import Std.Data.HashMap
 
+set_option doc.verso false
+
 /-!
 # The Fourier-Motzkin elimination procedure
 

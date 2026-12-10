@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Rearrangement
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso false
+
 /-!
 # IMO 1975 Q1
 

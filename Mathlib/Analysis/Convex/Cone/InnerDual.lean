@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso false
+
 /-!
 # Inner dual cone of a set
 

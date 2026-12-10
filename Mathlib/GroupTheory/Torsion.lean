@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.Rank
 public import Mathlib.LinearAlgebra.Quotient.Defs
 
+set_option doc.verso false
+
 /-!
 # Torsion groups
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.QuotSMulTop
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
+set_option doc.verso false
+
 /-!
 # Support of a module
 

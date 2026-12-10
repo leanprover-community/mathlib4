@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Simple
 
 import Mathlib.Order.OrderIsoNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Artinian objects
 

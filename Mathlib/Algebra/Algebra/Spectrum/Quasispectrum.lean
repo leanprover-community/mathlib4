@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.Unitization
 
 import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso false
+
 /-!
 # Quasiregularity and quasispectrum
 

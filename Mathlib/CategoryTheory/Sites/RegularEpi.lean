@@ -11,6 +11,8 @@ import Mathlib.CategoryTheory.EffectiveEpi.Comp
 import Mathlib.CategoryTheory.Functor.RegularEpi
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Images
 
+set_option doc.verso false
+
 /-!
 # The category of type-valued sheaves is a regular epi category
 

@@ -11,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecificLimits.RCLike
 
+set_option doc.verso false
+
 /-!
 # Estimates for the complex logarithm
 

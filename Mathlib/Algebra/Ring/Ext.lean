@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.Group.Ext
 
+set_option doc.verso false
+
 /-!
 # Extensionality lemmas for rings and similar structures
 

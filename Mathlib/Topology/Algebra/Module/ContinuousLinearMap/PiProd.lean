@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso false
+
 /-!
 # Continuous linear maps on products and Pi types
 

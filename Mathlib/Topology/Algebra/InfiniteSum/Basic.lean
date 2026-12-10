@@ -14,6 +14,8 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Order.Filter.AtTopBot.BigOperators
 
+set_option doc.verso false
+
 /-!
 # Lemmas on infinite sums and products in topological monoids
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.ETrunc
 
+set_option doc.verso false
+
 /-!
 # t-exact functors
 

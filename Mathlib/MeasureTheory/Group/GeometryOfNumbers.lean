@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 
 import Mathlib.Analysis.Convex.Measure
 
+set_option doc.verso false
+
 /-!
 # Geometry of numbers
 

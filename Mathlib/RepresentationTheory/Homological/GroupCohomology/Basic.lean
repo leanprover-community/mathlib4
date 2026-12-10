@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import Mathlib.RepresentationTheory.Homological.Resolution
 
+set_option doc.verso false
+
 /-!
 # The group cohomology of a `k`-linear `G`-representation
 

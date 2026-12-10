@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.CategoryTheory.Shift.ShiftSequence
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
+set_option doc.verso false
+
 /-! # Homological functors
 
 In this file, given a functor `F : C ⥤ A` from a pretriangulated category to

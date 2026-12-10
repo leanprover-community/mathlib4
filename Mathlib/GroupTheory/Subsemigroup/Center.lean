@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 
+set_option doc.verso false
+
 /-!
 # Centers of semigroups, as subsemigroups.
 

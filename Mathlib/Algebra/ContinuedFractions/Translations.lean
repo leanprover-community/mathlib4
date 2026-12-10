@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Basic
 public import Mathlib.Data.Seq.Basic
 
+set_option doc.verso false
+
 /-!
 # Basic Translation Lemmas Between Functions Defined for Continued Fractions
 

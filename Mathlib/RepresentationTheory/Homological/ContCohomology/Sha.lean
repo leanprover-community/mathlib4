@@ -10,6 +10,8 @@ public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functorial
 
 import Mathlib.FieldTheory.IsSepClosed
 
+set_option doc.verso false
+
 /-!
 # The Tate–Shafarevich group of a Galois module
 

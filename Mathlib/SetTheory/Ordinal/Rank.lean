@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Family
 
+set_option doc.verso false
+
 /-!
 # Rank in a well-founded relation
 

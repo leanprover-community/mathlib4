@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 
+set_option doc.verso false
+
 /-! # Conditional expectation
 
 We build the conditional expectation of an integrable function `f` with value in a Banach space

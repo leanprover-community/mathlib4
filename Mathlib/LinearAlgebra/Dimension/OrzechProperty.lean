@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
+set_option doc.verso false
+
 /-! # Bases of modules and the Orzech property
 
 It is shown in this file that any spanning set of a module over a ring satisfying the Orzech

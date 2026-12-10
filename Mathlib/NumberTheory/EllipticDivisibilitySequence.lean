@@ -19,6 +19,8 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso false
+
 /-!
 # Elliptic divisibility sequences
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Regular.IsSMulRegular
 
 import Mathlib.RingTheory.Nakayama
 
+set_option doc.verso false
+
 /-!
 # Regular sequences and weakly regular sequences
 

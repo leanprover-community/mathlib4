@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.SuccPred.Int
 
+set_option doc.verso false
+
 /-!
 # Pentagonal numbers
 

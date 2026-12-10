@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Fin.Tuple
 public import Mathlib.Data.Finset.NatAntidiagonal
 public import Mathlib.Order.Fin.Tuple
 
+set_option doc.verso false
+
 /-!
 # Collections of tuples of naturals with the same sum
 

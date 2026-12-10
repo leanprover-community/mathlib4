@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso false
+
 /-!
 # Reproducing Kernel Hilbert Spaces
 

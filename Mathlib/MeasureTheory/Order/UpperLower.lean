@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
 import Mathlib.Analysis.Normed.Order.UpperLower
 
+set_option doc.verso false
+
 /-!
 # Order-connected sets are null-measurable
 

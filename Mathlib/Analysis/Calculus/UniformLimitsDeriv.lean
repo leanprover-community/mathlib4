@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 
+set_option doc.verso false
+
 /-!
 # Swapping limits and derivatives via uniform convergence
 

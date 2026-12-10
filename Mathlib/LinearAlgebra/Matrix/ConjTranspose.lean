@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Data.Matrix.Basis
 
+set_option doc.verso false
+
 /-!
 # Matrices over star rings.
 

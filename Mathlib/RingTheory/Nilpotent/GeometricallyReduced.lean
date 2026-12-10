@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso false
+
 /-!
 # Geometrically reduced algebras
 

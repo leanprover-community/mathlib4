@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
+set_option doc.verso false
+
 /-!
 # The Fréchet derivative: definition
 

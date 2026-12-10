@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso false
+
 /-!
 # Discrete uniformities and discrete topology
 

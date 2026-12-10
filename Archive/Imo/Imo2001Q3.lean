@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.NormNum.Ineq
 
+set_option doc.verso false
+
 /-!
 # IMO 2001 Q3
 

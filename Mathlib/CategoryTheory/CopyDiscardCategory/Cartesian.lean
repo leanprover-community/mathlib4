@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Comon_
 
+set_option doc.verso false
+
 /-!
 # Cartesian Categories as Copy-Discard Categories
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 
+set_option doc.verso false
+
 /-!
 # Stacks: effectiveness of descent
 

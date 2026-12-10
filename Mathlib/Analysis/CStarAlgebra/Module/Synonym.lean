@@ -12,6 +12,8 @@ public import Mathlib.Topology.UniformSpace.Equiv
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 
+set_option doc.verso false
+
 /-! # Type synonym for types with a `CStarModule` structure
 
 It is often the case that we want to construct a `CStarModule` instance on a type that is already

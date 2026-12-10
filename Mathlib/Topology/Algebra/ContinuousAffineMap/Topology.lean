@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on the space of continuous affine maps
 

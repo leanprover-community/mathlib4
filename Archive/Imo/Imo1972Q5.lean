@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Basic.Real.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 1972 Q5
 

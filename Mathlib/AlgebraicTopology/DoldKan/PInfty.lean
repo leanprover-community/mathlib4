@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.Projections
 public import Mathlib.CategoryTheory.Idempotents.FunctorExtension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of the projection `PInfty` for the Dold-Kan correspondence
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Data.Set.Lattice.Image
 
+set_option doc.verso false
+
 /-!
 # Indexed unions and intersections of pointwise operations of sets
 

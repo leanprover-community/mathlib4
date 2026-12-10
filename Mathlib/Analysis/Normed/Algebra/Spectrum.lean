@@ -16,6 +16,8 @@ import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
+set_option doc.verso false
+
 /-!
 # The spectrum of elements in a complete normed algebra
 

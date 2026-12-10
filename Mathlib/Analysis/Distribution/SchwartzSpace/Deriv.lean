@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
+set_option doc.verso false
+
 /-!
 # Derivatives of Schwartz functions
 

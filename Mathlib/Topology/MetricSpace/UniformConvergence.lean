@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.CompleteLattice.Group
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso false
+
 /-! # Metric structure on `α →ᵤ β` and `α →ᵤ[𝔖] β` for finite `𝔖`
 
 When `β` is a (pseudo, extended) metric space it is a uniform space, and therefore we may

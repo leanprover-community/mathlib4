@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
+set_option doc.verso false
+
 /-!
 # Z-matrices
 

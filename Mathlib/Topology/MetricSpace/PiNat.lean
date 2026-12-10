@@ -12,6 +12,8 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.ProjIcc
 
+set_option doc.verso false
+
 /-!
 # Topological study of spaces `Π (n : ℕ), E n`
 

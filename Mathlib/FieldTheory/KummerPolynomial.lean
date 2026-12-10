@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Norm.Defs
 
+set_option doc.verso false
+
 /-!
 # Irreducibility of X ^ p - a
 

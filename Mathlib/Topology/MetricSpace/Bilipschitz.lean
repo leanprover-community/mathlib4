@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso false
+
 /-! # Bilipschitz equivalence
 
 A common pattern in Mathlib is to replace the topology, uniformity and bornology on a type

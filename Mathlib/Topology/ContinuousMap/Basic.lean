@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # Continuous bundled maps
 

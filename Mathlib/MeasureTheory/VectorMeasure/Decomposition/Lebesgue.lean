@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
+set_option doc.verso false
+
 /-!
 # Lebesgue decomposition
 

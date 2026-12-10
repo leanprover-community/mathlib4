@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 
+set_option doc.verso false
+
 /-!
 # Path objects
 

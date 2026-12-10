@@ -19,6 +19,8 @@ public import Mathlib.Algebra.Order.Monoid.TypeTags
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Set.Function
 
+set_option doc.verso false
+
 /-!
 # Linearly ordered commutative groups and monoids with a zero element adjoined
 

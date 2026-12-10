@@ -16,6 +16,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.LinearAlgebra.Complex.Determinant
 import Mathlib.RingTheory.Complex
 
+set_option doc.verso false
+
 /-!
 # Manifold structure on the upper half plane.
 

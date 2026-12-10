@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Range
 
+set_option doc.verso false
+
 /-! # Linear equivalences involving submodules -/
 
 @[expose] public section

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
+set_option doc.verso false
+
 /-!
 # Colimits in `P.Over ⊤ S`
 

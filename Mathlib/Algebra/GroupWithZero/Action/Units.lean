@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Units
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 
+set_option doc.verso false
+
 /-!
 # Multiplicative actions with zero on and by `Mˣ`
 

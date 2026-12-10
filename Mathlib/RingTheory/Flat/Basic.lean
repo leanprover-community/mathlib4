@@ -16,6 +16,8 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.RingTheory.Nilpotent.Defs
 
+set_option doc.verso false
+
 /-!
 # Flat modules
 

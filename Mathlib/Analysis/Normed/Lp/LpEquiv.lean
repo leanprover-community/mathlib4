@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
+set_option doc.verso false
+
 /-!
 # Equivalences among $L^p$ spaces
 

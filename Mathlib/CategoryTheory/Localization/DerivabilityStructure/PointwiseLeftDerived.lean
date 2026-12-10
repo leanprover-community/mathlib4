@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.KanExtension
 
+set_option doc.verso false
+
 /-!
 # Existence of pointwise left derived functors via derivability structures
 

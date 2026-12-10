@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.RingTheory.Localization.Defs
 
+set_option doc.verso false
+
 /-!
 # Localized Module
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Convenient.GeneratedBy
 
+set_option doc.verso false
+
 /-!
 # `X`-continuous maps
 

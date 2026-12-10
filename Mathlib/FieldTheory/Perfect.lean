@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.FieldTheory.Separable
 
+set_option doc.verso false
+
 /-!
 # Perfect fields and rings
 

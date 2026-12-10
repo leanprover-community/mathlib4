@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.GaussNorm
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso false
+
 /-!
 # Gauss norm for power series
 

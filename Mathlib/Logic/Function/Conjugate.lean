@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Function.Basic
 
+set_option doc.verso false
+
 /-!
 # Semiconjugate and commuting maps
 

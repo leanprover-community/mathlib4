@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso false
+
 /-!
 # Converting Std order typeclasses into Mathlib ones
 

@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.HahnSeries.Lex
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso false
+
 /-!
 # Hahn embedding theorem on ordered modules
 

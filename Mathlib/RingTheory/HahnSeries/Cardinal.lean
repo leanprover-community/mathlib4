@@ -11,6 +11,8 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 
+set_option doc.verso false
+
 /-!
 # Cardinality of Hahn series
 

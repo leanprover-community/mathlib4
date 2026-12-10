@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Sublattice
 
+set_option doc.verso false
+
 /-!
 # Boolean subalgebras
 

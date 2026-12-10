@@ -12,6 +12,8 @@ public import Mathlib.Order.Partition.Finpartition
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso false
+
 /-!
 # Finite equipartitions
 

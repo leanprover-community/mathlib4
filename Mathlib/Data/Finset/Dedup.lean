@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.Basic
 public import Mathlib.Data.Multiset.Dedup
 
+set_option doc.verso false
+
 /-!
 # Deduplicating Multisets to make Finsets
 

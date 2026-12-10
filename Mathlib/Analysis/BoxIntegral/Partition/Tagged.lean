@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Partition.Basic
 
+set_option doc.verso false
+
 /-!
 # Tagged partitions
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 
+set_option doc.verso false
+
 /-!
 # Star operations on derivatives
 

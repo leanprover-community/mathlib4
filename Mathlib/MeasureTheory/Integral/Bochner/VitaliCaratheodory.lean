@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso false
+
 /-!
 # Vitali-Carathéodory theorem
 

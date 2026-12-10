@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
 
 import Mathlib.Algebra.BigOperators.Ring.Nat
 
+set_option doc.verso false
+
 /-!
 # The Dedekind zeta function of a number field
 

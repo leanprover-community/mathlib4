@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso false
+
 /-!
 # Nonarchimedean Topology
 

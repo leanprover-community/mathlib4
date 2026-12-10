@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.FieldTheory.Relrank
 
+set_option doc.verso false
+
 /-!
 # Lüroth's theorem
 

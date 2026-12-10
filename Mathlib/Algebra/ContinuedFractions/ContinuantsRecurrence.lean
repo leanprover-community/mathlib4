@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.ContinuedFractions.Translations
 
+set_option doc.verso false
+
 /-!
 # Recurrence Lemmas for the Continuants (`conts`) Function of Continued Fractions
 

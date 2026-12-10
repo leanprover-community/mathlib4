@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ComplexShape
 public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.Notation
 
+set_option doc.verso false
+
 /-!
 # Complex shapes for pages of spectral sequences
 

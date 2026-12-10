@@ -12,6 +12,8 @@ import Mathlib.Data.Finsupp.Notation
 import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPolynomial.Tower
 
+set_option doc.verso false
+
 /-!
 # The Fundamental Theorem of Symmetric Polynomials
 

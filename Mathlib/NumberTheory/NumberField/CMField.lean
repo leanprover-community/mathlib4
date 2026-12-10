@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 
+set_option doc.verso false
+
 /-!
 # CM-extension of number fields
 

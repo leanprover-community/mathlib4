@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.OrthogonalClosed
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
 
+set_option doc.verso false
+
 /-!
 # Torsion Theory
 

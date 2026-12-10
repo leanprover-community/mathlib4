@@ -11,6 +11,8 @@ public import Mathlib.Topology.Compactification.StoneCech
 
 import Mathlib.Topology.Algebra.Semigroup
 
+set_option doc.verso false
+
 /-!
 # Hindman's theorem on finite sums
 

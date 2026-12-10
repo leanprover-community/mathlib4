@@ -9,6 +9,8 @@ public import Mathlib.Order.Hom.Bounded
 public import Mathlib.Order.Hom.Lattice
 public import Mathlib.Order.SymmDiff
 
+set_option doc.verso false
+
 /-!
 # Bounded lattice homomorphisms
 

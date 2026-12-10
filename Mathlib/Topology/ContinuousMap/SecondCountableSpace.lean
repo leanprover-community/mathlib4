@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.CompactOpen
 
+set_option doc.verso false
+
 /-!
 # Second countable topology on `C(X, Y)`
 

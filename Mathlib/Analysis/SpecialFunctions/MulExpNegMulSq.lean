@@ -10,6 +10,8 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso false
+
 /-!
 # Definition of `mulExpNegMulSq` and properties
 

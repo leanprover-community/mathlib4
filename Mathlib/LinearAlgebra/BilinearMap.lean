@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso false
+
 /-!
 # Basics on bilinear maps
 

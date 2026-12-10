@@ -13,6 +13,8 @@ import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Basic.FunLike.Basic
 import Mathlib.Logic.Function.Iterate
 
+set_option doc.verso false
+
 /-!
 # Monoid and group homomorphisms
 

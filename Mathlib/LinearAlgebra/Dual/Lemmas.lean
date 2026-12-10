@@ -16,6 +16,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso false
+
 /-!
 # Dual vector spaces
 

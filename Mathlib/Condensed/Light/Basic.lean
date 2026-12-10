@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Category.LightProfinite.EffectiveEpi
 
+set_option doc.verso false
+
 /-!
 # Light condensed objects
 

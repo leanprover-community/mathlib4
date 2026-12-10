@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Attr.Core
 
 import Mathlib.Basic.Nontrivial.Basic
 
+set_option doc.verso false
+
 /-!
 # Matrices
 

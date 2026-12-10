@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring.Basic
 
+set_option doc.verso false
+
 /-! # A tactic for proving algebraic goals in a field
 
 This file contains the `field` tactic, a finishing tactic which roughly consists of running

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.RCLike.Lemmas
 
+set_option doc.verso false
+
 /-!
 # The orthogonal projection
 

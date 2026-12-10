@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Shift.ShiftSequence
 
+set_option doc.verso false
+
 /-! # Induced shift sequences
 
 When `G : C ⥤ A` is a functor from a category equipped with a shift by a

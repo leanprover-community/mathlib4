@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.GroupWithZero.Defs
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso false
+
 /-!
 # Lemmas about `Is(Co)Bounded(Under)`
 

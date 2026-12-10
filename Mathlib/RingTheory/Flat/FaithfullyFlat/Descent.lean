@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import Mathlib.RingTheory.RingHom.Injective
 import Mathlib.RingTheory.RingHom.Surjective
 
+set_option doc.verso false
+
 /-!
 # Properties satisfying faithfully flat descent for rings
 

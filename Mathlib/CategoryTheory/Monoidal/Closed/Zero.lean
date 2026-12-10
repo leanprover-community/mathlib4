@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A Cartesian closed category with zero object is trivial
 

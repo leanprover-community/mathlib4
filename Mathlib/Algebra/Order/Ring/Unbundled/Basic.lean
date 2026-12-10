@@ -14,6 +14,8 @@ public import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Basic
 import Mathlib.Tactic.Tauto
 
+set_option doc.verso false
+
 /-!
 # Basic facts for ordered rings and semirings
 

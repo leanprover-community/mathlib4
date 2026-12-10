@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
+set_option doc.verso false
+
 /-!
 # Inner products of strongly measurable functions are strongly measurable.
 -/

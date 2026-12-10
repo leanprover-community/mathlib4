@@ -12,6 +12,8 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Independence.CharacteristicFunction
 
+set_option doc.verso false
+
 /-!
 # Independence of Gaussian random variables
 

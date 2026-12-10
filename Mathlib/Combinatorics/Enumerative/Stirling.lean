@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso false
+
 /-!
 # Stirling Numbers
 

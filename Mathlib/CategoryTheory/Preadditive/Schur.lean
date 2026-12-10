@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Simple
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 
+set_option doc.verso false
+
 /-!
 # Schur's lemma
 

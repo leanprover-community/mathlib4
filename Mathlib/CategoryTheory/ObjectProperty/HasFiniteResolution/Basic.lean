@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 
+set_option doc.verso false
+
 /-!
 # Finite resolutions by objects satisfying `P : ObjectProperty C`
 

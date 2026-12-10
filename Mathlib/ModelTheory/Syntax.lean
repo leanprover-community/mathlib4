@@ -10,6 +10,8 @@ public import Mathlib.ModelTheory.LanguageMap
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso false
+
 /-!
 # Basics on First-Order Syntax
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Geometry.Euclidean.Projection
 public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
 
+set_option doc.verso false
+
 /-!
 # Signed distance to an affine subspace in a Euclidean space.
 

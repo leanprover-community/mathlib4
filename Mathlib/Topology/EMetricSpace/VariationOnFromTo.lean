@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 
+set_option doc.verso false
+
 /-!
 # Signed variation
 

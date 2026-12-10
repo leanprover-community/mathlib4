@@ -9,6 +9,8 @@ public meta import Lean.Linter.UnusedVariables
 public meta import Lean.Meta.Tactic.TryThis
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `variable?` command
 

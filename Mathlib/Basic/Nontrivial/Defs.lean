@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Push.Attr
 
 import Mathlib.Algebra.HierarchyDesign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nontrivial types
 

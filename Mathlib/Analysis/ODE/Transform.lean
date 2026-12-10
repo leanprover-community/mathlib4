@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
+set_option doc.verso false
+
 /-!
 # Translation and scaling of integral curves
 

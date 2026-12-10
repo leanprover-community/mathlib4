@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Synonym
 public import Mathlib.Algebra.Ring.Defs
 
+set_option doc.verso false
+
 /-!
 # Ring structure on the order type synonyms
 

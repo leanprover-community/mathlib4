@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.ToDual
 
+set_option doc.verso false
+
 /-!
 # Orders
 

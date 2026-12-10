@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
+set_option doc.verso false
+
 /-!
 # Subcategories of comma categories defined by morphism properties
 

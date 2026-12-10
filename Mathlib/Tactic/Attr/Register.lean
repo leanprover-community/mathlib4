@@ -9,6 +9,8 @@ public meta import Lean.LabelAttribute -- TODO: `registerLabelAttr` should be ma
 public meta import Lean.Meta.Tactic.Simp
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Attributes used in `Mathlib`
 

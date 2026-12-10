@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Rat
 public import Mathlib.Topology.UnitInterval
 
+set_option doc.verso false
+
 /-!
 # The cardinality of the reals
 

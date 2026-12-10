@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
+set_option doc.verso false
+
 /-!
 # Another version of the sheaf condition.
 

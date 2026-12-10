@@ -11,6 +11,8 @@ public import Mathlib.Topology.ApproximateUnit
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart
 
+set_option doc.verso false
+
 /-! # Nonnegative contractions in a C⋆-algebra form an approximate unit
 
 This file shows that the collection of positive contractions (of norm strictly less than one)

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.DFinsupp
 
+set_option doc.verso false
+
 /-!
 # Direct sum of modules
 

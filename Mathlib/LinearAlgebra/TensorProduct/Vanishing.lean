@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso false
+
 /-! # Vanishing of elements in a tensor product of two modules
 
 Let $M$ and $N$ be modules over a commutative ring $R$. Recall that every element of $M \otimes N$

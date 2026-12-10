@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Basic
 
+set_option doc.verso false
+
 /-!
 # Map of a kernel by a measurable function
 

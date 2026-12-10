@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Presentable.Comma
 
+set_option doc.verso false
+
 /-!
 # Pure subobjects
 

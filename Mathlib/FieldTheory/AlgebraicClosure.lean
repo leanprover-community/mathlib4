@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Normal.Closure
 
+set_option doc.verso false
+
 /-!
 # Relative Algebraic Closure
 

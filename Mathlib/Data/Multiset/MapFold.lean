@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Multiset.Replicate
 public import Mathlib.Data.Set.List
 
+set_option doc.verso false
+
 /-!
 # Mapping and folding multisets
 

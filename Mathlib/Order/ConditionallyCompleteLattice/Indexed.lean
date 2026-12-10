@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
 
+set_option doc.verso false
+
 /-!
 # Indexed sup / inf in conditionally complete lattices
 

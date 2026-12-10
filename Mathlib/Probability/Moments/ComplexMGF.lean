@@ -13,6 +13,8 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 
+set_option doc.verso false
+
 /-!
 # The complex-valued moment-generating function
 

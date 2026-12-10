@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso false
+
 /-! # Topological properties of the unitary (sub)group
 
 * In a topological star monoid `R`, `unitary R` is a topological group

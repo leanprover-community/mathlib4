@@ -10,6 +10,8 @@ public import Mathlib.Util.DischargerAsTactic
 
 import all Lean.Meta.Tactic.Simp.Rewrite -- for `Simp.dischargeUsingAssumption?`
 
+set_option doc.verso false
+
 /-!
 # Discharger for `field_simp` tactic
 

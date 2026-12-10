@@ -10,6 +10,8 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso false
+
 /-!
 # Charted spaces
 

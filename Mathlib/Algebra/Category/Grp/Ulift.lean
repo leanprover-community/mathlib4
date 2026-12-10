@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.LargeColimits
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Algebra.Module.CharacterModule
 
+set_option doc.verso false
+
 /-!
 # Properties of the universe lift functor for groups
 

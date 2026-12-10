@@ -14,6 +14,8 @@ public import Mathlib.Order.BooleanAlgebra.Set
 
 import Mathlib.Data.Nat.Cast.Order.Basic
 
+set_option doc.verso false
+
 /-!
 # The integers form a linear ordered ring
 

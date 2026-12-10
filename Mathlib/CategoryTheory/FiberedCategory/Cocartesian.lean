@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 
+set_option doc.verso false
+
 /-!
 # Co-Cartesian morphisms
 

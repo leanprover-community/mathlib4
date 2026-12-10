@@ -9,6 +9,8 @@ public import Mathlib.Topology.Order
 
 import Mathlib.Topology.NhdsSet
 
+set_option doc.verso false
+
 /-!
 # Specific classes of maps between topological spaces
 

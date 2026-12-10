@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso false
+
 /-!
 # Set unions, intersections, and order
 

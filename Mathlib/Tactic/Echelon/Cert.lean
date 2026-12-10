@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
 
 meta import Mathlib.Util.Qq
 
+set_option doc.verso false
+
 /-!
 # Certificate construction for the Bareiss decomposition
 

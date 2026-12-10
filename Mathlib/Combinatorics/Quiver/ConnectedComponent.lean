@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Combinatorics.Quiver.Symmetric
 
+set_option doc.verso false
+
 /-!
 # Weakly and strongly connected components
 

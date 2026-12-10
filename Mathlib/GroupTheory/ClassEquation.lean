@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.Subgroup.Center
 
 import Mathlib.Algebra.Group.Subgroup.Finite
 
+set_option doc.verso false
+
 /-!
 # Class Equation
 

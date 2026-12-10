@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
+set_option doc.verso false
+
 /-!
 # Characterization of a finite measure by the integrals of products of bounded functions
 

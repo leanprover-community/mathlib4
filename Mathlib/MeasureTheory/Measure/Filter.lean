@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 public import Mathlib.MeasureTheory.Measure.CompleteLattice
 
+set_option doc.verso false
+
 /-!
 # Filters related to measures
 

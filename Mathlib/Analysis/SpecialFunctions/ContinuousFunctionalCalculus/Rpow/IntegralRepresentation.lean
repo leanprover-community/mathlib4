@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso false
+
 /-!
 # Integral representations of `rpow`
 

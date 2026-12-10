@@ -10,6 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 
+set_option doc.verso false
+
 /-!
 # Properties of the extended logarithm and exponential
 

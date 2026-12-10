@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Logic.Function.Basic
 
+set_option doc.verso false
+
 /-!
 # Relations holding pairwise
 

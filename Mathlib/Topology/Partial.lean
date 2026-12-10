@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Partial
 public import Mathlib.Topology.Neighborhoods
 
+set_option doc.verso false
+
 /-!
 # Partial functions and topological spaces
 

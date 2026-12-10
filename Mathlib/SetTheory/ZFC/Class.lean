@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.BooleanAlgebra -- Used only by deprecated declarations
 public import Mathlib.SetTheory.ZFC.Basic
 
+set_option doc.verso false
+
 /-!
 # ZFC classes
 

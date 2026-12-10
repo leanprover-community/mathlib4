@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.IsLimit
 
+set_option doc.verso false
+
 /-!
 # Existence of limits and colimits
 

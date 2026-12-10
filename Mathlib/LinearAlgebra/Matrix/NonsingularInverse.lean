@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Invertible
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso false
+
 /-!
 # Nonsingular inverses
 

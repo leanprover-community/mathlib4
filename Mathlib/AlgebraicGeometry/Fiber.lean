@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
+set_option doc.verso false
+
 /-!
 # Scheme-theoretic fiber
 

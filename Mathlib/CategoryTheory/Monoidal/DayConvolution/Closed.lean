@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.End
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
+set_option doc.verso false
+
 /-! # Internal homs for day convolution
 
 Given a category `V` that is monoidal closed, a category `C` that

@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Sheaves.SheafOfFunctions
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso false
+
 /-!
 # Functions satisfying a local predicate form a sheaf.
 

@@ -12,6 +12,8 @@ public import Mathlib.Data.Option.Defs
 
 import Mathlib.Tactic.Attr.Register
 
+set_option doc.verso false
+
 /-!
 # Traversable type class
 

@@ -7,6 +7,8 @@ module
 
 import Mathlib.Data.List.Induction
 
+set_option doc.verso false
+
 /-!
 # Palindromes
 

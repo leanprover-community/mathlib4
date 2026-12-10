@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PowerSeries.Exp
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.RingTheory.PowerSeries.WellKnown
 
+set_option doc.verso false
+
 /-!
 # Logarithmic Power Series
 

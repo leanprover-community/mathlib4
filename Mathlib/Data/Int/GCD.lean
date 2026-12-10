@@ -15,6 +15,8 @@ import Mathlib.Algebra.Group.Commute.Units
 import Mathlib.Algebra.Group.Int.Defs
 import Mathlib.Algebra.Group.Nat.Defs
 
+set_option doc.verso false
+
 /-!
 # Extended GCD and divisibility over ℤ
 

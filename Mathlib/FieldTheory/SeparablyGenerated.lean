@@ -13,6 +13,8 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
+set_option doc.verso false
+
 /-!
 # Separably generated extensions
 

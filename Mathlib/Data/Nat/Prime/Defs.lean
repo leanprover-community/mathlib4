@@ -12,6 +12,8 @@ public import Mathlib.Order.Basic
 
 import Mathlib.Data.Nat.Sqrt
 
+set_option doc.verso false
+
 /-!
 # Prime numbers
 

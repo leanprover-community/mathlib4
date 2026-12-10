@@ -10,6 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instanc
 import Mathlib.Algebra.Order.Monoid.Submonoid
 import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
+set_option doc.verso false
+
 /-! # Range of the continuous functional calculus
 
 This file contains results about the range of the continuous functional calculus, and

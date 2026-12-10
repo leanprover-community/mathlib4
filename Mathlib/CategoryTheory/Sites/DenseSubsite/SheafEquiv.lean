@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 
+set_option doc.verso false
+
 /-!
 # The equivalence of categories of sheaves of a dense subsite
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Set.Pi
 public import Mathlib.Order.OrdContinuous
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso false
+
 /-!
 # Theory of topology on ordered spaces
 

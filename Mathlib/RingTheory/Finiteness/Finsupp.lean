@@ -11,6 +11,8 @@ public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso false
+
 /-!
 # Finiteness of (sub)modules and finitely supported functions
 -/

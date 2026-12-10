@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Dedup
 public import Mathlib.Data.Multiset.UnionInter
 
+set_option doc.verso false
+
 /-!
 # Erasing duplicates in a multiset.
 -/

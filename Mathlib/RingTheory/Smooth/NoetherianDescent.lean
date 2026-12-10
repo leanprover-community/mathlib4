@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 import Mathlib.RingTheory.Extension.Presentation.Core
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso false
+
 /-!
 # Smooth algebras have Noetherian models
 

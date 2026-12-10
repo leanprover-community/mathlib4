@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso false
+
 /-!
 # Algebra instance on adic completion
 

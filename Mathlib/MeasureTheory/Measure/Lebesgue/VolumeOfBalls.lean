@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Integral.Pi
 
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
+set_option doc.verso false
+
 /-!
 # Volume of balls
 

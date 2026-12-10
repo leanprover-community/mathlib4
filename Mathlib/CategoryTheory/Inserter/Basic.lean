@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 
 import Mathlib.CategoryTheory.Functor.Category
 
+set_option doc.verso false
+
 /-!
 # Inserter categories
 

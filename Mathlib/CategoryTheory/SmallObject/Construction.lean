@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.AttachCells
 
+set_option doc.verso false
+
 /-!
 # Construction for the small object argument
 

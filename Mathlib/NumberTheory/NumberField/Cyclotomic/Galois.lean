@@ -13,6 +13,8 @@ import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
 
+set_option doc.verso false
+
 /-!
 # Galois theory for cyclotomic fields
 

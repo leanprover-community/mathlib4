@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Functor
 
+set_option doc.verso false
+
 /-!
 # Sets in subtypes
 

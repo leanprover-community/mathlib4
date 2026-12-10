@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 public import Mathlib.Order.NonemptyFiniteChains
 
+set_option doc.verso false
+
 /-!
 # The subdivision functors
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso false
+
 /-!
 # Relating unital and non-unital substructures
 

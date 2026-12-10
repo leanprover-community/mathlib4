@@ -8,6 +8,8 @@ module
 public import Mathlib.Condensed.Functors
 public import Mathlib.Condensed.Limits
 
+set_option doc.verso false
+
 /-!
 # Solid modules
 

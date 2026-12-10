@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso false
+
 /-!
 # `norm_num` plugin for scientific notation
 -/

@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 import Mathlib.Topology.Order.LeftRightLim
 
+set_option doc.verso false
+
 /-!
 # Stieltjes measures on the real line
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 
+set_option doc.verso false
+
 /-!
 # SeminormFromConst
 

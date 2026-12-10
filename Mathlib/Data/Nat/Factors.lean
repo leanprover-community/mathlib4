@@ -13,6 +13,8 @@ public import Mathlib.Data.Nat.Prime.Basic
 
 import Mathlib.Data.List.Perm.Subperm
 
+set_option doc.verso false
+
 /-!
 # Prime numbers
 

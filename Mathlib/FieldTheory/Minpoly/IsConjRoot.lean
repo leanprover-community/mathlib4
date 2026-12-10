@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Extension
 
+set_option doc.verso false
+
 /-!
 # Conjugate roots
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.ConstMulAction
 
+set_option doc.verso false
+
 /-!
 # Minimal action of a group
 

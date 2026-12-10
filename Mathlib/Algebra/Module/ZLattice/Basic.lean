@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.Countable
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso false
+
 /-!
 # ℤ-lattices
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Interval.Finset.Fin
 
+set_option doc.verso false
+
 /-!
 # A division-free determinant algorithm
 

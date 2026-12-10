@@ -10,9 +10,6 @@ public import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Logic.Equiv.Sigma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of sigma types
 -/

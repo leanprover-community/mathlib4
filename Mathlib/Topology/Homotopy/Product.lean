@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Homotopy.Path
 
+set_option doc.verso false
+
 /-!
 # Product of homotopies
 

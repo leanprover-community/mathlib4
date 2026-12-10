@@ -13,6 +13,8 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.MetricSpace.Sequences
 import Mathlib.Topology.UnitInterval
 
+set_option doc.verso false
+
 /-!
 # smoothingSeminorm
 

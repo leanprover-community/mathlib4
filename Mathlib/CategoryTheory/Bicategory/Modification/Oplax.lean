@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Oplax
 
+set_option doc.verso false
+
 /-!
 # Modifications between transformations of oplax functors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso false
+
 /-!
 # Transport a monoidal structure along an equivalence.
 

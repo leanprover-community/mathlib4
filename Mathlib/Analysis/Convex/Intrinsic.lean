@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
+set_option doc.verso false
+
 /-!
 # Intrinsic frontier and interior
 

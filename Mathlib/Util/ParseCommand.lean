@@ -12,6 +12,8 @@ public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Parser.Term
 
+set_option doc.verso false
+
 /-!
 # `#parse` -- a command to parse text and log outputs
 -/

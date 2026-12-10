@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso false
+
 /-!
 # A collection of specific asymptotic results
 

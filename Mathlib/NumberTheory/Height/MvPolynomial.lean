@@ -13,6 +13,8 @@ import Mathlib.Data.Fintype.Order
 
 import all Mathlib.NumberTheory.Height.Basic
 
+set_option doc.verso false
+
 /-!
 # Height bounds for linear and polynomial maps
 

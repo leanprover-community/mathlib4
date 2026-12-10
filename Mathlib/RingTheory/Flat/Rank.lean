@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
 import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso false
+
 /-!
 # Results for the rank of a finite flat algebra
 

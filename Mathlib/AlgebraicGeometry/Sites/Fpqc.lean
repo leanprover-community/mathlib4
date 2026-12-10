@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact
 import Mathlib.AlgebraicGeometry.EffectiveEpi
 import Mathlib.CategoryTheory.Sites.EffectiveEpimorphic
 
+set_option doc.verso false
+
 /-!
 # Fpqc topology
 

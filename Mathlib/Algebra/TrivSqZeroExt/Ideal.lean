@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso false
+
 /-!
 # The square zero ideal of the trivial square-zero extension
 

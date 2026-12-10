@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.Quasicategory.CompStruct
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fundamental groupoid of a Kan complex
 

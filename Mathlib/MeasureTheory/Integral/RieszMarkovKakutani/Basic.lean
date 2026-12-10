@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Content
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Topology.PartitionOfUnity
 
+set_option doc.verso false
+
 /-!
 # Riesz–Markov–Kakutani representation theorem
 

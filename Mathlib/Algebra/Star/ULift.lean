@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Star.Basic
 
 import Mathlib.Tactic.FastInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ULift` instances for star operations
 

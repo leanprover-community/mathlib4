@@ -12,6 +12,8 @@ import Mathlib.Algebra.Pointwise.Stabilizer
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Qify
 
+set_option doc.verso false
+
 /-!
 # Sets with very small doubling
 

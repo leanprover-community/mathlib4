@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Relation.Rfl
 public import Mathlib.Tactic.TermCongr
 
+set_option doc.verso false
+
 /-!
 # The `congrm` tactic
 

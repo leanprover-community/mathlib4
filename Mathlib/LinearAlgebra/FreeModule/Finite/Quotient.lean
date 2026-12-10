@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.LinearAlgebra.Quotient.Pi
 
+set_option doc.verso false
+
 /-! # Quotient of submodules of full rank in free finite modules over PIDs
 
 ## Main results

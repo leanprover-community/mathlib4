@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 
+set_option doc.verso false
+
 /-!
 # Multiplicative operations on derivatives
 

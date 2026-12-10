@@ -16,6 +16,8 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Order.ConditionallyCompleteLattice.Group
 
+set_option doc.verso false
+
 /-!
 # Basic results on nonnegative real numbers
 

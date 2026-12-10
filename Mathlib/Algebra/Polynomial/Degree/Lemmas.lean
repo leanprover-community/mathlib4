@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso false
+
 /-!
 # Theory of degrees of polynomials
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso false
+
 /-! # Restriction of a closed compact set in a product space to a set of coordinates
 
 We show that the image of a compact closed set `s` in a product `Π i : ι, α i` by

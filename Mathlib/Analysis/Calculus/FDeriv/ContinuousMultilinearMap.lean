@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
+set_option doc.verso false
+
 /-!
 # Derivatives of operations on continuous multilinear maps
 

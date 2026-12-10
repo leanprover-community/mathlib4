@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.SuccPred.Relation
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso false
+
 /-!
 # Connected subsets of topological spaces
 

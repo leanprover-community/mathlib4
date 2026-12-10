@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
 import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
+set_option doc.verso false
+
 /-! # Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,

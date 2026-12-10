@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.RingTheory.Finiteness.Cofinite
 
+set_option doc.verso false
+
 /-!
 # `HasFiniteRange` predicate on linear maps, and the associated equivalence relation
 

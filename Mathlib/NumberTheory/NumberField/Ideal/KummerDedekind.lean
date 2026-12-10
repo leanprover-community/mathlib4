@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 
+set_option doc.verso false
+
 /-!
 # Kummer-Dedekind criterion for the splitting of prime numbers
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 
+set_option doc.verso false
+
 /-!
 # Lists from functions
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
 import Mathlib.LinearAlgebra.Basis.Exact
 
+set_option doc.verso false
+
 /-!
 # Computation of Jacobian of presentations from basis of Cotangent
 

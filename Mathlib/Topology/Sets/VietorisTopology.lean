@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Order.Lattice
 public import Mathlib.Topology.Sets.Compacts
 
+set_option doc.verso false
+
 /-!
 # Vietoris topology
 

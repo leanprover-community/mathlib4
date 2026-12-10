@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.Integral
 
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso false
+
 /-!
 # Set integral
 

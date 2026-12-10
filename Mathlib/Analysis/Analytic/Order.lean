@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Vanishing Order of Analytic Functions
 

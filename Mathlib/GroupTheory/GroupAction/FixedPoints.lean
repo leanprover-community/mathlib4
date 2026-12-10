@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 
 import Mathlib.Algebra.Group.Commute.Basic
 
+set_option doc.verso false
+
 /-!
 # Properties of `fixedPoints` and `fixedBy`
 

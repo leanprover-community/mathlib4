@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Real.Irrational
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Hurwitz's Theorem in Diophantine Approximation
 

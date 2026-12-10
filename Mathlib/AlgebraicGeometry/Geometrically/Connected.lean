@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+set_option doc.verso false
+
 /-!
 # Geometrically connected schemes
 

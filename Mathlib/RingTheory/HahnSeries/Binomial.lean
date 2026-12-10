@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.HahnSeries.HEval
 public import Mathlib.RingTheory.PowerSeries.Binomial
 
+set_option doc.verso false
+
 /-!
 # Binomial expansions of powers of Hahn Series
 

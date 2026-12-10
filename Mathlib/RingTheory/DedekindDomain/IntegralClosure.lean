@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso false
+
 /-!
 # Integral closure of Dedekind domains
 

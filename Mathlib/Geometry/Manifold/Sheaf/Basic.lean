@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+set_option doc.verso false
+
 /-! # Generic construction of a sheaf from a `LocalInvariantProp` on a manifold
 
 This file constructs the sheaf-of-types of functions `f : M → M'` (for charted spaces `M`, `M'`)

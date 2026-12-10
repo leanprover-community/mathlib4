@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Category.Lat
 public import Mathlib.Order.Hom.CompleteLattice
 
+set_option doc.verso false
+
 /-!
 # The category of frames
 

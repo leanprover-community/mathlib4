@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Retract
 
+set_option doc.verso false
+
 /-!
 # Lifting properties
 

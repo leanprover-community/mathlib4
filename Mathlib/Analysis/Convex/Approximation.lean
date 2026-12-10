@@ -10,6 +10,8 @@ public import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Semicontinuity.Lindelof
 
+set_option doc.verso false
+
 /-!
 # Approximation to convex functions
 

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.Topology.Category.CompHaus.Basic
 
+set_option doc.verso false
+
 /-!
 # CompHaus has enough projectives
 

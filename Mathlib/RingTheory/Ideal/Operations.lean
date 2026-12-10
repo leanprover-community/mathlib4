@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Ideal.Basic
 public import Mathlib.RingTheory.Multiplicity
 public import Mathlib.Tactic.Order
 
+set_option doc.verso false
+
 /-!
 # More operations on modules and ideals
 -/

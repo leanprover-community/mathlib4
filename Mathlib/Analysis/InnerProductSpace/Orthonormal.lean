@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.LocalRing.Basic
 
+set_option doc.verso false
+
 /-!
 # Orthonormal sets
 

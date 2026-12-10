@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 
+set_option doc.verso false
+
 /-!
 # Truncated Divisors and Truncated Counting Functions
 

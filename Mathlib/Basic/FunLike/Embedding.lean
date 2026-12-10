@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.FunLike.Basic
 
+set_option doc.verso false
+
 /-!
 # Typeclass for a type `F` with an injective map to `A ↪ B`
 

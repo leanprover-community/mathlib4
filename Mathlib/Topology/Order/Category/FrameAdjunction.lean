@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Category.Locale
 
+set_option doc.verso false
+
 /-!
 # Adjunction between Locales and Topological Spaces
 

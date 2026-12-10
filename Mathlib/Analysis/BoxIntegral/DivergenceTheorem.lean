@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso false
+
 /-!
 # Divergence integral for Henstock-Kurzweil integral
 

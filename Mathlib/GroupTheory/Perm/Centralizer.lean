@@ -14,6 +14,8 @@ import Mathlib.GroupTheory.Perm.DomMulAct
 import Mathlib.GroupTheory.Perm.Support.NoncommProd
 import Mathlib.GroupTheory.Rank
 
+set_option doc.verso false
+
 /-!
 # Centralizer of a permutation and cardinality of conjugacy classes in the symmetric groups
 

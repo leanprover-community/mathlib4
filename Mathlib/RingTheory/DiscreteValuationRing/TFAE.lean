@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.KrullDimension.Zero
 
+set_option doc.verso false
+
 /-!
 # Equivalent conditions for DVR
 

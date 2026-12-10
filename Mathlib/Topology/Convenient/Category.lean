@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Convenient.ContinuousMapGeneratedBy
 
+set_option doc.verso false
+
 /-!
 # The category of `X`-generated spaces
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Algebra.Ring.Parity
 
+set_option doc.verso false
+
 /-!
 # Cast of integers (additional theorems)
 

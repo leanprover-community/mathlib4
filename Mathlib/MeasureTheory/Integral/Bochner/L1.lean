@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.SetToL1.L1
 
+set_option doc.verso false
+
 /-!
 # Bochner integral
 

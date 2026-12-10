@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Ideal
 
+set_option doc.verso false
+
 /-!
 # Ideal operations for Lie algebras
 

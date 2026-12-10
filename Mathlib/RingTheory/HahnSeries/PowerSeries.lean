@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
+set_option doc.verso false
+
 /-!
 # Comparison between Hahn series and power series
 

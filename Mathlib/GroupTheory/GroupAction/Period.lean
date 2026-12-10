@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Exponent
 
+set_option doc.verso false
+
 /-!
 # Period of a group action
 

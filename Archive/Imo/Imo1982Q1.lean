@@ -9,6 +9,8 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Data.PNat.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 1982 Q1
 

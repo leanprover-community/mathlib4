@@ -8,6 +8,8 @@ module
 public import Mathlib.Computability.DFA
 public import Mathlib.Data.Fintype.Powerset
 
+set_option doc.verso false
+
 /-!
 # Nondeterministic Finite Automata
 

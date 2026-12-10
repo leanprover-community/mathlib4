@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
+set_option doc.verso false
+
 /-!
 # Lie algebras with non-degenerate invariant bilinear forms are semisimple
 

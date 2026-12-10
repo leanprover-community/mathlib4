@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Multiset.AddSub
 
+set_option doc.verso false
+
 /-!
 # Repeating elements in multisets
 

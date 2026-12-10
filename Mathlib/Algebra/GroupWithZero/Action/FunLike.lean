@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 
+set_option doc.verso false
+
 /-! # `SMul` instances for `FunLike` types
 
 In this file we define various instances related to scalar multiplications for `FunLike` types.

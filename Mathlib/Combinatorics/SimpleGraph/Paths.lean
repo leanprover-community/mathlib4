@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Decomp
 
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso false
+
 /-!
 # Trail, Path, and Cycle
 

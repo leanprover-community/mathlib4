@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Orthogonal
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+set_option doc.verso false
+
 /-!
 # Diagonal matrices
 

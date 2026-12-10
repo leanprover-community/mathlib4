@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Bounds.Lattice
 public import Mathlib.Order.ScottContinuity
 
+set_option doc.verso false
+
 /-!
 # Scott continuity on product spaces
 

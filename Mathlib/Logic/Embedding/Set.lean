@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Notation
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso false
+
 /-!
 # Interactions between embeddings and sets.
 -/

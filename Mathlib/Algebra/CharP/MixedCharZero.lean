@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.LocalRing.Defs
 
 import Mathlib.Algebra.CharP.LocalRing
 
+set_option doc.verso false
+
 /-!
 # Equal and mixed characteristic
 

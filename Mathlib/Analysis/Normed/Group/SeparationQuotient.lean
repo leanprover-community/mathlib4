@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.Topology.Algebra.SeparationQuotient.Hom
 
+set_option doc.verso false
+
 /-!
 # Lifts of maps to separation quotients of seminormed groups
 

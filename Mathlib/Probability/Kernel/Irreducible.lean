@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.Comp
 
+set_option doc.verso false
+
 /-!
 # Irreducibility of kernels
 

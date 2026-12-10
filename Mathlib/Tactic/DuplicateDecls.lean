@@ -9,6 +9,8 @@ public meta import ImportGraph.Lean.Environment  -- shake: keep (Environment.get
 public meta import Lean.Meta.CompletionName
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # A tool for finding duplicate declarations
 

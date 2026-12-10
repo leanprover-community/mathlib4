@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 
+set_option doc.verso false
+
 /-!
 # Weak dual topology
 

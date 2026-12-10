@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.Zsqrtd.Basic
 
 import Mathlib.Data.Nat.Prime.Basic
 
+set_option doc.verso false
+
 /-!
 # Pell's equation and Matiyasevic's theorem
 

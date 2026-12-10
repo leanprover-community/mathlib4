@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.LocallyFullyFaithful
 
+set_option doc.verso false
+
 /-!
 # Dense subsites
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Category.TopCat.Basic
 
+set_option doc.verso false
+
 /-!
 # The category of `C^n` manifolds modeled on `I`
 

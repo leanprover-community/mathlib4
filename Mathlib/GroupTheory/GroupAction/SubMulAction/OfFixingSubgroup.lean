@@ -13,6 +13,8 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Tactic.Group
 
+set_option doc.verso false
+
 /-!
 # SubMulActions on complements of invariant subsets
 

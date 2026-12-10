@@ -14,6 +14,8 @@ import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Data.Pi.Interval
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 
+set_option doc.verso false
+
 /-!
 # Mahler measure of integer polynomials
 

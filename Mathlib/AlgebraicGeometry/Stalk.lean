@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
+set_option doc.verso false
+
 /-!
 # Stalks of a Scheme
 

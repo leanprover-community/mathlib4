@@ -12,6 +12,8 @@ public import Mathlib.Topology.Sheaves.CommRingCat
 import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
+set_option doc.verso false
+
 /-!
 # Affine schemes
 

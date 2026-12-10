@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.WittVector.Verschiebung
 
 import Mathlib.RingTheory.WittVector.MulP
 
+set_option doc.verso false
+
 /-!
 # Identities between operations on the ring of Witt vectors
 

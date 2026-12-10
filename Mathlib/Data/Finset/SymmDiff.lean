@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finset.Image
 
+set_option doc.verso false
+
 /-!
 # Symmetric difference of finite sets
 

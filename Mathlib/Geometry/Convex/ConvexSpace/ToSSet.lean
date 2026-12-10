@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineMapCone
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The simplicial set of affine simplices in a convex space
 

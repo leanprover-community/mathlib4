@@ -8,6 +8,8 @@ module
 public meta import Lean.Elab.Tactic.ElabTerm
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `set` tactic
 

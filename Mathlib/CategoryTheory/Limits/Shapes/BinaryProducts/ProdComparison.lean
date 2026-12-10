@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
+set_option doc.verso false
+
 /-!
 # Product comparison morphisms
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.Algebra.Ring.Associator
 
+set_option doc.verso false
+
 /-!
 # Pre-Lie rings and algebras
 

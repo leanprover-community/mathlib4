@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
+set_option doc.verso false
+
 /-!
 # Formal (multivariate) power series - Inverses
 

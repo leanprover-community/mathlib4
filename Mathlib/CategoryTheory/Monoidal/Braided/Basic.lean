@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monoidal.Discrete
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
+set_option doc.verso false
+
 /-!
 # Braided and symmetric monoidal categories
 

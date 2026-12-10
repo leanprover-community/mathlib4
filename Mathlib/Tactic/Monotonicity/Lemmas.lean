@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso false
+
 /-! # Lemmas for the `mono` tactic
 
 The `mono` tactic works by throwing all lemmas tagged with the attribute `@[mono]` at the goal.  In

@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso false
+
 /-!
 # Line derivatives
 

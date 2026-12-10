@@ -9,6 +9,8 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Weighted homogeneous polynomials
 

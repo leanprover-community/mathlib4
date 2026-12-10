@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.Common
 
+set_option doc.verso false
+
 /-!
 # Monoids of endomorphisms, groups of automorphisms
 

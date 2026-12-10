@@ -10,6 +10,8 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.OfNat
 
+set_option doc.verso false
+
 /-!
 # Division monoids
 

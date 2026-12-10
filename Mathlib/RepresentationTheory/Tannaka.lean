@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RepresentationTheory.FDRep
 
+set_option doc.verso false
+
 /-!
 # Tannaka duality for finite groups
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 
+set_option doc.verso false
+
 /-!
 # `C^n` functions between manifolds
 

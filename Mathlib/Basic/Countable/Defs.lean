@@ -10,6 +10,8 @@ public import Mathlib.Data.Bool.Basic
 
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option doc.verso false
+
 /-!
 # Countable and uncountable types
 

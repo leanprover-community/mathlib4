@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
 
+set_option doc.verso false
+
 /-!
 # Homology of complexes in concrete categories
 

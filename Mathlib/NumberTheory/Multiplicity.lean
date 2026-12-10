@@ -11,6 +11,8 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.RingTheory.Ideal.Span
 
+set_option doc.verso false
+
 /-!
 # Multiplicity in Number Theory
 

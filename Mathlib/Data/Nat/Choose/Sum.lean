@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso false
+
 /-!
 # Sums of binomial coefficients
 

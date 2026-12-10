@@ -8,6 +8,8 @@ module
 public meta import Lean.LabelAttribute
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-! # The @[mono] attribute -/
 
 public meta section

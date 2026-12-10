@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Ring.Hom.Defs
 
+set_option doc.verso false
+
 /-!
 # Group action on rings
 

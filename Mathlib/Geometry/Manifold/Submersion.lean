@@ -13,6 +13,8 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
+set_option doc.verso false
+
 /-! # Smooth submersions
 
 In this file, we define `C^n` submersions between `C^n` manifolds.

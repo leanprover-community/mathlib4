@@ -11,6 +11,8 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso false
+
 /-!
 # Formal (multivariate) power series
 

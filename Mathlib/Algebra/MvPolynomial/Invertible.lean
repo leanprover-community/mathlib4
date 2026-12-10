@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso false
+
 /-!
 # Invertible polynomials
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.SupIndep
 
+set_option doc.verso false
+
 /-!
 # Partitions
 

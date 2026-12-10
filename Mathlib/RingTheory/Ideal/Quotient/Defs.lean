@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Congruence.Defs
 public import Mathlib.RingTheory.Ideal.Defs
 
+set_option doc.verso false
+
 /-!
 # Ideal quotients
 

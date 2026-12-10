@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Cast.Commute
 public import Mathlib.Tactic.HaveI
 public import Mathlib.Tactic.NormNum.Core
 
+set_option doc.verso false
+
 /-!
 # `norm_num` basic plugins
 

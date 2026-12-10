@@ -12,6 +12,8 @@ import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso false
+
 /-!
 # Partial sums of coefficients of L-series
 

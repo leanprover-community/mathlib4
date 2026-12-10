@@ -12,6 +12,8 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.SupClosed
 
+set_option doc.verso false
+
 /-!
 # Colexicographic order
 

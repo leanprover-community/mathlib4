@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.CommHopfAlgCat
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 
+set_option doc.verso false
+
 /-!
 # The equivalence between Hopf algebras and affine group schemes
 

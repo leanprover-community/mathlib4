@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+set_option doc.verso false
+
 /-!
 # (Lax) monoidal functors
 

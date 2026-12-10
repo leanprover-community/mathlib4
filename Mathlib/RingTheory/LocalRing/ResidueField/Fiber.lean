@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.TensorProduct
 
+set_option doc.verso false
+
 /-!
 # The fiber of a ring homomorphism at a prime ideal
 

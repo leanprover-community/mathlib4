@@ -11,6 +11,8 @@ public import Mathlib.Order.Sigma.Lex
 public import Mathlib.Order.WellQuasiOrder
 public import Mathlib.Tactic.TFAE
 
+set_option doc.verso false
+
 /-!
 # Well-founded sets
 

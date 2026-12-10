@@ -17,6 +17,8 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
+set_option doc.verso false
+
 /-!
 # Cauchy integral formula
 

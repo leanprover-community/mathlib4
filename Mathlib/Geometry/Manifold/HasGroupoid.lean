@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
+set_option doc.verso false
+
 /-!
 # Charted spaces with a given structure groupoid
 -/

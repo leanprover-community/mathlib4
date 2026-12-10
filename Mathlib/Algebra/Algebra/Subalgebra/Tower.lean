@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.RingTheory.Ideal.Defs
 
+set_option doc.verso false
+
 /-!
 # Subalgebras in towers of algebras
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 
 import Mathlib.Algebra.Module.Basic
 
+set_option doc.verso false
+
 /-!
 # Midpoint of a segment
 

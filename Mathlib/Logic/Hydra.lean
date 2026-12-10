@@ -9,6 +9,8 @@ public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Order.GameAdd
 
+set_option doc.verso false
+
 /-!
 # Termination of a hydra game
 

@@ -8,6 +8,8 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Action
 
+set_option doc.verso false
+
 /-!
 # Stabilizer of a line in PSL(n, F)
 This file contains key constructions to prove that `PSL(n, F)` is simple via

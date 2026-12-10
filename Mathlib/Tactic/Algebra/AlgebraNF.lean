@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.Algebra.Basic
 public import Mathlib.Tactic.Algebra.Basic
 
+set_option doc.verso false
+
 /-! # The `algebra_nf` tactic
 
 This file contains helper functions for the (currently unimplemented) `algebra_nf` tactic.

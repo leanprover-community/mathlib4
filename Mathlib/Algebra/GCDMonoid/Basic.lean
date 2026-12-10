@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Monoid.Associated
 public import Mathlib.Algebra.Ring.Associated
 
+set_option doc.verso false
+
 /-!
 # Monoids with normalization functions, `gcd`, and `lcm`
 

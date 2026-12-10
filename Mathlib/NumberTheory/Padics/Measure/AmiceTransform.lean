@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Field.Power
 import Mathlib.NumberTheory.Padics.AddChar
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
+set_option doc.verso false
+
 /-!
 # The Amice transform
 

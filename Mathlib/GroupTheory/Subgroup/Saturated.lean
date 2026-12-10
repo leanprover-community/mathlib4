@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
+set_option doc.verso false
+
 /-!
 # Saturated subgroups
 

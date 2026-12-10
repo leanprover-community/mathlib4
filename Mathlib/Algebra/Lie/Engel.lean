@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.AdjointAction.Basic
 public import Mathlib.Algebra.Lie.Nilpotent
 
+set_option doc.verso false
+
 /-!
 # Engel's theorem
 

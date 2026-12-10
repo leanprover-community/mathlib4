@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Convenient.ContinuousMapGeneratedBy
 
+set_option doc.verso false
+
 /-!
 # The topological space of `X`-continuous maps
 

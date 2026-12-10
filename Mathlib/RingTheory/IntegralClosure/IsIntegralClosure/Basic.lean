@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 import Mathlib.RingTheory.Polynomial.Subring
 
+set_option doc.verso false
+
 /-!
 # # Integral closure as a characteristic predicate
 

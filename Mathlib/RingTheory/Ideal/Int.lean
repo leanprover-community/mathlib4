@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso false
+
 /-!
 # Ideal of `ℤ`
 

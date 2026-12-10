@@ -13,6 +13,8 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Smooth bump functions on a smooth manifold
 

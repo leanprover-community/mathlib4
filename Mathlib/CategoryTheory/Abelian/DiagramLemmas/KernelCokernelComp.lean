@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
 
+set_option doc.verso false
+
 /-!
 # Long exact sequence for the kernel and cokernel of a composition
 

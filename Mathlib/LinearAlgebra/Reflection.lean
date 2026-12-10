@@ -12,6 +12,8 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.LinearAlgebra.FiniteSpan
 
+set_option doc.verso false
+
 /-!
 # Reflections in linear algebra
 

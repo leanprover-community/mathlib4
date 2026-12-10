@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Finsupp.SMul
 
+set_option doc.verso false
+
 /-!
 # Properties of the module `α →₀ M`
 

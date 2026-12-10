@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Topology.Constructions
 
+set_option doc.verso false
+
 /-!
 # π-systems of cylinders and square cylinders
 

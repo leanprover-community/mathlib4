@@ -9,6 +9,8 @@ public meta import ImportGraph.Graph.TransitiveClosure
 public meta import ImportGraph.Imports.ImportGraph
 public import Mathlib.Tactic.MinImports
 
+set_option doc.verso false
+
 /-! # The `minImports` linter
 
 The `minImports` linter incrementally computes the minimal imports needed for each file to build.

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso false
+
 /-!
 # Row and column matrices
 

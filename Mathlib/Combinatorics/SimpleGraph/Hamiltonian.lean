@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 
+set_option doc.verso false
+
 /-!
 # Hamiltonian Graphs
 

@@ -11,6 +11,8 @@ public import Mathlib.Basic.Real.Star
 
 import Mathlib.Algebra.CharP.Invertible
 
+set_option doc.verso false
+
 /-!
 # The Clauser-Horne-Shimony-Holt inequality and Tsirelson's inequality.
 

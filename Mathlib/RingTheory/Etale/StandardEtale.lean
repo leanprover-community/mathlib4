@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
+set_option doc.verso false
+
 /-!
 # Standard etale maps
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
+set_option doc.verso false
+
 /-!
 # `C^n` sections
 

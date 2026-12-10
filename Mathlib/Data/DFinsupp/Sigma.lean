@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Data.Fintype.Quotient
 
+set_option doc.verso false
+
 /-!
 # `DFinsupp` on `Sigma` types
 

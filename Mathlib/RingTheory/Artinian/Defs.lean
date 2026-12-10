@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Defs
 
+set_option doc.verso false
+
 /-!
 # Artinian rings and modules
 

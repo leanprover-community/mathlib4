@@ -9,6 +9,8 @@ public import Mathlib.Dynamics.Ergodic.AddCircle
 
 import Mathlib.MeasureTheory.Covering.LiminfLimsup
 
+set_option doc.verso false
+
 /-!
 # Well-approximable numbers and Gallagher's ergodic theorem
 

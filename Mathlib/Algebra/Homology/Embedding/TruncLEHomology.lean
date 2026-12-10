@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.Embedding.TruncLE
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence
 
+set_option doc.verso false
+
 /-! # The homology of a canonical truncation
 
 Given an embedding of complex shapes `e : Embedding c c'`,

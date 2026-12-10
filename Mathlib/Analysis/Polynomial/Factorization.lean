@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option doc.verso false
+
 /-!
 # Factorization of monic polynomials of given degree
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Small.Defs
 
+set_option doc.verso false
+
 /-!
 # Opposites
 

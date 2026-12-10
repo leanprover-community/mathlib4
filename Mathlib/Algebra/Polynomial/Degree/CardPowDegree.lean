@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.AbsoluteValue.Euclidean
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
+set_option doc.verso false
+
 /-!
 # Absolute value on polynomials over a finite field.
 

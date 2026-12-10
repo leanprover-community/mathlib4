@@ -9,6 +9,8 @@ public import Mathlib.Data.Num.Lemmas
 public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso false
+
 /-!
 # Encodings
 

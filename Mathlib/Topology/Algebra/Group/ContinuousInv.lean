@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso false
+
 /-!
 # Continuous inversion
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Parity
 
+set_option doc.verso false
+
 /-!
 # Basic lemmas about ordered rings
 -/

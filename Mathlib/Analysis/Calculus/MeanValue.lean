@@ -15,6 +15,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
+set_option doc.verso false
+
 /-!
 # The mean value inequality and equalities
 

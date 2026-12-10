@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 
+set_option doc.verso false
+
 /-!
 # The retract argument
 

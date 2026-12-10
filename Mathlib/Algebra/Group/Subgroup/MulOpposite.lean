@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Submonoid.MulOpposite
 
 import Mathlib.Algebra.Group.Equiv.Opposite
 
+set_option doc.verso false
+
 /-!
 # Mul-opposite subgroups
 

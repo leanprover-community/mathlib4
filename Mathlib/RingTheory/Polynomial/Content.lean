@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.CancelLeads
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
+set_option doc.verso false
+
 /-!
 # GCD structures on polynomials
 

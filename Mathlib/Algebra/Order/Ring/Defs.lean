@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 public import Mathlib.Algebra.Ring.GrindInstances
 public import Mathlib.Tactic.Tauto
 
+set_option doc.verso false
+
 /-!
 # Ordered rings and semirings
 

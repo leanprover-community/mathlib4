@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso false
+
 /-! # `MulOpposite` distributes over `⊗`
 
 The main result in this file is:

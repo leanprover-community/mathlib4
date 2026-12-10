@@ -9,6 +9,8 @@ public import Mathlib.Logic.Function.Basic
 
 import Mathlib.Tactic.MkIffOfInductiveProp
 
+set_option doc.verso false
+
 /-!
 # Additional lemmas about sum types
 

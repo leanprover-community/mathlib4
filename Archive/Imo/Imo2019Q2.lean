@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Sphere
 public import Mathlib.Geometry.Euclidean.Sphere.SecondInter
 
+set_option doc.verso false
+
 /-!
 # IMO 2019 Q2
 

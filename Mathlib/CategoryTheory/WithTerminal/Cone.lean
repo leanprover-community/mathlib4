@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.WithTerminal.Basic
 
+set_option doc.verso false
+
 /-!
 # Relations between `Cone`, `WithTerminal` and `Over`
 

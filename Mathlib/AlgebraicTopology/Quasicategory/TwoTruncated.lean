@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 
+set_option doc.verso false
+
 /-!
 # 2-truncated quasicategories and homotopy relations
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Hamming spaces
 

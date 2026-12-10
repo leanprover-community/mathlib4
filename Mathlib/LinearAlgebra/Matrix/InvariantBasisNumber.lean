@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
+set_option doc.verso false
+
 /-!
 # Invertible matrices over a ring with invariant basis number are square.
 -/

@@ -12,6 +12,8 @@ public meta import Lean.Parser.Syntax
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 public import Batteries.Tactic.Unreachable
 
+set_option doc.verso false
+
 /-!
 # The unused tactic linter
 

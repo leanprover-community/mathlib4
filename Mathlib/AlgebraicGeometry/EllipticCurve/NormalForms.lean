@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 
+set_option doc.verso false
+
 /-!
 # Some normal forms of elliptic curves
 

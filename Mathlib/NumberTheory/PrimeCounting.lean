@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Prime.Nth
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
+set_option doc.verso false
+
 /-!
 # The Prime Counting Function
 

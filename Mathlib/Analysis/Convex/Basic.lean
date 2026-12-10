@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Field
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso false
+
 /-!
 # Convex sets
 

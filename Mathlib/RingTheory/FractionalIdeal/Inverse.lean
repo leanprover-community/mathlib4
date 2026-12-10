@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.FractionalIdeal.Operations
 
+set_option doc.verso false
+
 /-!
 # Inverse operator for fractional ideals
 

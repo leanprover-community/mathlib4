@@ -11,6 +11,8 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 
 import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso false
+
 /-!
 # Linear independence
 

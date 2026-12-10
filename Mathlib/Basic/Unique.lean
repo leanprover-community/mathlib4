@@ -9,6 +9,8 @@ public import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Tactic.Inhabit
 
+set_option doc.verso false
+
 /-!
 # Types with a unique term
 

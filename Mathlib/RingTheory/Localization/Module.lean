@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
 
+set_option doc.verso false
+
 /-!
 # Modules / vector spaces over localizations / fraction fields
 

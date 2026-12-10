@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Unramified.Basic
 
+set_option doc.verso false
+
 /-!
 # Formal-unramification of finite products of rings
 

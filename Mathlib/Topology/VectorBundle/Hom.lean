@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso false
+
 /-!
 # The vector bundle of continuous (semi)linear maps
 

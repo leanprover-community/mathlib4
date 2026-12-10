@@ -9,6 +9,8 @@ public import Mathlib.Algebra.SkewMonoidAlgebra.Single
 
 import Mathlib.Algebra.SkewMonoidAlgebra.Support
 
+set_option doc.verso false
+
 /-!
 # Univariate skew polynomials
 

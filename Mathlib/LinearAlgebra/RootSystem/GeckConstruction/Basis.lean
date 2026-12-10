@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Semisimple
 
 import Mathlib.Algebra.Lie.CartanExists  -- shake: keep (used in `example` only)
 
+set_option doc.verso false
+
 /-!
 # Geck's construction is complete
 

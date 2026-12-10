@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import Mathlib.RingTheory.Coalgebra.Hom
 
+set_option doc.verso false
+
 /-!
 # Coalgebra structure on the quotient by a coideal
 

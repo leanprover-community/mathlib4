@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 
+set_option doc.verso false
+
 /-!
 # Subrings
 

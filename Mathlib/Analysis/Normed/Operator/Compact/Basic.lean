@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
+set_option doc.verso false
+
 /-!
 # Compact operators
 

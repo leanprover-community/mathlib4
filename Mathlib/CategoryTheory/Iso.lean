@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.CategoryTheory.Map
 public import Mathlib.Tactic.CategoryTheory.Reassoc
 
+set_option doc.verso false
+
 /-!
 # Isomorphisms
 

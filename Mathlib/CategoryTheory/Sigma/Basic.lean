@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Whiskering
 
+set_option doc.verso false
+
 /-!
 # Disjoint union of categories
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 
+set_option doc.verso false
+
 /-! # Calculus of fractions in the derived category
 
 We obtain various consequences of the calculus of left and right fractions

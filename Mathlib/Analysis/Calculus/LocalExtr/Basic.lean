@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso false
+
 /-!
 # Local extrema of differentiable functions
 

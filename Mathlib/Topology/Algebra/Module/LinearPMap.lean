@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso false
+
 /-!
 # Partially defined linear operators over topological vector spaces
 

@@ -14,6 +14,8 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.MetricSpace.Ultra.ContinuousMaps
 
+set_option doc.verso false
+
 /-!
 # The Mahler basis of continuous functions
 

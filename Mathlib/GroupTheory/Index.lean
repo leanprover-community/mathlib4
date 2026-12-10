@@ -14,6 +14,8 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso false
+
 /-!
 # Index of a Subgroup
 

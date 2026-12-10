@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Groupoid
 
+set_option doc.verso false
+
 /-!
 # Facts about epimorphisms and monomorphisms.
 

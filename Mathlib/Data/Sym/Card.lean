@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Sym
 
 import Mathlib.Data.Fintype.Sum
 
+set_option doc.verso false
+
 /-!
 # Stars and bars
 

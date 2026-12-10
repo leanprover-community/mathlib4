@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.TotallyBounded
 public import Mathlib.Analysis.LocallyConvex.Bounded
 
+set_option doc.verso false
+
 /-!
 # Absolutely convex sets
 

@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 
+set_option doc.verso false
+
 /-!
 # Differentiation of measures
 

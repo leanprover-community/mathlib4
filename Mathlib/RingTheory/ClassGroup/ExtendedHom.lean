@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.FractionalIdeal.Extended
 
+set_option doc.verso false
+
 /-!
 # Class group map induced by an extension of domains
 

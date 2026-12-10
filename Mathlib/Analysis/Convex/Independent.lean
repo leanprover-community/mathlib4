@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Extreme
 
 import Mathlib.Analysis.Convex.Combination
 
+set_option doc.verso false
+
 /-!
 # Convex independence
 

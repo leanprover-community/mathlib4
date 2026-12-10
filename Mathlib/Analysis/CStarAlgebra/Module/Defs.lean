@@ -14,6 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso false
+
 /-!
 # Hilbert C⋆-modules
 

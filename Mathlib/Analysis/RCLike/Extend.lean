@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 
+set_option doc.verso false
+
 /-!
 # Extending an `ℝ`-linear functional to a `𝕜`-linear functional
 

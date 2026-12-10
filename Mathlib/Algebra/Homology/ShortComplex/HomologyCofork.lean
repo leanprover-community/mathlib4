@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.ShortComplex.Homology
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso false
+
 /-!
 # The homology functor as a cokernel and as a kernel
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Contraction
 
+set_option doc.verso false
+
 /-!
 # Monoid representations
 

@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Set.Inclusion
 
+set_option doc.verso false
+
 /-!
 # Subgroups
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Matrix.Normed
 
 import Mathlib.Data.Pi.Interval
 
+set_option doc.verso false
+
 /-!
 # Siegel's Lemma
 

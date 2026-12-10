@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.Smooth
 
+set_option doc.verso false
+
 /-!
 # Some lemmas about formally smooth under quotient
 

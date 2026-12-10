@@ -8,6 +8,8 @@ module
 public import Mathlib.ModelTheory.Algebra.Field.IsAlgClosed
 public import Mathlib.ModelTheory.Algebra.Ring.Definability
 
+set_option doc.verso false
+
 /-!
 # Ax-Grothendieck
 

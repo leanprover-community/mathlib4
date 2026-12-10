@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
+set_option doc.verso false
+
 /-!
 # The lattice of seminorms is not distributive
 

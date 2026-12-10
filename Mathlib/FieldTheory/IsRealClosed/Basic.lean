@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Semireal.Defs
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso false
+
 /-!
 # Real Closed Field
 

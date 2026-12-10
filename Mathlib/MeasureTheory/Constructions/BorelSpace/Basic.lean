@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Topology.GDelta.MetrizableSpace
 
+set_option doc.verso false
+
 /-!
 # Borel (measurable) space
 

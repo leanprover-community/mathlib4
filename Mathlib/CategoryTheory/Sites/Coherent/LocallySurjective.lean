@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.Coherent.SheafComparison
 
 import Mathlib.CategoryTheory.Sites.Coherent.ExtensiveTopology
 
+set_option doc.verso false
+
 /-!
 # Locally surjective morphisms of coherent sheaves
 

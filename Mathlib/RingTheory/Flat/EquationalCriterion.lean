@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.LinearAlgebra.TensorProduct.Vanishing
 public import Mathlib.RingTheory.Flat.Tensor
 
+set_option doc.verso false
+
 /-! # The equational criterion for flatness
 
 Let $M$ be a module over a commutative ring $R$. Let us say that a relation

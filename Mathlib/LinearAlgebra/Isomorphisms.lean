@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Quotient.Card
 
+set_option doc.verso false
+
 /-!
 # Isomorphism theorems for modules.
 

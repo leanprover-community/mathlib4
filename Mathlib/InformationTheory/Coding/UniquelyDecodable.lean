@@ -11,6 +11,8 @@ public import Mathlib.Util.CompileInductive
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.Push
 
+set_option doc.verso false
+
 /-!
 # Uniquely Decodable Codes
 

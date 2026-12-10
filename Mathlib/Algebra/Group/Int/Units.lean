@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Tauto
 
 import Mathlib.Algebra.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Units in the integers
 -/

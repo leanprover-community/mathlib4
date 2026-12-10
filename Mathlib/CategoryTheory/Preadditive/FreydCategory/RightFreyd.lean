@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 
+set_option doc.verso false
+
 /-!
 # The right Freyd category
 

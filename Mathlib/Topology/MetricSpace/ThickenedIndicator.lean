@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso false
+
 /-!
 # Thickened indicators
 

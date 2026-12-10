@@ -14,6 +14,8 @@ import Mathlib.Data.Fintype.Order
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-!
 # Descent Theorem
 

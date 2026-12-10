@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction.Combination
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
 
+set_option doc.verso false
+
 /-! # The alternating group is simple
 
 ## Main results

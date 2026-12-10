@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Group.AddTorsor
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso false
+
 /-!
 # Inversion in an affine space
 

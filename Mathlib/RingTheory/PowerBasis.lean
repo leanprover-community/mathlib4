@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.SModEq.Basic
 public import Mathlib.RingTheory.Ideal.BigOperators
 
+set_option doc.verso false
+
 /-!
 # Power basis
 

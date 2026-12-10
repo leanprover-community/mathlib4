@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Opposites
 import Mathlib.Algebra.Group.Commute.Defs
 import Mathlib.Tactic.Conv
 
+set_option doc.verso false
+
 /-!
 # Group structures on the multiplicative and additive opposites
 -/

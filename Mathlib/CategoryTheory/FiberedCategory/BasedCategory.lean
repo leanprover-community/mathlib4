@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 
+set_option doc.verso false
+
 /-!
 # The bicategory of based categories
 

@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.LinearAlgebra.AffineSpace.Ordered
 import Mathlib.Topology.Algebra.Affine
 
+set_option doc.verso false
+
 /-!
 # Urysohn's lemma
 

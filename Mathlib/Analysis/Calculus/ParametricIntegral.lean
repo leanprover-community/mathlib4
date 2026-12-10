@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 
+set_option doc.verso false
+
 /-!
 # Derivatives of integrals depending on parameters
 

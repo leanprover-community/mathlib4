@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso false
+
 /-!
 # The snake lemma in terms of modules
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso false
+
 /-!
 # Rank and torsion
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Finsupp
 
 import Mathlib.Data.Finset.Pairwise
 
+set_option doc.verso false
+
 /-!
 # Sums of collections of Finsupp, and their support
 

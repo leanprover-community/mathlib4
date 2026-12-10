@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 
+set_option doc.verso false
+
 /-!
 # Localization of modules is an exact functor
 

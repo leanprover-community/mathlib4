@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Util.Superscript
 
+set_option doc.verso false
+
 /-! # The simplex category
 
 We construct a skeletal model of the simplex category, with an object `⦋n⦌` for each `n : ℕ`, and

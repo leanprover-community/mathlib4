@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.AffineAnd
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.ResidueField
 
+set_option doc.verso false
+
 /-!
 # Closed immersions of schemes
 

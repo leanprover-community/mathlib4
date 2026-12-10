@@ -11,6 +11,8 @@ public import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Algebra.ContinuedFractions.ConvergentsEquiv
 import Mathlib.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso false
+
 /-!
 # Corollaries From Approximation Lemmas (`Algebra.ContinuedFractions.Computation.Approximations`)
 

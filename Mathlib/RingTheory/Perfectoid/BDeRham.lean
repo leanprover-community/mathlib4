@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Perfectoid.FontaineTheta
 
+set_option doc.verso false
+
 /-!
 # The de Rham Period Ring $\mathbb{B}_{dR}^+$ and $\mathbb{B}_{dR}$
 

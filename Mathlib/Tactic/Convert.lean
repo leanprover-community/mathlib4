@@ -10,6 +10,8 @@ public import Mathlib.Tactic.CongrExclamation
 
 meta import Mathlib.Tactic.CongrExclamation
 
+set_option doc.verso false
+
 /-!
 # The `convert` tactic.
 

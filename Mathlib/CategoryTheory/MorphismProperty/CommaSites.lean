@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Connected
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 public import Mathlib.CategoryTheory.Sites.Over
 
+set_option doc.verso false
+
 /-!
 # Sites on `P.Over ⊤ X`
 

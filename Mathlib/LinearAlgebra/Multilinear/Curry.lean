@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
+set_option doc.verso false
+
 /-!
 # Currying of multilinear maps
 

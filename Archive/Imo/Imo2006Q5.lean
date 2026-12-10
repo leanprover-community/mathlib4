@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 
+set_option doc.verso false
+
 /-!
 # IMO 2006 Q5
 

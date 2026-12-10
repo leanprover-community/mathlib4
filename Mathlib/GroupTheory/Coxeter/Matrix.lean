@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+set_option doc.verso false
+
 /-!
 # Coxeter matrices
 

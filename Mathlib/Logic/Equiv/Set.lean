@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Function
 
 import Batteries.Tactic.SeqFocus
 
+set_option doc.verso false
+
 /-!
 # Equivalences and sets
 

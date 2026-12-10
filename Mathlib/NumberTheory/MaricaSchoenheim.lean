@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Squarefree
 
 import Mathlib.Combinatorics.SetFamily.FourFunctions
 
+set_option doc.verso false
+
 /-!
 # The Marica-Schönheim special case of Graham's conjecture
 

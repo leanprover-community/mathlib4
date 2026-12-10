@@ -45,6 +45,10 @@ abbrev mathlibLeanOptions := #[
     ⟨`maxSynthPendingDepth, .ofNat 3⟩,
     ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
     ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
+    -- Docstrings are written in Verso. Files that have not been migrated yet opt out with
+    -- `set_option doc.verso false`.
+    ⟨`doc.verso, true⟩,
+    ⟨`doc.verso.suggestions, false⟩, -- don't suggest more specific code elements
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 

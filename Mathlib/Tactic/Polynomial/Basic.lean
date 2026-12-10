@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Tactic.Algebra.AlgebraNF
 public import Mathlib.Tactic.Polynomial.Core
 
+set_option doc.verso false
+
 /-!
 # Polynomial
 

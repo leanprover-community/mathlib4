@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
+set_option doc.verso false
+
 /-!
 # Eisenstein Series
 

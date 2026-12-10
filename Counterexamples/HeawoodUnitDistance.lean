@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Combinatorics.SimpleGraph.UnitDistance.Basic
 
+set_option doc.verso false
+
 /-!
 # A simple planar unit-distance embedding of the Heawood graph
 

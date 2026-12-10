@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 
+set_option doc.verso false
+
 /-!
 # Minimal Axioms for a Group
 

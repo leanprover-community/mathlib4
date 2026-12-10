@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
+set_option doc.verso false
+
 /-!
 # IMO 2000 Q2
 

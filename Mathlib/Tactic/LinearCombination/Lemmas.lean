@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Data.Ineq
 public import Mathlib.Tactic.Ineq
 
+set_option doc.verso false
+
 /-!
 # Lemmas for the `linear_combination` tactic
 

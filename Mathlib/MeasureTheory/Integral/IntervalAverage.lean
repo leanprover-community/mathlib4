@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso false
+
 /-!
 # Integral average over an interval
 

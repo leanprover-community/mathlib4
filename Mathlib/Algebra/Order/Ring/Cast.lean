@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.Nat.Cast.Order.Ring
 
+set_option doc.verso false
+
 /-!
 # Order properties of cast of integers
 

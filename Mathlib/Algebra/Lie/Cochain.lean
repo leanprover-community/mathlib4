@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Abelian
 
+set_option doc.verso false
+
 /-!
 # Lie algebra cohomology in low degree
 

@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Semireal.Defs
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso false
+
 /-!
 # Properties of semireal rings
 

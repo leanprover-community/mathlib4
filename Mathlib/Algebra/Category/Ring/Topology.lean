@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
+set_option doc.verso false
+
 /-!
 # Topology on `Hom(R, S)`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.ModelTheory.Satisfiability
 
+set_option doc.verso false
+
 /-!
 # Equivalence of Formulas
 

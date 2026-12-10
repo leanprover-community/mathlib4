@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hessenberg.Defs
 
+set_option doc.verso false
+
 /-!
 # Hessenberg similarity certificates
 

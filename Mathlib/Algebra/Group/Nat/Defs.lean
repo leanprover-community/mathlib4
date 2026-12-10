@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Monoid
 
+set_option doc.verso false
+
 /-!
 # The natural numbers form a monoid
 

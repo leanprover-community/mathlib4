@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Tactic.NthRewrite
 
+set_option doc.verso false
+
 /-!
 # Minimal Sheffer stroke axioms for Boolean algebra
 

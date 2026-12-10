@@ -13,6 +13,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 import Mathlib.Data.Fintype.Option
 
+set_option doc.verso false
+
 /-!
 # Open sets
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso false
+
 /-!
 # Compactly coherent spaces and the compact coherentification
 

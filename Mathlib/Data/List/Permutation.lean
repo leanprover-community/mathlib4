@@ -17,6 +17,8 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Finiteness.Attr
 
+set_option doc.verso false
+
 /-!
 # Permutations of a list
 

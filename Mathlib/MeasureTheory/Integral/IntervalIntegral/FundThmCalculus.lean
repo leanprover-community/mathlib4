@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
 
+set_option doc.verso false
+
 /-!
 # Fundamental Theorem of Calculus
 

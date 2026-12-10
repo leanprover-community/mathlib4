@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.CompleteBooleanAlgebra
 
+set_option doc.verso false
+
 /-!
 # Sets are a complete atomic Boolean algebra.
 

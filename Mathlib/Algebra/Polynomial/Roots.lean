@@ -12,6 +12,8 @@ public import Mathlib.Order.Filter.TendstoCofinite
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso false
+
 /-!
 # Theory of univariate polynomials
 

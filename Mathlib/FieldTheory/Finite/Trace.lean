@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso false
+
 /-!
 # The trace and norm maps for finite fields
 

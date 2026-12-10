@@ -10,6 +10,8 @@ public import Mathlib.Order.Filter.Extr
 
 import Mathlib.Algebra.Group.Subsemigroup.Operations
 
+set_option doc.verso false
+
 /-!
 # Lemmas about the `sup` and `inf` of the support of `AddMonoidAlgebra`
 

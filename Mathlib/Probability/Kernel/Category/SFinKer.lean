@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic
 public import Mathlib.Probability.Kernel.Composition.KernelLemmas
 public import Mathlib.Probability.Kernel.Deterministic
 
+set_option doc.verso false
+
 /-!
 # SFinKer
 

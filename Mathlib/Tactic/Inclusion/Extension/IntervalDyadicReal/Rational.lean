@@ -9,6 +9,8 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic
 
 import Mathlib.Data.Rat.Cast.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Rational enclosures for interval_dyadic_real
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 
+set_option doc.verso false
+
 /-!
 # Actions by nonnegative rational numbers
 -/

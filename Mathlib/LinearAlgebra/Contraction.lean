@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
+set_option doc.verso false
+
 /-!
 # Contractions
 

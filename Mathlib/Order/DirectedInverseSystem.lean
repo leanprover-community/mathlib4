@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.SuccPred.Limit
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso false
+
 /-!
 # Definition of direct systems, inverse systems, and cardinalities in specific inverse systems
 

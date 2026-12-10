@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Preradical.Colon
 
+set_option doc.verso false
+
 /-!
 # Radicals
 

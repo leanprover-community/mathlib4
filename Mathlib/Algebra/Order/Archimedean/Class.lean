@@ -14,6 +14,8 @@ public import Mathlib.Data.Rat.Floor
 public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.UpperLower.Principal
 
+set_option doc.verso false
+
 /-!
 # Archimedean classes of a linearly ordered group
 

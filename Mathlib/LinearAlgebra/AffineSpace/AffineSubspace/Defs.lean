@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.Defs
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.Atoms
 
+set_option doc.verso false
+
 /-!
 # Affine spaces
 

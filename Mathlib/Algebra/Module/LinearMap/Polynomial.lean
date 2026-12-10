@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.TensorProduct.Free
 
 import Mathlib.Algebra.MvPolynomial.Monad
 
+set_option doc.verso false
+
 /-!
 # Characteristic polynomials of linear families of endomorphisms
 

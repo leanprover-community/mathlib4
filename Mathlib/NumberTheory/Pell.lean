@@ -11,6 +11,8 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.Tactic.Qify
 
+set_option doc.verso false
+
 /-!
 # Pell's Equation
 

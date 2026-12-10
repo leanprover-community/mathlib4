@@ -10,6 +10,8 @@ public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.Topology.Algebra.Module.PerfectPairing
 
+set_option doc.verso false
+
 /-!
 # The topological dual of a cone and Farkas' lemma
 

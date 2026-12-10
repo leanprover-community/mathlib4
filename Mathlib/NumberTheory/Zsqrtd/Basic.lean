@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 import Mathlib.Algebra.EuclideanDomain.Int
 
+set_option doc.verso false
+
 /-! # ℤ[√d]
 
 The ring of integers adjoined with a square root of `d : ℤ`.

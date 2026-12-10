@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 
+set_option doc.verso false
+
 /-!
 # The category of open neighborhoods of a point
 

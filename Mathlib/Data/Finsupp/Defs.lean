@@ -9,6 +9,8 @@ public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.FiniteSupport.Defs
 public import Mathlib.Data.Multiset.Find
 
+set_option doc.verso false
+
 /-!
 # Type of functions with finite support
 

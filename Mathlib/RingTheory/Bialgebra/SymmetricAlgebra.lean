@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Bialgebra structure on `SymmetricAlgebra R M`
 

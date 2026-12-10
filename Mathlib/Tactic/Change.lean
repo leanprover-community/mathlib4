@@ -9,6 +9,8 @@ public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Lean.Meta.Tactic.TryThis
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Tactic `change? term`
 

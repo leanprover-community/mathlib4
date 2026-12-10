@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
 
+set_option doc.verso false
+
 /-!
 # Triangles
 

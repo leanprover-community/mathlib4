@@ -10,6 +10,8 @@ public import Mathlib.Order.Filter.Bases.Finite
 
 import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso false
+
 /-!
 # (Co)product of a family of filters
 

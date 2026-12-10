@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Distribution.Distribution
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
+set_option doc.verso false
+
 /-! # Support of distributions
 
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for

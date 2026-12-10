@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
+set_option doc.verso false
+
 /-!
 # Indistinguishability of processes
 

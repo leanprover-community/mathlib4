@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
+set_option doc.verso false
+
 /-!
 # `Mon (C ⥤ D) ≌ C ⥤ Mon D`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 
+set_option doc.verso false
+
 /-!
 # Associators and unitors for tensor products of modules over a commutative ring.
 -/

@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 import ProofWidgets.Component.Basic
 import ProofWidgets.Component.OfRpcMethod
 
+set_option doc.verso false
+
 /-! # Conv widget
 
 This is a slightly improved version of one of the examples that used to be

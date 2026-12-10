@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 
+set_option doc.verso false
+
 /-!
 # Infimum separation
 

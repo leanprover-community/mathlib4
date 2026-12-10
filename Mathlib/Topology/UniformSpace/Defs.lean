@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Rel.Cover
 public import Mathlib.Topology.Order
 
+set_option doc.verso false
+
 /-!
 # Uniform spaces
 

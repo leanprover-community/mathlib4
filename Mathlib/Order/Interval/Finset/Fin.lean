@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Fin
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Interval.Set.Fin
 
+set_option doc.verso false
+
 /-!
 # Finite intervals in `Fin n`
 

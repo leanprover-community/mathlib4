@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso false
+
 /-!
 # Matroid Independence and Basis axioms
 

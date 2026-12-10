@@ -5,6 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
+set_option doc.verso false
+
 /-!
 # If normalization
 

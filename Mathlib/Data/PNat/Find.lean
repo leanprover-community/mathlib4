@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Basic
 
+set_option doc.verso false
+
 /-!
 # Explicit least witnesses to existentials on positive natural numbers
 

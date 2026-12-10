@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Fintype.Order
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso false
+
 /-!
 # Correctness of Bird's determinant algorithm
 

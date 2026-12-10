@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.RamificationInertia.Ramification
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
+set_option doc.verso false
+
 /-!
 # Unramified and ramification index
 

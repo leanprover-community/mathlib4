@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.FinEnum
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso false
+
 /-!
 # FinEnum instance for Option
 

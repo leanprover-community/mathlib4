@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Push
 
 import all Lean.MetavarContext -- for `mkAuxMVarType`
 
+set_option doc.verso false
+
 /-!
 # Without loss of generality tactic
 

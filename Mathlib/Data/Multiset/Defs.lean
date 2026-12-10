@@ -11,6 +11,8 @@ public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso false
+
 /-!
 # Multisets
 

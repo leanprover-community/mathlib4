@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.Topology.Sheaves.Init
 
+set_option doc.verso false
+
 /-!
 # Presheaves on a topological space
 

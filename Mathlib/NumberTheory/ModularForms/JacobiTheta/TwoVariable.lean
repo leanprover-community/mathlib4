@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso false
+
 /-!
 # The two-variable Jacobi theta function
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
+set_option doc.verso false
+
 /-!
 # The argument of a complex number.
 

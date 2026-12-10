@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Dynamics.FixedPoints.Basic
 
+set_option doc.verso false
+
 /-!
 # Formalization of IMO 1987, Q1
 

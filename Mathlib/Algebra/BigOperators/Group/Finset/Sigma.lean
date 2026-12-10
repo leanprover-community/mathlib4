@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Sigma
 
+set_option doc.verso false
+
 /-!
 # Product and sums indexed by finite sets in sigma types.
 -/

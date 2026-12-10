@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
+set_option doc.verso false
+
 /-!
 # Euler's totient function as an arithmetic function
 

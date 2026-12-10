@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Subgroups of topological groups
 

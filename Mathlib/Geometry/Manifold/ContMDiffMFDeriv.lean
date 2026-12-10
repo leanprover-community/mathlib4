@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
+set_option doc.verso false
+
 /-!
 # Interactions between differentiability, smoothness and manifold derivatives
 

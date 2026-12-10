@@ -8,6 +8,8 @@ module
 public import Mathlib.Condensed.Discrete.Colimit
 public import Mathlib.Condensed.Discrete.Module
 
+set_option doc.verso false
+
 /-!
 # Characterizing discrete condensed sets and `R`-modules.
 

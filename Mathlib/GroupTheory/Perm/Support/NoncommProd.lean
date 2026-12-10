@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.NoncommProd
 public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
+set_option doc.verso false
+
 /-!
 # Support of a non-commutative product of permutations
 

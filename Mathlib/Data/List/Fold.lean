@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.OpClass
 
+set_option doc.verso false
+
 /-!
 # Bird–Wadler duality of list folds
 

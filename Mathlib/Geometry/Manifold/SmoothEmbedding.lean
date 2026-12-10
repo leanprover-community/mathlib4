@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 
+set_option doc.verso false
+
 /-! # Smooth embeddings
 
 In this file, we define `C^n` embeddings between `C^n` manifolds.

@@ -9,6 +9,8 @@ public meta import Batteries.Lean.Expr
 public import Mathlib.Data.Int.ModEq
 public import Mathlib.Tactic.HaveI
 
+set_option doc.verso false
+
 /-! # `mod_cases` tactic
 
 The `mod_cases` tactic does case disjunction on `e % n`, where `e : ℤ` or `e : ℕ`,

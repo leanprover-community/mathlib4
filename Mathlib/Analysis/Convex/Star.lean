@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.LinearMap.Prod
 public import Mathlib.Algebra.Order.Module.Synonym
 public import Mathlib.Analysis.Convex.Segment
 
+set_option doc.verso false
+
 /-!
 # Star-convex sets
 

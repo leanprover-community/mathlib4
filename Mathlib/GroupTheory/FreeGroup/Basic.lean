@@ -13,6 +13,8 @@ public import Mathlib.Data.List.Chain
 
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+set_option doc.verso false
+
 /-!
 # Free groups
 

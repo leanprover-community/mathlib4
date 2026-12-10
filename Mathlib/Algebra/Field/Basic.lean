@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Ring.Invertible
 
 import Mathlib.Tactic.Tauto
 
+set_option doc.verso false
+
 /-!
 # Lemmas about division (semi)rings and (semi)fields
 -/

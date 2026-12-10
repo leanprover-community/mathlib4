@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
 
+set_option doc.verso false
+
 /-!
 # Difference of finite sets
 

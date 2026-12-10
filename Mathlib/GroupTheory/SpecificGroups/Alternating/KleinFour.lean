@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso false
+
 /-! # The Klein Four subgroup of an alternating group on 4 letters
 
 Let `α` be a finite type such that `Nat.card α = 4`.

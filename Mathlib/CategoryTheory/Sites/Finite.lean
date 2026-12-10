@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Pretopology
 public import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso false
+
 /-! # The Finite Pretopology
 
 In this file we define the finite pretopology on a category, which consists of presieves that

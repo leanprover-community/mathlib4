@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Quotient
 
+set_option doc.verso false
+
 /-!
 # The normalizer of Lie submodules and subalgebras.
 

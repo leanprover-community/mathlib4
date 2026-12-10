@@ -13,6 +13,8 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Instances.Shrink
 
+set_option doc.verso false
+
 /-!
 # The space `ω₁`
 

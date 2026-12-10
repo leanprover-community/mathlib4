@@ -10,6 +10,8 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 
 import Mathlib.Analysis.Convex.PathConnected
 
+set_option doc.verso false
+
 /-!
 # Locally convex topological modules
 

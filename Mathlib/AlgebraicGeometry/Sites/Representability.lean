@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso false
+
 /-!
 # Representability of schemes is a local property
 

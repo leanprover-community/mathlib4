@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 
+set_option doc.verso false
+
 /-!
 # Subsemiring of opposite semirings
 

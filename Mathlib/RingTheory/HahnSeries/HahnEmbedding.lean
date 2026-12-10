@@ -12,6 +12,8 @@ import Mathlib.Algebra.Module.LinearMap.Rat
 import Mathlib.Basic.Real.Embedding
 import Mathlib.GroupTheory.DivisibleHull
 
+set_option doc.verso false
+
 /-!
 # Hahn embedding theorem
 

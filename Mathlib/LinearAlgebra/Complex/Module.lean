@@ -16,6 +16,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.Monoid.Submonoid
 
+set_option doc.verso false
+
 /-!
 # Complex number as a vector space over `ℝ`
 

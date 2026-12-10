@@ -7,6 +7,8 @@ module
 
 public meta import Mathlib.Tactic.Inclusion.Core.Core
 
+set_option doc.verso false
+
 /-!
 # The `inclusion` tactic
 

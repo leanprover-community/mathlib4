@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 
+set_option doc.verso false
+
 /-!
 # Decompositions of additive monoids, groups, and modules into direct sums
 

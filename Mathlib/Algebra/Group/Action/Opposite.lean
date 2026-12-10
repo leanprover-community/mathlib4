@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Opposite
 
+set_option doc.verso false
+
 /-!
 # Scalar actions on and by `Mᵐᵒᵖ`
 

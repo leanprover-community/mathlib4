@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.SetSemiring
 
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso false
+
 /-!
 # Measured sets
 

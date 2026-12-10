@@ -8,6 +8,8 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 
+set_option doc.verso false
+
 /-!
 # Signature of a quadratic form
 

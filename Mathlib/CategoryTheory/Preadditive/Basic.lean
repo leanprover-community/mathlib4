@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso false
+
 /-!
 # Preadditive categories
 

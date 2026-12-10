@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 -- benchmarked.
 set_option linter.style.header false
 
+set_option doc.verso false
+
 meta section
 
 /-!

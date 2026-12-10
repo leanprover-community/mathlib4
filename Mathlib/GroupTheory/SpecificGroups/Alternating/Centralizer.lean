@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Perm.Centralizer
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
+set_option doc.verso false
+
 /-! # Centralizer of an element in the alternating group
 
 Given a finite type `α`, our goal is to compute the cardinality of conjugacy classes

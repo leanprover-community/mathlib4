@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso false
+
 /-!
 # Functors of submonoids
 

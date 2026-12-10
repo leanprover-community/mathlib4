@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+set_option doc.verso false
+
 /-!
 # Equicontinuity of a family of functions
 

@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.GroupTheory.Submonoid.Centralizer
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 
+set_option doc.verso false
+
 /-!
 # Bundled subsemirings
 

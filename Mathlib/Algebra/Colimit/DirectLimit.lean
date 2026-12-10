@@ -13,9 +13,6 @@ public import Mathlib.Order.DirectedInverseSystem
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct limit of algebraic structures
 

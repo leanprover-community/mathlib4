@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Tactic.Ring.NamePolyVars
 
+set_option doc.verso false
+
 /-!
 # The addition-and-subtraction map on x-coordinates
 

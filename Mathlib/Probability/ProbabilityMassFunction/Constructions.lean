@@ -9,6 +9,8 @@ public import Mathlib.Control.ULiftable
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 
+set_option doc.verso false
+
 /-!
 # Specific Constructions of Probability Mass Functions
 

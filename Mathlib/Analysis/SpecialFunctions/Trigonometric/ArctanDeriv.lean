@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
 
+set_option doc.verso false
+
 /-!
 # Derivatives of the `tan` and `arctan` functions.
 

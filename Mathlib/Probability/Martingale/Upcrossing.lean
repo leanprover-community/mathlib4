@@ -11,6 +11,8 @@ public import Mathlib.Probability.Process.HittingTime
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso false
+
 /-!
 # Doob's upcrossing estimate
 

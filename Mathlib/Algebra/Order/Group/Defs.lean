@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 
+set_option doc.verso false
+
 /-!
 # Ordered groups
 

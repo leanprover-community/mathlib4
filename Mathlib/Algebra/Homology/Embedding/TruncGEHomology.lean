@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.Embedding.TruncGE
 
 import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
 
+set_option doc.verso false
+
 /-! # The homology of a canonical truncation
 
 Given an embedding of complex shapes `e : Embedding c c'`,

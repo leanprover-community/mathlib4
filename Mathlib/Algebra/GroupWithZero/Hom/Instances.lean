@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.FunLike
 public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Tactic.FastInstance
 
+set_option doc.verso false
+
 /-!
 # Group-with-zero instances on spaces of zero-preserving morphisms
 -/

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Centroid
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso false
+
 /-!
 # Centroid of a simplex in affine space
 

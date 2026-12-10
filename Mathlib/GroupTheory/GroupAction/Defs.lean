@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 public import Mathlib.Data.Set.BooleanAlgebra
 
+set_option doc.verso false
+
 /-!
 # Definition of `orbit`, `fixedPoints` and `stabilizer`
 

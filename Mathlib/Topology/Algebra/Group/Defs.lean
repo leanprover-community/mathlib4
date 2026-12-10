@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
+set_option doc.verso false
+
 /-!
 # Definitions about topological groups
 

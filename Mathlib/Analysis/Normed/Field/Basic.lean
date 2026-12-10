@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso false
+
 /-!
 # Normed division rings and fields
 

@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.AnnihilatingPolynomial
 
 import Mathlib.RingTheory.Artinian.Instances
 
+set_option doc.verso false
+
 /-!
 # Semisimple linear endomorphisms
 

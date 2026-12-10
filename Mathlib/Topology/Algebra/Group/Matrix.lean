@@ -12,6 +12,8 @@ public import Mathlib.Topology.Instances.Matrix
 
 import Mathlib.Topology.Algebra.Algebra
 
+set_option doc.verso false
+
 /-!
 # Topology on matrix groups
 

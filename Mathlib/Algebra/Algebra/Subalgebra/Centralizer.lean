@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso false
+
 /-!
 # Properties of centers and centralizers
 

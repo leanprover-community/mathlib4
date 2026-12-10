@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Convex.Cone.TensorProduct
 
 import Mathlib.Topology.Algebra.Module.TopDualPairing
 
+set_option doc.verso false
+
 /-!
 # Tensor Products of Pointed Cones
 

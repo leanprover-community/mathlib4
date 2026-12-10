@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Valuation
 
+set_option doc.verso false
+
 /-!
 # Ostrowski's theorem for `K(X)`
 

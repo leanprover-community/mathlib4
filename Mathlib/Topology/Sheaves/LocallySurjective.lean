@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso false
+
 /-!
 # Locally surjective maps of presheaves.
 

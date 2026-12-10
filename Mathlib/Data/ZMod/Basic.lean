@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso false
+
 /-!
 # Integers mod `n`
 

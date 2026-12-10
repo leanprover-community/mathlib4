@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 
+set_option doc.verso false
+
 /-!
 # Finitely strongly measurable functions in `Lp`
 

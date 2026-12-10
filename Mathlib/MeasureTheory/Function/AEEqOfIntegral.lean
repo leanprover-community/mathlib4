@@ -13,6 +13,8 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
+set_option doc.verso false
+
 /-! # From equality of integrals to equality of functions
 
 This file provides various statements of the general form "if two functions have the same integral

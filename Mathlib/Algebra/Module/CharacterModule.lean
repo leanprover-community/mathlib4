@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Topology.Instances.AddCircle.Defs
 
+set_option doc.verso false
+
 /-!
 # Character module of a module
 

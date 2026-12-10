@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso false
+
 /-! # The mapping cone of a morphism of cochain complexes
 
 In this file, we study the homotopy cofiber `HomologicalComplex.homotopyCofiber`

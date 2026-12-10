@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
+set_option doc.verso false
+
 /-!
 # Typeclasses for measurability of operations
 

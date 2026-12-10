@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Integral
 
+set_option doc.verso false
+
 /-!
 # Ideals over/under ideals in integral extensions
 

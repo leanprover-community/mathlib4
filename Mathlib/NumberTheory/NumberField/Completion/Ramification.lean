@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 
+set_option doc.verso false
+
 /-!
 # Ramification theory of completions of number fields
 

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso false
+
 /-!
 # Any small complete category is a preorder
 

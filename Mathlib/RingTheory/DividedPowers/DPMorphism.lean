@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.DividedPowers.Basic
 
+set_option doc.verso false
+
 /-! # Divided power morphisms
 
 Let `A` and `B` be commutative (semi)rings, let `I` be an ideal of `A` and let `J` be an ideal of

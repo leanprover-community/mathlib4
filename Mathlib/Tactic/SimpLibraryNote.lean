@@ -10,6 +10,8 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-! # Simp Lemmas With Weak Keys Library Note
 
 This file contains a library note explaining how to handle `simp` lemmas that have "weak keys".

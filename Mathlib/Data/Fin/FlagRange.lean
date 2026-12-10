@@ -9,6 +9,8 @@ public import Mathlib.Order.Preorder.Chain
 
 import Mathlib.Order.Fin.Basic
 
+set_option doc.verso false
+
 /-!
 # Range of `f : Fin (n + 1) → α` as a `Flag`
 

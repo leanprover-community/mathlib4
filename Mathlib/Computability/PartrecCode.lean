@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.Partrec
 
+set_option doc.verso false
+
 /-!
 # Gödel Numbering for Partial Recursive Functions.
 

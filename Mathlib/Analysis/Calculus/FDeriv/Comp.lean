@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
+set_option doc.verso false
+
 /-!
 # The derivative of a composition (chain rule)
 

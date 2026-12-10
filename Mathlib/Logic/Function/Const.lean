@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Subsingleton
 
 import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constant functions
 

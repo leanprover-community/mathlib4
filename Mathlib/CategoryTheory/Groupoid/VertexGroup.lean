@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Vertex group
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 import Mathlib.RingTheory.Valuation.IsTrivialOn
 
+set_option doc.verso false
+
 /-!
 # Generalities on the polynomial structure of rational functions
 

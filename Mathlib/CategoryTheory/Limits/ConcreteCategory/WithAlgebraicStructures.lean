@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # Colimits in ModuleCat
 

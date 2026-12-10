@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.Complete
 
+set_option doc.verso false
+
 /-!
 # Teichmuller Series
 

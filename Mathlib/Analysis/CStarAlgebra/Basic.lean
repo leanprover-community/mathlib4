@@ -16,6 +16,8 @@ public import Mathlib.Topology.Algebra.Module.Star
 
 import Mathlib.Algebra.Star.Pi
 
+set_option doc.verso false
+
 /-!
 # Normed star rings and algebras
 

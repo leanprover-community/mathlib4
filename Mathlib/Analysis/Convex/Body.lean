@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso false
+
 /-!
 # Convex bodies
 

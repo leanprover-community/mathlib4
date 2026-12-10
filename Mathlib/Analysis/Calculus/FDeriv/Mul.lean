@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 
+set_option doc.verso false
+
 /-!
 # Multiplicative operations on derivatives
 

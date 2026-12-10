@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
 import Mathlib.RingTheory.ChainOfDivisors
 
+set_option doc.verso false
+
 /-!
 # Dedekind domains and ideals
 

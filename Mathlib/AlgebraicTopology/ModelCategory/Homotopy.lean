@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 
 import Mathlib.AlgebraicTopology.ModelCategory.BrownLemma
 
+set_option doc.verso false
+
 /-!
 # Homotopies in model categories
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.Lattice
 
 import Mathlib.Algebra.Group.Basic
 
+set_option doc.verso false
+
 /-!
 # Algebraic order homomorphism classes
 

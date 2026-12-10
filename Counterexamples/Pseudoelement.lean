@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 
+set_option doc.verso false
+
 /-!
 # Pseudoelements and pullbacks
 

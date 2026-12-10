@@ -19,6 +19,8 @@ public import Mathlib.Tactic.Eqns
 public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Tactic.Translate.Expr
 
+set_option doc.verso false
+
 /-!
 # The translation attribute.
 

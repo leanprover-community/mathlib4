@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Creates
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+set_option doc.verso false
+
 /-!
 # Limits in the category of elements
 

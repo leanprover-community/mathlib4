@@ -12,6 +12,8 @@ import Mathlib.Algebra.Polynomial.Identities
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.CauSeqFilter
 
+set_option doc.verso false
+
 /-!
 # Hensel's lemma on `ℤ_p`
 

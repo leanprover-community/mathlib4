@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Northcott
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso false
+
 /-! # Northcott property for the norm of ideals in rings with finite quotients
 
 For a ring with finite quotients, there are only finitely many ideals of bounded norm, see

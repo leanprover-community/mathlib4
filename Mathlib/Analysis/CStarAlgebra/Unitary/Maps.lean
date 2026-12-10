@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso false
+
 /-! # Unitary maps in C⋆-algebras
 
 This file defines some basic maps by unitaries in C⋆-algebras. -/

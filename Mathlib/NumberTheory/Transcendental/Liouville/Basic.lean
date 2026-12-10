@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Algebra.Polynomial.DenomsClearable
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
+set_option doc.verso false
+
 /-!
 # Liouville's theorem
 

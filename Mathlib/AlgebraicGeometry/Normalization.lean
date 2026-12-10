@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski
 public import Mathlib.RingTheory.Smooth.IntegralClosure
 
+set_option doc.verso false
+
 /-!
 # Relative Normalization
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 
+set_option doc.verso false
+
 /-! # Unitization equipped with the $L^1$ norm
 
 In another file, the `Unitization 𝕜 A` of a non-unital normed `𝕜`-algebra `A` is equipped with the

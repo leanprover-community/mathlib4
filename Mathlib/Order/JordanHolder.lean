@@ -12,6 +12,8 @@ import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Functor
 
+set_option doc.verso false
+
 /-!
 # Jordan-Hölder Theorem
 

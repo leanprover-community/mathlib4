@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Basic
 
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 
+set_option doc.verso false
+
 /-!
 # Inner anodyne extensions
 

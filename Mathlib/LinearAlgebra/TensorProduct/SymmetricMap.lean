@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
+set_option doc.verso false
+
 /-!
 # Symmetric Multilinear Maps
 

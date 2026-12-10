@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
 
 import Mathlib.Analysis.Meromorphic.RCLike
 
+set_option doc.verso false
+
 /-!
 # The First Main Theorem of Value Distribution Theory
 

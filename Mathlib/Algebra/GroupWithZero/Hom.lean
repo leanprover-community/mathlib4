@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.GroupWithZero.Basic
 
+set_option doc.verso false
+
 /-!
 # Monoid with zero and group with zero homomorphisms
 

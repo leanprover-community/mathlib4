@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Homogeneous submodules of a graded module
 

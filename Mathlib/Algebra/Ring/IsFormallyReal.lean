@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.SumsOfSquares
 
 import Mathlib.RingTheory.Nilpotent.Basic
 
+set_option doc.verso false
+
 /-!
 # Formally real rings
 

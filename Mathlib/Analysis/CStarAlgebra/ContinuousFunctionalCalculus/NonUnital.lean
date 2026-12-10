@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 
+set_option doc.verso false
+
 /-!
 # The continuous functional calculus for non-unital algebras
 

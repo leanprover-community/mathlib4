@@ -10,6 +10,8 @@ public meta import Lean.Meta.Tactic.Simp
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Modify proof terms so that they don't rely on unfolding certain constants
 

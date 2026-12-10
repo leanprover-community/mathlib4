@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Limits.Konig
 
+set_option doc.verso false
+
 /-!
 # Cofiltered systems
 

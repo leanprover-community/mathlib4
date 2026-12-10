@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+set_option doc.verso false
+
 /-!
 # Matrices with a single non-zero element.
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Rank
 
+set_option doc.verso false
+
 /-!
 # Extend a well-founded order to a well-order
 

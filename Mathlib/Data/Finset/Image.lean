@@ -14,6 +14,8 @@ public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso false
+
 /-! # Image and map operations on finite sets
 
 This file provides the finite analog of `Set.image`, along with some other similar functions.

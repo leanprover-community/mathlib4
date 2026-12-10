@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.PrimeCounting
 
 import Mathlib.Data.Nat.Squarefree
 
+set_option doc.verso false
+
 /-!
 # Smooth numbers
 

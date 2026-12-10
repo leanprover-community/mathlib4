@@ -10,6 +10,8 @@ public import Mathlib.Data.DFinsupp.NeLocus
 public import Mathlib.Data.DFinsupp.Order
 public import Mathlib.Order.WellFoundedSet
 
+set_option doc.verso false
+
 /-!
 # Lexicographic order on finitely supported dependent functions
 

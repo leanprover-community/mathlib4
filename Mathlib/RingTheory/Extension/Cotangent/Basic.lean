@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.Extension.Presentation.Basic
 public import Mathlib.RingTheory.Kaehler.Polynomial
 
+set_option doc.verso false
+
 /-!
 # Naive cotangent complex associated to a presentation.
 

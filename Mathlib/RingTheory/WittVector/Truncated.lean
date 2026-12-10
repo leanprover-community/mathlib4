@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.InitTail
 
+set_option doc.verso false
+
 /-!
 # Truncated Witt vectors
 

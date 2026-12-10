@@ -8,6 +8,8 @@ module
 public meta import Lean.Meta.DiscrTree
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # Discrimination-tree-indexed environment extensions
 

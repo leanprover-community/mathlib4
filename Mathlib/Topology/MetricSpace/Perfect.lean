@@ -11,6 +11,8 @@ public import Mathlib.Topology.Perfect
 import Mathlib.Topology.MetricSpace.CantorScheme
 import Mathlib.Topology.Metrizable.Real
 
+set_option doc.verso false
+
 /-!
 # Perfect Sets
 

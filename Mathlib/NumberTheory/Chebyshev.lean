@@ -15,6 +15,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Data.Nat.Prime.Int
 
+set_option doc.verso false
+
 /-!
 # Chebyshev functions
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 
+set_option doc.verso false
+
 /-!
 # Ordered Subtraction
 

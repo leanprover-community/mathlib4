@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Goursat
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso false
+
 /-!
 # Goursat's lemma for submodules
 

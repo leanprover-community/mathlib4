@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Complex.Tietze
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 
+set_option doc.verso false
+
 /-!
 # Peano curve
 

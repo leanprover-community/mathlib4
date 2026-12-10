@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Vector.Snoc
 
+set_option doc.verso false
+
 /-!
 # Normalization lemmas for `map` and `mapAccumr` on vectors
 

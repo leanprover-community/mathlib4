@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Equiv
 
+set_option doc.verso false
+
 /-!
 # Skew-primitive elements in a coalgebra
 

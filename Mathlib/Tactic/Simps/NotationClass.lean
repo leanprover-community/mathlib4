@@ -9,6 +9,8 @@ public meta import Batteries.Lean.NameMapAttribute
 public meta import Lean.Elab.Exception
 public import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # `@[notation_class]` attribute for `@[simps]`
 

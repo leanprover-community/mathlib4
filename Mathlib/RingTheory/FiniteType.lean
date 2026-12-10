@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Adjoin.Tower
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Noetherian.Orzech
 
+set_option doc.verso false
+
 /-!
 # Finiteness conditions in commutative algebra
 

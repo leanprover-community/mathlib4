@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Sets.Closeds
 public import Mathlib.Topology.Sets.OpenCover
 
+set_option doc.verso false
+
 /-!
 # Sober spaces
 

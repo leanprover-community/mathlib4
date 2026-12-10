@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 
+set_option doc.verso false
+
 /-!
 # Measure theory in the product of groups
 

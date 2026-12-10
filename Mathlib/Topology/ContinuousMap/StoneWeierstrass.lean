@@ -15,6 +15,8 @@ public import Mathlib.Topology.ContinuousMap.Weierstrass
 import Mathlib.Algebra.Order.Module.Basic
 import Mathlib.Topology.Algebra.Star.Real
 
+set_option doc.verso false
+
 /-!
 # The Stone-Weierstrass theorem
 

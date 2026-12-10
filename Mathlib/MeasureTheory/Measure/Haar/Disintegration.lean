@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso false
+
 /-!
 # Pushing a Haar measure by a linear map
 

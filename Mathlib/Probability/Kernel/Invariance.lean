@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
+set_option doc.verso false
+
 /-!
 # Invariance of measures along a kernel
 

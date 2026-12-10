@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 import Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries
 
+set_option doc.verso false
+
 /-!
 # Diophantine Approximation using continued fractions
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.Int.Cast.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Modules over `ℕ` and `ℤ`
 

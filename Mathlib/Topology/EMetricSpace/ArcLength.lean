@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 
+set_option doc.verso false
+
 /-!
 # Arc length of curves
 

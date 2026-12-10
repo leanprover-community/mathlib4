@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.NumberField.Units.Basic
 
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso false
+
 /-!
 # Canonical embedding of a number field
 

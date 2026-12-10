@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Tactic.Abel
 
+set_option doc.verso false
+
 /-!
 # Circulant matrices
 

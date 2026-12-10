@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 import Mathlib.Logic.Small.Basic
 
+set_option doc.verso false
+
 /-!
 # Free modules
 

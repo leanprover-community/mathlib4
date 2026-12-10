@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Module.AEval
 
+set_option doc.verso false
+
 /-!
 # Polynomial module
 

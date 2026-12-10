@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Data.Matrix.Basis
 
+set_option doc.verso false
+
 /-!
 # Mₙ(R)-module structure on `Mⁿ`
 

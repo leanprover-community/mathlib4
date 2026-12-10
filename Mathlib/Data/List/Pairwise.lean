@@ -12,6 +12,8 @@ public import Mathlib.Logic.Relation
 
 import Batteries.Data.List.Pairwise
 
+set_option doc.verso false
+
 /-!
 # Pairwise relations on a list
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso false
+
 /-!
 # Symbolic dynamics on cancellative monoids
 

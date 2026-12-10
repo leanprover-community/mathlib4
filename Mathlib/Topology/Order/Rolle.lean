@@ -10,6 +10,8 @@ public import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.ExtendFrom
 import Mathlib.Topology.Order.T5
 
+set_option doc.verso false
+
 /-!
 # Rolle's Theorem (topological part)
 

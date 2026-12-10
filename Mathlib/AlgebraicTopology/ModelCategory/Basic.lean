@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Instances
 
+set_option doc.verso false
+
 /-!
 # Model categories
 

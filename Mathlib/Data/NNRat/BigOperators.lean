@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso false
+
 /-! # Casting lemmas for non-negative rational numbers involving sums and products
 -/
 

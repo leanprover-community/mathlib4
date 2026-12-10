@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.PUnit
 
 import Mathlib.Data.List.Chain
 
+set_option doc.verso false
+
 /-!
 # Connected category
 

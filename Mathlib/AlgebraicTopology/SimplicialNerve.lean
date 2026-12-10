@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialCategory.Basic
 
+set_option doc.verso false
+
 /-!
 # The simplicial nerve of a simplicial category
 

@@ -15,6 +15,8 @@ import Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc
 import Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
+set_option doc.verso false
+
 /-! # Inserter categories are accessible
 
 In this file, we show that categories of inserters are accessible in good situations.

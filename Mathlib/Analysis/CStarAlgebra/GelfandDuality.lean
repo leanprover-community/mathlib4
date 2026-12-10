@@ -15,6 +15,8 @@ public import Mathlib.Topology.ContinuousMap.Units
 import Mathlib.Algebra.Star.Orthogonal
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
+set_option doc.verso false
+
 /-!
 # Gelfand Duality
 

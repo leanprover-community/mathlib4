@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.Hessenberg.Charpoly
 public import Mathlib.Tactic.Hessenberg.Charpoly  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Hessenberg.Similarity
 
+set_option doc.verso false
+
 /-!
 # Coefficient lists of characteristic polynomials from Hessenberg certificates
 

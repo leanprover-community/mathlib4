@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso false
+
 /-!
 # Duals of finitely generated cones
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 
+set_option doc.verso false
+
 /-!
 # Negation and addition formulae for nonsingular points in projective coordinates
 

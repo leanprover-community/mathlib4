@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
+set_option doc.verso false
+
 /-! # The homology of a restriction
 
 Under favourable circumstances, we may relate the

@@ -10,6 +10,8 @@ public import Mathlib.Control.Traversable.Basic
 
 import Mathlib.Tactic.Attr.Register
 
+set_option doc.verso false
+
 /-!
 # Traversing collections
 

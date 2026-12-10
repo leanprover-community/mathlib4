@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.LinearAlgebra.Matrix.ZMatrix
 
+set_option doc.verso false
+
 /-!
 # Bonds in finite Cartan matrices
 

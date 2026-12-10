@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Basic
 
+set_option doc.verso false
+
 /-!
 # Universal ordinal and cardinal
 

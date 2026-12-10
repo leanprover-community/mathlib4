@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
 import Mathlib.CategoryTheory.ObjectProperty.ClosureShift
 
+set_option doc.verso false
+
 /-!
 # Generators in triangulated categories
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Sheaves.AddCommGrpCat
 import Mathlib.CategoryTheory.Sites.EpiMono
 import Mathlib.Topology.Sheaves.LocallySurjective
 
+set_option doc.verso false
+
 /-!
 # Flasque Sheaves
 

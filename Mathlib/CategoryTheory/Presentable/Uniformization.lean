@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas
 
+set_option doc.verso false
+
 /-!
 # The uniformization theorem
 

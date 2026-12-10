@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Solvable
 
+set_option doc.verso false
+
 /-!
 # Characters of Lie algebras
 

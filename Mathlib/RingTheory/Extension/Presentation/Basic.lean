@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.FinitePresentation
 
+set_option doc.verso false
+
 /-!
 # Presentations of algebras
 

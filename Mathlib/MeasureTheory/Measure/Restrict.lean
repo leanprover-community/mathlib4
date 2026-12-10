@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Measure.Comap
 public import Mathlib.MeasureTheory.Measure.Continuity
 
+set_option doc.verso false
+
 /-!
 # Restricting a measure to a subset or a subtype
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
 
+set_option doc.verso false
+
 /-!
 # Nonsingular points and the group law in projective coordinates
 

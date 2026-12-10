@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso false
+
 /-!
 # Order related properties of Lp spaces
 

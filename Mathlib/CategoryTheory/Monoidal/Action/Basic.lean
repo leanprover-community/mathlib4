@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+set_option doc.verso false
+
 /-!
 # Actions from a monoidal category on a category
 

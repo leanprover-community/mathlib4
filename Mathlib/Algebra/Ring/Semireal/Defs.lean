@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Ring.SumsOfSquares
 
+set_option doc.verso false
+
 /-!
 # Semireal rings
 

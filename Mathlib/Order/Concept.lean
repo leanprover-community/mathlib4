@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Closure
 
+set_option doc.verso false
+
 /-!
 # Formal concept analysis
 

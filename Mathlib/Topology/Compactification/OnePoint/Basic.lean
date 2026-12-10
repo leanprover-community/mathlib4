@@ -11,6 +11,8 @@ public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso false
+
 /-!
 # The one-point compactification
 

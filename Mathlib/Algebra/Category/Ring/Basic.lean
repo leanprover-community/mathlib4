@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.PUnit
 
+set_option doc.verso false
+
 /-!
 # Category instances for `Semiring`, `Ring`, `CommSemiring`, and `CommRing`.
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso false
+
 /-!
 # Definitions about invariant measures
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Common
 
+set_option doc.verso false
+
 /-!
 # Algebraic quotients
 

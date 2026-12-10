@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.Asymptotics.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Super-Polynomial Function Decay
 

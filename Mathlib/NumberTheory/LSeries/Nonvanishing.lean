@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
+set_option doc.verso false
+
 /-!
 # The L-function of a Dirichlet character does not vanish on Re(s) ≥ 1
 

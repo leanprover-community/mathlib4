@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso false
+
 /-!
 # The infinite adele ring of a number field
 

@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+set_option doc.verso false
+
 /-!
 # Separated morphisms
 

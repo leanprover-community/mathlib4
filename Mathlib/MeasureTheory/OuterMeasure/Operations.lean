@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 
+set_option doc.verso false
+
 /-!
 # Operations on outer measures
 

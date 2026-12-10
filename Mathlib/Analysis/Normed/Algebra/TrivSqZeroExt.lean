@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 
+set_option doc.verso false
+
 /-!
 # Results on `TrivSqZeroExt R M` related to the norm
 

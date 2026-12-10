@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
 
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
 
+set_option doc.verso false
+
 /-!
 # Ind-objects are closed under products
 

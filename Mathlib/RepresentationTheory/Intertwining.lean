@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RepresentationTheory.Subrepresentation
 
+set_option doc.verso false
+
 /-!
 # Intertwining maps
 

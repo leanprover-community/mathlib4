@@ -13,6 +13,8 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Order.CountableDenseLinearOrder
 
+set_option doc.verso false
+
 /-!
 # Ordered First-Ordered Structures
 

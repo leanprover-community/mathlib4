@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso false
+
 /-!
 # Further lemmas about normed groups
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
+set_option doc.verso false
+
 /-!
 # Connection between adic properties and topological properties
 

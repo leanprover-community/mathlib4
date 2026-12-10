@@ -12,6 +12,8 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
+set_option doc.verso false
+
 /-!
 # Results using cardinal arithmetic
 

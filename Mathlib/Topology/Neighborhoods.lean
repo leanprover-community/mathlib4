@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Closure
 
+set_option doc.verso false
+
 /-!
 # Neighborhoods in topological spaces
 

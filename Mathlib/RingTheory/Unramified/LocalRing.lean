@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso false
+
 /-!
 # Unramified algebras over local rings
 

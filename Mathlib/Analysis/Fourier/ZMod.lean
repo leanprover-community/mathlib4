@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
 
+set_option doc.verso false
+
 /-!
 # Fourier theory on `ZMod N`
 

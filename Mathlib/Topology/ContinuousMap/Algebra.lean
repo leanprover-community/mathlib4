@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
+set_option doc.verso false
+
 /-!
 # Algebraic structures over continuous functions
 

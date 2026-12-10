@@ -11,6 +11,8 @@ public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Sets.BaseChangeNhds
 
+set_option doc.verso false
+
 /-!
 # KPresheaves on a topological space
 

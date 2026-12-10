@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
+set_option doc.verso false
+
 /-!
 # Internally graded rings and algebras
 

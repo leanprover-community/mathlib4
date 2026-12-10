@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.Set.Image
 
+set_option doc.verso false
+
 /-! # Some lemmas about lists involving sets
 
 Split out from `Data.List.Basic` to reduce its dependencies.

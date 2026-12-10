@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso false
+
 /-!
 # The vector bundle of continuous alternating multilinear maps
 

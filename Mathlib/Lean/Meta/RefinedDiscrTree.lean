@@ -8,6 +8,8 @@ module
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Initialize
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
+set_option doc.verso false
+
 /-!
 # Refined discrimination trees
 

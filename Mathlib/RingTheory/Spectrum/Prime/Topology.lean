@@ -15,6 +15,8 @@ public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.Spectral.Basic
 
+set_option doc.verso false
+
 /-!
 # The Zariski topology on the prime spectrum of a commutative (semi)ring
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso false
+
 /-!
 # Envelopes of Semicontinuous functions on Hereditarily Lindelöf spaces
 

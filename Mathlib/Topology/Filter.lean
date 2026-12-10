@@ -9,6 +9,8 @@ public import Mathlib.Topology.Separation.Basic
 
 import Mathlib.Order.Interval.Set.Monotone
 
+set_option doc.verso false
+
 /-!
 # Topology on the set of filters on a type
 

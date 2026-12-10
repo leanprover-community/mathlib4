@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Int.Interval
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
+set_option doc.verso false
+
 /-!
 # Matrices with fixed determinant
 

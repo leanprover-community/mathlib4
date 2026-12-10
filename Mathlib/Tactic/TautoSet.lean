@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Set.SymmDiff  -- shake: keep (Qq dependency)
 
+set_option doc.verso false
+
 /-!
 # The `tauto_set` tactic
 -/

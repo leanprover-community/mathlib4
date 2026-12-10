@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Ring.PUnit
 
+set_option doc.verso false
+
 /-! # `CharP R 0` and `CharZero R` need not coincide for semirings
 
 For rings, the two notions coincide.

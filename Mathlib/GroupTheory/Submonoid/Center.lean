@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.GroupTheory.Subsemigroup.Center
 
+set_option doc.verso false
+
 /-!
 # Centers of monoids
 

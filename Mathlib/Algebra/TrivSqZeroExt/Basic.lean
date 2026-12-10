@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Prod
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso false
+
 /-!
 # Trivial Square-Zero Extension
 

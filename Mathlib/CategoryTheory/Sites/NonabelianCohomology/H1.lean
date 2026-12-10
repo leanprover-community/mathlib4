@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 
+set_option doc.verso false
+
 /-! # The cohomology of a sheaf of groups in degree 1
 
 In this file, we shall define the cohomology in degree 1 of a sheaf

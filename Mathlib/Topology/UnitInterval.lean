@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Interval.Set.Instances
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso false
+
 /-!
 # The unit interval, as a topological space
 

@@ -10,6 +10,8 @@ public meta import Mathlib.Tactic.Simps
 
 import Mathlib.Init
 
+set_option doc.verso false
+
 /-!
 # The `cat_nf` simp set
 

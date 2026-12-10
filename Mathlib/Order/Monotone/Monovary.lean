@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Lattice
 
+set_option doc.verso false
+
 /-!
 # Monovariance of functions
 

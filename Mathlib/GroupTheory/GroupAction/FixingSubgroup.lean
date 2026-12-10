@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.GroupTheory.GroupAction.FixedPoints
 
+set_option doc.verso false
+
 /-!
 # Fixing submonoid, fixing subgroup of an action
 

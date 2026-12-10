@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
+set_option doc.verso false
+
 /-!
 # The Core function for `monoidal` and `bicategory` tactics
 

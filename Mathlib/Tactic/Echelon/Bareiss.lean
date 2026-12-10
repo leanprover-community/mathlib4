@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Echelon.Rat
 
+set_option doc.verso false
+
 /-!
 # The Bareiss decomposition driver
 

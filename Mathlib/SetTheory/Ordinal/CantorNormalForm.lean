@@ -11,6 +11,8 @@ public import Mathlib.SetTheory.Ordinal.Exponential
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
+set_option doc.verso false
+
 /-!
 # Cantor Normal Form
 

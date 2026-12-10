@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.IsPrimary
 
+set_option doc.verso false
+
 /-!
 # Primary ideals
 

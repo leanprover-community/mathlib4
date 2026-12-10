@@ -10,6 +10,8 @@ public import Mathlib.Topology.MetricSpace.Gluing
 
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
+set_option doc.verso false
+
 /-!
 # The Gromov-Hausdorff distance is realized
 

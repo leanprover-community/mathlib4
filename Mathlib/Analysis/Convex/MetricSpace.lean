@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 
 import Mathlib.Algebra.Order.Algebra
 
+set_option doc.verso false
+
 /-!
 # Convex spaces with compatible metric structure
 

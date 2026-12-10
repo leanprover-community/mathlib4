@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.Length
 
+set_option doc.verso false
+
 /-!
 # Lengths along extensions of local rings
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Positivity.Core
 
+set_option doc.verso false
+
 /-!
 # Finiteness tactic
 

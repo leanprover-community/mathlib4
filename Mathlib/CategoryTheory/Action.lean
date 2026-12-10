@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.SemidirectProduct
 
+set_option doc.verso false
+
 /-!
 # Actions as functors and as categories
 

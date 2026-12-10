@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 
+set_option doc.verso false
+
 /-!
 # Dedekind domains
 

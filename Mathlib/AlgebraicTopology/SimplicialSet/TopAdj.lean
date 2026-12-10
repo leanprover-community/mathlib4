@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.AlgebraicTopology.SingularSet
 public import Mathlib.Topology.Category.TopCat.Monoidal
 
+set_option doc.verso false
+
 /-!
 # Properties of the geometric realization
 

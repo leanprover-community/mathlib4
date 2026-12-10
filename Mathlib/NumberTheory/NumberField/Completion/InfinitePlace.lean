@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 
+set_option doc.verso false
+
 /-!
 # The completion of a number field at an infinite place
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Monic
 
+set_option doc.verso false
+
 /-!
 # `Monic` does not necessarily imply `IsRegular` in a `Semiring` with no opposites
 

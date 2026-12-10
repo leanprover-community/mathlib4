@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
+set_option doc.verso false
+
 /-!
 # Interaction between Quotients and Tensor Products
 

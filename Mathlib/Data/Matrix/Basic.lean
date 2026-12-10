@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Pi
 
 import Mathlib.GroupTheory.DedekindFinite
 
+set_option doc.verso false
+
 /-!
 # Matrices
 

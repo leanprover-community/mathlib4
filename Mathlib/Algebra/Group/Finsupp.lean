@@ -12,9 +12,6 @@ public import Mathlib.Data.Finsupp.Single
 
 import Mathlib.Algebra.Group.Pi.Torsion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive monoid structure on `ι →₀ M`
 -/

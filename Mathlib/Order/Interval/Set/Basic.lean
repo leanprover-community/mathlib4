@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso false
+
 /-!
 # Intervals
 

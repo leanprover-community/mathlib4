@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.LocallyCartesianClosed.ChosenPullbacksAlong
 
+set_option doc.verso false
+
 /-!
 # Cartesian monoidal structure on slices induced by chosen pullbacks
 

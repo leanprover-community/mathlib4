@@ -11,6 +11,8 @@ public import Mathlib.Data.Set.NAry
 
 import Mathlib.Data.ULift
 
+set_option doc.verso false
+
 /-!
 # Finiteness of products
 -/

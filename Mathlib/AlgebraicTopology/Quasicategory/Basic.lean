@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 
+set_option doc.verso false
+
 /-!
 # Quasicategories
 

@@ -13,6 +13,8 @@ import Mathlib.CategoryTheory.Limits.Filtered
 import Mathlib.CategoryTheory.Limits.FunctorToTypes
 import Mathlib.Logic.Small.Set
 
+set_option doc.verso false
+
 /-!
 # Ind-objects are closed under filtered colimits
 

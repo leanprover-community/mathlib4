@@ -12,6 +12,8 @@ import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso false
+
 /-!
 # Characteristic of semirings
 

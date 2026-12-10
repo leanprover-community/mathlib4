@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
 import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 
+set_option doc.verso false
+
 /-!
 # Locally surjective morphisms
 

@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
+set_option doc.verso false
+
 /-!
 # Calculus in inner product spaces
 

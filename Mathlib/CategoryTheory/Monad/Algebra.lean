@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Monad.Basic
 
+set_option doc.verso false
+
 /-!
 # Eilenberg-Moore (co)algebras for a (co)monad
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Graph.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 
+set_option doc.verso false
+
 /-!
 # Simple graphs
 

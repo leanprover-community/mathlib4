@@ -11,6 +11,8 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso false
+
 /-!
 # Witt polynomials
 

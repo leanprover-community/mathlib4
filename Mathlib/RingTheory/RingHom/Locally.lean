@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.LocalProperties.Basic
 
 import Mathlib.RingTheory.Localization.Away.Lemmas
 
+set_option doc.verso false
+
 /-!
 # Target local closure of ring homomorphism properties
 

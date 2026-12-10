@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import Mathlib.RingTheory.Coalgebra.Basic
 
+set_option doc.verso false
+
 /-!
 # Finite-dimensional inner product space with a (co)algebra structure
 

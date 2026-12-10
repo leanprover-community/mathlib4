@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Category
 
+set_option doc.verso false
+
 /-!
 # Natural isomorphisms
 

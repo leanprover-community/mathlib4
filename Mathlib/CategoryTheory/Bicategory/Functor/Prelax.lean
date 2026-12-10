@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.EqToHom
 
+set_option doc.verso false
+
 /-!
 # Prelax functors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.GradedMonoid
 
+set_option doc.verso false
+
 /-!
 # Additively-graded multiplicative action structures
 

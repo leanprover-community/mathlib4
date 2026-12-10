@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Constructions
 
+set_option doc.verso false
+
 /-!
 # Maps between matroids
 

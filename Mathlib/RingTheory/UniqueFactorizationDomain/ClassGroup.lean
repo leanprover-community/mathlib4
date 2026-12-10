@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.ClassGroup.Basic
 
+set_option doc.verso false
+
 /-!
 # The class group of a Unique Factorization Domain is trivial
 

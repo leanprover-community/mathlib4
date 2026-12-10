@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeHom
 
+set_option doc.verso false
+
 /-!
 # Base change for the dual of a module
 

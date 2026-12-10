@@ -12,6 +12,8 @@ import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso false
+
 /-!
 # Deterministic Finite Automata
 

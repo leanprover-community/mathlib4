@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 
+set_option doc.verso false
+
 /-!
 # Algebras over commutative semirings
 

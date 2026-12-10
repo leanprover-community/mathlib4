@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 import Batteries.Util.ExtendedBinder
 
+set_option doc.verso false
+
 /-!
 # Syntax based linters
 

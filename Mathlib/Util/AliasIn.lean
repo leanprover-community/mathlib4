@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Lean.Name
 public import Mathlib.Tactic.Core
 
+set_option doc.verso false
+
 /-! # The `@[alias_in]` attribute -/
 
 public meta section

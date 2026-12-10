@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso false
+
 /-!
 # Weakly étale morphisms
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso false
+
 /-!
 # The universal characteristic polynomial
 

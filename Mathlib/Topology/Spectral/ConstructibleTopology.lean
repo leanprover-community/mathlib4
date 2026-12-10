@@ -11,6 +11,8 @@ public import Mathlib.Topology.Sober
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso false
+
 /-!
 # Constructible topology
 

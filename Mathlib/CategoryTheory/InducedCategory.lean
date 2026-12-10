@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 
+set_option doc.verso false
+
 /-!
 # Induced categories and full subcategories
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso false
+
 /-!
 # Convolution product on linear maps from a coalgebra to an algebra
 

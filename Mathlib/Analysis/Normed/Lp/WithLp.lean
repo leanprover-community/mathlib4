@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso false
+
 /-! # The `WithLp` type synonym
 
 `WithLp p V` is a copy of `V` with exactly the same vector space structure, but with the Lp norm

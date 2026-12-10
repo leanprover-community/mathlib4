@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 
 import Mathlib.Basic.UnivLE
 
+set_option doc.verso false
+
 /-!
 # Projective modules
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 
+set_option doc.verso false
+
 /-!
 # Star subalgebras
 

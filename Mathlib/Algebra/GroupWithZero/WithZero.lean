@@ -15,6 +15,8 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso false
+
 /-!
 # Adjoining a zero to a group
 

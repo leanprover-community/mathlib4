@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Perm.MaximalSubgroups
 
+set_option doc.verso false
+
 /-! # Maximal subgroups of the alternating group
 
 * `alternatingGroup.isCoatom_stabilizer`: if neither `s : Set α` nor its complement is empty,

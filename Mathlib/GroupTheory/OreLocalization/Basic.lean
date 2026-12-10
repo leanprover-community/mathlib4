@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.OreLocalization.OreSet
 public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 
+set_option doc.verso false
+
 /-!
 # Localization over left Ore sets.
 

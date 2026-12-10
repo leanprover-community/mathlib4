@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso false
+
 /-!
 # The Lax-Milgram Theorem
 

@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
+set_option doc.verso false
+
 /-!
 # Elaborators for differential geometry
 

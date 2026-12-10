@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.GroupTheory.GroupAction.Ring
 import Mathlib.Tactic.Field
 
+set_option doc.verso false
+
 /-!
 # Transvections
 

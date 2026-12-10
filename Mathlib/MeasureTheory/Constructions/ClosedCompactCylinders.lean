@@ -10,6 +10,8 @@ public import Mathlib.Topology.Compactness.CompactSystem
 
 import Mathlib.MeasureTheory.Constructions.Cylinders
 
+set_option doc.verso false
+
 /-! # Cylinders with closed compact bases
 
 We define the set of all cylinders with closed compact bases. Those sets play a role in the

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso false
+
 /-!
 # Projective Spaces
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
+set_option doc.verso false
+
 /-!
 # Cardinality of continuum
 

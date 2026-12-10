@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
+set_option doc.verso false
+
 /-!
 # Residue field of primes in polynomial algebras
 

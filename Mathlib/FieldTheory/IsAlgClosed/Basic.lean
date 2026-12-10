@@ -12,6 +12,8 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Localization.Integral
 
+set_option doc.verso false
+
 /-!
 # Algebraically Closed Field
 
