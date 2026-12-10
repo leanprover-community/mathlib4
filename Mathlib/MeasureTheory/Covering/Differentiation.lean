@@ -30,6 +30,7 @@ by `Besicovitch.vitaliFamily` (for balls) or by `Vitali.vitaliFamily` (for doubl
 
 Specific applications to Lebesgue density points and the Lebesgue differentiation theorem are also
 derived:
+
 * `VitaliFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
   then `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
 * `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
@@ -674,7 +675,6 @@ theorem ae_tendsto_rnDeriv :
 
 /-! ### Lebesgue density points -/
 
-
 /-- Given a measurable set `s`, then `μ (s ∩ a) / μ a` converges when `a` shrinks to a typical
 point `x` along a Vitali family. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`. This shows that
 almost every point of `s` is a Lebesgue density point for `s`. A version for non-measurable sets
@@ -745,7 +745,7 @@ theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : α → E} (hf : I
     A minor technical inconvenience is that constants are not integrable, so to apply previous
     lemmas we need to replace `c` with the restriction of `c` to a finite measure set `A n` in the
     above sketch. -/
-  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen' μ
+  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen μ
   rcases h'f.isSeparable_range with ⟨t, t_count, ht⟩
   have main :
     ∀ᵐ x ∂μ,

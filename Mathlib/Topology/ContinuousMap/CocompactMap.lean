@@ -16,13 +16,11 @@ is equivalent to many other conditions, including that preimages of compact sets
 
 @[expose] public section
 
-
 universe u v w
 
 open Filter Set
 
 /-! ### Cocompact continuous maps -/
-
 
 /-- A *cocompact continuous map* is a continuous function between topological spaces which
 tends to the cocompact filter along the cocompact filter. Functions for which preimages of compact
@@ -51,7 +49,7 @@ class CocompactMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace �
 export CocompactMapClass (cocompact_tendsto)
 
 /-- Turn a bundled morphism with a `CocompactMapClass` instance into a `CocompactMap`. -/
-def CocompactMap.ofClass {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+protected def CocompactMap.ofClass {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     [FunLike F α β] [CocompactMapClass F α β] (f : F) :
     CocompactMap α β :=
   { ContinuousMap.ofClass f with
@@ -83,7 +81,7 @@ instance : CocompactMapClass (CocompactMap α β) α β where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F α β] [CocompactMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CocompactMap.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap {f : CocompactMap α β} : (f.toContinuousMap : α → β) = f :=

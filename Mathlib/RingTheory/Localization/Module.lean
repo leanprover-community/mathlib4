@@ -28,7 +28,6 @@ This file contains some results about vector spaces over the field of fractions 
 
 @[expose] public section
 
-
 open nonZeroDivisors
 
 section Localization
@@ -186,7 +185,6 @@ theorem localizationLocalization_span {ι : Type*} (b : Basis ι R A) :
 end Module.Basis
 end LocalizationLocalization
 
-
 section FractionRing
 
 variable (R K : Type*) [CommRing R] [CommRing K] [Algebra R K] [IsFractionRing R K]
@@ -306,7 +304,7 @@ def LocalizedModule.map :
 lemma LocalizedModule.map_mk (f : M →ₗ[R] N) (x y) :
     map S f (.mk x y) = LocalizedModule.mk (f x) y := by
   rw [IsLocalizedModule.mk_eq_mk', IsLocalizedModule.mk_eq_mk']
-  exact IsLocalizedModule.map_mk' _ _ _ _ _ _
+  exact IsLocalizedModule.map_mk' ..
 
 @[simp]
 lemma LocalizedModule.map_id :

@@ -23,7 +23,6 @@ Next, the general lemmas get specialized for some yet-to-be-defined `degree`s.
 
 @[expose] public section
 
-
 variable {R R' A T B ι : Type*}
 
 namespace AddMonoidAlgebra
@@ -33,17 +32,20 @@ namespace AddMonoidAlgebra
 
 Let `R` be a semiring and let `A` be a `SemilatticeSup`.
 For an element `f : R[A]`, this file defines
+
 * `AddMonoidAlgebra.supDegree`: the sup-degree taking values in `WithBot A`,
 * `AddMonoidAlgebra.infDegree`: the inf-degree taking values in `WithTop A`.
 
 If the grading type `A` is a linearly ordered additive monoid, then these two notions of degree
 coincide with the standard one:
+
 * the sup-degree is the maximum of the exponents of the monomials that appear with non-zero
   coefficient in `f`, or `⊥`, if `f = 0`;
 * the inf-degree is the minimum of the exponents of the monomials that appear with non-zero
   coefficient in `f`, or `⊤`, if `f = 0`.
 
 The main results are
+
 * `AddMonoidAlgebra.supDegree_mul_le`:
   the sup-degree of a product is at most the sum of the sup-degrees,
 * `AddMonoidAlgebra.le_infDegree_mul`:
@@ -58,6 +60,7 @@ The main results are
 The current plan is to state and prove lemmas about `Finset.sup (Finsupp.support f) D` with a
 "generic" degree/weight function `D` from the grading Type `A` to a somewhat ordered Type `B`.
 Next, the general lemmas get specialized twice:
+
 * once for `supDegree` (essentially a simple application) and
 * once for `infDegree` (a simple application, via `OrderDual`).
 
@@ -66,7 +69,6 @@ These final lemmas are the ones that likely get used the most.  The generic lemm
 To see this in action, you can look at the triple
 `(sup_support_mul_le, maxDegree_mul_le, le_minDegree_mul)`.
 -/
-
 
 section GeneralResultsAssumingSemilatticeSup
 
@@ -82,7 +84,6 @@ section ExplicitDegrees
 In this section, we use `degb` and `degt` to denote "degree functions" on `A` with values in
 a type with *b*ot or *t*op respectively.
 -/
-
 
 variable (degb : A → B) (degt : A → T) (f g : R[A])
 
@@ -217,11 +218,9 @@ end CommutativeLemmas
 
 end GeneralResultsAssumingSemilatticeSup
 
-
 /-! ### Shorthands for special cases
 Note that these definitions are reducible, in order to make it easier to apply the more generic
 lemmas above. -/
-
 
 section Degrees
 

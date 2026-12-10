@@ -26,6 +26,7 @@ We proceed in two parts.
 **Part 1**: We consider the sequence $a_n$ of fractions $\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}$
 and prove that this sequence converges to a real, positive number $a$. For this the two main
 ingredients are
+
 - taking the logarithm of the sequence and
 - using the series expansion of $\log(1 + x)$.
 
@@ -35,7 +36,6 @@ formula for `π`.
 -/
 
 @[expose] public section
-
 
 open scoped Topology Real Nat Asymptotics
 
@@ -48,7 +48,6 @@ namespace Stirling
 ### Part 1
 https://proofwiki.org/wiki/Stirling%27s_Formula#Part_1
 -/
-
 
 /-- Define `stirlingSeq n` as $\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}$.
 Stirling's formula states that this sequence has limit $\sqrt(π)$.
@@ -176,7 +175,6 @@ theorem stirlingSeq_has_pos_limit_a : ∃ a : ℝ, 0 < a ∧ Tendsto stirlingSeq
 ### Part 2
 https://proofwiki.org/wiki/Stirling%27s_Formula#Part_2
 -/
-
 
 /-- The sequence `n / (2 * n + 1)` tends to `1/2` -/
 theorem tendsto_self_div_two_mul_self_add_one :

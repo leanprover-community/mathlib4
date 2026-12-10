@@ -61,7 +61,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x ∈ Subalgebra.mk (R := R) s h �
 /-- The actual `Subalgebra` obtained from an element of a type satisfying `SubsemiringClass` and
 `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
     Subalgebra R A where
   carrier := s
@@ -268,7 +268,6 @@ section
 
 /-! `Subalgebra`s inherit structure from their `Subsemiring` / `Semiring` coercions. -/
 
-
 instance toSemiring {R A} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
     Semiring S :=
   S.toSubsemiring.toSemiring
@@ -309,6 +308,10 @@ theorem coe_toSubmodule (S : Subalgebra R A) : (toSubmodule S : Set A) = S := rf
 
 theorem toSubmodule_injective : Function.Injective (toSubmodule : Subalgebra R A → Submodule R A) :=
   fun _S₁ _S₂ h => SetLike.ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can prove it via `EmbeddingLike.apply_eq_iff_eq`.
+theorem toSubmodule_inj {S U : Subalgebra R A} : toSubmodule S = toSubmodule U ↔ S = U :=
+  toSubmodule_injective.eq_iff
 
 section
 
@@ -544,9 +547,12 @@ variable (φ : A →ₐ[R] B)
 protected def range (φ : A →ₐ[R] B) : Subalgebra R B :=
   { φ.toRingHom.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
 
-@[simp]
 theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x = y :=
   RingHom.mem_rangeS
+
+@[simp]
+theorem mem_range' (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →ₐ[R] B) (x : A) : φ x ∈ φ.range :=
   φ.mem_range.2 ⟨x, rfl⟩
@@ -787,7 +793,6 @@ end equivMapOfInjective
 These are just copies of the definitions about `Subsemiring` starting from
 `Subring.mulAction`.
 -/
-
 
 section Actions
 

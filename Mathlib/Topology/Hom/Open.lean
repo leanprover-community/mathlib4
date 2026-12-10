@@ -26,7 +26,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -51,7 +50,7 @@ export ContinuousOpenMapClass (map_open)
 
 /-- Turn a bundled morphism with a `ContinuousOpenMapClass` instance
 into a `ContinuousOpenMap`. -/
-def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [ContinuousOpenMapClass F α β] (f : F) : α →CO β :=
   { ContinuousMap.ofClass f with
     map_open' := map_open f }
@@ -59,7 +58,6 @@ def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLi
 end
 
 /-! ### Continuous open maps -/
-
 
 namespace ContinuousOpenMap
 
@@ -79,7 +77,7 @@ instance : ContinuousOpenMapClass (α →CO β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [ContinuousOpenMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOpenMap.ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : α →CO β} : f.toFun = (f : α → β) :=
   rfl
