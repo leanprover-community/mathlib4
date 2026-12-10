@@ -4398,6 +4398,7 @@ public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Cast.Commute
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Cast.Field
+public import Mathlib.Data.Nat.Cast.IsApply
 public import Mathlib.Data.Nat.Cast.NeZero
 public import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.Data.Nat.Cast.Order.Field

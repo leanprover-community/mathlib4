@@ -443,10 +443,7 @@ instance : IsNatCastApply (α →ᵇ R) where
 
 @[deprecated (since := "2026-10-20")] alias coe_natCast := FunLike.coe_natCast
 
-@[simp, norm_cast]
-theorem coe_ofNat (n : ℕ) [n.AtLeastTwo] :
-    ((ofNat(n) : α →ᵇ R) : α → R) = ofNat(n) :=
-  rfl
+@[deprecated (since := "2026-12-09")] alias coe_ofNat := FunLike.coe_ofNat
 
 instance : IntCast (α →ᵇ R) :=
   ⟨fun n => BoundedContinuousFunction.const _ n⟩
