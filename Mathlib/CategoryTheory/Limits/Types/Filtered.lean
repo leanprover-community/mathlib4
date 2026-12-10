@@ -85,7 +85,7 @@ variable [IsFilteredOrEmpty J]
 /--
 Note that the body of `isColimitOf'` locally enables `respectTransparency true` for a subterm.
 The underlying reason is that there is one corner case where `respectTransparency true` unfolds
-*more*, and we need that here.
+_more_, and we need that here.
 The intended fix is to get rid of the outer `respectTransparency false`. After that, the inner
 `respectTransparency true` is redundant and can be removed, too.
 -/

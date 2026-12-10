@@ -222,7 +222,7 @@ open Function
 
 namespace LieModule
 
-/-- A Lie module is *faithful* if the associated map `L → End M` is injective. -/
+/-- A Lie module is _faithful_ if the associated map `L → End M` is injective. -/
 @[mk_iff]
 class IsFaithful : Prop where
   injective_toEnd : Injective <| toEnd R L M

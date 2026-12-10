@@ -710,7 +710,7 @@ end Range
 
 variable {f : NormedAddGroupHom V W}
 
-/-- A `NormedAddGroupHom` is *norm-nonincreasing* if `‖f v‖ ≤ ‖v‖` for all `v`. -/
+/-- A `NormedAddGroupHom` is _norm-nonincreasing_ if `‖f v‖ ≤ ‖v‖` for all `v`. -/
 def NormNoninc (f : NormedAddGroupHom V W) : Prop :=
   ∀ v, ‖f v‖ ≤ ‖v‖
 

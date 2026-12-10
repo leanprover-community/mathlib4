@@ -55,7 +55,7 @@ by all but a bounded set of elements. -/
 def Absorbs (s t : Set α) : Prop :=
   ∀ᶠ a in cobounded M, t ⊆ a • s
 
-/-- A set is *absorbent* if it absorbs every singleton. -/
+/-- A set is _absorbent_ if it absorbs every singleton. -/
 def Absorbent (s : Set α) : Prop :=
   ∀ x, Absorbs M s {x}
 

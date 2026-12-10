@@ -175,7 +175,7 @@ def equivEssImageOfReflective [Reflective i] : D ≌ i.EssImageSubcategory where
     NatIso.ofComponents (fun X ↦ (asIso ((reflectorAdjunction i).unit.app X.obj)).symm)
 
 /--
-A functor is *coreflective*, or *a coreflective inclusion*, if it is fully faithful and left
+A functor is _coreflective_, or _a coreflective inclusion_, if it is fully faithful and left
 adjoint.
 -/
 class Coreflective (L : C ⥤ D) extends L.Full, L.Faithful where

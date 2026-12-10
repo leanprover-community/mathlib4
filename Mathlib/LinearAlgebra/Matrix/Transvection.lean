@@ -19,7 +19,7 @@ is the basic matrix with a `c` at position `(i, j)`. Multiplying by such a trans
 (resp `c` times the `i`-th column to the `j`-th column). Therefore, they are useful to present
 algorithms operating on rows and columns.
 
-Transvections are a special case of *elementary matrices* (according to most references, these also
+Transvections are a special case of _elementary matrices_ (according to most references, these also
 contain the matrices exchanging rows, and the matrices multiplying a row by a constant).
 
 We show that, over a field, any matrix can be written as `L * D * L'`, where `L` and `L'` are

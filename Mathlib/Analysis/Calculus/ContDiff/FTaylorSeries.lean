@@ -22,7 +22,7 @@ Note that, in domains, there may be several choices of possible derivative, so w
 arbitrary choice in the definition.
 
 We also define a predicate `HasFTaylorSeriesUpTo` (and its localized version
-`HasFTaylorSeriesUpToOn`), saying that a sequence of multilinear maps is *a* sequence of
+`HasFTaylorSeriesUpToOn`), saying that a sequence of multilinear maps is _a_ sequence of
 derivatives of `f`. Contrary to `iteratedFDerivWithin`, it accommodates well the
 non-uniqueness of derivatives.
 

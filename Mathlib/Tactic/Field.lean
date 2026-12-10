@@ -23,7 +23,7 @@ namespace Mathlib.Tactic.FieldSimp
 open Lean Elab Tactic Lean.Parser.Tactic
 
 /--
-`field` solves equality goals in (semi-)fields. The goal must be an equality which is *universal*,
+`field` solves equality goals in (semi-)fields. The goal must be an equality which is _universal_,
 in the sense that it is true in any field in which the appropriate denominators don't vanish.
 (That is, it is a consequence purely of the field axioms.)
 

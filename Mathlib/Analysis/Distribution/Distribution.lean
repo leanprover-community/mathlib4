@@ -87,7 +87,7 @@ Let us give two examples of how we plan to use this level of generality:
 
 In the literature, it is common to define complex-valued distributions as continuous `ℂ`-linear
 forms `T : 𝓓(Ω, ℂ) →L[ℂ] ℂ`. We use `𝓓(Ω, ℝ) →L[ℝ] ℂ` instead, that is, we only ever test
-against *real-valued* test functions.
+against _real-valued_ test functions.
 
 This makes no difference mathematically, since `𝓓(Ω, ℂ)` is the complexification of `𝓓(Ω, ℝ)`,
 hence there is a topological isomorphism between `𝓓(Ω, ℝ) →L[ℝ] F` and `𝓓(Ω, ℂ) →L[ℂ] F`

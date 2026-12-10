@@ -104,7 +104,7 @@ side goal `0 ≤ x ^ 2` in the above application of `mul_le_mul_of_nonneg_left`)
 in this way are left for the user.
 
 The tactic also attempts to discharge "main" goals using the available hypotheses, as well as a
-limited amount of forward reasoning.  Such attempts are made *before* descending further into
+limited amount of forward reasoning.  Such attempts are made _before_ descending further into
 matching by congruence. The built-in forward-reasoning includes reasoning by symmetry and
 reflexivity, and this can be extended by writing tactic extensions tagged with the
 `@[gcongr_forward]` attribute.
@@ -379,7 +379,7 @@ pair `f₁`/`f₂`, where the arguments of `f₁` and `f₂` are the same list o
 be bound by the preceding `∀`. (Other antecedents are considered to generate "side goals".)
 
 If a lemma such as `add_le_add : a ≤ b → c ≤ d → a + c ≤ b + d` has been tagged with `gcongr`,
-then a direct consequence like `a ≤ b → a + c ≤ b + c` does *not* need to be tagged.
+then a direct consequence like `a ≤ b → a + c ≤ b + c` does _not_ need to be tagged.
 However, if a more specific lemma has fewer side conditions, it should also be tagged with `gcongr`.
 For example, `mul_le_mul_of_nonneg_right` and `mul_le_mul_of_nonneg_left` are both tagged.
 

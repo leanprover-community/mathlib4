@@ -104,7 +104,7 @@ class Shelf (α : Type u) where
   self_distrib : ∀ {x y z : α}, act x (act y z) = act (act x y) (act x z)
 
 /--
-A *unital shelf* is a shelf equipped with an element `1` such that, for all elements `x`,
+A _unital shelf_ is a shelf equipped with an element `1` such that, for all elements `x`,
 we have both `x ◃ 1` and `1 ◃ x` equal `x`.
 -/
 class UnitalShelf (α : Type u) extends Shelf α, One α where
@@ -155,7 +155,7 @@ open Shelf
 variable {S : Type*} [UnitalShelf S]
 
 /--
-A monoid is *graphic* if, for all `x` and `y`, the *graphic identity*
+A monoid is _graphic_ if, for all `x` and `y`, the _graphic identity_
 `(x * y) * x = x * y` holds.  For a unital shelf, this graphic
 identity holds.
 -/
