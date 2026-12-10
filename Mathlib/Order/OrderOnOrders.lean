@@ -73,17 +73,17 @@ def giReflTransGen :
 
 instance instCompleteLattice : CompleteLattice (Preorder α) where
   top := {
-    le := fun _ _ ↦ True
-    lt := fun _ _ ↦ False
+    le _ _ := True
+    lt _ _ := False
     le_refl := by tauto
     le_trans := by tauto
     lt_iff_le_not_ge := by tauto }
   le_top _ _ _ _ := trivial
   bot := {
     le := Eq
-    lt := fun _ _ ↦ False
+    lt _ _ := False
     le_refl := Eq.refl
-    le_trans := fun _ _ _ ↦ Eq.trans
+    le_trans _ _ _ := Eq.trans
     lt_iff_le_not_ge := by tauto }
   bot_le p a b h_a_eq_b := by rw [h_a_eq_b]
   __ := giReflTransGen.liftCompleteLattice
