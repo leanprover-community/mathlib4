@@ -155,7 +155,7 @@ renderer, the export would keep only the text and drop the key, so the link woul
 -/
 @[doc_inline_md]
 def Mathlib.VersoRoles.citationMarkdown : InlineMdRendererOf Mathlib.VersoRoles.Citation :=
-  fun go citation content => do
+  fun go citation content ↦ do
     return joinInlines (#[#["["]] ++ (← content.mapM go) ++ #[#["][" ++ citation.key ++ "]"]])
 
 /--
