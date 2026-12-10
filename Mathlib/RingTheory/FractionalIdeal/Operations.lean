@@ -335,6 +335,9 @@ theorem num_eq_zero_iff [IsDomain R] {I : FractionalIdeal R⁰ K} : I.num = 0 �
   mp h := zero_of_num_eq_bot zero_notMem_nonZeroDivisors h
   mpr h := h ▸ num_zero_eq (IsFractionRing.injective R K)
 
+theorem num_ne_zero [IsDomain R] {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) : I.num ≠ 0 :=
+  num_eq_zero_iff.not.mpr hI
+
 end IsFractionRing
 
 section Quotient
@@ -741,6 +744,11 @@ theorem spanSingleton_mul_coeIdeal_eq_coeIdeal {I J : Ideal R₁} {z : K} :
     IsLocalization.mk'_sec K z]
 
 variable [IsDomain R₁]
+
+/-- A fractional ideal `I` equals `I.den⁻¹ * I.num`. -/
+theorem eq_spanSingleton_inv_den_mul_num (I : FractionalIdeal R₁⁰ K) :
+    I = spanSingleton R₁⁰ ((algebraMap R₁ K) I.den)⁻¹ * ↑I.num := by
+  rw [← den_mul_self_eq_num', ← mul_assoc, ← map_mul, inv_mul_cancel₀ (by simp), map_one, one_mul]
 
 theorem one_div_spanSingleton (x : K) : 1 / spanSingleton R₁⁰ x = spanSingleton R₁⁰ x⁻¹ := by
   classical
