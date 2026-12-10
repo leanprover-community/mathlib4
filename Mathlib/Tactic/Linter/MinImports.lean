@@ -35,6 +35,7 @@ namespace Mathlib.Linter
 
 /--
 `ImportState` is the structure keeping track of the data that the `minImports` linter uses.
+
 * `transClosure` is the import graph of the current file.
 * `minImports` is the `NameSet` of minimal imports to build the file up to the current command.
 * `importSize` is the number of transitive imports to build the file up to the current command.
@@ -67,9 +68,9 @@ information.
 It also works incrementally, providing information that is better suited, for instance, to split
 files.
 
-Another important difference is that the `minImports` *linter* starts counting imports from
-where the option is set to `true` *downwards*, whereas the `#min_imports` *command* looks at the
-imports needed from the command *upwards*.
+Another important difference is that the `minImports` _linter_ starts counting imports from
+where the option is set to `true` _downwards_, whereas the `#min_imports` _command_ looks at the
+imports needed from the command _upwards_.
 -/
 public register_option linter.minImports : Bool := {
   defValue := false

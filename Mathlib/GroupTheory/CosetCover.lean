@@ -19,13 +19,11 @@ $$ G = ⋃_{i = 1}^n C_i g_i. $$
 
 * `Subgroup.exists_finiteIndex_of_leftCoset_cover`
   at least one subgroup $C_i$ has finite index in $G$.
-
 * `Subgroup.leftCoset_cover_filter_finiteIndex`
   the cosets of subgroups of infinite index may be omitted from the covering.
 
 * `Subgroup.exists_index_le_card_of_leftCoset_cover` :
   the index of (at least) one of these subgroups does not exceed $n$.
-
 * `Subgroup.one_le_sum_inv_index_of_leftCoset_cover` :
   the sum of the inverses of the indexes of the $C_i$ is greater than or equal to 1.
 

@@ -527,7 +527,6 @@ instance mulRightStrictMono [Preorder R] [Add R] [AddRightStrictMono R] :
     MulRightStrictMono (MinTropical R) :=
   ⟨fun _ y z h => add_lt_add_left (show untrop y < untrop z from h) _⟩
 
-
 @[to_dual existing]
 instance _root_.MaxTropical.mulLeftMono [LE R] [Add R] [AddLeftMono R] :
     MulLeftMono (MaxTropical R) :=
@@ -569,8 +568,8 @@ theorem add_pow [LinearOrder R] [AddMonoid R] [AddLeftMono R] [AddRightMono R]
     (x y : MinTropical R) (n : ℕ) :
     (x + y) ^ n = x ^ n + y ^ n := by
   rcases le_total x y with h | h
-  · rw [add_eq_left h, add_eq_left (pow_le_pow_left' h _)]
-  · rw [add_eq_right h, add_eq_right (pow_le_pow_left' h _)]
+  · rw [add_eq_left h, add_eq_left (by gcongr)]
+  · rw [add_eq_right h, add_eq_right (by gcongr)]
 
 end Distrib
 
