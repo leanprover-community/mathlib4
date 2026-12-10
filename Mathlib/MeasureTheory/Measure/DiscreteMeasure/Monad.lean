@@ -51,7 +51,7 @@ lemma aemeasurable_dirac_of_discreteMeasure {f : α → β}
 /-- The pushforward of a discrete measure along an a.e.-measurable map. -/
 lemma map_discreteMeasure {g : α → β} (hg : AEMeasurable g (discreteMeasure p x)) :
     (discreteMeasure p x).map g = discreteMeasure p (g ∘ x) := by
-  rw [discreteMeasure, map_sum hg, discreteMeasure]
+  rw [discreteMeasure_def, map_sum hg, discreteMeasure_def]
   refine congrArg _ (funext fun i ↦ ?_)
   by_cases hi : p i = 0
   · simp [hi]
@@ -65,7 +65,7 @@ lemma discreteMeasure_eq_map [MeasurableSpace ι] (hx : Measurable x) :
 
 lemma discreteMeasure_bind {f : α → Measure β} (hf : AEMeasurable f (discreteMeasure p x)) :
     (discreteMeasure p x).bind f = sum fun i ↦ p i • f (x i) := by
-  rw [discreteMeasure, bind_sum _ _ hf]
+  rw [discreteMeasure_def, bind_sum _ _ hf]
   refine congrArg _ (funext fun i ↦ ?_)
   by_cases hi : p i = 0
   · simp [hi]
@@ -75,7 +75,7 @@ lemma discreteMeasure_bind {f : α → Measure β} (hf : AEMeasurable f (discret
 /-- `join` of a discrete mixture of measures; no assumption is needed. -/
 lemma join_discreteMeasure (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
     join (discreteMeasure p ν) = sum fun i ↦ p i • ν i := by
-  simp [discreteMeasure, join_sum, join_smul, join_dirac]
+  simp [discreteMeasure_def, join_sum, join_smul, join_dirac]
 
 end Measure
 
