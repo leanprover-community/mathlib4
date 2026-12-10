@@ -13,7 +13,7 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # Dirichlet convolution of sequences and products of L-series
 
-We define the *Dirichlet convolution* `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
+We define the _Dirichlet convolution_ `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
 semiring `R` by `(f ⍟ g) n = ∑ (k * m = n), f k * g m` when `n ≠ 0` and `(f ⍟ g) 0 = 0`.
 Technically, this is done by transporting the existing definition for `ArithmeticFunction R`;
 see `LSeries.convolution`. We show that these definitions agree (`LSeries.convolution_def`).

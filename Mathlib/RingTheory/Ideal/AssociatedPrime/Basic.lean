@@ -46,7 +46,7 @@ Generalize this to a non-commutative setting once there are annihilator for non-
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
 -/
 
 @[expose] public section

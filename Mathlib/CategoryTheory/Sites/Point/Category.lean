@@ -16,7 +16,7 @@ morphism `Φ₂.fiber ⟶ Φ₁.fiber` (SGA 4 IV 3.2).
 
 ## References
 
-* [Alexander Grothendieck and Jean-Louis Verdier, *Exposé IV : Topos*,
+* [Alexander Grothendieck and Jean-Louis Verdier, _Exposé IV : Topos_,
   SGA 4 IV 3.2][sga-4-tome-1]
 -/
 

@@ -19,7 +19,7 @@ import Mathlib.RingTheory.Nilpotent.Defs
 /-!
 # Flat modules
 
-A module `M` over a commutative semiring `R` is *mono-flat* if for all monomorphisms of modules
+A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
 (cf. [Katsov2004], [KatsovNam2011]).
 To show a module is mono-flat, it suffices to check inclusions of finitely generated

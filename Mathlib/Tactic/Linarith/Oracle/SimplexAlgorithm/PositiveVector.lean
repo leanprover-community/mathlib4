@@ -25,8 +25,8 @@ The function `findPositiveVector` solves this problem.
   details. Let us denote the corresponding matrix `B`.
 
 2. We solve the equation `B x = 0` using Gauss Elimination, splitting the set of variables into
-  *free* variables, which can take any value,
-  and *basic* variables which are linearly expressed through the free one.
+  _free_ variables, which can take any value,
+  and _basic_ variables which are linearly expressed through the free one.
   This gives us an initial tableau for the Simplex Algorithm.
   See `Linarith.SimplexAlgorithm.Gauss.getTableau`.
 

@@ -163,7 +163,7 @@ end algebraMap
 /-- Creating an algebra from a morphism to the center of a semiring.
 See note [reducible non-instances].
 
-*Warning:* In general this should not be used if `S` already has a `SMul R S`
+_Warning:_ In general this should not be used if `S` already has a `SMul R S`
 instance, since this creates another `SMul R S` instance from the supplied `RingHom` and
 this will likely create a diamond. -/
 abbrev RingHom.toAlgebra' {R S} [CommSemiring R] [Semiring S] (i : R →+* S)
@@ -189,7 +189,7 @@ theorem RingHom.algebraMap_toAlgebra' {R S} [CommSemiring R] [Semiring S] (i : R
 /-- Creating an algebra from a morphism to a commutative semiring.
 See note [reducible non-instances].
 
-*Warning:* In general this should not be used if `S` already has a `SMul R S`
+_Warning:_ In general this should not be used if `S` already has a `SMul R S`
 instance, since this creates another `SMul R S` instance from the supplied `RingHom` and
 this will likely create a diamond. -/
 abbrev RingHom.toAlgebra {R S} [CommSemiring R] [CommSemiring S] (i : R →+* S) : Algebra R S :=

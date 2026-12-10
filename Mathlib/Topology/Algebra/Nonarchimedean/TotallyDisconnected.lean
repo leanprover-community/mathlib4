@@ -26,7 +26,7 @@ is implied by the fact that a nonarchimedean group is totally separated.
 
 ## References
 
-See Proposition 2.3.9 and Problem 63 in [F. Q. Gouvêa, *p-adic numbers*][gouvea1997].
+See Proposition 2.3.9 and Problem 63 in [F. Q. Gouvêa, _p-adic numbers_][gouvea1997].
 -/
 
 public section

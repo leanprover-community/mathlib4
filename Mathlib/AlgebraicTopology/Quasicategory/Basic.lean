@@ -32,7 +32,7 @@ open CategoryTheory
 
 open scoped Simplicial
 
-/-- A simplicial set `S` is a *quasicategory* if it satisfies the following horn-filling condition:
+/-- A simplicial set `S` is a _quasicategory_ if it satisfies the following horn-filling condition:
 for every `n : ℕ` and `0 < i < n`,
 every map of simplicial sets `σ₀ : Λ[n, i] → S` can be extended to a map `σ : Δ[n] → S`.
 -/

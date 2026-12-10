@@ -44,7 +44,7 @@ We use the junk value pattern to define the adjoint for all `LinearPMap`s. In th
 
 ## References
 
-* [J. Weidmann, *Linear Operators in Hilbert Spaces*][weidmann_linear]
+* [J. Weidmann, _Linear Operators in Hilbert Spaces_][weidmann_linear]
 
 ## Tags
 
