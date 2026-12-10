@@ -256,7 +256,7 @@ lemma replaceEDist_eq : m.replaceEDist d hd = m := by ext : 2; exact hd
 
 -- Check uniformity is unchanged
 example : (replaceEDist m d hd).toUniformSpace = m.toUniformSpace := by
-  dsimp +instances [replaceEDist]
+  with_reducible_and_instances rfl
 
 end PseudoEMetricSpace
 
@@ -282,11 +282,11 @@ lemma replaceDist_eq : m.replaceDist d hd = m := by ext : 2; exact hd
 
 -- Check uniformity is unchanged
 example : (replaceDist m d hd).toUniformSpace = m.toUniformSpace := by
-  dsimp +instances [replaceDist]
+  with_reducible_and_instances rfl
 
 -- Check Bornology is unchanged
 example : (replaceDist m d hd).toBornology = m.toBornology := by
-  dsimp +instances [replaceDist]
+  with_reducible_and_instances rfl
 
 end PseudoMetricSpace
 
@@ -309,7 +309,7 @@ lemma replaceEDist_eq : m.replaceEDist d hd = m := by ext : 2; exact hd
 
 -- Check uniformity is unchanged
 example : (replaceEDist m d hd).toUniformSpace = m.toUniformSpace := by
-  dsimp +instances [replaceEDist, PseudoEMetricSpace.replaceEDist]
+  with_reducible_and_instances rfl
 
 end EMetricSpace
 
@@ -329,10 +329,10 @@ lemma replaceDist_eq : m.replaceDist d hd = m := by ext : 2; exact hd
 
 -- Check uniformity is unchanged
 example : (replaceDist m d hd).toUniformSpace = m.toUniformSpace := by
-  dsimp +instances [replaceDist, PseudoMetricSpace.replaceDist]
+  with_reducible_and_instances rfl
 
 -- Check Bornology is unchanged
 example : (replaceDist m d hd).toBornology = m.toBornology := by
-  dsimp +instances [replaceDist, PseudoMetricSpace.replaceDist]
+  with_reducible_and_instances rfl
 
 end MetricSpace
