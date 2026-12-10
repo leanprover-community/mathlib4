@@ -197,7 +197,7 @@ instance instCancelCommMonoid [CancelCommMonoid α] : CancelCommMonoid αᵐᵒ�
 instance instInvOneClass [InvOneClass α] : InvOneClass αᵐᵒᵖ where
   inv_one := unop_injective inv_one
 
-@[to_additive AddOpposite.instSubNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid α] : DivInvMonoid αᵐᵒᵖ where
   toMonoid := instMonoid
   toInv := instInv

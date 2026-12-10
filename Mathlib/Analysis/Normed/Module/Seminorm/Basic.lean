@@ -22,6 +22,7 @@ convex if and only if its topology is induced by a family of seminorms.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Seminorm`: A function to the reals that is positive-semidefinite, absolutely homogeneous, and
   subadditive.
 * `normSeminorm 𝕜 E`: The norm on `E` as a seminorm.
@@ -55,9 +56,11 @@ structure Seminorm (𝕜 : Type*) (E : Type*) [SeminormedRing 𝕜] [AddGroup E]
 
 attribute [nolint docBlame] Seminorm.toAddGroupSeminorm
 
-/-- `SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
+/--
+`SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
 
-You should extend this class when you extend `Seminorm`. -/
+You should extend this class when you extend `Seminorm`.
+-/
 class SeminormClass (F : Type*) (𝕜 E : outParam Type*) [SeminormedRing 𝕜] [AddGroup E]
   [SMul 𝕜 E] [FunLike F E ℝ] : Prop extends AddGroupSeminormClass F E ℝ where
   /-- The seminorm of a scalar multiplication is the product of the absolute value of the scalar
@@ -124,6 +127,16 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
   map_add_le_add f := f.add_le'
   map_neg_eq_map f := f.neg'
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
+`Seminorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
+  __ := AddGroupSeminorm.ofClass f
+  smul' := map_smul_eq_mul f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(Seminorm.ofClass f) = f :=
+  rfl
 
 @[ext]
 theorem ext {p q : Seminorm 𝕜 E} (h : ∀ x, (p : E → ℝ) x = q x) : p = q :=
@@ -332,9 +345,9 @@ theorem bot_eq_zero : (⊥ : Seminorm 𝕜 E) = 0 :=
 @[deprecated IsOrderedSMul.smul_le_smul +typeChanged (since := "2026-07-31")]
 protected theorem smul_le_smul {p q : Seminorm 𝕜 E} {a b : ℝ≥0} (hpq : p ≤ q) (hab : a ≤ b) :
     a • p ≤ b • q := by
-  simp_rw [le_def]
+  simp_rw [le_def, smul_apply]
   intro x
-  exact mul_le_mul hab (hpq x) (apply_nonneg p x) (NNReal.coe_nonneg b)
+  grw [hab, hpq x]
 
 theorem finset_sup_apply (p : ι → Seminorm 𝕜 E) (s : Finset ι) (x : E) :
     s.sup p x = ↑(s.sup fun i => NNReal.mk (p i x) (apply_nonneg (p i) x)) := by
@@ -472,6 +485,7 @@ open scoped Classical in
 * otherwise, we take the zero seminorm `⊥`.
 
 There are two things worth mentioning here:
+
 * First, it is not trivial at first that `s` being bounded above *by a function* implies
   being bounded above *as a seminorm*. We show this in `Seminorm.bddAbove_iff` by using
   that the `Sup s` as defined here is then a bounding seminorm for `s`. So it is important to make
@@ -570,16 +584,19 @@ private theorem isLUB_sSup (s : Set (Seminorm 𝕜 E)) (hs₁ : BddAbove s) (hs�
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- `Seminorm 𝕜 E` is a conditionally complete lattice.
+/--
+`Seminorm 𝕜 E` is a conditionally complete lattice.
 
 Note that, while `inf`, `sup` and `sSup` have good definitional properties (corresponding to
 the instances given here for `Inf`, `Sup` and `SupSet` respectively), `sInf s` is just
 defined as the supremum of the lower bounds of `s`, which is not really useful in practice. If you
 need to use `sInf` on seminorms, then you should probably provide a more workable definition first,
-but this is unlikely to happen so we keep the "bad" definition for now. -/
+but this is unlikely to happen so we keep the "bad" definition for now.
+-/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (Seminorm 𝕜 E) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup fun _ ↦
+    Seminorm.sSup_empty (𝕜 := 𝕜) (E := E) ▸ isBot_bot
 
 end Classical
 

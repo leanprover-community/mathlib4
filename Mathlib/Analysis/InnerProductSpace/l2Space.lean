@@ -50,13 +50,11 @@ We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
 
 * `HilbertBasis.mk`: Make a Hilbert basis of `E` from an orthonormal family `v : ι → E` of vectors
   in `E` whose span is dense.  This parallels the definition `Basis.mk` in `LinearAlgebra.Basis`.
-
 * `HilbertBasis.mkOfOrthogonalEqBot`: Make a Hilbert basis of `E` from an orthonormal family
   `v : ι → E` of vectors in `E` whose span has trivial orthogonal complement.
 
 * `HilbertBasis.toUnconditionalSchauderBasis`: Convert a Hilbert basis of `E` into an unconditional
   Schauder basis (`UnconditionalSchauderBasis`), with coordinate functionals `x ↦ ⟪b i, x⟫`.
-
 * `HilbertBasis.toSchauderBasis`: Convert a Hilbert basis of `E` indexed by `ℕ` into a classical
   Schauder basis (`SchauderBasis`).
 
@@ -67,19 +65,15 @@ We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
   already held a normed space instance (`lp.normedSpace`), and if each `G i` is a Hilbert space
   (i.e., complete), then `lp G 2` was already known to be complete (`lp.completeSpace`). So the work
   here is to define the inner product and show it is compatible.
-
 * `OrthogonalFamily.range_linearIsometry`: Given a family `G` of inner product spaces and a family
   `V : Π i, G i →ₗᵢ[𝕜] E` of isometric embeddings of the `G i` into `E` with mutually-orthogonal
   images, the image of the embedding `OrthogonalFamily.linearIsometry` of the Hilbert sum of `G`
   into `E` is the closure of the span of the images of the `G i`.
-
 * `HilbertBasis.repr_apply_apply`: Given a Hilbert basis `b` of `E`, the entry `b.repr x i` of
   `x`'s representation in `ℓ²(ι, 𝕜)` is the inner product `⟪b i, x⟫`.
-
 * `HilbertBasis.hasSum_repr`: Given a Hilbert basis `b` of `E`, a vector `x` in `E` can be
   expressed as the "infinite linear combination" `∑' i, b.repr x i • b i` of the basis vectors
   `b i`, with coefficients given by the entries `b.repr x i` of `x`'s representation in `ℓ²(ι, 𝕜)`.
-
 * `exists_hilbertBasis`: A Hilbert space admits a Hilbert basis.
 
 ## Tags
@@ -255,12 +249,14 @@ section IsHilbertSum
 variable (𝕜 G)
 variable [CompleteSpace E] (V : ∀ i, G i →ₗᵢ[𝕜] E) (F : ι → Submodule 𝕜 E)
 
-/-- Given a family of Hilbert spaces `G : ι → Type*`, a Hilbert sum of `G` consists of a Hilbert
+/--
+Given a family of Hilbert spaces `G : ι → Type*`, a Hilbert sum of `G` consists of a Hilbert
 space `E` and an orthogonal family `V : Π i, G i →ₗᵢ[𝕜] E` such that the induced isometry
 `Φ : lp G 2 → E` is surjective.
 
 Keeping in mind that `lp G 2` is "the" external Hilbert sum of `G : ι → Type*`, this is analogous
-to `DirectSum.IsInternal`, except that we don't express it in terms of actual submodules. -/
+to `DirectSum.IsInternal`, except that we don't express it in terms of actual submodules.
+-/
 structure IsHilbertSum : Prop where
   ofSurjective ::
   /-- The orthogonal family constituting the summands in the Hilbert sum. -/
@@ -562,9 +558,6 @@ protected theorem hasSum_orthogonalProjectionOnto {U : Submodule 𝕜 E} [Comple
   simpa only [b.repr_apply_apply, inner_orthogonalProjectionOnto_eq_of_mem_left] using
     b.hasSum_repr (U.orthogonalProjectionOnto x)
 
-@[deprecated (since := "2026-05-05")] alias hasSum_orthogonalProjection :=
-  HilbertBasis.hasSum_orthogonalProjectionOnto
-
 theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
     (⨆ J : Finset ι, span 𝕜 (J.image b : Set E)).topologicalClosure = ⊤ :=
   eq_top_iff.mpr <| b.dense_span.ge.trans (by
@@ -572,6 +565,14 @@ theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
     exact topologicalClosure_mono (span_mono <| Set.range_subset_iff.mpr fun i =>
       Set.mem_iUnion_of_mem {i} <| Finset.mem_coe.mpr <| Finset.mem_image_of_mem _ <|
       Finset.mem_singleton_self i))
+
+/-- In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
+
+Note that because of junk value alignment the finite-dimensionality assumption is not present (the
+LHS and RHS are both `0` in infinite dimensions). -/
+protected theorem finrank_eq_natCard (b : HilbertBasis ι 𝕜 E) : Module.finrank 𝕜 E = Nat.card ι :=
+  b.orthonormal.linearIndependent.finrank_eq_natCard_of_dense <|
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span
 
 variable [CompleteSpace E]
 
@@ -642,11 +643,13 @@ section reindex
 
 variable {𝕜 E} {ι' : Type*}
 
-/-- For a HilbertBasis `b` indexed by `ι`, `b.reindex (e : ι ≃ ι')` is a `HilbertBasis` indexed
+/--
+For a HilbertBasis `b` indexed by `ι`, `b.reindex (e : ι ≃ ι')` is a `HilbertBasis` indexed
 by `ι'`.
 
 TODO: Prove this using `LinearIsometryEquiv.lpCongrLeft`, like `OrthonormalBasis.reindex`, once
-that equivalence exists. -/
+that equivalence exists.
+-/
 protected def reindex (b : HilbertBasis ι 𝕜 E) (e : ι ≃ ι') : HilbertBasis ι' 𝕜 E :=
   HilbertBasis.mk (b.orthonormal.comp _ e.symm.injective) (by simp)
 
