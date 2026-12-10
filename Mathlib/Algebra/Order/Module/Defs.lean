@@ -143,41 +143,49 @@ variable [SMul α β] [Preorder α] [Preorder β]
 section Left
 variable [Zero α]
 
-/-- Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
+/--
+Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
 namely `b₁ ≤ b₂ → a • b₁ ≤ a • b₂` if `0 ≤ a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulMono : Prop where
   /-- Do not use this. Use `smul_le_smul_of_nonneg_left` instead. -/
   protected smul_le_smul_of_nonneg_left ⦃a : α⦄ (ha : 0 ≤ a) ⦃b₁ b₂ : β⦄ (hb : b₁ ≤ b₂) :
     a • b₁ ≤ a • b₂
 
-/-- Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
 namely `b₁ < b₂ → a • b₁ < a • b₂` if `0 < a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulStrictMono : Prop where
   /-- Do not use this. Use `smul_lt_smul_of_pos_left` instead. -/
   protected smul_lt_smul_of_pos_left ⦃a : α⦄ (ha : 0 < a) ⦃b₁ b₂ : β⦄ (hb : b₁ < b₂) :
     a • b₁ < a • b₂
 
-/-- Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
+/--
+Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
 the left, namely `a • b₁ < a • b₂ → b₁ < b₂` if `0 ≤ a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulReflectLT : Prop where
   /-- Do not use this. Use `lt_of_smul_lt_smul_left` instead. -/
   protected lt_of_smul_lt_smul_left ⦃a : α⦄ (ha : 0 ≤ a) ⦃b₁ b₂ : β⦄ (hb : a • b₁ < a • b₂) :
     b₁ < b₂
 
-/-- Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
 namely `a • b₁ ≤ a • b₂ → b₁ ≤ b₂` if `0 < a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulReflectLE : Prop where
   /-- Do not use this. Use `le_of_smul_le_smul_left` instead. -/
   protected le_of_smul_le_smul_left ⦃a : α⦄ (ha : 0 < a) ⦃b₁ b₂ : β⦄ (hb : a • b₁ ≤ a • b₂) :
@@ -188,41 +196,49 @@ end Left
 section Right
 variable [Zero β]
 
-/-- Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
+/--
+Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
 namely `a₁ ≤ a₂ → a₁ • b ≤ a₂ • b` if `0 ≤ b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosMono : Prop where
   /-- Do not use this. Use `smul_le_smul_of_nonneg_right` instead. -/
   protected smul_le_smul_of_nonneg_right ⦃b : β⦄ (hb : 0 ≤ b) ⦃a₁ a₂ : α⦄ (ha : a₁ ≤ a₂) :
     a₁ • b ≤ a₂ • b
 
-/-- Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
 namely `a₁ < a₂ → a₁ • b < a₂ • b` if `0 < b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosStrictMono : Prop where
   /-- Do not use this. Use `smul_lt_smul_of_pos_right` instead. -/
   protected smul_lt_smul_of_pos_right ⦃b : β⦄ (hb : 0 < b) ⦃a₁ a₂ : α⦄ (ha : a₁ < a₂) :
     a₁ • b < a₂ • b
 
-/-- Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
+/--
+Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
 the left, namely `a₁ • b < a₂ • b → a₁ < a₂` if `0 ≤ b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosReflectLT : Prop where
   /-- Do not use this. Use `lt_of_smul_lt_smul_right` instead. -/
   protected lt_of_smul_lt_smul_right ⦃b : β⦄ (hb : 0 ≤ b) ⦃a₁ a₂ : α⦄ (hb : a₁ • b < a₂ • b) :
     a₁ < a₂
 
-/-- Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
 namely `a₁ • b ≤ a₂ • b → a₁ ≤ a₂` if `0 < b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosReflectLE : Prop where
   /-- Do not use this. Use `le_of_smul_le_smul_right` instead. -/
   protected le_of_smul_le_smul_right ⦃b : β⦄ (hb : 0 < b) ⦃a₁ a₂ : α⦄ (hb : a₁ • b ≤ a₂ • b) :

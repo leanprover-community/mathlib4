@@ -26,11 +26,11 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 * `WithSeminorms p`, when `p` is a family of seminorms on `E`, is a proposition expressing that the
   (existing) topology on `E` is induced by the seminorms `p`.
 * `IsNormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* `𝕜`-seminorm
+  by _some_ `𝕜`-seminorm
 * `PolynormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
+  by _some_ family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
   `LocallyConvexSpace 𝕜 E`.
-  The terminology is inspired by N. Bourbaki, *Variétés différentielles et analytiques*. However,
+  The terminology is inspired by N. Bourbaki, _Variétés différentielles et analytiques_. However,
   unlike Bourbaki, we do not ask seminorms to be ultrametric when `𝕜` is ultrametric.
 
 ## Main statements
@@ -330,9 +330,11 @@ theorem WithSeminorms.isTopologicalAddGroup (hp : WithSeminorms p) : IsTopologic
 alias WithSeminorms.topologicalAddGroup := WithSeminorms.isTopologicalAddGroup
 
 variable (𝕜 E) in
-/-- A polynormable space is a topological additive group.
+/--
+A polynormable space is a topological additive group.
 
-This cannot be an instance, because `𝕜` can't be inferred. -/
+This cannot be an instance, because `𝕜` can't be inferred.
+-/
 theorem PolynormableSpace.isTopologicalAddGroup [PolynormableSpace 𝕜 E] :
     IsTopologicalAddGroup E :=
   PolynormableSpace.withSeminorms 𝕜 E |>.isTopologicalAddGroup
@@ -461,9 +463,11 @@ section Tendsto
 variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 variable {p : SeminormFamily 𝕜 E ι}
 
-/-- Convergence along filters for `WithSeminorms`.
+/--
+Convergence along filters for `WithSeminorms`.
 
-Variant with `Finset.sup`. -/
+Variant with `Finset.sup`.
+-/
 theorem WithSeminorms.tendsto_nhds' (hp : WithSeminorms p) (u : F → E) {f : Filter F} (y₀ : E) :
     Filter.Tendsto u f (𝓝 y₀) ↔
     ∀ (s : Finset ι) (ε), 0 < ε → ∀ᶠ x in f, s.sup p (u x - y₀) < ε := by
@@ -852,7 +856,8 @@ maps from `E` to `F`, the following are equivalent:
 
 In particular, if you can determine all continuous seminorms on `E`, that gives you a complete
 characterization of equicontinuity for linear maps from `E` to `F`. For example `E` and `F` are
-both normed spaces, you get `NormedSpace.equicontinuous_tfae`. -/
+both normed spaces, you get `NormedSpace.equicontinuous_tfae`.
+-/
 protected theorem equicontinuous_tfae {κ : Type*}
     {q : SeminormFamily 𝕜₂ F ι'} [UniformSpace E] [IsUniformAddGroup E] [u : UniformSpace F]
     [hu : IsUniformAddGroup F] (hq : WithSeminorms q) [ContinuousSMul 𝕜 E]
@@ -922,13 +927,15 @@ namespace WithSeminorms
 variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
 variable [SeminormedRing 𝕜₂] [AddCommGroup F] [Module 𝕜₂ F]
 
-/-- Two families of seminorms `p` and `q` on the same space generate the same topology
+/--
+Two families of seminorms `p` and `q` on the same space generate the same topology
 if each `p i` is bounded by some `C • Finset.sup s q` and vice-versa.
 
 We formulate these boundedness assumptions as `Seminorm.IsBounded q p LinearMap.id` (and
 vice-versa) to reuse the API. Furthermore, we don't actually state it as an equality of topologies
 but as a way to deduce `WithSeminorms q` from `WithSeminorms p`, since this should be more
-useful in practice. -/
+useful in practice.
+-/
 protected theorem congr {p : SeminormFamily 𝕜 E ι} {q : SeminormFamily 𝕜 E ι'}
     [t : TopologicalSpace E] (hp : WithSeminorms p) (hpq : Seminorm.IsBounded p q LinearMap.id)
     (hqp : Seminorm.IsBounded q p LinearMap.id) : WithSeminorms q := by
@@ -1116,9 +1123,11 @@ theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : 
     rcases hs with ⟨I, r, _, rfl⟩
     exact convex_ball _ _ _
 
-/-- A `PolynormableSpace` over `ℝ` is locally convex.
+/--
+A `PolynormableSpace` over `ℝ` is locally convex.
 
-TODO: generalize to `RCLike`. -/
+TODO: generalize to `RCLike`.
+-/
 instance (priority := low) [PolynormableSpace ℝ E] : LocallyConvexSpace ℝ E :=
   PolynormableSpace.withSeminorms ℝ E |>.toLocallyConvexSpace
 

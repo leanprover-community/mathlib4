@@ -161,7 +161,8 @@ def getAllSimpAttrs (decl : Name) : CoreM (Array Name) := do
       simpAttrs := simpAttrs.push simpAttr
   return simpAttrs
 
-/-- Run `e` while the entries in `declNames` are erased from the `simp` set, while preserving the
+/--
+Run `e` while the entries in `declNames` are erased from the `simp` set, while preserving the
 rest of the `simp` configuration.
 
 Performance note: the code in `e` will be run with a new cache (which is discarded at the end of the
