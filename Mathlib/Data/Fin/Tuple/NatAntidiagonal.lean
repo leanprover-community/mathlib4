@@ -43,9 +43,7 @@ support finitely-supported functions, as in `Finset.finsuppAntidiag` from
 
 @[expose] public section
 
-
 /-! ### Lists -/
-
 
 namespace List.Nat
 
@@ -119,7 +117,7 @@ theorem antidiagonalTuple_zero_right : ∀ k, antidiagonalTuple k 0 = [0]
   | k + 1 => by
     rw [antidiagonalTuple, antidiagonal_zero, List.flatMap_singleton,
       antidiagonalTuple_zero_right k, List.map_singleton]
-    exact congr_arg (fun x => [x]) Matrix.cons_zero_zero
+    congrm [$Matrix.cons_zero_zero]
 
 @[simp]
 theorem antidiagonalTuple_one (n : ℕ) : antidiagonalTuple 1 n = [![n]] := by
@@ -162,7 +160,6 @@ end List.Nat
 
 /-! ### Multisets -/
 
-
 namespace Multiset.Nat
 
 /-- `Multiset.Nat.antidiagonalTuple k n` is a multiset of `k`-tuples summing to `n` -/
@@ -198,7 +195,6 @@ theorem antidiagonalTuple_two (n : ℕ) :
 end Multiset.Nat
 
 /-! ### Finsets -/
-
 
 namespace Finset.Nat
 

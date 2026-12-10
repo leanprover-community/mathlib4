@@ -5,14 +5,13 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Fourier.Notation
-public import Mathlib.MeasureTheory.Group.Integral
-public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # The Fourier transform
@@ -22,6 +21,7 @@ We set up the Fourier transform for complex-valued functions on finite-dimension
 ## Design choices
 
 In namespace `VectorFourier`, we define the Fourier integral in the following context:
+
 * `𝕜` is a commutative ring.
 * `V` and `W` are `𝕜`-modules.
 * `e` is a unitary additive character of `𝕜`, i.e. an `AddChar 𝕜 Circle`.
@@ -56,7 +56,6 @@ Fourier transform of an integrable function is continuous (under mild assumption
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -206,7 +205,7 @@ theorem integral_fourierIntegral_swap
     apply hM.comp_aestronglyMeasurable A' -- `exact` works, but `apply` is 10x faster!
   · filter_upwards with ⟨ξ, x⟩
     simp only [Function.uncurry_apply_pair, norm_mul, norm_norm, ge_iff_le, ← mul_assoc]
-    convert! M.le_opNorm₂ (g ξ) (e (-L x ξ) • f x) using 2
+    convert M.le_opNorm₂ (g ξ) (e (-L x ξ) • f x) using 2
     simp
 
 variable [CompleteSpace E] [CompleteSpace F]
@@ -220,7 +219,7 @@ theorem integral_bilin_fourierIntegral_eq_flip
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν L.flip g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -256,7 +255,7 @@ theorem integral_sesq_fourierIntegral_eq_neg_flip
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν (-L.flip) g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -324,9 +323,7 @@ theorem fourierIntegral_continuousMultilinearMap_apply
 
 end VectorFourier
 
-
 /-! ## Fourier theory for functions on `𝕜` -/
-
 
 namespace Fourier
 
@@ -346,19 +343,19 @@ theorem fourierIntegral_def (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : �
 
 theorem fourierIntegral_const_smul (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : 𝕜 → E) (r : ℂ) :
     fourierIntegral e μ (r • f) = r • fourierIntegral e μ f :=
-  VectorFourier.fourierIntegral_const_smul _ _ _ _ _
+  VectorFourier.fourierIntegral_const_smul ..
 
 /-- The uniform norm of the Fourier transform of `f` is bounded by the `L¹` norm of `f`. -/
 theorem norm_fourierIntegral_le_integral_norm (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     (f : 𝕜 → E) (w : 𝕜) : ‖fourierIntegral e μ f w‖ ≤ ∫ x : 𝕜, ‖f x‖ ∂μ :=
-  VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
+  VectorFourier.norm_fourierIntegral_le_integral_norm ..
 
 /-- The Fourier transform converts right-translation into scalar multiplication by a phase
 factor. -/
 theorem fourierIntegral_comp_add_right [MeasurableAdd 𝕜] (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     [μ.IsAddRightInvariant] (f : 𝕜 → E) (v₀ : 𝕜) :
     fourierIntegral e μ (f ∘ fun v ↦ v + v₀) = fun w ↦ e (v₀ * w) • fourierIntegral e μ f w :=
-  VectorFourier.fourierIntegral_comp_add_right _ _ _ _ _
+  VectorFourier.fourierIntegral_comp_add_right ..
 
 end Defs
 
@@ -438,6 +435,10 @@ lemma fourier_eq (f : V → E) (w : V) :
 lemma fourier_eq' (f : V → E) (w : V) :
     𝓕 f w = ∫ v, Complex.exp ((↑(-2 * π * ⟪v, w⟫) * Complex.I)) • f v := by
   simp_rw [fourier_eq, Circle.smul_def, Real.fourierChar_apply, mul_neg, neg_mul]
+
+theorem norm_fourier_le_integral_norm (f : V → E) (w : V) :
+    ‖𝓕 f w‖ ≤ ∫ v, ‖f v‖ :=
+  VectorFourier.norm_fourierIntegral_le_integral_norm 𝐞 _ (innerₗ V) f w
 
 theorem fourier_congr_ae {f₁ f₂ : V → E} (hf : f₁ =ᵐ[volume] f₂) (x : V) : 𝓕 f₁ x = 𝓕 f₂ x := by
   apply integral_congr_ae
@@ -535,7 +536,7 @@ def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
     { toFun := Lp.fourierTransform
       map_add' f g := by
         ext x
-        simp only [Lp.fourierTransform_apply, BoundedContinuousFunction.coe_add, Pi.add_apply,
+        simp only [Lp.fourierTransform_apply, FunLike.coe_add, Pi.add_apply,
           Real.fourier_eq]
         rw [← integral_add]
         · apply integral_congr_ae
@@ -548,7 +549,7 @@ def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
           exact L1.integrable_coeFn g
       map_smul' c f := by
         ext x
-        simp only [Lp.fourierTransform_apply, BoundedContinuousFunction.coe_smul, Real.fourier_eq]
+        simp only [fourierTransform_apply, fourier_eq, RingHom.id_apply, smul_apply]
         rw [← integral_smul]
         apply integral_congr_ae
         filter_upwards [Lp.coeFn_smul c f] with x h

@@ -6,7 +6,6 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.Abelian
-public import Mathlib.Algebra.Lie.IdealOperations
 public import Mathlib.Algebra.Lie.Quotient
 
 /-!
@@ -35,7 +34,6 @@ lie algebra, normalizer
 -/
 
 @[expose] public section
-
 
 variable {R L M M' : Type*}
 variable [CommRing R] [LieRing L] [LieAlgebra R L]

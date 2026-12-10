@@ -6,17 +6,13 @@ Authors: Adam Topaz
 module
 
 public import Mathlib.CategoryTheory.Monad.Types
-public import Mathlib.CategoryTheory.Monad.Limits
-public import Mathlib.CategoryTheory.Equivalence
-public import Mathlib.Topology.Category.CompHaus.Basic
 public import Mathlib.Topology.Category.Profinite.Basic
-public import Mathlib.Data.Set.Constructions
 
 /-!
-
 # Compacta and Compact Hausdorff Spaces
 
 Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+
 - A type `X : Type*`
 - A "structure" map `M X → X`.
 
@@ -33,6 +29,7 @@ and the category of algebras for the *ultrafilter monad*.
 ## Notation
 
 Here are the main objects introduced in this file.
+
 - `Compactum` is the type of compacta, which we define as algebras for the ultrafilter monad.
 - `compactumToCompHaus` is the functor `Compactum ⥤ CompHaus`. Here `CompHaus` is the usual
   category of compact Hausdorff spaces.
@@ -44,6 +41,7 @@ sending an ultrafilter to its limit in `X`. The topology on `X` is then defined 
 characterization of open sets in terms of ultrafilters.
 
 Any `X : Compactum` is endowed with a coercion to `Type*`, as well as the following instances:
+
 - `TopologicalSpace X`.
 - `CompactSpace X`.
 - `T2Space X`.
@@ -68,9 +66,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
+- [E. Manes, *Algebraic theories*][manes1976]
 - https://ncatlab.org/nlab/show/ultrafilter
-
 -/
 
 @[expose] public section
@@ -321,14 +318,9 @@ theorem str_eq_of_le_nhds {X : Compactum} (F : Ultrafilter X) (x : X) : ↑F ≤
         exact claim4 Q hQ
     intro S hS
     apply finiteInterClosure_insert
-    · constructor
-      · use Set.univ
-        refine ⟨Filter.univ_sets _, ?_⟩
-        ext
-        refine ⟨?_, by tauto⟩
-        · intro
-          apply Filter.univ_sets
-      · exact claim3
+    · refine ⟨⟨Set.univ, Filter.univ_sets _, ?_⟩, claim3⟩
+      ext
+      exact ⟨fun _ ↦ Filter.univ_sets _, by tauto⟩
     · exact hS
   -- It suffices to show that the intersection of any finite subset of T1 is nonempty.
   suffices ∀ F : fsu, ↑F ⊆ T1 → (⋂₀ ι F).Nonempty by
@@ -435,7 +427,7 @@ namespace compactumToCompHaus
 
 /-- The functor `compactumToCompHaus` is full. -/
 instance full : compactumToCompHaus.{u}.Full where
-  map_surjective f := ⟨Compactum.homOfContinuous f.1 f.hom.hom.2, rfl⟩
+  map_surjective f := ⟨Compactum.homOfContinuous f.hom (map_continuous f.hom.hom), rfl⟩
 
 /-- The functor `compactumToCompHaus` is faithful. -/
 instance faithful : compactumToCompHaus.Faithful where
@@ -445,7 +437,7 @@ instance faithful : compactumToCompHaus.Faithful where
     -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11041): `ext` gets confused by coercion using forget.
     apply Monad.Algebra.Hom.ext
     ext
-    simpa using! ConcreteCategory.congr_hom h _
+    simpa using! congr($h _)
 
 /-- This definition is used to prove essential surjectivity of `compactumToCompHaus`. -/
 noncomputable def isoOfTopologicalSpace {D : CompHaus} :
