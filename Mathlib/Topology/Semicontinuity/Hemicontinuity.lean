@@ -356,19 +356,12 @@ lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
 graph. Empty values are allowed. -/
 lemma UpperHemicontinuous.isClosed_graph [T2Space β] (hf : UpperHemicontinuous f)
     (hfc : ∀ x, IsCompact (f x)) : IsClosed {p : α × β | p.2 ∈ f p.1} := by
-  rw [← isOpen_compl_iff, isOpen_prod_iff]
+  simp only [← isOpen_compl_iff, isOpen_prod_iff, mem_compl_iff, mem_ofPred_eq]
   intro x₀ y₀ hy₀
-  simp only [mem_compl_iff, mem_ofPred_eq] at hy₀
   obtain ⟨Vy, VF, hVy, hVF, hy, hF, hd⟩ :=
-    SeparatedNhds.of_isCompact_isCompact isCompact_singleton (hfc x₀)
-      (disjoint_singleton_left.mpr hy₀)
-  refine ⟨{x | f x ⊆ VF}, Vy, ?_, hVy, hF, hy (mem_singleton y₀), ?_⟩
-  · exact upperHemicontinuous_iff_isOpen_preimage_Iic.mp hf VF hVF
-  · grind
-
--- The empty-valued correspondence has a closed graph.
-example [T2Space β] : IsClosed {p : α × β | p.2 ∈ (fun _ : α ↦ (∅ : Set β)) p.1} :=
-  UpperHemicontinuous.isClosed_graph .const fun _ ↦ isCompact_empty
+    SeparatedNhds.of_isCompact_isCompact isCompact_singleton (hfc x₀) (by simpa)
+  refine ⟨{x | f x ⊆ VF}, Vy, ?_, hVy, hF, hy (mem_singleton y₀), by grind⟩
+  exact upperHemicontinuous_iff_isOpen_preimage_Iic.mp hf VF hVF
 
 /-! ### Sequential characterizations -/
 
