@@ -577,23 +577,15 @@ def test_config : IO Unit := do
       "lib/lean/Mathlib/B.trace ir/Mathlib/B.c.o?"
       (← buildFilesOf "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true},
         {\"dir\": \"ir\", \"ext\": \"c.o\", \"required\": false}]}")
-    -- The message of the failure of `Config.load` when `cache` requires two changes.
+    -- The message of the failure of `Config.load` with the minimum compatibility version 1.
     let loadError (config? : Option String) : IO String := do
       discard <| memoOf config?
-      try
-        discard <| Config.load dir (required := #["CI uploads to bucket A.", "CI reads index B."])
-        pure ""
-      catch e => pure (toString e)
-    assertTrue "cache accepts a checkout with every required change"
-      ((← loadError "{\"compatibility\": 2}").isEmpty)
-    let has (error part : String) : Bool := (error.splitOn part).length == 2
-    let withOne ← loadError "{\"compatibility\": 1}"
-    assertTrue "cache fails on a checkout without the last change, shows it, and says to merge"
-      (has withOne "  * CI reads index B." && !has withOne "CI uploads to bucket A." &&
-        has withOne "git merge upstream/master")
-    let withNone ← loadError none
-    assertTrue "cache fails on a checkout without the file, and shows every change"
-      (has withNone "  * CI uploads to bucket A." && has withNone "  * CI reads index B.")
+      try discard <| Config.load dir (minCompat := 1); pure "" catch e => pure (toString e)
+    assertTrue "cache accepts a checkout with the minimum compatibility version"
+      ((← loadError "{\"compatibility\": 1}").isEmpty)
+    for config? in [none, some "{\"compatibility\": 0}"] do
+      assertTrue s!"cache fails on the older checkout {config?} and says to merge master"
+        (((← loadError config?).splitOn "git merge upstream/master").length == 2)
     for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibility\": \"1\"}", "{\"rootHashGeneration\": \"6\"}", "{\"rootHashGeneration\": -1}",
         "{\"rootHashGeneration\": 6, \"scheme\": \"x\"}", "{\"moduleRoots\": [\"Mathlib.B\"]}",
         "{\"rootHashFiles\": [\"../lean-toolchain\"]}", "{\"rootHashFiles\": [\"/etc/hostname\"]}",
