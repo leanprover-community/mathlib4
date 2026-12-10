@@ -607,8 +607,15 @@ instance [Monoid M] [AddMonoid X] [DistribMulAction M X] :
 instance [Semiring R] [AddCommMonoid X] [Module R X] : Module R (WithTopology X t) :=
   ofTopology_injective t |>.module _ (addEquiv X t).toAddMonoidHom fun _ _ ↦ rfl
 
-instance [CommSemiring R] [Semiring X] [Algebra R X] : Algebra R (WithTopology X t) where
-  algebraMap := (ringEquiv X t).symm.toRingHom.comp (algebraMap R X)
+/- We define `algebraMap` as a structure literal (instead of composing with `ringEquiv`)
+so that the diamond with `Algebra.id` and `instAlgebraLeft` is defeq at instance transparency. -/
+instance instAlgebra [CommSemiring R] [Semiring X] [Algebra R X] :
+    Algebra R (WithTopology X t) where
+  algebraMap.toFun r := toTopology t (algebraMap R X r)
+  algebraMap.map_one' := congrArg (toTopology t) (map_one _)
+  algebraMap.map_mul' _ _ := congrArg (toTopology t) (map_mul _ _ _)
+  algebraMap.map_zero' := congrArg (toTopology t) (map_zero _)
+  algebraMap.map_add' _ _ := congrArg (toTopology t) (map_add _ _ _)
   commutes' _ _ := congrArg (toTopology t) (Algebra.commutes _ _)
   smul_def' _ _ := congrArg (toTopology t) (Algebra.smul_def _ _)
 
@@ -748,14 +755,62 @@ instance [Semiring M] [AddCommMonoid X] [Module M X] : Module (WithTopology M u)
   add_smul _ _ := add_smul _ _
   zero_smul := zero_smul M
 
-instance [CommSemiring M] [Semiring X] [Algebra M X] : Algebra (WithTopology M u) X where
-  algebraMap := (algebraMap M X).comp (ringEquiv M u).toRingHom
+instance instAlgebraLeft [CommSemiring M] [Semiring X] [Algebra M X] :
+    Algebra (WithTopology M u) X where
+  algebraMap.toFun c := algebraMap M X c.ofTopology
+  algebraMap.map_one' := map_one _
+  algebraMap.map_mul' _ _ := map_mul _ _ _
+  algebraMap.map_zero' := map_zero _
+  algebraMap.map_add' _ _ := map_add _ _ _
   commutes' c := Algebra.commutes c.ofTopology
   smul_def' c := Algebra.smul_def c.ofTopology
 
 lemma algebraMap_left_apply [CommSemiring M] [Semiring X] [Algebra M X] (c : WithTopology M u) :
     algebraMap (WithTopology M u) X c = algebraMap M X c.ofTopology :=
   rfl
+
+section OrderedSMul
+
+variable [SMul M X] [Preorder M] [Preorder X]
+
+instance [Zero M] [PosSMulMono M X] : PosSMulMono (WithTopology M u) X where
+  smul_le_smul_of_nonneg_left _ ha _ _ hb :=
+    PosSMulMono.smul_le_smul_of_nonneg_left (α := M) ha hb
+
+instance [Zero M] [PosSMulStrictMono M X] : PosSMulStrictMono (WithTopology M u) X where
+  smul_lt_smul_of_pos_left _ ha _ _ hb :=
+    PosSMulStrictMono.smul_lt_smul_of_pos_left (α := M) ha hb
+
+instance [Zero M] [PosSMulReflectLT M X] : PosSMulReflectLT (WithTopology M u) X where
+  lt_of_smul_lt_smul_left _ ha _ _ hb :=
+    PosSMulReflectLT.lt_of_smul_lt_smul_left (α := M) ha hb
+
+instance [Zero M] [PosSMulReflectLE M X] : PosSMulReflectLE (WithTopology M u) X where
+  le_of_smul_le_smul_left _ ha _ _ hb :=
+    PosSMulReflectLE.le_of_smul_le_smul_left (α := M) ha hb
+
+instance [Zero X] [SMulPosMono M X] : SMulPosMono (WithTopology M u) X where
+  smul_le_smul_of_nonneg_right _ hb _ _ ha :=
+    SMulPosMono.smul_le_smul_of_nonneg_right (α := M) hb ha
+
+instance [Zero X] [SMulPosStrictMono M X] : SMulPosStrictMono (WithTopology M u) X where
+  smul_lt_smul_of_pos_right _ hb _ _ ha :=
+    SMulPosStrictMono.smul_lt_smul_of_pos_right (α := M) hb ha
+
+instance [Zero X] [SMulPosReflectLT M X] : SMulPosReflectLT (WithTopology M u) X where
+  lt_of_smul_lt_smul_right _ hb _ _ ha :=
+    SMulPosReflectLT.lt_of_smul_lt_smul_right (α := M) hb ha
+
+instance [Zero X] [SMulPosReflectLE M X] : SMulPosReflectLE (WithTopology M u) X where
+  le_of_smul_le_smul_right _ hb _ _ ha :=
+    SMulPosReflectLE.le_of_smul_le_smul_right (α := M) hb ha
+
+instance [Zero M] [Zero X] [IsOrderedModule M X] : IsOrderedModule (WithTopology M u) X where
+
+instance [Zero M] [Zero X] [IsStrictOrderedModule M X] :
+    IsStrictOrderedModule (WithTopology M u) X where
+
+end OrderedSMul
 
 end ScalarLeft
 
