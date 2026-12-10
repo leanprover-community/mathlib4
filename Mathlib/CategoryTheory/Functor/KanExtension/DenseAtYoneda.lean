@@ -16,6 +16,7 @@ import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 Any presheaf of types is a colimit of representable presheaves.
 This is stated in two ways for each of the variants of the
 Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
+
 * as the fact that for any `P : Cᵒᵖ ⥤ Type _`, there is a colimit
   cocone involving representable presheaves that is indexed by
   the opposite category of the category of elements of `P`,

@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -29,7 +28,8 @@ local notation "𝕎" => WittVector p -- type as `\bbW`
 
 noncomputable section
 
-/-- `verschiebungFun x` shifts the coefficients of `x` up by one,
+/--
+`verschiebungFun x` shifts the coefficients of `x` up by one,
 by inserting 0 as the 0th coefficient.
 `x.coeff i` then becomes `(verschiebungFun x).coeff (i + 1)`.
 

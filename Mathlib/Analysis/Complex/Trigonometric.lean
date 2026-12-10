@@ -232,6 +232,8 @@ theorem tanh_ofReal_re (x : ℝ) : (tanh x).re = Real.tanh x :=
 theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
   rfl
 
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ := (inv_div _ _).symm
+
 @[simp]
 theorem coth_zero : coth 0 = 0 := by simp [coth]
 
@@ -336,6 +338,9 @@ theorem cosh_mul_I : cosh (x * I) = cos x := by
 theorem tanh_mul_I : tanh (x * I) = tan x * I := by
   rw [tanh_eq_sinh_div_cosh, cosh_mul_I, sinh_mul_I, mul_div_right_comm, tan]
 
+theorem coth_mul_I : coth (x * I) = -cot x * I := by
+  rw [coth_eq_cosh_div_sinh, cosh_mul_I, sinh_mul_I, cot, div_mul_eq_div_div, div_I, neg_mul]
+
 theorem cos_mul_I : cos (x * I) = cosh x := by rw [← cosh_mul_I]; ring_nf; simp
 
 theorem sin_mul_I : sin (x * I) = sinh x * I := by
@@ -348,6 +353,9 @@ theorem sin_mul_I : sin (x * I) = sinh x * I := by
 
 theorem tan_mul_I : tan (x * I) = tanh x * I := by
   rw [tan, sin_mul_I, cos_mul_I, mul_div_right_comm, tanh_eq_sinh_div_cosh]
+
+theorem cot_mul_I : cot (x * I) = -coth x * I := by
+  rw [cot, sin_mul_I, cos_mul_I, coth_eq_cosh_div_sinh, div_mul_eq_div_div, div_I, neg_mul]
 
 theorem sin_add : sin (x + y) = sin x * cos y + cos x * sin y := by
   rw [← mul_left_inj' I_ne_zero, ← sinh_mul_I, add_mul, add_mul, mul_right_comm, ← sinh_mul_I,
@@ -842,11 +850,26 @@ nonrec theorem tanh_eq_sinh_div_cosh : tanh x = sinh x / cosh x :=
 theorem tanh_eq (x : ℝ) : tanh x = (exp x - exp (-x)) / (exp x + exp (-x)) := by
   rw [tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq, div_div_div_cancel_right₀ two_ne_zero]
 
+theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_cosh_div_sinh]
+
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_inv_tanh]
+
+theorem coth_eq (x : ℝ) : coth x = (exp x + exp (-x)) / (exp x - exp (-x)) := by
+  rw [coth_eq_inv_tanh, tanh_eq, inv_div]
+
 @[simp]
 theorem tanh_zero : tanh 0 = 0 := by simp [tanh]
 
 @[simp]
 theorem tanh_neg : tanh (-x) = -tanh x := by simp [tanh]
+
+@[simp]
+theorem coth_zero : coth 0 = 0 := by simp [coth]
+
+@[simp]
+theorem coth_neg : coth (-x) = -coth x := by simp [coth]
 
 @[simp]
 theorem cosh_add_sinh : cosh x + sinh x = exp x := by rw [← ofReal_inj]; simp
@@ -900,6 +923,12 @@ theorem cosh_pos (x : ℝ) : 0 < Real.cosh x :=
 
 theorem sinh_lt_cosh : sinh x < cosh x :=
   lt_of_pow_lt_pow_left₀ 2 (cosh_pos _).le <| (cosh_sq x).symm ▸ lt_add_one _
+
+theorem neg_sinh_lt_cosh : -sinh x < cosh x := by
+  simpa using sinh_lt_cosh (-x)
+
+theorem abs_sinh_lt_cosh : |sinh x| < cosh x :=
+  abs_lt.mpr ⟨neg_lt.mp (neg_sinh_lt_cosh x), sinh_lt_cosh x⟩
 
 theorem tanh_lt_one (x : ℝ) : tanh x < 1 := by
   rw [tanh_eq]

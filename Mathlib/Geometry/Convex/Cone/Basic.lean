@@ -587,8 +587,10 @@ variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrde
   [Module R M] [PosSMulStrictMono R M] {x : M}
 
 variable (R M) in
-/-- The cone of strictly positive elements. This is also known as *strictly positive cone* in the
-literature. -/
+/--
+The cone of strictly positive elements. This is also known as *strictly positive cone* in the
+literature. 
+-/
 def positive : ConvexCone R M where
   carrier := Set.Ioi 0
   smul_mem' _ hc _ (hx : _ < _) := smul_pos hc hx

@@ -27,6 +27,7 @@ presentable object of `C`, see the file `Mathlib/CategoryTheory/Presentable/Basi
 
 Assuming `I` permits the small object argument, the two main results
 obtained in this file are:
+
 * the class `I.rlp.llp` of morphisms that have the left lifting property with
   respect to the maps that have the right lifting property with respect
   to `I` are exactly the retracts of transfinite compositions (indexed
@@ -40,7 +41,7 @@ argument (originally for `J := ℕ`). Actually, the more general construction by
 transfinite induction already appeared in the proof of the existence of enough
 injectives in abelian categories with AB5 and a generator by Grothendieck, who then
 wrote that the "proof was essentially known". Indeed, the argument appeared
-in *Homological algebra* by Cartan and Eilenberg (p. 9-10) in the case of modules,
+in _Homological algebra_ by Cartan and Eilenberg (p. 9-10) in the case of modules,
 and they mention that the result was initially obtained by Baer.
 
 ## Structure of the proof
