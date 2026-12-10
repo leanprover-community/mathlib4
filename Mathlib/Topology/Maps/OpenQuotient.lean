@@ -16,9 +16,9 @@ We use the latter characterization as a definition.
 
 Many important quotient maps are open quotient maps, including
 
-- the quotient map from a topological space to its quotient by the action of a group;
-- the quotient map from a topological group to its quotient by a normal subgroup;
-- the quotient map from a topological space to its separation quotient.
+* the quotient map from a topological space to its quotient by the action of a group;
+* the quotient map from a topological group to its quotient by a normal subgroup;
+* the quotient map from a topological space to its separation quotient.
 
 Contrary to general quotient maps,
 the category of open quotient maps is closed under `Prod.map`.

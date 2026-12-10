@@ -17,7 +17,7 @@ that `⋃ o, V_ o = univ`.
 
 ## Notation
 
-- `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
+* `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
 -/
 
 @[expose] public section

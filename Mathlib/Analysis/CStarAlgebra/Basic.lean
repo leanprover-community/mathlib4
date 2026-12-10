@@ -30,7 +30,7 @@ Note that the type classes corresponding to C⋆-algebras are defined in
 
 ## TODO
 
-- Show that `‖x⋆ * x‖ = ‖x‖^2` is equivalent to `‖x⋆ * x‖ = ‖x⋆‖ * ‖x‖`, which is used as the
+* Show that `‖x⋆ * x‖ = ‖x‖^2` is equivalent to `‖x⋆ * x‖ = ‖x⋆‖ * ‖x‖`, which is used as the
   definition of C⋆-algebras in some sources (e.g. Wikipedia).
 -/
 

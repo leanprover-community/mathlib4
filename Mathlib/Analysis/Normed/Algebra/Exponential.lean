@@ -33,32 +33,32 @@ We prove most result for an arbitrary field `𝕂`, and then specialize to `𝕂
 
 ### General case
 
-- `NormedSpace.exp_add_of_commute_of_mem_ball` : if `𝕂` has characteristic zero,
+* `NormedSpace.exp_add_of_commute_of_mem_ball` : if `𝕂` has characteristic zero,
   then given two commuting elements `x` and `y` in the disk of convergence, we have
   `NormedSpace.exp (x+y) = (NormedSpace.exp x) * (NormedSpace.exp y)`
-- `NormedSpace.exp_add_of_mem_ball` : if `𝕂` has characteristic zero and `𝔸` is commutative,
+* `NormedSpace.exp_add_of_mem_ball` : if `𝕂` has characteristic zero and `𝔸` is commutative,
   then given two elements `x` and `y` in the disk of convergence, we have
   `NormedSpace.exp (x+y) = (NormedSpace.exp x) * (NormedSpace.exp y)`
-- `NormedSpace.exp_neg_of_mem_ball` : if `𝕂` has characteristic zero and `𝔸` is a division ring,
+* `NormedSpace.exp_neg_of_mem_ball` : if `𝕂` has characteristic zero and `𝔸` is a division ring,
   then given an element `x` in the disk of convergence,
   we have `NormedSpace.exp (-x) = (NormedSpace.exp x)⁻¹`.
 
 ### `𝕂 = ℝ` or `𝕂 = ℂ`
 
-- `expSeries_radius_eq_top` : the `FormalMultilinearSeries` defining `NormedSpace.exp`
+* `expSeries_radius_eq_top` : the `FormalMultilinearSeries` defining `NormedSpace.exp`
   has infinite radius of convergence
-- `NormedSpace.exp_add_of_commute` : given two commuting elements `x` and `y`, we have
+* `NormedSpace.exp_add_of_commute` : given two commuting elements `x` and `y`, we have
   `NormedSpace.exp (x+y) = (NormedSpace.exp x) * (NormedSpace.exp y)`
-- `NormedSpace.exp_add` : if `𝔸` is commutative, then we have
+* `NormedSpace.exp_add` : if `𝔸` is commutative, then we have
   `NormedSpace.exp (x+y) = (NormedSpace.exp x) * (NormedSpace.exp y)` for any `x` and `y`
-- `NormedSpace.exp_neg` : if `𝔸` is a division ring, then we have
+* `NormedSpace.exp_neg` : if `𝔸` is a division ring, then we have
   `NormedSpace.exp (-x) = (NormedSpace.exp x)⁻¹`.
-- `NormedSpace.exp_sum_of_commute` : the analogous result to `NormedSpace.exp_add_of_commute`
+* `NormedSpace.exp_sum_of_commute` : the analogous result to `NormedSpace.exp_add_of_commute`
   for `Finset.sum`.
-- `NormedSpace.exp_sum` : the analogous result to `NormedSpace.exp_add` for `Finset.sum`.
-- `NormedSpace.exp_nsmul` : repeated addition in the domain corresponds to
+* `NormedSpace.exp_sum` : the analogous result to `NormedSpace.exp_add` for `Finset.sum`.
+* `NormedSpace.exp_nsmul` : repeated addition in the domain corresponds to
   repeated multiplication in the codomain.
-- `NormedSpace.exp_zsmul` : repeated addition in the domain corresponds to
+* `NormedSpace.exp_zsmul` : repeated addition in the domain corresponds to
   repeated multiplication in the codomain.
 
 ## Implementation notes

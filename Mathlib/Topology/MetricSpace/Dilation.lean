@@ -28,7 +28,7 @@ infinite distance.
 
 ## Notation
 
-- `α →ᵈ β`: notation for `Dilation α β`.
+* `α →ᵈ β`: notation for `Dilation α β`.
 
 ## Implementation notes
 

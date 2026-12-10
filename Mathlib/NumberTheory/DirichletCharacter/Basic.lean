@@ -18,10 +18,10 @@ of `toUnitHom χ`, the restriction of `χ` to a group homomorphism `(ZMod n)ˣ �
 
 Main definitions
 
-- `DirichletCharacter`: The type representing a Dirichlet character.
-- `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
-- `conductor`: The conductor of a Dirichlet character.
-- `IsPrimitive`: If the level is equal to the conductor.
+* `DirichletCharacter`: The type representing a Dirichlet character.
+* `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
+* `conductor`: The conductor of a Dirichlet character.
+* `IsPrimitive`: If the level is equal to the conductor.
 
 ## Tags
 

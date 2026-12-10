@@ -15,7 +15,7 @@ This file defines `RationalMap.IsDominant` and establishes its connection to
 
 ## Main definition
 
-- `Scheme.RationalMap.IsDominant`: a rational map is dominant if some (equivalently, any)
+* `Scheme.RationalMap.IsDominant`: a rational map is dominant if some (equivalently, any)
   representative partial map has dominant underlying morphism.
 -/
 

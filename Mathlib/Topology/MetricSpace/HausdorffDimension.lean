@@ -67,7 +67,7 @@ properties of Hausdorff dimension.
 We use the following notation localized in `MeasureTheory`. It is defined in
 `MeasureTheory.Measure.Hausdorff`.
 
-- `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
+* `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
 
 ## Implementation notes
 

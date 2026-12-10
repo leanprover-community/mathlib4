@@ -578,9 +578,9 @@ an inequality between functions. This could be interpreted as claiming that the 
 ALL values of `r`, which is not true. For a counterexample, take `f₁ : z → z` and `f₂ : z → z⁻¹`.
 Then,
 
-- `logCounting f₁ 0 = log`
-- `logCounting f₂ 0 = 0`
-- `logCounting (f₁ * f₂) 0 = 0`
+* `logCounting f₁ 0 = log`
+* `logCounting f₂ 0 = 0`
+* `logCounting (f₁ * f₂) 0 = 0`
 
 But `log r` is negative for small `r`.
 -/

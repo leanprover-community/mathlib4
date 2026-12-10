@@ -20,13 +20,13 @@ Further results on the structure of ideals in a Dedekind domain are found in
 
 ## Main definitions
 
-- `isDedekindDomain_iff_mul_inv_cancel` shows an integral domain is
+* `isDedekindDomain_iff_mul_inv_cancel` shows an integral domain is
   a Dedekind domain iff every nonzero fractional ideal is invertible.
 
 ## Main results
 
-- `isDedekindDomain_iff_mul_inv_cancel`
-- `Ideal.uniqueFactorizationMonoid`
+* `isDedekindDomain_iff_mul_inv_cancel`
+* `Ideal.uniqueFactorizationMonoid`
 
 ## Implementation notes
 

@@ -49,7 +49,7 @@ provide many aliases to dot notation-less lemmas. For example, `le_trans` is ali
 
 ## TODO
 
-- expand module docs
+* expand module docs
 
 ## Tags
 

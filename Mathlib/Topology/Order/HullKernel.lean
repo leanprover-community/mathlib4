@@ -25,12 +25,12 @@ topology" also occur in the literature.
 
 ## Main statements
 
-- `PrimitiveSpectrum.isTopologicalBasis_relativeLower` - the sets `(hull a)ᶜ` form a basis for the
+* `PrimitiveSpectrum.isTopologicalBasis_relativeLower` - the sets `(hull a)ᶜ` form a basis for the
   relative lower topology on `T`.
-- `PrimitiveSpectrum.isOpen_iff` - for a complete lattice, the sets `(hull a)ᶜ` are the relative
+* `PrimitiveSpectrum.isOpen_iff` - for a complete lattice, the sets `(hull a)ᶜ` are the relative
   topology.
-- `PrimitiveSpectrum.gc` - the `kernel` and the `hull` form a Galois connection
-- `PrimitiveSpectrum.gi` - when `T` generates `α`, the Galois connection becomes an insertion.
+* `PrimitiveSpectrum.gc` - the `kernel` and the `hull` form a Galois connection
+* `PrimitiveSpectrum.gi` - when `T` generates `α`, the Galois connection becomes an insertion.
 
 ## Implementation notes
 

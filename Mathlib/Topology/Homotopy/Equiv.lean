@@ -16,7 +16,7 @@ to `ContinuousMap.id`.
 
 ## Main definitions
 
-- `ContinuousMap.HomotopyEquiv` is the type of homotopy equivalences between topological spaces.
+* `ContinuousMap.HomotopyEquiv` is the type of homotopy equivalences between topological spaces.
 
 ## Notation
 

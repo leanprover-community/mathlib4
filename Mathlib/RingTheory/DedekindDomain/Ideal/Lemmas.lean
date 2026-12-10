@@ -19,7 +19,7 @@ The unique factorization of ideals and invertibility of fractional ideals can be
 
 ## Main definitions
 
-- `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
+* `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
 
 ## Implementation notes
 

@@ -18,11 +18,11 @@ Consider three functions `f : F → G`, `g : E → F`, and `h : E → G`,
 together with "candidate derivatives" `f' : F →L[𝕜] G`, `g' : E →L[𝕜] F`, and `h' : E →L[𝕜] G`.
 Suppose that
 
-- `f ∘ g = h` in a neighborhood of `a`;
-- `h` has derivative `h'` at `a`;
-- `f` has derivative `f'` at `g a`;
-- `g` is continuous at `a`;
-- either `f'` has a right inverse `f'⁻¹` and `g' = f'⁻¹ ∘ h'`,
+* `f ∘ g = h` in a neighborhood of `a`;
+* `h` has derivative `h'` at `a`;
+* `f` has derivative `f'` at `g a`;
+* `g` is continuous at `a`;
+* either `f'` has a right inverse `f'⁻¹` and `g' = f'⁻¹ ∘ h'`,
   or `f'` is a topological embedding and `h' = f' ∘ g'`.
 
 Then `g` has derivative `g'` at `a`.

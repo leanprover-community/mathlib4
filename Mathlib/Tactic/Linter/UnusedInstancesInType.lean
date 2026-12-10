@@ -20,7 +20,7 @@ in the remainder of the type. They are registered as linters in `Mathlib.Tactic.
 Currently, these linters only handle theorems. (This also includes `lemma`s and `instance`s of
 `Prop` classes.)
 
-- `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
+* `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
   `Decidable*` instance hypotheses, and could therefore be replaced by `classical` in the proof.
 
 TODO: log on type signature instead of whole command

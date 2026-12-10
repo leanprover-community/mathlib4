@@ -29,8 +29,8 @@ the pivots of `U`, which are established by the model's certifier (or the kernel
 
 ## Main definitions
 
-- `certifyDecomposition`: builds the `Echelon.Decomposition` certificate from decomposition data.
-- `DecompositionCert`: the internal certificate structure that includes the decomposition data,
+* `certifyDecomposition`: builds the `Echelon.Decomposition` certificate from decomposition data.
+* `DecompositionCert`: the internal certificate structure that includes the decomposition data,
   `U` and the product equation for downstream tactics.
 
 ## Implementation notes

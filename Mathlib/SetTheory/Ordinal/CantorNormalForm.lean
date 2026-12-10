@@ -24,12 +24,12 @@ We implement `Ordinal.CNF` as an association list, where keys are exponents and 
 coefficients. This is because this structure intrinsically reflects two key properties of the Cantor
 normal form:
 
-- It is ordered.
-- It has finitely many entries.
+* It is ordered.
+* It has finitely many entries.
 
 ## Todo
 
-- Prove the basic results relating the CNF to the arithmetic operations on ordinals.
+* Prove the basic results relating the CNF to the arithmetic operations on ordinals.
 -/
 
 public noncomputable section

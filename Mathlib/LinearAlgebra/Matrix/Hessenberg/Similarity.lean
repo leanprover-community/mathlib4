@@ -16,11 +16,11 @@ an upper Hessenberg matrix.
 
 ## Main definitions
 
-- `Matrix.Hessenberg.Similarity`: the certificate structure.
+* `Matrix.Hessenberg.Similarity`: the certificate structure.
 
 ## Main results
 
-- `Matrix.Hessenberg.Similarity.charpoly_eq`: The characteristic polynomial of `A` is equal to the
+* `Matrix.Hessenberg.Similarity.charpoly_eq`: The characteristic polynomial of `A` is equal to the
   characteristic polynomial of its Hessenberg matrix.
 -/
 

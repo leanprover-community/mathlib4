@@ -16,13 +16,13 @@ In this file we establish functorial properties of the adic completion.
 
 ## Main definitions
 
-- `AdicCauchySequence.map I f`: the linear map on `I`-adic Cauchy sequences induced by `f`
-- `AdicCompletion.map I f`: the linear map on `I`-adic completions induced by `f`
+* `AdicCauchySequence.map I f`: the linear map on `I`-adic Cauchy sequences induced by `f`
+* `AdicCompletion.map I f`: the linear map on `I`-adic completions induced by `f`
 
 ## Main results
 
-- `sumEquivOfFintype`: adic completion commutes with finite sums
-- `piEquivOfFintype`: adic completion commutes with finite products
+* `sumEquivOfFintype`: adic completion commutes with finite sums
+* `piEquivOfFintype`: adic completion commutes with finite products
 -/
 
 @[expose] public section

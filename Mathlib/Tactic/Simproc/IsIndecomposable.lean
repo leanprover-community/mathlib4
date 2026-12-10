@@ -21,12 +21,12 @@ connected.
 
 ## Main definitions
 
-- `Matrix.reduceIsIndecomposable`: the simproc deciding `M.IsIndecomposable`.
-- `SpansFrom`: states that every vertex is visited following a list of edges starting from a root.
-- `isClosed`: tests whether a set of vertices has no edges leaving it.
-- `packedAdj`: a Boolean adjacency matrix stored as the bits of a natural number computed from a
+* `Matrix.reduceIsIndecomposable`: the simproc deciding `M.IsIndecomposable`.
+* `SpansFrom`: states that every vertex is visited following a list of edges starting from a root.
+* `isClosed`: tests whether a set of vertices has no edges leaving it.
+* `packedAdj`: a Boolean adjacency matrix stored as the bits of a natural number computed from a
   matrix literal by `packRows`.
-- `decideStronglyConnected`: searches the graph from and to vertex `0`, returning two spanning
+* `decideStronglyConnected`: searches the graph from and to vertex `0`, returning two spanning
   trees or a closed set of vertices.
 
 ## Implementation notes

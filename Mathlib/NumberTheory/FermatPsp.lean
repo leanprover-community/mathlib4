@@ -27,9 +27,9 @@ Numbers which are Fermat pseudoprimes to all bases are known as Carmichael numbe
 
 The main definitions for this file are
 
-- `Nat.ProbablePrime`: A number `n` is a probable prime to base `b` if it passes the Fermat
+* `Nat.ProbablePrime`: A number `n` is a probable prime to base `b` if it passes the Fermat
   primality test; that is, if `n` divides `b ^ (n - 1) - 1`
-- `Nat.FermatPsp`: A number `n` is a pseudoprime to base `b` if it is a probable prime to base `b`,
+* `Nat.FermatPsp`: A number `n` is a pseudoprime to base `b` if it is a probable prime to base `b`,
   is composite, and is coprime with `b` (this last condition is automatically true if `n` divides
   `b ^ (n - 1) - 1`, but some sources include it in the definition).
 

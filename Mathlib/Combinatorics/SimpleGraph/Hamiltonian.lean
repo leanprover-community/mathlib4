@@ -16,9 +16,9 @@ In this file we introduce Hamiltonian paths, cycles and graphs.
 
 ## Main definitions
 
-- `SimpleGraph.Walk.IsHamiltonian`: Predicate for a walk to be Hamiltonian.
-- `SimpleGraph.Walk.IsHamiltonianCycle`: Predicate for a walk to be a Hamiltonian cycle.
-- `SimpleGraph.IsHamiltonian`: Predicate for a graph to be Hamiltonian.
+* `SimpleGraph.Walk.IsHamiltonian`: Predicate for a walk to be Hamiltonian.
+* `SimpleGraph.Walk.IsHamiltonianCycle`: Predicate for a walk to be a Hamiltonian cycle.
+* `SimpleGraph.IsHamiltonian`: Predicate for a graph to be Hamiltonian.
 -/
 
 @[expose] public section

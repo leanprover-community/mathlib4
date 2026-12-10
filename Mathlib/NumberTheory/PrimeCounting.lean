@@ -19,11 +19,11 @@ the number of primes less than or equal to its input.
 
 The main definitions for this file are
 
-- `Nat.primeCounting`: The prime counting function π
-- `Nat.primeCounting'`: π(n - 1)
-- `Nat.primesBelow`: The finset of primes less than n
+* `Nat.primeCounting`: The prime counting function π
+* `Nat.primeCounting'`: π(n - 1)
+* `Nat.primesBelow`: The finset of primes less than n
   (this was previously in `Mathlib.NumberTheory.SmoothNumbers`)
-- `Nat.primesLE`: The finset of primes less than or equal to n
+* `Nat.primesLE`: The finset of primes less than or equal to n
 
 We then prove that these are monotone in `Nat.monotone_primeCounting` and
 `Nat.monotone_primeCounting'`. The last main theorem `Nat.primeCounting'_add_le` is an upper

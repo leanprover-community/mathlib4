@@ -19,27 +19,27 @@ alternative definitions.
 Assume `V` is a vector space over a division ring `K`. There are (at least) three equivalent
 definitions of finite-dimensionality of `V`:
 
-- it admits a finite basis.
-- it is finitely generated.
-- it is Noetherian, i.e., every subspace is finitely generated.
+* it admits a finite basis.
+* it is finitely generated.
+* it is Noetherian, i.e., every subspace is finitely generated.
 
 We introduce a typeclass `FiniteDimensional K V` capturing this property. For ease of transfer of
 proof, it is defined using the second point of view, i.e., as `Module.Finite`. However, we prove
 that all these points of view are equivalent, with the following lemmas
 (in the namespace `FiniteDimensional`):
 
-- `Module.finBasis` and `Module.finBasisOfFinrankEq`
+* `Module.finBasis` and `Module.finBasisOfFinrankEq`
   are bases for finite-dimensional vector spaces, where the index type
   is `Fin` (in `Mathlib/LinearAlgebra/Dimension/Free.lean`)
-- `fintypeBasisIndex` states that a finite-dimensional
+* `fintypeBasisIndex` states that a finite-dimensional
   vector space has a finite basis
-- `Module.Basis.finiteDimensional_of_finite` states that the existence of a basis indexed by a
+* `Module.Basis.finiteDimensional_of_finite` states that the existence of a basis indexed by a
   finite type implies finite-dimensionality
-- `of_finite_basis` states that the existence of a basis indexed by a
+* `of_finite_basis` states that the existence of a basis indexed by a
   finite set implies finite-dimensionality
-- `of_finrank_pos` states that a nonzero `finrank` (implying non-infinite dimension)
+* `of_finrank_pos` states that a nonzero `finrank` (implying non-infinite dimension)
   implies finite-dimensionality
-- `IsNoetherian.iff_fg` states that the space is finite-dimensional if and only if
+* `IsNoetherian.iff_fg` states that the space is finite-dimensional if and only if
   it is Noetherian (in `Mathlib/FieldTheory/Finiteness.lean`)
 
 We make use of `finrank`, the dimension of a finite-dimensional space, returning a `Nat`, as

@@ -26,7 +26,7 @@ The hierarchy is extended further by `Module`, defined elsewhere.
 
 ## Notation
 
-- `a • b` is used as notation for `SMul.smul a b`.
+* `a • b` is used as notation for `SMul.smul a b`.
 
 ## Implementation notes
 

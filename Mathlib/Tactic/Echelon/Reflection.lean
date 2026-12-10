@@ -16,9 +16,9 @@ The list-based certificates for a part of `Echelon.Decomposition` and their brid
 
 ## Main definitions
 
-- `IsLowerTriangularDiagList`: a list of rows is lower triangular with nonzero diagonal.
-- `IsPivotedList`: a list of rows has the given pivot columns.
-- `pivotOfList`: the pivot function corresponding to a given list of pivot columns.
+* `IsLowerTriangularDiagList`: a list of rows is lower triangular with nonzero diagonal.
+* `IsPivotedList`: a list of rows has the given pivot columns.
+* `pivotOfList`: the pivot function corresponding to a given list of pivot columns.
 
 ## Implementation notes
 

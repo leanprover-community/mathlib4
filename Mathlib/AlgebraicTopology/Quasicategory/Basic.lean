@@ -19,7 +19,7 @@ we show that the nerve of a category is a quasicategory.
 
 ## TODO
 
-- Generalize the definition to higher universes.
+* Generalize the definition to higher universes.
   See the corresponding TODO in
   `Mathlib/AlgebraicTopology/SimplicialSet/KanComplex.lean`.
 -/

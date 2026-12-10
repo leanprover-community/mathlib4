@@ -29,9 +29,9 @@ p_{k+1} = (X - C H[k][k]) p_k - ∑_{t<k} C (H[t][k] ∏_{j=t}^{k-1} H[j+1][j]) 
 
 ## Main definitions
 
-- `hessP n H k`: the polynomial `pₖ` of the recurrence, in `R[X]`.
-- `hessCharpoly n H`: the characteristic polynomial computed by the recurrence in `R[X]`.
-- `coeffHessCharpoly n H`: the characteristic polynomial computed by the recurrence on polynomials
+* `hessP n H k`: the polynomial `pₖ` of the recurrence, in `R[X]`.
+* `hessCharpoly n H`: the characteristic polynomial computed by the recurrence in `R[X]`.
+* `coeffHessCharpoly n H`: the characteristic polynomial computed by the recurrence on polynomials
   represented as lists of coefficients.
 
 We have both `hessCharpoly` and `coeffHessCharpoly` so that for a literal matrix `H` we can produce
@@ -41,8 +41,8 @@ The theorem `ofCoeffList_coeffHessCharpoly` interprets the result as `hessCharpo
 
 ## Main results
 
-- `ofCoeffList_coeffHessCharpoly`: the recurrence on coefficient lists computes `hessCharpoly n H`.
-- `charpoly_eq_hessCharpoly`: `hessCharpoly` computes the characteristic polynomial of an upper
+* `ofCoeffList_coeffHessCharpoly`: the recurrence on coefficient lists computes `hessCharpoly n H`.
+* `charpoly_eq_hessCharpoly`: `hessCharpoly` computes the characteristic polynomial of an upper
   Hessenberg matrix.
 
 ## Implementation notes

@@ -175,8 +175,8 @@ variable {r}
 /--
 A set is an extent when either of the following equivalent definitions holds:
 
-- The `lowerPolar` of its `upperPolar` is itself.
-- The set is the `lowerPolar` of some other set.
+* The `lowerPolar` of its `upperPolar` is itself.
+* The set is the `lowerPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsExtent.eq`.
 -/
@@ -215,8 +215,8 @@ theorem IsExtent.lowerPolar_upperPolar_subset {s' : Set α} (h : IsExtent r s) (
 /--
 A set is an intent when either of the following equivalent definitions holds:
 
-- The `upperPolar` of its `lowerPolar` is itself.
-- The set is the `upperPolar` of some other set.
+* The `upperPolar` of its `lowerPolar` is itself.
+* The set is the `upperPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsIntent.eq`.
 -/

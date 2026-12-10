@@ -18,7 +18,7 @@ lifted to a ring homomorphism `R →+* S`.
 
 ## Main definitions
 
-- `IsAdicComplete.liftRingHom`: if `R` is
+* `IsAdicComplete.liftRingHom`: if `R` is
   `I`-adically complete, then a compatible family of
   ring maps `S →+* R ⧸ I ^ n` can be lifted to a unique ring map `S →+* R`.
   Together with `mk_liftRingHom_apply` and `eq_liftRingHom`, it gives the universal property

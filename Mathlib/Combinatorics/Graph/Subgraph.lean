@@ -17,12 +17,12 @@ and the bottom element `⊥`.
 
 ## Main definitions
 
-- `H ≤ G`: the subgraph relation as a partial order on graphs. This is the preferred spelling over
+* `H ≤ G`: the subgraph relation as a partial order on graphs. This is the preferred spelling over
   `H.IsSubgraph G` which it is definitionally equal to.
-- `H ≤s G` (`Graph.IsSpanningSubgraph`): `H` has the same vertex set as `G`.
-- `H ≤i G` (`Graph.IsInducedSubgraph`): `H` contains every ambient link between its vertices.
-- `H ≤c G` (`Graph.IsClosedSubgraph`): `H` is a union of components of `G`.
-- `⊥`: empty graph with no vertices or edges as its bottom element.
+* `H ≤s G` (`Graph.IsSpanningSubgraph`): `H` has the same vertex set as `G`.
+* `H ≤i G` (`Graph.IsInducedSubgraph`): `H` contains every ambient link between its vertices.
+* `H ≤c G` (`Graph.IsClosedSubgraph`): `H` is a union of components of `G`.
+* `⊥`: empty graph with no vertices or edges as its bottom element.
 
 ## Implementation notes
 

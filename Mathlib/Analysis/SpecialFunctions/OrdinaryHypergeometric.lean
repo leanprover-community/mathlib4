@@ -35,9 +35,9 @@ that `-n < a` for the `n`-th term, and similarly for `b` and `c`.
 If we have `[RCLike 𝕂]`, then we show that the latter result is an iff, and hence prove that the
 radius of convergence of the series is unity if the series is infinite, or `⊤` otherwise.
 
-- `ordinaryHypergeometricSeries_eq_zero_iff` is iff variant of
+* `ordinaryHypergeometricSeries_eq_zero_iff` is iff variant of
   `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int`
-- `ordinaryHypergeometricSeries_radius_eq_one` proves that the radius of convergence of the
+* `ordinaryHypergeometricSeries_radius_eq_one` proves that the radius of convergence of the
   `ordinaryHypergeometricSeries` is unity under non-trivial parameters
 
 ## Notation
