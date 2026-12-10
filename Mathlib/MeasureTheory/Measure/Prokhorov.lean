@@ -411,7 +411,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
     -- integration of bounded continuous functions.
     obtain ⟨ν', ν'_reg, ν'_fin, ν'K, hν'⟩ : ∃ ν', ν'.InnerRegular ∧ IsFiniteMeasure ν' ∧
         ν' (partialSups K n)ᶜ = 0 ∧ ∀ (g : E →ᵇ ℝ), ∫ x, g x ∂ν = ∫ x, g x ∂ν' := by
-      apply Measure.exists_innerRegular_eq_of_isCompact _ (A n)
+      apply Measure.exists_innerRegular_eq_of_isCompact _ (A n) (A n).measurableSet
       grind [MeasureTheory.FiniteMeasure.null_iff_toMeasure_null]
     -- This inner regular measure is also a limit for our ultrafilter
     let μ : FiniteMeasure E := ⟨ν', ν'_fin⟩

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Yoh Tanimoto. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yoh Tanimoto, Oliver Butterley
+Authors: Yoh Tanimoto, Oliver Butterley, Zhenhua Wu
 -/
 module
 
@@ -18,8 +18,8 @@ The Riesz–Markov–Kakutani representation theorem relates linear functionals 
 functions on a locally compact space to measures.
 
 There are many closely related variations of the theorem. This file contains the proof of the
-version where the space is a locally compact T2 space, the linear functionals are real and the
-continuous functions have compact support.
+version where the space is a weakly locally compact R1 space, the linear functionals are real and
+the continuous functions have compact support.
 
 ## Main definitions & statements
 
@@ -52,13 +52,11 @@ open scoped ENNReal BoundedContinuousFunction CompactlySupported Topology
 
 namespace RealRMK
 
-variable {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
-  [BorelSpace X]
+variable {X : Type*} [TopologicalSpace X] [R1Space X] [WeaklyLocallyCompactSpace X]
+  [MeasurableSpace X] [BorelSpace X]
 variable (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
 
 section Construction
-
-variable [LocallyCompactSpace X]
 
 /-- The measure induced for `Real`-linear positive functional `Λ`, defined through `toNNRealLinear`
 and the `NNReal`-version of `rieszContent`. This is under the namespace `RealRMK`, while
@@ -104,7 +102,7 @@ lemma rieszMeasure_le_of_eq_one {f : C_c(X, ℝ)} (hf : ∀ x, 0 ≤ f x) {K : S
   apply NNReal.eq
   rw [toNNRealLinear_apply, show f.nnrealPart.toReal = f by ext z; simp [hf z], hp]
 
-omit [T2Space X] [LocallyCompactSpace X] in
+omit [R1Space X] [WeaklyLocallyCompactSpace X] in
 /-- Given `f : C_c(X, ℝ)` such that `range f ⊆ [a, b]` we obtain a partition of the support of `f`
 determined by partitioning `[a, b]` into `N` pieces. -/
 lemma range_cut_partition (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε) (N : ℕ)
@@ -148,7 +146,7 @@ lemma range_cut_partition (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε) 
     constructor <;> linarith
   · exact fun _ ↦ (f.toContinuousMap.measurable measurableSet_Ioc).inter measurableSet_closure
 
-omit [LocallyCompactSpace X] in
+omit [WeaklyLocallyCompactSpace X] in
 /-- Given a set `E`, a function `f : C_c(X, ℝ)`, `0 < ε` and `∀ x ∈ E, f x < c`, there exists an
 open set `V` such that `E ⊆ V` and the sets are similar in measure and `∀ x ∈ V, f x < c`. -/
 lemma exists_open_approx (f : C_c(X, ℝ)) {ε : ℝ} (hε : 0 < ε) (E : Set X) {μ : Content X}
@@ -213,8 +211,7 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
     refine lt_top_iff_ne_top.mp ?_
     apply lt_of_le_of_lt <| measure_mono h
     dsimp [μ]
-    rw [rieszMeasure, ← coe_toContinuousMap, ← ContinuousMap.toFun_eq_coe,
-      Content.measure_apply _ f.hasCompactSupport'.measurableSet]
+    rw [rieszMeasure, Content.measure_apply _ (isClosed_tsupport f).measurableSet]
     exact Content.outerMeasure_lt_top_of_isCompact _ f.hasCompactSupport'
   -- Define sets `V` which are open approximations to the sets `E`
   obtain ⟨V, hV⟩ : ∃ V : Fin N → Opens X, ∀ n, E n ⊆ (V n) ∧ (∀ x ∈ V n, f x < y n + ε') ∧
@@ -359,7 +356,7 @@ end Construction
 
 section integralPositiveLinearMap
 
-variable {μ ν : Measure X} [LocallyCompactSpace X]
+variable {μ ν : Measure X}
 
 /-! We show that `RealRMK.rieszMeasure` is a bijection between positive linear functionals on
 `C_c(X, ℝ)` and regular measures with inverse `RealRMK.integralPositiveLinearMap`. -/
@@ -387,15 +384,19 @@ lemma measure_le_of_isCompact_of_integral [ν.OuterRegular]
     by_cases hx : x ∈ tsupport f
     · simp [(pf2 hx), (pf3 x).2]
     · simp [image_eq_zero_of_notMem_tsupport hx, Set.indicator_nonneg]
-  have hfK (x : X) : K.indicator 1 x ≤ f x := by
-    by_cases hx : x ∈ K
-    · simp [hx, pf1 hx]
+  have hfK' : Set.EqOn (⇑f) 1 (closure K) := pf1.closure f.continuous continuous_const
+  have hfK (x : X) : (closure K).indicator 1 x ≤ f x := by
+    by_cases hx : x ∈ closure K
+    · simp [hx, hfK' hx]
     · simp [hx, (pf3 x).1]
   calc
-    μ.real K = ∫ x, K.indicator 1 x ∂μ := integral_indicator_one hK.measurableSet |>.symm
+    μ.real K = μ.real (closure K) := by rw [measureReal_def, measureReal_def, hK.measure_closure μ]
+    _ = ∫ x, (closure K).indicator 1 x ∂μ :=
+      (integral_indicator_one isClosed_closure.measurableSet).symm
     _ ≤ ∫ x, f x ∂μ := by
       refine integral_mono ?_ f.integrable hfK
-      exact (continuousOn_const.integrableOn_compact hK).integrable_indicator hK.measurableSet
+      exact (integrableOn_const (C := (1 : ℝ)) hK.closure.measure_lt_top.ne).integrable_indicator
+        isClosed_closure.measurableSet
     _ ≤ ∫ x, f x ∂ν := hμν f
     _ ≤ ∫ x, V.indicator 1 x ∂ν := by
       refine integral_mono f.integrable ?_ hfV
@@ -465,10 +466,12 @@ lemma _root_.MeasureTheory.Measure.exists_regular_eq_of_compactSpace [CompactSpa
     hasCompactSupport' := HasCompactSupport.of_compactSpace _ }
   exact (integral_rieszMeasure Λ g').symm
 
-/-- Given a finite measure supported on a compact set, there exists another finite measure which
-integrates in the same way bounded continuous functions, and is regular. -/
+omit [WeaklyLocallyCompactSpace X] in
+/-- Given a finite measure supported on a compact measurable set, there exists another finite
+measure which integrates in the same way bounded continuous functions, and is inner regular. -/
 lemma _root_.MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
-    (μ : Measure X) [IsFiniteMeasure μ] {K : Set X} (hK : IsCompact K) (h : μ Kᶜ = 0) :
+    (μ : Measure X) [IsFiniteMeasure μ] {K : Set X} (hK : IsCompact K) (hK_meas : MeasurableSet K)
+    (h : μ Kᶜ = 0) :
     ∃ (ν : Measure X), ν.InnerRegular ∧ IsFiniteMeasure ν ∧ ν Kᶜ = 0 ∧
       ∀ g : X →ᵇ ℝ, ∫ x, g x ∂μ = ∫ x, g x ∂ν := by
   let μ' : Measure K := μ.comap Subtype.val
@@ -478,12 +481,16 @@ lemma _root_.MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
     exact Measure.exists_regular_eq_of_compactSpace μ'
   refine ⟨ν'.map Subtype.val, Measure.InnerRegular.map_of_continuous (by fun_prop),
     by infer_instance, ?_, fun g ↦ ?_⟩
-  · rw [Measure.map_apply (by fun_prop) hK.measurableSet.compl]
-    simp
+  · rw [Measure.map_apply (by fun_prop) hK_meas.compl]
+    have hpre : (Subtype.val : K → X) ⁻¹' Kᶜ = ∅ := by
+      ext x
+      simp
+    simp [hpre]
   convert hν' (g.compContinuous ⟨Subtype.val, by fun_prop⟩)
   · simp only [BoundedContinuousFunction.compContinuous_apply, ContinuousMap.coe_mk]
     rw [← integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
-    simp only [map_comap_subtypeVal hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
+    simp only [map_comap_subtypeVal hK_meas, μ',
+      Measure.restrict_eq_self_of_ae_mem h]
   · rw [integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
     simp
 
