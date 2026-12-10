@@ -744,7 +744,7 @@ corresponding triangle in `P.FullSubcategory` constructed using
 `ObjectProperty.liftTriangle` is isomorphic to the original triangle `P`. -/
 @[simps!]
 noncomputable def liftTriangleIso : P.ι.mapTriangle.obj (P.liftTriangle T h₁ h₂ h₃) ≅ T :=
-    Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
 
 lemma liftTriangle_distinguished (hT : T ∈ distTriang C) :
     P.liftTriangle T h₁ h₂ h₃ ∈ distTriang P.FullSubcategory := by

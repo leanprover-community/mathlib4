@@ -210,11 +210,17 @@ lemma InjectiveResolution.toRightDerivedZero_eq
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] :
     F.toRightDerivedZero.app X = I.toRightDerivedZero' F ≫
       (CochainComplex.isoHomologyπ₀ _).hom ≫ (I.isoRightDerivedObj F 0).inv := by
-  simp only [HomologicalComplex.isoHomologyπ_hom, Iso.inv_hom_id, comp_id,
+  simp only [← cancel_epi (HomologicalComplex.singleObjCyclesSelfIso (.up ℕ) 0 (F.obj X)).hom,
+    HomologicalComplex.isoHomologyπ_hom, Iso.inv_hom_id, comp_id,
     ← cancel_mono (I.isoRightDerivedObj F 0).hom, Category.assoc,
     HomologicalComplex.homologyFunctor_obj, toRightDerivedZero_app_isoRightDerivedObj_hom,
-    toRightDerivedZero']
-  sorry
+    HomologicalComplex.singleObjHomologySelfIso_hom_singleObjHomologySelfIso_inv_assoc,
+    toRightDerivedZero', HomologicalComplex.homologyπ_naturality_assoc,
+    HomologicalComplex.homologyπ_naturality]
+  simp only [← Category.assoc]
+  congr 1
+  simp [← cancel_mono (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).iCycles 0),
+    HomologicalComplex.singleObjCyclesSelfIso_hom]
 
 section
 
