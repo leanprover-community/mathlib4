@@ -34,15 +34,17 @@ def rabinSearchBound : ℕ := 200
 
 /-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (or from the first Rabin
 cert found when `cert` is `none`, up to `rabinSearchBound`). -/
-def proveIrreducible (l : List ℤ) (cert : Option Cert) : MetaM Q(Irreducible (ofCoeffList $l)) :=
+def proveIrreducible (l : List ℤ) (cert : Option Cert) :
+    MetaM Q(Irreducible (ofCoeffList $l)) := do
+  unless 2 ≤ l.length do throwError "the polynomial is constant"
   match cert with
-  | some (.rabin p) => do
+  | some (.rabin p) =>
     let some pf ← proveRabin p l | throwError "the polynomial is not irreducible modulo {p}"
     return pf
-  | none => do
-    for p in 2...rabinSearchBound do
-      if p.Prime then
-        if let some pf ← proveRabin p l then return pf
+  | none =>
+    let smallPrimes := Primality.smallPrimes rabinSearchBound
+    for p in smallPrimes do
+      if let some pf ← proveRabin p l then return pf
     throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound}"
 
 section CoeffList

@@ -5,14 +5,15 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.Algebra.Field.ZMod
 public meta import Mathlib.Data.List.DropRight
+public meta import Mathlib.Data.ZMod.Basic
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public meta import Qq
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # Products of polynomials modulo a prime and a polynomial
@@ -125,6 +126,22 @@ theorem isUnit_adjoinRootMk_sub_of_mul_eq
   rw [mul_sub, hmul]
   simp [adjoinRootMk, ofCoeffList_cons, mul_comm]
 
+-- TODO: find a better home for `coeffGcd` and `isPrimitive_ofCoeffList`.
+
+/-- The gcd of the coefficients `f`. -/
+@[expose] def coeffGcd (f : List ℤ) : ℕ := f.foldr (fun a d ↦ Int.gcd a d) 0
+
+theorem isPrimitive_ofCoeffList (h : coeffGcd f = 1) : (ofCoeffList f).IsPrimitive := by
+  intro k hk
+  have hmem (a : ℤ) (ha : a ∈ f) : k ∣ a := by
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
+    simpa [coeff_ofCoeffList, hi] using (C_dvd_iff_dvd_coeff k _).mp hk i
+  have key (l : List ℤ) (hl : ∀ a ∈ l, k ∣ a) : k ∣ (coeffGcd l : ℤ) := by
+    induction l with
+    | nil => simp [coeffGcd]
+    | cons a l ih => exact Int.dvd_coe_gcd (hl a (by simp)) (ih fun b hb ↦ hl b (by simp [hb]))
+  exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
+
 variable {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
 
 theorem pow_eq_of_eq_two_mul (hn : n = 2 * m) (hy : x ^ m = y) (hz : y * y = z) : x ^ n = z := by
@@ -145,13 +162,13 @@ open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-section Field
+section CommRing
 
-variable {K : Type*} [Field K] [DecidableEq K]
+variable {K : Type*} [CommRing K] [Inv K] [DecidableEq K]
 
 -- TODO: share `divMod` with `Mathlib.Tactic.RealRootCount`.
 
-/-- Compute the division of the polynomials that `p` and `q` represent.
+/-- Compute the division of the polynomials that `p` and `q` represent, over a field `K`.
 
 Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
 Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
@@ -162,13 +179,14 @@ def divMod (p q : List K) : List K × List K := Id.run do
   let mut quot : List K := []
   for _ in [0:rem.length + 1 - q.length] do
     if rem.length < q.length then break
-    let c := coeffLead rem / coeffLead q
+    let c := coeffLead rem * (coeffLead q)⁻¹
     let shift := List.replicate (rem.length - q.length) 0
     quot := coeffAddSmul c (shift ++ [1]) quot
     rem := (coeffAddSmul (-c) (shift ++ q) rem).rdropWhile (· == 0)
   return (quot, rem)
 
-/-- The inverse of `a` modulo `f` by the extended Euclidean algorithm, when they are coprime. -/
+/-- The inverse of `a` modulo `f` by the extended Euclidean algorithm, when they are coprime and
+`K` is a field. -/
 def invMod (f a : List K) : List K := Id.run do
   let mut (r₀, r₁) := (f, a.rdropWhile (· == 0))
   let mut (t₀, t₁) : List K × List K := ([], [1])
@@ -179,7 +197,7 @@ def invMod (f a : List K) : List K := Id.run do
     (t₀, t₁) := (t₁, coeffAddSmul (-1) (coeffMul q t₁) t₀)
   return coeffAddSmul (coeffLead r₁)⁻¹ t₁ []
 
-end Field
+end CommRing
 
 /-- A list of coefficients as natural numbers, with a term for it. -/
 structure CoeffListLit where
@@ -208,8 +226,6 @@ def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
   have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(negQuot.lit) $(r.lit) $c = true) :=
     reflBoolTrue
   q(adjoinRootMk_mul_of_mulModCheck $hp $hc)
-
-variable [Fact p.Prime]
 
 /-- The remainder `r` of `g * h` modulo `f`, with a proof of
 `adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r`. -/

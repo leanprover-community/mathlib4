@@ -7,7 +7,6 @@ module
 
 public meta import Mathlib.Tactic.PolynomialIrred.MulMod
 public meta import Mathlib.Util.Qq
-public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.PolynomialIrred.MulMod
 public import Mathlib.Tactic.Primality
 
@@ -26,25 +25,6 @@ one before it, and `RabinHelper.irreducible` concludes.
 -/
 
 open Polynomial
-
-namespace Mathlib.Tactic.PolynomialIrred
-
-/-- The polynomial with coefficients `f` is primitive when the gcd of `f` is `1`. -/
-theorem isPrimitive_ofCoeffList {f : List ℤ} (h : f.foldr (fun a d ↦ Int.gcd a d) 0 = 1) :
-    (ofCoeffList f).IsPrimitive := by
-  intro r hr
-  have hmem (a : ℤ) (ha : a ∈ f) : r ∣ a := by
-    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
-    have := (C_dvd_iff_dvd_coeff r _).mp hr i
-    rwa [coeff_ofCoeffList, List.getD_eq_getElem _ _ hi] at this
-  have key (l : List ℤ) (hl : ∀ a ∈ l, r ∣ a) :
-      r ∣ ((l.foldr (fun a d ↦ Int.gcd a d) 0 : ℕ) : ℤ) := by
-    induction l with
-    | nil => simp
-    | cons a l ih => exact Int.dvd_coe_gcd (hl a (by simp)) (ih fun b hb ↦ hl b (by simp [hb]))
-  exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
-
-end Mathlib.Tactic.PolynomialIrred
 
 public section
 
@@ -72,7 +52,7 @@ theorem RabinHelper.add_one (hm : RabinHelper p f n m g)
   · exact hm.pow_eq ▸ hu hjn
 
 theorem RabinHelper.irreducible (h : RabinHelper p f n n g) (hp : p.Prime)
-    (hprim : f.foldr (fun a d ↦ Int.gcd a d) 0 = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
+    (hprim : coeffGcd f = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
     (hn : f.length = n + 1) (hn0 : n ≠ 0)
     (hg : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f [0, 1]) :
     Irreducible (ofCoeffList f) := by
@@ -116,7 +96,7 @@ namespace Mathlib.Tactic.PolynomialIrred
 /-- Proves `RabinHelper p f n n g'` for some `g'`, from the proof `hm` of
 `RabinHelper p f n m g` (`none` when some `X ^ p ^ j - X` is not a unit, in which case the
 polynomial is not irreducible modulo `p`). -/
-partial def proveRabinHelper {p : ℕ} [Fact p.Prime] (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ))
+partial def proveRabinHelper {p : ℕ} (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ))
     (hp : Q($p ≠ 0)) (n m : ℕ) (g : CoeffListLit) (hm : Q(RabinHelper $p $fQ $n $m $(g.lit))) :
     MetaM (Option ((g : CoeffListLit) × Q(RabinHelper $p $fQ $n $n $(g.lit)))) := do
   if m = n then
@@ -136,34 +116,32 @@ partial def proveRabinHelper {p : ℕ} [Fact p.Prime] (b : ℕ) (f : List (ZMod 
   let ⟨g', hg⟩ := provePow b f fQ hp g p
   proveRabinHelper b f fQ hp n (m + 1) g' q(($hm).add_one $hg $hu)
 
-/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when `p`
-divides the leading coefficient or the polynomial is not irreducible modulo `p`). -/
+/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when `l` is
+constant, `p` divides its leading coefficient or it is not irreducible modulo `p`). -/
 def proveRabin (p : ℕ) (l : List ℤ) : MetaM (Option Q(Irreducible (ofCoeffList $l))) := do
-  if hprime : p.Prime then
-    have := Fact.mk hprime
-    let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
-    unless 2 ≤ l.length do throwError "the polynomial is constant"
-    unless l.foldr (fun a d ↦ Int.gcd a d) 0 == 1 do throwError "the polynomial is not primitive"
-    if (l.getLastD 0).natAbs % p == 0 then return none
-    -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
-    have lQ : Q(List ℤ) := toExpr l
-    let f : List (ZMod p) := l.map Int.cast
-    have n : ℕ := l.length - 1
-    -- Both sides of every product checked below have a value at `1` below `b`.
-    have b : ℕ := 2 * (l.length * p) ^ 2
-    have hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
-    let some ⟨g, h⟩ ← proveRabinHelper b f lQ hp0 n 0 ⟨[0, 1], q([0, 1])⟩ q(.zero _ _ _) |
-      return none
-    let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
-    unless rem.isEmpty do return none
-    have hg := certifyMul b f lQ hp0 g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
-    have hprim : Q(List.foldr (fun a d ↦ Int.gcd a d) 0 $lQ = 1) := (q(Eq.refl 1) : Expr)
-    let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
-    have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
-    let hn0 ← mkDecideProofQ q($n ≠ 0)
-    have pf : Q(Irreducible (ofCoeffList $l)) :=
-      (q(($h).irreducible $hp $hprim $hlc $hn $hn0 $hg) : Expr)
-    return some pf
-  else throwError "{p} is not prime"
+  let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
+  unless 2 ≤ l.length do return none
+  -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
+  have lQ : Q(List ℤ) := toExpr l
+  let hprim : Q(coeffGcd $lQ = 1) ←
+    if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
+    else throwError "the polynomial is not primitive"
+  if (l.getLastD 0).natAbs % p == 0 then return none
+  let f : List (ZMod p) := l.map Int.cast
+  have n : ℕ := l.length - 1
+  -- Both sides of every product checked below have a value at `1` below `b`.
+  have b : ℕ := 2 * (l.length * p) ^ 2
+  have hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
+  let some ⟨g, h⟩ ← proveRabinHelper b f lQ hp0 n 0 ⟨[0, 1], q([0, 1])⟩ q(.zero _ _ _) |
+    return none
+  let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
+  unless rem.isEmpty do return none
+  have hg := certifyMul b f lQ hp0 g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
+  let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
+  have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
+  let hn0 ← mkDecideProofQ q($n ≠ 0)
+  have pf : Q(Irreducible (ofCoeffList $l)) :=
+    (q(($h).irreducible $hp $hprim $hlc $hn $hn0 $hg) : Expr)
+  return some pf
 
 end Mathlib.Tactic.PolynomialIrred
