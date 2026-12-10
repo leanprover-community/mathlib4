@@ -248,11 +248,6 @@ theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] 
     LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors hA),
     Module.finrank_eq_card_basis (Pi.basisFun R m)]
 
-theorem rank_eq_natCard_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R]
-    [Fintype m] [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
-    A.rank = Nat.card m :=
-  (rank_of_det_mem_nonZeroDivisors hA).trans Fintype.card_eq_nat_card
-
 theorem cRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
     {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
     A.cRank = Fintype.card m := by
@@ -375,6 +370,18 @@ theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivi
     [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
   (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_cRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : (Fintype.card l : Cardinal) ≤ A.cRank := by
+  have := lift_cRank_submatrix_le A r c
+  rw [cRank_of_det_mem_nonZeroDivisors h] at this
+  simpa using this
+
+theorem card_le_eRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : ENat.card l ≤ A.eRank :=
+  (eRank_of_det_mem_nonZeroDivisors h).ge.trans (eRank_submatrix_le ..)
 
 theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
     [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
