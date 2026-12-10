@@ -16,7 +16,7 @@ We transfer the topology, uniform structure and (pseudo)metric of `A` to the typ
 `WithConv A`.
 -/
 
-@[expose] public section
+public section
 
 namespace WithConv
 
@@ -40,13 +40,13 @@ theorem continuous_toConv : Continuous (toConv (A := A)) :=
 
 variable (A) in
 /-- `WithConv.ofConv` and `WithConv.toConv` as a homeomorphism. -/
-@[simps! apply symm_apply]
+@[expose, simps! apply symm_apply]
 protected def homeomorph : WithConv A ≃ₜ A where
   __ := WithConv.equiv A
 
 variable (R A) in
 /-- `WithConv.ofConv` and `WithConv.toConv` as a continuous linear equivalence. -/
-@[simps! apply symm_apply]
+@[expose, simps! apply symm_apply]
 protected def continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] :
     WithConv A ≃L[R] A where
   __ := WithConv.linearEquiv R A
