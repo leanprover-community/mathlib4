@@ -5,8 +5,9 @@ Authors: Yury Kudryashov
 -/
 module
 
-import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.PowerSeries.Basic
+
+import Mathlib.Algebra.Algebra.Rat
 
 /-!
 # Definition of well-known power series
@@ -26,7 +27,6 @@ In this file we define the following power series:
 -/
 
 @[expose] public section
-
 
 namespace PowerSeries
 
@@ -210,6 +210,5 @@ theorem map_cos : map f (cos A) = cos A' := by
   simp [cos, apply_ite f]
 
 end Field
-
 
 end PowerSeries

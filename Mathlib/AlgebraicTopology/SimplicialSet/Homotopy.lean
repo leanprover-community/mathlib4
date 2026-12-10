@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne
 public import Mathlib.AlgebraicTopology.SimplicialSet.RelativeMorphism
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplicial homotopies
 
@@ -20,7 +23,6 @@ the file `Mathlib/AlgebraicTopology/SimplicialSet/RelativeMorphism.lean`).
 We show that from `H : SSet.Homotopy f g`, we can obtain a combinatorial
 homotopy `SimplicialObject.Homotopy f g` (where the data involve
 a family of maps `X _⦋n⦌ → Y _⦋n + 1⦌` for all `n : ℕ` and `i : Fin (n + 1)`.)
-
 -/
 
 @[expose] public section
@@ -62,7 +64,6 @@ lemma h₀ (H : Homotopy f g) : ι₀ ≫ H.h = f :=
 lemma h₁ (H : Homotopy f g) : ι₁ ≫ H.h = g :=
   RelativeMorphism.Homotopy.h₁ H
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `H : Homotopy f g` is a homotopy between morphisms of simplicial sets
 `f : X ⟶ Y` and `g : X ⟶ Y` (i.e. `H.h` is a morphism `X ⊗ Δ[1] ⟶ Y` inducing
 `f` and `g`), then this is the corresponding (combinatorial) homotopy of
@@ -70,7 +71,7 @@ morphisms of simplicial objects between `f` and `g`. -/
 noncomputable def toSimplicialObjectHomotopy (H : Homotopy f g) :
     SimplicialObject.Homotopy f g where
   h i := ↾fun x ↦
-    (yonedaEquiv.symm x ▷ Δ[1] ≫ H.h).app _ (prodStdSimplex₁.nonDegenerateEquiv i).1
+    (yonedaEquiv.symm x ▷ Δ[1] ≫ H.h).app _ (prodStdSimplex₁.nonDegenerateEquiv i).val
   h_zero_comp_δ_zero n := by
     ext x
     simp only [TypeCat.Fun.toFun_apply, types_comp_apply, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk,

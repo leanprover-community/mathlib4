@@ -29,7 +29,6 @@ Moreover, we prove some lemmas about the fixed points of specific normal functio
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u v
@@ -97,7 +96,7 @@ theorem nfpFamily_le_fp (H : ∀ i, Monotone (f i)) {a b} (ab : a ≤ b) (h : �
 
 theorem nfpFamily_fp [Small.{u} ι] {i} (H : IsNormal (f i)) (a) :
     f i (nfpFamily f a) = nfpFamily f a := by
-  rw [nfpFamily, H.map_iSup bddAbove_of_small]
+  rw [nfpFamily, H.leftOrdContinuous.map_ciSup bddAbove_of_small]
   apply le_antisymm <;> refine Ordinal.iSup_le fun l => ?_
   · exact Ordinal.le_iSup _ (i::l)
   · exact H.strictMono.le_apply.trans (Ordinal.le_iSup _ _)
@@ -131,7 +130,7 @@ This is defined for all functions such that `Ordinal.derivFamily_zero`,
 `Ordinal.derivFamily_add_one`, and `Ordinal.derivFamily_limit` are satisfied. -/
 def derivFamily (f : ι → Ordinal.{u} → Ordinal.{u}) (o : Ordinal.{u}) : Ordinal.{u} :=
   limitRecOn o (nfpFamily f 0) (fun _ IH => nfpFamily f (succ IH))
-    fun a _ g => ⨆ b : Set.Iio a, g _ b.2
+    fun a _ g => ⨆ b : Set.Iio a, g _ b.property
 
 @[simp]
 theorem derivFamily_zero (f : ι → Ordinal → Ordinal) :
@@ -176,11 +175,11 @@ theorem derivFamily_fp [Small.{u} ι] {i} (H : IsNormal (f i)) (o : Ordinal) :
     exact nfpFamily_fp H _
   | limit o l IH =>
     have := l.nonempty_Iio.to_subtype
-    rw [derivFamily_limit _ l, H.map_iSup bddAbove_of_small]
+    rw [derivFamily_limit _ l, H.leftOrdContinuous.map_ciSup bddAbove_of_small]
     refine eq_of_forall_ge_iff fun c => ?_
     rw [Ordinal.iSup_le_iff, Ordinal.iSup_le_iff]
     refine forall_congr' fun a ↦ ?_
-    rw [IH _ a.2]
+    rw [IH _ a.property]
 
 theorem le_iff_derivFamily [Small.{u} ι] (H : ∀ i, IsNormal (f i)) {a} :
     (∀ i, f i a ≤ a) ↔ ∃ o, derivFamily f o = a :=
@@ -207,7 +206,7 @@ theorem le_iff_derivFamily [Small.{u} ι] (H : ∀ i, IsNormal (f i)) {a} :
       · exact ⟨_, h.symm⟩
       rw [derivFamily_limit _ l, ← not_le, Ordinal.iSup_le_iff, not_forall] at h
       obtain ⟨o', h⟩ := h
-      exact IH o' o'.2 (le_of_not_ge h),
+      exact IH o' o'.property (le_of_not_ge h),
     fun ⟨_, e⟩ i => e ▸ (derivFamily_fp (H i) _).le⟩
 
 theorem fp_iff_derivFamily [Small.{u} ι] (H : ∀ i, IsNormal (f i)) {a} :
@@ -350,10 +349,6 @@ theorem isNormal_deriv (f) : IsNormal (deriv f) :=
 theorem deriv_strictMono (f) : StrictMono (deriv f) :=
   derivFamily_strictMono _
 
-@[deprecated "do not depend on the junk values of `nfp`" (since := "2026-05-13")]
-theorem deriv_eq_id_of_nfp_eq_id (h : nfp f = id) : deriv f = id :=
-  ((isNormal_deriv _).ext_iff .id).2 (by simp [h])
-
 theorem deriv_fp (H : IsNormal f) : ∀ o, f (deriv f o) = deriv f o :=
   derivFamily_fp (i := ⟨⟩) H
 
@@ -369,29 +364,6 @@ theorem mem_range_deriv (H : IsNormal f) {a} : a ∈ Set.range (deriv f) ↔ f a
 theorem deriv_eq_enumOrd (H : IsNormal f) : deriv f = enumOrd (Function.fixedPoints f) := by
   convert! derivFamily_eq_enumOrd fun _ : Unit => H
   exact (Set.iInter_const _).symm
-
-@[deprecated "do not depend on the junk values of `nfp`" (since := "2026-05-13")]
-theorem nfp_zero_left (a) : nfp 0 a = a := by
-  rw [← iSup_iterate_eq_nfp]
-  apply (Ordinal.iSup_le ?_).antisymm (Ordinal.le_iSup _ 0)
-  intro n
-  cases n
-  · rfl
-  · rw [Function.iterate_succ']
-    simp
-
-@[deprecated "do not depend on the junk values of `nfp`" (since := "2026-05-13")]
-theorem nfp_zero : nfp 0 = id := by
-  ext
-  exact nfp_zero_left _
-
-@[deprecated "do not depend on the junk values of `deriv`" (since := "2026-05-13")]
-theorem deriv_zero : deriv 0 = id :=
-  deriv_eq_id_of_nfp_eq_id nfp_zero
-
-@[deprecated "do not depend on the junk values of `deriv`" (since := "2026-05-13")]
-theorem deriv_zero_left (a) : deriv 0 a = a := by
-  rw [show deriv 0 = id from deriv_eq_id_of_nfp_eq_id nfp_zero, id_eq]
 
 end
 

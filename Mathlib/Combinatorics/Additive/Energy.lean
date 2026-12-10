@@ -5,8 +5,8 @@ Authors: Yaël Dillies, Ella Yu
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # Additive energy
@@ -22,6 +22,7 @@ additive combinatorics.
 ## Notation
 
 The following notations are defined in the `Combinatorics.Additive` scope:
+
 * `E[s, t]` for `Finset.addEnergy s t`.
 * `Eₘ[s, t]` for `Finset.mulEnergy s t`.
 * `E[s]` for `E[s, s]`.

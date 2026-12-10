@@ -17,6 +17,7 @@ A `U`-cover of a set `s` is a set `N` such that every element of `s` is `U`-clos
 `N`.
 
 The concept of uniform covers is used to define two further notions of covering:
+
 * Metric covers: `Metric.IsCover`, defined using the distance entourage.
 * Dynamical covers: `Dynamics.IsDynCoverOf`, defined using the dynamical entourage.
 
@@ -79,5 +80,10 @@ lemma IsCover.of_maximal_isSeparated [U.IsRefl] [U.IsSymm]
     hN.1.2.insert fun y hy hxy ↦ (h y hy hxy).elim⟩ (subset_insert _ _) (mem_insert _ _)
 
 @[simp] lemma isCover_id : IsCover .id s N ↔ s ⊆ N := by simp [IsCover, subset_def]
+
+lemma isCover_iff_subset_iUnion_ball : U.IsCover s N ↔ s ⊆ ⋃ y ∈ N, U.ball y := by
+  simp [IsCover, subset_def]
+
+alias ⟨IsCover.subset_iUnion_ball, IsCover.of_subset_iUnion_ball⟩ := isCover_iff_subset_iUnion_ball
 
 end SetRel

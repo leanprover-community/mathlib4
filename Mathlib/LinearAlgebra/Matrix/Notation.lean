@@ -5,9 +5,9 @@ Authors: Anne Baanen, Eric Wieser
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.RowCol
-public import Mathlib.Algebra.BigOperators.Fin
 public meta import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.LinearAlgebra.Matrix.RowCol
 
 /-!
 # Matrix and vector notation
@@ -80,6 +80,7 @@ open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
 /-- Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
 
 For instance:
+
 * `!![a, b, c; d, e, f]` is the matrix with two rows and three columns, of type
   `Matrix (Fin 2) (Fin 3) α`
 * `!![a, b, c]` is a row vector of type `Matrix (Fin 1) (Fin 3) α` (see also `Matrix.row`).
@@ -256,18 +257,15 @@ theorem transpose_empty_cols (A : Matrix (Fin 0) m' α) : Aᵀ = of fun _ => ![]
   funext fun _ => empty_eq _
 
 set_option backward.isDefEq.respectTransparency false in
-@[simp]
 theorem cons_transpose (v : n' → α) (A : Matrix (Fin m) n' α) :
     (of (vecCons v A))ᵀ = of fun i => vecCons (v i) (Aᵀ i) := by
   ext i j
   refine Fin.cases ?_ ?_ j <;> simp
 
-@[simp]
 theorem head_transpose (A : Matrix m' (Fin n.succ) α) :
     vecHead (of.symm Aᵀ) = vecHead ∘ of.symm A :=
   rfl
 
-@[simp]
 theorem tail_transpose (A : Matrix m' (Fin n.succ) α) : vecTail (of.symm Aᵀ) = (vecTail ∘ A)ᵀ := by
   ext i j
   rfl

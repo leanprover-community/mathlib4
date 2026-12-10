@@ -7,9 +7,12 @@ module
 
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.Probability.Notation
 
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
-public import Mathlib.Probability.Notation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Taylor expansion of the characteristic function
@@ -28,7 +31,6 @@ characteristic function, Taylor expansion
 -/
 
 public section
-
 
 open Complex Set VectorFourier
 

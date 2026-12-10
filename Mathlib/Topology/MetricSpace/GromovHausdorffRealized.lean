@@ -5,9 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.MetricSpace.Gluing
+
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
 /-!
 # The Gromov-Hausdorff distance is realized
@@ -44,7 +45,6 @@ attribute [local instance] metricSpaceSum
 
 namespace GromovHausdorff
 
-
 section GromovHausdorffRealized
 
 /-! This section shows that the Gromov-Hausdorff distance
@@ -55,7 +55,6 @@ theorem. The existence of a minimizer follows. -/
 section Definitions
 
 variable (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y]
-
 
 set_option backward.privateInPublic true in
 private abbrev ProdSpaceFun : Type _ :=

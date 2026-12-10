@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangle inequality for `Lp`-seminorm
 
@@ -31,23 +34,23 @@ theorem eLpNorm'_add_le (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasura
   calc
     (∫⁻ a, ‖(f + g) a‖ₑ ^ q ∂μ) ^ (1 / q) ≤ (∫⁻ a, ((‖f ·‖ₑ) + (‖g ·‖ₑ)) a ^ q ∂μ) ^ (1 / q) := by
       gcongr with a
-      simp only [Pi.add_apply, enorm_add_le]
-    _ ≤ eLpNorm' f q μ + eLpNorm' g q μ := ENNReal.lintegral_Lp_add_le hf.enorm hg.enorm hq1
+      simp only [Pi.add_apply, eNorm_add_le]
+    _ ≤ eLpNorm' f q μ + eLpNorm' g q μ := ENNReal.lintegral_Lp_add_le hf.eNorm hg.eNorm hq1
 
 theorem eLpNorm'_add_le_of_le_one (hf : AEStronglyMeasurable f μ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     eLpNorm' (f + g) q μ ≤ 2 ^ (1 / q - 1) * (eLpNorm' f q μ + eLpNorm' g q μ) :=
   calc
     (∫⁻ a, ‖(f + g) a‖ₑ ^ q ∂μ) ^ (1 / q) ≤ (∫⁻ a, (((‖f ·‖ₑ)) + (‖g ·‖ₑ)) a ^ q ∂μ) ^ (1 / q) := by
       gcongr with a
-      simp only [Pi.add_apply, enorm_add_le]
+      simp only [Pi.add_apply, eNorm_add_le]
     _ ≤ (2 : ℝ≥0∞) ^ (1 / q - 1) * (eLpNorm' f q μ + eLpNorm' g q μ) :=
-      ENNReal.lintegral_Lp_add_le_of_le_one hf.enorm hq0 hq1
+      ENNReal.lintegral_Lp_add_le_of_le_one hf.eNorm hq0 hq1
 
 theorem eLpNormEssSup_add_le :
     eLpNormEssSup (f + g) μ ≤ eLpNormEssSup f μ + eLpNormEssSup g μ := by
   refine le_trans (essSup_mono_ae (Eventually.of_forall fun x => ?_)) (ENNReal.essSup_add_le _ _)
   simp_rw [Pi.add_apply]
-  exact enorm_add_le _ _
+  exact eNorm_add_le _ _
 
 variable [ContinuousAdd ε]
 
@@ -103,7 +106,7 @@ theorem inhmgELpNorm_add_le :
     contrapose! hx
     refine le_antisymm ?_ zero_le
     nth_rw 1 [← add_zero 0, ← hx.1, ← hx.2]
-    exact enorm_add_le (f x) (g x)
+    exact eNorm_add_le (f x) (g x)
   by_cases! hp' : p ≤ 1
   · rw [inhmgELpNorm_eq_lintegral hp' hp hf, inhmgELpNorm_eq_lintegral hp' hp hg,
       inhmgELpNorm_eq_lintegral hp' hp (hf.add hg)]
@@ -111,7 +114,7 @@ theorem inhmgELpNorm_add_le :
     gcongr
     trans (‖f x‖ₑ + ‖g x‖ₑ) ^ p.toReal
     · gcongr
-      exact enorm_add_le (f x) (g x)
+      exact eNorm_add_le (f x) (g x)
     · apply rpow_add_le_add_rpow ‖f x‖ₑ ‖g x‖ₑ toReal_nonneg
       exact toReal_le_of_le_ofReal zero_le_one (by simp [hp'])
   · rw [inhmgELpNorm_eq_eLpNorm hp'.le, inhmgELpNorm_eq_eLpNorm hp'.le,
@@ -146,7 +149,7 @@ theorem eLpNorm_sub_le {f g : α → E} (hp : 1 ≤ p) :
     eLpNorm (f - g) p μ ≤ eLpNorm f p μ + eLpNorm g p μ := by
   simpa [LpAddConst_of_one_le hp] using eLpNorm_sub_le' p
 
-theorem eLpNorm_add_lt_top (hf : MemLp f p μ) (hg : MemLp g p μ) :
+theorem eLpNorm_add_lt_top (hf : eLpNorm f p μ < ∞) (hg : eLpNorm g p μ < ∞) :
     eLpNorm (f + g) p μ < ∞ :=
   calc
     eLpNorm (f + g) p μ ≤ LpAddConst p * (eLpNorm f p μ + eLpNorm g p μ) :=
@@ -170,7 +173,7 @@ theorem eLpNorm_sum_le [ContinuousAdd ε'] {ι} {f : ι → α → ε'} {s : Fin
 -- TODO: We can prove `eLpNorm_expect_le` once we have `Module ℚ≥0 ℝ≥0∞`
 
 theorem MemLp.add (hf : MemLp f p μ) (hg : MemLp g p μ) : MemLp (f + g) p μ :=
-  eLpNorm_add_lt_top hf hg
+  inhmgELpNorm_add_le.trans_lt (by finiteness)
 
 theorem MemLp.sub {f g : α → E} (hf : MemLp f p μ) (hg : MemLp g p μ) : MemLp (f - g) p μ := by
   rw [sub_eq_add_neg]
@@ -187,15 +190,11 @@ theorem memLp_finsetSum [ContinuousAdd ε']
     simp only [his, Finset.sum_insert, not_false_iff]
     exact (hf i (s.mem_insert_self i)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
-@[deprecated (since := "2026-04-08")] alias memLp_finset_sum := memLp_finsetSum
-
 theorem memLp_finsetSum' [ContinuousAdd ε']
     {ι} (s : Finset ι) {f : ι → α → ε'} (hf : ∀ i ∈ s, MemLp (f i) p μ) :
     MemLp (∑ i ∈ s, f i) p μ := by
   convert memLp_finsetSum s hf using 1
   ext x
   simp
-
-@[deprecated (since := "2026-04-08")] alias memLp_finset_sum' := memLp_finsetSum'
 
 end MeasureTheory
