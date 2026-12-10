@@ -59,43 +59,47 @@ lemma discreteMeasure_def (p : ι → ℝ≥0∞) (x : ι → α) :
 lemma discreteMeasure_apply₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
     (hs : NullMeasurableSet s (discreteMeasure p x)) :
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
-  simp [discreteMeasure, sum_apply₀ _ hs]
+  simp [discreteMeasure_def, sum_apply₀ _ hs]
 
 lemma discreteMeasure_apply [Countable ι] (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
-  simp [discreteMeasure, sum_apply_of_countable]
+  simp [discreteMeasure_def, sum_apply_of_countable]
 
 lemma dirac_absolutelyContinuous_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α) {i : ι}
     (hi : p i ≠ 0) : dirac (x i) ≪ discreteMeasure p x :=
   absolutelyContinuous_sum_right i (absolutelyContinuous_smul hi)
 
+lemma measurableSet_singleton_of_discreteMeasure₀ {p : ι → ℝ≥0∞} {x : ι → α} {i : ι}
+    (hs : NullMeasurableSet {x i} (discreteMeasure p x)) (hi : p i ≠ 0) :
+    MeasurableSet {x i} := by
+  have h := hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi)
+  exact h.measurableSet_singleton_of_measure_ne_zero (by simp)
+
 /-- If points are null measurable for `discreteMeasure p x`, then every point `x i` with positive
 weight is measurable. -/
 lemma measurableSet_singleton_of_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] {i : ι}
-    (hi : p i ≠ 0) : MeasurableSet {x i} := by
-  have h : NullMeasurableSet {x i} (dirac (x i)) :=
-    (nullMeasurableSet_singleton (x i)).mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi)
-  exact h.measurableSet_singleton_of_measure_ne_zero (by simp)
+    (hi : p i ≠ 0) : MeasurableSet {x i} :=
+  measurableSet_singleton_of_discreteMeasure₀ (nullMeasurableSet_singleton _) hi
 
 @[simp]
 lemma discreteMeasure_zero (x : ι → α) : discreteMeasure 0 x = 0 := by
-  simp [discreteMeasure]
+  simp [discreteMeasure_def]
 
 @[simp]
 lemma discreteMeasure_single [DecidableEq ι] (i : ι) (c : ℝ≥0∞) (x : ι → α) :
     discreteMeasure (Pi.single i c) x = c • dirac (x i) := by
   ext s hs
-  simp [discreteMeasure, hs, Pi.single_apply, apply_ite, ite_apply]
+  simp [discreteMeasure_def, hs, Pi.single_apply, apply_ite, ite_apply]
 
 lemma dirac_eq_discreteMeasure (a : α) :
     dirac a = discreteMeasure (fun _ : Unit ↦ 1) fun _ ↦ a := by
-  simp [discreteMeasure]
+  simp [discreteMeasure_def]
 
-lemma discreteMeasure_smul (c : ℝ≥0∞) (p : ι → ℝ≥0∞) (x : ι → α) :
-    discreteMeasure (c • p) x = c • discreteMeasure p x := by
+lemma discreteMeasure_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] (c : R)
+    (p : ι → ℝ≥0∞) (x : ι → α) : discreteMeasure (c • p) x = c • discreteMeasure p x := by
   ext s hs
-  simp [discreteMeasure_apply₀ hs.nullMeasurableSet, ← ENNReal.tsum_mul_left, mul_assoc]
+  simp [discreteMeasure_def, hs, ENNReal.tsum_const_smul]
 
 lemma discreteMeasure_add (p q : ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure (p + q) x = discreteMeasure p x + discreteMeasure q x := by
@@ -105,13 +109,13 @@ lemma discreteMeasure_add (p q : ι → ℝ≥0∞) (x : ι → α) :
 lemma discreteMeasure_tsum (p : ι' → ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure (fun i ↦ ∑' j, p j i) x = sum fun j ↦ discreteMeasure (p j) x := by
   ext s hs
-  simp [discreteMeasure, hs, ← ENNReal.tsum_mul_right, tsum_comm (ι := ι)]
+  simp [discreteMeasure_def, hs, ← ENNReal.tsum_mul_right, tsum_comm (ι := ι)]
 
 /-- A sum of discrete measures, over any index type, is a discrete measure. -/
 lemma sum_discreteMeasure (p : ι' → ι → ℝ≥0∞) (x : ι' → ι → α) :
     (sum fun j ↦ discreteMeasure (p j) (x j)) =
       discreteMeasure (fun k : ι' × ι ↦ p k.1 k.2) fun k ↦ x k.1 k.2 := by
-  simp [discreteMeasure, sum_sum]
+  simp [discreteMeasure_def, sum_sum]
 
 /-- Regrouping along the fibres of `x`: every `discreteMeasure p x` is of the form
 `discreteMeasure w id`. -/
@@ -148,15 +152,11 @@ instance isDiscreteMeasure_zero : IsDiscreteMeasure (0 : Measure α) := by
   rw [← discreteMeasure_zero (id : α → α)]
   infer_instance
 
-instance isDiscreteMeasure_smul (μ : Measure α) [IsDiscreteMeasure μ] (c : ℝ≥0∞) :
+instance isDiscreteMeasure_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+    (μ : Measure α) [IsDiscreteMeasure μ] (c : R) :
     IsDiscreteMeasure (c • μ) := by
   obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
   rw [← discreteMeasure_smul]
-  infer_instance
-
-instance isDiscreteMeasure_smul_nnreal (μ : Measure α) [IsDiscreteMeasure μ] (c : ℝ≥0) :
-    IsDiscreteMeasure (c • μ) := by
-  rw [ENNReal.smul_def]
   infer_instance
 
 /-- A sum of discrete measures, over any index type, is discrete. -/
@@ -168,14 +168,14 @@ instance isDiscreteMeasure_sum (μ : ι → Measure α) [∀ i, IsDiscreteMeasur
 
 instance isDiscreteMeasure_add (μ ν : Measure α) [IsDiscreteMeasure μ] [IsDiscreteMeasure ν] :
     IsDiscreteMeasure (μ + ν) := by
-  rw [← sum_cond]
-  have : ∀ b : Bool, IsDiscreteMeasure (bif b then μ else ν) := by
-    intro b; cases b <;> assumption
+  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+  obtain ⟨q, rfl⟩ := IsDiscreteMeasure.exists_eq ν
+  rw [← discreteMeasure_add]
   infer_instance
 
-instance isDiscreteMeasure_of_countable [Countable α] [MeasurableSingletonClass α]
-    (μ : Measure α) : IsDiscreteMeasure μ :=
-  ⟨⟨fun a ↦ μ {a}, (sum_smul_dirac μ).symm⟩⟩
+instance isDiscreteMeasure_of_countable [Countable α] (μ : Measure α) : IsDiscreteMeasure μ := by
+  obtain ⟨s, hs⟩ := μ.exists_sum_smul_dirac
+  exact ⟨⟨_, hs.trans (discreteMeasure_eq_discreteMeasure_id _ _)⟩⟩
 
 end Instances
 
