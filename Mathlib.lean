@@ -2088,6 +2088,7 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Convex.Strong.Basic
 public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.Convex.SupportingHyperplane
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Convex.TotallyBounded
 public import Mathlib.Analysis.Convex.TriangleEquality
