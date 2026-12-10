@@ -15,15 +15,15 @@ and its content: the generation number, the module roots of the cache, the root 
 the build files of a module. It also holds the compatibility version of the checkout.
 `Config.load` reads the file.
 
-CI runs the `cache` of `master` on the checkout of a fork pull request. Because `cache` reads
-these values from the checkout, the hashes of a checkout do not depend on the `cache` that
-computes them, and a branch gets a new value only when it merges the change.
+`cache` reads these values from the checkout, so the hashes of a checkout do not depend on the
+version of `cache` that computes them, and a branch gets a new value only when it merges the
+change.
 
-The checkout of a pull request is not trusted, so the name of an `.ltar` file covers every value
-that changes its content. The root hash mixes the generation number, the content of the root
-hash files, and the lists `rootHashFiles` and `buildFiles` (`Config.listsHash?`). The module
-roots select the imports that the hash of a module mixes. A checkout therefore cannot keep the
-hashes of another checkout and change what they cover.
+A checkout can set any value, so the name of an `.ltar` file covers every value that changes its
+content. The root hash mixes the generation number, the content of the root hash files, and the
+lists `rootHashFiles` and `buildFiles` (`Config.listsHash?`). The module roots select the imports
+that the hash of a module mixes. A checkout therefore cannot keep the hashes of another checkout
+and change what they cover.
 
 The file is a JSON object. Every field is optional:
 
@@ -54,8 +54,8 @@ def CONFIGFILE : FilePath := "Cache" / "config.json"
 The lowest compatibility version (`Config.compatibilityVersion`) of a Mathlib checkout that
 this `cache` accepts. `cache` fails on an older checkout and tells the user to merge `master`.
 
-A change that every fork pull request must merge before CI can run on it adds 1 to this number
-and sets `compatibilityVersion` in `CONFIGFILE` to the new number, in the same PR.
+A change that `cache` needs in every checkout that it runs on adds 1 to this number and sets
+`compatibilityVersion` in `CONFIGFILE` to the new number, in the same PR.
 -/
 def minCompatibilityVersion : Nat := 0
 

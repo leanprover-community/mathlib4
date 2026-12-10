@@ -244,7 +244,7 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 The name of an `.ltar` file covers every field except `compatibilityVersion`, which does not change the content of the file. A change to `rootHashGeneration`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
 
-CI runs the `cache` of `master` on the checkout of each fork PR. `cache` fails on a checkout with a `compatibilityVersion` lower than its `minCompatibilityVersion` (in `Cache/Config.lean`), and tells the user to merge `master`. When every fork PR must merge a change before CI can run on it, the PR with the change should add 1 to `minCompatibilityVersion` and set `compatibilityVersion` to the new number.
+`cache` fails on a checkout with a `compatibilityVersion` lower than its `minCompatibilityVersion` (in `Cache/Config.lean`), and tells the user to merge `master`. When `cache` needs a change in every checkout that it runs on, the PR with the change should add 1 to `minCompatibilityVersion` and set `compatibilityVersion` to the new number.
 
 `cache` rejects a file with a field that it does not know. A new field therefore needs two PRs: the first teaches `cache` the field, and the second adds the field to the file.
 
