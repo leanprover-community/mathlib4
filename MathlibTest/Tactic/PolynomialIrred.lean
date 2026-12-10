@@ -49,9 +49,19 @@ example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 4)
 
-/-- error: the polynomial is not monic -/
+-- A leading coefficient other than `1`.
+example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 5)
+
+-- The prime divides the leading coefficient.
+/-- error: the polynomial is not irreducible modulo 2 -/
 #guard_msgs in
 example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 2)
+
+/-- error: the polynomial is not primitive -/
+#guard_msgs in
+example : Irreducible (2 * X + 2 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
 /-- error: the polynomial is constant -/

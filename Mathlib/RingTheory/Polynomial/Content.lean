@@ -73,6 +73,22 @@ theorem _root_.Irreducible.isPrimitive [NoZeroDivisors R]
   obtain ⟨s, hs, rfl⟩ := Polynomial.isUnit_iff.mp H
   simp [hq, Polynomial.natDegree_C_mul hr] at hp'
 
+/-- A primitive polynomial is irreducible if it is irreducible after mapping by a ring
+homomorphism that preserves its degree. This generalizes `Monic.irreducible_of_irreducible_map`. -/
+theorem IsPrimitive.irreducible_of_irreducible_map_of_leadingCoeff_ne_zero [NoZeroDivisors R]
+    {S : Type*} [Semiring S] [NoZeroDivisors S] {φ : R →+* S} {p : R[X]} (hp : p.IsPrimitive)
+    (hφ : φ p.leadingCoeff ≠ 0) (h_irr : Irreducible (p.map φ)) : Irreducible p := by
+  have key (a b : R[X]) (h : p = a * b) (hu : IsUnit (a.map φ)) : IsUnit a := by
+    have ha : φ a.leadingCoeff ≠ 0 := fun h0 ↦
+      hφ (by rw [h, leadingCoeff_mul, map_mul, h0, zero_mul])
+    have hdeg : a.natDegree = 0 := by
+      rw [← natDegree_map_of_leadingCoeff_ne_zero φ ha, natDegree_eq_zero_of_isUnit hu]
+    rw [eq_C_of_natDegree_eq_zero hdeg] at h ⊢
+    exact isUnit_C.mpr (hp _ (Dvd.intro _ h.symm))
+  refine ⟨fun h ↦ h_irr.not_isUnit (h.map (mapRingHom φ)), fun a b h ↦ ?_⟩
+  refine (h_irr.isUnit_or_isUnit (by rw [h, Polynomial.map_mul])).imp (key a b h) (key b a ?_)
+  rw [h, mul_comm]
+
 /-- In a field, the notion of primitive polynomials is degenerate. -/
 @[simp]
 theorem isPrimitive_iff_ne_zero {F : Type*} [Field F] (p : F[X]) : p.IsPrimitive ↔ p ≠ 0 :=

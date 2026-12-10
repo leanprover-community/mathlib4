@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.PolynomialIrred.MulMod
 public import Mathlib.Tactic.Primality
 
-import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Data.List.GetD
 import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Extension
@@ -19,13 +18,33 @@ import Mathlib.FieldTheory.Finite.Extension
 /-!
 # Rabin certificates for the irreducibility of integer polynomials
 
-A monic `f : ℤ[X]` of degree `n` is irreducible if Rabin's test shows it irreducible modulo a prime
-`p`, by checking that `f` divides `X ^ p ^ n - X` and is coprime to `X ^ p ^ m - X` modulo `p` for
-every proper divisor `m` of `n`. `proveRabin` proves these facts for one `m` after another, each
-power `X ^ p ^ (m + 1)` from the one before it, and `RabinHelper.irreducible` concludes.
+A primitive `f : ℤ[X]` of degree `n` is irreducible if Rabin's test shows it irreducible modulo a
+prime `p` that does not divide its leading coefficient, by checking that `f` divides
+`X ^ p ^ n - X` and is coprime to `X ^ p ^ m - X` modulo `p` for every proper divisor `m` of `n`.
+`proveRabin` proves these facts for one `m` after another, each power `X ^ p ^ (m + 1)` from the
+one before it, and `RabinHelper.irreducible` concludes.
 -/
 
 open Polynomial
+
+namespace Mathlib.Tactic.PolynomialIrred
+
+/-- The polynomial with coefficients `f` is primitive when the gcd of `f` is `1`. -/
+theorem isPrimitive_ofCoeffList {f : List ℤ} (h : f.foldr (fun a d ↦ Int.gcd a d) 0 = 1) :
+    (ofCoeffList f).IsPrimitive := by
+  intro r hr
+  have hmem (a : ℤ) (ha : a ∈ f) : r ∣ a := by
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
+    have := (C_dvd_iff_dvd_coeff r _).mp hr i
+    rwa [coeff_ofCoeffList, List.getD_eq_getElem _ _ hi] at this
+  have key (l : List ℤ) (hl : ∀ a ∈ l, r ∣ a) :
+      r ∣ ((l.foldr (fun a d ↦ Int.gcd a d) 0 : ℕ) : ℤ) := by
+    induction l with
+    | nil => simp
+    | cons a l ih => exact Int.dvd_coe_gcd (hl a (by simp)) (ih fun b hb ↦ hl b (by simp [hb]))
+  exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
+
+end Mathlib.Tactic.PolynomialIrred
 
 public section
 
@@ -53,18 +72,23 @@ theorem RabinHelper.add_one (hm : RabinHelper p f n m g)
   · exact hm.pow_eq ▸ hu hjn
 
 theorem RabinHelper.irreducible (h : RabinHelper p f n n g) (hp : p.Prime)
-    (hf : f.getD n 0 = 1) (hn : f.length = n + 1) (hn0 : n ≠ 0)
+    (hprim : f.foldr (fun a d ↦ Int.gcd a d) 0 = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
+    (hn : f.length = n + 1) (hn0 : n ≠ 0)
     (hg : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f [0, 1]) :
     Irreducible (ofCoeffList f) := by
   have := Fact.mk hp
-  have hc : (ofCoeffList f).coeff n = 1 := by rw [coeff_ofCoeffList, hf]
-  have hle : (ofCoeffList f).natDegree ≤ n :=
-    natDegree_le_iff_coeff_eq_zero.mpr fun m hm ↦ by
+  have hc : Int.castRingHom (ZMod p) ((ofCoeffList f).coeff n) ≠ 0 := by
+    rwa [coeff_ofCoeffList, eq_intCast, Ne, ZMod.intCast_zmod_eq_zero_iff_dvd, Int.natCast_dvd,
+      Nat.dvd_iff_mod_eq_zero]
+  have hnat : (ofCoeffList f).natDegree = n := by
+    refine natDegree_eq_of_le_of_coeff_ne_zero ?_ fun h0 ↦ hc (by rw [h0, map_zero])
+    exact natDegree_le_iff_coeff_eq_zero.mpr fun m hm ↦ by
       rw [coeff_ofCoeffList, List.getD_eq_default _ _ (by lia)]
-  have hmonic : (ofCoeffList f).Monic := monic_of_natDegree_le_of_coeff_eq_one n hle hc
+  have hφ : Int.castRingHom (ZMod p) (ofCoeffList f).leadingCoeff ≠ 0 := by rwa [leadingCoeff, hnat]
   have hdeg : ((ofCoeffList f).map (Int.castRingHom (ZMod p))).natDegree = n := by
-    rw [hmonic.natDegree_map, natDegree_eq_of_le_of_coeff_ne_zero hle (hc ▸ one_ne_zero)]
-  refine hmonic.irreducible_of_irreducible_map (Int.castRingHom (ZMod p)) _ ?_
+    rw [natDegree_map_of_leadingCoeff_ne_zero _ hφ, hnat]
+  refine (isPrimitive_ofCoeffList hprim).irreducible_of_irreducible_map_of_leadingCoeff_ne_zero
+    hφ ?_
   rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, Nat.card_zmod, hdeg]
   refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦ ?_⟩
   · rw [adjoinRootMk_one, mul_one] at hg
@@ -112,14 +136,15 @@ partial def proveRabinHelper {p : ℕ} [Fact p.Prime] (b : ℕ) (f : List (ZMod 
   let ⟨g', hg⟩ := provePow b f fQ hp g p
   proveRabinHelper b f fQ hp n (m + 1) g' q(($hm).add_one $hg $hu)
 
-/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when the
-polynomial is not irreducible modulo `p`). -/
+/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when `p`
+divides the leading coefficient or the polynomial is not irreducible modulo `p`). -/
 def proveRabin (p : ℕ) (l : List ℤ) : MetaM (Option Q(Irreducible (ofCoeffList $l))) := do
   if hprime : p.Prime then
     have := Fact.mk hprime
     let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
-    unless l.getLastD 0 == 1 do throwError "the polynomial is not monic"
     unless 2 ≤ l.length do throwError "the polynomial is constant"
+    unless l.foldr (fun a d ↦ Int.gcd a d) 0 == 1 do throwError "the polynomial is not primitive"
+    if (l.getLastD 0).natAbs % p == 0 then return none
     -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
     have lQ : Q(List ℤ) := toExpr l
     let f : List (ZMod p) := l.map Int.cast
@@ -132,10 +157,12 @@ def proveRabin (p : ℕ) (l : List ℤ) : MetaM (Option Q(Irreducible (ofCoeffLi
     let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
     unless rem.isEmpty do return none
     have hg := certifyMul b f lQ hp0 g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
-    have hf : Q(List.getD $lQ $n 0 = 1) := (q(Eq.refl (1 : ℤ)) : Expr)
+    have hprim : Q(List.foldr (fun a d ↦ Int.gcd a d) 0 $lQ = 1) := (q(Eq.refl 1) : Expr)
+    let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
     have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
     let hn0 ← mkDecideProofQ q($n ≠ 0)
-    have pf : Q(Irreducible (ofCoeffList $l)) := (q(($h).irreducible $hp $hf $hn $hn0 $hg) : Expr)
+    have pf : Q(Irreducible (ofCoeffList $l)) :=
+      (q(($h).irreducible $hp $hprim $hlc $hn $hn0 $hg) : Expr)
     return some pf
   else throwError "{p} is not prime"
 
