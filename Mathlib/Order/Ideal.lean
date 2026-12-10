@@ -181,10 +181,12 @@ theorem isProper_of_notMem {I : Ideal P} {p : P} (notMem : p ∉ I) : IsProper I
     rw [← hp] at this
     exact notMem this⟩
 
-/-- An ideal is maximal if it is maximal in the collection of proper ideals.
+/--
+An ideal is maximal if it is maximal in the collection of proper ideals.
 
 Note that `IsCoatom` is less general because ideals only have a top element when `P` is directed
-and nonempty. -/
+and nonempty.
+-/
 @[mk_iff]
 class IsMaximal (I : Ideal P) : Prop extends IsProper I where
   /-- This ideal is maximal in the collection of proper ideals. -/

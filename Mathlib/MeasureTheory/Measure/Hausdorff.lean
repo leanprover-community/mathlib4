@@ -1078,9 +1078,11 @@ section RealAffine
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace P]
 variable [MetricSpace P] [NormedAddTorsor E P] [BorelSpace P]
 
-/-- Mapping a set of reals along a line segment scales the measure by the length of a segment.
+/--
+Mapping a set of reals along a line segment scales the measure by the length of a segment.
 
-This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`. -/
+This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`.
+-/
 theorem hausdorffMeasure_lineMap_image (x y : P) (s : Set ℝ) :
     μH[1] (AffineMap.lineMap x y '' s) = nnDist x y • μH[1] s := by
   suffices μH[1] (IsometryEquiv.vaddConst x '' (· • (y -ᵥ x)) '' s) = nnDist x y • μH[1] s by

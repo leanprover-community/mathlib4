@@ -56,9 +56,11 @@ lemma ArithmeticFunction.toArithmeticFunction_eq_self {R : Type*} [Zero R]
   ext n
   simp +contextual [toArithmeticFunction]
 
-/-- Dirichlet convolution of two sequences.
+/--
+Dirichlet convolution of two sequences.
 
-We define this in terms of the already existing definition for arithmetic functions. -/
+We define this in terms of the already existing definition for arithmetic functions.
+-/
 noncomputable def LSeries.convolution {R : Type*} [Semiring R] (f g : ℕ → R) : ℕ → R :=
   ⇑(toArithmeticFunction f * toArithmeticFunction g)
 

@@ -39,7 +39,8 @@ namespace List
 
 variable {M : Type*} [Zero M] (l : List M) [DecidablePred (getD l · 0 ≠ 0)] (n : ℕ)
 
-/-- Indexing into a `l : List M`, as a finitely-supported function,
+/--
+Indexing into a `l : List M`, as a finitely-supported function,
 where the support are all the indices within the length of the list
 that index to a non-zero value. Indices beyond the end of the list are sent to 0.
 

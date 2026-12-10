@@ -34,7 +34,8 @@ namespace Finset
 
 section Decidable
 
-/-- `LocallyFiniteOrder` instance for `Finset α`.
+/--
+`LocallyFiniteOrder` instance for `Finset α`.
 
 We provide an optimized definition for `Finset.Icc (s : Finset α) t`,
 then define the other intervals based on `Icc`.

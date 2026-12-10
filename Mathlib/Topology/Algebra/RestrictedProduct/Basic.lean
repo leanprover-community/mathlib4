@@ -74,7 +74,8 @@ of all `x : Π i, R i` such that `x j ∈ A j` for all but finitely many `j`. We
 by `Πʳ i, [R i, A i]`.
 
 Similarly, if `S` is a principal filter, the restricted product `Πʳ i, [R i, A i]_[𝓟 s]`
-is the set of all `x : Π i, R i` such that `∀ j ∈ S, x j ∈ A j`. -/
+is the set of all `x : Π i, R i` such that `∀ j ∈ S, x j ∈ A j`.
+-/
 def RestrictedProduct (𝓕 : Filter ι) : Type _ := {x : Π i, R i // ∀ᶠ i in 𝓕, x i ∈ A i}
 
 open Batteries.ExtendedBinder

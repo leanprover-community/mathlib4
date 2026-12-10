@@ -378,10 +378,12 @@ theorem finite_edgeSet (p : G.Walk v w) : p.edgeSet.Finite :=
 def fintypeEdgeSet [DecidableEq V] (p : G.Walk v w) : Fintype p.edgeSet :=
   List.Subtype.fintype p.edges
 
-/-- Predicate for the empty walk.
+/--
+Predicate for the empty walk.
 
 Solves the dependent type problem where `p = G.Walk.nil` typechecks
-only if `p` has defeq endpoints. -/
+only if `p` has defeq endpoints.
+-/
 inductive Nil : {v w : V} → G.Walk v w → Prop
   | nil {u : V} : Nil (nil : G.Walk u u)
 

@@ -150,11 +150,13 @@ end auxiliaryDefs
 open ComplexOrder
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- The ⋆-algebra equivalence version of
+/--
+The ⋆-algebra equivalence version of
 `ContinuousAlgEquiv.eq_continuousLinearEquivConjContinuousAlgEquiv`.
 
 TODO: remove the hypothesis `Continuous f`, as star-algebra equivalences between endomorphisms are
-automatically continuous. -/
+automatically continuous.
+-/
 public theorem StarAlgEquiv.eq_linearIsometryEquivConjStarAlgEquiv
     (f : (V →L[𝕜] V) ≃⋆ₐ[𝕜] (W →L[𝕜] W)) (hf : Continuous f) :
     ∃ U : V ≃ₗᵢ[𝕜] W, f = U.conjStarAlgEquiv := by

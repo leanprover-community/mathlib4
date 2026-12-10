@@ -100,7 +100,8 @@ scoped[ComplexInnerProductSpace] notation "⟪" x ", " y "⟫" => inner ℂ x y
 
 end Notations
 
-/-- A (pre) inner product space is a vector space with an additional operation called inner product.
+/--
+A (pre) inner product space is a vector space with an additional operation called inner product.
 The (semi)norm could be derived from the inner product, instead we require the existence of a
 seminorm and the fact that `‖x‖^2 = re ⟪x, x⟫` to be able to put instances on `𝕂` or product spaces.
 

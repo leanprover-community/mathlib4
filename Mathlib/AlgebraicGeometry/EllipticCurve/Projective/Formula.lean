@@ -492,10 +492,12 @@ lemma isUnit_addU_of_Y_ne {P Q : Fin 3 → F} (hPz : P z ≠ 0) (hQz : Q z ≠ 0
   (addU_ne_zero_of_Y_ne hPz hQz hy).isUnit
 
 variable (W') in
-/-- The `Z`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `Z`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addZ (P Q : Fin 3 → R) : R :=
   -3 * P x ^ 2 * Q x * Q z + 3 * P x * Q x ^ 2 * P z + P y ^ 2 * Q z ^ 2 - Q y ^ 2 * P z ^ 2
     + W'.a₁ * P x * P y * Q z ^ 2 - W'.a₁ * Q x * Q y * P z ^ 2 - W'.a₂ * P x ^ 2 * Q z ^ 2
@@ -550,10 +552,12 @@ private lemma toAffine_slope_of_ne [DecidableEq F] {P Q : Fin 3 → F} (hPz : P 
   simp [field, Affine.slope_of_X_ne <| by rwa [ne_eq, ← X_eq_iff hPz hQz]]
 
 variable (W') in
-/-- The `X`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `X`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addX (P Q : Fin 3 → R) : R :=
   -P x * Q y ^ 2 * P z + Q x * P y ^ 2 * Q z - 2 * P x * P y * Q y * Q z + 2 * Q x * P y * Q y * P z
     - W'.a₁ * P x ^ 2 * Q y * Q z + W'.a₁ * Q x ^ 2 * P y * P z + W'.a₂ * P x ^ 2 * Q x * Q z
@@ -619,10 +623,12 @@ lemma addX_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P) 
     toAffine_addX_of_ne hPz hQz <| sub_ne_zero.mpr hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `-(P + Q)` for two distinct projective point
+/--
+The `Y`-coordinate of a representative of `-(P + Q)` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def negAddY (P Q : Fin 3 → R) : R :=
   -3 * P x ^ 2 * Q x * Q y + 3 * P x * Q x ^ 2 * P y - P y ^ 2 * Q y * Q z + P y * Q y ^ 2 * P z
     + W'.a₁ * P x * Q y ^ 2 * P z - W'.a₁ * Q x * P y ^ 2 * Q z - W'.a₂ * P x ^ 2 * Q y * Q z
@@ -699,10 +705,12 @@ lemma negAddY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation 
     toAffine_negAddY_of_ne hPz hQz <| sub_ne_zero.mpr hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `Y`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addY (P Q : Fin 3 → R) : R :=
   W'.negY ![W'.addX P Q, W'.negAddY P Q, W'.addZ P Q]
 
@@ -750,10 +758,12 @@ lemma addY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P) 
     negAddY_of_Z_ne_zero hP hQ hPz hQz hx, Affine.addY]
 
 variable (W') in
-/-- The coordinates of a representative of `P + Q` for two distinct projective point representatives
+/--
+The coordinates of a representative of `P + Q` for two distinct projective point representatives
 `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`.
+-/
 noncomputable def addXYZ (P Q : Fin 3 → R) : Fin 3 → R :=
   ![W'.addX P Q, W'.addY P Q, W'.addZ P Q]
 

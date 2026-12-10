@@ -64,7 +64,8 @@ theorem charP_zmod : CharP (TruncatedWittVector p n (ZMod p)) (p ^ n) :=
 
 attribute [local instance] charP_zmod
 
-/-- The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
+/--
+The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
 
 This isomorphism exists, because `TruncatedWittVector p n (ZMod p)` is a finite ring
 with characteristic and cardinality `p^n`.

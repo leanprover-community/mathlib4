@@ -428,7 +428,8 @@ theorem iSup_edist_ne_top_aux {ι : Type*} [Finite ι] {α : ι → Type*}
   simp only [edist, PseudoMetricSpace.edist_dist, ENNReal.ofReal_eq_coe_nnreal dist_nonneg]
   exact mod_cast hM i
 
-/-- Endowing the space `PiLp p α` with the `L^p` pseudometric structure. This definition is not
+/--
+Endowing the space `PiLp p α` with the `L^p` pseudometric structure. This definition is not
 satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal
@@ -930,10 +931,12 @@ section piLpCongrRight
 variable {β}
 
 variable (p) in
-/-- A family of linearly isometric equivalences in the codomain induces an isometric equivalence
+/--
+A family of linearly isometric equivalences in the codomain induces an isometric equivalence
 between Pi types with the Lp norm.
 
-This is the isometry version of `LinearEquiv.piCongrRight`. -/
+This is the isometry version of `LinearEquiv.piCongrRight`.
+-/
 protected def _root_.LinearIsometryEquiv.piLpCongrRight (e : ∀ i, α i ≃ₗᵢ[𝕜] β i) :
     PiLp p α ≃ₗᵢ[𝕜] PiLp p β where
   toLinearEquiv :=

@@ -145,10 +145,12 @@ end Semiring
 section CommSemiring
 variable [CommSemiring R] [StarRing R] {A : Matrix n n R}
 
-/-- The transpose of a Hadamard matrix is Hadamard.
+/--
+The transpose of a Hadamard matrix is Hadamard.
 
 Unlike `IsHadamard.conjTranspose` this requires commutativity: over a noncommutative ring the
-transpose of a Hadamard matrix need not be Hadamard. -/
+transpose of a Hadamard matrix need not be Hadamard.
+-/
 theorem IsHadamard.transpose (hA : A.IsHadamard) : Aᵀ.IsHadamard where
   apply_mem i j := hA.apply_mem j i
   mul_conjTranspose := by

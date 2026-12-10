@@ -328,7 +328,8 @@ end Flip
 
 end PullbackCone
 
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 pullbacks. Given `F : WalkingCospan ⥤ C`, which is really the same as
 `cospan (F.map inl) (F.map inr)`, and a pullback cone on `F.map inl` and `F.map inr`, we
 get a cone on `F`.

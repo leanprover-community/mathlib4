@@ -211,9 +211,11 @@ lemma toLinearMap_id : (id ρ).toLinearMap = LinearMap.id := rfl
 @[simp high] lemma id_apply (v : V) : id ρ v = v := rfl
 
 variable {ρ σ τ} in
-/-- Composition of intertwining maps.
+/--
+Composition of intertwining maps.
 
-A convenience variant of `IntertwiningMap.llcomp` for use in dot notation. -/
+A convenience variant of `IntertwiningMap.llcomp` for use in dot notation.
+-/
 def comp (f : IntertwiningMap σ τ) (g : IntertwiningMap ρ σ) : IntertwiningMap ρ τ where
   __ := f.toLinearMap ∘ₗ g.toLinearMap
   isIntertwining' := by simp [LinearMap.comp_assoc, g.isIntertwining', f.isIntertwining_assoc]

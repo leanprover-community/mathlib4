@@ -152,12 +152,14 @@ theorem eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right {f f' : ℝ → E}
 
 variable {v : ℝ → E → E} {s : ℝ → Set E} {K : ℝ≥0} {f g f' g' : ℝ → E} {a b : ℝ} {εf εg δ : ℝ}
 
-/-- If `f` and `g` are two approximate solutions of the same ODE, then the distance between them
+/--
+If `f` and `g` are two approximate solutions of the same ODE, then the distance between them
 can't grow faster than exponentially. This is a simple corollary of Grönwall's inequality, and some
 people call this Grönwall's inequality too.
 
 This version assumes all inequalities to be true in some time-dependent set `s t`,
-and assumes that the solutions never leave this set. -/
+and assumes that the solutions never leave this set.
+-/
 theorem dist_le_of_approx_trajectories_ODE_of_mem
     (hv : ∀ t ∈ Ico a b, LipschitzOnWith K (v t) (s t))
     (hf : ContinuousOn f (Icc a b))
@@ -179,11 +181,13 @@ theorem dist_le_of_approx_trajectories_ODE_of_mem
   have := (hv t ht).dist_le_mul _ (hfs t ht) _ (hgs t ht)
   grind [dist_eq_norm]
 
-/-- If `f` and `g` are two approximate solutions of the same ODE, then the distance between them
+/--
+If `f` and `g` are two approximate solutions of the same ODE, then the distance between them
 can't grow faster than exponentially. This is a simple corollary of Grönwall's inequality, and some
 people call this Grönwall's inequality too.
 
-This version assumes all inequalities to be true in the whole space. -/
+This version assumes all inequalities to be true in the whole space.
+-/
 theorem dist_le_of_approx_trajectories_ODE
     (hv : ∀ t, LipschitzWith K (v t))
     (hf : ContinuousOn f (Icc a b))
@@ -198,12 +202,14 @@ theorem dist_le_of_approx_trajectories_ODE
   dist_le_of_approx_trajectories_ODE_of_mem (fun t _ => (hv t).lipschitzOnWith) hf hf'
     f_bound hfs hg hg' g_bound (fun _ _ => trivial) ha
 
-/-- If `f` and `g` are two exact solutions of the same ODE, then the distance between them
+/--
+If `f` and `g` are two exact solutions of the same ODE, then the distance between them
 can't grow faster than exponentially. This is a simple corollary of Grönwall's inequality, and some
 people call this Grönwall's inequality too.
 
 This version assumes all inequalities to be true in some time-dependent set `s t`,
-and assumes that the solutions never leave this set. -/
+and assumes that the solutions never leave this set.
+-/
 theorem dist_le_of_trajectories_ODE_of_mem
     (hv : ∀ t ∈ Ico a b, LipschitzOnWith K (v t) (s t))
     (hf : ContinuousOn f (Icc a b))
@@ -219,11 +225,13 @@ theorem dist_le_of_trajectories_ODE_of_mem
     dist_le_of_approx_trajectories_ODE_of_mem hv hf hf' f_bound hfs hg hg' g_bound hgs ha t ht
   rwa [zero_add, gronwallBound_ε0] at this
 
-/-- If `f` and `g` are two exact solutions of the same ODE, then the distance between them
+/--
+If `f` and `g` are two exact solutions of the same ODE, then the distance between them
 can't grow faster than exponentially. This is a simple corollary of Grönwall's inequality, and some
 people call this Grönwall's inequality too.
 
-This version assumes all inequalities to be true in the whole space. -/
+This version assumes all inequalities to be true in the whole space.
+-/
 theorem dist_le_of_trajectories_ODE
     (hv : ∀ t, LipschitzWith K (v t))
     (hf : ContinuousOn f (Icc a b))

@@ -94,7 +94,8 @@ theorem commute_transvections_iff_of_basis
   intro j _
   simp [Subring.smul_def, h_allEq i j, hcomm j]
 
-/-- Over a domain, an endomorphism `f` of a free module `V`
+/--
+Over a domain, an endomorphism `f` of a free module `V`
 of rank ≠ 1 such that `f v` and `v` are collinear, for all `v : V`,
 consists of homotheties with central ratio.
 
@@ -182,7 +183,8 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
   apply b.ext
   simpa [Subring.smul_def] using feq i
 
-/-- Over a domain `R`, an endomorphism `f` of a free module `V`
+/--
+Over a domain `R`, an endomorphism `f` of a free module `V`
 of rank ≠ 1 such that `f v` and `v` are collinear, for all `v : V`,
 consists of homotheties with central ratio.
 

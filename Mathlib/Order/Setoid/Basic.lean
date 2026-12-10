@@ -412,10 +412,12 @@ def quotientKerEquivOfRightInverse (g : β → α) (hf : Function.RightInverse g
   left_inv a := Quotient.inductionOn a fun a => Quotient.sound' <| hf (f a)
   right_inv := hf
 
-/-- The quotient of α by the kernel of a surjective function f bijects with f's codomain.
+/--
+The quotient of α by the kernel of a surjective function f bijects with f's codomain.
 
 If a specific right-inverse of `f` is known, `Setoid.quotientKerEquivOfRightInverse` can be
-definitionally more useful. -/
+definitionally more useful.
+-/
 noncomputable def quotientKerEquivOfSurjective (hf : Surjective f) : Quotient (ker f) ≃ β :=
   quotientKerEquivOfRightInverse _ (Function.surjInv hf) (rightInverse_surjInv hf)
 

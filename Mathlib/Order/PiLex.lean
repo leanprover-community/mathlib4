@@ -43,11 +43,13 @@ variable {ι : Type*} {β : ι → Type*} (r : ι → ι → Prop) (s : ∀ {i},
 
 namespace Pi
 
-/-- The lexicographic relation on `Π i : ι, β i`, where `ι` is ordered by `r`,
+/--
+The lexicographic relation on `Π i : ι, β i`, where `ι` is ordered by `r`,
 and each `β i` is ordered by `s`.
 
 The `<` relation on `Lex (∀ i, β i)` is `Pi.Lex (· < ·) (· < ·)`, while the `<` relation on
-`Colex (∀ i, β i)` is `Pi.Lex (· > ·) (· < ·)`. -/
+`Colex (∀ i, β i)` is `Pi.Lex (· > ·) (· < ·)`.
+-/
 protected def Lex (x y : ∀ i, β i) : Prop :=
   ∃ i, (∀ j, r j i → x j = y j) ∧ s (x i) (y i)
 

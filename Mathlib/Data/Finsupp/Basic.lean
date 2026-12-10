@@ -176,10 +176,12 @@ theorem prod_equivMapDomain [CommMonoid N] (f : α ≃ β) (l : α →₀ M) (g 
     prod (equivMapDomain f l) g = prod l (fun a m => g (f a) m) := by
   simp [prod, equivMapDomain]
 
-/-- Given `f : α ≃ β`, the finitely supported function spaces are also in bijection:
+/--
+Given `f : α ≃ β`, the finitely supported function spaces are also in bijection:
 `(α →₀ M) ≃ (β →₀ M)`.
 
-This is the finitely-supported version of `Equiv.piCongrLeft`. -/
+This is the finitely-supported version of `Equiv.piCongrLeft`.
+-/
 def equivCongrLeft (f : α ≃ β) : (α →₀ M) ≃ (β →₀ M) := by
   refine ⟨equivMapDomain f, equivMapDomain f.symm, fun f => ?_, fun f => ?_⟩ <;> ext x <;>
     simp only [equivMapDomain_apply, Equiv.symm_symm, Equiv.symm_apply_apply,
@@ -1102,9 +1104,11 @@ lemma sumElim_add [AddZeroClass M] (a b : α →₀ M) (c d : β →₀ M) :
     (a + b).sumElim (c + d) = a.sumElim c + b.sumElim d := by
   ext (_ | _) <;> simp
 
-/-- The equivalence between `(α ⊕ β) →₀ γ` and `(α →₀ γ) × (β →₀ γ)`.
+/--
+The equivalence between `(α ⊕ β) →₀ γ` and `(α →₀ γ) × (β →₀ γ)`.
 
-This is the `Finsupp` version of `Equiv.sum_arrow_equiv_prod_arrow`. -/
+This is the `Finsupp` version of `Equiv.sum_arrow_equiv_prod_arrow`.
+-/
 @[simps apply symm_apply]
 def sumFinsuppEquivProdFinsupp {α β γ : Type*} [Zero γ] : (α ⊕ β →₀ γ) ≃ (α →₀ γ) × (β →₀ γ) where
   toFun f :=
@@ -1134,9 +1138,11 @@ theorem sumFinsuppEquivProdFinsupp_symm_inr {α β γ : Type*} [Zero γ] (fg : (
 
 variable [AddMonoid M]
 
-/-- The additive equivalence between `(α ⊕ β) →₀ M` and `(α →₀ M) × (β →₀ M)`.
+/--
+The additive equivalence between `(α ⊕ β) →₀ M` and `(α →₀ M) × (β →₀ M)`.
 
-This is the `Finsupp` version of `Equiv.sum_arrow_equiv_prod_arrow`. -/
+This is the `Finsupp` version of `Equiv.sum_arrow_equiv_prod_arrow`.
+-/
 @[simps! apply symm_apply]
 def sumFinsuppAddEquivProdFinsupp {α β : Type*} : (α ⊕ β →₀ M) ≃+ (α →₀ M) × (β →₀ M) :=
   { sumFinsuppEquivProdFinsupp with
@@ -1265,10 +1271,12 @@ the type of finitely supported functions from `s`. -/
     (restrictSupportEquiv s M).symm (single a x) = single (a : α) x := by
   classical simp
 
-/-- Given `AddCommMonoid M` and `e : α ≃ β`, `domCongr e` is the corresponding `Equiv` between
+/--
+Given `AddCommMonoid M` and `e : α ≃ β`, `domCongr e` is the corresponding `Equiv` between
 `α →₀ M` and `β →₀ M`.
 
-This is `Finsupp.equivCongrLeft` as an `AddEquiv`. -/
+This is `Finsupp.equivCongrLeft` as an `AddEquiv`.
+-/
 @[simps apply]
 protected def domCongr [AddCommMonoid M] (e : α ≃ β) : (α →₀ M) ≃+ (β →₀ M) where
   toFun := equivMapDomain e
@@ -1361,10 +1369,12 @@ theorem sigma_sum [AddCommMonoid N] (f : (Σ i : ι, αs i) → M → N) :
 variable {η : Type*} [Fintype η] {ιs : η → Type*} [Zero α]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- On a `Fintype η`, `Finsupp.split` is an equivalence between `(Σ (j : η), ιs j) →₀ α`
+/--
+On a `Fintype η`, `Finsupp.split` is an equivalence between `(Σ (j : η), ιs j) →₀ α`
 and `Π j, (ιs j →₀ α)`.
 
-This is the `Finsupp` version of `Equiv.Pi_curry`. -/
+This is the `Finsupp` version of `Equiv.Pi_curry`.
+-/
 noncomputable def sigmaFinsuppEquivPiFinsupp : ((Σ j, ιs j) →₀ α) ≃ ∀ j, ιs j →₀ α where
   toFun := split
   invFun f :=
@@ -1382,7 +1392,8 @@ theorem sigmaFinsuppEquivPiFinsupp_apply (f : (Σ j, ιs j) →₀ α) (j i) :
     sigmaFinsuppEquivPiFinsupp f j i = f ⟨j, i⟩ :=
   rfl
 
-/-- On a `Fintype η`, `Finsupp.split` is an additive equivalence between
+/--
+On a `Fintype η`, `Finsupp.split` is an additive equivalence between
 `(Σ (j : η), ιs j) →₀ α` and `Π j, (ιs j →₀ α)`.
 
 This is the `AddEquiv` version of `Finsupp.sigmaFinsuppEquivPiFinsupp`.

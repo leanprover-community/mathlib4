@@ -75,15 +75,19 @@ protected theorem zero : padicNorm p 0 = 0 := by simp [padicNorm]
 /-- The `p`-adic norm of `1` is `1`. -/
 protected theorem one : padicNorm p 1 = 1 := by simp [padicNorm]
 
-/-- The `p`-adic norm of `p` is `p⁻¹` if `p > 1`.
+/--
+The `p`-adic norm of `p` is `p⁻¹` if `p > 1`.
 
-See also `padicNorm.padicNorm_p_of_prime` for a version assuming `p` is prime. -/
+See also `padicNorm.padicNorm_p_of_prime` for a version assuming `p` is prime.
+-/
 theorem padicNorm_p (hp : 1 < p) : padicNorm p p = (p : ℚ)⁻¹ := by
   simp [padicNorm, (pos_of_gt hp).ne', Nat.multiplicity_self hp]
 
-/-- The `p`-adic norm of `p` is `p⁻¹` if `p` is prime.
+/--
+The `p`-adic norm of `p` is `p⁻¹` if `p` is prime.
 
-See also `padicNorm.padicNorm_p` for a version assuming `1 < p`. -/
+See also `padicNorm.padicNorm_p` for a version assuming `1 < p`.
+-/
 @[simp]
 theorem padicNorm_p_of_prime [Fact p.Prime] : padicNorm p p = (p : ℚ)⁻¹ :=
   padicNorm_p <| Nat.Prime.one_lt Fact.out
@@ -95,16 +99,20 @@ theorem padicNorm_of_prime_of_ne {q : ℕ} [p_prime : Fact p.Prime] [q_prime : F
   rw [padicNorm, p]
   simp [q_prime.out.ne_zero]
 
-/-- The `p`-adic norm of `p` is less than `1` if `1 < p`.
+/--
+The `p`-adic norm of `p` is less than `1` if `1 < p`.
 
-See also `padicNorm.padicNorm_p_lt_one_of_prime` for a version assuming `p` is prime. -/
+See also `padicNorm.padicNorm_p_lt_one_of_prime` for a version assuming `p` is prime.
+-/
 theorem padicNorm_p_lt_one (hp : 1 < p) : padicNorm p p < 1 := by
   rw [padicNorm_p hp, inv_lt_one_iff₀]
   exact mod_cast Or.inr hp
 
-/-- The `p`-adic norm of `p` is less than `1` if `p` is prime.
+/--
+The `p`-adic norm of `p` is less than `1` if `p` is prime.
 
-See also `padicNorm.padicNorm_p_lt_one` for a version assuming `1 < p`. -/
+See also `padicNorm.padicNorm_p_lt_one` for a version assuming `1 < p`.
+-/
 theorem padicNorm_p_lt_one_of_prime [Fact p.Prime] : padicNorm p p < 1 :=
   padicNorm_p_lt_one <| Nat.Prime.one_lt Fact.out
 

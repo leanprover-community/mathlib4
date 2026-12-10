@@ -149,11 +149,13 @@ open LieModule hiding IsNilpotent
 
 variable (R L)
 
-/-- A Lie algebra `L` is said to be Engelian if a sufficient condition for any `L`-Lie module `M` to
+/--
+A Lie algebra `L` is said to be Engelian if a sufficient condition for any `L`-Lie module `M` to
 be nilpotent is that the image of the map `L → End(M)` consists of nilpotent elements.
 
 Engel's theorem `LieAlgebra.isEngelian_of_isNoetherian` states that any Noetherian Lie algebra is
-Engelian. -/
+Engelian.
+-/
 def LieAlgebra.IsEngelian : Prop :=
   ∀ (M : Type u₄) [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M],
     (∀ x : L, IsNilpotent (toEnd R L M x)) → LieModule.IsNilpotent L M
@@ -255,9 +257,11 @@ theorem LieAlgebra.isEngelian_of_isNoetherian [IsNoetherian R L] : LieAlgebra.Is
   obtain rfl : K = ⊤ := by grind
   exact hK₁
 
-/-- Engel's theorem.
+/--
+Engel's theorem.
 
-See also `LieModule.isNilpotent_iff_forall'` which assumes that `M` is Noetherian instead of `L`. -/
+See also `LieModule.isNilpotent_iff_forall'` which assumes that `M` is Noetherian instead of `L`.
+-/
 theorem LieModule.isNilpotent_iff_forall [IsNoetherian R L] :
     LieModule.IsNilpotent L M ↔ ∀ x, _root_.IsNilpotent <| toEnd R L M x :=
   ⟨fun _ ↦ isNilpotent_toEnd_of_isNilpotent R L M,

@@ -568,11 +568,13 @@ theorem dvd_mul_gcd_of_dvd_mul [GCDMonoid α] {m n k : α} (H : k ∣ m * n) : k
 theorem dvd_mul_gcd_iff_dvd_mul [GCDMonoid α] {m n k : α} : k ∣ m * gcd k n ↔ k ∣ m * n :=
   ⟨fun h => h.trans (mul_dvd_mul dvd_rfl (gcd_dvd_right k n)), dvd_mul_gcd_of_dvd_mul⟩
 
-/-- Represent a divisor of `m * n` as a product of a divisor of `m` and a divisor of `n`.
+/--
+Represent a divisor of `m * n` as a product of a divisor of `m` and a divisor of `n`.
 
 Note: In general, this representation is highly non-unique.
 
-See `Nat.dvdProdDvdOfDvdProd` for a constructive version on `ℕ`. -/
+See `Nat.dvdProdDvdOfDvdProd` for a constructive version on `ℕ`.
+-/
 instance [h : IsGCDMonoid α] : DecompositionMonoid α where
   primal k m n H := by
     cases h

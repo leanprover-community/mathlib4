@@ -210,7 +210,8 @@ def boundConfig : Aesop.Options := {
 
 end Mathlib.Tactic.Bound
 
-/-- `bound` tactic for proving inequalities via straightforward recursion on expression structure.
+/--
+`bound` tactic for proving inequalities via straightforward recursion on expression structure.
 
 An example use case is
 

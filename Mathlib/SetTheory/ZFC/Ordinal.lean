@@ -294,9 +294,11 @@ theorem rank_toPSet (o : Ordinal) : o.toPSet.rank = o := by
 termination_by o
 decreasing_by rename_i x; exact x.property
 
-/-- The von Neumann ordinal corresponding to a given `Ordinal`, as a `ZFSet`.
+/--
+The von Neumann ordinal corresponding to a given `Ordinal`, as a `ZFSet`.
 
-The elements of `o.toZFSet` are all `a.toZFSet` with `a < o`. -/
+The elements of `o.toZFSet` are all `a.toZFSet` with `a < o`.
+-/
 noncomputable def toZFSet (o : Ordinal.{u}) : ZFSet.{u} :=
   .mk o.toPSet
 

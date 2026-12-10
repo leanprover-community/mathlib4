@@ -147,10 +147,12 @@ theorem _root_.ContinuousLinearMap.isTopCompl_of_proj {f : M →L[R] p} (hf : �
 section projectionOnto
 
 variable (p q) in
-/-- If `h : IsTopCompl p q`, `h.projectionOnto` is the continuous linear projection `M →L[R] p`
+/--
+If `h : IsTopCompl p q`, `h.projectionOnto` is the continuous linear projection `M →L[R] p`
 along `q`. This is the continuous version of `Submodule.linearProjOfIsCompl`.
 
-See also `Submodule.IsTopCompl.projection` for the same projection as an element of `M →L[R] M`. -/
+See also `Submodule.IsTopCompl.projection` for the same projection as an element of `M →L[R] M`.
+-/
 noncomputable def projectionOntoL (h : IsTopCompl p q) : M →L[R] p :=
   ⟨p.projectionOnto q h.isCompl, h.continuous_projectionOnto⟩
 
@@ -204,11 +206,13 @@ end projectionOnto
 section projection
 
 variable (p q) in
-/-- If `h : IsTopCompl p q`, `h.projection` is the continuous linear projection `M →L[R] M` onto
+/--
+If `h : IsTopCompl p q`, `h.projection` is the continuous linear projection `M →L[R] M` onto
 `p` along `q`. This is the continuous version of `Submodule.IsCompl.projection`.
 
 See also `Submodule.IsTopCompl.projectionOnto` for the same projection as an element of
-`M →L[R] p`. -/
+`M →L[R] p`.
+-/
 noncomputable def projectionL (h : IsTopCompl p q) : M →L[R] M :=
   p.subtypeL ∘L p.projectionOntoL q h
 
@@ -382,12 +386,14 @@ theorem _root_.ContinuousLinearMap.closedComplemented_ker_of_rightInverse [Conti
   f₂.isTopCompl_range_ker_of_leftInverse f₁ h.leftInverse |>.symm.closedComplemented
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- If `p` is a closed complemented submodule,
+/--
+If `p` is a closed complemented submodule,
 then there exists a submodule `q` and a continuous linear equivalence `M ≃L[R] (p × q)` such that
 `e (x : p) = (x, 0)`, `e (y : q) = (0, y)`, and `e.symm x = x.1 + x.2`.
 
 In fact, the properties of `e` imply the properties of `e.symm` and vice versa,
-but we provide both for convenience. -/
+but we provide both for convenience.
+-/
 lemma ClosedComplemented.exists_submodule_equiv_prod [IsTopologicalAddGroup M]
     {p : Submodule R M} (hp : p.ClosedComplemented) :
     ∃ (q : Submodule R M) (e : M ≃L[R] (p × q)),
@@ -505,11 +511,13 @@ variable {R : Type*} [Ring R] {E F : Type*}
   [TopologicalSpace F] [AddCommGroup F] [Module R F] [ContinuousAdd F]
   {p q : Submodule R E}
 
-/-- Given continuous linear maps `φ : p →L[R] F` and `ψ : q →L[R] F` from topological complement
+/--
+Given continuous linear maps `φ : p →L[R] F` and `ψ : q →L[R] F` from topological complement
 submodules `p` and `q` of `E`, `ContinuousLinearMap.ofIsCompl` is the induced continuous linear map
 `E →L[R] F` over the entire module.
 
-This is the continuous version of `LinearMap.ofIsCompl`. -/
+This is the continuous version of `LinearMap.ofIsCompl`.
+-/
 noncomputable def ofIsTopCompl (h : IsTopCompl p q) (φ : p →L[R] F) (ψ : q →L[R] F) : E →L[R] F :=
   φ.coprod ψ ∘L ↑(prodEquivOfIsTopCompl p q h).symm
 

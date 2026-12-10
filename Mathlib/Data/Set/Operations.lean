@@ -162,10 +162,12 @@ section Range
 
 variable {ι : Sort*} {f : ι → α}
 
-/-- Range of a function.
+/--
+Range of a function.
 
 This function is more flexible than `f '' univ`, as the image requires that the domain is in Type
-and not an arbitrary Sort. -/
+and not an arbitrary Sort.
+-/
 def range (f : ι → α) : Set α := {x | ∃ y, f y = x}
 
 @[simp, grind =, push] theorem mem_range {x : α} : x ∈ range f ↔ ∃ y, f y = x := Iff.rfl

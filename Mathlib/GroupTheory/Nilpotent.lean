@@ -145,7 +145,8 @@ def _root_.AddSubgroup.upperCentralSeriesAux (G : Type*) [AddGroup G] :
 
 attribute [to_additive existing] upperCentralSeriesAux
 
-/-- `upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
+/--
+`upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
 
 This is the increasing chain of subgroups of `G` that starts with the trivial subgroup `⊥` of `G`
 and then continues defining `upperCentralSeries G (n + 1)` to be all the elements of `G`

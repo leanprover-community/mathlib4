@@ -56,11 +56,13 @@ namespace GradedRingHom
 section ofClass
 variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]
 
-/-- Turn an element of a type `F` satisfying
+/--
+Turn an element of a type `F` satisfying
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]` into an actual `GradedRingHom`.
 
 This should not be used directly. In the future, Mathlib will prefer structural projections over
-these general constructions from hom classes. -/
+these general constructions from hom classes.
+-/
 @[coe]
 protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
   __ := (f : A →+* B)

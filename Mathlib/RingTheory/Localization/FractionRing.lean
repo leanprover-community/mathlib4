@@ -472,9 +472,11 @@ theorem ringEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C]
 
 variable (A K)
 
-/-- A ring automorphism of a ring induces an ring automorphism of its fraction field.
+/--
+A ring automorphism of a ring induces an ring automorphism of its fraction field.
 
-This is a bundled version of `ringEquivOfRingEquiv`. -/
+This is a bundled version of `ringEquivOfRingEquiv`.
+-/
 noncomputable def ringEquivOfRingEquivHom : (A ≃+* A) →* (K ≃+* K) where
   toFun := ringEquivOfRingEquiv
   map_one' := ringEquivOfRingEquiv_refl
@@ -616,9 +618,11 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [Algebra A K] [Algebra B L] [IsFractionRing A K] [IsFractionRing B L]
   [Algebra A L] [IsScalarTower A B L] [Algebra K L] [IsScalarTower A K L]
 
-/-- An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
+/--
+An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
 
-This is a bundled version of `fieldEquivOfAlgEquiv`. -/
+This is a bundled version of `fieldEquivOfAlgEquiv`.
+-/
 noncomputable def fieldEquivOfAlgEquivHom : (B ≃ₐ[A] B) →* (L ≃ₐ[K] L) where
   toFun := fieldEquivOfAlgEquiv K L L
   map_one' := fieldEquivOfAlgEquiv_refl A B K L

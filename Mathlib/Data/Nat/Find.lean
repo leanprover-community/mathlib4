@@ -53,7 +53,8 @@ protected def findX : { n // p n ∧ ∀ m < n, ¬p m } :=
         IH _ ⟨rfl, this⟩ fun n h => this n <| Nat.le_of_succ_le_succ h)
     0 fun _ h => absurd h (Nat.not_lt_zero _)
 
-/-- If `p` is a (decidable) predicate on `ℕ` and `hp : ∃ (n : ℕ), p n` is a proof that
+/--
+If `p` is a (decidable) predicate on `ℕ` and `hp : ∃ (n : ℕ), p n` is a proof that
 there exists some natural number satisfying `p`, then `Nat.find hp` is the
 smallest natural number satisfying `p`. Note that `Nat.find` is protected,
 meaning that you can't just write `find`, even if the `Nat` namespace is open.

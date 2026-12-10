@@ -73,7 +73,8 @@ C⋆-algebra), the following are equivalent:
 5. `q * p = p`
 6. `p * q = p`
 7. `q * p * q = p`
-8. `p * q * p = p` -/
+8. `p * q * p = p`
+-/
 lemma le_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
     List.TFAE
       [p ≤ q,

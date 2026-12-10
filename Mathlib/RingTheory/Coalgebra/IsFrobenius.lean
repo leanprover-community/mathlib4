@@ -106,7 +106,8 @@ being equal to `comul ∘ mul'`.
 
 When the Frobenius equations are satisfied, the bilinear form `mul.compr₂ counit` is
 nondegenerate and bijective (see `IsFrobenius.nondegenerate_compr₂_mul_counit` and
-`IsFrobenius.bijective_compr₂_mul_counit`). -/
+`IsFrobenius.bijective_compr₂_mul_counit`).
+-/
 class Coalgebra.IsFrobenius : Prop where
   /-- The Frobenius equation. -/
   left_eq_right : IsFrobenius.left R A = IsFrobenius.right R A

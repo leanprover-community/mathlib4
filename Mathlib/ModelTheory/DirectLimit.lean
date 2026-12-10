@@ -73,7 +73,8 @@ instance natLERec.directedSystem : DirectedSystem G' fun i j h => natLERec f' i 
 end DirectedSystem
 
 set_option linter.unusedVariables false in
-/-- Alias for `Σ i, G i`.
+/--
+Alias for `Σ i, G i`.
 
 Instead of `Σ i, G i`, we use the alias `Language.Structure.Sigma` which depends on `f`.
 This way, Lean can infer what `L` and `f` are in the `Setoid` instance.

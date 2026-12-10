@@ -73,7 +73,8 @@ protected theorem ext {ω : Type u} (x x' : WriterT ω M α) (h : x.run = x'.run
 
 variable [Monad M]
 
-/-- Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
+/--
+Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
 
 Previously, this would have used an instance of `[Monoid ω]` as input.
 In practice, however, `WriterT` is used for logging and creating lists so restricting to

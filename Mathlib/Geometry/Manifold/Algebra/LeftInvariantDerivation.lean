@@ -37,7 +37,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (G : Type*)
   [TopologicalSpace G] [ChartedSpace H G] [Monoid G] [ContMDiffMul I ∞ G] (g h : G)
 
-/-- Left-invariant global derivations.
+/--
+Left-invariant global derivations.
 
 A global derivation is left-invariant if it is equal to its pullback along left multiplication by
 an arbitrary element of `G`.

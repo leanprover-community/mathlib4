@@ -30,10 +30,12 @@ section Ordered
 
 variable [PartialOrder A] [StarOrderedRing A]
 
-/-- If `a : A` is a selfadjoint element in a C⋆-algebra with `‖a‖ ≤ 1`,
+/--
+If `a : A` is a selfadjoint element in a C⋆-algebra with `‖a‖ ≤ 1`,
 then `a + I • CFC.sqrt (1 - a ^ 2)` is unitary.
 
-This is the key tool to show that a C⋆-algebra is spanned by its unitary elements. -/
+This is the key tool to show that a C⋆-algebra is spanned by its unitary elements.
+-/
 lemma IsSelfAdjoint.self_add_I_smul_cfcSqrt_sub_sq_mem_unitary (a : A) (ha : IsSelfAdjoint a)
     (ha_norm : ‖a‖ ≤ 1) : a + I • CFC.sqrt (1 - a ^ 2) ∈ unitary A := by
   obtain (_ | _) := subsingleton_or_nontrivial A

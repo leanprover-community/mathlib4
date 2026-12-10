@@ -339,7 +339,8 @@ end pi
 6. `a = b * star b` for some `b`
 7. `a = a⁺`
 8. `a` is self-adjoint and `a⁻ = 0`
-9. `a` is self-adjoint and has nonnegative spectrum -/
+9. `a` is self-adjoint and has nonnegative spectrum
+-/
 theorem _root_.CStarAlgebra.nonneg_tfae {a : A} :
     [ 0 ≤ a,
       a = sqrt a * sqrt a,
@@ -799,7 +800,8 @@ lemma sqrt_ringInverse {a : A} : sqrt a⁻¹ʳ = (sqrt a)⁻¹ʳ := by
 6. `a = star b * b` for some invertible `b`,
 7. `a = b * star b` for some invertible `b`,
 8. `0 ≤ a` and `a` is invertible,
-9. `a` is self-adjoint and has positive spectrum. -/
+9. `a` is self-adjoint and has positive spectrum.
+-/
 theorem _root_.CStarAlgebra.isStrictlyPositive_tfae {a : A} :
     [IsStrictlyPositive a,
      IsStrictlyPositive (sqrt a) ∧ a = sqrt a * sqrt a,

@@ -262,7 +262,8 @@ theorem henstock_le_mcShane : Henstock ≤ McShane := by trivial
 theorem gp_le : GP ≤ l :=
   bot_le
 
-/-- The predicate corresponding to a base set of the filter defined by an
+/--
+The predicate corresponding to a base set of the filter defined by an
 `IntegrationParams`. It says that
 
 * if `l.bHenstock`, then `π` is a Henstock prepartition, i.e. each tag belongs to the corresponding
@@ -276,7 +277,8 @@ The last condition is automatically verified for partitions, and is used in the 
 Sacks-Henstock inequality to compare two prepartitions covering the same part of the box.
 
 It is also automatically satisfied for any `c > 1`, see TODO section of the module docstring for
-details. -/
+details.
+-/
 structure MemBaseSet (l : IntegrationParams) (I : Box ι) (c : ℝ≥0) (r : (ι → ℝ) → Ioi (0 : ℝ))
     (π : TaggedPrepartition I) : Prop where
   protected isSubordinate : π.IsSubordinate r

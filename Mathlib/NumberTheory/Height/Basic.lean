@@ -868,12 +868,14 @@ lemma mulHeight₁_sum_le {α : Type*} {s : Finset α} (hs : s.Nonempty) (x : α
       fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.prop) _ x
 
 open Finset in
-/-- The logarithmic height of a finite sum of field elements is at most
+/--
+The logarithmic height of a finite sum of field elements is at most
 `totalWeight K * log n` plus the sum of the individual logarithmic heights,
 where `n` is the number of terms.
 
 (Note that here we do not need to assume that `s` is nonempty, due to the convenient
-junk value `log 0 = 0`.) -/
+junk value `log 0 = 0`.)
+-/
 lemma logHeight₁_sum_le {α : Type*} (s : Finset α) (x : α → K) :
     logHeight₁ (∑ a ∈ s, x a) ≤ (totalWeight K) * log #s + ∑ a ∈ s, logHeight₁ (x a) := by
   rcases s.eq_empty_or_nonempty with rfl | hs

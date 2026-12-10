@@ -104,11 +104,13 @@ lemma GeometricallyIrreducible.irreducibleSpace_of_subsingleton
   have : IrreducibleSpace S := ⟨‹_›⟩
   GeometricallyIrreducible.irreducibleSpace (f := f) fun _ _ ↦ isOpen_discrete _
 
-/-- If `X` is geometrically irreducible and universally open over `S` and `Y` is irreducible,
+/--
+If `X` is geometrically irreducible and universally open over `S` and `Y` is irreducible,
 then `X ×ₛ Y` is irreducible.
 
 The universally open assumption in particular holds when it is flat and locally of finite
-presentation, or when `S` is a field. -/
+presentation, or when `S` is a field.
+-/
 instance [GeometricallyIrreducible f] [UniversallyOpen f] [IrreducibleSpace Y] :
     IrreducibleSpace ↥(pullback f g) :=
   GeometricallyIrreducible.irreducibleSpace (pullback.snd _ _) (pullback.snd f g).isOpenMap

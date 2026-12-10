@@ -23,12 +23,14 @@ which is meant to be satisfied by itself and all stricter types.
 open Function
 open scoped Topology
 
-/-- The type of continuous maps from `X` to `Y`.
+/--
+The type of continuous maps from `X` to `Y`.
 
 When possible, instead of parametrizing results over `(f : C(X, Y))`,
 you should parametrize over `{F : Type*} [ContinuousMapClass F X Y] (f : F)`.
 
-When you extend this structure, make sure to extend `ContinuousMapClass`. -/
+When you extend this structure, make sure to extend `ContinuousMapClass`.
+-/
 structure ContinuousMap (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] where
   /-- The function `X → Y` -/
   protected toFun : X → Y
@@ -40,9 +42,11 @@ notation "C(" X ", " Y ")" => ContinuousMap X Y
 
 section
 
-/-- `ContinuousMapClass F X Y` states that `F` is a type of continuous maps.
+/--
+`ContinuousMapClass F X Y` states that `F` is a type of continuous maps.
 
-You should extend this class when you extend `ContinuousMap`. -/
+You should extend this class when you extend `ContinuousMap`.
+-/
 class ContinuousMapClass (F : Type*) (X Y : outParam Type*)
     [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y] : Prop where
   /-- Continuity -/
@@ -104,10 +108,12 @@ protected theorem coe_apply {F : Type*} [FunLike F X Y] [ContinuousMapClass F X 
     (ContinuousMap.ofClass f : C(X, Y)) x = f x :=
   rfl
 
-/-- Coercion to a `ContinuousMap` is injective.
+/--
+Coercion to a `ContinuousMap` is injective.
 
 The unprimed version `ContinuousMap.coe_injective`
-is used for the coercion from `C(X, Y)` to `X → Y`. -/
+is used for the coercion from `C(X, Y)` to `X → Y`.
+-/
 protected theorem injective_ofClass
     {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] :
     Injective (ContinuousMap.ofClass : F → C(X, Y)) :=

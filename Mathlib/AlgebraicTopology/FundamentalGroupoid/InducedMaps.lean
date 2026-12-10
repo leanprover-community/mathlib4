@@ -30,12 +30,14 @@ universe u v
 open FundamentalGroupoid CategoryTheory FundamentalGroupoidFunctor
 open scoped FundamentalGroupoid unitInterval
 
-/-- Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
+/--
+Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
 Given a path `p : Path x₁ x₂` in the domain, consider the following two paths in the codomain.
 One path goes along the image of `p` under `f`, then along the trajectory of `x₂` under `F`.
 The other path goes along the trajectory of `x₁` under `F`, then along the image of `p` under `g`.
 
-These two paths are homotopic. -/
+These two paths are homotopic.
+-/
 theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f g : C(X, Y)} (F : f.Homotopy g) {x₁ x₂ : X} (p : Path x₁ x₂) :
     ((p.map (map_continuous f)).trans (F.evalAt x₂)).Homotopic

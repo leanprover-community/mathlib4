@@ -251,9 +251,11 @@ namespace ENNReal
 
 attribute [simp] ENNReal.top_pow
 
-/-- `x ↦ x ^ n` as an order isomorphism of `ℝ≥0∞`.
+/--
+`x ↦ x ^ n` as an order isomorphism of `ℝ≥0∞`.
 
-See also `ENNReal.orderIsoRpow`. -/
+See also `ENNReal.orderIsoRpow`.
+-/
 def powOrderIso (n : ℕ) (hn : n ≠ 0) : ℝ≥0∞ ≃o ℝ≥0∞ :=
   (NNReal.powOrderIso n hn).withTopCongr.copy (· ^ n) _
     (by cases n; (· cases hn rfl); ext (_ | _) <;> rfl) rfl

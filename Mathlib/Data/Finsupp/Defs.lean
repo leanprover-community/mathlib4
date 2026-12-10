@@ -495,11 +495,13 @@ end Finsupp
 namespace Qq
 open Lean Meta
 
-/-- Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
+/--
+Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
 `u = max uX uR` and `α = (X →₀ R)`.
 
 Qq cannot match `α` against `~q($X →₀ $R)` directly, since that needs solving the universe
-constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand. -/
+constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand.
+-/
 meta def matchFinsupp {u : Level} (α : Q(Type u)) : MetaM <| Option <|
     (uX uR : Level) × (X : Q(Type uX)) × (R : Q(Type uR)) × (instZero : Q(Zero $R)) ×'
       (_ : u =QL max uX uR) ×' ($α =Q @Finsupp $X $R $instZero) :=

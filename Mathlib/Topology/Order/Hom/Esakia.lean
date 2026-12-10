@@ -53,17 +53,21 @@ attribute [coe] EsakiaHom.toContinuousOrderHom
 
 section
 
-/-- `PseudoEpimorphismClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
+/--
+`PseudoEpimorphismClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
 
-You should extend this class when you extend `PseudoEpimorphism`. -/
+You should extend this class when you extend `PseudoEpimorphism`.
+-/
 class PseudoEpimorphismClass (F : Type*) (α β : outParam Type*)
     [Preorder α] [Preorder β] [FunLike F α β] : Prop
     extends OrderHomClass F α β where
   exists_map_eq_of_map_le (f : F) ⦃a : α⦄ ⦃b : β⦄ : f a ≤ b → ∃ c, a ≤ c ∧ f c = b
 
-/-- `EsakiaHomClass F α β` states that `F` is a type of lattice morphisms.
+/--
+`EsakiaHomClass F α β` states that `F` is a type of lattice morphisms.
 
-You should extend this class when you extend `EsakiaHom`. -/
+You should extend this class when you extend `EsakiaHom`.
+-/
 class EsakiaHomClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α] [Preorder α]
     [TopologicalSpace β] [Preorder β] [FunLike F α β] : Prop
     extends ContinuousOrderHomClass F α β where

@@ -247,11 +247,13 @@ alias ⟨IsQuasiregular.isUnit', _⟩ := isQuasiregular_iff_isUnit'
 variable (R : Type*) {A : Type*} [CommSemiring R] [NonUnitalRing A]
   [Module R A]
 
-/-- If `A` is a non-unital `R`-algebra, the `R`-quasispectrum of `a : A` consists of those `r : R`
+/--
+If `A` is a non-unital `R`-algebra, the `R`-quasispectrum of `a : A` consists of those `r : R`
 such that if `r` is invertible (in `R`), then `-(r⁻¹ • a)` is not quasiregular.
 
 The quasispectrum is precisely the spectrum in the unitization when `R` is a commutative ring.
-See `Unitization.quasispectrum_eq_spectrum_inr`. -/
+See `Unitization.quasispectrum_eq_spectrum_inr`.
+-/
 def quasispectrum (a : A) : Set R :=
   {r : R | (hr : IsUnit r) → ¬ IsQuasiregular (-(hr.unit⁻¹ • a))}
 
@@ -519,7 +521,8 @@ the `ℂ`-spectrum of `a` is contained within `ℝ`. This arises naturally when 
 and `A` is a C⋆-algebra.
 
 This is the property allows us to restrict a continuous functional calculus over `S` to a
-continuous functional calculus over `R`. -/
+continuous functional calculus over `R`.
+-/
 structure QuasispectrumRestricts
     {R S A : Type*} [CommSemiring R] [CommSemiring S] [NonUnitalRing A]
     [Module R A] [Module S A] [Algebra R S] (a : A) (f : S → R) : Prop where

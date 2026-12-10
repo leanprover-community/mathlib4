@@ -94,7 +94,8 @@ Note that the children may be visited manually via a recursive call to `collectW
 
 Note: `.ofLazy` nodes are skipped (return `empty`) because they contain unevaluated
 formatting thunks, not trace tree structure. This is consistent with `hasTag`
-in `Lean.Message` which also skips `.ofLazy`. -/
+in `Lean.Message` which also skips `.ofLazy`.
+-/
 partial def visitTraceNodesM (msg : MessageData)
     (onTrace : TraceData → MessageData → Array MessageData → m (MessageData.VisitStep α))
     (empty : α := by exact {}) (combine : α → α → α := by first | exact (· ++ ·) | exact (· ∪ ·)) :

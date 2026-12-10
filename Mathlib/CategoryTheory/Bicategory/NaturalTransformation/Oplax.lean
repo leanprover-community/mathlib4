@@ -341,9 +341,11 @@ attribute [nolint docBlame] CategoryTheory.Oplax.StrongTrans.app
 attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
-/-- A structure on an oplax transformation that promotes it to a strong transformation.
+/--
+A structure on an oplax transformation that promotes it to a strong transformation.
 
-See `StrongTrans.mkOfOplax`. -/
+See `StrongTrans.mkOfOplax`.
+-/
 structure OplaxTrans.StrongCore {F G : B ⥤ᵒᵖᴸ C} (η : F ⟶ G) where
   /-- The underlying 2-isomorphisms of the naturality constraint. -/
   naturality {a b : B} (f : a ⟶ b) : F.map f ≫ η.app b ≅ η.app a ≫ G.map f

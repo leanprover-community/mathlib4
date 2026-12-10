@@ -56,7 +56,8 @@ open Polynomial
 
 variable (k : Type u) [Field k] (K : Type v) [Field K]
 
-/-- Typeclass for separably closed fields.
+/--
+Typeclass for separably closed fields.
 
 To show `Polynomial.Splits p f` for an arbitrary ring homomorphism `f`,
 see `IsSepClosed.splits_codomain` and `IsSepClosed.splits_domain`.
@@ -70,7 +71,8 @@ instance IsSepClosed.of_isAlgClosed [IsAlgClosed k] : IsSepClosed k :=
 
 variable {k} {K}
 
-/-- Every separable polynomial splits in the field extension `f : k →+* K` if `K` is
+/--
+Every separable polynomial splits in the field extension `f : k →+* K` if `K` is
 separably closed.
 
 See also `IsSepClosed.splits_domain` for the case where `k` is separably closed.
@@ -79,7 +81,8 @@ theorem IsSepClosed.splits_codomain [IsSepClosed K] {f : k →+* K}
     (p : k[X]) (h : p.Separable) : (p.map f).Splits :=
   IsSepClosed.splits_of_separable (p.map f) (Separable.map h)
 
-/-- Every separable polynomial splits in the field extension `f : k →+* K` if `k` is
+/--
+Every separable polynomial splits in the field extension `f : k →+* K` if `k` is
 separably closed.
 
 See also `IsSepClosed.splits_codomain` for the case where `k` is separably closed.

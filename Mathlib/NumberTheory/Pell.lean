@@ -77,10 +77,12 @@ We then set up an API for `Pell.Solution₁ d`.
 
 open CharZero Zsqrtd
 
-/-- An element of `ℤ√d` has norm one (i.e., `a.re^2 - d*a.im^2 = 1`) if and only if
+/--
+An element of `ℤ√d` has norm one (i.e., `a.re^2 - d*a.im^2 = 1`) if and only if
 it is contained in the submonoid of unitary elements.
 
-TODO: merge this result with `Pell.isPell_iff_mem_unitary`. -/
+TODO: merge this result with `Pell.isPell_iff_mem_unitary`.
+-/
 theorem is_pell_solution_iff_mem_unitary {d : ℤ} {a : ℤ√d} :
     a.re ^ 2 - d * a.im ^ 2 = 1 ↔ a ∈ unitary (ℤ√d) := by
   rw [← norm_eq_one_iff_mem_unitary, norm_def, sq, sq, ← mul_assoc]

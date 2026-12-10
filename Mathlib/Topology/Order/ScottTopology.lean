@@ -90,14 +90,16 @@ def scottHausdorff (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSp
     obtain ⟨b, hbd, hbds₀⟩ := h s₀ hs₀s hd₀ hd₁ hd₂ hd₃ has₀
     exact ⟨b, hbd, Set.subset_sUnion_of_subset s s₀ hbds₀ hs₀s⟩
 
-/-- Predicate for an ordered topological space to be equipped with its Scott-Hausdorff topology.
+/--
+Predicate for an ordered topological space to be equipped with its Scott-Hausdorff topology.
 See `scottHausdorff`.
 
 A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound of a directed set
 `d` lies in `u` then there is a tail of `d` which is a subset of `u`.
 
 For mild conditions on `D`, this is equivalent to saying that open sets are `DirSupInaccOn D`,
-and closed sets are `DirSupClosedOn D`. -/
+and closed sets are `DirSupClosedOn D`.
+-/
 class IsScottHausdorff (α) (D : Set (Set α)) [Preorder α] [TopologicalSpace α] : Prop where
   topology_eq_scottHausdorff : ‹TopologicalSpace α› = scottHausdorff α D
 
@@ -253,10 +255,12 @@ lemma scottHausdorff_le_scott [Preorder α] : scottHausdorff α univ ≤ scott �
 
 variable (α) (D) [Preorder α] [TopologicalSpace α]
 
-/-- Predicate for an ordered topological space to be equipped with its Scott topology.
+/--
+Predicate for an ordered topological space to be equipped with its Scott topology.
 
 The Scott topology is defined as the join of the topology of upper sets and the Scott Hausdorff
-topology. -/
+topology.
+-/
 class IsScott : Prop where
   topology_eq_scott : ‹TopologicalSpace α› = scott α D
 

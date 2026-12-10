@@ -42,9 +42,11 @@ structure ContinuousOrderHom (α β : Type*) [Preorder α] [Preorder β] [Topolo
 
 section
 
-/-- `ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
+/--
+`ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
 
-You should extend this class when you extend `ContinuousOrderHom`. -/
+You should extend this class when you extend `ContinuousOrderHom`.
+-/
 class ContinuousOrderHomClass (F : Type*) (α β : outParam Type*) [Preorder α] [Preorder β]
     [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β] : Prop
     extends ContinuousMapClass F α β where

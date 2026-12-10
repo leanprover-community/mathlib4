@@ -305,7 +305,8 @@ theorem succ_nth_conv_eq_squashGCF_nth_conv [Field K]
 
 end Squash
 
-/-- Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
+/--
+Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
 generalized continued fraction coincide at position `n` if the sequence of fractions contains
 strictly positive values only.
 Requiring positivity of all values is just one possible condition to obtain this result.

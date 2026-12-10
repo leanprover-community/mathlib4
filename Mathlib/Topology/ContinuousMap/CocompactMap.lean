@@ -38,9 +38,11 @@ structure CocompactMap (α : Type u) (β : Type v) [TopologicalSpace α] [Topolo
 
 section
 
-/-- `CocompactMapClass F α β` states that `F` is a type of cocompact continuous maps.
+/--
+`CocompactMapClass F α β` states that `F` is a type of cocompact continuous maps.
 
-You should also extend this typeclass when you extend `CocompactMap`. -/
+You should also extend this typeclass when you extend `CocompactMap`.
+-/
 class CocompactMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
   [TopologicalSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   /-- The cocompact filter on `α` tends to the cocompact filter on `β` under the function -/

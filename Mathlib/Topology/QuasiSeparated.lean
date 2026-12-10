@@ -33,10 +33,12 @@ open Set TopologicalSpace Topology
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
 
-/-- A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
+/--
+A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
 compact open subsets of `s` are still compact.
 
-Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open. -/
+Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open.
+-/
 def IsQuasiSeparated (s : Set α) : Prop :=
   ∀ U V : Set α, U ⊆ s → IsOpen U → IsCompact U → V ⊆ s → IsOpen V → IsCompact V → IsCompact (U ∩ V)
 

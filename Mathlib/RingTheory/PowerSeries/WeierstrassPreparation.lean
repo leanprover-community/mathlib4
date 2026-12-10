@@ -158,13 +158,15 @@ section IsWeierstrassDivisorAt
 
 variable (g : A⟦X⟧) (I : Ideal A)
 
-/-- `PowerSeries.IsWeierstrassDivisorAt g I` is a `Prop` which asserts that the `n`-th coefficient
+/--
+`PowerSeries.IsWeierstrassDivisorAt g I` is a `Prop` which asserts that the `n`-th coefficient
 of `g` is a unit, where `n` is the order of the
 image of `g` in `(A / I)⟦X⟧` (defined to be zero if such image is zero, in which case
 it's mathematically not considered).
 
 This property guarantees that if the ring is `I`-adic complete, then `g` can be used as a divisor
-in Weierstrass division (`PowerSeries.IsWeierstrassDivisorAt.isWeierstrassDivisionAt_div_mod`). -/
+in Weierstrass division (`PowerSeries.IsWeierstrassDivisorAt.isWeierstrassDivisionAt_div_mod`).
+-/
 def IsWeierstrassDivisorAt : Prop :=
   IsUnit (coeff (g.map (Ideal.Quotient.mk I)).order.toNat g)
 
@@ -567,12 +569,14 @@ theorem eq_mul_weierstrassDiv_add_weierstrassMod
   exact ((IsWeierstrassDivisor.of_map_ne_zero hg).isWeierstrassDivisionAt_div_mod f).eq_mul_add
 
 variable {f} in
-/-- The quotient `q` and the remainder `r` in the Weierstrass division are unique.
+/--
+The quotient `q` and the remainder `r` in the Weierstrass division are unique.
 
 This result is stated using two `PowerSeries.IsWeierstrassDivision` assertions, and only requires
 the ring being Hausdorff with respect to the maximal ideal. If you want `q` and `r` equal to
 `f /ʷ g` and `f %ʷ g`, use `PowerSeries.IsWeierstrassDivision.unique`
-instead, which requires the ring being complete with respect to the maximal ideal. -/
+instead, which requires the ring being complete with respect to the maximal ideal.
+-/
 theorem IsWeierstrassDivision.elim [IsHausdorff (IsLocalRing.maximalIdeal A) A]
     {q q' : A⟦X⟧} {r r' : A[X]}
     (H : f.IsWeierstrassDivision g q r) (H2 : f.IsWeierstrassDivision g q' r') : q = q' ∧ r = r' :=
@@ -784,13 +788,15 @@ theorem IsWeierstrassFactorization.isWeierstrassDivision
   · simp_rw [H.eq_mul, mul_assoc, IsUnit.mul_val_inv, mul_one, Polynomial.coe_sub,
       Polynomial.coe_pow, Polynomial.coe_X, add_sub_cancel]
 
-/-- The `f` and `h` in the Weierstrass preparation theorem are unique.
+/--
+The `f` and `h` in the Weierstrass preparation theorem are unique.
 
 This result is stated using two `PowerSeries.IsWeierstrassFactorization` assertions, and only
 requires the ring being Hausdorff with respect to the maximal ideal. If you want `f` and `h` equal
 to `PowerSeries.weierstrassDistinguished` and `PowerSeries.weierstrassUnit`,
 use `PowerSeries.IsWeierstrassFactorization.unique` instead, which requires the ring being
-complete with respect to the maximal ideal. -/
+complete with respect to the maximal ideal.
+-/
 theorem IsWeierstrassFactorization.elim [IsHausdorff (IsLocalRing.maximalIdeal A) A]
     {g : A⟦X⟧} {f f' : A[X]} {h h' : A⟦X⟧} (H : g.IsWeierstrassFactorization f h)
     (H2 : g.IsWeierstrassFactorization f' h') : f = f' ∧ h = h' := by

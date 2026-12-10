@@ -66,7 +66,8 @@ def close {X : C} (S : Sieve X) : Sieve X where
 theorem le_close {X : C} (S : Sieve X) : S ≤ J₁.close S :=
   fun _ _ hg => J₁.covering_of_eq_top (S.pullback_eq_top_of_mem hg)
 
-/-- A sieve is closed for the Grothendieck topology if it contains every arrow it covers.
+/--
+A sieve is closed for the Grothendieck topology if it contains every arrow it covers.
 In the case of the usual topology on a topological space, this means that the open cover contains
 every open set which it covers.
 

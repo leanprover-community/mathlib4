@@ -544,7 +544,8 @@ theorem mapDomain_single {a : G} {b : k} : mapDomain f (single a b) = single (f 
 theorem mapDomain_smul {R : Type*} [Monoid R] [DistribMulAction R k] {b : R} :
     mapDomain f (b • v) = b • mapDomain f v := by ext; simp [Finsupp.mapDomain_smul]
 
-/-- A non-commutative version of `SkewMonoidAlgebra.lift`: given an additive homomorphism
+/--
+A non-commutative version of `SkewMonoidAlgebra.lift`: given an additive homomorphism
 `f : k →+ R` and a homomorphism `g : G → R`, returns the additive homomorphism from
 `SkewMonoidAlgebra k G` such that `liftNC f g (single a b) = f b * g a`.
 
@@ -553,7 +554,8 @@ If `k` is a semiring and `f` is a ring homomorphism and for all `x : R`, `y : G`
 `SkewMonoidAlgebra.liftNCRingHom`).
 
 If `R` is a `k`-algebra and `f = algebraMap k R`, then the result is an algebra homomorphism called
-`SkewMonoidAlgebra.lift`. -/
+`SkewMonoidAlgebra.lift`.
+-/
 def liftNC {R : Type*} [NonUnitalNonAssocSemiring R] (f : k →+ R) (g : G → R) :
     SkewMonoidAlgebra k G →+ R :=
   (Finsupp.liftAddHom fun x ↦ (AddMonoidHom.mulRight (g x)).comp f).comp
@@ -835,10 +837,12 @@ end Module.Free
 
 variable {M α : Type*} [Monoid G] [AddCommMonoid M] [MulAction G α]
 
-/-- Scalar multiplication acting on the domain.
+/--
+Scalar multiplication acting on the domain.
 
 This is not an instance as it would conflict with the action on the range.
-See the file `MathlibTest/instance_diamonds.lean` for examples of such conflicts. -/
+See the file `MathlibTest/instance_diamonds.lean` for examples of such conflicts.
+-/
 @[instance_reducible]
 def comapSMul : SMul G (SkewMonoidAlgebra M α) where smul g := mapDomain (g • ·)
 
@@ -1013,9 +1017,11 @@ section AddHom
 
 variable [AddCommMonoid k]
 
-/-- `single` as an `AddMonoidHom`.
+/--
+`single` as an `AddMonoidHom`.
 
-See `lsingle` for the stronger version as a linear map. -/
+See `lsingle` for the stronger version as a linear map.
+-/
 @[simps]
 def singleAddHom (a : G) : k →+ SkewMonoidAlgebra k G where
   toFun := single a
@@ -1163,9 +1169,11 @@ section DistribMulActionHom
 
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N]
 
-/-- `single` as a `DistribMulActionSemiHom`.
+/--
+`single` as a `DistribMulActionSemiHom`.
 
-See also `lsingle` for the version as a linear map. -/
+See also `lsingle` for the version as a linear map.
+-/
 @[simps]
 def DistribMulActionHom.single [DistribMulAction R M] {α : Type*} (a : α) :
     M →+[R] SkewMonoidAlgebra M α where

@@ -62,7 +62,8 @@ def nontrivialityByAssumption (g : MVarId) : MetaM Unit := do
     _ ← processSyntax {maxDepth := 6}
       false false [← `(nontrivial_of_ne), ← `(nontrivial_of_lt)] [] #[] [g]
 
-/-- `nontriviality α` generates a proof of `Nontrivial α` and adds this as a hypothesis.
+/--
+`nontriviality α` generates a proof of `Nontrivial α` and adds this as a hypothesis.
 
 The tactic first tries to find a proof of `Nontrivial α` using instance synthesis.
 If this fails, it will derive this proof using `a < b`, `a ≠ b` or `a > b` hypotheses in the

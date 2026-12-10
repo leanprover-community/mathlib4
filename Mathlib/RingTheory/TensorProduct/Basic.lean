@@ -552,7 +552,8 @@ theorem moduleAux_apply (a : A) (b : B) (m : M) : moduleAux (a ⊗ₜ[R] b) m = 
 
 variable [SMulCommClass A B M]
 
-/-- If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
+/--
+If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
 then it is a representation the `R`-algebra `A ⊗[R] B`.
 
 An important example arises from a semiring `S`; allowing `S` to act on itself via left and right

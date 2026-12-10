@@ -44,11 +44,13 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- A morphism of schemes `f : X ⟶ Y` is formally unramified if for each affine `U ⊆ Y` and
+/--
+A morphism of schemes `f : X ⟶ Y` is formally unramified if for each affine `U ⊆ Y` and
 `V ⊆ f ⁻¹' U`, The induced map `Γ(Y, U) ⟶ Γ(X, V)` is formally unramified.
 
 See `FormallyUnramified.hom_ext` and `FormallyUnramified.of_hom_ext`
-for the infinitesimal lifting criterion. -/
+for the infinitesimal lifting criterion.
+-/
 @[mk_iff]
 class FormallyUnramified (f : X ⟶ Y) : Prop where
   formallyUnramified_appLE (f) :

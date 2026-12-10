@@ -575,10 +575,12 @@ end NormalWord
 
 open NormalWord
 
-/-- All maps into the `PushoutI`, or amalgamated product of groups are injective,
+/--
+All maps into the `PushoutI`, or amalgamated product of groups are injective,
 provided all maps in the diagram are injective.
 
-See also `base_injective` -/
+See also `base_injective`
+-/
 theorem of_injective (hφ : ∀ i, Function.Injective (φ i)) (i : ι) :
     Function.Injective (of (φ := φ) i) := by
   rcases transversal_nonempty φ hφ with ⟨d⟩

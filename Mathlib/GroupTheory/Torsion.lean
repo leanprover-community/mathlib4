@@ -221,7 +221,8 @@ variable (G) [CommMonoid G] [CommMonoid H]
 
 namespace CommMonoid
 
-/-- The torsion submonoid of a commutative monoid.
+/--
+The torsion submonoid of a commutative monoid.
 
 (Note that by `IsMulTorsion.group` torsion monoids are truthfully groups.)
 -/

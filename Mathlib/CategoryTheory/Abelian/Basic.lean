@@ -98,7 +98,8 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 variable (C)
 
-/-- A (preadditive) category `C` is called abelian if it has all finite products,
+/--
+A (preadditive) category `C` is called abelian if it has all finite products,
 all kernels and cokernels, and if every monomorphism is the kernel of some morphism
 and every epimorphism is the cokernel of some morphism.
 

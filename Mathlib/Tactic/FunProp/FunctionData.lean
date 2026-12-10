@@ -56,9 +56,11 @@ def FunctionData.domainType (f : FunctionData) : MetaM Expr :=
   withLCtx f.lctx f.insts do
     inferType f.mainVar
 
-/-- Is head function of `f` a constant?
+/--
+Is head function of `f` a constant?
 
-If the head of `f` is a projection return the name of corresponding projection function. -/
+If the head of `f` is a projection return the name of corresponding projection function.
+-/
 def FunctionData.getFnConstName? (f : FunctionData) : MetaM (Option Name) := do
 
   match f.fn with

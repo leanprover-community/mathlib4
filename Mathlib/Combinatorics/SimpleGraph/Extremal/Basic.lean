@@ -70,10 +70,12 @@ end IsExtremal
 section ExtremalNumber
 
 open scoped Classical in
-/-- The extremal number of a natural number `n` and a simple graph `H` is the maximum number of
+/--
+The extremal number of a natural number `n` and a simple graph `H` is the maximum number of
 edges in a `H`-free simple graph on `n` vertices.
 
-If `H` is contained in all simple graphs on `n` vertices, then this is `0`. -/
+If `H` is contained in all simple graphs on `n` vertices, then this is `0`.
+-/
 noncomputable def extremalNumber (n : ℕ) {W : Type*} (H : SimpleGraph W) : ℕ :=
   sup { G : SimpleGraph (Fin n) | H.Free G } (#·.edgeFinset)
 

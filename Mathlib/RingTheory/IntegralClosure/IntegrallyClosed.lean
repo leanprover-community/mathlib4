@@ -65,7 +65,8 @@ open Polynomial
 abbrev IsIntegrallyClosedIn (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :=
   IsIntegralClosure R R A
 
-/-- `R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
+/--
+`R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
 
 This definition uses `FractionRing R` to denote `Frac(R)`. See `isIntegrallyClosed_iff`
 if you want to choose another field of fractions for `R`.

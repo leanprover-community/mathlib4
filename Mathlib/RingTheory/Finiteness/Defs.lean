@@ -109,9 +109,11 @@ namespace Ideal
 
 variable {R : Type*} [Semiring R]
 
-/-- An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
+/--
+An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
 
-This is defeq to `Submodule.FG`, but unfolds more nicely. -/
+This is defeq to `Submodule.FG`, but unfolds more nicely.
+-/
 def FG (I : Ideal R) : Prop :=
   ∃ S : Finset R, span ↑S = I
 

@@ -632,7 +632,8 @@ theorem withDensity_limRatioMeas_eq : μ.withDensity (v.limRatioMeas hρ) = ρ :
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact v.le_mul_withDensity hρ hs hx.1 hx.2.ne
 
-/-- Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
+/--
+Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
 for a locally finite measure `μ`, and another locally finite measure `ρ`, then for `μ`-almost
 every `x` the ratio `ρ a / μ a` converges, when `a` shrinks to `x` along the Vitali family,
 towards the Radon-Nikodym derivative of `ρ` with respect to `μ`.

@@ -61,7 +61,8 @@ namespace Nat
 
 variable {α : Type*} (s : Finset α) (f : α → ℕ) {a b : α} (n : ℕ)
 
-/-- The multinomial coefficient. Gives the number of strings consisting of symbols
+/--
+The multinomial coefficient. Gives the number of strings consisting of symbols
 from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
 Defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
@@ -419,9 +420,11 @@ lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List �
     rw [Finsupp.sum_add_index (by simp) (by simp)]
     simp [Finsupp.sum_embDomain, l.toFinsupp_sum]
 
-/-- The multinomial coefficients given by a list of natural numbers.
+/--
+The multinomial coefficients given by a list of natural numbers.
 
-See also `Multiset.multinomial` -/
+See also `Multiset.multinomial`
+-/
 abbrev multinomial (l : List ℕ) : ℕ := l.toFinsupp.multinomial
 
 theorem multinomial_cons (x : ℕ) (l : List ℕ) :

@@ -32,23 +32,27 @@ public section
 
 open scoped Topology
 
-/-- Basic hypothesis to talk about a topological additive monoid or a topological additive
+/--
+Basic hypothesis to talk about a topological additive monoid or a topological additive
 semigroup. A topological additive monoid over `M`, for example, is obtained by requiring both the
 instances `AddMonoid M` and `ContinuousAdd M`.
 
 Continuity in each argument separately can be stated using `SeparatelyContinuousAdd α`. If one wants
 only continuity in either the left or right argument, but not both one can use
-`ContinuousConstVAdd α α`/`ContinuousConstVAdd αᵐᵒᵖ α`. -/
+`ContinuousConstVAdd α α`/`ContinuousConstVAdd αᵐᵒᵖ α`.
+-/
 class ContinuousAdd (M : Type*) [TopologicalSpace M] [Add M] : Prop where
   continuous_add : Continuous fun p : M × M => p.1 + p.2
 
-/-- Basic hypothesis to talk about a topological monoid or a topological semigroup.
+/--
+Basic hypothesis to talk about a topological monoid or a topological semigroup.
 A topological monoid over `M`, for example, is obtained by requiring both the instances `Monoid M`
 and `ContinuousMul M`.
 
 Continuity in each argument separately can be stated using `SeparatelyContinuousMul α`. If one wants
 only continuity in either the left or right argument, but not both one can use
-`ContinuousConstSMul α α`/`ContinuousConstSMul αᵐᵒᵖ α`. -/
+`ContinuousConstSMul α α`/`ContinuousConstSMul αᵐᵒᵖ α`.
+-/
 @[to_additive]
 class ContinuousMul (M : Type*) [TopologicalSpace M] [Mul M] : Prop where
   continuous_mul : Continuous fun p : M × M => p.1 * p.2

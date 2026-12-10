@@ -211,10 +211,12 @@ lemma HasSubst.truncTotal {a : σ → MvPowerSeries τ S} {x : σ → ℕ} [Fini
   coeff_zero d :=
     (ha.coeff_zero d).subset fun i => by contrapose; simp +contextual [coeff_truncTotal_eq_ite]
 
-/-- Substitution of power series into a power series
+/--
+Substitution of power series into a power series
 
 It coincides with evaluation when `f` is a polynomial, or under `HasSubst a`.
-Otherwise, it is given the dummy value `0`. -/
+Otherwise, it is given the dummy value `0`.
+-/
 noncomputable def subst (a : σ → MvPowerSeries τ S) (f : MvPowerSeries σ R) :
     MvPowerSeries τ S :=
   letI : UniformSpace R := ⊥
@@ -241,10 +243,12 @@ noncomputable def substAlgHom (ha : HasSubst a) :
   letI : UniformSpace S := ⊥
   MvPowerSeries.aeval ha.hasEval
 
-/-- Rewrite `MvPowerSeries.substAlgHom` as `MvPowerSeries.aeval`.
+/--
+Rewrite `MvPowerSeries.substAlgHom` as `MvPowerSeries.aeval`.
 
 Its use is discouraged because it introduces a topology and might lead
-into awkward comparisons. -/
+into awkward comparisons.
+-/
 theorem substAlgHom_eq_aeval
     [UniformSpace R] [DiscreteUniformity R] [UniformSpace S] [DiscreteUniformity S]
     (ha : HasSubst a) :

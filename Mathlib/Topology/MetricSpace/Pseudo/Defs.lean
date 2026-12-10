@@ -120,7 +120,8 @@ private theorem dist_nonneg' {α} {x y : α} (dist : α → α → ℝ)
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- A pseudometric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
+/--
+A pseudometric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
 reflexivity `dist x x = 0`, commutativity `dist x y = dist y x`, and the triangle inequality
 `dist x z ≤ dist x y + dist y z`.
 
@@ -417,10 +418,12 @@ theorem ball_eq_empty : ball x ε = ∅ ↔ ε ≤ 0 := by
 @[simp]
 theorem ball_zero : ball x 0 = ∅ := by rw [ball_eq_empty]
 
-/-- If a point belongs to an open ball, then there is a strictly smaller radius whose ball also
+/--
+If a point belongs to an open ball, then there is a strictly smaller radius whose ball also
 contains it.
 
-See also `exists_lt_subset_ball`. -/
+See also `exists_lt_subset_ball`.
+-/
 theorem exists_lt_mem_ball_of_mem_ball (h : x ∈ ball y ε) : ∃ ε' < ε, x ∈ ball y ε' := by
   simpa [mem_ball] using exists_between' h
 
@@ -692,11 +695,13 @@ theorem uniformity_basis_dist :
   rw [toUniformSpace_eq]
   exact UniformSpace.hasBasis_ofFun (exists_gt _) ..
 
-/-- Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
 
 For specific bases see `uniformity_basis_dist`, `uniformity_basis_dist_inv_nat_succ`,
-and `uniformity_basis_dist_inv_nat_pos`. -/
+and `uniformity_basis_dist_inv_nat_pos`.
+-/
 protected theorem mk_uniformity_basis {β : Type*} {p : β → Prop} {f : β → ℝ}
     (hf₀ : ∀ i, p i → 0 < f i) (hf : ∀ ⦃ε⦄, 0 < ε → ∃ i, p i ∧ f i ≤ ε) :
     (𝓤 α).HasBasis p fun i => { p : α × α | dist p.1 p.2 < f i } := by
@@ -736,12 +741,14 @@ theorem uniformity_basis_dist_lt {R : ℝ} (hR : 0 < R) :
     ⟨min r (R / 2), ⟨lt_min hr (half_pos hR), min_lt_iff.2 <| Or.inr (half_lt_self hR)⟩,
       min_le_left _ _⟩
 
-/-- Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then closed neighborhoods of the diagonal of sizes `{f i | p i}`
 form a basis of `𝓤 α`.
 
 Currently we have only one specific basis `uniformity_basis_dist_le` based on this constructor.
-More can be easily added if needed in the future. -/
+More can be easily added if needed in the future.
+-/
 protected theorem mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β → ℝ}
     (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
     (𝓤 α).HasBasis p fun x => { p : α × α | dist p.1 p.2 ≤ f x } := by
@@ -1042,9 +1049,11 @@ theorem Metric.closedEBall_coe {x : α} {ε : ℝ≥0} :
     closedEBall x ε = closedBall x ε := by
   rw [← closedEBall_ofReal ε.coe_nonneg, ENNReal.ofReal_coe_nnreal]
 
-/-- Metric ball of radius `r` is a subset of the extended metric ball of radius `ENNReal.ofReal r`.
+/--
+Metric ball of radius `r` is a subset of the extended metric ball of radius `ENNReal.ofReal r`.
 
-For `r ≥ 0`, this inclusion is an equality, see `Metric.closedEBall_ofReal`. -/
+For `r ≥ 0`, this inclusion is an equality, see `Metric.closedEBall_ofReal`.
+-/
 theorem Metric.closedBall_subset_closedEBall {x : α} {r : ℝ} :
     closedBall x r ⊆ closedEBall x (.ofReal r) := by
   simp +contextual [subset_def, edist_dist, ENNReal.ofReal_le_ofReal]

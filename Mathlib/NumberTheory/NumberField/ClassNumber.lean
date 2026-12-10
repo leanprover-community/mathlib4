@@ -54,13 +54,15 @@ variable (K : Type*) [Field K] [NumberField K]
 
 namespace NumberField
 
-/-- The Minkowski bound of a number field `K`, i.e. the real number
+/--
+The Minkowski bound of a number field `K`, i.e. the real number
 `(4 / π) ^ r₂ * (n ! / n ^ n * √|discr K|)`, where `n` is the degree of `K` over `ℚ` and `r₂` is the
 number of complex places of `K`. Every class in the class group of `𝓞 K` contains an integral ideal
 of norm at most `minkowskiNormBound K`, see `NumberField.exists_ideal_in_class_of_norm_le`.
 
 This should not be confused with `NumberField.mixedEmbedding.minkowskiBound`, the bound that appears
-in Minkowski's convex body theorem. -/
+in Minkowski's convex body theorem.
+-/
 noncomputable def minkowskiNormBound : ℝ :=
   letI r₂ := nrComplexPlaces K
   letI n := finrank ℚ K

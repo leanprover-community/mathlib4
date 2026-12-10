@@ -51,7 +51,8 @@ inductive Key where
   | proj (typeName : Name) (idx nargs : Nat)
   deriving Inhabited, BEq
 
-/-- Compute the hash of a `RefinedDiscrTree.Key`.
+/--
+Compute the hash of a `RefinedDiscrTree.Key`.
 
 Note: at the root, `.const` is the most common key, and it is very uncommon
 to get the same constant name with a different arity.

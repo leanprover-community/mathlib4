@@ -380,10 +380,12 @@ theorem inl_fst_add_inr_snd_eq [AddZeroClass R] [AddZeroClass A] (x : Unitizatio
     inl x.fst + (x.snd : Unitization R A) = x :=
   Unitization.ext (add_zero x.fst) (zero_add x.snd)
 
-/-- To show a property hold on all `Unitization R A` it suffices to show it holds
+/--
+To show a property hold on all `Unitization R A` it suffices to show it holds
 on terms of the form `inl r + a`.
 
-This can be used as `induction x`. -/
+This can be used as `induction x`.
+-/
 @[elab_as_elim, induction_eliminator, cases_eliminator]
 theorem ind {R A} [AddZeroClass R] [AddZeroClass A] {P : Unitization R A → Prop}
     (inl_add_inr : ∀ (r : R) (a : A), P (inl r + (a : Unitization R A))) (x) : P x :=
@@ -842,12 +844,14 @@ variable [NonUnitalSemiring B] [StarRing B] [Module R B] [SMulCommClass R B B] [
 variable [NonUnitalSemiring C] [StarRing C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C]
 variable [StarModule R B] [StarModule R C]
 
-/-- The functorial map on morphisms between the category of non-unital C⋆-algebras with non-unital
+/--
+The functorial map on morphisms between the category of non-unital C⋆-algebras with non-unital
 star homomorphisms and unital C⋆-algebras with unital star homomorphisms.
 
 This sends `φ : A →⋆ₙₐ[R] B` to a map `Unitization R A →⋆ₐ[R] Unitization R B` given by the formula
 `(r, a) ↦ (r, φ a)` (or perhaps more precisely,
-`algebraMap R _ r + ↑a ↦ algebraMap R _ r + ↑(φ a)`). -/
+`algebraMap R _ r + ↑a ↦ algebraMap R _ r + ↑(φ a)`).
+-/
 @[simps! apply]
 def starMap (φ : A →⋆ₙₐ[R] B) : Unitization R A →⋆ₐ[R] Unitization R B :=
   Unitization.starLift <| (Unitization.inrNonUnitalStarAlgHom R B).comp φ

@@ -252,12 +252,14 @@ section IsHilbertSum
 variable (𝕜 G)
 variable [CompleteSpace E] (V : ∀ i, G i →ₗᵢ[𝕜] E) (F : ι → Submodule 𝕜 E)
 
-/-- Given a family of Hilbert spaces `G : ι → Type*`, a Hilbert sum of `G` consists of a Hilbert
+/--
+Given a family of Hilbert spaces `G : ι → Type*`, a Hilbert sum of `G` consists of a Hilbert
 space `E` and an orthogonal family `V : Π i, G i →ₗᵢ[𝕜] E` such that the induced isometry
 `Φ : lp G 2 → E` is surjective.
 
 Keeping in mind that `lp G 2` is "the" external Hilbert sum of `G : ι → Type*`, this is analogous
-to `DirectSum.IsInternal`, except that we don't express it in terms of actual submodules. -/
+to `DirectSum.IsInternal`, except that we don't express it in terms of actual submodules.
+-/
 structure IsHilbertSum : Prop where
   ofSurjective ::
   /-- The orthogonal family constituting the summands in the Hilbert sum. -/
@@ -644,11 +646,13 @@ section reindex
 
 variable {𝕜 E} {ι' : Type*}
 
-/-- For a HilbertBasis `b` indexed by `ι`, `b.reindex (e : ι ≃ ι')` is a `HilbertBasis` indexed
+/--
+For a HilbertBasis `b` indexed by `ι`, `b.reindex (e : ι ≃ ι')` is a `HilbertBasis` indexed
 by `ι'`.
 
 TODO: Prove this using `LinearIsometryEquiv.lpCongrLeft`, like `OrthonormalBasis.reindex`, once
-that equivalence exists. -/
+that equivalence exists.
+-/
 protected def reindex (b : HilbertBasis ι 𝕜 E) (e : ι ≃ ι') : HilbertBasis ι' 𝕜 E :=
   HilbertBasis.mk (b.orthonormal.comp _ e.symm.injective) (by simp)
 

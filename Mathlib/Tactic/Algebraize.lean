@@ -94,7 +94,8 @@ def algebraizeGetParam (thm : Name) (stx : Syntax) : AttrM Name := do
       throwError "theorem name must be of the form `RingHom.Property` if no argument is provided"
   | _ => throwError "unexpected algebraize argument"
 
-/-- A user attribute that is used to tag `RingHom` properties that can be converted to `Algebra`
+/--
+A user attribute that is used to tag `RingHom` properties that can be converted to `Algebra`
 properties. Using an (optional) parameter, it will also generate a `Name` of a declaration which
 will help the `algebraize` tactic access the corresponding `Algebra` property.
 
@@ -110,7 +111,8 @@ There are two cases for what declaration corresponding to this `Name` can be.
 
 Finally, if no argument is provided to the `algebraize` attribute, it is assumed that the tagged
 declaration has name `RingHom.Property` and that the corresponding `Algebra` property has name
-`Algebra.Property`. The attribute then returns `Algebra.Property` (so assume case 1 above). -/
+`Algebra.Property`. The attribute then returns `Algebra.Property` (so assume case 1 above).
+-/
 initialize algebraizeAttr : ParametricAttribute Name ←
   registerParametricAttribute {
     name := `algebraize,
@@ -125,12 +127,14 @@ namespace Mathlib.Tactic
 
 namespace Algebraize
 
-/-- Given an expression `f` of type `RingHom A B` where `A` and `B` are commutative semirings,
+/--
+Given an expression `f` of type `RingHom A B` where `A` and `B` are commutative semirings,
 this function adds the instance `Algebra A B` to the context (if it does not already exist).
 
 This function also requires the type of `f`, given by the parameter `ft`. The reason this is done
 (even though `ft` can be inferred from `f`) is to avoid recomputing `ft` in the `algebraize` tactic,
-as when `algebraize` calls `addAlgebraInstanceFromRingHom` it has already computed `ft`. -/
+as when `algebraize` calls `addAlgebraInstanceFromRingHom` it has already computed `ft`.
+-/
 def addAlgebraInstanceFromRingHom (f ft : Expr) : TacticM Unit := withMainContext do
   let (_, l) := ft.getAppFnArgs
   -- The type of the corresponding algebra instance
@@ -244,7 +248,8 @@ open Algebraize Lean.Parser.Tactic
 /-- A list of terms passed to `algebraize` as argument. -/
 syntax algebraizeTermSeq := " [" withoutPosition(term,*,?) "]"
 
-/-- Tactic that, given `RingHom`s, adds the corresponding `Algebra` and (if possible)
+/--
+Tactic that, given `RingHom`s, adds the corresponding `Algebra` and (if possible)
 `IsScalarTower` instances, as well as `Algebra` corresponding to `RingHom` properties available
 as hypotheses.
 
@@ -257,7 +262,8 @@ The tactic also comes with a configuration option `properties`. If set to `true`
 tactic searches through the local context for `RingHom` properties that can be converted to
 `Algebra` properties. The macro `algebraize_only` calls
 `algebraize -properties`,
-so in other words it only adds `Algebra` and `IsScalarTower` instances. -/
+so in other words it only adds `Algebra` and `IsScalarTower` instances.
+-/
 syntax "algebraize " optConfig (algebraizeTermSeq)? : tactic
 
 elab_rules : tactic

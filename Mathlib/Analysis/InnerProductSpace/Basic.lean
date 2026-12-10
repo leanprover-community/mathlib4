@@ -123,9 +123,11 @@ theorem inner_smul_real_right (x y : E) (r : ℝ) : ⟪x, (r : 𝕜) • y⟫ = 
 
 variable (𝕜)
 
-/-- The inner product as a sesquilinear map.
+/--
+The inner product as a sesquilinear map.
 
-Note that in the case `𝕜 = ℝ` this is a bilinear form. -/
+Note that in the case `𝕜 = ℝ` this is a bilinear form.
+-/
 def innerₛₗ : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜 :=
   LinearMap.mk₂'ₛₗ _ _ (fun v w => ⟪v, w⟫) inner_add_left (fun _ _ _ => inner_smul_left _ _ _)
     inner_add_right fun _ _ _ => inner_smul_right _ _ _

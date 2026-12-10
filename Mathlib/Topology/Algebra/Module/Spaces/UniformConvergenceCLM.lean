@@ -75,12 +75,14 @@ variable {𝕜₁ 𝕜₂ : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] (
   [AddCommGroup F] [Module 𝕜₂ F]
 variable (F)
 
-/-- Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
+/--
+Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
 `UniformConvergenceCLM σ F 𝔖` (denoted `E →SLᵤ[σ, 𝔖] F`) is a type synonym of `E →SL[σ] F` equipped
 with the "topology of uniform convergence on the elements of `𝔖`".
 
 If the continuous linear image of any element of `𝔖` is bounded, this makes `E →SL[σ] F` a
-topological vector space. -/
+topological vector space.
+-/
 @[nolint unusedArguments]
 def UniformConvergenceCLM [TopologicalSpace F] (_ : Set (Set E)) := E →SL[σ] F
 

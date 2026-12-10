@@ -62,12 +62,14 @@ open Filter Metric Set
 
 open ContinuousLinearMap (id)
 
-/-- We say that `f` approximates a continuous linear map `f'` on `s` with constant `c`,
+/--
+We say that `f` approximates a continuous linear map `f'` on `s` with constant `c`,
 if `‖f x - f y - f' (x - y)‖ ≤ c * ‖x - y‖` whenever `x, y ∈ s`.
 
 This predicate is defined to facilitate the splitting of the inverse function theorem into small
 lemmas. Some of these lemmas can be useful, e.g., to prove that the inverse function is defined
-on a specific set. -/
+on a specific set.
+-/
 def ApproximatesLinearOn (f : E → F) (f' : E →L[𝕜] F) (s : Set E) (c : ℝ≥0) : Prop :=
   ∀ x ∈ s, ∀ y ∈ s, ‖f x - f y - f' (x - y)‖ ≤ c * ‖x - y‖
 
@@ -345,11 +347,13 @@ protected theorem surjective [CompleteSpace E] (hf : ApproximatesLinearOn f (f' 
     refine ((tendsto_id.const_mul_atTop hc').frequently hp.frequently).mono ?_
     exact fun R h y hy => h hy
 
-/-- A map approximating a linear equivalence on a set defines a partial equivalence on this set.
+/--
+A map approximating a linear equivalence on a set defines a partial equivalence on this set.
 Should not be used outside of this file, because it is superseded by `toOpenPartialHomeomorph`
 below.
 
-This is a first step towards the inverse function. -/
+This is a first step towards the inverse function.
+-/
 def toPartialEquiv (hf : ApproximatesLinearOn f (f' : E →L[𝕜] F) s c)
     (hc : Subsingleton E ∨ c < N⁻¹) : PartialEquiv E F :=
   (hf.injOn hc).toPartialEquiv _ _

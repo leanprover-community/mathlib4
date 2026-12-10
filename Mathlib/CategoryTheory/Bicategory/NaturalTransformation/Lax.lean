@@ -346,9 +346,11 @@ attribute [nolint docBlame] CategoryTheory.Lax.StrongTrans.app
 attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
-/-- A structure on a lax transformation that promotes it to a strong transformation.
+/--
+A structure on a lax transformation that promotes it to a strong transformation.
 
-See `StrongTrans.mkOfLax`. -/
+See `StrongTrans.mkOfLax`.
+-/
 structure LaxTrans.StrongCore {F G : B ⥤ᴸ C} (η : F ⟶ G) where
   /-- The underlying 2-isomorphisms of the naturality constraint. -/
   naturality {a b : B} (f : a ⟶ b) : η.app a ≫ G.map f ≅ F.map f ≫ η.app b

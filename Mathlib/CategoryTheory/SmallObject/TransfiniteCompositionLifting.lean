@@ -70,7 +70,8 @@ namespace transfiniteComposition
 variable {F : J ⥤ C} (c : Cocone F) (hc : IsColimit c)
   {X Y : C} (p : X ⟶ Y) (f : F.obj ⊥ ⟶ X) (g : c.pt ⟶ Y)
 
-/-- Given a cocone `c` for a functor `F : J ⥤ C` from a well-ordered type,
+/--
+Given a cocone `c` for a functor `F : J ⥤ C` from a well-ordered type,
 and maps `p : X ⟶ Y`, `f : F.obj ⊥ ⟶ X`, `g : c.pt ⟶ Y`, this structure
 contains the data of a map `F.obj j ⟶ X` such that `F.map (homOfLE bot_le) ≫ f' = f`
 and `f' ≫ p = c.ι.app j ≫ g`. (This implies that the outer square below
@@ -120,7 +121,8 @@ F.obj (succ j) ---> c.pt ---> Y
 
 (Using the lifting property for this square is the key ingredient
 in the proof that the left lifting property with respect to `p`
-is stable under transfinite composition.) -/
+is stable under transfinite composition.)
+-/
 lemma sq [SuccOrder J] :
     CommSq sq'.f' (F.map (homOfLE (Order.le_succ j))) p (c.ι.app _ ≫ g) where
   w := by simp

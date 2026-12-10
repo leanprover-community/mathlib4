@@ -218,11 +218,13 @@ open scoped NNReal
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace% x)]
   [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace% x)]
 
-/-- Register on the tangent space to a normed vector space the same `NormedAddCommGroup` structure
+/--
+Register on the tangent space to a normed vector space the same `NormedAddCommGroup` structure
 as in the vector space.
 
 Should not be a global instance, as it does not coincide definitionally with the Riemannian
-structure for inner product spaces, but can be activated locally. -/
+structure for inner product spaces, but can be activated locally.
+-/
 @[instance_reducible]
 def normedAddCommGroupTangentSpaceVectorSpace (x : E) :
     NormedAddCommGroup (TangentSpace% x) :=
@@ -230,11 +232,13 @@ def normedAddCommGroupTangentSpaceVectorSpace (x : E) :
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
 
-/-- Register on the tangent space to a normed vector space the same `NormedSpace` structure
+/--
+Register on the tangent space to a normed vector space the same `NormedSpace` structure
 as in the vector space.
 
 Should not be a global instance, as it does not coincide definitionally with the Riemannian
-structure for inner product spaces, but can be activated locally. -/
+structure for inner product spaces, but can be activated locally.
+-/
 @[instance_reducible]
 def normedSpaceTangentSpaceVectorSpace (x : E) : NormedSpace ℝ (TangentSpace% x) :=
   inferInstanceAs (NormedSpace ℝ E)
@@ -525,12 +529,14 @@ lemma setOfPred_riemannianEDist_lt_subset_nhds' [RegularSpace M] {x : M} {s : Se
 alias setOf_riemannianEDist_lt_subset_nhds' := setOfPred_riemannianEDist_lt_subset_nhds'
 
 variable (M) in
-/-- The pseudoemetric space structure associated to a Riemannian metric on a manifold. Designed
+/--
+The pseudoemetric space structure associated to a Riemannian metric on a manifold. Designed
 so that the topology is defeq to the original one.
 
 This should only be used when constructing data in specific situations. To develop the theory,
 one should rather assume that there is an already existing emetric space structure, which satisfies
-additionally the predicate `IsRiemannianManifold I M`. -/
+additionally the predicate `IsRiemannianManifold I M`.
+-/
 @[reducible] def PseudoEMetricSpace.ofRiemannianMetric [RegularSpace M] : PseudoEMetricSpace M :=
   PseudoEMetricSpace.ofEDistOfTopology (riemannianEDist I (M := M))
     (fun _ ↦ riemannianEDist_self)
@@ -550,12 +556,14 @@ instance [RegularSpace M] :
   exact ⟨fun x y ↦ rfl⟩
 
 variable (M) in
-/-- The emetric space structure associated to a Riemannian metric on a manifold. Designed
+/--
+The emetric space structure associated to a Riemannian metric on a manifold. Designed
 so that the topology is defeq to the original one.
 
 This should only be used when constructing data in specific situations. To develop the theory,
 one should rather assume that there is an already existing emetric space structure, which satisfies
-additionally the predicate `IsRiemannianManifold I M`. -/
+additionally the predicate `IsRiemannianManifold I M`.
+-/
 @[reducible] def EMetricSpace.ofRiemannianMetric [T3Space M] : EMetricSpace M :=
   letI : PseudoEMetricSpace M := .ofRiemannianMetric I M
   EMetricSpace.ofT0PseudoEMetricSpace M

@@ -26,9 +26,11 @@ variable {V : Type u} {V' : Type v} {G : SimpleGraph V} {G' : SimpleGraph V'}
 
 namespace Subgraph
 
-/-- A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
+/--
+A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Preconnected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Preconnected
 
@@ -40,9 +42,11 @@ instance {H : G.Subgraph} : CoeFun H.Preconnected (fun _ => ∀ u v : H.verts, H
 protected lemma preconnected_iff {H : G.Subgraph} :
     H.Preconnected ↔ H.coe.Preconnected := ⟨fun ⟨h⟩ => h, .mk⟩
 
-/-- A subgraph is connected if it is connected when coerced to be a simple graph.
+/--
+A subgraph is connected if it is connected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Connected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Connected
 

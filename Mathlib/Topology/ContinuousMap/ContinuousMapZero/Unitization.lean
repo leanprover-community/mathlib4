@@ -31,11 +31,13 @@ variable {X R : Type*} [TopologicalSpace X] [Zero X] [TopologicalSpace R]
 variable [CommRing R] [IsTopologicalRing R] [StarRing R] [ContinuousStar R]
 
 variable (X R) in
-/-- The canonical star algebra isomorphism `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)` which sends
+/--
+The canonical star algebra isomorphism `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)` which sends
 `(r, f)` to the function `fun x ↦ r + f x` whose inverse sends `g` to `(g 0, fun x ↦ g x - g 0)`.
 
 This is the map obtained by lifting the coercion `C(X, R)₀ → C(X, R)` to the unitization
-(see `ContinuousMapZero.toStarAlgHom_unitizationStarAlgEquiv`). -/
+(see `ContinuousMapZero.toStarAlgHom_unitizationStarAlgEquiv`).
+-/
 def unitizationStarAlgEquiv : Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R) where
   __ := starLift (toContinuousMapHom (X := X) (R := R))
   toFun := starLift _

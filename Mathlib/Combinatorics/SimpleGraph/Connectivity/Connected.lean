@@ -350,11 +350,13 @@ theorem Preconnected.infinite_edgeSet_iff_infinite (h : G.Preconnected) :
   contrapose!
   exact h.finite_edgeSet_iff_finite
 
-/-- A graph is connected if it's preconnected and contains at least one vertex.
+/--
+A graph is connected if it's preconnected and contains at least one vertex.
 This follows the convention observed by mathlib that something is connected iff it has
 exactly one connected component.
 
-There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`. -/
+There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`.
+-/
 @[mk_iff]
 structure Connected : Prop where
   protected preconnected : G.Preconnected

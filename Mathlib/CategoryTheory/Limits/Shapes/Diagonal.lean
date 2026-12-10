@@ -132,7 +132,8 @@ abbrev pullbackDiagonalMapIso.inv : pullback i₁ i₂ ⟶
         · simp only [condition_assoc, Category.assoc, diagonal_snd, Category.comp_id, limit.lift_π,
           PullbackCone.mk_π_app, limit.lift_π_assoc, cospan_right])
 
-/-- This iso witnesses the fact that
+/--
+This iso witnesses the fact that
 given `f : X ⟶ Y`, `i : U ⟶ Y`, and `i₁ : V₁ ⟶ X ×[Y] U`, `i₂ : V₂ ⟶ X ×[Y] U`, the diagram
 
 ```
@@ -207,7 +208,8 @@ section
 
 variable {S T : C} (f : X ⟶ T) (g : Y ⟶ T) (i : T ⟶ S)
 
-/-- This iso witnesses the fact that
+/--
+This iso witnesses the fact that
 given `f : X ⟶ T`, `g : Y ⟶ T`, and `i : T ⟶ S`, the diagram
 
 ```
@@ -377,7 +379,8 @@ lemma pullback_lift_diagonal_isPullback (g : Y ⟶ X) (f : X ⟶ S) :
 
 end
 
-/-- Given the following diagram with `S ⟶ S'` a monomorphism,
+/--
+Given the following diagram with `S ⟶ S'` a monomorphism,
 
 ```
     X ⟶ X'

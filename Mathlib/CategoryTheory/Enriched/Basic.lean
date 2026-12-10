@@ -50,7 +50,8 @@ open MonoidalCategory
 
 variable (V : Type v) [Category.{w} V] [MonoidalCategory V]
 
-/-- A `V`-category is a category enriched in a monoidal category `V`.
+/--
+A `V`-category is a category enriched in a monoidal category `V`.
 
 Note that we do not assume that `V` is a concrete category,
 so there may not be an "honest" underlying category at all!
@@ -187,7 +188,8 @@ section
 
 variable {W : Type v} [Category.{w} W] [MonoidalCategory W] [EnrichedCategory W C]
 
-/-- A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
+/--
+A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
 In a moment we will equip this with the (honest) category structure
 so that `X ⟶ Y` is `(𝟙_ W) ⟶ (X ⟶[W] Y)`.
 

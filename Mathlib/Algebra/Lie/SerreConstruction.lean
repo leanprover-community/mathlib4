@@ -138,10 +138,12 @@ end CartanMatrix
 
 variable [DecidableEq B]
 
-/-- The Lie algebra corresponding to a Cartan matrix.
+/--
+The Lie algebra corresponding to a Cartan matrix.
 
 Note that it is defined for any matrix of integers. Its value for non-Cartan matrices should be
-regarded as junk. -/
+regarded as junk.
+-/
 def Matrix.ToLieAlgebra :=
   FreeLieAlgebra R _ ⧸ CartanMatrix.Relations.toIdeal R CM
 deriving LieRing, Inhabited, LieAlgebra R

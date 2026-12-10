@@ -74,10 +74,12 @@ variable (n)
 
 namespace AddMonoidHom
 
-/-- Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
+/--
+Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
 
 See also:
-`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap` -/
+`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap`
+-/
 def toZModLinearMap (f : M →+ M₁) : M →ₗ[ZMod n] M₁ := { f with map_smul' := ZMod.map_smul f }
 
 theorem toZModLinearMap_injective : Function.Injective <| toZModLinearMap n (M := M) (M₁ := M₁) :=
@@ -96,9 +98,11 @@ end AddMonoidHom
 
 namespace AddSubgroup
 
-/-- Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
+/--
+Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
 
-See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`. -/
+See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`.
+-/
 def toZModSubmodule : AddSubgroup M ≃o Submodule (ZMod n) M where
   toFun S := { S with smul_mem' := fun c _ h ↦ ZMod.smul_mem (K := S) h c }
   invFun := Submodule.toAddSubgroup

@@ -347,10 +347,12 @@ theorem IsProperMap.universally_closed (Z) [TopologicalSpace Z] (h : IsProperMap
   -- `f × id` is proper as a product of proper maps, hence closed.
   (h.prodMap isProperMap_id).isClosedMap
 
-/-- A function into a compact space with a closed graph is continuous.
+/--
+A function into a compact space with a closed graph is continuous.
 
 For the closed graph theorem of functional analysis, about linear maps between Banach spaces, see
-`LinearMap.continuous_of_isClosed_graph`. -/
+`LinearMap.continuous_of_isClosed_graph`.
+-/
 theorem continuous_of_isClosed_graph [CompactSpace Y] (hf : IsClosed f.graph) : Continuous f := by
   rw [continuous_iff_isClosed]
   intro C hC

@@ -60,11 +60,13 @@ partial def eraseUnivs (e : Expr) : Expr :=
   | .proj _ _ s => e.updateProj! (eraseUnivs s)
   | e => e
 
-/-- Sort the hypotheses in `e` into a normalized order by sorting their types.
+/--
+Sort the hypotheses in `e` into a normalized order by sorting their types.
 Also replace universe levels with a default value.
 
 TODO: When there are multiple variables of the same type, their order will not be changed.
-This is a limitation of the current approach. -/
+This is a limitation of the current approach.
+-/
 def sortBinders (e : Expr) : MetaM Expr := do
   (if e.isLambda then lambdaTelescope else forallTelescope) e fun fvars e ↦ do
   let n := fvars.size

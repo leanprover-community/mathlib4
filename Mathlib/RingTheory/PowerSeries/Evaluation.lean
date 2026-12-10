@@ -122,10 +122,12 @@ variable (φ : R →+* S) (a : S)
 
 variable [UniformSpace R] [UniformSpace S]
 
-/-- Evaluation of a power series `f` at a point `a`.
+/--
+Evaluation of a power series `f` at a point `a`.
 
 It coincides with the evaluation of `f` as a polynomial if `f` is the coercion of a polynomial.
-Otherwise, it is only relevant if `φ` is continuous and `a` is topologically nilpotent. -/
+Otherwise, it is only relevant if `φ` is continuous and `a` is topologically nilpotent.
+-/
 noncomputable def eval₂ : PowerSeries R → S :=
   MvPowerSeries.eval₂ φ (fun _ ↦ a)
 

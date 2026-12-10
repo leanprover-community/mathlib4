@@ -135,11 +135,13 @@ public def UnfoldBoundaries.cast (b : UnfoldBoundaries) (e expectedType : Expr) 
     throwError "@[{attr}] failed to insert a cast to make `{e}` \
       have type `{expectedType}`\n\n{ex.toMessageData}"
 
-/-- Modify `e` so that it is well typed if the constants in `b` cannot be unfolded.
+/--
+Modify `e` so that it is well typed if the constants in `b` cannot be unfolded.
 
 Note: it may be that `e` contains some constant whose type is not well typed in this setting.
 We don't make an effort to replace such constants.
-It seems that this approximation works well enough. -/
+It seems that this approximation works well enough.
+-/
 public def UnfoldBoundaries.insertBoundaries (b : UnfoldBoundaries) (e : Expr) (attr : Name) :
     MetaM Expr :=
   run b <| Meta.transform e (post := fun e ↦ e.withApp fun f args =>

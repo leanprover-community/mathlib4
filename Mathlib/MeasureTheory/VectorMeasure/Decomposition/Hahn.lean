@@ -154,12 +154,14 @@ private theorem someExistsOneDivLT_lt (hi : ¬s ≤[i] 0) :
   let ⟨_, _, h⟩ := someExistsOneDivLT_spec hi
   h
 
-/-- Given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively where
+/--
+Given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively where
 `restrictNonposSeq s i 0 = someExistsOneDivLT s (i \ ∅)` and
 `restrictNonposSeq s i (n + 1) = someExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq k)`.
 
 For each `n : ℕ`,`s (restrictNonposSeq s i n)` is close to maximal among all subsets of
-`i \ ⋃ k ≤ n, restrictNonposSeq s i k`. -/
+`i \ ⋃ k ≤ n, restrictNonposSeq s i k`.
+-/
 private def restrictNonposSeq (s : SignedMeasure α) (i : Set α) : ℕ → Set α
   | 0 => someExistsOneDivLT s (i \ ∅) -- I used `i \ ∅` instead of `i` to simplify some proofs
   | n + 1 =>

@@ -138,7 +138,8 @@ theorem KaehlerDifferential.span_range_eq_ideal :
     conv_rhs => rw [← Submodule.span_span_of_tower S]
     exact Submodule.subset_span
 
-/-- The module of Kähler differentials (Kahler differentials, Kaehler differentials).
+/--
+The module of Kähler differentials (Kahler differentials, Kaehler differentials).
 This is implemented as `I / I ^ 2` with `I` the kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`.
 To view elements as a linear combination of the form `s • D s'`, use
 `KaehlerDifferential.tensorProductTo_surjective` and `Derivation.tensorProductTo_tmul`.

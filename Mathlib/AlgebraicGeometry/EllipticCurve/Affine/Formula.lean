@@ -113,10 +113,12 @@ side condition of `slope_of_Y_eq` -- except if `negY` is implicit-reducible.
 So this attribute improves the confluence of `simp`.
 -/
 variable (W') in
-/-- The `Y`-coordinate of `-(x, y)` for a nonsingular affine point `(x, y)` on a Weierstrass curve
+/--
+The `Y`-coordinate of `-(x, y)` for a nonsingular affine point `(x, y)` on a Weierstrass curve
 `W`.
 
-This depends on `W`, and has argument order: `x`, `y`. -/
+This depends on `W`, and has argument order: `x`, `y`.
+-/
 @[simp, implicit_reducible]
 def negY (x y : R) : R :=
   -y - W'.a₁ * x - W'.a₃
@@ -164,7 +166,8 @@ section slope
 variable [DecidableEq F]
 
 variable (W) in
-/-- The slope of the line through two nonsingular affine points `(x₁, y₁)` and `(x₂, y₂)` on a
+/--
+The slope of the line through two nonsingular affine points `(x₁, y₁)` and `(x₂, y₂)` on a
 Weierstrass curve `W`.
 
 If `x₁ ≠ x₂`, then this line is the secant of `W` through `(x₁, y₁)` and `(x₂, y₂)`, and has slope
@@ -172,7 +175,8 @@ If `x₁ ≠ x₂`, then this line is the secant of `W` through `(x₁, y₁)` a
 at `(x₁, y₁) = (x₂, y₂)`, and has slope `(3x₁² + 2a₂x₁ + a₄ - a₁y₁) / (2y₁ + a₁x₁ + a₃)`. Otherwise,
 this line is vertical, in which case this returns the value `0`.
 
-This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `y₂`. -/
+This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `y₂`.
+-/
 def slope (x₁ x₂ y₁ y₂ : F) : F :=
   if x₁ = x₂ then if y₁ = W.negY x₂ y₂ then 0
     else (3 * x₁ ^ 2 + 2 * W.a₂ * x₁ + W.a₄ - W.a₁ * y₁) / (y₁ - W.negY x₁ y₁)
@@ -238,28 +242,34 @@ lemma addPolynomial_eq (x y ℓ : R) : W'.addPolynomial x y ℓ = -Cubic.toPoly
   ring1
 
 variable (W') in
-/-- The `X`-coordinate of `(x₁, y₁) + (x₂, y₂)` for two nonsingular affine points `(x₁, y₁)` and
+/--
+The `X`-coordinate of `(x₁, y₁) + (x₂, y₂)` for two nonsingular affine points `(x₁, y₁)` and
 `(x₂, y₂)` on a Weierstrass curve `W`, where the line through them has a slope of `ℓ`.
 
-This depends on `W`, and has argument order: `x₁`, `x₂`, `ℓ`. -/
+This depends on `W`, and has argument order: `x₁`, `x₂`, `ℓ`.
+-/
 @[simp]
 def addX (x₁ x₂ ℓ : R) : R :=
   ℓ ^ 2 + W'.a₁ * ℓ - W'.a₂ - x₁ - x₂
 
 variable (W') in
-/-- The `Y`-coordinate of `-((x₁, y₁) + (x₂, y₂))` for two nonsingular affine points `(x₁, y₁)` and
+/--
+The `Y`-coordinate of `-((x₁, y₁) + (x₂, y₂))` for two nonsingular affine points `(x₁, y₁)` and
 `(x₂, y₂)` on a Weierstrass curve `W`, where the line through them has a slope of `ℓ`.
 
-This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `ℓ`. -/
+This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `ℓ`.
+-/
 @[simp]
 def negAddY (x₁ x₂ y₁ ℓ : R) : R :=
   ℓ * (W'.addX x₁ x₂ ℓ - x₁) + y₁
 
 variable (W') in
-/-- The `Y`-coordinate of `(x₁, y₁) + (x₂, y₂)` for two nonsingular affine points `(x₁, y₁)` and
+/--
+The `Y`-coordinate of `(x₁, y₁) + (x₂, y₂)` for two nonsingular affine points `(x₁, y₁)` and
 `(x₂, y₂)` on a Weierstrass curve `W`, where the line through them has a slope of `ℓ`.
 
-This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `ℓ`. -/
+This depends on `W`, and has argument order: `x₁`, `x₂`, `y₁`, `ℓ`.
+-/
 def addY (x₁ x₂ y₁ ℓ : R) : R :=
   W'.negY (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ)
 

@@ -33,7 +33,8 @@ abbrev commSemiringOfCommRing {u : Level} {α : Q(Type u)}
     (rα : Q(CommRing $α)) : Q(CommSemiring $α) :=
   q(CommRing.toCommSemiring (α := $α) (s := $rα))
 
-/-- Parse an array literal into an array of element expressions.
+/--
+Parse an array literal into an array of element expressions.
 
 Compared to `getArrayLit?`, this also performs `whnf`.
 -/

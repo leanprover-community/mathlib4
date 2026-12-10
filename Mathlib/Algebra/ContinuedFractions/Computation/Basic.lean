@@ -171,7 +171,8 @@ protected def seq1 (v : K) : Stream'.Seq1 <| IntFractPair K :=
 
 end IntFractPair
 
-/-- Returns the `GenContFract` of a value. In fact, the returned gcf is also a `ContFract` that
+/--
+Returns the `GenContFract` of a value. In fact, the returned gcf is also a `ContFract` that
 terminates if and only if `v` is rational
 (see `Mathlib/Algebra/ContinuedFractions/Computation/TerminatesIffRat.lean`).
 

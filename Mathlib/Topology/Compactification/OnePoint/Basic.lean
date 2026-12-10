@@ -634,7 +634,8 @@ def onePointCongr (h : X ≃ₜ Y) : OnePoint X ≃ₜ OnePoint Y where
 
 end Homeomorph
 
-/-- A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
+/--
+A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
 cannot be generalized from `T2Space` to `T1Space`.
 
 Let `α = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `β` be the same space

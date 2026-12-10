@@ -114,11 +114,13 @@ theorem liftAux.smul (r : R) (x) : liftAux f (r • x) = r • liftAux f x :=
   liftAux.smulₛₗ _ _
 
 variable (f') in
-/-- Constructing a linear map `M ⊗ N → P` given a bilinear map `M → N → P` with the property that
+/--
+Constructing a linear map `M ⊗ N → P` given a bilinear map `M → N → P` with the property that
 its composition with the canonical bilinear map `M → N → M ⊗ N` is
 the given bilinear map `M → N → P`.
 
-This works for semilinear maps. -/
+This works for semilinear maps.
+-/
 def lift : M ⊗[R] N →ₛₗ[σ₁₂] P₂ :=
   { liftAux f' with map_smul' := liftAux.smulₛₗ }
 
@@ -408,7 +410,8 @@ theorem tmul_sub (m : M) (p₁ p₂ : P) : m ⊗ₜ (p₁ - p₂) = m ⊗ₜ[R] 
 theorem sub_tmul (m₁ m₂ : M) (n : N) : (m₁ - m₂) ⊗ₜ n = m₁ ⊗ₜ[R] n - m₂ ⊗ₜ[R] n :=
   (mk R M N).map_sub₂ _ _ _
 
-/-- While the tensor product will automatically inherit a ℤ-module structure from
+/--
+While the tensor product will automatically inherit a ℤ-module structure from
 `AddCommGroup.toIntModule`, that structure won't be compatible with lemmas like `tmul_smul` unless
 we use a `ℤ-Module` instance provided by `TensorProduct.left_module`.
 

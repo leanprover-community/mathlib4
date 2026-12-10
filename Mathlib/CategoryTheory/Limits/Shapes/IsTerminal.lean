@@ -205,7 +205,8 @@ def terminalUnopOfInitial {X : Cᵒᵖ} (t : IsInitial X) : IsTerminal X.unop wh
   lift s := (t.to (Opposite.op s.pt)).unop
   uniq _ _ _ := Quiver.Hom.op_inj (t.hom_ext _ _)
 
-/-- A category is an `InitialMonoClass` if the canonical morphism of an initial object is a
+/--
+A category is an `InitialMonoClass` if the canonical morphism of an initial object is a
 monomorphism.  In practice, this is most useful when given an arbitrary morphism out of the chosen
 initial object, see `initial.mono_from`.
 Given a terminal object, this is equivalent to the assumption that the unique morphism from initial

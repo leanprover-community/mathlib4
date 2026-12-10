@@ -47,7 +47,8 @@ variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {K : Type*} [Field K]
 
-/-- `pb : PowerBasis R S` states that `1, pb.gen, ..., pb.gen ^ (pb.dim - 1)`
+/--
+`pb : PowerBasis R S` states that `1, pb.gen, ..., pb.gen ^ (pb.dim - 1)`
 is a basis for the `R`-algebra `S` (viewed as `R`-module).
 
 This is a structure, not a class, since the same algebra can have many power bases.
@@ -278,7 +279,8 @@ theorem constr_pow_mul (pb : PowerBasis A S) {y : S'} (hy : aeval y (minpoly A p
   obtain ⟨g, rfl⟩ := pb.exists_eq_aeval' x'
   simp only [← aeval_mul, pb.constr_pow_aeval hy]
 
-/-- `pb.lift y hy` is the algebra map sending `pb.gen` to `y`,
+/--
+`pb.lift y hy` is the algebra map sending `pb.gen` to `y`,
 where `hy` states the higher powers of `y` are the same as the higher powers of `pb.gen`.
 
 See `PowerBasis.liftEquiv` for a bundled equiv sending `⟨y, hy⟩` to the algebra map.
@@ -301,7 +303,8 @@ theorem lift_aeval (pb : PowerBasis A S) (y : S') (hy : aeval y (minpoly A pb.ge
     pb.lift y hy (aeval pb.gen f) = aeval y f :=
   pb.constr_pow_aeval hy f
 
-/-- `pb.liftEquiv` states that roots of the minimal polynomial of `pb.gen` correspond to
+/--
+`pb.liftEquiv` states that roots of the minimal polynomial of `pb.gen` correspond to
 maps sending `pb.gen` to that root.
 
 This is the bundled equiv version of `PowerBasis.lift`.
@@ -336,7 +339,8 @@ noncomputable def AlgHom.fintype [IsDomain B] (pb : PowerBasis A S) : Fintype (S
   letI := Classical.decEq B
   Fintype.ofEquiv _ pb.liftEquiv'.symm
 
-/-- `pb.equivOfRoot pb' h₁ h₂` is an equivalence of algebras with the same power basis,
+/--
+`pb.equivOfRoot pb' h₁ h₂` is an equivalence of algebras with the same power basis,
 where "the same" means that `pb` is a root of `pb'`s minimal polynomial and vice versa.
 
 See also `PowerBasis.equivOfMinpoly` which takes the hypothesis that the
@@ -374,7 +378,8 @@ theorem equivOfRoot_symm (pb : PowerBasis A S) (pb' : PowerBasis A S')
     (pb.equivOfRoot pb' h₁ h₂).symm = pb'.equivOfRoot pb h₂ h₁ :=
   rfl
 
-/-- `pb.equivOfMinpoly pb' h` is an equivalence of algebras with the same power basis,
+/--
+`pb.equivOfMinpoly pb' h` is an equivalence of algebras with the same power basis,
 where "the same" means that they have identical minimal polynomials.
 
 See also `PowerBasis.equivOfRoot` which takes the hypothesis that each generator is a root of the

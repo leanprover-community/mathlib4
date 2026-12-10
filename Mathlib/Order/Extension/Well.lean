@@ -45,7 +45,8 @@ namespace WellFounded
 
 variable {α : Type u} (r : α → α → Prop) [WellFounded r]
 
-/-- An arbitrary well order on `α` that extends `r`.
+/--
+An arbitrary well order on `α` that extends `r`.
 
 The construction maps `r` into two well-orders: the first map is `WellFounded.rank`, which is not
 necessarily injective but respects the order `r`; the other map is the identity (with an arbitrarily

@@ -1156,7 +1156,8 @@ theorem IsMaximal.mem_pow_mul {R : Type*} [CommSemiring R] (I : Ideal R) [I.IsMa
 
 section Dvd
 
-/-- If `I` divides `J`, then `I` contains `J`.
+/--
+If `I` divides `J`, then `I` contains `J`.
 
 In a Dedekind domain, to divide and contain are equivalent, see `Ideal.dvd_iff_le`.
 -/

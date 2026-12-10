@@ -118,7 +118,8 @@ For example:
 def next (l : List α) (x : α) (h : x ∈ l) : α :=
   nextOr l x (l.get ⟨0, length_pos_of_mem h⟩)
 
-/-- Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
+/--
+Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
 element of `l`. This works from head to tail, (including a check for last element)
 so it will match on first hit, ignoring later duplicates.
 
@@ -787,9 +788,11 @@ is different.
 unsafe instance [Repr α] : Repr (Cycle α) :=
   ⟨fun s _ => "c[" ++ Std.Format.joinSep (s.map repr).lists.unquot.head! ", " ++ "]"⟩
 
-/-- `chain R s` means that `R` holds between adjacent elements of `s`.
+/--
+`chain R s` means that `R` holds between adjacent elements of `s`.
 
-`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a` -/
+`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a`
+-/
 nonrec def Chain (r : α → α → Prop) (c : Cycle α) : Prop :=
   Quotient.liftOn' c
     (fun l =>

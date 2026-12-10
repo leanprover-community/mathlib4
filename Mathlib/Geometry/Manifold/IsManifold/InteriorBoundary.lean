@@ -247,7 +247,8 @@ lemma _root_.DifferentiableAt.mem_interior_convex_of_surjective_fderiv
 
 variable {n : WithTop ℕ∞} [IsManifold I n M] {e e' : OpenPartialHomeomorph M H} {x : M}
 
-/-- For any two charts `e`, `e'` around a point `x` in a C¹ manifold, if `e` maps `x` to the
+/--
+For any two charts `e`, `e'` around a point `x` in a C¹ manifold, if `e` maps `x` to the
 interior of the model space, `e'` does too - in other words, the notion of interior points does not
 depend on any choice of charts.
 
@@ -306,30 +307,36 @@ lemma isInteriorPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx
   rw [isInteriorPoint_iff]
   exact mem_interior_range_iff_of_mem_atlas hn (chart_mem_atlas H x) he (mem_chart_source H x) hx
 
-/-- A point `x` in a C¹ manifold is a boundary point if and only if it gets mapped to the boundary
+/--
+A point `x` in a C¹ manifold is a boundary point if and only if it gets mapped to the boundary
 of the model space by any given chart - in other words, the notion of boundary points does not
 depend on any choice of charts.
 
-Also see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`. -/
+Also see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+-/
 lemma isBoundaryPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx : x ∈ e.source) :
     I.IsBoundaryPoint x ↔ e.extend I x ∈ frontier (e.extend I).target := by
   rw [← not_iff_not, ← I.isInteriorPoint_iff_not_isBoundaryPoint,
     I.isInteriorPoint_iff_of_mem_atlas hn he hx, mem_interior_iff_notMem_frontier]
   exact (e.extend I).mapsTo <| e.extend_source (I := I) ▸ hx
 
-/-- The interior of any C¹ manifold is open.
+/--
+The interior of any C¹ manifold is open.
 
 This is currently only proven for C¹ manifolds, but holds at least for finite-dimensional
-topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`. -/
+topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+-/
 protected lemma isOpen_interior (hn : n ≠ 0) : IsOpen (I.interior M) := by
   refine isOpen_iff_forall_mem_open.2 fun x hx ↦ ⟨_, ?_, isOpen_extChartAt_preimage (I := I) x
     isOpen_interior, mem_chart_source H x, isInteriorPoint_iff.1 hx⟩
   exact fun y hy ↦ (I.isInteriorPoint_iff_of_mem_atlas hn (chart_mem_atlas H x) hy.1).2 hy.2
 
-/-- The boundary of any C¹ manifold is closed.
+/--
+The boundary of any C¹ manifold is closed.
 
 This is currently only proven for C¹ manifolds, but holds at least for finite-dimensional
-topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`. -/
+topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+-/
 protected lemma isClosed_boundary (hn : n ≠ 0) : IsClosed (I.boundary M) := by
   rw [← I.compl_interior, isClosed_compl_iff]
   exact I.isOpen_interior hn

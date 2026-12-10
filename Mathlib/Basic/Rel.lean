@@ -145,9 +145,11 @@ protected def id : SetRel α α := {(a₁, a₂) | a₁ = a₂}
 -- Not simp because `SetRel.inv_eq_self` already proves it
 lemma inv_id : (.id : SetRel α α).inv = .id := by grind
 
-/-- Composition of relation.
+/--
+Composition of relation.
 
-Note that this follows the `CategoryTheory` order of arguments. -/
+Note that this follows the `CategoryTheory` order of arguments.
+-/
 def comp (R : SetRel α β) (S : SetRel β γ) : SetRel α γ := {(a, c) | ∃ b, a ~[R] b ∧ b ~[S] c}
 
 @[inherit_doc] scoped infixl:62 " ○ " => comp
@@ -630,7 +632,9 @@ theorem preimage_eq_core (f : α → β) (s : Set β) : f ⁻¹' s = (Function.g
 
 end Set
 
-/-- A shorthand for `α → β → Prop`.
+/--
+A shorthand for `α → β → Prop`.
 
-Consider using `SetRel` instead if you want extra API for relations. -/
+Consider using `SetRel` instead if you want extra API for relations.
+-/
 abbrev Rel (α β : Sort*) : Sort _ := α → β → Prop

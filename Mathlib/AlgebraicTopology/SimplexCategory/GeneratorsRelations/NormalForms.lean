@@ -146,14 +146,16 @@ end IsAdmissible
 
 end IsAdmissible
 
-/-- The construction `simplicialInsert` describes inserting an element in a list of integer and
+/--
+The construction `simplicialInsert` describes inserting an element in a list of integer and
 moving it to its "right place" according to the simplicial relations. Somewhat miraculously,
 the algorithm is the same for the first or the fifth simplicial relations, making it "valid"
 when we treat the list as a normal form for a morphism satisfying `P_δ`, or for a morphism
 satisfying `P_σ`!
 
 This is similar in nature to `List.orderedInsert`, but note that we increment one of the element
-every time we perform an exchange, making it a different construction. -/
+every time we perform an exchange, making it a different construction.
+-/
 @[local grind]
 def simplicialInsert (a : ℕ) : List ℕ → List ℕ
   | [] => [a]

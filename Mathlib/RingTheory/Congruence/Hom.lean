@@ -301,7 +301,8 @@ def quotientKerEquivOfRightInverse (f : M →+* P) (g : P → M) (hf : Function.
     quotientKerEquivOfRightInverse f g hf x = kerLift f x :=
   rfl
 
-/-- The first isomorphism theorem for rings in the case of a surjective homomorphism.
+/--
+The first isomorphism theorem for rings in the case of a surjective homomorphism.
 
 For a `computable` version, see `RingCon.quotientKerEquivOfRightInverse`.
 -/

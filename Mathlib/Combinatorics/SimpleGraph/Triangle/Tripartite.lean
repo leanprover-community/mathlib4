@@ -50,9 +50,11 @@ variable {α β γ 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrdere
 namespace SimpleGraph
 namespace TripartiteFromTriangles
 
-/-- The underlying relation of the tripartite-from-triangles graph.
+/--
+The underlying relation of the tripartite-from-triangles graph.
 
-Two vertices are related iff there exists a triangle index containing them both. -/
+Two vertices are related iff there exists a triangle index containing them both.
+-/
 @[mk_iff] inductive Rel (t : Finset (α × β × γ)) : α ⊕ β ⊕ γ → α ⊕ β ⊕ γ → Prop
 | in₀₁ ⦃a b c⦄ : (a, b, c) ∈ t → Rel t (in₀ a) (in₁ b)
 | in₁₀ ⦃a b c⦄ : (a, b, c) ∈ t → Rel t (in₁ b) (in₀ a)
@@ -132,11 +134,13 @@ class ExplicitDisjoint (t : Finset (α × β × γ)) : Prop where
   inj₁ : ∀ ⦃a b c b'⦄, (a, b, c) ∈ t → (a, b', c) ∈ t → b = b'
   inj₂ : ∀ ⦃a b c c'⦄, (a, b, c) ∈ t → (a, b, c') ∈ t → c = c'
 
-/-- Predicate on the triangle indices for there to be no accidental triangle.
+/--
+Predicate on the triangle indices for there to be no accidental triangle.
 
 Note that we cheat a bit, since the exact translation of this informal description would have
 `(a', b', c') ∈ t` as a conclusion rather than `a = a' ∨ b = b' ∨ c = c'`. Those conditions are
-equivalent when the explicit triangles are edge-disjoint (which is the case we care about). -/
+equivalent when the explicit triangles are edge-disjoint (which is the case we care about).
+-/
 class NoAccidental (t : Finset (α × β × γ)) : Prop where
   eq_or_eq_or_eq : ∀ ⦃a a' b b' c c'⦄, (a', b, c) ∈ t → (a, b', c) ∈ t → (a, b, c') ∈ t →
     a = a' ∨ b = b' ∨ c = c'

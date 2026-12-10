@@ -83,7 +83,8 @@ protected theorem compExactValue_correctness_of_stream_eq_some_aux_comp {a : K} 
 open GenContFract
   (compExactValue compExactValue_correctness_of_stream_eq_some_aux_comp)
 
-/-- Shows the correctness of `compExactValue` in case the continued fraction
+/--
+Shows the correctness of `compExactValue` in case the continued fraction
 `GenContFract.of v` did not terminate at position `n`. That is, we obtain the
 value `v` if we pass the two successive (auxiliary) continuants at positions `n` and `n + 1` as well
 as the fractional part at `IntFractPair.stream n` to `compExactValue`.

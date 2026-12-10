@@ -301,7 +301,8 @@ Mahler measure (`mahlerMeasure_mul`), it gives the Mignotte bound on coefficient
 factors.
 
 TODO: restate using a dedicated polynomial ℓ² norm once one is defined (see the TODO in
-`Mathlib.Analysis.Polynomial.Norm`). -/
+`Mathlib.Analysis.Polynomial.Norm`).
+-/
 theorem mahlerMeasure_le_sqrt_sum_sq_norm_coeff (p : Polynomial ℂ) :
     p.mahlerMeasure ≤ √(∑ i ∈ p.support, ‖p.coeff i‖ ^ 2) := by
   -- Proof: Jensen's inequality (twice) + Parseval's identity
@@ -430,7 +431,8 @@ of `g * h`.
 Combined with `mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (Landau's inequality), this gives
 the classical Mignotte bound
 `‖g.coeff n‖ ≤ C(deg g, n) · √(∑ i ∈ f.support, ‖f.coeff i‖ ^ 2)`
-used in polynomial factorization algorithms (Berlekamp–Zassenhaus). -/
+used in polynomial factorization algorithms (Berlekamp–Zassenhaus).
+-/
 theorem norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure (n : ℕ) (g h : ℂ[X])
     (hh : 1 ≤ h.mahlerMeasure) :
     ‖g.coeff n‖ ≤ g.natDegree.choose n * (g * h).mahlerMeasure :=

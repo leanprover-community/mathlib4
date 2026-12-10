@@ -144,10 +144,12 @@ theorem iSupIndep_stratum : iSupIndep u.stratum := by
     symm
     simpa using h0
 
-/-- The minimal submodule that contains all strata.
+/--
+The minimal submodule that contains all strata.
 
 This is the domain of our "base" embedding into Hahn series, which we will extend into a full
-embedding. -/
+embedding.
+-/
 def baseDomain := ⨆ c, u.stratum c
 
 /-- `ArchimedeanStrata.stratum` as a submodule of
@@ -645,14 +647,16 @@ theorem eval_ne [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.val
   obtain rfl | ne := eq_or_ne u 0
   exacts [Ne.lt_top (by simpa), (mk_lt_mk ..).mp (hu ne)]
 
-/-- If there is a `y` in `f`'s domain with `c = ArchimedeanClass (y - x)`, but there
+/--
+If there is a `y` in `f`'s domain with `c = ArchimedeanClass (y - x)`, but there
 is no closer `z` to `x` where the difference is of a higher `ArchimedeanClass`, then
 `f.eval x` is simply `f.val y` truncated at `c`.
 
 This doesn't mean every `x` can be evaluated this way: it is possible that one can find
 an infinite chain of `y` that keeps getting closer to `x` in terms of Archimedean classes,
 yet `x` is still isolated within a very high Archimedean class. In fact, in the next theorem,
-we will show that there is always such chain for `x` not in `f`'s domain. -/
+we will show that there is always such chain for `x` not in `f`'s domain.
+-/
 theorem eval_eq_truncLT [IsOrderedAddMonoid R] [Archimedean R] {x : M}
     {c : FiniteArchimedeanClass M} {y : f.val.domain}
     (hy : ArchimedeanClass.mk (y.val - x) = c.val) (h : ∀ z : f.val.domain, z.val - x ∉ ball K c) :

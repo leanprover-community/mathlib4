@@ -528,7 +528,8 @@ end FreeAlgebra
 `CoeSort` below. Closing it and reopening it fixes it... -/
 namespace FreeAlgebra
 
-/-- An induction principle for the free algebra.
+/--
+An induction principle for the free algebra.
 
 If `C` holds for the `algebraMap` of `r : R` into `FreeAlgebra R X`, the `ι` of `x : X`, and is
 preserved under addition and multiplication, then it holds for all of `FreeAlgebra R X`.

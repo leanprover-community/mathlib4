@@ -104,10 +104,12 @@ def nonZeroDivisors (M₀ : Type*) [MonoidWithZero M₀] : Submonoid M₀ :=
 /-- The notation for the submonoid of non-zero divisors. -/
 scoped[nonZeroDivisors] notation:9000 M₀ "⁰" => nonZeroDivisors M₀
 
-/-- Let `M₀` be a monoid with zero and `M` an additive monoid with an `M₀`-action, then the
+/--
+Let `M₀` be a monoid with zero and `M` an additive monoid with an `M₀`-action, then the
 collection of non-zero smul-divisors forms a submonoid.
 
-These elements are also called `M`-regular. -/
+These elements are also called `M`-regular.
+-/
 def nonZeroSMulDivisors (M₀ : Type*) [MonoidWithZero M₀] (M : Type*) [Zero M] [MulAction M₀ M] :
     Submonoid M₀ where
   carrier := { r | ∀ m : M, r • m = 0 → m = 0}

@@ -138,7 +138,8 @@ theorem Fintype.piFinset_univ {α : Type*} {β : α → Type*} [DecidableEq α] 
       (Finset.univ : Finset (∀ a, β a)) :=
   rfl
 
-/-- There are finitely many embeddings between finite types.
+/--
+There are finitely many embeddings between finite types.
 
 This instance used to be computable (using `DecidableEq` arguments), but
 it makes things a lot harder to work with here.
