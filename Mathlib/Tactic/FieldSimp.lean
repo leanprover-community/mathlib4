@@ -675,7 +675,7 @@ def parseDischarger (d : Option (TSyntax ``discharger)) (args : Option (TSyntax 
 `field_simp` normalizes expressions in (semi-)fields (i.e., does not require additive inverses)
 by rewriting them to a common denominator, i.e. to reduce them to expressions of the form `n / d`
 where neither `n` nor `d` contains any division symbol. The `field_simp` tactic will also clear
-denominators in field *(in)equalities*, by cross-multiplying.
+denominators in field _(in)equalities_, by cross-multiplying.
 
 A very common pattern is `field_simp; ring` (clear denominators, then the resulting goal is
 solvable by the axioms of a commutative ring). The finishing tactic `field` is a shorthand for this
@@ -694,6 +694,7 @@ known, etc). See `field_simp_discharge` for full details of the default discharg
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 -- `x / (1 - y) / (1 + y / (1 - y))` is reduced to `x / (1 - y + y)`
 example (x y z : ℚ) (hy : 1 - y ≠ 0) :
@@ -726,7 +727,7 @@ i.e. to reduce it to an expression of the form `n / d` where neither `n` nor `d`
 division symbol.
 
 The `field_simp` conv tactic is a variant of the main (i.e., not conv) `field_simp` tactic. The
-latter operates recursively on subexpressions, bringing *every* field-expression encountered to the
+latter operates recursively on subexpressions, bringing _every_ field-expression encountered to the
 form `n / d`.
 
 The tactic will try discharge proofs of nonzeroness of denominators, and skip steps if discharging
@@ -777,6 +778,7 @@ etc). See `field_simp_discharge` for full details of the discharger algorithm.
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 example {K : Type*} [Field K] {x : K} (hx0 : x ≠ 0) :
     (x + 1 / x) ^ 2 + (x + 1 / x) = 1 := by

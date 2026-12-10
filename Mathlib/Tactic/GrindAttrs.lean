@@ -44,6 +44,7 @@ these would slow down these tactics. We could have alternatively used a tactic s
 `apply_rules` here, but we think that the efficient implementation of `grind` is helpful even for
 these simpler tactics. For example, we can safely tag both the following lemmas, and `grind` will
 add both pairs of hypotheses to the whiteboard without having to backtrack.
+
 ```
 IsCompact.inter_left : IsClosed s → IsCompact t → IsCompact (s ∩ t)
 IsCompact.inter_right : IsCompact s → IsClosed t → IsCompact (s ∩ t)

@@ -84,6 +84,7 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
+
 ```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel

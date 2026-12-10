@@ -19,7 +19,6 @@ In this file we prove some basic properties of two filters on `Π i, α i`.
   `∀ i, Filter.Tendsto (Function.eval i) (Filter.pi f) (f i)`. It is defined as
   `Π i, Filter.comap (Function.eval i) (f i)`. This is a generalization of binary products to
   indexed products.
-
 * `Filter.coprodᵢ (f : Π i, Filter (α i))`: a generalization of `Filter.coprod`; it is the supremum
   of `comap (eval i) (f i)`.
 -/

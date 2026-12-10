@@ -29,11 +29,13 @@ application that triggered them.
 ## Usage
 
 ### Tactic mode
+
 ```
 #defeq_abuse in rw [Set.disjoint_singleton_right]
 ```
 
 will report something like:
+
 ```
 Tactic fails with `backward.isDefEq.respectTransparency true` but succeeds with `false`.
 The following isDefEq checks are the root causes of the failure:
@@ -41,6 +43,7 @@ The following isDefEq checks are the root causes of the failure:
 ```
 
 ### Command mode
+
 ```
 #defeq_abuse in
 instance {V : Type} [AddCommGroup V] [Module ℝ V] {l : Submodule ℝ V} :

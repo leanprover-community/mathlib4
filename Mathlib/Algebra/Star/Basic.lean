@@ -630,7 +630,7 @@ instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
   ⟨fun r s => star_mul' s r.unop⟩
 
 variable (R) in
-/-- A *proper star* is when `star x * x = 0` implies `x = 0`. -/
+/-- A _proper star_ is when `star x * x = 0` implies `x = 0`. -/
 class IsProperStar [Mul R] [Zero R] [Star R] : Prop where
   eq_zero_of_star_mul_self_eq_zero {x : R} : star x * x = 0 → x = 0
 

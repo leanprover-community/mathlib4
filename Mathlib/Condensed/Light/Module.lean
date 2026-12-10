@@ -59,7 +59,7 @@ lemma LightCondensed.forget_map_hom_app_hom_apply
   rfl
 
 /--
-The left adjoint to the forgetful functor. The *free light condensed `R`-module* on a light
+The left adjoint to the forgetful functor. The _free light condensed `R`-module_ on a light
 condensed set.
 -/
 noncomputable

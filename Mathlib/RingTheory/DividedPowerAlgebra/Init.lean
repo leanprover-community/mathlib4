@@ -26,7 +26,6 @@ divided powers (`DividedPowerAlgebra.lift`).
   divided power algebra.
 * `DividedPowerAlgebra R M`: the universal divided power algebra of the `R`-module `M`,
   defined as `RingCon.Quotient` of `DividedPowerAlgebra.ringCon R M`.
-
 * `DividedPowerAlgebra.dp R n m`: for `n : ℕ` and `m : M`, this is the equivalence class of
   `MvPolynomial.X (⟨n, m⟩)` in `DividedPowerAlgebra R M`.
 
@@ -35,7 +34,6 @@ divided powers (`DividedPowerAlgebra.lift`).
   the `n`th divided power of the image of `m`.
 
   The API will be setup so that it is never (never say never…) necessary to lift to `MvPolynomial`.
-
 * `DividedPowerAlgebra.lift`: the weak universal property of `DividedPowerAlgebra R M`.
 * `DividedPowerAlgebra.map`: the functoriality map between divided power algebras
   associated with a linear map of the underlying modules.

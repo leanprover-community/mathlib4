@@ -59,15 +59,19 @@ additional expressive power. `SetRel` also provides dedicated relational operati
 notation `○` for composition. (Note that `○` is _not_ function composition `∘`.)
 
 Previously, `SetRel` suffered from the leakage of its definition as
+
 ```
 def SetRel (α β : Type*) := α → β → Prop
 ```
+
 The fact that `SetRel` wasn't an `abbrev` confuses automation.
 But simply making it an `abbrev` would have killed the point of having a separate less see-through
 type to perform relation operations on, so we instead redefined
+
 ```
 abbrev SetRel (α β : Type*) := Set (α × β)
 ```
+
 This extra level of indirection guides automation correctly and prevents (some kinds of) leakage.
 
 Simultaneously, uniform spaces need a theory of relations on a type `α` as elements of

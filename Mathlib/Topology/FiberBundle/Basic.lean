@@ -73,7 +73,7 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 
 ### Data vs mixins
 
-For both fiber and vector bundles, one faces a choice: should the definition state the *existence*
+For both fiber and vector bundles, one faces a choice: should the definition state the _existence_
 of local trivializations (a propositional typeclass), or specify a fixed atlas of trivializations (a
 typeclass containing data)?
 

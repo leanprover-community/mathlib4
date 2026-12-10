@@ -24,7 +24,6 @@ to allow for possible normalization. As an example, consider a finite extension 
 which is a discretely valued field. We may choose the valuation on `K` to be either:
 
 1. the valuation where the uniformizer is mapped to one (more precisely, `-1` in `ℤᵐ⁰`) or
-
 2. the valuation where `p` is mapped to one.
 
 For the algebraic closure of `ℚ_[p]`, if we choose the valuation of `p` to be one, then the

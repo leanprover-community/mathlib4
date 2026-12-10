@@ -215,7 +215,7 @@ instance : Coe (SimpContFract α) (GenContFract α) :=
 end SimpContFract
 
 /--
-A simple continued fraction is a *(regular) continued fraction* ((r)cf) if all partial denominators
+A simple continued fraction is a _(regular) continued fraction_ ((r)cf) if all partial denominators
 `bᵢ` are positive, i.e. `0 < bᵢ`.
 -/
 def SimpContFract.IsContFract [One α] [Zero α] [LT α]

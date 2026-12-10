@@ -56,10 +56,12 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * The main results in the section `ExactSequence` are `succ_mono` and `succ_exact` which together
   say that the sequence given by `πs` and `Linear_CC'` is left exact:
+
   ```
                                               f                        g
   0 --→ LocallyConstant (π C (ord I · < o)) ℤ --→ LocallyConstant C ℤ --→ LocallyConstant C' ℤ
   ```
+
   where `f` is `πs` and `g` is `Linear_CC'`.
 
 The main results in the section `GoodProducts` are as follows:
@@ -367,6 +369,7 @@ Let
 Then `SumEval C ho` is the map `u` in the diagram below. It is linearly independent if and only if
 `GoodProducts.eval C` is, see `linearIndependent_iff_sum`. The top row is the exact sequence given
 by `succ_exact` and `succ_mono`. The left square commutes by `GoodProducts.square_commutes`.
+
 ```
 0 --→ N --→ M --→  P
       ↑     ↑      ↑

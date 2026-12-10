@@ -23,7 +23,6 @@ is patterned after `Mathlib/Algebra/MvPolynomial/Equiv.lean`.
   in no variables and the ground ring.
 * `MvPowerSeries.optionEquivLeft` : The isomorphism between multivariable power series
   in `Option σ` and power series with coefficients in `MvPowerSeries σ R`.
-
 * `MvPowerSeries.finSuccEquiv` : The isomorphism between multivariable power series
   in `Fin (n + 1)` and power series over multivariable power series in `Fin n`.
 * `MvPowerSeries.toAdicCompletionAlgEquiv` : the canonical isomorphism from

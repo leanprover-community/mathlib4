@@ -14,7 +14,7 @@ A topological space `X` is said to be paracompact if every open covering of `X` 
 finite refinement.
 
 The definition requires that each set of the new covering is a subset of one of the sets of the
-initial covering. However, one can ensure that each open covering `s : ι → Set X` admits a *precise*
+initial covering. However, one can ensure that each open covering `s : ι → Set X` admits a _precise_
 locally finite refinement, i.e., an open covering `t : ι → Set X` with the same index set such that
 `∀ i, t i ⊆ s i`, see lemma `precise_refinement`. We also provide a convenience lemma
 `precise_refinement_set` that deals with open coverings of a closed subset of `X` instead of the
@@ -28,7 +28,6 @@ We also prove the following facts.
   refinement with sets in a given collection of filter bases of `𝓝 x`, `x : X`, see
   `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis`. For example, in a proper metric space
   every open covering `⋃ i, s i` admits a refinement `⋃ i, Metric.ball (c i) (r i)`.
-
 * Every paracompact Hausdorff space is normal. This statement is not an instance to avoid loops in
   the instance graph.
 * Every `EMetricSpace` is a paracompact space, see instance `EMetric.instParacompactSpace` in

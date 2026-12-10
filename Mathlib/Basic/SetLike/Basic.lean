@@ -34,6 +34,7 @@ an instance is automatically available when defining a `PartialOrder` as
 `.ofSetLike (MySubobject X)`.
 
 A typical subobject should be declared as:
+
 ```
 structure MySubobject (X : Type*) [ObjectTypeclass X] where
   (carrier : Set X)
@@ -68,10 +69,12 @@ end MySubobject
 ```
 
 An alternative to `SetLike` could have been an extensional `Membership` typeclass:
+
 ```
 class ExtMembership (α : out_param <| Type u) (β : Type v) extends Membership α β where
   (ext_iff : ∀ {s t : β}, s = t ↔ ∀ (x : α), x ∈ s ↔ x ∈ t)
 ```
+
 While this is equivalent, `SetLike` conveniently uses a carrier set projection directly.
 
 ## Tags

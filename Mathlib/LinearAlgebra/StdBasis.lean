@@ -23,10 +23,10 @@ this is a basis over `Fin 3 → R`.
 
 ## Main definitions
 
-- `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
-- `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
+* `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
+* `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
   `Pi.basisFun R η i j = Pi.single i 1 j = if i = j then 1 else 0`.
-- `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
+* `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
   `Matrix.stdBasis R n m (i, j) i' j' = if (i, j) = (i', j') then 1 else 0`.
 -/
 
@@ -131,6 +131,14 @@ theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x 
 @[simp]
 theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :=
   Basis.equivFun_ofEquivFun _
+
+variable {R η} in
+@[simp]
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
+  classical
+  exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
 
 variable {η}
 

@@ -17,6 +17,7 @@ This file provides API for interacting with cones (resp. cocones) in the case of
 
 * `PullbackCone f g`: Given morphisms `f : X ⟶ Z` and `g : Y ⟶ Z`, a term `t : PullbackCone f g`
   provides the data of a cone pictured as follows
+
   ```
   t.pt ---t.snd---> Y
     |               |
@@ -38,6 +39,7 @@ This file provides API for interacting with cones (resp. cocones) in the case of
     v               v
     Z ---t.inl---> t.pt
   ```
+
   Similar to `PullbackCone`, `PushoutCone f g` is implemented as an abbreviation for
   `Cocone (span f g)`, so general results about cocones are also available for `PushoutCone f g`.
 

@@ -194,7 +194,7 @@ section Zero
 
 /-!
 In this section we prove that for every `P` there is an equivalence class that contains
-precisely all the zero morphisms ending in `P` and use this to define *the* zero
+precisely all the zero morphisms ending in `P` and use this to define _the_ zero
 pseudoelement.
 -/
 

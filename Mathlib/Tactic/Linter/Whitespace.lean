@@ -304,7 +304,7 @@ In essence, it extracts the substring of `orig` that begins at `start`, continue
 characters plus expands left and right until it encounters the first whitespace character,
 to avoid cutting into "words".
 
-*Note*. `start` is the number of characters *from the right* where our focus is!
+_Note_. `start` is the number of characters _from the right_ where our focus is!
 -/
 public def mkWindow (orig : String) (start ctx : Nat) : String :=
   let head := orig.dropEnd (start + 1) -- `orig`, up to one character before the discrepancy

@@ -79,7 +79,7 @@ of a small open set around `x` will not be contained in the source of the prefer
 we include continuity in the definition of differentiability (which is reasonable since with any
 definition, differentiability implies continuity).
 
-*Warning*: the derivative (even within a subset) is a linear map on the whole tangent space. Suppose
+_Warning_: the derivative (even within a subset) is a linear map on the whole tangent space. Suppose
 that one is given a smooth submanifold `N`, and a function which is smooth on `N` (i.e., its
 restriction to the subtype `N` is smooth). Then, in the whole manifold `M`, the property
 `MDifferentiableOn I I' f N` holds. However, `mfderivWithin I I' f N` is not uniquely defined

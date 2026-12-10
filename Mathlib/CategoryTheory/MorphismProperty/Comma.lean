@@ -17,8 +17,8 @@ Given functors `L : A ⥤ T` and `R : B ⥤ T` and morphism properties `P`, `Q` 
 on `T`, `A` and `B` respectively, we define the subcategory `P.Comma L R Q W` of
 `Comma L R` where
 
-- objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
-- morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
+* objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
+* morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
   right morphism satisfies `W`.
 
 For an object `X : T`, this specializes to `P.Over Q X` which is the subcategory of `Over X`

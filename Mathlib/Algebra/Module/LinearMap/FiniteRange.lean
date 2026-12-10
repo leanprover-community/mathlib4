@@ -20,7 +20,7 @@ In this file, we define:
   is always stable by addition, whereas `HasFiniteRange` might not be. The two notions agree
   over noetherian rings (hence, in particular, over fields).
 * `LinearMap.finiteRange`: the submodule of `E →ₗ[K] F` consisting of linear maps with
-  *noetherian* ranges. We allow ourself this slightly abusive name because the more natural
+  _noetherian_ ranges. We allow ourself this slightly abusive name because the more natural
   definition (the submodule of linear maps with finitely generated ranges) only makes sense over a
   noetherian ring, in which case the two notions agree.
 * `LinearMap.FiniteRangeSetoid.setoid`: the setoid on `E →ₗ[K] F` associated to

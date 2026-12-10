@@ -63,12 +63,12 @@ improve performance.
 
 ## Main definitions
 
-- `certEntry` certifies `BirdDet.get`.
-- `certSumFromStop` and `certSumFromStep` certify `BirdDet.sumFrom_stop` and
+* `certEntry` certifies `BirdDet.get`.
+* `certSumFromStop` and `certSumFromStep` certify `BirdDet.sumFrom_stop` and
   `BirdDet.sumFrom_step`.
-- `certIterStepEntry` certifies entries of
+* `certIterStepEntry` certifies entries of
   `(BirdDet.stepEntry n A)^[t] (BirdDet.get n A)`.
-- `certBirdDet` certifies `BirdDet.birdDet_zero` and `BirdDet.birdDet_eq`.
+* `certBirdDet` certifies `BirdDet.birdDet_zero` and `BirdDet.birdDet_eq`.
 -/
 
 public meta section

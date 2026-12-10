@@ -244,6 +244,7 @@ section
 /-!
 The main technical result in this section is `SSet.Subcomplex.Pairing.RankFunction.isPushout`
 which states that there is a pushout square:
+
 ```
                                       f.t j
 ∐ fun (c : f.Cell j) ↦ c.horn  -------------> f.filtration j
@@ -252,6 +253,7 @@ which states that there is a pushout square:
                v                      f.b j        v
 ∐ fun (c : f.Cell j) ↦ Δ[c.dim + 1]  -------> f.filtration (Order.succ j)
 ```
+
 The map on the left is a coproduct of horn inclusions (the source and target
 of the morphism `f.m j` are denoted `f.sigmaHorn j` and `f.sigmaStdSimplex j`).
 -/

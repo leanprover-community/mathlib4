@@ -57,6 +57,7 @@ if there exist charts near `x` and `f x` in which `f` looks like the standard pr
 
 The implementation strategy is identical to the one for immersions. See the implementation notes in
 `Mathlib/Geometry/Manifold/Immersion` for details on:
+
 * `IsSubmersionAt(OfComplement)`,
 * universe level issues for complements,
 * `small` and `smallEquiv` constructions.

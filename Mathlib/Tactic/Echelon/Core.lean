@@ -23,14 +23,14 @@ extension registry.
 
 ## Main definitions
 
-- `RingOps`: the arithmetic of a model's carrier.
-- `Model`: the computation model of a ring, including the encode/decode between the ring element
+* `RingOps`: the arithmetic of a model's carrier.
+* `Model`: the computation model of a ring, including the encode/decode between the ring element
   and the carrier representation, and an optional entry certifier.
-- `EntryCertifier`: the functions that prove the ring arithmetic facts about single entries that a
+* `EntryCertifier`: the functions that prove the ring arithmetic facts about single entries that a
   certificate needs.
-- `bareissDecomp`: runs fraction-free elimination over a model's carrier.
-- `BareissData`: raw data of the computed decomposition.
-- `bareiss_ext`: the attribute registering a computation model.
+* `bareissDecomp`: runs fraction-free elimination over a model's carrier.
+* `BareissData`: raw data of the computed decomposition.
+* `bareiss_ext`: the attribute registering a computation model.
 
 ## Implementation notes
 

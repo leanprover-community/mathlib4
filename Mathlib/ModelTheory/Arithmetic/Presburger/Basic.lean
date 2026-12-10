@@ -14,11 +14,11 @@ This file defines the first-order language of Presburger arithmetic as (0,1,+).
 
 ## Main Definitions
 
-- `FirstOrder.Language.presburger`: the language of Presburger arithmetic.
+* `FirstOrder.Language.presburger`: the language of Presburger arithmetic.
 
 ## TODO
 
-- Define the theory of Presburger arithmetic and prove its properties (quantifier elimination,
+* Define the theory of Presburger arithmetic and prove its properties (quantifier elimination,
   completeness, etc).
 -/
 

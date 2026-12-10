@@ -21,7 +21,6 @@ and relates it to the set of fixed points via a Galois connection.
   it is the `Submonoid M` consisting of elements which fix `s : Set α` pointwise.
 * `fixingSubmonoid_fixedPoints_gc M α` is the `GaloisConnection`
   that relates `fixingSubmonoid` with `fixedPoints`.
-
 * `fixingSubgroup M s` : in the presence of `MulAction M α` (with `Group M`)
   it is the `Subgroup M` consisting of elements which fix `s : Set α` pointwise.
 * `fixingSubgroup_fixedPoints_gc M α` is the `GaloisConnection`
