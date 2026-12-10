@@ -10,9 +10,16 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 /-!
 # Conditionally complete lattice structure on `WithTop` and `WithBot`
 
-This file extends `sSup` and `sInf` from `α` to `WithTop α` and `WithBot α`, and shows that they
-are conditionally complete lattices when `α` is. We also show that `WithTop (WithBot α)` and
-`WithBot (WithTop α)` are complete lattices.
+If `α` is a `ConditionallyCompleteLattice`, then we show that `WithTop α` and `WithBot α`
+also inherit the structure of conditionally complete lattices. We show that they are in fact if
+furthermore `α` has a bottom and top element respectively. In particular, `WithBot (WithTop α)` and
+`WithTop (WithBot α)` are (isomorphic) complete lattices for any conditionally complete `α`.
+
+Note that for `α` a conditionally complete lattice, `sSup` and `sInf` both return junk values
+for sets which are empty or unbounded. The extension of `sSup` to `WithTop α` fixes
+the unboundedness problem and the extension to `WithBot α` fixes the problem with the empty set.
+
+This result can be used to show that the extended reals `[-∞, ∞]` are a complete linear order.
 -/
 
 public noncomputable section
@@ -54,84 +61,89 @@ Extension of `sSup` and `sInf` from a preorder `α` to `WithTop α` and `WithBot
 
 variable [LE α]
 
+section SupSet
+variable [SupSet α] {s : Set (WithTop α)} {a : α}
+
 open scoped Classical in
 /-- This instance ensures `OrderSupSet (WithTop α)` whenever `OrderSupSet α`. -/
 @[no_expose, to_dual
 /-- This instance ensures `OrderInfSet (WithBot α)` whenever `OrderInfSet α`. -/]
-instance instSupSet [SupSet α] : SupSet (WithTop α) :=
-  ⟨fun S => if ⊤ ∈ S ∨ ¬BddAbove ((↑) ⁻¹' S : Set α) then ⊤ else ↑(sSup ((↑) ⁻¹' S : Set α))⟩
+instance instSupSet : SupSet (WithTop α) where
+  sSup S := if ⊤ ∈ S ∨ ¬BddAbove (some ⁻¹' S) then ⊤ else ↑(sSup (some ⁻¹' S))
+
+open scoped Classical in
+@[to_dual]
+lemma sSup_def (s : Set (WithTop α)) :
+    sSup s = if ⊤ ∈ s ∨ ¬BddAbove (some ⁻¹' s) then ⊤ else ↑(sSup (some ⁻¹' s)) :=
+  (rfl)
+
+@[to_dual]
+lemma sSup_eq_top_iff : sSup s = ⊤ ↔ ⊤ ∈ s ∨ ¬BddAbove (some ⁻¹' s) := by
+  classical exact Ne.ite_eq_left_iff <| by simp
+
+@[to_dual]
+lemma sSup_eq_coe_iff : sSup s = a ↔ ⊤ ∉ s ∧ BddAbove (some ⁻¹' s) ∧ sSup ((↑) ⁻¹' s) = a := by
+  rw [sSup_def]
+  split_ifs with h
+  · obtain h | h := h <;> simp [h]
+  · push Not at h
+    simp [h]
+
+@[to_dual]
+lemma sSup_eq (hs : ⊤ ∉ s) (hs' : BddAbove (some ⁻¹' s)) : sSup s = ↑(sSup ((↑) ⁻¹' s) : α) :=
+  sSup_eq_coe_iff.2 ⟨hs, hs', rfl⟩
+
+@[to_dual (attr := simp)]
+lemma sSup_of_top_mem (h : ⊤ ∈ s) : sSup s = ⊤ := sSup_eq_top_iff.2 <| .inl h
+
+@[to_dual]
+lemma sSup_of_not_bddAbove (h : ¬BddAbove (some ⁻¹' s)) : sSup s = ⊤ :=
+  sSup_eq_top_iff.2 <| .inr h
+
+@[to_dual]
+lemma sSup_singleton_top : sSup ({⊤} : Set (WithTop α)) = ⊤ := by simp
+
+@[to_dual (attr := norm_cast)]
+lemma coe_sSup' {s : Set α} (hs : BddAbove s) :
+    ↑(sSup s) = (sSup ((fun (a : α) ↦ ↑a) '' s) : WithTop α) := by
+  rw [sSup_eq (by simp)] <;> simp [hs, preimage_image_eq _ coe_injective]
+
+end SupSet
+
+section InfSet
+variable [InfSet α] {s : Set (WithTop α)} {a : α}
 
 open scoped Classical in
 /-- This instance ensures `OrderInfSet (WithTop α)` whenever `OrderInfSet α`. -/
 @[no_expose, to_dual
 /-- This instance ensures `OrderSupSet (WithBot α)` whenever `OrderSupSet α`. -/]
-instance instInfSet [InfSet α] : InfSet (WithTop α) :=
-  ⟨fun S => if S ⊆ {⊤} ∨ ¬BddBelow S then ⊤ else ↑(sInf ((fun (a : α) ↦ ↑a) ⁻¹' S : Set α))⟩
+instance instInfSet : InfSet (WithTop α) where
+  sInf S := if S ⊆ {⊤} ∨ ¬BddBelow S then ⊤ else ↑(sInf ((fun (a : α) ↦ ↑a) ⁻¹' S : Set α))
 
 @[to_dual]
-theorem sSup_eq_top_iff [SupSet α] {s : Set (WithTop α)} :
-    sSup s = ⊤ ↔ ⊤ ∈ s ∨ ¬BddAbove ((↑) ⁻¹' s : Set α) := by
+lemma sInf_eq_top_iff : sInf s = ⊤ ↔ s ⊆ {⊤} ∨ ¬BddBelow s := by
   classical exact coe_ne_top.symm.ite_eq_left_iff
 
 @[to_dual]
-theorem sSup_eq_coe_iff [SupSet α] {s : Set (WithTop α)} {a : α} :
-    sSup s = a ↔ ⊤ ∉ s ∧ BddAbove ((↑) ⁻¹' s : Set α) ∧ sSup ((↑) ⁻¹' s) = a := by
+lemma sInf_eq_coe_iff : sInf s = a ↔ ¬s ⊆ {⊤} ∧ BddBelow s ∧ sInf ((↑) ⁻¹' s) = a := by
   classical exact ite_eq_iff.trans <| by simp [and_assoc]
 
 @[to_dual]
-theorem sInf_eq_top_iff [InfSet α] {s : Set (WithTop α)} :
-    sInf s = ⊤ ↔ s ⊆ {⊤} ∨ ¬BddBelow s := by
-  classical exact coe_ne_top.symm.ite_eq_left_iff
-
-@[to_dual]
-theorem sInf_eq_coe_iff [InfSet α] {s : Set (WithTop α)} {a : α} :
-    sInf s = a ↔ ¬s ⊆ {⊤} ∧ BddBelow s ∧ sInf ((↑) ⁻¹' s) = a := by
-  classical exact ite_eq_iff.trans <| by simp [and_assoc]
-
-@[to_dual]
-theorem sSup_eq [SupSet α] {s : Set (WithTop α)} (hs : ⊤ ∉ s)
-    (hs' : BddAbove ((↑) ⁻¹' s : Set α)) : sSup s = ↑(sSup ((↑) ⁻¹' s) : α) :=
-  sSup_eq_coe_iff.2 ⟨hs, hs', rfl⟩
-
-@[to_dual]
-theorem sInf_eq [InfSet α] {s : Set (WithTop α)} (hs : ¬s ⊆ {⊤}) (h's : BddBelow s) :
-    sInf s = ↑(sInf ((↑) ⁻¹' s) : α) :=
+lemma sInf_eq (hs : ¬s ⊆ {⊤}) (h's : BddBelow s) : sInf s = ↑(sInf ((↑) ⁻¹' s) : α) :=
   sInf_eq_coe_iff.2 ⟨hs, h's, rfl⟩
 
 @[to_dual (attr := simp)]
-theorem sInf_empty [InfSet α] : sInf (∅ : Set (WithTop α)) = ⊤ :=
-  sInf_eq_top_iff.2 <| .inl <| empty_subset _
+lemma sInf_empty : sInf (∅ : Set (WithTop α)) = ⊤ := sInf_eq_top_iff.2 <| .inl <| empty_subset _
 
 @[to_dual (attr := simp)]
-theorem sInf_singleton_top [InfSet α] : sInf ({⊤} : Set (WithTop α)) = ⊤ :=
-  sInf_eq_top_iff.2 <| .inl subset_rfl
+lemma sInf_singleton_top : sInf ({⊤} : Set (WithTop α)) = ⊤ := sInf_eq_top_iff.2 <| .inl subset_rfl
 
 @[to_dual (attr := simp)]
-theorem sSup_of_top_mem [SupSet α] {s : Set (WithTop α)} (h : ⊤ ∈ s) : sSup s = ⊤ :=
-  sSup_eq_top_iff.2 <| .inl h
+lemma sInf_of_not_bddBelow (h : ¬BddBelow s) : sInf s = ⊤ := sInf_eq_top_iff.2 <| .inr h
 
-@[to_dual]
-theorem sSup_singleton_top [SupSet α] : sSup ({⊤} : Set (WithTop α)) = ⊤ := by
-  simp
+@[to_dual (attr := deprecated (since := "2026-10-27"))] protected alias sSup_empty := sSup_empty
 
-@[to_dual]
-theorem sSup_of_not_bddAbove [SupSet α] {s : Set (WithTop α)}
-    (h : ¬BddAbove ((↑) ⁻¹' s : Set α)) : sSup s = ⊤ :=
-  sSup_eq_top_iff.2 <| .inr h
-
-@[to_dual (attr := simp)]
-theorem sInf_of_not_bddBelow [InfSet α] {s : Set (WithTop α)} (h : ¬BddBelow s) :
-    sInf s = ⊤ :=
-  sInf_eq_top_iff.2 <| .inr h
-
-@[to_dual (attr := norm_cast)]
-theorem coe_sSup' [SupSet α] {s : Set α} (hs : BddAbove s) :
-    ↑(sSup s) = (sSup ((fun (a : α) ↦ ↑a) '' s) : WithTop α) := by
-  rw [sSup_eq (by simp) (by rwa [preimage_image_eq _ coe_injective]),
-    preimage_image_eq _ coe_injective]
-
-@[to_dual (attr := deprecated (since := "2026-10-27"))] alias sSup_empty := sSup_empty
-
+end InfSet
 end LE
 
 section Preorder
@@ -169,7 +181,7 @@ theorem isGLB_top_iff {s : Set (WithTop α)} :
 
 @[to_dual]
 theorem isLUB_top_iff {s : Set (WithTop α)} :
-    IsLUB s ⊤ ↔ ⊤ ∈ s ∨ ¬BddAbove ((↑) ⁻¹' s : Set α) := by
+    IsLUB s ⊤ ↔ ⊤ ∈ s ∨ ¬BddAbove (some ⁻¹' s) := by
   simp [isLUB_iff_le_iff, WithTop.forall, mem_upperBounds, BddAbove, Set.Nonempty,
     ← or_iff_not_imp_left, forall_or_left]
 
@@ -242,37 +254,128 @@ theorem coe_iSup [SupSet α] (f : ι → α) (h : BddAbove (Set.range f)) :
 
 end Preorder
 
+section ConditionallyCompleteLattice
+variable [ConditionallyCompleteLattice α]
+
+/-- Adding a top element to a conditionally complete lattice
+gives a conditionally complete lattice -/
+@[to_dual
+/-- Adding a bottom element to a conditionally complete lattice
+gives a conditionally complete lattice -/]
+instance : ConditionallyCompleteLattice (WithTop α) where
+  exists_isLUB_of_nonempty_bddAbove s hs _ := by
+    refine ⟨sSup s, ?_⟩
+    by_cases! h : ⊤ ∈ s ∨ ¬BddAbove (some ⁻¹' s)
+    · rw [sSup_eq_top_iff.2 h]
+      exact isLUB_top_iff.2 h
+    rw [sSup_eq h.1 h.2, isLUB_coe_iff]
+    exact ⟨h.1, isLUB_csSup (hs.preimage' <| by simp [isCompl_range_coe.eq_compl, h.1]) h.2⟩
+  exists_isGLB_of_nonempty_bddBelow s _ hs := by
+    refine ⟨sInf s, ?_⟩
+    by_cases h : s ⊆ {⊤}
+    · rw [sInf_eq_top_iff.2 (.inl h)]
+      exact isGLB_top_iff.2 h
+    rw [sInf_eq h hs, isGLB_coe_iff]
+    rw [← inter_compl_nonempty_iff, ← isCompl_range_coe.eq_compl, ← nonempty_preimage_iff] at h ⊢
+    have := h.nonempty
+    exact ⟨h, isGLB_csInf h (bddBelow_preimage_coe.mpr hs)⟩
+
+/-- Adding a top element to a conditionally complete lattice with a bottom element gives a complete
+lattice. -/
+@[to_dual
+/-- Adding a bottom element to a conditionally complete lattice with a top element gives a complete
+lattice. -/]
+instance instCompleteLattice [OrderBot α] : CompleteLattice (WithTop α) where
+  __ := instConditionallyCompleteLattice
+  __ : BoundedOrder (WithTop α) := inferInstance
+  isLUB_sSup S := by
+    obtain rfl | hS := S.eq_empty_or_nonempty
+    · simp
+    · exact isLUB_csSup hS (OrderTop.bddAbove S)
+  isGLB_sInf S := by
+    obtain rfl | hS := S.eq_empty_or_nonempty
+    · simp
+    · exact isGLB_csInf hS (OrderBot.bddBelow S)
+
+@[to_dual]
+lemma coe_biSup {ι : Type*} [OrderTop α] (s : Set ι) (f : ι → α) :
+    ⨆ i ∈ s, f i = ⨆ i ∈ s, (f i : WithTop α) := by simp [coe_iSup]
+
+end ConditionallyCompleteLattice
+
+@[to_dual]
+lemma coe_biInf {ι : Type*} [CompleteLattice α] {s : Set ι} (hs : s.Nonempty) (f : ι → α) :
+    ⨅ i ∈ s, f i = ⨅ i ∈ s, (f i : WithTop α) := by
+  have := hs.to_subtype; rw [iInf_subtype', iInf_subtype', coe_iInf (OrderBot.bddBelow _)]
+
+section ConditionallyCompleteLinearOrder
+variable [ConditionallyCompleteLinearOrder α]
+
+@[to_dual]
+instance : ConditionallyCompleteLinearOrder (WithTop α) where
+  le_total
+  toDecidableLE := WithTop.decidableLE
+  toDecidableEq := WithTop.decidableEq
+  toDecidableLT := WithTop.decidableLT
+  csSup_of_not_bddAbove s := absurd <| OrderTop.bddAbove s
+  csInf_of_not_bddBelow s h := by simp [h]
+
+variable [OrderBot α] {f : ι → α}
+
+-- False positive because the check doesn't unfold `DecidableLE`
+set_option linter.translate.warnInvalid false in
+@[to_dual]
+instance instCompleteLinearOrder : CompleteLinearOrder (WithTop α) where
+  toCompleteLattice := instCompleteLattice
+  __ := linearOrder.toBiheytingAlgebra
+  le_total
+  toDecidableLE := WithTop.decidableLE
+  toDecidableEq := WithTop.decidableEq
+  toDecidableLT := WithTop.decidableLT
+
+@[to_dual]
+lemma iSup_coe_eq_top : ⨆ x, (f x : WithTop α) = ⊤ ↔ ¬BddAbove (range f) := by
+  rw [iSup_eq_top, not_bddAbove_iff]
+  refine ⟨fun hf r ↦ ?_, fun hf a ha ↦ ?_⟩
+  · obtain ⟨i, hi⟩ := hf r (WithTop.coe_lt_top r)
+    exact ⟨f i, ⟨i, rfl⟩, WithTop.coe_lt_coe.mp hi⟩
+  · obtain ⟨-, ⟨i, rfl⟩, hi⟩ := hf (a.untop ha.ne)
+    exact ⟨i, by simpa only [WithTop.coe_untop _ ha.ne] using WithTop.coe_lt_coe.mpr hi⟩
+
+@[to_dual]
+lemma iSup_coe_lt_top : ⨆ x, (f x : WithTop α) < ⊤ ↔ BddAbove (range f) :=
+  lt_top_iff_ne_top.trans iSup_coe_eq_top.not_left
+
+@[to_dual]
+lemma iInf_coe_eq_top : ⨅ x, (f x : WithTop α) = ⊤ ↔ IsEmpty ι := by simp [isEmpty_iff]
+
+@[to_dual]
+lemma iInf_coe_lt_top : ⨅ i, (f i : WithTop α) < ⊤ ↔ Nonempty ι := by
+  rw [lt_top_iff_ne_top, Ne, iInf_coe_eq_top, not_isEmpty_iff]
+
+end ConditionallyCompleteLinearOrder
+
 variable [ConditionallyCompleteLinearOrderBot α]
 
-/-- The `sSup` of a non-empty set is its least upper bound for a conditionally
-complete lattice with a top. -/
-@[to_dual]
+@[to_dual (attr := deprecated isLUB_csSup +typeChanged (since := "2026-12-02"))]
 theorem isLUB_sSup' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (WithTop β)}
     (hs : s.Nonempty) : IsLUB s (sSup s) := by
   refine isLUB_sSup_of_preimage fun hs₁ hs₂ ↦ isLUB_csSup (hs.preimage' ?_) hs₂
   rwa [subset_range_some_iff]
 
-theorem isLUB_sSup (s : Set (WithTop α)) : IsLUB s (sSup s) := by
-  rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp [sSup]
-  · exact isLUB_sSup' hs
+@[deprecated isLUB_sSup +typeChanged (since := "2026-12-02")]
+protected theorem isLUB_sSup (s : Set (WithTop α)) : IsLUB s (sSup s) := by
+  rcases s.eq_empty_or_nonempty with rfl | hs <;> simp [isLUB_sSup', *]
 
-/-- The `sInf` of a bounded-below set is its greatest lower bound for a conditionally
-complete lattice with a top. -/
-@[to_dual]
+@[to_dual (attr := deprecated isGLB_csInf +typeChanged (since := "2026-12-02"))]
 theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (WithTop β)}
     (hs : BddBelow s) : IsGLB s (sInf s) := by
   refine isGLB_sInf_of_preimage (fun hs' ↦ isGLB_csInf ?_ (bddBelow_preimage_coe.mpr hs)) hs
   rwa [nonempty_preimage_some_iff]
 
-theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
+@[deprecated isGLB_sInf +typeChanged (since := "2026-12-02")]
+protected theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
   isGLB_sInf' (OrderBot.bddBelow _)
-
-instance : CompleteLinearOrder (WithTop α) where
-  __ := linearOrder
-  __ := linearOrder.toBiheytingAlgebra
-  isLUB_sSup := isLUB_sSup
-  isGLB_sInf := isGLB_sInf
 
 /-- A version of `WithTop.coe_sSup'` with a more convenient but less general statement. -/
 @[norm_cast]
@@ -287,134 +390,5 @@ theorem coe_sInf {s : Set α} (hs : s.Nonempty) :
 
 end WithTop
 
-section WithTopBot
-
-/-!
-### Complete lattice structure on `WithTop (WithBot α)`
-
-If `α` is a `ConditionallyCompleteLattice`, then we show that `WithTop α` and `WithBot α`
-also inherit the structure of conditionally complete lattices. Furthermore, we show
-that `WithTop (WithBot α)` and `WithBot (WithTop α)` naturally inherit the structure of a
-complete lattice. Note that for `α` a conditionally complete lattice, `sSup` and `sInf` both return
-junk values for sets which are empty or unbounded. The extension of `sSup` to `WithTop α` fixes
-the unboundedness problem and the extension to `WithBot α` fixes the problem with
-the empty set.
-
-This result can be used to show that the extended reals `[-∞, ∞]` are a complete linear order.
--/
-
-/-- Adding a top element to a conditionally complete lattice
-gives a conditionally complete lattice -/
-@[to_dual
-/-- Adding a bottom element to a conditionally complete lattice
-gives a conditionally complete lattice -/]
-instance WithTop.conditionallyCompleteLattice {α : Type*}
-    [ConditionallyCompleteLattice α] : ConditionallyCompleteLattice (WithTop α) where
-  exists_isLUB_of_nonempty_bddAbove _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
-  exists_isGLB_of_nonempty_bddBelow _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
-
-@[to_dual]
-instance [CompleteLattice α] : CompleteLattice (WithTop α) where
-  isLUB_sSup s := ⟨fun _ ↦ le_csSup (OrderTop.bddAbove _), fun _ has ↦
-    s.eq_empty_or_nonempty.elim (by simp [·]) (csSup_le · has)⟩
-  isGLB_sInf s := ⟨fun _ ↦ csInf_le (OrderBot.bddBelow _), fun _ hsa ↦
-    s.eq_empty_or_nonempty.elim (by simp [·]) (le_csInf · hsa)⟩
-
-instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
-  __ := WithBot.linearOrder
-  __ := WithBot.linearOrder.toBiheytingAlgebra
-  __ := show CompleteLattice (WithBot α) from inferInstance
-
-instance [ConditionallyCompleteLinearOrder α] :
-    ConditionallyCompleteLinearOrder (WithTop α) where
-  le_total
-  toDecidableLE := inferInstance
-  toDecidableEq := inferInstance
-  toDecidableLT := inferInstance
-  csSup_of_not_bddAbove s := absurd <| OrderTop.bddAbove s
-  csInf_of_not_bddBelow s h := by simp [h]
-
 instance [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrderBot (WithBot α) where
-  le_total
-  toDecidableLE := inferInstance
-  toDecidableEq := inferInstance
-  toDecidableLT := inferInstance
-  csSup_of_not_bddAbove s h := by simp [h]
-  csInf_of_not_bddBelow s := absurd <| OrderBot.bddBelow s
-
-open scoped Classical in
-@[to_dual WithBot.WithTop.completeLattice]
-instance WithTop.WithBot.completeLattice {α : Type*}
-    [ConditionallyCompleteLattice α] : CompleteLattice (WithTop (WithBot α)) where
-  isLUB_sSup S := ⟨fun a haS ↦ (WithTop.isLUB_sSup' ⟨a, haS⟩).1 haS, fun a ha ↦ by
-    rcases S.eq_empty_or_nonempty with h | h
-    · change ite _ _ _ ≤ a
-      simp [h]
-    · exact (WithTop.isLUB_sSup' h).2 ha⟩
-  isGLB_sInf S := private ⟨fun a haS ↦
-    show ite _ _ _ ≤ a by
-      simp only [OrderBot.bddBelow, not_true_eq_false, or_false]
-      split_ifs with h₁
-      · cases a
-        · exact le_rfl
-        cases h₁ haS
-      · cases a
-        · exact le_top
-        · apply WithTop.coe_le_coe.2
-          refine csInf_le ?_ haS
-          use ⊥
-          intro b _
-          exact bot_le,
-    fun a haS ↦ (WithTop.isGLB_sInf' ⟨a, haS⟩).2 haS⟩
-
-instance WithBot.WithTop.completeLinearOrder {α : Type*}
-    [ConditionallyCompleteLinearOrder α] : CompleteLinearOrder (WithBot (WithTop α)) where
-  __ := completeLattice
-  __ := linearOrder
-  __ := linearOrder.toBiheytingAlgebra
-
-end WithTopBot
-
-@[to_dual]
-theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
-    {α : Type*} [CompleteLattice α] (f : ι → α) :
-    ⨆ i ∈ s, f i = ⨆ i ∈ s, (f i : WithBot α) := by
-  rcases hs with ⟨j, hj⟩
-  have : Nonempty ι := Nonempty.intro j
-  refine le_antisymm ((WithBot.coe_iSup (OrderTop.bddAbove _)).trans_le <|
-    iSup_le_iff.mpr fun i ↦ ?_) <| iSup_le_iff.mpr <| fun _ ↦ iSup_le_iff.mpr <|
-      fun hi ↦ WithBot.coe_le_coe.mpr (le_biSup _ hi)
-  by_cases h : i ∈ s
-  · simpa only [iSup_pos h] using by apply le_biSup _ h
-  · simpa only [iSup_neg h] using le_trans (by simp) (le_biSup _ hj)
-
-@[to_dual]
-theorem WithBot.coe_biInf {ι : Type*} {s : Set ι} {α : Type*} [CompleteLattice α] (f : ι → α) :
-    ⨅ i ∈ s, f i = ⨅ i ∈ s, (f i : WithBot α) := by
-  simp [coe_iInf]
-
-section WithTopBot
-
-namespace WithTop
-variable [ConditionallyCompleteLinearOrderBot α] {f : ι → α}
-
-lemma iSup_coe_eq_top : ⨆ x, (f x : WithTop α) = ⊤ ↔ ¬BddAbove (range f) := by
-  rw [iSup_eq_top, not_bddAbove_iff]
-  refine ⟨fun hf r => ?_, fun hf a ha => ?_⟩
-  · rcases hf r (WithTop.coe_lt_top r) with ⟨i, hi⟩
-    exact ⟨f i, ⟨i, rfl⟩, WithTop.coe_lt_coe.mp hi⟩
-  · rcases hf (a.untop ha.ne) with ⟨-, ⟨i, rfl⟩, hi⟩
-    exact ⟨i, by simpa only [WithTop.coe_untop _ ha.ne] using WithTop.coe_lt_coe.mpr hi⟩
-
-lemma iSup_coe_lt_top : ⨆ x, (f x : WithTop α) < ⊤ ↔ BddAbove (range f) :=
-  lt_top_iff_ne_top.trans iSup_coe_eq_top.not_left
-
-lemma iInf_coe_eq_top : ⨅ x, (f x : WithTop α) = ⊤ ↔ IsEmpty ι := by simp [isEmpty_iff]
-
-lemma iInf_coe_lt_top : ⨅ i, (f i : WithTop α) < ⊤ ↔ Nonempty ι := by
-  rw [lt_top_iff_ne_top, Ne, iInf_coe_eq_top, not_isEmpty_iff]
-
-end WithTop
-
-end WithTopBot
