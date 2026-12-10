@@ -10,8 +10,8 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 /-!
 # Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
 
-This file proves the Riesz-Markov-Kakutani representation theorem on a locally compact
-T2 space `X` for `ℝ≥0`-linear functionals `Λ`.
+This file proves the Riesz-Markov-Kakutani representation theorem on a weakly locally compact
+R1 space `X` for `ℝ≥0`-linear functionals `Λ`.
 
 ## Implementation notes
 
@@ -33,8 +33,8 @@ open CompactlySupportedContinuousMap MeasureTheory
 
 open scoped CompactlySupported
 
-variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [MeasurableSpace X]
-  [BorelSpace X]
+variable {X : Type*} [TopologicalSpace X] [R1Space X] [WeaklyLocallyCompactSpace X]
+  [MeasurableSpace X] [BorelSpace X]
 variable (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0)
 
 namespace NNRealRMK
