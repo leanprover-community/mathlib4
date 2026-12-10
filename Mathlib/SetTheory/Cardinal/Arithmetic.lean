@@ -624,7 +624,7 @@ theorem powerlt_aleph0_le (c : Cardinal) : c ^< ℵ₀ ≤ max c ℵ₀ := by
   rw [powerlt_le]
   exact fun c' hc' => (power_lt_aleph0 h hc').le.trans (le_max_right _ _)
 
-lemma mul_powerlt_eq {a b : Cardinal} (ha : ℵ₀ ≤ a) : b * a ^< b = a ^< b := by
+lemma mul_powerlt_self {a b : Cardinal} (ha : ℵ₀ ≤ a) : b * a ^< b = a ^< b := by
   rcases le_or_gt b 1 with hb | hb
   · rw [Cardinal.le_one_iff] at hb
     rcases hb with rfl | rfl <;> simp
@@ -844,16 +844,15 @@ theorem mk_bounded_subset_le {α : Type u} (s : Set α) (c : Cardinal.{u}) :
 
 theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
     #{t : Set α // #t < c} ≤ max #α ℵ₀ ^< c := by
-  trans #(⋃ i : Iio c.ord, {t : Set α | #t ≤ i.val.card})
+  trans #(⋃ i < c.ord, {t : Set α | #t ≤ i.card})
   · rw [← coe_ofPred]
     apply mk_le_mk_of_subset
     intro t ht
     simp only [mem_ofPred, mem_iUnion] at ht ⊢
-    exists ⟨(#t).ord, by simpa⟩
+    exists (#t).ord, by simpa
     simp
-  · rw [← mul_powerlt_eq (le_max_right _ _), ← lift_le.{u + 1}]
-    apply mk_iUnion_le_sum_mk_lift.trans
-    apply (sum_le_lift_mk_mul_iSup_lift _).trans
+  · rw [← mul_powerlt_self (le_max_right _ _), ← lift_le.{u + 1}]
+    apply (mk_biUnion_le_lift _ (Iio c.ord)).trans
     simp only [Ordinal.cardinalMk_Iio, card_ord, lift_lift, coe_ofPred]
     rw [← lift_iSup bddAbove_of_small, ← lift_mul, lift_le]
     apply mul_le_mul_right
