@@ -141,7 +141,7 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (h
 /-- **Sturm–Tarski theorem**: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
 at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and
 `p' * q` at `a` minus the number at `b`. -/
-theorem sturm_tarski {a b : ℝ} {p q : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0)
+theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0)
     (hpb : p.eval b ≠ 0) :
     tarskiQueryOn p q (Ioo a b) =
       (sturmSignVariations p (derivative p * q) (sign ∘ eval a) : ℤ) -
