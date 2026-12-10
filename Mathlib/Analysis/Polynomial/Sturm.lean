@@ -26,8 +26,9 @@ sequence of `p` and `p' * q`.
 * `Polynomial.signVariations_sturmSeq_sub_eq_cauchyIndex`: the number of sign variations of the
   Sturm sequence of `p` and `q` at `a` minus the number at `b` is the Cauchy index of `q / p` on
   `(a, b)`.
-* `Polynomial.sturm_tarski`: the Sturm–Tarski theorem on a bounded interval.
-* `Polynomial.sturm`: Sturm's theorem on a bounded interval.
+* `Polynomial.tarskiQueryOn_eq_sturmSignVariations_sub`: the Sturm–Tarski theorem on a bounded
+interval.
+* `Polynomial.card_roots_eq_sturmSignVariations_sub`: Sturm's theorem on a bounded interval.
 
 ## Implementation notes
 
@@ -141,8 +142,8 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (h
 /-- **Sturm–Tarski theorem**: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
 at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and
 `p' * q` at `a` minus the number at `b`. -/
-theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0)
-    (hpb : p.eval b ≠ 0) :
+theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b)
+    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     tarskiQueryOn p q (Ioo a b) =
       (sturmSignVariations p (derivative p * q) (sign ∘ eval a) : ℤ) -
         sturmSignVariations p (derivative p * q) (sign ∘ eval b) :=
@@ -152,11 +153,12 @@ theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab
 /-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
 the number at `b`. -/
-theorem card_roots_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+theorem card_roots_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
+    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     #{ x ∈ p.roots.toFinset | x ∈ Ioo a b } =
       (sturmSignVariations p (derivative p) (sign ∘ eval a) : ℤ) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
-  simpa [tarskiQueryOn] using sturm_tarski (q := 1) hab hpa hpb
+  simpa [tarskiQueryOn] using tarskiQueryOn_eq_sturmSignVariations_sub (q := 1) hab hpa hpb
 
 theorem sturmSignVariations_sub_tarskiQueryOn_eq (p q : ℝ[X]) (a : ℝ) (ha : p.eval a ≠ 0) :
     sturmSignVariations p (p.derivative * q) (sign ∘ eval a) - tarskiQueryOn p q (Ioi a) =
@@ -188,6 +190,6 @@ theorem sturmSignVariations_sub_tarskiQueryOn_eq (p q : ℝ[X]) (a : ℝ) (ha : 
   have hT : tarskiQueryOn p q (Ioi a) = tarskiQueryOn p q (Ioo a b) := by
     refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
     simp [hroot hp_mem x (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2]
-  rw [hT, sturm_tarski hab ha hpb, sub_sub_cancel, hV]
+  rw [hT, tarskiQueryOn_eq_sturmSignVariations_sub hab ha hpb, sub_sub_cancel, hV]
 
 end Polynomial
