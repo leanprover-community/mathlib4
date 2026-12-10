@@ -6,7 +6,8 @@ Authors: Niels Voss, Arnav Mehta
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
-public import Mathlib.LinearAlgebra.Eigenspace.Zero
+
+import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 /-!
 # Singular values for finite-dimensional linear maps
@@ -35,12 +36,14 @@ This means the positive singular values occur at `0 ≤ i < rank(T)` and not `1 
 
 Suppose `T : E →ₗ[𝕜] F` where `dim(E) = n`, `dim(F) = m`.
 In mathematical literature, the number of singular values varies, with popular choices including
+
 - `rank(T)` singular values, all of which are positive.
 - `min(n,m)` singular values, some of which might be zero.
 - `n` singular values, some of which might be zero. This is the approach taken in [axler2024].
 - Countably infinitely many singular values, with all but finitely many of them being zero.
 
 We take the last approach for the following reasons:
+
 - It avoid unnecessary dependent typing.
 - You can easily convert this definition to the other three by composing with `Fin.val`, but
   converting between any two of the other definitions is more inconvenient because it involves
@@ -135,7 +138,7 @@ theorem sq_singularValues_of_lt {n : ℕ} (hn : finrank 𝕜 E = n) {i : ℕ} (h
 
 theorem hasEigenvalue_adjoint_comp_self_sq_singularValues {n : ℕ} (hn : n < finrank 𝕜 E) :
     End.HasEigenvalue (adjoint T ∘ₗ T) (T.singularValues n ^ 2) := by
-  convert! T.isSymmetric_adjoint_comp_self.hasEigenvalue_eigenvalues rfl ⟨n, hn⟩ using 1
+  convert T.isSymmetric_adjoint_comp_self.hasEigenvalue_eigenvalues rfl ⟨n, hn⟩ using 1
   simp [← T.sq_singularValues_fin]
 
 theorem singularValues_antitone : Antitone T.singularValues := by
@@ -163,7 +166,7 @@ theorem injective_iff_forall_lt_finrank_singularValues_pos :
     use i, i.isLt
     simp [RCLike.ofReal_eq_zero.mp hi, T.singularValues_fin rfl]
   · intro ⟨i, h, hz⟩
-    convert! T.isSymmetric_adjoint_comp_self.hasEigenvalue_eigenvalues rfl ⟨i, h⟩
+    convert T.isSymmetric_adjoint_comp_self.hasEigenvalue_eigenvalues rfl ⟨i, h⟩
     rw [← sq_singularValues_of_lt, le_antisymm hz (T.singularValues_nonneg i)]
     simp
 

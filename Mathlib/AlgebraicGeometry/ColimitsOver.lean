@@ -9,7 +9,6 @@ public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
 /-!
-
 # Colimits in `P.Over ⊤ S`
 
 Let `P` be a morphism property in the category of schemes and `S` be a scheme. Let
@@ -25,7 +24,6 @@ then we show that also `D` has a colimit under the following assumptions:
 
 This can be used to reduce existence of certain colimits in `P.Over ⊤ S` to the case where
 `S` is affine.
-
 -/
 
 @[expose] public section
@@ -87,7 +85,7 @@ lemma cocone_ι_transitionMap {i j : 𝒰.I₀} (hij : i ⟶ j) (a : J) :
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma transitionMap_id (i : 𝒰.I₀) :
-    d.transitionMap (𝟙 i) = ((Over.mapId _ _ _).hom.app <| (d.cocone i).pt) := by
+    d.transitionMap (𝟙 i) = ((Over.mapId _ _ _).hom.app (d.cocone i).pt) := by
   apply (isColimitOfPreserves (Over.map ⊤ (d.prop_trans <| 𝟙 i)) (d.isColimit i)).hom_ext
   intro
   ext
@@ -174,14 +172,12 @@ def pullbackGluedIso (i : 𝒰.I₀) :
     (MorphismProperty.Over.pullback P ⊤ (𝒰.f i)).obj d.glued ≅ (d.cocone i).pt :=
   Over.isoMk (d.relativeGluingData.isPullback_natTrans_ι_toBase i).flip.isoPullback.symm
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma pullbackGluedIso_inv_fst (i : 𝒰.I₀) : (d.pullbackGluedIso i).inv.left ≫ pullback.fst _ _ =
     colimit.ι d.relativeGluingData.functor i := by
   simp [pullbackGluedIso, glued]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma pullbackGluedIso_inv_snd (i : 𝒰.I₀) :

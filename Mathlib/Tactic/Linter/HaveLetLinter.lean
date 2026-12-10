@@ -5,9 +5,9 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.Elab.Command
-public meta import Lean.Server.InfoUtils
+public meta import Lean.Elab.InfoTree.Util
+public import Mathlib.Init
 
 /-!
 # The `have` vs `let` linter
@@ -15,11 +15,13 @@ public meta import Lean.Server.InfoUtils
 The `have` vs `let` linter flags uses of `have` to introduce a hypothesis whose Type is not `Prop`.
 
 The option for this linter is a natural number, but really there are only 3 settings:
+
 * `0` -- inactive;
 * `1` -- active only on noisy declarations;
 * `2` or more -- always active.
 
 TODO:
+
 * Also lint `let` vs `have`.
 * `haveI` may need to change to `let/letI`?
 * `replace`, `classical!`, `classical`, `tauto` internally use `have`:
@@ -35,6 +37,7 @@ namespace Mathlib.Linter
 /-- The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
 Type is not `Prop`.
 There are three settings:
+
 * `0` -- inactive;
 * `1` -- active only on noisy declarations;
 * `2` or more -- always active.
@@ -61,12 +64,6 @@ end haveLet
 end Mathlib.Linter
 
 namespace Mathlib.Linter.haveLet
-
-/-- a monadic version of `Lean.Elab.InfoTree.foldInfo`.
-Used to infer types inside a `CommandElabM`. -/
-def InfoTree.foldInfoM {α m} [Monad m] (f : ContextInfo → Info → α → m α) (init : α) :
-    InfoTree → m α :=
-  InfoTree.foldInfo (fun ctx i ma => do f ctx i (← ma)) (pure init)
 
 /-- given a `ContextInfo`, a `LocalContext` and an `Array` of `Expr`essions `es` with a `Name`,
 `toFormat_propTypes` creates a `MetaM` context, and returns an array of

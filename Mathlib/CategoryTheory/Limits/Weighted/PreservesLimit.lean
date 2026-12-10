@@ -5,15 +5,18 @@ Authors: Joël Riou, Yun Liu, Christian Merten, Robin Carlier, Lyne Moser, Nima 
 -/
 module
 
-public import Mathlib.CategoryTheory.Adjunction.Limits
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-public import Mathlib.CategoryTheory.Limits.Opposites
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Limits.Weighted.HasWeightedLimit
 
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+import Mathlib.CategoryTheory.Limits.Opposites
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weighted limits preserve limits on the weight variable
-
 -/
 
 universe w v'' u'' v' u' v u
@@ -83,7 +86,7 @@ public lemma preservesLimit
     PreservesLimit G (weightedLimFlipObj'.{w} F) where
   preserves {c} hc := ⟨by
     refine (IsLimit.equivOfNatIsoOfIso ((Functor.associator ..).symm ≪≫
-      isoWhiskerRight (Functor.opOpCompLeftOpOpIso G) _) _ _ ?_).1
+      isoWhiskerRight (Functor.opOpCompLeftOpOpIso G) _) _ _ ?_).toFun
       ((preservesLimit' (coconeLeftOpOfCone c)
         (isColimitOfPreserves (hasWeightedLimit.{w} F).ι
           (isColimitCoconeLeftOpOfCone _ hc))).whiskerEquivalence

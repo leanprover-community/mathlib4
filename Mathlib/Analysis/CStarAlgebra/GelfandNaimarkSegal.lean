@@ -5,11 +5,10 @@ Authors: Gregory Wickham
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Completion
 
 /-!
 # The GNS (Gelfand-Naimark-Segal) construction
@@ -33,7 +32,6 @@ space.
 - Explicitly construct a unit norm cyclic vector ζ such that
   a ↦ ⟨(f.gns(NonUnital)StarAlgHom a) \* ζ, ζ⟩ is a state on `A` for both unital and non-unital
   cases.
-
 -/
 
 @[expose] public section
@@ -114,7 +112,8 @@ star-ordered `ℂ`-algebra. -/
 lemma norm_map_star_mul_le (f : F) (x y : A) :
     ‖f (star x * y)‖ ≤ √‖f (star x * x)‖ * √‖f (star y * y)‖ := by
   simpa [preGNS_inner_def, preGNS_norm_def'] using!
-    norm_inner_le_norm ((ofClass f).toPreGNS x) ((ofClass f).toPreGNS y)
+    norm_inner_le_norm ((PositiveLinearMap.ofClass f).toPreGNS x)
+      ((PositiveLinearMap.ofClass f).toPreGNS y)
 
 alias cauchy_schwarz_star_mul := norm_map_star_mul_le
 
