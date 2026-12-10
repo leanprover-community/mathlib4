@@ -162,25 +162,19 @@ The shared scope of a repo, `f/{repo}/shared/`, holds artifacts that every
 commit of the repo can read, so a build reuses the artifacts of earlier commits
 whose keys match. The property holds here only if the artifact under a key
 depends on nothing except the inputs of that key. The upload job, which runs
-trusted code only, selects the shared scope for a fork PR build when the built
-commit meets all of these conditions:
+trusted code only, selects the shared scope for a fork PR build when these three
+files are the same in the built commit and in the trusted branch:
 
-- `lakefile.lean` is the same as in the trusted branch. The Lake configuration
-  of Mathlib then runs no code of the built commit.
-- `Cache/unkeyed-inputs.json` is the same as in the trusted branch. The
-  per-`lean` sandbox of Layer 3 then lets `lean` read the toolchain, the build
-  outputs, the library sources and the trusted list of other files, and nothing
-  else in the checkout.
-- `lake-manifest.json` makes Lake load each dependency from a Git commit. Lake
-  uses the manifest entry of a dependency and not the `require` in the
-  lakefile, and it runs the configuration of each dependency outside the
-  per-`lean` sandbox. The upload job accepts a manifest only if it has schema
-  version 1, the packages directory `.lake/packages`, and for each package a
-  `git` source on `https://github.com/`, a full commit hash, no subdirectory,
-  and the default names for the package, its configuration file and its
-  manifest file. Lake then loads no configuration and no source from another
-  directory of the built commit. The manifest is an input of every key, so the
-  commit hashes in it are too.
+- `lakefile.lean`. The Lake configuration of Mathlib then runs no code of the
+  built commit.
+- `lake-manifest.json`. Lake uses the manifest entry of a dependency and not the
+  `require` in the lakefile, and it runs the Lake configuration of each
+  dependency outside the per-`lean` sandbox of Layer 3. With the manifest of the
+  trusted branch, Lake loads each dependency from the commit that the trusted
+  branch uses, and from no directory of the built commit.
+- `Cache/unkeyed-inputs.json`. The per-`lean` sandbox then lets `lean` read the
+  toolchain, the build outputs, the library sources and the trusted list of
+  other files, and nothing else in the checkout.
 
 With these conditions, Lake runs no code of the built commit outside the
 per-`lean` sandbox, and that sandbox lets the code of a module change the build
@@ -196,10 +190,9 @@ The shared scope has these limits:
   its imports, so it is in the tree at HEAD.
 - An artifact holds the messages of its build. A message that depends on a file
   in `Cache/unkeyed-inputs.json` can be older than that file.
-- A build whose `lakefile.lean` is behind the trusted branch keeps the
-  per-commit namespace until the PR merges the trusted branch.
-- A build that tests a dependency from a local path, or from a host other than
-  GitHub, keeps the per-commit namespace.
+- A build whose `lakefile.lean` or `lake-manifest.json` is behind the trusted
+  branch keeps the per-commit namespace until the PR merges the trusted branch.
+  So does a build that tests another version of a dependency.
 - The shared scope has no commit marker, so `cache query` and `cache get
   --unsafe` do not see a commit whose build uploaded there.
 

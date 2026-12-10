@@ -883,17 +883,15 @@ jobs:
 
       # A `forks` upload goes to the per-commit scope that the dispatch set, or to
       # the shared scope of the repo, which every later commit of the repo reads.
-      # This step selects the shared scope when the built commit meets all of
-      # these conditions:
-      # * `lakefile.lean` is the same as in this trusted checkout: the Lake
-      #   configuration of Mathlib ran no code of the built commit.
-      # * `Cache/unkeyed-inputs.json` is the same as in this trusted checkout: the
-      #   module sandbox let `lean` read the Lean sources and the files in the
-      #   trusted list only.
-      # * `lake-manifest.json` makes Lake load each dependency from a Git commit
-      #   in `.lake/packages`: Lake loaded no configuration and no source from
-      #   another directory of the built commit. The step checks every field
-      #   that Lake reads to find a dependency.
+      # This step selects the shared scope when the three files below are the
+      # same in the built commit and in this trusted checkout:
+      # * `lakefile.lean`: the Lake configuration of Mathlib ran no code of the
+      #   built commit.
+      # * `lake-manifest.json`: Lake loaded each dependency, and ran its Lake
+      #   configuration, from the commit that the trusted branch uses. Lake uses
+      #   the manifest entry of a dependency over the `require` in the lakefile.
+      # * `Cache/unkeyed-inputs.json`: the module sandbox let `lean` read the
+      #   Lean sources and the files in the trusted list only.
       # In every other case, also when a file cannot be fetched, the upload keeps
       # the per-commit scope.
       - name: select the upload scope
@@ -904,32 +902,12 @@ jobs:
           REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           BUILT_REF: ${{ inputs.pr_branch_ref }}
         run: |
-          built() {
-            gh api -X GET "repos/$REPO/contents/$1" -f ref="$BUILT_REF" \
-              -H "Accept: application/vnd.github.raw"
-          }
           same_as_trusted() {
-            built "$1" | cmp -s - "$1"
+            gh api -X GET "repos/$REPO/contents/$1" -f ref="$BUILT_REF" \
+              -H "Accept: application/vnd.github.raw" | cmp -s - "$1"
           }
-          # Lake reads a manifest of schema version 0 in another format, so the
-          # filter accepts version 1 only.
-          dependencies_are_git_commits() {
-            built lake-manifest.json | jq -e '
-              def is(re): type == "string" and test(re);
-              (.version | is("\\A1\\.[0-9]+\\.[0-9]+\\z"))
-              and .packagesDir == ".lake/packages"
-              and (.packages | type == "array")
-              and all(.packages[];
-                .type == "git"
-                and (.name | is("\\A[A-Za-z0-9_-]+\\z"))
-                and (.url | is("\\Ahttps://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\z"))
-                and (.rev | is("\\A[0-9a-f]{40}\\z"))
-                and .subDir == null
-                and (.configFile | IN("lakefile.lean", "lakefile.toml"))
-                and .manifestFile == "lake-manifest.json")' > /dev/null
-          }
-          if same_as_trusted lakefile.lean && same_as_trusted Cache/unkeyed-inputs.json &&
-              dependencies_are_git_commits; then
+          if same_as_trusted lakefile.lean && same_as_trusted lake-manifest.json &&
+              same_as_trusted Cache/unkeyed-inputs.json; then
             echo "MATHLIB_CACHE_REPO_SCOPE=shared" >> "$GITHUB_ENV"
             echo "upload scope: shared"
           else
