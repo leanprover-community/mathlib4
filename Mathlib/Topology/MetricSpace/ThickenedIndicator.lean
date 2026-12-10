@@ -77,7 +77,7 @@ theorem thickenedIndicatorAux_closure_eq (δ : ℝ) (E : Set α) :
 
 theorem thickenedIndicatorAux_one (δ : ℝ) (E : Set α) {x : α} (x_in_E : x ∈ E) :
     thickenedIndicatorAux δ E x = 1 := by
-  simp [thickenedIndicatorAux, infEDist_zero_of_mem x_in_E, tsub_zero]
+  simp [thickenedIndicatorAux, infEDist_zero_of_mem x_in_E]
 
 theorem thickenedIndicatorAux_one_of_mem_closure (δ : ℝ) (E : Set α) {x : α}
     (x_mem : x ∈ closure E) : thickenedIndicatorAux δ E x = 1 := by

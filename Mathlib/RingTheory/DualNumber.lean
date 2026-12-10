@@ -137,7 +137,7 @@ lemma ideal_trichotomy [DivisionRing K] (I : Ideal K[ε]) :
 lemma isMaximal_span_singleton_eps [DivisionRing K] :
     (Ideal.span {ε} : Ideal K[ε]).IsMaximal := by
   refine ⟨?_, fun I hI ↦ ?_⟩
-  · simp [ne_eq, Ideal.eq_top_iff_one, Ideal.mem_span_singleton', TrivSqZeroExt.ext_iff]
+  · simp [Ideal.eq_top_iff_one, Ideal.mem_span_singleton', TrivSqZeroExt.ext_iff]
   · rcases ideal_trichotomy I with rfl | rfl | rfl <;>
     first | simp at hI | simp
 

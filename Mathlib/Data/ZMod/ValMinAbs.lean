@@ -156,7 +156,7 @@ theorem abs_valMinAbs_eq_abs_valMinAbs :
 lemma val_eq_ite_valMinAbs [NeZero n] (a : ZMod n) :
     (a.val : ℤ) = a.valMinAbs + if a.val ≤ n / 2 then 0 else n := by
   rw [valMinAbs_def_pos]
-  split_ifs <;> simp [add_zero, sub_add_cancel]
+  split_ifs <;> simp
 
 lemma prime_ne_zero (p q : ℕ) [hp : Fact p.Prime] [hq : Fact q.Prime] (hpq : p ≠ q) :
     (q : ZMod p) ≠ 0 := by
@@ -182,7 +182,7 @@ lemma valMinAbs_natCast_of_half_lt (ha : n / 2 < a) (ha' : a < n) :
     (a : ZMod n).valMinAbs = a - n := by
   cases n
   · cases not_lt_bot ha'
-  · simp [valMinAbs_def_pos, val_natCast, Nat.mod_eq_of_lt ha', ha.not_ge]
+  · simp [valMinAbs_def_pos, Nat.mod_eq_of_lt ha', ha.not_ge]
 
 @[simp]
 lemma valMinAbs_natCast_eq_self [NeZero n] : (a : ZMod n).valMinAbs = a ↔ a ≤ n / 2 := by

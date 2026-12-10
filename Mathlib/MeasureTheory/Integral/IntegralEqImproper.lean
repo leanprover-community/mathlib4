@@ -1062,7 +1062,7 @@ lemma _root_.HasCompactSupport.eNorm_le_lintegral_Ici_deriv
     rw [← HasCompactSupport.integral_Iic_deriv_eq hf' h'f' x]
     exact eNorm_integral_le_lintegral_eNorm _
   convert! this with y
-  · simp [f', I, Completion.eNorm_coe]
+  · simp [f', I]
   · rw [fderiv_comp_deriv _ I.differentiableAt (hf.differentiable one_ne_zero _)]
     simp only [ContinuousLinearMap.fderiv]
     simp [I]

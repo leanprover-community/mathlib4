@@ -633,7 +633,7 @@ lemma connected_induce_union {v w : V} {s t : Set V}
     simp [hv, hw, ha]
   · simp only [Subgraph.verts_sup, Subgraph.induce_verts]
     rw [Set.union_assoc]
-    simp [Set.insert_subset_iff, Set.singleton_subset_iff, hv, hw]
+    simp [Set.insert_subset_iff, hv, hw]
 
 lemma induce_connected_of_patches {s : Set V} (u : V) (hu : u ∈ s)
     (patches : ∀ {v}, v ∈ s → ∃ s' ⊆ s, ∃ (hu' : u ∈ s') (hv' : v ∈ s'),

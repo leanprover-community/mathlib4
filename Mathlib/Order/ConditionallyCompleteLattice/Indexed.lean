@@ -130,7 +130,7 @@ theorem ciSup_mono {f g : ι → α} (B : BddAbove (range g)) (H : ∀ x, f x �
 theorem ciSup_sup_eq {f g : ι → α} (Hf : BddAbove <| range f) (Hg : BddAbove <| range g) :
     ⨆ x, f x ⊔ g x = (⨆ x, f x) ⊔ (⨆ x, g x) := by
   cases isEmpty_or_nonempty ι
-  · simp [iSup_of_empty']
+  · simp
   apply le_antisymm <| ciSup_le fun x ↦ sup_le_sup (le_ciSup Hf x) (le_ciSup Hg x)
   have := bbdAbove_range_sup Hf Hg
   exact sup_le (ciSup_mono this fun _ ↦ le_sup_left) (ciSup_mono this fun _ ↦ le_sup_right)
@@ -154,9 +154,9 @@ lemma ciInf_le_ciSup [Nonempty ι] {f : ι → α} (hf : BddBelow (range f)) (hf
 lemma ciSup_prod {f : β × γ → α} (hf : BddAbove (Set.range f)) :
     ⨆ p, f p = ⨆ b, ⨆ c, f (b, c) := by
   rcases isEmpty_or_nonempty β
-  · simp [iSup_of_empty']
+  · simp
   rcases isEmpty_or_nonempty γ
-  · simp [iSup_of_empty']
+  · simp
   have h₁ : BddAbove (Set.range fun b ↦ ⨆ c, f (b, c)) := by
     rw [bddAbove_def] at hf ⊢
     obtain ⟨B, hB⟩ := hf
@@ -170,7 +170,7 @@ lemma ciSup_prod {f : β × γ → α} (hf : BddAbove (Set.range f)) :
   refine eq_of_forall_ge_iff fun c ↦ ?_
   rw [ciSup_le_iff (bddAbove_iff_subset_Iic.mpr hf), ciSup_le_iff h₁]
   conv_rhs => enter [b]; rw [ciSup_le_iff (h₂ b)]
-  simp [Prod.forall]
+  simp
 
 /-- Introduction rule to prove that `b` is the supremum of `f`: it suffices to check that `b`
 is larger than `f i` for all `i`, and that this is not the case of any `w<b`.
@@ -282,11 +282,11 @@ theorem ciSup_exists_le {p : ι → Prop} {f : Exists p → α} : ⨆ ih, f ih �
     rintro _ ⟨_, ⟨j, rfl⟩, ⟨hj, rfl⟩⟩
     rfl
   · cases isEmpty_or_nonempty ι <;>
-      simp [h, iSup_of_empty', ciSup_const]
+      simp [h]
 
 @[to_dual]
 theorem ciSup_and {p q : Prop} {f : p ∧ q → α} : ⨆ ih, f ih = ⨆ (h₁) (h₂), f ⟨h₁, h₂⟩ := by
-  by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq, iSup_of_empty']
+  by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq]
 
 @[to_dual le_ciInf_or]
 lemma ciSup_or_le (p q : Prop) (f : p ∨ q → α) :

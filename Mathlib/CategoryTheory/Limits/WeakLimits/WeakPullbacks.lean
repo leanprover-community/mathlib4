@@ -232,7 +232,7 @@ theorem hasWeakLimit_cospan_of_hasLimit_pair_of_hasWeakLimit_parallelPair [HasLi
       isWeakLimit :=
         PullbackCone.IsWeakLimit.mk _ (fun s ↦ weakEqualizer.lift
           (prod.lift (s.π.app .left) (s.π.app .right)) <| by
-            simp [limit.lift_π_assoc, PullbackCone.condition])
+            simp [PullbackCone.condition])
           (by simp) (by simp) }
 
 attribute [local instance] hasWeakLimit_cospan_of_hasLimit_pair_of_hasWeakLimit_parallelPair in

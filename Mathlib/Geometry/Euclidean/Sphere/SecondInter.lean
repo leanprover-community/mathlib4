@@ -257,7 +257,7 @@ lemma Sphere.sOppSide_faceOpposite_secondInter_of_mem_interior {s : Sphere P}
       (s.secondInter (sx.points i) (p -ᵥ (sx.points i))) := by
   obtain ⟨w, hw, hw01, rfl⟩ := hp
   let r : ℝ := (1 - w i)⁻¹
-  have hrpos : 0 < r := by simp [inv_pos, sub_pos, r, (hw01 i).2]
+  have hrpos : 0 < r := by simp [r, (hw01 i).2]
   let p' : P := AffineMap.lineMap (sx.points i) (Finset.univ.affineCombination ℝ sx.points w) r
   have hp' : (p' -ᵥ (sx.points i)) =
       r • (Finset.univ.affineCombination ℝ sx.points w -ᵥ (sx.points i)) := by simp [p']

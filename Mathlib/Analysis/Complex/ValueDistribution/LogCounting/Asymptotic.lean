@@ -147,7 +147,7 @@ lemma finite_support_of_logCounting_isBigO_log [ProperSpace E]
        _ = ∑ z ∈ t, (log r - log ‖z‖) := by
         congr! 1 with z hz;
         simpa using logCounting_single_eq_log_sub_const (e := z) (n := 1) ((hR₀ z hz).trans hr)
-       _ = (N : ℝ) * log r - K := by simp [Finset.sum_sub_distrib, hK, htcard]
+       _ = (N : ℝ) * log r - K := by simp [hK, htcard]
   -- Combine the bounds into a contradiction with `log → ∞`.
   have hFinal : ∀ᶠ r in atTop, ((N : ℝ) - C) * log r ≤ K := by
     filter_upwards [hEq, eventually_ge_atTop (1 : ℝ), hC] with r hr₁ hr₂ hr₃

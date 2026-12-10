@@ -78,7 +78,7 @@ theorem succ_nth_stream_eq_none_iff :
     IntFractPair.stream v (n + 1) = none ↔
       IntFractPair.stream v n = none ∨ ∃ ifp, IntFractPair.stream v n = some ifp ∧ ifp.fr = 0 := by
   rw [IntFractPair.stream]
-  cases IntFractPair.stream v n <;> simp [imp_false]
+  cases IntFractPair.stream v n <;> simp
 
 /-- Gives a recurrence to compute the `n + 1`th value of the sequence of integer and fractional
 parts of a value in case of non-termination.

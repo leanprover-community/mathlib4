@@ -348,7 +348,7 @@ theorem linfty_opNNNorm_replicateRow (v : n → α) : ‖replicateRow ι v‖₊
 
 @[simp]
 theorem linfty_opNorm_replicateRow (v : n → α) : ‖replicateRow ι v‖ = ∑ i, ‖v i‖ :=
-  congr(($(linfty_opNNNorm_replicateRow v) : ℝ)).trans <| by simp [NNReal.coe_sum]
+  congr(($(linfty_opNNNorm_replicateRow v) : ℝ)).trans <| by simp
 
 @[simp]
 theorem linfty_opNNNorm_diagonal [DecidableEq m] (v : m → α) : ‖diagonal v‖₊ = ‖v‖₊ := by
@@ -637,7 +637,7 @@ theorem frobenius_nnNorm_def (A : Matrix m n α) :
 
 theorem frobenius_norm_def (A : Matrix m n α) :
     ‖A‖ = (∑ i, ∑ j, ‖A i j‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) :=
-  congr(($(frobenius_nnNorm_def A) : ℝ)).trans <| by simp [NNReal.coe_sum]
+  congr(($(frobenius_nnNorm_def A) : ℝ)).trans <| by simp
 
 theorem frobenius_nnNorm_le_iff {A : Matrix m n α} {r : ℝ≥0} :
     ‖A‖₊ ≤ r ↔ ∑ i, ∑ j, ‖A i j‖₊ ^ 2 ≤ r ^ 2 := by

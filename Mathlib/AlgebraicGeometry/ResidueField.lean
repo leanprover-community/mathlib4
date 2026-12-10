@@ -331,7 +331,7 @@ lemma Spec.Γevaluation_eq_of_field {k : Type u} [Field k] (x : Spec (.of k)) :
   have := x.isPrime
   have : (Ideal.algEquivResidueFieldOfField x.asIdeal).toRingEquiv.toCommRingCatIso.hom =
       CommRingCat.ofHom (algebraMap (CommRingCat.of k) x.asIdeal.ResidueField) := by
-    ext a; simp [Ideal.algEquivResidueFieldOfField_apply]
+    ext a; simp
   rw [this, Spec.algebraMap_residueFieldIso_inv, Iso.hom_inv_id_assoc]
   exact ((Spec (.of k)).germ_residue (U := ⊤) x trivial).symm
 

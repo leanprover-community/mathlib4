@@ -328,7 +328,7 @@ theorem csSup_eq_csSup_of_forall_exists_le {s t : Set α}
     · apply csSup_le t_ne (fun y hy ↦ ?_)
       rcases ht y hy with ⟨x, xs, hyx⟩
       exact hyx.trans (le_csSup Bs xs)
-  · simp [csSup_of_not_bddAbove, (not_or.1 B).1, (not_or.1 B).2]
+  · simp [(not_or.1 B).1, (not_or.1 B).2]
 
 @[to_dual le_csInf_union]
 theorem csSup_union_le (s t : Set α) : sSup (s ∪ t) ≤ sSup s ⊔ sSup t := by

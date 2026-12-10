@@ -47,10 +47,10 @@ theorem similar_of_angle_angle (h_not_col : ¬ Collinear ℝ {a, b, c}) (h₁ : 
   have h_not_col' : ¬ Collinear ℝ {a', b', c'} := by
     grind only [collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi, angle_self_right,
       angle_self_left, Set.insert_comm, Set.pair_comm]
-  have h_pos1 : 0 < dist a b := by simp [dist_pos, ne₁₂_of_not_collinear h_not_col]
-  have h_pos1' : 0 < dist a' b' := by simp [dist_pos, ne₁₂_of_not_collinear h_not_col']
-  have h_pos2 : 0 < dist b c := by simp [dist_pos, ne₂₃_of_not_collinear h_not_col]
-  have h_pos2' : 0 < dist b' c' := by simp [dist_pos, ne₂₃_of_not_collinear h_not_col']
+  have h_pos1 : 0 < dist a b := by simp [ne₁₂_of_not_collinear h_not_col]
+  have h_pos1' : 0 < dist a' b' := by simp [ne₁₂_of_not_collinear h_not_col']
+  have h_pos2 : 0 < dist b c := by simp [ne₂₃_of_not_collinear h_not_col]
+  have h_pos2' : 0 < dist b' c' := by simp [ne₂₃_of_not_collinear h_not_col']
   have h₃ : ∠ c a b = ∠ c' a' b' := by
     have hsum := angle_add_angle_add_angle_eq_pi c (ne₁₂_of_not_collinear h_not_col)
     have hsum' := angle_add_angle_add_angle_eq_pi c' (ne₁₂_of_not_collinear h_not_col')
@@ -88,8 +88,8 @@ theorem similar_of_side_angle_side (h_not_col : ¬ Collinear ℝ {a, b, c})
   have k_pos : 0 < k := by
     rw [hk]
     apply div_pos
-    · simp [dist_pos, ne₁₂_of_not_collinear h_not_col]
-    · simp [dist_pos, ne₁₂_of_not_collinear h_not_col']
+    · simp [ne₁₂_of_not_collinear h_not_col]
+    · simp [ne₁₂_of_not_collinear h_not_col']
   have h_ab : dist a b = k * dist a' b' := by grind
   have h_bc : dist b c = k * dist b' c' := by grind
   have hcos := law_cos a b c

@@ -263,7 +263,7 @@ lemma iteratedDerivWithin_smul {f : 𝕜 → 𝔸} {g : 𝕜 → F}
       · simp only [Nat.choose_succ_succ', add_smul, Finset.sum_add_distrib]
         nth_rw 3 [Finset.sum_range_succ]
         have : ∀ i ∈ Finset.range n, 1 ≤ n - i := by simp; lia
-        simp +contextual [← iteratedDerivWithin_succ', ← n.sub_sub, Nat.sub_add_cancel, this]
+        simp +contextual [← iteratedDerivWithin_succ', ← n.sub_sub, this]
         abel
       all_goals clear IH H U hU; fun_prop (disch := simp_all)
     · filter_upwards [hf.eventually (by simp), hg.eventually (by simp)] with y hfy hgy

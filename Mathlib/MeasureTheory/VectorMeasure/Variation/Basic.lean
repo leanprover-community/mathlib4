@@ -348,7 +348,7 @@ instance [Finite X] : IsFiniteMeasure μ.variation where
     let : Fintype X := Fintype.ofFinite X
     simp only [variation_apply, preVariation_apply, MeasurableSet.univ, ennrealToMeasure_apply,
       ennrealPreVariation_apply, preVariationFun, ↓reduceDIte, ← sup_univ_eq_ciSup]
-    exact (Finset.sup_lt_iff (by simp)).2 (fun b hb ↦ by simp [ENNReal.sum_lt_top, eNorm_lt_top])
+    exact (Finset.sup_lt_iff (by simp)).2 (fun b hb ↦ by simp)
 
 instance {x : X} {v : V} : IsFiniteMeasure (VectorMeasure.dirac x v).variation := by
   simp only [variation_dirac, eNorm_eq_nnNorm, Measure.coe_nnreal_smul]

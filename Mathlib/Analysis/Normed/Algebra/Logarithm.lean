@@ -108,7 +108,7 @@ theorem logSeries_sum_eq (x : 𝔸) :
 
 private lemma neg_one_pow_div_natCast_eq_inv_intCast (T : Type*) [DivisionRing T] (k n : ℕ) :
     ((-1) ^ k / n : T) = (((-1) ^ k * n : ℤ) : T)⁻¹ := by
-  rcases Nat.even_or_odd k with hk | hk <;> simp [hk.neg_one_pow, div_eq_mul_inv, inv_neg]
+  rcases Nat.even_or_odd k with hk | hk <;> simp [hk.neg_one_pow, div_eq_mul_inv]
 
 /-- If `E` is a module over two division rings `R` and `S`, then scalar multiplication by the
 coefficients `(-1) ^ k / n` of the logarithm series agree in `R` and `S`. -/
@@ -144,7 +144,7 @@ theorem logSeries_apply_zero (n : ℕ) : logSeries 𝕂 𝔸 n (fun _ ↦ (0 : �
 
 @[simp]
 theorem log_one : log (1 : 𝔸) = 0 := by
-  simp [log, logSeries_sum_eq, ← logSeries_apply_eq, logSeries_apply_zero, tsum_zero]
+  simp [log, logSeries_sum_eq, ← logSeries_apply_eq, logSeries_apply_zero]
 
 @[simp]
 theorem log_op [T2Space 𝔸] (x : 𝔸) : log (MulOpposite.op x) = MulOpposite.op (log x) := by

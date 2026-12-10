@@ -128,8 +128,8 @@ instance (priority := 100) isScalarTower_right [Monoid S] [DistribMulAction S A]
       | tmul a' b' =>
         dsimp
         rw [TensorProduct.smul_tmul', TensorProduct.smul_tmul', tmul_mul_tmul, smul_mul_assoc]
-      | add x y hx hy => simp [smul_add, add_mul _, *]
-    | add x y hx hy => simp [smul_add, mul_add _, *]
+      | add x y hx hy => simp [add_mul _, *]
+    | add x y hx hy => simp [mul_add _, *]
 
 -- we want `Algebra.to_smulCommClass` to take priority since it's better for unification elsewhere
 instance (priority := 100) sMulCommClass_right [Monoid S] [DistribMulAction S A]
@@ -141,8 +141,8 @@ instance (priority := 100) sMulCommClass_right [Monoid S] [DistribMulAction S A]
       | tmul a' b' =>
         dsimp
         rw [TensorProduct.smul_tmul', TensorProduct.smul_tmul', tmul_mul_tmul, mul_smul_comm]
-      | add x y hx hy => simp [smul_add, add_mul _, *]
-    | add x y hx hy => simp [smul_add, mul_add _, *]
+      | add x y hx hy => simp [add_mul _, *]
+    | add x y hx hy => simp [mul_add _, *]
 
 open scoped RingTheory.LinearMap in
 lemma _root_.LinearMap.mul'_comp_map_lid_comp {M N : Type*} [AddCommMonoid M] [Module R M]

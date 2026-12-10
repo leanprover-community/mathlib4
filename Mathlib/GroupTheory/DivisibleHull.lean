@@ -222,7 +222,7 @@ instance : Module ℚ (DivisibleHull M) where
     simp [qsmul_of_nonneg zero_le_one, nnqsmul_mk]
   zero_smul := zero_qsmul
   smul_zero a := by simp [qsmul_def]
-  smul_add a x y := by simp [qsmul_def, smul_add]
+  smul_add a x y := by simp [qsmul_def]
   add_smul a b x := by
     induction x with | mk m s
     simp_rw [qsmul_mk, mk_add_mk, mk_eq_mk]

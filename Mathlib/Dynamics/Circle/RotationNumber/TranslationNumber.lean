@@ -161,7 +161,7 @@ theorem ext ⦃f g : CircleDeg1Lift⦄ (h : ∀ x, f x = g x) : f = g :=
 instance : Monoid CircleDeg1Lift where
   mul f g :=
     { toOrderHom := f.toOrderHom.comp g.toOrderHom
-      map_add_one' := fun x => by simp [map_add_one] }
+      map_add_one' := fun x => by simp }
   one := ⟨.id, fun _ => rfl⟩
   mul_one _ := rfl
   one_mul _ := rfl

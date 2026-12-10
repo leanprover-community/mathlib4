@@ -1239,7 +1239,7 @@ theorem discr'_smul (a : R) : (a • Q).discr' = a ^ Fintype.card n * Q.discr' :
 
 theorem discr'_comp (f : (n → R) →ₗ[R] n → R) :
     QuadraticForm.discr' (Q.comp f) = f.toMatrix'.det * f.toMatrix'.det * Q.discr' := by
-  simp [mul_left_comm, toMatrix'_comp, mul_comm, discr']
+  simp [mul_left_comm, mul_comm, discr']
 
 end Rn
 

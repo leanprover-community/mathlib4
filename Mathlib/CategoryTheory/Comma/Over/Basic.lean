@@ -282,7 +282,7 @@ def mapId (Y : T) : map (𝟙 Y) ≅ 𝟭 _ :=
 @[to_dual /-- Mapping by the identity morphism is just the identity functor. -/]
 theorem mapId_eq (Y : T) : map (𝟙 Y) = 𝟭 _ :=
   Functor.ext_of_iso (mapId Y) (fun _ ↦ by simp [map, Comma.mapRight]; rfl)
-    (fun _ ↦ by ext; simp [eqToHom_left])
+    (fun _ ↦ by ext; simp)
 
 /-- Mapping by `f` and then forgetting is the same as forgetting. -/
 @[to_dual /-- Mapping by `f` and then forgetting is the same as forgetting. -/]
@@ -308,7 +308,7 @@ theorem mapComp_eq {X Y Z : T} (f : X ⟶ Y) (g : Y ⟶ Z) :
     map (f ≫ g) = (map f) ⋙ (map g) :=
   Functor.ext_of_iso (mapComp f g)
     (fun _ ↦ by simp [map, Comma.mapRight])
-    (fun _ ↦ by ext; simp [eqToHom_left])
+    (fun _ ↦ by ext; simp)
 
 /-- If `f = g`, then `map f` is naturally isomorphic to `map g`. -/
 @[to_dual (attr := simps!) /-- If `f = g`, then `map f` is naturally isomorphic to `map g`. -/]

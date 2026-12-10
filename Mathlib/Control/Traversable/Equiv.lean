@@ -57,7 +57,7 @@ protected def functor : Functor t' where map := Equiv.map eqv
 variable [LawfulFunctor t]
 
 protected theorem id_map {α : Type u} (x : t' α) : Equiv.map eqv id x = x := by
-  simp [Equiv.map, id_map]
+  simp [Equiv.map]
 
 protected theorem comp_map {α β γ : Type u} (g : α → β) (h : β → γ) (x : t' α) :
     Equiv.map eqv (h ∘ g) x = Equiv.map eqv h (Equiv.map eqv g x) := by

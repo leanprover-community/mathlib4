@@ -594,7 +594,7 @@ theorem map_id : ∀ s : Computation α, map id s = s
     apply Subtype.ext; simp only [map, comp_apply, id_eq]
     have e : @Option.rec α (fun _ => Option α) none some = id := by ext ⟨⟩ <;> rfl
     have h : ((fun x : Option α => x) = id) := rfl
-    simp [e, h, Stream'.map_id]
+    simp [e, h]
 
 theorem map_comp (f : α → β) (g : β → γ) : ∀ s : Computation α, map (g ∘ f) s = map g (map f s)
   | ⟨s, al⟩ => by

@@ -1009,10 +1009,10 @@ variable {α : Type*} [Preorder α]
   coheight_of_noMaxOrder (α := αᵒᵈ) a
 
 @[simp] lemma krullDim_of_noMaxOrder [Nonempty α] [NoMaxOrder α] : krullDim α = ⊤ := by
-  simp [krullDim_eq_iSup_coheight, coheight_of_noMaxOrder]
+  simp [krullDim_eq_iSup_coheight]
 
 @[simp] lemma krullDim_of_noMinOrder [Nonempty α] [NoMinOrder α] : krullDim α = ⊤ := by
-  simp [krullDim_eq_iSup_height, height_of_noMinOrder]
+  simp [krullDim_eq_iSup_height]
 
 lemma coheight_nat (n : ℕ) : coheight n = ⊤ := coheight_of_noMaxOrder ..
 

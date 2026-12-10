@@ -141,5 +141,5 @@ lemma MvPolynomial.ringKrullDim_of_isNoetherianRing {ι : Type*} :
     ringKrullDim (MvPolynomial ι R) = ringKrullDim R + ENat.card ι := by
   nontriviality R
   by_cases! Finite ι
-  · simp [ringKrullDim_of_isNoetherianRing_of_finite, ENat.card_eq_coe_natCard]
+  · simp [ENat.card_eq_coe_natCard]
   · simp [WithBot.coe_bot_le.mp ringKrullDim_nonneg_of_nontrivial]

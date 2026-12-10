@@ -58,7 +58,7 @@ variable [IsKilling R L]
 
 @[simp] lemma ker_killingForm_eq_bot :
     LinearMap.ker (killingForm R L) = ⊥ := by
-  simp [← LieIdeal.coe_killingCompl_top, killingCompl_top_eq_bot]
+  simp [← LieIdeal.coe_killingCompl_top]
 
 lemma killingForm_nondegenerate :
     (killingForm R L).Nondegenerate := by

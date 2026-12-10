@@ -91,7 +91,7 @@ lemma integrableOn_Ioo_rpow_iff {s t : ℝ} (ht : 0 < t) :
     exact lt_of_lt_of_le hx.2 (min_le_left _ _)
   have : IntervalIntegrable (fun x ↦ x⁻¹) volume 0 (min 1 t) := by
     rwa [intervalIntegrable_iff_integrableOn_Ioo_of_le I.le]
-  simp [intervalIntegrable_inv_iff, I.ne] at this
+  simp [I.ne] at this
 
 /-- See `intervalIntegrable_cpow'` for a version with a weaker hypothesis on `r`, but assuming the
 measure is volume. -/

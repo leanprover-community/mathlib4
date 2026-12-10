@@ -83,7 +83,7 @@ def sectionsCurry {X : Over I} {A : C} (u : (toOver I).obj A ⟶ X) :
     rw [curry_natural_right, Category.assoc, ← Functor.map_comp, w,
       ← curry_natural_right, toUnit_comp_curryRightUnitorHom]
     congr
-    simp [braiding_hom_snd])
+    simp)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

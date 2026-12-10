@@ -797,7 +797,7 @@ theorem stepAux_write (q : Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (a b : Γ) (L R
     rcases l₂' with - | ⟨b, l₂'⟩ <;>
       simp only [List.length_nil, List.length_cons, Nat.succ_inj, reduceCtorEq] at e
     rw [List.reverseAux, ← IH (a :: l₁) l₂' e]
-    simp [stepAux, ListBlank.append, write]
+    simp [stepAux, write]
 
 variable (encdec : ∀ a, dec (enc a) = a)
 include encdec

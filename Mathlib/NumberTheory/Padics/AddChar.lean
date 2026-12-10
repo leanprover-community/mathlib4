@@ -79,7 +79,7 @@ noncomputable def addChar_of_value_at_one (r : R) (hr : Tendsto (r ^ ·) atTop (
     congrm $((denseRange_natCast.prodMap denseRange_natCast).equalizer
      ((map_continuous F).comp continuous_add)
      (continuous_mul.comp (map_continuous <| F.prodMap F)) (funext fun ⟨m, n⟩ ↦ ?_)) (a, b)
-    simp [← Nat.cast_add, hF, ContinuousMap.prodMap_apply, pow_add]
+    simp [← Nat.cast_add, hF, pow_add]
 
 @[fun_prop]
 lemma continuous_addChar_of_value_at_one {r : R} (hr : Tendsto (r ^ ·) atTop (𝓝 0)) :

@@ -60,7 +60,7 @@ theorem baireSpace_iff_interior_iUnion_eq_empty :
 theorem Set.Finite.dense_sInter {s : Set (Set X)} (hs : s.Finite)
     (ho : ∀ t ∈ s, IsOpen t) (hd : ∀ t ∈ s, Dense t) : Dense (⋂₀ s) := by
   induction s, hs using Set.Finite.induction_on with
-  | empty => simp [sInter_empty]
+  | empty => simp
   | insert ha hsf ih =>
     simp only [sInter_insert, forall_mem_insert] at hd ⊢
     refine hd.1.inter_of_isOpen_right ?_ (hsf.isOpen_sInter (fun y hy => ho y (Or.inr hy)))
@@ -226,7 +226,7 @@ theorem dense_biInter_of_Gδ {S : Set α} {f : ∀ x ∈ S, Set X} (ho : ∀ s (
 theorem Dense.inter_of_Gδ {s t : Set X} (hs : IsGδ s) (ht : IsGδ t) (hsc : Dense s)
     (htc : Dense t) : Dense (s ∩ t) := by
   rw [inter_eq_iInter]
-  apply dense_iInter_of_Gδ <;> simp [Bool.forall_bool, *]
+  apply dense_iInter_of_Gδ <;> simp [*]
 
 /-- If a countable family of closed sets cover a dense `Gδ` set, then the union of their interiors
 is dense. Formulated here with `⋃`. -/

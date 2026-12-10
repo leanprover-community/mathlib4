@@ -186,7 +186,7 @@ lemma cond_absolutelyContinuous : μ[|s] ≪ μ :=
 lemma absolutelyContinuous_cond_univ [IsFiniteMeasure μ] : μ ≪ μ[|univ] := by
   rw [cond, restrict_univ]
   refine absolutelyContinuous_smul ?_
-  simp [measure_ne_top]
+  simp
 
 lemma ae_cond_of_forall_mem (hs : MeasurableSet s) {p : Ω → Prop} (h : ∀ x ∈ s, p x) :
     ∀ᵐ x ∂μ[|s], p x := ae_smul_measure (ae_restrict_of_forall_mem hs h) _
@@ -204,7 +204,7 @@ variable (μ) in
 
 variable (μ) in
 @[simp] lemma cond_univ [IsProbabilityMeasure μ] : μ[|Set.univ] = μ := by
-  simp [cond, measure_univ, Measure.restrict_univ]
+  simp [cond]
 
 @[simp] lemma cond_eq_zero : μ[|s] = 0 ↔ μ s = ∞ ∨ μ s = 0 := by simp [cond]
 

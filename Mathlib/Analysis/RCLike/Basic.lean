@@ -983,7 +983,7 @@ Note this is only an instance with `open scoped ComplexOrder`. -/
 lemma toIsStrictOrderedRing : IsStrictOrderedRing K :=
   .of_mul_pos fun z w hz hw ↦ by
     rw [lt_iff_re_im, map_zero] at hz hw ⊢
-    simp [mul_re, mul_im, ← hz.2, ← hw.2, mul_pos hz.1 hw.1]
+    simp [← hz.2, ← hw.2, mul_pos hz.1 hw.1]
 
 scoped[ComplexOrder] attribute [instance] RCLike.toIsStrictOrderedRing
 
@@ -1449,7 +1449,7 @@ lemma norm_le_im_iff_eq_I_mul_norm {z : K} :
   · have : (I : K) ≠ 0 := fun _ ↦ by simp_all
     rw [← mul_right_inj' (neg_ne_zero.mpr this)]
     convert norm_le_re_iff_eq_norm (z := -I * z) using 2
-    all_goals simp [neg_mul, ← mul_assoc, I_mul_I_of_ne_zero this, norm_I_of_ne_zero this]
+    all_goals simp [← mul_assoc, I_mul_I_of_ne_zero this, norm_I_of_ne_zero this]
 
 lemma im_le_neg_norm_iff_eq_neg_I_mul_norm {z : K} :
     im z ≤ -‖z‖ ↔ z = -(I * ‖z‖) := by

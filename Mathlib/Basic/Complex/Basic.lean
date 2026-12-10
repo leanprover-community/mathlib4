@@ -375,8 +375,8 @@ instance commRing : CommRing ℂ :=
   { addGroupWithOne with
     npow := @npowRec _ ⟨(1 : ℂ)⟩ ⟨(· * ·)⟩
     add_comm := by intros; ext <;> simp <;> ring
-    left_distrib := by intros; ext <;> simp [mul_re, mul_im] <;> ring
-    right_distrib := by intros; ext <;> simp [mul_re, mul_im] <;> ring
+    left_distrib := by intros; ext <;> simp <;> ring
+    right_distrib := by intros; ext <;> simp <;> ring
     zero_mul := by intros; ext <;> simp
     mul_zero := by intros; ext <;> simp
     mul_assoc := by intros; ext <;> simp <;> ring
@@ -627,7 +627,7 @@ theorem I_pow_four : I ^ 4 = 1 := by rw [(by simp : 4 = 2 * 2), pow_mul, I_sq, n
 
 lemma I_pow_eq_pow_mod (n : ℕ) : I ^ n = I ^ (n % 4) := by
   conv_lhs => rw [← Nat.div_add_mod n 4]
-  simp [pow_add, pow_mul, I_pow_four]
+  simp [pow_add, pow_mul]
 
 open Qq in
 /-- Reduce `Complex.I ^ n` to `Complex.I ^ (n % 4)` when `n` is a literal natural number at
@@ -656,7 +656,7 @@ theorem ofReal_sub (r s : ℝ) : ((r - s : ℝ) : ℂ) = r - s :=
 
 @[simp, norm_cast]
 theorem ofReal_pow (r : ℝ) (n : ℕ) : ((r ^ n : ℝ) : ℂ) = (r : ℂ) ^ n := by
-  induction n <;> simp [*, ofReal_mul, pow_succ]
+  induction n <;> simp [*, pow_succ]
 
 theorem sub_conj (z : ℂ) : z - conj z = (2 * z.im : ℝ) * I :=
   Complex.ext_iff.2 <| by simp [two_mul, sub_eq_add_neg, ofReal]
@@ -737,7 +737,7 @@ theorem inv_I : I⁻¹ = -I := by
 
 lemma I_zpow_eq_zpow_mod (m : ℤ) : I ^ m = I ^ (m % 4) := by
   conv_lhs => rw [← Int.mul_ediv_add_emod m 4]
-  simp [zpow_add₀, zpow_mul, zpow_ofNat]
+  simp [zpow_add₀, zpow_mul]
 
 theorem normSq_inv (z : ℂ) : normSq z⁻¹ = (normSq z)⁻¹ := by simp
 
@@ -822,7 +822,7 @@ variable {s t : Set ℝ}
   simp [Set.Nonempty, reProdIm, Complex.exists]
 
 @[simp] lemma reProdIm_eq_empty : s ×ℂ t = ∅ ↔ s = ∅ ∨ t = ∅ := by
-  simp [← not_nonempty_iff_eq_empty, reProdIm_nonempty, -not_and, not_and_or]
+  simp [← not_nonempty_iff_eq_empty, -not_and, not_and_or]
 
 end reProdIm
 
@@ -845,7 +845,7 @@ lemma horizontalSegment_eq (a₁ a₂ b : ℝ) :
   constructor
   · intro hx
     obtain ⟨x₁, hx₁, hx₁'⟩ := hx
-    simp [← hx₁', mem_preimage, mem_prod, hx₁]
+    simp [← hx₁', hx₁]
   · intro hx
     obtain ⟨x₁, hx₁, hx₁', hx₁''⟩ := hx
     refine ⟨x.re, x₁, by simp⟩
@@ -858,7 +858,7 @@ lemma verticalSegment_eq (a b₁ b₂ : ℝ) :
   constructor
   · intro hx
     obtain ⟨x₁, hx₁, hx₁'⟩ := hx
-    simp [← hx₁', mem_preimage, mem_prod, hx₁]
+    simp [← hx₁', hx₁]
   · intro hx
     simp only [equivRealProd_apply, singleton_prod, mem_image, Prod.mk.injEq,
       exists_eq_right_right, mem_preimage] at hx

@@ -83,7 +83,7 @@ variable [ConvexSpace R M] [IsModuleConvexSpace R M] [ConvexSpace R N] [IsModule
 @[simp]
 lemma iConvexComb_eq_sum (w : StdSimplex R I) (f : I → M) :
     w.iConvexComb f = w.weights.sum fun i r ↦ r • f i := by
-  simp [iConvexComb, sConvexComb_eq_sum, Finsupp.sum_mapDomain_index, add_smul]
+  simp [iConvexComb, Finsupp.sum_mapDomain_index, add_smul]
 
 lemma StdSimplex.affineMapMk_apply_eq_sum_of_fintype
     [Fintype I] (f : I → M) (w : StdSimplex R I) :
@@ -100,7 +100,7 @@ lemma StdSimplex.coe_affineMapMk_of_fintype [Fintype I] (f : I → M) :
 @[simp]
 lemma convexCombPair_eq_sum (a b : R) (ha hb hab) (x y : M) :
     convexCombPair a b ha hb hab x y = a • x + b • y := by
-  classical simp [convexCombPair, sConvexComb_eq_sum, Finsupp.sum_add_index, add_smul]
+  classical simp [convexCombPair, Finsupp.sum_add_index, add_smul]
 
 lemma IsAffineMap.map_sum_weights (hf : IsAffineMap R f) (w : StdSimplex R I) (g : I → M) :
     f (w.weights.sum fun i r ↦ r • g i) = w.weights.sum fun i r ↦ r • f (g i) := by
@@ -144,7 +144,7 @@ instance {ι : Type*} : IsModuleConvexSpace R (ι →₀ M) where
 @[fun_prop]
 lemma IsAffineMap.linearMap (h : M →ₗ[R] N) : IsAffineMap R h where
   map_sConvexComb w := by
-    simp [sConvexComb_eq_sum, map_finsuppSum, Finsupp.sum_mapDomain_index, add_smul]
+    simp [map_finsuppSum, Finsupp.sum_mapDomain_index, add_smul]
 
 @[fun_prop]
 lemma isAffineMap_add : IsAffineMap R fun p : N × N ↦ p.1 + p.2 :=
@@ -197,7 +197,7 @@ end IsConvexCombComm
 
 variable (R I) in
 lemma StdSimplex.isAffineMap_weights : IsAffineMap R (weights (R := R) (X := I)) where
-  map_sConvexComb s := by simp [sConvexComb_eq_sum, Finsupp.sum_mapDomain_index, add_smul]
+  map_sConvexComb s := by simp [Finsupp.sum_mapDomain_index, add_smul]
 
 end AddCommMonoid
 

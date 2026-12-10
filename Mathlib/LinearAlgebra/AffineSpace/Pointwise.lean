@@ -60,7 +60,7 @@ theorem vadd_mem_pointwise_vadd_iff {v : V} {s : AffineSubspace k P} {p : P} :
   vadd_mem_vadd_set_iff
 
 @[simp] theorem pointwise_vadd_bot (v : V) : v +ᵥ (⊥ : AffineSubspace k P) = ⊥ := by
-  ext; simp [pointwise_vadd_eq_map, map_bot]
+  ext; simp [pointwise_vadd_eq_map]
 
 @[simp] lemma pointwise_vadd_top (v : V) : v +ᵥ (⊤ : AffineSubspace k P) = ⊤ := by
   ext; simp [pointwise_vadd_eq_map, vadd_eq_iff_eq_neg_vadd]
@@ -107,7 +107,7 @@ lemma smul_mem_smul_iff {G : Type*} [Group G] [DistribMulAction G V] [SMulCommCl
     a • p ∈ a • s ↔ p ∈ s := smul_mem_smul_set_iff
 
 @[simp] lemma smul_bot (a : M) : a • (⊥ : AffineSubspace k V) = ⊥ := by
-  ext; simp [smul_eq_map, map_bot]
+  ext; simp [smul_eq_map]
 
 lemma smul_span (a : M) (s : Set V) : a • affineSpan k s = affineSpan k (a • s) := map_span _ s
 
@@ -151,7 +151,7 @@ variable [Field k] [AddCommGroup V] [Module k V] {a : k}
 lemma direction_smul (ha : a ≠ 0) (s : AffineSubspace k V) : (a • s).direction = s.direction := by
   have : DistribSMul.toLinearMap k V a = a • LinearMap.id := by
     ext; simp
-  simp [smul_eq_map, map_direction, this, Submodule.map_smul, ha]
+  simp [smul_eq_map, this, Submodule.map_smul, ha]
 
 end Field
 end AffineSubspace

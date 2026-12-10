@@ -174,7 +174,7 @@ instance (priority := high) CWComplex.instRelCWComplex {X : Type*} [TopologicalS
   continuousOn := CWComplex.continuousOn
   continuousOn_symm := CWComplex.continuousOn_symm
   pairwiseDisjoint' := CWComplex.pairwiseDisjoint'
-  disjointBase' := by simp [disjoint_empty]
+  disjointBase' := by simp
   mapsTo := by simpa only [empty_union] using CWComplex.mapsTo'
   closed' := by simpa only [inter_empty, isClosed_empty, and_true] using CWComplex.closed'
   isClosedBase := isClosed_empty
@@ -453,7 +453,7 @@ lemma RelCWComplex.cellFrontier_one_eq [RelCWComplex C D] (e : cell C 1) :
     Fin.isValue, Finset.sup_singleton, coe_nnNorm, Real.norm_eq_abs, abs_eq (zero_le_one' ℝ),
     mem_insert_iff, mem_singleton_iff]
   rw [eq_const_of_unique (f := f), ← funext_iff_of_subsingleton (x := 0) (y := 0)]
-  simp [const_apply, or_comm]
+  simp [or_comm]
 
 lemma CWComplex.exists_cellFrontier_one_eq [CWComplex C] (e : cell C 1) :
     ∃ x y : cell C 0, cellFrontier 1 e = closedCell 0 x ∪ closedCell 0 y := by

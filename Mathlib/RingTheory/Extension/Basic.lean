@@ -442,7 +442,7 @@ lemma Cotangent.mk_eq_mk_iff_sub_mem (x y : P.ker) :
 variable (P) in
 lemma Cotangent.ker_mk : LinearMap.ker (mk (P := P)) = P.ker • ⊤ := by
   ext ⟨x, hx⟩
-  simp [LinearMap.mem_ker, mk_eq_zero_iff, Submodule.mem_smul_top_iff, sq]
+  simp [mk_eq_zero_iff, Submodule.mem_smul_top_iff, sq]
 
 lemma Cotangent.span_eq_top_of_span_eq_ker {ι : Type*} (s : ι → P.Ring)
     (hs : Ideal.span (Set.range s) = P.ker) :

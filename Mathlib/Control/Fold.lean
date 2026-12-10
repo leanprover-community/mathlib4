@@ -372,7 +372,7 @@ theorem foldlM_toList {f : α → β → m α} {x : α} {xs : t β} :
     _ = (unop (Monoid.foldlM.ofFreeMonoid f (FreeMonoid.ofList <| toList xs))).asHom x := by
       simp only [foldlM, toList_spec, foldMap_hom_free (Monoid.foldlM.ofFreeMonoid f),
         foldlM.ofFreeMonoid_comp_of, Monoid.foldlM.get, FreeMonoid.ofList_toList]
-    _ = List.foldlM f x (toList xs) := by simp [Monoid.foldlM.ofFreeMonoid, unop_op, flip]
+    _ = List.foldlM f x (toList xs) := by simp [Monoid.foldlM.ofFreeMonoid, flip]
 
 theorem foldrM_toList (f : α → β → m β) (x : β) (xs : t α) :
     foldrM f x xs = List.foldrM f x (toList xs) := by

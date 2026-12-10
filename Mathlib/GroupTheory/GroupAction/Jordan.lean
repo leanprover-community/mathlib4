@@ -234,7 +234,7 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
     (hprim : IsPreprimitive (fixingSubgroup G s) (ofFixingSubgroup G s)) :
     IsMultiplyPreprimitive G α (n + 2) := by
   have hα : Finite α := Or.resolve_right (finite_or_infinite α) (fun _ ↦ by
-    simp [Nat.card_eq_zero_of_infinite] at hsn')
+    simp at hsn')
   induction n generalizing α hα G with
   -- case n = 0
   | zero => simpa using is_two_preprimitive hG hsn hsn' hprim
@@ -299,7 +299,7 @@ theorem isMultiplyPretransitive_of_nontrivial {K : Type*} [Group K] [MulAction K
     (hα : Nat.card α = 2) (hK : fixedPoints K α ≠ .univ) (n : ℕ) :
     IsMultiplyPretransitive K α n := by
   have : Finite α := Or.resolve_right (finite_or_infinite α) (fun _ ↦ by
-    simp [Nat.card_eq_zero_of_infinite] at hα)
+    simp at hα)
   have : Fintype α := Fintype.ofFinite α
   suffices h2 : IsMultiplyPretransitive K α 2 by
     by_cases hn : n ≤ 2

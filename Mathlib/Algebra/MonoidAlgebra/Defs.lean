@@ -504,8 +504,8 @@ lemma mul_def (x y : R[M]) :
 instance nonUnitalNonAssocSemiring : NonUnitalNonAssocSemiring R[M] where
   zero_mul := by simp [mul_def]
   mul_zero := by simp [mul_def]
-  left_distrib := by classical simp [mul_def, mul_add, sum_add, sum_add_index]
-  right_distrib := by classical simp [mul_def, add_mul, sum_add, sum_add_index]
+  left_distrib := by classical simp [mul_def, mul_add, sum_add_index]
+  right_distrib := by classical simp [mul_def, add_mul, sum_add_index]
 
 @[to_additive (dont_translate := R) coeff_mul]
 lemma coeff_mul [DecidableEq M] (x y : R[M]) (m : M) :
@@ -604,7 +604,7 @@ variable (R M : Type*) [Semiring R] [Mul M] in
 @[simps]
 def ofMagma : M →ₙ* R[M] where
   toFun a := single a 1
-  map_mul' a b := by ext; simp [mul_def, Finsupp.sum_single_index]
+  map_mul' a b := by ext; simp [mul_def]
 
 end Mul
 

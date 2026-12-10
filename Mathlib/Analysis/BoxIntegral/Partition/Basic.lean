@@ -210,7 +210,7 @@ theorem iUnion_top : (⊤ : Prepartition I).iUnion = I := by simp [Prepartition.
 
 @[simp]
 theorem iUnion_eq_empty : π₁.iUnion = ∅ ↔ π₁ = ⊥ := by
-  simp [← injective_boxes.eq_iff, Finset.ext_iff, Prepartition.iUnion, imp_false]
+  simp [← injective_boxes.eq_iff, Finset.ext_iff, Prepartition.iUnion]
 
 @[simp]
 theorem iUnion_bot : (⊥ : Prepartition I).iUnion = ∅ :=

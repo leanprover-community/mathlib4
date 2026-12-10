@@ -207,7 +207,7 @@ theorem PosSemidef.kronecker {x : Matrix n n 𝕜} {y : Matrix m m 𝕜}
     simpa [← kroneckerMap_submatrix_submatrix, ha, hb, mul_kronecker_mul, ← conjTranspose_kronecker,
       star_eq_conjTranspose] using posSemidef_conjTranspose_mul_self _
   · intro s
-    exact ⟨(s.image Prod.fst, s.image Prod.snd), fun _ ↦ by simp [Set.range_prodMap]; grind⟩
+    exact ⟨(s.image Prod.fst, s.image Prod.snd), fun _ ↦ by simp; grind⟩
 
 open Matrix in
 /-- The kronecker of two positive definite matrices is positive definite. -/
@@ -223,7 +223,7 @@ theorem PosDef.kronecker {x : Matrix n n 𝕜} {y : Matrix m m 𝕜}
     exact (hx'.posSemidef.kronecker hy'.posSemidef).posDef_iff_isUnit.mpr
       (hx'.isUnit.kronecker hy'.isUnit)
   · intro s
-    exact ⟨(s.image Prod.fst, s.image Prod.snd), fun _ ↦ by simp [Set.range_prodMap]; grind⟩
+    exact ⟨(s.image Prod.fst, s.image Prod.snd), fun _ ↦ by simp; grind⟩
 
 end kronecker
 

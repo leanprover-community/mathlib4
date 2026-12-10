@@ -513,7 +513,7 @@ include hr hu
 /-- If `dist (f n) (f (n+1))` is bounded by `C * r^n`, `r < 1`, then `f` is a Cauchy sequence. -/
 theorem aux_hasSum_of_le_geometric : HasSum (fun n : ℕ ↦ C * r ^ n) (C / (1 - r)) := by
   rcases sign_cases_of_C_mul_pow_nonneg fun n ↦ dist_nonneg.trans (hu n) with (rfl | ⟨_, r₀⟩)
-  · simp [hasSum_zero]
+  · simp
   · refine HasSum.mul_left C ?_
     simpa using hasSum_geometric_of_lt_one r₀ hr
 

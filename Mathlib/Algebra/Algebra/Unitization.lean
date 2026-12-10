@@ -504,10 +504,10 @@ instance instNonAssocSemiring [Semiring R] [NonUnitalNonAssocSemiring A] [Module
     zero_mul _ := Unitization.ext (zero_mul _) <| by simp
     mul_zero _ := Unitization.ext (mul_zero _) <| by simp
     left_distrib _ _ _ := Unitization.ext (mul_add ..) <| by
-      simp [smul_add, add_smul, mul_add]
+      simp [add_smul, mul_add]
       abel
     right_distrib _ _ _ := Unitization.ext (add_mul ..) <| by
-      simp [smul_add, add_smul, add_mul]
+      simp [add_smul, add_mul]
       abel }
 
 instance instMonoid [CommMonoid R] [NonUnitalSemiring A] [DistribMulAction R A]

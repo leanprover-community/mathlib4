@@ -170,7 +170,7 @@ theorem cycleRange_of_le [NeZero n] (h : i ≤ j) :
   have iin : i ∈ Set.range (castLEEmb (n := j + 1) (by lia)) := by
     simp; lia
   have : (castLEEmb (by lia)).toEquivRange (castLT i (by lia)) = ⟨i, iin⟩ := by
-    simp [coe_castLEEmb]; rfl
+    simp; rfl
   rw [cycleRange,
     (finRotate (j + 1)).extendDomain_apply_subtype (castLEEmb (by lia)).toEquivRange iin,
     Function.Embedding.toEquivRange_apply]

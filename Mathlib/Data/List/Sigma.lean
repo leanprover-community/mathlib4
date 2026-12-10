@@ -173,7 +173,7 @@ theorem dlookup_isSome {a : α} {l : List (Sigma β)} : (dlookup a l).isSome ↔
   | cons s _ _ => by_cases a = s.fst <;> grind
 
 theorem dlookup_eq_none {a : α} {l : List (Sigma β)} : dlookup a l = none ↔ a ∉ l.keys := by
-  simp [← dlookup_isSome, Option.isNone_iff_eq_none]
+  simp [← dlookup_isSome]
 
 theorem of_mem_dlookup {a : α} {b : β a} {l : List (Sigma β)} :
     b ∈ dlookup a l → Sigma.mk a b ∈ l := by
@@ -413,7 +413,7 @@ theorem kerase_cons_ne {a} {s : Sigma β} {l : List (Sigma β)} (h : a ≠ s.1) 
 theorem kerase_of_notMem_keys {a} {l : List (Sigma β)} (h : a ∉ l.keys) : kerase a l = l := by
   induction l with
   | nil => rfl
-  | cons _ _ ih => simp [not_or] at h; simp [h.1, ih h.2]
+  | cons _ _ ih => simp at h; simp [h.1, ih h.2]
 
 theorem kerase_sublist (a : α) (l : List (Sigma β)) : kerase a l <+ l :=
   eraseP_sublist
@@ -467,7 +467,7 @@ theorem kerase_kerase {a a'} {l : List (Sigma β)} :
     by_cases h' : a = x.1
     · subst a
       simp [kerase_cons_eq rfl, kerase_cons_ne (Ne.symm h)]
-    · simp [kerase_cons_ne, *]
+    · simp [*]
 
 theorem NodupKeys.kerase (a : α) : NodupKeys l → (kerase a l).NodupKeys :=
   NodupKeys.sublist <| kerase_sublist _ _

@@ -128,7 +128,7 @@ theorem mapsTo_empty (f : α → β) (t : Set β) : MapsTo f ∅ t :=
   fun _ ↦ False.elim
 
 @[simp] theorem mapsTo_empty_iff : MapsTo f s ∅ ↔ s = ∅ := by
-  simp [mapsTo_iff_image_subset, subset_empty_iff]
+  simp [mapsTo_iff_image_subset]
 
 /-- If `f` maps `s` to `t` and `s` is non-empty, `t` is non-empty. -/
 theorem MapsTo.nonempty (h : MapsTo f s t) (hs : s.Nonempty) : t.Nonempty :=
@@ -467,7 +467,7 @@ theorem surjOn_empty (f : α → β) (s : Set α) : SurjOn f s ∅ :=
   empty_subset _
 
 @[simp] theorem surjOn_empty_iff : SurjOn f ∅ t ↔ t = ∅ := by
-  simp [SurjOn, subset_empty_iff]
+  simp [SurjOn]
 
 @[simp] lemma surjOn_singleton : SurjOn f s {b} ↔ b ∈ f '' s := singleton_subset_iff
 

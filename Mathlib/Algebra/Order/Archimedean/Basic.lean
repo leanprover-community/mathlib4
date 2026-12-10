@@ -216,7 +216,7 @@ lemma exists_nat_one_div_lt (hε : 0 < ε) : ∃ n : ℕ, 1 / (n + 1 : K) < ε :
   use n
   rw [div_lt_iff₀, ← div_lt_iff₀' hε]
   · apply hn.trans
-    simp [zero_lt_one]
+    simp
   · exact n.cast_add_one_pos
 
 variable [ExistsAddOfLE K]

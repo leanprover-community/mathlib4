@@ -396,7 +396,7 @@ end J
 lemma upperRightHom_smul (r : ℝ) (τ : ℍ) :
     GeneralLinearGroup.upperRightHom r • τ = r +ᵥ τ := by
   ext
-  simp [coe_smul, coe_vadd, σ, num, denom, add_comm]
+  simp [coe_smul, σ, num, denom, add_comm]
 
 end UpperHalfPlane
 

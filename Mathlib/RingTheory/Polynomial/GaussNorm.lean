@@ -73,12 +73,12 @@ theorem exists_eq_gaussNorm : ∃ i, p.gaussNorm v c = v (p.coeff i) * c ^ i := 
 
 @[simp]
 lemma gaussNorm_C (r : R) : (C r).gaussNorm v c = v r := by
-  by_cases hr : r = 0 <;> simp [gaussNorm, support_C, hr]
+  by_cases hr : r = 0 <;> simp [gaussNorm, hr]
 
 @[simp]
 theorem gaussNorm_monomial (n : ℕ) (r : R) :
     (monomial n r).gaussNorm v c = v r * c ^ n := by
-  by_cases hr : r = 0 <;> simp [gaussNorm, support_monomial, hr]
+  by_cases hr : r = 0 <;> simp [gaussNorm, hr]
 
 variable {c}
 
@@ -153,7 +153,7 @@ lemma gaussNorm_zero_right : p.gaussNorm v 0 = v (p.coeff 0) := by
   rcases eq_or_ne (p.coeff 0) 0 with _ | hcoeff0
   · simp_all [gaussNorm]
   · apply le_antisymm
-    · aesop (add norm (by simp [gaussNorm, Finset.sup'_le_iff]))
+    · aesop (add norm (by simp [gaussNorm]))
     · grind [p.le_gaussNorm v (le_refl 0) 0]
 
 set_option backward.isDefEq.respectTransparency false in

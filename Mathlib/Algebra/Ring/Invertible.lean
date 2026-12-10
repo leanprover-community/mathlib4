@@ -127,7 +127,7 @@ theorem Ring.inverse_add_inverse [Semiring R] {a b : R} (h : IsUnit a ↔ IsUnit
     obtain ⟨ib⟩ := hb.nonempty_invertible
     simp_rw [inverse_invertible, invOf_add_invOf]
   · have hb := h.not.mp ha
-    simp [inverse_non_unit, ha, hb]
+    simp [ha, hb]
 
 /-- A version of `inv_sub_inv'` for `Ring.inverse`. -/
 theorem Ring.inverse_sub_inverse [Ring R] {a b : R} (h : IsUnit a ↔ IsUnit b) :
@@ -138,4 +138,4 @@ theorem Ring.inverse_sub_inverse [Ring R] {a b : R} (h : IsUnit a ↔ IsUnit b) 
     obtain ⟨ib⟩ := hb.nonempty_invertible
     simp_rw [inverse_invertible, invOf_sub_invOf]
   · have hb := h.not.mp ha
-    simp [inverse_non_unit, ha, hb]
+    simp [ha, hb]

@@ -241,7 +241,7 @@ theorem comp_coeff_zero (q : FormalMultilinearSeries 𝕜 F G) (p : FormalMultil
   let c : Composition 0 := Composition.ones 0
   dsimp [FormalMultilinearSeries.comp]
   have : {c} = (Finset.univ : Finset (Composition 0)) := by
-    apply Finset.eq_of_subset_of_card_le <;> simp [Finset.card_univ, composition_card 0]
+    apply Finset.eq_of_subset_of_card_le <;> simp [composition_card 0]
   rw [← this, Finset.sum_singleton, compAlongComposition_apply]
   symm; congr!
 
@@ -491,7 +491,7 @@ theorem comp_summable_nnreal (q : FormalMultilinearSeries 𝕜 F G) (p : FormalM
   have : ∀ n : ℕ, HasSum (fun c : Composition n => (4 ^ n : ℝ≥0)⁻¹) (2 ^ (n - 1) / 4 ^ n) := by
     intro n
     convert hasSum_fintype fun c : Composition n => (4 ^ n : ℝ≥0)⁻¹
-    simp [Finset.card_univ, composition_card, div_eq_mul_inv]
+    simp [composition_card, div_eq_mul_inv]
   refine NNReal.summable_sigma.2 ⟨fun n => (this n).summable, (NNReal.summable_nat_add_iff 1).1 ?_⟩
   convert (NNReal.summable_geometric (NNReal.div_lt_one_of_lt one_lt_two)).mul_left (1 / 4) using 1
   ext1 n
@@ -1091,7 +1091,7 @@ def sigmaCompositionAux (a : Composition n) (b : Composition a.length)
       (by
         rw [← a.blocks.flatten_splitWrtComposition b]
         exact mem_flatten_of_mem (List.getElem_mem _) hi)
-  blocks_sum := by simp [Composition.blocksFun, getElem_map, Composition.gather]
+  blocks_sum := by simp [Composition.blocksFun, Composition.gather]
 
 theorem length_sigmaCompositionAux (a : Composition n) (b : Composition a.length)
     (i : Fin b.length) :
@@ -1182,7 +1182,7 @@ def sigmaEquivSigmaPi (n : ℕ) :
         blocks_pos := by
           simp only [and_imp, List.mem_flatten, exists_imp, forall_mem_ofFn_iff]
           exact fun {i} j hj => Composition.blocks_pos _ hj
-        blocks_sum := by simp [sum_ofFn, Composition.blocks_sum, Composition.sum_blocksFun] },
+        blocks_sum := by simp [sum_ofFn] },
       { blocks := ofFn fun j => (i.2 j).length
         blocks_pos := by
           intro k hk
@@ -1214,7 +1214,7 @@ def sigmaEquivSigmaPi (n : ℕ) :
     -- but we need to massage it to take care of the dependent setting.
     rintro ⟨c, d⟩
     have : map List.sum (ofFn fun i : Fin (Composition.length c) => (d i).blocks) = c.blocks := by
-      simp [map_ofFn, Function.comp_def, Composition.blocks_sum, Composition.ofFn_blocksFun]
+      simp [Function.comp_def]
     rw [sigma_pi_composition_eq_iff]
     dsimp
     congr! 1

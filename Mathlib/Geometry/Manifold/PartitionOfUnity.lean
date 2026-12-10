@@ -784,7 +784,7 @@ theorem exists_contMDiff_support_eq_eq_one_iff
     simp only [support_div, f_supp, B, inter_univ]
   -- show that the function equals one exactly on `t`
   · intro x
-    simp [div_eq_one_iff_eq (A x).ne', left_eq_add, ← notMem_support, g_supp]
+    simp [div_eq_one_iff_eq (A x).ne', ← notMem_support, g_supp]
 
 /-- The `ContDiff` counterpart of `exists_contMDiff_support_eq_eq_one_iff` for a
 finite-dimensional real normed space. -/

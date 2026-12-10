@@ -251,7 +251,7 @@ def ofAlgEquiv (e : S ≃ₐ[R] T) : IsAdjoinRoot T f where
 theorem algEquiv_ofAlgEquiv {U : Type*} [Ring U] [Algebra R U] (e : T ≃ₐ[R] U) :
     h.algEquiv (h'.ofAlgEquiv e) = (h.algEquiv h').trans e := by
   ext a
-  simp [algEquiv_def, AlgEquiv.trans_apply, adjoinRootAlgEquiv_apply_eq_map, ofAlgEquiv_map_apply]
+  simp [algEquiv_def, adjoinRootAlgEquiv_apply_eq_map]
 
 @[simp]
 theorem ofAlgEquiv_algEquiv {U : Type*} [Ring U] [Algebra R U] (h'' : IsAdjoinRoot U f)
@@ -466,7 +466,7 @@ theorem basis_apply (i) : h.basis i = h.root ^ (i : ℕ) :=
   Basis.apply_eq_iff.mpr <| by
     have hc : AddMonoidAlgebra.coeff (X ^ (i : ℕ) : R[X]) = Finsupp.single (i : ℕ) 1 := by
       rw [← monomial_one_right_eq_X_pow]; rfl
-    simp [IsAdjoinRootMonic.basis, hc, Finsupp.comapDomain_single]
+    simp [IsAdjoinRootMonic.basis, hc]
 
 include h in
 theorem deg_pos [Nontrivial S] : 0 < natDegree f := by

@@ -329,9 +329,9 @@ theorem sSupIndep_pair {a b : α} (hab : a ≠ b) :
     exact h.pairwiseDisjoint (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hab
   · rintro h c ((rfl : c = a) | (rfl : c = b))
     · convert h using 1
-      simp [hab, sSup_singleton]
+      simp [hab]
     · convert h.symm using 1
-      simp [hab, sSup_singleton]
+      simp [hab]
 
 include hs in
 /-- If the elements of a set are independent, then any element is disjoint from the `sSup` of some

@@ -51,7 +51,7 @@ lemma baseChangeι_mul_add_swap (x y : S ⊗[R] M) :
 
 lemma baseChangeι_sq_zero (x : S ⊗[R] M) : baseChangeι R M S x * baseChangeι R M S x = 0 := by
   refine TensorProduct.inductionOn x ?_ (fun a b ha hb ↦ ?_)
-  · simp [ExteriorAlgebra.baseChangeι, Algebra.TensorProduct.tmul_mul_tmul]
+  · simp [ExteriorAlgebra.baseChangeι]
   · simp only [map_add, mul_add, add_mul, add_left_comm, add_assoc]
     simp [ha, hb, ExteriorAlgebra.baseChangeι_mul_add_swap R M S a b]
 

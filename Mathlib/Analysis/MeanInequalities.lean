@@ -708,7 +708,7 @@ lemma inner_le_weight_mul_Lp (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι 
     simp
   · have hp₀ : p ≠ 0 := by positivity
     have hp₁ : 1 - p⁻¹ ≠ 0 := by simp [sub_eq_zero, hp.ne']
-    simp [mul_rpow, div_inv_eq_mul, one_mul, one_div, hp₀, hp₁]
+    simp [mul_rpow, one_div, hp₀, hp₁]
 
 /-- **Lyapunov's inequality**, in its log-convexity form: the weighted moments
 `t ↦ ∑ i ∈ s, w i * f i ^ t` are log-convex on `[0, ∞)`. Version for sums over finite sets, with

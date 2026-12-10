@@ -98,7 +98,7 @@ theorem Float.Zero.valid : ValidFinite emin 0 :=
       simp only [emin, emax] at *
       lia
     le_trans C.precMax (Nat.le_mul_of_pos_left _ Nat.zero_lt_two),
-    by (simp [sub_eq_add_neg, Int.natCast_nonneg])⟩
+    by (simp [sub_eq_add_neg])⟩
 
 @[nolint docBlame, deprecated "no replacement" (since := "2026-10-02")]
 def Float.zero (s : Bool) : Float :=

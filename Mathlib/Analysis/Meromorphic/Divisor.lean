@@ -259,7 +259,7 @@ theorem negPart_divisor_add_le_max {f₁ f₂ : 𝕜 → E} {U : Set 𝕜} (hf�
   · simp [hz]
   simp only [Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.max_apply]
   by_cases hf₁₂ : meromorphicOrderAt (f₁ + f₂) z = ⊤
-  · simp [divisor_apply (hf₁.add hf₂) hz, hf₁₂, negPart_nonneg]
+  · simp [divisor_apply (hf₁.add hf₂) hz, hf₁₂]
   rw [← negPart_min]
   apply ((le_iff_posPart_negPart _ _).1 (min_divisor_le_divisor_add hf₁ hf₂ hf₁₂)).2
 
@@ -381,7 +381,7 @@ theorem divisor_inv {f : 𝕜 → 𝕜} :
     divisor f⁻¹ U = -divisor f U := by
   ext z
   by_cases h : MeromorphicOn f U ∧ z ∈ U
-  · simp [divisor_apply, h, meromorphicOrderAt_inv]
+  · simp [h, meromorphicOrderAt_inv]
   · simp [divisor_def, h]
 
 /-- The divisor of the inverse is the negative of the divisor. -/
@@ -397,7 +397,7 @@ theorem divisor_pow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f U) (n : ℕ) :
   by_cases hn : n = 0
   · simp [hn]
   by_cases hz : z ∈ U
-  · simp [hf.pow, divisor_apply, meromorphicOrderAt_pow (hf z hz), hf, hz]
+  · simp [hf.pow, meromorphicOrderAt_pow (hf z hz), hf, hz]
   · simp [hz]
 
 /--
@@ -415,7 +415,7 @@ theorem divisor_zpow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f U) (n : ℤ) :
   by_cases hn : n = 0
   · simp [hn]
   by_cases hz : z ∈ U
-  · simp [hf.zpow, divisor_apply, meromorphicOrderAt_zpow (hf z hz), hf, hz]
+  · simp [hf.zpow, meromorphicOrderAt_zpow (hf z hz), hf, hz]
   · simp [hz]
 
 /--

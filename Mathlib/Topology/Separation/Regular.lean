@@ -221,7 +221,7 @@ theorem TopologicalSpace.IsTopologicalBasis.open_eq_iUnion_of_closure_subset {B 
     (hB : IsTopologicalBasis B) {U : Set X} (hU : IsOpen U) :
     U = ⋃ v ∈ B, ⋃ (_ : closure v ⊆ U), v := by
   ext x
-  simp [mem_iUnion, exists_prop, ← hU.mem_nhds_iff, hB.nhds_basis_closure x |>.mem_iff, and_comm]
+  simp [← hU.mem_nhds_iff, hB.nhds_basis_closure x |>.mem_iff, and_comm]
 
 /-- In a regular space with a topological basis `B`, any open set `U` can be written as the union
 of the sets in `B` whose closures are contained in `U`. -/

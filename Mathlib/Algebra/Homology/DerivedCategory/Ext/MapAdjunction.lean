@@ -67,7 +67,7 @@ lemma extEquiv_mk₀ (adj : F ⊣ G) {X : C} {Y : D} (f : F.obj X ⟶ Y) :
 
 lemma extEquiv_symm_mk₀ (adj : F ⊣ G) {X : C} {Y : D} (f : X ⟶ G.obj Y) :
     adj.extEquiv.symm (Ext.mk₀ f) = Ext.mk₀ ((adj.homEquiv _ _).symm f) :=
-  adj.extEquiv.injective (by simp [extEquiv_mk₀])
+  adj.extEquiv.injective (by simp)
 
 @[simp]
 lemma extEquiv_symm_mk₀_unit_app (adj : F ⊣ G) (X : C) :
@@ -77,7 +77,7 @@ lemma extEquiv_symm_mk₀_unit_app (adj : F ⊣ G) (X : C) :
 @[simp high]
 lemma extEquiv_mk₀_counit_app (adj : F ⊣ G) (Y : D) :
     dsimp% adj.extEquiv (Ext.mk₀ (adj.counit.app Y)) = Ext.mk₀ (𝟙 (G.obj Y)) := by
-  simp [extEquiv_mk₀, homEquiv_unit]
+  simp [homEquiv_unit]
 
 lemma extEquiv_naturality_left (adj : F ⊣ G) {X₁ X₂ : C} {Y : D} {a b : ℕ}
     (e : Ext X₁ X₂ a) (e' : Ext (F.obj X₂) Y b) {c : ℕ} (h : a + b = c) :

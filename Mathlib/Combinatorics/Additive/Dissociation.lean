@@ -56,7 +56,7 @@ def MulDissociated (s : Set α) : Prop := {t : Finset α | ↑t ⊆ s}.InjOn (�
     MulDissociated s := ht.mono fun _ ↦ hst.trans'
 
 @[to_additive (attr := simp)] lemma mulDissociated_empty : MulDissociated (∅ : Set α) := by
-  simp [MulDissociated, subset_empty_iff]
+  simp [MulDissociated]
 
 @[to_additive (attr := simp)]
 lemma mulDissociated_singleton : MulDissociated ({a} : Set α) ↔ a ≠ 1 := by
@@ -117,7 +117,7 @@ lemma mem_mulSpan :
 @[to_additive (attr := simp)]
 lemma subset_mulSpan : s ⊆ mulSpan s := fun a ha ↦
   mem_mulSpan.2 ⟨Pi.single a 1, fun b ↦ by obtain rfl | hab := eq_or_ne a b <;> simp [*], by
-    simp [Pi.single, Function.update, pow_ite, ha]⟩
+    simp [Pi.single, Function.update, ha]⟩
 
 @[to_additive]
 lemma prod_div_prod_mem_mulSpan (ht : t ⊆ s) (hu : u ⊆ s) :

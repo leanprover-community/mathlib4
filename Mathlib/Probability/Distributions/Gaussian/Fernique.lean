@@ -104,7 +104,7 @@ lemma integral_dual_conv_map_neg_eq_zero (L : StrongDual ℝ E) :
   _ = ∫ x, L x + ∫ y, L y ∂μ.map (ContinuousLinearEquiv.neg ℝ) ∂μ := by
     congr with x
     rw [integral_add (by fun_prop) (by fun_prop)]
-    simp [-ContinuousLinearEquiv.coe_neg, integral_const, smul_eq_mul]
+    simp [-ContinuousLinearEquiv.coe_neg]
   _ = ∫ x, L x ∂μ + ∫ y, L y ∂μ.map (ContinuousLinearEquiv.neg ℝ) := by
     rw [integral_add (by fun_prop) (by fun_prop)]
     simp

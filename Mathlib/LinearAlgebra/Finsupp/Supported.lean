@@ -161,7 +161,7 @@ theorem supported_union (s t : Set α) :
 
 theorem supported_iInter {ι : Type*} (s : ι → Set α) :
     supported M R (⋂ i, s i) = ⨅ i, supported M R (s i) :=
-  Submodule.ext fun x => by simp [mem_supported, subset_iInter_iff]
+  Submodule.ext fun x => by simp [mem_supported]
 
 theorem supported_inter (s t : Set α) :
     supported M R (s ∩ t) = supported M R s ⊓ supported M R t := by

@@ -162,7 +162,7 @@ theorem mono (f : α → E) {s t : Set α} (hst : t ⊆ s) : eVariationOn f t �
 
 theorem eq_biSup_inter_Icc {f : α → E} {s : Set α} : eVariationOn f s =
     ⨆ p ∈ {p : α × α | p.1 ∈ s ∧ p.2 ∈ s ∧ p.1 ≤ p.2}, eVariationOn f (s ∩ Icc p.1 p.2) := by
-  apply le_antisymm ?_ (by simp [iSup_le_iff, mono f inter_subset_left])
+  apply le_antisymm ?_ (by simp [mono f inter_subset_left])
   rw [eVariationOn]
   simp only [iSup_le_iff, Prod.forall, Subtype.forall, and_imp]
   intro n u hu hus

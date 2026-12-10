@@ -172,7 +172,7 @@ theorem embedding_valueGroupOrderMonoidIso (g : (valuation K v).ValueGroup₀) :
     embedding (valueGroupOrderMonoidIso K v g) = embedding g := by
   match g with
   | 0 => simp [valueGroupOrderMonoidIso]
-  | .coe a => simp [valueGroupOrderMonoidIso_coe, embedding_apply, coe_valueGroupMulEquiv]
+  | .coe a => simp [embedding_apply]
 
 theorem valueGroupOrderMonoidIso_restrict (x : v.adicCompletion K) :
     valueGroupOrderMonoidIso K v ((valuation K v).restrict x) =
@@ -399,11 +399,11 @@ instance : Algebra R (v.adicCompletionIntegers K) where
     map_one' := by ext; simp
     map_mul' x y := by
       ext
-      simp [map_mul, UniformSpace.Completion.coe_mul]
+      simp [UniformSpace.Completion.coe_mul]
     map_zero' := by ext; simp
     map_add' x y := by
       ext
-      simp [map_add, UniformSpace.Completion.coe_add] }
+      simp [UniformSpace.Completion.coe_add] }
   commutes' r x := by
     rw [mul_comm]
   smul_def' r x := by

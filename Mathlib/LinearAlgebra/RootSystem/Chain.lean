@@ -441,7 +441,7 @@ lemma chainCoeff_chainTopIdx_aux :
   set S₁ : Set ℤ := {z | P.root j + z • P.root i ∈ range P.root} with S₁_def
   set S₂ : Set ℤ := {z | P.root (P.chainTopIdx i j) + z • P.root i ∈ range P.root} with S₂_def
   have hS₁₂ : S₂ = (fun z ↦ (-P.chainTopCoeff i j : ℤ) + z) '' S₁ := by
-    ext; simp [S₁_def, S₂_def, root_chainTopIdx, add_smul, add_assoc, natCast_zsmul]
+    ext; simp [S₁_def, S₂_def, add_smul, add_assoc]
   have hS₁ : S₁ = Icc (-P.chainBotCoeff i j : ℤ) (P.chainTopCoeff i j) := by
     ext; rw [S₁_def, mem_ofPred_eq, root_add_zsmul_mem_range_iff h]
   have hS₂ : S₂ = Icc (-P.chainBotCoeff i (P.chainTopIdx i j) : ℤ)

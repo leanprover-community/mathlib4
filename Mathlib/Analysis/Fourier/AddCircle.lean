@@ -564,7 +564,7 @@ theorem hasDerivAt_div_mul_fourier_neg (hT : Fact (0 < T)) {n : ℤ} (hn : n ≠
       (fourier (-n) (x : AddCircle T)) x := by
   convert (hasDerivAt_fourier_neg T n x).div_const (-2 * π * I * n / T) using 1
   · ext1 y; rw [div_div_eq_mul_div]; ring
-  · simp [mul_div_cancel_left₀, hn, (Fact.out : 0 < T).ne', Real.pi_pos.ne']
+  · simp [hn, (Fact.out : 0 < T).ne', Real.pi_pos.ne']
 
 /-- Express Fourier coefficients of `f` on an interval in terms of those of its derivative. -/
 theorem fourierCoeffOn_of_hasDeriv_right {a b : ℝ} (hab : a < b) {f f' : ℝ → ℂ}
@@ -646,7 +646,7 @@ theorem fourierCoeff_eq_of_hasSum_of_summable_norm [CompleteSpace E] {f : AddCir
       simp_rw [fourierCoeff, ← integral_smul_const, neg_sub, sub_eq_add_neg, fourier_add, smul_smul,
         smul_eq_mul, mul_one, mul_comm (fourier (-n) _)]
     _ = c n := by
-      simp [fourierCoeff_const, Pi.single_apply, sub_eq_zero, tsum_ite_eq']
+      simp [fourierCoeff_const, Pi.single_apply, sub_eq_zero]
 
 theorem fourierCoeff_eq_of_hasSum [FiniteDimensional ℝ E] {f : AddCircle T → E} {c : ℤ → E}
     (h : ∀ x, HasSum (fun i ↦ fourier i x • c i) (f x)) :

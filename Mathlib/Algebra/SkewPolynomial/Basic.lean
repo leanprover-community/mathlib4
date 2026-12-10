@@ -276,11 +276,11 @@ lemma C_eq_natCast (n : ℕ) : C (n : R) = (n : SkewPolynomial R) := map_natCast
 
 @[simp]
 lemma C_mul_monomial : C a * monomial n b = monomial n (a * b) := by
-  simp [← monomial_zero_left, monomial_mul_monomial, zero_add]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 @[simp]
 lemma monomial_mul_C : monomial n a * C b = monomial n (a * φ^[n] b) := by
-  simp [← monomial_zero_left, monomial_mul_monomial, add_zero]
+  simp [← monomial_zero_left, monomial_mul_monomial]
 
 end RingHom
 
@@ -504,7 +504,7 @@ lemma smul_X_eq_monomial {n} [MulSemiringAction (Multiplicative ℕ) R] :
     a • X ^ n = monomial n (a : R) := by
   rw [eq_comm]
   calc monomial n a = monomial n (a * 1) := by simp only [mul_one]
-    _ = monomial n (a • 1) := by simp [mul_one, smul_eq_mul]
+    _ = monomial n (a • 1) := by simp
     _ = a • monomial n 1 := (SkewMonoidAlgebra.smul_single _ _ _).symm
     _ = a • X ^ n  := by rw [X_pow_eq_monomial]
 
@@ -595,7 +595,7 @@ variable [Ring R] {a b : R}
 
 @[simp] lemma sum_neg {S : Type*} [Ring S] (p : SkewPolynomial R) (f : ℕ → R → S) :
     (p.sum fun n x ↦ - f n x) = - p.sum f := by
-  simp [sum_def, Finset.sum_neg_distrib]
+  simp [sum_def]
 
 @[simp] lemma sum_sub {S : Type*} [Ring S] (p : SkewPolynomial R) (f g : ℕ → R → S) :
     (p.sum fun n x ↦ f n x - g n x) = p.sum f - p.sum g := by
@@ -674,12 +674,12 @@ lemma erase_monomial {n : ℕ} {a : R} : erase n (monomial n a) = 0 := by
 
 @[deprecated coeff_erase +typeChanged (since := "2026-07-06")]
 lemma erase_same (p : SkewPolynomial R) (n : ℕ) : coeff (p.erase n) n = 0 := by
-    simp [coeff_erase]
+    simp
 
 @[deprecated coeff_erase +typeChanged (since := "2026-07-06")]
 lemma erase_ne (p : SkewPolynomial R) {n i : ℕ} (h : i ≠ n) :
     coeff (p.erase n) i = coeff p i := by
-  simp [coeff_erase, h]
+  simp [h]
 
 end erase
 

@@ -73,7 +73,7 @@ def integer : Subalgebra R K :=
   {
     (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
         {x : K | ∀ (v) (_ : v ∉ S), v.valuation K x ≤ 1} <|
-      Set.ext fun _ => by simp [SetLike.mem_coe] with
+      Set.ext fun _ => by simp with
     algebraMap_mem' := fun x v _ => v.valuation_le_one x }
 
 theorem integer_eq :
@@ -134,7 +134,7 @@ lemma exists_mul_algebraMap_eq_algebraMap [Fact (IsMulTorsion (ClassGroup R))]
   -- `D` is the ideal of denominators of `z`.
   let D : Ideal R := (1 : Submodule R K).colon (Submodule.span R {(z : K)})
   have hD {r : R} : r ∈ D ↔ ∃ b : R, algebraMap R K b = algebraMap R K r * z := by
-    simp [D, Submodule.mem_colon_singleton, Submodule.mem_one, Algebra.smul_def]
+    simp [D, Algebra.smul_def]
   have hD_ne_zero : D ≠ 0 := by
     obtain ⟨⟨a, b⟩, h⟩ := IsLocalization.surj R⁰ (z : K)
     exact fun h0 ↦ nonZeroDivisors.ne_zero b.property <| by

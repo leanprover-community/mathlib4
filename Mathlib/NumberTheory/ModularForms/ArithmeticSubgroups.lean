@@ -251,7 +251,7 @@ alias negOne_mem_adjoinNegOne := neg_one_mem_adjoinNegOne
 lemma relIndex_adjoinNegOne_eq_two {𝒢 : Subgroup G} (h𝒢 : -1 ∉ 𝒢) :
     𝒢.relIndex 𝒢.adjoinNegOne = 2 := by
   refine relIndex_eq_two_iff_exists_notMem_and.mpr ⟨_, 𝒢.neg_one_mem_adjoinNegOne, h𝒢, ?_⟩
-  simp [mem_adjoinNegOne_iff, or_comm]
+  simp [or_comm]
 
 @[deprecated (since := "2026-09-14")]
 alias relindex_adjoinNegOne_eq_two := relIndex_adjoinNegOne_eq_two

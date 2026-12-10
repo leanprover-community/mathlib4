@@ -387,7 +387,7 @@ The proof strategy comes in two steps:
 theorem det_eq_one {M : Matrix (l ⊕ l) (l ⊕ l) R} (hM : M ∈ symplecticGroup l R) :
     M.det = 1 := by
   refine sub_eq_zero.1 <| eq_zero_of_localization _ fun _ _ ↦ ?_
-  simp [RingHom.map_det, RingHom.mapMatrix_apply, det_eq_one_of_isLocalRing <| map_mem hM _]
+  simp [RingHom.map_det, det_eq_one_of_isLocalRing <| map_mem hM _]
 
 end Determinant
 

@@ -743,7 +743,7 @@ def orderIsoBool : α ≃o Bool :=
       rcases eq_bot_or_eq_top a with (rfl | rfl)
       · simp
       · rcases eq_bot_or_eq_top b with (rfl | rfl)
-        · simp [bot_ne_top.symm, Bool.false_lt_true]
+        · simp [bot_ne_top.symm]
         · simp }
 
 /-- A simple `BoundedOrder` is also a `BooleanAlgebra`. -/

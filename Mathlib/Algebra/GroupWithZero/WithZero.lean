@@ -368,7 +368,7 @@ def _root_.MulEquiv.withZero [Group β] :
   toFun e := ⟨⟨map' e, map' e.symm, (by induction · <;> simp), (by induction · <;> simp)⟩,
     (by induction · <;> induction · <;> simp)⟩
   invFun e := ⟨⟨
-    fun x ↦ unzero (x := e x) (by simp [ne_eq, ← e.eq_symm_apply]),
+    fun x ↦ unzero (x := e x) (by simp [← e.eq_symm_apply]),
     fun x ↦ unzero (x := e.symm x) (by simp [e.symm_apply_eq]),
     by intro; simp, by intro; simp⟩,
     by intro; simp [← coe_inj]⟩
@@ -505,7 +505,7 @@ lemma log_inv : ∀ x : Gᵐ⁰, log x⁻¹ = -log x
 @[simp ←] lemma exp_zsmul (n : ℤ) (a : G) : exp (n • a) = exp a ^ n := rfl
 
 @[simp]
-lemma log_zpow (x : Gᵐ⁰) (n : ℤ) : log (x ^ n) = n • log x := by cases n <;> simp [log_pow, log_inv]
+lemma log_zpow (x : Gᵐ⁰) (n : ℤ) : log (x ^ n) = n • log x := by cases n <;> simp
 
 end AddGroup
 end WithZero

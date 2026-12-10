@@ -251,7 +251,7 @@ noncomputable def subOneIntegralPowerBasisOfPrimePow [IsCyclotomicExtension {p ^
     (RingOfIntegers.isIntegral ⟨ζ- 1, (hζ.isIntegral (NeZero.pos _)).sub isIntegral_one⟩) (by
     refine hζ.integralPowerBasisOfPrimePow.adjoin_eq_top_of_gen_mem_adjoin ?_
     convert Subalgebra.add_mem _ (self_mem_adjoin_singleton ℤ _) (Subalgebra.one_mem _)
-    simp [RingOfIntegers.ext_iff, integralPowerBasisOfPrimePow_gen, toInteger])
+    simp [RingOfIntegers.ext_iff, toInteger])
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
@@ -439,7 +439,7 @@ theorem not_exists_int_prime_dvd_sub_of_prime_pow_ne_two
   -- Let `pB` be the power basis of `𝓞 K` given by powers of `ζ`.
   let pB := hζ.integralPowerBasisOfPrimePow
   have hdim : pB.dim = p ^ k * (↑p - 1) := by
-    simp [integralPowerBasisOfPrimePow_dim, pB, Nat.totient_prime_pow hp.out (Nat.zero_lt_succ k)]
+    simp [pB, Nat.totient_prime_pow hp.out (Nat.zero_lt_succ k)]
   replace hdim : 1 < pB.dim := by
     rw [Nat.one_lt_iff_ne_zero_and_ne_one, hdim]
     refine ⟨by simp only [ne_eq, mul_eq_zero, NeZero.ne _, Nat.sub_eq_zero_iff_le, false_or,
@@ -865,7 +865,7 @@ noncomputable def subOneIntegralPowerBasis [IsCyclotomicExtension {n} ℚ K]
     (RingOfIntegers.isIntegral ⟨ζ- 1, (hζ.isIntegral (NeZero.pos _)).sub isIntegral_one⟩) (by
     refine hζ.integralPowerBasis.adjoin_eq_top_of_gen_mem_adjoin ?_
     convert Subalgebra.add_mem _ (self_mem_adjoin_singleton ℤ _) (Subalgebra.one_mem _)
-    simp [RingOfIntegers.ext_iff, integralPowerBasis_gen, toInteger])
+    simp [RingOfIntegers.ext_iff, toInteger])
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]

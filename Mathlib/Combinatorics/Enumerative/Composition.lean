@@ -475,7 +475,7 @@ theorem ones_blocksFun (n : ℕ) (i : Fin (ones n).length) : (ones n).blocksFun 
 
 @[simp]
 theorem ones_sizeUpTo (n : ℕ) (i : ℕ) : (ones n).sizeUpTo i = min i n := by
-  simp [sizeUpTo, ones_blocks, take_replicate]
+  simp [sizeUpTo]
 
 @[simp]
 theorem ones_embedding (i : Fin (ones n).length) (h : 0 < (ones n).blocksFun i) :

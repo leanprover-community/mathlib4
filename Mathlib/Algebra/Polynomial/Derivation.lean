@@ -36,7 +36,7 @@ def derivative' : Derivation R R[X] R[X] where
   map_add' _ _ := derivative_add
   map_smul' := derivative_smul
   map_one_eq_zero' := derivative_one
-  leibniz' f g := by simp [mul_comm, add_comm, derivative_mul]
+  leibniz' f g := by simp [mul_comm, add_comm]
 
 variable [AddCommMonoid A] [Module R A] [Module (Polynomial R) A]
 

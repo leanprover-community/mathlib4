@@ -397,7 +397,7 @@ lemma rescale_eq (r : R) (f : PowerSeries R) :
     rescale r f = MvPowerSeries.rescale (fun _ ↦ r) f := by
   ext n
   rw [coeff_rescale, coeff, MvPowerSeries.coeff_rescale]
-  simp [pow_zero, Finsupp.prod_single_index]
+  simp
 
 lemma rescale_eq_subst (r : R) (f : PowerSeries R) :
     PowerSeries.rescale r f = PowerSeries.subst (r • X : R⟦X⟧) f := by

@@ -429,7 +429,7 @@ are the base-`b` digits of `n`, equals `n`. -/
 @[simp]
 theorem mapIdx_digitsAppend_sum_eq (b l n : ℕ) :
     (List.mapIdx (fun i a ↦ a * b ^ i) (digitsAppend b l n)).sum = n := by
-  simp [digitsAppend, List.mapIdx_append, List.sum_append, List.mapIdx_replicate]
+  simp [digitsAppend, List.mapIdx_append, List.mapIdx_replicate]
 
 end Nat
 
@@ -552,7 +552,7 @@ theorem sum_fixedLengthDigits_sum {b : ℕ} (hb : 1 < b) (l : ℕ) :
   | zero => simp
   | succ l hr =>
       by_cases hl : l = 0
-      · simp [hl, fixedLengthDigits_one, Finset.sum_range_id, choose_two_right]
+      · simp [hl, Finset.sum_range_id, choose_two_right]
       rw [fixedLengthDigits_succ_eq_disjiUnion, Finset.sum_disjiUnion]
       simp only [consFixedLengthDigits, cons.injEq, true_and, implies_true, Set.injOn_of_eq_iff_eq,
         Finset.sum_image, sum_cons]

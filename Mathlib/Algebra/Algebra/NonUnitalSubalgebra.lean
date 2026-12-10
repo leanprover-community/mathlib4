@@ -845,7 +845,7 @@ theorem map_top (f : A →ₙₐ[R] B) : (⊤ : NonUnitalSubalgebra R A).map f =
 @[simp]
 theorem map_bot [IsScalarTower R B B] [SMulCommClass R B B]
     (f : A →ₙₐ[R] B) : (⊥ : NonUnitalSubalgebra R A).map f = ⊥ :=
-  SetLike.coe_injective <| by simp [NonUnitalAlgebra.coe_bot, NonUnitalSubalgebra.coe_map]
+  SetLike.coe_injective <| by simp
 
 @[simp]
 theorem comap_top [IsScalarTower R B B] [SMulCommClass R B B]

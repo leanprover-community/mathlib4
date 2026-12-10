@@ -411,7 +411,7 @@ lemma dist_next_next (hf : IsPicardLindelof f t₀ x₀ a r L K) (hx : x ∈ clo
   have : Nonempty (Icc tmin tmax) := ⟨t₀⟩ -- needed for `ciSup_const`
   rw [← MetricSpace.isometry_induced FunSpace.toContinuousMap FunSpace.toContinuousMap.injective
     |>.dist_eq, dist_eq_norm, ContinuousMap.norm_eq_iSup_norm]
-  simp [add_sub_add_right_eq_sub, dist_eq_norm]
+  simp [dist_eq_norm]
 
 lemma dist_iterate_next_le (hf : IsPicardLindelof f t₀ x₀ a r L K) (hx : x ∈ closedBall x₀ r)
     (α : FunSpace t₀ x₀ r L) (n : ℕ) :
@@ -466,7 +466,7 @@ lemma exists_forall_closedBall_funSpace_dist_le_mul [CompleteSpace E]
     apply Filter.Tendsto.mul_const
     apply Filter.Tendsto.const_mul
     convert! hasSum_geometric_of_lt_one C.property (h y hy).1 |>.tendsto_sum_nat
-    simp [NNReal.coe_sub <| le_of_lt (h y hy).1, NNReal.coe_one]
+    simp [NNReal.coe_sub <| le_of_lt (h y hy).1]
 
 end
 

@@ -88,7 +88,7 @@ lemma IsGreatest.nnNorm_cfc [Nontrivial A] (f : 𝕜 → 𝕜) (a : A)
     (hf : ContinuousOn f (σ 𝕜 a) := by cfc_cont_tac) (ha : p a := by cfc_tac) :
     IsGreatest ((fun x ↦ ‖f x‖₊) '' σ 𝕜 a) ‖cfc f a‖₊ := by
   convert Real.toNNReal_monotone.map_isGreatest (.norm_cfc f a)
-  all_goals simp [Set.image_image, norm_toNNReal]
+  all_goals simp [Set.image_image]
 
 @[deprecated (since := "2026-10-31")] alias IsGreatest.nnnorm_cfc := IsGreatest.nnNorm_cfc
 
@@ -309,7 +309,7 @@ lemma IsGreatest.nnNorm_cfcₙ (f : 𝕜 → 𝕜) (a : A)
     (hf : ContinuousOn f (σₙ 𝕜 a) := by cfc_cont_tac) (hf₀ : f 0 = 0 := by cfc_zero_tac)
     (ha : p a := by cfc_tac) : IsGreatest ((fun x ↦ ‖f x‖₊) '' σₙ 𝕜 a) ‖cfcₙ f a‖₊ := by
   convert Real.toNNReal_monotone.map_isGreatest (.norm_cfcₙ f a)
-  all_goals simp [Set.image_image, norm_toNNReal]
+  all_goals simp [Set.image_image]
 
 @[deprecated (since := "2026-10-31")] alias IsGreatest.nnnorm_cfcₙ := IsGreatest.nnNorm_cfcₙ
 

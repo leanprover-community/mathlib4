@@ -656,7 +656,7 @@ lemma mvfderivWithin_const (c : F) {x : M} : d[s] (fun _ : M ↦ c) x = 0 := by
   simp [mvfderivWithin, mfderivWithin_const]
 
 lemma mvfderiv_const (c : F) {x : M} : d% (fun _ : M ↦ c) x = 0 := by
-  simp [mvfderiv, mfderiv_const]
+  simp [mvfderiv]
 
 @[simp]
 lemma mvfderivWithin_zero {s : Set M} : d[s] (0 : M → F) x = 0 :=
@@ -773,7 +773,7 @@ variable {f : E → E'} {s : Set E} {x : E}
 theorem mvfderivWithin_eq_fderivWithin :
     d[s] f x = (fderivWithin 𝕜 f s x) ∘L (NormedSpace.fromTangentSpace (𝕜 := 𝕜) x) := by
   by_cases h : MDiffAt[s] f x
-  · simp [mvfderivWithin, mfderivWithin, h, chartAt_self_eq]
+  · simp [mvfderivWithin, mfderivWithin, h]
     rfl
   · simp only [mvfderivWithin, mfderivWithin, h]
     rw [mdifferentiableWithinAt_iff_differentiableWithinAt] at h

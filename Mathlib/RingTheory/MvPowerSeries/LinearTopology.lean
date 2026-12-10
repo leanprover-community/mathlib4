@@ -50,7 +50,7 @@ open Set SetLike Filter
 noncomputable def basis (σ : Type*) (R : Type*) [Ring R] (Jd : TwoSidedIdeal R × (σ →₀ ℕ)) :
     TwoSidedIdeal (MvPowerSeries σ R) :=
   TwoSidedIdeal.mk' {f | ∀ e ≤ Jd.2, coeff e f ∈ Jd.1}
-    (by simp [coeff_zero])
+    (by simp)
     (fun hf hg e he ↦ by rw [map_add]; exact add_mem (hf e he) (hg e he))
     (fun {f} hf e he ↦ by simp only [map_neg, neg_mem, hf e he])
     (fun {f g} hg e he ↦ by

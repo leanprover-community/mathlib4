@@ -329,7 +329,7 @@ theorem monomial_mul_monomial (n m : ℕ) (r s : R) :
 @[simp]
 theorem monomial_pow (n : ℕ) (r : R) (k : ℕ) : monomial n r ^ k = monomial (n * k) (r ^ k) := by
   induction k with
-  | zero => simp [pow_zero, monomial_zero_one]
+  | zero => simp [monomial_zero_one]
   | succ k ih => simp [pow_succ, ih, monomial_mul_monomial, mul_add, add_comm]
 
 theorem smul_monomial {S} [SMulZeroClass S R] (a : S) (n : ℕ) (b : R) :
@@ -423,7 +423,7 @@ theorem X_ne_C [Nontrivial R] (a : R) : X ≠ C a := by
 
 /-- `X` commutes with everything, even when the coefficients are noncommutative. -/
 theorem X_mul : X * p = p * X := by
-  ext; simp [X, monomial, AddMonoidAlgebra.coeff_mul, Finsupp.sum_single_index, add_comm]
+  ext; simp [X, monomial, AddMonoidAlgebra.coeff_mul, add_comm]
 
 theorem X_pow_mul {n : ℕ} : X ^ n * p = p * X ^ n := by
   induction n with
@@ -645,7 +645,7 @@ section Fewnomials
 
 @[simp]
 theorem support_monomial (n) {a : R} (h : a ≠ 0) : (monomial n a).support = singleton n := by
-  simp [support, coeff_monomial, h]
+  simp [support, h]
 
 theorem support_monomial_subset (n) (a : R) : (monomial n a).support ⊆ singleton n := by
   rw [support, coeff_monomial]
@@ -858,7 +858,7 @@ theorem ofFinsupp_erase (p : R[ℕ]) (n : ℕ) :
 
 @[simp]
 theorem support_erase (p : R[X]) (n : ℕ) : support (p.erase n) = (support p).erase n := by
-  simp [support, Finsupp.support_erase]
+  simp [support]
 
 theorem monomial_add_erase (p : R[X]) (n : ℕ) : monomial n (coeff p n) + p.erase n = p :=
   AddMonoidAlgebra.single_add_erase n p

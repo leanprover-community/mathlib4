@@ -81,7 +81,7 @@ theorem Fintype.linearIndependent_iff'ₛ [Fintype ι] [DecidableEq ι] :
 lemma LinearIndependent.pair_iffₛ {x y : M} :
     LinearIndependent R ![x, y] ↔
       ∀ (s t s' t' : R), s • x + t • y = s' • x + t' • y → s = s' ∧ t = t' := by
-  simp [Fintype.linearIndependent_iffₛ, Fin.forall_fin_two, ← FinVec.forall_iff]; rfl
+  simp [Fintype.linearIndependent_iffₛ, ← FinVec.forall_iff]; rfl
 
 lemma LinearIndependent.eq_of_pair {x y : M} (h : LinearIndependent R ![x, y])
     {s t s' t' : R} (h' : s • x + t • y = s' • x + t' • y) : s = s' ∧ t = t' :=
@@ -882,7 +882,7 @@ theorem exists_of_linearIndepOn_of_finite_span {s : Set V} {t : Finset V}
             mem_span_insert_exchange (this hb₂s) hb₂t
           rw [span_insert_eq_span hb₁] at hb₃; simpa using hb₃
         let ⟨u, hust, hsu, eq⟩ := ih _ (by simp [insert_subset_iff, hb₂s, hs']) hst this
-        ⟨u, Subset.trans hust <| union_subset_union (Subset.refl _) (by simp [subset_insert]), hsu,
+        ⟨u, Subset.trans hust <| union_subset_union (Subset.refl _) (by simp), hsu,
           by simp [eq, hb₂t', hb₁t, hb₁s']⟩
   have eq : ((t.filter fun x => x ∈ s) ∪ t.filter fun x => x ∉ s) = t := by
     ext1 x

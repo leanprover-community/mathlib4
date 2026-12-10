@@ -129,7 +129,7 @@ noncomputable def induced : HasShift D A :=
           Category.assoc, ← (s 0).map_comp, Iso.inv_hom_id_app, Functor.map_id, Category.comp_id,
           ← NatTrans.naturality, Induced.zero_inv_app_obj,
           shiftFunctorAdd_add_zero_hom_app]
-        simp [eqToHom_map, eqToHom_app]
+        simp [eqToHom_map]
       assoc_hom_app := fun m₁ m₂ m₃ => by
         suffices (Induced.add F s i (m₁ + m₂) m₃).hom ≫
             whiskerRight (Induced.add F s i m₁ m₂).hom (s m₃) =

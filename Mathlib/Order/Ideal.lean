@@ -507,7 +507,7 @@ variable [CompleteLattice P] {I : Ideal P}
 @[simp]
 theorem biSup_mem_iff {α : Type*} {f : α → P} {s : Set α} (hs : s.Finite) :
     ⨆ i ∈ s, f i ∈ I ↔ ∀ i ∈ s, f i ∈ I := by
-  induction s, hs using Finite.induction_on with simp [↓iSup_insert, sup_mem_iff, *]
+  induction s, hs using Finite.induction_on with simp [↓iSup_insert, *]
 
 @[simp]
 theorem biSup_finset_mem_iff {α : Type*} {f : α → P} {s : Finset α} :

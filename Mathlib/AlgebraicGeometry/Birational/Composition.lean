@@ -177,7 +177,7 @@ instance (f : X ⤏ Y) [f.IsDominant] (g : Y ⤏ Z) [g.IsDominant] : (f.comp g).
 
 lemma comp_toRationalMap (f : X ⤏ Y) [f.IsDominant] (h : Y ⟶ Z) :
     f.comp h.toRationalMap = f.compHom h := by
-  simp [comp_def, PartialMap.comp_toPartialMap]
+  simp [comp_def]
 
 @[grind _=_]
 lemma comp_assoc {X₁ X₂ X₃ Y : Scheme.{u}} [PreirreducibleSpace X₁] [IrreducibleSpace X₂]

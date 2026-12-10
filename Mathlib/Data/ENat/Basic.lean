@@ -230,7 +230,7 @@ theorem one_lt_top : (1 : ℕ∞) < ⊤ :=
 
 @[simp]
 theorem natCast_toNat_eq_self : ENat.toNat n = n ↔ n ≠ ⊤ :=
-  ENat.recTopCoe (by decide) (fun _ => by simp [toNat_natCast]) n
+  ENat.recTopCoe (by decide) (fun _ => by simp) n
 
 @[deprecated (since := "2026-07-17")] alias coe_toNat_eq_self := natCast_toNat_eq_self
 

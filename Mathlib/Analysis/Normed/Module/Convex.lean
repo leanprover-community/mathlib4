@@ -68,7 +68,7 @@ theorem convex_ball (a : E) (r : ℝ) : Convex ℝ (ball a r) := by
 theorem convex_eball (a : E) (r : ENNReal) : Convex ℝ (eball a r) := by
   cases r with
   | top => simp [convex_univ]
-  | coe r => simp [eball_coe, convex_ball]
+  | coe r => simp [convex_ball]
 
 theorem convex_closedBall (a : E) (r : ℝ) : Convex ℝ (closedBall a r) := by
   simpa only [closedBall, sep_univ] using (convexOn_univ_dist a).convex_le r
@@ -97,7 +97,7 @@ theorem segment_subset_closedBall_right (x y : E) :
 theorem convex_closedEBall (a : E) (r : ENNReal) : Convex ℝ (closedEBall a r) := by
   cases r with
   | top => simp [convex_univ]
-  | coe r => simp [closedEBall_coe, convex_closedBall]
+  | coe r => simp [convex_closedBall]
 
 open scoped Pointwise in
 theorem convexHull_sphere_eq_closedBall {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

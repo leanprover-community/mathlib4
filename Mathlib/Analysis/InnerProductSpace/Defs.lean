@@ -578,7 +578,7 @@ def InnerProductSpace.ofCore [AddCommGroup F] [Module 𝕜 F] (cd : PreInnerProd
     norm_sq_eq_re_inner := fun x => by
       have h₁ : ‖x‖ ^ 2 = √(re (cd.inner x x)) ^ 2 := rfl
       have h₂ : 0 ≤ re (cd.inner x x) := InnerProductSpace.Core.inner_self_nonneg
-      simp [h₁, sq_sqrt, h₂] }
+      simp [h₁, h₂] }
 
 end
 
@@ -599,7 +599,7 @@ def InnerProductSpace.ofCoreOfTopology [AddCommGroup F] [hF : Module 𝕜 F] [To
     norm_sq_eq_re_inner := fun x => by
       have h₁ : ‖x‖ ^ 2 = √(re (cd.inner x x)) ^ 2 := rfl
       have h₂ : 0 ≤ re (cd.inner x x) := InnerProductSpace.Core.inner_self_nonneg
-      simp [h₁, sq_sqrt, h₂] }
+      simp [h₁, h₂] }
 
 /-- A Hilbert space is a complete normed inner product space. -/
 @[variable_alias]

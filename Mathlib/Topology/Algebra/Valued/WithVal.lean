@@ -516,7 +516,7 @@ theorem IsEquiv.uniformContinuous_equiv [hval : Valued R Γ₀'] (hv : Valued.v 
   let y := (WithVal.equiv v) x
   have hy : toVal v y = x := rfl
   have hs0' : 0 < Valued.v.restrict (toVal v s) := by
-    simp [restrict_pos_iff, h.pos_iff, ← hv, hs₀]
+    simp [h.pos_iff, ← hv, hs₀]
   have h' : v.restrict.IsEquiv w.restrict := h.restrict
   rw [← hr, equiv_apply, Set.mem_ofPred_eq, lt_div_iff₀ ((restrict_pos_iff Valued.v s).mpr hs₀), hv,
     ← map_mul, ← lt_def, ← ofVal_mul,

@@ -149,12 +149,12 @@ lemma mem_ofFinEmb_iff_mem_range (f : Fin n ↪ β) (b : β) :
 @[simp]
 lemma coe_ofFinEmb (f : Fin n ↪ β) : SetLike.coe (ofFinEmb n β f) = Set.range f := by
   ext
-  simp [mem_ofFinEmb_iff_mem_range]
+  simp
 
 @[simp]
 lemma val_ofFinEmb (f : Fin n ↪ β) :
     Subtype.val (ofFinEmb n β f) = Finset.univ.map f := by
-  simp [← coe_inj, coe_ofFinEmb]
+  simp [← coe_inj]
 
 theorem ofFinEmb_surjective :
     Function.Surjective (ofFinEmb n β) := by

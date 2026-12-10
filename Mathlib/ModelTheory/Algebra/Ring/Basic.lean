@@ -182,25 +182,25 @@ variable {R : Type*} [Add R] [Mul R] [Neg R] [One R] [Zero R] [CompatibleRing R]
 @[simp]
 theorem realize_add (x y : ring.Term α) (v : α → R) :
     Term.realize v (x + y) = Term.realize v x + Term.realize v y := by
-  simp [add_def, funMap_add]
+  simp [add_def]
 
 @[simp]
 theorem realize_mul (x y : ring.Term α) (v : α → R) :
     Term.realize v (x * y) = Term.realize v x * Term.realize v y := by
-  simp [mul_def, funMap_mul]
+  simp [mul_def]
 
 @[simp]
 theorem realize_neg (x : ring.Term α) (v : α → R) :
     Term.realize v (-x) = -Term.realize v x := by
-  simp [neg_def, funMap_neg]
+  simp [neg_def]
 
 @[simp]
 theorem realize_zero (v : α → R) : Term.realize v (0 : ring.Term α) = 0 := by
-  simp [zero_def, funMap_zero, constantMap]
+  simp [zero_def, constantMap]
 
 @[simp]
 theorem realize_one (v : α → R) : Term.realize v (1 : ring.Term α) = 1 := by
-  simp [one_def, funMap_one, constantMap]
+  simp [one_def, constantMap]
 
 end
 

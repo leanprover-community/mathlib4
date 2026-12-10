@@ -276,7 +276,7 @@ noncomputable def rieszContent (Λ : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0) : 
   sup_le' := rieszContentAux_sup_le Λ
 
 lemma rieszContent_ne_top {K : Compacts X} : rieszContent Λ K ≠ ⊤ := by
-  simp [rieszContent, ne_eq, not_false_eq_true]
+  simp [rieszContent]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma contentRegular_rieszContent : (rieszContent Λ).ContentRegular := by

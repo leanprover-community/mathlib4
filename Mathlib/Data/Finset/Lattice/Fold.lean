@@ -526,13 +526,13 @@ theorem coe_sup' : ((s.sup' H f : α) : WithBot α) = s.sup ((↑) ∘ f) := by
 theorem sup'_cons {b : β} {hb : b ∉ s} :
     (cons b s hb).sup' (cons_nonempty hb) f = f b ⊔ s.sup' H f := by
   rw [← WithBot.coe_eq_coe]
-  simp [WithBot.coe_sup]
+  simp
 
 @[to_dual (attr := simp)]
 theorem sup'_insert [DecidableEq β] {b : β} :
     (insert b s).sup' (insert_nonempty _ _) f = f b ⊔ s.sup' H f := by
   rw [← WithBot.coe_eq_coe]
-  simp [WithBot.coe_sup]
+  simp
 
 @[to_dual (attr := simp)]
 theorem sup'_singleton {b : β} : ({b} : Finset β).sup' (singleton_nonempty _) f = f b :=

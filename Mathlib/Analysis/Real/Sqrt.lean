@@ -283,7 +283,7 @@ example : √7 ≠ 0 := by grind
 
 @[simp]
 theorem sqrt_pos : 0 < √x ↔ 0 < x :=
-  lt_iff_lt_of_le_iff_le (Iff.trans (by simp [le_antisymm_iff, sqrt_nonneg]) sqrt_eq_zero')
+  lt_iff_lt_of_le_iff_le (Iff.trans (by simp [le_antisymm_iff]) sqrt_eq_zero')
 
 alias ⟨_, sqrt_pos_of_pos⟩ := sqrt_pos
 

@@ -110,7 +110,7 @@ theorem circleAverage_eq_circleIntegral {F : Type*} [NormedAddCommGroup F] [Norm
   _ = (2 * π * I)⁻¹ • (∮ z in C(c, R), (z - c)⁻¹ • f z) := by
     unfold circleIntegral
     congr with θ
-    simp [deriv_circleMap, circleMap_sub_center, smul_smul]
+    simp [smul_smul]
     field_simp [circleMap_ne_center h]
 
 /-!
@@ -342,7 +342,7 @@ theorem circleAverage_smul :
   unfold circleAverage
   have := SMulCommClass.symm ℝ 𝕜 E
   rw [smul_comm]
-  simp [intervalIntegral.integral_smul]
+  simp
 
 /-- Circle averages commute with scalar multiplication. -/
 theorem circleAverage_fun_smul :

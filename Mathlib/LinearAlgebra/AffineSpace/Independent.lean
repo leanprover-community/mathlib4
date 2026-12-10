@@ -744,11 +744,11 @@ private lemma AffineIndependent.vectorSpan_image_ne_of_mem_of_notMem_of_not_subs
   have hi : i ∈ fs' := by grind
   have hj : j ∈ fs' := by grind
   have hw''' : ∑ t ∈ fs', w''' t = 0 := by
-    simp [w''', sum_sub_distrib, hw'', hi, hj]
+    simp [w''', hw'', hi, hj]
   have hs''' : fs'.weightedVSub p w''' = 0 := by
     simp [w''', ← hs'', hi, hj]
   have h0 := ha fs' w''' hw''' hs''' i hi
-  simp [w''', w'', Pi.sub_apply, hne.symm, his₂] at h0
+  simp [w''', w'', hne.symm, his₂] at h0
 
 lemma AffineIndependent.vectorSpan_image_eq_iff [Nontrivial k] {p : ι → P}
     (ha : AffineIndependent k p) {s₁ s₂ : Set ι} :

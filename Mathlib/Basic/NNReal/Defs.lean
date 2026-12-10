@@ -806,7 +806,7 @@ theorem inv_le {r p : ℝ≥0} (h : r ≠ 0) : r⁻¹ ≤ p ↔ 1 ≤ r * p := b
   rw [← mul_le_mul_iff_right₀ (pos_iff_ne_zero.2 h), mul_inv_cancel₀ h]
 
 theorem inv_le_of_le_mul {r p : ℝ≥0} (h : 1 ≤ r * p) : r⁻¹ ≤ p := by
-  by_cases r = 0 <;> simp [*, inv_le]
+  by_cases r = 0 <;> simp [*]
 
 @[simp]
 theorem le_inv_iff_mul_le {r p : ℝ≥0} (h : p ≠ 0) : r ≤ p⁻¹ ↔ r * p ≤ 1 := by
@@ -944,7 +944,7 @@ def nnabs : ℝ →*₀ ℝ≥0 where
   toFun x := ⟨|x|, abs_nonneg x⟩
   map_zero' := by simp; rfl
   map_one' := by simp; rfl
-  map_mul' x y := by simp [abs_mul]; rfl
+  map_mul' x y := by simp; rfl
 
 @[norm_cast, simp]
 theorem coe_nnabs (x : ℝ) : (nnabs x : ℝ) = |x| :=

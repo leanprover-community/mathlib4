@@ -255,7 +255,7 @@ lemma coverMincard_empty : coverMincard T ∅ U n = 0 := by
 
 lemma coverMincard_eq_zero_iff (T : X → X) (F : Set X) (U : SetRel X X) (n : ℕ) :
     coverMincard T F U n = 0 ↔ F = ∅ := by
-  simp [coverMincard, ENat.iInf_eq_zero]
+  simp [coverMincard]
 
 lemma one_le_coverMincard_iff (T : X → X) (F : Set X) (U : SetRel X X) (n : ℕ) :
     1 ≤ coverMincard T F U n ↔ F.Nonempty := by

@@ -139,7 +139,7 @@ theorem hall_cond_of_compl {ι : Type u} {t : ι → Finset α} {s : Finset ι}
     intro x hx hc _
     exact absurd hx hc
   have : #s' = #(s ∪ s'.image fun z => z.val) - #s := by
-    simp [disj, card_image_of_injective _ Subtype.coe_injective, Nat.add_sub_cancel_left]
+    simp [disj, card_image_of_injective _ Subtype.coe_injective]
   rw [this, hus]
   refine (Nat.sub_le_sub_right (ht _) _).trans ?_
   rw [← card_sdiff_of_subset]

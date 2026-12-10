@@ -362,7 +362,7 @@ def domDomCongrL {ι' : Type*} (e : ι ≃ ι') :
       refine ⟨((fun v : ι' → F ↦ v ∘ e) '' S, V), ⟨?_, hV⟩, fun g hg v hv ↦ hg ⟨v, hv, rfl⟩⟩
       rw [isVonNBounded_pi_iff] at hS ⊢
       intro i
-      have : eval i '' ((fun v ↦ v ∘ e) '' S) = eval (e i) '' S := by simp [Set.image_image, eval]
+      have : eval i '' ((fun v ↦ v ∘ e) '' S) = eval (e i) '' S := by simp [Set.image_image]
       rw [this]
       exact hS (e i) }
 

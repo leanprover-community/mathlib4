@@ -795,7 +795,7 @@ theorem _root_.LinearMap.det_dualMap
   have : Fintype (Module.Free.ChooseBasisIndex R M) :=
     Module.Free.ChooseBasisIndex.fintype R M
   rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix b.dualBasis]
-  simp [LinearMap.dualMap_def, LinearMap.toMatrix_transpose]
+  simp [LinearMap.dualMap_def]
 
 end Dual
 
@@ -827,7 +827,7 @@ theorem LinearMap.det_eq_det_mul_det (e : V →ₗ[R] V) (he : W ≤ W.comap e) 
     | inl k =>
       simp only [b, sumQuot_inl, Matrix.fromBlocks_apply₁₁, A, LinearMap.toMatrix_apply]
       apply sumQuot_repr_inl_of_mem
-    | inr l => simp [b, LinearMap.toMatrix_apply, Matrix.fromBlocks_apply₁₂, B]
+    | inr l => simp [b, LinearMap.toMatrix_apply, B]
   | inr j =>
     cases v with
     | inl k =>

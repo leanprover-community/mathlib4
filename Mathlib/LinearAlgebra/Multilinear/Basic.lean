@@ -224,7 +224,7 @@ theorem map_zero [Nonempty ι] : f 0 = 0 := by
 instance : Add ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨fun f f' =>
     ⟨fun x => f x + f' x, fun m i x y => by simp [add_left_comm, add_assoc], fun m i c x => by
-      simp [smul_add]⟩⟩
+      simp⟩⟩
 
 instance : IsAddApply ((Π i, M i) →ₘₛₗ[σ] N) where
 
@@ -246,7 +246,7 @@ variable [DistribSMul S' N] [SMulCommClass S S' N]
 
 instance : SMul S' ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨fun c f =>
-    ⟨fun m => c • f m, fun m i x y => by simp [smul_add], fun l i x d => by
+    ⟨fun m => c • f m, fun m i x y => by simp, fun l i x d => by
       simp [← smul_comm (σ x) c (_ : N)]⟩⟩
 
 instance : IsSMulApply S' ((Π i, M i) →ₘₛₗ[σ] N) where

@@ -49,7 +49,7 @@ theorem factorization_one : factorization (1 : α) = 0 := by simp [factorization
 @[simp]
 theorem support_factorization {n : α} :
     (factorization n).support = (normalizedFactors n).toFinset := by
-  simp [factorization, Multiset.toFinsupp_support]
+  simp [factorization]
 
 /-- For nonzero `a` and `b`, the power of `p` in `a * b` is the sum of the powers in `a` and `b` -/
 @[simp]

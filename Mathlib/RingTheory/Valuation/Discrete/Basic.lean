@@ -342,7 +342,7 @@ theorem exists_pow_Uniformizer {r : K₀} (hr : r ≠ 0) (π : Uniformizer v) :
   have hm' : v π.val ^ m = v r := by
     rw [hvr_def] at hm
     rw [← Units.val_mk0 hr₀, ← hm]
-    simp [Units.val_zpow_eq_zpow_val, Units.val_mk0]
+    simp
   have hm₀ : 0 ≤ m := by
     rw [← zpow_le_one_iff_right_of_lt_one₀ π.valuation_gt_one.val_pos
       π.valuation_gt_one.val_lt_one, hm']

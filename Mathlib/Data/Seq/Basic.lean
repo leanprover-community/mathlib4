@@ -344,7 +344,7 @@ theorem ofList_append (l l' : List α) : ofList (l ++ l') = append (ofList l) (o
 @[simp]
 theorem ofStream_append (l : List α) (s : Stream' α) :
     ofStream (l ++ₛ s) = append (ofList l) (ofStream s) := by
-  induction l <;> simp [*, Stream'.nil_append_stream, Stream'.cons_append_stream]
+  induction l <;> simp [*, Stream'.cons_append_stream]
 
 end Append
 

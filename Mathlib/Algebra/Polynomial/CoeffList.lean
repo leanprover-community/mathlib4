@@ -199,7 +199,7 @@ theorem coeff_ofCoeffList (l : List R) (i : ℕ) : (ofCoeffList l).coeff i = l.g
   | cons c p ih =>
     cases i with
     | zero => simp [ofCoeffList_cons]
-    | succ i => simp [ofCoeffList_cons, coeff_X_mul, ih]
+    | succ i => simp [ofCoeffList_cons, ih]
 
 @[simp]
 theorem ofCoeffList_reverse_coeffList (P : R[X]) : ofCoeffList P.coeffList.reverse = P := by

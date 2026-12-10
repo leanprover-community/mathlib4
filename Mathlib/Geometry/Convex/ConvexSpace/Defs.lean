@@ -454,7 +454,7 @@ lemma convexCombPair_restrict_restrict_compl (w : StdSimplex K I) (s : Set I) (h
       (w.restrict s hs) (w.restrict sᶜ hs') = w := by
   ext : 1
   simp only [Set.mem_compl_iff] at hs'
-  simp [weights_restrict, smul_inv_smul₀, restrict_ne_zero_aux, hs, hs']
+  simp [weights_restrict, restrict_ne_zero_aux, hs, hs']
 
 end StdSimplex
 
@@ -539,7 +539,7 @@ lemma iConvexComb_id (w : StdSimplex R X) : w.iConvexComb id = w.sConvexComb := 
 
 lemma iConvexComb_reindex (s : StdSimplex R I) (f : I ≃ J) (g : I → X) :
     s.iConvexComb g = (s.map f).iConvexComb (g ∘ f.symm) := by
-  simp [iConvexComb_map]
+  simp
 
 /-- Flattening nested `iConvexComb`s.
 

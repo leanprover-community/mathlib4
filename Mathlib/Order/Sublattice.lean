@@ -331,10 +331,10 @@ lemma prod_left_mono : Monotone fun L : Sublattice α ↦ L.prod M := fun _ _ �
 lemma prod_right_mono : Monotone fun M : Sublattice β ↦ L.prod M := fun _ _ ↦ prod_mono_right
 
 lemma prod_top (L : Sublattice α) : L.prod (⊤ : Sublattice β) = L.comap LatticeHom.fst :=
-  ext fun a ↦ by simp [mem_prod, LatticeHom.coe_fst]
+  ext fun a ↦ by simp
 
 lemma top_prod (L : Sublattice β) : (⊤ : Sublattice α).prod L = L.comap LatticeHom.snd :=
-  ext fun a ↦ by simp [mem_prod, LatticeHom.coe_snd]
+  ext fun a ↦ by simp
 
 @[simp] lemma top_prod_top : (⊤ : Sublattice α).prod (⊤ : Sublattice β) = ⊤ :=
   (top_prod _).trans <| comap_top _
@@ -378,10 +378,10 @@ attribute [norm_cast] coe_pi
 @[simp] lemma mem_pi {s : Set κ} {L : ∀ i, Sublattice (π i)} {x : ∀ i, π i} :
     x ∈ pi s L ↔ ∀ i, i ∈ s → x i ∈ L i := Iff.rfl
 
-@[simp] lemma pi_empty (L : ∀ i, Sublattice (π i)) : pi ∅ L = ⊤ := ext fun a ↦ by simp [mem_pi]
+@[simp] lemma pi_empty (L : ∀ i, Sublattice (π i)) : pi ∅ L = ⊤ := ext fun a ↦ by simp
 
 @[simp] lemma pi_top (s : Set κ) : (pi s fun _ ↦ ⊤ : Sublattice (∀ i, π i)) = ⊤ :=
-  ext fun a ↦ by simp [mem_pi]
+  ext fun a ↦ by simp
 
 @[simp] lemma pi_bot {s : Set κ} (hs : s.Nonempty) : (pi s fun _ ↦ ⊥ : Sublattice (∀ i, π i)) = ⊥ :=
   ext fun a ↦ by simpa [mem_pi] using! hs

@@ -368,7 +368,7 @@ theorem prod_eq_abs_norm (x : K) :
   classical
   convert congr(‖$(Algebra.norm_eq_prod_embeddings ℚ ℂ x)‖).symm
   · rw [norm_prod, ← Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ) (fun f => ‖f x‖)
-      (fun φ => ‖φ x‖) fun _ => by simp [RingHom.equivRatAlgHom_apply]]
+      (fun φ => ‖φ x‖) fun _ => by simp]
     rw [← Finset.prod_fiberwise Finset.univ mk (fun φ => ‖φ x‖)]
     have (w : InfinitePlace K) (φ) (hφ : φ ∈ ({φ | mk φ = w} : Finset _)) :
         ‖φ x‖ = w x := by rw [← (Finset.mem_filter.mp hφ).2, apply]

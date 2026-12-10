@@ -369,7 +369,7 @@ theorem coe_X : ((X : R⟦X⟧) : R⸨X⸩) = single 1 1 :=
 theorem coe_smul {S : Type*} [Semiring S] [Module R S] (r : R) (x : S⟦X⟧) :
     ((r • x : S⟦X⟧) : S⸨X⸩) = r • (ofPowerSeries ℤ S x) := by
   ext
-  simp [coeff_coe, coeff_smul, smul_ite]
+  simp [coeff_coe]
 
 @[norm_cast]
 theorem coe_pow (n : ℕ) : ((f ^ n : R⟦X⟧) : R⸨X⸩) = (ofPowerSeries ℤ R f) ^ n :=
@@ -584,7 +584,7 @@ theorem valuation_le_iff_coeff_lt_eq_zero {D : ℤ} {f : K⸨X⸩} :
         rw [powerSeriesPart_coeff f n, hs]
         apply h_val_f
         lia
-    · simp [ne_eq, pos_iff_ne_zero]
+    · simp [pos_iff_ne_zero]
   · obtain ⟨s, hs⟩ := Int.exists_eq_neg_ofNat <| neg_nonpos_of_nonneg ord_nonpos.le
     rw [neg_inj] at hs
     rw [← f.single_order_mul_powerSeriesPart, hs, map_mul, valuation_single_zpow, mul_comm,
@@ -600,7 +600,7 @@ theorem valuation_le_iff_coeff_lt_eq_zero {D : ℤ} {f : K⸨X⸩} :
         rw [powerSeriesPart_coeff f n, hs]
         apply h_val_f (s + n)
         lia
-    · simp [ne_eq, pos_iff_ne_zero]
+    · simp [pos_iff_ne_zero]
 
 theorem valuation_le_iff_coeff_lt_log_eq_zero {D : ℤᵐ⁰} (hD : D ≠ 0) {f : K⸨X⸩} :
     Valued.v f ≤ D ↔ ∀ n : ℤ, n < -log D → f.coeff n = 0 := by
@@ -917,7 +917,7 @@ lemma exists_ratFunc_eq_v (x : K⸨X⸩) : ∃ f : K⟮X⟯, Valued.v f = Valued
     simp [hx]
   use RatFunc.X ^ (-log (Valued.v x))
   rw [zpow_neg, map_inv₀, map_zpow₀, v_def, valuation_X_eq_neg_one, ← exp_zsmul, ← exp_neg]
-  simp [exp_log, hx]
+  simp [hx]
 
 open MonoidWithZeroHom.ValueGroup₀
 
@@ -935,7 +935,7 @@ theorem inducing_coe : IsUniformInducing ((↑) : K⟮X⟯ → K⸨X⸩) := by
     · obtain ⟨x, hx⟩ := RatFunc.valuation_surjective K (embedding d.val)
       use Units.mk0 (Valued.v.restrict x) (by
         rw [Valuation.restrict_def, ne_eq, restrict₀_eq_zero_iff]; simp [hx])
-      simp [v_def, Valuation.restrict_lt_iff, ← hx]
+      simp [← hx]
     apply hd
     simp only [sub_zero, Set.mem_ofPred_eq]
     rw [← map_sub, Valuation.restrict_lt_iff_lt_embedding]
@@ -956,7 +956,7 @@ theorem inducing_coe : IsUniformInducing ((↑) : K⟮X⟯ → K⸨X⸩) := by
       simp only [Units.val_mk0, ← Valuation.restrict_lt_iff_lt_embedding,
         X_def, Set.ofPred_subset_ofPred, Valuation.restrict_lt_iff]
       rw [← hx, embedding_restrict₀]
-      simp [v_def, valuation_coe_ratFunc]
+      simp [valuation_coe_ratFunc]
     · refine subset_trans (fun _ _ ↦ ?_) pre_T
       apply hd
       rwa [Set.mem_ofPred_eq, sub_zero, Valuation.restrict_lt_iff_lt_embedding, v_def,
@@ -1103,7 +1103,7 @@ theorem tendsto_valuation (a : (idealX K).adicCompletion K⟮X⟯) :
         intro h
         simp only [h, map_zero] at hx
         tauto)
-      simp [Units.val_mk0, Valuation.restrict_lt_iff, hx]
+      simp [hx]
     · refine Set.Subset.trans (fun a _ ↦ ?_) (Set.preimage_mono γ_le)
       rw [Set.mem_preimage, Set.mem_Iio, ← Valued.valuedCompletion_apply a]
       simp_all
@@ -1212,7 +1212,7 @@ lemma algebraMap_C_mem_adicCompletionIntegers (x : K) :
     ((LaurentSeriesRingEquiv K).toRingHom.comp HahnSeries.C) x ∈
       adicCompletionIntegers K⟮X⟯ (idealX K) := by
   have : HahnSeries.C x = ofPowerSeries ℤ K (PowerSeries.C x) := by
-    simp [C_apply, ofPowerSeries_C]
+    simp
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this]
   apply LaurentSeriesRingEquiv_mem_valuationSubring
 

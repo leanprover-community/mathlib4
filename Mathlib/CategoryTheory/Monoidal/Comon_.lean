@@ -306,7 +306,7 @@ def MonOpOpToComon : (Mon Cᵒᵖ)ᵒᵖ ⥤ Comon C where
   map := fun f =>
     { hom := f.unop.hom.unop
       isComonHom_hom.hom_counit := by apply Quiver.Hom.op_inj; simp
-      isComonHom_hom.hom_comul := by apply Quiver.Hom.op_inj; simp [op_tensorHom] }
+      isComonHom_hom.hom_comul := by apply Quiver.Hom.op_inj; simp }
 
 set_option backward.isDefEq.respectTransparency false in
 /--

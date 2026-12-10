@@ -513,7 +513,7 @@ theorem coprime_of_mul_modEq_one (b : ℕ) {a n : ℕ} (h : a * b ≡ 1 [MOD n])
 theorem add_mod_add_ite (a b c : ℕ) :
     ((a + b) % c + if c ≤ a % c + b % c then c else 0) = a % c + b % c :=
   have : (a + b) % c = (a % c + b % c) % c := ((mod_modEq _ _).add <| mod_modEq _ _).symm
-  if hc0 : c = 0 then by simp [hc0, Nat.mod_zero]
+  if hc0 : c = 0 then by simp [hc0]
   else by
     rw [this]
     split_ifs with h

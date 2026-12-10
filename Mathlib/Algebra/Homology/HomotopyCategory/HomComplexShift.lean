@@ -171,7 +171,7 @@ lemma leftShift_add (a n' : ℤ) (hn' : n + a = n') :
 @[simp]
 lemma shift_add (a : ℤ) :
     (γ₁ + γ₂).shift a = γ₁.shift a + γ₂.shift a := by
-  ext; simp [shift_v', add_v]
+  ext; simp [shift_v']
 
 variable (K L)
 

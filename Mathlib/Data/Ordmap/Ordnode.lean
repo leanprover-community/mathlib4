@@ -177,7 +177,7 @@ def _root_.BinaryTree.toOrdNode : BinaryTree α → Ordnode α
 @[simp]
 theorem size_toOrdNode (b : BinaryTree α) :
     b.toOrdNode.size = b.numNodes := by
-  induction b with simp [BinaryTree.toOrdNode, *]
+  induction b with simp [*]
 
 /-- Convert to an `BinaryTree`, discarding the cached size information. -/
 @[simp]

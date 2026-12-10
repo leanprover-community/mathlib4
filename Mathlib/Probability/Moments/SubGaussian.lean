@@ -255,7 +255,7 @@ lemma zero [IsFiniteMeasure ν] [IsZeroOrMarkovKernel κ] : HasSubgaussianMGF 0 
 @[simp]
 lemma zero_kernel : HasSubgaussianMGF X c (0 : Kernel Ω' Ω) ν := by
   constructor
-  · simp [FunLike.coe_zero]
+  · simp
   · simp [exp_nonneg]
 
 @[simp]
@@ -465,9 +465,9 @@ lemma integrable_exp_add_compProd {η : Kernel (Ω' × Ω) Ω''} [IsZeroOrMarkov
     (hX : HasSubgaussianMGF X c κ ν) (hY : HasSubgaussianMGF Y cY η (ν ⊗ₘ κ)) (t : ℝ) :
     Integrable (fun ω ↦ exp (t * (X ω.1 + Y ω.2))) ((κ ⊗ₖ η) ∘ₘ ν) := by
   by_cases hκ : IsSFiniteKernel κ
-  swap; · simp [FunLike.coe_zero, hκ]
+  swap; · simp [hκ]
   rcases eq_zero_or_isMarkovKernel η with rfl | hη
-  · simp [FunLike.coe_zero]
+  · simp
   simp_rw [mul_add, exp_add]
   refine MemLp.integrable_mul (p := 2) (q := 2) ?_ ?_
   · have h := hX.memLp_exp_mul t 2

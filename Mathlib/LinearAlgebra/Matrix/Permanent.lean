@@ -59,7 +59,7 @@ Although `Unique` implies `DecidableEq` and `Fintype`, the instances might
 not be syntactically equal. Thus, we need to fill in the args explicitly. -/
 @[simp]
 theorem permanent_unique {n : Type*} [Unique n] [DecidableEq n] [Fintype n] (A : Matrix n n R) :
-    permanent A = A default default := by simp [permanent, univ_unique]
+    permanent A = A default default := by simp [permanent]
 
 theorem permanent_eq_elem_of_subsingleton [Subsingleton n] (A : Matrix n n R) (k : n) :
     permanent A = A k k := by

@@ -582,7 +582,7 @@ variable (d)
 noncomputable def equiv : HNNExtension G A B φ ≃ NormalWord d :=
   { toFun := fun g => g • empty,
     invFun := fun w => w.prod φ,
-    left_inv := fun g => by simp [prod_smul]
+    left_inv := fun g => by simp
     right_inv := fun w => by simp }
 
 theorem prod_injective : Injective

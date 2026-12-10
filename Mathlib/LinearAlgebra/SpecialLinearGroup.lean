@@ -394,7 +394,7 @@ noncomputable def centerEquivRootsOfUnity_invFun
     (r : rootsOfUnity (max (Module.finrank R V) 1) R) :
     Subgroup.center (SpecialLinearGroup R V) :=
   ⟨⟨LinearMap.equivOfIsUnitDet (M := V) (R := R) (f := ((r : Rˣ) : R) • LinearMap.id) (by
-    simp [LinearMap.det_smul, IsUnit.pow]), by
+    simp [IsUnit.pow]), by
     simp only [← Units.val_inj, LinearEquiv.coe_det, LinearMap.coe_equivOfIsUnitDet,
       LinearMap.det_smul, LinearMap.det_id, mul_one, Units.val_one]
     have := (mem_rootsOfUnity' _ _).mp r.prop
@@ -434,7 +434,7 @@ noncomputable def centerEquivRootsOfUnity :
           · exact isUnit_one
           rw [Nat.max_eq_left hV]
           exact Nat.ne_zero_of_lt hV
-        exact ⟨this.unit, by simp [mem_rootsOfUnity, ← Units.val_inj, hr]⟩))
+        exact ⟨this.unit, by simp [← Units.val_inj, hr]⟩))
   invFun := centerEquivRootsOfUnity_invFun
   left_inv g := by
     simp only [centerEquivRootsOfUnity_invFun, ← Subtype.val_inj,

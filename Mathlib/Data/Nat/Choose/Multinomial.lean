@@ -457,7 +457,7 @@ def multinomial (m : Multiset ℕ) : ℕ := Quot.liftOn m List.multinomial <| fu
     simp only [List.multinomial_cons, ← mul_assoc, List.sum_cons]
     rw [← Nat.choose_symm (Nat.le_add_right y _), add_tsub_cancel_left]
     rw [add_left_comm, Nat.choose_mul (Nat.le_add_right _ _), add_tsub_cancel_left]
-    simp [← Nat.choose_symm (Nat.le_add_right _ _), add_tsub_cancel_left]
+    simp [← Nat.choose_symm (Nat.le_add_right _ _)]
   | @trans l l' l'' h h' ih ih' => rw [ih, ih']
 
 theorem multinomial_cons (x : ℕ) (m : Multiset ℕ) :
@@ -482,7 +482,7 @@ theorem multinomial_add (m m' : Multiset ℕ) :
     congr 2
     rw [← Nat.choose_symm (Nat.le_add_right _ _), add_tsub_cancel_left, eq_comm,
       Nat.choose_mul (Nat.le_add_right _ _), ← Nat.choose_symm (Nat.le_add_right x _)]
-    simp [add_tsub_cancel_left]
+    simp
 
 theorem multinomial_nsmul (k : ℕ) (m : Multiset ℕ) :
     (k • m).multinomial = Nat.multinomial (Finset.range k) (fun _ ↦ m.sum) * m.multinomial ^ k := by
@@ -491,7 +491,7 @@ theorem multinomial_nsmul (k : ℕ) (m : Multiset ℕ) :
   | succ k hk =>
     rw [succ_nsmul', multinomial_add, hk, Finset.range_add_one,
       Nat.multinomial_insert (by simp), sum_add, sum_nsmul, pow_succ']
-    simp [Finset.sum_const, Finset.card_range]
+    simp
     ring
 
 theorem multinomial_nsmul_singleton (k n : ℕ) :

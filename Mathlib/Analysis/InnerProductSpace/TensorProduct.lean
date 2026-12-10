@@ -792,13 +792,13 @@ theorem congrL_mul_mul (f : E ≃L[𝕜] E) (g : G ≃L[𝕜] G) (f' : E ≃L[�
 theorem congrL_pow (f : E ≃L[𝕜] E) (g : G ≃L[𝕜] G) (n : ℕ) :
     congrL f g ^ n = congrL (f ^ n) (g ^ n) := by
   apply ContinuousLinearEquiv.toLinearEquiv_injective
-  simp [ContinuousLinearEquiv.toLinearEquiv_pow]
+  simp
 
 @[simp]
 theorem congrL_zpow (f : E ≃L[𝕜] E) (g : G ≃L[𝕜] G) (n : ℤ) :
     congrL f g ^ n = congrL (f ^ n) (g ^ n) := by
   apply ContinuousLinearEquiv.toLinearEquiv_injective
-  simp [ContinuousLinearEquiv.toLinearEquiv_zpow]
+  simp
 
 /-- Given `x, y : E ⊗ (F ⊗ G)`, `x = y` iff `⟪x, a ⊗ₜ (b ⊗ₜ c)⟫ = ⟪y, a ⊗ₜ (b ⊗ₜ c)⟫` for all
 `a, b, c`.

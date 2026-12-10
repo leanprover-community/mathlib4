@@ -52,7 +52,7 @@ theorem factorization_factorial {p : ℕ} (hp : p.Prime) :
         apply factorization_eq_card_pow_dvd_of_lt hp (zero_lt_succ n)
           (lt_pow_of_log_lt hp.one_lt hb)
       _ = ∑ i ∈ Ico 1 b, (n / p ^ i + if p ^ i ∣ n + 1 then 1 else 0) := by
-        simp [Nat.add_comm, sum_add_distrib, sum_boole]
+        simp [Nat.add_comm, sum_add_distrib]
       _ = ∑ i ∈ Ico 1 b, (n + 1) / p ^ i := Finset.sum_congr rfl fun _ _ => Nat.succ_div.symm
 
 /-- For a prime number `p`, taking `(p - 1)` times the factorization of `p` in `n!` equals `n` minus
@@ -106,7 +106,7 @@ lemma multiplicity_choose_aux {p n b k : ℕ} (hp : p.Prime) (hkn : k ≤ n) :
     _ = ∑ i ∈ Finset.Ico 1 b,
           (k / p ^ i + (n - k) / p ^ i + if p ^ i ≤ k % p ^ i + (n - k) % p ^ i then 1 else 0) := by
       simp only [Nat.add_div (pow_pos hp.pos _)]
-    _ = _ := by simp [sum_add_distrib, sum_boole]
+    _ = _ := by simp [sum_add_distrib]
 
 /-- The factorization of `p` in `choose (n + k) k` is the number of carries when `k` and `n` are
 added in base `p`. The set is expressed by filtering `Ico 1 b` where `b` is any bound greater

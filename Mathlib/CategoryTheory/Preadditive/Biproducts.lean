@@ -430,7 +430,7 @@ theorem biprod.total : biprod.fst ≫ biprod.inl + biprod.snd ≫ biprod.inr = �
   ext <;> simp
 
 theorem biprod.lift_eq {T : C} {f : T ⟶ X} {g : T ⟶ Y} :
-    biprod.lift f g = f ≫ biprod.inl + g ≫ biprod.inr := by ext <;> simp [add_comp]
+    biprod.lift f g = f ≫ biprod.inl + g ≫ biprod.inr := by ext <;> simp
 
 theorem biprod.desc_eq {T : C} {f : X ⟶ T} {g : Y ⟶ T} :
     biprod.desc f g = biprod.fst ≫ f + biprod.snd ≫ g := by ext <;> simp

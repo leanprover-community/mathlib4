@@ -91,7 +91,7 @@ private lemma big_intersection (ha : a ∈ B) (hb : b ∈ B) :
     rw [union_subset_iff]
     exact ⟨smul_finset_subset_mul ha, smul_finset_subset_mul hb⟩
   grw [← this, card_inter_add_card_union]
-  simp [card_smul_finset, two_mul]
+  simp [two_mul]
 
 private lemma le_card_smul_inter_smul (hA : #(B * A) ≤ K * #A) (ha : a ∈ B) (hb : b ∈ B) :
     (2 - K) * #A ≤ #((a • A) ∩ (b • A)) := by
@@ -419,7 +419,7 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
   -- Write `r(z)` the number of representations of `z ∈ S` as `x * y⁻¹` for `x, y ∈ A`.
   let r z : ℕ := A.convolution A⁻¹ z
   -- `r` is invariant under inverses.
-  have r_inv z : r z⁻¹ = r z := by simp [r, inv_inv]
+  have r_inv z : r z⁻¹ = r z := by simp [r]
   -- We show that every `z ∈ S` with at least `(K - 1)|A|` representations lies in `H`,
   -- and that such `z` make up a proportion of at least `(2 - K) / ((φ - K) * (K - ψ))` of `S`.
   calc
@@ -763,7 +763,7 @@ theorem card_mul_finset_lt_two {ε : ℝ} (hε₀ : 0 < ε) (hε₁ : ε ≤ 1) 
           (#Z : ℝ)
       _ = #(H : Set G).toFinset * #Z / #(H : Set G).toFinset          := by field
       _ = #(Set.toFinset H * Z) / #(H : Set G).toFinset               := by
-        simp [← card_mul_eq_mul_card_of_injOn_opSMul hZinj, Nat.cast_mul]
+        simp [← card_mul_eq_mul_card_of_injOn_opSMul hZinj]
       _ = #(Set.toFinset H * S) / #(H : Set G).toFinset               := by
         congr 3; simpa using congr(($hHZS).toFinset)
       _ ≤ (2 / ε - 1) * #(H : Set G).toFinset / #(H : Set G).toFinset := ?_

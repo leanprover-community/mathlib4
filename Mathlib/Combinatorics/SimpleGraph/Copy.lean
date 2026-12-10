@@ -459,7 +459,7 @@ lemma isIndContained_iff_exists_iso_subgraph :
   constructor
   · rintro ⟨f⟩
     refine ⟨f.toCopy.toSubgraph, f.toCopy.isoToSubgraph, ?_⟩
-    simp [Subgraph.IsInduced, Relation.map_apply_apply, f.injective]
+    simp [Subgraph.IsInduced, f.injective]
   · rintro ⟨H', e, hH'⟩
     exact e.isIndContained.trans hH'.isIndContained
 
@@ -552,7 +552,7 @@ lemma copyCount_eq_card_image_copyToSubgraph [Fintype {f : H →g G // Injective
     Fintype.card_eq_zero_iff, isEmpty_subtype, not_nonempty_iff]
 
 @[simp] lemma copyCount_pos : 0 < G.copyCount H ↔ H ⊑ G := by
-  simp [Nat.pos_iff_ne_zero, copyCount_eq_zero]
+  simp [Nat.pos_iff_ne_zero]
 
 /-- There's at least as many labelled copies of `H` in `G` than unlabelled ones. -/
 lemma copyCount_le_labelledCopyCount [Fintype W] : G.copyCount H ≤ G.labelledCopyCount H := by
@@ -691,7 +691,7 @@ lemma le_card_edgeFinset_killCopies [Fintype V] :
   congr 1
   ext e
   induction e using Sym2.inductionOn with | mk v w
-  simp [mem_edgeSet, killCopies_of_ne_bot hH, f, eq_comm]
+  simp [killCopies_of_ne_bot hH, f, eq_comm]
 
 /-- Removing an edge from `H` for each subgraph isomorphic to `G` means that the number of edges
 we've removed is at most the number of copies of `G` in `H`. -/

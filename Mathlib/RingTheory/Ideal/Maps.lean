@@ -784,7 +784,7 @@ lemma ker_eq_top_of_subsingleton [Subsingleton S] (f : R →+* S) : ker f = ⊤ 
 lemma _root_.Pi.ker_ringHom {ι : Type*} {R : ι → Type*} [∀ i, Semiring (R i)]
     (φ : ∀ i, S →+* R i) : ker (RingHom.pi φ) = ⨅ i, ker (φ i) := by
   ext x
-  simp [mem_ker, funext_iff]
+  simp [funext_iff]
 
 @[simp]
 theorem ker_rangeSRestrict (f : R →+* S) : ker f.rangeSRestrict = ker f :=
@@ -1341,7 +1341,7 @@ lemma RingHom.ker_evalRingHom {ι : Type*} [DecidableEq ι] (R : ι → Type*)
   simp only [RingHom.mem_ker, Pi.evalRingHom_apply] at hx
   rw [Ideal.mem_span_singleton]
   use x + Pi.single i 1
-  simp [mul_add, sub_mul, one_mul, ← Pi.single_mul_left, hx]
+  simp [mul_add, sub_mul, ← Pi.single_mul_left, hx]
 
 lemma Ideal.exists_of_comap_eq_ker_sup {A B : Type*} [Ring A] [Ring B] (f : A →+* B)
     (surj : Function.Surjective f) {I : Ideal B} {J : Ideal A}

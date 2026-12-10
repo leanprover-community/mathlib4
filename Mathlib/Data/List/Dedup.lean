@@ -82,13 +82,13 @@ theorem headI_dedup [Inhabited α] (l : List α) :
     l.dedup.headI = if l.headI ∈ l.tail then l.tail.dedup.headI else l.headI :=
   match l with
   | [] => rfl
-  | a :: l => by by_cases ha : a ∈ l <;> simp [ha, List.dedup_cons_of_mem]
+  | a :: l => by by_cases ha : a ∈ l <;> simp [ha]
 
 theorem tail_dedup [Inhabited α] (l : List α) :
     l.dedup.tail = if l.headI ∈ l.tail then l.tail.dedup.tail else l.tail.dedup :=
   match l with
   | [] => rfl
-  | a :: l => by by_cases ha : a ∈ l <;> simp [ha, List.dedup_cons_of_mem]
+  | a :: l => by by_cases ha : a ∈ l <;> simp [ha]
 
 theorem dedup_eq_self {l : List α} : dedup l = l ↔ Nodup l :=
   pwFilter_eq_self

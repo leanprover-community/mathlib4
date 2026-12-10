@@ -38,7 +38,7 @@ variable {G} {M : Submonoid G} (hM : M.IsMulPointed)
 /-- Construct a partial order by designating a submonoid with zero support in an abelian group. -/]
 def PartialOrder.ofSubmonoid : PartialOrder G where
   le a b := b / a ∈ M
-  le_refl a := by simp [one_mem]
+  le_refl a := by simp
   le_trans a b c nab nbc := by simpa using mul_mem nbc nab
   le_antisymm a b nab nba := by
     simpa [div_eq_one, eq_comm] using hM.eq_one_of_mem_of_inv_mem nab (by simpa using nba)
@@ -163,7 +163,7 @@ set_option linter.deprecated false in
 /-- Construct a partial order by designating a cone in an abelian group. -/]
 abbrev PartialOrder.mkOfGroupCone [GroupConeClass S G] : PartialOrder G where
   le a b := b / a ∈ C
-  le_refl a := by simp [one_mem]
+  le_refl a := by simp
   le_trans a b c nab nbc := by simpa using mul_mem nbc nab
   le_antisymm a b nab nba := by
     simpa [div_eq_one, eq_comm] using eq_one_of_mem_of_inv_mem nab (by simpa using nba)

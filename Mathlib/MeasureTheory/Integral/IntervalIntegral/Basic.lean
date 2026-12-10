@@ -786,7 +786,7 @@ theorem norm_integral_le_of_norm_le_const_ae {a b C : ℝ} {f : ℝ → E}
   rw [norm_integral_eq_norm_integral_uIoc]
   convert norm_setIntegral_le_of_norm_le_const_ae' _ h using 1
   · rw [uIoc, Real.volume_real_Ioc_of_le inf_le_sup, max_sub_min_eq_abs]
-  · simp [uIoc, Real.volume_Ioc]
+  · simp [uIoc]
 
 theorem norm_integral_le_of_norm_le_const {a b C : ℝ} {f : ℝ → E} (h : ∀ x ∈ Ι a b, ‖f x‖ ≤ C) :
     ‖∫ x in a..b, f x‖ ≤ C * |b - a| :=
@@ -943,12 +943,12 @@ theorem integral_comp_mul_right (hc : c ≠ 0) :
   rcases hc.lt_or_gt with h | h
   · simp [h, mul_div_cancel_right₀, hc, abs_of_neg,
       Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_pos]
+  · simp [h, hc, abs_of_pos]
 
 @[simp]
 theorem smul_integral_comp_mul_right (c) :
     (c • ∫ x in a..b, f (x * c)) = ∫ x in a * c..b * c, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_mul_right]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_mul_left (hc : c ≠ 0) :
@@ -958,7 +958,7 @@ theorem integral_comp_mul_left (hc : c ≠ 0) :
 @[simp]
 theorem smul_integral_comp_mul_left (c) :
     (c • ∫ x in a..b, f (c * x)) = ∫ x in c * a..c * b, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_mul_left]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_div (hc : c ≠ 0) :
@@ -968,7 +968,7 @@ theorem integral_comp_div (hc : c ≠ 0) :
 @[simp]
 theorem inv_smul_integral_comp_div (c) :
     (c⁻¹ • ∫ x in a..b, f (x / c)) = ∫ x in a / c..b / c, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_div]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_add_right (d) : (∫ x in a..b, f (x + d)) = ∫ x in a + d..b + d, f x :=
@@ -992,7 +992,7 @@ theorem integral_comp_mul_add (hc : c ≠ 0) (d) :
 @[simp]
 theorem smul_integral_comp_mul_add (c d) :
     (c • ∫ x in a..b, f (c * x + d)) = ∫ x in c * a + d..c * b + d, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_mul_add]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_add_mul (hc : c ≠ 0) (d) :
@@ -1002,7 +1002,7 @@ theorem integral_comp_add_mul (hc : c ≠ 0) (d) :
 @[simp]
 theorem smul_integral_comp_add_mul (c d) :
     (c • ∫ x in a..b, f (d + c * x)) = ∫ x in d + c * a..d + c * b, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_add_mul]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_div_add (hc : c ≠ 0) (d) :
@@ -1012,7 +1012,7 @@ theorem integral_comp_div_add (hc : c ≠ 0) (d) :
 @[simp]
 theorem inv_smul_integral_comp_div_add (c d) :
     (c⁻¹ • ∫ x in a..b, f (x / c + d)) = ∫ x in a / c + d..b / c + d, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_div_add]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_add_div (hc : c ≠ 0) (d) :
@@ -1022,7 +1022,7 @@ theorem integral_comp_add_div (hc : c ≠ 0) (d) :
 @[simp]
 theorem inv_smul_integral_comp_add_div (c d) :
     (c⁻¹ • ∫ x in a..b, f (d + x / c)) = ∫ x in d + a / c..d + b / c, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_add_div]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_mul_sub (hc : c ≠ 0) (d) :
@@ -1032,7 +1032,7 @@ theorem integral_comp_mul_sub (hc : c ≠ 0) (d) :
 @[simp]
 theorem smul_integral_comp_mul_sub (c d) :
     (c • ∫ x in a..b, f (c * x - d)) = ∫ x in c * a - d..c * b - d, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_mul_sub]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_sub_mul (hc : c ≠ 0) (d) :
@@ -1044,7 +1044,7 @@ theorem integral_comp_sub_mul (hc : c ≠ 0) (d) :
 @[simp]
 theorem smul_integral_comp_sub_mul (c d) :
     (c • ∫ x in a..b, f (d - c * x)) = ∫ x in d - c * b..d - c * a, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_sub_mul]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_div_sub (hc : c ≠ 0) (d) :
@@ -1054,7 +1054,7 @@ theorem integral_comp_div_sub (hc : c ≠ 0) (d) :
 @[simp]
 theorem inv_smul_integral_comp_div_sub (c d) :
     (c⁻¹ • ∫ x in a..b, f (x / c - d)) = ∫ x in a / c - d..b / c - d, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_div_sub]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_sub_div (hc : c ≠ 0) (d) :
@@ -1064,7 +1064,7 @@ theorem integral_comp_sub_div (hc : c ≠ 0) (d) :
 @[simp]
 theorem inv_smul_integral_comp_sub_div (c d) :
     (c⁻¹ • ∫ x in a..b, f (d - x / c)) = ∫ x in d - b / c..d - a / c, f x := by
-  by_cases hc : c = 0 <;> simp [hc, integral_comp_sub_div]
+  by_cases hc : c = 0 <;> simp [hc]
 
 @[simp]
 theorem integral_comp_sub_right (d) : (∫ x in a..b, f (x - d)) = ∫ x in a - d..b - d, f x := by

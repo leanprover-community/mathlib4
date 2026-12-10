@@ -262,7 +262,7 @@ theorem powersetCard_cons (n : ℕ) (a : α) (s) :
 
 theorem powersetCard_one (s : Multiset α) : powersetCard 1 s = s.map singleton :=
   Quotient.inductionOn s fun l ↦ by
-    simp [powersetCard_coe, sublistsLen_one, map_reverse, Function.comp_def]
+    simp [powersetCard_coe, sublistsLen_one, Function.comp_def]
 
 @[simp]
 theorem mem_powersetCard {n : ℕ} {s t : Multiset α} : s ∈ powersetCard n t ↔ s ≤ t ∧ card s = n :=
@@ -303,7 +303,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem powersetCard_map {β : Type*} (f : α → β) (n : ℕ) (s : Multiset α) :
     powersetCard n (s.map f) = (powersetCard n s).map (map f) := by
   induction s using Multiset.induction generalizing n with
-  | empty => cases n <;> simp [powersetCard_zero_left]
+  | empty => cases n <;> simp
   | cons t s ih => cases n <;> simp [ih]
 
 lemma _root_.Disjoint.powersetCard_powersetCard_multiset {s t : Multiset α}

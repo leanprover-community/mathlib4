@@ -86,11 +86,11 @@ lemma coeff_map_eq_comp (p : R[X]) (f : R →+* S) : (p.map f).coeff = f ∘ p.c
   ext n; exact coeff_map ..
 
 theorem map_map [Semiring T] (g : S →+* T) (p : R[X]) : (p.map f).map g = p.map (g.comp f) := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 @[simp]
 theorem map_id : p.map (RingHom.id _) = p := by
-  simp [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, coeff_map]
+  simp [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
 
 /-- The polynomial ring over a finite product of rings is isomorphic to
 the product of polynomial rings over individual rings. -/

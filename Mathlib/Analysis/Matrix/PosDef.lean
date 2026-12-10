@@ -33,7 +33,7 @@ variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [RCLike 𝕜] {A : Matrix n 
 lemma IsHermitian.posSemidef_iff_eigenvalues_nonneg [DecidableEq n] (hA : IsHermitian A) :
     PosSemidef A ↔ 0 ≤ hA.eigenvalues := by
   conv_lhs => rw [hA.spectral_theorem]
-  simp [isUnit_coe.posSemidef_star_right_conjugate_iff, posSemidef_diagonal_iff, Pi.le_def]
+  simp [isUnit_coe.posSemidef_star_right_conjugate_iff, Pi.le_def]
 
 namespace PosSemidef
 

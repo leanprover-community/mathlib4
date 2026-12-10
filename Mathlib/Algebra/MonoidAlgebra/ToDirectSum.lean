@@ -153,7 +153,7 @@ theorem toDirectSum_mul [DecidableEq ι] [AddMonoid ι] [Semiring M] (f g : AddM
   revert f g
   rw [AddMonoidHom.map_mul_iff]
   ext xi xv yi yv : 4
-  simp [to_hom, AddMonoidAlgebra.single_mul_single, DirectSum.of_mul_of]
+  simp [to_hom, DirectSum.of_mul_of]
 
 end AddMonoidAlgebra
 

@@ -110,7 +110,7 @@ lemma levyProkhorovEDist_le_max_measure_univ (μ ν : Measure Ω) :
 
 @[simp] lemma levyProkhorovEDist_lt_top (μ ν : Measure Ω) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     levyProkhorovEDist μ ν < ∞ :=
-  (levyProkhorovEDist_le_max_measure_univ μ ν).trans_lt <| by simp [measure_lt_top]
+  (levyProkhorovEDist_le_max_measure_univ μ ν).trans_lt <| by simp
 
 @[simp] lemma levyProkhorovEDist_ne_top (μ ν : Measure Ω) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     levyProkhorovEDist μ ν ≠ ∞ := (levyProkhorovEDist_lt_top μ ν).ne
@@ -301,7 +301,7 @@ noncomputable instance instPseudoMetricSpaceFiniteMeasure :
   dist_self _ := levyProkhorovDist_self _
   dist_comm _ _ := levyProkhorovDist_comm ..
   dist_triangle _ _ _ := levyProkhorovDist_triangle ..
-  edist_dist μ ν := by simp [levyProkhorovDist, levyProkhorovEDist_ne_top]
+  edist_dist μ ν := by simp [levyProkhorovDist]
 
 /-- The Lévy-Prokhorov distance `levyProkhorovDist` makes `ProbabilityMeasure Ω` a pseudometric
 space. The instance is recorded on the type synonym
@@ -456,7 +456,7 @@ lemma LevyProkhorov.continuous_toMeasure_probabilityMeasure :
   intro f f_nn
   by_cases f_zero : ‖f‖ = 0
   · simp only [norm_eq_zero] at f_zero
-    simp [f_zero, limsup_const]
+    simp [f_zero]
   have norm_f_pos : 0 < ‖f‖ := lt_of_le_of_ne (norm_nonneg _) (fun a => f_zero a.symm)
   apply _root_.le_of_forall_pos_le_add
   intro δ δ_pos
@@ -521,7 +521,7 @@ lemma ProbabilityMeasure.toMeasure_add_pos_gt_mem_nhds (P : ProbabilityMeasure �
   by_cases! easy : P.toMeasure G < ε
   · exact Eventually.of_forall (fun _ ↦ lt_of_lt_of_le easy le_add_self)
   by_cases ε_top : ε = ∞
-  · simp [ε_top, measure_lt_top]
+  · simp [ε_top]
   have aux : P.toMeasure G - ε < liminf (fun Q ↦ Q.toMeasure G) (𝓝 P) := by
     apply lt_of_lt_of_le (ENNReal.sub_lt_self (by finiteness) _ _)
         <| ProbabilityMeasure.le_liminf_measure_open_of_tendsto tendsto_id G_open

@@ -214,7 +214,7 @@ variable (R M) in
 def embed : M →ₗ[R] DividedPowerAlgebra R M where
   toFun m := dp R 1 m
   map_add' _ _ := by simp [dp_add, Nat.antidiagonal_succ, dp_zero, add_comm]
-  map_smul' _ _ := by simp [dp_smul, pow_one, RingHom.id_apply]
+  map_smul' _ _ := by simp [dp_smul]
 
 theorem embed_def (m : M) : embed R M m = dp R 1 m := rfl
 
@@ -254,7 +254,7 @@ theorem submodule_span_prod_dp_eq_top (hv : span R (Set.range v) = ⊤) :
     exact smul_mem _ _ (subset_span ⟨0, by simp⟩)
   | add x y hx hy => exact Submodule.add_mem _ hx hy
   | dp x k m hx =>
-    have hm : m ∈ span R (Set.range v) := by simp [hv, mem_top]
+    have hm : m ∈ span R (Set.range v) := by simp [hv]
     induction hm using span_induction generalizing x k with
     | zero => rw [dp_null]; split_ifs <;> simp [hx]
     | smul r m hm h => simp [dp_smul, smul_mem _ _ (h x k hx)]
@@ -428,7 +428,7 @@ theorem map_apply_dp {n : ℕ} {a : M} : map S f (dp R n a) = dp S n (f a) := by
 
 @[simp]
 theorem map_embed_apply {m : M} : map S f (embed R M m) = embed S N (f m) := by
-  simp [embed_def, map_apply_dp]
+  simp [embed_def]
 
 theorem lift_comp_embed :
     (map S f).toLinearMap.comp (embed R M) = ((embed S N).restrictScalars R).comp f := by
@@ -463,13 +463,13 @@ variable [Algebra R S] [IsScalarTower R S N] {P : Type*} [AddCommMonoid P] [Modu
 lemma map_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) :
     map R (g.comp f) = (map R g).comp (map R f) := by
   rw [algHom_ext_iff]
-  intros; simp [map_apply_dp]
+  intros; simp
 
 @[simp]
 lemma map_id : map R (LinearMap.id (R := R) (M := M)) = AlgHom.id R _ := by
   rw [algHom_ext_iff]
   intros
-  simp [map_apply_dp]
+  simp
 
 /-- The functoriality map between divided power algebras associated with a linear equivalence of
   the underlying modules. Given an `R`-algebra `S`, an `S`-module `N` and an `R`-linear equivalence
@@ -479,7 +479,7 @@ lemma map_id : map R (LinearMap.id (R := R) (M := M)) = AlgHom.id R _ := by
 def mapEquiv (g : M ≃ₗ[R] N) :
     DividedPowerAlgebra R M ≃ₐ[R] DividedPowerAlgebra R N :=
   AlgEquiv.ofAlgHom (map R g.toLinearMap) (map R g.symm.toLinearMap)
-    (by simp [← map_comp, map_id]) (by simp [← map_comp, map_id])
+    (by simp [← map_comp]) (by simp [← map_comp])
 
 theorem mapEquiv_symm (g : M ≃ₗ[R] N) : (mapEquiv g).symm = mapEquiv g.symm := rfl
 

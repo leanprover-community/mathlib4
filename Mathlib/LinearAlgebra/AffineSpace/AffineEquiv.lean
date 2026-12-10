@@ -142,8 +142,8 @@ def mk' (e : P₁ → P₂) (e' : V₁ ≃ₗ[k] V₂) (p : P₁) (h : ∀ p' : 
     P₁ ≃ᵃ[k] P₂ where
   toFun := e
   invFun := fun q' : P₂ => e'.symm (q' -ᵥ e p) +ᵥ p
-  left_inv p' := by simp [h p', vadd_vsub, vsub_vadd]
-  right_inv q' := by simp [h (e'.symm (q' -ᵥ e p) +ᵥ p), vadd_vsub, vsub_vadd]
+  left_inv p' := by simp [h p']
+  right_inv q' := by simp [h (e'.symm (q' -ᵥ e p) +ᵥ p)]
   linear := e'
   map_vadd' p' v := by simp [h p', h (v +ᵥ p'), vadd_vsub_assoc, vadd_vadd]
 
@@ -619,7 +619,7 @@ theorem linear_ofLinearEquiv (A : V ≃ₗ[k] V) (p₀ p₁ : P) :
 theorem ofLinearEquiv_refl (p : P) :
     ofLinearEquiv (.refl k V) p p = .refl k P := by
   ext x
-  simp [ofLinearEquiv_apply]
+  simp
 
 @[simp]
 theorem ofLinearEquiv_trans_ofLinearEquiv (A B : V ≃ₗ[k] V) (p₀ p₁ p₂ : P) :

@@ -439,7 +439,7 @@ def lift : S →+* 𝕎 R := by
            map_mul' := ?_ } <;>
   ( intros
     rw [← sub_eq_zero, ← Ideal.mem_bot, ← iInf_ker_truncate, Ideal.mem_iInf]
-    simp [RingHom.mem_ker, f_compat])
+    simp [f_compat])
 
 variable {f}
 

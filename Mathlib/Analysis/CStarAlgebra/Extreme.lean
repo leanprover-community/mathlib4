@@ -131,7 +131,7 @@ private theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
     simp [sq, ← CStarRing.norm_star_mul_self, sub_mul, mul_sub, hax, hxa, ← hp, hmax]
   rw [mem_extremePoints_iff_left] at hx
   exact add_eq_left.mp <| @hx.2 (x + a) (by simpa) (x - a) (by simpa)
-    ⟨2⁻¹, 2⁻¹, by simp [smul_add, smul_sub, ← add_smul, ← one_div]⟩
+    ⟨2⁻¹, 2⁻¹, by simp [smul_sub, ← add_smul, ← one_div]⟩
 
 open Filter Topology in
 private theorem CStarAlgebra.right_identity_of_forall_eq_zero ⦃x : A⦄

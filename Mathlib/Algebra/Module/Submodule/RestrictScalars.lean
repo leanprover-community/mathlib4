@@ -143,7 +143,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma restrictScalars_sSup (s : Set (Submodule R M)) :
     (sSup s).restrictScalars S = sSup (restrictScalars S '' s) := by
-  simp [← toAddSubmonoid_inj, toAddSubmonoid_sSup, ← Set.image_comp]
+  simp [← toAddSubmonoid_inj, ← Set.image_comp]
 
 variable (R M) in
 /-- If ring `S` acts on a ring `R` and `M` is a module over both (compatibly with this action) then

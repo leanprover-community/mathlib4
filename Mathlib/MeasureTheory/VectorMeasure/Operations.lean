@@ -472,7 +472,7 @@ theorem restrict_neg (v : VectorMeasure α M) (i : Set α) :
 @[simp]
 theorem restrict_sub (v w : VectorMeasure α M) (i : Set α) :
     (v - w).restrict i = v.restrict i - w.restrict i := by
-  simp [sub_eq_add_neg, restrict_add, restrict_neg]
+  simp [sub_eq_add_neg]
 
 end Sub
 

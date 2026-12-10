@@ -775,11 +775,11 @@ theorem map_normalize [DecidableEq R] [Field S] [DecidableEq S] (f : R →+* S) 
     map f (normalize p) = normalize (map f p) := by
   by_cases hp : p = 0
   · simp [hp]
-  · simp [normalize_apply, Polynomial.map_mul, normUnit, hp]
+  · simp [normalize_apply, normUnit, hp]
 
 theorem monic_mapAlg_iff [Semiring S] [Nontrivial S] [Algebra R S] {p : R[X]} :
     (mapAlg R S p).Monic ↔ p.Monic := by
-  simp [mapAlg_eq_map, monic_map_iff]
+  simp [mapAlg_eq_map]
 
 theorem mod_eq_of_dvd_sub {p₁ p₂ q : R[X]} (h : q ∣ p₁ - p₂) : p₁ % q = p₂ % q := by
   obtain rfl | hq := eq_or_ne q 0

@@ -172,7 +172,7 @@ theorem dvd_smul_X_iff_exists {i : σ} {r : R} (hr : r ≠ 0) :
   · rintro ⟨m, hmn, hb, rfl⟩
     simp only [hb, true_and]
     suffices m = 0 ∨ m = Finsupp.single i 1 by
-      apply this.imp <;> simp +contextual [smul_monomial, smul_eq_mul, mul_one]
+      apply this.imp <;> simp +contextual [smul_monomial]
     by_cases hm : m i = 0
     · left
       ext j

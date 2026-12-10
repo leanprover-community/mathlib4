@@ -109,7 +109,7 @@ theorem hasFDerivAt_polarCoord_symm (p : ℝ × ℝ) :
       (hasFDerivAt_fst.mul ((hasDerivAt_cos p.2).comp_hasFDerivAt p hasFDerivAt_snd))
       (hasFDerivAt_fst.mul ((hasDerivAt_sin p.2).comp_hasFDerivAt p hasFDerivAt_snd)) using
     2 <;>
-  simp [smul_smul, add_comm, neg_mul, smul_neg, neg_smul _ (ContinuousLinearMap.snd ℝ ℝ ℝ)]
+  simp [smul_smul, add_comm, neg_smul _ (ContinuousLinearMap.snd ℝ ℝ ℝ)]
 
 theorem det_fderivPolarCoordSymm (p : ℝ × ℝ) :
     (fderivPolarCoordSymm p).det = p.1 := by

@@ -225,7 +225,7 @@ theorem universally_isZariskiLocalAtTarget (P : MorphismProperty Scheme)
         · simp only [Category.assoc, morphismRestrict_ι, Scheme.isoOfEq_hom_ι_assoc]
           exact (isPullback_morphismRestrict f' (i₂ ⁻¹ᵁ U i)).paste_vert h
         · rw [← cancel_mono (Scheme.Opens.ι _)]
-          simp [morphismRestrict_ι_assoc, h.toCommSq.w]
+          simp [h.toCommSq.w]
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

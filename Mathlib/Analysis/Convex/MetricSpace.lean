@@ -96,7 +96,7 @@ lemma dist_convexCombPair_left
       convexCombPair_symm, ← dist_triangle_left]
   intro s t hs ht h x y
   grw [convexCombPair, dist_sConvexComb_left_le]
-  simp [iConvexComb_eq_sum, Finsupp.sum_add_index, add_mul, dist_comm y x]
+  simp [Finsupp.sum_add_index, add_mul, dist_comm y x]
 
 @[simp]
 lemma dist_convexCombPair_right
@@ -139,7 +139,7 @@ lemma dist_convexCombPair_convexCombPair
     nonneg i := by fin_cases i <;> simp [*]
     total := by simp [Finsupp.sum_fintype, Fin.sum_univ_succ, ← add_assoc, h] }
   convert dist_iConvexComb_le f ![x, x, y] ![x, y, y] using 1
-  swap; · simp [Finsupp.sum_fintype, Fin.sum_univ_succ, f, hss', iConvexComb_eq_sum]
+  swap; · simp [Finsupp.sum_fintype, Fin.sum_univ_succ, f, hss']
   congr 1
   · delta convexCombPair
     congr 1
@@ -163,7 +163,7 @@ lemma dist_convexCombPair_convexCombPair_le
   convert dist_iConvexComb_le (.duple (X := Fin 2) 0 1 hs ht h) ![x, y] ![x', y']
   · simp [convexCombPair_def]
   · simp [convexCombPair_def]
-  · simp [Finsupp.sum_fintype, Fin.sum_univ_succ, StdSimplex.duple, iConvexComb_eq_sum]
+  · simp [Finsupp.sum_fintype, Fin.sum_univ_succ, StdSimplex.duple]
 
 /-- The convex combination `(t, p, q) ↦ t • p + (1 - t) • q` is continuous on `[0, 1] × X × X`
 for a convex metric space `X`. -/

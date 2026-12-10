@@ -241,7 +241,7 @@ theorem ofNat_surjective : Surjective (ofNat s)
         (fun (y : ℕ) (hy : y ∈ s) => ⟨y, hy⟩)
         (by intro a ha; simpa using! (List.mem_filter.mp ha).2) with ht
     have hmt : ∀ {y : s}, y ∈ t ↔ y < ⟨x, hx⟩ := by
-      simp [List.mem_filter, Subtype.ext_iff, ht]
+      simp [Subtype.ext_iff, ht]
     cases hmax : List.maximum t with
     | bot =>
       refine ⟨0, le_antisymm bot_le (le_of_not_gt fun h => List.not_mem_nil (a := (⊥ : s)) ?_)⟩

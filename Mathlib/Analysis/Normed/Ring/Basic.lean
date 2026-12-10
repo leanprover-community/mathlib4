@@ -304,7 +304,7 @@ instance Prod.nonUnitalSeminormedRing [NonUnitalSeminormedRing β] :
         (max_le_max (norm_mul_le x.1 y.1) (norm_mul_le x.2 y.2))
       _ = max (‖x.1‖ * ‖y.1‖) (‖y.2‖ * ‖x.2‖) := by simp [mul_comm]
       _ ≤ max ‖x.1‖ ‖x.2‖ * max ‖y.2‖ ‖y.1‖ := by
-        apply max_mul_mul_le_max_mul_max <;> simp [norm_nonneg]
+        apply max_mul_mul_le_max_mul_max <;> simp
       _ = max ‖x.1‖ ‖x.2‖ * max ‖y.1‖ ‖y.2‖ := by simp [max_comm]
       _ = ‖x‖ * ‖y‖ := rfl }
 
@@ -358,7 +358,7 @@ theorem List.norm_prod_le' : ∀ {l : List α}, l ≠ [] → ‖l.prod‖ ≤ (l
     grw [norm_mul_le, List.norm_prod_le' (List.cons_ne_nil b l)]
 
 theorem List.nnNorm_prod_le' {l : List α} (hl : l ≠ []) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
-  (List.norm_prod_le' hl).trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
+  (List.norm_prod_le' hl).trans_eq <| by simp [NNReal.coe_list_prod]
 
 @[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le' := List.nnNorm_prod_le'
 
@@ -367,7 +367,7 @@ theorem List.norm_prod_le [NormOneClass α] : ∀ l : List α, ‖l.prod‖ ≤ 
   | a::l => List.norm_prod_le' (List.cons_ne_nil a l)
 
 theorem List.nnNorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
-  l.norm_prod_le.trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
+  l.norm_prod_le.trans_eq <| by simp [NNReal.coe_list_prod]
 
 @[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le := List.nnNorm_prod_le
 
@@ -379,7 +379,7 @@ theorem Finset.norm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (h
 
 theorem Finset.nnNorm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
-  (s.norm_prod_le' hs f).trans_eq <| by simp [NNReal.coe_prod]
+  (s.norm_prod_le' hs f).trans_eq <| by simp
 
 @[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le' := Finset.nnNorm_prod_le'
 
@@ -390,7 +390,7 @@ theorem Finset.norm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (
 
 theorem Finset.nnNorm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
-  (s.norm_prod_le f).trans_eq <| by simp [NNReal.coe_prod]
+  (s.norm_prod_le f).trans_eq <| by simp
 
 @[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le := Finset.nnNorm_prod_le
 

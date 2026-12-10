@@ -143,7 +143,7 @@ protected def tprod : ∀ (l : List ι) (_t : ∀ i, Set (α i)), Set (TProd α 
 set_option backward.isDefEq.respectTransparency false in
 theorem mk_preimage_tprod :
     ∀ (l : List ι) (t : ∀ i, Set (α i)), TProd.mk l ⁻¹' Set.tprod l t = { i | i ∈ l }.pi t
-  | [], t => by simp [Set.tprod]
+  | [], t => by simp
   | i :: l, t => by
     ext f
     have h : TProd.mk l f ∈ Set.tprod l t ↔ ∀ i : ι, i ∈ l → f i ∈ t i := by

@@ -84,7 +84,7 @@ variable {a : σ → MvPowerSeries τ S}
 lemma coeff_zero_iff [TopologicalSpace S] [DiscreteTopology S] :
     Filter.Tendsto a Filter.cofinite (nhds 0) ↔
       ∀ d : τ →₀ ℕ, {s | (a s).coeff d ≠ 0}.Finite := by
-  simp [tendsto_iff_coeff_tendsto, coeff_zero, nhds_discrete]
+  simp [tendsto_iff_coeff_tendsto]
 
 /-- A multivariate power series can be substituted if and only if
 it can be evaluated when the topology on the coefficients ring is the discrete topology. -/
@@ -395,7 +395,7 @@ lemma subst_zero_eq_C_constantCoeff {f : MvPowerSeries σ R} :
     simp [coeff_C_of_ne_zero hn, coeff_one, hn]
   intro d hd
   obtain ⟨i, hi⟩ : d.support.Nonempty := d.support_nonempty_iff.mpr hd
-  simp [Finsupp.prod, Finset.prod_eq_zero hi, coeff_zero, zero_pow <| d.mem_support_iff.mp hi]
+  simp [Finsupp.prod, Finset.prod_eq_zero hi, zero_pow <| d.mem_support_iff.mp hi]
 
 @[simp]
 lemma subst_zero_of_constantCoeff_zero {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) :
@@ -727,7 +727,7 @@ theorem rescale_zero_apply (f : MvPowerSeries σ R) :
 @[simp]
 theorem rescale_one : rescale 1 = RingHom.id (MvPowerSeries σ R) := by
   ext f n
-  simp [coeff_rescale, Finsupp.prod]
+  simp [Finsupp.prod]
 
 theorem rescale_rescale (f : MvPowerSeries σ R) (a b : σ → R) :
     rescale b (rescale a f) = rescale (a * b) f := by
@@ -749,7 +749,7 @@ lemma rescale_homogeneous_eq_smul {n : ℕ} {r : R} {f : MvPowerSeries σ R}
   by_cases he : e ∈ f.support
   · rw [← hf e he, Finsupp.degree_apply]
   · simp only [Function.mem_support, ne_eq, not_not] at he
-    simp [he, mul_zero, coeff_apply]
+    simp [he, coeff_apply]
 
 /-- Rescale a multivariate power series, as a `MonoidHom` in the scaling parameters. -/
 noncomputable def rescaleMonoidHom :

@@ -595,7 +595,7 @@ theorem rescale_zero_apply (f : R⟦X⟧) : rescale 0 f = C (constantCoeff f) :=
 @[simp]
 theorem rescale_one : rescale 1 = RingHom.id R⟦X⟧ := by
   ext
-  simp [coeff_rescale]
+  simp
 
 theorem rescale_mk (f : ℕ → R) (a : R) : rescale a (mk f) = mk fun n : ℕ => a ^ n * f n := by
   ext
@@ -614,7 +614,7 @@ theorem rescale_mul (a b : R) : rescale (a * b) = (rescale b).comp (rescale a) :
 theorem rescale_map {S : Type*} [CommSemiring S] (φ : R →+* S) (r : R) (f : R⟦X⟧) :
     rescale (φ r) (f.map φ) = (rescale r f).map (φ : R →+* S) := by
   ext n
-  simp [coeff_rescale, coeff_map, map_mul, map_pow]
+  simp
 
 theorem rescale_algebraMap_map {A S : Type*} [CommSemiring A] [Algebra A R] [CommSemiring S]
     [Algebra A S] (φ : R →ₐ[A] S) (a : A) (f : R⟦X⟧) :
@@ -784,7 +784,7 @@ theorem coeff_coe (n) : PowerSeries.coeff n φ = φ.coeff n :=
 theorem coe_monomial (n : ℕ) (a : R) :
     (monomial n a : PowerSeries R) = PowerSeries.monomial n a := by
   ext
-  simp [coeff_coe, PowerSeries.coeff_monomial, Finsupp.single_apply, eq_comm]
+  simp [PowerSeries.coeff_monomial, Finsupp.single_apply, eq_comm]
 
 @[simp, norm_cast]
 theorem coe_zero : ((0 : R[X]) : PowerSeries R) = 0 :=

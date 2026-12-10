@@ -124,7 +124,7 @@ theorem exists_shatters_of_dualFamily_shatters
     obtain ⟨u, hu, huT⟩ := hS (cubeBitSlice_subset cube k)
     obtain ⟨x, hxX, rfl⟩ := mem_dualFamily.mp hu
     refine ⟨x, hxX, fun A hA ↦ ?_⟩
-    rw [← huT]; simp [mem_inter, mem_filter, hA, hSsub hA]
+    rw [← huT]; simp [hA, hSsub hA]
   choose x hxX hx using hcols
   have hx_cube (b : Fin n → Bool) (k : Fin n) :
       x k ∈ (cube b).val ↔ b k = true :=

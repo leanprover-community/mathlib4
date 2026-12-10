@@ -42,7 +42,7 @@ scoped instance matrixModule : Module (Matrix ι ι R) (ι → M) where
     rw [Finset.sum_comm]
   smul_zero v := funext fun i ↦ show ∑ _, _ = _ by simp
   smul_add N v₁ v₂ := funext fun i ↦ show ∑ j : ι, N i j • (v₁ + v₂) j = (∑ _, _) + (∑ _, _) by
-    simp [smul_add, Finset.sum_add_distrib]
+    simp [Finset.sum_add_distrib]
   add_smul N₁ N₂ v := funext fun i ↦ show ∑ j : ι, (N₁ + N₂) i j • v j = (∑ _, _) + (∑ _, _) by
     simp [add_smul, Finset.sum_add_distrib]
   zero_smul v := funext fun i ↦ show ∑ _, _ = _ by simp

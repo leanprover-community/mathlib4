@@ -104,7 +104,7 @@ noncomputable abbrev ind : Rep k H := Rep.of (A.ρ.ind φ)
 a morphism of `H`-representations `(k[H] ⊗[k] A)_G ⟶ (k[H] ⊗[k] B)_G`. -/
 noncomputable def indMap {A B : Rep k G} (f : A ⟶ B) : ind φ A ⟶ ind φ B := Rep.ofHom
   ⟨Representation.Coinvariants.map _ _ ⟨f.hom.toLinearMap.lTensor _, by
-    simp [LinearMap.lTensor_comp_map, f.hom.isIntertwining', LinearMap.map_comp_lTensor]⟩,
+    simp [f.hom.isIntertwining']⟩,
     fun g ↦ by ext; simp⟩
 
 variable (k) in
@@ -142,7 +142,7 @@ noncomputable def indResHomEquiv (A : Rep.{max w v' u} k G) (B : Rep.{max w v' u
     fun g ↦ by
       ext h x
       simp only [LinearMap.coe_comp, Function.comp_apply, MonoidAlgebra.lsingle_apply]
-      simp [ofMulAction_single, mul_inv_rev, hom_comm_apply f g], fun g ↦ by ext; simp⟩
+      simp [hom_comm_apply f g], fun g ↦ by ext; simp⟩
   left_inv f := by
     ext h a
     simpa using (hom_comm_apply f h⁻¹ (IndV.mk φ A.ρ 1 a)).symm

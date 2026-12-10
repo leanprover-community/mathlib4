@@ -303,11 +303,11 @@ theorem tendsto_const_mul_zpow_atTop_zero {n : ℤ} {c : 𝕜} (hn : n < 0) :
 theorem tendsto_const_mul_pow_nhds_iff' {n : ℕ} {c d : 𝕜} :
     Tendsto (fun x : 𝕜 => c * x ^ n) atTop (𝓝 d) ↔ (c = 0 ∨ n = 0) ∧ c = d := by
   rcases eq_or_ne n 0 with (rfl | hn)
-  · simp [tendsto_const_nhds_iff]
+  · simp
   rcases lt_trichotomy c 0 with (hc | rfl | hc)
   · have := tendsto_const_mul_pow_atBot_iff.2 ⟨hn, hc⟩
     simp [not_tendsto_nhds_of_tendsto_atBot this, hc.ne, hn]
-  · simp [tendsto_const_nhds_iff]
+  · simp
   · have := tendsto_const_mul_pow_atTop_iff.2 ⟨hn, hc⟩
     simp [not_tendsto_nhds_of_tendsto_atTop this, hc.ne', hn]
 

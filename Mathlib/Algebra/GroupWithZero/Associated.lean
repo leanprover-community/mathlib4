@@ -761,7 +761,7 @@ theorem dvd_prime_pow [CommMonoidWithZero M] [IsCancelMulZero M] {p q : M} (hp :
     q ∣ p ^ n ↔ ∃ i ≤ n, Associated q (p ^ i) := by
   induction n generalizing q with
   | zero =>
-    simp [← isUnit_iff_dvd_one, associated_one_iff_isUnit]
+    simp [← isUnit_iff_dvd_one]
   | succ n ih =>
     refine ⟨fun h => ?_, fun ⟨i, hi, hq⟩ => hq.dvd.trans (pow_dvd_pow p hi)⟩
     rw [pow_succ'] at h

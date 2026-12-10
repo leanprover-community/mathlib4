@@ -311,7 +311,7 @@ theorem iteratedDeriv_eq_iterate : iteratedDeriv n f = deriv^[n] f := by
   ext x
   rw [← iteratedDerivWithin_univ]
   convert! iteratedDerivWithin_eq_iterate (F := F)
-  simp [derivWithin_univ]
+  simp
 
 theorem iteratedDerivWithin_of_isOpen (hs : IsOpen s) :
     Set.EqOn (iteratedDerivWithin n f s) (iteratedDeriv n f) s := by

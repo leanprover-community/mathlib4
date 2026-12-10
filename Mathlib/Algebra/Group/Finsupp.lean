@@ -167,7 +167,7 @@ lemma support_single_add_single [DecidableEq ι] {f₁ f₂ : ι} {g₁ g₂ : M
     (single f₁ g₁ + single f₂ g₂).support = {f₁, f₂} := by
   rw [support_add_eq, support_single _ hg₁, support_single _ hg₂]
   · simp
-  · simp [support_single, *]
+  · simp [*]
 
 lemma support_single_add_single_subset [DecidableEq ι] {f₁ f₂ : ι} {g₁ g₂ : M} :
     (single f₁ g₁ + single f₂ g₂).support ⊆ {f₁, f₂} := by
@@ -205,7 +205,7 @@ lemma update_eq_single_add_erase (f : ι →₀ M) (a : ι) (b : M) :
     ext j
     rcases eq_or_ne j a with (rfl | h)
     · simp
-    · simp [h, erase_ne]
+    · simp [h]
 
 lemma update_eq_erase_add_single (f : ι →₀ M) (a : ι) (b : M) :
     f.update a b = f.erase a + single a b := by
@@ -213,7 +213,7 @@ lemma update_eq_erase_add_single (f : ι →₀ M) (a : ι) (b : M) :
     ext j
     rcases eq_or_ne j a with (rfl | h)
     · simp
-    · simp [h, erase_ne]
+    · simp [h]
 
 lemma update_eq_single_add {f : ι →₀ M} {a : ι} (h : f a = 0) (b : M) :
     f.update a b = single a b + f := by

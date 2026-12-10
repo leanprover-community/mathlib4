@@ -205,7 +205,7 @@ lemma convMul_bialgHom_single_one [CommMonoid M] (f g : WithConv <| R[M] →ₐc
     (f * g) (single x 1) = f (single x 1) * g (single x 1) := by
   simp only [BialgHom.convMul_def, BialgHom.coe_comp, Function.comp_apply]
   change mulBialgHom R A (Bialgebra.TensorProduct.map f.ofConv g.ofConv (comul (single x 1))) = _
-  simp [Bialgebra.TensorProduct.map_tmul]
+  simp
 
 end CommSemiring
 
@@ -302,7 +302,7 @@ lemma mapDomainBialgHom_mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) :
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma mapDomainOfBialgHom_mapDomainBialgHom (f : G →* H) :
     mapDomainOfBialgHom (mapDomainBialgHom (R := R) f) = f := by
-  ext g; refine single_left_injective (R := R) one_ne_zero ?_; simp [single_mapDomainOfBialgHom]
+  ext g; refine single_left_injective (R := R) one_ne_zero ?_; simp
 
 @[to_additive (attr := simp)]
 lemma mapDomainOfBialgHom_id : mapDomainOfBialgHom (.id R R[G]) = .id _ := by

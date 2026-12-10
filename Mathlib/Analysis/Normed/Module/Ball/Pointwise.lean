@@ -359,7 +359,7 @@ variable [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 theorem smul_closedBall (c : 𝕜) (x : E) {r : ℝ} (hr : 0 ≤ r) :
     c • closedBall x r = closedBall (c • x) (‖c‖ * r) := by
   rcases eq_or_ne c 0 with (rfl | hc)
-  · simp [hr, zero_smul_set, Set.singleton_zero, nonempty_closedBall]
+  · simp [hr, Set.singleton_zero]
   · exact smul_closedBall' hc x r
 
 theorem smul_unitClosedBall (c : 𝕜) : c • closedBall (0 : E) (1 : ℝ) = closedBall (0 : E) ‖c‖ := by
@@ -376,7 +376,7 @@ theorem smul_unitClosedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
 theorem smul_sphere [Nontrivial E] (c : 𝕜) (x : E) {r : ℝ} (hr : 0 ≤ r) :
     c • sphere x r = sphere (c • x) (‖c‖ * r) := by
   rcases eq_or_ne c 0 with (rfl | hc)
-  · simp [zero_smul_set, Set.singleton_zero, hr]
+  · simp [Set.singleton_zero, hr]
   · exact smul_sphere' hc x r
 
 /-- Any ball `Metric.ball x r`, `0 < r` is the image of the unit ball under `fun y ↦ x + r • y`. -/

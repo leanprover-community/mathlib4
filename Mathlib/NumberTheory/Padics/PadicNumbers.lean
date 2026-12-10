@@ -159,7 +159,7 @@ theorem Rat.surjective_padicValuation (p : ℕ) [hp : Fact (p.Prime)] :
     simp_rw [Rat.padicValuation, WithZero.exp, Valuation.coe_mk, MonoidWithZeroHom.coe_mk]
     rcases le_or_gt 0 x with (hx | hx)
     · exact ⟨(p ^ x.natAbs)⁻¹, by simp [hp.out.ne_zero, hx]⟩
-    · exact ⟨p ^ x.natAbs, by simp [hp.out.ne_zero, padicValRat.pow, abs_eq_neg_self.2 hx.le]⟩
+    · exact ⟨p ^ x.natAbs, by simp [hp.out.ne_zero, abs_eq_neg_self.2 hx.le]⟩
 
 noncomputable section
 
@@ -815,14 +815,14 @@ instance normedField : NormedField ℚ_[p] where
     change ‖x - y‖ = ‖y - x‖
     have : y - x = (-1) * (x - y) := by ring
     simp only [this, Norm.norm, map_mul, map_neg_eq_map, AbsoluteValue.map_one, one_mul]
-  norm_mul := by simp [Norm.norm, map_mul]
+  norm_mul := by simp [Norm.norm]
   norm := norm
 
 instance isAbsoluteValue : IsAbsoluteValue fun a : ℚ_[p] ↦ ‖a‖ where
   abv_nonneg' := norm_nonneg
   abv_eq_zero' := norm_eq_zero
   abv_add' := norm_add_le
-  abv_mul' := by simp [Norm.norm, map_mul]
+  abv_mul' := by simp [Norm.norm]
 
 theorem rat_dense (q : ℚ_[p]) {ε : ℝ} (hε : 0 < ε) : ∃ r : ℚ, ‖q - r‖ < ε :=
   let ⟨ε', hε'l, hε'r⟩ := exists_rat_btwn hε
@@ -844,7 +844,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 
 section NormedSpace
 
-protected theorem padicNormE.mul (q r : ℚ_[p]) : ‖q * r‖ = ‖q‖ * ‖r‖ := by simp [Norm.norm, map_mul]
+protected theorem padicNormE.mul (q r : ℚ_[p]) : ‖q * r‖ = ‖q‖ * ‖r‖ := by simp [Norm.norm]
 
 protected theorem padicNormE.is_norm (q : ℚ_[p]) : ↑(padicNormE q) = ‖q‖ := rfl
 
@@ -1247,7 +1247,7 @@ theorem norm_le_pow_iff_norm_lt_pow_add_one (x : ℚ_[p]) (n : ℤ) :
     ‖x‖ ≤ (p : ℝ) ^ n ↔ ‖x‖ < (p : ℝ) ^ (n + 1) := by
   have aux (n : ℤ) : 0 < ((p : ℝ) ^ n) := zpow_pos (mod_cast hp.out.pos) _
   by_cases hx0 : x = 0
-  · simp [hx0, norm_zero, aux, le_of_lt (aux _)]
+  · simp [hx0, aux, le_of_lt (aux _)]
   rw [norm_eq_zpow_neg_valuation hx0]
   have h1p : 1 < (p : ℝ) := mod_cast hp.out.one_lt
   have H := zpow_right_strictMono₀ h1p

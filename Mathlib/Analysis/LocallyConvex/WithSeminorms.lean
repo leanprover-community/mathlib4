@@ -1159,7 +1159,7 @@ theorem SeminormFamily.comp_smul_nnreal (q : SeminormFamily 𝕜₂ F ι) (c : N
     (f : E →ₛₗ[σ₁₂] F) :
     c • q.comp f = (c • q).comp f := by
   ext
-  simp [SeminormFamily.comp_apply, Seminorm.comp_apply]
+  simp [SeminormFamily.comp_apply]
 
 theorem SeminormFamily.finset_sup_comp (q : SeminormFamily 𝕜₂ F ι) (s : Finset ι)
     (f : E →ₛₗ[σ₁₂] F) : (s.sup q).comp f = s.sup (q.comp f) := by

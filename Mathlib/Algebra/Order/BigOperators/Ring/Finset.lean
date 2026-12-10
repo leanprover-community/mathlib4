@@ -66,7 +66,7 @@ theorem le_prod_of_submultiplicative_on_pred_of_nonneg {M : Type*} [CommMonoid M
     (s : Finset ι) (g : ι → M) (hps : ∀ a, a ∈ s → p (g a)) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) := by
   apply le_trans (Multiset.le_prod_of_submultiplicative_on_pred_of_nonneg f p h_nonneg h_one
-    h_mul hp_mul _ ?_) (by simp [Multiset.map_map])
+    h_mul hp_mul _ ?_) (by simp)
   intro _ ha
   obtain ⟨i, hi, rfl⟩ := Multiset.mem_map.mp ha
   exact hps i hi
@@ -76,7 +76,7 @@ theorem le_prod_of_submultiplicative_of_nonneg {M : Type*} [CommMonoid M]
     (h_mul : ∀ x y : M, f (x * y) ≤ f x * f y) (s : Finset ι) (g : ι → M) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) :=
   le_trans (Multiset.le_prod_of_submultiplicative_of_nonneg f h_nonneg h_one h_mul _)
-    (by simp [Multiset.map_map])
+    (by simp)
 
 end OrderedCommSemiring
 

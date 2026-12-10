@@ -325,7 +325,7 @@ theorem innerSL_apply_comp_of_isSymmetric (x : E) {f : E →L[𝕜] E} (hf : f.I
 
 @[simp] lemma _root_.InnerProductSpace.adjoint_rankOne (x : E) (y : F) :
     adjoint (rankOne 𝕜 x y) = rankOne 𝕜 y x := by
-  simp [rankOne_def', adjoint_comp, ← adjoint_innerSL_apply]
+  simp [rankOne_def', ← adjoint_innerSL_apply]
 
 lemma _root_.InnerProductSpace.rankOne_comp {E G : Type*} [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]

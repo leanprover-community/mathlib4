@@ -582,7 +582,7 @@ theorem isUnit_iff_isUnit_val (f : HomogeneousLocalization.AtPrime 𝒜 𝔭) :
   simp [mul_comm f.den.val]
 
 instance : Nontrivial (HomogeneousLocalization.AtPrime 𝒜 𝔭) :=
-  ⟨⟨0, 1, fun r => by simp [ext_iff_val, val_zero, val_one, zero_ne_one] at r⟩⟩
+  ⟨⟨0, 1, fun r => by simp [ext_iff_val] at r⟩⟩
 
 instance isLocalRing : IsLocalRing (HomogeneousLocalization.AtPrime 𝒜 𝔭) :=
   IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by

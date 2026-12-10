@@ -163,7 +163,7 @@ variable {V W : Type*} [AddCommMonoid V] [AddCommGroup W]
   (f : V →ₗ[A] W)
 
 instance : Neg (IntertwiningMap ρ σ) :=
-  ⟨fun f ↦ ⟨-f.toLinearMap, by simp [LinearMap.neg_comp, f.isIntertwining']⟩⟩
+  ⟨fun f ↦ ⟨-f.toLinearMap, by simp [f.isIntertwining']⟩⟩
 
 @[simp]
 lemma coe_neg (f : IntertwiningMap ρ σ) : ((-f : IntertwiningMap ρ σ) : V → W) = -f := rfl
@@ -566,7 +566,7 @@ def llcomp : IntertwiningMap σ τ →ₗ[A] IntertwiningMap ρ σ →ₗ[A] Int
   toFun f :=
     { toFun g := ((f.toLinearMap.comp g.toLinearMap).intertwiningMap_of_isIntertwiningMap ρ τ
       (by intro γ v; simp [f.isIntertwining, g.isIntertwining]))
-      map_add' _ _ := by ext; simp [map_add, toLinearMap_apply]
+      map_add' _ _ := by ext; simp [toLinearMap_apply]
       map_smul' _ _ := by ext; simp [toLinearMap_apply] }
   map_add' _ _ := by ext; simp [toLinearMap_apply]
   map_smul' _ _ := by ext; simp [toLinearMap_apply]
@@ -717,7 +717,7 @@ lemma tensor_smul_left (a : A) (f : IntertwiningMap ρ σ) (g : IntertwiningMap 
 
 @[simp]
 lemma tensor_smul_right (f : IntertwiningMap ρ σ) (a : A) (g : IntertwiningMap τ π) :
-    f.tensor (a • g) = a • (f.tensor g) := by ext; simp [TensorProduct.tmul_smul]
+    f.tensor (a • g) = a • (f.tensor g) := by ext; simp
 
 @[simp]
 lemma tensor_apply (f : IntertwiningMap ρ σ) (g : IntertwiningMap τ π) (v : V) (w : U) :

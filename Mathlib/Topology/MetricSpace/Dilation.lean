@@ -469,7 +469,7 @@ variable [PseudoMetricSpace α] [PseudoMetricSpace β] [FunLike F α β] [Dilati
 
 /-- A dilation scales the diameter by `ratio f` in pseudometric spaces. -/
 theorem diam_image (s : Set α) : diam ((f : α → β) '' s) = ratio f * diam s := by
-  simp [diam, ediam_image, ENNReal.toReal_mul]
+  simp [diam, ediam_image]
 
 theorem diam_range : diam (range (f : α → β)) = ratio f * diam (univ : Set α) := by
   rw [← image_univ, diam_image]

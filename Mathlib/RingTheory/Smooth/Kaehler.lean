@@ -144,7 +144,7 @@ lemma sectionOfRetractionKerToTensorAux_prop (x y) (h : algebraMap P S x = algeb
     x - l (1 ⊗ₜ .D _ _ x) = y - l (1 ⊗ₜ .D _ _ y) := by
   rw [sub_eq_iff_eq_add, sub_add_comm, ← sub_eq_iff_eq_add, ← Submodule.coe_sub,
     ← map_sub, ← tmul_sub, ← map_sub]
-  congrm ($hl.symm ⟨x - y, by simp [RingHom.mem_ker, h]⟩).val
+  congrm ($hl.symm ⟨x - y, by simp [h]⟩).val
 
 variable [Algebra R S] [IsScalarTower R P S]
 variable (hf' : (RingHom.ker (algebraMap P S)) ^ 2 = ⊥)

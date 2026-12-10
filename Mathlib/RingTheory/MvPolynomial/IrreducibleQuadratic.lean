@@ -213,7 +213,7 @@ theorem irreducible_sumSMulXSMulY [IsDomain R]
   have hcoeff (i : n) : (sumSMulXSMulY c).coeff (ι i) = c i := by
     simp [aux, Finsupp.embDomain_apply]
   have hsupp : (sumSMulXSMulY c).support = c.support.map ι := by
-    simp [aux, support, Finsupp.support_embDomain]
+    simp [aux, support]
   obtain ⟨a, ha⟩ := hc.nonempty
   apply irreducible_of_disjoint_support (d := ι a) (i := .inl a)
   · rwa [hsupp, Finset.map_nontrivial]

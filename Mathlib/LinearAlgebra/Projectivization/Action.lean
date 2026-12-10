@@ -140,7 +140,7 @@ instance specialLinearGroup_is_two_pretransitive :
     have hD'_mem : D'.rep ∈ s := LinearIndepOn.subset_extend _ _ (by simp)
     refine ⟨dilatransvection (f := b.coord ⟨D.rep, hD_mem⟩)
       (v := (a.val - 1) • b ⟨D.rep, hD_mem⟩) (by simp), ?_, ?_, ?_⟩
-    · simp [← Units.val_inj, coe_det, LinearMap.transvection.det]
+    · simp [← Units.val_inj]
     · rw [smul_mk, mk_eq_mk_iff, LinearEquiv.smul_def]
       use a
       rw [← coe_toLinearMap, dilatransvection.coe_toLinearMap,

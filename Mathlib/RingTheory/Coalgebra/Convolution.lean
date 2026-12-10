@@ -130,7 +130,7 @@ instance convNonUnitalSemiring : NonUnitalSemiring (WithConv (C →ₗ[R] A)) wh
   mul_assoc f g h := toConv_injective.eq_iff.mpr <| calc
     _ = (μ ∘ₗ rTensor _ μ) ∘ₗ (((f.ofConv ⊗ₘ g.ofConv) ⊗ₘ h.ofConv) ∘ₗ
         (TensorProduct.assoc R C C C).symm) ∘ₗ lTensor C δ ∘ₗ δ := by
-      ext; simp [comp_assoc, coassoc_symm, convMul_def]
+      ext; simp [comp_assoc, convMul_def]
     _ = (μ ∘ₗ rTensor A μ ∘ₗ ↑(TensorProduct.assoc R A A A).symm) ∘ₗ
         (f.ofConv ⊗ₘ (g.ofConv ⊗ₘ h.ofConv)) ∘ₗ lTensor C δ ∘ₗ δ := by
       simp only [map_map_comp_assoc_symm_eq, comp_assoc]

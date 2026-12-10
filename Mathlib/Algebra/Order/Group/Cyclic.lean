@@ -117,11 +117,11 @@ theorem map_genLTOne : f (LinearOrderedCommGroup.Subgroup.genLTOne ⊤) =
     intro y
     obtain ⟨x, hx⟩ := EquivLike.surjective f y
     obtain ⟨k, hk⟩ : x ∈ Subgroup.zpowers (LinearOrderedCommGroup.Subgroup.genLTOne ⊤) := by
-      simp [genLTOne_zpowers_eq_top]
+      simp
     exact ⟨k, by simp [← hx, ← hk]⟩
 
 theorem map_genLTOne' :
     f (LinearOrderedCommGroup.genLTOne A) = LinearOrderedCommGroup.genLTOne B := by
-  simp [LinearOrderedCommGroup.genLTOne_eq_of_top, map_genLTOne]
+  simp [map_genLTOne]
 
 end OrderMonoidIso

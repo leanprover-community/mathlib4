@@ -66,7 +66,7 @@ theorem ker_mk'_eq (c : RingCon M) : ker c.mk' = c :=
 
 theorem ker_comp {f : M →+* N} {g : N →+* P} :
     ker (g.comp f) = (ker g).comap f :=
-  ext fun x y ↦ by simp [ker_apply, comap_rel]
+  ext fun x y ↦ by simp
 
 theorem comap_eq {g : N →+* M} :
     c.comap g = ker (c.mk'.comp g) := by

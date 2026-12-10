@@ -608,7 +608,7 @@ theorem map_comap_inl_sup_map_comap_inr (l : Filter (α ⊕ β)) :
 theorem map_sumElim_eq (l : Filter (α ⊕ β)) (m₁ : α → γ) (m₂ : β → γ) :
     map (Sum.elim m₁ m₂) l = map m₁ (comap inl l) ⊔ map m₂ (comap inr l) := by
   rw [← map_comap_inl_sup_map_comap_inr l]
-  simp [map_sup, map_map, comap_sup, (gc_map_comap _).u_l_u_eq_u]
+  simp [comap_sup, (gc_map_comap _).u_l_u_eq_u]
 
 end Sum
 

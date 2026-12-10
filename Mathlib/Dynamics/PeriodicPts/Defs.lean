@@ -454,7 +454,7 @@ theorem periodicOrbit_apply_iterate_eq (hx : x ∈ periodicPts f) (n : ℕ) :
     periodicOrbit f (f^[n] x) = periodicOrbit f x :=
   Eq.symm <| Cycle.coe_eq_coe.2 <| .intro n <|
     List.ext_get (by simp [minimalPeriod_apply_iterate hx]) fun m _ _ ↦ by
-      simp [List.getElem_rotate, iterate_add_apply]
+      simp [iterate_add_apply]
 
 theorem periodicOrbit_apply_eq (hx : x ∈ periodicPts f) :
     periodicOrbit f (f x) = periodicOrbit f x :=

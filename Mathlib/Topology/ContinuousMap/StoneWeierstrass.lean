@@ -598,7 +598,7 @@ theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra 
       exact Filter.tendsto_inf_left (Continuous.tendsto (by fun_prop) x)
     refine mem_closure_of_tendsto this <| eventually_inf_principal.mpr ?_
     filter_upwards [] with g hg using
-      ⟨sub_mem hg (SMulMemClass.smul_mem _ <| one_mem _), by simp [RingHom.mem_ker]⟩
+      ⟨sub_mem hg (SMulMemClass.smul_mem _ <| one_mem _), by simp⟩
 
 lemma ker_evalStarAlgHom_eq_closure_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) [CompactSpace s] :
     ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker : Set C(s, 𝕜)) =
@@ -675,7 +675,7 @@ lemma ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero {𝕜 A : Type*}
     (hmul_star_id : φ (star (.id s)) * a = 0) (hφ : Continuous φ) (f : C(s, 𝕜)₀) :
     φ f * a = 0 := by
   induction f using ContinuousMapZero.induction_on_of_compact with
-  | zero => simp [map_zero]
+  | zero => simp
   | id => exact hmul_id
   | star_id => exact hmul_star_id
   | add _ _ h₁ h₂ => simp only [map_add, add_mul, h₁, h₂, zero_add]
@@ -692,7 +692,7 @@ lemma ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero {𝕜 A : Type*}
     (hmul_star_id : a * φ (star (.id s)) = 0) (hφ : Continuous φ) (f : C(s, 𝕜)₀) :
     a * φ f = 0 := by
   induction f using ContinuousMapZero.induction_on_of_compact with
-  | zero => simp [map_zero]
+  | zero => simp
   | id => exact hmul_id
   | star_id => exact hmul_star_id
   | add _ _ h₁ h₂ => simp only [map_add, mul_add, h₁, h₂, zero_add]

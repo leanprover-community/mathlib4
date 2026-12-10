@@ -444,7 +444,7 @@ theorem coeff_det_one_add_X_smul_eq_sum_minors
         simp_rw [C_mul_X_pow_eq_monomial, coeff_monomial, Finsupp.single_apply, ← Finset.sum_filter]
         have h_set : Finset.univ.filter (fun s : Finset n => s.card = k) =
             Finset.univ.powersetCard k := by
-          ext s; simp [Finset.mem_powersetCard]
+          ext s; simp
         rw [h_set]
         exact Finset.sum_congr rfl fun s _ => det_piecewise_one_eq_submatrix_det M s
 

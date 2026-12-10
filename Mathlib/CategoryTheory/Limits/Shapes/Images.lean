@@ -535,7 +535,7 @@ instance (h : f = f') : IsIso (image.eqToHom h) :=
   ⟨⟨image.eqToHom h.symm,
       ⟨(cancel_mono (image.ι f)).1 (by
           subst h
-          simp [image.eqToHom, Category.assoc, Category.id_comp]),
+          simp [image.eqToHom]),
         (cancel_mono (image.ι f')).1 (by
           subst h
           simp [image.eqToHom])⟩⟩⟩

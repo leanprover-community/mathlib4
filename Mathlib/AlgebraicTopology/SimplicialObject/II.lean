@@ -61,7 +61,7 @@ lemma last_mem_finset (f : Fin (n + 1) →o Fin (m + 1)) (x : Fin (m + 2)) :
 lemma castSucc_mem_finset_iff
     (f : Fin (n + 1) →o Fin (m + 1)) (x : Fin (m + 2)) (i : Fin (n + 1)) :
     i.castSucc ∈ finset f x ↔ x ≤ (f i).castSucc := by
-  simp [mem_finset_iff, Fin.castPred_castSucc]
+  simp [mem_finset_iff]
 
 lemma nonempty_finset (f : Fin (n + 1) →o Fin (m + 1)) (x : Fin (m + 2)) :
     (finset f x).Nonempty :=
@@ -204,7 +204,7 @@ lemma map'_predAbove {n : ℕ} (i : Fin (n + 1)) (x : Fin (n + 2)) :
           exact hj.trans x.castSucc_lt_succ
         · rwa [Fin.predAbove_of_le_castSucc _ _ h, ← Fin.castSucc_lt_castSucc_iff,
             Fin.castSucc_castPred]
-  · simp [map'_last]
+  · simp
 
 lemma monotone_map' (f : Fin (n + 1) →o Fin (m + 1)) :
     Monotone (map' f) := by

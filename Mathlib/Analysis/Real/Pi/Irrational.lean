@@ -49,7 +49,7 @@ variable {n : ℕ} {θ : ℝ}
 
 private lemma I_zero : I 0 θ * θ = 2 * sin θ := by
   rw [mul_comm, I]
-  simp [mul_integral_comp_mul_right, two_mul]
+  simp [two_mul]
 
 /--
 Auxiliary for the proof that `π` is irrational.

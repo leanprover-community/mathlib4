@@ -267,7 +267,7 @@ theorem mem_fixedPoints_or_exists_zpow_eq (x : α) :
     ← cycleOf_mem_cycleFactorsFinset_iff] at hx
   refine ⟨⟨g.cycleOf x, hx⟩, ?_, (a.sameCycle hx)⟩
   rw [mem_supportFinset_cycleOf_iff, ← cycleOf_mem_cycleFactorsFinset_iff]
-  simp [SameCycle.rfl, hx, and_self]
+  simp [SameCycle.rfl, hx]
 
 theorem ofPermHomFun_apply_of_cycleOf_mem {x : α} {c : g.cycleFactorsFinset}
     (hx : x ∈ c.val.supportFinset) {m : ℤ} (hm : (g ^ m) (a c) = x) :

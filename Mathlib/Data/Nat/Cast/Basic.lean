@@ -70,7 +70,7 @@ lemma _root_.nsmul_eq_mul' (a : α) (n : ℕ) : n • a = a * n := by
   | succ n ih => rw [succ_nsmul, ih, Nat.cast_succ, mul_add, mul_one]
 
 lemma ofNat_nsmul_eq_mul (n : ℕ) [n.AtLeastTwo] (a : α) : ofNat(n) • a = ofNat(n) * a := by
-  simp [nsmul_eq_mul]
+  simp
 
 end NonAssocSemiring
 

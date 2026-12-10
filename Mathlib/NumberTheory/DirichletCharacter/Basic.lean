@@ -486,7 +486,7 @@ theorem mem_annihilator_iff {H : Set (ZMod n)ˣ} {χ : DirichletCharacter R n} :
   rw [mem_annihilator_iff_mem_closure]
   refine ⟨fun h a ha ↦ h a (Submonoid.subset_closure ha), fun h x hx ↦ ?_⟩
   refine Submonoid.closure_induction h (by simp) (fun a b _ _ ha hb ↦ ?_) hx
-  simp [map_mul, ha, hb]
+  simp [ha, hb]
 
 variable (R n) in
 /-- The subgroup of Dirichlet characters of level `n` whose primitive character sends the prime `p`

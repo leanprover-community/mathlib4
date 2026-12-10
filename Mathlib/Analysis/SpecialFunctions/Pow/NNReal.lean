@@ -527,9 +527,9 @@ theorem zero_rpow_of_neg {y : ℝ} (h : y < 0) : (0 : ℝ≥0∞) ^ y = ⊤ := b
 
 theorem zero_rpow_def (y : ℝ) : (0 : ℝ≥0∞) ^ y = if 0 < y then 0 else if y = 0 then 1 else ⊤ := by
   rcases lt_trichotomy (0 : ℝ) y with (H | rfl | H)
-  · simp [H, zero_rpow_of_pos]
+  · simp [H]
   · simp
-  · simp [H, asymm H, ne_of_lt, zero_rpow_of_neg]
+  · simp [H, asymm H, ne_of_lt]
 
 @[simp]
 theorem zero_rpow_mul_self (y : ℝ) : (0 : ℝ≥0∞) ^ y * (0 : ℝ≥0∞) ^ y = (0 : ℝ≥0∞) ^ y := by
@@ -576,11 +576,11 @@ theorem rpow_eq_zero_iff {x : ℝ≥0∞} {y : ℝ} : x ^ y = 0 ↔ x = 0 ∧ 0 
   cases x with
   | top =>
     rcases lt_trichotomy y 0 with (H | H | H) <;>
-      simp [H, top_rpow_of_neg, top_rpow_of_pos, le_of_lt]
+      simp [H, le_of_lt]
   | coe x =>
     by_cases h : x = 0
     · rcases lt_trichotomy y 0 with (H | H | H) <;>
-        simp [h, H, zero_rpow_of_neg, zero_rpow_of_pos, le_of_lt]
+        simp [h, H, le_of_lt]
     · simp [← coe_rpow_of_ne_zero h, h]
 
 lemma rpow_eq_zero_iff_of_pos {x : ℝ≥0∞} {y : ℝ} (hy : 0 < y) : x ^ y = 0 ↔ x = 0 := by
@@ -591,21 +591,21 @@ theorem rpow_eq_top_iff {x : ℝ≥0∞} {y : ℝ} : x ^ y = ⊤ ↔ x = 0 ∧ y
   cases x with
   | top =>
     rcases lt_trichotomy y 0 with (H | H | H) <;>
-      simp [H, top_rpow_of_neg, top_rpow_of_pos, le_of_lt]
+      simp [H, le_of_lt]
   | coe x =>
     by_cases h : x = 0
     · rcases lt_trichotomy y 0 with (H | H | H) <;>
-        simp [h, H, zero_rpow_of_neg, zero_rpow_of_pos, le_of_lt]
+        simp [h, H, le_of_lt]
     · simp [← coe_rpow_of_ne_zero h, h]
 
 theorem rpow_eq_top_iff_of_pos {x : ℝ≥0∞} {y : ℝ} (hy : 0 < y) : x ^ y = ⊤ ↔ x = ⊤ := by
-  simp [rpow_eq_top_iff, hy, asymm hy]
+  simp [hy, asymm hy]
 
 lemma rpow_lt_top_iff_of_pos {x : ℝ≥0∞} {y : ℝ} (hy : 0 < y) : x ^ y < ∞ ↔ x < ∞ := by
   simp only [lt_top_iff_ne_top, Ne, rpow_eq_top_iff_of_pos hy]
 
 theorem rpow_eq_top_of_nonneg (x : ℝ≥0∞) {y : ℝ} (hy0 : 0 ≤ y) : x ^ y = ⊤ → x = ⊤ := by
-  simp +contextual [ENNReal.rpow_eq_top_iff, hy0.not_gt]
+  simp +contextual [hy0.not_gt]
 
 -- This is an unsafe rule since we want to try `rpow_ne_top_of_ne_zero` if `y < 0`.
 @[aesop (rule_sets := [finiteness]) unsafe apply]
@@ -615,7 +615,7 @@ theorem rpow_ne_top_of_nonneg {x : ℝ≥0∞} {y : ℝ} (hy0 : 0 ≤ y) (h : x 
 -- This is an unsafe rule since we want to try `rpow_ne_top_of_nonneg'` if `x = 0`.
 @[aesop (rule_sets := [finiteness]) unsafe apply]
 theorem rpow_ne_top_of_nonneg' {y : ℝ} {x : ℝ≥0∞} (hx : 0 < x) (hx' : x ≠ ⊤) : x ^ y ≠ ⊤ :=
-  fun h ↦ by simp [rpow_eq_top_iff, hx.ne', hx'] at h
+  fun h ↦ by simp [hx.ne', hx'] at h
 
 theorem rpow_lt_top_of_nonneg {x : ℝ≥0∞} {y : ℝ} (hy0 : 0 ≤ y) (h : x ≠ ⊤) : x ^ y < ⊤ :=
   lt_top_iff_ne_top.mpr (ENNReal.rpow_ne_top_of_nonneg hy0 h)
@@ -623,7 +623,7 @@ theorem rpow_lt_top_of_nonneg {x : ℝ≥0∞} {y : ℝ} (hy0 : 0 ≤ y) (h : x 
 -- This is an unsafe rule since we want to try `rpow_ne_top_of_nonneg` if `x = 0`.
 @[aesop (rule_sets := [finiteness]) unsafe apply]
 theorem rpow_ne_top_of_ne_zero {x : ℝ≥0∞} {y : ℝ} (hx : x ≠ 0) (hx' : x ≠ ⊤) : x ^ y ≠ ⊤ := by
-  simp [rpow_eq_top_iff, hx, hx']
+  simp [hx, hx']
 
 theorem rpow_add {x : ℝ≥0∞} (y z : ℝ) (hx : x ≠ 0) (h'x : x ≠ ⊤) : x ^ (y + z) = x ^ y * x ^ z := by
   cases x with
@@ -639,7 +639,7 @@ theorem rpow_add_of_nonneg {x : ℝ≥0∞} (y z : ℝ) (hy : 0 ≤ y) (hz : 0 �
     · rw [rpow_zero, one_mul, zero_add]
     rcases hz.eq_or_lt with rfl | hz
     · rw [rpow_zero, mul_one, add_zero]
-    simp [top_rpow_of_pos, hy, hz, add_pos hy hz]
+    simp [hy, hz, add_pos hy hz]
   simp [← coe_rpow_of_nonneg, hy, hz, add_nonneg hy hz, NNReal.rpow_add_of_nonneg _ hy hz]
 
 lemma rpow_add_of_add_pos {x : ℝ≥0∞} (hx : x ≠ ⊤) (y z : ℝ) (hyz : 0 < y + z) :
@@ -655,11 +655,11 @@ theorem rpow_neg (x : ℝ≥0∞) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹ := by
   cases x with
   | top =>
     rcases lt_trichotomy y 0 with (H | H | H) <;>
-      simp [top_rpow_of_pos, top_rpow_of_neg, H, neg_pos.mpr]
+      simp [H, neg_pos.mpr]
   | coe x =>
     by_cases h : x = 0
     · rcases lt_trichotomy y 0 with (H | H | H) <;>
-        simp [h, zero_rpow_of_pos, zero_rpow_of_neg, H, neg_pos.mpr]
+        simp [h, H, neg_pos.mpr]
     · have A : x ^ y ≠ 0 := by simp [h]
       simp [← coe_rpow_of_ne_zero h, ← coe_inv A, NNReal.rpow_neg]
 
@@ -853,7 +853,7 @@ theorem rpow_lt_rpow_of_exponent_lt {x : ℝ≥0∞} {y z : ℝ} (hx : 1 < x) (h
   cases x
   · rcases lt_trichotomy y 0 with (Hy | Hy | Hy) <;>
     rcases lt_trichotomy z 0 with (Hz | Hz | Hz) <;>
-    simp [Hy, Hz, top_rpow_of_neg, top_rpow_of_pos] <;>
+    simp [Hy, Hz] <;>
     linarith
   · simp only [one_le_coe_iff] at hx
     simp [← coe_rpow_of_ne_zero (ne_of_gt (lt_of_lt_of_le zero_lt_one hx)),
@@ -871,7 +871,7 @@ theorem rpow_le_rpow_of_exponent_ge {x : ℝ≥0∞} {y z : ℝ} (hx1 : x ≤ 1)
   by_cases h : x = 0
   · rcases lt_trichotomy y 0 with (Hy | Hy | Hy) <;>
     rcases lt_trichotomy z 0 with (Hz | Hz | Hz) <;>
-    simp [Hy, Hz, h, zero_rpow_of_neg, zero_rpow_of_pos] <;>
+    simp [Hy, Hz, h] <;>
     linarith
   · rw [coe_le_one_iff] at hx1
     simp [← coe_rpow_of_ne_zero h,
@@ -887,7 +887,7 @@ theorem le_rpow_self_of_one_le {x : ℝ≥0∞} {z : ℝ} (hx : 1 ≤ x) (h_one_
 
 theorem rpow_pos_of_nonneg {p : ℝ} {x : ℝ≥0∞} (hx_pos : 0 < x) (hp_nonneg : 0 ≤ p) : 0 < x ^ p := by
   by_cases hp_zero : p = 0
-  · simp [hp_zero, zero_lt_one]
+  · simp [hp_zero]
   · rw [← Ne] at hp_zero
     have hp_pos := lt_of_le_of_ne hp_nonneg hp_zero.symm
     rw [← zero_rpow_of_pos hp_pos]
@@ -911,7 +911,7 @@ theorem rpow_le_one {x : ℝ≥0∞} {z : ℝ} (hx : x ≤ 1) (hz : 0 ≤ z) : x
 
 theorem rpow_lt_one_of_one_lt_of_neg {x : ℝ≥0∞} {z : ℝ} (hx : 1 < x) (hz : z < 0) : x ^ z < 1 := by
   cases x
-  · simp [top_rpow_of_neg hz, zero_lt_one]
+  · simp [top_rpow_of_neg hz]
   · simp only [one_lt_coe_iff] at hx
     simp [← coe_rpow_of_ne_zero (ne_of_gt (lt_trans zero_lt_one hx)),
       NNReal.rpow_lt_one_of_one_lt_of_neg hx hz]

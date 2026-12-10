@@ -143,7 +143,7 @@ end Semifield
 section Nonempty
 variable [Nonempty α]
 
-@[simp] lemma dens_univ : dens (univ : Finset α) = 1 := by simp [dens, card_univ]
+@[simp] lemma dens_univ : dens (univ : Finset α) = 1 := by simp [dens]
 
 @[simp] lemma dens_eq_one : dens s = 1 ↔ s = univ := by
   simp [dens, div_eq_one_iff_eq, card_eq_iff_eq_univ]

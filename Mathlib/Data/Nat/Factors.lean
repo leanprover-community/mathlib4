@@ -214,7 +214,7 @@ theorem perm_primeFactorsList_mul_of_coprime {a b : ℕ} (hab : Coprime a b) :
 theorem primeFactorsList_sublist_right {n k : ℕ} (h : k ≠ 0) :
     n.primeFactorsList <+ (n * k).primeFactorsList := by
   rcases n with - | hn
-  · simp [zero_mul]
+  · simp
   apply sublist_of_subperm_of_pairwise _
     (primeFactorsList_sorted _).pairwise (primeFactorsList_sorted _).pairwise
   simp only [(perm_primeFactorsList_mul (Nat.succ_ne_zero _) h).subperm_left]

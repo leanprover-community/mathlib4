@@ -70,8 +70,8 @@ theorem IntervalIntegrable.ae_hasDerivAt_integral {f : ℝ → E} {a b : ℝ}
   wlog hab : a ≤ b
   · exact uIcc_comm b a ▸ this hf.symm (by linarith)
   rw [uIcc_of_le hab]
-  have h₁ : ∀ᵐ x, x ≠ a := by simp [ae_iff, measure_singleton]
-  have h₂ : ∀ᵐ x, x ≠ b := by simp [ae_iff, measure_singleton]
+  have h₁ : ∀ᵐ x, x ≠ a := by simp [ae_iff]
+  have h₂ : ∀ᵐ x, x ≠ b := by simp [ae_iff]
   let g (x : ℝ) := if x ∈ Ioc a b then f x else 0
   have hg : LocallyIntegrable g volume :=
     integrableOn_congr_fun (by grind [EqOn]) (by simp) |>.mpr hf.left

@@ -490,7 +490,7 @@ variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k 
 lemma asAlgebraHom_ofMulAction_smul_eq_mul (x y : k[G]) :
     (ofMulAction k G G).asAlgebraHom x y = x * y := by
   induction x using induction_on with
-  | of g => ext; simp [MonoidAlgebra.coeff_single_mul_apply]
+  | of g => ext; simp
   | add x y hx hy => simp [hx, hy, add_mul]
   | smul r x hx => simp [← hx]
 

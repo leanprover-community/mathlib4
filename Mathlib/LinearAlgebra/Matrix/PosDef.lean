@@ -597,7 +597,7 @@ theorem _root_.LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
   have aux (i j : n) (s t : R) : t * B (b i) (b j) * s = t * (s * B (b j) (b i)) := by
     grind [hB_symm.eq (b i) (b j)]
   refine ⟨fun h ↦ ⟨?_, fun v hv ↦ ?_⟩, fun h v hv ↦ ?_⟩
-  · simp [isHermitian_iff_isSymm, IsSymm.ext_iff, hB_symm.eq (b _) (b _)]
+  · simp [IsSymm.ext_iff, hB_symm.eq (b _) (b _)]
   · simpa [Finsupp.linearCombination_apply, map_finsuppSum, Finsupp.mul_sum, ← aux] using
       h _ (b.repr.symm.map_ne_zero_iff.mpr hv)
   · rw [B.toQuadraticMap_apply, ← b.linearCombination_repr (x := v)]

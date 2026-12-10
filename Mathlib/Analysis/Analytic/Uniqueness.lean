@@ -82,7 +82,7 @@ theorem Asymptotics.IsBigO.continuousMultilinearMap_apply_eq_zero {n : ℕ} {p :
       _ ≤ ‖k⁻¹ ^ n.succ‖ * (‖k‖ ^ n.succ * (‖k‖ * (c * ‖y‖ ^ (n.succ + 1)))) := by gcongr
       _ = ‖(k⁻¹ * k) ^ n.succ‖ * (‖k‖ * (c * ‖y‖ ^ (n.succ + 1))) := by
         rw [← mul_assoc]
-        simp [norm_mul, mul_pow]
+        simp [mul_pow]
       _ ≤ 0 + ε := by
         rw [inv_mul_cancel₀ (norm_pos_iff.mp k_pos)]
         simpa using! h₃.le

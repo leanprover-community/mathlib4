@@ -409,7 +409,7 @@ theorem ofCoeff_finsuppSum {k' G' : Type*} [AddCommMonoid k'] (f : G →₀ k)
 @[deprecated (since := "2026-07-06")] alias ofCoeff_sum := ofCoeff_finsuppSum
 
 @[simp] lemma sum_single (f : G →₀ k) : f.sum single = ofCoeff f :=
-  coeff_injective <| by simp [coeff_finsuppSum]
+  coeff_injective <| by simp
 
 lemma sum_coeff_single (f : SkewMonoidAlgebra k G) : f.coeff.sum single = f := by simp
 
@@ -451,7 +451,7 @@ theorem sum_sum_index {α β M N P : Type*} [AddCommMonoid M] [AddCommMonoid N] 
     (h_zero : ∀ (a : β), h a 0 = 0)
     (h_add : ∀ (a : β) (b₁ b₂ : N), h a (b₁ + b₂) = h a b₁ + h a b₂) :
     sum (sum f g) h = sum f fun a b ↦ sum (g a b) h := by
-  simp [sum_def, coeff_finsuppSum, Finsupp.sum_sum_index h_zero h_add]
+  simp [sum_def, Finsupp.sum_sum_index h_zero h_add]
 
 @[deprecated Finsupp.sum_mul +typeChanged (since := "2026-07-04")]
 theorem sum_mul {S : Type*} [NonUnitalNonAssocSemiring S] (b : S) (s : SkewMonoidAlgebra k G)
@@ -868,7 +868,7 @@ def comapDistribMulActionSelf [AddCommMonoid k] :
     simp [comapSMul_def, mapDomain]
   smul_add g f f' := by
     ext
-    simp [comapSMul_def, map_add]
+    simp [comapSMul_def]
 
 end DerivedInstances
 
@@ -883,7 +883,7 @@ variable [Mul G] [SMulZeroClass G k]
 theorem coeff_mul [DecidableEq G] (f g : SkewMonoidAlgebra k G) (x : G) :
     (f * g).coeff x = f.coeff.sum fun a₁ b₁ ↦ g.coeff.sum fun a₂ b₂ ↦
       if a₁ * a₂ = x then b₁ * a₁ • b₂ else 0 := by
-  simp [mul_def, coeff_finsuppSum, Finsupp.single_apply]
+  simp [mul_def, Finsupp.single_apply]
 
 theorem coeff_mul_antidiagonal_of_finset (f g : SkewMonoidAlgebra k G) (x : G)
     (s : Finset (G × G)) (hs : ∀ {p : G × G}, p ∈ s ↔ p.1 * p.2 = x) :
@@ -897,7 +897,7 @@ theorem coeff_mul_antidiagonal_of_finset (f g : SkewMonoidAlgebra k G) (x : G)
       f.coeff p.1 * p.1 • g.coeff p.2 := (Finset.sum_filter _ _).symm
     _ = ∑ p ∈ s.filter fun p : G × G ↦ p.1 ∈ f.support ∧ p.2 ∈ g.support,
       f.coeff p.1 * p.1 • g.coeff p.2 :=
-      (Finset.sum_congr (by ext; simp [Finset.mem_filter, Finset.mem_product, hs, and_comm])
+      (Finset.sum_congr (by ext; simp [hs, and_comm])
         fun _ _ ↦ rfl)
     _ = ∑ p ∈ s, f.coeff p.1 * p.1 • g.coeff p.2 :=
       Finset.sum_subset (Finset.filter_subset _ _) fun p hps hp ↦ by
@@ -972,7 +972,7 @@ theorem coeff_mul_single_one (f : SkewMonoidAlgebra k G) (r : k) (x : G) :
 
 theorem coeff_single_one_mul (f : SkewMonoidAlgebra k G) (r : k) (x : G) :
     (single (1 : G) r * f).coeff x = r * f.coeff x := by
-  simp [coeff_single_mul_aux, one_smul]
+  simp [coeff_single_mul_aux]
 
 end Monoid
 
@@ -1054,7 +1054,7 @@ and `single 1 b`, then they are equal. -/
 theorem ringHom_ext {f g : SkewMonoidAlgebra k G →+* k} (h₁ : ∀ b, f (single 1 b) = g (single 1 b))
     (h_of : ∀ a, f (single a 1) = g (single a 1)) : f = g :=
   have {a : G} {b₁ b₂ : k} : (single 1 b₁) * (single a b₂) = single a (b₁ * b₂) := by
-    simp [single_mul_single, one_mul, one_smul]
+    simp
   RingHom.toAddMonoidHom_injective <|
     addHom_ext fun a b ↦ by rw [← mul_one b, ← this, AddMonoidHom.coe_ofClass f,
       AddMonoidHom.coe_ofClass g, f.map_mul, g.map_mul, h₁, h_of]
@@ -1082,7 +1082,7 @@ theorem mapDomain_mul [MulSemiringAction α β] [MulSemiringAction α₂ β]
   | single a b =>
   induction y with
   | add p q hp hq => simp only [mul_add, map_add, hp, hq]
-  | single a' b' => simp [single_mul_single, mapDomain_single, map_mul, hf]
+  | single a' b' => simp [hf]
 
 /-- If f : G → H is a multiplicative homomorphism between two monoids and
   `∀ (a : G) (x : k), a • x = (f a) • x`, then `mapDomain f` is a ring homomorphism
@@ -1111,7 +1111,7 @@ def of : G →* SkewMonoidAlgebra k G where
 
 @[simp]
 lemma of_apply (a : G) : (of k G) a = single a 1 := by
-  simp [of, MonoidHom.coe_mk, OneHom.coe_mk]
+  simp [of]
 
 theorem smul_of (g : G) (r : k) : r • of k G g = single g r := by
   rw [of_apply, smul_single, smul_eq_mul, mul_one]
@@ -1170,7 +1170,7 @@ See also `lsingle` for the version as a linear map. -/
 def DistribMulActionHom.single [DistribMulAction R M] {α : Type*} (a : α) :
     M →+[R] SkewMonoidAlgebra M α where
   __ := singleAddHom a
-  map_smul' k m := by simp [singleAddHom, smul_single, MonoidHom.id_apply]
+  map_smul' k m := by simp [singleAddHom, smul_single]
 
 theorem distribMulActionHom_ext [DistribMulAction R M] [DistribMulAction R N] {α : Type*}
     {f g : SkewMonoidAlgebra M α →+[R] N}
@@ -1216,7 +1216,7 @@ theorem nonUnitalAlgHom_ext [DistribMulAction k A] {φ₁ φ₂ : SkewMonoidAlge
   apply distribMulActionHom_ext'
   intro a
   ext
-  simp [singleAddHom_apply, h]
+  simp [h]
 
 /-- See note [partially-applied ext lemmas]. -/
 @[ext high]
@@ -1250,12 +1250,12 @@ theorem coe_algebraMap [MulSemiringAction G A] [SMulCommClass G k A] :
 
 theorem single_eq_algebraMap_mul_of [MulSemiringAction G k] [SMulCommClass G k k] (a : G) (b : k) :
     single a b = algebraMap k (SkewMonoidAlgebra k G) b * of k G a := by
-  simp [coe_algebraMap, comp_apply, of_apply, single_mul_single, one_mul, smul_one, mul_one]
+  simp
 
 theorem single_algebraMap_eq_algebraMap_mul_of (a : G) (b : k) [MulSemiringAction G A]
     [SMulCommClass G k A] :
     single a (algebraMap k A b) = algebraMap k (SkewMonoidAlgebra A G) b * of A G a := by
-  simp [coe_algebraMap, comp_apply, of_apply, single_mul_single, one_mul, smul_one, mul_one]
+  simp
 
 /- Hypotheses needed for `k`-algebra homomorphism from `SkewMonoidAlgebra k G`-/
 variable [MulSemiringAction G k] [SMulCommClass G k k]

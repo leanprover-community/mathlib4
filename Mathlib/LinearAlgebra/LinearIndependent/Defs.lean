@@ -498,7 +498,7 @@ theorem LinearIndependent.repr_eq {l : ι →₀ R} {x : span R (range v)}
 theorem LinearIndependent.repr_eq_single (i) (x : span R (range v)) (hx : ↑x = v i) :
     hv.repr x = Finsupp.single i 1 := by
   apply hv.repr_eq
-  simp [Finsupp.linearCombination_single, hx]
+  simp [hx]
 
 theorem LinearIndependent.span_repr_eq [Nontrivial R] (x) :
     Span.repr R (Set.range v) x =

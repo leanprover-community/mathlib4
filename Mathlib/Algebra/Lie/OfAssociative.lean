@@ -79,7 +79,7 @@ abbrev LieRingModule.ofAssociativeModule : LieRingModule A M where
   bracket := (· • ·)
   add_lie := add_smul
   lie_add := smul_add
-  leibniz_lie := by simp [LieRing.of_associative_ring_bracket, sub_smul, mul_smul, sub_add_cancel]
+  leibniz_lie := by simp [LieRing.of_associative_ring_bracket, sub_smul, mul_smul]
 
 attribute [local instance] LieRingModule.ofAssociativeModule
 

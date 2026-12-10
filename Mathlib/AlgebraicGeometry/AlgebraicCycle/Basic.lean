@@ -129,7 +129,7 @@ lemma degree_eq_map_of_unique [Unique Y] (D : AlgebraicCycle X R)
   · simp [hD]
   by_cases hr : f.residueDegree x = 0
   · simp [hr, mapCoeff]
-  simp [mapCoeff, hw x hD hr, nsmul_eq_mul, (Nat.cast_commute _ (D x)).eq]
+  simp [mapCoeff, hw x hD hr, (Nat.cast_commute _ (D x)).eq]
 
 end pushforward
 

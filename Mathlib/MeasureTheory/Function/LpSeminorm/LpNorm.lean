@@ -68,7 +68,7 @@ lemma lpNorm_one_eq_integral_norm (hf : AEStronglyMeasurable f μ) :
 
 @[simp] lemma lpNorm_exponent_zero (f : α → E) : lpNorm f 0 μ = 0 := by
   by_cases hf : AEStronglyMeasurable f μ
-  · simp [lpNorm, hf, eLpNorm_exponent_zero]
+  · simp [lpNorm, hf]
   · simp [lpNorm, hf, eLpNorm_of_not_aestronglyMeasurable]
 
 @[simp] lemma lpNorm_measure_zero (f : α → E) : lpNorm f p (0 : Measure α) = 0 := by simp [lpNorm]

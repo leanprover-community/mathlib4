@@ -360,7 +360,7 @@ lemma reflection_reflectionPerm {i j : ι} :
 lemma reflection_dualMap_eq_coreflection :
     (P.reflection i).dualMap ∘ₗ P.toLinearMap.flip = P.toLinearMap.flip ∘ₗ P.coreflection i := by
   ext n m
-  simp [map_sub, coreflection_apply, reflection_apply, mul_comm (P.toLinearMap m (P.coroot i))]
+  simp [coreflection_apply, reflection_apply, mul_comm (P.toLinearMap m (P.coroot i))]
 
 lemma coroot_eq_coreflection_of_root_eq
     {i j k : ι} (hk : P.root k = P.reflection i (P.root j)) :
@@ -371,7 +371,7 @@ lemma coroot_eq_coreflection_of_root_eq
 lemma coroot'_reflectionPerm {i j : ι} :
     P.coroot' (P.reflectionPerm i j) = P.coroot' j ∘ₗ P.reflection i := by
   ext y
-  simp [coreflection_apply_coroot, reflection_apply, map_sub, mul_comm]
+  simp [coreflection_apply_coroot, reflection_apply, mul_comm]
 
 lemma coroot'_reflection {i j : ι} (y : M) :
     P.coroot' j (P.reflection i y) = P.coroot' (P.reflectionPerm i j) y :=

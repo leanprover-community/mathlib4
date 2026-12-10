@@ -43,9 +43,9 @@ theorem exists_notMem_mem_hom_path_path_of_notMem_mem {a b : V} (p : Path a b) (
       obtain ⟨u, hu_not_S, v, hv_S, e_uv, p₁, p₂, hp'⟩ :=
         ih p' S ha_not_in_S hc_in_S p'_len
       refine ⟨u, hu_not_S, v, hv_S, e_uv, p₁, p₂.comp e.toPath, ?_⟩
-      simp [hp', comp_toPath_eq_cons]
+      simp [hp']
     · refine ⟨c, hc_in_S, b, hb_in_S, e, p', Path.nil, ?_⟩
-      simp [comp_toPath_eq_cons]
+      simp
 
 theorem exists_mem_notMem_hom_path_path_of_notMem_mem {a b : V} (p : Path a b) (S : Set V)
     (ha_in_S : a ∈ S) (hb_not_in_S : b ∉ S) :

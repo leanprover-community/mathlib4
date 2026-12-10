@@ -173,7 +173,7 @@ theorem circulant_isSymm_iff [SubtractionMonoid n] {v : n → α} :
   rw [IsSymm, transpose_circulant, circulant_inj, funext_iff]
 
 theorem Fin.circulant_isSymm_iff : ∀ {n} {v : Fin n → α}, (circulant v).IsSymm ↔ ∀ i, v (-i) = v i
-  | 0 => by simp [IsSymm.ext_iff, IsEmpty.forall_iff]
+  | 0 => by simp [IsSymm.ext_iff]
   | _ + 1 => Matrix.circulant_isSymm_iff
 
 /-- If `circulant v` is symmetric, `∀ i j : I, v (- i) = v i`. -/

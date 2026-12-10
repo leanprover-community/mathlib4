@@ -66,7 +66,7 @@ theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ 
   · rintro ⟨y, rfl⟩
     have hy : y ≠ 0 := by
       rintro rfl
-      simp [mul_zero, ne_eq] at ha
+      simp at ha
     refine ⟨Units.mk0 y hy, ?_⟩; simp
 
 set_option backward.isDefEq.respectTransparency false in

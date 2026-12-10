@@ -146,7 +146,7 @@ def ofIso {X : D} {N : C} [MonObj N] (e₁ : M ≅ N) [IsMonHom e₁.hom]
     have : (αₗ N M X).inv ≫ (e₁.inv ▷ M) ⊵ₗ X ≫ (αₗ M M X).hom ≫ M ⊴ₗ smul =
         N ⊴ₗ γ ≫ e₁.inv ⊵ₗ X := by
       rw [← actionHomLeft_action_assoc, action_exchange]
-    simp [tensorHom_def', actionHom_def', mul_smul_assoc, reassoc_of% this]
+    simp [tensorHom_def', actionHom_def', reassoc_of% this]
 
 section SelfAction
 

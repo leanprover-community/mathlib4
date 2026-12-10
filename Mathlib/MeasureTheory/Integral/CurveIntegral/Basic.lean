@@ -216,7 +216,7 @@ theorem curveIntegrable_symm : CurveIntegrable ω γ.symm ↔ CurveIntegrable ω
 @[simp]
 theorem curveIntegral_symm (ω : E → E →L[𝕜] F) (γ : Path a b) :
     ∫ᶜ x in γ.symm, ω x = -∫ᶜ x in γ, ω x := by
-  simp [curveIntegral, curveIntegralFun_symm]
+  simp [curveIntegral]
 
 theorem curveIntegralFun_trans_of_lt_half (ω : E → E →L[𝕜] F) (γab : Path a b) (γbc : Path b c)
     (ht : t < 1 / 2) :
@@ -477,7 +477,7 @@ theorem curveIntegrable_smul_iff : CurveIntegrable (c • ω) γ ↔ c = 0 ∨ C
 @[simp]
 theorem curveIntegral_smul : curveIntegral (c • ω) γ = c • curveIntegral ω γ := by
   let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
-  simp [curveIntegral_def, intervalIntegral.integral_smul]
+  simp [curveIntegral_def]
 
 @[simp]
 theorem curveIntegral_fun_smul : ∫ᶜ x in γ, c • ω x = c • ∫ᶜ x in γ, ω x := curveIntegral_smul

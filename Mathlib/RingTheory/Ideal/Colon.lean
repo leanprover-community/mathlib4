@@ -48,7 +48,7 @@ theorem mem_colon {r} : r ∈ N.colon S ↔ ∀ s ∈ S, r • s ∈ N := Set.sm
 
 @[simp]
 theorem mem_colon_singleton {x : M} {r : R} : r ∈ N.colon {x} ↔ r • x ∈ N := by
-  simp [mem_colon, forall_eq]
+  simp [mem_colon]
 
 instance (priority := low) (P : Submodule R M) : (N.colon (P : Set M)).IsTwoSided where
   mul_mem_of_left {r} s hr p hp := by

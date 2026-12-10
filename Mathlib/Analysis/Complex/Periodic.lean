@@ -86,7 +86,7 @@ theorem norm_qParam_lt_one (hh : 0 < h) {z : ℂ} (hz : 0 < im z) : ‖𝕢 h z�
   simpa using (norm_qParam_lt_iff hh 0 z).mpr hz
 
 lemma qParam_ne_zero (z : ℂ) : 𝕢 h z ≠ 0 := by
-  simp [qParam, exp_ne_zero]
+  simp [qParam]
 
 @[fun_prop]
 lemma continuous_qParam : Continuous (𝕢 h) := by

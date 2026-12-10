@@ -46,7 +46,7 @@ def spanSubmonoid (S : Submonoid R) : Submonoid (Ideal R) where
 theorem mem_spanSubmonoid_iff (S : Submonoid R) {I : Ideal R} :
     I ∈ spanSubmonoid S ↔ ∃ x : S, I = span {(x : R)} := by
   rw [spanSubmonoid, ← Submonoid.mem_carrier]
-  simp [Set.mem_range, eq_comm]
+  simp [eq_comm]
 
 theorem span_singleton_mem_spanSubmonoid {S : Submonoid R} {a : R} (ha : a ∈ S) :
     span {a} ∈ spanSubmonoid S := ⟨⟨a, ha⟩, rfl⟩

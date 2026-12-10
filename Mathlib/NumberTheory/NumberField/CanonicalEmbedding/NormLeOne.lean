@@ -564,7 +564,7 @@ theorem prod_deriv_expMap_single (x : realSpace K) :
   · simp_rw [← prod_expMapBasis_pow, prod_eq_prod_mul_prod, expMapBasis_apply, expMap_apply,
       mult_isReal, mult_isComplex, pow_one, Finset.prod_pow, pow_two, mul_assoc, mul_inv_cancel₀
       (Finset.prod_ne_zero_iff.mpr <| fun _ _ ↦ Real.exp_ne_zero _), mul_one]
-  · simp [prod_eq_prod_mul_prod, mult_isReal, mult_isComplex]
+  · simp [prod_eq_prod_mul_prod]
 
 variable (K)
 

@@ -617,7 +617,7 @@ theorem lieModule_lcs_map_le (k : ℕ) :
     (lowerCentralSeries R L M k : Submodule R M).map g ≤ lowerCentralSeries R L₂ M₂ k := by
   induction k with
   | zero =>
-    simp [Submodule.map_top]
+    simp
   | succ k ih =>
     rw [lowerCentralSeries_succ, LieSubmodule.lieIdeal_oper_eq_linear_span', Submodule.map_span,
       Submodule.span_le]

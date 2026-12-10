@@ -460,8 +460,8 @@ def tensorIso {X Y X' Y' : C} (f : X ≅ Y)
     (g : X' ≅ Y') : X ⊗ X' ≅ Y ⊗ Y' where
   hom := f.hom ⊗ₘ g.hom
   inv := f.inv ⊗ₘ g.inv
-  hom_inv_id := by simp [Iso.hom_inv_id, Iso.hom_inv_id]
-  inv_hom_id := by simp [Iso.inv_hom_id, Iso.inv_hom_id]
+  hom_inv_id := by simp
+  inv_hom_id := by simp
 
 /-- Notation for `tensorIso`, the tensor product of isomorphisms -/
 scoped infixr:70 " ⊗ᵢ " => tensorIso

@@ -1092,7 +1092,7 @@ theorem HasFPowerSeriesOnBall.sum (h : HasFPowerSeriesOnBall f p x r) {y : E}
 protected theorem FormalMultilinearSeries.continuousOn [CompleteSpace F] :
     ContinuousOn p.sum (Metric.eball 0 p.radius) := by
   rcases eq_zero_or_pos p.radius with h | h
-  · simp [h, continuousOn_empty]
+  · simp [h]
   · exact (p.hasFPowerSeriesOnBall h).continuousOn
 
 end

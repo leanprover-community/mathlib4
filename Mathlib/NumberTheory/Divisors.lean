@@ -328,7 +328,7 @@ theorem divisorsAntidiagonal_zero : divisorsAntidiagonal 0 = ∅ := by
 @[simp]
 theorem divisorsAntidiagonal_one : divisorsAntidiagonal 1 = {(1, 1)} := by
   ext
-  simp [mul_eq_one, Prod.ext_iff]
+  simp [Prod.ext_iff]
 
 @[simp high]
 theorem swap_mem_divisorsAntidiagonal {x : ℕ × ℕ} :
@@ -590,7 +590,7 @@ theorem antidiagonal_map_subset_divisorsAntidiagonal_pow {q : ℕ} (hq : 1 < q) 
     (Finset.antidiagonal k).map (.prodMap ι ι) ⊆ (q ^ k).divisorsAntidiagonal := by
   intro k hk
   obtain ⟨i, hi, rfl⟩ := Finset.mem_map.mp hk
-  simp [Nat.mem_divisorsAntidiagonal, ← Finset.mem_antidiagonal.mp hi, pow_add, ne_zero_of_lt hq]
+  simp [← Finset.mem_antidiagonal.mp hi, pow_add, ne_zero_of_lt hq]
 
 end Nat
 
@@ -722,17 +722,17 @@ lemma neg_mem_divisorsAntidiag : -xy ∈ z.divisorsAntidiag ↔ xy ∈ z.divisor
 @[simp]
 lemma map_prodComm_divisorsAntidiag :
     z.divisorsAntidiag.map (Equiv.prodComm _ _).toEmbedding = z.divisorsAntidiag := by
-  ext; simp [mem_divisorsAntidiag]
+  ext; simp
 
 @[simp]
 lemma map_neg_divisorsAntidiag :
     z.divisorsAntidiag.map (Equiv.neg _).toEmbedding = z.divisorsAntidiag := by
-  ext; simp [mem_divisorsAntidiag, mul_comm]
+  ext; simp [mul_comm]
 
 lemma divisorsAntidiag_neg :
     (-z).divisorsAntidiag =
       z.divisorsAntidiag.map (.prodMap (.refl _) (Equiv.neg _).toEmbedding) := by
-  ext; simp [mem_divisorsAntidiag, Prod.ext_iff, neg_eq_iff_eq_neg]
+  ext; simp [Prod.ext_iff, neg_eq_iff_eq_neg]
 
 lemma divisorsAntidiag_natCast (n : ℕ) :
     divisorsAntidiag n =

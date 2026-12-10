@@ -533,7 +533,7 @@ theorem average_eq_integral_normalize {E : Type*} [NormedAddCommGroup E] [Normed
     average (μ : Measure Ω) f = ∫ ω, f ω ∂(μ.normalize : Measure Ω) := by
   rw [μ.toMeasure_normalize_eq_of_ne_zero nonzero, average]
   congr
-  simp [ENNReal.coe_inv (μ.mass_ne_zero_iff.mpr nonzero), ennreal_mass]
+  simp [ENNReal.coe_inv (μ.mass_ne_zero_iff.mpr nonzero)]
 
 variable [TopologicalSpace Ω]
 

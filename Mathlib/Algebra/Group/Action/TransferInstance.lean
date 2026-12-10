@@ -52,7 +52,7 @@ protected lemma isScalarTower (e : α ≃ β) [IsScalarTower M N β] :
     IsScalarTower M N α :=
   letI := e.smul M
   letI := e.smul N
-  { smul_assoc := by simp [smul_def, smul_assoc] }
+  { smul_assoc := by simp [smul_def] }
 
 variable (M) [SMul M β] [SMul Mᵐᵒᵖ β] in
 /-- Transfer `IsCentralScalar` across an `Equiv` -/
@@ -63,7 +63,7 @@ protected lemma isCentralScalar (e : α ≃ β) [IsCentralScalar M β] :
     IsCentralScalar M α :=
   letI := e.smul M
   letI := e.smul Mᵐᵒᵖ
-  { op_smul_eq_smul := by simp [smul_def, op_smul_eq_smul] }
+  { op_smul_eq_smul := by simp [smul_def] }
 
 variable (M) [Monoid M] [Monoid O] in
 /-- Transfer `MulDistribMulAction` across an `Equiv` -/

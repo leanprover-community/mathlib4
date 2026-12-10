@@ -68,7 +68,7 @@ def sigPos : ℕ := max' {r ∈ Iic (Module.finrank R M) |
     simp only [mem_filter, mem_Iic]
     refine ⟨?_, ⟨⊥, rfl, fun x hx' ↦ (hx' <| Subsingleton.elim x 0).elim⟩⟩
     nontriviality R
-    simp [finrank_bot]⟩
+    simp⟩
 
 lemma sigPos_le_finrank : sigPos Q ≤ Module.finrank R M := by
   classical

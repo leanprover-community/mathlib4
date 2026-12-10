@@ -219,7 +219,7 @@ noncomputable def maxFoelner : Filter (Set X) :=
 variable (l F) in
 @[to_additive isAddFoelner_iff_tendsto]
 theorem isFoelner_iff_tendsto : IsFoelner G μ l F ↔ Tendsto F l (maxFoelner G μ) := by
-  simp [maxFoelner, tendsto_inf, tendsto_iInf, isFoelner_iff, Function.comp_def, and_assoc]
+  simp [maxFoelner, tendsto_inf, isFoelner_iff, Function.comp_def, and_assoc]
 
 variable (G μ) in
 @[to_additive isAddFoelner_maxAddFoelner]

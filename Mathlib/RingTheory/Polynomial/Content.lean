@@ -142,13 +142,13 @@ theorem content_C_mul {R} [CommRing R] [StrongNormalizedGCDMonoid R] (r : R) (p 
     (C r * p).content = normalize r * p.content := by
   by_cases h0 : r = 0; · simp [h0]
   rw [content, content, ← Finset.gcd_mul_left]
-  refine congr (congr rfl ?_) ?_ <;> ext <;> simp [h0, mem_support_iff]
+  refine congr (congr rfl ?_) ?_ <;> ext <;> simp [h0]
 
 theorem associated_content_C_mul (r : R) (p : R[X]) :
     Associated (C r * p).content (r * p.content) := by
   by_cases h0 : r = 0; · simp [h0]
   refine .trans (.of_eq ?_) (Finset.gcd_mul_left' _ _ _)
-  rw [content]; refine congr (congr rfl ?_) ?_ <;> ext <;> simp [h0, mem_support_iff]
+  rw [content]; refine congr (congr rfl ?_) ?_ <;> ext <;> simp [h0]
 
 -- `simp`-normal form is `normUnit_content`
 theorem normalize_content {p : R[X]} : normalize p.content = p.content :=

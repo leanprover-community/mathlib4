@@ -250,7 +250,7 @@ instance categoryFree : Category (Free R C) where
     (f.sum (fun f' s => g.sum (fun g' t => Finsupp.single (f' ≫ g') (s * t))) : (X ⟶ Z) →₀ R)
   assoc {W X Y Z} f g h := by
     -- This imitates the proof of associativity for `MonoidAlgebra`.
-    simp [sum_sum_index, add_mul, mul_add, Category.assoc, mul_assoc]
+    simp [sum_sum_index, add_mul, mul_add, mul_assoc]
 
 namespace Free
 

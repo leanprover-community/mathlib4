@@ -833,7 +833,7 @@ theorem smulLeftCLM_sub {g₁ g₂ : E → 𝕜} (hg₁ : ContDiff ℝ n g₁)
 theorem smulLeftCLM_neg {g : E → 𝕜} (hg : ContDiff ℝ n g) :
     smulLeftCLM Ω F₁ n (-g) = -smulLeftCLM Ω F₁ n g := by
   ext f x
-  simp [Pi.neg_def, hg, hg.neg, neg_smul]
+  simp [Pi.neg_def, hg, hg.neg]
 
 end smul
 

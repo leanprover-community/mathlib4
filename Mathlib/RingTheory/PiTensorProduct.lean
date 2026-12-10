@@ -96,7 +96,7 @@ variable [∀ i, Module R (A i)] [∀ i, SMulCommClass R (A i) (A i)] [∀ i, Is
 protected lemma one_mul (x : ⨂[R] i, A i) : mul (tprod R 1) x = x := by
   induction x using PiTensorProduct.induction_on with
   | smul_tprod => simp
-  | add _ _ h1 h2 => simp [map_add, h1, h2]
+  | add _ _ h1 h2 => simp [h1, h2]
 
 protected lemma mul_one (x : ⨂[R] i, A i) : mul x (tprod R 1) = x := by
   induction x using PiTensorProduct.induction_on with

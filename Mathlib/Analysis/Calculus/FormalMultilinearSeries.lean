@@ -419,7 +419,7 @@ lemma compContinuousLinearMap_zero [NontriviallyNormedField 𝕜]
     congr
     apply Subsingleton.allEq
   | succ =>
-    simp [FunLike.coe_zero]
+    simp
 
 end Const
 

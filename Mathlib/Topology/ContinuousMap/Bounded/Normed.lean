@@ -63,7 +63,7 @@ theorem norm_eq_zero_of_empty [IsEmpty α] : ‖f‖ = 0 :=
 
 theorem norm_coe_le_norm (x : α) : ‖f x‖ ≤ ‖f‖ :=
   calc
-    ‖f x‖ = dist (f x) ((0 : α →ᵇ β) x) := by simp [dist_zero_right]
+    ‖f x‖ = dist (f x) ((0 : α →ᵇ β) x) := by simp
     _ ≤ ‖f‖ := dist_coe_le_dist _
 
 lemma neg_norm_le_apply (f : α →ᵇ ℝ) (x : α) :

@@ -93,7 +93,7 @@ def restrict (f : X.PartialMap Y) (U : X.Opens)
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma restrict_id (f : X.PartialMap Y) : f.restrict f.domain f.dense_domain le_rfl = f := by
-  ext1 <;> simp [restrict_domain]
+  ext1 <;> simp
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma restrict_id_hom (f : X.PartialMap Y) :
@@ -107,7 +107,7 @@ lemma restrict_restrict (f : X.PartialMap Y)
     (U : X.Opens) (hU : Dense (U : Set X)) (hU' : U ≤ f.domain)
     (V : X.Opens) (hV : Dense (V : Set X)) (hV' : V ≤ U) :
     (f.restrict U hU hU').restrict V hV hV' = f.restrict V hV (hV'.trans hU') := by
-  ext1 <;> simp [restrict_domain]
+  ext1 <;> simp
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

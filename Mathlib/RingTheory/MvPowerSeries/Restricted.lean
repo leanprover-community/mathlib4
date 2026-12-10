@@ -357,15 +357,15 @@ lemma val_toRestricted (p : MvPolynomial σ R) : (toRestricted c p).val = (p : M
 @[simp]
 lemma toRestricted_monomial (n : σ →₀ ℕ) (a : R) :
     toRestricted c (monomial n a) = MvPowerSeries.Restricted.monomial c n a :=
-  MvPowerSeries.Restricted.ext (by simp [coe_monomial])
+  MvPowerSeries.Restricted.ext (by simp)
 
 @[simp]
 lemma toRestricted_X (s : σ) : toRestricted c (X s) = MvPowerSeries.Restricted.X R c s :=
-  MvPowerSeries.Restricted.ext (by simp [coe_X])
+  MvPowerSeries.Restricted.ext (by simp)
 
 @[simp]
 lemma toRestricted_C (a : R) : toRestricted c (C a) = MvPowerSeries.Restricted.C c a :=
-  MvPowerSeries.Restricted.ext (by simp [coe_C])
+  MvPowerSeries.Restricted.ext (by simp)
 
 lemma toRestricted_injective : Function.Injective (toRestricted (R := R) c) :=
   fun _ _ h ↦ coe_injective σ R (congrArg Subtype.val h)

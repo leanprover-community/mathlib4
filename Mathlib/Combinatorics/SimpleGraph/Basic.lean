@@ -714,7 +714,7 @@ theorem fromEdgeSet_inter (s t : Set (Sym2 V)) :
 theorem fromEdgeSet_union (s t : Set (Sym2 V)) :
     fromEdgeSet (s ∪ t) = fromEdgeSet s ⊔ fromEdgeSet t := by
   ext v w
-  simp [Set.mem_union, or_and_right]
+  simp [or_and_right]
 
 theorem fromEdgeSet_sUnion {s : Set (Set (Sym2 V))} :
     fromEdgeSet (⋃₀ s) = sSup (fromEdgeSet '' s) := by
@@ -970,7 +970,7 @@ theorem disjoint_commonNeighbors :
 theorem commonNeighbors_top_eq {v w : V} :
     (⊤ : SimpleGraph V).commonNeighbors v w = Set.univ \ {v, w} := by
   ext u
-  simp [commonNeighbors, eq_comm, not_or]
+  simp [commonNeighbors, eq_comm]
 
 @[simp]
 theorem commonNeighbors_bot_eq : commonNeighbors ⊥ u v = ∅ := by

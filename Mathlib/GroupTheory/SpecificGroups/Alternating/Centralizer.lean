@@ -271,7 +271,7 @@ theorem alternatingGroup.commutator_perm_le :
   simp only [commutator_eq_closure, closure_le, Set.subset_def, mem_commutatorSet_iff,
     SetLike.mem_coe, mem_alternatingGroup, forall_exists_index]
   rintro _ p q rfl
-  simp [map_commutatorElement, commutatorElement_eq_one_iff_commute, Commute.all]
+  simp [commutatorElement_eq_one_iff_commute, Commute.all]
 
 /-- If `n ≥ 5`, then the alternating group on `n` letters is perfect -/
 theorem commutator_alternatingGroup_eq_top (h5 : 5 ≤ Nat.card α) :

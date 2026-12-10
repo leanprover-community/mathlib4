@@ -151,7 +151,7 @@ Circle integrability of the term `logCounting f · R` that appears in Cartan's f
 theorem circleIntegrable_logCounting (h : Meromorphic f) :
     CircleIntegrable (logCounting f · R) 0 1 := by
   by_cases hR : R = 0
-  · simp [hR, ValueDistribution.logCounting_eval_zero]
+  · simp [hR]
   convert circleIntegrable_circleAverage_log_norm_sub h |>.add
     (circleIntegrable_const (logCounting f ⊤ R) 0 1) |>.sub
     circleIntegrable_log_meromorphicTrailingCoeffAt

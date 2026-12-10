@@ -37,7 +37,7 @@ lemma cfcₙ_im_id (a : A) (ha : IsStarNormal a := by cfc_tac) :
   suffices cfcₙ (fun z : ℂ ↦ re z + I * im z) a = ℜ a + I • ℑ a by
     rw [cfcₙ_add .., cfcₙ_const_mul .., cfcₙ_re_id a] at this
     simpa
-  simp [mul_comm I, re_add_im, cfcₙ_id' .., realPart_add_I_smul_imaginaryPart]
+  simp [mul_comm I, cfcₙ_id' .., realPart_add_I_smul_imaginaryPart]
 
 lemma quasispectrum_realPart (a : A) (ha : IsStarNormal a := by cfc_tac) :
     quasispectrum ℂ (ℜ a : A) = (fun x ↦ (re x : ℂ)) '' (quasispectrum ℂ a) := by
@@ -119,7 +119,7 @@ lemma cfc_im_id (a : A) (hp : IsStarNormal a := by cfc_tac) :
   suffices cfc (fun z : ℂ ↦ re z + I * im z) a = ℜ a + I • ℑ a by
     rw [cfc_add .., cfc_const_mul .., cfc_re_id a] at this
     simpa
-  simp [mul_comm I, re_add_im, cfc_id' .., realPart_add_I_smul_imaginaryPart]
+  simp [mul_comm I, cfc_id' .., realPart_add_I_smul_imaginaryPart]
 
 lemma spectrum_realPart (a : A) (ha : IsStarNormal a := by cfc_tac) :
     spectrum ℂ (ℜ a : A) = (fun x ↦ (re x : ℂ)) '' (spectrum ℂ a) := by

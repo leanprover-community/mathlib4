@@ -42,10 +42,10 @@ lemma supportDim_ne_bot_of_nontrivial [Nontrivial M] : supportDim R M ≠ ⊥ :=
   simp [supportDim]
 
 lemma supportDim_eq_bot_iff_subsingleton : supportDim R M = ⊥ ↔ Subsingleton M := by
-  simp [supportDim, krullDim_eq_bot_iff, support_eq_empty_iff]
+  simp [supportDim, support_eq_empty_iff]
 
 lemma supportDim_ne_bot_iff_nontrivial : supportDim R M ≠ ⊥ ↔ Nontrivial M := by
-  simp [supportDim, krullDim_eq_bot_iff, support_eq_empty_iff, not_subsingleton_iff_nontrivial]
+  simp [supportDim, support_eq_empty_iff, not_subsingleton_iff_nontrivial]
 
 lemma supportDim_eq_ringKrullDim_quotient_annihilator [Module.Finite R M] :
     supportDim R M = ringKrullDim (R ⧸ annihilator R M) := by

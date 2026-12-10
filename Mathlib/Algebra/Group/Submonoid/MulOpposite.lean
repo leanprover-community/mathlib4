@@ -214,7 +214,7 @@ variable [CommMonoid M]
   /-- Bijection between an additive submonoid and its opposite as an additive equivalence. -/]
 def mulEquivOp (S : Submonoid M) : S ≃* S.op where
   toEquiv := S.equivOp
-  map_mul' x y := by ext; simp [MulOpposite.op_mul, mul_comm]
+  map_mul' x y := by ext; simp [mul_comm]
 
 end CommMonoid
 

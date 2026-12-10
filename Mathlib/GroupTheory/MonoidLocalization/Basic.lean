@@ -270,7 +270,7 @@ theorem mk_pow (n : ℕ) (a : M) (b : S) : mk a b ^ n = mk (a ^ n) (b ^ n) :=
 theorem mk_prod {ι} (t : Finset ι) (f : ι → M) (s : ι → S) :
     ∏ i ∈ t, mk (f i) (s i) = mk (∏ i ∈ t, f i) (∏ i ∈ t, s i) := by
   classical
-  induction t using Finset.induction_on <;> simp [mk_one, Finset.prod_insert, *, mk_mul]
+  induction t using Finset.induction_on <;> simp [mk_one, *, mk_mul]
 
 @[to_additive (attr := simp)]
 theorem ndrec_mk {p : Localization S → Sort u} (f : ∀ (a : M) (b : S), p (mk a b)) (H) (a : M)

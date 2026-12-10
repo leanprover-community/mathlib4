@@ -453,13 +453,13 @@ noncomputable def iteratedFDerivLM (i : ℕ) :
     split_ifs with hi
     · have hi' : (i : ℕ∞ω) ≤ n := mod_cast (le_of_add_le_right hi)
       ext
-      simp [iteratedFDeriv_add (f.contDiff.of_le hi') (g.contDiff.of_le hi'), FunLike.coe_add]
+      simp [iteratedFDeriv_add (f.contDiff.of_le hi') (g.contDiff.of_le hi')]
     · simp
   map_smul' c f := by
     split_ifs with hi
     · have hi' : (i : ℕ∞ω) ≤ n := mod_cast (le_of_add_le_right hi)
       ext
-      simp [iteratedFDeriv_const_smul_apply (f.contDiff.of_le hi').contDiffAt, FunLike.coe_smul]
+      simp [iteratedFDeriv_const_smul_apply (f.contDiff.of_le hi').contDiffAt]
     · simp
 
 @[simp]
@@ -620,7 +620,7 @@ theorem continuous_iff_comp_order_le {X : Type*} [TopologicalSpace X] (φ : X �
   by_cases hin : i ≤ n <;> simp only [hin, true_imp_iff, false_imp_iff, iff_true]
   refine continuous_zero.congr fun x ↦ ?_
   ext t : 1
-  simp [hin, structureMapCLM_apply]
+  simp [hin]
 
 variable (E F n K)
 

@@ -137,7 +137,7 @@ nonrec theorem sum_bernoulli (n : ℕ) :
   refine sum_eq_zero ?_
   intro x hx
   have hx1 : n + 1 - x ≠ 1 := by grind
-  simp [_root_.sum_bernoulli, hx1]
+  simp [hx1]
 
 /-- Another version of `Polynomial.sum_bernoulli`. -/
 theorem bernoulli_eq_sub_sum (n : ℕ) :
@@ -196,7 +196,7 @@ theorem bernoulli_comp_one_add_X (n : ℕ) :
       rw [← sum_range_succ _ (d + 1)]; simp [sum_range_succ']
     _ = ∑ i ∈ range (d + 1), (d + 2).choose i • i • X ^ (i - 1) +
           ((d + 2) * (d + 1)) • X ^ (d + 1 - 1) := by
-      simp [choose_succ_self_right, add_assoc, mul_assoc]
+      simp [add_assoc, mul_assoc]
 
 theorem bernoulli_eval_one_add (n : ℕ) (x : ℚ) :
     (bernoulli n).eval (1 + x) = (bernoulli n).eval x + n * x ^ (n - 1) := by

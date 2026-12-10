@@ -53,7 +53,7 @@ theorem flag_le_iff (b : Basis (Fin n) R M) {k p} :
 
 theorem flag_succ (b : Basis (Fin n) R M) (k : Fin n) :
     b.flag k.succ = R ∙ b k ⊔ b.flag k.castSucc := by
-  simp [flag, Fin.castSucc_lt_castSucc_iff, le_iff_eq_or_lt, ofPred_or, span_insert]
+  simp [flag, le_iff_eq_or_lt, ofPred_or, span_insert]
 
 /-- `flag` commutes with `Basis.map`. -/
 theorem flag_map {M₂ : Type*} [AddCommMonoid M₂] [Module R M₂]
@@ -98,7 +98,7 @@ theorem span_singleton_le_mkFinCons_flag_succ {v : M} {W : Submodule R M}
     R ∙ v ≤ (Basis.mkFinCons v bW hli hsp).flag k.succ := by
   rw [Submodule.span_singleton_le_iff_mem]
   convert (Basis.mkFinCons v bW hli hsp).self_mem_flag (i := 0) (k := k.succ) ?_
-  · simp [coe_mkFinCons, Fin.cons_zero]
+  · simp
   · simp
 
 /-- The image of a flag under `Submodule.subtype` lies in the successor flag of
@@ -110,7 +110,7 @@ theorem map_flag_le_mkFinCons_flag_succ {v : M} {W : Submodule R M}
   exact bW.flag_le_iff.2 fun i hi => by
     convert (Basis.mkFinCons v bW hli hsp).self_mem_flag (i := i.succ) (k := k.succ)
       (Fin.succ_lt_succ_iff.mpr hi) using 1
-    simp [coe_mkFinCons, Fin.cons_succ]
+    simp
 
 end Ring
 
@@ -121,7 +121,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
 @[simp]
 theorem flag_le_ker_coord_iff [Nontrivial R] (b : Basis (Fin n) R M) {k : Fin (n + 1)} {l : Fin n} :
     b.flag k ≤ LinearMap.ker (b.coord l) ↔ k ≤ l.castSucc := by
-  simp [flag_le_iff, Finsupp.single_apply_eq_zero, imp_false, imp_not_comm]
+  simp [flag_le_iff, Finsupp.single_apply_eq_zero, imp_not_comm]
 
 theorem flag_le_ker_coord (b : Basis (Fin n) R M) {k : Fin (n + 1)} {l : Fin n}
     (h : k ≤ l.castSucc) : b.flag k ≤ LinearMap.ker (b.coord l) := by

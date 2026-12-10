@@ -106,7 +106,7 @@ theorem structure_simpleGraphOfStructure [S : Language.graph.Structure V] [V ⊨
       rw [iff_eq_eq]
       change RelMap adj ![xs 0, xs 1] = _
       refine congr rfl (funext ?_)
-      simp [Fin.forall_fin_two]
+      simp
 
 theorem Theory.simpleGraph_isSatisfiable : Theory.IsSatisfiable Theory.simpleGraph :=
   ⟨@Theory.ModelType.of _ _ Unit (SimpleGraph.structure ⊥) _ _⟩

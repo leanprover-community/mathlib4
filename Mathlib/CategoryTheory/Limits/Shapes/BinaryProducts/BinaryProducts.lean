@@ -74,8 +74,8 @@ def prodIsProd (X Y : C) [HasBinaryProduct X Y] :
     IsLimit (BinaryFan.mk (prod.fst : X ⨯ Y ⟶ X) prod.snd) :=
   (limit.isLimit _).ofIsoLimit (Cone.ext (Iso.refl _) (fun ⟨u⟩ => by
     cases u
-    · simp [Category.id_comp]
-    · simp [Category.id_comp]
+    · simp
+    · simp
   ))
 
 @[to_dual (attr := ext 1100)]

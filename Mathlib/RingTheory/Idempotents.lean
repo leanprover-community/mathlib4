@@ -140,7 +140,7 @@ lemma CompleteOrthogonalIdempotents.iff_ortho_complete :
 
 lemma CompleteOrthogonalIdempotents.pair_iff'ₛ {x y : R} :
     CompleteOrthogonalIdempotents ![x, y] ↔ x * y = 0 ∧ y * x = 0 ∧ x + y = 1 := by
-  simp [iff_ortho_complete, Pairwise, Fin.forall_fin_two, and_assoc]
+  simp [iff_ortho_complete, Pairwise, and_assoc]
 
 lemma CompleteOrthogonalIdempotents.pair_iffₛ {R} [CommSemiring R] {x y : R} :
     CompleteOrthogonalIdempotents ![x, y] ↔ x * y = 0 ∧ x + y = 1 := by
@@ -216,7 +216,7 @@ theorem exists_isIdempotentElem_mul_eq_zero_of_ker_isNilpotent_aux
   have ha : f a = f e₁ := by rw [map_sub, map_mul, he₁e₂, sub_zero]
   have ha' : a * e₂ = 0 := by rw [sub_mul, mul_assoc, he₂.eq, sub_self]
   have hx' : a - a ^ 2 ∈ RingHom.ker f := by
-    simp [RingHom.mem_ker, pow_two, ha, he₁.eq]
+    simp [pow_two, ha, he₁.eq]
   obtain ⟨n, hn⟩ := h _ hx'
   refine ⟨_, isIdempotentElem_one_sub_one_sub_pow_pow _ _ hn, ?_, ?_⟩
   · rcases n with - | n

@@ -126,7 +126,7 @@ lemma exists_one_add_mul_pow_prime_eq
       _ = p * u * (v * (a * x ^ 2 * ((u * x) ^ (i - 2) * (p.choose i / p : ℕ)))) := by
         rw [ha]; ring
   · calc
-      (u * x) ^ p * (p.choose p) = u ^ p * x ^ p := by simp [Nat.choose_self, mul_pow]
+      (u * x) ^ p * (p.choose p) = u ^ p * x ^ p := by simp [mul_pow]
     _ = p * u * v * b * x ^ p := by rw [hb]
     _ = p * u * (v * (b * x ^ p)) := by ring_nf
 

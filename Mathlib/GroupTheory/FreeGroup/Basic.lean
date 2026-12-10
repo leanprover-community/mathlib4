@@ -524,7 +524,7 @@ theorem invRev_length : (invRev L₁).length = L₁.length := by simp [invRev]
 
 @[to_additive (attr := simp)]
 theorem invRev_invRev : invRev (invRev L₁) = L₁ := by
-  simp [invRev, List.map_reverse, Function.comp_def]
+  simp [invRev, Function.comp_def]
 
 @[to_additive (attr := simp)]
 theorem invRev_empty : invRev ([] : List (α × Bool)) = [] :=
@@ -658,7 +658,7 @@ def Lift.aux : List (α × Bool) → β := fun L =>
 
 @[to_additive]
 theorem Red.Step.lift {f : α → β} (H : Red.Step L₁ L₂) : Lift.aux f L₁ = Lift.aux f L₂ := by
-  obtain @⟨_, _, _, b⟩ := H; cases b <;> simp [Lift.aux, List.prod_append]
+  obtain @⟨_, _, _, b⟩ := H; cases b <;> simp [Lift.aux]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If `β` is a group, then any function from `α` to `β` extends uniquely to a group homomorphism
@@ -669,7 +669,7 @@ from the free group over `α` to `β` -/
 def lift : (α → β) ≃ (FreeGroup α →* β) where
   toFun f :=
     MonoidHom.mk' (Quot.lift (Lift.aux f) fun _ _ => Red.Step.lift) <| by
-      rintro ⟨L₁⟩ ⟨L₂⟩; simp [Lift.aux, List.prod_append]
+      rintro ⟨L₁⟩ ⟨L₂⟩; simp [Lift.aux]
   invFun g := g ∘ of
   left_inv f := by ext; simp [of, Lift.aux]
   right_inv g := by ext; simp [of, Lift.aux]

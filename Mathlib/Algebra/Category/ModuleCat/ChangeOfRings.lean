@@ -482,8 +482,8 @@ Hom(S, M).
 -/
 instance isModule : Module S <| (restrictScalars f).obj (of _ S) →ₗ[R] M :=
   { CoextendScalars.distribMulAction f _ with
-    add_smul := fun s1 s2 g => LinearMap.ext fun x : S => by simp [mul_add, map_add]
-    zero_smul := fun g => LinearMap.ext fun x : S => by simp [map_zero] }
+    add_smul := fun s1 s2 g => LinearMap.ext fun x : S => by simp [mul_add]
+    zero_smul := fun g => LinearMap.ext fun x : S => by simp }
 
 end Unbundled
 
@@ -612,7 +612,7 @@ def app' (Y : ModuleCat S) : Y →ₗ[S] (restrictScalars f ⋙ coextendScalars 
           simp [ModuleCat.restrictScalars.smul_def (M := ↧S), mul_smul] }
     map_add' y1 y2 := (CoextendScalars.equiv _ _).injective <|
       LinearMap.ext fun s : S => by
-        simp [smul_add]
+        simp
     map_smul' s (y : Y) := (CoextendScalars.equiv _ _).injective <|
       LinearMap.ext fun t : S => by
         simp [mul_smul] }
