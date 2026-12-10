@@ -766,20 +766,20 @@ instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClose
     OrderClosedTopology (α → β) :=
   inferInstance
 
-section IsDiscreteOrder
+section IsSymmetricOrder
 
-variable {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
+variable {α : Type*} [PartialOrder α] [IsSymmetricOrder α]
 
 @[to_dual]
 theorem Ici_eq_singleton_of_isDiscreteOrder (a : α) : Set.Ici a = {a} := by ext; simp [ge_iff_eq]
 
 @[to_dual]
-instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
+instance IsSymmetricOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
     ClosedIciTopology α where
   isClosed_Ici a := by rw [Ici_eq_singleton_of_isDiscreteOrder]; exact isClosed_singleton
 
-instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [T2Space α] :
+instance IsSymmetricOrder.toOrderClosedTopology [TopologicalSpace α] [T2Space α] :
     OrderClosedTopology α where
   isClosed_le' := by simp_rw [le_iff_eq]; exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
 
-end IsDiscreteOrder
+end IsSymmetricOrder
