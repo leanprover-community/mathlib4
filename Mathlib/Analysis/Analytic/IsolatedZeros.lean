@@ -277,7 +277,7 @@ lemma eq_zero_or_eq_zero_of_smul_eq_zero [IsTorsionFree A B]
   -- two elements. So we need to dispose of the cases `#U = 0` and `#U = 1` first.
   by_cases hU' : U = ∅
   · simp [hU']
-  obtain ⟨z, hz⟩ : ∃ z, z ∈ U := nonempty_iff_ne_empty.mpr hU'
+  obtain ⟨z, hz⟩ := ne_empty_iff_nonempty.mp hU'
   by_cases hU'' : U = {z}
   · simpa [hU''] using hfg z hz
   apply (nontrivial_iff_ne_singleton hz).mpr at hU''
@@ -348,7 +348,8 @@ theorem AnalyticOnNhd.preimage_mem_codiscreteWithin {U : Set 𝕜} {s : Set E} {
   apply mem_of_superset ((hfU x hx).preimage_of_nhdsNE (h₂f x hx) (hs (f x) (by tauto)))
   grind
 
-/-- Preimages of codiscrete sets, filter version: if `f` is analytic on a neighbourhood of `U` and
+/--
+Preimages of codiscrete sets, filter version: if `f` is analytic on a neighbourhood of `U` and
 not locally constant, then the push-forward of the filter of sets codiscrete within `U` is less
 than or equal to the filter of sets codiscrete within `f '' U`.
 

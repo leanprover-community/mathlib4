@@ -20,7 +20,6 @@ about these measures.
 
 public section
 
-
 open Topology ENNReal MeasureTheory
 
 open Set Function Filter
@@ -50,7 +49,7 @@ instance (priority := 100) [Nonempty X] : NeZero μ :=
   ⟨measure_univ_pos.mp <| isOpen_univ.measure_pos μ univ_nonempty⟩
 
 theorem _root_.IsOpen.measure_pos_iff (hU : IsOpen U) : 0 < μ U ↔ U.Nonempty :=
-  ⟨fun h => nonempty_iff_ne_empty.2 fun he => h.ne' <| he.symm ▸ measure_empty, hU.measure_pos μ⟩
+  ⟨fun h => ne_empty_iff_nonempty.1 fun he => h.ne' <| he.symm ▸ measure_empty, hU.measure_pos μ⟩
 
 theorem _root_.IsOpen.measure_eq_zero_iff (hU : IsOpen U) : μ U = 0 ↔ U = ∅ := by
   simpa only [not_lt, nonpos_iff_eq_zero, not_nonempty_iff_eq_empty] using
@@ -240,10 +239,11 @@ end Metric
 section MeasureZero
 /-! ## Meagre sets and measure zero
 In general, neither of meagre and measure zero implies the other.
-- The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.
+
+* The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.
   (In fact, its complement is meagre. See `Real.disjoint_residual_ae`.)
 
-- The complement of the set of Liouville numbers in $[0,1]$ is meagre and has measure 1.
+* The complement of the set of Liouville numbers in $[0,1]$ is meagre and has measure 1.
   For another counterexample, for all $α ∈ (0,1)$, there is a generalised Cantor set $C ⊆ [0,1]$
   of measure `α`. Cantor sets are nowhere dense (hence meagre). Taking a countable union of
   fat Cantor sets whose measure approaches 1 even yields a meagre set of measure 1.
