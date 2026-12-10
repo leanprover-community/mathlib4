@@ -16,10 +16,8 @@ These lemmas are used in `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
 
 ## Main results
 
-* `CartanMatrix.addLeaf_apply`: the entries of `addLeaf X u a b`, in a form that `simp` can
+* `CartanMatrix.addLeaf_apply`: the entries of `addLeaf X k a b`, in a form that `simp` can
   evaluate at numerals.
-* `CartanMatrix.hasDynkinType_addLeaf_iff_of_submatrix_eq`: if a permutation `σ` fixes `X`, then
-  `addLeaf X (σ u) a b` has Dynkin type if and only if `addLeaf X u a b` does.
 * `Matrix.IsFiniteCartan.bonds_lt_four`: an index has fewer than four bonds.
 * `Matrix.IsFiniteCartan.path_bonds_lt_four`: a path of simple bonds has fewer than four bonds to
   the other indices.
@@ -37,21 +35,14 @@ open CartanMatrix Finset Function
 
 namespace CartanMatrix
 
-variable {n : ℕ} (X : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ)
+variable {n : ℕ} (X : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
 
 lemma addLeaf_apply (i j : Fin (n + 1)) :
-    addLeaf X u a b i j =
+    addLeaf X k a b i j =
       if hi : (i : ℕ) < n then
-        if hj : (j : ℕ) < n then X ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = u then a else 0
-      else if (j : ℕ) < n then (if (j : ℕ) = u then b else 0) else 2 := by
+        if hj : (j : ℕ) < n then X ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = k then a else 0
+      else if (j : ℕ) < n then (if (j : ℕ) = k then b else 0) else 2 := by
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [Fin.ext_iff]
-
-/-- See `CartanMatrix.isFiniteCartan_addLeaf_iff_of_submatrix_eq`. -/
-lemma hasDynkinType_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
-    (hσ : X.submatrix σ σ = X) :
-    (addLeaf X (σ u) a b).HasDynkinType ↔ (addLeaf X u a b).HasDynkinType := by
-  conv_rhs => rw [← hσ, addLeaf_submatrix]
-  simp
 
 end CartanMatrix
 
@@ -96,6 +87,5 @@ lemma mulVec_ne_zero {k : ℕ} {f : Fin k → ι} (hf : Injective f) {x : Fin k 
   fun h ↦ hx (eq_zero_of_mulVec_eq_zero (hM.submatrix hf).det_pos.ne' h)
 
 end IsFiniteCartan
-
 
 end Matrix

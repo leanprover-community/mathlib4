@@ -88,25 +88,25 @@ private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 
       a = -1 ∧ b = -1 ∨ a = -1 ∧ b = -2 ∨ a = -2 ∧ b = -1 ∨ a = -1 ∧ b = -3 ∨ a = -3 ∧ b = -1 := by
     simpa [ha] using h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
   -- `Aₙ₊₁`
-  · exact addLeaf_A_end_eq_A u hu ▸ ⟨.A _, isOfType_cartanMatrix (.A _)⟩
+  · exact ⟨.A _, .refl _, addLeaf_A_end_eq_A u hu⟩
   -- `Cₙ₊₁`, or `B₂` if `n = 1`
   · obtain rfl | hn : n = 1 ∨ 2 ≤ n := by lia
     · obtain rfl : u = 0 := Subsingleton.elim _ _
-      exact ⟨.B 2, .of_eq_submatrix Fin.revPerm (by decide) (isOfType_cartanMatrix (.B 2 le_rfl))⟩
-    · exact addLeaf_A_end_eq_C u hu ▸ ⟨.C _, isOfType_cartanMatrix (.C _)⟩
+      exact ⟨.B 2, Fin.revPerm, by decide⟩
+    · exact ⟨.C _, .refl _, addLeaf_A_end_eq_C u hu⟩
   -- `Bₙ₊₁`
-  · exact addLeaf_A_end_eq_B u hu ▸ ⟨.B _, isOfType_cartanMatrix (.B _)⟩
+  · exact ⟨.B _, .refl _, addLeaf_A_end_eq_B u hu⟩
   -- `G₂` if `n = 1`, otherwise `u` has four bonds
   · obtain hn | hn : n = 1 ∨ 2 ≤ n := by lia
     · subst hn
       obtain rfl : u = 0 := Subsingleton.elim _ _
-      exact ⟨.G₂, .of_eq_submatrix (Equiv.swap 0 1) (by decide) (isOfType_cartanMatrix .G₂)⟩
+      exact ⟨.G₂, Equiv.swap 0 1, by decide⟩
     · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
   -- `G₂` if `n = 1`, otherwise `u` has four bonds
   · obtain hn | hn : n = 1 ∨ 2 ≤ n := by lia
     · subst hn
       obtain rfl : u = 0 := Subsingleton.elim _ _
-      exact ⟨.G₂, .of_eq_submatrix (.refl _) (by decide) (isOfType_cartanMatrix .G₂)⟩
+      exact ⟨.G₂, .refl _, by decide⟩
     · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
 
 /-! ### Attaching a leaf to an interior index -/
@@ -158,9 +158,9 @@ private lemma hasDynkinType_addLeaf_A_E (u : Fin n) (hu : u.val + 3 = n) (h2 : 2
   simp only at hu h2 h4
   subst hu
   interval_cases k
-  · exact ⟨.E₆, .of_eq_submatrix _ addLeaf_A_five_eq (isOfType_cartanMatrix .E₆)⟩
-  · exact ⟨.E₇, .of_eq_submatrix _ addLeaf_A_six_eq (isOfType_cartanMatrix .E₇)⟩
-  · exact ⟨.E₈, .of_eq_submatrix _ addLeaf_A_seven_eq (isOfType_cartanMatrix .E₈)⟩
+  · exact ⟨.E₆, _, addLeaf_A_five_eq⟩
+  · exact ⟨.E₇, _, addLeaf_A_six_eq⟩
+  · exact ⟨.E₈, _, addLeaf_A_seven_eq⟩
 
 /-- If `5 ≤ u` and `u + 2 < n`, then `addLeaf (A n) u (-1) (-1)` contains `E₈⁽¹⁾`, so it is not a
 finite Cartan matrix. -/
@@ -187,8 +187,8 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
   -- by symmetry we may assume `n - 1 - u ≤ u`
   wlog hu : n ≤ 2 * u.val + 1 generalizing u with H
   · have hrev := A_submatrix_revPerm n
-    rw [← isFiniteCartan_addLeaf_iff_of_submatrix_eq _ u a b hrev] at h
-    rw [← hasDynkinType_addLeaf_iff_of_submatrix_eq _ u a b hrev]
+    rw [← hrev, addLeaf_submatrix] at h ⊢
+    simp only [IsFiniteCartan.submatrix_equiv_iff, HasDynkinType.submatrix_iff] at h ⊢
     exact H (by simpa using h) (by simp; lia)
   -- `u` is the end of the path
   obtain hend | hint : u.val + 1 = n ∨ u.val + 1 < n := by lia
@@ -201,8 +201,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
   · exact (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm h).elim
   -- `Dₙ₊₁`
   obtain h1 | h2 | h3 : u.val + 2 = n ∨ u.val + 3 = n ∨ u.val + 3 < n := by lia
-  · exact ⟨.D _, .of_eq_submatrix _ (addLeaf_A_penultimate_eq_D u h1)
-      (isOfType_cartanMatrix (.D _))⟩
+  · exact ⟨.D _, _, addLeaf_A_penultimate_eq_D u h1⟩
   -- `E₆`, `E₇`, `E₈`, or containing `E₈⁽¹⁾`
   · obtain h4 | h5 : u.val < 5 ∨ 5 ≤ u.val := by lia
     · exact hasDynkinType_addLeaf_A_E u h2 (by lia) (by lia)
