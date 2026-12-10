@@ -40,6 +40,7 @@ in a style inspired by the [Flypitch project](https://flypitch.github.io/).
 ## References
 
 For the Flypitch project:
+
 - [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
   hypothesis*][flypitch_cpp]
 - [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
@@ -47,7 +48,6 @@ For the Flypitch project:
 -/
 
 @[expose] public section
-
 
 universe u v w u' v'
 

@@ -67,7 +67,6 @@ in more details below in the paragraph on associativity.
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {𝕜 : Type*} {E F G H : Type*}
@@ -84,7 +83,6 @@ variable [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace G]
 
 /-! ### Composing formal multilinear series -/
 
-
 namespace FormalMultilinearSeries
 
 variable [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E]
@@ -95,7 +93,6 @@ variable [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜 G]
 In this paragraph, we define the composition of formal multilinear series, by summing over all
 possible compositions of `n`.
 -/
-
 
 /-- Given a formal multilinear series `p`, a composition `c` of `n` and the index `i` of a
 block of `c`, we may define a function on `Fin n → E` by picking the variables in the `i`-th block
@@ -334,7 +331,6 @@ We will now define the identity power series, and show that it is a neutral elem
 right composition.
 -/
 
-
 section
 
 variable (𝕜 E)
@@ -442,7 +438,6 @@ theorem id_comp' (p : FormalMultilinearSeries 𝕜 E F) (x : F) (v0 : Fin 0 → 
 
 /-! ### Summability properties of the composition of formal power series -/
 
-
 section
 
 /-- If two formal multilinear series have positive radius of convergence, then the terms appearing
@@ -515,10 +510,9 @@ theorem le_comp_radius_of_summable (q : FormalMultilinearSeries 𝕜 F G)
     le_radius_of_bound_nnreal _
       (∑' i : Σ n, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst) fun n => ?_
   calc
-    ‖FormalMultilinearSeries.comp q p n‖₊ * r ^ n ≤
-        ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
-      rw [tsum_fintype, ← Finset.sum_mul]
-      exact mul_le_mul' (nnNorm_sum_le _ _) le_rfl
+    ‖q.comp p n‖₊ * r ^ n ≤ ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
+      rw [tsum_fintype, ← Finset.sum_mul, FormalMultilinearSeries.comp]
+      grw [nnNorm_sum_le]
     _ ≤ ∑' i : Σ n : ℕ, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst :=
       NNReal.tsum_comp_le_tsum_of_inj hr sigma_mk_injective
 
@@ -534,7 +528,6 @@ This proof is a big reindexing argument of a sum. Since it is a bit involved, we
 the source of the change of variables (`compPartialSumSource`), its target
 (`compPartialSumTarget`) and the change of variables itself (`compChangeOfVariables`) before
 giving the main statement in `comp_partialSum`. -/
-
 
 /-- Source set in the change of variables to compute the composition of partial sums of formal
 power series.
@@ -869,7 +862,6 @@ theorem AnalyticAt.comp_of_eq {g : F → G} {f : E → F} {y : F} {x : E} (hg : 
     (hf : AnalyticAt 𝕜 f x) (hy : f x = y) : AnalyticAt 𝕜 (g ∘ f) x := by
   rw [← hy] at hg
   exact hg.comp hf
-@[deprecated (since := "2026-05-18")] alias AnalyticAt.comp_of_eq' := AnalyticAt.fun_comp_of_eq
 
 theorem AnalyticAt.comp_analyticWithinAt {g : F → G} {f : E → F} {x : E} {s : Set E}
     (hg : AnalyticAt 𝕜 g (f x)) (hf : AnalyticWithinAt 𝕜 f s x) :
@@ -960,7 +952,7 @@ theorem CPolynomialOn.comp' {s : Set E} {g : F → G} {f : E → F} (hg : CPolyn
 theorem CPolynomialOn.comp {s : Set E} {t : Set F} {g : F → G} {f : E → F}
     (hg : CPolynomialOn 𝕜 g t) (hf : CPolynomialOn 𝕜 f s) (st : Set.MapsTo f s t) :
     CPolynomialOn 𝕜 (g ∘ f) s :=
-  comp' (mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
+  comp' (.mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
 
 /-!
 ### Associativity of the composition of formal multilinear series
@@ -1016,7 +1008,6 @@ We start with preliminary results on compositions, of a very specialized nature,
 equivalence `Composition.sigmaEquivSigmaPi n`, and we deduce finally the associativity of
 composition of formal multilinear series in `FormalMultilinearSeries.comp_assoc`.
 -/
-
 
 namespace Composition
 

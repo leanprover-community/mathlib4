@@ -62,7 +62,7 @@ variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F 
 This should not be used directly. In the future, Mathlib will prefer structural projections over
 these general constructions from hom classes. -/
 @[coe]
-def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
+protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
   __ := (f : A →+* B)
   map_mem := map_mem f
 
@@ -147,8 +147,6 @@ theorem mk_coe (f : 𝒜 →+*ᵍ ℬ) (h₁ h₂ h₃ h₄ h₅) : .mk ⟨⟨�
 
 theorem toRingHom_injective : (fun f : 𝒜 →+*ᵍ ℬ => (f : A →+* B)).Injective := fun _ _ h =>
   ext <| DFunLike.congr_fun (F := A →+* B) h
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_injective := toRingHom_injective
 
 /-- Graded ring homomorphisms map zero to zero. -/
 protected theorem map_zero (f : 𝒜 →+*ᵍ ℬ) : f 0 = 0 :=
