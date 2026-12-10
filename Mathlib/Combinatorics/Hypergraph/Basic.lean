@@ -41,7 +41,7 @@ For `H : Hypergraph α`:
 * `H.EAdj e f` means that there exists some vertex that is incident to the edges `e` and
   `f : Set α`.
 
-## Implementation details
+## Implementation notes
 
 This implementation is heavily inspired by Peter Nelson and Jun Kwon's `Graph` implementation,
 which was in turn inspired by `Matroid`.
@@ -89,7 +89,6 @@ scoped notation "V(" H ")" => Hypergraph.vertexSet H
 /-- `E(H)` denotes the `edgeSet` of a hypergraph `H` -/
 scoped notation "E(" H ")" => Hypergraph.edgeSet H
 
-
 /-! ## Vertex-Hyperedge Incidence -/
 
 @[simp]
@@ -121,7 +120,7 @@ the vertex set cannot be incident to any edge.
 -/
 @[expose]
 def Adj (H : Hypergraph α) (x : α) (y : α) : Prop :=
-  ∃ e ∈ E(H), x ∈ e ∧ y ∈ e
+  x ≠ y ∧ ∃ e ∈ E(H), x ∈ e ∧ y ∈ e
 
 lemma Adj.symm (h : H.Adj x y) : H.Adj y x := by grind [Adj]
 
@@ -133,16 +132,16 @@ adjacent if there is some vertex `x ∈ V(H)` where `x` is incident to both `e` 
 -/
 @[expose]
 def EAdj (H : Hypergraph α) (e : Set α) (f : Set α) : Prop :=
-  e ∈ E(H) ∧ f ∈ E(H) ∧ ∃ x, x ∈ e ∧ x ∈ f
+  e ∈ E(H) ∧ f ∈ E(H) ∧ e ≠ f ∧ ∃ x, x ∈ e ∧ x ∈ f
 
 lemma EAdj.exists_vertex (h : H.EAdj e f) : ∃ x ∈ V(H), x ∈ e ∧ x ∈ f := by
   obtain ⟨x, hx⟩ := h.2.2
-  exact ⟨x, mem_vertexSet_of_mem_edgeSet h.1 hx.1, hx⟩
+  grind only [eq_def, mem_vertexSet_of_mem_edgeSet]
 
 lemma EAdj.symm (h : H.EAdj e f) : H.EAdj f e := by grind [EAdj]
 
 lemma EAdj.inter_nonempty (hef : H.EAdj e f) : (e ∩ f).Nonempty :=
-  Set.inter_nonempty.mpr hef.2.2
+  Set.inter_nonempty.mpr hef.2.2.2
 
 lemma eAdj_comm (e f) : H.EAdj e f ↔ H.EAdj f e := ⟨.symm, .symm⟩
 
@@ -209,8 +208,8 @@ lemma IsNonempty.of_nonempty_edgeSet (hE : E(H).Nonempty) : H.IsNonempty :=
 
 @[simp]
 theorem ne_bot_iff : H ≠ ⊥ ↔ H.IsNonempty := by
-  simp [IsNonempty, Set.nonempty_iff_ne_empty, Hypergraph.ext_iff]
-  grind [bot_vertexSet, bot_edgeSet]
+  simp [IsNonempty, Hypergraph.ext_iff]
+  grind [bot_vertexSet, bot_edgeSet, Set.not_nonempty_iff_eq_empty]
 
 alias ⟨_, IsNonempty.ne_bot⟩ := ne_bot_iff
 
@@ -247,7 +246,7 @@ lemma IsTrivial.trivialOn (hf : Set.Nonempty f) :
   grind [trivialOn, IsTrivial]
 
 lemma IsTrivial.isNonempty (h : IsTrivial H) : IsNonempty H := by
-  grind [IsNonempty, IsTrivial, Set.nonempty_iff_ne_empty]
+  grind [IsNonempty, IsTrivial]
 
 lemma IsTrivial.notMem_edgeSet (h : H.IsTrivial) : e ∉ E(H) := by grind [IsTrivial]
 

@@ -12,6 +12,7 @@ public import Mathlib.Topology.Category.Profinite.Basic
 # Compacta and Compact Hausdorff Spaces
 
 Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+
 - A type `X : Type*`
 - A "structure" map `M X → X`.
 
@@ -28,6 +29,7 @@ and the category of algebras for the *ultrafilter monad*.
 ## Notation
 
 Here are the main objects introduced in this file.
+
 - `Compactum` is the type of compacta, which we define as algebras for the ultrafilter monad.
 - `compactumToCompHaus` is the functor `Compactum ⥤ CompHaus`. Here `CompHaus` is the usual
   category of compact Hausdorff spaces.
@@ -39,6 +41,7 @@ sending an ultrafilter to its limit in `X`. The topology on `X` is then defined 
 characterization of open sets in terms of ultrafilters.
 
 Any `X : Compactum` is endowed with a coercion to `Type*`, as well as the following instances:
+
 - `TopologicalSpace X`.
 - `CompactSpace X`.
 - `T2Space X`.
@@ -63,7 +66,7 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
+- [E. Manes, *Algebraic theories*][manes1976]
 - https://ncatlab.org/nlab/show/ultrafilter
 -/
 
@@ -424,7 +427,7 @@ namespace compactumToCompHaus
 
 /-- The functor `compactumToCompHaus` is full. -/
 instance full : compactumToCompHaus.{u}.Full where
-  map_surjective f := ⟨Compactum.homOfContinuous f.1 (map_continuous f.hom.hom), rfl⟩
+  map_surjective f := ⟨Compactum.homOfContinuous f.hom (map_continuous f.hom.hom), rfl⟩
 
 /-- The functor `compactumToCompHaus` is faithful. -/
 instance faithful : compactumToCompHaus.Faithful where

@@ -6,9 +6,13 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.Additive
-public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.Tactic.NormNum
+
+import Mathlib.Algebra.Homology.HomologicalComplexLimits
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The short complexes attached to homological complexes
@@ -175,7 +179,7 @@ end
 @[reassoc (attr := simp)]
 lemma toCycles_i [K.HasHomology j] :
     K.toCycles i j ≫ K.iCycles j = K.d i j :=
-  liftCycles_i _ _ _ _ _
+  liftCycles_i ..
 
 section
 variable [K.HasHomology i]
@@ -292,7 +296,7 @@ noncomputable def opcyclesIsCokernel (hi : c.prev j = i) [K.HasHomology j] :
 @[reassoc (attr := simp)]
 lemma p_fromOpcycles :
     K.pOpcycles i ≫ K.fromOpcycles i j = K.d i j :=
-  p_descOpcycles _ _ _ _ _
+  p_descOpcycles ..
 
 instance : Epi (K.pOpcycles i) :=
   inferInstanceAs (Epi (K.sc i).pOpcycles)

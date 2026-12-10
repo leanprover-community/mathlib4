@@ -160,7 +160,7 @@ theorem Submodule.rank_le_one_iff_isPrincipal (W : Submodule K V) [Module.Free K
     exact ⟨m, ⟨fun v hv => ⟨f ⟨v, hv⟩, congr($(hf ⟨v, hv⟩))⟩, hm⟩⟩
   · rintro ⟨a, ⟨h, ha⟩⟩
     choose f hf using h
-    exact ⟨⟨a, ha⟩, fun v => ⟨f v.1 v.2, Subtype.ext (hf v.1 v.2)⟩⟩
+    exact ⟨⟨a, ha⟩, fun v => ⟨f v.val v.property, Subtype.ext (hf v.val v.property)⟩⟩
 
 theorem Module.rank_le_one_iff_top_isPrincipal [Module.Free K V] :
     Module.rank K V ≤ 1 ↔ (⊤ : Submodule K V).IsPrincipal := by
@@ -222,8 +222,7 @@ variable (K V) in
 theorem cardinal_lt_aleph0_of_finiteDimensional [Finite K] [Module.Free K V] [Module.Finite K V] :
     #V < ℵ₀ := by
   rw [← lift_lt_aleph0.{v, u}, lift_cardinalMk_eq_lift_cardinalMk_field_pow_lift_rank K V]
-  exact power_lt_aleph0 (lift_lt_aleph0.2 (lt_aleph0_of_finite K))
-    (lift_lt_aleph0.2 (rank_lt_aleph0 K V))
+  apply power_lt_aleph0 <;> simp
 
 end Module
 

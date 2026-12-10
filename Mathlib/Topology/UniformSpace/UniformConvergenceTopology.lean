@@ -13,6 +13,7 @@ public import Mathlib.Topology.UniformSpace.UniformApproximation
 # Topology and uniform structure of uniform convergence
 
 This file endows `α → β` with the topologies / uniform structures of
+
 - uniform convergence on `α`
 - uniform convergence on a specified family `𝔖` of sets of `α`, also called `𝔖`-convergence
 
@@ -22,6 +23,7 @@ convergence, we introduce type aliases `UniformFun α β` (denoted `α →ᵤ β
 of uniform and `𝔖`-convergence respectively.
 
 Usual examples of the second construction include:
+
 - the topology of compact convergence, when `𝔖` is the set of compacts of `α`
 - the strong topology on the dual of a topological vector space (TVS) `E`, when `𝔖` is the set of
   Von Neumann bounded subsets of `E`
@@ -699,11 +701,12 @@ protected theorem hasAntitoneBasis_uniformity {ι : Type*} [Preorder ι] [IsDire
     (𝓤 (α →ᵤ[𝔖] β)).HasAntitoneBasis fun n ↦ UniformOnFun.gen 𝔖 (t n) (V n) := by
   have := hb.nonempty
   refine ⟨(UniformOnFun.hasBasis_uniformity_of_covering_of_basis 𝔖
-    ht hmono.directed_le hex hb.1).to_hasBasis ?_ fun i _ ↦ ⟨(i, i), trivial, Subset.rfl⟩, ?_⟩
+    ht hmono.directed_le hex hb.toHasBasis).to_hasBasis ?_
+      fun i _ ↦ ⟨(i, i), trivial, Subset.rfl⟩, ?_⟩
   · rintro ⟨k, l⟩ -
     rcases directed_of (· ≤ ·) k l with ⟨n, hkn, hln⟩
-    exact ⟨n, trivial, UniformOnFun.gen_mono (hmono hkn) (hb.2 hln)⟩
-  · exact fun k l h ↦ UniformOnFun.gen_mono (hmono h) (hb.2 h)
+    exact ⟨n, trivial, UniformOnFun.gen_mono (hmono hkn) (hb.antitone hln)⟩
+  · exact fun k l h ↦ UniformOnFun.gen_mono (hmono h) (hb.antitone h)
 
 protected theorem isCountablyGenerated_uniformity [IsCountablyGenerated (𝓤 β)] {t : ℕ → Set α}
     (ht : ∀ n, t n ∈ 𝔖) (hmono : Monotone t) (hex : ∀ s ∈ 𝔖, ∃ n, s ⊆ t n) :
@@ -1197,7 +1200,7 @@ theorem UniformContinuousOn.comp_tendstoUniformly
   lift f to α → s using hf with f' hf'
   rw [tendstoUniformly_iff_tendsto] at h
   have : Tendsto (fun q ↦ (f' q.2, F' q.1 q.2)) (p ×ˢ ⊤) (𝓤 s) :=
-    h.of_tendsto_comp isUniformEmbedding_subtype_val.comap_uniformity.le
+    h.of_tendsto_comp isUniformEmbedding_subtypeVal.comap_uniformity.le
   apply UniformContinuous.comp_tendstoUniformly hg ?_
   rwa [← tendstoUniformly_iff_tendsto] at this
 
