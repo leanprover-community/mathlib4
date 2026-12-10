@@ -30,7 +30,7 @@ def kerIdeal : Ideal (TrivSqZeroExt R M) := RingHom.ker (fstHom R R M : TrivSqZe
 
 theorem mem_kerIdeal_iff_inr (x : TrivSqZeroExt R M) : x ∈ kerIdeal R M ↔ x = inr x.snd := by
   obtain ⟨r, m⟩ := x
-  simp only [kerIdeal, RingHom.mem_ker, RingHom.coe_coe, fstHom_apply, fst_mk]
+  simp only [kerIdeal, RingHom.mem_ker, RingHom.coe_coe, fstHom_apply]
   exact ⟨fun hr => by rw [hr]; rfl, fun hrm => by rw [← fst_mk r m, hrm, fst_inr]⟩
 
 @[simp] theorem kerIdeal_sq : kerIdeal R M ^ 2 = ⊥ := by
