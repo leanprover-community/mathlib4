@@ -111,12 +111,14 @@ partial def proveRabinHelper {p : ℕ} [Fact p.Prime] (b : ℕ) (f : List (ZMod 
   let ⟨g', hg⟩ := provePow b f fQ hp g p
   proveRabinHelper b f fQ hp n (m + 1) g' q(($hm).add_one $hg $hu)
 
-/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p`, where `lQ` is the
-literal of `l` (`none` when the polynomial is not irreducible modulo `p`). -/
-def proveRabin (p : ℕ) [Fact p.Prime] (hp : Q(Nat.Prime $p)) (l : List ℤ) (lQ : Q(List ℤ)) :
-    MetaM (Option Q(Irreducible (ofCoeffList $lQ))) := do
+/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo the prime `p` (`none` when the
+polynomial is not irreducible modulo `p`). -/
+def proveRabin (p : ℕ) [Fact p.Prime] (hp : Q(Nat.Prime $p)) (l : List ℤ) :
+    MetaM (Option Q(Irreducible (ofCoeffList $l))) := do
   unless l.getLastD 0 == 1 do throwError "the polynomial is not monic"
   unless 2 ≤ l.length do throwError "the polynomial is constant"
+  -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
+  have lQ : Q(List ℤ) := toExpr l
   let f : List (ZMod p) := l.map Int.cast
   have n : ℕ := l.length - 1
   -- Both sides of every product checked below have a value at `1` below `b`.
@@ -130,6 +132,7 @@ def proveRabin (p : ℕ) [Fact p.Prime] (hp : Q(Nat.Prime $p)) (l : List ℤ) (l
   have hf : Q(List.getD $lQ $n 0 = 1) := (q(Eq.refl (1 : ℤ)) : Expr)
   have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
   let hn0 ← mkDecideProofQ q($n ≠ 0)
-  return some q(($h).irreducible $hp $hf $hn $hn0 $hg)
+  have pf : Q(Irreducible (ofCoeffList $l)) := (q(($h).irreducible $hp $hf $hn $hn0 $hg) : Expr)
+  return some pf
 
 end Mathlib.Tactic.PolynomialIrred

@@ -13,9 +13,9 @@ public import Mathlib.Tactic.Primality
 /-!
 # `polynomial_irred`
 
-The `polynomial_irred` tactic proves `Irreducible f` for an explicit monic `f : ℤ[X]` from a
-certificate, which it searches for or takes from the user. The kinds of certificates are the
-constructors of `Cert`.
+The `polynomial_irred` tactic proves `Irreducible f` for an explicit `f : ℤ[X]` from a certificate,
+which it searches for or takes from the user. The kinds of certificates are the constructors of
+`Cert`.
 -/
 
 public meta section
@@ -30,29 +30,27 @@ inductive Cert where
   /-- The polynomial is irreducible modulo the prime `p`, by Rabin's test. -/
   | rabin (p : ℕ)
 
-/-- Proves `Irreducible (ofCoeffList lQ)` from the certificate `cert`, where `lQ` is the literal of
-`l`. It computes the data that `cert` determines and proves the primes in it prime. -/
-def proveIrreducible (l : List ℤ) (lQ : Q(List ℤ)) (cert : Cert) :
-    MetaM Q(Irreducible (ofCoeffList $lQ)) :=
+/-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert`. It computes the data that
+`cert` determines and proves the primes in it prime. -/
+def proveIrreducible (l : List ℤ) (cert : Cert) : MetaM Q(Irreducible (ofCoeffList $l)) :=
   match cert with
   | .rabin p => do
     if h : p.Prime then
       have := Fact.mk h
-      let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l lQ |
+      let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l |
         throwError "the polynomial is not irreducible modulo {p}"
       return pf
     else throwError "{p} is not prime"
 
-/-- Without a certificate, Rabin's test is tried modulo the primes below this bound. -/
+/-- The search tries the primes below this bound. -/
 def searchBound : ℕ := 200
 
-/-- Proves `Irreducible (ofCoeffList lQ)` by Rabin's test modulo the first prime below
-`searchBound` modulo which `l` is irreducible, where `lQ` is the literal of `l`. -/
-def proveBySearch (l : List ℤ) (lQ : Q(List ℤ)) : MetaM Q(Irreducible (ofCoeffList $lQ)) := do
+/-- Proves `Irreducible (ofCoeffList l)` from the first certificate that a search finds. -/
+def proveBySearch (l : List ℤ) : MetaM Q(Irreducible (ofCoeffList $l)) := do
   for p in 2...searchBound do
     if h : p.Prime then
       have := Fact.mk h
-      if let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l lQ then return pf
+      if let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l then return pf
   throwError "the polynomial is not irreducible modulo any prime below {searchBound}"
 
 -- TODO: share `ratOf` and `coeffsOf` with `Mathlib.Tactic.RealRootCount` once #46276 lands.
@@ -85,40 +83,35 @@ trailing zeros (`norm_num` evaluates the coefficients of a polynomial in `ℤ[X]
 def intCoeffsOf (f : Expr) : MetaM (List ℤ) :=
   return ((← coeffsOf f).rdropWhile (· == 0)).map (·.num)
 
+theorem eq_ofCoeffList_cons {p : ℤ[X]} {l : List ℤ} (a : ℤ) (h : p = ofCoeffList l) :
+    C a + X * p = ofCoeffList (a :: l) := by
+  rw [ofCoeffList_cons, h]
+
+/-- The Horner form `p` of `ofCoeffList l`, with a proof of `p = ofCoeffList l`. -/
+def certifyHorner (l : List ℤ) : (p : Q(ℤ[X])) × Q($p = ofCoeffList $l) :=
+  match l with
+  | [] => ⟨q(0), q(ofCoeffList_nil.symm)⟩
+  | a :: l =>
+    let ⟨p, h⟩ := certifyHorner l
+    ⟨q(C $a + X * $p), q(eq_ofCoeffList_cons $a $h)⟩
+
 /-- Proves `f = ofCoeffList l` with the `polynomial` tactic, for the coefficients `l` of `f`. -/
-def proveEqOfCoeffList (f : Q(ℤ[X])) (l : Q(List ℤ)) : MetaM Q($f = ofCoeffList $l) := do
-  let g ← mkFreshExprMVarQ q($f = ofCoeffList $l)
-  let thms ← [``ofCoeffList_cons, ``ofCoeffList_nil].foldlM (·.addConst ·) {}
-  let ctx ← Simp.mkContext (simpTheorems := #[thms]) (congrTheorems := ← getSimpCongrTheorems)
-  if let (some g', _) ← simpTarget g.mvarId! ctx then AtomM.run .reducible (Polynomial.proveEq g')
-  instantiateMVars g
+def proveEqOfCoeffList (f : Q(ℤ[X])) (l : List ℤ) : MetaM Q($f = ofCoeffList $l) := do
+  let ⟨p, h⟩ := certifyHorner l
+  let g ← mkFreshExprMVarQ q($f = $p)
+  AtomM.run .reducible (Polynomial.proveEq g.mvarId!)
+  let hf : Q($f = $p) ← instantiateMVars g
+  return q(($hf).trans $h)
 
 /-- Configuration for `polynomial_irred`. -/
 structure Config where
-  /-- The certificate (by default, Rabin's test is tried modulo each prime below `searchBound`). -/
+  /-- The certificate (searched for by default). -/
   cert : Option Cert := none
 
 /-- Function elaborating `Config`. -/
 declare_config_elab elabPolynomialIrredConfig Config
 
-/-- `polynomial_irred` proves a goal `Irreducible f` for an explicit monic `f : ℤ[X]` by Rabin's
-test, which checks that `f` is irreducible modulo a prime `p` (this implies that the monic `f` is
-irreducible). It uses the first prime below `200` that passes the test, and
-`polynomial_irred (cert := .rabin p)` takes the prime from the user instead. For example:
-
-```lean
-example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
-  polynomial_irred
-
-example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
-  polynomial_irred (cert := .rabin 2)
-```
-
-The polynomial is written with `+`, `-`, `*`, `^` by a numeral, `X`, `C c` and numerals. Some
-irreducible polynomials, such as `X ^ 4 + 1`, are reducible modulo every prime, and the tactic
-fails on them. The kernel check takes about 2 seconds at degree `32` modulo `37`.
-
-See `MathlibTest/Tactic/PolynomialIrred.lean` for more examples. -/
+/-- `polynomial_irred` proves a goal `Irreducible f` for polynomials `f : ℤ[X]`. -/
 syntax (name := polynomialIrred) "polynomial_irred" optConfig : tactic
 
 elab_rules : tactic
@@ -130,12 +123,11 @@ elab_rules : tactic
       unless ← isDefEq M q(ℤ[X]) do
         throwError "the polynomial is not in `ℤ[X]`"
       have f : Q(ℤ[X]) := f
-      let l ← intCoeffsOf f
-      have lQ : Q(List ℤ) := toExpr l
+      let l : List ℤ ← intCoeffsOf f
       let h ← match cert with
-        | some cert => proveIrreducible l lQ cert
-        | none => proveBySearch l lQ
-      let heq ← proveEqOfCoeffList f lQ
+        | some cert => proveIrreducible l cert
+        | none => proveBySearch l
+      let heq ← proveEqOfCoeffList f l
       g.assign q(Eq.mpr (congrArg Irreducible $heq) $h)
 
 end Mathlib.Tactic.PolynomialIrred
