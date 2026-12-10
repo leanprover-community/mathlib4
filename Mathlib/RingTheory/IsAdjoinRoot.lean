@@ -87,7 +87,7 @@ structure IsAdjoinRoot {R : Type u} (S : Type v) [CommSemiring R] [Semiring S] [
     (f : R[X]) : Type max u v where
   map : R[X] →ₐ[R] S
   map_surjective : Function.Surjective map
-  ker_map : RingHom.ker (map : R[X] →+* S) = Ideal.span {f}
+  ker_map : RingHom.ker map.toRingHom = Ideal.span {f}
 
 -- This class doesn't really make sense on a predicate
 /-- `IsAdjoinRootMonic S f` states that the ring `S` can be constructed by adjoining a specified
@@ -118,7 +118,7 @@ def root : S := h.map X
 theorem algebraMap_apply (x : R) :
     algebraMap R S x = h.map (Polynomial.C x) := AlgHom.algebraMap_eq_apply h.map rfl
 
-theorem mem_ker_map {p} : p ∈ RingHom.ker (h.map : R[X] →+* S) ↔ f ∣ p := by
+theorem mem_ker_map {p} : p ∈ RingHom.ker h.map.toRingHom ↔ f ∣ p := by
   rw [h.ker_map, Ideal.mem_span_singleton]
 
 @[simp]
@@ -326,7 +326,7 @@ def liftHom : S →ₐ[R] T :=
   { h.lift (algebraMap R T) x hx' with commutes' a := h.lift_algebraMap hx' a }
 
 @[simp]
-theorem coe_liftHom : (h.liftHom x hx' : S →+* T) = h.lift (algebraMap R T) x hx' := rfl
+theorem coe_liftHom : (h.liftHom x hx').toRingHom = h.lift (algebraMap R T) x hx' := rfl
 
 theorem lift_algebraMap_apply (z : S) : h.lift (algebraMap R T) x hx' z = h.liftHom x hx' z := rfl
 
@@ -341,7 +341,7 @@ theorem liftHom_root : h.liftHom x hx' h.root = x := by rw [← lift_algebraMap_
 
 /-- Unicity of `liftHom`: a map that agrees on `h.root` agrees with `liftHom` everywhere. -/
 theorem eq_liftHom (g : S →ₐ[R] T) (hroot : g h.root = x) : g = h.liftHom x hx' :=
-  AlgHom.ext (h.apply_eq_lift hx' g g.commutes hroot)
+  AlgHom.ext (h.apply_eq_lift hx' g.toRingHom g.commutes hroot)
 
 end lift
 
@@ -388,13 +388,13 @@ variable (h : IsAdjoinRootMonic S f)
 open IsAdjoinRoot
 
 theorem map_modByMonic (g : R[X]) : h.map (g %ₘ f) = h.map g := by
-  rw [← RingHom.coe_coe, ← RingHom.sub_mem_ker_iff, mem_ker_map, modByMonic_eq_sub_mul_div,
+  rw [← AlgHom.coe_toRingHom, ← RingHom.sub_mem_ker_iff, mem_ker_map, modByMonic_eq_sub_mul_div,
     sub_right_comm, sub_self, zero_sub, dvd_neg]
   exact ⟨_, rfl⟩
 
 theorem modByMonic_repr_map (g : R[X]) : h.repr (h.map g) %ₘ f = g %ₘ f :=
   modByMonic_eq_of_dvd_sub h.monic <| by
-    rw [← h.mem_ker_map, RingHom.sub_mem_ker_iff, RingHom.coe_coe, map_repr]
+    rw [← h.mem_ker_map, RingHom.sub_mem_ker_iff, AlgHom.coe_toRingHom, map_repr]
 
 /-- `IsAdjoinRoot.modByMonicHom` sends the equivalence class of `f` mod `g` to `f %ₘ g`. -/
 def modByMonicHom : S →ₗ[R] R[X] where

@@ -159,7 +159,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
     obtain ⟨q, hq⟩ : ∃ q : K[X], ∀ i, q.eval (μ i) = fμ i :=
       (Polynomial.exists_eval_eq_iff μ fμ).mpr <| by aesop
     refine ⟨q, v.ext fun i ↦ ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
+    rw [AlgHom.coe_toRingHom, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
   /- By general results we need only prove `trace K M (φ x * y) = ∑ i, fμ i * μ i`. -/
   suffices trace K M (φ x * y) = ∑ i, fμ i * μ i from
     ⟨y, trace_toEnd_mul_eq_zero_of_traceForm_eq_zero h y hy_range x hx, this⟩

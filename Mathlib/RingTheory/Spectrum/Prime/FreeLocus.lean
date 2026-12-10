@@ -60,7 +60,7 @@ lemma mem_freeLocus_of_isLocalization (p : PrimeSpectrum R)
     p ∈ freeLocus R M ↔ Module.Free Rₚ Mₚ := by
   set e := (IsLocalization.algEquiv p.asIdeal.primeCompl
       (Localization.AtPrime p.asIdeal) Rₚ).toRingEquiv
-  apply Module.Free.iff_of_equiv (σ := e)
+  apply Module.Free.iff_of_equiv (σ := e.toRingHom)
   refine { __ := IsLocalizedModule.iso p.asIdeal.primeCompl f, map_smul' := ?_ }
   intro r x
   obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq p.asIdeal.primeCompl r

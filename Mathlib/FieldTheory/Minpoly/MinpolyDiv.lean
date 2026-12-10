@@ -71,10 +71,10 @@ lemma eval₂_minpolyDiv_of_eval₂_eq_zero {T} [CommRing T]
 
 lemma eval₂_minpolyDiv_self {T} [CommRing T] [Algebra R T] [IsDomain T] [DecidableEq T] (x : S)
     (σ₁ σ₂ : S →ₐ[R] T) :
-    eval₂ σ₁ (σ₂ x) (minpolyDiv R x) =
+    eval₂ σ₁.toRingHom (σ₂ x) (minpolyDiv R x) =
       if σ₁ x = σ₂ x then σ₁ (aeval x (derivative <| minpoly R x)) else 0 := by
   apply eval₂_minpolyDiv_of_eval₂_eq_zero
-  rw [AlgHom.comp_algebraMap, ← σ₂.comp_algebraMap, ← eval₂_map, ← RingHom.coe_coe, eval₂_hom,
+  rw [AlgHom.comp_algebraMap, ← σ₂.comp_algebraMap, ← eval₂_map, ← AlgHom.coe_toRingHom, eval₂_hom,
     eval_map_algebraMap, minpoly.aeval, map_zero]
 
 lemma eval_minpolyDiv_of_aeval_eq_zero [IsDomain S] [DecidableEq S]
@@ -196,24 +196,23 @@ lemma sum_smul_minpolyDiv_eq_X_pow (E) [Field E] [Algebra K E] [IsAlgClosed E]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     {x : L} (hxL : K[x] = ⊤) {r : ℕ} (hr : r < finrank K L) :
     ∑ σ : L →ₐ[K] E, ((x ^ r / aeval x (derivative <| minpoly K x)) •
-      minpolyDiv K x).map σ = (X ^ r : E[X]) := by
+      minpolyDiv K x).map σ.toRingHom = (X ^ r : E[X]) := by
   classical
   rw [← sub_eq_zero]
   have : Function.Injective (fun σ : L →ₐ[K] E ↦ σ x) := fun _ _ h =>
     AlgHom.ext_of_adjoin_eq_top hxL (fun _ hx ↦ hx ▸ h)
   apply Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ this
   · intro σ
-    simp only [Polynomial.map_smul, map_div₀, map_pow, RingHom.coe_coe, eval_sub, eval_finsetSum,
-      eval_smul, eval_map, eval₂_minpolyDiv_self, this.eq_iff, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, ite_true, eval_X_pow]
+    simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom, eval_sub,
+      eval_finsetSum, eval_smul, eval_map, eval₂_minpolyDiv_self, this.eq_iff, smul_eq_mul, mul_ite,
+      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, eval_pow, eval_X]
     rw [sub_eq_zero, div_mul_cancel₀]
     rw [ne_eq, map_eq_zero_iff σ σ.toRingHom.injective]
     exact (IsSeparable.isSeparable _ _).aeval_derivative_ne_zero (minpoly.aeval _ _)
   · refine (Polynomial.natDegree_sub_le _ _).trans_lt
       (max_lt ((Polynomial.natDegree_sum_le _ _).trans_lt ?_) ?_)
-    · simp only [Polynomial.map_smul,
-        map_div₀, map_pow, RingHom.coe_coe, Function.comp_apply,
-        Finset.mem_univ, forall_true_left, Finset.fold_max_lt, AlgHom.card]
+    · simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom, Function.comp_apply,
+        AlgHom.card, Finset.fold_max_lt, Finset.mem_univ, forall_const]
       refine ⟨finrank_pos, ?_⟩
       intro σ
       exact ((Polynomial.natDegree_smul_le _ _).trans natDegree_map_le).trans_lt

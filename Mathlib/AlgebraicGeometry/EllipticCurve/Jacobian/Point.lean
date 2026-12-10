@@ -628,13 +628,13 @@ protected lemma map_add (f : F →+* K) {P Q : Fin 3 → F} (hP : W.Nonsingular 
 lemma baseChange_neg [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B]
     [Algebra S B] [IsScalarTower R S B] (f : A →ₐ[S] B) (P : Fin 3 → A) :
     (W'⁄B).neg (f ∘ P) = f ∘ (W'⁄A).neg P := by
-  rw [← RingHom.coe_coe, ← WeierstrassCurve.Jacobian.map_neg, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← WeierstrassCurve.Jacobian.map_neg, map_baseChange]
 
 lemma baseChange_add [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R S F] [Algebra R K]
     [Algebra S K] [IsScalarTower R S K] (f : F →ₐ[S] K) {P Q : Fin 3 → F}
     (hP : (W'⁄F).Nonsingular P) (hQ : (W'⁄F).Nonsingular Q) :
     (W'⁄K).add (f ∘ P) (f ∘ Q) = f ∘ (W'⁄F).add P Q := by
-  rw [← RingHom.coe_coe, ← WeierstrassCurve.Jacobian.map_add _ hP hQ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← WeierstrassCurve.Jacobian.map_add _ hP hQ, map_baseChange]
 
 end Jacobian
 
