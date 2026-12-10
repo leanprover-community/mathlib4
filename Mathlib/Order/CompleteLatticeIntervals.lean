@@ -150,6 +150,8 @@ noncomputable abbrev subsetConditionallyCompleteLinearOrder [Inhabited s]
 
 /-- The `sSup` function on a nonempty `OrdConnected` set `s` in a conditionally complete linear
 order takes values within `s`, for all nonempty bounded-above subsets of `s`. -/
+@[to_dual /-- The `sInf` function on a nonempty `OrdConnected` set `s` in a conditionally complete
+linear order takes values within `s`, for all nonempty bounded-below subsets of `s`. -/]
 theorem Set.OrdConnected.csSup_image_mem {s : Set α} [hs : OrdConnected s] ⦃t : Set s⦄
     (ht : t.Nonempty) (h_bdd : BddAbove t) : sSup ((↑) '' t : Set α) ∈ s := by
   obtain ⟨c, hct⟩ : ∃ c, c ∈ t := ht
@@ -157,16 +159,6 @@ theorem Set.OrdConnected.csSup_image_mem {s : Set α} [hs : OrdConnected s] ⦃t
   refine hs.out c.property B.property ⟨?_, ?_⟩
   · exact (Subtype.val_monotone (· ∈ s)).le_csSup_image hct ⟨B, hB⟩
   · exact (Subtype.val_monotone (· ∈ s)).csSup_image_le ⟨c, hct⟩ hB
-
-/-- The `sInf` function on a nonempty `OrdConnected` set `s` in a conditionally complete linear
-order takes values within `s`, for all nonempty bounded-below subsets of `s`. -/
-theorem Set.OrdConnected.csInf_image_mem {s : Set α} [hs : OrdConnected s] ⦃t : Set s⦄
-    (ht : t.Nonempty) (h_bdd : BddBelow t) : sInf ((↑) '' t : Set α) ∈ s := by
-  obtain ⟨c, hct⟩ : ∃ c, c ∈ t := ht
-  obtain ⟨B, hB⟩ : ∃ B, B ∈ lowerBounds t := h_bdd
-  refine hs.out B.property c.property ⟨?_, ?_⟩
-  · exact (Subtype.val_monotone (· ∈ s)).le_csInf_image ⟨c, hct⟩ hB
-  · exact (Subtype.val_monotone (· ∈ s)).csInf_image_le hct ⟨B, hB⟩
 
 /-- A nonempty `OrdConnected` set in a conditionally complete linear order is naturally a
 conditionally complete linear order. -/
@@ -178,35 +170,23 @@ noncomputable instance Set.OrdConnected.conditionallyCompleteLinearOrder [Inhabi
 
 variable [Inhabited s] [OrdConnected s]
 
+@[to_dual]
 theorem Set.OrdConnected.coe_sSup {t : Set s} (ht : t.Nonempty) (h_bdd : BddAbove t) :
     ((sSup t : s) : α) = sSup ((↑) '' t : Set α) :=
   congrArg Subtype.val <|
     (Subtype.isLUB_of_csSup_image_mem ht h_bdd (csSup_image_mem ht h_bdd)).sSup_eq
 
-theorem Set.OrdConnected.coe_sInf {t : Set s} (ht : t.Nonempty) (h_bdd : BddBelow t) :
-    ((sInf t : s) : α) = sInf ((↑) '' t : Set α) :=
-  congrArg Subtype.val <|
-    (Subtype.isGLB_of_csInf_image_mem ht h_bdd (csInf_image_mem ht h_bdd)).sInf_eq
-
+@[to_dual]
 theorem Set.OrdConnected.sSup_empty_of_noBotOrder [NoBotOrder s] : sSup (∅ : Set s) = default :=
   OrderSupSet.chooseBot_sSup_empty_of_noBotOrder
 
-theorem Set.OrdConnected.sInf_empty_of_noTopOrder [NoTopOrder s] : sInf (∅ : Set s) = default :=
-  OrderInfSet.chooseTop_sInf_empty_of_noTopOrder
-
+@[to_dual]
 theorem Set.OrdConnected.coe_sSup_of_bot_mem [OrderBot α] (hs : ⊥ ∈ s)
     {t : Set s} (ht : BddAbove t) : ((sSup t : s) : α) = sSup ((↑) '' t : Set α) := by
   rcases t.eq_empty_or_nonempty with rfl | h
   · have h : IsLUB (∅ : Set s) ⟨⊥, hs⟩ := isLUB_empty_iff.mpr fun x => bot_le
     simp [h.sSup_eq]
   · exact Set.OrdConnected.coe_sSup s h ht
-
-theorem Set.OrdConnected.coe_sInf_of_top_mem [OrderTop α] (hs : ⊤ ∈ s)
-    {t : Set s} (ht : BddBelow t) : ((sInf t : s) : α) = sInf ((↑) '' t : Set α) := by
-  rcases t.eq_empty_or_nonempty with rfl | h
-  · have h : IsGLB (∅ : Set s) ⟨⊤, hs⟩ := isGLB_empty_iff.mpr fun x => le_top
-    simp [h.sInf_eq]
-  · exact Set.OrdConnected.coe_sInf s h ht
 
 end OrdConnected
 
