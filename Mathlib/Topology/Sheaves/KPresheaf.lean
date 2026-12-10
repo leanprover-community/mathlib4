@@ -381,7 +381,7 @@ def toPresheafFunctorMap {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) :
 
 @[simp]
 lemma toPresheafFunctorMapId {G : KPresheaf A X} : toPresheafFunctorMap (𝟙 G) = 𝟙 _:= by
-  aesop
+  cat_disch
 
 /-- The functor sending K-presheaves into presheaves -/
 @[simps, implicit_reducible]
@@ -425,9 +425,9 @@ def homEquivToFun : F ⟶ G.toPresheaf where
  app U := (G.isLimitToPresheafObjCone U.unop).lift (homEquivToFunCone τ U.unop)
  naturality {U V} i := by
   ext K
-  simpa [baseChangeCompactsInside] using toKPresheafObj_w_assoc _ (show
-    op (openNhdsOfCompactsInside (baseChangeCompactsInside i.unop K)) ⟶
-    op (openNhdsOfCompactsInside K) from i) _
+  let i' : op (openNhdsOfCompactsInside (baseChangeCompactsInside i.unop K)) ⟶
+    op (openNhdsOfCompactsInside K) := i
+  simpa [baseChangeCompactsInside] using toKPresheafObj_w_assoc _ i' _
 
 /-- The cocone to build `KPresheaf.adjunction.homEquivInvFun` -/
 @[simps, implicit_reducible]
@@ -441,9 +441,9 @@ def homEquivInvFun : F.toKPresheaf ⟶ G where
   app K := (F.isColimitToKPresheafObjCocone K.unop).desc (homEquivInvFunCocone σ _)
   naturality {K L} i := by
     ext U
-    simpa [baseChangeOpenNhds] using whisker_eq _ (toPresheafObj_w G (show
-      op (compactsInsideOfOpenNhds U) ⟶ op (compactsInsideOfOpenNhds (baseChangeOpenNhds i.unop U))
-      from i)).symm
+    let i' : op (compactsInsideOfOpenNhds U) ⟶
+      op (compactsInsideOfOpenNhds (baseChangeOpenNhds i.unop U)) := i
+    simpa [baseChangeOpenNhds, i'] using σ.app (op U) ≫= (toPresheafObj_w G i').symm
 
 end adjunction
 
@@ -453,22 +453,22 @@ def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
   Adjunction.mkOfHomEquiv ⟨fun _ _ => {
     toFun := adjunction.homEquivToFun
     invFun := adjunction.homEquivInvFun
-    left_inv _:= by aesop
-    right_inv _ := by aesop} , by aesop, by aesop⟩
+    left_inv _:= by cat_disch
+    right_inv _ := by cat_disch } , by cat_disch, by cat_disch⟩
 
 @[simp]
 lemma adjunction_unit_app_app_πToPresheafObj (F : Presheaf A X) (U : (Opens X)ᵒᵖ)
     (K : U.unop.compactsInside) :
     (adjunction.unit.app F).app U ≫ F.toKPresheaf.πToPresheafObj K =
-    F.ιToKPresheafObj (openNhdsOfCompactsInside K):= by
-  aesop
+    F.ιToKPresheafObj (openNhdsOfCompactsInside K) := by
+  cat_disch
 
 @[simp]
 lemma ιToKPresheafObj_adjunction_counit_app_app (G : KPresheaf A X) (K : (Compacts X)ᵒᵖ)
      (U : K.unop.openNhds) :
     G.toPresheaf.ιToKPresheafObj U ≫ (adjunction.counit.app G).app K =
-    G.πToPresheafObj (compactsInsideOfOpenNhds U):= by
-  aesop
+    G.πToPresheafObj (compactsInsideOfOpenNhds U) := by
+  cat_disch
 
 end KPresheaf
 
