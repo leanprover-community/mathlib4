@@ -49,7 +49,7 @@ New `simprocs` that run even in `dsimp` have caused breakages in this file.
 
 For now, we just turn off the offending simprocs in this file.
 
-*However*, hopefully it is possible to refactor the material here so that no disabling of
+_However_, hopefully it is possible to refactor the material here so that no disabling of
 simprocs is needed.
 
 See issue https://github.com/leanprover-community/mathlib4/issues/27382.

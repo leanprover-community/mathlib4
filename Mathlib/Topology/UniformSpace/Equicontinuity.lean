@@ -48,20 +48,20 @@ respectively.
 
 Throughout this file, we use :
 
-- `ι`, `κ` for indexing types
-- `X`, `Y`, `Z` for topological spaces
-- `α`, `β`, `γ` for uniform spaces
+* `ι`, `κ` for indexing types
+* `X`, `Y`, `Z` for topological spaces
+* `α`, `β`, `γ` for uniform spaces
 
 ## Implementation notes
 
 We choose to express equicontinuity as a properties of indexed families of functions rather
 than sets of functions for the following reasons:
 
-- it is really easy to express equicontinuity of `H : Set (X → α)` using our setup: it is just
+* it is really easy to express equicontinuity of `H : Set (X → α)` using our setup: it is just
   equicontinuity of the family `(↑) : ↥H → (X → α)`. On the other hand, going the other way around
   would require working with the range of the family, which is always annoying because it
   introduces useless existentials.
-- in most applications, one doesn't work with bare functions but with a more specific hom type
+* in most applications, one doesn't work with bare functions but with a more specific hom type
   `hom`. Equicontinuity of a set `H : Set hom` would then have to be expressed as equicontinuity
   of `coe_fn '' H`, which is super annoying to work with. This is much simpler with families,
   because equicontinuity of a family `𝓕 : ι → hom` would simply be expressed as equicontinuity

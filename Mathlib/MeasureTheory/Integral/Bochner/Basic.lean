@@ -1418,10 +1418,12 @@ namespace Mathlib.Meta.Positivity
 open Qq Lean Meta MeasureTheory
 
 attribute [local instance] monadLiftOptionMetaM in
-/-- Positivity extension for integrals.
+/--
+Positivity extension for integrals.
 
 This extension only proves non-negativity, strict positivity is more delicate for integration and
-requires more assumptions. -/
+requires more assumptions.
+-/
 @[positivity MeasureTheory.integral _ _]
 meta def evalIntegral : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do

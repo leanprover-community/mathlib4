@@ -39,7 +39,6 @@ There are characterizations and criteria for a set to be a 14-set in the paper
 
 * `Topology.ClosureCompl.nodup_theFourteen_fourteenSet`:
   the application of all 14 operations on the defined `fourteenSet` in ℝ gives no duplicates.
-
 * `Topology.ClosureCompl.ncard_isObtainable_fourteenSet`:
   for the defined `fourteenSet` in ℝ, there are exactly 14 distinct sets that can be obtained from
   `fourteenSet` using the closure and complement operations.
