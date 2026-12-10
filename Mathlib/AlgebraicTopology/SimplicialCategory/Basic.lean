@@ -82,11 +82,11 @@ def comp (s : (sHom K L).obj m) (t : (sHom L M).obj m) : (sHom K M).obj m :=
   (sHomComp K L M).app m (s, t)
 
 @[simp]
-lemma idS_comp (s : (sHom K L).obj m) : comp (idS m K) s = s :=
+lemma idS_comp (s : (sHom K L).obj m) : comp (id m K) s = s :=
   ConcreteCategory.congr_hom (congr_app (e_id_comp SSet K L) m) s
 
 @[simp]
-lemma comp_idS (s : (sHom K L).obj m) : comp s (idS m L) = s :=
+lemma comp_idS (s : (sHom K L).obj m) : comp s (id m L) = s :=
   ConcreteCategory.congr_hom (congr_app (e_comp_id SSet K L) m) s
 
 lemma comp_assoc (s : (sHom K L).obj m) (t : (sHom L M).obj m) (r : (sHom M N).obj m) :
@@ -106,7 +106,7 @@ structure Level (C : Type u) [Category.{v} C] [SimplicialCategory C]
 
 instance : Category.{v} (Level C m) where
   Hom A B := (sHom A.as B.as).obj m
-  id A := sHom.idS m A.as
+  id A := sHom.id m A.as
   comp s t := sHom.comp s t
   id_comp := sHom.idS_comp
   comp_id := sHom.comp_idS
