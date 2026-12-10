@@ -21,7 +21,7 @@ Note that we make no guarantees of being the longest sublist with this property;
 ## Main statements
 
 * `List.destutter_sublist`: `l.destutter` is a sublist of `l`.
-* `List.isChain_destutter`: `l.destutter` satisfies `IsChain R`.
+* `List.isChain_destutter`: `l.destutter` satisfies `List.IsChain R`.
 * Analogies of these theorems for `List.destutter'`.
 
 ## Tags
@@ -159,7 +159,7 @@ theorem destutter_eq_nil : ∀ {l : List α}, destutter R l = [] ↔ l = []
 
 variable {R}
 
-/-- For a relation-preserving map, `destutter` commutes with `map`. -/
+/-- For a relation-preserving map, `List.destutter` commutes with `List.map`. -/
 theorem map_destutter {f : α → β} : ∀ {l : List α}, (∀ a ∈ l, ∀ b ∈ l, R a b ↔ R₂ (f a) (f b)) →
     (l.destutter R).map f = (l.map f).destutter R₂
   | [], hl => by simp
@@ -172,13 +172,13 @@ theorem map_destutter {f : α → β} : ∀ {l : List α}, (∀ a ∈ l, ∀ b �
         (subset_cons_self _ _) hc) _ (cons_subset_cons _ (subset_cons_self _ _) hd),
         map_destutter fun c hc d hd ↦ hl _ (subset_cons_self _ _ hc) _ (subset_cons_self _ _ hd)]
 
-/-- For an injective function `f`, `destutter' (≠)` commutes with `map f`. -/
+/-- For an injective function `f`, `List.destutter' (≠)` commutes with `List.map f`. -/
 theorem map_destutter_ne {f : α → β} (h : Injective f) [DecidableEq α] [DecidableEq β] :
     (l.destutter (· ≠ ·)).map f = (l.map f).destutter (· ≠ ·) :=
   map_destutter fun _ _ _ _ ↦ h.ne_iff.symm
 
-/-- `destutter'` on a relation like `≠` or `<`, whose negation is transitive, has length monotone
-under a `¬R` changing of the first element. -/
+/-- `List.destutter'` on a relation like `≠` or `<`, whose negation is transitive, has length
+monotone under a `¬R` changing of the first element. -/
 theorem length_destutter'_cotrans_ge [i : IsTrans α Rᶜ] :
     ∀ {a} {l : List α}, ¬R b a → (l.destutter' R b).length ≤ (l.destutter' R a).length
   | a, [], hba => by simp
@@ -232,13 +232,13 @@ theorem length_destutter_le_length_destutter_cons [IsEquiv α Rᶜ] :
 
 variable {l l₁ l₂}
 
-/-- `destutter (≠)` has length monotone under `List.cons`. -/
+/-- `List.destutter (≠)` has length monotone under `List.cons`. -/
 theorem length_destutter_ne_le_length_destutter_cons [DecidableEq α] :
     (l.destutter (· ≠ ·)).length ≤ ((a :: l).destutter (· ≠ ·)).length :=
   length_destutter_le_length_destutter_cons
 
 /--
-`destutter` of relations like `≠`, whose negation is an equivalence relation,
+`List.destutter` of relations like `≠`, whose negation is an equivalence relation,
 gives a list of maximal length over any chain.
 
 In other words, `l.destutter R` is an `R`-chain sublist of `l`, and is at least as long as any other
@@ -263,7 +263,7 @@ lemma IsChain.length_le_length_destutter [IsEquiv α Rᶜ] :
     simpa [destutter_cons_cons, rel_of_isChain_cons_cons hl₁]
       using! hl₁.tail.length_le_length_destutter (hl.cons_cons _)
 
-/-- `destutter (≠)` gives a list of maximal length over any chain.
+/-- `List.destutter (≠)` gives a list of maximal length over any chain.
 
 In other words, `l.destutter (≠)` is a `≠`-chain sublist of `l`, and is at least as long as any
 other `≠`-chain sublist. -/
