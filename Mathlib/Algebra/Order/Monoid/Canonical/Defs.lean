@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Units.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Units
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -192,9 +193,6 @@ variable [Monoid α]
 
 section PartialOrder
 variable [PartialOrder α] [CanonicallyOrderedMul α] {a : α}
-
-@[to_additive] instance CanonicallyOrderedCommMonoid.toUniqueUnits : Unique αˣ where
-  uniq a := Units.ext <| le_one_iff_eq_one.mp (le_of_mul_le_left a.mul_inv.le)
 
 end PartialOrder
 
