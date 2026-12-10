@@ -9,6 +9,7 @@ import Mathlib.Tactic.TacticAnalysis.Declarations -- only needed temporarily for
 
 set_option linter.flexible true
 set_option linter.unusedVariables false
+set_option linter.unusedTactic false
 
 /-! # Basic tests for the flexible linter
 
@@ -18,7 +19,6 @@ tests for these can be found in `MathlibTest/Linter/Flexible/ImportHeavy.lean`
 
 TODO: make output message appear only once for wildcard
 -/
-
 
 def n : Nat := 1
 def m : Nat := 1
@@ -91,7 +91,7 @@ info: Try this:
   [apply] simp only [Nat.add_zero] at *
 ---
 info: `exact Nat.le_succ_of_le h`
-uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line
+uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line 98.
 -/
 #guard_msgs (substring := true) in
 example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
@@ -111,7 +111,7 @@ warning: `simp at *` is a flexible tactic that potentially modifies all hypothes
 Note: This linter can be disabled with `set_option linter.flexible false`
 ---
 info: `exact h2`
-uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line
+uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line 118.
 -/
 #guard_msgs (substring := true) in
 example {a b : Nat} (h1 : 0 + 0 = 0) (h2 : a ≤ b) : a ≤ b := by
@@ -131,7 +131,7 @@ warning: `simp at *` is a flexible tactic that potentially modifies all hypothes
 Note: This linter can be disabled with `set_option linter.flexible false`
 ---
 info: `exact h2`
-uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line
+uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line 138.
 -/
 #guard_msgs (substring := true) in
 example {a b : Nat} (h1 : 0 + 0 = 0) (h2 : a ≤ b) : a ≤ b := by
@@ -157,7 +157,7 @@ info: Try this:
   [apply] simp only [Nat.add_zero] at *
 ---
 info: `exact h`
-uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line
+uses a rigid tactic. Previously, the flexible tactic `simp`, which potentially modified all hypotheses and the goal with a wildcard `*`, was used on line 164.
 -/
 #guard_msgs (substring := true) in
 example {a b : Nat} (h : a = b) : a + 0 = b := by
@@ -199,7 +199,7 @@ info: Try this:
   [apply] simp only [Nat.add_zero]
 ---
 info: `assumption`
-modifies the current goal, which was modified by the flexible tactic `simp` on line
+modifies the current goal, which was modified by the flexible tactic `simp` on line 206!
 -/
 #guard_msgs (substring := true) in
 example {a b : Nat} (h : a = b) : a + 0 = b := by
@@ -241,7 +241,7 @@ info: Try this:
   [apply] simp only [Nat.zero_ne_one, and_self]
 ---
 info: `contradiction`
-modifies the current goal, which was modified by the flexible tactic `simp` on line
+modifies the current goal, which was modified by the flexible tactic `simp` on line 248!
 -/
 #guard_msgs (substring := true) in
 example (h : 0 = 1 ∨ 0 = 1) : 0 = 1 ∧ 0 = 1 := by
@@ -272,7 +272,7 @@ info: Try this:
   [apply] simp only [Nat.zero_ne_one, and_self]
 ---
 info: `contradiction`
-modifies the current goal, which was modified by the flexible tactic `simp` on line
+modifies the current goal, which was modified by the flexible tactic `simp` on line 279!
 -/
 #guard_msgs (substring := true) in
 example (h : 0 = 1 ∨ 0 = 1) : 0 = 1 ∧ 0 = 1 := by
@@ -293,7 +293,7 @@ warning: `simp at h k` is a flexible tactic modifying `h`. Try `simp?` and use t
 Note: This linter can be disabled with `set_option linter.flexible false`
 ---
 info: `rw [← Classical.not_not (a := True)] at h`
-uses `h`, which was modified by the flexible tactic `simp` on line
+uses `h`, which was modified by the flexible tactic `simp` on line 301!
 -/
 #guard_msgs (substring := true) in
 -- `simp at h` stains `h` but not other locations
@@ -424,7 +424,7 @@ warning: `simp at h k` is a flexible tactic modifying `h`. Try `simp?` and use t
 Note: This linter can be disabled with `set_option linter.flexible false`
 ---
 info: `rw [← Classical.not_not (a := True)] at h`
-uses `h`, which was modified by the flexible tactic `simp` on line
+uses `h`, which was modified by the flexible tactic `simp` on line 432!
 -/
 #guard_msgs (substring := true) in
 -- `simp at h` stains `h` but not other locations
@@ -490,6 +490,77 @@ example {h : False} : 0 = 1 ∧ 0 = 1 := by
     rw [← Classical.not_not (a := False)] at h
     rwa [← Classical.not_not (a := False)]
 
+-- Declaring a fresh local with the same name does not use the stained hypothesis.
+#guard_msgs in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  let h := 3
+  trivial
+
+#guard_msgs in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  have h := 3
+  trivial
+
+-- The right-hand side may still refer to the old hypothesis with the same name.
+/--
+warning: `simp at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `let h := h`
+uses `h`, which was modified by the flexible tactic `simp` on line
+-/
+#guard_msgs (substring := true) in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  let h := h
+  trivial
+
+/--
+warning: `simp at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `have h := h`
+uses `h`, which was modified by the flexible tactic `simp` on line
+-/
+#guard_msgs (substring := true) in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  have h := h
+  trivial
+
+-- References in a declaration's type also count as uses of the old hypothesis.
+/--
+warning: `simp at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `let h : h = h := rfl`
+uses `h`, which was modified by the flexible tactic `simp` on line
+-/
+#guard_msgs (substring := true) in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  let h : h = h := rfl
+  trivial
+
+/--
+warning: `simp at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `have h : h = h := rfl`
+uses `h`, which was modified by the flexible tactic `simp` on line
+-/
+#guard_msgs (substring := true) in
+example (x y : Nat) (h : x + 0 = y) : True := by
+  simp at h
+  have h : h = h := rfl
+  trivial
+
 section test_internals
 open Lean Mathlib.Linter Flexible
 
@@ -520,3 +591,176 @@ end
   let h := mkIdent `h
   let hc ← `(Lean.Parser.Tactic.elimTarget|$h:ident)
   IO.println s!"{(toStained (← `(tactic| cases $hc))).toArray}"
+
+/-!
+## Tests for `simp?`, `simp!`, etc
+-/
+
+-- Check that `simp?` triggers the flexible linter, but `simp? only` does not.
+/--
+info: Try this:
+  [apply] simp only [Nat.add_zero]
+---
+warning: `simp?` is a flexible tactic modifying `⊢`. Use the suggested `simp only [...]` string.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp?` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp?
+  exact Nat.le_succ_of_le h
+
+/--
+info: Try this:
+  [apply] simp only [Nat.add_zero]
+-/
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp? only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- Check that `simp_all?` triggers the flexible linter, but its `only` variant does not.
+/--
+info: Try this:
+  [apply] simp_all only [Nat.add_zero]
+---
+warning: `simp_all?` is a flexible tactic modifying `⊢`. Use the suggested `simp_all only [...]` string.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp_all?` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all?
+  exact Nat.le_succ_of_le h
+
+/--
+info: Try this:
+  [apply] simp_all only [Nat.add_zero]
+-/
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all? only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- Check that `simp?!` triggers the flexible linter, but `simp?! only` does not.
+/--
+info: Try this:
+  [apply] simp! only [Nat.add_zero]
+---
+warning: `simp?!` is a flexible tactic modifying `⊢`. Use the suggested `simp! only [...]` string.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp?!` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp?!
+  exact Nat.le_succ_of_le h
+
+/--
+info: Try this:
+  [apply] simp! only [Nat.add_zero]
+-/
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp?! only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- Check that `simp_all?!` triggers the flexible linter, but its `only` variant does not.
+/--
+info: Try this:
+  [apply] simp_all! only [Nat.add_zero]
+---
+warning: `simp_all?!` is a flexible tactic modifying `⊢`. Use the suggested `simp_all! only [...]` string.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp_all?!` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all?!
+  exact Nat.le_succ_of_le h
+
+/--
+info: Try this:
+  [apply] simp_all! only [Nat.add_zero]
+-/
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all?! only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- Check that `simp!` triggers the flexible linter, but its `only` variant does not.
+/--
+warning: `simp!` is a flexible tactic modifying `⊢`. Try `simp?!` and use the suggested `simp! only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp!` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp!
+  exact Nat.le_succ_of_le h
+
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp! only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- Check that `simp_all!` triggers the flexible linter, but its `only` variant does not.
+/--
+warning: `simp_all!` is a flexible tactic modifying `⊢`. Try `simp_all?!` and use the suggested `simp_all! only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact Nat.le_succ_of_le h`
+modifies the current goal, which was modified by the flexible tactic `simp_all!` on line
+-/
+#guard_msgs (substring := true) in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all!
+  exact Nat.le_succ_of_le h
+
+-- An explicit `only` list permits a subsequent rigid tactic.
+#guard_msgs in
+example {a b : Nat} (h : a ≤ b) : a + 0 ≤ b + 1 := by
+  simp_all! only [Nat.add_zero]
+  exact Nat.le_succ_of_le h
+
+-- `cbv` is flexible: it may follow a flexible tactic, and a rigid tactic may not follow it.
+def cbvFoo (n : Nat) : Nat := n + 1
+
+#guard_msgs in
+example : 0 + cbvFoo 1 = 2 := by
+  simp
+  cbv
+
+#guard_msgs in
+example (h : [1, 2].reverse.length = 2) : 2 = 2 := by
+  cbv at h
+  simp at h ⊢
+
+/--
+warning: `cbv at h` is a flexible tactic modifying `h`.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+---
+info: `exact h`
+uses `h`, which was modified by the flexible tactic `cbv` on line
+-/
+#guard_msgs (substring := true) in
+example (k : Nat) (h : k = cbvFoo 1) : k = 2 := by
+  cbv at h
+  exact h

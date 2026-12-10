@@ -194,7 +194,7 @@ theorem alternatingProd_simple_eq_wordProd (i j : B) (m : ℕ) :
 theorem simple_isArtinLiftable : M.IsArtinLiftable M.simple := fun i j => by
   simp only [alternatingProd_simple_eq_wordProd]
   convert M.toCoxeterSystem.wordProd_braidWord_eq i j using 2
-  all_goals simp only [CoxeterSystem.braidWord, M.symmetric]
+  simp only [CoxeterSystem.braidWord, M.symmetric]
 
 /-- The canonical homomorphism from the Artin group to the Coxeter group. -/
 def artinToCoxeter : M.ArtinGroup →* M.Group :=
@@ -208,7 +208,7 @@ theorem artinToCoxeter_artinGenerator (i : B) :
 /-- The homomorphism from the Artin group to the Coxeter group is surjective. -/
 theorem artinToCoxeter_surjective : Function.Surjective M.artinToCoxeter := by
   rw [← MonoidHom.range_eq_top]
-  rw [eq_top_iff, ← M.toCoxeterSystem.subgroup_closure_range_simple, Subgroup.closure_le]
+  rw [eq_top_iff, ← M.toCoxeterSystem.subgroupClosure_range_simple, Subgroup.closure_le]
   intro x hx
   obtain ⟨i, rfl⟩ := hx
   exact ⟨M.artinGenerator i, M.artinToCoxeter_artinGenerator i⟩

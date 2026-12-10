@@ -6,8 +6,10 @@ Authors: María Inés de Frutos-Fernández, Yaël Dillies
 module
 
 public import Mathlib.Basic.NNReal.Defs
-public import Mathlib.Data.FunLike.Module
 public import Mathlib.Order.ConditionallyCompleteLattice.Group
+
+import Mathlib.Algebra.Group.Action.FunLike
+import Mathlib.Algebra.Module.FunLike
 
 /-!
 # Group seminorms
@@ -28,7 +30,7 @@ is positive-semidefinite and subadditive. A norm further only maps zero to zero.
 * `NonarchAddGroupNorm`: A nonarchimedean seminorm `f` such that `f x = 0 → x = 0` for all `x`.
 * `GroupNorm`: A seminorm `f` such that `f x = 0 → x = 1` for all `x`.
 
-## Notes
+## Implementation notes
 
 The corresponding hom classes are defined in `Analysis.Order.Hom.Basic` to be used by absolute
 values.
@@ -96,7 +98,6 @@ structure NonarchAddGroupSeminorm (G : Type*) [AddGroup G] extends ZeroHom G ℝ
 /-! NOTE: We do not define `NonarchAddGroupSeminorm` as an extension of `AddGroupSeminorm`
   to avoid having a superfluous `add_le'` field in the resulting structure. The same applies to
   `NonarchAddGroupNorm` below. -/
-
 
 /-- A norm on an additive group `G` is a function `f : G → ℝ` that preserves zero, is subadditive
 and such that `f (-x) = f x` and `f x = 0 → x = 0` for all `x`. -/
@@ -170,7 +171,6 @@ instance (priority := 100) NonarchAddGroupNormClass.toAddGroupNormClass
 
 /-! ### Seminorms -/
 
-
 namespace GroupSeminorm
 
 section Group
@@ -187,6 +187,23 @@ instance groupSeminormClass : GroupSeminormClass (GroupSeminorm E) E ℝ where
   map_one_eq_zero f := f.map_one'
   map_mul_le_add f := f.mul_le'
   map_inv_eq_map f := f.inv'
+
+/-- Turn an element of a type `F` satisfying `GroupSeminormClass F E ℝ` into an actual
+`GroupSeminorm` on `E`. -/
+@[to_additive
+/-- Turn an element of a type `F` satisfying `AddGroupSeminormClass F E ℝ` into an actual
+`AddGroupSeminorm` on `E`. -/]
+protected def ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
+    GroupSeminorm E where
+  toFun := f
+  map_one' := map_one_eq_zero f
+  mul_le' := map_mul_le_add f
+  inv' := map_inv_eq_map f
+
+@[to_additive (attr := simp)]
+theorem coe_ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
+    ⇑(GroupSeminorm.ofClass f) = f :=
+  rfl
 
 @[to_additive (attr := simp)]
 theorem toFun_eq_coe : p.toFun = p :=
@@ -226,8 +243,7 @@ instance instZeroGroupSeminorm : Zero (GroupSeminorm E) :=
       inv' := fun _ => rfl }⟩
 
 @[to_additive]
-instance : IsZeroApply (GroupSeminorm E) E ℝ where
-  zero_apply _ := rfl
+instance : IsZeroApply (GroupSeminorm E) where
 
 @[deprecated (since := "2026-07-10")] alias _root_.GroupSeminorm.coe_zero := FunLike.coe_zero
 @[deprecated (since := "2026-07-10")] alias _root_.AddGroupSeminorm.coe_zero := FunLike.coe_zero
@@ -252,8 +268,7 @@ instance : Add (GroupSeminorm E) :=
       inv' := fun x => by simp_rw [map_inv_eq_map p, map_inv_eq_map q] }⟩
 
 @[to_additive]
-instance : IsAddApply (GroupSeminorm E) E ℝ where
-  add_apply _ _ _ := rfl
+instance : IsAddApply (GroupSeminorm E) where
 
 @[deprecated (since := "2026-07-10")] alias _root_.GroupSeminorm.coe_add := FunLike.coe_add
 @[deprecated (since := "2026-07-10")] alias _root_.AddGroupSeminorm.coe_add := FunLike.coe_add
@@ -268,13 +283,13 @@ open scoped Classical in
 noncomputable instance : SupSet (GroupSeminorm E) where
   sSup s :=
     if h : BddAbove s then
-      { toFun x := ⨆ p : s, p.1 x
+      { toFun x := ⨆ p : s, p.val x
         map_one' := by simp
         mul_le' x y := by
           obtain (rfl | hs) := eq_empty_or_nonempty s
           · simp
           · have : Nonempty s := hs.to_subtype
-            refine ciSup_le fun p ↦ (map_mul_le_add p.1 x y).trans ?_
+            refine ciSup_le fun p ↦ (map_mul_le_add p.val x y).trans ?_
             gcongr
             all_goals
               apply le_ciSup (f := (DFunLike.coe · _) ∘ Subtype.val) ?_ p
@@ -336,7 +351,7 @@ an additive group seminorm. -/]
 def comp (p : GroupSeminorm E) (f : F →* E) : GroupSeminorm F where
   toFun x := p (f x)
   map_one' := by simp_rw [f.map_one, map_one_eq_zero p]
-  mul_le' _ _ := (congr_arg p <| f.map_mul _ _).trans_le <| map_mul_le_add p _ _
+  mul_le' _ _ := congr(p $(f.map_mul ..)).trans_le <| map_mul_le_add p _ _
   inv' x := by simp_rw [map_inv, map_inv_eq_map p]
 
 @[to_additive (attr := simp)]
@@ -449,6 +464,18 @@ instance nonarchAddGroupSeminormClass :
   map_zero f := f.map_zero'
   map_neg_eq_map' f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `NonarchAddGroupSeminormClass F E` into an actual
+`NonarchAddGroupSeminorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+    NonarchAddGroupSeminorm E where
+  __ := AddGroupSeminorm.ofClass f
+  add_le_max' := map_add_le_max f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+    ⇑(NonarchAddGroupSeminorm.ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toZeroHom_eq_coe : ⇑p.toZeroHom = p := by
   rfl
@@ -482,8 +509,7 @@ instance : Zero (NonarchAddGroupSeminorm E) :=
       add_le_max' := fun r s => by simp only [Pi.zero_apply]; rw [max_eq_right]; rfl
       neg' := fun _ => rfl }⟩
 
-instance : IsZeroApply (NonarchAddGroupSeminorm E) E ℝ where
-  zero_apply _ := rfl
+instance : IsZeroApply (NonarchAddGroupSeminorm E) where
 
 @[deprecated (since := "2026-07-10")] alias coe_zero := FunLike.coe_zero
 
@@ -496,13 +522,13 @@ open scoped Classical in
 noncomputable instance : SupSet (NonarchAddGroupSeminorm E) where
   sSup s :=
     if h : BddAbove s then
-      { toFun x := ⨆ p : s, p.1 x
+      { toFun x := ⨆ p : s, p.val x
         map_zero' := by simp
         add_le_max' x y := by
           obtain (rfl | hs) := eq_empty_or_nonempty s
           · simp
           · have : Nonempty s := hs.to_subtype
-            refine ciSup_le fun p ↦ (map_add_le_max p.1 x y).trans ?_
+            refine ciSup_le fun p ↦ (map_add_le_max p.val x y).trans ?_
             gcongr
             all_goals
               apply le_ciSup (f := (DFunLike.coe · _) ∘ Subtype.val) ?_ p
@@ -602,8 +628,7 @@ instance : SMul R (GroupSeminorm E) :=
       inv' := fun x => by simp_rw [map_inv_eq_map p] }⟩
 
 @[to_additive (dont_translate := R) instIsSMulApplyReal]
-instance : IsSMulApply R (GroupSeminorm E) E ℝ where
-  smul_apply _ _ _ := rfl
+instance : IsSMulApply R (GroupSeminorm E) where
 
 @[deprecated (since := "2026-07-10")] alias coe_smul := FunLike.coe_smul
 
@@ -660,8 +685,7 @@ instance : SMul R (NonarchAddGroupSeminorm E) :=
         apply map_add_le_max
       neg' := fun x => by simp_rw [map_neg_eq_map p] }⟩
 
-instance : IsSMulApply R (NonarchAddGroupSeminorm E) E ℝ where
-  smul_apply _ _ _ := rfl
+instance : IsSMulApply R (NonarchAddGroupSeminorm E) where
 
 @[deprecated (since := "2026-07-10")] alias coe_smul := FunLike.coe_smul
 
@@ -680,7 +704,6 @@ end NonarchAddGroupSeminorm
 
 /-! ### Norms -/
 
-
 namespace GroupNorm
 
 section Group
@@ -698,6 +721,19 @@ instance groupNormClass : GroupNormClass (GroupNorm E) E ℝ where
   map_mul_le_add f := f.mul_le'
   map_inv_eq_map f := f.inv'
   eq_one_of_map_eq_zero f := f.eq_one_of_map_eq_zero' _
+
+/-- Turn an element of a type `F` satisfying `GroupNormClass F E ℝ` into an actual
+`GroupNorm` on `E`. -/
+@[to_additive
+/-- Turn an element of a type `F` satisfying `AddGroupNormClass F E ℝ` into an actual
+`AddGroupNorm` on `E`. -/]
+protected def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : GroupNorm E where
+  __ := GroupSeminorm.ofClass f
+  eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
+
+@[to_additive (attr := simp)]
+theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(GroupNorm.ofClass f) = f :=
+  rfl
 
 @[to_additive (attr := simp)]
 theorem toGroupSeminorm_eq_coe : ⇑p.toGroupSeminorm = p :=
@@ -737,8 +773,7 @@ instance : Add (GroupNorm E) :=
         of_not_not fun h => hx.not_gt <| add_pos (map_pos_of_ne_one p h) (map_pos_of_ne_one q h) }⟩
 
 @[to_additive]
-instance : IsAddApply (GroupNorm E) E ℝ where
-  add_apply _ _ _ := rfl
+instance : IsAddApply (GroupNorm E) where
 
 @[deprecated (since := "2026-07-10")] alias _root_.GroupNorm.coe_add := FunLike.coe_add
 @[deprecated (since := "2026-07-10")] alias _root_.AddGroupNorm.coe_add := FunLike.coe_add
@@ -806,6 +841,18 @@ instance nonarchAddGroupNormClass : NonarchAddGroupNormClass (NonarchAddGroupNor
   map_zero f := f.map_zero'
   map_neg_eq_map' f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
+
+/-- Turn an element of a type `F` satisfying `NonarchAddGroupNormClass F E` into an actual
+`NonarchAddGroupNorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+    NonarchAddGroupNorm E where
+  __ := NonarchAddGroupSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+    ⇑(NonarchAddGroupNorm.ofClass f) = f :=
+  rfl
 
 @[simp]
 theorem toNonarchAddGroupSeminorm_eq_coe : ⇑p.toNonarchAddGroupSeminorm = p :=

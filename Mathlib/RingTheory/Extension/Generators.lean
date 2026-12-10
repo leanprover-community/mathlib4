@@ -5,22 +5,21 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Extension.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.MvPolynomial.Tower
-public import Mathlib.RingTheory.TensorProduct.MvPolynomial
-public import Mathlib.RingTheory.Extension.Basic
+
+import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
-
 # Generators of algebras
 
 ## Main definition
 
-- `Algebra.Generators`: A family of generators of an `R`-algebra `S` consists of
-  1. `ι`: The type of variables.
-  2. `val : ι → S`: The assignment of each variable to a value.
-  3. `σ`: A set-theoretic section of the induced `R`-algebra homomorphism `R[X] → S`, where we
+- `Algebra.Generators`: Given a type `ι` of variables, a family of generators of an `R`-algebra
+  `S` consists of
+  1. `val : ι → S`: The assignment of each variable to a value.
+  2. `σ`: A set-theoretic section of the induced `R`-algebra homomorphism `R[X] → S`, where we
      write `R[X]` for `R[ι]`.
 
 - `Algebra.Generators.Hom`: Given a commuting square
@@ -37,16 +36,6 @@ public import Mathlib.RingTheory.Extension.Basic
 
 - `Algebra.Generators.mvPolynomial`: The canonical `R`-generators of the polynomial algebra
   `MvPolynomial ι R`, indexed by `ι` via the variables `X`.
-
-## TODOs
-
-Currently, Lean does not see through the `ι` field of terms of `Generators R S` obtained
-from constructions, e.g. composition. This causes fragile and cumbersome proofs, because
-`simp` and `rw` often don't work properly. `Generators R S` (and `Presentation R S`, etc.) should
-be refactored in a way that makes these equalities reducibly def-eq, for example
-by unbundling the `ι` field or making the field globally reducible in constructions using
-unification hints.
-
 -/
 
 @[expose] public section
@@ -57,10 +46,9 @@ open TensorProduct MvPolynomial
 
 variable (R : Type u) (S : Type v) (ι : Type w) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- A family of generators of an `R`-algebra `S` consists of
-1. `ι`: The type of variables.
-2. `val : ι → S`: The assignment of each variable to a value in `S`.
-3. `σ`: A section of `R[X] → S`. -/
+/-- Given a type `ι` of variables, a family of generators of an `R`-algebra `S` consists of
+1. `val : ι → S`: The assignment of each variable to a value in `S`.
+2. `σ`: A section of `R[X] → S`, where we write `R[X]` for `R[ι]`. -/
 structure Algebra.Generators where
   /-- The assignment of each variable to a value in `S`. -/
   val : ι → S
@@ -428,7 +416,7 @@ lemma Hom.algebraMap_toAlgHom (f : Hom P P') (x) : MvPolynomial.aeval P'.val (f.
     algebraMap S S' (MvPolynomial.aeval P.val x) := by
   suffices ((MvPolynomial.aeval P'.val).restrictScalars R).comp f.toAlgHom =
       (IsScalarTower.toAlgHom R S S').comp (MvPolynomial.aeval P.val) from
-    DFunLike.congr_fun this x
+    congr($this x)
   apply MvPolynomial.algHom_ext
   intro i
   simp [Hom.toAlgHom]
@@ -459,7 +447,7 @@ def Hom.equivAlgHom :
     Hom P P' ≃ { f : P.Ring →ₐ[R] P'.Ring //
       ∀ x, aeval P'.val (f x) = algebraMap S S' (aeval P.val x) } where
   toFun f := ⟨f.toAlgHom, f.algebraMap_toAlgHom⟩
-  invFun f := ⟨fun i ↦ f.1 (.X i), fun i ↦ by simp [f.2]⟩
+  invFun f := ⟨fun i ↦ f.val (.X i), fun i ↦ by simp [f.property]⟩
   left_inv f := by ext; simp
   right_inv f := by ext; simp
 
@@ -561,7 +549,7 @@ lemma toAlgHom_ofComp_rename (Q : Generators S T ι') (P : Generators R S ι) (p
     (Q.ofComp P).toAlgHom ((rename Sum.inr) p) = C (algebraMap _ _ p) :=
   have : (Q.ofComp P).toAlgHom.comp (rename Sum.inr) =
     (IsScalarTower.toAlgHom R S Q.Ring).comp (IsScalarTower.toAlgHom R P.Ring S) := by ext; simp
-  DFunLike.congr_fun this p
+  congr($this p)
 
 lemma toAlgHom_ofComp_surjective (Q : Generators S T ι') (P : Generators R S ι) :
     Function.Surjective (Q.ofComp P).toAlgHom := by
@@ -627,9 +615,8 @@ noncomputable abbrev ker : Ideal P.Ring := P.toExtension.ker
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-lemma ker_eq_ker_aeval_val : P.ker = RingHom.ker (aeval P.val) := by
-  simp only [ker, Extension.ker, toExtension_Ring, algebraMap_eq]
-  rfl
+lemma ker_eq_ker_aeval_val : P.ker = RingHom.ker (RingHomClass.toRingHom <| aeval P.val) := by
+  simp [ker, Extension.ker, algebraMap_eq]
 
 lemma ker_mvPolynomial : (mvPolynomial R ι).ker = ⊥ := by
   simp [ker_eq_ker_aeval_val, SetLike.ext_iff, aeval_X_left]
@@ -655,20 +642,20 @@ lemma ker_ofAlgHom {I : Type*} (f : MvPolynomial I R →ₐ[R] S) (h : Function.
 lemma ker_ofAlgEquiv (P : Generators R S ι) {T : Type*} [CommRing T] [Algebra R T] (e : S ≃ₐ[R] T) :
     (P.ofAlgEquiv e).ker = P.ker := by
   rw [ker_eq_ker_aeval_val, ofAlgEquiv_val, Function.comp_def, ← AlgHom.coe_ofClass,
-    ← MvPolynomial.comp_aeval, ← AlgHom.comap_ker, ← RingHom.ker_coe_toRingHom,
-    AlgHomClass.toRingHom_ofClass, AlgHom.ker_coe_equiv, ← RingHom.ker_eq_comap_bot,
-    ← ker_eq_ker_aeval_val]
+    ← MvPolynomial.comp_aeval, ← AlgHom.comap_ker, AlgHomClass.toRingHom_ofClass,
+    AlgHom.ker_coe_equiv, ← RingHom.ker_eq_comap_bot, ← ker_eq_ker_aeval_val]
 
 lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
-    P.ker.map (Q.toComp P).toAlgHom = RingHom.ker (Q.ofComp P).toAlgHom := by
+    P.ker.map (Q.toComp P).toAlgHom =
+      RingHom.ker (RingHomClass.toRingHom (Q.ofComp P).toAlgHom) := by
   let : DecidableEq (ι' →₀ ℕ) := Classical.decEq _
   apply le_antisymm
   · rw [Ideal.map_le_iff_le_comap]
     rintro x (hx : algebraMap P.Ring S x = 0)
     have : (Q.ofComp P).toAlgHom.comp (Q.toComp P).toAlgHom = IsScalarTower.toAlgHom R _ _ := by
       ext1; simp
-    simp only [Ideal.mem_comap,
-      RingHom.mem_ker, ← AlgHom.comp_apply, this, IsScalarTower.toAlgHom_apply]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, ← AlgHom.comp_apply, this,
+      IsScalarTower.toAlgHom_apply]
     rw [IsScalarTower.algebraMap_apply P.Ring S, hx, map_zero]
   · rintro x (h₂ : (Q.ofComp P).toAlgHom x = 0)
     let e : (ι' ⊕ ι →₀ ℕ) ≃+ (ι' →₀ ℕ) × (ι →₀ ℕ) :=
@@ -703,7 +690,7 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
         intro j
         obtain ⟨j, rfl⟩ := e.surjective j
         simp_all
-      rw [Finset.sum_filter, ← finsum_eq_sum_of_support_subset _ (this x)]
+      rw [Finset.sum_filter, RingHom.coe_coe, ← finsum_eq_sum_of_support_subset _ (this x)]
       induction x using MvPolynomial.induction_on' with
       | monomial v a =>
         rw [finsum_eq_sum_of_support_subset _ (this _), ← Finset.sum_filter]
@@ -725,9 +712,9 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
         simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add, ite_add_zero]
         rw [finsum_add_distrib, hp, hq]
         · refine (((support p).map e).finite_toSet.subset ?_)
-          convert! this p
+          convert this p
         · refine (((support q).map e).finite_toSet.subset ?_)
-          convert! this q
+          convert this q
 
 /--
 Given `R[X] → S` and `S[Y] → T`, this is the lift of an element in `ker(S[Y] → T)`
@@ -736,22 +723,22 @@ to `ker(R[X][Y] → S[Y] → T)` constructed from `P.σ`.
 noncomputable
 def kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x : Q.ker) :
     (Q.comp P).ker := by
-  refine ⟨(AddMonoidAlgebra.coeff x.1).sum fun n r ↦ ?_, ?_⟩
+  refine ⟨(AddMonoidAlgebra.coeff x.val).sum fun n r ↦ ?_, ?_⟩
   · -- The use of `refine` is intentional to control the elaboration order
     -- so that the term has type `(Q.comp P).Ring` and not `MvPolynomial (Q.ι ⊕ P.ι) R`
     refine rename ?_ (P.σ r) * monomial ?_ 1
     exacts [Sum.inr, n.mapDomain Sum.inl]
   · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker]
-    conv_rhs => rw [← aeval_val_eq_zero x.2, ← x.1.support_sum_monomial_coeff]
-    simp only [Finsupp.sum, map_sum, map_mul, aeval_rename, Function.comp_def, comp_val,
-      Sum.elim_inr, aeval_monomial, map_one, Finsupp.prod_mapDomain_index_inj Sum.inl_injective,
-      Sum.elim_inl, one_mul]
+    conv_rhs => rw [← aeval_val_eq_zero x.property, ← x.val.support_sum_monomial_coeff]
+    simp only [Finsupp.sum, map_sum, map_mul, RingHom.coe_coe, aeval_rename, Function.comp_def,
+      comp_val, Sum.elim_inr, aeval_monomial, map_one,
+      Finsupp.prod_mapDomain_index_inj Sum.inl_injective, Sum.elim_inl, one_mul]
     congr! with v i
     simp_rw [← IsScalarTower.toAlgHom_apply R, ← comp_aeval, AlgHom.comp_apply, P.aeval_val_σ]
 
 lemma ofComp_kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x : Q.ker) :
     (Q.ofComp P).toAlgHom (kerCompPreimage Q P x) = x := by
-  conv_rhs => rw [← x.1.support_sum_monomial_coeff]
+  conv_rhs => rw [← x.val.support_sum_monomial_coeff]
   rw [kerCompPreimage, map_finsuppSum, Finsupp.sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   simp only [map_mul, Hom.toAlgHom_monomial]
@@ -766,28 +753,30 @@ lemma ofComp_kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x
 lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     Ideal.map (Q.ofComp P).toAlgHom (Q.comp P).ker = Q.ker := by
   ext x
-  rw [Ideal.mem_map_iff_of_surjective _ (toAlgHom_ofComp_surjective Q P)]
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    simp only [ker_eq_ker_aeval_val,
-      RingHom.mem_ker] at hx ⊢
-    rw [← hx, Hom.algebraMap_toAlgHom, algebraMap_self_apply]
-  · intro hx
-    exact ⟨_, (kerCompPreimage Q P ⟨x, hx⟩).2, ofComp_kerCompPreimage Q P ⟨x, hx⟩⟩
+  rw [Ideal.mem_map_iff_of_surjective]
+  · constructor
+    · rintro ⟨x, hx, rfl⟩
+      simp only [ker_eq_ker_aeval_val,
+        RingHom.mem_ker] at hx ⊢
+      rw [← hx, RingHom.coe_coe, RingHom.coe_coe, Hom.algebraMap_toAlgHom, algebraMap_self_apply,
+        RingHom.coe_coe]
+    · intro hx
+      exact ⟨_, (kerCompPreimage Q P ⟨x, hx⟩).property, ofComp_kerCompPreimage Q P ⟨x, hx⟩⟩
+  · exact toAlgHom_ofComp_surjective Q P
 
 lemma ker_comp_eq_sup (Q : Generators S T ι') (P : Generators R S ι) :
     (Q.comp P).ker =
       Ideal.map (Q.toComp P).toAlgHom P.ker ⊔ Ideal.comap (Q.ofComp P).toAlgHom Q.ker := by
-  rw [← map_ofComp_ker Q P,
-    Ideal.comap_map_of_surjective _ (toAlgHom_ofComp_surjective Q P)]
-  rw [← sup_assoc, Algebra.Generators.map_toComp_ker, ← RingHom.ker_eq_comap_bot]
-  apply le_antisymm (le_trans le_sup_right le_sup_left)
-  simp only [le_sup_left, sup_of_le_left, sup_le_iff, le_refl, and_true]
-  intro x hx
-  simp only [RingHom.mem_ker] at hx
-  rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
-    ← algebraMap_self_apply (MvPolynomial.aeval _ x)]
-  rw [← Generators.Hom.algebraMap_toAlgHom (Q.ofComp P), hx, map_zero]
+  rw [← map_ofComp_ker Q P, Ideal.comap_map_of_surjective]
+  · rw [← sup_assoc, Algebra.Generators.map_toComp_ker, ← RingHom.ker_eq_comap_bot]
+    apply le_antisymm (le_trans le_sup_right le_sup_left)
+    simp only [le_sup_left, sup_of_le_left, sup_le_iff, le_refl, and_true]
+    intro x hx
+    simp only [RingHom.mem_ker, RingHom.coe_coe] at hx
+    rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe,
+      ← algebraMap_self_apply (MvPolynomial.aeval _ x)]
+    rw [← Generators.Hom.algebraMap_toAlgHom (Q.ofComp P), hx, map_zero]
+  · exact toAlgHom_ofComp_surjective Q P
 
 lemma toAlgHom_ofComp_localizationAway (g : S) [IsLocalization.Away g T] :
     ((localizationAway T g).ofComp P).toAlgHom
