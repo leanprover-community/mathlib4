@@ -339,7 +339,7 @@ section
 
 variable [HasZeroMorphisms C] [HasZeroMorphisms D]
   (K L : HomologicalComplex C c) (f : K ⟶ L) (e : c.Embedding c')
-    (F : C ⥤ D) [F.PreservesZeroMorphisms]
+  (F : C ⥤ D) [F.PreservesZeroMorphisms]
 
 open Classical in
 /-- Auxiliary definition for `mapHomologicalComplexExtendIso`. -/
