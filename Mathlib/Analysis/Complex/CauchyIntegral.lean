@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
@@ -647,8 +649,7 @@ theorem hasDerivAt_circleIntegral_sub_zpow_smul {f : ℂ → E} {R : ℝ} {c w :
         Complex.norm_I, mul_one, norm_circleMap_zero]
       ring
     rw [norm_eq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left key (by positivity))
-      (norm_nonneg _)
+    gcongr
   · -- Integrability of the bound
     exact (IntervalIntegrable.norm hf).const_mul _
   · -- Differentiability of the integrand in `x`, for `x` near `w`

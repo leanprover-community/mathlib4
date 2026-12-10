@@ -510,10 +510,9 @@ theorem le_comp_radius_of_summable (q : FormalMultilinearSeries 𝕜 F G)
     le_radius_of_bound_nnreal _
       (∑' i : Σ n, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst) fun n => ?_
   calc
-    ‖FormalMultilinearSeries.comp q p n‖₊ * r ^ n ≤
-        ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
-      rw [tsum_fintype, ← Finset.sum_mul]
-      exact mul_le_mul' (nnNorm_sum_le _ _) le_rfl
+    ‖q.comp p n‖₊ * r ^ n ≤ ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
+      rw [tsum_fintype, ← Finset.sum_mul, FormalMultilinearSeries.comp]
+      grw [nnNorm_sum_le]
     _ ≤ ∑' i : Σ n : ℕ, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst :=
       NNReal.tsum_comp_le_tsum_of_inj hr sigma_mk_injective
 
@@ -863,7 +862,6 @@ theorem AnalyticAt.comp_of_eq {g : F → G} {f : E → F} {y : F} {x : E} (hg : 
     (hf : AnalyticAt 𝕜 f x) (hy : f x = y) : AnalyticAt 𝕜 (g ∘ f) x := by
   rw [← hy] at hg
   exact hg.comp hf
-@[deprecated (since := "2026-05-18")] alias AnalyticAt.comp_of_eq' := AnalyticAt.fun_comp_of_eq
 
 theorem AnalyticAt.comp_analyticWithinAt {g : F → G} {f : E → F} {x : E} {s : Set E}
     (hg : AnalyticAt 𝕜 g (f x)) (hf : AnalyticWithinAt 𝕜 f s x) :
@@ -954,7 +952,7 @@ theorem CPolynomialOn.comp' {s : Set E} {g : F → G} {f : E → F} (hg : CPolyn
 theorem CPolynomialOn.comp {s : Set E} {t : Set F} {g : F → G} {f : E → F}
     (hg : CPolynomialOn 𝕜 g t) (hf : CPolynomialOn 𝕜 f s) (st : Set.MapsTo f s t) :
     CPolynomialOn 𝕜 (g ∘ f) s :=
-  comp' (mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
+  comp' (.mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
 
 /-!
 ### Associativity of the composition of formal multilinear series

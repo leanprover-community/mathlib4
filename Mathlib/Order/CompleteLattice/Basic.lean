@@ -18,6 +18,7 @@ This file contains basic results on complete lattices.
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -570,6 +571,11 @@ theorem iSup_range {g : β → α} {f : ι → β} : ⨆ b ∈ range f, g b = �
 @[to_dual]
 theorem sSup_image {s : Set β} {f : β → α} : sSup (f '' s) = ⨆ a ∈ s, f a := by
   rw [← iSup_subtype'', sSup_image']
+
+@[to_dual]
+theorem biSup_preimage {s : Set α} {f : β → α} (hf : s ⊆ Set.range f) :
+    ⨆ a ∈ f ⁻¹' s, f a = sSup s := by
+  rw [← sSup_image, s.image_preimage_eq_of_subset hf]
 
 @[to_dual]
 theorem OrderIso.map_sSup_eq_sSup_symm_preimage [CompleteLattice β] (f : α ≃o β) (s : Set α) :
