@@ -192,7 +192,7 @@ theorem rename_aeval [Algebra R S] {υ : Type*}
     (f : σ → MvPolynomial τ S) (g : τ → υ) (φ : MvPolynomial σ R) :
     rename g (aeval f φ) = aeval (fun i => rename g <| f i) φ := by
   rw [← AlgHom.restrictScalars_apply R (rename g), ← AlgHom.comp_apply]
-  refine DFunLike.congr_fun ?_ φ
+  congr
   ext1 i
   simp
 
