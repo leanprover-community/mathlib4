@@ -69,7 +69,8 @@ open scoped Classical in
 theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩, ← traceAux_def]
-  exact LinearMap.congr_fun (traceAux_eq R _ b) f
+  congr 1
+  apply traceAux_eq
 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
