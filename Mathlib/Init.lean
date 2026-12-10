@@ -14,6 +14,7 @@ public meta import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 public meta import Mathlib.Tactic.Linter.DirectoryDependency
 public meta import Mathlib.Tactic.Linter.DocPrime
 public meta import Mathlib.Tactic.Linter.DocString
+public meta import Mathlib.Tactic.Linter.EllipsisFewHoles
 public meta import Mathlib.Tactic.Linter.EllipsisPlaceholders
 public meta import Mathlib.Tactic.Linter.EmptyLine
 public meta import Mathlib.Tactic.Linter.FlexibleLinter
