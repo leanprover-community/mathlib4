@@ -29,11 +29,11 @@ any commutative monoid.
 
 ## Main Results
 
-- `isSemilinearSet_setOfPred_eq`: the set of solutions to a linear equation `a + f x = b + g y` is
+* `isSemilinearSet_setOfPred_eq`: the set of solutions to a linear equation `a + f x = b + g y` is
   semilinear.
-- `IsSemilinearSet.inter`, `IsSemilinearSet.diff`: semilinear sets are closed under intersection and
+* `IsSemilinearSet.inter`, `IsSemilinearSet.diff`: semilinear sets are closed under intersection and
   set difference.
-- `IsSemilinearSet.compl`: semilinear sets in a finitely generated commutative monoid are closed
+* `IsSemilinearSet.compl`: semilinear sets in a finitely generated commutative monoid are closed
   under complement.
 
 ## References

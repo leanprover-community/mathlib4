@@ -33,6 +33,7 @@ charts here are obtained by composing the open partial homeomorphisms `stereogra
 isometries from `(ℝ ∙ v)ᗮ` to Euclidean space.
 
 We prove two lemmas about `C^n` maps:
+
 * `contMDiff_coe_sphere` states that the coercion map from the sphere into `E` is analytic;
   this is a useful tool for constructing smooth maps *from* the sphere.
 * `contMDiff.codRestrict_sphere` states that a map from a manifold into the sphere is
@@ -43,6 +44,7 @@ As an application we prove `contMDiffNegSphere`, that the antipodal map is analy
 
 Finally, we equip the `Circle` (defined in `Analysis.Complex.Circle` to be the sphere in `ℂ`
 centred at `0` of radius `1`) with the following structure:
+
 * a charted space with model space `EuclideanSpace ℝ (Fin 1)` (inherited from `Metric.Sphere`)
 * an analytic Lie group with model with corners `𝓡 1`
 
@@ -107,11 +109,13 @@ theorem continuousOn_stereoToFun :
   (contDiffOn_stereoToFun (n := 0)).continuousOn
 
 variable (v) in
-/-- Auxiliary function for the construction of the reverse direction of the stereographic
+/--
+Auxiliary function for the construction of the reverse direction of the stereographic
 projection.  This is a map from the orthogonal complement of a unit vector `v` in an inner product
 space `E` to `E`; we will later prove that it takes values in the unit sphere.
 
-For most purposes, use `stereoInvFun`, not `stereoInvFunAux`. -/
+For most purposes, use `stereoInvFun`, not `stereoInvFunAux`.
+-/
 def stereoInvFunAux (w : E) : E :=
   (‖w‖ ^ 2 + 4)⁻¹ • ((4 : ℝ) • w + (‖w‖ ^ 2 - 4) • v)
 

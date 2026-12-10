@@ -45,6 +45,7 @@ def runCmd (s : String) : IO String := do
 /--
 `getHeader fname fileContent keepTrailing` takes as input two strings and a `Bool`ean.
 It uses
+
 * `fname`, as the path of a file (which need not exist);
 * `fileContent`, as the content of `fname` (regardless of whether the file exists and what its
   content is);
@@ -215,6 +216,7 @@ def mkModName (fname : System.FilePath) : String :=
 * an optional comment to add in the `deprecated module` syntax.
 
 It returns a pair consisting of
+
 * an array of `MessageData` giving details about the last time that `fname` was modified
   and when it was deleted;
 * if `rename = some preRenamedModule`, then a suggestion to create a file with `import newName`

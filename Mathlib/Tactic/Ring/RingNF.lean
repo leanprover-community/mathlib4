@@ -76,6 +76,7 @@ Evaluates an expression `e` into a normalized representation as a polynomial.
 
 This is a variant of `Mathlib.Tactic.Ring.eval`, the main driver of the `ring` tactic.
 It differs in
+
 * operating on `Expr` (input) and `Simp.Result` (output), rather than typed `Qq` versions of these;
 * throwing an error if the expression `e` is an atom for the `ring` tactic.
 -/
@@ -218,7 +219,7 @@ macro (name := ring) "ring" : tactic =>
   `noncomm_ring`, `abel` or `module` instead.")
 
 /--
-The tactic `ring` evaluates expressions in *commutative* (semi)rings.
+The tactic `ring` evaluates expressions in _commutative_ (semi)rings.
 This is the conv tactic version, which rewrites a target which is a ring equality to `True`.
 
 See also the `ring` tactic.
