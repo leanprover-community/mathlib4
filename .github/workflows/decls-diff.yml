@@ -138,29 +138,29 @@ jobs:
           BASE_REF: ${{ steps.pr.outputs.base-ref }}
         run: |
           set -euo pipefail
-          # A successful push build of the merge-base on the given branch that still
-          # carries its `import-graph` artifact. Expired artifacts stay listed with
-          # `expired: true`, and downloading one fails.
+          # Prints the newest successful push build of the merge-base on branch `$1`
+          # that still carries its `import-graph` artifact, or nothing. Expired
+          # artifacts stay listed with `expired: true`, and downloading one fails.
+          # An API error fails the step: it is not a cache miss.
           find_run() {
-            local run
-            local -a runs
-            mapfile -t runs < <(gh api -X GET "repos/$REPO/actions/runs" \
-                                  -f head_sha="$MB" -f event=push -f status=success -f branch="$1" \
-                                  --jq '.workflow_runs[] | select(.name=="continuous integration") | .id')
-            for run in "${runs[@]}"; do
-              if [ "$(gh api "repos/$REPO/actions/runs/$run/artifacts" \
-                        --jq '[.artifacts[] | select(.name=="import-graph" and (.expired | not))] | length')" -gt 0 ]; then
+            local runs run live
+            runs="$(gh api -X GET "repos/$REPO/actions/runs" \
+                      -f head_sha="$MB" -f event=push -f status=success -f branch="$1" \
+                      --jq '.workflow_runs[] | select(.name=="continuous integration") | .id')" || return 1
+            for run in $runs; do
+              live="$(gh api "repos/$REPO/actions/runs/$run/artifacts" \
+                        --jq '[.artifacts[] | select(.name=="import-graph" and (.expired | not))] | length')" || return 1
+              if [ "$live" -gt 0 ]; then
                 echo "$run"
                 return 0
               fi
             done
-            return 1
           }
-          RUN="$(find_run "$BASE_REF" || true)"
+          RUN="$(find_run "$BASE_REF")"
           # A `bump/*` branch contains `master`, so the merge-base can be a `master`
           # commit, whose build ran on `master`.
           if [ -z "$RUN" ] && [ "$BASE_REF" != "master" ]; then
-            RUN="$(find_run master || true)"
+            RUN="$(find_run master)"
           fi
           if [ -n "$RUN" ]; then
             {
