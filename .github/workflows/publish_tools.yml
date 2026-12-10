@@ -5,7 +5,7 @@
 # artifact instead of a checkout plus a ~30s build. They build the tools from source
 # when no artifact is available, when a non-`master` tools branch is requested
 # (bors, ci_dev), or when the artifact's tool sources differ from
-# those at the calling workflow's commit.
+# those at the commit that get-tools builds the tools from.
 #
 # Trust model: get-tools downloads the artifact only from this workflow's `push`
 # runs on canonical `master`, so a CI run that uses the artifact runs tools built

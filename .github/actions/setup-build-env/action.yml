@@ -159,9 +159,10 @@ runs:
     # Populate `tools-branch/` with the trusted CI tooling (the `cache` binary and
     # the `lake-build-*` helper scripts invoked by path). On canonical mathlib4,
     # get-tools uses the prebuilt `tools-bin` artifact when its tool sources match
-    # the workflow's commit. Otherwise it builds from source: for fork PRs at
+    # `tools_source_ref`. Otherwise it builds from source at that ref: for fork PRs
     # `github.workflow_sha`, the base-branch commit whose workflow
-    # `pull_request_target` runs, so fork code never builds the tools.
+    # `pull_request_target` runs, so fork code never builds the tools. A caller
+    # without `tools_branch_ref` otherwise gets the tools of the commit that it builds.
     # `publish_tools.yml` describes the trust model.
     - name: Get CI tools
       uses: ./workflow-actions/.github/actions/get-tools
