@@ -253,8 +253,8 @@ def getNames (mctx : MetavarContext) : List Name :=
 /--
 For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
 
-- If the tactic is used, erase it from the set of tactics.
-- If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
+* If the tactic is used, erase it from the set of tactics.
+* If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
 -/
 def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
     (trees : PersistentArray InfoTree)

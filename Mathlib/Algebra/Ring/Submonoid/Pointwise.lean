@@ -211,9 +211,11 @@ end NonUnitalNonAssocSemiring
 section NonUnitalNonAssocRing
 variable [NonUnitalNonAssocRing R]
 
-/-- `AddSubmonoid.neg` distributes over multiplication.
+/--
+`AddSubmonoid.neg` distributes over multiplication.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def hasDistribNeg : HasDistribNeg (AddSubmonoid R) where
   neg_mul x y := by

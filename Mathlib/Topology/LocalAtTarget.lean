@@ -13,18 +13,18 @@ public import Mathlib.Topology.Sets.OpenCover
 
 We show that the following properties of continuous maps are local at the target :
 
-- `Topology.IsInducing`
-- `IsOpenMap`
-- `IsClosedMap`
-- `Topology.IsEmbedding`
-- `Topology.IsOpenEmbedding`
-- `Topology.IsClosedEmbedding`
-- `GeneralizingMap`
+* `Topology.IsInducing`
+* `IsOpenMap`
+* `IsClosedMap`
+* `Topology.IsEmbedding`
+* `Topology.IsOpenEmbedding`
+* `Topology.IsClosedEmbedding`
+* `GeneralizingMap`
 
 We show that the following properties of continuous maps are local at the source:
 
-- `IsOpenMap`
-- `GeneralizingMap`
+* `IsOpenMap`
+* `GeneralizingMap`
 -/
 
 public section

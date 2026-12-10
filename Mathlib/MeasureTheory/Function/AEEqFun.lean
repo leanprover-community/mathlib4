@@ -40,7 +40,6 @@ See `Mathlib/MeasureTheory/Function/L1Space/AEEqFun.lean` for `L¹` space.
 
   See `mk_add_mk`, `neg_mk`, `mk_sub`, `smul_mk`,
   `coeFn_add`, `coeFn_neg`, `coeFn_sub`, `coeFn_smul`
-
 * The order structure of `L⁰` :
   `≤` can be defined in a similar way: `[f] ≤ [g]` if `f a ≤ g a` for almost all `a` in domain.
   And `α →ₘ β` inherits the preorder and partial order of `β`.
@@ -270,10 +269,12 @@ section compMeasurePreserving
 variable [TopologicalSpace γ] [MeasurableSpace β] {ν : MeasureTheory.Measure β}
   {f : α → β} {g : β → γ}
 
-/-- Composition of an almost everywhere equal function and a quasi-measure-preserving function.
+/--
+Composition of an almost everywhere equal function and a quasi-measure-preserving function.
 
 This is an important special case of `AEEqFun.compQuasiMeasurePreserving`. We use a separate
-definition so that lemmas that need `f` to be measure preserving can be `@[simp]` lemmas. -/
+definition so that lemmas that need `f` to be measure preserving can be `@[simp]` lemmas.
+-/
 def compMeasurePreserving (g : β →ₘ[ν] γ) (f : α → β) (hf : MeasurePreserving f μ ν) : α →ₘ[μ] γ :=
   g.compQuasiMeasurePreserving f hf.quasiMeasurePreserving
 

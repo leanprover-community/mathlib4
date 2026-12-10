@@ -31,26 +31,20 @@ Notation used here:
 
 * `instance : CompleteLattice (NonUnitalSubring R)` : the complete lattice structure on the
   non-unital subrings.
-
 * `NonUnitalSubring.center` : the center of a non-unital ring `R`.
-
 * `NonUnitalSubring.closure` : non-unital subring closure of a set, i.e., the smallest
   non-unital subring that includes the set.
-
 * `NonUnitalSubring.gi` : `closure : Set M → NonUnitalSubring M` and coercion
   `coe : NonUnitalSubring M → Set M`
   form a `GaloisInsertion`.
 
 * `comap f B : NonUnitalSubring A` : the preimage of a non-unital subring `B` along the
   non-unital ring homomorphism `f`
-
 * `map f A : NonUnitalSubring B` : the image of a non-unital subring `A` along the
   non-unital ring homomorphism `f`.
 
 * `Prod A B : NonUnitalSubring (R × S)` : the product of non-unital subrings
-
 * `f.range : NonUnitalSubring B` : the range of the non-unital ring homomorphism `f`.
-
 * `eq_locus f g : NonUnitalSubring R` : given non-unital ring homomorphisms `f g : R →ₙ+* S`,
      the non-unital subring of `R` where `f x = g x`
 
@@ -741,9 +735,11 @@ variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocR
 
 open NonUnitalSubring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
+/--
+Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →ₙ+* S) : R →ₙ+* f.range :=
   NonUnitalRingHom.codRestrict f f.range fun x => ⟨x, rfl⟩
 

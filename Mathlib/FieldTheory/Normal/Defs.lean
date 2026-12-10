@@ -16,7 +16,7 @@ In this file we define normal field extensions.
 
 ## Main Definitions
 
-- `Normal F K` where `K` is a field extension of `F`.
+* `Normal F K` where `K` is a field extension of `F`.
 -/
 
 @[expose] public section

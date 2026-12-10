@@ -21,13 +21,13 @@ where these unfoldings are a subset of the suggestions.
 
 For example, if the goal contains `1+1`, then it will suggest rewriting this into one of
 
-- `Nat.add 1 1`
-- `2`
+* `Nat.add 1 1`
+* `2`
 
 Clicking on a suggestion pastes a rewrite into the editor, which will be of the form
 
-- `rw [show 1+1 = Nat.add 1 1 from rfl]`
-- `rw [show 1+1 = 2 from rfl]`
+* `rw [show 1+1 = Nat.add 1 1 from rfl]`
+* `rw [show 1+1 = 2 from rfl]`
 
 It also takes into account the position of the selected expression if it appears in multiple places,
 and whether the rewrite is in the goal or a local hypothesis.
