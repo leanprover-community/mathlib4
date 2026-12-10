@@ -10,7 +10,7 @@ inputs:
     # Default pinned commit used by workflows unless they explicitly override.
     # Update this ref as needed to pick up changes to mathlib-ci scripts
     # This is also updated automatically by .github/workflows/update_dependencies.yml
-    default: eec7113bdb4ec815d3ceca02686c9fcb79a2977d
+    default: 80075dfb474c6ea65ed8838db48f7a65ce170041
   path:
     description: Checkout destination path.
     required: false
