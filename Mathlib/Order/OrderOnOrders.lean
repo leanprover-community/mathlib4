@@ -36,6 +36,7 @@ instance instPartialOrder : PartialOrder (Preorder α) :=
 
 @[simp] theorem le_eq (p q : Preorder α) : p ≤ q ↔ ∀ a b, p.le a b → q.le a b := Iff.rfl
 
+/-- The smallest preorder that extends a given relation. -/
 @[instance_reducible]
 def Preorder.reflTransGen (r : α → α → Prop) : Preorder α where
   le := Relation.ReflTransGen r
