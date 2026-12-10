@@ -254,6 +254,7 @@ Y' ⟶ Y
   ↗   ↗
 Z' ⟶ Z
 ```
+
 if the morphisms `g'` and `g` both have chosen pullbacks, then we get an induced morphism
 `pullbackMap f g f' g' comm₁ comm₂` from the chosen pullback of
 `f' : Y' ⟶ X'` along `g'` to the chosen pullback of `f : Y ⟶ X` along `g`.

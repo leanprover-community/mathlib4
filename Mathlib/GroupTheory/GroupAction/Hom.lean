@@ -893,10 +893,12 @@ notation:25 (name := «MulSemiringActionHomLocal≺»)
 notation:25 (name := «MulSemiringActionHomIdLocal≺»)
   R " →+*[" M:25 "] " S:0 => MulSemiringActionHom (MonoidHom.id M) R S
 
-/-- `MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
+/--
+`MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
 the ring structure and equivariant with respect to `φ`.
 
-You should extend this class when you extend `MulSemiringActionHom`. -/
+You should extend this class when you extend `MulSemiringActionHom`.
+-/
 class MulSemiringActionSemiHomClass (F : Type*)
     {M N : outParam Type*} [Monoid M] [Monoid N]
     (φ : outParam (M → N))

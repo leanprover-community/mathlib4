@@ -17,7 +17,7 @@ This collection must satisfy a certain "pullback compatibility" condition, sayin
 whenever `S` is a covering presieve on `X` and `f : Y ⟶ X` is a morphism, then there exists
 some covering sieve `T` on `Y` such that `T` factors through `S` along `f`.
 
-The main difference between a coverage and a Grothendieck pretopology is that we *do not*
+The main difference between a coverage and a Grothendieck pretopology is that we _do not_
 require `C` to have pullbacks.
 This is useful, for example, when we want to consider the Grothendieck topology on the category
 of extremally disconnected sets in the context of condensed mathematics.
@@ -63,7 +63,7 @@ namespace Presieve
 
 /--
 Given a morphism `f : Y ⟶ X`, a presieve `S` on `Y` and presieve `T` on `X`,
-we say that *`S` factors through `T` along `f`*, written `S.FactorsThruAlong T f`,
+we say that _`S` factors through `T` along `f`_, written `S.FactorsThruAlong T f`,
 provided that for any morphism `g : Z ⟶ Y` in `S`, there exists some
 morphism `e : W ⟶ X` in `T` and some morphism `i : Z ⟶ W` such that the obvious
 square commutes: `i ≫ e = g ≫ f`.
@@ -85,7 +85,7 @@ lemma FactorsThruAlong.pullbackArrows {X Y : C} (f : X ⟶ Y)
 Given `S T : Presieve X`, we say that `S` factors through `T` if any morphism in `S`
 factors through some morphism in `T`.
 
-The lemma `Presieve.isSheafFor_of_factorsThru` gives a *sufficient* condition for a
+The lemma `Presieve.isSheafFor_of_factorsThru` gives a _sufficient_ condition for a
 presheaf to be a sheaf for a presieve `T`, in terms of `S.FactorsThru T`, provided
 that the presheaf is a sheaf for `S`.
 -/
@@ -149,8 +149,8 @@ end Presieve
 variable (C) in
 /--
 The type `Coverage C` of coverages on `C`.
-A coverage is a collection of *covering* presieves on every object `X : C`,
-which satisfies a *pullback compatibility* condition.
+A coverage is a collection of _covering_ presieves on every object `X : C`,
+which satisfies a _pullback compatibility_ condition.
 Explicitly, this condition says that whenever `S` is a covering presieve for `X` and
 `f : Y ⟶ X` is a morphism, then there exists some covering presieve `T` for `Y`
 such that `T` factors through `S` along `f`.

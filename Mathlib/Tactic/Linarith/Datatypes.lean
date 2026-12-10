@@ -295,7 +295,7 @@ def parseCompAndExpr (e : Expr) : MetaM (Ineq × Expr) := do
 `mkSingleCompZeroOf c h` assumes that `h` is a proof of `t R 0`.
 It produces a pair `(R', h')`, where `h'` is a proof of `c*t R' 0`.
 Typically `R` and `R'` will be the same, except when `c = 0`, in which case `R'` is `=`.
-If `c = 1`, `h'` is the same as `h` -- specifically, it does *not* change the type to `1*t R 0`.
+If `c = 1`, `h'` is the same as `h` -- specifically, it does _not_ change the type to `1*t R 0`.
 -/
 def mkSingleCompZeroOf (c : Nat) (h : Expr) : MetaM (Ineq × Expr) := do
   let tp ← inferType h

@@ -16,7 +16,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
 
 ## Main result
 
-- `norm_le_interp_of_mem_verticalClosedStrip` :
+* `norm_le_interp_of_mem_verticalClosedStrip` :
   Hadamard three-line theorem: If `f` is a bounded function, continuous on
   `re ⁻¹' [l, u]` and differentiable on `re ⁻¹' (l, u)`, then for
   `M(x) := sup ((norm ∘ f) '' re ⁻¹' {x})`, that is `M(x)` is the supremum of the absolute value
@@ -25,7 +25,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
   This can be seen to be equivalent to the statement
   that `log M(re z)` is a convex function on `[0, 1]`.
 
-- `norm_le_interp_of_mem_verticalClosedStrip'` :
+* `norm_le_interp_of_mem_verticalClosedStrip'` :
   Variant of the above lemma in simpler terms. In particular, it makes no mention of the helper
   functions defined in this file.
 
@@ -90,7 +90,8 @@ In other words, this is the inverse of the right side of the target inequality:
 `|f(z)| ≤ |M(0) ^ (1-z)| * |M(1) ^ z|`.
 
 Shifting this by a positive epsilon allows us to prove the case when either of the boundaries
-is zero. -/
+is zero.
+-/
 noncomputable def invInterpStrip (ε : ℝ) : ℂ :=
   (ε + sSupNormIm f 0) ^ (z - 1) * (ε + sSupNormIm f 1) ^ (-z)
 
@@ -245,7 +246,8 @@ In other words, this is the right side of the target inequality:
 `|f(z)| ≤ |M(0) ^ (1-z)| * |M(1) ^ z|`.
 
 Note that if `sSupNormIm f 0 = 0 ∨ sSupNormIm f 1 = 0` then the power is not continuous
-since `0 ^ 0 = 1`. Hence the use of `ite`. -/
+since `0 ^ 0 = 1`. Hence the use of `ite`.
+-/
 noncomputable def interpStrip (z : ℂ) : ℂ :=
   if sSupNormIm f 0 = 0 ∨ sSupNormIm f 1 = 0
     then 0

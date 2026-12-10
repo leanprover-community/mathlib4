@@ -150,9 +150,11 @@ private lemma nonempty_of_doubling (h : #(A * A) < (3 / 2 : ℚ) * #A) : A.Nonem
   by_contra! rfl
   simp at h
 
-/-- If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
+/--
+If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
 
-Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup. -/
+Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup.
+-/
 def invMulSubgroup (A : Finset G) (h : #(A * A) < (3 / 2 : ℚ) * #A) : Subgroup G where
   carrier := A⁻¹ * A
   one_mem' := by

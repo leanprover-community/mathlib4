@@ -179,14 +179,16 @@ instance [IsFractionRing A A] : Finite (MaximalSpectrum A) :=
 
 variable {A}
 
-/-- An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
+/--
+An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
 some nonzero element. This is not true in general for finitely generated modules in commutative
 rings, see https://math.stackexchange.com/q/1189814 and http://dx.doi.org/10.2140/pjm.1979.83.375
 (keywords: Property (A), Quentel's Condition (C)).
 
 It is also not true that every finitely generated module over every commutative Noetherian ring
 is annihilated by some nonzero element if each element is annihilated by some nonzero element,
-see https://math.stackexchange.com/a/3187153. -/
+see https://math.stackexchange.com/a/3187153.
+-/
 theorem Ideal.bot_lt_annihilator_of_disjoint_nonZeroDivisors {I : Ideal A}
     (h : Disjoint (I : Set A) (nonZeroDivisors A)) : ⊥ < Module.annihilator A I := by
   obtain ⟨P, h, hP⟩ : ∃ P ∈ associatedPrimes A A, I ≤ P :=

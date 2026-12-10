@@ -227,9 +227,9 @@ theorem exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn
     _ = ∫ x in a..b, f x * L (g x) := by rw [← L.intervalIntegral_comp_comm hfg_interval]; simp
     _ = f a * ∫ x in a..ξ, L (g x) := hξ_eq
     _ = f a * L (∫ x in a..ξ, g x) := by rw [L.intervalIntegral_comp_comm hg_aξ]
-    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := mul_le_mul_of_nonneg_left
-      ((le_abs_self _).trans <| by simpa using
-        (L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x))) hfa
+    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := by
+      gcongr
+      exact (le_abs_self _).trans <| by simpa using L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x)
 
 /-- An inequality version of the second mean value theorem for interval integrals
 for vector-valued functions with a nonnegative monotone weight.

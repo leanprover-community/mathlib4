@@ -212,9 +212,11 @@ def getRel' (e : Expr) : Option (Name × Option Expr × Expr × Expr) :=
 
 mutual
 
-/-- Recursively call `grewriteCore` to process a subgoal of a `gcongr` lemma.
+/--
+Recursively call `grewriteCore` to process a subgoal of a `gcongr` lemma.
 
-Returns whether we have done a rewrite in this subgoal, in which case it has been closed. -/
+Returns whether we have done a rewrite in this subgoal, in which case it has been closed.
+-/
 partial def processGCongrHypothesisAux (goal : MVarId) (forward : Bool) (config : Config) :
     GRewriteM Bool := do
   let some (relName, rel?, lhs, rhs) := getRel' (← whnf (← goal.getType)) |
@@ -231,10 +233,12 @@ partial def processGCongrHypothesisAux (goal : MVarId) (forward : Bool) (config 
   else
     return false
 
-/-- Update the local contexts of the metavariables to include the variables introduced by the
+/--
+Update the local contexts of the metavariables to include the variables introduced by the
 `gcongr` lemma. This is a bit of a hack.
 
-Returns whether we have done a rewrite in this subgoal, in which case it has been closed. -/
+Returns whether we have done a rewrite in this subgoal, in which case it has been closed.
+-/
 partial def processGCongrHypothesis (goal : MVarId) (forward : Bool)
     (config : Config) : GRewriteM Bool := do
   -- If the local context was not changed, we don't need to modify the local contexts.
@@ -267,11 +271,13 @@ partial def processGCongrHypothesis (goal : MVarId) (forward : Bool)
   else
     processGCongrHypothesisAux goal forward config
 
-/-- Apply the `gcongr` lemma to the goal. The main subgoals are visited for rewriting in,
+/--
+Apply the `gcongr` lemma to the goal. The main subgoals are visited for rewriting in,
 and otherwise closed `by rfl`. If at least one rewrite has happened, we commit to this lemma,
 and we try to discharge the side goals.
 
-Returns whether we have done a rewrite in this subgoal, in which case it has been closed. -/
+Returns whether we have done a rewrite in this subgoal, in which case it has been closed.
+-/
 partial def processGCongrLemma (goal : MVarId) (lem : GCongrLemma) (forward : Bool)
     (config : Config) : GRewriteM Bool :=
   withTraceNode `Meta.grewrite (fun _ ↦
@@ -306,14 +312,16 @@ partial def processGCongrLemma (goal : MVarId) (lem : GCongrLemma) (forward : Bo
     dischargeSide mvarId
   return true
 
-/-- The core of the `grw` implementation. Rewrite in the expression `e` which occurs under the
+/--
+The core of the `grw` implementation. Rewrite in the expression `e` which occurs under the
 relation `relName`/`rel?`, using the `GRewriteLemma` stored in `GRewriteM`.
 If `e` itself cannot be rewritten, descend into subexpressions of `e` using `@[gcongr]` lemmas.
 
 `rel?` should be an expression with head symbol `relName`,
 unless the relation is `→`: `relName` is `_Implies` and `rel?` is `none`.
 
-Returns the new expression and a proof that it is related to `e`, if a rewrite was found. -/
+Returns the new expression and a proof that it is related to `e`, if a rewrite was found.
+-/
 partial def grewriteCore (relName : Name) (rel? : Option Expr) (e : Expr) (forward : Bool)
     (config : Config) : GRewriteM (Option (Expr × Expr)) :=
   withTraceNodeBefore `Meta.grewrite (fun _ ↦ return m!"visiting `{e}` in the \
