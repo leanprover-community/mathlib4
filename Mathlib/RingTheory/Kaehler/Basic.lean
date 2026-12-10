@@ -8,8 +8,9 @@ module
 public import Mathlib.RingTheory.Derivation.ToSquareZero
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Ideal.Cotangent
-public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.Tactic.SuppressCompilation
+
+import Mathlib.RingTheory.IsTensorProduct
 
 /-!
 # The module of Kähler differentials
@@ -60,7 +61,7 @@ variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`. -/
 abbrev KaehlerDifferential.ideal : Ideal (S ⊗[R] S) :=
-  RingHom.ker (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)
+  RingHom.ker ((TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S)
 
 variable {S}
 
@@ -110,7 +111,7 @@ theorem KaehlerDifferential.submodule_span_range_eq_ideal :
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · rintro x (hx : _ = _)
     have : x - TensorProduct.lmul' (S := S) R x ⊗ₜ[R] (1 : S) = x := by
-      rw [hx, TensorProduct.zero_tmul, sub_zero]
+      rw [← RingHom.coe_coe, hx, TensorProduct.zero_tmul, sub_zero]
     rw [← this]
     clear this hx
     refine TensorProduct.inductionOn x ?_ ?_
@@ -293,7 +294,8 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, hx, y.prop, zero_smul, zero_smul, zero_add]
+      rw [Derivation.tensorProductTo_mul, ← RingHom.coe_coe, hx, y.prop, zero_smul, zero_smul,
+        zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
 theorem Derivation.liftKaehlerDifferential_apply (D : Derivation R S M) (x) :
@@ -375,8 +377,8 @@ def KaehlerDifferential.quotientCotangentIdealRingEquiv :
 def KaehlerDifferential.quotientCotangentIdeal :
     ((S ⊗ S ⧸ KaehlerDifferential.ideal R S ^ 2) ⧸
         (KaehlerDifferential.ideal R S).cotangentIdeal) ≃ₐ[S] S :=
-  { KaehlerDifferential.quotientCotangentIdealRingEquiv R S with
-    commutes' := (KaehlerDifferential.quotientCotangentIdealRingEquiv R S).apply_symm_apply }
+  .ofCommutes (KaehlerDifferential.quotientCotangentIdealRingEquiv R S)
+    (KaehlerDifferential.quotientCotangentIdealRingEquiv R S).apply_symm_apply
 
 theorem KaehlerDifferential.End_equiv_aux (f : S →ₐ[R] S ⊗ S ⧸ KaehlerDifferential.ideal R S ^ 2) :
     (Ideal.Quotient.mkₐ R (KaehlerDifferential.ideal R S).cotangentIdeal).comp f =
@@ -542,11 +544,11 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def KaehlerDifferential.derivationQuotKerTotal :
     Derivation R S ((S →₀ S) ⧸ KaehlerDifferential.kerTotal R S) where
   toFun x := 1𝖣x
-  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add _ _ _ _ _
-  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul _ _ _ _ _
+  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add ..
+  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul ..
   map_one_eq_zero' := KaehlerDifferential.kerTotal_mkQ_single_algebraMap_one _ _ _
   leibniz' a b :=
-    (KaehlerDifferential.kerTotal_mkQ_single_mul _ _ _ _ _).trans
+    (KaehlerDifferential.kerTotal_mkQ_single_mul ..).trans
       (by simp_rw [← Finsupp.smul_single_one _ (1 * _ : S)]; dsimp; simp)
 
 theorem KaehlerDifferential.derivationQuotKerTotal_apply (x) :
@@ -811,7 +813,7 @@ def KaehlerDifferential.kerCotangentToTensor :
 
 @[simp]
 lemma KaehlerDifferential.kerCotangentToTensor_toCotangent (x) :
-    kerCotangentToTensor R A B (Ideal.toCotangent _ x) = 1 ⊗ₜ D _ _ x.1 := rfl
+    kerCotangentToTensor R A B (Ideal.toCotangent _ x) = 1 ⊗ₜ D _ _ x.val := rfl
 
 variable [Algebra R B] [IsScalarTower R A B]
 
@@ -825,7 +827,7 @@ theorem KaehlerDifferential.range_kerCotangentToTensor
   · rintro ⟨x, rfl⟩
     obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ x
     simp only [kerCotangentToTensor_toCotangent, Submodule.restrictScalars_mem, LinearMap.mem_ker,
-      mapBaseChange_tmul, map_D, RingHom.mem_ker.mp x.2, map_zero, smul_zero]
+      mapBaseChange_tmul, map_D, RingHom.mem_ker.mp x.property, map_zero, smul_zero]
   · intro hx
     obtain ⟨x, rfl⟩ := LinearMap.rTensor_surjective Ω[A⁄R] (g := Algebra.linearMap A B) h x
     obtain ⟨x, rfl⟩ := (TensorProduct.lid _ _).symm.surjective x

@@ -30,7 +30,6 @@ to `EMetricSpace` at the end.
 
 @[expose] public section
 
-
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
 open Filter Set Topology Set.Notation
@@ -160,7 +159,7 @@ theorem uniformSpace_edist :
 
 theorem uniformity_basis_edist :
     (𝓤 α).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : α × α | edist p.1 p.2 < ε } :=
-  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
+  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ ..
 
 theorem Metric.nhds_basis_eball : (𝓝 x).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) (Metric.eball x) :=
   nhds_basis_uniformity uniformity_basis_edist
@@ -760,22 +759,22 @@ open Metric
 
 @[simp]
 theorem preimage_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (eball a.1 r) = eball a r :=
+    Subtype.val ⁻¹' (eball a.val r) = eball a r :=
   rfl
 
 @[simp]
 theorem preimage_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (closedEBall a.1 r) = closedEBall a r :=
+    Subtype.val ⁻¹' (closedEBall a.val r) = closedEBall a r :=
   rfl
 
 @[simp]
 theorem image_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (eball a r) = eball a.1 r ∩ {a | p a} := by
+    Subtype.val '' (eball a r) = eball a.val r ∩ {a | p a} := by
   rw [← preimage_eball, image_preimage_eq_inter_range, range_val_subtype]
 
 @[simp]
 theorem image_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (closedEBall a r) = closedEBall a.1 r ∩ {a | p a} := by
+    Subtype.val '' (closedEBall a r) = closedEBall a.val r ∩ {a | p a} := by
   rw [← preimage_closedEBall, image_preimage_eq_inter_range, range_val_subtype]
 
 end Subtype
@@ -917,7 +916,6 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
 The distance on those type synonyms is inherited without change.
 -/
 
-
 open Additive Multiplicative
 
 section
@@ -955,7 +953,6 @@ instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X
 
 The distance on this type synonym is inherited without change.
 -/
-
 
 open OrderDual
 

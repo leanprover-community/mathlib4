@@ -14,6 +14,7 @@ The `@[to_dual]` attribute is used to translate declarations to their dual equiv
 See the docstrings of `to_dual` and `to_additive` for more information.
 
 Known limitations:
+
 - When combining `to_additive` and `to_dual`, we need to make sure that all translations are added.
   For example `attribute [to_dual (attr := to_additive) le_mul] mul_le` should generate
   `le_mul`, `le_add` and `add_le`, and in particular should realize that `le_add` and `add_le`
@@ -101,6 +102,7 @@ declaration, overriding the automatic translation of names. For example, `(renam
 will translate `lemma min_foo (x y z : α) ...` to `lemma max_foo (a z y : α) ...`.
 
 Some definitions are dual to something other than the dual of their value. Some examples:
+
 - `Ico a b := { x | a ≤ x ∧ x < b }` is dual to `Ioc b a := { x | b < x ∧ x ≤ a }`.
 - `Monotone f := ∀ ⦃a b⦄, a ≤ b → f a ≤ f b` is dual to itself.
 - `DecidableLE α := ∀ a b : α, Decidable (a ≤ b)` is dual to itself.
@@ -181,6 +183,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("codisjoint", ["Disjoint"]),
   ("atom", ["Coatom"]),
   ("coatom", ["Atom"]),
+  ("height", ["Coheight"]),
+  ("coheight", ["Height"]),
   ("atoms", ["Coatoms"]),
   ("coatoms", ["Atoms"]),
   ("atomic", ["Coatomic"]),
@@ -211,6 +215,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("monomorphisms", ["Epimorphisms"]),
   ("terminal", ["Initial"]),
   ("initial", ["Terminal"]),
+  ("precomp", ["Postcomp"]),
+  ("postcomp", ["Precomp"]),
   ("precompose", ["Postcompose"]),
   ("postcompose", ["Precompose"]),
   ("cone", ["Cocone"]),
@@ -263,6 +269,10 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("ofι", ["Ofπ"]),
   ("functorπ", ["Functorι"]),
   ("functorι", ["Functorπ"]),
+  ("structured", ["Costructured"]),
+  ("costructured", ["Structured"]),
+  ("filtered", ["Cofiltered"]),
+  ("cofiltered", ["Filtered"]),
 ]
 
 @[inherit_doc GuessName.GuessNameData.abbreviationDict]
@@ -292,6 +302,10 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("leftColim", "RightLim"),
   ("rightColim", "LeftLim"),
   ("colimUnder", "LimUnder"),
+  ("convexOn", "ConcaveOn"),
+  ("concaveOn", "ConvexOn"),
+  ("quasiconvexOn", "QuasiconcaveOn"),
+  ("quasiconcaveOn", "QuasiconvexOn"),
 
   -- Revert translations if they should not happen in certain word combinations:
   ("neTop", "NeBot"),
@@ -305,7 +319,6 @@ def abbreviationDict : Std.HashMap String String := .ofList [
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
   GuessName.registerGuessNameExt { nameDict, abbreviationDict }
-
 
 /-- The bundle of environment extensions for `to_dual` -/
 def data : TranslateData where
@@ -351,8 +364,10 @@ elab "to_dual_name_hint" hints:(ident ident),* : command => do
     guessNameExt.addTranslation ⟨hint[0]⟩ ⟨hint[1]⟩
     guessNameExt.addTranslation ⟨hint[1]⟩ ⟨hint[0]⟩
 
-/-- `to_dual_for src := e` tells `to_dual` to translate the constant `src` to `e`,
+/--
+`to_dual_for src := e` tells `to_dual` to translate the constant `src` to `e`,
 where `e` can be an arbitrary expression.
+To see the expected type of `e` and/or provide a tactic proof, use `to_dual_for src := by ...`
 
 TODO: this currently doesn't accept the `(dont_translate := ...)`/`(relevant_arg := ...)` syntax.
   This can be added if necessary.

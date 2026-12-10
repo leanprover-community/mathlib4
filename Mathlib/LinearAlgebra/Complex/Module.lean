@@ -20,6 +20,7 @@ import Mathlib.Algebra.Order.Monoid.Submonoid
 # Complex number as a vector space over `ℝ`
 
 This file contains the following instances:
+
 * Any `•`-structure (`SMul`, `MulAction`, `DistribMulAction`, `Module`, `Algebra`) on
   `ℝ` imbues a corresponding structure on `ℂ`. This includes the statement that `ℂ` is an `ℝ`
   algebra.
@@ -58,7 +59,6 @@ open scoped Complex.SMul
 variable {R : Type*} {S : Type*}
 
 attribute [local ext] Complex.ext
-
 
 /- The priority of the following instances has been manually lowered, as when they don't apply
 they lead Lean to a very costly path, and most often they don't apply (most actions on `ℂ` don't
@@ -252,7 +252,7 @@ def conjAe : ℂ ≃ₐ[ℝ] ℂ :=
     invFun := conj
     left_inv := star_star
     right_inv := star_star
-    commutes' := conj_ofReal }
+    map_smul' := by simp }
 
 @[simp]
 theorem conjAe_coe : ⇑conjAe = conj :=
@@ -657,6 +657,6 @@ instance {F E A : Type*} [AddCommGroup E] [PartialOrder E]
     StarHomClass F E A where
   map_star φ x := by
     rw [← realPart_add_I_smul_imaginaryPart x]
-    simp [(ℜ x).2.map' φ, IsSelfAdjoint.star_eq, (ℑ x).2.map' φ]
+    simp [(ℜ x).property.map' φ, IsSelfAdjoint.star_eq, (ℑ x).property.map' φ]
 
 end RealImaginaryPart

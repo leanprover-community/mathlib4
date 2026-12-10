@@ -18,6 +18,7 @@ This file contains basic results on complete lattices.
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -756,7 +757,6 @@ end CompleteLinearOrder
 ### Instances
 -/
 
-
 instance Prop.instCompleteLattice : CompleteLattice Prop where
   __ := Prop.instBoundedOrder
   __ := Prop.instDistribLattice
@@ -848,11 +848,11 @@ variable [Preorder α] [CompleteLattice β] {s : Set (α → β)} {f : ι → α
 
 @[to_dual]
 protected lemma Monotone.sSup (hs : ∀ f ∈ s, Monotone f) : Monotone (sSup s) :=
-  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.2 h
+  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.property h
 
 @[to_dual]
 protected lemma Antitone.sSup (hs : ∀ f ∈ s, Antitone f) : Antitone (sSup s) :=
-  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.2 h
+  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.property h
 
 @[to_dual]
 protected lemma Monotone.iSup (hf : ∀ i, Monotone (f i)) : Monotone (⨆ i, f i) :=

@@ -14,12 +14,12 @@ import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 /-!
 # The rank of a linear map
 
-## Main Definition
--  `LinearMap.rank`: The rank of a linear map.
+## Main definition
+
+- `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
-
 
 noncomputable section
 

@@ -6,7 +6,6 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
@@ -28,7 +27,6 @@ https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits#preservation_
 -/
 
 @[expose] public section
-
 
 universe w w' v v₁ v₂ v₃ u u₁ u₂ u₃
 
