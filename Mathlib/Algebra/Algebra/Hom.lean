@@ -74,7 +74,7 @@ instance (priority := 100) linearMapClass [AlgHomClass F R A B] : LinearMapClass
       simp only [Algebra.smul_def, map_mul, commutes, RingHom.id_apply] }
 
 /-- Turn an element of a type `F` satisfying `AlgHomClass F α β` into an actual `AlgHom`. -/
-def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
+protected def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
     A →ₐ[R] B where
   __ := (f : A →+* B)
   toFun := f
@@ -110,7 +110,7 @@ instance algHomClass : AlgHomClass (A →ₐ[R] B) R A B where
 
 @[simp] lemma _root_.AlgHomClass.linearMapOfClass_ofClass {R A B F : Type*} [CommSemiring R]
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [FunLike F A B] [AlgHomClass F R A B]
-    (f : F) : (ofClass f : A →ₗ[R] B) = f := rfl
+    (f : F) : (AlgHom.ofClass f : A →ₗ[R] B) = f := rfl
 
 @[deprecated (since := "2026-09-08")] alias
 _root_.AlgHomClass.toLinearMap_toAlgHom := AlgHomClass.linearMapOfClass_ofClass
@@ -123,7 +123,7 @@ initialize_simps_projections AlgHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] alias coe_coe := AlgHom.coe_ofClass
