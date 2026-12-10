@@ -770,7 +770,7 @@ instance Pi.orderClosedTopology' [Preorder Y] [TopologicalSpace Y] [OrderClosedT
 
 section IsDiscreteOrder
 
-variable {X : Type*} [Preorder X] [IsDiscreteOrder X]
+variable {X : Type*} [PartialOrder X] [IsDiscreteOrder X]
 
 @[to_dual]
 theorem Ici_eq_singleton_of_isDiscreteOrder (a : X) : Set.Ici a = {a} := by ext; simp [ge_iff_eq]
