@@ -55,6 +55,7 @@ variable {X : Scheme.{u}}
 
 /--
 A structure that contains the data to uniquely define an ideal sheaf, consisting of
+
 1. an ideal `I(U) ≤ Γ(X, U)` for every affine open `U`
 2. a proof that `I(D(f)) = I(U)_f` for every affine open `U` and every section `f : Γ(X, U)`
 3. a subset of `X` equal to the support.

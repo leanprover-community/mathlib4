@@ -18,6 +18,7 @@ and smooth maps between them.
 
 Concretely, this means that for our purposes a diffeological space is a type `X` together with a set
 `plots n` of maps ℝⁿ → X for each n (called plots), such that the following three properties hold:
+
 * Every constant map is a plot.
 * For every plot p : ℝⁿ → X and smooth map f : ℝᵐ → ℝⁿ, p ∘ f is a plot.
 * Every map p : ℝⁿ → X that is locally smooth is a plot, where by locally smooth we mean that ℝⁿ can

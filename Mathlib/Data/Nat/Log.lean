@@ -40,7 +40,9 @@ def logTR (b n : ℕ) : ℕ :=
     decreasing_trivial
   go n 0
 ```
+
 but performs worse for large numbers than `Nat.log`:
+
 ```
 #eval Nat.logTR 2 (2 ^ 1000000)
 #eval Nat.log 2 (2 ^ 1000000)

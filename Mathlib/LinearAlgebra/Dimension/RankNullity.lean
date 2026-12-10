@@ -36,6 +36,7 @@ variable [Module R M] [Module R M₁] [Module R M']
 
 /--
 `HasRankNullity.{u}` is a class of rings satisfying
+
 1. Every `R`-module `M : Type u` has a linear independent subset of cardinality `Module.rank R M`.
 2. `rank (M ⧸ N) + rank N = rank M` for every `R`-module `M : Type u` and every `N : Submodule R M`.
 

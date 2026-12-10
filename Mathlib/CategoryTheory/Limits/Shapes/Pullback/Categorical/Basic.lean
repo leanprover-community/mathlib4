@@ -57,6 +57,7 @@ equivalent to `CatCommSqOver F G X`.
 * Stability of (co)fibered categories under categorical pullbacks.
 
 ### Implementations note:
+
 In this file, a few proofs could be removed in favor of letting autoParams fill them
 in automatically: they are kept intentionally for performance reasons.
 -/

@@ -199,6 +199,7 @@ Recall that any qcqs morphism `f : X ⟶ Y` factors through the relative normali
 Let `f : X ⟶ Y` be separated and of finite type.
 
 then there exists `U : f.normalization.Opens`, such that
+
 1. `f.toNormalization ∣_ U` is an isomorphism
 2. `f.toNormalization ⁻¹ᵁ U` is the quasi-finite locus of `f`
 -/

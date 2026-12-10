@@ -20,6 +20,7 @@ to the `p`-adic norm using the completion of Cauchy sequences. This file constru
 respective rings of integers.
 
 Isomorphisms are provided in both directions, allowing traversal of the following diagram:
+
 ```
 HeightOneSpectrum R <----------->  Nat.Primes
           |                               |

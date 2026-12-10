@@ -294,6 +294,7 @@ def update (maxVar : ℕ) (comps : PCompSet) : LinarithM Unit := do
 
 /--
 `splitSetByVarSign a comps` partitions the set `comps` into three parts.
+
 * `pos` contains the elements of `comps` in which `a` has a positive coefficient.
 * `neg` contains the elements of `comps` in which `a` has a negative coefficient.
 * `notPresent` contains the elements of `comps` in which `a` has coefficient 0.

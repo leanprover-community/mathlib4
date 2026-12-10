@@ -247,11 +247,13 @@ which will effectively cause `choose` to start with an `intro hyp`.
 
 Like `intro`, the `choose` tactic supports type annotations to specify the expected type
 of the introduced variables. This is useful for documentation and for catching mistakes early:
+
 ```
 example (h : ∃ n : ℕ, n > 0) : True := by
   choose (n : ℕ) (hn : n > 0) using h
   trivial
 ```
+
 If the provided type does not match the actual type, an error is raised.
 
 Examples:

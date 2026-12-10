@@ -28,6 +28,7 @@ In this file we define `MonoidAlgebra R M` and `AddMonoidAlgebra R M` as one-fie
 `M →₀ R`, and then define the convolution product on these.
 
 When the domain is additive, this is used to define polynomials:
+
 ```
 Polynomial R := AddMonoidAlgebra R ℕ
 MvPolynomial σ R := AddMonoidAlgebra R (σ →₀ ℕ)

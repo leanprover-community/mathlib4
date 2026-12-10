@@ -22,6 +22,7 @@ the Hausdorff measure `μH[d] s` of `s` is defined as `⨆ δ > 0, μ d δ s`. B
 `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`, this is a Borel measure on `X`.
 
 The value of `μH[d]`, `d > 0`, on a set `s` (measurable or not) is given by
+
 ```
 μH[d] s = ⨆ (r : ℝ≥0∞) (hr : 0 < r), ⨅ (t : ℕ → Set X) (hts : s ⊆ ⋃ n, t n)
     (ht : ∀ n, ediam (t n) ≤ r), ∑' n, ediam (t n) ^ d

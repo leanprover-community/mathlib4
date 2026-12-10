@@ -28,6 +28,7 @@ module doc-string*
 
 remaining file
 ```
+
 It emits a warning if
 
 * the copyright statement is malformed;
@@ -234,6 +235,7 @@ import statements*
 module doc-string*
 remaining file
 ```
+
 It emits a warning if
 
 * the copyright statement is malformed;

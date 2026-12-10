@@ -629,12 +629,14 @@ local macro "finsupp_map" : term =>
 
 /--
 Given the commutative diagram
+
 ```
 A --→ B
 ↑     ↑
 |     |
 R --→ S
 ```
+
 The kernel of the presentation `⊕ₓ B dx ↠ Ω_{B/S}` is spanned by the image of the
 kernel of `⊕ₓ A dx ↠ Ω_{A/R}` and all `ds` with `s : S`.
 See `kerTotal_map'` for the special case where `R = S`.

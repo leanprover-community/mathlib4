@@ -22,6 +22,7 @@ l |      | r
   x₃ --> x₄
      b
 ```
+
 in `C` such that `t` satisfies `Wₗ` and `l` satisfies `Wᵣ`,
 we construct the bicategory of spans in `C` with left morphism in `Wₗ` and right morphism
 in `Wᵣ`.
@@ -126,6 +127,7 @@ total span
  /  \   /  \
 c     c'    c''
 ```
+
 where the top diamond is a pullback square
 -/
 @[simps (attr := grind =), implicit_reducible]

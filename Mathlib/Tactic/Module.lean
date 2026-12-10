@@ -723,6 +723,7 @@ If the set of scalar types encountered is not totally ordered (in the sense that
 `S` encountered, it holds that either `Algebra R S` or `Algebra S R`), then `match_scalars` fails.
 
 Examples:
+
 ```
 example [AddCommMonoid M] [Semiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (b + a) • x := by
@@ -754,6 +755,7 @@ This means the example goal above is solved if `ring` can prove `⊢ a = c` (fro
 equalities, you can instead use `match_scalars` followed by specialized proofs for each scalar.
 
 Examples:
+
 ```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (b + a) • x := by

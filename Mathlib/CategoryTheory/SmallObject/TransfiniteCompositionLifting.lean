@@ -43,6 +43,7 @@ F.obj j     | p
    v    g   v
   c.pt ---> Y
 ```
+
 This is constructed by transfinite induction on `j`:
 
 * When `j = ⊥`, this is `f`;
@@ -110,6 +111,7 @@ lemma w : f ≫ p = c.ι.app ⊥ ≫ g := by
 
 /--
 Given `sq' : SqStruct c p f g j`, this is the commutative square
+
 ```
                sq'.f'
 F.obj j --------------------> X

@@ -82,6 +82,7 @@ variable {R S T}
 
 /-!
 Suppose we have a morphism of extensions of `R`-algebras
+
 ```
 0 → J → Q → T → 0
     ↑   ↑   ↑

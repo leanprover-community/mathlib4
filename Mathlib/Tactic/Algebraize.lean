@@ -47,19 +47,24 @@ specified declaration should be one of the following:
    constructor.
 
 Here are three examples of properties tagged with the `algebraize` attribute:
+
 ```
 @[algebraize]
 def RingHom.FiniteType (f : A →+* B) : Prop :=
   @Algebra.FiniteType A B _ _ f.toAlgebra
 ```
+
 An example when the `Name` is provided (as the `Algebra` does not have the expected name):
+
 ```
 @[algebraize Module.Finite]
 def RingHom.Finite (f : A →+* B) : Prop :=
   letI : Algebra A B := f.toAlgebra
   Module.Finite A B
 ```
+
 An example with a constructor as parameter (as the two properties are not definitionally the same):
+
 ```
 @[algebraize Algebra.Flat.out]
 class RingHom.Flat {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) : Prop where

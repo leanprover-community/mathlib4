@@ -54,6 +54,7 @@ instance id : IsAzumaya R R where
 
 /--
 The following diagram commutes:
+
 ```
           e ⊗ eᵒᵖ
 A ⊗ Aᵐᵒᵖ  ------------> B ⊗ Bᵐᵒᵖ

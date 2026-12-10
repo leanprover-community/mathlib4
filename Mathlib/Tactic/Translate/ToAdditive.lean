@@ -87,10 +87,12 @@ For `simps` this also ensures that some generated lemmas are added to the additi
 `@[to_additive (attr := to_additive)]` is a special case, where the `to_additive`
 attribute is added to the generated lemma only, to additivize it again.
 This is useful for lemmas about `Pow` to generate both lemmas about `SMul` and `VAdd`. Example:
+
 ```
 @[to_additive (attr := to_additive VAdd_lemma, simp) SMul_lemma]
 lemma Pow_lemma ... :=
 ```
+
 In the above example, the `simp` is added to all 3 lemmas. All other options to `to_additive`
 (like the generated name or `(reorder := ...)`) are not passed down,
 and can be given manually to each individual `to_additive` call.

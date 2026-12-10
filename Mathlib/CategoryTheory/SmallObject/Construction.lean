@@ -14,6 +14,7 @@ Given a family of morphisms `f i : A i ⟶ B i` in a category `C`,
 we define a functor
 `SmallObject.functor f : Arrow S ⥤ Arrow S` which sends
 an object given by arrow `πX : X ⟶ S` to the pushout `functorObj f πX`:
+
 ```
 ∐ functorObjSrcFamily f πX ⟶       X
 
@@ -23,9 +24,11 @@ an object given by arrow `πX : X ⟶ S` to the pushout `functorObj f πX`:
 
 ∐ functorObjTgtFamily f πX ⟶ functorObj f πX
 ```
+
 where the morphism on the left is a coproduct (of copies of maps `f i`)
 indexed by a type `FunctorObjIndex f πX` which parametrizes the
 diagrams of the form
+
 ```
 A i ⟶ X
  |    |

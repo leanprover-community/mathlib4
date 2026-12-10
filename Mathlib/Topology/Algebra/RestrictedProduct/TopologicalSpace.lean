@@ -30,6 +30,7 @@ compact, then `Πʳ i, [R i, A i]` is a locally compact topological ring.
 ## Topology on the restricted product
 
 The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in the following way:
+
 1. If `𝓕` is some principal filter `𝓟 s`, recall that `Πʳ i, [R i, A i]_[𝓟 s]` is canonically
    identified with `(Π i ∈ s, A i) × (Π i ∉ s, R i)`. We endow it with the product topology,
    which is also the topology induced from the full product `Π i, R i`.

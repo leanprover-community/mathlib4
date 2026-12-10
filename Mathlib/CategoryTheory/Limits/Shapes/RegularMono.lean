@@ -132,6 +132,7 @@ section IsRegularMono
 /-!
 Given a regular monomorphism `f : X ⟶ Y` (i.e. a morphism satisfying the predicate `IsRegularMono`),
 this section gives an equalizer diagram
+
 ```
      X
     f|
@@ -141,6 +142,7 @@ left| |right
     v v
      Z
 ```
+
 The names `Z`, `left`, and `right` all being in the `IsRegularMono` namespace.
 -/
 
@@ -383,6 +385,7 @@ section IsRegularEpi
 /-!
 Given a regular epimorphism `f : X ⟶ Y` (i.e. a morphism satisfying the predicate `IsRegularEpi`),
 this section gives a coequalizer diagram
+
 ```
      W
 left| |right
@@ -392,6 +395,7 @@ left| |right
      v
      Y
 ```
+
 The names `W`, `left`, and `right` all being in the `IsRegularEpi` namespace.
 -/
 

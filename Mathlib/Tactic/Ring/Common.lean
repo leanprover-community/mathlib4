@@ -134,6 +134,7 @@ inductive ExProd : ∀ {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → 
     ExBase BaseType sα x → ExProd btℕ sℕ e → ExProd BaseType sα b →
       ExProd BaseType sα q($x ^ $e * $b)
 ```
+
 would fail to compile because `ExProd` lives in `Type 1`.
 
 Lean does not support monadic computation in `Type 1` in its core monad types,

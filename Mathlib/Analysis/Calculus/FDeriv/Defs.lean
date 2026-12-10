@@ -35,6 +35,7 @@ supporting lemmas; a much wider range of elementary properties are proved in the
 
 Other files in the folder `Analysis/Calculus/FDeriv/` contain the usual formulas
 (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * the identity
 * bounded linear maps (`Linear.lean`)

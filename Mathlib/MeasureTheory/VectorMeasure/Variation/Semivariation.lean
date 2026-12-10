@@ -17,6 +17,7 @@ to `ℝ` through all linear forms of norm at most `1`. The interest of this noti
 reals, any set has nonnegative or nonpositive measure, so that the variation is realized by
 a subset (up to a factor of at most `2`). This property is inherited by the semivariation in
 general: one has the inequalities
+
 ```
 ‖μ s‖ₑ ≤ μ.semivariation s ≤ 2 sup_{t ⊆ s} ‖μ t‖ₑ
 ```

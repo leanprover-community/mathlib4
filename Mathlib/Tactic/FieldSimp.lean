@@ -694,6 +694,7 @@ known, etc). See `field_simp_discharge` for full details of the default discharg
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 -- `x / (1 - y) / (1 + y / (1 - y))` is reduced to `x / (1 - y + y)`
 example (x y z : ℚ) (hy : 1 - y ≠ 0) :
@@ -777,6 +778,7 @@ etc). See `field_simp_discharge` for full details of the discharger algorithm.
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 example {K : Type*} [Field K] {x : K} (hx0 : x ≠ 0) :
     (x + 1 / x) ^ 2 + (x + 1 / x) = 1 := by

@@ -282,6 +282,7 @@ end support
 
 /--
 An ordering `O` on a ring `R` is a preordering such that
+
 1. `O` contains either `x` or `-x` for each `x` in `R` and
 2. the support of `O` is a prime ideal.
 -/

@@ -43,11 +43,14 @@ specified explicitly, as `Category.{v} C`.
 
 Typically any concrete example will either be a `SmallCategory`, where `v = u`,
 which can be introduced as
+
 ```
 universe u
 variable {C : Type u} [SmallCategory C]
 ```
+
 or a `LargeCategory`, where `u = v+1`, which can be introduced as
+
 ```
 universe u
 variable {C : Type (u+1)} [LargeCategory C]
@@ -62,13 +65,17 @@ when we write `Category C`, while the universe parameter `v` for the morphisms
 cannot be automatically inferred, through the category theory library
 we introduce universe parameters with morphism levels listed first,
 as in
+
 ```
 universe v u
 ```
+
 or
+
 ```
 universe v₁ v₂ u₁ u₂
 ```
+
 when multiple independent universes are needed.
 
 This has the effect that we can simply write `Category.{v} C`

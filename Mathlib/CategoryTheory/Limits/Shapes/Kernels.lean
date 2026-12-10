@@ -386,8 +386,10 @@ instance {X' Y' : C} (f' : X' ⟶ Y') [HasKernel f'] (p : X ⟶ X') (q : Y ⟶ Y
     v        v        v
     X' -f'-> Y' -g'-> Z'
 ```
+
 with horizontal arrows composing to zero,
 then we obtain a commutative square
+
 ```
    X ---> kernel g
    |         |
@@ -406,8 +408,10 @@ then we obtain a commutative square
     |        |        |
     X' <-f'- Y' <-g'- Z'
 ```
+
 with horizontal arrows composing to zero,
 then we obtain a commutative square
+
 ```
    cokernel f <--- Z
    ∧               ∧

@@ -114,6 +114,7 @@ F X ----> F Y ----> F U ----> F V
 G X ----> G Y ----> G U ----> G V
     G(f)      G(g)      G(h)
 ```
+
 commutes.
 -/
 example {F G : C ⥤ D} (α : NatTrans F G) {X Y U V : C} (f : X ⟶ Y) (g : Y ⟶ U) (h : U ⟶ V) :

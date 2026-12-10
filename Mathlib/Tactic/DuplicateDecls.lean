@@ -21,6 +21,7 @@ For theorems, it is completely redundant to have multiple of the same type.
 For instances, we typically also don't want to have multiple of the same type.
 
 To use it, simply run the following command in a file that does not use the module system:
+
 ```
 open Lean Mathlib.Tactic.DuplicateDecls
 run_meta do logInfo m!"{← lintDuplicateDeclarations .theorems}"

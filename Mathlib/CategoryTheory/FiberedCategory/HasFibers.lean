@@ -223,7 +223,9 @@ variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
   v        v
   R --f--> S
 ```
+
 It can be factorized as
+
 ```
   b --τ--> b'--ψ--> a
   -        -        -
