@@ -15,10 +15,11 @@ import Mathlib.Topology.Algebra.Indicator
 /-! # Cozero sets
 
 In this file we define cozero sets as sets that are the support of a continuous function to `ℝ`. In
-perfectly normal spaces (in particular in metric spaces) this is equivalent to being open, but in
+perfectly normal spaces (in particular, in metric spaces) this is equivalent to being open, but in
 general it is a stronger property.
 
 ## Main definitions and results
+
 * `IsCozeroSet u`: predicate stating that `u` is the cozero set of some continuous function to `ℝ`.
 * Every cozero set is open, and in perfectly normal spaces every open set is a cozero set.
 * Every clopen set is a cozero set.
@@ -27,6 +28,7 @@ general it is a stronger property.
 * Images and coimages of cozero sets under open proper maps are cozero sets.
 
 ## References
+
 * [Gillman and Jerison, *Rings of Continuous Functions*][Gillman1960]
 * [Engelking, *General Topology*][engelking1989] (though note that this book uses the less common
   term "functionally open sets")
@@ -44,14 +46,13 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {u : Set X}
 @[expose]
 def IsCozeroSet (u : Set X) : Prop := ∃ f : C(X, ℝ), support f = u
 
-/-- The function that a cozero set is the support of can be chosen to be nonnegative. -/
+/-- Every cozero set is the support of a nonnegative continuous function. -/
 lemma IsCozeroSet.exists_nonneg (hu : IsCozeroSet u) :
     ∃ f ≥ (0 : C(X, ℝ)), support f = u := by
   obtain ⟨f, rfl⟩ := hu
   exact ⟨|f|, by simp⟩
 
-/-- The function that a cozero set is the support of can be chosen to be nonnegative and bounded
-from above by `1`. -/
+/-- Every cozero set is the support of a nonnegative continuous function that is bounded by `1`. -/
 lemma IsCozeroSet.exists_nonneg_le_one (hu : IsCozeroSet u) :
     ∃ f : C(X, ℝ), 0 ≤ f ∧ f ≤ 1 ∧ support f = u := by
   obtain ⟨f, hf, rfl⟩ := hu.exists_nonneg
@@ -198,7 +199,7 @@ lemma IsCozeroSet.kernImage (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap
   · rw [mem_support, ← pos_iff_ne_zero]
     dsimp
     obtain hy | hy := (f ⁻¹' {y}).eq_empty_or_nonempty
-    · simp [hy, show (0 : I) < ⊤ from one_pos]
+    · simpa [hy] using! one_pos
     · have ⟨x, hx, hx'⟩ := (hf.isCompact_preimage isCompact_singleton).exists_isMinOn hy
         (map_continuous g).continuousOn
       rw [← iInf_subtype'', hx'.iInf_eq hx]
