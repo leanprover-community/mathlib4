@@ -18,13 +18,13 @@ and more advanced evaluations that allow one to map the coefficients to differen
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
 ### Definitions
 

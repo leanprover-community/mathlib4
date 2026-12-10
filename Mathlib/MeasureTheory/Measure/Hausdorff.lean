@@ -22,6 +22,7 @@ the Hausdorff measure `μH[d] s` of `s` is defined as `⨆ δ > 0, μ d δ s`. B
 `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`, this is a Borel measure on `X`.
 
 The value of `μH[d]`, `d > 0`, on a set `s` (measurable or not) is given by
+
 ```
 μH[d] s = ⨆ (r : ℝ≥0∞) (hr : 0 < r), ⨅ (t : ℕ → Set X) (hts : s ⊆ ⋃ n, t n)
     (ht : ∀ n, ediam (t n) ≤ r), ∑' n, ediam (t n) ^ d
@@ -48,7 +49,7 @@ measures.
 
 ## Main definitions
 
-* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called *metric* if
+* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called _metric_ if
   `μ (s ∪ t) = μ s + μ t` for any two metric separated sets `s` and `t`. A metric outer measure in a
   Borel extended metric space is guaranteed to satisfy the Carathéodory condition, see
   `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`.
@@ -78,7 +79,7 @@ measures.
 * `MeasureTheory.Measure.hausdorffMeasure_zero_or_top`: if `d₁ < d₂`, then for any `s`, either
   `μH[d₂] s = 0` or `μH[d₁] s = ∞`. Together with the previous lemma, this means that `μH[d] s` is
   equal to infinity on some ray `(-∞, D)` and is equal to zero on `(D, +∞)`, where `D` is a possibly
-  infinite number called the *Hausdorff dimension* of `s`; `μH[D] s` can be zero, infinity, or
+  infinite number called the _Hausdorff dimension_ of `s`; `μH[D] s` can be zero, infinity, or
   anything in between.
 * `MeasureTheory.Measure.nullSingletonClass_hausdorff`: Hausdorff measure has value zero on
   singletons.
@@ -92,7 +93,7 @@ measures.
 
 We use the following notation localized in `MeasureTheory`.
 
-- `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
+* `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
 
 ## Implementation notes
 
@@ -1078,9 +1079,11 @@ section RealAffine
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace P]
 variable [MetricSpace P] [NormedAddTorsor E P] [BorelSpace P]
 
-/-- Mapping a set of reals along a line segment scales the measure by the length of a segment.
+/--
+Mapping a set of reals along a line segment scales the measure by the length of a segment.
 
-This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`. -/
+This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`.
+-/
 theorem hausdorffMeasure_lineMap_image (x y : P) (s : Set ℝ) :
     μH[1] (AffineMap.lineMap x y '' s) = nnDist x y • μH[1] s := by
   suffices μH[1] (IsometryEquiv.vaddConst x '' (· • (y -ᵥ x)) '' s) = nnDist x y • μH[1] s by

@@ -155,45 +155,52 @@ theorem HasFiniteFPowerSeriesOnBall.comp_sub (hf : HasFiniteFPowerSeriesOnBall f
     HasFiniteFPowerSeriesOnBall (fun z => f (z - y)) p (x + y) n r :=
   ⟨hf.toHasFPowerSeriesOnBall.comp_sub y, hf.finite⟩
 
-theorem HasFiniteFPowerSeriesOnBall.mono (hf : HasFiniteFPowerSeriesOnBall f p x n r)
+protected theorem HasFiniteFPowerSeriesOnBall.mono (hf : HasFiniteFPowerSeriesOnBall f p x n r)
     (r'_pos : 0 < r') (hr : r' ≤ r) : HasFiniteFPowerSeriesOnBall f p x n r' :=
   ⟨hf.toHasFPowerSeriesOnBall.mono r'_pos hr, hf.finite⟩
 
-theorem HasFiniteFPowerSeriesAt.congr (hf : HasFiniteFPowerSeriesAt f p x n) (hg : f =ᶠ[𝓝 x] g) :
-    HasFiniteFPowerSeriesAt g p x n :=
+protected theorem HasFiniteFPowerSeriesAt.congr (hf : HasFiniteFPowerSeriesAt f p x n)
+    (hg : f =ᶠ[𝓝 x] g) : HasFiniteFPowerSeriesAt g p x n :=
   Exists.imp (fun _ hg ↦ ⟨hg, hf.finite⟩) (hf.hasFPowerSeriesAt.congr hg)
 
 protected theorem HasFiniteFPowerSeriesAt.eventually (hf : HasFiniteFPowerSeriesAt f p x n) :
     ∀ᶠ r : ℝ≥0∞ in 𝓝[>] 0, HasFiniteFPowerSeriesOnBall f p x n r :=
   hf.hasFPowerSeriesAt.eventually.mono fun _ h ↦ ⟨h, hf.finite⟩
 
-theorem CPolynomialAt.congr (hf : CPolynomialAt 𝕜 f x) (hg : f =ᶠ[𝓝 x] g) : CPolynomialAt 𝕜 g x :=
+protected theorem CPolynomialAt.congr (hf : CPolynomialAt 𝕜 f x) (hg : f =ᶠ[𝓝 x] g) :
+    CPolynomialAt 𝕜 g x :=
   let ⟨_, _, hpf⟩ := hf
   (hpf.congr hg).cpolynomialAt
 
-theorem CPolynomialAt_congr (h : f =ᶠ[𝓝 x] g) : CPolynomialAt 𝕜 f x ↔ CPolynomialAt 𝕜 g x :=
+theorem cPolynomialAt_congr (h : f =ᶠ[𝓝 x] g) : CPolynomialAt 𝕜 f x ↔ CPolynomialAt 𝕜 g x :=
   ⟨fun hf ↦ hf.congr h, fun hg ↦ hg.congr h.symm⟩
 
-theorem CPolynomialOn.mono {s t : Set E} (hf : CPolynomialOn 𝕜 f t) (hst : s ⊆ t) :
+@[deprecated (since := "2026-11-30")] alias CPolynomialAt_congr := cPolynomialAt_congr
+
+protected theorem CPolynomialOn.mono {s t : Set E} (hf : CPolynomialOn 𝕜 f t) (hst : s ⊆ t) :
     CPolynomialOn 𝕜 f s :=
   fun z hz => hf z (hst hz)
 
-theorem CPolynomialOn.congr' {s : Set E} (hf : CPolynomialOn 𝕜 f s) (hg : f =ᶠ[𝓝ˢ s] g) :
+protected theorem CPolynomialOn.congr' {s : Set E} (hf : CPolynomialOn 𝕜 f s) (hg : f =ᶠ[𝓝ˢ s] g) :
     CPolynomialOn 𝕜 g s :=
   fun z hz => (hf z hz).congr (mem_nhdsSet_iff_forall.mp hg z hz)
 
-theorem CPolynomialOn_congr' {s : Set E} (h : f =ᶠ[𝓝ˢ s] g) :
+theorem cPolynomialOn_congr' {s : Set E} (h : f =ᶠ[𝓝ˢ s] g) :
     CPolynomialOn 𝕜 f s ↔ CPolynomialOn 𝕜 g s :=
   ⟨fun hf => hf.congr' h, fun hg => hg.congr' h.symm⟩
 
-theorem CPolynomialOn.congr {s : Set E} (hs : IsOpen s) (hf : CPolynomialOn 𝕜 f s)
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr' := cPolynomialOn_congr'
+
+protected theorem CPolynomialOn.congr {s : Set E} (hs : IsOpen s) (hf : CPolynomialOn 𝕜 f s)
     (hg : s.EqOn f g) : CPolynomialOn 𝕜 g s :=
   hf.congr' <| mem_nhdsSet_iff_forall.mpr
     (fun _ hz => eventuallyEq_iff_exists_mem.mpr ⟨s, hs.mem_nhds hz, hg⟩)
 
-theorem CPolynomialOn_congr {s : Set E} (hs : IsOpen s) (h : s.EqOn f g) :
+theorem cPolynomialOn_congr {s : Set E} (hs : IsOpen s) (h : s.EqOn f g) :
     CPolynomialOn 𝕜 f s ↔ CPolynomialOn 𝕜 g s :=
   ⟨fun hf => hf.congr hs h, fun hg => hg.congr hs h.symm⟩
+
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr := cPolynomialOn_congr
 
 /-- If a function `f` has a finite power series `p` on a ball and `g` is a continuous linear map,
 then `g ∘ f` has the finite power series `g ∘ p` on the same ball. -/

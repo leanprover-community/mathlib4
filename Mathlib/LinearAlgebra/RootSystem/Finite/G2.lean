@@ -535,9 +535,11 @@ variable [P.IsIrreducible]
   have aux := isOrthogonal_short_and_long P hk
   rcases hij with rfl | rfl <;> tauto
 
-/-- The distinguished basis carried by an `EmbeddedG2`.
+/--
+The distinguished basis carried by an `EmbeddedG2`.
 
-In fact this is a `RootPairing.Base`. TODO Upgrade to this stronger statement. -/
+In fact this is a `RootPairing.Base`. TODO Upgrade to this stronger statement.
+-/
 def basis : Module.Basis (Fin 2) R M :=
   have : LinearIndependent R ![EmbeddedG2.shortRoot P, EmbeddedG2.longRoot P] := by
     have := pairing_long_short P
