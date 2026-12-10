@@ -114,3 +114,14 @@ variable [T2Space M] [LocallyCompactSpace M]
 #check CMDiff n (Quotient.mk' (s := AddAction.orbitRel G M))
 
 end additive
+
+section ContMDiffTransitions
+
+variable {M' : Type*} [TopologicalSpace M'] {f : M → M'}
+  (hf : IsLocalHomeomorph f) (hf' : Surjective f)
+
+set_option warn.sorry false in
+-- h : ContMDiffTransitions I n f is not necessary to state this
+example : letI : ChartedSpace H M' := hf.chartedSpace hf'; MDiff f := sorry
+
+end ContMDiffTransitions
