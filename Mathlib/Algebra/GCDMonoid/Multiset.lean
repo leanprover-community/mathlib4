@@ -56,7 +56,7 @@ theorem lcm_singleton {a : α} : ({a} : Multiset α).lcm = normalize a :=
 
 @[simp]
 theorem lcm_add (s₁ s₂ : Multiset α) : (s₁ + s₂).lcm = GCDMonoid.lcm s₁.lcm s₂.lcm :=
-  Eq.trans (by simp [lcm]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [lcm]) (fold_add ..)
 
 theorem lcm_dvd {s : Multiset α} {a : α} : s.lcm ∣ a ↔ ∀ b ∈ s, b ∣ a :=
   Multiset.induction_on s (by simp)
@@ -131,7 +131,7 @@ theorem gcd_singleton {a : α} : ({a} : Multiset α).gcd = normalize a :=
 
 @[simp]
 theorem gcd_add (s₁ s₂ : Multiset α) : (s₁ + s₂).gcd = GCDMonoid.gcd s₁.gcd s₂.gcd :=
-  Eq.trans (by simp [gcd]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [gcd]) (fold_add ..)
 
 theorem dvd_gcd {s : Multiset α} {a : α} : a ∣ s.gcd ↔ ∀ b ∈ s, a ∣ b :=
   Multiset.induction_on s (by simp)
