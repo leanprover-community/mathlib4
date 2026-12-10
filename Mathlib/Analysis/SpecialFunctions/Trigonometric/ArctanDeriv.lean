@@ -16,9 +16,6 @@ Continuity and derivatives of the tangent and arctangent functions.
 
 public section
 
-
-noncomputable section
-
 namespace Real
 
 open Set Filter
@@ -71,6 +68,11 @@ theorem differentiableAt_tan_of_mem_Ioo {x : ℝ} (h : x ∈ Ioo (-(π / 2) : �
     DifferentiableAt ℝ tan x :=
   (hasDerivAt_tan_of_mem_Ioo h).differentiableAt
 
+/-- The limit `lim_{x → 0} (tan x) / x = 1`. -/
+theorem tendsto_tan_div_nhdsNE_zero : Tendsto (fun x : ℝ ↦ tan x / x) (𝓝[≠] 0) (𝓝 1) :=
+  (hasDerivAt_iff_tendsto_slope.mp (by simpa using hasDerivAt_tan (x := 0) (by simp))).congr
+    fun _ ↦ by simp [slope_def_field]
+
 theorem hasStrictDerivAt_arctan (x : ℝ) : HasStrictDerivAt arctan (1 / (1 + x ^ 2)) x := by
   have A : cos (arctan x) ≠ 0 := (cos_arctan_pos x).ne'
   simpa [cos_sq_arctan] using
@@ -107,7 +109,6 @@ section
 
 In this section we register lemmas for the derivatives of the composition of `Real.arctan` with a
 differentiable function, for standalone use and use with `simp`. -/
-
 
 open Real
 

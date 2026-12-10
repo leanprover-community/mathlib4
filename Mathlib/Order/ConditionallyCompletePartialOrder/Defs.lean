@@ -5,9 +5,10 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Directed
 public import Mathlib.Order.SetNotation
+
+import Mathlib.Order.Bounds.Defs
 
 /-! # Conditionally complete partial orders
 
@@ -18,9 +19,9 @@ bounded above (below) has a least upper bound (greatest lower bound). This class
 
 The three classes defined herein are:
 
-+ `ConditionallyCompletePartialOrderSup` for partial orders with suprema,
-+ `ConditionallyCompletePartialOrderInf` for partial orders with infima, and
-+ `ConditionallyCompletePartialOrder` for partial orders with both suprema and infima
+* `ConditionallyCompletePartialOrderSup` for partial orders with suprema,
+* `ConditionallyCompletePartialOrderInf` for partial orders with infima, and
+* `ConditionallyCompletePartialOrder` for partial orders with both suprema and infima
 
 One common use case for these classes is the order on a von Neumann algebra, or W⋆-algebra.
 This is the strongest order-theoretic structure satisfied by a von Neumann algebra;
@@ -37,7 +38,6 @@ has an antitone involution (e.g., if it is an ordered ring, then negation would 
 then any `ConditionallyCompletePartialOrder{Sup,Inf}` is automatically a
 `ConditionallyCompletePartialOrder`. Because of the `to_dual` attribute, the additional overhead
 required to add and maintain the infimum version is minimal.
-
 -/
 
 public section

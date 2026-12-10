@@ -5,21 +5,21 @@ Authors: Rémy Degenne
 -/
 module
 
+public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Analysis.Convex.Deriv
 
 /-!
 # The functions `x ↦ x * log x` and `x ↦ - x * log x`
 
 The purpose of this file is to record basic analytic properties of
-- `x ↦ x * log x`, called `mul_log` in theorem statements
-- `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
+
+* `x ↦ x * log x`, called `mul_log` in theorem statements
+* `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
 
 ## Main definitions
 
 * `negMulLog`: the function `x ↦ - x * log x` from `ℝ` to `ℝ`.
-
 -/
 
 @[expose] public section
@@ -50,12 +50,12 @@ lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
   rw [ContinuousAt, zero_mul]
   simp_rw [mul_comm _ (log _)]
   nth_rewrite 1 [← nhdsWithin_univ]
-  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp [em]
+  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp
   rw [this, nhdsWithin_union, nhdsWithin_union]
   simp only [nhdsWithin_singleton, Filter.tendsto_sup]
   refine ⟨⟨tendsto_log_mul_self_nhdsLT_zero, ?_⟩, ?_⟩
   · simpa only [rpow_one] using tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one
-  · convert! tendsto_pure_nhds (fun x ↦ log x * x) 0
+  · convert tendsto_pure_nhds (fun x ↦ log x * x) 0
     simp
 
 @[fun_prop]

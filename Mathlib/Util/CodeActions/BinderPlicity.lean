@@ -5,18 +5,18 @@ Authors: Fernando Leal, Thomas Murrills
 -/
 module
 
+public meta import Lean.Server.CodeActions.Basic
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header -- shake: keep
-public meta import Lean.Server.CodeActions.Basic
 
 /-!
 # Binder plicity code action
 
 A code action that allows one to switch between explicit and implicit binders.
 
- - `(x : Nat)` turns into `{x : Nat}`
- - `{x : nat}` turns into `(x : Nat)`
+ * `(x : Nat)` turns into `{x : Nat}`
+ * `{x : nat}` turns into `(x : Nat)`
 
 ## Implementation notes
 

@@ -5,8 +5,9 @@ Authors: David Loeffler, Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 
 /-!
 # Polynomial bounds for trigonometric functions
@@ -144,9 +145,11 @@ lemma cos_le_one_sub_mul_cos_sq (hx : |x| ≤ π) : cos x ≤ 1 - 2 / π ^ 2 * x
   ring_nf at this ⊢
   linarith
 
-/-- For 0 < x we have x - x ^ 3 / 6 < sin x.
+/--
+For 0 < x we have x - x ^ 3 / 6 < sin x.
 
-This inequality is tight, in that the constant 6 is best possible. -/
+This inequality is tight, in that the constant 6 is best possible.
+-/
 theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := by
   let f (t : ℝ) : ℝ := Real.sin t - (t - t ^ 3 / 6)
   have hderiv (t : ℝ) : deriv f t = cos t - 1 + t ^ 2 / 2 := by
@@ -158,9 +161,11 @@ theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := b
   have h0 : f 0 < f x := hmono (by simp) hx.le hx
   grind [Real.sin_zero]
 
-/-- For 0 ≤ x we have x - x ^ 3 / 6 ≤ sin x.
+/--
+For 0 ≤ x we have x - x ^ 3 / 6 ≤ sin x.
 
-This inequality is tight, in that the constant 6 is best possible. -/
+This inequality is tight, in that the constant 6 is best possible.
+-/
 theorem sin_ge_sub_cube {x : ℝ} (hx : 0 ≤ x) : x - x ^ 3 / 6 ≤ Real.sin x := by
   obtain rfl | hx := hx.eq_or_lt
   · simp
@@ -177,16 +182,18 @@ theorem deriv_tan_sub_id (x : ℝ) (h : cos x ≠ 0) :
     deriv (fun y : ℝ => tan y - y) x = 1 / cos x ^ 2 - 1 :=
   HasDerivAt.deriv <| by simpa using! (hasDerivAt_tan h).add (hasDerivAt_id x).neg
 
-/-- For all `0 < x < π/2` we have `x < tan x`.
+/--
+For all `0 < x < π/2` we have `x < tan x`.
 
 This is proved by checking that the function `tan x - x` vanishes
-at zero and has non-negative derivative. -/
+at zero and has non-negative derivative.
+-/
 theorem lt_tan {x : ℝ} (h1 : 0 < x) (h2 : x < π / 2) : x < tan x := by
   let U := Ico 0 (π / 2)
   have intU : interior U = Ioo 0 (π / 2) := interior_Ico
   have half_pi_pos : 0 < π / 2 := div_pos pi_pos two_pos
-  have cos_pos {y : ℝ} (hy : y ∈ U) : 0 < cos y := by
-    exact cos_pos_of_mem_Ioo (Ico_subset_Ioo_left (neg_lt_zero.mpr half_pi_pos) hy)
+  have cos_pos {y : ℝ} (hy : y ∈ U) : 0 < cos y :=
+    cos_pos_of_mem_Ioo (Ico_subset_Ioo_left (neg_lt_zero.mpr half_pi_pos) hy)
   have sin_pos {y : ℝ} (hy : y ∈ interior U) : 0 < sin y := by
     rw [intU] at hy
     exact sin_pos_of_mem_Ioo (Ioo_subset_Ioo_right (div_le_self pi_pos.le one_le_two) hy)
@@ -217,10 +224,12 @@ theorem le_tan {x : ℝ} (h1 : 0 ≤ x) (h2 : x < π / 2) : x ≤ tan x := by
   · rw [tan_zero]
   · exact le_of_lt (lt_tan h1' h2)
 
-/-- For `0 < x` we have `arctan x < x`.
+/--
+For `0 < x` we have `arctan x < x`.
 
 This is `lt_tan` reflected in the diagonal: `tan` lies above the identity on `(0, π / 2)`, hence
-its inverse lies below it. -/
+its inverse lies below it.
+-/
 theorem arctan_lt_self (h : 0 < x) : arctan x < x := by
   simpa using lt_tan (arctan_pos.2 h) (arctan_lt_pi_div_two x)
 
@@ -246,7 +255,7 @@ theorem cos_lt_one_div_sqrt_sq_add_one {x : ℝ} (hx1 : -(3 * π / 2) ≤ x) (hx
   suffices ∀ {y : ℝ}, 0 < y → y ≤ 3 * π / 2 → cos y < 1 / √(y ^ 2 + 1) by
     rcases lt_or_lt_iff_ne.mpr hx3.symm with ⟨h⟩
     · exact this h hx2
-    · convert! this (by linarith : 0 < -x) (by linarith) using 1
+    · convert this (by linarith : 0 < -x) (by linarith) using 1
       · rw [cos_neg]
       · rw [neg_sq]
   intro y hy1 hy2
@@ -271,10 +280,10 @@ theorem cos_le_one_div_sqrt_sq_add_one {x : ℝ} (hx1 : -(3 * π / 2) ≤ x) (hx
   · exact (cos_lt_one_div_sqrt_sq_add_one hx1 hx2 hx3).le
 
 theorem lipschitzWith_sin : LipschitzWith 1 sin :=
-  lipschitzWith_of_nnnorm_deriv_le differentiable_sin <| by simpa using! abs_cos_le_one
+  lipschitzWith_of_nnNorm_deriv_le differentiable_sin <| by simpa using! abs_cos_le_one
 
 theorem lipschitzWith_cos : LipschitzWith 1 cos :=
-  lipschitzWith_of_nnnorm_deriv_le differentiable_cos <| by simpa using! abs_sin_le_one
+  lipschitzWith_of_nnNorm_deriv_le differentiable_cos <| by simpa using! abs_sin_le_one
 
 theorem abs_sin_sub_sin_le (x y : ℝ) : |sin x - sin y| ≤ |x - y| := by
   simpa [edist_dist] using! lipschitzWith_sin x y
@@ -289,11 +298,17 @@ theorem norm_exp_I_mul_ofReal_sub_one_le {x : ℝ} : ‖.exp (.I * x) - (1 : ℂ
     _ ≤ 2 * |x / 2| := (mul_le_mul_iff_of_pos_left zero_lt_two).mpr Real.abs_sin_le_abs
     _ = _ := by rw [abs_div, Nat.abs_ofNat, Real.norm_eq_abs]; ring
 
-theorem enorm_exp_I_mul_ofReal_sub_one_le {x : ℝ} : ‖.exp (.I * x) - (1 : ℂ)‖ₑ ≤ ‖x‖ₑ := by
-  iterate 2 rw [← enorm_norm, Real.enorm_of_nonneg (norm_nonneg _)]
+theorem eNorm_exp_I_mul_ofReal_sub_one_le {x : ℝ} : ‖.exp (.I * x) - (1 : ℂ)‖ₑ ≤ ‖x‖ₑ := by
+  iterate 2 rw [← eNorm_norm, Real.eNorm_of_nonneg (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal norm_exp_I_mul_ofReal_sub_one_le
 
-theorem nnnorm_exp_I_mul_ofReal_sub_one_le {x : ℝ} : ‖.exp (.I * x) - (1 : ℂ)‖₊ ≤ ‖x‖₊ := by
-  rw [← ENNReal.coe_le_coe]; exact enorm_exp_I_mul_ofReal_sub_one_le
+@[deprecated (since := "2026-11-06")]
+alias enorm_exp_I_mul_ofReal_sub_one_le := eNorm_exp_I_mul_ofReal_sub_one_le
+
+theorem nnNorm_exp_I_mul_ofReal_sub_one_le {x : ℝ} : ‖.exp (.I * x) - (1 : ℂ)‖₊ ≤ ‖x‖₊ := by
+  rw [← ENNReal.coe_le_coe]; exact eNorm_exp_I_mul_ofReal_sub_one_le
+
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_exp_I_mul_ofReal_sub_one_le := nnNorm_exp_I_mul_ofReal_sub_one_le
 
 end Real

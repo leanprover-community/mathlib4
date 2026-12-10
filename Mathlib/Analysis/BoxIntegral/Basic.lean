@@ -7,10 +7,9 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Partition.Filter
 public import Mathlib.Analysis.BoxIntegral.Partition.Measure
-public import Mathlib.Analysis.Oscillation
-public import Mathlib.Data.Bool.Basic
 public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Topology.UniformSpace.Compact
+
+import Mathlib.Analysis.Oscillation
 
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
@@ -23,7 +22,7 @@ box `(l, u]` in `ℝⁿ` is defined to be the set `{x : ι → ℝ | ∀ i, l i 
 `BoxIntegral.Box`.
 
 Let `vol` be a box-additive function on boxes in `ℝⁿ` with codomain `E →L[ℝ] F`. Given a function
-`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the *integral sum* of `f` over `π`
+`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the _integral sum_ of `f` over `π`
 with respect to the volume `vol` is the sum of `vol J (f (π.tag J))` over all boxes of `π`. Here
 `π.tag J` is the point (tag) in `ℝⁿ` associated with the box `J`.
 
@@ -46,7 +45,7 @@ non-Riemann filter (e.g., Henstock-Kurzweil and McShane).
 
 ## Notation
 
-- `ℝⁿ`: local notation for `ι → ℝ`
+* `ℝⁿ`: local notation for `ι → ℝ`
 
 ## Tags
 
@@ -133,7 +132,7 @@ theorem integralSum_disjUnion (f : ℝⁿ → E) (vol : ι →ᵇᵃ E →L[ℝ]
     (h : Disjoint π₁.iUnion π₂.iUnion) :
     integralSum f vol (π₁.disjUnion π₂ h) = integralSum f vol π₁ + integralSum f vol π₂ := by
   refine (Prepartition.sum_disj_union_boxes h _).trans
-      (congr_arg₂ (· + ·) (sum_congr rfl fun J hJ => ?_) (sum_congr rfl fun J hJ => ?_))
+      congr($(sum_congr rfl fun J hJ => ?_) + $(sum_congr rfl fun J hJ => ?_))
   · rw [disjUnion_tag_of_mem_left _ hJ]
   · rw [disjUnion_tag_of_mem_right _ hJ]
 
@@ -180,7 +179,7 @@ theorem hasIntegral_congr (I : Box ι) (l : IntegrationParams) {f₁ f₂ : ℝ�
     {vol₁ vol₂ : ι →ᵇᵃ E →L[ℝ] F}
     (hf : EqOn f₁ f₂ I.Icc) (hvol : EqOn vol₁ vol₂ (Set.Iic I)) (y : F) :
     HasIntegral I l f₁ vol₁ y ↔ HasIntegral I l f₂ vol₂ y :=
-  tendsto_congr fun π ↦ integralSum_congr hf <| hvol.mono π.le_of_mem'
+  tendsto_congr fun π ↦ integralSum_congr hf <| hvol.mono fun J hJ ↦ π.le_of_mem' J hJ
 
 -- Porting note: using the above notation ℝⁿ here causes the theorem below to be silently ignored
 -- see https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Lean.204.20doesn't.20add.20lemma.20to.20the.20environment/near/363764522
@@ -392,14 +391,13 @@ Instead of using predicate assumptions on `r`, we define
 `BoxIntegral.Integrable.convergenceR (h : integrable I l f vol) (ε : ℝ) (c : ℝ≥0) : ℝⁿ → (0, ∞)`
 to be a function `r` such that
 
-- if `l.bRiemann`, then `r` is a constant;
-- if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
+* if `l.bRiemann`, then `r` is a constant;
+* if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
   satisfying the predicate `l.mem_base_set I c r`), the integral sum of `f` over `π` differs from
   the integral of `f` over `I` by at most `ε`.
 
 The proof is mostly based on
 [Russel A. Gordon, *The integrals of Lebesgue, Denjoy, Perron, and Henstock*][Gordon55].
-
 -/
 namespace Integrable
 
@@ -435,8 +433,8 @@ prepartitions differ from each other by at most `ε₁ + ε₂`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion.
 
@@ -519,11 +517,11 @@ covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
-- takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
+* takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
   using `π.to_prepartition`.
 -/
 theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integrable I l f vol)
@@ -579,8 +577,8 @@ covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
 -/
@@ -600,11 +598,13 @@ theorem tendsto_integralSum_sum_integral (h : Integrable I l f vol) (π₀ : Pre
   rintro π ⟨c, hc, hU⟩
   exact h.dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq ε0 hc hU
 
-/-- If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
+/--
+If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
 `I`: if `π₁`, `π₂` are two prepartitions of `I` covering the same part of `I`, the sum of integrals
 of `f` over the boxes of `π₁` is equal to the sum of integrals of `f` over the boxes of `π₂`.
 
-See also `BoxIntegral.Integrable.toBoxAdditive` for a bundled version. -/
+See also `BoxIntegral.Integrable.toBoxAdditive` for a bundled version.
+-/
 theorem sum_integral_congr (h : Integrable I l f vol) {π₁ π₂ : Prepartition I}
     (hU : π₁.iUnion = π₂.iUnion) :
     ∑ J ∈ π₁.boxes, integral J l f vol = ∑ J ∈ π₂.boxes, integral J l f vol := by
@@ -612,11 +612,13 @@ theorem sum_integral_congr (h : Integrable I l f vol) {π₁ π₂ : Prepartitio
   rw [l.toFilteriUnion_congr _ hU]
   exact h.tendsto_integralSum_sum_integral π₂
 
-/-- If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
+/--
+If `f` is integrable on `I`, then `fun J ↦ integral J l f vol` is box-additive on subboxes of
 `I`: if `π₁`, `π₂` are two prepartitions of `I` covering the same part of `I`, the sum of integrals
 of `f` over the boxes of `π₁` is equal to the sum of integrals of `f` over the boxes of `π₂`.
 
-See also `BoxIntegral.Integrable.sum_integral_congr` for an unbundled version. -/
+See also `BoxIntegral.Integrable.sum_integral_congr` for an unbundled version.
+-/
 @[simps]
 def toBoxAdditive (h : Integrable I l f vol) : ι →ᵇᵃ[I] F where
   toFun J := integral J l f vol
@@ -704,7 +706,7 @@ theorem integrable_of_bounded_and_ae_continuousWithinAt [CompleteSpace E] {I : B
       have ineq : edist (f (t₁ J)) (f (t₂ J)) ≤ ediam (f '' (ball x r ∩ (Box.Icc I))) := by
         apply edist_le_ediam_of_mem <;>
           refine Set.mem_image_of_mem f ⟨?_, tag_mem_Icc _ J⟩ <;>
-          refine closedBall_subset_ball (div_two_lt_of_pos r0) <| mem_closedBall_comm.1 ?_
+          grw [← div_two_lt_of_pos r0, ← mem_closedBall_comm]
         · exact h₁.isSubordinate.infPrepartition π₂.toPrepartition J hJ.1 (Box.coe_subset_Icc xJ)
         · exact h₂.isSubordinate.infPrepartition π₁.toPrepartition J
             ((π₁.mem_infPrepartition_comm).1 hJ.1) (Box.coe_subset_Icc xJ)
@@ -742,21 +744,23 @@ theorem integrable_of_bounded_and_ae_continuousWithinAt [CompleteSpace E] {I : B
       simp_rw [iUnion_subset_iff]
       exact fun J hJ ↦ (mem_filter.1 hJ).2
 
-/-- A function that is bounded on a box `I` and a.e. continuous is integrable on `I`.
+/--
+A function that is bounded on a box `I` and a.e. continuous is integrable on `I`.
 
 This is a version of `integrable_of_bounded_and_ae_continuousWithinAt` with a stronger continuity
 assumption so that the user does not need to specialize the continuity assumption to each box on
-which the theorem is to be applied. -/
+which the theorem is to be applied.
+-/
 theorem integrable_of_bounded_and_ae_continuous [CompleteSpace E] {I : Box ι} {f : ℝⁿ → E}
     (hb : ∃ C : ℝ, ∀ x ∈ Box.Icc I, ‖f x‖ ≤ C) (μ : Measure ℝⁿ) [IsLocallyFiniteMeasure μ]
     (hc : ∀ᵐ x ∂μ, ContinuousAt f x) : Integrable I l f μ.toBoxAdditive.toSMul :=
   integrable_of_bounded_and_ae_continuousWithinAt l hb μ <|
     Eventually.filter_mono (ae_mono μ.restrict_le_self) (hc.mono fun _ h ↦ h.continuousWithinAt)
 
-
 /-- A continuous function is box-integrable with respect to any locally finite measure.
 
-This is true for any volume with bounded variation. -/
+This is true for any volume with bounded variation.
+-/
 theorem integrable_of_continuousOn [CompleteSpace E] {I : Box ι} {f : ℝⁿ → E}
     (hc : ContinuousOn f (Box.Icc I)) (μ : Measure ℝⁿ) [IsLocallyFiniteMeasure μ] :
     Integrable.{u, v, v} I l f μ.toBoxAdditive.toSMul := by
@@ -818,8 +822,8 @@ theorem HasIntegral.of_bRiemann_eq_false_of_forall_isLittleO (hl : l.bRiemann = 
         dist (vol J (f <| π.tag J)) (g J) ≤ εs (π.tag J) := fun J hJ ↦ by
       rw [Finset.mem_filter] at hJ; obtain ⟨hJ, hJs⟩ := hJ
       refine Hδ₁ c _ ⟨π.tag_mem_Icc _, hJs⟩ _ (hεs0 _) _ (π.le_of_mem' _ hJ) ?_
-        (hπδ.2 hlH J hJ) fun hD => (Finset.le_sup hJ).trans (hπδ.3 hD)
-      convert! hπδ.1 J hJ using 3; exact (ite_eq_left hJs).symm
+        (hπδ.isHenstock hlH J hJ) fun hD => (Finset.le_sup hJ).trans (hπδ.distortion_le hD)
+      convert! hπδ.isSubordinate J hJ using 3; exact (ite_eq_left hJs).symm
     refine (dist_sum_sum_le_of_le _ this).trans ?_
     rw [sum_comp]
     refine (sum_le_sum ?_).trans (hεs _ ?_)
@@ -837,9 +841,10 @@ theorem HasIntegral.of_bRiemann_eq_false_of_forall_isLittleO (hl : l.bRiemann = 
       (∑ J ∈ π.boxes with tag π J ∉ s, g J)
       ≤ ∑ J ∈ π.boxes with tag π J ∉ s, ε' * B J := dist_sum_sum_le_of_le _ fun J hJ ↦ by
       rw [Finset.mem_filter] at hJ; obtain ⟨hJ, hJs⟩ := hJ
-      refine Hδ₂ c _ ⟨π.tag_mem_Icc _, hJs⟩ _ ε'0 _ (π.le_of_mem' _ hJ) ?_ (fun hH => hπδ.2 hH J hJ)
-        fun hD => (Finset.le_sup hJ).trans (hπδ.3 hD)
-      convert! hπδ.1 J hJ using 3; exact (ite_eq_right hJs).symm
+      refine Hδ₂ c _ ⟨π.tag_mem_Icc _, hJs⟩ _ ε'0 _ (π.le_of_mem' _ hJ) ?_
+        (fun hH => hπδ.isHenstock hH J hJ)
+        fun hD => (Finset.le_sup hJ).trans (hπδ.distortion_le hD)
+      convert! hπδ.isSubordinate J hJ using 3; exact (ite_eq_right hJs).symm
     _ ≤ ∑ J ∈ π.boxes, ε' * B J := by
       gcongr
       · exact fun _ _ _ ↦ mul_nonneg ε'0.le (hB0 _)
@@ -847,7 +852,8 @@ theorem HasIntegral.of_bRiemann_eq_false_of_forall_isLittleO (hl : l.bRiemann = 
     _ = B I * ε' := by rw [← mul_sum, B.sum_partition_boxes le_rfl hπp, mul_comm]
     _ ≤ ε / 2 := hεI.le
 
-/-- A function `f` has Henstock (or `⊥`) integral over `I` is equal to the value of a box-additive
+/--
+A function `f` has Henstock (or `⊥`) integral over `I` is equal to the value of a box-additive
 function `g` on `I` provided that `vol J (f x)` is sufficiently close to `g J` for sufficiently
 small boxes `J ∋ x`. This lemma is useful to prove, e.g., to prove the Divergence theorem for
 integral along `⊥`.
@@ -859,8 +865,8 @@ countable set `s` with the following property.
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε` if `x ∈ s` and is less than or equal to `ε * B J` otherwise.
@@ -884,8 +890,8 @@ theorem HasIntegral.of_le_Henstock_of_forall_isLittleO (hl : l ≤ Henstock) (B 
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε * B J`.

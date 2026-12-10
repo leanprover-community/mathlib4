@@ -33,7 +33,6 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 ## Tags
 
 Artinian, artinian, Artinian ring, Artinian module, artinian ring, artinian module
-
 -/
 
 public section
@@ -56,7 +55,8 @@ theorem IsArtinian.induction {R M} [Semiring R] [AddCommMonoid M] [Module R M] [
 -- See `Mathlib/RingTheory/Artinian/Ring.lean`
 assert_not_exists IsLocalization IsLocalRing
 
-/-- A ring is Artinian if it is Artinian as a module over itself.
+/--
+A ring is Artinian if it is Artinian as a module over itself.
 
 Strictly speaking, this should be called `IsLeftArtinianRing` but we omit the `Left` for
 convenience in the commutative case. For a right Artinian ring, use `IsArtinian Rᵐᵒᵖ R`.

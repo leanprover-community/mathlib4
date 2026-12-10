@@ -5,12 +5,11 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Tactic.NthRewrite
-public import ProofWidgets.Component.Basic
 public import Mathlib.Tactic.ClickSuggestions.Util
 
-/-!
+import ProofWidgets.Component.Basic
 
+/-!
 # Interactive unfolding
 
 This file defines the interactive tactic `unfold?`.
@@ -21,12 +20,14 @@ It can be used on its own, but it can also be used as part of the library rewrit
 where these unfoldings are a subset of the suggestions.
 
 For example, if the goal contains `1+1`, then it will suggest rewriting this into one of
-- `Nat.add 1 1`
-- `2`
+
+* `Nat.add 1 1`
+* `2`
 
 Clicking on a suggestion pastes a rewrite into the editor, which will be of the form
-- `rw [show 1+1 = Nat.add 1 1 from rfl]`
-- `rw [show 1+1 = 2 from rfl]`
+
+* `rw [show 1+1 = Nat.add 1 1 from rfl]`
+* `rw [show 1+1 = 2 from rfl]`
 
 It also takes into account the position of the selected expression if it appears in multiple places,
 and whether the rewrite is in the goal or a local hypothesis.
@@ -49,12 +50,11 @@ This is implemented with `unfoldProjDefaultInst?`.
 Additionally, we don't want to unfold into expressions involving `match` terms or other
 constants marked as `Name.isInternalDetail`, and we don't want raw projections.
 So, all such results are filtered out. This is implemented with `isUserFriendly`.
-
 -/
 
 meta section
 
-open Lean Meta ProofWidgets Jsx
+open Lean Meta ProofWidgets
 
 namespace Mathlib.Tactic.ClickSuggestions
 
@@ -134,17 +134,17 @@ def tacticSyntax (e eNew : Expr) (rwKind : RwKind) :
 /-- Render the unfolds of `e` as given by `filteredUnfolds`, with buttons at each suggestion
 for pasting the rewrite tactic. Return `none` when there are no unfolds. -/
 public def suggestUnfold (e : Expr) (rwKind : RwKind) :
-    ClickSuggestionsM (Option Html) := do
+    ClickSuggestionsM (Option ProofWidgets.Html) := do
   let results ← filteredUnfolds e
   if results.isEmpty then
     return none
   let htmls ← results.mapM fun unfold => do
     let tactic ← tacticSyntax e unfold rwKind
-    mkSuggestion tactic (← exprToHtml unfold)
-  return <details>
-    <summary className="mv2 pointer"> unfold </summary>
+    mkSuggestion tactic "rw" (← exprToHtml unfold) (solves := false)
+  return jsx%{<details>
+    <summary className="mv2 pointer">Unfold</summary>
     {.element "div" #[] htmls}
-  </details>
+  </details>}
 
 open Elab in
 /-- `#unfold? e` gives all unfolds of `e`.

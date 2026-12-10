@@ -9,8 +9,9 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.PUnit
 public import Mathlib.Order.Hom.BoundedLattice
-public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Tactic.Abel
 
 /-!
 # Boolean rings
@@ -29,6 +30,7 @@ algebras.
 ## Implementation notes
 
 We provide two ways of turning a Boolean algebra/ring into a Boolean ring/algebra:
+
 * Instances on the same type accessible in locales `BooleanAlgebraOfBooleanRing` and
   `BooleanRingOfBooleanAlgebra`.
 * Type-synonyms `AsBoolAlg` and `AsBoolRing`.
@@ -115,7 +117,6 @@ instance : BooleanRing PUnit :=
   ⟨fun _ => Subsingleton.elim _ _⟩
 
 /-! ### Turning a Boolean ring into a Boolean algebra -/
-
 
 section RingToAlgebra
 
@@ -220,6 +221,7 @@ protected theorem inf_def (a b : α) : a ⊓ b = a * b := rfl
 /-- The Boolean algebra structure on a Boolean ring.
 
 The data is defined so that:
+
 * `a ⊔ b` unfolds to `a + b + a * b`
 * `a ⊓ b` unfolds to `a * b`
 * `a ≤ b` unfolds to `a + b + a * b = b`
@@ -334,7 +336,6 @@ end RingToAlgebra
 
 /-! ### Turning a Boolean algebra into a Boolean ring -/
 
-
 section AlgebraToRing
 
 /-- Type synonym to view a Boolean ring as a Boolean algebra. -/
@@ -381,7 +382,8 @@ instance [Inhabited α] : Inhabited (AsBoolRing α) :=
   ⟨default (α := α)⟩
 
 -- See note [reducible non-instances]
-/-- Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
+/--
+Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
 following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
@@ -415,7 +417,8 @@ instance [GeneralizedBooleanAlgebra α] : NonUnitalCommRing (AsBoolRing α) :=
 variable [BooleanAlgebra α] [BooleanAlgebra β] [BooleanAlgebra γ]
 
 -- See note [reducible non-instances]
-/-- Every Boolean algebra has the structure of a Boolean ring with the following data:
+/--
+Every Boolean algebra has the structure of a Boolean ring with the following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
 * `a * b` unfolds to `a ⊓ b`
@@ -517,7 +520,6 @@ theorem BoundedLatticeHom.asBoolRing_comp (g : BoundedLatticeHom β γ) (f : Bou
 end AlgebraToRing
 
 /-! ### Equivalence between Boolean rings and Boolean algebras -/
-
 
 /-- Order isomorphism between `α` considered as a Boolean ring considered as a Boolean algebra and
 `α`. -/

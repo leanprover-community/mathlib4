@@ -30,7 +30,6 @@ to `EMetricSpace` at the end.
 
 @[expose] public section
 
-
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
 open Filter Set Topology Set.Notation
@@ -70,6 +69,13 @@ def eball (x : α) (ε : ℝ≥0∞) : Set α :=
 theorem eball_subset_eball (h : ε₁ ≤ ε₂) : eball x ε₁ ⊆ eball x ε₂ := fun _y (yx : _ < ε₁) =>
   lt_of_lt_of_le yx h
 
+/-- The points at finite distance from `a`. -/
+def boundedComponent (a : α) : Set α := {x | edist a x ≠ ∞}
+
+@[simp]
+theorem mem_boundedComponent_iff {a x : α} :
+    x ∈ boundedComponent a ↔ edist a x ≠ ∞ := Iff.rfl
+
 end Metric
 
 /-- Creating a uniform space from an extended distance. -/
@@ -96,7 +102,8 @@ to the original one. -/
     ⟨ε / 2, ENNReal.half_pos ε0.ne', fun _ h₁ _ h₂ =>
       (ENNReal.add_lt_add h₁ h₂).trans_eq (ENNReal.add_halves _)⟩) basis
 
-/-- A pseudo extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist`
+/--
+A pseudo extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist`
 satisfying reflexivity `edist x x = 0`, commutativity `edist x y = edist y x`, and the triangle
 inequality `edist x z ≤ edist x y + edist y z`.
 
@@ -153,7 +160,7 @@ theorem uniformSpace_edist :
 
 theorem uniformity_basis_edist :
     (𝓤 α).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : α × α | edist p.1 p.2 < ε } :=
-  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
+  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ ..
 
 theorem Metric.nhds_basis_eball : (𝓝 x).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) (Metric.eball x) :=
   nhds_basis_uniformity uniformity_basis_edist
@@ -283,11 +290,13 @@ section
 
 variable [PseudoEMetricSpace α]
 
-/-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
 
 For specific bases see `uniformity_basis_edist`, `uniformity_basis_edist'`,
-`uniformity_basis_edist_nnreal`, and `uniformity_basis_edist_inv_nat`. -/
+`uniformity_basis_edist_nnreal`, and `uniformity_basis_edist_inv_nat`.
+-/
 protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
     {f : β → ℝ≥0∞} (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
     (𝓤 α).HasBasis p fun x => { p : α × α | edist p.1 p.2 < f x } := by
@@ -298,10 +307,12 @@ protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
     exact ⟨i, hi, fun x hx => hε <| lt_of_lt_of_le hx.out H⟩
   · exact fun ⟨i, hi, H⟩ => ⟨f i, hf₀ i hi, H⟩
 
-/-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then closed `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
 
-For specific bases see `uniformity_basis_edist_le` and `uniformity_basis_edist_le'`. -/
+For specific bases see `uniformity_basis_edist_le` and `uniformity_basis_edist_le'`.
+-/
 protected theorem EMetric.mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β → ℝ≥0∞}
     (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
     (𝓤 α).HasBasis p fun x => { p : α × α | edist p.1 p.2 ≤ f x } := by
@@ -606,6 +617,12 @@ def edistLtTopSetoid : Setoid α where
       symm h := by rwa [edist_comm]
       trans hxy hyz := lt_of_le_of_lt (edist_triangle _ _ _) (ENNReal.add_lt_top.2 ⟨hxy, hyz⟩) }
 
+theorem boundedComponent_eq {a b : α} (h : b ∈ boundedComponent a) :
+    boundedComponent a = boundedComponent b := by
+  ext x
+  simp only [mem_boundedComponent_iff, ← lt_top_iff_ne_top] at h ⊢
+  exact ⟨edistLtTopSetoid.trans (edistLtTopSetoid.symm h), edistLtTopSetoid.trans h⟩
+
 @[simp]
 theorem eball_zero {α : Type*} [EDist α] {x : α} : eball x 0 = ∅ := by
   ext
@@ -716,6 +733,8 @@ theorem isClosed_eball_top : IsClosed (eball x ⊤) :=
     ⟨⊤, ENNReal.coe_lt_top, fun _z hzy hzx =>
       hy (edistLtTopSetoid.trans (edistLtTopSetoid.symm hzy) hzx)⟩
 
+theorem isClopen_eball_top : IsClopen (eball x ⊤) := ⟨isClosed_eball_top, isOpen_eball⟩
+
 variable (x)
 
 theorem eball_mem_nhds (ε0 : 0 < ε) : eball x ε ∈ 𝓝 x :=
@@ -745,27 +764,28 @@ open Metric
 
 @[simp]
 theorem preimage_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (eball a.1 r) = eball a r :=
+    Subtype.val ⁻¹' (eball a.val r) = eball a r :=
   rfl
 
 @[simp]
 theorem preimage_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (closedEBall a.1 r) = closedEBall a r :=
+    Subtype.val ⁻¹' (closedEBall a.val r) = closedEBall a r :=
   rfl
 
 @[simp]
 theorem image_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (eball a r) = eball a.1 r ∩ {a | p a} := by
+    Subtype.val '' (eball a r) = eball a.val r ∩ {a | p a} := by
   rw [← preimage_eball, image_preimage_eq_inter_range, range_val_subtype]
 
 @[simp]
 theorem image_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (closedEBall a r) = closedEBall a.1 r ∩ {a | p a} := by
+    Subtype.val '' (closedEBall a r) = closedEBall a.val r ∩ {a | p a} := by
   rw [← preimage_closedEBall, image_preimage_eq_inter_range, range_val_subtype]
 
 end Subtype
 
-/-- An extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist` satisfying
+/--
+An extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist` satisfying
 `edist x y = 0 ↔ x = y`, commutativity `edist x y = edist y x`, and the triangle inequality
 `edist x z ≤ edist x y + edist y z`.
 
@@ -902,7 +922,6 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
 The distance on those type synonyms is inherited without change.
 -/
 
-
 open Additive Multiplicative
 
 section
@@ -940,7 +959,6 @@ instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X
 
 The distance on this type synonym is inherited without change.
 -/
-
 
 open OrderDual
 

@@ -7,16 +7,17 @@ module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Basic
 public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Field.Basic
+
+import Mathlib.Analysis.Normed.Field.Basic
 
 /-!
 # Unique differentiability property in real normed spaces
 
 In this file we prove that
 
-- `uniqueDiffOn_convex`: a convex set with nonempty interior in a real normed space
+* `uniqueDiffOn_convex`: a convex set with nonempty interior in a real normed space
   has the unique differentiability property;
-- `uniqueDiffOn_Ioc` etc: intervals on the real line have the unique differentiability property.
+* `uniqueDiffOn_Ioc` etc: intervals on the real line have the unique differentiability property.
 -/
 
 public section

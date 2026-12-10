@@ -6,13 +6,12 @@ Authors: Leonardo de Moura
 module
 
 public import Batteries.Classes.Order
-public import Batteries.Tactic.Trans
+public import Batteries.Tactic.Init
 public import Mathlib.Data.Ordering.Basic
+public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.SplitIfs
-public import Mathlib.Order.Defs.PartialOrder
-public import Batteries.Tactic.Init
 
 /-!
 # Orders
@@ -41,7 +40,8 @@ def maxDefault [LE α] [DecidableLE α] (a b : α) :=
 def minDefault [LE α] [DecidableLE α] (a b : α) :=
   if a ≤ b then a else b
 
-/-- This attempts to prove that a given instance of `compare` is equal to `compareOfLessAndEq` by
+/--
+This attempts to prove that a given instance of `compare` is equal to `compareOfLessAndEq` by
 introducing the arguments and trying the following approaches in order:
 
 1. seeing if `rfl` works
@@ -147,7 +147,7 @@ theorem max_ind {motive : α → Prop} (ha : b ≤ a → motive a) (hb : a ≤ b
 theorem max_le_iff : max a b ≤ c ↔ a ≤ c ∧ b ≤ c :=
   max_ind (iff_self_and.mpr <| le_trans ·) (iff_and_self.mpr <| le_trans ·)
 
-@[to_dual (attr := simp) le_max_iff]
+@[to_dual (attr := simp low) le_max_iff]
 theorem min_le_iff : min a b ≤ c ↔ a ≤ c ∨ b ≤ c :=
   min_ind (iff_self_or.mpr <| le_trans ·) (iff_or_self.mpr <| le_trans ·)
 
@@ -257,9 +257,11 @@ instance : Std.LawfulBCmp (compare (α := α)) where
 
 end Ord
 
-/-- The category of linear orders.
+/--
+The category of linear orders.
 
-This will get reused to define `OrderType`. -/
+This will get reused to define `OrderType`.
+-/
 structure LinOrd where
   /-- Construct a bundled `LinOrd` from the underlying type and typeclass. -/
   of ::

@@ -89,8 +89,7 @@ abbrev Function.Injective.linearOrderedCommMonoidWithZero {β : Type*} [Zero β]
   isBot_zero _ := le.1 <| zero ▸ zero_le
   bot_le _ := le.1 <| bot ▸ bot_le
 
-instance (priority := 100) LinearOrderedCommMonoidWithZero.toIsMulTorsionFree :
-    IsMulTorsionFree α where
+instance (priority := 100) LinearOrderedCommMonoidWithZero.toHasUniqueRoots : HasUniqueRoots α where
   pow_left_injective n hn := by simpa using (pow_left_strictMonoOn₀ (M₀ := α) hn).injOn
 
 instance instLinearOrderedAddCommMonoidWithTopAdditiveOrderDual :
@@ -157,7 +156,7 @@ lemma denselyOrdered_iff_denselyOrdered_units_and_nontrivial_units :
   · refine ⟨fun x y h ↦ ?_⟩
     lift y to αˣ using (ne_zero_of_lt h).isUnit
     obtain rfl | hx := eq_zero_or_pos x
-    · obtain ⟨z, hz⟩ := exists_one_lt' (α := αˣ)
+    · obtain ⟨z, hz⟩ := exists_one_lt (α := αˣ)
       exact ⟨(y * z⁻¹ : αˣ), by simp, Units.val_lt_val.mpr <| by simp [hz]⟩
     · lift x to αˣ using hx.ne'.isUnit
       obtain ⟨z, hz, hz'⟩ := H₂.dense x y (Units.val_lt_val.mpr h)
@@ -230,9 +229,6 @@ instance instBoundedOrder [OrderTop α] : BoundedOrder (WithZero α) :=
 
 instance : IsBotZeroClass (WithZero α) where
   isBot_zero _ := bot_le
-
-@[deprecated _root_.zero_le +typeChanged (since := "2026-05-06")]
-protected lemma zero_le (a : WithZero α) : 0 ≤ a := by simp
 
 /-- There is a general version `le_zero_iff`, but this lemma does not require a `PartialOrder`. -/
 @[simp]
@@ -398,7 +394,6 @@ instance instMulLeftReflectLT [Mul α] [MulLeftReflectLT α] :
   exacts [zero_lt_coe _, coe_lt_coe.mpr (lt_of_mul_lt_mul_left' <| coe_lt_coe.mp h)]
 
 end PartialOrder
-
 
 section Lattice
 

@@ -13,9 +13,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 In this file we prove a few simple facts about rectangular boxes, partitions, and measures:
 
-- given a box `I : Box ι`, its coercion to `Set (ι → ℝ)` and `I.Icc` are measurable sets;
-- if `μ` is a locally finite measure, then `(I : Set (ι → ℝ))` and `I.Icc` have finite measure;
-- if `μ` is a locally finite measure, then `fun J ↦ μ.real J` is a box additive function.
+* given a box `I : Box ι`, its coercion to `Set (ι → ℝ)` and `I.Icc` are measurable sets;
+* if `μ` is a locally finite measure, then `(I : Set (ι → ℝ))` and `I.Icc` have finite measure;
+* if `μ` is a locally finite measure, then `fun J ↦ μ.real J` is a box additive function.
 
 For the last statement, we both prove it as a proposition and define a bundled
 `BoxIntegral.BoxAdditiveMap` function.
@@ -143,7 +143,7 @@ protected def volume {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] : ι
 theorem volume_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (I : Box ι) (x : E) :
     BoxAdditiveMap.volume I x = (∏ j, (I.upper j - I.lower j)) • x := by
   rw [BoxAdditiveMap.volume, toSMul_apply]
-  exact congr_arg₂ (· • ·) I.volume_apply rfl
+  congrm $I.volume_apply • _
 
 end BoxAdditiveMap
 

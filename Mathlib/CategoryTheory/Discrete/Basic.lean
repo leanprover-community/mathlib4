@@ -51,7 +51,7 @@ universe v₁ v₂ v₃ u₁ u₁' u₂ u₃
 /-- A wrapper for promoting any type to a category,
 with the only morphisms being equalities.
 -/
-@[ext, aesop safe cases (rule_sets := [CategoryTheory])]
+@[ext, aesop safe cases (rule_sets := [CategoryTheory]), to_dual_do_translate]
 structure Discrete (α : Type u₁) where
   /-- A wrapper for promoting any type to a category,
   with the only morphisms being equalities. -/
@@ -77,25 +77,23 @@ instance {α : Type u₁} [DecidableEq α] : DecidableEq (Discrete α) :=
 
 set_option linter.translate.warnInvalid false in
 /-- The only morphisms in `Discrete α` are the identity morphisms. -/
-@[nolint structureInType, to_dual self (reorder := a b)]
+@[nolint structureInType, to_dual self (reorder := a b) (relevant_arg := _)]
 structure Discrete.Hom {α : Type u₁} (a b : α) : Type u₁ where
   eq : a = b
 
 attribute [aesop (rule_sets := [builtin]) norm constructors] Discrete.Hom
 attribute [aesop (rule_sets := [builtin]) norm 0 destruct] Discrete.Hom.eq
 
-@[to_dual existing eq]
-theorem Discrete.Hom.eq' {α : Type u₁} {a b : α} (self : Discrete.Hom a b) : b = a := self.eq.symm
+to_dual_for Discrete.Hom.eq := self.eq.symm
+to_dual_for Discrete.Hom.mk := ⟨eq.symm⟩
+to_dual_for Discrete.Hom.casesOn := t.casesOn (mk ·.symm)
 
-/-- `Discrete.Hom.mk'` is the dual of `Discrete.Hom.mk`, which is needed for `to_dual`.
-Please avoid using this directly. -/
-@[to_dual existing mk]
-abbrev Discrete.Hom.mk' {α : Type u₁} {a b : α} (eq : b = a) : Discrete.Hom a b := ⟨eq.symm⟩
-
-/-- The "Discrete" category on a type, whose morphisms are equalities.
+/--
+The "Discrete" category on a type, whose morphisms are equalities.
 
 Because we do not allow morphisms in `Prop` (only in `Type`),
-somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`. -/
+somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`.
+-/
 @[stacks 001A]
 instance discreteCategory (α : Type u₁) : SmallCategory (Discrete α) where
   Hom X Y := Discrete.Hom X.as Y.as
@@ -129,10 +127,12 @@ macro "discrete_cases" : tactic =>
 open Lean Elab Tactic in
 /--
 Use:
+
 ```
 attribute [local aesop safe tactic (rule_sets := [CategoryTheory])]
   CategoryTheory.Discrete.discreteCases
 ```
+
 to locally give `cat_disch` the ability to call `cases` on
 `Discrete` and `(_ : Discrete _) ⟶ (_ : Discrete _)` hypotheses.
 -/
@@ -178,7 +178,6 @@ abbrev eqToIso' {a b : α} (h : a = b) : Discrete.mk a ≅ Discrete.mk b :=
 theorem id_def (X : Discrete α) : Discrete.Hom.mk (Eq.refl X.as) = 𝟙 X :=
   rfl
 
-@[simp]
 theorem id_def' (X : α) : Discrete.Hom.mk (Eq.refl X) = 𝟙 (⟨X⟩ : Discrete α) :=
   rfl
 
@@ -200,7 +199,6 @@ def functor {I : Type u₁} (F : I → C) : Discrete I ⥤ C where
     rcases f with ⟨h⟩
     exact eqToHom (congrArg _ h)
 
-@[simp]
 theorem functor_obj {I : Type u₁} (F : I → C) (i : I) :
     (Discrete.functor F).obj (Discrete.mk i) = F i :=
   rfl
@@ -224,7 +222,6 @@ lemma functor_ext {I : Type u₁} {G F : Discrete I ⥤ C} (h : (i : I) → G.ob
   · intro I; rw [h]
   · intro ⟨X⟩ ⟨Y⟩ ⟨p⟩; simp only at p; induction p; simp
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The discrete functor induced by a composition of maps can be written as a
 composition of two discrete functors.
 -/
@@ -299,8 +296,8 @@ def equivalence {I : Type u₁} {J : Type u₂} (e : I ≃ J) : Discrete I ≌ D
 def equivOfEquivalence {α : Type u₁} {β : Type u₂} (h : Discrete α ≌ Discrete β) : α ≃ β where
   toFun := Discrete.as ∘ h.functor.obj ∘ Discrete.mk
   invFun := Discrete.as ∘ h.inverse.obj ∘ Discrete.mk
-  left_inv a := by simpa using eq_of_hom (h.unitIso.app (Discrete.mk a)).2
-  right_inv a := by simpa using eq_of_hom (h.counitIso.app (Discrete.mk a)).1
+  left_inv a := by simpa using eq_of_hom (h.unitIso.app (Discrete.mk a)).inv
+  right_inv a := by simpa using eq_of_hom (h.counitIso.app (Discrete.mk a)).hom
 
 end Discrete
 
@@ -342,9 +339,8 @@ lemma Discrete.exists {α : Type*} {p : Discrete α → Prop} :
   rw [iff_iff_eq, discreteEquiv.exists_congr_left]
   simp [discreteEquiv]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence of categories `(J → C) ≌ (Discrete J ⥤ C)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁} C] :
     (J → C) ≌ (Discrete J ⥤ C) where
   functor :=
@@ -361,7 +357,6 @@ def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁
       obtain rfl : f = 𝟙 _ := rfl
       simp))) (by cat_disch)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `piEquivalenceFunctorDiscrete` is compatible with `evaluation`. -/
 @[simps!]
 def piEquivalenceFunctorDiscreteCompEvaluationIso (C : Type*) [Category* C] {J : Type*} (j : J) :

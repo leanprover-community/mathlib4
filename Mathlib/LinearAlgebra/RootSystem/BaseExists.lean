@@ -6,22 +6,23 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Group.Irreducible.Indecomposable
-public import Mathlib.Algebra.Module.LinearMap.Rat
-public import Mathlib.Algebra.Module.Submodule.Union
-public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-public import Mathlib.LinearAlgebra.QuadraticForm.Dual
 public import Mathlib.LinearAlgebra.RootSystem.Base
-public import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
+
+import Mathlib.Algebra.Module.LinearMap.Rat
+import Mathlib.Algebra.Module.Submodule.Union
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import Mathlib.LinearAlgebra.QuadraticForm.Dual
 
 /-!
 # Existence of bases for crystallographic root systems
 
-## Main results:
+## Main results
+
 * `RootPairing.Base.mk'`: an alternate constructor for `RootPairing.Base` which demands the axioms
   for roots but not for coroots.
 * `RootPairing.nonempty_base`: base existence proof for reduced crystallographic root systems.
 
-## Implementation details
+## Implementation notes
 
 The proof needs a set of ordered coefficients, even though the ultimate existence statement does
 not. There are at least two ways to deal with this:
@@ -33,7 +34,6 @@ not. There are at least two ways to deal with this:
 
 It is not really clear which is the better approach but here we opt for approach (b) as it seems
 to yield slightly more general results.
-
 -/
 
 @[expose] public section
@@ -59,13 +59,15 @@ lemma baseOf_pairwise_pairing_le_zero [CharZero R] [IsDomain R] [P.IsCrystallogr
   contrapose! this
   exact P.root_sub_root_mem_of_pairingIn_pos this hne
 
-/-- This lemma is usually established for root systems with coefficients `R` equal to `ℚ` or `ℝ`, in
+/--
+This lemma is usually established for root systems with coefficients `R` equal to `ℚ` or `ℝ`, in
 which case one may take `S = R`. However our statement allows for more general coefficients such as
 `R = ℂ` and `S = ℚ`.
 
 This lemma is mostly a stepping stone en route to `RootPairing.linearIndepOn_root_baseOf` (where
 linear independence is established over `R` rather than just `S`) except that this version does not
-make the field assumption and so covers the case `S = R = ℤ` which the latter does not. -/
+make the field assumption and so covers the case `S = R = ℤ` which the latter does not.
+-/
 lemma linearIndepOn_root_baseOf' [IsDomain R] {S : Type*}
     [LinearOrder S] [CommRing S] [IsStrictOrderedRing S] [Algebra S R] [FaithfulSMul S R]
     [Module S M] [IsScalarTower S R M] [Module S N] [IsScalarTower S R N]
@@ -206,7 +208,7 @@ private lemma baseOf_root_eq_baseOf_coroot_aux
   let s := baseOf P.root f
   refine fun i hi ↦ ⟨by obtain ⟨hi, -⟩ := hi; aesop, fun j hj k hk contra ↦ ?_⟩
   suffices i = j by grind
-  obtain ⟨u, hu, v, hv, huv⟩ : ∃ᵉ (u > (0 : ℚ)) (v > (0 : ℚ)),
+  obtain ⟨u, hu, v, hv, huv⟩ : ∃ u > (0 : ℚ), ∃ v > (0 : ℚ),
       P.root i = u • P.root j + v • P.root k := by
     let l (i : ι) := P.RootFormIn ℚ (P.rootSpanMem ℚ i) (P.rootSpanMem ℚ i)
     have hl (i : ι) : 0 < l i := by
@@ -217,7 +219,7 @@ private lemma baseOf_root_eq_baseOf_coroot_aux
     let l' (i : ι) := P.RootForm (P.root i) (P.root i)
     have hll' (i : ι) : l i = l' i := P.algebraMap_rootFormIn ℚ _ _
     change (2 / l' i) • P.root i = (2 / l' j) • P.root j + (2 / l' k) • P.root k at contra
-    replace contra := congr_arg ((2 / l' i)⁻¹ • ·) contra
+    replace contra := congr((2 / l' i)⁻¹ • $contra)
     have aux₁ : 2 / l' i ≠ 0 := by simpa using IsAnisotropic.rootForm_root_ne_zero i
     have aux₂ (j : ι) : (2 / l' i)⁻¹ * (2 / l' j) = l i / l j := by ring_nf; simp [hll']
     simp only [smul_add, smul_smul, inv_mul_cancel₀ aux₁, aux₂, one_smul] at contra

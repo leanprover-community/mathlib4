@@ -7,9 +7,7 @@ module
 
 public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.Algebra.Lie.Subalgebra
 public import Mathlib.RingTheory.Nilpotent.Exp
-public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
 # Lie derivations
@@ -18,23 +16,23 @@ This file defines *Lie derivations* and establishes some basic properties.
 
 ## Main definitions
 
-- `LieDerivation`: A Lie derivation `D` from the Lie `R`-algebra `L` to the `L`-module `M` is an
+* `LieDerivation`: A Lie derivation `D` from the Lie `R`-algebra `L` to the `L`-module `M` is an
   `R`-linear map that satisfies the Leibniz rule `D [a, b] = [a, D b] - [b, D a]`.
-- `LieDerivation.inner`: The natural map from a Lie module to the derivations taking values in it.
+* `LieDerivation.inner`: The natural map from a Lie module to the derivations taking values in it.
 
 ## Main statements
 
-- `LieDerivation.eqOn_lieSpan`: two Lie derivations equal on a set are equal on its Lie span.
-- `LieDerivation.instLieAlgebra`: the set of Lie derivations from a Lie algebra to itself is a Lie
+* `LieDerivation.eqOn_lieSpan`: two Lie derivations equal on a set are equal on its Lie span.
+* `LieDerivation.instLieAlgebra`: the set of Lie derivations from a Lie algebra to itself is a Lie
   algebra.
 
 ## Implementation notes
 
-- Mathematically, a Lie derivation is just a derivation on a Lie algebra. However, the current
+* Mathematically, a Lie derivation is just a derivation on a Lie algebra. However, the current
   implementation of `RingTheory.Derivation` requires a commutative associative algebra, so is
   incompatible with the setting of Lie algebras. Initially, this file is a copy-pasted adaptation of
   the `RingTheory.Derivation.Basic.lean` file.
-- Since we don't have right actions of Lie algebras, the second term in the Leibniz rule is written
+* Since we don't have right actions of Lie algebras, the second term in the Leibniz rule is written
   as `- [b, D a]`. Within Lie algebras, skew symmetry restores the expected definition `[D a, b]`.
 -/
 
@@ -96,7 +94,7 @@ theorem ext (H : ∀ a, D1 a = D2 a) : D1 = D2 :=
   DFunLike.ext _ _ H
 
 theorem congr_fun (h : D1 = D2) (a : L) : D1 a = D2 a :=
-  DFunLike.congr_fun h a
+  congr($h a)
 
 @[simp]
 lemma apply_lie_eq_sub (D : LieDerivation R L M) (a b : L) :
@@ -296,7 +294,7 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 instance instBracket : Bracket (LieDerivation R L L) (LieDerivation R L L) where
   bracket D1 D2 := LieDerivation.mk ⁅(D1 : Module.End R L), (D2 : Module.End R L)⁆ (fun a b => by
     simp only [Ring.lie_def, apply_lie_eq_add, coeFn_coe,
-      LinearMap.sub_apply, Module.End.mul_apply, map_add, sub_lie, lie_sub, ← lie_skew b]
+      LinearMap.sub_apply, mul_apply_eq_comp, map_add, sub_lie, lie_sub, ← lie_skew b]
     abel)
 
 variable {D1 D2 : LieDerivation R L L}
@@ -408,10 +406,10 @@ noncomputable def exp (h : IsNilpotent D.toLinearMap) :
     invFun x := IsNilpotent.exp (- D.toLinearMap) x
     left_inv x := by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, ← LinearMap.comp_apply,
-        ← Module.End.mul_eq_comp, h.exp_neg_mul_exp_self, Module.End.one_apply]
+        ← Module.End.mul_eq_comp, h.exp_neg_mul_exp_self, one_apply_eq_self]
     right_inv x := by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, ← LinearMap.comp_apply,
-        ← Module.End.mul_eq_comp, h.exp_mul_exp_neg_self, Module.End.one_apply] }
+        ← Module.End.mul_eq_comp, h.exp_mul_exp_neg_self, one_apply_eq_self] }
 
 lemma exp_apply (h : IsNilpotent D.toLinearMap) :
     exp D h = IsNilpotent.exp D.toLinearMap :=
@@ -419,7 +417,7 @@ lemma exp_apply (h : IsNilpotent D.toLinearMap) :
 
 lemma exp_map_apply (h : IsNilpotent D.toLinearMap) (l : L) :
     exp D h l = IsNilpotent.exp D.toLinearMap l :=
-  DFunLike.congr_fun (exp_apply D h) l
+  congr($(exp_apply D h) l)
 
 end ExpNilpotent
 

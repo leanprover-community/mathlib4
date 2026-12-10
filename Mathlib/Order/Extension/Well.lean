@@ -5,7 +5,6 @@ Authors: Yaël Dillies, Junyan Xu
 -/
 module
 
-public import Mathlib.Data.Prod.Lex
 public import Mathlib.SetTheory.Ordinal.Rank
 
 /-!
@@ -17,6 +16,7 @@ well-founded order.
 ## Proof idea
 
 We can map our order into two well-orders:
+
 * the first map respects the order but isn't necessarily injective. Namely, this is the *rank*
   function `WellFounded.rank : α → Ordinal`.
 * the second map is injective but doesn't necessarily respect the order. This is an arbitrary
@@ -24,7 +24,7 @@ We can map our order into two well-orders:
 
 Then their lexicographic product is a well-founded linear order which our original order injects in.
 
-## Implementation note
+## Implementation notes
 
 The definition in `mathlib` 3 used an auxiliary well-founded order on `α` lifted from `Cardinal`,
 instead of using `Cardinal` directly. The new definition is definitionally equal
@@ -37,7 +37,6 @@ well-founded relation, well order, extension
 
 @[expose] public section
 
-
 universe u
 
 variable {α : Type u} {r : α → α → Prop}
@@ -46,7 +45,8 @@ namespace WellFounded
 
 variable {α : Type u} (r : α → α → Prop) [WellFounded r]
 
-/-- An arbitrary well order on `α` that extends `r`.
+/--
+An arbitrary well order on `α` that extends `r`.
 
 The construction maps `r` into two well-orders: the first map is `WellFounded.rank`, which is not
 necessarily injective but respects the order `r`; the other map is the identity (with an arbitrarily
@@ -59,7 +59,7 @@ arbitrary well-order to serve as a tiebreak between two elements of same rank.
 @[instance_reducible]
 noncomputable def wellOrderExtension : LinearOrder α :=
   @LinearOrder.lift' α (Ordinal ×ₗ Cardinal) _ (fun a : α => (rank r a, embeddingToCardinal a))
-    fun _ _ h => embeddingToCardinal.injective <| congr_arg Prod.snd h
+    fun _ _ h => embeddingToCardinal.injective congr($(h).snd)
 
 instance wellOrderExtension.wellFounded_lt : WellFounded (wellOrderExtension r).lt :=
   InvImage.wf (fun a : α => (rank r a, embeddingToCardinal a)) <|

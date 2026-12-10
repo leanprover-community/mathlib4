@@ -93,9 +93,6 @@ instance instCoheytingAlgebra [NeZero n] : CoheytingAlgebra (Fin n) := inferInst
 instance [NeZero n] : IsBotZeroClass (Fin n) where
   isBot_zero := isBot_bot
 
-@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-05-07")]
-protected lemma bot_eq_zero (n : ℕ) [NeZero n] : ⊥ = (0 : Fin n) := _root_.bot_eq_zero
-
 lemma top_eq_last (n : ℕ) : ⊤ = Fin.last n := rfl
 
 @[simp] theorem rev_bot [NeZero n] : rev (⊥ : Fin n) = ⊤ := rfl
@@ -106,7 +103,7 @@ theorem rev_last_eq_bot (n : ℕ) : rev (last n) = ⊥ := by rw [rev_last, bot_e
 
 @[simp]
 theorem succ_top (n : ℕ) [NeZero n] : (⊤ : Fin n).succ = ⊤ := by
-  rw [← rev_zero_eq_top, ← rev_zero_eq_top, ← rev_castSucc, castSucc_zero']
+  rw [← rev_zero_eq_top, ← rev_zero_eq_top, ← rev_castSucc, castSucc_zero]
 
 @[simp]
 theorem val_top (n : ℕ) [NeZero n] : ((⊤ : Fin n) : ℕ) = n - 1 := rfl
@@ -277,7 +274,7 @@ lemma predAbove_left_injective : Injective (@predAbove n) := by
   · obtain h | rfl := h.lt_or_eq
     · exact (this hij.symm h).symm
     · rfl
-  replace hij := congr_fun hij i.succ
+  replace hij := congr($hij i.succ)
   rw [predAbove_succ_self, Fin.predAbove_of_le_castSucc _ _ (by simpa),
     ← Fin.castSucc_inj, castSucc_castPred] at hij
   exact (i.castSucc_lt_succ.ne hij).elim
@@ -347,63 +344,101 @@ def succOrderEmb (n : ℕ) : Fin n ↪o Fin (n + 1) := .ofStrictMono succ strict
 
 @[simp] lemma succOrderEmb_toEmbedding : (succOrderEmb n).toEmbedding = succEmb n := rfl
 
-/-- `Fin.castLE` as an `OrderEmbedding`.
+/--
+`Fin.castLE` as an `OrderEmbedding`.
 
-`castLEEmb h i` embeds `i` into a larger `Fin` type. -/
-@[simps! apply toEmbedding]
+`castLEEmb h i` embeds `i` into a larger `Fin` type.
+-/
+@[simps! apply]
 def castLEOrderEmb (h : n ≤ m) : Fin n ↪o Fin m := .ofStrictMono (castLE h) (strictMono_castLE h)
 
 @[simp]
 theorem coe_castLEOrderEmb (h : n ≤ m) : castLEOrderEmb h = castLE h :=
   rfl
 
-/-- `Fin.castAdd` as an `OrderEmbedding`.
+@[simp]
+theorem castLEOrderEmb_toEmbedding (h : n ≤ m) : (castLEOrderEmb h).toEmbedding = castLEEmb h :=
+  rfl
 
-`castAddEmb m i` embeds `i : Fin n` in `Fin (n+m)`. See also `Fin.natAddEmb` and `Fin.addNatEmb`. -/
-@[simps! apply toEmbedding]
+/--
+`Fin.castAdd` as an `OrderEmbedding`.
+
+`castAddEmb m i` embeds `i : Fin n` in `Fin (n+m)`. See also `Fin.natAddEmb` and `Fin.addNatEmb`.
+-/
+@[simps! apply]
 def castAddOrderEmb (m) : Fin n ↪o Fin (n + m) := .ofStrictMono (castAdd m) (strictMono_castAdd m)
 
 @[simp]
 theorem coe_castAddOrderEmb (m : ℕ) : (castAddOrderEmb m : Fin n → _) = castAdd m :=
   rfl
 
-/-- `Fin.castSucc` as an `OrderEmbedding`.
+@[simp]
+theorem castAddOrderEmb_toEmbedding (m : ℕ) :
+    (castAddOrderEmb m (n := n)).toEmbedding = castAddEmb m :=
+  rfl
 
-`castSuccOrderEmb i` embeds `i : Fin n` in `Fin (n+1)`. -/
-@[simps! apply toEmbedding]
+/--
+`Fin.castSucc` as an `OrderEmbedding`.
+
+`castSuccOrderEmb i` embeds `i : Fin n` in `Fin (n+1)`.
+-/
+@[simps! apply]
 def castSuccOrderEmb : Fin n ↪o Fin (n + 1) := .ofStrictMono castSucc strictMono_castSucc
 
 @[simp]
 theorem coe_castSuccOrderEmb : (castSuccOrderEmb : Fin n → _) = castSucc :=
   rfl
 
-/-- `Fin.addNat` as an `OrderEmbedding`.
+@[simp]
+theorem castSuccOrderEmb_toEmbedding : (castSuccOrderEmb (n := n)).toEmbedding = castSuccEmb :=
+  rfl
 
-`addNatOrderEmb m i` adds `m` to `i`, generalizes `Fin.succ`. -/
-@[simps! apply toEmbedding]
+/--
+`Fin.addNat` as an `OrderEmbedding`.
+
+`addNatOrderEmb m i` adds `m` to `i`, generalizes `Fin.succ`.
+-/
+@[simps! apply]
 def addNatOrderEmb (m) : Fin n ↪o Fin (n + m) := .ofStrictMono (addNat · m) (strictMono_addNat m)
 
 @[simp]
 theorem coe_addNatOrderEmb (m : ℕ) : (addNatOrderEmb m : Fin n → _) = (addNat · m) :=
   rfl
 
-/-- `Fin.natAdd` as an `OrderEmbedding`.
+@[simp]
+theorem addNatOrderEmb_toEmbedding (m : ℕ) :
+    (addNatOrderEmb m (n := n)).toEmbedding = addNatEmb m :=
+  rfl
 
-`natAddOrderEmb n i` adds `n` to `i` "on the left". -/
-@[simps! apply toEmbedding]
+/--
+`Fin.natAdd` as an `OrderEmbedding`.
+
+`natAddOrderEmb n i` adds `n` to `i` "on the left".
+-/
+@[simps! apply]
 def natAddOrderEmb (n) : Fin m ↪o Fin (n + m) := .ofStrictMono (natAdd n) (strictMono_natAdd n)
 
 @[simp]
 theorem coe_natAddOrderEmb (n : ℕ) : (natAddOrderEmb n : Fin m → _) = natAdd n :=
   rfl
 
+@[simp]
+theorem natAddOrderEmb_toEmbedding (n : ℕ) :
+    (natAddOrderEmb n (m := m)).toEmbedding = natAddEmb n :=
+  rfl
+
 /-- `Fin.succAbove p` as an `OrderEmbedding`. -/
-@[simps! apply toEmbedding]
+@[simps! apply]
 def succAboveOrderEmb (p : Fin (n + 1)) : Fin n ↪o Fin (n + 1) :=
   OrderEmbedding.ofStrictMono (succAbove p) (strictMono_succAbove p)
 
 @[simp]
 theorem coe_succAboveOrderEmb (p : Fin (n + 1)) : succAboveOrderEmb p = succAbove p :=
+  rfl
+
+@[simp]
+theorem succAboveOrderEmb_toEmbedding (p : Fin (n + 1)) :
+    (succAboveOrderEmb p).toEmbedding = succAboveEmb p :=
   rfl
 
 lemma range_succAboveOrderEmb {n : ℕ} (i : Fin (n + 1)) :
