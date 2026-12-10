@@ -28,7 +28,7 @@ keep the hashes of another checkout and change what they cover.
 
 The file is a JSON object. Every field is optional:
 
-* `compatibility`: a natural number. See `minCompatibility`.
+* `compatibilityVersion`: a natural number. See `minCompatibilityVersion`.
 * `rootHashGeneration`: a natural number. See `Config.rootHashGeneration`.
 * `moduleRoots`: an array of module names without a dot. See `Config.moduleRoots`.
 * `rootHashFiles`: an array of paths relative to the checkout, with `/` between the
@@ -52,15 +52,15 @@ open System (FilePath)
 def CONFIGFILE : FilePath := "Cache" / "config.json"
 
 /--
-The lowest compatibility version (`Config.compatibility`) of a Mathlib checkout that this `cache`
-accepts. `cache` fails on an older checkout and tells the user to merge `master`.
+The lowest compatibility version (`Config.compatibilityVersion`) of a Mathlib checkout that
+this `cache` accepts. `cache` fails on an older checkout and tells the user to merge `master`.
 
 `cache` is older or newer than the checkout only where a workflow runs the `cache` of another
 branch: CI runs the `cache` of `master` on the checkout of a fork pull request. A change that
-needs every such branch to merge `master` adds 1 to this number and sets `compatibility` in
-`CONFIGFILE` to the new number, in one PR.
+needs every such branch to merge `master` adds 1 to this number and sets
+`compatibilityVersion` in `CONFIGFILE` to the new number, in one PR.
 -/
-def minCompatibility : Nat := 0
+def minCompatibilityVersion : Nat := 0
 
 /-- A build directory of a package. -/
 inductive BuildDir where
@@ -85,8 +85,8 @@ The default of a field is the value for a checkout without the file or without t
 A change to a default changes the hashes of every such checkout, so the defaults are constant.
 -/
 structure Config where
-  /-- The compatibility version of the checkout. See `minCompatibility`. -/
-  compatibility : Nat := 0
+  /-- The compatibility version of the checkout. See `minCompatibilityVersion`. -/
+  compatibilityVersion : Nat := 0
   /--
   A number in the root hash. A new number gives a new name to every `.ltar` file. Change it
   when the `.ltar` files in the cache are wrong and no other input of the root hash changes.
@@ -218,7 +218,7 @@ private def parseBuildFile (json : Json) : Except String BuildFile := do
 /-- The configuration in the JSON value `json` (see the module documentation). -/
 def ofJson (json : Json) : Except String Config := do
   let obj ← getFields json
-    ["compatibility", "rootHashGeneration", "moduleRoots", "rootHashFiles", "buildFiles"]
+    ["compatibilityVersion", "rootHashGeneration", "moduleRoots", "rootHashFiles", "buildFiles"]
   let field {α} (key : String) (default : α) (parse : Json → Except String α) :
       Except String α :=
     match obj.get? key with
@@ -231,7 +231,8 @@ def ofJson (json : Json) : Except String Config := do
   unless buildFiles[0]? == some ⟨.lib, "trace", true⟩ do
     throw "field `buildFiles`: the first build file is not the required `trace` file in `lib`"
   return {
-    compatibility := ← field "compatibility" default.compatibility (·.getNat?)
+    compatibilityVersion := ←
+      field "compatibilityVersion" default.compatibilityVersion (·.getNat?)
     rootHashGeneration := ←
       field "rootHashGeneration" default.rootHashGeneration parseGeneration
     moduleRoots := ← field "moduleRoots" default.moduleRoots (array parseModuleRoot)
@@ -243,14 +244,14 @@ Reads the configuration of the Mathlib checkout `checkout`. A checkout without `
 has the default configuration. Throws when the compatibility version of the checkout is lower
 than `minCompat`.
 -/
-def load (checkout : FilePath) (minCompat := minCompatibility) : IO Config := do
+def load (checkout : FilePath) (minCompat := minCompatibilityVersion) : IO Config := do
   let file := checkout / CONFIGFILE
   let config ← if ← file.pathExists then
       match Json.parse (← IO.FS.readFile file) >>= ofJson with
       | .ok config => pure config
       | .error e => throw <| IO.userError s!"{file} is not a cache configuration: {e}"
     else pure {}
-  if config.compatibility < minCompat then
+  if config.compatibilityVersion < minCompat then
     throw <| IO.userError "This branch is behind `master` by a change that the Mathlib cache \
       needs.\n\
       Hint: merge `master` into the branch, and push:\n  \

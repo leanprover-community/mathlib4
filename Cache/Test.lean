@@ -582,11 +582,11 @@ def test_config : IO Unit := do
       discard <| memoOf config?
       try discard <| Config.load dir (minCompat := 1); pure "" catch e => pure (toString e)
     assertTrue "cache accepts a checkout with the minimum compatibility version"
-      ((← loadError "{\"compatibility\": 1}").isEmpty)
-    for config? in [none, some "{\"compatibility\": 0}"] do
+      ((← loadError "{\"compatibilityVersion\": 1}").isEmpty)
+    for config? in [none, some "{\"compatibilityVersion\": 0}"] do
       assertTrue s!"cache fails on the older checkout {config?} and says to merge master"
         (((← loadError config?).splitOn "git merge upstream/master").length == 2)
-    for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibility\": \"1\"}", "{\"rootHashGeneration\": \"6\"}", "{\"rootHashGeneration\": -1}",
+    for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibilityVersion\": \"1\"}", "{\"rootHashGeneration\": \"6\"}", "{\"rootHashGeneration\": -1}",
         "{\"rootHashGeneration\": 6, \"scheme\": \"x\"}", "{\"moduleRoots\": [\"Mathlib.B\"]}",
         "{\"rootHashFiles\": [\"../lean-toolchain\"]}", "{\"rootHashFiles\": [\"/etc/hostname\"]}",
         "{\"buildFiles\": []}",

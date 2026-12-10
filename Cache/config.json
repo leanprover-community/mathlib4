@@ -1,5 +1,5 @@
 {
-  "compatibility": 0,
+  "compatibilityVersion": 0,
   "rootHashGeneration": 5,
   "moduleRoots": [
     "Mathlib",
