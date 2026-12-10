@@ -20,7 +20,6 @@ and reflection of a point in an affine subspace.
 
 * `EuclideanGeometry.orthogonalProjection` is the orthogonal
   projection of a point onto an affine subspace.
-
 * `EuclideanGeometry.reflection` is the reflection of a point in an
   affine subspace.
 -/
@@ -69,10 +68,12 @@ theorem orthogonalProjection_apply_mem (s : AffineSubspace 𝕜 P) [Nonempty s]
     Submodule.starProjection_eq_self_iff]
   exact s.vsub_mem_direction (SetLike.coe_mem _) hx
 
-/-- Since both instance arguments are propositions, allow `simp` to rewrite them
+/--
+Since both instance arguments are propositions, allow `simp` to rewrite them
 alongside the `s` argument.
 
-Note that without the coercion to `P`, the LHS and RHS would have different types. -/
+Note that without the coercion to `P`, the LHS and RHS would have different types.
+-/
 @[congr]
 theorem orthogonalProjection_congr {s₁ s₂ : AffineSubspace 𝕜 P} {p₁ p₂ : P}
     [Nonempty s₁] [s₁.direction.HasOrthogonalProjection]
@@ -350,7 +351,7 @@ the version with the orthogonal projection gives access to more lemmas about ort
 projections that may be useful). -/
 lemma dist_orthogonalProjection_eq_infNndist (s : AffineSubspace 𝕜 P) [Nonempty s]
     [s.direction.HasOrthogonalProjection] (p : P) :
-    nndist p (orthogonalProjection s p) = Metric.infNndist p s := by
+    nnDist p (orthogonalProjection s p) = Metric.infNndist p s := by
   rw [← NNReal.coe_inj]
   simp [dist_orthogonalProjection_eq_infDist]
 

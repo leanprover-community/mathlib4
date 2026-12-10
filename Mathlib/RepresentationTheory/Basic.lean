@@ -132,7 +132,8 @@ theorem asAlgebraHom_of (g : G) : asAlgebraHom ρ (of k G g) = ρ g := by simp
 section
 
 variable {k G V : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [Module k V]
-/-- If `ρ : Representation k G V`, then `ρ.asModule` is a type synonym for `V`,
+/--
+If `ρ : Representation k G V`, then `ρ.asModule` is a type synonym for `V`,
 which we equip with an instance `Module k[G] ρ.asModule`.
 
 You should use `asModuleEquiv : ρ.asModule ≃+ V` to translate terms.
@@ -144,7 +145,8 @@ deriving AddCommMonoid, Module k
 instance (ρ : Representation k G V) : Inhabited ρ.asModule where
   default := 0
 
-/-- The additive equivalence from the `Module k[G]` to the original vector space
+/--
+The additive equivalence from the `Module k[G]` to the original vector space
 of the representative.
 
 This is just the identity, but it is helpful for typechecking and keeping track of instances.
@@ -200,7 +202,8 @@ theorem single_smul (t : k) (g : G) (v : ρ.asModule) :
     single g t • v = t • ρ.asModuleEquiv.symm (ρ g (ρ.asModuleEquiv v)) :=
   ρ.single_smul_asModuleEquiv_symm_apply t g (ρ.asModuleEquiv v)
 
-/-- Build a `Representation k G M` from a `[Module k[G] M]`.
+/--
+Build a `Representation k G M` from a `[Module k[G] M]`.
 
 This version is not always what we want, as it relies on an existing `[Module k M]` instance,
 along with a `[IsScalarTower k k[G] M]` instance.
@@ -217,7 +220,8 @@ section
 
 variable (M : Type*) [AddCommMonoid M] [Module k[G] M]
 
-/-- Build a `Representation` from a `[Module k[G] M]`.
+/--
+Build a `Representation` from a `[Module k[G] M]`.
 
 Note that the representation is built on `restrictScalars k k[G] M`,
 rather than on `M` itself.
@@ -241,7 +245,6 @@ Similarly, starting with `Module k[G] M`,
 after we convert to a representation and back to a module,
 we have `Module k[G] (restrictScalars k k[G] M)`.
 -/
-
 
 @[simp]
 theorem ofModule_asAlgebraHom_apply_apply (r : k[G])

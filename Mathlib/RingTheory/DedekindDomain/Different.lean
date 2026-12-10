@@ -16,24 +16,27 @@ import Mathlib.RingTheory.Finiteness.Quotient
 /-!
 # The different ideal
 
-## Main definition
-- `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
-- `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
-- `differentIdeal`: The different ideal of an extension of integral domains.
+## Main definitions
+
+* `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
+* `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
+* `differentIdeal`: The different ideal of an extension of integral domains.
 
 ## Main results
-- `conductor_mul_differentIdeal`:
+
+* `conductor_mul_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `𝔣 * 𝔇 = (f'(x))`
     with `f` being the minimal polynomial of `x`.
-- `aeval_derivative_mem_differentIdeal`:
+* `aeval_derivative_mem_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `f'(x) ∈ 𝔇`
     with `f` being the minimal polynomial of `x`.
-- `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
+* `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
   (in the sense of `Algebra.IsUnramifiedAt`).
-- `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
+* `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
 
 ## TODO
-- Show properties of the different ideal
+
+* Show properties of the different ideal
 -/
 
 @[expose] public section
@@ -109,7 +112,7 @@ theorem traceDual_span_of_basis [FiniteDimensional K L] [Algebra.IsSeparable K L
 
 @[simp]
 lemma traceDual_bot :
-    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range]
+    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range']
 
 open scoped Classical in
 lemma traceDual_top' :
@@ -950,14 +953,14 @@ theorem not_dvd_differentIdeal_iff
     have : Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P) := by
       contrapose H
       exact dvd_differentIdeal_of_not_isSeparable A hp P H
-    · rw [← Ideal.ramificationIdx_eq_one_iff_of_isSeparable,
-        Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (P.under A) P hp']
-      apply multiplicity_eq_of_dvd_of_not_dvd <;> rw [Ideal.dvd_iff_le]
-      · simp [Ideal.map_le_iff_le_comap]
-      · contrapose H
-        rw [← pow_one P, show 1 = 2 - 1 by simp]
-        apply pow_sub_one_dvd_differentIdeal _ _ _ hp
-        simpa [Ideal.dvd_iff_le] using H
+    rw [← Ideal.ramificationIdx_eq_one_iff_of_isSeparable,
+      Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (P.under A) P hp']
+    apply multiplicity_eq_of_dvd_of_not_dvd <;> rw [Ideal.dvd_iff_le]
+    · simp [Ideal.map_le_iff_le_comap]
+    · contrapose H
+      rw [← pow_one P, show 1 = 2 - 1 by simp]
+      apply pow_sub_one_dvd_differentIdeal _ _ _ hp
+      simpa [Ideal.dvd_iff_le] using H
   · intro H
     obtain ⟨Q, h₁, h₂⟩ := Ideal.eq_prime_pow_mul_coprime hp' P
     rw [← Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count _ _ hp',

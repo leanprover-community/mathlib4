@@ -20,14 +20,14 @@ with respect to an ideal `I`:
 
 ## Main definitions
 
-- `IsHausdorff I M`: this says that the intersection of `I^n M` is `0`.
-- `IsPrecomplete I M`: this says that every Cauchy sequence converges.
-- `IsAdicComplete I M`: this says that `M` is Hausdorff and precomplete.
-- `Hausdorffification I M`: this is the universal Hausdorff module with a map from `M`.
-- `AdicCompletion I M`: if `I` is finitely generated, then this is the universal complete module
+* `IsHausdorff I M`: this says that the intersection of `I^n M` is `0`.
+* `IsPrecomplete I M`: this says that every Cauchy sequence converges.
+* `IsAdicComplete I M`: this says that `M` is Hausdorff and precomplete.
+* `Hausdorffification I M`: this is the universal Hausdorff module with a map from `M`.
+* `AdicCompletion I M`: if `I` is finitely generated, then this is the universal complete module
   with a linear map `AdicCompletion.lift` from `M`. This map is injective iff `M` is Hausdorff
   and surjective iff `M` is precomplete.
-- `IsAdicComplete.lift`: if `N` is `I`-adically complete, then a compatible family of
+* `IsAdicComplete.lift`: if `N` is `I`-adically complete, then a compatible family of
   linear maps `M →ₗ[R] N ⧸ (I ^ n • ⊤)` can be lifted to a unique linear map `M →ₗ[R] N`.
   Together with `mk_lift_apply` and `eq_lift`, it gives the universal property of being
   `I`-adically complete.
@@ -206,12 +206,12 @@ variable {I M}
 @[elab_as_elim]
 theorem induction_on {C : Hausdorffification I M → Prop} (x : Hausdorffification I M)
     (ih : ∀ x, C (of I M x)) : C x :=
-  Quotient.inductionOn' x ih
+  Quotient.inductionOn x ih
 
 variable (I M)
 
 instance : IsHausdorff I (Hausdorffification I M) :=
-  ⟨fun x => Quotient.inductionOn' x fun x hx =>
+  ⟨fun x => Quotient.inductionOn x fun x hx =>
     (Quotient.mk_eq_zero _).2 <| (mem_iInf _).2 fun n => by
       have := comap_map_mkQ (⨅ n : ℕ, I ^ n • ⊤ : Submodule R M) (I ^ n • ⊤)
       simp only [sup_of_le_right (iInf_le (fun n => (I ^ n • ⊤ : Submodule R M)) n)] at this
@@ -393,7 +393,7 @@ theorem eval_comp_of (n : ℕ) : (eval I M n).comp (of I M) = mkQ _ :=
   rfl
 
 theorem eval_surjective (n : ℕ) : Function.Surjective (eval I M n) := fun x ↦
-  Quotient.inductionOn' x fun x ↦ ⟨of I M x, rfl⟩
+  Quotient.inductionOn x fun x ↦ ⟨of I M x, rfl⟩
 
 @[simp]
 theorem range_eval (n : ℕ) : LinearMap.range (eval I M n) = ⊤ :=
@@ -407,7 +407,7 @@ instance : IsHausdorff I (AdicCompletion I M) where
   haus' x h := ext fun n ↦ by
     refine smul_induction_on (SModEq.zero.1 <| h n) (fun r hr x _ ↦ ?_) (fun x y hx hy ↦ ?_)
     · simp only [val_smul_apply, val_zero]
-      induction x.val n using Quotient.inductionOn' with | _ a
+      induction x.val n using Quotient.inductionOn with | _ a
       exact SModEq.zero.2 <| smul_mem_smul hr mem_top
     · simp only [val_add_apply, hx, val_zero_apply, hy, add_zero]
 
@@ -769,6 +769,7 @@ theorem mkQ_comp_lift {f : (n : ℕ) → M →ₗ[R] N ⧸ (I ^ n • ⊤)}
 Uniqueness of the lift.
 Given a compatible family of linear maps `f n : M →ₗ[R] N ⧸ (I ^ n • ⊤)`.
 If `F : M →ₗ[R] N` makes the following diagram commute
+
 ```
   N
   | \
@@ -777,6 +778,7 @@ If `F : M →ₗ[R] N` makes the following diagram commute
   v    v
   M --> M ⧸ (I ^ n • ⊤)
 ```
+
 Then it is the map `IsAdicComplete.lift`.
 -/
 theorem eq_lift {f : (n : ℕ) → M →ₗ[R] N ⧸ (I ^ n • ⊤)}

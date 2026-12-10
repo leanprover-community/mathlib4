@@ -22,7 +22,8 @@ open Function
 
 variable {G : Type*}
 
-/-- A `Group` is a `Monoid` with an operation `⁻¹` satisfying `a⁻¹ * a = 1`.
+/--
+A `Group` is a `Monoid` with an operation `⁻¹` satisfying `a⁻¹ * a = 1`.
 
 There is also a division operation `/` such that `a / b = a * b⁻¹`,
 with a default so that `a / b = a * b⁻¹` holds by definition.
@@ -33,7 +34,8 @@ on a type with the minimum proof obligations.
 class Group (G : Type*) extends DivInvMonoid G where
   protected inv_mul_cancel : ∀ a : G, a⁻¹ * a = 1
 
-/-- An `AddGroup` is an `AddMonoid` with a unary `-` satisfying `-a + a = 0`.
+/--
+An `AddGroup` is an `AddMonoid` with a unary `-` satisfying `-a + a = 0`.
 
 There is also a binary operation `-` such that `a - b = a + -b`,
 with a default so that `a - b = a + -b` holds by definition.
@@ -142,7 +144,6 @@ lemma mul_inv_cancel_comm (a b : G) : a * b * a⁻¹ = b := by rw [mul_comm, inv
   rw [mul_comm, inv_mul_cancel_right]
 
 end CommGroup
-
 
 /-! We initialize the projections for the group structures for `@[simps]` here.
 

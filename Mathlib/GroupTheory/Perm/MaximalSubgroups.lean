@@ -172,8 +172,9 @@ theorem has_swap_mem_of_lt_stabilizer [DecidableEq α]
     exact hG.le hg'
   have hα : ENat.card α = 2 := by
     rw [← Set.encard_add_encard_compl s]
-    convert one_add_one_eq_two <;>
-    · apply le_antisymm
+    convert one_add_one_eq_two
+    all_goals
+      apply le_antisymm
       · assumption
       by_contra! h
       aesop
@@ -385,10 +386,12 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
   apply MulAction.IsBlock.compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl hG.le <;>
     grind
 
-/-- `MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
+/--
+`MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
 provided `s` and `sᶜ` are nonempty, and `Nat.card α ≠ 2 * Nat.card s`.
 
-This is the intransitive case of the O'Nan–Scott classification. -/
+This is the intransitive case of the O'Nan–Scott classification.
+-/
 theorem isCoatom_stabilizer {s : Set α}
     (hs_nonempty : s.Nonempty) (hsc_nonempty : sᶜ.Nonempty)
     (hα : Nat.card α ≠ 2 * s.ncard) :

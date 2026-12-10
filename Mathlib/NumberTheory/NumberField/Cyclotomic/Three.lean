@@ -19,9 +19,9 @@ root of unity in `K`, `η` is the element in the units of the ring of integers c
 and `λ = η - 1`.
 
 ## Main results
+
 * `IsCyclotomicExtension.Rat.Three.Units.mem`: Given a unit `u : (𝓞 K)ˣ`, we have that
   `u ∈ {1, -1, η, -η, η^2, -η^2}`.
-
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 

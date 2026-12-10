@@ -21,6 +21,7 @@ norm that is also a `FloorRing`, e.g. `ℝ`. A (full) `ℤ`-lattice `L` of `E` i
 subgroup of `E` such that `L` spans `E` over `K`.
 
 A `ℤ`-lattice `L` can be defined in two ways:
+
 * For `b` a basis of `E`, then `L = Submodule.span ℤ (Set.range b)` is a ℤ-lattice of `E`
 * As a `ℤ-submodule` of `E` with the additional properties:
   * `DiscreteTopology L`, that is `L` is discrete
@@ -47,7 +48,7 @@ There is also `Submodule.IsFullLattice` which has slightly different application
 topology is needed and discreteness is replaced by finite generation together with a linear
 independence condition.
 
-## Implementation Notes
+## Implementation notes
 
 A `ZLattice` could be defined either as a `AddSubgroup E` or a `Submodule ℤ E`. However, the module
 aspect appears to be the more useful one (especially in computations involving basis) and is also
@@ -55,7 +56,6 @@ consistent with the `ZSpan` construction of `ℤ`-lattices.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -311,7 +311,7 @@ theorem discreteTopology_pi_basisFun [Finite ι] :
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] (b : Basis ι ℝ E)
 
 theorem fundamentalDomain_subset_parallelepiped [Fintype ι] :
-    fundamentalDomain b ⊆ parallelepiped b := by
+    fundamentalDomain b ⊆ parallelepiped ℝ b := by
   rw [fundamentalDomain, parallelepiped_basis_eq, Set.ofPred_subset_ofPred]
   exact fun _ h i ↦ Set.Ico_subset_Icc_self (h i)
 
@@ -398,11 +398,11 @@ theorem volume_real_fundamentalDomain [Fintype ι] [DecidableEq ι] (b : Basis �
 
 theorem fundamentalDomain_ae_parallelepiped [Fintype ι] [MeasurableSpace E] (μ : Measure E)
     [BorelSpace E] [Measure.IsAddHaarMeasure μ] :
-    fundamentalDomain b =ᵐ[μ] parallelepiped b := by
+    fundamentalDomain b =ᵐ[μ] parallelepiped ℝ b := by
   classical
   have : FiniteDimensional ℝ E := b.finiteDimensional_of_finite
   rw [← measure_symmDiff_eq_zero_iff, symmDiff_of_le (fundamentalDomain_subset_parallelepiped b)]
-  suffices (parallelepiped b \ fundamentalDomain b) ⊆ ⋃ i,
+  suffices (parallelepiped ℝ b \ fundamentalDomain b) ⊆ ⋃ i,
       AffineSubspace.mk' (b i) (span ℝ (b '' (Set.univ \ {i}))) by
     refine measure_mono_null this
       (measure_iUnion_null_iff.mpr fun i ↦ Measure.addHaar_affineSubspace μ _ ?_)

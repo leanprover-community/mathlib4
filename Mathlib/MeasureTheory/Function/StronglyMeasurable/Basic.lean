@@ -340,6 +340,11 @@ protected theorem mono {m m' : MeasurableSpace α} [TopologicalSpace β]
       (SimpleFunc.finite_range (hf.approx n))
   exact ⟨f_approx, hf.tendsto_approx⟩
 
+protected theorem eval {δ : Type*} {π : δ → Type*} {m : MeasurableSpace α}
+    [∀ i, TopologicalSpace (π i)] {i : δ} {f : α → ∀ i, π i}
+    (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ f x i :=
+  (continuous_apply i).comp_stronglyMeasurable hf
+
 @[fun_prop]
 protected theorem fst {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace γ]
     {f : α → β × γ} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).1 :=
@@ -602,7 +607,6 @@ end Order
 ### Big operators: `∏` and `∑`
 -/
 
-
 section Monoid
 
 variable {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousMul M] {m : MeasurableSpace α}
@@ -629,7 +633,6 @@ end Monoid
 section CommMonoid
 
 variable {M : Type*} [CommMonoid M] [TopologicalSpace M] [ContinuousMul M] {m : MeasurableSpace α}
-
 
 @[to_additive (attr := fun_prop)]
 theorem _root_.Multiset.stronglyMeasurable_prod (l : Multiset (α → M))
@@ -922,12 +925,14 @@ protected theorem indicator {_ : MeasurableSpace α} [TopologicalSpace β] [Zero
     StronglyMeasurable (s.indicator f) :=
   hf.piecewise hs stronglyMeasurable_const
 
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant indicator functions of measurable sets and that it is closed under
 addition and pointwise limit.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction with`. -/
+`induction f, hf using StronglyMeasurable.induction with`.
+-/
 theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (ind : ∀ c ⦃s : Set α⦄ (hs : MeasurableSet s),
@@ -947,12 +952,14 @@ theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     exact add f.stronglyMeasurable g.stronglyMeasurable (f + g).stronglyMeasurable h_supp hf hg
 
 open scoped Classical in
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant functions and that it is closed under piecewise combination of functions
 and pointwise limits.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction' with`. -/
+`induction f, hf using StronglyMeasurable.induction' with`.
+-/
 theorem induction' [MeasurableSpace α] [Nonempty β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (const : ∀ (c), P (fun _ ↦ c) stronglyMeasurable_const)
@@ -1105,7 +1112,6 @@ theorem exists_spanning_measurableSet_norm_le [SeminormedAddCommGroup β] {m m0 
 end StronglyMeasurable
 
 /-! ## Finitely strongly measurable functions -/
-
 
 theorem finStronglyMeasurable_zero {α β} {m : MeasurableSpace α} {μ : Measure α} [Zero β]
     [TopologicalSpace β] : FinStronglyMeasurable (0 : α → β) μ :=

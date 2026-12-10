@@ -32,18 +32,14 @@ Here we use the following variables: `(α β : Type*) (A : Type*) [CommGroup A]`
 * `FreeCommGroup α` : the free abelian group on a type `α`. As an abelian
   group it is `α →₀ ℤ`, the functions from `α` to `ℤ` such that all but finitely
   many elements get mapped to zero, however this is not how it is implemented.
-
 * `lift f : FreeCommGroup α →+ A` : the group homomorphism induced by the
   map `f : α → A`.
-
 * `map (f : α → β) : FreeCommGroup α →* FreeCommGroup β` : functoriality of
   `FreeCommGroup`.
-
 * `instance [Monoid α] : Semigroup (FreeCommGroup α)`
-
 * `instance [CommMonoid α] : CommRing (FreeCommGroup α)`
 
-## Implementation details
+## Implementation notes
 
 The definitions are
 `def FreeCommGroup : Type u := Group.Abelianization (FreeGroup α)` and
@@ -114,7 +110,6 @@ instance : CommGroup (FreeCommGroup α) :=
 @[to_additive]
 instance : Inhabited (FreeCommGroup α) :=
   ⟨1⟩
-
 
 variable {α}
 
@@ -246,7 +241,7 @@ protected theorem induction_on
     {motive : FreeCommGroup α → Prop} (z : FreeCommGroup α) (one : motive 1)
     (of : ∀ x, motive (of x)) (inv : ∀ x, motive (.of x) → motive (.of x)⁻¹)
     (mul : ∀ x y, motive x → motive y → motive (x * y)) : motive z :=
-  Quotient.inductionOn' z fun x ↦ Quot.inductionOn x fun L ↦
+  Quotient.inductionOn z fun x ↦ Quot.inductionOn x fun L ↦
     List.recOn L one fun ⟨x, b⟩ _ ih ↦ Bool.recOn b (mul _ _ (inv _ (of x)) ih) (mul _ _ (of x) ih)
 
 @[to_additive]

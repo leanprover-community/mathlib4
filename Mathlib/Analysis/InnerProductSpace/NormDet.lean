@@ -19,6 +19,7 @@ Given a rectangular matrix $T$, it is common to talk about $\sqrt{det(T^{H}T)}$,
 the conjugate transpose of $T$, as a generalization to the determinant of a square matrix. It is the
 $m$-dimensional volume factor for linear maps $\mathbb{R}^m \to \mathbb{R}^n$. It is given various
 names in the literature:
+
 * "Jacobian" (definition 3.4 of [lawrenceronald2025]), in the context of volume factor
   for a non-linear map. However, we choose to reserve this name for the matrix consisting of
   derivatives.
@@ -32,9 +33,11 @@ definition and show that it is a generalization of `‖(f : LinearMap 𝕜 U U).
 spaces instead of matrices, and allow the codomain to have infinite dimension.
 
 ## Main definition
+
 * `LinearMap.normDet` : the norm determinant of a linear map.
 
-## Main result
+## Main results
+
 * `ContinuousLinearMap.normDet_sq` and `LinearMap.normDet_sq`: The square of `f.normDet`
   equals to the determinant of `f.adjoint ∘ₗ f`.
 * `LinearMap.normDet_sq_eq_det_gram`: The square of `LinearMap.normDet` equals to the determinant of
@@ -437,3 +440,32 @@ theorem euclideanHausdorffMeasure_image_eq_normDet_mul_volume [MeasurableSpace U
 end Real
 
 end LinearMap
+
+namespace AffineMap
+
+open MeasureTheory Measure
+
+variable {U V P Q : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor U P] [MetricSpace Q] [NormedAddTorsor V Q]
+  [MeasurableSpace P] [BorelSpace P] [MeasurableSpace Q] [BorelSpace Q]
+
+theorem hausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μH[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μH[finrank ℝ U] s := by
+  borelize U V
+  have : f = AffineIsometryEquiv.vaddConst ℝ (f (Classical.arbitrary P)) ∘ f.linear ∘
+      (AffineIsometryEquiv.vaddConst ℝ (Classical.arbitrary P)).symm := by
+    ext x
+    simp
+  rw [this, Set.image_comp, Set.image_comp,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp),
+    LinearMap.hausdorffMeasure_image,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp)]
+
+theorem euclideanHausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μHE[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μHE[finrank ℝ U] s := by
+  simp_rw [euclideanHausdorffMeasure_def, smul_apply, nnreal_smul_coe_apply,
+    hausdorffMeasure_image]
+  exact mul_left_comm _ _ _
+
+end AffineMap

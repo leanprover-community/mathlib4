@@ -66,12 +66,14 @@ section CommRing
 
 variable [CommRing R] [Module R M] [Module R N] (P : RootPairing ι R M N)
 
-/-- We say a finite root pairing is anisotropic if there are no roots / coroots which have length
+/--
+We say a finite root pairing is anisotropic if there are no roots / coroots which have length
 zero w.r.t. the root / coroot forms.
 
 Examples include crystallographic pairings in characteristic zero
 `RootPairing.instIsAnisotropicOfIsCrystallographic` and pairings over ordered scalars.
-`RootPairing.instIsAnisotropicOfLinearOrderedCommRing`. -/
+`RootPairing.instIsAnisotropicOfLinearOrderedCommRing`.
+-/
 class IsAnisotropic : Prop where
   rootForm_root_ne_zero (i : ι) : P.RootForm (P.root i) (P.root i) ≠ 0
   corootForm_coroot_ne_zero (i : ι) : P.CorootForm (P.coroot i) (P.coroot i) ≠ 0
@@ -217,8 +219,9 @@ lemma posRootForm_posForm_anisotropic :
 
 lemma posRootForm_posForm_nondegenerate :
     (P.posRootForm S).posForm.Nondegenerate := by
-  constructor <;>
-  · intro x
+  constructor
+  all_goals
+    intro x
     contrapose!
     exact fun hx ↦ ⟨x, (posRootForm_posForm_pos_of_ne_zero P S hx).ne'⟩
 
@@ -326,10 +329,12 @@ instance : P.IsBalanced where
     isCompl_right := by
       simpa only [ker_corootForm_eq_dualAnnihilator] using! P.isCompl_corootSpan_ker_corootForm }
 
-/-- See also `RootPairing.rootForm_restrict_nondegenerate_of_ordered`.
+/--
+See also `RootPairing.rootForm_restrict_nondegenerate_of_ordered`.
 
 Note that this applies to crystallographic root systems in characteristic zero via
-`RootPairing.instIsAnisotropicOfIsCrystallographic`. -/
+`RootPairing.instIsAnisotropicOfIsCrystallographic`.
+-/
 lemma rootForm_restrict_nondegenerate_of_isAnisotropic :
     LinearMap.Nondegenerate (P.RootForm.restrict (P.rootSpan R)) :=
   P.rootForm_symmetric.nondegenerate_restrict_of_isCompl_ker P.isCompl_rootSpan_ker_rootForm

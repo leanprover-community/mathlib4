@@ -20,7 +20,7 @@ This file lays out the basic theory of root pairings over a commutative ring `R`
 `S`-algebra, and the pairing between roots and coroots takes values in `S`. The main application
 of this theory is the theory of crystallographic root systems, where `S = ℤ`.
 
-## Main definitions:
+## Main definitions
 
 * `RootPairing.IsValuedIn`: Given a commutative ring `S` and an `S`-algebra `R`, a root pairing
   over `R` is valued in `S` if all root-coroot pairings lie in the image of `algebraMap S R`.
@@ -43,10 +43,12 @@ namespace RootPairing
 variable {ι R S M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) (i j : ι)
 
-/-- If `R` is an `S`-algebra, a root pairing over `R` is said to be valued in `S` if the pairing
+/--
+If `R` is an `S`-algebra, a root pairing over `R` is said to be valued in `S` if the pairing
 between a root and coroot always belongs to `S`.
 
-Of particular interest is the case `S = ℤ`. See `RootPairing.IsCrystallographic`. -/
+Of particular interest is the case `S = ℤ`. See `RootPairing.IsCrystallographic`.
+-/
 @[mk_iff]
 class IsValuedIn (S : Type*) [CommRing S] [Algebra S R] : Prop where
   exists_value : ∀ i j, ∃ s, algebraMap S R s = P.pairing i j
@@ -71,11 +73,13 @@ instance [P.IsValuedIn S] : P.flip.IsValuedIn S := by
   rw [isValuedIn_iff, forall_comm]
   exact P.exists_value
 
-/-- A variant of `RootPairing.pairing` for root pairings which are valued in a smaller set of
+/--
+A variant of `RootPairing.pairing` for root pairings which are valued in a smaller set of
 coefficients.
 
 Note that it is uniquely-defined only when the map `S → R` is injective, i.e., when we have
-`[FaithfulSMul S R]`. -/
+`[FaithfulSMul S R]`.
+-/
 def pairingIn [P.IsValuedIn S] (i j : ι) : S :=
   (P.exists_value i j).choose
 
@@ -315,11 +319,13 @@ lemma reflection_apply_root' (S : Type*) [CommRing S] [Algebra S R]
     P.reflection i (P.root j) = P.root j - (P.pairingIn S j i) • P.root i := by
   rw [reflection_apply_root, ← P.algebraMap_pairingIn S, algebraMap_smul]
 
-/-- A variant of `RootPairing.coxeterWeight` for root pairings which are valued in a smaller set of
+/--
+A variant of `RootPairing.coxeterWeight` for root pairings which are valued in a smaller set of
 coefficients.
 
 Note that it is uniquely-defined only when the map `S → R` is injective, i.e., when we have
-`[FaithfulSMul S R]`. -/
+`[FaithfulSMul S R]`.
+-/
 def coxeterWeightIn (S : Type*) [CommRing S] [Algebra S R] [P.IsValuedIn S] (i j : ι) : S :=
   P.pairingIn S i j * P.pairingIn S j i
 
