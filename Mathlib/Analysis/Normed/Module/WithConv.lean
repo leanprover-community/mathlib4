@@ -24,48 +24,26 @@ namespace WithConv
 
 variable {𝕜 A : Type*}
 
-/-! ### Norm -/
-
-section Norm
-
-variable [Norm A]
-
-instance : Norm (WithConv A) where norm x := ‖ofConv x‖
+instance [SeminormedAddCommGroup A] : SeminormedAddCommGroup (WithConv A) where
+  __ := instPseudoMetricSpace
+  norm x := ‖ofConv x‖
+  dist_eq _ _ := dist_eq_norm_neg_add _ _
 
 @[simp]
-theorem norm_ofConv (x : WithConv A) : ‖ofConv x‖ = ‖x‖ :=
-  rfl
+lemma norm_ofConv [SeminormedAddCommGroup A] (x : WithConv A) : ‖WithConv.ofConv x‖ = ‖x‖ := rfl
 
 @[simp]
-theorem norm_toConv (x : A) : ‖toConv x‖ = ‖x‖ :=
-  rfl
-
-end Norm
-
-section NNNorm
-
-variable [NNNorm A]
-
-instance : NNNorm (WithConv A) where nnNorm x := ‖ofConv x‖₊
+lemma norm_toConv [SeminormedAddCommGroup A] (x : A) : ‖WithConv.toConv x‖ = ‖x‖ := rfl
 
 @[simp]
-theorem nnNorm_ofConv (x : WithConv A) : ‖ofConv x‖₊ = ‖x‖₊ :=
-  rfl
+lemma nnNorm_ofConv [SeminormedAddCommGroup A] (x : WithConv A) : ‖ofConv x‖₊ = ‖x‖₊ := rfl
 
 @[simp]
-theorem nnNorm_toConv (x : A) : ‖toConv x‖₊ = ‖x‖₊ :=
-  rfl
+lemma nnNorm_toConv [SeminormedAddCommGroup A] (x : A) : ‖toConv x‖₊ = ‖x‖₊ := rfl
 
-end NNNorm
-
-instance [SeminormedAddCommGroup A] : SeminormedAddCommGroup (WithConv A) :=
-  SeminormedAddCommGroup.induced _ _
-    { toFun := ofConv, map_zero' := rfl, map_add' := fun _ _ ↦ rfl : WithConv A →+ A }
-
-instance [NormedAddCommGroup A] : NormedAddCommGroup (WithConv A) :=
-  NormedAddCommGroup.induced _ _
-    { toFun := ofConv, map_zero' := rfl, map_add' := fun _ _ ↦ rfl : WithConv A →+ A }
-    ofConv_injective
+instance [NormedAddCommGroup A] : NormedAddCommGroup (WithConv A) where
+  __ := instMetricSpace
+  __ := WithConv.instSeminormedAddCommGroup
 
 instance [NormedField 𝕜] [SeminormedAddCommGroup A] [NormedSpace 𝕜 A] :
     NormedSpace 𝕜 (WithConv A) where
