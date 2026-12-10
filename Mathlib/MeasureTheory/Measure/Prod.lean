@@ -37,7 +37,7 @@ We also prove Tonelli's theorem.
   The lemma `Measurable.lintegral_prod_right'` states that the inner integral of the right-hand side
   is measurable.
 
-## Implementation Notes
+## Implementation notes
 
 Many results are proven twice, once for functions in curried form (`α → β → γ`) and one for
 functions in uncurried form (`α × β → γ`). The former often has an assumption
@@ -53,7 +53,6 @@ product measure, Tonelli's theorem, Fubini-Tonelli theorem
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -87,13 +86,15 @@ theorem measurable_measure_prodMk_left_finite [IsFiniteMeasure ν] {s : Set (α 
       exacts [hfd.mono fun _ _ ↦ .preimage _, fun i ↦ measurable_prodMk_left (hfm i)]
     simpa only [this] using Measurable.tsum ihf
 
-/-- If `ν` is an s-finite measure, and `s ⊆ α × β` is measurable, then `x ↦ ν { y | (x, y) ∈ s }`
+/--
+If `ν` is an s-finite measure, and `s ⊆ α × β` is measurable, then `x ↦ ν { y | (x, y) ∈ s }`
 is a measurable function.
 
 Not true without the s-finite assumption: on `ℝ × ℝ` with the product sigma-algebra, let `s` be the
 diagonal and let `ν` be an uncountable sum of Dirac measures (all Dirac measures for points in a
 set `t`). Then `ν (Prod.mk x ⁻¹' s) = ν {x} = if x ∈ t then 1 else 0`. If `t` is chosen
-non-measurable, this will not be measurable. -/
+non-measurable, this will not be measurable.
+-/
 theorem measurable_measure_prodMk_left [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
     Measurable fun x => ν (Prod.mk x ⁻¹' s) := by
   rw [← sum_sfiniteSeq ν]
@@ -160,7 +161,6 @@ theorem Measurable.lintegral_prod_left [SFinite μ] {f : α → β → ℝ≥0�
   hf.lintegral_prod_left'
 
 /-! ### The product measure -/
-
 
 namespace MeasureTheory
 
@@ -352,7 +352,6 @@ instance {X Y : Type*}
     IsFiniteMeasureOnCompacts (volume : Measure (X × Y)) :=
   prod.instIsFiniteMeasureOnCompacts _ _
 
-
 open IsUnifLocDoublingMeasure in
 /--
 The product of two uniformly locally doubling measures is a uniformly locally doubling measure,
@@ -383,11 +382,13 @@ theorem ae_measure_lt_top {s : Set (α × β)} (hs : MeasurableSet s) (h2s : (μ
   exact ae_lt_top (measurable_measure_prodMk_left hs) h2s
 
 omit [SFinite ν] in
-/-- If `μ`-a.e. section `{y | (x, y) ∈ s}` of a measurable set have `ν` measure zero,
+/--
+If `μ`-a.e. section `{y | (x, y) ∈ s}` of a measurable set have `ν` measure zero,
 then `s` has `μ.prod ν` measure zero.
 
 This implication requires `s` to be measurable but does not require `ν` to be s-finite.
-See also `measure_prod_null` and `measure_ae_null_of_prod_null` below. -/
+See also `measure_prod_null` and `measure_ae_null_of_prod_null` below.
+-/
 theorem measure_prod_null_of_ae_null {s : Set (α × β)} (hsm : MeasurableSet s)
     (hs : (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0) : μ.prod ν s = 0 := by
   rw [← nonpos_iff_eq_zero]
@@ -904,7 +905,8 @@ thus the choice of a name.
 theorem skew_product [SFinite μa] [SFinite μc] {f : α → β} (hf : MeasurePreserving f μa μb)
     {g : α → γ → δ} (hgm : Measurable (uncurry g)) (hg : ∀ᵐ a ∂μa, map (g a) μc = μd) :
     MeasurePreserving (fun p : α × γ => (f p.1, g p.1 p.2)) (μa.prod μc) (μb.prod μd) := by
-  have : Measurable fun p : α × γ => (f p.1, g p.1 p.2) := (hf.1.comp measurable_fst).prodMk hgm
+  have : Measurable fun p : α × γ => (f p.1, g p.1 p.2) :=
+    (hf.measurable.comp measurable_fst).prodMk hgm
   use this
   /- if `μa = 0`, then the lemma is trivial, otherwise we can use `hg`
     to deduce `SFinite μd`. -/
@@ -928,7 +930,7 @@ then `Prod.map f g` sends `μa.prod μc` to `μb.prod μd`. -/
 protected theorem prod [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
     (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
     MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd) :=
-  have : Measurable (uncurry fun _ : α => g) := hg.1.comp measurable_snd
+  have : Measurable (uncurry fun _ : α => g) := hg.measurable.comp measurable_snd
   hf.skew_product this <| ae_of_all _ fun _ => hg.map_eq
 
 end MeasurePreserving
@@ -1140,7 +1142,6 @@ theorem Measure.bind_comm [SFinite μ] {f : α → β → Measure γ} (hf : Meas
   exact (measurable_measure.1 hf s hs).aemeasurable
 
 /-! ### Marginals of a measure defined on a product -/
-
 
 namespace Measure
 

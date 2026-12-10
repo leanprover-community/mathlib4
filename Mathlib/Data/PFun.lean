@@ -37,6 +37,7 @@ This file defines partial functions. Partial functions are like functions, excep
 ### Partial functions as relations
 
 Partial functions can be considered as relations, so we specialize some `Rel` definitions to `PFun`:
+
 * `PFun.image`: Image of a set under a partial function.
 * `PFun.ran`: Range of a partial function.
 * `PFun.preimage`: Preimage of a set under a partial function.
@@ -47,6 +48,7 @@ Partial functions can be considered as relations, so we specialize some `Rel` de
 ### `PFun α` as a monad
 
 Monad operations:
+
 * `PFun.pure`: The monad `pure` function, the constant `x` function.
 * `PFun.bind`: The monad `bind` function, pointwise `Part.bind`
 * `PFun.map`: The monad `map` function, pointwise `Part.map`.
@@ -108,7 +110,7 @@ theorem ext {f g : α →. β} (H : ∀ a b, b ∈ f a ↔ b ∈ g a) : f = g :=
 
 /-- Turns a partial function into a function out of its domain. -/
 def asSubtype (f : α →. β) (s : f.Dom) : β :=
-  f.fn s s.2
+  f.fn s s.property
 
 /-- The type of partial functions `α →. β` is equivalent to
 the type of pairs `(p : α → Prop, f : Subtype p → β)`. -/

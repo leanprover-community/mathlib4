@@ -17,10 +17,10 @@ This file proves many basic properties of inner product spaces (real or complex)
 
 ## Main results
 
-- `inner_mul_inner_self_le`: the Cauchy-Schwarz inequality (one of many variants).
-- `norm_inner_eq_norm_iff`: the equality criterion in the Cauchy-Schwarz inequality (also in many
+* `inner_mul_inner_self_le`: the Cauchy-Schwarz inequality (one of many variants).
+* `norm_inner_eq_norm_iff`: the equality criterion in the Cauchy-Schwarz inequality (also in many
   variants).
-- `inner_eq_sum_norm_sq_div_four`: the polarization identity.
+* `inner_eq_sum_norm_sq_div_four`: the polarization identity.
 
 ## Tags
 
@@ -28,7 +28,6 @@ inner product space, Hilbert space, norm
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -122,12 +121,13 @@ theorem real_inner_smul_right (x y : F) (r : ℝ) : ⟪x, r • y⟫_ℝ = r * �
 theorem inner_smul_real_right (x y : E) (r : ℝ) : ⟪x, (r : 𝕜) • y⟫ = r • ⟪x, y⟫ := by
   rw [inner_smul_right, Algebra.smul_def]
 
-
 variable (𝕜)
 
-/-- The inner product as a sesquilinear map.
+/--
+The inner product as a sesquilinear map.
 
-Note that in the case `𝕜 = ℝ` this is a bilinear form. -/
+Note that in the case `𝕜 = ℝ` this is a bilinear form.
+-/
 def innerₛₗ : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜 :=
   LinearMap.mk₂'ₛₗ _ _ (fun v w => ⟪v, w⟫) inner_add_left (fun _ _ _ => inner_smul_left _ _ _)
     inner_add_right fun _ _ _ => inner_smul_right _ _ _
@@ -434,7 +434,7 @@ alias norm_sub_pow_two := norm_sub_sq
 
 /-- Expand the square -/
 theorem norm_sub_sq_real (x y : F) : ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + ‖y‖ ^ 2 :=
-  @norm_sub_sq ℝ _ _ _ _ _ _
+  @norm_sub_sq ℝ ..
 
 alias norm_sub_pow_two_real := norm_sub_sq_real
 
@@ -515,6 +515,13 @@ theorem parallelogram_law_with_nnNorm (x y : E) :
 
 @[deprecated (since := "2026-10-31")]
 alias parallelogram_law_with_nnnorm := parallelogram_law_with_nnNorm
+
+include 𝕜 in
+theorem norm_sq_add_norm_sq_add_norm_sq_add_norm_add_add_sq (x y z : E) :
+    ‖x‖ ^ 2 + ‖y‖ ^ 2 + ‖z‖ ^ 2 + ‖x + y + z‖ ^ 2 =
+      ‖x + y‖ ^ 2 + ‖y + z‖ ^ 2 + ‖x + z‖ ^ 2 := by
+  simp only [norm_add_sq (𝕜 := 𝕜), inner_add_left, map_add]
+  ring
 
 variable {𝕜}
 
@@ -955,6 +962,7 @@ def Inner.rclikeToReal : Inner ℝ E where inner x y := re ⟪x, y⟫
 /-- A general inner product space structure implies a real inner product structure.
 
 This is not registered as an instance since
+
 * `𝕜` does not appear in the return type `InnerProductSpace ℝ E`,
 * It is likely to create instance diamonds, as it builds upon the diamond-prone
   `NormedSpace.restrictScalars`.
