@@ -14,8 +14,6 @@ public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 If `S : ShortComplex C` is a short exact sequence in an abelian category,
 we lift the distinguished triangle in the derived category attached to `S`
 as a distinguished triangle in the bounded below derived category.
-/-- The (distinguished) triangle in the bounded below derived category of `C` given by a
-short exact short complex in `C`. -/
 
 -/
 

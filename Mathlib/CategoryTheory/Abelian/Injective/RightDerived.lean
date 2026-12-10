@@ -12,8 +12,25 @@ public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 
 /-!
-# ...
+# The sequence of right derived functors of a functor between abelian categories
 
+Let `F : C ⥤ D` be an additive functor between abelian categories. Assume that
+`C` has enough injectives. In the file
+`Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus`, we defined
+the total derived functor
+`F.rightDerivedFunctorPlus : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D`
+of `F` on the bounded below derived categories. In this file, by applying
+this functor to single complexes (in degree `0`) attached to objects in `C`
+and by taking the homology in all degrees `n : ℕ`, we define the sequence
+of right derived functors `F.rightDerived n : C ⥤ D` for all `n : ℕ`.
+
+We define a natural transformation `F.toRightDerivedZero : F ⟶ F.rightDerived 0`
+which is an isomorphism when `F` is left exact (see `Functor.isoRightDerivedZero`).
+We show that `(F.rightDerived n).obj X` can be computed using an injective
+resolution of `X`, see `InjectiveResolution.isoRightDerivedObj`.
+We also construct the connecting homomorphism `Functor.rightDerivedδ` attached
+to a short exact sequence in `C`, and we show that it is part of a long exact
+sequence.
 
 -/
 
@@ -46,7 +63,7 @@ instance (n : ℕ) : (F.rightDerived n).Additive := by
 instance (X : C) (n : ℤ) [Injective X] :
     IsIso (F.rightDerivedFunctorPlusUnit.app
       ((CochainComplex.Plus.singleFunctor C n).obj X)) :=
-  isIso_rightDerivedFunctorPlusUnit_app_of_injective _ _ n (by dsimp;infer_instance)
+  isIso_rightDerivedFunctorPlusUnit_app_of_injective _ _
     (by dsimp; infer_instance)
 
 instance (X : C) [Injective X] (n : ℤ) :
@@ -274,13 +291,12 @@ variable {X Y : C} (I : InjectiveResolution X) (J : InjectiveResolution Y)
     (f : X ⟶ Y) (φ : I.Hom J f) (F : C ⥤ D) [F.Additive]
 
 instance : IsIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus) :=
-  F.isIso_rightDerivedFunctorPlusUnit_app_of_injective _ 0
+  F.isIso_rightDerivedFunctorPlusUnit_app_of_injective _
 
 /-- We can compute a right derived functor using a chosen injective resolution. -/
 noncomputable def isoRightDerivedObj (n : ℕ) :
     (F.rightDerived n).obj X ≅
-      (HomologicalComplex.homologyFunctor D _ n).obj
-        ((F.mapHomologicalComplex _).obj I.cocomplex) :=
+      ((F.mapHomologicalComplex _).obj I.cocomplex).homology n :=
   (DerivedCategory.Plus.homologyFunctor D n).mapIso
     (F.rightDerivedFunctorPlus.mapIso I.isoPlusQ ≪≫
   (asIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)).symm) ≪≫

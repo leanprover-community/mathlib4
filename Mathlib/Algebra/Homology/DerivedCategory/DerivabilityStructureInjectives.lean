@@ -118,16 +118,8 @@ instance (K : Plus (InjectiveObject C)) (n : ℤ) :
 lemma mem_essImage_mapCochainComplexPlus_injectiveObjectι_iff (K : Plus C) :
     (InjectiveObject.ι C).mapCochainComplexPlus.essImage K ↔
       ∀ (n : ℤ), Injective (K.obj.X n) := by
-  refine ⟨?_, fun _ ↦ ?_⟩
-  · rintro ⟨L, ⟨e⟩⟩
-    intro n
-    apply Injective.of_iso ((ObjectProperty.ι _ ⋙ HomologicalComplex.eval _ _ n).mapIso e)
-    dsimp
-    infer_instance
-  · refine ⟨⟨HomologicalComplex.liftObjectProperty _ K.obj (by assumption), ?_⟩, ⟨Iso.refl _⟩⟩
-    obtain ⟨n, hn⟩ := K.property
-    exact ⟨n, ⟨fun i hi ↦ IsZero.of_full_of_faithful_of_isZero
-      (ObjectProperty.ι _) _ (hn.isZero i hi)⟩⟩
+  simp only [Functor.mem_essImage_mapCochainComplexPlus_iff,
+    ObjectProperty.essImage_ι, ObjectProperty.isoClosure_eq_self]
 
 variable [EnoughInjectives C]
 

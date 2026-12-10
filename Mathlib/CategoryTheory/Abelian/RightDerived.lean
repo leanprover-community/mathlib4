@@ -213,7 +213,7 @@ lemma InjectiveResolution.toRightDerivedZero_eq
   simp only [← cancel_epi (HomologicalComplex.singleObjCyclesSelfIso (.up ℕ) 0 (F.obj X)).hom,
     HomologicalComplex.isoHomologyπ_hom, Iso.inv_hom_id, comp_id,
     ← cancel_mono (I.isoRightDerivedObj F 0).hom, Category.assoc,
-    HomologicalComplex.homologyFunctor_obj, toRightDerivedZero_app_isoRightDerivedObj_hom,
+    toRightDerivedZero_app_isoRightDerivedObj_hom,
     HomologicalComplex.singleObjHomologySelfIso_hom_singleObjHomologySelfIso_inv_assoc,
     toRightDerivedZero', HomologicalComplex.homologyπ_naturality_assoc,
     HomologicalComplex.homologyπ_naturality]

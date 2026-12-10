@@ -9,7 +9,15 @@ public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.Algebra.Homology.SingleHomology
 
 /-!
-# ...
+# Homology of the extension of single complexes
+
+In this file, we obtain compatibilities between the isomorphisms
+which compute the homology of single complexes, the isomorphisms
+which relate the homology of the extension of such single complexes
+by an embedding of complex shapes, and the isomorphism which
+shows that the extension of a single complex is isomorphic to
+a single complex. The main lemma is
+`ComplexShape.Embedding.homologyMap_extendSingleIso_hom_singleObjHomologySelfIso_hom`.
 
 -/
 
@@ -22,8 +30,7 @@ namespace ComplexShape.Embedding
 variable {ι ι' : Type*} [DecidableEq ι] [DecidableEq ι']
   {c : ComplexShape ι} {c' : ComplexShape ι'}
   (e : c.Embedding c') {i : ι} {i' : ι'} (h : e.f i = i')
-  {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
-  (X : C)
+  {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C] (X : C)
 
 @[reassoc]
 lemma cyclesMap_extendSingleIso_hom_singleObjCyclesSelfIso_hom :
