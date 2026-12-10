@@ -63,7 +63,7 @@ jobs:
     # `build_template.yml`. It runs Mathlib code, so it gets no credential and
     # no OIDC token.
     # The `publish` job reads its result as data. `actions: read` lets
-    # get-tools and get-cache download artifacts from master's runs.
+    # get-cache download the `cache-snapshot` artifact from master's runs.
     permissions:
       contents: read
       actions: read
