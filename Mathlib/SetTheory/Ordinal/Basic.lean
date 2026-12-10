@@ -604,7 +604,7 @@ theorem lift_type_lt {α : Type u} {β : Type v} {r s} [IsWellOrder α r] [IsWel
   · exact (f.relIsoTrans (RelIso.preimage Equiv.ulift r)).transInitial
       (RelIso.preimage Equiv.ulift s).symm.toInitialSeg
 
-@[simp]
+@[simp, gcongr]
 theorem lift_le {a b : Ordinal} : lift.{u, v} a ≤ lift.{u, v} b ↔ a ≤ b :=
   inductionOn₂ a b fun α r _ β s _ => by
     rw [← lift_umax]
@@ -614,7 +614,7 @@ theorem lift_le {a b : Ordinal} : lift.{u, v} a ≤ lift.{u, v} b ↔ a ≤ b :=
 theorem lift_inj {a b : Ordinal} : lift.{u, v} a = lift.{u, v} b ↔ a = b := by
   simp_rw [le_antisymm_iff, lift_le]
 
-@[simp]
+@[simp, gcongr]
 theorem lift_lt {a b : Ordinal} : lift.{u, v} a < lift.{u, v} b ↔ a < b := by
   simp_rw [lt_iff_le_not_ge, lift_le]
 
