@@ -53,12 +53,14 @@ def FermatLastTheoremWith (R : Type*) [Semiring R] (n : ℕ) : Prop :=
 /-- Statement of Fermat's Last Theorem over the naturals for a given exponent. -/
 def FermatLastTheoremFor (n : ℕ) : Prop := FermatLastTheoremWith ℕ n
 
-/-- Statement of Fermat's Last Theorem: `a ^ n + b ^ n = c ^ n` has no nontrivial natural solution
+/--
+Statement of Fermat's Last Theorem: `a ^ n + b ^ n = c ^ n` has no nontrivial natural solution
 when `n ≥ 3`.
 
 This is now a theorem of Wiles and Taylor--Wiles; see
 https://github.com/ImperialCollegeLondon/FLT for an ongoing Lean formalisation of
-a proof. -/
+a proof.
+-/
 def FermatLastTheorem : Prop := ∀ n ≥ 3, FermatLastTheoremFor n
 
 lemma fermatLastTheoremFor_zero : FermatLastTheoremFor 0 :=
@@ -80,8 +82,8 @@ lemma FermatLastTheoremWith.mono (hmn : m ∣ n) (hm : FermatLastTheoremWith R m
   refine hm _ _ _ ?_ ?_ ?_ <;> exact pow_ne_zero _ ‹_›
 
 lemma FermatLastTheoremFor.mono (hmn : m ∣ n) (hm : FermatLastTheoremFor m) :
-    FermatLastTheoremFor n := by
-  exact FermatLastTheoremWith.mono hmn hm
+    FermatLastTheoremFor n :=
+  FermatLastTheoremWith.mono hmn hm
 
 lemma fermatLastTheoremWith_nat_int_rat_tfae (n : ℕ) :
     TFAE [FermatLastTheoremWith ℕ n, FermatLastTheoremWith ℤ n, FermatLastTheoremWith ℚ n] := by

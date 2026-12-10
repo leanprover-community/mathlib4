@@ -22,20 +22,15 @@ vector space and `ι : Type*` is an arbitrary indexing type.
 * `Basis ι R M` is the type of `ι`-indexed `R`-bases for a module `M`,
   represented by a linear equiv `M ≃ₗ[R] ι →₀ R`.
 * the basis vectors of a basis `b : Basis ι R M` are available as `b i`, where `i : ι`
-
 * `Basis.repr` is the isomorphism sending `x : M` to its coordinates `Basis.repr x : ι →₀ R`.
   The converse, turning this isomorphism into a basis, is called `Basis.ofRepr`.
 * If `ι` is finite, there is a variant of `repr` called `Basis.equivFun b : M ≃ₗ[R] ι → R`
   (saving you from having to work with `Finsupp`). The converse, turning this isomorphism into
   a basis, is called `Basis.ofEquivFun`.
-
 * `Basis.reindex` uses an equiv to map a basis to a different indexing set.
-
 * `Basis.map` uses a linear equiv to map a basis to a different module.
-
 * `Basis.constr`: given `b : Basis ι R M` and `f : ι → M`, construct a linear map `g` so that
   `g (b i) = f i`.
-
 * `Basis.coord`: `b.coord i x` is the `i`-th coordinate of a vector `x` with respect to the basis
   `b`.
 
@@ -77,7 +72,8 @@ variable [Semiring R]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
 variable (ι R M) in
-/-- A `Basis ι R M` for a module `M` is the type of `ι`-indexed `R`-bases of `M`.
+/--
+A `Basis ι R M` for a module `M` is the type of `ι`-indexed `R`-bases of `M`.
 
 The basis vectors are available as `DFunLike.coe (b : Basis ι R M) : ι → M`.
 To turn a linear independent family of vectors spanning `M` into a basis, use `Basis.mk`.
@@ -281,7 +277,7 @@ theorem Basis.coe_ofEquivFun [Finite ι] [DecidableEq ι] (e : M ≃ₗ[R] ι �
   funext fun i =>
     e.injective <|
       funext fun j => by
-        simp [Basis.ofEquivFun, ← Finsupp.single_eq_pi_single]
+        simp [Basis.ofEquivFun, ← Finsupp.coe_single]
 
 @[simp]
 theorem Basis.ofEquivFun_equivFun [Finite ι] (v : Basis ι R M) :
@@ -374,7 +370,8 @@ variable {R' : Type*} [Semiring R'] [Module R' M] (f : R ≃+* R')
 
 attribute [local instance] SMul.comp.isScalarTower
 
-/-- If `R` and `R'` are isomorphic rings that act identically on a module `M`,
+/--
+If `R` and `R'` are isomorphic rings that act identically on a module `M`,
 then a basis for `M` as `R`-module is also a basis for `M` as `R'`-module.
 
 See also `Basis.algebraMapCoeffs` for the case where `f` is equal to `algebraMap`.
@@ -493,7 +490,8 @@ section Constr
 variable (S : Type*) [Semiring S] [Module S M']
 variable [SMulCommClass R S M']
 
-/-- Construct a linear map given the value at the basis, called `Basis.constr b S f` where `b` is
+/--
+Construct a linear map given the value at the basis, called `Basis.constr b S f` where `b` is
 a basis, `f` is the value of the linear map over the elements of the basis, and `S` is an
 extra semiring (typically `S = R` or `S = ℕ`).
 
@@ -651,7 +649,8 @@ section Coord
 
 variable (i : ι)
 
-/-- `b.coord i` is the linear function giving the `i`-th coordinate of a vector
+/--
+`b.coord i` is the linear function giving the `i`-th coordinate of a vector
 with respect to the basis `b`.
 
 `b.coord i` is an element of the dual space. In particular, for
@@ -676,13 +675,11 @@ theorem coe_sumCoords : (b.sumCoords : M → R) = fun m => (b.repr m).sum fun _ 
 @[simp high]
 theorem coe_sumCoords_of_fintype [Fintype ι] : (b.sumCoords : M → R) = ∑ i, b.coord i := by
   ext m
-  simp only [sumCoords, Finsupp.sum_fintype, LinearMap.id_coe, LinearEquiv.coe_coe, coord_apply,
-    id, Fintype.sum_apply, imp_true_iff, Finsupp.coe_lsum, LinearMap.coe_comp, comp_apply,
-    LinearMap.coe_sum]
+  simp [sumCoords, Finsupp.sum_fintype]
 
 @[simp]
 theorem sumCoords_self_apply : b.sumCoords (b i) = 1 := by
-  simp only [Basis.sumCoords, LinearMap.id_coe, LinearEquiv.coe_coe, id, Basis.repr_self,
+  simp only [Basis.sumCoords, LinearMap.id_coe, LinearEquiv.coe_toLinearMap, id, Basis.repr_self,
     Function.comp_apply, Finsupp.coe_lsum, LinearMap.coe_comp, Finsupp.sum_single_index]
 
 theorem dvd_coord_smul (i : ι) (m : M) (r : R) : r ∣ b.coord i (r • m) :=
@@ -695,7 +692,7 @@ theorem coord_repr_symm (b : Basis ι R M) (i : ι) (f : ι →₀ R) :
 theorem coe_sumCoords_eq_finsum : (b.sumCoords : M → R) = fun m => ∑ᶠ i, b.coord i m := by
   ext m
   simp only [Basis.sumCoords, Basis.coord, Finsupp.lapply_apply, LinearMap.id_coe,
-    LinearEquiv.coe_coe, Function.comp_apply, Finsupp.coe_lsum, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, Finsupp.coe_lsum, LinearMap.coe_comp,
     finsum_eq_sum _ (b.repr m).hasFiniteSupport, Finsupp.sum, Finset.finite_toSet_toFinset, id,
     Finsupp.fun_support_eq]
 

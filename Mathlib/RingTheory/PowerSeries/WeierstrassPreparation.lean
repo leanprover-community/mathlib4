@@ -132,7 +132,7 @@ namespace IsWeierstrassDivisionAt
 theorem coeff_f_sub_r_mem (H : f.IsWeierstrassDivisionAt g q r I)
     {i : ℕ} (hi : i < (g.map (Ideal.Quotient.mk I)).order.toNat) :
     coeff i (f - r : A⟦X⟧) ∈ I := by
-  replace H := H.2
+  replace H := H.eq_mul_add
   rw [← sub_eq_iff_eq_add] at H
   rw [H]
   refine coeff_mul_mem_ideal_of_coeff_left_mem_ideal i (fun j hj ↦ ?_) i le_rfl
@@ -158,13 +158,15 @@ section IsWeierstrassDivisorAt
 
 variable (g : A⟦X⟧) (I : Ideal A)
 
-/-- `PowerSeries.IsWeierstrassDivisorAt g I` is a `Prop` which asserts that the `n`-th coefficient
+/--
+`PowerSeries.IsWeierstrassDivisorAt g I` is a `Prop` which asserts that the `n`-th coefficient
 of `g` is a unit, where `n` is the order of the
 image of `g` in `(A / I)⟦X⟧` (defined to be zero if such image is zero, in which case
 it's mathematically not considered).
 
 This property guarantees that if the ring is `I`-adic complete, then `g` can be used as a divisor
-in Weierstrass division (`PowerSeries.IsWeierstrassDivisorAt.isWeierstrassDivisionAt_div_mod`). -/
+in Weierstrass division (`PowerSeries.IsWeierstrassDivisorAt.isWeierstrassDivisionAt_div_mod`).
+-/
 def IsWeierstrassDivisorAt : Prop :=
   IsUnit (coeff (g.map (Ideal.Quotient.mk I)).order.toNat g)
 
@@ -278,14 +280,14 @@ noncomputable def divCoeff [IsPrecomplete I A] (i : ℕ) :=
 
 /-- The limit `q` of the
 inductively constructed sequence `qₖ` in the proof of Weierstrass division. -/
-noncomputable def div [IsPrecomplete I A] : A⟦X⟧ := PowerSeries.mk fun i ↦ (H.divCoeff f i).1
+noncomputable def div [IsPrecomplete I A] : A⟦X⟧ := PowerSeries.mk fun i ↦ (H.divCoeff f i).val
 
-theorem coeff_div [IsPrecomplete I A] (i : ℕ) : coeff i (H.div f) = (H.divCoeff f i).1 := by
+theorem coeff_div [IsPrecomplete I A] (i : ℕ) : coeff i (H.div f) = (H.divCoeff f i).val := by
   simp [div]
 
 theorem coeff_div_sub_seq_mem [IsPrecomplete I A] (k i : ℕ) :
     coeff i (H.div f - (H.seq f k)) ∈ I ^ k := by
-  simpa [coeff_div, SModEq.sub_mem] using ((H.divCoeff f i).2 k).symm
+  simpa [coeff_div, SModEq.sub_mem] using ((H.divCoeff f i).property k).symm
 
 /-- The remainder `r` in the proof of Weierstrass division. -/
 noncomputable def mod [IsPrecomplete I A] : A[X] :=
@@ -441,7 +443,7 @@ theorem mk_mod'_eq_self [IsAdicComplete I A] {f : A⟦X⟧ ⧸ Ideal.span {g}} :
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective f
   rw [mod'_mk_eq_mod, Eq.comm, Ideal.Quotient.mk_eq_mk_iff_sub_mem, Ideal.mem_span_singleton']
   use H.div f
-  rw [eq_sub_iff_add_eq, mul_comm, (H.isWeierstrassDivisionAt_div_mod f).2.symm]
+  rw [eq_sub_iff_add_eq, mul_comm, (H.isWeierstrassDivisionAt_div_mod f).eq_mul_add.symm]
 
 end IsWeierstrassDivisorAt
 
@@ -456,8 +458,8 @@ noncomputable def _root_.Polynomial.IsDistinguishedAt.algEquivQuotient :
     (A[X] ⧸ Ideal.span {g}) ≃ₐ[A] A⟦X⟧ ⧸ Ideal.span {(g : A⟦X⟧)} where
   __ := Ideal.quotientMapₐ _ (Polynomial.coeToPowerSeries.algHom A) fun a ha ↦ by
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 ha
-    simp only [Ideal.mem_comap, Polynomial.coeToPowerSeries.algHom_apply, Algebra.algebraMap_self,
-      map_id, id_eq, Ideal.mem_span_singleton']
+    simp only [Ideal.mem_comap, RingHom.coe_coe, Polynomial.coeToPowerSeries.algHom_apply,
+      Algebra.algebraMap_self, map_id, id_eq, Ideal.mem_span_singleton']
     exact ⟨b, by simp [← hb]⟩
   invFun := Ideal.Quotient.mk _ ∘ H.isWeierstrassDivisorAt'.mod'
   left_inv f := by
@@ -564,19 +566,22 @@ theorem eq_mul_weierstrassDiv_add_weierstrassMod
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A] :
     f = g * (f /ʷ g) + (f %ʷ g) := by
   simp_rw [weierstrassDiv, weierstrassMod, dite_eq_left hg]
-  exact ((IsWeierstrassDivisor.of_map_ne_zero hg).isWeierstrassDivisionAt_div_mod f).2
+  exact ((IsWeierstrassDivisor.of_map_ne_zero hg).isWeierstrassDivisionAt_div_mod f).eq_mul_add
 
 variable {f} in
-/-- The quotient `q` and the remainder `r` in the Weierstrass division are unique.
+/--
+The quotient `q` and the remainder `r` in the Weierstrass division are unique.
 
 This result is stated using two `PowerSeries.IsWeierstrassDivision` assertions, and only requires
 the ring being Hausdorff with respect to the maximal ideal. If you want `q` and `r` equal to
 `f /ʷ g` and `f %ʷ g`, use `PowerSeries.IsWeierstrassDivision.unique`
-instead, which requires the ring being complete with respect to the maximal ideal. -/
+instead, which requires the ring being complete with respect to the maximal ideal.
+-/
 theorem IsWeierstrassDivision.elim [IsHausdorff (IsLocalRing.maximalIdeal A) A]
     {q q' : A⟦X⟧} {r r' : A[X]}
     (H : f.IsWeierstrassDivision g q r) (H2 : f.IsWeierstrassDivision g q' r') : q = q' ∧ r = r' :=
-  (IsWeierstrassDivisor.of_map_ne_zero hg).eq_of_mul_add_eq_mul_add H.1 H2.1 (H.2.symm.trans H2.2)
+  (IsWeierstrassDivisor.of_map_ne_zero hg).eq_of_mul_add_eq_mul_add H.degree_lt H2.degree_lt
+    (H.eq_mul_add.symm.trans H2.eq_mul_add)
 
 /-- If `q` and `r` are quotient and remainder in the Weierstrass division `0 / g`, then they are
 equal to `0`. -/
@@ -751,7 +756,7 @@ theorem IsWeierstrassDivision.isWeierstrassFactorization
     g.IsWeierstrassFactorization
       (Polynomial.X ^ (g.map (IsLocalRing.residue A)).order.toNat - r)
       ↑(H.isUnit_of_map_ne_zero hg).unit⁻¹ := by
-  have H1 : r.degree < (g.map (IsLocalRing.residue A)).order.toNat := H.1
+  have H1 : r.degree < (g.map (IsLocalRing.residue A)).order.toNat := H.degree_lt
   set n := (g.map (IsLocalRing.residue A)).order.toNat
   set f := Polynomial.X ^ n - r
   replace H1 : r.degree < (Polynomial.X (R := A) ^ n).degree := by rwa [Polynomial.degree_X_pow]
@@ -765,7 +770,7 @@ theorem IsWeierstrassDivision.isWeierstrassFactorization
     have := H.coeff_f_sub_r_mem hi
     rwa [map_sub, coeff_X_pow, ite_eq_right hi.ne, zero_sub, neg_mem_iff,
       Polynomial.coeff_coe] at this
-  · have := congr($(H.2) * ↑(H.isUnit_of_map_ne_zero hg).unit⁻¹)
+  · have := congr($(H.eq_mul_add) * ↑(H.isUnit_of_map_ne_zero hg).unit⁻¹)
     rw [add_mul, mul_assoc, IsUnit.mul_val_inv, mul_one, ← sub_eq_iff_eq_add] at this
     simp_rw [← this, f, Polynomial.coe_sub, Polynomial.coe_pow, Polynomial.coe_X, sub_mul]
 
@@ -783,13 +788,15 @@ theorem IsWeierstrassFactorization.isWeierstrassDivision
   · simp_rw [H.eq_mul, mul_assoc, IsUnit.mul_val_inv, mul_one, Polynomial.coe_sub,
       Polynomial.coe_pow, Polynomial.coe_X, add_sub_cancel]
 
-/-- The `f` and `h` in the Weierstrass preparation theorem are unique.
+/--
+The `f` and `h` in the Weierstrass preparation theorem are unique.
 
 This result is stated using two `PowerSeries.IsWeierstrassFactorization` assertions, and only
 requires the ring being Hausdorff with respect to the maximal ideal. If you want `f` and `h` equal
 to `PowerSeries.weierstrassDistinguished` and `PowerSeries.weierstrassUnit`,
 use `PowerSeries.IsWeierstrassFactorization.unique` instead, which requires the ring being
-complete with respect to the maximal ideal. -/
+complete with respect to the maximal ideal.
+-/
 theorem IsWeierstrassFactorization.elim [IsHausdorff (IsLocalRing.maximalIdeal A) A]
     {g : A⟦X⟧} {f f' : A[X]} {h h' : A⟦X⟧} (H : g.IsWeierstrassFactorization f h)
     (H2 : g.IsWeierstrassFactorization f' h') : f = f' ∧ h = h' := by

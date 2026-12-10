@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Covering.DensityTheorem
 This file is a place to collect lemmas about liminf and limsup for subsets of a metric space
 carrying a uniformly locally doubling measure.
 
-## Main results:
+## Main results
 
 * `blimsup_cthickening_mul_ae_eq`: the limsup of the closed thickening of a sequence of subsets
   of a metric space is unchanged almost everywhere for a uniformly locally doubling measure if the
@@ -26,7 +26,6 @@ carrying a uniformly locally doubling measure.
 
 public section
 
-
 open Set Filter Metric MeasureTheory TopologicalSpace
 
 open scoped NNReal ENNReal Topology
@@ -35,11 +34,13 @@ variable {α : Type*}
 variable [PseudoMetricSpace α] [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α]
 variable (μ : Measure α) [IsLocallyFiniteMeasure μ] [IsUnifLocDoublingMeasure μ]
 
-/-- This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eventually_mul_le`
+/--
+This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eventually_mul_le`
 (which is itself an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`).
 
 NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s : ℕ → Set α}
     (hs : ∀ i, IsClosed (s i)) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0)) (hrp : 0 ≤ r₁)
     {M : ℝ} (hM : 0 < M) (hM' : M < 1) (hMr : ∀ᶠ i in atTop, M * r₁ i ≤ r₂ i) :
@@ -149,10 +150,12 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
   replace hj₃ := tsub_le_tsub_right hj₃ (↑C⁻¹ * μ (B j))
   rwa [ENNReal.add_sub_cancel_left hB] at hj₃
 
-/-- This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
+/--
+This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : ℕ → Set α} {M : ℝ}
     (hM : 0 < M) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0))
     (hMr : ∀ᶠ i in atTop, M * r₁ i ≤ r₂ i) :
@@ -266,7 +269,7 @@ theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M 
   have hq {u : ℕ → Set α} (hu : ∀ i, u i ≠ ∅ → 0 < r i) :
       blimsup u atTop p = blimsup u atTop q :=
     blimsup_congr' <| Eventually.of_forall fun i hi ↦ by simp [q, hu i hi]
-  rw [hq fun i hi ↦ (thickening_nonempty_iff.1 <| nonempty_iff_ne_empty.2 hi).1,
+  rw [hq fun i hi ↦ (thickening_nonempty_iff.1 <| ne_empty_iff_nonempty.1 hi).1,
     hq fun i hi ↦ (mul_pos_iff_of_pos_left hM).1
-      (thickening_nonempty_iff.1 <| nonempty_iff_ne_empty.2 hi).1]
+      (thickening_nonempty_iff.1 <| ne_empty_iff_nonempty.1 hi).1]
   exact blimsup_thickening_mul_ae_eq_aux μ q s hM r hr (Eventually.of_forall fun i hi => hi.2)

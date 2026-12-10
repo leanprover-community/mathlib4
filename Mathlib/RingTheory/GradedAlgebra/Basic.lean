@@ -41,7 +41,6 @@ graded algebra, graded ring, graded semiring, decomposition
 
 @[expose] public section
 
-
 open DirectSum
 
 variable {ι R A σ : Type*}
@@ -53,7 +52,8 @@ variable [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ)
 
 open DirectSum
 
-/-- An internally-graded `R`-algebra `A` is one that can be decomposed into a collection
+/--
+An internally-graded `R`-algebra `A` is one that can be decomposed into a collection
 of `Submodule R A`s indexed by `ι` such that the canonical map `A → ⨁ i, 𝒜 i` is bijective and
 respects multiplication, i.e. the product of an element of degree `i` and an element of degree `j`
 is an element of degree `i + j`.
@@ -137,12 +137,12 @@ theorem coe_decompose_mul_add_of_right_mem [AddRightCancelMonoid ι] [GradedRing
 theorem decompose_mul_add_left [AddLeftCancelMonoid ι] [GradedRing 𝒜] (a : 𝒜 i) {b : A} :
     decompose 𝒜 (↑a * b) (i + j) =
       @GradedMonoid.GMul.mul ι (fun i => 𝒜 i) _ _ _ _ a (decompose 𝒜 b j) :=
-  Subtype.ext <| coe_decompose_mul_add_of_left_mem 𝒜 a.2
+  Subtype.ext <| coe_decompose_mul_add_of_left_mem 𝒜 a.property
 
 theorem decompose_mul_add_right [AddRightCancelMonoid ι] [GradedRing 𝒜] {a : A} (b : 𝒜 j) :
     decompose 𝒜 (a * ↑b) (i + j) =
       @GradedMonoid.GMul.mul ι (fun i => 𝒜 i) _ _ _ _ (decompose 𝒜 a i) b :=
-  Subtype.ext <| coe_decompose_mul_add_of_right_mem 𝒜 b.2
+  Subtype.ext <| coe_decompose_mul_add_of_right_mem 𝒜 b.property
 
 theorem coe_decompose_mul_of_left_mem_zero [AddMonoid ι] [GradedRing 𝒜] {a b : A}
     (a_mem : a ∈ 𝒜 0) : (decompose 𝒜 (a * b) j : A) = a * decompose 𝒜 b j := by
@@ -199,7 +199,7 @@ def decomposeAlgEquiv : A ≃ₐ[R] ⨁ i, 𝒜 i :=
   AlgEquiv.symm
     { (decomposeAddEquiv 𝒜).symm with
       map_mul' := map_mul (coeAlgHom 𝒜)
-      commutes' := (coeAlgHom 𝒜).commutes }
+      map_smul' := map_smul (coeAlgHom 𝒜) }
 
 @[simp]
 lemma decomposeAlgEquiv_apply (a : A) :
@@ -353,7 +353,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical isomorphism of an internal direct sum with the ambient algebra -/
 noncomputable def coeAlgEquiv (hM : DirectSum.IsInternal M) :
     (DirectSum ι fun i => ↥(M i)) ≃ₐ[R] A :=
-  { RingEquiv.ofBijective (DirectSum.coeAlgHom M) hM with commutes' := fun r => by simp }
+  { RingEquiv.ofBijective (DirectSum.coeAlgHom M) hM with map_smul' := fun r => by simp }
 
 /-- Given an `R`-algebra `A` and a family `ι → Submodule R A` of submodules
 parameterized by an additive monoid `ι`

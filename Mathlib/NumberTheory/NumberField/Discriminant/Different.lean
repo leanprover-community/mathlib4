@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 # (Absolute) Discriminant and Different Ideal
 
 ## Main results
+
 - `NumberField.absNorm_differentIdeal`:
   The norm of `differentIdeal ℤ 𝒪` is the absolute discriminant.
 - `NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow`:
@@ -182,11 +183,13 @@ lemma not_dvd_discr_iff_forall_liesOver [IsIntegralClosure 𝒪 ℤ K] {p : ℤ}
       ← Int.natAbs_pow, Int.natAbs_dvd_natAbs] at this
     exact (dvd_pow_self _ (Ideal.inertiaDeg_pos ..).ne').trans this
 
-/-- A prime `p` does not divide `discr K` if and only if `p` (as the ideal `span {p}`) is
+/--
+A prime `p` does not divide `discr K` if and only if `p` (as the ideal `span {p}`) is
 unramified in the ring of integers `𝒪`.
 
 Also see `not_dvd_discr_iff_forall_liesOver` and `not_dvd_discr_iff_forall_mem` for variants
-whose RHS does not use `Algebra.IsUnramifiedIn`. -/
+whose RHS does not use `Algebra.IsUnramifiedIn`.
+-/
 lemma not_dvd_discr_iff_isUnramifiedIn [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp : Prime p) :
     ¬ p ∣ discr K ↔ Algebra.IsUnramifiedIn 𝒪 (Ideal.span {p}) := by
   have := (IsIntegralClosure.algebraMap_injective 𝒪 ℤ K).isDomain
@@ -206,6 +209,6 @@ lemma not_dvd_discr_iff_forall_mem [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp 
   rw [NumberField.not_dvd_discr_iff_forall_liesOver K 𝒪 hp]
   exact ⟨fun H P hP h ↦ H P (hP.isMaximal (by aesop))
     ((Ideal.liesOver_span_iff hP.ne_top hp).mpr h),
-    fun H P _ h ↦ H P _ (h.1.le (Ideal.mem_span_singleton_self _))⟩
+    fun H P _ h ↦ H P _ (h.over.le (Ideal.mem_span_singleton_self _))⟩
 
 end NumberField

@@ -29,11 +29,13 @@ application that triggered them.
 ## Usage
 
 ### Tactic mode
+
 ```
 #defeq_abuse in rw [Set.disjoint_singleton_right]
 ```
 
 will report something like:
+
 ```
 Tactic fails with `backward.isDefEq.respectTransparency true` but succeeds with `false`.
 The following isDefEq checks are the root causes of the failure:
@@ -41,6 +43,7 @@ The following isDefEq checks are the root causes of the failure:
 ```
 
 ### Command mode
+
 ```
 #defeq_abuse in
 instance {V : Type} [AddCommGroup V] [Module ℝ V] {l : Submodule ℝ V} :
@@ -94,7 +97,8 @@ Note that the children may be visited manually via a recursive call to `collectW
 
 Note: `.ofLazy` nodes are skipped (return `empty`) because they contain unevaluated
 formatting thunks, not trace tree structure. This is consistent with `hasTag`
-in `Lean.Message` which also skips `.ofLazy`. -/
+in `Lean.Message` which also skips `.ofLazy`.
+-/
 partial def visitTraceNodesM (msg : MessageData)
     (onTrace : TraceData → MessageData → Array MessageData → m (MessageData.VisitStep α))
     (empty : α := by exact {}) (combine : α → α → α := by first | exact (· ++ ·) | exact (· ∪ ·)) :

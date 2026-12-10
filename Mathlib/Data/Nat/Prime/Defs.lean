@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Algebra.Prime.Defs
-public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Order.Basic
+
+import Mathlib.Data.Nat.Sqrt
 
 /-!
 # Prime numbers
@@ -47,18 +48,22 @@ theorem irreducible_iff_nat_prime (a : ℕ) : Irreducible a ↔ Nat.Prime a :=
 theorem not_prime_zero : ¬ Prime 0
   | h => h.ne_zero rfl
 
-/-- A copy of `not_prime_zero` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_zero` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_zero_false : Prime 0 → False :=
   not_prime_zero
 
 theorem not_prime_one : ¬ Prime 1
   | h => h.ne_one rfl
 
-/-- A copy of `not_prime_one` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_one` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_one_false : Prime 1 → False :=
   not_prime_one
 
@@ -79,7 +84,7 @@ theorem Prime.one_lt {p : ℕ} : Prime p → 1 < p :=
 lemma Prime.one_le {p : ℕ} (hp : p.Prime) : 1 ≤ p := hp.one_lt.le
 
 instance Prime.one_lt' (p : ℕ) [hp : Fact p.Prime] : Fact (1 < p) :=
-  ⟨hp.1.one_lt⟩
+  ⟨hp.out.one_lt⟩
 
 theorem Prime.ne_one {p : ℕ} (hp : p.Prime) : p ≠ 1 :=
   hp.one_lt.ne'

@@ -23,7 +23,7 @@ In this case, V- and H-cones are known as polyhedral cones.
 
 ## Main declarations
 
-- `PointedCone.DualFG` expresses that a cone is the dual of a finite set.
+* `PointedCone.DualFG` expresses that a cone is the dual of a finite set.
 -/
 
 @[expose] public section

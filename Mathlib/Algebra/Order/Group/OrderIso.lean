@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inverse and multiplication as order isomorphisms in ordered groups
 -/
@@ -39,17 +42,24 @@ def OrderIso.inv : α ≃o αᵒᵈ where
 
 end
 
-@[to_additive neg_le]
-theorem inv_le' : a⁻¹ ≤ b ↔ b⁻¹ ≤ a :=
+@[to_additive]
+theorem inv_le : a⁻¹ ≤ b ↔ b⁻¹ ≤ a :=
   (OrderIso.inv α).symm_apply_le
 
-alias ⟨inv_le_of_inv_le', _⟩ := inv_le'
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le] alias inv_le' := inv_le
 
-attribute [to_additive neg_le_of_neg_le] inv_le_of_inv_le'
+alias ⟨inv_le_of_inv_le, _⟩ := inv_le
 
-@[to_additive le_neg]
-theorem le_inv' : a ≤ b⁻¹ ↔ b ≤ a⁻¹ :=
+attribute [to_additive] inv_le_of_inv_le
+
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le_of_neg_le]
+alias inv_le_of_inv_le' := inv_le_of_inv_le
+
+@[to_additive]
+theorem le_inv : a ≤ b⁻¹ ↔ b ≤ a⁻¹ :=
   (OrderIso.inv α).le_symm_apply
+
+@[deprecated (since := "2026-11-22"), to_additive existing le_neg] alias le_inv' := le_inv
 
 /-- `x ↦ a / x` as an order-reversing equivalence. -/
 @[to_additive (attr := simps!) /-- `x ↦ a - x` as an order-reversing equivalence. -/]
@@ -61,7 +71,7 @@ end TypeclassesLeftRightLE
 
 end Group
 
-alias ⟨le_inv_of_le_inv, _⟩ := le_inv'
+alias ⟨le_inv_of_le_inv, _⟩ := le_inv
 
 attribute [to_additive] le_inv_of_le_inv
 
