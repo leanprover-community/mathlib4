@@ -6,11 +6,12 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Algebra.Group.Action.Defs
-public import Mathlib.Algebra.Order.Group.Nat
-public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Data.List.Cycle
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Dynamics.FixedPoints.Basic
+
+import Mathlib.Algebra.Order.Group.Nat
+import Mathlib.Algebra.Order.Sub.Basic
 
 /-!
 # Periodic points
@@ -40,13 +41,11 @@ is a periodic point of `f` of period `n` if and only if `minimalPeriod f x | n`.
 ## References
 
 * https://en.wikipedia.org/wiki/Periodic_point
-
 -/
 
 @[expose] public section
 
 assert_not_exists MonoidWithZero
-
 
 open Set
 
@@ -219,7 +218,7 @@ theorem isPeriodicPt_of_mem_periodicPts_of_isPeriodicPt_iterate (hx : x ∈ peri
   rcases hx with ⟨r, hr, hr'⟩
   suffices n ≤ (n / r + 1) * r by
     unfold IsPeriodicPt IsFixedPt
-    convert! (hm.apply_iterate ((n / r + 1) * r - n)).eq <;>
+    convert (hm.apply_iterate ((n / r + 1) * r - n)).eq <;>
       rw [← iterate_add_apply, Nat.sub_add_cancel this, iterate_mul, (hr'.iterate _).eq]
   rw [Nat.add_mul, one_mul]
   exact (Nat.lt_div_mul_add hr).le
@@ -343,7 +342,7 @@ theorem minimalPeriod_eq_one_of_subsingleton [Subsingleton α] : minimalPeriod f
 theorem IsPeriodicPt.eq_zero_of_lt_minimalPeriod (hx : IsPeriodicPt f n x)
     (hn : n < minimalPeriod f x) : n = 0 :=
   Eq.symm <|
-    (eq_or_lt_of_le <| n.zero_le).resolve_right fun hn0 => not_lt.2 (hx.minimalPeriod_le hn0) hn
+    (eq_or_lt_of_le n.zero_le).resolve_right fun hn0 => not_lt.2 (hx.minimalPeriod_le hn0) hn
 
 theorem not_isPeriodicPt_of_pos_of_lt_minimalPeriod :
     ∀ {n : ℕ} (_ : n ≠ 0) (_ : n < minimalPeriod f x), ¬IsPeriodicPt f n x
@@ -351,7 +350,7 @@ theorem not_isPeriodicPt_of_pos_of_lt_minimalPeriod :
   | _ + 1, _, hn => fun hp => Nat.succ_ne_zero _ (hp.eq_zero_of_lt_minimalPeriod hn)
 
 theorem IsPeriodicPt.minimalPeriod_dvd (hx : IsPeriodicPt f n x) : minimalPeriod f x ∣ n :=
-  (eq_or_lt_of_le <| n.zero_le).elim (fun hn0 => hn0 ▸ Nat.dvd_zero _) fun hn0 =>
+  (eq_or_lt_of_le n.zero_le).elim (fun hn0 => hn0 ▸ Nat.dvd_zero _) fun hn0 =>
     Nat.dvd_iff_mod_eq_zero.2 <|
       (hx.mod <| isPeriodicPt_minimalPeriod f x).eq_zero_of_lt_minimalPeriod <|
         Nat.mod_lt _ <| hx.minimalPeriod_pos hn0
@@ -394,10 +393,12 @@ theorem minimalPeriod_iterate_eq_div_gcd' (h : x ∈ periodicPts f) :
   minimalPeriod_iterate_eq_div_gcd_aux <|
     gcd_pos_of_pos_left n (minimalPeriod_pos_iff_mem_periodicPts.mpr h)
 
-/-- The orbit of a periodic point `x` of `f` is the cycle `[x, f x, f (f x), ...]`. Its length is
+/--
+The orbit of a periodic point `x` of `f` is the cycle `[x, f x, f (f x), ...]`. Its length is
 the minimal period of `x`.
 
-If `x` is not a periodic point, then this is the empty (aka nil) cycle. -/
+If `x` is not a periodic point, then this is the empty (aka nil) cycle.
+-/
 def periodicOrbit (f : α → α) (x : α) : Cycle α :=
   (List.range (minimalPeriod f x)).map fun n => f^[n] x
 

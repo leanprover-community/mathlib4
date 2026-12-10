@@ -34,7 +34,7 @@ theorem add_closure_setOfPred_eq_single :
     AddSubmonoid.closure { f : α →₀ M | ∃ a b, f = single a b } = ⊤ :=
   top_unique fun x _hx =>
     Finsupp.induction x (AddSubmonoid.zero_mem _) fun a b _f _ha _hb hf =>
-      AddSubmonoid.add_mem _ (AddSubmonoid.subset_closure <| ⟨a, b, rfl⟩) hf
+      AddSubmonoid.add_mem _ (AddSubmonoid.subset_closure ⟨a, b, rfl⟩) hf
 
 @[deprecated (since := "2026-07-09")]
 alias add_closure_setOf_eq_single := add_closure_setOfPred_eq_single
@@ -47,12 +47,14 @@ theorem addHom_ext [AddZeroClass N] ⦃f g : (α →₀ M) →+ N⦄
   rintro _ ⟨x, y, rfl⟩
   apply H
 
-/-- If two additive homomorphisms from `α →₀ M` are equal on each `single a b`,
+/--
+If two additive homomorphisms from `α →₀ M` are equal on each `single a b`,
 then they are equal.
 
 We formulate this using equality of `AddMonoidHom`s so that `ext` tactic can apply a type-specific
 extensionality lemma after this one.  E.g., if the fiber `M` is `ℕ` or `ℤ`, then it suffices to
-verify `f (single a 1) = g (single a 1)`. -/
+verify `f (single a 1) = g (single a 1)`.
+-/
 @[ext high]
 theorem addHom_ext' [AddZeroClass N] ⦃f g : (α →₀ M) →+ N⦄
     (H : ∀ x, f.comp (singleAddHom x) = g.comp (singleAddHom x)) : f = g :=

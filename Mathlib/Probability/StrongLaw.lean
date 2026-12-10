@@ -5,12 +5,13 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Probability.IdentDistrib
-public import Mathlib.Probability.Independence.Integrable
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import Mathlib.Analysis.SpecificLimits.FloorPow
-public import Mathlib.Analysis.PSeries
-public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Probability.IdentDistrib
+
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecificLimits.FloorPow
+import Mathlib.Probability.Independence.Integrable
 
 /-!
 # The strong law of large numbers
@@ -38,6 +39,7 @@ It suffices to prove the result for nonnegative `X`, as one can prove the genera
 splitting a general `X` into its positive part and negative part.
 Consider `Xₙ` a sequence of nonnegative integrable identically distributed pairwise independent
 random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim that
+
 * Almost surely, `Xₙ = Yₙ` for all but finitely many indices. Indeed, `∑ ℙ (Xₙ ≠ Yₙ)` is bounded by
   `1 + 𝔼[X]` (see `sum_prob_mem_Ioc_le` and `tsum_prob_mem_Ioi_lt_top`).
 * Let `c > 1`. Along the sequence `n = c ^ k`, then `(∑_{i=0}^{n-1} Yᵢ - 𝔼[Yᵢ])/n` converges almost
@@ -57,7 +59,6 @@ random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim tha
 
 @[expose] public section
 
-
 noncomputable section
 
 open MeasureTheory Filter Finset Asymptotics
@@ -71,7 +72,6 @@ open scoped Function -- required for scoped `on` notation
 namespace ProbabilityTheory
 
 /-! ### Prerequisites on truncations -/
-
 
 section Truncation
 
@@ -356,9 +356,10 @@ theorem sum_variance_truncation_le {X : Ω → ℝ} (hint : Integrable X) (hnonn
       swap; · exact (continuous_const.mul continuous_id').intervalIntegrable _ _
       rw [intervalIntegral.integral_const_mul]
       norm_cast
-    _ ≤ 2 * 𝔼[X] := mul_le_mul_of_nonneg_left (by
+    _ ≤ 2 * 𝔼[X] := by
+      gcongr
       rw [← integral_truncation_eq_intervalIntegral_of_nonneg hint.1 hnonneg]
-      exact integral_truncation_le_integral_of_nonneg hint hnonneg) zero_le_two
+      exact integral_truncation_le_integral_of_nonneg hint hnonneg
 
 end MomentEstimates
 
@@ -429,7 +430,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
           simp only [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
-        apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
+        gcongr
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp only [u, Nat.cast_lt]
         · simp only [u, one_div]
@@ -485,7 +486,7 @@ theorem strong_law_aux2 {c : ℝ} (c_one : 1 < c) :
   obtain ⟨i, hi⟩ : ∃ i, v i < ε := ((tendsto_order.1 v_lim).2 ε εpos).exists
   filter_upwards [hω i] with n hn
   simp only [Real.norm_eq_abs, Nat.abs_cast]
-  exact hn.le.trans (mul_le_mul_of_nonneg_right hi.le (Nat.cast_nonneg _))
+  grw [hn, hi]
 
 include hint hident in
 /-- The expectation of the truncated version of `Xᵢ` behaves asymptotically like the whole
@@ -493,10 +494,10 @@ expectation. This follows from convergence and Cesàro averaging. -/
 theorem strong_law_aux3 :
     (fun n => 𝔼[∑ i ∈ range n, truncation (X i) i] - n * 𝔼[X 0]) =o[atTop] ((↑) : ℕ → ℝ) := by
   have A : Tendsto (fun i => 𝔼[truncation (X i) i]) atTop (𝓝 𝔼[X 0]) := by
-    convert! (tendsto_integral_truncation hint).comp tendsto_natCast_atTop_atTop using 1
+    convert (tendsto_integral_truncation hint).comp tendsto_natCast_atTop_atTop using 1
     ext i
     exact (hident i).truncation.integral_eq
-  convert! Asymptotics.isLittleO_sum_range_of_tendsto_zero (tendsto_sub_nhds_zero_iff.2 A) using 1
+  convert Asymptotics.isLittleO_sum_range_of_tendsto_zero (tendsto_sub_nhds_zero_iff.2 A) using 1
   ext1 n
   simp only [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul, Finset.sum_apply, sub_left_inj]
   rw [integral_finsetSum _ fun i _ => ?_]
@@ -513,7 +514,7 @@ theorem strong_law_aux4 {c : ℝ} (c_one : 1 < c) :
   filter_upwards [strong_law_aux2 X hint hindep hident hnonneg c_one] with ω hω
   have A : Tendsto (fun n : ℕ => ⌊c ^ n⌋₊) atTop atTop :=
     tendsto_nat_floor_atTop.comp (tendsto_pow_atTop_atTop_of_one_lt c_one)
-  convert! hω.add ((strong_law_aux3 X hint hident).comp_tendsto A) using 1
+  convert hω.add ((strong_law_aux3 X hint hident).comp_tendsto A) using 1
   ext1 n
   simp
 
@@ -525,7 +526,7 @@ theorem strong_law_aux5 :
     ∀ᵐ ω, (fun n : ℕ => ∑ i ∈ range n, truncation (X i) i ω - ∑ i ∈ range n, X i ω) =o[atTop]
     fun n : ℕ => (n : ℝ) := by
   have A : (∑' j : ℕ, ℙ {ω | X j ω ∈ Set.Ioi (j : ℝ)}) < ∞ := by
-    convert! tsum_prob_mem_Ioi_lt_top hint (hnonneg 0) using 2
+    convert tsum_prob_mem_Ioi_lt_top hint (hnonneg 0) using 2
     ext1 j
     exact (hident j).measure_mem_eq measurableSet_Ioi
   have B : ∀ᵐ ω, Tendsto (fun n : ℕ => truncation (X n) n ω - X n ω) atTop (𝓝 0) := by
@@ -541,7 +542,7 @@ theorem strong_law_aux5 :
       simp only [this, true_and, not_le] at h
       exact (hn h).elim
   filter_upwards [B] with ω hω
-  convert! isLittleO_sum_range_of_tendsto_zero hω using 1
+  convert isLittleO_sum_range_of_tendsto_zero hω using 1
   ext n
   rw [sum_sub_distrib]
 
@@ -562,10 +563,10 @@ theorem strong_law_aux6 {c : ℝ} (c_one : 1 < c) :
       (⌊c ^ n⌋₊ : ℝ) := by
     have A : Tendsto (fun n : ℕ => ⌊c ^ n⌋₊) atTop atTop :=
       tendsto_nat_floor_atTop.comp (tendsto_pow_atTop_atTop_of_one_lt c_one)
-    convert! hω.sub (h'ω.comp_tendsto A) using 1
+    convert hω.sub (h'ω.comp_tendsto A) using 1
     ext1 n
     simp only [Function.comp_apply, sub_sub_sub_cancel_left]
-  convert! L.mul_isBigO (isBigO_refl (fun n : ℕ => (⌊c ^ n⌋₊ : ℝ)⁻¹) atTop) using 1 <;>
+  convert L.mul_isBigO (isBigO_refl (fun n : ℕ => (⌊c ^ n⌋₊ : ℝ)⁻¹) atTop) using 1 <;>
   (ext1 n; field [(H n).ne'])
 
 include hint hindep hident hnonneg in
@@ -653,7 +654,7 @@ lemma strong_law_ae_simpleFunc_comp (X : ℕ → Ω → E) (h' : Measurable (X 0
     Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • (∑ i ∈ range n, ψ (X i ω))) atTop (𝓝 μ[ψ ∘ (X 0)])) ?_ ?_ φ
   · intro c s hs
     simp only [SimpleFunc.const_zero, SimpleFunc.coe_piecewise, SimpleFunc.coe_const,
-      SimpleFunc.coe_zero, piecewise_eq_indicator, Function.comp_apply]
+      FunLike.coe_zero, piecewise_eq_indicator, Function.comp_apply]
     let F : E → ℝ := indicator s 1
     have F_meas : Measurable F := (measurable_indicator_const_iff 1).2 hs
     let Y : ℕ → Ω → ℝ := fun n ↦ F ∘ (X n)
@@ -678,7 +679,7 @@ lemma strong_law_ae_simpleFunc_comp (X : ℕ → Ω → E) (h' : Measurable (X 0
     simp [F, Y, ← sum_smul, smul_smul]
   · rintro φ ψ - hφ hψ
     filter_upwards [hφ, hψ] with ω hωφ hωψ
-    convert! hωφ.add hωψ using 1
+    convert hωφ.add hωψ using 1
     · simp [sum_add_distrib]
     · congr 1
       rw [← integral_add]
@@ -848,7 +849,7 @@ theorem strong_law_Lp {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (X : ℕ
   have : IsProbabilityMeasure μ := MemLp.isProbabilityMeasure_of_indepFun
     (X 0) (X 1) (zero_lt_one.trans_le hp).ne' hp' hℒp h (hindep zero_ne_one)
   have hmeas : ∀ i, AEStronglyMeasurable (X i) μ := fun i =>
-    (hident i).aestronglyMeasurable_iff.2 hℒp.1
+    (hident i).aestronglyMeasurable_iff.2 hℒp.aestronglyMeasurable
   have hint : Integrable (X 0) μ := hℒp.integrable hp
   have havg (n : ℕ) :
       AEStronglyMeasurable (fun ω => (n : ℝ)⁻¹ • (∑ i ∈ range n, X i ω)) μ :=

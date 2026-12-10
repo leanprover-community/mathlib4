@@ -5,11 +5,13 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Util.Heartbeats
 public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Util.Heartbeats
+public import Mathlib.Init
 
 /-!
+# Counting heartbeats
+
 Defines a command wrapper that prints the number of heartbeats used in the enclosed command.
 
 For example
@@ -22,7 +24,6 @@ If this number is above the current `maxHeartbeats`, we also print a `Try this:`
 -/
 
 public meta section
-
 
 open Lean Elab Command Meta Linter
 
@@ -68,7 +69,8 @@ def logVariation {m} [Monad m] [MonadLog m] [AddMessageContext m] [MonadOptions 
   -- convert `[min, max, stddev]` to user-facing heartbeats
   logInfo s!"Min: {min / 1000} Max: {max / 1000} StdDev: {stddev / 10}%"
 
-/-- `#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
+/--
+`#count_heartbeats tac` counts the heartbeats used by the tactic sequence `tac`
 and prints an info line with the number of heartbeats.
 
 * `#count_heartbeats! n in tac`, where `n` is an optional natural number literal, runs `tac`
@@ -112,7 +114,7 @@ def roundDownIf (n : Nat) (approx : Bool) : String :=
 set_option linter.style.maxHeartbeats false in
 /--
 `#count_heartbeats in cmd` counts the heartbeats used in the enclosed command `cmd`.
-Use `#count_heartbeats` to count the heartbeats in *all* the following declarations.
+Use `#count_heartbeats` to count the heartbeats in _all_ the following declarations.
 
 This is most useful for setting sufficient but reasonable limits via `set_option maxHeartbeats`
 for long-running declarations.
@@ -131,11 +133,14 @@ As this is intended as a user command, we divide by 1000.
 The optional `approximately` keyword rounds down the heartbeats to the nearest thousand.
 This helps make the tests more stable to small changes in heartbeats.
 To use this functionality, use `#count_heartbeats approximately in cmd`.
+
+`cmd` is elaborated with `Elab.async` disabled: with async elaboration, theorem bodies are
+elaborated in a separate task, whose heartbeats would otherwise not be counted.
 -/
 elab "#count_heartbeats " approx:(&"approximately ")? "in" ppLine cmd:command : command => do
   let start ← IO.getNumHeartbeats
   try
-    elabCommand (← `(command| set_option maxHeartbeats 0 in $cmd))
+    elabCommand (← `(command| set_option Elab.async false in set_option maxHeartbeats 0 in $cmd))
   finally
     let finish ← IO.getNumHeartbeats
     let elapsed := (finish - start) / 1000
@@ -194,7 +199,7 @@ Run a command, optionally restoring the original state, and report just the numb
 def elabForHeartbeats (cmd : TSyntax `command) (revert : Bool := true) : CommandElabM Nat := do
   let start ← IO.getNumHeartbeats
   let s ← get
-  elabCommand (← `(command| set_option maxHeartbeats 0 in $cmd))
+  elabCommand (← `(command| set_option Elab.async false in set_option maxHeartbeats 0 in $cmd))
   if revert then set s
   return (← IO.getNumHeartbeats) - start
 
@@ -203,10 +208,12 @@ def elabForHeartbeats (cmd : TSyntax `command) (revert : Bool := true) : Command
 standard deviation. The command `#count_heartbeats! n in cmd` runs it `n` times instead.
 
 Example usage:
+
 ```
 #count_heartbeats! in
 def f := 37
 ```
+
 displays the info message `Min: 7 Max: 8 StdDev: 14%`.
 -/
 elab "#count_heartbeats! " n:(num)? "in" ppLine cmd:command : command => do
@@ -224,7 +231,7 @@ end CountHeartbeats
 end Mathlib
 
 /-!
-# The "countHeartbeats" linter
+## The "countHeartbeats" linter
 
 The "countHeartbeats" linter counts the heartbeats of every declaration.
 -/
@@ -289,7 +296,10 @@ def countHeartbeatsLinter : Linter where run := withSetOptionIn fun stx ↦ do
 set_option linter.deprecated false in
 initialize addLinter countHeartbeatsLinter
 
-@[inherit_doc Mathlib.Linter.linter.countHeartbeats]
+@[inherit_doc Mathlib.Linter.linter.countHeartbeats, deprecated
+  "use `#count_heartbeats in` or \
+  `set_option trace.profiler true` with `set_option trace.profiler.useHeartbeats true`"
+  (since := "2026-07-30")]
 macro (name := countHeartbeats) "#count_heartbeats" approx:(&" approximately")? : command => do
   let approx ←
     if approx.isSome then
@@ -298,10 +308,6 @@ macro (name := countHeartbeats) "#count_heartbeats" approx:(&" approximately")? 
   return ⟨mkNullNode
     #[← `(command| set_option linter.countHeartbeats true),
       approx]⟩
-
-deprecated_syntax countHeartbeats "use `#count_heartbeats in` or \
-  `set_option trace.profiler true` with `set_option trace.profiler.useHeartbeats true`"
-  (since := "2026-07-30")
 
 end CountHeartbeats
 

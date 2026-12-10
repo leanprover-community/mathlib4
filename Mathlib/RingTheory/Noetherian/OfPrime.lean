@@ -5,16 +5,16 @@ Authors: Anthony Fernandes, Marc Robin
 -/
 module
 
+public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.Ideal.Oka
 public import Mathlib.RingTheory.Noetherian.Defs
-public import Mathlib.RingTheory.Ideal.BigOperators
 
 /-!
 # Noetherian rings and prime ideals
 
 ## Main results
 
-- `IsNoetherianRing.of_prime`: a ring where all prime ideals are finitely generated is a noetherian
+* `IsNoetherianRing.of_prime`: a ring where all prime ideals are finitely generated is a noetherian
   ring
 
 ## References

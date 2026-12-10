@@ -11,7 +11,8 @@ public import Mathlib.Analysis.Normed.Group.Submodule
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.DFinsupp
-public import Mathlib.Topology.Algebra.Module.Equiv
+
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 /-!
 # (Semi-)linear isometries
@@ -56,21 +57,24 @@ notation:25 E " →ₗᵢ[" R:25 "] " E₂:0 => LinearIsometry (RingHom.id R) E 
 /-- An antilinear isometric embedding of a normed `R`-module into another one. -/
 notation:25 E " →ₗᵢ⋆[" R:25 "] " E₂:0 => LinearIsometry (starRingEnd R) E E₂
 
-/-- `SemilinearIsometryClass F σ E E₂` asserts `F` is a type of bundled `σ`-semilinear isometries
+/--
+`SemilinearIsometryClass F σ E E₂` asserts `F` is a type of bundled `σ`-semilinear isometries
 `E → E₂`.
 
 See also `LinearIsometryClass F R E E₂` for the case where `σ` is the identity map on `R`.
 
 A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`
 is semilinear if it satisfies the two properties `f (x + y) = f x + f y` and
-`f (c • x) = (σ c) • f x`. -/
+`f (c • x) = (σ c) • f x`.
+-/
 class SemilinearIsometryClass (𝓕 : Type*) {R R₂ : outParam Type*} [Semiring R] [Semiring R₂]
     (σ₁₂ : outParam <| R →+* R₂) (E E₂ : outParam Type*) [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] [FunLike 𝓕 E E₂] : Prop
     extends SemilinearMapClass 𝓕 σ₁₂ E E₂ where
   norm_map : ∀ (f : 𝓕) (x : E), ‖f x‖ = ‖x‖
 
-/-- `LinearIsometryClass F R E E₂` asserts `F` is a type of bundled `R`-linear isometries
+/--
+`LinearIsometryClass F R E E₂` asserts `F` is a type of bundled `R`-linear isometries
 `M → M₂`.
 
 This is an abbreviation for `SemilinearIsometryClass F (RingHom.id R) E E₂`.
@@ -92,15 +96,23 @@ protected theorem continuous [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f :
   (SemilinearIsometryClass.isometry f).continuous
 
 -- Should be `@[simp]` but it doesn't fire due to https://github.com/leanprover/lean4/issues/3107.
-theorem nnnorm_map [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) (x : E) : ‖f x‖₊ = ‖x‖₊ :=
+theorem nnNorm_map [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) (x : E) : ‖f x‖₊ = ‖x‖₊ :=
   NNReal.eq <| norm_map f x
 
-protected theorem lipschitz [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) : LipschitzWith 1 f :=
+@[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
+
+protected theorem lipschitzWith [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) : LipschitzWith 1 f :=
   (SemilinearIsometryClass.isometry f).lipschitzWith
 
-protected theorem antilipschitz [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) :
+@[deprecated (since := "2026-09-11")]
+protected alias lipschitz := SemilinearIsometryClass.lipschitzWith
+
+protected theorem antilipschitzWith [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) :
     AntilipschitzWith 1 f :=
   (SemilinearIsometryClass.isometry f).antilipschitzWith
+
+@[deprecated (since := "2026-09-11")]
+protected alias antilipschitz := SemilinearIsometryClass.antilipschitzWith
 
 theorem ediam_image [SemilinearIsometryClass 𝓕 σ₁₂ E E₂] (f : 𝓕) (s : Set E) :
     Metric.ediam (f '' s) = Metric.ediam s :=
@@ -139,6 +151,7 @@ theorem toLinearMap_injective : Injective (toLinearMap : (E →ₛₗᵢ[σ₁�
 theorem toLinearMap_inj {f g : E →ₛₗᵢ[σ₁₂] E₂} : f.toLinearMap = g.toLinearMap ↔ f = g :=
   toLinearMap_injective.eq_iff
 
+@[macro_inline]
 instance instFunLike : FunLike (E →ₛₗᵢ[σ₁₂] E₂) E E₂ where
   coe f := f.toFun
   coe_injective _ _ h := toLinearMap_injective (DFunLike.coe_injective h)
@@ -193,8 +206,11 @@ protected theorem map_smul [Module R E₂] (f : E →ₗᵢ[R] E₂) (c : R) (x 
   f.toLinearMap.map_smul c x
 
 protected lemma norm_map (x : E) : ‖f x‖ = ‖x‖ := by simp
-protected lemma nnnorm_map (x : E) : ‖f x‖₊ = ‖x‖₊ := by simp
-protected lemma enorm_map (x : E) : ‖f x‖ₑ = ‖x‖ₑ := by simp
+protected lemma nnNorm_map (x : E) : ‖f x‖₊ = ‖x‖₊ := by simp
+protected lemma eNorm_map (x : E) : ‖f x‖ₑ = ‖x‖ₑ := by simp
+
+@[deprecated (since := "2026-10-31")] protected alias nnnorm_map := LinearIsometry.nnNorm_map
+@[deprecated (since := "2026-11-06")] protected alias enorm_map := LinearIsometry.eNorm_map
 
 protected theorem isometry : Isometry f :=
   AddMonoidHomClass.isometry_of_norm f.toLinearMap f.norm_map
@@ -232,11 +248,17 @@ theorem map_eq_iff {x y : F} : f₁ x = f₁ y ↔ x = y :=
 theorem map_ne {x y : F} (h : x ≠ y) : f₁ x ≠ f₁ y :=
   f₁.injective.ne h
 
-protected theorem lipschitz : LipschitzWith 1 f :=
+protected theorem lipschitzWith : LipschitzWith 1 f :=
   f.isometry.lipschitzWith
 
-protected theorem antilipschitz : AntilipschitzWith 1 f :=
+@[deprecated (since := "2026-09-11")]
+protected alias lipschitz := LinearIsometry.lipschitzWith
+
+protected theorem antilipschitzWith : AntilipschitzWith 1 f :=
   f.isometry.antilipschitzWith
+
+@[deprecated (since := "2026-09-11")]
+protected alias antilipschitz := LinearIsometry.antilipschitzWith
 
 @[continuity]
 protected theorem continuous : Continuous f :=
@@ -372,10 +394,12 @@ variable {R M M₁ : Type*}
 variable [Ring R] [SeminormedAddCommGroup M] [SeminormedAddCommGroup M₁]
 variable [Module R M] [Module R M₁]
 
-/-- A linear isometry between two modules restricts to a linear isometry
+/--
+A linear isometry between two modules restricts to a linear isometry
 from any submodule `p` of the domain onto the image of that submodule.
 
-This is a version of `LinearMap.submoduleMap` extended to linear isometries. -/
+This is a version of `LinearMap.submoduleMap` extended to linear isometries.
+-/
 @[simps!]
 def submoduleMap (p : Submodule R M) (e : M →ₗᵢ[R] M₁) :
     p →ₗᵢ[R] p.map (e : M →ₗ[R] M₁) :=
@@ -430,14 +454,16 @@ notation:25 E " ≃ₗᵢ[" R:25 "] " E₂:0 => LinearIsometryEquiv (RingHom.id 
 /-- An antilinear isometric equivalence between two normed vector spaces. -/
 notation:25 E " ≃ₗᵢ⋆[" R:25 "] " E₂:0 => LinearIsometryEquiv (starRingEnd R) E E₂
 
-/-- `SemilinearIsometryEquivClass F σ E E₂` asserts `F` is a type of bundled `σ`-semilinear
+/--
+`SemilinearIsometryEquivClass F σ E E₂` asserts `F` is a type of bundled `σ`-semilinear
 isometric equivs `E → E₂`.
 
 See also `LinearIsometryEquivClass F R E E₂` for the case where `σ` is the identity map on `R`.
 
 A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`
 is semilinear if it satisfies the two properties `f (x + y) = f x + f y` and
-`f (c • x) = (σ c) • f x`. -/
+`f (c • x) = (σ c) • f x`.
+-/
 class SemilinearIsometryEquivClass (𝓕 : Type*) {R R₂ : outParam Type*} [Semiring R]
   [Semiring R₂] (σ₁₂ : outParam <| R →+* R₂) {σ₂₁ : outParam <| R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁]
   [RingHomInvPair σ₂₁ σ₁₂] (E E₂ : outParam Type*) [SeminormedAddCommGroup E]
@@ -445,7 +471,8 @@ class SemilinearIsometryEquivClass (𝓕 : Type*) {R R₂ : outParam Type*} [Sem
   extends SemilinearEquivClass 𝓕 σ₁₂ E E₂ where
   norm_map : ∀ (f : 𝓕) (x : E), ‖f x‖ = ‖x‖
 
-/-- `LinearIsometryEquivClass F R E E₂` asserts `F` is a type of bundled `R`-linear isometries
+/--
+`LinearIsometryEquivClass F R E E₂` asserts `F` is a type of bundled `R`-linear isometries
 `M → M₂`.
 
 This is an abbreviation for `SemilinearIsometryEquivClass F (RingHom.id R) E E₂`.
@@ -477,6 +504,7 @@ theorem toLinearEquiv_injective : Injective (toLinearEquiv : (E ≃ₛₗᵢ[σ�
 theorem toLinearEquiv_inj {f g : E ≃ₛₗᵢ[σ₁₂] E₂} : f.toLinearEquiv = g.toLinearEquiv ↔ f = g :=
   toLinearEquiv_injective.eq_iff
 
+@[macro_inline]
 instance instEquivLike : EquivLike (E ≃ₛₗᵢ[σ₁₂] E₂) E E₂ where
   coe e := e.toFun
   inv e := e.invFun
@@ -490,7 +518,8 @@ instance instSemilinearIsometryEquivClass :
   map_smulₛₗ e := map_smulₛₗ e.toLinearEquiv
   norm_map e := e.norm_map'
 
-/-- Shortcut instance, saving 8.5% of compilation time in
+/--
+Shortcut instance, saving 8.5% of compilation time in
 `Mathlib/Analysis/InnerProductSpace/Adjoint.lean`.
 
 (This instance was pinpointed by benchmarks; we didn't do an in depth investigation why it is
@@ -526,12 +555,15 @@ def ofBounds (e : E ≃ₛₗ[σ₁₂] E₂) (h₁ : ∀ x, ‖e x‖ ≤ ‖x�
   ⟨e, fun x => le_antisymm (h₁ x) <| by simpa only [e.symm_apply_apply] using h₂ (e x)⟩
 
 protected lemma norm_map (x : E) : ‖e x‖ = ‖x‖ := by simp
-protected lemma nnnorm_map (x : E) : ‖e x‖₊ = ‖x‖₊ := by simp
-protected lemma enorm_map (x : E) : ‖e x‖ₑ = ‖x‖ₑ := by simp
+protected lemma nnNorm_map (x : E) : ‖e x‖₊ = ‖x‖₊ := by simp
+protected lemma eNorm_map (x : E) : ‖e x‖ₑ = ‖x‖ₑ := by simp
+
+@[deprecated (since := "2026-10-31")] protected alias nnnorm_map := LinearIsometryEquiv.nnNorm_map
+@[deprecated (since := "2026-11-06")] protected alias enorm_map := LinearIsometryEquiv.eNorm_map
 
 /-- Reinterpret a `LinearIsometryEquiv` as a `LinearIsometry`. -/
 def toLinearIsometry : E →ₛₗᵢ[σ₁₂] E₂ :=
-  ⟨e.1, e.2⟩
+  ⟨e.toLinearEquiv, e.norm_map'⟩
 
 theorem toLinearIsometry_injective : Function.Injective (toLinearIsometry : _ → E →ₛₗᵢ[σ₁₂] E₂) :=
   fun x _ h => coe_injective (congr_arg _ h : ⇑x.toLinearIsometry = _)
@@ -828,14 +860,15 @@ theorem inv_def (e : E ≃ₗᵢ[R] E) : (e⁻¹ : E ≃ₗᵢ[R] E) = e.symm :=
 @[simp] lemma toContinuousLinearEquiv_inv (e : E ≃ₗᵢ[R] E) :
     toContinuousLinearEquiv e⁻¹ = e.toContinuousLinearEquiv⁻¹ := rfl
 
-/-! Lemmas about mixing the group structure with definitions. Because we have multiple ways to
+/-!
+Lemmas about mixing the group structure with definitions. Because we have multiple ways to
 express `LinearIsometryEquiv.refl`, `LinearIsometryEquiv.symm`, and
 `LinearIsometryEquiv.trans`, we want simp lemmas for every combination.
 The assumption made here is that if you're using the group structure, you want to preserve it
 after simp.
 
-This copies the approach used by the lemmas near `Equiv.Perm.trans_one`. -/
-
+This copies the approach used by the lemmas near `Equiv.Perm.trans_one`.
+-/
 
 @[simp]
 theorem trans_one : e.trans (1 : E₂ ≃ₗᵢ[R₂] E₂) = e :=
@@ -868,20 +901,19 @@ theorem coe_coe : ⇑(e : E ≃SL[σ₁₂] E₂) = e := rfl
 theorem coe_coe'' : ⇑(e : E →SL[σ₁₂] E₂) = e := rfl
 
 theorem map_zero : e 0 = 0 :=
-  e.1.map_zero
+  e.toLinearEquiv.map_zero
 
 theorem map_add (x y : E) : e (x + y) = e x + e y :=
-  e.1.map_add x y
+  e.toLinearEquiv.map_add x y
 
 theorem map_sub (x y : E) : e (x - y) = e x - e y :=
-  e.1.map_sub x y
+  e.toLinearEquiv.map_sub x y
 
 theorem map_smulₛₗ (c : R) (x : E) : e (c • x) = σ₁₂ c • e x :=
-  e.1.map_smulₛₗ c x
+  e.toLinearEquiv.map_smulₛₗ c x
 
 theorem map_smul [Module R E₂] {e : E ≃ₗᵢ[R] E₂} (c : R) (x : E) : e (c • x) = c • e x :=
-  e.1.map_smul c x
-
+  e.toLinearEquiv.map_smul c x
 
 @[simp]
 theorem dist_map (x y : E) : dist (e x) (e y) = dist x y :=
@@ -892,13 +924,13 @@ theorem edist_map (x y : E) : edist (e x) (e y) = edist x y :=
   e.toLinearIsometry.edist_map x y
 
 protected theorem bijective : Bijective e :=
-  e.1.bijective
+  e.toLinearEquiv.bijective
 
 protected theorem injective : Injective e :=
-  e.1.injective
+  e.toLinearEquiv.injective
 
 protected theorem surjective : Surjective e :=
-  e.1.surjective
+  e.toLinearEquiv.surjective
 
 theorem map_eq_iff {x y : E} : e x = e y ↔ x = y :=
   e.injective.eq_iff
@@ -906,11 +938,17 @@ theorem map_eq_iff {x y : E} : e x = e y ↔ x = y :=
 theorem map_ne {x y : E} (h : x ≠ y) : e x ≠ e y :=
   e.injective.ne h
 
-protected theorem lipschitz : LipschitzWith 1 e :=
+protected theorem lipschitzWith : LipschitzWith 1 e :=
   e.isometry.lipschitzWith
 
-protected theorem antilipschitz : AntilipschitzWith 1 e :=
+@[deprecated (since := "2026-09-11")]
+protected alias lipschitz := LinearIsometryEquiv.lipschitzWith
+
+protected theorem antilipschitzWith : AntilipschitzWith 1 e :=
   e.isometry.antilipschitzWith
+
+@[deprecated (since := "2026-09-11")]
+protected alias antilipschitz := LinearIsometryEquiv.antilipschitzWith
 
 theorem image_eq_preimage_symm (s : Set E) : e '' s = e.symm ⁻¹' s :=
   e.toLinearEquiv.image_eq_preimage_symm s
@@ -1016,6 +1054,10 @@ def prodComm [Module R E₂] : E × E₂ ≃ₗᵢ[R] E₂ × E :=
 theorem symm_prodComm [Module R E₂] : (prodComm R E E₂).symm = prodComm R E₂ E :=
   rfl
 
+@[simp]
+theorem prodComm_trans_prodComm [Module R E₂] :
+    (prodComm R E E₂).trans (prodComm R E₂ E) = .refl _ _ := rfl
+
 variable (E₃)
 
 /-- The natural equivalence `(E × E₂) × E₃ ≃ E × (E₂ × E₃)` is a linear isometry. -/
@@ -1070,11 +1112,13 @@ variable [Ring R] [Ring R₂] [SeminormedAddCommGroup M] [SeminormedAddCommGroup
 variable [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R}
 variable {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPair σ₂₁ σ₁₂}
 
-/-- A linear isometry equivalence between two modules restricts to a
+/--
+A linear isometry equivalence between two modules restricts to a
 linear isometry equivalence from any submodule `p` of the domain onto
 the image of that submodule.
 
-This is a version of `LinearEquiv.submoduleMap` extended to linear isometry equivalences. -/
+This is a version of `LinearEquiv.submoduleMap` extended to linear isometry equivalences.
+-/
 @[simps!]
 def submoduleMap (p : Submodule R M) (e : M ≃ₛₗᵢ[σ₁₂] M₂) :
     p ≃ₛₗᵢ[σ₁₂] p.map (e : M →ₛₗ[σ₁₂] M₂) :=

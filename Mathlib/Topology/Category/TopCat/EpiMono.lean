@@ -6,7 +6,11 @@ Authors: Reid Barton
 module
 
 public import Mathlib.Topology.Category.TopCat.Adjunctions
-public import Mathlib.CategoryTheory.Functor.EpiMono
+
+import Mathlib.CategoryTheory.Functor.EpiMono
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Epi- and monomorphisms in `Top`
@@ -17,7 +21,6 @@ topological spaces if and only if it is injective.
 -/
 
 public section
-
 
 universe u
 

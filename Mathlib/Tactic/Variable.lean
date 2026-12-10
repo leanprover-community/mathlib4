@@ -5,9 +5,9 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Meta.Tactic.TryThis
 public meta import Lean.Linter.UnusedVariables
+public meta import Lean.Meta.Tactic.TryThis
+public import Mathlib.Init
 
 /-!
 # The `variable?` command
@@ -18,7 +18,7 @@ arguments. For example, `variable? [Module R M]` is the same as
 arguments can be inferred from previous variables then they will be omitted.
 
 An inherent limitation with this command is that variables are recorded in the scope as
-*syntax*. This means that `variable?` needs to pretty print the expressions we get
+_syntax_. This means that `variable?` needs to pretty print the expressions we get
 from typeclass synthesis errors, and these might fail to round trip.
 -/
 
@@ -140,8 +140,8 @@ partial def getSubproblem
         let fvarIds' := (← mvarId.getDecl).lctx.getFVarIds.filter
                           (fun fvar => !(fvarIds.contains fvar))
         -- 2. Abstract the instance problem with respect to these fvars
-        let goal ← mvarId.withContext do instantiateMVars <|
-                    (← mkForallFVars (usedOnly := true) (fvarIds'.map .fvar) (← mvarId.getType))
+        let goal ← mvarId.withContext do instantiateMVars (
+                    ← mkForallFVars (usedOnly := true) (fvarIds'.map .fvar) (← mvarId.getType))
         -- Note: pretty printing is not guaranteed to round-trip, but it's what we can do.
         let ty' ← PrettyPrinter.delab goal
         let binder' ← withRef binder `(bracketedBinderF| [$ty'])
@@ -152,11 +152,13 @@ partial def getSubproblem
   | .ok v _ => return v
   | .error .. => Term.applyResult res
 
-/-- Tries elaborating binders, inserting new binders whenever typeclass inference fails.
+/--
+Tries elaborating binders, inserting new binders whenever typeclass inference fails.
 `i` is the index of the next binder that needs to be checked.
 
 The `toOmit` array keeps track of which binders should be removed at the end,
-in particular the `variable_alias` binders and any redundant binders. -/
+in particular the `variable_alias` binders and any redundant binders.
+-/
 partial def completeBinders' (maxSteps : Nat) (gas : Nat)
     (checkRedundant : Bool)
     (binders : TSyntaxArray ``bracketedBinder)
@@ -240,7 +242,7 @@ def cleanBinders (binders : TSyntaxArray ``bracketedBinder) :
     TSyntaxArray ``bracketedBinder := Id.run do
   let mut binders' := #[]
   for binder in binders do
-    binders' := binders'.push <| ⟨binder.raw.unsetTrailing⟩
+    binders' := binders'.push ⟨binder.raw.unsetTrailing⟩
   return binders'
 
 @[command_elab «variable?», inherit_doc «variable?»]

@@ -37,6 +37,7 @@ general hypotheses) are:
       the measures of B under μs tend to the measure of B under μ, i.e., limᵢ μsᵢ(B) = μ(B).
 
 The separate implications are:
+
 * `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto` is the implication (T) → (C).
 * `MeasureTheory.limsup_measure_closed_le_iff_liminf_measure_open_ge` is the equivalence (C) ↔ (O).
 * `MeasureTheory.tendsto_measure_of_null_frontier` is the implication (O) → (B).
@@ -64,6 +65,7 @@ theorem, however, is most convenient for probability measures on pseudo-emetriza
 their Borel sigma algebras.
 
 Some specific considerations on the assumptions in the different implications:
+
 * `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`, i.e., implication (T) → (C),
   assumes that in the underlying topological space, indicator functions of closed sets have
   decreasing bounded continuous pointwise approximating sequences. The assumption is in the form
@@ -82,13 +84,9 @@ Some specific considerations on the assumptions in the different implications:
 
 weak convergence of measures, convergence in distribution, convergence in law, finite measure,
 probability measure
-
 -/
 
 public section
-
-
-noncomputable section
 
 open MeasureTheory Set Filter BoundedContinuousFunction
 open scoped Topology ENNReal NNReal BoundedContinuousFunction
@@ -163,7 +161,8 @@ theorem limsup_measure_le_of_le_liminf_measure_compl {ι : Type*} {L : Filter ι
 
 variable [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 
-/-- One pair of implications of the portmanteau theorem:
+/--
+One pair of implications of the portmanteau theorem:
 For a sequence of Borel probability measures, the following two are equivalent:
 
 (C) The limsup of the measures of any closed set is at most the measure of the closed set
@@ -205,7 +204,6 @@ implies that
       the measures of B under μs tend to the measure of B under μ, i.e., limᵢ μsᵢ(B) = μ(B).
 -/
 
-
 variable {Ω : Type*} [MeasurableSpace Ω]
 
 theorem tendsto_measure_of_le_liminf_measure_of_limsup_measure_le {ι : Type*} {L : Filter ι}
@@ -214,16 +212,16 @@ theorem tendsto_measure_of_le_liminf_measure_of_limsup_measure_le {ι : Type*} {
     (h_E₁ : (L.limsup fun i ↦ μs i E₁) ≤ μ E₁) : L.Tendsto (fun i ↦ μs i E) (𝓝 (μ E)) := by
   apply tendsto_of_le_liminf_of_limsup_le
   · have E₀_ae_eq_E : E₀ =ᵐ[μ] E :=
-      EventuallyLE.antisymm E₀_subset.eventuallyLE
-        (subset_E₁.eventuallyLE.trans (ae_le_set.mpr nulldiff))
+      E₀_subset.eventuallySubset.antisymm <|
+        subset_E₁.eventuallySubset.trans (ae_subset.mpr nulldiff)
     calc
       μ E = μ E₀ := measure_congr E₀_ae_eq_E.symm
       _ ≤ L.liminf fun i ↦ μs i E₀ := h_E₀
       _ ≤ L.liminf fun i ↦ μs i E :=
         liminf_le_liminf (.of_forall fun _ ↦ measure_mono E₀_subset)
   · have E_ae_eq_E₁ : E =ᵐ[μ] E₁ :=
-      EventuallyLE.antisymm subset_E₁.eventuallyLE
-        ((ae_le_set.mpr nulldiff).trans E₀_subset.eventuallyLE)
+      EventuallySubset.antisymm subset_E₁.eventuallySubset <|
+        (ae_subset.mpr nulldiff).trans E₀_subset.eventuallySubset
     calc
       (L.limsup fun i ↦ μs i E) ≤ L.limsup fun i ↦ μs i E₁ :=
         limsup_le_limsup (.of_forall fun _ ↦ measure_mono subset_E₁)
@@ -272,7 +270,6 @@ Combining with earlier proven implications, we get that (T) implies also both
   (B) For any Borel set B whose boundary carries no mass under μ, i.e. μ(∂B) = 0,
       the measures of B under μs tend to the measure of B under μ, i.e., limᵢ μsᵢ(B) = μ(B).
 -/
-
 
 /-- One implication of the portmanteau theorem:
 Weak convergence of finite measures implies that the limsup of the measures of any closed set is
@@ -342,7 +339,8 @@ theorem ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' {Ω ι :
     fun _ G_open ↦ le_liminf_measure_open_of_tendsto μs_lim G_open
   tendsto_measure_of_null_frontier h_opens E_nullbdry
 
-/-- One implication of the portmanteau theorem:
+/--
+One implication of the portmanteau theorem:
 Weak convergence of probability measures implies that if the boundary of a Borel set
 carries no probability mass under the limit measure, then the limit of the measures of the set
 equals the measure of the set under the limit probability measure.
@@ -373,7 +371,6 @@ section LimitBorelImpliesLimsupClosedLE
 
 /-! ### Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
 
-
 In this section we prove, under the assumption that the underlying topological space `Ω` is
 pseudo-emetrizable, that
 
@@ -389,7 +386,6 @@ Combining with earlier proven implications, we get that (B) implies also
 
   (O) For any open set G, the liminf of the measures of G under μs is at least
       the measure of G under μ, i.e., μ(G) ≤ liminfᵢ μsᵢ(G).
-
 -/
 
 open ENNReal
@@ -482,7 +478,6 @@ section le_liminf_open_implies_convergence
 
 /-! ### Portmanteau implication: liminf condition for open sets implies weak convergence
 
-
 In this section we prove for a sequence (μsₙ)ₙ Borel probability measures that
 
   (O) For any open set G, the liminf of the measures of G under μsₙ is at least
@@ -491,7 +486,6 @@ In this section we prove for a sequence (μsₙ)ₙ Borel probability measures t
 implies
 
   (T) The measures μsₙ converge weakly to the measure μ.
-
 -/
 
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
@@ -520,16 +514,16 @@ lemma integral_le_liminf_integral_of_forall_isOpen_measure_le_liminf_measure
                   f.continuous f_nn h_opens
   rw [@integral_eq_lintegral_of_nonneg_ae Ω _ μ f (Eventually.of_forall f_nn)
         f.continuous.measurable.aestronglyMeasurable]
-  convert! ENNReal.toReal_mono ?_ same
+  convert ENNReal.toReal_mono ?_ same
   · simp only [fun i ↦ @integral_eq_lintegral_of_nonneg_ae Ω _ (μs i) f (Eventually.of_forall f_nn)
                         f.continuous.measurable.aestronglyMeasurable]
     let g := BoundedContinuousFunction.comp _ Real.lipschitzWith_toNNReal f
-    have bound : ∀ i, ∫⁻ x, ENNReal.ofReal (f x) ∂(μs i) ≤ nndist 0 g := fun i ↦ by
-      simpa only [coe_nnreal_ennreal_nndist, measure_univ, mul_one, ge_iff_le] using!
+    have bound : ∀ i, ∫⁻ x, ENNReal.ofReal (f x) ∂(μs i) ≤ nnDist 0 g := fun i ↦ by
+      simpa only [coe_nnreal_ennreal_nnDist, measure_univ, mul_one, ge_iff_le] using!
             BoundedContinuousFunction.lintegral_le_edist_mul (μ := μs i) g
     apply ENNReal.liminf_toReal_eq ENNReal.coe_ne_top (Eventually.of_forall bound)
   · apply ne_of_lt
-    have obs := fun (i : ℕ) ↦ @BoundedContinuousFunction.lintegral_nnnorm_le Ω _ _ (μs i) ℝ _ f
+    have obs := fun (i : ℕ) ↦ @BoundedContinuousFunction.lintegral_nnNorm_le Ω _ _ (μs i) ℝ _ f
     simp only [measure_univ, mul_one] at obs
     apply lt_of_le_of_lt _ (show (‖f‖₊ : ℝ≥0∞) < ∞ from ENNReal.coe_lt_top)
     apply liminf_le_of_le
@@ -573,11 +567,13 @@ theorem tendsto_of_forall_isOpen_le_liminf_nat {μ : ProbabilityMeasure Ω}
   convert! obs
   simp only [Function.comp_apply, ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure]
 
-/-- One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
+/--
+One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
 condition `μ(G) ≤ liminf μsₙ(G)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 
 This lemma uses a coercion from `ProbabilityMeasure` to `Measure` in the hypothesis.
-See `tendsto_of_forall_isOpen_le_liminf` for the version without coercion. -/
+See `tendsto_of_forall_isOpen_le_liminf` for the version without coercion.
+-/
 theorem tendsto_of_forall_isOpen_le_liminf' {ι : Type*} {μ : ProbabilityMeasure Ω}
     {μs : ι → ProbabilityMeasure Ω} {L : Filter ι} [L.IsCountablyGenerated]
     (h_opens : ∀ G, IsOpen G → (μ : Measure Ω) G ≤ L.liminf (fun i ↦ (μs i : Measure Ω) G)) :
@@ -608,12 +604,14 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [TopologicalSpace Ω] [Opens
     {μ : ProbabilityMeasure Ω} {μs : ι → ProbabilityMeasure Ω}
     {L : Filter ι} [L.IsCountablyGenerated]
 
-/-- One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
+/--
+One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
 condition `limsup μsₙ(F) ≤ μ(F)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 Formulated here for countably generated filters.
 
 This lemma uses a coercion from `ProbabilityMeasure` to `Measure` in the hypothesis.
-See `tendsto_of_forall_isClosed_limsup_le` for the version without coercion. -/
+See `tendsto_of_forall_isClosed_limsup_le` for the version without coercion.
+-/
 lemma tendsto_of_forall_isClosed_limsup_le'
     (h : ∀ F : Set Ω, IsClosed F → limsup (fun i ↦ (μs i : Measure Ω) F) L ≤ (μ : Measure Ω) F) :
     Tendsto μs L (𝓝 μ) := by
@@ -783,7 +781,8 @@ lemma _root_.IsPiSystem.tendsto_probabilityMeasure_biUnion
     simpa using h
   simpa using this
 
-/-- Consider a set of sets `S` containing arbitrarily small neighborhoods of any point, and a
+/--
+Consider a set of sets `S` containing arbitrarily small neighborhoods of any point, and a
 probability measure. Then any open set can be approximated arbitrarily well in measure from inside
 by a finite union of elements of `S`.
 
@@ -798,7 +797,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
     {G : Set Ω} (hG : IsOpen G) {r : ℝ≥0} (hr : r < ν G) :
     ∃ T : Finset (Set Ω), (∀ t ∈ T, t ∈ S) ∧ (r < ν (⋃ t ∈ T, t)) ∧ (⋃ t ∈ T, t) ⊆ G := by
   obtain ⟨T, TS, T_count, hT⟩ : ∃ T : Set (Set Ω), T ⊆ S ∧ T.Countable ∧ ⋃ t ∈ T, t = G := by
-    have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.2
+    have : ∀ (x : G), ∃ s ∈ S, s ∈ 𝓝 (x : Ω) ∧ s ⊆ G := fun x ↦ h G hG x x.property
     choose! s hsS hs_nhds hsG using this
     rcases TopologicalSpace.isOpen_iUnion_countable (fun i ↦ interior (s i))
       (fun i ↦ isOpen_interior) with ⟨T₀, T₀_count, hT₀⟩
@@ -820,7 +819,7 @@ lemma ProbabilityMeasure.exists_lt_measure_biUnion_of_isOpen
   rw [← G_eq] at this
   rcases ((tendsto_order.1 this).1 r hr).exists with ⟨n, hn⟩
   refine ⟨(Finset.range (n + 1)).image f, by grind, ?_, ?_⟩
-  · convert! hn
+  · convert hn
     simp [accumulate_def]
   · simpa [G_eq] using fun i _ ↦ subset_iUnion f i
 

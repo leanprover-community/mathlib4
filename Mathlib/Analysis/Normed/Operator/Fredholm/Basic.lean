@@ -5,6 +5,7 @@ Authors: Jon Bannon, Anatole Dedecker, Yongxi Lin, Patrick Massot, Oliver Nash, 
 -/
 module
 
+public import Mathlib.Algebra.Module.LinearMap.Index
 public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
@@ -66,7 +67,7 @@ in order to conveniently use the full strength of Fredholmness.
 * `IsFredholm.nonempty_fredholmPackage`: every Fredholm operator admits a Fredholm package.
   This is the primary way to obtain Fredholm packages.
 
-## Implementation details
+## Implementation notes
 
 We largely follow [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 2][bourbaki2023],
 in particular for the proof of equivalence of the four conditions above.
@@ -157,6 +158,11 @@ This is a Fredholm operator, see `FredholmDecomposition.isFredholm_proj`. -/
 abbrev _root_.FredholmDecomposition.proj (dec : FredholmDecomposition 𝕜 E) :
     E →L[𝕜] dec.X₁ := dec.X₁.projectionOntoL dec.X₀ dec.isTopCompl
 
+lemma _root_.FredholmDecomposition.cofg_X₁ (dec : FredholmDecomposition 𝕜 E) :
+    dec.X₁.CoFG :=
+  have := dec.finite_X₀
+  FG.cofg_of_isCompl dec.isTopCompl.isCompl.symm .of_finite
+
 /-- Let `u : E →L[𝕜] F` be a continuous linear map. A **Fredholm package** for `u` is the data of
 Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
 a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
@@ -219,7 +225,8 @@ lemma FredholmPackage.isQuasiInverse {u : E →L[𝕜] F} (pkg : FredholmPackage
 end FredholmPackage
 
 variable [T2Space E] [T2Space F] in
-/-- Assume that `u : E →L[𝕜] F` has a continuous quasi-inverse. Then there are closed
+/--
+Assume that `u : E →L[𝕜] F` has a continuous quasi-inverse. Then there are closed
 subspaces of finite codimensions `E₁` and `F₁` between which `u` induces an isomorphism.
 
 This statement is private because it is superseded by later results: using `isFredholm_tfae`,
@@ -249,11 +256,13 @@ variable [CompleteSpace 𝕜]
   [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
   [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
-/-- Assume that `u : E →L[𝕜] F` restricts to an isomorphism between closed finite codimension
+/--
+Assume that `u : E →L[𝕜] F` restricts to an isomorphism between closed finite codimension
 subspaces `E₁` and `F₁`. Then `u` is Fredholm.
 
 In fact it is enough to assume that the restriction `E₁ →L[𝕜] F₁` is Fredholm, see
-`IsFredholm.of_restrict`. -/
+`IsFredholm.of_restrict`.
+-/
 theorem IsFredholm.of_isInvertible_restrict {u : E →L[𝕜] F}
     {E₁ : Submodule 𝕜 E} (E₁_closed : IsClosed (E₁ : Set E)) [E₁_coFG : E₁.CoFG]
     {F₁ : Submodule 𝕜 F} (F₁_closed : IsClosed (F₁ : Set F)) [F₁_coFG : F₁.CoFG]
@@ -276,13 +285,15 @@ theorem IsFredholm.of_isInvertible_restrict {u : E →L[𝕜] F}
   · exact .of_disjoint_of_finiteDimensional_quotient E₁_closed disj.symm
 
 omit [ContinuousSMul 𝕜 E] in
-/-- Let `u : E →L[𝕜] F` be a Fredholm operator. Given `dom₁` (resp. `codom₀`) an arbitrary
+/--
+Let `u : E →L[𝕜] F` be a Fredholm operator. Given `dom₁` (resp. `codom₀`) an arbitrary
 topological complement of `u.ker` (resp. `u.range`), we get a `FredholmPackage` for `u`
 by considering the decompositions `E = dom₁ ⊕ u.ker`, `F = u.range ⊕ codom₀`, and the isomorphism
 `dom₁ ≃L[𝕜] u.range` induced by `u`.
 
 If you need control over the decompositions, this is the primary way to get a `FredholmPackage`.
-Otherwise, see `IsFredholm.nonempty_fredholmPackage`. -/
+Otherwise, see `IsFredholm.nonempty_fredholmPackage`.
+-/
 def IsFredholm.fredholmPackage {u : E →L[𝕜] F}
     (u_fred : IsFredholm u) {dom₁ : Submodule 𝕜 E} {codom₀ : Submodule 𝕜 F}
     (h_dom : IsTopCompl u.ker dom₁) (h_codom : IsTopCompl u.range codom₀) :
@@ -309,10 +320,12 @@ def IsFredholm.fredholmPackage {u : E →L[𝕜] F}
       simp [hx, projection_apply_of_mem_left, ContinuousLinearEquiv.quotKerEquivRange]
 
 omit [ContinuousSMul 𝕜 E] in
-/-- Every Fredholm operator admits a `FredholmPackage`.
+/--
+Every Fredholm operator admits a `FredholmPackage`.
 
 This is the primary way to get a `FredholmPackage` if you don't need control of the decompositions.
-If you do, see `IsFredholm.fredholmPackage`. -/
+If you do, see `IsFredholm.fredholmPackage`.
+-/
 theorem IsFredholm.nonempty_fredholmPackage {u : E →L[𝕜] F}
     (u_fred : IsFredholm u) : Nonempty (FredholmPackage u) := by
   obtain ⟨codom₀, h_codom⟩ := u_fred.closedComplemented_range.exists_isTopCompl
@@ -588,6 +601,32 @@ theorem isFredholm_codRestrict_iff {f : E →L[𝕜] F} {B : Submodule 𝕜 F}
 alias ⟨IsFredholm.of_codRestrict, IsFredholm.codRestrict⟩ := isFredholm_codRestrict_iff
 
 end Constructions
+
+section Index
+
+/-!
+## Specific index computations for Fredholm operators
+
+In this section, we restate for Fredholm operators some general algebraic results about
+`LinearMap.index`. Ideally we wouldn't need such a section at all, but as of August 2026
+it is easier to work with the API for `IsFredholm` than with the specific finiteness assumptions
+used, for example, in `LinearMap.index_comp`.
+
+This suggests that we may want an algebraic version of the `IsFredholm` predicate to express
+"this linear map has finite dimensional kernel and cokernel", or equivalently "this linear map
+admits a quasi-inverse". The API would then mimic that of `IsFredholm`.
+-/
+
+lemma IsFredholm.index_comp {g : F →L[𝕜] G} {f : E →L[𝕜] F}
+    (hg : IsFredholm g) (hf : IsFredholm f) :
+    (g ∘L f).index = g.index + f.index :=
+  have := hf.finite_ker
+  have := hf.finite_coker
+  have := hg.finite_ker
+  have := hg.finite_coker
+  LinearMap.index_comp _ _
+
+end Index
 
 end TVS
 end ContinuousLinearMap

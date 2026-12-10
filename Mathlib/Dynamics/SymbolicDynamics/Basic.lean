@@ -44,16 +44,16 @@ so that the theory works not only for groups but also for cancellative monoids.
 ## Main definitions
 
 * `shift g x` — left translation: in additive notation `(shift v x) u = x (v + u)` (using the
-**left** action of `G` on configurations).
+  **left** action of `G` on configurations).
 * `cylinder U x` — configurations agreeing with `x` on a finite set `U ⊆ G`.
 * `Pattern A G` — a configuration which takes
-default value outside of a finite support, together with this support.
+  default value outside of a finite support, together with this support.
 * `Pattern.occursInAt p x g` — occurrence of `p` in `x` at translate `g`.
 * `forbidden F` — configurations avoiding every pattern in `F`.
 * `Subshift A G` — closed, shift-invariant subsets of the full shift.
 * `MulSubshift.ofForbidden F` — the subshift defined by forbidding a family of patterns.
 * `subshift_of_finite_type F` — a subshift of finite type defined by a finite set of
-forbidden patterns.
+  forbidden patterns.
 * `languageOn X U` — the set of patterns of shape `U` obtained by restricting some `x ∈ X`.
 
 ## Design choice: ambient vs. inner (subshift-relative) viewpoint
@@ -194,7 +194,8 @@ bi-infinite sequences of `0`s and `1`s whose entries on positions `0` and `1`
 respectively are `1` and `0`.
 
 When `A` has the discrete topology, cylinder sets form a basis of clopen sets
-for the product topology on `G → A`. -/
+for the product topology on `G → A`.
+-/
 def cylinder (U : Finset G) (x : G → A) : Set (G → A) :=
   { y | ∀ i ∈ U, y i = x i }
 
@@ -226,6 +227,7 @@ end Cylinders
 
 /-- A *subshift* on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
 composed of:
+
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
@@ -245,6 +247,7 @@ variable (G : Type*) [Monoid G]
 /-- A *subshift* on an alphabet `A` over a multiplicative monoid `G` is a closed,
 shift-invariant subset of `G → A`, where the shift is given by left-multiplication.
 Formally, it is composed of:
+
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
@@ -277,6 +280,7 @@ def mulFullShift (A G) [TopologicalSpace A] [Monoid G] : MulSubshift A G where
 /-- A *pattern* is a finite configuration in the full shift `A^G`.
 
 It consists of:
+
 * a full configuration `config : G → A` in the full shift;
 * a finite subset `support : Finset G` of coordinates, called the support of `p`;
 * a proof `condition` that outside `support`, `config` takes the default value of `A`.
@@ -285,7 +289,8 @@ Intuitively, a pattern is a "partial configuration" specifying finitely many val
 a configuration in `G → A` (the rest being `default`).
 Patterns are the basic building blocks used to define subshifts via forbidden configurations.
 Note that each pattern corresponds to a cylinder, which is the set of configurations
-which agree with this pattern on its support. -/
+which agree with this pattern on its support.
+-/
 structure Pattern (A : Type*) (G : Type*) [Inhabited A] where
   /-- The full configuration in the full shift `A^G`. -/
   config : G → A
@@ -298,7 +303,8 @@ section Forbidden
 
 variable {A G : Type*} [Inhabited A] [Monoid G]
 
-/-- `p.mulOccursInAt x g` means that the finite pattern
+/--
+`p.mulOccursInAt x g` means that the finite pattern
 `p` appears in the configuration `x`
 at position `g`.
 
@@ -307,9 +313,11 @@ at `g * h` coincides with the value of `p.config` at `h`.
 
 Intuitively, if you shift the configuration `x` by `g` (using `mulShift g`),
 then on the support of `p` you exactly recover the pattern `p`. This is the basic
-notion of "pattern occurrence" used to define subshifts via forbidden patterns. -/
+notion of "pattern occurrence" used to define subshifts via forbidden patterns.
+-/
 @[to_additive Pattern.occursInAt
-/-- `p.occursInAt x g` means that the finite pattern `p` appears in the configuration `x`
+/--
+`p.occursInAt x g` means that the finite pattern `p` appears in the configuration `x`
 at position `g`.
 
 Formally: for every position `h` in the support of `p`, the value of the configuration
@@ -352,6 +360,7 @@ variable {G : Type*} [Monoid G] [IsLeftCancelMul G]
 a configuration.
 
 On input `h : G`, we proceed as follows:
+
 * if `h` lies in the left-translate of the support, i.e. `h ∈ p.support.image (v * ·)`,
   choose (noncomputably) `w ∈ p.support` with `v * w = h` and return `p.config w`;
 * otherwise return `default`.
@@ -365,6 +374,7 @@ require a left-cancellation hypothesis and are proved in separate lemmas.
 a configuration.
 
 On input `h : G`, we proceed as follows:
+
 * if `h` lies in the left-translate of the support, i.e. `h ∈ p.support.image (v + ·)`,
   choose (noncomputably) `w ∈ p.support` with `v + w = h` and return `p.config w`;
 * otherwise return `default`.
@@ -460,7 +470,7 @@ lemma mapsTo_mulShift_mulForbidden {A G : Type*} [Inhabited A] [Monoid G]
   -- unfold `MapsTo`
   intro x hx p hp g
   specialize hx p hp (h * g)
-  contrapose! hx
+  contrapose hx
   simpa [mulOccursInAt_mulShift] using hx
 
 end Pattern
@@ -559,6 +569,7 @@ This is a standard way to construct subshifts:
 `p ∈ F` occurs at any position.
 
 Formally:
+
 * the carrier is `forbidden F` (configurations avoiding `F`),
 * it is closed because each occurrence set is open, and
 * it is shift-invariant since avoidance is preserved by shifts. -/
@@ -569,6 +580,7 @@ This is a standard way to construct subshifts:
 `p ∈ F` occurs at any position.
 
 Formally:
+
 * the carrier is `forbidden F` (configurations avoiding `F`),
 * it is closed because each occurrence set is open, and
 * it is shift-invariant since avoidance is preserved by shifts. -/]
@@ -594,7 +606,7 @@ lemma finite_setOfPred_pattern_support_eq
   classical
   -- Patterns with support U biject with (U → A) via restriction/extension
   let e : { p : Pattern A G // p.support = U } ≃ (U → A) :=
-  { toFun := fun p i => p.1.config i.1
+  { toFun := fun p i => p.val.config i.val
     invFun := fun f => ⟨{ config := fun g => if h : g ∈ U then f ⟨g, h⟩ else default,
                            support := U,
                            condition := fun g hg => by simp [hg] }, rfl⟩
@@ -607,17 +619,19 @@ lemma finite_setOfPred_pattern_support_eq
       by_cases hg : g ∈ dom
       · simp [hg]
       · simp [hg, cond g hg]
-    right_inv := fun f => by ext i; simp [i.2] }
+    right_inv := fun f => by ext i; simp [i.property] }
   let : Fintype { p : Pattern A G | p.support = U } := Fintype.ofEquiv (U → A) e.symm
   apply toFinite
 
 @[deprecated (since := "2026-07-09")]
 alias finite_setOf_pattern_support_eq := finite_setOfPred_pattern_support_eq
 
-/-- The language of a set of configurations `X` on a finite shape `U`.
+/--
+The language of a set of configurations `X` on a finite shape `U`.
 
 This is the set of all finite patterns obtained by restricting some configuration
-`x ∈ X` to `U`. -/
+`x ∈ X` to `U`.
+-/
 def LanguageOn (X : Set (G → A)) (U : Finset G) : Set (Pattern A G) :=
   { p | ∃ x ∈ X, Pattern.fromConfig x U = p }
 

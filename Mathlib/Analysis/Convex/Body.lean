@@ -21,9 +21,9 @@ If `V` is a normed space, `ConvexBody V` is a metric space.
 
 ## TODO
 
-- define positive convex bodies, requiring the interior to be nonempty
-- introduce support sets
-- Characterise the interaction of the distance with algebraic operations, e.g.
+* define positive convex bodies, requiring the interior to be nonempty
+* introduce support sets
+* Characterise the interaction of the distance with algebraic operations, e.g.
   `dist (a • K) (a • L) = ‖a‖ * dist K L`, `dist (a +ᵥ K) (a +ᵥ L) = dist K L`
 
 ## Tags
@@ -32,7 +32,6 @@ convex, convex body
 -/
 
 public section
-
 
 open scoped Pointwise Topology NNReal
 
@@ -64,7 +63,7 @@ instance : SetLike (ConvexBody V) V where
     cases L
     congr
 
-instance : PartialOrder (ConvexBody V) := .ofSetLike (ConvexBody V) V
+instance : PartialOrder (ConvexBody V) := .ofSetLike (ConvexBody V)
 
 protected theorem convex (K : ConvexBody V) : Convex ℝ (K : Set V) :=
   K.convex'
@@ -118,7 +117,7 @@ instance : SMul ℕ (ConvexBody V) where
 @[simp, norm_cast]
 theorem coe_nsmul : ∀ (n : ℕ) (K : ConvexBody V), ↑(n • K) = n • (K : Set V)
   | 0, _ => rfl
-  | (n + 1), K => congr_arg₂ (Set.image2 (· + ·)) (coe_nsmul n K) rfl
+  | n + 1, K => congr($(coe_nsmul n K) + _)
 
 noncomputable instance : AddMonoid (ConvexBody V) :=
   SetLike.coe_injective.addMonoid _ rfl (fun _ _ ↦ rfl) fun _ _ ↦ coe_nsmul _ _

@@ -19,11 +19,11 @@ the number of primes less than or equal to its input.
 
 The main definitions for this file are
 
-- `Nat.primeCounting`: The prime counting function π
-- `Nat.primeCounting'`: π(n - 1)
-- `Nat.primesBelow`: The finset of primes less than n
+* `Nat.primeCounting`: The prime counting function π
+* `Nat.primeCounting'`: π(n - 1)
+* `Nat.primesBelow`: The finset of primes less than n
   (this was previously in `Mathlib.NumberTheory.SmoothNumbers`)
-- `Nat.primesLE`: The finset of primes less than or equal to n
+* `Nat.primesLE`: The finset of primes less than or equal to n
 
 We then prove that these are monotone in `Nat.monotone_primeCounting` and
 `Nat.monotone_primeCounting'`. The last main theorem `Nat.primeCounting'_add_le` is an upper
@@ -34,11 +34,9 @@ are not prime, and so only at most `φ(k)/k` fraction of the numbers from `k` to
 
 With `open scoped Nat.Prime`, we use the standard notation `π` to represent the prime counting
 function (and `π'` to represent the reindexed version).
-
 -/
 
 @[expose] public section
-
 
 namespace Nat
 
@@ -54,6 +52,7 @@ def primeCounting' : ℕ → ℕ :=
 /-- The prime counting function: Returns the number of primes less than or equal to the input.
 
 With `open scoped Nat.Prime`, this has notation `π`. -/
+@[oeis A230980]
 def primeCounting (n : ℕ) : ℕ :=
   primeCounting' (n + 1)
 
@@ -88,7 +87,7 @@ theorem surjective_primeCounting' : Function.Surjective π' :=
 
 theorem surjective_primeCounting : Function.Surjective π := by
   suffices Function.Surjective (π ∘ fun n => n - 1) from this.of_comp
-  convert! surjective_primeCounting'
+  convert surjective_primeCounting'
   ext
   exact primeCounting_sub_one _
 

@@ -6,13 +6,12 @@ Authors: Alexander Bentkamp
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
-public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.RingTheory.Nilpotent.Defs
-public import Mathlib.RingTheory.Nilpotent.Lemmas
-public import Mathlib.Tactic.Peel
+
+import Mathlib.RingTheory.Nilpotent.Basic
+import Mathlib.RingTheory.Nilpotent.Defs
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.Tactic.Peel
 
 /-!
 # Eigenvectors and eigenvalues
@@ -52,7 +51,6 @@ eigenspace, eigenvector, eigenvalue, eigen
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -98,6 +96,25 @@ lemma mem_genEigenspace_nat {f : End R M} {μ : R} {k : ℕ} {x : M} :
   · intro hx
     exact ⟨k, le_rfl, hx⟩
 
+/-- `(f.genEigenspace μ k).map φ ≤ g.genEigenspace μ k` if `g ∘ₗ φ = φ ∘ₗ f`. -/
+lemma map_genEigenspace_le {N : Type*} [AddCommGroup N] [Module R N]
+    {f : End R M} {g : End R N} (φ : M →ₗ[R] N) (hφ : g.comp φ = φ.comp f)
+    (μ : R) (k : ℕ∞) :
+    (f.genEigenspace μ k).map φ ≤ g.genEigenspace μ k := by
+  rintro y ⟨x, hx, rfl⟩
+  obtain ⟨l, hl, hx⟩ := mem_genEigenspace.mp hx
+  refine mem_genEigenspace.mpr ⟨l, hl, ?_⟩
+  simp only [LinearMap.mem_ker, pow_apply_eq_iterate] at hx ⊢
+  suffices (⇑φ).Semiconj ⇑(f - μ • 1) ⇑(g - μ • 1) by rw [← this.iterate_right, hx, map_zero]
+  intro; simpa using congr($hφ _).symm
+
+/-- `map_genEigenspace_le` as `MapsTo`. -/
+lemma mapsTo_genEigenspace_of_comp {N : Type*} [AddCommGroup N] [Module R N]
+    {f : End R M} {g : End R N} (φ : M →ₗ[R] N) (hφ : g.comp φ = φ.comp f) (μ : R) (k : ℕ∞) :
+    MapsTo φ (f.genEigenspace μ k) (g.genEigenspace μ k) := by
+  intro x hx
+  exact mem_of_le_of_mem (map_genEigenspace_le (φ := φ) hφ μ k) (Submodule.mem_map_of_mem hx)
+
 lemma mem_genEigenspace_top {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ ⊤ ↔ ∃ k : ℕ, x ∈ LinearMap.ker ((f - μ • 1) ^ k) := by
   simp [mem_genEigenspace]
@@ -124,12 +141,12 @@ lemma genEigenspace_one {f : End R M} {μ : R} :
 lemma mem_genEigenspace_one {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ 1 ↔ f x = μ • x := by
   rw [genEigenspace_one, LinearMap.mem_ker, LinearMap.sub_apply,
-    sub_eq_zero, LinearMap.smul_apply, Module.End.one_apply]
+    sub_eq_zero, LinearMap.smul_apply, one_apply_eq_self]
 
 -- `simp` can prove this using `genEigenspace_zero`
 lemma mem_genEigenspace_zero {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ 0 ↔ x = 0 := by
-  rw [← Nat.cast_zero, mem_genEigenspace_nat, pow_zero, LinearMap.mem_ker, Module.End.one_apply]
+  rw [← Nat.cast_zero, mem_genEigenspace_nat, pow_zero, LinearMap.mem_ker, one_apply_eq_self]
 
 @[simp]
 lemma genEigenspace_zero {f : End R M} {μ : R} :
@@ -141,28 +158,34 @@ lemma genEigenspace_zero_nat (f : End R M) (k : ℕ) :
     f.genEigenspace 0 k = LinearMap.ker (f ^ k) := by
   ext; simp [mem_genEigenspace_nat]
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
 and let `μ : R` and `k : ℕ∞` be given.
 Then `x : M` satisfies `HasUnifEigenvector f μ k x` if
 `x ∈ f.genEigenspace μ k` and `x ≠ 0`.
 
-For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`. -/
+For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`.
+-/
 def HasUnifEigenvector (f : End R M) (μ : R) (k : ℕ∞) (x : M) : Prop :=
   x ∈ f.genEigenspace μ k ∧ x ≠ 0
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 Then `μ : R` and `k : ℕ∞` satisfy `HasUnifEigenvalue f μ k` if
 `f.genEigenspace μ k ≠ ⊥`.
 
-For `k = 1`, this means that `μ` is an eigenvalue of `f`. -/
+For `k = 1`, this means that `μ` is an eigenvalue of `f`.
+-/
 def HasUnifEigenvalue (f : End R M) (μ : R) (k : ℕ∞) : Prop :=
   f.genEigenspace μ k ≠ ⊥
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 For `k : ℕ∞`, we define `UnifEigenvalues f k` to be the type of all
 `μ : R` that satisfy `f.HasUnifEigenvalue μ k`.
 
-For `k = 1` this is the type of all eigenvalues of `f`. -/
+For `k = 1` this is the type of all eigenvalues of `f`.
+-/
 def UnifEigenvalues (f : End R M) (k : ℕ∞) : Type _ :=
   { μ : R // f.HasUnifEigenvalue μ k }
 
@@ -210,9 +233,11 @@ lemma HasUnifEigenvalue.pow {f : End R M} {μ : R} (h : f.HasUnifEigenvalue μ 1
   obtain ⟨m : M, hm⟩ := h.exists_hasUnifEigenvector
   exact ⟨m, by simpa [mem_genEigenspace_one] using hm.pow_apply n, hm.2⟩
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 lemma HasUnifEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasUnifEigenvalue μ 1) :
     IsNilpotent μ := by
@@ -268,13 +293,13 @@ lemma genEigenrange_nat {f : End R M} {μ : R} {k : ℕ} :
 lemma HasUnifEigenvalue.exp_ne_zero {f : End R M} {μ : R} {k : ℕ}
     (h : f.HasUnifEigenvalue μ k) : k ≠ 0 := by
   rintro rfl
-  simp [HasUnifEigenvalue, Nat.cast_zero, genEigenspace_zero] at h
+  simp [HasUnifEigenvalue, genEigenspace_zero] at h
 
 /-- If there exists a natural number `k` such that the kernel of `(f - μ • id) ^ k` is the
 maximal generalized eigenspace, then this value is the least such `k`. If not, this value is not
 meaningful. -/
 noncomputable def maxUnifEigenspaceIndex (f : End R M) (μ : R) :=
-  monotonicSequenceLimitIndex <| (f.genEigenspace μ).comp <| WithTop.coeOrderHom.toOrderHom
+  monotonicSequenceLimitIndex <| (f.genEigenspace μ).comp WithTop.coeOrderHom.toOrderHom
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For an endomorphism of a Noetherian module, the maximal eigenspace is always of the form kernel
@@ -282,7 +307,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma genEigenspace_top_eq_maxUnifEigenspaceIndex [IsNoetherian R M] (f : End R M) (μ : R) :
     genEigenspace f μ ⊤ = f.genEigenspace μ (maxUnifEigenspaceIndex f μ) := by
   have := WellFoundedGT.iSup_eq_monotonicSequenceLimit <|
-    (f.genEigenspace μ).comp <| WithTop.coeOrderHom.toOrderHom
+    (f.genEigenspace μ).comp WithTop.coeOrderHom.toOrderHom
   convert! this using 1
   simp only [genEigenspace, OrderHom.coe_mk, le_top, iSup_pos, OrderHom.comp_coe,
     Function.comp_def]
@@ -327,7 +352,7 @@ lemma HasUnifEigenvalue.lt {f : End R M} {μ : R} {k m : ℕ∞}
   rw [mem_genEigenspace] at hx
   rcases hx with ⟨l, -, hx⟩
   rwa [LinearMap.ker_eq_bot.mpr] at hx
-  rw [Module.End.coe_pow (f - μ • 1) l]
+  rw [FunLike.coe_pow_eq_iterate]
   exact Function.Injective.iterate contra l
 
 /-- Generalized eigenvalues are actually just eigenvalues. -/
@@ -435,11 +460,9 @@ abbrev Eigenvalues (f : End R M) : Type _ :=
 @[coe]
 abbrev Eigenvalues.val (f : Module.End R M) : Eigenvalues f → R := UnifEigenvalues.val f 1
 
-@[simp]
 lemma Eigenvalues.val_mk {f : End R M} {μ : R} (h : f.HasEigenvalue μ) :
     Eigenvalues.val f ⟨μ, h⟩ = μ := rfl
 
-@[simp]
 lemma Eigenvalues.mk_val {f : End R M} (μ : Eigenvalues f) : ⟨μ.val, μ.property⟩ = μ := rfl
 
 theorem hasEigenvalue_of_hasEigenvector {f : End R M} {μ : R} {x : M} (h : HasEigenvector f μ x) :
@@ -477,7 +500,7 @@ theorem genEigenspace_mem_invtSubmodule (f : End R M) (μ : R) (n : ℕ∞) :
   induction k generalizing x
   case zero => simp_all
   case succ k ih =>
-    rw [pow_succ, mul_apply] at hx ⊢
+    rw [pow_succ, mul_apply_eq_comp] at hx ⊢
     simpa using ih (le_trans (by simp) hk) hx
 
 theorem eigenspace_mem_invtSubmodule (f : End R M) (μ : R) :
@@ -488,11 +511,13 @@ theorem restrict_eigenspace (f : End R M) (μ : R) :
     f.restrict (f.mem_invtSubmodule_iff_forall_mem_of_mem.mp
       (eigenspace_mem_invtSubmodule f μ)) = μ • LinearMap.id := by
   ext x
-  exact mem_eigenspace_iff.mp x.2
+  exact mem_eigenspace_iff.mp x.property
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 nonrec
 lemma HasEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasEigenvalue μ) :
@@ -695,7 +720,7 @@ theorem independent_genEigenspace [IsDomain R] [IsTorsionFree R M] (f : End R M)
   obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx'; clear hx'
   let g := f - μ₂ • 1
   simp_rw [mem_genEigenspace, ← exists_prop] at hy ⊢
-  peel hy with l hlk hl
+  gconvert hy with l hlk hl
   simp only [LinearMap.mem_ker] at hl
   have hyz : (g ^ l) (y + z) ∈
       (f.genEigenspace μ₁ k) ⊓ s.sup fun μ ↦ f.genEigenspace μ k := by
@@ -783,7 +808,7 @@ theorem eigenspace_restrict_le_eigenspace (f : End R M) {p : Submodule R M} (hfp
     (μ : R) : (eigenspace (f.restrict hfp) μ).map p.subtype ≤ f.eigenspace μ := by
   rintro a ⟨x, hx, rfl⟩
   simp only [SetLike.mem_coe, mem_eigenspace_iff, LinearMap.restrict_apply] at hx ⊢
-  exact congr_arg Subtype.val hx
+  congrm $(hx).val
 
 /-- Generalized eigenrange and generalized eigenspace for exponent `finrank K V` are disjoint. -/
 theorem generalized_eigenvec_disjoint_range_ker [FiniteDimensional K V] (f : End K V) (μ : K) :
@@ -838,7 +863,7 @@ lemma genEigenspace_le_smul (f : Module.End R M) (μ t : R) (k : ℕ∞) :
     (f.genEigenspace μ k) ≤ (t • f).genEigenspace (t * μ) k := by
   intro m hm
   simp_rw [mem_genEigenspace, ← exists_prop, LinearMap.mem_ker] at hm ⊢
-  peel hm with l hlk hl
+  gconvert hm using 2 with l hlk hl
   rw [mul_smul, ← smul_sub, smul_pow, LinearMap.smul_apply, hl, smul_zero]
 
 lemma genEigenspace_inf_le_add
@@ -862,8 +887,8 @@ lemma genEigenspace_inf_le_add
     rw [LinearMap.smul_apply, this, smul_zero]
   rw [Finset.mem_antidiagonal] at hij
   obtain hi | hj : l₁ ≤ i ∨ l₂ ≤ j := by lia
-  · rw [(h.pow_pow i j).eq, Module.End.mul_apply, Module.End.pow_map_zero_of_le hi hl₁, map_zero]
-  · rw [Module.End.mul_apply, Module.End.pow_map_zero_of_le hj hl₂, map_zero]
+  · rw [(h.pow_pow i j).eq, mul_apply_eq_comp, Module.End.pow_map_zero_of_le hi hl₁, map_zero]
+  · rw [mul_apply_eq_comp, Module.End.pow_map_zero_of_le hj hl₂, map_zero]
 
 lemma map_smul_of_iInf_genEigenspace_ne_bot [IsDomain R] [IsTorsionFree R M]
     {L F : Type*} [SMul R L] [FunLike F L (End R M)] [MulActionHomClass F R L (End R M)] (f : F)

@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Analytic.Linear
-public import Mathlib.Analysis.Normed.Operator.Mul
-public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Normed.Ring.Units
+
+import Mathlib.Analysis.Normed.Operator.Mul
 
 /-!
 # Various ways to combine analytic functions
@@ -44,7 +45,7 @@ variable {𝕝 : Type*} [NormedDivisionRing 𝕝] [NormedAlgebra 𝕜 𝕝]
 theorem hasFPowerSeriesOnBall_const {c : F} {e : E} :
     HasFPowerSeriesOnBall (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e ⊤ := by
   refine ⟨by simp, WithTop.top_pos, fun _ => hasSum_single 0 fun n hn => ?_⟩
-  simp [constFormalMultilinearSeries_apply_of_nonzero hn]
+  simp [constFormalMultilinearSeries_apply_of_ne_zero hn]
 
 theorem hasFPowerSeriesAt_const {c : F} {e : E} :
     HasFPowerSeriesAt (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e :=
@@ -53,6 +54,10 @@ theorem hasFPowerSeriesAt_const {c : F} {e : E} :
 @[fun_prop]
 theorem analyticAt_const {v : F} {x : E} : AnalyticAt 𝕜 (fun _ => v) x :=
   ⟨constFormalMultilinearSeries 𝕜 E v, hasFPowerSeriesAt_const⟩
+
+/-- Special case of `analyticAt_const`, required for `fun_prop` to work. -/
+@[fun_prop] theorem analyticAt_zero {x : E} :
+    AnalyticAt 𝕜 (0 : E → F) x := analyticAt_const
 
 @[fun_prop]
 theorem analyticOnNhd_const {v : F} {s : Set E} : AnalyticOnNhd 𝕜 (fun _ => v) s :=
@@ -277,7 +282,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       apply FormalMultilinearSeries.le_radius_of_isBigO
       refine (isBigO_of_le _ fun n ↦ ?_).trans this.isBigO
       rw [norm_mul, norm_norm, norm_mul, norm_norm]
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+      gcongr
       rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     · apply le_max_left
     · apply le_max_right
@@ -287,7 +292,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       (q.isLittleO_one_of_lt_radius hr.2)).isBigO
     refine (p.prod q).le_radius_of_isBigO ((isBigO_of_le _ fun n ↦ ?_).trans this)
     rw [norm_mul, norm_norm, ← add_mul, norm_mul]
-    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    gcongr
     rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     refine (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)).trans ?_
     apply Real.le_norm_self
@@ -743,7 +748,7 @@ theorem HasFPowerSeriesWithinOnBall.compContinuousLinearMap
         exact hf.r_le
       _ ≤ _ := pf.div_le_radius_compContinuousLinearMap _
   r_pos := by
-    simp only [ENNReal.div_pos_iff, ne_eq, enorm_ne_top, not_false_eq_true, and_true]
+    simp only [ENNReal.div_pos_iff, ne_eq, eNorm_ne_top, not_false_eq_true, and_true]
     exact pos_iff_ne_zero.mp hf.r_pos
   hasSum hy1 hy2 := by
     convert! hf.hasSum _ _
@@ -838,7 +843,6 @@ lemma AnalyticOnNhd.restrictScalars (hf : AnalyticOnNhd 𝕜' f s) :
 
 end
 
-
 /-!
 ### Inversion is analytic
 -/
@@ -867,9 +871,9 @@ lemma formalMultilinearSeries_geometric_apply_norm [NormOneClass A] (n : ℕ) :
 
 lemma one_le_formalMultilinearSeries_geometric_radius :
     1 ≤ (formalMultilinearSeries_geometric 𝕜 A).radius := by
-  convert!
+  convert
     formalMultilinearSeries_geometric_eq_ofScalars 𝕜 A ▸
-      FormalMultilinearSeries.inv_le_ofScalars_radius_of_tendsto A _ one_ne_zero (by simp)
+      FormalMultilinearSeries.inv_le_ofScalars_radius_of_tendsto A _ (r := 1) (by simp)
   simp
 
 lemma formalMultilinearSeries_geometric_radius [NormOneClass A] :
@@ -950,7 +954,7 @@ analytic at any unit. -/
 lemma analyticAt_inverse [HasSummableGeomSeries A] (z : Aˣ) :
     AnalyticAt 𝕜 Ring.inverse (z : A) := by
   rcases subsingleton_or_nontrivial A with hA | hA
-  · convert! analyticAt_const (v := (0 : A))
+  · convert analyticAt_const (v := (0 : A))
   · let f1 : A → A := fun a ↦ a * z.inv
     let f2 : A → A := fun b ↦ (1 - b)⁻¹ʳ
     let f3 : A → A := fun c ↦ 1 - z.inv * c

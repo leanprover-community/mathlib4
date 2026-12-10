@@ -161,10 +161,12 @@ theorem IsBoundedUnder.bddAbove_range [Preorder β] [IsDirectedOrder β] {f : �
   rw [← Nat.cofinite_eq_atTop] at hf
   exact hf.bddAbove_range_of_cofinite
 
-/-- To check that a filter is frequently bounded, it suffices to have a witness
+/--
+To check that a filter is frequently bounded, it suffices to have a witness
 which bounds `f` at some point for every admissible set.
 
-This is only an implication, as the other direction is wrong for the trivial filter. -/
+This is only an implication, as the other direction is wrong for the trivial filter.
+-/
 theorem IsCobounded.mk [IsTrans α r] (a : α) (h : ∀ s ∈ f, ∃ x ∈ s, r a x) : f.IsCobounded r :=
   ⟨a, fun _ s =>
     let ⟨_, h₁, h₂⟩ := h _ s
@@ -452,11 +454,13 @@ end Order
 
 section MinMax
 
+@[to_dual isCoboundedUnder_ge_min]
 theorem isCoboundedUnder_le_max [LinearOrder β] {f : Filter α} {u v : α → β}
     (h : f.IsCoboundedUnder (· ≤ ·) u ∨ f.IsCoboundedUnder (· ≤ ·) v) :
     f.IsCoboundedUnder (· ≤ ·) (fun a ↦ max (u a) (v a)) := by
-  rcases h with (h' | h') <;>
-  · rcases h' with ⟨b, hb⟩
+  rcases h with (h' | h')
+  all_goals
+    rcases h' with ⟨b, hb⟩
     use b
     intro c hc
     apply hb c

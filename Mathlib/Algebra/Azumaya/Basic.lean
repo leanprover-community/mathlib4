@@ -6,11 +6,9 @@ Authors: Yunzhou Xie, Jujian Zhang
 module
 
 public import Mathlib.Algebra.Azumaya.Defs
-public import Mathlib.Algebra.Central.End
 public import Mathlib.Algebra.Central.TensorProduct
-public import Mathlib.RingTheory.Finiteness.Basic
-public import Mathlib.GroupTheory.GroupAction.Hom
-public import Mathlib.RingTheory.TensorProduct.Maps
+
+import Mathlib.Algebra.Central.End
 
 /-!
 # Basic properties of Azumaya algebras
@@ -20,14 +18,14 @@ over itself where `R` is a commutative ring.
 
 ## Main Results
 
-- `IsAzumaya.id`: `R` is an Azumaya algebra over itself.
+* `IsAzumaya.id`: `R` is an Azumaya algebra over itself.
 
-- `IsAzumaya.ofAlgEquiv`: If `A` is an Azumaya algebra over `R` and `A` is isomorphic to `B`
+* `IsAzumaya.ofAlgEquiv`: If `A` is an Azumaya algebra over `R` and `A` is isomorphic to `B`
   as an `R`-algebra, then `B` is an Azumaya algebra over `R`.
 
 ## Tags
-Noncommutative algebra, Azumaya algebra, Brauer Group
 
+Noncommutative algebra, Azumaya algebra, Brauer Group
 -/
 
 public section
@@ -56,6 +54,7 @@ instance id : IsAzumaya R R where
 
 /--
 The following diagram commutes:
+
 ```
           e ⊗ eᵒᵖ
 A ⊗ Aᵐᵒᵖ  ------------> B ⊗ Bᵐᵒᵖ

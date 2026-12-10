@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Lean.PrettyPrinter.Delaborator.Builtins
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Init
 
 /-!
@@ -19,7 +19,6 @@ This file introduces the notation `↧X` for `FooCat.of X`, where the category `
 from the expected type. The name `FooCat.of` is looked up in the environment rather than through a
 typeclass, so `↧X` is syntactically the same as `FooCat.of`. It also provides a corresponding
 delaborator `CategoryTheory.delabOf` that must be manually registered for every concrete category.
-
 
 ## Implementation notes
 
@@ -57,13 +56,15 @@ def explicitArgs? (ty : Expr) : Option (Nat × Nat) := go ty 0 0 none where
       else go body (idx + 1) num lastIdx?
     | _, _, num, lastIdx? => lastIdx?.map (num, ·)
 
-/-- Find the bundling map `FooCat.of` to use for the type `ty`, along with its number of explicit
+/--
+Find the bundling map `FooCat.of` to use for the type `ty`, along with its number of explicit
 arguments.
 
 Before unfolding `ty`, we check its head constant `FooCat`, since a category can be reducibly
 defined in terms of another one while still having its own `of`: `Profinite` reduces to
 `CompHausLike _`, yet `↧X : Profinite` should be `Profinite.of X`, not `CompHausLike.of _ X`.
-If no `.of` is found for the non-unfolded `ty`, we unfold it and try again. -/
+If no `.of` is found for the non-unfolded `ty`, we unfold it and try again.
+-/
 partial def findOf? (ty : Expr) : MetaM (Option (Name × Nat)) := do
   let ty ← whnfCore ty
   if let .const declName _ := ty.getAppFn then

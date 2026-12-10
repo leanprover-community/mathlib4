@@ -5,9 +5,9 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Group.Pointwise.Set.Card
-public import Mathlib.Data.Set.Card
 public import Mathlib.GroupTheory.GroupAction.MultiplePrimitivity
+
+import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 /-! # Theorems of Jordan
 
@@ -15,33 +15,32 @@ A proof of theorems of Jordan regarding primitive permutation groups.
 
 This mostly follows the book [Wielandt, *Finite permutation groups*][Wielandt-1964].
 
-- `MulAction.IsPreprimitive.is_two_pretransitive` and
+* `MulAction.IsPreprimitive.is_two_pretransitive` and
   `MulAction.IsPreprimitive.is_two_preprimitive` are technical lemmas
   that prove 2-pretransitivity / 2-preprimitivity for some group
   primitive actions given the transitivity / primitivity of
   `ofFixingSubgroup G s` (Wielandt, 13.1)
 
-- `MulAction.IsPreprimitive.isMultiplyPreprimitive`:
+* `MulAction.IsPreprimitive.isMultiplyPreprimitive`:
   A multiple preprimitivity criterion of Jordan (1871) for a preprimitive
   action: the hypothesis is the preprimitivity of the `SubMulAction`
   of `fixingSubgroup s` on `ofFixingSubgroup G s` (Wielandt, 13.2)
 
-- `Equiv.Perm.eq_top_of_isPreprimitive_of_isSwap_mem` :
+* `Equiv.Perm.eq_top_of_isPreprimitive_of_isSwap_mem` :
   a primitive subgroup of a permutation group that contains a
   swap is equal to the full permutation group (Wielandt, 13.3)
 
-- `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem` :
+* `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem` :
   a primitive subgroup of a permutation group that contains a 3-cycle
   contains the alternating group (Wielandt, 13.3)
 
 ## TODO
 
-- Prove `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`:
+* Prove `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`:
   a primitive subgroup of a permutation group that contains
   a cycle of *prime* order contains the alternating group (Wielandt, 13.9).
 
-- Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
-
+* Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
 -/
 
 public section
@@ -63,7 +62,7 @@ theorem normalClosure_of_stabilizer_eq_top (hsn' : 2 < ENat.card α)
     exact isMultiplyPretransitive_of_le' (one_le_two) (le_of_lt hsn')
   have : Nontrivial α := by
     rw [← ENat.one_lt_card_iff_nontrivial]
-    exact lt_trans (by norm_num) hsn'
+    exact lt_trans (by simp) hsn'
   have hGa : IsCoatom (stabilizer G a) := by
     rw [isCoatom_stabilizer_iff_preprimitive]
     exact isPreprimitive_of_is_two_pretransitive hG'
@@ -104,8 +103,7 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
       → IsMultiplyPretransitive G α 2)
     ∧ (IsPreprimitive (fixingSubgroup G s) (ofFixingSubgroup G s)
       → IsMultiplyPreprimitive G α 2) := by
-  induction n using Nat.strong_induction_on generalizing α G with
-  | h n hrec =>
+  induction n using Nat.strong_induction_on generalizing α G with | ind n hrec
   have : Finite α := Nat.finite_of_card_ne_zero <| ne_zero_of_lt hsn'
   have hs_ne_univ : s ≠ Set.univ := by
     intro hs
@@ -179,7 +177,7 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
     -- apply Rudio to get g ∈ G such that a ∈ g • sᶜ, b ∉ g • sᶜ
     obtain ⟨g, hga, hgb⟩ := exists_mem_smul_and_notMem_smul (G := G)
       sᶜ.toFinite (Set.nonempty_of_mem ha)
-      (by simpa [Set.nonempty_iff_ne_empty] using hs_nonempty)
+      (by simpa using hs_nonempty)
       hab
     let t := s ∩ g • s
     have ha : a ∉ s ∪ g • s := by
@@ -252,7 +250,7 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
         rw [← is_one_preprimitive_iff]
         rw [← isMultiplyPreprimitive_succ_iff_ofStabilizer]
         · apply is_two_preprimitive hG hsn hsn' hprim
-        · norm_num
+        · simp
       have : IsPreprimitive ↥(fixingSubgroup G (insert a (Subtype.val '' t)))
           (ofFixingSubgroup G (insert a (Subtype.val '' t))) :=
         IsPreprimitive.of_surjective
@@ -338,15 +336,15 @@ variable [Fintype α] [DecidableEq α]
 
 theorem isPretransitive_of_isCycle_mem {g : Perm α}
     (hgc : g.IsCycle) (hg : g ∈ G) :
-    IsPretransitive (fixingSubgroup G (g.support : Set α)ᶜ)
-      (SubMulAction.ofFixingSubgroup G (g.support : Set α)ᶜ) := by
+    IsPretransitive (fixingSubgroup G (g.supportFinset : Set α)ᶜ)
+      (SubMulAction.ofFixingSubgroup G (g.supportFinset : Set α)ᶜ) := by
   obtain ⟨a, _, hgc⟩ := hgc
   have hs : ∀ x : α, g • x ≠ x ↔
-    x ∈ SubMulAction.ofFixingSubgroup G ((↑g.support : Set α)ᶜ) := by
+    x ∈ SubMulAction.ofFixingSubgroup G ((↑g.supportFinset : Set α)ᶜ) := by
     intro x
     simp [SubMulAction.mem_ofFixingSubgroup_iff]
-  suffices ∀ x ∈ SubMulAction.ofFixingSubgroup G ((↑g.support : Set α)ᶜ),
-      ∃ k : fixingSubgroup G ((↑g.support : Set α)ᶜ), x = k • a by
+  suffices ∀ x ∈ SubMulAction.ofFixingSubgroup G ((↑g.supportFinset : Set α)ᶜ),
+      ∃ k : fixingSubgroup G ((↑g.supportFinset : Set α)ᶜ), x = k • a by
     rw [isPretransitive_iff]
     rintro ⟨x, hx⟩ ⟨y, hy⟩
     obtain ⟨k, hk⟩ := this x hx
@@ -356,11 +354,11 @@ theorem isPretransitive_of_isCycle_mem {g : Perm α}
     simp only [SetLike.mk_smul_mk]
     rw [hk, hk', smul_smul, inv_mul_cancel_right]
   intro x hx
-  have hg' : (⟨g, hg⟩ : ↥G) ∈ fixingSubgroup G ((↑g.support : Set α)ᶜ) := by
+  have hg' : (⟨g, hg⟩ : ↥G) ∈ fixingSubgroup G ((↑g.supportFinset : Set α)ᶜ) := by
     simp_rw [mem_fixingSubgroup_iff G]
     intro y hy
-    simpa only [Set.mem_compl_iff, Finset.mem_coe, notMem_support] using! hy
-  let g' : fixingSubgroup (↥G) ((↑g.support : Set α)ᶜ) := ⟨(⟨g, hg⟩ : ↥G), hg'⟩
+    simpa only [Set.mem_compl_iff, Finset.mem_coe, notMem_supportFinset_iff] using! hy
+  let g' : fixingSubgroup (↥G) ((↑g.supportFinset : Set α)ᶜ) := ⟨(⟨g, hg⟩ : ↥G), hg'⟩
   obtain ⟨i, hi⟩ := hgc ((hs x).mpr hx)
   exact ⟨g' ^ i, hi.symm⟩
 
@@ -388,10 +386,10 @@ theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
     exact orderOf_dvd_card
   -- important case : Nat.card α ≥ 3
   obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le' hα3
-  have hsc : Set.ncard ((g.support)ᶜ : Set α) = n + 1 := by
+  have hsc : Set.ncard ((g.supportFinset)ᶜ : Set α) = n + 1 := by
     apply Nat.add_left_cancel
     rw [Set.ncard_add_ncard_compl, Set.ncard_coe_finset,
-      card_support_eq_two.mpr h2g, add_comm, hn]
+      card_supportFinset_eq_two.mpr h2g, add_comm, hn]
   apply eq_top_of_isMultiplyPretransitive
   suffices IsMultiplyPreprimitive G α (Nat.card α - 1) by
     apply IsMultiplyPreprimitive.isMultiplyPretransitive
@@ -400,9 +398,9 @@ theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
   · rw [hn]; apply Nat.lt_add_one
   have := isPretransitive_of_isCycle_mem h2g.isCycle hg
   apply IsPreprimitive.of_prime_card
-  convert! Nat.prime_two
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype, ← card_support_eq_two.mpr h2g]
-  simp [SubMulAction.mem_ofFixingSubgroup_iff, support]
+  convert Nat.prime_two
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype, ← card_supportFinset_eq_two.mpr h2g]
+  simp [SubMulAction.mem_ofFixingSubgroup_iff, supportFinset]
 
 /-- A primitive subgroup of `Equiv.Perm α` that contains a 3-cycle
 contains the alternating group (Jordan). -/
@@ -430,15 +428,15 @@ theorem alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem
   suffices IsMultiplyPreprimitive G α (Nat.card α - 2) from
     IsMultiplyPreprimitive.isMultiplyPretransitive ..
   rw [show Nat.card α - 2 = n + 2 by grind]
-  apply hG.isMultiplyPreprimitive (s := (g.supportᶜ : Set α))
+  apply hG.isMultiplyPreprimitive (s := (g.supportFinsetᶜ : Set α))
   · apply Nat.add_left_cancel
     rw [Set.ncard_add_ncard_compl, Set.ncard_coe_finset,
-      h3g.card_support, add_comm, hn]
+      h3g.card_supportFinset, add_comm, hn]
   · grind
   have := isPretransitive_of_isCycle_mem h3g.isCycle hg
   apply IsPreprimitive.of_prime_card
-  convert! Nat.prime_three
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype, ← h3g.card_support]
+  convert Nat.prime_three
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype, ← h3g.card_supportFinset]
   apply congr_arg
   ext x
   simp [SubMulAction.mem_ofFixingSubgroup_iff]

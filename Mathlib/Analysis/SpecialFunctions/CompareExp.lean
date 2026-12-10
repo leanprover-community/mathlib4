@@ -5,8 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
@@ -15,21 +13,19 @@ public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 Let `l` be a filter on `ℂ` such that `Complex.re` tends to infinity along `l` and `Complex.im z`
 grows at a subexponential rate compared to `Complex.re z`. Then
 
-- `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
+* `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
   `Complex.re` along `l`;
 
-- `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
+* `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
   along `l` for any complex `a₁`, `a₂` and real `b₁ < b₂`.
 
 We use these assumptions on `l` for two reasons. First, these are the assumptions that naturally
 appear in the proof. Second, in some applications (e.g., in Ilyashenko's proof of the individual
 finiteness theorem for limit cycles of polynomial ODEs with hyperbolic singularities only) natural
 stronger assumptions (e.g., `im z` is bounded from below and from above) are not available.
-
 -/
 
 public section
-
 
 open Asymptotics Filter Function
 open scoped Topology
@@ -126,7 +122,7 @@ theorem isLittleO_log_norm_re (hl : IsExpCmpFilter l) : (fun z => Real.log ‖z�
           rw [← Real.log_mul, Real.log_le_log_iff, ← abs_of_nonneg (le_trans zero_le_one hz)]
           exacts [norm_le_sqrt_two_mul_max z, one_pos.trans_le hz', mul_pos h2 hm₀, h2.ne', hm₀.ne']
     _ =o[l] re :=
-      IsLittleO.add (isLittleO_const_left.2 <| Or.inr <| hl.tendsto_abs_re) <|
+      IsLittleO.add (isLittleO_const_left.2 <| Or.inr hl.tendsto_abs_re) <|
         isLittleO_iff_nat_mul_le.2 fun n => by
           filter_upwards [isLittleO_iff_nat_mul_le'.1 hl.isLittleO_log_re_re n,
             hl.abs_im_pow_eventuallyLE_exp_re n,

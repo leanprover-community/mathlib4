@@ -6,7 +6,6 @@ Authors: Kyle Miller
 module
 
 public meta import Lean.Meta.Tactic.Refl
-
 public import Mathlib.Basic.Logic.Basic
 
 /-!
@@ -38,7 +37,7 @@ def Lean.Meta.synthSubsingletonInst (ty : Expr)
     -- have universe parameters, which we need to let `synthInstance` assign to.
     let (insts', uss) ← Array.unzip <$> insts.mapM fun inst => do
       let us ← inst.2.paramNames.mapM fun _ => mkFreshLevelMVar
-      pure <| (inst.2.expr.instantiateLevelParamsArray inst.2.paramNames us, us)
+      pure (inst.2.expr.instantiateLevelParamsArray inst.2.paramNames us, us)
     withLocalDeclsD (insts'.map fun e => (`inst, fun _ => inferType e)) fun fvars => do
       withNewLocalInstances fvars 0 do
         let res ← instantiateMVars <| ← synthInstance <| ← mkSubsingleton ty
@@ -114,11 +113,14 @@ fact that the type(s) of `x` and `y` are *subsingletons* (a type with exactly ze
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
-- proof irrelevance
-- heterogeneous proof irrelevance (via `proof_irrel_heq`)
-- using `Subsingleton` (via `Subsingleton.elim`)
-- proving instances of the type `BEq α` are equal if they are both lawful
+
+* proof irrelevance
+* heterogeneous proof irrelevance (via `proof_irrel_heq`)
+* using `Subsingleton` (via `Subsingleton.elim`)
+* proving instances of the type `BEq α` are equal if they are both lawful
   (via `lawful_beq_subsingleton`)
+
+In addition:
 
 * `subsingleton [inst1, inst2, ...]` can be used to add additional `Subsingleton` instances
   to the local context. This can be more flexible than

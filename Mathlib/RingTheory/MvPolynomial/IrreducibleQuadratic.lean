@@ -5,8 +5,8 @@ Authors: Antoine Chambert-Loir, Johan Commelin, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 /-!
@@ -18,7 +18,6 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 * For `c : n →₀ R`, `MvPolynomial.sumSMulX c` is the linear polynomial
   $\sum_i c_i X_i$ of $R[X_1\dots,X_n]$.
-
 * `MvPolynomial.irreducible_sumSMulX` : if the support of `c` is nontrivial,
   if `R` is a domain,
   and if the only common divisors to all `c i` are units,
@@ -44,15 +43,12 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
   and that the only common divisors to all `c i` are units.
 
 * Addition of quadratic polynomial of both kinds are relevant too.
-
 * Prove, over a field, that a polynomial of degree at most 2 whose quadratic
   part has rank at least 3 is irreducible.
-
 * Cases of ranks 1 and 2 can be treated as well, but the answer depends
   on the terms of degree 0 and 1.
   Eg, $X^2-Y$ is irreducible, but $X^2$, $X^2-1$, $X^2-Y^2$ are not.
   And $X^2+Y^2$ is irreducible over the reals but not over the complex numbers.
-
 -/
 
 @[expose] public section
@@ -116,7 +112,7 @@ lemma irreducible_of_disjoint_support [IsDomain R]
     obtain ⟨m, b, hm, hb, rfl⟩ := (dvd_monomial_iff_exists hfd).mp hpφ
     obtain ⟨d₂, hd₂, H⟩ := nontrivial.exists_ne d
     obtain rfl : m = 0 := by
-      have aux : coeff d₂ ψ ≠ 0 := by simpa [hdψ, H.symm] using hd₂
+      have aux : ψ.coeff d₂ ≠ 0 := by simpa [hdψ, H.symm] using hd₂
       simp only [hq, coeff_monomial_mul', ne_eq, ite_eq_right_iff, Classical.not_imp] at aux
       simpa using disjoint hd₂ hd H (Finsupp.support_mono aux.1)
         ((Finsupp.support_mono hm).trans (d.support.erase_subset i))
@@ -166,7 +162,7 @@ theorem coeff_sumSMulX (i : n) :
   rw [Finset.sum_eq_single i _ (by simp)]
   · simp
   intro j hj hji
-  rw [coeff_smul, coeff_X, ite_eq_right]
+  rw [AddMonoidAlgebra.coeff_smul_apply, coeff_X, ite_eq_right]
   · simp
   · rwa [Finsupp.single_left_inj Nat.one_ne_zero]
 
@@ -214,8 +210,8 @@ theorem irreducible_sumSMulXSMulY [IsDomain R]
     simp [Finsupp.sum_embDomain, sumSMulXSMulY, X, monomial_mul_monomial,
       Finsupp.linearCombination_apply, smul_monomial, ι]
     rfl
-  have hcoeff (i : n) : coeff (ι i) (sumSMulXSMulY c) = c i := by
-    simp [aux, coeff, Finsupp.embDomain_apply]
+  have hcoeff (i : n) : (sumSMulXSMulY c).coeff (ι i) = c i := by
+    simp [aux, Finsupp.embDomain_apply]
   have hsupp : (sumSMulXSMulY c).support = c.support.map ι := by
     simp [aux, support, Finsupp.support_embDomain]
   obtain ⟨a, ha⟩ := hc.nonempty

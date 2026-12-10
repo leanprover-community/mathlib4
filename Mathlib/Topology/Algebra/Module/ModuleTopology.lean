@@ -5,10 +5,11 @@ Authors: Kevin Buzzard, Will Sawin
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.RingTheory.Finiteness.Cardinality
-public import Mathlib.Algebra.Algebra.Bilinear
-public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
 /-!
 # A "module topology" for modules over a topological ring
@@ -20,7 +21,6 @@ product topology). Note that `- : A → A` is also automatically continuous as i
 
 This topology was suggested by Will Sawin [here](https://mathoverflow.net/a/477763/1384).
 
-
 ## Mathematical details
 
 I (buzzard) don't know of any reference for this other than Sawin's mathoverflow answer,
@@ -29,7 +29,7 @@ so I expand some of the details here.
 First note that the definition makes sense in far more generality (for example `R` just needs to
 be a topological space acting on an additive monoid).
 
-Next note that there *is* a finest topology with this property! Indeed, topologies on a fixed
+Next note that there _is_ a finest topology with this property! Indeed, topologies on a fixed
 type form a complete lattice (infinite infs and sups exist). So if `τ` is the Inf of all
 the topologies on `A` which make `+` and `•` continuous, then the claim is that `+` and `•`
 are still continuous for `τ` (note that topologies are ordered so that finer topologies
@@ -41,7 +41,7 @@ However pushforward and products are monotone, so `τ × τ ≤ σ × σ`, and t
 `σ × σ` is `≤ σ` because that's precisely the statement that `+` is continuous for `σ`.
 The proof for `•` follows mutatis mutandis.
 
-A *topological module* for a topological ring `R` is an `R`-module `A` with a topology
+A _topological module_ for a topological ring `R` is an `R`-module `A` with a topology
 making `+` and `•` continuous. The discussion so far has shown that the module topology makes
 an `R`-module `A` into a topological module, and moreover is the finest topology with this property.
 
@@ -54,7 +54,7 @@ and now the pullback of `U` under `•` is just the pullback along the continuou
 so it's open. The proof for `+` is similar.
 
 As a consequence of this, we see that if `φ : A → M` is a linear map between topological `R`-modules
-modules and if `A` has the module topology, then `φ` is automatically continuous.
+and if `A` has the module topology, then `φ` is automatically continuous.
 Indeed the argument above shows that if `A → M` is linear then the module
 topology on `A` is `≤` the pullback of the module topology on `M` (because it's the inf of a set
 containing this topology) which is the definition of continuity.
@@ -106,7 +106,6 @@ the module topology.
 
 * The module topology is a functor from the category of `R`-modules
   to the category of topological `R`-modules, and it's an adjoint to the forgetful functor.
-
 -/
 
 public section
@@ -219,7 +218,8 @@ protected theorem isoₛₗ (hσ : Continuous σ) (hσ' : Continuous σ') (e : A
     let g' : B' →ₛₗ[σ'] A := e.symm
     let h : A →+ B' := e
     let h' : B' →+ A := e.symm
-    simp_rw [e.toHomeomorph.symm.isInducing.1, eq_moduleTopology R A, moduleTopology, induced_sInf]
+    simp_rw [e.toHomeomorph.symm.isInducing.eq_induced, eq_moduleTopology R A, moduleTopology,
+      induced_sInf]
     apply congr_arg
     ext τ -- from this point on the definitions of `g`, `g'` etc. above don't work without `@`.
     rw [Set.mem_image]
@@ -318,7 +318,7 @@ theorem continuous_of_distribMulActionHomₑ {σ : R →* S} (hσ : Continuous �
   -- is given the topology induced from `φ`. Hence the module topology is finer than
   -- the induced topology, and so the function is continuous.
   rw [eq_moduleTopology R A, continuous_iff_le_induced]
-  exact sInf_le <| ⟨continuousSMul_inducedₛₗ φ hσ, continuousAdd_induced φ⟩
+  exact sInf_le ⟨continuousSMul_inducedₛₗ φ hσ, continuousAdd_induced φ⟩
 
 /-- Every `R`-linear map between two topological `R`-modules, where the source has the module
 topology, is continuous. -/
@@ -354,7 +354,7 @@ theorem continuousNeg (C : Type*) [AddCommGroup C] [Module R C] [TopologicalSpac
 variable (R) in
 theorem isTopologicalAddGroup (C : Type*) [AddCommGroup C] [Module R C] [TopologicalSpace C]
     [IsModuleTopology R C] : IsTopologicalAddGroup C where
-  continuous_add := (IsModuleTopology.toContinuousAdd R C).1
+  continuous_add := (IsModuleTopology.toContinuousAdd R C).continuous_add
   continuous_neg := continuous_neg R C
 
 @[deprecated (since := "2026-08-21")] alias topologicalAddGroup := isTopologicalAddGroup
@@ -621,7 +621,7 @@ theorem continuous_bilinear_of_pi_fintype (ι : Type*) [Finite ι]
       (fun fb ↦ ∑ i, ((fb.1 i) • (bil (Finsupp.single i 1) fb.2) : C)) := by
     ext ⟨f, b⟩
     nth_rw 1 [← Finset.univ_sum_single f]
-    simp_rw [← Finsupp.single_eq_pi_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
+    simp_rw [← Finsupp.coe_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl (fun x _ ↦ ?_)
     rw [← Finsupp.smul_single_one]
     push_cast
@@ -695,7 +695,7 @@ include R in
 and if `D` is given the module topology, then `D` is a topological ring. -/
 theorem isTopologicalRing : IsTopologicalRing D where
   -- Proof: we have already checked all the axioms above.
-  continuous_add := (toContinuousAdd R D).1
+  continuous_add := (toContinuousAdd R D).continuous_add
   continuous_mul := continuous_mul_of_finite R D
   continuous_neg := continuous_neg R D
 

@@ -18,9 +18,9 @@ we construct the corresponding subobject of `M` in the category
 
 ## Main definitions
 
-- `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
+* `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
   under restriction.
-- `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
+* `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
   presheaf of modules.
 
 The families of submodules of `M` form a `CompleteLattice`, with all the lattice
@@ -64,7 +64,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The presheaf of modules associated to a submodule. -/
 @[simps! obj]
 noncomputable def toPresheafOfModules : PresheafOfModules.{v} R where
-  obj X := ModuleCat.of (R.obj X) (N.obj X)
+  obj X := ↧(N.obj X)
   map {X Y} f :=
     ModuleCat.semilinearMapAddEquiv _ _ _ <|
       (M.restrictₛₗ f).restrict (p := N.obj X) (q := N.obj Y) (fun _ hc ↦ N.map_mem _ hc)

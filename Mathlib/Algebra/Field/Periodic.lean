@@ -5,10 +5,10 @@ Authors: Benjamin Davidson
 -/
 module
 
-public import Mathlib.Algebra.Field.Opposite
-public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Ring.Periodic
+
+import Mathlib.Algebra.Field.Opposite
 
 /-!
 # Periodic functions
@@ -19,7 +19,6 @@ This file proves facts about periodic and antiperiodic functions from and to a f
 
 * `Function.Periodic`: A function `f` is *periodic* if `∀ x, f (x + c) = f x`.
   `f` is referred to as periodic with period `c` or `c`-periodic.
-
 * `Function.Antiperiodic`: A function `f` is *antiperiodic* if `∀ x, f (x + c) = -f x`.
   `f` is referred to as antiperiodic with antiperiod `c` or `c`-antiperiodic.
 

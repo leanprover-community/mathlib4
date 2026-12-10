@@ -6,8 +6,9 @@ Authors: Yizheng Zhu
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
-public import Mathlib.MeasureTheory.Covering.OneDim
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+import Mathlib.MeasureTheory.Covering.OneDim
 
 /-!
 # Lebesgue Differentiation Theorem (Interval Version)
@@ -18,7 +19,6 @@ versions in this file.
 * `LocallyIntegrable.ae_hasDerivAt_integral` is the global version. It states that if `f : ℝ → E`
   is locally integrable (`E` a Banach space), then for almost every `x`, for any `c : ℝ`, the
   derivative of `∫ (t : ℝ) in c..x, f t` at `x` is equal to `f x`.
-
 * `IntervalIntegrable.ae_hasDerivAt_integral` is the local version. It states that if `f : ℝ → E`
   is interval integrable on `a..b`, then for almost every `x ∈ uIcc a b`, for any `c ∈ uIcc a b`,
   the derivative of `∫ (t : ℝ) in c..x, f t` at `x` is equal to `f x`.

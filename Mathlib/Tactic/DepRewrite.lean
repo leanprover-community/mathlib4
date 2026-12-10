@@ -5,17 +5,18 @@ Authors: Aaron Liu, Wojciech Nawrocki
 -/
 module
 
-public meta import Lean.Elab.Tactic.Simp
+public meta import Lean.Elab.ConfigEval
+public meta import Lean.Elab.ConfigEval.Basic
 public meta import Lean.Elab.Tactic.Conv.Basic
 public meta import Lean.Elab.Tactic.Rewrite
-public import Mathlib.Init
-public import Lean.Elab.ConfigEval
-public meta import Lean.Elab.ConfigEval.Basic
+public meta import Lean.Elab.Tactic.Simp
+
 meta import Lean.Elab.ConfigEval.DeriveEvalExpr
 meta import Lean.Elab.ConfigEval.DeriveEvalTerm
 meta import Lean.Elab.ConfigEval.MetaInstances
+import Mathlib.Init
 
-/-! ## Dependent rewrite tactic -/
+/-! # Dependent rewrite tactic -/
 
 public meta section
 
@@ -151,8 +152,9 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 (so the initial value is `1`).
 
 The cache stores results of `visit` together with
-- the `Nat` state before the cached call; and
-- the difference in the state resulting from the call.
+
+* the `Nat` state before the cached call; and
+* the difference in the state resulting from the call.
 
 We store these because even if the cache hits,
 we must update the state as if the call had been made.
@@ -251,8 +253,8 @@ def castFwd (e te p x h : Expr) (Δ : Array (FVarId × Expr)) (δ : Std.HashSet 
 mutual
 
 /-- Given `e`, return `e'` where `e'` has had
-- the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
-- subterms cast as appropriate in order to make `e'` type-correct.
+* the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
+* subterms cast as appropriate in order to make `e'` type-correct.
 
 If `et?` is not `none`, the output is guaranteed to have type (defeq to) `et?`.
 
@@ -269,7 +271,8 @@ To achieve this, we maintain the invariant
 that all entries in the local context that we have introduced
 can be translated back to their original (pre-`visit`) types
 using the motive computed by `castBack?.motive`.
-(But we have not attempted to prove this.) -/
+(But we have not attempted to prove this.)
+-/
 partial def visitAndCast (e : Expr) (et? : Option Expr) : M Expr := do
   let e' ← visit e et?
   let some et := et? | return e'
@@ -525,7 +528,7 @@ def cleanupCasts (e : Expr) : MetaM Expr :=
       | .ok (.visit e') => pure m!"{e} => visit {e'}"
       | .ok (.continue e'?) => pure m!"{e} => continue {e'?.getD e}"
       | .ok (.done e') => pure m!"{e} => done {e'}"
-      | .error _ => pure m!"{e} => ??") <| do
+      | .error _ => pure m!"{e} => ??") do
     let .mdata mdata e := e | return .continue
     if mdata != castMData then return .continue
     trace[Tactic.depRewrite.cleanupCasts] "found potential cast{indentExpr e}"

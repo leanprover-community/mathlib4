@@ -5,15 +5,12 @@ Authors: Michael Rothgang
 -/
 module
 
-public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-public import Mathlib.Geometry.Manifold.ImmersionDiff
-public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
-public import Mathlib.Geometry.Manifold.Diffeomorph
-public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Analysis.Normed.Module.Shrink  -- shake: keep (NormedAddCommGroup (Shrink ...)), cf. lean#13417
-public import Mathlib.Topology.Algebra.Module.TransferInstance
+public import Mathlib.Geometry.Manifold.ImmersionDiff
+public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
+
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Topology.Algebra.Module.TransferInstance
 
 /-! # Smooth immersions
 
@@ -67,9 +64,9 @@ This shortens the overall argument, as the definition of submersions has the sam
   `C^n` immersion `φ : N → P` (at `f x`) is `C^n`.
 * `IsImmersionAt.isDiffImmersionAt`: if `f` is an immersion at `x`, it is also an immersion in the
   sense of differentials at `x`, i.e. `mfderiv% f x` has a continuous left inverse
-* `IsImmersionAt.injective_mfderiv`: if `f` is an immersion at `x`, the differential `mfderiv% f x`
+* `IsImmersionAt.mfderiv_injective`: if `f` is an immersion at `x`, the differential `mfderiv% f x`
   at `x` is injective
-* `IsImmersion.isDiffImmersionAt` and `IsImmersion.injective_mfderiv`: if `f` is an immersion,
+* `IsImmersion.isDiffImmersionAt` and `IsImmersion.mfderiv_injective`: if `f` is an immersion,
   it is an immersion (in the sense of differentials) at every point of the domain.
   In particular, the differential at each point is injective.
 
@@ -89,6 +86,7 @@ This shortens the overall argument, as the definition of submersions has the sam
   `IsImmersion(At)OfComplement.small` and `IsImmersion(At)OfComplement.smallEquiv`.
 
 ## TODO
+
 * The converse to `IsImmersionAtOfComplement.congr_F` also holds: any two complements are
   isomorphic, as they are isomorphic to the cokernel of the differential `mfderiv I J f x`.
 * If `f` is an immersion at `x`, its differential splits, hence is injective.
@@ -107,7 +105,6 @@ This shortens the overall argument, as the definition of submersions has the sam
 ## References
 
 * [Juan Margalef-Roig and Enrique Outerelo Dominguez, *Differential topology*][roigdomingues1992]
-
 -/
 
 open scoped Topology ContDiff
@@ -136,13 +133,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω}
 
 variable (F I J M N) in
-/-- The local property of being an immersion at a point: `f : M → N` is an immersion at `x` if
+/--
+The local property of being an immersion at a point: `f : M → N` is an immersion at `x` if
 there exist charts `φ` and `ψ` of `M` and `N` around `x` and `f x`, respectively, such that in these
 charts, `f` looks like the inclusion `u ↦ (u, 0)`.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E` in the model
 normed space `E'` of `N`: being an immersion at `x` includes a choice of linear isomorphism
-between `E × F` and `E'`. -/
+between `E × F` and `E'`.
+-/
 def ImmersionAtProp : (M → N) → OpenPartialHomeomorph M H → OpenPartialHomeomorph N G → Prop :=
   fun f domChart codChart ↦ ∃ equiv : (E × F) ≃L[𝕜] E'',
     EqOn ((codChart.extend J) ∘ f ∘ (domChart.extend I).symm) (equiv ∘ (·, 0))
@@ -160,7 +159,8 @@ lemma isLocalSourceTargetProperty_immersionAtProp :
     grind
 
 variable (F I J n) in
-/-- `f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `u ↦ (u, 0)`.
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
@@ -179,7 +179,8 @@ def IsImmersionAtOfComplement (f : M → N) (x : M) : Prop :=
 
 -- Lift the universe from `E''`, to avoid a free universe parameter.
 variable (I J n) in
-/-- `f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `u ↦ (u, 0)`.
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
@@ -392,7 +393,8 @@ theorem prodMap {f : M → N} {g : M' → N'} {x' : M'}
   rw [φ₁.extend_prod φ₂, ψ₁.extend_prod, PartialEquiv.prod_target, eqOn_prod_iff]
   exact ⟨fun x ⟨hx, hx'⟩ ↦ by simpa using hfprop hx, fun x ⟨hx, hx'⟩ ↦ by simpa using hgprop hx'⟩
 
-/-- If `f` is an immersion at `x` w.r.t. some complement `F`, it is an immersion at `x`.
+/--
+If `f` is an immersion at `x` w.r.t. some complement `F`, it is an immersion at `x`.
 
 Note that the proof contains a small formalisation-related subtlety: `F` can live in any universe,
 while being an immersion at `x` requires the existence of a complement in the same universe as
@@ -560,7 +562,7 @@ lemma isDiffImmersionAt (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 
       (by simp [h.mem_domChart_source])
 
 /-- An immersion at `x` has injective differential. -/
-lemma injective_mfderiv (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
+lemma mfderiv_injective (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
     Injective (mfderiv% f x) :=
   (h.isDiffImmersionAt hn).mfderiv_injective
 
@@ -771,13 +773,14 @@ lemma isDiffImmersionAt (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : IsDiffImm
   h.isImmersionAtOfComplement_complement.isDiffImmersionAt hn
 
 /-- An immersion at `x` has injective differential. -/
-lemma injective_mfderiv (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
-    h.isImmersionAtOfComplement_complement.injective_mfderiv hn
+lemma mfderiv_injective (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
+    h.isImmersionAtOfComplement_complement.mfderiv_injective hn
 
 end IsImmersionAt
 
 variable (F I J n) in
-/-- `f : M → N` is a `C^n` immersion if around each point `x ∈ M`,
+/--
+`f : M → N` is a `C^n` immersion if around each point `x ∈ M`,
 there are charts `φ` and `ψ` of `M` and `N` around `x` and `f x`, respectively
 such that in these charts, `f` looks like `u ↦ (u, 0)`.
 
@@ -790,7 +793,8 @@ being an immersion at `x` includes a choice of linear isomorphism between `E × 
 def IsImmersionOfComplement (f : M → N) : Prop := ∀ x, IsImmersionAtOfComplement F I J n f x
 
 variable (I J n) in
-/-- `f : M → N` is a `C^n` immersion if around each point `x ∈ M`,
+/--
+`f : M → N` is a `C^n` immersion if around each point `x ∈ M`,
 there are charts `φ` and `ψ` of `M` and `N` around `x` and `f x`, respectively
 such that in these charts, `f` looks like `u ↦ (u, 0)`.
 
@@ -835,7 +839,8 @@ theorem prodMap {f : M → N} {g : M' → N'}
     IsImmersionOfComplement (F × F') (I.prod I') (J.prod J') n (Prod.map f g) :=
   fun ⟨x, x'⟩ ↦ (h x).prodMap (h' x')
 
-/-- If `f` is an immersion w.r.t. some complement `F`, it is an immersion.
+/--
+If `f` is an immersion w.r.t. some complement `F`, it is an immersion.
 
 Note that the proof contains a small formalisation-related subtlety: `F` can live in any universe,
 while being an immersion requires the existence of a complement in the same universe as
@@ -918,9 +923,9 @@ lemma isDiffImmersionAt (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (
   (h x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma injective_mfderiv (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
-  (h x).injective_mfderiv hn
+  (h x).mfderiv_injective hn
 
 end IsImmersionOfComplement
 
@@ -942,7 +947,8 @@ lemma isImmersionOfComplement_complement (h : IsImmersion I J n f) :
     IsImmersionOfComplement h.complement I J n f :=
   Classical.choose_spec <| Classical.choose_spec <| Classical.choose_spec h
 
-/-- If `f` is an immersion, it is an immersion at each point.
+/--
+If `f` is an immersion, it is an immersion at each point.
 
 Note that the converse statement is false in general:
 if `f` is an immersion at each `x`, but with the choice of complement possibly depending on `x`,
@@ -1013,9 +1019,9 @@ lemma isDiffImmersionAt (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
   (h.isImmersionOfComplement_complement x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma injective_mfderiv (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
-  (h.isImmersionOfComplement_complement x).injective_mfderiv hn
+  (h.isImmersionOfComplement_complement x).mfderiv_injective hn
 
 end IsImmersion
 

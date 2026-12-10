@@ -15,16 +15,19 @@ This file defines intervals as multisets.
 ## Main declarations
 
 In a `LocallyFiniteOrder`,
+
 * `Multiset.Icc`: Closed-closed interval as a multiset.
 * `Multiset.Ico`: Closed-open interval as a multiset.
 * `Multiset.Ioc`: Open-closed interval as a multiset.
 * `Multiset.Ioo`: Open-open interval as a multiset.
 
 In a `LocallyFiniteOrderTop`,
+
 * `Multiset.Ici`: Closed-infinite interval as a multiset.
 * `Multiset.Ioi`: Open-infinite interval as a multiset.
 
 In a `LocallyFiniteOrderBot`,
+
 * `Multiset.Iic`: Infinite-open interval as a multiset.
 * `Multiset.Iio`: Infinite-closed interval as a multiset.
 
@@ -34,7 +37,6 @@ Do we really need this file at all? (March 2024)
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 
@@ -231,12 +233,12 @@ theorem Icc_self (a : α) : Icc a a = {a} := by rw [Icc, Finset.Icc_self, Finset
 
 theorem Ico_cons_right (h : a ≤ b) : b ::ₘ Ico a b = Icc a b := by
   classical
-    rw [Ico, ← Finset.insert_val_of_notMem right_notMem_Ico, Finset.Ico_insert_right h]
+    rw [Ico, ← Finset.insert_val_of_notMem right_notMem_Ico, Finset.insert_right_Ico h]
     rfl
 
 theorem Ioo_cons_left (h : a < b) : a ::ₘ Ioo a b = Ico a b := by
   classical
-    rw [Ioo, ← Finset.insert_val_of_notMem left_notMem_Ioo, Finset.Ioo_insert_left h]
+    rw [Ioo, ← Finset.insert_val_of_notMem left_notMem_Ioo, Finset.insert_left_Ioo h]
     rfl
 
 theorem Ico_disjoint_Ico {a b c d : α} (h : b ≤ c) : Disjoint (Ico a b) (Ico c d) :=

@@ -25,13 +25,13 @@ cobounded filter is generally referred to as the *filter at infinity*.
 
 ## Main definitions
 
-- `Bornology α`: a class consisting of `cobounded : Filter α` and a proof that this filter
+* `Bornology α`: a class consisting of `cobounded : Filter α` and a proof that this filter
   contains the `cofinite` filter.
-- `Bornology.IsCobounded`: the predicate that a set is a member of the `cobounded α` filter. For
+* `Bornology.IsCobounded`: the predicate that a set is a member of the `cobounded α` filter. For
   `s : Set α`, one should prefer `Bornology.IsCobounded s` over `s ∈ cobounded α`.
-- `bornology.IsBounded`: the predicate that states a set is bounded (i.e., the complement of a
+* `Bornology.IsBounded`: the predicate that states a set is bounded (i.e., the complement of a
   cobounded set). One should prefer `Bornology.IsBounded s` over `sᶜ ∈ cobounded α`.
-- `BoundedSpace α`: a class extending `Bornology α` with the condition
+* `BoundedSpace α`: a class extending `Bornology α` with the condition
   `Bornology.IsBounded (Set.univ : Set α)`
 
 Although use of `cobounded α` is discouraged for indicating the (co)boundedness of individual sets,
@@ -40,7 +40,6 @@ it is intended for regular use as a filter on `α`.
 
 @[expose] public section
 
-
 open Set Filter
 
 variable {ι α β : Type*}
@@ -48,6 +47,7 @@ variable {ι α β : Type*}
 /-- A **bornology** on a type `α` is a filter of cobounded sets which contains the cofinite filter.
 Such spaces are equivalently specified by their bounded sets, see `Bornology.ofBounded`
 and `Bornology.ext_iff_isBounded` -/
+@[wikidata Q96373820]
 class Bornology (α : Type*) where
   /-- The filter of cobounded sets in a bornology. -/
   cobounded (α) : Filter α
@@ -75,7 +75,7 @@ def Bornology.ofBounded {α : Type*} (B : Set (Set α))
 
 /-- A constructor for bornologies by specifying the bounded sets,
 and showing that they satisfy the appropriate conditions. -/
-@[simps! cobounded, instance_reducible]
+@[instance_reducible]
 def Bornology.ofBounded' {α : Type*} (B : Set (Set α))
     (empty_mem : ∅ ∈ B)
     (subset_mem : ∀ s₁ ∈ B, ∀ s₂ ⊆ s₁, s₂ ∈ B)
@@ -96,6 +96,7 @@ def IsCobounded [Bornology α] (s : Set α) : Prop :=
   s ∈ cobounded α
 
 /-- `IsBounded` is the predicate that `s` is bounded relative to the ambient bornology on `α`. -/
+@[wikidata Q726212]
 def IsBounded [Bornology α] (s : Set α) : Prop :=
   IsCobounded sᶜ
 
@@ -125,8 +126,7 @@ theorem isBounded_empty : IsBounded (∅ : Set α) := by
   exact univ_mem
 
 theorem nonempty_of_not_isBounded (h : ¬IsBounded s) : s.Nonempty := by
-  rw [nonempty_iff_ne_empty]
-  rintro rfl
+  by_contra! rfl
   exact h isBounded_empty
 
 @[simp]
@@ -292,7 +292,7 @@ namespace Bornology
 variable [Bornology α]
 
 theorem isBounded_univ : IsBounded (univ : Set α) ↔ BoundedSpace α :=
-  ⟨fun h => ⟨h⟩, fun h => h.1⟩
+  ⟨fun h => ⟨h⟩, fun h => h.bounded_univ⟩
 
 theorem cobounded_eq_bot_iff : cobounded α = ⊥ ↔ BoundedSpace α := by
   rw [← isBounded_univ, isBounded_def, compl_univ, empty_mem_iff_bot]
