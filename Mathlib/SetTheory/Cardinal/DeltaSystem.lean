@@ -7,8 +7,9 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 
-import Mathlib.Order.Club
 import Mathlib.Order.CompleteLatticeIntervals
+import Mathlib.SetTheory.Cardinal.Cofinality.Club
+import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 # Δ-systems
@@ -90,8 +91,8 @@ theorem DeltaSystemProperty.exists_pairwise_eq (h : DeltaSystemProperty θ κ) {
     ∃ (s : Set ι) (t : Set α), lift.{u} #s = lift.{v} θ ∧ s.Pairwise (f · ∩ f · = t) := by
   rw [lift_le_lift_mk_iff_exists_set] at hι
   rcases hι with ⟨s, hs⟩
-  haveI : Small.{u} s := by rw [small_iff_exists_lift_mk_le]; use θ, hs.le
-  haveI : Small.{u} (⋃ i ∈ s, f i) := by
+  have : Small.{u} s := by rw [small_iff_exists_lift_mk_le]; use θ, hs.le
+  have : Small.{u} (⋃ i ∈ s, f i) := by
     rw [small_iff_exists_lift_mk_le]
     exists θ * κ
     rw [← lift_le.{v}, lift_lift, lift_lift, ← lift_lift.{v, u, w} #_]
@@ -105,7 +106,7 @@ theorem DeltaSystemProperty.exists_pairwise_eq (h : DeltaSystemProperty θ κ) {
       rw [← lift_lt.{_, v}] at hf
       simpa using hf.le
   let g : s → Set (⋃ i ∈ s, f i) := fun i =>
-    Set.range (Set.embeddingOfSubset (f i) _ (subset_biUnion_of_mem i.2))
+    Set.range (Set.embeddingOfSubset (f i) _ (subset_biUnion_of_mem i.property))
   rcases h (Shrink s) (Shrink (⋃ i ∈ s, f i))
     (fun i => equivShrink _ '' g ((equivShrink _).symm i))
     (by rw [← lift_inj.{_, v}, lift_mk_shrink', hs])
@@ -120,8 +121,8 @@ theorem DeltaSystemProperty.exists_pairwise_eq (h : DeltaSystemProperty θ κ) {
   · refine .image (.image (ht.imp fun i j h => ?_))
     simp only [← h, image_inter (Equiv.injective _), Equiv.symm_image_image,
       image_inter Subtype.val_injective, Function.onFun_apply, g]
-    congr <;> ext x
-      <;> simpa [embeddingOfSubset] using fun h => Set.mem_biUnion ((equivShrink s).symm _).2 h
+    simp_rw [← Set.range_comp]
+    congr 1 <;> exact Subtype.range_coe.symm
 
 namespace IsRegular
 
@@ -130,19 +131,18 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hμ
     (hf : ∀ i, #(f i) < Cardinal.lift.{u + 1} κ) :
     ∃ (s : Set (Iio θ.ord)) (t : Set (Iio θ.ord)),
       #s = Cardinal.lift.{u + 1} θ ∧ s.Pairwise (f · ∩ f · = t) := by
-  haveI : Nonempty (Iio θ.ord) := ⟨0, by simp [hθ.pos]⟩
-  haveI : NoMaxOrder (Iio θ.ord) := noMaxOrder_Iio_ord hθ.aleph0_le
-  haveI : Fact (¬ IsMin θ.ord) := ⟨by simp [← pos_iff_ne_zero, hθ.pos]⟩
-  have : ℵ₀ < Order.cof (Iio θ.ord) := by
+  let : Inhabited (Set.Iio θ.ord) := ⟨0, by simp [hθ.pos]⟩
+  have : NoMaxOrder (Iio θ.ord) := noMaxOrder_Iio_ord hθ.aleph0_le
+  have hθ'' : ℵ₀ < Order.cof (Iio θ.ord) := by
     simpa [← lift_ord, ← lift_cof, hθ.cof_ord] using hμ.aleph0_le.trans_lt hμθ
-  have : typeLT (Iio θ.ord) ≤ (Order.cof (Iio θ.ord)).ord := by
-    simp [← lift_ord, ← lift_cof, hθ.cof_ord]
+  have := Cardinal.IsRegular.isRegularCardinalOrder_Iio hθ
   rcases exists_isStationary_preimage_singleton (f := fun i => sSup (Set.Iio i ∩ f i))
-    (by assumption) (by assumption) (hθ.isStationary_setOf_cof_eq hμ hμθ)
+    (ne_of_gt (by assumption)) (hθ.isStationary_setOfPred_cof_eq hμ hμθ)
     (by
       intro i hi
-      simp only [mem_setOf_eq] at hi ⊢
-      rw [← Subtype.coe_lt_coe, Iio.coe_sSup (bddAbove_Iio.mono inter_subset_left)]
+      simp only [mem_ofPred] at hi
+      rw [← Subtype.coe_lt_coe, Set.OrdConnected.coe_sSup_of_bot_mem _ (by simp [hθ.pos])
+        (bddAbove_Iio.mono inter_subset_left)]
       apply Ordinal.sSup_lt_of_lt_cof
       · grw [mk_image_eq Subtype.val_injective, mk_le_mk_of_subset inter_subset_right]
         apply (hf i).trans_le
@@ -150,17 +150,16 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hμ
       · simp +contextual [← Subtype.coe_lt_coe]) with ⟨ξ, hξ⟩
   rcases exists_gt ξ with ⟨ν, hν⟩
   rcases exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof
-    (f := fun i => f i ∩ Iio ν) (by assumption)
-    (hξ.inter_isClub (by assumption)
-      (isClub_almost_fixed_points (f := sSup ∘ f) (by assumption) (by assumption)))
+    (f := fun i => f i ∩ Iio ν) hθ''.ne'
+    (isStationary_inter_of_isClub hθ''.ne' hξ (isClub_almost_fixed_points (f := sSup ∘ f) hθ''.ne'))
     (by
       grw [mk_range_le_powerlt (Cardinal.lift.{u + 1} κ) (Iio ν)]
-      · rw [mk_Iio_Iio_ord_eq, ← lift_aleph0.{u + 1, u}]
+      · rw [mk_Iio_ord, ← lift_aleph0.{u + 1, u}]
         simp only [← lift_max, ← lift_powerlt, Ordinal.cof_Iio, ← lift_cof, lift_lt]
         rw [hθ.cof_ord]
         refine hθ' _ (max_lt ?_ (hμ.aleph0_le.trans_lt hμθ))
         rw [← lt_ord]
-        exact ν.2
+        exact ν.property
       · grind
       · exact fun i => (mk_le_mk_of_subset inter_subset_left).trans_lt (hf _)) with ⟨w, hw⟩
   refine ⟨_, w, hθ.card_eq_of_isStationary hw, ?_⟩
@@ -168,10 +167,10 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hμ
   wlog hij' : i < j generalizing i j
   · rw [inter_comm]
     exact this hj hi hij.symm (lt_of_le_of_ne (le_of_not_gt hij') hij.symm)
-  simp only [mem_setOf_eq, Function.comp_apply, mem_preimage, mem_singleton_iff, mem_inter_iff]
-    at hi hj
-  rcases hi with ⟨-, hi⟩
-  rcases hj with ⟨⟨⟨-, hj'⟩, hj''⟩, hj⟩
+  simp only [mem_image, mem_preimage, mem_singleton_iff, Subtype.exists, mem_inter_iff,
+    mem_ofPred_eq, exists_and_left, exists_prop, exists_eq_right_right] at hi hj
+  rcases hi with ⟨hi, -⟩
+  rcases hj with ⟨hj, ⟨⟨-, hj'⟩, hj''⟩⟩
   nth_rw 1 [← inter_self w, ← hi, ← hj, ← inter_inter_distrib_right,
     inter_eq_self_of_subset_left (t := Iio ν)]
   intro x hx
@@ -183,7 +182,7 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hμ
   apply (hj'' _ hij').trans_le'
   refine le_csSup (bddAbove_Iio_of_lt_cof ?_) hx.1
   grw [hf]
-  simpa [hθ.cof_ord] using hκμ.trans_lt hμθ
+  simpa [hθ.cof_ord] using hκμ.trans hμθ.le
 
 /-- **Δ-system lemma**: `Δ(θ, κ)` holds for any regular cardinal `θ` and infinite cardinal `κ < θ`
 such that `∀ c < θ, c ^< κ < θ`. -/
@@ -199,16 +198,16 @@ theorem deltaSystemProperty_of_powerlt_lt (hκθ : κ < θ) (hκ : ℵ₀ ≤ κ
       exact power_le_powerlt _ hκ'
     · exact ⟨κ, le_rfl, hκθ, hκ, hκ'.ge⟩
   rcases this with ⟨μ, hμ, hμ', hμ''⟩
-  haveI : Nonempty ι := by simp [← mk_ne_zero_iff, hι, ← pos_iff_ne_zero, hθ.pos]
+  have : Nonempty ι := by simp [← mk_ne_zero_iff, hι, ← pos_iff_ne_zero, hθ.pos]
   have : #(⋃ i, f i) ≤ θ := by
     refine mk_iUnion_le_sum_mk.trans <| (sum_le_mk_mul_iSup _).trans <|
       (mul_le_mul_right (ciSup_mono bddAbove_of_small fun i => (hf i).le) _).trans ?_
     rw [ciSup_const, mul_eq_left (hκ.trans hκθ.le |>.trans hι.ge) (hκθ.le.trans hι.ge)
       (aleph0_pos.trans_le hκ).ne', hι]
-  rw [← card_ord θ, ← Cardinal.lift_le, ← mk_Iio_ordinal, ← Cardinal.lift_id #(Iio θ.ord),
+  rw [← card_ord θ, ← Cardinal.lift_le, ← cardinalMk_Iio, ← Cardinal.lift_id #(Iio θ.ord),
     Cardinal.lift_mk_le.{u + 1}] at this
   rcases this with ⟨g⟩
-  rw [← Cardinal.lift_inj.{u, u + 1}, ← card_ord θ, ← mk_Iio_ordinal,
+  rw [← Cardinal.lift_inj.{u, u + 1}, ← card_ord θ, ← cardinalMk_Iio,
     ← Cardinal.lift_id #(Iio θ.ord), Cardinal.lift_mk_eq.{u, u + 1, u + 1}] at hι
   rcases hι with ⟨e⟩
   rcases deltaSystemProperty_aux
@@ -222,9 +221,12 @@ theorem deltaSystemProperty_of_powerlt_lt (hκθ : κ < θ) (hκ : ℵ₀ ≤ κ
     simp [hs]
   · refine .image (ht.imp fun i j h => ?_)
     simp only [← h, preimage_inter, image_inter Subtype.val_injective, Function.onFun_apply]
-    congr <;> ext i <;> simp only [embeddingOfSubset, mem_image, mem_preimage, mem_range,
-      Function.Embedding.trans_apply, Function.Embedding.coeFn_mk, EmbeddingLike.apply_eq_iff_eq,
-      Subtype.exists] <;> grind
+    congr <;> ext i
+      <;> simp only [Function.Embedding.coe_trans, mem_image, mem_preimage, mem_range,
+        Function.comp_apply, EmbeddingLike.apply_eq_iff_eq, Subtype.exists, mem_iUnion,
+        exists_and_right, exists_eq_right]
+      <;> simp_rw [← Subtype.coe_inj]
+      <;> grind [embeddingOfSubset_apply_coe]
 
 /-- `Δ(θ, ℵ₀)` holds for any uncountable regular cardinal `θ`. -/
 theorem deltaSystemProperty_aleph0 (hθ : θ.IsRegular) (hθ' : θ ≠ ℵ₀) :

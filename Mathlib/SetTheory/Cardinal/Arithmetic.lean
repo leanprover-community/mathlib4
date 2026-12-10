@@ -844,17 +844,17 @@ theorem mk_bounded_subset_le {α : Type u} (s : Set α) (c : Cardinal.{u}) :
 
 theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
     #{t : Set α // #t < c} ≤ max #α ℵ₀ ^< c := by
-  trans #(⋃ i : Set.Iio c.ord, {t : Set α | #t ≤ i.1.card})
-  · rw [← coe_setOf]
+  trans #(⋃ i : Iio c.ord, {t : Set α | #t ≤ i.val.card})
+  · rw [← coe_ofPred]
     apply mk_le_mk_of_subset
     intro t ht
-    simp only [Set.mem_setOf, Set.mem_iUnion] at ht ⊢
+    simp only [mem_ofPred, mem_iUnion] at ht ⊢
     exists ⟨(#t).ord, by simpa⟩
     simp
   · rw [← mul_powerlt_eq (le_max_right _ _), ← lift_le.{u + 1}]
     apply mk_iUnion_le_sum_mk_lift.trans
     apply (sum_le_lift_mk_mul_iSup_lift _).trans
-    simp only [mk_Iio_ordinal, card_ord, lift_lift, coe_setOf]
+    simp only [Ordinal.cardinalMk_Iio, card_ord, lift_lift, coe_ofPred]
     rw [← lift_iSup bddAbove_of_small, ← lift_mul, lift_le]
     apply mul_le_mul_right
     refine ciSup_le' fun ⟨i, hi⟩ => ?_
@@ -865,7 +865,7 @@ theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
 theorem mk_bounded_subset_le_powerlt {α : Type u} (s : Set α) (c : Cardinal.{u}) :
     #{ t : Set α // t ⊆ s ∧ #t < c } ≤ max #s ℵ₀ ^< c := by
   apply (mk_bounded_set_le_powerlt s c).trans'
-  refine ⟨Embedding.codRestrict _ ⟨fun t => (↑) ⁻¹' t.1, ?_⟩ ?_⟩
+  refine ⟨.codRestrict {t : Set s | #t < c} ⟨fun t => (↑) ⁻¹' t.val, ?_⟩ ?_⟩
   · rintro ⟨t, ht1, ht2⟩ ⟨t', h1t', h2t'⟩ h
     apply Subtype.ext
     dsimp only at h ⊢
@@ -876,7 +876,7 @@ theorem mk_bounded_subset_le_powerlt {α : Type u} (s : Set α) (c : Cardinal.{u
 theorem mk_range_le_powerlt {ι α} {f : ι → Set α} (c : Cardinal.{u}) (s : Set α)
     (hf : ∀ i, f i ⊆ s) (hf' : ∀ i, #(f i) < c) : #(range f) ≤ max #s ℵ₀ ^< c := by
   apply (mk_bounded_subset_le_powerlt s c).trans'
-  rw [← coe_setOf]
+  rw [← coe_ofPred]
   apply mk_le_mk_of_subset
   grind
 
@@ -947,7 +947,7 @@ theorem mk_compl_eq_mk_compl_finite_same {α : Type u} [Finite α] {s t : Set α
     #(sᶜ : Set α) = #(tᶜ : Set α) :=
   mk_compl_eq_mk_compl_finite.{u} rfl h
 
-end diff_compl
+end compl
 
 /-! ### Extending an injection to an equiv -/
 section extend

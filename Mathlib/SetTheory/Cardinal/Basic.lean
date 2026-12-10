@@ -723,9 +723,9 @@ theorem mk_image_embedding (f : α ↪ β) (s : Set α) : #(f '' s) = #s := by
 theorem lift_le_lift_mk_iff_exists_set {c : Cardinal.{u}} {α : Type v} :
     lift.{v} c ≤ lift.{u} #α ↔ ∃ p : Set α, lift.{u} #p = lift.{v} c := by
   rw [← mk_uLift, le_mk_iff_exists_set]
-  apply (Equiv.Set.congr Equiv.ulift).exists_congr'
+  apply (Equiv.setCongr Equiv.ulift).exists_congr'
   intro s
-  rw [Equiv.Set.congr_symm_apply, ← lift_id'.{v} #(_ '' _),
+  rw [Equiv.setCongr_symm_apply, ← lift_id'.{v} #(_ '' _),
     mk_image_eq_lift _ s (Equiv.ulift.symm.injective), lift_umax.{v, u}]
 
 theorem small_iff_exists_lift_mk_le {α : Type u} :
@@ -1068,9 +1068,9 @@ theorem powerlt_one {a : Cardinal} (h : a ≠ 0) : a ^< 1 = 1 := by
   conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
 
 theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
-  rcases (zero_le b).eq_or_lt with rfl | hb
+  rcases (zero_le (a := b)).eq_or_lt with rfl | hb
   · simp
-  rcases (zero_le a).eq_or_lt with rfl | ha
+  rcases (zero_le (a := a)).eq_or_lt with rfl | ha
   · simp [hb.ne', zero_powerlt hb.ne']
   · simp only [hb.ne', iff_false, ← pos_iff_ne_zero]
     rw [← Cardinal.one_le_iff_pos] at hb ⊢
@@ -1083,10 +1083,10 @@ theorem lift_powerlt (a b : Cardinal.{u}) : lift.{v} (a ^< b) = lift.{v} a ^< li
   apply le_antisymm
   · refine ciSup_le' fun c => ?_
     rw [lift_power]
-    exact power_le_powerlt _ (lift_lt.2 c.2)
+    exact power_le_powerlt _ (lift_lt.2 c.property)
   · simp_rw [powerlt_le, lt_lift_iff]
     rintro _ ⟨c, hc, rfl⟩
-    haveI := Small.trans_univLE.{u, max u v} (Iio b)
+    have := Small.trans_univLE.{u, max u v} (Iio b)
     refine le_ciSup_of_le bddAbove_of_small ⟨c, hc⟩ ?_
     simp
 
