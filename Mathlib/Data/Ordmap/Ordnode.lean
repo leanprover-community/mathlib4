@@ -66,13 +66,11 @@ ordered map, ordered set, data structure
 
 universe u
 
-/--
-An `Ordnode α` is a finite set of values, represented as a tree.
+/-- An `Ordnode α` is a finite set of values, represented as a tree.
   The operations on this type maintain that the tree is balanced
   and correctly stores subtree sizes at each level.
 
-This is a copy of `BinaryTree` with a cached `size` field for `BinaryTree.numNodes`.
--/
+This is a copy of `BinaryTree` with a cached `size` field for `BinaryTree.numNodes`. -/
 inductive Ordnode (α : Type u) : Type u
   | nil : Ordnode α
   | node (size : ℕ) (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α
@@ -88,40 +86,34 @@ instance : EmptyCollection (Ordnode α) :=
 instance : Inhabited (Ordnode α) :=
   ⟨nil⟩
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
 The maximal relative difference between the sizes of
 two trees, it corresponds with the `w` in Adams' paper.
 
 According to the Haskell comment, only `(delta, ratio)` settings
 of `(3, 2)` and `(4, 2)` will work, and the proofs in
-`Ordset.lean` assume `delta := 3` and `ratio := 2`.
--/
+`Ordset.lean` assume `delta := 3` and `ratio := 2`. -/
 @[inline]
 def delta :=
   3
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
 The ratio between an outer and inner sibling of the
 heavier subtree in an unbalanced setting. It determines
 whether a double or single rotation should be performed
 to restore balance. It is corresponds with the inverse
-of `α` in Adam's article.
--/
+of `α` in Adam's article. -/
 @[inline]
 def ratio :=
   2
 
-/--
-O(1). Construct a singleton set containing value `a`.
+/-- O(1). Construct a singleton set containing value `a`.
 
 ```
 singleton 3 = {3}
-```
--/
+``` -/
 @[inline]
 protected def singleton (a : α) : Ordnode α :=
   node 1 nil a nil
@@ -162,23 +154,19 @@ def empty : Ordnode α → Bool
   | nil => true
   | node _ _ _ _ => false
 
-/--
-**Internal use only**, because it violates the BST property on the original order.
+/-- **Internal use only**, because it violates the BST property on the original order.
 
 O(n). The dual of a tree is a tree with its left and right sides reversed throughout.
 The dual of a valid BST is valid under the dual order. This is convenient for exploiting
-symmetries in the algorithms.
--/
+symmetries in the algorithms. -/
 @[simp]
 def dual : Ordnode α → Ordnode α
   | nil => nil
   | node s l x r => node s (dual r) x (dual l)
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
-O(1). Construct a node with the correct size information, without rebalancing.
--/
+O(1). Construct a node with the correct size information, without rebalancing. -/
 @[inline, reducible]
 def node' (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α :=
   node (size l + size r + 1) l x r
@@ -225,12 +213,10 @@ instance {α} [Repr α] : Repr (Ordnode α) :=
   ⟨repr⟩
 
 -- Note: The function has been written with tactics to avoid extra junk
-/--
-**Internal use only**
+/-- **Internal use only**
 
 O(1). Rebalance a tree which was previously balanced but has had its left
-side grow by 1, or its right side shrink by 1.
--/
+side grow by 1, or its right side shrink by 1. -/
 def balanceL (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
   rcases id r with _ | rs
   · rcases id l with _ | ⟨ls, ll, lx, lr⟩
@@ -261,12 +247,10 @@ def balanceL (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
           node (ls + rs + 1) (node (lls + size lrl + 1) ll lx lrl) lrx
             (node (size lrr + rs + 1) lrr x r)
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
 O(1). Rebalance a tree which was previously balanced but has had its right
-side grow by 1, or its left side shrink by 1.
--/
+side grow by 1, or its left side shrink by 1. -/
 def balanceR (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
   rcases id l with _ | ls
   · rcases id r with _ | ⟨rs, rl, rx, rr⟩
@@ -297,12 +281,10 @@ def balanceR (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
           node (ls + rs + 1) (node (ls + size rll + 1) l x rll) rlx
             (node (size rlr + rrs + 1) rlr rx rr)
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
 O(1). Rebalance a tree which was previously balanced but has had one side change
-by at most 1.
--/
+by at most 1. -/
 def balance (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
   rcases id l with _ | ⟨ls, ll, lx, lr⟩
   · rcases id r with _ | ⟨rs, rl, rx, rr⟩
@@ -430,139 +412,116 @@ Amem (0, 1) {(0, 0), (1, 2)} = true
 ```
 
 The `∈` relation is equivalent to `Amem` as long as the `Ordnode` is well formed,
-and should always be used instead of `Amem`.
--/
+and should always be used instead of `Amem`. -/
 def Amem [LE α] (x : α) : Ordnode α → Prop :=
   Any fun y => x ≤ y ∧ y ≤ x
 
 instance Amem.decidable [LE α] [DecidableLE α] (x : α) (t : Ordnode α) : Decidable (Amem x t) :=
   inferInstanceAs <| Decidable (Any _ t)
 
-/--
-O(log n). Return the minimum element of the tree, or the provided default value.
+/-- O(log n). Return the minimum element of the tree, or the provided default value.
 
 ```
 findMin' 37 {1, 2, 3} = 1
 findMin' 37 ∅ = 37
-```
--/
+``` -/
 def findMin' : Ordnode α → α → α
   | nil, x => x
   | node _ l x _, _ => findMin' l x
 
-/--
-O(log n). Return the minimum element of the tree, if it exists.
+/-- O(log n). Return the minimum element of the tree, if it exists.
 
 ```
 findMin {1, 2, 3} = some 1
 findMin ∅ = none
-```
--/
+``` -/
 def findMin : Ordnode α → Option α
   | nil => none
   | node _ l x _ => some (findMin' l x)
 
-/--
-O(log n). Return the maximum element of the tree, or the provided default value.
+/-- O(log n). Return the maximum element of the tree, or the provided default value.
 
 ```
 findMax' 37 {1, 2, 3} = 3
 findMax' 37 ∅ = 37
-```
--/
+``` -/
 def findMax' : α → Ordnode α → α
   | x, nil => x
   | _, node _ _ x r => findMax' x r
 
-/--
-O(log n). Return the maximum element of the tree, if it exists.
+/-- O(log n). Return the maximum element of the tree, if it exists.
 
 ```
 findMax {1, 2, 3} = some 3
 findMax ∅ = none
-```
--/
+``` -/
 def findMax : Ordnode α → Option α
   | nil => none
   | node _ _ x r => some (findMax' x r)
 
-/--
-O(log n). Remove the minimum element from the tree, or do nothing if it is already empty.
+/-- O(log n). Remove the minimum element from the tree, or do nothing if it is already empty.
 
 ```
 eraseMin {1, 2, 3} = {2, 3}
 eraseMin ∅ = ∅
-```
--/
+``` -/
 def eraseMin : Ordnode α → Ordnode α
   | nil => nil
   | node _ nil _ r => r
   | node _ (node sz l' y r') x r => balanceR (eraseMin (node sz l' y r')) x r
 
-/--
-O(log n). Remove the maximum element from the tree, or do nothing if it is already empty.
+/-- O(log n). Remove the maximum element from the tree, or do nothing if it is already empty.
 
 ```
 eraseMax {1, 2, 3} = {1, 2}
 eraseMax ∅ = ∅
-```
--/
+``` -/
 def eraseMax : Ordnode α → Ordnode α
   | nil => nil
   | node _ l _ nil => l
   | node _ l x (node sz l' y r') => balanceL l x (eraseMax (node sz l' y r'))
 
-/--
-**Internal use only**, because it requires a balancing constraint on the inputs.
+/-- **Internal use only**, because it requires a balancing constraint on the inputs.
 
-O(log n). Extract and remove the minimum element from a nonempty tree.
--/
+O(log n). Extract and remove the minimum element from a nonempty tree. -/
 def splitMin' : Ordnode α → α → Ordnode α → α × Ordnode α
   | nil, x, r => (x, r)
   | node _ ll lx lr, x, r =>
     let (xm, l') := splitMin' ll lx lr
     (xm, balanceR l' x r)
 
-/--
-O(log n). Extract and remove the minimum element from the tree, if it exists.
+/-- O(log n). Extract and remove the minimum element from the tree, if it exists.
 
 ```
 split_min {1, 2, 3} = some (1, {2, 3})
 split_min ∅ = none
-```
--/
+``` -/
 def splitMin : Ordnode α → Option (α × Ordnode α)
   | nil => none
   | node _ l x r => splitMin' l x r
 
-/--
-**Internal use only**, because it requires a balancing constraint on the inputs.
+/-- **Internal use only**, because it requires a balancing constraint on the inputs.
 
-O(log n). Extract and remove the maximum element from a nonempty tree.
--/
+O(log n). Extract and remove the maximum element from a nonempty tree. -/
 def splitMax' : Ordnode α → α → Ordnode α → Ordnode α × α
   | l, x, nil => (l, x)
   | l, x, node _ rl rx rr =>
     let (r', xm) := splitMax' rl rx rr
     (balanceL l x r', xm)
 
-/--
-O(log n). Extract and remove the maximum element from the tree, if it exists.
+/-- O(log n). Extract and remove the maximum element from the tree, if it exists.
 
 ```
 split_max {1, 2, 3} = some ({1, 2}, 3)
 split_max ∅ = none
-```
--/
+``` -/
 def splitMax : Ordnode α → Option (Ordnode α × α)
   | nil => none
   | node _ x l r => splitMax' x l r
 
-/--
-**Internal use only**
+/-- **Internal use only**
 
-O(log(m + n)). Concatenate two trees that are balanced and ordered with respect to each other.
--/
+O(log(m + n)). Concatenate two trees that are balanced and ordered with respect to each other. -/
 def glue : Ordnode α → Ordnode α → Ordnode α
   | nil, r => r
   | l@(node _ _ _ _), nil => l
@@ -748,8 +707,7 @@ instance [Std.ToFormat α] : Std.ToFormat (Ordnode α) where
 ```
 Equiv {1, 2, 4} {2, 1, 1, 4} = true
 Equiv {1, 2, 4} {1, 2, 3} = false
-```
--/
+``` -/
 def Equiv (t₁ t₂ : Ordnode α) : Prop :=
   t₁.size = t₂.size ∧ t₁.toList = t₂.toList
 
@@ -760,8 +718,7 @@ instance [DecidableEq α] : DecidableRel (@Equiv α) := fun x y =>
 
 ```
 powerset {1, 2, 3} = {∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}}
-```
--/
+``` -/
 def powerset (t : Ordnode α) : Ordnode (Ordnode α) :=
   insertMin nil <| foldr (fun x ts => glue (insertMin (ι x) (map (insertMin x) ts)) ts) t nil
 
@@ -769,8 +726,7 @@ def powerset (t : Ordnode α) : Ordnode (Ordnode α) :=
 
 ```
 prod {1, 2} {2, 3} = {(1, 2), (1, 3), (2, 2), (2, 3)}
-```
--/
+``` -/
 protected def prod {β} (t₁ : Ordnode α) (t₂ : Ordnode β) : Ordnode (α × β) :=
   fold nil (fun s₁ a s₂ => merge s₁ <| merge (map (Prod.mk a) t₂) s₂) t₁
 
@@ -779,8 +735,7 @@ protected def prod {β} (t₁ : Ordnode α) (t₂ : Ordnode β) : Ordnode (α ×
 
 ```
 copair {1, 2} {2, 3} = {inl 1, inl 2, inr 2, inr 3}
-```
--/
+``` -/
 protected def copair {β} (t₁ : Ordnode α) (t₂ : Ordnode β) : Ordnode (α ⊕ β) :=
   merge (map Sum.inl t₁) (map Sum.inr t₂)
 
@@ -789,8 +744,7 @@ that the function is defined on all members of the set.
 
 ```
 pmap (fin.mk : ∀ n, n < 4 → fin 4) {1, 2} H = {(1 : fin 4), (2 : fin 4)}
-```
--/
+``` -/
 def pmap {P : α → Prop} {β} (f : ∀ a, P a → β) : ∀ t : Ordnode α, All P t → Ordnode β
   | nil, _ => nil
   | node s l x r, ⟨hl, hx, hr⟩ => node s (pmap f l hl) (f x hx) (pmap f r hr)
@@ -800,8 +754,7 @@ P to these elements inside the set, producing a set in the subtype.
 
 ```
 attach' (fun x ↦ x < 4) {1, 2} H = ({1, 2} : Ordnode {x // x<4})
-```
--/
+``` -/
 def attach' {P : α → Prop} : ∀ t, All P t → Ordnode { a // P a } :=
   pmap Subtype.mk
 
@@ -810,8 +763,7 @@ def attach' {P : α → Prop} : ∀ t, All P t → Ordnode { a // P a } :=
 ```
 nth {a, b, c, d} 2 = some c
 nth {a, b, c, d} 5 = none
-```
--/
+``` -/
 def nth : Ordnode α → ℕ → Option α
   | nil, _ => none
   | node _ l x r, i =>
@@ -1446,8 +1398,7 @@ def disjoint : Ordnode α → Ordnode α → Bool
     let (lt, found, gt) := split3 x t
     found.isNone && disjoint l lt && disjoint r gt
 
-/--
-O(m * log(|m ∪ n| + 1)), m ≤ n. The union of two sets, preferring members of
+/-- O(m * log(|m ∪ n| + 1)), m ≤ n. The union of two sets, preferring members of
   `t₁` over those of `t₂` when equivalent elements are encountered.
 
 ```
@@ -1472,14 +1423,12 @@ def union : Ordnode α → Ordnode α → Ordnode α
         let (l₂', r₂') := split x₁ t₂
         link (union l₁ l₂') x₁ (union r₁ r₂')
 
-/--
-O(m * log(|m ∪ n| + 1)), m ≤ n. Difference of two sets.
+/-- O(m * log(|m ∪ n| + 1)), m ≤ n. Difference of two sets.
 
 ```
 diff {1, 2} {2, 3} = {1}
 diff {1, 2, 3} {2} = {1, 3}
-```
--/
+``` -/
 def diff : Ordnode α → Ordnode α → Ordnode α
   | t₁, nil => t₁
   | t₁, t₂@(node _ l₂ x r₂) =>
@@ -1489,15 +1438,13 @@ def diff : Ordnode α → Ordnode α → Ordnode α
       let r₁₂ := diff r₁ r₂
       if size l₁₂ + size r₁₂ = size t₁ then t₁ else merge l₁₂ r₁₂
 
-/--
-O(m * log(|m ∪ n| + 1)), m ≤ n. Intersection of two sets, preferring members of
+/-- O(m * log(|m ∪ n| + 1)), m ≤ n. Intersection of two sets, preferring members of
 `t₁` over those of `t₂` when equivalent elements are encountered.
 
 ```
 inter {1, 2} {2, 3} = {2}
 inter {1, 3} {2} = ∅
-```
--/
+``` -/
 def inter : Ordnode α → Ordnode α → Ordnode α
   | nil, _ => nil
   | t₁@(node _ l₁ x r₁), t₂ =>
@@ -1507,8 +1454,7 @@ def inter : Ordnode α → Ordnode α → Ordnode α
       let r₁₂ := inter r₁ r₂
       cond y.isSome (link l₁₂ x r₁₂) (merge l₁₂ r₁₂)
 
-/--
-O(n * log n). Build a set from a list, preferring elements that appear earlier in the list
+/-- O(n * log n). Build a set from a list, preferring elements that appear earlier in the list
 in the case of equivalent elements.
 
 ```
@@ -1520,34 +1466,29 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 
 ```
 ofList [(1, 1), (0, 1), (1, 2)] = {(0, 1), (1, 1)}
-```
--/
+``` -/
 def ofList (l : List α) : Ordnode α :=
   l.foldr insert nil
 
-/--
-O(n * log n). Adaptively chooses between the linear and log-linear algorithm depending
+/-- O(n * log n). Adaptively chooses between the linear and log-linear algorithm depending
   on whether the input list is already sorted.
 
 ```
 ofList' [1, 2, 3] = {1, 2, 3}
 ofList' [2, 1, 1, 3] = {1, 2, 3}
-```
--/
+``` -/
 def ofList' : List α → Ordnode α
   | [] => nil
   | l@(_ :: _) => if List.IsChain (fun a b => ¬b ≤ a) l then ofAscList l else ofList l
 
-/--
-O(n * log n). Map a function on a set. Unlike `map` this has no requirements on
+/-- O(n * log n). Map a function on a set. Unlike `map` this has no requirements on
 `f`, and the resulting set may be smaller than the input if `f` is noninjective.
 Equivalent elements are selected with a preference for smaller source elements.
 
 ```
 image (fun x ↦ x + 2) {1, 2, 4} = {3, 4, 6}
 image (fun x : ℕ ↦ x - 2) {1, 2, 4} = {0, 2}
-```
--/
+``` -/
 def image {α β} [LE β] [DecidableLE β] (f : α → β) (t : Ordnode α) : Ordnode β :=
   ofList (t.toList.map f)
 
