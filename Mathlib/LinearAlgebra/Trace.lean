@@ -334,7 +334,7 @@ theorem trace_linearEquivConj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) :
     trace R N (e.conj f) = trace R M f := by
   classical
   by_cases hM : ∃ s : Finset M, Nonempty (Basis s R M)
-  · let b := hM.choose_spec.some
+  · obtain ⟨s, ⟨b⟩⟩ := hM
     have := Module.Finite.of_basis b
     have := (Module.free_def R M).mpr ⟨_, ⟨b⟩⟩
     have := Module.Finite.of_basis (b.map e)
