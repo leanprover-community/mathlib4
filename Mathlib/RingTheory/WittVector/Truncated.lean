@@ -40,7 +40,7 @@ open Function (Injective Surjective)
 
 noncomputable section
 
-variable {p : ℕ} (n : ℕ) (R : Type*)
+variable {p : ℕ} [Fact p.Prime] (n : ℕ) (R : Type*)
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
@@ -57,10 +57,11 @@ and under this assumption we construct a ring structure on `TruncatedWittVector 
 equal as types but will have different ring operations.)
 -/
 @[nolint unusedArguments]
-def TruncatedWittVector (_ : ℕ) (n : ℕ) (R : Type*) :=
+def TruncatedWittVector (p : ℕ) [Fact p.Prime] (n : ℕ) (R : Type*) :=
   Fin n → R
 
-instance (p n : ℕ) (R : Type*) [Inhabited R] : Inhabited (TruncatedWittVector p n R) :=
+instance (p n : ℕ) [Fact p.Prime] (R : Type*) [Inhabited R] :
+    Inhabited (TruncatedWittVector p n R) :=
   ⟨fun _ => default⟩
 
 variable {n R}
@@ -100,7 +101,7 @@ def out (x : TruncatedWittVector p n R) : 𝕎 R :=
 theorem coeff_out (x : TruncatedWittVector p n R) (i : Fin n) : x.out.coeff i = x.coeff i := by
   rw [out]; dsimp only; rw [dite_eq_left i.is_lt, Fin.eta]
 
-theorem out_injective : Injective (@out p n R _) := by
+theorem out_injective : Injective (@out p _ n R _) := by
   intro x y h
   ext i
   rw [WittVector.ext_iff] at h
@@ -150,7 +151,6 @@ theorem truncateFun_out (x : TruncatedWittVector p n R) : x.out.truncateFun n = 
 open WittVector
 
 variable (p n R)
-variable [Fact p.Prime]
 
 instance : Zero (TruncatedWittVector p n R) :=
   ⟨truncateFun n 0⟩
@@ -212,10 +212,8 @@ namespace WittVector
 variable (p n R)
 variable [CommRing R]
 
-theorem truncateFun_surjective : Surjective (@truncateFun p n R) :=
+theorem truncateFun_surjective : Surjective (@truncateFun p _ n R) :=
   Function.RightInverse.surjective TruncatedWittVector.truncateFun_out
-
-variable [Fact p.Prime]
 
 @[simp]
 theorem truncateFun_zero : truncateFun n (0 : 𝕎 R) = 0 := rfl
@@ -263,7 +261,6 @@ open WittVector
 
 variable (p n R)
 variable [CommRing R]
-variable [Fact p.Prime]
 
 instance instCommRing : CommRing (TruncatedWittVector p n R) :=
   (truncateFun_surjective p n R).commRing _ (truncateFun_zero p n R) (truncateFun_one p n R)
@@ -279,7 +276,6 @@ open TruncatedWittVector
 
 variable (n)
 variable [CommRing R]
-variable [Fact p.Prime]
 
 /-- `truncate n` is a ring homomorphism that truncates `x` to its first `n` entries
 to obtain a `TruncatedWittVector`, which has the same base `p` as `x`. -/
@@ -324,7 +320,6 @@ namespace TruncatedWittVector
 variable [CommRing R]
 
 section
-variable [Fact p.Prime]
 
 /-- A ring homomorphism that truncates a truncated Witt vector of length `m` to
 a truncated Witt vector of length `n`, for `n ≤ m`.
@@ -385,8 +380,6 @@ theorem card {R : Type*} [Fintype R] :
 
 end Fintype
 
-variable [Fact p.Prime]
-
 theorem iInf_ker_truncate : ⨅ i : ℕ, RingHom.ker (WittVector.truncate (p := p) (R := R) i) = ⊥ := by
   rw [Submodule.eq_bot_iff]
   intro x hx
@@ -403,7 +396,6 @@ open TruncatedWittVector hiding truncate coeff
 section lift
 
 variable [CommRing R]
-variable [Fact p.Prime]
 variable {S : Type*} [Semiring S]
 variable (f : ∀ k : ℕ, S →+* TruncatedWittVector p k R)
 variable
