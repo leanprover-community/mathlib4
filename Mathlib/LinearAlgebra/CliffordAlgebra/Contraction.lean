@@ -343,10 +343,12 @@ theorem changeFormEquiv_symm :
 
 variable (Q)
 
-/-- The module isomorphism to the exterior algebra.
+/--
+The module isomorphism to the exterior algebra.
 
 Note that this holds more generally when `Q` is divisible by two, rather than only when `1` is
-divisible by two; but that would be more awkward to use. -/
+divisible by two; but that would be more awkward to use.
+-/
 @[simp]
 def equivExterior [Invertible (2 : R)] : CliffordAlgebra Q ≃ₗ[R] ExteriorAlgebra R M :=
   changeFormEquiv changeForm.associated_neg_proof

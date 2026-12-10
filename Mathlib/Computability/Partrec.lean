@@ -20,9 +20,9 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## Main definitions
 
-- `Nat.Partrec f`: `f` is partial recursive, for functions `f : ℕ →. ℕ`
-- `Partrec f`: `f` is partial recursive, for partial functions between `Primcodable` types
-- `Computable f`: `f` is partial recursive, for total functions between `Primcodable` types
+* `Nat.Partrec f`: `f` is partial recursive, for functions `f : ℕ →. ℕ`
+* `Partrec f`: `f` is partial recursive, for partial functions between `Primcodable` types
+* `Computable f`: `f` is partial recursive, for total functions between `Primcodable` types
 
 ## References
 

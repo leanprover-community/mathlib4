@@ -623,9 +623,11 @@ section ApplyAction
 
 variable [ContinuousAdd M₁]
 
-/-- The tautological action by `M₁ →L[R₁] M₁` on `M`.
+/--
+The tautological action by `M₁ →L[R₁] M₁` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (M₁ →L[R₁] M₁) M₁ :=
   Module.compHom _ toLinearMapRingHom
 

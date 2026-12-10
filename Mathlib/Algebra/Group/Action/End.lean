@@ -116,9 +116,11 @@ instance applyMulAction : MulAction (MulAut M) M where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- The tautological action by `MulAut M` on `M`.
+/--
+The tautological action by `MulAut M` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 @[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
   smul_one := map_one
@@ -206,17 +208,21 @@ end AddGroup
 section MulDistribMulAction
 variable (M) [Group G] [Monoid M] [MulDistribMulAction G M]
 
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPerm`. -/
+This is a stronger version of `MulAction.toPerm`.
+-/
 @[simps +simpRhs]
 def MulDistribMulAction.toMulEquiv (x : G) : M ≃* M :=
   { MulDistribMulAction.toMonoidHom M x, MulAction.toPermHom G M x with }
 
 variable (G) in
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPermHom`. -/
+This is a stronger version of `MulAction.toPermHom`.
+-/
 @[simps]
 def MulDistribMulAction.toMulAut : G →* MulAut M where
   toFun := MulDistribMulAction.toMulEquiv M

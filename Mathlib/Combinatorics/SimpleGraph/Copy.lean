@@ -83,7 +83,7 @@ We capture this concept by injective graph homomorphisms.
 
 section Copy
 
-/-- The type of copies as a subtype of *injective* homomorphisms. -/
+/-- The type of copies as a subtype of _injective_ homomorphisms. -/
 structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
   /-- A copy gives rise to a homomorphism. -/
   toHom : H →g G
@@ -236,9 +236,11 @@ We denote "`G` is contained in `H`" by `G ⊑ H` (`\squb`).
 
 section IsContained
 
-/-- The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
+/--
+The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
 
-This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`. -/
+This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`.
+-/
 abbrev IsContained (H : SimpleGraph W) (G : SimpleGraph V) := Nonempty (Copy H G)
 
 @[inherit_doc] scoped infixl:50 " ⊑ " => SimpleGraph.IsContained
