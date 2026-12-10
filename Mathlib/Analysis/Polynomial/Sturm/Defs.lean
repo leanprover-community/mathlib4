@@ -6,9 +6,9 @@ Authors: Kim Morrison
 
 module
 
-public import Mathlib.Data.List.SignVariations
-public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Data.List.SignVariations
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!

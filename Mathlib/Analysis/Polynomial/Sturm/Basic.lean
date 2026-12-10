@@ -6,9 +6,11 @@ Authors: Kim Morrison
 
 module
 
-public import Mathlib.Analysis.Polynomial.Sturm.Defs
+public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Polynomial.Order
-public import Mathlib.Topology.Instances.Sign.Connected
+public import Mathlib.Analysis.Polynomial.Sturm.Defs
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Instances.Sign
 
 /-!
 # Sturm's theorem
@@ -452,7 +454,7 @@ theorem IsSturmChain.sturm_Ioc (hchain : IsSturmChain p chain) (hnod : p.roots.N
                   ⟨p, hchain.head_mem, (Polynomial.mem_roots hchain.ne_zero).mp hx⟩)
       rw [heqv, hroots0]; simp
     · -- Peel off the largest break point `z` in `(a, b]`.
-      have hFne : F.Nonempty := Finset.nonempty_iff_ne_empty.mpr hemp
+      have hFne : F.Nonempty := Finset.ne_empty_iff_nonempty.mp hemp
       let z := F.max' hFne
       have hzmem : z ∈ F := F.max'_mem hFne
       have hzmax : ∀ x ∈ F, x ≤ z := fun x hx => F.le_max' x hx

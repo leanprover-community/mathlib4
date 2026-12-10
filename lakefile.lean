@@ -140,7 +140,7 @@ target cacheDeps pkg : Unit := do
   for name in #[`HexRealRoots.Chain, `HexPoly.Euclid.DivGcd, `HexPolyZ.IntegerPolynomial] do
     let some mod ← findModule? name
       | error s!"module {name} not found"
-    job := job.mix (← mod.leanArts.fetch)
+    job := job.mix (← mod.elabArts.fetch)
   return job
 
 /-- `lake exe cache get` retrieves precompiled `.olean` files from a central server. -/

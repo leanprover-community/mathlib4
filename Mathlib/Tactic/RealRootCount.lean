@@ -6,14 +6,14 @@ Authors: Kim Morrison
 
 module
 
+public meta import HexPoly.Euclid.DivGcd
+public meta import HexRealRoots.Chain
+public meta import Mathlib.Data.List.SignVariations
+public meta import Mathlib.Tactic.HexPolyZ.Parse
 public import Mathlib.Analysis.Polynomial.Sturm.Certificate
 public import Mathlib.Tactic.ComputeDegree
-public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.HexPolyZ.Parse
-public meta import Mathlib.Tactic.HexPolyZ.Parse
-public meta import Mathlib.Data.List.SignVariations
-public meta import HexRealRoots.Chain
-public meta import HexPoly.Euclid.DivGcd
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Certified real root counts

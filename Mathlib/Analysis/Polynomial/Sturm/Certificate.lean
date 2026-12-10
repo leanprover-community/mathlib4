@@ -6,10 +6,10 @@ Authors: Kim Morrison
 
 module
 
-public import Mathlib.Analysis.Polynomial.Sturm.Basic
-public import Mathlib.FieldTheory.Separable
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Polynomial.Sturm.Basic
+public import Mathlib.FieldTheory.Separable
 public import Mathlib.Tactic.Ring
 
 /-!

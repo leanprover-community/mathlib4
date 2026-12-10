@@ -7,9 +7,9 @@ Authors: Kim Morrison
 module
 
 public meta import HexPolyZ.IntegerPolynomial
+public meta import Mathlib.Lean.Expr.Basic
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Rat.Defs
-public meta import Mathlib.Lean.Expr.Basic
 
 /-!
 # Interpreting closed polynomial expressions
