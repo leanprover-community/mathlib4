@@ -27,8 +27,8 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
-    on an infinite sequence of subgroups `H n` of `G`: we say a sequence is a *descending central
-    series* if it starts at `G` and `⁅H n, ⊤⁆ ⊆ H (n + 1)` for all `n`. Note that this series
+    on an infinite sequence of subgroups `H n` of `G`: we say a sequence is a _descending central
+    series_ if it starts at `G` and `⁅H n, ⊤⁆ ⊆ H (n + 1)` for all `n`. Note that this series
     may not terminate at `⊥`, and the `H i` need not be normal.
 -/
 

@@ -65,8 +65,8 @@ Here are some additions to this file that could be made in the future:
 
 * [Aigner, _Combinatorial Theory, Chapter IV_][aigner1997]
 * [Jacobson, _Basic Algebra I, 8.6_][jacobson1974]
-* [Doubilet, Rota, Stanley, *On the foundations of Combinatorial Theory
-  VI*][doubilet_rota_stanley_vi]
+* [Doubilet, Rota, Stanley, _On the foundations of Combinatorial Theory
+  VI_][doubilet_rota_stanley_vi]
 * [Spiegel, O'Donnell, _Incidence Algebras_][spiegel_odonnell1997]
 * [Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_][kung_rota_yan2009]
 -/

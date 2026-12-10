@@ -19,8 +19,8 @@ measure of the number of times the function `f` takes a given value `a` within t
 taking multiplicities into account.
 
 See Section VI.1 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation*][MR3156076] for a detailed discussion.
+[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
+Approximation_][MR3156076] for a detailed discussion.
 
 ## Implementation notes
 

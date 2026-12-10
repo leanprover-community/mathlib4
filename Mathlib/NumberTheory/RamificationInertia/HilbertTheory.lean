@@ -24,8 +24,8 @@ inertia group is contained in the decomposition group, they fit into a tower `A 
 
 For an intermediate ring `R` of `B`, we introduce two characteristic predicates:
 
-* `Ideal.IsDecompositionRing G P R`: `B` is Galois over `R` with Galois group the *decomposition
-  group* of `P`, that is the stabilizer of `P` in `G`;
+* `Ideal.IsDecompositionRing G P R`: `B` is Galois over `R` with Galois group the _decomposition
+  group_ of `P`, that is the stabilizer of `P` in `G`;
 * `Ideal.IsInertiaRing G P R`: `B` is Galois over `R` with Galois group the _inertia group_ of `P`,
   that is the subgroup of `G` acting trivially modulo `P`.
 
@@ -67,8 +67,8 @@ open MulAction Pointwise
 
 section basic
 
-/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a *decomposition
-ring* of the prime `P`: the ring `B` is Galois over `R` with Galois group the _decomposition group_
+/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
+ring_ of the prime `P`: the ring `B` is Galois over `R` with Galois group the _decomposition group_
 of `P`, that is the stabilizer of `P` under the action of `G`.
 
 This is the ring-level characteristic predicate; the classical decomposition _field_ is

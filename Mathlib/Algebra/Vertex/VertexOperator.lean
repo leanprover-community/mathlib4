@@ -27,8 +27,8 @@ In this file we introduce vertex operators as linear maps to Laurent series.
 ## References
 
 * [G. Mason, _Vertex rings and Pierce bundles_][mason2017]
-* [A. Matsuo, K. Nagatomo, *On axioms for a vertex algebra and locality of quantum
-  fields*][matsuo1997]
+* [A. Matsuo, K. Nagatomo, _On axioms for a vertex algebra and locality of quantum
+  fields_][matsuo1997]
 -/
 
 @[expose] public section

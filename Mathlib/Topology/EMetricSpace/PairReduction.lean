@@ -104,8 +104,8 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
 
-* [V. Krätschmer, M. Urusov, *A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
-  Applications to Limit Theorems for Banach-Valued Processes*][kratschmer_urusov2023]
+* [V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
+  Applications to Limit Theorems for Banach-Valued Processes_][kratschmer_urusov2023]
 * [M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_][talagrand2014]
 -/
 

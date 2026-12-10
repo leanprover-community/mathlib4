@@ -10,8 +10,8 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 /-! # Divided power morphisms
 
 Let `A` and `B` be commutative (semi)rings, let `I` be an ideal of `A` and let `J` be an ideal of
-`B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a *divided
-power morphism* if it is compatible with these divided power structures.
+`B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a _divided
+power morphism_ if it is compatible with these divided power structures.
 
 ## Main definitions
 
@@ -41,11 +41,11 @@ cohomology.
 
 * [P. Berthelot, *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-* [P. Berthelot and A. Ogus, *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
+* [P. Berthelot and A. Ogus, _Notes on crystalline
+  cohomology_][BerthelotOgus-1978]
 
-* [N. Roby, *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
+* [N. Roby, _Lois polynomes et lois formelles en théorie des
+  modules_][Roby-1963]
 * [N. Roby, _Les algèbres à puissances dividées_][Roby-1965]
 -/
 
