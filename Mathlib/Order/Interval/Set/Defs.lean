@@ -17,9 +17,9 @@ In any preorder `α`, we define intervals
 (which on each side can be either infinite, open, or closed)
 using the following naming conventions:
 
-- `i`: infinite
-- `o`: open
-- `c`: closed
+* `i`: infinite
+* `o`: open
+* `c`: closed
 
 Each interval has the name `I` + letter for left side + letter for right side.
 For instance, `Ioc a b` denotes the interval `(a, b]`.

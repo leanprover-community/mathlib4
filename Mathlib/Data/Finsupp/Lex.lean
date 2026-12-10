@@ -25,7 +25,8 @@ section NHasZero
 
 variable [Zero N]
 
-/-- `Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
+/--
+`Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
 and `N` is ordered by `s`.
 
 The type synonym `Lex (α →₀ N)` has an order given by `Finsupp.Lex (· < ·) (· < ·)`.
