@@ -32,6 +32,16 @@ We also construct the connecting homomorphism `Functor.rightDerivedδ` attached
 to a short exact sequence in `C`, and we show that it is part of a long exact
 sequence.
 
+## Implementation notes
+
+The definitions and the proofs of the properties of right derived functors
+are based on the use of derived categories. As a result,
+all definitions and statements which involve the right derived functors
+require assumptions `HasDerivedCategory C` and `HasDerivedCategory D`,
+which involve extra parameters for the universes where the types of morphisms
+in these derived categories live. If the derived functors are only
+used in proofs, one may use `HasDerivedCategory.standard`.
+
 -/
 
 @[expose] public section
