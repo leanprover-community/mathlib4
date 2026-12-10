@@ -15,7 +15,7 @@ In this file we define weakly étale algebras. An `R`-algebra `S` is weakly éta
 
 ## TODO
 
-- Show that a weakly étale algebra is formally unramified and in particular that
+* Show that a weakly étale algebra is formally unramified and in particular that
   a weakly étale algebra of finite presentation is étale (@chrisflav).
 -/
 

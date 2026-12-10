@@ -24,6 +24,7 @@ We provide `SpecialLinearGroup.toLinearEquiv`: the canonical map
 from `SpecialLinearGroup R V` to `V ≃ₗ[R] V`, as a monoid hom.
 
 When `V` is free and finite over `R`, we define
+
 * `SpecialLinearGroup.dualMap`
 * `SpecialLinearGroup.baseChange`
 
@@ -40,10 +41,12 @@ associated with a finite basis of `V`.
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
 variable (R V) in
-/-- The special linear group of a module.
+/--
+The special linear group of a module.
 
 This is only meaningful when the module is finite and free,
-for otherwise, it coincides with the group of linear equivalences. -/
+for otherwise, it coincides with the group of linear equivalences.
+-/
 abbrev SpecialLinearGroup := { u : V ≃ₗ[R] V // u.det = 1 }
 
 namespace SpecialLinearGroup
@@ -272,7 +275,6 @@ theorem congr_linearEquiv_coe_apply (e : V ≃ₗ[R] W) (f : SpecialLinearGroup 
     (congr_linearEquiv e f : W ≃ₗ[R] W) = e.symm ≪≫ₗ f ≪≫ₗ e :=
   rfl
 
-@[simp]
 theorem congr_linearEquiv_apply_apply (e : V ≃ₗ[R] W) (f : SpecialLinearGroup R V) (x : W) :
     congr_linearEquiv e f x = e (f (e.symm x)) :=
   rfl

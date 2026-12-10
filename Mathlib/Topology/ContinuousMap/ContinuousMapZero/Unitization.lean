@@ -17,7 +17,7 @@ with inverse given by `fun f ↦ (f 0, fun x ↦ f x - f 0)`.
 
 ## Main declarations
 
-+ `ContinuousMapZero.unitizationStarAlgEquiv`: the star algebra isomorphism
+* `ContinuousMapZero.unitizationStarAlgEquiv`: the star algebra isomorphism
   `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)`
 -/
 
@@ -31,11 +31,13 @@ variable {X R : Type*} [TopologicalSpace X] [Zero X] [TopologicalSpace R]
 variable [CommRing R] [IsTopologicalRing R] [StarRing R] [ContinuousStar R]
 
 variable (X R) in
-/-- The canonical star algebra isomorphism `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)` which sends
+/--
+The canonical star algebra isomorphism `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)` which sends
 `(r, f)` to the function `fun x ↦ r + f x` whose inverse sends `g` to `(g 0, fun x ↦ g x - g 0)`.
 
 This is the map obtained by lifting the coercion `C(X, R)₀ → C(X, R)` to the unitization
-(see `ContinuousMapZero.toStarAlgHom_unitizationStarAlgEquiv`). -/
+(see `ContinuousMapZero.toStarAlgHom_unitizationStarAlgEquiv`).
+-/
 def unitizationStarAlgEquiv : Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R) where
   __ := starLift (toContinuousMapHom (X := X) (R := R))
   toFun := starLift _
@@ -57,7 +59,7 @@ lemma unitizationStarAlgEquiv_apply_apply (f : Unitization R C(X, R)₀) (x : X)
   rfl
 
 lemma unitizationStarAlgEquiv_apply (f : Unitization R C(X, R)₀) :
-    unitizationStarAlgEquiv X R f = .const X f.fst + f.snd := by
+    unitizationStarAlgEquiv X R f = .const X f.fst + f.snd.toContinuousMap := by
   ext; simp
 
 lemma symm_unitizationStarAlgEquiv_apply (g : C(X, R)) :
@@ -80,7 +82,8 @@ lemma unitizationStarAlgEquiv_inl (r : R) :
   ext; simp
 
 @[simp]
-lemma unitizationStarAlgEquiv_inr (f : C(X, R)₀) : unitizationStarAlgEquiv X R f = f := by
+lemma unitizationStarAlgEquiv_inr (f : C(X, R)₀) :
+    unitizationStarAlgEquiv X R f = f.toContinuousMap := by
   ext; simp
 
 end ContinuousMapZero

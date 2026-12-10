@@ -124,7 +124,7 @@ section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] {v : M}
 
-/-- In a nonzero algebra that is free as a module, `1` is *unimodular*. -/
+/-- In a nonzero algebra that is free as a module, `1` is _unimodular_. -/
 theorem Free.isUnimodular_one [Nontrivial A] [Ring A] [Algebra R A] [Free R A] :
     IsUnimodular R (1 : A) :=
   Basis.isUnimodular_iff_span_repr_eq_top.mpr (chooseBasis R A).span_repr_one_eq_top

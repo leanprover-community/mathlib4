@@ -16,14 +16,13 @@ import Mathlib.RingTheory.AlgebraTower
 
 ## Main statements
 
-- `Module.nonempty_linearEquiv_iff_lift_rank_eq`:
+* `Module.nonempty_linearEquiv_iff_lift_rank_eq`:
   Two free modules are isomorphic iff they have the same dimension.
-- `Module.finBasis`:
+* `Module.finBasis`:
   An arbitrary basis of a finite free module indexed by `Fin n` given `finrank R M = n`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -71,8 +70,9 @@ theorem rank_mul_rank (A : Type v) [AddCommMonoid A]
 $\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
 
 For non-free modules over domains, there are the following variants:
-- `Algebra.IsAlgebraic.finrank_mul_finrank` for when `S/R` is algebraic.
-- `Module.IsTorsionFree.finrank_mul_finrank` for when the top module is torsion-free.
+
+* `Algebra.IsAlgebraic.finrank_mul_finrank` for when `S/R` is algebraic.
+* `Module.IsTorsionFree.finrank_mul_finrank` for when the top module is torsion-free.
 -/
 theorem Module.finrank_mul_finrank : finrank F K * finrank K A = finrank F A := by
   simp_rw [finrank]

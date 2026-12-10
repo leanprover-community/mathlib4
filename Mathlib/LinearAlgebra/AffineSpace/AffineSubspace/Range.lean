@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 
 The range of an affine map `f : P₁ →ᵃ[R] P₂` is an affine subspace of `P₂`.
 
-# Implementation notes
+## Implementation notes
 
 Follows `LinearMap.range`.
 -/
@@ -52,8 +52,11 @@ instance instNonemptyRange : Nonempty (range f) :=
 @[simp, norm_cast]
 theorem coe_range : f.range = Set.range f := rfl
 
-@[simp]
 theorem mem_range (x : P₂) : x ∈ f.range ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (x : P₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
