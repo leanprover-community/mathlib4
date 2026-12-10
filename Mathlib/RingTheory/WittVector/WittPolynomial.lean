@@ -68,7 +68,7 @@ open Finsupp (single)
 variable (p : ℕ) [hp : Fact p.Prime]
 variable (R : Type*) [CommRing R]
 
-set_option linter.overlappingInstances false in
+set_option linter.overlappingInstances false in -- false positive on `hp`
 /--
 `wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
@@ -187,7 +187,7 @@ of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
 
-set_option linter.overlappingInstances false in
+set_option linter.overlappingInstances false in -- false positive on `hp`
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
 @[nolint unusedArguments] noncomputable
