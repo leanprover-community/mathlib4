@@ -18,7 +18,6 @@ If `f : Module.Dual R V` and `Algebra R A`, then
   of `Module.Dual A (A ⊗[R] V)` deduced by base change.
 * `Module.Dual.baseChangeHom` is the `R`-linear map
   given by `Module.Dual.baseChange`.
-
 * `IsBaseChange.dual` : for finite free modules, taking dual commutes with base change.
 -/
 

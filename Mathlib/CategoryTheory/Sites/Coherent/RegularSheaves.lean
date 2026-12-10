@@ -22,7 +22,6 @@ This file characterises sheaves for the regular topology.
 * `equalizerCondition_iff_isSheaf`: In a preregular category with pullbacks, the sheaves for the
   regular topology are precisely the presheaves satisfying an equaliser condition with respect to
   effective epimorphisms.
-
 * `isSheaf_of_projective`: In a preregular category in which every object is projective, every
   presheaf is a sheaf for the regular topology.
 -/

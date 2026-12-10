@@ -54,7 +54,6 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
   from a uniform space to a separated uniform space,
   lift it to a map `SeparationQuotient α → β`;
   if the original map is not uniformly continuous, then returns a constant map.
-
 * `SeparationQuotient.map`: given a map `f : α → β` between uniform spaces,
   returns a map `SeparationQuotient α → SeparationQuotient β`.
   If the original map is not uniformly continuous, then returns a constant map.

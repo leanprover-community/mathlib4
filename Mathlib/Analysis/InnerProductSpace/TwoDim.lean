@@ -24,11 +24,9 @@ product space `E`.
   Morally, when `ω` is evaluated on two vectors, it gives the oriented area of the parallelogram
   they span. (But mathlib does not yet have a construction of oriented area, and in fact the
   construction of oriented area should pass through `ω`.)
-
 * `Orientation.rightAngleRotation`: an isometric automorphism `E ≃ₗᵢ[ℝ] E` (usual notation `J`).
   This automorphism squares to -1. In a later file, rotations (`Orientation.rotation`) are defined,
   in such a way that this automorphism is equal to rotation by 90 degrees.
-
 * `Orientation.basisRightAngleRotation`: for a nonzero vector `x` in `E`, the basis `![x, J x]`
   for `E`.
 * `Orientation.kahler`: a complex-valued real-bilinear map `E →ₗ[ℝ] E →ₗ[ℝ] ℂ`. Its real part is the
@@ -46,7 +44,6 @@ product space `E`.
 * `Complex.areaForm`, `Complex.rightAngleRotation`, `Complex.kahler`: the concrete
   interpretations of `areaForm`, `rightAngleRotation`, `kahler` for the oriented real inner
   product space `ℂ`
-
 * `Orientation.areaForm_map_complex`, `Orientation.rightAngleRotation_map_complex`,
   `Orientation.kahler_map_complex`: given an orientation-preserving isometry from `E` to `ℂ`,
   expressions for `areaForm`, `rightAngleRotation`, `kahler` as the pullback of their concrete

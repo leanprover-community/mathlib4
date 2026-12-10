@@ -21,7 +21,6 @@ sub-relation of the adjacency relation of the simple graph.
   `SimpleGraph` counterparts, but they refer to vertices from `G` to avoid subtype coercions.
 * `Subgraph.coe` is the coercion from a `G' : Subgraph G` to a `SimpleGraph G'.verts`.
   (In Lean 3 this could not be a `Coe` instance since the destination type depends on `G'`.)
-
 * `Subgraph.IsSpanning` for whether a subgraph is a spanning subgraph and
   `Subgraph.IsInduced` for whether a subgraph is an induced subgraph.
 * Instances for `DistribLattice G.Subgraph` and `BoundedOrder (Subgraph G)`.

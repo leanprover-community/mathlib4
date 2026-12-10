@@ -21,7 +21,6 @@ Given a sequence `f: ℕ → ℂ`, we define the corresponding L-series.
 * `LSeries f` is the L-series with a given sequence `f` as its coefficients. This is not the
   analytic continuation (which does not necessarily exist), just the sum of the infinite series if
   it exists and zero otherwise.
-
 * `LSeriesSummable f s` indicates that the L-series of `f` converges at `s : ℂ`.
 * `LSeriesHasSum f s a` expresses that the L-series of `f` converges (absolutely) at `s : ℂ` to
   `a : ℂ`.

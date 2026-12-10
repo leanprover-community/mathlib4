@@ -22,7 +22,6 @@ Let `α` be a finite type such that `Nat.card α = 4`.
   (When `4 < Nat.card α`, it is equal to `⊤`, when `Nat.card α < 4`, it is trivial.)
 * `alternatingGroup.two_sylow_eq_kleinFour_of_card_eq_four`:
   All `2`-sylow subgroups of `alternatingGroup α` are equal to `kleinFour α`.
-
 * `alternatingGroup.characteristic_kleinFour`:
   the subgroup `alternatingGroup.kleinFour α` is characteristic.
 * `alternatingGroup.kleinFour_eq_commutator`:
