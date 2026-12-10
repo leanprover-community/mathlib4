@@ -122,7 +122,8 @@ namespace WeakDual
 
 section Bornology
 
-/-- The bornology on `WeakDual 𝕜 F` is the norm bornology inherited from `StrongDual 𝕜 F`.
+/--
+The bornology on `WeakDual 𝕜 F` is the norm bornology inherited from `StrongDual 𝕜 F`.
 
 Note: This is a pragmatic choice. To be precise, the bornology of a weak topology should be
 the von Neumann bornology (pointwise boundedness). However, in the normed setting,
@@ -131,7 +132,8 @@ Banach-Alaoglu concisely).
 
 Pointwise boundedness is instead captured by `Bornology.IsVonNBounded`.
 For Banach spaces, these notions coincide via `isBounded_iff_isVonNBounded`.
-See the module docstring for more details. -/
+See the module docstring for more details.
+-/
 instance instBornology : Bornology (WeakDual 𝕜 E) := inferInstanceAs (Bornology (StrongDual 𝕜 E))
 
 /-- A set in `WeakDual 𝕜 E` is bounded iff its image in `StrongDual 𝕜 E` is bounded. -/

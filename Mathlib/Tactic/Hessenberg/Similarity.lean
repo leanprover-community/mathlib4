@@ -25,9 +25,9 @@ Hessenberg reduction from a literal matrix over `ℚ` (or more generally a ring 
 
 ## Main definitions
 
-- `mkHessenbergSimilarity`: produce and elaborate the Hessenberg similarity certificate of a matrix
+* `mkHessenbergSimilarity`: produce and elaborate the Hessenberg similarity certificate of a matrix
   literal.
-- `SimilarityResult`: the `Hessenberg.Similarity` certificate together with the reduction data.
+* `SimilarityResult`: the `Hessenberg.Similarity` certificate together with the reduction data.
 
 ## Implementation notes
 

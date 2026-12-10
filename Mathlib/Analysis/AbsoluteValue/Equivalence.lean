@@ -163,10 +163,10 @@ variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue 
 /--
 Suppose that
 
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `w a = 1`.
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `w a = 1`.
 
 Then there is a common divergent point `k` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.
@@ -193,10 +193,10 @@ private theorem exists_one_lt_lt_one_pi_of_eq_one (ha : 1 < v i a) (haj : ∀ j 
 /--
 Suppose that
 
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `1 < w a`.
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `1 < w a`.
 
 Then there is a common divergent point `k : R` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.

@@ -73,7 +73,8 @@ algebras, see `spectrum.isBounded`/`quasispectrum.isBounded`, below). In this ca
 
 When `A` is unital, `spectrum` and `quasispectrum` differ only by the inclusion of `0` which does
 not affect the spectral radius, so in the unital case, one may take the spectral radius to be the
-supremum over the spectrum instead of the quasispectrum (see `spectralRadius_eq_of_unital`). -/
+supremum over the spectrum instead of the quasispectrum (see `spectralRadius_eq_of_unital`).
+-/
 @[wikidata Q249748]
 noncomputable def spectralRadius (𝕜 : Type*) {A : Type*}
     [NormedField 𝕜] [NonUnitalRing A] [Module 𝕜 A]

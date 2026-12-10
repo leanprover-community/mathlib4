@@ -138,11 +138,13 @@ variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [Continuous
 variable {R : Type*} [DivisionSemiring R] [Module R F] [SMulCommClass 𝕜 R F]
   [ContinuousConstSMul R F] [T2Space F]
 
-/-- Special case of `fderivWithin_const_smul_of_invertible` over a division semiring: any constant
+/--
+Special case of `fderivWithin_const_smul_of_invertible` over a division semiring: any constant
 is allowed.
 
 TODO: This would work for scalars in a `GroupWithZero` if we had a `DistribMulActionWithZero`
-typeclass. -/
+typeclass.
+-/
 lemma fderivWithin_const_smul_field (c : R) (hs : UniqueDiffWithinAt 𝕜 s x) :
     fderivWithin 𝕜 (c • f) s x = c • fderivWithin 𝕜 f s x := by
   obtain (rfl | ha) := eq_or_ne c 0
@@ -160,7 +162,8 @@ lemma fderivWithin_const_smul_field' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} 
 allowed.
 
 TODO: This would work for scalars in a `GroupWithZero` if we had a `DistribMulActionWithZero`
-typeclass. -/
+typeclass.
+-/
 lemma fderiv_const_smul_field (c : R) : fderiv 𝕜 (c • f) = c • fderiv 𝕜 f := by
   simp_rw [← fderivWithin_univ]
   ext x

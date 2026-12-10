@@ -24,8 +24,8 @@ generalization of quotient maps to non-surjective maps.
 
 Many important classes of maps are automatically continuous strict maps, including:
 
-- continuous open maps (`IsOpenMap.isStrictMap`);
-- continuous closed maps (`IsClosedMap.isStrictMap`).
+* continuous open maps (`IsOpenMap.isStrictMap`);
+* continuous closed maps (`IsClosedMap.isStrictMap`).
 
 ## Equivalent characterizations
 
