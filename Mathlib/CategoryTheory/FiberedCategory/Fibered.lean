@@ -48,9 +48,11 @@ open CategoryTheory.Functor Category IsHomLift
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
-/-- Definition of a prefibered category.
+/--
+Definition of a prefibered category.
 
-See SGA 1 VI.6.1. -/
+See SGA 1 VI.6.1.
+-/
 class Functor.IsPreFibered (p : 𝒳 ⥤ 𝒮) : Prop where
   exists_isCartesian' {a : 𝒳} {R : 𝒮} (f : R ⟶ p.obj a) : ∃ (b : 𝒳) (φ : b ⟶ a), IsCartesian p f φ
 
@@ -58,9 +60,11 @@ protected lemma IsPreFibered.exists_isCartesian (p : 𝒳 ⥤ 𝒮) [p.IsPreFibe
     (ha : p.obj a = S) (f : R ⟶ S) : ∃ (b : 𝒳) (φ : b ⟶ a), IsCartesian p f φ := by
   subst ha; exact IsPreFibered.exists_isCartesian' f
 
-/-- Definition of a fibered category.
+/--
+Definition of a fibered category.
 
-See SGA 1 VI.6.1. -/
+See SGA 1 VI.6.1.
+-/
 class Functor.IsFibered (p : 𝒳 ⥤ 𝒮) : Prop extends IsPreFibered p where
   comp {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T) {a b c : 𝒳} (φ : a ⟶ b) (ψ : b ⟶ c)
     [IsCartesian p f φ] [IsCartesian p g ψ] : IsCartesian p (f ≫ g) (φ ≫ ψ)

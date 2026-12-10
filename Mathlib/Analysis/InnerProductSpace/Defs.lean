@@ -39,7 +39,7 @@ structure on `n → 𝕜` for `𝕜 = ℝ` or `ℂ`, see `EuclideanSpace` in
 
 ## Main results
 
-- We define the class `InnerProductSpace 𝕜 E` extending `NormedSpace 𝕜 E` with a number of basic
+* We define the class `InnerProductSpace 𝕜 E` extending `NormedSpace 𝕜 E` with a number of basic
   properties, most notably the Cauchy-Schwarz inequality. Here `𝕜` is understood to be either `ℝ`
   or `ℂ`, through the `RCLike` typeclass.
 
@@ -100,7 +100,8 @@ scoped[ComplexInnerProductSpace] notation "⟪" x ", " y "⟫" => inner ℂ x y
 
 end Notations
 
-/-- A (pre) inner product space is a vector space with an additional operation called inner product.
+/--
+A (pre) inner product space is a vector space with an additional operation called inner product.
 The (semi)norm could be derived from the inner product, instead we require the existence of a
 seminorm and the fact that `‖x‖^2 = re ⟪x, x⟫` to be able to put instances on `𝕂` or product spaces.
 

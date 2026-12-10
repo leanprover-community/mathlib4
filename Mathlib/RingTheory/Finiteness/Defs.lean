@@ -61,6 +61,10 @@ theorem fg_iff_addSubgroup_fg {G : Type*} [AddCommGroup G] (P : Submodule ℤ G)
   simp_rw [fg_def, ← toAddSubgroup_inj, span_int_eq_addSubgroupClosure,
     AddSubgroup.isAddFG_iff_finite]
 
+lemma _root_.AddSubgroup.fg_toIntSubmodule_iff {G : Type*} [AddCommGroup G] (H : AddSubgroup G) :
+    H.toIntSubmodule.FG ↔ IsAddFG H :=
+  H.toIntSubmodule.fg_iff_addSubgroup_fg
+
 theorem fg_iff_exists_fin_generating_family {N : Submodule R M} :
     N.FG ↔ ∃ (n : ℕ) (s : Fin n → M), span R (range s) = N := by
   rw [fg_def]
@@ -105,9 +109,11 @@ namespace Ideal
 
 variable {R : Type*} [Semiring R]
 
-/-- An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
+/--
+An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
 
-This is defeq to `Submodule.FG`, but unfolds more nicely. -/
+This is defeq to `Submodule.FG`, but unfolds more nicely.
+-/
 def FG (I : Ideal R) : Prop :=
   ∃ S : Finset R, span ↑S = I
 

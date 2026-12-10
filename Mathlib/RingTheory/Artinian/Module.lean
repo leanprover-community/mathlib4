@@ -29,14 +29,11 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 * `IsArtinianRing.primeSpectrum_finite`, `IsArtinianRing.isMaximal_of_isPrime`: there are only
   finitely prime ideals in a commutative Artinian ring, and each of them is maximal.
-
 * `IsArtinianRing.equivPi`: a reduced commutative Artinian ring `R` is isomorphic to a finite
   product of fields (and therefore is a semisimple ring and a decomposition monoid; moreover
   `R[X]` is also a decomposition monoid).
-
 * `IsArtinian.isSemisimpleModule_iff_jacobson`: an Artinian module is semisimple
   iff its Jacobson radical is zero.
-
 * `instIsSemiprimaryRingOfIsArtinianRing`: an Artinian ring `R` is semiprimary, in particular
   the Jacobson radical of `R` is a nilpotent ideal (`IsArtinianRing.isNilpotent_jacobson`).
 
@@ -302,18 +299,22 @@ theorem eventually_codisjoint_ker_pow_range_pow (f : Module.End R M) :
     ← hn _ (n.le_add_left m), hn _ hm]
   exact LinearMap.mem_range_self (f ^ m) x
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling. -/
+See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling.
+-/
 theorem eventually_isCompl_ker_pow_range_pow [IsNoetherian R M] (f : Module.End R M) :
     ∀ᶠ n in atTop, IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
   filter_upwards [f.eventually_disjoint_ker_pow_range_pow.and
     f.eventually_codisjoint_ker_pow_range_pow] with n hn
   simpa only [isCompl_iff]
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling. -/
+See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling.
+-/
 theorem isCompl_iSup_ker_pow_iInf_range_pow [IsNoetherian R M] (f : M →ₗ[R] M) :
     IsCompl (⨆ n, LinearMap.ker (f ^ n)) (⨅ n, LinearMap.range (f ^ n)) := by
   obtain ⟨k, hk⟩ := eventually_atTop.mp <| f.eventually_isCompl_ker_pow_range_pow.and <|

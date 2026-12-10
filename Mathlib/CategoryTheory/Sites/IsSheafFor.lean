@@ -14,6 +14,7 @@ public import Mathlib.CategoryTheory.Sites.Sieves.Shrink
 
 We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf *for* a particular
 presieve `R` on `X`:
+
 * A *family of elements* `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in
   `R`. See `FamilyOfElements`.
 * The family `x` is *compatible* if, for any `f₁ : Y₁ ⟶ X` and `f₂ : Y₂ ⟶ X` both in `R`,
@@ -29,11 +30,13 @@ and it is a *sheaf* for `R` if every compatible family has a unique amalgamation
 See `IsSeparatedFor` and `IsSheafFor`.
 
 In the special case where `R` is a sieve, the compatibility condition can be simplified:
+
 * The family `x` is *compatible* if, for any `f : Y ⟶ X` in `R` and `g : Z ⟶ Y`, the restriction of
   `x_f` along `g` agrees with `x_(g ≫ f)` (which is well defined since `g ≫ f` is in `R`).
   See `FamilyOfElements.SieveCompatible` and `compatible_iff_sieveCompatible`.
 
 In the special case where `C` has pullbacks, the compatibility condition can be simplified:
+
 * The family `x` is *compatible* if, for any `f : Y ⟶ X` and `g : Z ⟶ X` both in `R`,
   the restriction of `x_f` along `π₁ : pullback f g ⟶ Y` agrees with the restriction of `x_g`
   along `π₂ : pullback f g ⟶ Z`.
@@ -554,6 +557,7 @@ theorem isSheafFor_iff_yonedaSheafCondition {P : Cᵒᵖ ⥤ Type v₁} :
 /--
 If `P` is a sheaf for the sieve `S` on `X`, a natural transformation from `S` (viewed as a functor)
 to `P` can be (uniquely) extended to all of `yoneda.obj X`.
+
 ```
       f
    S  →  P
@@ -568,6 +572,7 @@ noncomputable def IsSheafFor.extend {P : Cᵒᵖ ⥤ Type v₁} (h : IsSheafFor 
 /--
 Show that the extension of `f : S.functor ⟶ P` to all of `yoneda.obj X` is in fact an extension,
 i.e. that the triangle below commutes, provided `P` is a sheaf for `S`
+
 ```
       f
    S  →  P

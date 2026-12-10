@@ -12,6 +12,7 @@ public import Mathlib.Init
 # Basic Definitions for `RefinedDiscrTree`
 
 We define
+
 * `Key`, the discrimination tree key
 * `LazyEntry`, the partial, lazy computation of a sequence of `Key`s
 * `Trie`, a node of the discrimination tree, which is indexed with `Key`s
@@ -50,7 +51,8 @@ inductive Key where
   | proj (typeName : Name) (idx nargs : Nat)
   deriving Inhabited, BEq
 
-/-- Compute the hash of a `RefinedDiscrTree.Key`.
+/--
+Compute the hash of a `RefinedDiscrTree.Key`.
 
 Note: at the root, `.const` is the most common key, and it is very uncommon
 to get the same constant name with a different arity.
@@ -250,6 +252,7 @@ abbrev TrieIndex := Nat
 Discrimination tree trie. See `RefinedDiscrTree`.
 
 A `Trie` will normally have exactly one of the following
+
 - nonempty `values`
 - nonempty `stars`, `labelledStars` and/or `children`
 - nonempty `pending`

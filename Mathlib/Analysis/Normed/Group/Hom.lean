@@ -49,15 +49,19 @@ namespace AddMonoidHom
 variable {V W : Type*} [SeminormedAddCommGroup V] [SeminormedAddCommGroup W]
   {f : NormedAddGroupHom V W}
 
-/-- Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
+/--
+Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
 
-See `AddMonoidHom.mkNormedAddGroupHom'` for a version that uses `ℝ≥0` for the bound. -/
+See `AddMonoidHom.mkNormedAddGroupHom'` for a version that uses `ℝ≥0` for the bound.
+-/
 def mkNormedAddGroupHom (f : V →+ W) (C : ℝ) (h : ∀ v, ‖f v‖ ≤ C * ‖v‖) : NormedAddGroupHom V W :=
   { f with bound' := ⟨C, h⟩ }
 
-/-- Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
+/--
+Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
 
-See `AddMonoidHom.mkNormedAddGroupHom` for a version that uses `ℝ` for the bound. -/
+See `AddMonoidHom.mkNormedAddGroupHom` for a version that uses `ℝ` for the bound.
+-/
 def mkNormedAddGroupHom' (f : V →+ W) (C : ℝ≥0) (hC : ∀ x, ‖f x‖₊ ≤ C * ‖x‖₊) :
     NormedAddGroupHom V W :=
   { f with bound' := ⟨C, hC⟩ }
@@ -706,7 +710,7 @@ end Range
 
 variable {f : NormedAddGroupHom V W}
 
-/-- A `NormedAddGroupHom` is *norm-nonincreasing* if `‖f v‖ ≤ ‖v‖` for all `v`. -/
+/-- A `NormedAddGroupHom` is _norm-nonincreasing_ if `‖f v‖ ≤ ‖v‖` for all `v`. -/
 def NormNoninc (f : NormedAddGroupHom V W) : Prop :=
   ∀ v, ‖f v‖ ≤ ‖v‖
 

@@ -39,9 +39,7 @@ Notation used here:
 Definitions in the file:
 
 * `Subgroup G` : the type of subgroups of a group `G`
-
 * `AddSubgroup A` : the type of subgroups of an additive group `A`
-
 * `Subgroup.subtype` : the natural group homomorphism from a subgroup of group `G` to `G`
 
 ## Implementation notes
@@ -332,7 +330,7 @@ initialize_simps_projections AddSubgroup (carrier → coe, as_prefix coe)
 /-- The actual `Subgroup` obtained from an element of a `SubgroupClass` -/
 @[to_additive (attr := simps) /-- The actual `AddSubgroup` obtained from an element of a
 `AddSubgroupClass` -/]
-def ofClass {S G : Type*} [Group G] [SetLike S G] [SubgroupClass S G]
+protected def ofClass {S G : Type*} [Group G] [SetLike S G] [SubgroupClass S G]
     (s : S) : Subgroup G :=
   ⟨⟨⟨s, MulMemClass.mul_mem⟩, OneMemClass.one_mem s⟩, InvMemClass.inv_mem⟩
 
