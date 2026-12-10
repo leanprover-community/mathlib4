@@ -5,9 +5,9 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Topology.Subpath
-public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.UnitInterval
 
 /-!
@@ -87,7 +87,7 @@ public theorem Path.isInTube_iff {f : I → X} :
     Path.IsInTube f part T ↔
       (∀ i : Fin n, MapsTo f (Icc (part.t i.castSucc) (part.t i.succ)) (T.U i)) ∧
         ∀ j, f (part.t j) ∈ T.V j :=
-  ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.1, h.2⟩⟩
+  ⟨fun h ↦ ⟨h.mapsTo, h.mem_V⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 public theorem Path.IsInTube.range_subpath_subset {x y : X} {γ : Path x y}
     (hγ : Path.IsInTube γ part T) (i : Fin n) :
