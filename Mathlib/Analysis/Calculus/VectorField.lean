@@ -218,14 +218,14 @@ lemma lieBracket_add_right (hW : DifferentiableAt 𝕜 W x) (hW₁ : Differentia
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
     (hf : ContDiffWithinAt 𝕜 2 f s x) (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x)
-    (hs : UniqueDiffOn 𝕜 s) (hxs : x ∈ s)
+    (hs : UniqueDiffNear 𝕜 s x)
     (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
   have H₀ : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
-    (hf.fderivWithin_right hs (by decide) hxs).differentiableWithinAt one_ne_zero
-  have H₁ : UniqueDiffWithinAt 𝕜 s x := hs x hxs
+    (hf.fderivWithin_right hs (by decide)).differentiableWithinAt one_ne_zero
+  have H₁ : UniqueDiffWithinAt 𝕜 s x := hs.uniqueDiffWithinAt
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply] <;> try assumption
   simp [lieBracketWithin, hsymm (V _) (W _)]
 
@@ -239,13 +239,13 @@ lemma fderiv_apply_lieBracket_of_isSymmSndFDerivAt {f : E → F}
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
   simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← contDiffWithinAt_univ,
     ← isSymmSndFDerivWithinAt_univ, ← differentiableWithinAt_univ] at *
-  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) (by simp) hV hW
+  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) hV hW
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     (hf : ContDiffWithinAt 𝕜 n f s x) (hn : minSmoothness 𝕜 2 ≤ n)
-    (hs : UniqueDiffOn 𝕜 s) (hxs' : x ∈ closure (interior s)) (hxs : x ∈ s)
+    (hs : UniqueDiffNear 𝕜 s x) (hxs' : x ∈ closure (interior s)) (hxs : x ∈ s)
     (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
@@ -266,12 +266,12 @@ lemma fderiv_apply_lieBracket {f : E → F} {n : ℕ∞ω}
 
 lemma _root_.ContDiffWithinAt.lieBracketWithin_vectorField
     {m n : ℕ∞ω} (hV : ContDiffWithinAt 𝕜 n V s x)
-    (hW : ContDiffWithinAt 𝕜 n W s x) (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) (hx : x ∈ s) :
+    (hW : ContDiffWithinAt 𝕜 n W s x) (hs : UniqueDiffNear 𝕜 s x) (hmn : m + 1 ≤ n) :
     ContDiffWithinAt 𝕜 m (lieBracketWithin 𝕜 V W s) s x := by
   apply ContDiffWithinAt.sub
-  · exact ContDiffWithinAt.clm_apply (hW.fderivWithin_right hs hmn hx)
+  · exact ContDiffWithinAt.clm_apply (hW.fderivWithin_right hs hmn)
       (hV.of_le (le_trans le_self_add hmn))
-  · exact ContDiffWithinAt.clm_apply (hV.fderivWithin_right hs hmn hx)
+  · exact ContDiffWithinAt.clm_apply (hV.fderivWithin_right hs hmn)
       (hW.of_le (le_trans le_self_add hmn))
 
 lemma _root_.ContDiffAt.lieBracket_vectorField {m n : ℕ∞ω} (hV : ContDiffAt 𝕜 n V x)
@@ -279,12 +279,12 @@ lemma _root_.ContDiffAt.lieBracket_vectorField {m n : ℕ∞ω} (hV : ContDiffAt
     ContDiffAt 𝕜 m (lieBracket 𝕜 V W) x := by
   rw [← contDiffWithinAt_univ] at hV hW ⊢
   simp_rw [← lieBracketWithin_univ]
-  exact hV.lieBracketWithin_vectorField hW uniqueDiffOn_univ hmn (mem_univ _)
+  exact hV.lieBracketWithin_vectorField hW .univ hmn
 
 lemma _root_.ContDiffOn.lieBracketWithin_vectorField {m n : ℕ∞ω} (hV : ContDiffOn 𝕜 n V s)
     (hW : ContDiffOn 𝕜 n W s) (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) :
     ContDiffOn 𝕜 m (lieBracketWithin 𝕜 V W s) s :=
-  fun x hx ↦ (hV x hx).lieBracketWithin_vectorField (hW x hx) hs hmn hx
+  fun x hx ↦ (hV x hx).lieBracketWithin_vectorField (hW x hx) (hs.uniqueDiffNear hx) hmn
 
 lemma _root_.ContDiff.lieBracket_vectorField {m n : ℕ∞ω} (hV : ContDiff 𝕜 n V)
     (hW : ContDiff 𝕜 n W) (hmn : m + 1 ≤ n) :
@@ -410,7 +410,7 @@ protected theorem _root_.Filter.EventuallyEq.lieBracket_vectorField
 /-- The Lie bracket of vector fields in vector spaces satisfies the Leibniz identity
 `[U, [V, W]] = [[U, V], W] + [V, [U, W]]`. -/
 lemma leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt
-    {U V W : E → E} {s : Set E} {x : E} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s)
+    {U V W : E → E} {s : Set E} {x : E} (hs : UniqueDiffNear 𝕜 s x)
     (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x)
     (hW : ContDiffWithinAt 𝕜 2 W s x)
     (h'U : IsSymmSndFDerivWithinAt 𝕜 U s x) (h'V : IsSymmSndFDerivWithinAt 𝕜 V s x)
@@ -421,17 +421,17 @@ lemma leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt
   simp only [lieBracketWithin_eq, map_sub]
   have aux₁ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
       DifferentiableWithinAt 𝕜 (fun x ↦ (fderivWithin 𝕜 V s x) (U x)) s x :=
-    have := hV.fderivWithin_right_apply (hU.of_le one_le_two) hs le_rfl hx
+    have := hV.fderivWithin_right_apply (hU.of_le one_le_two) hs le_rfl
     this.differentiableWithinAt one_ne_zero
   have aux₂ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
       fderivWithin 𝕜 (fun y ↦ (fderivWithin 𝕜 U s y) (V y)) s x =
         (fderivWithin 𝕜 U s x).comp (fderivWithin 𝕜 V s x) +
         (fderivWithin 𝕜 (fderivWithin 𝕜 U s) s x).flip (V x) := by
-    refine fderivWithin_clm_apply (hs x hx) ?_ (hV.differentiableWithinAt two_ne_zero)
-    exact (hU.fderivWithin_right hs le_rfl hx).differentiableWithinAt one_ne_zero
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hV hW) (aux₁ hW hV)]
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hV) (aux₁ hV hU)]
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hW) (aux₁ hW hU)]
+    refine fderivWithin_clm_apply hs.uniqueDiffWithinAt ?_ (hV.differentiableWithinAt two_ne_zero)
+    exact (hU.fderivWithin_right hs le_rfl).differentiableWithinAt one_ne_zero
+  rw [fderivWithin_fun_sub hs.uniqueDiffWithinAt (aux₁ hV hW) (aux₁ hW hV)]
+  rw [fderivWithin_fun_sub hs.uniqueDiffWithinAt (aux₁ hU hV) (aux₁ hV hU)]
+  rw [fderivWithin_fun_sub hs.uniqueDiffWithinAt (aux₁ hU hW) (aux₁ hW hU)]
   rw [aux₂ hW hV, aux₂ hV hW, aux₂ hV hU, aux₂ hU hV, aux₂ hW hU, aux₂ hU hW]
   simp only [FunLike.coe_sub, Pi.sub_apply, add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply, h'V.eq, h'U.eq, h'W.eq]
@@ -441,13 +441,13 @@ lemma leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt
 `[U, [V, W]] = [[U, V], W] + [V, [U, W]]`. -/
 lemma leibniz_identity_lieBracketWithin (hn : minSmoothness 𝕜 2 ≤ n)
     {U V W : E → E} {s : Set E} {x : E}
-    (hs : UniqueDiffOn 𝕜 s) (h'x : x ∈ closure (interior s)) (hx : x ∈ s)
+    (hs : UniqueDiffNear 𝕜 s x) (h'x : x ∈ closure (interior s)) (hx : x ∈ s)
     (hU : ContDiffWithinAt 𝕜 n U s x) (hV : ContDiffWithinAt 𝕜 n V s x)
     (hW : ContDiffWithinAt 𝕜 n W s x) :
     lieBracketWithin 𝕜 U (lieBracketWithin 𝕜 V W s) s x =
       lieBracketWithin 𝕜 (lieBracketWithin 𝕜 U V s) W s x
       + lieBracketWithin 𝕜 V (lieBracketWithin 𝕜 U W s) s x := by
-  apply leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt hs hx
+  apply leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt hs
     (hU.of_le (le_minSmoothness.trans hn)) (hV.of_le (le_minSmoothness.trans hn))
     (hW.of_le (le_minSmoothness.trans hn))
   · exact hU.isSymmSndFDerivWithinAt hn hs h'x hx
@@ -461,7 +461,7 @@ lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E �
     lieBracket 𝕜 U (lieBracket 𝕜 V W) x =
       lieBracket 𝕜 (lieBracket 𝕜 U V) W x + lieBracket 𝕜 V (lieBracket 𝕜 U W) x := by
   simp only [← lieBracketWithin_univ, ← contDiffWithinAt_univ] at hU hV hW ⊢
-  exact leibniz_identity_lieBracketWithin hn uniqueDiffOn_univ (by simp) (mem_univ _) hU hV hW
+  exact leibniz_identity_lieBracketWithin hn .univ (by simp) (mem_univ _) hU hV hW
 
 /-!
 ### The pullback of vector fields in a vector space
@@ -531,7 +531,7 @@ can be written as continuous linear equivs, which depend in a `C^1` way on the p
 their inverse, and moreover one can compute the derivative of the inverse. -/
 lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
     {f : E → F} {s : Set E} {x : E} (h'f : ContDiffWithinAt 𝕜 2 f s x)
-    (hf : (fderivWithin 𝕜 f s x).IsInvertible) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hf : (fderivWithin 𝕜 f s x).IsInvertible) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) :
     ∃ N : E → (E ≃L[𝕜] F), ContDiffWithinAt 𝕜 1 (fun y ↦ (N y : E →L[𝕜] F)) s x
     ∧ ContDiffWithinAt 𝕜 1 (fun y ↦ ((N y).symm : F →L[𝕜] E)) s x
     ∧ (∀ᶠ y in 𝓝[s] x, N y = fderivWithin 𝕜 f s y)
@@ -545,7 +545,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
       rw [← hM]
       exact M.nhds
     have : ContinuousWithinAt (fderivWithin 𝕜 f s) s x :=
-      (h'f.fderivWithin_right (m := 1) hs le_rfl hx).continuousWithinAt
+      (h'f.fderivWithin_right (m := 1) hs le_rfl).continuousWithinAt
     exact this I
   let N : E → (E ≃L[𝕜] F) := fun x ↦ if h : x ∈ U then h.choose else M
   have eN : (fun y ↦ (N y : E →L[𝕜] F)) =ᶠ[𝓝[s] x] fun y ↦ fderivWithin 𝕜 f s y := by
@@ -554,7 +554,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
   have e'N : N x = fderivWithin 𝕜 f s x := by apply mem_of_mem_nhdsWithin hx eN
   have hN : ContDiffWithinAt 𝕜 1 (fun y ↦ (N y : E →L[𝕜] F)) s x := by
     have : ContDiffWithinAt 𝕜 1 (fun y ↦ fderivWithin 𝕜 f s y) s x :=
-      h'f.fderivWithin_right (m := 1) hs le_rfl hx
+      h'f.fderivWithin_right (m := 1) hs le_rfl
     apply this.congr_of_eventuallyEq eN e'N
   have hN' : ContDiffWithinAt 𝕜 1 (fun y ↦ ((N y).symm : F →L[𝕜] E)) s x := by
     have : ContDiffWithinAt 𝕜 1 (ContinuousLinearMap.inverse ∘ (fun y ↦ (N y : E →L[𝕜] F))) s x :=
@@ -570,7 +570,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
   have I : (N x : E →L[𝕜] F) ∘L (fderivWithin 𝕜 (fun y ↦ ((N y).symm : F →L[𝕜] E)) s x v) =
       - (fderivWithin 𝕜 (fun y ↦ (N y : E →L[𝕜] F)) s x v) ∘L ((N x).symm : F →L[𝕜] E) := by
     rw [ContinuousLinearMap.fderivWithin_of_bilinear _ (hN.differentiableWithinAt one_ne_zero)
-      (hN'.differentiableWithinAt one_ne_zero) (hs x hx)] at this
+      (hN'.differentiableWithinAt one_ne_zero) hs.uniqueDiffWithinAt] at this
     simpa [eq_neg_iff_add_eq_zero] using this
   have B (M : F →L[𝕜] E) : M = ((N x).symm : F →L[𝕜] E) ∘L ((N x) ∘L M) := by
     ext; simp
@@ -580,7 +580,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
 lemma DifferentiableWithinAt.pullbackWithin {f : E → F} {V : F → F} {s : Set E} {t : Set F} {x : E}
     (hV : DifferentiableWithinAt 𝕜 V t (f x))
     (hf : ContDiffWithinAt 𝕜 2 f s x) (hf' : (fderivWithin 𝕜 f s x).IsInvertible)
-    (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     DifferentiableWithinAt 𝕜 (pullbackWithin 𝕜 f V s) s x := by
   rcases exists_continuousLinearEquiv_fderivWithin_symm_eq hf hf' hs hx
     with ⟨M, -, M_symm_smooth, hM, -⟩
@@ -605,7 +605,7 @@ lemma _root_.exists_continuousLinearEquiv_fderiv_symm_eq
     ∧ ∀ v, fderiv 𝕜 (fun y ↦ ((N y).symm : F →L[𝕜] E)) x v
       = - (N x).symm ∘L ((fderiv 𝕜 (fderiv 𝕜 f) x v)) ∘L (N x).symm := by
   simp only [← fderivWithin_univ, ← contDiffWithinAt_univ, ← nhdsWithin_univ] at hf h'f ⊢
-  exact exists_continuousLinearEquiv_fderivWithin_symm_eq h'f hf uniqueDiffOn_univ (mem_univ _)
+  exact exists_continuousLinearEquiv_fderivWithin_symm_eq h'f hf .univ (mem_univ _)
 
 /-- The Lie bracket commutes with taking pullbacks. This requires the function to have symmetric
 second derivative. Version in a complete space. One could also give a version avoiding
@@ -614,7 +614,7 @@ lemma pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt
     {f : E → F} {V W : F → F} {x : E} {t : Set F}
     (hf : IsSymmSndFDerivWithinAt 𝕜 f s x) (h'f : ContDiffWithinAt 𝕜 2 f s x)
     (hV : DifferentiableWithinAt 𝕜 V t (f x)) (hW : DifferentiableWithinAt 𝕜 W t (f x))
-    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (hu : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     pullbackWithin 𝕜 f (lieBracketWithin 𝕜 V W t) s x
       = lieBracketWithin 𝕜 (pullbackWithin 𝕜 f V s) (pullbackWithin 𝕜 f W s) s x := by
   by_cases h : (fderivWithin 𝕜 f s x).IsInvertible; swap
@@ -633,12 +633,12 @@ lemma pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt
   have Af : DifferentiableWithinAt 𝕜 f s x := h'f.differentiableWithinAt two_ne_zero
   simp only [lieBracketWithin_eq, pullbackWithin_eq_of_fderivWithin_eq hMx, map_sub, AV, AW]
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply]
-  · simp [fderivWithin_fun_comp x hW Af hst (hu x hx), ← hMx,
-      fderivWithin_fun_comp x hV Af hst (hu x hx), M_diff, hf.eq]
-  · exact hu x hx
+  · simp [fderivWithin_fun_comp x hW Af hst hu.uniqueDiffWithinAt, ← hMx,
+      fderivWithin_fun_comp x hV Af hst hu.uniqueDiffWithinAt, M_diff, hf.eq]
+  · exact hu.uniqueDiffWithinAt
   · exact M_symm_smooth.differentiableWithinAt one_ne_zero
   · exact hV.comp x Af hst
-  · exact hu x hx
+  · exact hu.uniqueDiffWithinAt
   · exact M_symm_smooth.differentiableWithinAt one_ne_zero
   · exact hW.comp x Af hst
 
@@ -650,7 +650,7 @@ lemma pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt_of_eventuallyEq
     {f : E → F} {V W : F → F} {x : E} {t : Set F} {u : Set E}
     (hf : IsSymmSndFDerivWithinAt 𝕜 f s x) (h'f : ContDiffWithinAt 𝕜 2 f s x)
     (hV : DifferentiableWithinAt 𝕜 V t (f x)) (hW : DifferentiableWithinAt 𝕜 W t (f x))
-    (hu : UniqueDiffOn 𝕜 u) (hx : x ∈ u) (hst : MapsTo f u t) (hus : u =ᶠ[𝓝 x] s) :
+    (hu : UniqueDiffNear 𝕜 u x) (hx : x ∈ u) (hst : MapsTo f u t) (hus : u =ᶠ[𝓝 x] s) :
     pullbackWithin 𝕜 f (lieBracketWithin 𝕜 V W t) s x
       = lieBracketWithin 𝕜 (pullbackWithin 𝕜 f V s) (pullbackWithin 𝕜 f W s) s x := calc
   pullbackWithin 𝕜 f (lieBracketWithin 𝕜 V W t) s x
@@ -685,7 +685,7 @@ lemma pullback_lieBracket_of_isSymmSndFDerivAt {f : E → F} {V W : F → F} {x 
     pullback 𝕜 f (lieBracket 𝕜 V W) x = lieBracket 𝕜 (pullback 𝕜 f V) (pullback 𝕜 f W) x := by
   simp only [← lieBracketWithin_univ, ← pullbackWithin_univ, ← isSymmSndFDerivWithinAt_univ,
     ← differentiableWithinAt_univ] at hf h'f hV hW ⊢
-  exact pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt hf h'f hV hW uniqueDiffOn_univ
+  exact pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt hf h'f hV hW .univ
     (mem_univ _) (mapsTo_univ _ _)
 
 /-- The Lie bracket commutes with taking pullbacks. This requires the function to have symmetric
@@ -695,7 +695,7 @@ lemma pullbackWithin_lieBracketWithin
     {f : E → F} {V W : F → F} {x : E} {t : Set F} (hn : minSmoothness 𝕜 2 ≤ n)
     (h'f : ContDiffWithinAt 𝕜 n f s x)
     (hV : DifferentiableWithinAt 𝕜 V t (f x)) (hW : DifferentiableWithinAt 𝕜 W t (f x))
-    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (h'x : x ∈ closure (interior s)) (hst : MapsTo f s t) :
+    (hu : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (h'x : x ∈ closure (interior s)) (hst : MapsTo f s t) :
     pullbackWithin 𝕜 f (lieBracketWithin 𝕜 V W t) s x
       = lieBracketWithin 𝕜 (pullbackWithin 𝕜 f V s) (pullbackWithin 𝕜 f W s) s x :=
   pullbackWithin_lieBracketWithin_of_isSymmSndFDerivWithinAt

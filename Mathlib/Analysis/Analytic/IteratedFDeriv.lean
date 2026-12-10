@@ -166,13 +166,13 @@ private lemma HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_subset
     have : f = g + (f - g) := by abel
     nth_rewrite 1 [this]
     rw [iteratedFDerivWithin_add_apply (gcont.of_le le_top).contDiffWithinAt
-      (by exact (fcont _ hx).sub (gcont.of_le le_top).contDiffWithinAt) hs hx]
+      (by exact (fcont _ hx).sub (gcont.of_le le_top).contDiffWithinAt) (hs.uniqueDiffNear hx)]
   have J2 : iteratedFDerivWithin 𝕜 n (f - g) s x = 0 := by
     apply (h.sub B).iteratedFDerivWithin_eq_zero (h'.sub ?_) hs hx
     · simp [q]
     · apply gcont.contDiffOn.analyticOn
   have J3 : iteratedFDerivWithin 𝕜 n g s x = iteratedFDeriv 𝕜 n g x :=
-    iteratedFDerivWithin_eq_iteratedFDeriv hs (gcont.of_le le_top).contDiffAt hx
+    iteratedFDerivWithin_eq_iteratedFDeriv (hs.uniqueDiffNear hx) (gcont.of_le le_top).contDiffAt
   simp only [J1, J3, J2, add_zero]
   let g' : E → F := fun z ↦ p n (fun _ ↦ z)
   have : g = fun z ↦ g' (z - x) := rfl
@@ -211,19 +211,21 @@ theorem HasFPowerSeriesOnBall.iteratedFDeriv_eq_sum
 permutations of `{1, ..., n}`. -/
 theorem HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_completeSpace [CompleteSpace F]
     (h : HasFPowerSeriesWithinOnBall f p s x r)
-    (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) {n : ℕ} (v : Fin n → E) :
+    (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) {n : ℕ} (v : Fin n → E) :
     iteratedFDerivWithin 𝕜 n f s x v = ∑ σ : Perm (Fin n), p n (fun i ↦ v (σ i)) := by
-  have : iteratedFDerivWithin 𝕜 n f s x
-      = iteratedFDerivWithin 𝕜 n f (s ∩ Metric.eball x r) x :=
-    (iteratedFDerivWithin_inter_open Metric.isOpen_eball (Metric.mem_eball_self h.r_pos)).symm
-  rw [this]
+  obtain ⟨U, hUo, hxU, hU⟩ := hs.exists_isOpen_uniqueDiffOn
+  rw [insert_eq_of_mem hx] at hU
+  rw [← iteratedFDerivWithin_inter_open (Metric.isOpen_eball.inter hUo)
+    ⟨Metric.mem_eball_self h.r_pos, hxU⟩]
   apply HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_subset
   · exact h.mono inter_subset_left
   · apply h.analyticOn.mono
     rw [insert_eq_of_mem hx]
-  · exact hs.inter Metric.isOpen_eball
-  · exact ⟨hx, Metric.mem_eball_self h.r_pos⟩
-  · exact inter_subset_right
+    exact inter_subset_inter_right _ inter_subset_left
+  · rw [inter_comm (Metric.eball x r), ← inter_assoc]
+    exact hU.inter Metric.isOpen_eball
+  · exact ⟨hx, Metric.mem_eball_self h.r_pos, hxU⟩
+  · exact inter_subset_right.trans inter_subset_left
 
 /-- If a function has a power series in a ball, then its `n`-th iterated derivative is given by
 `(v₁, ..., vₙ) ↦ ∑ pₙ (v_{σ (1)}, ..., v_{σ (n)})` where the sum is over all
@@ -232,7 +234,7 @@ theorem HasFPowerSeriesOnBall.iteratedFDeriv_eq_sum_of_completeSpace [CompleteSp
     (h : HasFPowerSeriesOnBall f p x r) {n : ℕ} (v : Fin n → E) :
     iteratedFDeriv 𝕜 n f x v = ∑ σ : Perm (Fin n), p n (fun i ↦ v (σ i)) := by
   simp only [← iteratedFDerivWithin_univ, ← hasFPowerSeriesWithinOnBall_univ] at h ⊢
-  exact h.iteratedFDerivWithin_eq_sum_of_completeSpace uniqueDiffOn_univ (mem_univ _) v
+  exact h.iteratedFDerivWithin_eq_sum_of_completeSpace .univ (mem_univ _) v
 
 /-- The `n`-th iterated derivative of an analytic function on a set is symmetric. -/
 theorem AnalyticOn.iteratedFDerivWithin_comp_perm
@@ -252,22 +254,22 @@ theorem AnalyticOn.domDomCongr_iteratedFDerivWithin
 
 /-- The `n`-th iterated derivative of an analytic function on a set is symmetric. -/
 theorem ContDiffWithinAt.iteratedFDerivWithin_comp_perm
-    (h : ContDiffWithinAt 𝕜 ω f s x) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) {n : ℕ} (v : Fin n → E)
+    (h : ContDiffWithinAt 𝕜 ω f s x) (hs : UniqueDiffNear 𝕜 s x) {n : ℕ} (v : Fin n → E)
     (σ : Perm (Fin n)) :
     iteratedFDerivWithin 𝕜 n f s x (v ∘ σ) = iteratedFDerivWithin 𝕜 n f s x v := by
   rcases h.contDiffOn' le_rfl (by simp) with ⟨u, u_open, xu, hu⟩
-  rw [insert_eq_of_mem hx] at hu
-  have : iteratedFDerivWithin 𝕜 n f (s ∩ u) x = iteratedFDerivWithin 𝕜 n f s x :=
-    iteratedFDerivWithin_inter_open u_open xu
-  rw [← this]
-  exact AnalyticOn.iteratedFDerivWithin_comp_perm hu.analyticOn (hs.inter u_open) ⟨hx, xu⟩ _ _
+  obtain ⟨U, hUo, hxU, hU⟩ := hs.exists_isOpen_uniqueDiffOn
+  rw [← iteratedFDerivWithin_insert,
+    ← iteratedFDerivWithin_inter_open (hUo.inter u_open) ⟨hxU, xu⟩, ← inter_assoc]
+  exact (hu.analyticOn.mono (inter_subset_inter_left _ inter_subset_left))
+    |>.iteratedFDerivWithin_comp_perm (hU.inter u_open) ⟨⟨mem_insert _ _, hxU⟩, xu⟩ _ _
 
 theorem ContDiffWithinAt.domDomCongr_iteratedFDerivWithin
-    (h : ContDiffWithinAt 𝕜 ω f s x) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) {n : ℕ}
+    (h : ContDiffWithinAt 𝕜 ω f s x) (hs : UniqueDiffNear 𝕜 s x) {n : ℕ}
     (σ : Perm (Fin n)) :
     (iteratedFDerivWithin 𝕜 n f s x).domDomCongr σ = iteratedFDerivWithin 𝕜 n f s x := by
   ext
-  exact h.iteratedFDerivWithin_comp_perm hs hx _ _
+  exact h.iteratedFDerivWithin_comp_perm hs _ _
 
 /-- The `n`-th iterated derivative of an analytic function is symmetric. -/
 theorem AnalyticOn.iteratedFDeriv_comp_perm
@@ -286,9 +288,9 @@ theorem ContDiffAt.iteratedFDeriv_comp_perm
     (h : ContDiffAt 𝕜 ω f x) {n : ℕ} (v : Fin n → E) (σ : Perm (Fin n)) :
     iteratedFDeriv 𝕜 n f x (v ∘ σ) = iteratedFDeriv 𝕜 n f x v := by
   rw [← iteratedFDerivWithin_univ]
-  exact h.iteratedFDerivWithin_comp_perm uniqueDiffOn_univ (mem_univ x) _ _
+  exact h.iteratedFDerivWithin_comp_perm .univ _ _
 
 theorem ContDiffAt.domDomCongr_iteratedFDeriv (h : ContDiffAt 𝕜 ω f x) {n : ℕ} (σ : Perm (Fin n)) :
     (iteratedFDeriv 𝕜 n f x).domDomCongr σ = iteratedFDeriv 𝕜 n f x := by
   rw [← iteratedFDerivWithin_univ]
-  exact h.domDomCongr_iteratedFDerivWithin uniqueDiffOn_univ (mem_univ x) _
+  exact h.domDomCongr_iteratedFDerivWithin .univ _

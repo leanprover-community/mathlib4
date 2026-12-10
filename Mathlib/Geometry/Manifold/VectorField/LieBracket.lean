@@ -724,7 +724,7 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
   · rw [← hFx₀]
     exact hW.differentiableWithinAt_mpullbackWithin_vectorField
   · rw [inter_comm]
-    exact UniqueMDiffOn.uniqueDiffOn_target_inter hu x₀
+    exact hu.uniqueDiffNear_target_inter hx₀
   · simp [hx₀]
   · intro z hz
     simp only [comp_apply, mem_inter_iff, mem_preimage, mem_range, F]
@@ -848,7 +848,7 @@ lemma mpullbackWithin_mlieBracketWithin'
       ((extChartAt I x₀).symm ⁻¹' u ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀) := by
     apply ContDiffWithinAt.isSymmSndFDerivWithinAt (n := minSmoothness 𝕜 2) _ le_rfl
     · rw [inter_comm]
-      exact UniqueMDiffOn.uniqueDiffOn_target_inter hu x₀
+      exact hu.uniqueDiffNear_target_inter (hsu hx₀)
     · apply extChartAt_mem_closure_interior h'x₀ (mem_extChartAt_source x₀)
     · simp [hsu hx₀]
     · exact B.of_le hn
@@ -856,10 +856,9 @@ lemma mpullbackWithin_mlieBracketWithin'
   · apply mem_of_superset self_mem_nhdsWithin (inter_subset_inter_left _ (preimage_mono hsu))
   · exact (B.of_le hn).of_le le_minSmoothness
   · rw [inter_comm]
-    exact UniqueMDiffOn.uniqueDiffOn_target_inter hs x₀
+    exact hs.uniqueDiffNear_target_inter hx₀
   · rw [inter_comm]
-    exact UniqueMDiffOn.uniqueDiffOn_target_inter hu x₀
-  · simp [hx₀]
+    exact hu.uniqueDiffNear_target_inter (hsu hx₀)
 
 /-- The pullback commutes with the Lie bracket of vector fields on manifolds. -/
 lemma mpullbackWithin_mlieBracketWithin
@@ -949,7 +948,7 @@ protected lemma _root_.ContMDiffWithinAt.mlieBracketWithin_vectorField
         (contMDiffWithinAt_mpullbackWithin_extChartAt_symm hU hs hx le_rfl))
       (contMDiffWithinAt_vectorSpace_iff_contDiffWithinAt.1
         (contMDiffWithinAt_mpullbackWithin_extChartAt_symm hV hs hx le_rfl))
-      (hs.uniqueDiffOn_target_inter x) hm'n (by simp [hx])
+      (hs.uniqueDiffNear_target_inter hx) hm'n
   have B : CMDiffAt[((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s)] m'
       (T% (mlieBracketWithin 𝓘(𝕜, E) U' V' ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s)))
       (extChartAt I x x) := by
@@ -1128,7 +1127,7 @@ theorem leibniz_identity_mlieBracketWithin_apply
   congr 1
   simp_rw [mlieBracketWithin_eq_lieBracketWithin]
   apply leibniz_identity_lieBracketWithin (E := E) le_rfl
-  · exact hs.uniqueDiffOn_target_inter x
+  · exact hs.uniqueDiffNear_target_inter hx
   · rw [inter_comm]
     exact extChartAt_mem_closure_interior h's (mem_extChartAt_source x)
   · exact ⟨mem_extChartAt_target x, by simp [hx]⟩

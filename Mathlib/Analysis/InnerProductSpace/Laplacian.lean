@@ -63,9 +63,10 @@ noncomputable def bilinearIteratedFDerivTwo (f : E → F) : E → E →ₗ[𝕜]
 Expression of `bilinearIteratedFDerivWithinTwo` in terms of `iteratedFDerivWithin`.
 -/
 lemma bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv {e : E} {s : Set E} (f : E → F)
-    (hs : UniqueDiffOn 𝕜 s) (he : e ∈ s) (e₁ e₂ : E) :
+    (hs : UniqueDiffNear 𝕜 s e) (e₁ e₂ : E) :
     bilinearIteratedFDerivWithinTwo 𝕜 f s e e₁ e₂ = iteratedFDerivWithin 𝕜 2 f s e ![e₁, e₂] := by
-  simp [iteratedFDerivWithin_two_apply f hs he ![e₁, e₂], bilinearIteratedFDerivWithinTwo]
+  simp [iteratedFDerivWithin_two_apply f hs ![e₁, e₂],
+    bilinearIteratedFDerivWithinTwo]
 
 /--
 Expression of `bilinearIteratedFDerivTwo` in terms of `iteratedFDeriv`.
@@ -94,10 +95,10 @@ noncomputable def tensorIteratedFDerivTwo (f : E → F) : E → E ⊗[𝕜] E �
 Expression of `tensorIteratedFDerivTwo` in terms of `iteratedFDerivWithin`.
 -/
 lemma tensorIteratedFDerivWithinTwo_eq_iteratedFDerivWithin {e : E} {s : Set E} (f : E → F)
-    (hs : UniqueDiffOn 𝕜 s) (he : e ∈ s) (e₁ e₂ : E) :
+    (hs : UniqueDiffNear 𝕜 s e) (e₁ e₂ : E) :
     tensorIteratedFDerivWithinTwo 𝕜 f s e (e₁ ⊗ₜ[𝕜] e₂) =
       iteratedFDerivWithin 𝕜 2 f s e ![e₁, e₂] := by
-  rw [← bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f hs he, tensorIteratedFDerivWithinTwo,
+  rw [← bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f hs, tensorIteratedFDerivWithinTwo,
     lift.tmul]
 
 /--
@@ -159,10 +160,10 @@ variable (f) in
 Standard formula, computing the Laplacian from any orthonormal basis.
 -/
 theorem laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis {ι : Type*} [Fintype ι] {e : E}
-    (hs : UniqueDiffOn ℝ s) (he : e ∈ s) (v : OrthonormalBasis ι ℝ E) :
+    (hs : UniqueDiffNear ℝ s e) (v : OrthonormalBasis ι ℝ E) :
     (Δ[s] f) e = ∑ i, iteratedFDerivWithin ℝ 2 f s e ![v i, v i] := by
   simp [InnerProductSpace.laplacianWithin, canonicalCovariantTensor_eq_sum E v,
-    tensorIteratedFDerivWithinTwo_eq_iteratedFDerivWithin f hs he]
+    tensorIteratedFDerivWithinTwo_eq_iteratedFDerivWithin f hs]
 
 variable (f) in
 /--
@@ -179,11 +180,11 @@ variable (f) in
 Standard formula, computing the Laplacian from the standard orthonormal basis of a real inner
 product space.
 -/
-theorem laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis {e : E} (hs : UniqueDiffOn ℝ s)
-    (he : e ∈ s) :
+theorem laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis {e : E}
+    (hs : UniqueDiffNear ℝ s e) :
     (Δ[s] f) e = ∑ i, iteratedFDerivWithin ℝ 2 f s e
       ![(stdOrthonormalBasis ℝ E) i, (stdOrthonormalBasis ℝ E) i] := by
-  apply laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs he (stdOrthonormalBasis ℝ E)
+  apply laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs (stdOrthonormalBasis ℝ E)
 
 variable (f) in
 /--
@@ -197,9 +198,9 @@ theorem laplacian_eq_iteratedFDeriv_stdOrthonormalBasis :
 
 /-- For a function on `ℝ`, the Laplacian is the second derivative: version within a set. -/
 theorem laplacianWithin_eq_iteratedDerivWithin_real {e : ℝ} {s : Set ℝ} (f : ℝ → F)
-    (hs : UniqueDiffOn ℝ s) (he : e ∈ s) :
+    (hs : UniqueDiffNear ℝ s e) :
     (Δ[s] f) e = iteratedDerivWithin 2 f s e := by
-  simp only [laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs he
+  simp only [laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs
         (OrthonormalBasis.singleton (Fin 1) ℝ),
     Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, OrthonormalBasis.singleton_apply,
     Finset.sum_const, Finset.card_singleton, one_smul, iteratedDerivWithin_eq_iteratedFDerivWithin]
@@ -211,17 +212,17 @@ theorem laplacianWithin_eq_iteratedDerivWithin_real {e : ℝ} {s : Set ℝ} (f :
 theorem laplacian_eq_iteratedDeriv_real {e : ℝ} (f : ℝ → F) :
     Δ f e = iteratedDeriv 2 f e := by
   rw [← laplacianWithin_univ, ← iteratedDerivWithin_univ,
-    laplacianWithin_eq_iteratedDerivWithin_real _ (by simp) (by simp)]
+    laplacianWithin_eq_iteratedDerivWithin_real _ (by simp)]
 
 /--
 Special case of the standard formula for functions on `ℂ`, with the standard real inner product
 structure.
 -/
 theorem laplacianWithin_eq_iteratedFDerivWithin_complexPlane {e : ℂ} {s : Set ℂ} (f : ℂ → F)
-    (hs : UniqueDiffOn ℝ s) (he : e ∈ s) :
+    (hs : UniqueDiffNear ℝ s e) :
     (Δ[s] f) e = iteratedFDerivWithin ℝ 2 f s e ![1, 1]
       + iteratedFDerivWithin ℝ 2 f s e ![Complex.I, Complex.I] := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs he
+  simp [laplacianWithin_eq_iteratedFDerivWithin_orthonormalBasis f hs
     Complex.orthonormalBasisOneI]
 
 /--
@@ -248,11 +249,10 @@ The Laplacian of a constant function is zero.
 /--
 If two functions agree in a neighborhood of a point, then so do their Laplacians.
 -/
-theorem laplacianWithin_congr_nhdsWithin (h : f₁ =ᶠ[𝓝[s] x] f₂) (hs : UniqueDiffOn ℝ s) :
+theorem laplacianWithin_congr_nhdsWithin (h : f₁ =ᶠ[𝓝[s] x] f₂) (hs : UniqueDiffNear ℝ s x) :
     Δ[s] f₁ =ᶠ[𝓝[s] x] Δ[s] f₂ := by
-  filter_upwards [EventuallyEq.iteratedFDerivWithin (𝕜 := ℝ) h 2,
-    eventually_mem_nhdsWithin] with x h₁x h₂x
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs h₂x, h₁x]
+  filter_upwards [EventuallyEq.iteratedFDerivWithin (𝕜 := ℝ) h 2, hs.eventually] with x h₁x h₂x
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ h₂x, h₁x]
 
 /--
 If two functions agree in a neighborhood of a point, then so do their Laplacians.
@@ -268,10 +268,10 @@ theorem laplacian_congr_nhds (h : f₁ =ᶠ[𝓝 x] f₂) :
 
 /-- The Laplacian commutes with addition. -/
 theorem _root_.ContDiffWithinAt.laplacianWithin_add (h₁ : ContDiffWithinAt ℝ 2 f₁ s x)
-    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (f₁ + f₂)) x = (Δ[s] f₁) x + (Δ[s] f₂) x := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    ← Finset.sum_add_distrib, iteratedFDerivWithin_add_apply h₁ h₂ hs hx]
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs,
+    ← Finset.sum_add_distrib, iteratedFDerivWithin_add_apply h₁ h₂ hs]
 
 /-- The Laplacian commutes with addition. -/
 theorem _root_.ContDiffAt.laplacian_add (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -281,13 +281,12 @@ theorem _root_.ContDiffAt.laplacian_add (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ :
 
 /-- The Laplacian commutes with addition. -/
 theorem _root_.ContDiffAt.laplacianWithin_add_nhdsWithin (h₁ : ContDiffWithinAt ℝ 2 f₁ s x)
-    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffNear ℝ s x) :
     Δ[s] (f₁ + f₂) =ᶠ[𝓝[s] x] (Δ[s] f₁) + Δ[s] f₂ := by
-  nth_rw 1 [← s.insert_eq_of_mem hx]
-  filter_upwards [h₁.eventually (by simp), h₂.eventually (by simp),
-    eventually_mem_nhdsWithin] with y h₁y h₂y h₃y
-  rw [s.insert_eq_of_mem hx] at h₃y
-  simp [h₁y.laplacianWithin_add h₂y hs h₃y]
+  filter_upwards [(h₁.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)),
+    (h₂.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)), hs.eventually]
+    with y h₁y h₂y h₃y
+  simp [h₁y.laplacianWithin_add h₂y h₃y]
 
 /-- The Laplacian commutes with addition. -/
 theorem _root_.ContDiffAt.laplacian_add_nhds (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -296,10 +295,10 @@ theorem _root_.ContDiffAt.laplacian_add_nhds (h₁ : ContDiffAt ℝ 2 f₁ x) (h
   exact h₁x.laplacian_add h₂x
 
 /-- The Laplacian commutes with negation. -/
-theorem laplacianWithin_neg (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+theorem laplacianWithin_neg (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (-f)) x = -(Δ[s] f) x := by
-  simp only [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx]
-  rw [iteratedFDerivWithin_neg_apply hs hx]
+  simp only [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs]
+  rw [iteratedFDerivWithin_neg_apply hs]
   aesop
 
 /-- The Laplacian commutes with negation. -/
@@ -310,10 +309,10 @@ theorem laplacian_neg :
 
 /-- The Laplacian commutes with subtraction. -/
 theorem _root_.ContDiffWithinAt.laplacianWithin_sub (h₁ : ContDiffWithinAt ℝ 2 f₁ s x)
-    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (f₁ - f₂)) x = (Δ[s] f₁) x - (Δ[s] f₂) x := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    ← Finset.sum_sub_distrib, iteratedFDerivWithin_sub_apply h₁ h₂ hs hx]
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs,
+    ← Finset.sum_sub_distrib, iteratedFDerivWithin_sub_apply h₁ h₂ hs]
 
 /-- The Laplacian commutes with subtraction. -/
 theorem _root_.ContDiffAt.laplacian_sub (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -323,13 +322,12 @@ theorem _root_.ContDiffAt.laplacian_sub (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ :
 
 /-- The Laplacian commutes with subtraction. -/
 theorem _root_.ContDiffAt.laplacianWithin_sub_nhdsWithin (h₁ : ContDiffWithinAt ℝ 2 f₁ s x)
-    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+    (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffNear ℝ s x) :
     Δ[s] (f₁ - f₂) =ᶠ[𝓝[s] x] (Δ[s] f₁) - Δ[s] f₂ := by
-  nth_rw 1 [← s.insert_eq_of_mem hx]
-  filter_upwards [h₁.eventually (by simp), h₂.eventually (by simp),
-    eventually_mem_nhdsWithin] with y h₁y h₂y h₃y
-  rw [s.insert_eq_of_mem hx] at h₃y
-  simp [h₁y.laplacianWithin_sub h₂y hs h₃y]
+  filter_upwards [(h₁.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)),
+    (h₂.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)), hs.eventually]
+    with y h₁y h₂y h₃y
+  simp [h₁y.laplacianWithin_sub h₂y h₃y]
 
 /-- The Laplacian commutes with subtraction. -/
 theorem _root_.ContDiffAt.laplacian_sub_nhds (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -338,11 +336,10 @@ theorem _root_.ContDiffAt.laplacian_sub_nhds (h₁ : ContDiffAt ℝ 2 f₁ x) (h
   exact h₁x.laplacian_sub h₂x
 
 /-- The Laplacian commutes with scalar multiplication. -/
-theorem laplacianWithin_smul (v : 𝕜) (hf : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffOn ℝ s)
-    (hx : x ∈ s) :
+theorem laplacianWithin_smul (v : 𝕜) (hf : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (v • f)) x = v • (Δ[s] f) x := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    iteratedFDerivWithin_const_smul_apply hf hs hx,
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs,
+    iteratedFDerivWithin_const_smul_apply hf hs,
     Finset.smul_sum]
 
 /-- The Laplacian commutes with scalar multiplication. -/
@@ -352,10 +349,10 @@ theorem laplacian_smul (v : 𝕜) (hf : ContDiffAt ℝ 2 f x) : Δ (v • f) x =
 
 /-- The Laplacian commutes with scalar multiplication. -/
 theorem laplacianWithin_smul_nhds
-    (v : 𝕜) (hf : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffOn ℝ s) :
+    (v : 𝕜) (hf : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffNear ℝ s x) :
     Δ[s] (v • f) =ᶠ[𝓝[s] x] v • (Δ[s] f) := by
   filter_upwards [(hf.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)),
-    eventually_mem_nhdsWithin] with a h₁a using laplacianWithin_smul v h₁a hs
+    hs.eventually] with a h₁a h₂a using laplacianWithin_smul v h₁a h₂a
 
 /-- The Laplacian commutes with scalar multiplication. -/
 theorem laplacian_smul_nhds (v : 𝕜) (h : ContDiffAt ℝ 2 f x) :
@@ -372,10 +369,10 @@ commutes with taking real and imaginary parts of complex-valued functions.
 
 /-- The Laplacian commutes with left composition by continuous linear maps. -/
 theorem _root_.ContDiffWithinAt.laplacianWithin_CLM_comp_left {l : F →L[ℝ] G}
-    (h : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+    (h : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (l ∘ f)) x = (l ∘ (Δ[s] f)) x := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    l.iteratedFDerivWithin_comp_left h hs hx]
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs,
+    l.iteratedFDerivWithin_comp_left h hs]
 
 /-- The Laplacian commutes with left composition by continuous linear maps. -/
 theorem _root_.ContDiffAt.laplacian_CLM_comp_left {l : F →L[ℝ] G} (h : ContDiffAt ℝ 2 f x) :
@@ -384,10 +381,10 @@ theorem _root_.ContDiffAt.laplacian_CLM_comp_left {l : F →L[ℝ] G} (h : ContD
 
 /-- The Laplacian commutes with left composition by continuous linear maps. -/
 theorem _root_.ContDiffWithinAt.laplacianWithin_CLM_comp_left_nhds {l : F →L[ℝ] G}
-    (h : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffOn ℝ s) :
+    (h : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffNear ℝ s x) :
     Δ[s] (l ∘ f) =ᶠ[𝓝[s] x] l ∘ Δ[s] f := by
   filter_upwards [(h.eventually (by simp)).filter_mono (nhdsWithin_mono _ (Set.subset_insert ..)),
-    eventually_mem_nhdsWithin] with a h₁a using h₁a.laplacianWithin_CLM_comp_left hs
+    hs.eventually] with a h₁a h₂a using h₁a.laplacianWithin_CLM_comp_left h₂a
 
 /-- The Laplacian commutes with left composition by continuous linear maps. -/
 theorem _root_.ContDiffAt.laplacian_CLM_comp_left_nhds {l : F →L[ℝ] G} (h : ContDiffAt ℝ 2 f x) :
@@ -396,10 +393,10 @@ theorem _root_.ContDiffAt.laplacian_CLM_comp_left_nhds {l : F →L[ℝ] G} (h : 
   rw [ha.laplacian_CLM_comp_left]
 
 /-- The Laplacian commutes with left composition by continuous linear equivalences. -/
-theorem laplacianWithin_CLE_comp_left {l : F ≃L[ℝ] G} (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
+theorem laplacianWithin_CLE_comp_left {l : F ≃L[ℝ] G} (hs : UniqueDiffNear ℝ s x) :
     (Δ[s] (l ∘ f)) x = (l ∘ (Δ[s] f)) x := by
-  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    l.iteratedFDerivWithin_comp_left _ hs hx]
+  simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs,
+    l.iteratedFDerivWithin_comp_left _ hs]
 
 /-- The Laplacian commutes with left composition by continuous linear equivalences. -/
 theorem laplacian_CLE_comp_left {l : F ≃L[ℝ] G} :

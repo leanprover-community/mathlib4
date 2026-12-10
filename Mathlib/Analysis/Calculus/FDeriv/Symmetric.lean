@@ -103,21 +103,21 @@ protected lemma IsSymmSndFDerivAt.eq
   h v w
 
 lemma fderivWithin_fderivWithin_eq_of_mem_nhdsWithin (h : t ∈ 𝓝[s] x)
-    (hf : ContDiffWithinAt 𝕜 2 f t x) (hs : UniqueDiffOn 𝕜 s) (ht : UniqueDiffOn 𝕜 t) (hx : x ∈ s) :
+    (hf : ContDiffWithinAt 𝕜 2 f t x) (hs : UniqueDiffNear 𝕜 s x) (ht : UniqueDiffNear 𝕜 t x) :
     fderivWithin 𝕜 (fderivWithin 𝕜 f s) s x = fderivWithin 𝕜 (fderivWithin 𝕜 f t) t x := by
   have A : ∀ᶠ y in 𝓝[s] x, fderivWithin 𝕜 f s y = fderivWithin 𝕜 f t y := by
     have : ∀ᶠ y in 𝓝[s] x, ContDiffWithinAt 𝕜 2 f t y :=
       nhdsWithin_le_iff.2 h (nhdsWithin_mono _ (subset_insert x t) (hf.eventually (by simp)))
-    filter_upwards [self_mem_nhdsWithin, this, eventually_eventually_nhdsWithin.2 h]
+    filter_upwards [hs.eventually_uniqueDiffWithinAt, this, eventually_eventually_nhdsWithin.2 h]
       with y hy h'y h''y
-    exact fderivWithin_of_mem_nhdsWithin h''y (hs y hy) (h'y.differentiableWithinAt two_ne_zero)
+    exact fderivWithin_of_mem_nhdsWithin h''y hy (h'y.differentiableWithinAt two_ne_zero)
   have : fderivWithin 𝕜 (fderivWithin 𝕜 f s) s x = fderivWithin 𝕜 (fderivWithin 𝕜 f t) s x := by
     apply Filter.EventuallyEq.fderivWithin_eq A
-    exact fderivWithin_of_mem_nhdsWithin h (hs x hx) (hf.differentiableWithinAt two_ne_zero)
+    exact fderivWithin_of_mem_nhdsWithin h hs.uniqueDiffWithinAt
+      (hf.differentiableWithinAt two_ne_zero)
   rw [this]
-  apply fderivWithin_of_mem_nhdsWithin h (hs x hx)
-  exact (hf.fderivWithin_right (m := 1) ht le_rfl
-    (mem_of_mem_nhdsWithin hx h)).differentiableWithinAt one_ne_zero
+  apply fderivWithin_of_mem_nhdsWithin h hs.uniqueDiffWithinAt
+  exact (hf.fderivWithin_right (m := 1) ht le_rfl).differentiableWithinAt one_ne_zero
 
 lemma fderivWithin_fderivWithin_eq_of_eventuallyEqSet (h : s =ᶠ[𝓝 x] t) :
     fderivWithin 𝕜 (fderivWithin 𝕜 f s) s x = fderivWithin 𝕜 (fderivWithin 𝕜 f t) t x := calc
@@ -143,10 +143,10 @@ lemma fderivWithin_fderivWithin_eq_of_mem_nhds {f : E → F} {x : E} {s : Set E}
 
 theorem IsSymmSndFDerivWithinAt.mono_of_mem_nhdsWithin (h : IsSymmSndFDerivWithinAt 𝕜 f t x)
     (hst : t ∈ 𝓝[s] x) (hf : ContDiffWithinAt 𝕜 2 f t x)
-    (hs : UniqueDiffOn 𝕜 s) (ht : UniqueDiffOn 𝕜 t) (hx : x ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x) (ht : UniqueDiffNear 𝕜 t x) :
     IsSymmSndFDerivWithinAt 𝕜 f s x := by
   intro v w
-  rw [fderivWithin_fderivWithin_eq_of_mem_nhdsWithin hst hf hs ht hx]
+  rw [fderivWithin_fderivWithin_eq_of_mem_nhdsWithin hst hf hs ht]
   exact h v w
 
 theorem IsSymmSndFDerivWithinAt.congr_set (h : IsSymmSndFDerivWithinAt 𝕜 f s x)
@@ -160,29 +160,29 @@ theorem isSymmSndFDerivWithinAt_congr_set (hst : s =ᶠ[𝓝 x] t) :
   ⟨fun h ↦ h.congr_set hst, fun h ↦ h.congr_set hst.symm⟩
 
 theorem IsSymmSndFDerivAt.isSymmSndFDerivWithinAt (h : IsSymmSndFDerivAt 𝕜 f x)
-    (hf : ContDiffAt 𝕜 2 f x) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hf : ContDiffAt 𝕜 2 f x) (hs : UniqueDiffNear 𝕜 s x) :
     IsSymmSndFDerivWithinAt 𝕜 f s x := by
   simp only [← isSymmSndFDerivWithinAt_univ, ← contDiffWithinAt_univ] at h hf
-  exact h.mono_of_mem_nhdsWithin univ_mem hf hs uniqueDiffOn_univ hx
+  exact h.mono_of_mem_nhdsWithin univ_mem hf hs .univ
 
-theorem isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+theorem isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin (hs : UniqueDiffNear 𝕜 s x) :
     IsSymmSndFDerivWithinAt 𝕜 f s x ↔
       (iteratedFDerivWithin 𝕜 2 f s x).domDomCongr Fin.revPerm =
         iteratedFDerivWithin 𝕜 2 f s x := by
   simp_rw [IsSymmSndFDerivWithinAt, ContinuousMultilinearMap.ext_iff, Fin.forall_fin_succ_pi,
     Fin.forall_fin_zero_pi]
-  simp [iteratedFDerivWithin_two_apply f hs hx, eq_comm]
+  simp [iteratedFDerivWithin_two_apply f hs, eq_comm]
 
 theorem isSymmSndFDerivAt_iff_iteratedFDeriv :
     IsSymmSndFDerivAt 𝕜 f x ↔
       (iteratedFDeriv 𝕜 2 f x).domDomCongr Fin.revPerm = iteratedFDeriv 𝕜 2 f x := by
   simp only [← isSymmSndFDerivWithinAt_univ, ← iteratedFDerivWithin_univ]
-  exact isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin uniqueDiffOn_univ (mem_univ _)
+  exact isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin .univ
 
 theorem IsSymmSndFDerivWithinAt.iteratedFDerivWithin_cons {x v w : E}
-    {hf : IsSymmSndFDerivWithinAt 𝕜 f s x} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    {hf : IsSymmSndFDerivWithinAt 𝕜 f s x} (hs : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 2 f s x ![v, w] = iteratedFDerivWithin 𝕜 2 f s x ![w, v] := by
-  simp_rw [isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin hs hx, ContinuousMultilinearMap.ext_iff,
+  simp_rw [isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin hs, ContinuousMultilinearMap.ext_iff,
     ContinuousMultilinearMap.domDomCongr_apply] at hf
   convert hf ![w, v] using 2
   ext i
@@ -191,20 +191,20 @@ theorem IsSymmSndFDerivWithinAt.iteratedFDerivWithin_cons {x v w : E}
 theorem IsSymmSndFDerivAt.iteratedFDeriv_cons {x v w : E} {hf : IsSymmSndFDerivAt 𝕜 f x} :
     iteratedFDeriv 𝕜 2 f x ![v, w] = iteratedFDeriv 𝕜 2 f x ![w, v] := by
   simp only [← isSymmSndFDerivWithinAt_univ, ← iteratedFDerivWithin_univ] at *
-  exact hf.iteratedFDerivWithin_cons uniqueDiffOn_univ (mem_univ _)
+  exact hf.iteratedFDerivWithin_cons .univ
 
 /-- If a function is analytic within a set at a point, then its second derivative is symmetric. -/
 theorem ContDiffWithinAt.isSymmSndFDerivWithinAt_of_omega (hf : ContDiffWithinAt 𝕜 ω f s x)
-    (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x) :
     IsSymmSndFDerivWithinAt 𝕜 f s x := by
-  rw [isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin hs hx]
-  exact hf.domDomCongr_iteratedFDerivWithin hs hx _
+  rw [isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin hs]
+  exact hf.domDomCongr_iteratedFDerivWithin hs _
 
 /-- If a function is analytic at a point, then its second derivative is symmetric. -/
 theorem ContDiffAt.isSymmSndFDerivAt_of_omega (hf : ContDiffAt 𝕜 ω f x) :
     IsSymmSndFDerivAt 𝕜 f x := by
   simp only [← isSymmSndFDerivWithinAt_univ, ← contDiffWithinAt_univ] at hf ⊢
-  exact hf.isSymmSndFDerivWithinAt_of_omega uniqueDiffOn_univ (mem_univ _)
+  exact hf.isSymmSndFDerivWithinAt_of_omega .univ
 
 end General
 
@@ -562,15 +562,21 @@ of the set, then its second derivative there is symmetric. Over a field
 different from `ℝ` or `ℂ`, we should require that the function is analytic. -/
 theorem ContDiffWithinAt.isSymmSndFDerivWithinAt {n : ℕ∞ω}
     (hf : ContDiffWithinAt 𝕜 n f s x) (hn : minSmoothness 𝕜 2 ≤ n)
-    (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ closure (interior s)) (h'x : x ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ closure (interior s)) (h'x : x ∈ s) :
     IsSymmSndFDerivWithinAt 𝕜 f s x := by
   /- We argue that, at interior points, the second derivative is symmetric, and moreover by
   continuity it converges to the second derivative at `x`. Therefore, the latter is also
   symmetric. -/
   obtain ⟨m, hm, hmn, m_ne⟩ := exist_minSmoothness_le_ne_infty hn
-  rcases (hf.of_le hmn).contDiffOn' le_rfl (by simp [m_ne]) with ⟨u, u_open, xu, hu⟩
-  simp only [insert_eq_of_mem h'x] at hu
-  have h'u : UniqueDiffOn 𝕜 (s ∩ u) := hs.inter u_open
+  obtain ⟨u, u_open, xu, hu, h'u⟩ : ∃ u, IsOpen u ∧ x ∈ u ∧ ContDiffOn 𝕜 m f (s ∩ u) ∧
+      UniqueDiffOn 𝕜 (s ∩ u) := by
+    rcases (hf.of_le hmn).contDiffOn' le_rfl (by simp [m_ne]) with ⟨u, u_open, xu, hu⟩
+    obtain ⟨U, hUo, hxU, hU⟩ := hs.exists_isOpen_uniqueDiffOn
+    rw [insert_eq_of_mem h'x] at hu hU
+    refine ⟨u ∩ U, u_open.inter hUo, ⟨xu, hxU⟩, hu.mono ?_, ?_⟩
+    · exact inter_subset_inter_right _ inter_subset_left
+    · rw [inter_comm u, ← inter_assoc]
+      exact hU.inter u_open
   obtain ⟨y, hy, y_lim⟩ : ∃ y, (∀ (n : ℕ), y n ∈ interior s) ∧ Tendsto y atTop (𝓝 x) :=
     mem_closure_iff_seq_limit.1 hx
   have L : ∀ᶠ k in atTop, y k ∈ u := y_lim (u_open.mem_nhds xu)
