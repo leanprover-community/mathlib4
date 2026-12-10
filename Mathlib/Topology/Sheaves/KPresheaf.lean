@@ -185,7 +185,7 @@ def toKPresheafObjRcCocone :
 
 variable (K) in
 /-- If `F` is a presheaf and `K` is a compact, then `F.toKPresheafObj K` identifies to the colimit
-of `F.obj (op U.val)` for all open relatively compacts neighbourhoods `U` of `K`.
+of `F.obj (op U.val)` for all open relatively compact neighbourhoods `U` of `K`.
 -/
 def isColimitToKPresheafObjRcCocone [T2Space X] [LocallyCompactSpace X] :
     IsColimit (toKPresheafObjRcCocone F K) :=
