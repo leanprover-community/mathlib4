@@ -98,9 +98,12 @@ theorem one_div_le_one_div (ha : 0 < a) (hb : 0 < b) : 1 / a ≤ 1 / b ↔ b ≤
 theorem one_div_lt_one_div (ha : 0 < a) (hb : 0 < b) : 1 / a < 1 / b ↔ b < a :=
   div_lt_div_iff_of_pos_left zero_lt_one ha hb
 
+-- `@zero_lt_one α ..` elaborates but breaks these `rwa` proofs; keep explicit holes.
+set_option linter.style.ellipsisPlaceholders false in
 theorem one_lt_one_div (h1 : 0 < a) (h2 : a < 1) : 1 < 1 / a := by
   rwa [lt_one_div (@zero_lt_one α _ _ _ _ _) h1, one_div_one]
 
+set_option linter.style.ellipsisPlaceholders false in
 theorem one_le_one_div (h1 : 0 < a) (h2 : a ≤ 1) : 1 ≤ 1 / a := by
   rwa [le_one_div (@zero_lt_one α _ _ _ _ _) h1, one_div_one]
 
