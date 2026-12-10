@@ -369,6 +369,9 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
       else return none
     | _ => pure none
 
+@[match_pattern, expose] def _root_.Lean.mkApp14 (f a b c d e g h i j k l m n o : Expr) :=
+  mkApp8 (mkApp6 f a b c d e g) h i j k l m n o
+
 set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
@@ -617,6 +620,31 @@ where
     | AddAction.orbitRel.Quotient G M _ _ => checkIsAddQuotient G M
     | _ =>
       trace[Elab.DiffGeo.MDiff] "`{e}` is not a quotient by a group action"
+      -- Check if the charted space structure on `e` is induced by an atlas via (e.g.) a quotient,
+      -- i.e. search for a `ContMDiffTransitions` instance on a map from a manifold into `e`.
+      -- If successful, this will tell us the right model already.
+      let fromTransitions ← findSomeLocalInstanceOf? `ContMDiffTransitions fun _inst type ↦ do
+        -- We don't use `match_expr` here to avoid importing `ContMDiffTransitions`,
+        -- this would also create cyclic imports.
+        match type with
+        | mkApp14 (.const `ContMDiffTransitions _) M _ _H _ _ _k _ _E _ _ I _n M' f =>
+          let f ← ensureIsFunction f
+          trace[Elab.DiffGeo.MDiff] "found a `ContMDiffTransitions` instance"
+          match f with
+          | .forallE _ src tgt _ =>
+            if !(← withReducible (pureIsDefEq src M)) then
+              trace[Elab.DiffGeo.MDiff]
+                "`{f}` has domain `{src}`, which is not reducibly defeq to `{M}`"
+              return none
+            if !(← withReducible (pureIsDefEq tgt M')) then
+              trace[Elab.DiffGeo.MDiff]
+                "`{f}` maps into `{tgt}`, which is not reducibly defeq to `{M'}`"
+              return none
+            return some I
+          | _ => throwError "Expected `{f}` to be a function"
+        | _ => return none
+      if let some I := fromTransitions then return I else
+      -- Otherwise, try to find a manifold structure on `e` directly.
       fromManifoldInner e
   /-- Attempt to find a model with corners on a space of continuous linear maps -/
   -- Note that (continuous) linear equivalences are not an abelian group, so are not a model with

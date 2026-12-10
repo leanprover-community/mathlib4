@@ -17,11 +17,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' H'} {n : ℕ∞ω} [IsManifold I n M]
   [IsManifold J n N]
-  [T2Space M] [LocallyCompactSpace M]
 
 section multiplicative
 
-variable {G : Type*} [Group G] [MulAction G M]
+variable [T2Space M] [LocallyCompactSpace M]
+  {G : Type*} [Group G] [MulAction G M]
   [ContinuousConstSMul G M] [IsCancelSMul G M]
   [ContMDiffConstSMul I n G M]
 
@@ -104,7 +104,8 @@ end multiplicative
 
 section additive
 
-variable {G : Type*} [AddGroup G] [AddAction G M]
+variable [T2Space M] [LocallyCompactSpace M]
+  {G : Type*} [AddGroup G] [AddAction G M]
   [ProperlyDiscontinuousVAdd G M] [ContinuousConstVAdd G M] [IsCancelVAdd G M]
   [ContMDiffConstVAdd I n G M]
 
