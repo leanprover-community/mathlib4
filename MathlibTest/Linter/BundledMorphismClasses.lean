@@ -25,7 +25,7 @@ def LinearMapFoo.ofClass (f : F) : M →ₗ[R] N := LinearMap.ofClass f
 def LinearMapClass.toLinearMap (f : F) : M →ₗ[R] N := LinearMap.ofClass f
 
 -- We also exclude deprecated declarations.
-@[deprecated LinearMap.bar (since := "2026-09-07")]
+@[deprecated LinearMap.bar +typeChanged (since := "2026-12-12")]
 def LinearMapFoo.bar' (f : F) : M →ₗ[R] N := LinearMap.ofClass f
 
 -- The linter does not fire on instances either.
@@ -83,14 +83,14 @@ section theorems
 
 -- We don't lint on deprecated theorems.
 @[deprecated "test-only; deprecated forever" (since := "9999-12-31")]
-lemma foolem' {f : F} : LinearMap.baz (R := R) f = f := sorry
+lemma foolem' {f : F} : LinearMap.baz (R := R) f = f := by simp [LinearMap.baz]
 
 -- This errors: LinearMap.baz is a definition in terms of a morphism class,
 -- so this lemma should be stated for a linear map.
-lemma foolem {f : F} : LinearMap.baz (R := R) f = f := sorry
+lemma foolem {f : F} : LinearMap.baz (R := R) f = f := by simp [LinearMap.baz]
 
 -- This version is better.
-lemma foolem_fixed {f : M →ₗ[R] N} : LinearMap.baz (R := R) f = f := sorry
+lemma foolem_fixed {f : M →ₗ[R] N} : LinearMap.baz (R := R) f = f := rfl
 
 -- A theorem referencing (e.g.) LinearMap.ofClass is not linted: these class projections are
 -- exempt. (Currently, we hard-code idealised names for these. TODO make nicer!)
@@ -98,10 +98,10 @@ lemma coe_ofClass {f : F} : ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 -- This theorem references LinearMap.ofClass (which is fine), and LinearMap.baz (which is not).
-lemma withProjection {f : F} : LinearMap.baz (R := R) (LinearMap.ofClass f) = f := sorry
+lemma withProjection {f : F} : LinearMap.baz (R := R) (LinearMap.ofClass f) = f := rfl
 
 /--
-error: -- Found 5 errors in 14 declarations (plus 0 automatically generated ones) in the current file with 1 linters
+error: -- Found 5 errors in 14 declarations (plus 2 automatically generated ones) in the current file with 1 linters
 
 /- The `defsWithMorphismClass` linter reports:
 FOUND definitions with a bundled morphism argument.
