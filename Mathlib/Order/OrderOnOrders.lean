@@ -44,7 +44,7 @@ def Preorder.reflTransGen (r : α → α → Prop) : Preorder α where
   le_trans _ _ _ := Relation.ReflTransGen.trans
 
 /-- Reflexive transitive closure is lower adjoint to taking the `le` relation. -/
-def gi_relation_to_preorder :
+def giReflTransGen :
     GaloisInsertion (Preorder.reflTransGen) (fun p : Preorder α ↦ p.le) where
   choice r h : Preorder α :=
     have r_of_reflTransGen {a b : α} (hab : Relation.ReflTransGen r a b) : r a b := h a b hab
@@ -86,7 +86,7 @@ instance instCompleteLattice : CompleteLattice (Preorder α) where
     le_trans := fun _ _ _ ↦ Eq.trans
     lt_iff_le_not_ge := by tauto }
   bot_le p a b h_a_eq_b := by rw [h_a_eq_b]
-  __ := gi_relation_to_preorder.liftCompleteLattice
+  __ := giReflTransGen.liftCompleteLattice
 
 @[simp] theorem inf_le_iff (p q : Preorder α) (a b : α) :
     (p ⊓ q).le a b ↔ p.le a b ∧ q.le a b := Iff.rfl
