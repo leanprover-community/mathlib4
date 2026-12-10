@@ -120,7 +120,7 @@ lemma discreteMeasure_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
 
 lemma discreteMeasure_id_apply₀ {w : α → ℝ≥0∞} (hs : NullMeasurableSet s (discreteMeasure w id)) :
     discreteMeasure w id s = ∑' a, s.indicator w a := by
-  rw [discreteMeasure, sum_apply₀ _ hs]
+  rw [discreteMeasure_def, sum_apply₀ _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases hw : w a = 0
   · rw [smul_apply, hw, zero_smul, indicator_apply_eq_zero.2 fun _ ↦ hw]
