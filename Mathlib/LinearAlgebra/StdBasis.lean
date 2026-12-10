@@ -132,6 +132,14 @@ theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x 
 theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :=
   Basis.equivFun_ofEquivFun _
 
+variable {R η} in
+@[simp]
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
+  classical
+  exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
+
 variable {η}
 
 /-- The `R`-submodule of `η → R` consisting of functions supported in the subset `s`. -/
