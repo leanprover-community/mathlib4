@@ -799,6 +799,16 @@ theorem mul_mod_mul_left {p₁ p₂ q : R[X]} : (q * p₁) % (q * p₂) = q * (p
     rw [h1, mod_eq_self_iff (mul_ne_zero hq hp₂), degree_mul, degree_mul]
     exact WithBot.add_lt_add_left (degree_ne_bot.mpr hq) (degree_mod_lt p₁ hp₂)
 
+theorem mod_comp_neg_X (p q : R[X]) : (p % q).comp (-X) = p.comp (-X) % q.comp (-X) := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hdvd : q.comp (-X) ∣ p.comp (-X) - (p % q).comp (-X) := by
+    rw [← sub_comp, dvd_comp_neg_X_iff, comp_neg_X_comp_neg_X]
+    exact ⟨p / q, sub_eq_of_eq_add (EuclideanDomain.div_add_mod p q).symm⟩
+  rw [mod_eq_of_dvd_sub hdvd, (mod_eq_self_iff (comp_neg_X_eq_zero_iff.not.mpr hq)).mpr]
+  rw [degree_comp_neg_X, degree_comp_neg_X]
+  exact EuclideanDomain.mod_lt p hq
+
 end Field
 
 end Polynomial

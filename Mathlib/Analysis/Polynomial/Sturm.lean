@@ -142,7 +142,7 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (h
 /-- **Sturm–Tarski theorem**: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
 at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and
 `p' * q` at `a` minus the number at `b`. -/
-theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b)
+theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b)
     (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     tarskiQueryOn p q (Ioo a b) =
       (sturmSignVariations p (derivative p * q) (sign ∘ eval a) : ℤ) -
@@ -153,14 +153,15 @@ theorem tarskiQueryOn_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab
 /-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
 the number at `b`. -/
-theorem card_roots_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
+theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
     (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     #{ x ∈ p.roots.toFinset | x ∈ Ioo a b } =
       (sturmSignVariations p (derivative p) (sign ∘ eval a) : ℤ) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
-  simpa [tarskiQueryOn] using tarskiQueryOn_eq_sturmSignVariations_sub (q := 1) hab hpa hpb
+  simpa [tarskiQueryOn] using tarskiQueryOn_Ioo_eq_sturmSignVariations_sub (q := 1) hab hpa hpb
 
-theorem sturmSignVariations_sub_tarskiQueryOn_eq (p q : ℝ[X]) (a : ℝ) (ha : p.eval a ≠ 0) :
+theorem sturmSignVariations_sub_tarskiQueryOn_Ioi_eq {p : ℝ[X]} (q : ℝ[X]) {a : ℝ}
+    (ha : p.eval a ≠ 0) :
     sturmSignVariations p (p.derivative * q) (sign ∘ eval a) - tarskiQueryOn p q (Ioi a) =
       sturmSignVariations p (p.derivative * q) (sign ∘ leadingCoeff) := by
   have hp : p ≠ 0 := by rintro rfl; simp at ha
@@ -190,6 +191,62 @@ theorem sturmSignVariations_sub_tarskiQueryOn_eq (p q : ℝ[X]) (a : ℝ) (ha : 
   have hT : tarskiQueryOn p q (Ioi a) = tarskiQueryOn p q (Ioo a b) := by
     refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
     simp [hroot hp_mem x (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2]
-  rw [hT, tarskiQueryOn_eq_sturmSignVariations_sub hab ha hpb, sub_sub_cancel, hV]
+  rw [hT, tarskiQueryOn_Ioo_eq_sturmSignVariations_sub hab ha hpb, sub_sub_cancel, hV]
+
+theorem card_roots_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (hpa : p.eval a ≠ 0) :
+    #{ x ∈ p.roots.toFinset | x ∈ Ioi a } =
+      sturmSignVariations p (derivative p) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  rw [eq_sub_iff_add_eq', eq_comm, ← sub_eq_iff_eq_add]
+  simpa [tarskiQueryOn] using sturmSignVariations_sub_tarskiQueryOn_Ioi_eq 1 hpa
+
+theorem sturmSignVariations_add_tarskiQueryOn_Iio_eq {p : ℝ[X]} (q : ℝ[X]) {b : ℝ}
+    (hb : p.eval b ≠ 0) :
+    sturmSignVariations p (p.derivative * q) (sign ∘ eval b) + tarskiQueryOn p q (Iio b) =
+      sturmSignVariations p (p.derivative * q)
+        (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) := by
+  have h := @sturmSignVariations_sub_tarskiQueryOn_Ioi_eq (p.comp (-X)) ((-q).comp (-X)) (-b)
+    (by simpa using hb)
+  have hd : derivative (p.comp (-X)) * (-q).comp (-X) = (derivative p * q).comp (-X) := by
+    simp [derivative_comp, mul_comp]
+  have hT : tarskiQueryOn p (-q) (Iio b) = -tarskiQueryOn p q (Iio b) := by
+    simp [tarskiQueryOn, Left.sign_neg]
+  rw [hd, tarskiQueryOn_comp_neg_X_Ioi, hT, sub_neg_eq_add, sturmSignVariations,
+    sturmSignVariations, sturmSeq_comp_neg_X, List.map_map, List.map_map] at h
+  simpa [Function.comp_def] using h
+
+theorem card_roots_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (hpb : p.eval b ≠ 0) :
+    #{ x ∈ p.roots.toFinset | x ∈ Iio b } =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ eval b) := by
+  rw [eq_sub_iff_add_eq']
+  simpa [tarskiQueryOn] using sturmSignVariations_add_tarskiQueryOn_Iio_eq 1 hpb
+
+theorem tarskiQueryOn_univ_eq_sturmSignVariations_sub (p q : ℝ[X]) :
+    tarskiQueryOn p q univ =
+      (sturmSignVariations p (p.derivative * q)
+        (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) : ℤ) -
+        sturmSignVariations p (p.derivative * q) (sign ∘ leadingCoeff) := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [tarskiQueryOn, sturmSignVariations]
+  -- split the line at a point `a` which is not a root of `p`
+  obtain ⟨a, ha⟩ := Infinite.exists_notMem_finset p.roots.toFinset
+  have hpa : p.eval a ≠ 0 := fun h => ha (Multiset.mem_toFinset.mpr ((mem_roots hp).mpr h))
+  have hsplit :
+      tarskiQueryOn p q univ = tarskiQueryOn p q (Iio a) + tarskiQueryOn p q (Ioi a) := by
+    simp only [tarskiQueryOn, mem_univ, Finset.filter_true, mem_Iio, mem_Ioi]
+    rw [← Finset.sum_filter_add_sum_filter_not _ (· < a)]
+    congr 2
+    exact Finset.filter_congr fun x hx => by grind
+  rw [hsplit,
+    ← sturmSignVariations_add_tarskiQueryOn_Iio_eq q hpa,
+    ← sturmSignVariations_sub_tarskiQueryOn_Ioi_eq q hpa]
+  ring
+
+theorem card_roots_univ_eq_sturmSignVariations_sub (p : ℝ[X]) :
+    #p.roots.toFinset =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  simpa [tarskiQueryOn] using tarskiQueryOn_univ_eq_sturmSignVariations_sub p 1
 
 end Polynomial
