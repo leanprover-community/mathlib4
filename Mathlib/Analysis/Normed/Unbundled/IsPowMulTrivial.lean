@@ -14,9 +14,9 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Triviality of power-multiplicative norms
+# Triviality of power-multiplicative ring norms
 
-In this file, we prove triviality of power-multiplicative norms over trivially normed rings.
+In this file, we prove triviality of power-multiplicative ring norms on integral elements.
 
 ## Main Results
 
