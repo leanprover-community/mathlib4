@@ -104,7 +104,7 @@ theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
-  simp_rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
+  rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
     toMatrix_trace_eq R b.reindexFinsetRange b]
 
 variable {R} in
