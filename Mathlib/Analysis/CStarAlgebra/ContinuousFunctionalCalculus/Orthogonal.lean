@@ -76,7 +76,7 @@ lemma cfcₙ_real_left (f : ℝ → ℝ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b 
 lemma cfcₙ_real_right (f : ℝ → ℝ) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=
   (h.symm.cfcₙ_real_left f).symm
 
-variable [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+variable [PartialOrder A] [StarOrderedRing A]
 
 open scoped NNReal
 
