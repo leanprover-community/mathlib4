@@ -607,12 +607,12 @@ theorem lift_eq_natCast_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a = n ↔ a 
 @[deprecated (since := "2026-10-20")] alias lift_eq_nat_iff := lift_eq_natCast_iff
 
 @[simp]
-theorem lift_eq_zero {a : Cardinal.{v}} : lift.{u} a = 0 ↔ a = 0 :=
-  lift_injective.eq_iff' lift_zero
+theorem lift_eq_zero {a : Cardinal.{v}} : lift.{u} a = 0 ↔ a = 0 := by
+  simpa using lift_eq_natCast_iff (n := 0)
 
 @[simp]
-theorem lift_eq_one {a : Cardinal.{v}} : lift.{u} a = 1 ↔ a = 1 :=
-  lift_injective.eq_iff' lift_one
+theorem lift_eq_one {a : Cardinal.{v}} : lift.{u} a = 1 ↔ a = 1 := by
+  simpa using lift_eq_natCast_iff (n := 1)
 
 @[simp]
 theorem lift_eq_ofNat_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
@@ -664,14 +664,14 @@ theorem natCast_le_lift_iff {n : ℕ} {a : Cardinal.{u}} : n ≤ lift.{v} a ↔ 
 @[deprecated (since := "2026-10-20")] alias nat_le_lift_iff := natCast_le_lift_iff
 
 @[simp]
-theorem ofNat_le_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    ofNat(n) ≤ lift.{v} a ↔ ofNat(n) ≤ a :=
-  natCast_le_lift_iff
-
-@[simp]
 theorem one_le_lift_iff {a : Cardinal.{u}} :
     1 ≤ lift.{v} a ↔ 1 ≤ a := by
   simpa using natCast_le_lift_iff (n := 1)
+
+@[simp]
+theorem ofNat_le_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    ofNat(n) ≤ lift.{v} a ↔ ofNat(n) ≤ a :=
+  natCast_le_lift_iff
 
 @[simp]
 theorem lift_lt_natCast_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a < n ↔ a < n := by
@@ -691,11 +691,6 @@ theorem natCast_lt_lift_iff {n : ℕ} {a : Cardinal.{u}} : n < lift.{v} a ↔ n 
 @[deprecated (since := "2026-10-20")] alias nat_lt_lift_iff := natCast_lt_lift_iff
 
 @[simp]
-theorem ofNat_lt_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    ofNat(n) < lift.{v} a ↔ ofNat(n) < a :=
-  natCast_lt_lift_iff
-
-@[simp]
 theorem zero_lt_lift_iff {a : Cardinal.{u}} :
     0 < lift.{v} a ↔ 0 < a := by
   simpa using natCast_lt_lift_iff (n := 0)
@@ -704,6 +699,11 @@ theorem zero_lt_lift_iff {a : Cardinal.{u}} :
 theorem one_lt_lift_iff {a : Cardinal.{u}} :
     1 < lift.{v} a ↔ 1 < a := by
   simpa using natCast_lt_lift_iff (n := 1)
+
+@[simp]
+theorem ofNat_lt_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    ofNat(n) < lift.{v} a ↔ ofNat(n) < a :=
+  natCast_lt_lift_iff
 
 theorem mk_coe_finset {α : Type u} {s : Finset α} : #s = ↑(Finset.card s) := by simp
 
