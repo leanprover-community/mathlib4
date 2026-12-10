@@ -273,9 +273,9 @@ instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrder
 @[to_dual (attr := simps -fullyApplied)
 /-- A version of `WithBot.map` for `RingHom`s. -/]
 protected def _root_.RingHom.withTopMap {R S : Type*}
-    [NonAssocSemiring R] [PartialOrder R] [Subsingleton (AddUnits R)]
+    [NonAssocSemiring R] [Subsingleton (AddUnits R)]
     [DecidableEq R] [Nontrivial R]
-    [NonAssocSemiring S] [PartialOrder S] [Subsingleton (AddUnits S)]
+    [NonAssocSemiring S] [Subsingleton (AddUnits S)]
     [DecidableEq S] [Nontrivial S]
     (f : R →+* S) (hf : Function.Injective f) : WithTop R →+* WithTop S :=
   { MonoidWithZeroHom.withTopMap f.toMonoidWithZeroHom hf, f.toAddMonoidHom.withTopMap with }
