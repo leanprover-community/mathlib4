@@ -17,7 +17,6 @@ A tactic which uses `ring` to rewrite expressions. This can be used non-terminal
 ring expressions in the goal such as `⊢ P (x + x + x)` ~> `⊢ P (x * 3)`, as well as being able to
 prove some equations that `ring` cannot because they involve ring reasoning inside a subterm,
 such as `sin (x + y) + sin (y + x) = 2 * sin (x + y)`.
-
 -/
 
 public meta section
@@ -77,6 +76,7 @@ Evaluates an expression `e` into a normalized representation as a polynomial.
 
 This is a variant of `Mathlib.Tactic.Ring.eval`, the main driver of the `ring` tactic.
 It differs in
+
 * operating on `Expr` (input) and `Simp.Result` (output), rather than typed `Qq` versions of these;
 * throwing an error if the expression `e` is an atom for the `ring` tactic.
 -/

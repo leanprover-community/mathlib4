@@ -6,12 +6,13 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Algebra.Group.Ext
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.Tactic.Abel
+
+import Mathlib.Algebra.Group.Ext
 
 /-!
 # Basic facts about biproducts in preadditive categories.
@@ -23,10 +24,8 @@ In (or between) preadditive categories,
   or, in the binary case, `total : fst ≫ inl + snd ≫ inr = 𝟙 X`.
 
 * Any (binary) `product` or (binary) `coproduct` is a (binary) `biproduct`.
-
 * In any category (with zero morphisms), if `biprod.map f g` is an isomorphism,
   then both `f` and `g` are isomorphisms.
-
 * If `f` is a morphism `X₁ ⊞ X₂ ⟶ Y₁ ⊞ Y₂` whose `X₁ ⟶ Y₁` entry is an isomorphism,
   then we can construct isomorphisms `L : X₁ ⊞ X₂ ≅ X₁ ⊞ X₂` and `R : Y₁ ⊞ Y₂ ≅ Y₁ ⊞ Y₂`
   so that `L.hom ≫ g ≫ R.hom` is diagonal (with `X₁ ⟶ Y₁` component still `f`),
@@ -38,7 +37,6 @@ In (or between) preadditive categories,
 
 * If `f : W ⊞ X ⟶ Y ⊞ Z` is an isomorphism, either `𝟙 W = 0`,
   or at least one of the component maps `W ⟶ Y` and `W ⟶ Z` is nonzero.
-
 * If `f : ⨁ S ⟶ ⨁ T` is an isomorphism,
   then every column (corresponding to a nonzero summand in the domain)
   has some nonzero matrix entry.
@@ -51,11 +49,9 @@ matrices over a ring, in particular the Schur complement (see
 `Mathlib/LinearAlgebra/Matrix/SchurComplement.lean`). In particular, the declarations
 `CategoryTheory.Biprod.isoElim`, `CategoryTheory.Biprod.gaussian`
 and `Matrix.invertibleOfFromBlocks₁₁Invertible` are all closely related.
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -801,8 +797,7 @@ theorem Biprod.column_nonzero_of_iso {W X Y Z : C} (f : W ⊞ X ⟶ Y ⊞ Z) [Is
     simp only [Category.assoc]
     rw [comp_add_assoc, add_comp]
     conv_lhs =>
-      congr
-      next => skip
+      enter [2]
       slice 1 3
       rw [a₂]
     simp only [zero_comp, add_zero]
@@ -1001,7 +996,6 @@ lemma preservesBinaryProducts_of_preservesBinaryBiproducts [PreservesBinaryBipro
 end
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A functor between preadditive categories that preserves (zero morphisms and) binary products
 preserves binary biproducts. -/
 lemma preservesBinaryBiproduct_of_preservesBinaryProduct {X Y : C} [PreservesLimit (pair X Y) F] :
@@ -1072,7 +1066,6 @@ lemma preservesBinaryCoproducts_of_preservesBinaryBiproducts [PreservesBinaryBip
 end
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A functor between preadditive categories that preserves (zero morphisms and) binary coproducts
 preserves binary biproducts. -/
 lemma preservesBinaryBiproduct_of_preservesBinaryCoproduct {X Y : C}

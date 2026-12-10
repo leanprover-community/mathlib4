@@ -35,7 +35,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `nhdsSetWithin s t`: the filter of neighborhoods of a set `s` within another set `t`,
   defined as `𝓝ˢ s ⊓ 𝓟 t` and denoted by `𝓝ˢ[t] s` in the `Topology` scope.
-
 * `nhdsKer s`: The *neighborhoods kernel* of a set is the intersection of all its neighborhoods.
   In an Alexandrov-discrete space, this is the smallest neighborhood of the set.
 
@@ -46,7 +45,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `ContinuousAt f x`: a function `f` is continuous at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝 x`.
-
 * `ContinuousWithinAt f s x`: a function `f` is continuous within a set `s` at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝[s] x`.
 
@@ -71,7 +69,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `ClusterPt x F`: a point `x` is a *cluster point* of a filter `F`,
   if `𝓝 x` is not disjoint with `F`.
-
 * `MapClusterPt x F u`: a point `x` is a *cluster point* of a function `u` along a filter `F`,
   if it is a cluster point of the filter `Filter.map u F`.
 
@@ -86,7 +83,6 @@ as well as other definitions that rely on `Filter`s.
 
 * `CompactSpace`, `NoncompactSpace`: typeclasses saying that the whole space
   is a compact set / is not a compact set, respectively.
-
 * `WeaklyLocallyCompactSpace X`: typeclass saying that every point of `X`
   has a compact neighborhood.
 
@@ -127,9 +123,11 @@ open scoped Topology
 /-- A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all
 neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the
 infimum over the principal filters of all open sets containing `x`. -/
-@[wikidata Q3275652]
-irreducible_def nhds (x : X) : Filter X :=
+@[no_expose, wikidata Q3275652]
+def nhds (x : X) : Filter X :=
   ⨅ s ∈ { s : Set X | x ∈ s ∧ IsOpen s }, 𝓟 s
+
+alias nhds_def := nhds.eq_def
 
 @[inherit_doc]
 scoped[Topology] notation "𝓝" => nhds
@@ -257,7 +255,6 @@ def IsLocallyClosedAt (s : Set X) (x : X) : Prop :=
   ∃ U ∈ 𝓝 x, ∃ Z, IsClosed Z ∧ U ∩ s = U ∩ Z
 
 section Lim
-
 
 /-- If `f` is a filter, then `Filter.lim f` is a limit of the filter, if it exists. -/
 noncomputable def Filter.lim [Nonempty X] (f : Filter X) : X :=

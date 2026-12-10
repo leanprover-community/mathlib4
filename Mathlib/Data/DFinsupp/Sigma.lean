@@ -19,11 +19,9 @@ public import Mathlib.Data.Fintype.Quotient
   `Sigma` type. Inverse of `DFinsupp.sigmaCurry`.
 * `DFinsupp.sigmaCurryEquiv`: `DFinsupp.sigmaCurry` and `DFinsupp.sigmaUncurry` bundled into a
   bijection.
-
 -/
 
 @[expose] public section
-
 
 universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 

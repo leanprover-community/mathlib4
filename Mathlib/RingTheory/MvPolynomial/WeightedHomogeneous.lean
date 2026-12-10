@@ -24,25 +24,21 @@ occurring in `φ` have the same weighted degree `m`.
 
 * `weightedTotalDegree' w φ` : the weighted total degree of a multivariate polynomial with respect
   to the weights `w`, taking values in `WithBot M`.
-
 * `weightedTotalDegree w φ` : When `M` has a `⊥` element, we can define the weighted total degree
   of a multivariate polynomial as a function taking values in `M`.
 
 * `IsWeightedHomogeneous w φ m`: a predicate that asserts that `φ` is weighted homogeneous
   of weighted degree `m` with respect to the weights `w`.
-
 * `weightedHomogeneousSubmodule R w m`: the submodule of homogeneous polynomials
   of weighted degree `m`.
 
 * `weightedHomogeneousComponent w m`: the additive morphism that projects polynomials
   onto their summand that is weighted homogeneous of degree `n` with respect to `w`.
-
 * `sum_weightedHomogeneousComponent`: every polynomial is the sum of its weighted homogeneous
   components.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -59,7 +55,6 @@ section AddCommMonoid
 variable [AddCommMonoid M]
 
 /-! ### `weight` -/
-
 
 section SemilatticeSup
 
@@ -689,7 +684,6 @@ def weightedDecomposition [DecidableEq M] :
     rw [← Subtype.coe_inj, decompose'_apply]
     exact weightedHomogeneousComponent_directSum R w x m
 
-
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Given a weight, `MvPolynomial` as a graded algebra -/
 @[instance_reducible]
@@ -722,6 +716,15 @@ lemma weightedHomogeneousComponent_mem_of_mem [DecidableEq M] {I : Ideal (MvPoly
     (h : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) {p : MvPolynomial σ R} (hp : p ∈ I)
     (m : M) : (weightedHomogeneousComponent w m p) ∈ I :=
   (mem_iff_weightedHomogeneousComponent_mem R w h p).mp hp m
+
+variable {R w} in
+lemma weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right [PartialOrder M]
+    [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {i n : M}
+    {f q : MvPolynomial σ R} (hq : q.IsWeightedHomogeneous w i) (hin : i ≤ n) :
+    weightedHomogeneousComponent w n (f * q) = weightedHomogeneousComponent w (n - i) f * q := by
+  classical
+  simp_rw [← weightedDecomposition.decompose'_apply]
+  exact DirectSum.coe_decompose_mul_of_right_mem_of_le _ hq hin
 
 end GradedAlgebra
 

@@ -30,7 +30,6 @@ and `fderiv`/`deriv` instead of `HasFDerivAt`/`HasDerivAt`.
 
 * `IsLocalMaxOn.hasFDerivWithinAt_eq_zero` : In the settings of the previous theorem, if both
   `y` and `-y` belong to the positive tangent cone, then `f' y = 0`.
-
 * `IsLocalMax.hasFDerivAt_eq_zero` :
   [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points)),
   the derivative of a differentiable function at a local extremum point equals zero.
@@ -56,7 +55,6 @@ local extremum, tangent cone, Fermat's Theorem
 -/
 
 public section
-
 
 universe u v
 

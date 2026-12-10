@@ -43,12 +43,9 @@ is not differentiable on the right at that point, and similarly differentiabilit
 
 ## Main results
 
-
 * `exists_ratio_hasDerivAt_eq_ratio_slope` and `exists_ratio_deriv_eq_ratio_slope` :
   Cauchy's Mean Value Theorem.
-
 * `exists_hasDerivAt_eq_slope` and `exists_deriv_eq_slope` : Lagrange's Mean Value Theorem.
-
 * `domain_mvt` : Lagrange's Mean Value Theorem, applied to a segment in a convex domain.
 
 * `Convex.image_sub_lt_mul_sub_of_deriv_lt`, `Convex.mul_sub_lt_image_sub_of_lt_deriv`,
@@ -63,7 +60,6 @@ is not differentiable on the right at that point, and similarly differentiabilit
 
 * `convexOn_of_deriv`, `convexOn_of_deriv2_nonneg` : if the derivative of a function
   is increasing or its second derivative is nonnegative, then the original function is convex.
-
 -/
 
 public section

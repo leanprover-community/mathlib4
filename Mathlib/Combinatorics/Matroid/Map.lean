@@ -39,7 +39,6 @@ In the definitions below, `M` and `N` are matroids on `α` and `β` respectively
   (For each nonloop `x` of `N`, the set `f ⁻¹' {x}` is a parallel class of `N.comap f`)
 
 * `Matroid.comapOn N f E` is the restriction of `N.comap f` to `E` for some `E : Set α`.
-
 * For an embedding `f : M.E ↪ β` defined on the subtype `↑M.E`,
   `Matroid.mapSetEmbedding M f` is the matroid on `β` with ground set `range f`
   whose independent sets are the images of those in `M`. This matroid is isomorphic to `M`.
@@ -51,17 +50,15 @@ In the definitions below, `M` and `N` are matroids on `α` and `β` respectively
 
 * `Matroid.mapEmbedding f` is a version of `Matroid.map` where `f : α ↪ β` is a bundled embedding.
   It is defined separately because the global injectivity of `f` gives some nicer `simp` lemmas.
-
 * `Matroid.mapEquiv f` is a version of `Matroid.map` where `f : α ≃ β` is a bundled equivalence.
   It is defined separately because we get even nicer `simp` lemmas.
 
 * `Matroid.mapSetEquiv f` is a version of `Matroid.map` where `f : M.E ≃ E` is an equivalence on
   subtypes. It gives a matroid on `β` with ground set `E`.
-
 * For `X : Set α`, `Matroid.restrictSubtype M X` is the `Matroid ↥X` with ground set
   `univ : Set ↥X`. This matroid is isomorphic to `M ↾ X`.
 
-## Implementation details
+## Implementation notes
 
 The definition of `comap` is the only place where we need to actually define a matroid from scratch.
 After `comap` is defined, we can define `map` and its variants indirectly in terms of `comap`.

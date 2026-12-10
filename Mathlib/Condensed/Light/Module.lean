@@ -14,7 +14,6 @@ public import Mathlib.Condensed.Light.Basic
 public import Mathlib.Condensed.Light.Instances
 
 /-!
-
 # Light condensed `R`-modules
 
 This file defines light condensed modules over a ring `R`.
@@ -22,13 +21,11 @@ This file defines light condensed modules over a ring `R`.
 ## Main results
 
 * Light condensed `R`-modules form an abelian category.
-
 * The forgetful functor from light condensed `R`-modules to light condensed sets has a left
   adjoint, sending a light condensed set to the corresponding *free* light condensed `R`-module.
 -/
 
 @[expose] public section
-
 
 universe u
 

@@ -17,10 +17,8 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 * `Finsupp.linearCombination R (v : ι → M)`: sends `l : ι →₀ R` to the linear combination of
   `v i` with coefficients `l i`;
 * `Finsupp.linearCombinationOn`: a restricted version of `Finsupp.linearCombination` with domain
-
 * `Fintype.linearCombination R (v : ι → M)`: sends `l : ι → R` to the linear combination of
   `v i` with coefficients `l i` (for a finite type `ι`)
-
 * `Finsupp.bilinearCombination R S`, `Fintype.bilinearCombination R S`:
   a bilinear version of `Finsupp.linearCombination` and `Fintype.linearCombination`.
   It requires that `M` is both an `R`-module and an `S`-module, with `SMulCommClass R S M`;
@@ -175,6 +173,11 @@ theorem span_eq_range_linearCombination (s : Set M) :
 theorem mem_span_iff_linearCombination (s : Set M) (x : M) :
     x ∈ span R s ↔ ∃ l : s →₀ R, linearCombination R (↑) l = x :=
   (SetLike.ext_iff.1 <| span_eq_range_linearCombination _ _) x
+
+variable {R} in
+lemma mem_span_setOfPred_iff_exists_linearCombination {p : M → Prop} {x : M} :
+    x ∈ span R {a | p a} ↔ ∃ l : {a // p a} →₀ R, linearCombination R (↑) l = x :=
+  mem_span_iff_linearCombination ..
 
 variable {R} in
 theorem mem_span_range_iff_exists_finsupp {v : α → M} {x : M} :
@@ -440,14 +443,13 @@ variable (R)
 /-- Pick some representation of `x : span R w` as a linear combination in `w`,
 `((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.2).choose`
 -/
-irreducible_def Span.repr (w : Set M) (x : span R w) : w →₀ R :=
-  ((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.2).choose
+@[no_expose] def Span.repr (w : Set M) (x : span R w) : w →₀ R :=
+  ((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.property).choose
 
 @[simp]
 theorem Span.finsupp_linearCombination_repr {w : Set M} (x : span R w) :
-    Finsupp.linearCombination R ((↑) : w → M) (Span.repr R w x) = x := by
-  rw [Span.repr_def]
-  exact ((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.2).choose_spec
+    Finsupp.linearCombination R ((↑) : w → M) (Span.repr R w x) = x :=
+  ((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.property).choose_spec
 
 end
 
@@ -475,13 +477,13 @@ lemma Submodule.mem_span_finset {s : Finset M} {x : M} :
   mpr := by rintro ⟨f, -, rfl⟩; exact sum_mem fun x hx ↦ smul_mem _ _ <| subset_span hx
 
 lemma Submodule.mem_span_iff_of_fintype {s : Set M} [Fintype s] {x : M} :
-    x ∈ span R s ↔ ∃ f : s → R, ∑ a : s, f a • a.1 = x := by
+    x ∈ span R s ↔ ∃ f : s → R, ∑ a : s, f a • a.val = x := by
   conv_lhs => rw [← Subtype.range_val (s := s)]
   exact mem_span_range_iff_exists_fun _
 
 /-- A variant of `Submodule.mem_span_finset` using `s` as the index type. -/
 lemma Submodule.mem_span_finset' {s : Finset M} {x : M} :
-    x ∈ span R s ↔ ∃ f : s → R, ∑ a : s, f a • a.1 = x :=
+    x ∈ span R s ↔ ∃ f : s → R, ∑ a : s, f a • a.val = x :=
   mem_span_iff_of_fintype
 
 /-- An element `m ∈ M` is contained in the `R`-submodule spanned by a set `s ⊆ M`, if and only if
@@ -502,11 +504,12 @@ lemma Submodule.mem_span_set' {m : M} {s : Set M} :
   refine ⟨fun h ↦ ?_, ?_⟩
   · rcases mem_span_set.1 h with ⟨c, cs, rfl⟩
     have A : c.support ≃ Fin #c.support := Finset.equivFin _
-    refine ⟨_, fun i ↦ c (A.symm i), fun i ↦ ⟨A.symm i, cs (A.symm i).2⟩, ?_⟩
+    refine ⟨_, fun i ↦ c (A.symm i), fun i ↦ ⟨A.symm i, cs (A.symm i).property⟩, ?_⟩
     rw [Finsupp.sum, ← Finset.sum_coe_sort c.support]
     exact Fintype.sum_equiv A.symm _ (fun j ↦ c j • (j : M)) (fun i ↦ rfl)
   · rintro ⟨n, f, g, rfl⟩
-    exact Submodule.sum_mem _ (fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span (g i).2))
+    exact Submodule.sum_mem _
+      (fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span (g i).property))
 
 /-- The span of a subset `s` is the union over all `n` of the set of linear combinations of at most
 `n` terms belonging to `s`. -/
@@ -517,7 +520,7 @@ lemma Submodule.span_eq_iUnion_nat (s : Set M) :
   simp only [SetLike.mem_coe, mem_iUnion, mem_image, mem_ofPred_eq, mem_span_set']
   refine exists_congr (fun n ↦ ⟨?_, ?_⟩)
   · rintro ⟨f, g, rfl⟩
-    exact ⟨fun i ↦ (f i, g i), fun i ↦ (g i).2, rfl⟩
+    exact ⟨fun i ↦ (f i, g i), fun i ↦ (g i).property, rfl⟩
   · rintro ⟨f, hf, rfl⟩
     exact ⟨fun i ↦ (f i).1, fun i ↦ ⟨(f i).2, (hf i)⟩, rfl⟩
 

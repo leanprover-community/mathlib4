@@ -20,6 +20,7 @@ linear maps `u : E →L[𝕜] F` which are **strict** and have **closed range** 
 "stable under finite-rank perturbations".
 
 More precisely, we prove the following statements:
+
 * `ContinuousLinearMap.isStrictMap_isClosed_range_iff_restrict`: given a closed
   subspace `A` of `E` of finite codimension, we have that `u` is strict with closed range
   if and only if `u.domRestrict A` is strict with closed range.
@@ -34,11 +35,12 @@ These three results show up crucially when developing the theory of Fredholm ope
 between topological vector spaces. Note that none of the results here use the Hahn-Banach
 theorem, so there is no significant restriction on the field.
 
-## Implementation details
+## Implementation notes
 
 This file covers almost exactly the content of
 [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1][bourbaki2023]. However,
 there are two notable changes compared to Bourbaki :
+
 * We treat all topological vector spaces over complete nontrivially normed fields,
   where Bourbaki restricts to locally convex spaces over `ℝ` or `ℂ`. To do so, we have to
   tweak one statement by assuming that a finite dimensional subspace is complemented, which
@@ -53,7 +55,6 @@ with Bourbaki's proof.
 ## References
 
 * [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1][bourbaki2023]
-
 -/
 
 open Topology Set Submodule Function ContinuousLinearMap
@@ -83,6 +84,7 @@ you can follow the argument by reading the source code.
 ### Step 1
 
 We prove the theorem under the assumptions that
+
 - `u` is surjective
 - `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 - `u.domRestrict A` has closed range
@@ -145,6 +147,7 @@ theorem step1 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 ### Step 2
 
 We prove the theorem under the assumptions that
+
 - `u` is surjective
 - `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/
@@ -170,6 +173,7 @@ theorem step2 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 ### Step 3
 
 We prove the theorem under the assumptions that
+
 - `u` has closed range
 - `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/

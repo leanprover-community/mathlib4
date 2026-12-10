@@ -22,7 +22,6 @@ To this end, we define five separate versions of the sum construction.
 
 * For an indexed collection `M : (i : ι) → Matroid (α i)` of matroids on different types,
   `Matroid.sigma M` is the sum of the `M i`, as a matroid on the sigma type `(Σ i, α i)`.
-
 * For an indexed collection `M : ι → Matroid α` of matroids on the same type,
   `Matroid.sum' M` is the sum of the `M i`, as a matroid on the product type `ι × α`.
 
@@ -31,11 +30,10 @@ To this end, we define five separate versions of the sum construction.
   `Matroid.disjointSigma M h` is the sum of the `M` as a `Matroid α` with ground set `⋃ i, (M i).E`.
 
 * `Matroid.sum (M : Matroid α) (N : Matroid β)` is the sum of `M` and `N` as a matroid on `α ⊕ β`.
-
 * If `M N : Matroid α` and `h : Disjoint M.E N.E`, then `Matroid.disjointSum M N h` is the sum
   of `M` and `N` as a `Matroid α` with ground set `M.E ∪ N.E`.
 
-## Implementation details
+## Implementation notes
 
 We only directly define a matroid for `Matroid.sigma`. All other versions of sum are
 defined indirectly, using `Matroid.sigma` and the API in `Matroid.map`.

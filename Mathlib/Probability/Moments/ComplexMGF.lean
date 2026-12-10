@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 
@@ -30,7 +31,6 @@ properties of the mgf from those of the characteristic function).
 ## Main results
 
 * `complexMGF_ofReal`: for `x : ℝ`, `complexMGF X μ x = mgf X μ x`.
-
 * `hasDerivAt_complexMGF`: for all `z : ℂ` such that the real part `z.re` belongs to the interior
   of the interval of definition of the mgf, `complexMGF X μ` is differentiable at `z`
   with derivative `μ[X * exp (z * X)]`.
@@ -38,7 +38,6 @@ properties of the mgf from those of the characteristic function).
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
 * `analyticOn_complexMGF`: `complexMGF X μ` is analytic on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
-
 * `eqOn_complexMGF_of_mgf`: if two random variables have the same moment-generating function,
   then they have the same `complexMGF` on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
@@ -54,11 +53,9 @@ properties of the mgf from those of the characteristic function).
 ## TODO
 
 * Prove that if two random variables have the same `mgf`, then the have the same `complexMGF`.
-
 -/
 
 @[expose] public section
-
 
 open MeasureTheory Filter Real Complex
 
@@ -273,7 +270,7 @@ lemma eqOn_complexMGF_of_mgf' (hXY : mgf X μ = mgf Y μ') (hμμ' : μ = 0 ↔ 
     Set.EqOn (complexMGF X μ) (complexMGF Y μ') {z | z.re ∈ interior (integrableExpSet X μ)} := by
   by_cases h_empty : interior (integrableExpSet X μ) = ∅
   · simp [h_empty]
-  rw [← ne_eq, ← Set.nonempty_iff_ne_empty] at h_empty
+  rw [← ne_eq, Set.ne_empty_iff_nonempty] at h_empty
   obtain ⟨t, ht⟩ := h_empty
   have hX : AnalyticOnNhd ℂ (complexMGF X μ) {z | z.re ∈ interior (integrableExpSet X μ)} :=
     analyticOnNhd_complexMGF
