@@ -1433,7 +1433,7 @@ def transport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.Monoidal where
 
 @[reassoc]
 lemma transport_ε {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : letI := transport i
-    LaxMonoidal.ε G = LaxMonoidal.ε F ≫ i.hom.app (𝟙_ C) := by
+    LaxMonoidal.ε G = LaxMonoidal.ε F ≫ i.hom.app (𝟙_ C) :=
   rfl
 
 @[reassoc]
