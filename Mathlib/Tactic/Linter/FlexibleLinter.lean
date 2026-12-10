@@ -76,11 +76,13 @@ forbid a wider range of combinations.
 ## TODO
 
 The example
+
 ```lean
 example (h : 0 = 0) : True := by
   simp at h
   assumption
 ```
+
 should trigger the linter, since `assumption` uses `h` that has been "stained" by `simp at h`.
 However, `assumption` contains no syntax information for the location `h`, so the linter in its
 current form does not catch this.

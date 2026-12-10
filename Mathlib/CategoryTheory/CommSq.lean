@@ -41,6 +41,7 @@ set_option linter.translate.warnInvalid false in
   Y ---i---> Z
 
 ```
+
 is a commuting square.
 -/
 @[to_dual self (reorder := W Z, X Y, f i, g h)]

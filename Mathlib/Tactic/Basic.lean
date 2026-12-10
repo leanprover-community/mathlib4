@@ -64,6 +64,7 @@ arguments does nothing.
   parameters, using the names `h₁`, `h₂`, ... in turn. Use `_` to anonymize a specific hypothesis.
 
 Examples:
+
 ```
 example : ∀ a b : Nat, a = b → b = a := by
   introv h

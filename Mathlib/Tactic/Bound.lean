@@ -228,6 +228,7 @@ lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
 ```
 
 `bound` is built on top of `aesop`, and uses
+
 1. Apply lemmas registered via the `@[bound]` attribute
 2. Forward lemmas registered via the `@[bound_forward]` attribute
 3. Local hypotheses from the context

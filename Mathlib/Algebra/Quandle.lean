@@ -16,9 +16,11 @@ This file defines racks and quandles, algebraic structures for sets
 that bijectively act on themselves with a self-distributivity
 property.  If `R` is a rack and `act : R → (R ≃ R)` is the self-action,
 then the self-distributivity is, equivalently, that
+
 ```
 act (act x y) = act x * act y * (act x)⁻¹
 ```
+
 where multiplication is composition in `R ≃ R` as a group.
 Quandles are racks such that `act x x = x` for all `x`.
 

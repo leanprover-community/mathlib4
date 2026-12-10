@@ -41,12 +41,14 @@ universe u
 
 /--
 A valuative commutative square over a morphism `f : X ⟶ Y` is a square
+
 ```
 Spec K ⟶ Y
   |       |
   ↓       ↓
 Spec R ⟶ X
 ```
+
 where `R` is a valuation ring, and `K` is its ring of fractions.
 
 We are interested in finding lifts `Spec R ⟶ Y` of this diagram.

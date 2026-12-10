@@ -530,6 +530,7 @@ variable [HasPushouts C]
 
 /--
 Given `f : T ⟶ X`, `g : T ⟶ Y`, and `i : S ⟶ T`, the diagram
+
 ```
 X ⨿ₛ Y ⟶ X ⨿ₜ Y
   ↑        ↑
@@ -537,6 +538,7 @@ X ⨿ₛ Y ⟶ X ⨿ₜ Y
   |        |
 T ⨿ₛ T  ⟶  T
 ```
+
 is a pushout square.
 -/
 theorem isPushout_map_codiagonal {S T : C} (f : T ⟶ X) (g : T ⟶ Y) (i : S ⟶ T) :

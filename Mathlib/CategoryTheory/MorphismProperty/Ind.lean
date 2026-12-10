@@ -167,6 +167,7 @@ Then:
     v             v
   colim Dᵢ --f--> T
   ```
+
   such that `f'` satisfies `P`.
 -/
 class PreIndSpreads (P : MorphismProperty C) : Prop where

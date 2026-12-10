@@ -45,6 +45,7 @@ These are used to prove a version of the integral test for antitone functions.
   between a sum and its partial sums in terms of an integral.
 * `AntitoneOn.integrableOn_Ioi_zero_of_summable` and `AntitoneOn.integral_le_tsum`, the converse to
   the integral test.
+
 ## Tags
 
 analysis, comparison, asymptotics

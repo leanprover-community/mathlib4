@@ -137,7 +137,9 @@ linear order where `C₁ R C₂` whenever `C₂` is reachable from `C₁`. It is
 in `T'` are satisfied by the model.
 
 ### Lattice
+
 The algorithm for lattices is similar to that for partial orders, with two differences:
+
 1. During the preprocessing step, we add the facts `x ≤ x ⊔ y` and `y ≤ x ⊔ y` if `x ⊔ y` is present
    in the context, and similarly for `⊓`.
 2. In step 5, we expand the `≤`-graph using the following procedure: if a vertex `v` is reachable
@@ -147,6 +149,7 @@ The algorithm for lattices is similar to that for partial orders, with two diffe
 One can show that this algorithm also serves as a decision procedure for the theory of lattices.
 
 ### `⊤` and `⊥`
+
 For `⊤` and `⊥`, we add the edges `(x, ⊤)` and `(⊥, x)` for all vertices `x`, using `le_top`
 and `bot_le`, respectively.
 -/

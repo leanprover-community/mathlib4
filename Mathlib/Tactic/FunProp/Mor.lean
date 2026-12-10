@@ -20,9 +20,11 @@ morphism `f` it looks like `.app (.app coe f) x` where `f`. In mathlib `coe` is 
 
 The main difference when working with expression involving morphisms is that the notion the head of
 expression changes. For example in:
+
 ```
   coe (f a) b
 ```
+
 the head of expression is considered to be `f` and not `coe`.
 -/
 
