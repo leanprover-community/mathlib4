@@ -27,6 +27,7 @@ This file defines the lexicographic and colexicographic orders for Pi types.
 ## See also
 
 Related files are:
+
 * `Data.Finset.Colex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Order.Sigma`: Lexicographic order on `Σₗ i, α i`.
@@ -136,7 +137,7 @@ instance [LinearOrder ι] [∀ a, PartialOrder (β a)] : PartialOrder (Colex (�
 noncomputable instance Lex.linearOrder [LinearOrder ι] [WellFoundedLT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Lex (∀ i, β i)) :=
   @linearOrderOfSTO (Πₗ i, β i) (· < ·)
-    { trichotomous := (trichotomous_lex _ _).1 } (Classical.decRel _)
+    { trichotomous := (trichotomous_lex _ _).trichotomous } (Classical.decRel _)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `Colex (∀ i, α i)` is a linear order if the original order has well-founded `>`. -/

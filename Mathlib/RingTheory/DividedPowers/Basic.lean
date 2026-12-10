@@ -21,6 +21,7 @@ To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, e
 * `DividedPowers.dpow_mem` : `dpow n x ∈ I` for `n ≠ 0`
 
 For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
+
 * `DividedPowers.dpow_zero` : `dpow 0 x = 1`
 * `DividedPowers.dpow_one` : `dpow 1 x = 1`
 * `DividedPowers.dpow_add` :
@@ -61,7 +62,6 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
   should be provided as instances.
 
 * We do not provide any notation such as `a ^[n]` for `dpow a n`.
-
 -/
 
 @[expose] public section

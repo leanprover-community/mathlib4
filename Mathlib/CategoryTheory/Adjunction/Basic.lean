@@ -14,6 +14,7 @@ public import Mathlib.CategoryTheory.Yoneda
 `F : C ⥤ D` and `G : D ⥤ C`. `F` is the left adjoint and `G` is the right adjoint.
 
 We provide various useful constructors:
+
 * `mkOfHomEquiv`
 * `mk'`: construct an adjunction from the data of a hom set equivalence, unit and counit natural
   transformations together with proofs of the equalities `homEquiv_unit` and `homEquiv_counit`
@@ -540,7 +541,6 @@ def compCoyonedaIso {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Categor
     F.op ⋙ coyoneda ≅ coyoneda ⋙ (whiskeringLeft _ _ _).obj G :=
   NatIso.ofComponents fun X => NatIso.ofComponents fun Y => (adj.homEquiv X.unop Y).toIso
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The isomorphism which an adjunction `F ⊣ G` induces on `F.op ⋙ uliftCoyoneda`.
 This states that `Adjunction.homEquiv` is natural in both arguments. -/
 @[simps!]

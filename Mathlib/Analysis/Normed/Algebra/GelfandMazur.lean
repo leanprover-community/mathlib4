@@ -148,8 +148,8 @@ open Filter Bornology Set in
 lemma exists_isMinOn_norm_sub_smul (𝕜 : Type*) {F : Type*} [NormedField 𝕜] [ProperSpace 𝕜]
     [SeminormedRing F] [NormedAlgebra 𝕜 F] [NormOneClass F] (x : F) :
     ∃ z : 𝕜, IsMinOn (‖x - algebraMap 𝕜 F ·‖) univ z := by
-  have : Tendsto (‖x - algebraMap 𝕜 F ·‖) (cobounded 𝕜) atTop := by
-    exact tendsto_norm_cobounded_atTop |>.comp <| tendsto_const_sub_cobounded x |>.comp <| by simp
+  have : Tendsto (‖x - algebraMap 𝕜 F ·‖) (cobounded 𝕜) atTop :=
+    tendsto_norm_cobounded_atTop |>.comp <| tendsto_const_sub_cobounded x |>.comp <| by simp
   simp only [isMinOn_univ_iff]
   refine (show Continuous fun z : 𝕜 ↦ ‖x - algebraMap 𝕜 F z‖ by fun_prop)
     |>.exists_forall_le_of_isBounded 0 ?_
@@ -250,7 +250,6 @@ theorem nonempty_algEquiv : Nonempty (ℂ ≃ₐ[ℂ] F) := ⟨algEquivOfNormMul
 
 end Complex
 
-
 /-!
 ### The real case
 -/
@@ -284,7 +283,7 @@ private lemma le_aeval_of_isMonicOfDegree {x : F} {M : ℝ} (hM : 0 ≤ M)
     obtain ⟨f₁, f₂, hf₁, hf₂, H⟩ := hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
     obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
     rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab, aeval_eq_φ x (a, b)]
-    exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
+    grw [ih hf₂, h (a, b)]
 
 /-- The key step in the proof: if `a` and `b` are real numbers minimizing `‖φ x (a, b)‖`,
 and the minimal value is strictly positive, then the function `(s, t) ↦ ‖φ x (s, t)‖`

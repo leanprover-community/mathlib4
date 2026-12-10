@@ -46,11 +46,9 @@ See also `CategoryTheory.Functor.Elements` for the category of elements of a fun
 
 * https://stacks.math.columbia.edu/tag/02XV
 * https://ncatlab.org/nlab/show/Grothendieck+construction
-
 -/
 
 @[expose] public section
-
 
 universe w u v u₁ v₁ u₂ v₂
 
@@ -65,6 +63,7 @@ variable (F : C ⥤ Cat.{v₂, u₂})
 /--
 The Grothendieck construction (often written as `∫ F` in mathematics) for a functor `F : C ⥤ Cat`
 gives a category whose
+
 * objects `X` consist of `X.base : C` and `X.fiber : F.obj base`
 * morphisms `f : X ⟶ Y` consist of
   `base : X.base ⟶ Y.base` and
@@ -228,8 +227,8 @@ variable (F)
 /-- The forgetful functor from `Grothendieck F` to the source category. -/
 @[simps!]
 def forget : Grothendieck F ⥤ C where
-  obj X := X.1
-  map f := f.1
+  obj X := X.base
+  map f := f.base
 
 end
 
@@ -256,7 +255,6 @@ def map (α : F ⟶ G) : Grothendieck F ⥤ Grothendieck G where
     simp only [comp_fiber, map_comp, ← Cat.Hom.comp_map,
       Functor.congr_hom congr($(α.naturality g.base).toFunctor) f.fiber]
     simp
-
 
 theorem map_obj {α : F ⟶ G} (X : Grothendieck F) :
     (Grothendieck.map α).obj X = ⟨X.base, (α.app X.base).toFunctor.obj X.fiber⟩ := rfl

@@ -6,8 +6,9 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.PolynomialAlgebra
+
+import Mathlib.RingTheory.Localization.Ideal
 
 /-!
 # Localization of algebra maps
@@ -19,7 +20,6 @@ localization commutes with taking kernels for ring homomorphisms.
 
 The proof that localization commutes with taking kernels does not use the result for linear maps,
 as the translation is currently tedious and can be unified easily after the localization refactor.
-
 -/
 
 @[expose] public section
@@ -94,10 +94,11 @@ instance isLocalization_algebraMapSubmonoid_map_algHom (f : A →ₐ[R] B) :
   infer_instance
 
 /-- An algebra map `A →ₐ[R] B` induces an algebra map on localizations `Aₚ →ₐ[Rₚ] Bₚ`. -/
-noncomputable def mapₐ (f : A →ₐ[R] B) : Aₚ →ₐ[Rₚ] Bₚ :=
-  ⟨IsLocalization.map Bₚ f.toRingHom (Algebra.algebraMapSubmonoid_le_comap M f), fun r ↦ by
+noncomputable def mapₐ (f : A →ₐ[R] B) : Aₚ →ₐ[Rₚ] Bₚ where
+  __ := IsLocalization.map Bₚ f.toRingHom (Algebra.algebraMapSubmonoid_le_comap M f)
+  commutes' r := by
     obtain ⟨a, m, rfl⟩ := IsLocalization.exists_mk'_eq M r
-    simp [algebraMap_mk' (S := A), algebraMap_mk' (S := B), map_mk']⟩
+    simp [algebraMap_mk' (S := A), algebraMap_mk' (S := B), map_mk']
 
 @[simp]
 lemma mapₐ_coe (f : A →ₐ[R] B) :
@@ -152,11 +153,11 @@ open IsLocalization
 
 /-- The canonical linear map from the kernel of an algebra homomorphism to its localization. -/
 noncomputable def AlgHom.toKerIsLocalization (f : A →ₐ[R] B) :
-    RingHom.ker f →ₗ[A] RingHom.ker (mapₐ M Rₚ Aₚ Bₚ f) :=
+    RingHom.ker (f : A →+* B) →ₗ[A] RingHom.ker (mapₐ M Rₚ Aₚ Bₚ f : Aₚ →+* Bₚ) :=
   RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f)
 
 @[simp]
-lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : RingHom.ker f) :
+lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : RingHom.ker (f : A →+* B)) :
     AlgHom.toKerIsLocalization M Rₚ Aₚ Bₚ f x =
       RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f) x :=
   rfl

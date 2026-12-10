@@ -8,13 +8,13 @@ module  -- shake: keep-all, shake: keep-downstream
 public meta import Lean.Elab.BuiltinCommand
 public import Batteries.Util.LibraryNote -- For `library_note` command.
 public import Mathlib.Tactic.ExtendDoc
-public import Mathlib.Tactic.Linter.OldObtain
 public import Mathlib.Tactic.PPWithUniv
 
 /-!
 # Basic tactics and utilities for tactic writing
 
 This file defines some basic utilities for tactic writing, and also
+
 - a dummy `variables` macro (which warns that the Lean 4 name is `variable`)
 - the `introv` tactic, which allows the user to automatically introduce the variables of a theorem
   and explicitly name the non-dependent hypotheses,

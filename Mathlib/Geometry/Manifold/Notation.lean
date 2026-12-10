@@ -91,7 +91,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 If you would like to work on any of these, please coordinate with Michael Rothgang (@grunweg)
 to avoid duplicating or conflicting work.
-
 -/
 
 public meta section
@@ -165,6 +164,7 @@ private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
 Utility for sections in a fibre bundle: if an expression `e` is a section
 `s : Π x : M, V x` as a dependent function, convert it to a non-dependent function into the total
 space. This handles the cases of
+
 - sections of a trivial bundle
 - vector fields on a manifold (i.e., sections of the tangent bundle)
 - sections of an explicit fibre bundle
@@ -232,6 +232,7 @@ open Elab in
 /--
 Elaborator for sections in a fibre bundle: converts a section `s : Π x : M, V x` as a dependent
 function to a non-dependent function into the total space. This handles the cases of
+
 - sections of a trivial bundle
 - vector fields on a manifold (i.e., sections of the tangent bundle)
 - sections of an explicit fibre bundle
@@ -264,14 +265,13 @@ private def isCLMReduciblyDefeqCoefficients (e : Expr) : TermElabM <| Expr × Ex
   | _ => throwError "`{e}` is not a space of continuous linear maps"
 
 /-- Check if an expression `e` is a space of `ContinuousAlternatingMap`s.
-If so, we return `(R, M, N, ι)`, where `R` is the coefficient ring, `ι → M` is the domain, and
-`N` is the codomain of the continuous alternating linear maps. Otherwise, we error.
+If so, we return the coefficient ring `R`. Otherwise, we error.
 Assumes that `e` is already in `whnf` and has had metavariables instantiated. -/
-private def isContAlternatingMaps (e : Expr) : TermElabM <| Expr × Expr × Expr × Expr := do
+private def isContAlternatingMaps (e : Expr) : TermElabM Expr := do
   match_expr e with
-  | ContinuousAlternatingMap R M N ι _ _ _ _ _ _ _ =>
-    trace[Elab.DiffGeo.MDiff] "`{e}` is a space of continuous alternating maps"
-    return (R, M, N, ι)
+  | ContinuousAlternatingMap R _M _N _ι _ _ _ _ _ _ _ =>
+    trace[Elab.DiffGeo.MDiff] "`{e}` is a space of continuous alternating maps over `{R}`"
+    return R
   | _ => throwError "`{e}` is not a space of continuous alternating maps"
 
 /--
@@ -352,14 +352,12 @@ partial def guessBaseFieldForNormedSpace (e : Expr) : TermElabM <| Option Expr :
   | Prod E _F =>
     guessBaseFieldForNormedSpace E
   | _ =>
-    -- TODO: can/should this just take the field k / R instead of recursing?
     try
-      let (_k, E, _F) ← isCLMReduciblyDefeqCoefficients e
-      guessBaseFieldForNormedSpace E
+      let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
+      return k
     catch _e =>
       try
-        let (_R, M, _N, _ι) ← isContAlternatingMaps e
-        guessBaseFieldForNormedSpace M
+        isContAlternatingMaps e
       catch _e =>
         findFromLocalInstance e
 where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
@@ -371,8 +369,10 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
       else return none
     | _ => pure none
 
+set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
+
 - the model with corners on the total space of a vector bundle
 - the model with corners on the tangent space of a manifold
 - a model with corners on a manifold, or on its underlying model space
@@ -572,7 +572,7 @@ where
     mkAppOptM ``modelWithCornersSelf #[k, none, e, none, none]
   /-- Attempt to find a model with corners on a space of continuous alternating linear maps -/
   fromCAM : TermElabM Expr := do
-    let (R, _M, _N, _ι) ← isContAlternatingMaps e
+    let R ← isContAlternatingMaps e
     mkAppOptM ``modelWithCornersSelf #[R, none, e, none, none]
   /-- Attempt to find a model with corners on a Euclidean space, half-space or quadrant -/
   fromEuclideanSpace : TermElabM Expr := do

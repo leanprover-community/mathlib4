@@ -47,7 +47,6 @@ where the `X n` are metric spaces and `f n` isometric embeddings, we define the 
 limit of the `X n`, also known as the increasing union of the `X n` in this context, if we
 identify `X n` and `X (n+1)` through `f n`. This is a metric space in which all `X n` embed
 isometrically and in a way compatible with `f n`.
-
 -/
 
 @[expose] public section
@@ -170,8 +169,8 @@ theorem Sum.mem_uniformity_iff_glueDist (hε : 0 < ε) (s : Set ((X ⊕ Y) × (X
     refine ⟨min (min δX δY) ε, lt_min (lt_min δX0 δY0) hε, ?_⟩
     rintro (a | a) (b | b) h <;> simp only [lt_min_iff] at h
     · exact hX h.1.1
-    · exact absurd h.2 (le_glueDist_inl_inr _ _ _ _ _).not_gt
-    · exact absurd h.2 (le_glueDist_inr_inl _ _ _ _ _).not_gt
+    · exact absurd h.2 (le_glueDist_inl_inr ..).not_gt
+    · exact absurd h.2 (le_glueDist_inr_inl ..).not_gt
     · exact hY h.1.2
   · rintro ⟨ε, ε0, H⟩
     constructor <;> exact ⟨ε, ε0, fun _ _ h => H _ _ h⟩

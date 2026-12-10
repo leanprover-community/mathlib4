@@ -35,6 +35,7 @@ The construction is described in Dupuis, Lewis, and Macbeth,
 ## Notation
 
 This file introduces notation in the scope `Isocrystal`.
+
 * `K(p, k)`: `FractionRing (WittVector p k)`
 * `φ(p, k)`: `WittVector.FractionRing.frobeniusRingHom p k`
 * `M →ᶠˡ[p, k] M₂`: `LinearMap (WittVector.FractionRing.frobeniusRingHom p k) M M₂`
@@ -48,7 +49,6 @@ This file introduces notation in the scope `Isocrystal`.
 * [Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022]
 * [Theory of commutative formal groups over fields of finite characteristic][manin1963]
 * <https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf>
-
 -/
 
 @[expose] public section
@@ -72,7 +72,6 @@ section PerfectRing
 variable [IsDomain k] [CharP k p] [PerfectRing k p]
 
 /-! ### Frobenius-linear maps -/
-
 
 /-- The Frobenius automorphism of `k` induces an automorphism of `K`. -/
 def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
@@ -104,7 +103,6 @@ scoped[Isocrystal]
     LinearEquiv (WittVector.FractionRing.frobeniusRingHom p k) M M₂
 
 /-! ### Isocrystals -/
-
 
 /-- An isocrystal is a vector space over the field `K(p, k)` additionally equipped with a
 Frobenius-linear automorphism.
