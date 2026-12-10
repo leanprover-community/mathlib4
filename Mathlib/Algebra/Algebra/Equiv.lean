@@ -381,7 +381,7 @@ theorem toRingEquiv_symm : (e : A₁ ≃+* A₂).symm = e.symm :=
 theorem symm_toRingEquiv : (e.symm : A₂ ≃+* A₁) = (e : A₁ ≃+* A₂).symm :=
   rfl
 
-@[simp]
+-- Can't be simp because `RingEquiv.symm_mk` fires first.
 theorem toRingHom_symm_toRingEquiv {R A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁]
     [NonAssocSemiring A₂] [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
     e.toRingEquiv.symm.toRingHom = e.symm.toRingHom :=
