@@ -118,9 +118,9 @@ theorem nonempty_algEquiv_iff_discr_eq :
 
 open QuadraticAlgebra
 
-/-- If `QuadraticAlgebra.discr a b` is a fundamental discriminant, then the discriminant of the
-number field `QuadraticAlgebra ℚ a b` is `QuadraticAlgebra.discr a b`, that is, the discriminant
-of `X ^ 2 - b * X - a` (see `QuadraticAlgebra.polynomial_discr_eq_discr`).
+/-- If `QuadraticAlgebra.discr a b`, the discriminant of `X ^ 2 - b * X - a` (see
+`QuadraticAlgebra.polynomial_discr_eq_discr`), is a fundamental discriminant, then it is equal to
+the discriminant of the number field `QuadraticAlgebra ℚ a b`.
 See the module docstring for an explanation of the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_eq_discr {a b : ℤ}
     [Fact (¬ IsSquare (QuadraticAlgebra.discr (a : ℚ) (b : ℚ)))]
