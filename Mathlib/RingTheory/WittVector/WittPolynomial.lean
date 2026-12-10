@@ -76,7 +76,7 @@ It is defined as:
 
 `∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`.
 -/
--- this definition only makes sense when `p` is prime
+-- this definition is only correct when `p` is prime
 @[nolint unusedArguments]
 noncomputable def wittPolynomial [Fact (Nat.Prime p)] (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
