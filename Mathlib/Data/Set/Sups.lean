@@ -21,6 +21,7 @@ This file defines a few binary operations on `Set α` for use in set family comb
 ## Notation
 
 We define the following notation in scope `SetFamily`:
+
 * `s ⊻ t`
 * `s ⊼ t`
 
@@ -30,7 +31,6 @@ We define the following notation in scope `SetFamily`:
 -/
 
 @[expose] public section
-
 
 open Function
 

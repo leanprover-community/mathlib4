@@ -36,15 +36,15 @@ we can still establish a form of spectral permanence.
 
 ## Main statements
 
-+ `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
+* `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
   sphere in `ℂ`.
-+ `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
+* `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
   to its norm.
-+ `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
+* `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
   its norm.
-+ `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
+* `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
   the square of the norm of `a`.
-+ `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
+* `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
 * `StarSubalgebra.spectrum_eq`: **spectral permanence** for `x : S`, where `S` is a C⋆-Subalgebra
@@ -52,12 +52,11 @@ we can still establish a form of spectral permanence.
 
 ## TODO
 
-+ prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
-+ prove a variation of spectral permanence for `quasispectrum`.
+* prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
+* prove a variation of spectral permanence for `quasispectrum`.
 -/
 
 public section
-
 
 local notation "σ" => spectrum
 local postfix:max "⋆" => star
@@ -267,7 +266,6 @@ variable [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
 open Unitization
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- A non-unital star algebra homomorphism of complex C⋆-algebras is norm contractive. -/
 lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
   have h (ψ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B) (x : Unitization ℂ A) :
@@ -282,7 +280,7 @@ lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
         at this
     exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
   simpa [nnNorm_inr] using
-    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (ofClass φ : A →⋆ₙₐ[ℂ] B))) a
+    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))) a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_apply_le := nnNorm_apply_le
 
@@ -309,7 +307,7 @@ variable [AlgEquivClass F ℂ A B] [StarHomClass F A B]
 lemma nnNorm_map (φ : F) (a : A) : ‖φ a‖₊ = ‖a‖₊ :=
   le_antisymm (NonUnitalStarAlgHom.nnNorm_apply_le φ a) <| by
     simpa using! NonUnitalStarAlgHom.nnNorm_apply_le
-      (symm (ofClass φ : A ≃⋆ₐ[ℂ] B)) ((ofClass φ : A ≃⋆ₐ[ℂ] B) a)
+      (symm (.ofClass φ : A ≃⋆ₐ[ℂ] B)) ((.ofClass φ : A ≃⋆ₐ[ℂ] B) a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
 

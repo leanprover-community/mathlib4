@@ -30,6 +30,7 @@ compact, then `Πʳ i, [R i, A i]` is a locally compact topological ring.
 ## Topology on the restricted product
 
 The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in the following way:
+
 1. If `𝓕` is some principal filter `𝓟 s`, recall that `Πʳ i, [R i, A i]_[𝓟 s]` is canonically
    identified with `(Π i ∈ s, A i) × (Π i ∉ s, R i)`. We endow it with the product topology,
    which is also the topology induced from the full product `Π i, R i`.
@@ -38,6 +39,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
    inclusion maps `Πʳ i, [R i, A i]_[𝓟 s] → Πʳ i, [R i, A i]_[𝓕]` where `𝓕 ≤ 𝓟 s`.
 
 In particular:
+
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
   taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since
@@ -72,7 +74,6 @@ and that the topology for a general `𝓕` is indeed the expected inductive limi
   `A i` is stable for that action, then the natural action of `G` on `Πʳ i, [M i, A i]` is also
   continuous. In particular, if each `M i` is a topological `R`-module and each `A i` is an open
   sub-`R`-module of `M i`, then `Πʳ i, [M i, A i]` is a topological `R`-module.
-
 * `RestrictedProduct.weaklyLocallyCompactSpace_of_cofinite`:  if each `R i` is weakly locally
   compact, each `A i` is open, and all but finitely many `A i`s are also compact, then the
   restricted product `Πʳ i, [R i, A i]` is weakly locally compact.
@@ -80,7 +81,7 @@ and that the topology for a general `𝓕` is indeed the expected inductive limi
   group with `A i` an open subgroup. Assume also that all but finitely many `A i`s are compact.
   Then the restricted product `Πʳ i, [R i, A i]` is a locally compact group.
 
-## Implementation details
+## Implementation notes
 
 Outside of principal filters and the cofinite filter, the topology we define on the restricted
 product does not seem well-behaved. While declaring a single instance is practical, it may conflict
@@ -118,6 +119,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
    inclusion maps `Πʳ i, [R i, A i]_[𝓟 s] → Πʳ i, [R i, A i]_[𝓕]` where `𝓕 ≤ 𝓟 s`.
 
 In particular:
+
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
   taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since

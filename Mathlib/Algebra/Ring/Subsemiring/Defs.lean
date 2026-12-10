@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled subsemirings
 
@@ -151,7 +154,7 @@ initialize_simps_projections Subsemiring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subsemiring` obtained from an element of a `SubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
+protected def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
     (s : S) : Subsemiring R where
   carrier := s
   add_mem' := add_mem
@@ -223,6 +226,15 @@ theorem toAddSubmonoid_injective :
     Function.Injective (toAddSubmonoid : Subsemiring R → AddSubmonoid R)
   | _, _, h => ext (SetLike.ext_iff.mp h :)
 
+@[simp]
+theorem toSubmonoid_inj {S₁ S₂ : Subsemiring R} : S₁.toSubmonoid = S₂.toSubmonoid ↔ S₁ = S₂ :=
+  toSubmonoid_injective.eq_iff
+
+-- Not `@[simp]` since `simp` can already prove it.
+theorem toAddSubmonoid_inj {S₁ S₂ : Subsemiring R} :
+    S₁.toAddSubmonoid = S₂.toAddSubmonoid ↔ S₁ = S₂ :=
+  toAddSubmonoid_injective.eq_iff
+
 lemma toNonUnitalSubsemiring_injective :
     Function.Injective (toNonUnitalSubsemiring : Subsemiring R → _) :=
   fun S₁ S₂ h => SetLike.ext'_iff.2
@@ -287,11 +299,9 @@ protected theorem add_mem {x y : R} : x ∈ s → y ∈ s → x + y ∈ s :=
 instance toNonAssocSemiring : NonAssocSemiring s :=
   SubsemiringClass.toNonAssocSemiring _
 
-@[simp, norm_cast]
 theorem coe_one : ((1 : s) : R) = (1 : R) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
   rfl
 
@@ -322,7 +332,6 @@ instance noZeroDivisors [NoZeroDivisors R] : NoZeroDivisors s where
 instance toSemiring {R} [Semiring R] (s : Subsemiring R) : Semiring s :=
   { s.toNonAssocSemiring, s.toSubmonoid.toMonoid with }
 
-@[simp, norm_cast]
 theorem coe_pow {R} [Semiring R] (s : Subsemiring R) (x : s) (n : ℕ) :
     ((x ^ n : s) : R) = (x : R) ^ n := rfl
 
@@ -392,7 +401,6 @@ theorem coe_inf (p p' : Subsemiring R) : ((p ⊓ p' : Subsemiring R) : Set R) = 
 @[simp]
 theorem mem_inf {p p' : Subsemiring R} {x : R} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
-
 
 end Subsemiring
 

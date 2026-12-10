@@ -21,14 +21,13 @@ It contains theorems relating these to each other, as well as to `LinearMap.ker`
 
 ## Main definitions
 
-- pi types in the codomain:
-  - `LinearMap.single`
-- pi types in the domain:
-  - `LinearMap.diag`
+* pi types in the codomain:
+  * `LinearMap.single`
+* pi types in the domain:
+  * `LinearMap.diag`
 -/
 
 @[expose] public section
-
 
 universe u v w x y z u' v' w' x' y'
 
@@ -74,12 +73,14 @@ instance CompatibleSMul.pi (R S M N ι : Type*) [Semiring S]
     [LinearMap.CompatibleSMul M N R S] : LinearMap.CompatibleSMul M (ι → N) R S where
   map_smul f r m := by ext i; apply ((LinearMap.proj i).comp f).map_smul_of_tower
 
-/-- Construct a linear map between two (dependent) function spaces
+/--
+Construct a linear map between two (dependent) function spaces
 by applying index-dependent linear maps to the coordinates.
 A bundled version of `Pi.map`.
 
 If the index type is finite, then this map can be seen as a “block diagonal” map
-between indexed products of modules. -/
+between indexed products of modules.
+-/
 def piMap {ψ : ι → Type*} [∀ i, AddCommMonoid (ψ i)] [∀ i, Module R (ψ i)]
     (f : ∀ i, φ i →ₗ[R] ψ i) : (∀ i, φ i) →ₗ[R] (∀ i, ψ i) :=
   .pi fun i ↦ f i ∘ₗ proj i
@@ -402,9 +403,11 @@ variable [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)]
 variable [(i : ι) → AddCommMonoid (ψ i)] [(i : ι) → Module R (ψ i)]
 variable [(i : ι) → AddCommMonoid (χ i)] [(i : ι) → Module R (χ i)]
 
-/-- Combine a family of linear equivalences into a linear equivalence of `pi`-types.
+/--
+Combine a family of linear equivalences into a linear equivalence of `pi`-types.
 
-This is `Equiv.piCongrRight` as a `LinearEquiv` -/
+This is `Equiv.piCongrRight` as a `LinearEquiv`
+-/
 def piCongrRight (e : (i : ι) → φ i ≃ₗ[R] ψ i) : ((i : ι) → φ i) ≃ₗ[R] (i : ι) → ψ i :=
   { AddEquiv.piCongrRight fun j => (e j).toAddEquiv with
     toFun := fun f i => e i (f i)
@@ -431,19 +434,23 @@ theorem piCongrRight_trans (e : (i : ι) → φ i ≃ₗ[R] ψ i) (f : (i : ι) 
 
 variable (R φ)
 
-/-- Transport dependent functions through an equivalence of the base space.
+/--
+Transport dependent functions through an equivalence of the base space.
 
-This is `Equiv.piCongrLeft'` as a `LinearEquiv`. -/
+This is `Equiv.piCongrLeft'` as a `LinearEquiv`.
+-/
 @[simps +simpRhs]
 def piCongrLeft' (e : ι ≃ ι') : ((i' : ι) → φ i') ≃ₗ[R] (i : ι') → φ <| e.symm i :=
   { Equiv.piCongrLeft' φ e with
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
 
-/-- Transporting dependent functions through an equivalence of the base,
+/--
+Transporting dependent functions through an equivalence of the base,
 expressed as a "simplification".
 
-This is `Equiv.piCongrLeft` as a `LinearEquiv` -/
+This is `Equiv.piCongrLeft` as a `LinearEquiv`
+-/
 def piCongrLeft (e : ι' ≃ ι) : ((i' : ι') → φ (e i')) ≃ₗ[R] (i : ι) → φ i :=
   (piCongrLeft' R φ e.symm).symm
 
@@ -608,7 +615,6 @@ def Fin.consLinearEquiv
   map_add' x y := funext <| Fin.cases rfl (by simp)
   map_smul' c x := funext <| Fin.cases rfl (by simp)
 
-
 /-! ### Bundled versions of `Matrix.vecCons` and `Matrix.vecEmpty`
 
 The idea of these definitions is to be able to define a map as `x ↦ ![f₁ x, f₂ x, f₃ x]`, where
@@ -620,7 +626,6 @@ application do not commute definitionally.
 
 Versions for when `f₁ f₂ f₃` are bilinear maps are also provided.
 -/
-
 
 section Fin
 
@@ -653,6 +658,7 @@ variable (R) in
 /--
 To show a property `motive` of modules holds for arbitrary finite products of modules, it suffices
 to show
+
 1. `motive` is stable under isomorphism.
 2. `motive` holds for the zero module.
 3. `motive` holds for `M × N` if it holds for both `M` and `N`.

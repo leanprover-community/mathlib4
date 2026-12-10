@@ -15,8 +15,8 @@ Given a not-necessarily-unital normed `𝕜`-algebra `A`, it is frequently of in
 `Unitization` with a norm which simultaneously makes it into a normed algebra and also satisfies
 two properties:
 
-- `‖1‖ = 1` (i.e., `NormOneClass`)
-- The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
+* `‖1‖ = 1` (i.e., `NormOneClass`)
+* The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
 
 One way to do this is to pull back the norm from `WithLp 1 (𝕜 × A)`, that is,
 `‖(k, a)‖ = ‖k‖ + ‖a‖` using `Unitization.addEquiv` (i.e., the identity map).
@@ -36,21 +36,21 @@ is then also a C⋆-norm.
 
 ## Main definitions
 
-- `Unitization.splitMul : Unitization 𝕜 A →ₐ[𝕜] (𝕜 × (A →L[𝕜] A))`: The first coordinate of this
+* `Unitization.splitMul : Unitization 𝕜 A →ₐ[𝕜] (𝕜 × (A →L[𝕜] A))`: The first coordinate of this
   map is just `Unitization.fst` and the second is the `Unitization.lift` of the left regular
   representation of `A` (i.e., `NonUnitalAlgHom.Lmul`). We use this map to pull back the
   `NormedRing` and `NormedAlgebra` structures.
 
 ## Main statements
 
-- `Unitization.instNormedRing`, `Unitization.instNormedAlgebra`, `Unitization.instNormOneClass`,
+* `Unitization.instNormedRing`, `Unitization.instNormedAlgebra`, `Unitization.instNormOneClass`,
   `Unitization.instCompleteSpace`: when `A` is a non-unital Banach `𝕜`-algebra with a regular norm,
   then `Unitization 𝕜 A` is a unital Banach `𝕜`-algebra with `‖1‖ = 1`.
-- `Unitization.norm_inr`, `Unitization.isometry_inr`: the natural inclusion `A → Unitization 𝕜 A`
+* `Unitization.norm_inr`, `Unitization.isometry_inr`: the natural inclusion `A → Unitization 𝕜 A`
   is an isometry, or in mathematical parlance, the norm on `A` extends to a norm on
   `Unitization 𝕜 A`.
 
-## Implementation details
+## Implementation notes
 
 We ensure that the uniform structure, and hence also the topological structure, is definitionally
 equal to the pullback of `instUniformSpaceProd` along `Unitization.addEquiv` (this is essentially
@@ -264,8 +264,10 @@ lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
 lemma dist_inr (a b : A) : dist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = dist a b :=
   isometry_inr.dist_eq a b
 
-lemma nndist_inr (a b : A) : nndist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nndist a b :=
-  isometry_inr.nndist_eq a b
+lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nnDist a b :=
+  isometry_inr.nnDist_eq a b
+
+@[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
 
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/

@@ -48,10 +48,9 @@ Given `M : Matroid α` ...
 * `RankPos M` means that the bases of `M` are nonempty.
 * `Finitary M` means that a set is independent if and only if all its finite subsets are
     independent.
-
 * `aesop_mat` : a tactic designed to prove `X ⊆ M.E` for some set `X` and matroid `M`.
 
-## Implementation details
+## Implementation notes
 
 There are a few design decisions worth discussing.
 
@@ -179,7 +178,8 @@ def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=
 def Matroid.ExistsMaximalSubsetProperty {α : Type*} (P : Set α → Prop) (X : Set α) : Prop :=
   ∀ I, P I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun K ↦ P K ∧ K ⊆ X) J
 
-/-- A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
+/--
+A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
 satisfying the exchange property and the maximal subset property. Each such set is called a
 `Base` of `M`. An `Indep`endent set is just a set contained in a base, but we include this
 predicate as a structure field for better definitional properties.
@@ -851,7 +851,6 @@ theorem IsBasis'.isBasis (hI : M.IsBasis' I X) (hX : X ⊆ M.E := by aesop_mat) 
 
 theorem IsBasis'.subset (hI : M.IsBasis' I X) : I ⊆ X :=
   hI.1.2
-
 
 @[aesop unsafe 15% (rule_sets := [Matroid])]
 theorem IsBasis.subset_ground (hI : M.IsBasis I X) : X ⊆ M.E :=

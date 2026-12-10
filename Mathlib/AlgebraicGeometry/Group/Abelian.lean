@@ -15,7 +15,8 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 # Abelian varieties
 
 ## Main results
-- `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`:
+
+* `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`:
   A proper geometrically integral group scheme over a field is commutative.
 -/
 
