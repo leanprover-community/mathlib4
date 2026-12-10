@@ -292,12 +292,12 @@ lemma exists_isTutteViolator (h : ∀ (M : G.Subgraph), ¬M.IsPerfectMatching)
     obtain ⟨K, hK⟩ := h'
     obtain ⟨x, y, hxy⟩ := (not_isClique_iff _).mp hK
     obtain ⟨p, hp⟩ := Reachable.exists_path_of_dist (K.connected_toSimpleGraph x y)
-    obtain ⟨x, a, b, hxa : Gmax.deleteUniversalVerts.Adj x.1.1 a.1.1,
-        hxb : Gmax.deleteUniversalVerts.Adj a.1.1 b.1.1,
-        hnadjxb : ¬Gmax.deleteUniversalVerts.Adj x.1.1 b.1.1, hnxb⟩ :=
+    obtain ⟨x, a, b, hxa : Gmax.deleteUniversalVerts.Adj x.val.val a.val.val,
+        hxb : Gmax.deleteUniversalVerts.Adj a.val.val b.val.val,
+        hnadjxb : ¬Gmax.deleteUniversalVerts.Adj x.val.val b.val.val, hnxb⟩ :=
       Walk.exists_adj_adj_not_adj_ne hp.2 (p.reachable.one_lt_dist_of_ne_of_not_adj hxy.1 hxy.2)
     rw [deleteUniversalVerts_adj] at hxa hxb hnadjxb
-    replace hnadjxb : ¬Gmax.Adj x.1.1 b.1.1 := fun h ↦ hnadjxb ⟨hxa.1, hxb.2.1, h⟩
+    replace hnadjxb : ¬Gmax.Adj x.val.val b.val.val := fun h ↦ hnadjxb ⟨hxa.1, hxb.2.1, h⟩
     replace hxa := hxa.2.2
     replace hxb := hxb.2.2
     obtain ⟨c, hc⟩ : ∃ (c : V), (a : V) ≠ c ∧ ¬ Gmax.Adj a c := by
