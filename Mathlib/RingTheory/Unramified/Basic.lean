@@ -91,7 +91,7 @@ theorem iff_comp_injective_of_small [Small.{w} A] :
           Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I) := by
       intro B _ _ _ I hI f g e
       simpa [DFunLike.ext_iff] using
-        H (B := Shrink B) (I.comap (RingHomClass.toRingHom <| Shrink.ringEquiv _))
+        H (B := Shrink B) (I.comap (Shrink.ringEquiv _).toRingHom)
         (by rw [← Ideal.map_symm, ← Ideal.map_pow, hI, Ideal.map_bot])
         (a₁ := (Shrink.algEquiv _ _).symm.toAlgHom.comp f)
         (a₂ := (Shrink.algEquiv _ _).symm.toAlgHom.comp g)
@@ -140,7 +140,7 @@ theorem ext [FormallyUnramified R A] (hI : IsNilpotent I) {g₁ g₂ : A →ₐ[
 
 theorem lift_unique_of_ringHom [FormallyUnramified R A] {C : Type*} [Ring C]
     (f : B →+* C) (hf : IsNilpotent <| RingHom.ker f) (g₁ g₂ : A →ₐ[R] B)
-    (h : f.comp ↑g₁ = f.comp (g₂ : A →+* B)) : g₁ = g₂ :=
+    (h : f.comp g₁.toRingHom = f.comp g₂.toRingHom) : g₁ = g₂ :=
   FormallyUnramified.lift_unique _ hf _ _
     (by
       ext x
@@ -154,7 +154,7 @@ theorem ext' [FormallyUnramified R A] {C : Type*} [Ring C] (f : B →+* C)
   FormallyUnramified.lift_unique_of_ringHom f hf g₁ g₂ (RingHom.ext h)
 
 theorem lift_unique' [FormallyUnramified R A] {C : Type*} [Ring C]
-    [Algebra R C] (f : B →ₐ[R] C) (hf : IsNilpotent <| RingHom.ker (f : B →+* C))
+    [Algebra R C] (f : B →ₐ[R] C) (hf : IsNilpotent f.toRingHom.ker)
     (g₁ g₂ : A →ₐ[R] B) (h : f.comp g₁ = f.comp g₂) : g₁ = g₂ :=
   FormallyUnramified.ext' _ hf g₁ g₂ (AlgHom.congr_fun h)
 

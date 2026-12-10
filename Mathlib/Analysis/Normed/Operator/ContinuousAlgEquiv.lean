@@ -186,7 +186,7 @@ public theorem StarAlgEquiv.eq_linearIsometryEquivConjStarAlgEquiv
     simp
   -- Let `α : 𝕜` be that scalar, i.e., `adjoint y ∘ y = α • id`. This scalar is clearly real.
   obtain ⟨α, hα⟩ := by simpa using (Subalgebra.mem_center_iff (R := 𝕜)).mpr fun _ ↦ this _
-  simp only [AlgHom.toRingHom_eq_coe, Algebra.toRingHom_ofId, Algebra.algebraMap_eq_smul_one] at hα
+  simp only [Algebra.toRingHom_ofId, Algebra.algebraMap_eq_smul_one] at hα
   have : IsUnit (adjoint y.toContinuousLinearMap ∘L y) :=
     isUnit_iff_exists.mpr ⟨y.symm ∘L adjoint y.symm.toContinuousLinearMap, by
       simp [mul_def, ← comp_assoc, comp_assoc _ _ (adjoint y.toContinuousLinearMap),

@@ -554,37 +554,37 @@ section BaseChange
 variable [Algebra R S] {A : Type u} [CommRing A] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
   {B : Type v} [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B] (f : A →ₐ[S] B)
 
-lemma baseChange_ψ₂ : (W⁄B).ψ₂ = (W⁄A).ψ₂.map (mapRingHom f) := by
+lemma baseChange_ψ₂ : (W⁄B).ψ₂ = (W⁄A).ψ₂.map (mapRingHom f.toRingHom) := by
   rw [← map_ψ₂, map_baseChange]
 
-lemma baseChange_Ψ₂Sq : (W⁄B).Ψ₂Sq = (W⁄A).Ψ₂Sq.map f := by
+lemma baseChange_Ψ₂Sq : (W⁄B).Ψ₂Sq = (W⁄A).Ψ₂Sq.map f.toRingHom := by
   rw [← map_Ψ₂Sq, map_baseChange]
 
-lemma baseChange_Ψ₃ : (W⁄B).Ψ₃ = (W⁄A).Ψ₃.map f := by
+lemma baseChange_Ψ₃ : (W⁄B).Ψ₃ = (W⁄A).Ψ₃.map f.toRingHom := by
   rw [← map_Ψ₃, map_baseChange]
 
-lemma baseChange_preΨ₄ : (W⁄B).preΨ₄ = (W⁄A).preΨ₄.map f := by
+lemma baseChange_preΨ₄ : (W⁄B).preΨ₄ = (W⁄A).preΨ₄.map f.toRingHom := by
   rw [← map_preΨ₄, map_baseChange]
 
-lemma baseChange_preΨ' (n : ℕ) : (W⁄B).preΨ' n = ((W⁄A).preΨ' n).map f := by
+lemma baseChange_preΨ' (n : ℕ) : (W⁄B).preΨ' n = ((W⁄A).preΨ' n).map f.toRingHom := by
   rw [← map_preΨ', map_baseChange]
 
-lemma baseChange_preΨ (n : ℤ) : (W⁄B).preΨ n = ((W⁄A).preΨ n).map f := by
+lemma baseChange_preΨ (n : ℤ) : (W⁄B).preΨ n = ((W⁄A).preΨ n).map f.toRingHom := by
   rw [← map_preΨ, map_baseChange]
 
-lemma baseChange_ΨSq (n : ℤ) : (W⁄B).ΨSq n = ((W⁄A).ΨSq n).map f := by
+lemma baseChange_ΨSq (n : ℤ) : (W⁄B).ΨSq n = ((W⁄A).ΨSq n).map f.toRingHom := by
   rw [← map_ΨSq, map_baseChange]
 
-lemma baseChange_Ψ (n : ℤ) : (W⁄B).Ψ n = ((W⁄A).Ψ n).map (mapRingHom f) := by
+lemma baseChange_Ψ (n : ℤ) : (W⁄B).Ψ n = ((W⁄A).Ψ n).map (mapRingHom f.toRingHom) := by
   rw [← map_Ψ, map_baseChange]
 
-lemma baseChange_Φ (n : ℤ) : (W⁄B).Φ n = ((W⁄A).Φ n).map f := by
+lemma baseChange_Φ (n : ℤ) : (W⁄B).Φ n = ((W⁄A).Φ n).map f.toRingHom := by
   rw [← map_Φ, map_baseChange]
 
-lemma baseChange_ψ (n : ℤ) : (W⁄B).ψ n = ((W⁄A).ψ n).map (mapRingHom f) := by
+lemma baseChange_ψ (n : ℤ) : (W⁄B).ψ n = ((W⁄A).ψ n).map (mapRingHom f.toRingHom) := by
   rw [← map_ψ, map_baseChange]
 
-lemma baseChange_φ (n : ℤ) : (W⁄B).φ n = ((W⁄A).φ n).map (mapRingHom f) := by
+lemma baseChange_φ (n : ℤ) : (W⁄B).φ n = ((W⁄A).φ n).map (mapRingHom f.toRingHom) := by
   rw [← map_φ, map_baseChange]
 
 end BaseChange
