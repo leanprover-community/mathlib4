@@ -24,7 +24,6 @@ A `ℤ`-lattice `L` can be defined in two ways:
 
 * For `b` a basis of `E`, then `L = Submodule.span ℤ (Set.range b)` is a ℤ-lattice of `E`
 * As a `ℤ-submodule` of `E` with the additional properties:
-
   * `DiscreteTopology L`, that is `L` is discrete
   * `Submodule.span ℝ (L : Set E) = ⊤`, that is `L` spans `E` over `K`.
 

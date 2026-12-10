@@ -18,7 +18,6 @@ an `OmegaCompletePartialOrder`.
 ## Main definitions
 
 * `ωCPO`
-
   * an instance of `Category` and `ConcreteCategory`
 -/
 

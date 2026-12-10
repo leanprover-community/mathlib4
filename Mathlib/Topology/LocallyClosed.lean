@@ -32,7 +32,6 @@ These are defined earlier, but most of their API should be in this file.
   9. `coborder s` is a neighborhood of `x`.
 * `isLocallyClosed_tfae`:
   A set `s` is locally closed if one of the equivalent conditions below hold
-
   1. It is the intersection of some open set and some closed set (this is the definition).
   2. It is locally closed at each of its points.
   3. It is locally closed at each point of its coborder.

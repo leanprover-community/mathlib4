@@ -46,7 +46,6 @@ This file contains basic results on dual vector spaces.
     `M ⧸ W.dualCoannihilator →ₗ[R] Dual R W`.
     It is a perfect pairing when `R` is a field and `W` is finite-dimensional.
 * Vector spaces:
-
   * `Subspace.dualAnnihilator_dualCoannihilator_eq` says that the double dual annihilator,
     pulled back ground `Module.Dual.eval`, is the original submodule.
   * `Subspace.dualAnnihilator_gci` says that `module.dualAnnihilator_gc R M` is an
@@ -58,7 +57,6 @@ This file contains basic results on dual vector spaces.
   * `Subspace.is_compl_dualAnnihilator` says that the dual annihilator carries complementary
     subspaces to complementary subspaces.
 * Finite-dimensional vector spaces:
-
   * `Subspace.orderIsoFiniteCodimDim` is the antitone order isomorphism between
     finite-codimensional subspaces of `V` and finite-dimensional subspaces of `Dual K V`.
   * `Subspace.orderIsoFiniteDimensional` is the antitone order isomorphism between

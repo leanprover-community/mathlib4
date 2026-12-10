@@ -156,7 +156,6 @@ mismatch error.
   additivized. This happened because the heuristic applied, and the first argument contains a
   fixed type, like `ℕ` or `ℝ`. However, the heuristic misfires on some other declarations.
   Solutions:
-
   * First figure out what the fixed type is in the first argument of the declaration that didn't
     get additivized. Note that this fixed type can occur in implicit arguments. If manually finding
     it is hard, you can run `set_option trace.translate_detail true` and search the output for the
@@ -171,7 +170,6 @@ mismatch error.
     If none of the arguments have a multiplicative structure, then the heuristic should not apply at
     all. This can be achieved with `(relevant_arg := _)`.
 * Option 2: It additivized a declaration `d` that should remain multiplicative. Solution:
-
   * Make sure the `relevant_arg` of `d` is a type with a multiplicative structure.
     You can see the value of `relevant_arg` using `to_additive?` on `d`.
     The reason is that `@[to_additive]` doesn't additivize declarations if their `relevant_arg`
@@ -183,7 +181,6 @@ mismatch error.
     multiplicative structure.
 * Option 3: Arguments / universe levels are incorrectly ordered in the additive version.
   This likely only happens when the multiplicative declaration involves `pow`/`^`. Solutions:
-
   * Ensure that the order of arguments of all relevant declarations are the same for the
     multiplicative and additive version. This might mean that arguments have an "unnatural" order
     (e.g. `NPow.npow n x` corresponds to `x ^ n`, but it is convenient that `NPow.npow` has this

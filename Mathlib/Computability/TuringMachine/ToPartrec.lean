@@ -110,7 +110,6 @@ prove that only finitely many labels are accessible.) The labels are:
   before then `n :: v` will be on `main` after and we transition to `q₂`.
 * `ret k`: call continuation `k`. Each continuation has its own interpretation of the data in
   `stack` and sets up the data for the next continuation.
-
   * `ret (cons₁ fs k)`: `v :: KData` on `stack` and `ns` on `main`, and the next step expects
     `v` on `main` and `ns :: KData` on `stack`. So we have to do a little dance here with six
     reverse-moves using the `aux` stack to perform a three-point swap, each of which involves two

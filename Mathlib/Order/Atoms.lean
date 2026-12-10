@@ -40,7 +40,6 @@ which are lattices with only two elements, and related ideas.
 * `IsSimpleOrder.distribLattice`
 * Given an instance of `IsSimpleOrder`, we provide the following definitions. These are not
   made global instances as they contain data :
-
   * `IsSimpleOrder.booleanAlgebra`
   * `IsSimpleOrder.completeLattice`
   * `IsSimpleOrder.completeBooleanAlgebra`

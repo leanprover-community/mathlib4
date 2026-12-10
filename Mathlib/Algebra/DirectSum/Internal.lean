@@ -39,15 +39,12 @@ mapping `⨁ i, A i →+ ⨆ i, A i` can be obtained as
 This file also provides some extra structure on `A 0`, namely:
 
 * `SetLike.GradeZero.subsemiring`, which leads to
-
   * `SetLike.GradeZero.instSemiring`
   * `SetLike.GradeZero.instCommSemiring`
 * `SetLike.GradeZero.subring`, which leads to
-
   * `SetLike.GradeZero.instRing`
   * `SetLike.GradeZero.instCommRing`
 * `SetLike.GradeZero.subalgebra`, which leads to
-
   * `SetLike.GradeZero.instAlgebra`
 
 ## Tags

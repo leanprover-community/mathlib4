@@ -41,17 +41,14 @@ As the underlying type `α` gets more structured, some of the above typeclasses 
 The commonly used implications are:
 
 * When `α` is a partial order (in `Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean`):
-
   * `PosMulStrictMono.toPosMulMono`
   * `MulPosStrictMono.toMulPosMono`
   * `PosMulReflectLE.toPosMulReflectLT`
   * `MulPosReflectLE.toMulPosReflectLT`
 * When `α` is a linear order:
-
   * `PosMulStrictMono.toPosMulReflectLE`
   * `MulPosStrictMono.toMulPosReflectLE`
 * When multiplication on `α` is commutative:
-
   * `posMulMono_iff_mulPosMono`
   * `posMulStrictMono_iff_mulPosStrictMono`
   * `posMulReflectLE_iff_mulPosReflectLE`

@@ -26,7 +26,6 @@ This file concerns bases on dual vector spaces.
 ## Main results
 
 * Bases:
-
   * `Module.DualBases.basis` and `Module.DualBases.coe_basis`: if `e` and `ε` form a dual pair,
     then `e` is a basis.
   * `Module.DualBases.coe_dualBasis`: if `e` and `ε` form a dual pair,

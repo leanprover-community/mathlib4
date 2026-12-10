@@ -22,7 +22,6 @@ A coequalizer is the dual concept.
 * `WalkingParallelPair` is the indexing category used for (co)equalizer diagrams
 * `parallelPair` is a functor from `WalkingParallelPair` to our category `C`.
 * a `fork` is a cone over a parallel pair.
-
   * there is really only one interesting morphism in a fork: the arrow from the vertex of the fork
     to the domain of f and g. It is called `fork.ι`.
 * an `equalizer` is now just a `limit (parallelPair f g)`

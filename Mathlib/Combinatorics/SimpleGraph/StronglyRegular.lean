@@ -17,7 +17,6 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 * `G.IsSRGWith n k ℓ μ` (see `SimpleGraph.IsSRGWith`) is a structure for
   a `SimpleGraph` satisfying the following conditions:
-
   * The cardinality of the vertex set is `n`
   * `G` is a regular graph with degree `k`
   * The number of common neighbors between any two adjacent vertices in `G` is `ℓ`

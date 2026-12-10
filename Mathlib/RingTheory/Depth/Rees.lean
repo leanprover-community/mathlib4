@@ -24,7 +24,6 @@ certain `Ext` groups and the length of a maximal regular sequence in a certain i
 * `ModuleCat.exists_isRegular_tfae` (Rees theorem) : For any `n : ℕ`, Noetherian ring `R`,
   `I : Ideal R`, and finitely generated and nontrivial `R`-module `M` satisfying `IM < M`,
   the following are equivalent:
-
   * for any `N : ModuleCat R` finitely generated and nontrivial such that `Supp N ⊆ V(I)`,
     `∀ i < n, Ext N M i = 0`
   * `∀ i < n, Ext (R ⧸ I) M i = 0`
