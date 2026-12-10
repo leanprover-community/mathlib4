@@ -142,8 +142,8 @@ theorem alternatizeUncurryFin_apply (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F)
 @[simp]
 lemma alternatizeUncurryFin_zero :
     alternatizeUncurryFin (0 : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) = 0 := by
-  ext v
-  simp [alternatizeUncurryFin_apply]
+  -- simp? [alternatizeUncurryFin, alternatizeUncurryFinCLM]
+  simp only [alternatizeUncurryFin, alternatizeUncurryFinCLM, _root_.map_zero]
 
 lemma toAlternatingMap_alternatizeUncurryFin (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
     (alternatizeUncurryFin f).toAlternatingMap =
