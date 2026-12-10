@@ -589,7 +589,7 @@ variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrde
 variable (R M) in
 /--
 The cone of strictly positive elements. This is also known as *strictly positive cone* in the
-literature. 
+literature.
 -/
 def positive : ConvexCone R M where
   carrier := Set.Ioi 0
