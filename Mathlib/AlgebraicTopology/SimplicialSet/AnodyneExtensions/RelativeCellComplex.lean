@@ -244,6 +244,7 @@ section
 /-!
 The main technical result in this section is `SSet.Subcomplex.Pairing.RankFunction.isPushout`
 which states that there is a pushout square:
+
 ```
                                       f.t j
 ∐ fun (c : f.Cell j) ↦ c.horn  -------------> f.filtration j
@@ -252,6 +253,7 @@ which states that there is a pushout square:
                v                      f.b j        v
 ∐ fun (c : f.Cell j) ↦ Δ[c.dim + 1]  -------> f.filtration (Order.succ j)
 ```
+
 The map on the left is a coproduct of horn inclusions (the source and target
 of the morphism `f.m j` are denoted `f.sigmaHorn j` and `f.sigmaStdSimplex j`).
 -/
@@ -572,7 +574,7 @@ lemma isPushout (j : ι) :
         ← Subcomplex.ofSimplex_map_of_epi g₂]
       · simp [← dsimp% (f.b j).naturality_apply, hg₁, hg₂, dsimp% h]
       all_goals
-      · rw [Subcomplex.mem_nonDegenerate_iff]
+        rw [Subcomplex.mem_nonDegenerate_iff]
         apply f.isPushout_aux₁)
     obtain rfl := X.unique_nonDegenerate_map (x := (((f.b _)).app _ x₁).val)
       g₁ ⟨_, f.isPushout_aux₁ s₁⟩

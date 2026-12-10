@@ -18,7 +18,7 @@ a finite ring or field.
 
 ## Main definitions and results
 
-We define an additive character `ψ` to be *primitive* if `mulShift ψ a` is trivial only when
+We define an additive character `ψ` to be _primitive_ if `mulShift ψ a` is trivial only when
 `a = 0`.
 
 We show that when `ψ` is primitive, then the map `a ↦ mulShift ψ a` is injective
@@ -133,7 +133,6 @@ section ZModChar
 variable {C : Type v} [CommMonoid C]
 
 section ZModCharDef
-
 
 /-- We can define an additive character on `ZMod n` when we have an `n`th root of unity `ζ : C`. -/
 def zmodChar (n : ℕ) [NeZero n] {ζ : C} (hζ : ζ ^ n = 1) : AddChar (ZMod n) C where

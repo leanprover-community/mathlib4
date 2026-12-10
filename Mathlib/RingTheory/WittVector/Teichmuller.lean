@@ -15,20 +15,18 @@ This file defines `WittVector.teichmuller`, a monoid hom `R →* 𝕎 R`, which 
 
 ## Main declarations
 
-- `WittVector.teichmuller`: the Teichmuller map.
-- `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
-- `WittVector.ghostComponent_teichmuller`:
+* `WittVector.teichmuller`: the Teichmuller map.
+* `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
+* `WittVector.ghostComponent_teichmuller`:
   the `n`-th ghost component of `WittVector.teichmuller p r` is `r ^ p ^ n`.
 
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 namespace WittVector
 
@@ -57,7 +55,6 @@ satisfy the ring axioms.
 2. After that, we derive the result for `MvPolynomial R ℤ`,
 3. and from that we can prove the result for arbitrary `R`.
 -/
-
 
 private theorem ghostComponent_teichmullerFun (r : R) (n : ℕ) :
     ghostComponent n (teichmullerFun p r) = r ^ p ^ n := by
@@ -112,7 +109,7 @@ theorem teichmuller_coeff_pos (r : R) : ∀ (n : ℕ) (_ : 0 < n), (teichmuller 
 
 @[simp]
 theorem teichmuller_zero : teichmuller p (0 : R) = 0 := by
-  ext ⟨⟩ <;> · rw [zero_coeff]; rfl
+  ext ⟨⟩ <;> rw [zero_coeff] <;> rfl
 
 /-- `teichmuller` is a natural transformation. -/
 @[simp]

@@ -15,29 +15,22 @@ import Mathlib.SetTheory.Cardinal.NatCard
 In a simple graph,
 
 * A *trail* is a walk whose edges each appear no more than once.
-
 * A *circuit* is a nonempty trail whose first and last vertices are the
   same.
-
 * A *path* is a trail whose vertices appear no more than once.
-
 * A *cycle* is a nonempty trail whose first and last vertices are the
   same and whose vertices except for the first appear no more than once.
 
-**Warning:** graph theorists mean something different by "path" than
-do homotopy theorists.  A "walk" in graph theory is a "path" in
-homotopy theory.  Another warning: some graph theorists use "path" and
-"simple path" for "walk" and "path."
+**Warning:** graph theorists mean something different by "path" than do homotopy theorists.
+A "walk" in graph theory is a "path" in homotopy theory.
+Another warning: some graph theorists use "path" and "simple path" for "walk" and "path."
 
-Some definitions and theorems have inspiration from multigraph
-counterparts in [Chou1994].
+Some definitions and theorems have inspiration from multigraph counterparts in [Chou1994].
 
 ## Main definitions
 
 * `SimpleGraph.Walk.IsTrail`, `SimpleGraph.Walk.IsPath`, and `SimpleGraph.Walk.IsCycle`.
-
 * `SimpleGraph.Path`
-
 * `SimpleGraph.Path.map` for the induced map on paths,
   given an (injective) graph homomorphism.
 
@@ -814,7 +807,6 @@ theorem cons_isCycle {u v : V} (p : G.Path v u) (h : G.Adj u v)
 
 end Path
 
-
 /-! ### Walks to paths -/
 
 namespace Walk
@@ -955,13 +947,9 @@ theorem support_bypass_sublist_support (p : G.Walk u v) : p.bypass.support <+ p.
 theorem support_bypass_subset_support (p : G.Walk u v) : p.bypass.support ⊆ p.support :=
   p.support_bypass_sublist_support.subset
 
-@[deprecated (since := "2026-05-25")] alias support_bypass_subset := support_bypass_subset_support
-
 theorem support_toPath_subset_support (p : G.Walk u v) :
     (p.toPath : G.Walk u v).support ⊆ p.support :=
   p.support_bypass_subset_support
-
-@[deprecated (since := "2026-05-25")] alias support_toPath_subset := support_toPath_subset_support
 
 open List in
 theorem darts_bypass_sublist_darts (p : G.Walk u v) : p.bypass.darts <+ p.darts := by
@@ -976,8 +964,6 @@ theorem darts_bypass_sublist_darts (p : G.Walk u v) : p.bypass.darts <+ p.darts 
 theorem darts_bypass_subset_darts (p : G.Walk u v) : p.bypass.darts ⊆ p.darts :=
   p.darts_bypass_sublist_darts.subset
 
-@[deprecated (since := "2026-05-25")] alias darts_bypass_subset := darts_bypass_subset_darts
-
 open List in
 theorem edges_bypass_sublist_edges (p : G.Walk u v) : p.bypass.edges <+ p.edges :=
   p.darts_bypass_sublist_darts.map _
@@ -985,12 +971,8 @@ theorem edges_bypass_sublist_edges (p : G.Walk u v) : p.bypass.edges <+ p.edges 
 theorem edges_bypass_subset_edges (p : G.Walk u v) : p.bypass.edges ⊆ p.edges :=
   p.edges_bypass_sublist_edges.subset
 
-@[deprecated (since := "2026-05-25")] alias edges_bypass_subset := edges_bypass_subset_edges
-
 theorem length_bypass_le_length (p : G.Walk u v) : p.bypass.length ≤ p.length := by
   simpa using p.darts_bypass_sublist_darts.length_le
-
-@[deprecated (since := "2026-05-25")] alias length_bypass_le := length_bypass_le_length
 
 @[simp]
 lemma length_le_bypass_length_iff (p : G.Walk u v) :
@@ -1000,9 +982,6 @@ lemma length_le_bypass_length_iff (p : G.Walk u v) :
 
 @[deprecated (since := "2026-06-18")]
 alias bypass_eq_self_of_length_le_length_bypass := length_le_bypass_length_iff
-
-@[deprecated (since := "2026-05-25")]
-alias bypass_eq_self_of_length_le := length_le_bypass_length_iff
 
 @[simp]
 lemma bypass_cons_nil (hadj : G.Adj u v) : (cons hadj nil).bypass = cons hadj nil := by
@@ -1023,17 +1002,14 @@ theorem bypass_eq_self_iff_isPath {p : G.Walk u v} : p.bypass = p ↔ p.IsPath :
 theorem darts_toPath_subset_darts (p : G.Walk u v) : (p.toPath : G.Walk u v).darts ⊆ p.darts :=
   p.darts_bypass_subset_darts
 
-@[deprecated (since := "2026-05-25")] alias darts_toPath_subset := darts_toPath_subset_darts
-
 theorem edges_toPath_subset_edges (p : G.Walk u v) : (p.toPath : G.Walk u v).edges ⊆ p.edges :=
   p.edges_bypass_subset_edges
-
-@[deprecated (since := "2026-05-25")] alias edges_toPath_subset := edges_toPath_subset_edges
 
 /-- Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
 
 This is intended to be used for closed walks, for which `Walk.bypass` unhelpfully returns the empty
-walk. -/
+walk.
+-/
 def cycleBypass : G.Walk v v → G.Walk v v
   | .nil => .nil
   | .cons hvv' w => .cons hvv' w.bypass
@@ -1057,9 +1033,6 @@ theorem edges_cycleBypass_sublist_edges : ∀ (w : G.Walk v v), w.cycleBypass.ed
 
 lemma edges_cycleBypass_subset_edges (w : G.Walk v v) : w.cycleBypass.edges ⊆ w.edges :=
   w.edges_cycleBypass_sublist_edges.subset
-
-@[deprecated (since := "2026-05-25")]
-alias edges_cycleBypass_subset := edges_cycleBypass_subset_edges
 
 lemma length_cycleBypass_le_length (w : G.Walk v v) : w.cycleBypass.length ≤ w.length := by
   simpa using w.darts_cycleBypass_sublist_darts.length_le
@@ -1118,11 +1091,13 @@ theorem exists_minimalFor_isCycle_length {v : V} (h : ∃ p : G.Walk v v, p.IsCi
   exact exists_minimalFor_of_wellFoundedLT _ _ <| h.imp' _ fun _ ↦ (·.isCycle_cycleBypass)
 
 omit [DecidableEq V] in
-/-- For every vertex that lies on some circuit there exists a shortest cycle among circuits
+/--
+For every vertex that lies on some circuit there exists a shortest cycle among circuits
 containing that vertex.
 
 For circuits not fixed to a specific vertex use `exists_girth_eq_length` and
-`IsCircuit.girth_le_length`. -/
+`IsCircuit.girth_le_length`.
+-/
 theorem exists_isCycle_forall_isCircuit_length_le_length {v : V}
     (h : ∃ p : G.Walk v v, p.IsCircuit) :
     ∃ p : G.Walk v v, p.IsCycle ∧ ∀ p' : G.Walk v v, p'.IsCircuit → p.length ≤ p'.length := by

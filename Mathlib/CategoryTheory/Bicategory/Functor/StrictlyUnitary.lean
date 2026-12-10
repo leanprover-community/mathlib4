@@ -24,7 +24,7 @@ unitary).
 
 ## References
 
-- [Kerodon, section 2.2.2.4](https://kerodon.net/tag/008G)
+* [Kerodon, section 2.2.2.4](https://kerodon.net/tag/008G)
 
 ## TODO
 
@@ -60,7 +60,6 @@ lax functor `F` from `B` to `C` such that the structure 2-morphism
 structure StrictlyUnitaryLaxFunctor extends B ⥤ᴸ C where
   map_id (X : B) : map (𝟙 X) = 𝟙 (obj X) := by rfl_cat
   mapId_eq_eqToHom (X : B) : (mapId X) = eqToHom (map_id X).symm := by cat_disch
-
 
 /-- A helper structure that bundles the necessary data to
 construct a `StrictlyUnitaryLaxFunctor` without specifying the redundant
@@ -181,7 +180,7 @@ lemma comp_id (F : StrictlyUnitaryLaxFunctor B C) :
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 
@@ -193,7 +192,7 @@ lemma id_comp (F : StrictlyUnitaryLaxFunctor B C) :
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 
@@ -207,7 +206,7 @@ lemma comp_assoc {E : Type u₄} [Bicategory.{w₄, v₄} E]
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 

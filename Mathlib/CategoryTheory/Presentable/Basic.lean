@@ -402,7 +402,9 @@ and a commutative square
  v          v
 F(j₀) --> colim F
 ```
+
 where X₁ is κ-presentable, there exists an index j₁ and a commutative diagram
+
 ```
   X₀ -------------> X₁
   |                 |  \

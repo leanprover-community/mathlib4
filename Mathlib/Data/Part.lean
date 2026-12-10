@@ -24,6 +24,7 @@ translate back and forth between a partial value with a decidable domain and an 
 ## Main declarations
 
 `Option`-like declarations:
+
 * `Part.none`: The partial value whose domain is `False`.
 * `Part.some a`: The partial value whose domain is `True` and whose value is `a`.
 * `Part.ofOption`: Converts an `Option α` to a `Part α` by sending `none` to `none` and `some a` to
@@ -32,11 +33,13 @@ translate back and forth between a partial value with a decidable domain and an 
 * `Part.equivOption`: Classical equivalence between `Part α` and `Option α`.
 
 Monadic structure:
+
 * `Part.bind`: `o.bind f` has value `(f (o.get _)).get _` (`f o` morally) and is defined when `o`
   and `f (o.get _)` are defined.
 * `Part.map`: Maps the value and keeps the same domain.
 
 Other:
+
 * `Part.restrict`: `Part.restrict p o` replaces the domain of `o : Part α` by `p : Prop` so long as
   `p → o.Dom`.
 * `Part.assert`: `assert p f` appends `p` to the domains of the values of a partial function.
@@ -532,7 +535,7 @@ theorem bind_some_right (x : Part α) : x.bind some = x := by
 theorem pure_eq_some (a : α) : pure a = some a :=
   rfl
 
-@[simp]
+@[deprecated pure_eq_some (since := "2026-11-24")]
 theorem ret_eq_some (a : α) : (return a : Part α) = some a :=
   rfl
 

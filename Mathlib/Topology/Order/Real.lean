@@ -13,9 +13,10 @@ public import Mathlib.Topology.Order.T5
 
 This file contains results related to the order topology on (extended) (non-negative) real numbers.
 We
-- prove that `ℝ` and `ℝ≥0` are equipped with the order topology and bornology,
-- endow `EReal` with the order topology (and prove some very basic lemmas),
-- define the topology `ℝ≥0∞` (which is the order topology, *not* the `EMetricSpace` topology)
+
+* prove that `ℝ` and `ℝ≥0` are equipped with the order topology and bornology,
+* endow `EReal` with the order topology (and prove some very basic lemmas),
+* define the topology `ℝ≥0∞` (which is the order topology, *not* the `EMetricSpace` topology)
 -/
 
 public section
@@ -46,10 +47,12 @@ end EReal
 
 namespace ENNReal
 
-/-- Topology on `ℝ≥0∞`.
+/--
+Topology on `ℝ≥0∞`.
 
 Note: this is different from the `EMetricSpace` topology. The `EMetricSpace` topology has
-`IsOpen {∞}`, while this topology doesn't have singleton elements. -/
+`IsOpen {∞}`, while this topology doesn't have singleton elements.
+-/
 instance : TopologicalSpace ℝ≥0∞ := Preorder.topology ℝ≥0∞
 
 instance : OrderTopology ℝ≥0∞ := ⟨rfl⟩

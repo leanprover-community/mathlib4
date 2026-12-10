@@ -16,7 +16,7 @@ to `ContinuousMap.id`.
 
 ## Main definitions
 
-- `ContinuousMap.HomotopyEquiv` is the type of homotopy equivalences between topological spaces.
+* `ContinuousMap.HomotopyEquiv` is the type of homotopy equivalences between topological spaces.
 
 ## Notation
 
@@ -39,13 +39,17 @@ are both homotopic to corresponding identity maps.
 -/
 @[ext]
 structure HomotopyEquiv (X : Type u) (Y : Type v) [TopologicalSpace X] [TopologicalSpace Y] where
-  /-- The forward map of a homotopy.
+  /--
+  The forward map of a homotopy.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : C(X, Y)
-  /-- The backward map of a homotopy.
+  /--
+  The backward map of a homotopy.
 
-  Do NOT use `e.invFun` directly. Use the coercion of `e.symm` instead. -/
+  Do NOT use `e.invFun` directly. Use the coercion of `e.symm` instead.
+  -/
   invFun : C(Y, X)
   left_inv : (invFun.comp toFun).Homotopic (ContinuousMap.id X)
   right_inv : (toFun.comp invFun).Homotopic (ContinuousMap.id Y)
@@ -71,8 +75,8 @@ namespace Homeomorph
 /-- Any homeomorphism is a homotopy equivalence.
 -/
 def toHomotopyEquiv (h : X ≃ₜ Y) : X ≃ₕ Y where
-  toFun := h
-  invFun := h.symm
+  toFun := h.toContinuousMap
+  invFun := h.symm.toContinuousMap
   left_inv := by rw [symm_comp_toContinuousMap]
   right_inv := by rw [toContinuousMap_comp_symm]
 

@@ -17,6 +17,7 @@ This file provides API for interacting with cones (resp. cocones) in the case of
 
 * `PullbackCone f g`: Given morphisms `f : X ⟶ Z` and `g : Y ⟶ Z`, a term `t : PullbackCone f g`
   provides the data of a cone pictured as follows
+
   ```
   t.pt ---t.snd---> Y
     |               |
@@ -38,19 +39,23 @@ This file provides API for interacting with cones (resp. cocones) in the case of
     v               v
     Z ---t.inl---> t.pt
   ```
+
   Similar to `PullbackCone`, `PushoutCone f g` is implemented as an abbreviation for
   `Cocone (span f g)`, so general results about cocones are also available for `PushoutCone f g`.
 
-## API
+## Main statements
+
 We summarize the most important parts of the API for pullback cones here. The dual notions for
 pushout cones are also available in this file.
 
 Various ways of constructing pullback cones:
+
 * `PullbackCone.mk` constructs a term of `PullbackCone f g` given morphisms `fst` and `snd` such
   that `fst ≫ f = snd ≫ g`.
 * `PullbackCone.flip` is the `PullbackCone` obtained by flipping `fst` and `snd`.
 
 Interaction with `IsLimit`:
+
 * `PullbackCone.isLimitAux` and `PullbackCone.isLimitAux'` provide two convenient ways to show that
   a given `PullbackCone` is a limit cone.
 * `PullbackCone.isLimit.mk` provides a convenient way to show that a `PullbackCone` constructed
@@ -61,6 +66,7 @@ Interaction with `IsLimit`:
   of a limit `PullbackCone` are equal.
 
 Interaction with `CommSq`:
+
 * `CommSq.cone` and `CommSq.cocone` provide the implicit (non-limiting) pullback cone and pushout
   cocone associated with a commuting square
 
@@ -130,23 +136,23 @@ def mk {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g := by
   π := { app := fun j => Option.casesOn j (fst ≫ f) fun j' => WalkingPair.casesOn j' fst snd
          naturality := by rintro (⟨⟩ | ⟨⟨⟩⟩) (⟨⟩ | ⟨⟨⟩⟩) j <;> cases j <;> simp [eq] }
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem mk_π_app_left {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g) :
     (mk fst snd eq).π.app WalkingCospan.left = fst := rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem mk_π_app_right {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g) :
     (mk fst snd eq).π.app WalkingCospan.right = snd := rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem mk_π_app_one {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g) :
     (mk fst snd eq).π.app WalkingCospan.one = fst ≫ f := rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem mk_fst {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g) :
     (mk fst snd eq).fst = fst := rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem mk_snd {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g) :
     (mk fst snd eq).snd = snd := rfl
 
@@ -324,7 +330,8 @@ end Flip
 
 end PullbackCone
 
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 pullbacks. Given `F : WalkingCospan ⥤ C`, which is really the same as
 `cospan (F.map inl) (F.map inr)`, and a pullback cone on `F.map inl` and `F.map inr`, we
 get a cone on `F`.

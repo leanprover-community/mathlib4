@@ -375,7 +375,7 @@ def Int.divModEquiv (n : ℕ) [NeZero n] : ℤ ≃ ℤ × Fin n where
   toFun a := (a / n, Fin.ofNat n (a.natMod n))
   invFun p := p.1 * n + ↑p.2
   left_inv a := by
-    simp_rw [Fin.val_ofNat, natCast_mod, natMod,
+    simp_rw [Fin.val_ofNat, natCast_emod, natMod,
       toNat_of_nonneg (emod_nonneg _ <| natCast_eq_zero.not.2 (NeZero.ne n)), emod_emod,
       ediv_mul_add_emod]
   right_inv := fun ⟨q, r, hrn⟩ => by
@@ -385,10 +385,12 @@ def Int.divModEquiv (n : ℕ) [NeZero n] : ℤ ≃ ℤ × Fin n where
       ediv_eq_zero_of_lt h1 h2, natMod, add_mul_emod_self_right, emod_eq_of_lt h1 h2, toNat_natCast]
     exact ⟨q.zero_add, Fin.val_cast_of_lt hrn⟩
 
-/-- Promote a `Fin n` into a larger `Fin m`, as a subtype where the underlying
+/--
+Promote a `Fin n` into a larger `Fin m`, as a subtype where the underlying
 values are retained.
 
-This is the `Equiv` version of `Fin.castLE`. -/
+This is the `Equiv` version of `Fin.castLE`.
+-/
 @[simps apply symm_apply]
 def Fin.castLEquiv {n m : ℕ} (h : n ≤ m) : Fin n ≃ { i : Fin m // (i : ℕ) < n } where
   toFun i := ⟨Fin.castLE h i, by simp⟩
