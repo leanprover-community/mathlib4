@@ -187,7 +187,7 @@ theorem exists_eq_mul_div_num_and_eq_mul_div_den (n : ℤ) {d : ℤ} (d_ne_zero 
   haveI : (n : ℚ) / d = Rat.divInt n d := by rw [← Rat.divInt_eq_div]
   Rat.num_den_mk d_ne_zero this
 
-theorem mul_num_den' (q r : ℚ) :
+theorem mul_num_den (q r : ℚ) :
     (q * r).num * q.den * r.den = q.num * r.num * (q * r).den := by
   let s := q.num * r.num /. (q.den * r.den : ℤ)
   have hs : (q.den * r.den : ℤ) ≠ 0 := Int.natCast_ne_zero_iff_pos.mpr (Nat.mul_pos q.pos r.pos)
@@ -200,6 +200,8 @@ theorem mul_num_den' (q r : ℚ) :
   have h : _ = s := divInt_mul_divInt q.num r.num
   rw [num_divInt_den, num_divInt_den] at h
   rw [h, mul_comm, ← Rat.eq_iff_mul_eq_mul, ← divInt_eq_div]
+
+@[deprecated (since := "2026-11-23")] alias mul_num_den' := Rat.mul_num_den
 
 theorem add_num_den' (q r : ℚ) :
     (q + r).num * q.den * r.den = (q.num * r.den + r.num * q.den) * (q + r).den := by

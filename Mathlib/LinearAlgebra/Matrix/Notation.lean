@@ -170,8 +170,10 @@ theorem head_val' (B : Fin m.succ → n' → α) (j : n') : (vecHead fun i => B 
   rfl
 
 @[simp]
-theorem tail_val' (B : Fin m.succ → n' → α) (j : n') :
+theorem tail_val (B : Fin m.succ → n' → α) (j : n') :
     (vecTail fun i => B i j) = fun i => vecTail B i j := rfl
+
+@[deprecated (since := "2026-11-23")] alias tail_val' := Matrix.tail_val
 
 section DotProduct
 

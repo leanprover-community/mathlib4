@@ -571,7 +571,7 @@ lemma delete_contract_eq_sdiff (M : Matroid α) (D C : Set α) : M ＼ D ／ C =
 
 @[deprecated (since := "2026-06-03")] alias delete_contract_eq_diff := delete_contract_eq_sdiff
 
-/-- A version of `delete_contract_comm'` without the disjointness hypothesis,
+/-- A version of `contract_delete_comm` without the disjointness hypothesis,
 and hence a less simple RHS. -/
 lemma delete_contract_comm' (M : Matroid α) (D C : Set α) : M ＼ D ／ C = M ／ (C \ D) ＼ D := by
   rw [delete_contract_eq_sdiff, ← contract_delete_comm _ disjoint_sdiff_left]
