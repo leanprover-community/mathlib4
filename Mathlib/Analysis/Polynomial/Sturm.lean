@@ -158,4 +158,36 @@ theorem sturm {a b : ℝ} {p : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0) (hpb
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
   simpa [tarskiQueryOn] using sturm_tarski (q := 1) hab hpa hpb
 
+theorem sturm_tarski_Ioi (p q : ℝ[X]) (a : ℝ) (ha : p.eval a ≠ 0) :
+    sturmSignVariations p (p.derivative * q) (sign ∘ eval a) - tarskiQueryOn p q (Ioi a) =
+      sturmSignVariations p (p.derivative * q) (sign ∘ leadingCoeff) := by
+  have hp : p ≠ 0 := by rintro rfl; simp at ha
+  have hp_mem : p ∈ sturmSeq p (derivative p * q) := mem_sturmSeq_self hp
+  have hprod : (sturmSeq p (derivative p * q)).prod ≠ 0 :=
+    List.prod_ne_zero (zero_notMem_sturmSeq _ _)
+  -- `b` lies to the right of `a` and of all roots of the sequence
+  obtain ⟨c, hc⟩ := (insert a (sturmSeq p (derivative p * q)).prod.roots.toFinset).bddAbove
+  set b := c + 1 with hb
+  have hab : a < b := (hc (by simp)).trans_lt (lt_add_one c)
+  have hroot {s : ℝ[X]} (hs : s ∈ sturmSeq p (derivative p * q)) (x : ℝ) (hx : s.IsRoot x) :
+      x < b := by
+    refine (hc ?_).trans_lt (lt_add_one c)
+    exact Finset.mem_coe.mpr <| Finset.mem_insert_of_mem <| Multiset.mem_toFinset.mpr <|
+      (mem_roots hprod).mpr (eval_eq_zero_of_dvd_of_eval_eq_zero (List.dvd_prod hs) hx)
+  have hpb : p.eval b ≠ 0 := fun h => (hroot hp_mem b h).false
+  -- so the signs of the sequence at `b` are those of its leading coefficients
+  have hsign {s : ℝ[X]} (hs : s ∈ sturmSeq p (derivative p * q)) :
+      sign (s.eval b) = sign s.leadingCoeff := by
+    rcases (leadingCoeff_ne_zero.mpr (ne_zero_of_mem_sturmSeq hs)).lt_or_gt with h | h
+    · rw [sign_neg h, sign_neg (eval_lt_zero_of_roots_lt_of_leadingCoeff_nonpos (hroot hs) h.le)]
+    · rw [sign_pos h, sign_pos (zero_lt_eval_of_roots_lt_of_leadingCoeff_nonneg (hroot hs) h.le)]
+  have hV : sturmSignVariations p (derivative p * q) (sign ∘ eval b) =
+      sturmSignVariations p (derivative p * q) (sign ∘ leadingCoeff) :=
+    congrArg (fun l => (signVariations l : ℤ)) (List.map_congr_left fun s hs => hsign hs)
+  -- and `p` has no root in `[b, ∞)`
+  have hT : tarskiQueryOn p q (Ioi a) = tarskiQueryOn p q (Ioo a b) := by
+    refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
+    simp [hroot hp_mem x (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2]
+  rw [hT, sturm_tarski hab ha hpb, sub_sub_cancel, hV]
+
 end Polynomial
