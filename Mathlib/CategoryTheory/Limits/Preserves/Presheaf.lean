@@ -17,7 +17,7 @@ is a presheaf, then `CostructuredArrow yoneda A` is filtered (equivalently, the 
 elements of `A` is cofiltered) if and only if `A` preserves finite limits.
 
 This is one of the keys steps of establishing the equivalence `Ind C ≌ (Cᵒᵖ ⥤ₗ Type u)` (here,
-`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a *small* finitely cocomplete category
+`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a _small_ finitely cocomplete category
 `C`.
 
 ## Implementation notes
@@ -38,6 +38,7 @@ undertaking. Since the application to the category of Ind-objects only require t
 is small, we leave this as a TODO.
 
 ## References
+
 * [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.3.13
 * [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Proposition 6.1.2
 -/

@@ -21,6 +21,7 @@ We aim at a level of generality that allows to apply the theory to algebraic num
 and to function fields (and possibly beyond).
 
 The general set-up for heights is the following. Let `K` be a field.
+
 * We have a `Multiset` of archimedean absolute values on `K` (with values in `ℝ`).
 * We also have a `Set` of non-archimedean (i.e., `|x+y| ≤ max |x| |y|`) absolute values.
 * For a given `x ≠ 0` in `K`, `|x|ᵥ = 1` for all but finitely many (non-archimedean) `v`.
@@ -38,6 +39,7 @@ duplication (in the definitions and statements; the proofs are reduced to those 
 multiplicative height), which is justified, as both versions are frequently used.
 
 We define the following variants.
+
 * `Height.mulHeight₁ x` and `Height.logHeight₁ x` for `x : K`.
   This is the height of an element of `K`.
 * `Height.mulHeight x` and `Height.logHeight x` for `x : ι → K` with `ι` finite. This is the height
@@ -215,7 +217,6 @@ which allows to avoid the condition `x ≠ 0` in most of the results.
 For a finitely supported function `x : ι →₀ K`, we define the height as the height of `x`
 restricted to its support.
 -/
-
 
 namespace Height
 
@@ -867,12 +868,14 @@ lemma mulHeight₁_sum_le {α : Type*} {s : Finset α} (hs : s.Nonempty) (x : α
       fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.prop) _ x
 
 open Finset in
-/-- The logarithmic height of a finite sum of field elements is at most
+/--
+The logarithmic height of a finite sum of field elements is at most
 `totalWeight K * log n` plus the sum of the individual logarithmic heights,
 where `n` is the number of terms.
 
 (Note that here we do not need to assume that `s` is nonempty, due to the convenient
-junk value `log 0 = 0`.) -/
+junk value `log 0 = 0`.)
+-/
 lemma logHeight₁_sum_le {α : Type*} (s : Finset α) (x : α → K) :
     logHeight₁ (∑ a ∈ s, x a) ≤ (totalWeight K) * log #s + ∑ a ∈ s, logHeight₁ (x a) := by
   rcases s.eq_empty_or_nonempty with rfl | hs

@@ -54,7 +54,7 @@ end Subgroup.HasDetPlusMinusOne
 
 section IsCusp
 
-/-- The *cusps* of a subgroup of `GL(2, ℝ)` are the fixed points of parabolic elements of `g`. -/
+/-- The _cusps_ of a subgroup of `GL(2, ℝ)` are the fixed points of parabolic elements of `g`. -/
 def IsCusp (c : OnePoint ℝ) (𝒢 : Subgroup (GL (Fin 2) ℝ)) : Prop :=
   ∃ g ∈ 𝒢, g.IsParabolic ∧ g • c = c
 
@@ -329,7 +329,7 @@ lemma strictPeriods_le_periods : 𝒢.strictPeriods ≤ 𝒢.periods := by
   simp only [Subgroup.periods, strictPeriods]
   apply 𝒢.le_adjoinNegOne
 
-/-- A subgroup is *regular at ∞* if its periods and strict periods coincide. -/
+/-- A subgroup is _regular at ∞_ if its periods and strict periods coincide. -/
 def IsRegularAtInfty : Prop :=
   𝒢.strictPeriods = 𝒢.periods
 
@@ -340,7 +340,7 @@ lemma relIndex_strictPeriods :
   by_cases h : 𝒢.strictPeriods = 𝒢.periods
   · simp [h]
   · replace h := 𝒢.strictPeriods_le_periods.lt_of_ne h
-    obtain ⟨u, hu_mem, hu_notMem⟩ := (IsConcreteLE.lt_iff_le_and_exists.mp h).2
+    obtain ⟨u, hu_mem, hu_notMem⟩ := (lt_iff_le_and_exists_mem_notMem.mp h).2
     rw [AddSubgroup.relIndex_eq_two_iff_exists_notMem_and]
     refine .inr ⟨u, hu_mem, hu_notMem, fun b hb ↦ ?_⟩
     simp only [Subgroup.periods, mem_strictPeriods_iff, mem_adjoinNegOne_iff,

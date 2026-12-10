@@ -163,9 +163,11 @@ instance instInfSet : InfSet (Sublattice α) where
 
 instance instInhabited : Inhabited (Sublattice α) := ⟨⊥⟩
 
-/-- The top sublattice is isomorphic to the original lattice.
+/--
+The top sublattice is isomorphic to the original lattice.
 
-This is the sublattice version of `Equiv.Set.univ α`. -/
+This is the sublattice version of `Equiv.Set.univ α`.
+-/
 def topEquiv : (⊤ : Sublattice α) ≃o α where
   toEquiv := Equiv.Set.univ _
   map_rel_iff' := Iff.rfl
@@ -245,19 +247,20 @@ lemma map_mono : Monotone (map f) := fun _ _ ↦ image_mono
 @[simp] lemma map_map (g : LatticeHom β γ) (f : LatticeHom α β) :
     (L.map f).map g = L.map (g.comp f) := SetLike.coe_injective <| image_image _ _ _
 
-lemma mem_map_equiv {f : α ≃o β} {a : β} : a ∈ L.map f ↔ f.symm a ∈ L := Set.mem_image_equiv
+lemma mem_map_equiv {f : α ≃o β} {a : β} : a ∈ L.map f.toLatticeHom ↔ f.symm a ∈ L :=
+  Set.mem_image_equiv
 
 lemma apply_mem_map_iff (hf : Injective f) : f a ∈ L.map f ↔ a ∈ L := hf.mem_set_image
 
 lemma map_equiv_eq_comap_symm (f : α ≃o β) (L : Sublattice α) :
-    L.map f = L.comap (f.symm : LatticeHom β α) :=
+    L.map f.toLatticeHom = L.comap f.symm.toLatticeHom :=
   SetLike.coe_injective <| f.toEquiv.image_eq_preimage_symm L
 
 lemma comap_equiv_eq_map_symm (f : β ≃o α) (L : Sublattice α) :
-    L.comap f = L.map (f.symm : LatticeHom α β) := (map_equiv_eq_comap_symm f.symm L).symm
+    L.comap f.toLatticeHom = L.map f.symm.toLatticeHom := (map_equiv_eq_comap_symm f.symm L).symm
 
 lemma map_symm_eq_iff_eq_map {M : Sublattice β} {e : β ≃o α} :
-    L.map ↑e.symm = M ↔ L = M.map ↑e := by
+    L.map e.symm.toLatticeHom = M ↔ L = M.map e.toLatticeHom := by
   simp_rw [← coe_inj]; exact (Equiv.eq_image_iff_symm_image_eq _ _ _).symm
 
 lemma map_le_iff_le_comap {f : LatticeHom α β} {M : Sublattice β} : L.map f ≤ M ↔ L ≤ M.comap f :=
@@ -346,7 +349,7 @@ lemma top_prod (L : Sublattice β) : (⊤ : Sublattice α).prod L = L.comap Latt
 
 lemma le_prod_iff {M : Sublattice β} {N : Sublattice (α × β)} :
     N ≤ L.prod M ↔ N ≤ comap LatticeHom.fst L ∧ N ≤ comap LatticeHom.snd M := by
-  simp [IsConcreteLE.le_iff, forall_and]
+  simp [le_iff_mem_imp_mem, forall_and]
 
 @[simp] lemma prod_eq_bot {M : Sublattice β} : L.prod M = ⊥ ↔ L = ⊥ ∨ M = ⊥ := by
   simpa only [← coe_inj] using! Set.prod_eq_empty_iff
@@ -389,7 +392,7 @@ lemma pi_univ_bot [Nonempty κ] : (pi univ fun _ ↦ ⊥ : Sublattice (∀ i, π
 
 lemma le_pi {s : Set κ} {L : ∀ i, Sublattice (π i)} {M : Sublattice (∀ i, π i)} :
     M ≤ pi s L ↔ ∀ i ∈ s, M ≤ comap (Pi.evalLatticeHom i) (L i) := by
-  simp [IsConcreteLE.le_iff]
+  simp [le_iff_mem_imp_mem]
   grind
 
 @[simp] lemma pi_univ_eq_bot_iff {L : ∀ i, Sublattice (π i)} : pi univ L = ⊥ ↔ ∃ i, L i = ⊥ := by

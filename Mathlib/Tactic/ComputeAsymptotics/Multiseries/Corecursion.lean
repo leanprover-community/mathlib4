@@ -49,12 +49,14 @@ where f is friendly.
 * `FriendlyOperation.eq_of_bisim`: a generalisation of `Seq.eq_of_bisim'` that allows using a
   friendly operation in the tail of the sequences.
 
-## Implementation details
+## Implementation notes
 
 To prove that the definition of the form
+
 ```
 def foo (x : X) := hd x :: f (foo (tlArg x))
 ```
+
 is correct we prove that there exists a function satisfying this equation. For that we employ a
 Banach fixed point theorem. We treat `Seq α` as a metric space here with the metric
 `d(s, t) := 2 ^ (-n)` where `n` is the minimal index where `s` and `t` differ.

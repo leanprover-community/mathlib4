@@ -5,14 +5,15 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Data.SetLike.Fintype
-public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.RingTheory.Artinian.Defs
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
+
+import Mathlib.Algebra.Group.Units.Opposite
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 /-!
 # Artinian rings and modules
@@ -28,14 +29,11 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 * `IsArtinianRing.primeSpectrum_finite`, `IsArtinianRing.isMaximal_of_isPrime`: there are only
   finitely prime ideals in a commutative Artinian ring, and each of them is maximal.
-
 * `IsArtinianRing.equivPi`: a reduced commutative Artinian ring `R` is isomorphic to a finite
   product of fields (and therefore is a semisimple ring and a decomposition monoid; moreover
   `R[X]` is also a decomposition monoid).
-
 * `IsArtinian.isSemisimpleModule_iff_jacobson`: an Artinian module is semisimple
   iff its Jacobson radical is zero.
-
 * `instIsSemiprimaryRingOfIsArtinianRing`: an Artinian ring `R` is semiprimary, in particular
   the Jacobson radical of `R` is a nilpotent ideal (`IsArtinianRing.isNilpotent_jacobson`).
 
@@ -301,18 +299,22 @@ theorem eventually_codisjoint_ker_pow_range_pow (f : Module.End R M) :
     ← hn _ (n.le_add_left m), hn _ hm]
   exact LinearMap.mem_range_self (f ^ m) x
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling. -/
+See also `LinearMap.isCompl_iSup_ker_pow_iInf_range_pow` for an alternative spelling.
+-/
 theorem eventually_isCompl_ker_pow_range_pow [IsNoetherian R M] (f : Module.End R M) :
     ∀ᶠ n in atTop, IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
   filter_upwards [f.eventually_disjoint_ker_pow_range_pow.and
     f.eventually_codisjoint_ker_pow_range_pow] with n hn
   simpa only [isCompl_iff]
 
-/-- This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
+/--
+This is the Fitting decomposition of the module `M` with respect to the endomorphism `f`.
 
-See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling. -/
+See also `LinearMap.eventually_isCompl_ker_pow_range_pow` for an alternative spelling.
+-/
 theorem isCompl_iSup_ker_pow_iInf_range_pow [IsNoetherian R M] (f : M →ₗ[R] M) :
     IsCompl (⨆ n, LinearMap.ker (f ^ n)) (⨅ n, LinearMap.range (f ^ n)) := by
   obtain ⟨k, hk⟩ := eventually_atTop.mp <| f.eventually_isCompl_ker_pow_range_pow.and <|
@@ -603,8 +605,8 @@ a finite product of fields, namely the quotients by the maximal ideals. -/
 noncomputable def quotNilradicalEquivPi :
     (R ⧸ nilradical R) ≃ₐ[R] ∀ I : MaximalSpectrum R, R ⧸ I.asIdeal :=
   (Ideal.quotientEquivAlgOfEq R (nilradical_eq_iInf R)).trans
-    { __ := Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ I.isCoprime_of_ne
-      commutes' _ := rfl}
+    (.ofCommutes (Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ I.isCoprime_of_ne)
+      fun _ ↦ rfl)
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
@@ -615,8 +617,8 @@ a finite product of local rings, namely the quotients by the powers of the maxim
 noncomputable def quotNilradicalPowEquivPi (n : ℕ) :
     (R ⧸ nilradical R ^ n) ≃ₐ[R] ∀ I : MaximalSpectrum R, R ⧸ I.asIdeal ^ n :=
   (Ideal.quotientEquivAlgOfEq R (nilradical_pow_eq_iInf R n)).trans
-    { __ := Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ .pow ∘ I.isCoprime_of_ne
-      commutes' _ := rfl}
+    (.ofCommutes (Ideal.quotientInfRingEquivPiQuotient _ fun I _ ↦ .pow ∘ I.isCoprime_of_ne)
+      fun _ ↦ rfl)
 
 /-- A reduced commutative Artinian ring is isomorphic to a finite product of fields,
 namely the quotients by the maximal ideals. -/

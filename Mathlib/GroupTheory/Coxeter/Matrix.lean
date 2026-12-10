@@ -23,7 +23,7 @@ We also define the Coxeter matrices `CoxeterMatrix.Aₙ` (`n : ℕ`), `CoxeterMa
 Coxeter group (`CoxeterMatrix.coxeterGroup`) is finite and irreducible, although we do not prove
 that in this file.
 
-## Implementation details
+## Implementation notes
 
 In some texts on Coxeter groups, each entry $M_{i,i'}$ of a Coxeter matrix can be either a
 positive integer or $\infty$. In our treatment of Coxeter matrices, we use the value $0$ instead of
@@ -56,7 +56,6 @@ a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
 * [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] chapter IV
   pages 4--5, 13--15
-
 * [J. Baez, *Coxeter and Dynkin Diagrams*](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 -/
 

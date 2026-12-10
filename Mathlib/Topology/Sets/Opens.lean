@@ -24,18 +24,18 @@ We define the subtype of open sets in a topological space.
 
 ### Bundled open sets
 
-- `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
-- `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
+* `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
+* `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
   basis.
-- `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
-- `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
+* `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
+* `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
   codomain of a homeomorphism.
 
 ### Bundled open neighborhoods
 
-- `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
+* `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
   `x : α`.
-- `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
+* `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
   `f : C(α, β)`.
 
 ## Main results
@@ -45,8 +45,8 @@ We define order structures on both `Opens α` (`CompleteLattice`, `Frame`) and `
 
 ## TODO
 
-- Rename `TopologicalSpace.Opens` to `Open`?
-- Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
+* Rename `TopologicalSpace.Opens` to `Open`?
+* Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
 -/
 
 @[expose] public section
@@ -472,8 +472,8 @@ theorem comap_injective [T0Space β] : Injective (comap : C(α, β) → FrameHom
 /-- A homeomorphism induces an order-preserving equivalence on open sets, by taking comaps. -/
 @[simps -fullyApplied apply]
 def _root_.Homeomorph.opensCongr (f : α ≃ₜ β) : Opens α ≃o Opens β where
-  toFun := Opens.comap (f.symm : C(β, α))
-  invFun := Opens.comap (f : C(α, β))
+  toFun := Opens.comap f.symm.toContinuousMap
+  invFun := Opens.comap f.toContinuousMap
   left_inv _ := ext <| f.toEquiv.preimage_symm_preimage _
   right_inv _ := ext <| f.toEquiv.symm_preimage_preimage _
   map_rel_iff' := by

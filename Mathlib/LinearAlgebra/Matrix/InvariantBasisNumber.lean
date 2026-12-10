@@ -6,8 +6,9 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
-public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
 /-!
 # Invertible matrices over a ring with invariant basis number are square.
@@ -94,9 +95,11 @@ theorem Matrix.square_of_invertible (M : Matrix n m R) (N : Matrix m n R) (h : M
   card_eq_of_linearEquiv R (Matrix.toLinearEquivRight'OfInv h' h)
 
 open Function in
-/-- Nontrivial commutative semirings `R` satisfy the rank condition.
+/--
+Nontrivial commutative semirings `R` satisfy the rank condition.
 
 If `R` is moreover a ring, then it satisfies the strong rank condition, see
-`commRing_strongRankCondition`. It is unclear whether this generalizes to semirings. -/
+`commRing_strongRankCondition`. It is unclear whether this generalizes to semirings.
+-/
 instance (priority := 100) rankCondition_of_nontrivial_of_commSemiring {R : Type*}
     [CommSemiring R] [Nontrivial R] : RankCondition R := inferInstance

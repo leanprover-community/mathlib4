@@ -5,12 +5,13 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Category.Grp.Preadditive
-public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Homology.Homotopy
-public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Ring.NegOnePow
+
+import Mathlib.Algebra.Category.Grp.Preadditive
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.Algebra.Module.Pi
 
 /-! # The cochain complex of homomorphisms between cochain complexes
 
@@ -30,6 +31,7 @@ We follow the signs conventions appearing in the introduction of
 [Brian Conrad's book *Grothendieck duality and base change*][conrad2000].
 
 ## References
+
 * [Brian Conrad, Grothendieck duality and base change][conrad2000]
 -/
 
@@ -225,7 +227,8 @@ def comp {n₁ n₂ n₁₂ : ℤ} (z₁ : Cochain F G n₁) (z₂ : Cochain G K
     Cochain F K n₁₂ :=
   Cochain.mk (fun p q hpq => z₁.v p (p + n₁) rfl ≫ z₂.v (p + n₁) q (by lia))
 
-/-! If `z₁` is a cochain of degree `n₁` and `z₂` is a cochain of degree `n₂`, and we
+/-!
+If `z₁` is a cochain of degree `n₁` and `z₂` is a cochain of degree `n₂`, and we
 have a relation `h : n₁ + n₂ = n₁₂`, then `z₁.comp z₂ h` is a cochain of degree `n₁₂`.
 The following lemma `comp_v` computes the value of this composition `z₁.comp z₂ h`
 on a triplet `⟨p₁, p₃, _⟩` (with `p₁ + n₁₂ = p₃`). In order to use this lemma,
@@ -608,7 +611,6 @@ variable (F G n)
 instance : AddCommGroup (Cocycle F G n) :=
   inferInstanceAs <| AddCommGroup (cocycle F G n)
 
-@[simp]
 lemma coe_zero : (↑(0 : Cocycle F G n) : Cochain F G n) = 0 := by rfl
 
 variable {F G n}
@@ -754,7 +756,6 @@ lemma δ_comp_ofHom {n : ℤ} (z₁ : Cochain F G n) (f : G ⟶ K) (m : ℤ) :
     δ n m (z₁.comp (Cochain.ofHom f) (add_zero n)) =
       (δ n m z₁).comp (Cochain.ofHom f) (add_zero m) := by
   rw [← Cocycle.ofHom_coe, δ_comp_zero_cocycle]
-
 
 @[simp]
 lemma δ_zero_cocycle_comp {n : ℤ} (z₁ : Cocycle F G 0) (z₂ : Cochain G K n) (m : ℤ) :

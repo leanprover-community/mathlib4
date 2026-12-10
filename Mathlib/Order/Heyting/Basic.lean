@@ -89,23 +89,38 @@ theorem fst_hnot [HNot α] [HNot β] (a : α × β) : (￢a).1 = ￢a.1 :=
 theorem snd_hnot [HNot α] [HNot β] (a : α × β) : (￢a).2 = ￢a.2 :=
   rfl
 
-/-- A generalized Heyting algebra is a lattice with an additional binary operation `⇨` called
+/--
+A generalized Heyting algebra is a lattice with an additional binary operation `⇨` called
 Heyting implication such that `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)`.
 
-This generalizes `HeytingAlgebra` by not requiring a bottom element. -/
+This generalizes `HeytingAlgebra` by not requiring a bottom element.
+-/
 class GeneralizedHeytingAlgebra (α : Type*) extends Lattice α, OrderTop α, HImp α where
   /-- `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)` -/
   le_himp_iff (a b c : α) : a ≤ b ⇨ c ↔ a ⊓ b ≤ c
 
 set_option linter.translate.warnInvalid false in
-/-- A generalized co-Heyting algebra is a lattice with an additional binary
+/--
+A generalized co-Heyting algebra is a lattice with an additional binary
 difference operation `\` such that `(· \ a)` is left adjoint to `(· ⊔ a)`.
 
-This generalizes `CoheytingAlgebra` by not requiring a top element. -/
+This generalizes `CoheytingAlgebra` by not requiring a top element.
+-/
 @[to_dual]
 class GeneralizedCoheytingAlgebra (α : Type*) extends Lattice α, OrderBot α, SDiff α where
   /-- `(· \ a)` is left adjoint to `(· ⊔ a)` -/
   sdiff_le_iff (a b c : α) : a \ b ≤ c ↔ a ≤ b ⊔ c
+
+to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
+  rw [self.sdiff_le_iff, sup_comm]
+to_dual_for GeneralizedCoheytingAlgebra.sdiff_le_iff := by
+  rw [self.le_himp_iff, inf_comm]
+to_dual_for GeneralizedHeytingAlgebra.mk :=
+  { sdiff_le_iff a b c := by
+      rw [le_himp_iff, sup_comm] }
+to_dual_for GeneralizedCoheytingAlgebra.mk :=
+  { le_himp_iff a b c := by
+      rw [sdiff_le_iff, inf_comm] }
 
 /-- A Heyting algebra is a bounded lattice with an additional binary operation `⇨` called Heyting
 implication such that `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)`. -/
@@ -119,17 +134,6 @@ such that `(· \ a)` is left adjoint to `(· ⊔ a)`. -/
 class CoheytingAlgebra (α : Type*) extends GeneralizedCoheytingAlgebra α, OrderTop α, HNot α where
   /-- `⊤ \ a` is `￢a` -/
   top_sdiff (a : α) : ⊤ \ a = ￢a
-
-to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
-  rw [self.sdiff_le_iff, sup_comm]
-to_dual_for GeneralizedCoheytingAlgebra.sdiff_le_iff := by
-  rw [self.le_himp_iff, inf_comm]
-to_dual_for GeneralizedHeytingAlgebra.mk :=
-  { sdiff_le_iff a b c := by
-      rw [le_himp_iff, sup_comm] }
-to_dual_for GeneralizedCoheytingAlgebra.mk :=
-  { le_himp_iff a b c := by
-      rw [sdiff_le_iff, inf_comm] }
 
 /-- A bi-Heyting algebra is a Heyting algebra that is also a co-Heyting algebra. -/
 class BiheytingAlgebra (α : Type*) extends HeytingAlgebra α, CoheytingAlgebra α where
@@ -176,12 +180,14 @@ abbrev HeytingAlgebra.ofCompl [DistribLattice α] [BoundedOrder α] (compl : α 
   le_himp_iff := le_himp_iff
   himp_bot _ := sup_bot_eq _
 
-/-! In this section, we'll give interpretations of these results in the Heyting algebra model of
+/-!
+In this section, we'll give interpretations of these results in the Heyting algebra model of
 intuitionistic logic,- where `≤` can be interpreted as "validates", `⇨` as "implies", `⊓` as "and",
 `⊔` as "or", `⊥` as "false" and `⊤` as "true". Note that we confuse `→` and `⊢` because those are
 the same in this logic.
 
-See also `Prop.heytingAlgebra`. -/
+See also `Prop.heytingAlgebra`.
+-/
 section GeneralizedHeytingAlgebra
 
 -- low priority so that it doesn't overwrite user-provided simp lemmas
@@ -917,7 +923,7 @@ theorem top_eq : (⊤ : PUnit) = unit :=
 theorem sup_eq : a ⊔ b = unit :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem hnot_eq : ￢a = unit :=
   rfl
 

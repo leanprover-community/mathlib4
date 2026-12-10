@@ -20,7 +20,6 @@ relations and morphisms for rings and semirings
   on the quotient given that the congruence is in the kernel
 * `RingCon.map`, `RingCon.mapₐ`: homomorphism / algebra morphism
   from a smaller to a larger quotient
-
 * `RingCon.quotientKerEquivRangeS`, `RingCon.quotientKerEquivRange`,
   `RingCon.quotientKerEquivRangeₐ` :
   the first isomorphism theorem for semirings (using `RingHom.rangeS`),
@@ -29,7 +28,6 @@ relations and morphisms for rings and semirings
   `RingCon.comapQuotientEquivRangeₐ` : the second isomorphism theorem
   for semirings (using `RingHom.rangeS`), rings (using `RingHom.range`)
   and algebras (using `AlgHom.range`).
-
 * `RingCon.quotientQuotientEquivQuotient`, `RingCon.quotientQuotientEquivQuotientₐ` :
   the third isomorphism theorem for semirings (or rings) and algebras
 
@@ -302,7 +300,8 @@ def quotientKerEquivOfRightInverse (f : M →+* P) (g : P → M) (hf : Function.
     quotientKerEquivOfRightInverse f g hf x = kerLift f x :=
   rfl
 
-/-- The first isomorphism theorem for rings in the case of a surjective homomorphism.
+/--
+The first isomorphism theorem for rings in the case of a surjective homomorphism.
 
 For a `computable` version, see `RingCon.quotientKerEquivOfRightInverse`.
 -/
@@ -341,7 +340,7 @@ set_option backward.isDefEq.respectTransparency false in
     {d : RingCon N} (hcd : d = c.comap f) (x : N) :
     (comapQuotientEquivOfSurj c (f : N →+* M) f.surjective hcd).symm ⟦f x⟧ = ↑x := by
   convert! RingEquiv.symm_apply_apply _ _
-  rw [comapQuotientEquivOfSurj_mk, RingEquiv.coe_toRingHom]
+  rw [comapQuotientEquivOfSurj_mk]
   rfl
 
 /-- The **second isomorphism theorem for semirings**. -/
@@ -453,9 +452,8 @@ variable (R) in
 /-- An isomorphism of algebras `e : M ≃ₐ[R] N` generates an isomorphism between quotient spaces,
 if it is compatible with the relations. -/
 protected def congrₐ {c : RingCon M} {d : RingCon N} (e : M ≃ₐ[R] N) (h : c = d.comap e) :
-    c.Quotient ≃ₐ[R] d.Quotient where
-  __ := RingCon.congr e h
-  commutes' r := by simp [← coe_algebraMap]
+    c.Quotient ≃ₐ[R] d.Quotient :=
+  .ofCommutes (RingCon.congr e h) fun r ↦ by simp [← coe_algebraMap]
 
 @[simp]
 theorem congrₐ_mk {c : RingCon M} {d : RingCon N} (e : M ≃ₐ[R] N) (h : c = d.comap e) (a : M) :
@@ -607,8 +605,7 @@ variable (R)
 /-- The **third isomorphism theorem for algebras**. -/
 def quotientQuotientEquivQuotientₐ {c d : RingCon M} (h : c ≤ d) :
     (RingCon.ker (factorₐ R h : c.Quotient →+* d.Quotient)).Quotient ≃ₐ[R] d.Quotient :=
-  { quotientQuotientEquivQuotient c d h with
-    commutes' _ := by rfl }
+  .ofCommutes (quotientQuotientEquivQuotient c d h) fun _ ↦ by rfl
 
 @[simp]
 theorem quotientQuotientEquivQuotientₐ_mk_mk {c d : RingCon M} (h : c ≤ d) (x : M) :
