@@ -26,7 +26,6 @@ We also define a predicate saying that `f ∘ torusMap c R` is integrable on the
 
 * `torusMap c R`: the generalized multidimensional exponential map from `ℝⁿ` to `ℂⁿ` that sends
   $θ=(θ_0,…,θ_{n-1})$ to $z=(z_0,…,z_{n-1})$, where $z_k= c_k + R_ke^{θ_k i}$;
-
 * `TorusIntegrable f c R`: a function `f : ℂⁿ → E` is integrable over the generalized torus
   with center `c : ℂⁿ` and radius `R : ℝⁿ` if `f ∘ torusMap c R` is integrable on the
   closed cube `Icc (0 : ℝⁿ) (fun _ ↦ 2 * π)`;

@@ -20,7 +20,6 @@ relations and morphisms for rings and semirings
   on the quotient given that the congruence is in the kernel
 * `RingCon.map`, `RingCon.mapₐ`: homomorphism / algebra morphism
   from a smaller to a larger quotient
-
 * `RingCon.quotientKerEquivRangeS`, `RingCon.quotientKerEquivRange`,
   `RingCon.quotientKerEquivRangeₐ` :
   the first isomorphism theorem for semirings (using `RingHom.rangeS`),

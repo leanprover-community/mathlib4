@@ -31,7 +31,6 @@ product space `E`.
 
 * `Orientation.basisRightAngleRotation`: for a nonzero vector `x` in `E`, the basis `![x, J x]`
   for `E`.
-
 * `Orientation.kahler`: a complex-valued real-bilinear map `E →ₗ[ℝ] E →ₗ[ℝ] ℂ`. Its real part is the
   inner product and its imaginary part is `Orientation.areaForm`. For vectors `x` and `y` in `E`,
   the complex number `o.kahler x y` has modulus `‖x‖ * ‖y‖`. In a later file, oriented angles
@@ -41,12 +40,9 @@ product space `E`.
 ## Main results
 
 * `Orientation.rightAngleRotation_rightAngleRotation`: the identity `J (J x) = - x`
-
 * `Orientation.nonneg_inner_and_areaForm_eq_zero_iff_sameRay`: `x`, `y` are in the same ray, if
   and only if `0 ≤ ⟪x, y⟫` and `ω x y = 0`
-
 * `Orientation.kahler_mul`: the identity `o.kahler x a * o.kahler a y = ‖a‖ ^ 2 * o.kahler x y`
-
 * `Complex.areaForm`, `Complex.rightAngleRotation`, `Complex.kahler`: the concrete
   interpretations of `areaForm`, `rightAngleRotation`, `kahler` for the oriented real inner
   product space `ℂ`

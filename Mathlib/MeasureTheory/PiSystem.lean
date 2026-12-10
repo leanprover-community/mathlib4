@@ -37,7 +37,6 @@ import Mathlib.Logic.Encodable.Lattice
 
 * `generatePiSystem g` gives the minimal π-system containing `g`.
   This can be considered a Galois insertion into both measurable spaces and sets.
-
 * `generateFrom_generatePiSystem_eq` proves that if you start from a collection of sets `g`,
   take the generated π-system, and then the generated σ-algebra, you get the same result as
   the σ-algebra generated from `g`. This is useful because there are connections between

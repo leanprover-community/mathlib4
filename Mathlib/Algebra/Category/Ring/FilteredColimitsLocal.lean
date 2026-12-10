@@ -26,7 +26,6 @@ able to directly write that the residue field functor preserves colimits.
 
 * `CommRingCat.FilteredColimit.isLocalRing_of_isColimit` : a filtered colimit of local rings
   via local homomorphisms is a local ring.
-
 * `CommRingCat.FilteredColimit.maximalIdeal_eq_iUnion_of_isColimit` : the maximal ideal of a
   filtered colimit of local rings via local homomorphisms is the union of the images of the
   maximal ideals.
