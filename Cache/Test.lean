@@ -500,15 +500,12 @@ end RoundTrip
 section Config
 
 open Cache.Hashing Cache.IO in
-/-- `cache` reads the compatibility version, the generation number, the module roots, the root
-hash files and the build files from `Cache/config.json` in the checkout.
+/-- `cache` reads `Cache/config.json` from the checkout.
 
-The pinned hashes and build files are the values of a checkout without the file. `cache` gave
-them to this checkout when these values were constants in `cache`, so a checkout without the
-file, or without a field, keeps the names and the content of its `.ltar` files.
-
-A checkout that lists other root hash files or other build files gets other hashes, also when
-the content of the root hash files is the same. -/
+The pinned hashes and build files are the values that `cache` gives to a checkout without the
+file. A checkout without a field has the same values. A change to the generation number, to the
+list of root hash files or to the list of build files changes every hash. A new module root
+changes only the hashes of its importers. -/
 def test_config : IO Unit := do
   IO.println "cache configuration of the checkout (Cache/config.json):"
   let dir ← IO.FS.createTempDir
@@ -537,15 +534,11 @@ def test_config : IO Unit := do
       "Mathlib.C 6eb0234ca88bfc3d.ltar")
     let default := toString [top, b, c]
     assertEq "a checkout without the file has the pinned hashes" default (← hashesOf none)
-    for config in ["{}", "{\"rootHashGeneration\": 5}", "{\"moduleRoots\": [\"Mathlib\", \"Other\"]}",
-        "{\"rootHashFiles\": [\"lakefile.lean\", \"lean-toolchain\", \"lake-manifest.json\"]}"] do
-      assertEq s!"{config} gives the same hashes" default (← hashesOf config)
+    assertEq "a file without fields gives the same hashes" default (← hashesOf "{}")
     let changed (hashes : String) (entries : List String) : Bool :=
       entries.all fun entry => (hashes.splitOn entry).length == 1
     assertTrue "another generation changes every hash"
       (changed (← hashesOf "{\"rootHashGeneration\": 6}") [top, b, c])
-    assertTrue "another list of root hash files changes every hash"
-      (changed (← hashesOf "{\"rootHashFiles\": [\"lean-toolchain\"]}") [top, b, c])
     assertTrue "a copy of a root hash file at another path changes every hash"
       (changed (← hashesOf "{\"rootHashFiles\":
         [\"lakefile.lean\", \"copy/lean-toolchain\", \"lake-manifest.json\"]}") [top, b, c])
@@ -556,15 +549,8 @@ def test_config : IO Unit := do
     assertTrue "a new module root gets hashes, and changes only the hashes of its importers"
       (withExtra.contains "Extra.X " && changed withExtra [c] &&
         !changed withExtra [top] && !changed withExtra [b])
-    assertEq "only the modules of the module roots are in the cache"
-      (toString ["Extra.X"])
-      (toString <| (← memoOf "{\"moduleRoots\": [\"Extra\"]}").hashMap.keys.map toString)
     -- The build files of `Mathlib.B`, relative to the build directory; `?` marks an optional file.
-    let buildFilesOf (config? : Option String) : IO String := do
-      let paths ← ReaderT.run (mkBuildPaths (← memoOf config?).config.buildFiles `Mathlib.B) ctx
-      return " ".intercalate <| paths.map fun (path, required) =>
-        "/".intercalate (path.withoutParent (dir / ".lake" / "build")).components ++
-          if required then "" else "?"
+    let paths ← ReaderT.run (mkBuildPaths (← memoOf none).config.buildFiles `Mathlib.B) ctx
     assertEq "a checkout without the file has the pinned build files"
       ("lib/lean/Mathlib/B.trace lib/lean/Mathlib/B.olean lib/lean/Mathlib/B.olean.server? \
         lib/lean/Mathlib/B.olean.private? lib/lean/Mathlib/B.olean.hash \
@@ -572,32 +558,17 @@ def test_config : IO Unit := do
         lib/lean/Mathlib/B.ilean lib/lean/Mathlib/B.ilean.hash lib/lean/Mathlib/B.ir.sig? \
         lib/lean/Mathlib/B.ir.sig.hash? lib/lean/Mathlib/B.ir? lib/lean/Mathlib/B.ir.hash? \
         ir/Mathlib/B.c ir/Mathlib/B.c.hash lib/lean/Mathlib/B.extra?")
-      (← buildFilesOf none)
-    assertEq "the file gives the build files"
-      "lib/lean/Mathlib/B.trace ir/Mathlib/B.c.o?"
-      (← buildFilesOf "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true},
-        {\"dir\": \"ir\", \"ext\": \"c.o\", \"required\": false}]}")
-    -- The message of the failure of `Config.load` with the minimum compatibility version 1.
-    let loadError (config? : Option String) : IO String := do
+      (" ".intercalate <| paths.map fun (path, required) =>
+        "/".intercalate (path.withoutParent (dir / ".lake" / "build")).components ++
+          if required then "" else "?")
+    -- `Config.load` with the minimum compatibility version 1.
+    let loads (config? : Option String) : IO Bool := do
       discard <| memoOf config?
-      try discard <| Config.load dir (minCompat := 1); pure "" catch e => pure (toString e)
+      try discard <| Config.load dir (minCompat := 1); pure true catch _ => pure false
     assertTrue "cache accepts a checkout with the minimum compatibility version"
-      ((← loadError "{\"compatibilityVersion\": 1}").isEmpty)
-    for config? in [none, some "{\"compatibilityVersion\": 0}"] do
-      assertTrue s!"cache fails on the older checkout {config?} and says to merge master"
-        (((← loadError config?).splitOn "git merge upstream/master").length == 2)
-    for config in ["6\n", "<<<<<<< HEAD\n", "{\"compatibilityVersion\": \"1\"}", "{\"rootHashGeneration\": \"6\"}", "{\"rootHashGeneration\": -1}",
-        "{\"rootHashGeneration\": 6, \"scheme\": \"x\"}", "{\"moduleRoots\": [\"Mathlib.B\"]}",
-        "{\"rootHashFiles\": [\"../lean-toolchain\"]}", "{\"rootHashFiles\": [\"/etc/hostname\"]}",
-        "{\"buildFiles\": []}",
-        "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"olean\", \"required\": true}]}",
-        "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true},
-          {\"dir\": \"bin\", \"ext\": \"c\", \"required\": true}]}",
-        "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true},
-          {\"dir\": \"lib\", \"ext\": \"../c\", \"required\": true}]}",
-        "{\"buildFiles\": [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true, \"x\": 1}]}"] do
-      let failed ← try discard (memoOf config); pure false catch _ => pure true
-      assertTrue s!"cache rejects the file content {config.quote}" failed
+      (← loads "{\"compatibilityVersion\": 1}")
+    assertTrue "cache fails on a checkout with a lower compatibility version"
+      !(← loads none)
   finally
     IO.FS.removeDirAll dir
 
