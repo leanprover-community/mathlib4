@@ -45,7 +45,6 @@ prove analogous results.
 ## References
 
 * [A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*][bjorner2005]
-
 -/
 
 @[expose] public section
@@ -196,7 +195,6 @@ theorem isReduced_reverse_iff (ω : List B) : cs.IsReduced (ω.reverse) ↔ cs.I
 theorem IsReduced.reverse {cs : CoxeterSystem M W} {ω : List B}
     (hω : cs.IsReduced ω) : cs.IsReduced (ω.reverse) :=
   (cs.isReduced_reverse_iff ω).mpr hω
-
 
 private theorem isReduced_take_and_drop {ω : List B} (hω : cs.IsReduced ω) (j : ℕ) :
     cs.IsReduced (ω.take j) ∧ cs.IsReduced (ω.drop j) := by

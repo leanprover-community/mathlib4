@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Sites.Adjunction
 public import Mathlib.Condensed.Basic
 
 /-!
-
 # Condensed `R`-modules
 
 This file defines condensed modules over a ring `R`.
@@ -21,7 +20,6 @@ This file defines condensed modules over a ring `R`.
 ## Main results
 
 * Condensed `R`-modules form an abelian category.
-
 * The forgetful functor from condensed `R`-modules to condensed sets has a left adjoint, sending a
   condensed set to the corresponding *free* condensed `R`-module.
 -/

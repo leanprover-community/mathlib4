@@ -47,8 +47,8 @@ rather than in `ℝ`.
 
 ## References
 
-* Bourbaki: General Topology (1995), Chapter 3 §5 (Infinite sums in commutative groups)
-
+* [N. Bourbaki, *General Topology*][bourbaki1966], Chapter 3 §5 (Infinite sums in commutative
+  groups)
 -/
 
 @[expose] public section
@@ -72,7 +72,8 @@ section HasProd
 
 variable [CommMonoid α] [TopologicalSpace α]
 
-/-- `HasProd f a L` means that the (potentially infinite) product of the `f b` for `b : β` converges
+/--
+`HasProd f a L` means that the (potentially infinite) product of the `f b` for `b : β` converges
 to `a` along the SummationFilter `L`.
 
 By default `L` is the `unconditional` one, corresponding to the limit of all finite sets towards
@@ -121,7 +122,8 @@ lemma Multipliable.mono_filter {f : β → α} {L₁ L₂ : SummationFilter β}
   match hf with | ⟨a, ha⟩ => ⟨a, ha.mono_left h⟩
 
 open scoped Classical in
-/-- `∏' i, f i` is the unconditional product of `f`, if it exists, or 1 otherwise.
+/--
+`∏' i, f i` is the unconditional product of `f`, if it exists, or 1 otherwise.
 
 More generally, if `L` is a `SummationFilter`, `∏'[L] i, f i` is the product of `f` with respect to
 `L` if it exists, and `1` otherwise.
@@ -129,8 +131,11 @@ More generally, if `L` is a `SummationFilter`, `∏'[L] i, f i` is the product o
 (Note that even if the unconditional product exists, it might not be unique if the topology is not
 separated. When the multiplicative support of `f` is finite, we make the most reasonable choice,
 to use the product over the multiplicative support. Otherwise, we choose arbitrarily an `a`
-satisfying `HasProd f a`. Similar remarks apply to more general summation filters.) -/
-@[to_additive /-- `∑' i, f i` is the unconditional sum of `f` if it exists, or 0 otherwise.
+satisfying `HasProd f a`. Similar remarks apply to more general summation filters.)
+-/
+@[no_expose, to_additive
+/--
+`∑' i, f i` is the unconditional sum of `f` if it exists, or 0 otherwise.
 
 More generally, if `L` is a `SummationFilter`, `∑'[L] i, f i` is the sum of `f` with respect to
 `L` if it exists, and `0` otherwise.
@@ -140,12 +145,14 @@ separated. When the support of `f` is finite, we make the most reasonable choice
 over the support. Otherwise, we choose arbitrarily an `a` satisfying `HasSum f a`. Similar remarks
 apply to more general summation filters.)
 -/]
-noncomputable irreducible_def tprod (f : β → α) (L := unconditional β) :=
+noncomputable def tprod (f : β → α) (L := unconditional β) :=
   if h : Multipliable f L then
     if L.HasSupport ∧ (mulSupport f ∩ L.support).Finite then finprod (L.support.mulIndicator f)
     else if HasProd f 1 L then 1
     else h.choose
   else 1
+
+@[to_additive] alias tprod_def := tprod.eq_def
 
 variable {L : SummationFilter β}
 
@@ -326,8 +333,8 @@ variable [T2Space α] [L.NeBot]
 
 @[to_additive]
 theorem HasProd.unique {a₁ a₂ : α} :
-    HasProd f a₁ L → HasProd f a₂ L → a₁ = a₂ := by
-  exact tendsto_nhds_unique
+    HasProd f a₁ L → HasProd f a₂ L → a₁ = a₂ :=
+  tendsto_nhds_unique
 
 @[to_additive]
 theorem HasProd.tprod_eq (ha : HasProd f a L) : ∏'[L] b, f b = a :=

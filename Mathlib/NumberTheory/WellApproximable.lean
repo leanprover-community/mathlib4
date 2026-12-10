@@ -43,7 +43,7 @@ We do *not* include a formalisation of the Koukoulopoulos-Maynard result here.
 * `wellApproximable`: in a seminormed group `A`, given a sequence of distances `δ₁, δ₂, ...`,
   `wellApproximable A δ` is the limsup as `n → ∞` of the sets `approxOrderOf A n δₙ`. Thus, it
   is the set of points that lie in infinitely many of the sets `approxOrderOf A n δₙ`.
-* `AddCircle.addWellApproximable_ae_empty_or_univ`: *Gallagher's ergodic theorem* says that for
+* `AddCircle.addWellApproximable_ae_empty_or_univ`: _Gallagher's ergodic theorem_ says that for
   the (additive) circle `𝕊`, for any sequence of distances `δ`, the set
   `addWellApproximable 𝕊 δ` is almost empty or almost full.
 * `NormedAddCommGroup.exists_norm_nsmul_le`: a general version of Dirichlet's approximation theorem
@@ -61,7 +61,6 @@ Use `AddCircle.exists_norm_nsmul_le` to prove:
 -/
 
 @[expose] public section
-
 
 open Set Filter Function Metric MeasureTheory
 
@@ -206,6 +205,7 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
       1. `A p` is almost invariant under the ergodic map `y ↦ p • y`
       2. `B p` is almost invariant under the ergodic map `y ↦ p • y + 1/p`
       3. `C p` is invariant under the map `y ↦ y + 1/p`
+
     To prove 1 and 2 we need the key result `blimsup_thickening_mul_ae_eq` but 3 is elementary.
 
     It follows from `AddCircle.ergodic_nsmul_add` and `Ergodic.ae_empty_or_univ_of_image_ae_le` that
@@ -240,8 +240,7 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
     exact isOpen_thickening
   have hE₁ : ∀ p, E = A p ∪ B p ∪ C p := by
     intro p
-    simp only [E, A, B, C, addWellApproximable, ← blimsup_or_eq_sup, ← and_or_left, ← sup_eq_union,
-      sq]
+    simp only [E, A, B, C, addWellApproximable, ← blimsup_or_eq_sup, ← and_or_left, sq]
     congr
     ext n
     tauto
@@ -304,7 +303,7 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
       replace hE₂ : E =ᵐ[μ] C p := hE₂ p (h p)
       have h_qmp : QuasiMeasurePreserving (-u p +ᵥ ·) μ μ :=
         (measurePreserving_vadd _ μ).quasiMeasurePreserving
-      refine (h_qmp.vadd_ae_eq_of_ae_eq (u p) hE₂).trans (ae_eq_trans ?_ hE₂.symm)
+      refine (h_qmp.vadd_ae_eq_of_ae_eq (u p) hE₂).trans (.trans ?_ hE₂.symm)
       rw [hC]
     exact ae_empty_or_univ_of_forall_vadd_ae_eq_self hE₀ h hu
   · right

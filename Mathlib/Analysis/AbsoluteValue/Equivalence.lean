@@ -94,7 +94,7 @@ variable {R S : Type*} [Field R] [Semifield S] [LinearOrder S] {v w : AbsoluteVa
 
 /-- An absolute value is equivalent to the trivial iff it is trivial itself. -/
 @[simp]
-lemma isEquiv_trivial_iff_eq_trivial [DecidablePred fun x : R ↦ x = 0] [NoZeroDivisors R]
+lemma isEquiv_trivial_iff_eq_trivial [DecidablePred fun x : R ↦ x = 0]
     [IsStrictOrderedRing S] {f : AbsoluteValue R S} :
     f.IsEquiv .trivial ↔ f = .trivial :=
   ⟨fun h ↦ by aesop (add simp [h.eq_one_iff, AbsoluteValue.trivial]), fun h ↦ h ▸ .rfl⟩
@@ -162,6 +162,7 @@ variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue 
 
 /--
 Suppose that
+
 - `v i` and `w` are absolute values on a field `R`.
 - `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
 - `v i` is inequivalent to `w` via the divergent point `b : R`.
@@ -191,6 +192,7 @@ private theorem exists_one_lt_lt_one_pi_of_eq_one (ha : 1 < v i a) (haj : ∀ j 
 
 /--
 Suppose that
+
 - `v i` and `w` are absolute values on a field `R`.
 - `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
 - `v i` is inequivalent to `w` via the divergent point `b : R`.

@@ -13,7 +13,6 @@ public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Logic.Function.Defs
 public import Mathlib.Order.Defs.Unbundled
 
-
 /-!
 # Miscellaneous function constructions and lemmas
 -/
@@ -634,7 +633,6 @@ section Update
 variable {α : Sort u} {β : α → Sort v} {α' : Sort w} [DecidableEq α]
   {f : (a : α) → β a} {a : α} {b : β a}
 
-
 /-- Replacing the value of a function at a given point by a given value. -/
 @[grind]
 def update (f : ∀ a, β a) (a' : α) (v : β a') (a : α) : β a :=
@@ -736,17 +734,19 @@ theorem update_comp_eq_of_injective {β : Sort*} (g : α' → β) {f : α → α
     Function.update g (f i) a ∘ f = Function.update (g ∘ f) i a :=
   update_comp_eq_of_injective' g hf i a
 
-/-- Recursors can be pushed inside `Function.update`.
+/--
+Recursors can be pushed inside `Function.update`.
 
 The `ctor` argument should be a one-argument constructor like `Sum.inl`,
 and `recursor` should be an inductive recursor partially applied in all but that constructor,
 such as `(Sum.rec · g)`.
 
 In future, we should build some automation to generate applications like `Option.rec_update` for all
-inductive types. -/
+inductive types.
+-/
 @[nolint unusedArguments]
 lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [DecidableEq κ]
-    {ctor : ι → κ} (_ : Function.Injective ctor)
+    {ctor : ι → κ}
     (recursor : ((i : ι) → α (ctor i)) → ((i : κ) → α i))
     (h : ∀ f i, recursor f (ctor i) = f i)
     (h2 : ∀ f₁ f₂ k, (∀ i, ctor i ≠ k) → recursor f₁ k = recursor f₂ k)
@@ -758,7 +758,7 @@ lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [Decidable
 lemma _root_.Option.rec_update {α : Type*} {β : Option α → Sort*} [DecidableEq α]
     (f : β none) (g : ∀ a, β (.some a)) (a : α) (x : β (.some a)) :
     Option.rec f (update g a x) = update (Option.rec f g) (.some a) x :=
-  Function.rec_update (@Option.some.inj _) (Option.rec f) (fun _ _ => rfl) (fun
+  Function.rec_update (Option.rec f) (fun _ _ => rfl) (fun
     | _, _, some _, h => (h _ rfl).elim
     | _, _, none, _ => rfl) _ _ _
 
@@ -826,7 +826,8 @@ noncomputable section Extend
 
 variable {α β γ : Sort*} {f : α → β}
 
-/-- Extension of a function `g : α → γ` along a function `f : α → β`.
+/--
+Extension of a function `g : α → γ` along a function `f : α → β`.
 
 For every `a : α`, `f a` is sent to `g a`. `f` might not be surjective, so we use an auxiliary
 function `j : β → γ` by sending `b : β` not in the range of `f` to `j b`. If you do not care about
@@ -837,7 +838,8 @@ This definition is mathematically meaningful only when `f a₁ = f a₂ → g a�
 `g.FactorsThrough f`). In particular this holds if `f` is injective.
 
 A typical use case is extending a function from a subtype to the entire type. If you wish to extend
-`g : {b : β // p b} → γ` to a function `β → γ`, you should use `Function.extend Subtype.val g j`. -/
+`g : {b : β // p b} → γ` to a function `β → γ`, you should use `Function.extend Subtype.val g j`.
+-/
 def extend (f : α → β) (g : α → γ) (j : β → γ) : β → γ := fun b ↦
   open scoped Classical in
   if h : ∃ a, f a = b then g (Classical.choose h) else j b
@@ -1185,7 +1187,6 @@ def Set.piecewise {α : Type u} {β : α → Sort v} (s : Set α) (f g : ∀ i, 
     [∀ j, Decidable (j ∈ s)] : ∀ i, β i :=
   fun i ↦ if i ∈ s then f i else g i
 
-
 /-! ### Bijectivity of `Eq.rec`, `Eq.mp`, `Eq.mpr`, and `cast` -/
 
 theorem eq_rec_on_bijective {C : α → Sort*} :
@@ -1248,7 +1249,7 @@ theorem Set.separatesPoints_mono {α β : Type*} {A B : Set (α → β)} (hAB : 
 
 theorem InvImage.equivalence {α : Sort u} {β : Sort v} (r : β → β → Prop) (f : α → β)
     (h : Equivalence r) : Equivalence (InvImage r f) :=
-  ⟨fun _ ↦ h.1 _, h.symm, h.trans⟩
+  ⟨fun _ ↦ h.refl _, h.symm, h.trans⟩
 
 instance {α β : Type*} {r : α → β → Prop} {x : α × β} [Decidable (r x.1 x.2)] :
     Decidable (uncurry r x) :=

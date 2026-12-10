@@ -12,7 +12,6 @@ import Mathlib.Algebra.Order.Archimedean.IndicatorCard
 import Mathlib.Probability.Martingale.Convergence
 
 /-!
-
 # Generalized Borel-Cantelli lemma
 
 This file proves Lévy's generalized Borel-Cantelli lemma which is a generalization of the
@@ -32,11 +31,9 @@ the results here), and `ProbabilityTheory.measure_limsup_eq_one` for the second 
 - `MeasureTheory.ae_mem_limsup_atTop_iff`: Lévy's generalized Borel-Cantelli:
   given a filtration `ℱ` and a sequence of sets `s` such that `s n ∈ ℱ n` for all `n`,
   `limsup atTop s` is almost everywhere equal to the set for which `∑ ℙ[s (n + 1)∣ℱ n] = ∞`.
-
 -/
 
 @[expose] public section
-
 
 open Filter
 
@@ -52,7 +49,12 @@ variable {ι Ω β : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
 /-- `leastGE f r` is the stopping time corresponding to the first time `f ≥ r`. -/
 noncomputable def leastGE [Preorder ι] [OrderBot ι] [InfSet ι] [Preorder β]
     (f : ι → Ω → β) (r : β) : Ω → WithTop ι :=
-  hittingAfter f (Set.Ici r) ⊥
+  fun ω ↦ (f · ω).hittingAfter (Set.Ici r) ⊥
+
+/-- `leastGT f r` is the stopping time corresponding to the first time `f > r`. -/
+noncomputable def leastGT [Preorder ι] [OrderBot ι] [InfSet ι] [Preorder β]
+    (f : ι → Ω → β) (r : β) : Ω → WithTop ι :=
+  fun ω ↦ (f · ω).hittingAfter (Set.Ioi r) ⊥
 
 theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrderBot ι]
     {ℱ : Filtration ι m0} [WellFoundedLT ι] [Countable ι] [TopologicalSpace β]
@@ -61,6 +63,19 @@ theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrder
     {f : ι → Ω → β} (r : β) (hf : StronglyAdapted ℱ f) :
     IsStoppingTime ℱ (leastGE f r) :=
   hf.adapted.isStoppingTime_hittingAfter measurableSet_Ici
+
+theorem StronglyAdapted.isStoppingTime_leastGT [ConditionallyCompleteLinearOrderBot ι]
+    {ℱ : Filtration ι m0} [WellFoundedLT ι] [Countable ι] [TopologicalSpace β]
+    [LinearOrder β] [ClosedIicTopology β] [TopologicalSpace.PseudoMetrizableSpace β]
+    [MeasurableSpace β] [BorelSpace β]
+    {f : ι → Ω → β} (r : β) (hf : StronglyAdapted ℱ f) :
+    IsStoppingTime ℱ (leastGT f r) :=
+  hf.adapted.isStoppingTime_hittingAfter measurableSet_Ioi
+
+lemma leastGT_lt_iff [ConditionallyCompleteLinearOrder ι] [OrderBot ι] [Preorder β]
+    {f : ι → Ω → β} {r : β} {t : ι} {ω : Ω} :
+    leastGT f r ω < t ↔ ∃ s < t, r < f s ω := by
+  simp [leastGT, Function.hittingAfter_lt_iff]
 
 /-- The stopped process of `f` above `r` is the process that is equal to `f` until `leastGE f r`
 (the first time `f` passes above `r`), and then is constant afterwards. -/
@@ -86,8 +101,8 @@ theorem stoppedAbove_le (hr : 0 ≤ r) (hf0 : f 0 = 0)
     positivity
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_one_of_ne_zero h_zero
   rw [hk, add_comm r, ← sub_le_iff_le_add]
-  have := notMem_of_lt_hittingAfter (?_ : k < leastGE f r ω)
-  · simp only [bot_eq_zero, zero_le, Set.mem_Ici, not_le, forall_const] at this
+  have := (f · ω).notMem_of_lt_hittingAfter (Nat.zero_le k) (?_ : k < leastGE f r ω)
+  · simp only [Set.mem_Ici, not_le] at this
     exact (sub_lt_sub_left this _).le.trans ((le_abs_self _).trans (hbddω _))
   · suffices WithTop.some k < min (WithTop.some i) (leastGE f r ω) from
       this.trans_le (min_le_right _ _)
@@ -106,6 +121,7 @@ theorem Submartingale.eLpNorm_stoppedAbove_le [IsFiniteMeasure μ] (hf : Submart
   refine le_trans ?_ ((hf.stoppedAbove r).setIntegral_le zero_le MeasurableSet.univ)
   simp [stoppedAbove, stoppedProcess, hf0]
 
+@[deprecated Submartingale.eLpNorm_stoppedAbove_le +typeChanged (since := "2026-08-21")]
 theorem Submartingale.eLpNorm_stoppedAbove_le' [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (hr : 0 ≤ r) (hf0 : f 0 = 0)
     (hbdd : ∀ᵐ ω ∂μ, ∀ i, |f (i + 1) ω - f i ω| ≤ R) (i : ℕ) :
@@ -120,8 +136,9 @@ theorem Submartingale.exists_tendsto_of_abs_bddAbove_aux [IsFiniteMeasure μ]
     ∀ᵐ ω ∂μ, BddAbove (Set.range fun n => f n ω) → ∃ c, Tendsto (fun n => f n ω) atTop (𝓝 c) := by
   have ht : ∀ᵐ ω ∂μ, ∀ i : ℕ, ∃ c, Tendsto (fun n => stoppedAbove f i n ω) atTop (𝓝 c) := by
     rw [ae_all_iff]
-    exact fun i ↦ Submartingale.exists_ae_tendsto_of_bdd (hf.stoppedAbove i)
-      (hf.eLpNorm_stoppedAbove_le' i.cast_nonneg hf0 hbdd)
+    refine fun i ↦ Submartingale.exists_ae_tendsto_of_bdd (hf.stoppedAbove i) ?_
+    apply (iSup_le_iff.2 fun n ↦ hf.eLpNorm_stoppedAbove_le i.cast_nonneg hf0 hbdd n).trans_lt
+    finiteness
   filter_upwards [ht] with ω hω hωb
   rw [BddAbove] at hωb
   obtain ⟨i, hi⟩ := exists_nat_gt hωb.some
@@ -130,7 +147,7 @@ theorem Submartingale.exists_tendsto_of_abs_bddAbove_aux [IsFiniteMeasure μ]
     exact lt_of_le_of_lt ((mem_upperBounds.1 hωb.some_mem) _ ⟨n, rfl⟩) hi
   have heq : ∀ n, stoppedAbove f i n ω = f n ω := by
     intro n
-    rw [stoppedAbove, stoppedProcess, leastGE, hittingAfter_eq_top_iff.mpr]
+    rw [stoppedAbove, stoppedProcess, leastGE, Function.hittingAfter_eq_top_iff.mpr]
     · simp only [le_top, inf_of_le_left]
       congr
     · simp [hib]
@@ -189,7 +206,6 @@ $$
 $$
 almost everywhere, the result follows.
 -/
-
 
 theorem Martingale.bddAbove_range_iff_bddBelow_range [IsFiniteMeasure μ] (hf : Martingale f ℱ μ)
     (hbdd : ∀ᵐ ω ∂μ, ∀ i, |f (i + 1) ω - f i ω| ≤ R) :

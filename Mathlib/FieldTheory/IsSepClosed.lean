@@ -46,7 +46,6 @@ separable closure, separably closed
 
 - `Algebra.IsAlgebraic.isPurelyInseparable_of_isSepClosed`: an algebraic extension of a separably
   closed field is purely inseparable.
-
 -/
 
 @[expose] public section
@@ -57,7 +56,8 @@ open Polynomial
 
 variable (k : Type u) [Field k] (K : Type v) [Field K]
 
-/-- Typeclass for separably closed fields.
+/--
+Typeclass for separably closed fields.
 
 To show `Polynomial.Splits p f` for an arbitrary ring homomorphism `f`,
 see `IsSepClosed.splits_codomain` and `IsSepClosed.splits_domain`.
@@ -71,7 +71,8 @@ instance IsSepClosed.of_isAlgClosed [IsAlgClosed k] : IsSepClosed k :=
 
 variable {k} {K}
 
-/-- Every separable polynomial splits in the field extension `f : k →+* K` if `K` is
+/--
+Every separable polynomial splits in the field extension `f : k →+* K` if `K` is
 separably closed.
 
 See also `IsSepClosed.splits_domain` for the case where `k` is separably closed.
@@ -80,7 +81,8 @@ theorem IsSepClosed.splits_codomain [IsSepClosed K] {f : k →+* K}
     (p : k[X]) (h : p.Separable) : (p.map f).Splits :=
   IsSepClosed.splits_of_separable (p.map f) (Separable.map h)
 
-/-- Every separable polynomial splits in the field extension `f : k →+* K` if `k` is
+/--
+Every separable polynomial splits in the field extension `f : k →+* K` if `k` is
 separably closed.
 
 See also `IsSepClosed.splits_codomain` for the case where `k` is separably closed.
@@ -256,7 +258,7 @@ variable {k} {K}
 
 theorem isSepClosure_iff [Algebra k K] :
     IsSepClosure k K ↔ IsSepClosed K ∧ Algebra.IsSeparable k K :=
-  ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.1, h.2⟩⟩
+  ⟨fun h ↦ ⟨h.sep_closed, h.separable⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 namespace IsSepClosure
 
@@ -290,7 +292,7 @@ variable [Algebra.IsSeparable K L] {L}
 
 /-- A (random) homomorphism from a separable extension L of K into a separably
   closed extension M of K. -/
-noncomputable irreducible_def lift : L →ₐ[K] M :=
+@[no_expose] noncomputable def lift : L →ₐ[K] M :=
   Classical.choice <| IntermediateField.nonempty_algHom_of_adjoin_splits
     (fun x _ ↦ ⟨Algebra.IsSeparable.isIntegral K x,
       splits_codomain _ (Algebra.IsSeparable.isSeparable K x)⟩)

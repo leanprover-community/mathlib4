@@ -25,7 +25,7 @@ for some constants `k ∈ ℝ` and `ε ∈ ℂ`. (Modular forms give rise to nat
 with `k` being the weight and `ε` the global root number; hence the notation.) We could arrange
 `ε = 1` by scaling `g`; but this is inconvenient in applications so we set things up more generally.
 
-A *strong FE-pair* is a weak FE-pair where the constant terms of `f` and `g` at `∞` are both 0.
+A _strong FE-pair_ is a weak FE-pair where the constant terms of `f` and `g` at `∞` are both 0.
 
 The main property of these pairs is the following: if `f`, `g` are a weak FE-pair, with constant
 terms `f₀` and `g₀` at `∞`, then the Mellin transforms `Λ` and `Λ'` of `f - f₀` and `g - g₀`
@@ -57,7 +57,6 @@ See the sections *Main theorems on weak FE-pairs* and
 -/
 
 @[expose] public section
-
 
 /- TODO: Consider extending the results to allow functional equations of the form
 `f (N / x) = (const) • x ^ k • g x` for a real parameter `0 < N`. This could be done either by
@@ -98,7 +97,7 @@ structure WeakFEPair where
 
 variable {E}
 
-/-- A *strong FE-pair* is a weak FE-pair in which `f₀` and `g₀` are zero. -/
+/-- A _strong FE-pair_ is a weak FE-pair in which `f₀` and `g₀` are zero. -/
 structure IsStrongFEPair (P : WeakFEPair E) : Prop where
   hf₀ : P.f₀ = 0
   hg₀ : P.g₀ = 0
@@ -152,7 +151,7 @@ variable (P : WeakFEPair E)
 lemma hf_zero (r : ℝ) :
     (fun x ↦ P.f x - (P.ε * ↑(x ^ (-P.k))) • P.g₀) =O[𝓝[>] 0] (· ^ r) := by
   have := (P.hg_top (-(r + P.k))).comp_tendsto tendsto_inv_nhdsGT_zero
-  simp_rw [IsBigO, IsBigOWith, eventually_nhdsWithin_iff] at this ⊢
+  simp_rw [isBigO_iff, eventually_nhdsWithin_iff] at this ⊢
   obtain ⟨C, hC⟩ := this
   use ‖P.ε‖ * C
   filter_upwards [hC] with x hC' (hx : 0 < x)
@@ -292,11 +291,13 @@ lemma hf_modif_top (r : ℝ) :
   filter_upwards [eventually_gt_atTop 1] with x hx
   simp [f_modif, mem_Ioi.mpr hx, notMem_Ioo_of_ge hx.le]
 
-/-- Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
+/--
+Given a weak FE-pair `(f, g)`, modify it into a strong FE-pair by subtracting suitable
 correction terms from `f` and `g`.
 
 (See `WeakFEPair.isStrongFEPair_toStrongFEPair` for the proof that this is actually a strong
-FE-pair.) -/
+FE-pair.)
+-/
 def toStrongFEPair : WeakFEPair E where
   f := P.f_modif
   g := P.symm.f_modif

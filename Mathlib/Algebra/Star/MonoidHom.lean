@@ -69,7 +69,7 @@ initialize_simps_projections StarMonoidHom (toFun → coe)
 
 /-- Construct a `StarMonoidHom` from a morphism in some type which preserves `1`, `*` and `star`. -/
 @[simps]
-def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
     A →⋆* B where
   toFun := f
   map_one' := map_one f
@@ -249,7 +249,7 @@ theorem coe_mk (e h₁) : ⇑(⟨e, h₁⟩ : A ≃⋆* B) = e := rfl
 
 /-- Construct a `StarMulEquiv` from an equivalence in some type which preserves `*` and `star`. -/
 @[simps]
-def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
     A ≃⋆* B where
   toFun := f
   invFun := EquivLike.inv f
@@ -336,10 +336,9 @@ def ofStarMonoidHom (f : A →⋆* B) (g : B →⋆* A) (h₁ : g.comp f = .id _
   map_star' := map_star f
 
 /-- Promote a bijective star monoid homomorphism to a star monoid equivalence. -/
-noncomputable def ofBijective (f : A →⋆* B) (hf : Function.Bijective f) : A ≃⋆* B :=
-  { MulEquiv.ofBijective f (hf : Function.Bijective (f : A → B)) with
-    toFun := f
-    map_star' := map_star f }
+noncomputable def ofBijective (f : A →⋆* B) (hf : Function.Bijective f) : A ≃⋆* B where
+  toMulEquiv := .ofBijective f hf
+  map_star' := map_star f
 
 @[simp]
 theorem coe_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
@@ -349,6 +348,10 @@ theorem coe_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
 theorem ofBijective_apply {f : A →⋆* B} (hf : Function.Bijective f) (a : A) :
     StarMulEquiv.ofBijective f hf a = f a :=
   rfl
+
+@[simp]
+lemma toMulEquiv_ofBijective {f : A →⋆* B} (hf : Function.Bijective f) :
+    (ofBijective f hf).toMulEquiv = .ofBijective f hf := rfl
 
 end Bijective
 

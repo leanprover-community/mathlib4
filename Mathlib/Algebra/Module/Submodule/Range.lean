@@ -25,6 +25,7 @@ Note that this also means that dot notation (i.e. `f.range` for a linear map `f`
   (resp. linear) maps from `M` to `M₂` over the ring homomorphism `σ` (resp. over the ring `R`).
 
 ## Tags
+
 linear algebra, vector space, module, range
 -/
 
@@ -64,8 +65,12 @@ theorem range_toAddSubmonoid [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁
     (range f).toAddSubmonoid = AddMonoidHom.mrange f :=
   rfl
 
-@[simp]
 theorem mem_range [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} : x ∈ range f ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} :
+    x ∈ range f ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : range f = map f ⊤ := by
@@ -149,9 +154,11 @@ lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
     iterateRange f (n + 1) = (iterateRange f n).map f := by
   simp only [iterateRange_coe, range_eq_map, ← map_comp, Module.End.iterate_succ']
 
-/-- Restrict the codomain of a linear map `f` to `f.range`.
+/--
+Restrict the codomain of a linear map `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : M →ₛₗ[τ₁₂] LinearMap.range f :=
   f.codRestrict (LinearMap.range f) (LinearMap.mem_range_self f)
 
@@ -195,11 +202,11 @@ theorem range_eq_bot {f : M →ₛₗ[τ₁₂] M₂} : range f = ⊥ ↔ f = 0 
 theorem range_le_ker_iff {f : M →ₛₗ[τ₁₂] M₂} {g : M₂ →ₛₗ[τ₂₃] M₃} :
     range f ≤ ker g ↔ (g.comp f : M →ₛₗ[τ₁₃] M₃) = 0 :=
   ⟨fun h => ker_eq_top.1 <| eq_top_iff'.2 fun _ => h ⟨_, rfl⟩, fun h x hx =>
-    mem_ker.2 <| Exists.elim hx fun y hy => by rw [← hy, ← comp_apply, h, zero_apply]⟩
+    mem_ker.2 <| Exists.elim hx fun y hy => by rw [← hy, ← comp_apply, h, LinearMap.zero_apply]⟩
 
 theorem comap_le_comap_iff {f : M →ₛₗ[τ₁₂] M₂} (hf : range f = ⊤) {p p'} :
     comap f p ≤ comap f p' ↔ p ≤ p' :=
-  ⟨fun H ↦ by rwa [IsConcreteLE.le_iff, (range_eq_top.1 hf).forall], comap_mono⟩
+  ⟨fun H ↦ by rwa [le_iff_mem_imp_mem, (range_eq_top.1 hf).forall], comap_mono⟩
 
 theorem comap_injective {f : M →ₛₗ[τ₁₂] M₂} (hf : range f = ⊤) : Injective (comap f) := fun _ _ h =>
   le_antisymm ((comap_le_comap_iff hf).1 (le_of_eq h)) ((comap_le_comap_iff hf).1 (ge_of_eq h))
@@ -212,9 +219,11 @@ theorem ker_eq_range_of_comp_eq_id {M P} [AddCommGroup M] [Module R M]
   le_antisymm (fun x hx ↦ ⟨x, show x - g (f x) = x by rw [hx, map_zero, sub_zero]⟩) <|
     range_le_ker_iff.mpr <| by rw [comp_sub, comp_id, ← comp_assoc, h, id_comp, sub_self]
 
-/-- If `f : E →ₗ[R] F` has a left inverse `g`, then `range f = ker (f ∘ g - id)`.
+/--
+If `f : E →ₗ[R] F` has a left inverse `g`, then `range f = ker (f ∘ g - id)`.
 
-This is the dual version of `LinearMap.ker_eq_range_of_comp_eq_id`. -/
+This is the dual version of `LinearMap.ker_eq_range_of_comp_eq_id`.
+-/
 lemma range_eq_ker_of_leftInverse {M P} [AddCommGroup M] [Module R M]
     [AddCommGroup P] [Module R P] {f : M →ₗ[R] P} {g : P →ₗ[R] M}
     (h : LeftInverse g f) : f.range = ker ((f.comp g) - LinearMap.id) :=
@@ -248,7 +257,7 @@ theorem ker_le_iff [RingHomSurjective τ₁₂] {p : Submodule R M} :
     rw [← SetLike.mem_coe, coe_range]
     exact ⟨⟨0, map_zero f⟩, h⟩
   · rintro ⟨y, h₁, h₂⟩
-    rw [IsConcreteLE.le_iff]
+    rw [le_iff_mem_imp_mem]
     intro z hz
     simp only [mem_ker] at hz
     rw [← SetLike.mem_coe, coe_range, Set.mem_range] at h₁
@@ -356,9 +365,11 @@ theorem restrictScalars_comap [SMul R R₂] [Module R₂ M] [Module R M₂] [IsS
     [IsScalarTower R R₂ M₂] (f : M →ₗ[R₂] M₂) (M' : Submodule R₂ M₂) :
     (M'.comap f).restrictScalars R = (M'.restrictScalars R).comap (f.restrictScalars R) := rfl
 
-/-- If `N ⊆ M` then submodules of `N` are the same as submodules of `M` contained in `N`.
+/--
+If `N ⊆ M` then submodules of `N` are the same as submodules of `M` contained in `N`.
 
-See also `Submodule.mapIic`. -/
+See also `Submodule.mapIic`.
+-/
 def MapSubtype.orderIso : Submodule R p ≃o { p' : Submodule R M // p' ≤ p } where
   toFun p' := ⟨map p.subtype p', map_subtype_le p _⟩
   invFun q := comap p.subtype q
@@ -486,6 +497,16 @@ variable [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) {p : Subm
 theorem range_restrict (h : ∀ x ∈ p, f x ∈ q) :
     range (f.restrict h) = comap q.subtype (map f p) := by
   rw [← Submodule.map_top, map_restrict, Submodule.map_top, p.range_subtype]
+
+variable (q) in
+@[simp]
+theorem range_submoduleComap : range (submoduleComap f q) = (range f).submoduleOf q := by
+  simp [submoduleComap, Submodule.map_comap_eq, Submodule.submoduleOf]
+
+variable (p) in
+@[simp]
+theorem range_submoduleMap : range (submoduleMap f p) = ⊤ := by
+  simp [submoduleMap]
 
 end restrict
 

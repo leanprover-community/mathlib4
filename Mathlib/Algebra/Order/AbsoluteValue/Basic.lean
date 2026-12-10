@@ -299,7 +299,7 @@ section trivial
 variable {R : Type*} [Semiring R] [DecidablePred fun x : R ↦ x = 0] [NoZeroDivisors R]
 variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [Nontrivial S]
 
-/-- The *trivial* absolute value takes the value `1` on all nonzero elements. -/
+/-- The _trivial_ absolute value takes the value `1` on all nonzero elements. -/
 protected
 def trivial : AbsoluteValue R S where
   toFun x := if x = 0 then 0 else 1
@@ -391,7 +391,8 @@ end nontrivial
 
 end AbsoluteValue
 
-/-- A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
+/--
+A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
 multiplicative.
 
 See also the type `AbsoluteValue` which represents a bundled version of absolute values.

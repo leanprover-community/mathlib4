@@ -8,7 +8,6 @@ module
 public import Mathlib.RingTheory.Finiteness.Cardinality
 
 /-!
-
 # Orzech property of rings
 
 In this file we define the following property of rings:
@@ -40,7 +39,6 @@ It's proved in the above papers that
 ## Tags
 
 free module, rank, Orzech property, (strong) rank condition, invariant basis number, IBN
-
 -/
 
 public section
@@ -51,13 +49,15 @@ open Function
 
 variable (R : Type u) [Semiring R]
 
-/-- A ring `R` satisfies the Orzech property, if for any finitely generated `R`-module `M`,
+/--
+A ring `R` satisfies the Orzech property, if for any finitely generated `R`-module `M`,
 any surjective homomorphism `f : N → M` from a submodule `N` of `M` to `M` is injective.
 
 NOTE: In the definition we need to assume that `M` has the same universe level as `R`, but it
 in fact implies the universe polymorphic versions
 `OrzechProperty.injective_of_surjective_of_injective`
-and `OrzechProperty.injective_of_surjective_of_submodule`. -/
+and `OrzechProperty.injective_of_surjective_of_submodule`.
+-/
 @[mk_iff]
 class OrzechProperty : Prop where
   injective_of_surjective_of_submodule' : ∀ {M : Type u} [AddCommMonoid M] [Module R M]

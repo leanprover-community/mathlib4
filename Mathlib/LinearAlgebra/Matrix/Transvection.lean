@@ -19,7 +19,7 @@ is the basic matrix with a `c` at position `(i, j)`. Multiplying by such a trans
 (resp `c` times the `i`-th column to the `j`-th column). Therefore, they are useful to present
 algorithms operating on rows and columns.
 
-Transvections are a special case of *elementary matrices* (according to most references, these also
+Transvections are a special case of _elementary matrices_ (according to most references, these also
 contain the matrices exchanging rows, and the matrices multiplying a row by a constant).
 
 We show that, over a field, any matrix can be written as `L * D * L'`, where `L` and `L'` are
@@ -32,16 +32,14 @@ form by operations on its rows and columns, a variant of Gauss' pivot algorithm.
 * `TransvectionStruct n R` is a structure containing the data of `i, j, c` and a proof that
   `i ≠ j`. These are often easier to manipulate than straight matrices, especially in inductive
   arguments.
-
 * `exists_list_transvec_mul_diagonal_mul_list_transvec` states that any matrix `M` over a field can
   be written in the form `t_1 * ... * t_k * D * t'_1 * ... * t'_l`, where `D` is diagonal and
   the `t_i`, `t'_j` are transvections.
-
 * `diagonal_transvection_induction` shows that a property which is true for diagonal matrices and
   transvections, and invariant under product, is true for all matrices.
 * `diagonal_transvection_induction_of_det_ne_zero` is the same statement over invertible matrices.
 
-## Implementation details
+## Implementation notes
 
 The proof of the reduction results is done inductively on the size of the matrices, reducing an
 `(r + 1) × (r + 1)` matrix to a matrix whose last row and column are zeroes, except possibly for
@@ -60,7 +58,6 @@ To proceed with the induction, we reindex our matrices to reduce to the above si
 -/
 
 @[expose] public section
-
 
 universe u₁ u₂
 
@@ -95,14 +92,13 @@ theorem updateRow_eq_transvection [Finite n] (c : R) :
   ext a b
   by_cases ha : i = a
   · by_cases hb : j = b
-    · simp only [ha, updateRow_self, Pi.add_apply, one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_one, transvection, add_apply, single_apply_same]
-    · simp only [ha, updateRow_self, Pi.add_apply, one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_zero, add_zero, transvection, add_apply, and_false, not_false_eq_true,
-        single_apply_of_ne]
+    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
+        smul_eq_mul, mul_one, transvection, Matrix.add_apply, single_apply_same]
+    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
+        smul_eq_mul, mul_zero, add_zero, transvection, Matrix.add_apply, and_false,
+        not_false_eq_true, single_apply_of_ne]
   · simp only [updateRow_ne, transvection, ha, Ne.symm ha, single_apply_of_ne, add_zero,
-      Ne, not_false_iff,
-      false_and, add_apply]
+      Ne, not_false_iff, false_and, Matrix.add_apply]
 
 variable [Fintype n]
 
@@ -262,8 +258,8 @@ theorem toMatrix_sumInl (t : TransvectionStruct n R) :
   · by_cases h : a = b <;> simp [TransvectionStruct.sumInl, transvection, h]
 
 @[simp]
-theorem sumInl_toMatrix_prod_mul [Fintype n] [Fintype p] (M : Matrix n n R)
-    (L : List (TransvectionStruct n R)) (N : Matrix p p R) :
+theorem sumInl_toMatrix_prod_mul {m q : Type*} [Fintype n] [Fintype p] (M : Matrix n m R)
+    (L : List (TransvectionStruct n R)) (N : Matrix p q R) :
     (L.map (toMatrix ∘ sumInl p)).prod * fromBlocks M 0 0 N =
       fromBlocks ((L.map toMatrix).prod * M) 0 0 N := by
   induction L with
@@ -271,13 +267,16 @@ theorem sumInl_toMatrix_prod_mul [Fintype n] [Fintype p] (M : Matrix n n R)
   | cons t L IH => simp [Matrix.mul_assoc, IH, toMatrix_sumInl, fromBlocks_multiply]
 
 @[simp]
-theorem mul_sumInl_toMatrix_prod [Fintype n] [Fintype p] (M : Matrix n n R)
-    (L : List (TransvectionStruct n R)) (N : Matrix p p R) :
+theorem mul_sumInl_toMatrix_prod {m q : Type*} [Fintype n] [Fintype p] (M : Matrix m n R)
+    (L : List (TransvectionStruct n R)) (N : Matrix q p R) :
     fromBlocks M 0 0 N * (L.map (toMatrix ∘ sumInl p)).prod =
       fromBlocks (M * (L.map toMatrix).prod) 0 0 N := by
   induction L generalizing M N with
   | nil => simp
-  | cons t L IH => simp [IH, toMatrix_sumInl, fromBlocks_multiply]
+  | cons t L IH =>
+    rw [List.map_cons, List.prod_cons, Function.comp_apply, toMatrix_sumInl,
+      ← Matrix.mul_assoc, fromBlocks_multiply]
+    simpa [Matrix.mul_assoc] using IH (M * t.toMatrix) N
 
 variable {p}
 
@@ -323,7 +322,6 @@ have the desired effect.
 Once this is done, one concludes the reduction by induction on the size
 of the matrices, through a suitable reindexing to identify any fintype with `Fin r ⊕ Unit`.
 -/
-
 
 namespace Pivot
 
@@ -422,7 +420,7 @@ theorem listTransvecCol_mul_last_col (hM : M (inr unit) (inr unit) ≠ 0) (i : F
     simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
       Matrix.one_mul]
     rw [ite_eq_right]
-    simpa only [not_le] using i.2
+    simpa only [not_le] using i.isLt
 
 /-- Multiplying by some of the matrices in `listTransvecRow M` does not change the last column. -/
 theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k ≤ r) :
@@ -690,13 +688,15 @@ open Pivot TransvectionStruct
 
 variable {n} [Fintype n]
 
-/-- Induction principle for matrices based on transvections: if a property is true for all diagonal
+/--
+Induction principle for matrices based on transvections: if a property is true for all diagonal
 matrices, all transvections, and is stable under product, then it is true for all matrices. This is
 the useful way to say that matrices are generated by diagonal matrices and transvections.
 
 We state a slightly more general version: to prove a property for a matrix `M`, it suffices to
 assume that the diagonal matrices we consider have the same determinant as `M`. This is useful to
-obtain similar principles for `SLₙ` or `GLₙ`. -/
+obtain similar principles for `SLₙ` or `GLₙ`.
+-/
 theorem diagonal_transvection_induction (P : Matrix n n 𝕜 → Prop) (M : Matrix n n 𝕜)
     (hdiag : ∀ D : n → 𝕜, det (diagonal D) = det M → P (diagonal D))
     (htransvec : ∀ t : TransvectionStruct n 𝕜, P t.toMatrix) (hmul : ∀ A B, P A → P B → P (A * B)) :

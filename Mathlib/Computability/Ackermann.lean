@@ -18,10 +18,10 @@ definition, we show that this isn't a primitive recursive function.
 
 ## Main results
 
-- `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
+* `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
   `ack m` for some `m`.
-- `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
-- `computable₂_ack`: the two-argument Ackermann function is computable.
+* `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
+* `computable₂_ack`: the two-argument Ackermann function is computable.
 
 ## Proof approach
 
@@ -51,7 +51,6 @@ which bump up our constant to `9`.
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -311,7 +310,7 @@ theorem exists_lt_ack_of_nat_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
         -- If m is the maximum, we get a very weak inequality.
         rcases lt_or_ge _ m with h₁ | h₁
         · rw [max_eq_left h₁.le]
-          gcongr <;> omega
+          gcongr <;> lia
         rw [max_eq_right h₁]
         -- We get rid of the second `pair`.
         apply (ack_pair_lt _ _ _).le.trans

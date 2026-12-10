@@ -17,6 +17,7 @@ This file defines intervals of naturals. `List.Ico m n` is the list of integers 
 and strictly less than `n`.
 
 ## TODO
+
 - Define `Ioo` and `Icc`, state basic lemmas about them.
 - Also do the versions for integers?
 - One could generalise even further, defining 'locally finite partial orders', for which
@@ -26,12 +27,12 @@ and strictly less than `n`.
 
 @[expose] public section
 
-
 open Nat
 
 namespace List
 
-/-- `Ico n m` is the list of natural numbers `n ≤ x < m`.
+/--
+`Ico n m` is the list of natural numbers `n ≤ x < m`.
 (Ico stands for "interval, closed-open".)
 
 See also `Mathlib/Order/Interval/Basic.lean` for modelling intervals in general preorders, as well

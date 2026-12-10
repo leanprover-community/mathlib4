@@ -33,7 +33,8 @@ syntax (name := to_additive_do_translate) "to_additive_do_translate" : attr
 @[inherit_doc TranslateData.dontTranslateAttr]
 syntax (name := to_additive_dont_translate) "to_additive_dont_translate" : attr
 
-/-- The attribute `to_additive` can be used to automatically transport theorems
+/--
+The attribute `to_additive` can be used to automatically transport theorems
 and definitions (but not inductive types and structures) from a multiplicative
 theory to an additive theory.
 
@@ -86,10 +87,12 @@ For `simps` this also ensures that some generated lemmas are added to the additi
 `@[to_additive (attr := to_additive)]` is a special case, where the `to_additive`
 attribute is added to the generated lemma only, to additivize it again.
 This is useful for lemmas about `Pow` to generate both lemmas about `SMul` and `VAdd`. Example:
+
 ```
 @[to_additive (attr := to_additive VAdd_lemma, simp) SMul_lemma]
 lemma Pow_lemma ... :=
 ```
+
 In the above example, the `simp` is added to all 3 lemmas. All other options to `to_additive`
 (like the generated name or `(reorder := ...)`) are not passed down,
 and can be given manually to each individual `to_additive` call.
@@ -109,6 +112,7 @@ and can be found in the `Tactic.ToAdditive.GuessName` file. If you introduce a n
 should be translated by `to_additive` you should add the translation to this dictionary.
 
 In the `mul_comm'` example above, `to_additive` maps:
+
 * `mul_comm'` to `add_comm'`,
 * `CommSemigroup` to `AddCommSemigroup`,
 * `x * y` to `x + y` and `y * x` to `y + x`, and
@@ -126,11 +130,12 @@ mapped to its additive version. The heuristic looks at the argument that is dete
   It is usually the first argument.
 
 Examples:
+
 * `@Mul.mul Nat n m` (i.e. `(n * m : Nat)`) will not change to `+`, since its
   relevant argument is `Nat`, an identifier not applied to any arguments.
 * `@Mul.mul (α × β) x y` will change to `+`. Its relevant argument contains the identifier
   `Prod`, but this is applied to `α` which is a free variable.
-* `@Mul.mul (α × Int) x y` will will change to `+`, since its relevant argument is `α × Int`,
+* `@Mul.mul (α × Int) x y` will change to `+`, since its relevant argument is `α × Int`,
   and in `Prod`, `α` is the first argument. This would be bad, because we don't want to translate
   the order on `Int`, so one should use `(dont_translate := α)` to ensure the `*` stays a `*`.
 
@@ -166,21 +171,14 @@ mismatch error.
     If none of the arguments have a multiplicative structure, then the heuristic should not apply at
     all. This can be achieved with `(relevant_arg := _)`.
 * Option 2: It additivized a declaration `d` that should remain multiplicative. Solution:
-  * Make sure the first argument of `d` is a type with a multiplicative structure. If not, can you
-    reorder the (implicit) arguments of `d` so that the first argument becomes a type with a
-    multiplicative structure (and not some indexing type)?
-    The reason is that `@[to_additive]` doesn't additivize declarations if their first argument
+  * Make sure the `relevant_arg` of `d` is a type with a multiplicative structure.
+    You can see the value of `relevant_arg` using `to_additive?` on `d`.
+    The reason is that `@[to_additive]` doesn't additivize declarations if their `relevant_arg`
     contains fixed types like `ℕ` or `ℝ`. See section Heuristics.
-    If the first argument is not the argument with a multiplicative type-class, `@[to_additive]`
-    should have automatically added the attribute `(relevant_arg := ...)` to the declaration.
-    You can test this by running the following (where `d` is the full name of the declaration):
-    ```
-      open Lean in run_cmd logInfo m!"{ToAdditive.relevantArgAttr.find? (← getEnv) `d}"
-    ```
-    The expected output is `n` where the `n`-th (0-indexed) argument of `d` is a type (family)
-    with a multiplicative structure on it. `none` means `0`.
-    If you get a different output (or a failure), you could add the attribute
-    `@[to_additive (relevant_arg := n)]` manually, where `n` is an (1-indexed) argument with a
+    The expected output of `to_additive?` is `(relevant_arg := n)` where the `n`-th argument is
+    a type (family) with a multiplicative structure on it.
+    If the `relevant_arg` is wrong, you should add the attribute
+    `@[to_additive (relevant_arg := α)]` manually, where `α` is the name of an argument with a
     multiplicative structure.
 * Option 3: Arguments / universe levels are incorrectly ordered in the additive version.
   This likely only happens when the multiplicative declaration involves `pow`/`^`. Solutions:
@@ -348,7 +346,7 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("isRegular", "IsAddRegular"),
   ("isLeftRegular", "IsAddLeftRegular"),
   ("isRightRegular", "IsAddRightRegular"),
-  ("hasUniqueRoots", "hasUniqueDiv"),
+  ("hasUniqueRoots", "HasUniqueDiv"),
   ("hasFundamentalDomain", "HasAddFundamentalDomain"),
   ("quotientMeasure", "AddQuotientMeasure"),
   ("negFun", "InvFun"),
@@ -362,6 +360,7 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("function_addSemiconj", "Function_semiconj"),
   ("function_addCommute", "Function_commute"),
   ("divisionAddMonoid", "SubtractionMonoid"),
+  ("subNegAddMonoid", "SubNegMonoid"),
   ("subNegZeroAddMonoid", "SubNegZeroMonoid"),
   ("modularCharacter", "AddModularCharacter"),
   ("addShift", "Shift"),

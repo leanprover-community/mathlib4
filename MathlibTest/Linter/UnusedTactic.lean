@@ -1,5 +1,6 @@
 module
 import Batteries.Tactic.PermuteGoals
+import Batteries.Tactic.SeqFocus
 import Mathlib.Tactic.Linter.UnusedTactic
 import Mathlib.Tactic.AdaptationNote
 
@@ -38,7 +39,7 @@ warning: Unused tactic linter: `congr` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 ---
-warning: Unused tactic linter: `done` does not change the goal.
+warning: Unused tactic linter: there are no goals left for `done`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 -/
@@ -177,6 +178,133 @@ example : True ∧ True := by
 example : 1 = 1 ∧ 1 = 1 := by
   conv => congr <;> simp
   exact ⟨trivial, trivial⟩
+
+/--
+@ +2:2...11
+warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs (positions := true) in
+example : True := by
+  all_goals simp
+
+/--
+@ +2:2...5
+warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs (positions := true) in
+example : True := by
+  try simp
+
+/--
+@ +2:2...11
+warning: Unused tactic linter: `any_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs (positions := true) in
+example : True := by
+  any_goals simp
+
+example : True ∧ True := by
+  constructor
+  all_goals simp
+
+/--
+@ +3:2...11
+warning: Unused tactic linter: `any_goals` can be replaced with `all_goals`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs (positions := true) in
+example : True ∧ True := by
+  constructor
+  any_goals simp
+
+/--
+warning: Unused tactic linter: there are no goals left for `all_goals simp`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True ∧ True := by
+  constructor
+  all_goals
+    try exact trivial
+    all_goals simp
+
+example : True ∧ True ∧ True := by
+  constructor <;> ((try apply And.intro); all_goals simp)
+
+/--
+warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+---
+warning: Unused tactic linter: `any_goals` can be replaced with `all_goals`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+---
+warning: Unused tactic linter: `any_goals` can be replaced with `on_goal 1 =>`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ (1 : Rat) + 1 = 2 := by
+  try constructor
+  any_goals have := trivial
+  any_goals trivial
+  grind
+
+/--
+warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  constructor
+  try all_goals rfl
+  all_goals trivial
+
+-- TODO: this warning message is weird because `any_goals` behaves weirdly when throwing an error.
+/--
+warning: Unused tactic linter: `any_goals` can be replaced with `on_goal 1 =>`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  constructor
+  try
+    any_goals rfl
+  all_goals trivial
+
+-- Lint subtactics in `t <;> [t1, ...]`, ignore padding `skip`s
+/--
+warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  constructor <;> [skip; all_goals trivial]
+  trivial
+
+-- The linter is not affected by `set option ... in`
+/--
+warning: Unused tactic linter: `change 1 = 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+set_option maxHeartbeats 1000 in
+example : 1 = 1 := by
+  change 1 = 1
+  rfl
 
 section allowing_more_unused_tactics
 

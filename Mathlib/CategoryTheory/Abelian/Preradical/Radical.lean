@@ -19,12 +19,10 @@ We encode this as the property that the natural transformation `toColon Φ Φ : 
 is an isomorphism, and we prove a basic characterization of radicals in terms
 of the vanishing of `Φ.r` on `Φ.quotient`.
 
-
 ## Main definitions
 
 * `Preradical.IsRadical` :
   The property that a preradical `Φ` is radical, i.e. that `(Φ.colon Φ) ≅ Φ`.
-
 * `Radical C` :
   The type of radicals on `C`, as a full subcategory of `Preradical C`.
 
@@ -53,7 +51,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 namespace Preradical
 
 variable (C)
-/-- A preradical `Φ` is *radical* if `Φ.colon Φ ≅ Φ`. -/
+/-- A preradical `Φ` is _radical_ if `Φ.colon Φ ≅ Φ`. -/
 def isRadical : ObjectProperty (Preradical C) :=
   fun Φ ↦ IsIso (toColon Φ Φ)
 

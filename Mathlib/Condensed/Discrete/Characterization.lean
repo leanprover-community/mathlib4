@@ -9,7 +9,6 @@ public import Mathlib.Condensed.Discrete.Colimit
 public import Mathlib.Condensed.Discrete.Module
 
 /-!
-
 # Characterizing discrete condensed sets and `R`-modules.
 
 This file proves a characterization of discrete condensed sets, discrete condensed `R`-modules over
@@ -167,7 +166,7 @@ namespace LightCondensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology LightProfinite.{u}) C]
 
 /--
-A light condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant
+A light condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant
 sheaf.
 -/
 abbrev IsDiscrete (X : LightCondensed.{u} C) := X.IsConstant (coherentTopology LightProfinite)

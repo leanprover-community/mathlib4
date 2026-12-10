@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
-
 # Some finiteness results of tensor product
 
 This file contains some finiteness results of tensor product.
@@ -35,7 +34,6 @@ This file contains some finiteness results of tensor product.
 ## Tags
 
 tensor product, finitely generated
-
 -/
 
 public section
@@ -95,12 +93,14 @@ theorem exists_finset (x : M ⊗[R] N) :
   rw [h, Finsupp.sum]
   apply Finset.sum_nbij' (fun m ↦ ⟨m, S m⟩) Prod.fst <;> simp
 
-/-- For a finite subset `s` of `M ⊗[R] N`, there are finitely generated
+/--
+For a finite subset `s` of `M ⊗[R] N`, there are finitely generated
 submodules `M'` and `N'` of `M` and `N`, respectively, such that `s` is contained in the image
 of `M' ⊗[R] N'` in `M ⊗[R] N`.
 
 In particular, every element of a tensor product lies in the tensor product of some finite
-submodules. -/
+submodules.
+-/
 theorem exists_finite_submodule_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Finite) :
     ∃ (M' : Submodule R M) (N' : Submodule R N), Module.Finite R M' ∧ Module.Finite R N' ∧
       s ⊆ LinearMap.range (mapIncl M' N') := by

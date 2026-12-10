@@ -29,7 +29,7 @@ equivalence between `Unitization R C₀(X, R)` and `C(OnePoint X, R)`.
 ## Implementation notes
 
 The simp normal form of each bundled morphism is the unbundled map, so the unbundled maps
-have their own simp lemmas for various operatoins.
+have their own simp lemmas for various operations.
 -/
 
 @[expose] public section
@@ -240,12 +240,14 @@ section AddCommGroup
 variable [AddCommGroup R] [IsTopologicalAddGroup R]
 
 variable (X R) in
-/-- The canonical equivalence `Unitization R C₀(X, R) ≃ C(OnePoint X, R)` mapping `(r, f)` to the
+/--
+The canonical equivalence `Unitization R C₀(X, R) ≃ C(OnePoint X, R)` mapping `(r, f)` to the
 function taking the value `r` at `∞` and `r + f x` at `x : X`. Its inverse maps `g` to
 `(g ∞, fun x ↦ g x - g ∞)`. This is the lift of `ZeroAtInftyContinuousMap.toOnePoint`.
 
 Various bundlings are available including `unitizationAddEquiv`, `unitizationLinearEquiv`,
-`unitizationRingEquiv`, `unitizationAlgEquiv`, `unitizationStarAlgEquiv`. -/
+`unitizationRingEquiv`, `unitizationAlgEquiv`, `unitizationStarAlgEquiv`.
+-/
 def unitizationEquiv : Unitization R C₀(X, R) ≃ C(OnePoint X, R) where
   toFun f := .const _ f.fst + f.snd.toOnePoint
   invFun g := .mk (g ∞, g.toZeroAtInfty)
@@ -385,7 +387,7 @@ variable (X R S) in
 /-- `ZeroAtInftyContinuousMap.unitizationEquiv` as an `AlgEquiv`. -/
 def unitizationAlgEquiv : Unitization R C₀(X, R) ≃ₐ[S] C(OnePoint X, R) where
   toRingEquiv := unitizationRingEquiv X R
-  commutes' := unitizationEquiv_algebraMap
+  map_smul' := by simp
 
 @[simp]
 lemma coe_unitizationAlgEquiv : ⇑(unitizationAlgEquiv X R S) = unitizationEquiv X R := rfl
