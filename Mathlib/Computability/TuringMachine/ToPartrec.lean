@@ -122,6 +122,7 @@ prove that only finitely many labels are accessible.) The labels are:
 
 In addition to these basic states, we define some additional subroutines that are used in the
 above:
+
 * `push'`, `peek'`, `pop'` are special versions of the builtins that use the local store to supply
   inputs and outputs.
 * `unrev`: special case `move false rev main` to move everything from `rev` back to `main`. Used as
@@ -144,15 +145,12 @@ the state `init c v` steps to `halt v'` in finitely many steps if and only if
 `Code.eval c v = some v'`.
 -/
 
-
-
 namespace PartrecToTM2
 
 section
 
 open ToPartrec
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The alphabet for the stacks in the program. `bit0` and `bit1` are used to represent `ℕ` values
 as lists of binary digits, `cons` is used to separate `List ℕ` values, and `consₗ` is used to
 separate `List (List ℕ)` values. See the section documentation. -/
@@ -991,7 +989,7 @@ theorem trStmts₁_trans {q q'} : q' ∈ trStmts₁ q → trStmts₁ q' ⊆ trSt
     · exact Or.inr (Or.inr <| Or.inr <| q₂_ih h h')
 
 theorem trStmts₁_self (q) : q ∈ trStmts₁ q := by
-  induction q <;> · first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
+  induction q <;> first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
 
 /-- The (finite!) set of machine states visited during the course of evaluation of `c`,
 including the state `ret k` but not any states after that (that is, the states visited while

@@ -8,10 +8,10 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.Quantale
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Order.MonotoneConvergence
 
+import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
@@ -181,7 +181,7 @@ theorem tprod_le_one (h : ∀ i, f i ≤ 1) : ∏'[L] i, f i ≤ 1 := by
   · by_cases hL : L.NeBot
     · exact hf.hasProd.le_one h
     · simp only [tprod_bot hL]
-      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one') h
+      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one) h
   · rw [tprod_eq_one_of_not_multipliable hf]
 
 @[to_additive]

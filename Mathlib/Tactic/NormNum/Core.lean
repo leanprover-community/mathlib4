@@ -12,7 +12,7 @@ public meta import Mathlib.Util.Qq
 public import Mathlib.Tactic.NormNum.Result
 
 /-!
-## `norm_num` core functionality
+# `norm_num` core functionality
 
 This file sets up the `norm_num` tactic and the `@[norm_num]` attribute,
 which allow for plugging in new normalization functionality around a simp-based driver.
@@ -255,6 +255,7 @@ def getSimpContext (cfg args : Syntax) (simpOnly := false) :
 open Elab Tactic in
 /--
 Elaborates a call to `norm_num only? [args]` or `norm_num1`.
+
 * `args`: the `(simpArgs)?` syntax for simp arguments
 * `loc`: the `(location)?` syntax for the optional location argument
 * `simpOnly`: true if `only` was used in `norm_num`

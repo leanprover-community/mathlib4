@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Group.Pi.Lemmas
-public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finsupp.Single
+
+import Mathlib.Algebra.Group.Pi.Torsion
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -94,13 +95,6 @@ noncomputable def uniqueAddEquiv (i : ι) [Subsingleton ι] : (ι →₀ M) ≃+
 @[simp↓ high] lemma uniqueAddEquiv_symm_apply_apply (i : ι) [Subsingleton ι] (m : M) (j : ι) :
     (uniqueAddEquiv i).symm m j = m := by simp [Subsingleton.elim j i]
 
-/-- If `M` is the trivial monoid, then the monoid of finitely supported functions `ι →₀ M`
-is isomorphic to `M`. -/
-@[simps!, deprecated uniqueAddEquiv +typeChanged (since := "2026-05-06")]
-noncomputable def _root_.AddEquiv.finsuppUnique {ι : Type*} [Unique ι] : (ι →₀ M) ≃+ M where
-  toEquiv := .finsuppUnique
-  map_add' _ _ := rfl
-
 instance instIsRightCancelAdd [IsRightCancelAdd M] : IsRightCancelAdd (ι →₀ M) where
   add_right_cancel _ _ _ h := ext fun x => add_right_cancel congr($h x)
 
@@ -149,7 +143,7 @@ lemma embDomain_add (f : ι ↪ F) (v w : ι →₀ M) :
 
 @[simp]
 lemma single_add (a : ι) (b₁ b₂ : M) : single a (b₁ + b₂) = single a b₁ + single a b₂ :=
-  (zipWith_single_single _ _ _ _ _).symm
+  (zipWith_single_single ..).symm
 
 lemma single_add_apply (a : ι) (m₁ m₂ : M) (b : ι) :
     single a (m₁ + m₂) b = single a m₁ b + single a m₂ b := by simp
@@ -179,11 +173,6 @@ lemma support_single_add_single_subset [DecidableEq ι] {f₁ f₂ : ι} {g₁ g
     (single f₁ g₁ + single f₂ g₂).support ⊆ {f₁, f₂} := by
   refine subset_trans Finsupp.support_add <| union_subset_iff.mpr ⟨?_, ?_⟩ <;>
   exact subset_trans Finsupp.support_single_subset (by simp)
-
-set_option backward.isDefEq.respectTransparency false in
-@[deprecated uniqueAddEquiv_symm_apply +typeChanged (since := "2026-05-06")]
-lemma _root_.AddEquiv.finsuppUnique_symm {M : Type*} [AddZeroClass M] (d : M) :
-    AddEquiv.finsuppUnique.symm d = single () d := by ext; simp [AddEquiv.finsuppUnique]
 
 theorem addCommute_iff_inter [DecidableEq ι] {f g : ι →₀ M} :
     AddCommute f g ↔ ∀ x ∈ f.support ∩ g.support, AddCommute (f x) (g x) where
@@ -344,7 +333,7 @@ variable [AddMonoid M]
 unless `F i`'s addition is commutative. -/
 instance instNatSMul : SMul ℕ (ι →₀ M) where smul n v := v.mapRange (n • ·) (nsmul_zero _)
 
-@[simp, norm_cast] lemma coe_nsmul (n : ℕ) (f : ι →₀ M) : ⇑(n • f) = n • ⇑f := rfl
+lemma coe_nsmul (n : ℕ) (f : ι →₀ M) : ⇑(n • f) = n • ⇑f := rfl
 
 lemma nsmul_apply (n : ℕ) (f : ι →₀ M) (x : ι) : (n • f) x = n • f x := rfl
 
@@ -370,7 +359,7 @@ lemma single_add_single_eq_single_add_single {k l m n : ι} {u v : M} (hu : u �
     single k u + single l v = single m u + single n v ↔
       (k = m ∧ l = n) ∨ (u = v ∧ k = n ∧ l = m) ∨ (u + v = 0 ∧ k = l ∧ m = n) := by
   classical
-    simp_rw [DFunLike.ext_iff, coe_add, single_eq_pi_single, ← funext_iff]
+    simp_rw [DFunLike.ext_iff, coe_add, coe_single, ← funext_iff]
     exact Pi.single_add_single_eq_single_add_single hu hv
 
 /-- Composition with a fixed additive homomorphism is itself an additive homomorphism on functions.

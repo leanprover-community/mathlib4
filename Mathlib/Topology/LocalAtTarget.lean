@@ -12,6 +12,7 @@ public import Mathlib.Topology.Sets.OpenCover
 # Properties of maps that are local at the target or at the source.
 
 We show that the following properties of continuous maps are local at the target :
+
 - `Topology.IsInducing`
 - `IsOpenMap`
 - `IsClosedMap`
@@ -21,6 +22,7 @@ We show that the following properties of continuous maps are local at the target
 - `GeneralizingMap`
 
 We show that the following properties of continuous maps are local at the source:
+
 - `IsOpenMap`
 - `GeneralizingMap`
 -/
@@ -233,7 +235,6 @@ lemma generalizingMap_iff_comp :
 end LocalAtSource
 
 end TopologicalSpace.IsOpenCover
-
 
 /--
 Given a continuous map `f : X → Y` between topological spaces.

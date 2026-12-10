@@ -20,6 +20,7 @@ import Mathlib.Algebra.Order.Monoid.Submonoid
 # Complex number as a vector space over `ℝ`
 
 This file contains the following instances:
+
 * Any `•`-structure (`SMul`, `MulAction`, `DistribMulAction`, `Module`, `Algebra`) on
   `ℝ` imbues a corresponding structure on `ℂ`. This includes the statement that `ℂ` is an `ℝ`
   algebra.
@@ -58,7 +59,6 @@ open scoped Complex.SMul
 variable {R : Type*} {S : Type*}
 
 attribute [local ext] Complex.ext
-
 
 /- The priority of the following instances has been manually lowered, as when they don't apply
 they lead Lean to a very costly path, and most often they don't apply (most actions on `ℂ` don't
