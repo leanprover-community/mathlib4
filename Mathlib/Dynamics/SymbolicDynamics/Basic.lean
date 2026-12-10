@@ -379,7 +379,7 @@ On input `h : G`, we proceed as follows:
   choose (noncomputably) `w ∈ p.support` with `v + w = h` and return `p.config w`;
 * otherwise return `default`.
 
-This definition does not assume left-cancellation; it only *chooses* a preimage.
+This definition does not assume left-cancellation; it only _chooses_ a preimage.
 Uniqueness (and the usual equations such as `Pattern.shift p v (v + w) = p.config w`)
 require a left-cancellation hypothesis and are proved in separate lemmas.
 -/]

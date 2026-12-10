@@ -1096,7 +1096,7 @@ theorem continuousAt_zero' [TopologicalSpace E] [ContinuousConstSMul 𝕜 E] {p 
 
 /-- A seminorm is continuous at `0` if `p.ball 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.continuousAt_zero'`. -/
+for _some_ `r`, see `Seminorm.continuousAt_zero'`. -/
 theorem continuousAt_zero_of_forall [TopologicalSpace E] {p : Seminorm 𝕝 E}
     (hp : ∀ r > 0, p.ball 0 r ∈ (𝓝 0 : Filter E)) :
     ContinuousAt p 0 :=
