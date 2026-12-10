@@ -16,7 +16,6 @@ We construct the power functions `x ^ y`, where `x` and `y` are real numbers.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Real Finset Set
@@ -276,7 +275,6 @@ end Real
 ## Comparing real and complex powers
 -/
 
-
 namespace Complex
 
 theorem ofReal_cpow {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : ((x ^ y : ℝ) : ℂ) = (x : ℂ) ^ (y : ℂ) := by
@@ -406,7 +404,6 @@ end Mathlib.Meta.Positivity
 ## Further algebraic properties of `rpow`
 -/
 
-
 namespace Real
 
 variable {x y z : ℝ} {n : ℕ}
@@ -533,14 +530,13 @@ in `Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean` instead. -/
 ## Order and monotonicity
 -/
 
-
 @[gcongr, bound]
 theorem rpow_lt_rpow (hx : 0 ≤ x) (hxy : x < y) (hz : 0 < z) : x ^ z < y ^ z := by
   rw [le_iff_eq_or_lt] at hx; rcases hx with hx | hx
   · rw [← hx, zero_rpow (ne_of_gt hz)]
     exact rpow_pos_of_pos (by rwa [← hx] at hxy) _
   · rw [rpow_def_of_pos hx, rpow_def_of_pos (lt_trans hx hxy), exp_lt_exp]
-    exact mul_lt_mul_of_pos_right (log_lt_log hx hxy) hz
+    gcongr
 
 theorem strictMonoOn_rpow_Ici_of_exponent_pos {r : ℝ} (hr : 0 < r) :
     StrictMonoOn (fun (x : ℝ) => x ^ r) (Set.Ici 0) :=
@@ -981,11 +977,9 @@ lemma norm_log_natCast_le_rpow_div (n : ℕ) {ε : ℝ} (hε : 0 < ε) : ‖log 
 
 end Complex
 
-
 /-!
 ## Square roots of reals
 -/
-
 
 namespace Real
 
@@ -1064,9 +1058,9 @@ theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a
   rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
 /-- Given proofs
-- that `a` is a natural number `m`
-- that `b` is a nonnegative rational number `n / d`
-- that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
+* that `a` is a natural number `m`
+* that `b` is a nonnegative rational number `n / d`
+* that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
 
 prove that `a ^ b = r`.
 -/
@@ -1094,13 +1088,14 @@ theorem rpow_isRat_eq_inv_rpow (a b : ℝ) (n d : ℕ) (hb : IsRat b (Int.negOfN
 
 open Lean in
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/
@@ -1117,12 +1112,14 @@ meta def proveIsNatRPowIsNNRat
   have hcd : Q($c = $d) := (q(Eq.refl $c) : Expr)
   return (r, ⟨er, q(IsNat.rpow_isNNRat $pa $pb $c $pc $d $pd $hcd)⟩)
 
-/-- Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
+/--
+Evaluates expressions of the form `a ^ b` when `a` and `b` are both reals.
 Works if `a`, `b`, and `a ^ b` are in fact rational numbers,
 except for the case `a < 0`, `b` isn't integer.
 
 TODO: simplify terms like  `(-a : ℝ) ^ (b / 3 : ℝ)` and `(-a : ℝ) ^ (b / 2 : ℝ)` too,
-possibly after first considering changing the junk value. -/
+possibly after first considering changing the junk value.
+-/
 @[norm_num (_ : ℝ) ^ (_ : ℝ)]
 meta def evalRPow : NormNumExt where eval {u αR} e := do
   match u, αR, e with

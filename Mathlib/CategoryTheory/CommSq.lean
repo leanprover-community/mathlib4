@@ -26,7 +26,6 @@ Refactor `LiftStruct` from `Arrow.lean` and lifting properties using `CommSq.lea
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 variable {C : Type*} [Category* C]
@@ -42,6 +41,7 @@ set_option linter.translate.warnInvalid false in
   Y ---i---> Z
 
 ```
+
 is a commuting square.
 -/
 @[to_dual self (reorder := W Z, X Y, f i, g h)]
@@ -126,7 +126,6 @@ lemma vert_comp {W X Y Y' Z Z' : C} {f : W ⟶ X} {g : W ⟶ Y} {g' : Y ⟶ Y'} 
     CommSq f (g ≫ g') (h ≫ h') i' :=
   flip (horiz_comp (flip hsq₁) (flip hsq₂))
 
-
 section
 
 variable {W X Y : C}
@@ -159,7 +158,6 @@ alias CommSq.map := Functor.map_commSq
 
 namespace CommSq
 
-
 variable {A B X Y : C} {f : A ⟶ X} {i : A ⟶ B} {p : X ⟶ Y} {g : B ⟶ Y}
 
 set_option linter.translate.warnInvalid false in
@@ -174,7 +172,8 @@ set_option linter.translate.warnInvalid false in
 ```
 
 The datum of a lift in a commutative square, i.e. an up-right-diagonal
-morphism which makes both triangles commute. -/
+morphism which makes both triangles commute.
+-/
 @[ext, to_dual self]
 structure LiftStruct (sq : CommSq f i p g) where
   /-- The lift. -/

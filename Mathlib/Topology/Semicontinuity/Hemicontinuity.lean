@@ -341,10 +341,12 @@ lemma UpperHemicontinuous.isInducing_comp (hf : UpperHemicontinuous f)
 
 end Inducing
 
-/-- Upper hemicontinuous functions always have closed domain.
+/--
+Upper hemicontinuous functions always have closed domain.
 
 The more general fact is that if `f` is upper hemicontinuous at `x₀` within `s`, and if
-`x₀` is a cluster point of `s ∩ {x | (f x).Nonempty}`, then `(f x₀).Nonempty`. -/
+`x₀` is a cluster point of `s ∩ {x | (f x).Nonempty}`, then `(f x₀).Nonempty`.
+-/
 lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
     IsClosed {x | (f x).Nonempty} := by
   simp only [← isOpen_compl_iff, compl_ofPred, not_nonempty_iff_eq_empty, isOpen_iff_mem_nhds]
@@ -452,7 +454,8 @@ if `f : α → Set β` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `�
 
 For a general filter one must pass to the subsequence `u`: the "same-index" conclusion already
 fails for `l = pure i₀` (which is `NeBot` and countably generated). When `l = atTop` one may take
-`u = id`, recovering `LowerHemicontinuousAt.exists_seq_tendsto`. -/
+`u = id`, recovering `LowerHemicontinuousAt.exists_seq_tendsto`.
+-/
 lemma LowerHemicontinuousAt.exists_subseq_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     [l.IsCountablyGenerated] {x₀ : α} (hf : LowerHemicontinuousAt f x₀) {x : ι → α}
     (hx : Tendsto x l (𝓝 x₀)) {y₀ : β} (hy₀ : y₀ ∈ f x₀) [(𝓝 y₀).IsCountablyGenerated] :

@@ -20,9 +20,9 @@ For other applications use unbundled arrows or `CategoryTheory.Over`.
 
 ## Main definitions
 
-- `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
+* `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
   `X ↘ S : X ⟶ S` is the structure morphism.
-- `CategoryTheory.HomIsOver`:
+* `CategoryTheory.HomIsOver`:
   `HomIsOver f S` asserts that `f` commutes with the structure morphisms.
 -/
 

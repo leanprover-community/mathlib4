@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Algebra.Hom
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -345,7 +346,6 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
 /-! ### Operations on the product type
 
 Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
-
 
 section Prod
 

@@ -28,7 +28,9 @@ module doc-string*
 
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -94,11 +96,13 @@ def authorsLineChecks (line : String) (offset : String.Pos.Raw) : Array (Syntax 
 
 /-- The main function to validate the copyright string.
 The input is the copyright string, the output is an array of `Syntax × String` encoding:
+
 * the `Syntax` factors are atoms whose ranges are "best guesses" for where the changes should
   take place; the embedded string is the current text that the linter flagged;
 * the `String` factor is the linter message.
 
 The linter checks that
+
 * the first and last line of the copyright are a `("/-", "-/")` pair, each on its own line;
 * the first line is begins with `Copyright (c) 20` and ends with `. All rights reserved.`;
 * the second line equals `expectedLicense` (determined by the `linter.style.header.license` option,
@@ -231,7 +235,9 @@ import statements*
 module doc-string*
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -287,11 +293,13 @@ def headerTestFiles : NameSet := .ofList [
   `MathlibTest.Linter.Header.Verso,
   `MathlibTest.DirectoryDependencyLinter.Test]
 
-/-- Check the `Syntax` `imports` for broad imports:
+/--
+Check the `Syntax` `imports` for broad imports:
 `Mathlib.Tactic`, any import starting with `Lake`, or `Mathlib.Tactic.{Have,Replace}`.
 
 This currently returns without logging if `mainModule` is not in `Mathlib` (nor the linter's test
-files). TODO: make this extensible for use in other libraries. -/
+files). TODO: make this extensible for use in other libraries.
+-/
 def broadImportsCheck (imports : Array ImportRef) (mainModule : Name) : CommandElabM Unit := do
   unless mainModule.getRoot == `Mathlib || headerTestFiles.contains mainModule do
     return
@@ -433,6 +441,7 @@ initialize
     -- We also allow `set_option doc.verso...` before the module doc-string.
     if let `(set_option $opt $_) := stx then
       if opt.getId matches `doc.verso | `doc.verso.suggestions | `doc.verso.module
+          | `doc.verso.libraryNote.warnOnMissing
           | `linter.style.header | `linter.style.header.license | `linter.style.header.imports
           | `linter.all then
         return true
