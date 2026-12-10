@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subspaces associated with orthogonal projections
 
@@ -109,15 +112,10 @@ theorem orthogonal_orthogonal_eq_closure [CompleteSpace E] :
 
 variable {K}
 
-@[deprecated isCompl_orthogonal (since := "2026-05-07")]
-theorem isCompl_orthogonal_of_hasOrthogonalProjection [K.HasOrthogonalProjection] : IsCompl K Kᗮ :=
-  K.isCompl_orthogonal
-
 @[simp]
 theorem orthogonalComplement_eq_orthogonalComplement {L : Submodule 𝕜 E} [K.HasOrthogonalProjection]
     [L.HasOrthogonalProjection] : Kᗮ = Lᗮ ↔ K = L :=
-  ⟨fun h ↦ by simpa using congr(Submodule.orthogonal $(h)),
-    fun h ↦ congr(Submodule.orthogonal $(h))⟩
+  ⟨fun h ↦ by simpa using congr($(h).orthogonal), fun h ↦ congr($(h).orthogonal)⟩
 
 @[simp]
 theorem orthogonal_eq_bot_iff [K.HasOrthogonalProjection] : Kᗮ = ⊥ ↔ K = ⊤ := by
@@ -168,7 +166,7 @@ theorem starProjection_tendsto_self {ι : Type*} [Preorder ι]
   have : (⨆ i, U i).topologicalClosure.HasOrthogonalProjection := by
     rw [top_unique hU']
     infer_instance
-  convert! starProjection_tendsto_closure_iSup U hU x
+  convert starProjection_tendsto_closure_iSup U hU x
   rw [eq_comm, starProjection_eq_self_iff, top_unique hU']
   trivial
 
@@ -187,16 +185,8 @@ theorem topologicalClosure_eq_top_iff [CompleteSpace E] :
 theorem orthogonalProjectionOnto_apply_eq_projectionOnto [K.HasOrthogonalProjection] (x : E) :
     K.orthogonalProjectionOnto x = K.projectionOnto _ K.isCompl_orthogonal x := rfl
 
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_apply_eq_linearProjOfIsCompl :=
-  orthogonalProjectionOnto_apply_eq_projectionOnto
-
 theorem toLinearMap_orthogonalProjectionOnto_eq_projectionOnto [K.HasOrthogonalProjection] :
     (K.orthogonalProjectionOnto : E →ₗ[𝕜] K) = K.projectionOnto _ K.isCompl_orthogonal := rfl
-
-@[deprecated (since := "2026-05-05")]
-alias toLinearMap_orthogonalProjection_eq_linearProjOfIsCompl :=
-  toLinearMap_orthogonalProjectionOnto_eq_projectionOnto
 
 open Submodule in
 theorem toLinearMap_starProjection_eq_isComplProjection [K.HasOrthogonalProjection] :

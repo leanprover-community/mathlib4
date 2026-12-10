@@ -28,9 +28,9 @@ shall allow a very nice construction of a cartesian monoidal closed
 structure on `GeneratedByTopCat X` under suitable assumptions (TODO @joelriou).
 
 ## References
+
 * [Martín Escardó, Jimmie Lawson and Alex Simpson, *Comparing Cartesian closed
   categories of (core) compactly generated spaces*][escardo-lawson-simpson-2004]
-
 -/
 
 @[expose] public section
@@ -85,6 +85,7 @@ end GeneratedByTopCat
 
 /-- Let `X i` be a family of topological spaces. This is the type of objects
 in a category ` ContinuousGeneratedByCat X` where:
+
 * objects are topological spaces;
 * morphisms are `X`-continuous maps. -/
 structure ContinuousGeneratedByCat (X : ι → Type u) [∀ i, TopologicalSpace (X i)] where
@@ -209,7 +210,7 @@ instance : (toTopCat.{v} X).IsLeftAdjoint := adj.isLeftAdjoint
 instance : (TopCat.toContinuousGeneratedByCat.{v} X).IsRightAdjoint := adj.isRightAdjoint
 
 instance : (TopCat.toContinuousGeneratedByCat.{v} X).Faithful where
-  map_injective h := by ext x; exact ConcreteCategory.congr_hom h x
+  map_injective h := by ext x; congrm $h x
 
 instance : IsIso (adj.{v} (X := X)).unit := inferInstanceAs (IsIso adjUnitIso.hom)
 
@@ -316,7 +317,7 @@ instance (Z : TopCat.{v}) :
     (ContinuousGeneratedByCat.adj.counit.app Z)))
 
 instance : (TopCat.toGeneratedByTopCat.{v} (X := X)).Faithful where
-  map_injective h := by ext x; exact ConcreteCategory.congr_hom h x
+  map_injective h := by ext x; congrm $h x
 
 /-- The category of `X`-generated spaces is coreflective in the category of topological spaces. -/
 instance : Coreflective (toTopCat.{v} (X := X)) where
