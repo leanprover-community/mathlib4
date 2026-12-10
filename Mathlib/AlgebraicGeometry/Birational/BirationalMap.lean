@@ -68,19 +68,19 @@ lemma ext (f g : X.BirationalMap Y) (e : f.hom = g.hom) : f = g := by
 
 variable (X) in
 /-- The identity birational map on `X`. -/
-@[simps, refl]
+@[implicit_reducible, simps, refl]
 def refl : X.BirationalMap X where
   hom := RationalMap.id X
   inv := RationalMap.id X
 
 /-- The inverse of a birational map. -/
-@[simps, symm]
+@[implicit_reducible, simps, symm]
 def symm (f : X.BirationalMap Y) : Y.BirationalMap X where
   hom := f.inv
   inv := f.hom
 
 /-- The composition of two birational maps. -/
-@[simps, trans]
+@[implicit_reducible, simps, trans]
 noncomputable def trans (f : X.BirationalMap Y) (g : Y.BirationalMap Z) :
     BirationalMap X Z where
   hom := f.hom.comp g.hom
@@ -146,7 +146,7 @@ def birationalAutOver {S : Scheme.{u}} (sX : X ⟶ S) : Subgroup (X.BirationalMa
   inv_mem' {f} (_ : f.IsOver sX sX) := inferInstanceAs (f.inv.IsOver sX sX)
 
 /-- A partial isomorphism gives rise to a birational map. -/
-@[simps, stacks 0BAA "(1) 'if' part"]
+@[implicit_reducible, simps, stacks 0BAA "(1) 'if' part"]
 def PartialIso.toBirationalMap (f : X.PartialIso Y) : X.BirationalMap Y where
   hom := f.toRationalMap
   inv := f.symm.toRationalMap
