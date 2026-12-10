@@ -7,24 +7,33 @@ module
 
 public import Mathlib.Order.BoundedOrder.Basic
 
-/-!
-# Discrete partial order
+import Mathlib.Tactic.Tauto
 
-The bottom partial order `⊥` is the discrete order, which is given by the Eq relation.
+/-!
+# Discrete preorder
+
+The bottom preorder `⊥` is the discrete order, which is given by the Eq relation.
+It is also the bottom partial order.
 -/
 
 public section
 
 variable {α : Type*}
 
-/-- The bottom partial order is the discrete order. -/
-instance PartialOrder.instBot : Bot (PartialOrder α) where
-  bot.le:= Eq
+/-- The bottom preorder is the discrete order. -/
+instance Preorder.instBot : Bot (Preorder α) where
+  bot.le := Eq
+  bot.lt _ _ := False
   bot.le_refl := Eq.refl
   bot.le_trans _ _ _ := Eq.trans
+  bot.lt_iff_le_not_ge a b := by tauto
+
+/-- The bottom partial order is the discrete order. -/
+instance PartialOrder.instBot : Bot (PartialOrder α) where
+  bot.toPreorder := ⊥
   bot.le_antisymm _ _ h _ := h
 
 @[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y := Iff.rfl
 
 instance isDiscreteOrder_bot : @IsDiscreteOrder α ⊥ :=
-  @IsDiscreteOrder.mk α (⊥ : PartialOrder α) (fun _ _ hab ↦ hab)
+  @IsDiscreteOrder.mk α (⊥ : Preorder α) (fun _ _ hab ↦ hab)
