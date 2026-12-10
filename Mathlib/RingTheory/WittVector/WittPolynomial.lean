@@ -189,14 +189,12 @@ theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
 @[simp]
 theorem constantCoeff_xInTermsOfW [Invertible (p : R)] (n : ℕ) :
     constantCoeff (xInTermsOfW p R n) = 0 := by
-  nontriviality R
   induction n using Nat.strongRecOn with | ind n ih
   rw [xInTermsOfW_eq, mul_comm, map_mul, map_sub, map_sum, constantCoeff_C,
     constantCoeff_X, zero_sub, mul_neg, neg_eq_zero, mul_sum]
   refine sum_eq_zero fun m hm => ?_
-  have hp0 : p ≠ 0 := fun hp => Invertible.ne_zero (p : R) (by simp [hp])
   rw [map_mul, constantCoeff_C, map_pow, ih m (mem_range.1 hm),
-    zero_pow (pow_ne_zero _ hp0), mul_zero, mul_zero]
+    zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero, mul_zero]
 
 @[simp]
 theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
