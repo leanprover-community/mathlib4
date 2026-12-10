@@ -125,6 +125,8 @@ theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
 @[deprecated (since := "2026-12-05")]
 alias trace_conj := trace_mul_mul_inv
 
+alias trace_conjugate_inv_right := trace_mul_mul_inv
+
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
 theorem trace_mul_mul_inv_assoc (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
@@ -136,6 +138,8 @@ theorem trace_mul_mul_inv_assoc (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
 theorem trace_inv_mul_mul (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f⁻¹ * g * f) = trace R M g := by
   simp [trace_mul_cycle]
+
+alias trace_conjugate_inv_left := trace_inv_mul_mul
 
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
