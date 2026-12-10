@@ -110,9 +110,17 @@ theorem constantCoeff_wittPolynomial [NeZero p] (n : ℕ) :
 theorem wittPolynomial_zero : wittPolynomial p R 0 = X 0 := by
   simp [wittPolynomial_eq_sum_C_mul_X_pow]
 
+theorem wittPolynomial_succ_eq_expand (n : ℕ) :
+    W (n + 1) = expand p (W n) + C ((p : R) ^ (n + 1)) * X (n + 1) := by
+  rw [wittPolynomial_eq_sum_C_mul_X_pow, sum_range_succ, wittPolynomial_eq_sum_C_mul_X_pow,
+    map_sum, Nat.sub_self, pow_zero, pow_one, add_left_inj]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  rw [map_mul, expand_C, map_pow, map_pow, expand_X, ← pow_mul, ← pow_succ',
+    Nat.sub_add_comm (Finset.mem_range_succ_iff.1 hk)]
+
 @[simp]
 theorem wittPolynomial_one : wittPolynomial p R 1 = C (p : R) * X 1 + X 0 ^ p := by
-  simp [wittPolynomial_eq_sum_C_mul_X_pow, Finset.sum_range_succ_comm]
+  simp [wittPolynomial_succ_eq_expand, add_comm]
 
 theorem aeval_wittPolynomial [Algebra R S] (f : ℕ → S) (n : ℕ) :
     aeval f (W_ R n) = ∑ i ∈ range (n + 1), (p : S) ^ i * f i ^ p ^ (n - i) := by
@@ -123,12 +131,8 @@ by expanding the `n`th Witt polynomial by `p`. -/
 @[simp]
 theorem wittPolynomial_zmod_self (n : ℕ) :
     W_ (ZMod (p ^ (n + 1))) (n + 1) = expand p (W_ (ZMod (p ^ (n + 1))) n) := by
-  rw [wittPolynomial_eq_sum_C_mul_X_pow, wittPolynomial_eq_sum_C_mul_X_pow,
-    sum_range_succ, ← Nat.cast_pow, (ZMod.charP _).cast_eq_zero, map_zero, zero_mul, add_zero,
-    map_sum]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  rw [map_mul, expand_C, map_pow, map_natCast, map_pow, expand_X, ← pow_mul, ← pow_succ',
-    Nat.sub_add_comm (Finset.mem_range_succ_iff.1 hk)]
+  rw [wittPolynomial_succ_eq_expand, ← Nat.cast_pow, (ZMod.charP _).cast_eq_zero,
+    map_zero, zero_mul, add_zero]
 
 section PPrime
 

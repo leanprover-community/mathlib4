@@ -69,7 +69,7 @@ theorem aeval_wittMulN_wittPolynomial (n k : ℕ) :
   induction n with
   | zero => simp [wittMulN, zero_mul]
   | succ n ih =>
-    rw [wittMulN, ← comp_aeval_apply, wittAdd, wittStructureInt_prop]
+    rw [wittMulN, ← comp_aeval_apply, wittAdd, aeval_wittStructureInt_wittPolynomial]
     simp only [map_add, Nat.cast_succ, aeval_X]
     rw [add_mul, one_mul, aeval_rename, aeval_rename]
     simp only [ih, Function.uncurry, Function.comp_def, aeval_X_left, AlgHom.id_apply,
