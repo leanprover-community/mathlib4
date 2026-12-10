@@ -25,9 +25,9 @@ If `f` is (the coercion of) a polynomial, it coincides with the evaluation of th
 Otherwise, it is defined by density from polynomials;
 its values are irrelevant unless `φ` is continuous and `a` satisfies two conditions
 bundled in `MvPowerSeries.HasEval a` :
-  - for all `s : σ`, `a s` is topologically nilpotent,
+  * for all `s : σ`, `a s` is topologically nilpotent,
     meaning that `(a s) ^ n` tends to 0 when `n` tends to infinity
-  - when `a s` tends to zero for the filter of cofinite subsets of `σ`.
+  * when `a s` tends to zero for the filter of cofinite subsets of `σ`.
 
 Under `Continuous φ` and `HasEval a`, the following lemmas furnish the properties of evaluation:
 
@@ -191,10 +191,12 @@ theorem _root_.MvPolynomial.toMvPowerSeries_uniformContinuous
 
 variable (φ a)
 open scoped Classical in
-/-- Evaluation of a multivariate power series at `f` at a point `a : σ → S`.
+/--
+Evaluation of a multivariate power series at `f` at a point `a : σ → S`.
 
 It coincides with the evaluation of `f` as a polynomial if `f` is the coercion of a polynomial.
-Otherwise, it is only relevant if `φ` is continuous and `HasEval a`. -/
+Otherwise, it is only relevant if `φ` is continuous and `HasEval a`.
+-/
 noncomputable def eval₂ (f : MvPowerSeries σ R) : S :=
   if H : ∃ p : MvPolynomial σ R, p = f then (MvPolynomial.eval₂ φ a H.choose)
   else IsDenseInducing.extend toMvPowerSeries_isDenseInducing (MvPolynomial.eval₂ φ a) f

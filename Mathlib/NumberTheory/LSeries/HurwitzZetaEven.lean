@@ -27,7 +27,7 @@ and
 Note that the term for `n = -a` in the first sum is omitted if `a` is an integer, and the term for
 `n = 0` is omitted in the second sum (always).
 
-Of course, we cannot *define* these functions by the above formulae (since existence of the
+Of course, we cannot _define_ these functions by the above formulae (since existence of the
 meromorphic continuation is not at all obvious); we in fact construct them as Mellin transforms of
 various versions of the Jacobi theta function.
 

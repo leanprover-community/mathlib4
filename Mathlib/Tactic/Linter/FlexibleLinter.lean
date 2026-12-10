@@ -76,11 +76,13 @@ forbid a wider range of combinations.
 ## TODO
 
 The example
+
 ```lean
 example (h : 0 = 0) : True := by
   simp at h
   assumption
 ```
+
 should trigger the linter, since `assumption` uses `h` that has been "stained" by `simp at h`.
 However, `assumption` contains no syntax information for the location `h`, so the linter in its
 current form does not catch this.
@@ -115,12 +117,14 @@ public register_option linter.flexible : Bool := {
   descr := "enable the flexible linter"
 }
 
-/-- `flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
+/--
+`flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
 inputs and modifies them in possibly unpredictable ways.
 
 The prototypical flexible tactic is `simp`.
 The prototypical non-flexible tactic `rw`.
-`simp only` is also non-flexible. -/
+`simp only` is also non-flexible.
+-/
 --  TODO: adding more entries here, allows to consider more tactics to be flexible
 def flexible? : Syntax → Bool
   | .node _ ``Lean.Parser.Tactic.simp #[_, _, _, only?, _, _]
@@ -225,7 +229,8 @@ The function is used to extract "location" information about `stx`: either expli
 `rw [] at locations` or implicit ones as `rw [h]`.
 
 Whether or not what this function extracts really is a location will be determined by the linter
-using data embedded in the `InfoTree`s. -/
+using data embedded in the `InfoTree`s.
+-/
 partial def toStained : Syntax → Std.HashSet Stained
   -- A declaration's name introduces a local, rather than referring to an existing one.
   | .node _ ``Lean.Parser.Term.letIdDecl arg =>
@@ -239,11 +244,13 @@ partial def toStained : Syntax → Std.HashSet Stained
                   | _ => {}
   | _ => {}
 
-/-- `getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained` to the output of `getLocs`.
 
-See `getStained!` for a similar function. -/
+See `getStained!` for a similar function.
+-/
 partial
 def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.HashSet Stained :=
   match stx with
@@ -252,7 +259,8 @@ def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.
     | .node _ _ args => (args.map (getStained · all?)).foldl (·.union) {}
     | _ => default
 
-/-- `getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained!` to the output of `getLocs`.
 
@@ -392,12 +400,14 @@ def usesGoal? : SyntaxNodeKind → Bool
   | ``Lean.Parser.Tactic.induction => false
   | _ => true
 
-/-- `getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
+/--
+`getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
 It returns an array of guesses for a "best fit" `FVarId` in the given `LocalContext`.
 The first entry of the array is the input `FVarId` `fv`, if it is present.
 The next entry of the array is the `FVarId` with the given `Name`, if present.
 
-Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`. -/
+Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`.
+-/
 def getFVarIdCandidates (fv : FVarId) (name : Name) (lctx : LocalContext) : Array FVarId :=
   #[lctx.find? fv, lctx.findFromUserName? name].reduceOption.map (·.fvarId)
 

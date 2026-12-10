@@ -90,9 +90,11 @@ theorem regularizedHGFunCoeff_eq_zero_left (ha : -(m : ℂ) ∈ a := by grind)
     (hm : m < n := by grind) :
   C a b n = 0 := by grind
 
-/-- Recursion formula for the coefficients of the hypergeometric series.
+/--
+Recursion formula for the coefficients of the hypergeometric series.
 
-This is mainly used to calculate the convergence radius. -/
+This is mainly used to calculate the convergence radius.
+-/
 theorem regularizedHGFunCoeff_add_one (hb : ∀ k ∈ b, k ≠ -n) :
     C a b (n + 1) = C a b n *
       ((a.map (· + (n : ℂ))).prod / ((b.map (· + (n : ℂ))).prod  * (n + 1))) := calc
@@ -112,9 +114,11 @@ theorem regularizedHGFunCoeff_add_one (hb : ∀ k ∈ b, k ≠ -n) :
     simp_rw [div_mul_div_comm, Multiset.prod_map_mul]
     ring
 
-/-- Recursion formula for the coefficients of the hypergeometric series.
+/--
+Recursion formula for the coefficients of the hypergeometric series.
 
-This is mainly used to calculate the convergence radius. -/
+This is mainly used to calculate the convergence radius.
+-/
 theorem regularizedHGFunCoeff_add_one_div_self (h : C a b n ≠ 0) :
     C a b (n + 1) / C a b n =
       (a.map (· + (n : ℂ))).prod / ((b.map (· + (n : ℂ))).prod * (n + 1)) := by

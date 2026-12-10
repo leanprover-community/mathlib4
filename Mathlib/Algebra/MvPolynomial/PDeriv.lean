@@ -25,18 +25,18 @@ It is based purely on the polynomial exponents and coefficients.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommRing R]` (the coefficients)
+* `R : Type*` `[CommRing R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
