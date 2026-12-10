@@ -42,6 +42,7 @@ but add these assumptions later as needed. (Quite a few results still do not req
   a shortcut for `HasGroupoid M (contDiffGroupoid n I)`.
 
 We define a few constructions of smooth manifolds:
+
 * every empty type is a smooth manifold
 * `IsManifold.of_discreteTopology`: a discrete space is a smooth manifold
   (over the trivial model with corners on the trivial space)
@@ -49,6 +50,7 @@ We define a few constructions of smooth manifolds:
 * the disjoint union of two manifolds (over the same charted space)
 
 As specific examples of models with corners, we define (in `Geometry.Manifold.Instances.Real`)
+
 * `modelWithCornersSelf n :
   ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace n)` for the model space used to
   define `n`-dimensional real manifolds without boundary
@@ -396,7 +398,6 @@ theorem isClosedEmbedding : IsClosedEmbedding I :=
 theorem isClosed_range : IsClosed (range I) :=
   I.isClosedEmbedding.isClosed_range
 
-
 theorem range_eq_closure_interior : range I = closure (interior (range I)) :=
   Subset.antisymm I.range_subset_closure_interior I.isClosed_range.closure_interior_subset
 
@@ -622,7 +623,6 @@ end Boundaryless
 section contDiffGroupoid
 
 /-! ### `C^n` functions on models with corners -/
-
 
 variable {m n : ℕ∞ω} {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]

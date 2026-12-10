@@ -183,8 +183,8 @@ theorem eq_of_infinite_eval_eq (p q : R[X]) (h : Set.Infinite { x | eval x p = e
   simpa only [IsRoot, eval_sub, sub_eq_zero]
 
 /-- Non-constant polynomials have finite fibres, provided the coefficients are a domain. -/
-lemma tendstoCofinite_of_natDegree_ne_zero {R : Type} [CommRing R] [IsDomain R] (p : R[X])
-    (hp : p.natDegree ≠ 0) : Filter.TendstoCofinite p.eval := by
+lemma tendstoCofinite_of_natDegree_ne_zero (p : R[X]) (hp : p.natDegree ≠ 0) :
+    Filter.TendstoCofinite p.eval := by
   rw [Filter.tendstoCofinite_iff_finite_preimage_singleton]
   intro x
   by_contra! hx
@@ -296,7 +296,7 @@ theorem roots_list_prod (L : List R[X]) :
 
 theorem roots_multiset_prod (m : Multiset R[X]) : (0 : R[X]) ∉ m → m.prod.roots = m.bind roots := by
   rcases m with ⟨L⟩
-  simpa only [Multiset.prod_coe, quot_mk_to_coe''] using! roots_list_prod L
+  simpa only [Multiset.prod_coe, quot_mk_to_coe'] using! roots_list_prod L
 
 theorem roots_prod {ι : Type*} (f : ι → R[X]) (s : Finset ι) :
     s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => roots (f i) := by

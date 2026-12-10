@@ -28,7 +28,6 @@ the functor associating to each `Y` the cocones over `K` with cone point `G.obj 
 
 @[expose] public section
 
-
 open Opposite
 
 namespace CategoryTheory
@@ -123,7 +122,6 @@ noncomputable instance (priority := 100)
         { lifts := fun c _ =>
             { liftedCocone := mapCoconeInv H c
               validLift := mapCoconeMapCoconeInv H c } } }
-
 
 -- verify the preserve_colimits instance works as expected:
 noncomputable example (E : C ⥤ D) [E.IsEquivalence] (c : Cocone K) (h : IsColimit c) :
@@ -232,7 +230,6 @@ noncomputable instance (priority := 100)
             { liftedCone := mapConeInv H c
               validLift := mapConeMapConeInv H c } } }
 
-
 -- verify the preserve_limits instance works as expected:
 noncomputable example (E : D ⥤ C) [E.IsEquivalence] (c : Cone K) (h : IsLimit c) :
     IsLimit (E.mapCone c) :=
@@ -303,8 +300,6 @@ variable {C : Type u₁} [Category.{v₀} C] {D : Type u₂} [Category.{v₀} D]
 
 attribute [local simp] homEquiv_unit homEquiv_counit
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 -- Note: this is natural in K, but we do not yet have the tools to formulate that.
 /-- When `F ⊣ G`,
 the functor associating to each `Y` the cocones over `K ⋙ F` with cone point `Y`
@@ -317,8 +312,6 @@ def coconesIso {J : Type u} [Category.{v} J] {K : J ⥤ C} :
     { hom := ↾(coconesIsoComponentHom adj Y)
       inv := ↾(coconesIsoComponentInv adj Y) }
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 -- Note: this is natural in K, but we do not yet have the tools to formulate that.
 /-- When `F ⊣ G`,
 the functor associating to each `X` the cones over `K` with cone point `F.op.obj X`

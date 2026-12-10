@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Kaehler.JacobiZariski
 # The differential module and étale algebras
 
 ## Main results
+
 - `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`:
   The canonical isomorphism `T ⊗[S] Ω[S⁄R] ≃ₗ[T] Ω[T⁄R]` for `T` a formally étale `S`-algebra.
 - `Algebra.tensorH1CotangentOfIsLocalization`:
@@ -161,7 +162,7 @@ def tensorCotangentInvFun
     obtain rfl : (e x).val = a := congr($(hx).val)
     obtain ⟨y, rfl⟩ := e.surjective b
     simp only [AddMonoidHom.mem_ker, AddMonoidHom.coe_ofClass, map_smul,
-      LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.symm_apply_apply, f']
     clear hx ha
     induction x with
@@ -311,10 +312,11 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
       Extension.equivH1CotangentOfFormallySmooth _
   · exact RingHom.formallyEtale_algebraMap.mpr
       (FormallyEtale.of_isLocalization (M := M') (Rₘ := Localization M'))
-  · let F : P.ker →ₗ[P.Ring] RingHom.ker fQ := f.mapKer rfl
+  · let F : P.ker →ₗ[P.Ring] RingHom.ker (fQ : Localization M' →+* T) := f.mapKer rfl
     refine (isLocalizedModule_iff_isBaseChange M' (Localization M') F).mp ?_
     have : (LinearMap.ker <| Algebra.linearMap P.Ring S).localized' (Localization M') M'
-        (Algebra.linearMap P.Ring (Localization M')) = RingHom.ker fQ := by
+        (Algebra.linearMap P.Ring (Localization M')) =
+          RingHom.ker (fQ : Localization M' →+* T) := by
       rw [LinearMap.localized'_ker_eq_ker_localizedMap (Localization M') M'
         (Algebra.linearMap P.Ring (Localization M'))
         (f' := (IsScalarTower.toAlgHom P.Ring S T).toLinearMap)]
@@ -343,7 +345,7 @@ lemma tensorH1CotangentOfIsLocalization_toLinearMap
       (Algebra.H1Cotangent.map R R S T).liftBaseChange T := by
   ext x : 3
   simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, LinearMap.liftBaseChange_tmul, one_smul]
+    LinearEquiv.coe_toLinearMap, LinearMap.liftBaseChange_tmul, one_smul]
   simp only [tensorH1CotangentOfIsLocalization,
     Extension.tensorH1CotangentOfFormallyEtale,
     LinearEquiv.ofBijective_apply, LinearMap.liftBaseChange_tmul, one_smul,

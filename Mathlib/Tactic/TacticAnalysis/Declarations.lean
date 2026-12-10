@@ -109,7 +109,6 @@ def terminalReplacement (oldTacticName newTacticName : String) (oldTacticKind : 
         return none
     }
 
-
 /-- Convert a term syntax to a grindParam syntax (wrapping in grindLemma).
 If the term is a simple identifier (like `pi_pos`), wrap it in an explicit application
 `(id pi_pos)` so grind treats it as a term rather than an e-matching theorem. -/
@@ -483,6 +482,7 @@ def Mathlib.TacticAnalysis.tryAtEachStepFromStrings
 /-- Run a custom tactic at each proof step, configured via environment variables.
 
 Reads from environment variables:
+
 - `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
 - `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
 
