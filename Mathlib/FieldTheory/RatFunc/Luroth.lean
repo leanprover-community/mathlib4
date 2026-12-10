@@ -350,7 +350,7 @@ lemma Q₀_mul_Φ (h : E ≠ ⊥) :
     Polynomial.map_sub, Polynomial.map_mul, map_C, RingHom.coe_comp, Function.comp_apply,
     IntermediateField.algebraMap_apply, Polynomial.map_map, Polynomial.map_map, mul_sub,
     ← mul_assoc, ← map_mul, (inclusion adjoin_generator_le).algebraMap_toAlgebra,
-    AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_inclusion, coe_algebraMap]
+    AlgHom.coe_toRingHom, coe_inclusion, coe_algebraMap]
   conv => enter [1, 2, 1, 2, 2]; rw [← num_div_denom (generator E)]
   rw [mul_div_cancel₀ _ (algebraMap_ne_zero (generator E).denom_ne_zero), Polynomial.map_sub,
     Polynomial.map_mul, Polynomial.map_mul, map_C, map_C, Polynomial.map_map, Polynomial.map_map]

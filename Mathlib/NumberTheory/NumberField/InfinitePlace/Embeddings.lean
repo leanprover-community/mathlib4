@@ -179,7 +179,7 @@ theorem lift_comp_algebraMap [Algebra k K] [Algebra.IsAlgebraic k K] (φ : k →
     (lift K φ).comp (algebraMap k K) = φ := by
   unfold lift
   let := φ.toAlgebra
-  rw [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap_of_tower, RingHom.algebraMap_toAlgebra']
+  rw [AlgHom.comp_algebraMap_of_tower, RingHom.algebraMap_toAlgebra']
 
 @[simp]
 theorem lift_algebraMap_apply [Algebra k K] [Algebra.IsAlgebraic k K] (φ : k →+* ℂ) (x : k) :
@@ -237,12 +237,12 @@ lemma IsReal.comp (f : k →+* K) {φ : K →+* ℂ} (hφ : IsReal φ) :
     IsReal (φ.comp f) := by ext1 x; simpa using congr($hφ (f x))
 
 lemma isReal_comp_iff {f : k ≃+* K} {φ : K →+* ℂ} :
-    IsReal (φ.comp (f : k →+* K)) ↔ IsReal φ :=
+    IsReal (φ.comp f.toRingHom) ↔ IsReal φ :=
   ⟨fun H ↦ by convert H.comp f.symm.toRingHom; ext1; simp, IsReal.comp _⟩
 
 lemma exists_comp_symm_eq_of_comp_eq [Algebra k K] [IsGalois k K] (φ ψ : K →+* ℂ)
     (h : φ.comp (algebraMap k K) = ψ.comp (algebraMap k K)) :
-    ∃ σ : Gal(K/k), φ.comp σ.symm = ψ := by
+    ∃ σ : Gal(K/k), φ.comp σ.symm.toRingHom = ψ := by
   let := (φ.comp (algebraMap k K)).toAlgebra
   let := φ.toAlgebra
   have : IsScalarTower k K ℂ := IsScalarTower.of_algebraMap_eq' rfl
@@ -256,7 +256,7 @@ variable [Algebra k K] (φ : K →+* ℂ) (σ : Gal(K/k))
 /--
 `IsConj φ σ` states that `σ : Gal(K/k)` is the conjugation under the embedding `φ : K →+* ℂ`.
 -/
-def IsConj : Prop := conjugate φ = φ.comp σ
+def IsConj : Prop := conjugate φ = φ.comp σ.toRingHom
 
 variable {φ σ}
 
@@ -293,7 +293,7 @@ lemma isConj_apply_apply (hσ : IsConj φ σ) (x : K) :
   simp [← φ.injective.eq_iff, hσ.eq]
 
 theorem IsConj.comp (hσ : IsConj φ σ) (ν : Gal(K/k)) :
-    IsConj (φ.comp ν) (ν⁻¹ * σ * ν) := by
+    IsConj (φ.comp ν.toRingHom) (ν⁻¹ * σ * ν) := by
   ext
   simpa [← AlgEquiv.mul_apply, ← mul_assoc] using! congr($hσ _)
 

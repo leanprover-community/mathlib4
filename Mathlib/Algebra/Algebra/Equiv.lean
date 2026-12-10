@@ -382,6 +382,12 @@ theorem symm_toRingEquiv : (e.symm : A₂ ≃+* A₁) = (e : A₁ ≃+* A₂).sy
   rfl
 
 @[simp]
+theorem toRingHom_symm_toRingEquiv {R A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁]
+    [NonAssocSemiring A₂] [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
+    e.toRingEquiv.symm.toRingHom = e.symm.toRingHom :=
+  rfl
+
+@[simp]
 theorem symm_toAddEquiv : (e.symm : A₂ ≃+ A₁) = (e : A₁ ≃+ A₂).symm :=
   rfl
 

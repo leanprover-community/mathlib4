@@ -39,7 +39,7 @@ lemma not_quasiFiniteAt (P : Ideal R[X]) [P.IsPrime] : ¬ Algebra.QuasiFiniteAt 
 
 lemma map_under_lt_comap_of_weaklyQuasiFiniteAt
     (f : R[X] →ₐ[R] S) (P : Ideal S) [P.IsPrime] [Algebra.WeaklyQuasiFiniteAt R P] :
-    (P.under R).map C < P.comap (f : R[X] →+* S) := by
+    (P.under R).map C < P.comap f.toRingHom := by
   algebraize [f.toRingHom]
   refine lt_of_le_of_ne (Ideal.map_le_iff_le_comap.mpr ?_) fun e ↦ ?_
   · rw [Ideal.comap_comap, ← algebraMap_eq, f.comp_algebraMap]
@@ -59,17 +59,17 @@ lemma map_under_lt_comap_of_weaklyQuasiFiniteAt
 
 lemma map_under_lt_comap_of_quasiFiniteAt
     (f : R[X] →ₐ[R] S) (P : Ideal S) [P.IsPrime] [Algebra.QuasiFiniteAt R P] :
-    (P.under R).map C < P.comap (f : R[X] →+* S) :=
+    (P.under R).map C < P.comap f.toRingHom :=
   map_under_lt_comap_of_weaklyQuasiFiniteAt f P
 
 lemma not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt
     (f : R[X] →ₐ[R] S) (hf : Function.Surjective f)
     (P : Ideal S) [P.IsPrime] [Algebra.WeaklyQuasiFiniteAt R P] :
-    ¬ RingHom.ker (f : R[X] →+* S) ≤ (P.under R).map C := by
+    ¬ f.toRingHom.ker ≤ (P.under R).map C := by
   intro H
   algebraize [f.toRingHom]
   let p := P.under R
-  have H' : (RingHom.ker (f : R[X] →+* S)).map (mapRingHom (algebraMap R p.ResidueField)) = ⊥ := by
+  have H' : f.toRingHom.ker.map (mapRingHom (algebraMap R p.ResidueField)) = ⊥ := by
     rw [← le_bot_iff, Ideal.map_le_iff_le_comap]
     intro x hx
     simpa [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, Ideal.mem_map_C_iff, p] using H hx
@@ -90,7 +90,7 @@ For usability, we replace `I` by the kernel of a surjective map `R[X] →ₐ[R] 
 lemma not_ker_le_map_C_of_surjective_of_quasiFiniteAt
     (f : R[X] →ₐ[R] S) (hf : Function.Surjective f)
     (P : Ideal S) [P.IsPrime] [Algebra.QuasiFiniteAt R P] :
-    ¬ RingHom.ker (f : R[X] →+* S) ≤ (P.under R).map C :=
+    ¬ f.toRingHom.ker ≤ (P.under R).map C :=
   not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt f hf P
 
 end Polynomial

@@ -81,9 +81,10 @@ lemma trace_quotient_eq_trace_localization_quotient (x) :
     (equivQuotientMapMaximalIdeal S p Rₚ Sₚ)]
   · congr
   · ext x
-    simp only [AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp, RingHom.coe_coe,
+    simp only [AlgEquiv.toRingHom_toRingEquiv, RingHom.coe_comp, AlgEquiv.coe_toRingHom,
       Function.comp_apply, equivQuotMaximalIdeal_apply_mk,
-      Ideal.Quotient.algebraMap_quotient_map_quotient, equivQuotientMapMaximalIdeal_apply_mk]
+      Ideal.Quotient.algebraMap_quotient_map_quotient, RingEquiv.coe_toRingHom,
+      equivQuotientMapMaximalIdeal_apply_mk]
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
       Ideal.Quotient.mk_algebraMap]
 
