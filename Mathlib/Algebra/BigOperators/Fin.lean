@@ -96,17 +96,6 @@ theorem prod_univ_fun_getElem (l : List ι) (f : ι → M) :
     ∏ i : Fin l.length, f l[i.val] = (l.map f).prod := by
   simp [Finset.prod_eq_multiset_prod]
 
-/-- The product over all the rotations of `l` of the entries in a fixed position is the product
-of `l`. -/
-@[to_additive /-- The sum over all the rotations of `l` of the entries in a fixed position is the
-sum of `l`. -/]
-theorem prod_univ_getElem_rotate (l : List M) (x : Fin l.length) :
-    ∏ i : Fin l.length, (l.rotate i)[x.val] = l.prod := by
-  have : NeZero l.length := Fin.neZero x
-  rw [← prod_univ_getElem l]
-  refine Fintype.prod_bijective (x + ·) (add_right_injective x).bijective_of_finite _ _ fun _ ↦ ?_
-  simp [Fin.val_add, List.getElem_rotate]
-
 @[to_additive (attr := simp)]
 theorem prod_cons (x : M) (f : Fin n → M) :
     (∏ i : Fin n.succ, (cons x f : Fin n.succ → M) i) = x * ∏ i : Fin n, f i := by
@@ -760,6 +749,16 @@ theorem prod_take_ofFn {n : ℕ} (f : Fin n → M) (i : ℕ) :
 @[to_additive]
 theorem prod_ofFn {n : ℕ} {f : Fin n → M} : (ofFn f).prod = ∏ i, f i :=
   Fin.prod_ofFn f
+
+/-- The product, over all the rotations of `l`, of the entry at position `x` is the product
+of `l`. -/
+@[to_additive /-- The sum, over all the rotations of `l`, of the entry at position `x` is the
+sum of `l`. -/]
+theorem prod_getElem_rotate (l : List M) (x : Fin l.length) :
+    ∏ i : Fin l.length, (l.rotate i)[x] = l.prod := by
+  rw [← Fin.prod_univ_getElem l]
+  refine Fintype.prod_bijective (x + ·) (add_right_injective x).bijective_of_finite _ _ fun _ ↦ ?_
+  simp [Fin.val_add]
 
 end CommMonoid
 
