@@ -27,13 +27,11 @@ connection is a `C^n` connection.
 
 * `CovariantDerivative.IsLeviCivitaConnection`: a covariant derivative `∇` on `(M, g)` is a
   Levi-Civita connection if and only if it is both torsion-free and compatible with `g`
-
 * `CovariantDerivative.IsLeviCivitaConnection.apply_eq`: the **Koszul formula**, expressing the term
   `⟨∇ X Y, Z⟩` for all differentiable vector fields `X`, `Y` and `Z`, without reference to `∇`.
 
 * `CovariantDerivative.IsLeviCivitaConnection.uniqueness`: a Levi-Civita connection on `(M, g)` is
   uniquely determined on differentiable vector fields
-
 * `CovariantDerivative.leviCivitaConnection`: a choice of Levi-Civita connection on the tangent
   bundle `TM` of a Riemannian manifold `(M, g)`: this is unique up to the value on
   non-differentiable vector fields.
@@ -248,10 +246,12 @@ public lemma IsLeviCivitaConnection.apply_eq_extend
   simp_rw [h.apply_eq _ (mdifferentiableAt_extend _ _ X₀) hY hZ]
   simp
 
-/-- The Levi-Civita connection on `(M, g)` is uniquely determined on differentiable vector fields.
+/--
+The Levi-Civita connection on `(M, g)` is uniquely determined on differentiable vector fields.
 
 Note that the differentiability hypothesis on `Y` is required, since `CovariantDerivative` objects
-are unconstrained in their behaviour on non-differentiable vector fields. -/
+are unconstrained in their behaviour on non-differentiable vector fields.
+-/
 public theorem IsLeviCivitaConnection.uniqueness
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hY : MDiffAt (T% Y) x) (X₀ : TangentSpace% x) :

@@ -430,7 +430,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
           simp only [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
-        apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
+        gcongr
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp only [u, Nat.cast_lt]
         · simp only [u, one_div]

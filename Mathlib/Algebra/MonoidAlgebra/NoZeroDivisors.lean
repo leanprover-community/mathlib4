@@ -54,7 +54,7 @@ The conditions on `A` imposed in `NoZeroDivisors.of_left_ordered` are sometimes 
 The conditions on `A` imposed in `NoZeroDivisors.of_right_ordered` are sometimes referred to as
 `right-ordered`.
 
-These conditions are sufficient, but not necessary.  As mentioned above, *Kaplansky's Conjecture*
+These conditions are sufficient, but not necessary.  As mentioned above, _Kaplansky's Conjecture_
 asserts that `A` being torsion-free may be enough.
 -/
 

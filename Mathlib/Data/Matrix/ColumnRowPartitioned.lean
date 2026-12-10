@@ -270,7 +270,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Multiplication of a matrix by its inverse is commutative.
+/--
+Multiplication of a matrix by its inverse is commutative.
 This is the column and row partitioned matrix form of `Matrix.mul_eq_one_comm`.
 
 The condition `e : n ≃ n₁ ⊕ n₂` states that `fromCols A₁ A₂` and `fromRows B₁ B₂` are "square".

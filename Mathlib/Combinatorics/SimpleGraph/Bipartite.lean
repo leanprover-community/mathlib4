@@ -28,7 +28,6 @@ This file proves results about bipartite simple graphs, including several double
 
 * `SimpleGraph.IsBipartite`: Predicate for a simple graph to be bipartite.
   `G.IsBipartite` is defined as an abbreviation for `G.Colorable 2`.
-
 * `SimpleGraph.isBipartite_iff_exists_isBipartiteWith` is the proof that `G.IsBipartite` iff
   `G.IsBipartiteWith s t`.
 
@@ -50,7 +49,6 @@ This file proves results about bipartite simple graphs, including several double
 
 * `SimpleGraph.between`; the simple graph `G.between s t` is the subgraph of `G` containing edges
   that connect a vertex in the set `s` to a vertex in the set `t`.
-
 * `SimpleGraph.bipartiteDoubleCover`; the simple graph `G.bipartiteDoubleCover` has two vertices
   `inl v` and `inr v` for each vertex `v` in `G` such that `inl v` (`inr v`) is adjacent to `inr w`
   (`inl w`) iff `v` is adjacent to `w` in `G`.
@@ -229,10 +227,12 @@ theorem isBipartiteWith_degree_le' (h : G.IsBipartiteWith s t) (hw : w ∈ t) : 
 
 end
 
-/-- If `G.IsBipartiteWith s t`, then the sum of the degrees of vertices in `s` is equal to the sum
+/--
+If `G.IsBipartiteWith s t`, then the sum of the degrees of vertices in `s` is equal to the sum
 of the degrees of vertices in `t`.
 
-See `Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow`. -/
+See `Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow`.
+-/
 theorem isBipartiteWith_sum_degrees_eq [G.LocallyFinite] (h : G.IsBipartiteWith s t) :
     ∑ v ∈ s, G.degree v = ∑ w ∈ t, G.degree w := by
   classical
@@ -261,10 +261,12 @@ lemma isBipartiteWith_sum_degrees_eq_twice_card_edges [DecidableEq V] (h : G.IsB
   intro v _ hv
   rwa [Set.mem_toFinset, ← degree_eq_zero_iff_notMem_support] at hv
 
-/-- The degree-sum formula for bipartite graphs, summing over the "left" part.
+/--
+The degree-sum formula for bipartite graphs, summing over the "left" part.
 
 See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version, and
-`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges'` for the version from the "right". -/
+`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges'` for the version from the "right".
+-/
 theorem isBipartiteWith_sum_degrees_eq_card_edges (h : G.IsBipartiteWith s t) :
     ∑ v ∈ s, G.degree v = #G.edgeFinset := by
   classical
@@ -272,10 +274,12 @@ theorem isBipartiteWith_sum_degrees_eq_card_edges (h : G.IsBipartiteWith s t) :
     sum_union (disjoint_coe.mp h.disjoint), two_mul, add_right_inj]
   exact isBipartiteWith_sum_degrees_eq h
 
-/-- The degree-sum formula for bipartite graphs, summing over the "right" part.
+/--
+The degree-sum formula for bipartite graphs, summing over the "right" part.
 
 See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version, and
-`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges` for the version from the "left". -/
+`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges` for the version from the "left".
+-/
 theorem isBipartiteWith_sum_degrees_eq_card_edges' (h : G.IsBipartiteWith s t) :
     ∑ v ∈ t, G.degree v = #G.edgeFinset := isBipartiteWith_sum_degrees_eq_card_edges h.symm
 
