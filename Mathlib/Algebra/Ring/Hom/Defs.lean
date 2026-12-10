@@ -6,7 +6,6 @@ Authors: Amelia Livingston, Jireh Loreaux
 module
 
 public import Mathlib.Algebra.GroupWithZero.Hom
-public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Algebra.Ring.Basic
 
 /-!
@@ -347,6 +346,11 @@ variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β} [RingHomClass F α 
 
 /-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual
 `RingHom`. This is declared as the default coercion from `F` to `α →+* β`. -/
+/- TODO: We are currently explicitly using `RingHomClass.toRingHom` instead of the coercion notation
+in a few places because the later requires double annotations of the form
+`((f : α →ₐ[R] β) : α →+* β)`. When changing the coercion to use `Foo.toRingHom`, these have to be
+fixed as well.
+-/
 @[coe]
 def RingHomClass.toRingHom (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
@@ -401,6 +405,16 @@ theorem coe_coe {F : Type*} [FunLike F α β] [RingHomClass F α β] (f : F) :
     ((f : α →+* β) : α → β) = f :=
   rfl
 
+attribute [coe] RingHom.toMonoidWithZeroHom
+
+instance : Coe (α →+* β) (α →*₀ β) :=
+  ⟨RingHom.toMonoidWithZeroHom⟩
+
+@[simp, nolint simpNF] -- `nolint` needed while we have `toMonoidHom_eq_coe`
+theorem coe_toMonoidWithZeroHom (f : α →+* β) : ⇑(f : α →*₀ β) = f := rfl
+
+@[deprecated (since := "2026-09-15")] alias toMonoidWithZeroHom_eq_coe := coe_toMonoidWithZeroHom
+
 attribute [coe] RingHom.toMonoidHom
 
 instance coeToMonoidHom : Coe (α →+* β) (α →* β) :=
@@ -410,8 +424,8 @@ instance coeToMonoidHom : Coe (α →+* β) (α →* β) :=
 theorem toMonoidHom_eq_coe (f : α →+* β) : f.toMonoidHom = f :=
   rfl
 
-theorem toMonoidWithZeroHom_eq_coe (f : α →+* β) : (f.toMonoidWithZeroHom : α → β) = f := by
-  rfl
+@[simp]
+protected theorem coe_toMonoidHom (f : α →+* β) : ⇑f.toMonoidHom = f := rfl
 
 @[simp]
 theorem toMonoidHom_mk (f : α →* β) (h₁ h₂) : ((⟨f, h₁, h₂⟩ : α →+* β) : α →* β) = f :=
@@ -466,6 +480,9 @@ theorem ext ⦃f g : α →+* β⦄ : (∀ x, f x = g x) → f = g :=
 @[simp]
 theorem mk_coe (f : α →+* β) (h₁ h₂ h₃ h₄) : RingHom.mk ⟨⟨f, h₁⟩, h₂⟩ h₃ h₄ = f :=
   ext fun _ => rfl
+
+theorem toMonoidWithZeroHom_injective : Injective (fun f : α →+* β => (f : α →*₀ β)) := fun _ _ h =>
+  ext <| DFunLike.congr_fun (F := α →*₀ β) h
 
 theorem toAddMonoidHom_injective : Injective (fun f : α →+* β => (f : α →+ β)) := fun _ _ h =>
   ext <| DFunLike.congr_fun (F := α →+ β) h

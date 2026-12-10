@@ -6,7 +6,11 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Basic.Sign.Defs
+public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Order.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topology on `SignType`
@@ -57,5 +61,11 @@ theorem ContinuousOn.sign {β : Type*} [TopologicalSpace β] {f : β → α} {s 
   refine (continuousOn_of_forall_continuousAt fun y hy => ?_).comp' hf (Set.mapsTo_image _ _)
   obtain ⟨x, hx, rfl⟩ := hy
   exact continuousAt_sign_of_ne_zero (h0 x hx)
+
+theorem IsPreconnected.sign_eq_of_continuousOn {X : Type*} [TopologicalSpace X] {f : X → α}
+    {s : Set X} (hs : IsPreconnected s) (hf : ContinuousOn f s) (h0 : ∀ x ∈ s, f x ≠ 0) {x y : X}
+    (hx : x ∈ s) (hy : y ∈ s) : SignType.sign (f x) = SignType.sign (f y) :=
+  hs.constant (f := SignType.sign ∘ f)
+    (fun z hz => (continuousAt_sign_of_ne_zero (h0 z hz)).comp_continuousWithinAt (hf z hz)) hx hy
 
 end LinearOrder

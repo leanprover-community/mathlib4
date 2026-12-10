@@ -5,8 +5,9 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Fintype.EquivFin
+
+import Mathlib.Data.Finset.Union
 
 /-!
 # Pigeonhole principles in finite types
@@ -14,6 +15,7 @@ public import Mathlib.Data.Fintype.EquivFin
 ## Main declarations
 
 We provide the following versions of the pigeonholes principle.
+
 * `Fintype.exists_ne_map_eq_of_card_lt` and `isEmpty_of_card_lt`: Finitely many pigeons and
   pigeonholes. Weak formulation.
 * `Finite.exists_ne_map_eq_of_infinite`: Infinitely many pigeons in finitely many pigeonholes.

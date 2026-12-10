@@ -34,7 +34,6 @@ abbrev mathlibOnlyLinters : Array LeanOption := #[
   ⟨`linter.style.header, true⟩,
   ⟨`linter.checkInitImports, true⟩,
   ⟨`linter.allScriptsDocumented, true⟩,
-  ⟨`linter.pythonStyle, true⟩,
   ⟨`linter.style.longFile, .ofNat 1500⟩,
   -- ⟨`linter.nightlyRegressionSet, true⟩,
   -- `latest_import.yml` uses this comment: if you edit it, make sure that the workflow still works
@@ -46,6 +45,8 @@ abbrev mathlibLeanOptions := #[
     ⟨`pp.unicode.fun, true⟩, -- pretty-prints `fun a ↦ b`
     ⟨`autoImplicit, false⟩,
     ⟨`maxSynthPendingDepth, .ofNat 3⟩,
+    ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
+    ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 
@@ -67,6 +68,7 @@ package mathlib where
   platformIndependent := true
   -- Mathlib currently expects artifacts to be in the build directory.
   restoreAllArtifacts := true
+  requiresModuleSystem := true
   -- These are additional settings which do not affect the lake hash,
   -- so they can be enabled in CI and disabled locally or vice versa.
   -- Warning: Do not put any options here that actually change the olean files,
@@ -82,14 +84,18 @@ lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
 
--- NB. When adding further libraries, check if they should be excluded from `getLeanLibs` in
--- `scripts/mk_all.lean`.
+-- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
+-- config in `scripts/mk_all.lean`.
 lean_lib Cache where
   globs := #[`Cache.+]
+  -- The `Cache` modules do not use the module system, but they import each other and thus
+  -- the `requiresModuleSystem` package option set above.
+  allowNonModules := true
 
 lean_lib MathlibTest where
   globs := #[`MathlibTest.+]
   leanOptions := mathlibTestOptions
+  allowNonModules := true
 
 lean_lib Archive where
   leanOptions := mathlibLeanOptions
@@ -141,6 +147,11 @@ target cacheDeps pkg : Unit := do
 lean_exe cache where
   root := `Cache.Main
   needs := #[cacheDeps]
+  -- Service lookup loads the workspace, which can evaluate Lean lakefiles.
+  supportInterpreter := true
+  -- As for `lean_lib Cache`: the root does not use the module system either, and the
+  -- executable's configuration does not inherit the library's.
+  allowNonModules := true
 
 /-- `lake exe cache-test` runs the cache tool's unit tests (container URL
 construction, per-repo trust-ordered allowlist, `--cache-from` parsing).
@@ -157,19 +168,17 @@ lean_exe «check-yaml» where
 lean_exe mk_all where
   srcDir := "scripts"
   supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
 
 /-- `lake exe lint-style` runs text-based style linters. -/
 lean_exe «lint-style» where
   srcDir := "scripts"
   supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
+  -- TODO: modulise this script, so remove the need for this option
+  allowNonModules := true
 
 /-- `lake exe check-title-labels` checks if a PR title obeys some basic formatting requirements.
 Currently, these checks are quite lenient, but could be made stricter in the future. -/
-lean_exe «check_title_labels» where
+lean_exe «check-title-labels» where
   srcDir := "scripts"
 
 /-- `lake exe nightly-testing-checklist` reports nightly-testing branch status. -/
@@ -182,6 +191,12 @@ lean_exe mathlib_test_executable where
 /-!
 ## Other configuration
 -/
+
+/-- Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache` resolves this
+service and names it in the mappings, so `lake build` uses the same artifact endpoint. -/
+cache_service «mathlib-lakecache» :=
+  CacheService.downloadService "https://lakecache.mathlib.org/artifacts"
+    "https://lakecache.mathlib.org/revisions"
 
 /--
 When a package depending on Mathlib updates its dependencies,

@@ -5,8 +5,8 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.DFinsupp.Lex
+public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.ToDFinsupp
 
 /-!
@@ -16,7 +16,6 @@ This file defines the lexicographic order on `Finsupp`.
 -/
 
 @[expose] public section
-
 
 variable {α N : Type*}
 
@@ -175,7 +174,6 @@ with the *weak* inequality `≤`.  This is actually necessary: addition on `Lex 
 be monotone, when it is "just" monotone on `N`.
 
 See `Counterexamples/ZeroDivisorsInAddMonoidAlgebras.lean` for a counterexample. -/
-
 
 section Left
 

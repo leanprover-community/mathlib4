@@ -20,6 +20,7 @@ The notation here is deliberately chosen to mimic the notation `∫ x in a..b, f
 
 The bilinear pairing `B` covers the three main variants of
 Stieltjes integration that appear in practice:
+
 * **`f` scalar, `g` vector-valued** (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
 * **`f` vector-valued, `g` scalar** (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
 * **`f` and `g` both real or both complex** (`B = .mul ℝ E`): no dedicated shorthand; use the
@@ -355,7 +356,7 @@ theorem stieltjesIntegral.integral_symm :
     ∫ˢ x in b..a, f x ∂[B; g] = -∫ˢ x in a..b, f x ∂[B; g] := by
   by_cases h_integ : StieltjesIntegrable a b B f g
   · exact (h_integ.hasStieltjesIntegral.symm.unique h_integ.symm.hasStieltjesIntegral).symm
-  have h_integ_symm : ¬ StieltjesIntegrable b a B f g := by contrapose! h_integ; exact h_integ.symm
+  have h_integ_symm : ¬ StieltjesIntegrable b a B f g := by contrapose h_integ; exact h_integ.symm
   simp [stieltjesIntegral, h_integ, h_integ_symm]
 
 theorem hasStieltjesIntegral'_congr (hab : a < b) (hBB' : B = B')

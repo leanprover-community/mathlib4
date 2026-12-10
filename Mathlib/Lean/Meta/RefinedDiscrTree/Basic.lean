@@ -5,12 +5,14 @@ Authors: Jovan Gerbscheid
 -/
 module
 
+public import Lean.Meta.Basic
 public import Mathlib.Init
 
 /-!
 # Basic Definitions for `RefinedDiscrTree`
 
 We define
+
 * `Key`, the discrimination tree key
 * `LazyEntry`, the partial, lazy computation of a sequence of `Key`s
 * `Trie`, a node of the discrimination tree, which is indexed with `Key`s
@@ -18,10 +20,9 @@ We define
 * `RefinedDiscrTree`, the discrimination tree itself.
 -/
 
-@[expose] public section
+public section
 
 namespace Lean.Meta.RefinedDiscrTree
-
 
 /-- Discrimination tree key. -/
 inductive Key where
@@ -250,9 +251,11 @@ abbrev TrieIndex := Nat
 Discrimination tree trie. See `RefinedDiscrTree`.
 
 A `Trie` will normally have exactly one of the following
+
 - nonempty `values`
 - nonempty `stars`, `labelledStars` and/or `children`
 - nonempty `pending`
+
 But defining it as a structure that can have all at the same time turns out to be easier.
 -/
 structure Trie (α : Type) where

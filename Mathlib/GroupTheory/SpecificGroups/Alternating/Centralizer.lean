@@ -169,7 +169,7 @@ theorem count_le_one_of_centralizer_le_alternating
     rw [← hsign_k, h (toCentralizer a ⟨τ, hτ⟩).prop]
   /- to prove that `hsign_k : sign k = -1` below,
   we could prove that it is the product of the transpositions with disjoint supports
-  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.support.card,
+  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.supportFinset.card,
   which are in odd number by `odd_of_centralizer_le_alternatingGroup`,
   but it will be sufficient to observe that `k ^ 2 = 1`
   (which implies that `k.cycleType` is of the form (2,2,…))
@@ -177,7 +177,7 @@ theorem count_le_one_of_centralizer_le_alternating
   have hk_cT : k.val.cycleType = Multiset.replicate k.val.cycleType.card 2 := by
     rw [Multiset.eq_replicate_card, ← pow_prime_eq_one_iff, ← Subgroup.coe_pow,
       ← Subgroup.coe_one, Subtype.coe_inj, hk, ← map_pow]
-    convert! MonoidHom.map_one _
+    convert MonoidHom.map_one _
     rw [← Subtype.coe_inj]
     apply Equiv.swap_mul_self
   rw [sign_of_cycleType, hk_cT]
@@ -185,14 +185,14 @@ theorem count_le_one_of_centralizer_le_alternating
     even_two, Even.mul_left, Even.neg_pow, one_pow, one_mul]
   apply Odd.neg_one_pow
   apply odd_of_centralizer_le_alternatingGroup h
-  have : (k : Perm α).cycleType.card * 2 = (k : Perm α).support.card := by
+  have : (k : Perm α).cycleType.card * 2 = (k : Perm α).supportFinset.card := by
     rw [← sum_cycleType, hk_cT]
     simp
-  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).support.card := by
+  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).supportFinset.card := by
     rw [← Nat.mul_left_inj (a := 2) (by simp), this]
-    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_support]
+    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_supportFinset]
     have H : (⟨c, hc⟩ : g.cycleFactorsFinset) ≠ ⟨d, hd⟩ := Subtype.coe_ne_coe.mp hm'
-    simp only [τ, support_swap H]
+    simp only [τ, supportFinset_swap H]
     rw [Finset.sum_insert (by simp only [mem_singleton, H, not_false_eq_true]),
       Finset.sum_singleton, hm, mul_two]
   rw [that]
@@ -218,7 +218,7 @@ theorem centralizer_le_alternating_iff :
     Subgroup.centralizer {g} ≤ alternatingGroup α ↔
       (∀ c ∈ g.cycleType, Odd c) ∧ Fintype.card α ≤ g.cycleType.sum + 1 ∧
         ∀ i, g.cycleType.count i ≤ 1 := by
-  rw [IsConcreteLE.le_iff]
+  rw [le_iff_mem_imp_mem]
   constructor
   · intro h
     exact ⟨odd_of_centralizer_le_alternatingGroup h,
@@ -228,12 +228,12 @@ theorem centralizer_le_alternating_iff :
     rw [← kerParam_range_eq_centralizer_of_count_le_one h_count] at hx
     obtain ⟨⟨y, uv⟩, rfl⟩ := MonoidHom.mem_range.mp hx
     rw [mem_alternatingGroup, sign_kerParam_apply_apply (g := g) y uv]
-    convert! mul_one _
+    convert mul_one _
     · apply Finset.prod_eq_one
       rintro ⟨c, hc⟩ _
       obtain ⟨k, hk⟩ := (uv _).prop
       rw [← hk, map_zpow]
-      convert! one_zpow k
+      convert one_zpow k
       rw [IsCycle.sign, Odd.neg_one_pow, neg_neg]
       · apply h_odd
         rw [cycleType_def, Multiset.mem_map]
@@ -242,7 +242,7 @@ theorem centralizer_le_alternating_iff :
         exact hc.left
     · suffices y = 1 by simp [this]
       have := card_fixedPoints g
-      exact card_support_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
+      exact card_supportFinset_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
 
 namespace IsThreeCycle
 

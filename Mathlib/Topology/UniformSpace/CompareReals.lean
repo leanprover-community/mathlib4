@@ -31,6 +31,7 @@ Historical note: mathlib used to define real numbers in an intermediate way, usi
 of uniform spaces but extending multiplication in an ad-hoc way.
 
 TODO:
+
 * Upgrade this isomorphism to a topological ring isomorphism.
 * Do the same comparison for p-adic numbers
 
@@ -53,7 +54,6 @@ real numbers, completion, uniform spaces
 
 @[expose] public section
 
-
 open Set Function Filter CauSeq UniformSpace
 
 /-- The metric space uniform structure on ℚ (which presupposes the existence
@@ -66,7 +66,7 @@ theorem Rat.uniformSpace_eq :
     _root_.abs_sub_comm]
 
 /-- Cauchy reals packaged as a completion of ℚ using the absolute value route. -/
-def rationalCauSeqPkg : @AbstractCompletion ℚ <| (@AbsoluteValue.abs ℚ _).uniformSpace :=
+def rationalCauSeqPkg : @AbstractCompletion ℚ (@AbsoluteValue.abs ℚ _).uniformSpace :=
   @AbstractCompletion.mk
     (space := ℝ)
     (coe := ((↑) : ℚ → ℝ))
@@ -82,7 +82,7 @@ namespace CompareReals
 
 /-- Type wrapper around ℚ to make sure the absolute value uniform space instance is picked up
 instead of the metric space one. We proved in `Rat.uniformSpace_eq` that they are equal,
-but they are not definitionaly equal, so it would confuse the type class system (and probably
+but they are not definitionally equal, so it would confuse the type class system (and probably
 also human readers). -/
 def Q :=
   ℚ deriving CommRing, Inhabited

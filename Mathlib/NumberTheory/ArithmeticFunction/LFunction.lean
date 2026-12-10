@@ -7,8 +7,6 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.Order.Northcott
-public import Mathlib.RingTheory.PowerSeries.Basic
-public import Mathlib.RingTheory.PowerSeries.PiTopology
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
 /-!
@@ -24,6 +22,7 @@ This file constructs L-functions as formal Dirichlet series.
 ## Implementation notes
 
 We take the following route from polynomials to L-functions:
+
 * Starting from a polynomial in `T`, `PowerSeries.invOfUnit` gives the reciporical power series.
 * `ofPowerSeries` gives the local Euler factor as a formal Dirichlet series on powers of `q`.
 * `eulerProduct` gives the L-function as the formal product of these local Euler factors.
@@ -74,7 +73,7 @@ noncomputable def ofPowerSeries (q : ℕ) : PowerSeries R →ₐ[R] ArithmeticFu
     split_ifs with hq
     · by_cases hn : ∃ k, q ^ k = n
       · obtain ⟨a, rfl⟩ := hn
-        simp [(Nat.pow_right_injective hq).extend_apply, one_apply, hq.ne']
+        simp [(Nat.pow_right_injective hq).extend_apply, ArithmeticFunction.one_apply, hq.ne']
       · simp [hn, one_apply_ne (fun H ↦ hn ⟨0, H.symm⟩)]
     · simp
   map_add' f g := by
@@ -88,7 +87,7 @@ noncomputable def ofPowerSeries (q : ℕ) : PowerSeries R →ₐ[R] ArithmeticFu
   map_mul' f g := by
     ext n
     split_ifs with hq
-    · simp_rw [mul_apply, coe_mk]
+    · simp_rw [ArithmeticFunction.mul_apply, coe_mk]
       by_cases hn : ∃ a, q ^ a = n
       · obtain ⟨k, rfl⟩ := hn
         rw [(Nat.pow_right_injective hq).extend_apply]
@@ -125,8 +124,8 @@ noncomputable def ofPowerSeries (q : ℕ) : PowerSeries R →ₐ[R] ArithmeticFu
     · simp only [Algebra.algebraMap_eq_smul_one, coe_mk]
       by_cases hn : ∃ k, q ^ k = n
       · obtain ⟨k, rfl⟩ := hn
-        simp [(Nat.pow_right_injective hq).extend_apply, one_apply, hq.ne']
-      · rw [Function.extend_apply' _ _ _ hn, Pi.zero_apply, smul_map, one_apply_ne, smul_zero]
+        simp [(Nat.pow_right_injective hq).extend_apply, ArithmeticFunction.one_apply, hq.ne']
+      · rw [Function.extend_apply' _ _ _ hn, Pi.zero_apply, smul_apply, one_apply_ne, smul_zero]
         contrapose hn
         exact ⟨0, by simp [hn]⟩
     · simp
@@ -169,14 +168,14 @@ theorem ofPowerSeries_pow (q : ℕ) {k : ℕ} (hk : k ≠ 0) (f : PowerSeries R)
       rw [ofPowerSeries_apply_pow hq, PowerSeries.coeff_subst_X_pow hk]
       split_ifs with hn
       · obtain ⟨j, rfl⟩ := hn
-        rw [pow_mul, ofPowerSeries_apply_pow (one_lt_pow' hq hk)]
+        rw [pow_mul, ofPowerSeries_apply_pow (one_lt_pow hq hk)]
         simp [hk]
-      · rw [ofPowerSeries_apply (one_lt_pow' hq hk), Function.extend_apply', Pi.zero_apply]
+      · rw [ofPowerSeries_apply (one_lt_pow hq hk), Function.extend_apply', Pi.zero_apply]
         simp_rw [← pow_mul, Nat.pow_right_inj hq, eq_comm, ← dvd_def]
         exact hn
-    · rwa [ofPowerSeries_apply hq, ofPowerSeries_apply (one_lt_pow' hq hk),
+    · rwa [ofPowerSeries_apply hq, ofPowerSeries_apply (one_lt_pow hq hk),
         Function.extend_apply', Function.extend_apply']
-      contrapose! hn
+      contrapose hn
       obtain ⟨i, rfl⟩ := hn
       exact ⟨k * i, pow_mul q k i⟩
   · simp [ofPowerSeries, hq, hk]
@@ -202,14 +201,14 @@ theorem isMultiplicative_ofPowerSeries_of_isPrimePow
     · simp_rw [ofPowerSeries_apply hp.one_lt]
       rw [Function.extend_apply', Function.extend_apply' _ _ _ hn,
         Pi.zero_apply, Pi.zero_apply, mul_zero]
-      contrapose! hn
+      contrapose hn
       obtain ⟨j, hj⟩ := hn
       obtain ⟨v, -, rfl⟩ := (Nat.dvd_prime_pow hp).mp (Dvd.intro_left _ hj.symm)
       exact ⟨v, rfl⟩
   · simp_rw [ofPowerSeries_apply hp.one_lt]
     rw [Function.extend_apply', Function.extend_apply' _ _ _ hm,
       Pi.zero_apply, Pi.zero_apply, zero_mul]
-    contrapose! hm
+    contrapose hm
     obtain ⟨i, hi⟩ := hm
     obtain ⟨j, -, rfl⟩ := (Nat.dvd_prime_pow hp).mp ⟨n, hi⟩
     exact ⟨j, rfl⟩
@@ -292,7 +291,7 @@ theorem tendsTo_eulerProduct_of_tendsTo (f : ι → ArithmeticFunction R)
     rw [Finset.mem_sdiff, Set.Finite.mem_toFinset, Set.notMem_compl_iff] at hi
     exact hi.2
   suffices ∀ k ≤ n, (∏ x ∈ u \ t, f x) k = (∏ x ∈ v \ t, f x) k by
-    rw [mul_apply, mul_apply]
+    rw [ArithmeticFunction.mul_apply, ArithmeticFunction.mul_apply]
     refine Finset.sum_congr rfl fun k hk ↦ ?_
     rw [this k.1 (Nat.divisor_le (Nat.fst_mem_divisors_of_mem_antidiagonal hk))]
   suffices ∀ w, (∀ i ∈ w, i ∈ s) → ∀ k ≤ n, (∏ x ∈ w, f x) k = (1 : ArithmeticFunction R) k by
@@ -303,7 +302,8 @@ theorem tendsTo_eulerProduct_of_tendsTo (f : ι → ArithmeticFunction R)
   case empty => simp
   case insert i w hi hw' =>
     intro k hk
-    rw [← one_mul (1 : ArithmeticFunction R), Finset.prod_insert hi, mul_apply, mul_apply]
+    rw [← one_mul (1 : ArithmeticFunction R), Finset.prod_insert hi, ArithmeticFunction.mul_apply,
+      ArithmeticFunction.mul_apply]
     refine Finset.sum_congr rfl fun j hj ↦ ?_
     have h1 := hs' i (hw i (Finset.mem_insert_self i w)) j.1
       ((Nat.divisor_le (Nat.fst_mem_divisors_of_mem_antidiagonal hj)).trans hk)
