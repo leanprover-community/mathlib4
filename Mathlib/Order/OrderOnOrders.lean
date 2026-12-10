@@ -31,7 +31,7 @@ variable {α : Type*}
 
 namespace Preorders
 
-instance instPartialOrder : PartialOrder (Preorder α) :=
+instance : PartialOrder (Preorder α) :=
   PartialOrder.lift (fun p : Preorder α ↦ p.le) (by intro _ _ h; dsimp at h; ext _ _; rw [h])
 
 @[simp] theorem le_eq (p q : Preorder α) : p ≤ q ↔ ∀ a b, p.le a b → q.le a b := Iff.rfl
@@ -71,7 +71,7 @@ def giReflTransGen :
     · exact Relation.ReflTransGen.single
     · exact h a b
 
-instance instCompleteLattice : CompleteLattice (Preorder α) where
+instance : CompleteLattice (Preorder α) where
   top := {
     le _ _ := True
     lt _ _ := False
@@ -109,14 +109,14 @@ end Preorders
 
 namespace PartialOrders
 
-instance instPartialOrder : PartialOrder (PartialOrder α) :=
+instance : PartialOrder (PartialOrder α) :=
   PartialOrder.lift (@PartialOrder.toPreorder α) PartialOrder.toPreorder_injective
 
-instance instOrderBot : OrderBot (PartialOrder α) where
+instance : OrderBot (PartialOrder α) where
   toBot := PartialOrder.instBot
   bot_le p a b h_a_eq_b := by rw [h_a_eq_b]
 
-instance instSemilatticeInf : SemilatticeInf (PartialOrder α) where
+instance : SemilatticeInf (PartialOrder α) where
   inf p q := {
     toPreorder := p.toPreorder ⊓ q.toPreorder
     le_antisymm a b hab hba := p.le_antisymm a b hab.1 hba.1 }
