@@ -374,9 +374,7 @@ theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivi
 theorem card_le_cRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : (Fintype.card l : Cardinal) ≤ A.cRank := by
-  have := lift_cRank_submatrix_le A r c
-  rw [cRank_of_det_mem_nonZeroDivisors h] at this
-  simpa using this
+  simpa [cRank_of_det_mem_nonZeroDivisors h] using (lift_cRank_submatrix_le A r c)
 
 theorem card_le_eRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
