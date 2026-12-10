@@ -122,7 +122,7 @@ lemma iInf_eq_zero_iff {ι : Sort*} {f : ι → Cardinal} :
 
 /-- A variant of `ciSup_of_empty` but with `0` on the RHS for convenience -/
 protected theorem iSup_of_empty {ι} (f : ι → Cardinal) [IsEmpty ι] : iSup f = 0 :=
-  ciSup_of_empty f
+  iSup_of_empty f
 
 @[simp]
 theorem lift_sInf (s : Set Cardinal) : lift.{u, v} (sInf s) = sInf (lift.{u, v} '' s) := by
@@ -133,7 +133,7 @@ theorem lift_sInf (s : Set Cardinal) : lift.{u, v} (sInf s) = sInf (lift.{u, v} 
 @[simp]
 theorem lift_iInf {ι} (f : ι → Cardinal) : lift.{u, v} (iInf f) = ⨅ i, lift.{u, v} (f i) := by
   unfold iInf
-  convert! lift_sInf (range f)
+  convert lift_sInf (range f)
   simp_rw [← comp_apply (f := lift), range_comp]
 
 end Cardinal
@@ -142,7 +142,6 @@ end Cardinal
 
 namespace Cardinal
 
-set_option backward.isDefEq.respectTransparency false in
 instance small_Iic (a : Cardinal.{u}) : Small.{u} (Iic a) := by
   rw [← mk_out a]
   apply @small_of_surjective (Set a.out) (Iic #a.out) _ fun x => ⟨#x, mk_set_le x⟩
@@ -165,10 +164,6 @@ theorem bddAbove_iff_small {s : Set Cardinal.{u}} : BddAbove s ↔ Small.{u} s :
 
 theorem bddAbove_of_small {s : Set Cardinal.{u}} [h : Small.{u} s] : BddAbove s :=
   bddAbove_iff_small.2 h
-
-@[deprecated bddAbove_of_small +typeChanged (since := "2026-04-04")]
-theorem bddAbove_range {ι : Type*} [Small.{u} ι] (f : ι → Cardinal.{u}) : BddAbove (Set.range f) :=
-  bddAbove_of_small
 
 theorem bddAbove_image (f : Cardinal.{u} → Cardinal.{max u v}) {s : Set Cardinal.{u}}
     (hs : BddAbove s) : BddAbove (f '' s) := by
@@ -273,10 +268,6 @@ lemma succ_natCast (n : ℕ) : Order.succ (n : Cardinal) = n + 1 := by
   rw [← Nat.cast_succ]
   exact Nat.cast_lt.2 (Nat.lt_succ_self _)
 
-@[deprecated succ_natCast +typeChanged (since := "2026-03-21")]
-theorem nat_succ (n : ℕ) : (n.succ : Cardinal) = succ ↑n := by
-  simp
-
 @[simp]
 lemma natCast_add_one_le_iff {n : ℕ} {c : Cardinal} : n + 1 ≤ c ↔ n < c := by
   rw [← Order.succ_le_iff, succ_natCast]
@@ -286,7 +277,7 @@ lemma lt_natCast_add_one_iff {n : ℕ} {c : Cardinal} : c < n + 1 ↔ c ≤ n :=
   rw [← Order.lt_succ_iff, succ_natCast]
 
 lemma two_le_iff_one_lt {c : Cardinal} : 2 ≤ c ↔ 1 < c := by
-  convert! natCast_add_one_le_iff
+  convert natCast_add_one_le_iff
   norm_cast
 
 @[simp]
@@ -328,9 +319,6 @@ protected theorem one_le_iff_ne_zero {c : Cardinal} : 1 ≤ c ↔ c ≠ 0 := by
 protected theorem lt_one_iff {c : Cardinal} : c < 1 ↔ c = 0 := by
   simpa using lt_succ_bot_iff (a := c)
 
-@[deprecated (since := "2026-03-24")]
-alias lt_one_iff_zero := Cardinal.lt_one_iff
-
 protected theorem le_one_iff {c : Cardinal} : c ≤ 1 ↔ c = 0 ∨ c = 1 := by
   simpa using le_succ_bot_iff (a := c)
 
@@ -345,12 +333,9 @@ protected theorem le_one_iff {c : Cardinal} : c ≤ 1 ↔ c = 0 ∨ c = 1 := by
 @[simp] lemma ofNat_lt_aleph0 {n : ℕ} [n.AtLeastTwo] : ofNat(n) < ℵ₀ := natCast_lt_aleph0
 @[simp] lemma ofNat_le_aleph0 {n : ℕ} [n.AtLeastTwo] : ofNat(n) ≤ ℵ₀ := natCast_le_aleph0
 
-@[simp]
-theorem one_lt_aleph0 : 1 < ℵ₀ := by simpa using natCast_lt_aleph0 (n := 1)
-
-@[simp]
-theorem one_le_aleph0 : 1 ≤ ℵ₀ :=
-  one_lt_aleph0.le
+@[simp] theorem one_lt_aleph0 : 1 < ℵ₀ := by simpa using natCast_lt_aleph0 (n := 1)
+@[simp] theorem aleph0_ne_one : ℵ₀ ≠ 1 := one_lt_aleph0.ne'
+@[simp] theorem one_le_aleph0 : 1 ≤ ℵ₀ := one_lt_aleph0.le
 
 theorem lt_aleph0 {c : Cardinal} : c < ℵ₀ ↔ ∃ n : ℕ, c = n :=
   ⟨fun h => by
@@ -384,7 +369,7 @@ theorem isSuccLimit_aleph0 : IsSuccLimit ℵ₀ := by
   exact ⟨aleph0_ne_zero, isSuccPrelimit_aleph0⟩
 
 lemma not_isSuccLimit_natCast : (n : ℕ) → ¬ IsSuccLimit (n : Cardinal.{u})
-  | 0, e => e.1 isMin_bot
+  | 0, e => e.not_isMin isMin_bot
   | Nat.succ n, h => by
     rw [Nat.cast_succ, ← succ_natCast] at h
     exact Order.not_isSuccLimit_succ _ h
@@ -405,12 +390,6 @@ theorem isStrongLimit_aleph0 : IsStrongLimit ℵ₀ := by
 theorem IsStrongLimit.aleph0_le {c} (H : IsStrongLimit c) : ℵ₀ ≤ c :=
   aleph0_le_of_isSuccLimit H.isSuccLimit
 
-@[deprecated exists_eq_ciSup_of_not_isSuccLimit +typeChanged (since := "2026-04-13")]
-lemma exists_eq_natCast_of_iSup_eq {ι : Type u} [Nonempty ι] (f : ι → Cardinal.{v})
-    (hf : BddAbove (range f)) (n : ℕ) (h : ⨆ i, f i = n) : ∃ i, f i = n := by
-  rw [← h]
-  exact exists_eq_ciSup_of_not_isSuccLimit hf (h ▸ not_isSuccLimit_natCast n)
-
 @[simp]
 theorem range_natCast : range ((↑) : ℕ → Cardinal) = Iio ℵ₀ :=
   ext fun x => by simp only [mem_Iio, mem_range, eq_comm, lt_aleph0]
@@ -418,23 +397,39 @@ theorem range_natCast : range ((↑) : ℕ → Cardinal) = Iio ℵ₀ :=
 theorem mk_eq_nat_iff {α : Type u} {n : ℕ} : #α = n ↔ Nonempty (α ≃ Fin n) := by
   rw [← lift_mk_fin, ← lift_uzero #α, lift_mk_eq']
 
-theorem lt_aleph0_iff_finite {α : Type u} : #α < ℵ₀ ↔ Finite α := by
+theorem mk_lt_aleph0_iff {α : Type u} : #α < ℵ₀ ↔ Finite α := by
   simp only [lt_aleph0, mk_eq_nat_iff, finite_iff_exists_equiv_fin]
 
+@[deprecated (since := "2026-11-10")] alias lt_aleph0_iff_finite := mk_lt_aleph0_iff
+
+@[deprecated mk_lt_aleph0_iff +typeChanged (since := "2026-11-10")]
 theorem lt_aleph0_iff_fintype {α : Type u} : #α < ℵ₀ ↔ Nonempty (Fintype α) :=
-  lt_aleph0_iff_finite.trans (finite_iff_nonempty_fintype _)
-
-theorem lt_aleph0_of_finite (α : Type u) [Finite α] : #α < ℵ₀ :=
-  lt_aleph0_iff_finite.2 ‹_›
-
-theorem lt_aleph0_iff_set_finite {S : Set α} : #S < ℵ₀ ↔ S.Finite :=
-  lt_aleph0_iff_finite.trans finite_coe_iff
-
-alias ⟨_, _root_.Set.Finite.lt_aleph0⟩ := lt_aleph0_iff_set_finite
+  mk_lt_aleph0_iff.trans (finite_iff_nonempty_fintype _)
 
 @[simp]
-theorem lt_aleph0_iff_subtype_finite {p : α → Prop} : #{ x // p x } < ℵ₀ ↔ { x | p x }.Finite :=
-  lt_aleph0_iff_set_finite
+theorem mk_lt_aleph0 (α : Type u) [Finite α] : #α < ℵ₀ :=
+  mk_lt_aleph0_iff.2 ‹_›
+
+@[deprecated (since := "2026-11-10")] alias lt_aleph0_of_finite := mk_lt_aleph0
+
+theorem mk_set_lt_aleph0_iff {S : Set α} : #S < ℵ₀ ↔ S.Finite :=
+  mk_lt_aleph0_iff.trans finite_coe_iff
+
+@[deprecated (since := "2026-11-10")] alias lt_aleph0_iff_set_finite := mk_set_lt_aleph0_iff
+
+alias ⟨_, _root_.Set.Finite.mk_lt_aleph0⟩ := mk_set_lt_aleph0_iff
+
+@[deprecated (since := "2026-11-10")] alias _root_.Set.Finite.lt_aleph0 := Set.Finite.mk_lt_aleph0
+
+theorem mk_finset_lt_aleph0 (s : Finset α) : #(↑s : Set α) < ℵ₀ := by simp
+
+@[deprecated (since := "2026-11-10")] alias finset_card_lt_aleph0 := mk_finset_lt_aleph0
+
+@[simp]
+theorem mk_subtype_lt_aleph0_iff {p : α → Prop} : #{ x // p x } < ℵ₀ ↔ { x | p x }.Finite :=
+  mk_set_lt_aleph0_iff
+
+@[deprecated (since := "2026-11-10")] alias lt_aleph0_iff_subtype_finite := mk_subtype_lt_aleph0_iff
 
 theorem mk_le_aleph0_iff : #α ≤ ℵ₀ ↔ Countable α := by
   rw [countable_iff_nonempty_embedding, aleph0, ← lift_uzero #α, lift_mk_le']
@@ -530,16 +525,12 @@ theorem eq_one_iff_unique {α : Type*} : #α = 1 ↔ Subsingleton α ∧ Nonempt
       le_one_iff_subsingleton.and (Cardinal.one_le_iff_ne_zero.trans mk_ne_zero_iff)
 
 theorem infinite_iff {α : Type u} : Infinite α ↔ ℵ₀ ≤ #α := by
-  rw [← not_lt, lt_aleph0_iff_finite, not_finite_iff_infinite]
+  rw [← not_lt, mk_lt_aleph0_iff, not_finite_iff_infinite]
 
 lemma aleph0_le_mk_iff : ℵ₀ ≤ #α ↔ Infinite α := infinite_iff.symm
 
 @[simp] lemma aleph0_le_mk_set {s : Set α} : ℵ₀ ≤ #s ↔ s.Infinite := by
   rw [aleph0_le_mk_iff, Set.infinite_coe_iff]
-
-lemma mk_lt_aleph0_iff : #α < ℵ₀ ↔ Finite α := by simp [← not_le, aleph0_le_mk_iff]
-
-@[simp] lemma mk_lt_aleph0 [Finite α] : #α < ℵ₀ := mk_lt_aleph0_iff.2 ‹_›
 
 @[simp]
 theorem aleph0_le_mk (α : Type u) [Infinite α] : ℵ₀ ≤ #α :=
@@ -772,23 +763,20 @@ theorem mk_sUnion_le {α : Type u} (A : Set (Set α)) : #(⋃₀ A) ≤ #A * ⨆
   apply mk_iUnion_le
 
 theorem mk_biUnion_le {ι α : Type u} (A : ι → Set α) (s : Set ι) :
-    #(⋃ x ∈ s, A x) ≤ #s * ⨆ x : s, #(A x.1) := by
+    #(⋃ x ∈ s, A x) ≤ #s * ⨆ x : s, #(A x.val) := by
   rw [biUnion_eq_iUnion]
   apply mk_iUnion_le
 
 theorem mk_biUnion_le_lift {α : Type u} {ι : Type v} (A : ι → Set α) (s : Set ι) :
-    lift.{v} #(⋃ x ∈ s, A x) ≤ lift.{u} #s * ⨆ x : s, lift.{v} #(A x.1) := by
+    lift.{v} #(⋃ x ∈ s, A x) ≤ lift.{u} #s * ⨆ x : s, lift.{v} #(A x.val) := by
   rw [biUnion_eq_iUnion]
   apply mk_iUnion_le_lift
-
-theorem finset_card_lt_aleph0 (s : Finset α) : #(↑s : Set α) < ℵ₀ :=
-  lt_aleph0_of_finite _
 
 theorem mk_set_eq_nat_iff_finset {α} {s : Set α} {n : ℕ} :
     #s = n ↔ ∃ t : Finset α, (t : Set α) = s ∧ t.card = n := by
   constructor
   · intro h
-    lift s to Finset α using lt_aleph0_iff_set_finite.1 (h.symm ▸ natCast_lt_aleph0)
+    lift s to Finset α using mk_set_lt_aleph0_iff.1 (h.symm ▸ natCast_lt_aleph0)
     simpa using h
   · rintro ⟨t, rfl, rfl⟩
     exact mk_coe_finset
@@ -859,7 +847,7 @@ lemma card_lt_card_of_right_finite {A B : Set α} (hfin : B.Finite) (hlt : A ⊂
 lemma card_lt_card_of_left_finite {A B : Set α} (hfin : A.Finite) (hlt : A ⊂ B) : #A < #B := by
   rcases finite_or_infinite B with hfin | hinf
   · exact card_lt_card_of_right_finite hfin hlt
-  · exact (lt_aleph0_iff_subtype_finite.mpr hfin).trans_le <| Cardinal.aleph0_le_mk_iff.mpr hinf
+  · exact hfin.mk_lt_aleph0.trans_le <| aleph0_le_mk_iff.mpr hinf
 
 theorem mk_strictMono [Finite α] : StrictMono (α := Set α) (mk ∘ (↑)) :=
   fun _ s ↦ card_lt_card_of_right_finite s.toFinite
@@ -894,13 +882,13 @@ theorem mk_union_le_aleph0 {α} {P Q : Set α} :
   simp only [le_aleph0_iff_subtype_countable, ofPred_mem_eq, Set.union_def,
     ← countable_union]
 
-theorem mk_sep (s : Set α) (t : α → Prop) : #({ x ∈ s | t x } : Set α) = #{ x : s | t x.1 } :=
+theorem mk_sep (s : Set α) (t : α → Prop) : #({ x ∈ s | t x } : Set α) = #{ x : s | t x.val } :=
   mk_congr (Equiv.Set.sep s t)
 
 theorem mk_preimage_of_injective_lift {α : Type u} {β : Type v} (f : α → β) (s : Set β)
     (h : Injective f) : lift.{v} #(f ⁻¹' s) ≤ lift.{u} #s := by
   rw [lift_mk_le.{0}]
-  use Subtype.coind (fun x => f x.1) fun x => mem_preimage.mp x.2
+  use Subtype.coind (fun x => f x.val) fun x => mem_preimage.mp x.property
   apply Subtype.coind_injective; exact h.comp Subtype.val_injective
 
 theorem mk_preimage_of_subset_range_lift {α : Type u} {β : Type v} (f : α → β) (s : Set β)
@@ -915,7 +903,7 @@ theorem mk_preimage_of_injective_of_subset_range_lift {β : Type v} (f : α → 
 
 theorem mk_preimage_of_injective_of_subset_range (f : α → β) (s : Set β) (h : Injective f)
     (h2 : s ⊆ range f) : #(f ⁻¹' s) = #s := by
-  convert! mk_preimage_of_injective_of_subset_range_lift.{u, u} f s h h2 using 1 <;> rw [lift_id]
+  convert mk_preimage_of_injective_of_subset_range_lift.{u, u} f s h h2 using 1 <;> rw [lift_id]
 
 @[simp]
 theorem mk_preimage_equiv_lift {β : Type v} (f : α ≃ β) (s : Set β) :
@@ -941,14 +929,14 @@ theorem mk_preimage_of_subset_range (f : α → β) (s : Set β) (h : s ⊆ rang
 theorem mk_subset_ge_of_subset_image_lift {α : Type u} {β : Type v} (f : α → β) {s : Set α}
     {t : Set β} (h : t ⊆ f '' s) : lift.{u} #t ≤ lift.{v} #({ x ∈ s | f x ∈ t } : Set α) := by
   rw [image_eq_range] at h
-  convert! mk_preimage_of_subset_range_lift _ _ h using 1
+  convert mk_preimage_of_subset_range_lift _ _ h using 1
   rw [mk_sep]
   rfl
 
 theorem mk_subset_ge_of_subset_image (f : α → β) {s : Set α} {t : Set β} (h : t ⊆ f '' s) :
     #t ≤ #({ x ∈ s | f x ∈ t } : Set α) := by
   rw [image_eq_range] at h
-  convert! mk_preimage_of_subset_range _ _ h using 1
+  convert mk_preimage_of_subset_range _ _ h using 1
   rw [mk_sep]
   rfl
 
@@ -1054,6 +1042,6 @@ theorem powerlt_zero {a : Cardinal} : a ^< 0 = 0 := by
 (minimum excluded value) -/
 theorem _root_.WellFounded.cardinalMk_subtype_lt_min_compl_le {r : α → α → Prop}
     (wf : WellFounded r) {s : Set α} (hs : sᶜ.Nonempty) : #{ x // r x (wf.min sᶜ hs) } ≤ #s :=
-  Cardinal.mk_le_mk_of_subset fun _ ↦ wf.mem_of_lt_min_compl
+  Cardinal.mk_subtype_le_of_subset fun _ ↦ wf.mem_of_lt_min_compl
 
 end Cardinal

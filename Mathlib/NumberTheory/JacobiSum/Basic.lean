@@ -6,8 +6,9 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.NumberTheory.GaussSum
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+
+import Mathlib.NumberTheory.MulChar.Lemmas
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
 
 /-!
 # Jacobi Sums
@@ -22,6 +23,7 @@ commutative ring `R` with values in another commutative ring `R'`:
 ## References
 
 We essentially follow
+
 * [K. Ireland, M. Rosen, *A classical introduction to modern number theory*
   (Section 8.3)][IrelandRosen1990]
 

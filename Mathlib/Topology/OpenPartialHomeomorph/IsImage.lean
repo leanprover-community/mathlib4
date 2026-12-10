@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+
 /-!
 # Partial homeomorphisms: Images of sets
 
@@ -204,7 +205,6 @@ theorem preimage_frontier (s : Set Y) :
 
 end IsImage
 
-
 section restrOpen
 /-!
 ## Restriction
@@ -264,7 +264,7 @@ theorem restr_univ {e : OpenPartialHomeomorph X Y} : e.restr univ = e :=
 @[simp, grind =]
 theorem restr_source_inter (s : Set X) : e.restr (e.source ∩ s) = e.restr s := by
   refine OpenPartialHomeomorph.ext _ _ (fun x => rfl) (fun x => rfl) ?_
-  simp [e.open_source.interior_eq, ← inter_assoc]
+  simp [e.open_source.interior_eq]
 
 end restrOpen
 
@@ -299,7 +299,6 @@ theorem ofSet_univ_eq_refl : ofSet univ isOpen_univ = OpenPartialHomeomorph.refl
   ext <;> simp
 
 end ofSet
-
 
 /-! `EqOnSource`: equivalence on their source -/
 section EqOnSource

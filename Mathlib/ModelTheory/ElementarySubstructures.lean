@@ -5,8 +5,8 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.ElementaryMaps
 public import Mathlib.ModelTheory.Definability
+public import Mathlib.ModelTheory.ElementaryMaps
 
 /-!
 # Elementary Substructures
@@ -24,7 +24,6 @@ public import Mathlib.ModelTheory.Definability
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
@@ -225,7 +224,7 @@ theorem meetsDefinable (S : L.ElementarySubstructure M) : L.MeetsDefinable (S : 
     simp only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv,
       ← S.subtype.map_boundedFormula] at hv'
     simp only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv]
-    convert! hv' using 1
+    convert hv' using 1
     funext i
     cases i <;> rfl
   change (Subtype.val ∘ v') ∈ {x | x 0 ∈ D}

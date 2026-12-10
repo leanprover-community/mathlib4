@@ -5,9 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Localization.HomEquiv
-public import Mathlib.CategoryTheory.Localization.Opposite
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+public import Mathlib.CategoryTheory.Localization.HomEquiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Induction principles for structured and costructured arrows
@@ -21,7 +23,6 @@ and if `P` is stable by post-composition with the inverse of `L.map w` when `W w
 
 We obtain a similar lemma `Localization.induction_costructuredArrow` for
 costructured arrows.
-
 -/
 
 @[expose] public section
@@ -70,19 +71,11 @@ private lemma induction_structuredArrow'
     (hP₂ : ∀ ⦃Y₁ Y₂ : C⦄ (w : Y₁ ⟶ Y₂) (hw : W w) (φ : W.Q.obj X ⟶ W.Q.obj Y₂),
       P (StructuredArrow.mk φ) → P (StructuredArrow.mk (φ ≫ (isoOfHom W.Q W w hw).inv)))
     (g : StructuredArrow (W.Q.obj X) W.Q) : P g := by
-  let X₀ : Paths (LocQuiver W) := ⟨X⟩
-  suffices ∀ ⦃Y₀ : Paths (LocQuiver W)⦄ (f : X₀ ⟶ Y₀),
-      P (StructuredArrow.mk ((Quotient.functor (relations W)).map f)) by
-    obtain ⟨Y, g, rfl⟩ := g.mk_surjective
-    obtain ⟨g, rfl⟩ := (Quotient.functor (relations W)).map_surjective g
-    exact this g
-  intro Y₀ f
-  induction f with
-  | nil => exact hP₀
-  | cons f g hf =>
-      obtain (g | ⟨w, hw⟩) := g
-      · exact hP₁ g _ hf
-      · simpa only [← Construction.wInv_eq_isoOfHom_inv w hw] using! hP₂ w hw _ hf
+  obtain ⟨Y, f, rfl⟩ := g.mk_surjective
+  induction f using hom_induction_fixed_source with
+  | id => exact hP₀
+  | comp_map _ _ h => exact hP₁ _ _ h
+  | comp_wInv w hw f h => simpa [wInv_eq_isoOfHom_inv] using hP₂ w hw f h
 
 end
 
@@ -90,7 +83,6 @@ section
 
 variable (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] {X : C}
   (P : StructuredArrow (L.obj X) L → Prop)
-
 
 @[elab_as_elim]
 lemma induction_structuredArrow
@@ -104,13 +96,13 @@ lemma induction_structuredArrow
     fun g ↦ P (structuredArrowEquiv W W.Q L g)
   rw [← (structuredArrowEquiv W W.Q L).apply_symm_apply g]
   apply induction_structuredArrow' W P'
-  · convert! hP₀
+  · convert hP₀
     simp
   · intro Y₁ Y₂ f φ hφ
-    convert! hP₁ f (homEquiv W W.Q L φ) hφ
+    convert hP₁ f (homEquiv W W.Q L φ) hφ
     simp [homEquiv_comp]
   · intro Y₁ Y₂ w hw φ hφ
-    convert! hP₂ w hw (homEquiv W W.Q L φ) hφ
+    convert hP₂ w hw (homEquiv W W.Q L φ) hφ
     simp [homEquiv_comp, homEquiv_isoOfHom_inv]
 
 end

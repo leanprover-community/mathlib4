@@ -5,13 +5,15 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Preorder.Chain
+
+import Mathlib.Order.Fin.Basic
 
 /-!
 # Range of `f : Fin (n + 1) → α` as a `Flag`
 
 Let `f : Fin (n + 1) → α` be an `(n + 1)`-tuple `(f₀, …, fₙ)` such that
+
 - `f₀ = ⊥` and `fₙ = ⊤`;
 - `fₖ₊₁` weakly covers `fₖ` for all `0 ≤ k < n`;
   this means that `fₖ ≤ fₖ₊₁` and there is no `c` such that `fₖ<c<fₖ₊₁`.

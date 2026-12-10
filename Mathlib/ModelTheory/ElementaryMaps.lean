@@ -5,7 +5,6 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.ModelTheory.Substructures
 
 /-!
@@ -27,7 +26,6 @@ public import Mathlib.ModelTheory.Substructures
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
