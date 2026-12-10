@@ -433,50 +433,59 @@ theorem exists_isSubordinate [NormalSpace X] [ParacompactSpace X] (hs : IsClosed
   rcases exists_isSubordinate_of_locallyFinite hs V hVo hVf hsV with ⟨f, hf⟩
   exact ⟨f, hf.mono hVU⟩
 
-/-- If `X` is a locally compact T2 topological space and `U i`, `i : ι`, is a locally finite open
+/-- If `X` is a locally compact R₁ topological space and `U i`, `i : ι`, is a locally finite open
 covering of a compact set `s`, then there exists a `BumpCovering ι X s` that is subordinate to `U`.
 If `X` is a paracompact space, then the assumption `hf : LocallyFinite U` can be omitted, see
 `BumpCovering.exists_isSubordinate`. This version assumes that `p : (X → ℝ) → Prop` is a predicate
 that satisfies Urysohn's lemma, and provides a `BumpCovering` such that each function of the
 covering satisfies `p`. -/
-theorem exists_isSubordinate_of_locallyFinite_of_prop_t2space [LocallyCompactSpace X] [T2Space X]
+theorem exists_isSubordinate_of_locallyFinite_of_prop_r1space [LocallyCompactSpace X] [R1Space X]
     (p : (X → ℝ) → Prop) (h01 : ∀ s t, IsClosed s → IsCompact t → Disjoint s t → ∃ f : C(X, ℝ),
     p f ∧ EqOn f 0 s ∧ EqOn f 1 t ∧ ∀ x, f x ∈ Icc (0 : ℝ) 1)
     (hs : IsCompact s) (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hf : LocallyFinite U)
     (hU : s ⊆ ⋃ i, U i) :
     ∃ f : BumpCovering ι X s, (∀ i, p (f i)) ∧ f.IsSubordinate U ∧
       ∀ i, HasCompactSupport (f i) := by
-  rcases exists_subset_iUnion_closure_subset_t2space hs ho (fun x _ => hf.point_finite x) hU with
-    ⟨V, hsV, hVo, hVU, hcp⟩
-  have hVU' i : V i ⊆ U i := subset_closure.trans (hVU i)
-  rcases exists_subset_iUnion_closure_subset_t2space hs hVo
-    (fun x _ => (hf.subset hVU').point_finite x) hsV with ⟨W, hsW, hWo, hWV, hWc⟩
+  obtain ⟨C, hCc, _, hCs, hCcov⟩ := exists_isCompact_subset_iUnion_interior hs ho hU
+  choose V hVo hCV hVU hVc using fun i =>
+    exists_open_between_and_isCompact_closure (hCc i) (ho i) (hCs i)
   choose f hfp hf0 hf1 hf01 using fun i =>
-    h01 _ _ (isClosed_compl_iff.2 <| hVo i) (hWc i)
-      (disjoint_right.2 fun x hx => Classical.not_not.2 (hWV i hx))
-  have hsupp i : support (f i) ⊆ V i := support_subset_iff'.2 (hf0 i)
-  refine ⟨⟨f, hf.subset fun i => Subset.trans (hsupp i) (hVU' i), fun i x => (hf01 i x).1,
-      fun i x => (hf01 i x).2, fun x hx => ?_⟩,
-    hfp, fun i => Subset.trans (closure_mono (hsupp i)) (hVU i),
-    fun i => IsCompact.of_isClosed_subset (hcp i) isClosed_closure <| closure_mono (hsupp i)⟩
-  rcases mem_iUnion.1 (hsW hx) with ⟨i, hi⟩
-  exact ⟨i, ((hf1 i).mono subset_closure).eventuallyEq_of_mem ((hWo i).mem_nhds hi)⟩
+    h01 (V i)ᶜ (C i) (isClosed_compl_iff.2 (hVo i)) (hCc i)
+      (disjoint_compl_left_iff_subset.mpr (hCV i))
+  have hsupp : ∀ i, support (f i) ⊆ V i := fun i => support_subset_iff'.2 (hf0 i)
+  refine ⟨⟨f, ?_, fun i x => (hf01 i x).1, fun i x => (hf01 i x).2, ?_⟩, hfp, ?_, ?_⟩
+  · exact hf.subset fun i => (hsupp i).trans (subset_closure.trans (hVU i))
+  · intro x hx
+    obtain ⟨i, hxi⟩ := hCcov x hx
+    exact ⟨i, (hf1 i).eventuallyEq_of_mem
+      (mem_of_superset (isOpen_interior.mem_nhds hxi) interior_subset)⟩
+  · exact fun i => (closure_mono (hsupp i)).trans (hVU i)
+  · intro i
+    exact HasCompactSupport.of_support_subset_isCompact (hVc i) ((hsupp i).trans subset_closure)
 
-/-- If `X` is a normal topological space and `U i`, `i : ι`, is a locally finite open covering of a
-closed set `s`, then there exists a `BumpCovering ι X s` that is subordinate to `U`. If `X` is a
-paracompact space, then the assumption `hf : LocallyFinite U` can be omitted, see
-`BumpCovering.exists_isSubordinate`. -/
-theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space [LocallyCompactSpace X]
-    [T2Space X]
+@[deprecated (since := "2026-12-11")]
+alias exists_isSubordinate_of_locallyFinite_of_prop_t2space :=
+  exists_isSubordinate_of_locallyFinite_of_prop_r1space
+
+/-- If `X` is a locally compact R₁ topological space and `U i`, `i : ι`, is a locally finite open
+covering of a compact set `s`, then there exists a `BumpCovering ι X s` with compactly supported
+functions that is subordinate to `U`. If `X` is a paracompact space, then the assumption
+`hf : LocallyFinite U` can be omitted, see `BumpCovering.exists_isSubordinate`. -/
+theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space [LocallyCompactSpace X]
+    [R1Space X]
     (hs : IsCompact s) (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hf : LocallyFinite U)
     (hU : s ⊆ ⋃ i, U i) :
     ∃ f : BumpCovering ι X s, f.IsSubordinate U ∧ ∀ i, HasCompactSupport (f i) := by
-  -- need to switch 0 and 1 in `exists_continuous_zero_one_of_isCompact`
-  simpa using
-    exists_isSubordinate_of_locallyFinite_of_prop_t2space (fun _ => True)
+  obtain ⟨f, -, hfsub, hfcp⟩ :=
+    exists_isSubordinate_of_locallyFinite_of_prop_r1space (fun _ => True)
       (fun _ _ ht hs hd =>
         (exists_continuous_zero_one_of_isCompact' hs ht hd.symm).imp fun _ hf => ⟨trivial, hf⟩)
       hs U ho hf hU
+  exact ⟨f, hfsub, hfcp⟩
+
+@[deprecated (since := "2026-12-11")]
+alias exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space :=
+  exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space
 
 /-- Index of a bump function such that `f i =ᶠ[𝓝 x] 1`. -/
 def ind (x : X) (hx : x ∈ s) : ι :=
@@ -629,31 +638,35 @@ theorem exists_isSubordinate [NormalSpace X] [ParacompactSpace X] (hs : IsClosed
   let ⟨f, hf⟩ := BumpCovering.exists_isSubordinate hs U ho hU
   ⟨f.toPartitionOfUnity, hf.toPartitionOfUnity⟩
 
-/-- If `X` is a locally compact T2 topological space and `U` is a locally finite open covering of a
+/-- If `X` is a locally compact R₁ topological space and `U` is a locally finite open covering of a
 compact set `s`, then there exists a `PartitionOfUnity ι X s` that is subordinate to `U`. -/
-theorem exists_isSubordinate_of_locallyFinite_t2space [LocallyCompactSpace X] [T2Space X]
+theorem exists_isSubordinate_of_locallyFinite_r1space [LocallyCompactSpace X] [R1Space X]
     (hs : IsCompact s) (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hf : LocallyFinite U)
     (hU : s ⊆ ⋃ i, U i) :
     ∃ f : PartitionOfUnity ι X s, f.IsSubordinate U ∧ ∀ i, HasCompactSupport (f i) :=
   let ⟨f, hfsub, hfcp⟩ :=
-    BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space hs U ho hf hU
+    BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space hs U ho hf hU
   ⟨f.toPartitionOfUnity, hfsub.toPartitionOfUnity, fun i => IsCompact.of_isClosed_subset (hfcp i)
     isClosed_closure <| closure_mono (f.support_toPartitionOfUnity_subset i)⟩
+
+@[deprecated (since := "2026-12-11")]
+alias exists_isSubordinate_of_locallyFinite_t2space :=
+  exists_isSubordinate_of_locallyFinite_r1space
 
 end PartitionOfUnity
 
 /-- A variation of **Urysohn's lemma**.
 
-In a locally compact T2 space `X`, for a compact set `t` and a finite family of open sets `{s i}_i`
+In a locally compact R₁ space `X`, for a compact set `t` and a finite family of open sets `{s i}_i`
 such that `t ⊆ ⋃ i, s i`, there is a family of compactly supported continuous functions `{f i}_i`
 supported in `s i`, `∑ i, f i x = 1` on `t` and `0 ≤ f i x ≤ 1`. -/
-theorem exists_continuous_sum_one_of_isOpen_isCompact [T2Space X] [LocallyCompactSpace X]
+theorem exists_continuous_sum_one_of_isOpen_isCompact [R1Space X] [LocallyCompactSpace X]
     {n : ℕ} {t : Set X} {s : Fin n → Set X} (hs : ∀ (i : Fin n), IsOpen (s i)) (htcp : IsCompact t)
     (hst : t ⊆ ⋃ i, s i) :
     ∃ f : Fin n → C(X, ℝ), (∀ (i : Fin n), tsupport (f i) ⊆ s i) ∧ EqOn (∑ i, f i) 1 t
       ∧ (∀ (i : Fin n), ∀ (x : X), f i x ∈ Icc (0 : ℝ) 1)
       ∧ (∀ (i : Fin n), HasCompactSupport (f i)) := by
-  obtain ⟨f, hfsub, hfcp⟩ := PartitionOfUnity.exists_isSubordinate_of_locallyFinite_t2space htcp s
+  obtain ⟨f, hfsub, hfcp⟩ := PartitionOfUnity.exists_isSubordinate_of_locallyFinite_r1space htcp s
     hs (locallyFinite_of_finite _) hst
   use f
   refine ⟨fun i ↦ hfsub i, ?_, ?_, fun i => hfcp i⟩

@@ -163,6 +163,46 @@ theorem le_chainSup {c : Set (PartialRefinement u s p)} (hc : IsChain (· ≤ ·
     v ≤ chainSup c hc ne hfin hU :=
   ⟨fun _ hi => mem_biUnion hv hi, fun _ hi => (find_apply_of_mem hc _ hv hi).symm⟩
 
+/-- If `vi` is an open set containing `s ∩ ⋂ (j) (_ : j ≠ i), (v j)ᶜ`, with `closure vi ⊆ v i`
+and satisfying `p`, then updating `v` at `i` and inserting `i` into the carrier gives a strictly
+greater partial refinement. -/
+theorem exists_gt_of {v : PartialRefinement u s p} {i : ι} (hi : i ∉ v.carrier)
+    {vi : Set X} (hvo : IsOpen vi) (hsub : s ∩ ⋂ (j) (_ : j ≠ i), (v j)ᶜ ⊆ vi)
+    (hcl : closure vi ⊆ v i) (hp : p vi) :
+    ∃ v' : PartialRefinement u s p, v < v' ∧ v' i = vi := by
+  classical
+  refine ⟨⟨update v i vi, insert i v.carrier, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
+  · intro j
+    rcases eq_or_ne j i with (rfl | hne) <;> simp [*, v.isOpen]
+  · refine fun x hx => mem_iUnion.2 ?_
+    by_cases! h : ∃ j ≠ i, x ∈ v j
+    · rcases h with ⟨j, hji, hj⟩
+      exact ⟨j, by rwa [update_of_ne hji]⟩
+    · refine ⟨i, ?_⟩
+      rw [update_self]
+      exact hsub ⟨hx, mem_biInter (s := {j | j ≠ i}) h⟩
+  · rintro j (rfl | hj)
+    · rw [update_self]
+      exact hcl.trans (v.subset j)
+    · rw [update_of_ne (ne_of_mem_of_not_mem hj hi)]
+      exact v.closure_subset hj
+  · intro j hj
+    rw [mem_insert_iff] at hj
+    rcases eq_or_ne j i with rfl | h
+    · simpa only [update_self] using hp
+    · rw [update_of_ne h]
+      exact v.pred_of_mem (hj.resolve_left h)
+  · intro j hj
+    rw [mem_insert_iff, not_or] at hj
+    rw [update_of_ne hj.1, v.apply_eq hj.2]
+  · refine ⟨?_, ?_⟩
+    · refine ⟨?_, ?_⟩
+      · refine ⟨subset_insert _ _, ?_⟩
+        intro j hj
+        exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
+      · exact fun hle => hi (hle.1 <| mem_insert _ _)
+    · simp only [update_self]
+
 /-- If `s` is a closed set, `v` is a partial refinement, and `i` is an index such that
 `i ∉ v.carrier`, then there exists a partial refinement that is strictly greater than `v`. -/
 theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed s)
@@ -176,30 +216,9 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
   have C : IsClosed (s ∩ ⋂ (j) (_ : j ≠ i), (v j)ᶜ) :=
     IsClosed.inter hs
       (isClosed_biInter (s := {j | j ≠ i}) fun _ _ => isClosed_compl_iff.2 <| v.isOpen _)
-  rcases normal_exists_closure_subset C (v.isOpen i) I with ⟨vi, ovi, hvi, cvi⟩
-  classical
-  refine ⟨⟨update v i vi, insert i v.carrier, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩
-  · intro j
-    rcases eq_or_ne j i with (rfl | hne) <;> simp [*, v.isOpen]
-  · refine fun x hx => mem_iUnion.2 ?_
-    by_cases! h : ∃ j ≠ i, x ∈ v j
-    · rcases h with ⟨j, hji, hj⟩
-      use j
-      rwa [update_of_ne hji]
-    · use i
-      rw [update_self]
-      exact hvi ⟨hx, mem_biInter (s := {j | j ≠ i}) h⟩
-  · rintro j (rfl | hj)
-    · rwa [update_self, ← v.apply_eq hi]
-    · rw [update_of_ne (ne_of_mem_of_not_mem hj hi)]
-      exact v.closure_subset hj
-  · exact fun _ => trivial
-  · intro j hj
-    rw [mem_insert_iff, not_or] at hj
-    rw [update_of_ne hj.1, v.apply_eq hj.2]
-  · refine ⟨subset_insert _ _, fun j hj => ?_⟩
-    exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  obtain ⟨vi, hvo, hsub, hcl⟩ := normal_exists_closure_subset C (v.isOpen i) I
+  obtain ⟨v', hv', -⟩ := exists_gt_of hi hvo hsub hcl trivial
+  exact ⟨v', hv'⟩
 
 end PartialRefinement
 
@@ -259,115 +278,123 @@ theorem exists_iUnion_eq_closed_subset (uo : ∀ i, IsOpen (u i)) (uf : ∀ x, {
 
 end NormalSpace
 
+section R1WeaklyLocallyCompactSpace
+
+open scoped Topology
+
+variable [R1Space X] [WeaklyLocallyCompactSpace X]
+
+/-- If a compact set `s` is covered by open sets `U i`, then there exist closed compact sets
+`C i ⊆ U i` whose interiors still cover `s`. This is a compact version of the shrinking lemma,
+valid in a weakly locally compact R₁ space. -/
+theorem exists_isCompact_subset_iUnion_interior {s : Set X} {U : ι → Set X}
+    (hs : IsCompact s) (ho : ∀ i, IsOpen (U i)) (hU : s ⊆ ⋃ i, U i) :
+    ∃ C : ι → Set X, (∀ i, IsCompact (C i)) ∧ (∀ i, IsClosed (C i)) ∧
+      (∀ i, C i ⊆ U i) ∧ ∀ x ∈ s, ∃ i, x ∈ interior (C i) := by
+  classical
+  have key : ∀ x ∈ s, ∃ i : ι, ∃ K : Set X,
+      IsCompact K ∧ IsClosed K ∧ x ∈ interior K ∧ K ⊆ U i := by
+    intro x hx
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hU hx)
+    obtain ⟨K, ⟨hKnh, hKc, hKcl⟩, hKU⟩ :=
+      (isCompact_isClosed_basis_nhds (X := X) x).mem_iff.mp ((ho i).mem_nhds hi)
+    exact ⟨i, K, hKc, hKcl, mem_interior_iff_mem_nhds.mpr hKnh, hKU⟩
+  choose idx K hKc hKcl hxK hKU using key
+  obtain ⟨F, hF⟩ := hs.elim_nhds_subcover' (fun x hx => interior (K x hx))
+    fun x hx => isOpen_interior.mem_nhds (hxK x hx)
+  let jf : s → ι := fun x => idx x.val x.property
+  let Kf : s → Set X := fun x => K x.val x.property
+  refine ⟨fun i => ⋃ x ∈ F.filter (fun x => jf x = i), Kf x, ?_, ?_, ?_, ?_⟩
+  · exact fun i => Finset.isCompact_biUnion _ fun x _ => hKc x.val x.property
+  · exact fun i => isClosed_biUnion_finset fun x _ => hKcl x.val x.property
+  · intro i y hy
+    obtain ⟨x, hxF, hyK⟩ := mem_iUnion₂.mp hy
+    exact (Finset.mem_filter.mp hxF).2 ▸ hKU x.val x.property hyK
+  · intro y hy
+    obtain ⟨a, haF, hyK⟩ := mem_iUnion₂.mp (hF hy)
+    refine ⟨jf a, ?_⟩
+    have hsub : Kf a ⊆ ⋃ b ∈ F.filter (fun b => jf b = jf a), Kf b :=
+      fun z hz => mem_biUnion (Finset.mem_filter.mpr ⟨haF, rfl⟩) hz
+    exact interior_mono hsub hyK
+
+variable {u : ι → Set X} {s : Set X}
+
+/-- **Shrinking lemma**. An open cover of a compact subset of a weakly locally compact R₁ space
+can be "shrunk" to a new open cover so that the closure of each new open set is contained in the
+corresponding original open set. -/
+theorem exists_subset_iUnion_closure_subset_r1space (hs : IsCompact s) (uo : ∀ i, IsOpen (u i))
+    (us : s ⊆ ⋃ i, u i) :
+    ∃ v : ι → Set X, s ⊆ iUnion v ∧ (∀ i, IsOpen (v i)) ∧ (∀ i, closure (v i) ⊆ u i)
+      ∧ (∀ i, IsCompact (closure (v i))) := by
+  obtain ⟨C, hCc, -, hCu, hCcov⟩ := exists_isCompact_subset_iUnion_interior hs uo us
+  choose v hvo hCv hvu hvc using fun i =>
+    exists_open_between_and_isCompact_closure (hCc i) (uo i) (hCu i)
+  refine ⟨v, ?_, hvo, hvu, hvc⟩
+  intro x hx
+  obtain ⟨i, hi⟩ := hCcov x hx
+  exact mem_iUnion.mpr ⟨i, hCv i (interior_subset hi)⟩
+
+/-- **Shrinking lemma**. An open cover of a compact subset of a weakly locally compact R₁ space
+can be "shrunk" to a new closed cover so that each new closed set is contained in the corresponding
+original open set. See also `exists_subset_iUnion_closure_subset_r1space` for a stronger
+statement. -/
+theorem exists_subset_iUnion_compact_subset_r1space (hs : IsCompact s) (uo : ∀ i, IsOpen (u i))
+    (us : s ⊆ ⋃ i, u i) :
+    ∃ v : ι → Set X, s ⊆ iUnion v ∧ (∀ i, IsClosed (v i)) ∧ (∀ i, v i ⊆ u i)
+      ∧ ∀ i, IsCompact (v i) := by
+  obtain ⟨C, hCc, hCcl, hCu, hCcov⟩ := exists_isCompact_subset_iUnion_interior hs uo us
+  refine ⟨C, ?_, hCcl, hCu, hCc⟩
+  intro x hx
+  obtain ⟨i, hi⟩ := hCcov x hx
+  exact mem_iUnion.mpr ⟨i, interior_subset hi⟩
+
+end R1WeaklyLocallyCompactSpace
+
 section T2LocallyCompactSpace
 
-open ShrinkingLemma
+open ShrinkingLemma PartialRefinement
 
 variable {u : ι → Set X} {s : Set X} [T2Space X] [LocallyCompactSpace X]
 
-/-- In a locally compact Hausdorff space `X`, if `s` is a compact set, `v` is a partial refinement,
-and `i` is an index such that `i ∉ v.carrier`, then there exists a partial refinement that is
-strictly greater than `v`. -/
+/-- Deprecated: this lemma is no longer used internally. -/
+@[deprecated "No longer used internally; kept for compatibility." (since := "2026-12-11")]
 theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closure w)))
     (hs : IsCompact s) (i : ι) (hi : i ∉ v.carrier) :
     ∃ v' : PartialRefinement u s (fun w => IsCompact (closure w)),
       v < v' ∧ IsCompact (closure (v' i)) := by
-  -- take `v i` such that `closure (v i)` is compact
-  set si := s ∩ (⋃ j ≠ i, v j)ᶜ with hsi
-  simp only [ne_eq, compl_iUnion] at hsi
-  have hsic : IsCompact si := by
-    apply hs.of_isClosed_subset _ Set.inter_subset_left
-    exact hs.isClosed.inter (isOpen_biUnion (s := {j | j ≠ i}) fun j _ ↦ v.isOpen j).isClosed_compl
-  have : si ⊆ v i := by
+  -- Take `vi` whose closure is compact and is contained in `v i`.
+  let si := s ∩ ⋂ (j) (_ : j ≠ i), (v j)ᶜ
+  have hsic : IsCompact si :=
+    hs.of_isClosed_subset
+      (hs.isClosed.inter (isClosed_biInter (s := {j | j ≠ i}) fun _ _ =>
+        isClosed_compl_iff.2 (v.isOpen _)))
+      inter_subset_left
+  have hsi : si ⊆ v i := by
     intro x hx
-    have (j) (hj : j ≠ i) : x ∉ v j := by
-      rw [hsi] at hx
-      apply Set.notMem_of_mem_compl
-      have hsi' : x ∈ (⋂ i_1, ⋂ (_ : ¬i_1 = i), (v.toFun i_1)ᶜ) := Set.mem_of_mem_inter_right hx
-      rw [ne_eq] at hj
-      rw [Set.mem_iInter₂] at hsi'
-      exact hsi' j hj
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp
-      (v.subset_iUnion (Set.mem_of_mem_inter_left hx))
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (v.subset_iUnion hx.1)
     obtain rfl : j = i := by
-      by_contra! h
-      exact this j h hj
+      by_contra hji
+      exact mem_iInter₂.mp hx.2 j hji hj
     exact hj
-  obtain ⟨vi, hvi⟩ := exists_open_between_and_isCompact_closure hsic (v.isOpen i) this
-  classical
-  refine ⟨⟨update v i vi, insert i v.carrier, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
-  · intro j
-    rcases eq_or_ne j i with (rfl | hne) <;> simp [*, v.isOpen]
-  · refine fun x hx => mem_iUnion.2 ?_
-    by_cases! h : ∃ j ≠ i, x ∈ v j
-    · rcases h with ⟨j, hji, hj⟩
-      use j
-      rwa [update_of_ne hji]
-    · use i
-      rw [update_self]
-      apply hvi.2.1
-      rw [hsi]
-      exact ⟨hx, mem_iInter₂_of_mem h⟩
-  · rintro j (rfl | hj)
-    · rw [update_self]
-      exact subset_trans hvi.2.2.1 <| PartialRefinement.subset v j
-    · rw [update_of_ne (ne_of_mem_of_not_mem hj hi)]
-      exact v.closure_subset hj
-  · intro j hj
-    rw [mem_insert_iff] at hj
-    by_cases h : j = i
-    · rw [← h]
-      simp only [update_self]
-      exact hvi.2.2.2
-    · apply hj.elim
-      · intro hji
-        exact False.elim (h hji)
-      · intro hjmemv
-        rw [update_of_ne h]
-        exact v.pred_of_mem hjmemv
-  · intro j hj
-    rw [mem_insert_iff, not_or] at hj
-    rw [update_of_ne hj.1, v.apply_eq hj.2]
-  · refine ⟨subset_insert _ _, fun j hj => ?_⟩
-    exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
-  · simp only [update_self]
-    exact hvi.2.2.2
+  obtain ⟨vi, hvo, hsub, hcl, hcvi⟩ :=
+    exists_open_between_and_isCompact_closure hsic (v.isOpen i) hsi
+  obtain ⟨v', hv', hvi'⟩ := exists_gt_of hi hvo hsub hcl hcvi
+  exact ⟨v', hv', hvi'.symm ▸ hcvi⟩
 
-/-- **Shrinking lemma** . A point-finite open cover of a compact subset of a `T2Space`
-`LocallyCompactSpace` can be "shrunk" to a new open cover so that the closure of each new open set
-is contained in the corresponding original open set. -/
+/-- Deprecated: use `exists_subset_iUnion_closure_subset_r1space` instead. -/
+@[deprecated exists_subset_iUnion_closure_subset_r1space +typeChanged (since := "2026-12-11")]
 theorem exists_subset_iUnion_closure_subset_t2space (hs : IsCompact s) (uo : ∀ i, IsOpen (u i))
-    (uf : ∀ x ∈ s, { i | x ∈ u i }.Finite) (us : s ⊆ ⋃ i, u i) :
+    (_uf : ∀ x ∈ s, { i | x ∈ u i }.Finite) (us : s ⊆ ⋃ i, u i) :
     ∃ v : ι → Set X, s ⊆ iUnion v ∧ (∀ i, IsOpen (v i)) ∧ (∀ i, closure (v i) ⊆ u i)
-      ∧ (∀ i, IsCompact (closure (v i))) := by
-  have : Nonempty (PartialRefinement u s (fun w => IsCompact (closure w))) :=
-    ⟨⟨u, ∅, uo, us, False.elim, False.elim, fun _ => rfl⟩⟩
-  have : ∀ c : Set (PartialRefinement u s (fun w => IsCompact (closure w))),
-      IsChain (· ≤ ·) c → c.Nonempty → ∃ ub, ∀ v ∈ c, v ≤ ub :=
-    fun c hc ne => ⟨.chainSup c hc ne uf us, fun v hv => PartialRefinement.le_chainSup _ _ _ _ hv⟩
-  rcases zorn_le_nonempty this with ⟨v, hv⟩
-  suffices ∀ i, i ∈ v.carrier from
-    ⟨v, v.subset_iUnion, fun i => v.isOpen _, fun i => v.closure_subset (this i), ?_⟩
-  · intro i
-    exact v.pred_of_mem (this i)
-  · intro i
-    by_contra hi
-    rcases exists_gt_t2space v hs i hi with ⟨v', hlt, _⟩
-    exact hv.not_lt hlt
+      ∧ (∀ i, IsCompact (closure (v i))) :=
+  exists_subset_iUnion_closure_subset_r1space hs uo us
 
-/-- **Shrinking lemma**. A point-finite open cover of a compact subset of a locally compact T2 space
-can be "shrunk" to a new closed cover so that each new closed set is contained in the corresponding
-original open set. See also `exists_subset_iUnion_closure_subset_t2space` for a stronger statement.
--/
+/-- Deprecated: use `exists_subset_iUnion_compact_subset_r1space` instead. -/
+@[deprecated exists_subset_iUnion_compact_subset_r1space +typeChanged (since := "2026-12-11")]
 theorem exists_subset_iUnion_compact_subset_t2space (hs : IsCompact s) (uo : ∀ i, IsOpen (u i))
-    (uf : ∀ x ∈ s, { i | x ∈ u i }.Finite) (us : s ⊆ ⋃ i, u i) :
+    (_uf : ∀ x ∈ s, { i | x ∈ u i }.Finite) (us : s ⊆ ⋃ i, u i) :
     ∃ v : ι → Set X, s ⊆ iUnion v ∧ (∀ i, IsClosed (v i)) ∧ (∀ i, v i ⊆ u i)
-      ∧ ∀ i, IsCompact (v i) := by
-  let ⟨v, hsv, _, hv⟩ := exists_subset_iUnion_closure_subset_t2space hs uo uf us
-  use fun i => closure (v i)
-  refine ⟨?_, ?_, hv⟩
-  · exact Subset.trans hsv (iUnion_mono fun _ => subset_closure)
-  · simp only [isClosed_closure, implies_true]
+      ∧ ∀ i, IsCompact (v i) :=
+  exists_subset_iUnion_compact_subset_r1space hs uo us
 
 end T2LocallyCompactSpace
