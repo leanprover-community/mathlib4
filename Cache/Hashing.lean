@@ -79,13 +79,13 @@ def ofContents (scheme : HashScheme) (contents : String) : ByteArray :=
   let contents := contents.crlfToLf
   match scheme with
   | .legacy => bytesOfUInt64 (hash contents)
-  | .sha256 => Sha256.hash contents.toUTF8
+  | .sha256 => Sha256.sha256 contents.toUTF8
 
 /-- The root hash value, from the hash values of the root files. -/
 def rootHash (scheme : HashScheme) (rootFiles : List ByteArray) : ByteArray :=
   match scheme with
   | .legacy => bytesOfUInt64 <| hash (legacyRootHashGeneration :: rootFiles.map (·.toUInt64LE!))
-  | .sha256 => Sha256.hash <| rootFiles.foldl (· ++ ·) "mathlib cache root\n".toUTF8
+  | .sha256 => Sha256.sha256 <| rootFiles.foldl (· ++ ·) "mathlib cache root\n".toUTF8
 
 /--
 The hash value of a module, from the root hash value, the path of the module inside its package
@@ -101,14 +101,14 @@ def moduleHash (scheme : HashScheme) (root : ByteArray) (path : FilePath)
       root.toUInt64LE! :: hash path.components :: (content :: imports).map (·.toUInt64LE!)
   | .sha256 =>
     let path := ("/".intercalate path.components).toUTF8
-    Sha256.hash <| (content :: imports).foldl (· ++ ·) <|
+    Sha256.sha256 <| (content :: imports).foldl (· ++ ·) <|
       root ++ bytesOfUInt64 path.size.toUInt64 ++ path
 
 /-- The file name form of a hash value. -/
 def toModuleHash (scheme : HashScheme) (value : ByteArray) : ModuleHash :=
   match scheme with
   | .legacy => .ofUInt64 value.toUInt64LE!
-  | .sha256 => ⟨Sha256.toHex value⟩
+  | .sha256 => ⟨value.toHex⟩
 
 end HashScheme
 

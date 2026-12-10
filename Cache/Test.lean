@@ -504,14 +504,14 @@ end RoundTrip
 
 section Sha256
 
-/-- `Sha256.hash` against the digests that another implementation (`hashlib`) gives. The
+/-- `Sha256.sha256` against the digests that another implementation (`hashlib`) gives. The
 first five messages are messages of the NIST examples: the empty message, the two SHA-256
 examples of FIPS 180-4, the 896-bit message of the SHA-512 examples, and one million `a`
 (FIPS 180-2, appendix B.3). The other messages have the sizes at which the padding changes:
 it adds a second block from 56 bytes in the last block. -/
 def test_sha256 : IO Unit := do
-  IO.println "Sha256.hash:"
-  let digest (message : String) := Cache.Sha256.toHex (Cache.Sha256.hash message.toUTF8)
+  IO.println "Sha256.sha256:"
+  let digest (message : String) := (Cache.Sha256.sha256 message.toUTF8).toHex
   assertEq "empty message"
     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     (digest "")

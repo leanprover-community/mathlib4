@@ -27,6 +27,11 @@ def Nat.toHexDigits (n : Nat) : Nat → (res : String := "") → String
     Nat.toHexDigits n len <|
       s.push (Nat.digitChar (b >>> 4).toNat) |>.push (Nat.digitChar (b &&& 15).toNat)
 
+/-- The bytes of `data` as lowercase hexadecimal digits. -/
+def ByteArray.toHex (data : ByteArray) : String :=
+  data.foldl (init := "") fun s b =>
+    s.push (Nat.digitChar (b >>> 4).toNat) |>.push (Nat.digitChar (b &&& 15).toNat)
+
 /-- Parse a single hex digit character to its numeric value. -/
 def Char.hexDigitToNat? (c : Char) : Option Nat :=
   if '0' ≤ c ∧ c ≤ '9' then some (c.toNat - '0'.toNat)
