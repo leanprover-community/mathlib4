@@ -30,7 +30,6 @@ matrix, reindex
 
 @[expose] public section
 
-
 namespace Matrix
 
 open Equiv Matrix
@@ -203,15 +202,14 @@ end Semiring
 
 section Algebra
 
-variable [CommSemiring R] [Fintype n] [Fintype m] [Fintype o] [DecidableEq m] [DecidableEq n]
-  [DecidableEq o] [Semiring A] [Algebra R A]
+variable [CommSemiring R] [Fintype n] [Fintype m] [Fintype o] [Semiring A] [Algebra R A]
 
 /-- For square matrices with coefficients in an algebra over a commutative semiring, the natural
 map that reindexes a matrix's rows and columns with equivalent types,
 `Matrix.reindex`, is an equivalence of algebras. -/
 def reindexAlgEquiv (e : m ≃ n) : Matrix m m A ≃ₐ[R] Matrix n n A where
   __ := reindexRingEquiv A e
-  commutes' _ := by simp [algebraMap]
+  map_smul' := by simp [submatrix_smul]
 
 @[simp]
 theorem coe_reindexAlgEquiv (e : m ≃ n) : ⇑(reindexAlgEquiv R A e) = reindex e e :=
@@ -315,11 +313,12 @@ end StarAlgebra
 
 @[simp]
 theorem toAlgEquiv_reindexStarAlgEquiv [CommSemiring R] [Fintype m] [Fintype n] [Semiring A]
-    [Algebra R A] [Star A] [DecidableEq m] [DecidableEq n] (e : m ≃ n) :
+    [Algebra R A] [Star A] (e : m ≃ n) :
     (reindexStarAlgEquiv R A e).toAlgEquiv = reindexAlgEquiv R A e :=
   rfl
 
-/-- Reindexing both indices along the same equivalence preserves the determinant.
+/--
+Reindexing both indices along the same equivalence preserves the determinant.
 
 For the `simp` version of this lemma, see `det_submatrix_equiv_self`.
 -/
@@ -327,7 +326,8 @@ theorem det_reindexLinearEquiv_self [CommRing R] [Fintype m] [DecidableEq m] [Fi
     [DecidableEq n] (e : m ≃ n) (M : Matrix m m R) : det (reindexLinearEquiv R R e e M) = det M :=
   det_reindex_self e M
 
-/-- Reindexing both indices along the same equivalence preserves the determinant.
+/--
+Reindexing both indices along the same equivalence preserves the determinant.
 
 For the `simp` version of this lemma, see `det_submatrix_equiv_self`.
 -/

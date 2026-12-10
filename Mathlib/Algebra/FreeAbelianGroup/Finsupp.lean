@@ -17,9 +17,9 @@ We use this to transport the notion of `support` from `Finsupp` to `FreeAddCommG
 
 ## Main declarations
 
-- `FreeAddCommGroup.equivFinsupp`: group isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
-- `FreeAddCommGroup.coeff`: the multiplicity of `x : X` in `a : FreeAddCommGroup X`
-- `FreeAddCommGroup.support`: the finset of `x : X` that occur in `a : FreeAddCommGroup X`
+* `FreeAddCommGroup.equivFinsupp`: group isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
+* `FreeAddCommGroup.coeff`: the multiplicity of `x : X` in `a : FreeAddCommGroup X`
+* `FreeAddCommGroup.support`: the finset of `x : X` that occur in `a : FreeAddCommGroup X`
 -/
 
 @[expose] public section
@@ -164,7 +164,6 @@ lemma coeff_of (x y : X) [Decidable (x = y)] : coeff x (of y) = if x = y then 1 
   aesop
 
 end FreeAddCommGroup
-
 
 @[deprecated (since := "2026-11-11")] alias FreeAbelianGroup.toFinsupp :=
   FreeAddCommGroup.toFinsupp

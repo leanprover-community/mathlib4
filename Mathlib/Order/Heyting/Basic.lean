@@ -89,19 +89,23 @@ theorem fst_hnot [HNot α] [HNot β] (a : α × β) : (￢a).1 = ￢a.1 :=
 theorem snd_hnot [HNot α] [HNot β] (a : α × β) : (￢a).2 = ￢a.2 :=
   rfl
 
-/-- A generalized Heyting algebra is a lattice with an additional binary operation `⇨` called
+/--
+A generalized Heyting algebra is a lattice with an additional binary operation `⇨` called
 Heyting implication such that `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)`.
 
-This generalizes `HeytingAlgebra` by not requiring a bottom element. -/
+This generalizes `HeytingAlgebra` by not requiring a bottom element.
+-/
 class GeneralizedHeytingAlgebra (α : Type*) extends Lattice α, OrderTop α, HImp α where
   /-- `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)` -/
   le_himp_iff (a b c : α) : a ≤ b ⇨ c ↔ a ⊓ b ≤ c
 
 set_option linter.translate.warnInvalid false in
-/-- A generalized co-Heyting algebra is a lattice with an additional binary
+/--
+A generalized co-Heyting algebra is a lattice with an additional binary
 difference operation `\` such that `(· \ a)` is left adjoint to `(· ⊔ a)`.
 
-This generalizes `CoheytingAlgebra` by not requiring a top element. -/
+This generalizes `CoheytingAlgebra` by not requiring a top element.
+-/
 @[to_dual]
 class GeneralizedCoheytingAlgebra (α : Type*) extends Lattice α, OrderBot α, SDiff α where
   /-- `(· \ a)` is left adjoint to `(· ⊔ a)` -/
@@ -171,12 +175,14 @@ abbrev CoheytingAlgebra.ofHNot [DistribLattice α] [BoundedOrder α] (hnot : α 
   sdiff_le_iff := sdiff_le_iff
   top_sdiff _ := top_inf_eq _
 
-/-! In this section, we'll give interpretations of these results in the Heyting algebra model of
+/-!
+In this section, we'll give interpretations of these results in the Heyting algebra model of
 intuitionistic logic,- where `≤` can be interpreted as "validates", `⇨` as "implies", `⊓` as "and",
 `⊔` as "or", `⊥` as "false" and `⊤` as "true". Note that we confuse `→` and `⊢` because those are
 the same in this logic.
 
-See also `Prop.heytingAlgebra`. -/
+See also `Prop.heytingAlgebra`.
+-/
 section GeneralizedHeytingAlgebra
 
 @[simp low] -- low priority so that it doesn't overwrite user-provided simp lemmas
@@ -610,11 +616,12 @@ theorem LE.le.disjoint_compl_right (h : a ≤ b) : Disjoint a bᶜ :=
 
 @[to_dual]
 theorem IsCompl.compl_eq (h : IsCompl a b) : aᶜ = b :=
-  h.1.le_compl_left.antisymm' <| Disjoint.le_of_codisjoint disjoint_compl_left h.2
+  h.disjoint.le_compl_left.antisymm' <| Disjoint.le_of_codisjoint disjoint_compl_left h.codisjoint
 
 @[to_dual]
 theorem IsCompl.eq_compl (h : IsCompl a b) : a = bᶜ :=
-  h.1.le_compl_right.antisymm <| Disjoint.le_of_codisjoint disjoint_compl_left h.2.symm
+  h.disjoint.le_compl_right.antisymm <|
+    Disjoint.le_of_codisjoint disjoint_compl_left h.codisjoint.symm
 
 @[to_dual none]
 theorem compl_unique (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
@@ -963,7 +970,7 @@ theorem top_eq : (⊤ : PUnit) = unit :=
 theorem sup_eq : a ⊔ b = unit :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem hnot_eq : ￢a = unit :=
   rfl
 

@@ -5,10 +5,9 @@ Authors: Johan Commelin, Robert Y. Lewis
 -/
 module
 
-public import Mathlib.FieldTheory.Finite.Polynomial
 public import Mathlib.RingTheory.WittVector.WittPolynomial
 
-import Mathlib.NumberTheory.Basic
+import Mathlib.FieldTheory.Finite.Polynomial
 
 /-!
 # Witt structure polynomials
@@ -19,9 +18,11 @@ with polynomials variables indexed by an arbitrary type `idx`.
 
 Then there exists a unique family of polynomials `φ : ℕ → MvPolynomial (idx × ℕ) Φ`
 such that for all `n : ℕ` we have (`wittStructureInt_existsUnique`)
+
 ```
 aeval φ (wittPolynomial p ℤ n) = aeval (fun i ↦ (rename (prod.mk i) (wittPolynomial p ℤ n))) Φ
 ```
+
 In other words: evaluating the `n`-th Witt polynomial on the family `φ`
 is the same as evaluating `Φ` on the (appropriately renamed) `n`-th Witt polynomials.
 
@@ -54,6 +55,7 @@ Proving this claim is the essential core of this file, and culminates in
 of `wittStructureInt Φ n` from the integers to the rationals,
 one obtains `wittStructureRat Φ n`.
 Ultimately, the proof of `map_wittStructureInt` relies on
+
 ```
 dvd_sub_pow_of_dvd_sub {R : Type*} [CommRing R] {p : ℕ} {a b : R} :
     (p : R) ∣ a - b → ∀ (k : ℕ), (p : R) ^ (k + 1) ∣ a ^ p ^ k - b ^ p ^ k
@@ -83,12 +85,10 @@ dvd_sub_pow_of_dvd_sub {R : Type*} [CommRing R] {p : ℕ} {a b : R} :
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 
@@ -137,7 +137,8 @@ These polynomials turn out to have integral coefficients,
 but it requires some effort to show this.
 See `wittStructureInt` for the version with integral coefficients,
 and `map_wittStructureInt` for the fact that it is equal to `wittStructureRat`
-when mapped to polynomials over the rationals. -/
+when mapped to polynomials over the rationals.
+-/
 noncomputable def wittStructureRat (Φ : MvPolynomial idx ℚ) (n : ℕ) : MvPolynomial (idx × ℕ) ℚ :=
   aeval (fun k => aeval (fun i => rename (Prod.mk i) (W_ ℚ k)) Φ) (xInTermsOfW p ℚ n)
 
@@ -186,7 +187,7 @@ theorem wittStructureRat_rec (Φ : MvPolynomial idx ℚ) (n : ℕ) :
     wittStructureRat p Φ n = C (1 / (p : ℚ) ^ n) * (wittStructureRat p Φ n * C ((p : ℚ) ^ n)) := ?_
     _ = _ := by rw [wittStructureRat_rec_aux]
   rw [mul_left_comm, ← C_mul, div_mul_cancel₀, C_1, mul_one]
-  exact pow_ne_zero _ (Nat.cast_ne_zero.2 hp.1.ne_zero)
+  exact pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
 
 /-- `wittStructureInt Φ` is a family of polynomials `ℕ → MvPolynomial (idx × ℕ) ℤ`
 that are uniquely characterised by the property that
@@ -310,7 +311,7 @@ theorem map_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
     ← map_aeval_eq_aeval_map_map, ← map_sub, coeff_map]
   rw [show (p : ℚ) ^ n = ((↑(p ^ n) : ℤ) : ℚ) by norm_cast]
   rw [← Rat.den_eq_one_iff, eq_intCast, Rat.den_div_intCast_eq_one_iff]
-  swap; · exact mod_cast pow_ne_zero n hp.1.ne_zero
+  swap; · exact mod_cast pow_ne_zero n hp.out.ne_zero
   revert c; rw [← C_dvd_iff_dvd_coeff]
   exact C_p_pow_dvd_aeval_rename_wittPolynomial_sub_sum Φ n IH
 

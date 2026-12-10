@@ -52,12 +52,10 @@ In this file we use the following notation
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 
@@ -70,11 +68,13 @@ open Finsupp (single)
 variable (p : ℕ)
 variable (R : Type*) [CommRing R]
 
-/-- `wittPolynomial p R n` is the `n`-th Witt polynomial
+/--
+`wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 It is defined as:
 
-`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`. -/
+`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`.
+-/
 noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
@@ -87,7 +87,6 @@ theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
 
 /-! We set up notation locally to this file, to keep statements short and comprehensible.
 This allows us to simply write `W n` or `W_ ℤ n`. -/
-
 
 -- Notation with ring of coefficients explicit
 set_option quotPrecheck false in
@@ -124,7 +123,7 @@ theorem constantCoeff_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
   rintro i _
   rw [ite_eq_right]
   rw [Finsupp.single_eq_zero]
-  exact ne_of_gt (pow_pos hp.1.pos _)
+  exact ne_of_gt (pow_pos hp.out.pos _)
 
 @[simp]
 theorem wittPolynomial_zero : wittPolynomial p R 0 = X 0 := by
@@ -160,8 +159,8 @@ variable [hp : NeZero p]
 theorem wittPolynomial_vars [CharZero R] (n : ℕ) : (wittPolynomial p R n).vars = range (n + 1) := by
   have : ∀ i, (monomial (Finsupp.single i (p ^ (n - i))) ((p : R) ^ i)).vars = {i} := by
     intro i
-    refine vars_monomial_single i (pow_ne_zero _ hp.1) ?_
-    exact mod_cast pow_ne_zero i hp.1
+    refine vars_monomial_single i (pow_ne_zero _ hp.out) ?_
+    exact mod_cast pow_ne_zero i hp.out
   rw [wittPolynomial, vars_sum_of_disjoint]
   · simp only [this, biUnion_singleton_eq_self]
   · simp only [this]
@@ -185,7 +184,6 @@ of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
 
-
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
 noncomputable def xInTermsOfW [Invertible (p : R)] : ℕ → MvPolynomial ℕ R
@@ -207,7 +205,7 @@ theorem constantCoeff_xInTermsOfW [hp : Fact p.Prime] [Invertible (p : R)] (n : 
   rw [mem_range] at H
   simp only [map_mul, map_pow, map_natCast, IH m H]
   rw [zero_pow, mul_zero]
-  exact pow_ne_zero _ hp.1.ne_zero
+  exact pow_ne_zero _ hp.out.ne_zero
 
 @[simp]
 theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
@@ -236,7 +234,7 @@ theorem xInTermsOfW_vars_aux (n : ℕ) :
     rw [vars_C_mul] at H
     swap
     · apply pow_ne_zero
-      exact mod_cast hp.1.ne_zero
+      exact mod_cast hp.out.ne_zero
     rw [mem_range] at hj
     replace H := (ih j hj).2 (vars_pow _ _ H)
     rw [mem_range] at H
