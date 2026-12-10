@@ -176,7 +176,8 @@ def functorToRepresentables (P : Cᵒᵖ ⥤ Type max w v₁) :
   (Functor.Elements.π P).leftOp ⋙ uliftYoneda.{w}
 
 set_option backward.defeqAttrib.useBackward true in
-/-- This is a cocone with point `P` for the functor `functorToRepresentables P`. It is shown in
+/--
+This is a cocone with point `P` for the functor `functorToRepresentables P`. It is shown in
 `colimitOfRepresentable P` that this cocone is a colimit: that is, we have exhibited an arbitrary
 presheaf `P` as a colimit of representables.
 
@@ -205,7 +206,8 @@ theorem coconeOfRepresentable_naturality
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
+/--
+The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
 that is, we have exhibited an arbitrary presheaf `P` as a colimit of representables.
 
 The result of [MM92], Chapter I, Section 5, Corollary 3.
@@ -252,7 +254,8 @@ variable [uliftYoneda.{max w v₂}.HasPointwiseLeftKanExtension A]
 @[deprecated (since := "2026-08-18")] alias isLeftKanExtension_of_preservesColimits :=
  isLeftKanExtension_along_uliftYoneda_of_preservesColimits
 
-/-- Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
+/--
+Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
 functor which extends `A` to the presheaf category.
 
 The second part of [MM92], Chapter I, Section 5, Corollary 4.

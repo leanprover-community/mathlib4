@@ -128,7 +128,8 @@ theorem sum (hΦ : TensorialAt I F Φ x) {ι : Type*} {s : Finset ι} (σ : ι �
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F']
   [ContMDiffVectorBundle 1 F V I] [ContMDiffVectorBundle 1 F' V' I]
 
-/-- If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
+/--
+If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
 only on the value of the section at `x`. -/
 lemma pointwise (hΦ : TensorialAt I F Φ x) {σ σ' : Π x : M, V x}
     (hσ : MDiffAt (T% σ) x) (hσ' : MDiffAt (T% σ') x) (hσσ' : σ x = σ' x) :

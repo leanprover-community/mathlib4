@@ -75,7 +75,8 @@ variable (t₂ : PullbackCone g₂ i₃) {i₂ : t₂.pt ⟶ Y₂} (t₁ : Pullb
 
 variable {t₁} {t₂}
 
-/-- Given
+/--
+Given
 ```
 X₁ - f₁ -> X₂ - f₂ -> X₃
 |          |          |
@@ -87,7 +88,8 @@ Y₁ - g₁ -> Y₂ - g₂ -> Y₃
 Then the big square is a pullback if both the small squares are.
 -/
 @[to_dual
-/-- Given
+/--
+Given
 ```
 Y₃ - i₃ -> X₃
 |          |
@@ -119,7 +121,8 @@ def pasteHorizIsPullback (H : IsLimit t₂) (H' : IsLimit t₁) : IsLimit (t₂.
 
 variable (t₁)
 
-/-- Given
+/--
+Given
 ```
 X₁ - f₁ -> X₂ - f₂ -> X₃
 |          |          |
@@ -131,7 +134,8 @@ Y₁ - g₁ -> Y₂ - g₂ -> Y₃
 Then the left square is a pullback if the right square and the big square are.
 -/
 @[to_dual
-/-- Given
+/--
+Given
 ```
 Y₃ - i₃ -> X₃
 |          |
@@ -224,7 +228,8 @@ def PullbackCone.pasteHorizFlip : (t₂.pasteHoriz t₁ hi₂).flip ≅ (t₂.fl
 
 variable {t₁} {t₂}
 
-/-- Given
+/--
+Given
 ```
 Y₃ - i₃ -> X₃
 |          |
@@ -240,7 +245,8 @@ Y₁ - i₁ -> X₁
 The big square is a pullback if both the small squares are.
 -/
 @[to_dual
-/-- Given
+/--
+Given
 ```
 X₁ - f₁ -> X₂ - f₂ -> X₃
 |          |          |
@@ -256,7 +262,8 @@ def pasteVertIsPullback (H₁ : IsLimit t₁) (H₂ : IsLimit t₂) : IsLimit (t
 
 variable (t₂)
 
-/-- Given
+/--
+Given
 ```
 Y₃ - i₃ -> X₃
 |          |
@@ -272,7 +279,8 @@ Y₁ - i₁ -> X₁
 The top square is a pullback if the bottom square and the big square are.
 -/
 @[to_dual
-/-- Given
+/--
+Given
 
 X₁ - f₁ -> X₂ - f₂ -> X₃
 |          |          |

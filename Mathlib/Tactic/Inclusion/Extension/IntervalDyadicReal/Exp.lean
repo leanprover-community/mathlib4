@@ -89,7 +89,8 @@ theorem squareRoundOut_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (k pre
     rw [squareRoundOut, pow_succ', pow_mul]
     exact ih (roundOut_mem (pow_mem 2 hx) prec)
 
-/-- An enclosure of `exp x` by rewriting as `(exp (x / N) ^ 2 ^ k) ^ m`, where `N = m * 2 ^ k`, so
+/--
+An enclosure of `exp x` by rewriting as `(exp (x / N) ^ 2 ^ k) ^ m`, where `N = m * 2 ^ k`, so
 that `|x / N| < 2 ^ (-1 - k)` to make the Taylor series converge quickly. The interval is rounded
 outward after the power to drop the redundant bits for the consumers.
 

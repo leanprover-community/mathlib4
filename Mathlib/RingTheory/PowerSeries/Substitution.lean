@@ -11,7 +11,8 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-/-! # Substitutions in power series
+/-!
+# Substitutions in power series
 
 A (possibly multivariate) power series can be substituted into
 a (univariate) power series if and only if its constant coefficient is nilpotent.
@@ -442,7 +443,8 @@ variable (P : R⟦X⟧) (hP : P.constantCoeff = 0) [Invertible (coeff 1 P)]
 
 open PowerSeries
 
-/-- Given a power series `P = u • X + O(X²)` with `u` invertible,
+/--
+Given a power series `P = u • X + O(X²)` with `u` invertible,
 this is the construction of a power series `Q` such that `P(Q(X)) = X`. -/
 noncomputable
 def substInvFun : ℕ → R

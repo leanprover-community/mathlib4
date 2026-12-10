@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
-/-! # The Fourier transform of the convolution
+/-!
+# The Fourier transform of the convolution
 
 In this file we calculate the Fourier transform of a convolution.
 

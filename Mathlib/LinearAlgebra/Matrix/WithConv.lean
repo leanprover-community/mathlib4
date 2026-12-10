@@ -9,10 +9,12 @@ public import Mathlib.Algebra.Star.LinearMap
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
-/-! # The convolutive star ring on matrices
+/-!
+# The convolutive star ring on matrices
 
 In this file, we provide the star algebra instance on `WithConv (Matrix m n R)` given by
-the Hadamard product and intrinsic star (i.e., the star of each element in the matrix). -/
+the Hadamard product and intrinsic star (i.e., the star of each element in the matrix).
+-/
 
 @[expose] public section
 

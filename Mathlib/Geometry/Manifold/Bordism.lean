@@ -101,14 +101,16 @@ open Module
 
 suppress_compilation
 
-/-- A **singular manifold** on a topological space `X` is a pair `(M, f)` of a closed
+/--
+A **singular manifold** on a topological space `X` is a pair `(M, f)` of a closed
 `C^k`-manifold `M` modelled on `I` together with a continuous map `M → X`.
 If we wish to emphasize the model, we will speak of a singular `I`-manifold.
 
 In practice, one commonly wants to take `k=∞` (as then e.g. the intersection form is a powerful tool
 to compute bordism groups; for the definition, this makes no difference.)
 
-This is parametrised on the universe `M` lives in; ensure `u` is the first universe argument. -/
+This is parametrised on the universe `M` lives in; ensure `u` is the first universe argument.
+-/
 structure SingularManifold.{u} (X : Type*) [TopologicalSpace X] (k : WithTop ℕ∞)
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H) where

@@ -69,13 +69,15 @@ namespace Topology
 
 /-! ### Scott-Hausdorff topology -/
 
-/-- The Scott-Hausdorff topology, sometimes called the d-topology.
+/--
+The Scott-Hausdorff topology, sometimes called the d-topology.
 
 A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound of a directed set
 `d` lies in `u` then there is a tail of `d` which is a subset of `u`.
 
 For mild conditions on `D`, this is equivalent to saying that open sets are `DirSupInaccOn D`,
-and closed sets are `DirSupClosedOn D`. -/
+and closed sets are `DirSupClosedOn D`.
+-/
 @[instance_reducible]
 def scottHausdorff (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSpace α where
   IsOpen u := ∀ ⦃d : Set α⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → ∀ ⦃a : α⦄, IsLUB d a →
@@ -242,9 +244,11 @@ end IsScottHausdorff
 section Scott
 section Preorder
 
-/-- The Scott topology.
+/--
+The Scott topology.
 
-It is defined as the join of the topology of upper sets and the Scott-Hausdorff topology. -/
+It is defined as the join of the topology of upper sets and the Scott-Hausdorff topology.
+-/
 @[instance_reducible]
 def scott (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSpace α :=
   upperSet α ⊔ scottHausdorff α D

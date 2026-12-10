@@ -27,7 +27,8 @@ these are the Unicode "square with quill" brackets rather than the usual square 
 
 public section
 
-/-- The `Bracket` class has three intended uses:
+/--
+The `Bracket` class has three intended uses:
 1. for certain binary operations on structures, like the product `⁅x, y⁆` of two elements
    `x`, `y` in a Lie algebra or the commutator of two elements `x` and `y` in a group.
 2. for certain actions of one structure on another, like the action `⁅x, m⁆` of an element `x`

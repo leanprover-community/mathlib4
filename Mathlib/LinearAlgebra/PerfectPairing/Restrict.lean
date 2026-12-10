@@ -149,7 +149,8 @@ variable {K L M N : Type*} [Field K] [Field L] [Algebra K L]
   (p : M →ₗ[L] N →ₗ[L] L) [p.IsPerfPair]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If a perfect pairing over a field `L` takes values in a subfield `K` along two `K`-subspaces
+/--
+If a perfect pairing over a field `L` takes values in a subfield `K` along two `K`-subspaces
 whose `L` span is full, then these subspaces induce a `K`-structure in the sense of
 [*Algebra I*, Bourbaki : Chapter II, §8.1 Definition 1][bourbaki1989]. -/
 lemma exists_basis_basis_of_span_eq_top_of_mem_algebraMap

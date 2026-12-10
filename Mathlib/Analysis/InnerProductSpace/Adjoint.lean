@@ -622,15 +622,19 @@ theorem IsSymmetric.adjoint_eq {A : E →ₗ[𝕜] E} (hA : A.IsSymmetric) :
 lemma adjoint_id : (.id : E →ₗ[𝕜] E).adjoint = .id := by simp
 lemma adjoint_one : (1 : E →ₗ[𝕜] E).adjoint = 1 := by simp
 
-/-- 7.6(b) from [axler2024].
-See `ContinuousLinearMap.orthogonal_ker` for the infinite-dimensional version. -/
+/--
+7.6(b) from [axler2024].
+See `ContinuousLinearMap.orthogonal_ker` for the infinite-dimensional version.
+-/
 lemma orthogonal_ker (A : E →ₗ[𝕜] F) : A.kerᗮ = A.adjoint.range := by
   have := FiniteDimensional.completeSpace 𝕜 E
   have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.orthogonal_ker
 
-/-- 7.6(a) from [axler2024].
-See `ContinuousLinearMap.orthogonal_range` for the infinite-dimensional version. -/
+/--
+7.6(a) from [axler2024].
+See `ContinuousLinearMap.orthogonal_range` for the infinite-dimensional version.
+-/
 lemma orthogonal_range (A : E →ₗ[𝕜] F) : A.rangeᗮ = A.adjoint.ker := by
   have := FiniteDimensional.completeSpace 𝕜 E
   have := FiniteDimensional.completeSpace 𝕜 F

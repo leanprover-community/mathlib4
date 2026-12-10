@@ -11,7 +11,8 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! # Manifold structure on real intervals
+/-!
+# Manifold structure on real intervals
 
 The manifold structure on real intervals is defined in `Mathlib.Geometry.Manifold.Instances.Real`.
 We relate it to the manifold structure on the real line, by showing that the inclusion
@@ -51,13 +52,15 @@ variable
 instance (x : ℝ) : One (TangentSpace 𝓘(ℝ) x) where
   one := (1 : ℝ)
 
-/-- Unit vector in the tangent space to a segment, as the image of the unit vector in the real line
+/--
+Unit vector in the tangent space to a segment, as the image of the unit vector in the real line
 under the canonical projection. It is also mapped to the unit vector in the real line through
 the canonical injection, see `mfderiv_subtypeVal_Icc_one`.
 
 Note that one cannot abuse defeqs for this definition: this is *not* the same as the vector
 `fun _ ↦ 1` in `EuclideanSpace ℝ (Fin 1)` through defeqs, as one of the charts of `Icc x y` is
-orientation-reversing. -/
+orientation-reversing.
+-/
 @[no_expose] def oneTangentSpaceIcc {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) :
     TangentSpace (𝓡∂ 1) z :=
   mfderiv[Icc x y] (Set.projIcc x y h.out.le) z 1

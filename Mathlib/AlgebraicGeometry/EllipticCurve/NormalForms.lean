@@ -173,11 +173,13 @@ end VariableChange
 
 /-! ## Short normal form -/
 
-/-- A `WeierstrassCurve` is in short normal form, if its `a₁, a₂, a₃ = 0`.
+/--
+A `WeierstrassCurve` is in short normal form, if its `a₁, a₂, a₃ = 0`.
 In other words it is `Y² = X³ + a₄X + a₆`.
 
 This is the normal form of characteristic ≠ 2 or 3, and
-also the normal form of characteristic = 3 and j = 0. -/
+also the normal form of characteristic = 3 and j = 0.
+-/
 @[mk_iff]
 class IsShortNF : Prop where
   a₁ : W.a₁ = 0

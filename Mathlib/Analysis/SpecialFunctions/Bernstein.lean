@@ -171,7 +171,8 @@ end bernsteinApproximation
 
 open bernsteinApproximation
 
-/-- The Bernstein approximations
+/--
+The Bernstein approximations
 ```
 ∑ k : Fin (n+1), f (k/n : ℝ) * n.choose k * x^k * (1-x)^(n-k)
 ```

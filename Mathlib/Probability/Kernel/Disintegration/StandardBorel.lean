@@ -169,10 +169,12 @@ end Real
 
 section BorelSnd
 
-/-! ### Disintegration of kernels on standard Borel spaces
+/-!
+### Disintegration of kernels on standard Borel spaces
 
 Since every standard Borel space embeds measurably into `ℝ`, we can generalize a disintegration
-property on `ℝ` to all these spaces. -/
+property on `ℝ` to all these spaces.
+-/
 
 open scoped Classical in
 /-- Auxiliary definition for `ProbabilityTheory.Kernel.condKernel`.

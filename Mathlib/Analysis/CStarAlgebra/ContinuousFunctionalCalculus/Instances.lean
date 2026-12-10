@@ -14,7 +14,8 @@ public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero.Unitization
 
-/-! # Instances of the continuous functional calculus
+/-!
+# Instances of the continuous functional calculus
 
 ## Main theorems
 

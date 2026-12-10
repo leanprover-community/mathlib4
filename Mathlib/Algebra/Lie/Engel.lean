@@ -217,7 +217,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 Note that this implies all traditional forms of Engel's theorem via
 `LieModule.nontrivial_max_triv_of_isNilpotent`, `LieModule.isNilpotent_iff_forall`,
-`LieAlgebra.isNilpotent_iff_forall`. -/
+`LieAlgebra.isNilpotent_iff_forall`.
+-/
 theorem LieAlgebra.isEngelian_of_isNoetherian [IsNoetherian R L] : LieAlgebra.IsEngelian R L := by
   intro M _i1 _i2 _i3 _i4 h
   rw [← isNilpotent_range_toEnd_iff R]

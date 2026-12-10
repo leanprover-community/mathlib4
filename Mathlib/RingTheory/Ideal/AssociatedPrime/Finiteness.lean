@@ -98,7 +98,8 @@ theorem IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime :
   have := Submodule.isQuotientEquivQuotientPrime_iff.mpr ⟨x, hp, rfl⟩
   refine ⟨_, by simpa [hs₂], s.snoc _ (hs₂ ▸ this), by simpa, rfl⟩
 
-/-- If a property on finitely generated modules over a Noetherian ring satisfies that:
+/--
+If a property on finitely generated modules over a Noetherian ring satisfies that:
 
 * it holds for zero module (it's formalized as it holds for any module which is subsingleton),
 * it holds for `A ⧸ p` for every prime ideal `p` of `A` (to avoid universe problem,
@@ -109,7 +110,8 @@ then the property holds for every finitely generated modules.
 
 NOTE: This should be the induction principle for `M`, but due to the bug
 https://github.com/leanprover/lean4/issues/4246
-currently it is induction for `Module.Finite A M`. -/
+currently it is induction for `Module.Finite A M`.
+-/
 @[elab_as_elim]
 theorem IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
     ⦃M : Type v⦄ [AddCommGroup M] [Module A M] (_ : Module.Finite A M)

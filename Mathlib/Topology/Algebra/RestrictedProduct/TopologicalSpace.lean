@@ -252,7 +252,8 @@ def homeoBot : (Π i, R i) ≃ₜ (Πʳ i, [R i, A i]_[⊥]) where
 compact, and that `A i` is *compact* for all `i ∈ S`. Then the restricted product
 `Πʳ i, [R i, A i]_[𝓟 S]` is locally compact.
 
-Note: we spell "`S` has finite complement" as `cofinite ≤ 𝓟 S`. -/
+Note: we spell "`S` has finite complement" as `cofinite ≤ 𝓟 S`.
+-/
 theorem weaklyLocallyCompactSpace_of_principal [∀ i, WeaklyLocallyCompactSpace (R i)]
     (hS : cofinite ≤ 𝓟 S) (hAcompact : ∀ i ∈ S, IsCompact (A i)) :
     WeaklyLocallyCompactSpace (Πʳ i, [R i, A i]_[𝓟 S]) where
@@ -302,7 +303,8 @@ theorem topologicalSpace_eq_iSup :
 `Πʳ i, [R i, A i]_[𝓕]` is continuous *iff* its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]`
 (with `𝓕 ≤ 𝓟 s`) is continuous.
 
-See also `RestrictedProduct.continuous_dom_prod_left`. -/
+See also `RestrictedProduct.continuous_dom_prod_left`.
+-/
 theorem continuous_dom {X : Type*} [TopologicalSpace X]
     {f : Πʳ i, [R i, A i]_[𝓕] → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : 𝓕 ≤ 𝓟 S), Continuous (f ∘ inclusion R A hS) := by
@@ -426,7 +428,8 @@ instance [hAopen : Fact (∀ i, IsOpen (A i))] [∀ i, WeaklyLocallyCompactSpace
     .of_forall fun _ ↦ isCompact_iff_compactSpace.mpr inferInstance
 
 include hAopen in
-/-- The **universal property with parameters** of the topology on the restricted product:
+/--
+The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `(Πʳ i, [R i, A i]) × Y` is continuous
 *iff* its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -447,7 +450,8 @@ theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [Topologica
 
 -- TODO: get from the previous one instead of copy-pasting
 include hAopen in
-/-- The **universal property with parameters** of the topology on the restricted product:
+/--
+The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `Y × Πʳ i, [R i, A i]` is continuous
 *iff* its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -471,7 +475,8 @@ include hAopen in
 *iff* its restriction to each `Πʳ i, [R i, A i]_[𝓟 S] × Πʳ i, [R' i, A' i]_[𝓟 S]`
 (with `S` cofinite) is continuous.
 
-This is the key result for continuity of multiplication and addition. -/
+This is the key result for continuity of multiplication and addition.
+-/
 theorem continuous_dom_prod {R' : ι → Type*} {A' : (i : ι) → Set (R' i)}
     [∀ i, TopologicalSpace (R' i)] (hAopen' : ∀ i, IsOpen (A' i))
     {X : Type*} [TopologicalSpace X]

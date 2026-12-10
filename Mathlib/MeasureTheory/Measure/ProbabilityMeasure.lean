@@ -85,7 +85,8 @@ namespace MeasureTheory
 
 section ProbabilityMeasure
 
-/-! ### Probability measures
+/-!
+### Probability measures
 
 In this section we define the type of probability measures on a measurable space `Ω`, denoted by
 `MeasureTheory.ProbabilityMeasure Ω`.
@@ -276,9 +277,11 @@ lemma measurableSet_isProbabilityMeasure :
   ext _
   apply isProbabilityMeasure_iff
 
-/-- The monoidal product is a measurable function from the product of probability spaces over
+/--
+The monoidal product is a measurable function from the product of probability spaces over
 `α` and `β` into the type of probability spaces over `α × β`. Lemma 4.1 of [A synthetic approach to
-Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]. -/
+Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020].
+-/
 theorem measurable_fun_prod {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] :
     Measurable (fun (μ : ProbabilityMeasure α × ProbabilityMeasure β)
       ↦ μ.1.toMeasure.prod μ.2.toMeasure) := by
@@ -519,7 +522,8 @@ end ProbabilityMeasure
 -- section
 section NormalizeFiniteMeasure
 
-/-! ### Normalization of finite measures to probability measures
+/-!
+### Normalization of finite measures to probability measures
 
 This section is about normalizing finite measures to probability measures.
 

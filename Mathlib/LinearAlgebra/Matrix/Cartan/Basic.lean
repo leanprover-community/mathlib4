@@ -124,8 +124,10 @@ def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/-- The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
-We use the transpose of Bourbaki's matrix for consistency with F₄. -/
+/--
+The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
+We use the transpose of Bourbaki's matrix for consistency with F₄.
+-/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]

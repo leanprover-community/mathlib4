@@ -95,7 +95,8 @@ theorem reindex_apply (i i' : B') : M.reindex e i i' = M (e.symm i) (e.symm i') 
 
 variable (n : ℕ)
 
-/-- The Coxeter matrix of type Aₙ.
+/--
+The Coxeter matrix of type Aₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -110,7 +111,8 @@ protected def A : CoxeterMatrix (Fin n) where
   diagonal := by simp
   off_diagonal := by aesop
 
-/-- The Coxeter matrix of type Bₙ.
+/--
+The Coxeter matrix of type Bₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -131,7 +133,8 @@ protected def B : CoxeterMatrix (Fin n) where
 then join n - 1 to n - 3 instead. For n ≥ 4, this gives a fork at n - 3 with tips n - 2 and n - 1.
 For n = 2, both n - 2 and n - 3 are 0. The first branch removes the only edge, giving D₂ = A₁ × A₁.
 For n = 3, the resulting path is 1 — 0 — 2, so D₃ is A₃ up to reindexing. -/
-/-- The Coxeter matrix of type Dₙ.
+/--
+The Coxeter matrix of type Dₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -152,7 +155,8 @@ protected def D : CoxeterMatrix (Fin n) where
   diagonal := by simp
   off_diagonal := by aesop
 
-/-- The Coxeter matrix of type I₂(m).
+/--
+The Coxeter matrix of type I₂(m).
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -167,7 +171,8 @@ protected def I (m : ℕ) : CoxeterMatrix (Fin 2) where
   off_diagonal := by simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₆.
+/--
+The Coxeter matrix of type E₆.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -185,7 +190,8 @@ def E₆ : CoxeterMatrix (Fin 6) where
           2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₇.
+/--
+The Coxeter matrix of type E₇.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -204,7 +210,8 @@ def E₇ : CoxeterMatrix (Fin 7) where
           2, 2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₈.
+/--
+The Coxeter matrix of type E₈.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -224,7 +231,8 @@ def E₈ : CoxeterMatrix (Fin 8) where
           2, 2, 2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type F₄.
+/--
+The Coxeter matrix of type F₄.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -239,7 +247,8 @@ def F₄ : CoxeterMatrix (Fin 4) where
           2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type G₂.
+/--
+The Coxeter matrix of type G₂.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -252,7 +261,8 @@ def G₂ : CoxeterMatrix (Fin 2) where
           6, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type H₃.
+/--
+The Coxeter matrix of type H₃.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -266,7 +276,8 @@ def H₃ : CoxeterMatrix (Fin 3) where
           2, 5, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type H₄.
+/--
+The Coxeter matrix of type H₄.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```

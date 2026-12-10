@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 
-/-! # Transfer instances of the continuous functional calculus
+/-!
+# Transfer instances of the continuous functional calculus
 
 One may transfer instances of the continuous functional calculus across a star algebra equivalence,
 so long as this equivalence is continuous. Crucially, its inverse need not be continuous. This

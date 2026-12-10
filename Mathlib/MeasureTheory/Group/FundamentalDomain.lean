@@ -51,7 +51,8 @@ namespace MeasureTheory
 
 /-- A measurable set `s` is a *fundamental domain* for an additive action of an additive group `G`
 on a measurable space `α` with respect to a measure `μ` if the sets `g +ᵥ s`, `g : G`, are pairwise
-a.e. disjoint and cover the whole space. -/
+a.e. disjoint and cover the whole space.
+-/
 structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [MeasurableSpace α]
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where
   protected nullMeasurableSet : NullMeasurableSet s μ
@@ -60,7 +61,8 @@ structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [
 
 /-- A measurable set `s` is a *fundamental domain* for an action of a group `G` on a measurable
 space `α` with respect to a measure `μ` if the sets `g • s`, `g : G`, are pairwise a.e. disjoint and
-cover the whole space. -/
+cover the whole space.
+-/
 @[to_additive IsAddFundamentalDomain]
 structure IsFundamentalDomain (G : Type*) {α : Type*} [One G] [SMul G α] [MeasurableSpace α]
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where
@@ -639,7 +641,8 @@ lemma IsFundamentalDomain.quotientMeasure_eq [Countable G] {s t : Set α}
 
 end FundamentalDomainMeasure
 
-/-! ## `HasFundamentalDomain` typeclass
+/-!
+## `HasFundamentalDomain` typeclass
 
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
@@ -696,7 +699,8 @@ lemma IsFundamentalDomain.covolume_eq_volume (ν : Measure α) [Countable G]
 
 end HasFundamentalDomain
 
-/-! ## `QuotientMeasureEqMeasurePreimage` typeclass
+/-!
+## `QuotientMeasureEqMeasurePreimage` typeclass
 
 This typeclass describes a situation in which a measure `μ` on `α ⧸ G` can be computed by
 taking a measure `ν` on `α` of the intersection of the pullback with a fundamental domain.

@@ -27,7 +27,8 @@ def getMainTarget'' : TacticM Expr := do
 and `Messages`. This means that hovers and error messages created within `x` are preserved.
 
 Note: `x` is run under `withSaveInfoContext` in order to propagate hovers and messages correctly.
-This means that pre-existing infotrees are not accessible from within `x`. -/
+This means that pre-existing infotrees are not accessible from within `x`.
+-/
 def commitIfNoExPreservingInfoAndMessages {α} (x : TacticM α) : TacticM α := do
   let saved ← saveState
   Tactic.tryCatch (withSaveInfoContext x) fun ex => do

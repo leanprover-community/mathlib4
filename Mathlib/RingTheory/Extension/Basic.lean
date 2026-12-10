@@ -192,7 +192,8 @@ section
 variable [Algebra R R'] [Algebra R' R''] [Algebra R R'']
 variable [Algebra S S'] [Algebra S' S''] [Algebra S S'']
 
-/-- Given a commuting square
+/--
+Given a commuting square
 ```
 R --→ P -→ S
 |          |

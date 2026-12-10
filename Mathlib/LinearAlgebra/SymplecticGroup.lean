@@ -378,7 +378,8 @@ private lemma det_eq_one_of_isLocalRing [IsLocalRing R] {M : Matrix (l ⊕ l) (l
     rw [Lx_mul, det_one_if_fromBlocks_invertible h_fromBlocks_in]
   rwa [det_mul, det_fromBlocks_zero₂₁, det_one, one_mul, one_mul] at h_main
 
-/-- Symplectic matrices have determinant 1.
+/--
+Symplectic matrices have determinant 1.
 
 The proof strategy comes in two steps:
 1. Consider a symplectic matrix `M` over a local ring, we can construct a matrix of the

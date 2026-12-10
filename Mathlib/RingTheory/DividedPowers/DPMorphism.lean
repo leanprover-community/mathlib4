@@ -7,7 +7,8 @@ module
 
 public import Mathlib.RingTheory.DividedPowers.Basic
 
-/-! # Divided power morphisms
+/-!
+# Divided power morphisms
 
 Let `A` and `B` be commutative (semi)rings, let `I` be an ideal of `A` and let `J` be an ideal of
 `B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a *divided
@@ -132,7 +133,8 @@ def mk' {f : A →+* B} (hf : IsDPMorphism hI hJ f) : DPMorphism hI hJ :=
 variable (hI hJ)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- Given a ring homomorphism `A → B` and ideals `I ⊆ A` and `J ⊆ B` such that `I.map f ≤ J`,
+/--
+Given a ring homomorphism `A → B` and ideals `I ⊆ A` and `J ⊆ B` such that `I.map f ≤ J`,
   this is the `A`-ideal on which `f (hI.dpow n x) = hJ.dpow n (f x)`.
   See [N. Roby, *Les algèbres à puissances dividées* (Proposition 2)][Roby-1965]. -/
 def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J) : Ideal A where
@@ -157,7 +159,8 @@ def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J)
       hJ.dpow_mul (hf (mem_map_of_mem f hx.1)), hx.2 n]
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- The `DPMorphism` induced by a ring morphism, given that divided powers are compatible on a
+/--
+The `DPMorphism` induced by a ring morphism, given that divided powers are compatible on a
   generating set.
   See [N. Roby, *Les algèbres à puissances dividées* (Proposition 3)][Roby-1965]. -/
 def fromGens {f : A →+* B} {S : Set A} (hS : I = span S) (hf : I.map f ≤ J)
@@ -238,7 +241,8 @@ theorem dpow_comp_from_gens {S : Set A} (hS : I = span S) (hS' : ∀ s ∈ S, f 
     ∀ {n}, ∀ a ∈ I, hJ.dpow n (f a) = f (hI.dpow n a) :=
   (IsDPMorphism.on_span hI hJ hS hS' hdp).dpow_comp
 
-/-- If two divided power structures on the ideal `I` agree on a generating set, then they are
+/--
+If two divided power structures on the ideal `I` agree on a generating set, then they are
   equal.
   See [N. Roby, *Les algèbres à puissances dividées* (Corollary to Proposition 3)][Roby-1965]. -/
 theorem dpow_eq_from_gens {S : Set A} (hS : I = span S)

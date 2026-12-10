@@ -41,9 +41,11 @@ theorem Order.cof_int : cof ℤ = ℵ₀ := by simp
 -- TODO: generalize to `OrderType`
 namespace Ordinal
 
-/-- The cofinality on an ordinal is the `Order.cof` of any isomorphic linear order.
+/--
+The cofinality on an ordinal is the `Order.cof` of any isomorphic linear order.
 
-In particular, `cof 0 = 0` and `cof (succ o) = 1`. -/
+In particular, `cof 0 = 0` and `cof (succ o) = 1`.
+-/
 def cof (o : Ordinal.{u}) : Cardinal.{u} :=
   o.liftOnWellOrder (fun α _ _ ↦ Order.cof α) fun _ _ _ _ _ _ h ↦
     let ⟨f⟩ := type_eq.1 h

@@ -29,7 +29,8 @@ variable (F K : Type*) [Field F] [Field K] [Algebra F K]
 
 /-- Typeclass for normal field extensions: an algebraic extension of fields `K/F` is *normal*
 if the minimal polynomial of every element `x` in `K` splits in `K`, i.e. every `F`-conjugate
-of `x` is in `K`. -/
+of `x` is in `K`.
+-/
 @[stacks 09HM]
 class Normal : Prop extends Algebra.IsAlgebraic F K where
   splits' (x : K) : Splits ((minpoly F x).map (algebraMap F K))

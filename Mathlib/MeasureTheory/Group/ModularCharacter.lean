@@ -37,9 +37,11 @@ namespace Measure
 
 variable {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [LocallyCompactSpace G]
 
-/-- The modular character as a map is `g ↦ μ (· * g⁻¹) / μ`, where `μ` is a left Haar measure.
+/--
+The modular character as a map is `g ↦ μ (· * g⁻¹) / μ`, where `μ` is a left Haar measure.
 
-  See also `modularCharacter` that defines the map as a homomorphism. -/
+  See also `modularCharacter` that defines the map as a homomorphism.
+-/
 @[to_additive /-- The additive modular character as a map is `g ↦ μ (· - g) / μ`, where `μ` is an
   left additive Haar measure. -/]
 noncomputable def modularCharacterFun (g : G) : ℝ≥0 :=

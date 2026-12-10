@@ -7,7 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.EpiMono
 
-/-! # Normal forms for morphisms in `SimplexCategoryGenRel`.
+/-!
+# Normal forms for morphisms in `SimplexCategoryGenRel`.
 
 In this file, we establish that `P_δ` and `P_σ` morphisms in `SimplexCategoryGenRel`
 each admits a normal form.

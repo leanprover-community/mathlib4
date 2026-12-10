@@ -168,8 +168,10 @@ section Fintype
 variable [DecidableEq ι] [Fintype ι] (b : Basis ι R M)
 
 attribute [-ext] AlgebraTensorModule.curry_injective in
-/-- If `M` is free, the natural linear map $M^* ⊗ N → Hom(M, N)$ is an equivalence. This function
-provides this equivalence in return for a basis of `M`. -/
+/--
+If `M` is free, the natural linear map $M^* ⊗ N → Hom(M, N)$ is an equivalence. This function
+provides this equivalence in return for a basis of `M`.
+-/
 -- We manually create simp-lemmas because `@[simps]` generates a malformed lemma
 noncomputable def dualTensorHomEquivOfBasis : Module.Dual R M ⊗[R] N ≃ₗ[R] M →ₗ[R] N :=
   LinearEquiv.ofLinearMap (dualTensorHom R M N)

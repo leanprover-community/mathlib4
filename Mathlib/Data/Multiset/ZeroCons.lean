@@ -128,7 +128,8 @@ section Rec
 
 variable {C : Multiset α → Sort*}
 
-/-- Dependent recursor on multisets.
+/--
+Dependent recursor on multisets.
 TODO: should be @[recursor 6], but then the definition of `Multiset.pi` fails with a stack
 overflow in `whnf`.
 -/

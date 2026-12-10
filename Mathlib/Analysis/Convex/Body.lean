@@ -179,8 +179,10 @@ theorem hausdorffEDist_ne_top {K L : ConvexBody V} : Metric.hausdorffEDist (K : 
   apply_rules [Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded, ConvexBody.nonempty,
     ConvexBody.isBounded]
 
-/-- Convex bodies in a fixed seminormed space $V$ form a pseudo-metric space under the Hausdorff
-metric. -/
+/--
+Convex bodies in a fixed seminormed space $V$ form a pseudo-metric space under the Hausdorff
+metric.
+-/
 noncomputable instance : PseudoMetricSpace (ConvexBody V) where
   dist K L := Metric.hausdorffDist (K : Set V) L
   dist_self _ := Metric.hausdorffDist_self_zero

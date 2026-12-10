@@ -76,7 +76,8 @@ there exists a lift `a : R` of `a₀` that is a root of `f`.
 (Here, saying that a root `b` of a polynomial `g` is *simple* means that `g.derivative.eval b` is a
 unit. Warning: if `R/I` is not a field then it is not enough to assume that `g` has a factorization
 into monic linear factors in which `X - b` shows up only once; for example `1` is not a simple root
-of `X^2-1` over `ℤ/4ℤ`.) -/
+of `X^2-1` over `ℤ/4ℤ`.)
+-/
 class HenselianRing (R : Type*) [CommRing R] (I : Ideal R) : Prop where
   jac : I ≤ Ring.jacobson R
   is_henselian :
@@ -90,7 +91,8 @@ there exists a lift `a : R` of `a₀` that is a root of `f`.
 `g.derivative.eval b ≠ 0`.)
 
 In other words, `R` is local Henselian if it is Henselian at the ideal `I`,
-in the sense of `HenselianRing`. -/
+in the sense of `HenselianRing`.
+-/
 class HenselianLocalRing (R : Type*) [CommRing R] : Prop extends IsLocalRing R where
   is_henselian :
     ∀ (f : R[X]) (_ : f.Monic) (a₀ : R) (_ : f.eval a₀ ∈ maximalIdeal R)

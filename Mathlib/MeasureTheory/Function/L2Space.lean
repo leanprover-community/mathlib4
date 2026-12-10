@@ -10,7 +10,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! # `L^2` space
+/-!
+# `L^2` space
 
 If `E` is an inner product space over `𝕜` (`ℝ` or `ℂ`), then `Lp E 2 μ`
 (defined in `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`)

@@ -161,10 +161,12 @@ lemma nonsingular_iff_of_Y_eq_negY {P : Fin 3 → F} (hPz : P z ≠ 0) (hy : P y
 /-! ## Doubling formulae in projective coordinates -/
 
 variable (W) in
-/-- The unit associated to a representative of `2 • P` for a projective point representative `P` on
+/--
+The unit associated to a representative of `2 • P` for a projective point representative `P` on
 a Weierstrass curve `W` that is `2`-torsion.
 
-More specifically, the unit `u` such that `W.add P P = u • ![0, 1, 0]` where `P = W.neg P`. -/
+More specifically, the unit `u` such that `W.add P P = u • ![0, 1, 0]` where `P = W.neg P`.
+-/
 noncomputable def dblU (P : Fin 3 → F) : F :=
   eval P W.polynomialX ^ 3 / P z ^ 2
 
@@ -466,11 +468,13 @@ lemma dblXYZ_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P
 
 /-! ## Addition formulae in projective coordinates -/
 
-/-- The unit associated to a representative of `P + Q` for two projective point representatives `P`
+/--
+The unit associated to a representative of `P + Q` for two projective point representatives `P`
 and `Q` on a Weierstrass curve `W` that are not `2`-torsion.
 
 More specifically, the unit `u` such that `W.add P Q = u • ![0, 1, 0]` where `P x / P z = Q x / Q z`
-but `P ≠ W.neg P`. -/
+but `P ≠ W.neg P`.
+-/
 def addU (P Q : Fin 3 → F) : F :=
   -(P y * Q z - Q y * P z) ^ 3 / (P z * Q z)
 

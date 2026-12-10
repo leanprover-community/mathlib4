@@ -9,7 +9,8 @@ module
 public import Mathlib.Data.Set.PowersetCard
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.MaximalSubgroups
 
-/-! # Combinations
+/-!
+# Combinations
 
 Combinations in a type are finite subsets of given cardinality.
 This file provides some API for handling them in the context of a group action.

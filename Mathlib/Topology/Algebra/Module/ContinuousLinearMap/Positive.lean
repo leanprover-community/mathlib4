@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-/-! # Positive continuous linear maps
+/-!
+# Positive continuous linear maps
 
 This file contains the continuous version of `PositiveLinearMap`. While positive linear maps between
 C⋆-algebras are automatically continuous (see `PositiveLinearMap.exists_norm_apply_le` which leads

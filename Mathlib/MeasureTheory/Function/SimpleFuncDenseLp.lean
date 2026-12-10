@@ -823,7 +823,8 @@ end Lp
 
 variable [MeasurableSpace α] [NormedAddCommGroup E] {f : α → E} {p : ℝ≥0∞} {μ : Measure α}
 
-/-- To prove something for an arbitrary `Lp` function in a second countable Borel normed group, it
+/--
+To prove something for an arbitrary `Lp` function in a second countable Borel normed group, it
 suffices to show that
 
 * the property holds for (multiples of) characteristic functions;
@@ -842,7 +843,8 @@ theorem Lp.induction [_i : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞) (motive : Lp 
   · exact fun c s => indicatorConst c
   · exact fun f g hf hg => add hf hg
 
-/-- To prove something for an arbitrary `MemLp` function in a second countable
+/--
+To prove something for an arbitrary `MemLp` function in a second countable
 Borel normed group, it suffices to show that
 
 * the property holds for (multiples of) characteristic functions;
@@ -934,7 +936,8 @@ protected theorem L1.SimpleFunc.integrable (f : α →₁ₛ[μ] E) :
     Integrable (Lp.simpleFunc.toSimpleFunc f) μ := by
   rw [← memLp_one_iff_integrable]; exact Lp.simpleFunc.memLp f
 
-/-- To prove something for an arbitrary integrable function in a normed group,
+/--
+To prove something for an arbitrary integrable function in a normed group,
 it suffices to show that
 
 * the property holds for (multiples of) characteristic functions;

@@ -276,7 +276,8 @@ end Lattice
 ### Distributive lattices
 -/
 
-/-- A distributive lattice is a lattice that satisfies any of four
+/--
+A distributive lattice is a lattice that satisfies any of four
 equivalent distributive properties (of `sup` over `inf` or `inf` over `sup`,
 on the left or right).
 

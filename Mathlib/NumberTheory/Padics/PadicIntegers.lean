@@ -184,7 +184,8 @@ def ofIntSeq (seq : ℕ → ℤ) (h : IsCauSeq (padicNorm p) fun n => seq n) : �
       split_ifs with hne <;> norm_cast
       apply padicNorm.of_int⟩
 
-/-! ### Instances
+/-!
+### Instances
 
 We now show that `ℤ_[p]` is a
 

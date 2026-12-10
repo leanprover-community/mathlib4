@@ -47,7 +47,8 @@ variable {α : Type*} {mα : MeasurableSpace α}
 
 namespace Kernel
 
-/-- A kernel `κ : Kernel α α` is `φ`-irreducible (w.r.t. a given measure `φ` on `α`),
+/--
+A kernel `κ : Kernel α α` is `φ`-irreducible (w.r.t. a given measure `φ` on `α`),
 if for every measurable set `A` with positive measure under `φ`,
 and for every `a : α`, there exists an integer `n` such that `(κ ^ n) a A > 0`.
 Ref. *Meyn-Tweedie* Proposition 4.2.1(ii), page 89 -/

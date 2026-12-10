@@ -11,7 +11,8 @@ public import Mathlib.CategoryTheory.Triangulated.Functor
 
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.ComposableArrows
 
-/-! # Localization of triangulated categories
+/-!
+# Localization of triangulated categories
 
 If `L : C ⥤ D` is a localization functor for a class of morphisms `W` that is compatible
 with the triangulation on the category `C` and admits a left calculus of fractions,

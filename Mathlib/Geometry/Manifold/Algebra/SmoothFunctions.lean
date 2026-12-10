@@ -303,7 +303,8 @@ section ModuleOverContinuousFunctions
 ### Structure as module over scalar functions
 
 If `V` is a module over `𝕜`, then we show that the space of `C^n` functions from `N` to `V`
-is naturally a vector space over the ring of `C^n` functions from `N` to `𝕜`. -/
+is naturally a vector space over the ring of `C^n` functions from `N` to `𝕜`.
+-/
 
 /-- `C^n` scalar-valued functions act by left-multiplication on `C^n` functions. -/
 instance instSMul' {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] :

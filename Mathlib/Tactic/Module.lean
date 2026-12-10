@@ -10,7 +10,8 @@ public meta import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Tactic.Ring
 
-/-! # A tactic for normalization over modules
+/-!
+# A tactic for normalization over modules
 
 This file provides the two tactics `match_scalars` and `module`.  Given a goal which is an equality
 in a type `M` (with `M` an `AddCommMonoid`), the `match_scalars` tactic parses the LHS and RHS of
@@ -38,19 +39,22 @@ namespace Mathlib.Tactic.Module
 
 @[expose] section
 
-/-! ### Theory of lists of pairs (scalar, vector)
+/-!
+### Theory of lists of pairs (scalar, vector)
 
 This section contains the lemmas which are orchestrated by the `match_scalars` and `module` tactics
 to prove goals in modules.  The basic object which these lemmas concern is `NF R M`, a type synonym
 for a list of ordered pairs in `R × M`, where typically `M` is an `R`-module.
 -/
 
-/-- Basic theoretical "normal form" object of the `match_scalars` and `module` tactics: a type
+/--
+Basic theoretical "normal form" object of the `match_scalars` and `module` tactics: a type
 synonym for a list of ordered pairs in `R × M`, where typically `M` is an `R`-module.  This is the
 form to which the tactics reduce module expressions.
 
 (It is not a full "normal form" because the scalars, i.e. `R` components, are not themselves
-ring-normalized. But this partial normal form is more convenient for our purposes.) -/
+ring-normalized. But this partial normal form is more convenient for our purposes.)
+-/
 def NF (R : Type*) (M : Type*) := List (R × M)
 
 namespace NF
@@ -242,7 +246,8 @@ variable {u v : Level}
 
 /-! ### Lists of expressions representing scalars and vectors, and operations on such lists -/
 
-/-- Basic meta-code "normal form" object of the `match_scalars` and `module` tactics: a type synonym
+/--
+Basic meta-code "normal form" object of the `match_scalars` and `module` tactics: a type synonym
 for a list of ordered triples comprising expressions representing terms of two types `R` and `M`
 (where typically `M` is an `R`-module), together with a natural number "index".
 
@@ -302,7 +307,8 @@ meta def add (iR : Q(Semiring $R)) : qNF R M → qNF R M → qNF R M
     else
       ((a₂, x₂), k₂) :: add iR (((a₁, x₁), k₁) :: t₁) t₂
 
-/-- Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
+/--
+Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
 and a natural number), recursively construct a proof that in the `$R`-module `$M`, the sum of the
 "linear combinations" represented by `l₁` and `l₂` is the linear combination represented by
 `Module.qNF.add iR l₁ l₁`. -/
@@ -348,7 +354,8 @@ def sub (iR : Q(Ring $R)) : qNF R M → qNF R M → qNF R M
     else
       ((q(-$a₂), x₂), k₂) :: sub iR (((a₁, x₁), k₁) :: t₁) t₂
 
-/-- Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
+/--
+Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
 and a natural number), recursively construct a proof that in the `$R`-module `$M`, the difference
 of the "linear combinations" represented by `l₁` and `l₂` is the linear combination represented by
 `Module.qNF.sub iR l₁ l₁`. -/
@@ -421,7 +428,8 @@ end qNF
 
 variable {M : Q(Type v)}
 
-/-- The main algorithm behind the `match_scalars` and `module` tactics: partially-normalizing an
+/--
+The main algorithm behind the `match_scalars` and `module` tactics: partially-normalizing an
 expression in an additive commutative monoid `M` into the form c1 • x1 + c2 • x2 + ... c_k • x_k,
 where x1, x2, ... are distinct atoms in `M`, and c1, c2, ... are scalars. The scalar type of the
 expression is not pre-determined: instead it starts as `ℕ` (when each atom is initially given a
@@ -437,7 +445,8 @@ Mathlib.
 
 Possible TODO, if poor performance on large problems is witnessed: switch the implementation from
 `AtomM` to `CanonM`, per the discussion
-https://github.com/leanprover-community/mathlib4/pull/16593/files#r1749623191 -/
+https://github.com/leanprover-community/mathlib4/pull/16593/files#r1749623191
+-/
 partial def parse (iM : Q(AddCommMonoid $M)) (x : Q($M)) :
     AtomM (Σ u : Level, Σ R : Q(Type u), Σ iR : Q(Semiring $R), Σ _ : Q(@Module $R $M $iR $iM),
       Σ l : qNF R M, Q($x = NF.eval $(l.toNF))) := do
@@ -621,7 +630,8 @@ def postprocess (mvarId : MVarId) : MetaM MVarId := do
     throwError "internal error in match_scalars tactic: postprocessing should not close goals"
   return r
 
-/-- Given a goal which is an equality in a type `M` (with `M` an `AddCommMonoid`), parse the LHS and
+/--
+Given a goal which is an equality in a type `M` (with `M` an `AddCommMonoid`), parse the LHS and
 RHS of the goal as linear combinations of `M`-atoms over some semiring `R`, and reduce the goal to
 the respective equalities of the `R`-coefficients of each atom. -/
 def matchScalars (g : MVarId) : MetaM (List MVarId) := do

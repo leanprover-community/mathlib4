@@ -13,7 +13,8 @@ import Mathlib.Algebra.Category.Grp.Preadditive
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Module.Pi
 
-/-! # The cochain complex of homomorphisms between cochain complexes
+/-!
+# The cochain complex of homomorphisms between cochain complexes
 
 If `F` and `G` are cochain complexes (indexed by `ℤ`) in a preadditive category,
 there is a cochain complex of abelian groups whose `0`-cocycles identify to

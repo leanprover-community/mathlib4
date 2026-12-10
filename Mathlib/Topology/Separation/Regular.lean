@@ -74,7 +74,8 @@ section RegularSpace
 
 /-- A topological space is called a *regular space* if for any closed set `s` and `a ∉ s`, there
 exist disjoint open sets `U ⊇ s` and `V ∋ a`. We formulate this condition in terms of `Disjoint`ness
-of filters `𝓝ˢ s` and `𝓝 a`. -/
+of filters `𝓝ˢ s` and `𝓝 a`.
+-/
 @[mk_iff]
 class RegularSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- If `a` is a point that does not belong to a closed set `s`, then `a` and `s` admit disjoint
@@ -662,7 +663,8 @@ section CompletelyNormal
 
 /-- A topological space `X` is a *completely normal space* provided that for any two sets `s`, `t`
 such that if both `closure s` is disjoint with `t`, and `s` is disjoint with `closure t`,
-then there exist disjoint neighbourhoods of `s` and `t`. -/
+then there exist disjoint neighbourhoods of `s` and `t`.
+-/
 class CompletelyNormalSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- If `closure s` is disjoint with `t`, and `s` is disjoint with `closure t`, then `s` and `t`
   admit disjoint neighbourhoods. -/

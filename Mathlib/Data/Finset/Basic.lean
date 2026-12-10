@@ -401,14 +401,16 @@ theorem subset_union_elim {s : Finset α} {t₁ t₂ : Set α} (h : ↑s ⊆ t�
 
 -- This is not a good simp lemma, as it would prevent `Finset.mem_filter` from firing
 -- on, e.g. `x ∈ s.filter (Eq b)`.
-/-- After filtering out everything that does not equal a given value, at most that value remains.
+/--
+After filtering out everything that does not equal a given value, at most that value remains.
 
   This is equivalent to `filter_eq'` with the equality the other way.
 -/
 theorem filter_eq [DecidableEq β] (s : Finset β) (b : β) :
     s.filter (Eq b) = ite (b ∈ s) {b} ∅ := by grind
 
-/-- After filtering out everything that does not equal a given value, at most that value remains.
+/--
+After filtering out everything that does not equal a given value, at most that value remains.
 
   This is equivalent to `filter_eq` with the equality the other way.
 -/

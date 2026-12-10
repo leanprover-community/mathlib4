@@ -37,7 +37,8 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 ### Continuity of the inner product
 -/
 
-/-- When an inner product space `E` over `𝕜` is considered as a real normed space, its inner
+/--
+When an inner product space `E` over `𝕜` is considered as a real normed space, its inner
 product satisfies `IsBoundedBilinearMap`.
 
 In order to state these results, we need a `NormedSpace ℝ E` instance. We will later establish

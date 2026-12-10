@@ -102,7 +102,8 @@ def mkUncurryFun (n : Nat) (f : Expr) : MetaM Expr := do
       let xs' ← mkProdSplitElem xProd n
       mkLambdaFVars #[xProd] (← mkAppM' f xs').headBeta
 
-/-- Eta expand `f` in only one variable and reduce in others.
+/--
+Eta expand `f` in only one variable and reduce in others.
 
 Examples:
 ```
@@ -110,7 +111,8 @@ Examples:
   fun x y => f x y ==> fun x => f x
   HAdd.hAdd y      ==> fun x => HAdd.hAdd y x
   HAdd.hAdd        ==> fun x => HAdd.hAdd x
-``` -/
+```
+-/
 def etaExpand1 (f : Expr) : MetaM Expr := do
   let f := f.eta
   if f.isLambda then
@@ -128,7 +130,8 @@ private def betaThroughLetAux (f : Expr) (args : List Expr) : Expr :=
   | .mdata _ b, args => betaThroughLetAux b args
   | f, args => mkAppN f args.toArray
 
-/-- Apply the given arguments to `f`, beta-reducing if `f` is a lambda expression. This variant
+/--
+Apply the given arguments to `f`, beta-reducing if `f` is a lambda expression. This variant
 does beta-reduction through let bindings without inlining them.
 
 Example
@@ -141,7 +144,8 @@ let y := a * a; a + y + b
 def betaThroughLet (f : Expr) (args : Array Expr) : Expr :=
   betaThroughLetAux f args.toList
 
-/-- Beta reduces head of an expression, `(fun x => e) a` ==> `e[x/a]`. This version applies
+/--
+Beta reduces head of an expression, `(fun x => e) a` ==> `e[x/a]`. This version applies
 arguments through let bindings without inlining them.
 
 Example

@@ -94,7 +94,8 @@ lemma isCover_iff_subset_iUnion_closedEBall :
 alias isCover_iff_subset_iUnion_emetricClosedBall :=
   isCover_iff_subset_iUnion_closedEBall
 
-/-- A maximal `ε`-separated subset of a set `s` is an `ε`-cover of `s`.
+/--
+A maximal `ε`-separated subset of a set `s` is an `ε`-cover of `s`.
 
 [R. Vershynin, *High Dimensional Probability*][vershynin2018high], 4.2.6. -/
 nonrec lemma IsCover.of_maximal_isSeparated (hN : Maximal (fun N ↦ N ⊆ s ∧ IsSeparated ε N) N) :
@@ -172,7 +173,8 @@ lemma IsCover.isCompact (hsN : IsCover ε s N) (hs : IsClosed s) (hN : IsCompact
 lemma IsCover.isCompact_closure (hsN : IsCover ε s N) (hN : IsCompact N) :
     IsCompact (closure s) := (hsN.closure hN.isClosed).isCompact isClosed_closure hN
 
-/-- A set in a proper metric space admits a finite cover iff it is relatively compact.
+/--
+A set in a proper metric space admits a finite cover iff it is relatively compact.
 
 [R. Vershynin, *High Dimensional Probability*][vershynin2018high], 4.2.3. Note that the print
 edition incorrectly claims that this holds without the `ProperSpace X` assumption. -/

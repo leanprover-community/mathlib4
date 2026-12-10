@@ -12,7 +12,8 @@ public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Module.Equiv.Basic
 
-/-! # Shifting cochains
+/-!
+# Shifting cochains
 
 Let `C` be a preadditive category. Given two cochain complexes (indexed by `ℤ`),
 the type of cochains `HomComplex.Cochain K L n` of degree `n` was introduced

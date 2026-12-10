@@ -80,7 +80,8 @@ All linters imported here have no bulk imports;
 
 public section
 
-/-- Define a linter set of all mathlib syntax linters which are enabled by default.
+/--
+Define a linter set of all mathlib syntax linters which are enabled by default.
 
 Projects depending on mathlib can use `set_option linter.mathlibStandardSet true` to enable
 all these linters, or add the `weak.linter.mathlibStandardSet` option to their lakefile.

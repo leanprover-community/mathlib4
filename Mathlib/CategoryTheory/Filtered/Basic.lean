@@ -77,7 +77,8 @@ variable (C : Type u) [Category.{v} C]
 
 to_dual_name_hint Coeq Eq, Left Right
 
-/-- A category `IsFilteredOrEmpty` if
+/--
+A category `IsFilteredOrEmpty` if
 1. for every pair of objects there exists another object "to the right", and
 2. for every pair of parallel morphisms there exists a morphism to the right so the compositions
    are equal.
@@ -103,22 +104,26 @@ class IsCofilteredOrEmpty : Prop where
   so the compositions are equal -/
   cone_maps : ∀ ⦃X Y : C⦄ (f g : X ⟶ Y), ∃ (W : _) (h : W ⟶ X), h ≫ f = h ≫ g
 
-/-- A category `IsFiltered` if
+/--
+A category `IsFiltered` if
 1. for every pair of objects there exists another object "to the right",
 2. for every pair of parallel morphisms there exists a morphism to the right so the compositions
    are equal, and
-3. there exists some object. -/
+3. there exists some object.
+-/
 @[stacks 002V "They also define a diagram being filtered."]
 class IsFiltered : Prop extends IsFilteredOrEmpty C where
   /-- a filtered category must be non-empty -/
   -- This should be an instance but it causes significant slowdown
   [nonempty : Nonempty C]
 
-/-- A category `IsCofiltered` if
+/--
+A category `IsCofiltered` if
 1. for every pair of objects there exists another object "to the left",
 2. for every pair of parallel morphisms there exists a morphism to the left so the compositions
    are equal, and
-3. there exists some object. -/
+3. there exists some object.
+-/
 @[stacks 04AZ, to_dual]
 class IsCofiltered : Prop extends IsCofilteredOrEmpty C where
   /-- a cofiltered category must be non-empty -/
@@ -560,7 +565,8 @@ theorem span {i j j' : C} (f : i ⟶ j) (f' : i ⟶ j') :
   let ⟨k, e, he⟩ := IsFilteredOrEmpty.cocone_maps (f ≫ G) (f' ≫ G')
   ⟨k, G ≫ e, G' ≫ e, by simpa only [← Category.assoc] ⟩
 
-/-- Given a "bowtie" of morphisms
+/--
+Given a "bowtie" of morphisms
 ```
  j₁   j₂
  |\  /|
@@ -575,7 +581,8 @@ in a filtered category, we can construct an object `s` and two morphisms from `k
 making the resulting squares commute.
 -/
 @[to_dual
-/-- Given a "bowtie" of morphisms
+/--
+Given a "bowtie" of morphisms
 ```
  k₁   k₂
  |\  /|
@@ -595,7 +602,8 @@ theorem bowtie {j₁ j₂ k₁ k₂ : C} (f₁ : j₁ ⟶ k₁) (g₁ : j₁ ⟶
   simp_rw [Category.assoc] at hs
   exact ⟨s, k₁t ≫ ts, k₂t ≫ ts, by simp only [← Category.assoc, ht], hs⟩
 
-/-- Given a "crown" of morphisms
+/--
+Given a "crown" of morphisms
 ```
   j₁   j₂   j₃  ... jₙ
  /  \  /\  /  \
@@ -625,7 +633,8 @@ theorem crown
     obtain ⟨t, α, β, h₁, h₂⟩ := bowtie α₁ α₂ β₁ β₂
     exact ⟨t, α₁ ≫ α, β₁ ≫ α, Option.rec (by grind) (by grind)⟩
 
-/-- Given a "crown" of morphisms
+/--
+Given a "crown" of morphisms
 ```
   j₁   j₂   j₃
  /  \  /\  /  \
@@ -660,7 +669,8 @@ theorem crown₄
      (Fin.cons g₁ (Fin.cons g₂ (Fin.cons g₃ (Fin.cons g₄ nofun))))
   exact ⟨s, α, β, H 0, H 1, H 2, H 3⟩
 
-/-- Given a "tulip" of morphisms
+/--
+Given a "tulip" of morphisms
 ```
  j₁    j₂    j₃
  |\   / \   / |

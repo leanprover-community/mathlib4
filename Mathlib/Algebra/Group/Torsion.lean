@@ -96,10 +96,12 @@ theorem IsMulTorsionFree.pow_right_inj (ha : a ≠ 1) {n m : ℕ} : a ^ n = a ^ 
 
 end CancelMonoid
 
-/-- A commutative torsion-free monoid has unique roots.
+/--
+A commutative torsion-free monoid has unique roots.
 
 This is not an instance, to avoid an expensive instance loop with
-`HasUniqueRoots M → IsMulTorsionFree M`. -/
+`HasUniqueRoots M → IsMulTorsionFree M`.
+-/
 @[to_additive /-- A commutative torsion-free additive monoid has unique divisibility.
 
 This is not an instance, to avoid an expensive instance loop with

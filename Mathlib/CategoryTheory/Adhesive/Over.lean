@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Adhesive.Basic
 
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 
-/-! # Adhesive structure on slice categories
+/-!
+# Adhesive structure on slice categories
 
 The slice category `Over B` inherits the property of being adhesive from the
 base category, and dually so does the coslice category `Under B`.

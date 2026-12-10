@@ -302,7 +302,8 @@ theorem mem_image_univ_iff_mem_range {α β : Type*} [Fintype α] [DecidableEq �
 
 open Batteries.ExtendedBinder Lean Meta
 
-/-- `finset% t` elaborates `t` as a `Finset`.
+/--
+`finset% t` elaborates `t` as a `Finset`.
 If `t` is a `Set`, then inserts `Set.toFinset`.
 Does not make use of the expected type; useful for big operators over finsets.
 ```

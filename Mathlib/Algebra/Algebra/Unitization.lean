@@ -175,9 +175,11 @@ instance instNontrivialRight {𝕜 A} [Nonempty 𝕜] [Nontrivial A] :
 
 end Basic
 
-/-! ### Structures inherited from `Prod`
+/-!
+### Structures inherited from `Prod`
 
-Additive operators and scalar multiplication operate elementwise. -/
+Additive operators and scalar multiplication operate elementwise.
+-/
 
 section Additive
 

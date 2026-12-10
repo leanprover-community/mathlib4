@@ -63,7 +63,8 @@ open CategoryTheory.Limits
 
 namespace TopCat
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. An object `U i` for each `i : J`.
 3. An object `V i j` for each `i j : J`.
@@ -260,7 +261,8 @@ theorem ι_isOpenEmbedding (i : D.J) : IsOpenEmbedding (𝖣.ι i) :=
   .of_continuous_injective_isOpenMap (𝖣.ι i).hom.continuous_toFun (D.ι_injective i) fun U h =>
     D.open_image_open i ⟨U, h⟩
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A bundled topological space `U i` for each `i : J`.
 3. An open set `V i j ⊆ U i` for each `i j : J`.

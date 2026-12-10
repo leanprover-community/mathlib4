@@ -88,7 +88,8 @@ end Measure
 /-- A measure `μ` *has no atoms* if there is no measurable set `s` of positive measure such that
 every measurable subset of `s` has measure `0` or `μ s`. Equivalently (see
 `noAtoms_iff_forall_exists`), every measurable set `s` with `0 < μ s` contains a measurable `t`
-with `0 < μ t < μ s`. -/
+with `0 < μ t < μ s`.
+-/
 @[mk_iff]
 class NoAtoms (μ : Measure α) : Prop where
   not_isAtom : ∀ s, ¬μ.IsAtom s

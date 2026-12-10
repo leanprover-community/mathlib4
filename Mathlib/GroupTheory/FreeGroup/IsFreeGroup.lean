@@ -278,17 +278,21 @@ theorem lift_symm_apply (f : G →* H) (a : Generators G) : (lift.symm f) a = f 
 theorem ext_hom ⦃f g : G →* H⦄ (h : ∀ a : Generators G, f (of a) = g (of a)) : f = g :=
   lift.symm.injective (funext h)
 
-/-- The universal property of a free group: A function from the generators of `G` to another
+/--
+The universal property of a free group: A function from the generators of `G` to another
 group extends in a unique way to a homomorphism from `G`.
 
 Note that since `IsFreeGroup.lift` is expressed as a bijection, it already
-expresses the universal property. -/
+expresses the universal property.
+-/
 @[to_additive
-/-- The universal property of an additive free group: A function from the generators of `G` to
+/--
+The universal property of an additive free group: A function from the generators of `G` to
 another additive group extends in a unique way to a homomorphism from `G`.
 
 Note that since `IsFreeAddGroup.lift` is expressed as a bijection, it already
-expresses the universal property. -/]
+expresses the universal property.
+-/]
 theorem unique_lift (f : Generators G → H) : ∃! F : G →* H, ∀ a, F (of a) = f a := by
   simpa only [funext_iff] using! lift.symm.bijective.existsUnique f
 

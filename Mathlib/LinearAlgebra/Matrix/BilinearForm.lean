@@ -81,7 +81,8 @@ theorem LinearMap.toBilin'Aux_toMatrixAux [DecidableEq n] (B₂ : BilinForm R₁
 
 section ToMatrix'
 
-/-! ### `ToMatrix'` section
+/-!
+### `ToMatrix'` section
 
 This section deals with the conversion between matrices and bilinear forms on `n → R₂`.
 -/
@@ -176,7 +177,8 @@ end ToMatrix'
 
 section ToMatrix
 
-/-! ### `ToMatrix` section
+/-!
+### `ToMatrix` section
 
 This section deals with the conversion between matrices and bilinear forms on
 a module with a fixed basis.

@@ -316,9 +316,11 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
       simp only [μ, h, union_ae_eq_univ_of_ae_eq_univ_left,
         union_ae_eq_univ_of_ae_eq_univ_right]
 
-/-- A general version of **Dirichlet's approximation theorem**.
+/--
+A general version of **Dirichlet's approximation theorem**.
 
-See also `AddCircle.exists_norm_nsmul_le`. -/
+See also `AddCircle.exists_norm_nsmul_le`.
+-/
 lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
     [NormedAddCommGroup A] [CompactSpace A] [PreconnectedSpace A]
     [MeasurableSpace A] [BorelSpace A] {μ : Measure A} [μ.IsAddHaarMeasure]
@@ -351,9 +353,11 @@ lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
   have h'' : ∀ j, (B j).Nonempty := by intro j; rwa [nonempty_closedBall]
   simpa using subsingleton_of_disjoint_isClosed_iUnion_eq_univ h'' h hB h'
 
-/-- **Dirichlet's approximation theorem**
+/--
+**Dirichlet's approximation theorem**
 
-See also `Real.exists_rat_abs_sub_le_and_den_le`. -/
+See also `Real.exists_rat_abs_sub_le_and_den_le`.
+-/
 lemma exists_norm_nsmul_le (ξ : 𝕊) {n : ℕ} (hn : 0 < n) :
     ∃ j ∈ Icc 1 n, ‖j • ξ‖ ≤ T / ↑(n + 1) := by
   apply NormedAddCommGroup.exists_norm_nsmul_le (μ := volume) ξ hn

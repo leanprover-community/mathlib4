@@ -46,7 +46,8 @@ namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
-/-- The proposition that a square
+/--
+The proposition that a square
 ```
   P --fst--> X
   |          |
@@ -64,7 +65,8 @@ structure IsPullback {P X Y Z : C} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z)
   /-- the pullback cone is a limit -/
   isLimit' : Nonempty (IsLimit (PullbackCone.mk _ _ w))
 
-/-- The proposition that a square
+/--
+The proposition that a square
 ```
   Z ---f---> X
   |          |

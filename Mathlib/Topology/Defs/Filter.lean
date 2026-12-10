@@ -202,7 +202,8 @@ hold:
 * `y` is a cluster point of the filter `pure x = 𝓟 {x}`.
 
 This relation defines a `Preorder` on `X`. If `X` is a T₀ space, then this `Preorder` is a
-`PartialOrder`. If `X` is a T₁ space, then this `PartialOrder` is trivial: `x ⤳ y ↔ x = y`. -/
+`PartialOrder`. If `X` is a T₁ space, then this `PartialOrder` is trivial: `x ⤳ y ↔ x = y`.
+-/
 def Specializes (x y : X) : Prop := 𝓝 x ≤ 𝓝 y
 
 @[inherit_doc]
@@ -267,7 +268,8 @@ noncomputable def Filter.limUnder {α : Type*} [Nonempty X] (f : Filter α) (g :
 
 end Lim
 
-/-- A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
+/--
+A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
 Also known as an accumulation point or a limit point, but beware that terminology varies.
 This is *not* the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib.
 See `mem_closure_iff_clusterPt` in particular. -/
@@ -311,20 +313,23 @@ class WeaklyLocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
 
 export WeaklyLocallyCompactSpace (exists_compact_mem_nhds)
 
-/-- There are various definitions of "locally compact space" in the literature,
+/--
+There are various definitions of "locally compact space" in the literature,
 which agree for Hausdorff spaces but not in general.
 This one is the precise condition on X needed
 for the evaluation map `C(X, Y) × X → Y` to be continuous for all `Y`
 when `C(X, Y)` is given the compact-open topology.
 
 See also `WeaklyLocallyCompactSpace`, a typeclass that only assumes
-that each point has a compact neighborhood. -/
+that each point has a compact neighborhood.
+-/
 class LocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a locally compact space,
   every neighbourhood of every point contains a compact neighbourhood of that same point. -/
   local_compact_nhds : ∀ (x : X), ∀ n ∈ 𝓝 x, ∃ s ∈ 𝓝 x, s ⊆ n ∧ IsCompact s
 
-/-- We say that `X` and `Y` are a locally compact pair of topological spaces,
+/--
+We say that `X` and `Y` are a locally compact pair of topological spaces,
 if for any continuous map `f : X → Y`, a point `x : X`, and a neighbourhood `s ∈ 𝓝 (f x)`,
 there exists a compact neighbourhood `K ∈ 𝓝 x` such that `f` maps `K` to `s`.
 

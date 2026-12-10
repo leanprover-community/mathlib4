@@ -308,7 +308,8 @@ scoped instance categoryStruct : CategoryStruct (B ⥤ᵒᵖᴸ C) where
 
 end OplaxTrans
 
-/-- A strong natural transformation between oplax functors `F` and `G` is a natural transformation
+/--
+A strong natural transformation between oplax functors `F` and `G` is a natural transformation
 that is "natural up to 2-isomorphisms".
 
 More precisely, it consists of the following:

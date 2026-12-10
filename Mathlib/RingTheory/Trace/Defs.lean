@@ -137,8 +137,10 @@ theorem trace_trace [Algebra S T] [IsScalarTower R S T]
     trace R S (trace S T x) = trace R T x :=
   trace_trace_of_basis (Module.Free.chooseBasis R S) (Module.Free.chooseBasis S T) x
 
-/-- Let `T / S / R` be a tower of finite extensions of fields. Then
-$\text{Trace}_{T/R} = \text{Trace}_{S/R} \circ \text{Trace}_{T/S}$. -/
+/--
+Let `T / S / R` be a tower of finite extensions of fields. Then
+$\text{Trace}_{T/R} = \text{Trace}_{S/R} \circ \text{Trace}_{T/S}$.
+-/
 @[simp, stacks 0BIJ "Trace"]
 theorem trace_comp_trace [Algebra S T] [IsScalarTower R S T]
     [Module.Free R S] [Module.Finite R S] [Module.Free S T] [Module.Finite S T] :

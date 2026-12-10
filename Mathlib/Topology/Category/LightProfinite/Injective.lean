@@ -42,7 +42,8 @@ open Set Topology CategoryTheory Limits
 
 namespace Profinite
 
-/-- This is the key statement for the inductive proof of injectivity of light profinite spaces.
+/--
+This is the key statement for the inductive proof of injectivity of light profinite spaces.
 Given a commutative square
 ```
 X >-f->  Y

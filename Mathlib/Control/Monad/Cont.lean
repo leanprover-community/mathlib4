@@ -181,7 +181,8 @@ instance : LawfulMonadCont (ContT r m) where
   callCC_bind_left := by intros; ext; rfl
   callCC_dummy := by intros; ext; rfl
 
-/-- Note that `tryCatch` does not have correct behavior in this monad:
+/--
+Note that `tryCatch` does not have correct behavior in this monad:
 ```
 def foo : ContT Bool (Except String) Bool := do
   let x ← try

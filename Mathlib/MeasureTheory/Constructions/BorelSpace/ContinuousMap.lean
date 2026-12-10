@@ -70,7 +70,8 @@ variable [SecondCountableTopology X] [SecondCountableTopology Y]
 
 namespace ContinuousMap
 
-/-- The sigma-algebra over `C(X, Y)` is the coarsest that makes the maps `f ↦ f x` measurable
+/--
+The sigma-algebra over `C(X, Y)` is the coarsest that makes the maps `f ↦ f x` measurable
 for all `x : X`.
 
 The proof follows the one presented on <https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr>. -/

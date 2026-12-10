@@ -12,7 +12,8 @@ public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-/-! # Smooth immersions
+/-!
+# Smooth immersions
 
 In this file, we define `C^n` immersions between `C^n` manifolds.
 The correct definition in the infinite-dimensional setting differs from the standard
@@ -211,7 +212,8 @@ lemma mk_of_charts (equiv : (E × F) ≃L[𝕜] E'') (domChart : OpenPartialHome
   use domChart, codChart
   use equiv
 
-/-- `f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `u ↦ (u, 0)`.
 This version does not assume that `f` maps `φ.source` to `ψ.source`,
 but that `f` is continuous at `x`. -/
@@ -583,7 +585,8 @@ lemma mk_of_charts (equiv : (E × F) ≃L[𝕜] E'')
   use aux.smallComplement, by infer_instance, by infer_instance
   rwa [← IsImmersionAtOfComplement.congr_F aux.smallEquiv]
 
-/-- `f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` immersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `u ↦ (u, 0)`.
 This version does not assume that `f` maps `φ.source` to `ψ.source`,
 but that `f` is continuous at `x`. -/

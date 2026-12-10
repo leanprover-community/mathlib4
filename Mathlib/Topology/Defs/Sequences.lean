@@ -84,7 +84,8 @@ export SeqCompactSpace (isSeqCompact_univ)
 
 /-- A topological space is called a *Fréchet-Urysohn space*, if the sequential closure of any set
 is equal to its closure. Since one of the inclusions is trivial, we require only the non-trivial one
-in the definition. -/
+in the definition.
+-/
 class FrechetUrysohnSpace : Prop where
   closure_subset_seqClosure : ∀ s : Set X, closure s ⊆ seqClosure s
 

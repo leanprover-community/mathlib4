@@ -122,8 +122,10 @@ lemma IsUltrametricDist.norm_fwdDiff_iter_apply_le [TopologicalSpace M] [Compact
   refine norm_sum_le_of_forall_le_of_nonneg (norm_nonneg f) fun i _ ↦ ?_
   exact (norm_zsmul_le _ _).trans (f.norm_coe_le_norm _)
 
-/-- First step in Bojanić's proof of Mahler's theorem (equation (10) of [bojanic74]): rewrite
-`Δ^[n + R] f 0` in a shape that makes it easy to bound `p`-adically. -/
+/--
+First step in Bojanić's proof of Mahler's theorem (equation (10) of [bojanic74]): rewrite
+`Δ^[n + R] f 0` in a shape that makes it easy to bound `p`-adically.
+-/
 private lemma bojanic_mahler_step1 [AddCommMonoidWithOne M] [AddCommGroup G] (f : M → G)
     (n : ℕ) {R : ℕ} (hR : 1 ≤ R) :
     Δ_[1]^[n + R] f 0 = -∑ j ∈ range (R - 1), R.choose (j + 1) • Δ_[1]^[n + (j + 1)] f 0 +

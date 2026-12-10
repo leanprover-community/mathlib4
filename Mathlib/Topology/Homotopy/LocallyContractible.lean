@@ -74,10 +74,12 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {ι :
 
 section LocallyContractible
 
-/-- Classical **local contractibility**: for every point and every neighborhood U,
+/--
+Classical **local contractibility**: for every point and every neighborhood U,
 there exists a neighborhood V ⊆ U such that the inclusion V ↪ U is null-homotopic.
 
-This is weaker than `StronglyLocallyContractibleSpace`. -/
+This is weaker than `StronglyLocallyContractibleSpace`.
+-/
 def LocallyContractibleSpace (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (U : Set X), U ∈ 𝓝 x →
     ∃ (V : Set X) (hVU : V ⊆ U), V ∈ 𝓝 x ∧ Nullhomotopic (inclusion hVU)
@@ -86,13 +88,15 @@ end LocallyContractible
 
 section StronglyLocallyContractibleSpace
 
-/-- A topological space is **strongly locally contractible** if, at every point, contractible
+/--
+A topological space is **strongly locally contractible** if, at every point, contractible
 neighborhoods form a neighborhood basis. Here "contractible" means contractible as a subspace.
 
 This is strictly stronger than the classical notion of locally contractible, which only requires
 null-homotopic inclusions.
 This distinction is witnessed by an example from Borsuk-Mazurkiewicz [borsuk_mazurkiewicz1934];
-see also [MO88628] for discussion and the Whitehead manifold example. -/
+see also [MO88628] for discussion and the Whitehead manifold example.
+-/
 class StronglyLocallyContractibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Each neighborhood filter has a basis of contractible subspace neighborhoods. -/
   contractible_basis : ∀ x : X,
@@ -164,10 +168,12 @@ end Products
 
 section Implications
 
-/-- The strong notion (contractible neighborhood basis)
+/--
+The strong notion (contractible neighborhood basis)
 implies the classical notion (null-homotopic inclusions).
 The converse is false by the Borsuk-Mazurkiewicz counterexample [borsuk_mazurkiewicz1934];
-see also [MO88628] for discussion and the Whitehead manifold example. -/
+see also [MO88628] for discussion and the Whitehead manifold example.
+-/
 theorem StronglyLocallyContractibleSpace.locallyContractible [StronglyLocallyContractibleSpace X] :
     LocallyContractibleSpace X := by
   intro x U hU

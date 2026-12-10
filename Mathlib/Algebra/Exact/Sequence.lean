@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-! # Exactness of sequences
+/-!
+# Exactness of sequences
 
 In this file we provide some API for handling exact sequences.
 

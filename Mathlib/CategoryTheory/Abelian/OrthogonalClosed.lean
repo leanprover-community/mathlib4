@@ -124,10 +124,12 @@ lemma leftOrthogonal_rightOrthogonal_le (P : ObjectProperty C)
       Preadditive.epi_of_cokernel_zero (hX (cokernel.π _) (rightOrthogonal_cokernel_sSup P X))
     P.prop_of_epi A.arrow (P.prop_subobjectSSup _ fun _ hA ↦ hA)
 
-/-- In a well-powered abelian category with coproducts, if `P` is closed under quotients,
+/--
+In a well-powered abelian category with coproducts, if `P` is closed under quotients,
 extensions, and coproducts, then `P.rightOrthogonal.leftOrthogonal = P`. This is the hard
 direction of [S. E. Dickson][dickson1966]'s characterisation of torsion classes, see
-`CategoryTheory.Abelian.isTorsionClass_iff`. -/
+`CategoryTheory.Abelian.isTorsionClass_iff`.
+-/
 theorem leftOrthogonal_rightOrthogonal_eq_self (P : ObjectProperty C)
     [P.IsClosedUnderQuotients] [P.IsClosedUnderExtensions]
     [∀ J : Type w, P.IsClosedUnderColimitsOfShape (Discrete J)]

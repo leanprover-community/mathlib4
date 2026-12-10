@@ -56,7 +56,8 @@ variable {C : Type uC} [Category.{uC'} C] [HasZeroMorphisms C]
 variable {D : Type uD} [Category.{uD'} D] [HasZeroMorphisms D]
 
 open scoped Classical in
-/-- A `c : Bicone F` is:
+/--
+A `c : Bicone F` is:
 * an object `c.pt` and
 * morphisms `π j : pt ⟶ F j` and `ι j : F j ⟶ pt` for each `j`,
 * such that `ι j ≫ π j'` is the identity when `j = j'` and zero otherwise.

@@ -9,7 +9,8 @@ module
 public meta import Mathlib.Data.Nat.NthRoot.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
-/-! # Power function on `ℝ`
+/-!
+# Power function on `ℝ`
 
 We construct the power functions `x ^ y`, where `x` and `y` are real numbers.
 -/
@@ -1057,7 +1058,8 @@ theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a
     a ^ b = (a ^ n)⁻¹ := by
   rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
-/-- Given proofs
+/--
+Given proofs
 * that `a` is a natural number `m`
 * that `b` is a nonnegative rational number `n / d`
 * that `r ^ d = m ^ n` (written as `r ^ d = k`, `m ^ n = l`, `k = l`)
@@ -1087,7 +1089,8 @@ theorem rpow_isRat_eq_inv_rpow (a b : ℝ) (n d : ℕ) (hb : IsRat b (Int.negOfN
   rw [← Real.rpow_neg_eq_inv_rpow, hb.neg_to_eq rfl rfl]
 
 open Lean in
-/-- Given proofs
+/--
+Given proofs
 * that `a` is a natural number `na`;
 * that `b` is a nonnegative rational number `nb / db`;
 

@@ -45,7 +45,8 @@ Let `X : TopCat.{u}` be a topological space.
 Then the singular simplicial set of `X`
 has as `n`-simplices the continuous maps `ULift.{u} (stdSimplex ℝ (Fin (n + 1))) → X`.
 Here, `stdSimplex ℝ (Fin (n + 1))` is the standard topological `n`-simplex,
-defined as `{ f : Fin (n + 1) → ℝ // (∀ i, 0 ≤ f i) ∧ ∑ i, f i = 1 }` with its subspace topology. -/
+defined as `{ f : Fin (n + 1) → ℝ // (∀ i, 0 ≤ f i) ∧ ∑ i, f i = 1 }` with its subspace topology.
+-/
 noncomputable def TopCat.toSSet : TopCat.{u} ⥤ SSet.{u} :=
   Presheaf.restrictedULiftYoneda.{0} SimplexCategory.toTop.{u}
 
@@ -60,7 +61,8 @@ noncomputable def TopCat.toSSetObjEquiv (X : TopCat.{u}) (n : SimplexCategoryᵒ
 /-- The *geometric realization functor* is
 the left Kan extension of `SimplexCategory.toTop` along the Yoneda embedding.
 
-It is left adjoint to `TopCat.toSSet`, as witnessed by `sSetTopAdj`. -/
+It is left adjoint to `TopCat.toSSet`, as witnessed by `sSetTopAdj`.
+-/
 @[no_expose]
 noncomputable def SSet.toTop : SSet.{u} ⥤ TopCat.{u} :=
   stdSimplex.{u}.leftKanExtension SimplexCategory.toTop

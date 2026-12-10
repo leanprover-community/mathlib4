@@ -62,7 +62,8 @@ public structure TranslationInfo where
 
 /-- `TranslateData` is a structure that holds all data required for a translation attribute. -/
 public structure TranslateData where
-  /-- The global `do_translate`/`dont_translate` attributes specify whether operations on
+  /--
+  The global `do_translate`/`dont_translate` attributes specify whether operations on
   a given type should be translated. `dont_translate` can be used for types that are translated,
   such as `MonoidAlgebra` -> `AddMonoidAlgebra`, or for fixed types, such as `Fin n`/`ZMod n`.
   `do_translate` is for types without arguments, like `Unit` and `Empty`, where the structure on it
@@ -149,10 +150,12 @@ def etaExpandN (n : Nat) (e : Expr) : MetaM Expr := do
       throwError "{e} is not a function of arity at least {n}"
     mkLambdaFVars xs (mkAppN e xs)
 
-/-- Monad used for expression translation.
+/--
+Monad used for expression translation.
 * The reader stores the free variables on which nothing should be translated.
 * The state stores the free variables on which something has been translated.
-* The cache caches the results on subexpressions. -/
+* The cache caches the results on subexpressions.
+-/
 abbrev ReplacementM :=
   ReaderT (Array FVarId) <| MonadCacheT ExprStructEq Expr StateRefT (Std.HashSet FVarId) MetaM
 

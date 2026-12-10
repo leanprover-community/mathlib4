@@ -558,7 +558,8 @@ end FromPiSystemsToMeasurableSpaces
 
 section IndepSet
 
-/-! ### Independence of measurable sets
+/-!
+### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
 

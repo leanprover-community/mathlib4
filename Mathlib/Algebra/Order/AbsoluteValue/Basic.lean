@@ -335,7 +335,8 @@ variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S] [IsO
 a value `≠ 1` on a nonzero element.
 
 This has the advantage over `v ≠ .trivial` that it does not require decidability
-of `· = 0` in `R`. -/
+of `· = 0` in `R`.
+-/
 def IsNontrivial (v : AbsoluteValue R S) : Prop :=
   ∃ x ≠ 0, v x ≠ 1
 

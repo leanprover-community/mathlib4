@@ -141,7 +141,8 @@ open Batteries
 
 namespace Mathlib.Tactic.Linarith
 
-/-! ### Config objects
+/-!
+### Config objects
 
 The config object is defined in the frontend, instead of in `Datatypes.lean`, since the oracles must
 be in context to choose a default.

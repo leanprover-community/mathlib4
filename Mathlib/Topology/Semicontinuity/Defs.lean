@@ -72,11 +72,13 @@ variable {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace γ]
 
 section Semicontinuous
 
-/-- A relation `r : α → β → Prop` is semicontinuous within `s` at `x : α`, if whenever `r x y`
+/--
+A relation `r : α → β → Prop` is semicontinuous within `s` at `x : α`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x` within `s`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
-lower and upper hemicontinuity of set-valued correspondences. -/
+lower and upper hemicontinuity of set-valued correspondences.
+-/
 def SemicontinuousWithinAt (r : α → β → Prop) (s : Set α) (x : α) :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝[s] x, r x' y
 
@@ -931,7 +933,8 @@ end Sections
 
 section Graph
 
-/-! ## Correspondence Graphs (CGraph)
+/-!
+## Correspondence Graphs (CGraph)
 
 We define the graph of a correspondence `f : α → Set β` to be the set of all pairs
 `(x, y) : α × β` such that `y ∈ f x`. We use the term `CGraph` to refer to this construct.
@@ -964,7 +967,8 @@ theorem HasOpenCGraph.comp {f : α → Set β} (hf : HasOpenCGraph f) (hg : Cont
 
 end
 
-/-! ### Implications
+/-!
+### Implications
 
 A correspondence with an open graph has open lower sections. And a correspondence
 with open lower sections is lower hemicontinuous.

@@ -256,7 +256,8 @@ end Semiring
 following *Free sets and free subsemimodules in a semimodule* by Yi-Jia Tan, Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
-https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition. -/
+https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition.
+-/
 theorem CommSemiring.rank_self (R) [CommSemiring R] : Module.rank R R = 1 := by
   nontriviality R
   rw [le_antisymm_iff, ← not_lt, ← two_le_iff_one_lt, ← Nat.cast_two,

@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Distribution.Distribution
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
-/-! # Support of distributions
+/-!
+# Support of distributions
 
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for
 which `u` vanishes on the complement.
@@ -51,11 +52,13 @@ section Zero
 
 variable [Zero V]
 
-/-- A distribution `f` vanishes on a set `s` if it vanishes for all test functions `u` with
+/--
+A distribution `f` vanishes on a set `s` if it vanishes for all test functions `u` with
 `tsupport u ⊆ s`.
 
 To make this definition work for all types of distributions, we define it for any function from
-a `FunLike` type to a type with zero. -/
+a `FunLike` type to a type with zero.
+-/
 @[fun_prop]
 def IsVanishingOn (f : F → V) (s : Set α) : Prop :=
     ∀ (u : F), tsupport u ⊆ s → f u = 0

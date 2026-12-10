@@ -88,7 +88,8 @@ def isFractionPrelocal : PrelocalPredicate (Localizations (R := R) M) where
   res := by rintro V U i f ⟨r, s, w⟩; exact ⟨r, s, fun x => w (i x)⟩
 
 variable (R M) in
-/-- We will define the structure sheaf as
+/--
+We will define the structure sheaf as
 the subsheaf of all dependent functions in `Π x : U, Localizations R x`
 consisting of those functions which can locally be expressed as a ratio of
 (the images in the localization of) elements of `R`.
@@ -876,9 +877,11 @@ end Stalk
 
 variable (R)
 
-/-- The structure sheaf on $Spec R$, valued in `CommRingCat`.
+/--
+The structure sheaf on $Spec R$, valued in `CommRingCat`.
 
-This is provided as a bundled `SheafedSpace` as `Spec.SheafedSpace R` later. -/
+This is provided as a bundled `SheafedSpace` as `Spec.SheafedSpace R` later.
+-/
 def _root_.AlgebraicGeometry.Spec.structureSheaf : Sheaf CommRingCat (PrimeSpectrum.Top R) :=
   ⟨structurePresheafInCommRingCat R,
     (TopCat.Presheaf.isSheaf_iff_isSheaf_comp _ _).mpr (TopCat.Presheaf.isSheaf_of_iso
@@ -1116,7 +1119,8 @@ theorem comap_const (f : R →+* S) (U : Opens (PrimeSpectrum.Top R))
     simp [Localization.mk_eq_mk']
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- For an inclusion `i : V ⟶ U` between open sets of the prime spectrum of `R`, the comap of the
+/--
+For an inclusion `i : V ⟶ U` between open sets of the prime spectrum of `R`, the comap of the
 identity from OO_X(U) to OO_X(V) equals as the restriction map of the structure sheaf.
 
 This is a generalization of the fact that, for fixed `U`, the comap of the identity from OO_X(U)

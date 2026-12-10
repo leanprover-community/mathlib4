@@ -24,7 +24,8 @@ open Finset Fintype
 
 namespace SimpleGraph
 
-/-- The **Zarankiewicz function** of natural numbers `m`, `n`, `s`, and `t` is the maximum
+/--
+The **Zarankiewicz function** of natural numbers `m`, `n`, `s`, and `t` is the maximum
 number of edges in a `completeBipartiteGraph (Fin s) (Fin t)`-free bipartite graph with parts of
 size `m` and `n`.
 

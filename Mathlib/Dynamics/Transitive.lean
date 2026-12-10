@@ -34,7 +34,8 @@ class AddAction.IsTopologicallyTransitive (M α : Type*) [AddMonoid M] [Topologi
 
 /-- An action of a monoid `M` on a topological space `α` is called *topologically transitive* if for
 any pair of nonempty open sets `U` and `V` in `α` there exists an `m : M` such that `(m • U) ∩ V` is
-nonempty. -/
+nonempty.
+-/
 @[to_additive]
 class MulAction.IsTopologicallyTransitive (M α : Type*) [Monoid M] [TopologicalSpace α]
     [MulAction M α] : Prop where

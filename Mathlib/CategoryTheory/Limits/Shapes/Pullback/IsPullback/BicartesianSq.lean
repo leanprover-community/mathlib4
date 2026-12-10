@@ -112,7 +112,8 @@ theorem inl_snd' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_right ?_ (by simp) (of_isBilimit h)
   simp
 
-/-- The square
+/--
+The square
 ```
   X --inl--> X ⊞ Y
   |            |
@@ -135,7 +136,8 @@ theorem inr_fst' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_bot ?_ (by simp) (of_isBilimit h)
   simp
 
-/-- The square
+/--
+The square
 ```
   Y --inr--> X ⊞ Y
   |            |
@@ -225,7 +227,8 @@ theorem inl_snd' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_left ?_ (by simp) (of_isBilimit h)
   simp
 
-/-- The square
+/--
+The square
 ```
   X --inl--> X ⊞ Y
   |            |
@@ -246,7 +249,8 @@ theorem inr_fst' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_top ?_ (by simp) (of_isBilimit h)
   simp
 
-/-- The square
+/--
+The square
 ```
   Y --inr--> X ⊞ Y
   |            |

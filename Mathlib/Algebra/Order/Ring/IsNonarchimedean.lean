@@ -14,7 +14,8 @@ import Mathlib.Algebra.Module.NatInt
 
 A function `f : α → R` is nonarchimedean if it satisfies the strong triangle inequality
 `f (a + b) ≤ max (f a) (f b)` for all `a b : α`. This file proves basic properties of nonarchimedean
-functions. -/
+functions.
+-/
 
 public section
 

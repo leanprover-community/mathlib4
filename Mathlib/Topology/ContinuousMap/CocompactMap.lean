@@ -12,7 +12,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 The type of *cocompact continuous maps* are those which tend to the cocompact filter on the
 codomain along the cocompact filter on the domain. When the domain and codomain are Hausdorff, this
-is equivalent to many other conditions, including that preimages of compact sets are compact. -/
+is equivalent to many other conditions, including that preimages of compact sets are compact.
+-/
 
 @[expose] public section
 
@@ -29,7 +30,8 @@ when the codomain is Hausdorff (see `CocompactMap.tendsto_of_forall_preimage` an
 `CocompactMap.isCompact_preimage`).
 
 Cocompact maps thus generalise proper maps, with which they correspond when the codomain is
-Hausdorff. -/
+Hausdorff.
+-/
 structure CocompactMap (α : Type u) (β : Type v) [TopologicalSpace α] [TopologicalSpace β] :
     Type max u v
     extends ContinuousMap α β where

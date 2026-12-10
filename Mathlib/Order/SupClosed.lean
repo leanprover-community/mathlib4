@@ -146,7 +146,8 @@ open Set
 
 /-- A set `s` is a *sublattice* if `a ⊔ b ∈ s` and `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`.
 Note: This is not the preferred way to declare a sublattice. One should instead use `Sublattice`.
-TODO: Define `Sublattice`. -/
+TODO: Define `Sublattice`.
+-/
 structure IsSublattice (s : Set α) : Prop where
   supClosed : SupClosed s
   infClosed : InfClosed s

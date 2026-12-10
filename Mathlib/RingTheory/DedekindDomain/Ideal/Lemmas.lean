@@ -296,7 +296,8 @@ section Gcd
 
 namespace Ideal
 
-/-! ### GCD and LCM of ideals in a Dedekind domain
+/-!
+### GCD and LCM of ideals in a Dedekind domain
 
 We show that the gcd of two ideals in a Dedekind domain is just their supremum,
 and the lcm is their infimum, and use this to instantiate `NormalizedGCDMonoid (Ideal A)`.
@@ -886,7 +887,8 @@ theorem quotientEquivPiFactors_mk {I : Ideal R} (hI : I ≠ ⊥) (x : R) :
     quotientEquivPiFactors hI (Ideal.Quotient.mk I x) = fun _P =>
       Ideal.Quotient.mk _ x := rfl
 
-/-- **Chinese remainder theorem** for a Dedekind domain: if the ideal `I` factors as
+/--
+**Chinese remainder theorem** for a Dedekind domain: if the ideal `I` factors as
 `∏ i ∈ s, P i ^ e i`, then `R ⧸ I` factors as `Π (i : s), R ⧸ (P i ^ e i)`.
 
 This is a version of `IsDedekindDomain.quotientEquivPiOfProdEq` where we restrict

@@ -253,7 +253,8 @@ def commRingYoneda : TopCommRingCat.{u} ⥤ TopCat.{u}ᵒᵖ ⥤ CommRingCat.{u}
     rfl
   map_comp {_ _ _} _ _ := rfl
 
-/-- The presheaf (of commutative rings), consisting of functions on an open set `U ⊆ X` with
+/--
+The presheaf (of commutative rings), consisting of functions on an open set `U ⊆ X` with
 values in some topological commutative ring `T`.
 
 For example, we could construct the presheaf of continuous complex-valued functions of `X` as

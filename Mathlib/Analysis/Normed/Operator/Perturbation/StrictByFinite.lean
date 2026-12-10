@@ -226,7 +226,8 @@ theorem step4 (u : E →L[𝕜] F) (A : Submodule 𝕜 E) (A_closed : IsClosed (
 We now deduce from the previous steps the full strength of the theorem.
 -/
 
-/-- Let `u : E → F` be a continuous linear map, and `A` a closed subspace of `E` of finite
+/--
+Let `u : E → F` be a continuous linear map, and `A` a closed subspace of `E` of finite
 codimension. Then `u` is strict with closed range if and only if its restriction
 `u.domRestrict A : A → F` is strict with closed range.
 
@@ -307,7 +308,8 @@ public theorem ContinuousLinearMap.isStrictMap_isClosed_range_iff_of_eqOn [T2Spa
 
 open LinearMap.FiniteRangeSetoid
 
-/-- If two linear maps `u, v : E → F` differ by a finite rank linear map (recall that this is
+/--
+If two linear maps `u, v : E → F` differ by a finite rank linear map (recall that this is
 denoted `u.toLinearMap ≈ v.toLinearMap` in scope `LinearMap.FiniteRangeSetoid`), then `u` is
 strict with closed range if and only if `v` is strict with closed range.
 

@@ -67,7 +67,8 @@ namespace AlgebraicGeometry
 
 namespace Scheme
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A scheme `U i` for each `i : J`.
 3. A scheme `V i j` for each `i j : J`.
@@ -189,7 +190,8 @@ This is a pullback diagram (`vPullbackConeIsLimit`). -/
 def vPullbackCone (i j : D.J) : PullbackCone (D.ι i) (D.ι j) :=
   PullbackCone.mk (D.f i j) (D.t i j ≫ D.f j i) (by simp)
 
-/-- The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
+/--
+The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
 ```
 Vᵢⱼ ⟶ Uᵢ
  |      |
@@ -524,7 +526,8 @@ variable [∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)]
 
 namespace IsLocallyDirected
 
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The intersection `V` in the glue data associated to a locally directed diagram. -/
 noncomputable
 def V (i j : J) : (F.obj i).Opens := ⨆ (k : Σ k, (k ⟶ i) × (k ⟶ j)), (F.map k.2.1).opensRange
@@ -609,7 +612,8 @@ lemma fst_inv_eq_snd_inv
   rw [← cancel_epi α.isoOpensRange.hom]
   simp [α, ← Functor.map_comp, Subsingleton.elim (hli ≫ k₁.2.2) (hlj ≫ k₂.2.2)]
 
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The inclusion map `V i j ⟶ F j` in the glue data associated to a locally directed diagram. -/
 def tAux (i j : J) : (V F i j).toScheme ⟶ F.obj j :=
   (Scheme.Opens.iSupOpenCover _).glueMorphisms
@@ -625,7 +629,8 @@ lemma homOfLE_tAux (i j : J) {k : J} (fi : k ⟶ i) (fj : k ⟶ j) :
   (Scheme.Opens.iSupOpenCover (J := Σ k, (k ⟶ i) × (k ⟶ j)) _).ι_glueMorphisms _ _ ⟨k, fi, fj⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The transition map `V i j ⟶ V j i` in the glue data associated to a locally directed diagram. -/
 def t (i j : J) : (V F i j).toScheme ⟶ (V F j i).toScheme :=
   IsOpenImmersion.lift (V F j i).ι (tAux F i j) (by

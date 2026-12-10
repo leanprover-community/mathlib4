@@ -12,7 +12,8 @@ public meta import Lean.Util.Heartbeats
 public meta import Mathlib.Lean.Elab.Tactic.Meta
 public import Mathlib.Lean.ContextInfo
 
-/-! # Tactic analysis framework
+/-!
+# Tactic analysis framework
 
 In this file we define a framework for analyzing sequences of tactics.
 This can be used for linting (for instance: report when two `rw` calls can be merged into one),
@@ -167,7 +168,8 @@ initialize registerBuiltinAttribute {
     | _ => throwUnsupportedSyntax
 }
 
-/-- Parse an infotree to find all the sequences of tactics contained in the original syntax.
+/--
+Parse an infotree to find all the sequences of tactics contained in the original syntax.
 
 We consider a sequence here to be a maximal interval of tactics joined by `;` or newlines.
 This function returns an array of sequences. For example, a proof of the form:
@@ -296,7 +298,8 @@ inductive TriggerCondition (ctx : Type _)
   | accept (context : ctx)
 deriving BEq
 
-/-- Specifies which analysis steps to take.
+/--
+Specifies which analysis steps to take.
 
 The overall design will have three user-supplied components:
 
@@ -310,7 +313,8 @@ structure ComplexConfig where
   /-- Type returned by the `.trigger` function. -/
   ctx : Type
 
-  /-- Determines which (sequences of) tactics to analyze.
+  /--
+  Determines which (sequences of) tactics to analyze.
 
   `context` is `some ctx` whenever the previous trigger returned `continue ctx`,
   `none` at the start of a tactic sequence or after a `skip`/`accept`.

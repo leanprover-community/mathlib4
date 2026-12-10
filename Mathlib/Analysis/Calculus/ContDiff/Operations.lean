@@ -631,7 +631,8 @@ theorem ContDiffOn.smul {s : Set E} {f : E → 𝕜'} {g : E → F} (hf : ContDi
 
 end SMul
 
-/-! ### Constant scalar multiplication
+/-!
+### Constant scalar multiplication
 
 TODO: generalize results in this section -- if `c` is a unit (or `R` is a group), then one can
 drop `ContDiff*` assumptions in some lemmas about `iteratedFDeriv` and `iteratedFDerivWithin`.

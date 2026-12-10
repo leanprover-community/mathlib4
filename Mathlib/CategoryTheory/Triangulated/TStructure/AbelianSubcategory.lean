@@ -279,7 +279,8 @@ lemma exists_distinguished_triangle_of_epi {X₂ X₃ : A} (π : X₂ ⟶ X₃) 
   exact Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (asIso α)
 
 variable (ι) in
-/-- Let `ι : A ⥤ C` be a fully faithful additive functor where `A` is
+/--
+Let `ι : A ⥤ C` be a fully faithful additive functor where `A` is
 an additive category and `C` is a triangulated category. The category `A`
 is abelian if the following conditions are satisfied:
 
@@ -288,7 +289,8 @@ is abelian if the following conditions are satisfied:
 * Any morphism `f₁ : X₁ ⟶ X₂` in `A` is admissible, i.e. when
   we complete `ι.obj f₁` in a distinguished triangle
   `ι.obj X₁ ⟶ ι.obj X₂ ⟶ X₃ ⟶ (ι.obj X₁)⟦1⟧`, there exists objects `K`
-  and `Q`, and a distinguished triangle `(ι.obj K)⟦1⟧ ⟶ X₃ ⟶ (ι.obj Q) ⟶ ...`. -/
+  and `Q`, and a distinguished triangle `(ι.obj K)⟦1⟧ ⟶ X₃ ⟶ (ι.obj Q) ⟶ ...`.
+-/
 @[instance_reducible]
 noncomputable def abelian [IsTriangulated C] : Abelian A :=
   Abelian.mk' (fun X₁ X₂ f₁ ↦ by

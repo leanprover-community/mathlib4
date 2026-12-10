@@ -44,14 +44,16 @@ namespace SimpleGraph
 universe u
 variable {V : Type u} (G : SimpleGraph V) {u v w : V}
 
-/-- A walk is a sequence of adjacent vertices.  For vertices `u v : V`,
+/--
+A walk is a sequence of adjacent vertices.  For vertices `u v : V`,
 the type `walk u v` consists of all walks starting at `u` and ending at `v`.
 
 We say that a walk *visits* the vertices it contains.  The set of vertices a
 walk visits is `SimpleGraph.Walk.support`.
 
 See `SimpleGraph.Walk.nil'` and `SimpleGraph.Walk.cons'` for patterns that
-can be useful in definitions since they make the vertices explicit. -/
+can be useful in definitions since they make the vertices explicit.
+-/
 inductive Walk : V → V → Type u
   | nil {u : V} : Walk u u
   | cons {u v w : V} (h : G.Adj u v) (p : Walk v w) : Walk u w

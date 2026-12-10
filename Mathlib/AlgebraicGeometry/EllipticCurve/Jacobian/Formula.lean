@@ -164,10 +164,12 @@ lemma nonsingular_iff_of_Y_eq_negY {P : Fin 3 → F} (hPz : P z ≠ 0) (hy : P y
 /-! ## Doubling formulae in Jacobian coordinates -/
 
 variable (W') in
-/-- The unit associated to a representative of `2 • P` for a Jacobian point representative `P` on a
+/--
+The unit associated to a representative of `2 • P` for a Jacobian point representative `P` on a
 Weierstrass curve `W` that is `2`-torsion.
 
-More specifically, the unit `u` such that `W.add P P = u • ![1, 1, 0]` where `P = W.neg P`. -/
+More specifically, the unit `u` such that `W.add P P = u • ![1, 1, 0]` where `P = W.neg P`.
+-/
 noncomputable def dblU (P : Fin 3 → R) : R :=
   eval P W'.polynomialX
 
@@ -390,11 +392,13 @@ lemma dblXYZ_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F}
 
 /-! ## Addition formulae in Jacobian coordinates -/
 
-/-- The unit associated to a representative of `P + Q` for two Jacobian point representatives `P`
+/--
+The unit associated to a representative of `P + Q` for two Jacobian point representatives `P`
 and `Q` on a Weierstrass curve `W` that are not `2`-torsion.
 
 More specifically, the unit `u` such that `W.add P Q = u • ![1, 1, 0]` where
-`P x / P z ^ 2 = Q x / Q z ^ 2` but `P ≠ W.neg P`. -/
+`P x / P z ^ 2 = Q x / Q z ^ 2` but `P ≠ W.neg P`.
+-/
 def addU (P Q : Fin 3 → F) : F :=
   -((P y * Q z ^ 3 - Q y * P z ^ 3) / (P z * Q z))
 

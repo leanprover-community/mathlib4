@@ -64,7 +64,8 @@ differentiable, then `f (x + y)` is given by
 where `D^k f` denotes the iterated derivative of `f`.
 
 In the case that `n = 1`, this is a reformulation of the fundamental theorem of calculus, namely
-`f (x + y) = f x + ∫ t in 0..1, D f(x + t • y; y)`. -/
+`f (x + y) = f x + ∫ t in 0..1, D f(x + t • y; y)`.
+-/
 theorem map_add_eq_sum_add_integral_iteratedFDeriv (hf : ∀ (t : ℝ) (_ht : t ∈ Set.Icc 0 1),
     ContDiffAt ℝ (n + 1) f (x + t • y)) :
     f (x + y) = ∑ k ∈ Finset.range (n + 1), (k ! : ℝ)⁻¹ • (iteratedFDeriv ℝ k f x (fun _ ↦ y)) +

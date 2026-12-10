@@ -52,11 +52,13 @@ structure HolderTriple (p q r : ℝ) : Prop where
   left_pos : 0 < p
   right_pos : 0 < q
 
-/-- Real numbers `p q : ℝ` are **Hölder conjugate** if they are positive and satisfy the
+/--
+Real numbers `p q : ℝ` are **Hölder conjugate** if they are positive and satisfy the
 equality `p⁻¹ + q⁻¹ = 1`. This is an abbreviation for `Real.HolderTriple p q 1`. This condition
 shows up in many theorems in analysis, notably related to `L^p` norms.
 
-It is equivalent that `1 < p` and `p⁻¹ + q⁻¹ = 1`. See `Real.holderConjugate_iff`. -/
+It is equivalent that `1 < p` and `p⁻¹ + q⁻¹ = 1`. See `Real.holderConjugate_iff`.
+-/
 abbrev HolderConjugate (p q : ℝ) := HolderTriple p q 1
 
 /-- The conjugate exponent of `p` is `q = p / (p-1)`, so that `p⁻¹ + q⁻¹ = 1`. -/
@@ -222,11 +224,13 @@ structure HolderTriple (p q r : ℝ≥0) : Prop where
   left_pos : 0 < p
   right_pos : 0 < q
 
-/-- Nonnegative real numbers `p q : ℝ≥0` are **Hölder conjugate** if they are positive and satisfy
+/--
+Nonnegative real numbers `p q : ℝ≥0` are **Hölder conjugate** if they are positive and satisfy
 the equality `p⁻¹ + q⁻¹ = 1`. This is an abbreviation for `NNReal.HolderTriple p q 1`. This
 condition shows up in many theorems in analysis, notably related to `L^p` norms.
 
-It is equivalent that `1 < p` and `p⁻¹ + q⁻¹ = 1`. See `NNReal.holderConjugate_iff`. -/
+It is equivalent that `1 < p` and `p⁻¹ + q⁻¹ = 1`. See `NNReal.holderConjugate_iff`.
+-/
 abbrev HolderConjugate (p q : ℝ≥0) := HolderTriple p q 1
 
 /-- The conjugate exponent of `p` is `q = p/(p-1)`, so that `p⁻¹ + q⁻¹ = 1`. -/

@@ -66,9 +66,11 @@ lemma ofJ1728_Δ : (ofJ1728 R).Δ = -64 := by
 
 variable {R} (j : R)
 
-/-- The Weierstrass curve `Y² + (j - 1728)XY = X³ - 36(j - 1728)³X - (j - 1728)⁵`.
+/--
+The Weierstrass curve `Y² + (j - 1728)XY = X³ - 36(j - 1728)³X - (j - 1728)⁵`.
 It is a modification of the curve in [silverman2009], Chapter III, Proposition 1.4 (c) to avoid
-denominators. It is of j-invariant j if it is an elliptic curve. -/
+denominators. It is of j-invariant j if it is an elliptic curve.
+-/
 def ofJNe0Or1728 : WeierstrassCurve R :=
   ⟨j - 1728, 0, 0, -36 * (j - 1728) ^ 3, -(j - 1728) ^ 5⟩
 

@@ -96,7 +96,8 @@ theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
 instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ K] :
     NumberField K where
 
-/-- The ring of integers (or number ring) corresponding to a number field
+/--
+The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
 
 This is defined as its own type, rather than a `Subalgebra`, for performance reasons:

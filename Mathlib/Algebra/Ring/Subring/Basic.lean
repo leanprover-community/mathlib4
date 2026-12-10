@@ -1042,7 +1042,8 @@ protected theorem InClosure.recOn {R} [Ring R] {s : Set R}
 
 end Subring
 
-/-! ## Actions by `Subring`s
+/-!
+## Actions by `Subring`s
 
 These are just copies of the definitions about `Subsemiring` starting from
 `Subsemiring.MulAction`.

@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Probability.CDF
 
-/-! # Pareto distributions over ℝ
+/-!
+# Pareto distributions over ℝ
 
 Define the Pareto measure over the reals.
 

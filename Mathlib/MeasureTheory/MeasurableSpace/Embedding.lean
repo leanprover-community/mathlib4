@@ -238,8 +238,10 @@ def symm (ab : α ≃ᵐ β) : β ≃ᵐ α where
 theorem coe_toEquiv_symm (e : α ≃ᵐ β) : (e.toEquiv.symm : β → α) = e.symm :=
   rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/--
+See Note [custom simps projection]. We need to specify this projection explicitly in this case,
+  because it is a composition of multiple projections.
+-/
 def Simps.apply (h : α ≃ᵐ β) : α → β := h
 
 /-- See Note [custom simps projection] -/

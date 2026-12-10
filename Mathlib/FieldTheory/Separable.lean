@@ -548,13 +548,15 @@ integral over `F` is defined to be `0`, which is not a separable polynomial.
 @[stacks 09H1 "second part"]
 def IsSeparable (x : K) : Prop := Polynomial.Separable (minpoly F x)
 
-/-- Typeclass for separable field extension: `K` is a separable field extension of `F` iff
+/--
+Typeclass for separable field extension: `K` is a separable field extension of `F` iff
 the minimal polynomial of every `x : K` is separable. This implies that `K/F` is an algebraic
 extension, because the minimal polynomial of a non-integral element is `0`, which is not
 separable.
 
 We define this for general (commutative) rings and only assume `F` and `K` are fields if this
-is needed for a proof. -/
+is needed for a proof.
+-/
 @[mk_iff isSeparable_def, stacks 09H1 "third part"]
 protected class Algebra.IsSeparable : Prop where
   isSeparable' : ∀ x : K, IsSeparable F x

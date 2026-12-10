@@ -218,7 +218,8 @@ theorem le_sup_inf (a b c : α) : (a ⊔ b) ⊓ (a ⊔ c) ⊔ (a ⊔ b ⊓ c) = 
 protected theorem sup_def (a b : α) : a ⊔ b = a + b + a * b := rfl
 protected theorem inf_def (a b : α) : a ⊓ b = a * b := rfl
 
-/-- The Boolean algebra structure on a Boolean ring.
+/--
+The Boolean algebra structure on a Boolean ring.
 
 The data is defined so that:
 

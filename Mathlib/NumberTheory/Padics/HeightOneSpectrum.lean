@@ -177,7 +177,8 @@ noncomputable def adicCompletionIntegers.padicIntEquiv (v : HeightOneSpectrum R)
         ((e0.trans e).trans withValIntegersUniformEquiv).toHomeomorph
   map_smul' := by simp
 
-/-- The diagram
+/--
+The diagram
 ```
 v.adicCompletionIntegers ℚ  ----->  ℤ_[primesEquiv v]
       |                               |
@@ -185,11 +186,13 @@ v.adicCompletionIntegers ℚ  ----->  ℤ_[primesEquiv v]
       v                               v
 v.adicCompletion ℚ  ------------->  ℚ_[primesEquiv v]
 ```
-commutes. -/
+commutes.
+-/
 theorem adicCompletionIntegers.coe_padicIntEquiv_apply (v : HeightOneSpectrum R)
     (x : v.adicCompletionIntegers ℚ) : padicIntEquiv v x = adicCompletion.padicEquiv v x := rfl
 
-/-- The diagram
+/--
+The diagram
 ```
 v.adicCompletionIntegers ℚ  <-----  ℤ_[primesEquiv v]
       |                               |
@@ -197,7 +200,8 @@ v.adicCompletionIntegers ℚ  <-----  ℤ_[primesEquiv v]
       v                               v
 v.adicCompletion ℚ  <-------------  ℚ_[primesEquiv v]
 ```
-commutes. -/
+commutes.
+-/
 theorem adicCompletionIntegers.coe_padicIntEquiv_symm_apply (v : HeightOneSpectrum R)
     (x : ℤ_[primesEquiv v]) : (adicCompletionIntegers.padicIntEquiv v).symm x =
       (adicCompletion.padicEquiv v).symm x := rfl
@@ -243,7 +247,8 @@ noncomputable def adicCompletionIntegersEquiv (p : Nat.Primes) :
     (adicCompletionIntegers.padicIntEquiv (primesEquiv.symm p)).symm
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- The diagram
+/--
+The diagram
 ```
 ℤ_[p]  -------->  (primesEquiv.symm p).adicCompletionIntegers ℚ
    |                          |
@@ -251,7 +256,8 @@ set_option backward.isDefEq.respectTransparency.types false in
    v                          v
 ℚ_[p]  -------->  (primesEquiv.symm p).adicCompletion ℚ
 ```
-commutes. -/
+commutes.
+-/
 theorem coe_adicCompletionIntegersEquiv_apply (p : Nat.Primes) (x : ℤ_[p]) :
     (adicCompletionIntegersEquiv R p x) = adicCompletionEquiv R p x := by
   simp only [adicCompletionIntegersEquiv, ContinuousAlgEquiv.trans_apply,
@@ -263,7 +269,8 @@ theorem coe_adicCompletionIntegersEquiv_apply (p : Nat.Primes) (x : ℤ_[p]) :
   exact cast_heq _ _
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- The diagram
+/--
+The diagram
 ```
 ℤ_[p]  <--------  (primesEquiv.symm p).adicCompletionIntegers ℚ
    |                          |
@@ -271,7 +278,8 @@ set_option backward.isDefEq.respectTransparency.types false in
    v                          v
 ℚ_[p]  <--------  (primesEquiv.symm p).adicCompletion ℚ
 ```
-commutes. -/
+commutes.
+-/
 theorem coe_adicCompletionIntegersEquiv_symm_apply (p : Nat.Primes)
     (x : (primesEquiv.symm p).adicCompletionIntegers ℚ) :
     (adicCompletionIntegersEquiv R p).symm x = (adicCompletionEquiv R p).symm x := by

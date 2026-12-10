@@ -943,7 +943,8 @@ class IsRankLeOne where
 variable (R) in
 /-- We say that a valuative relation on a ring is *nontrivial* if the
   value group-with-zero is nontrivial, meaning that it has an element
-  which is different from 0 and 1. -/
+  which is different from 0 and 1.
+-/
 class IsNontrivial where
   condition : ∃ γ : ValueGroupWithZero R, γ ≠ 0 ∧ γ ≠ 1
 

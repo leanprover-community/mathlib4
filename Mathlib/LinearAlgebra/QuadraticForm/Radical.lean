@@ -26,12 +26,14 @@ namespace QuadraticMap
 variable {R M M' P : Type*} [AddCommGroup M] [AddCommGroup M'] [AddCommGroup P]
   [CommRing R] [Module R M] [Module R M'] [Module R P] (Q : QuadraticMap R M P)
 
-/-- The radical of a quadratic form `Q` on `M`.
+/--
+The radical of a quadratic form `Q` on `M`.
 
 This is the largest submodule `N` such that `Q` lifts to a quadratic form on `M ⧸ N`; see
 `Submodule.le_radical_iff` for this characterization.
 
-See also [elman-karpenko-merkurjev-2008], Chapter II, §7. -/
+See also [elman-karpenko-merkurjev-2008], Chapter II, §7.
+-/
 def radical : Submodule R M where
   carrier := {x : M | Q x = 0 ∧ QuadraticMap.polarBilin Q x = 0}
   zero_mem' := by simp
@@ -97,10 +99,12 @@ lemma le_radical_iff {N : Submodule R M} :
   · rintro ⟨Q', rfl⟩ m hm
     simp [radical, (Submodule.Quotient.mk_eq_zero _).mpr hm, LinearMap.ext_iff, polar]
 
-/-- The radical of a quadratic map is contained in the kernel of its polar bilinear map.
+/--
+The radical of a quadratic map is contained in the kernel of its polar bilinear map.
 
 See `radical_eq_ker_polarBilin` for the equality when 2 is invertible in the
-coefficient ring. -/
+coefficient ring.
+-/
 lemma radical_le_ker_polarBilin : Q.radical ≤ Q.polarBilin.ker := by
   intro m
   simp +contextual [mem_radical_iff', LinearMap.ext_iff, QuadraticMap.polar]

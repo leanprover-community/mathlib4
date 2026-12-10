@@ -49,7 +49,8 @@ variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
 
 /-- A set `s` is *everywhere positive* (also called *self-supporting*) with respect to a
 measure `μ` if it has positive measure around each of its points, i.e., if all neighborhoods `n`
-of points of `s` satisfy `μ (s ∩ n) > 0`. -/
+of points of `s` satisfy `μ (s ∩ n) > 0`.
+-/
 def IsEverywherePos (μ : Measure α) (s : Set α) : Prop :=
   ∀ x ∈ s, ∀ n ∈ 𝓝[s] x, 0 < μ n
 

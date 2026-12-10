@@ -32,7 +32,8 @@ universe w
 variable {R M : Type*} {N : Type w} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] [IsNoetherian R M]
 
-/-- **Orzech's theorem** for Noetherian modules: if `R` is a ring (not necessarily commutative),
+/--
+**Orzech's theorem** for Noetherian modules: if `R` is a ring (not necessarily commutative),
 `M` and `N` are `R`-modules, `M` is Noetherian, `i : N →ₗ[R] M` is injective,
 `f : N →ₗ[R] M` is surjective, then `f` is also injective. The proof here is adapted from
 Djoković's paper *Epimorphisms of modules which must be isomorphisms* [djokovic1973],

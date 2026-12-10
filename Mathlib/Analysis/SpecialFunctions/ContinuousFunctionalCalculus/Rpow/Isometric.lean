@@ -10,7 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 
-/-! # Properties of `rpow` and `sqrt` over an algebra with an isometric CFC
+/-!
+# Properties of `rpow` and `sqrt` over an algebra with an isometric CFC
 
 This file collects results about `CFC.rpow`, `CFC.nnrpow` and `CFC.sqrt` that use facts that
 rely on an isometric continuous functional calculus.

@@ -71,7 +71,8 @@ variable {G : Type*} [Group G]
 of subgroups `H₁, H₂` of `G` making the double cosets `H₁\Δ/H₂` finite unions of left cosets:
 both subgroups are contained in `Δ`, they are commensurable, and `Δ` commensurates them. The
 classical Hecke pair `(H, Δ)` of [Shimura][shimura1971], Chapter 3, is the diagonal case
-`IsHeckeTriple Δ H H`. -/
+`IsHeckeTriple Δ H H`.
+-/
 class IsHeckeTriple (Δ : Submonoid G) (H₁ H₂ : Subgroup G) : Prop where
   /-- The left subgroup is contained in `Δ`. -/
   left_le : H₁.toSubmonoid ≤ Δ

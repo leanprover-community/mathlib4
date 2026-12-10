@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
-/-! # Measurability of the line derivative
+/-!
+# Measurability of the line derivative
 
 We prove in `measurable_lineDeriv` that the line derivative of a function (with respect to a
 locally compact scalar field) is measurable, provided the function is continuous.

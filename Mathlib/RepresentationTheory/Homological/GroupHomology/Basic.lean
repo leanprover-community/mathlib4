@@ -146,9 +146,11 @@ theorem d_eq :
 
 end inhomogeneousChains
 
-/-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous chains
+/--
+Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous chains
 $$\dots \to \bigoplus_{G^1} A \to \bigoplus_{G^0} A \to 0$$
-which calculates the group homology of `A`. -/
+which calculates the group homology of `A`.
+-/
 noncomputable abbrev inhomogeneousChains :
     ChainComplex (ModuleCat k) ℕ :=
   ChainComplex.of (fun n => ↧((Fin n → G) →₀ A))

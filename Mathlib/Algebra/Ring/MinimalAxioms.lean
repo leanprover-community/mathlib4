@@ -26,9 +26,11 @@ public section
 
 universe u
 
-/-- Define a `Ring` structure on a Type by proving a minimized set of axioms.
+/--
+Define a `Ring` structure on a Type by proving a minimized set of axioms.
 Note that this uses the default definitions for `npow`, `nsmul`, `zsmul` and `sub`
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev Ring.ofMinimalAxioms {R : Type u}
     [Add R] [Mul R] [Neg R] [Zero R] [One R]
     (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))
@@ -70,9 +72,11 @@ abbrev Ring.ofMinimalAxioms {R : Type u}
     mul_one := mul_one
     neg_add_cancel := neg_add_cancel }
 
-/-- Define a `CommRing` structure on a Type by proving a minimized set of axioms.
+/--
+Define a `CommRing` structure on a Type by proving a minimized set of axioms.
 Note that this uses the default definitions for `npow`, `nsmul`, `zsmul` and `sub`
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev CommRing.ofMinimalAxioms {R : Type u}
     [Add R] [Mul R] [Neg R] [Zero R] [One R]
     (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))

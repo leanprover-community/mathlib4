@@ -588,7 +588,8 @@ is itself complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bour
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_right` for
-a version in which `G` is already equipped with a uniform structure. -/
+a version in which `G` is already equipped with a uniform structure.
+-/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
@@ -677,7 +678,8 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
   convert ((continuous_coinduced_rng : Continuous ((↑) : G → G ⧸ N)).tendsto x₀).comp hx₀
   exact funext fun n => (x' n).snd
 
-/-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
+/--
+The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_right'`, in this version `G` is
 already equipped with a uniform structure.
 [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
@@ -685,7 +687,8 @@ already equipped with a uniform structure.
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.rightUniformSpace`.
 In the most common use cases, this coincides (definitionally) with the uniform structure on the
-quotient obtained via other means. -/
+quotient obtained via other means.
+-/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable uniform additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_right'`, in this version
@@ -711,7 +714,8 @@ is itself complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bour
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_left` for
-a version in which `G` is already equipped with a uniform structure. -/
+a version in which `G` is already equipped with a uniform structure.
+-/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
@@ -727,7 +731,8 @@ instance QuotientGroup.completeSpace_left' (G : Type u) [Group G] [TopologicalSp
   rw [← IsTopologicalGroup.completeSpace_rightUniformSpace_iff_leftUniformSpace] at hG ⊢
   infer_instance
 
-/-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
+/--
+The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_left'`, in this version `G` is
 already equipped with a uniform structure.
 [N. Bourbaki, *General Topology*, IX.3.1 Proposition 4][bourbaki1966b]
@@ -735,7 +740,8 @@ already equipped with a uniform structure.
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.leftUniformSpace`.
 In the most common use cases, this coincides (definitionally) with the uniform structure on the
-quotient obtained via other means. -/
+quotient obtained via other means.
+-/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable uniform additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_left'`, in this version

@@ -96,7 +96,8 @@ noncomputable section TVS
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 variable {F : Type*} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 
-/-- A function `f` has the continuous linear map `f'` as derivative along the filter `L` if
+/--
+A function `f` has the continuous linear map `f'` as derivative along the filter `L` if
 `f x₁ = f x₂ + f' (x₁ - x₂) + o (x₁ - x₂)` when `x = (x₁, x₂)` converges along the filter `L`.
 This definition is designed to be specialized
 
@@ -126,7 +127,8 @@ def HasFDerivAt (f : E → F) (f' : E →L[𝕜] F) (x : E) :=
 /-- A function `f` has derivative `f'` at `a` in the sense of *strict differentiability*
 if `f x - f y - f' (x - y) = o(x - y)` as `x, y → a`. This form of differentiability is required,
 e.g., by the inverse function theorem. Any `C^1` function on a vector space over `ℝ` is strictly
-differentiable but this definition works, e.g., for vector spaces over `p`-adic numbers. -/
+differentiable but this definition works, e.g., for vector spaces over `p`-adic numbers.
+-/
 @[fun_prop]
 def HasStrictFDerivAt (f : E → F) (f' : E →L[𝕜] F) (x : E) :=
   HasFDerivAtFilter f f' (𝓝 (x, x))

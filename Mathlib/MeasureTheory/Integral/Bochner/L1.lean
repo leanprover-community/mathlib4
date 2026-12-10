@@ -403,7 +403,8 @@ section SimpleFuncIntegral
 ### The Bochner integral of `L1`
 
 Define the Bochner integral on `α →₁ₛ[μ] E` by extension from the simple functions `α →₁ₛ[μ] E`,
-and prove basic properties of this integral. -/
+and prove basic properties of this integral.
+-/
 
 variable [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [NormedSpace ℝ E] [SMulCommClass ℝ 𝕜 E]
 

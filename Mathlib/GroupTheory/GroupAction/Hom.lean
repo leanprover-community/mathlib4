@@ -96,32 +96,40 @@ notation:25 (name := «MulActionHomLocal≺») X " →ₑ[" φ:25 "] " Y:0 => Mu
 This is the same as `X →ₑ[@id M] Y`. -/
 notation:25 (name := «MulActionHomIdLocal≺») X " →[" M:25 "] " Y:0 => MulActionHom (@id M) X Y
 
-/-- `φ`-equivariant functions `X → Y`,
+/--
+`φ`-equivariant functions `X → Y`,
 where `φ : M → N`, where `M` and `N` act additively on `X` and `Y` respectively
 
-We use the same notation as for multiplicative actions, as conflicts are unlikely. -/
+We use the same notation as for multiplicative actions, as conflicts are unlikely.
+-/
 notation:25 (name := «AddActionHomLocal≺») X " →ₑ[" φ:25 "] " Y:0 => AddActionHom φ X Y
 
-/-- `M`-equivariant functions `X → Y` with respect to the additive action of `M`.
+/--
+`M`-equivariant functions `X → Y` with respect to the additive action of `M`.
 This is the same as `X →ₑ[@id M] Y`.
 
-We use the same notation as for multiplicative actions, as conflicts are unlikely. -/
+We use the same notation as for multiplicative actions, as conflicts are unlikely.
+-/
 notation:25 (name := «AddActionHomIdLocal≺») X " →[" M:25 "] " Y:0 => AddActionHom (@id M) X Y
 
-/-- `AddActionSemiHomClass F φ X Y` states that
+/--
+`AddActionSemiHomClass F φ X Y` states that
   `F` is a type of morphisms which are `φ`-equivariant.
 
-You should extend this class when you extend `AddActionHom`. -/
+You should extend this class when you extend `AddActionHom`.
+-/
 class AddActionSemiHomClass (F : Type*)
     {M N : outParam Type*} (φ : outParam (M → N))
     (X Y : outParam Type*) [VAdd M X] [VAdd N Y] [FunLike F X Y] : Prop where
   /-- The proposition that the function preserves the action. -/
   map_vaddₛₗ : ∀ (f : F) (c : M) (x : X), f (c +ᵥ x) = (φ c) +ᵥ (f x)
 
-/-- `MulActionSemiHomClass F φ X Y` states that
+/--
+`MulActionSemiHomClass F φ X Y` states that
   `F` is a type of morphisms which are `φ`-equivariant.
 
-You should extend this class when you extend `MulActionHom`. -/
+You should extend this class when you extend `MulActionHom`.
+-/
 @[to_additive]
 class MulActionSemiHomClass (F : Type*)
     {M N : outParam Type*} (φ : outParam (M → N))

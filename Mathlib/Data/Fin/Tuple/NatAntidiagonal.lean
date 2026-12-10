@@ -47,7 +47,8 @@ support finitely-supported functions, as in `Finset.finsuppAntidiag` from
 
 namespace List.Nat
 
-/-- `List.antidiagonalTuple k n` is a list of all `k`-tuples which sum to `n`.
+/--
+`List.antidiagonalTuple k n` is a list of all `k`-tuples which sum to `n`.
 
 This list contains no duplicates (`List.Nat.nodup_antidiagonalTuple`), and is sorted
 lexicographically (`List.Nat.antidiagonalTuple_pairwise_pi_lex`), starting with `![0, ..., n]`

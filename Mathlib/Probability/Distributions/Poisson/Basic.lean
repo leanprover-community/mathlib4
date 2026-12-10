@@ -11,7 +11,8 @@ public import Mathlib.Probability.HasLaw
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 
-/-! # Poisson distributions over ℕ
+/-!
+# Poisson distributions over ℕ
 
 Define the Poisson measure over the natural numbers. For `r : ℝ≥0`, `poissonMeasure r` is the
 measure which to `{n}` associates `exp (-r) * r ^ n / (n)!`.

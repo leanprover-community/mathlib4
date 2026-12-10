@@ -274,7 +274,8 @@ variable [Monoid R] [Monoid S] [Monoid T] [FunLike F R S]
 /-- A map `f` between monoids is *local* if any `a` in the domain is a unit
   whenever `f a` is a unit. See `IsLocalRing.local_hom_tfae` for other equivalent
   definitions in the local ring case - from where this concept originates, but it is useful in
-  other contexts, so we allow this generalisation in mathlib. -/
+  other contexts, so we allow this generalisation in mathlib.
+-/
 class IsLocalHom (f : F) : Prop where
   /-- A local homomorphism `f : R ⟶ S` will send nonunits of `R` to nonunits of `S`. -/
   map_nonunit : ∀ a, IsUnit (f a) → IsUnit a

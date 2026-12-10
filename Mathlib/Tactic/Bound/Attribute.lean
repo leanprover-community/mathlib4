@@ -90,7 +90,8 @@ def scoreToConfig (decl : Lean.Name) (score : Nat) : Aesop.Frontend.RuleConfig :
     builderOptions := {}
     ruleSets := ⟨#[`Bound]⟩ }
 
-/-- Register a lemma as an `apply` rule for the `bound` tactic.
+/--
+Register a lemma as an `apply` rule for the `bound` tactic.
 
 A lemma is appropriate for `bound` if it proves an inequality using structurally simpler
 inequalities, "recursing" on the structure of the expressions involved, assuming positivity or
@@ -116,7 +117,8 @@ by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_rig
 uses specialized lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.
 
 See also `@[bound_forward]` which marks a lemma as a forward rule for `bound`: these lemmas are
-applied to hypotheses to extract inequalities (e.g. `HasPowerSeriesOnBall.r_pos`). -/
+applied to hypotheses to extract inequalities (e.g. `HasPowerSeriesOnBall.r_pos`).
+-/
 initialize Lean.registerBuiltinAttribute {
   name := `bound
   descr := "Register a theorem as an apply rule for the `bound` tactic."

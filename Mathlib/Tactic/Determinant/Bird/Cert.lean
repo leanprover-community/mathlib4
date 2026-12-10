@@ -331,7 +331,8 @@ partial def certIterStepEntry (t i j : ℕ) : CertM rα (Cert rα) := do
     {s with iterStepEntryCache := s.iterStepEntryCache.insert (t, i, j) cert}
   return cert
 
-/-- Certify the diagonal tail sum in one `BirdDet.stepEntry` application:
+/--
+Certify the diagonal tail sum in one `BirdDet.stepEntry` application:
 
 ```
 sumFrom n (i + 1) fun k => (stepEntry n A)^[t] F k k)

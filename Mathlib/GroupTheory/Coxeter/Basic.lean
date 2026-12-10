@@ -92,18 +92,22 @@ namespace CoxeterMatrix
 
 variable {B B' : Type*} (M : CoxeterMatrix B) (e : B ≃ B')
 
-/-- The Coxeter relation associated to a Coxeter matrix $M$ and two indices $i, i' \in B$.
+/--
+The Coxeter relation associated to a Coxeter matrix $M$ and two indices $i, i' \in B$.
 That is, the relation $(s_i s_{i'})^{M_{i, i'}}$, considered as an element of the free group
 on $\{s_i\}_{i \in B}$.
 If $M_{i, i'} = 0$, then this is the identity, indicating that there is no relation between
-$s_i$ and $s_{i'}$. -/
+$s_i$ and $s_{i'}$.
+-/
 def relation (i i' : B) : FreeGroup B := (FreeGroup.of i * FreeGroup.of i') ^ M i i'
 
 /-- The set of all Coxeter relations associated to the Coxeter matrix $M$. -/
 def relationsSet : Set (FreeGroup B) := range <| uncurry M.relation
 
-/-- The Coxeter group associated to a Coxeter matrix $M$; that is, the group
-$$\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.$$ -/
+/--
+The Coxeter group associated to a Coxeter matrix $M$; that is, the group
+$$\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.$$
+-/
 protected abbrev Group : Type _ := PresentedGroup M.relationsSet
 
 /-- The simple reflection of the Coxeter group `M.Group` at the index `i`. -/

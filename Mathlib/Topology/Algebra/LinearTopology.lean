@@ -8,7 +8,8 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
-/-! # Linear topologies on modules and rings
+/-!
+# Linear topologies on modules and rings
 
 Let `M` be a (left) module over a ring `R`. Following
 [Stacks: Definition 15.36.1](https://stacks.math.columbia.edu/tag/07E8), we say that a
@@ -95,7 +96,8 @@ or equivalently that `M` is a topological group, but we do not assume it for the
 
 In particular, we say that a topology on the ring `R` is *linear* if it is both
 `R`-linear and `Rᵐᵒᵖ`-linear for the obvious module structures. To spell this in Lean,
-simply use `[IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R]`. -/
+simply use `[IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R]`.
+-/
 class _root_.IsLinearTopology where
   hasBasis_submodule' : (𝓝 (0 : M)).HasBasis
     (fun N : Submodule R M ↦ (N : Set M) ∈ 𝓝 0) (fun N : Submodule R M ↦ (N : Set M))
@@ -166,7 +168,8 @@ instance [DiscreteTopology M] : IsLinearTopology R M :=
 
 variable (R R') in
 open Set Pointwise in
-/-- Assume that `M` is a module over two rings `R` and `R'`, and that its topology
+/--
+Assume that `M` is a module over two rings `R` and `R'`, and that its topology
 is linear with respect to each of these rings. Then, it has a basis of neighborhoods of zero
 made of sub-`(R, R')`-bimodules.
 
@@ -174,7 +177,8 @@ The proof is inspired by lemma 9 in [I. Kaplansky, *Topological Rings*][kaplansk
 TODO: Formalize the lemma in its full strength.
 
 Note: due to the lack of a satisfying theory of sub-bimodules, we use `AddSubgroup`s with
-extra conditions. -/
+extra conditions.
+-/
 lemma hasBasis_subbimodule [IsLinearTopology R M] [IsLinearTopology R' M] :
     (𝓝 (0 : M)).HasBasis
       (fun I : AddSubgroup M ↦ (I : Set M) ∈ 𝓝 0 ∧

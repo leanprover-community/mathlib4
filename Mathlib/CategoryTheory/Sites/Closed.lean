@@ -165,7 +165,8 @@ def Functor.closedSieves : Subfunctor (Functor.sieves C) where
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- The presheaf of `J`-closed sieves is a `J`-sheaf.
+/--
+The presheaf of `J`-closed sieves is a `J`-sheaf.
 The proof of this is adapted from [MM92], Chapter III, Section 7, Lemma 1.
 -/
 theorem classifier_isSheaf : Presieve.IsSheaf J₁ (Functor.closedSieves J₁).toFunctor := by

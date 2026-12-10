@@ -86,7 +86,8 @@ subobjects
 
 assert_not_exists RelIso
 
-/-- A class to indicate that there is a canonical injection between `A` and `Set B`.
+/--
+A class to indicate that there is a canonical injection between `A` and `Set B`.
 
 This has the effect of giving terms of `A` elements of type `B` (through a `Membership`
 instance) and a compatible coercion to `Type*` as a subtype.

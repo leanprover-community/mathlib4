@@ -122,7 +122,8 @@ lemma im_extendRCLike_apply (g : StrongDual ℝ F) (x : F) :
   obtain (h | h) := RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕜)
   all_goals simp [h, extendRCLike_apply]
 
-/-- The extension `StrongDual.extendRCLike` as a linear equivalence between the algebraic duals.
+/--
+The extension `StrongDual.extendRCLike` as a linear equivalence between the algebraic duals.
 
 When `F` is a normed space, this can be upgraded to an *isometric* linear equivalence, see
 `StrongDual.extendRCLikeₗᵢ`. -/

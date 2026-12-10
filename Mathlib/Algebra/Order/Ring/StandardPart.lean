@@ -266,10 +266,12 @@ end FiniteResidueField
 
 /-! ### Standard part -/
 
-/-- The standard part of a `FiniteElement` is the unique real number with an infinitesimal
+/--
+The standard part of a `FiniteElement` is the unique real number with an infinitesimal
 difference.
 
-For any infinite inputs, this function outputs a junk value of 0. -/
+For any infinite inputs, this function outputs a junk value of 0.
+-/
 @[no_expose]
 def stdPart (x : K) : ℝ :=
   if h : 0 ≤ mk x then

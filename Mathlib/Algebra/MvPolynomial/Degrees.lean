@@ -69,7 +69,8 @@ section Degrees
 
 /-! ### `degrees` -/
 
-/-- The maximal degrees of each variable in a multi-variable polynomial, expressed as a multiset.
+/--
+The maximal degrees of each variable in a multi-variable polynomial, expressed as a multiset.
 
 (For example, `degrees (x^2 * y + y^3)` would be `{x, x, y, y, y}`.)
 -/

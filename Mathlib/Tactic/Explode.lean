@@ -25,7 +25,8 @@ open Lean
 namespace Mathlib.Explode
 
 variable (select : Expr → MetaM Bool) (includeAllDeps : Bool) in
-/-- Core `explode` algorithm.
+/--
+Core `explode` algorithm.
 
 * `select` is a condition for which expressions to process
 * `includeAllDeps` is whether to include dependencies even if they were filtered out.

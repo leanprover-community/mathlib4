@@ -516,7 +516,8 @@ where the entries with index `≤ a` are those of `x`, and then one follows iter
 kernels `κ a`, then `κ (a + 1)`, and so on.
 
 The fact that such a kernel exists on infinite trajectories is not obvious, and is the content of
-the Ionescu-Tulcea theorem. -/
+the Ionescu-Tulcea theorem.
+-/
 noncomputable def traj (a : ℕ) : Kernel (Π i : Iic a, X i) (Π n, X n) where
   toFun := trajFun κ a
   measurable' := measurable_trajFun a

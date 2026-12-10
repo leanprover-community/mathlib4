@@ -14,7 +14,8 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Prod.Basic
 import Mathlib.Tactic.Finiteness.Attr
 
-/-! # sublists
+/-!
+# sublists
 
 `List.Sublists` gives a list of all (not necessarily contiguous) sublists of a list.
 

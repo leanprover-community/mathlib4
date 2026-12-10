@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 public import Mathlib.RingTheory.MvPowerSeries.LinearTopology
 public import Mathlib.RingTheory.Nilpotent.Basic
 
-/-! # Substitutions in multivariate power series
+/-!
+# Substitutions in multivariate power series
 
 Here we define the substitution of power series into other power series.
 We follow [Bourbaki, Algebra II, chap. 4, §4, n° 3][bourbaki1981]

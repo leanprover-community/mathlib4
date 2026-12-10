@@ -87,9 +87,11 @@ def finAntidiagonal.aux (d : ℕ) (n : μ) : {s : Finset (Fin d → μ) // ∀ f
         · intro hf
           exact ⟨_, _, hf, _, rfl, Fin.cons_self_tail f⟩ }
 
-/-- `finAntidiagonal d n` is the type of `d`-tuples with sum `n`.
+/--
+`finAntidiagonal d n` is the type of `d`-tuples with sum `n`.
 
-TODO: deduplicate with the less general `Finset.Nat.antidiagonalTuple`. -/
+TODO: deduplicate with the less general `Finset.Nat.antidiagonalTuple`.
+-/
 def finAntidiagonal (d : ℕ) (n : μ) : Finset (Fin d → μ) := finAntidiagonal.aux d n
 
 @[simp] lemma mem_finAntidiagonal {d : ℕ} {f : Fin d → μ} :

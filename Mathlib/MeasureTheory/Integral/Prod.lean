@@ -48,7 +48,8 @@ open Filter hiding prod_eq map
 variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 variable [NormedAddCommGroup E]
 
-/-! ### Measurability
+/-!
+### Measurability
 
 Before we define the product measure, we can talk about the measurability of operations on binary
 functions. We show that if `f` is a binary measurable function, then the function that integrates
@@ -596,7 +597,8 @@ variable {X Y : Type*}
 
 /-- A version of *Fubini theorem* for continuous functions with compact support: one may swap
 the order of integration with respect to locally finite measures. One does not assume that the
-measures are σ-finite, contrary to the usual Fubini theorem. -/
+measures are σ-finite, contrary to the usual Fubini theorem.
+-/
 lemma integral_integral_swap_of_hasCompactSupport
     {f : X → Y → E} (hf : Continuous f.uncurry) (h'f : HasCompactSupport f.uncurry)
     {μ : Measure X} {ν : Measure Y} [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] :

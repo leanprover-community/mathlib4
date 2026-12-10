@@ -185,10 +185,12 @@ structure IntegrationParams : Type where
   /-- `true` if we require that each tag belongs to its own closed
   box; the value `false` means that we only require that tags belong to the ambient box. -/
   (bHenstock : Bool)
-  /-- `true` if `r` can depend on the maximal ratio of sides of the
+  /--
+  `true` if `r` can depend on the maximal ratio of sides of the
   same box of a partition. Presence of this case makes quite a few proofs harder but we can prove
   the divergence theorem only for the filter `BoxIntegral.IntegrationParams.GP = ⊥ =
-  {bRiemann := false, bHenstock := true, bDistortion := true}`. -/
+  {bRiemann := false, bHenstock := true, bDistortion := true}`.
+  -/
   (bDistortion : Bool)
 
 variable {l l₁ l₂ : IntegrationParams}

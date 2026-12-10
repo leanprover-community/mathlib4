@@ -8,7 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
-/-! # Notations for probability theory
+/-!
+# Notations for probability theory
 
 This file defines the following notations, for functions `X,Y`, measures `P, Q` defined on a
 measurable space `m0`, and another measurable space structure `m` with `hm : m ≤ m0`,

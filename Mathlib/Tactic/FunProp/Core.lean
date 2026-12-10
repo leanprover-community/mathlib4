@@ -24,9 +24,11 @@ open Lean Meta Qq
 
 namespace Meta.FunProp
 
-/-- Synthesize instance of type `type` and
+/--
+Synthesize instance of type `type` and
   1. assign it to `x` if `x` is meta variable
-  2. check it is equal to `x` -/
+  2. check it is equal to `x`
+-/
 def synthesizeInstance (thmId : Origin) (x type : Expr) : MetaM Bool := do
   match (← trySynthInstance type) with
   | .some val =>
@@ -229,7 +231,8 @@ Try to prove `e` using *composition lambda theorem*.
 For example, `e = q(Continuous fun x ↦ f (g x))` and `funPropDecl` is `FunPropDecl` for
 `Continuous`
 
-You also have to provide the functions `f` and `g`. -/
+You also have to provide the functions `f` and `g`.
+-/
 def applyCompRule (funPropDecl : FunPropDecl) (e f g : Expr)
     (funProp : Expr → FunPropM (Option Result)) : FunPropM (Option Result) := do
 
@@ -361,7 +364,8 @@ def applyTransitionRules (e : Expr) (funProp : Expr → FunPropM (Option Result)
   trace[Debug.Meta.Tactic.fun_prop] "no theorem matched"
   return none
 
-/-- Try to remove applied argument i.e. prove `P (fun x ↦ f x y)` from `P (fun x ↦ f x)`.
+/--
+Try to remove applied argument i.e. prove `P (fun x ↦ f x y)` from `P (fun x ↦ f x)`.
 
 For example
 

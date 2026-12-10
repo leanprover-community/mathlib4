@@ -161,7 +161,8 @@ section EDist
 
 variable [EDist α] [EDist β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
 separate from `WithLp.instProdPseudoEMetric` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
@@ -232,7 +233,8 @@ section Dist
 
 variable [Dist α] [Dist β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
 separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
@@ -268,7 +270,8 @@ section Norm
 
 variable [Norm α] [Norm β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
 separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires the type class
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
@@ -377,7 +380,8 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist

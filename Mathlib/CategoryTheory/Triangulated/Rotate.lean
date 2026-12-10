@@ -34,7 +34,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable [HasShift C ℤ]
 variable (X : C)
 
-/-- If you rotate a triangle, you get another triangle.
+/--
+If you rotate a triangle, you get another triangle.
 Given a triangle of the form:
 ```
       f       g       h
@@ -52,7 +53,8 @@ def Triangle.rotate (T : Triangle C) : Triangle C :=
 
 section
 
-/-- Given a triangle of the form:
+/--
+Given a triangle of the form:
 ```
       f       g       h
   X  ───> Y  ───> Z  ───> X⟦1⟧

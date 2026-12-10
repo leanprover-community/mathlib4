@@ -78,7 +78,8 @@ section MeasureDense
 
 /-! ### Definition of a measure-dense family, basic properties and sufficient conditions -/
 
-/-- A family `𝒜` of sets of a measure space is said to be measure-dense if it contains only
+/--
+A family `𝒜` of sets of a measure space is said to be measure-dense if it contains only
 measurable sets and can approximate any measurable set with finite measure, in the sense that
 for any measurable set `s` with finite measure the symmetric difference `s ∆ t` can be made
 arbitrarily small when `t ∈ 𝒜`. We show below that such a family can be chosen to contain only
@@ -332,10 +333,12 @@ section IsSeparable
 
 /-! ### Definition of a separable measure space, sufficient condition -/
 
-/-- A measure `μ` is separable if there exists a countable and measure-dense family of sets.
+/--
+A measure `μ` is separable if there exists a countable and measure-dense family of sets.
 
 The term "separable" is justified by the fact that the definition translates to the usual notion
-of separability in the metric space made by constant indicators equipped with the `Lᵖ` norm. -/
+of separability in the metric space made by constant indicators equipped with the `Lᵖ` norm.
+-/
 class IsSeparable (μ : Measure X) : Prop where
   exists_countable_measureDense : ∃ 𝒜, 𝒜.Countable ∧ μ.MeasureDense 𝒜
 

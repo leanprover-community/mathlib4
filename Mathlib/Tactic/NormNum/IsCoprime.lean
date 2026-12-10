@@ -8,7 +8,8 @@ module
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Tactic.NormNum.GCD
 
-/-! # `norm_num` extension for `IsCoprime`
+/-!
+# `norm_num` extension for `IsCoprime`
 
 This module defines a `norm_num` extension for `IsCoprime` over `ℤ`.
 

@@ -213,7 +213,8 @@ So, we prove four theorems: `Finset.exists_lt_card_fiber_of_maps_to_of_mul_lt_ca
 `Finset.exists_card_fiber_lt_of_card_lt_mul`, and `Finset.exists_card_fiber_le_of_card_le_mul`.
 -/
 
-/-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
+/--
+The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at least as many pigeons as the ceiling of the average number of pigeons across all pigeonholes. -/
 theorem exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to (hf : ∀ a ∈ s, f a ∈ t)
     (ht : #t • b < #s) : ∃ y ∈ t, b < #{x ∈ s | f x = y} := by
@@ -233,7 +234,8 @@ theorem exists_lt_card_fiber_of_mul_lt_card_of_maps_to (hf : ∀ a ∈ s, f a �
     (hn : #t * n < #s) : ∃ y ∈ t, n < #{x ∈ s | f x = y} :=
   exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to hf hn
 
-/-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
+/--
+The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at most as many pigeons as the floor of the average number of pigeons across all pigeonholes. -/
 theorem exists_card_fiber_lt_of_card_lt_nsmul (ht : #s < #t • b) :
     ∃ y ∈ t, #{x ∈ s | f x = y} < b := by
@@ -333,7 +335,8 @@ variable [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]
 
 In this section we specialize theorems from the previous section to the special case of functions
 between `Fintype`s and `s = univ`, `t = univ`. In this case the assumption `∀ x ∈ s, f x ∈ t` always
-holds, so we have four theorems instead of eight. -/
+holds, so we have four theorems instead of eight.
+-/
 
 /-- The pigeonhole principle for finitely many pigeons of different weights, strict inequality
 version: there is a pigeonhole with the total weight of pigeons in it greater than `b` provided that

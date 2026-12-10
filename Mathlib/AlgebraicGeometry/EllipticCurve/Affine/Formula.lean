@@ -154,10 +154,12 @@ lemma nonsingular_neg (x y : R) : W'.Nonsingular x (W'.negY x y) ↔ W'.Nonsingu
 /-! ## Slope formulae in affine coordinates -/
 
 variable (W') in
-/-- The line polynomial `ℓ(X - x) + y` associated to the line `Y = ℓ(X - x) + y` that passes through
+/--
+The line polynomial `ℓ(X - x) + y` associated to the line `Y = ℓ(X - x) + y` that passes through
 a nonsingular affine point `(x, y)` on a Weierstrass curve `W` with a slope of `ℓ`.
 
-This does not depend on `W`, and has argument order: `x`, `y`, `ℓ`. -/
+This does not depend on `W`, and has argument order: `x`, `y`, `ℓ`.
+-/
 noncomputable def linePolynomial (x y ℓ : R) : R[X] :=
   C ℓ * (X - C x) + C y
 
@@ -215,12 +217,14 @@ end slope
 /-! ## Addition formulae in affine coordinates -/
 
 variable (W') in
-/-- The addition polynomial obtained by substituting the line `Y = ℓ(X - x) + y` into the polynomial
+/--
+The addition polynomial obtained by substituting the line `Y = ℓ(X - x) + y` into the polynomial
 `W(X, Y)` associated to a Weierstrass curve `W`. If such a line intersects `W` at another
 nonsingular affine point `(x', y')` on `W`, then the roots of this polynomial are precisely `x`,
 `x'`, and the `X`-coordinate of the addition of `(x, y)` and `(x', y')`.
 
-This depends on `W`, and has argument order: `x`, `y`, `ℓ`. -/
+This depends on `W`, and has argument order: `x`, `y`, `ℓ`.
+-/
 noncomputable def addPolynomial (x y ℓ : R) : R[X] :=
   W'.polynomial.eval <| linePolynomial x y ℓ
 

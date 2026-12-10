@@ -37,13 +37,17 @@ abbrev GrothendieckGroup : Type _ := Localization (⊤ : Submonoid M)
 
 namespace GrothendieckGroup
 
-/-- The inclusion from a commutative monoid `M` to its Grothendieck group.
+/--
+The inclusion from a commutative monoid `M` to its Grothendieck group.
 
-Note that this is only injective if `M` is cancellative. -/
+Note that this is only injective if `M` is cancellative.
+-/
 @[to_additive
-/-- The inclusion from an additive commutative monoid `M` to its Grothendieck group.
+/--
+The inclusion from an additive commutative monoid `M` to its Grothendieck group.
 
-Note that this is only injective if `M` is cancellative. -/]
+Note that this is only injective if `M` is cancellative.
+-/]
 abbrev of : M →* GrothendieckGroup M := (monoidOf ⊤).toMonoidHom
 
 @[to_additive]

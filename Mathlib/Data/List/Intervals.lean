@@ -190,7 +190,8 @@ theorem filter_le_of_bot {n m : ℕ} (hnm : n < m) : ((Ico n m).filter fun x => 
   exact filter_congr fun _ _ => by
     simpa using Nat.lt_succ_iff.symm
 
-/-- For any natural numbers n, a, and b, one of the following holds:
+/--
+For any natural numbers n, a, and b, one of the following holds:
 1. n < a
 2. n ≥ b
 3. n ∈ Ico a b

@@ -224,12 +224,14 @@ theorem TendstoLocallyUniformly.piProd [UniformSpace γ] {G : ι → α → γ} 
     TendstoLocallyUniformly (fun n ↦ Function.prod (F n) (G n)) (Function.prod f g) p :=
   hF.prodMk hG
 
-/-- If every `x ∈ s` has a neighbourhood within `s` on which `F i` tends uniformly to `f`, then
+/--
+If every `x ∈ s` has a neighbourhood within `s` on which `F i` tends uniformly to `f`, then
 `F i` tends locally uniformly on `s` to `f`.
 
 Note this is **not** a tautology, since our definition of `TendstoLocallyUniformlyOn` is slightly
 more general (although the conditions are equivalent if `β` is locally compact and `s` is open,
-see `tendstoLocallyUniformlyOn_tfae`). -/
+see `tendstoLocallyUniformlyOn_tfae`).
+-/
 lemma tendstoLocallyUniformlyOn_of_forall_exists_nhds
     (h : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, TendstoUniformlyOn F f p t) :
     TendstoLocallyUniformlyOn F f p s := by

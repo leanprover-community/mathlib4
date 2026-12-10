@@ -202,7 +202,8 @@ inductive Proof
   * `ak = .eq`: `(p: (A = B) → C) ⊢ (A → B) → (B → A) → C`
   -/
   | curry (ak : AndKind) (p : Proof) : Proof
-  /-- This is a partial application of curry.
+  /--
+  This is a partial application of curry.
   * `ak = .and`: `(p: A ∧ B → C) (q : A) ⊢ B → C`
   * `ak = .iff`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
   * `ak = .eq`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
@@ -227,7 +228,8 @@ inductive Proof
   * `classical = true`: `(p: Prop) ⊢ p ∨ ¬p`
   -/
   | em (classical : Bool) (p : Name) : Proof
-  /-- The variable `x` here names the variable that will be used in the elaborated proof.
+  /--
+  The variable `x` here names the variable that will be used in the elaborated proof.
   * `(p: ((x:A) → B) → C) ⊢ B → C`
   -/
   | impImpSimp (x : Name) (p : Proof) : Proof

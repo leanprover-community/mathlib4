@@ -213,7 +213,8 @@ finite `inhmgELpNorm f p μ`.
 
 variable [TopologicalSpace ε] {f : α → ε}
 
-/-- An inhomogeneous version of the `eLpNorm`;
+/--
+An inhomogeneous version of the `eLpNorm`;
 agreeing with it on `1 ≤ p`, equal to `∫⁻ ‖f a‖ₑ ^ p ∂μ` for `0 < p ≤ 1`
 and  `μ (Function.support fun x ↦ ‖f x‖ₑ)` for `p = 0`. For not almost everywhere strongly
 measurable functions, it is defined to be `∞`.

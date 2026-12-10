@@ -11,7 +11,8 @@ public import Mathlib.Tactic.Measurability.Init
 /-!
 # Measurability
 
-We define the `measurability` tactic using `aesop`. -/
+We define the `measurability` tactic using `aesop`.
+-/
 
 public meta section
 

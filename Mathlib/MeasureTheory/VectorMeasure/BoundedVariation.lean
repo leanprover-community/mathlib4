@@ -77,7 +77,8 @@ private instance (hf : BoundedVariationOn f univ) : IsFiniteMeasure hf.measureAu
 /-- Given a bounded variation function `f`, we can construct a vector measure giving
 mass `f.rightLim v - f.rightLim a` to each open-closed interval `(a, b]`. This is *not* the
 measure associated to `f` in general, as we may need to adjust things at the bot element if
-there is one. -/
+there is one.
+-/
 private lemma exists_vectorMeasure_le_measureAux (hf : BoundedVariationOn f univ) :
     ∃ m : VectorMeasure α E, (∀ u v, u ≤ v → m (Set.Ioc u v) = f.rightLim v - f.rightLim u) ∧
       m botSet = 0 ∧ ∀ s, ‖m s‖ₑ ≤ hf.measureAux s := by

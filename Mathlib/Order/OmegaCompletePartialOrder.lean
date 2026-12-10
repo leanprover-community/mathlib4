@@ -65,12 +65,14 @@ variable {ι : Sort*} {α β γ δ : Type*}
 
 namespace OmegaCompletePartialOrder
 
-/-- A chain is a monotone sequence.
+/--
+A chain is a monotone sequence.
 
 This is made a one-field structure around order homomorphisms `ℕ →o α` because we want to endow
 chains with the domination order rather than the pointwise order. See `Chain.instLE`.
 
-See the definition on page 114 of [gunter1992]. -/
+See the definition on page 114 of [gunter1992].
+-/
 structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 
 namespace Chain
@@ -167,12 +169,14 @@ end OmegaCompletePartialOrder
 
 open OmegaCompletePartialOrder Chain
 
-/-- An omega-complete partial order is a partial order with a supremum
+/--
+An omega-complete partial order is a partial order with a supremum
 operation on increasing sequences indexed by natural numbers (which we
 call `ωSup`). In this sense, it is strictly weaker than join complete
 semi-lattices as only ω-sized totally ordered sets have a supremum.
 
-See the definition on page 114 of [gunter1992]. -/
+See the definition on page 114 of [gunter1992].
+-/
 class OmegaCompletePartialOrder (α : Type*) extends PartialOrder α where
   /-- The supremum of an increasing sequence -/
   ωSup : Chain α → α
@@ -524,7 +528,8 @@ theorem toOrderHom_eq_ofClass (f : α →𝒄 β) : f.toOrderHom = .ofClass f :=
 
 @[simp] theorem coe_toOrderHom (f : α →𝒄 β) : ⇑f.toOrderHom = f := rfl
 
-/-- See Note [custom simps projection]. We specify this explicitly because we don't have a DFunLike
+/--
+See Note [custom simps projection]. We specify this explicitly because we don't have a DFunLike
 instance.
 -/
 def Simps.apply (h : α →𝒄 β) : α → β :=

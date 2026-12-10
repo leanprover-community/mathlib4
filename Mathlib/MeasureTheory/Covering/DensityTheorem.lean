@@ -133,10 +133,12 @@ section Applications
 variable [SecondCountableTopology α] [BorelSpace α] [IsLocallyFiniteMeasure μ] {E : Type*}
   [NormedAddCommGroup E]
 
-/-- A version of **Lebesgue's density theorem** for a sequence of closed balls whose centers are
+/--
+A version of **Lebesgue's density theorem** for a sequence of closed balls whose centers are
 not required to be fixed.
 
-See also `Besicovitch.ae_tendsto_measure_inter_div`. -/
+See also `Besicovitch.ae_tendsto_measure_inter_div`.
+-/
 theorem ae_tendsto_measure_inter_div (S : Set α) (K : ℝ) : ∀ᵐ x ∂μ.restrict S,
     ∀ {ι : Type*} {l : Filter ι} (w : ι → α) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
       (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),

@@ -33,7 +33,8 @@ namespace Tuple
 
 /-- *Bubble sort induction*: Prove that the sorted version of `f` has some property `P`
 if `f` satisfies `P` and `P` is preserved on permutations of `f` when swapping two
-antitone values. -/
+antitone values.
+-/
 theorem bubble_sort_induction' {n : ℕ} {α : Type*} [LinearOrder α] {f : Fin n → α}
     {P : (Fin n → α) → Prop} (hf : P f)
     (h : ∀ (σ : Equiv.Perm (Fin n)) (i j : Fin n),

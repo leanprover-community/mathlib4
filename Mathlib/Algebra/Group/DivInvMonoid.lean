@@ -88,21 +88,25 @@ As a consequence, a few natural structures do not fit in this framework. For exa
 respects everything except for the fact that `(0 * ∞)⁻¹ = 0⁻¹ = ∞` while `∞⁻¹ * 0⁻¹ = 0 * ∞ = 0`.
 -/
 
-/-- In a class equipped with instances of both `Monoid` and `Inv`, this definition records what the
+/--
+In a class equipped with instances of both `Monoid` and `Inv`, this definition records what the
 default definition for `Div` would be: `a * b⁻¹`.  This is later provided as the default value for
 the `Div` instance in `DivInvMonoid`.
 
 We keep it as a separate definition rather than inlining it in `DivInvMonoid` so that the `Div`
 field of individual `DivInvMonoid`s constructed using that default value will not be unfolded at
-`.instance` transparency. -/
+`.instance` transparency.
+-/
 @[to_additive SubNegMonoid.sub'
-/-- In a class equipped with instances of both `AddMonoid` and `Neg`, this definition records what
+/--
+In a class equipped with instances of both `AddMonoid` and `Neg`, this definition records what
 the default definition for `Sub` would be: `a + -b`.  This is later provided as the default value
 for the `Sub` instance in `SubNegMonoid`.
 
 We keep it as a separate definition rather than inlining it in `SubNegMonoid` so that the `Sub`
 field of individual `SubNegMonoid`s constructed using that default value will not be unfolded at
-`.instance` transparency. -/]
+`.instance` transparency.
+-/]
 def DivInvMonoid.div' {G : Type*} [Monoid G] [Inv G] (a b : G) : G := a * b⁻¹
 
 /-- `ZSMul` is an implementation detail of `SubNegMonoid`. It is needed because it is
@@ -350,17 +354,21 @@ end DivisionMonoid
 /-- Commutative `SubtractionMonoid`. -/
 class SubtractionCommMonoid (G : Type*) extends SubtractionMonoid G, AddCommMonoid G
 
-/-- Commutative `DivisionMonoid`.
+/--
+Commutative `DivisionMonoid`.
 
-This is the immediate common ancestor of `CommGroup` and `CommGroupWithZero`. -/
+This is the immediate common ancestor of `CommGroup` and `CommGroupWithZero`.
+-/
 @[to_additive SubtractionCommMonoid]
 class DivisionCommMonoid (G : Type*) extends DivisionMonoid G, CommMonoid G
 
-/-! We initialize the projections for the group structures for `@[simps]` here.
+/-!
+We initialize the projections for the group structures for `@[simps]` here.
 
 The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
-lemmas are correct. -/
+lemmas are correct.
+-/
 initialize_simps_projections DivInvMonoid
 initialize_simps_projections SubNegMonoid
 initialize_simps_projections DivInvOneMonoid

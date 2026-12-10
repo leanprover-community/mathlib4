@@ -7,7 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-/-! # Continuous bilinear maps on `MeasureTheory.Lp` spaces
+/-!
+# Continuous bilinear maps on `MeasureTheory.Lp` spaces
 
 Given a continuous bilinear map `B : E →L[𝕜] F →L[𝕜] G`, we define an associated map
 `ContinuousLinearMap.holder : Lp E p μ → Lp F q μ → Lp G r μ` where `p q r` are a Hölder triple.
@@ -170,7 +171,8 @@ end Bilinear
 namespace MeasureTheory
 namespace Lp
 
-/-! ### Heterogeneous scalar multiplication
+/-!
+### Heterogeneous scalar multiplication
 
 While the previous section is *nominally* more general than this one, and indeed, we could
 use the constructions of the previous section to define the scalar multiplication herein,

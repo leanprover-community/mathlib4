@@ -254,7 +254,8 @@ See also `le_ciInf`.
 protected lemma le_iInf (hf : ∀ i, a ≤ f i) (ha : a ≤ 0) : a ≤ ⨅ i, f i :=
   Real.le_sInf (Set.forall_mem_range.2 hf) ha
 
-/-- As `sSup s = 0` when `s` is an empty set of reals, it suffices to show that all elements of `s`
+/--
+As `sSup s = 0` when `s` is an empty set of reals, it suffices to show that all elements of `s`
 are nonpositive to show that `sSup s ≤ 0`. -/
 lemma sSup_nonpos (hs : ∀ x ∈ s, x ≤ 0) : sSup s ≤ 0 := Real.sSup_le hs le_rfl
 
@@ -262,7 +263,8 @@ lemma sSup_nonpos (hs : ∀ x ∈ s, x ≤ 0) : sSup s ≤ 0 := Real.sSup_le hs 
 it suffices to show that all values of `f` are nonpositive to show that `⨆ i, f i ≤ 0`. -/
 lemma iSup_nonpos (hf : ∀ i, f i ≤ 0) : ⨆ i, f i ≤ 0 := Real.iSup_le hf le_rfl
 
-/-- As `sInf s = 0` when `s` is an empty set of reals, it suffices to show that all elements of `s`
+/--
+As `sInf s = 0` when `s` is an empty set of reals, it suffices to show that all elements of `s`
 are nonnegative to show that `0 ≤ sInf s`. -/
 lemma sInf_nonneg (hs : ∀ x ∈ s, 0 ≤ x) : 0 ≤ sInf s := Real.le_sInf hs le_rfl
 

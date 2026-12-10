@@ -81,7 +81,8 @@ That is, break the vector down starting from the right-most element, using `snoc
 This function has two arguments: `nil` handles the base case on `C nil`,
 and `snoc` defines the inductive step using `∀ x : α, C xs → C (xs.snoc x)`.
 
-This can be used as `induction v using Vector.revInductionOn`. -/
+This can be used as `induction v using Vector.revInductionOn`.
+-/
 @[elab_as_elim]
 def revInductionOn {C : ∀ {n : ℕ}, Vector α n → Sort*} {n : ℕ} (v : Vector α n)
     (nil : C nil)

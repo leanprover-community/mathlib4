@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-/-! # 2×2 block matrices and the Schur complement
+/-!
+# 2×2 block matrices and the Schur complement
 
 This file proves properties of 2×2 block matrices `[A B; C D]` that relate to the Schur complement
 `D - C*A⁻¹*B`.
@@ -417,7 +418,8 @@ theorem det_one_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι] (u v 
   rw [det_one_add_mul_comm, det_unique, Pi.add_apply, Pi.add_apply, Matrix.one_apply_eq,
     Matrix.replicateRow_mul_replicateCol_apply]
 
-/-- The **Matrix determinant lemma**
+/--
+The **Matrix determinant lemma**
 
 TODO: show the more general version without `hA : IsUnit A.det` as
 `(A + replicateCol u * replicateRow v).det = A.det + v ⬝ᵥ (adjugate A) *ᵥ u`.

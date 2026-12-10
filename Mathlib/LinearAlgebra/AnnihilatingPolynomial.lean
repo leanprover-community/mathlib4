@@ -50,7 +50,8 @@ variable (R) in
 The informal notation `p(a)` stands for `Polynomial.aeval a p`.
 Again informally, the annihilating ideal of `a` is
 `{ p ∈ R[X] | p(a) = 0 }`. This is an ideal in `R[X]`.
-The formal definition uses the kernel of the aeval map. -/
+The formal definition uses the kernel of the aeval map.
+-/
 noncomputable def annIdeal (a : A) : Ideal R[X] :=
   RingHom.ker ((aeval a).toRingHom : R[X] →+* A)
 

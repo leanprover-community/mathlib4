@@ -52,9 +52,11 @@ theorem IsIntegrallyClosed.of_localization_submonoid [IsDomain R] {ι : Type*} (
   IsIntegrallyClosed.of_iInf_eq_bot (fun i ↦ Localization.subalgebra (FractionRing R) (S i) (h i))
     (fun i ↦ (hi i).of_equiv (IsLocalization.algEquiv (S i) (Localization (S i)) _).toRingEquiv) hs
 
-/-- An integral domain $R$ is integrally closed if there exists a set of prime ideals $S$ such that
+/--
+An integral domain $R$ is integrally closed if there exists a set of prime ideals $S$ such that
   $\bigcap_{\mathfrak{p} \in S} R_{\mathfrak{p}} = R$ and for every $\mathfrak{p} \in S$,
-  $R_{\mathfrak{p}}$ is integrally closed. -/
+  $R_{\mathfrak{p}}$ is integrally closed.
+-/
 theorem IsIntegrallyClosed.of_localization [IsDomain R] (S : Set (PrimeSpectrum R))
     (h : ∀ p ∈ S, IsIntegrallyClosed (Localization.AtPrime p.asIdeal))
     (hs : ⨅ p ∈ S, (Localization.subalgebra (FractionRing R) p.asIdeal.primeCompl

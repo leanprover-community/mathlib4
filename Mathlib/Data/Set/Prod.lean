@@ -404,7 +404,8 @@ lemma eqOn_prodMap_iff {f f' : α → γ} {g g' : β → δ}
 
 end Prod
 
-/-! ### Diagonal
+/-!
+### Diagonal
 
 In this section we prove some lemmas about the diagonal set `{p | p.1 = p.2}` and the diagonal map
 `fun x ↦ (x, x)`.
@@ -492,8 +493,10 @@ def toPullbackDiag (f : X → Y) (x : X) : f.Pullback f := ⟨(x, x), rfl⟩
 /-- The diagonal $\Delta(X) \subseteq X \times_Y X$. -/
 def Function.pullbackDiagonal (f : X → Y) : Set (f.Pullback f) := {p | p.fst = p.snd}
 
-/-- Three functions between the three pairs of spaces $X_i, Y_i, Z_i$ that are compatible
-  induce a function $X_1 \times_{Y_1} Z_1 \to X_2 \times_{Y_2} Z_2$. -/
+/--
+Three functions between the three pairs of spaces $X_i, Y_i, Z_i$ that are compatible
+  induce a function $X_1 \times_{Y_1} Z_1 \to X_2 \times_{Y_2} Z_2$.
+-/
 def Function.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
     {f₁ : X₁ → Y₁} {g₁ : Z₁ → Y₁} {f₂ : X₂ → Y₂} {g₂ : Z₂ → Y₂}
     (mapX : X₁ → X₂) (mapY : Y₁ → Y₂) (mapZ : Z₁ → Z₂)
@@ -982,11 +985,13 @@ end graphOn
 
 /-! ### Vertical line test -/
 
-/-- **Vertical line test** for functions.
+/--
+**Vertical line test** for functions.
 
 Let `f : α → β × γ` be a function to a product. Assume that `f` is surjective on the first factor
 and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` at most once.
-Then the image of `f` is the graph of some monoid homomorphism `f' : β → γ`. -/
+Then the image of `f` is the graph of some monoid homomorphism `f' : β → γ`.
+-/
 lemma exists_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjective (Prod.fst ∘ f))
     (hf : ∀ g₁ g₂, (f g₁).1 = (f g₂).1 → (f g₁).2 = (f g₂).2) :
     ∃ f' : β → γ, range f = univ.graphOn f' := by
@@ -997,12 +1002,14 @@ lemma exists_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjective (Pr
   rintro ⟨g, rfl⟩
   exact hf _ _ (hf₁ (f g).1).choose_spec
 
-/-- **Line test** for equivalences.
+/--
+**Line test** for equivalences.
 
 Let `f : α → β × γ` be a homomorphism to a product of monoids. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` and every
 "horizontal line" `{(b, c) | b : β}` at most once. Then the image of `f` is the graph of some
-equivalence `f' : β ≃ γ`. -/
+equivalence `f' : β ≃ γ`.
+-/
 lemma exists_equiv_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjective (Prod.fst ∘ f))
     (hf₂ : Surjective (Prod.snd ∘ f)) (hf : ∀ g₁ g₂, (f g₁).1 = (f g₂).1 ↔ (f g₁).2 = (f g₂).2) :
     ∃ e : β ≃ γ, range f = univ.graphOn e := by
@@ -1018,10 +1025,12 @@ lemma exists_equiv_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjecti
     left_inv := fun h ↦ by rw [← he₁₂]
     right_inv := fun i ↦ by rw [he₁₂] }, he₁⟩
 
-/-- **Vertical line test** for functions.
+/--
+**Vertical line test** for functions.
 
 Let `s : Set (β × γ)` be a set in a product. Assume that `s` maps bijectively to the first factor.
-Then `s` is the graph of some function `f : β → γ`. -/
+Then `s` is the graph of some function `f : β → γ`.
+-/
 lemma exists_eq_graphOn_univ {s : Set (β × γ)}
     (hs₁ : Bijective (Prod.fst ∘ (Subtype.val : s → β × γ))) : ∃ f : β → γ, s = univ.graphOn f := by
   simpa using exists_range_eq_graphOn_univ hs₁.surjective

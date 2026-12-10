@@ -268,7 +268,8 @@ theorem vecCons_const (a : α) : (vecCons a fun _ : Fin n => a) = fun _ => a :=
 theorem vec_single_eq_const (a : α) : ![a] = fun _ => a :=
   funext <| Unique.forall_iff.2 rfl
 
-/-- `![a, b, ...] 1` is equal to `b`.
+/--
+`![a, b, ...] 1` is equal to `b`.
 
   The simplifier needs a special lemma for length `≥ 2`, in addition to
   `cons_val_succ`, because `1 : Fin 1 = 0 : Fin 1`.
@@ -322,7 +323,8 @@ protected meta instance _root_.PiFin.toExpr [ToLevel.{u}] [ToExpr α] (n : ℕ) 
   let toTypeExpr := q(Fin $n → $eα)
   { toTypeExpr, toExpr v := PiFin.mkLiteralQ fun i => show Q($eα) from toExpr (v i) }
 
-/-! ### `bit0` and `bit1` indices
+/-!
+### `bit0` and `bit1` indices
 The following definitions and `simp` lemmas are used to allow
 numeral-indexed element of a vector given with matrix notation to
 be extracted by `simp` in Lean 3 (even when the numeral is larger than the
@@ -331,7 +333,8 @@ of elements by virtue of the semantics of `bit0` and `bit1` and of
 addition on `Fin n`).
 -/
 
-/-- `vecAppend ho u v` appends two vectors of lengths `m` and `n` to produce
+/--
+`vecAppend ho u v` appends two vectors of lengths `m` and `n` to produce
 one of length `o = m + n`. This is a variant of `Fin.append` with an additional `ho` argument,
 which provides control of definitional equality for the vector length.
 

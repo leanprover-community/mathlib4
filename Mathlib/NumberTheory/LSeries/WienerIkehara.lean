@@ -520,7 +520,8 @@ include h hsmooth hsupp hplus in
 /-- A smoothed *Wiener-Ikehara Tauberian Theorem*: If `f` is a nonnegative arithmetic
 function with `∑ i < n, f i ≤ C * n` whose L-series has a simple pole at `s = 1` with residue `A`
 and otherwise extends continuously to the closed half-plane `re s ≥ 1`, then `f` behaves like `A`
-asymptotically with respect to smooth weights with compact support in `(0, ∞)`. -/
+asymptotically with respect to smooth weights with compact support in `(0, ∞)`.
+-/
 public lemma tendsto_sum_div_smooth : Tendsto (fun x ↦ (∑' n, f n * ψ (n / x)) / x)
     atTop (𝓝 (A * ∫ y in Ioi 0, ψ y)) := by
   have hψ₀ : ψ =ᶠ[𝓝 0] 0 := notMem_tsupport_iff_eventuallyEq.mp fun h₀ ↦ lt_irrefl 0 (hplus h₀)

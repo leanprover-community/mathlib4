@@ -12,7 +12,8 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
-/-! # The unitary group in a unital C⋆-algebra is locally path connected
+/-!
+# The unitary group in a unital C⋆-algebra is locally path connected
 
 When `A` is a unital C⋆-algebra and `u : unitary A` is a unitary element whose distance to `1` is
 less that `2`, the spectrum of `u` is contained in the slit plane, so the principal branch of the

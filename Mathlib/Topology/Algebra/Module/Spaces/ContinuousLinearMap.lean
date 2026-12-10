@@ -217,7 +217,8 @@ variable (G) in
 /-- Pre-composition by a *fixed* continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
-in both variables, so we have to fix one of them. -/
+in both variables, so we have to fix one of them.
+-/
 @[simps! apply]
 def precomp [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G] [RingHomSurjective σ]
     [RingHomIsometric σ] (L : E →SL[σ] F) : (F →SL[τ] G) →L[𝕜₃] E →SL[ρ] G where
@@ -229,7 +230,8 @@ variable (E) in
 /-- Post-composition by a *fixed* continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
-in both variables, so we have to fix one of them. -/
+in both variables, so we have to fix one of them.
+-/
 @[simps! apply]
 def postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
     [ContinuousConstSMul 𝕜₂ F] (L : F →SL[τ] G) : (E →SL[σ] F) →SL[τ] E →SL[ρ] G where
@@ -243,11 +245,13 @@ lemma toUniformConvergenceCLM_continuous [IsTopologicalAddGroup F]
     Continuous (ContinuousLinearMap.toUniformConvergenceCLM σ F 𝔖) :=
   continuous_id_of_le <| UniformConvergenceCLM.topologicalSpace_mono _ _ h
 
-/-- A bilinear map `B : E × F → G` which is (jointly) continuous is **hypocontinuous**:
+/--
+A bilinear map `B : E × F → G` which is (jointly) continuous is **hypocontinuous**:
 in curried form, it defines a continuous linear map `E →L[𝕜] F →L[𝕜] G`.
 
 In the normed setting, the converse is true, see `ContinuousLinearMap.continuous₂`.
-In general, however, hypocontinuity is a strictly weaker condition than joint continuity. -/
+In general, however, hypocontinuity is a strictly weaker condition than joint continuity.
+-/
 theorem continuous_of_continuous_uncurry
     {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {σ : 𝕜₁ →+* 𝕜₂} [Module 𝕜₁ E]
     {τ : 𝕜₃ →+* 𝕜₂} [RingHomSurjective τ]

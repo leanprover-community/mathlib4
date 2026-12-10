@@ -54,10 +54,12 @@ open Fin Function
 
 namespace Finset
 
-/-- `∏ x ∈ s, f x` is the product of `f x` as `x` ranges over the elements of the finite set `s`.
+/--
+`∏ x ∈ s, f x` is the product of `f x` as `x` ranges over the elements of the finite set `s`.
 
 When the index type is a `Fintype`, the notation `∏ x, f x`, is a shorthand for
-`∏ x ∈ Finset.univ, f x`. -/
+`∏ x ∈ Finset.univ, f x`.
+-/
 @[to_additive /-- `∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements
 of the finite set `s`.
 
@@ -177,7 +179,8 @@ syntax BigOpWith := " with " atomic(binderIdent " : ")? term
 
 These support destructuring, for example `∑ ⟨x, y⟩ ∈ s ×ˢ t, f x y`.
 
-Notation: `"∑" bigOpBinders* (" with" (ident ":")? term)? "," term` -/
+Notation: `"∑" bigOpBinders* (" with" (ident ":")? term)? "," term`
+-/
 syntax (name := bigsum) "∑ " bigOpBinders BigOpWith ? ", " term:67 : term
 
 /--
@@ -192,7 +195,8 @@ syntax (name := bigsum) "∑ " bigOpBinders BigOpWith ? ", " term:67 : term
 
 These support destructuring, for example `∏ ⟨x, y⟩ ∈ s ×ˢ t, f x y`.
 
-Notation: `"∏" bigOpBinders* ("with" (ident ":")? term)? "," term` -/
+Notation: `"∏" bigOpBinders* ("with" (ident ":")? term)? "," term`
+-/
 syntax (name := bigprod) "∏ " bigOpBinders BigOpWith ? ", " term:67 : term
 
 macro_rules (kind := bigsum)
@@ -224,7 +228,8 @@ macro_rules (kind := bigprod)
 open PrettyPrinter.Delaborator SubExpr
 open scoped Batteries.ExtendedBinder
 
-/-- The possibilities we distinguish to delaborate the finset indexing a big operator:
+/--
+The possibilities we distinguish to delaborate the finset indexing a big operator:
 * `finset s` corresponds to `∑ x ∈ s, f x`
 * `univ` corresponds to `∑ x, f x`
 * `Iio n`/`Iic n`/`Ioi n`/`Ici n` corresponds to the intervals that are elaborated by sums.
@@ -237,7 +242,8 @@ private inductive FinsetResult where
   | Ioi (n : Term)
   | Ici (n : Term)
 
-/-- The possibilities we distinguish to delaborate the finset indexing a big operator, including
+/--
+The possibilities we distinguish to delaborate the finset indexing a big operator, including
 filters.
 
 * `{finset := s, filter = none}` represents `∑ x ∈ s, f x`;
@@ -443,13 +449,15 @@ variable [CommMonoid M]
 section bij
 variable {s : Finset ι} {t : Finset κ} {f : ι → M} {g : κ → M}
 
-/-- Reorder a product.
+/--
+Reorder a product.
 
 The difference with `Finset.prod_bij'` is that the bijection is specified as a surjective injection,
 rather than by an inverse function.
 
 The difference with `Finset.prod_nbij` is that the bijection is allowed to use membership of the
-domain of the product, rather than being a non-dependent function. -/
+domain of the product, rather than being a non-dependent function.
+-/
 @[to_additive /-- Reorder a sum.
 
 The difference with `Finset.sum_bij'` is that the bijection is specified as a surjective injection,
@@ -464,13 +472,15 @@ theorem prod_bij (i : ∀ a ∈ s, κ) (hi : ∀ a ha, i a ha ∈ t)
   congr(Multiset.prod
     $(Multiset.map_eq_map_of_bij_of_nodup f g s.nodup t.nodup i hi i_inj i_surj h))
 
-/-- Reorder a product.
+/--
+Reorder a product.
 
 The difference with `Finset.prod_bij` is that the bijection is specified with an inverse, rather
 than as a surjective injection.
 
 The difference with `Finset.prod_nbij'` is that the bijection and its inverse are allowed to use
-membership of the domains of the products, rather than being non-dependent functions. -/
+membership of the domains of the products, rather than being non-dependent functions.
+-/
 @[to_additive /-- Reorder a sum.
 
 The difference with `Finset.sum_bij` is that the bijection is specified with an inverse, rather than
@@ -486,13 +496,15 @@ theorem prod_bij' (i : ∀ a ∈ s, κ) (j : ∀ a ∈ t, ι) (hi : ∀ a ha, i 
   rw [← left_inv a1 h1, ← left_inv a2 h2]
   simp only [eq]
 
-/-- Reorder a product.
+/--
+Reorder a product.
 
 The difference with `Finset.prod_nbij'` is that the bijection is specified as a surjective
 injection, rather than by an inverse function.
 
 The difference with `Finset.prod_bij` is that the bijection is a non-dependent function, rather than
-being allowed to use membership of the domain of the product. -/
+being allowed to use membership of the domain of the product.
+-/
 @[to_additive /-- Reorder a sum.
 
 The difference with `Finset.sum_nbij'` is that the bijection is specified as a surjective injection,
@@ -505,7 +517,8 @@ lemma prod_nbij (i : ι → κ) (hi : ∀ a ∈ s, i a ∈ t) (i_inj : (s : Set 
     ∏ x ∈ s, f x = ∏ x ∈ t, g x :=
   prod_bij (fun a _ ↦ i a) hi i_inj (by simpa using! i_surj) h
 
-/-- Reorder a product.
+/--
+Reorder a product.
 
 The difference with `Finset.prod_nbij` is that the bijection is specified with an inverse, rather
 than as a surjective injection.
@@ -531,18 +544,22 @@ lemma prod_nbij' (i : ι → κ) (j : κ → ι) (hi : ∀ a ∈ s, i a ∈ t) (
     (h : ∀ a ∈ s, f a = g (i a)) : ∏ x ∈ s, f x = ∏ x ∈ t, g x :=
   prod_bij' (fun a _ ↦ i a) (fun b _ ↦ j b) hi hj left_inv right_inv h
 
-/-- Specialization of `Finset.prod_nbij'` that automatically fills in most arguments.
+/--
+Specialization of `Finset.prod_nbij'` that automatically fills in most arguments.
 
-See `Fintype.prod_equiv` for the version where `s` and `t` are `univ`. -/
+See `Fintype.prod_equiv` for the version where `s` and `t` are `univ`.
+-/
 @[to_additive /-- Specialization of `Finset.sum_nbij'` that automatically fills in most arguments.
 
 See `Fintype.sum_equiv` for the version where `s` and `t` are `univ`. -/]
 lemma prod_equiv (e : ι ≃ κ) (hst : ∀ i, i ∈ s ↔ e i ∈ t) (hfg : ∀ i ∈ s, f i = g (e i)) :
     ∏ i ∈ s, f i = ∏ i ∈ t, g i := by refine prod_nbij' e e.symm ?_ ?_ ?_ ?_ hfg <;> simp [hst]
 
-/-- Specialization of `Finset.prod_bij` that automatically fills in most arguments.
+/--
+Specialization of `Finset.prod_bij` that automatically fills in most arguments.
 
-See `Fintype.prod_bijective` for the version where `s` and `t` are `univ`. -/
+See `Fintype.prod_bijective` for the version where `s` and `t` are `univ`.
+-/
 @[to_additive /-- Specialization of `Finset.sum_bij` that automatically fills in most arguments.
 
 See `Fintype.sum_bijective` for the version where `s` and `t` are `univ`. -/]
@@ -712,9 +729,11 @@ open Finset
 section CommMonoid
 variable [CommMonoid M]
 
-/-- `Fintype.prod_bijective` is a variant of `Finset.prod_bij` that accepts `Function.Bijective`.
+/--
+`Fintype.prod_bijective` is a variant of `Finset.prod_bij` that accepts `Function.Bijective`.
 
-See `Function.Bijective.prod_comp` for a version without `h`. -/
+See `Function.Bijective.prod_comp` for a version without `h`.
+-/
 @[to_additive /-- `Fintype.sum_bijective` is a variant of `Finset.sum_bij` that accepts
 `Function.Bijective`.
 
@@ -725,7 +744,8 @@ lemma prod_bijective (e : ι → κ) (he : e.Bijective) (f : ι → M) (g : κ �
 
 @[to_additive] alias _root_.Function.Bijective.finsetProd := prod_bijective
 
-/-- `Fintype.prod_equiv` is a specialization of `Finset.prod_bij` that
+/--
+`Fintype.prod_equiv` is a specialization of `Finset.prod_bij` that
 automatically fills in most arguments.
 
 See `Equiv.prod_comp` for a version without `h`.

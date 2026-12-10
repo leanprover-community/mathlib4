@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.Perfection
 
 import Mathlib.LinearAlgebra.SModEq.Pow
 
-/-! # Teichmüller map
+/-!
+# Teichmüller map
 
 Let `R` be an `I`-adically complete ring, and `p` be a prime number with `p ∈ I`.
 
@@ -52,11 +53,13 @@ theorem exists_teichmullerFun (x : Perfection (R ⧸ I) p) :
     ∃ y : R, ∀ n, teichmullerAux x n ≡ y [SMOD I ^ n • (⊤ : Ideal R)] :=
   IsPrecomplete.prec' _ (teichmullerCauchy x).property
 
-/-- Given an `I`-adically **pre**complete ring `R`, where `p ∈ I`, this is the underlying function
+/--
+Given an `I`-adically **pre**complete ring `R`, where `p ∈ I`, this is the underlying function
 of the Teichmüller map. It is defined as the limit of `p^n`-th powers of arbitrary lifts in `R` of
 the `n`-th component from the perfection of `R ⧸ I`.
 
-The simp NF is `teichmuller₀` when `R` is `I`-adically complete. -/
+The simp NF is `teichmuller₀` when `R` is `I`-adically complete.
+-/
 noncomputable def teichmullerFun (x : Perfection (R ⧸ I) p) : R :=
   (exists_teichmullerFun x).choose
 

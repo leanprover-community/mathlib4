@@ -138,7 +138,8 @@ For example, `set_option pp.all true in extract_goal` gives the `pp.all` form.
 -/
 syntax (name := extractGoal) "extract_goal" config (" using " ident)? : tactic
 
-/-- Format a goal into a type signature for a declaration named `name`.
+/--
+Format a goal into a type signature for a declaration named `name`.
 
 Example output: `myTheorem (a b : Nat) : a + b = b + a`.
 

@@ -9,7 +9,8 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
-/-! # `C^n` vector bundles
+/-!
+# `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.
 
@@ -149,7 +150,8 @@ theorem FiberBundle.writtenInExtChartAt_trivializationAt_symm {x : TotalSpace F 
       (trivializationAt F E x.proj).toOpenPartialHomeomorph.symm y = y :=
   writtenInExtChartAt_chartAt_symm_comp _ hy
 
-/-! ### Regularity of maps in/out fiber bundles
+/-!
+### Regularity of maps in/out fiber bundles
 
 Note: For these results we don't need that the bundle is a `C^n` vector bundle, or even a vector
 bundle at all, just that it is a fiber bundle over a charted base space.

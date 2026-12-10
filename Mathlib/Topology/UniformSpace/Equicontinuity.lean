@@ -106,7 +106,8 @@ protected abbrev Set.EquicontinuousAt (H : Set <| X → α) (x₀ : X) : Prop :=
 /-- A family `F : ι → X → α` of functions from a topological space to a uniform space is
 *equicontinuous at `x₀ : X` within `S : Set X`* if, for all entourages `U ∈ 𝓤 α`, there is a
 neighborhood `V` of `x₀` within `S` such that, for all `x ∈ V` and for all `i : ι`, `F i x` is
-`U`-close to `F i x₀`. -/
+`U`-close to `F i x₀`.
+-/
 def EquicontinuousWithinAt (F : ι → X → α) (S : Set X) (x₀ : X) : Prop :=
   ∀ U ∈ 𝓤 α, ∀ᶠ x in 𝓝[S] x₀, ∀ i, (F i x₀, F i x) ∈ U
 
@@ -489,13 +490,15 @@ open UniformFun
 /-- A family `𝓕 : ι → X → α` is equicontinuous at `x₀` iff the function `swap 𝓕 : X → ι → α` is
 continuous at `x₀` *when `ι → α` is equipped with the topology of uniform convergence*. This is
 very useful for developing the equicontinuity API, but it should not be used directly for other
-purposes. -/
+purposes.
+-/
 theorem equicontinuousAt_iff_continuousAt {F : ι → X → α} {x₀ : X} :
     EquicontinuousAt F x₀ ↔ ContinuousAt (ofFun ∘ Function.swap F : X → ι →ᵤ α) x₀ := by
   rw [ContinuousAt, (UniformFun.hasBasis_nhds ι α _).tendsto_right_iff]
   rfl
 
-/-- A family `𝓕 : ι → X → α` is equicontinuous at `x₀` within `S` iff the function
+/--
+A family `𝓕 : ι → X → α` is equicontinuous at `x₀` within `S` iff the function
 `swap 𝓕 : X → ι → α` is continuous at `x₀` within `S`
 *when `ι → α` is equipped with the topology of uniform convergence*. This is very useful for
 developing the equicontinuity API, but it should not be used directly for other purposes. -/
@@ -508,7 +511,8 @@ theorem equicontinuousWithinAt_iff_continuousWithinAt {F : ι → X → α} {S :
 /-- A family `𝓕 : ι → X → α` is equicontinuous iff the function `swap 𝓕 : X → ι → α` is
 continuous *when `ι → α` is equipped with the topology of uniform convergence*. This is
 very useful for developing the equicontinuity API, but it should not be used directly for other
-purposes. -/
+purposes.
+-/
 theorem equicontinuous_iff_continuous {F : ι → X → α} :
     Equicontinuous F ↔ Continuous (ofFun ∘ Function.swap F : X → ι →ᵤ α) := by
   simp_rw [Equicontinuous, continuous_iff_continuousAt, equicontinuousAt_iff_continuousAt]
@@ -516,7 +520,8 @@ theorem equicontinuous_iff_continuous {F : ι → X → α} :
 /-- A family `𝓕 : ι → X → α` is equicontinuous on `S` iff the function `swap 𝓕 : X → ι → α` is
 continuous on `S` *when `ι → α` is equipped with the topology of uniform convergence*. This is
 very useful for developing the equicontinuity API, but it should not be used directly for other
-purposes. -/
+purposes.
+-/
 theorem equicontinuousOn_iff_continuousOn {F : ι → X → α} {S : Set X} :
     EquicontinuousOn F S ↔ ContinuousOn (ofFun ∘ Function.swap F : X → ι →ᵤ α) S := by
   simp_rw [EquicontinuousOn, ContinuousOn, equicontinuousWithinAt_iff_continuousWithinAt]
@@ -524,13 +529,15 @@ theorem equicontinuousOn_iff_continuousOn {F : ι → X → α} {S : Set X} :
 /-- A family `𝓕 : ι → β → α` is uniformly equicontinuous iff the function `swap 𝓕 : β → ι → α` is
 uniformly continuous *when `ι → α` is equipped with the uniform structure of uniform convergence*.
 This is very useful for developing the equicontinuity API, but it should not be used directly
-for other purposes. -/
+for other purposes.
+-/
 theorem uniformEquicontinuous_iff_uniformContinuous {F : ι → β → α} :
     UniformEquicontinuous F ↔ UniformContinuous (ofFun ∘ Function.swap F : β → ι →ᵤ α) := by
   rw [UniformContinuous, (UniformFun.hasBasis_uniformity ι α).tendsto_right_iff]
   rfl
 
-/-- A family `𝓕 : ι → β → α` is uniformly equicontinuous on `S` iff the function
+/--
+A family `𝓕 : ι → β → α` is uniformly equicontinuous on `S` iff the function
 `swap 𝓕 : β → ι → α` is uniformly continuous on `S`
 *when `ι → α` is equipped with the uniform structure of uniform convergence*. This is very useful
 for developing the equicontinuity API, but it should not be used directly for other purposes. -/
@@ -772,7 +779,8 @@ for a more familiar (but weaker) statement.
 Note: This could *technically* be called `EquicontinuousWithinAt.closure` without name clashes
 with `Set.EquicontinuousWithinAt.closure`, but we don't do it because, even with a `protected`
 marker, it would introduce ambiguities while working in namespace `Set` (e.g, in the proof of
-any theorem called `Set.something`). -/
+any theorem called `Set.something`).
+-/
 theorem EquicontinuousWithinAt.closure' {A : Set Y} {u : Y → X → α} {S : Set X} {x₀ : X}
     (hA : EquicontinuousWithinAt (u ∘ (↑) : A → X → α) S x₀) (hu₁ : Continuous (S.domRestrict ∘ u))
     (hu₂ : Continuous (eval x₀ ∘ u)) :
@@ -788,7 +796,8 @@ theorem EquicontinuousWithinAt.closure' {A : Set Y} {u : Y → X → α} {S : Se
 /-- If a set of functions is equicontinuous at some `x₀`, the same is true for its closure in *any*
 topology for which evaluation at any point is continuous. Since this will be applied to
 `DFunLike` types, we state it for any topological space with a map to `X → α` satisfying the right
-continuity conditions. See also `Set.EquicontinuousAt.closure` for a more familiar statement. -/
+continuity conditions. See also `Set.EquicontinuousAt.closure` for a more familiar statement.
+-/
 theorem EquicontinuousAt.closure' {A : Set Y} {u : Y → X → α} {x₀ : X}
     (hA : EquicontinuousAt (u ∘ (↑) : A → X → α) x₀) (hu : Continuous u) :
     EquicontinuousAt (u ∘ (↑) : closure A → X → α) x₀ := by
@@ -812,7 +821,8 @@ protected theorem Set.EquicontinuousWithinAt.closure {A : Set (X → α)} {S : S
 /-- If a set of functions is equicontinuous, the same is true for its closure in *any*
 topology for which evaluation at any point is continuous. Since this will be applied to
 `DFunLike` types, we state it for any topological space with a map to `X → α` satisfying the right
-continuity conditions. See also `Set.Equicontinuous.closure` for a more familiar statement. -/
+continuity conditions. See also `Set.Equicontinuous.closure` for a more familiar statement.
+-/
 theorem Equicontinuous.closure' {A : Set Y} {u : Y → X → α}
     (hA : Equicontinuous (u ∘ (↑) : A → X → α)) (hu : Continuous u) :
     Equicontinuous (u ∘ (↑) : closure A → X → α) := fun x ↦ (hA x).closure' hu
@@ -821,7 +831,8 @@ theorem Equicontinuous.closure' {A : Set Y} {u : Y → X → α}
 topology for which evaluation at any `x ∈ S` is continuous. Since this will be applied to
 `DFunLike` types, we state it for any topological space with a map to `X → α` satisfying the right
 continuity conditions. See also `Set.EquicontinuousOn.closure` for a more familiar
-(but weaker) statement. -/
+(but weaker) statement.
+-/
 theorem EquicontinuousOn.closure' {A : Set Y} {u : Y → X → α} {S : Set X}
     (hA : EquicontinuousOn (u ∘ (↑) : A → X → α) S) (hu : Continuous (S.domRestrict ∘ u)) :
     EquicontinuousOn (u ∘ (↑) : closure A → X → α) S :=
@@ -843,7 +854,8 @@ protected theorem Set.EquicontinuousOn.closure {A : Set <| X → α} {S : Set X}
 closure in *any* topology for which evaluation at any `x ∈ S` i continuous. Since this will be
 applied to `DFunLike` types, we state it for any topological space with a map to `β → α` satisfying
 the right continuity conditions. See also `Set.UniformEquicontinuousOn.closure` for a more familiar
-(but weaker) statement. -/
+(but weaker) statement.
+-/
 theorem UniformEquicontinuousOn.closure' {A : Set Y} {u : Y → β → α} {S : Set β}
     (hA : UniformEquicontinuousOn (u ∘ (↑) : A → β → α) S) (hu : Continuous (S.domRestrict ∘ u)) :
     UniformEquicontinuousOn (u ∘ (↑) : closure A → β → α) S := by
@@ -904,7 +916,8 @@ the ambient topology. So it turns out to be easier to re-do the proof by hand.
 
 /-- If `𝓕 : ι → X → α` tends to `f : X → α` *pointwise on `S ∪ {x₀} : Set X`* along some nontrivial
 filter, and if the family `𝓕` is equicontinuous at `x₀ : X` within `S`, then the limit is
-continuous at `x₀` within `S`. -/
+continuous at `x₀` within `S`.
+-/
 theorem Filter.Tendsto.continuousWithinAt_of_equicontinuousWithinAt {l : Filter ι} [l.NeBot]
     {F : ι → X → α} {f : X → α} {S : Set X} {x₀ : X} (h₁ : ∀ x ∈ S, Tendsto (F · x) l (𝓝 (f x)))
     (h₂ : Tendsto (F · x₀) l (𝓝 (f x₀))) (h₃ : EquicontinuousWithinAt F S x₀) :
@@ -939,7 +952,8 @@ theorem Filter.Tendsto.continuousOn_of_equicontinuousOn {l : Filter ι} [l.NeBot
 
 /-- If `𝓕 : ι → β → α` tends to `f : β → α` *pointwise on `S : Set β`* along some nontrivial
 filter, and if the family `𝓕` is uniformly equicontinuous on `S`, then the limit is uniformly
-continuous on `S`. -/
+continuous on `S`.
+-/
 theorem Filter.Tendsto.uniformContinuousOn_of_uniformEquicontinuousOn {l : Filter ι} [l.NeBot]
     {F : ι → β → α} {f : β → α} {S : Set β} (h₁ : ∀ x ∈ S, Tendsto (F · x) l (𝓝 (f x)))
     (h₂ : UniformEquicontinuousOn F S) :
@@ -959,12 +973,14 @@ theorem Filter.Tendsto.uniformContinuous_of_uniformEquicontinuous {l : Filter ι
   rw [← uniformContinuousOn_univ, ← uniformEquicontinuousOn_univ, tendsto_pi_nhds] at *
   exact uniformContinuousOn_of_uniformEquicontinuousOn (fun x _ ↦ h₁ x) h₂
 
-/-- If `F : ι → X → α` is a family of functions equicontinuous at `x`,
+/--
+If `F : ι → X → α` is a family of functions equicontinuous at `x`,
 it tends to `f y` along a filter `l` for any `y ∈ s`,
 the limit function `f` tends to `z` along `𝓝[s] x`, and `x ∈ closure s`,
 then `(F · x)` tends to `z` along `l`.
 
-In some sense, this is a converse of `EquicontinuousAt.closure`. -/
+In some sense, this is a converse of `EquicontinuousAt.closure`.
+-/
 theorem EquicontinuousAt.tendsto_of_mem_closure {l : Filter ι} {F : ι → X → α} {f : X → α}
     {s : Set X} {x : X} {z : α} (hF : EquicontinuousAt F x) (hf : Tendsto f (𝓝[s] x) (𝓝 z))
     (hs : ∀ y ∈ s, Tendsto (F · y) l (𝓝 (f y))) (hx : x ∈ closure s) :

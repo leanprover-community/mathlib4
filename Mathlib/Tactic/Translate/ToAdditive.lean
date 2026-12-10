@@ -241,7 +241,8 @@ In this case `to_additive` adds all structure fields to its mapping.
   new name as is.
 
 As a safety check, in the first case `to_additive` double checks
-that the new name differs from the original one. -/
+that the new name differs from the original one.
+-/
 syntax (name := to_additive) "to_additive" "?"? attrArgs : attr
 
 @[inherit_doc to_additive]

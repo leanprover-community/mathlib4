@@ -103,7 +103,8 @@ instance : Inhabited (Pretopology C) :=
 
 variable {C}
 
-/-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
+/--
+A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
 See also [MM92] Chapter III, Section 2, Equation (2).
@@ -132,7 +133,8 @@ theorem mem_toGrothendieck (K : Pretopology C) (X S) :
 end Pretopology
 
 variable {C} in
-/-- The largest pretopology generating the given Grothendieck topology.
+/--
+The largest pretopology generating the given Grothendieck topology.
 
 See [MM92] Chapter III, Section 2, Equations (3,4).
 -/

@@ -59,7 +59,8 @@ theorem not_isLocalRing_of_prod_of_nontrivial (R₁ R₂ : Type*) [Semiring R₁
     fun h ↦ not_isUnit_zero (M₀ := R₂) (by simpa using h.map (RingHom.fst R₁ R₂))
   not_isLocalRing_def ha hb (by simp)
 
-/-- The following conditions are equivalent for a commutative (semi)ring `R`:
+/--
+The following conditions are equivalent for a commutative (semi)ring `R`:
 * `R` is not local,
 * the maximal spectrum of `R` is nontrivial,
 * `R` has two distinct maximal ideals.

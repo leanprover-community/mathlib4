@@ -36,10 +36,12 @@ inductive LambdaTheoremArgs
   | const
   /-- Apply theorem e.g. `Continuous fun (f : (x : X) → Y x ↦ f x)` -/
   | apply
-  /-- Composition theorem e.g. `Continuous f → Continuous g → Continuous fun x ↦ f (g x)`
+  /--
+  Composition theorem e.g. `Continuous f → Continuous g → Continuous fun x ↦ f (g x)`
 
   The numbers `fArgId` and `gArgId` store the argument index for `f` and `g` in the composition
-  theorem. -/
+  theorem.
+  -/
   | comp (fArgId gArgId : Nat)
   /-- Pi theorem e.g. `∀ y, Continuous (f · y) → Continuous fun x y ↦ f x y` -/
   | pi
@@ -133,7 +135,8 @@ def getLambdaTheorems (funPropName : Name) (type : LambdaTheoremType) :
 
 --------------------------------------------------------------------------------
 
-/-- Function theorems are stated in uncurried or compositional form.
+/--
+Function theorems are stated in uncurried or compositional form.
 
 uncurried
 ```
@@ -264,7 +267,8 @@ initialize morTheoremsExt : GeneralTheoremsExt ←
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
   }
 
-/-- Get morphism theorems applicable to `e`.
+/--
+Get morphism theorems applicable to `e`.
 
 For example calling on `e` equal to `Continuous f` for `f : X→L[ℝ] Y` would return theorem
 inferring continuity from the bundled morphism.
@@ -278,7 +282,8 @@ def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
 
 --------------------------------------------------------------------------------
 
-/-- There are four types of theorems:
+/--
+There are four types of theorems:
 * lam - theorem about basic lambda calculus terms
 * function - theorem about a specific function(declared or free variable) in specific arguments
 * mor - special theorems talking about bundled morphisms/DFunLike.coe

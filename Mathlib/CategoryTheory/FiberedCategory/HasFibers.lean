@@ -194,14 +194,16 @@ section
 variable {R S : 𝒮} {a : 𝒳} {b b' : Fib p R} (f : R ⟶ S) (ψ : (ι R).obj b' ⟶ a)
     [IsCartesian p f ψ] (φ : (ι R).obj b ⟶ a) [IsHomLift p f φ]
 
-/-- Given a fibered category p, b' b in Fib R, and a pullback ψ : b ⟶ a in 𝒳, i.e.
+/--
+Given a fibered category p, b' b in Fib R, and a pullback ψ : b ⟶ a in 𝒳, i.e.
 ```
 b'       b --ψ--> a
 |        |        |
 v        v        v
 R ====== R --f--> S
 ```
-Then the induced map τ : b' ⟶ b can be lifted to the fiber over R -/
+Then the induced map τ : b' ⟶ b can be lifted to the fiber over R
+-/
 noncomputable def inducedMap : b ⟶ b' :=
   Fib.homMk (IsCartesian.map p f ψ φ)
 
@@ -215,7 +217,8 @@ section
 
 variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
 
-/-- Given `a : 𝒳`, `b : Fib p R`, and a diagram
+/--
+Given `a : 𝒳`, `b : Fib p R`, and a diagram
 ```
   b --φ--> a
   -        -
@@ -233,7 +236,8 @@ It can be factorized as
   v        v        v
   R ====== R --f--> S
 ```
-with `ψ` Cartesian over `f` and `τ` a map in `Fib p R`. -/
+with `ψ` Cartesian over `f` and `τ` a map in `Fib p R`.
+-/
 lemma fiber_factorization (ha : p.obj a = S) {b : Fib p R} (f : R ⟶ S) (φ : (ι R).obj b ⟶ a)
     [IsHomLift p f φ] : ∃ (b' : Fib p R) (τ : b ⟶ b') (ψ : (ι R).obj b' ⟶ a),
       IsStronglyCartesian p f ψ ∧ (((ι R).map τ) ≫ ψ = φ) :=

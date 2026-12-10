@@ -45,13 +45,16 @@ open Finset
 /-- A variant of the traditional prime counting function which gives the number of primes
 *strictly* less than the input. More convenient for avoiding off-by-one errors.
 
-With `open scoped Nat.Prime`, this has notation `π'`. -/
+With `open scoped Nat.Prime`, this has notation `π'`.
+-/
 def primeCounting' : ℕ → ℕ :=
   Nat.count Prime
 
-/-- The prime counting function: Returns the number of primes less than or equal to the input.
+/--
+The prime counting function: Returns the number of primes less than or equal to the input.
 
-With `open scoped Nat.Prime`, this has notation `π`. -/
+With `open scoped Nat.Prime`, this has notation `π`.
+-/
 @[oeis A230980]
 def primeCounting (n : ℕ) : ℕ :=
   primeCounting' (n + 1)

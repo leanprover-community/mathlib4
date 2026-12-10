@@ -55,7 +55,8 @@ inductive StyleError where
   | semicolon
   /-- A unicode character was used that isn't allowed -/
   | unwantedUnicode (c : Char)
-  /-- Unicode variant selectors are used in a bad way.
+  /--
+  Unicode variant selectors are used in a bad way.
   * `s` is the string containing the unicode character and any unicode variant selector following it
   * `selector` is the desired selector or `none`
   -/
@@ -189,7 +190,8 @@ def outputMessage (errctx : ErrorContext) (style : ErrorFormat) : String :=
 def removeQuotations (s : String) : String :=
   ((s.dropPrefix "\"").toString.dropSuffix "\"").toString
 
-/-- Try parsing an `ErrorContext` from a string: return `some` if successful, `none` otherwise.
+/--
+Try parsing an `ErrorContext` from a string: return `some` if successful, `none` otherwise.
 This should be the inverse of `fun ctx ↦ outputMessage ctx .exceptionsFile`
 Used for, e.g., parsing the "exceptions" file.
 

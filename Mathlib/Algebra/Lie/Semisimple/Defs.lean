@@ -71,7 +71,8 @@ attribute [simp] radical_eq_bot
 are called *reductive*, if the coefficients are a field of characteristic zero.
 
 Note that there is absolutely [no agreement](https://mathoverflow.net/questions/284713/) on what
-the label 'reductive' should mean when the coefficients are not a field of characteristic zero. -/
+the label 'reductive' should mean when the coefficients are not a field of characteristic zero.
+-/
 @[mk_iff] class HasCentralRadical : Prop where
   radical_eq_center : radical R L = center R L
 

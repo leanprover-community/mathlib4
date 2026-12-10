@@ -153,7 +153,8 @@ theorem extDeriv_apply_vectorField {ω : E → E [⋀^Fin (n + 1)]→L[𝕜] F} 
     ← lieBracketWithin_univ] at *
   exact extDerivWithin_apply_vectorField hω hV (by simp)
 
-/-- Let `ω` be a differentiable `n`-form and `V i` be `n + 1` differentiable vector fields.
+/--
+Let `ω` be a differentiable `n`-form and `V i` be `n + 1` differentiable vector fields.
 If `V i` pairwise commute at `x`, i.e., $[V_i, V_j](x) = 0$ for all `i ≠ j`, then
 
 $$
@@ -178,7 +179,8 @@ theorem extDerivWithin_apply_vectorField_of_pairwise_commute
     rw [hcomm (ne_of_lt <| by simpa using hj), (ω x).map_coord_zero 0] <;>
       simp
 
-/-- Let `ω` be a differentiable `n`-form and `V i` be `n + 1` differentiable vector fields.
+/--
+Let `ω` be a differentiable `n`-form and `V i` be `n + 1` differentiable vector fields.
 If `V i` pairwise commute at `x`, i.e., $[V_i, V_j](x) = 0$ for all `i ≠ j`, then
 
 $$

@@ -64,7 +64,8 @@ theorem isIndObject_limit_comp_yoneda_comp_colim
 
 end
 
-/-- If `C` has equalizers. then ind-objects are closed under equalizers.
+/--
+If `C` has equalizers. then ind-objects are closed under equalizers.
 
 This is Proposition 6.1.17(i) in [Kashiwara2006].
 -/

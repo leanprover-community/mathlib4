@@ -7,7 +7,8 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
-/-! # Maximal subgroups of the symmetric groups
+/-!
+# Maximal subgroups of the symmetric groups
 
 * `Equiv.Perm.isCoatom_stabilizer`:
   if neither `s : Set α` nor its complementary subset is empty,

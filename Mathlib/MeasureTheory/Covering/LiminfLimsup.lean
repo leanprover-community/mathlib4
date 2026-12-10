@@ -177,7 +177,8 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : �
     exact blimsup_cthickening_ae_le_of_eventually_mul_le_aux μ p hs
       (tendsto_nhds_max_right hr) hRp hM hM' hMr
 
-/-- Given a sequence of subsets `sᵢ` of a metric space, together with a sequence of radii `rᵢ`
+/--
+Given a sequence of subsets `sᵢ` of a metric space, together with a sequence of radii `rᵢ`
 such that `rᵢ → 0`, the set of points which belong to infinitely many of the closed
 `rᵢ`-thickenings of `sᵢ` is unchanged almost everywhere for a uniformly locally doubling measure if
 the `rᵢ` are all scaled by a positive constant.
@@ -188,7 +189,8 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_thickening_mul_ae_eq`.
 
 NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
 theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M : ℝ} (hM : 0 < M)
     (r : ℕ → ℝ) (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]
@@ -249,7 +251,8 @@ theorem blimsup_thickening_mul_ae_eq_aux (p : ℕ → Prop) (s : ℕ → Set α)
   have h₃ := blimsup_cthickening_ae_eq_blimsup_thickening (s := s) μ hr hr'
   exact h₃.symm.trans (h₂.trans h₁)
 
-/-- Given a sequence of subsets `sᵢ` of a metric space, together with a sequence of radii `rᵢ`
+/--
+Given a sequence of subsets `sᵢ` of a metric space, together with a sequence of radii `rᵢ`
 such that `rᵢ → 0`, the set of points which belong to infinitely many of the
 `rᵢ`-thickenings of `sᵢ` is unchanged almost everywhere for a uniformly locally doubling measure if
 the `rᵢ` are all scaled by a positive constant.
@@ -260,7 +263,8 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
 theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M : ℝ} (hM : 0 < M) (r : ℕ → ℝ)
     (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]

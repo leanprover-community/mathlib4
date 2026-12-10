@@ -14,7 +14,8 @@ import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 
-/-! # Spectral theory of self-adjoint operators
+/-!
+# Spectral theory of self-adjoint operators
 
 This file covers the spectral theory of self-adjoint operators on an inner product space.
 
@@ -168,7 +169,8 @@ theorem directSum_decompose_apply [_hT : Fact T.IsSymmetric] (x : E) (μ : Eigen
       (eigenspace T μ).orthogonalProjectionOnto x :=
   rfl
 
-/-- The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
+/--
+The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
 an internal direct sum decomposition of `E`. -/
 theorem direct_sum_isInternal (hT : T.IsSymmetric) :
     DirectSum.IsInternal fun μ : Eigenvalues T => eigenspace T μ :=
@@ -192,7 +194,8 @@ theorem diagonalization_symm_apply (hT : T.IsSymmetric)
 
 /-- *Diagonalization theorem*, *spectral theorem*; version 1: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the decomposition of `E` into the
-direct sum of the eigenspaces of `T`. -/
+direct sum of the eigenspaces of `T`.
+-/
 theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eigenvalues T) :
     hT.diagonalization (T v) μ = (μ : 𝕜) • hT.diagonalization v μ := by
   suffices
@@ -326,7 +329,8 @@ theorem apply_eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E 
 
 /-- *Diagonalization theorem*, *spectral theorem*; version 2: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the identification of `E` with
-Euclidean space induced by an orthonormal basis of eigenvectors of `T`. -/
+Euclidean space induced by an orthonormal basis of eigenvectors of `T`.
+-/
 theorem eigenvectorBasis_apply_self_apply (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n)
     (v : E) (i : Fin n) :
     (hT.eigenvectorBasis hn).repr (T v) i =

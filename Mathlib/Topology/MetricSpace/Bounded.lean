@@ -653,12 +653,14 @@ namespace Continuous
 variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
   [PseudoMetricSpace β] [ProperSpace β]
 
-/-- A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
+/--
+A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
 into a linearly ordered space takes values `≤ f x₀` is bounded for some `x₀`,
 then `f` has a global minimum (under suitable topological assumptions).
 
 This is a convenient combination of `Continuous.exists_forall_le'` and
-`Metric.isCompact_of_isClosed_isBounded`. -/
+`Metric.isCompact_of_isClosed_isBounded`.
+-/
 theorem exists_forall_le_of_isBounded {f : β → α} (hf : Continuous f) (x₀ : β)
     (h : Bornology.IsBounded {x : β | f x ≤ f x₀}) :
     ∃ x, ∀ y, f x ≤ f y := by
@@ -669,12 +671,14 @@ theorem exists_forall_le_of_isBounded {f : β → α} (hf : Continuous f) (x₀ 
     exact Metric.isCompact_of_isClosed_isBounded (isClosed_le (by fun_prop) (by fun_prop)) h
   filter_upwards [hU] with x hx using hx.le
 
-/-- A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
+/--
+A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
 into a linearly ordered space takes values `≥ f x₀` is bounded for some `x₀`,
 then `f` has a global maximum (under suitable topological assumptions).
 
 This is a convenient combination of `Continuous.exists_forall_ge'` and
-`Metric.isCompact_of_isClosed_isBounded`. -/
+`Metric.isCompact_of_isClosed_isBounded`.
+-/
 theorem exists_forall_ge_of_isBounded {f : β → α} (hf : Continuous f) (x₀ : β)
     (h : Bornology.IsBounded {x : β | f x₀ ≤ f x}) :
     ∃ x, ∀ y, f y ≤ f x :=

@@ -653,16 +653,20 @@ instance Subsemigroup.isMulCommutative_topologicalClosure [T2Space M] (s : Subse
   all_goals fun_prop
 
 open scoped IsMulCommutative in
-/-- If a subsemigroup of a topological semigroup is commutative, then so is its topological
+/--
+If a subsemigroup of a topological semigroup is commutative, then so is its topological
 closure.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 @[to_additive (attr := deprecated Subsemigroup.isMulCommutative_topologicalClosure
   +typeChanged (since := "2026-07-29"))
-/-- If a subsemigroup of an additive topological semigroup is commutative, then so is its
+/--
+If a subsemigroup of an additive topological semigroup is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/]
+See note [reducible non-instances]
+-/]
 abbrev Subsemigroup.commSemigroupTopologicalClosure [T2Space M] (s : Subsemigroup M)
     (hs : ∀ x y : s, x * y = y * x) : CommSemigroup s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -736,10 +740,12 @@ open scoped IsMulCommutative in
 /-- If a submonoid of a topological monoid is commutative, then so is its topological closure. -/
 @[to_additive (attr := deprecated Submonoid.isMulCommutative_topologicalClosure
   +typeChanged (since := "2026-07-29"))
-/-- If a submonoid of an additive topological monoid is commutative, then so is its
+/--
+If a submonoid of an additive topological monoid is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/]
+See note [reducible non-instances].
+-/]
 abbrev Submonoid.commMonoidTopologicalClosure [T2Space M] (s : Submonoid M)
     (hs : ∀ x y : s, x * y = y * x) : CommMonoid s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -880,10 +886,12 @@ instance (priority := 100) IsScalarTower.continuousConstSMul' {R A : Type*} [Mon
     ContinuousConstSMul R A :=
   IsScalarTower.continuousConstSMul R A A
 
-/-- If the action of `R` on `A` commutes with left-multiplication, then continuous multiplication
+/--
+If the action of `R` on `A` commutes with left-multiplication, then continuous multiplication
 implies continuous scalar multiplication by constants.
 
-Notably, this instance applies when `R = Aᵐᵒᵖ`. -/
+Notably, this instance applies when `R = Aᵐᵒᵖ`.
+-/
 @[to_additive /-- If the action of `R` on `A` commutes with left-addition, then
 continuous addition implies continuous affine addition by constants.
 
@@ -903,11 +911,13 @@ open MulOpposite
 
 variable [TopologicalSpace α] [Monoid α] [ContinuousMul α]
 
-/-- If multiplication on a monoid is continuous, then multiplication on the units of the monoid,
+/--
+If multiplication on a monoid is continuous, then multiplication on the units of the monoid,
 with respect to the induced topology, is continuous.
 
 Inversion is also continuous, but we register this in a later file, `Topology.Algebra.Group`,
-because the predicate `ContinuousInv` has not yet been defined. -/
+because the predicate `ContinuousInv` has not yet been defined.
+-/
 @[to_additive /-- If addition on an additive monoid is continuous, then addition on the additive
 units of the monoid, with respect to the induced topology, is continuous.
 

@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-/-! # Right-exactness properties of tensor product
+/-!
+# Right-exactness properties of tensor product
 
 ## Modules
 

@@ -163,14 +163,16 @@ theorem range_toUniformOnFunIsCompact :
   Set.ext fun f ↦ ⟨fun g ↦ g.choose_spec ▸ map_continuous g.choose, fun hf ↦ ⟨⟨f, hf⟩, rfl⟩⟩
 
 open UniformSpace in
-/-- Uniform space structure on `C(α, β)`.
+/--
+Uniform space structure on `C(α, β)`.
 
 The uniformity comes from `α →ᵤ[{K | IsCompact K}] β` (i.e., `UniformOnFun α β {K | IsCompact K}`)
 which defines topology of uniform convergence on compact sets.
 We use `ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn`
 to show that the induced topology agrees with the compact-open topology
 and replace the topology with `compactOpen` to avoid non-defeq diamonds,
-see Note [forgetful inheritance]. -/
+see Note [forgetful inheritance].
+-/
 instance compactConvergenceUniformSpace : UniformSpace C(α, β) :=
   .replaceTopology (.comap toUniformOnFunIsCompact inferInstance) <| by
     refine TopologicalSpace.ext_nhds fun f ↦ eq_of_forall_le_iff fun l ↦ ?_

@@ -61,7 +61,8 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Subobject
 
-/-- A monomorphism `truth : Ω₀ ⟶ Ω` is a subobject classifier if, for every monomorphism
+/--
+A monomorphism `truth : Ω₀ ⟶ Ω` is a subobject classifier if, for every monomorphism
 `m : U ⟶ X` in `C`, there is a unique map `χ : X ⟶ Ω` such that for some (necessarily unique)
 `χ₀ : U ⟶ Ω₀` the following square is a pullback square:
 ```
@@ -164,7 +165,8 @@ variable {C} {U X : C} (m : U ⟶ X) [Mono m]
 def χ : X ⟶ Ω C :=
   HasSubobjectClassifier.exists_classifier.some.χ m
 
-/-- The diagram
+/--
+The diagram
 ```
       U ---------m----------> X
       |                       |
@@ -178,7 +180,8 @@ is a pullback square.
 lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=
   Classifier.isPullback _ m
 
-/-- The diagram
+/--
+The diagram
 ```
       U ---------m----------> X
       |                       |
@@ -208,7 +211,8 @@ noncomputable def truthIsRegularMono : RegularMono (truth C) :=
 
 instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩
 
-/-- The following diagram
+/--
+The following diagram
 ```
       U ---------m----------> X
       |                       |

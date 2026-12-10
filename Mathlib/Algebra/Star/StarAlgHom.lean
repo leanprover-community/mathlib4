@@ -48,7 +48,8 @@ open EquivLike
 
 /-- A *non-unital ⋆-algebra homomorphism* is a non-unital algebra homomorphism between
 non-unital `R`-algebras `A` and `B` equipped with a `star` operation, and this homomorphism is
-also `star`-preserving. -/
+also `star`-preserving.
+-/
 structure NonUnitalStarAlgHom (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemiring A]
   [DistribMulAction R A] [Star A] [NonUnitalNonAssocSemiring B] [DistribMulAction R B]
   [Star B] extends A →ₙₐ[R] B where
@@ -455,9 +456,11 @@ end StarAlgHom
 
 end Unital
 
-/-! ### Operations on the product type
+/-!
+### Operations on the product type
 
-Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg). -/
+Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg).
+-/
 
 namespace NonUnitalStarAlgHom
 
@@ -616,7 +619,8 @@ end StarAlgHom
 
 /-- A *⋆-algebra* equivalence is an equivalence preserving addition, multiplication, scalar
 multiplication and the star operation, which allows for considering both unital and non-unital
-equivalences with a single structure. -/
+equivalences with a single structure.
+-/
 structure StarAlgEquiv (R A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
   [Star A] [Star B] extends A ≃⋆+* B, A ≃ₐ[R] B where
 

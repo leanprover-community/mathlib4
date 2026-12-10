@@ -152,7 +152,8 @@ lemma _root_.Submodule.mem_invtSubmodule_reflection_iff [IsDomain R] [NeZero (2 
   · have hy' : f y = 0 := by simpa using h' hy
     simpa [reflection_apply, hy']
 
-/-! ### Powers of the product of two reflections
+/-!
+### Powers of the product of two reflections
 
 Let $M$ be a module over a commutative ring $R$. Let $x, y \in M$ and $f, g \in M^*$ with
 $f(x) = g(y) = 2$. The corresponding reflections $r_1, r_2 \colon M \to M$ (`Module.reflection`) are
@@ -171,7 +172,8 @@ and one may determine the order of $r_1 r_2$ accordingly.
 However, if $M$ does not have an inner product, and even if $R$ is not $\mathbb{R}$, then we may
 instead use the formulas in this section. These formulas all involve evaluating Chebyshev
 $S$-polynomials (`Polynomial.Chebyshev.S`) at $t = f(y) g(x) - 2$, and they hold over any
-commutative ring. -/
+commutative ring.
+-/
 section
 
 open Int Polynomial.Chebyshev
@@ -271,8 +273,10 @@ lemma reflection_mul_reflection_zpow (m : ℤ)
   ext z
   simpa using reflection_mul_reflection_zpow_apply hf hg m z t ht
 
-/-- A formula for $(r_1 r_2)^m x$, where $m$ is an integer. This is the special case of
-`Module.reflection_mul_reflection_zpow_apply` with $z = x$. -/
+/--
+A formula for $(r_1 r_2)^m x$, where $m$ is an integer. This is the special case of
+`Module.reflection_mul_reflection_zpow_apply` with $z = x$.
+-/
 lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) x =
@@ -304,8 +308,10 @@ lemma reflection_mul_reflection_zpow_apply_self (m : ℤ)
     · linear_combination (norm := ring_nf) -S_eval_t_sub_two (-m)
     · linear_combination (norm := ring_nf) g x * S_eval_t_sub_two (-m)
 
-/-- A formula for $(r_1 r_2)^m x$, where $m$ is a natural number. This is the special case of
-`Module.reflection_mul_reflection_pow_apply` with $z = x$. -/
+/--
+A formula for $(r_1 r_2)^m x$, where $m$ is a natural number. This is the special case of
+`Module.reflection_mul_reflection_pow_apply` with $z = x$.
+-/
 lemma reflection_mul_reflection_pow_apply_self (m : ℕ)
     (t : R := f y * g x - 2) (ht : t = f y * g x - 2 := by rfl) :
     ((reflection hf * reflection hg) ^ m) x =
@@ -334,12 +340,14 @@ end
 
 /-! ### Lemmas used to prove uniqueness results for root data -/
 
-/-- See also `Module.Dual.eq_of_preReflection_mapsTo'` for a variant of this lemma which
+/--
+See also `Module.Dual.eq_of_preReflection_mapsTo'` for a variant of this lemma which
 applies when `Φ` does not span.
 
 This rather technical-looking lemma exists because it is exactly what is needed to establish various
 uniqueness results for root data / systems. One might regard this lemma as lying at the boundary of
-linear algebra and combinatorics since the finiteness assumption is the key. -/
+linear algebra and combinatorics since the finiteness assumption is the key.
+-/
 lemma Dual.eq_of_preReflection_mapsTo [CharZero R] [IsDomain R] [IsTorsionFree R M]
     {x : M} {Φ : Set M} (hΦ₁ : Φ.Finite) (hΦ₂ : span R Φ = ⊤) {f g : Dual R M}
     (hf₁ : f x = 2) (hf₂ : MapsTo (preReflection x f) Φ Φ)

@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
-/-!  # The unitization (over `R`) of `C₀(X, R)` is `C(OnePoint X, R)`
+/-!
+# The unitization (over `R`) of `C₀(X, R)` is `C(OnePoint X, R)`
 
 Given a topological space `X` and a topological ring `R` one can extend an element `C₀(X, R)`, the
 continuous functions vanishing at infinity, to `C(OnePoint X, R)`, the continuous functions on the

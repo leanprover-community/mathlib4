@@ -85,13 +85,15 @@ lemma spectralRadius_def [NormedField 𝕜] [NonUnitalRing A] [Module 𝕜 A] (a
     spectralRadius 𝕜 a = ⨆ k ∈ σₙ 𝕜 a, ‖k‖ₑ :=
   rfl
 
-/-! ### Elementary properties of the spectral radius in Banach algebras
+/-!
+### Elementary properties of the spectral radius in Banach algebras
 
 The spectral radius in a Banach `𝕜`-algebra (or, in fact, in any algebra satisfying
 `HasSummableGeomSeries`) is bounded by the norm. Moreover, it is always closed. Therefore,
 if `𝕜` is a proper space, then the `𝕜`-(quasi)spectrum is compact. In that setting, the
 spectral radius is achieved by some element of the (quasi)spectrum. In addition,
-`spectralRadius 𝕜 a ≤ ⨅ n : ℕ, ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ)`. -/
+`spectralRadius 𝕜 a ≤ ⨅ n : ℕ, ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ)`.
+-/
 
 section NotNormed
 
@@ -462,7 +464,8 @@ end NNReal
 
 end SpectrumCompact
 
-/-! ### Properties of the resolvent in Banach algebras
+/-!
+### Properties of the resolvent in Banach algebras
 
 In a Banach `𝕜`-algebra, the resolvent `z ↦ (algebraMap 𝕜 A z - a)⁻¹` tends to `0` along
 `cobounded 𝕜`. In fact, it is big-O of `z ↦ z⁻¹`.
@@ -553,7 +556,8 @@ alias spectrum.isUnit_one_sub_smul_of_lt_inv_radius := isUnit_one_sub_smul_of_lt
 
 end OneSubSMul
 
-/-! ### The boundary of the spectrum and closed subalgebras
+/-!
+### The boundary of the spectrum and closed subalgebras
 
 In a Banach `𝕜`-algebra `A` with closed subalgebra `S`, the frontier of the spectrum of `x : S`
 is contained in the spectrum of `↑x : A` and is in fact in its frontier. The relative complement of
@@ -760,7 +764,8 @@ alias upperHemicontinuous_quasispectrum_nnreal := upperHemicontinuous_quasispect
 
 end UpperHemicontinuous
 
-/-! ### Characters in Banach algebras
+/-!
+### Characters in Banach algebras
 
 In a Banach `𝕜`-algebra, multiplicative linear functionals (i.e., non-unital `𝕜`-algebra
 homomorphisms from `A` to `𝕜`) are automatically continuous.

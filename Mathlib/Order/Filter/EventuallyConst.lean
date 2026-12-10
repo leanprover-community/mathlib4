@@ -78,7 +78,8 @@ theorem eventuallyConst_pred {p : α → Prop} :
 /-- A set `s` is *eventually empty or eventually universal* along a filter `l` if it is eventually
 equal to `∅` or to `univ`.
 
-This is the specialization of `Filter.EventuallyConst` to `s : Set α`. -/
+This is the specialization of `Filter.EventuallyConst` to `s : Set α`.
+-/
 def EventuallyEmptyOrUniv (s : Set α) (l : Filter α) : Prop := EventuallyConst (· ∈ s) l
 
 theorem eventuallyEmptyOrUniv_iff' {s : Set α} :

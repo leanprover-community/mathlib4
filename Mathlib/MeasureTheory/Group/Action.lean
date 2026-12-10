@@ -235,7 +235,8 @@ end SMulHomClass
 variable (G) {m : MeasurableSpace α} [Group G] [MulAction G α] (μ : Measure α)
 
 variable [MeasurableConstSMul G α] in
-/-- Equivalent definitions of a measure invariant under a multiplicative action of a group.
+/--
+Equivalent definitions of a measure invariant under a multiplicative action of a group.
 
 0. `SMulInvariantMeasure G α μ`;
 
@@ -250,7 +251,8 @@ variable [MeasurableConstSMul G α] in
 
 5. for any `c : G`, scalar multiplication by `c` maps `μ` to `μ`;
 
-6. for any `c : G`, scalar multiplication by `c` is a measure-preserving map. -/
+6. for any `c : G`, scalar multiplication by `c` is a measure-preserving map.
+-/
 @[to_additive]
 theorem smulInvariantMeasure_tfae :
     List.TFAE
@@ -276,7 +278,8 @@ theorem smulInvariantMeasure_tfae :
     exact H c⁻¹ s hs
   tfae_finish
 
-/-- Equivalent definitions of a measure invariant under an additive action of a group.
+/--
+Equivalent definitions of a measure invariant under an additive action of a group.
 
 * 0: `VAddInvariantMeasure G α μ`;
 
@@ -290,7 +293,8 @@ theorem smulInvariantMeasure_tfae :
 
 * 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
 
-* 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
+* 6: for any `c : G`, vector addition of `c` is a measure-preserving map.
+-/
 add_decl_doc vaddInvariantMeasure_tfae
 
 variable {G}

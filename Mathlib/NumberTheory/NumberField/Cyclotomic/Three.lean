@@ -94,7 +94,8 @@ lemma eta_sq : (η ^ 2 : 𝓞 K) = -η - 1 := by
   ext; simpa using hζ.isRoot_cyclotomic (by decide)
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- If a unit `u` is congruent to an integer modulo `λ ^ 2`, then `u = 1` or `u = -1`.
+/--
+If a unit `u` is congruent to an integer modulo `λ ^ 2`, then `u = 1` or `u = -1`.
 
 This is a special case of the so-called *Kummer's lemma*. -/
 theorem eq_one_or_neg_one_of_unit_of_congruent

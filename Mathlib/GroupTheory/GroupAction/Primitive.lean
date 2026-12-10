@@ -362,10 +362,12 @@ theorem of_card_lt [Finite Y] [IsPretransitive H Y] [IsPreprimitive G X]
 /- The finiteness assumption is necessary :
   For G = ℤ acting on itself, no translate of ℕ contains 0 but not 1.
   (See comment before `IsBlock.of_subset`.) -/
-/-- Theorem of Rudio (Wielandt, 1964, Th. 8.1)
+/--
+Theorem of Rudio (Wielandt, 1964, Th. 8.1)
 
 For a preprimitive action, a subset which is neither empty nor full has a translate
-which contains a given point and avoids another one. -/
+which contains a given point and avoids another one.
+-/
 @[to_additive /-- Theorem of Rudio (Wielandt, 1964, Th. 8.1)
 
 For a preprimitive additive action, a subset which is neither empty nor full has a translate

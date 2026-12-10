@@ -141,7 +141,8 @@ lemma IsLocallyClosedAt.preimage {x : X} {s : Set Y} {f : X → Y}
   obtain ⟨U, hU, Z, hZ, eq⟩ := hs
   exact ⟨_, hf.tendsto x hU, _, hZ.preimage hf, by simp [← preimage_inter, eq]⟩
 
-/-- A set `s` is locally closed at a point `x` if one of the equivalent conditions below hold
+/--
+A set `s` is locally closed at a point `x` if one of the equivalent conditions below hold
 1. There is a neighborhood `U` of `x` such that `U ∩ s` can be written `U ∩ Z` for some closed set
   `Z` (this is the definition).
 2. There is a neighborhood `U` of `x` such that `U ∩ s` is a closed subset of `U`.

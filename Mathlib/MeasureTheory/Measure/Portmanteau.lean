@@ -95,7 +95,8 @@ namespace MeasureTheory
 
 section LimsupClosedLEAndLELiminfOpen
 
-/-! ### Portmanteau: limsup condition for closed sets iff liminf condition for open sets
+/-!
+### Portmanteau: limsup condition for closed sets iff liminf condition for open sets
 
 In this section we prove that for a sequence of Borel probability measures on a topological space
 and its candidate limit measure, the following two conditions are equivalent:
@@ -188,7 +189,8 @@ end LimsupClosedLEAndLELiminfOpen -- section
 
 section TendstoOfNullFrontier
 
-/-! ### Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
+/-!
+### Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
 
 In this section we prove that for a sequence of Borel probability measures on a topological space
 and its candidate limit measure, either of the following equivalent conditions:
@@ -251,7 +253,8 @@ end TendstoOfNullFrontier --section
 
 section ConvergenceImpliesLimsupClosedLE
 
-/-! ### Portmanteau implication: weak convergence implies a limsup condition for closed sets
+/-!
+### Portmanteau implication: weak convergence implies a limsup condition for closed sets
 
 In this section we prove, under the assumption that the underlying topological space `Ω` is
 pseudo-emetrizable, that
@@ -355,7 +358,8 @@ theorem ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto {Ω ι : 
   have key := tendsto_measure_of_null_frontier_of_tendsto' μs_lim (by simpa using E_nullbdry)
   exact (ENNReal.tendsto_toNNReal (measure_ne_top (↑μ) E)).comp key
 
-/-- One implication of the portmanteau theorem:
+/--
+One implication of the portmanteau theorem:
 Weak convergence of probability measures implies that if a set is clopen, then the limit of the
 measures of the set equals the measure of the set under the limit probability measure.
 -/
@@ -369,7 +373,8 @@ end ConvergenceImpliesLimsupClosedLE --section
 
 section LimitBorelImpliesLimsupClosedLE
 
-/-! ### Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
+/-!
+### Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
 
 In this section we prove, under the assumption that the underlying topological space `Ω` is
 pseudo-emetrizable, that
@@ -476,7 +481,8 @@ end LimitBorelImpliesLimsupClosedLE --section
 
 section le_liminf_open_implies_convergence
 
-/-! ### Portmanteau implication: liminf condition for open sets implies weak convergence
+/-!
+### Portmanteau implication: liminf condition for open sets implies weak convergence
 
 In this section we prove for a sequence (μsₙ)ₙ Borel probability measures that
 
@@ -582,7 +588,8 @@ theorem tendsto_of_forall_isOpen_le_liminf' {ι : Type*} {μ : ProbabilityMeasur
   apply tendsto_of_forall_isOpen_le_liminf_nat' fun G hG ↦ ?_
   exact (h_opens G hG).trans (liminf_le_liminf_of_le hu)
 
-/-- One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
+/--
+One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
 condition `μ(G) ≤ liminf μsₙ(G)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 Formulated here for countably generated filters. -/
 theorem tendsto_of_forall_isOpen_le_liminf {ι : Type*} {μ : ProbabilityMeasure Ω}
@@ -632,7 +639,8 @@ lemma tendsto_of_forall_isClosed_limsup_le_nat {μs : ℕ → ProbabilityMeasure
   convert! obs
   simp
 
-/-- One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
+/--
+One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
 condition `limsup μsₙ(F) ≤ μ(F)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 Formulated here for countably generated filters. -/
 theorem tendsto_of_forall_isClosed_limsup_le

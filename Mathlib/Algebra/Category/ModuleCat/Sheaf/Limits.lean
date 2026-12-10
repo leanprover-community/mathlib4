@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Limits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
-/-! # Limits in categories of sheaves of modules
+/-!
+# Limits in categories of sheaves of modules
 
 In this file, it is shown that under suitable assumptions,
 limits exist in the category `SheafOfModules R`.

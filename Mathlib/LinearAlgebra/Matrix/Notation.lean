@@ -77,7 +77,8 @@ end toExpr
 section Parser
 open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
 
-/-- Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
+/--
+Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
 
 For instance:
 

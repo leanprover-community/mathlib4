@@ -43,7 +43,8 @@ variable {C D : Type*} [Category* C] [Category* D]
 
 /-- The *inserter* of a pair of parallel functors `F G : C ⥤ D` is the
 category of arrows `F.obj K ⟶ G.obj K`, with morphisms `K ⟶ K'` making the
-obvious square commute as morphims. -/
+obvious square commute as morphims.
+-/
 structure Inserter (F G : C ⥤ D) where
   /-- the object of `C` underlying the object -/
   {obj : C}

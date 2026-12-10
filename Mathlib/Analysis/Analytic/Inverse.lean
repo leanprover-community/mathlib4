@@ -48,7 +48,8 @@ namespace FormalMultilinearSeries
 
 /-! ### The left inverse of a formal multilinear series -/
 
-/-- The left inverse of a formal multilinear series, where the `n`-th term is defined inductively
+/--
+The left inverse of a formal multilinear series, where the `n`-th term is defined inductively
 in terms of the previous ones to make sure that `(leftInv p i) ∘ p = id`. For this, the linear term
 `p₁` in `p` should be invertible. In the definition, `i` is a linear isomorphism that should
 coincide with `p₁`, so that one can use its inverse in the construction. The definition does not
@@ -150,7 +151,8 @@ theorem leftInv_comp (p : FormalMultilinearSeries 𝕜 E F) (i : E ≃L[𝕜] F)
 
 /-! ### The right inverse of a formal multilinear series -/
 
-/-- The right inverse of a formal multilinear series, where the `n`-th term is defined inductively
+/--
+The right inverse of a formal multilinear series, where the `n`-th term is defined inductively
 in terms of the previous ones to make sure that `p ∘ (rightInv p i) = id`. For this, the linear
 term `p₁` in `p` should be invertible. In the definition, `i` is a linear isomorphism that should
 coincide with `p₁`, so that one can use its inverse in the construction. The definition does not

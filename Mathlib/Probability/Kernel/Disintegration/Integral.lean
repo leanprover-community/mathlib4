@@ -210,9 +210,11 @@ end MeasureTheory.Measure
 
 namespace MeasureTheory
 
-/-! ### Integrability
+/-!
+### Integrability
 
-We place these lemmas in the `MeasureTheory` namespace to enable dot notation. -/
+We place these lemmas in the `MeasureTheory` namespace to enable dot notation.
+-/
 
 open ProbabilityTheory
 

@@ -547,12 +547,14 @@ theorem theta_ge' {x : ℝ} (hx : 1 ≤ x) :
 
 section CostaPereira
 
-/-! ## The Costa-Pereira inequalities
+/-!
+## The Costa-Pereira inequalities
 
 The Costa-Pereira inequalities give explicit upper and lower bounds on the difference
 `ψ x - θ x`, namely that they lie between `ψ x^(1/2) + ψ x^(1/3) + ψ x^(1/7)` and
 `ψ x^(1/2) + ψ x^(1/3) + ψ x^(1/5)`.  These are useful for applications in explicit
-analytic number theory. -/
+analytic number theory.
+-/
 
 variable (x : ℝ) (n : ℕ)
 
@@ -675,9 +677,11 @@ end CostaPereira
 
 section PrimeCounting
 
-/-! ## Relation to prime counting
+/-!
+## Relation to prime counting
 
-We relate `θ` to the prime counting function `π`.-/
+We relate `θ` to the prime counting function `π`.
+-/
 
 open Asymptotics Filter MeasureTheory
 

@@ -9,7 +9,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.DirectLimit
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Adjoin.FG
 
-/-! # Tensor products and finitely generated submodules
+/-!
+# Tensor products and finitely generated submodules
 
 Various results about how tensor products of arbitrary modules are direct limits of
 tensor products of finitely-generated modules.

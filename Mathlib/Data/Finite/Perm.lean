@@ -9,7 +9,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 
 import Mathlib.Data.Fintype.Perm
 
-/-! # Properties of `Equiv.Perm` on `Finite` types
+/-!
+# Properties of `Equiv.Perm` on `Finite` types
 
 Let `α` be a `Finite` type.
 

@@ -219,10 +219,12 @@ theorem Ideal.IsHomogeneous.iff_exists :
 
 end IsHomogeneousIdealDefs
 
-/-! ### Operations
+/-!
+### Operations
 
 In this section, we show that `Ideal.IsHomogeneous` is preserved by various notations, then use
-these results to provide these notation typeclasses for `HomogeneousIdeal`. -/
+these results to provide these notation typeclasses for `HomogeneousIdeal`.
+-/
 
 section Operations
 
@@ -428,10 +430,12 @@ end CommSemiring
 
 end Operations
 
-/-! ### Homogeneous core
+/-!
+### Homogeneous core
 
 Note that many results about the homogeneous core came earlier in this file, as they are helpful
-for building the lattice structure. -/
+for building the lattice structure.
+-/
 
 section homogeneousCore
 

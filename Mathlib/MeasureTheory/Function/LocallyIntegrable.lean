@@ -240,7 +240,8 @@ end LocallyIntegrableOn
 
 /-- A function `f : X → ε` is *locally integrable* if it is integrable on a neighborhood of every
 point. In particular, it is integrable on all compact sets,
-see `LocallyIntegrable.integrableOn_isCompact`. -/
+see `LocallyIntegrable.integrableOn_isCompact`.
+-/
 def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, IntegrableAtFilter f (𝓝 x) μ
 

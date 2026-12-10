@@ -39,7 +39,8 @@ open MorphismProperty
 /-- In the category of simplicial sets, an *inner* anodyne extension is a morphism
 that has the left lifting property with respect to *inner* fibrations, where
 an inner fibration is a morphism that has the right lifting property with respect
-to inner horn inclusions. -/
+to inner horn inclusions.
+-/
 @[expose, kerodon 01BR]
 def innerAnodyneExtensions : MorphismProperty SSet.{u} := innerFibrations.llp
 deriving IsMultiplicative, RespectsIso, IsStableUnderCobaseChange,

@@ -546,7 +546,8 @@ meta def evalAscFactorial : PositivityExt where eval {u α} _ _ e := do
     pure (.nonzero q((Nat.ascFactorial_pos $n $k).ne'))
   | _, _, _ => throwError "failed to match Nat.ascFactorial"
 
-/-- Extension for `Nat.gcd`.
+/--
+Extension for `Nat.gcd`.
 Uses nonzeroness of the left term, if available, then tries the right term. -/
 @[positivity Nat.gcd _ _]
 meta def evalNatGCD : PositivityExt where eval {u α} z _ e := do

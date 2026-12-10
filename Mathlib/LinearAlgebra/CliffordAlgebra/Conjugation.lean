@@ -162,15 +162,19 @@ end Reverse
 
 section List
 
-/-- Taking the reverse of the product a list of $n$ vectors lifted via `ι` is equivalent to
-taking the product of the reverse of that list. -/
+/--
+Taking the reverse of the product a list of $n$ vectors lifted via `ι` is equivalent to
+taking the product of the reverse of that list.
+-/
 theorem reverse_prod_map_ι :
     ∀ l : List M, reverse (l.map <| ι Q).prod = (l.map <| ι Q).reverse.prod
   | [] => by simp
   | x::xs => by simp [reverse_prod_map_ι xs]
 
-/-- Taking the involute of the product a list of $n$ vectors lifted via `ι` is equivalent to
-premultiplying by ${-1}^n$. -/
+/--
+Taking the involute of the product a list of $n$ vectors lifted via `ι` is equivalent to
+premultiplying by ${-1}^n$.
+-/
 theorem involute_prod_map_ι :
     ∀ l : List M, involute (l.map <| ι Q).prod = (-1 : R) ^ l.length • (l.map <| ι Q).prod
   | [] => by simp

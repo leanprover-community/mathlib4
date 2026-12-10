@@ -8,7 +8,8 @@ module
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
-/-! # Localization preserves unique factorization
+/-!
+# Localization preserves unique factorization
 
 ## Main results
 

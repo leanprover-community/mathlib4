@@ -52,7 +52,8 @@ variable (C : Type u) [Category.{v} C]
 
 section StrictInitial
 
-/-- We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
+/--
+We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
 
 Strictly speaking, this says that *any* initial object must be strict, rather than that strict
@@ -165,7 +166,8 @@ end StrictInitial
 
 section StrictTerminal
 
-/-- We say `C` has strict terminal objects if every terminal object is strict, i.e. given any
+/--
+We say `C` has strict terminal objects if every terminal object is strict, i.e. given any
 morphism `f : I ⟶ A` where `I` is terminal, then `f` is an isomorphism.
 
 Strictly speaking, this says that *any* terminal object must be strict, rather than that strict

@@ -126,7 +126,8 @@ universe u
 
 namespace SchurZassenhausInduction
 
-/-! ## Proof of the Schur-Zassenhaus theorem
+/-!
+## Proof of the Schur-Zassenhaus theorem
 
 In this section, we prove the Schur-Zassenhaus theorem.
 The proof is by contradiction. We assume that `G` is a minimal counterexample to the theorem.
@@ -140,7 +141,8 @@ variable {G : Type u} [Group G] {N : Subgroup G} [Normal N]
   (h3 : ∀ H : Subgroup G, ¬IsComplement' N H)
 include h1 h3
 
-/-! We will arrive at a contradiction via the following steps:
+/-!
+We will arrive at a contradiction via the following steps:
 * step 0: `N` (the normal Hall subgroup) is nontrivial.
 * step 1: If `K` is a subgroup of `G` with `K ⊔ N = ⊤`, then `K = ⊤`.
 * step 2: `N` is a minimal normal subgroup, phrased in terms of subgroups of `G`.

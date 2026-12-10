@@ -48,7 +48,8 @@ variable (G : SimpleGraph V) (G' : SimpleGraph V') (G'' : SimpleGraph V'')
 
 /-- Two vertices are *reachable* if there is a walk between them.
 This is equivalent to `Relation.ReflTransGen` of `G.Adj`.
-See `SimpleGraph.reachable_iff_reflTransGen`. -/
+See `SimpleGraph.reachable_iff_reflTransGen`.
+-/
 def Reachable (u v : V) : Prop := Nonempty (G.Walk u v)
 
 variable {G}

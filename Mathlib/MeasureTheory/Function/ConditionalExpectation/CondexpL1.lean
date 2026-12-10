@@ -9,7 +9,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 
 import Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp
 
-/-! # Conditional expectation in L1
+/-!
+# Conditional expectation in L1
 
 This file contains two more steps of the construction of the conditional expectation, which is
 completed in `Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean`. See that file for a
@@ -56,7 +57,8 @@ variable {α F F' G G' 𝕜 : Type*} [RCLike 𝕜]
 
 section CondexpInd
 
-/-! ## Conditional expectation of an indicator as a continuous linear map.
+/-!
+## Conditional expectation of an indicator as a continuous linear map.
 
 The goal of this section is to build
 `condExpInd (hm : m ≤ m0) (μ : Measure α) (s : Set s) : G →L[ℝ] α →₁[μ] G`, which

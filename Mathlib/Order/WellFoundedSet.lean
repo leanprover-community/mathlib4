@@ -242,14 +242,16 @@ end Preorder
 
 /-! ### Partially well-ordered sets -/
 
-/-- `s.PartiallyWellOrderedOn r` indicates that the relation `r` is `WellQuasiOrdered` when
+/--
+`s.PartiallyWellOrderedOn r` indicates that the relation `r` is `WellQuasiOrdered` when
 restricted to `s`.
 
 A set is partially well-ordered by a relation `r` when any infinite sequence contains two elements
 where the first is related to the second by `r`. Equivalently, any antichain (see `IsAntichain`) is
 finite, see `Set.partiallyWellOrderedOn_iff_finite_antichains`.
 
-TODO: rename this to `WellQuasiOrderedOn` to match `WellQuasiOrdered`. -/
+TODO: rename this to `WellQuasiOrderedOn` to match `WellQuasiOrdered`.
+-/
 def PartiallyWellOrderedOn (s : Set α) (r : α → α → Prop) : Prop :=
   WellQuasiOrdered (Subrel r (· ∈ s))
 

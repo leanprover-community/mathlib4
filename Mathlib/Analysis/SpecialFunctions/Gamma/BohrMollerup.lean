@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
-/-! # Convexity properties of the Gamma function
+/-!
+# Convexity properties of the Gamma function
 
 In this file, we prove that `Gamma` and `log ∘ Gamma` are convex functions on the positive real
 line. We then prove the Bohr-Mollerup theorem, which characterises `Gamma` as the *unique*
@@ -379,7 +380,8 @@ section Doubling
 As a fun application of the Bohr-Mollerup theorem, we prove the Gamma-function doubling formula
 (for positive real `s`). The idea is that `2 ^ s * Gamma (s / 2) * Gamma (s / 2 + 1 / 2)` is
 log-convex and satisfies the Gamma functional equation, so it must actually be a constant
-multiple of `Gamma`, and we can compute the constant by specialising at `s = 1`. -/
+multiple of `Gamma`, and we can compute the constant by specialising at `s = 1`.
+-/
 
 /-- Auxiliary definition for the doubling formula (we'll show this is equal to `Gamma s`) -/
 def doublingGamma (s : ℝ) : ℝ :=

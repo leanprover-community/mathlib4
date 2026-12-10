@@ -50,7 +50,8 @@ open Filter Topology
 
 universe u v w
 
-/-- A topological space is called paracompact, if every open covering of this space admits a locally
+/--
+A topological space is called paracompact, if every open covering of this space admits a locally
 finite refinement. We use the same universe for all types in the definition to avoid creating a
 class like `ParacompactSpace.{u v}`. Due to lemma `precise_refinement` below, every open covering
 `s : α → Set X` indexed on `α : Type v` has a *precise* locally finite refinement, i.e., a locally
@@ -203,7 +204,8 @@ See also `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis` for a version
 dealing with a covering of the whole space.
 
 In most cases (namely, if `B c r ∪ B c r'` is again a set of the form `B c r''`) it is possible
-to choose `α = X`. This fact is not yet formalized in `mathlib`. -/
+to choose `α = X`. This fact is not yet formalized in `mathlib`.
+-/
 theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] [T2Space X] {ι : X → Type u} {p : ∀ x, ι x → Prop} {B : ∀ x, ι x → Set X}
     {s : Set X} (hs : IsClosed s) (hB : ∀ x ∈ s, (𝓝 x).HasBasis (p x) (B x)) :
@@ -271,7 +273,8 @@ See also `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set` for a ver
 dealing with a covering of a closed set.
 
 In most cases (namely, if `B c r ∪ B c r'` is again a set of the form `B c r''`) it is possible
-to choose `α = X`. This fact is not yet formalized in `mathlib`. -/
+to choose `α = X`. This fact is not yet formalized in `mathlib`.
+-/
 theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] [T2Space X] {ι : X → Type u} {p : ∀ x, ι x → Prop} {B : ∀ x, ι x → Set X}
     (hB : ∀ x, (𝓝 x).HasBasis (p x) (B x)) :

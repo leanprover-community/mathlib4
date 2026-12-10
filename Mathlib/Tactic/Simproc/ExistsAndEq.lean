@@ -138,7 +138,8 @@ partial def proveFromHoisted {T T' : Q(Prop)} (h : Q($T')) (exs : List VarQ) (pa
       let f : Q(∀ k, $c' k → @Exists $S $c) ← mkLambdaFVars #[k, hc] inner
       return q(Exists.elim $h $f)
 
-/-- Given `P : Prop` and `a : α`, traverses the expression `P` to find a subexpression of
+/--
+Given `P : Prop` and `a : α`, traverses the expression `P` to find a subexpression of
 the form `a = a'` or `a' = a` for some `a'`. It branches at each `And` and walks into
 existential quantifiers.
 
@@ -149,7 +150,8 @@ Returns a tuple `(fvars, lctx, P', a')`, where:
 * `P'` is `P` with all existential quantifiers along the path removed, and corresponding bound
   variables replaced with `fvars`.
 * `a'` is the expression found that must be equal to `a`.
-  It may contain free variables from `fvars`. -/
+  It may contain free variables from `fvars`.
+-/
 partial def findEq {u : Level} {α : Q(Sort u)} (a : Q($α)) (P : Q(Prop)) (path : Path) :
     MetaM (List VarQ × LocalContext × Q(Prop) × Q($α)) := do
    go a P path
@@ -210,12 +212,14 @@ def Path.forResult (path : Path) : Path :=
   let (quantifiers, conjunctions) := path.partition (· == .existsBody)
   quantifiers ++ conjunctions
 
-/-- Destructs `h : P` following `path`, as the chain of `refine h.elim fun … ↦ ?_` in the docstring
+/--
+Destructs `h : P` following `path`, as the chain of `refine h.elim fun … ↦ ?_` in the docstring
 of `mkBeforeToAfter` does: at an `existsBody` step the quantifier is unpacked with `Exists.elim`,
 using the next variable of `exs` as the bound variable; at an `andLeft`/`andRight` step the
 conjunction is split with `And.elim`, and the part outside the path becomes a *leaf*. The
 continuation `k` receives the leaves (in path order, after those in `acc`) and the hypothesis at
-the end of the path, i.e. the equation. All of them are local hypotheses. -/
+the end of the path, i.e. the equation. All of them are local hypotheses.
+-/
 partial def destruct {P goal : Q(Prop)} (h : Q($P)) (exs : List VarQ) (path : Path)
     (acc : List HypQ) (k : List HypQ → HypQ → MetaM Q($goal)) : MetaM Q($goal) := do
   match path with
@@ -306,7 +310,8 @@ partial def construct {goal : Q(Prop)} (exs : List VarQ) (path : Path) (leaves :
     have leaf : Q($pb $w) := leaf
     return q(Exists.intro $w $leaf)
 
-/-- Generates a proof of `(∃ a, p a) → P'`. We assume that `fvars = [f₁, ..., fₙ]` are free
+/--
+Generates a proof of `(∃ a, p a) → P'`. We assume that `fvars = [f₁, ..., fₙ]` are free
 variables and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:
@@ -358,7 +363,8 @@ def mkBeforeToAfter {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     let pf3 : Q($P') := q(Exists.elim $h $pf2)
     mkLambdaFVars #[h] pf3
 
-/-- Generates a proof of `P' → ∃ a, p a`. We assume that `fvars = [f₁, ..., fₙ]` are free variables
+/--
+Generates a proof of `P' → ∃ a, p a`. We assume that `fvars = [f₁, ..., fₙ]` are free variables
 and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:

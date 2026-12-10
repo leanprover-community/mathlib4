@@ -35,7 +35,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] (H K : Subgroup G) (S T : Set G)
 
-/-- `S` and `T` are complements if `(*) : S × T → G` is a bijection.
+/--
+`S` and `T` are complements if `(*) : S × T → G` is a bijection.
 This notion generalizes left transversals, right transversals, and complementary subgroups.
 
 If `S` and `T` are `SetLike`s such as `Subgroup`s, see `isComplement_iff_bijective` for a

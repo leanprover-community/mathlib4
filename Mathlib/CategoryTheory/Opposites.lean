@@ -809,7 +809,8 @@ def unop (e : Cᵒᵖ ≌ Dᵒᵖ) : C ≌ D where
 
 end Equivalence
 
-/-- The equivalence between arrows of the form `A ⟶ B` and `B.unop ⟶ A.unop`. Useful for building
+/--
+The equivalence between arrows of the form `A ⟶ B` and `B.unop ⟶ A.unop`. Useful for building
 adjunctions.
 Note that this (definitionally) gives variants
 ```
@@ -836,7 +837,8 @@ instance subsingleton_of_unop (A B : Cᵒᵖ) [Subsingleton (unop B ⟶ unop A)]
 instance decidableEqOfUnop (A B : Cᵒᵖ) [DecidableEq (unop B ⟶ unop A)] : DecidableEq (A ⟶ B) :=
   (opEquiv A B).decidableEq
 
-/-- The equivalence between isomorphisms of the form `A ≅ B` and `B.unop ≅ A.unop`.
+/--
+The equivalence between isomorphisms of the form `A ≅ B` and `B.unop ≅ A.unop`.
 
 Note this is definitionally the same as the other three variants:
 

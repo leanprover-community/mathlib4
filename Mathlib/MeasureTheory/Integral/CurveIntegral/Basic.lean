@@ -97,10 +97,12 @@ section Defs
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : E}
 
-/-- The function `t ↦ ω (γ t) (γ' t)` which appears in the definition of a curve integral.
+/--
+The function `t ↦ ω (γ t) (γ' t)` which appears in the definition of a curve integral.
 
 This definition is used to factor out common parts of lemmas
-about `CurveIntegrable` and `curveIntegral`. -/
+about `CurveIntegrable` and `curveIntegral`.
+-/
 @[no_expose] noncomputable def curveIntegralFun (ω : E → E →L[𝕜] F) (γ : Path a b) (t : ℝ) : F :=
   letI : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
   ω (γ.extend t) (derivWithin γ.extend I t)
@@ -116,12 +118,14 @@ because both interval integrals and derivatives expect globally defined function
 def CurveIntegrable (ω : E → E →L[𝕜] F) (γ : Path a b) : Prop :=
   IntervalIntegrable (curveIntegralFun ω γ) volume 0 1
 
-/-- Integral of a 1-form `ω : E → E →L[𝕜] F` along a path `γ`,
+/--
+Integral of a 1-form `ω : E → E →L[𝕜] F` along a path `γ`,
 defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
 
 The actual definition uses `curveIntegralFun` which uses `Path.extend γ`
 and `derivWithin (Path.extend γ) (Set.Icc 0 1) t`,
-because calculus-related definitions in Mathlib expect globally defined functions as arguments. -/
+because calculus-related definitions in Mathlib expect globally defined functions as arguments.
+-/
 @[no_expose] noncomputable def curveIntegral (ω : E → E →L[𝕜] F) (γ : Path a b) : F :=
   letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   ∫ t in 0..1, curveIntegralFun ω γ t
@@ -329,8 +333,10 @@ theorem norm_curveIntegral_segment_le [NormedSpace ℝ E] {C : ℝ} (h : ∀ z �
     apply_rules [(ω _).le_of_opNorm_le, mem_image_of_mem, Ioc_subset_Icc_self]
   _ = C * ‖b - a‖ := by simp
 
-/-- If a 1-form `ω` is continuous on a set `s`,
-then it is curve integrable along any $C^1$ path in this set. -/
+/--
+If a 1-form `ω` is continuous on a set `s`,
+then it is curve integrable along any $C^1$ path in this set.
+-/
 theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set E}
     (hω : ContinuousOn ω s) (hγ : ContDiffOn ℝ 1 γ.extend I) (hγs : ∀ t, γ t ∈ s) :
     CurveIntegrable ω γ := by

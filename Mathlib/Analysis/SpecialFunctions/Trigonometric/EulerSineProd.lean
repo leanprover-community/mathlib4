@@ -9,7 +9,8 @@ public import Mathlib.MeasureTheory.Integral.PeakFunction
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! # Euler's infinite product for the sine function
+/-!
+# Euler's infinite product for the sine function
 
 This file proves the infinite product formula
 
@@ -31,10 +32,12 @@ namespace EulerSine
 
 section IntegralRecursion
 
-/-! ## Recursion formula for the integral of `cos (2 * z * x) * cos x ^ n`
+/-!
+## Recursion formula for the integral of `cos (2 * z * x) * cos x ^ n`
 
 We evaluate the integral of `cos (2 * z * x) * cos x ^ n`, for any complex `z` and even integers
-`n`, via repeated integration by parts. -/
+`n`, via repeated integration by parts.
+-/
 
 variable {z : ℂ} {n : ℕ}
 
@@ -242,13 +245,15 @@ theorem sin_pi_mul_eq (z : ℂ) (n : ℕ) :
 
 end IntegralRecursion
 
-/-! ## Conclusion of the proof
+/-!
+## Conclusion of the proof
 
 The main theorem `Complex.tendsto_euler_sin_prod`, and its real variant
 `Real.tendsto_euler_sin_prod`, now follow by combining `sin_pi_mul_eq` with a lemma
 stating that the sequence of measures on `[0, π/2]` given by integration against `cos x ^ n`
 (suitably normalised) tends to the Dirac measure at 0, as a special case of the general result
-`tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn`. -/
+`tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn`.
+-/
 
 theorem tendsto_integral_cos_pow_mul_div {f : ℝ → ℂ} (hf : ContinuousOn f (Icc 0 (π / 2))) :
     Tendsto

@@ -45,7 +45,8 @@ namespace CategoryTheory
 
 section ConcreteCategory
 
-/-- A concrete category is a category `C` where objects correspond to types and morphisms to
+/--
+A concrete category is a category `C` where objects correspond to types and morphisms to
 (bundled) functions between those types.
 
 In other words, it has a fixed faithful functor `forget : C ⥤ Type`.

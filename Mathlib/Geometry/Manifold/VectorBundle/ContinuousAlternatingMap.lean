@@ -11,7 +11,8 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-/-! # The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
+/-!
+# The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
 
 Here we show that the bundle of continuous alternating linear maps is a `C^n` vector bundle,
 when the base field has characteristic zero.
@@ -412,7 +413,8 @@ lemma ContMDiffOn.continuousAlternatingMap_bundle_apply
     CMDiff[s] n (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) :=
   fun x hx ↦ (hϕ x hx).continuousAlternatingMap_bundle_apply (fun i ↦ hv i x hx)
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is `C^n`. -/
 lemma ContMDiff.continuousAlternatingMap_bundle_apply
@@ -469,7 +471,8 @@ lemma MDifferentiableOn.continuousAlternatingMap_bundle_apply
     MDiff[s] (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) :=
   fun x hx ↦ (hϕ x hx).continuousAlternatingMap_bundle_apply (fun i ↦ hv i x hx)
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending differentiably on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable. -/
 lemma MDifferentiable.continuousAlternatingMap_bundle_apply

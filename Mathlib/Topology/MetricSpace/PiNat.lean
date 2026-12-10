@@ -799,11 +799,13 @@ variable {ι : Type*} [Encodable ι] {F : ι → Type*}
 section EDist
 variable [∀ i, EDist (F i)] {x y : ∀ i, F i} {i : ι}
 
-/-- Given a countable family of extended metric spaces,
+/--
+Given a countable family of extended metric spaces,
 one may put an extended distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def edist : EDist (∀ i, F i) where
   edist x y := ∑' i, min (2⁻¹ ^ encode i) (edist (x i) (y i))
@@ -918,7 +920,8 @@ attribute [scoped instance] PiCountable.emetricSpace
 section PseudoMetricSpace
 variable [∀ i, PseudoMetricSpace (F i)] {x y : ∀ i, F i} {i : ι}
 
-/-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
+/--
+Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
 The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`.

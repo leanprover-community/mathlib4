@@ -268,11 +268,13 @@ section Update
 
 variable [Zero M] (f : α →₀ M) (a : α) (b : M) (i : α)
 
-/-- Replace the value of a `α →₀ M` at a given point `a : α` by a given value `b : M`.
+/--
+Replace the value of a `α →₀ M` at a given point `a : α` by a given value `b : M`.
 If `b = 0`, this amounts to removing `a` from the `Finsupp.support`.
 Otherwise, if `a` was not in the `Finsupp.support`, it is added to it.
 
-This is the finitely-supported version of `Function.update`. -/
+This is the finitely-supported version of `Function.update`.
+-/
 def update (f : α →₀ M) (a : α) (b : M) : α →₀ M where
   support := by
     haveI := Classical.decEq α; haveI := Classical.decEq M

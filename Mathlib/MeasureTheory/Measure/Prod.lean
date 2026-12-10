@@ -396,7 +396,8 @@ theorem measure_prod_null_of_ae_null {s : Set (α × β)} (hsm : MeasurableSet s
     μ.prod ν s ≤ ∫⁻ x, ν (Prod.mk x ⁻¹' s) ∂μ := prod_apply_le hsm
     _ = 0 := by simp [lintegral_congr_ae hs]
 
-/-- A measurable set `s` has `μ.prod ν` measure zero, where `ν` is an s-finite measure,
+/--
+A measurable set `s` has `μ.prod ν` measure zero, where `ν` is an s-finite measure,
 if and only if `μ`-a.e. section `{y | (x, y) ∈ s}` of `s` have `ν` measure zero.
 
 See `measure_ae_null_of_prod_null` for the forward implication without the measurability assumption
@@ -893,7 +894,8 @@ namespace MeasurePreserving
 variable {δ : Type*} [MeasurableSpace δ] {μa : Measure α} {μb : Measure β} {μc : Measure γ}
   {μd : Measure δ}
 
-/-- Let `f : α → β` be a measure-preserving map.
+/--
+Let `f : α → β` be a measure-preserving map.
 For a.e. all `a`, let `g a : γ → δ` be a measure-preserving map.
 Also suppose that `g` is measurable as a function of two arguments.
 Then the map `fun (a, c) ↦ (f a, g a c)` is a measure-preserving map

@@ -40,7 +40,8 @@ variable {X : TopCat.{w}} (F : Presheaf C X) {ι : Type v} (U : ι → Opens X)
 
 namespace Presheaf
 
-/-- The sheaf condition has several different equivalent formulations.
+/--
+The sheaf condition has several different equivalent formulations.
 The official definition chosen here is in terms of Grothendieck topologies so that the results on
 sites could be applied here easily, and this condition does not require additional constraints on
 the value category.

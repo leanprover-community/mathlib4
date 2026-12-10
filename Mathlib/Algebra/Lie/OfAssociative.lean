@@ -65,7 +65,8 @@ section AssociativeModule
 
 variable {M : Type w} [AddCommGroup M] [Module A M]
 
-/-- We can regard a module over an associative ring `A` as a Lie ring module over `A` with Lie
+/--
+We can regard a module over an associative ring `A` as a Lie ring module over `A` with Lie
 bracket equal to its ring commutator.
 
 Note that this cannot be a global instance because it would create a diamond when `M = A`,
@@ -74,7 +75,8 @@ specifically we can build two mathematically-different `bracket A A`s:
 2. `(@LieRingModule.ofAssociativeModule A _ A _ _).toBracket` which says `⁅a, b⁆ = a • b`
   (and thus `⁅a, b⁆ = a * b`)
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 abbrev LieRingModule.ofAssociativeModule : LieRingModule A M where
   bracket := (· • ·)
   add_lie := add_smul

@@ -8,7 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Pretopology
 public import Mathlib.Data.Set.Finite.Lattice
 
-/-! # The Finite Pretopology
+/-!
+# The Finite Pretopology
 
 In this file we define the finite pretopology on a category, which consists of presieves that
 contain only finitely many arrows.

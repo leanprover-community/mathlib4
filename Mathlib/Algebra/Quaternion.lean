@@ -58,9 +58,11 @@ quaternion
 
 open Module
 
-/-- Quaternion algebra over a type with fixed coefficients where $i^2 = a + bi$ and $j^2 = c$,
+/--
+Quaternion algebra over a type with fixed coefficients where $i^2 = a + bi$ and $j^2 = c$,
 denoted as `ℍ[R,a,b]`.
-Implemented as a structure with four fields: `re`, `imI`, `imJ`, and `imK`. -/
+Implemented as a structure with four fields: `re`, `imI`, `imJ`, and `imK`.
+-/
 @[ext]
 structure QuaternionAlgebra (R : Type*) (a b c : R) where
   /-- Real part of a quaternion. -/

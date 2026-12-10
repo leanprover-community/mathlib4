@@ -191,10 +191,12 @@ lemma ext_of_integral_prod_mul_prod_boundedContinuousFunction
           (∏ j, (g j).compContinuous ⟨Function.eval j ∘ Prod.snd, by fun_prop⟩))).ne
     simp
 
-/-- The product of two finite measures `μ` and `ν` is the only finite measure `ξ` such that
+/--
+The product of two finite measures `μ` and `ν` is the only finite measure `ξ` such that
 for all families of real bounded continuous functions `f` and `g` we have
 `∫ p, (Π i, f i (p.1 i)) * (Π j, g j (p.2 j)) ∂ξ =
-(∫ x, Π i, f i (x i) ∂μ) * (∫ y, Π j, g j (y j) ∂ν)`. -/
+(∫ x, Π i, f i (x i) ∂μ) * (∫ y, Π j, g j (y j) ∂ν)`.
+-/
 lemma eq_prod_of_integral_prod_mul_prod_boundedContinuousFunction {μ : Measure (Π i, X i)}
     {ν : Measure (Π j, Y j)} {ξ : Measure ((Π i, X i) × (Π j, Y j))}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFiniteMeasure ξ]

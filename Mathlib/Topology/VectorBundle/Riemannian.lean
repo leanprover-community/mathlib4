@@ -9,7 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 
-/-! # Riemannian vector bundles
+/-!
+# Riemannian vector bundles
 
 Given a real vector bundle over a topological space whose fibers are all endowed with an inner
 product, we say that this bundle is Riemannian if the inner product depends continuously on the
@@ -57,7 +58,8 @@ variable (F E) in
 /-- Consider a real vector bundle in which each fiber is endowed with an inner product.
 We say that the bundle is *Riemannian* if the inner product depends continuously on the base point.
 This assumption is spelled `IsContinuousRiemannianBundle F E` where `F` is the model fiber,
-and `E : B → Type*` is the bundle. -/
+and `E : B → Type*` is the bundle.
+-/
 class IsContinuousRiemannianBundle : Prop where
   /-- There exists a bilinear form, depending continuously on the basepoint and defining the
   inner product in the fibers. This is expressed as an existence statement so that it is Prop-valued
@@ -401,7 +403,8 @@ instance defined on it, otherwise this will create a second non-defeq norm insta
   definite v h := by contrapose! h; exact (g.pos b v h).ne'
 
 variable (E) in
-/-- Class used to create an inner product structure space on the fibers of a fiber bundle, without
+/--
+Class used to create an inner product structure space on the fibers of a fiber bundle, without
 creating diamonds. Use as follows:
 
 * `instance : RiemannianBundle E := ⟨g⟩` where `g : RiemannianMetric E` registers the inner product

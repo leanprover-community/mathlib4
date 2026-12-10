@@ -60,13 +60,15 @@ variable {R : Type*} [CommRing R]
 
 namespace Submodule
 
-/-- An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
+/--
+An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
 `R`-linearly independent subset of `M` is `A`-linearly independent. If `A` is a domain, this is
 equivalent to the `R`-rank of `M` being equal to the `A`-rank of its `A`-span, see
 `Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank`.
 
 Note: for `R = ℤ` and `A` a normed field there is also `IsZLattice`, the analogue of
-`Submodule.IsFullLattice` with discreteness in place of the two conditions here. -/
+`Submodule.IsFullLattice` with discreteness in place of the two conditions here.
+-/
 @[mk_iff]
 class IsLattice (A : Type*) [CommRing A] [Algebra R A] {V : Type*} [AddCommGroup V]
     [Module R V] [Module A V] [IsScalarTower R A V] (M : Submodule R V) : Prop where

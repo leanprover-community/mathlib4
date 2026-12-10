@@ -70,7 +70,8 @@ open scoped Topology NNReal
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
+/--
+The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
 function that maps the finite sequence of the intervals to the total length of the intervals.
 Details:
 1. Technically the filter is on `ℕ × (ℕ → X × X)`. A finite sequence `uIoc (a i) (b i)`, `i < n`
@@ -155,7 +156,8 @@ if the function which (intuitively) maps `uIoc (a i) (b i)`, `i < n` to
 to `disjWithin a b`. This is equivalent to the traditional `ε`-`δ` definition: for any `ε > 0`,
 there is `δ > 0` such that for any finite disjoint collection of intervals `uIoc (a i) (b i)` for
 `i < n` where `a i`, `b i` are all in `uIcc a b` for `i < n`, if
-`∑ i ∈ range n, dist (a i) (b i) < δ`, then `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`. -/
+`∑ i ∈ range n, dist (a i) (b i) < δ`, then `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`.
+-/
 def _root_.AbsolutelyContinuousOnInterval (f : ℝ → X) (a b : ℝ) :=
   Tendsto (fun E ↦ ∑ i ∈ Finset.range E.1, dist (f (E.2 i).1) (f (E.2 i).2))
     (totalLengthFilter ⊓ 𝓟 (disjWithin a b)) (𝓝 0)
@@ -164,7 +166,8 @@ def _root_.AbsolutelyContinuousOnInterval (f : ℝ → X) (a b : ℝ) :=
 *absolutely continuous* on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such that for
 any finite disjoint collection of intervals `uIoc (a i) (b i)` for `i < n` where `a i`, `b i` are
 all in `uIcc a b` for `i < n`, if `∑ i ∈ range n, dist (a i) (b i) < δ`, then
-`∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`. -/
+`∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`.
+-/
 theorem _root_.absolutelyContinuousOnInterval_iff (f : ℝ → X) (a b : ℝ) :
     AbsolutelyContinuousOnInterval f a b ↔
     ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ E, E ∈ disjWithin a b →

@@ -76,7 +76,8 @@ def warnIfImplicitIllTyped (ref : Syntax) (declName : Name) (declType : Expr) : 
       `.implicit` transparency; consider marking some of the following as \
       `@[implicit_reducible]`:{indentD bullets}"
 
-/-- A helper function for constructing a related declaration from an existing one.
+/--
+A helper function for constructing a related declaration from an existing one.
 
 This is currently used by the attributes `reassoc` and `elementwise`,
 and has been factored out to avoid code duplication.

@@ -12,7 +12,8 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.Mul
 
-/-! # Properties of continuously polynomial functions
+/-!
+# Properties of continuously polynomial functions
 
 We expand the API around continuously polynomial functions. Notably, we show that this class is
 stable under the usual operations (addition, subtraction, negation).

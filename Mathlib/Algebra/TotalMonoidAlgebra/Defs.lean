@@ -10,7 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
-/-! # Total Monoid Algebras
+/-!
+# Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
 finiteness condition on the support of the elements. In the literature,
@@ -351,7 +352,8 @@ end One
 
 section Mul
 
-/-! ### The multiplication in a total monoid algebra.
+/-!
+### The multiplication in a total monoid algebra.
 
 Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
 elements with infinite support. Consequently, to ensure that the convolution product is

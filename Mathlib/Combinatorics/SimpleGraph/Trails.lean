@@ -58,7 +58,8 @@ theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
 `p` that visits every edge exactly once.  The lemma `IsEulerian.isTrail` shows
 that these are trails.
 
-Combine with `p.IsCircuit` to get an Eulerian circuit (also known as an "Eulerian cycle"). -/
+Combine with `p.IsCircuit` to get an Eulerian circuit (also known as an "Eulerian cycle").
+-/
 def IsEulerian (p : G.Walk u v) : Prop :=
   ∀ e, e ∈ G.edgeSet → p.edges.count e = 1
 

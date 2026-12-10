@@ -9,7 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
-/-! # C⋆-algebras of continuous functions
+/-!
+# C⋆-algebras of continuous functions
 
 We place these here because, for reasons related to the import hierarchy, they cannot be placed in
 earlier files.

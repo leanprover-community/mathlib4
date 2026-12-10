@@ -333,9 +333,11 @@ theorem type_mono [LinearOrder α] [WellFoundedLT α] {s t : Set α} (h : s ⊆ 
 
 /-! ### Enumerating elements in a well-order with ordinals -/
 
-/-- The order type of an element inside a well order.
+/--
+The order type of an element inside a well order.
 
-This is registered as a principal segment embedding into the ordinals, with top `type r`. -/
+This is registered as a principal segment embedding into the ordinals, with top `type r`.
+-/
 def typein (r : α → α → Prop) [IsWellOrder α r] : @PrincipalSeg α Ordinal.{u} r (· < ·) := by
   refine ⟨RelEmbedding.ofMonotone (fun a ↦ type (Subrel r (r · a))) fun a b ha ↦
     ((PrincipalSeg.ofElement r a).codRestrict {x | r x b} ?_ ?_).ordinal_type_lt, type r,
@@ -645,7 +647,8 @@ theorem type_lt_Iio (o : Ordinal.{u}) : typeLT (Iio o) = lift.{u + 1} o := by si
 
 /-! ### A small type with a given order type -/
 
-/-- A "canonical" type order-isomorphic to the ordinal `o`, living in the same universe. It is
+/--
+A "canonical" type order-isomorphic to the ordinal `o`, living in the same universe. It is
 defined as `Shrink (Iio o)`, which shrinks `Iio o : Type (u + 1)` down to `Type u` through the
 axiom of choice; in particular, it has no useful def-eqs.
 

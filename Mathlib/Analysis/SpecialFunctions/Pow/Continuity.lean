@@ -283,7 +283,8 @@ end
 
 end RpowLimits
 
-/-! ## Continuity results for `cpow`, part II
+/-!
+## Continuity results for `cpow`, part II
 
 These results involve relating real and complex powers, so cannot be done higher up.
 -/

@@ -294,7 +294,8 @@ private lemma mulHeight_constantCoeff_le_mulHeightBound {p : ι' → MvPolynomia
 variable [Finite ι]
 
 open Real Finsupp Multiset in
-/-- Let `K` be a field with an admissible family of absolute values (giving rise
+/--
+Let `K` be a field with an admissible family of absolute values (giving rise
 to a multiplicative height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,
@@ -366,7 +367,8 @@ theorem mulHeight_eval_le' {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i
   ⟨_, by positivity, mulHeight_eval_le hp⟩
 
 open Real in
-/-- Let `K` be a field with an admissible family of absolute values (giving rise
+/--
+Let `K` be a field with an admissible family of absolute values (giving rise
 to a logarithmic height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,
@@ -436,7 +438,8 @@ variable [AdmissibleAbsValues K] [Finite ι]
 
 open AdmissibleAbsValues
 
-/-- If
+/--
+If
 * `p : ι' → MvPolynomial ι K` is a family of polynomials (which in practice will be homogeneous
   of the same degree `N`),
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,
@@ -468,7 +471,8 @@ theorem mulHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
   grw [H, mulHeight_eval_le hq x]
   exact Eq.le (by ring)
 
-/-- If
+/--
+If
 * `p : ι' → MvPolynomial ι K` is a family of polynomials (which in practice will be homogeneous
   of the same degree `N`),
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,
@@ -491,7 +495,8 @@ theorem mulHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
   exact ⟨_, by positivity, mulHeight_eval_ge hq⟩
 
 open Real in
-/-- If
+/--
+If
 * `p : ι' → MvPolynomial ι K` is a family of polynomials (which in practice will be homogeneous
   of the same degree `N`),
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,
@@ -514,7 +519,8 @@ theorem logHeight_eval_ge {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
   pull (disch := first | assumption | positivity) log
   exact (log_le_log <| by positivity) <| mulHeight_eval_ge hq p h
 
-/-- If
+/--
+If
 * `p : ι' → MvPolynomial ι K` is a family of polynomials (which in practice will be homogeneous
   of the same degree `N`),
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,

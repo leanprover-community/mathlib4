@@ -69,7 +69,8 @@ lemma IsCover.union (hs : IsCover U s N₁) (ht : IsCover U t N₂) : IsCover U 
   | _x, .inl hx => let ⟨y, hy, hxy⟩ := hs hx; ⟨y, .inl hy, hxy⟩
   | _x, .inr hx => let ⟨y, hy, hxy⟩ := ht hx; ⟨y, .inr hy, hxy⟩
 
-/-- A maximal `U`-separated subset of a set `s` is a `U`-cover of `s`.
+/--
+A maximal `U`-separated subset of a set `s` is a `U`-cover of `s`.
 
 [R. Vershynin, *High Dimensional Probability*][vershynin2018high], 4.2.6. -/
 lemma IsCover.of_maximal_isSeparated [U.IsRefl] [U.IsSymm]

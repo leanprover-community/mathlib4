@@ -337,9 +337,11 @@ pullbacks. Given `F : WalkingCospan ⥤ C`, which is really the same as
 get a cone on `F`.
 
 If you're thinking about using this, have a look at `hasPullbacks_of_hasLimit_cospan`,
-which you may find to be an easier way of achieving your goal. -/
+which you may find to be an easier way of achieving your goal.
+-/
 @[to_dual (attr := simps)
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 pushout. Given `F : WalkingSpan ⥤ C`, which is really the same as
 `span (F.map fst) (F.map snd)`, and a pushout cocone on `F.map fst` and `F.map snd`,
 we get a cocone on `F`.

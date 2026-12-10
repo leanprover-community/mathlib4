@@ -53,8 +53,10 @@ theorem expSeries_even_of_imaginary {q : Quaternion ℝ} (hq : q.re = 0) (n : �
     norm_cast
     ring_nf
 
-/-- The odd terms of `expSeries` are real, and correspond to the series for
-$\frac{q}{‖q‖} \sin ‖q‖$. -/
+/--
+The odd terms of `expSeries` are real, and correspond to the series for
+$\frac{q}{‖q‖} \sin ‖q‖$.
+-/
 theorem expSeries_odd_of_imaginary {q : Quaternion ℝ} (hq : q.re = 0) (n : ℕ) :
     expSeries ℝ (Quaternion ℝ) (2 * n + 1) (fun _ => q) =
       (((-1 : ℝ) ^ n * ‖q‖ ^ (2 * n + 1) / (2 * n + 1)!) / ‖q‖) • q := by

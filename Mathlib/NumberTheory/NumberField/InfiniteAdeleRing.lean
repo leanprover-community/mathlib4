@@ -45,7 +45,8 @@ namespace NumberField
 
 open InfinitePlace AbsoluteValue.Completion InfinitePlace.Completion IsDedekindDomain
 
-/-! ## The infinite adele ring
+/-!
+## The infinite adele ring
 
 The infinite adele ring is the finite product of completions of a number field over its
 infinite places. See `NumberField.InfinitePlace` for the definition of an infinite place and

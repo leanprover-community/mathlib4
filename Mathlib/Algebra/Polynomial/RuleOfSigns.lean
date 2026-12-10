@@ -237,7 +237,8 @@ private lemma exists_cons_of_leadingCoeff_pos (η) (h₁ : 0 < leadingCoeff P) (
       grind [coeff_X_sub_C_mul, nextCoeff_of_natDegree_pos, leadingCoeff]
   · rw [h_cons, leadingCoeff_mul, leadingCoeff_X_sub_C, one_mul, h₂]
 
-/-- If a polynomial starts with two positive coefficients, then the sign changes in the product
+/--
+If a polynomial starts with two positive coefficients, then the sign changes in the product
 `(X - η) * P` is at least the sign changes of `(X - η) * P.eraseLead`. This lemma lets us do
 induction on the degree of P when P starts with matching coefficient signs. Of course this is
 also true when the first two coefficients of P are *negative*, but we just prove the case where

@@ -9,7 +9,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 
-/-! # Conditional expectation
+/-!
+# Conditional expectation
 
 We build the conditional expectation of an integrable function `f` with value in a Banach space
 with respect to a measure `μ` (defined on a measurable space structure `m₀`) and a measurable space
@@ -91,13 +92,15 @@ variable [NormedSpace ℝ E]
 
 open scoped Classical in
 variable (m) in
-/-- Conditional expectation of a function, with notation `μ[f | m]`.
+/--
+Conditional expectation of a function, with notation `μ[f | m]`.
 
 It is defined as 0 if any one of the following conditions is true:
 
 * `m` is not a sub-σ-algebra of `m₀`,
 * `μ` is not σ-finite with respect to `m`,
-* `f` is not integrable. -/
+* `f` is not integrable.
+-/
 @[wikidata Q772232]
 noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then
@@ -336,10 +339,12 @@ theorem condExp_sub (hf : Integrable f μ) (hg : Integrable g μ) (m : Measurabl
   simp_rw [sub_eq_add_neg]
   exact (condExp_add hf hg.neg _).trans (EventuallyEq.rfl.add (condExp_neg ..))
 
-/-- **Tower property of the conditional expectation**.
+/--
+**Tower property of the conditional expectation**.
 
 Taking the `m₂`-conditional expectation then the `m₁`-conditional expectation, where `m₁` is a
-smaller σ-algebra, is the same as taking the `m₁`-conditional expectation directly. -/
+smaller σ-algebra, is the same as taking the `m₁`-conditional expectation directly.
+-/
 theorem condExp_condExp_of_le {m₁ m₂ m₀ : MeasurableSpace α} {μ : Measure α} (hm₁₂ : m₁ ≤ m₂)
     (hm₂ : m₂ ≤ m₀) [SigmaFinite (μ.trim hm₂)] : μ[μ[f | m₂] | m₁] =ᵐ[μ] μ[f | m₁] := by
   by_cases hμm₁ : SigmaFinite (μ.trim (hm₁₂.trans hm₂))

@@ -195,9 +195,11 @@ end CompleteSublattice
 
 namespace CompleteLatticeHom
 
-/-- The range of a `CompleteLatticeHom` is a `CompleteSublattice`.
+/--
+The range of a `CompleteLatticeHom` is a `CompleteSublattice`.
 
-See Note [range copy pattern]. -/
+See Note [range copy pattern].
+-/
 protected def range : CompleteSublattice β :=
   (CompleteSublattice.map f ⊤).copy (range f) image_univ.symm
 

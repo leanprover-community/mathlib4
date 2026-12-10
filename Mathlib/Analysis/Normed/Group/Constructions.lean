@@ -544,7 +544,8 @@ end Pi
 
 namespace MulOpposite
 
-/-- The (additive) norm on the multiplicative opposite is the same as the norm on the original type.
+/--
+The (additive) norm on the multiplicative opposite is the same as the norm on the original type.
 
 Note that we do not provide this more generally as `Norm Eᵐᵒᵖ`, as this is not always a good
 choice of norm in the multiplicative `SeminormedGroup E` case.

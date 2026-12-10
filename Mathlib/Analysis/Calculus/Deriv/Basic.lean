@@ -525,11 +525,13 @@ theorem HasDerivAtFilter.isBigO_sub (h : HasDerivAtFilter f f' L) :
 theorem HasDerivAt.isBigO_sub (h : HasDerivAt f f' x) : (f · - f x) =O[𝓝 x] (· - x) :=
   h.hasFDerivAt.isBigO_sub
 
-/-- This theorem holds for any T2 TVS, see `isClosedEmbedding_smul_left`,
+/--
+This theorem holds for any T2 TVS, see `isClosedEmbedding_smul_left`,
 but this would require more imports.
 
 The proof for a TVS is more complicated, and we wouldn't benefit from that form here,
-so we prove a weaker version as a private lemma instead. -/
+so we prove a weaker version as a private lemma instead.
+-/
 private lemma isInducing_toSpanSingleton (hf' : f' ≠ 0) :
     Topology.IsInducing (toSpanSingleton 𝕜 f') := by
   refine AntilipschitzWith.isInducing (K := ‖f'‖₊⁻¹) ?_ (map_continuous _)
@@ -595,7 +597,8 @@ theorem Filter.EventuallyEq.hasDerivWithinAt_iff_of_mem (h₁ : f₁ =ᶠ[𝓝[s
   ⟨fun h' ↦ h'.congr_of_eventuallyEq_of_mem h₁.symm hx,
   fun h' ↦ h'.congr_of_eventuallyEq_of_mem h₁ hx⟩
 
-/-- If `f` has derivative `f'` in the strict sense and `f x' = f₁ x'` near `x`,
+/--
+If `f` has derivative `f'` in the strict sense and `f x' = f₁ x'` near `x`,
 then `f₁` has the same derivative in the strict sense.
 
 Note that this lemma assumes `f =ᶠ[𝓝 x] f₁`, while other lemmas in this file assume `f₁ =ᶠ[𝓝 x] f`.

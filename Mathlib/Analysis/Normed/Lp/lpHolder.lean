@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 
 import Mathlib.Tactic.Positivity.Finset
 
-/-! # Hölder's inequality for `lp` spaces
+/-!
+# Hölder's inequality for `lp` spaces
 
 This file proves Hölder's inequality for `lp` spaces. We follow the established pattern for
 Hölder's inequality for `MeasureTheory.Lp` of generalizing multiplication to any continuous bilinear

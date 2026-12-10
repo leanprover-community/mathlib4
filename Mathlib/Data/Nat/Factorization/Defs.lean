@@ -318,11 +318,13 @@ theorem factorization_mul_of_coprime {a b : ℕ} (hab : Coprime a b) :
 
 /-! ### Generalisation of the "even part" and "odd part" of a natural number -/
 
-/-- We introduce the notations `ordProj[p] n` for the largest power of the prime `p` that
+/--
+We introduce the notations `ordProj[p] n` for the largest power of the prime `p` that
 divides `n` and `ordCompl[p] n` for the complementary part. The `ord` naming comes from
 the $p$-adic order/valuation of a number, and `proj` and `compl` are for the projection and
 complementary projection. The term `n.factorization p` is the $p$-adic order itself.
-For example, `ordProj[2] n` is the even part of `n` and `ordCompl[2] n` is the odd part. -/
+For example, `ordProj[2] n` is the even part of `n` and `ordCompl[2] n` is the odd part.
+-/
 notation "ordProj[" p "] " n:arg => p ^ Nat.factorization n p
 
 @[inherit_doc «termOrdProj[_]_»]
@@ -351,7 +353,8 @@ def factorizationLCMLeft (a b : ℕ) : ℕ :=
   (Nat.lcm a b).factorization.prod fun p n ↦
     if b.factorization p ≤ a.factorization p then p ^ n else 1
 
-/-- If `a = ∏ pᵢ ^ nᵢ` and `b = ∏ pᵢ ^ mᵢ`, then `factorizationLCMRight = ∏ pᵢ ^ kᵢ`, where
+/--
+If `a = ∏ pᵢ ^ nᵢ` and `b = ∏ pᵢ ^ mᵢ`, then `factorizationLCMRight = ∏ pᵢ ^ kᵢ`, where
 `kᵢ = mᵢ` if `nᵢ < mᵢ` and `0` otherwise. Note that the product is over the divisors of `lcm a b`,
 so if one of `a` or `b` is `0` then the result is `1`.
 
@@ -359,7 +362,8 @@ Note that `factorizationLCMRight a b` is *not* `factorizationLCMLeft b a`: the d
 that in `factorizationLCMLeft a b` there are the primes whose exponent in `a` is bigger or equal
 than the exponent in `b`, while in `factorizationLCMRight a b` there are the primes whose
 exponent in `b` is strictly bigger than in `a`. For example `factorizationLCMLeft 2 2 = 2`, but
-`factorizationLCMRight 2 2 = 1`. -/
+`factorizationLCMRight 2 2 = 1`.
+-/
 def factorizationLCMRight (a b : ℕ) :=
   (Nat.lcm a b).factorization.prod fun p n ↦
     if b.factorization p ≤ a.factorization p then 1 else p ^ n

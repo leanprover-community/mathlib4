@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
-/-! # The homology of a restriction
+/-!
+# The homology of a restriction
 
 Under favourable circumstances, we may relate the
 homology of `K : HomologicalComplex C c'` in degree `j'` and

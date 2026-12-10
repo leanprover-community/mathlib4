@@ -508,8 +508,10 @@ generating π-systems.
 
 section FromMeasurableSpacesToSetsOfSets
 
-/-! ### Conditional independence of σ-algebras implies conditional independence of
-  generating π-systems -/
+/-!
+### Conditional independence of σ-algebras implies conditional independence of
+  generating π-systems
+-/
 
 variable {m' : MeasurableSpace Ω}
   {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
@@ -530,8 +532,10 @@ end FromMeasurableSpacesToSetsOfSets
 
 section FromPiSystemsToMeasurableSpaces
 
-/-! ### Conditional independence of generating π-systems implies conditional independence of
-  σ-algebras -/
+/-!
+### Conditional independence of generating π-systems implies conditional independence of
+  σ-algebras
+-/
 
 variable {m' m₁ m₂ : MeasurableSpace Ω} {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
   {hm' : m' ≤ mΩ} {μ : Measure Ω} [IsFiniteMeasure μ]

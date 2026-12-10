@@ -181,7 +181,8 @@ lemma withDensity_one_sub_rnDerivAux (κ η : Kernel α γ) [IsFiniteKernel κ] 
     simp only [ENNReal.ofReal_le_one]
     exact hx
 
-/-- A set of points in `α × γ` related to the absolute continuity / mutual singularity of
+/--
+A set of points in `α × γ` related to the absolute continuity / mutual singularity of
 `κ` and `η`. -/
 def mutuallySingularSet (κ η : Kernel α γ) : Set (α × γ) := {p | 1 ≤ rnDerivAux κ (κ + η) p.1 p.2}
 

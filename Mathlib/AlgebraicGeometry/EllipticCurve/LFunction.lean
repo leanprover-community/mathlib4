@@ -65,7 +65,8 @@ open ArithmeticFunction IsDedekindDomain NumberField
 
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
-/-- The L-function of a Weierstrass curve `W` over a number field `K` as a formal Dirichlet series.
+/--
+The L-function of a Weierstrass curve `W` over a number field `K` as a formal Dirichlet series.
 
 For each prime ideal `p` of the ring of integers of `K` with norm `‖p‖` residue field `κ_p`,
 we define the local polynomial `fₚ(T)` as:

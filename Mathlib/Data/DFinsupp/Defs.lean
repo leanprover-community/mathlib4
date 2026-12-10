@@ -105,7 +105,8 @@ instance : Inhabited (Π₀ i, β i) :=
 theorem zero_apply (i : ι) : (0 : Π₀ i, β i) i = 0 :=
   rfl
 
-/-- The composition of `f : β₁ → β₂` and `g : Π₀ i, β₁ i` is
+/--
+The composition of `f : β₁ → β₂` and `g : Π₀ i, β₁ i` is
   `mapRange f hf g : Π₀ i, β₂ i`, well defined when `f 0 = 0`.
 
 This preserves the structure on `f`, and exists in various bundled forms for when `f` is itself
@@ -792,8 +793,10 @@ theorem mk_sub [∀ i, AddGroup (β i)] {s : Finset ι} {x y : ∀ i : (↑s : S
     mk s (x - y) = mk s x - mk s y :=
   ext fun i => by simp only [sub_apply, mk_apply]; split_ifs <;> [rfl; rw [sub_zero]]
 
-/-- If `s` is a subset of `ι` then `mk_addGroupHom s` is the canonical additive
-group homomorphism from $\prod_{i\in s}\beta_i$ to $\prod_{\mathtt{i : \iota}}\beta_i$. -/
+/--
+If `s` is a subset of `ι` then `mk_addGroupHom s` is the canonical additive
+group homomorphism from $\prod_{i\in s}\beta_i$ to $\prod_{\mathtt{i : \iota}}\beta_i$.
+-/
 def mkAddGroupHom [∀ i, AddGroup (β i)] (s : Finset ι) :
     (∀ i : (s : Set ι), β ↑i) →+ Π₀ i : ι, β i where
   toFun := mk s
@@ -1198,7 +1201,8 @@ theorem equivProdDFinsupp_add [∀ i, AddZeroClass (α i)] (f g : Π₀ i, α i)
 
 end Equiv
 
-/-! ### Bundled versions of `DFinsupp.mapRange`
+/-!
+### Bundled versions of `DFinsupp.mapRange`
 
 The names should match the equivalent bundled `Finsupp.mapRange` definitions.
 -/

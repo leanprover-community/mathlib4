@@ -149,7 +149,8 @@ lemma eAdj_comm (e f) : H.EAdj e f ↔ H.EAdj f e := ⟨.symm, .symm⟩
 
 /-- The *image* of a hypergraph `H : Hypergraph α` under a function `f : α → β` is the hypergraph
 `Hᶠ : Hypergraph β` where the vertex set of `Hᶠ` is the image of `V(H)` under `f` and the edge set
-of `Hᶠ` is the set of images of the edges (subsets of vertices) in `E(H)`. -/
+of `Hᶠ` is the set of images of the edges (subsets of vertices) in `E(H)`.
+-/
 @[simps, expose]
 protected def image (H : Hypergraph α) (f : α → β) : Hypergraph β where
   vertexSet := V(H).image f

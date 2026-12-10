@@ -104,7 +104,8 @@ attribute [grind =] vcomp_app
 
 end
 
-/-- The diagram
+/--
+The diagram
 ```
     F(f)      F(g)      F(h)
 F X ----> F Y ----> F U ----> F V

@@ -65,7 +65,8 @@ variable (R : ι → Type*) (A : (i : ι) → Set (R i))
 ## Definition and elementary maps
 -/
 
-/-- The **restricted product** of a family `R : ι → Type*` of types, relative to subsets
+/--
+The **restricted product** of a family `R : ι → Type*` of types, relative to subsets
 `A : (i : ι) → Set (R i)` and the filter `𝓕 : Filter ι`, is the set of all `x : Π i, R i`
 such that the set `{j | x j ∈ A j}` belongs to `𝓕`. We denote it by `Πʳ i, [R i, A i]_[𝓕]`.
 

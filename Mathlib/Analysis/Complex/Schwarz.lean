@@ -261,7 +261,8 @@ theorem norm_deriv_le_one_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R)
     (h_maps : MapsTo f (ball c R) (closedBall (f c) R)) (h₀ : 0 < R) : ‖deriv f c‖ ≤ 1 :=
   (norm_deriv_le_div_of_mapsTo_ball hd h_maps h₀).trans_eq (div_self h₀.ne')
 
-/-- Two cases of the **Schwarz Lemma** (derivative and distance), merged together.
+/--
+Two cases of the **Schwarz Lemma** (derivative and distance), merged together.
 
 If `f : ℂ → E` is a complex analytic function on an open ball `ball c R₁`
 hat sends it to a closed ball `closedBall (f c) R₂`, then the norm of `dslope f c z`,
@@ -278,7 +279,8 @@ theorem norm_dslope_le_div_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R
     · exact dist_le_div_mul_dist_of_mapsTo_ball hd h_maps hz
     · simpa
 
-/-- Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
+/--
+Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
 if `‖dslope f c z₀‖ = R₂ / R₁` holds at a point in the ball
 then the map `f` is affine with slope `dslope f c z₀`.
 
@@ -321,7 +323,8 @@ theorem affine_of_mapsTo_ball_of_norm_dslope_eq_div [StrictConvexSpace ℝ E]
     simp only [heq, SameRay.rfl.norm_add, heq_add]
   simp [← this]
 
-/-- Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
+/--
+Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
 if there exists a point `z₀` in the ball such that `‖dslope f c z₀‖ = R₂ / R₁`,
 then the map `f` is affine with the absolute value of the slope equal to `R₂ / R₁`.
 

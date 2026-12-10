@@ -11,7 +11,8 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Congruence.Hom
 import Mathlib.RingTheory.FiniteType
 
-/-! # Polynomial laws on modules
+/-!
+# Polynomial laws on modules
 
 Let `M` and `N` be a modules over a commutative ring `R`.
 A polynomial law `f : PolynomialLaw R M N`, with notation `f : M →ₚₗₗ[R] N`,

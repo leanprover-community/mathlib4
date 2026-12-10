@@ -8,7 +8,8 @@ module
 public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.Sums.Basic
 
-/-! # Sums and products of discrete categories.
+/-!
+# Sums and products of discrete categories.
 
 This file shows that binary products and binary sums of discrete categories
 are also discrete, both in the form of explicit equivalences and through the

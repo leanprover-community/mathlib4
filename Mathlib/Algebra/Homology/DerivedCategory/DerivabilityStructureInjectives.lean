@@ -222,7 +222,8 @@ instance :
 
 namespace isRightDerivabilityStructure
 
-/-! The following private definitions are used to deduce that
+/-!
+The following private definitions are used to deduce that
 `HomotopyCategory.Plus.localizerMorphism` is a right derivability structure
 from the fact that `CochainComplex.Plus.localizerMorphism` is.
 

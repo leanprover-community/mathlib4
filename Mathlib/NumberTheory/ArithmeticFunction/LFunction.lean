@@ -252,7 +252,8 @@ private theorem tendsto_iff
   simp [this.tendsto_nhds_iff, tendsto_pi_nhds]
 
 /-- The uniform space structure on arithmetic functions is complete.
-See `tendsTo_eulerProduct_of_tendsTo` for the outward facing `eulerProduct` API. -/
+See `tendsTo_eulerProduct_of_tendsTo` for the outward facing `eulerProduct` API.
+-/
 local instance : CompleteSpace (ArithmeticFunction R) := by
   let : UniformSpace R := ⊥
   apply IsUniformInducing.completeSpace ⟨rfl⟩
