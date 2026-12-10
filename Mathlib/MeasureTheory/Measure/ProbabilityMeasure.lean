@@ -67,7 +67,7 @@ composition `ENNReal.toNNReal` and the coercion to function of `MeasureTheory.Me
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* [Billingsley, _Convergence of probability measures_][billingsley1999]
 
 ## Tags
 

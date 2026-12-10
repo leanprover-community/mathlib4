@@ -18,7 +18,7 @@ The logarithmic counting function of a meromorphic function `f` is a logarithmic
 measure of the number of times the function `f` takes a given value `a` within the disk `∣z∣ ≤ r`,
 taking multiplicities into account.
 
-See Section VI.1 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] or Section 1.1 of
+See Section VI.1 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
 [Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
 Approximation*][MR3156076] for a detailed discussion.
 

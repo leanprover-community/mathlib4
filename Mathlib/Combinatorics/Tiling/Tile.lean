@@ -54,8 +54,8 @@ be used with the theory here.
 
 ## References
 
-* [Branko Grünbaum and G. C. Shephard, *Tilings and Patterns*][GrunbaumShephard1987]
-* [Chaim Goodman-Strauss, *Open Questions in Tiling*][GoodmanStrauss2000]
+* [Branko Grünbaum and G. C. Shephard, _Tilings and Patterns_][GrunbaumShephard1987]
+* [Chaim Goodman-Strauss, _Open Questions in Tiling_][GoodmanStrauss2000]
 * [Rachel Greenfeld and Terence Tao, *A counterexample to the periodic tiling
   conjecture*][GreenfeldTao2024]
 -/

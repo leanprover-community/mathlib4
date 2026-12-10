@@ -50,7 +50,7 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
   modules*][Roby-1963]
-* [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
+* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
 
 ## TODO
 

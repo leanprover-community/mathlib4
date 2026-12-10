@@ -21,9 +21,9 @@ The theorem that all nonzero fractional ideals are invertible in a Dedekind doma
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* [D. Marcus, _Number Fields_][marcus1977number]
+* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
+* [J. Neukirch, _Algebraic Number Theory_][Neukirch1992]
 
 ## Tags
 

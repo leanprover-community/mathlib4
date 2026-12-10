@@ -37,8 +37,8 @@ directed graph, where
   of the arrow into the target (this does not apply well to all tactics, but it does apply to
   a large number of them).
 
-With this in mind, a tactic like `rw [lemma]` takes a *very specific* input and return a
-*very predictable* output.
+With this in mind, a tactic like `rw [lemma]` takes a _very specific_ input and return a
+_very predictable_ output.
 Such a tactic is "rigid". Any tactic is rigid, unless it is in `flexible` or `stoppers`.
 Conversely, a tactic like `simp` acts on a wide variety of inputs and returns an output that
 is possibly unpredictable: if later modifications adds a `simp`-lemma or some internals of
@@ -48,7 +48,7 @@ Let's go back to the graph picture above.
 
 * ✅️ [`rigid` --> `flexible`]
   A sequence `rw [lemma]; simp` is unlikely to break, since `rw [lemma]` produces the same output
-  unless some *really major* change happens!
+  unless some _really major_ change happens!
 * ❌️ [`flexible` --> `rigid`]
   A sequence `simp; rw [lemma]` is instead more likely to break, since the goal after `simp` is
   subject to change by even a small, likely, modification of the `simp` set.
@@ -293,7 +293,7 @@ def Stained.toFMVarId (mv : MVarId) (lctx: LocalContext) : Stained → Array (FV
 /-- `SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
 because we do not want the linter to spend time on them.
 The nodes that they contain will be visited by the linter anyway.
-The nodes that *follow* them, though, will *not* be visited by the linter.
+The nodes that _follow_ them, though, will _not_ be visited by the linter.
 -/
 def stoppers : Std.HashSet Name :=
   { -- "properly stopper tactics": the effect of these tactics is to return a normal form

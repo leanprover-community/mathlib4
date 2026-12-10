@@ -10,8 +10,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 /-!
 # Order continuity
 
-We say that a function is *left order continuous* if it sends all least upper bounds
-to least upper bounds. The order dual notion is called *right order continuity*.
+We say that a function is _left order continuous_ if it sends all least upper bounds
+to least upper bounds. The order dual notion is called _right order continuity_.
 
 For monotone functions `ℝ → ℝ` these notions correspond to the usual left and right continuity.
 

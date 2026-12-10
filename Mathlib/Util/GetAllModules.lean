@@ -45,7 +45,7 @@ def getAllFiles (git : Bool) (dir : System.FilePath) : IO (Array System.FilePath
   -- This check is helpful in case the `git` option is on and a local file has been removed.
   allModules.filterM fun modPath => modPath.pathExists
 
-/-- Like `getAllFiles`, but return an array of *module* names instead,
+/-- Like `getAllFiles`, but return an array of _module_ names instead,
 i.e. names of the form `Mathlib.Algebra.Algebra.Basic`. The resulting array is sorted
 alphabetically.
 

@@ -24,7 +24,7 @@ Compare with `Equiv.Perm.isCoatom_stabilizer` for the case of the permutation gr
     of `alternatingGroup α` on finite combinations of `α`.
 
   * Formalize the other cases of the classification.
-    The next one should be the *imprimitive case*.
+    The next one should be the _imprimitive case_.
 
 ## References
 

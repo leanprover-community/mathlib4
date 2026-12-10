@@ -30,7 +30,7 @@ public import Mathlib.GroupTheory.Finiteness
 
 ## References
 
-* [D. F. Holt, S. Rees, C. E. Röver, *Groups, Languages and Automata*][HoltReesRover2017], §1
+* [D. F. Holt, S. Rees, C. E. Röver, _Groups, Languages and Automata_][HoltReesRover2017], §1
 
 ## Tags
 

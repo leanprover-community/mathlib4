@@ -39,7 +39,7 @@ universe w w' v u
 
 namespace CategoryTheory
 
-/-- A precoverage is a collection of *covering* presieves on every object `X : C`.
+/-- A precoverage is a collection of _covering_ presieves on every object `X : C`.
 See `CategoryTheory.Coverage` and `CategoryTheory.Pretopology` for common extensions of this. -/
 @[ext]
 structure Precoverage (C : Type*) [Category* C] where

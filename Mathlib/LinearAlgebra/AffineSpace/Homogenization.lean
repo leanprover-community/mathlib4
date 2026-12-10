@@ -38,7 +38,7 @@ Note that the homogenization is isomorphic to `V × R`, where `V` is the vector 
 
 * [J. Gallier, *Geometric Methods and Applications for Computer Science and
   Engineering*][Gallier2011GeometricMethods]
-* [X. Gràcia, R. Martín, *Vector Hulls of Affine Spaces and Affine Bundles*][Gracia2008]
+* [X. Gràcia, R. Martín, _Vector Hulls of Affine Spaces and Affine Bundles_][Gracia2008]
 -/
 
 public noncomputable section

@@ -130,7 +130,7 @@ end
 
 /-- An adjunction between functors induces an adjunction between the
 corresponding left/right derived functors, when these derived
-functors are *absolute*, i.e. they remain derived functors
+functors are _absolute_, i.e. they remain derived functors
 after the post-composition with any functor.
 
 (One actually only needs that `G' ⋙ F'` is the left derived functor of

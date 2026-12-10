@@ -965,7 +965,7 @@ theorem ContinuousOn.image_Iio_of_strictAntiOn (hf : ContinuousOn f (Iic a))
 /-!
 ### Order-agnostic images under continuous strictly monotone maps
 
-If `f` is *globally* continuous and strictly monotone, each interval maps to the interval of its
+If `f` is _globally_ continuous and strictly monotone, each interval maps to the interval of its
 endpoint images with no `a ≤ b` hypothesis: when `a > b`, both sides are empty (since `f a > f b`).
 -/
 

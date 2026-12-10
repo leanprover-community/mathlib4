@@ -63,7 +63,7 @@ The proof of von Staudt-Clausen's theorem follows Rado's JLMS 1934 paper
 ## References
 
 * https://en.wikipedia.org/wiki/Bernoulli_number
-* [R. Rado, *A New Proof of a Theorem of v. Staudt*][Rado1934]
+* [R. Rado, _A New Proof of a Theorem of v. Staudt_][Rado1934]
 -/
 
 @[expose] public section

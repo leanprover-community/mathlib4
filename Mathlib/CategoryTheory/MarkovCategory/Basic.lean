@@ -31,7 +31,7 @@ morphism, a distinguishing feature of Markov categories in categorical probabili
 
 ## References
 
-* [Cho and Jacobs, *Disintegration and Bayesian inversion via string diagrams*][cho_jacobs_2019]
+* [Cho and Jacobs, _Disintegration and Bayesian inversion via string diagrams_][cho_jacobs_2019]
 * [Fritz, *A synthetic approach to Markov kernels, conditional independence
   and theorems on sufficient statistics*][fritz2020]
 
