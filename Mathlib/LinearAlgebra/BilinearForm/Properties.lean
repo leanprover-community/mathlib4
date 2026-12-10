@@ -21,9 +21,10 @@ Given any term `B` of type `BilinForm`, due to a coercion, can use
 the notation `B x y` to refer to the function field, i.e. `B x y = B.bilin x y`.
 
 In this file we use the following type variables:
-- `M`, `M'`, ... are modules over the commutative semiring `R`,
-- `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
-- `V`, ... is a vector space over the field `K`.
+
+* `M`, `M'`, ... are modules over the commutative semiring `R`,
+* `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
+* `V`, ... is a vector space over the field `K`.
 
 ## References
 
@@ -35,7 +36,6 @@ Bilinear form,
 -/
 
 @[expose] public section
-
 
 open LinearMap (BilinForm)
 open Module
@@ -53,7 +53,6 @@ namespace LinearMap
 namespace BilinForm
 
 /-! ### Reflexivity, symmetry, and alternativity -/
-
 
 /-- The proposition that a bilinear form is reflexive -/
 def IsRefl (B : BilinForm R M) : Prop := LinearMap.IsRefl B
@@ -271,7 +270,6 @@ theorem isAlt_neg {B : BilinForm R₁ M₁} : (-B).IsAlt ↔ B.IsAlt :=
 end BilinForm
 
 namespace BilinForm
-
 
 -- Note: This originally involved only left-separating, and was changed (January 2026, PR #34110)
 -- to be symmetric to match `LinearMap.Nondegenerate`. See discussion at this Zulip thread:

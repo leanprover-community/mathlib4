@@ -16,9 +16,9 @@ namely a Noetherian integral domain where the localization at every nonzero prim
 
 ## Main results
 
-- `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` shows that
+* `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` shows that
   `IsDedekindDomain` implies the localization at each nonzero prime ideal is a DVR.
-- `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` proves the equivalence of
+* `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` proves the equivalence of
   the two notions of Dedekind domain
 
 ## Implementation notes
@@ -46,7 +46,8 @@ open scoped nonZeroDivisors Polynomial
 
 public section
 
-/-- Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
+/--
+Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
 
 Note that the same proof can/should be generalized to preserving any Krull dimension,
 once we have a suitable definition.

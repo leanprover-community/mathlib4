@@ -59,13 +59,15 @@ lemma baseOf_pairwise_pairing_le_zero [CharZero R] [IsDomain R] [P.IsCrystallogr
   contrapose! this
   exact P.root_sub_root_mem_of_pairingIn_pos this hne
 
-/-- This lemma is usually established for root systems with coefficients `R` equal to `ℚ` or `ℝ`, in
+/--
+This lemma is usually established for root systems with coefficients `R` equal to `ℚ` or `ℝ`, in
 which case one may take `S = R`. However our statement allows for more general coefficients such as
 `R = ℂ` and `S = ℚ`.
 
 This lemma is mostly a stepping stone en route to `RootPairing.linearIndepOn_root_baseOf` (where
 linear independence is established over `R` rather than just `S`) except that this version does not
-make the field assumption and so covers the case `S = R = ℤ` which the latter does not. -/
+make the field assumption and so covers the case `S = R = ℤ` which the latter does not.
+-/
 lemma linearIndepOn_root_baseOf' [IsDomain R] {S : Type*}
     [LinearOrder S] [CommRing S] [IsStrictOrderedRing S] [Algebra S R] [FaithfulSMul S R]
     [Module S M] [IsScalarTower S R M] [Module S N] [IsScalarTower S R N]

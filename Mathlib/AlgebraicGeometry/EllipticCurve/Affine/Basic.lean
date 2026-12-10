@@ -141,9 +141,11 @@ lemma evalEval_polynomial_zero : W'.polynomial.evalEval 0 0 = -W'.a₆ := by
   simp only [evalEval_polynomial, zero_add, zero_sub, mul_zero, zero_pow <| Nat.succ_ne_zero _]
 
 variable (W) in
-/-- The proposition that an affine point `(x, y)` lies in a Weierstrass curve `W`.
+/--
+The proposition that an affine point `(x, y)` lies in a Weierstrass curve `W`.
 
-In other words, it satisfies the Weierstrass equation `W(X, Y) = 0`. -/
+In other words, it satisfies the Weierstrass equation `W(X, Y) = 0`.
+-/
 def Equation (x y : R) : Prop :=
   W'.polynomial.evalEval x y = 0
 
@@ -200,12 +202,14 @@ lemma evalEval_polynomialY_zero : W'.polynomialY.evalEval 0 0 = W'.a₃ := by
   simp only [evalEval_polynomialY, zero_add, mul_zero]
 
 variable (W) in
-/-- The proposition that an affine point `(x, y)` on a Weierstrass curve `W` is nonsingular.
+/--
+The proposition that an affine point `(x, y)` on a Weierstrass curve `W` is nonsingular.
 
 In other words, `W_X(x, y)` and `W_Y(x, y)` generate the unit ideal `R`.
 
 Note that this definition is only mathematically accurate for certain rings `R` whose Picard group
-has trivial 12-torsion, such as a field or a PID. -/
+has trivial 12-torsion, such as a field or a PID.
+-/
 def Nonsingular (x y : R) : Prop :=
   W'.Equation x y ∧ IsCoprime (W'.polynomialX.evalEval x y) (W'.polynomialY.evalEval x y)
 

@@ -38,12 +38,10 @@ This file defines natural or von Neumann bounded sets and proves elementary prop
 
 @[expose] public section
 
-
 variable {𝕜 𝕜' E F ι : Type*}
 
 open Set Filter Function
 open scoped Topology Pointwise
-
 
 namespace Bornology
 
@@ -359,10 +357,12 @@ theorem sUnion_isVonNBounded_eq_univ : ⋃₀ Set.ofPred (IsVonNBounded 𝕜) = 
 variable (𝕜 E)
 
 -- See note [reducible non-instances]
-/-- The von Neumann bornology defined by the von Neumann bounded sets.
+/--
+The von Neumann bornology defined by the von Neumann bounded sets.
 
 Note that this is not registered as an instance, in order to avoid diamonds with the
-metric bornology. -/
+metric bornology.
+-/
 abbrev vonNBornology : Bornology E :=
   Bornology.ofBounded (Set.ofPred (IsVonNBounded 𝕜)) (isVonNBounded_empty 𝕜 E)
     (fun _ hs _ ht => hs.subset ht) (fun _ hs _ => hs.union) isVonNBounded_singleton

@@ -9,18 +9,18 @@ public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
 /-!
+# Connectivity of simple graphs
+
 ## Main definitions
 
 * `SimpleGraph.Reachable` for the relation of whether there exists
   a walk between a given pair of vertices
-
 * `SimpleGraph.Preconnected` and `SimpleGraph.Connected` are predicates
   on simple graphs for whether every vertex can be reached from every other,
   and in the latter case, whether the vertex type is nonempty.
 
 * `SimpleGraph.ConnectedComponent` is the type of connected components of
   a given graph.
-
 * `SimpleGraph.IsBridge` for whether an edge is a bridge edge
 
 ## Main statements
@@ -350,11 +350,13 @@ theorem Preconnected.infinite_edgeSet_iff_infinite (h : G.Preconnected) :
   contrapose!
   exact h.finite_edgeSet_iff_finite
 
-/-- A graph is connected if it's preconnected and contains at least one vertex.
+/--
+A graph is connected if it's preconnected and contains at least one vertex.
 This follows the convention observed by mathlib that something is connected iff it has
 exactly one connected component.
 
-There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`. -/
+There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`.
+-/
 @[mk_iff]
 structure Connected : Prop where
   protected preconnected : G.Preconnected
@@ -866,7 +868,7 @@ theorem IsBridge.reachable_iff_adj (h : G.IsBridge s(u, v)) : G.Reachable u v �
   grind [edgeSet_strict_mono this, edgeSet_deleteEdges]
 
 lemma IsBridge.nontrivial {e : Sym2 V} (he : G.IsBridge e) : Nontrivial V := by
-  cases e with | h u v; exact ⟨u, v, by rintro rfl; simp [IsBridge] at he⟩
+  cases e with | mk u v => exact ⟨u, v, by rintro rfl; simp [IsBridge] at he⟩
 
 theorem reachable_deleteEdges_iff_exists_walk {v w v' w' : V} :
     (G.deleteEdges {s(v, w)}).Reachable v' w' ↔ ∃ p : G.Walk v' w', s(v, w) ∉ p.edges := by
@@ -977,14 +979,12 @@ alias Connected.connected_delete_edge_of_not_isBridge :=
 theorem IsBridge.anti {G' : SimpleGraph V} {e : Sym2 V} (hG : G ≤ G') (h : G'.IsBridge e) :
     G.IsBridge e := by obtain ⟨a, b⟩ := e; rw [isBridge_iff] at ⊢ h; grw [hG]; assumption
 
-@[deprecated (since := "2026-05-16")] alias IsBridge.anti_of_mem_edgeSet := IsBridge.anti
-
 @[simp] lemma isBridge_sup_edge : (G ⊔ edge u v).IsBridge s(u, v) ↔ G.IsBridge s(u, v) := by
   simp [isBridge_iff, deleteEdges_sup]
 
 @[simp] lemma isBridge_deleteEdges_singleton {e : Sym2 V} :
     (G.deleteEdges {e}).IsBridge e ↔ G.IsBridge e := by
-  induction e with | h u v; simp [isBridge_iff]
+  induction e with | mk u v => simp [isBridge_iff]
 
 @[deprecated "Use `isBridge_sup_edge` and `IsBridge.of_not_reachable`" (since := "2026-06-04")]
 theorem IsBridge.sup_edge_of_not_reachable {u v : V} (h : ¬G.Reachable u v) :

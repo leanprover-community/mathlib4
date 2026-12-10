@@ -36,6 +36,7 @@ follow the following simpler diagram:
       ↑ ↓                        ↓
 R-Hopf algebras → Affine group schemes over Spec R
 ```
+
 where the top `⥤` comes from the essentially surjective functor `Cogrp Mod_R ⥤ Grp Sch_{Spec R}`,
 so that in particular we do not easily know that its inverse is given by `Γ`.
 -/
@@ -114,10 +115,12 @@ lemma prodComparisonIso_algSpec_inv_left (X Y : (CommAlgCat R)ᵒᵖ) :
 
 attribute [local simp] ε_of_cartesianMonoidalCategory μ_of_cartesianMonoidalCategory in
 set_option backward.isDefEq.respectTransparency false in
-/-- `Spec` as a functor from `R`-algebras to schemes over `Spec R` is braided.
+/--
+`Spec` as a functor from `R`-algebras to schemes over `Spec R` is braided.
 
 The monoidal data is copied from `Functor.Braided.ofChosenFiniteProducts` so that `ε`, `η` are
-definitionally `𝟙 (Spec R)` and `μ`, `δ` are definitionally `pullbackSpecIso`. -/
+definitionally `𝟙 (Spec R)` and `μ`, `δ` are definitionally `pullbackSpecIso`.
+-/
 instance braidedAlgSpec : (algSpec R).Braided :=
   .copy (.ofChosenFiniteProducts _)
     (Over.homMk <| 𝟙 <| Spec R)
@@ -346,11 +349,13 @@ variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
 open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
 
 variable (R S T) in
-/-- The isomorphism between the fiber product of two schemes `Spec S` and `Spec T`
+/--
+The isomorphism between the fiber product of two schemes `Spec S` and `Spec T`
 over a scheme `Spec R` and the `Spec` of the tensor product `S ⊗[R] T`.
 
 This is a version of `pullbackSpecIso` stated in terms of `specOverSpec`.
-TODO: Unify with `pullbackSpecIso` once `OverClass` is refactored to not bundle the morphism. -/
+TODO: Unify with `pullbackSpecIso` once `OverClass` is refactored to not bundle the morphism.
+-/
 def pullbackSpecIso' [Algebra R T] :
     pullback (Spec ↧S ↘ Spec ↧R) (Spec ↧T ↘ Spec ↧R) ≅
       Spec ↧(S ⊗[R] T) := pullbackSpecIso ..

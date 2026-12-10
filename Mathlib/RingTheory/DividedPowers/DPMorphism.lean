@@ -41,13 +41,11 @@ cohomology.
 
 * [P. Berthelot, *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-
 * [P. Berthelot and A. Ogus, *Notes on crystalline
   cohomology*][BerthelotOgus-1978]
 
 * [N. Roby, *Lois polynomes et lois formelles en théorie des
   modules*][Roby-1963]
-
 * [N. Roby, *Les algèbres à puissances dividées*][Roby-1965]
 -/
 
@@ -177,7 +175,7 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 /-- The identity map as a `DPMorphism`. -/
 def id : DPMorphism hI hI where
   toRingHom     := RingHom.id A
-  ideal_comp    := by simp only [map_id, le_refl]
+  ideal_comp    := by simp
   dpow_comp _ _ := by simp only [RingHom.id_apply]
 
 instance : Inhabited (DPMorphism hI hI) := ⟨DPMorphism.id hI⟩

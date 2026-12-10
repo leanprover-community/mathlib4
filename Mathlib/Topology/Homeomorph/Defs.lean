@@ -19,7 +19,6 @@ directions continuous. We denote homeomorphisms with the notation `≃ₜ`.
 * `Homeomorph X Y`: The type of homeomorphisms from `X` to `Y`.
   This type can be denoted using the following notation: `X ≃ₜ Y`.
 * `HomeomorphClass`: `HomeomorphClass F A B` states that `F` is a type of homeomorphisms.
-
 * `Homeomorph.symm`: the inverse of a homeomorphism
 * `Homeomorph.trans`: composing two homeomorphisms
 * Homeomorphisms are open and closed embeddings, inducing, quotient maps etc.
@@ -28,7 +27,6 @@ directions continuous. We denote homeomorphisms with the notation `≃ₜ`.
 * `Homeomorph.homeomorphOfUnique`: if both `X` and `Y` have a unique element, then `X ≃ₜ Y`.
 * `Equiv.toHomeomorph`: an equivalence between topological spaces respecting openness
   is a homeomorphism.
-
 * `IsHomeomorph`: the predicate that a function is a homeomorphism
 -/
 
@@ -503,21 +501,23 @@ variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [EquivLik
 
 /-- Turn an element of a type `F` satisfying `HomeomorphClass F α β` into an actual
 `Homeomorph`. -/
-def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
+protected def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
   { (f : α ≃ β) with
     continuous_toFun := h.map_continuous f
     continuous_invFun := h.inv_continuous f }
 
-@[deprecated (since := "2026-10-15")] alias _root_.HomeomorphClass.toHomeomorph := ofClass
+@[deprecated (since := "2026-10-15")]
+alias _root_.HomeomorphClass.toHomeomorph := Homeomorph.ofClass
 
 @[simp]
-protected theorem coe_ofClass [h : HomeomorphClass F α β] (f : F) : ⇑(ofClass f) = ⇑f :=
+protected theorem coe_ofClass [h : HomeomorphClass F α β] (f : F) : ⇑(Homeomorph.ofClass f) = ⇑f :=
   rfl
 
 @[deprecated (since := "2026-10-15")]
 protected alias _root_.HomeomorphClass.coe_coe := Homeomorph.coe_ofClass
 
-theorem ofClass_injective [HomeomorphClass F α β] : Function.Injective (ofClass : F → α ≃ₜ β) :=
+theorem ofClass_injective [HomeomorphClass F α β] :
+    Function.Injective (Homeomorph.ofClass : F → α ≃ₜ β) :=
   fun _ _ e ↦ DFunLike.ext _ _ fun a ↦ congr($e a)
 
 @[deprecated (since := "2026-10-16")]
@@ -530,13 +530,20 @@ instance : HomeomorphClass (α ≃ₜ β) α β where
   map_continuous e := e.continuous_toFun
   inv_continuous e := e.continuous_invFun
 
+/-- Reinterpret a homeomorphism `α ≃ₜ β` as a continuous map `C(α, β)`. -/
+def toContinuousMap (f : α ≃ₜ β) : C(α, β) := .ofClass f
+
+@[simp]
+lemma coe_toContinuousMap (f : α ≃ₜ β) : ⇑f.toContinuousMap = f := rfl
+
 end Homeomorph
 
 section IsHomeomorph
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y}
 
-/-- Predicate saying that `f` is a homeomorphism.
+/--
+Predicate saying that `f` is a homeomorphism.
 
 This should be used only when `f` is a concrete function whose continuous inverse is not easy to
 write down. Otherwise, `Homeomorph` should be preferred as it bundles the continuous inverse.
@@ -544,7 +551,8 @@ write down. Otherwise, `Homeomorph` should be preferred as it bundles the contin
 Having both `Homeomorph` and `IsHomeomorph` is justified by the fact that so many function
 properties are unbundled in the topology part of the library, and by the fact that a homeomorphism
 is not merely a continuous bijection, that is `IsHomeomorph f` is not equivalent to
-`Continuous f ∧ Bijective f` but to `Continuous f ∧ Bijective f ∧ IsOpenMap f`. -/
+`Continuous f ∧ Bijective f` but to `Continuous f ∧ Bijective f ∧ IsOpenMap f`.
+-/
 @[wikidata Q202906]
 structure IsHomeomorph (f : X → Y) : Prop where
   continuous : Continuous f
