@@ -83,7 +83,7 @@ We capture this concept by injective graph homomorphisms.
 
 section Copy
 
-/-- The type of copies as a subtype of *injective* homomorphisms. -/
+/-- The type of copies as a subtype of _injective_ homomorphisms. -/
 structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
   /-- A copy gives rise to a homomorphism. -/
   toHom : H →g G

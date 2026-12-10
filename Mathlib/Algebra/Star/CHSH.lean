@@ -39,7 +39,7 @@ that take values ±1 (hence involutions), and that the `Aᵢ` are spacelike sepa
 
 The CHSH inequality says that when `R` is an ordered \*-ring
 (that is, a \*-ring which is ordered, and for every `r : R`, `0 ≤ star r * r`),
-which is moreover *commutative*, we have
+which is moreover _commutative_, we have
 `A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2`
 
 On the other hand, Tsirelson's inequality says that for any ordered \*-ring we have

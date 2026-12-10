@@ -38,7 +38,7 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 We use the same concrete Cauchy sequence construction that is used to construct `ℝ`.
 `ℚ_[p]` inherits a field structure from this construction.
-The extension of the norm on `ℚ` to `ℚ_[p]` is *not* analogous to extending the absolute value to
+The extension of the norm on `ℚ` to `ℚ_[p]` is _not_ analogous to extending the absolute value to
 `ℝ` and hence the proof that `ℚ_[p]` is complete is different from the proof that ℝ is complete.
 
 `padicNormE` is the rational-valued `p`-adic norm on `ℚ_[p]`.

@@ -22,7 +22,7 @@ a type synonym for `R × A` on which we place a different multiplicative structu
 `(r₁, a₁) * (r₂, a₂) = (r₁ * r₂, r₁ • a₂ + r₂ • a₁ + a₁ * a₂)` where the multiplicative identity
 is `(1, 0)`.
 
-Note, when `A` is a *unital* `R`-algebra, then `Unitization R A` constructs a new multiplicative
+Note, when `A` is a _unital_ `R`-algebra, then `Unitization R A` constructs a new multiplicative
 identity different from the old one, and so in general `Unitization R A` and `A` will not be
 isomorphic even in the unital case. This approach actually has nice functorial properties.
 
@@ -31,7 +31,7 @@ of which is a proper ideal (TODO), and when `R` is a field this ideal is maximal
 this ideal is always an essential ideal (it has nontrivial intersection with every other nontrivial
 ideal).
 
-Every non-unital algebra homomorphism from `A` into a *unital* `R`-algebra `B` has a unique
+Every non-unital algebra homomorphism from `A` into a _unital_ `R`-algebra `B` has a unique
 extension to a (unital) algebra homomorphism from `Unitization R A` to `B`.
 
 ## Main definitions

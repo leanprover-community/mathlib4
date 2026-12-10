@@ -40,7 +40,7 @@ as much as possible.
 open scoped CStarAlgebra
 
 /--
-A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called *completely positive (CP)* if
+A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ if
 `CStarMatrix.map (Fin k) (Fin k) φ` (i.e. applying `φ` to all entries of a k × k matrix) is also
 positive for every `k ∈ ℕ`.
 
@@ -55,7 +55,7 @@ structure CompletelyPositiveMap (A₁ : Type*) (A₂ : Type*) [NonUnitalCStarAlg
       0 ≤ M.map toFun
 
 /--
-A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called *completely positive (CP)* if
+A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ if
 `CStarMatrix.map (Fin k) (Fin k) φ` (i.e. applying `φ` to all entries of a k × k matrix) is also
 positive for every `k ∈ ℕ`.
 

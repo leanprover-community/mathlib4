@@ -224,12 +224,12 @@ lemma IsRightContinuousOn.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul
 
 end IsRightContinuousOn
 
-/-- A function is *càglàd* if it is left-continuous and has right limits. -/
+/-- A function is _càglàd_ if it is left-continuous and has right limits. -/
 structure IsCaglad (f : X → Y) : Prop where
   isLeftContinuous : IsLeftContinuous f
   tendsto_nhdsGT : ∀ x, ∃ l, Tendsto f (𝓝[>] x) (𝓝 l)
 
-/-- A function is *càdlàg* if it is right-continuous and has left limits. -/
+/-- A function is _càdlàg_ if it is right-continuous and has left limits. -/
 @[to_dual existing]
 structure IsCadlag (f : X → Y) : Prop where
   isRightContinuous : IsRightContinuous f

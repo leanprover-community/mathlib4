@@ -257,7 +257,7 @@ theorem AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub
   have hx₅ := (hx₁ hx₄).hasDerivAt.mul (hx₂ hx₄).hasDerivAt
   exact hx₅.deriv.symm
 
-/-- *Integration by parts* for absolutely continuous functions. -/
+/-- _Integration by parts_ for absolutely continuous functions. -/
 theorem AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul {f g : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) (hg : AbsolutelyContinuousOnInterval g a b) :
     ∫ x in a..b, f x * deriv g x = f b * g b - f a * g a - ∫ x in a..b, deriv f x * g x := by

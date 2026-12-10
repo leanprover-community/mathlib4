@@ -26,7 +26,7 @@ building block for bicategorical limits of categories.
 
 ## References
 
-* [nLab, *inserter*](https://ncatlab.org/nlab/show/inserter).
+* [nLab, _inserter_](https://ncatlab.org/nlab/show/inserter).
 
 ## TODO
 

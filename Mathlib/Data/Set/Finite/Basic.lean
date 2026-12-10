@@ -32,7 +32,7 @@ construction. This gives a way to actually compute a `Finset` that represents th
 may be accessed using `Set.toFinset`. This gets the `Finset` in the correct form, since otherwise
 `Finset.univ : Finset s` is a `Finset` for the subtype for `s`. The second component is
 "constructors" for `Set.Finite` that give proofs that `Fintype` instances exist classically given
-other `Set.Finite` proofs. Unlike the `Fintype` instances, these *do not* use any decidability
+other `Set.Finite` proofs. Unlike the `Fintype` instances, these _do not_ use any decidability
 instances since they do not compute anything.
 
 ## Tags

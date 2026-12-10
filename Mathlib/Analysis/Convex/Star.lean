@@ -27,7 +27,7 @@ Note that this has nothing to do with star rings, `Star` and co.
 
 ## Implementation notes
 
-Instead of saying that a set is star-convex, we say a set is star-convex *at a point*. This has the
+Instead of saying that a set is star-convex, we say a set is star-convex _at a point_. This has the
 advantage of allowing us to talk about convexity as being "everywhere star-convexity" and of making
 the union of star-convex sets be star-convex.
 

@@ -28,7 +28,7 @@ We show that the multiplicative characters form a group (if `R'` is commutative)
 see `MulChar.commGroup`. We also provide an equivalence with the
 homomorphisms `Rˣ →* R'ˣ`; see `MulChar.equivToUnitHom`.
 
-We define a multiplicative character to be *quadratic* if its values
+We define a multiplicative character to be _quadratic_ if its values
 are among `0`, `1` and `-1`, and we prove some properties of quadratic characters.
 
 Finally, we show that the sum of all values of a nontrivial multiplicative
@@ -446,7 +446,7 @@ section quadratic_and_comp
 
 variable {R : Type*} [CommMonoid R] {R' : Type*} [CommRing R'] {R'' : Type*} [CommRing R'']
 
-/-- A multiplicative character is *quadratic* if it takes only the values `0`, `1`, `-1`. -/
+/-- A multiplicative character is _quadratic_ if it takes only the values `0`, `1`, `-1`. -/
 def IsQuadratic (χ : MulChar R R') : Prop :=
   ∀ a, χ a = 0 ∨ χ a = 1 ∨ χ a = -1
 

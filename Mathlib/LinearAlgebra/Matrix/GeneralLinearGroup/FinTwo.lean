@@ -34,7 +34,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (m : Matrix (Fin 2) (Fin 2) R) (g : GL (Fin 2) R)
 
-/-- A `2 × 2` matrix is *parabolic* if it is non-scalar and its discriminant is 0. -/
+/-- A `2 × 2` matrix is _parabolic_ if it is non-scalar and its discriminant is 0. -/
 def IsParabolic : Prop := m ∉ Set.range (scalar _) ∧ m.discr = 0
 
 variable {m}
@@ -131,10 +131,10 @@ section Preorder
 
 variable {R : Type*} [CommRing R] [Preorder R] (m : Matrix (Fin 2) (Fin 2) R) (g : GL (Fin 2) R)
 
-/-- A `2 × 2` matrix is *hyperbolic* if its discriminant is strictly positive. -/
+/-- A `2 × 2` matrix is _hyperbolic_ if its discriminant is strictly positive. -/
 def IsHyperbolic : Prop := 0 < m.discr
 
-/-- A `2 × 2` matrix is *elliptic* if its discriminant is strictly negative. -/
+/-- A `2 × 2` matrix is _elliptic_ if its discriminant is strictly negative. -/
 def IsElliptic : Prop := m.discr < 0
 
 variable {m}

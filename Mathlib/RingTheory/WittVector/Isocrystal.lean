@@ -15,7 +15,7 @@ The endomorphism `WittVector.frobenius` lifts to `φ : K(p, k) → K(p, k)`; if 
 an automorphism.
 
 Let `k` be a perfect integral domain. Let `V` be a vector space over `K(p,k)`.
-An *isocrystal* is a bijective map `V → V` that is `φ`-semilinear.
+An _isocrystal_ is a bijective map `V → V` that is `φ`-semilinear.
 A theorem of Dieudonné and Manin classifies the finite-dimensional isocrystals over algebraically
 closed fields. In the one-dimensional case, this classification states that the isocrystal
 structures are parametrized by their "slope" `m : ℤ`.

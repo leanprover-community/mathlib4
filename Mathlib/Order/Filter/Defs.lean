@@ -166,7 +166,7 @@ instance : Pure Filter where
 theorem mem_pure {a : α} {s : Set α} : s ∈ (pure a : Filter α) ↔ a ∈ s :=
   Iff.rfl
 
-/-- The *kernel* of a filter is the intersection of all its sets. -/
+/-- The _kernel_ of a filter is the intersection of all its sets. -/
 def ker (f : Filter α) : Set α := ⋂₀ f.sets
 
 /-- The join of a filter of filters is defined by the relation `s ∈ join f ↔ {t | s ∈ t} ∈ f`. -/

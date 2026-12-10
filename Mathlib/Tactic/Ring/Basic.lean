@@ -592,7 +592,7 @@ where
       return q(of_eq $pa $pb)
 
 /--
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.

@@ -49,7 +49,7 @@ measures.
 
 ## Main definitions
 
-* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called *metric* if
+* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called _metric_ if
   `μ (s ∪ t) = μ s + μ t` for any two metric separated sets `s` and `t`. A metric outer measure in a
   Borel extended metric space is guaranteed to satisfy the Carathéodory condition, see
   `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`.
@@ -79,7 +79,7 @@ measures.
 * `MeasureTheory.Measure.hausdorffMeasure_zero_or_top`: if `d₁ < d₂`, then for any `s`, either
   `μH[d₂] s = 0` or `μH[d₁] s = ∞`. Together with the previous lemma, this means that `μH[d] s` is
   equal to infinity on some ray `(-∞, D)` and is equal to zero on `(D, +∞)`, where `D` is a possibly
-  infinite number called the *Hausdorff dimension* of `s`; `μH[D] s` can be zero, infinity, or
+  infinite number called the _Hausdorff dimension_ of `s`; `μH[D] s` can be zero, infinity, or
   anything in between.
 * `MeasureTheory.Measure.nullSingletonClass_hausdorff`: Hausdorff measure has value zero on
   singletons.

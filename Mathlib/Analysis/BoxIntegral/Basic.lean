@@ -22,7 +22,7 @@ box `(l, u]` in `ℝⁿ` is defined to be the set `{x : ι → ℝ | ∀ i, l i 
 `BoxIntegral.Box`.
 
 Let `vol` be a box-additive function on boxes in `ℝⁿ` with codomain `E →L[ℝ] F`. Given a function
-`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the *integral sum* of `f` over `π`
+`f : ℝⁿ → E`, a box `I` and a tagged partition `π` of this box, the _integral sum_ of `f` over `π`
 with respect to the volume `vol` is the sum of `vol J (f (π.tag J))` over all boxes of `π`. Here
 `π.tag J` is the point (tag) in `ℝⁿ` associated with the box `J`.
 

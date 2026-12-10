@@ -219,7 +219,7 @@ macro (name := ring) "ring" : tactic =>
   `noncomm_ring`, `abel` or `module` instead.")
 
 /--
-The tactic `ring` evaluates expressions in *commutative* (semi)rings.
+The tactic `ring` evaluates expressions in _commutative_ (semi)rings.
 This is the conv tactic version, which rewrites a target which is a ring equality to `True`.
 
 See also the `ring` tactic.

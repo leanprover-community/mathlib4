@@ -24,7 +24,7 @@ A uniform space is a regular topological space,
 hence separation axioms `T0Space`, `T1Space`, `T2Space`, and `T3Space`
 are equivalent for uniform spaces,
 and Lean typeclass search can automatically convert from one assumption to another.
-We say that a uniform space is *separated*, if it satisfies these axioms.
+We say that a uniform space is _separated_, if it satisfies these axioms.
 If you need an `Iff` statement (e.g., to rewrite),
 then see `R1Space.t0Space_iff_t2Space` and `RegularSpace.t0Space_iff_t3Space`.
 

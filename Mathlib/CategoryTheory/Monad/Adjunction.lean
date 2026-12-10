@@ -277,7 +277,7 @@ noncomputable instance (T : Monad C) : MonadicRightAdjoint T.forget where
   eqv := { }
 
 /--
-A left adjoint functor `L : C ⥤ D` is *comonadic* if the comparison functor `Comonad.comparison L`
+A left adjoint functor `L : C ⥤ D` is _comonadic_ if the comparison functor `Comonad.comparison L`
 from `C` to the category of Eilenberg-Moore algebras for the adjunction is an equivalence.
 -/
 class ComonadicLeftAdjoint (L : C ⥤ D) where

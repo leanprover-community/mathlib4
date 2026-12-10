@@ -26,11 +26,11 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 * `WithSeminorms p`, when `p` is a family of seminorms on `E`, is a proposition expressing that the
   (existing) topology on `E` is induced by the seminorms `p`.
 * `IsNormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* `𝕜`-seminorm
+  by _some_ `𝕜`-seminorm
 * `PolynormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
+  by _some_ family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
   `LocallyConvexSpace 𝕜 E`.
-  The terminology is inspired by N. Bourbaki, *Variétés différentielles et analytiques*. However,
+  The terminology is inspired by N. Bourbaki, _Variétés différentielles et analytiques_. However,
   unlike Bourbaki, we do not ask seminorms to be ultrametric when `𝕜` is ultrametric.
 
 ## Main statements

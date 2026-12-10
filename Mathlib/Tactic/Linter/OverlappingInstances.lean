@@ -23,7 +23,7 @@ For classes that aren't structures, this is just the class itself.
 If any of these parent classes is duplicated, we throw a warning.
 
 This linter also warns on redundant proposition classes, i.e. those that can be synthesized from
-the other instances in the local context. (Note: we do *not* warn on proposition classes that
+the other instances in the local context. (Note: we do _not_ warn on proposition classes that
 merely overlap.) Even though redundant proposition classes cause no meaningful issue, they are
 still undesirable.
 

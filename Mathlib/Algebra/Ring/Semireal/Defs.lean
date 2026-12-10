@@ -29,7 +29,7 @@ public section
 variable (R : Type*)
 
 /--
-A semireal ring is a commutative ring (with unit) in which `-1` is *not* a sum of
+A semireal ring is a commutative ring (with unit) in which `-1` is _not_ a sum of
 squares. We define the predicate `IsSemireal R` for structures `R` equipped with
 a multiplication, an addition, a multiplicative unit and an additive unit.
 -/

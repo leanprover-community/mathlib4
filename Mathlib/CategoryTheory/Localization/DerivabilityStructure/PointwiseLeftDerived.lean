@@ -21,7 +21,7 @@ Then, the lemma `hasPointwiseLeftDerivedFunctor_iff_of_isLeftDerivabilityStructu
 says that `F` has a pointwise left derived functor with respect to `W₂`
 if and only if `Φ.functor ⋙ F` has a pointwise left derived functor
 with respect to `W₁`. This is essentially the Proposition 5.5 from the article
-*Structures de dérivabilité* by Bruno Kahn and Georges Maltsiniotis (there,
+_Structures de dérivabilité_ by Bruno Kahn and Georges Maltsiniotis (there,
 it was stated in terms of absolute derived functors).
 
 In particular, if `Φ.functor ⋙ F` inverts `W₁`, it follows that the
