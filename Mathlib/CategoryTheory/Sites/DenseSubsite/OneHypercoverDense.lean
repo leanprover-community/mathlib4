@@ -490,7 +490,7 @@ lemma presheafObj_mapPreimage_condition
   simp only [assoc, ← Functor.map_comp, ← op_comp,
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₁ (c ≫ a) (c ≫ b₁) (by simp [← h₁]),
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₂ (c ≫ a) (c ≫ b₂) (by simp [← h₂])]
-  simpa [fac₁, fac₂] using presheafObj_condition_assoc _ _ _ _ _ _ _
+  simpa [fac₁, fac₂] using presheafObj_condition_assoc ..
 
 /-- The (limit) multifork with point `presheafObjπ data G₀ X` for
 the diagram given by `G₀` and `data X`. -/
@@ -598,7 +598,7 @@ noncomputable def presheafMap {X Y : C} (f : X ⟶ Y) :
 lemma presheafMap_π {X Y : C} (f : X ⟶ Y) (i : (data X).I₀) :
     presheafMap data G₀ f ≫ presheafObjπ data G₀ X i =
       restriction data G₀ ((data X).f i ≫ f) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -728,7 +728,7 @@ noncomputable def inv : G₀.obj.obj (op X₀) ⟶ (presheaf data G₀).obj (op 
 lemma inv_π (i : (data (F.obj X₀)).I₀) :
     inv data G₀ X₀ ≫ presheafObjπ data G₀ (F.obj X₀) i =
       IsDenseSubsite.mapPreimage J F G₀ ((data (F.obj X₀)).f i) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

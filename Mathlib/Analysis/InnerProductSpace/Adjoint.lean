@@ -427,10 +427,12 @@ theorem IsStarNormal.ker_adjoint_eq_ker (hT : IsStarNormal T) :
     (adjoint T).ker = T.ker :=
   Submodule.ext hT.adjoint_apply_eq_zero_iff
 
-/-- The range of a normal operator is pairwise orthogonal to its kernel.
+/--
+The range of a normal operator is pairwise orthogonal to its kernel.
 
 This is a weaker version of `LinearMap.IsSymmetric.orthogonal_range`
-but with stronger type class assumptions (i.e., `CompleteSpace`). -/
+but with stronger type class assumptions (i.e., `CompleteSpace`).
+-/
 theorem IsStarNormal.orthogonal_range (hT : IsStarNormal T) : T.rangeᗮ = T.ker :=
   T.orthogonal_range ▸ hT.ker_adjoint_eq_ker
 
@@ -890,12 +892,14 @@ end ContinuousLinearMap
 namespace LinearIsometryEquiv
 
 open ContinuousLinearMap ContinuousLinearEquiv in
-/-- An isometric linear equivalence of two Hilbert spaces induces an equivalence of
+/--
+An isometric linear equivalence of two Hilbert spaces induces an equivalence of
 ⋆-algebras of their endomorphisms.
 
 When `H = K`, this is exactly `Unitary.conjStarAlgAut`
 (see `Unitary.conjStarAlgEquiv_unitaryLinearIsometryEquiv` and
-`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`). -/
+`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`).
+-/
 def conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : (H →L[𝕜] H) ≃⋆ₐ[𝕜] (K →L[𝕜] K) :=
   .ofAlgEquiv e.toContinuousLinearEquiv.conjContinuousAlgEquiv fun x ↦ by
     simp [star_eq_adjoint, conjContinuousAlgEquiv_apply, ← toContinuousLinearEquiv_symm, comp_assoc]

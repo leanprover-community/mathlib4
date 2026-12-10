@@ -69,7 +69,7 @@ initialize_simps_projections StarMonoidHom (toFun → coe)
 
 /-- Construct a `StarMonoidHom` from a morphism in some type which preserves `1`, `*` and `star`. -/
 @[simps]
-def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
     A →⋆* B where
   toFun := f
   map_one' := map_one f
@@ -249,7 +249,7 @@ theorem coe_mk (e h₁) : ⇑(⟨e, h₁⟩ : A ≃⋆* B) = e := rfl
 
 /-- Construct a `StarMulEquiv` from an equivalence in some type which preserves `*` and `star`. -/
 @[simps]
-def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
     A ≃⋆* B where
   toFun := f
   invFun := EquivLike.inv f
