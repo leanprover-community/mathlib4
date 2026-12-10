@@ -5,9 +5,7 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.Perm.MaximalSubgroups
-public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 /-! # Maximal subgroups of the alternating group
 
@@ -33,7 +31,6 @@ Compare with `Equiv.Perm.isCoatom_stabilizer` for the case of the permutation gr
 The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
 *A classification of the maximal subgroups of the finite
 alternating and symmetric groups*, 1987][LiebeckPraegerSaxl-1987].
-
 -/
 
 public section
@@ -82,7 +79,7 @@ namespace alternatingGroup
 theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     Function.Surjective (toPerm : stabilizer (alternatingGroup α) s → Perm s) := by
   classical
-  have : ∃ k : Perm α, IsSwap k ∧ _root_.Disjoint s k.support := by
+  have : ∃ k : Perm α, IsSwap k ∧ _root_.Disjoint s k.supportFinset := by
     obtain ⟨a, ha, b, hb, hab⟩ := hs
     use Equiv.swap a b
     rw [swap_isSwap_iff]; aesop
@@ -92,8 +89,8 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     intro _
     simp only [mem_smul_set]
     rintro ⟨x, hx, rfl⟩
-    convert! hx
-    rw [Perm.smul_def, ← Perm.notMem_support]
+    convert hx
+    rw [Perm.smul_def, ← Perm.notMem_supportFinset_iff]
     exact (Set.disjoint_left.mp hk_support) hx
   intro g
   rcases Int.units_eq_one_or (sign g) with hsg | hsg
@@ -108,7 +105,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     · ext x
       suffices k x = x by simp [this]
       rw [Set.disjoint_left] at hk_support
-      rw [← notMem_support]
+      rw [← notMem_supportFinset_iff]
       exact hk_support x.prop
 
 /-- In the alternating group, the stabilizer of a set acts

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Topology.Basic
+
 /-!
 # Induced and coinduced topologies
 
@@ -38,9 +39,9 @@ as well as topology inducing maps, topological embeddings, and quotient maps.
   if it is an embedding and its range is open.
   An open embedding is an open map.
 
-* `IsClosedEmbedding`: a map `f : X → Y` is an *open embedding*,
-  if it is an embedding and its range is open.
-  An open embedding is an open map.
+* `IsClosedEmbedding`: a map `f : X → Y` is a *closed embedding*,
+  if it is an embedding and its range is closed.
+  A closed embedding is a closed map.
 
 * `IsQuotientMap`: a map `f : X → Y` is a *quotient map*,
   if it is surjective
@@ -60,7 +61,7 @@ variable {X Y : Type*}
   the induced topology on `X` is the collection of sets
   that are preimages of some open set in `Y`.
   This is the coarsest topology that makes `f` continuous. -/
-@[instance_reducible]
+@[instance_reducible, wikidata Q660730]
 def induced (f : X → Y) (t : TopologicalSpace Y) : TopologicalSpace X where
   IsOpen s := ∃ t, IsOpen t ∧ f ⁻¹' t = s
   isOpen_univ := ⟨univ, isOpen_univ, preimage_univ⟩
@@ -73,6 +74,7 @@ def induced (f : X → Y) (t : TopologicalSpace Y) : TopologicalSpace X where
     rw [preimage_sUnion, biUnion_image, sUnion_eq_biUnion]
     exact iUnion₂_congr hfg
 
+@[wikidata Q77613467]
 instance _root_.instTopologicalSpaceSubtype {p : X → Prop} [t : TopologicalSpace X] :
     TopologicalSpace (Subtype p) :=
   induced (↑) t

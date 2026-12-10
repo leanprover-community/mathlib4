@@ -7,8 +7,9 @@ module
 
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.Regular.IsSMulRegular
+
+import Mathlib.RingTheory.Nakayama
 
 /-!
 # Regular sequences and weakly regular sequences
@@ -136,10 +137,12 @@ structure IsWeaklyRegular (rs : List R) : Prop where
   regular_mod_prev : ∀ i (h : i < rs.length),
     IsSMulRegular (M ⧸ (ofList (rs.take i) • ⊤ : Submodule R M)) rs[i]
 
-lemma isWeaklyRegular_iff_Fin (rs : List R) :
+lemma isWeaklyRegular_iff_fin (rs : List R) :
     IsWeaklyRegular M rs ↔ ∀ (i : Fin rs.length),
       IsSMulRegular (M ⧸ (ofList (rs.take i) • ⊤ : Submodule R M)) rs[i] :=
   Iff.trans (isWeaklyRegular_iff M rs) (Iff.symm Fin.forall_iff)
+
+@[deprecated (since := "2026-10-27")] alias isWeaklyRegular_iff_Fin := isWeaklyRegular_iff_fin
 
 /-- A weakly regular sequence `rs` on `M` is regular if also `M/rsM ≠ 0`. -/
 @[mk_iff]
@@ -163,7 +166,7 @@ private lemma _root_.AddHom.map_smul_top_toAddSubgroup_of_surjective
       (Ideal.ofList bs • ⊤ : Submodule S M₂).toAddSubgroup := by
   induction h with
   | nil =>
-    convert! AddSubgroup.map_bot f using 1 <;>
+    convert AddSubgroup.map_bot f using 1 <;>
       rw [Ideal.ofList_nil, bot_smul, bot_toAddSubgroup]
   | @cons r s _ _ h _ ih =>
     conv => congr <;> rw [Ideal.ofList_cons, sup_smul, sup_toAddSubgroup,
@@ -177,7 +180,7 @@ private lemma _root_.AddHom.map_smul_top_toAddSubgroup_of_surjective
 lemma _root_.AddEquiv.isWeaklyRegular_congr {e : M ≃+ M₂} {as bs}
     (h : List.Forall₂ (fun (r : R) (s : S) => ∀ x, e (r • x) = s • e x) as bs) :
     IsWeaklyRegular M as ↔ IsWeaklyRegular M₂ bs := by
-  conv => congr <;> rw [isWeaklyRegular_iff_Fin]
+  conv => congr <;> rw [isWeaklyRegular_iff_fin]
   let e' i : (M ⧸ (Ideal.ofList (as.take i) • ⊤ : Submodule R M)) ≃+
       M₂ ⧸ (Ideal.ofList (bs.take i) • ⊤ : Submodule S M₂) :=
     QuotientAddGroup.congr _ _ e <|
@@ -230,10 +233,10 @@ lemma isWeaklyRegular_cons_iff (r : R) (rs : List R) :
       IsSMulRegular M r ∧ IsWeaklyRegular (QuotSMulTop r M) rs :=
   have := Eq.trans (congrArg (· • ⊤) Ideal.ofList_nil) (bot_smul ⊤)
   let e i := quotOfListConsSMulTopEquivQuotSMulTopInner M r (rs.take i)
-  Iff.trans (isWeaklyRegular_iff_Fin _ _) <| Iff.trans Fin.forall_iff_succ <|
+  Iff.trans (isWeaklyRegular_iff_fin _ _) <| Iff.trans Fin.forall_iff_succ <|
     and_congr ((quotEquivOfEqBot _ this).isSMulRegular_congr r) <|
       Iff.trans (forall_congr' fun i => (e i).isSMulRegular_congr (rs.get i))
-        (isWeaklyRegular_iff_Fin _ _).symm
+        (isWeaklyRegular_iff_fin _ _).symm
 
 lemma isWeaklyRegular_cons_iff' (r : R) (rs : List R) :
     IsWeaklyRegular M (r :: rs) ↔
@@ -719,6 +722,7 @@ lemma RingTheory.Sequence.IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal {rs :
     (mem : ∀ r ∈ rs, r ∈ maximalIdeal R) (reg : IsWeaklyRegular L rs) :
     IsRegular L rs :=
   ⟨reg, Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
-    ((Ideal.span_le.mpr mem).trans (maximalIdeal_le_jacobson _))⟩
+    (((Ideal.span_le (s := {r | r ∈ rs})).mpr fun r hr => mem r hr).trans
+      (maximalIdeal_le_jacobson _))⟩
 
 end IsLocalRing

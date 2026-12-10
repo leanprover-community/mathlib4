@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Sites.Sieves.Presieve
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sieves
 
@@ -32,7 +35,6 @@ sieve, pullback
 -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -182,7 +184,6 @@ def generate (R : Presieve X) : Sieve X where
     rintro Y Z _ ⟨W, g, f, hf, rfl⟩ h
     exact ⟨_, h ≫ g, _, hf, by simp⟩
 
-
 /-- Given a presieve on `X`, and a sieve on each domain of an arrow in the presieve, we can bind to
 produce a sieve on `X`.
 -/
@@ -257,7 +258,7 @@ lemma generate_eq_bot_iff (R : Presieve X) : generate R = ⊥ ↔ R = ⊥ := by
 lemma comp_mem_iff (i : X ⟶ Y) (f : Y ⟶ Z) [IsIso i] (S : Sieve Z) :
     S (i ≫ f) ↔ S f := by
   refine ⟨fun H ↦ ?_, fun H ↦ S.downward_closed H _⟩
-  convert! S.downward_closed H (inv i)
+  convert S.downward_closed H (inv i)
   simp
 
 section
@@ -513,7 +514,6 @@ lemma generate_pushforward {X Y : C} (f : X ⟶ Y) (R : Presieve X) :
   ext
   grind [generate_apply, Presieve.pushforward, pushforward_apply]
 
-
 lemma ofArrows_eq_pullback_of_isPullback {ι : Type*} {S : C} {X : ι → C} (f : (i : ι) → X i ⟶ S)
     {Y : C} {g : Y ⟶ S} {P : ι → C} {p₁ : (i : ι) → P i ⟶ Y} {p₂ : (i : ι) → P i ⟶ X i}
     (h : ∀ (i : ι), IsPullback (p₁ i) (p₂ i) g (f i)) :
@@ -526,7 +526,6 @@ lemma ofArrows_eq_pullback_of_isPullback {ι : Type*} {S : C} {X : ι → C} (f 
   · rintro W u ⟨Z, v, s, ⟨i⟩, heq⟩
     use P i, (h i).lift u v heq.symm, p₁ i, ⟨i⟩
     simp
-
 
 end Sieve
 

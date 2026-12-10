@@ -5,7 +5,6 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import Mathlib.Topology.Homotopy.Product
@@ -28,7 +27,6 @@ In this file, we give the following definitions/theorems:
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

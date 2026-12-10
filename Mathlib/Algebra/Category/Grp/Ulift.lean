@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.LargeColimits
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Algebra.Module.CharacterModule
-public import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 
 /-!
 # Properties of the universe lift functor for groups
@@ -92,7 +91,6 @@ def uliftFunctorFullyFaithful : uliftFunctor.{u, v}.FullyFaithful where
 @[to_additive
   /-- The universe lift functor for additive groups is faithful. -/]
 instance : uliftFunctor.{u, v}.Faithful := uliftFunctorFullyFaithful.faithful
-
 
 /-- The universe lift functor for groups is full.
 -/
