@@ -32,7 +32,10 @@ cyclic group, as well as the fact that every finite integral domain is a field
 2. `sum_pow_units`: The sum of `x^i`, where `x` ranges over the units of `K`, is
   - `-1` if `q-1 ∣ i`
   - `0`   otherwise
-3. `FiniteField.card`: The cardinality `q` is a power of the characteristic of `K`.
+3. `sum_pow_of_ne_zero`: The sum of `x^i`, with `i ≠ 0`, where `x` ranges over `K`, is
+  - `-1` if `q-1 ∣ i`
+  - `0`   otherwise
+4. `FiniteField.card`: The cardinality `q` is a power of the characteristic of `K`.
   See `FiniteField.card'` for a variant.
 
 ## Notation
