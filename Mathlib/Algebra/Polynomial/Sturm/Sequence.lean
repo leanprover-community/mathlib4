@@ -224,8 +224,8 @@ neighbours then have opposite signs. -/
 theorem signVariations_sturmSeq_congr {p q : K[X]} {x y : K}
     (hpx : p.eval x ≠ 0) (hy : ∀ s ∈ sturmSeq p q, s.eval y ≠ 0)
     (hsign : ∀ s ∈ sturmSeq p q, s.eval x ≠ 0 → sign (s.eval x) = sign (s.eval y)) :
-    sturmSignVariations p q (fun p => sign (p.eval x)) =
-      sturmSignVariations p q (fun p => sign (p.eval y)) := by
+    sturmSignVariations p q (sign ∘ eval x) =
+      sturmSignVariations p q (sign ∘ eval y) := by
   have hp : p ≠ 0 := by rintro rfl; simp at hpx
   have hp_mem : p ∈ sturmSeq p q := mem_sturmSeq_self hp
   have hpy : p.eval y ≠ 0 := hy p hp_mem
@@ -238,10 +238,8 @@ theorem signVariations_sturmSeq_congr {p q : K[X]} {x y : K}
     signVariations_cons_cons_of_ne_zero _ hpy hpy, ite_eq_left rfl, ite_eq_left rfl, add_zero,
     add_zero, ← map_cons, ← map_cons, ← sturmSeq_cons hp] at key
   -- the sign variations of the signs of a list are those of the list
-  have hmap (z : K) : signVariations ((sturmSeq p q).map fun s => sign (s.eval z)) =
-      signVariations ((sturmSeq p q).map (eval z)) := by
-    rw [← signVariations_map_sign ((sturmSeq p q).map (eval z)), List.map_map]; rfl
-  rw [sturmSignVariations, sturmSignVariations, hmap, hmap, key]
+  rw [sturmSignVariations, sturmSignVariations, ← List.map_map, ← List.map_map,
+    signVariations_map_sign, signVariations_map_sign, key]
 
 end SignVariations
 
