@@ -46,11 +46,9 @@ For the finite version, we avoid the "obvious" definition
 
 @[expose] public section
 
-
 variable {α β ι ι' : Type*}
 
 /-! ### On lattices with a bottom element, via `Finset.sup` -/
-
 
 namespace Finset
 
@@ -405,7 +403,7 @@ theorem iSupIndep.comp' {ι ι' : Sort*} {t : ι → α} {f : ι' → ι} (ht : 
 
 theorem iSupIndep.sSupIndep_range (ht : iSupIndep t) : sSupIndep <| range t := by
   rw [sSupIndep_iff]
-  rw [← coe_comp_rangeFactorization t] at ht
+  rw [← subtypeVal_comp_rangeFactorization t] at ht
   exact ht.comp' rangeFactorization_surjective
 
 @[simp]
@@ -565,12 +563,27 @@ lemma iSupIndep.disjoint_biSup_biSup' [IsModularLattice α]
     rw [s₀.iSup_insert j f, disjoint_comm, sup_comm]
     exact disjoint_sup_right_of_disjoint_sup_right ih this
 
+theorem sSupIndep.disjoint_sSup_sSup' [IsModularLattice α] {s t u : Set α} (hs : sSupIndep s)
+    (hts : t ⊆ s) (hus : u ⊆ s) (ht : t.Finite) (hdisj : Disjoint t u) :
+    Disjoint (sSup t) (sSup u) := by
+  have hsub {v : Set α} (hvs : v ⊆ s) : v ⊆ Set.range (Subtype.val (p := (· ∈ s))) :=
+    fun x hx => ⟨⟨x, hvs hx⟩, rfl⟩
+  rw [← biSup_preimage (hsub hts), ← biSup_preimage (hsub hus)]
+  exact (sSupIndep_iff s |>.mp hs).disjoint_biSup_biSup' (hdisj.preimage _)
+      (ht.preimage Set.injOn_subtypeVal)
+
 lemma iSupIndep.mem_of_biSup_eq_top {f : ι → α} {s : Set ι}
     (h₁ : iSupIndep f) (h₂ : ⨆ i ∈ s, f i = ⊤) {i : ι} (hi : f i ≠ ⊥) :
     i ∈ s := by
   by_contra contra
   replace h₁ : Disjoint (f i) (⨆ i ∈ s, f i) := (h₁ i).mono_right <| biSup_mono <| by aesop
   aesop
+
+theorem Finset.sSupIndep_coe_iff {s : Finset α} : sSupIndep (s : Set α) ↔ s.SupIndep id := by
+  rw [sSupIndep_iff, ← iSupIndep_comp_coe_iff_supIndep, id_comp]
+  rfl -- This is needed because the LHS has `↥(s : Set α)`, while the RHS has `↥s`.
+
+alias ⟨sSupIndep.supIndep, Finset.SupIndep.sSupIndep⟩ := Finset.sSupIndep_coe_iff
 
 end CompleteLattice
 

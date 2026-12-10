@@ -55,6 +55,7 @@ ways to move between tuples of length `n` and of length `n + 1` by adding/removi
 ### Adding in the middle
 
 For a **pivot** `p : Fin (n + 1)`,
+
 * `Fin.succAbove`: Send `i : Fin n` to
   * `i : Fin (n + 1)` if `i < p`,
   * `i + 1 : Fin (n + 1)` if `p ≤ i`.
@@ -277,6 +278,16 @@ theorem comp_tail {α : Sort*} {β : Sort*} (g : α → β) (q : Fin n.succ → 
     g ∘ tail q = tail (g ∘ q) := by
   ext j
   simp [tail]
+
+theorem cons_cons_comp_swap_zero_one {α : Sort*} (x y : α) (q : Fin n → α) :
+    cons x (cons y q) ∘ Equiv.swap 0 1 = cons y (cons x q) := by
+  ext i
+  induction i using Fin.induction with
+  | zero => simp
+  | succ i =>
+    induction i using Fin.induction with
+    | zero => simp
+    | succ i => grind [cons_succ, Equiv.swap_apply_of_ne_of_ne, succ_succ_ne_one]
 
 section Preorder
 

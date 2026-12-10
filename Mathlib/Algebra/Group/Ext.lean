@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extensionality lemmas for monoid and group structures
 
@@ -141,6 +144,9 @@ theorem DivInvMonoid.ext {M : Type*} ⦃m₁ m₂ : DivInvMonoid M⦄
 @[to_additive]
 lemma Group.toDivInvMonoid_injective {G : Type*} : Injective (@Group.toDivInvMonoid G) := by
   rintro ⟨⟩ ⟨⟩ ⟨⟩; rfl
+
+@[deprecated (since := "2026-11-29")]
+alias AddGroup.toSubNegAddMonoid_injective := AddGroup.toSubNegMonoid_injective
 
 @[to_additive (attr := ext)]
 theorem Group.ext {G : Type*} ⦃g₁ g₂ : Group G⦄

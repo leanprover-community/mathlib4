@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.RingTheory.Valuation.RankOne
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Correspondence between nontrivial nonarchimedean norms and rank one valuations
 
@@ -30,7 +33,6 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -110,7 +112,6 @@ instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
 end NormedField
 
 end
-
 
 namespace Valuation
 

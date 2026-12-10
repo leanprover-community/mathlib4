@@ -57,8 +57,8 @@ export BoundedContinuousMapClass (map_bounded)
 
 /-- Turn an element of a type `F` satisfying `BoundedContinuousMapClass F α β` into an actual
 `BoundedContinuousFunction`. -/
-def BoundedContinuousFunction.ofClass [TopologicalSpace α] [PseudoMetricSpace β] [FunLike F α β]
-    [BoundedContinuousMapClass F α β] (f : F) :
+protected def BoundedContinuousFunction.ofClass [TopologicalSpace α] [PseudoMetricSpace β]
+    [FunLike F α β] [BoundedContinuousMapClass F α β] (f : F) :
     BoundedContinuousFunction α β where
   toFun := f
   continuous_toFun := map_continuous f
@@ -89,7 +89,7 @@ instance instBoundedContinuousMapClass : BoundedContinuousMapClass (α →ᵇ β
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [BoundedContinuousMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(BoundedContinuousFunction.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : α →ᵇ β) : (f.toContinuousMap : α → β) = f := rfl
@@ -696,7 +696,6 @@ are compatible with the metric structure, then we show that the space of bounded
 functions from `α` to `β` inherits a so-called `IsBoundedSMul` structure (in particular, a
 `ContinuousMul` structure, which is the mathlib formulation of being a topological module), by
 using pointwise operations and checking that they are compatible with the uniform distance. -/
-
 
 variable {𝕜 : Type*} [PseudoMetricSpace 𝕜] [TopologicalSpace α] [PseudoMetricSpace β]
 

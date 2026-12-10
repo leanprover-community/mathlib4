@@ -20,6 +20,7 @@ This file defines pointwise algebraic operations on finsets.
 ## Main declarations
 
 For finsets `s` and `t`:
+
 * `0` (`Finset.zero`): The singleton `{0}`.
 * `1` (`Finset.one`): The singleton `{1}`.
 * `-s` (`Finset.neg`): Negation, finset of all `-x` where `x ∈ s`.
@@ -98,7 +99,7 @@ theorem singleton_one : ({1} : Finset α) = 1 :=
 theorem one_mem_one : (1 : α) ∈ (1 : Finset α) :=
   mem_singleton_self _
 
-@[to_additive (attr := simp, aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive (attr := simp)]
 theorem one_nonempty : (1 : Finset α).Nonempty :=
   ⟨1, one_mem_one⟩
 
@@ -219,7 +220,6 @@ theorem inv_nonempty_iff : s⁻¹.Nonempty ↔ s.Nonempty := image_nonempty
 alias ⟨Nonempty.of_inv, Nonempty.inv⟩ := inv_nonempty_iff
 
 attribute [to_additive] Nonempty.inv Nonempty.of_inv
-attribute [aesop safe apply (rule_sets := [finsetNonempty])] Nonempty.inv Nonempty.neg
 
 @[to_additive (attr := simp)]
 theorem inv_eq_empty : s⁻¹ = ∅ ↔ s = ∅ := image_eq_empty
@@ -309,7 +309,6 @@ open scoped Pointwise
 
 /-! ### Finset addition/multiplication -/
 
-
 section Mul
 
 variable [DecidableEq α] [Mul α] [Mul β] [FunLike F α β] [MulHomClass F α β]
@@ -369,7 +368,7 @@ theorem mul_eq_empty : s * t = ∅ ↔ s = ∅ ∨ t = ∅ :=
 theorem mul_nonempty : (s * t).Nonempty ↔ s.Nonempty ∧ t.Nonempty :=
   image₂_nonempty_iff
 
-@[to_additive (attr := aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive]
 theorem Nonempty.mul : s.Nonempty → t.Nonempty → (s * t).Nonempty :=
   Nonempty.image₂
 
@@ -584,7 +583,7 @@ theorem div_eq_empty : s / t = ∅ ↔ s = ∅ ∨ t = ∅ :=
 theorem div_nonempty : (s / t).Nonempty ↔ s.Nonempty ∧ t.Nonempty :=
   image₂_nonempty_iff
 
-@[to_additive (attr := aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive]
 theorem Nonempty.div : s.Nonempty → t.Nonempty → (s / t).Nonempty :=
   Nonempty.image₂
 
@@ -1026,7 +1025,6 @@ variable [Group α] [DivisionMonoid β] [FunLike F α β] [MonoidHomClass F α �
 variable (f : F) {s t : Finset α} {a b : α}
 
 /-! Note that `Finset` is not a `Group` because `s / s ≠ 1` in general. -/
-
 
 @[to_additive (attr := simp)]
 theorem one_mem_div_iff : (1 : α) ∈ s / t ↔ ¬Disjoint s t := by

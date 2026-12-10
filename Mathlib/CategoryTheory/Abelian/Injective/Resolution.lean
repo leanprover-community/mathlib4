@@ -18,6 +18,7 @@ import Mathlib.Tactic.AdaptationNote
 ## Main results
 
 When the underlying category is abelian:
+
 * `CategoryTheory.InjectiveResolution.desc`: Given `I : InjectiveResolution X` and
   `J : InjectiveResolution Y`, any morphism `X ⟶ Y` admits a descent to a cochain map
   `J.cocomplex ⟶ I.cocomplex`. It is a descent in the sense that `I.ι` intertwines the descent and
@@ -288,7 +289,6 @@ After that, we build the `n+1`-st object as `Injective.syzygies`
 applied to the previously constructed morphism,
 and the map from the `n`-th object as `Injective.d`.
 -/
-
 
 variable [Abelian C] [EnoughInjectives C] (Z : C)
 

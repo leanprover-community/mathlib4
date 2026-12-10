@@ -26,6 +26,7 @@ There is a coercion from `Subobject X` back to the ambient category `C`
 `P.arrow : (P : C) ⟶ X` is the inclusion morphism.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : Subobject Y ⥤ Subobject X`
 * `def map (f : X ⟶ Y) [Mono f] : Subobject X ⥤ Subobject Y`
 * `def «exists_» [HasImages C] (f : X ⟶ Y) : Subobject X ⥤ Subobject Y`
@@ -51,7 +52,7 @@ See also
 This development originally appeared in Bhavik Mehta's "Topos theory for Lean" repository,
 and was ported to mathlib by Kim Morrison.
 
-### Implementation note
+### Implementation notes
 
 Currently we describe `pullback`, `map`, etc., as functors.
 It may be better to just say that they are monotone functions,
@@ -71,7 +72,6 @@ In fact, in an abelian category (I'm not sure in what generality beyond that),
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -93,7 +93,6 @@ Since `MonoOver X` is a thin category, we use `ThinSkeleton` to take the quotien
 Essentially all the structure defined above on `MonoOver X` descends to `Subobject X`,
 with morphisms becoming inequalities, and isomorphisms becoming equations.
 -/
-
 
 /-- The category of subobjects of `X : C`, defined as isomorphism classes of monomorphisms into `X`.
 -/
