@@ -74,7 +74,7 @@ If `x = x0 + p * x1 + p^2 * x2 + ...`, where each `xi` satisfies `xi ^ p = xi`,
 and `ci` is a family of variables with `ci ≡ xi (mod p)` for each `0 ≤ i ≤ n`,
 then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`.
 -/
--- this definition only makes sense when `p` is prime
+-- this definition is only correct when `p` is prime
 @[nolint unusedArguments]
 noncomputable def wittPolynomial [Fact (Nat.Prime p)] (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
