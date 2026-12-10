@@ -5,10 +5,11 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.Algebra.UniformField
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
-public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
-public import Mathlib.Topology.Algebra.WithZeroTopology
+
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.Algebra.WithZeroTopology
 
 /-!
 # Valued fields and their completions
@@ -20,10 +21,10 @@ valuation.basic).
 We already know from valuation.topology that one can build a topology on `K` which
 makes it a topological ring.
 
-The first goal is to show `K` is a topological *field*, i.e. inversion is continuous
+The first goal is to show `K` is a topological _field_, i.e. inversion is continuous
 at every non-zero element.
 
-The next goal is to prove `K` is a *completable* topological field. This gives us
+The next goal is to prove `K` is a _completable_ topological field. This gives us
 a completion `hat K` which is a topological field. We also prove that `K` is automatically
 separated, so the map from `K` to `hat K` is injective.
 
@@ -31,7 +32,6 @@ Then we extend the valuation given on `K` to a valuation on `hat K`.
 -/
 
 @[expose] public section
-
 
 open Filter Set
 

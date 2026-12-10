@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The set of non-invertible elements of a monoid
 
@@ -20,7 +23,6 @@ public import Mathlib.RingTheory.Ideal.Maximal
 -/
 
 @[expose] public section
-
 
 variable {F α β : Type*} {a b : α}
 
@@ -72,8 +74,8 @@ variable {C : Type*} [SetLike C α]
 theorem inv_mem_of_isUnit [DivisionMonoid α] [SubmonoidClass C α] {S : C} {a : S} (ha : IsUnit a) :
     (a : α)⁻¹ ∈ S := by
   obtain ⟨u, rfl⟩ := ha
-  convert u⁻¹.val.2
-  exact (map_inv ((subtype <| ofClass S).comp <| Units.coeHom S) u).symm
+  convert u⁻¹.val.property
+  exact (map_inv ((subtype <| Submonoid.ofClass S).comp <| Units.coeHom S) u).symm
 
 section Group
 
@@ -93,7 +95,7 @@ section GroupWithZero
 variable [GroupWithZero α] [SubmonoidClass C α] {S : C} {a : S}
 
 theorem isUnit_iff_and : IsUnit a ↔ (a : α) ≠ 0 ∧ (a : α)⁻¹ ∈ S where
-  mp h := ⟨(h.map <| subtype <| ofClass S).ne_zero, inv_mem_of_isUnit h⟩
+  mp h := ⟨(h.map <| subtype <| Submonoid.ofClass S).ne_zero, inv_mem_of_isUnit h⟩
   mpr h :=
     ⟨⟨a, ⟨_, h.2⟩, Subtype.ext (mul_inv_cancel₀ h.1), Subtype.ext (inv_mul_cancel₀ h.1)⟩, rfl⟩
 

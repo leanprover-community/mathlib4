@@ -5,8 +5,9 @@ Authors: Anne Baanen, Filippo A. E. Nuccio
 -/
 module
 
-public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.Localization.Submodule
+
+import Mathlib.RingTheory.Localization.Integer
 
 /-!
 # Fractional ideals
@@ -14,7 +15,9 @@ public import Mathlib.RingTheory.Localization.Submodule
 This file defines fractional ideals of an integral domain and proves basic facts about them.
 
 ## Main definitions
+
 Let `S` be a submonoid of an integral domain `R` and `P` the localization of `R` at `S`.
+
 * `IsFractional` defines which `R`-submodules of `P` are fractional ideals
 * `FractionalIdeal S P` is the type of fractional ideals in `P`
 * a coercion `coeIdeal : Ideal R → FractionalIdeal S P`
@@ -57,7 +60,6 @@ fractional ideal, fractional ideals, invertible ideal
 
 @[expose] public section
 
-
 open IsLocalization Pointwise nonZeroDivisors
 
 section Defs
@@ -73,7 +75,8 @@ def IsFractional (I : Submodule R P) :=
 
 variable (P)
 
-/-- The fractional ideals of a domain `R` are ideals of `R` divided by some `a ∈ R`.
+/--
+The fractional ideals of a domain `R` are ideals of `R` divided by some `a ∈ R`.
 
 More precisely, let `P` be a localization of `R` at some submonoid `S`,
 then a fractional ideal `I ⊆ P` is an `R`-submodule of `P`,
@@ -92,7 +95,8 @@ open Set Submodule
 variable {R : Type*} [CommRing R] {S : Submonoid R} {P : Type*} [CommRing P]
 variable [Algebra R P]
 
-/-- Map a fractional ideal `I` to a submodule by forgetting that `∃ a, a I ⊆ R`.
+/--
+Map a fractional ideal `I` to a submodule by forgetting that `∃ a, a I ⊆ R`.
 
 This implements the coercion `FractionalIdeal S P → Submodule R P`.
 -/
@@ -100,7 +104,8 @@ This implements the coercion `FractionalIdeal S P → Submodule R P`.
 def coeToSubmodule (I : FractionalIdeal S P) : Submodule R P :=
   I.val
 
-/-- Map a fractional ideal `I` to a submodule by forgetting that `∃ a, a I ⊆ R`.
+/--
+Map a fractional ideal `I` to a submodule by forgetting that `∃ a, a I ⊆ R`.
 
 This coercion is typically called `coeToSubmodule` in lemma names
 (or `coe` when the coercion is clear from the context),
@@ -116,7 +121,7 @@ protected theorem isFractional (I : FractionalIdeal S P) : IsFractional S (I : S
 /-- An element of `S` such that `I.den • I = I.num`, see `FractionalIdeal.num` and
 `FractionalIdeal.den_mul_self_eq_num`. -/
 noncomputable def den (I : FractionalIdeal S P) : S :=
-  ⟨I.2.choose, I.2.choose_spec.1⟩
+  ⟨I.property.choose, I.property.choose_spec.1⟩
 
 /-- An ideal of `R` such that `I.den • I = I.num`, see `FractionalIdeal.den` and
 `FractionalIdeal.den_mul_self_eq_num`. -/
@@ -128,7 +133,7 @@ theorem den_mul_self_eq_num (I : FractionalIdeal S P) :
   rw [den, num, Submodule.map_comap_eq]
   refine (inf_of_le_right ?_).symm
   rintro _ ⟨a, ha, rfl⟩
-  exact I.2.choose_spec.2 a ha
+  exact I.property.choose_spec.2 a ha
 
 /-- The linear equivalence between the fractional ideal `I` and the integral ideal `I.num`
 defined by mapping `x` to `I.den • x`, assuming scalar multiplication by `I.den` is injective. -/
@@ -170,7 +175,6 @@ instance : PartialOrder (FractionalIdeal S P) := .ofSetLike (FractionalIdeal S P
 theorem mem_coeToSubmodule {I : FractionalIdeal S P} {x : P} : x ∈ (I : Submodule R P) ↔ x ∈ I :=
   Iff.rfl
 @[deprecated (since := "2026-11-09")] alias mem_coe := mem_coeToSubmodule
-
 
 /-- Partially-applied version of `FractionalIdeal.ext`. -/
 theorem coeToSubmodule_ext {I J : FractionalIdeal S P} :
@@ -258,16 +262,19 @@ theorem isFractional_of_le {I : Submodule R P} {J : FractionalIdeal S P} (hIJ : 
   intro b b_mem
   exact ha b (hIJ b_mem)
 
-/-- Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
+/--
+Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
 
-This is the function that implements the coercion `Ideal R → FractionalIdeal S P`. -/
+This is the function that implements the coercion `Ideal R → FractionalIdeal S P`.
+-/
 @[coe]
 def coeIdeal (I : Ideal R) : FractionalIdeal S P :=
   ⟨coeSubmodule P I,
    isFractional_of_le_one _ <| by simpa using coeSubmodule_mono P (le_top : I ≤ ⊤)⟩
 
 -- Is a `CoeTC` rather than `Coe` to speed up failing inference, see library note [use has_coe_t]
-/-- Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
+/--
+Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
 
 This is a bundled version of `IsLocalization.coeSubmodule : Ideal R → Submodule R P`,
 which is not to be confused with the `coe : FractionalIdeal S P → Submodule R P`,
@@ -390,6 +397,10 @@ variable (S)
 theorem coeIdeal_top : ((⊤ : Ideal R) : FractionalIdeal S P) = 1 :=
   rfl
 
+@[norm_cast]
+theorem coeIdeal_one : ((1 : Ideal R) : FractionalIdeal S P) = 1 := by
+  rw [Ideal.one_eq_top, coeIdeal_top]
+
 @[simp]
 theorem mem_one_iff {x : P} : x ∈ (1 : FractionalIdeal S P) ↔ ∃ x' : R, algebraMap R P x' = x :=
   Iff.intro (fun ⟨x', _, h⟩ => ⟨x', h⟩) fun ⟨x', h⟩ => ⟨x', ⟨⟩, h⟩
@@ -401,10 +412,12 @@ theorem one_mem_one : (1 : P) ∈ (1 : FractionalIdeal S P) :=
 
 variable {S}
 
-/-- `(1 : FractionalIdeal S P)` is defined as the R-submodule `f(R) ≤ P`.
+/--
+`(1 : FractionalIdeal S P)` is defined as the R-submodule `f(R) ≤ P`.
 
 However, this is not definitionally equal to `1 : Submodule R P`,
-which is proved in the actual `simp` lemma `coe_one`. -/
+which is proved in the actual `simp` lemma `coe_one`.
+-/
 theorem coeToSubmodule_one_eq_coeSubmodule_top :
     ↑(1 : FractionalIdeal S P) = coeSubmodule P (⊤ : Ideal R) :=
   rfl
@@ -426,7 +439,6 @@ section Lattice
 Defines the order on fractional ideals as inclusion of their underlying sets,
 and ports the lattice structure on submodules to fractional ideals.
 -/
-
 
 @[simp]
 theorem coeToSubmodule_le_coeToSubmodule {I J : FractionalIdeal S P} :
@@ -562,7 +574,8 @@ theorem _root_.IsFractional.pow {I : Submodule R P} (h : IsFractional S I) :
   | 0 => isFractional_of_le_one _ (pow_zero _).le
   | n + 1 => (pow_succ I n).symm ▸ (IsFractional.pow h n).mul h
 
-/-- `FractionalIdeal.mul` is the product of two fractional ideals,
+/--
+`FractionalIdeal.mul` is the product of two fractional ideals,
 used to define the `Mul` instance.
 
 This is only an auxiliary definition: the preferred way of writing `I.mul J` is `I * J`.

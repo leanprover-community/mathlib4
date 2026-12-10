@@ -7,13 +7,18 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.BigOperators
-public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.RingTheory.Noetherian.Basic
+
+import Mathlib.Algebra.Ring.GeomSum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Ring-theoretic supplement of Algebra.Polynomial.
 
 ## Main results
+
 * `MvPolynomial.isDomain`:
   If a ring is an integral domain, then so is its polynomial ring over finitely many variables.
 * `Polynomial.isNoetherianRing`:
@@ -136,16 +141,16 @@ theorem degreeLT_succ_eq_degreeLE {n : ℕ} : degreeLT R (n + 1) = degreeLE R n 
 `n`, formed by adding a term `X ^ n`. -/
 def monicEquivDegreeLT [Nontrivial R] (n : ℕ) :
     { p : R[X] // p.Monic ∧ p.natDegree = n } ≃ degreeLT R n where
-  toFun p := ⟨p.1.eraseLead, by
+  toFun p := ⟨p.val.eraseLead, by
     rcases p with ⟨p, hp, rfl⟩
     simp only [mem_degreeLT]
     refine lt_of_lt_of_le ?_ degree_le_natDegree
     exact degree_eraseLead_lt (Polynomial.Monic.ne_zero_of_polynomial_ne hp one_ne_zero)⟩
   invFun := fun p =>
-    ⟨X^n + p.1, monic_X_pow_add (mem_degreeLT.1 p.2), by
+    ⟨X^n + p.val, monic_X_pow_add (mem_degreeLT.1 p.property), by
         rw [natDegree_add_eq_left_of_degree_lt]
         · simp
-        · simp [mem_degreeLT.1 p.2]⟩
+        · simp [mem_degreeLT.1 p.property]⟩
   left_inv := by
     rintro ⟨p, hp, rfl⟩
     ext1
@@ -285,7 +290,7 @@ theorem coeff_restriction {p : R[X]} {n : ℕ} : ↑((restriction p).coeff n) = 
   · rfl
 
 @[deprecated coeff_restriction (since := "2026-11-16")]
-theorem coeff_restriction' {p : R[X]} {n : ℕ} : ((restriction p).coeff n).1 = p.coeff n := by
+theorem coeff_restriction' {p : R[X]} {n : ℕ} : ((restriction p).coeff n).val = p.coeff n := by
   simp
 
 @[simp]
@@ -568,7 +573,7 @@ theorem isPrime_map_C_iff_isPrime (P : Ideal R) :
   -- `(Quotient.isDomain_iff_prime (map C P : Ideal R[X]))`
   constructor
   · intro H
-    have := comap_isPrime C (map C P)
+    have := comap_isPrime (map C P) C
     convert this using 1
     ext x
     simp only [mem_comap, mem_map_C_iff]
@@ -907,7 +912,7 @@ lemma aeval_natDegree_le {R : Type*} [CommSemiring R] {m n : ℕ}
   apply (Finset.sum_le_sum _).trans this
   rintro i -
   apply Polynomial.natDegree_pow_le.trans
-  exact mul_le_mul' le_rfl (hf i)
+  grw [hf i]
 
 theorem isNoetherianRing_fin_0 [IsNoetherianRing R] :
     IsNoetherianRing (MvPolynomial (Fin 0) R) := by
@@ -993,7 +998,8 @@ theorem ker_map (f : R →+* S) :
 
 lemma ker_mapAlgHom {S₁ S₂ σ : Type*} [CommRing S₁] [CommRing S₂] [Algebra R S₁]
     [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
-    RingHom.ker (MvPolynomial.mapAlgHom (σ := σ) f) = Ideal.map MvPolynomial.C (RingHom.ker f) :=
+    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.mapAlgHom (σ := σ) f) =
+      Ideal.map MvPolynomial.C (RingHom.ker (f : S₁ →+* S₂)) :=
   MvPolynomial.ker_map (f.toRingHom : S₁ →+* S₂)
 
 end MvPolynomial

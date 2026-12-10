@@ -35,7 +35,6 @@ saying that `R` is endowed with an equivalence class of valuations.
   `[ValuativeExtension A B]` ensures that the algebra map `A → B` is compatible with the valuations
   on `A` and `B`. For example, this can be used to talk about extensions of valued fields.
 
-
 ## Remark
 
 The last two axioms in `ValuativeRel`, namely `vle_mul_cancel` and `not_vle_one_zero`, are
@@ -55,6 +54,7 @@ The `ValuativeRel` class should eventually replace the existing `Valued` typecla
 Once such a refactor happens, `ValuativeRel` could be renamed to `Valued`.
 
 ## TODO
+
 Split this file. For instance, the universal properties of `ValueGroupWithZero` and definition of
 `IsRankLeOne` could be separated out.
 -/
@@ -487,8 +487,9 @@ instance : CommMonoidWithZero (ValueGroupWithZero R) where
   mul_comm a b := by
     induction a using ValueGroupWithZero.ind
     induction b using ValueGroupWithZero.ind
-    apply ValuativeRel.ValueGroupWithZero.sound <;>
-    · simp only [Submonoid.coe_mul]
+    apply ValuativeRel.ValueGroupWithZero.sound
+    all_goals
+      simp only [Submonoid.coe_mul]
       nth_grw 2 [veq_mul_comm]
       nth_grw 6 [veq_mul_comm]
   npow n := ValueGroupWithZero.lift (fun a b => ValueGroupWithZero.mk (a ^ n) (b ^ n)) <| by
@@ -1098,6 +1099,7 @@ lemma embed_mk [v.Compatible] (x : R) (s : posSubmonoid R) :
 
 /--
 The triangle in the following diagram is commutative:
+
 ```
       restrict₀ v                embedding
     R –––––––––––> ValueGroup₀ v –––––––––> Γ
@@ -1107,6 +1109,7 @@ The triangle in the following diagram is commutative:
     ∨             /
 ValueGroupWithZero R
 ```
+
 where the first row is the map `v` factored through its image group (with zero) in `Γ`.
 -/
 @[simp]
@@ -1118,6 +1121,7 @@ lemma embed_valuation_eq_restrict₀ [v.Compatible] (x : R) :
 /--
 When `v` is `valuation R`, in the following commutative diagram where the first row is the map `v`
 factored through its image group (with zero),
+
 ```
                                  embedding
     R –––––––––––> ValueGroup₀ v –––––-–––> ValueGroupWithZero R
@@ -1127,6 +1131,7 @@ factored through its image group (with zero),
     ∨             /
 ValueGroupWithZero R
 ```
+
 the map from `ValueGroupWithZero R` to itself is identity.
 -/
 @[simp]
@@ -1148,8 +1153,8 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
   · rw [← map_mul, ← map_mul, (isEquiv (valuation R) v).lt_iff_lt] at h
     simp only [embed, coe_mk, ZeroHom.coe_mk, lift_valuation,
       OneMemClass.coe_one, map_one, div_one]
-    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.1,
-      embedding_restrict₀ s.1]
+    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.val,
+      embedding_restrict₀ s.val]
     simpa using h
   · simp [restrict₀_apply, embed]
   · simp [restrict₀_apply, embed]
@@ -1157,6 +1162,7 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
 /--
 When we have `h : w.IsEquiv v`, the image group (with zero) of `v` is
 isomorphic to that of `w` via `h.orderMonoidIso`. Then the following diagram is commutative:
+
 ```
               ValueGroup₀ w
                 ∧      |

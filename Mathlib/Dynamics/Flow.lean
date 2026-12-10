@@ -5,12 +5,13 @@ Authors: Jean Lo
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Tactic.Bound.Init
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.ContinuousOn
+
+import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
 /-!
 # Flows and invariant sets
@@ -33,7 +34,6 @@ flow onto an invariant subset, and the time-reversal of a flow by a group.
 -/
 
 @[expose] public section
-
 
 open Set Function
 
@@ -277,7 +277,7 @@ theorem IsSemiconjugacy.comp {π : α → β} {ρ : β → γ}
 theorem isSemiconjugacy_id_iff_eq (ϕ ψ : Flow τ α) : IsSemiconjugacy id ϕ ψ ↔ ϕ = ψ :=
   ⟨fun h => ext h.semiconj, fun h => h.recOn ⟨continuous_id, surjective_id, fun _ => .id_left⟩⟩
 
-/-- A flow `ψ` is called a *factor* of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
+/-- A flow `ψ` is called a _factor_ of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
 def IsFactorOf (ψ : Flow τ β) (ϕ : Flow τ α) : Prop := ∃ π : α → β, IsSemiconjugacy π ϕ ψ
 
 theorem IsSemiconjugacy.isFactorOf {π : α → β} (h : IsSemiconjugacy π ϕ ψ) : IsFactorOf ψ ϕ :=

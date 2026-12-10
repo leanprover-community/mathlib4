@@ -25,6 +25,7 @@ Note that this does not require `f` to be quasi-compact nor locally of finite ty
 We prove that this is stable under composition and base change, and is right cancellative.
 
 ## Main results
+
 - `AlgebraicGeometry.LocallyQuasiFinite` : The class of locally quasi-finite morphisms.
 - `AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton`:
   Locally quasi-finite morphisms have discrete fibers.
@@ -61,11 +62,11 @@ Being locally quasi-finite implies that `f` has discrete fibers
 (via `f.isDiscrete_preimage_singleton`).
 The converse holds under various scenarios:
 
-- `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
+* `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
   If `f` is quasi-compact, this is equivalent to `f ⁻¹ {x}` being `κ(x)`-finite for all `x`.
-- `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
+* `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
   If `f` is locally of finite type, this is equivalent to `f` having discrete fibers.
-- `locallyQuasiFinite_iff_finite_preimage_singleton`:
+* `locallyQuasiFinite_iff_finite_preimage_singleton`:
   If `f` is of finite type, this is equivalent to `f` having finite fibers.
 -/
 @[mk_iff]

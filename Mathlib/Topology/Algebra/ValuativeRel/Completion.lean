@@ -17,21 +17,21 @@ This file defines the extension of a valuation on a field `K` to its uniform com
 
 ## Main definitions
 
-- `Valuation.extension` : extends a valuation on a field `K` to `Completion K`, provided
+* `Valuation.extension` : extends a valuation on a field `K` to `Completion K`, provided
   the valuation is compatible with the topology on `K`.
-- `UniformSpace.Completion.valuativeRel` : the valuative relation on `Completion K`,
+* `UniformSpace.Completion.valuativeRel` : the valuative relation on `Completion K`,
   extending the one on `K` that is compatible (in the sense of `Valuation.Compatible`)
   with the topology.
 
 ## Main statements
 
-- `Valuation.hasBasis_nhds_coe_zero` : the neighbourhoods of `0` in the completion of `K`
+* `Valuation.hasBasis_nhds_coe_zero` : the neighbourhoods of `0` in the completion of `K`
   have a basis given by the open balls of `v.extension.restrict`.
-- `UniformSpace.Completion.isValuativeTopology` : the extended valuative relation on
+* `UniformSpace.Completion.isValuativeTopology` : the extended valuative relation on
   `Completion K` is compatible with the topology.
-- `Valuation.compatible_extension` : if `v` is compatible with the valuative relation on `K`,
+* `Valuation.compatible_extension` : if `v` is compatible with the valuative relation on `K`,
   then `v.extension` is compatible with the valuative relation on `Completion K`.
-- `Valuation.isEquiv_extension` : if `v` and `v'` are two valuations compatible with the
+* `Valuation.isEquiv_extension` : if `v` and `v'` are two valuations compatible with the
   valuative relation on `K`, then `v.extension` and `v'.extension` are equivalent to each other.
 
 ## TODO
@@ -40,9 +40,9 @@ The current approach relies on the field structure of `K`, it can be generalized
 arbitrary commutative rings.
 
 - Generalize `WithZeroTopology.topologicalSpace` to `LinearOrderedCommMonoidWithZero`
-and upgrade it to `WithZeroTopology.uniformSpace`.
+  and upgrade it to `WithZeroTopology.uniformSpace`.
 - Generalize `Valuation.extension` from fields to arbitrary commutative rings by first
-showing that the original valuation is uniformly continuous.
+  showing that the original valuation is uniformly continuous.
 - Split this file into two parts: one about valuation extension in general, and another
   about the theory specific to valued fields (the `DivisionRing` and `Field` sections).
 -/

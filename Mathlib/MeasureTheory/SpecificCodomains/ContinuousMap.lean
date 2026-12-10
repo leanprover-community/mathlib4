@@ -16,7 +16,7 @@ of a `C(Y, E)`-valued function, where `Y` is a compact topological space and `E`
 
 These are all elementary from a mathematical point of view, but they require a bit of care in order
 to be conveniently usable. In particular, to accommodate the need of families `f : X → Y → E` such
-that `f x` is only continuous for *almost every* `x`, we give a variety of results about the
+that `f x` is only continuous for _almost every_ `x`, we give a variety of results about the
 integrability of `fun x ↦ ContinuousMap.mkD (f x) g` whose assumptions only mention `f` (so that
 users don't have to convert between `f` and `fun x ↦ ContinuousMap.mkD (f x) g` by hand).
 

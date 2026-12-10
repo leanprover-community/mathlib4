@@ -20,7 +20,7 @@ in the remainder of the type. They are registered as linters in `Mathlib.Tactic.
 Currently, these linters only handle theorems. (This also includes `lemma`s and `instance`s of
 `Prop` classes.)
 
-- `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
+* `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
   `Decidable*` instance hypotheses, and could therefore be replaced by `classical` in the proof.
 
 TODO: log on type signature instead of whole command
@@ -180,7 +180,7 @@ whose types satisfy `p`. (Does not consider the body of the declaration.) Collec
 Since `logOnUnused` will only be run if its argument is nonempty, it is allowed to be expensive.
 
 Note that `p` is non-monadic, and may encounter loose bvars in its argument. This is a performance
-optimization. However, the `Parameter`s are created in a telescope, and their fields will *not*
+optimization. However, the `Parameter`s are created in a telescope, and their fields will _not_
 have loose bound variables.
 -/
 def _root_.Lean.ConstantVal.onUnusedInstancesWhere (decl : ConstantVal)

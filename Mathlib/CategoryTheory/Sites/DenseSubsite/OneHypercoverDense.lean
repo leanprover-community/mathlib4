@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence of categories of sheaves with a dense subsite that is 1-hypercover dense
 
@@ -327,7 +330,7 @@ variable {S} (s : Multifork (S.index G))
 
 /-- Auxiliary definition for `lift`. -/
 private noncomputable def liftAux (i : (data X).I₀) : s.pt ⟶ G.obj (op (F.obj ((data X).X i))) :=
-  hG₀.amalgamate ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.2)⟩
+  hG₀.amalgamate ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.property)⟩
     (fun ⟨W₀, a, ha⟩ ↦ s.ι ⟨_, F.map a ≫ (data X).f i, ha⟩) (by
       rintro ⟨W₀, a, ha⟩ ⟨Z₀, b, hb⟩ ⟨U₀, p₁, p₂, fac⟩
       exact s.condition
@@ -350,7 +353,7 @@ private noncomputable def lift : s.pt ⟶ G.obj (op X) :=
     dsimp at i₁ i₂ j ⊢
     refine Presheaf.IsSheaf.hom_ext
       hG₀ ⟨_, cover_lift F J₀ _
-        (J.pullback_stable (F.map ((data X).p₁ j) ≫ (data X).f i₁) S.2)⟩ _ _ ?_
+        (J.pullback_stable (F.map ((data X).p₁ j) ≫ (data X).f i₁) S.property)⟩ _ _ ?_
     rintro ⟨W₀, a, ha⟩
     dsimp
     simp only [assoc, ← Functor.map_comp, ← op_comp]
@@ -383,7 +386,7 @@ private lemma fac (a : S.Arrow) :
         dsimp at i j c fac₁ ⊢
         have he : S (F.map e ≫ (data X).f j) := by
           rw [fac₂, assoc, fac₁]
-          simpa only [assoc] using S.1.downward_closed a.hf (F.map d ≫ F.map b ≫ (data a.Y).f i)
+          simpa only [assoc] using S.val.downward_closed a.hf (F.map d ≫ F.map b ≫ (data a.Y).f i)
         simp only [assoc, ← Functor.map_comp, ← op_comp, ← fac₁]
         conv_lhs => simp only [op_comp, Functor.map_comp, assoc, lift_map_assoc]
         rw [← Functor.map_comp, ← op_comp, ← fac₂, liftAux_fac _ _ _ he]
@@ -400,7 +403,7 @@ private lemma hom_ext {f₁ f₂ : s.pt ⟶ G.obj (op X)}
     (h : ∀ (a : S.Arrow), f₁ ≫ G.map a.f.op = f₂ ≫ G.map a.f.op) : f₁ = f₂ :=
   Multifork.IsLimit.hom_ext (hG X) (fun i ↦ by
     refine Presheaf.IsSheaf.hom_ext hG₀
-      ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.2)⟩ _ _ ?_
+      ⟨_, cover_lift F J₀ _ (J.pullback_stable ((data X).f i) S.property)⟩ _ _ ?_
     rintro ⟨X₀, a, ha⟩
     dsimp
     simp only [assoc, ← Functor.map_comp]
@@ -487,7 +490,7 @@ lemma presheafObj_mapPreimage_condition
   simp only [assoc, ← Functor.map_comp, ← op_comp,
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₁ (c ≫ a) (c ≫ b₁) (by simp [← h₁]),
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₂ (c ≫ a) (c ≫ b₂) (by simp [← h₂])]
-  simpa [fac₁, fac₂] using presheafObj_condition_assoc _ _ _ _ _ _ _
+  simpa [fac₁, fac₂] using presheafObj_condition_assoc ..
 
 /-- The (limit) multifork with point `presheafObjπ data G₀ X` for
 the diagram given by `G₀` and `data X`. -/
@@ -595,7 +598,7 @@ noncomputable def presheafMap {X Y : C} (f : X ⟶ Y) :
 lemma presheafMap_π {X Y : C} (f : X ⟶ Y) (i : (data X).I₀) :
     presheafMap data G₀ f ≫ presheafObjπ data G₀ X i =
       restriction data G₀ ((data X).f i ≫ f) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -725,7 +728,7 @@ noncomputable def inv : G₀.obj.obj (op X₀) ⟶ (presheaf data G₀).obj (op 
 lemma inv_π (i : (data (F.obj X₀)).I₀) :
     inv data G₀ X₀ ≫ presheafObjπ data G₀ (F.obj X₀) i =
       IsDenseSubsite.mapPreimage J F G₀ ((data (F.obj X₀)).f i) :=
-  Multiequalizer.lift_ι _ _ _ _ _
+  Multiequalizer.lift_ι ..
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -786,7 +789,6 @@ lemma presheafObjObjIso_inv_naturality {X₀ Y₀ : C₀} (f : X₀ ⟶ Y₀) :
   apply presheafObj_hom_ext
   intro j
   simp [presheafObjObjIso, IsDenseSubsite.mapPreimage_comp]
-
 
 /-- The presheaf `presheaf data G₀` extends `G₀`. -/
 noncomputable def compPresheafIso : F.op ⋙ presheaf data G₀ ≅ G₀.obj :=

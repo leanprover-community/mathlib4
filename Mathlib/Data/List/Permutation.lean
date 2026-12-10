@@ -38,6 +38,7 @@ TODO. In the meantime, you can try decrypting the docstrings.
 The list of partitions is built by recursion. The permutations of `[]` are `[[]]`. Then, the
 permutations of `a :: l` are obtained by taking all permutations of `l` in order and adding `a` in
 all positions. Hence, to build `[0, 1, 2, 3].permutations'`, it does
+
 * `[[]]`
 * `[[3]]`
 * `[[2, 3], [3, 2]]`

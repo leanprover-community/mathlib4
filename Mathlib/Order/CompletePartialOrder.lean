@@ -47,7 +47,8 @@ class CompletePartialOrder (α : Type*) extends PartialOrder α, SupSet α, Orde
   /-- For each directed set `d`, `sSup d` is the least upper bound of `d`. -/
   lubOfDirected : ∀ d, DirectedOn (· ≤ ·) d → IsLUB d (sSup d)
 
-/-- Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
+/--
+Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
 such that for every directed set `d`, `sSup d` is the least upper bound of `d`.
 
 The bottom element is defined as `sSup ∅`.
@@ -81,12 +82,15 @@ hf.directedOn_range.sSup_le <| Set.forall_mem_range.2 ha
 --TODO: We could mimic more `sSup`/`iSup` lemmas
 
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
-lemma CompletePartialOrder.scottContinuous {f : α → β} :
-    ScottContinuous f ↔
+lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
+    UpperScottContinuous f ↔
     ∀ ⦃d : Set α⦄, d.Nonempty → DirectedOn (· ≤ ·) d → IsLUB (f '' d) (f (sSup d)) := by
   refine ⟨fun h d hd₁ hd₂ ↦ h hd₁ hd₂ hd₂.isLUB_sSup, fun h d hne hd a hda ↦ ?_⟩
   rw [hda.unique hd.isLUB_sSup]
   exact h hne hd
+
+@[deprecated (since := "2026-11-08")]
+alias CompletePartialOrder.scottContinuous := CompletePartialOrder.upperScottContinuous_iff
 
 open OmegaCompletePartialOrder
 

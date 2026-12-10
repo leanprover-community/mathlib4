@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.BigOperators.RingEquiv
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.GroupTheory.DedekindFinite
 public import Mathlib.LinearAlgebra.Pi
+
+import Mathlib.GroupTheory.DedekindFinite
 
 /-!
 # Matrices
@@ -105,9 +106,12 @@ def diagonalAddMonoidHom [AddZeroClass α] : (n → α) →+ Matrix n n α where
 variable (R)
 
 /-- `Matrix.diagonal` as a `LinearMap`. -/
-@[simps]
 def diagonalLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : (n → α) →ₗ[R] Matrix n n α :=
   { diagonalAddMonoidHom n α with map_smul' := diagonal_smul }
+
+@[simp]
+theorem diagonalLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : n → α) :
+  diagonalLinearMap n R α x = diagonal x := rfl
 
 variable {n α R}
 
@@ -132,8 +136,7 @@ end Diagonal
 
 section Diag
 
-variable (n α)
-
+variable (n α) in
 /-- `Matrix.diag` as an `AddMonoidHom`. -/
 @[simps]
 def diagAddMonoidHom [AddZeroClass α] : Matrix n n α →+ n → α where
@@ -141,14 +144,18 @@ def diagAddMonoidHom [AddZeroClass α] : Matrix n n α →+ n → α where
   map_zero' := diag_zero
   map_add' := diag_add
 
-variable (R)
-
+variable (n R α) in
 /-- `Matrix.diag` as a `LinearMap`. -/
-@[simps]
 def diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : Matrix n n α →ₗ[R] n → α :=
   { diagAddMonoidHom n α with map_smul' := diag_smul }
 
-variable {n α R}
+@[simp]
+theorem diagLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : Matrix n n α) :
+    diagLinearMap n R α x = diag x := rfl
+
+@[simp, norm_cast]
+theorem coe_diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] :
+    (diagLinearMap n R α : Matrix n n α → n → α) = diag := rfl
 
 @[simp]
 theorem diag_list_sum [AddMonoid α] (l : List (Matrix n n α)) : diag l.sum = (l.map diag).sum :=
@@ -196,6 +203,7 @@ theorem diagonal_pow [Fintype n] [DecidableEq n] (v : n → α) (k : ℕ) :
 sending `a` to the diagonal matrix with `a` on the diagonal.
 
 This is available in bundled forms as:
+
 * `Matrix.scalarAlgHom`
 * `Matrix.GeneralLinearGroup.scalar`
 -/
@@ -285,9 +293,11 @@ section AddHom
 variable [Add α]
 
 variable (R α) in
-/-- Extracting entries from a matrix as an additive homomorphism.
+/--
+Extracting entries from a matrix as an additive homomorphism.
 
-See also `Matrix.entryAddMonoidHom` and `Matrix.entryLinearMap`. -/
+See also `Matrix.entryAddMonoidHom` and `Matrix.entryLinearMap`.
+-/
 @[simps]
 def entryAddHom (i : m) (j : n) : AddHom (Matrix m n α) α where
   toFun M := M i j
@@ -378,7 +388,6 @@ end Matrix
 /-!
 ### Bundled versions of `Matrix.map`
 -/
-
 
 namespace Equiv
 
@@ -529,9 +538,11 @@ theorem mapMatrix_smul [Monoid A] [DistribMulAction A β] [SMulCommClass S A β]
     (a • f).mapMatrix = (a • f.mapMatrix : Matrix m n α →ₛₗ[_] _) := rfl
 
 variable (A) in
-/-- `LinearMap.mapMatrix` is itself linear in the map being applied.
+/--
+`LinearMap.mapMatrix` is itself linear in the map being applied.
 
-Alternative, this is `Matrix.map` as a bilinear map. -/
+Alternative, this is `Matrix.map` as a bilinear map.
+-/
 @[simps]
 def mapMatrixLinear [Semiring A] [Module A β] [SMulCommClass S A β] :
     (α →ₛₗ[σᵣₛ] β) →ₗ[A] (Matrix m n α →ₛₗ[σᵣₛ] Matrix m n β) where
@@ -659,10 +670,12 @@ theorem mapMatrix_trans (f : α ≃+* β) (g : β ≃+* γ) :
   rfl
 
 open MulOpposite in
-/-- For any ring `α`, we have ring isomorphism `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(α))ᵒᵖ` given by transpose.
+/--
+For any ring `α`, we have ring isomorphism `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(α))ᵒᵖ` given by transpose.
 
 See also `Matrix.transposeRingEquiv` for a version that doesn't take the opposite of `α`,
-given that its multiplication is commutative. -/
+given that its multiplication is commutative.
+-/
 @[simps apply symm_apply]
 def mopMatrix {α} [Mul α] [AddCommMonoid α] : Matrix m m αᵐᵒᵖ ≃+* (Matrix m m α)ᵐᵒᵖ where
   toFun M := op (M.transpose.map unop)
@@ -739,15 +752,16 @@ theorem mapMatrix_trans (f : α ≃ₐ[R] β) (g : β ≃ₐ[R] γ) :
     f.mapMatrix.trans g.mapMatrix = ((f.trans g).mapMatrix : Matrix m m α ≃ₐ[R] _) :=
   rfl
 
-/-- For any algebra `α` over a ring `R`, we have an `R`-algebra isomorphism
+/--
+For any algebra `α` over a ring `R`, we have an `R`-algebra isomorphism
 `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(R))ᵒᵖ` given by transpose.
 
 See also `Matrix.transposeAlgEquiv` for a version that doesn't take the opposite of `α`,
-given that its multiplication is commutative. -/
+given that its multiplication is commutative.
+-/
 @[simps!] def mopMatrix : Matrix m m αᵐᵒᵖ ≃ₐ[R] (Matrix m m α)ᵐᵒᵖ where
   __ := RingEquiv.mopMatrix
-  commutes' _ := MulOpposite.unop_injective <| by
-    ext; simp [algebraMap_matrix_apply, eq_comm, apply_ite MulOpposite.unop]
+  map_smul' _ _ := MulOpposite.unop_injective <| by ext; simp
 
 end AlgEquiv
 
@@ -836,6 +850,7 @@ variable (n m α β)
 /-- Matrices over a product are in canonical bijection with product of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.prodAddEquiv`
 * `Matrix.prodLinearEquiv`
 * `Matrix.prodRingEquiv`
@@ -901,6 +916,7 @@ variable {ι : Type*} {β : ι → Type*}
 /-- Matrices over a Pi type are in canonical bijection with tuples of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.piAddEquiv`
 * `Matrix.piLinearEquiv`
 * `Matrix.piRingEquiv`
@@ -946,7 +962,7 @@ variable (R) [CommSemiring R] [Π i, Semiring (β i)] [Π i, Algebra R (β i)]
 /-- `piEquiv` as an `AlgEquiv`. -/
 @[simps!] def piAlgEquiv : Matrix n n (Π i, β i) ≃ₐ[R] Π i, Matrix n n (β i) where
   __ := piRingEquiv
-  commutes' := (AlgHom.mk' (piRingEquiv (β := β) (n := n)).toRingHom fun _ _ ↦ rfl).commutes
+  map_smul' := map_smul (AlgHom.mk' (piRingEquiv (β := β) (n := n)).toRingHom fun _ _ ↦ rfl)
 
 @[simp] theorem toRingEquiv_piAlgEquiv :
     (piAlgEquiv (n := n) R (ι := ι) (β := β) :
@@ -1013,10 +1029,12 @@ theorem transposeLinearEquiv_symm [Semiring R] [AddCommMonoid α] [Module R α] 
 variable {m n R α}
 variable (m α)
 
-/-- `Matrix.transpose` as a `RingEquiv` to the opposite ring.
+/--
+`Matrix.transpose` as a `RingEquiv` to the opposite ring.
 
 See also `RingEquiv.mopMatrix` for a version that doesn't require `α` to have commutative
-multiplication, by taking its opposite. -/
+multiplication, by taking its opposite.
+-/
 @[simps!]
 def transposeRingEquiv [AddCommMonoid α] [CommMagma α] [Fintype m] :
     Matrix m m α ≃+* (Matrix m m α)ᵐᵒᵖ where
@@ -1036,19 +1054,20 @@ theorem transpose_list_prod [CommSemiring α] [Fintype m] [DecidableEq m] (l : L
 
 variable (R m α)
 
-/-- `Matrix.transpose` as an `AlgEquiv` to the opposite ring.
+/--
+`Matrix.transpose` as an `AlgEquiv` to the opposite ring.
 
 See also `AlgEquiv.mopMatrix` for a version that doesn't require `α` to have commutative
-multiplication, by taking its opposite. -/
+multiplication, by taking its opposite.
+-/
 @[simps!]
-def transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m] [DecidableEq m] [Algebra R α] :
+def transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m] [Algebra R α] :
     Matrix m m α ≃ₐ[R] (Matrix m m α)ᵐᵒᵖ where
   __ := transposeRingEquiv m α
-  commutes' r := by simp [algebraMap_eq_diagonal]
+  map_smul' := by simp
 
 @[simp]
-theorem toRingEquiv_transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m]
-    [DecidableEq m] [Algebra R α] :
+theorem toRingEquiv_transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m] [Algebra R α] :
     transposeAlgEquiv m R α = transposeRingEquiv m α := rfl
 
 end Transpose

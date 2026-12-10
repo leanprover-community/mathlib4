@@ -12,6 +12,7 @@ public import Mathlib.Topology.Category.Profinite.Basic
 # Compacta and Compact Hausdorff Spaces
 
 Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+
 - A type `X : Type*`
 - A "structure" map `M X → X`.
 
@@ -28,6 +29,7 @@ and the category of algebras for the *ultrafilter monad*.
 ## Notation
 
 Here are the main objects introduced in this file.
+
 - `Compactum` is the type of compacta, which we define as algebras for the ultrafilter monad.
 - `compactumToCompHaus` is the functor `Compactum ⥤ CompHaus`. Here `CompHaus` is the usual
   category of compact Hausdorff spaces.
@@ -39,6 +41,7 @@ sending an ultrafilter to its limit in `X`. The topology on `X` is then defined 
 characterization of open sets in terms of ultrafilters.
 
 Any `X : Compactum` is endowed with a coercion to `Type*`, as well as the following instances:
+
 - `TopologicalSpace X`.
 - `CompactSpace X`.
 - `T2Space X`.
@@ -52,18 +55,18 @@ topological space which satisfies `CompactSpace` and `T2Space`.
 We also add wrappers around structures which already exist. Here are the main ones, all in the
 `Compactum` namespace:
 
-- `forget : Compactum ⥤ Type*` is the forgetful functor, which induces a `ConcreteCategory`
+* `forget : Compactum ⥤ Type*` is the forgetful functor, which induces a `ConcreteCategory`
   instance for `Compactum`.
-- `free : Type* ⥤ Compactum` is the left adjoint to `forget`, and the adjunction is in `adj`.
-- `str : Ultrafilter X → X` is the structure map for `X : Compactum`.
+* `free : Type* ⥤ Compactum` is the left adjoint to `forget`, and the adjunction is in `adj`.
+* `str : Ultrafilter X → X` is the structure map for `X : Compactum`.
   The notation `X.str` is preferred.
-- `join : Ultrafilter (Ultrafilter X) → Ultrafilter X` is the monadic join for `X : Compactum`.
+* `join : Ultrafilter (Ultrafilter X) → Ultrafilter X` is the monadic join for `X : Compactum`.
   Again, the notation `X.join` is preferred.
-- `incl : X → Ultrafilter X` is the unit for `X : Compactum`. The notation `X.incl` is preferred.
+* `incl : X → Ultrafilter X` is the unit for `X : Compactum`. The notation `X.incl` is preferred.
 
 ## References
 
-- E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
+- [E. Manes, *Algebraic theories*][manes1976]
 - https://ncatlab.org/nlab/show/ultrafilter
 -/
 

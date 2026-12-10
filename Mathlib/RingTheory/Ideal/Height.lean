@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Height of an Ideal
 
@@ -295,7 +298,7 @@ lemma Ideal.height_le_iff_covBy {p : Ideal R} {n : ℕ} [p.IsPrime] [IsNoetheria
 
 /-- Use `RingEquiv.height_comap` instead, which does not assume `IsPrime`. -/
 private lemma RingEquiv.height_comap_of_isPrime {S : Type*} [CommRing S] (e : R ≃+* S)
-    (p : Ideal S) [p.IsPrime] : (p.comap e).height = p.height := by
+    (p : Ideal S) [p.IsPrime] : (p.comap (e : R →+* S)).height = p.height := by
   rw [height_eq_primeHeight, height_eq_primeHeight, primeHeight, primeHeight,
     ← Order.height_orderIso (PrimeSpectrum.comapEquiv e.symm) ⟨p, ‹_›⟩]
   have := p.map_comap_of_equiv e.symm
@@ -303,19 +306,17 @@ private lemma RingEquiv.height_comap_of_isPrime {S : Type*} [CommRing S] (e : R 
 
 @[simp]
 lemma RingEquiv.height_comap {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal S) :
-    (I.comap e).height = I.height := by
+    (I.comap (e : R →+* S)).height = I.height := by
   refine (Equiv.iInf_congr e.idealComapOrderIso fun J ↦ (Equiv.iInf_congr ?_ fun h ↦ ?_).symm).symm
   · refine .ofIff ?_
-    rw [← Ideal.comap_coe,
-      Ideal.comap_minimalPrimes_eq_of_surjective (f := (↑e : R →+* S)) e.surjective]
+    rw [Ideal.comap_minimalPrimes_eq_of_surjective (f := (↑e : R →+* S)) e.surjective]
     exact e.idealComapOrderIso.injective.mem_set_image.symm
   · have : J.IsPrime := h.isPrime
-    simp only [EquivLike.coe_coe, RingEquiv.idealComapOrderIso_apply,
-      ← Ideal.height_eq_primeHeight, RingEquiv.height_comap_of_isPrime]
+    simp [← Ideal.height_eq_primeHeight, RingEquiv.height_comap_of_isPrime]
 
 @[simp]
 lemma RingEquiv.height_map {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal R) :
-    (I.map e).height = I.height := by
+    (I.map (e : R →+* S)).height = I.height := by
   rw [← Ideal.comap_symm e, height_comap]
 
 /-- `dim R ≤ n` if and only if the height of all prime ideals is less than `n`. -/
@@ -346,16 +347,18 @@ private theorem IsLocalization.height_under_eq_of_isPrime (S : Submonoid R) {A :
     Order.height_eq_krullDim_Iic]
   let e := IsLocalization.orderIsoOfPrime S A
   have H (p : Ideal R) (hp : p ≤ J.comap (algebraMap R A)) : Disjoint (S : Set R) p :=
-    Set.disjoint_of_subset_right hp (e ⟨_, ‹J.IsPrime›⟩).2.2
+    Set.disjoint_of_subset_right hp (e ⟨_, ‹J.IsPrime›⟩).property.2
   exact Order.krullDim_eq_of_orderIso
-    { toFun I := ⟨⟨I.1.asIdeal.comap (algebraMap R A), (e ⟨_, I.1.isPrime⟩).2.1⟩,
-        Ideal.comap_mono I.2⟩
-      invFun I := ⟨⟨_, (e.symm ⟨_, I.1.isPrime, H _ I.2⟩).2⟩, Ideal.map_le_iff_le_comap.mpr I.2⟩
+    { toFun I := ⟨⟨I.val.asIdeal.comap (algebraMap R A), (e ⟨_, I.val.isPrime⟩).property.1⟩,
+        Ideal.comap_mono I.property⟩
+      invFun I := ⟨⟨_, (e.symm ⟨_, I.val.isPrime, H _ I.property⟩).property⟩,
+        Ideal.map_le_iff_le_comap.mpr I.property⟩
       left_inv I := Subtype.ext <| PrimeSpectrum.ext_iff.mpr <|
-        congrArg (fun I ↦ I.1) (e.left_inv ⟨_, I.1.isPrime⟩)
+        congrArg (fun I ↦ I.val) (e.left_inv ⟨_, I.val.isPrime⟩)
       right_inv I := Subtype.ext <| PrimeSpectrum.ext_iff.mpr <|
-        congrArg (fun I ↦ I.1) (e.right_inv ⟨_, I.1.isPrime, H _ I.2⟩)
-      map_rel_iff' {I₁ I₂} := @RelIso.map_rel_iff _ _ _ _ e ⟨_, I₁.1.isPrime⟩ ⟨_, I₂.1.isPrime⟩ }
+        congrArg (fun I ↦ I.val) (e.right_inv ⟨_, I.val.isPrime, H _ I.property⟩)
+      map_rel_iff' {I₁ I₂} :=
+        @RelIso.map_rel_iff _ _ _ _ e ⟨_, I₁.val.isPrime⟩ ⟨_, I₂.val.isPrime⟩ }
 
 theorem IsLocalization.height_under (S : Submonoid R) {A : Type*} [CommRing A] [Algebra R A]
     [IsLocalization S A] (J : Ideal A) : (J.under R).height = J.height := by

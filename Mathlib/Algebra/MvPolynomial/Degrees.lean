@@ -25,7 +25,6 @@ monomial of $P$.
 
 * `MvPolynomial.degreeOf n p : ℕ` : the total degree of `p` with respect to the variable `n`.
   For example if `p = x⁴y+yz` then `degreeOf y p = 1`.
-
 * `MvPolynomial.totalDegree p : ℕ` :
   the max of the sizes of the multisets `s` whose monomials `X^s` occur in `p`.
   For example if `p = x⁴y+yz` then `totalDegree p = 5`.
@@ -50,7 +49,6 @@ As in other polynomial files, we typically use the notation:
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Function Finsupp AddMonoidAlgebra
@@ -70,7 +68,6 @@ variable [CommSemiring R] {p q : MvPolynomial σ R}
 section Degrees
 
 /-! ### `degrees` -/
-
 
 /-- The maximal degrees of each variable in a multi-variable polynomial, expressed as a multiset.
 
@@ -210,7 +207,6 @@ end Degrees
 section DegreeOf
 
 /-! ### `degreeOf` -/
-
 
 /-- `degreeOf n p` gives the highest power of $X_n$ that appears in `p` -/
 def degreeOf (n : σ) (p : MvPolynomial σ R) : ℕ :=
@@ -426,7 +422,6 @@ end DegreeOf
 section TotalDegree
 
 /-! ### `totalDegree` -/
-
 
 /-- `totalDegree p` gives the maximum |s| over the monomials X^s in `p` -/
 def totalDegree (p : MvPolynomial σ R) : ℕ :=

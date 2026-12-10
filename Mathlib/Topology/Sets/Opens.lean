@@ -24,18 +24,18 @@ We define the subtype of open sets in a topological space.
 
 ### Bundled open sets
 
-- `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
-- `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
+* `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
+* `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
   basis.
-- `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
-- `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
+* `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
+* `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
   codomain of a homeomorphism.
 
 ### Bundled open neighborhoods
 
-- `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
+* `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
   `x : α`.
-- `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
+* `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
   `f : C(α, β)`.
 
 ## Main results
@@ -45,8 +45,8 @@ We define order structures on both `Opens α` (`CompleteLattice`, `Frame`) and `
 
 ## TODO
 
-- Rename `TopologicalSpace.Opens` to `Open`?
-- Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
+* Rename `TopologicalSpace.Opens` to `Open`?
+* Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
 -/
 
 @[expose] public section
@@ -300,7 +300,7 @@ theorem isOpenEmbedding_of_le {U V : Opens α} (i : U ≤ V) :
   toIsEmbedding := .inclusion i
   isOpen_range := by
     rw [Set.range_inclusion i]
-    exact U.isOpen.preimage continuous_subtype_val
+    exact U.isOpen.preimage continuous_subtypeVal
 
 theorem not_nonempty_iff_eq_bot (U : Opens α) : ¬Set.Nonempty (U : Set α) ↔ U = ⊥ := by
   rw [← coe_inj, coe_bot, ← Set.not_nonempty_iff_eq_empty]
@@ -357,7 +357,7 @@ lemma IsBasis.exists_iSup_eq {X : Type u} [TopologicalSpace X] {ι : Type*}
     (W : TopologicalSpace.Opens X) : ∃ (κ : Type u) (a : κ → ι), W = ⨆ (k : κ), U (a k) := by
   obtain ⟨Us, hsub, hUs⟩ := Opens.isBasis_iff_cover.mp hU W
   choose a ha using hsub
-  use Us, fun i ↦ a i.2
+  use Us, fun i ↦ a i.property
   simp [hUs, ha, sSup_eq_iSup' Us]
 
 lemma IsBasis.exists_iSup_eq_of_isCompact {X : Type u} [TopologicalSpace X] {ι : Type*}
@@ -388,7 +388,7 @@ lemma IsBasis.exists_finite_of_isCompact {B : Set (Opens α)} (hB : IsBasis B) {
     (hU : IsCompact U.carrier) : ∃ Us ⊆ B, Us.Finite ∧ U = sSup Us := by
   classical
   obtain ⟨Us', hsub, hsup⟩ := isBasis_iff_cover.mp hB U
-  obtain ⟨t, ht⟩ := hU.elim_finite_subcover (fun s : Us' ↦ s.1) (fun s ↦ s.1.is_open')
+  obtain ⟨t, ht⟩ := hU.elim_finite_subcover (fun s : Us' ↦ s.val) (fun s ↦ s.val.is_open')
     (by simp [hsup])
   refine ⟨Finset.image Subtype.val t, subset_trans (by simp) hsub, Finset.finite_toSet _, ?_⟩
   exact le_antisymm (subset_trans (a := U.carrier) ht (by simp))
@@ -472,8 +472,8 @@ theorem comap_injective [T0Space β] : Injective (comap : C(α, β) → FrameHom
 /-- A homeomorphism induces an order-preserving equivalence on open sets, by taking comaps. -/
 @[simps -fullyApplied apply]
 def _root_.Homeomorph.opensCongr (f : α ≃ₜ β) : Opens α ≃o Opens β where
-  toFun := Opens.comap (f.symm : C(β, α))
-  invFun := Opens.comap (f : C(α, β))
+  toFun := Opens.comap f.symm.toContinuousMap
+  invFun := Opens.comap f.toContinuousMap
   left_inv _ := ext <| f.toEquiv.preimage_symm_preimage _
   right_inv _ := ext <| f.toEquiv.symm_preimage_preimage _
   map_rel_iff' := by
