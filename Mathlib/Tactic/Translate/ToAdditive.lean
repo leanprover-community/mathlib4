@@ -407,4 +407,17 @@ for the rest of the file current. `src` and `tgt` should both be capitalized. -/
 elab "to_additive_name_hint" src:ident tgt:ident : command => do
   guessNameExt.addTranslation src tgt
 
+/--
+`to_additive_for src := e` tells `to_additive` to translate the constant `src` to `e`,
+where `e` can be an arbitrary expression.
+To see the expected type of `e` and/or provide a tactic proof, use `to_additive_for src := by ...`
+
+TODO: this currently doesn't accept the `(dont_translate := ...)`/`(relevant_arg := ...)` syntax.
+  This can be added if necessary.
+-/
+elab tk:"to_additive_for" src:ident " := " tgt:term : command => Command.liftTermElabM do
+  let src ← realizeGlobalConstNoOverloadWithInfo src
+  withRef tk do
+    addTranslationFor data src tgt (dontTranslate := []) (relevantArg? := none)
+
 end Mathlib.Tactic.ToAdditive
