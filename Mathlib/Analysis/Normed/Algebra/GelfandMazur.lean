@@ -283,7 +283,7 @@ private lemma le_aeval_of_isMonicOfDegree {x : F} {M : ℝ} (hM : 0 ≤ M)
     obtain ⟨f₁, f₂, hf₁, hf₂, H⟩ := hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
     obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
     rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab, aeval_eq_φ x (a, b)]
-    exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
+    grw [ih hf₂, h (a, b)]
 
 /-- The key step in the proof: if `a` and `b` are real numbers minimizing `‖φ x (a, b)‖`,
 and the minimal value is strictly positive, then the function `(s, t) ↦ ‖φ x (s, t)‖`

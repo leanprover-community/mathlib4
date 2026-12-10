@@ -49,7 +49,8 @@ numbers, such that the entries in each row are weakly increasing (left to right)
 in each column are strictly increasing (top to bottom).
 
 Here, a semistandard Young tableau is represented as an unrestricted function `ℕ → ℕ → ℕ` that, for
-reasons of extensionality, is required to vanish outside `μ`. -/
+reasons of extensionality, is required to vanish outside `μ`.
+-/
 structure SemistandardYoungTableau (μ : YoungDiagram) where
   /-- `entry i j` is value of the `(i, j)` entry of the SSYT `μ`. -/
   entry : ℕ → ℕ → ℕ

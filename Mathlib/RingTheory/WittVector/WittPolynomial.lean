@@ -51,7 +51,6 @@ form a basis for `MvPolynomial ℕ R`, equivalent to the standard basis.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -66,12 +65,14 @@ open Finsupp (single)
 variable (p : ℕ)
 variable (R : Type*) [CommRing R]
 
-/-- `wittPolynomial p R n` is the `n`-th Witt polynomial
+/--
+`wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 
 If `x = x0 + p * x1 + p^2 * x2 + ...`, where each `xi` satisfies `xi ^ p = xi`,
 and `ci` is a family of variables with `ci ≡ xi (mod p)` for each `0 ≤ i ≤ n`,
-then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`. -/
+then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`.
+-/
 noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 

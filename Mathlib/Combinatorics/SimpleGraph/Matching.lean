@@ -28,24 +28,19 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 * `SimpleGraph.Subgraph.IsMatching`: `M.IsMatching` means that `M` is a matching of its
   underlying graph.
-
 * `SimpleGraph.Subgraph.IsPerfectMatching` defines when a subgraph `M` of a simple graph is a
   perfect matching, denoted `M.IsPerfectMatching`.
 
 * `SimpleGraph.IsMatchingFree` means that a graph `G` has no perfect matchings.
-
 * `SimpleGraph.IsCycles` means that a graph consists of cycles (including cycles of length 0,
   also known as isolated vertices)
-
 * `SimpleGraph.IsAlternating` means that edges in a graph `G` are alternatingly
   included and not included in some other graph `G'`
 
 ## TODO
 
 * Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
-
 * Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
-
 * Tutte's Theorem
 -/
 
@@ -62,7 +57,7 @@ namespace Subgraph
 
 /--
 The subgraph `M` of `G` is a matching if every vertex of `M` is incident to exactly one edge in `M`.
-We say that the vertices in `M.support` are *matched* or *saturated*.
+We say that the vertices in `M.support` are _matched_ or _saturated_.
 -/
 def IsMatching (M : Subgraph G) : Prop := ∀ ⦃v⦄, v ∈ M.verts → ∃! w, M.Adj v w
 

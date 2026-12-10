@@ -18,9 +18,9 @@ This file defines a number field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `NumberField` defines a number field as a field which has characteristic zero and is finite
+* `NumberField` defines a number field as a field which has characteristic zero and is finite
   dimensional over ℚ.
-- `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
+* `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
   as the integral closure of ℤ in the number field.
 
 ## Implementation notes
@@ -251,14 +251,16 @@ instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
 
 variable {K}
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `FaithfulSMul.algebraMap_injective`.
 -/
 lemma coe_injective : Function.Injective (algebraMap (𝓞 K) K) :=
   FaithfulSMul.algebraMap_injective _ _
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_eq_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
@@ -266,7 +268,8 @@ This is a convenient abbreviation for `map_eq_zero_iff` applied to
 lemma coe_eq_zero_iff {x : 𝓞 K} : algebraMap _ K x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ coe_injective
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_ne_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.

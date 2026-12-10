@@ -54,7 +54,8 @@ One more interpretation: `f` is a measurable embedding if it defines a measurabl
 range and the range is a measurable set. One implication is formalized as
 `MeasurableEmbedding.equivRange`; the other one follows from
 `MeasurableEquiv.measurableEmbedding`, `MeasurableEmbedding.subtypeVal`, and
-`MeasurableEmbedding.comp`. -/
+`MeasurableEmbedding.comp`.
+-/
 structure MeasurableEmbedding [MeasurableSpace α] [MeasurableSpace β] (f : α → β) : Prop where
   /-- A measurable embedding is injective. -/
   protected injective : Injective f
@@ -567,10 +568,12 @@ def piFinTwo (α : Fin 2 → Type*) [∀ i, MeasurableSpace (α i)] : (∀ i, α
 def finTwoArrow : (Fin 2 → α) ≃ᵐ α × α :=
   piFinTwo fun _ => α
 
-/-- Measurable equivalence between `Π j : Fin (n + 1), α j` and
+/--
+Measurable equivalence between `Π j : Fin (n + 1), α j` and
 `α i × Π j : Fin n, α (Fin.succAbove i j)`.
 
-Measurable version of `Fin.insertNthEquiv`. -/
+Measurable version of `Fin.insertNthEquiv`.
+-/
 @[simps! -fullyApplied]
 def piFinSuccAbove {n : ℕ} (α : Fin (n + 1) → Type*) [∀ i, MeasurableSpace (α i)]
     (i : Fin (n + 1)) : (∀ j, α j) ≃ᵐ α i × ∀ j, α (i.succAbove j) where

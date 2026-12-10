@@ -43,13 +43,15 @@ open Function
 
 variable {F α β γ δ : Type*}
 
-/-- `OrderRingHom α β`, denoted `α →+*o β`,
+/--
+`OrderRingHom α β`, denoted `α →+*o β`,
 is the type of monotone semiring homomorphisms from `α` to `β`.
 
 When possible, instead of parametrizing results over `(f : OrderRingHom α β)`,
 you should parametrize over `(F : Type*) [OrderRingHomClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `OrderRingHomClass`. -/
+When you extend this structure, make sure to extend `OrderRingHomClass`.
+-/
 structure OrderRingHom (α β : Type*) [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
   [Preorder β] extends α →+* β, α →o β where
 
@@ -62,13 +64,15 @@ add_decl_doc OrderRingHom.toOrderHom
 @[inherit_doc]
 infixl:25 " →+*o " => OrderRingHom
 
-/-- `OrderRingIso α β`, denoted as `α ≃+*o β`,
+/--
+`OrderRingIso α β`, denoted as `α ≃+*o β`,
 is the type of order-preserving semiring isomorphisms between `α` and `β`.
 
 When possible, instead of parametrizing results over `(f : OrderRingIso α β)`,
 you should parametrize over `(F : Type*) [OrderRingIsoClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `OrderRingIsoClass`. -/
+When you extend this structure, make sure to extend `OrderRingIsoClass`.
+-/
 structure OrderRingIso (α β : Type*) [Mul α] [Add α] [Mul β] [Add β] [LE α] [LE β] extends
   α ≃+* β where
   /-- The proposition that the function preserves the order bijectively. -/

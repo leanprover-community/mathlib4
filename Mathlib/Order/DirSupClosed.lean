@@ -20,8 +20,8 @@ nonempty directed set `t` is contained in `s`, then `t` and `s` must have nonemp
 
 ## Main definitions
 
-- `DirSupClosed`: sets closed under directed suprema.
-- `DirSupInacc`: sets inaccessible by directed suprema.
+* `DirSupClosed`: sets closed under directed suprema.
+* `DirSupInacc`: sets inaccessible by directed suprema.
 -/
 
 @[expose] public section

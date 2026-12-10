@@ -31,7 +31,7 @@ TODO (Artie Khovanov) : real algebraic numbers, hyperreals form a real closed fi
 
 ## Main Definitions
 
-- `IsRealClosed R` is the typeclass saying `R` is a real closed field.
+* `IsRealClosed R` is the typeclass saying `R` is a real closed field.
 
 ## Tags
 
@@ -44,6 +44,7 @@ open Polynomial
 
 /--
 A field `R` is real closed if all of the following hold:
+
 1. `R` is real (that is, `-1` is not a sum of squares in `R`).
 2. for every `x` in `R`, one of `x` or `-x` is a square.
 3. every odd-degree polynomial over `R` has a root in `R`.

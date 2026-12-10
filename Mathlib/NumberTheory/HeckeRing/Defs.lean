@@ -142,13 +142,15 @@ theorem diag_right [IsHeckeTriple Δ H₁ H₂] : IsHeckeTriple Δ H₂ H₂ :=
 
 end IsHeckeTriple
 
-/-- The setoid on `Δ` identifying elements with the same double coset `H₁gH₂ = H₁hH₂`, pulled
+/--
+The setoid on `Δ` identifying elements with the same double coset `H₁gH₂ = H₁hH₂`, pulled
 back from `DoubleCoset.setoid` along the inclusion `Δ ↪ G`.
 
 This is an `abbrev` rather than a global instance: the subgroups `H₁, H₂` cannot be inferred
 from the submonoid `Δ`, so this cannot participate in instance search (and a global instance
 would also create a `Setoid` diamond on `↥Δ` with the left-coset setoid). The quotient map is
-`HeckeCoset.mk`. -/
+`HeckeCoset.mk`.
+-/
 abbrev HeckeCoset.setoid (Δ : Submonoid G) (H₁ H₂ : Subgroup G) : Setoid Δ :=
   (DoubleCoset.setoid (H₁ : Set G) H₂).comap Subtype.val
 
