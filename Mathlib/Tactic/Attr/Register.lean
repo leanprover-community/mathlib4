@@ -15,8 +15,8 @@ public import Mathlib.Init
 In this file we define all `simp`-like and `label`-like attributes used in `Mathlib`. We declare all
 of them in one file for two reasons:
 
-- in Lean 4, one cannot use an attribute in the same file where it was declared;
-- this way it is easy to see which simp sets contain a given lemma.
+* in Lean 4, one cannot use an attribute in the same file where it was declared;
+* this way it is easy to see which simp sets contain a given lemma.
 -/
 
 public meta section
@@ -167,13 +167,13 @@ The simp set makes the following choice of normal form
 
 ## Notes
 
-- It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
+* It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
   It is often useful to `trans` (or `calc`) with a term containing
   `(ε ⊗ₘ _) ∘ₗ δ` or `(_ ⊗ₘ ε) ∘ₗ δ`,
   and use one of `map_counit_comp_comul_left` `map_counit_comp_comul_right`
   `map_counit_comp_comul_left_assoc` `map_counit_comp_comul_right_assoc` to continue.
 
-- Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
+* Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
   so we wrap it inside a rudimentary simproc that only fires when `g ≠ id`.
 -/
 register_simp_attr coassoc_simps

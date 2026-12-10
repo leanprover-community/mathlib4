@@ -18,8 +18,8 @@ Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 `X` being moreover compact,
 and let `f : X × Y → ℝ` be a function such that
 
-- for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
-- for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+* for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
+* for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
 
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
@@ -47,9 +47,9 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## TODO
 
-- Spell out the particular case of von Neumann theorem.
+* Spell out the particular case of von Neumann theorem.
 
-- Use the Dedekind MacNeille completion of a linear order to simplify
+* Use the Dedekind MacNeille completion of a linear order to simplify
   the statement of `DMCompletion.exists_isSaddlePointOn`.
 
 ## References

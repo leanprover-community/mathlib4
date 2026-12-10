@@ -23,17 +23,17 @@ but do not affect correctness nor global coherence of mathlib.
 
 This file defines the following linters:
 
-- the `setOption` linter checks for the presence of `set_option` commands activating
+* the `setOption` linter checks for the presence of `set_option` commands activating
   options disallowed in mathlib: these are meant to be temporary, and not for polished code.
   It also checks for `maxHeartbeats` options being present which are not scoped to single commands.
-- the `missingEnd` linter checks for sections or namespaces which are not closed by the end
+* the `missingEnd` linter checks for sections or namespaces which are not closed by the end
   of the file: enforcing this invariant makes minimising files or moving code between files easier
-- the `longFile` linter checks for files which have more than 1500 lines
-- the `longLine` linter checks for lines which have more than 100 characters
-- the `openClassical` linter checks for `open (scoped) Classical` statements which are not
+* the `longFile` linter checks for files which have more than 1500 lines
+* the `longLine` linter checks for lines which have more than 100 characters
+* the `openClassical` linter checks for `open (scoped) Classical` statements which are not
   scoped to a single declaration
-- the `show` linter checks for `show`s that change the goal and should be replaced by `change`
-- the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
+* the `show` linter checks for `show`s that change the goal and should be replaced by `change`
+* the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
   by containing a double underscore. The `defsWithUnderscore` environment linter checks for
   definitions whose name contains an underscore: that is also very likely to be a violation of
   mathlib's naming convention.

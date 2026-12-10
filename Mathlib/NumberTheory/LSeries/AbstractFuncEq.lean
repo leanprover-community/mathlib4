@@ -42,18 +42,18 @@ See the sections *Main theorems on weak FE-pairs* and
 *Main theorems on strong FE-pairs* below.
 
 * Weak FE pairs:
-  - `WeakFEPair.Λ₀`: and `WeakFEPair.Λ`: functions of `s : ℂ`
-  - `WeakFEPair.differentiable_Λ₀`: `Λ₀` is entire
-  - `WeakFEPair.differentiableAt_Λ`: `Λ` is differentiable away from `s = 0` and `s = k`
-  - `WeakFEPair.hasMellin`: for `k < re s`, `Λ s` equals the Mellin transform of `f - f₀`
-  - `WeakFEPair.functional_equation₀`: the functional equation for `Λ₀`
-  - `WeakFEPair.functional_equation`: the functional equation for `Λ`
-  - `WeakFEPair.Λ_residue_k`: computation of the residue at `k`
-  - `WeakFEPair.Λ_residue_zero`: computation of the residue at `0`.
+  * `WeakFEPair.Λ₀`: and `WeakFEPair.Λ`: functions of `s : ℂ`
+  * `WeakFEPair.differentiable_Λ₀`: `Λ₀` is entire
+  * `WeakFEPair.differentiableAt_Λ`: `Λ` is differentiable away from `s = 0` and `s = k`
+  * `WeakFEPair.hasMellin`: for `k < re s`, `Λ s` equals the Mellin transform of `f - f₀`
+  * `WeakFEPair.functional_equation₀`: the functional equation for `Λ₀`
+  * `WeakFEPair.functional_equation`: the functional equation for `Λ`
+  * `WeakFEPair.Λ_residue_k`: computation of the residue at `k`
+  * `WeakFEPair.Λ_residue_zero`: computation of the residue at `0`.
 
 * Strong FE pairs:
-  - `IsStrongFEPair.differentiable_Λ`: `Λ` is entire
-  - `IsStrongFEPair.hasMellin`: `Λ` is everywhere equal to the Mellin transform of `f`
+  * `IsStrongFEPair.differentiable_Λ`: `Λ` is entire
+  * `IsStrongFEPair.hasMellin`: `Λ` is everywhere equal to the Mellin transform of `f`
 -/
 
 @[expose] public section

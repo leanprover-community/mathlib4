@@ -98,21 +98,21 @@ b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
 
 ## Main declarations
 
-+ `ContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A` satisfying
+* `ContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A` satisfying
   `p a` has a star algebra homomorphism from the continuous `R`-valued functions on the
   `R`-spectrum of `a` into the algebra `A`. This map is a closed embedding, and satisfies the
   **spectral mapping theorem**.
-+ `cfcHom : p a → C(spectrum R a, R) →⋆ₐ[R] A`: the underlying star algebra homomorphism for an
+* `cfcHom : p a → C(spectrum R a, R) →⋆ₐ[R] A`: the underlying star algebra homomorphism for an
   element satisfying property `p`.
-+ `cfc : (R → R) → A → A`: an unbundled version of `cfcHom` which takes the junk value `0` when
+* `cfc : (R → R) → A → A`: an unbundled version of `cfcHom` which takes the junk value `0` when
   `cfcHom` is not defined.
-+ `cfcUnits`: builds a unit from `cfc f a` when `f` is nonzero and continuous on the
+* `cfcUnits`: builds a unit from `cfc f a` when `f` is nonzero and continuous on the
   spectrum of `a`.
 
 ## Main theorems
 
-+ `cfc_comp : cfc (x ↦ g (f x)) a = cfc g (cfc f a)`
-+ `cfc_polynomial`: the continuous functional calculus extends the polynomial functional calculus.
+* `cfc_comp : cfc (x ↦ g (f x)) a = cfc g (cfc f a)`
+* `cfc_polynomial`: the continuous functional calculus extends the polynomial functional calculus.
 
 ## Implementation notes
 
@@ -148,17 +148,17 @@ section Basic
 /-- A star `R`-algebra `A` has a *continuous functional calculus* for elements satisfying the
 property `p : A → Prop` if
 
-+ for every such element `a : A` there is a star algebra homomorphism
+* for every such element `a : A` there is a star algebra homomorphism
   `cfcHom : C(spectrum R a, R) →⋆ₐ[R] A` sending the (restriction of) the identity map to `a`.
-+ `cfcHom` is continuous and injective and the spectrum of the image of function `f` is its range.
-+ `cfcHom` preserves the property `p`.
-+ `p 0` is true, which ensures among other things that `p ≠ fun _ ↦ False`.
+* `cfcHom` is continuous and injective and the spectrum of the image of function `f` is its range.
+* `cfcHom` preserves the property `p`.
+* `p 0` is true, which ensures among other things that `p ≠ fun _ ↦ False`.
 
 The property `p` is marked as an `outParam` so that the user need not specify it. In practice,
 
-+ for `R := ℂ`, we choose `p := IsStarNormal`,
-+ for `R := ℝ`, we choose `p := IsSelfAdjoint`,
-+ for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
+* for `R := ℂ`, we choose `p := IsStarNormal`,
+* for `R := ℝ`, we choose `p := IsSelfAdjoint`,
+* for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
 
 Instead of directly providing the data we opt instead for a `Prop` class. In all relevant cases,
 the continuous functional calculus is uniquely determined, and utilizing this approach

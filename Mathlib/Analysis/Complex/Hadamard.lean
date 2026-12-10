@@ -31,26 +31,26 @@ In this file we present a proof of Hadamard's three-lines Theorem.
 
 ## Main definitions
 
-- `Complex.HadamardThreeLines.verticalStrip` :
+* `Complex.HadamardThreeLines.verticalStrip` :
     The vertical strip defined by : `re ⁻¹' Ioo a b`
 
-- `Complex.HadamardThreeLines.verticalClosedStrip` :
+* `Complex.HadamardThreeLines.verticalClosedStrip` :
     The vertical strip defined by : `re ⁻¹' Icc a b`
 
-- `Complex.HadamardThreeLines.sSupNormIm` :
+* `Complex.HadamardThreeLines.sSupNormIm` :
     The supremum function on vertical lines defined by : `sSup {|f(z)| : z.re = x}`
 
-- `Complex.HadamardThreeLines.interpStrip` :
+* `Complex.HadamardThreeLines.interpStrip` :
     The interpolation between the `sSupNormIm` on the edges of the vertical strip `re⁻¹ [0, 1]`.
 
-- `Complex.HadamardThreeLines.interpStrip` :
+* `Complex.HadamardThreeLines.interpStrip` :
     The interpolation between the `sSupNormIm` on the edges of any vertical strip.
 
-- `Complex.HadamardThreeLines.invInterpStrip` :
+* `Complex.HadamardThreeLines.invInterpStrip` :
     Inverse of the interpolation between the `sSupNormIm` on the edges of the
     vertical strip `re⁻¹ [0, 1]`.
 
-- `Complex.HadamardThreeLines.F` :
+* `Complex.HadamardThreeLines.F` :
     Function defined by `f` times `invInterpStrip`. Convenient form for proofs.
 
 ## Note

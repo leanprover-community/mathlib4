@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 ## Main results
 
-- `IsNoetherianRing.of_prime`: a ring where all prime ideals are finitely generated is a noetherian
+* `IsNoetherianRing.of_prime`: a ring where all prime ideals are finitely generated is a noetherian
   ring
 
 ## References

@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Finiteness.Cardinality
 
 In this file we define the following property of rings:
 
-- `OrzechProperty R` is a type class stating that `R` satisfies the following property:
+* `OrzechProperty R` is a type class stating that `R` satisfies the following property:
   for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
   It was introduced in papers by Orzech [orzech1971], Djoković [djokovic1973] and
@@ -23,10 +23,10 @@ In this file we define the following property of rings:
 
 It's proved in the above papers that
 
-- a left-Noetherian ring (not necessarily commutative) satisfies the `OrzechProperty`,
+* a left-Noetherian ring (not necessarily commutative) satisfies the `OrzechProperty`,
   which in particular includes the division ring case
   (see `Mathlib/RingTheory/Noetherian/Orzech.lean`);
-- a commutative ring satisfies the `OrzechProperty`
+* a commutative ring satisfies the `OrzechProperty`
   (see `Mathlib/RingTheory/FiniteType.lean`).
 
 ## References

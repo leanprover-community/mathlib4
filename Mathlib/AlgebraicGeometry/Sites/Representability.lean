@@ -18,7 +18,7 @@ locally representable.
 
 ## Main result
 
-- `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
+* `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
   Suppose
   * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
   * X : ι → Sch is a family of schemes

@@ -700,10 +700,10 @@ end DynkinSystem
 If `s` is a π-system that generates the product `σ`-algebra on `α`
 and a predicate `C` defined on measurable sets is true
 
-- on the empty set;
-- on each set `t ∈ s`;
-- on the complement of a measurable set that satisfies `C`;
-- on the union of a sequence of pairwise disjoint measurable sets that satisfy `C`,
+* on the empty set;
+* on each set `t ∈ s`;
+* on the complement of a measurable set that satisfies `C`;
+* on the union of a sequence of pairwise disjoint measurable sets that satisfy `C`,
 
 then it is true on all measurable sets in `α`. -/
 @[elab_as_elim]

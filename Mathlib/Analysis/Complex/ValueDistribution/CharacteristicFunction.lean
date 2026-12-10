@@ -26,7 +26,7 @@ Approximation*][MR3156076] for a detailed discussion.
 
 ### TODO
 
-- Characterize rational functions in terms of the growth rate of their characteristic function, as
+* Characterize rational functions in terms of the growth rate of their characteristic function, as
   discussed in Theorem 2.6 on p. 170 of [Lang, *Introduction to Complex Hyperbolic
   Spaces*][MR886677].
 -/

@@ -17,7 +17,7 @@ import Mathlib.Algebra.CharP.Algebra
 
 Working with rational functions as polynomials:
 
-- `RatFunc.instField` provides a field structure
+* `RatFunc.instField` provides a field structure
 
 You can use `IsFractionRing` API to treat `RatFunc` as the field of fractions of polynomials:
 
@@ -32,17 +32,17 @@ In particular:
 
 Working with rational functions as fractions:
 
-- `RatFunc.num` and `RatFunc.denom` give the numerator and denominator.
+* `RatFunc.num` and `RatFunc.denom` give the numerator and denominator.
   These values are chosen to be coprime and such that `RatFunc.denom` is monic.
 
 Lifting homomorphisms of polynomials to other types, by mapping and dividing, as long
 as the homomorphism retains the non-zero-divisor property:
 
-- `RatFunc.liftMonoidWithZeroHom` lifts a `K[X] →*₀ G₀` to
+* `RatFunc.liftMonoidWithZeroHom` lifts a `K[X] →*₀ G₀` to
   a `K⟮X⟯ →*₀ G₀`, where `[CommRing K] [CommGroupWithZero G₀]`
-- `RatFunc.liftRingHom` lifts a `K[X] →+* L` to a `K⟮X⟯ →+* L`,
+* `RatFunc.liftRingHom` lifts a `K[X] →+* L` to a `K⟮X⟯ →+* L`,
   where `[CommRing K] [Field L]`
-- `RatFunc.liftAlgHom` lifts a `K[X] →ₐ[S] L` to a `K⟮X⟯ →ₐ[S] L`,
+* `RatFunc.liftAlgHom` lifts a `K[X] →ₐ[S] L` to a `K⟮X⟯ →ₐ[S] L`,
   where `[CommRing K] [Field L] [CommSemiring S] [Algebra S K[X]] [Algebra S L]`
 
 This is satisfied by injective homs.
@@ -50,9 +50,9 @@ This is satisfied by injective homs.
 We also have lifting homomorphisms of polynomials to other polynomials,
 with the same condition on retaining the non-zero-divisor property across the map:
 
-- `RatFunc.map` lifts `K[X] →* R[X]` when `[CommRing K] [CommRing R]`
-- `RatFunc.mapRingHom` lifts `K[X] →+* R[X]` when `[CommRing K] [CommRing R]`
-- `RatFunc.mapAlgHom` lifts `K[X] →ₐ[S] R[X]` when
+* `RatFunc.map` lifts `K[X] →* R[X]` when `[CommRing K] [CommRing R]`
+* `RatFunc.mapRingHom` lifts `K[X] →+* R[X]` when `[CommRing K] [CommRing R]`
+* `RatFunc.mapAlgHom` lifts `K[X] →ₐ[S] R[X]` when
   `[CommRing K] [IsDomain K] [CommRing R] [IsDomain R]`
 -/
 

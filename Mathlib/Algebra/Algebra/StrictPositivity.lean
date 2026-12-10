@@ -24,7 +24,7 @@ Thus, it is best to avoid unfolding the definition and only use the API provided
 
 ## TODO
 
-+ Generalize the definition to non-unital algebras.
+* Generalize the definition to non-unital algebras.
 -/
 
 @[expose] public section

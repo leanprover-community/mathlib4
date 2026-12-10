@@ -85,9 +85,9 @@ you can follow the argument by reading the source code.
 
 We prove the theorem under the assumptions that
 
-- `u` is surjective
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
-- `u.domRestrict A` has closed range
+* `u` is surjective
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+* `u.domRestrict A` has closed range
 
 The strategy of proof is to decompose both spaces into complementary subspace,
 with one of the spaces being finite dimensional and `u` preserving this decomposition.
@@ -148,8 +148,8 @@ theorem step1 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 
 We prove the theorem under the assumptions that
 
-- `u` is surjective
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+* `u` is surjective
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/
 
 theorem step2 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
@@ -174,8 +174,8 @@ theorem step2 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 
 We prove the theorem under the assumptions that
 
-- `u` has closed range
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+* `u` has closed range
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/
 
 theorem step3 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)

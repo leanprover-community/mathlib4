@@ -21,21 +21,21 @@ of formally unramified algebras which are essentially of finite type.
 
 Let `S/R` be formally unramified and essentially of finite type.
 
-- `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
-- `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
+* `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
+* `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
   the map `S ⊗[R] M →ₗ[S] M` defined by `s ⊗ m ↦ s • m`
-- `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
+* `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
   this is the idempotent defining the subset of `Spec A` where `f` and `g` agree.
 
 ## Main results
 
-- `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
+* `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
   A finite-type `R`-algebra `S` is (formally) unramified iff
   there exists a `t : S ⊗[R] S` satisfying
   1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
   2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
-- `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
-- `Algebra.FormallyUnramified.flat_of_restrictScalars`:
+* `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
+* `Algebra.FormallyUnramified.flat_of_restrictScalars`:
   If `S` is an unramified `R`-algebra, then `R`-flat implies `S`-flat.
 
 ## References

@@ -23,9 +23,9 @@ other than `Mathlib/Data/Set/Lattice.lean`.
 * `TopologicalSpace X`: a typeclass endowing `X` with a topology.
   By definition, a topology is a collection of sets called *open sets* such that
 
-  - `isOpen_univ`: the whole space is open;
-  - `IsOpen.inter`: the intersection of two open sets is an open set;
-  - `isOpen_sUnion`: the union of a family of open sets is an open set.
+  * `isOpen_univ`: the whole space is open;
+  * `IsOpen.inter`: the intersection of two open sets is an open set;
+  * `isOpen_sUnion`: the union of a family of open sets is an open set.
 
 * `IsOpen s`: predicate saying that `s` is an open set, same as `TopologicalSpace.IsOpen`.
 * `IsClosed s`: a set is called *closed*, if its complement is an open set.
@@ -170,9 +170,9 @@ We use the latter characterization as a definition.
 
 Many important quotient maps are open quotient maps, including
 
-- the quotient map from a topological space to its quotient by the action of a group;
-- the quotient map from a topological group to its quotient by a normal subgroup;
-- the quotient map from a topological space to its separation quotient.
+* the quotient map from a topological space to its quotient by the action of a group;
+* the quotient map from a topological group to its quotient by a normal subgroup;
+* the quotient map from a topological space to its separation quotient.
 
 Contrary to general quotient maps,
 the category of open quotient maps is closed under `Prod.map`.

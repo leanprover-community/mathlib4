@@ -22,10 +22,10 @@ of linear maps on such spaces.
 
 Preservation of finite-dimensionality and formulas for the dimension are given for
 
-- submodules (`FiniteDimensional.finiteDimensional_submodule`)
-- quotients (for the dimension of a quotient, see `Submodule.finrank_quotient_add_finrank` in
+* submodules (`FiniteDimensional.finiteDimensional_submodule`)
+* quotients (for the dimension of a quotient, see `Submodule.finrank_quotient_add_finrank` in
   `Mathlib/LinearAlgebra/Dimension/RankNullity.lean`)
-- linear equivs, in `LinearEquiv.finiteDimensional`
+* linear equivs, in `LinearEquiv.finiteDimensional`
 
 Basic properties of linear maps of a finite-dimensional vector space are given. Notably, the
 equivalence of injectivity and surjectivity is proved in `LinearMap.injective_iff_surjective`,

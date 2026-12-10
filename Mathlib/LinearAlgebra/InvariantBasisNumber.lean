@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 Let `R` be a (not necessary commutative) ring.
 
-- `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
+* `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
   implies `n = m`, a property known as the *invariant basis number property.*
 
   This assumption implies that there is a well-defined notion of the rank
@@ -37,22 +37,22 @@ It is also useful to consider the following stronger conditions:
 
 ## Instances
 
-- `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
+* `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
   any left-Noetherian ring satisfies the Orzech property.
   This applies in particular to division rings.
 
-- `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
+* `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
   (for non-trivial rings).
 
-- `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
+* `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
   strong rank condition (and so in particular every division ring or field).
 
-- `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
+* `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
 
-- `invariantBasisNumber_of_rankCondition` : the rank condition implies the
+* `invariantBasisNumber_of_rankCondition` : the rank condition implies the
   invariant basis number property.
 
-- `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
+* `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
   the invariant basis number property.
 
 More generally, every commutative ring satisfies the Orzech property,
@@ -64,9 +64,9 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 The following examples can be found in the book of Lam [lam_1999]
 (see also <https://math.stackexchange.com/questions/4711904>):
 
-- Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
+* Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
-- The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
+* The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
   two-sided ideal `(ac − 1, bd − 1, ab, cd)` satisfies the invariant basis number property
   but not the rank condition.
 

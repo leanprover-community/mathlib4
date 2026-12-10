@@ -15,9 +15,9 @@ This file defines `WittVector.teichmuller`, a monoid hom `R →* 𝕎 R`, which 
 
 ## Main declarations
 
-- `WittVector.teichmuller`: the Teichmuller map.
-- `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
-- `WittVector.ghostComponent_teichmuller`:
+* `WittVector.teichmuller`: the Teichmuller map.
+* `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
+* `WittVector.ghostComponent_teichmuller`:
   the `n`-th ghost component of `WittVector.teichmuller p r` is `r ^ p ^ n`.
 
 ## References

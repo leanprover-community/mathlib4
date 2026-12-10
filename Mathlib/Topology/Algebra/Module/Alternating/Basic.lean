@@ -33,9 +33,9 @@ open scoped Nat
 /-- A continuous alternating map from `ι → M` to `N`, denoted `M [⋀^ι]→L[R] N`,
 is a continuous map that is
 
-- multilinear : `f (update m i (c • x)) = c • f (update m i x)` and
+* multilinear : `f (update m i (c • x)) = c • f (update m i x)` and
   `f (update m i (x + y)) = f (update m i x) + f (update m i y)`;
-- alternating : `f v = 0` whenever `v` has two equal coordinates.
+* alternating : `f v = 0` whenever `v` has two equal coordinates.
 -/
 structure ContinuousAlternatingMap (R M N ι : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
     [TopologicalSpace M] [AddCommMonoid N] [Module R N] [TopologicalSpace N] extends

@@ -29,25 +29,25 @@ It is *not* the adic topology in general.
 
 ## Main results
 
-- `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent`,
+* `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent`,
   `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero`: if the constant
   coefficient of `f` is nilpotent, or vanishes, then `f` is topologically nilpotent.
 
-- `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent` :
+* `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent` :
   assuming the base ring has the discrete topology, `f` is topologically nilpotent iff the constant
   coefficient of `f` is nilpotent.
 
-- `MvPowerSeries.WithPiTopology.hasSum_of_monomials_self` : viewed as an infinite sum, a power
+* `MvPowerSeries.WithPiTopology.hasSum_of_monomials_self` : viewed as an infinite sum, a power
   series converges to itself.
 
 TODO: add the similar result for the series of homogeneous components.
 
 ## Instances
 
-- If `R` is a topological (semi)ring, then so is `MvPowerSeries σ R`.
-- If the topology of `R` is T0 or T2, then so is that of `MvPowerSeries σ R`.
-- If `R` is a `IsUniformAddGroup`, then so is `MvPowerSeries σ R`.
-- If `R` is complete, then so is `MvPowerSeries σ R`.
+* If `R` is a topological (semi)ring, then so is `MvPowerSeries σ R`.
+* If the topology of `R` is T0 or T2, then so is that of `MvPowerSeries σ R`.
+* If `R` is a `IsUniformAddGroup`, then so is `MvPowerSeries σ R`.
+* If `R` is complete, then so is `MvPowerSeries σ R`.
 
 ## Implementation notes
 
@@ -59,11 +59,11 @@ This is lemma `MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constan
 Mathematically, everything proven in this file follows from that general statement. However,
 formalizing this yields a few (minor) annoyances:
 
-- we would need to push the results in this file slightly lower in the import tree
+* we would need to push the results in this file slightly lower in the import tree
   (likely, in a new dedicated file);
-- we would have to work in `CommRing`s rather than `CommSemiring`s (this probably does not
+* we would have to work in `CommRing`s rather than `CommSemiring`s (this probably does not
   matter in any way though);
-- because `isTopologicallyNilpotent_of_constantCoeff_isNilpotent` holds for *any* topology,
+* because `isTopologicallyNilpotent_of_constantCoeff_isNilpotent` holds for *any* topology,
   not necessarily discrete nor linear, the proof going through the general case involves
   juggling a bit with the topologies.
 

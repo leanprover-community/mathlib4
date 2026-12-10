@@ -100,10 +100,10 @@ variable {F : Type*} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 `f x₁ = f x₂ + f' (x₁ - x₂) + o (x₁ - x₂)` when `x = (x₁, x₂)` converges along the filter `L`.
 This definition is designed to be specialized
 
-- for `L = 𝓝 (x, x)` (in `HasStrictFDerivAt`),
+* for `L = 𝓝 (x, x)` (in `HasStrictFDerivAt`),
   giving rise to the derivative in the sense of strict differentiability;
-- for `L = 𝓝 x ×ˢ pure x` (in `HasFDerivAt`), giving rise to the usual notion of Fréchet derivative;
-- for `L = 𝓝[s] x ×ˢ pure x` (in `HasFDerivWithinAt`),
+* for `L = 𝓝 x ×ˢ pure x` (in `HasFDerivAt`), giving rise to the usual notion of Fréchet derivative;
+* for `L = 𝓝[s] x ×ˢ pure x` (in `HasFDerivWithinAt`),
   giving rise to the notion of Fréchet derivative along the set `s`.
 -/
 @[mk_iff hasFDerivAtFilter_iff_isLittleOTVS]

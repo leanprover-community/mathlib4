@@ -46,8 +46,8 @@ Please try to keep them in sync.
 
 ## TODO
 
-- Dualise to lift right adjoints through monads (by reversing 2-cells).
-- Investigate whether it is possible to give a more explicit description of the lifted adjoint,
+* Dualise to lift right adjoints through monads (by reversing 2-cells).
+* Investigate whether it is possible to give a more explicit description of the lifted adjoint,
   especially in the case when the isomorphism `comm` is `Iso.refl _`
 
 ## References

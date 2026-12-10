@@ -13,12 +13,12 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
 ## Main definitions
 
-- `Module.Grassmannian`: `G(k, M; R)` is the `k`ᵗʰ Grassmannian of the `R`-module `M`. It is defined
+* `Module.Grassmannian`: `G(k, M; R)` is the `k`ᵗʰ Grassmannian of the `R`-module `M`. It is defined
   to be the set of submodules of `M` whose **quotient** is locally free of rank `k`. Note that there
   is another convention in literature where the `k`ᵗʰ Grassmannian would instead be `k`-dimensional
   subspaces of a given vector space over a field. See implementation notes below.
 
-- `Module.Grassmannian.functor`: The Grassmannian functor that sends an `R`-algebra `A` to the set
+* `Module.Grassmannian.functor`: The Grassmannian functor that sends an `R`-algebra `A` to the set
   `G(k, A ⊗[R] M; A)`.
 
 ## Implementation notes
@@ -43,13 +43,13 @@ to `G(n - k, V; F)` and also to `G(k, V →ₗ[F] F; F)`, where `n` is the dimen
 
 ## TODO
 
-- Define and recover the subspace-definition (i.e. the first definition above).
-- Define `chart x` indexed by `x : Fin k → M` as a subtype consisting of those
+* Define and recover the subspace-definition (i.e. the first definition above).
+* Define `chart x` indexed by `x : Fin k → M` as a subtype consisting of those
   `N ∈ G(k, A ⊗[R] M; A)` such that the composition `R^k → M → M⧸N` is an isomorphism.
-- Define `chartFunctor x` to turn `chart x` into a subfunctor of `Module.Grassmannian.functor`. This
+* Define `chartFunctor x` to turn `chart x` into a subfunctor of `Module.Grassmannian.functor`. This
   will correspond to an affine open chart in the Grassmannian.
-- Grassmannians for schemes and quasi-coherent sheaf of modules.
-- Representability of `Module.Grassmannian.functor R M k`.
+* Grassmannians for schemes and quasi-coherent sheaf of modules.
+* Representability of `Module.Grassmannian.functor R M k`.
 -/
 
 public section

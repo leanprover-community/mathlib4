@@ -20,16 +20,16 @@ extension as a functor from the free groupoid, and proves uniqueness of this ext
 
 Given a type `C` and a category instance on `C`:
 
-- `CategoryTheory.FreeGroupoid C`: the underlying type of the free groupoid on `C`.
-- `CategoryTheory.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `FreeGroupoid C`.
-- `CategoryTheory.FreeGroupoid.lift`: the lifting of a functor `C ⥤ G` where `G` is a
+* `CategoryTheory.FreeGroupoid C`: the underlying type of the free groupoid on `C`.
+* `CategoryTheory.FreeGroupoid.instGroupoid`: the `Groupoid` instance on `FreeGroupoid C`.
+* `CategoryTheory.FreeGroupoid.lift`: the lifting of a functor `C ⥤ G` where `G` is a
   groupoid, to a functor `CategoryTheory.FreeGroupoid C ⥤ G`.
-- `CategoryTheory.FreeGroupoid.lift_spec` and
+* `CategoryTheory.FreeGroupoid.lift_spec` and
   `CategoryTheory.FreeGroupoid.lift_unique`:
   the proofs that, respectively, `CategoryTheory.FreeGroupoid.lift` indeed is a lifting
   and is the unique one.
-- `CategoryTheory.Grpd.free`: the free functor from `Grpd` to `Cat`
-- `CategoryTheory.Grpd.freeForgetAdjunction`: that `free` is left adjoint to
+* `CategoryTheory.Grpd.free`: the free functor from `Grpd` to `Cat`
+* `CategoryTheory.Grpd.freeForgetAdjunction`: that `free` is left adjoint to
   `Grpd.forgetToCat`.
 
 ## Implementation notes

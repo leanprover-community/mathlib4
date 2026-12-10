@@ -16,13 +16,13 @@ import Mathlib.RingTheory.RingHom.Injective
 
 ## Main results
 
-- `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`:
+* `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`:
   A morphism is universally closed if and only if
   it is quasi-compact and satisfies the existence part of the valuative criterion.
-- `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`:
+* `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`:
   A morphism is separated if and only if
   it is quasi-separated and satisfies the uniqueness part of the valuative criterion.
-- `AlgebraicGeometry.IsProper.eq_valuativeCriterion`:
+* `AlgebraicGeometry.IsProper.eq_valuativeCriterion`:
   A morphism is proper if and only if
   it is qcqs and of finite type and satisfies the valuative criterion.
 

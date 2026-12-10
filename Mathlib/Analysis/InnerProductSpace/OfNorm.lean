@@ -18,7 +18,7 @@ parallelogram identity. The parallelogram identity is a way to express the inner
 
 ## Main results
 
-- `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
+* `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
   can be seen as an inner product space.
 
 ## Implementation notes

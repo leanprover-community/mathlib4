@@ -27,9 +27,9 @@ members of the approximating sequence are nonnegative bounded continuous functio
 
 * For a sequence of thickening radii tending to 0, the `δ`-thickened indicators of a set `E` tend
   pointwise to the indicator of `closure E`.
-  - `thickenedIndicatorAux_tendsto_indicator_closure`: The version is for the
+  * `thickenedIndicatorAux_tendsto_indicator_closure`: The version is for the
     unbundled `ℝ≥0∞`-valued functions.
-  - `thickenedIndicator_tendsto_indicator_closure`: The version is for the bundled `ℝ≥0`-valued
+  * `thickenedIndicator_tendsto_indicator_closure`: The version is for the bundled `ℝ≥0`-valued
     bounded continuous functions.
 -/
 

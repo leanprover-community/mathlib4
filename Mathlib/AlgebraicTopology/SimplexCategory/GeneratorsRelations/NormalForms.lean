@@ -34,7 +34,7 @@ stones towards proving that the canonical functor
 
 ## TODO
 
-- Show that every `P_δ` admits a unique normal form.
+* Show that every `P_δ` admits a unique normal form.
 -/
 
 @[expose] public section

@@ -18,11 +18,11 @@ In this file we define several notions of finiteness that are common in commutat
 
 ## Main declarations
 
-- `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
+* `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
   all of these express that some object is finitely generated *as module* over some base ring.
-- `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
+* `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
   all of these express that some object is finitely generated *as algebra* over some base ring.
-- `Algebra.FinitePresentation`, `RingHom.FinitePresentation`, `AlgHom.FinitePresentation`
+* `Algebra.FinitePresentation`, `RingHom.FinitePresentation`, `AlgHom.FinitePresentation`
   all of these express that some object is finitely presented *as algebra* over some base ring.
 -/
 

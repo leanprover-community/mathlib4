@@ -15,11 +15,11 @@ import Mathlib.Analysis.Meromorphic.RCLike
 The First Main Theorem of Value Distribution Theory is a two-part statement, establishing invariance
 of the characteristic function `characteristic f ⊤` under modifications of `f`.
 
-- If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
+* If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
   the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of [Lang,
   *Introduction to Complex Hyperbolic Spaces*][MR886677].
 
-- If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
+* If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
   the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of [Lang,
   *Introduction to Complex Hyperbolic Spaces*][MR886677]
 

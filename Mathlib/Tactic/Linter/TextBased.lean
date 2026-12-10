@@ -24,14 +24,14 @@ In practice, all such linters check for code style issues.
 
 Currently, this file contains linters checking
 
-- if the string "adaptation note" is used instead of the command `#adaptation_note`,
-- for lines with windows line endings,
-- for lines containing trailing whitespace,
-- for module names to be in upper camel case,
-- for module names to be valid Windows filenames, and containing no forbidden characters such as
+* if the string "adaptation note" is used instead of the command `#adaptation_note`,
+* for lines with windows line endings,
+* for lines containing trailing whitespace,
+* for module names to be in upper camel case,
+* for module names to be valid Windows filenames, and containing no forbidden characters such as
   `!`, `.` or spaces.
-- for any code containing unicode characters not on the allowlist
-- for incorrect usage of unicode variant selectors
+* for any code containing unicode characters not on the allowlist
+* for incorrect usage of unicode variant selectors
 
 This linter has a file for style exceptions (to avoid false positives in the implementation),
 or for downstream projects to allow a gradual adoption of this linter.

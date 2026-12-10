@@ -21,12 +21,12 @@ definable.
 
 ## Main Results
 
-- `presburger.definable_iff_isSemilinearSet`: a set is Presburger definable in `ℕ` if and only if it
+* `presburger.definable_iff_isSemilinearSet`: a set is Presburger definable in `ℕ` if and only if it
   is semilinear.
-- `presburger.definable₁_iff_ultimately_periodic`: in the 1-dimensional case, a set is Presburger
+* `presburger.definable₁_iff_ultimately_periodic`: in the 1-dimensional case, a set is Presburger
   arithmetic definable in `ℕ` if and only if it is ultimately periodic, i.e. periodic after some
   number `k`.
-- `presburger.mul_not_definable`: the graph of multiplication is not Presburger definable in `ℕ`.
+* `presburger.mul_not_definable`: the graph of multiplication is not Presburger definable in `ℕ`.
 
 ## References
 

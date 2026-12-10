@@ -18,7 +18,7 @@ field `L`.
 
 ## Main results
 
-- `IsAlgClosed.of_denseRange` : If `K` is an algebraically closed dense subfield of a complete
+* `IsAlgClosed.of_denseRange` : If `K` is an algebraically closed dense subfield of a complete
   nonarchimedean normed field `L` of characteristic zero, then `L` is also algebraically closed.
 
 ## TODO

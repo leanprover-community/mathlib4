@@ -23,13 +23,13 @@ preserves finite products. We achieve this characterization in this file.
 
 ## Main results
 
-- `isSifted_of_hasBinaryCoproducts_and_nonempty`: A nonempty category with binary coproducts is
+* `isSifted_of_hasBinaryCoproducts_and_nonempty`: A nonempty category with binary coproducts is
   sifted.
-- `IsSifted.colimPreservesFiniteProductsOfIsSifted`: The `Type`-valued colimit functor for sifted
+* `IsSifted.colimPreservesFiniteProductsOfIsSifted`: The `Type`-valued colimit functor for sifted
   diagrams preserves finite products.
-- `IsSifted.of_colimit_preservesFiniteProducts`: The converse: if the `Type`-valued colimit functor
+* `IsSifted.of_colimit_preservesFiniteProducts`: The converse: if the `Type`-valued colimit functor
   preserves finite products, the category is sifted.
-- `IsSifted.of_final_functor_from_sifted`: A category admitting a final functor from a sifted
+* `IsSifted.of_final_functor_from_sifted`: A category admitting a final functor from a sifted
   category is itself sifted.
 
 ## References

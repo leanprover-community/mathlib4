@@ -16,10 +16,10 @@ then a.e. all points belong to finitely many sets of the family.
 
 We prove several versions of this lemma:
 
-- `MeasureTheory.ae_finite_setOfPred_mem`: as stated above;
-- `MeasureTheory.measure_limsup_cofinite_eq_zero`:
+* `MeasureTheory.ae_finite_setOfPred_mem`: as stated above;
+* `MeasureTheory.measure_limsup_cofinite_eq_zero`:
   in terms of `Filter.limsup` along `Filter.cofinite`;
-- `MeasureTheory.measure_limsup_atTop_eq_zero`:
+* `MeasureTheory.measure_limsup_atTop_eq_zero`:
   in terms of `Filter.limsup` along `(Filter.atTop : Filter ℕ)`.
 
 For the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),

@@ -603,9 +603,9 @@ partial def mkCongrOfApp (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
   let rec
     /--
     Argument processing loop
-    - `i` is index into `lhsArgs`/`rhsArgs`.
-    - `finfo` is the funinfo of `f` applied to the first `finfoIdx` arguments
-    - `f` and `f'` are the current head functions, after the first `i` arguments have been applied.
+    * `i` is index into `lhsArgs`/`rhsArgs`.
+    * `finfo` is the funinfo of `f` applied to the first `finfoIdx` arguments
+    * `f` and `f'` are the current head functions, after the first `i` arguments have been applied.
     -/
     go (i : Nat) (finfo : FunInfo) (finfoIdx : Nat) (f f' : Expr) (pf : Expr) :
         M CongrResult := do

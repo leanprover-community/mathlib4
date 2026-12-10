@@ -18,14 +18,14 @@ finite product of completions over its infinite places.
 
 ## Main definitions
 
-- `NumberField.InfiniteAdeleRing` of a number field `K` is defined as the product of
+* `NumberField.InfiniteAdeleRing` of a number field `K` is defined as the product of
   the completions of `K` over its infinite places.
-- `NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace` is the ring isomorphism between
+* `NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace` is the ring isomorphism between
   the infinite adele ring of `K` and `ℝ ^ r₁ × ℂ ^ r₂`, where `(r₁, r₂)` is the signature of `K`.
 
 ## Main results
 
-- `NumberField.InfiniteAdeleRing.locallyCompactSpace` : the infinite adele ring is a
+* `NumberField.InfiniteAdeleRing.locallyCompactSpace` : the infinite adele ring is a
   locally compact space.
 
 ## References

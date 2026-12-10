@@ -17,13 +17,13 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## Main declarations
 
-- `CompletePartialOrder`: Typeclass for (directly) complete partial orders.
+* `CompletePartialOrder`: Typeclass for (directly) complete partial orders.
 
 ## Main statements
 
-- `CompletePartialOrder.toOmegaCompletePartialOrder`: A complete partial order is an ω-complete
+* `CompletePartialOrder.toOmegaCompletePartialOrder`: A complete partial order is an ω-complete
   partial order.
-- `CompleteLattice.toCompletePartialOrder`: A complete lattice is a complete partial order.
+* `CompleteLattice.toCompletePartialOrder`: A complete lattice is a complete partial order.
 
 ## References
 

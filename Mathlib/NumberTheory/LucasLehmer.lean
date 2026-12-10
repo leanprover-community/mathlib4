@@ -20,8 +20,8 @@ primes using `lucas_lehmer_sufficiency`.
 
 ## TODO
 
-- Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
-- Find some bigger primes!
+* Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
+* Find some bigger primes!
 
 ## History
 

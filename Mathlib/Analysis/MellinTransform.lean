@@ -16,11 +16,11 @@ differentiable in a suitable vertical strip.
 
 ## Main statements
 
-- `mellin` : the Mellin transform `∫ (t : ℝ) in Ioi 0, t ^ (s - 1) • f t`,
+* `mellin` : the Mellin transform `∫ (t : ℝ) in Ioi 0, t ^ (s - 1) • f t`,
   where `s` is a complex number.
-- `HasMellin`: shorthand asserting that the Mellin transform exists and has a given value
+* `HasMellin`: shorthand asserting that the Mellin transform exists and has a given value
   (analogous to `HasSum`).
-- `mellin_differentiableAt_of_isBigO_rpow` : if `f` is `O(x ^ (-a))` at infinity, and
+* `mellin_differentiableAt_of_isBigO_rpow` : if `f` is `O(x ^ (-a))` at infinity, and
   `O(x ^ (-b))` at 0, then `mellin f` is holomorphic on the domain `b < re s < a`.
 -/
 

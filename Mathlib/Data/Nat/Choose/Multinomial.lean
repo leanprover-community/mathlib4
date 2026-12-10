@@ -17,18 +17,18 @@ public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 This file defines the multinomial coefficients and several small lemmas for manipulating them.
 
-- `Nat.multinomial`: the multinomial coefficient,
+* `Nat.multinomial`: the multinomial coefficient,
   Given a function `f : α → ℕ` and `s : Finset α`, this is the number of strings
   consisting of symbols from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
   It is defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
 
-- `Multiset.countPerms`: multinomial coefficient associated with the `Multiset.count` function
+* `Multiset.countPerms`: multinomial coefficient associated with the `Multiset.count` function
   of a multiset. This is the number of lists that induce the given multiset.
 
-- `Finset.sum_pow`: The expansion of `(s.sum x) ^ n` using multinomial coefficients
+* `Finset.sum_pow`: The expansion of `(s.sum x) ^ n` using multinomial coefficients
 
-- `Multiset.multinomial`.
+* `Multiset.multinomial`.
   Given a multiset `m` of natural numbers, `m.multinomial` is the
   multinomial coefficient defined by `(m.sum) ! / ∏ i ∈ m, m i !`.
 

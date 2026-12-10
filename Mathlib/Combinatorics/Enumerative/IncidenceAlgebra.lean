@@ -51,15 +51,15 @@ left and right inverses agree if they exist.
 
 Here are some additions to this file that could be made in the future:
 
-- Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
+* Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
   `f x x` a unit for all `x`.
-- Give formulas for higher powers of zeta.
-- A formula for the möbius function on a pi type similar to the one for products
-- More examples / applications to different posets.
-- Connection with Galois insertions
-- Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
-- Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
-- Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
+* Give formulas for higher powers of zeta.
+* A formula for the möbius function on a pi type similar to the one for products
+* More examples / applications to different posets.
+* Connection with Galois insertions
+* Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
+* Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
+* Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
 
 ## References
 

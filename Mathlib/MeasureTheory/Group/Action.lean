@@ -278,19 +278,19 @@ theorem smulInvariantMeasure_tfae :
 
 /-- Equivalent definitions of a measure invariant under an additive action of a group.
 
-- 0: `VAddInvariantMeasure G α μ`;
+* 0: `VAddInvariantMeasure G α μ`;
 
-- 1: for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
+* 1: for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
      vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
 
-- 2: for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
+* 2: for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
      vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
 
-- 3, 4: properties 2, 3 for any set, including non-measurable ones;
+* 3, 4: properties 2, 3 for any set, including non-measurable ones;
 
-- 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
+* 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
 
-- 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
+* 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
 add_decl_doc vaddInvariantMeasure_tfae
 
 variable {G}

@@ -18,10 +18,10 @@ In `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Topology.lean`, we have given a
 
 ## Notation
 
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ℕ → σ` is the grading of `A`;
-- `U` is opposite object of some open subset of `ProjectiveSpectrum.top`.
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ℕ → σ` is the grading of `A`;
+* `U` is opposite object of some open subset of `ProjectiveSpectrum.top`.
 
 ## Main definitions and results
 

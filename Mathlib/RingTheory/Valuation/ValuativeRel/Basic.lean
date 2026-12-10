@@ -23,15 +23,15 @@ saying that `R` is endowed with an equivalence class of valuations.
 
 ## Main Definitions
 
-- `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
+* `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
   ring, this is equivalent to fixing an equivalence class of valuations on `R`.
   Use the notation `x ≤ᵥ y` for this relation.
-- `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
+* `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
   taking values in `ValuativeRel.ValueGroupWithZero R`.
-- Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
+* Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
   ensures that the relation `x ≤ᵥ y` is equivalent to `v x ≤ v y`. Note that
   it is possible to have `[v.Compatible]` and `[w.Compatible]` for two different valuations on `R`.
-- Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
+* Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
   `[ValuativeExtension A B]` ensures that the algebra map `A → B` is compatible with the valuations
   on `A` and `B`. For example, this can be used to talk about extensions of valued fields.
 

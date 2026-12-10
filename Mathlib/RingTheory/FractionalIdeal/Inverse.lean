@@ -17,7 +17,7 @@ The theorem that all nonzero fractional ideals are invertible in a Dedekind doma
 
 ## Main definitions
 
-- `FractionalIdeal.instInv` defines `I⁻¹ := 1 / I`.
+* `FractionalIdeal.instInv` defines `I⁻¹ := 1 / I`.
 
 ## References
 

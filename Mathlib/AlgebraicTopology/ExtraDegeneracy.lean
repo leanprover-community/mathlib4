@@ -27,18 +27,18 @@ simplicial objects in any category.
 
 ## Main definitions
 
-- the structure `ExtraDegeneracy X` for any `X : SimplicialObject.Augmented C`
-- `ExtraDegeneracy.map`: extra degeneracies are preserved by the application of any
+* the structure `ExtraDegeneracy X` for any `X : SimplicialObject.Augmented C`
+* `ExtraDegeneracy.map`: extra degeneracies are preserved by the application of any
   functor `C ⥤ D`
-- `SSet.Augmented.StandardSimplex.extraDegeneracy`: the standard `n`-simplex has
+* `SSet.Augmented.StandardSimplex.extraDegeneracy`: the standard `n`-simplex has
   an extra degeneracy
-- `Arrow.AugmentedCechNerve.extraDegeneracy`: the Čech nerve of a split
+* `Arrow.AugmentedCechNerve.extraDegeneracy`: the Čech nerve of a split
   epimorphism has an extra degeneracy
-- `ExtraDegeneracy.homotopyEquiv`: in the case the category `C` is preadditive,
+* `ExtraDegeneracy.homotopyEquiv`: in the case the category `C` is preadditive,
   if we have an extra degeneracy on `X : SimplicialObject.Augmented C`, then
   the augmentation on the alternating face map complex of `X` is a homotopy
   equivalence.
-- `ExtraDegeneracy.homotopy`: if we have an extra degeneracy `ed` on
+* `ExtraDegeneracy.homotopy`: if we have an extra degeneracy `ed` on
   `X : SimplicialObject.Augmented C` (for any category `C`), then
   the morphism `X.hom ≫ ed.section_` is homotopic to `𝟙 X.left`.
 

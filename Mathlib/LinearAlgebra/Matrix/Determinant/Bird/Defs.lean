@@ -21,11 +21,11 @@ This determinant algorithm comes from
 
 ## Main definitions
 
-- `BirdDet.birdDet`: The entrypoint for the determinant calculation.
-- `BirdDet.get`: matrix entry lookup.
-- `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
-- `BirdDet.stepEntry`: One scalar recurrence step.
-- `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
+* `BirdDet.birdDet`: The entrypoint for the determinant calculation.
+* `BirdDet.get`: matrix entry lookup.
+* `BirdDet.sumFrom`: The sum `f lo + ... + f (n - 1)`.
+* `BirdDet.stepEntry`: One scalar recurrence step.
+* `BirdDet.Spec.birdDet`: An implementation of Bird's algorithm using `Matrix`.
 
 ## Main lemmas
 

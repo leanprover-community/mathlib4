@@ -14,9 +14,9 @@ This file defines the valuation at infinity on the field of rational functions `
 
 ## Main definitions
 
-- `RatFunc.inftyValuation` : The place at infinity on `F(t)` is the nonarchimedean
+* `RatFunc.inftyValuation` : The place at infinity on `F(t)` is the nonarchimedean
   valuation on `F(t)` with uniformizer `1/t`.
-- `RatFunc.CompletionAtInfty` : The completion `F((t⁻¹))` of `F(t)` with respect to the
+* `RatFunc.CompletionAtInfty` : The completion `F((t⁻¹))` of `F(t)` with respect to the
   valuation at infinity.
 
 ## References

@@ -20,13 +20,13 @@ of a ⋆-ring are *star-orthogonal*, i.e., `p * star q = 0` and `star q * p = 0`
 
 ## Main declarations
 
-+ `IsSelfAdjoint.isStarOrtho_iff_mul_eq_zero`: self-adjoint elements are star-orthogonal if and
+* `IsSelfAdjoint.isStarOrtho_iff_mul_eq_zero`: self-adjoint elements are star-orthogonal if and
   only if their product is zero.
-+ `IsStarOrtho.star_add_mul_add`: if `p ⋆⟂ q`, then
+* `IsStarOrtho.star_add_mul_add`: if `p ⋆⟂ q`, then
   `star (p + q) * (p + q) = star p * p + star q * q`.
-+ `IsStarProjection.add_iff_isStarOrtho`: the sum of star projections is a star projection if and
+* `IsStarProjection.add_iff_isStarOrtho`: the sum of star projections is a star projection if and
   only if they are star-orthogonal.
-+ `IsStarProjection.sum`: a finite sum of pairwise star-orthogonal star projections is a star
+* `IsStarProjection.sum`: a finite sum of pairwise star-orthogonal star projections is a star
   projection.
 -/
 

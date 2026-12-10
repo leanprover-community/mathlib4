@@ -21,7 +21,7 @@ finiteness of the class group for number fields and function fields.
 
 ## Main definitions
 
-- `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
+* `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
   its integral closure has a finite class group
 -/
 

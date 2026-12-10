@@ -28,10 +28,10 @@ over a base `X`. Here `Q = ⊤`.
 
 ## Implementation notes
 
-- We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
+* We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
   special cases of the more general setup.
 
-- Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
+* Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
   is setup in the general case to allow for a later generalization if needed.
 -/
 

@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 ## Main results
 
-- `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
+* `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
 
 ## Tags
 

@@ -25,13 +25,13 @@ a.k.a. the interval `[0, ∞)`. We also define the following operations and stru
   complete linear ordered archimedean commutative semifield; we have no typeclass for this in
   `mathlib` yet, so we define the following instances instead:
 
-  - `IsOrderedRing ℝ≥0`;
-  - `OrderedCommSemiring ℝ≥0`;
-  - `CanonicallyOrderedAdd ℝ≥0`;
-  - `LinearOrderedCommGroupWithZero ℝ≥0`;
-  - `CanonicallyLinearOrderedAddCommMonoid ℝ≥0`;
-  - `Archimedean ℝ≥0`;
-  - `ConditionallyCompleteLinearOrderBot ℝ≥0`.
+  * `IsOrderedRing ℝ≥0`;
+  * `OrderedCommSemiring ℝ≥0`;
+  * `CanonicallyOrderedAdd ℝ≥0`;
+  * `LinearOrderedCommGroupWithZero ℝ≥0`;
+  * `CanonicallyLinearOrderedAddCommMonoid ℝ≥0`;
+  * `Archimedean ℝ≥0`;
+  * `ConditionallyCompleteLinearOrderBot ℝ≥0`.
 
   These instances are derived from corresponding instances about the type `{x : α // 0 ≤ x}` in an
   appropriate ordered field/ring/group/monoid `α`, see `Mathlib/Algebra/Order/Nonneg/Ring.lean`.

@@ -23,28 +23,28 @@ These give logarithmically weighted sums of primes and prime powers.
 
 ## Main definitions
 
-- `Chebyshev.psi` gives the sum of `ArithmeticFunction.vonMangoldt`
-- `Chebyshev.theta` gives the sum of `log p` over primes
-- `Chebyshev.lcmUpto n` gives the least common multiple of `{1,...,n}`
+* `Chebyshev.psi` gives the sum of `ArithmeticFunction.vonMangoldt`
+* `Chebyshev.theta` gives the sum of `log p` over primes
+* `Chebyshev.lcmUpto n` gives the least common multiple of `{1,...,n}`
 
 ## Main results
 
-- `Chebyshev.theta_eq_log_primorial` shows that `θ x` is the log of the product of primes up to x
-- `Chebyshev.theta_le_log4_mul_x` gives Chebyshev's upper bound on `θ`
-- `Chebyshev.theta_ge` gives Chebyshev's lower bound on `θ`.
-- `Chebyshev.psi_eq_log_lcmUpto` shows that `ψ n` is the log of the lcm of `{1,...,n}`.
-- `Chebyshev.psi_eq_sum_theta` and `Chebyshev.psi_eq_theta_add_sum_theta` relate `ψ` to `θ`.
-- `Chebyshev.psi_sub_theta_le_mul_sqrt` gives an upper bound on `ψ - θ`.
-- `Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and
+* `Chebyshev.theta_eq_log_primorial` shows that `θ x` is the log of the product of primes up to x
+* `Chebyshev.theta_le_log4_mul_x` gives Chebyshev's upper bound on `θ`
+* `Chebyshev.theta_ge` gives Chebyshev's lower bound on `θ`.
+* `Chebyshev.psi_eq_log_lcmUpto` shows that `ψ n` is the log of the lcm of `{1,...,n}`.
+* `Chebyshev.psi_eq_sum_theta` and `Chebyshev.psi_eq_theta_add_sum_theta` relate `ψ` to `θ`.
+* `Chebyshev.psi_sub_theta_le_mul_sqrt` gives an upper bound on `ψ - θ`.
+* `Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and
    `Chebyshev.psi_sub_theta_ge_psi_add_psi_add_psi` establish the Costa-Pereira inequalities
    for `ψ - θ`.
-- `Chebyshev.psi_le_const_mul_self` gives Chebyshev's upper bound on `ψ`.
-- `Chebyshev.psi_ge` gives Chebyshev's lower bound on `ψ`.
-- `Chebyshev.primeCounting_eq_theta_div_log_add_integral` relates the prime counting function to `θ`
-- `Chebyshev.eventually_primeCounting_le` gives an asymptotic upper bound on the
+* `Chebyshev.psi_le_const_mul_self` gives Chebyshev's upper bound on `ψ`.
+* `Chebyshev.psi_ge` gives Chebyshev's lower bound on `ψ`.
+* `Chebyshev.primeCounting_eq_theta_div_log_add_integral` relates the prime counting function to `θ`
+* `Chebyshev.eventually_primeCounting_le` gives an asymptotic upper bound on the
   prime counting function.
-- `Chebyshev.pi_le_log4_mul_div` gives an explicit upper bound on the prime counting function.
-- `Chebyshev.pi_ge` gives an explicit lower bound on the prime counting function.
+* `Chebyshev.pi_le_log4_mul_div` gives an explicit upper bound on the prime counting function.
+* `Chebyshev.pi_ge` gives an explicit lower bound on the prime counting function.
 
 ## Notation
 

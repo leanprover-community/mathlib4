@@ -25,13 +25,13 @@ cobounded filter is generally referred to as the *filter at infinity*.
 
 ## Main definitions
 
-- `Bornology α`: a class consisting of `cobounded : Filter α` and a proof that this filter
+* `Bornology α`: a class consisting of `cobounded : Filter α` and a proof that this filter
   contains the `cofinite` filter.
-- `Bornology.IsCobounded`: the predicate that a set is a member of the `cobounded α` filter. For
+* `Bornology.IsCobounded`: the predicate that a set is a member of the `cobounded α` filter. For
   `s : Set α`, one should prefer `Bornology.IsCobounded s` over `s ∈ cobounded α`.
-- `Bornology.IsBounded`: the predicate that states a set is bounded (i.e., the complement of a
+* `Bornology.IsBounded`: the predicate that states a set is bounded (i.e., the complement of a
   cobounded set). One should prefer `Bornology.IsBounded s` over `sᶜ ∈ cobounded α`.
-- `BoundedSpace α`: a class extending `Bornology α` with the condition
+* `BoundedSpace α`: a class extending `Bornology α` with the condition
   `Bornology.IsBounded (Set.univ : Set α)`
 
 Although use of `cobounded α` is discouraged for indicating the (co)boundedness of individual sets,

@@ -41,8 +41,8 @@ needed.
 
 ## TODO
 
-- Introduce dilation equivs.
-- Refactor the `Isometry` API to match the `*HomClass` API below.
+* Introduce dilation equivs.
+* Refactor the `Isometry` API to match the `*HomClass` API below.
 
 ## References
 

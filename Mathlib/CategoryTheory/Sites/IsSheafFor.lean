@@ -50,9 +50,9 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 
 * Maclane-Moerdijk [MM92]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
   are equivalent. There are also alternate definitions given:
-  - Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
+  * Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
     `isSheafFor_iff_yonedaSheafCondition`.
-  - Matching family for presieves with pullback: `pullbackCompatible_iff`.
+  * Matching family for presieves with pullback: `pullbackCompatible_iff`.
 
 ## Implementation
 

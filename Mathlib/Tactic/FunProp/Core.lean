@@ -273,9 +273,9 @@ def applyPiRule (funPropDecl : FunPropDecl) (e : Expr)
 Try to prove `e = q(P (fun x ↦ let y := φ x; ψ x y)`.
 
 For example,
-  - `funPropDecl` is `FunPropDecl` for `Continuous`
-  - `e = q(Continuous fun x ↦ let y := φ x; ψ x y)`
-  - `f = q(fun x ↦ let y := φ x; ψ x y)`
+  * `funPropDecl` is `FunPropDecl` for `Continuous`
+  * `e = q(Continuous fun x ↦ let y := φ x; ψ x y)`
+  * `f = q(fun x ↦ let y := φ x; ψ x y)`
 -/
 def letCase (funPropDecl : FunPropDecl) (e : Expr) (f : Expr)
     (funProp : Expr → FunPropM (Option Result)) :
@@ -365,9 +365,9 @@ def applyTransitionRules (e : Expr) (funProp : Expr → FunPropM (Option Result)
 
 For example
 
-- `funPropDecl` is `FunPropDecl` for `Continuous`
-- `e = q(Continuous fun x ↦ foo (bar x) y)`
-- `fData` contains info on `fun x ↦ foo (bar x) y`
+* `funPropDecl` is `FunPropDecl` for `Continuous`
+* `e = q(Continuous fun x ↦ foo (bar x) y)`
+* `fData` contains info on `fun x ↦ foo (bar x) y`
 
 This tries to prove `Continuous fun x ↦ foo (bar x) y` from `Continuous fun x ↦ foo (bar x)`
 -/

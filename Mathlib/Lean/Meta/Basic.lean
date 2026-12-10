@@ -36,9 +36,9 @@ It uses `forallMetaTelescopeReducing`.
 
 This function returns a triple `(mvs, bis, out)` where
 
-- `mvs` is an array containing the new metavariables.
-- `bis` is an array containing the binder infos for the `mvs`.
-- `out` is `e` but instantiated with the `mvs`.
+* `mvs` is an array containing the new metavariables.
+* `bis` is an array containing the binder infos for the `mvs`.
+* `out` is `e` but instantiated with the `mvs`.
 -/
 def Lean.Meta.forallMetaTelescopeReducingUntilDefEq
     (e t : Expr) (kind : MetavarKind := MetavarKind.natural) :

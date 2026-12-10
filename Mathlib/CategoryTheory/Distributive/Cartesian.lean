@@ -25,14 +25,14 @@ monoidal distributive.
 
 ## Main results
 
-- The coproduct coprojections are monic in a Cartesian distributive category.
+* The coproduct coprojections are monic in a Cartesian distributive category.
 
 ## TODO
 
-- Every Cartesian distributive category is finitary distributive, meaning that
+* Every Cartesian distributive category is finitary distributive, meaning that
   the left tensor product functor `X ⊗ -` preserves all finite coproducts.
 
-- Show that any extensive distributive category can be embedded into a topos.
+* Show that any extensive distributive category can be embedded into a topos.
 
 ## References
 

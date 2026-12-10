@@ -31,8 +31,8 @@ $$
 One can compute the convergents of `c` in two ways:
 1. Directly evaluating the fraction described by `c` up to a given `n` (`convs'`)
 2. Using the recurrence (`convs`):
-  - `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and
-  - `B₋₁ = 0,  B₀ = 1,  Bₙ = bₙ₋₁ * Bₙ₋₁ + aₙ₋₁ * Bₙ₋₂`.
+  * `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and
+  * `B₋₁ = 0,  B₀ = 1,  Bₙ = bₙ₋₁ * Bₙ₋₁ + aₙ₋₁ * Bₙ₋₂`.
 
 To show the equivalence of the computations in the main theorem of this file
 `convs_eq_convs'`, we proceed by induction. The case `n = 0` is trivial.
@@ -51,9 +51,9 @@ The corresponding lemma in this file is `succ_nth_conv_eq_squashGCF_nth_conv`.
 
 ## Main Theorems
 
-- `GenContFract.convs_eq_convs'` shows the equivalence under a strict positivity restriction
+* `GenContFract.convs_eq_convs'` shows the equivalence under a strict positivity restriction
   on the sequence.
-- `ContFract.convs_eq_convs'` shows the equivalence for regular continued fractions.
+* `ContFract.convs_eq_convs'` shows the equivalence for regular continued fractions.
 
 ## References
 
@@ -172,8 +172,8 @@ theorem succ_succ_nth_conv'Aux_eq_succ_nth_conv'Aux_squashSeq :
 /-! Let us now lift the squashing operation to gcfs. -/
 
 /-- Given a gcf `g = [h; (a₀, b₀), (a₁, b₁), ...]`, we have
-- `squashGCF g 0 = [h + a₀ / b₀; (a₁, b₁), ...]`,
-- `squashGCF g (n + 1) = ⟨g.h, squashSeq g.s n⟩`
+* `squashGCF g 0 = [h + a₀ / b₀; (a₁, b₁), ...]`,
+* `squashGCF g (n + 1) = ⟨g.h, squashSeq g.s n⟩`
 -/
 def squashGCF (g : GenContFract K) : ℕ → GenContFract K
   | 0 =>

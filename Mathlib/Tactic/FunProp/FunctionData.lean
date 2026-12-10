@@ -189,9 +189,9 @@ inductive DecompositionResult
 /-- Decomposes `fun x ↦ f y₁ ... yₙ` into `(fun g ↦ g yₙ) ∘ (fun x y ↦ f y₁ ... yₙ₋₁ y)`
 
 Returns `DecompositionResult.failed` if:
-  - `n=0`
-  - `yₙ` contains `x`
-  - `n=1` and `(fun x y ↦ f y)` is identity function i.e. `x=f` -/
+  * `n=0`
+  * `yₙ` contains `x`
+  * `n=1` and `(fun x y ↦ f y)` is identity function i.e. `x=f` -/
 def FunctionData.peeloffArgDecomposition (fData : FunctionData) : MetaM DecompositionResult := do
   unless fData.args.size > 0 do return .failed
   withLCtx fData.lctx fData.insts do

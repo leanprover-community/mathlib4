@@ -16,13 +16,13 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 In `IsDiscreteValuationRing.TFAE`, we show that the following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
 
-- `R` is a discrete valuation ring
-- `R` is a valuation ring
-- `R` is a Dedekind domain
-- `R` is integrally closed with a unique prime ideal
-- `m` is principal
-- `dimₖ m/m² = 1`
-- Every nonzero ideal is a power of `m`.
+* `R` is a discrete valuation ring
+* `R` is a valuation ring
+* `R` is a Dedekind domain
+* `R` is integrally closed with a unique prime ideal
+* `m` is principal
+* `dimₖ m/m² = 1`
+* Every nonzero ideal is a power of `m`.
 
 Also see `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain` for a version without `¬ IsField R`.
 -/

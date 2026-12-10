@@ -16,13 +16,13 @@ is implied by the fact that a nonarchimedean group is totally separated.
 
 ## Main results
 
-- `NonarchimedeanGroup.instTotallySeparated`:
+* `NonarchimedeanGroup.instTotallySeparated`:
   A nonarchimedean group is a totally separated topological space.
 
 ## Notation
 
-- `G` : Is a nonarchimedean group.
-- `V` : Is an open subgroup which is a neighbourhood of the identity in `G`.
+* `G` : Is a nonarchimedean group.
+* `V` : Is an open subgroup which is a neighbourhood of the identity in `G`.
 
 ## References
 
