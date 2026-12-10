@@ -74,7 +74,7 @@ variable {m : SimplexCategoryᵒᵖ} {K L M N : C}
 namespace sHom
 
 /-- The identity `m`-simplex of `sHom K K`. -/
-def idS (m : SimplexCategoryᵒᵖ) (K : C) : (sHom K K).obj m :=
+def id (m : SimplexCategoryᵒᵖ) (K : C) : (sHom K K).obj m :=
   (eId SSet K).app m PUnit.unit
 
 /-- Composition of `m`-simplices of the simplicial homs. -/
