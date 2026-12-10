@@ -374,7 +374,7 @@ lemma single_add_erase (m : M) (x : R[M]) : single m (x.coeff m) + x.erase m = x
 /-- `MonoidAlgebra.single` as an `AddMonoidHom`.
 
 TODO: Rename to `singleAddMonoidHom`. -/
-@[to_additive (attr := simps)
+@[to_additive (attr := instance_reducible, simps)
 /-- `AddMonoidAlgebra.single` as an `AddMonoidHom`.
 
 TODO: Rename to `singleAddMonoidHom`. -/]
@@ -701,7 +701,7 @@ def singleHom : R × M →* R[M] where
   map_mul' _a _b := by simp
 
 /-- `MonoidAlgebra.single 1` as a `RingHom` -/
-@[to_additive (attr := simps) (dont_translate := R)
+@[to_additive (attr := instance_reducible, simps) (dont_translate := R)
 /-- `AddMonoidAlgebra.single 1` as a `RingHom` -/]
 def singleOneRingHom : R →+* R[M] where
   __ := singleAddHom 1
