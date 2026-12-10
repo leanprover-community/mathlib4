@@ -30,20 +30,20 @@ inductive Cert where
   | rabin (p : ℕ)
 
 /-- The search tries the primes below this bound. -/
-def searchBound : ℕ := 200
+def rabinSearchBound : ℕ := 200
 
-/-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (from the first one that a
-search finds when `cert` is `none`). -/
+/-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (or from the first Rabin
+cert found when `cert` is `none`, up to `rabinSearchBound`). -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) : MetaM Q(Irreducible (ofCoeffList $l)) :=
   match cert with
   | some (.rabin p) => do
     let some pf ← proveRabin p l | throwError "the polynomial is not irreducible modulo {p}"
     return pf
   | none => do
-    for p in 2...searchBound do
+    for p in 2...rabinSearchBound do
       if p.Prime then
         if let some pf ← proveRabin p l then return pf
-    throwError "the polynomial is not irreducible modulo any prime below {searchBound}"
+    throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound}"
 
 section CoeffList
 
