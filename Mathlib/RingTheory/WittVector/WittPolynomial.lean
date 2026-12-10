@@ -65,7 +65,6 @@ open Finsupp (single)
 variable (p : ℕ) [hp : Fact p.Prime]
 variable (R : Type*) [CommRing R]
 
-set_option linter.overlappingInstances false in -- false positive on `hp`
 /--
 `wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
@@ -76,7 +75,8 @@ then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` 
 -/
 -- this definition is only correct when `p` is prime
 @[nolint unusedArguments]
-noncomputable def wittPolynomial [Fact (Nat.Prime p)] (n : ℕ) : MvPolynomial ℕ R :=
+noncomputable def wittPolynomial (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R]
+    (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
 theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
@@ -172,12 +172,12 @@ of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
 
-set_option linter.overlappingInstances false in -- false positive on `hp`
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
 @[nolint unusedArguments] noncomputable
-def xInTermsOfW [Fact (Nat.Prime p)] [Invertible (p : R)] (n : ℕ) : MvPolynomial ℕ R :=
-  (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
+def xInTermsOfW (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] [Invertible (p : R)]
+    (n : ℕ) : MvPolynomial ℕ R :=
+  (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW p R i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
 
 theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
     (X n - ∑ i ∈ range n, C ((p : R) ^ i) *
