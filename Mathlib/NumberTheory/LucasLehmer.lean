@@ -738,9 +738,11 @@ be useful, so I'm leaving them here.)
 
 There's still low-hanging fruit available to do faster computations
 based on the formula
+
 ```
 n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]
 ```
+
 and the fact that `% 2^p` and `/ 2^p` can be very efficient on the binary representation.
 Someone should do this, too!
 -/

@@ -72,7 +72,9 @@ calc  foldl f x [y₀,y₁]
 ... = foldl f (f (f x y₀) y₁) [] : rfl
 ... = f (f x y₀) y₁              : rfl
 ```
+
 with
+
 ```
 f : α → β → α
 x : α
@@ -80,6 +82,7 @@ x : α
 ```
 
 We can view the above as a composition of functions:
+
 ```
 ... = f (f x y₀) y₁              : rfl
 ... = flip f y₁ (flip f y₀ x)    : rfl
@@ -87,6 +90,7 @@ We can view the above as a composition of functions:
 ```
 
 We can use traverse and const to construct this composition:
+
 ```
 calc   const.run (traverse (fun y ↦ const.mk' (flip f y)) [y₀,y₁]) x
      = const.run ((::) <$> const.mk' (flip f y₀) <*>
@@ -206,7 +210,8 @@ around each element and concatenates all the resulting lists. In
 `xs ++ ys`, concatenation takes a time proportional to `length xs`. Since
 the order in which concatenation is evaluated is unspecified, nothing
 prevents each element of the traversable to be appended at the end
-`xs ++ [x]` which would yield a `O(n²)` run time. -/
+`xs ++ [x]` which would yield a `O(n²)` run time.
+-/
 def toList : t α → List α :=
   List.reverse ∘ foldl (flip List.cons) []
 

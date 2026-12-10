@@ -68,9 +68,11 @@ syntax relevantArgOption := &"relevant_arg" " := " hole <|> ident <|> num
 /--
 `(dont_translate := ...)` takes a list of type variables (separated by spaces) that should not be
 considered for translation. For example in
+
 ```
 lemma foo {α β : Type} [Group α] [Group β] (a : α) (b : β) : a * a⁻¹ = 1 ↔ b * b⁻¹ = 1
 ```
+
 we can choose to only translate `α` by writing `to_additive (dont_translate := β)`.
 -/
 
@@ -302,13 +304,15 @@ def updateDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
     type ← b.unfoldInsertions type
   return (decl.updateType type, .min relevantArg₁ relevantArg₂)
 
-/-- Translate the source declaration and then run `addDecl`. If the kernel throws an error,
+/--
+Translate the source declaration and then run `addDecl`. If the kernel throws an error,
 try to emit a better error message.
 
 For efficiency in `to_dual`, we first run `updateDecl` without any `UnfoldBoundaries`,
 and only if that fails do we try to include them.
 The reason is that in the most common case, `to_dual` succeeds without needing to insert
-unfold boundaries, and figuring out whether to insert them can be quite expensive. -/
+unfold boundaries, and figuring out whether to insert them can be quite expensive.
+-/
 def updateAndAddDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
     (reorder : ArgReorder) (dont : List Nat) (rename : NameMap Name) :
     MetaM (ConstantInfo × RelevantArg) :=
@@ -409,7 +413,8 @@ def findAuxDecls (decl : ConstantInfo) (pre : Name) : CoreM (Array Name) := do
     else
       l
 
-/-- Return the `relevant_arg` option based on the computed `relevantArg`
+/--
+Return the `relevant_arg` option based on the computed `relevantArg`
 and optionally the given `relevant_arg` (`given?`).
 
 For terms, `relevantArg` can always be inferred from the type, so we trust `relevantArg`.
@@ -433,7 +438,8 @@ def getRelevantArg (t : TranslateData) (relevantArg : RelevantArg) (given? : Opt
         rather than `(relevant_arg := {relevantArg'})`.\nYou may remove the option."
   return relevantArg'
 
-/-- If `src` is a class projection or class constructor, ensure that the class itself
+/--
+If `src` is a class projection or class constructor, ensure that the class itself
 has a translation. This ensures that `relevant_arg` will be inferred correctly.
 
 For example, for `LE.le` and `GE.ge` we infer `(relevant_arg := α)` because `α` appears in `LE α`,

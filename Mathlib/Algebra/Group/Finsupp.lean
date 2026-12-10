@@ -143,7 +143,7 @@ lemma embDomain_add (f : ι ↪ F) (v w : ι →₀ M) :
 
 @[simp]
 lemma single_add (a : ι) (b₁ b₂ : M) : single a (b₁ + b₂) = single a b₁ + single a b₂ :=
-  (zipWith_single_single _ _ _ _ _).symm
+  (zipWith_single_single ..).symm
 
 lemma single_add_apply (a : ι) (m₁ m₂ : M) (b : ι) :
     single a (m₁ + m₂) b = single a m₁ b + single a m₂ b := by simp

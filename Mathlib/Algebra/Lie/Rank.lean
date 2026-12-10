@@ -56,7 +56,7 @@ local notation "φ" => LieHom.toLinearMap (LieModule.toEnd R L M)
 Let `M` be a representation of a Lie algebra `L` over a nontrivial commutative ring `R`,
 and assume that `L` and `M` are finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `⁅x, ·⁆` are polynomial in `x`.
-The *rank* of `M` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `M` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 -/
 noncomputable
 def rank : ℕ := nilRank φ
@@ -130,7 +130,7 @@ variable (R L)
 Let `L` be a Lie algebra over a nontrivial commutative ring `R`,
 and assume that `L` is finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `ad R L x` are polynomial in `x`.
-The *rank* of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 -/
 noncomputable
 abbrev rank : ℕ := LieModule.rank R L L

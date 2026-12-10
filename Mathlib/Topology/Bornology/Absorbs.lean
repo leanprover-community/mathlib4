@@ -21,8 +21,8 @@ for the action of a (semi)normed ring on a module over that ring.
 
 We formulate it in a more general settings for two reasons:
 
-- this way we don't have to depend on metric spaces, normed rings etc;
-- some proofs look nicer with this definition than with something like
+* this way we don't have to depend on metric spaces, normed rings etc;
+* some proofs look nicer with this definition than with something like
   `∃ r : ℝ, ∀ a : R, r ≤ ‖a‖ → B ⊆ a • A`.
 
 If `M` is a `GroupWithZero` (e.g., a division ring),
@@ -55,7 +55,7 @@ by all but a bounded set of elements. -/
 def Absorbs (s t : Set α) : Prop :=
   ∀ᶠ a in cobounded M, t ⊆ a • s
 
-/-- A set is *absorbent* if it absorbs every singleton. -/
+/-- A set is _absorbent_ if it absorbs every singleton. -/
 def Absorbent (s : Set α) : Prop :=
   ∀ x, Absorbs M s {x}
 

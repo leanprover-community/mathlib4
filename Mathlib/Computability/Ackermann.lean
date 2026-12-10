@@ -18,10 +18,10 @@ definition, we show that this isn't a primitive recursive function.
 
 ## Main results
 
-- `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
+* `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
   `ack m` for some `m`.
-- `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
-- `computable₂_ack`: the two-argument Ackermann function is computable.
+* `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
+* `computable₂_ack`: the two-argument Ackermann function is computable.
 
 ## Proof approach
 

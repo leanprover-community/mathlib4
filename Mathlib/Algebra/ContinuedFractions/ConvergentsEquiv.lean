@@ -77,7 +77,7 @@ section Squash
 
 /-!
 We will show the equivalence of the computations by induction. To make the induction work, we need
-to be able to *squash* the nth and (n + 1)th value of a sequence. This squashing itself and the
+to be able to _squash_ the nth and (n + 1)th value of a sequence. This squashing itself and the
 lemmas about it are not very interesting. As a reader, you hence might want to skip this section.
 -/
 
@@ -305,7 +305,8 @@ theorem succ_nth_conv_eq_squashGCF_nth_conv [Field K]
 
 end Squash
 
-/-- Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
+/--
+Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
 generalized continued fraction coincide at position `n` if the sequence of fractions contains
 strictly positive values only.
 Requiring positivity of all values is just one possible condition to obtain this result.

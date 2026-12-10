@@ -39,12 +39,14 @@ variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [A
     [Algebra R B] [IsScalarTower R A B]
 
 variable (R) in
-/-- We say that an `R`-algebra `A` is unramified at a prime `q` of `A`
+/--
+We say that an `R`-algebra `A` is unramified at a prime `q` of `A`
 if `A_q` is formally unramified over `R`.
 
 If `A` is of finite type over `R` and `q` is lying over `p`, then this is equivalent to
 `κ(q)/κ(p)` being separable and `pA_q = qA_q`.
-See `Algebra.isUnramifiedAt_iff_map_eq` in `RingTheory.Unramified.LocalRing` -/
+See `Algebra.isUnramifiedAt_iff_map_eq` in `RingTheory.Unramified.LocalRing`
+-/
 abbrev IsUnramifiedAt (q : Ideal A) [q.IsPrime] : Prop :=
   FormallyUnramified R (Localization.AtPrime q)
 
@@ -79,7 +81,8 @@ theorem IsUnramifiedAt.residueField
     (P : Ideal R) [P.IsPrime] (Q : Ideal A) [Q.IsPrime]
     [Algebra.IsUnramifiedAt R Q]
     (Q' : Ideal (P.Fiber A)) [Q'.IsPrime]
-    (hQ' : Q = Q'.comap Algebra.TensorProduct.includeRight.toRingHom) :
+    (hQ' : Q = Q'.comap ((Algebra.TensorProduct.includeRight : A →ₐ[R] P.ResidueField ⊗[R] A) :
+      A →+* P.ResidueField ⊗[R] A)) :
     IsUnramifiedAt P.ResidueField Q' := by
   let f₀ : Localization.AtPrime Q →ₐ[R] Localization.AtPrime Q' :=
     Localization.localAlgHom Q Q' _ hQ'

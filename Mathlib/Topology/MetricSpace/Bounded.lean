@@ -16,9 +16,9 @@ public import Mathlib.Topology.Order.Compact
 # Boundedness in (pseudo)-metric spaces
 
 This file contains one definition, and various results on boundedness in pseudo-metric spaces.
+
 * `Metric.diam s` : The `iSup` of the distances of members of `s`.
   Defined in terms of `ediam`, for better handling of the case when it should be infinite.
-
 * `isBounded_iff_subset_closedBall`: a non-empty set is bounded if and only if
   it is included in some closed ball
 * describing the cobounded filter, relating to the cocompact filter

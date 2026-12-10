@@ -23,7 +23,6 @@ Markov categories where deletion is natural for all morphisms.
 * `copy_comp_natural` - Given morphisms `f : X ⟶ Y` and `g : Y ⟶ Z`, if their composition is
   deterministic, then process `f`, copy and then process `g` equals copy and process `f` and `g`
   independently.
-
 * All isomorphisms in a positive Markov category are deterministic.
 
 ## Implementation notes
