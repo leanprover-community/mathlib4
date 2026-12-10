@@ -8,7 +8,6 @@ module
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.PolynomialIrred.Rabin
-public import Mathlib.Tactic.Primality
 
 /-!
 # `polynomial_irred`
@@ -30,30 +29,25 @@ inductive Cert where
   /-- The polynomial is irreducible modulo the prime `p`, by Rabin's test. -/
   | rabin (p : ℕ)
 
-/-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert`. It computes the data that
-`cert` determines and proves the primes in it prime. -/
-def proveIrreducible (l : List ℤ) (cert : Cert) : MetaM Q(Irreducible (ofCoeffList $l)) :=
-  match cert with
-  | .rabin p => do
-    if h : p.Prime then
-      have := Fact.mk h
-      let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l |
-        throwError "the polynomial is not irreducible modulo {p}"
-      return pf
-    else throwError "{p} is not prime"
-
 /-- The search tries the primes below this bound. -/
 def searchBound : ℕ := 200
 
-/-- Proves `Irreducible (ofCoeffList l)` from the first certificate that a search finds. -/
-def proveBySearch (l : List ℤ) : MetaM Q(Irreducible (ofCoeffList $l)) := do
-  for p in 2...searchBound do
-    if h : p.Prime then
-      have := Fact.mk h
-      if let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l then return pf
-  throwError "the polynomial is not irreducible modulo any prime below {searchBound}"
+/-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (from the first one that a
+search finds when `cert` is `none`). -/
+def proveIrreducible (l : List ℤ) (cert : Option Cert) : MetaM Q(Irreducible (ofCoeffList $l)) :=
+  match cert with
+  | some (.rabin p) => do
+    let some pf ← proveRabin p l | throwError "the polynomial is not irreducible modulo {p}"
+    return pf
+  | none => do
+    for p in 2...searchBound do
+      if p.Prime then
+        if let some pf ← proveRabin p l then return pf
+    throwError "the polynomial is not irreducible modulo any prime below {searchBound}"
 
--- TODO: share `ratOf` and `coeffsOf` with `Mathlib.Tactic.RealRootCount` once #46276 lands.
+section CoeffList
+
+-- TODO: share this section with `Mathlib.Tactic.RealRootCount` once #46276 lands.
 
 /-- The rational value of `e`, by `norm_num`. -/
 def ratOf (e : Expr) : MetaM ℚ := do
@@ -103,6 +97,8 @@ def proveEqOfCoeffList (f : Q(ℤ[X])) (l : List ℤ) : MetaM Q($f = ofCoeffList
   let hf : Q($f = $p) ← instantiateMVars g
   return q(($hf).trans $h)
 
+end CoeffList
+
 /-- Configuration for `polynomial_irred`. -/
 structure Config where
   /-- The certificate (searched for by default). -/
@@ -124,9 +120,7 @@ elab_rules : tactic
         throwError "the polynomial is not in `ℤ[X]`"
       have f : Q(ℤ[X]) := f
       let l : List ℤ ← intCoeffsOf f
-      let h ← match cert with
-        | some cert => proveIrreducible l cert
-        | none => proveBySearch l
+      let h ← proveIrreducible l cert
       let heq ← proveEqOfCoeffList f l
       g.assign q(Eq.mpr (congrArg Irreducible $heq) $h)
 
