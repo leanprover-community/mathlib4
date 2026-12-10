@@ -5,7 +5,7 @@ Authors: Jun Kwon, Thomas Waring
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Data.Set.Pairwise.Basic
 
 /-!
@@ -33,18 +33,6 @@ In the `HypergraphLike` scope:
 * `u ~[G; e] v` means `IsLink G e u v`.
 
 Both relations follow the order from source to target and need not be symmetric.
-
-The connection with `SetRel` notation, after importing `Mathlib.Basic.Rel`, is:
-
-```lean
-open scoped HyperGraphLike SetRel
-
-example {ν ι ε Gr : Type*} [HyperGraphLike ν ι ε Gr] (G : Gr) (u v : ν) :
-    u ~[G] v ↔ u ~[{(a, b) | a ~[G] b}] v := Iff.rfl
-```
-
-`HyperGraphLike.Adj G` takes two vertices as arguments, whereas `SetRel` expects a set of pairs.
-The outer notation on the right uses `SetRel`; the set consists of adjacent vertex pairs.
 
 ## Implementation notes
 
@@ -76,6 +64,9 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 @[expose] public section
 
 open Set Function
+open scoped symmDiff
+
+attribute [grind =] Set.mem_iUnion
 
 /-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
@@ -123,8 +114,10 @@ scoped notation "E(" G ")" => edges G
 
 variable {V I E Gr : Type*} {G : Gr} [HypergraphLike V I E G] {u u' v v' w : V} {i j : I} {e f : E}
 
+@[grind →]
 lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inl h)
 
+@[grind →]
 lemma IsTarget.mem_incs (h : IsTarget G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inr h)
 
 /-- A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
@@ -210,8 +203,12 @@ lemma val_edgeMap' [Nonempty E] (i : I(G)) : (edgeMap' i : E) = edgeMap G (i : I
 lemma attach_mem_verts [Nonempty V] (hi : i ∈ I(G)) : attach G i ∈ V(G) := by
   simpa only [val_attach'] using (attach' ⟨i, hi⟩).property
 
+grind_pattern attach_mem_verts => attach G i, i ∈ I(G)
+
 lemma edgeMap_mem_edges [Nonempty E] (hi : i ∈ I(G)) : edgeMap G i ∈ E(G) := by
   simpa only [val_edgeMap'] using (edgeMap' ⟨i, hi⟩).property
+
+grind_pattern edgeMap_mem_edges => edgeMap G i, i ∈ I(G)
 
 /-! ### Incidence fibers -/
 
@@ -244,13 +241,19 @@ lemma vertexFiber_eq_inter_preimage [Nonempty V] (G : Gr) [HypergraphLike V I E 
 lemma edgeFiber_subset_incs : edgeFiber G e ⊆ I(G) :=
   image_subset_iff.mpr fun i _ ↦ i.property
 
+grind_pattern edgeFiber_subset_incs => edgeFiber G e
+
 lemma vertexFiber_subset_incs : vertexFiber G v ⊆ I(G) :=
   image_subset_iff.mpr fun i _ ↦ i.property
 
+grind_pattern vertexFiber_subset_incs => vertexFiber G v
+
+@[grind →]
 lemma mem_edges_of_mem_edgeFiber (hi : i ∈ edgeFiber G e) : e ∈ E(G) := by
   obtain ⟨j, rfl, _⟩ := hi
   exact (edgeMap' j).property
 
+@[grind →]
 lemma mem_verts_of_mem_vertexFiber (hi : i ∈ vertexFiber G v) : v ∈ V(G) := by
   obtain ⟨j, rfl, _⟩ := hi
   exact (attach' j).property
@@ -293,6 +296,19 @@ lemma biUnion_vertexFiber (G : Gr) [HypergraphLike V I E G] :
     ⋃ v ∈ V(G), vertexFiber G v = I(G) := by
   ext i
   simp [vertexFiber]
+
+def incsBetween (G : Gr) [HypergraphLike V I E G] (S : Set V) (F : Set E) : Set I :=
+  {i | ∃ hi : i ∈ I(G), (attach' (G := G) ⟨i, hi⟩ : V) ∈ S ∧ (edgeMap' ⟨i, hi⟩ : E) ∈ F}
+
+lemma incsBetween_symmDiff_left (S T : Set V) (F : Set E) :
+    incsBetween G (S ∆ T) F = incsBetween G S F ∆ incsBetween G T F := by
+  ext i
+  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
+
+lemma incsBetween_symmDiff_right (S : Set V) (F D : Set E) :
+    incsBetween G S (F ∆ D) = incsBetween G S F ∆ incsBetween G S D := by
+  ext i
+  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
 
 /-! ### Links and adjacency -/
 
