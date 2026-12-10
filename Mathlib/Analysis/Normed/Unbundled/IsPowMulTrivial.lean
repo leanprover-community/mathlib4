@@ -26,7 +26,7 @@ In this file, we prove triviality of power-multiplicative norms over trivially n
   integral extension `L` of `K` is bounded on the image of `K`, then `f` is trivial.
 
 When `f` is a seminorm, the assumption that `f` is bounded on the image of `A` (resp. `K`) is
-equivalent to `A` (resp. `L`) having bounded norm. Thus, a "power"
+equivalent to `A` (resp. `L`) having bounded norm (resp. trivial norm).
 -/
 
 public section
