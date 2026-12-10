@@ -217,11 +217,14 @@ def singleAddMonoidHom [AddCommMonoid α] (i : m) (j : n) : α →+ Matrix m n �
 
 variable (R)
 /-- `Matrix.single` as a bundled linear map. -/
-@[simps!]
 def singleLinearMap [Semiring R] [AddCommMonoid α] [Module R α] (i : m) (j : n) :
     α →ₗ[R] Matrix m n α where
   __ := singleAddMonoidHom i j
   map_smul' _ _ := smul_single _ _ _ _ |>.symm
+
+@[simp]
+theorem singleLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (i : m) (j : n) (x : α) :
+    singleLinearMap R i j x = single i j x := rfl
 
 section ext
 
@@ -258,9 +261,11 @@ variable {R} (S)
 variable [Fintype m] [Fintype n] [Semiring R] [Semiring S] [AddCommMonoid α] [AddCommMonoid β]
 variable [Module R α] [Module R β] [Module S β] [SMulCommClass R S β]
 
-/-- Families of linear maps acting on each element are equivalent to linear maps from a matrix.
+/--
+Families of linear maps acting on each element are equivalent to linear maps from a matrix.
 
-This can be thought of as the matrix version of `LinearMap.lsum`. -/
+This can be thought of as the matrix version of `LinearMap.lsum`.
+-/
 def liftLinear : (m → n → α →ₗ[R] β) ≃ₗ[S] (Matrix m n α →ₗ[R] β) :=
   LinearEquiv.piCongrRight (fun _ => LinearMap.lsum R _ S) ≪≫ₗ LinearMap.lsum R _ S ≪≫ₗ
     LinearEquiv.congrLeft _ _ (ofLinearEquiv _)

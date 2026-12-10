@@ -29,7 +29,7 @@ public section
 variable (R L M : Type*)
 variable [CommRing R] [LieRing L] [AddCommGroup M] [Module R M] [LieRingModule L M]
 
-/-- A nontrivial Lie module is *irreducible* if its only Lie submodules are `⊥` and `⊤`. -/
+/-- A nontrivial Lie module is _irreducible_ if its only Lie submodules are `⊥` and `⊤`. -/
 abbrev LieModule.IsIrreducible : Prop :=
   IsSimpleOrder (LieSubmodule R L M)
 
@@ -48,7 +48,7 @@ namespace LieAlgebra
 variable [LieAlgebra R L]
 
 /--
-A Lie algebra *has trivial radical* if its radical is trivial.
+A Lie algebra _has trivial radical_ if its radical is trivial.
 This is equivalent to having no non-trivial solvable ideals,
 and further equivalent to having no non-trivial abelian ideals.
 

@@ -23,14 +23,12 @@ all modules refer to `R`-module.
 
 * `ModuleCat.depth` : The depth between two `R`-modules defined as the minimal nontrivial `Ext`
   between them, equal to `⊤ : ℕ∞` if no such index.
-
 * `Ideal.depth` : The depth of an `R`-module `M` with respect to an ideal `I`,
   defined as `depth (R ⧸ I) M`.
   This is `grade(I, M)` in Bruns–Herzog, where "depth" is reserved for the local case below.
 
 * `IsLocalRing.depth` : For a local ring `R`, the depth of an `R`-module with respect to
   the maximal ideal.
-
 * `ModuleCat.depth_eq_depth_of_support_eq` : For `I : Ideal R`, if support of a finitely generated
   module `N` is equal to `PrimeSpectrum.zeroLocus I`, then for any finitely generated nontrivial
   module `M` with `IM < M`, `depth N M = I.depth M`
