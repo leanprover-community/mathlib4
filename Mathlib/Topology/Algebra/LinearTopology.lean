@@ -132,12 +132,14 @@ lemma mk_of_hasBasis' {ι : Sort*} {S : Type*} [SetLike S M]
     (fun _ ↦ h.mem_iff.mp)
 
 variable (R) in
-/-- To show that `M` is linearly-topologized as an `R`-module, it suffices to show
+/--
+To show that `M` is linearly-topologized as an `R`-module, it suffices to show
 that it has a basis of neighborhoods of zero made of `R`-submodules.
 
 Note: for technical reasons detailed in the module docstring, Lean sometimes struggles to find the
 right `SMulMemClass` instance. See `IsLinearTopology.mk_of_hasBasis'` for a more
-explicit variant. -/
+explicit variant.
+-/
 lemma mk_of_hasBasis {ι : Sort*} {S : Type*} [SetLike S M]
     [SMulMemClass S R M] [AddSubmonoidClass S M]
     {p : ι → Prop} {s : ι → S}

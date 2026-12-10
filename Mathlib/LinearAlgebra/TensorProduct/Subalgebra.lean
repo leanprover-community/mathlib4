@@ -50,11 +50,13 @@ namespace Subalgebra
 
 variable (A : Subalgebra R S)
 
-/-- If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
+/--
+If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
 `i(R) ⊗[R] A` and `A` induced by multiplication in `S`, here `i : R → S` is the structure map.
 This generalizes `Algebra.TensorProduct.lid` as `i(R)` is not necessarily isomorphic to `R`.
 
-This is the `Subalgebra` version of `Submodule.lTensorOne` -/
+This is the `Subalgebra` version of `Submodule.lTensorOne`
+-/
 def lTensorBot : (⊥ : Subalgebra R S) ⊗[R] A ≃ₐ[R] A := by
   refine Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct (toSubmodule A).lTensorOne ?_ ?_
   · rintro x y a b
@@ -81,11 +83,13 @@ theorem lTensorBot_one_tmul (a : A) : A.lTensorBot (1 ⊗ₜ[R] a) = a :=
 theorem lTensorBot_symm_apply (a : A) : A.lTensorBot.symm a = 1 ⊗ₜ[R] a := rfl
 
 variable (A) in
-/-- If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
+/--
+If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
 `A ⊗[R] i(R)` and `A` induced by multiplication in `S`, here `i : R → S` is the structure map.
 This generalizes `Algebra.TensorProduct.rid` as `i(R)` is not necessarily isomorphic to `R`.
 
-This is the `Subalgebra` version of `Submodule.rTensorOne` -/
+This is the `Subalgebra` version of `Submodule.rTensorOne`
+-/
 def rTensorBot : A ⊗[R] (⊥ : Subalgebra R S) ≃ₐ[R] A := by
   refine Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct (toSubmodule A).rTensorOne ?_ ?_
   · rintro a b x y

@@ -28,7 +28,6 @@ sufficiently small limits in the sheaf category on the essentially small site.
   transports it over the equivalence to `D`, sheafifies there and then transports back to `C`.
 * `CategoryTheory.Equivalence.transportSheafificationAdjunction`: `transportAndSheafify` is
   left adjoint to the functor taking a sheaf to its underlying presheaf.
-
 * `CategoryTheory.smallSheafify` is the functor which takes a presheaf on an essentially small site
   `(C, J)`, transports to a small model, sheafifies there and then transports back to `C`.
 * `CategoryTheory.smallSheafificationAdjunction`: `smallSheafify` is left adjoint to the functor

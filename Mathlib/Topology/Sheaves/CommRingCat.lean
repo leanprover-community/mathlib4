@@ -54,7 +54,8 @@ example (X : TopCat.{u₁}) (F : Presheaf CommRingCat.{u₁} X)
 (isSheaf_iff_isSheaf_comp (forget CommRingCat) F).mpr h
 
 open AlgebraicGeometry in
-/-- Unfold `restrictOpen` in the category of commutative rings (with the correct carrier type).
+/--
+Unfold `restrictOpen` in the category of commutative rings (with the correct carrier type).
 
 Although unification hints help with applying `TopCat.Presheaf.restrictOpenCommRingCat`,
 so it can be safely de-specialized, this lemma needs to be kept to ensure rewrites go right.

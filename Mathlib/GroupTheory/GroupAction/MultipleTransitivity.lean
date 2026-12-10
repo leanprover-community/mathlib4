@@ -34,7 +34,6 @@ import Mathlib.SetTheory.Cardinal.Embedding
 * `SubMulAction.ofStabilizer.isPretransitive_iff_conj` shows
   that for `a`, `b` and `g` such that `g • a = b`, the actions
   of `stabilizer G a` and of `stabilizer G b` are equivalently `n`-pretransitive for all `n : ℕ`.
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff_conj hg` shows the
   same result for `n`-transitivity.
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff` : if the action of `G` on `α`
@@ -120,11 +119,13 @@ theorem isMultiplyPretransitive_iff {n : ℕ} :
 variable {H β : Type*} [Group H] [MulAction H β] {σ : G → H}
   {f : α →ₑ[σ] β} (hf : Function.Injective f)
 
-/-- If there exists a surjective equivariant map `α →ₑ[σ] β`
+/--
+If there exists a surjective equivariant map `α →ₑ[σ] β`
 then pretransitivity descends from `n ↪ α` to `n ↪ β`.
 
 The subtlety is that if it is not injective, this map does not induce
-an equivariant map from `n ↪ α` to `n ↪ β`. -/
+an equivariant map from `n ↪ α` to `n ↪ β`.
+-/
 @[to_additive]
 theorem IsPretransitive.of_embedding {n : Type*}
     (hf : Function.Surjective f) [IsPretransitive G (n ↪ α)] :
@@ -625,10 +626,12 @@ theorem isPretransitive_of_three_le_card (h : 3 ≤ Nat.card α) :
   apply isMultiplyPretransitive_of_le (n := Nat.card α - 2) _ (sub_le _ _)
   rwa [← add_le_add_iff_right 2, Nat.sub_add_cancel (le_trans (by simp) h)]
 
-/-- The action of the alternating group has trivial blocks.
+/--
+The action of the alternating group has trivial blocks.
 
 This holds for any `α`, even when `Nat.card α ≤ 2` and the action
-is not preprimitive, because it is not pretransitive. -/
+is not preprimitive, because it is not pretransitive.
+-/
 theorem isTrivialBlock_of_isBlock {B : Set α} (hB : IsBlock (alternatingGroup α) B) :
     IsTrivialBlock B := by
   rcases le_or_gt (Nat.card α) 2 with h2 | h2

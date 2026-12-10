@@ -115,8 +115,9 @@ in disjoint key spaces, so even within one container their artifacts cannot
 collide unless an attacker aligns all of those inputs — which Layer 3 prevents.
 
 A key is a SHA-256 digest of those inputs, so two different sets of inputs do
-not have the same key. A checkout without `Cache/root-hash-generation` has
-64-bit keys. A second set of inputs with the same 64-bit key is easy to
+not have the same key. A checkout whose generation number in
+`Cache/root-hash.json` is below 6 has 64-bit keys. A second set of inputs with
+the same 64-bit key is easy to
 construct, so for those keys only the trust in the writers of a container ties
 a file to its sources.
 

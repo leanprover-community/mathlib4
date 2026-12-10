@@ -65,14 +65,16 @@ class IsPreconnected (J : Type u₁) [Category.{v₁} J] : Prop where
 
 attribute [inherit_doc IsPreconnected] IsPreconnected.iso_constant
 
-/-- We define a connected category as a _nonempty_ category for which every
+/--
+We define a connected category as a _nonempty_ category for which every
 functor to a discrete category is constant.
 
 NB. Some authors include the empty category as connected, we do not.
 We instead are interested in categories with exactly one 'connected
 component'.
 
-This allows us to show that the functor X ⨯ - preserves connected limits. -/
+This allows us to show that the functor X ⨯ - preserves connected limits.
+-/
 @[stacks 002S]
 class IsConnected (J : Type u₁) [Category.{v₁} J] : Prop extends IsPreconnected J where
   [is_nonempty : Nonempty J]
@@ -140,7 +142,8 @@ theorem IsConnected.of_any_functor_const_on_obj [Nonempty J]
     (h : ∀ {α : Type u₁} (F : J ⥤ Discrete α), ∀ j j' : J, F.obj j = F.obj j') : IsConnected J :=
   { IsPreconnected.of_any_functor_const_on_obj h with }
 
-/-- If `J` is connected, then given any function `F` such that the presence of a
+/--
+If `J` is connected, then given any function `F` such that the presence of a
 morphism `j₁ ⟶ j₂` implies `F j₁ = F j₂`, we have that `F` is constant.
 This can be thought of as a local-to-global property.
 
@@ -154,7 +157,8 @@ theorem constant_of_preserves_morphisms [IsPreconnected J] {α : Type u₂} (F :
         map := fun f => eqToHom (by ext; exact h _ _ f) }
       j j'
 
-/-- If `J` is connected, then given any function `F` such that the presence of a
+/--
+If `J` is connected, then given any function `F` such that the presence of a
 morphism `j₁ ⟶ j₂` implies `F j₁ = F j₂`, there exists `a` such that `F j = a`
 holds for any `j`. See `constant_of_preserves_morphisms` for a different
 formulation of the fact that `F` is constant.
@@ -167,7 +171,8 @@ theorem constant_of_preserves_morphisms' [IsConnected J] {α : Type u₂} (F : J
     ∃ (a : α), ∀ (j : J), F j = a :=
   ⟨F (Classical.arbitrary _), fun _ ↦ constant_of_preserves_morphisms _ h _ _⟩
 
-/-- `J` is connected if: given any function `F : J → α` which is constant for any
+/--
+`J` is connected if: given any function `F : J → α` which is constant for any
 `j₁, j₂` for which there is a morphism `j₁ ⟶ j₂`, then `F` is constant.
 This can be thought of as a local-to-global property.
 
@@ -180,7 +185,8 @@ theorem IsPreconnected.of_constant_of_preserves_morphisms
   IsPreconnected.of_any_functor_const_on_obj fun F =>
     h F.obj fun f => by ext; exact Discrete.eq_of_hom (F.map f)
 
-/-- `J` is connected if: given any function `F : J → α` which is constant for any
+/--
+`J` is connected if: given any function `F : J → α` which is constant for any
 `j₁, j₂` for which there is a morphism `j₁ ⟶ j₂`, then `F` is constant.
 This can be thought of as a local-to-global property.
 
@@ -192,7 +198,8 @@ theorem IsConnected.of_constant_of_preserves_morphisms [Nonempty J]
     IsConnected J :=
   { IsPreconnected.of_constant_of_preserves_morphisms h with }
 
-/-- An inductive-like property for the objects of a connected category.
+/--
+An inductive-like property for the objects of a connected category.
 If the set `p` is nonempty, and `p` is closed under morphisms of `J`,
 then `p` contains all of `J`.
 
@@ -440,7 +447,8 @@ theorem exists_zigzag' [IsConnected J] (j₁ j₂ : J) :
     ∃ l, List.IsChain Zag (j₁ :: l) ∧ List.getLast (j₁ :: l) (List.cons_ne_nil _ _) = j₂ :=
   List.exists_isChain_cons_of_relationReflTransGen (isPreconnected_zigzag _ _)
 
-/-- If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
+/--
+If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
 morphisms, then J is connected.
 
 The converse of `exists_zigzag'`.
@@ -453,7 +461,8 @@ theorem isPreconnected_of_zigzag (h : ∀ j₁ j₂ : J, ∃ l,
   rcases h j₁ j₂ with ⟨l, hl₁, hl₂⟩
   apply List.relationReflTransGen_of_exists_isChain_cons l hl₁ hl₂
 
-/-- If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
+/--
+If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
 morphisms, then J is connected.
 
 The converse of `exists_zigzag'`.

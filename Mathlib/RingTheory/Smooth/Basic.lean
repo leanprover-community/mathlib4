@@ -320,11 +320,13 @@ theorem _root_.Algebra.Extension.formallySmooth_iff_split_injection
     exact ⟨e.symm.toLinearMap ∘ₗ l.restrictScalars P.Ring,
       LinearMap.ext (DFunLike.congr_fun hl : _)⟩
 
-/-- Let `P →ₐ[R] A` be a surjection with kernel `J`, and `P` a formally smooth `R`-algebra,
+/--
+Let `P →ₐ[R] A` be a surjection with kernel `J`, and `P` a formally smooth `R`-algebra,
 then `A` is formally smooth over `R` iff the surjection `P ⧸ J ^ 2 →ₐ[R] A` has a section.
 
 Geometric intuition: we require that a first-order thickening of `Spec A` inside `Spec P` admits
-a retraction. -/
+a retraction.
+-/
 theorem iff_split_surjection (f : P →ₐ[R] A) (hf : Function.Surjective f) :
     FormallySmooth R A ↔ ∃ g, f.kerSquareLift.comp g = AlgHom.id R A := by
   let := f.toAlgebra

@@ -35,15 +35,15 @@ allows us to avoid inserting `ContinuousLinearMap.restrictScalars` here and ther
 
 ## Main definitions
 
-- `curveIntegral ω γ`, notation `∫ᶜ x in γ, ω x`, is the integral of a 1-form `ω` along a path `γ`.
-- `CurveIntegrable ω γ` is the predicate saying that the above integral makes sense.
+* `curveIntegral ω γ`, notation `∫ᶜ x in γ, ω x`, is the integral of a 1-form `ω` along a path `γ`.
+* `CurveIntegrable ω γ` is the predicate saying that the above integral makes sense.
 
 ## Main results
 
 We prove that `curveIntegral` behaves well with respect to
 
-- operations on `Path`s, see `curveIntegral_refl`, `curveIntegral_symm`, `curveIntegral_trans` etc;
-- algebraic operations on 1-forms, see `curveIntegral_add` etc.
+* operations on `Path`s, see `curveIntegral_refl`, `curveIntegral_symm`, `curveIntegral_trans` etc;
+* algebraic operations on 1-forms, see `curveIntegral_add` etc.
 
 We also show that the derivative of `fun b ↦ ∫ᶜ x in Path.segment a b, ω x`
 has derivative `ω a` at `b = a`.

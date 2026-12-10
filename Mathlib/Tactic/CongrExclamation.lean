@@ -700,11 +700,13 @@ def Lean.MVarId.postCongr! (config : Congr!.Config) (mvarId : MVarId) : MetaM (O
       return ← mvarId.change (← mkEq lhs' rhs')
   return mvarId
 
-/-- A more insistent version of `Lean.MVarId.congrN`.
+/--
+A more insistent version of `Lean.MVarId.congrN`.
 See the documentation on the `congr!` syntax.
 
 The `depth?` argument controls the depth of the recursion. If `none`, then it uses a reasonably
-large bound that is linear in the expression depth. -/
+large bound that is linear in the expression depth.
+-/
 def Lean.MVarId.congrN! (mvarId : MVarId)
     (depth? : Option Nat := none) (config : Congr!.Config := {})
     (patterns : List (TSyntax `rintroPat) := []) :

@@ -31,7 +31,6 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 * `UniformSpace.metrizable_uniformity`: if `X` is a uniform space with countably generated `𝓤 X`,
   then there exists a `PseudoMetricSpace` structure that is compatible with this `UniformSpace`
   structure. Use `UniformSpace.pseudoMetricSpace` or `UniformSpace.metricSpace` instead.
-
 * `UniformSpace.pseudoMetrizableSpace`: a uniform space with countably generated `𝓤 X` is
   pseudometrizable.
 * `UniformSpace.metrizableSpace`: a T₀ uniform space with countably generated `𝓤 X` is

@@ -28,7 +28,6 @@ relations and morphisms for rings and semirings
   `RingCon.comapQuotientEquivRangeₐ` : the second isomorphism theorem
   for semirings (using `RingHom.rangeS`), rings (using `RingHom.range`)
   and algebras (using `AlgHom.range`).
-
 * `RingCon.quotientQuotientEquivQuotient`, `RingCon.quotientQuotientEquivQuotientₐ` :
   the third isomorphism theorem for semirings (or rings) and algebras
 
@@ -301,7 +300,8 @@ def quotientKerEquivOfRightInverse (f : M →+* P) (g : P → M) (hf : Function.
     quotientKerEquivOfRightInverse f g hf x = kerLift f x :=
   rfl
 
-/-- The first isomorphism theorem for rings in the case of a surjective homomorphism.
+/--
+The first isomorphism theorem for rings in the case of a surjective homomorphism.
 
 For a `computable` version, see `RingCon.quotientKerEquivOfRightInverse`.
 -/

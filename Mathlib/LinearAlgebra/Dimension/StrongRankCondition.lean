@@ -99,7 +99,8 @@ section RankCondition
 
 variable [RankCondition R]
 
-/-- An auxiliary lemma for `Basis.le_span`.
+/--
+An auxiliary lemma for `Basis.le_span`.
 
 If `R` satisfies the rank condition,
 then for any finite basis `b : Basis ι R M`,
@@ -600,12 +601,14 @@ theorem strongRankCondition_iff_forall_zero_lt_finrank [Nontrivial R] :
     rw [← n.succ_pred_eq_of_pos pos] at eq ⊢
     exact eq ⟨.single R (fun _ ↦ _) 0, Pi.single_injective (M := fun _ ↦ _) _⟩
 
-/-- If each `Rⁿ` is a Noetherian `R`-module, then `R` satisfies the strong rank condition.
+/--
+If each `Rⁿ` is a Noetherian `R`-module, then `R` satisfies the strong rank condition.
 Not an instance for performance reasons.
 
 If `R` is a ring, the assumption is equivalent to `R` being a left-Noetherian ring, but this
 is not necessarily the case for semirings: `ℕ` is a Noetherian semiring but `ℕ²` is not a
-Noetherian `ℕ`-module. (`ℕ` does satisfy the strong rank condition.) -/
+Noetherian `ℕ`-module. (`ℕ` does satisfy the strong rank condition.)
+-/
 theorem StrongRankCondition.of_isNoetherian [Nontrivial R] [∀ n, IsNoetherian R (Fin n → R)] :
     StrongRankCondition R :=
   (strongRankCondition_iff_succ R).2 fun n f hf ↦

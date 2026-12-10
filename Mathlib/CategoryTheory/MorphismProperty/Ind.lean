@@ -22,18 +22,18 @@ We show that `ind P` inherits stability properties from `P`.
 
 ## Main definitions
 
-- `CategoryTheory.MorphismProperty.ind`: `f` satisfies `ind P` if `f` is a filtered colimit of
+* `CategoryTheory.MorphismProperty.ind`: `f` satisfies `ind P` if `f` is a filtered colimit of
   morphisms in `P`.
 
 ## Main results
 
-- `CategoryTheory.MorphismProperty.ind_ind`: If `P` implies finitely presentable, then
+* `CategoryTheory.MorphismProperty.ind_ind`: If `P` implies finitely presentable, then
   `P.ind.ind = P.ind`.
 
 ## TODO
 
-- Dualise to obtain `pro P`.
-- Show `ind P` is stable under composition if `P` spreads out (Christian).
+* Dualise to obtain `pro P`.
+* Show `ind P` is stable under composition if `P` spreads out (Christian).
 -/
 
 @[expose] public section
@@ -167,6 +167,7 @@ Then:
     v             v
   colim Dᵢ --f--> T
   ```
+
   such that `f'` satisfies `P`.
 -/
 class PreIndSpreads (P : MorphismProperty C) : Prop where

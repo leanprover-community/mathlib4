@@ -71,7 +71,8 @@ instance : ConcreteCategory MeasCat ({ f : · → · // Measurable f }) where
 instance : Inhabited MeasCat :=
   ⟨↧Empty⟩
 
-/-- `Measure X` is the measurable space of measures over the measurable space `X`. It is the
+/--
+`Measure X` is the measurable space of measures over the measurable space `X`. It is the
 weakest measurable space, s.t. `fun μ ↦ μ s` is measurable for all measurable sets `s` in `X`. An
 important purpose is to assign a monadic structure on it, the Giry monad. In the Giry monad,
 the pure values are the Dirac measure, and the bind operation maps to the integral:

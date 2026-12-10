@@ -47,7 +47,6 @@ as well as other definitions that rely on `Filter`s.
   if it tends to `𝓝 (f x)` along `𝓝 x`.
 * `ContinuousWithinAt f s x`: a function `f` is continuous within a set `s` at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝[s] x`.
-
 * `ContinuousOn f s`: a function `f : X → Y` is continuous on a set `s`,
   if it is continuous within `s` at every point of `s`.
 
@@ -190,7 +189,8 @@ when it's continuous at every point of `s` within `s`. -/
 def ContinuousOn (f : X → Y) (s : Set X) : Prop :=
   ∀ x ∈ s, ContinuousWithinAt f s x
 
-/-- `x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
+/--
+`x` specializes to `y` (notation: `x ⤳ y`) if either of the following equivalent properties
 hold:
 
 * `𝓝 x ≤ 𝓝 y`; this property is used as the definition;
@@ -332,8 +332,8 @@ This is a technical assumption that appears in several theorems,
 most notably in `ContinuousMap.continuous_comp'` and `ContinuousMap.continuous_eval`.
 It is satisfied in two cases:
 
-- if `X` is a locally compact topological space, for obvious reasons;
-- if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
+* if `X` is a locally compact topological space, for obvious reasons;
+* if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
   this fact is a simple generalization of the theorem
   saying that a weakly locally compact R₁ topological space is locally compact.
 -/

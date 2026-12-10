@@ -545,10 +545,12 @@ theorem cthickening_subset_iUnion_closedBall_of_lt {α : Type*} [PseudoMetricSpa
   obtain ⟨y, hy₁, hy₂⟩ := mem_thickening_iff.mp hx
   exact mem_iUnion₂.mpr ⟨y, hy₁, hy₂.le⟩
 
-/-- The closed thickening of a compact set `E` is the union of the balls `Metric.closedBall x δ`
+/--
+The closed thickening of a compact set `E` is the union of the balls `Metric.closedBall x δ`
 over `x ∈ E`.
 
-See also `Metric.cthickening_eq_biUnion_closedBall`. -/
+See also `Metric.cthickening_eq_biUnion_closedBall`.
+-/
 theorem _root_.IsCompact.cthickening_eq_biUnion_closedBall {α : Type*} [PseudoMetricSpace α]
     {δ : ℝ} {E : Set α} (hE : IsCompact E) (hδ : 0 ≤ δ) :
     cthickening δ E = ⋃ x ∈ E, closedBall x δ := by

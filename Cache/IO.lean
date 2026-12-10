@@ -151,26 +151,31 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   child.wait
 
 /--
-The path, in the Mathlib checkout, of the file that selects the hash scheme of the checkout.
+The path, in the Mathlib checkout, of the file with the generation number of the root hash. The
+file is a JSON object with one field, `generation`, a natural number.
 
-A checkout with this file has SHA-256 hashes, and the content of the file is an input of the
-root hash. To invalidate the cache, in case the existing hashing inputs are insufficient,
-change the number in the file.
+Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
 
 NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
 the file hash! This means any such change needs to be accompanied by a change
 to the root hash affecting *all* files
 (e.g. any modification to this file, lakefile, lean-toolchain or manifest).
 
-A checkout without this file has the 64-bit hashes of `legacyRootHashGeneration`. `cache` can
-run on a checkout that is not the one it was built from: CI runs the `cache` of the trusted
-branch on the checkout of a pull request. Because the checkout selects the scheme, the hashes
-of a checkout do not depend on which `cache` computes them.
--/
-def ROOTHASHGENERATIONFILE : FilePath := "Cache" / "root-hash-generation"
+The number is in the checkout, and not in `cache`, because `cache` can run on a checkout that
+is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of
+a pull request. Thus the hashes of a checkout do not depend on which `cache` computes them, and
+a new number changes the hashes of a branch only when the branch merges it.
 
-/-- The generation number in the root hash of a checkout without `ROOTHASHGENERATIONFILE`. -/
-def legacyRootHashGeneration : UInt64 := 5
+The number also selects the hash scheme: see `sha256RootHashGeneration`.
+-/
+def ROOTHASHFILE : FilePath := "Cache" / "root-hash.json"
+
+/-- The generation number of a checkout without `ROOTHASHFILE`. -/
+def defaultRootHashGeneration : UInt64 := 5
+
+/-- The first generation number with SHA-256 hashes. A checkout with a smaller number has
+64-bit hashes. -/
+def sha256RootHashGeneration : UInt64 := 6
 
 /--
 `CacheM` stores the following information:
@@ -334,7 +339,7 @@ partial def getFilesWithExtension
 /--
 The hash of a module in the Mathlib cache. `hex` is the name of the module's `.ltar` file
 without the extension: lowercase hexadecimal digits. It has 64 digits for a SHA-256 hash and
-16 digits for a 64-bit hash (see `ROOTHASHGENERATIONFILE`).
+16 digits for a 64-bit hash (see `sha256RootHashGeneration`).
 -/
 structure ModuleHash where
   hex : String

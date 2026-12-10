@@ -20,7 +20,6 @@ In this file we define the following power series:
   `PowerSeries.invOneSubPow S d` is the multiplicative inverse of `(1 - X) ^ d` in `S⟦X⟧ˣ`.
   When `d` is `0`, `PowerSeries.invOneSubPow S d` will just be `1`. When `d` is positive,
   `PowerSeries.invOneSubPow S d` will be `∑ n, Nat.choose (d - 1 + n) (d - 1)`.
-
 * `PowerSeries.sin`, `PowerSeries.cos`, `PowerSeries.exp` : power series for sin, cosine, and
   exponential functions.
 -/

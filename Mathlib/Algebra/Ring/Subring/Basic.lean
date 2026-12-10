@@ -804,9 +804,11 @@ variable {s : Subring R}
 
 open Subring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a subsemiring.
+/--
+Restriction of a ring homomorphism to its range interpreted as a subsemiring.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →+* S) : R →+* f.range :=
   f.codRestrict f.range fun x => ⟨x, rfl⟩
 

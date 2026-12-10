@@ -547,7 +547,8 @@ end homotopy_lifting
 
 end IsCoveringMap
 
-/-- A version of `IsCoveringMap.existsUnique_continuousMap_lifts` for maps
+/--
+A version of `IsCoveringMap.existsUnique_continuousMap_lifts` for maps
 that are covering on a subset of the codomain.
 
 Let `p` be a covering map on `s`.

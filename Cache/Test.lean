@@ -543,14 +543,48 @@ end Sha256
 section ModuleHashes
 
 open Cache.Hashing in
-/-- The hashes that `getHashMemo` gives to a small checkout, in both hash schemes.
-
-Without `Cache/root-hash-generation` the hashes are the 64-bit hashes that `cache` gave to
-this checkout before it had SHA-256 hashes, so the files in the cache keep their names. With
-the file, the expected hashes come from another implementation of the scheme (`hashlib`).
+/-- The SHA-256 hashes that `getHashMemo` gives to a small checkout with the generation
+number 6. The expected hashes come from another implementation of the scheme (`hashlib`).
 `Mathlib.lean` has Windows line endings, which do not change a hash. -/
 def test_moduleHashes : IO Unit := do
   IO.println "module hashes (getHashMemo):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", "-- lakefile\n"),
+        ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n"),
+        ("Cache/root-hash.json", "{\"generation\": 6}\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let hashes : IO String := do
+      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
+        { mathlibDepPath := dir, srcSearchPath := [dir] }
+      return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
+    assertEq "generation 6 has SHA-256 hashes"
+      (toString [
+        "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
+        "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
+      (← hashes)
+    IO.FS.writeFile (dir / Cache.IO.ROOTHASHFILE) "{\"generation\": 7}\n"
+    let changed ← hashes
+    assertTrue "generation 7 changes every hash"
+      (["ee2e7d10114fcb6d", "cafc30416f7c3fbd"].all fun hash => (changed.splitOn hash).length == 1)
+  finally
+    IO.FS.removeDirAll dir
+
+end ModuleHashes
+
+section RootHashGeneration
+
+open Cache.Hashing in
+/-- The generation number of the root hash comes from `Cache/root-hash.json` in the checkout.
+
+The expected hashes are the hashes that `cache` gave to this checkout when the number was the
+constant 5 in `cache`. A checkout without the file, or with the number 5, has these hashes, so
+the files in the cache keep their names. -/
+def test_rootHashGeneration : IO Unit := do
+  IO.println "root hash generation (getHashMemo):"
   let dir ← IO.FS.createTempDir
   try
     for (path, content) in [("lakefile.lean", "-- lakefile\n"),
@@ -562,25 +596,28 @@ def test_moduleHashes : IO Unit := do
     let hashes : IO String := do
       let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
         { mathlibDepPath := dir, srcSearchPath := [dir] }
-      return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
-    assertEq "a checkout without the generation file has the 64-bit hashes"
-      (toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"])
-      (← hashes)
+      return toString <|
+        memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
+    let generation5 := toString ["Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar"]
+    assertEq "a checkout without the file has generation 5" generation5 (← hashes)
     IO.FS.createDirAll (dir / "Cache")
-    IO.FS.writeFile (dir / Cache.IO.ROOTHASHGENERATIONFILE) "6\n"
-    assertEq "a checkout with the generation file has SHA-256 hashes"
-      (toString [
-        "Mathlib 887194a74b688a5ec319e8e3d695a99bfd6fa660dfd956e7c4ea6cee3c3fc630",
-        "Mathlib.B f491f604cc7fc2c6ed6edf940cda875f460c80fc29bcfaaec08ad83d7ff268be"])
-      (← hashes)
-    IO.FS.writeFile (dir / Cache.IO.ROOTHASHGENERATIONFILE) "7\n"
-    let changed ← hashes
-    assertTrue "the content of the generation file changes every hash"
-      (["887194a74b688a5e", "f491f604cc7fc2c6"].all fun hash => (changed.splitOn hash).length == 1)
+    let file := dir / Cache.IO.ROOTHASHFILE
+    IO.FS.writeFile file "{\"generation\": 5}\n"
+    assertEq "the number 5 in the file gives the same hashes" generation5 (← hashes)
+    IO.FS.writeFile file "{\"generation\": 6}\n"
+    let generation6 ← hashes
+    assertTrue "another number changes every hash"
+      (["88c011206e6196cb", "e1a95ba026934b10"].all fun hash =>
+        (generation6.splitOn hash).length == 1)
+    for content in ["6\n", "{}", "{\"generation\": \"6\"}", "{\"generation\": -1}",
+        "{\"generation\": 6, \"scheme\": \"x\"}", "<<<<<<< HEAD\n"] do
+      IO.FS.writeFile file content
+      let failed ← try discard hashes; pure false catch _ => pure true
+      assertTrue s!"cache rejects the file content {content.quote}" failed
   finally
     IO.FS.removeDirAll dir
 
-end ModuleHashes
+end RootHashGeneration
 
 section ModuleSelection
 
@@ -2173,6 +2210,7 @@ def runAll : IO Unit := do
   test_hash_roundtrip
   test_sha256
   test_moduleHashes
+  test_rootHashGeneration
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL

@@ -54,11 +54,11 @@ public def HashMemo.filterByRootModules (hashMemo : HashMemo) (modules : List Na
     cacheClosure.contains mod || (otherClosure.contains mod && mathlibClosure.contains mod)
 
 /--
-The hash scheme of a Mathlib checkout (see `ROOTHASHGENERATIONFILE`). A hash value is a byte
-array: 8 bytes in `legacy`, 32 bytes in `sha256`.
+The hash scheme of a Mathlib checkout (see `sha256RootHashGeneration`). A hash value is a
+byte array: 8 bytes in `legacy`, 32 bytes in `sha256`.
 -/
 inductive HashScheme where
-  /-- 64-bit hashes (`Hashable`), for a checkout without `ROOTHASHGENERATIONFILE`. A different
+  /-- 64-bit hashes (`Hashable`), for a generation number below 6. A different
   input with the same hash is easy to construct, so only the trust in the writers of a cache
   location ties a file there to the sources of its hash. -/
   | legacy
@@ -81,11 +81,13 @@ def ofContents (scheme : HashScheme) (contents : String) : ByteArray :=
   | .legacy => bytesOfUInt64 (hash contents)
   | .sha256 => Sha256.sha256 contents.toUTF8
 
-/-- The root hash value, from the hash values of the root files. -/
-def rootHash (scheme : HashScheme) (rootFiles : List ByteArray) : ByteArray :=
+/-- The root hash value, from the generation number and the hash values of the root files. -/
+def rootHash (scheme : HashScheme) (generation : UInt64) (rootFiles : List ByteArray) :
+    ByteArray :=
   match scheme with
-  | .legacy => bytesOfUInt64 <| hash (legacyRootHashGeneration :: rootFiles.map (·.toUInt64LE!))
-  | .sha256 => Sha256.sha256 <| rootFiles.foldl (· ++ ·) "mathlib cache root\n".toUTF8
+  | .legacy => bytesOfUInt64 <| hash (generation :: rootFiles.map (·.toUInt64LE!))
+  | .sha256 => Sha256.sha256 <| rootFiles.foldl (· ++ ·) <|
+      "mathlib cache root\n".toUTF8 ++ bytesOfUInt64 generation
 
 /--
 The hash value of a module, from the root hash value, the path of the module inside its package
@@ -127,29 +129,44 @@ structure HashState where
 /-- We cache the hash of each file and their dependencies for later lookup -/
 abbrev HashM := StateT HashState CacheM
 
+/-- Reads the generation number of the root hash from the Mathlib checkout (see `ROOTHASHFILE`). -/
+def getRootHashGeneration : CacheM UInt64 := do
+  let file := (← read).mathlibDepPath / ROOTHASHFILE
+  unless ← file.pathExists do return defaultRootHashGeneration
+  let contents ← IO.FS.readFile file
+  let generation? : Except String Nat := do
+    let json ← Json.parse contents
+    unless (← json.getObj?).keys == ["generation"] do
+      throw "expected exactly the field `generation`"
+    json.getObjValAs? Nat "generation"
+  match generation? with
+  | .ok generation =>
+    unless generation < UInt64.size do
+      throw <| IO.userError s!"The generation number in {file} is too large."
+    return generation.toUInt64
+  | .error e =>
+    throw <| IO.userError s!"{file} is not a JSON object of the form \{\"generation\": 5}: {e}"
+
 /--
-Computes the hash scheme of the Mathlib checkout and the root hash value, which mixes the hash
+Computes the hash scheme of the Mathlib checkout and the root hash value. The generation number
+(`getRootHashGeneration`) selects the scheme. The root hash value mixes that number and the hash
 values of the content of:
 
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
-* `ROOTHASHGENERATIONFILE`, in the `sha256` scheme
-
-In the `legacy` scheme, it also mixes `legacyRootHashGeneration`.
 -/
 def getRootHash : CacheM (HashScheme × ByteArray) := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let generationFile := mathlibDepPath / ROOTHASHGENERATIONFILE
-  let scheme := if ← generationFile.pathExists then .sha256 else .legacy
+  let generation ← getRootHashGeneration
+  let scheme := if generation < sha256RootHashGeneration then .legacy else .sha256
   let rootFiles : List FilePath := [
     mathlibDepPath / "lakefile.lean",
     mathlibDepPath / "lean-toolchain",
-    mathlibDepPath / "lake-manifest.json"] ++
-    (if scheme == .sha256 then [generationFile] else [])
+    mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
     scheme.ofContents <$> IO.FS.readFile path
-  return (scheme, scheme.rootHash hashes)
+  return (scheme, scheme.rootHash generation hashes)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash value of `mod`.
