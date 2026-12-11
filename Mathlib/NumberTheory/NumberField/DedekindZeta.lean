@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
 
 import Mathlib.Algebra.BigOperators.Ring.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Dedekind zeta function of a number field
 
@@ -23,7 +26,7 @@ In this file, we define and prove results about the Dedekind zeta function of a 
   zeta function.
 * `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`: **Dirichlet class number formula**
   computation of the residue of the Dedekind zeta function at `s = 1`, see Chap. 7 of
-  [D. Marcus, *Number Fields*][marcus1977number]
+  {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 
 ## TODO
 

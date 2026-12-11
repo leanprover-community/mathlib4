@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Fernique
 public import Mathlib.Probability.Distributions.Gaussian.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fernique's theorem for Gaussian measures
 
@@ -26,7 +29,7 @@ As a consequence, a Gaussian measure has finite moments of all orders.
 
 ## References
 
-* [Martin Hairer, *An introduction to stochastic PDEs*][hairer2009introduction]
+* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
 -/
 
 public section

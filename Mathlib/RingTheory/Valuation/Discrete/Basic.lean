@@ -15,11 +15,11 @@ import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 # Discrete Valuations
 
 Given a linearly ordered commutative group with zero `Γ`, a valuation `v : A → Γ` on a ring `A` is
-*discrete*, if there is an element `γ : Γˣ` that is `< 1` and generated the range of `v`,
+_discrete_, if there is an element `γ : Γˣ` that is `< 1` and generated the range of `v`,
 implemented as `MonoidWithZeroHom.valueGroup v`. When `Γ := ℤₘ₀` (defined in
 `Multiplicative.termℤₘ₀`), `γ = ofAdd (-1)` and the condition of being discrete is
 equivalent to asking that `ofAdd (-1 : ℤ)` belongs to the image, in turn equivalent to asking that
-`1 : ℤ` belongs to the image of the corresponding *additive* valuation.
+`1 : ℤ` belongs to the image of the corresponding _additive_ valuation.
 
 Note that this definition of discrete implies that the valuation is nontrivial and of rank one, as
 is commonly assumed in number theory. To avoid potential confusion with other definitions of
@@ -71,7 +71,7 @@ section Ring
 variable {A : Type*} [Ring A] (v : Valuation A Γ)
 
 /-- Given a linearly ordered commutative group with zero `Γ` such that `Γˣ` is
-nontrivial cyclic, a valuation `v : A → Γ` on a ring `A` is *discrete*, if
+nontrivial cyclic, a valuation `v : A → Γ` on a ring `A` is _discrete_, if
 `genLTOne Γˣ` belongs to the image. Note that the latter is equivalent to
 asking that `1 : ℤ` belongs to the image of the corresponding additive valuation. -/
 class IsRankOneDiscrete : Prop where

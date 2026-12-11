@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 import Mathlib.NumberTheory.LSeries.WienerIkehara
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The weak prime number theorem
 
@@ -44,7 +47,7 @@ Chebyshev functions `Chebyshev.psi` and `Chebyshev.theta`.
 ## Future directions
 
 * Versions of `Nat.eventually_exists_prime_mem_Ioc` and `Nat.eventually_exists_prime_mem_Ioc_sub`
-for arithmetic progressions
+  for arithmetic progressions
 * Showing that the nth prime is asymptotic to `n * log n`
 
 Note though that all the results here could eventually be superseded by other approaches to the

@@ -29,8 +29,8 @@ and `○` for composition of relations, seen as terms with type `Set (X × X)`.
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* [N. Bourbaki, _General Topology_][bourbaki1966]
+* [I. M. James, _Topologies and Uniformities_][james1999]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -536,9 +536,6 @@ theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : Un
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
 
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
-
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
   rw [uniformContinuous_iff_le_comap, UniformSpace.comap_id, id]
@@ -554,7 +551,7 @@ theorem uniformContinuous_comap' {f : γ → β} {g : α → γ} [v : UniformSpa
 set_option warn.classDefReducibility false in
 /-- Given `f : α → β` and a uniformity `u` on `α`, the image of `u` under `f`
 is the finest uniformity on `β` making the map `f` uniformly continuous.
-You almost *never* want to put this as an instance on a type,
+You almost _never_ want to put this as an instance on a type,
 and it does not always agree with the coinduced topology. -/
 def UniformSpace.map (f : α → β) (u : UniformSpace α) : UniformSpace β :=
   UniformSpace.generateFilter (𝓤[u].map (Prod.map f f))
