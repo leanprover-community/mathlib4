@@ -22,7 +22,8 @@ We show that if `F : I ⥤ Cᵒᵖ ⥤ Type v` is a functor such that `I` is sma
 Our proof is a slight variant of the proof given in Kashiwara-Schapira.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Theorem 6.1.8
+
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Theorem 6.1.8
 -/
 
 @[expose] public section
@@ -38,7 +39,6 @@ variable {C : Type u} [Category.{v} C]
 namespace IndizationClosedUnderFilteredColimitsAux
 
 variable {I : Type v} [SmallCategory I] (F : I ⥤ Cᵒᵖ ⥤ Type v)
-
 
 section Interchange
 

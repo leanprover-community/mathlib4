@@ -28,39 +28,39 @@ See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 
 ## Main definitions
 
-- `Subalgebra.LinearDisjoint`: two subalgebras are linearly disjoint, if they are
+* `Subalgebra.LinearDisjoint`: two subalgebras are linearly disjoint, if they are
   linearly disjoint as submodules (`Submodule.LinearDisjoint`).
 
-- `Subalgebra.LinearDisjoint.mulMap`: if two subalgebras `A` and `B` of `S / R` are
+* `Subalgebra.LinearDisjoint.mulMap`: if two subalgebras `A` and `B` of `S / R` are
   linearly disjoint, then there is `A ⊗[R] B ≃ₐ[R] A ⊔ B` induced by multiplication in `S`.
 
 ## Main results
 
 ### Equivalent characterization of linear disjointness
 
-- `Subalgebra.LinearDisjoint.linearIndependent_left_of_flat`:
+* `Subalgebra.LinearDisjoint.linearIndependent_left_of_flat`:
   if `A` and `B` are linearly disjoint, and if `B` is a flat `R`-module, then for any family of
   `R`-linearly independent elements of `A`, they are also `B`-linearly independent.
 
-- `Subalgebra.LinearDisjoint.of_basis_left_op`:
+* `Subalgebra.LinearDisjoint.of_basis_left_op`:
   conversely, if a basis of `A` is also `B`-linearly independent, then `A` and `B` are
   linearly disjoint.
 
-- `Subalgebra.LinearDisjoint.linearIndependent_right_of_flat`:
+* `Subalgebra.LinearDisjoint.linearIndependent_right_of_flat`:
   if `A` and `B` are linearly disjoint, and if `A` is a flat `R`-module, then for any family of
   `R`-linearly independent elements of `B`, they are also `A`-linearly independent.
 
-- `Subalgebra.LinearDisjoint.of_basis_right`:
+* `Subalgebra.LinearDisjoint.of_basis_right`:
   conversely, if a basis of `B` is also `A`-linearly independent,
   then `A` and `B` are linearly disjoint.
 
-- `Subalgebra.LinearDisjoint.linearIndependent_mul_of_flat`:
+* `Subalgebra.LinearDisjoint.linearIndependent_mul_of_flat`:
   if `A` and `B` are linearly disjoint, and if one of `A` and `B` is flat, then for any family of
   `R`-linearly independent elements `{ a_i }` of `A`, and any family of
   `R`-linearly independent elements `{ b_j }` of `B`, the family `{ a_i * b_j }` in `S` is
   also `R`-linearly independent.
 
-- `Subalgebra.LinearDisjoint.of_basis_mul`:
+* `Subalgebra.LinearDisjoint.of_basis_mul`:
   conversely, if `{ a_i }` is an `R`-basis of `A`, if `{ b_j }` is an `R`-basis of `B`,
   such that the family `{ a_i * b_j }` in `S` is `R`-linearly independent,
   then `A` and `B` are linearly disjoint.
@@ -70,56 +70,56 @@ See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 The following results are related to the equivalent characterizations in
 <https://mathoverflow.net/questions/8324>.
 
-- `Subalgebra.LinearDisjoint.isDomain_of_injective`,
+* `Subalgebra.LinearDisjoint.isDomain_of_injective`,
   `Subalgebra.LinearDisjoint.exists_field_of_isDomain_of_injective`:
   under some flatness and injectivity conditions, if `A` and `B` are `R`-algebras, then `A ⊗[R] B`
   is a domain if and only if there exists an `R`-algebra which is a field that `A` and `B`
   embed into with linearly disjoint images.
 
-- `Subalgebra.LinearDisjoint.of_isField`, `Subalgebra.LinearDisjoint.of_isField'`:
+* `Subalgebra.LinearDisjoint.of_isField`, `Subalgebra.LinearDisjoint.of_isField'`:
   if `A ⊗[R] B` is a field, then `A` and `B` are linearly disjoint, moreover, for any
   `R`-algebra `S` and injections of `A` and `B` into `S`, their images are linearly disjoint.
 
-- `Algebra.TensorProduct.not_isField_of_transcendental`,
+* `Algebra.TensorProduct.not_isField_of_transcendental`,
   `Algebra.TensorProduct.isAlgebraic_of_isField`:
   if `A` and `B` are flat `R`-algebras, both of them are transcendental, then `A ⊗[R] B` cannot
   be a field, equivalently, if `A ⊗[R] B` is a field, then one of them is algebraic.
 
 ### Other main results
 
-- `Subalgebra.LinearDisjoint.symm_of_commute`, `Subalgebra.linearDisjoint_comm_of_commute`:
+* `Subalgebra.LinearDisjoint.symm_of_commute`, `Subalgebra.linearDisjoint_comm_of_commute`:
   linear disjointness is symmetric under some commutative conditions.
 
-- `Subalgebra.LinearDisjoint.map`:
+* `Subalgebra.LinearDisjoint.map`:
   linear disjointness is preserved by injective algebra homomorphisms.
 
-- `Subalgebra.LinearDisjoint.bot_left`, `Subalgebra.LinearDisjoint.bot_right`:
+* `Subalgebra.LinearDisjoint.bot_left`, `Subalgebra.LinearDisjoint.bot_right`:
   the image of `R` in `S` is linearly disjoint with any other subalgebras.
 
-- `Subalgebra.LinearDisjoint.sup_free_of_free`: the compositum of two linearly disjoint
+* `Subalgebra.LinearDisjoint.sup_free_of_free`: the compositum of two linearly disjoint
   subalgebras is a free module, if two subalgebras are also free modules.
 
-- `Subalgebra.LinearDisjoint.rank_sup_of_free`,
+* `Subalgebra.LinearDisjoint.rank_sup_of_free`,
   `Subalgebra.LinearDisjoint.finrank_sup_of_free`:
   if subalgebras `A` and `B` are linearly disjoint and they are
   free modules, then the rank of `A ⊔ B` is equal to the product of the rank of `A` and `B`.
 
-- `Subalgebra.LinearDisjoint.of_finrank_sup_of_free`:
+* `Subalgebra.LinearDisjoint.of_finrank_sup_of_free`:
   conversely, if `A` and `B` are subalgebras which are free modules of finite rank,
   such that rank of `A ⊔ B` is equal to the product of the rank of `A` and `B`,
   then `A` and `B` are linearly disjoint.
 
-- `Subalgebra.LinearDisjoint.adjoin_rank_eq_rank_left`:
+* `Subalgebra.LinearDisjoint.adjoin_rank_eq_rank_left`:
   `Subalgebra.LinearDisjoint.adjoin_rank_eq_rank_right`:
   if `A` and `B` are linearly disjoint, if `A` is free and `B` is flat (resp. `B` is free and
   `A` is flat), then `[B[A] : B] = [A : R]` (resp. `[A[B] : A] = [B : R]`).
   See also `Subalgebra.adjoin_rank_le`.
 
-- `Subalgebra.LinearDisjoint.of_finrank_coprime_of_free`:
+* `Subalgebra.LinearDisjoint.of_finrank_coprime_of_free`:
   if the rank of `A` and `B` are coprime, and they satisfy some freeness condition,
   then `A` and `B` are linearly disjoint.
 
-- `Subalgebra.LinearDisjoint.inf_eq_bot_of_commute`, `Subalgebra.LinearDisjoint.inf_eq_bot`:
+* `Subalgebra.LinearDisjoint.inf_eq_bot_of_commute`, `Subalgebra.LinearDisjoint.inf_eq_bot`:
   if `A` and `B` are linearly disjoint, under suitable technical conditions, they are disjoint.
 
 The results with name containing "`of_commute`" also have corresponding specialized versions
@@ -168,12 +168,12 @@ theorem LinearDisjoint.of_subsingleton_top [Subsingleton S] : A.LinearDisjoint B
 
 /-- Linear disjointness is symmetric if elements in the module commute. -/
 theorem LinearDisjoint.symm_of_commute (H : A.LinearDisjoint B)
-    (hc : ∀ (a : A) (b : B), Commute a.1 b.1) : B.LinearDisjoint A :=
+    (hc : ∀ (a : A) (b : B), Commute a.val b.val) : B.LinearDisjoint A :=
   Submodule.LinearDisjoint.symm_of_commute H hc
 
 /-- Linear disjointness is symmetric if elements in the module commute. -/
 theorem linearDisjoint_comm_of_commute
-    (hc : ∀ (a : A) (b : B), Commute a.1 b.1) : A.LinearDisjoint B ↔ B.LinearDisjoint A :=
+    (hc : ∀ (a : A) (b : B), Commute a.val b.val) : A.LinearDisjoint B ↔ B.LinearDisjoint A :=
   ⟨fun H ↦ H.symm_of_commute hc, fun H ↦ H.symm_of_commute fun _ _ ↦ (hc _ _).symm⟩
 
 namespace LinearDisjoint
@@ -243,7 +243,7 @@ protected def mulMap :=
   (AlgEquiv.ofInjective (A.mulMap B) H.injective).trans (equivOfEq _ _ (mulMap_range A B))
 
 @[simp]
-theorem val_mulMap_tmul (a : A) (b : B) : (H.mulMap (a ⊗ₜ[R] b) : S) = a.1 * b.1 := rfl
+theorem val_mulMap_tmul (a : A) (b : B) : (H.mulMap (a ⊗ₜ[R] b) : S) = a.val * b.val := rfl
 
 /--
 If `A` and `B` are linearly disjoint subalgebras in a commutative algebra `S` over `R`
@@ -355,11 +355,11 @@ lemma mulLeftMap_ker_eq_bot_iff_linearIndependent_op {ι : Type*} (a : ι → A)
     (Finsupp.mapRange.linearEquiv (linearEquivOp B)).toLinearMap
   suffices i = j by
     change Function.Injective i ↔ _
-    simp_rw [this, j, LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.comp_injective,
+    simp_rw [this, j, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_injective,
       EquivLike.injective_comp, LinearMap.coe_restrictScalars]
   ext
   simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, coe_val,
-    Finsupp.mapRange.linearEquiv_toLinearMap, LinearEquiv.coe_coe,
+    Finsupp.mapRange.linearEquiv_toLinearMap, LinearEquiv.coe_toLinearMap,
     MulOpposite.coe_opLinearEquiv_symm, LinearMap.coe_restrictScalars,
     Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single, Finsupp.linearCombination_single,
     MulOpposite.unop_smul, MulOpposite.unop_op, i, j]
@@ -416,13 +416,13 @@ then for any family of `R`-linearly independent elements of `A`,
 they are also `B`-linearly independent. -/
 theorem linearIndependent_left_of_flat_of_commute (H : A.LinearDisjoint B) [Module.Flat R B]
     {ι : Type*} {a : ι → A} (ha : LinearIndependent R a)
-    (hc : ∀ (a : A) (b : B), Commute a.1 b.1) : LinearIndependent B (A.val ∘ a) :=
+    (hc : ∀ (a : A) (b : B), Commute a.val b.val) : LinearIndependent B (A.val ∘ a) :=
   (H.symm_of_commute hc).linearIndependent_right_of_flat ha
 
 /-- If a basis of `A` is also `B`-linearly independent, if elements in `A` and `B` commute,
 then `A` and `B` are linearly disjoint. -/
 theorem of_basis_left_of_commute {ι : Type*} (a : Basis ι R A)
-    (H : LinearIndependent B (A.val ∘ a)) (hc : ∀ (a : A) (b : B), Commute a.1 b.1) :
+    (H : LinearIndependent B (A.val ∘ a)) (hc : ∀ (a : A) (b : B), Commute a.val b.val) :
     A.LinearDisjoint B :=
   (of_basis_right B A a H).symm_of_commute fun _ _ ↦ (hc _ _).symm
 
@@ -433,7 +433,8 @@ variable {A B} in
 also `R`-linearly independent. -/
 theorem linearIndependent_mul_of_flat_left (H : A.LinearDisjoint B) [Module.Flat R A]
     {κ ι : Type*} {a : κ → A} {b : ι → B} (ha : LinearIndependent R a)
-    (hb : LinearIndependent R b) : LinearIndependent R fun (i : κ × ι) ↦ (a i.1).1 * (b i.2).1 :=
+    (hb : LinearIndependent R b) :
+    LinearIndependent R fun (i : κ × ι) ↦ (a i.1).val * (b i.2).val :=
   Submodule.LinearDisjoint.linearIndependent_mul_of_flat_left H ha hb
 
 variable {A B} in
@@ -443,7 +444,8 @@ variable {A B} in
 also `R`-linearly independent. -/
 theorem linearIndependent_mul_of_flat_right (H : A.LinearDisjoint B) [Module.Flat R B]
     {κ ι : Type*} {a : κ → A} {b : ι → B} (ha : LinearIndependent R a)
-    (hb : LinearIndependent R b) : LinearIndependent R fun (i : κ × ι) ↦ (a i.1).1 * (b i.2).1 :=
+    (hb : LinearIndependent R b) :
+    LinearIndependent R fun (i : κ × ι) ↦ (a i.1).val * (b i.2).val :=
   Submodule.LinearDisjoint.linearIndependent_mul_of_flat_right H ha hb
 
 variable {A B} in
@@ -454,14 +456,15 @@ also `R`-linearly independent. -/
 theorem linearIndependent_mul_of_flat (H : A.LinearDisjoint B)
     (hf : Module.Flat R A ∨ Module.Flat R B)
     {κ ι : Type*} {a : κ → A} {b : ι → B} (ha : LinearIndependent R a)
-    (hb : LinearIndependent R b) : LinearIndependent R fun (i : κ × ι) ↦ (a i.1).1 * (b i.2).1 :=
+    (hb : LinearIndependent R b) :
+    LinearIndependent R fun (i : κ × ι) ↦ (a i.1).val * (b i.2).val :=
   Submodule.LinearDisjoint.linearIndependent_mul_of_flat H hf ha hb
 
 /-- If `{ a_i }` is an `R`-basis of `A`, if `{ b_j }` is an `R`-basis of `B`,
 such that the family `{ a_i * b_j }` in `S` is `R`-linearly independent,
 then `A` and `B` are linearly disjoint. -/
 theorem of_basis_mul {κ ι : Type*} (a : Basis κ R A) (b : Basis ι R B)
-    (H : LinearIndependent R fun (i : κ × ι) ↦ (a i.1).1 * (b i.2).1) : A.LinearDisjoint B :=
+    (H : LinearIndependent R fun (i : κ × ι) ↦ (a i.1).val * (b i.2).val) : A.LinearDisjoint B :=
   Submodule.LinearDisjoint.of_basis_mul _ _ a b H
 
 variable {A B}
@@ -488,7 +491,7 @@ theorem of_le_of_flat_left {A' B' : Subalgebra R S}
     A'.LinearDisjoint B' := (H.of_le_right_of_flat hb).of_le_left_of_flat ha
 
 theorem rank_inf_eq_one_of_commute_of_flat_of_inj (hf : Module.Flat R A ∨ Module.Flat R B)
-    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.1 b.1)
+    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.val b.val)
     (hinj : Function.Injective (algebraMap R S)) : Module.rank R ↥(A ⊓ B) = 1 := by
   nontriviality R
   refine le_antisymm (Submodule.LinearDisjoint.rank_inf_le_one_of_commute_of_flat H hf hc) ?_
@@ -502,19 +505,19 @@ theorem rank_inf_eq_one_of_commute_of_flat_of_inj (hf : Module.Flat R A ∨ Modu
   exact Submodule.rank_mono (bot_le : (⊥ : Subalgebra R S) ≤ A ⊓ B)
 
 theorem rank_inf_eq_one_of_commute_of_flat_left_of_inj [Module.Flat R A]
-    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.1 b.1)
+    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.val b.val)
     (hinj : Function.Injective (algebraMap R S)) : Module.rank R ↥(A ⊓ B) = 1 :=
   H.rank_inf_eq_one_of_commute_of_flat_of_inj (Or.inl ‹_›) hc hinj
 
 theorem rank_inf_eq_one_of_commute_of_flat_right_of_inj [Module.Flat R B]
-    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.1 b.1)
+    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.val b.val)
     (hinj : Function.Injective (algebraMap R S)) : Module.rank R ↥(A ⊓ B) = 1 :=
   H.rank_inf_eq_one_of_commute_of_flat_of_inj (Or.inr ‹_›) hc hinj
 
 end
 
 theorem rank_eq_one_of_commute_of_flat_of_self_of_inj (H : A.LinearDisjoint A) [Module.Flat R A]
-    (hc : ∀ (a b : A), Commute a.1 b.1)
+    (hc : ∀ (a b : A), Commute a.val b.val)
     (hinj : Function.Injective (algebraMap R S)) : Module.rank R A = 1 := by
   rw [← inf_of_le_left (le_refl A)] at hc ⊢
   exact H.rank_inf_eq_one_of_commute_of_flat_left_of_inj hc hinj
@@ -833,11 +836,11 @@ variable [Field R] [Ring S] [Algebra R S]
 variable {A B : Subalgebra R S}
 
 theorem inf_eq_bot_of_commute (H : A.LinearDisjoint B)
-    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.1 b.1) : A ⊓ B = ⊥ :=
+    (hc : ∀ (a b : ↥(A ⊓ B)), Commute a.val b.val) : A ⊓ B = ⊥ :=
   eq_bot_of_rank_le_one (Submodule.LinearDisjoint.rank_inf_le_one_of_commute_of_flat_left H hc)
 
 theorem eq_bot_of_commute_of_self (H : A.LinearDisjoint A)
-    (hc : ∀ (a b : A), Commute a.1 b.1) : A = ⊥ := by
+    (hc : ∀ (a b : A), Commute a.val b.val) : A = ⊥ := by
   rw [← inf_of_le_left (le_refl A)] at hc ⊢
   exact H.inf_eq_bot_of_commute hc
 

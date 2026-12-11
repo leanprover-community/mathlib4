@@ -22,7 +22,6 @@ This file defines the affine subspace orthogonal to the radius vector at a point
 
 @[expose] public section
 
-
 namespace EuclideanGeometry
 
 namespace Sphere
@@ -250,7 +249,7 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
       · have hs' := (AddTorsor.subsingleton_iff V P).1 hs
         simp [hs, Metric.sphere_eq_empty_of_subsingleton (dist_nonneg.trans_lt h).ne']
       · simp only [orthRadius_center, top_coe, Set.inter_univ, not_true_eq_false, and_false,
-          not_subsingleton_iff_nontrivial.2 hs, or_self, iff_false, ← Set.nonempty_iff_ne_empty]
+          not_subsingleton_iff_nontrivial.2 hs, or_self, iff_false, Set.ne_empty_iff_nonempty]
         obtain ⟨v, hv⟩ := exists_norm_eq V (dist_nonneg.trans_lt h).le
         exact ⟨v +ᵥ s.center, by simp [hv]⟩
     · simp only [hp, not_false_eq_true, and_true]
@@ -278,7 +277,7 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
           obtain ⟨c', rfl⟩ := hv v'
           refine ⟨c' / c, ?_⟩
           simp [← hc, smul_smul, hc0]
-        simp only [hnf, hn, or_self, iff_false, ← Set.nonempty_iff_ne_empty]
+        simp only [hnf, hn, or_self, iff_false, Set.ne_empty_iff_nonempty]
         rw [ne_eq, ← Submodule.orthogonal_eq_bot_iff] at hb
         obtain ⟨v, hvm, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
         refine ⟨(√(s.radius ^ 2 - (dist p s.center) ^ 2) / ‖v‖) • v +ᵥ p, ?_⟩
@@ -290,19 +289,21 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
         rw [sub_nonneg, sq_le_sq, abs_of_nonneg dist_nonneg]
         exact h.le.trans (le_abs_self _)
   · rw [inter_orthRadius_eq_singleton_of_dist_eq_radius h]
-    simp only [Set.singleton_ne_empty, h, lt_self_iff_false, ne_eq, false_and, and_false, false_or,
-      false_iff, not_and, not_not]
+    simp only [Set.singleton_nonempty, Set.Nonempty.ne_empty, h, lt_self_iff_false, ne_eq,
+      false_and, and_false, false_or, false_iff, not_and, not_not]
     intro hs
     rw [AddTorsor.subsingleton_iff V P] at hs
     rw [Subsingleton.elim p s.center] at h
     simpa using h.symm
   · simp [h, inter_orthRadius_eq_empty_of_radius_lt_dist]
 
-/-- In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
+/--
+In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
 lies within `s` and not at its center.
 
 This version provides expressions for those points in terms of an arbitrary vector in
-`s.orthRadius p` with norm `1`. -/
+`s.orthRadius p` with norm `1`.
+-/
 lemma inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one [hf2 : Fact (Module.finrank ℝ V = 2)]
     {s : Sphere P} {p : P} (hp : dist p s.center ≤ s.radius) (hpc : p ≠ s.center) {v : V}
     (hv : v ∈ (ℝ ∙ (p -ᵥ s.center))ᗮ) (hv1 : ‖v‖ = 1) :
@@ -339,11 +340,13 @@ lemma inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one [hf2 : Fact (Module.f
       rw [vadd_mem_inter_orthRadius_iff_norm_sq hr (Submodule.smul_mem _ _ hv)] <;>
       simp [norm_smul, hv1, hvp]
 
-/-- In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
+/--
+In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
 lies within `s` and not at its center.
 
 This version provides expressions for those points in terms of an arbitrary vector in
-`s.orthRadius p`. -/
+`s.orthRadius p`.
+-/
 lemma inter_orthRadius_eq_of_dist_le_radius [hf2 : Fact (Module.finrank ℝ V = 2)]
     {s : Sphere P} {p : P} (hp : dist p s.center ≤ s.radius) (hpc : p ≠ s.center) {v : V}
     (hv : v ∈ (ℝ ∙ (p -ᵥ s.center))ᗮ) (hv0 : v ≠ 0) :

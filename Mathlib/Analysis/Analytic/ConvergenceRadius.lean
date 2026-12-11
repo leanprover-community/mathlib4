@@ -32,7 +32,7 @@ for `n : ℕ`.
 * `p.partialSum n x`: the sum `∑_{i = 0}^{n-1} pᵢ xⁱ`.
 * `p.sum x`: the sum `∑'_{i = 0}^{∞} pᵢ xⁱ`.
 
-## Implementation details
+## Implementation notes
 
 We only introduce the radius of convergence of a power series, as `p.radius`.
 For a power series in finitely many dimensions, there is a finer (directional, coordinate-dependent)
@@ -105,7 +105,7 @@ variable (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
 
 /-- The radius of a formal multilinear series is the largest `r` such that the sum `Σ ‖pₙ‖ ‖y‖ⁿ`
 converges for all `‖y‖ < r`. This implies that `Σ pₙ yⁿ` converges for all `‖y‖ < r`, but these
-definitions are *not* equivalent in general. -/
+definitions are _not_ equivalent in general. -/
 def radius (p : FormalMultilinearSeries 𝕜 E F) : ℝ≥0∞ :=
   ⨆ (r : ℝ≥0) (C : ℝ) (_ : ∀ n, ‖p n‖ * (r : ℝ) ^ n ≤ C), (r : ℝ≥0∞)
 

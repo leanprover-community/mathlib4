@@ -18,6 +18,7 @@ operations on them.
 ## Main definitions
 
 For any `I : Ideal A`:
+
 * `Ideal.IsHomogeneous 𝒜 I`: The property that an ideal is closed under `GradedRing.proj`.
 * `HomogeneousIdeal 𝒜`: The structure extending ideals which satisfy `Ideal.IsHomogeneous`.
 * `Ideal.homogeneousCore I 𝒜`: The largest homogeneous ideal smaller than `I`.
@@ -79,6 +80,11 @@ theorem HomogeneousIdeal.isHomogeneous (I : HomogeneousIdeal 𝒜) :
 theorem HomogeneousIdeal.toIdeal_injective :
     Function.Injective (HomogeneousIdeal.toIdeal : HomogeneousIdeal 𝒜 → Ideal A) :=
   HomogeneousSubmodule.toSubmodule_injective 𝒜 𝒜
+
+-- Not `@[simp]` since `simp` can prove it via `HomogeneousSubmodule.toSubmodule_inj`.
+theorem HomogeneousIdeal.toIdeal_inj {I J : HomogeneousIdeal 𝒜} :
+    I.toIdeal = J.toIdeal ↔ I = J :=
+  HomogeneousIdeal.toIdeal_injective.eq_iff
 
 @[simp] lemma toIdeal_le_toIdeal_iff {I J : HomogeneousIdeal 𝒜} :
     I.toIdeal ≤ J.toIdeal ↔ I ≤ J := Iff.rfl
@@ -164,7 +170,7 @@ theorem Ideal.homogeneous_span (s : Set A) (h : ∀ x ∈ s, SetLike.IsHomogeneo
   refine Ideal.mul_homogeneous_element_mem_of_mem 𝒜 (s z) z ?_ ?_ i
   · rcases z with ⟨z, hz2⟩
     apply h _ hz2
-  · exact Ideal.subset_span z.2
+  · exact Ideal.subset_span z.property
 
 /-- For any `I : Ideal A`, not necessarily homogeneous, `I.homogeneousCore' 𝒜`
 is the largest homogeneous ideal of `A` contained in `I`. -/
@@ -203,7 +209,8 @@ theorem HomogeneousIdeal.toIdeal_homogeneousCore_eq_self (I : HomogeneousIdeal �
 variable (𝒜 I)
 
 theorem Ideal.IsHomogeneous.iff_eq : I.IsHomogeneous 𝒜 ↔ (I.homogeneousCore 𝒜).toIdeal = I :=
-  ⟨fun hI => hI.toIdeal_homogeneousCore_eq_self, fun hI => hI ▸ (Ideal.homogeneousCore 𝒜 I).2⟩
+  ⟨fun hI => hI.toIdeal_homogeneousCore_eq_self,
+    fun hI => hI ▸ (Ideal.homogeneousCore 𝒜 I).is_homogeneous'⟩
 
 theorem Ideal.IsHomogeneous.iff_exists :
     I.IsHomogeneous 𝒜 ↔ ∃ S : Set (homogeneousSubmonoid 𝒜), I = Ideal.span ((↑) '' S) := by
@@ -216,7 +223,6 @@ end IsHomogeneousIdealDefs
 
 In this section, we show that `Ideal.IsHomogeneous` is preserved by various notations, then use
 these results to provide these notation typeclasses for `HomogeneousIdeal`. -/
-
 
 section Operations
 
@@ -330,6 +336,14 @@ theorem toIdeal_bot : (⊥ : HomogeneousIdeal 𝒜).toIdeal = (⊥ : Ideal A) :=
   rfl
 
 @[simp]
+theorem toIdeal_eq_top {I : HomogeneousIdeal 𝒜} : I.toIdeal = ⊤ ↔ I = ⊤ :=
+  toIdeal_injective.eq_iff' toIdeal_top
+
+@[simp]
+theorem toIdeal_eq_bot {I : HomogeneousIdeal 𝒜} : I.toIdeal = ⊥ ↔ I = ⊥ :=
+  toIdeal_injective.eq_iff' toIdeal_bot
+
+@[simp]
 theorem toIdeal_sup (I J : HomogeneousIdeal 𝒜) : (I ⊔ J).toIdeal = I.toIdeal ⊔ J.toIdeal :=
   rfl
 
@@ -363,11 +377,11 @@ theorem toIdeal_iInf₂ {κ : Sort*} {κ' : κ → Sort*} (s : ∀ i, κ' i → 
     (⨅ (i) (j), s i j).toIdeal = ⨅ (i) (j), (s i j).toIdeal := by
   simp_rw [toIdeal_iInf]
 
-@[simp]
+@[deprecated toIdeal_eq_top +typeChanged (since := "2026-11-23")]
 theorem eq_top_iff (I : HomogeneousIdeal 𝒜) : I = ⊤ ↔ I.toIdeal = ⊤ :=
   toIdeal_injective.eq_iff.symm
 
-@[simp]
+@[deprecated toIdeal_eq_bot +typeChanged (since := "2026-11-23")]
 theorem eq_bot_iff (I : HomogeneousIdeal 𝒜) : I = ⊥ ↔ I.toIdeal = ⊥ :=
   toIdeal_injective.eq_iff.symm
 
@@ -419,7 +433,6 @@ end Operations
 Note that many results about the homogeneous core came earlier in this file, as they are helpful
 for building the lattice structure. -/
 
-
 section homogeneousCore
 
 open HomogeneousIdeal
@@ -460,7 +473,6 @@ theorem Ideal.homogeneousCore'_eq_sSup :
 end homogeneousCore
 
 /-! ### Homogeneous hulls -/
-
 
 section HomogeneousHull
 
@@ -607,7 +619,7 @@ lemma irrelevant_eq_closure : 𝒜₊.toAddSubmonoid = .closure (⋃ i > 0, 𝒜
   exact le_antisymm
     (iSup_le fun i ↦ iSup_le fun hi _ hx ↦ subset_closure <| mem_iUnion₂_of_mem hi hx) <|
     closure_le.mpr <| iUnion_subset fun i ↦ iUnion_subset fun hi ↦
-      SetLike.coe_subset_coe.mpr <| le_iSup₂ (f := fun i (_ : 0 < i) ↦ ofClass (𝒜 i)) i hi
+      SetLike.coe_subset_coe.mpr <| le_iSup₂ (f := fun i _ ↦ AddSubmonoid.ofClass (𝒜 i)) i hi
 
 open AddSubmonoid Set in
 lemma irrelevant_eq_span : 𝒜₊.toIdeal = .span (⋃ i > 0, 𝒜 i) :=
