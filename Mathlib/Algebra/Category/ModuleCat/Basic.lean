@@ -328,7 +328,7 @@ instance : SMul ℤ (M ⟶ N) where
 
 lemma hom_zsmul (n : ℤ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
-instance : AddCommGroup (M ⟶ N) :=
+instance : AddCommGroup (M ⟶ N) := fast_instance%
   Function.Injective.addCommGroup (Hom.hom) hom_injective
     rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
