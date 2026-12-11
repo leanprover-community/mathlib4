@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Transvection.Basic
 # Center of the algebra of linear endomorphisms
 
 If `V` is an `R`-module, we say that an endomorphism `f : Module.End R V`
-is a *homothety* with central ratio if there exists `a ∈ Set.center R`
+is a _homothety_ with central ratio if there exists `a ∈ Set.center R`
 such that `f x = a • x` for all `x`.
 By `Module.End.mem_subsemiringCenter_iff`, these linear maps constitute
 the center of `Module.End R V`.
@@ -103,8 +103,8 @@ which switches the use of `StrongRankInduction` and `finrank`
 for the cardinality of a given basis.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : R`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     [Ring R] [IsDomain R] [AddCommGroup V] [Module R V]
     {f : V →ₗ[R] V}
@@ -189,8 +189,8 @@ When `R` does not satisfy `StrongRankCondition`, use
 `LinearMap.exists_mem_center_apply_eq_smul_of_basis`.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : R`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent
     [Ring R] [IsDomain R] [StrongRankCondition R]
     [AddCommGroup V] [Module R V] [Free R V]

@@ -385,7 +385,7 @@ be used outside of the context of `ℓ^p(ι, E)` spaces, and one should instead 
 in other situations. -/
 scoped[lp] notation "ℓ⁰(" ι ", " E ")" => lp (fun _ : ι ↦ E) 0
 /-- `ℓ¹(ι, E)` is the space of summable functions `ι → E`. To be more precise, it is the space
-of functions whose *norms* are summable, but when `E` is complete these coincide. -/
+of functions whose _norms_ are summable, but when `E` is complete these coincide. -/
 scoped[lp] notation "ℓ¹(" ι ", " E ")" => lp (fun _ : ι ↦ E) 1
 /-- `ℓ²(ι, E)` is the space of square-summable functions `ι → E`. When `E := 𝕜`, with `RCLike 𝕜`,
 this is a Hilbert space. -/

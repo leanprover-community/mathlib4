@@ -13,7 +13,7 @@ import Mathlib.RingTheory.RootsOfUnity.Lemmas
 /-!
 # Jacobi Sums
 
-This file defines the *Jacobi sum* of two multiplicative characters `χ` and `ψ` on a finite
+This file defines the _Jacobi sum_ of two multiplicative characters `χ` and `ψ` on a finite
 commutative ring `R` with values in another commutative ring `R'`:
 
 `jacobiSum χ ψ = ∑ x : R, χ x * ψ (1 - x)`
@@ -24,7 +24,7 @@ commutative ring `R` with values in another commutative ring `R'`:
 
 We essentially follow
 
-* [K. Ireland, M. Rosen, *A classical introduction to modern number theory*
+* [K. Ireland, M. Rosen, _A classical introduction to modern number theory_
   (Section 8.3)][IrelandRosen1990]
 
 but generalize where appropriate.
@@ -45,7 +45,7 @@ section Def
 -- need `Fintype` instead of `Finite` to make `jacobiSum` computable.
 variable {R R' : Type*} [CommRing R] [Fintype R] [CommRing R']
 
-/-- The *Jacobi sum* of two multiplicative characters on a finite commutative ring. -/
+/-- The _Jacobi sum_ of two multiplicative characters on a finite commutative ring. -/
 def jacobiSum (χ ψ : MulChar R R') : R' :=
   ∑ x : R, χ x * ψ (1 - x)
 

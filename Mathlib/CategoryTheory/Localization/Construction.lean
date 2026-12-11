@@ -31,7 +31,7 @@ uniqueness is expressed by `uniq`.
 
 ## References
 
-* [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*][gabriel-zisman-1967]
+* [P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_][gabriel-zisman-1967]
 -/
 
 public section

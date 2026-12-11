@@ -44,7 +44,7 @@ Here is a list of type aliases for `E →L[𝕜] F` endowed with various topolog
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## Tags
 
@@ -214,7 +214,7 @@ theorem isEmbedding_postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
   .mk (isInducing_postcomp f hf.isInducing) fun _ _ ↦ f.cancel_left hf.injective
 
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/
@@ -226,7 +226,7 @@ def precomp [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G] [RingHomSu
     (fun _ hS ↦ hS.image L)
 
 variable (E) in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/

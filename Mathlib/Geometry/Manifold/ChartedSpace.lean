@@ -20,9 +20,9 @@ homeomorphisms (the charts) going to a model space `H`, and the changes of chart
 maps.
 
 In this file, we introduce a general framework describing these notions, where the model space is an
-arbitrary topological space. We avoid the word *manifold*, which should be reserved for the
+arbitrary topological space. We avoid the word _manifold_, which should be reserved for the
 situation where the model space is a (subset of a) vector space, and use the terminology
-*charted space* instead.
+_charted space_ instead.
 
 If the changes of charts satisfy some additional property (for instance if they are smooth), then
 `M` inherits additional structure (it makes sense to talk about smooth manifolds). There are
@@ -303,7 +303,7 @@ theorem chartAt_comp (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalS
     (letI := ChartedSpace.comp H H' M; chartAt H x) = chartAt H' x ≫ₕ chartAt H (chartAt H' x x) :=
   rfl
 
-/-- A charted space over a T1 space is T1. Note that this is *not* true for T2 (for instance for
+/-- A charted space over a T1 space is T1. Note that this is _not_ true for T2 (for instance for
 the real line with a double origin). -/
 theorem ChartedSpace.t1Space [T1Space H] : T1Space M := by
   apply t1Space_iff_exists_open.2 (fun x y hxy ↦ ?_)

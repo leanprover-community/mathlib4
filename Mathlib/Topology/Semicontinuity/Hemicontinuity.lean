@@ -93,7 +93,7 @@ lemma upperHemicontinuous_iff_preimage_Iic :
     UpperHemicontinuous f ↔ ∀ x, ∀ u ∈ 𝓝ˢ (f x), f ⁻¹' Iic u ∈ 𝓝 x := by
   simp [upperHemicontinuous_iff, upperHemicontinuousAt_iff_preimage_Iic]
 
-/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its *upper inverse*
+/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its _upper inverse_
 (i.e., `u : Set β ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends open sets
 to open sets. -/
 lemma upperHemicontinuous_iff_isOpen_preimage_Iic :
@@ -104,7 +104,7 @@ lemma upperHemicontinuous_iff_isOpen_preimage_Iic :
     rw [hasBasis_nhdsSet (f x) |>.forall_iff fun s t hst ↦ by gcongr]
   simp [forall_comm (α := α)]
 
-/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its *lower inverse*
+/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its _lower inverse_
 (i.e., `u : Set β ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
 sends closed sets to closed sets. -/
 lemma upperHemicontinuous_iff_isClosed_compl_preimage_Iic_compl :
@@ -124,7 +124,7 @@ lemma lowerHemicontinuous_iff_isOpen_inter_nonempty :
   simp_rw [lowerHemicontinuous_iff, lowerHemicontinuousAt_iff, isOpen_iff_mem_nhds,
     forall_comm (α := α), mem_ofPred, Filter.Eventually]
 
-/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its *lower inverse*
+/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its _lower inverse_
 (i.e., `u : Set β ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
 sends open sets to open sets. -/
 lemma lowerHemicontinuous_iff_isOpen_compl_preimage_Iic_compl :
@@ -133,7 +133,7 @@ lemma lowerHemicontinuous_iff_isOpen_compl_preimage_Iic_compl :
     simp [Set.ext_iff, Iic, Set.mem_compl_iff, Set.not_subset, Set.Nonempty]
   simpa [this] using lowerHemicontinuous_iff_isOpen_inter_nonempty
 
-/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its *upper inverse*
+/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its _upper inverse_
 (i.e., `u : Set β ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends closed sets
 to closed sets. -/
 lemma lowerHemicontinuous_iff_isClosed_preimage_Iic :
@@ -469,7 +469,7 @@ end facts
 
 /-! ### Open lower sections -/
 
-/-- A correspondence `f : α → Set β` has open lower sections if and only if its *lower inverse*
+/-- A correspondence `f : α → Set β` has open lower sections if and only if its _lower inverse_
 (i.e., `b : β ↦ (f ⁻¹' Iic {b}ᶜ)ᶜ = {x | b ∈ f x}`) sends every point to an open set. -/
 lemma hasOpenLowerSections_iff_isOpen_compl_preimage_Iic_compl :
     HasOpenLowerSections f ↔ ∀ b, IsOpen (f ⁻¹' Iic {b}ᶜ)ᶜ := by
@@ -477,7 +477,7 @@ lemma hasOpenLowerSections_iff_isOpen_compl_preimage_Iic_compl :
     simp [Set.ext_iff, Iic, Set.mem_compl_iff]
   simp_rw [h, hasOpenLowerSections_iff_isOpen]
 
-/-- A correspondence `f : α → Set β` has open lower sections if and only if its *upper inverse*
+/-- A correspondence `f : α → Set β` has open lower sections if and only if its _upper inverse_
 (i.e., `b : β ↦ f ⁻¹' (Iic {b}ᶜ) = {x | b ∉ f x}`) sends every point to a closed set. -/
 lemma hasOpenLowerSections_iff_isClosed_preimage_Iic :
     HasOpenLowerSections f ↔ ∀ b, IsClosed (f ⁻¹' Iic {b}ᶜ) := by

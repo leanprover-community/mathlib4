@@ -17,7 +17,7 @@ This bundles a relation `vle : R → R → Prop` on `R` which mimics a
 preorder on `R` arising from a valuation.
 We introduce the notation `x ≤ᵥ y` for this relation.
 
-Recall that the equivalence class of a valuation is *completely* characterized by
+Recall that the equivalence class of a valuation is _completely_ characterized by
 such a preorder. Thus, we can think of `ValuativeRel R` as a way of
 saying that `R` is endowed with an equivalence class of valuations.
 
@@ -38,7 +38,7 @@ saying that `R` is endowed with an equivalence class of valuations.
 ## Remark
 
 The last two axioms in `ValuativeRel`, namely `vle_mul_cancel` and `not_vle_one_zero`, are
-used to ensure that we have a well-behaved valuation taking values in a *value group* (with zero).
+used to ensure that we have a well-behaved valuation taking values in a _value group_ (with zero).
 In principle, it should be possible to drop these two axioms and obtain a value monoid,
 however, such a value monoid would not necessarily embed into an ordered abelian group with zero.
 Similarly, without these axioms, the support of the valuation need not be a prime ideal.
@@ -941,7 +941,7 @@ class IsRankLeOne where
   nonempty : Nonempty (RankLeOneStruct R)
 
 variable (R) in
-/-- We say that a valuative relation on a ring is *nontrivial* if the
+/-- We say that a valuative relation on a ring is _nontrivial_ if the
   value group-with-zero is nontrivial, meaning that it has an element
   which is different from 0 and 1. -/
 class IsNontrivial where
