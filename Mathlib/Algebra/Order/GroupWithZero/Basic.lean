@@ -27,6 +27,8 @@ lemmas that do not immediately follow from the typeclass specifications.
 
 public section
 
+set_option linter.style.longFile 1700
+
 open Function
 
 variable {α M₀ G₀ : Type*}
@@ -777,6 +779,25 @@ lemma sq_le_sq₀ (ha : 0 ≤ a) (hb : 0 ≤ b) : a ^ 2 ≤ b ^ 2 ↔ a ≤ b :=
 
 end MonoidWithZero.LinearOrder
 
+/-- A typeclass saying that the inverse of a negative element is negative.
+
+In a group with zero, this implies `a⁻¹ < 0 ↔ a < 0` and `a⁻¹ ≤ 0 ↔ a ≤ 0`,
+see `inv_neg_iff` and `inv_nonpos`.
+The corresponding statements for positive elements follow from `PosMulReflectLT`,
+see `inv_pos` and `inv_nonneg`.
+
+This typeclass has instances in two cases that are not covered by a common typeclass:
+
+* linearly ordered groups with zero satisfying `PosMulMono`, e.g., linearly ordered semifields,
+  see `PosMulMono.toInvLTZeroClass`;
+* partially ordered division semirings such that `a ≤ b` implies `b = a + c` for some `c`,
+  e.g., partially ordered fields such as `ℂ` with its partial order `ComplexOrder`,
+  see `DivisionSemiring.toInvLTZeroClass`.
+-/
+class InvLTZeroClass (α : Type*) [Zero α] [Inv α] [LT α] : Prop where
+  /-- The inverse of a negative element is negative. Use `inv_neg_iff` instead. -/
+  protected inv_neg_of_neg {a : α} : a < 0 → a⁻¹ < 0
+
 section GroupWithZero
 variable [GroupWithZero G₀]
 
@@ -1125,6 +1146,9 @@ attribute [local instance] PosMulReflectLT.toPosMulStrictMono
 lemma div_nonpos_of_nonpos_of_nonneg (ha : a ≤ 0) (hb : 0 ≤ b) : a / b ≤ 0 := by
   rw [div_eq_mul_inv]; exact mul_nonpos_of_nonpos_of_nonneg ha (Right.inv_nonneg.2 hb)
 
+lemma div_neg_of_neg_of_pos (ha : a < 0) (hb : 0 < b) : a / b < 0 := by
+  rw [div_eq_mul_inv]; exact mul_neg_of_neg_of_pos ha (Right.inv_pos.2 hb)
+
 /-- See `le_mul_inv_iff₀'` for a version with multiplication on the other side. -/
 lemma le_mul_inv_iff₀ (hc : 0 < c) : a ≤ b * c⁻¹ ↔ a * c ≤ b := by
   rw [← mul_le_mul_iff_of_pos_right hc, inv_mul_cancel_right₀ hc.ne']
@@ -1310,6 +1334,33 @@ lemma div_lt_div₀' (hac : a ≤ c) (hdb : d < b) (hc : 0 < c) (hd : 0 < d) : a
 
 end Both
 
+section InvLTZeroClass
+
+variable [InvLTZeroClass G₀] {a b : G₀}
+
+@[simp] lemma inv_neg_iff : a⁻¹ < 0 ↔ a < 0 :=
+  ⟨fun h ↦ inv_inv a ▸ InvLTZeroClass.inv_neg_of_neg h, InvLTZeroClass.inv_neg_of_neg⟩
+
+@[deprecated (since := "2026-11-22")] alias inv_neg'' := inv_neg_iff
+
+alias inv_lt_zero := inv_neg_iff
+
+alias ⟨_, inv_neg_of_neg⟩ := inv_neg_iff
+
+@[simp] lemma inv_nonpos : a⁻¹ ≤ 0 ↔ a ≤ 0 := by
+  simp only [le_iff_eq_or_lt, inv_neg_iff, inv_eq_zero]
+
+lemma one_div_neg : 1 / a < 0 ↔ a < 0 := one_div a ▸ inv_neg_iff
+lemma one_div_nonpos : 1 / a ≤ 0 ↔ a ≤ 0 := one_div a ▸ inv_nonpos
+
+lemma div_nonpos_of_nonneg_of_nonpos [PosMulMono G₀] (ha : 0 ≤ a) (hb : b ≤ 0) : a / b ≤ 0 := by
+  rw [div_eq_mul_inv]; exact mul_nonpos_of_nonneg_of_nonpos ha (inv_nonpos.2 hb)
+
+lemma div_neg_of_pos_of_neg [PosMulStrictMono G₀] (ha : 0 < a) (hb : b < 0) : a / b < 0 := by
+  rw [div_eq_mul_inv]; exact mul_neg_of_pos_of_neg ha (inv_neg_iff.2 hb)
+
+end InvLTZeroClass
+
 end PartialOrder
 
 section LinearOrder
@@ -1318,21 +1369,12 @@ variable [LinearOrder G₀] {a b : G₀}
 section PosMulMono
 variable [PosMulMono G₀]
 
-@[simp] lemma inv_neg_iff : a⁻¹ < 0 ↔ a < 0 := by
-  have := PosMulMono.toPosMulReflectLT (α := G₀); simp only [← not_le, inv_nonneg]
-
-@[deprecated (since := "2026-11-22")] alias inv_neg'' := inv_neg_iff
-
-@[simp] lemma inv_nonpos : a⁻¹ ≤ 0 ↔ a ≤ 0 := by
-  have := PosMulMono.toPosMulReflectLT (α := G₀); simp only [← not_lt, inv_pos]
-
-alias inv_lt_zero := inv_neg_iff
-
-lemma one_div_neg : 1 / a < 0 ↔ a < 0 := one_div a ▸ inv_neg_iff
-lemma one_div_nonpos : 1 / a ≤ 0 ↔ a ≤ 0 := one_div a ▸ inv_nonpos
-
-lemma div_nonpos_of_nonneg_of_nonpos (ha : 0 ≤ a) (hb : b ≤ 0) : a / b ≤ 0 := by
-  rw [div_eq_mul_inv]; exact mul_nonpos_of_nonneg_of_nonpos ha (inv_nonpos.2 hb)
+/-- In a linearly ordered group with zero, the inverse of a negative element is negative.
+This instance applies, e.g., to linearly ordered (semi)fields. -/
+instance (priority := 100) PosMulMono.toInvLTZeroClass : InvLTZeroClass G₀ where
+  inv_neg_of_neg ha :=
+    have := PosMulMono.toPosMulReflectLT (α := G₀)
+    lt_of_not_ge fun h ↦ (inv_nonneg.1 h).not_gt ha
 
 lemma neg_of_div_neg_right (h : a / b < 0) (ha : 0 ≤ a) : b < 0 :=
   have := PosMulMono.toPosMulReflectLT (α := G₀)

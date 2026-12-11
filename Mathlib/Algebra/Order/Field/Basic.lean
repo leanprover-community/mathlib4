@@ -303,6 +303,17 @@ theorem max_div_div_right {c : α} (hc : 0 ≤ c) (a b : α) : max (a / c) (b / 
 
 end LinearOrderedSemifield
 
+/-- In a partially ordered division semiring such that `a ≤ b` implies `b = a + c` for some `c`,
+the inverse of a negative element is negative.
+This instance applies, e.g., to partially ordered fields such as `ℂ` with `ComplexOrder`. -/
+instance (priority := 100) DivisionSemiring.toInvLTZeroClass [DivisionSemiring α]
+    [PartialOrder α] [ExistsAddOfLE α] [AddLeftReflectLT α] [PosMulReflectLT α] :
+    InvLTZeroClass α where
+  inv_neg_of_neg {a} ha := by
+    obtain ⟨b, hb, hab⟩ := exists_pos_add_of_lt' ha
+    refine lt_of_add_lt_add_left (a := b⁻¹) ?_
+    rwa [add_comm, inv_add_inv' ha.ne hb.ne', hab, mul_zero, zero_mul, add_zero, inv_pos]
+
 section PartialOrderedField
 
 variable [Field α] [PartialOrder α] [PosMulReflectLT α] [IsStrictOrderedRing α]
@@ -312,31 +323,14 @@ attribute [local instance] PosMulReflectLT.toMulPosReflectLT
 
 /-! ### Lemmas about pos, nonneg, nonpos, neg -/
 
-/-- A version of `inv_lt_zero` which holds with different assumptions. In particular, the type
-must be a field, not just a `GroupWithZero`, but the order assumptions replace `LinearOrder` and
-`PosMulMono` with `PartialOrder`, `IsStrictOrderedRing` and `PosMulReflectLT`. Thus neither version
-is more general than the other. This one applies, for instance, to `ℂ`. -/
-theorem inv_lt_zero' : a⁻¹ < 0 ↔ a < 0 := by
-  rw [← neg_pos, ← inv_neg, inv_pos, neg_pos]
-
-/-- A version of `inv_nonpos` which holds with different assumptions. In particular, the type
-must be a field, not just a `GroupWithZero`, but the order assumptions replace `LinearOrder` and
-`PosMulMono` with `PartialOrder`, `IsStrictOrderedRing` and `PosMulReflectLT`. Thus neither version
-is more general than the other. This one applies, for instance, to `ℂ`. -/
-theorem inv_nonpos' : a⁻¹ ≤ 0 ↔ a ≤ 0 := by
-  grind [inv_lt_zero', le_iff_eq_or_lt]
+@[deprecated (since := "2026-12-10")] alias inv_lt_zero' := inv_neg_iff
+@[deprecated (since := "2026-12-10")] alias inv_nonpos' := inv_nonpos
 
 theorem div_nonneg_of_nonpos (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a / b :=
-  div_eq_mul_inv a b ▸ mul_nonneg_of_nonpos_of_nonpos ha (inv_nonpos'.2 hb)
+  div_eq_mul_inv a b ▸ mul_nonneg_of_nonpos_of_nonpos ha (inv_nonpos.2 hb)
 
 theorem div_pos_of_neg_of_neg (ha : a < 0) (hb : b < 0) : 0 < a / b :=
-  div_eq_mul_inv a b ▸ mul_pos_of_neg_of_neg ha (inv_lt_zero'.2 hb)
-
-theorem div_neg_of_neg_of_pos (ha : a < 0) (hb : 0 < b) : a / b < 0 :=
-  div_eq_mul_inv a b ▸ mul_neg_of_neg_of_pos ha (inv_pos.2 hb)
-
-theorem div_neg_of_pos_of_neg (ha : 0 < a) (hb : b < 0) : a / b < 0 :=
-  div_eq_mul_inv a b ▸ mul_neg_of_pos_of_neg ha (inv_lt_zero'.2 hb)
+  div_eq_mul_inv a b ▸ mul_pos_of_neg_of_neg ha (inv_neg_iff.2 hb)
 
 /-! ### Relating one division with another term -/
 
@@ -344,7 +338,7 @@ theorem div_le_iff_of_neg (hc : c < 0) : b / c ≤ a ↔ a * c ≤ b where
   mp h := div_mul_cancel₀ b (ne_of_lt hc) ▸ mul_le_mul_of_nonpos_right h hc.le
   mpr h := calc
     a = a * c * (1 / c) := mul_mul_div a (ne_of_lt hc)
-    _ ≥ b * (1 / c) := mul_le_mul_of_nonpos_right h <| inv_eq_one_div c ▸ (inv_lt_zero'.2 hc).le
+    _ ≥ b * (1 / c) := mul_le_mul_of_nonpos_right h <| inv_eq_one_div c ▸ (inv_neg_iff.2 hc).le
     _ = b / c := (div_eq_mul_one_div b c).symm
 
 theorem div_le_iff_of_neg' (hc : c < 0) : b / c ≤ a ↔ c * a ≤ b := by
@@ -360,7 +354,7 @@ theorem div_lt_iff_of_neg (hc : c < 0) : b / c < a ↔ a * c < b where
   mp h := div_mul_cancel₀ b (ne_of_lt hc) ▸ mul_lt_mul_of_neg_right h hc
   mpr h := calc
     a = a * c * c⁻¹ := mul_inv_cancel_right₀ hc.ne _ |>.symm
-    _ > b * c⁻¹ := mul_lt_mul_of_neg_right h <| inv_lt_zero'.2 hc
+    _ > b * c⁻¹ := mul_lt_mul_of_neg_right h <| inv_neg_iff.2 hc
     _ = b / c := division_def b c |>.symm
 
 theorem div_lt_iff_of_neg' (hc : c < 0) : b / c < a ↔ c * a < b := by
@@ -381,20 +375,20 @@ theorem inv_le_inv_of_neg (ha : a < 0) (hb : b < 0) : a⁻¹ ≤ b⁻¹ ↔ b �
   rw [← one_div, div_le_iff_of_neg ha, ← div_eq_inv_mul, div_le_iff_of_neg hb, one_mul]
 
 theorem inv_le_of_neg (ha : a < 0) (hb : b < 0) : a⁻¹ ≤ b ↔ b⁻¹ ≤ a := by
-  rw [← inv_le_inv_of_neg hb (inv_lt_zero'.2 ha), inv_inv]
+  rw [← inv_le_inv_of_neg hb (inv_neg_iff.2 ha), inv_inv]
 
 theorem le_inv_of_neg (ha : a < 0) (hb : b < 0) : a ≤ b⁻¹ ↔ b ≤ a⁻¹ := by
-  rw [← inv_le_inv_of_neg (inv_lt_zero'.2 hb) ha, inv_inv]
+  rw [← inv_le_inv_of_neg (inv_neg_iff.2 hb) ha, inv_inv]
 
 theorem inv_lt_inv_of_neg (ha : a < 0) (hb : b < 0) : a⁻¹ < b⁻¹ ↔ b < a := by
   have := div_lt_iff_of_neg ha (b := 1) (a := b⁻¹)
   rwa [one_div, mul_comm b⁻¹, ← division_def, div_lt_iff_of_neg hb, one_mul] at this
 
 theorem inv_lt_of_neg (ha : a < 0) (hb : b < 0) : a⁻¹ < b ↔ b⁻¹ < a := by
-  simpa using inv_lt_inv_of_neg ha (inv_lt_zero'.2 hb)
+  simpa using inv_lt_inv_of_neg ha (inv_neg_iff.2 hb)
 
 theorem lt_inv_of_neg (ha : a < 0) (hb : b < 0) : a < b⁻¹ ↔ b < a⁻¹ := by
-  simpa using inv_lt_inv_of_neg (inv_lt_zero'.2 ha) hb
+  simpa using inv_lt_inv_of_neg (inv_neg_iff.2 ha) hb
 
 /-!
 ### Monotonicity results involving inversion
@@ -446,11 +440,11 @@ theorem inv_antitoneOn_Icc_left (hb : b < 0) :
 
 theorem div_le_div_of_nonpos_of_le (hc : c ≤ 0) (h : b ≤ a) : a / c ≤ b / c := by
   rw [div_eq_mul_inv a c, div_eq_mul_inv b c]
-  exact mul_le_mul_of_nonpos_right h (inv_nonpos'.2 hc)
+  exact mul_le_mul_of_nonpos_right h (inv_nonpos.2 hc)
 
 theorem div_lt_div_of_neg_of_lt (hc : c < 0) (h : b < a) : a / c < b / c := by
   rw [div_eq_mul_inv a c, div_eq_mul_inv b c]
-  exact mul_lt_mul_of_neg_right h (inv_lt_zero'.2 hc)
+  exact mul_lt_mul_of_neg_right h (inv_neg_iff.2 hc)
 
 theorem div_le_div_right_of_neg (hc : c < 0) : a / c ≤ b / c ↔ b ≤ a := by
   rw [div_le_iff_of_neg hc, div_mul_cancel₀ _ hc.ne]
@@ -489,10 +483,10 @@ theorem one_div_lt_one_div_of_neg_of_lt (hb : b < 0) (h : a < b) : 1 / b < 1 / a
   rwa [div_lt_iff_of_neg' hb, ← div_eq_mul_one_div, div_lt_one_of_neg (h.trans hb)]
 
 theorem le_of_neg_of_one_div_le_one_div (hb : b < 0) (h : 1 / a ≤ 1 / b) : b ≤ a := by
-  simpa using one_div_le_one_div_of_neg_of_le (one_div b ▸ inv_lt_zero'.2 hb) h
+  simpa using one_div_le_one_div_of_neg_of_le (one_div b ▸ inv_neg_iff.2 hb) h
 
 theorem lt_of_neg_of_one_div_lt_one_div (hb : b < 0) (h : 1 / a < 1 / b) : b < a := by
-  simpa using one_div_lt_one_div_of_neg_of_lt (one_div b ▸ inv_lt_zero'.2 hb) h
+  simpa using one_div_lt_one_div_of_neg_of_lt (one_div b ▸ inv_neg_iff.2 hb) h
 
 /-- For the single implications with fewer assumptions, see `one_div_lt_one_div_of_neg_of_lt` and
   `lt_of_one_div_lt_one_div` -/
