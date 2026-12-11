@@ -164,8 +164,9 @@ theorem condLExp_le_of_forall_setLIntegral_le (hY : Measurable[mΩ] Y)
     (h : ∀ s, MeasurableSet[mΩ] s → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P) :
     P⁻[X|mΩ] ≤ᵐ[P] Y := by
   by_cases hm : mΩ ≤ mΩ₀
-  · exact ae_le_of_ae_le_trim <| condLExp_le_of_forall_setLIntegral_le_trim hm fun s hs _ ↦
-      (h s hs).trans_eq (setLIntegral_trim hm hY hs).symm
+  · apply ae_le_of_ae_le_trim
+    apply condLExp_le_of_forall_setLIntegral_le_trim hm
+    exact fun s hs _ ↦ (h s hs).trans_eq (setLIntegral_trim hm hY hs).symm
   · simp [condLExp_of_not_le hm, Filter.EventuallyLE]
 
 theorem lintegral_condLExp (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)] (X : Ω → ℝ≥0∞) :
