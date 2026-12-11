@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # General-Valued Constraint Satisfaction Problems
 
@@ -28,8 +31,8 @@ General-Valued CSP subsumes Min-Cost-Hom (including 3-SAT for example) and Finit
 
 ## References
 
-* [D. A. Cohen, M. C. Cooper, P. Creed, P. G. Jeavons, S. Živný,
-  *An Algebraic Theory of Complexity for Discrete Optimisation*][cohen2012]
+* {cite "cohen2012"}[D. A. Cohen, M. C. Cooper, P. Creed, P. G. Jeavons, S. Živný,
+  _An Algebraic Theory of Complexity for Discrete Optimisation_]
 -/
 
 @[expose] public section

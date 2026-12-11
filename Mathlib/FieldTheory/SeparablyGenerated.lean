@@ -13,6 +13,9 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separably generated extensions
 
@@ -28,7 +31,7 @@ Let `K/k` be a finitely generated field extension with characteristic `p > 0`, t
 
 ## Main result
 
-- `exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow`: (2) ⇒ (1)
+* `exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow`: (2) ⇒ (1)
 -/
 
 @[expose] public noncomputable section

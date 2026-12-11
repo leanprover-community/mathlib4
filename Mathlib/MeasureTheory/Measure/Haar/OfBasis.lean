@@ -9,6 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive Haar measure constructed from a basis
 
@@ -134,10 +137,10 @@ is proved in `orthonormalBasis.volume_parallelepiped`.
 
 This instance creates:
 
-- a potential non-defeq diamond with the natural instance for `MeasureSpace (ULift E)`,
+* a potential non-defeq diamond with the natural instance for `MeasureSpace (ULift E)`,
   which does not exist in Mathlib at the moment;
 
-- a diamond with the existing instance `MeasureTheory.Measure.instMeasureSpacePUnit`.
+* a diamond with the existing instance `MeasureTheory.Measure.instMeasureSpacePUnit`.
 
 However, we've decided not to refactor until one of these diamonds starts creating issues, see
 https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Hausdorff.20measure.20normalisation

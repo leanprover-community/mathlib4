@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The set lattice and (pre)images of functions
 
@@ -19,6 +22,7 @@ In order to accommodate `Set.image2`, the file includes results on union/interse
 ## Naming convention
 
 In lemma names,
+
 * `⋃ i, s i` is called `iUnion`
 * `⋂ i, s i` is called `iInter`
 * `⋃ i j, s i j` is called `iUnion₂`. This is an `iUnion` inside an `iUnion`.

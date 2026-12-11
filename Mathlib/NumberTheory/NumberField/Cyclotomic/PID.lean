@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 
+meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
 meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
@@ -39,40 +41,34 @@ universe u
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField Nat Real NumberField.RingOfIntegers Ideal Polynomial
+open NumberField Nat NumberField.RingOfIntegers Ideal Polynomial
 
 variable (K : Type u) [Field K] [NumberField K]
 
 /-- If `IsCyclotomicExtension {3} ℚ K` then `𝓞 K` is a principal ideal domain. -/
 theorem three_pid [IsCyclotomicExtension {3} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by
-  have : 3 < π := pi_gt_three
   apply isPrincipalIdealRing_of_abs_discr_lt
   rw [discr_prime 3, finrank 3, nrComplexPlaces_eq_totient_div_two 3, totient_prime prime_three]
   norm_num
-  field_simp
-  dyadic_interval
+  dyadic_interval [prec := 1]
 
 /-- If `IsCyclotomicExtension {5} ℚ K` then `𝓞 K` is a principal ideal domain. -/
 theorem five_pid [IsCyclotomicExtension {5} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by
   have : Fact (Nat.Prime 5) := ⟨prime_five⟩
-  have : 3 < π := pi_gt_three
   apply isPrincipalIdealRing_of_abs_discr_lt
   rw [discr_prime 5, finrank 5, nrComplexPlaces_eq_totient_div_two 5, totient_prime prime_five]
   norm_num
-  field_simp
-  dyadic_interval
+  dyadic_interval [prec := 2]
 
 /-- If `IsCyclotomicExtension {7} ℚ K` then the integral part of the Minkowski bound of `K`
 is `4`. -/
 theorem floor_minkowskiNormBound_seven [IsCyclotomicExtension {7} ℚ K] :
     ⌊minkowskiNormBound K⌋₊ = 4 := by
   have : Fact (Nat.Prime 7) := ⟨prime_seven⟩
-  have : π ∈ Set.Ioo 3 3.15 := ⟨pi_gt_three, pi_lt_d2⟩
   rw [minkowskiNormBound, floor_eq_iff (by positivity), discr_prime 7, finrank 7,
     nrComplexPlaces_eq_totient_div_two 7, totient_prime Nat.prime_seven]
   norm_num
-  field_simp
-  dyadic_interval [prec := 5]
+  dyadic_interval [prec := 15]
 
 /-- If `IsCyclotomicExtension {7} ℚ K` then `𝓞 K` is a principal ideal domain. -/
 theorem seven_pid [IsCyclotomicExtension {7} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by
@@ -104,12 +100,10 @@ private lemma isPrimitiveRoot_six_zmod23 : IsPrimitiveRoot (6 : ZMod 23) 11 :=
 theorem floor_minkowskiNormBound_eleven [IsCyclotomicExtension {11} ℚ K] :
     ⌊minkowskiNormBound K⌋₊ = 58 := by
   have : Fact (Nat.Prime 11) := ⟨prime_eleven⟩
-  have : π ∈ Set.Ioo 3.1415 3.1416 := ⟨pi_gt_d4, pi_lt_d4⟩
   rw [minkowskiNormBound, floor_eq_iff (by positivity), discr_prime 11, finrank 11,
     nrComplexPlaces_eq_totient_div_two 11, totient_prime prime_eleven]
   norm_num
-  field_simp
-  dyadic_interval [prec := 15]
+  dyadic_interval [prec := 25]
 
 /-- For every prime `p` different from `11` and `23`, the order of `p` modulo `11` is large
 enough to ensure that `58 < p ^ f`, where `f` is the inertia degree of `p` in `ℚ(ζ₁₁)`. -/
