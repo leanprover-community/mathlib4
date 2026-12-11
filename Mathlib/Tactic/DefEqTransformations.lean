@@ -51,7 +51,7 @@ def _root_.Lean.MVarId.changeLocalDecl' (mvarId : MVarId) (fvarId : FVarId) (typ
 If `loc?` is none, then transforms the type of target. `m` is provided with an expression
 with instantiated metavariables as well as, if the location is a local hypothesis, the fvar.
 
-`m` *must* transform expressions to defeq expressions.
+`m` _must_ transform expressions to defeq expressions.
 If `checkDefEq = true` (the default) then `runDefEqTactic` will throw an error
 if the resulting expression is not definitionally equal to the original expression. -/
 def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)
@@ -289,14 +289,16 @@ def getProjectedExpr (e : Expr) : MetaM (Option (Name × Nat × Expr)) := do
           return (fVal.induct, info.i, e.appArg!)
   return none
 
-/-- Checks if the expression is of the form `S.mk x.1 ... x.n` with `n` nonzero
+/--
+Checks if the expression is of the form `S.mk x.1 ... x.n` with `n` nonzero
 and `S.mk` a structure constructor and returns `x`.
 Each projection `x.i` can be either a native projection or from a projection function.
 
 `tryWhnfR` controls whether to try applying `whnfR` to arguments when none of them
 are obviously projections.
 
-Once an obviously correct projection is found, relies on the structure eta rule in `isDefEq`. -/
+Once an obviously correct projection is found, relies on the structure eta rule in `isDefEq`.
+-/
 def etaStruct? (e : Expr) (tryWhnfR : Bool := true) : MetaM (Option Expr) := do
   let .const f _ := e.getAppFn | return none
   let some (ConstantInfo.ctorInfo fVal) := (← getEnv).find? f | return none

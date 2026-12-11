@@ -39,9 +39,11 @@ structure ContinuousOpenMap (α β : Type*) [TopologicalSpace α] [TopologicalSp
 
 section
 
-/-- `ContinuousOpenMapClass F α β` states that `F` is a type of continuous open maps.
+/--
+`ContinuousOpenMapClass F α β` states that `F` is a type of continuous open maps.
 
-You should extend this class when you extend `ContinuousOpenMap`. -/
+You should extend this class when you extend `ContinuousOpenMap`.
+-/
 class ContinuousOpenMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
   [TopologicalSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   map_open (f : F) : IsOpenMap f
@@ -50,7 +52,7 @@ export ContinuousOpenMapClass (map_open)
 
 /-- Turn a bundled morphism with a `ContinuousOpenMapClass` instance
 into a `ContinuousOpenMap`. -/
-def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [ContinuousOpenMapClass F α β] (f : F) : α →CO β :=
   { ContinuousMap.ofClass f with
     map_open' := map_open f }
@@ -77,7 +79,7 @@ instance : ContinuousOpenMapClass (α →CO β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [ContinuousOpenMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOpenMap.ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : α →CO β} : f.toFun = (f : α → β) :=
   rfl

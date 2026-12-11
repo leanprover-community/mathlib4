@@ -13,7 +13,7 @@ import Mathlib.RingTheory.Norm.Transitivity
 # Discriminant of a family of vectors
 
 Given an `A`-algebra `B` and `b`, an `ι`-indexed family of elements of `B`, we define the
-*discriminant* of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
+_discriminant_ of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
 `b i * b j`.
 
 ## Main definition
