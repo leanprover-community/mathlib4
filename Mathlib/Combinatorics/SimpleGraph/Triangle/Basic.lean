@@ -8,6 +8,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Tactic.Positivity
 
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Choose.Bounds
 
