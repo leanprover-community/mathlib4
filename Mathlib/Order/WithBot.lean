@@ -485,7 +485,7 @@ lemma unbotA_mono [Nonempty α] (hy : x ≠ ⊥) (h : x ≤ y) : x.unbotA ≤ y.
 lemma map_le_map_iff (f : α → β) (hf : ∀ {a b}, f a ≤ f b ↔ a ≤ b) :
     x.map f ≤ y.map f ↔ x ≤ y := by cases x <;> cases y <;> simp [hf]
 
-@[to_dual (attr := deprecated (since := "2026-09-03"))]
+@[to_dual (attr := deprecated (since := "2026-12-11"))]
 alias map_le_iff := map_le_map_iff
 
 end LE
