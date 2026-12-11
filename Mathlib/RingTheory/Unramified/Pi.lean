@@ -12,9 +12,8 @@ public import Mathlib.RingTheory.Unramified.Basic
 
 ## Main result
 
-- `Algebra.FormallyUnramified.pi_iff`: If `I` is finite, `Π i : I, A i` is `R`-formally-smooth
+* `Algebra.FormallyUnramified.pi_iff`: If `I` is finite, `Π i : I, A i` is `R`-formally-smooth
   if and only if each `A i` is `R`-formally-smooth.
-
 -/
 
 public section

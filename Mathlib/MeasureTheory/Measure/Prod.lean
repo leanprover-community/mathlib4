@@ -37,7 +37,7 @@ We also prove Tonelli's theorem.
   The lemma `Measurable.lintegral_prod_right'` states that the inner integral of the right-hand side
   is measurable.
 
-## Implementation Notes
+## Implementation notes
 
 Many results are proven twice, once for functions in curried form (`α → β → γ`) and one for
 functions in uncurried form (`α × β → γ`). The former often has an assumption
@@ -53,7 +53,6 @@ product measure, Tonelli's theorem, Fubini-Tonelli theorem
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -87,13 +86,15 @@ theorem measurable_measure_prodMk_left_finite [IsFiniteMeasure ν] {s : Set (α 
       exacts [hfd.mono fun _ _ ↦ .preimage _, fun i ↦ measurable_prodMk_left (hfm i)]
     simpa only [this] using Measurable.tsum ihf
 
-/-- If `ν` is an s-finite measure, and `s ⊆ α × β` is measurable, then `x ↦ ν { y | (x, y) ∈ s }`
+/--
+If `ν` is an s-finite measure, and `s ⊆ α × β` is measurable, then `x ↦ ν { y | (x, y) ∈ s }`
 is a measurable function.
 
 Not true without the s-finite assumption: on `ℝ × ℝ` with the product sigma-algebra, let `s` be the
 diagonal and let `ν` be an uncountable sum of Dirac measures (all Dirac measures for points in a
 set `t`). Then `ν (Prod.mk x ⁻¹' s) = ν {x} = if x ∈ t then 1 else 0`. If `t` is chosen
-non-measurable, this will not be measurable. -/
+non-measurable, this will not be measurable.
+-/
 theorem measurable_measure_prodMk_left [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
     Measurable fun x => ν (Prod.mk x ⁻¹' s) := by
   rw [← sum_sfiniteSeq ν]
@@ -160,7 +161,6 @@ theorem Measurable.lintegral_prod_left [SFinite μ] {f : α → β → ℝ≥0�
   hf.lintegral_prod_left'
 
 /-! ### The product measure -/
-
 
 namespace MeasureTheory
 
@@ -300,7 +300,7 @@ protected theorem FiniteAtFilter.prod {X Y : Type*} {m : MeasurableSpace X} {μ 
   rcases hν with ⟨t, ht, hνt⟩
   use s ×ˢ t, Filter.prod_mem_prod hs ht
   grw [prod_prod_le]
-  exact ENNReal.mul_lt_top hμs hνt
+  finiteness
 
 instance prod.instIsLocallyFiniteMeasure {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {m : MeasurableSpace X} {μ : Measure X} [IsLocallyFiniteMeasure μ] {m' : MeasurableSpace Y}
@@ -352,7 +352,6 @@ instance {X Y : Type*}
     IsFiniteMeasureOnCompacts (volume : Measure (X × Y)) :=
   prod.instIsFiniteMeasureOnCompacts _ _
 
-
 open IsUnifLocDoublingMeasure in
 /--
 The product of two uniformly locally doubling measures is a uniformly locally doubling measure,
@@ -383,11 +382,13 @@ theorem ae_measure_lt_top {s : Set (α × β)} (hs : MeasurableSet s) (h2s : (μ
   exact ae_lt_top (measurable_measure_prodMk_left hs) h2s
 
 omit [SFinite ν] in
-/-- If `μ`-a.e. section `{y | (x, y) ∈ s}` of a measurable set have `ν` measure zero,
+/--
+If `μ`-a.e. section `{y | (x, y) ∈ s}` of a measurable set have `ν` measure zero,
 then `s` has `μ.prod ν` measure zero.
 
 This implication requires `s` to be measurable but does not require `ν` to be s-finite.
-See also `measure_prod_null` and `measure_ae_null_of_prod_null` below. -/
+See also `measure_prod_null` and `measure_ae_null_of_prod_null` below.
+-/
 theorem measure_prod_null_of_ae_null {s : Set (α × β)} (hsm : MeasurableSet s)
     (hs : (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0) : μ.prod ν s = 0 := by
   rw [← nonpos_iff_eq_zero]
@@ -402,13 +403,13 @@ See `measure_ae_null_of_prod_null` for the forward implication without the measu
 and `measure_prod_null_of_ae_null` for the reverse implication without the s-finiteness assumption.
 
 Note: the assumption `hs` cannot be dropped. For a counterexample, see
-Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. -/
+Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
 theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :
     μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   rw [prod_apply hs, lintegral_eq_zero_iff (measurable_measure_prodMk_left hs)]
 
 /-- Note: the converse is not true without assuming that `s` is measurable. For a counterexample,
-  see Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. -/
+  see Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
 theorem measure_ae_null_of_prod_null {s : Set (α × β)} (h : μ.prod ν s = 0) :
     (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   obtain ⟨t, hst, mt, ht⟩ := exists_measurable_superset_of_null h
@@ -435,7 +436,7 @@ omit hν in
   _ = (μ'.prod ν') s := (prod_apply hs).symm
 
 /-- Note: the converse is not true. For a counterexample, see
-  Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. It is true if the set is
+  Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. It is true if the set is
   measurable, see `ae_prod_mem_iff_ae_ae_mem`. -/
 theorem ae_ae_of_ae_prod {p : α × β → Prop} (h : ∀ᵐ z ∂μ.prod ν, p z) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, p (x, y) :=
@@ -469,7 +470,7 @@ theorem prod_apply₀ {s : Set (α × β)} (hs : NullMeasurableSet s (μ.prod ν
 omit hν in
 @[fun_prop]
 theorem quasiMeasurePreserving_fst : QuasiMeasurePreserving Prod.fst (μ.prod ν) μ := by
-  refine ⟨measurable_fst, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
+  refine ⟨measurable_fst.aemeasurable, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
   rw [map_apply measurable_fst hs, ← prod_univ, ← nonpos_iff_eq_zero]
   refine (prod_prod_le _ _).trans_eq ?_
   rw [h2s, zero_mul]
@@ -477,7 +478,7 @@ theorem quasiMeasurePreserving_fst : QuasiMeasurePreserving Prod.fst (μ.prod ν
 omit hν in
 @[fun_prop]
 theorem quasiMeasurePreserving_snd : QuasiMeasurePreserving Prod.snd (μ.prod ν) ν := by
-  refine ⟨measurable_snd, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
+  refine ⟨measurable_snd.aemeasurable, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
   rw [map_apply measurable_snd hs, ← univ_prod, ← nonpos_iff_eq_zero]
   refine (prod_prod_le _ _).trans_eq ?_
   rw [h2s, mul_zero]
@@ -898,13 +899,14 @@ Also suppose that `g` is measurable as a function of two arguments.
 Then the map `fun (a, c) ↦ (f a, g a c)` is a measure-preserving map
 for the product measures on `α × γ` and `β × δ`.
 
-Some authors call a map of the form `fun (a, c) ↦ (f a, g a c)` a *skew product* over `f`,
+Some authors call a map of the form `fun (a, c) ↦ (f a, g a c)` a _skew product_ over `f`,
 thus the choice of a name.
 -/
 theorem skew_product [SFinite μa] [SFinite μc] {f : α → β} (hf : MeasurePreserving f μa μb)
     {g : α → γ → δ} (hgm : Measurable (uncurry g)) (hg : ∀ᵐ a ∂μa, map (g a) μc = μd) :
     MeasurePreserving (fun p : α × γ => (f p.1, g p.1 p.2)) (μa.prod μc) (μb.prod μd) := by
-  have : Measurable fun p : α × γ => (f p.1, g p.1 p.2) := (hf.1.comp measurable_fst).prodMk hgm
+  have : Measurable fun p : α × γ => (f p.1, g p.1 p.2) :=
+    (hf.measurable.comp measurable_fst).prodMk hgm
   use this
   /- if `μa = 0`, then the lemma is trivial, otherwise we can use `hg`
     to deduce `SFinite μd`. -/
@@ -928,7 +930,7 @@ then `Prod.map f g` sends `μa.prod μc` to `μb.prod μd`. -/
 protected theorem prod [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
     (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
     MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd) :=
-  have : Measurable (uncurry fun _ : α => g) := hg.1.comp measurable_snd
+  have : Measurable (uncurry fun _ : α => g) := hg.measurable.comp measurable_snd
   hf.skew_product this <| ae_of_all _ fun _ => hg.map_eq
 
 end MeasurePreserving
@@ -936,22 +938,23 @@ end MeasurePreserving
 namespace QuasiMeasurePreserving
 
 theorem prod_of_right {f : α × β → γ} {μ : Measure α} {ν : Measure β} {τ : Measure γ}
-    (hf : Measurable f) [SFinite ν]
+    (hf : AEMeasurable f (μ.prod ν)) [SFinite ν]
     (h2f : ∀ᵐ x ∂μ, QuasiMeasurePreserving (fun y => f (x, y)) ν τ) :
     QuasiMeasurePreserving f (μ.prod ν) τ := by
-  refine ⟨hf, ?_⟩
-  refine AbsolutelyContinuous.mk fun s hs h2s => ?_
-  rw [map_apply hf hs, Measure.prod_apply (hf hs)]; simp_rw [preimage_preimage]
+  refine ⟨hf, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
+  rw [map_apply_of_aemeasurable hf hs, Measure.prod_apply₀ (hf.nullMeasurableSet_preimage hs)]
+  simp_rw [preimage_preimage]
   rw [lintegral_congr_ae (h2f.mono fun x hx => hx.preimage_null h2s), lintegral_zero]
 
 theorem prod_of_left {α β γ} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-    {f : α × β → γ} {μ : Measure α} {ν : Measure β} {τ : Measure γ} (hf : Measurable f)
-    [SFinite μ] [SFinite ν]
+    {f : α × β → γ} {μ : Measure α} {ν : Measure β} {τ : Measure γ}
+    (hf : AEMeasurable f (μ.prod ν)) [SFinite μ] [SFinite ν]
     (h2f : ∀ᵐ y ∂ν, QuasiMeasurePreserving (fun x => f (x, y)) μ τ) :
     QuasiMeasurePreserving f (μ.prod ν) τ := by
   rw [← prod_swap]
-  convert!
-    (QuasiMeasurePreserving.prod_of_right (hf.comp measurable_swap) h2f).comp
+  exact
+    (QuasiMeasurePreserving.prod_of_right
+      (hf.comp_quasiMeasurePreserving measurePreserving_swap.quasiMeasurePreserving) h2f).comp
       ((measurable_swap.measurePreserving (ν.prod μ)).symm
           MeasurableEquiv.prodComm).quasiMeasurePreserving
 
@@ -970,8 +973,8 @@ protected theorem prodMap {ω : Type*} {mω : MeasurableSpace ω} {υ : Measure 
     [SFinite τ] [SFinite υ] {f : α → β} {g : γ → ω}
     (hf : QuasiMeasurePreserving f μ ν) (hg : QuasiMeasurePreserving g τ υ) :
     QuasiMeasurePreserving (Prod.map f g) (μ.prod τ) (ν.prod υ) := by
-  refine ⟨by fun_prop, ?_⟩
-  rw [← map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  refine ⟨hf.aemeasurable.prodMap hg.aemeasurable, ?_⟩
+  rw [← map_prod_map_of_aemeasurable _ _ hf.aemeasurable hg.aemeasurable]
   exact hf.absolutelyContinuous.prod hg.absolutelyContinuous
 
 end QuasiMeasurePreserving
@@ -1139,7 +1142,6 @@ theorem Measure.bind_comm [SFinite μ] {f : α → β → Measure γ} (hf : Meas
   exact (measurable_measure.1 hf s hs).aemeasurable
 
 /-! ### Marginals of a measure defined on a product -/
-
 
 namespace Measure
 

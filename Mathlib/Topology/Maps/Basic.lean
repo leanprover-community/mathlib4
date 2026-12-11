@@ -29,7 +29,6 @@ This file introduces the following properties of a map `f : X → Y` between top
   open subspace of `Y`. Equivalently, `f` is an embedding and an open map.
 * `IsClosedEmbedding f` similarly means `f` is an embedding with closed image, so it identifies
   `X` with a closed subspace of `Y`. Equivalently, `f` is an embedding and a closed map.
-
 * `IsQuotientMap f` is the dual condition to `IsEmbedding f`: `f` is surjective and the topology
   on `Y` is the one coinduced via `f` from the topology on `X`. Equivalently, `f` identifies
   `Y` with a quotient of `X`. Quotient maps are also sometimes known as identification maps.
@@ -43,11 +42,9 @@ This file introduces the following properties of a map `f : X → Y` between top
 ## Tags
 
 open map, closed map, embedding, quotient map, identification map
-
 -/
 
 public section
-
 
 open Set Filter Function
 
@@ -234,11 +231,11 @@ lemma of_leftInverse_of_isInducing {f : X → Y} {g : Y → X}
   rwa [← ts, h.preimage_preimage t]
 
 lemma map_nhds_eq (hf : IsEmbedding f) (x : X) : (𝓝 x).map f = 𝓝[range f] f x :=
-  hf.1.map_nhds_eq x
+  hf.toIsInducing.map_nhds_eq x
 
 lemma map_nhds_of_mem (hf : IsEmbedding f) (x : X) (h : range f ∈ 𝓝 (f x)) :
     (𝓝 x).map f = 𝓝 (f x) :=
-  hf.1.map_nhds_of_mem x h
+  hf.toIsInducing.map_nhds_of_mem x h
 
 lemma tendsto_nhds_iff {f : ι → Y} {l : Filter ι} {y : Y} (hg : IsEmbedding g) :
     Tendsto f l (𝓝 y) ↔ Tendsto (g ∘ f) l (𝓝 (g y)) := hg.isInducing.tendsto_nhds_iff
@@ -251,12 +248,14 @@ lemma continuous (hf : IsEmbedding f) : Continuous f := hf.isInducing.continuous
 
 lemma closure_eq_preimage_closure_image (hf : IsEmbedding f) (s : Set X) :
     closure s = f ⁻¹' closure (f '' s) :=
-  hf.1.closure_eq_preimage_closure_image s
+  hf.toIsInducing.closure_eq_preimage_closure_image s
 
-/-- The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
+/--
+The topology induced under an inclusion `f : X → Y` from a discrete topological space `Y`
 is the discrete topology on `X`.
 
-See also `DiscreteTopology.of_continuous_injective`. -/
+See also `DiscreteTopology.of_continuous_injective`.
+-/
 lemma discreteTopology [DiscreteTopology Y] (hf : IsEmbedding f) : DiscreteTopology X :=
   .of_continuous_injective hf.continuous hf.injective
 
@@ -335,15 +334,15 @@ protected theorem id : IsQuotientMap (@id X) :=
 
 @[fun_prop]
 protected theorem comp (hg : IsQuotientMap g) (hf : IsQuotientMap f) : IsQuotientMap (g ∘ f) :=
-  ⟨.comp hg.1 hf.1, hg.surjective.comp hf.surjective, ⟩
+  ⟨.comp hg.isCoinducing hf.isCoinducing, hg.surjective.comp hf.surjective, ⟩
 
 protected theorem of_comp (hf : Continuous f) (hg : Continuous g)
     (hgf : IsQuotientMap (g ∘ f)) : IsQuotientMap g :=
-  ⟨.of_comp hf hg hgf.1, hgf.2.of_comp⟩
+  ⟨.of_comp hf hg hgf.isCoinducing, hgf.surjective.of_comp⟩
 
 theorem of_comp_of_isCoinducing (hgf : IsQuotientMap (g ∘ f)) (hf : IsCoinducing f) :
     IsQuotientMap g :=
-  ⟨hf.of_comp_iff.mp hgf.1, hgf.2.of_comp⟩
+  ⟨hf.of_comp_iff.mp hgf.isCoinducing, hgf.surjective.of_comp⟩
 
 protected theorem of_comp_iff (hf : IsQuotientMap f) :
     IsQuotientMap (g ∘ f) ↔ IsQuotientMap g := by
@@ -490,7 +489,7 @@ theorem clusterPt_comap_iff (hf : IsOpenMap f) (hfc : Continuous f) {x : X} {l :
 
 end IsOpenMap
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed.
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed.
 
 One way to understand this result is that `f : X → Y` is open if and only if its fibers vary in a
 **lower hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
@@ -516,7 +515,7 @@ theorem isOpenMap_iff_image_interior : IsOpenMap f ↔ ∀ s, f '' interior s �
   ⟨IsOpenMap.image_interior_subset, fun hs u hu =>
     subset_interior_iff_isOpen.mp <| by simpa only [hu.interior_eq] using hs u⟩
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed. -/
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed. -/
 lemma isOpenMap_iff_closure_kernImage :
     IsOpenMap f ↔ ∀ {s : Set X}, closure (kernImage f s) ⊆ kernImage f (closure s) := by
   rw [isOpenMap_iff_image_interior, compl_surjective.forall]
@@ -572,7 +571,6 @@ theorem of_nonempty (h : ∀ s, IsClosed s → s.Nonempty → IsClosed (f '' s))
 theorem isClosed_range (hf : IsClosedMap f) : IsClosed (range f) :=
   @image_univ _ _ f ▸ hf _ isClosed_univ
 
-
 theorem isQuotientMap (hcl : IsClosedMap f) (hcont : Continuous f)
     (hsurj : Surjective f) : IsQuotientMap f :=
   isQuotientMap_iff_isClosed.2 ⟨hsurj, fun s =>
@@ -580,7 +578,7 @@ theorem isQuotientMap (hcl : IsClosedMap f) (hcont : Continuous f)
 
 end IsClosedMap
 
-/-- A map is closed if and only if the `Set.kernImage` of every *open* set is open.
+/-- A map is closed if and only if the `Set.kernImage` of every _open_ set is open.
 
 One way to understand this result is that `f : X → Y` is closed if and only if its fibers vary in an
 **upper hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
@@ -756,7 +754,7 @@ lemma IsEmbedding.isOpenEmbedding_of_surjective (hf : IsEmbedding f) (hsurj : f.
 alias IsOpenEmbedding.of_isEmbedding := IsEmbedding.isOpenEmbedding_of_surjective
 
 lemma isOpenEmbedding_iff_isEmbedding_isOpenMap : IsOpenEmbedding f ↔ IsEmbedding f ∧ IsOpenMap f :=
-  ⟨fun h => ⟨h.1, h.isOpenMap⟩, fun h => .of_isEmbedding_isOpenMap h.1 h.2⟩
+  ⟨fun h => ⟨h.toIsEmbedding, h.isOpenMap⟩, fun h => .of_isEmbedding_isOpenMap h.1 h.2⟩
 
 theorem IsOpenEmbedding.of_continuous_injective_isOpenMap
     (h₁ : Continuous f) (h₂ : Injective f) (h₃ : IsOpenMap f) : IsOpenEmbedding f := by
@@ -779,7 +777,7 @@ protected lemma id : IsOpenEmbedding (@id X) := ⟨.id, IsOpenMap.id.isOpen_rang
 @[fun_prop]
 protected lemma comp (hg : IsOpenEmbedding g)
     (hf : IsOpenEmbedding f) : IsOpenEmbedding (g ∘ f) :=
-  ⟨hg.1.comp hf.1, (hg.isOpenMap.comp hf.isOpenMap).isOpen_range⟩
+  ⟨hg.toIsEmbedding.comp hf.toIsEmbedding, (hg.isOpenMap.comp hf.isOpenMap).isOpen_range⟩
 
 theorem isOpenMap_iff (hg : IsOpenEmbedding g) :
     IsOpenMap f ↔ IsOpenMap (g ∘ f) := by
@@ -788,7 +786,7 @@ theorem isOpenMap_iff (hg : IsOpenEmbedding g) :
 theorem of_comp_iff (f : X → Y) (hg : IsOpenEmbedding g) :
     IsOpenEmbedding (g ∘ f) ↔ IsOpenEmbedding f := by
   simp only [isOpenEmbedding_iff_continuous_injective_isOpenMap, ← hg.isOpenMap_iff, ←
-    hg.1.continuous_iff, hg.injective.of_comp_iff]
+    hg.toIsEmbedding.continuous_iff, hg.injective.of_comp_iff]
 
 lemma of_comp (f : X → Y) (hg : IsOpenEmbedding g) (h : IsOpenEmbedding (g ∘ f)) :
     IsOpenEmbedding f := (IsOpenEmbedding.of_comp_iff f hg).1 h

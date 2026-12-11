@@ -84,7 +84,6 @@ instance instMetricSpace {β : Type*} [MetricSpace β] :
     MetricSpace C(α, β) :=
   (isUniformEmbedding_equivBoundedOfCompact α β).comapMetricSpace _
 
-
 /-- When `α` is compact, and `β` is a metric space, the bounded continuous maps `α →ᵇ β` are
 isometric to `C(α, β)`.
 -/
@@ -137,9 +136,11 @@ theorem dist_eq_iSup : dist f g = ⨆ x, dist (f x) (g x) := by
   simp [← isometryEquivBoundedOfCompact α β |>.dist_eq f g,
     BoundedContinuousFunction.dist_eq_iSup]
 
-theorem nndist_eq_iSup : nndist f g = ⨆ x, nndist (f x) (g x) := by
-  simp [← isometryEquivBoundedOfCompact α β |>.nndist_eq f g,
-    BoundedContinuousFunction.nndist_eq_iSup]
+theorem nnDist_eq_iSup : nnDist f g = ⨆ x, nnDist (f x) (g x) := by
+  simp [← isometryEquivBoundedOfCompact α β |>.nnDist_eq f g,
+    BoundedContinuousFunction.nnDist_eq_iSup]
+
+@[deprecated (since := "2026-11-07")] alias nndist_eq_iSup := nnDist_eq_iSup
 
 theorem edist_eq_iSup : edist f g = ⨆ (x : α), edist (f x) (g x) := by
   simp [← isometryEquivBoundedOfCompact α β |>.edist_eq f g,
@@ -238,8 +239,10 @@ theorem nnNorm_eq_iSup_nnNorm : ‖f‖₊ = ⨆ x : α, ‖f x‖₊ :=
 theorem norm_eq_iSup_norm : ‖f‖ = ⨆ x : α, ‖f x‖ :=
   (mkOfCompact f).norm_eq_iSup_norm
 
-theorem enorm_eq_iSup_enorm : ‖f‖ₑ = ⨆ x, ‖f x‖ₑ :=
-  (mkOfCompact f).enorm_eq_iSup_enorm
+theorem eNorm_eq_iSup_eNorm : ‖f‖ₑ = ⨆ x, ‖f x‖ₑ :=
+  (mkOfCompact f).eNorm_eq_iSup_eNorm
+
+@[deprecated (since := "2026-11-06")] alias enorm_eq_iSup_enorm := eNorm_eq_iSup_eNorm
 
 -- A version with better keys
 instance {X : Type*} [TopologicalSpace X] (K : TopologicalSpace.Compacts X) :
@@ -434,7 +437,6 @@ variable [PseudoMetricSpace α] [CompactSpace α] [PseudoMetricSpace β]
 We now set up some declarations making it convenient to use uniform continuity.
 -/
 
-
 theorem uniform_continuity (f : C(α, β)) (ε : ℝ) (h : 0 < ε) :
     ∃ δ > 0, ∀ {x y}, dist x y < δ → dist (f x) (f y) < ε :=
   Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous f.continuous) ε h
@@ -493,7 +495,6 @@ In this section, if `β` is a normed ⋆-group, then so is the space of
 continuous functions from `α` to `β`, by using the star operation pointwise.
 
 Furthermore, if `α` is compact and `β` is a C⋆-ring, then `C(α, β)` is a C⋆-ring. -/
-
 
 section NormedSpace
 

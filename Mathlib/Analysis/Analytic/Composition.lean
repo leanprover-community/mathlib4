@@ -45,7 +45,7 @@ summability of the norms, this implies the overall convergence.
 * `FormalMultilinearSeries.comp_assoc` states that composition is associative on formal
   multilinear series.
 
-## Implementation details
+## Implementation notes
 
 The main technical difficulty is to write down things. In particular, we need to define precisely
 `q.compAlongComposition p c` and to show that it is indeed a continuous multilinear
@@ -67,7 +67,6 @@ in more details below in the paragraph on associativity.
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {𝕜 : Type*} {E F G H : Type*}
@@ -84,7 +83,6 @@ variable [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace G]
 
 /-! ### Composing formal multilinear series -/
 
-
 namespace FormalMultilinearSeries
 
 variable [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E]
@@ -95,7 +93,6 @@ variable [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜 G]
 In this paragraph, we define the composition of formal multilinear series, by summing over all
 possible compositions of `n`.
 -/
-
 
 /-- Given a formal multilinear series `p`, a composition `c` of `n` and the index `i` of a
 block of `c`, we may define a function on `Fin n → E` by picking the variables in the `i`-th block
@@ -191,7 +188,7 @@ def compAlongComposition {n : ℕ} (p : FormalMultilinearSeries 𝕜 E F) (c : C
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ f (p.applyComposition c v))
       (fun v i x y ↦ by simp only [applyComposition_update, map_update_add])
-      (fun v i c x ↦ by simp only [applyComposition_update, map_update_smul])
+      (fun v i c x ↦ by simp only [applyComposition_update, map_update_smul, RingHom.id_apply])
   cont :=
     f.cont.comp <|
       continuous_pi fun _ => (coe_continuous _).comp <| continuous_pi fun _ => continuous_apply _
@@ -224,7 +221,8 @@ theorem compAlongComposition_apply {n : ℕ} (q : FormalMultilinearSeries 𝕜 F
     (q.compAlongComposition p c) v = q c.length (p.applyComposition c v) :=
   rfl
 
-/-- Formal composition of two formal multilinear series. The `n`-th coefficient in the composition
+/--
+Formal composition of two formal multilinear series. The `n`-th coefficient in the composition
 is defined to be the sum of `q.compAlongComposition p c` over all compositions of
 `n`. In other words, this term (as a multilinear function applied to `v_0, ..., v_{n-1}`) is
 `∑'_{k} ∑'_{i₁ + ... + iₖ = n} qₖ (p_{i_1} (...), ..., p_{i_k} (...))`, where one puts all variables
@@ -334,7 +332,6 @@ We will now define the identity power series, and show that it is a neutral elem
 right composition.
 -/
 
-
 section
 
 variable (𝕜 E)
@@ -442,7 +439,6 @@ theorem id_comp' (p : FormalMultilinearSeries 𝕜 E F) (x : F) (v0 : Fin 0 → 
 
 /-! ### Summability properties of the composition of formal power series -/
 
-
 section
 
 /-- If two formal multilinear series have positive radius of convergence, then the terms appearing
@@ -472,7 +468,7 @@ theorem comp_summable_nnreal (q : FormalMultilinearSeries 𝕜 F G) (p : FormalM
     rintro ⟨n, c⟩
     have A := calc
       ‖q c.length‖₊ * rq ^ n ≤ ‖q c.length‖₊ * rq ^ c.length :=
-        mul_le_mul' le_rfl (pow_le_pow_of_le_one rq.2 hrq.1.le c.length_le)
+        mul_le_mul' le_rfl (pow_le_pow_of_le_one rq.property hrq.1.le c.length_le)
       _ ≤ Cq := hCq _
     have B := calc
       (∏ i, ‖p (c.blocksFun i)‖₊) * rp ^ n = ∏ i, ‖p (c.blocksFun i)‖₊ * rp ^ c.blocksFun i := by
@@ -515,10 +511,9 @@ theorem le_comp_radius_of_summable (q : FormalMultilinearSeries 𝕜 F G)
     le_radius_of_bound_nnreal _
       (∑' i : Σ n, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst) fun n => ?_
   calc
-    ‖FormalMultilinearSeries.comp q p n‖₊ * r ^ n ≤
-        ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
-      rw [tsum_fintype, ← Finset.sum_mul]
-      exact mul_le_mul' (nnNorm_sum_le _ _) le_rfl
+    ‖q.comp p n‖₊ * r ^ n ≤ ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
+      rw [tsum_fintype, ← Finset.sum_mul, FormalMultilinearSeries.comp]
+      grw [nnNorm_sum_le]
     _ ≤ ∑' i : Σ n : ℕ, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst :=
       NNReal.tsum_comp_le_tsum_of_inj hr sigma_mk_injective
 
@@ -533,8 +528,8 @@ deduce that the series for `q.comp p` indeed converges to `g ∘ f` when `q` is 
 This proof is a big reindexing argument of a sum. Since it is a bit involved, we define first
 the source of the change of variables (`compPartialSumSource`), its target
 (`compPartialSumTarget`) and the change of variables itself (`compChangeOfVariables`) before
-giving the main statement in `comp_partialSum`. -/
-
+giving the main statement in `comp_partialSum`.
+-/
 
 /-- Source set in the change of variables to compute the composition of partial sums of formal
 power series.
@@ -569,7 +564,7 @@ theorem compChangeOfVariables_length (m M N : ℕ) {i : Σ n, Fin n → ℕ}
 theorem compChangeOfVariables_blocksFun (m M N : ℕ) {i : Σ n, Fin n → ℕ}
     (hi : i ∈ compPartialSumSource m M N) (j : Fin i.1) :
     (compChangeOfVariables m M N i hi).2.blocksFun
-        ⟨j, (compChangeOfVariables_length m M N hi).symm ▸ j.2⟩ =
+        ⟨j, (compChangeOfVariables_length m M N hi).symm ▸ j.isLt⟩ =
       i.2 j := by
   rcases i with ⟨n, f⟩
   dsimp [Composition.blocksFun, Composition.blocks, compChangeOfVariables]
@@ -742,7 +737,7 @@ theorem HasFPowerSeriesWithinAt.comp {g : F → G} {f : E → F} {q : FormalMult
     apply hδ
     have : y ∈ Metric.eball (0 : E) δ :=
       (Metric.eball_subset_eball (le_trans (min_le_left _ _) (min_le_right _ _))) hy
-    simpa [-Set.mem_insert_iff, edist_eq_enorm_sub, h'y]
+    simpa [-Set.mem_insert_iff, eDist_eq_eNorm_sub, h'y]
   /- Now the proof starts. To show that the sum of `q.comp p` at `y` is `g (f (x + y))`,
     we will write `q.comp p` applied to `y` as a big sum over all compositions.
     Since the sum is summable, to get its convergence it suffices to get
@@ -775,7 +770,7 @@ theorem HasFPowerSeriesWithinAt.comp {g : F → G} {f : E → F} {q : FormalMult
     have : Tendsto (fun (z : ℕ × F) ↦ q.partialSum z.1 z.2)
         (atTop ×ˢ 𝓝 (f (x + y) - f x)) (𝓝 (g (f x + (f (x + y) - f x)))) := by
       apply Hg.tendsto_partialSum_prod (y := f (x + y) - f x)
-      · simpa [edist_eq_enorm_sub] using! fy_mem.2
+      · simpa [eDist_eq_eNorm_sub] using! fy_mem.2
       · simpa using! fy_mem.1
     simpa using! this.comp A
   -- Third step: the sum over all compositions in `compPartialSumTarget 0 n n` converges to
@@ -807,7 +802,7 @@ theorem HasFPowerSeriesWithinAt.comp {g : F → G} {f : E → F} {q : FormalMult
           gcongr
           rw [Metric.mem_eball, edist_zero_right] at hy
           have := le_trans (le_of_lt hy) (min_le_right _ _)
-          rwa [enorm_le_coe, ← NNReal.coe_le_coe, coe_nnNorm] at this
+          rwa [eNorm_le_coe, ← NNReal.coe_le_coe, coe_nnNorm] at this
     tendsto_nhds_of_cauchySeq_of_subseq cau compPartialSumTarget_tendsto_atTop C
   -- Fifth step: the sum over `n` of `q.comp p n` can be expressed as a particular resummation of
   -- the sum over all compositions, by grouping together the compositions of the same
@@ -869,7 +864,6 @@ theorem AnalyticAt.comp_of_eq {g : F → G} {f : E → F} {y : F} {x : E} (hg : 
     (hf : AnalyticAt 𝕜 f x) (hy : f x = y) : AnalyticAt 𝕜 (g ∘ f) x := by
   rw [← hy] at hg
   exact hg.comp hf
-@[deprecated (since := "2026-05-18")] alias AnalyticAt.comp_of_eq' := AnalyticAt.fun_comp_of_eq
 
 theorem AnalyticAt.comp_analyticWithinAt {g : F → G} {f : E → F} {x : E} {s : Set E}
     (hg : AnalyticAt 𝕜 g (f x)) (hf : AnalyticWithinAt 𝕜 f s x) :
@@ -920,7 +914,7 @@ theorem HasFiniteFPowerSeriesAt.comp {m n : ℕ} {g : F → G} {f : E → F}
     rcases eq_zero_or_pos c.length with h'c | h'c
     · have : ∑ j : Fin c.length, c.blocksFun j = 0 := by
         apply Finset.sum_eq_zero (fun j hj ↦ ?_)
-        have := j.2
+        have := j.isLt
         grind
       rw [this]
       exact mul_pos (by grind) hn
@@ -960,7 +954,7 @@ theorem CPolynomialOn.comp' {s : Set E} {g : F → G} {f : E → F} (hg : CPolyn
 theorem CPolynomialOn.comp {s : Set E} {t : Set F} {g : F → G} {f : E → F}
     (hg : CPolynomialOn 𝕜 g t) (hf : CPolynomialOn 𝕜 f s) (st : Set.MapsTo f s t) :
     CPolynomialOn 𝕜 (g ∘ f) s :=
-  comp' (mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
+  comp' (.mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
 
 /-!
 ### Associativity of the composition of formal multilinear series
@@ -1016,7 +1010,6 @@ We start with preliminary results on compositions, of a very specialized nature,
 equivalence `Composition.sigmaEquivSigmaPi n`, and we deduce finally the associativity of
 composition of formal multilinear series in `FormalMultilinearSeries.comp_assoc`.
 -/
-
 
 namespace Composition
 
@@ -1094,7 +1087,7 @@ def sigmaCompositionAux (a : Composition n) (b : Composition a.length)
     (i : Fin (a.gather b).length) : Composition ((a.gather b).blocksFun i) where
   blocks :=
     (a.blocks.splitWrtComposition b)[i.val]'(by
-      rw [length_splitWrtComposition, ← length_gather]; exact i.2)
+      rw [length_splitWrtComposition, ← length_gather]; exact i.isLt)
   blocks_pos {i} hi :=
     a.blocks_pos
       (by
@@ -1104,29 +1097,32 @@ def sigmaCompositionAux (a : Composition n) (b : Composition a.length)
 
 theorem length_sigmaCompositionAux (a : Composition n) (b : Composition a.length)
     (i : Fin b.length) :
-    Composition.length (Composition.sigmaCompositionAux a b ⟨i, (length_gather a b).symm ▸ i.2⟩) =
+    Composition.length
+        (Composition.sigmaCompositionAux a b ⟨i, (length_gather a b).symm ▸ i.isLt⟩) =
       Composition.blocksFun b i :=
-  show List.length ((splitWrtComposition a.blocks b)[i.1]) = blocksFun b i by
+  show List.length ((splitWrtComposition a.blocks b)[i.val]) = blocksFun b i by
     rw [getElem_map_rev List.length, getElem_of_eq (map_length_splitWrtComposition _ _), blocksFun,
       get_eq_getElem]
 
 theorem blocksFun_sigmaCompositionAux (a : Composition n) (b : Composition a.length)
     (i : Fin b.length) (j : Fin (blocksFun b i)) :
-    blocksFun (sigmaCompositionAux a b ⟨i, (length_gather a b).symm ▸ i.2⟩)
-        ⟨j, (length_sigmaCompositionAux a b i).symm ▸ j.2⟩ =
+    blocksFun (sigmaCompositionAux a b ⟨i, (length_gather a b).symm ▸ i.isLt⟩)
+        ⟨j, (length_sigmaCompositionAux a b i).symm ▸ j.isLt⟩ =
       blocksFun a (embedding b i j) := by
   unfold sigmaCompositionAux
   rw [blocksFun, get_eq_getElem, getElem_of_eq (getElem_splitWrtComposition _ _ _ _),
     getElem_drop, getElem_take]; rfl
 
-/-- Auxiliary lemma to prove that the composition of formal multilinear series is associative.
+/--
+Auxiliary lemma to prove that the composition of formal multilinear series is associative.
 
 Consider a composition `a` of `n` and a composition `b` of `a.length`. Grouping together some
 blocks of `a` according to `b` as in `a.gather b`, one can compute the total size of the blocks
 of `a` up to an index `sizeUpTo b i + j` (where the `j` corresponds to a set of blocks of `a`
 that do not fill a whole block of `a.gather b`). The first part corresponds to a sum of blocks
 in `a.gather b`, and the second one to a sum of blocks in the next block of
-`sigmaCompositionAux a b`. This is the content of this lemma. -/
+`sigmaCompositionAux a b`. This is the content of this lemma.
+-/
 theorem sizeUpTo_sizeUpTo_add (a : Composition n) (b : Composition a.length) {i j : ℕ}
     (hi : i < b.length) (hj : j < blocksFun b ⟨i, hi⟩) :
     sizeUpTo a (sizeUpTo b i + j) =
@@ -1167,7 +1163,8 @@ theorem sizeUpTo_sizeUpTo_add (a : Composition n) (b : Composition a.length) {i 
     simp only [sigmaCompositionAux, add_assoc]
     rw [getElem_of_eq (getElem_splitWrtComposition _ _ _ _), getElem_drop, getElem_take]
 
-/-- Natural equivalence between `(Σ (a : Composition n), Composition a.length)` and
+/--
+Natural equivalence between `(Σ (a : Composition n), Composition a.length)` and
 `(Σ (c : Composition n), Π (i : Fin c.length), Composition (c.blocksFun i))`, that shows up as a
 change of variables in the proof that composition of formal multilinear series is associative.
 

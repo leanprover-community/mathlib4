@@ -15,8 +15,8 @@ public import Mathlib.Tactic.Linter.Header -- shake: keep
 
 A code action that allows one to switch between explicit and implicit binders.
 
- - `(x : Nat)` turns into `{x : Nat}`
- - `{x : nat}` turns into `(x : Nat)`
+ * `(x : Nat)` turns into `{x : Nat}`
+ * `{x : nat}` turns into `(x : Nat)`
 
 ## Implementation notes
 

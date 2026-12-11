@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Regular
 
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tight sets of measures
 
@@ -147,7 +150,7 @@ lemma prodMk {m𝓨 : MeasurableSpace 𝓨} [TopologicalSpace 𝓨] {μ : Set (M
   obtain ⟨K₂, hK₂_compact, hK₂_le⟩ := hμ₂ (ε / 2) (by aesop)
   refine ⟨K₁ ×ˢ K₂, hK₁_compact.prod hK₂_compact, fun κ hκ_mem ↦ ?_⟩
   grw [compl_prod_eq_union, measure_union_le, ← ENNReal.add_halves (a := ε)]
-  apply add_le_add
+  gcongr
   · specialize hK₁_le _ <| mem_image_of_mem _ hκ_mem
     grw [Measure.fst, ← Measure.le_map_apply (by fun_prop)] at hK₁_le
     simpa [prod_univ] using hK₁_le

@@ -19,10 +19,8 @@ on `α` except on a finite set.
 Functions with finite support are used (at least) in the following parts of the library:
 
 * `MonoidAlgebra R M` and `AddMonoidAlgebra R M` are defined as `M →₀ R`;
-
 * polynomials and multivariate polynomials are defined as `AddMonoidAlgebra`s, hence they use
   `Finsupp` under the hood;
-
 * the linear combination of a family of vectors `v i` with coefficients `f i` (as used, e.g., to
   define linearly independent family `LinearIndependent`) is defined as a map
   `Finsupp.linearCombination : (ι → M) → (ι →₀ R) →ₗ[R] M`.
@@ -31,7 +29,7 @@ Some other constructions are naturally equivalent to `α →₀ M` with some `α
 in a different way in the library:
 
 * `Multiset α ≃+ α →₀ ℕ`;
-* `FreeAbelianGroup α ≃+ α →₀ ℤ`.
+* `FreeAddCommGroup α ≃+ α →₀ ℤ`.
 
 Most of the theory assumes that the range is a commutative additive monoid. This gives us the big
 sum operator as a powerful way to construct `Finsupp` elements, which is defined in
@@ -57,11 +55,8 @@ We also use the following convention for `Type*` variables in this file
 
 * `α`, `β`: types with no additional structure that appear as the first argument to `Finsupp`
   somewhere in the statement;
-
 * `ι` : an auxiliary index type;
-
 * `M`, `N`, `O`: types with `Zero` or `(Add)(Comm)Monoid` structure;
-
 * `G`, `H`: groups (commutative or not, multiplicative or additive);
 
 ## Implementation notes
@@ -71,7 +66,6 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 ## TODO
 
 * Expand the list of definitions and important lemmas to the module docstring.
-
 -/
 
 @[expose] public section
@@ -101,7 +95,6 @@ infixr:25 " →₀ " => Finsupp
 namespace Finsupp
 
 /-! ### Basic declarations about `Finsupp` -/
-
 
 section Basic
 
@@ -222,7 +215,6 @@ end Basic
 
 /-! ### Declarations about `onFinset` -/
 
-
 section OnFinset
 
 variable [Zero M]
@@ -291,7 +283,6 @@ instance instCanLift : CanLift (α → M) (α →₀ M) (⇑) fun f => (Function
 end OfSupportFinite
 
 /-! ### Declarations about `mapRange` -/
-
 
 section MapRange
 
@@ -407,7 +398,6 @@ end Equiv
 
 /-! ### Declarations about `embDomain` -/
 
-
 section EmbDomain
 
 variable [Zero M] [Zero N]
@@ -419,7 +409,7 @@ def embDomain (f : α ↪ β) (v : α →₀ M) : β →₀ M where
   support := v.support.map f
   toFun b :=
     haveI := Classical.decEq β
-    match v.support.1.find? (fun a => f a = b) (by intro x; grind) with
+    match v.support.val.find? (fun a => f a = b) (by intro x; grind) with
     | some a => v a
     | none => 0
   mem_support_toFun a₂ := by grind
@@ -473,7 +463,6 @@ end EmbDomain
 
 /-! ### Declarations about `zipWith` -/
 
-
 section ZipWith
 
 variable [Zero M] [Zero N] [Zero O]
@@ -505,11 +494,13 @@ end Finsupp
 namespace Qq
 open Lean Meta
 
-/-- Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
+/--
+Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
 `u = max uX uR` and `α = (X →₀ R)`.
 
 Qq cannot match `α` against `~q($X →₀ $R)` directly, since that needs solving the universe
-constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand. -/
+constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand.
+-/
 meta def matchFinsupp {u : Level} (α : Q(Type u)) : MetaM <| Option <|
     (uX uR : Level) × (X : Q(Type uX)) × (R : Q(Type uR)) × (instZero : Q(Zero $R)) ×'
       (_ : u =QL max uX uR) ×' ($α =Q @Finsupp $X $R $instZero) :=

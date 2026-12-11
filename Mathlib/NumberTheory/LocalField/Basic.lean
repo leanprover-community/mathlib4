@@ -17,7 +17,6 @@ import Mathlib.Topology.Algebra.Module.Compact
 Given a topological field `K` equipped with an equivalence class of valuations (a `ValuativeRel`),
 we say that it is a non-archimedean local field if the topology comes from the given valuation,
 and it is locally compact and non-discrete.
-
 -/
 
 @[expose] public section
@@ -28,19 +27,20 @@ we say that it is a non-archimedean local field if the topology comes from the g
 and it is locally compact and non-discrete.
 
 This implies the following typeclasses via `inferInstance`
-- `IsValuativeTopology K`
-- `LocallyCompactSpace K`
-- `IsTopologicalDivisionRing K`
-- `ValuativeRel.IsNontrivial K`
-- `ValuativeRel.IsRankLeOne K`
-- `ValuativeRel.IsDiscrete K`
-- `IsDiscreteValuationRing 𝒪[K]`
-- `Finite 𝓀[K]`
+
+* `IsValuativeTopology K`
+* `LocallyCompactSpace K`
+* `IsTopologicalDivisionRing K`
+* `ValuativeRel.IsNontrivial K`
+* `ValuativeRel.IsRankLeOne K`
+* `ValuativeRel.IsDiscrete K`
+* `IsDiscreteValuationRing 𝒪[K]`
+* `Finite 𝓀[K]`
 
 Assuming we have a compatible `UniformSpace K` instance
 (e.g. via `IsTopologicalAddGroup.toUniformSpace` and `isUniformAddGroup_of_addCommGroup`) then
-- `CompleteSpace K`
-- `CompleteSpace 𝒪[K]`
+* `CompleteSpace K`
+* `CompleteSpace 𝒪[K]`
 -/
 class IsNonarchimedeanLocalField
     (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] : Prop extends
@@ -58,7 +58,7 @@ section TopologicalSpace
 
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-attribute [local simp] zero_lt_iff
+attribute [local simp] pos_iff_ne_zero
 
 instance : IsTopologicalDivisionRing K := by
   let := IsTopologicalAddGroup.rightUniformSpace K

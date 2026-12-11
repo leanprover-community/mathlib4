@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.Unramified.Basic
 
+import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
 /-!
@@ -20,27 +21,26 @@ of formally unramified algebras which are essentially of finite type.
 
 Let `S/R` be formally unramified and essentially of finite type.
 
-- `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
-- `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
+* `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
+* `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
   the map `S ⊗[R] M →ₗ[S] M` defined by `s ⊗ m ↦ s • m`
-- `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
+* `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
   this is the idempotent defining the subset of `Spec A` where `f` and `g` agree.
 
 ## Main results
 
-- `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
+* `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
   A finite-type `R`-algebra `S` is (formally) unramified iff
   there exists a `t : S ⊗[R] S` satisfying
   1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
   2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
-- `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
-- `Algebra.FormallyUnramified.flat_of_restrictScalars`:
+* `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
+* `Algebra.FormallyUnramified.flat_of_restrictScalars`:
   If `S` is an unramified `R`-algebra, then `R`-flat implies `S`-flat.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
-
+- [B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_][iversen]
 -/
 
 @[expose] public section
@@ -49,6 +49,7 @@ open Algebra Module
 open scoped TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+variable (L : Type*) [AddCommGroup L] [Module R L] [Module S L] [IsScalarTower R S L]
 variable (M : Type*) [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
 variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
 
@@ -68,7 +69,7 @@ theorem iff_exists_tensorProduct [EssFiniteType R S] :
       (KaehlerDifferential.ideal_fg R S)]
   have : ∀ t : S ⊗[R] S, TensorProduct.lmul' R t = 1 ↔ 1 - t ∈ KaehlerDifferential.ideal R S := by
     intro t
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one,
+    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, RingHom.coe_coe,
       sub_eq_zero, @eq_comm S 1]
   simp_rw [this, ← KaehlerDifferential.span_range_eq_ideal]
   constructor
@@ -141,6 +142,7 @@ variable [FormallyUnramified R S] [EssFiniteType R S]
 variable (R S) in
 /--
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
+
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
 
@@ -278,6 +280,10 @@ lemma sec_apply (x : M) :
     sec R S M x = ((LinearMap.toSpanSingleton S M x).restrictScalars R).baseChange S (elem R S) :=
   rfl
 
+@[simp]
+lemma sec_self_one : sec R S S 1 = elem R S := by
+  simp [sec_apply]
+
 variable {M N} in
 lemma sec_comp (f : M →ₗ[S] N) :
     (sec R S N).comp f = ((f.restrictScalars R).baseChange S).comp (sec R S M) := by
@@ -315,6 +321,65 @@ lemma flat_of_restrictScalars [Module.Flat R M] : Module.Flat S M :=
 /-- If `S` is an unramified `R`-algebra, then `R`-projective implies `S`-projective. -/
 lemma projective_of_restrictScalars [Module.Projective R M] : Module.Projective S M :=
   Module.Projective.of_split _ _ (comp_sec R S M)
+
+section extendScalars
+
+variable {R S L M N}
+
+variable (S) in
+/-- A left inverse of `LinearMap.restrictScalars`. -/
+noncomputable def extendScalars : (M →ₗ[R] N) →ₗ[S] (M →ₗ[S] N) :=
+  ((sec R S M).lcomp S N).comp (LinearMap.liftBaseChangeEquiv S).toLinearMap
+
+variable (S) in
+lemma extendScalars_apply (f : M →ₗ[R] N) :
+    extendScalars S f = (f.liftBaseChange S).comp (sec R S M) :=
+  rfl
+
+variable (R S M) in
+@[simp]
+lemma extendScalars_zero : extendScalars S (0 : M →ₗ[R] N) = 0 :=
+  map_zero (extendScalars S)
+
+variable (R S M) in
+@[simp]
+lemma extendScalars_one : extendScalars S (1 : M →ₗ[R] M) = 1 :=
+  comp_sec R S M
+
+variable (R S M) in
+@[simp]
+lemma extendScalars_id : extendScalars S (LinearMap.id : M →ₗ[R] M) = LinearMap.id :=
+  extendScalars_one R S M
+
+@[simp]
+lemma extendScalars_apply_comp_restrictScalars (f : M →ₗ[R] N) (g : L →ₗ[S] M) :
+    extendScalars S (f.comp (g.restrictScalars R)) = (extendScalars S f).comp g := by
+  simp [extendScalars_apply, LinearMap.liftBaseChange_comp, LinearMap.comp_assoc, sec_comp]
+
+@[simp]
+lemma extendScalars_apply_restrictScalars_comp (f : M →ₗ[S] N) (g : L →ₗ[R] M) :
+    extendScalars S ((f.restrictScalars R).comp g) = f.comp (extendScalars S g) := by
+  simp [extendScalars_apply, LinearMap.comp_liftBaseChange, ← LinearMap.comp_assoc]
+
+variable (R) in
+@[simp]
+lemma extendScalars_restrictScalars (f : M →ₗ[S] N) :
+    extendScalars S (f.restrictScalars R) = f := by
+  simpa using extendScalars_apply_restrictScalars_comp f (LinearMap.id (R := R))
+
+@[simp]
+lemma extendScalars_comp_mulLeft (f : S →ₗ[R] M) (x : S) :
+    extendScalars S (f.comp (LinearMap.mulLeft R x)) =
+      (extendScalars S f).comp (LinearMap.mulLeft S x) :=
+  extendScalars_apply_comp_restrictScalars f (LinearMap.mulLeft S x)
+
+@[simp]
+lemma extendScalars_mulLeft_comp (f : M →ₗ[R] S) (x : S) :
+    extendScalars S ((LinearMap.mulLeft R x).comp f) =
+      (LinearMap.mulLeft S x).comp (extendScalars S f) :=
+  extendScalars_apply_restrictScalars_comp (LinearMap.mulLeft S x) f
+
+end extendScalars
 
 section equalizer
 
@@ -412,6 +477,68 @@ lemma mk_inertiaIdempotent (Q : Ideal S) [Q.IsPrime] (g : G) :
     Ideal.Quotient.mk Q (inertiaIdempotent R S g) = if g ∈ Q.inertia G then 1 else 0 := by
   rw [← mk_inertiaIdempotent_eq_one_iff R]
   grind [((isIdempotentElem_inertiaIdempotent R S g).map (Ideal.Quotient.mk Q)).eq_zero_or_one]
+
+@[simp]
+lemma extendScalars_eq_mulLeft_inertiaIdempotent (g : G) :
+    extendScalars S (MulSemiringAction.toAlgHom R S g).toLinearMap =
+      LinearMap.mulLeft S (inertiaIdempotent R S g) := by
+  rw [inertiaIdempotent, equalizerIdempotent_comm]
+  apply LinearMap.ext_ring
+  simpa [equalizerIdempotent, extendScalars_apply] using
+    congr($(toLinearMap_productMap_id (MulSemiringAction.toAlgHom R S g)) (elem R S)).symm
+
+variable (G) [Finite G]
+
+/-- If `S/R` is formally unramified and essentially finite type, then the group idempotent
+of a group `G` of algebra automorphisms is an idempotent element `e` of `S` with the property that
+`e ≡ 1 [MOD Q] ↔ Q.inertia G = ⊤`, see `mk_groupIdempotent_eq_one_iff`. -/
+noncomputable def groupIdempotent : S :=
+  letI := Fintype.ofFinite G
+  ∏ g : G, inertiaIdempotent R S g
+
+lemma groupIdempotent_def [Fintype G] :
+    groupIdempotent R S G = ∏ g : G, inertiaIdempotent R S g :=
+  @(Equiv.refl G).prod_comp ..
+
+lemma isIdempotentElem_groupIdempotent : IsIdempotentElem (groupIdempotent R S G) := by
+  simp_rw [groupIdempotent, IsIdempotentElem, ← Finset.prod_mul_distrib,
+    (isIdempotentElem_inertiaIdempotent R S _).eq]
+
+@[simp]
+lemma groupIdempotent_of_subsingleton [Subsingleton G] : groupIdempotent R S G = 1 := by
+  let := Fintype.ofFinite G
+  simp [groupIdempotent, Fintype.prod_subsingleton (inertiaIdempotent R S) (1 : G)]
+
+variable {S G} in
+lemma smul_mul_groupIdempotent (g : G) (b : S) :
+    (g • b) * groupIdempotent R S G = b * groupIdempotent R S G := by
+  let := Fintype.ofFinite G
+  obtain ⟨x, hx⟩ : inertiaIdempotent R S g ∣ groupIdempotent R S G :=
+    Finset.dvd_prod_of_mem _ (Finset.mem_univ g)
+  rw [hx, ← mul_assoc, smul_mul_inertiaIdempotent, mul_assoc]
+
+variable {G} in
+@[simp]
+lemma smul_groupIdempotent (g : G) :
+    g • groupIdempotent R S G = groupIdempotent R S G := by
+  conv_lhs => rw [← (isIdempotentElem_groupIdempotent R S G).eq,
+    ← smul_mul_groupIdempotent R g⁻¹, smul_mul', smul_inv_smul, mul_comm,
+    smul_mul_groupIdempotent, (isIdempotentElem_groupIdempotent R S G).eq]
+
+variable {R S G} in
+@[simp]
+lemma mk_groupIdempotent_eq_one_iff {Q : Ideal S} :
+    Ideal.Quotient.mk Q (groupIdempotent R S G) = 1 ↔ Q.inertia G = ⊤ := by
+  refine .trans ⟨fun h g hg b ↦ ?_, fun hH ↦ ?_⟩ _root_.eq_top_iff.symm
+  · simpa [h, Ideal.Quotient.mk_eq_mk_iff_sub_mem] using
+      congr(Ideal.Quotient.mk Q $(smul_mul_groupIdempotent R g b))
+  · rw [groupIdempotent, map_prod]
+    exact Finset.prod_eq_one fun g _ ↦ by simpa using hH (Subgroup.mem_top g)
+
+omit [Finite G] in
+lemma mk_groupIdempotent_inertia_eq_one (Q : Ideal S) [Finite (Q.inertia G)] :
+    Ideal.Quotient.mk Q (groupIdempotent R S (Q.inertia G)) = 1 := by
+  simp
 
 end inertia
 
