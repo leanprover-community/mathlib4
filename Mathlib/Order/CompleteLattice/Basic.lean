@@ -10,6 +10,9 @@ public import Mathlib.Order.Bounds.Image
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.Hom.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of complete lattices
 
@@ -770,10 +773,12 @@ instance Prop.instCompleteLattice : CompleteLattice Prop where
   sInf s := ∀ a ∈ s, a
   isGLB_sInf _ := ⟨fun a h p ↦ p a h, fun _ h p _ hb ↦ h hb p⟩
 
-/-- The order on `Prop` is a `CompleteLinearOrder`.
+/--
+The order on `Prop` is a `CompleteLinearOrder`.
 
 This is not an instance since `CompleteLinearOrder` includes decidability instances, which we want
-to avoid for `Prop`. -/
+to avoid for `Prop`.
+-/
 @[expose, instance_reducible]
 noncomputable def Prop.completeLinearOrder : CompleteLinearOrder Prop where
   __ := Prop.instCompleteLattice

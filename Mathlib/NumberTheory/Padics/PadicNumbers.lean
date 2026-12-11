@@ -38,7 +38,7 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 We use the same concrete Cauchy sequence construction that is used to construct `ℝ`.
 `ℚ_[p]` inherits a field structure from this construction.
-The extension of the norm on `ℚ` to `ℚ_[p]` is *not* analogous to extending the absolute value to
+The extension of the norm on `ℚ` to `ℚ_[p]` is _not_ analogous to extending the absolute value to
 `ℝ` and hence the proof that `ℚ_[p]` is complete is different from the proof that ℝ is complete.
 
 `padicNormE` is the rational-valued `p`-adic norm on `ℚ_[p]`.
@@ -53,8 +53,8 @@ Coercions from `ℚ` to `ℚ_[p]` are set up to work with the `norm_cast` tactic
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+* [F. Q. Gouvêa, _p-adic numbers_][gouvea1997]
+* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
 * <https://en.wikipedia.org/wiki/P-adic_number>
 
 ## Tags
@@ -901,9 +901,11 @@ protected theorem padicNormE.is_rat (q : ℚ_[p]) : ∃ q' : ℚ, ‖q‖ = q' :
     let ⟨n, hn⟩ := padicNormE.image h
     ⟨_, hn⟩
 
-/-- `ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
+/--
+`ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
 
-The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`. -/
+The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`.
+-/
 def ratNorm (q : ℚ_[p]) : ℚ :=
   Classical.choose (padicNormE.is_rat q)
 

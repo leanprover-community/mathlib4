@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Change of variables in higher-dimensional integrals
 
@@ -54,7 +57,7 @@ For the next statements, `s` is a measurable set and `f` is differentiable on `s
 Typical versions of these results in the literature have much stronger assumptions: `s` would
 typically be open, and the derivative `f' x` would depend continuously on `x` and be invertible
 everywhere, to have the local inverse theorem at our disposal. The proof strategy under our weaker
-assumptions is more involved. We follow [Fremlin, *Measure Theory* (volume 2)][fremlin_vol2].
+assumptions is more involved. We follow {cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)].
 
 The first remark is that, if `f` is sufficiently well approximated by a linear map `A` on a set
 `s`, then `f` expands the volume of `s` by at least `A.det - ε` and at most `A.det + ε`, where
@@ -89,7 +92,7 @@ Change of variables in integrals
 
 ## References
 
-[Fremlin, *Measure Theory* (volume 2)][fremlin_vol2]
+{cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)]
 -/
 
 public section

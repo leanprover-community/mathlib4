@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interaction between quotients and tensor products for algebras
 

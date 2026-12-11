@@ -1136,38 +1136,46 @@ end Real
 section IsUnital
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital seminormed ring is a seminormed ring.
+/--
+A unital non-unital seminormed ring is a seminormed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedRing {A : Type*} [NonUnitalSeminormedRing A]
     [IsUnital A] : SeminormedRing A where
   __ := ‹NonUnitalSeminormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toSeminormedRing in
-/-- A unital non-unital seminormed commutative ring is a seminormed commutative ring.
+/--
+A unital non-unital seminormed commutative ring is a seminormed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedCommRing {A : Type*} [NonUnitalSeminormedCommRing A]
     [IsUnital A] : SeminormedCommRing A where
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital normed ring is a normed ring.
+/--
+A unital non-unital normed ring is a normed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedRing {A : Type*} [NonUnitalNormedRing A] [IsUnital A] :
     NormedRing A where
   __ := ‹NonUnitalNormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toNormedRing in
-/-- A unital non-unital normed commutative ring is a normed commutative ring.
+/--
+A unital non-unital normed commutative ring is a normed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedCommRing {A : Type*} [NonUnitalNormedCommRing A]
     [IsUnital A] : NormedCommRing A where
 

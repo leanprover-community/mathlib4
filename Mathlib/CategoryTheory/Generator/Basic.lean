@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separating and detecting sets
 
