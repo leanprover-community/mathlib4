@@ -9,6 +9,9 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
 public import Mathlib.SetTheory.Ordinal.Family
 public import Mathlib.SetTheory.Ordinal.Univ
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Enumerating a cofinal set
 
@@ -23,13 +26,13 @@ function of the set. Note that if `α = ℕ`, then this definition matches `Nat.
 
 ## Main results
 
-- `Order.enum_eq_iff`: `Order.enum s _` is the unique strictly monotonic function with range `s`.
-- `Order.isNormal_enum_iff_dirSupClosed`: club sets correspond one to one with normal functions.
+* `Order.enum_eq_iff`: `Order.enum s _` is the unique strictly monotonic function with range `s`.
+* `Order.isNormal_enum_iff_dirSupClosed`: club sets correspond one to one with normal functions.
 
 ## TODO
 
-- Deprecate `Ordinal.enumOrd` in favor of `Order.enum`.
-- Prove that `Order.enum` on the naturals coincides with `Nat.nth`.
+* Deprecate `Ordinal.enumOrd` in favor of `Order.enum`.
+* Prove that `Order.enum` on the naturals coincides with `Nat.nth`.
 -/
 
 public section
@@ -40,12 +43,14 @@ open Cardinal Order Ordinal Set
 
 variable {α : Type*}
 
-/-- A typeclass which expresses that the order type of a well-order equals (the initial ordinal of)
+/--
+A typeclass which expresses that the order type of a well-order equals (the initial ordinal of)
 its cofinality.
 
 If `α` is infinite, this implies that `α` is order isomorphic to `Iio c.ord` for some regular
 cardinal `c`. In the informal literature, one often says that `α` is a regular cardinal, by abuse
-of notation. -/
+of notation.
+-/
 class IsRegularCardinalOrder (α : Type*) [LinearOrder α] [WellFoundedLT α] where
   type_lt_le_ord_cof : typeLT α ≤ (cof α).ord
 
@@ -117,7 +122,7 @@ theorem enum_univ (x : α) : enum univ .univ x = ⟨x, mem_univ x⟩ := by
   rfl
 
 theorem enum_anti {hs : IsCofinal s} {t : Set α} {x : α} (h : s ⊆ t) :
-    enum t (hs.mono h) x ≤ (enum s hs x).1 := by
+    enum t (hs.mono h) x ≤ (enum s hs x).val := by
   induction x using WellFoundedLT.induction with | ind x IH
   exact enum_le_of_forall_lt (h (Subtype.prop _)) fun y hy ↦
     (IH y hy).trans_lt ((enum s hs).strictMono hy)
@@ -125,10 +130,10 @@ theorem enum_anti {hs : IsCofinal s} {t : Set α} {x : α} (h : s ⊆ t) :
 /-- A characterization of `Order.enum s _`: it is the unique strictly monotone function
 with range `s`. -/
 theorem enum_eq_iff {f : α → α} : Subtype.val ∘ enum s hs = f ↔ StrictMono f ∧ range f = s := by
-  have H := (Subtype.strictMono_coe _).comp (enum s hs).strictMono
+  have H := (Subtype.val_strictMono _).comp (enum s hs).strictMono
   constructor
   · rintro rfl
-    use (Subtype.strictMono_coe _).comp (enum s hs).strictMono
+    use (Subtype.val_strictMono _).comp (enum s hs).strictMono
     simp
   · rintro ⟨hf, rfl⟩
     rw [← StrictMono.range_inj_of_wellFoundedLT H hf]
@@ -139,21 +144,23 @@ theorem enum_range {f : α → α} (hf : StrictMono f) :
     enum (range f) (isCofinal_range_of_strictMono hf) = hf.orderIso := by
   ext x
   apply congrFun (enum_eq_iff.2 ⟨?_, ?_⟩)
-  · exact (Subtype.strictMono_coe _).comp (OrderIso.strictMono _)
+  · exact (Subtype.val_strictMono _).comp (OrderIso.strictMono _)
   · simp
 
 theorem enum_bot {α : Type*} [ConditionallyCompleteLinearOrderBot α] [WellFoundedLT α]
     [IsRegularCardinalOrder α] {s : Set α} {hs : IsCofinal s} : enum s hs ⊥ = sInf s := by
   let : Bot s := ⟨⟨sInf s, csInf_mem hs.nonempty⟩⟩
-  let : OrderBot s := .mk fun a ↦ csInf_le' a.2
+  let : OrderBot s := .mk fun a ↦ csInf_le' a.property
   rw [OrderIso.map_bot]
   rfl
 
-/-- Club sets in regular cardinals correspond one to one with normal enumerator functions.
+/--
+Club sets in regular cardinals correspond one to one with normal enumerator functions.
 
-See also `Order.isNormal_enum_iff_isClub`. -/
+See also `Order.isNormal_enum_iff_isClub`.
+-/
 theorem isNormal_enum_iff_dirSupClosed : IsNormal (Subtype.val ∘ enum s hs) ↔ DirSupClosed s := by
-  rw [isNormal_iff_dirSupClosed_range ((Subtype.strictMono_coe _).comp (enum s hs).strictMono)]
+  rw [isNormal_iff_dirSupClosed_range ((Subtype.val_strictMono _).comp (enum s hs).strictMono)]
   simp
 
 end Order

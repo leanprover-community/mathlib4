@@ -8,18 +8,19 @@ module
 public import Mathlib.Algebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Results on finitely supported functions.
 
 * `TensorProduct.finsuppLeft`, the tensor product of `ι →₀ M` and `N`
   is linearly equivalent to `ι →₀ M ⊗[R] N`
-
 * `TensorProduct.finsuppScalarLeft`, the tensor product of `ι →₀ R` and `N`
   is linearly equivalent to `ι →₀ N`
 
 * `TensorProduct.finsuppRight`, the tensor product of `M` and `ι →₀ N`
   is linearly equivalent to `ι →₀ M ⊗[R] N`
-
 * `TensorProduct.finsuppScalarRight`, the tensor product of `M` and `ι →₀ R`
   is linearly equivalent to `ι →₀ N`
 
@@ -32,7 +33,6 @@ public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -72,9 +72,9 @@ lemma finsuppLeft_apply_tmul_apply (p : ι →₀ M) (n : N) (i : ι) :
     Finsupp.sum_eq_single i (fun _ _ ↦ Finsupp.single_eq_of_ne') (by simp), Finsupp.single_eq_same]
 
 theorem finsuppLeft_apply (t : (ι →₀ M) ⊗[R] N) (i : ι) :
-    finsuppLeft R S M N ι t i = rTensor N (Finsupp.lapply i) t := by
+    finsuppLeft R S M N ι t i = rTensor N (FunLike.evalLinearMap R (ι →₀ M) i) t := by
   induction t with
-  | tmul f n => simp only [finsuppLeft_apply_tmul_apply, rTensor_tmul, Finsupp.lapply_apply]
+  | tmul f n => simp only [finsuppLeft_apply_tmul_apply, rTensor_tmul, FunLike.evalLinearMap_apply]
   | add x y hx hy => simp [map_add, hx, hy]
 
 @[simp]
@@ -104,7 +104,7 @@ lemma finsuppRight_apply_tmul_apply (m : M) (p : ι →₀ N) (i : ι) :
     Finsupp.sum_eq_single i (fun _ _ ↦ Finsupp.single_eq_of_ne') (by simp), Finsupp.single_eq_same]
 
 theorem finsuppRight_apply (t : M ⊗[R] (ι →₀ N)) (i : ι) :
-    finsuppRight R S M N ι t i = lTensor M (Finsupp.lapply i) t := by
+    finsuppRight R S M N ι t i = lTensor M (FunLike.evalLinearMap R (ι →₀ N) i) t := by
   induction t with
   | tmul m f => simp [finsuppRight_apply_tmul_apply]
   | add x y hx hy => simp [map_add, hx, hy]
@@ -142,7 +142,8 @@ lemma finsuppScalarLeft_apply_tmul (p : ι →₀ R) (n : N) :
     Finsupp.sum_eq_single i (fun _ _ ↦ Finsupp.single_eq_of_ne') (by simp), Finsupp.single_eq_same]
 
 lemma finsuppScalarLeft_apply (pn : (ι →₀ R) ⊗[R] N) (i : ι) :
-    finsuppScalarLeft R N ι pn i = TensorProduct.lid R N ((Finsupp.lapply i).rTensor N pn) := by
+    finsuppScalarLeft R N ι pn i =
+      TensorProduct.lid R N ((FunLike.evalLinearMap R (ι →₀ R) i).rTensor N pn) := by
   simp [finsuppScalarLeft, finsuppLeft_apply]
 
 @[simp]
@@ -170,7 +171,7 @@ lemma finsuppScalarRight_apply_tmul (m : M) (p : ι →₀ R) :
 
 lemma finsuppScalarRight_apply (t : M ⊗[R] (ι →₀ R)) (i : ι) :
     finsuppScalarRight R S M ι t i =
-      AlgebraTensorModule.rid R S M ((Finsupp.lapply i).lTensor M t) := by
+      AlgebraTensorModule.rid R S M ((FunLike.evalLinearMap R (ι →₀ R) i).lTensor M t) := by
   simp [finsuppScalarRight, finsuppRight_apply]
 
 @[simp]

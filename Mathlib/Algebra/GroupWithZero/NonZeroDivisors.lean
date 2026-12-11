@@ -14,6 +14,9 @@ public import Mathlib.Algebra.Regular.SMul
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.GroupWithZero.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-zero divisors and smul-divisors
 
@@ -24,8 +27,9 @@ non-commutative monoids.
 ## Notation
 
 This file declares the notations:
-- `M₀⁰` for the submonoid of non-zero-divisors of `M₀`, in the scope `nonZeroDivisors`.
-- `M₀⁰[M]` for the submonoid of non-zero smul-divisors of `M₀` with respect to `M`, in the locale
+
+* `M₀⁰` for the submonoid of non-zero-divisors of `M₀`, in the scope `nonZeroDivisors`.
+* `M₀⁰[M]` for the submonoid of non-zero smul-divisors of `M₀` with respect to `M`, in the locale
   `nonZeroSMulDivisors`
 
 Use the statement `open scoped nonZeroDivisors nonZeroSMulDivisors` to access this notation in
@@ -103,10 +107,12 @@ def nonZeroDivisors (M₀ : Type*) [MonoidWithZero M₀] : Submonoid M₀ :=
 /-- The notation for the submonoid of non-zero divisors. -/
 scoped[nonZeroDivisors] notation:9000 M₀ "⁰" => nonZeroDivisors M₀
 
-/-- Let `M₀` be a monoid with zero and `M` an additive monoid with an `M₀`-action, then the
+/--
+Let `M₀` be a monoid with zero and `M` an additive monoid with an `M₀`-action, then the
 collection of non-zero smul-divisors forms a submonoid.
 
-These elements are also called `M`-regular. -/
+These elements are also called `M`-regular.
+-/
 def nonZeroSMulDivisors (M₀ : Type*) [MonoidWithZero M₀] (M : Type*) [Zero M] [MulAction M₀ M] :
     Submonoid M₀ where
   carrier := { r | ∀ m : M, r • m = 0 → m = 0}
@@ -174,7 +180,7 @@ theorem nonZeroDivisors.ne_zero (hx : x ∈ M₀⁰) : x ≠ 0 :=
   ne_of_mem_of_not_mem hx zero_notMem_nonZeroDivisors
 
 @[simp]
-theorem nonZeroDivisors.coe_ne_zero (x : M₀⁰) : (x : M₀) ≠ 0 := nonZeroDivisors.ne_zero x.2
+theorem nonZeroDivisors.coe_ne_zero (x : M₀⁰) : (x : M₀) ≠ 0 := nonZeroDivisors.ne_zero x.property
 
 instance [IsLeftCancelMulZero M₀] : LeftCancelMonoid M₀⁰ where
   mul_left_cancel z _ _ h := Subtype.ext <|
@@ -347,7 +353,7 @@ variable {G₀ : Type*} [GroupWithZero G₀] {x : G₀}
 /-- Canonical isomorphism between the non-zero-divisors and units of a group with zero. -/
 @[simps]
 noncomputable def nonZeroDivisorsEquivUnits : G₀⁰ ≃* G₀ˣ where
-  toFun u := .mk0 _ <| mem_nonZeroDivisors_iff_ne_zero.1 u.2
+  toFun u := .mk0 _ <| mem_nonZeroDivisors_iff_ne_zero.1 u.property
   invFun u := ⟨u, u.isUnit.mem_nonZeroDivisors⟩
   right_inv u := by simp
   map_mul' u v := by simp

@@ -13,6 +13,9 @@ import Mathlib.Algebra.QuadraticAlgebra.Integral
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Polynomial.RationalRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic algebras over `ℤ`
 
@@ -42,6 +45,8 @@ For `a b : ℤ`, this file proves that `QuadraticAlgebra ℚ a b` is the fractio
   of `ℤ` in `QuadraticAlgebra ℚ a b` iff `discr a b` is a fundamental discriminant.
 * `QuadraticAlgebra.Int.isIntegrallyClosed_iff`: `QuadraticAlgebra ℤ a b` is integrally closed iff
   `discr a b` is a fundamental discriminant.
+* `QuadraticAlgebra.Int.isUnit_iff_eq_one_or_neg_one`: if `discr a b < -4`, the only units of
+  `QuadraticAlgebra ℤ a b` are `1` and `-1`.
 
 ## Tags
 
@@ -303,6 +308,17 @@ theorem algebraMap_algEquivIntegralClosure_symm_apply (h : Int.IsFundamentalDisc
     algebraMap (QuadraticAlgebra ℤ a b) (QuadraticAlgebra ℚ a b)
       ((algEquivIntegralClosure h).symm y) = y := by
   rw [← coe_algEquivIntegralClosure_apply h, AlgEquiv.apply_symm_apply]
+
+/-- If `discr a b < -4`, the only units of `QuadraticAlgebra ℤ a b` are `1` and `-1`. -/
+theorem isUnit_iff_eq_one_or_neg_one (h : discr a b < -4) {x : QuadraticAlgebra ℤ a b} :
+    IsUnit x ↔ x = 1 ∨ x = -1 := by
+  rw [isUnit_iff_norm_isUnit, Int.isUnit_iff_abs_eq]
+  refine ⟨fun hx ↦ ?_, by rintro (rfl | rfl) <;> simp⟩
+  have him : x.im = 0 := by
+    by_contra him
+    obtain _ | _ := (abs_eq zero_le_one).mp hx <;>
+      nlinarith [four_mul_norm_eq x, mul_self_pos.mpr him]
+  simpa [norm_def, him, QuadraticAlgebra.ext_iff, ← sq] using hx
 
 end Int
 

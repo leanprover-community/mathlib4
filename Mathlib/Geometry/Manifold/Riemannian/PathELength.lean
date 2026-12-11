@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Lengths of paths in manifolds
 
 Consider a manifold in which the tangent spaces have an enormed structure. Then one defines
@@ -53,7 +56,8 @@ namespace Manifold
 variable [∀ (x : M), ENorm (TangentSpace% x)] {a b c a' b' : ℝ} {γ γ' : ℝ → M}
 
 variable (I) in
-/-- The length on `Icc a b` of a path into a manifold, where the path is defined on the whole real
+/--
+The length on `Icc a b` of a path into a manifold, where the path is defined on the whole real
 line.
 
 We use the whole real line to avoid subtype hell in API, but this is equivalent to
@@ -62,7 +66,8 @@ considering functions on the manifold with boundary `Icc a b`, see
 
 We use `mfderiv` instead of `mfderivWithin` in the definition as these coincide (apart from the two
 endpoints which have zero measure) and `mfderiv` is easier to manipulate. However, we give
-a lemma `pathELength_eq_integral_mfderivWithin_Icc` to rewrite with the `mfderivWithin` form. -/
+a lemma `pathELength_eq_integral_mfderivWithin_Icc` to rewrite with the `mfderivWithin` form.
+-/
 def pathELength (γ : ℝ → M) (a b : ℝ) : ℝ≥0∞ :=
   ∫⁻ t in Icc a b, ‖mfderiv% γ t 1‖ₑ
 
@@ -121,9 +126,9 @@ lemma lintegral_norm_mfderiv_Icc_eq_pathELength_projIcc {a b : ℝ}
   rw [pathELength_eq_lintegral_mfderivWithin_Icc]
   simp_rw [← mfderivWithin_comp_projIcc_one]
   have : MeasurePreserving (Subtype.val : Icc a b → ℝ) volume
-    (volume.restrict (Icc a b)) := measurePreserving_subtype_coe measurableSet_Icc
+    (volume.restrict (Icc a b)) := measurePreserving_subtypeVal measurableSet_Icc
   rw [← MeasurePreserving.lintegral_comp_emb this
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc)]
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc)]
   congr
   ext t
   have : t = projIcc a b h.out.le (t : ℝ) := by simp

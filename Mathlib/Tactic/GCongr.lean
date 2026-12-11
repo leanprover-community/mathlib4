@@ -8,6 +8,9 @@ module
 public import Mathlib.Tactic.GCongr.Core
 public import Mathlib.Tactic.Hint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Setup for the `gcongr` tactic
 
 The core implementation of the `gcongr` ("generalized congruence") tactic is in the file
@@ -37,7 +40,6 @@ attribute [gcongr] mt Or.imp forall_imp Exists.imp
 -- `Nat.pow_le_pow_right` has side condition `0 < n`, which `gcongr` discharges automatically via
 -- `positivity`, unlike the `1 ≤ a` side condition of the more general `pow_le_pow_right₀`.
 attribute [gcongr high] Nat.pow_le_pow_right
-
 
 /-! We also use `assumption` to discharge side goals.
 In a further downstream file, `positivity` will also be registered as a discharger.

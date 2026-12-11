@@ -9,11 +9,14 @@ public import Mathlib.RingTheory.Trace.Basic
 
 import Mathlib.RingTheory.Norm.Transitivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discriminant of a family of vectors
 
 Given an `A`-algebra `B` and `b`, an `ι`-indexed family of elements of `B`, we define the
-*discriminant* of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
+_discriminant_ of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
 `b i * b j`.
 
 ## Main definition
@@ -41,14 +44,13 @@ Given an `A`-algebra `B` and `b`, an `ι`-indexed family of elements of `B`, we 
   be such that `IsIntegral R B.gen`. Then for all, `z : L` we have
   `(discr K B.basis) • z ∈ adjoin R ({B.gen} : Set L)`.
 
-## Implementation details
+## Implementation notes
 
 Our definition works for any `A`-algebra `B`, but note that if `B` is not free as an `A`-module,
 then `trace A B = 0` by definition, so `discr A b = 0` for any `b`.
 -/
 
 @[expose] public section
-
 
 universe u v w z
 
@@ -189,7 +191,7 @@ theorem discr_powerBasis_eq_prod'' [Algebra.IsSeparable K L] (e : Fin pb.dim ≃
   have h₂ : 2 ∣ pb.dim * (pb.dim - 1) := pb.dim.even_mul_pred_self.two_dvd
   have hne : ((2 : ℕ) : ℚ) ≠ 0 := by simp
   have hle : 1 ≤ pb.dim := by
-    rw [← hn, Nat.one_le_iff_ne_zero, ← zero_lt_iff, Module.finrank_pos_iff]
+    rw [← hn, Nat.one_le_iff_ne_zero, ← pos_iff_ne_zero, Module.finrank_pos_iff]
     infer_instance
   rw [hn, Nat.cast_div h₂ hne, Nat.cast_mul, Nat.cast_sub hle]
   ring

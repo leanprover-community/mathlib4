@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kummer-Dedekind criterion for the splitting of prime numbers
 
@@ -24,11 +27,9 @@ Let `K` be a number field and `θ` an algebraic integer of `K`.
 * `NumberField.RingOfIntegers.exponent`: the smallest positive integer `d` contained in the
   conductor of `θ`. It is the smallest integer such that `d • 𝓞 K ⊆ ℤ[θ]`, see
   `NumberField.RingOfIntegers.exponent_eq_sInf`.
-
 * `NumberField.RingOfIntegers.ZModXQuotSpanEquivQuotSpan`: The isomorphism between
   `(ℤ / pℤ)[X] / (minpoly θ)` and `𝓞 K / p(𝓞 K)` for a prime `p` which doesn't divide the exponent
   of `θ`.
-
 * `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`: The bijection between the prime ideals
   of `K` above `p` and the monic irreducible factors of `minpoly ℤ θ` modulo `p` for a prime `p`
   which doesn't divide the exponent of `θ`.
@@ -38,11 +39,9 @@ Let `K` be a number field and `θ` an algebraic integer of `K`.
 * `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`: The ideal corresponding to the class
   of `Q ∈ ℤ[X]` modulo `p` via `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod` is spanned
   by `p` and `Q(θ)`.
-
 * `NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply`: The residual degree
   of the ideal corresponding to the class of `Q ∈ ℤ[X]` modulo `p` via
   `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod` is equal to the degree of `Q mod p`.
-
 * `NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply`: The
   ramification index of the ideal corresponding to the class of `Q ∈ ℤ[X]` modulo `p` via
   `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod` is equal to the multiplicity of `Q mod p`
@@ -88,20 +87,23 @@ If `p` doesn't divide the exponent of `θ`, then `(ℤ / pℤ)[X] / (minpoly θ)
 def ZModXQuotSpanEquivQuotSpan (hp : ¬ p ∣ exponent θ) :
     (ZMod p)[X] ⧸ span {map (Int.castRingHom (ZMod p)) (minpoly ℤ θ)} ≃+*
       𝓞 K ⧸ span {(p : 𝓞 K)} :=
-  (quotientEquivAlgOfEq ℤ (by simp [Ideal.map_span, Polynomial.map_map])).toRingEquiv.trans
+  (quotientEquivAlgOfEq ℤ (by simp_rw [map_span, RingHom.coe_coe, mapEquiv_apply,
+      Set.image_singleton, Polynomial.map_map,
+      Int.quotientSpanNatEquivZMod_comp_Quotient_mk])).toRingEquiv.trans
     ((quotientEquiv _ _ (mapEquiv (Int.quotientSpanNatEquivZMod p)) rfl).symm.trans
       ((quotMapEquivQuotQuotMap (not_dvd_exponent_iff.mp hp).eq_top θ.isIntegral).symm.trans
-        (quotientEquivAlgOfEq ℤ (by simp [map_span])).toRingEquiv))
+        (quotientEquivAlgOfEq ℤ (by simp only [algebraMap_int_eq, map_span, eq_intCast,
+          Set.image_singleton, Int.cast_natCast])).toRingEquiv))
 
 theorem ZModXQuotSpanEquivQuotSpan_mk_apply (hp : ¬ p ∣ exponent θ) (Q : ℤ[X]) :
     (ZModXQuotSpanEquivQuotSpan hp)
       (Ideal.Quotient.mk (span {map (Int.castRingHom (ZMod p)) (minpoly ℤ θ)})
       (map (Int.castRingHom (ZMod p)) Q)) = Ideal.Quotient.mk (span {(p : 𝓞 K)}) (aeval θ Q) := by
-  simp only [ZModXQuotSpanEquivQuotSpan, algebraMap_int_eq,
-    RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv, quotientEquivAlgOfEq_mk,
-    quotientEquiv_symm_apply, quotientMap_mk, RingHom.coe_coe, mapEquiv_symm_apply,
-    Polynomial.map_map, Int.quotientSpanNatEquivZMod_comp_castRingHom]
-  exact congr_arg (quotientEquivAlgOfEq ℤ (by simp [map_span])) <|
+  simp_rw [ZModXQuotSpanEquivQuotSpan, algebraMap_int_eq, RingEquiv.trans_apply, RingEquiv.coe_mk,
+    AlgEquiv.toEquiv_eq_coe, EquivLike.coe_coe, quotientEquivAlgOfEq_mk, quotientEquiv_symm_apply,
+    quotientMap_mk, RingHom.coe_coe, mapEquiv_symm_apply, Polynomial.map_map,
+    Int.quotientSpanNatEquivZMod_comp_castRingHom]
+  exact congr_arg (quotientEquivAlgOfEq ℤ (by simp [map_span, -Int.coe_castRingHom])) <|
     quotMapEquivQuotQuotMap_symm_apply (not_dvd_exponent_iff.mp hp).eq_top θ.isIntegral Q
 
 section monicFactorsMod
@@ -126,15 +128,24 @@ theorem mem_monicFactorsMod_iff {Q : (ZMod p)[X]} :
 
 theorem irreducible_monicFactorsMod (Q : monicFactorsMod θ p) :
     Irreducible (Q : (ZMod p)[X]) :=
-  (mem_monicFactorsMod_iff.mp Q.2).1
+  (mem_monicFactorsMod_iff.mp Q.property).1
 
 theorem monic_monicFactorsMod (Q : monicFactorsMod θ p) :
     (Q : (ZMod p)[X]).Monic :=
-  (mem_monicFactorsMod_iff.mp Q.2).2.1
+  (mem_monicFactorsMod_iff.mp Q.property).2.1
 
 theorem monicFactorsMod_dvd_map_minpoly (Q : monicFactorsMod θ p) :
     (Q : (ZMod p)[X]) ∣ (minpoly ℤ θ).map (Int.castRingHom (ZMod p)) :=
-  (mem_monicFactorsMod_iff.mp Q.2).2.2
+  (mem_monicFactorsMod_iff.mp Q.property).2.2
+
+/--
+If `a` is a root of `minpoly ℤ θ` modulo `p`, then `X - a` is in `monicFactorsMod θ p`.
+-/
+theorem X_sub_C_mem_monicFactorsMod {a : ℤ}
+    (ha : ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))).IsRoot a) :
+    (X - C a : ℤ[X]).map (Int.castRingHom (ZMod p)) ∈ monicFactorsMod θ p := by
+  rw [Polynomial.map_sub, map_X, map_C, mem_monicFactorsMod_iff]
+  exact ⟨irreducible_X_sub_C _, monic_X_sub_C _, dvd_iff_isRoot.mpr (by simpa using ha)⟩
 
 end monicFactorsMod
 
@@ -157,7 +168,8 @@ def ZModXQuotSpanEquivQuotSpanPair (hp : ¬ p ∣ exponent θ) {Q : ℤ[X]}
     (Ideal.quotientEquiv
       (Ideal.map (Ideal.Quotient.mk _) (span {(Polynomial.map (Int.castRingHom (ZMod p)) Q)}))
       (Ideal.map (Ideal.Quotient.mk _) (span {aeval θ Q})) (ZModXQuotSpanEquivQuotSpan hp) (by
-        simp [map_span, ZModXQuotSpanEquivQuotSpan_mk_apply])).trans <|
+        simp_rw [map_span, Set.image_singleton, RingHom.coe_coe,
+          ZModXQuotSpanEquivQuotSpan_mk_apply])).trans <|
     (DoubleQuot.quotQuotEquivQuotSup _ _).trans (Ideal.quotEquivOfEq h_eq₂)
 
 end NumberField.RingOfIntegers
@@ -257,6 +269,42 @@ theorem inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply' (hp : ¬ p ∣
   rw [inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply]
 
 /--
+If `p` does not divide `exponent θ`, then the prime ideal corresponding to
+`X - a ∈ monicFactorsMod θ p` via `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod` is
+`span {p, θ - a}`.
+-/
+theorem primesOverSpanEquivMonicFactorsMod_symm_eq_span (hp : ¬ p ∣ exponent θ) {a : ℤ}
+    (Q : monicFactorsMod θ p) (hQ : Q.val = X - C (a : ZMod p)) :
+    ((primesOverSpanEquivMonicFactorsMod hp).symm Q : Ideal (𝓞 K)) =
+      span {(p : 𝓞 K), θ - a} := by
+  obtain ⟨Q, hQm⟩ := Q
+  obtain rfl : Q = (X - C a : ℤ[X]).map (Int.castRingHom (ZMod p)) := by simpa using hQ
+  rw [primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span, map_sub, aeval_X, aeval_C,
+    algebraMap_int_eq, eq_intCast]
+
+/--
+If `p` does not divide `exponent θ` and `a` is a root of `minpoly ℤ θ` modulo `p`, then
+`span {p, θ - a}` is a prime ideal above `p`.
+-/
+theorem span_sub_intCast_mem_primesOver (hp : ¬ p ∣ exponent θ) {a : ℤ}
+    (ha : ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))).IsRoot a) :
+    span {(p : 𝓞 K), θ - a} ∈ primesOver (span {(p : ℤ)}) (𝓞 K) := by
+  rw [← primesOverSpanEquivMonicFactorsMod_symm_eq_span hp ⟨_, X_sub_C_mem_monicFactorsMod ha⟩
+    (by simp)]
+  exact Subtype.prop _
+
+/--
+If `p` does not divide `exponent θ` and `a` is a root of `minpoly ℤ θ` modulo `p`, then the
+residual degree of the prime ideal `span {p, θ - a}` is `1`.
+-/
+theorem inertiaDeg_span_sub_intCast (hp : ¬ p ∣ exponent θ) {a : ℤ}
+    (ha : ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))).IsRoot a) :
+    inertiaDeg (span {(p : 𝓞 K), θ - a}) ℤ = 1 := by
+  rw [← primesOverSpanEquivMonicFactorsMod_symm_eq_span hp ⟨_, X_sub_C_mem_monicFactorsMod ha⟩
+    (by simp), inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply', Polynomial.map_sub,
+    map_X, map_C, natDegree_X_sub_C]
+
+/--
 The ramification index of the ideal corresponding to the class of `Q ∈ ℤ[X]` modulo `p` via
 `NumberField.Ideal.primesOverSpanEquivMonicFactorsMod` is equal to the multiplicity of `Q mod p` in
 `minpoly ℤ θ`.
@@ -296,7 +344,7 @@ theorem inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply (hp : ¬ p ∣ expon
     inertiaDeg (P : Ideal (𝓞 K)) ℤ =
       natDegree (primesOverSpanEquivMonicFactorsMod hp P : (ZMod p)[X]) := by
   simpa using inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply' hp
-    (primesOverSpanEquivMonicFactorsMod hp P).2
+    (primesOverSpanEquivMonicFactorsMod hp P).property
 
 /--
 The ramification index of a prime above `p` is the multiplicity of the corresponding factor of
@@ -309,7 +357,7 @@ theorem ramificationIdx_primesOverSpanEquivMonicFactorsMod_apply (hp : ¬ p ∣ 
         ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))) := by
   simpa only [Subtype.coe_eta, Equiv.symm_apply_apply] using
     ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply' hp
-      (primesOverSpanEquivMonicFactorsMod hp P).2
+      (primesOverSpanEquivMonicFactorsMod hp P).property
 
 end NumberField.Ideal
 

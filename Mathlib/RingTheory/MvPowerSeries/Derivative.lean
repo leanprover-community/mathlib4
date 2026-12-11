@@ -8,6 +8,10 @@ module
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPowerSeries.Equiv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.MvPowerSeries.Trunc
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Formal partial derivatives of multivariate power series
@@ -20,22 +24,22 @@ See also `PowerSeries.derivative` for the univariate setting.
 
 ## Main definitions
 
-- `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
+* `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
 
 ## Main results
 
-- `MvPowerSeries.coeff_pderiv`: coefficient formula
+* `MvPowerSeries.coeff_pderiv`: coefficient formula
   `coeff n (pderiv R i f) = coeff (n + single i 1) f * (n i + 1)`.
-- `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
-- `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
-- `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
+* `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
+* `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
+* `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
   derivatives.
-- `MvPowerSeries.pderiv_pow`: power rule.
-- `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
-- `MvPowerSeries.continuous_pderiv`: `pderiv R i` is continuous for the product topology.
-- `MvPowerSeries.pderiv_subst_tsum`: the chain rule for substitution,
+* `MvPowerSeries.pderiv_pow`: power rule.
+* `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
+* `MvPowerSeries.continuous_pderiv`: `pderiv R i` is continuous for the product topology.
+* `MvPowerSeries.pderiv_subst_tsum`: the chain rule for substitution,
   `pderiv S i (subst a f) = ∑' j, subst a (pderiv R j f) * pderiv S i (a j)`.
-- `MvPowerSeries.pderiv_subst`: the same chain rule as a `Finset.sum`, when there are only
+* `MvPowerSeries.pderiv_subst`: the same chain rule as a `Finset.sum`, when there are only
   finitely many variables.
 -/
 
@@ -148,7 +152,7 @@ theorem pderiv_X_of_ne {i j : σ} (h : j ≠ i) : pderiv i (X j) = (0 : MvPowerS
   classical
   ext n
   simpa only [coeff_pderiv, coeff_X, boole_mul, coeff_zero] using
-    ite_eq_right (ne_iff.mpr ⟨i, by grind [Finsupp.add_apply]⟩)
+    ite_eq_right (ne_iff.mpr ⟨i, by grind⟩)
 
 theorem pderiv_X [DecidableEq σ] (i j : σ) :
     pderiv i (X j) = Pi.single (M := fun _ => MvPowerSeries σ R) i 1 j := by
@@ -194,10 +198,12 @@ lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoC
 
 end CommSemiring
 
-/-- If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
+/--
+If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
 
 The `CommRing` assumption is needed because the proof uses `smul_right_inj`, which requires
-cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice. -/
+cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice.
+-/
 theorem pderiv.ext [CommRing R] [HasUniqueDiv R] {f g : MvPowerSeries σ R}
     (hD : ∀ i, pderiv i f = pderiv i g) (hc : constantCoeff f = constantCoeff g) : f = g := by
   ext n

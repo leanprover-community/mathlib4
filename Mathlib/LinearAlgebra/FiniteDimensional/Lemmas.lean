@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional vector spaces
 
@@ -23,7 +26,6 @@ and results that require fewer imports are in `Mathlib/LinearAlgebra/FiniteDimen
 @[expose] public section
 
 assert_not_exists Monoid.exponent Module.IsTorsion
-
 
 universe u v v'
 
@@ -39,10 +41,12 @@ section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- The dimension of a strict submodule is strictly bounded by the dimension of the ambient
+/--
+The dimension of a strict submodule is strictly bounded by the dimension of the ambient
 space.
 
-See also `Submodule.length_lt`. -/
+See also `Submodule.length_lt`.
+-/
 theorem finrank_lt [FiniteDimensional K V] {s : Submodule K V} (h : s ≠ ⊤) :
     finrank K s < finrank K V := by
   rw [← s.finrank_quotient_add_finrank, add_comm]
@@ -84,7 +88,7 @@ theorem eq_top_of_disjoint [FiniteDimensional K V] (s t : Submodule K V)
 theorem isCompl_iff_disjoint [FiniteDimensional K V] (s t : Submodule K V)
     (hdim : finrank K V ≤ finrank K s + finrank K t) :
     IsCompl s t ↔ Disjoint s t :=
-  ⟨fun h ↦ h.1, fun h ↦ ⟨h, codisjoint_iff.mpr <| eq_top_of_disjoint s t hdim h⟩⟩
+  ⟨fun h ↦ h.disjoint, fun h ↦ ⟨h, codisjoint_iff.mpr <| eq_top_of_disjoint s t hdim h⟩⟩
 
 theorem sup_span_singleton_eq_top_iff [Module.Finite K V] {W : Submodule K V} {v : V} (hv : v ∉ W) :
     W ⊔ span K {v} = ⊤ ↔ finrank K (V ⧸ W) = 1 := by

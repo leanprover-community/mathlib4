@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.CompleteLattice.Group
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Metric structure on `α →ᵤ β` and `α →ᵤ[𝔖] β` for finite `𝔖`
 
 When `β` is a (pseudo, extended) metric space it is a uniform space, and therefore we may
@@ -17,7 +20,7 @@ and this induces the existing uniformity. Unless `β` is a bounded space, this w
 metric space (except in the trivial case where `α` is empty).
 
 When `𝔖 : Set (Set α)` is a collection of subsets, we may equip the space of functions with the
-(pseudo, extended) metric `fun f g ↦ ⨆ x ∈ ⋃₀ 𝔖, edist (f x) (g x)`. *However*, this only induces
+(pseudo, extended) metric `fun f g ↦ ⨆ x ∈ ⋃₀ 𝔖, edist (f x) (g x)`. _However_, this only induces
 the pre-existing uniformity on `α →ᵤ[𝔖] β` if `𝔖` is finite, and hence we only have an instance in
 that case. Nevertheless, this still covers the most important case, such as when `𝔖` is a singleton.
 
@@ -272,7 +275,7 @@ lemma lipschitzWith_one_ofFun_toFun' [Finite 𝔗] (h : ⋃₀ 𝔖 ⊆ ⋃₀ �
 
 lemma lipschitzWith_restrict (s : Set α) (hs : s ∈ 𝔖) :
     LipschitzWith 1 (UniformFun.ofFun ∘ s.domRestrict ∘ toFun 𝔖 : (α →ᵤ[𝔖] β) → (s →ᵤ β)) :=
-  UniformFun.lipschitzWith_iff.mpr fun x ↦ lipschitzWith_eval ⟨s, hs, x.2⟩
+  UniformFun.lipschitzWith_iff.mpr fun x ↦ lipschitzWith_eval ⟨s, hs, x.property⟩
 
 lemma isometry_restrict (s : Set α) :
     Isometry (UniformFun.ofFun ∘ s.domRestrict ∘ toFun {s} : (α →ᵤ[{s}] β) → (s →ᵤ β)) := by
@@ -293,9 +296,8 @@ noncomputable instance [BoundedSpace β] : PseudoMetricSpace (α →ᵤ[𝔖] β
       · simp_all [edist_def]
       have : BddAbove (.range fun x : ⋃₀ 𝔖 ↦ dist (toFun 𝔖 f x) (toFun 𝔖 g x)) := by
         use (Metric.ediam (.univ : Set β)).toReal
-        simp +contextual [mem_upperBounds, eq_comm (a := dist _ _), ← edist_dist,
-          ← ENNReal.ofReal_le_iff_le_toReal BoundedSpace.bounded_univ.ediam_ne_top,
-          Metric.edist_le_ediam_of_mem]
+        simp [mem_upperBounds, ← edist_dist, Metric.edist_le_ediam_of_mem,
+          ← ENNReal.ofReal_le_iff_le_toReal BoundedSpace.bounded_univ.ediam_ne_top]
       refine ENNReal.eq_of_forall_le_nnreal_iff fun r ↦ ?_
       simp [edist_def, ciSup_le_iff this]
 

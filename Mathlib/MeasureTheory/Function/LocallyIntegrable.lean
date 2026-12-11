@@ -7,11 +7,14 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally integrable functions
 
-A function is called *locally integrable* (`MeasureTheory.LocallyIntegrable`) if it is integrable
-on a neighborhood of every point. More generally, it is *locally integrable on `s`* if it is
+A function is called _locally integrable_ (`MeasureTheory.LocallyIntegrable`) if it is integrable
+on a neighborhood of every point. More generally, it is _locally integrable on `s`_ if it is
 locally integrable on a neighbourhood within `s` of any point of `s`.
 
 This file contains properties of locally integrable functions, and integrability results
@@ -40,12 +43,12 @@ namespace MeasureTheory
 
 section LocallyIntegrableOn
 
-/-- A function `f : X → E` is *locally integrable on s*, for `s ⊆ X`, if for every `x ∈ s` there is
+/-- A function `f : X → E` is _locally integrable on s_, for `s ⊆ X`, if for every `x ∈ s` there is
 a neighbourhood of `x` within `s` on which `f` is integrable.
 
 Note that this is, in general, strictly weaker than local integrability with respect to
 `μ.restrict s`. For example, `fun (x : ℝ) ↦ 1/x` is locally integrable on `Set.Ioo 0 1` with
-respect to the Lebesgue measure, but it is *not* locally integrable with respect to the
+respect to the Lebesgue measure, but it is _not_ locally integrable with respect to the
 Lebesgue measure restricted to `Set.Ioo 0 1`. -/
 def LocallyIntegrableOn (f : X → ε) (s : Set X) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, x ∈ s → IntegrableAtFilter f (𝓝[s] x) μ
@@ -135,7 +138,7 @@ set `u ∩ s`. -/
 theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopology X]
     (hf : LocallyIntegrableOn f s μ) : ∃ T : Set (Set X), T.Countable ∧
     (∀ u ∈ T, IsOpen u) ∧ (s ⊆ ⋃ u ∈ T, u) ∧ (∀ u ∈ T, IntegrableOn f (u ∩ s) μ) := by
-  have : ∀ x : s, ∃ u, IsOpen u ∧ x.1 ∈ u ∧ IntegrableOn f (u ∩ s) μ := by
+  have : ∀ x : s, ∃ u, IsOpen u ∧ x.val ∈ u ∧ IntegrableOn f (u ∩ s) μ := by
     rintro ⟨x, hx⟩
     rcases hf x hx with ⟨t, ht, h't⟩
     rcases mem_nhdsWithin.1 ht with ⟨u, u_open, x_mem, u_sub⟩
@@ -238,7 +241,7 @@ protected theorem LocallyIntegrableOn.smul {𝕜 : Type*} [NormedField 𝕜] [No
 
 end LocallyIntegrableOn
 
-/-- A function `f : X → ε` is *locally integrable* if it is integrable on a neighborhood of every
+/-- A function `f : X → ε` is _locally integrable_ if it is integrable on a neighborhood of every
 point. In particular, it is integrable on all compact sets,
 see `LocallyIntegrable.integrableOn_isCompact`. -/
 def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
@@ -246,8 +249,8 @@ def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
 
 theorem locallyIntegrable_comap (hs : MeasurableSet s) :
     LocallyIntegrable (fun x : s ↦ f x) (μ.comap Subtype.val) ↔ LocallyIntegrableOn f s μ := by
-  simp_rw [LocallyIntegrableOn, Subtype.forall', ← map_nhds_subtype_val]
-  exact forall_congr' fun _ ↦ (MeasurableEmbedding.subtype_coe hs).integrableAtFilter_iff_comap.symm
+  simp_rw [LocallyIntegrableOn, Subtype.forall', ← map_nhds_subtypeVal]
+  exact forall_congr' fun _ ↦ (MeasurableEmbedding.subtypeVal hs).integrableAtFilter_iff_comap.symm
 
 theorem locallyIntegrableOn_univ : LocallyIntegrableOn f univ μ ↔ LocallyIntegrable f μ := by
   simp only [LocallyIntegrableOn, nhdsWithin_univ, mem_univ, true_imp_iff]; rfl

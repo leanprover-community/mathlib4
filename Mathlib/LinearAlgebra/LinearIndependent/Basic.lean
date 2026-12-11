@@ -6,9 +6,13 @@ Authors: Johannes Hölzl, Mario Carneiro, Alexander Bentkamp, Anne Baanen
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.Regular.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.Logic.Equiv.Fin.Rotate
+
+import Mathlib.Algebra.Regular.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Linear independence
@@ -54,7 +58,6 @@ variable {M : Type*} {M' : Type*}
 
 section Semiring
 
-
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
@@ -62,13 +65,15 @@ variable (R) (v)
 
 variable {R v}
 
-/-- A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
+/--
+A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
 independent over a subring `R` of `K`.
 
 See also `LinearIndependent.restrict_scalars'` for a version with more convenient typeclass
 assumptions.
 
-TODO : `LinearIndepOn` version. -/
+TODO : `LinearIndepOn` version.
+-/
 theorem LinearIndependent.restrict_scalars [Semiring K] [SMulWithZero R K] [Module K M]
     [IsScalarTower R K M] (hinj : Injective fun r : R ↦ r • (1 : K))
     (li : LinearIndependent K v) : LinearIndependent R v := by
@@ -161,7 +166,7 @@ theorem linearIndepOn_congr {w : ι → M} (h : EqOn v w s) :
   rw [LinearIndepOn, LinearIndepOn]
   convert Iff.rfl using 2
   ext x
-  exact h.symm x.2
+  exact h.symm x.property
 
 theorem LinearIndepOn.congr {w : ι → M} (hli : LinearIndepOn R v s) (h : EqOn v w s) :
     LinearIndepOn R w s :=
@@ -315,7 +320,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem eq_of_linearIndepOn_id_of_span_subtype [Nontrivial R] {s t : Set M}
     (hs : LinearIndepOn R id s) (h : t ⊆ s) (hst : s ⊆ span R t) : s = t := by
   let f : t ↪ s :=
-    ⟨fun x => ⟨x.1, h x.2⟩, fun a b hab => Subtype.coe_injective (Subtype.mk.inj hab)⟩
+    ⟨fun x => ⟨x.val, h x.property⟩, fun a b hab => Subtype.coe_injective (Subtype.mk.inj hab)⟩
   have h_surj : Surjective f := by
     apply surjective_of_linearIndependent_of_span hs f _
     convert hst <;> simp [f, comp_def]
@@ -420,7 +425,6 @@ theorem LinearIndependent.finSnoc' {m : ℕ} (v : Fin m → M) (x : M) (hli : Li
 end Module
 
 /-! ### Properties which require `Ring R` -/
-
 
 section Module
 

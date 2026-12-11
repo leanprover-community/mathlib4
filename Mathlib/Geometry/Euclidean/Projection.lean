@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Geometry.Euclidean.PerpBisector
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Orthogonal projection in affine spaces
@@ -19,7 +23,6 @@ and reflection of a point in an affine subspace.
 
 * `EuclideanGeometry.orthogonalProjection` is the orthogonal
   projection of a point onto an affine subspace.
-
 * `EuclideanGeometry.reflection` is the reflection of a point in an
   affine subspace.
 -/
@@ -68,10 +71,12 @@ theorem orthogonalProjection_apply_mem (s : AffineSubspace 𝕜 P) [Nonempty s]
     Submodule.starProjection_eq_self_iff]
   exact s.vsub_mem_direction (SetLike.coe_mem _) hx
 
-/-- Since both instance arguments are propositions, allow `simp` to rewrite them
+/--
+Since both instance arguments are propositions, allow `simp` to rewrite them
 alongside the `s` argument.
 
-Note that without the coercion to `P`, the LHS and RHS would have different types. -/
+Note that without the coercion to `P`, the LHS and RHS would have different types.
+-/
 @[congr]
 theorem orthogonalProjection_congr {s₁ s₂ : AffineSubspace 𝕜 P} {p₁ p₂ : P}
     [Nonempty s₁] [s₁.direction.HasOrthogonalProjection]
@@ -99,7 +104,7 @@ theorem orthogonalProjection_contLinear {s : AffineSubspace 𝕜 P} [Nonempty s]
 /-- The `orthogonalProjection` lies in the given subspace. -/
 theorem orthogonalProjection_mem {s : AffineSubspace 𝕜 P} [Nonempty s]
     [s.direction.HasOrthogonalProjection] (p : P) : ↑(orthogonalProjection s p) ∈ s :=
-  (orthogonalProjection s p).2
+  (orthogonalProjection s p).property
 
 /-- The `orthogonalProjection` lies in the orthogonal subspace. -/
 theorem orthogonalProjection_mem_orthogonal (s : AffineSubspace 𝕜 P) [Nonempty s]
@@ -129,14 +134,14 @@ given subspace. -/
 theorem orthogonalProjection_vsub_mem_direction {s : AffineSubspace 𝕜 P} [Nonempty s]
     [s.direction.HasOrthogonalProjection] {p₁ : P} (p₂ : P) (hp₁ : p₁ ∈ s) :
     ↑(orthogonalProjection s p₂ -ᵥ ⟨p₁, hp₁⟩ : s.direction) ∈ s.direction :=
-  (orthogonalProjection s p₂ -ᵥ ⟨p₁, hp₁⟩ : s.direction).2
+  (orthogonalProjection s p₂ -ᵥ ⟨p₁, hp₁⟩ : s.direction).property
 
 /-- Subtracting the `orthogonalProjection` from a point in the given
 subspace produces a result in the direction of the given subspace. -/
 theorem vsub_orthogonalProjection_mem_direction {s : AffineSubspace 𝕜 P} [Nonempty s]
     [s.direction.HasOrthogonalProjection] {p₁ : P} (p₂ : P) (hp₁ : p₁ ∈ s) :
     ↑((⟨p₁, hp₁⟩ : s) -ᵥ orthogonalProjection s p₂ : s.direction) ∈ s.direction :=
-  ((⟨p₁, hp₁⟩ : s) -ᵥ orthogonalProjection s p₂ : s.direction).2
+  ((⟨p₁, hp₁⟩ : s) -ᵥ orthogonalProjection s p₂ : s.direction).property
 
 /-- A point equals its orthogonal projection if and only if it lies in
 the subspace. -/
@@ -155,7 +160,7 @@ theorem orthogonalProjection_mem_subspace_eq_self {s : AffineSubspace 𝕜 P} [N
     [s.direction.HasOrthogonalProjection] (p : s) : orthogonalProjection s p = p := by
   ext
   rw [orthogonalProjection_eq_self_iff]
-  exact p.2
+  exact p.property
 
 /-- Orthogonal projection is idempotent. -/
 theorem orthogonalProjection_orthogonalProjection (s : AffineSubspace 𝕜 P) [Nonempty s]
@@ -349,7 +354,7 @@ the version with the orthogonal projection gives access to more lemmas about ort
 projections that may be useful). -/
 lemma dist_orthogonalProjection_eq_infNndist (s : AffineSubspace 𝕜 P) [Nonempty s]
     [s.direction.HasOrthogonalProjection] (p : P) :
-    nndist p (orthogonalProjection s p) = Metric.infNndist p s := by
+    nnDist p (orthogonalProjection s p) = Metric.infNndist p s := by
   rw [← NNReal.coe_inj]
   simp [dist_orthogonalProjection_eq_infDist]
 

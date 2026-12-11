@@ -12,6 +12,9 @@ public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Order.Interval.Finset.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sorting tuples by their values
 
@@ -32,7 +35,6 @@ This file provides an API for doing so, with the sorted `n`-tuple given by
 
 @[expose] public section
 
-
 namespace Tuple
 
 variable {n : ℕ}
@@ -47,7 +49,7 @@ def graph (f : Fin n → α) : Finset (α ×ₗ Fin n) :=
 /-- Given `p : α ×ₗ (Fin n) := (f i, i)` with `p ∈ graph f`,
 `graph.proj p` is defined to be `f i`.
 -/
-def graph.proj {f : Fin n → α} : graph f → α := fun p => p.1.1
+def graph.proj {f : Fin n → α} : graph f → α := fun p => p.val.1
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
@@ -64,7 +66,7 @@ set_option backward.isDefEq.respectTransparency false in
 mapping `i` to `(f i, i)`. -/
 def graphEquiv₁ (f : Fin n → α) : Fin n ≃ graph f where
   toFun i := ⟨(f i, i), by simp [graph]⟩
-  invFun p := p.1.2
+  invFun p := p.val.2
   left_inv i := by simp
   right_inv := fun ⟨⟨x, i⟩, h⟩ => by
     simpa [graph, eq_comm, eqComm] using h
@@ -102,7 +104,7 @@ theorem monotone_sort (f : Fin n → α) : Monotone (f ∘ sort f) := by
 outputs of `f`, so that `f ∘ sortDesc f` is decreasing.
 
 Unlike `sort f ∘ Fin.revPerm`, which also arranges `f` in decreasing order, `sortDesc f` is a
-*stable* sort: among indices with equal `f`-value it keeps their original order
+_stable_ sort: among indices with equal `f`-value it keeps their original order
 (`isStable_sortDesc`), whereas `sort f ∘ Fin.revPerm` reverses it and so is stable only when `f`
 is injective (`isStable_sort_comp_rev_iff`), in which case the two coincide
 (`sort_comp_rev_eq_sortDesc_of_injective`). -/
@@ -285,7 +287,7 @@ theorem isStable_iff {α γ : Type*} [LinearOrder α] (f : α → γ) (σ : Equi
     exact (h hfij).mpr
 
 /-- `sort f ∘ Fin.rev` is a stable sort exactly when `f` is injective: on tied values it orders
-them by *decreasing* index, the opposite of the stable `sortDesc f`. -/
+them by _decreasing_ index, the opposite of the stable `sortDesc f`. -/
 theorem isStable_sort_comp_rev_iff :
     IsStable f (sort f ∘ Fin.rev) ↔ Function.Injective f := by
   refine ⟨fun hσ => ?_, fun inj => ?_⟩

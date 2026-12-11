@@ -8,12 +8,14 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of bimodule objects over a pair of monoid objects.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

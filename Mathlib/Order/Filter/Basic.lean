@@ -10,17 +10,21 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of filters on sets
 
-A *filter* on a type `α` is a collection of sets of `α` which contains the whole `α`,
+A _filter_ on a type `α` is a collection of sets of `α` which contains the whole `α`,
 is upwards-closed, and is stable under intersection. They are mostly used to
 abstract two related kinds of ideas:
-* *limits*, including finite or infinite limits of sequences, finite or infinite limits of functions
+
+* _limits_, including finite or infinite limits of sequences, finite or infinite limits of functions
   at a point or at infinity, etc...
-* *things happening eventually*, including things happening for large enough `n : ℕ`, or near enough
+* _things happening eventually_, including things happening for large enough `n : ℕ`, or near enough
   a point `x`, or for close enough pairs of points, or things happening almost everywhere in the
-  sense of measure theory. Dually, filters can also express the idea of *things happening often*:
+  sense of measure theory. Dually, filters can also express the idea of _things happening often_:
   for arbitrarily large `n`, or at a point in any neighborhood of given a point etc...
 
 ## Main definitions
@@ -34,6 +38,7 @@ We also prove `Filter` is a monadic functor, with a push-forward operation
 order on filters.
 
 The examples of filters appearing in the description of the two motivating ideas are:
+
 * `(Filter.atTop : Filter ℕ)` : made of sets of `ℕ` containing `{n | n ≥ N}` for some `N`
 * `𝓝 x` : made of neighborhoods of `x` in a topological space (defined in topology.basic)
 * `𝓤 X` : made of entourages of a uniform space (those space are generalizations of metric spaces
@@ -55,10 +60,10 @@ rather late in this file in order to immediately relate them to the lattice stru
 
 ## References
 
-*  [N. Bourbaki, *General Topology*][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`, which
-we do *not* require. This gives `Filter X` better formal properties, in particular a bottom element
+we do _not_ require. This gives `Filter X` better formal properties, in particular a bottom element
 `⊥` for its lattice structure, at the cost of including the assumption
 `[NeBot f]` in a number of lemmas and definitions.
 -/
@@ -143,7 +148,6 @@ theorem exists_mem_and_iff {P : Set α → Prop} {Q : Set α → Prop} (hP : Ant
     exact ⟨⟨u, huf, hPu⟩, u, huf, hQu⟩
 
 end Filter
-
 
 namespace Filter
 
@@ -267,7 +271,7 @@ theorem not_neBot {f : Filter α} : ¬f.NeBot ↔ f = ⊥ := neBot_iff.not_left
 
 @[gcongr]
 theorem NeBot.mono {f g : Filter α} (hf : NeBot f) (hg : f ≤ g) : NeBot g :=
-  ⟨ne_bot_of_le_ne_bot hf.1 hg⟩
+  ⟨ne_bot_of_le_ne_bot hf.ne' hg⟩
 
 theorem neBot_of_le {f g : Filter α} [hf : NeBot f] (hg : f ≤ g) : NeBot g :=
   hf.mono hg
@@ -400,7 +404,7 @@ theorem empty_mem_iff_bot {f : Filter α} : ∅ ∈ f ↔ f = ⊥ :=
   ⟨fun h => bot_unique fun s _ => mem_of_superset h (empty_subset s), fun h => h.symm ▸ mem_bot⟩
 
 theorem nonempty_of_mem {f : Filter α} [hf : NeBot f] {s : Set α} (hs : s ∈ f) : s.Nonempty :=
-  s.eq_empty_or_nonempty.elim (fun h => absurd hs (h.symm ▸ mt empty_mem_iff_bot.mp hf.1)) id
+  s.eq_empty_or_nonempty.elim (fun h => absurd hs (h.symm ▸ mt empty_mem_iff_bot.mp hf.ne')) id
 
 theorem NeBot.nonempty_of_mem {f : Filter α} (hf : NeBot f) {s : Set α} (hs : s ∈ f) : s.Nonempty :=
   @Filter.nonempty_of_mem α f hf s hs
@@ -515,7 +519,6 @@ theorem sup_join {f₁ f₂ : Filter (Filter α)} : join f₁ ⊔ join f₂ = jo
 theorem iSup_join {ι : Sort w} {f : ι → Filter (Filter α)} : ⨆ x, join (f x) = join (⨆ x, f x) :=
   Filter.ext fun x => by simp only [mem_iSup, mem_join]
 
-
 /-- The dual version does not hold! `Filter α` is not a `CompleteDistribLattice`. -/
 instance instCoframe : Coframe (Filter α) where
   sdiff_le_iff a b c :=
@@ -592,7 +595,7 @@ theorem principal_eq_bot_iff {s : Set α} : 𝓟 s = ⊥ ↔ s = ∅ :=
 
 @[simp]
 theorem principal_neBot_iff {s : Set α} : NeBot (𝓟 s) ↔ s.Nonempty :=
-  neBot_iff.trans <| (not_congr principal_eq_bot_iff).trans nonempty_iff_ne_empty.symm
+  neBot_iff.trans <| (not_congr principal_eq_bot_iff).trans ne_empty_iff_nonempty
 
 alias ⟨_, _root_.Set.Nonempty.principal_neBot⟩ := principal_neBot_iff
 
@@ -646,6 +649,7 @@ protected theorem ext' {f₁ f₂ : Filter α}
     (h : ∀ p : α → Prop, (∀ᶠ x in f₁, p x) ↔ ∀ᶠ x in f₂, p x) : f₁ = f₂ :=
   Filter.ext <| Set.ofPred_bijective.surjective.forall.mpr h
 
+@[gcongr]
 theorem Eventually.filter_mono {f₁ f₂ : Filter α} (h : f₁ ≤ f₂) {p : α → Prop}
     (hp : ∀ᶠ x in f₂, p x) : ∀ᶠ x in f₁, p x :=
   h hp
@@ -788,6 +792,7 @@ lemma frequently_congr {p q : α → Prop} {f : Filter α} (h : ∀ᶠ x in f, p
     (∃ᶠ x in f, p x) ↔ ∃ᶠ x in f, q x :=
   ⟨fun h' ↦ h'.mp (h.mono fun _ ↦ Iff.mp), fun h' ↦ h'.mp (h.mono fun _ ↦ Iff.mpr)⟩
 
+@[gcongr]
 theorem Frequently.filter_mono {p : α → Prop} {f g : Filter α} (h : ∃ᶠ x in f, p x) (hle : f ≤ g) :
     ∃ᶠ x in g, p x :=
   mt (fun h' => h'.filter_mono hle) h
@@ -981,6 +986,7 @@ theorem eventuallyEq_iff_exists_mem {l : Filter α} {f g : α → β} :
     f =ᶠ[l] g ↔ ∃ s ∈ l, EqOn f g s :=
   eventually_iff_exists_mem
 
+@[gcongr]
 theorem EventuallyEq.filter_mono {l l' : Filter α} {f g : α → β} (h₁ : f =ᶠ[l] g) (h₂ : l' ≤ l) :
     f =ᶠ[l'] g :=
   h₂ h₁
@@ -1190,6 +1196,10 @@ theorem eventuallyEq_iff_all_subsets {f g : α → β} {l : Filter α} :
 section LE
 
 variable [LE β] {l : Filter α}
+
+@[to_dual self, gcongr]
+theorem EventuallyLE.filter_mono {l' : Filter α} (hl : l' ≤ l) (h : f ≤ᶠ[l] g) : f ≤ᶠ[l'] g :=
+  Eventually.filter_mono hl h
 
 @[to_dual self (reorder := f g, f' g', hf hg)]
 theorem EventuallyLE.congr {f f' g g' : α → β} (H : f ≤ᶠ[l] g) (hf : f =ᶠ[l] f') (hg : g =ᶠ[l] g') :

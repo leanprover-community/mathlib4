@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The dominated convergence theorem
 
@@ -16,17 +19,18 @@ This file collects various results related to the Lebesgue dominated convergence
 for the Bochner integral.
 
 ## Main results
-- `MeasureTheory.tendsto_integral_of_dominated_convergence`:
+
+* `MeasureTheory.tendsto_integral_of_dominated_convergence`:
   the Lebesgue dominated convergence theorem for the Bochner integral
-- `MeasureTheory.hasSum_integral_of_dominated_convergence`:
+* `MeasureTheory.hasSum_integral_of_dominated_convergence`:
   the Lebesgue dominated convergence theorem for series
-- `MeasureTheory.integral_tsum`, `MeasureTheory.integral_tsum_of_summable_integral_norm`:
+* `MeasureTheory.integral_tsum`, `MeasureTheory.integral_tsum_of_summable_integral_norm`:
   the integral and `tsum`s commute, if the norms of the functions form a summable series
-- `intervalIntegral.hasSum_integral_of_dominated_convergence`: the Lebesgue dominated convergence
+* `intervalIntegral.hasSum_integral_of_dominated_convergence`: the Lebesgue dominated convergence
   theorem for parametric interval integrals
-- `intervalIntegral.continuous_of_dominated_interval`: continuity of the interval integral
+* `intervalIntegral.continuous_of_dominated_interval`: continuity of the interval integral
   w.r.t. a parameter
-- `intervalIntegral.continuous_primitive` and friends: primitives of interval integrable
+* `intervalIntegral.continuous_primitive` and friends: primitives of interval integrable
   measurable functions are continuous
 -/
 
@@ -246,9 +250,7 @@ theorem hasSum_intervalIntegral_of_summable_norm [Countable ι] {f : ι → C(�
   · exact intervalIntegrable_const
   · refine ae_of_all _ fun x hx => Summable.hasSum ?_
     let x : (⟨uIcc a b, isCompact_uIcc⟩ : Compacts ℝ) := ⟨x, ⟨hx.1.le, hx.2⟩⟩
-    have := hf_sum.of_norm
-    simpa only [Compacts.coe_mk, ContinuousMap.restrict_apply]
-      using ContinuousMap.summable_apply this x
+    exact summable_apply hf_sum.of_norm x
 
 theorem tsum_intervalIntegral_eq_of_summable_norm [Countable ι] {f : ι → C(ℝ, E)}
     (hf_sum : Summable fun i : ι => ‖(f i).restrict (⟨uIcc a b, isCompact_uIcc⟩ : Compacts ℝ)‖) :

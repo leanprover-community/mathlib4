@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.FiniteSupport.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unique factorization and multiplicity
 
@@ -19,10 +22,8 @@ import Mathlib.Algebra.FiniteSupport.Basic
 * `UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors`: The multiplicity of an
   irreducible factor of a nonzero element is exactly the number of times the normalized factor
   occurs in the `normalizedFactors`.
-
 * `UniqueFactorizationMonoid.dvd_iff_multiplicity_le`: A nonzero element divides a nonzero element
   iff its multiplicity at every prime is at most that of the other.
-
 * `UniqueFactorizationMonoid.associated_iff_multiplicity_eq`: Two nonzero elements are associated
   iff they have the same multiplicity at every prime.
 -/
@@ -31,35 +32,71 @@ public section
 
 assert_not_exists Field
 
-variable {α : Type*}
-
 local infixl:50 " ~ᵤ " => Associated
 
-theorem WfDvdMonoid.max_power_factor' [CommMonoidWithZero α] [WfDvdMonoid α] {a₀ x : α}
-    (h : a₀ ≠ 0) (hx : ¬IsUnit x) : ∃ (n : ℕ) (a : α), ¬x ∣ a ∧ a₀ = x ^ n * a := by
+section
+
+variable {α ι : Type*}
+
+variable [CommMonoidWithZero α] [WfDvdMonoid α]
+
+theorem WfDvdMonoid.max_power_factor' {a₀ x : α} (h : a₀ ≠ 0) (hx : ¬IsUnit x) :
+    ∃ (n : ℕ) (a : α), ¬x ∣ a ∧ a₀ = x ^ n * a := by
   obtain ⟨a, ⟨n, rfl⟩, hm⟩ := wellFounded_dvdNotUnit.has_min
     {a | ∃ n, x ^ n * a = a₀} ⟨a₀, 0, by rw [pow_zero, one_mul]⟩
   refine ⟨n, a, ?_, rfl⟩; rintro ⟨d, rfl⟩
   exact hm d ⟨n + 1, by rw [pow_succ, mul_assoc]⟩
     ⟨(right_ne_zero_of_mul <| right_ne_zero_of_mul h), x, hx, mul_comm _ _⟩
 
-theorem WfDvdMonoid.max_power_factor [CommMonoidWithZero α] [WfDvdMonoid α] {a₀ x : α}
-    (h : a₀ ≠ 0) (hx : Irreducible x) : ∃ (n : ℕ) (a : α), ¬x ∣ a ∧ a₀ = x ^ n * a :=
+theorem WfDvdMonoid.max_power_factor {a₀ x : α} (h : a₀ ≠ 0) (hx : Irreducible x) :
+    ∃ (n : ℕ) (a : α), ¬x ∣ a ∧ a₀ = x ^ n * a :=
   max_power_factor' h hx.not_isUnit
 
-theorem FiniteMultiplicity.of_not_isUnit [CommMonoidWithZero α] [IsCancelMulZero α] [WfDvdMonoid α]
-    {a b : α} (ha : ¬IsUnit a) (hb : b ≠ 0) : FiniteMultiplicity a b := by
+variable [IsCancelMulZero α]
+
+theorem FiniteMultiplicity.of_not_isUnit {a b : α} (ha : ¬IsUnit a) (hb : b ≠ 0) :
+    FiniteMultiplicity a b := by
   obtain ⟨n, c, ndvd, rfl⟩ := WfDvdMonoid.max_power_factor' hb ha
   exact ⟨n, by rwa [pow_succ, mul_dvd_mul_iff_left (left_ne_zero_of_mul hb)]⟩
 
-theorem FiniteMultiplicity.of_prime_left [CommMonoidWithZero α] [IsCancelMulZero α] [WfDvdMonoid α]
-    {a b : α} (ha : Prime a) (hb : b ≠ 0) : FiniteMultiplicity a b :=
+theorem FiniteMultiplicity.of_prime_left {a b : α} (ha : Prime a) (hb : b ≠ 0) :
+    FiniteMultiplicity a b :=
   .of_not_isUnit ha.not_isUnit hb
 
 /-- An element of a `WfDvdMonoid` has finite multiplicity at a prime iff it is nonzero. -/
-theorem Prime.finiteMultiplicity_iff_ne_zero [CommMonoidWithZero α] [IsCancelMulZero α]
-    [WfDvdMonoid α] {a p : α} (hp : Prime p) : FiniteMultiplicity p a ↔ a ≠ 0 :=
+theorem Prime.finiteMultiplicity_iff_ne_zero {a p : α} (hp : Prime p) :
+    FiniteMultiplicity p a ↔ a ≠ 0 :=
   ⟨FiniteMultiplicity.ne_zero, .of_prime_left hp⟩
+
+/--
+Given a finitely supported function `f : ι →₀ α` we can factor the biggest
+power of some irreducible `b : α` out of `f`. -/
+theorem WfDvdMonoid.max_power_factor_of_finsupp {b : α} (hbI : Irreducible b) {f : ι →₀ α}
+    (h0 : f ≠ 0) : ∃ (n : ℕ), (∀ i, b ^ n ∣ f i) ∧ ∃ j, ¬b ^ (n + 1) ∣ f j := by
+  have hs : f.support.Nonempty := Finsupp.support_nonempty_iff.mpr h0
+  obtain ⟨j, -, hj⟩ := exists_not_pow_inf'_multiplicity_succ_dvd hs fun i hi ↦
+    .of_not_isUnit hbI.not_isUnit (Finsupp.mem_support_iff.mp hi)
+  refine ⟨f.support.inf' hs fun i ↦ multiplicity b (f i), fun i ↦ ?_, j, hj⟩
+  by_cases hi : i ∈ f.support
+  · exact pow_inf'_multiplicity_dvd b hs f hi
+  · exact (Finsupp.notMem_support_iff.mp hi) ▸ dvd_zero _
+
+/--
+Given a finitely supported function `f : ι →₀ α` we can factor the biggest
+power of some irreducible `b : α` out of `f`.
+
+This is a variant of `WfDvdMonoid.max_power_factor_of_finsupp` where the function obtained by
+dividing by `b ^ n` is explicit.
+-/
+theorem WfDvdMonoid.max_power_factor_of_finsupp' {b : α} (hbI : Irreducible b) {f : ι →₀ α}
+    (h0 : f ≠ 0) : ∃ (n : ℕ) (f' : ι →₀ α), f'.support = f.support ∧
+      (∀ i, f i = b ^ n * f' i) ∧ ∃ j, ¬b ∣ f' j := by
+  obtain ⟨n, h1, j, hj⟩ := max_power_factor_of_finsupp hbI h0
+  choose! f' hf using h1
+  let F : ι →₀ α := ⟨f.support, f', by aesop⟩
+  refine ⟨n, F, rfl, ?_, j, ?_⟩ <;> aesop (add norm [Finsupp.ext_iff, pow_succ, dvd_def, mul_assoc])
+
+end
 
 namespace UniqueFactorizationMonoid
 
@@ -93,7 +130,8 @@ theorem le_emultiplicity_iff_replicate_le_normalizedFactors {a b : R} {n : ℕ} 
 
 variable [DecidableEq R]
 
-/-- The multiplicity of an irreducible factor of a nonzero element is exactly the number of times
+/--
+The multiplicity of an irreducible factor of a nonzero element is exactly the number of times
 the normalized factor occurs in the `normalizedFactors`.
 
 For a version using `multiplicity`, see `multiplicity_eq_count_normalizedFactors`.
@@ -110,10 +148,12 @@ theorem emultiplicity_eq_count_normalizedFactors {a b : R} (ha : Irreducible a) 
     simp
   rw [le_emultiplicity_iff_replicate_le_normalizedFactors ha hb, ← le_count_iff_replicate_le]
 
-/-- The multiplicity of an irreducible factor of a nonzero element is exactly the number of times
+/--
+The multiplicity of an irreducible factor of a nonzero element is exactly the number of times
 the normalized factor occurs in the `normalizedFactors`.
 
-For a version using `emultiplicity`, see `emultiplicity_eq_count_normalizedFactors`. -/
+For a version using `emultiplicity`, see `emultiplicity_eq_count_normalizedFactors`.
+-/
 theorem multiplicity_eq_count_normalizedFactors {a b : R} (ha : Irreducible a) :
     multiplicity a b = (normalizedFactors b).count (normalize a) := by
   rcases eq_or_ne b 0 with rfl | hb
@@ -122,7 +162,8 @@ theorem multiplicity_eq_count_normalizedFactors {a b : R} (ha : Irreducible a) :
   rwa [(finiteMultiplicity_of_emultiplicity_eq_natCast this).emultiplicity_eq_multiplicity,
     ENat.natCast_inj] at this
 
-/-- The number of times an irreducible factor `p` appears in `normalizedFactors x` is defined by
+/--
+The number of times an irreducible factor `p` appears in `normalizedFactors x` is defined by
 the number of times it divides `x`.
 
 See also `multiplicity_eq_count_normalizedFactors` if `n` is given by `multiplicity p x`.
@@ -137,7 +178,8 @@ theorem count_normalizedFactors_eq {p x : R} (hp : Irreducible p) (hnorm : norma
   · exact hnorm.symm
   exact (emultiplicity_eq_coe.mpr ⟨hle, hlt⟩).symm
 
-/-- The number of times an irreducible factor `p` appears in `normalizedFactors x` is defined by
+/--
+The number of times an irreducible factor `p` appears in `normalizedFactors x` is defined by
 the number of times it divides `x`. This is a slightly more general version of
 `UniqueFactorizationMonoid.count_normalizedFactors_eq` that allows `p = 0`.
 

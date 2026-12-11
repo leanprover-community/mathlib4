@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Indexed product measures
 
@@ -26,7 +29,7 @@ To apply Fubini's theorem or Tonelli's theorem along some subset, we recommend u
 construction `MeasureTheory.lmarginal` and (todo) `MeasureTheory.marginal`. This allows you to
 apply these theorems without any bookkeeping with measurable equivalences.
 
-## Implementation Notes
+## Implementation notes
 
 We define `MeasureTheory.OuterMeasure.pi`, the product of finitely many outer measures, as the
 maximal outer measure `n` with the property that `n (pi univ s) ≤ ∏ i, m i (s i)`,
@@ -35,6 +38,7 @@ where `pi univ s` is the product of the sets `{s i | i : ι}`.
 We then show that this induces a product of measures, called `MeasureTheory.Measure.pi`.
 For a collection of σ-finite measures `μ` and a collection of measurable sets `s` we show that
 `Measure.pi μ (pi univ s) = ∏ i, m i (s i)`. To do this, we follow the following steps:
+
 * We know that there is some ordering on `ι`, given by an element of `[Countable ι]`.
 * Using this, we have an equivalence `MeasurableEquiv.piMeasurableEquivTProd` between
   `∀ i, α i` and an iterated product of `α i`, called `List.tprod α l` for some list `l`.
@@ -707,7 +711,6 @@ between `Fin 2 → α` and `α × α`) preserve measure or volume. These lemmas 
 measures of corresponding sets (images or preimages) have equal measures and functions `f ∘ e` and
 `f` have equal integrals, see lemmas in the `MeasureTheory.measurePreserving` prefix.
 -/
-
 
 section MeasurePreserving
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of domains as subalgebras of the fraction field.
 
@@ -16,7 +19,6 @@ as a subalgebra of the field `K` over `A`.
 -/
 
 @[expose] public section
-
 
 namespace Localization
 
@@ -29,7 +31,7 @@ section CommRing
 variable [CommRing K] [Algebra A K] [IsFractionRing A K]
 
 theorem map_isUnit_of_le (hS : S ≤ A⁰) (s : S) : IsUnit (algebraMap A K s) := by
-  apply IsLocalization.map_units K (⟨s.1, hS s.2⟩ : A⁰)
+  apply IsLocalization.map_units K (⟨s.val, hS s.property⟩ : A⁰)
 
 /-- The canonical map from a localization of `A` at `S` to the fraction ring
   of `A`, given that `S ≤ A⁰`. -/
@@ -50,7 +52,7 @@ theorem mem_range_mapToFractionRing_iff (B : Type*) [CommRing B] [Algebra A B] [
   ⟨by
     rintro ⟨x, rfl⟩
     obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
-    use a, s, s.2
+    use a, s, s.property
     apply IsLocalization.lift_mk', by
     rintro ⟨a, s, hs, rfl⟩
     use IsLocalization.mk' _ a ⟨s, hs⟩
@@ -69,7 +71,8 @@ instance isFractionRing_range_mapToFractionRing (B : Type*) [CommRing B] [Algebr
     [IsLocalization S B] (hS : S ≤ A⁰) : IsFractionRing (mapToFractionRing K S B hS).range K :=
   IsFractionRing.isFractionRing_of_isLocalization S _ _ hS
 
-/-- Given a commutative ring `A` with fraction ring `K`, and a submonoid `S` of `A` which
+/--
+Given a commutative ring `A` with fraction ring `K`, and a submonoid `S` of `A` which
 contains no zero divisor, this is the localization of `A` at `S`, considered as
 a subalgebra of `K` over `A`.
 
@@ -113,7 +116,8 @@ theorem mem_range_mapToFractionRing_iff_ofField (B : Type*) [CommRing B] [Algebr
   rw [Units.val_inv_eq_inv_val]
   rfl
 
-/-- Given a domain `A` with fraction field `K`, and a submonoid `S` of `A` which
+/--
+Given a domain `A` with fraction field `K`, and a submonoid `S` of `A` which
 contains no zero divisor, this is the localization of `A` at `S`, considered as
 a subalgebra of `K` over `A`.
 

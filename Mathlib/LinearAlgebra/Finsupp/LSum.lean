@@ -78,7 +78,7 @@ instance _root_.LinearMap.CompatibleSMul.finsupp_dom [SMulZeroClass R M] [Distri
 
 instance _root_.LinearMap.CompatibleSMul.finsupp_cod [SMul R M] [SMulZeroClass R N]
     [LinearMap.CompatibleSMul M N R S] : LinearMap.CompatibleSMul M (ι →₀ N) R S where
-  map_smul f r m := by ext i; apply ((lapply i).comp f).map_smul_of_tower
+  map_smul f r m := by ext i; apply ((FunLike.evalLinearMap S (ι →₀ N) i).comp f).map_smul_of_tower
 
 end CompatibleSMul
 
@@ -174,10 +174,12 @@ theorem llift_symm_apply (f : (X →₀ R) →ₗ[R] M) (x : X) :
 
 end
 
-/-- An equivalence of domains induces a linear equivalence of finitely supported functions.
+/--
+An equivalence of domains induces a linear equivalence of finitely supported functions.
 
 This is `Finsupp.domCongr` as a `LinearEquiv`.
-See also `LinearMap.funCongrLeft` for the case of arbitrary functions. -/
+See also `LinearMap.funCongrLeft` for the case of arbitrary functions.
+-/
 protected def domLCongr {α₁ α₂ : Type*} (e : α₁ ≃ α₂) : (α₁ →₀ M) ≃ₗ[R] α₂ →₀ M :=
   (Finsupp.domCongr e : (α₁ →₀ M) ≃+ (α₂ →₀ M)).toLinearEquiv <| by
     simpa only [equivMapDomain_eq_mapDomain, domCongr_apply] using! (lmapDomain M R e).map_smul
@@ -319,14 +321,14 @@ variable [SMulCommClass R S S]
 there is an `R`-linear map from `ι →₀ N` to `S` which maps `{ n_i }` to the sum of `m_i * n_i`.
 This is used in the definition of linearly disjointness. -/
 def mulLeftMap {M : Submodule R S} (N : Submodule R S) {ι : Type*} (m : ι → M) :
-    (ι →₀ N) →ₗ[R] S := Finsupp.lsum R fun i ↦ (m i).1 • N.subtype
+    (ι →₀ N) →ₗ[R] S := Finsupp.lsum R fun i ↦ (m i).val • N.subtype
 
 theorem mulLeftMap_apply {M N : Submodule R S} {ι : Type*} (m : ι → M) (n : ι →₀ N) :
-    mulLeftMap N m n = Finsupp.sum n fun (i : ι) (n : N) ↦ (m i).1 * n.1 := rfl
+    mulLeftMap N m n = Finsupp.sum n fun (i : ι) (n : N) ↦ (m i).val * n.val := rfl
 
 @[simp]
 theorem mulLeftMap_apply_single {M N : Submodule R S} {ι : Type*} (m : ι → M) (i : ι) (n : N) :
-    mulLeftMap N m (Finsupp.single i n) = (m i).1 * n.1 := by
+    mulLeftMap N m (Finsupp.single i n) = (m i).val * n.val := by
   simp [mulLeftMap]
 
 end
@@ -337,19 +339,19 @@ variable [IsScalarTower R S S]
 there is an `R`-linear map from `ι →₀ M` to `S` which maps `{ m_i }` to the sum of `m_i * n_i`.
 This is used in the definition of linearly disjointness. -/
 def mulRightMap (M : Submodule R S) {N : Submodule R S} {ι : Type*} (n : ι → N) :
-    (ι →₀ M) →ₗ[R] S := Finsupp.lsum R fun i ↦ MulOpposite.op (n i).1 • M.subtype
+    (ι →₀ M) →ₗ[R] S := Finsupp.lsum R fun i ↦ MulOpposite.op (n i).val • M.subtype
 
 theorem mulRightMap_apply {M N : Submodule R S} {ι : Type*} (n : ι → N) (m : ι →₀ M) :
-    mulRightMap M n m = Finsupp.sum m fun (i : ι) (m : M) ↦ m.1 * (n i).1 := rfl
+    mulRightMap M n m = Finsupp.sum m fun (i : ι) (m : M) ↦ m.val * (n i).val := rfl
 
 @[simp]
 theorem mulRightMap_apply_single {M N : Submodule R S} {ι : Type*} (n : ι → N) (i : ι) (m : M) :
-    mulRightMap M n (Finsupp.single i m) = m.1 * (n i).1 := by
+    mulRightMap M n (Finsupp.single i m) = m.val * (n i).val := by
   simp [mulRightMap]
 
 theorem mulLeftMap_eq_mulRightMap_of_commute [SMulCommClass R S S]
     {M : Submodule R S} (N : Submodule R S) {ι : Type*} (m : ι → M)
-    (hc : ∀ (i : ι) (n : N), Commute (m i).1 n.1) : mulLeftMap N m = mulRightMap N m := by
+    (hc : ∀ (i : ι) (n : N), Commute (m i).val n.val) : mulLeftMap N m = mulRightMap N m := by
   ext i n; simp [(hc i n).eq]
 
 theorem mulLeftMap_eq_mulRightMap {S : Type*} [CommSemiring S] [Module R S] [SMulCommClass R R S]

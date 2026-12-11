@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of pointwise convergence on continuous linear maps
 
@@ -52,7 +55,7 @@ open Set Topology
 
 variable (σ E F) in
 /-- The space of continuous linear maps equipped with the topology of pointwise convergence,
-sometimes also called the *strong operator topology*. We avoid this terminology since so many other
+sometimes also called the _strong operator topology_. We avoid this terminology since so many other
 things share similar names, and using "pointwise convergence" in the name is more informative.
 
 This topology is also known as the weak⋆-topology in the case that `σ = RingHom.id 𝕜` and `F = 𝕜` -/
@@ -131,7 +134,7 @@ theorem continuous_of_continuous_eval {g : α → E →SLₚₜ[σ] F}
   simp [(PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous_iff, continuous_pi_iff, h]
 
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map for the pointwise
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
 convergence topology. -/
 @[simps! apply]
 def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ[τ] G) →L[𝕜₃] E →SLₚₜ[ρ] G where
@@ -140,7 +143,7 @@ def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ
     {(S : Set F) | Finite S} L (fun S hS ↦ letI : Finite S := hS; Finite.Set.finite_image _ _)
 
 variable (E) in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map for the pointwise
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
 convergence topology. -/
 @[simps! apply]
 def postcomp [ContinuousConstSMul 𝕜₂ F] [ContinuousConstSMul 𝕜₃ G] (L : F →SL[τ] G) :
@@ -164,7 +167,7 @@ def equivWeakDual : (E →Lₚₜ[𝕜] 𝕜) ≃L[𝕜] WeakDual 𝕜 E where
   __ := LinearEquiv.refl 𝕜 (E →L[𝕜] 𝕜)
   continuous_toFun :=
     WeakDual.continuous_of_continuous_eval (fun y ↦ (evalCLM _ 𝕜 y).continuous)
-  continuous_invFun := continuous_of_continuous_eval (WeakBilin.eval_continuous _)
+  continuous_invFun := continuous_of_continuous_eval (WeakDual.continuous_eval continuous_id)
 
 section Pi
 

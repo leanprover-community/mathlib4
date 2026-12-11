@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.RingTheory.SimpleRing.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subalgebras over Commutative Semiring
 
@@ -61,7 +64,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x ∈ Subalgebra.mk (R := R) s h �
 /-- The actual `Subalgebra` obtained from an element of a type satisfying `SubsemiringClass` and
 `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
     Subalgebra R A where
   carrier := s
@@ -268,7 +271,6 @@ section
 
 /-! `Subalgebra`s inherit structure from their `Subsemiring` / `Semiring` coercions. -/
 
-
 instance toSemiring {R A} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
     Semiring S :=
   S.toSubsemiring.toSemiring
@@ -310,6 +312,10 @@ theorem coe_toSubmodule (S : Subalgebra R A) : (toSubmodule S : Set A) = S := rf
 theorem toSubmodule_injective : Function.Injective (toSubmodule : Subalgebra R A → Submodule R A) :=
   fun _S₁ _S₂ h => SetLike.ext (SetLike.ext_iff.mp h :)
 
+-- Not `@[simp]` since `simp` can prove it via `EmbeddingLike.apply_eq_iff_eq`.
+theorem toSubmodule_inj {S U : Subalgebra R A} : toSubmodule S = toSubmodule U ↔ S = U :=
+  toSubmodule_injective.eq_iff
+
 section
 
 /-! `Subalgebra`s inherit structure from their `Submodule` coercions. -/
@@ -317,7 +323,8 @@ section
 instance [Semiring R'] [SMul R' R] [Module R' A] [IsScalarTower R' R A] : IsScalarTower R' R S :=
   inferInstance
 
-/-- More general form of `Subalgebra.algebra`.
+/--
+More general form of `Subalgebra.algebra`.
 
 This instance should have low priority since it is slow to fail:
 before failing, it will cause a search through all `SMul R' R` instances,
@@ -358,7 +365,6 @@ protected theorem coe_neg {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algeb
 protected theorem coe_sub {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
     {S : Subalgebra R A} (x y : S) : (↑(x - y) : A) = ↑x - ↑y := rfl
 
-@[simp, norm_cast]
 theorem coe_smul [SMul R' R] [SMul R' A] [IsScalarTower R' R A] (r : R') (x : S) :
     (↑(r • x) : A) = r • (x : A) := rfl
 
@@ -545,9 +551,12 @@ variable (φ : A →ₐ[R] B)
 protected def range (φ : A →ₐ[R] B) : Subalgebra R B :=
   { φ.toRingHom.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
 
-@[simp]
 theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x = y :=
   RingHom.mem_rangeS
+
+@[simp]
+theorem mem_range' (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →ₐ[R] B) (x : A) : φ x ∈ φ.range :=
   φ.mem_range.2 ⟨x, rfl⟩
@@ -576,9 +585,11 @@ theorem injective_codRestrict (f : A →ₐ[R] B) (S : Subalgebra R B) (hf : ∀
     Function.Injective (f.codRestrict S hf) ↔ Function.Injective f :=
   ⟨fun H _x _y hxy => H <| Subtype.ext hxy, fun H _x _y hxy => H congr($(hxy).val)⟩
 
-/-- Restrict the codomain of an `AlgHom` `f` to `f.range`.
+/--
+Restrict the codomain of an `AlgHom` `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict (f : A →ₐ[R] B) : A →ₐ[R] f.range :=
   f.codRestrict f.range f.mem_range_self
 
@@ -590,9 +601,11 @@ theorem rangeRestrict_surjective (f : A →ₐ[R] B) : Function.Surjective (f.ra
     let ⟨x, hx⟩ := hy
     ⟨x, SetCoe.ext hx⟩
 
-/-- The range of a morphism of algebras is a fintype, if the domain is a fintype.
+/--
+The range of a morphism of algebras is a fintype, if the domain is a fintype.
 
-Note that this instance can cause a diamond with `Subtype.fintype` if `B` is also a fintype. -/
+Note that this instance can cause a diamond with `Subtype.fintype` if `B` is also a fintype.
+-/
 instance fintypeRange [Fintype A] [DecidableEq B] (φ : A →ₐ[R] B) : Fintype φ.range :=
   Set.fintypeRange φ
 
@@ -603,9 +616,11 @@ namespace AlgEquiv
 variable {R : Type u} {A : Type v} {B : Type w}
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- Restrict an algebra homomorphism with a left inverse to an algebra isomorphism to its range.
+/--
+Restrict an algebra homomorphism with a left inverse to an algebra isomorphism to its range.
 
-This is a computable alternative to `AlgEquiv.ofInjective`. -/
+This is a computable alternative to `AlgEquiv.ofInjective`.
+-/
 def ofLeftInverse {g : B → A} {f : A →ₐ[R] B} (h : Function.LeftInverse g f) : A ≃ₐ[R] f.range :=
   { f.rangeRestrict with
     toFun := f.rangeRestrict
@@ -647,8 +662,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 `subalgebraMap` is the induced equivalence between `S` and `S.map e` -/
 @[simps!]
 def subalgebraMap (e : A ≃ₐ[R] B) (S : Subalgebra R A) : S ≃ₐ[R] S.map (e : A →ₐ[R] B) :=
-  { e.toRingEquiv.subsemiringMap S.toSubsemiring with
-    commutes' := fun r => by ext; exact e.commutes r }
+  .ofCommutes (e.toRingEquiv.subsemiringMap S.toSubsemiring)
+    fun r => by ext; exact e.commutes r
 
 end AlgEquiv
 
@@ -666,9 +681,11 @@ instance subsingleton_of_subsingleton [Subsingleton A] : Subsingleton (Subalgebr
 theorem range_val : S.val.range = S :=
   ext <| Set.ext_iff.1 <| S.val.coe_range.trans Subtype.range_val
 
-/-- The map `S → T` when `S` is a subalgebra contained in the subalgebra `T`.
+/--
+The map `S → T` when `S` is a subalgebra contained in the subalgebra `T`.
 
-This is the subalgebra version of `Submodule.inclusion`, or `Subring.inclusion` -/
+This is the subalgebra version of `Submodule.inclusion`, or `Subring.inclusion`
+-/
 def inclusion {S T : Subalgebra R A} (h : S ≤ T) : S →ₐ[R] T where
   toFun := Set.inclusion h
   map_one' := rfl
@@ -731,16 +748,17 @@ end inclusion
 
 variable (S)
 
-/-- Two subalgebras that are equal are also equivalent as algebras.
+/--
+Two subalgebras that are equal are also equivalent as algebras.
 
-This is the `Subalgebra` version of `LinearEquiv.ofEq` and `Set.equivOfEq`. -/
+This is the `Subalgebra` version of `LinearEquiv.ofEq` and `Set.equivOfEq`.
+-/
 @[simps apply]
 def equivOfEq (S T : Subalgebra R A) (h : S = T) : S ≃ₐ[R] T where
   __ := LinearEquiv.ofEq S.toSubmodule T.toSubmodule congr(toSubmodule $h)
-  toFun x := ⟨x, h ▸ x.2⟩
-  invFun x := ⟨x, h.symm ▸ x.2⟩
+  toFun x := ⟨x, h ▸ x.property⟩
+  invFun x := ⟨x, h.symm ▸ x.property⟩
   map_mul' _ _ := rfl
-  commutes' _ := rfl
 
 @[simp]
 theorem equivOfEq_symm (S T : Subalgebra R A) (h : S = T) :
@@ -763,7 +781,7 @@ theorem range_comp_val : (f.comp S.val).range = S.map f := by
 /-- An `AlgHom` between two rings restricts to an `AlgHom` from any subalgebra of the
 domain onto the image of that subalgebra. -/
 def _root_.AlgHom.subalgebraMap : S →ₐ[R] S.map f :=
-  (f.comp S.val).codRestrict _ fun x ↦ ⟨_, x.2, rfl⟩
+  (f.comp S.val).codRestrict _ fun x ↦ ⟨_, x.property, rfl⟩
 
 variable {S} in
 @[simp]
@@ -789,7 +807,6 @@ end equivMapOfInjective
 These are just copies of the definitions about `Subsemiring` starting from
 `Subring.mulAction`.
 -/
-
 
 section Actions
 
@@ -817,12 +834,12 @@ instance isScalarTower_left [SMul α β] [SMul A α] [SMul A β] [IsScalarTower 
 instance (priority := low) isScalarTower_mid [SMul α R] [SMul α A]
     [IsScalarTower α R A] [SMul A β] [SMul α β] [IsScalarTower α A β] :
     IsScalarTower α S β :=
-  ⟨fun a b c ↦ smul_assoc a b.1 c⟩
+  ⟨fun a b c ↦ smul_assoc a b.val c⟩
 
 instance (priority := low) isScalarTower_right [SMul α R] [SMul α A] [IsScalarTower α R A]
     [SMul β R] [SMul β A] [IsScalarTower β R A] [SMul α β] [IsScalarTower α β A] :
     IsScalarTower α β S :=
-  ⟨fun a b c ↦ Subtype.ext (smul_assoc a b c.1)⟩
+  ⟨fun a b c ↦ Subtype.ext (smul_assoc a b c.val)⟩
 
 instance [SMul A α] [FaithfulSMul A α] (S : Subalgebra R A) : FaithfulSMul S α :=
   inferInstanceAs (FaithfulSMul S.toSubsemiring α)
@@ -939,7 +956,7 @@ theorem map_center_eq (f : A ≃ₐ[R] B) : map f (center R A) = center R B :=
 def centerCongr (e : A ≃ₐ[R] B) :
     center R A ≃ₐ[R] center R B where
   toRingEquiv := Subsemiring.centerCongr e.toRingEquiv
-  commutes' r := Subtype.ext <| e.commutes r
+  map_smul' _ _ := Subtype.ext <| e.map_smul' _ _
 
 @[simp] lemma toRingEquiv_centerCongr (e : A ≃ₐ[R] B) :
     (centerCongr e).toRingEquiv = Subsemiring.centerCongr e.toRingEquiv := rfl

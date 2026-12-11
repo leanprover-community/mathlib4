@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.MatrixAlgebra
 public import Mathlib.RingTheory.PolynomialAlgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra isomorphism between matrices of polynomials and polynomials of matrices
 
@@ -88,9 +91,10 @@ theorem matPolyEquiv_coeff_apply_aux_2 (i j : n) (p : R[X]) (k : ℕ) :
     simp [hp, hq, Matrix.add_apply, single_add]
   · intro k x
     simp only [matPolyEquiv_coeff_apply_aux_1, coeff_monomial, Finsupp.single_apply]
-    split_ifs <;>
-      · funext
-        simp
+    split_ifs
+    all_goals
+      funext
+      simp
 
 @[simp]
 theorem matPolyEquiv_coeff_apply (m : Matrix n n R[X]) (k : ℕ) (i j : n) :

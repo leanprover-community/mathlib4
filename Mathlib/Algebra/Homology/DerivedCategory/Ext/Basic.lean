@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.CategoryTheory.Localization.SmallShiftedHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ext groups in abelian categories
 
@@ -51,7 +54,7 @@ open Localization Limits ZeroObject DerivedCategory Pretriangulated
 
 /-- The property that morphisms between single complexes in arbitrary degrees are `w`-small
 in the derived category. -/
-abbrev HasExt : Prop :=
+@[reducible] def HasExt : Prop :=
   ∀ (X Y : C), HasSmallLocalizedShiftedHom.{w} (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) ℤ
     ((CochainComplex.singleFunctor C 0).obj X) ((CochainComplex.singleFunctor C 0).obj Y)
 
@@ -198,7 +201,6 @@ lemma mk₀_comp_mk₀_assoc (f : X ⟶ Y) (g : Y ⟶ Z) {n : ℕ} (α : Ext Z T
   rw [← mk₀_comp_mk₀, comp_assoc]
   lia
 
-
 variable (X Y) in
 lemma mk₀_bijective : Function.Bijective (mk₀ (X := X) (Y := Y)) := by
   let := HasDerivedCategory.standard C
@@ -239,7 +241,7 @@ noncomputable instance : AddCommGroup (Ext X Y n) :=
   letI := HasDerivedCategory.standard C
   homEquiv.addCommGroup
 
-/-- The map from `Ext X Y n` to a `ShiftedHom` type in the *constructed* derived
+/-- The map from `Ext X Y n` to a `ShiftedHom` type in the _constructed_ derived
 category given by `HasDerivedCategory.standard`: this definition is introduced
 only in order to prove properties of the abelian group structure on `Ext`-groups.
 Do not use this definition: use the more general `hom` instead. -/
@@ -414,22 +416,19 @@ noncomputable abbrev precomp (α : Ext X Y n) (Z : C) {a b : ℕ} (h : n + a = b
 
 end Ext
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `extFunctor`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def extFunctorObj (X : C) (n : ℕ) : C ⥤ AddCommGrpCat.{w} where
   obj Y := ↧(Ext X Y n)
   map f := AddCommGrpCat.ofHom ((Ext.mk₀ f).postcomp _ (add_zero n))
   map_comp f f' := by
     ext α
-    dsimp [AddCommGrpCat.ofHom]
-    rw [← Ext.mk₀_comp_mk₀]
+    dsimp
+    simp only [Ext.bilinearComp_apply_apply, ← Ext.mk₀_comp_mk₀]
     symm
     apply Ext.comp_assoc
     lia
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The functor `Cᵒᵖ ⥤ C ⥤ AddCommGrpCat` which sends `X : C` and `Y : C`
 to `Ext X Y n`. -/
 @[simps]
@@ -441,6 +440,7 @@ noncomputable def extFunctor (n : ℕ) : Cᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w} whe
       naturality := fun {Y₁ Y₂} g ↦ by
         ext α
         dsimp
+        simp only [AddMonoidHom.mk'_apply, Ext.bilinearComp_apply_apply]
         symm
         apply Ext.comp_assoc
         lia }

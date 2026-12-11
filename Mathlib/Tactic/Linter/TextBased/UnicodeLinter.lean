@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Tools for the unicode Linter
@@ -141,9 +143,10 @@ Other unicode characters present in Mathlib but not present in any of the above 
 
 This list may be extended by more characters for which no VSCode-extension abbreviation exists.
 Some guidelines:
-- No invisible characters
-- No characters affecting text directionality (Mathlib uses left-to-right text).
-- No [Private Use Areas](https://en.wikipedia.org/wiki/Private_Use_Areas)
+
+* No invisible characters
+* No characters affecting text directionality (Mathlib uses left-to-right text).
+* No [Private Use Areas](https://en.wikipedia.org/wiki/Private_Use_Areas)
 
 The list `withVSCodeAbbrev` contains characters with abbreviations; if an abbreviation
 already has been defined, you might need to update the list `withVSCodeAbbrev`.
@@ -195,12 +198,13 @@ public def unrestricted : Array Char := #[
 /-- If `false`, the character is not allowed in Mathlib.
 
 Implemented using an allowlist consisting of:
-- certain ASCII characters
-- certain emojis (`emojis`)
-- certain non-emoji variants of emojifiable characters (`nonEmojis`)
-- certain characters with no selector restrictions (`unrestricted`)
-- characters with abbreviations in the VSCode extension (`withVSCodeAbbrev`)
-- "the rest" (`othersInMathlib`)
+
+* certain ASCII characters
+* certain emojis (`emojis`)
+* certain non-emoji variants of emojifiable characters (`nonEmojis`)
+* certain characters with no selector restrictions (`unrestricted`)
+* characters with abbreviations in the VSCode extension (`withVSCodeAbbrev`)
+* "the rest" (`othersInMathlib`)
 
 Note: if `true`, a character might still not be allowed depending on context
 (e.g. misplaced variant selectors).

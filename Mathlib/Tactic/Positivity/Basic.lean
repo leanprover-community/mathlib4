@@ -15,8 +15,11 @@ public import Mathlib.Data.Nat.Factorial.Basic  -- shake: keep (Qq dependency)
 public import Mathlib.Data.PNat.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Positivity.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## `positivity` core extensions
+# `positivity` core extensions
 
 This file sets up the basic `positivity` extensions tagged with the `@[positivity]` attribute.
 -/
@@ -284,6 +287,86 @@ such that `positivity` successfully recognises both `a` and `b`. -/
   | none =>
     return ← catchNone <| tryProveNonzero .none ra.toNonzero rb.toNonzero
 
+section GroupWithZero
+
+variable [GroupWithZero α] [PartialOrder α] {a b : α}
+
+lemma div_nonneg_of_pos_of_nonneg [PosMulReflectLT α] (ha : 0 < a) (hb : 0 ≤ b) :
+    0 ≤ a / b :=
+  div_nonneg ha.le hb
+
+lemma div_nonneg_of_nonneg_of_pos [PosMulReflectLT α] (ha : 0 ≤ a) (hb : 0 < b) :
+    0 ≤ a / b :=
+  div_nonneg ha hb.le
+
+lemma div_ne_zero_of_pos_of_ne_zero (ha : 0 < a) (hb : b ≠ 0) : a / b ≠ 0 :=
+  div_ne_zero ha.ne' hb
+
+lemma div_ne_zero_of_ne_zero_of_pos (ha : a ≠ 0) (hb : 0 < b) : a / b ≠ 0 :=
+  div_ne_zero ha hb.ne'
+
+end GroupWithZero
+
+/-- The `positivity` extension which identifies expressions of the form `a / b`,
+such that `positivity` successfully recognises both `a` and `b`. -/
+@[positivity _ / _] def evalDiv : PositivityExt where eval {u α} zα pα? e := do
+  let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e
+    | throwError "not /"
+  let _e_eq : $e =Q $f $a $b := ⟨⟩
+  trace[Tactic.positivity.zeroness] "evalDiv: {a} divided by {b}"
+  let _a ← synthInstanceQ q(GroupWithZero $α)
+  let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(HDiv.hDiv)
+  match (dependent := true) pα? with
+  | none =>
+    match ← core zα pα? a, ← core zα pα? b with
+    | .nonzero pa, .nonzero pb =>
+      assumeInstancesCommute
+      pure (.nonzero q(div_ne_zero $pa $pb))
+    | _, _ => pure .none
+  | some pα =>
+    let _a ← synthInstanceQ q(PosMulReflectLT $α)
+    assumeInstancesCommute
+    let ra ← core zα pα a; let rb ← core zα pα b
+    match ra, rb with
+    | .positive pa, .positive pb => pure (.positive q(div_pos $pa $pb))
+    | .positive pa, .nonnegative pb => pure (.nonnegative q(div_nonneg_of_pos_of_nonneg $pa $pb))
+    | .nonnegative pa, .positive pb => pure (.nonnegative q(div_nonneg_of_nonneg_of_pos $pa $pb))
+    | .nonnegative pa, .nonnegative pb => pure (.nonnegative q(div_nonneg $pa $pb))
+    | .positive pa, .nonzero pb => pure (.nonzero q(div_ne_zero_of_pos_of_ne_zero $pa $pb))
+    | .nonzero pa, .positive pb => pure (.nonzero q(div_ne_zero_of_ne_zero_of_pos $pa $pb))
+    | .nonzero pa, .nonzero pb => pure (.nonzero q(div_ne_zero $pa $pb))
+    | _, _ => pure .none
+
+/-- The `positivity` extension which identifies expressions of the form `a⁻¹`,
+such that `positivity` successfully recognises `a`. -/
+@[positivity _⁻¹]
+def evalInv : PositivityExt where eval {u α} zα pα? e := do
+  let .app (f : Q($α → $α)) (a : Q($α)) ← whnf e | throwError "not ⁻¹"
+  let _e_eq : $e =Q $f $a := ⟨⟩
+  let _a ← synthInstanceQ q(GroupWithZero $α)
+  let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(Inv.inv)
+  match (dependent := true) pα? with
+  | none =>
+    match ← core zα pα? a with
+    | .nonzero pa =>
+      assumeInstancesCommute
+      pure (.nonzero q(inv_ne_zero $pa))
+    | _ => pure .none
+  | some pα =>
+    let _a ← synthInstanceQ q(PartialOrder $α)
+    let _a ← synthInstanceQ q(PosMulReflectLT $α)
+    assumeInstancesCommute
+    let ra ← core zα (some pα) a
+    match ra with
+    | .positive pa =>
+      assumeInstancesCommute
+      pure (.positive q(inv_pos_of_pos $pa))
+    | .nonnegative pa =>
+      assumeInstancesCommute
+      pure (.nonnegative q(inv_nonneg_of_nonneg $pa))
+    | .nonzero pa => pure (.nonzero q(inv_ne_zero $pa))
+    | .none => pure .none
+
 lemma int_div_self_pos {a : ℤ} (ha : 0 < a) : 0 < a / a := by
   rw [Int.ediv_self ha.ne']; exact zero_lt_one
 
@@ -343,6 +426,32 @@ meta def evalPowZeroNat : PositivityExt where eval {u α} _zα pα? e := do
     pure (.positive q(pow_zero_pos $a))
   | none => pure (.nonzero q(pow_zero_ne_zero $a))
 
+lemma zpow_zero_ne_zero [GroupWithZero α] (x : α) : x ^ (0 : ℤ) ≠ 0 := by simp
+
+lemma zpow_zero_pos [GroupWithZero α] [PartialOrder α] [ZeroLEOneClass α] (a : α) :
+    0 < a ^ (0 : ℤ) :=
+  zero_lt_one.trans_eq (zpow_zero a).symm
+
+/-- The `positivity` extension which identifies expressions of the form `a ^ (0 : ℤ)`. -/
+@[positivity _ ^ (0 : ℤ), Pow.pow _ (0 : ℤ)]
+def evalPowZeroInt : PositivityExt where eval {u α} _zα pα? e := do
+  let .app (.app _ (a : Q($α))) _ ← whnf e | throwError "not ^"
+  let _a ← synthInstanceQ q(GroupWithZero $α)
+  let ⟨_a⟩ ← Qq.assertDefEqQ q($e) q($a ^ (0 : ℤ))
+  match (dependent := true) pα? with
+  | none =>
+    assumeInstancesCommute
+    pure (.nonzero q(zpow_zero_ne_zero $a))
+  | some _ => do
+    match ← trySynthInstanceQ q(ZeroLEOneClass $α) with
+    | .some _ => do
+      let _a ← synthInstanceQ q(PartialOrder $α)
+      assumeInstancesCommute
+      pure (.positive q(zpow_zero_pos $a))
+    | _ =>
+      assumeInstancesCommute
+      pure (.nonzero q(zpow_zero_ne_zero $a))
+
 /-- The `positivity` extension which identifies expressions of the form `a ^ (b : ℕ)`,
 such that `positivity` successfully recognises both `a` and `b`. -/
 @[positivity _ ^ (_ : ℕ)]
@@ -362,8 +471,9 @@ meta def evalPow : PositivityExt where eval {u α} zα pα? e := do
       let _a ← synthInstanceQ q(LinearOrder $α)
       let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
       assumeInstancesCommute
-      let .true := b.isAppOfArity ``OfNat.ofNat 3 | throwError "not a ^ n where n is a literal"
-      let some n := (b.getRevArg! 1).rawNatLit? | throwError "not a ^ n where n is a literal"
+      let b' := b.consumeMData
+      let .true := b'.isAppOfArity ``OfNat.ofNat 3 | throwError "not a ^ n where n is a literal"
+      let some n := (b'.getRevArg! 1).rawNatLit? | throwError "not a ^ n where n is a literal"
       guard (n % 2 = 0)
       have m : Q(ℕ) := mkRawNatLit (n / 2)
       haveI' : $b =Q 2 * $m := ⟨⟩
@@ -454,21 +564,20 @@ meta def evalNatAbs : PositivityExt where eval {u α} _zα pα? e :=
   | _, _, _ => throwError "not Int.natAbs"
 
 /-- Extension for the `positivity` tactic: `Nat.cast` is always non-negative,
-and positive when its input is. -/
+and positive when its input is. Without an order, it is nonzero when its input is. -/
 @[positivity Nat.cast _]
 meta def evalNatCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Nat.cast _ (_) ($a : ℕ)) := e | throwError "not Nat.cast"
   let zα' : Q(Zero Nat) := q(inferInstance)
+  let pα' : Q(PartialOrder Nat) := q(inferInstance)
   let (_i1 : Q(AddMonoidWithOne $α)) ← synthInstanceQ q(AddMonoidWithOne $α)
   match (dependent := true) pα? with
   | none =>
     let (_cz : Q(CharZero $α)) ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
-    match ← core zα' .none a with
-    | .nonzero nza => pure (.nonzero q(Nat.cast_ne_zero.2 $nza))
-    | _ => pure .none
+    let some nza := (← core zα' pα' a).toNonzero | pure .none
+    pure (.nonzero q(Nat.cast_ne_zero.2 $nza))
   | some _pα =>
-    let pα' : Q(PartialOrder Nat) := q(inferInstance)
     let (_i2 : Q(AddLeftMono $α)) ← synthInstanceQ q(AddLeftMono $α)
     let (_i3 : Q(ZeroLEOneClass $α)) ← synthInstanceQ q(ZeroLEOneClass $α)
     assumeInstancesCommute
@@ -482,8 +591,8 @@ meta def evalNatCast : PositivityExt where eval {u α} _zα pα? e := do
     | _ =>
       pure (.nonnegative q(Nat.cast_nonneg' _))
 
-/-- Extension for the `positivity` tactic: `Int.cast` is positive (resp. non-negative)
-if its input is. -/
+/-- Extension for the `positivity` tactic: `Int.cast` is positive (resp. non-negative, nonzero)
+if its input is. Without an order, it is nonzero when its input is positive or nonzero. -/
 @[positivity Int.cast _]
 meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Int.cast _ (_) ($a : ℤ)) := e | throwError "not Int.cast"
@@ -503,128 +612,112 @@ meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
     let _nt ← synthInstanceQ q(Nontrivial $α)
     assumeInstancesCommute
     pure (.nonnegative q(Int.cast_nonneg $pa))
-  | .nonzero pa, _ =>
+  | _, _ =>
+    let some pa := ra.toNonzero | pure .none
     let _oα ← synthInstanceQ q(AddGroupWithOne $α)
     let _nt ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
     pure (.nonzero q(Int.cast_ne_zero.mpr $pa))
-  | _ , _ =>
-    pure .none
 
 /-- Extension for `Nat.succ`. -/
 @[positivity Nat.succ _]
-meta def evalNatSucc : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalNatSucc : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.succ $a) =>
     assertInstancesCommute
-    pure (.positive q(Nat.succ_pos $a))
+    pure (.nonzero q(Nat.succ_ne_zero $a))
   | _, _, _ => throwError "not Nat.succ"
 
 /-- Extension for `PNat.val`. -/
 @[positivity PNat.val _]
-meta def evalPNatVal : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalPNatVal : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(PNat.val $a) =>
     assertInstancesCommute
-    pure (.positive q(PNat.pos $a))
+    pure (.nonzero q((PNat.pos $a).ne'))
   | _, _, _ => throwError "not PNat.val"
 
 /-- Extension for `Nat.factorial`. -/
 @[positivity Nat.factorial _]
-meta def evalFactorial : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalFactorial : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.factorial $a) =>
     assertInstancesCommute
-    pure (.positive q(Nat.factorial_pos $a))
+    pure (.nonzero q(Nat.factorial_ne_zero $a))
   | _, _, _ => throwError "failed to match Nat.factorial"
 
 /-- Extension for `Nat.ascFactorial`. -/
 @[positivity Nat.ascFactorial _ _]
-meta def evalAscFactorial : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalAscFactorial : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.ascFactorial ($n + 1) $k) =>
     assertInstancesCommute
-    pure (.positive q(Nat.ascFactorial_pos $n $k))
+    pure (.nonzero q((Nat.ascFactorial_pos $n $k).ne'))
   | _, _, _ => throwError "failed to match Nat.ascFactorial"
 
 /-- Extension for `Nat.gcd`.
-Uses positivity of the left term, if available, then tries the right term.
-
-The implementation relies on the fact that `Positivity.core` on `ℕ` never returns `nonzero`. -/
+Uses nonzeroness of the left term, if available, then tries the right term. -/
 @[positivity Nat.gcd _ _]
-meta def evalNatGCD : PositivityExt where eval {u α} z p e :=
-  match p with | none => throwError "not PartialOrder ℕ" | some p => do
+meta def evalNatGCD : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.gcd $a $b) =>
+    let p ← synthInstanceQ q(PartialOrder ℕ)
     assertInstancesCommute
-    match ← core z p a with
-    | .positive pa =>
-      assertInstancesCommute
-      return .positive q(Nat.gcd_pos_of_pos_left $b $pa)
-    | _ =>
-      match ← core z p b with
-      | .positive pb =>
-        assertInstancesCommute
-        return .positive q(Nat.gcd_pos_of_pos_right $a $pb)
-      | _ => failure
+    match (← core z (some p) a).toNonzero z with
+    | some na => return .nonzero q(Nat.gcd_ne_zero_left $na)
+    | none =>
+      match (← core z (some p) b).toNonzero z with
+      | some nb => return .nonzero q(Nat.gcd_ne_zero_right $nb)
+      | none => failure
   | _, _, _ => throwError "not Nat.gcd"
 
 /-- Extension for `Nat.lcm`. -/
 @[positivity Nat.lcm _ _]
-meta def evalNatLCM : PositivityExt where eval {u α} z p e :=
-  match p with | none => throwError "not PartialOrder ℕ" | some p => do
+meta def evalNatLCM : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.lcm $a $b) =>
-    match ← core z p a with
-    | .positive pa =>
-      assertInstancesCommute
-      match ← core z p b with
-      | .positive pb =>
-        assertInstancesCommute
-        return .positive q(Nat.lcm_pos $pa $pb)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assertInstancesCommute
+    match (← core z (some p) a).toNonzero z with
+    | some na =>
+      match (← core z (some p) b).toNonzero z with
+      | some nb => return .nonzero q(Nat.lcm_ne_zero $na $nb)
       | _ => failure
     | _ => failure
   | _, _, _ => throwError "not Nat.lcm"
 
 /-- Extension for `Nat.sqrt`. -/
 @[positivity Nat.sqrt _]
-meta def evalNatSqrt : PositivityExt where eval {u α} z p e :=
-  match p with | none => throwError "not PartialOrder ℕ" | some p => do
+meta def evalNatSqrt : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.sqrt $n) =>
-    match ← core z p n with
-    | .positive pa =>
-      assumeInstancesCommute
-      return .positive q(Nat.sqrt_pos.mpr $pa)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assertInstancesCommute
+    match (← core z (some p) n).toNonzero z with
+    | some nn => return .nonzero q((Nat.sqrt_pos.mpr (Nat.pos_of_ne_zero $nn)).ne')
     | _ => failure
   | _, _, _ => throwError "not Nat.sqrt"
 
 /-- Extension for `Int.gcd`.
 Uses positivity of the left term, if available, then tries the right term. -/
 @[positivity Int.gcd _ _]
-meta def evalIntGCD : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalIntGCD : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Int.gcd $a $b) =>
     let z ← synthInstanceQ (q(Zero ℤ) : Q(Type))
     let p ← synthInstanceQ (q(PartialOrder ℤ) : Q(Type))
     assertInstancesCommute
     match (← catchNone (core z (some p) a)).toNonzero z with
-    | some na => return .positive q(Int.gcd_pos_of_ne_zero_left $b $na)
+    | some na => return .nonzero q((Int.gcd_pos_of_ne_zero_left $b $na).ne')
     | none =>
       match (← core z (some p) b).toNonzero z with
-      | some nb => return .positive q(Int.gcd_pos_of_ne_zero_right $a $nb)
+      | some nb => return .nonzero q((Int.gcd_pos_of_ne_zero_right $a $nb).ne')
       | none => failure
   | _, _, _ => throwError "not Int.gcd"
 
 /-- Extension for `Int.lcm`. -/
 @[positivity Int.lcm _ _]
-meta def evalIntLCM : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalIntLCM : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Int.lcm $a $b) =>
     let z ← synthInstanceQ (q(Zero ℤ) : Q(Type))
@@ -633,7 +726,7 @@ meta def evalIntLCM : PositivityExt where eval {u α} _ pα? e :=
     match (← core z (some p) a).toNonzero z with
     | some na =>
       match (← core z (some p) b).toNonzero z with
-      | some nb => return .positive q(Int.lcm_pos $na $nb)
+      | some nb => return .nonzero q((Int.lcm_pos $na $nb).ne')
       | _ => failure
     | _ => failure
   | _, _, _ => throwError "not Int.lcm"
@@ -647,8 +740,7 @@ alias ⟨_, NNRat.num_ne_zero_of_ne_zero⟩ := num_ne_zero
 /-- The `positivity` extension which identifies expressions of the form `NNRat.num q`,
 such that `positivity` successfully recognises `q`. -/
 @[positivity NNRat.num _]
-meta def evalNNRatNum : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalNNRatNum : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(NNRat.num $a) =>
     let zα : Q(Zero ℚ≥0) := q(inferInstance)
@@ -657,19 +749,18 @@ meta def evalNNRatNum : PositivityExt where eval {u α} _ pα? e :=
     assumeInstancesCommute
     match ← core zα pα a with
     | .positive pa =>
-      return .positive q(NNRat.num_pos_of_pos $pa)
+      return .nonzero q((NNRat.num_pos_of_pos $pa).ne')
     | .nonzero pa => return .nonzero q(NNRat.num_ne_zero_of_ne_zero $pa)
     | _ => return .none
   | _, _, _ => throwError "not NNRat.num"
 
 /-- The `positivity` extension which identifies expressions of the form `Rat.den a`. -/
 @[positivity NNRat.den _]
-meta def evalNNRatDen : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalNNRatDen : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(NNRat.den $a) =>
     assumeInstancesCommute
-    return .positive q(den_pos $a)
+    return .nonzero q((den_pos $a).ne')
   | _, _, _ => throwError "not NNRat.den"
 
 variable {q : ℚ≥0}
@@ -707,12 +798,11 @@ meta def evalRatNum : PositivityExt where eval {u α} _ pα? e :=
 
 /-- The `positivity` extension which identifies expressions of the form `Rat.den a`. -/
 @[positivity Rat.den _]
-meta def evalRatDen : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalRatDen : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Rat.den $a) =>
     assumeInstancesCommute
-    pure <| .positive q(den_pos $a)
+    pure <| .nonzero q((den_pos $a).ne')
   | _, _ => throwError "not Rat.num"
 
 /-- Extension for `posPart`. `a⁺` is always nonnegative, and positive if `a` is. -/

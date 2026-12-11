@@ -32,12 +32,13 @@ take a perfectoid field as the input.
 
 ## References
 
-* [Fontaine, *Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
-  Construction d'un Anneau de Barsotti-Tate*][fontaine1982certains]
-* [Fontaine, *Le corps des périodes p-adiques*][fontaine1994corps]
-* [Scholze, *p-adic Hodge theory for rigid-analytic varieties*][scholze2013adic]
+* [Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
+  Construction d'un Anneau de Barsotti-Tate_][fontaine1982certains]
+* [Fontaine, _Le corps des périodes p-adiques_][fontaine1994corps]
+* [Scholze, _p-adic Hodge theory for rigid-analytic varieties_][scholze2013adic]
 
 ## Tags
+
 Period rings, p-adic Hodge theory
 -/
 
@@ -78,7 +79,7 @@ deriving CommRing
 /--
 The de Rham period ring $\mathbb{B}_{dR}$ for general perfectoid ring.
 It is defined as $\mathbb{B}_{dR}^+$ inverting the generators of the ideal `ker θ`.
-Mathematically, this is equivalent to inverting *a* generator of the ideal `ker θ`
+Mathematically, this is equivalent to inverting _a_ generator of the ideal `ker θ`
 after we show that it is principal.
 When $R = \mathcal{O}_{\mathbb{C}_p}$, it coincides
 with the classical de Rham period ring.

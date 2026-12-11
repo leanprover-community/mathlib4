@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Difference of finite sets
 
@@ -40,14 +43,13 @@ attribute [local trans] Subset.trans Superset.trans
 
 /-! ### sdiff -/
 
-
 section Sdiff
 
 variable [DecidableEq α] {s t u v : Finset α} {a b : α}
 
 /-- `s \ t` is the set consisting of the elements of `s` that are not in `t`. -/
 instance instSDiff : SDiff (Finset α) :=
-  ⟨fun s₁ s₂ => ⟨s₁.1 - s₂.1, nodup_of_le (Multiset.sub_le_self ..) s₁.2⟩⟩
+  ⟨fun s₁ s₂ => ⟨s₁.val - s₂.val, nodup_of_le (Multiset.sub_le_self ..) s₁.nodup⟩⟩
 
 @[simp]
 theorem sdiff_val (s₁ s₂ : Finset α) : (s₁ \ s₂).val = s₁.val - s₂.val :=
@@ -55,7 +57,7 @@ theorem sdiff_val (s₁ s₂ : Finset α) : (s₁ \ s₂).val = s₁.val - s₂.
 
 @[simp, grind =]
 theorem mem_sdiff : a ∈ s \ t ↔ a ∈ s ∧ a ∉ t :=
-  mem_sub_of_nodup s.2
+  mem_sub_of_nodup s.nodup
 
 instance : GeneralizedBooleanAlgebra (Finset α) where
   sup_inf_sdiff := by grind
@@ -159,8 +161,8 @@ theorem sdiff_eq_empty_iff_subset : s \ t = ∅ ↔ s ⊆ t :=
   sdiff_eq_bot_iff
 
 @[grind =]
-theorem sdiff_nonempty : (s \ t).Nonempty ↔ ¬s ⊆ t :=
-  nonempty_iff_ne_empty.trans sdiff_eq_empty_iff_subset.not
+theorem sdiff_nonempty : (s \ t).Nonempty ↔ ¬s ⊆ t := by
+  simp [← ne_empty_iff_nonempty]
 
 @[simp]
 theorem empty_sdiff (s : Finset α) : ∅ \ s = ∅ :=

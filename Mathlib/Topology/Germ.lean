@@ -6,10 +6,14 @@ Authors: Patrick Massot
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
+
+import Mathlib.Algebra.Module.LinearMap.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Germs of functions between topological spaces
 
@@ -22,12 +26,10 @@ with respect to the neighbourhood filter `𝓝 x`.
   neighbourhood filter at `x`. This is the common value of all representatives of `φ` at `x`.
 * `Filter.Germ.valueOrderRingHom` and friends: the map `Germ (𝓝 x) E → E` is a
   monoid homomorphism, 𝕜-linear map, ring homomorphism, monotone ring homomorphism
-
 * `RestrictGermPredicate`: given a predicate on germs `P : Π x : X, germ (𝓝 x) Y → Prop` and
   `A : set X`, build a new predicate on germs `restrictGermPredicate P A` such that
   `(∀ x, RestrictGermPredicate P A x f) ↔ ∀ᶠ x near A, P x f`;
   `forall_restrictGermPredicate_iff` is this equivalence.
-
 * `Filter.Germ.sliceLeft, sliceRight`: map the germ of functions `X × Y → Z` at `p = (x,y) ∈ X × Y`
   to the corresponding germ of functions `X → Z` at `x ∈ X` resp. `Y → Z` at `y ∈ Y`.
 * `eq_of_germ_isConstant`: if each germ of `f : X → Y` is constant and `X` is pre-connected,
@@ -153,7 +155,7 @@ theorem sliceRight_coe [TopologicalSpace Y] {y : Y} (f : X × Y → Z) :
 lemma isConstant_comp_subtype {s : Set X} {f : X → Y} {x : s}
     (hf : (f : Germ (𝓝 (x : X)) Y).IsConstant) :
     ((f ∘ Subtype.val : s → Y) : Germ (𝓝 x) Y).IsConstant :=
-  isConstant_comp_tendsto hf continuousAt_subtype_val
+  isConstant_comp_tendsto hf continuousAt_subtypeVal
 
 end Filter.Germ
 
@@ -180,7 +182,7 @@ lemma eq_of_germ_isConstant_on {s : Set X} (h : ∀ x ∈ s, (f : Germ (𝓝 x) 
   let i : s → X := fun x ↦ x
   change (f ∘ i) (⟨x, x_in⟩ : s) = (f ∘ i) (⟨x', x'_in⟩ : s)
   have : PreconnectedSpace s := Subtype.preconnectedSpace hs
-  exact eq_of_germ_isConstant (fun y ↦ Germ.isConstant_comp_subtype (h y y.2)) _ _
+  exact eq_of_germ_isConstant (fun y ↦ Germ.isConstant_comp_subtype (h y y.property)) _ _
 
 @[to_additive (attr := simp)]
 theorem Germ.coe_prod {α : Type*} (l : Filter α) (R : Type*) [CommMonoid R] {ι} (f : ι → α → R)
