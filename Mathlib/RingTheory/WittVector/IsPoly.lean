@@ -449,7 +449,7 @@ elab_rules : tactic | `(tactic| ghost_calc $[$ids']*) => do
   let idsS ← ids.mapM (fun id => Elab.Term.exprToSyntax (.fvar id))
   let some (α, lhs, rhs) := (← getMainTarget'').eq?
     | throwError "ghost_calc expecting target to be an equality"
-  let (``WittVector, #[_, _, R]) := α.getAppFnArgs
+  let (``WittVector, #[_, _, R, _]) := α.getAppFnArgs
     | throwError "ghost_calc expecting target to be an equality of `WittVector`s"
   let instR ← Meta.synthInstance (← Meta.mkAppM ``CommRing #[R])
   unless instR.isFVar do
