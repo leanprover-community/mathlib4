@@ -12,6 +12,9 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.DeltaZeroIter
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Augmented simplicial objects with an extra degeneracy
 
@@ -44,9 +47,9 @@ simplicial objects in any category.
 
 ## References
 
-* [Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_][goerss-jardine-2009]
-* [M. Barr, J. Kennison, J. and R. Robert,
-  _Contractible simplicial objects_][barr-kennison-robert-2019]
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
+* {cite "barr-kennison-robert-2019"}[M. Barr, J. Kennison, J. and R. Robert,
+  _Contractible simplicial objects_]
 -/
 
 set_option backward.defeqAttrib.useBackward true

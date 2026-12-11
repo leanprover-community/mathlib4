@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ascoli Theorem
 
@@ -58,7 +61,7 @@ a family of compact subsets of `X`, and `α` is a uniform space.
 
 ## References
 
-* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology, Chapter X_]
 
 ## Tags
 

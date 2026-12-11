@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 import Mathlib.Analysis.Convex.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exposed sets
 
@@ -34,7 +37,7 @@ on mathlib!).
 
 ## References
 
-See chapter 8 of [Barry Simon, _Convexity_][simon2011]
+See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 
 ## TODO
 
