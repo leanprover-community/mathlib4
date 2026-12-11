@@ -55,7 +55,7 @@ noncomputable def asEqualizer :
   cone := Fork.ofι (lift ⌜o₁ → c ← o₂⌟ ⇢ ⌜o₁ → c=o₂⌟ ⌜o₁ → c ← o₂⌟ ⇢ ⌜o₂ → c=o₁⌟) <| by
     ext x; pt_cases x <;> simp
   isLimit := by
-    fapply isEqualizer_of_alexandrovDiscrete _
+    fapply isEqualizerOfAlexandrovDiscrete _
     · exact {
       toFun
       | pt(o₁) => ⟨(pt(T), pt(F)), by simp⟩
@@ -232,7 +232,7 @@ noncomputable def asEqualizer :
   cone := Fork.ofι (cartesianLift ⌜c₁ ← o → c₂⌟ ⇢ ⌜c₂=o → c₁⌟ ⌜c₁ ← o → c₂⌟ ⇢ ⌜c₁=o → c₂⌟) <| by
     ext x; pt_cases x <;> simp
   isLimit := by
-    fapply isEqualizer_of_alexandrovDiscrete _
+    fapply isEqualizerOfAlexandrovDiscrete _
     · exact {
       toFun
       | pt(c₁) => ⟨(pt(F), pt(T)), by simp⟩
@@ -307,7 +307,7 @@ noncomputable def asEqualizer :
   cone := Fork.ofι (cartesianLift ⌜o₀ → c₀ ← o₁ → c₁ ← o₂⌟ ⇢ ⌜o₀=c₀ ← o₁ → c₁=o₂(=c₂)⌟
       ⌜o₀ → c₀ ← o₁ → c₁ ← o₂⌟ ⇢ ⌜o₀=o₂ → c₀=o₁=c₁⌟) <| by ext x; pt_cases x <;> simp
   isLimit := by
-    fapply isEqualizer_of_alexandrovDiscrete _
+    fapply isEqualizerOfAlexandrovDiscrete _
     · exact {
       toFun
       | pt(o₀) => ⟨(pt(c₁), pt(T)), by simp⟩

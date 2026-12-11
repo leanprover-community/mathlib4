@@ -42,7 +42,7 @@ convenience.
 
 This version checks the bijection pointwise, at the level of sets; see the unprimed version that
 instead asks for a type-level `Equiv`. -/
-noncomputable def isEqualizer_of_alexandrovDiscrete' {E Y Z : TopCat}
+noncomputable def isEqualizerOfAlexandrovDiscrete' {E Y Z : TopCat}
     [AlexandrovDiscrete E] [AlexandrovDiscrete Y] [AlexandrovDiscrete Z]
     (e : E ⟶ Y) [Mono e] {f g : Y ⟶ Z} (w : e ≫ f = e ≫ g)
     (w' : ∀ y, f y = g y → ∃ x, e x = y) (hspec : ∀ x y, e x ⤳ e y → x ⤳ y) :
@@ -96,13 +96,13 @@ convenience.
 This version asks for a type-level `Equiv` to prove the bijection; check the primed version for a
 pointwise propositional condition.
 -/
-noncomputable def isEqualizer_of_alexandrovDiscrete {E Y Z : TopCat}
+noncomputable def isEqualizerOfAlexandrovDiscrete {E Y Z : TopCat}
     [AlexandrovDiscrete E] [AlexandrovDiscrete Y] [AlexandrovDiscrete Z]
     (e : E ⟶ Y) {f g : Y ⟶ Z} (ε : E ≃ { y // f y = g y }) (w : e ≫ f = e ≫ g)
     (hε : ∀ x, e x = ε x) (hspec : ∀ x y, e x ⤳ e y → x ⤳ y) : IsLimit (Fork.ofι e w) :=
   have : Mono e := by
     rw [TopCat.mono_iff_injective]; intro x y hxy; simpa [hε, Subtype.val_inj] using hxy
-  isEqualizer_of_alexandrovDiscrete' e w (fun y h ↦ ⟨ε.symm ⟨y, h⟩, by simp [hε]⟩) hspec
+  isEqualizerOfAlexandrovDiscrete' e w (fun y h ↦ ⟨ε.symm ⟨y, h⟩, by simp [hε]⟩) hspec
 
 end TopCat
 end

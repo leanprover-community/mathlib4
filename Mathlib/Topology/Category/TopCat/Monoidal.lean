@@ -196,7 +196,7 @@ namespace TopCat
 open CategoryTheory MonoidalCategory SemiCartesianMonoidalCategory Limits Topology
 
 /-- The carrier of `X ⊗ Y` unifies with the product of the carriers. -/
-unif_hint tensorObj_carrier (X₁ X₂ Y₁ Y₂ : TopCat.{u}) where
+unif_hint tensorObjCarrier (X₁ X₂ Y₁ Y₂ : TopCat.{u}) where
 X₁ ≟ X₂
 Y₁ ≟ Y₂ ⊢ ↥(X₁ ⊗ Y₁) ≟ (↥X₂ × ↥Y₂)
 
