@@ -45,15 +45,14 @@ theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
     induction l <;> simp_all [coeffGcd, Int.dvd_coe_gcd_iff]
   exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
 
-/-- The invariant of the Rabin check loop after `m` rounds. Both conditions are in `𝔽ₚ[X]/(f)` for
-`f` of degree `n`.
-`pow_eq` states that `X ^ p ^ m` is `g`.
-`isUnit` states that `X ^ p ^ j - X` is a unit (that is, coprime to `f`) for every divisor `j < m`
+/-- The invariant of the Rabin check loop after `m` rounds, for `f` of degree `n`.
+`pow_eq` states that `X ^ p ^ m` is `g` in `𝔽ₚ[X]/(f)`.
+`isCoprime` states that `X ^ p ^ j - X` is coprime to `f` in `𝔽ₚ[X]` for every divisor `j < m`
 of `n`. -/
 structure RabinInvariant (p : ℕ) (f : List ℤ) (n m : ℕ) (g : List ℕ) : Prop where
   pow_eq : polyMod p f [0, 1] ^ p ^ m = polyMod p f g
-  isUnit : ∀ j < m, j ∣ n →
-    IsUnit (polyMod p f [0, 1] ^ p ^ j - polyMod p f [0, 1])
+  isCoprime : ∀ j < m, j ∣ n →
+    IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ p ^ j - X)
 
 variable {p n m : ℕ} {f : List ℤ} {g g' : List ℕ}
 
@@ -62,12 +61,12 @@ theorem RabinInvariant.zero : RabinInvariant p f n 0 [0, 1] :=
 
 theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
     (hg : polyMod p f g ^ p = polyMod p f g')
-    (hu : m ∣ n → IsUnit (polyMod p f g - polyMod p f [0, 1])) :
+    (hc : m ∣ n → IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ p ^ m - X)) :
     RabinInvariant p f n (m + 1) g' := by
   refine ⟨by rw [pow_succ, pow_mul, hm.pow_eq, hg], fun j hj hjn ↦ ?_⟩
   rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
-  · exact hm.isUnit j hj hjn
-  · exact hm.pow_eq ▸ hu hjn
+  · exact hm.isCoprime j hj hjn
+  · exact hc hjn
 
 theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
     (hprim : coeffGcd f = 1) (hlc : (f.getD n 0).natAbs % p ≠ 0)
@@ -85,16 +84,10 @@ theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
     hlead ?_
   rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, Nat.card_zmod,
     natDegree_map_of_leadingCoeff_ne_zero _ hlead, hnat]
-  refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦ ?_⟩
-  · rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← polyMod_X, h.pow_eq,
-      hg, sub_self]
-  · obtain ⟨u, hu⟩ :=
-      (h.isUnit m ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm).exists_left_inv
-    induction u using AdjoinRoot.induction_on with | ih a
-    obtain ⟨c, hc⟩ : (ofCoeffList f).map (Int.castRingHom (ZMod p)) ∣ a * (X ^ p ^ m - X) - 1 :=
-      AdjoinRoot.mk_eq_zero.mp (by simpa [polyMod_X, sub_eq_zero] using hu)
-    refine ⟨-c, a, ?_⟩
-    rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
+  refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦
+    h.isCoprime m ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm⟩
+  rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← polyMod_X, h.pow_eq, hg,
+    sub_self]
 
 end Mathlib.Tactic.PolynomialIrred
 
@@ -119,24 +112,25 @@ structure RabinState (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) where
 def RabinState.init (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) : RabinState p fQ n :=
   ⟨0, ⟨[0, 1], q([0, 1])⟩, q(.zero)⟩
 
-/-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not a
-unit, in which case the polynomial is not irreducible modulo `p`). -/
+/-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not coprime
+to the polynomial, which is then not irreducible modulo `p`). -/
 def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ n) (b : ℕ)
     (fp : List (ZMod p)) (hp : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
   let ⟨m, g, hm⟩ := s
-  -- TODO: a polynomial that is reducible modulo `p` makes `X ^ p ^ m - X` a non-unit for some
+  -- TODO: a polynomial that is reducible modulo `p` is not coprime to `X ^ p ^ m - X` for some
   -- `0 < m ≤ n / 2`, which need not divide `n`. Testing every such `m` would let a search reject
   -- `p` after a few rounds, but a `p` that works would pay for tests that its certificate does
   -- not use.
-  let hu : Q($m ∣ $n → IsUnit (polyMod $p $fQ $(g.lit) - polyMod $p $fQ [0, 1])) ←
+  let hc : Q($m ∣ $n →
+      IsCoprime ((ofCoeffList $fQ).map (Int.castRingHom (ZMod $p))) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
-      let some hu := proveIsUnitSubX? b fp fQ hp g | return none
-      pure q(fun _ ↦ $hu)
+      let some hc := proveIsCoprime? b fp fQ hp g q(($hm).pow_eq) | return none
+      pure q(fun _ ↦ $hc)
     else
       let hd ← mkDecideProofQ q(¬ $m ∣ $n)
       pure q(fun hmn ↦ absurd hmn $hd)
   let ⟨g', hg⟩ := provePow b fp fQ hp g p
-  return some ⟨m + 1, g', q(($hm).add_one $hg $hu)⟩
+  return some ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
 /-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo `p`, for a list `l` of at least two
 coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives no

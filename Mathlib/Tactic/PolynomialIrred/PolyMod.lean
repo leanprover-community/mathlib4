@@ -19,8 +19,8 @@ public import Mathlib.RingTheory.AdjoinRoot
 
 `mulModCheck` checks a product of polynomials modulo a prime `p` and a polynomial `f` on lists of
 coefficients, by evaluating both sides of an equation over `ℕ` at one large number.
-`proveMul`, `provePow`, `proveIsUnitSubX?` and `proveEqX?` use it to prove products, powers, units
-and equations in `AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`.
+`proveMul`, `provePow` and `proveEqX?` use it to prove products, powers and equations in
+`AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`, and `proveIsCoprime?` to prove coprimality to `f`.
 -/
 
 open Polynomial
@@ -108,12 +108,16 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp : p ≠ 0)
     congrArg (fun P ↦ AdjoinRoot.mk ((ofCoeffList f).map (Int.castRingHom (ZMod p)))
       (P.map (Nat.castRingHom (ZMod p)))) key
 
-theorem isUnit_polyMod_sub_X_of_mul_eq
+theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
     (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
-    IsUnit (polyMod p f g - polyMod p f [0, 1]) := by
-  refine .of_mul_eq_one_right (polyMod p f u) ?_
-  rw [mul_sub, hmul]
-  simp [polyMod, ofCoeffList_cons, mul_comm]
+    IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ n - X) := by
+  let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
+  obtain ⟨c, hc⟩ : (ofCoeffList f).map (Int.castRingHom (ZMod p)) ∣ v * (X ^ n - X) - 1 := by
+    rw [← hg] at hmul
+    rw [← AdjoinRoot.mk_eq_zero]
+    simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
+  refine ⟨-c, v, ?_⟩
+  rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
 
 theorem polyMod_eq_of_mul_one_eq (hmul : polyMod p f g * polyMod p f [1] = polyMod p f r) :
     polyMod p f g = polyMod p f r := by
@@ -236,16 +240,18 @@ partial def provePow (g : CoeffListLit) (e : ℕ) :
       let ⟨w, hw⟩ := proveMul b fp fQ hp z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
-/-- Proves that `g - X` is a unit in `𝔽ₚ[X]/(f)` (`none` when it is not), from its inverse
-`u` and the product `u * g = 1 + X * u`. -/
-def proveIsUnitSubX? (g : CoeffListLit) :
-    Option Q(IsUnit (polyMod $p $fQ $(g.lit) - polyMod $p $fQ [0, 1])) :=
+/-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
+proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` of `g - X`, with the
+product `u * g = 1 + X * u`. -/
+def proveIsCoprime? (g : CoeffListLit) {e : Q(ℕ)}
+    (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
+    Option Q(IsCoprime ((ofCoeffList $fQ).map (Int.castRingHom (ZMod $p))) (X ^ $e - X)) :=
   let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
   have u := CoeffListLit.ofZMod (invMod fp d)
   let (quot, rem) := divMod (coeffMul u.toZMod d) fp
   if rem == [1] then
     have hmul := certifyMul b fp fQ hp u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
-    some q(isUnit_polyMod_sub_X_of_mul_eq $hmul)
+    some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
   else none
 
 /-- Proves that `g` is `X` in `𝔽ₚ[X]/(f)` (`none` when it is not), from the product
