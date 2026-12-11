@@ -150,7 +150,7 @@ private theorem exists_seq {S : End 𝕜 X} (hS_not_surj : ¬ (S : X → X).Surj
     obtain ⟨⟨x, hx⟩, hxn, hxy⟩ := riesz_lemma_of_norm_lt hc hR h₁ h₂
     simp only [Submodule.mem_comap, Submodule.subtype_apply, Subtype.forall] at hxn hxy
     exact ⟨x, hx, by simpa using! hxy 0, hxn,
-      fun y hy ↦ hxy y (OrderDual.ofDual_le_ofDual.mpr (S.iterateRange.monotone (by simp)) hy) hy⟩
+      fun y hy ↦ hxy y ((S.iterateRange.monotone (by simp)).ofDual hy) hy⟩
   -- Use the existential claim to construct the sequence `f n`.
   choose x hxv hxn hxn' hxy using x
   exact ⟨x, hxn, hxn', hxv, hxy⟩
