@@ -6,7 +6,7 @@ Authors: Olivia Röhrig
 
 module
 
-public import Mathlib.Geometry.Convex.Set
+public import Mathlib.Geometry.Convex.Set.Basic
 
 /-!
 # Segments in convex spaces
