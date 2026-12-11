@@ -21,8 +21,8 @@ The canonical example is `WittVector p (ZMod p)`,
 which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 
 An element of `WittVector p R` is represented as a sequence `ℕ → R` of elements of `R`.
-The sequence `x = (x0, x1, x2, ...)` is thought of as a `p`-adic series
-`ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...`,
+When `R` has characteristic `p`, the sequence `x = (x0, x1, x2, ...)` is thought of as
+a `p`-adic series `ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...`,
 where `ω(x)` is the Teichmüller representative of `x`.
 
 To define the ring operations on `WittVector p R`, we need to study the so-called Witt polynomials.
@@ -70,7 +70,8 @@ variable (R : Type*) [CommRing R]
 `wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 
-If `x = ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...` is a Witt vector,
+When `R` has characteristic `p`,
+if `x = ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...` is a Witt vector,
 and `ci` is a family of variables with `ci ≡ ω(xi) (mod p)` for each `0 ≤ i ≤ n`,
 then `wittPolynomial p R n` evaluated on the variables `ci`
 is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
