@@ -197,21 +197,21 @@ theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
   intro v w hv h1 h2
   let := spectralOrder A
   have := spectralOrderedRing A
-  generalize hpv : star v * v = p at ⊢
+  generalize hp : star v * v = p
   /- For any `c` such that it is in the closed unit ball, we have `star (c * p) * (c * p) ≤ p`.
   This is clear using `CStarAlgebra.star_left_conjugate_le_norm_smul`:
   `star (c * p) * (c * p) = star p * (star c * c) * p ≤ ‖star c * c‖ * star p * p = p`.  -/
   have hc {c : A} (hc : ‖c‖ ≤ 1) : star (c * p) * (c * p) ≤ p := by
     rw [show star (c * p) * (c * p) = star p * (star c * c) * p by simp [mul_assoc]]
     grw [star_left_conjugate_le_norm_smul .., CStarRing.norm_star_mul_self, hc, hc]
-    · simp [← hpv, ← mul_assoc, hv.star_mul_mul_star_self]
+    · simp [← hp, ← mul_assoc, hv.star_mul_mul_star_self]
     all_goals exact star_mul_self_nonneg _
   /- And so using the fact that `‖v + w‖ ≤ 1` and `‖v - w‖ ≤ 1`, we get
   `2 • (p + star (w * p) * (w * p)) ≤ 2 • p`. Thus `w * p = 0`. -/
   have := calc
     _ ≥ _ := add_le_add (hc h1) (hc h2)
     _ = p + p + (star (w * p) * (w * p) + star (w * p) * (w * p)) := by
-      simp [add_mul, sub_mul, mul_add, ← hpv, mul_sub, hv.star_mul_mul_star_self, ← mul_assoc]
+      simp [add_mul, sub_mul, mul_add, ← hp, mul_sub, hv.star_mul_mul_star_self, ← mul_assoc]
       grind
   rw [ge_iff_le, add_le_iff_nonpos_right] at this
   rw [← star_mul_self_eq_zero]
