@@ -26,7 +26,8 @@ public import Mathlib.Topology.WithTopology
 
 In this file we transfer algebraic structures (groups, rings, fields, actions, modules, algebras)
 and ordered algebraic structures (ordered monoids, rings, and modules, floor rings, etc.)
-from `X` to the type synonym `WithTopology X t`.
+from `X` to `WithTopology X t`,
+which is a 1-field structure wrapper for `X` with topology `t`.
 
 For actions, `WithTopology` may appear on either side:
 an action of `M` on `X` induces actions of `M` on `WithTopology X t`
@@ -886,11 +887,6 @@ instance [FunLike X α α] [IntCast X] [SMul ℤ α] [IsIntCastApplyEqSMul X] :
     IsIntCastApplyEqSMul (WithTopology X t) where
   intCast_apply_eq_smul := intCast_apply_eq_smul (F := X)
 
-@[simp]
-protected lemma ofNat_apply [DFunLike X α β] [∀ a, NatCast (β a)] [NatCast X] [IsNatCastApply X]
-    (n : ℕ) [n.AtLeastTwo] (a : α) : (ofNat(n) : WithTopology X t) a = ofNat(n) :=
-  natCast_apply_eq_const (F := X) n a
-
 end DFunLike
 
 section Pi
@@ -932,11 +928,6 @@ instance [∀ y, Pow (Z y) M] : IsPowApply M (WithTopology ((y : Y) → Z y) t) 
 instance [∀ y, NatCast (Z y)] : IsNatCastApply (WithTopology ((y : Y) → Z y) t) where
 
 instance [∀ y, IntCast (Z y)] : IsIntCastApply (WithTopology ((y : Y) → Z y) t) where
-
-@[simp]
-lemma ofNat_apply_pi [∀ y, NatCast (Z y)] (n : ℕ) [n.AtLeastTwo] (y : Y) :
-    (ofNat(n) : WithTopology ((y : Y) → Z y) t) y = ofNat(n) :=
-  rfl
 
 end Pi
 
