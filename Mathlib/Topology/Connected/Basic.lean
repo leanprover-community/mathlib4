@@ -691,6 +691,7 @@ theorem Continuous.preimage_connectedComponent [TopologicalSpace β] {f : α →
     hf.continuousOn.preimage_connectedComponentIn (F := univ) y
 
 /-- A preconnected space is one where there is no non-trivial open partition. -/
+@[pibase topology P000036]
 class PreconnectedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a preconnected space is a preconnected set. -/
   isPreconnected_univ : IsPreconnected (univ : Set α)

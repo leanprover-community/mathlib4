@@ -79,7 +79,7 @@ variable (X)
 
 /-- A space `X` is sequentially compact if every sequence in `X` has a
 converging subsequence. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000020]
 class SeqCompactSpace : Prop where
   isSeqCompact_univ : IsSeqCompact (univ : Set X)
 

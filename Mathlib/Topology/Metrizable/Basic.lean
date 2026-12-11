@@ -125,6 +125,7 @@ To endow such a space with a compatible uniformity, use
 `letI : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X`.
 To endow such a space with a compatible distance, use
 `letI : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X`. -/
+@[pibase topology P000053]
 class MetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop extends
     PseudoMetrizableSpace X, T0Space X
 

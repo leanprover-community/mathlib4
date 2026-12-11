@@ -64,6 +64,7 @@ section PerfectlyNormal
 
 /-- A topological space `X` is a _perfectly normal space_ provided it is normal and
 closed sets are Gδ. -/
+@[pibase topology P000015]
 class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop extends NormalSpace X where
     closed_gdelta : ∀ ⦃h : Set X⦄, IsClosed h → IsGδ h
 
