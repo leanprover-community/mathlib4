@@ -41,6 +41,8 @@ This file introduces the commuting probability of finite groups.
 * Neumann's theorem.
 * The upper bound `commProb G ≤ (1 + 3 / Nat.card (commutator G)) / 4`, which implies both the
   `5 / 8` bound and the `1 / 2` bound for groups with trivial center.
+* Golf the proof of `isNilpotent_of_one_half_lt_commProb` using the upper bound in terms of
+  `Nat.card (commutator G)`.
 -/
 
 @[expose] public section
