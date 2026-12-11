@@ -51,7 +51,17 @@ instance isDiscreteOrder_bot : @IsSymmetricOrder α ⊥ :=
 
 namespace IsSymmetricOrder
 
-variable [Preorder α] [IsSymmetricOrder α]
+variable [Preorder α]
+
+theorem of_not_lt (h : ∀ a b : α, ¬ (a < b)) : IsSymmetricOrder α where
+  symm a b hab := by
+    by_contra hba
+    exact h a b (lt_of_le_not_ge hab hba)
+
+theorem of_antichain (h : IsAntichain (· < ·) (.univ : Set α)) : IsSymmetricOrder α :=
+  of_not_lt fun a b hab ↦ h (Set.mem_univ a) (Set.mem_univ b) (ne_of_lt hab) hab
+
+variable [IsSymmetricOrder α]
 
 theorem not_lt (a b : α) : ¬ (a < b) :=
   fun hab ↦ not_le_of_gt hab (symm hab.le)
