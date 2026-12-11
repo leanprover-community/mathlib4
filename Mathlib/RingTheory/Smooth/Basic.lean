@@ -355,8 +355,8 @@ theorem of_comp_surjective
   refine ⟨g, AlgHom.ext fun x ↦ congr(f.kerSquareLift.kerLift ($hg x)).trans ?_⟩
   obtain ⟨x, rfl⟩ := (Ideal.quotientKerAlgEquivOfSurjective surj).surjective x
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  simp only [AlgEquiv.coe_toAlgHom, AlgEquiv.symm_apply_apply, AlgHom.coe_id, id_eq]
-  simp only [Ideal.quotientKerAlgEquivOfSurjective_apply]
+  simp_rw [AlgEquiv.coe_toAlgHom, AlgEquiv.symm_apply_apply, AlgHom.coe_id, id_eq,
+    Ideal.quotientKerAlgEquivOfSurjective_apply]
 
 /--
 An `R`-algebra `A` is formally smooth iff "for every `R`-algebra `B`,
