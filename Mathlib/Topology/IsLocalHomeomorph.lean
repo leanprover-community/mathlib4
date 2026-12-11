@@ -315,4 +315,8 @@ lemma injOn_localInverseAt_target : (hf.localInverseAt x).target.InjOn f := by
   hf.injOn_localInverseAt_target (by simp) hf.self_mem_localInverseAt_target <|
     hf.apply_localInverseAt_of_mem hf.apply_self_mem_localInverseAt_source
 
+/-- If `f x = y`, the function `localInverseAt x` sends `y` back to `x`. -/
+lemma localInverseAt_apply_of_eq {y : Y} (h : f x = y) : hf.localInverseAt x y = x :=
+  h ▸ hf.localInverseAt_apply_self
+
 end IsLocalHomeomorph
