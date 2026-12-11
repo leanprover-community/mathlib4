@@ -28,7 +28,6 @@ Finally we prove that reflective functors are `MonadicRightAdjoint` and coreflec
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 open Category CategoryTheory.Functor
@@ -148,7 +147,8 @@ noncomputable def fullyFaithfulROfCompIsoId (adj : L ⊣ R) (j : R ⋙ L ≅ �
 end Adjunction
 
 set_option backward.defeqAttrib.useBackward true in
-/-- Given any adjunction `L ⊣ R`, there is a comparison functor `CategoryTheory.Monad.comparison R`
+/--
+Given any adjunction `L ⊣ R`, there is a comparison functor `CategoryTheory.Monad.comparison R`
 sending objects `Y : D` to Eilenberg-Moore algebras for `L ⋙ R` with underlying object `R.obj X`.
 
 We later show that this is full when `R` is full, faithful when `R` is faithful,
@@ -245,7 +245,7 @@ instance (G : Comonad C) : (Comonad.comparison G.adj).EssSurj where
         coassoc := by simpa using X.coassoc },
       ⟨Comonad.Coalgebra.isoMk (Iso.refl _)⟩⟩
 
-/-- A right adjoint functor `R : D ⥤ C` is *monadic* if the comparison functor `Monad.comparison R`
+/-- A right adjoint functor `R : D ⥤ C` is _monadic_ if the comparison functor `Monad.comparison R`
 from `D` to the category of Eilenberg-Moore algebras for the adjunction is an equivalence.
 -/
 class MonadicRightAdjoint (R : D ⥤ C) where
@@ -277,7 +277,7 @@ noncomputable instance (T : Monad C) : MonadicRightAdjoint T.forget where
   eqv := { }
 
 /--
-A left adjoint functor `L : C ⥤ D` is *comonadic* if the comparison functor `Comonad.comparison L`
+A left adjoint functor `L : C ⥤ D` is _comonadic_ if the comparison functor `Comonad.comparison L`
 from `C` to the category of Eilenberg-Moore algebras for the adjunction is an equivalence.
 -/
 class ComonadicLeftAdjoint (L : C ⥤ D) where

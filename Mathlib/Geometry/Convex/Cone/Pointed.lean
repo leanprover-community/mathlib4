@@ -10,11 +10,10 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-
 /-!
 # Pointed cones
 
-A *pointed cone* is defined to be a submodule of a module where the scalars are restricted to be
+A _pointed cone_ is defined to be a submodule of a module where the scalars are restricted to be
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
@@ -113,6 +112,10 @@ instance : Coe (PointedCone R E) (ConvexCone R E) where
 theorem toConvexCone_injective : Injective ((↑) : PointedCone R E → ConvexCone R E) :=
   fun _ _ => by simp [toConvexCone]
 
+@[simp, norm_cast]
+theorem toConvexCone_inj : (C₁ : ConvexCone R E) = C₂ ↔ C₁ = C₂ :=
+  toConvexCone_injective.eq_iff
+
 @[simp]
 theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointed := by
   simp [toConvexCone, ConvexCone.Pointed]
@@ -179,10 +182,12 @@ def ofConeComb (C : Set E) (nonempty : C.Nonempty)
   .ofLinearComb C nonempty fun x hx y hy ⟨a, ha⟩ ⟨b, hb⟩ => coneComb x hx y hy a ha b hb
 
 variable (R) in
-/-- The cone hull of a set `s` is the smallest pointed cone that contains `s`.
+/--
+The cone hull of a set `s` is the smallest pointed cone that contains `s`.
 
 Pointed cones being defined as submodules over nonnegative scalars, this is implemented as
-the submodule span of `s` w.r.t. nonnegative scalars. -/
+the submodule span of `s` w.r.t. nonnegative scalars.
+-/
 abbrev hull (s : Set E) : PointedCone R E := span R≥0 s
 
 lemma subset_hull {s : Set E} : s ⊆ PointedCone.hull R s := subset_span
@@ -240,7 +245,7 @@ There is already a definition of maps between submodules, `Submodule.map`. In ou
 are induced from linear maps between the ambient modules that are linear over nonnegative scalars.
 Such maps are unlikely to be of any use in practice. So, we construct some API to define maps
 between pointed cones induced from linear maps between the ambient modules that are linear over
-*all* scalars.
+_all_ scalars.
 -/
 
 /-- The image of a pointed cone under an `R`-linear map is a pointed cone. -/

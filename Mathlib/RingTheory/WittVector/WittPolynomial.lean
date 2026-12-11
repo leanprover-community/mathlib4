@@ -51,13 +51,11 @@ In this file we use the following notation
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* [Hazewinkel, _Witt Vectors_][Haze09]
+* [Commelin and Lewis, _Formalizing the Ring of Witt Vectors_][CL21]
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 
@@ -70,11 +68,13 @@ open Finsupp (single)
 variable (p : ℕ)
 variable (R : Type*) [CommRing R]
 
-/-- `wittPolynomial p R n` is the `n`-th Witt polynomial
+/--
+`wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 It is defined as:
 
-`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`. -/
+`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`.
+-/
 noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
@@ -87,7 +87,6 @@ theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
 
 /-! We set up notation locally to this file, to keep statements short and comprehensible.
 This allows us to simply write `W n` or `W_ ℤ n`. -/
-
 
 -- Notation with ring of coefficients explicit
 set_option quotPrecheck false in
@@ -184,7 +183,6 @@ If `p` is invertible in `R`, then the Witt polynomials form a basis
 of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
-
 
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/

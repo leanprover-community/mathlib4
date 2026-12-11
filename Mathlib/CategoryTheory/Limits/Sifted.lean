@@ -23,19 +23,19 @@ preserves finite products. We achieve this characterization in this file.
 
 ## Main results
 
-- `isSifted_of_hasBinaryCoproducts_and_nonempty`: A nonempty category with binary coproducts is
+* `isSifted_of_hasBinaryCoproducts_and_nonempty`: A nonempty category with binary coproducts is
   sifted.
-- `IsSifted.colimPreservesFiniteProductsOfIsSifted`: The `Type`-valued colimit functor for sifted
+* `IsSifted.colimPreservesFiniteProductsOfIsSifted`: The `Type`-valued colimit functor for sifted
   diagrams preserves finite products.
-- `IsSifted.of_colimit_preservesFiniteProducts`: The converse: if the `Type`-valued colimit functor
+* `IsSifted.of_colimit_preservesFiniteProducts`: The converse: if the `Type`-valued colimit functor
   preserves finite products, the category is sifted.
-- `IsSifted.of_final_functor_from_sifted`: A category admitting a final functor from a sifted
+* `IsSifted.of_final_functor_from_sifted`: A category admitting a final functor from a sifted
   category is itself sifted.
 
 ## References
 
-- [nLab, *Sifted category*](https://ncatlab.org/nlab/show/sifted+category)
-- [*Algebraic Theories*, Chapter 2.][Adamek_Rosicky_Vitale_2010]
+- [nLab, _Sifted category_](https://ncatlab.org/nlab/show/sifted+category)
+- [_Algebraic Theories_, Chapter 2.][Adamek_Rosicky_Vitale_2010]
 -/
 
 public section
@@ -162,7 +162,6 @@ open scoped MonoidalCategory.ExternalProduct
 
 variable (X Y : C ⥤ Type u)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Through the isomorphisms `PreservesColimit₂.isoColimitUncurryWhiskeringLeft₂` and
 `externalProductCompDiagIso`, the comparison map `colimit.pre (X ⊠ Y) (diag C)` identifies with the
 product comparison map for the colimit functor. -/

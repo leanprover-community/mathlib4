@@ -26,6 +26,7 @@ There is a coercion from `Subobject X` back to the ambient category `C`
 `P.arrow : (P : C) ⟶ X` is the inclusion morphism.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : Subobject Y ⥤ Subobject X`
 * `def map (f : X ⟶ Y) [Mono f] : Subobject X ⥤ Subobject Y`
 * `def «exists_» [HasImages C] (f : X ⟶ Y) : Subobject X ⥤ Subobject Y`
@@ -72,7 +73,6 @@ In fact, in an abelian category (I'm not sure in what generality beyond that),
 
 @[expose] public section
 
-
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section
@@ -93,7 +93,6 @@ Since `MonoOver X` is a thin category, we use `ThinSkeleton` to take the quotien
 Essentially all the structure defined above on `MonoOver X` descends to `Subobject X`,
 with morphisms becoming inequalities, and isomorphisms becoming equations.
 -/
-
 
 /-- The category of subobjects of `X : C`, defined as isomorphism classes of monomorphisms into `X`.
 -/
@@ -173,7 +172,8 @@ lemma thinSkeleton_mk_representative_eq_self {X : C} (A : Subobject X) :
     ThinSkeleton.mk (representative.obj A) = A :=
   Subobject.skeletal _ ⟨((equivMonoOver X).unitIso.app _).symm⟩
 
-/-- Use choice to pick a representative underlying object in `C` for any `Subobject X`.
+/--
+Use choice to pick a representative underlying object in `C` for any `Subobject X`.
 
 Prefer to use the coercion `P : C` rather than explicitly writing `underlying.obj P`.
 -/
