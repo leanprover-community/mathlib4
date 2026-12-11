@@ -17,7 +17,7 @@ the monad `(T, η_ T, μ_ T)` as well as the co-Kleisli adjunction which gives r
 
 ## References
 
-* [Riehl, *Category theory in context*, Definition 5.2.9][riehl2017]
+* [Riehl, _Category theory in context_, Definition 5.2.9][riehl2017]
 -/
 
 @[expose] public section

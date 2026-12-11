@@ -26,7 +26,7 @@ This definition does not involve signs, but the analogous definition
 of `leftShiftAddEquiv K L n a n' h' : Cochain K L n ≃+ Cochain (K⟦a⟧) L n'`
 when `h' : n + a = n'` does involve signs, as we follow the conventions
 appearing in the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000].
+[Brian Conrad's book _Grothendieck duality and base change_][conrad2000].
 
 ## References
 
