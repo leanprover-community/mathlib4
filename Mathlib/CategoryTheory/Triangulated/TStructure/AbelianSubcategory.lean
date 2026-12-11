@@ -14,6 +14,7 @@ public import Mathlib.CategoryTheory.Triangulated.Triangulated
 Let `ι : A ⥤ C` be a fully faithful additive functor where `A` is
 an additive category and `C` is a triangulated category. We show that `A`
 is an abelian category if the following conditions are satisfied:
+
 * For any object `X` and `Y` in `A`, there is no nonzero morphism
   `ι.obj X ⟶ (ι.obj Y)⟦n⟧` when `n < 0`.
 * Any morphism `f₁ : X₁ ⟶ X₂` in `A` is admissible, i.e. when
@@ -22,7 +23,8 @@ is an abelian category if the following conditions are satisfied:
   and `Q`, and a distinguished triangle `(ι.obj K)⟦1⟧ ⟶ X₃ ⟶ (ι.obj Q) ⟶ ...`.
 
 ## References
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*, 1.2][bbd-1982]
+
+* [Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_, 1.2][bbd-1982]
 -/
 
 @[expose] public section
@@ -280,6 +282,7 @@ variable (ι) in
 /-- Let `ι : A ⥤ C` be a fully faithful additive functor where `A` is
 an additive category and `C` is a triangulated category. The category `A`
 is abelian if the following conditions are satisfied:
+
 * For any object `X` and `Y` in `A`, there is no nonzero morphism
   `ι.obj X ⟶ (ι.obj Y)⟦n⟧` when `n < 0`.
 * Any morphism `f₁ : X₁ ⟶ X₂` in `A` is admissible, i.e. when

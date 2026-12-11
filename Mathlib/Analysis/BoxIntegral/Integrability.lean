@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 In this file we prove that any Bochner integrable function is McShane integrable (hence, it is
 Henstock and `GP` integrable) with the same integral. The proof is based on
-[Russel A. Gordon, *The integrals of Lebesgue, Denjoy, Perron, and Henstock*][Gordon55].
+[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_][Gordon55].
 
 We deduce that the same is true for the Riemann integral for continuous functions.
 
@@ -218,8 +218,8 @@ theorem IntegrableOn.hasBoxIntegral [CompleteSpace E] {f : (ι → ℝ) → E} {
   have hfi' := fun n => ((f n).hasBoxIntegral μ I l hl).integrable
   have hfg_mono : ∀ (x) {m n}, m ≤ n → ‖f n x - g x‖ ≤ ‖f m x - g x‖ := by
     intro x m n hmn
-    rw [← dist_eq_norm, ← dist_eq_norm, dist_nndist, dist_nndist, NNReal.coe_le_coe, ←
-      ENNReal.coe_le_coe, ← edist_nndist, ← edist_nndist]
+    rw [← dist_eq_norm, ← dist_eq_norm, dist_nnDist, dist_nnDist, NNReal.coe_le_coe, ←
+      ENNReal.coe_le_coe, ← eDist_nnDist, ← eDist_nnDist]
     exact SimpleFunc.edist_approxOn_mono hg.measurable _ x hmn
   /- Now consider `ε > 0`. We need to find `r` such that for any tagged partition subordinate
     to `r`, the integral sum is `(μ I + 1 + 1) * ε`-close to the Bochner integral. -/

@@ -23,7 +23,7 @@ We prove the following Gabriel-Popescu theorem: if `C` is a Grothendieck abelian
 
 We closely follow the elementary proof given by Barry Mitchell.
 
-## Future work
+## TODO
 
 The left adjoint `tensorObj G` actually exists as soon as `C` is cocomplete and additive, so the
 construction could be generalized.
@@ -32,7 +32,7 @@ The theorem as stated here implies that `C` is a Serre quotient of `ModuleCat (E
 
 ## References
 
-* [Barry Mitchell, *A quick proof of the Gabriel-Popesco theorem*][mitchell1981]
+* [Barry Mitchell, _A quick proof of the Gabriel-Popesco theorem_][mitchell1981]
 -/
 
 @[expose] public section

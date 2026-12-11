@@ -33,16 +33,12 @@ function, and proves its key properties including invariance under the generator
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], section 1.2
+* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005], section 1.2
 -/
 
-open Function Complex SlashInvariantForm Filter
+open Function Complex SlashInvariantForm Filter UpperHalfPlane
 
-open scoped MatrixGroups
-
-open UpperHalfPlane hiding I
-
-open scoped Real Topology
+open scoped MatrixGroups Real Topology
 
 noncomputable section
 

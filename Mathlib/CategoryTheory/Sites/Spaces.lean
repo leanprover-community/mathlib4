@@ -23,8 +23,8 @@ site, Grothendieck topology, space
 
 ## References
 
-* [nLab, *Grothendieck topology*](https://ncatlab.org/nlab/show/Grothendieck+topology)
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* [nLab, _Grothendieck topology_](https://ncatlab.org/nlab/show/Grothendieck+topology)
+* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
 
 ## Implementation notes
 
@@ -33,7 +33,6 @@ by the pretopology for the purpose of having nice definitional properties for th
 -/
 
 @[expose] public section
-
 
 universe u
 

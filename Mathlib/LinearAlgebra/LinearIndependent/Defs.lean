@@ -25,14 +25,13 @@ statements are equivalent to this one, including `ker (Finsupp.linearCombination
 some versions with explicitly written linear combinations.
 
 ## Main definitions
+
 All definitions are given for families of vectors, i.e. `v : ι → M` where `M` is the module or
 vector space and `ι : Type*` is an arbitrary indexing type.
 
 * `LinearIndependent R v` states that the elements of the family `v` are linearly independent.
-
 * `LinearIndepOn R v s` states that the elements of the family `v` indexed by the members
   of the set `s : Set ι` are linearly independent.
-
 * `LinearIndependent.repr hv x` returns the linear combination representing `x : span R (range v)`
   on the linearly independent vectors `v`, given `hv : LinearIndependent R v`
   (using classical choice). `LinearIndependent.repr hv` is provided as a linear map.
@@ -87,7 +86,6 @@ variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
 
-
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
@@ -97,11 +95,13 @@ def LinearIndependent : Prop :=
   Injective (Finsupp.linearCombination R v)
 
 open Lean PrettyPrinter.Delaborator SubExpr in
-/-- Delaborator for `LinearIndependent` that suggests pretty printing with type hints
+/--
+Delaborator for `LinearIndependent` that suggests pretty printing with type hints
 in case the family of vectors is over a `Set`.
 
 Type hints look like `LinearIndependent fun (v : ↑s) => ↑v` or `LinearIndependent (ι := ↑s) f`,
-depending on whether the family is a lambda expression or not. -/
+depending on whether the family is a lambda expression or not.
+-/
 @[app_delab LinearIndependent]
 meta def delabLinearIndependent : Delab :=
   whenPPOption getPPNotation <|
@@ -137,6 +137,10 @@ theorem linearIndependent_iff_injective_fintypeLinearCombination [Fintype ι] :
 
 alias ⟨LinearIndependent.fintypeLinearCombination_injective, _⟩ :=
   linearIndependent_iff_injective_fintypeLinearCombination
+
+lemma LinearIndependent.eq_zero_of_finsuppLinearCombination (hv : LinearIndependent R v)
+    {w : ι →₀ R} (hw : Finsupp.linearCombination R v w = 0) : w = 0 :=
+  hv (a₂ := 0) (by simpa using hw)
 
 theorem LinearIndependent.injective [Nontrivial R] (hv : LinearIndependent R v) : Injective v := by
   simpa [comp_def]
@@ -290,18 +294,21 @@ lemma not_linearIndepOn_finset_iffₛ {s : Finset ι} :
 
 /-- A family is linearly independent if and only if all of its finite subfamily is
 linearly independent. -/
+lemma linearIndependent_iff_linearIndepOn_finset :
+    LinearIndependent R v ↔ ∀ s : Finset ι, LinearIndepOn R v s := by
+  simp_rw [linearIndependent_iff'ₛ, linearIndepOn_finset_iffₛ]
+
+@[deprecated linearIndependent_iff_linearIndepOn_finset +typeChanged (since := "2026-11-23")]
 theorem linearIndependent_iff_finset_linearIndependent :
     LinearIndependent R v ↔ ∀ (s : Finset ι), LinearIndependent R (v ∘ (Subtype.val : s → ι)) :=
-  ⟨fun H _ ↦ H.comp _ Subtype.val_injective, fun H ↦ linearIndependent_iff'ₛ.2 fun s f g eq i hi ↦
-    Fintype.linearIndependent_iffₛ.1 (H s) (f ∘ Subtype.val) (g ∘ Subtype.val)
-      (by simpa only [← s.sum_coe_sort] using! eq) ⟨i, hi⟩⟩
+  linearIndependent_iff_linearIndepOn_finset
 
 set_option backward.isDefEq.respectTransparency false in
 lemma linearIndepOn_iff_linearIndepOn_finset :
     LinearIndepOn R v s ↔ ∀ t : Finset ι, ↑t ⊆ s → LinearIndepOn R v t where
   mp hv t hts := hv.mono hts
   mpr hv := by
-    rw [LinearIndepOn, linearIndependent_iff_finset_linearIndependent]
+    rw [LinearIndepOn, linearIndependent_iff_linearIndepOn_finset]
     exact fun t ↦ (hv (t.map <| .subtype _) (by simp)).comp (ι' := t)
       (fun x ↦ ⟨x, Finset.mem_map_of_mem (.subtype _) x.property⟩) fun x ↦ by aesop
 
@@ -452,11 +459,13 @@ def LinearIndependent.linearCombinationEquiv (hv : LinearIndependent R v) :
     ← LinearMap.range_le_iff_comap, range_subtype, Submodule.map_top,
     Finsupp.range_linearCombination]
 
-/-- Linear combination representing a vector in the span of linearly independent vectors.
+/--
+Linear combination representing a vector in the span of linearly independent vectors.
 
 Given a family of linearly independent vectors, we can represent any vector in their span as
 a linear combination of these vectors. These are provided by this linear map.
-It is simply one direction of `LinearIndependent.linearCombinationEquiv`. -/
+It is simply one direction of `LinearIndependent.linearCombinationEquiv`.
+-/
 def LinearIndependent.repr (hv : LinearIndependent R v) : span R (range v) →ₗ[R] ι →₀ R :=
   hv.linearCombinationEquiv.symm
 
@@ -899,7 +908,6 @@ end Module
 
 These can be considered generalizations of properties of linear independence in vector spaces.
 -/
-
 
 section Module
 
