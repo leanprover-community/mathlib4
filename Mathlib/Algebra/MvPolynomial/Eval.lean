@@ -18,13 +18,13 @@ and more advanced evaluations that allow one to map the coefficients to differen
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
 ### Definitions
 
@@ -430,7 +430,7 @@ theorem map_rightInverse {f : R →+* S₁} {g : S₁ →+* R} (hf : Function.Ri
 @[simp]
 theorem eval_map (f : R →+* S₁) (g : σ → S₁) (p : MvPolynomial σ R) :
     eval g (map f p) = eval₂ f g p := by
-  apply MvPolynomial.induction_on p <;> · simp +contextual
+  apply MvPolynomial.induction_on p <;> simp +contextual
 
 @[simp]
 theorem eval_comp_map (f : R →+* S₁) (g : σ → S₁) :
@@ -549,10 +549,7 @@ theorem mapAlgHom_id [Algebra R S₁] :
 theorem toRingHom_mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
     ↑(mapAlgHom f : _ →ₐ[R] MvPolynomial σ S₂) =
       (map ↑f : MvPolynomial σ S₁ →+* MvPolynomial σ S₂) :=
-  RingHom.mk_coe _ _ _ _ _
-
-@[deprecated toRingHom_mapAlgHom (since := "2026-05-05")]
-  alias mapAlgHom_coe_ringHom := toRingHom_mapAlgHom
+  RingHom.mk_coe ..
 
 lemma range_mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
     (mapAlgHom f).range.toSubmodule = coeffsIn σ f.range.toSubmodule := by
@@ -566,7 +563,6 @@ end Map
 section Aeval
 
 /-! ### The algebra of multivariate polynomials -/
-
 
 variable [Algebra R S₁] [CommSemiring S₂]
 variable (f : σ → S₁)

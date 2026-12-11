@@ -20,19 +20,16 @@ This file proves analysis theorems for Pochhammer polynomials.
 
 * `Differentiable.descPochhammer_eval` is the proof that the descending Pochhammer polynomial
   `descPochhammer ℝ n` is differentiable.
-
 * `ConvexOn.descPochhammer_eval` is the proof that the descending Pochhammer polynomial
   `descPochhammer ℝ n` is convex on `[n-1, ∞)`.
 
 * `descPochhammer_eval_le_sum_descFactorial` is a special case of **Jensen's inequality**
   for `Nat.descFactorial`.
-
 * `descPochhammer_eval_div_factorial_le_sum_choose` is a special case of **Jensen's inequality**
   for `Nat.choose`.
 -/
 
 public section
-
 
 section DescPochhammer
 
@@ -43,8 +40,8 @@ theorem differentiable_descPochhammer_eval : Differentiable 𝕜 (descPochhammer
   simp [descPochhammer_eval_eq_prod_range, Differentiable.fun_finsetProd]
 
 /-- `descPochhammer 𝕜 n` is continuous. -/
-theorem continuous_descPochhammer_eval : Continuous (descPochhammer 𝕜 n).eval := by
-  exact differentiable_descPochhammer_eval.continuous
+theorem continuous_descPochhammer_eval : Continuous (descPochhammer 𝕜 n).eval :=
+  differentiable_descPochhammer_eval.continuous
 
 lemma deriv_descPochhammer_eval_eq_sum_prod_range_erase (n : ℕ) (k : 𝕜) :
     deriv (descPochhammer 𝕜 n).eval k

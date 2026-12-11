@@ -37,11 +37,10 @@ a version for real-valued non-negative functions is in the `Real` namespace, a v
 `NNReal`-valued functions is in the `NNReal` namespace, and a version for `ENNReal`-valued functions
 is in the `ENNReal` namespace.
 
-- `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
-- `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
-- `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
-- `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
-
+* `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
+* `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
+* `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
+* `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
 
 ### HM-GM inequality:
 
@@ -83,6 +82,9 @@ There are at least two short proofs of this inequality. In our proof we prenorma
 then apply Young's inequality to each $a_ib_i$. Another possible proof would be to deduce this
 inequality from the generalized mean inequality for well-chosen vectors and weights.
 
+As a consequence, we prove Lyapunov's inequality (`NNReal.lyapunov_inequality`): the weighted
+moments $t \mapsto \sum_{i\in s} w_i f_i^t$ are log-convex on $[0, \infty)$.
+
 ### Minkowski's inequality
 
 The inequality says that for `p ≥ 1` the function
@@ -100,14 +102,13 @@ less than or equal to the sum of the maximum values of the summands.
 
 ## TODO
 
-- each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
+* each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
   is to define `StrictConvexOn` functions.
-- generalized mean inequality with any `p ≤ q`, including negative numbers;
-- prove that the power mean tends to the geometric mean as the exponent tends to zero.
+* generalized mean inequality with any `p ≤ q`, including negative numbers;
+* prove that the power mean tends to the geometric mean as the exponent tends to zero.
 -/
 
 public section
-
 
 universe u v
 
@@ -119,7 +120,6 @@ variable {ι : Type u} (s : Finset ι)
 section GeomMeanLEArithMean
 
 /-! ### AM-GM inequality -/
-
 
 namespace Real
 
@@ -194,7 +194,7 @@ theorem geom_mean_eq_arith_mean_weighted_of_constant (w z : ι → ℝ) (x : ℝ
   rw [geom_mean_weighted_of_constant, arith_mean_weighted_of_constant] <;> assumption
 
 /-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
-*positive* weighted version of the AM-GM inequality for real-valued nonnegative functions.
+_positive_ weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` are equal to their center of mass `∑ i ∈ s, w i * z i`;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos` for a version that compares the elements to each
@@ -309,7 +309,7 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
 /-- **AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
-condition for the *positive* weighted version of the AM-GM inequality for real-valued nonnegative
+condition for the _positive_ weighted version of the AM-GM inequality for real-valued nonnegative
 functions.
 
 The condition is that not all elements of `z` are equal to each other;
@@ -507,7 +507,6 @@ theorem harm_mean_le_geom_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0 
   · exact fun i hi ↦ by positivity [hz i hi]
   · rw [Real.inv_rpow]; apply fun i hi ↦ le_of_lt (hz i hi); assumption
 
-
 /-- **HM-GM inequality**: The harmonic mean is less than or equal to the geometric mean. -/
 theorem harm_mean_le_geom_mean {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (z : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i) (hw' : 0 < ∑ i ∈ s, w i) (hz : ∀ i ∈ s, 0 < z i) :
@@ -528,11 +527,9 @@ end Real
 
 end HarmMeanLEGeomMean
 
-
 section Young
 
 /-! ### Young's inequality -/
-
 
 namespace Real
 
@@ -623,7 +620,6 @@ section HoelderMinkowski
 
 /-! ### Hölder's and Minkowski's inequalities -/
 
-
 namespace NNReal
 
 private theorem inner_le_Lp_mul_Lp_of_norm_le_one (f g : ι → ℝ≥0) {p q : ℝ}
@@ -713,6 +709,25 @@ lemma inner_le_weight_mul_Lp (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι 
   · have hp₀ : p ≠ 0 := by positivity
     have hp₁ : 1 - p⁻¹ ≠ 0 := by simp [sub_eq_zero, hp.ne']
     simp [mul_rpow, div_inv_eq_mul, one_mul, one_div, hp₀, hp₁]
+
+/-- **Lyapunov's inequality**, in its log-convexity form: the weighted moments
+`t ↦ ∑ i ∈ s, w i * f i ^ t` are log-convex on `[0, ∞)`. Version for sums over finite sets, with
+`ℝ≥0`-valued functions. -/
+theorem lyapunov_inequality (w f : ι → ℝ≥0) {p q θ : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hθ₀ : 0 ≤ θ)
+    (hθ₁ : θ ≤ 1) :
+    ∑ i ∈ s, w i * f i ^ (θ * p + (1 - θ) * q) ≤
+      (∑ i ∈ s, w i * f i ^ p) ^ θ * (∑ i ∈ s, w i * f i ^ q) ^ (1 - θ) := by
+  obtain rfl | hθ₀ := hθ₀.eq_or_lt
+  · simp
+  obtain rfl | hθ₁ := hθ₁.eq_or_lt
+  · simp
+  have hθ₁' := sub_pos.2 hθ₁
+  convert inner_le_Lp_mul_Lq s (fun i ↦ (w i * f i ^ p) ^ θ) (fun i ↦ (w i * f i ^ q) ^ (1 - θ))
+    (.inv_one_sub_inv hθ₀ hθ₁) using 2 with i
+  · rw [mul_rpow, mul_rpow, ← rpow_mul, ← rpow_mul, mul_mul_mul_comm,
+      ← rpow_add_of_nonneg _ hθ₀.le hθ₁'.le, add_sub_cancel, rpow_one,
+      ← rpow_add_of_nonneg _ (by positivity) (by positivity), mul_comm p, mul_comm q]
+  all_goals simp [← rpow_mul, hθ₀.ne', hθ₁'.ne']
 
 /-- **Hölder inequality**: The (`r`-power of the) `L^r` norm of the product of two functions is
 bounded by the product of (the `r`-powers of) their `L^p` and `L^q` norms when `p`, `q`, and `r`
@@ -978,6 +993,17 @@ lemma inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) 
   norm_cast at *
   exact NNReal.inner_le_weight_mul_Lp _ hp _ _
 
+/-- **Lyapunov's inequality**, in its log-convexity form: the weighted moments
+`t ↦ ∑ i ∈ s, w i * f i ^ t` are log-convex on `[0, ∞)`. Version for sums over finite sets, with
+nonnegative real-valued functions. See `NNReal.lyapunov_inequality` for the `ℝ≥0`-valued
+version. -/
+theorem lyapunov_inequality_of_nonneg {w : ι → ℝ} {θ : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i)
+    (hf : ∀ i ∈ s, 0 ≤ f i) (hp : 0 ≤ p) (hq : 0 ≤ q) (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
+    ∑ i ∈ s, w i * f i ^ (θ * p + (1 - θ) * q) ≤
+      (∑ i ∈ s, w i * f i ^ p) ^ θ * (∑ i ∈ s, w i * f i ^ q) ^ (1 - θ) := by
+  simpa +contextual [hw, hf, ← NNReal.coe_le_coe] using
+    NNReal.lyapunov_inequality s (fun i ↦ (w i).toNNReal) (fun i ↦ (f i).toNNReal) hp hq hθ₀ hθ₁
+
 /-- **Weighted Hölder inequality** in terms of `Finset.expect`. -/
 lemma compact_inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) {w f : ι → ℝ}
     (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ f i) :
@@ -1162,8 +1188,9 @@ theorem inner_le_Lp_mul_Lq (hpq : p.HolderConjugate q) :
   simp_rw [coe_mul, one_div, coe_rpow_of_nonneg _ (inv_nonneg.mpr hpq.pos.le),
     coe_rpow_of_nonneg _ (inv_nonneg.mpr hpq.symm.pos.le), ofNNReal_finsetSum,
     coe_rpow_of_nonneg _ hpq.pos.le, coe_rpow_of_nonneg _ hpq.symm.pos.le] at this
-  convert this using 1 <;> [skip; congr 2] <;> [skip; skip; simp; skip; simp] <;>
-  · refine Finset.sum_congr rfl fun i hi ↦ ?_
+  convert this using 1 <;> [skip; congr 2] <;> [skip; skip; simp; skip; simp]
+  all_goals
+    refine Finset.sum_congr rfl fun i hi ↦ ?_
     simp [H'.1 i hi, H'.2 i hi, -WithZero.coe_mul]
 
 /-- **Weighted Hölder inequality**. -/

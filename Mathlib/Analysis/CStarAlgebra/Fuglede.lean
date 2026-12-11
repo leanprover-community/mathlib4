@@ -12,7 +12,6 @@ import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Analysis.Complex.Liouville
 
-
 /-! # The Fuglede–Putnam–Rosenblum theorem
 
 Let `A` be a C⋆-algebra, and let `a b x : A`. The Fuglede–Putnam–Rosenblum theorem states that
@@ -40,10 +39,10 @@ but the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
 
 ## Main results
 
-+ `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
+* `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
   are interwined by `x` (i.e., `SemiconjBy x a b`, that is, `x * a = b * x`), then `star a` and
   `star b` are also intertwined by `x`.
-+ `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
+* `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
   C⋆-algebra in terms of exponentials.
 
 ## References
@@ -53,7 +52,6 @@ but the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
 + [rosenblum1958] M. Rosenblum, "On a theorem of Fuglede and Putnam"
 + [cater1961] S. Cater, "Observations on a paper by Rosenblum"
 -/
-
 
 open NormedSpace selfAdjoint Bornology Complex
 open scoped ComplexStarModule
@@ -110,7 +108,7 @@ public lemma isStarNormal_iff_forall_exp_mul_exp_mem_unitary {a : A} :
   refine ⟨fun ha x ↦ ?_, fun ha ↦ ?_⟩
   /- If `a` is normal, then clearly `exp (x • a) * exp (- x • star a) = exp (I • x • 2 • ℑ a)`
   and the latter is clearly an exponential unitary. -/
-  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).2
+  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).property
     have hcomm := star_comm_self (x := a) |>.symm.smul_left x |>.smul_right (-x)
     rw [← exp_add_of_commute hcomm]
     simp [imaginaryPart_apply_coe, smul_comm (2 : ℝ) I, smul_comm x I, smul_smul I I, smul_add x,

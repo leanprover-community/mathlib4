@@ -19,7 +19,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 This file shows that if `K` is a nonarchimedean normed field and `L/K` is an algebraic extension,
 then there is a natural extension of the norm on `K` to a `K`-algebra norm on `L`, the so-called
-*spectral norm*. The spectral norm of an element of `L` only depends on its minimal polynomial
+_spectral norm_. The spectral norm of an element of `L` only depends on its minimal polynomial
 over `K`, so for `K ⊆ L ⊆ M` two extensions of `K`, the spectral norm on `M` restricts to the
 spectral norm on `L`. This work can be used to uniquely extend the `p`-adic norm on `ℚ_[p]` to an
 algebraic closure of `ℚ_[p]`, for example.
@@ -27,7 +27,7 @@ algebraic closure of `ℚ_[p]`, for example.
 ## Details
 
 We define the spectral value and the spectral norm. We prove the norm extension theorem
-[S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*
+[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
 (Theorem 3.2.1/2)][bosch-guntzer-remmert] : given a nonarchimedean normed field `K` and an algebraic
 extension `L/K`, the spectral norm is a power-multiplicative `K`-algebra norm on `L` extending
 the norm on `K`. All `K`-algebra automorphisms of `L` are isometries with respect to this norm.
@@ -38,11 +38,11 @@ Moreover, we also prove the unique norm extension theorem: if `K` is a field com
 to a nontrivial nonarchimedean multiplicative norm and `L/K` is an algebraic extension, then the
 spectral norm on `L` is a nonarchimedean multiplicative norm, and any power-multiplicative
 `K`-algebra norm on `L` coincides with the spectral norm. More over, if `L/K` is finite, then `L`
-is a complete space. This result is [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*
+is a complete space. This result is [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
 (Theorem 3.2.4/2)][bosch-guntzer-remmert].
 
 As a prerequisite, we formalize the proof of [S. Bosch, U. Güntzer, R. Remmert,
-*Non-Archimedean Analysis* (Proposition 3.1.2/1)][bosch-guntzer-remmert].
+_Non-Archimedean Analysis_ (Proposition 3.1.2/1)][bosch-guntzer-remmert].
 
 ## Main Definitions
 
@@ -70,7 +70,8 @@ As a prerequisite, we formalize the proof of [S. Bosch, U. Güntzer, R. Remmert,
   with respect to topology induced by the spectral norm.
 
 ## References
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+
+* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
 
 ## Tags
 
@@ -82,7 +83,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 open Polynomial
 
 open scoped Polynomial
-
 
 noncomputable section
 
@@ -232,7 +232,7 @@ variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]
 
 open Nat in
 /-- The norm of any root of `p` is bounded by the spectral value of `p`. See
-[S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*
+[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
 (Proposition 3.1.2/1(1))][bosch-guntzer-remmert]. -/
 theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) {p : K[X]} (hp : p.Monic) {x : L} (hx : aeval x p = 0) :
@@ -260,15 +260,8 @@ theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     have h_lt : f ((Finset.range p.natDegree).sum fun i : ℕ ↦ p.coeff i • x ^ i) <
         f (x ^ p.natDegree) := by
       have hn' (n : ℕ) (hn : n < p.natDegree) : f (p.coeff n • x ^ n) < f (x ^ p.natDegree) := by
-        by_cases hn0 : n = 0
-        · rw [hn0, pow_zero, map_smul_eq_mul, hf_pm _ (succ_le_iff.mpr h_deg),
-            ← Nat.sub_zero p.natDegree, ← hn0]
-          exact (mul_le_of_le_one_right (norm_nonneg _) hf_pm.map_one_le_one).trans_lt (hn_lt n hn)
-        · have : p.natDegree = p.natDegree - n + n := by rw [Nat.sub_add_cancel (le_of_lt hn)]
-          rw [map_smul_eq_mul, hf_pm _ (succ_le_iff.mp (pos_iff_ne_zero.mpr hn0)),
-            hf_pm _ (succ_le_iff.mpr h_deg), this, pow_add]
-          gcongr
-          exact hn_lt n hn
+        grw [map_smul_eq_mul, hf_pm.map_pow, hf_pm.map_pow, hn_lt n hn, ← pow_add,
+          Nat.sub_add_cancel hn.le]
       set g := fun i : ℕ ↦ p.coeff i • x ^ i
       obtain ⟨m, hm_in, hm⟩ : ∃ (m : ℕ) (_ : 0 < p.natDegree → m < p.natDegree),
           f ((Finset.range p.natDegree).sum g) ≤ f (g m) := by
@@ -289,7 +282,7 @@ open Multiset
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If `f` is a nonarchimedean, power-multiplicative `K`-algebra norm on `L`, then the spectral
 value of a polynomial `p : K[X]` that decomposes into linear factors in `L` is equal to the
-maximum of the norms of the roots. See [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*
+maximum of the norms of the roots. See [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
 (Proposition 3.1.2/1(2))][bosch-guntzer-remmert]. -/
 theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) (hf1 : f 1 = 1) (p : K[X]) (s : Multiset L)
@@ -363,7 +356,6 @@ theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf
     · simp only [spectralValueTerms, ite_eq_right hm, h_le]
 
 end BddBySpectralValue
-
 
 section spectralNorm
 
@@ -459,7 +451,7 @@ section FiniteNormal
 variable (K L) [h_fin : FiniteDimensional K L] [hn : Normal K L]
 
 /--
-If `L/K` is finite and normal, then `spectralNorm K L x = supr (λ (σ : Gal(L/K)), f (σ x))`. -/
+If `L/K` is finite and normal, then `spectralNorm K L x = ⨆ σ : Gal(L/K), f (σ x)`. -/
 theorem spectralNorm_eq_iSup_of_finiteDimensional_normal
     {f : AlgebraNorm K L} (hf_pm : IsPowMul f) (hf_na : IsNonarchimedean f)
     (hf_ext : ∀ (x : K), f (algebraMap K L x) = ‖x‖) (x : L) :
@@ -707,7 +699,7 @@ theorem spectralNorm_unique_field_norm_ext [CompleteSpace K]
     {f : AbsoluteValue L ℝ} (hf_ext : ∀ (x : K), f (algebraMap K L x) = ‖x‖) (x : L) :
     f x = spectralNorm K L x := by
   set g : AlgebraNorm K L :=
-    { MulRingNorm.mulRingNormEquivAbsoluteValue.invFun f with
+    { MulRingNorm.ofAbsoluteValue f with
       smul' k x := by
         simp only [AddGroupSeminorm.toFun_eq_coe, MulRingSeminorm.toFun_eq_coe]
         rw [Algebra.smul_def, map_mul]
@@ -715,7 +707,7 @@ theorem spectralNorm_unique_field_norm_ext [CompleteSpace K]
         rw [← hf_ext k]
         rfl
       mul_le' x y := by simp [AddGroupSeminorm.toFun_eq_coe, MulRingSeminorm.toFun_eq_coe] }
-  have hg_pow : IsPowMul g := MulRingNorm.isPowMul _
+  have hg_pow : IsPowMul g := .ofHom (MulRingNorm.ofAbsoluteValue f)
   have hgx : f x = g x := rfl
   rw [hgx, spectralNorm_unique hg_pow, spectralAlgNorm_def]
 
@@ -727,7 +719,7 @@ theorem NormedAlgebra.norm_eq_spectralNorm {L : Type*} [NormedField L] [NormedAl
     [Algebra.IsAlgebraic K L] [CompleteSpace K] (x : L) : ‖x‖ = spectralNorm K L x := by
   rw [← toMulAlgebraNorm_apply K L x, ← spectralAlgNorm_def, ← MulAlgebraNorm.coe_AlgebraNorm,
       spectralNorm_unique (f := (toMulAlgebraNorm K L).toAlgebraNorm)
-      (MulRingNorm.isPowMul (toMulAlgebraNorm K L).toMulRingNorm)]
+      (.ofHom (toMulAlgebraNorm K L))]
 
 section CompleteSpace
 

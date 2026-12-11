@@ -22,7 +22,8 @@ In this file we prove the existence and uniqueness of splitting fields.
 * `Polynomial.IsSplittingField.algEquiv`: Every splitting field of a polynomial `f` is isomorphic
   to `SplittingField f` and thus, being a splitting field is unique up to isomorphism.
 
-## Implementation details
+## Implementation notes
+
 We construct a `SplittingFieldAux` without worrying about whether the instances satisfy nice
 definitional equalities. Then the actual `SplittingField` is defined to be a quotient of a
 `MvPolynomial` ring by the kernel of the obvious map into `SplittingFieldAux`. Because the
@@ -101,7 +102,8 @@ theorem natDegree_removeFactor (f : K[X]) : f.removeFactor.natDegree = f.natDegr
 theorem natDegree_removeFactor' {f : K[X]} {n : ℕ} (hfn : f.natDegree = n + 1) :
     f.removeFactor.natDegree = n := by rw [natDegree_removeFactor, hfn, n.add_sub_cancel]
 
-/-- Auxiliary construction to a splitting field of a polynomial, which removes
+/--
+Auxiliary construction to a splitting field of a polynomial, which removes
 `n` (arbitrarily-chosen) factors.
 
 It constructs the type, proves that is a field and algebra over the base field.
@@ -211,7 +213,7 @@ end SplittingFieldAux
 @[stacks 09HV "The construction of the splitting field."]
 def SplittingField (f : K[X]) :=
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
-    RingHom.ker (MvPolynomial.aeval (R := K) id).toRingHom
+    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.aeval (R := K) id)
 deriving Inhabited
 
 namespace SplittingField
@@ -304,7 +306,7 @@ instance (f : K[X]) : Module.IsTorsionFree K f.SplittingField :=
 def algEquiv (f : K[X]) [h : IsSplittingField K L f] : L ≃ₐ[K] SplittingField f :=
   AlgEquiv.ofBijective (lift L f <| splits (SplittingField f) f) <|
     have := finiteDimensional L f
-    ((Algebra.IsAlgebraic.of_finite K L).algHom_bijective₂ _ <| lift _ f h.1).1
+    ((Algebra.IsAlgebraic.of_finite K L).algHom_bijective₂ _ <| lift _ f h.splits').1
 
 end IsSplittingField
 

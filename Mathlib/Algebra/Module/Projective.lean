@@ -27,10 +27,8 @@ Let `R` be a ring (or a semiring) and let `M` be an `R`-module.
 
 * `Module.projective_lifting_property` : a map from a projective module can be lifted along
   a surjection.
-
 * `Module.Projective.of_lifting_property` : If for all R-module surjections `A →ₗ B`, all
   maps `M →ₗ B` lift to `M →ₗ A`, then `M` is projective.
-
 * `Module.Projective.of_free` : Free modules are projective
 
 ## Implementation notes
@@ -227,7 +225,7 @@ theorem Projective.iff_split' [Small.{w} R] [Small.{w} P] : Module.Projective R 
     e.symm.toLinearMap ∘ₗ i, (linearCombination R id) ∘ₗ e.toLinearMap, ?_⟩,
       fun ⟨_, _, _, _, i, s, H⟩ ↦ Projective.of_split i s H⟩
   apply LinearMap.ext
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply, e.apply_symm_apply]
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, e.apply_symm_apply]
   exact hi
 
 /-- A module is projective iff it is the direct summand of a free module. -/

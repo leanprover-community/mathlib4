@@ -25,21 +25,21 @@ for this.)
 
 In the above, the pairing function is primitive recursive by definition.
 This deviates from the textbook definition of primitive recursive functions,
-which instead work with *`n`-ary* functions. We formalize the textbook
+which instead work with _`n`-ary_ functions. We formalize the textbook
 definition in `Nat.Primrec'`. `Nat.Primrec'.prim_iff` then proves it is
 equivalent to our chosen formulation. For more discussion of this and
 other design choices in this formalization, see [carneiro2019].
 
 ## Main definitions
 
-- `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
-- `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
-- `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
+* `Nat.Primrec f`: `f` is primitive recursive, for functions `f : ℕ → ℕ`
+* `Primrec f`: `f` is primitive recursive, for functions between `Primcodable` types
+* `Primcodable α`: well-behaved encoding of `α` into `ℕ`, i.e. one such that roundtripping through
   the encoding functions adds no computational power
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section
@@ -118,7 +118,8 @@ end Primrec
 
 end Nat
 
-/-- A `Primcodable` type is, essentially, an `Encodable` type for which
+/--
+A `Primcodable` type is, essentially, an `Encodable` type for which
 the encode/decode functions are primitive recursive.
 However, such a definition is circular.
 
@@ -127,7 +128,8 @@ Instead, we ask that the composition of `decode : ℕ → Option α` with
 the identity function, restricted to the image of `encode`.
 Thus, in a way, the added requirement ensures that no predicates
 can be smuggled in through a cunning choice of the subset of `ℕ` into
-which the type is encoded. -/
+which the type is encoded.
+-/
 class Primcodable (α : Type*) extends Encodable α where
   prim (α) : Nat.Primrec fun n => Encodable.encode (decode n)
 
@@ -769,7 +771,6 @@ namespace Primrec
 variable {α : Type*} {β : Type*} {γ : Type*} {σ : Type*}
 variable [Primcodable α] [Primcodable β] [Primcodable γ] [Primcodable σ]
 
-
 theorem sumInl : Primrec (@Sum.inl α β) :=
   encode_iff.1 <| nat_double.comp Primrec.encode
 
@@ -841,7 +842,6 @@ instance ulower : Primcodable (ULower α) :=
 
 end ULower
 
-
 end Primcodable
 
 namespace Primrec
@@ -849,27 +849,31 @@ namespace Primrec
 variable {α : Type*} {β : Type*}
 variable [Primcodable α] [Primcodable β]
 
-theorem subtype_val {p : α → Prop} [DecidablePred p] {hp : PrimrecPred p} :
+theorem subtypeVal {p : α → Prop} [DecidablePred p] {hp : PrimrecPred p} :
     haveI := Primcodable.subtype hp
     Primrec (@Subtype.val α p) := by
   let := Primcodable.subtype hp
   refine (Primcodable.prim (Subtype p)).of_eq fun n => ?_
   rcases @decode (Subtype p) _ n with (_ | ⟨a, h⟩) <;> rfl
 
-theorem subtype_val_iff {p : β → Prop} [DecidablePred p] {hp : PrimrecPred p} {f : α → Subtype p} :
+@[deprecated (since := "2026-11-10")] alias subtype_val := subtypeVal
+
+theorem subtypeVal_iff {p : β → Prop} [DecidablePred p] {hp : PrimrecPred p} {f : α → Subtype p} :
     haveI := Primcodable.subtype hp
-    (Primrec fun a => (f a).1) ↔ Primrec f := by
+    (Primrec fun a => (f a).val) ↔ Primrec f := by
   let := Primcodable.subtype hp
-  refine ⟨fun h => ?_, fun hf => subtype_val.comp hf⟩
+  refine ⟨fun h => ?_, fun hf => subtypeVal.comp hf⟩
   refine Nat.Primrec.of_eq h fun n => ?_
   rcases @decode α _ n with - | a; · rfl
   simp; rfl
+
+@[deprecated (since := "2026-11-10")] alias subtype_val_iff := subtypeVal_iff
 
 theorem subtype_mk {p : β → Prop} [DecidablePred p] {hp : PrimrecPred p} {f : α → β}
     {h : ∀ a, p (f a)} (hf : Primrec f) :
     haveI := Primcodable.subtype hp
     Primrec fun a => @Subtype.mk β p (f a) (h a) :=
-  subtype_val_iff.1 hf
+  subtypeVal_iff.1 hf
 
 theorem option_get {f : α → Option β} {h : ∀ a, (f a).isSome} :
     Primrec f → Primrec fun a => (f a).get (h a) := by
@@ -884,11 +888,11 @@ theorem ulower_down : Primrec (ULower.down : α → ULower α) :=
 
 theorem ulower_up : Primrec (ULower.up : ULower α → α) :=
   letI : ∀ a, Decidable (a ∈ Set.range (encode : α → ℕ)) := decidableRangeEncode _
-  option_get (Primrec.decode₂.comp (subtype_val (hp := Primcodable.mem_range_encode)))
+  option_get (Primrec.decode₂.comp (subtypeVal (hp := Primcodable.mem_range_encode)))
 
-theorem fin_val_iff {n} {f : α → Fin n} : (Primrec fun a => (f a).1) ↔ Primrec f := by
+theorem fin_val_iff {n} {f : α → Fin n} : (Primrec fun a => (f a).val) ↔ Primrec f := by
   let : Primcodable { a // a < n } := Primcodable.subtype (nat_lt.comp .id (const _))
-  exact (Iff.trans (by rfl) subtype_val_iff).trans (of_equiv_iff _)
+  exact (Iff.trans (by rfl) subtypeVal_iff).trans (of_equiv_iff _)
 
 theorem fin_val {n} : Primrec (fun (i : Fin n) => (i : ℕ)) :=
   fin_val_iff.2 .id
