@@ -9,6 +9,9 @@ public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.Tactic.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valuative Relations
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous functions vanishing at infinity
 

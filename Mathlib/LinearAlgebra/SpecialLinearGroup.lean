@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The special linear group of a module
 

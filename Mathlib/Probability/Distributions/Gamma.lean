@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Probability.CDF
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Gamma distributions over ℝ
 
 Define the gamma measure over the reals.

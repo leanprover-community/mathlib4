@@ -13,6 +13,9 @@ import Mathlib.Algebra.QuadraticAlgebra.Integral
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Polynomial.RationalRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic algebras over `ℤ`
 

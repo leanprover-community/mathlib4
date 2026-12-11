@@ -9,6 +9,9 @@ public import Mathlib.Tactic.TautoSet
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete subsets of topological spaces
 

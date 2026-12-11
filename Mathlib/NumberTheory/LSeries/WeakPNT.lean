@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 import Mathlib.NumberTheory.LSeries.WienerIkehara
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The weak prime number theorem
 

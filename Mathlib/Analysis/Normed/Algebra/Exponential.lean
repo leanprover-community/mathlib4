@@ -13,6 +13,9 @@ import Mathlib.Algebra.Algebra.TransferInstance
 import Mathlib.Algebra.Ring.Action.ConjAct
 import Mathlib.Data.Nat.Choose.Cast
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential in a Banach algebra
 

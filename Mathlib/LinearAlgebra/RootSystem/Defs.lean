@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Reflection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Root data and root systems
 

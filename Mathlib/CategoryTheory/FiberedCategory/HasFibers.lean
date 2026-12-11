@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fibers of functors
 

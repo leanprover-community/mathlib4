@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Module
 public import Mathlib.RingTheory.Morita.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morita Equivalence between `R` and `Mₙ(R)`
 

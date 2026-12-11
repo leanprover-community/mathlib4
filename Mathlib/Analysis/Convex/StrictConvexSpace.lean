@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Analysis.Normed.Module.Ray
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strictly convex spaces
 

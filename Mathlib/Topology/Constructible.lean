@@ -9,6 +9,9 @@ public import Mathlib.Order.BooleanSubalgebra
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Spectral.Prespectral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructible sets
 

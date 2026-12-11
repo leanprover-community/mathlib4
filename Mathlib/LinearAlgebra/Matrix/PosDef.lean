@@ -16,6 +16,9 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.LinearAlgebra.Matrix.Vec
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Positive Definite Matrices
 
 This file defines positive (semi)definite matrices and connects the notion to positive definiteness

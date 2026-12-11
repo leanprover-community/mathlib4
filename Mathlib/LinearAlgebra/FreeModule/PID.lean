@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Free modules over PID
 
 A free `R`-module `M` is a module with a basis over `R`,

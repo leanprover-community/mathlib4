@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extremal graph theory
 

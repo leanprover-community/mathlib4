@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 public import Mathlib.Topology.JacobsonSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The prime spectrum of a Jacobson ring
 
