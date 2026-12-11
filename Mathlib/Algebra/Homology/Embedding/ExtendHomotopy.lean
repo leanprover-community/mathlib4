@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.HomotopyCategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The extension functor on the homotopy categories
 
@@ -40,7 +43,6 @@ noncomputable def homAux (i' j' : Option ι) : extend.X K i' ⟶ extend.X L j' :
   | _, none => 0
   | some i, some j => φ i j
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma homAux_eq (i' j' : Option ι) (i j : ι) (hi : i' = some i) (hj : j' = some j) :
     homAux φ i' j' = (extend.XIso K hi).hom ≫ φ i j ≫ (extend.XIso L hj).inv := by
   subst hi hj
@@ -158,7 +160,6 @@ lemma ofExtend_extend (h : Homotopy f g) (e : c.Embedding c') [e.IsRelIff] :
     (h.extend e).ofExtend = h := by
   ext i j
   simp [ofExtend_hom, h.extend_hom_eq e rfl rfl]
-
 
 /-- If `e : c.Embedding c'` is an embedding of complex shapes,
 `f` and `g` are morphism between cochain complexes of shape `c`,
