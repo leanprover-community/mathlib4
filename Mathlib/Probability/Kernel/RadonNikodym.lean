@@ -15,6 +15,7 @@ Let `α` and `γ` be two measurable spaces, where either `α` is countable or `�
 countably generated. Let `κ, η : Kernel α γ` be finite kernels.
 Then there exists a function `Kernel.rnDeriv κ η : α → γ → ℝ≥0∞` jointly measurable on `α × γ`
 and a kernel `Kernel.singularPart κ η : Kernel α γ` such that
+
 * `κ = Kernel.withDensity η (Kernel.rnDeriv κ η) + Kernel.singularPart κ η`,
 * for all `a : α`, `Kernel.singularPart κ η a ⟂ₘ η a`,
 * for all `a : α`, `Kernel.singularPart κ η a = 0 ↔ κ a ≪ η a`,
@@ -81,11 +82,13 @@ variable {α γ : Type*} {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} {
   [hαγ : MeasurableSpace.CountableOrCountablyGenerated α γ]
 
 open scoped Classical in
-/-- Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
+/--
+Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
 `ProbabilityTheory.Kernel.singularPart`.
 
 This has the properties we want for a Radon-Nikodym derivative only if `κ ≪ ν`. The definition of
-`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`. -/
+`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`.
+-/
 noncomputable
 def rnDerivAux (κ η : Kernel α γ) (a : α) (x : γ) : ℝ :=
   if hα : Countable α then ((κ a).rnDeriv (η a) x).toReal

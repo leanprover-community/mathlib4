@@ -25,7 +25,7 @@ correlate in the uniform measure.
 
 ## References
 
-* [D. J. Kleitman, *Families of non-disjoint subsets*][kleitman1966]
+* [D. J. Kleitman, _Families of non-disjoint subsets_][kleitman1966]
 -/
 
 public section

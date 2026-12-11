@@ -17,7 +17,7 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ private theorem list_casesOn' {f : α → List β} {g : α → σ} {h : α → �
   have :
     @Primrec _ (Option σ) _ _ fun a =>
       (@decode (Option (β × List β)) _ (encode (f a))).map fun o => Option.casesOn o (g a) (h a) :=
-    ((@map_decode_iff _ (Option (β × List β)) _ _ _ _ _).2 <|
+    ((@map_decode_iff _ (Option (β × List β)) ..).2 <|
       to₂ <|
         option_casesOn snd (hg.comp fst) (hh.comp₂ (fst.comp₂ Primrec₂.left) Primrec₂.right)).comp
       .id (encode_iff.2 hf)
