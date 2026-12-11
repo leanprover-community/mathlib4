@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Free modules over PID
 
 A free `R`-module `M` is a module with a basis over `R`,
@@ -26,15 +29,15 @@ it would be equal to `finrank R M` if `R` is a field and `M` is a vector space.
 In this section, `M` is a free and finitely generated `R`-module, and
 `N` is a submodule of `M`.
 
-- `Submodule.inductionOnRank`: if `P` holds for `⊥ : Submodule R M` and if
+* `Submodule.inductionOnRank`: if `P` holds for `⊥ : Submodule R M` and if
   `P N` follows from `P N'` for all `N'` that are of lower rank, then `P` holds
   on all submodules
 
-- `Submodule.exists_basis_of_pid`: if `R` is a PID, then `N : Submodule R M` is
+* `Submodule.exists_basis_of_pid`: if `R` is a PID, then `N : Submodule R M` is
   free and finitely generated. This is the first part of the structure theorem
   for modules.
 
-- `Submodule.smithNormalForm`: if `R` is a PID, then `M` has a basis
+* `Submodule.smithNormalForm`: if `R` is a PID, then `M` has a basis
   `bM` and `N` has a basis `bN` such that `bN i = a i • bM i`.
   Equivalently, a linear map `f : M →ₗ M` with `range f = N` can be written as
   a matrix in Smith normal form, a diagonal matrix with the coefficients `a i`
@@ -43,7 +46,6 @@ In this section, `M` is a free and finitely generated `R`-module, and
 ## Tags
 
 free module, finitely generated module, rank, structure theorem
-
 -/
 
 @[expose] public section
@@ -66,10 +68,10 @@ theorem eq_bot_of_generator_maximal_map_eq_zero (b : Basis ι R M) {N : Submodul
   intro x hx
   refine b.ext_elem fun i ↦ ?_
   rw [(eq_bot_iff_generator_eq_zero _).mpr hgen] at hϕ
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   exact
-    (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <| hϕ (Finsupp.lapply i ∘ₗ ↑b.repr)) _
-      ⟨x, hx, rfl⟩
+    (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <|
+      hϕ (FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr)) _ ⟨x, hx, rfl⟩
 
 theorem eq_bot_of_generator_maximal_submoduleImage_eq_zero {N O : Submodule R M} (b : Basis ι R O)
     (hNO : N ≤ O) {ϕ : O →ₗ[R] R} (hϕ : ∀ ψ : O →ₗ[R] R, ¬ϕ.submoduleImage N < ψ.submoduleImage N)
@@ -78,8 +80,9 @@ theorem eq_bot_of_generator_maximal_submoduleImage_eq_zero {N O : Submodule R M}
   intro x hx
   refine (mk_eq_zero _ _).mp (show (⟨x, hNO hx⟩ : O) = 0 from b.ext_elem fun i ↦ ?_)
   rw [(eq_bot_iff_generator_eq_zero _).mpr hgen] at hϕ
-  rw [map_zero, Finsupp.zero_apply]
-  refine (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <| hϕ (Finsupp.lapply i ∘ₗ ↑b.repr)) _ ?_
+  rw [map_zero, zero_apply]
+  refine (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <|
+    hϕ (FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr)) _ ?_
   exact (LinearMap.mem_submoduleImage_of_le hNO).mpr ⟨x, hx, rfl⟩
 
 end Ring
@@ -105,7 +108,7 @@ open Submodule.IsPrincipal
 
 theorem generator_maximal_submoduleImage_dvd {N O : Submodule R M} (hNO : N ≤ O) {ϕ : O →ₗ[R] R}
     (hϕ : ∀ ψ : O →ₗ[R] R, ¬ϕ.submoduleImage N < ψ.submoduleImage N)
-    [(ϕ.submoduleImage N).IsPrincipal] (y : M) (yN : y ∈ N)
+    (y : M) (yN : y ∈ N)
     (ϕy_eq : ϕ ⟨y, hNO yN⟩ = generator (ϕ.submoduleImage N)) (ψ : O →ₗ[R] R) :
     generator (ϕ.submoduleImage N) ∣ ψ ⟨y, hNO yN⟩ := by
   let a : R := generator (ϕ.submoduleImage N)
@@ -137,7 +140,8 @@ theorem generator_maximal_submoduleImage_dvd {N O : Submodule R M} (hNO : N ≤ 
 
 variable [IsDomain R]
 
-/-- The induction hypothesis of `Submodule.basisOfPid` and `Submodule.smithNormalForm`.
+/--
+The induction hypothesis of `Submodule.basisOfPid` and `Submodule.smithNormalForm`.
 
 Basically, it says: let `N ≤ M` be a pair of submodules, then we can find a pair of
 submodules `N' ≤ M'` of strictly smaller rank, whose basis we can extend to get a basis
@@ -188,7 +192,7 @@ theorem Submodule.basis_of_pid_aux [Finite ι] {O : Type*} [AddCommGroup O] [Mod
   choose c hc using hdvd
   cases nonempty_fintype ι
   let y' : O := ∑ i, c i • b'M i
-  have y'M : y' ∈ M := M.sum_mem fun i _ ↦ M.smul_mem (c i) (b'M i).2
+  have y'M : y' ∈ M := M.sum_mem fun i _ ↦ M.smul_mem (c i) (b'M i).property
   have mk_y' : (⟨y', y'M⟩ : M) = ∑ i, c i • b'M i :=
     Subtype.ext
       (show y' = M.subtype _ by
@@ -267,7 +271,8 @@ theorem Submodule.basis_of_pid_aux [Finite ι] {O : Type*} [AddCommGroup O] [Mod
   · rw [Fin.castLE_succ]
     simp only [Fin.cons_succ, Function.comp_apply, coe_inclusion, h i]
 
-/-- A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 This is a `lemma` to make the induction a bit easier. To actually access the basis,
@@ -290,7 +295,8 @@ theorem Submodule.nonempty_basis_of_pid {ι : Type*} [Finite ι] (b : Basis ι R
   obtain ⟨bN, _hbN⟩ := h' n' bN'
   exact ⟨n' + 1, ⟨bN⟩⟩
 
-/-- A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule of a free `R`-module of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 See also the stronger version `Submodule.smithNormalForm`.
@@ -306,7 +312,8 @@ theorem Submodule.basisOfPid_bot {ι : Type*} [Finite ι] (b : Basis ι R M) :
   obtain rfl : n = 0 := by simpa using Fintype.card_eq.mpr ⟨e⟩
   exact Sigma.eq rfl (Basis.eq_of_apply_eq finZeroElim)
 
-/-- A submodule inside a free `R`-submodule of finite rank is also a free `R`-module of finite rank,
+/--
+A submodule inside a free `R`-submodule of finite rank is also a free `R`-module of finite rank,
 if `R` is a principal ideal domain.
 
 See also the stronger version `Submodule.smithNormalFormOfLE`.
@@ -327,49 +334,25 @@ noncomputable def Submodule.basisOfPidOfLESpan {ι : Type*} [Finite ι] {b : ι 
 noncomputable def Module.basisOfFiniteTypeTorsionFree [Fintype ι] {s : ι → M}
     (hs : span R (range s) = ⊤) [IsTorsionFree R M] : Σ n : ℕ, Basis (Fin n) R M := by
   classical
-    -- We define `N` as the submodule spanned by a maximal linear independent subfamily of `s`
-    have := exists_maximal_linearIndepOn R s
-    let I : Set ι := this.choose
-    obtain
-      ⟨indepI : LinearIndependent R (s ∘ (fun x => x) : I → M), hI :
-        ∀ i ∉ I, ∃ a : R, a ≠ 0 ∧ a • s i ∈ span R (s '' I)⟩ :=
-      this.choose_spec
-    let N := span R (range (s ∘ (fun x => x) : I → M))
-    -- same as `span R (s '' I)` but more convenient
-    let _sI : I → N := fun i ↦ ⟨s i.1, subset_span (mem_range_self i)⟩
-    -- `s` restricted to `I` is a basis of `N`
-    let sI_basis : Basis I R N := Basis.span indepI
-    -- Our first goal is to build `A ≠ 0` such that `A • M ⊆ N`
-    have exists_a : ∀ i : ι, ∃ a : R, a ≠ 0 ∧ a • s i ∈ N := by
-      intro i
-      by_cases hi : i ∈ I
-      · use 1, zero_ne_one.symm
-        rw [one_smul]
-        exact subset_span (mem_range_self (⟨i, hi⟩ : I))
-      · simpa [image_eq_range s I] using! hI i hi
-    choose a ha ha' using exists_a
-    let A := ∏ i, a i
-    have hA : A ≠ 0 := by
-      rw [Finset.prod_ne_zero_iff]
-      simpa using! ha
-    -- `M ≃ A • M` because `M` is torsion free and `A ≠ 0`
-    let φ : M →ₗ[R] M := LinearMap.lsmul R M A
-    have : LinearMap.ker φ = ⊥ := LinearMap.ker_lsmul hA
-    let ψ := LinearEquiv.ofInjective φ (LinearMap.ker_eq_bot.mp this)
-    have : LinearMap.range φ ≤ N := by
-      -- as announced, `A • M ⊆ N`
-      suffices ∀ i, φ (s i) ∈ N by
-        rw [LinearMap.range_eq_map, ← hs, map_span_le]
-        rintro _ ⟨i, rfl⟩
-        apply this
-      intro i
-      calc
-        (∏ j ∈ {i}ᶜ, a j) • a i • s i ∈ N := N.smul_mem _ (ha' i)
-        _ = (∏ j, a j) • s i := by rw [Fintype.prod_eq_prod_compl_mul i, mul_smul]
-    -- Since a submodule of a free `R`-module is free, we get that `A • M` is free
-    obtain ⟨n, b : Basis (Fin n) R (LinearMap.range φ)⟩ := Submodule.basisOfPidOfLE this sI_basis
-    -- hence `M` is free.
-    exact ⟨n, b.map ψ.symm⟩
+  -- We define `N` as the submodule spanned by a linearly independent subfamily of `s`,
+  -- such that `A • M ⊆ N` for some `A ≠ 0`
+  have := exists_linearIndepOn_smul_mem_span hs
+  let I : Set ι := this.choose
+  obtain ⟨indepI : LinearIndependent R (s ∘ Subtype.val : I → M), hA⟩ := this.choose_spec
+  let N := span R (range (s ∘ Subtype.val : I → M))
+  -- `s` restricted to `I` is a basis of `N`
+  let sI_basis : Basis I R N := Basis.span indepI
+  -- `M ≃ A • M` because `M` is torsion free and `A ≠ 0`
+  let φ : M →ₗ[R] M := LinearMap.lsmul R M hA.choose
+  have : LinearMap.ker φ = ⊥ := LinearMap.ker_lsmul hA.choose_spec.1
+  let ψ := LinearEquiv.ofInjective φ (LinearMap.ker_eq_bot.mp this)
+  have : LinearMap.range φ ≤ N := by
+    rintro _ ⟨m, rfl⟩
+    exact span_mono (image_eq_range s I).subset (hA.choose_spec.2 m)
+  -- Since a submodule of a free `R`-module is free, we get that `A • M` is free
+  obtain ⟨n, b : Basis (Fin n) R (LinearMap.range φ)⟩ := Submodule.basisOfPidOfLE this sI_basis
+  -- hence `M` is free.
+  exact ⟨n, b.map ψ.symm⟩
 
 theorem Module.free_of_finite_type_torsion_free [_root_.Finite ι] {s : ι → M}
     (hs : span R (range s) = ⊤) [IsTorsionFree R M] : Module.Free R M := by
@@ -436,11 +419,11 @@ lemma le_ker_coord_of_notMem_range {i : ι} (hi : i ∉ Set.range snf.f) :
   obtain ⟨m, hm⟩ := m
   obtain ⟨c, rfl⟩ := snf.bN.mem_submodule_iff.mp hm
   replace hm : (⟨Finsupp.sum c fun i t ↦ t • (↑(snf.bN i) : M), hm⟩ : N) =
-      Finsupp.sum c fun i t ↦ t • ⟨snf.bN i, (snf.bN i).2⟩ := by
+      Finsupp.sum c fun i t ↦ t • ⟨snf.bN i, (snf.bN i).property⟩ := by
     ext; change _ = N.subtype _; simp [map_finsuppSum]
   classical
   simp_rw [hm, map_smul, map_finsuppSum, map_smul, Subtype.coe_eta, repr_self,
-    Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.sum_single, Finsupp.smul_apply, snf.snf,
+    Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.sum_single, smul_apply, snf.snf,
     map_smul, repr_self, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.sum_apply,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Finsupp.sum_ite_eq',
     Finsupp.mem_support_iff, ite_not, mul_comm, ite_eq_right_iff]
@@ -449,12 +432,12 @@ lemma le_ker_coord_of_notMem_range {i : ι} (hi : i ∉ Set.range snf.f) :
 @[simp] lemma repr_comp_embedding_eq_smul :
     snf.bM.repr m ∘ snf.f = snf.a • (snf.bN.repr m : Fin n → R) := by
   ext i
-  simp [Pi.smul_apply (snf.a i)]
+  simp
 
 @[simp] lemma coord_apply_embedding_eq_smul_coord {i : Fin n} :
     snf.bM.coord (snf.f i) ∘ₗ N.subtype = snf.a i • snf.bN.coord i := by
   ext m
-  simp [Pi.smul_apply (snf.a i)]
+  simp
 
 /-- Given a Smith-normal-form pair of bases for `N ⊆ M`, and a linear endomorphism `f` of `M`
 that preserves `N`, the diagonal of the matrix of the restriction `f` to `N` does not depend on
@@ -474,7 +457,8 @@ end Module.Basis.SmithNormalForm
 
 variable [IsDomain R] [IsPrincipalIdealRing R]
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -501,7 +485,8 @@ theorem Submodule.exists_smith_normal_form_of_le [Finite ι] (b : Basis ι R M) 
   obtain ⟨as, has⟩ := h'' as' has'
   exact ⟨_, _, hmn, bM, bN, as, has⟩
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -520,7 +505,8 @@ noncomputable def Submodule.smithNormalFormOfLE [Finite ι] (b : Basis ι R M) (
   simp only [snf, Basis.map_apply, Submodule.comapSubtypeEquivOfLe_symm_apply,
     Submodule.coe_smul_of_tower, Fin.castLEEmb_apply]
 
-/-- If `M` is finite free over a PID `R`, then any submodule `N` is free
+/--
+If `M` is finite free over a PID `R`, then any submodule `N` is free
 and we can find a basis for `M` and `N` such that the inclusion map is a diagonal matrix
 in Smith normal form.
 
@@ -590,6 +576,7 @@ theorem Submodule.exists_smith_normal_form_of_rank_eq (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; this is the basis for `M`. See:
+
 * `Submodule.smithNormalFormBotBasis` for the basis on `N`,
 * `Submodule.smithNormalFormCoeffs` for the entries of the diagonal matrix
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -603,6 +590,7 @@ noncomputable def Submodule.smithNormalFormTopBasis (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; this is the basis for `N`. See:
+
 * `Submodule.smithNormalFormTopBasis` for the basis on `M`,
 * `Submodule.smithNormalFormCoeffs` for the entries of the diagonal matrix
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -616,6 +604,7 @@ noncomputable def Submodule.smithNormalFormBotBasis (b : Basis ι R M)
 If `M` is finite free over a PID `R`, then for any submodule `N` of the same rank,
 we can find basis for `M` and `N` with the same indexing such that the inclusion map
 is a square diagonal matrix; these are the entries of the diagonal matrix. See:
+
 * `Submodule.smithNormalFormTopBasis` for the basis on `M`,
 * `Submodule.smithNormalFormBotBasis` for the basis on `N`,
 * `Submodule.smithNormalFormBotBasis_def` for the proof that the inclusion map
@@ -654,7 +643,8 @@ theorem Ideal.finrank_eq_finrank [Finite ι] (b : Basis ι R S) (I : Ideal S) (h
   rw [Module.finrank_eq_card_basis bS, Module.finrank_eq_card_basis bI]
   exact Ideal.rank_eq bS hI (bI.map ((restrictScalarsEquiv R S S I).restrictScalars R))
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix.
@@ -670,7 +660,8 @@ noncomputable def Ideal.smithNormalForm [Fintype ι] (b : Basis ι R S) (I : Ide
 
 variable [Finite ι]
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix.
@@ -689,6 +680,7 @@ theorem Ideal.exists_smith_normal_form (b : Basis ι R S) (I : Ideal S) (hI : I 
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `S`. See
+
 * `Ideal.selfBasis` for the basis on `I`,
 * `Ideal.smithCoeffs` for the entries of the diagonal matrix
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.
@@ -700,6 +692,7 @@ noncomputable def Ideal.ringBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ �
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `I`. See:
+
 * `Ideal.ringBasis` for the basis on `S`,
 * `Ideal.smithCoeffs` for the entries of the diagonal matrix
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.
@@ -711,6 +704,7 @@ noncomputable def Ideal.selfBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ �
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; these are the entries of the diagonal matrix. See :
+
 * `Ideal.ringBasis` for the basis on `S`,
 * `Ideal.selfBasis` for the basis on `I`,
 * `Ideal.selfBasis_def` for the proof that the inclusion map forms a square diagonal matrix.

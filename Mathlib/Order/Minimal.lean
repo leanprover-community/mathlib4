@@ -9,19 +9,22 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.WellFounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimality and Maximality
 
 This file proves basic facts about minimality and maximality
 of an element with respect to a predicate `P` on an ordered type `α`.
 
-## Implementation Details
+## Implementation notes
 
 This file underwent a refactor from a version where minimality and maximality were defined using
 sets rather than predicates, and with an unbundled order relation rather than a `LE` instance.
 
 A side effect is that it has become less straightforward to state that something is minimal
-with respect to a relation that is *not* defeq to the default `LE`.
+with respect to a relation that is _not_ defeq to the default `LE`.
 One possible way would be with a type synonym,
 and another would be with an ad hoc `LE` instance and `@` notation.
 This was not an issue in practice anywhere in mathlib at the time of the refactor,
@@ -31,12 +34,9 @@ but it may be worth re-examining this to make it easier in the future; see the T
 
 * In the linearly ordered case, versions of lemmas like `minimal_mem_image` will hold with
   `MonotoneOn`/`AntitoneOn` assumptions rather than the stronger `x ≤ y ↔ f x ≤ f y` assumptions.
-
 * `Set.maximal_iff_forall_insert` and `Set.minimal_iff_forall_sdiff_singleton` will generalize to
   lemmas about covering in the case of an `IsStronglyAtomic`/`IsStronglyCoatomic` order.
-
 * `Finset` versions of the lemmas about sets.
-
 * API to allow for easily expressing min/maximality with respect to an arbitrary non-`LE` relation.
 * API for `MinimalFor`/`MaximalFor`
 -/
@@ -85,7 +85,7 @@ theorem minimal_false : ¬ Minimal (fun _ ↦ False) x := by
 
 @[to_dual (attr := simp)]
 theorem minimal_subtype {x : Subtype Q} :
-    Minimal (fun x ↦ P x.1) x ↔ Minimal (P ⊓ Q) x := by
+    Minimal (fun x ↦ P x.val) x ↔ Minimal (P ⊓ Q) x := by
   obtain ⟨x, hx⟩ := x
   simp only [Minimal, Subtype.forall, Subtype.mk_le_mk, Pi.inf_apply, inf_Prop_eq]
   tauto
@@ -576,10 +576,10 @@ theorem map_minimal_mem (f : s ≃o t) (hx : Minimal (· ∈ s) x) :
 
 /-- If two sets are order isomorphic, their minimals are also order isomorphic. -/
 def mapSetOfPredMinimal (f : s ≃o t) : {x | Minimal (· ∈ s) x} ≃o {x | Minimal (· ∈ t) x} where
-  toFun x := ⟨f ⟨x, x.2.1⟩, f.map_minimal_mem x.2⟩
-  invFun x := ⟨f.symm ⟨x, x.2.1⟩, f.symm.map_minimal_mem x.2⟩
-  left_inv x := Subtype.ext (congr_arg Subtype.val <| f.left_inv ⟨x, x.2.1⟩ :)
-  right_inv x := Subtype.ext (congr_arg Subtype.val <| f.right_inv ⟨x, x.2.1⟩ :)
+  toFun x := ⟨f ⟨x, x.property.1⟩, f.map_minimal_mem x.property⟩
+  invFun x := ⟨f.symm ⟨x, x.property.1⟩, f.symm.map_minimal_mem x.property⟩
+  left_inv x := Subtype.ext (congr_arg Subtype.val <| f.left_inv ⟨x, x.property.1⟩ :)
+  right_inv x := Subtype.ext (congr_arg Subtype.val <| f.right_inv ⟨x, x.property.1⟩ :)
   map_rel_iff' := f.map_rel_iff
 
 @[deprecated (since := "2026-07-28")] alias mapSetOfMinimal := mapSetOfPredMinimal
@@ -587,10 +587,10 @@ def mapSetOfPredMinimal (f : s ≃o t) : {x | Minimal (· ∈ s) x} ≃o {x | Mi
 /-- If two sets are order isomorphic, their maximals are also order isomorphic. -/
 @[to_dual existing]
 def mapSetOfPredMaximal (f : s ≃o t) : {x | Maximal (· ∈ s) x} ≃o {x | Maximal (· ∈ t) x} where
-  toFun x := ⟨f ⟨x, x.2.1⟩, f.map_maximal_mem x.2⟩
-  invFun x := ⟨f.symm ⟨x, x.2.1⟩, f.symm.map_maximal_mem x.2⟩
-  left_inv x := Subtype.ext (congr_arg Subtype.val <| f.left_inv ⟨x, x.2.1⟩ :)
-  right_inv x := Subtype.ext (congr_arg Subtype.val <| f.right_inv ⟨x, x.2.1⟩ :)
+  toFun x := ⟨f ⟨x, x.property.1⟩, f.map_maximal_mem x.property⟩
+  invFun x := ⟨f.symm ⟨x, x.property.1⟩, f.symm.map_maximal_mem x.property⟩
+  left_inv x := Subtype.ext (congr_arg Subtype.val <| f.left_inv ⟨x, x.property.1⟩ :)
+  right_inv x := Subtype.ext (congr_arg Subtype.val <| f.right_inv ⟨x, x.property.1⟩ :)
   map_rel_iff' := f.map_rel_iff
 
 @[deprecated (since := "2026-07-28")] alias mapSetOfMaximal := mapSetOfPredMaximal

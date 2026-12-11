@@ -26,6 +26,7 @@ decided to maintain some distinction by using the symbol `T`, rather than `X`, a
 Laurent polynomials.
 
 ## Notation
+
 The symbol `R[T;T⁻¹]` stands for `LaurentPolynomial R`.  We also define
 
 * `C : R →+* R[T;T⁻¹]` the inclusion of constant polynomials, analogous to the one for `R[X]`;
@@ -46,10 +47,11 @@ natural exponents would be allowed.  Moreover, in the end, it seems likely that 
 perform computations on exponents in `ℤ` anyway and separating this via the symbol `T` seems
 convenient.
 
-I made a *heavy* use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
+I made a _heavy_ use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
 Any comments or suggestions for improvements is greatly appreciated!
 
-## Future work
+## TODO
+
 Lots is missing!
 -- (Riccardo) add inclusion into Laurent series.
 -- A "better" definition of `trunc` would be as an `R`-linear map.  This works:
@@ -71,7 +73,6 @@ Lots is missing!
 -/
 
 @[expose] public section
-
 
 open Polynomial Function AddMonoidAlgebra Finsupp
 
@@ -97,18 +98,18 @@ theorem LaurentPolynomial.ext [Semiring R] {p q : R[T;T⁻¹]} (h : ∀ a, p.coe
 /-- The ring homomorphism, taking a polynomial with coefficients in `R` to a Laurent polynomial
 with coefficients in `R`. -/
 def Polynomial.toLaurent [Semiring R] : R[X] →+* R[T;T⁻¹] :=
-  (mapDomainRingHom R Int.ofNatHom).comp (toFinsuppIso R).toRingHom
+  mapDomainRingHom R Int.ofNatHom
 
 /-- This is not a simp lemma, as it is usually preferable to use the lemmas about `C` and `X`
 instead. -/
 theorem Polynomial.toLaurent_apply [Semiring R] (p : R[X]) :
-    toLaurent p = p.toFinsupp.mapDomain (↑) :=
+    toLaurent p = p.mapDomain ((↑) : ℕ → ℤ) :=
   rfl
 
 /-- The `R`-algebra map, taking a polynomial with coefficients in `R` to a Laurent polynomial
 with coefficients in `R`. -/
 def Polynomial.toLaurentAlg [CommSemiring R] : R[X] →ₐ[R] R[T;T⁻¹] :=
-  (mapDomainAlgHom R R Int.ofNatHom).comp (toFinsuppIsoAlg R).toAlgHom
+  mapDomainAlgHom R R Int.ofNatHom
 
 @[simp] lemma Polynomial.coe_toLaurentAlg [CommSemiring R] :
     (toLaurentAlg : R[X] → R[T;T⁻¹]) = toLaurent :=
@@ -148,11 +149,13 @@ theorem single_eq_C (r : R) : .single 0 r = C r := rfl
 @[simp] lemma C_apply (t : R) (n : ℤ) : (C t).coeff n = if n = 0 then t else 0 := by
   simp [← single_eq_C]; aesop
 
-/-- The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
+/--
+The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
 
 Using directly `T ^ n` does not work, since we want the exponents to be of Type `ℤ` and there
 is no `ℤ`-power defined on `R[T;T⁻¹]`.  Using that `T` is a unit introduces extra coercions.
-For these reasons, the definition of `T` is as a sequence. -/
+For these reasons, the definition of `T` is as a sequence.
+-/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
 @[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
@@ -184,7 +187,7 @@ theorem single_eq_C_mul_T (r : R) (n : ℤ) : .single n r = C r * T n := by
 -- The actual `simp`-normal form of a Laurent monomial is `C a * T n`, whenever it can be reached.
 @[simp]
 theorem _root_.Polynomial.toLaurent_C_mul_T (n : ℕ) (r : R) :
-    (toLaurent (Polynomial.monomial n r) : R[T;T⁻¹]) = C r * T n := by simp [toLaurent]
+    (toLaurent (Polynomial.monomial n r) : R[T;T⁻¹]) = C r * T n := by simp [toLaurent, monomial]
 
 @[simp]
 theorem _root_.Polynomial.toLaurent_C (r : R) : toLaurent (Polynomial.C r) = C r := by
@@ -251,7 +254,7 @@ protected theorem induction_on {M : R[T;T⁻¹] → Prop} (p : R[T;T⁻¹]) (h_C
   ext a
   simp_rw [← single_eq_C_mul_T]
   simp only [AddMonoidAlgebra.coeff_sum, coeff_single]
-  rw [Finset.sum_apply', Finset.sum_eq_single a, single_eq_same]
+  rw [sum_apply, Finset.sum_eq_single a, single_eq_same]
   · intro b _ hb
     rw [single_eq_of_ne' hb]
   · intro ha
@@ -293,20 +296,18 @@ theorem smul_eq_C_mul (r : R) (f : R[T;T⁻¹]) : r • f = C r * f := by
 nonnegative degree coincide with the ones of `f`.  The terms of negative degree of `f` "vanish".
 `trunc` is a left-inverse to `Polynomial.toLaurent`. -/
 def trunc : R[T;T⁻¹] →+ R[X] :=
-  (toFinsuppIso R).symm.toAddMonoidHom.comp <| comapDomainAddMonoidHom (↑) Nat.cast_injective
+  comapDomainAddMonoidHom (↑) Nat.cast_injective
 
 @[simp]
 theorem trunc_C_mul_T (n : ℤ) (r : R) : trunc (C r * T n) = ite (0 ≤ n) (monomial n.toNat r) 0 := by
-  apply (toFinsuppIso R).injective
-  simp only [← single_eq_C_mul_T, trunc, AddMonoidHom.coe_comp, Function.comp_apply,
-    RingHom.toAddMonoidHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-    AddMonoidHom.coe_ofClass, RingHom.coe_coe, RingEquiv.apply_symm_apply, toFinsuppIso_apply]
+  rw [← single_eq_C_mul_T,
+    show trunc (single n r) = comapDomain ((↑) : ℕ → ℤ) Nat.cast_injective (single n r) from rfl]
   split_ifs with hn
   · lift n to ℕ using hn
-    simp [toFinsupp_monomial, -single_eq_C_mul_T]
-  · ext a
-    have : a ≠ n := by lia
-    simp [-single_eq_C_mul_T, single_eq_of_ne this]
+    rw [comapDomain_single_map, Int.toNat_natCast]
+    rfl
+  · exact comapDomain_single_of_notMem_range
+      (by rintro ⟨m, rfl⟩; exact hn (Int.natCast_nonneg m)) Nat.cast_injective
 
 @[simp]
 theorem leftInverse_trunc_toLaurent :
@@ -359,7 +360,7 @@ theorem induction_on_mul_T {motive : R[T;T⁻¹] → Prop} (f : R[T;T⁻¹])
   exact mul_T ..
 
 /-- Suppose that `Q` is a statement about Laurent polynomials such that
-* `Q` is true on *ordinary* polynomials;
+* `Q` is true on _ordinary_ polynomials;
 * `Q (f * T)` implies `Q f`;
 
 it follow that `Q` is true on all Laurent polynomials. -/
@@ -385,7 +386,7 @@ theorem support_coeff_C_mul_T_of_ne_zero {a : R} (a0 : a ≠ 0) (n : ℤ) :
 alias support_C_mul_T_of_ne_zero := support_coeff_C_mul_T_of_ne_zero
 
 @[simp] lemma coeff_toLaurent (f : R[X]) :
-    f.toLaurent.coeff = f.toFinsupp.coeff.mapDomain Nat.castEmbedding := rfl
+    f.toLaurent.coeff = (AddMonoidAlgebra.coeff f).mapDomain Nat.castEmbedding := rfl
 
 /-- The support of a polynomial `f` is a finset in `ℕ`.  The lemma `toLaurent_support f`
 shows that the support of `f.toLaurent` is the same finset, but viewed in `ℤ` under the natural
@@ -414,7 +415,7 @@ theorem degree_zero : degree (0 : R[T;T⁻¹]) = ⊥ :=
 theorem degree_eq_bot_iff {f : R[T;T⁻¹]} : f.degree = ⊥ ↔ f = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h, degree_zero]⟩
   ext n
-  simp only [AddMonoidAlgebra.coeff_zero, coe_zero, Pi.ofNat_apply]
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
   simp_rw [degree, Finset.max_eq_sup_withBot, Finset.sup_eq_bot_iff, Finsupp.mem_support_iff, Ne,
     WithBot.coe_ne_bot, imp_false, not_not] at h
   exact h n
@@ -570,6 +571,14 @@ theorem eval₂_C_mul_T_neg_n (r : R) (n : ℕ) : eval₂ f x (C r * T (-n)) = f
 theorem eval₂_C_mul_T (r : R) (n : ℤ) : eval₂ f x (C r * T n) = f r * (x ^ n).val := by
   simp
 
+theorem eval₂_mapRingHom {R' : Type*} [CommSemiring R'] (g : R' →+* R) (p : R'[T;T⁻¹]) :
+    eval₂ f x (AddMonoidAlgebra.mapRingHom ℤ g p) = eval₂ (f.comp g) x p := by
+  induction p using LaurentPolynomial.induction_on' with
+  | add p q hp hq => simp [hp, hq]
+  | C_mul_T n a =>
+    rw [← single_eq_C_mul_T, AddMonoidAlgebra.mapRingHom_single]
+    simp
+
 end CommSemiring
 
 section Inversion
@@ -671,6 +680,17 @@ def leval : R[T;T⁻¹] →ₗ[R] S where
   map_smul' r f := by simp [smul_eq_C_mul]
 
 end Module
+
+section Algebra
+
+variable [CommSemiring R] [CommSemiring S] [Algebra R S]
+
+theorem eval₂_eq_smeval (p : R[T;T⁻¹]) (x : Sˣ) : eval₂ (algebraMap R S) x p = p.smeval x := by
+  induction p using LaurentPolynomial.induction_on' with
+  | add p q hp hq => simp [hp, hq]
+  | C_mul_T n a => simp [Algebra.smul_def]
+
+end Algebra
 
 end Smeval
 

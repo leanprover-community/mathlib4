@@ -5,16 +5,20 @@ Authors: Johannes Hölzl, Mario Carneiro, Kyle Miller
 -/
 module
 
-public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Logic.Embedding.Set
 
+import Mathlib.Data.Finset.Max
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas on finiteness of sets
 
-This file should contain lemmas that prove some result under the *assumption* of `Set.Finite`.
-If your proof has as *result* `Set.Finite`, then it should go to a more specific file.
+This file should contain lemmas that prove some result under the _assumption_ of `Set.Finite`.
+If your proof has as _result_ `Set.Finite`, then it should go to a more specific file.
 
 ## Tags
 
@@ -54,8 +58,8 @@ theorem Finite.induction_to {C : Set α → Prop} {S : Set α} (h : S.Finite)
   rw [← Subtype.coe_mk (p := (· ⊆ S)) _ le_rfl]
   rw [← Subtype.coe_mk (p := (· ⊆ S)) _ hS0] at H0
   refine Finite.to_wellFoundedGT.induction_bot' (fun s hs hs' ↦ ?_) H0
-  obtain ⟨a, ⟨ha1, ha2⟩, ha'⟩ := H1 s (ssubset_of_ne_of_subset hs s.2) hs'
-  exact ⟨⟨insert a s.1, insert_subset ha1 s.2⟩, Set.ssubset_insert ha2, ha'⟩
+  obtain ⟨a, ⟨ha1, ha2⟩, ha'⟩ := H1 s (ssubset_of_ne_of_subset hs s.property) hs'
+  exact ⟨⟨insert a s.val, insert_subset ha1 s.property⟩, Set.ssubset_insert ha2, ha'⟩
 
 /-- Induction up to `univ`. -/
 theorem Finite.induction_to_univ [Finite α] {C : Set α → Prop} (S0 : Set α)

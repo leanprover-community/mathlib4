@@ -11,6 +11,9 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The counit isomorphism of the Dold-Kan equivalence
 
 The purpose of this file is to construct natural isomorphisms
@@ -18,7 +21,6 @@ The purpose of this file is to construct natural isomorphisms
 and `N₂Γ₂ : Γ₂ ⋙ N₂ ≅ 𝟭 (Karoubi (ChainComplex C ℕ))`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section

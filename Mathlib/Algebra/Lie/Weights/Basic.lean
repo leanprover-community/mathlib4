@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Pi
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weight spaces of Lie modules of nilpotent Lie algebras
 
@@ -38,7 +41,7 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7--9*][bourbaki1975b]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
 
 ## Tags
 
@@ -99,7 +102,7 @@ protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
   have h_comm_square : F ∘ₗ ↑g = (g : M₁ ⊗[R] M₂ →ₗ[R] M₃).comp (f₁ + f₂) := by
     ext m₁ m₂
     simp only [f₁, f₂, F, ← g.map_lie x (m₁ ⊗ₜ m₂), add_smul, sub_tmul, tmul_sub, smul_tmul,
-      lie_tmul_right, tmul_smul, toEnd_apply_apply, map_smul, Module.End.one_apply,
+      lie_tmul_right, tmul_smul, toEnd_apply_apply, map_smul, one_apply_eq_self,
       LieModuleHom.coe_toLinearMap, LinearMap.smul_apply, Function.comp_apply, LinearMap.coe_comp,
       LinearMap.rTensor_tmul, map_add, LinearMap.add_apply, map_sub, LinearMap.sub_apply,
       LinearMap.lTensor_tmul, AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
@@ -121,7 +124,7 @@ protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
   use k₁ + k₂ - 1
   have hf_comm : Commute f₁ f₂ := by
     ext m₁ m₂
-    simp only [f₁, f₂, Module.End.mul_apply, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
+    simp only [f₁, f₂, mul_apply_eq_comp, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
       AlgebraTensorModule.curry_apply, LinearMap.lTensor_tmul, TensorProduct.curry_apply,
       LinearMap.coe_restrictScalars]
   rw [hf_comm.add_pow']
@@ -133,9 +136,9 @@ protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
   suffices (f₁ ^ i * f₂ ^ j) (m₁ ⊗ₜ m₂) = 0 by rw [this]; apply smul_zero
   -- Finish off with appropriate case analysis.
   rcases Nat.le_or_le_of_add_eq_add_pred (Finset.mem_antidiagonal.mp hij) with hi | hj
-  · rw [(hf_comm.pow_pow i j).eq, Module.End.mul_apply, Module.End.pow_map_zero_of_le hi hf₁,
+  · rw [(hf_comm.pow_pow i j).eq, mul_apply_eq_comp, Module.End.pow_map_zero_of_le hi hf₁,
       map_zero]
-  · rw [Module.End.mul_apply, Module.End.pow_map_zero_of_le hj hf₂, map_zero]
+  · rw [mul_apply_eq_comp, Module.End.pow_map_zero_of_le hj hf₂, map_zero]
 
 lemma lie_mem_maxGenEigenspace_toEnd
     {χ₁ χ₂ : R} {x y : L} {m : M} (hy : y ∈ 𝕎(L, χ₁, x)) (hm : m ∈ 𝕎(M, χ₂, x)) :
@@ -148,10 +151,12 @@ lemma lie_mem_maxGenEigenspace_toEnd
 
 variable (M)
 
-/-- If `M` is a representation of a nilpotent Lie algebra `L`, `χ` is a scalar, and `x : L`, then
+/--
+If `M` is a representation of a nilpotent Lie algebra `L`, `χ` is a scalar, and `x : L`, then
 `genWeightSpaceOf M χ x` is the maximal generalized `χ`-eigenspace of the action of `x` on `M`.
 
-It is a Lie submodule because `L` is nilpotent. -/
+It is a Lie submodule because `L` is nilpotent.
+-/
 def genWeightSpaceOf [LieRing.IsNilpotent L] (χ : R) (x : L) : LieSubmodule R L M :=
   { 𝕎(M, χ, x) with
     lie_mem := by
@@ -174,12 +179,14 @@ theorem coe_genWeightSpaceOf_zero (x : L) :
     ↑(genWeightSpaceOf M (0 : R) x) = ⨆ k, LinearMap.ker (toEnd R L M x ^ k) := by
   simp [genWeightSpaceOf, ← Module.End.iSup_genEigenspace_eq]
 
-/-- If `M` is a representation of a nilpotent Lie algebra `L`
+/--
+If `M` is a representation of a nilpotent Lie algebra `L`
 and `χ : L → R` is a family of scalars,
 then `genWeightSpace M χ` is the intersection of the maximal generalized `χ x`-eigenspaces
 of the action of `x` on `M` as `x` ranges over `L`.
 
-It is a Lie submodule because `L` is nilpotent. -/
+It is a Lie submodule because `L` is nilpotent.
+-/
 def genWeightSpace (χ : L → R) : LieSubmodule R L M :=
   ⨅ x, genWeightSpaceOf M (χ x) x
 
@@ -211,7 +218,7 @@ namespace Weight
 
 @[macro_inline]
 instance instFunLike : FunLike (Weight R L M) L R where
-  coe χ := χ.1
+  coe χ := χ.toFun
   coe_injective χ₁ χ₂ h := by cases χ₁; cases χ₂; simp_all
 
 @[simp] lemma coe_weight_mk (χ : L → R) (h) :
@@ -231,7 +238,7 @@ lemma exists_ne_zero (χ : Weight R L M) :
   simpa [LieSubmodule.eq_bot_iff] using χ.genWeightSpace_ne_bot
 
 instance [Subsingleton M] : IsEmpty (Weight R L M) :=
-  ⟨fun h ↦ h.2 (Subsingleton.elim _ _)⟩
+  ⟨fun h ↦ h.genWeightSpace_ne_bot' (Subsingleton.elim _ _)⟩
 
 instance [Nontrivial (genWeightSpace M (0 : L → R))] : Zero (Weight R L M) :=
   ⟨0, fun e ↦ not_nontrivial (⊥ : LieSubmodule R L M) (e ▸ ‹_›)⟩
@@ -242,10 +249,12 @@ instance [Nontrivial (genWeightSpace M (0 : L → R))] : IsZeroApply (Weight R L
 
 @[deprecated (since := "2026-07-27")] protected alias zero_apply := zero_apply
 
-/-- The proposition that a weight of a Lie module is zero.
+/--
+The proposition that a weight of a Lie module is zero.
 
 We make this definition because we cannot define a `Zero (Weight R L M)` instance since the weight
-space of the zero function can be trivial. -/
+space of the zero function can be trivial.
+-/
 def IsZero (χ : Weight R L M) := (χ : L → R) = 0
 
 @[simp] lemma IsZero.eq {χ : Weight R L M} (hχ : χ.IsZero) : (χ : L → R) = 0 := hχ
@@ -268,8 +277,8 @@ noncomputable instance : DecidablePred (IsNonZero (R := R) (L := L) (M := M)) :=
 variable (R L M) in
 /-- The set of weights is equivalent to a subtype. -/
 def equivSetOfPred : Weight R L M ≃ {χ : L → R | genWeightSpace M χ ≠ ⊥} where
-  toFun w := ⟨w.1, w.2⟩
-  invFun w := ⟨w.1, w.2⟩
+  toFun w := ⟨w.toFun, w.genWeightSpace_ne_bot'⟩
+  invFun w := ⟨w.val, w.property⟩
   left_inv w := by simp
   right_inv w := by simp
 
@@ -288,7 +297,7 @@ lemma hasEigenvalueAt (χ : Weight R L M) (x : L) :
     simpa [genWeightSpaceOf, ← Module.End.iSup_genEigenspace_eq] using χ.genWeightSpaceOf_ne_bot x
   exact Module.End.hasEigenvalue_of_hasGenEigenvalue hk
 
-lemma apply_eq_zero_of_isNilpotent [IsDomain R] [Module.IsTorsionFree R M] [IsReduced R]
+lemma apply_eq_zero_of_isNilpotent [IsDomain R] [Module.IsTorsionFree R M]
     (x : L) (h : _root_.IsNilpotent (toEnd R L M x)) (χ : Weight R L M) :
     χ x = 0 :=
   ((χ.hasEigenvalueAt x).isNilpotent_of_isNilpotent h).eq_zero
@@ -381,14 +390,16 @@ lemma iSup_ucs_eq_genWeightSpace_zero [IsNoetherian R M] :
 
 variable {L}
 
-/-- If `M` is a representation of a nilpotent Lie algebra `L`, and `x : L`, then
+/--
+If `M` is a representation of a nilpotent Lie algebra `L`, and `x : L`, then
 `posFittingCompOf R M x` is the infimum of the decreasing system
 `range φₓ ⊇ range φₓ² ⊇ range φₓ³ ⊇ ⋯` where `φₓ : End R M := toEnd R L M x`. We call this
 the "positive Fitting component" because with appropriate assumptions (e.g., `R` is a field and
 `M` is finite-dimensional) `φₓ` induces the so-called Fitting decomposition: `M = M₀ ⊕ M₁` where
 `M₀ = genWeightSpaceOf M 0 x` and `M₁ = posFittingCompOf R M x`.
 
-It is a Lie submodule because `L` is nilpotent. -/
+It is a Lie submodule because `L` is nilpotent.
+-/
 def posFittingCompOf (x : L) : LieSubmodule R L M :=
   { toSubmodule := ⨅ k, LinearMap.range (toEnd R L M x ^ k)
     lie_mem := by
@@ -426,7 +437,7 @@ lemma mem_posFittingCompOf (x : L) (m : M) :
   induction l with
   | zero => simp
   | succ l ih =>
-    simp only [lowerCentralSeries_succ, pow_succ', Module.End.mul_apply]
+    simp only [lowerCentralSeries_succ, pow_succ', mul_apply_eq_comp]
     exact LieSubmodule.lie_mem_lie (LieSubmodule.mem_top x) ih
 
 @[simp] lemma posFittingCompOf_eq_bot_of_isNilpotent
@@ -437,11 +448,13 @@ lemma mem_posFittingCompOf (x : L) (m : M) :
 
 variable (L)
 
-/-- If `M` is a representation of a nilpotent Lie algebra `L` with coefficients in `R`, then
+/--
+If `M` is a representation of a nilpotent Lie algebra `L` with coefficients in `R`, then
 `posFittingComp R L M` is the span of the positive Fitting components of the action of `x` on `M`,
 as `x` ranges over `L`.
 
-It is a Lie submodule because `L` is nilpotent. -/
+It is a Lie submodule because `L` is nilpotent.
+-/
 def posFittingComp : LieSubmodule R L M :=
   ⨆ x, posFittingCompOf R M x
 
@@ -662,9 +675,11 @@ lemma injOn_genWeightSpace :
   contrapose! hχ₂
   simpa [hχ₁₂] using disjoint_genWeightSpace R L M hχ₂
 
-/-- Lie module weight spaces are independent.
+/--
+Lie module weight spaces are independent.
 
-See also `LieModule.iSupIndep_genWeightSpace'`. -/
+See also `LieModule.iSupIndep_genWeightSpace'`.
+-/
 lemma iSupIndep_genWeightSpace : iSupIndep fun χ : L → R ↦ genWeightSpace M χ := by
   simp only [← LieSubmodule.iSupIndep_toSubmodule, genWeightSpace,
     LieSubmodule.iInf_toSubmodule]
@@ -759,9 +774,11 @@ instance (N : LieSubmodule K L M) [IsTriangularizable K L M] : IsTriangularizabl
   rw [← N.toEnd_restrict_eq_toEnd y]
   exact Module.End.genEigenspace_restrict_eq_top _ (IsTriangularizable.maxGenEigenspace_eq_top y)
 
-/-- For a triangularizable Lie module in finite dimensions, the weight spaces span the entire space.
+/--
+For a triangularizable Lie module in finite dimensions, the weight spaces span the entire space.
 
-See also `LieModule.iSup_genWeightSpace_eq_top'`. -/
+See also `LieModule.iSup_genWeightSpace_eq_top'`.
+-/
 lemma iSup_genWeightSpace_eq_top [IsTriangularizable K L M] :
     ⨆ χ : L → K, genWeightSpace M χ = ⊤ := by
   simp only [← LieSubmodule.toSubmodule_inj, LieSubmodule.iSup_toSubmodule,

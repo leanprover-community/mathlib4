@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of commutative rings
 
@@ -19,6 +22,7 @@ This file contains various basic results on localizations.
 We characterize the localization of a commutative ring `R` at a submonoid `M` up to
 isomorphism; that is, a commutative ring `S` is the localization of `R` at `M` iff we can find a
 ring homomorphism `f : R →+* S` satisfying 3 properties:
+
 1. For all `y ∈ M`, `f y` is a unit;
 2. For all `z : S`, there exists `(x, y) : R × M` such that `z * f y = f x`;
 3. For all `x, y : R` such that `f x = f y`, there exists `c ∈ M` such that `x * c = y * c`.
@@ -26,6 +30,7 @@ ring homomorphism `f : R →+* S` satisfying 3 properties:
 
 In the following, let `R, P` be commutative rings, `S, Q` be `R`- and `P`-algebras
 and `M, T` be submonoids of `R` and `P` respectively, e.g.:
+
 ```
 variable (R S P Q : Type*) [CommRing R] [CommRing S] [CommRing P] [CommRing Q]
 variable [Algebra R S] [Algebra P Q] (M : Submonoid R) (T : Submonoid P)
@@ -64,6 +69,7 @@ is a field" is a `def` rather than an `instance`, so if you want to reason about
 fractions `K`, assume `[Field K]` instead of just `[CommRing K]`.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -96,12 +102,13 @@ theorem mapPiEvalRingHom_bijective : Bijective (mapPiEvalRingHom S) := by
     simp_rw [map_mk'] at eq
     rw [IsLocalization.eq] at eq ⊢
     obtain ⟨s, hs⟩ := eq
-    refine ⟨⟨update 0 i s, by apply update_self i s.1 0 ▸ s.2⟩, funext fun j ↦ ?_⟩
+    refine ⟨⟨update 0 i s, by apply update_self i s.val 0 ▸ s.property⟩, funext fun j ↦ ?_⟩
     obtain rfl | ne := eq_or_ne j i
     · simpa using hs
     · simp [update_of_ne ne]
   · obtain ⟨r, s, rfl⟩ := exists_mk'_eq S x
-    exact ⟨mk' (M := T) _ (update 0 i r) ⟨update 0 i s, by apply update_self i s.1 0 ▸ s.2⟩,
+    exact ⟨mk' (M := T) _ (update 0 i r)
+        ⟨update 0 i s, by apply update_self i s.val 0 ▸ s.property⟩,
       by simp [map_mk']⟩
 
 end Localization
@@ -167,8 +174,8 @@ variable (M S Q)
 there is an isomorphism of localizations `S ≃ₐ[R] Q`. -/
 @[simps!]
 noncomputable def algEquiv : S ≃ₐ[R] Q :=
-  { ringEquivOfRingEquiv S Q (RingEquiv.refl R) M.map_id with
-    commutes' := ringEquivOfRingEquiv_eq _ }
+  .ofCommutes (ringEquivOfRingEquiv S Q (RingEquiv.refl R) M.map_id)
+    (ringEquivOfRingEquiv_eq _)
 
 end
 
@@ -227,10 +234,10 @@ set_option backward.isDefEq.respectTransparency false in
 an isomorphism `h : R ≃ₐ[A] P` such that `h(M) = T` induces an isomorphism of localizations
 `S ≃ₐ[A] Q`. -/
 @[simps!]
-noncomputable def algEquivOfAlgEquiv : S ≃ₐ[A] Q where
-  __ := ringEquivOfRingEquiv S Q h.toRingEquiv H
-  commutes' _ := by dsimp; rw [IsScalarTower.algebraMap_apply A R S, map_eq,
-    RingHom.coe_coe, AlgEquiv.commutes, IsScalarTower.algebraMap_apply A P Q]
+noncomputable def algEquivOfAlgEquiv : S ≃ₐ[A] Q :=
+  .ofCommutes (ringEquivOfRingEquiv S Q h.toRingEquiv H) fun _ ↦ by
+    dsimp; rw [IsScalarTower.algebraMap_apply A R S, map_eq,
+      RingHom.coe_coe, AlgEquiv.commutes, IsScalarTower.algebraMap_apply A P Q]
 
 variable {S Q h}
 
@@ -248,7 +255,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option linter.docPrime false in
 theorem algEquivOfAlgEquiv_mk' (x : R) (y : M) :
     algEquivOfAlgEquiv S Q h H (mk' S x y) =
-      mk' Q (h x) ⟨h y, show h y ∈ T from H ▸ Set.mem_image_of_mem h y.2⟩ := by
+      mk' Q (h x) ⟨h y, show h y ∈ T from H ▸ Set.mem_image_of_mem h y.property⟩ := by
   simp [map_mk']
 
 theorem algEquivOfAlgEquiv_symm : (algEquivOfAlgEquiv S Q h H).symm =
@@ -309,7 +316,7 @@ noncomputable def atUnits (H : M ≤ IsUnit.submonoid R) : R ≃ₐ[R] S := by
     obtain ⟨⟨x, s⟩, eq⟩ := IsLocalization.surj M y
     obtain ⟨u, hu⟩ := H s.prop
     use x * u.inv
-    dsimp [Algebra.ofId, RingHom.toFun_eq_coe, AlgHom.coe_mks]
+    dsimp [Algebra.ofId, RingHom.toFun_eq_coe]
     rw [map_mul, ← eq, ← hu, mul_assoc, ← map_mul]
     simp
 
@@ -349,7 +356,7 @@ theorem isLocalization_iff_of_ringEquiv (h : S ≃+* P) :
     IsLocalization M S ↔
       haveI := (h.toRingHom.comp <| algebraMap R S).toAlgebra; IsLocalization M P :=
   letI := (h.toRingHom.comp <| algebraMap R S).toAlgebra
-  isLocalization_iff_of_algEquiv M { h with commutes' := fun _ => rfl }
+  isLocalization_iff_of_algEquiv M (.ofCommutes h fun _ => rfl)
 
 variable (S) in
 /-- If an algebra is simultaneously localizations for two submonoids, then an arbitrary algebra
@@ -428,7 +435,6 @@ theorem algEquiv_comp_algebraMap_apply (x : Rₘ) :
     (algEquiv N Sₙ Sₙ' : _ →+* Sₙ').comp (algebraMap Rₘ Sₙ) x =
     (algebraMap Rₘ' Sₙ').comp (algEquiv M Rₘ Rₘ') x := by
   rw [algEquiv_comp_algebraMap M Rₘ Sₙ Rₘ']
-
 
 end IsLocalization
 
@@ -512,7 +518,8 @@ section
 
 variable (S M)
 
-/-- Definition of the natural algebra induced by the localization of an algebra.
+/--
+Definition of the natural algebra induced by the localization of an algebra.
 Given an algebra `R → S`, a submonoid `R` of `M`, and a localization `Rₘ` for `M`,
 let `Sₘ` be the localization of `S` to the image of `M` under `algebraMap R S`.
 Then this is the natural algebra structure on `Rₘ → Sₘ`, such that the entire square commutes,
@@ -692,7 +699,7 @@ variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
 /-- For an algebra homomorphism `f : A →ₐ[R] B`, if `A` and `B` are algebras over a localization
 `S` of `R`, then `f` is automatically an `S`-algebra homomorphism. -/
 def AlgHom.extendScalarsOfIsLocalization (f : A →ₐ[R] B) : A →ₐ[S] B where
-  __ := f
+  __ := f.toRingHom
   commutes' := by
     let f := f.comp (IsScalarTower.toAlgHom R S A)
     let g := IsScalarTower.toAlgHom R S B

@@ -24,17 +24,14 @@ In other words, a type that is `Inhabited` and a `Subsingleton`.
 
 * `Unique.mk'`: an inhabited subsingleton type is `Unique`. This cannot be an instance because it
   would lead to loops in typeclass inference.
-
 * `Function.Surjective.unique`: if the domain of a surjective function is `Unique`, then its
   codomain is `Unique` as well.
-
 * `Function.Injective.subsingleton`: if the codomain of an injective function is `Subsingleton`,
   then its domain is `Subsingleton` as well.
-
 * `Function.Injective.unique`: if the codomain of an injective function is `Subsingleton` and its
   domain is `Inhabited`, then its domain is `Unique`.
 
-## Implementation details
+## Implementation notes
 
 The typeclass `Unique α` is implemented as a type,
 rather than a `Prop`-valued predicate,
@@ -47,11 +44,12 @@ universe u v w
 
 -- Don't generate injectivity lemmas, which the `simpNF` linter will complain about.
 set_option genInjectivity false in
-/-- `Unique α` expresses that `α` is a type with a unique term `default`.
+/--
+`Unique α` expresses that `α` is a type with a unique term `default`.
 
 This is implemented as a type, rather than a `Prop`-valued predicate,
-for good definitional properties of the default term. -/
-@[ext]
+for good definitional properties of the default term.
+-/
 structure Unique (α : Sort u) extends Inhabited α where
   /-- In a `Unique` type, every term is equal to the default element (from `Inhabited`). -/
   uniq : ∀ a : α, a = default
@@ -64,7 +62,7 @@ theorem unique_iff_existsUnique (α : Sort u) : Nonempty (Unique α) ↔ ∃! _ 
 
 theorem unique_subtype_iff_existsUnique {α} (p : α → Prop) :
     Nonempty (Unique (Subtype p)) ↔ ∃! a, p a :=
-  ⟨fun ⟨u⟩ ↦ ⟨u.default.1, u.default.2, fun a h ↦ congr_arg Subtype.val (u.uniq ⟨a, h⟩)⟩,
+  ⟨fun ⟨u⟩ ↦ ⟨u.default.val, u.default.property, fun a h ↦ congr_arg Subtype.val (u.uniq ⟨a, h⟩)⟩,
    fun ⟨a, ha, he⟩ ↦ ⟨⟨⟨⟨a, ha⟩⟩, fun ⟨b, hb⟩ ↦ by
       congr
       exact he b hb⟩⟩⟩
@@ -266,6 +264,12 @@ instance Unique.subtypeEq (y : α) : Unique { x // x = y } where
 instance Unique.subtypeEq' (y : α) : Unique { x // y = x } where
   default := ⟨y, rfl⟩
   uniq := fun ⟨x, hx⟩ ↦ by subst hx; congr
+
+@[simp]
+theorem Subtype.coe_default_eq (y : α) : ↑(default : { x : α // x = y }) = y := rfl
+
+@[simp]
+theorem Subtype.coe_default_eq' (y : α) : ↑(default : { x : α // y = x }) = y := rfl
 
 end Subtype
 

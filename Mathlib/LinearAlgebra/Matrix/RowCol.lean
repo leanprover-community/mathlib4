@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Row and column matrices
 
@@ -18,7 +21,6 @@ This file provides results about row and column matrices.
 * `Matrix.replicateCol ι c : Matrix m ι α`: the matrix where every column is the vector `c : m → α`
 * `Matrix.updateRow M i r`: update the `i`th row of `M` to `r`
 * `Matrix.updateCol M j c`: update the `j`th column of `M` to `c`
-
 -/
 
 @[expose] public section
@@ -173,13 +175,15 @@ theorem replicateRow_mulVec_eq_const [Fintype m] [NonUnitalNonAssocSemiring α] 
 theorem mulVec_replicateCol_eq_const [Fintype m] [NonUnitalNonAssocSemiring α] (v w : m → α) :
     v ᵥ* replicateCol ι w = Function.const _ (v ⬝ᵥ w) := rfl
 
-theorem replicateRow_mul_replicateCol [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) :
-    replicateRow ι v * replicateCol ι w = of fun _ _ => v ⬝ᵥ w :=
+theorem replicateRow_mul_replicateCol {κ : Type*} [Fintype m] [Mul α] [AddCommMonoid α]
+    (v w : m → α) :
+    replicateRow ι v * replicateCol κ w = of fun _ _ => v ⬝ᵥ w :=
   rfl
 
 @[simp]
-theorem replicateRow_mul_replicateCol_apply [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α)
-    (i j) : (replicateRow ι v * replicateCol ι w) i j = v ⬝ᵥ w :=
+theorem replicateRow_mul_replicateCol_apply {κ : Type*} [Fintype m] [Mul α] [AddCommMonoid α]
+    (v w : m → α) (i : ι) (j : κ) :
+    (replicateRow ι v * replicateCol κ w) i j = v ⬝ᵥ w :=
   rfl
 
 @[simp]
@@ -193,7 +197,7 @@ variable (ι)
 theorem vecMulVec_eq [Mul α] [AddCommMonoid α] [Unique ι] (w : m → α) (v : n → α) :
     vecMulVec w v = replicateCol ι w * replicateRow ι v := by
   ext
-  simp [vecMulVec, mul_apply]
+  simp [vecMulVec, Matrix.mul_apply]
 
 /-! ### Updating rows and columns -/
 
@@ -337,7 +341,6 @@ theorem updateCol_comm [DecidableEq n] (A : Matrix m n α) {j j' : n} (h : j ≠
 
 /-! Updating rows and columns commutes in the obvious way with reindexing the matrix. -/
 
-
 theorem updateRow_submatrix_equiv [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : l)
     (r : o → α) (e : l ≃ m) (f : o ≃ n) :
     updateRow (A.submatrix e f) i r = (A.updateRow (e i) fun j => r (f.symm j)).submatrix e f := by
@@ -362,26 +365,25 @@ theorem submatrix_updateCol_equiv [DecidableEq o] [DecidableEq n] (A : Matrix m 
 
 /-! `reindex` versions of the above `submatrix` lemmas for convenience. -/
 
-
 theorem updateRow_reindex [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : l) (r : o → α)
     (e : m ≃ l) (f : n ≃ o) :
     updateRow (reindex e f A) i r = reindex e f (A.updateRow (e.symm i) fun j => r (f j)) :=
-  updateRow_submatrix_equiv _ _ _ _ _
+  updateRow_submatrix_equiv ..
 
 theorem reindex_updateRow [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : m) (r : n → α)
     (e : m ≃ l) (f : n ≃ o) :
     reindex e f (A.updateRow i r) = updateRow (reindex e f A) (e i) fun i => r (f.symm i) :=
-  submatrix_updateRow_equiv _ _ _ _ _
+  submatrix_updateRow_equiv ..
 
 theorem updateCol_reindex [DecidableEq o] [DecidableEq n] (A : Matrix m n α) (j : o) (c : l → α)
     (e : m ≃ l) (f : n ≃ o) :
     updateCol (reindex e f A) j c = reindex e f (A.updateCol (f.symm j) fun i => c (e i)) :=
-  updateCol_submatrix_equiv _ _ _ _ _
+  updateCol_submatrix_equiv ..
 
 theorem reindex_updateCol [DecidableEq o] [DecidableEq n] (A : Matrix m n α) (j : n) (c : m → α)
     (e : m ≃ l) (f : n ≃ o) :
     reindex e f (A.updateCol j c) = updateCol (reindex e f A) (f j) fun i => c (e.symm i) :=
-  submatrix_updateCol_equiv _ _ _ _ _
+  submatrix_updateCol_equiv ..
 
 theorem single_eq_updateRow_zero [DecidableEq m] [DecidableEq n] [Zero α] (i : m) (j : n) (r : α) :
     single i j r = updateRow 0 i (Pi.single j r) :=
@@ -428,16 +430,16 @@ theorem updateRow_mul [DecidableEq l] [Fintype m] [NonUnitalNonAssocSemiring α]
     A.updateRow i r * B = (A * B).updateRow i (r ᵥ* B) := by
   ext i' j'
   obtain rfl | hi := eq_or_ne i' i
-  · simp [mul_apply, vecMul, dotProduct]
-  · simp [mul_apply, hi]
+  · simp [Matrix.mul_apply, vecMul, dotProduct]
+  · simp [Matrix.mul_apply, hi]
 
 theorem mul_updateCol [DecidableEq n] [Fintype m] [NonUnitalNonAssocSemiring α]
     (A : Matrix l m α) (B : Matrix m n α) (j : n) (c : m → α) :
     A * B.updateCol j c = (A * B).updateCol j (A *ᵥ c) := by
   ext i' j'
   obtain rfl | hj := eq_or_ne j' j
-  · simp [mul_apply, mulVec, dotProduct]
-  · simp [mul_apply, hj]
+  · simp [Matrix.mul_apply, mulVec, dotProduct]
+  · simp [Matrix.mul_apply, hj]
 
 open RightActions in
 theorem mul_single_eq_updateCol_zero
