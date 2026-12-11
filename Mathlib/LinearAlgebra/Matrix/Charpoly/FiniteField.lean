@@ -29,9 +29,9 @@ theorem FiniteField.Matrix.charpoly_pow_card {K : Type*} [Field K] [Fintype K] (
     (M ^ Fintype.card K).charpoly = M.charpoly := by
   cases (isEmpty_or_nonempty n).symm
   · obtain ⟨p, hp⟩ := CharP.exists K
-    rcases FiniteField.card K p with ⟨⟨k, kpos⟩, ⟨hp, hk⟩⟩
+    rcases FiniteField.card K p with ⟨k, hp, hk⟩
     have : Fact p.Prime := ⟨hp⟩
-    dsimp at hk; rw [hk]
+    rw [hk]
     apply (frobenius_inj K[X] p).iterate k
     repeat' rw [iterate_frobenius (R := K[X])]; rw [← hk]
     rw [← FiniteField.Polynomial.expand_card]
@@ -40,7 +40,7 @@ theorem FiniteField.Matrix.charpoly_pow_card {K : Type*} [Field K] [Fintype K] (
     apply congr_arg det
     refine matPolyEquiv.injective ?_
     rw [map_pow, matPolyEquiv_charmatrix, hk, sub_pow_char_pow_of_commute, ← C_pow]
-    · exact (id (matPolyEquiv_eq_X_pow_sub_C (p ^ k) M) :)
+    · exact (id (matPolyEquiv_eq_X_pow_sub_C (p ^ (k : ℕ)) M) :)
     · exact (C M).commute_X
   · exact congr_arg _ (Subsingleton.elim _ _)
 

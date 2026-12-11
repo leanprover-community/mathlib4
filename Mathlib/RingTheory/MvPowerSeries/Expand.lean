@@ -259,7 +259,7 @@ theorem _root_.FiniteField.MvPowerSeries.expand_card {K : Type*} [Field K] [Fint
     (f : MvPowerSeries σ K) :
     f.expand (Fintype.card K) Fintype.card_ne_zero = f ^ (Fintype.card K) := by
   obtain ⟨p, hp⟩ := CharP.exists K
-  rcases FiniteField.card K p with ⟨⟨n, npos⟩, ⟨hp, hn⟩⟩
+  rcases FiniteField.card K p with ⟨n, hp, hn⟩
   have : Fact p.Prime := ⟨hp⟩
   simp_rw [hn]
   rw [← MvPowerSeries.map_iterateFrobenius_expand _ (NeZero.ne' p).symm, iterateFrobenius_eq_pow,
