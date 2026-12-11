@@ -21,7 +21,7 @@ inputs:
     description: Git ref of the PR branch to check out and build.
     required: true
   fetch_depth:
-    description: Number of commits to fetch; 0 fetches history for cache backfill.
+    description: Number of commits to fetch. Set to 0 for the full history.
     required: false
     default: '1'
   tools_branch_ref:
@@ -43,12 +43,9 @@ runs:
         branch: ${{ github.head_ref || github.ref_name }}
         head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
-    # Checkout the PR branch into a subdirectory. HEAD only (fetch-depth: 1) is
-    # enough: the cache is fetched HEAD-scoped and warmed from the master snapshot,
-    # so no parent-commit history is normally needed. Cache backfill requests
-    # full history. This is untrusted (potentially fork)
-    # code we build, so don't leave the GITHUB_TOKEN in pr-branch/.git/config where
-    # that code could read it.
+    # PR builds need only HEAD and the master cache snapshot. Backfill needs
+    # the history to check out each commit. Keep Git credentials out of
+    # pr-branch/.git/config because fork code can read it.
     - name: Checkout PR branch
       uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       with:

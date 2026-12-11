@@ -1,8 +1,7 @@
 name: Backfill Lake cache
 
-# Disable this workflow to pause backfill independently of publishing and alerts.
-# Runs follow successful production publishes on master.
-# Manual runs on master backfill an inclusive range into the same cache.
+# Disable this workflow to pause backfill without affecting the main publisher or its alerts.
+# Automatic runs fill gaps between cached commits. Manual runs include both requested commits.
 
 on:
   workflow_run:
@@ -12,11 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       backfill_from:
-        description: 'First master commit to backfill (full SHA, inclusive)'
+        description: 'Full SHA of the first commit to backfill on master'
         type: string
         required: true
       backfill_to:
-        description: 'Last master commit to backfill (full SHA, inclusive; defaults to the first)'
+        description: 'Full SHA of the last commit to include. Leave blank for a single commit.'
         type: string
         required: false
 
@@ -50,7 +49,7 @@ jobs:
       LAKE_NO_CACHE: true
       LAKE_ARTIFACT_CACHE: true
     steps:
-      - name: Checkout the batch head and its history
+      - name: Check out the history of master
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.BUILT_SHA }}
@@ -58,9 +57,8 @@ jobs:
           persist-credentials: false
           path: pr-branch
 
-      # Probe the revision files themselves, not workflow run order: batches
-      # can finish out of order. A mathlib revision is uploaded last, after all
-      # packages and artifacts. Both seeds come from the production cache.
+      # Batches can finish out of order. Check the production cache for the
+      # Mathlib revision file, which the publisher uploads last.
       - name: Select the commits and cached endpoints
         id: range
         working-directory: pr-branch
@@ -69,12 +67,10 @@ jobs:
           REQUESTED_TO: ${{ inputs.backfill_to }}
         run: |
           set -euo pipefail
-          # Validate the published commit against master.
           git merge-base --is-ancestor "$BUILT_SHA" origin/master
           cached() {
             local sha="$1" toolchain slug status
             toolchain="$(git show "$sha:lean-toolchain")"
-            # Mathlib pins fully qualified official toolchains.
             if ! [[ "$toolchain" =~ ^leanprover/(lean4|lean4-nightly):[A-Za-z0-9][A-Za-z0-9.-]*$ ]]; then
               echo "::error::Unsupported toolchain at $sha: $toolchain" >&2
               exit 1
@@ -89,7 +85,7 @@ jobs:
               *) echo "::error::Cache probe for $sha returned HTTP $status" >&2; exit 1 ;;
             esac
           }
-          # Search in Git's output order, nearest candidate first.
+          # Each caller orders the candidates by distance from the range.
           first_cached() {
             local sha
             git rev-list --first-parent "$@" > candidates.txt || exit 1
@@ -110,7 +106,7 @@ jobs:
             grep -Fxq "$REQUESTED_FROM" master-commits.txt
             grep -Fxq "$last" master-commits.txt
             git merge-base --is-ancestor "$REQUESTED_FROM" "$last"
-            # Include both requested commits, even if the last is already cached.
+            # Git excludes the base, so use the parent of the first requested commit.
             base="$REQUESTED_FROM^"
             from="$(first_cached --max-count=1000 "$base")"
             head="$(first_cached --reverse "$last^..origin/master")"
@@ -129,7 +125,7 @@ jobs:
             echo "from=$from" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Checkout local actions
+      - name: Check out local actions
         if: steps.range.outputs.head != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -146,7 +142,7 @@ jobs:
           pr_branch_ref: ${{ steps.range.outputs.head }}
           fetch_depth: 0
 
-      - name: Seed both endpoints, then build and stage in order
+      - name: Fetch both caches, then build and stage each commit in order
         id: build
         if: steps.range.outputs.head != ''
         shell: bash
@@ -158,12 +154,11 @@ jobs:
           mkdir -p lake-cache-backfill/artifacts lake-cache-backfill/revisions
           staging="$PWD/lake-cache-backfill"
           cd pr-branch
-          # Lake's bulk downloader writes a temporary curl configuration.
-          # Keep temporary files within the sandbox's writable build directory.
+          # Lake needs a writable directory for its temporary curl configuration.
           mkdir -p .lake/tmp
           export TMPDIR="$PWD/.lake/tmp"
-          # Checkout runs outside landrun. Built code can write only .lake and
-          # staging, so it cannot change Git history or the workflow actions.
+          # Run Git outside landrun. Limit build writes in the workspace to
+          # .lake and the staging directory to protect Git history and local actions.
           sandbox() {
             landrun --unrestricted-network --rox /usr --rox /etc --rw /dev \
               --rox /home/lean/.elan --rox /home/lean/actions-runner/_work \
@@ -173,8 +168,7 @@ jobs:
           }
           checkout() {
             git checkout --detach "$1" || return
-            # Install an official toolchain before entering the sandbox. This
-            # also permits a batch to span a toolchain change.
+            # A batch can span a toolchain change. The sandbox can only read .elan.
             local toolchain
             toolchain="$(cat lean-toolchain)" || return
             [[ "$toolchain" =~ ^leanprover/(lean4|lean4-nightly):[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || return
@@ -182,15 +176,12 @@ jobs:
           }
           for sha in "$BACKFILL_FROM" "$BUILT_SHA"; do
             checkout "$sha"
-            # With no module argument, get batches artifact downloads. The
-            # second get skips artifacts already present. writeMap adds entries
-            # by input hash, so both endpoint mappings remain available.
-            # Checkout each endpoint to use its own manifest and toolchain.
+            # Omit the module argument for bulk downloads. Lake combines mappings
+            # by input hash and skips artifacts it already has.
             sandbox lake env ../tools-branch/.lake/build/bin/cache get --lake-cache
           done
           build_commit() {
-            # This function runs in an if-condition, so check each command
-            # explicitly: bash disables errexit throughout the function.
+            # Bash disables errexit in functions used as conditions. Check each command.
             sandbox lake build Mathlib -o "$outputs/mathlib.jsonl" || return
             local name mods deps
             deps="$(jq -r '.packages[] | select(.type == "git") | .name' lake-manifest.json)" || return
@@ -208,12 +199,12 @@ jobs:
             mkdir -p "$outputs"
             echo "::group::Backfill $sha"
             if checkout "$sha" && build_commit; then
-              # Save the uploader's metadata with this revision's mappings.
               cp lean-toolchain lake-manifest.json "$outputs/"
+              # CacheM uses Mathlib.lean to locate this revision's manifest.
               touch "$outputs/Mathlib.lean"
               for mapping in "$outputs"/*.jsonl; do
                 name="$(basename "$mapping" .jsonl)"
-                # Share artifact files across commits; keep each revision map.
+                # Share artifacts across commits and keep each revision's mappings.
                 sandbox lake cache stage "$mapping" "$staging/artifacts/$name"
               done
               built+=("$sha")
@@ -247,9 +238,8 @@ jobs:
     if: needs.stage_backfill.outputs.commits != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    # The environment selects the bucket and pins the OIDC `sub` claim. The
-    # cache broker grants write access to production. This environment admits
-    # only master.
+    # Only master can use this environment. The broker uses its OIDC subject
+    # to grant write access to the production bucket.
     environment:
       name: lake-cache-upload-master
       deployment: false
@@ -266,8 +256,7 @@ jobs:
           name: lake-cache-backfill
           path: ${{ runner.temp }}/lake-cache-backfill
 
-      # The cache tool comes from the built commit.
-      - name: Checkout the built commit
+      - name: Check out the later cached commit for the cache tool
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.BUILT_SHA }}
@@ -281,8 +270,7 @@ jobs:
           use-mathlib-cache: false
           reinstall-transient-toolchain: true
 
-      # `cache put --lake-cache` needs curl 8.20 or later, which is newer than
-      # the curl of the runner.
+      # Cache uploads require curl 8.20 or later.
       - name: Install curl
         env:
           PINNED_CURL_RELEASE: v8.23.0
@@ -316,19 +304,18 @@ jobs:
           MATHLIB_CACHE_S3_SESSION_TOKEN: ${{ steps.mint-r2.outputs.session-token }}
           # R2 signs every request in the region `auto`.
           MATHLIB_CACHE_S3_REGION: auto
-          # The S3 URL of the environment's bucket.
           MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
         run: |
           set -euo pipefail
           cache="$PWD/.lake/build/bin/cache"
           staging="$RUNNER_TEMP/lake-cache-backfill"
-          # Use each successful revision's staged metadata, without loading a
-          # historical lakefile. CacheM locates Mathlib via LEAN_SRC_PATH.
-          # put guards artifact uploads with If-None-Match: *.
+          # Run the cache tool directly so historical lakefiles cannot access credentials.
+          # The tool uses If-None-Match: * to protect existing artifacts.
           read -ra commits <<< "$BACKFILL_COMMITS"
           for sha in "${commits[@]}"; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
             revision="$staging/revisions/$sha"
+            # Dependencies can change. Remove mappings for packages absent from this revision.
             rm -f "$staging"/artifacts/*/outputs.jsonl
             for mapping in "$revision"/*.jsonl; do
               name="$(basename "$mapping" .jsonl)"
