@@ -607,8 +607,8 @@ variable (P) in
 /-- A version of `FractionalIdeal.den_mul_self_eq_num` in terms of fractional ideals. -/
 theorem den_mul_self_eq_num' (I : FractionalIdeal S P) :
     spanSingleton S (algebraMap R P I.den) * I = I.num := by
-  rw [← coeToSubmodule_inj, coeToSubmodule_mul, ← smul_eq_mul, coeToSubmodule_spanSingleton,
-    smul_eq_mul, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
+  rw [← coeToSubmodule_inj, coeToSubmodule_mul, coeToSubmodule_spanSingleton,
+    Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
   exact I.den_mul_self_eq_num
 
 variable {S}
