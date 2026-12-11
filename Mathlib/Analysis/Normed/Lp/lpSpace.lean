@@ -67,7 +67,6 @@ variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞}
 ### `Memℓp` predicate
 -/
 
-
 /-- The property that `f : ∀ i : α, E i`
 * is finitely supported, if `p = 0`, or
 * admits an upper bound for `Set.range (fun i ↦ ‖f i‖)`, if `p = ∞`, or
@@ -339,7 +338,6 @@ end Memℓp
 The space of elements of `∀ i, E i` satisfying the predicate `Memℓp`.
 -/
 
-
 /-- We define `PreLp E` to be a type synonym for `∀ i, E i` which, importantly, does not inherit
 the `pi` topology on `∀ i, E i` (otherwise this topology would descend to `lp E p` and conflict
 with the normed group topology we will later equip it with.)
@@ -387,7 +385,7 @@ be used outside of the context of `ℓ^p(ι, E)` spaces, and one should instead 
 in other situations. -/
 scoped[lp] notation "ℓ⁰(" ι ", " E ")" => lp (fun _ : ι ↦ E) 0
 /-- `ℓ¹(ι, E)` is the space of summable functions `ι → E`. To be more precise, it is the space
-of functions whose *norms* are summable, but when `E` is complete these coincide. -/
+of functions whose _norms_ are summable, but when `E` is complete these coincide. -/
 scoped[lp] notation "ℓ¹(" ι ", " E ")" => lp (fun _ : ι ↦ E) 1
 /-- `ℓ²(ι, E)` is the space of square-summable functions `ι → E`. When `E := 𝕜`, with `RCLike 𝕜`,
 this is a Hilbert space. -/
@@ -1243,7 +1241,6 @@ def linearMapOfLE (h : p ≤ q) : lp E p →ₗ[𝕜] lp E q where
 lemma coe_linearMapOfLE_apply (h : p ≤ q) (f : lp E p) :
     ⇑(linearMapOfLE 𝕜 E h f) = f := by
   ext; rfl
-
 
 @[simp]
 lemma toAddMonoidHom_linearMapOfLE (h : p ≤ q) :

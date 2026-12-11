@@ -14,7 +14,7 @@ Results on the commutativity of ordinal arithmetic operations.
 
 ## References
 
-* [Wacław Sierpiński, *Cardinal and Ordinal Numbers*][sierpinski1958]
+* [Wacław Sierpiński, _Cardinal and Ordinal Numbers_][sierpinski1958]
 -/
 
 public section

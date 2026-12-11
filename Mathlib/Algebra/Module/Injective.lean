@@ -23,6 +23,7 @@ import Mathlib.LinearAlgebra.Pi
 * `Module.Injective`: an `R`-module `Q` is injective if and only if every injective `R`-linear
   map descends to a linear map to `Q`, i.e. in the following diagram, if `f` is injective then there
   is an `R`-linear map `h : Y ⟶ Q` such that `g = h ∘ f`
+
   ```
   X --- f ---> Y
   |
@@ -462,7 +463,6 @@ lemma Module.Injective.extension_property
   (Module.Baer.of_injective inj).extension_property f hf g
 
 end lifting_property
-
 
 universe w in
 instance Module.Injective.pi
