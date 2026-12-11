@@ -89,11 +89,9 @@ meta def condProbUnexpander : Lean.PrettyPrinter.Unexpander
 /-- info: P⸨s | mΩ⸩ : Ω → ℝ≥0∞ -/
 #guard_msgs in
 #check P⸨s | mΩ⸩
-
-variable (ω : Ω) in
-/-- info: P⸨s | mΩ⸩ ω : ℝ≥0∞ -/
+/-- info: P⸨s | mΩ⸩ sorry : ℝ≥0∞ -/
 #guard_msgs in
-#check P⸨s | mΩ⸩ ω
+#check P⸨s | mΩ⸩ (sorry : Ω)
 
 theorem condProb_of_not_le (hm_not : ¬mΩ ≤ mΩ₀) (P : Measure[mΩ₀] Ω) (s : Set Ω) :
     P⸨s | mΩ⸩ = 0 := by
