@@ -347,7 +347,7 @@ theorem ker_unitValuation :
 variable {S K} in
 /-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
 For the ring of integers of a number field this is the finite generation in
-**Dirichlet's S`-unit theorem**. -/
+**Dirichlet's S-unit theorem**. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
   have : IsMulFG ((∅ : Set (HeightOneSpectrum R)).unit K) := unit_empty R K ▸ inferInstance
   .of_ker_le (S.unitValuation K) <|
