@@ -5,6 +5,8 @@ name: Backfill Lake cache
 # master endpoints and publish only to the existing scratch environment.
 
 on:
+  push:
+    branches: [ci-dev/lake-cache-backfill-20261211]
   workflow_run:
     workflows: ["Publish Lake cache"]
     branches: [master]
@@ -70,7 +72,10 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
             sha="$(cat published-head/sha)"
           fi
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::The published commit must be a full SHA.'
+            exit 1
+          fi
           echo "BUILT_SHA=$sha" >> "$GITHUB_ENV"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
