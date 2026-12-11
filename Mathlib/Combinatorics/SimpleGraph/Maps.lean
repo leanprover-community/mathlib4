@@ -390,7 +390,7 @@ theorem spanningCoe_induce_eq_inf (s : Set V) :
     (G.induce s).spanningCoe = G ⊓ (⊤ : SimpleGraph s).spanningCoe :=
   G.map_comap_eq_inf _
 
-theorem spanningCoe_bot (s : Set V) : (emptyGraph s).spanningCoe = emptyGraph V :=
+theorem spanningCoe_bot (s : Set V) : (⊥ : SimpleGraph s).spanningCoe = ⊥ :=
   map_bot _
 
 open Set.Notation in
