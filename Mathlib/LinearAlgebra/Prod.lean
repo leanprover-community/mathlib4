@@ -61,26 +61,20 @@ section
 variable (R M M₂)
 
 /-- The first projection of a product is a linear map. -/
+@[simps]
 def fst : M × M₂ →ₗ[R] M where
   toFun := Prod.fst
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 /-- The second projection of a product is a linear map. -/
+@[simps]
 def snd : M × M₂ →ₗ[R] M₂ where
   toFun := Prod.snd
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 end
-
-@[simp]
-theorem fst_apply (x : M × M₂) : fst R M M₂ x = x.1 :=
-  rfl
-
-@[simp]
-theorem snd_apply (x : M × M₂) : snd R M M₂ x = x.2 :=
-  rfl
 
 @[simp, norm_cast] lemma coe_fst : ⇑(fst R M M₂) = Prod.fst := rfl
 
