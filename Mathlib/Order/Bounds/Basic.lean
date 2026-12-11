@@ -90,6 +90,12 @@ theorem IsLeast.dual (h : IsLeast s a) : IsGreatest (ofDual ⁻¹' s) (toDual a)
 theorem IsLUB.dual (h : IsLUB s a) : IsGLB (ofDual ⁻¹' s) (toDual a) :=
   h
 
+@[to_dual]
+theorem isLUB_ulift {s : Set (ULift α)} {a : ULift α} :
+    IsLUB s a ↔ IsLUB (ULift.up ⁻¹' s) a.down :=
+  ⟨fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩,
+    fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩⟩
+
 /-- If `a` is the least element of a set `s`, then subtype `s` is an order with bottom element. -/
 @[to_dual
 /-- If `a` is the greatest element of a set `s`, then subtype `s` is an order with top element. -/]
