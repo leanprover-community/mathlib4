@@ -96,14 +96,6 @@ theorem comp_fixedPointsSubgroupEquiv {Y : Type*} [MulAction G Y] (f : X →[G] 
       fixedPointsSubgroupEquiv H ⟨f x, f.map_mem_fixedPoints x.property⟩ :=
   MulActionHom.ext (map_fixedPointsSubgroupEquiv_apply H x f)
 
-@[to_additive]
-theorem fixedPointsSubgroupEquiv_inclusion_of_le_apply {K : Subgroup G} (hHK : H ≤ K)
-    (x : fixedPoints K X) (q : G ⧸ H) :
-    fixedPointsSubgroupEquiv H (Set.inclusion (fixedPoints_subgroup_antitone G X hHK) x) q =
-      fixedPointsSubgroupEquiv K x (Subgroup.quotientMapOfLE hHK q) := by
-  induction q using QuotientGroup.induction_on
-  rfl
-
 @[to_additive (attr := simp)]
 theorem fixedPointsSubgroupEquiv_inclusion_apply (x : fixedPoints G X) (q : G ⧸ H) :
     fixedPointsSubgroupEquiv H
