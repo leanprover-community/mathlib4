@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetric linear maps in an inner product space
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.ContinuousMap.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous order homomorphisms
 
@@ -42,9 +45,11 @@ structure ContinuousOrderHom (α β : Type*) [Preorder α] [Preorder β] [Topolo
 
 section
 
-/-- `ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
+/--
+`ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
 
-You should extend this class when you extend `ContinuousOrderHom`. -/
+You should extend this class when you extend `ContinuousOrderHom`.
+-/
 class ContinuousOrderHomClass (F : Type*) (α β : outParam Type*) [Preorder α] [Preorder β]
     [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β] : Prop
     extends ContinuousMapClass F α β where
@@ -63,7 +68,7 @@ instance (priority := 100) toOrderHomClass :
 
 /-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F α β` into an actual
 `ContinuousOrderHom`. -/
-def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
+protected def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }
@@ -100,7 +105,7 @@ instance : ContinuousOrderHomClass (α →Co β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [ContinuousOrderHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_toOrderHom (f : α →Co β) : ⇑f.toOrderHom = f := rfl
 

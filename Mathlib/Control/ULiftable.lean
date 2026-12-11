@@ -12,6 +12,9 @@ public import Mathlib.Logic.Equiv.Functor
 
 import Mathlib.Control.Lawful
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Universe lifting for type families
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The standard basis
 
@@ -23,10 +26,10 @@ this is a basis over `Fin 3 → R`.
 
 ## Main definitions
 
-- `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
-- `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
+* `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
+* `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
   `Pi.basisFun R η i j = Pi.single i 1 j = if i = j then 1 else 0`.
-- `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
+* `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
   `Matrix.stdBasis R n m (i, j) i' j' = if (i, j) = (i', j') then 1 else 0`.
 -/
 
@@ -66,7 +69,8 @@ variable [Fintype η]
 
 open LinearEquiv
 
-/-- `Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
+/--
+`Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
 given by `s j` on each component.
 
 For the standard basis over `R` on the finite-dimensional space `η → R` see `Pi.basisFun`.
@@ -93,8 +97,7 @@ theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (
   simp only [Pi.basis, LinearEquiv.trans_apply, Finsupp.sigmaFinsuppLEquivPiFinsupp_symm_apply,
     LinearEquiv.piCongrRight]
   dsimp
-  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, Finsupp.zero_apply,
-    Finsupp.single_eq_of_ne]
+  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, zero_apply, Finsupp.single_eq_of_ne]
   rintro ⟨⟩
   contradiction
 
@@ -130,6 +133,14 @@ theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x 
 @[simp]
 theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :=
   Basis.equivFun_ofEquivFun _
+
+variable {R η} in
+@[simp]
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
+  classical
+  exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
 
 variable {η}
 

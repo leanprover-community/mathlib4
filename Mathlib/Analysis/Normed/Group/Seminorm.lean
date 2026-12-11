@@ -11,6 +11,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Group
 import Mathlib.Algebra.Group.Action.FunLike
 import Mathlib.Algebra.Module.FunLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group seminorms
 
@@ -41,7 +44,7 @@ having a superfluous `add_le'` field in the resulting structure. The same applie
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -118,10 +121,12 @@ structure NonarchAddGroupNorm (G : Type*) [AddGroup G] extends NonarchAddGroupSe
   /-- If the image under the norm is zero, then the argument is zero. -/
   protected eq_zero_of_map_eq_zero' : ∀ x, toFun x = 0 → x = 0
 
-/-- `NonarchAddGroupSeminormClass F α` states that `F` is a type of nonarchimedean seminorms on
+/--
+`NonarchAddGroupSeminormClass F α` states that `F` is a type of nonarchimedean seminorms on
 the additive group `α`.
 
-You should extend this class when you extend `NonarchAddGroupSeminorm`. -/
+You should extend this class when you extend `NonarchAddGroupSeminorm`.
+-/
 class NonarchAddGroupSeminormClass (F : Type*) (α : outParam Type*)
     [AddGroup α] [FunLike F α ℝ] : Prop
     extends NonarchimedeanHomClass F α ℝ where
@@ -130,10 +135,12 @@ class NonarchAddGroupSeminormClass (F : Type*) (α : outParam Type*)
   /-- The seminorm is invariant under negation. -/
   protected map_neg_eq_map' (f : F) (a : α) : f (-a) = f a
 
-/-- `NonarchAddGroupNormClass F α` states that `F` is a type of nonarchimedean norms on the
+/--
+`NonarchAddGroupNormClass F α` states that `F` is a type of nonarchimedean norms on the
 additive group `α`.
 
-You should extend this class when you extend `NonarchAddGroupNorm`. -/
+You should extend this class when you extend `NonarchAddGroupNorm`.
+-/
 class NonarchAddGroupNormClass (F : Type*) (α : outParam Type*) [AddGroup α] [FunLike F α ℝ] : Prop
     extends NonarchAddGroupSeminormClass F α where
   /-- If the image under the norm is zero, then the argument is zero. -/
@@ -187,6 +194,23 @@ instance groupSeminormClass : GroupSeminormClass (GroupSeminorm E) E ℝ where
   map_one_eq_zero f := f.map_one'
   map_mul_le_add f := f.mul_le'
   map_inv_eq_map f := f.inv'
+
+/-- Turn an element of a type `F` satisfying `GroupSeminormClass F E ℝ` into an actual
+`GroupSeminorm` on `E`. -/
+@[to_additive
+/-- Turn an element of a type `F` satisfying `AddGroupSeminormClass F E ℝ` into an actual
+`AddGroupSeminorm` on `E`. -/]
+protected def ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
+    GroupSeminorm E where
+  toFun := f
+  map_one' := map_one_eq_zero f
+  mul_le' := map_mul_le_add f
+  inv' := map_inv_eq_map f
+
+@[to_additive (attr := simp)]
+theorem coe_ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
+    ⇑(GroupSeminorm.ofClass f) = f :=
+  rfl
 
 @[to_additive (attr := simp)]
 theorem toFun_eq_coe : p.toFun = p :=
@@ -447,6 +471,18 @@ instance nonarchAddGroupSeminormClass :
   map_zero f := f.map_zero'
   map_neg_eq_map' f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `NonarchAddGroupSeminormClass F E` into an actual
+`NonarchAddGroupSeminorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+    NonarchAddGroupSeminorm E where
+  __ := AddGroupSeminorm.ofClass f
+  add_le_max' := map_add_le_max f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+    ⇑(NonarchAddGroupSeminorm.ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toZeroHom_eq_coe : ⇑p.toZeroHom = p := by
   rfl
@@ -693,6 +729,19 @@ instance groupNormClass : GroupNormClass (GroupNorm E) E ℝ where
   map_inv_eq_map f := f.inv'
   eq_one_of_map_eq_zero f := f.eq_one_of_map_eq_zero' _
 
+/-- Turn an element of a type `F` satisfying `GroupNormClass F E ℝ` into an actual
+`GroupNorm` on `E`. -/
+@[to_additive
+/-- Turn an element of a type `F` satisfying `AddGroupNormClass F E ℝ` into an actual
+`AddGroupNorm` on `E`. -/]
+protected def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : GroupNorm E where
+  __ := GroupSeminorm.ofClass f
+  eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
+
+@[to_additive (attr := simp)]
+theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(GroupNorm.ofClass f) = f :=
+  rfl
+
 @[to_additive (attr := simp)]
 theorem toGroupSeminorm_eq_coe : ⇑p.toGroupSeminorm = p :=
   rfl
@@ -799,6 +848,18 @@ instance nonarchAddGroupNormClass : NonarchAddGroupNormClass (NonarchAddGroupNor
   map_zero f := f.map_zero'
   map_neg_eq_map' f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
+
+/-- Turn an element of a type `F` satisfying `NonarchAddGroupNormClass F E` into an actual
+`NonarchAddGroupNorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+    NonarchAddGroupNorm E where
+  __ := NonarchAddGroupSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+    ⇑(NonarchAddGroupNorm.ofClass f) = f :=
+  rfl
 
 @[simp]
 theorem toNonarchAddGroupSeminorm_eq_coe : ⇑p.toNonarchAddGroupSeminorm = p :=

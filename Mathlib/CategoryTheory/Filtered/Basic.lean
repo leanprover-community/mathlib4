@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 
 import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtered categories
 
@@ -32,6 +35,7 @@ Filtered categories are nice because colimits indexed by filtered categories ten
 easier to describe than general colimits (and more often preserved by functors).
 
 In this file we show that any functor from a finite category to a filtered category admits a cocone:
+
 * `cocone_nonempty [FinCategory J] [IsFiltered C] (F : J ⥤ C) : Nonempty (Cocone F)`
 
 More generally,
@@ -569,6 +573,7 @@ theorem span {i j j' : C} (f : i ⟶ j) (f' : i ⟶ j') :
  vv  vv
  k₁  k₂
 ```
+
 in a filtered category, we can construct an object `s` and two morphisms from `k₁` and `k₂` to `s`,
 making the resulting squares commute.
 -/
@@ -605,6 +610,7 @@ theorem bowtie {j₁ j₂ k₁ k₂ : C} (f₁ : j₁ ⟶ k₁) (g₁ : j₁ ⟶
    vvv    vvv
     k₁    k₂
 ```
+
 in a filtered category, we can construct an object `s` and two morphisms from `k₁` and `k₂` to `s`,
 making the resulting squares commute.
 -/
@@ -634,6 +640,7 @@ theorem crown
    vvv    vvv
     k₁    k₂
 ```
+
 in a filtered category, we can construct an object `s` and two morphisms from `k₁` and `k₂` to `s`,
 making the resulting squares commute.
 -/
@@ -670,6 +677,7 @@ theorem crown₄
       v v
        l
 ```
+
 in a filtered category, we can construct an object `s` and three morphisms from `k₁`, `k₂` and `l`
 to `s`, making the resulting squares commute.
 -/

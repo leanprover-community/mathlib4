@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jensen's inequality and maximum principle for convex functions
 
@@ -17,6 +20,7 @@ functions. The integral versions are to be found in `Analysis.Convex.Integral`.
 ## Main declarations
 
 Jensen's inequalities:
+
 * `ConvexOn.map_centerMass_le`, `ConvexOn.map_sum_le`: Convex Jensen's inequality. The image of a
   convex combination of points under a convex function is less than the convex combination of the
   images.
@@ -25,6 +29,7 @@ Jensen's inequalities:
 * `StrictConcaveOn.lt_map_sum`: Concave strict Jensen inequality.
 
 As corollaries, we get:
+
 * `StrictConvexOn.map_sum_eq_iff`: Equality case of the convex Jensen inequality.
 * `StrictConcaveOn.map_sum_eq_iff`: Equality case of the concave Jensen inequality.
 * `ConvexOn.exists_ge_of_mem_convexHull`: Maximum principle for convex functions.
