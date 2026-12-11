@@ -17,7 +17,6 @@ the `fail_if_no_progress` tactic combinator fails if no actual progress is made,
 the `fail_if_progress` combinator fails if actual progress is made, and
 the `fail_if_not_idempotent` combinator fails if running the tactic sequence a second time makes
 progress.
-following tactic sequence.
 
 "Actual progress" means that either the number of goals has changed, that the
 number or presence of expressions in the context has changed, or that the type of some expression
@@ -25,6 +24,7 @@ in the context or the type of the goal is no longer definitionally equal to what
 reducible transparency.
 
 This means that, for example, `1 - 1` changing to `0` does not count as actual progress, since
+
 ```lean
 example : (1 - 1 = 0) := by with_reducible rfl
 ```
@@ -48,7 +48,8 @@ open Lean Meta Elab Tactic
 local declarations in the same order (up to defeq, without setting mvars), and `false` otherwise.
 
 Assumption: this function is run with one of the local contexts as the current `MetaM` local
-context, and one of the two lists consists of the `LocalDecl`s of that context. -/
+context, and one of the two lists consists of the `LocalDecl`s of that context.
+-/
 def lctxIsDefEq : (l₁ l₂ : List (Option LocalDecl)) → MetaM Bool
   | none :: l₁, l₂ => lctxIsDefEq l₁ l₂
   | l₁, none :: l₂ => lctxIsDefEq l₁ l₂

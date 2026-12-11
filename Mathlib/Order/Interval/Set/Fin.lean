@@ -16,15 +16,15 @@ import Mathlib.Logic.Equiv.Set
 In this file we prove basic lemmas about preimages and images of the intervals
 under the following operations:
 
-- `Fin.val`,
-- `Fin.castLE` (preimages only),
-- `Fin.castAdd`,
-- `Fin.cast`,
-- `Fin.castSucc`,
-- `Fin.natAdd`,
-- `Fin.addNat`,
-- `Fin.succ`,
-- `Fin.rev`.
+* `Fin.val`,
+* `Fin.castLE` (preimages only),
+* `Fin.castAdd`,
+* `Fin.cast`,
+* `Fin.castSucc`,
+* `Fin.natAdd`,
+* `Fin.addNat`,
+* `Fin.succ`,
+* `Fin.rev`.
 -/
 
 public section
@@ -476,7 +476,7 @@ theorem image_castSucc_uIoo (i j : Fin n) : castSucc '' uIoo i j = uIoo i.castSu
 ### `Fin.natAdd`
 -/
 
-theorem range_natAdd (m n : ℕ) : range (natAdd m : Fin n → Fin (m + n)) = {i | m ≤ i.1} := by
+theorem range_natAdd (m n : ℕ) : range (natAdd m : Fin n → Fin (m + n)) = {i | m ≤ i.val} := by
   ext i
   constructor
   · rintro ⟨i, rfl⟩

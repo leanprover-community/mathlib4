@@ -18,13 +18,14 @@ functor (TODO @joelriou).
 
 The condition `SSet.Nonsingular` is a weaker condition compared
 to the notion of "polyhedral complex" which appears in the article
-*Simplicial approximation* by Jardine, and which says that there
+_Simplicial approximation_ by Jardine, and which says that there
 exists a monomorphism `X ⟶ nerve T` where `T` is a partially ordered type.
 
 ## References
+
 * [Vegard Fjellbo and John Rognes,
-  *Exponentials of non-singular simplicial sets*][fjellbo-rognes-2022]
-* [J. F. Jardine, *Simplicial approximation*][jardine-2004]
+  _Exponentials of non-singular simplicial sets_][fjellbo-rognes-2022]
+* [J. F. Jardine, _Simplicial approximation_][jardine-2004]
 -/
 
 public section
@@ -137,7 +138,7 @@ variable [X.Nonsingular] {x y z : X.N} (h : x ≤ y)
 
 include h in
 lemma existsUnique_of_le :
-    ∃! (f : ⦋x.dim⦌ ⟶ ⦋y.dim⦌), Mono f ∧ X.map f.op y.1.2 = x.1.2 :=
+    ∃! (f : ⦋x.dim⦌ ⟶ ⦋y.dim⦌), Mono f ∧ X.map f.op y.toS.simplex = x.toS.simplex :=
   existsUnique_of_exists_of_unique (by
     obtain ⟨f, _, hf⟩ := le_iff_exists_mono.1 h
     exact ⟨f, inferInstance, hf⟩) (fun f₁ f₂ ⟨_, hf₁⟩ ⟨_, hf₂⟩ ↦ by
