@@ -241,9 +241,9 @@ theorem condLExp_one (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)] :
 theorem condLExp_bot' (P : Measure[mΩ₀] Ω) [NeZero P] (X : Ω → ℝ≥0∞) :
     P⁻[X|⊥] = fun _ => (P .univ)⁻¹ • ∫⁻ ω, X ω ∂P := by
   by_cases hP : IsFiniteMeasure P; swap
-  · have hσ_not : ¬SigmaFinite (P.trim bot_le) := by rwa [sigmaFinite_trim_bot_iff]
+  · have hσ : ¬SigmaFinite (P.trim bot_le) := by rwa [sigmaFinite_trim_bot_iff]
     rw [not_isFiniteMeasure_iff] at hP
-    rw [condLExp_of_not_sigmaFinite bot_le hσ_not]
+    rw [condLExp_of_not_sigmaFinite bot_le hσ]
     simp [hP, Pi.zero_def]
   obtain ⟨c, h_eq⟩ := eq_const_of_measurable_bot (measurable_condLExp ⊥ P X)
   ext _
