@@ -9,9 +9,10 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.ContinuousMap.Star
 
-/-!
-# Star structures on bounded continuous functions
--/
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Star structures on bounded continuous functions -/
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ variable {α : Type u} {β : Type v}
 namespace BoundedContinuousFunction
 
 /-!
-### Star structures
+# Star structures
 
 In this section, if `β` is a normed ⋆-group, then so is the space of bounded
 continuous functions from `α` to `β`, by using the star operation pointwise.
