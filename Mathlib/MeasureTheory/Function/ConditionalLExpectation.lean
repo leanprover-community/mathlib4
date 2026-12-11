@@ -104,11 +104,7 @@ theorem condLExp_of_not_sigmaFinite (hm : mΩ ≤ mΩ₀) (hσ_not : ¬SigmaFini
 
 theorem condLExp_eq_zero_or_sigmaFinite (mΩ : MeasurableSpace Ω) (P : Measure[mΩ₀] Ω) :
     (∀ X, P⁻[X|mΩ] = 0) ∨ ∃ hm : mΩ ≤ mΩ₀, SigmaFinite (P.trim hm) := by
-  by_cases hm : mΩ ≤ mΩ₀
-  · by_cases hσ : SigmaFinite (P.trim hm)
-    · exact .inr ⟨hm, hσ⟩
-    · exact .inl (condLExp_of_not_sigmaFinite hm hσ)
-  · exact .inl (condLExp_of_not_le hm P)
+  grind [condLExp_of_not_le, condLExp_of_not_sigmaFinite]
 
 theorem condLExp_eq_self (hm : mΩ ≤ mΩ₀) (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)]
     (hX : Measurable[mΩ] X) : P⁻[X|mΩ] = X := by
