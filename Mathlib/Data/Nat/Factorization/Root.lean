@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Floor.Div
 public import Mathlib.Data.Nat.Factorization.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Roots of natural numbers, rounded up and down
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Inv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Equivalence between fintypes
 
 This file contains some basic results on equivalences where one or both

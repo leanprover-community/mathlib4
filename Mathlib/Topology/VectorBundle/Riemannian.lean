@@ -9,6 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Riemannian vector bundles
 
 Given a real vector bundle over a topological space whose fibers are all endowed with an inner
@@ -55,7 +58,7 @@ local notation "⟪" x ", " y "⟫" => inner ℝ x y
 
 variable (F E) in
 /-- Consider a real vector bundle in which each fiber is endowed with an inner product.
-We say that the bundle is *Riemannian* if the inner product depends continuously on the base point.
+We say that the bundle is _Riemannian_ if the inner product depends continuously on the base point.
 This assumption is spelled `IsContinuousRiemannianBundle F E` where `F` is the model fiber,
 and `E : B → Type*` is the bundle. -/
 class IsContinuousRiemannianBundle : Prop where
@@ -415,7 +418,7 @@ creating diamonds. Use as follows:
   `[IsContinuousRiemannianBundle]` instances.
 
 Note that this is only useful when there is a preexisting topology in the fibers of a vector
-bundle, like for the tangent bundle. This should *not* be used to express theorems for general
+bundle, like for the tangent bundle. This should _not_ be used to express theorems for general
 bundles with a metric. Instead, use
 ```
 variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)]

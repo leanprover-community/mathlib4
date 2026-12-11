@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.PUnit
 
 import Mathlib.Data.List.Chain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connected category
 
@@ -240,7 +243,7 @@ instance [hc : IsConnected J] : IsConnected (ULiftHom.{v₂} (ULift.{u₂} J)) :
 
 /-- Another induction principle for `IsPreconnected J`:
 given a type family `Z : J → Sort*` and
-a rule for transporting in *both* directions along a morphism in `J`,
+a rule for transporting in _both_ directions along a morphism in `J`,
 we can transport an `x : Z j₀` to a point in `Z j` for any `j`.
 -/
 theorem isPreconnected_induction [IsPreconnected J] (Z : J → Sort*)

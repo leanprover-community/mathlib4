@@ -11,6 +11,9 @@ public import Mathlib.Data.List.ToFinsupp
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Polynomial.ofFn` and `Polynomial.toFn`
 

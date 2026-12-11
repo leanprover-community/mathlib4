@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Interval.Finset.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A division-free determinant algorithm
 
@@ -17,7 +20,7 @@ division-free algorithm for computing determinants. The algorithm runs in O(n^4)
 for an n-by-n matrix.
 
 This determinant algorithm comes from
-[Richard S. Bird, *A simple division-free algorithm for computing determinants*][bird2011].
+{cite "bird2011"}[Richard S. Bird, _A simple division-free algorithm for computing determinants_].
 
 ## Main definitions
 

@@ -30,6 +30,14 @@ extension of the restricted measure.
 
 Measures on `α` form a complete lattice, and are closed under scalar multiplication with `ℝ≥0∞`.
 
+## Notation
+
+* `Measure[m] α` : Notation for `Measure` with respect to a non-standard σ-algebra in the domain.
+* `AEMeasurable[m] f μ` : A function is `m`-`AEMeasurable` with respect to a measure `μ` if it
+  coincides almost everywhere with a `m`-measurable function.
+* `∀ᵐ x, P x` : the predicate `P` holds for a.e. all `x`.
+* `∃ᵐ x, P x` : the predicate `P` holds on a set of nonzero measure.
+
 ## Implementation notes
 
 Given `μ : Measure α`, `μ s` is the value of the _outer measure_ applied to `s`.

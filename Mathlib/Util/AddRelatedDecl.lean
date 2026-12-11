@@ -8,6 +8,9 @@ module
 public meta import Lean.Elab.DeclarationRange
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `addRelatedDecl`
 -/
@@ -62,7 +65,7 @@ not at `.implicit`, listing the semireducible definitions that would need to be
 marked `@[implicit_reducible]` to fix the mismatch.
 
 The check is gated by the existing core option `linter.tacticCheckInstances` and is silent
-otherwise; following the convention of the core linter, it does *not* participate in
+otherwise; following the convention of the core linter, it does _not_ participate in
 `linter.all`. -/
 def warnIfImplicitIllTyped (ref : Syntax) (declName : Name) (declType : Expr) : MetaM Unit := do
   let lintOpt : Lean.Option Bool :=

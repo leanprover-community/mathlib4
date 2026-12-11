@@ -14,6 +14,9 @@ import Mathlib.Data.Set.Lattice.Indexed
 import Mathlib.Order.Bounds.Defs
 import Mathlib.Order.GaloisConnection.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofinal sets
 

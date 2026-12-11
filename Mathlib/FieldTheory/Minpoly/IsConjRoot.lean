@@ -7,10 +7,13 @@ module
 
 public import Mathlib.FieldTheory.Extension
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conjugate roots
 
-Given two elements `x` and `y` of some `K`-algebra, these two elements are *conjugate roots*
+Given two elements `x` and `y` of some `K`-algebra, these two elements are _conjugate roots_
 over `K` if they have the same minimal polynomial over `K`.
 
 ## Main definitions

@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 
 import Mathlib.FieldTheory.Minpoly.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A predicate on adjoining roots of polynomial
 

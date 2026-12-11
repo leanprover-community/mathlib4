@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, *Number Fields*][marcus1977number].
+The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -539,7 +539,7 @@ theorem logMap_expMapBasis (x : realSpace K) :
     rw [ite_eq_right i.prop]
   simp_rw [Finset.sum_apply, ← sum_fn, map_sum, Pi.smul_apply, ← Pi.smul_def, map_smul,
     completeBasis_apply_of_ne, expMap_symm_apply, normAtAllPlaces_mixedEmbedding,
-    ← logEmbedding_component, logEmbedding_fundSystem, Finsupp.coe_finsetSum, Finsupp.coe_smul,
+    ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, Basis.ofZLatticeBasis_repr_apply, Basis.repr_self,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Int.cast_ite, Int.cast_one, Int.cast_zero,
     smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq']

@@ -9,11 +9,14 @@ public import Mathlib.Algebra.Ring.Action.Pointwise.Set
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Topology.Bornology.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absorption of sets
 
 Let `M` act on `α`, let `A` and `B` be sets in `α`.
-We say that `A` *absorbs* `B` if for sufficiently large `a : M`, we have `B ⊆ a • A`.
+We say that `A` _absorbs_ `B` if for sufficiently large `a : M`, we have `B ⊆ a • A`.
 Formally, "for sufficiently large `a : M`" means "for all but a bounded set of `a`".
 
 Traditionally, this definition is formulated

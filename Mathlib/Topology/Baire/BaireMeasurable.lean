@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Baire category and Baire measurable sets
 
@@ -29,6 +32,7 @@ _property of Baire_ if it satisfies either of the following equivalent condition
 variable (α : Type*) {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
 open Topology
+open scoped MeasureTheory
 
 /-- Notation for `=ᶠ[residual _]`. That is, eventual equality with respect to
 the filter of residual sets.
@@ -84,9 +88,9 @@ theorem closure_residualEq {s : Set α} (hs : IsLocallyClosed s) : closure s =�
 a meager set. This forms a σ-algebra.
 
 It is equivalent, and a more standard definition, to say that the set differs from
-some *open* set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen` -/
+some _open_ set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen` -/
 def BaireMeasurableSet (s : Set α) : Prop :=
-  @MeasurableSet _ (eventuallyMeasurableSpace (borel _) (residual _)) s
+  MeasurableSet[eventuallyMeasurableSpace (borel _) (residual _)] s
 
 variable {s t : Set α}
 

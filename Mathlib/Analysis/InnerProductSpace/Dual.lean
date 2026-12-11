@@ -9,6 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Group.NullSubmodule
 public import Mathlib.Topology.Algebra.Module.PerfectPairing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Fréchet-Riesz representation theorem
 
@@ -27,8 +30,8 @@ given by substituting `E →L[𝕜] 𝕜` with `E` using `toDual`.
 
 ## References
 
-* [M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and
-  Applications*][EinsiedlerWard2017]
+* {cite "EinsiedlerWard2017"}[M. Einsiedler and T. Ward, _Functional Analysis, Spectral Theory, and
+  Applications_]
 
 ## Tags
 

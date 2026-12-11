@@ -40,9 +40,9 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* [MM92]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1.
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
 -/

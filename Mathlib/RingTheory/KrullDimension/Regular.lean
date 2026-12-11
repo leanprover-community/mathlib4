@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.LTSeries
 
 import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Krull Dimension of quotient regular sequence
 

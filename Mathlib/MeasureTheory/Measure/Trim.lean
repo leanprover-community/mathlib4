@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction of a measure to a sub-σ-algebra
 
@@ -50,11 +53,11 @@ theorem toOuterMeasure_trim_eq_trim_toOuterMeasure (μ : Measure α) (hm : m ≤
 theorem zero_trim (hm : m ≤ m0) : (0 : Measure α).trim hm = (0 : @Measure α m) := by
   simp [Measure.trim, @OuterMeasure.toMeasure_zero _ m]
 
-theorem trim_nullMeasurableSet_eq (hm : m ≤ m0) (hs : @NullMeasurableSet α m s (μ.trim hm)) :
+theorem trim_nullMeasurableSet_eq (hm : m ≤ m0) (hs : NullMeasurableSet[m] s (μ.trim hm)) :
     μ.trim hm s = μ s := by
   rw [Measure.trim, toMeasure_apply₀ (ms := m) _ _ hs, Measure.coe_toOuterMeasure]
 
-theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : @MeasurableSet α m s) : μ.trim hm s = μ s :=
+theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : MeasurableSet[m] s) : μ.trim hm s = μ s :=
   trim_nullMeasurableSet_eq hm hs.nullMeasurableSet
 
 theorem le_trim (hm : m ≤ m0) : μ s ≤ μ.trim hm s := by
@@ -109,7 +112,7 @@ theorem trim_trim {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {h
   rw [trim_measurableSet_eq hm₁₂ ht, trim_measurableSet_eq (hm₁₂.trans hm₂) ht,
     trim_measurableSet_eq hm₂ (hm₁₂ t ht)]
 
-theorem restrict_trim (hm : m ≤ m0) (μ : Measure α) (hs : @MeasurableSet α m s) :
+theorem restrict_trim (hm : m ≤ m0) (μ : Measure α) (hs : MeasurableSet[m] s) :
     @Measure.restrict α m (μ.trim hm) s = (μ.restrict s).trim hm := by
   refine @Measure.ext _ m _ _ (fun t ht => ?_)
   rw [@Measure.restrict_apply α m _ _ _ ht, trim_measurableSet_eq hm ht,

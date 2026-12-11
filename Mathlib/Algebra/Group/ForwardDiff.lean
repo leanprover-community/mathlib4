@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Forward difference operators and Newton series
 

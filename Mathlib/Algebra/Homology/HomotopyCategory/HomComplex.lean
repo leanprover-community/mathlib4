@@ -13,6 +13,9 @@ import Mathlib.Algebra.Category.Grp.Preadditive
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Module.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The cochain complex of homomorphisms between cochain complexes
 
 If `F` and `G` are cochain complexes (indexed by `ℤ`) in a preadditive category,
@@ -28,11 +31,11 @@ as the data of a morphism `F.X p ⟶ G.X q` for all triplets
 If `α : Cochain F G n`, we shall define `α.v p q hpq : F.X p ⟶ G.X q`.
 
 We follow the signs conventions appearing in the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000].
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_].
 
 ## References
 
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
+* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
 -/
 
 @[expose] public section

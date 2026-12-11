@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.ReesAlgebra
 
 import Mathlib.RingTheory.Finiteness.Nakayama
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `I`-filtrations of modules
 

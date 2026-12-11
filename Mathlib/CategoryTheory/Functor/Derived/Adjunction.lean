@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derived adjunction
 
@@ -26,8 +29,8 @@ that `F' ⋙ G'` is the right derived functor of `F ⋙ L₁ ⋙ G'`).
 
 ## References
 
-* [Georges Maltsiniotis, *Le théorème de Quillen, d'adjonction des
-  foncteurs dérivés, revisité*][Maltsiniotis2007]
+* {cite "Maltsiniotis2007"}[Georges Maltsiniotis, _Le théorème de Quillen, d'adjonction des
+  foncteurs dérivés, revisité_]
 -/
 
 @[expose] public section
@@ -130,7 +133,7 @@ end
 
 /-- An adjunction between functors induces an adjunction between the
 corresponding left/right derived functors, when these derived
-functors are *absolute*, i.e. they remain derived functors
+functors are _absolute_, i.e. they remain derived functors
 after the post-composition with any functor.
 
 (One actually only needs that `G' ⋙ F'` is the left derived functor of

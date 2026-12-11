@@ -16,11 +16,14 @@ import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The spectrum of elements in a complete normed algebra
 
 This file contains the basic theory for the resolvent and spectrum of a Banach algebra.
-Theorems specific to *complex* Banach algebras, such as *Gelfand's formula* can be found in
+Theorems specific to _complex_ Banach algebras, such as _Gelfand's formula_ can be found in
 `Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean`.
 
 ## Main definitions
@@ -65,7 +68,7 @@ variable {𝕜 A : Type*}
 local notation "σ" => spectrum
 local notation "σₙ" => quasispectrum
 
-/-- The *spectral radius* is the supremum of the `eNorm` (`‖·‖ₑ`) of elements in the quasispectrum.
+/-- The _spectral radius_ is the supremum of the `eNorm` (`‖·‖ₑ`) of elements in the quasispectrum.
 
 It is also possible that `quasispectrum 𝕜 a` be unbounded (though not for Banach
 algebras, see `spectrum.isBounded`/`quasispectrum.isBounded`, below). In this case,

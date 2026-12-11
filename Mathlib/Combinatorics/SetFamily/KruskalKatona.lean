@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Colex
 public import Mathlib.Combinatorics.SetFamily.Compression.UV
 public import Mathlib.Combinatorics.SetFamily.Intersecting
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kruskal-Katona theorem
 

@@ -9,6 +9,9 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Summability of E2
 

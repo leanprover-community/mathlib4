@@ -213,7 +213,7 @@ lemma measurable_comap_iff_right {mβ : MeasurableSpace β} {mγ : MeasurableSpa
   rw [measurable_iff_le_map, measurable_iff_le_map, ← map_comp, map_comap_eq_of_surjective hg]
 
 theorem Measurable.mono {ma ma' : MeasurableSpace α} {mb mb' : MeasurableSpace β} {f : α → β}
-    (hf : @Measurable α β ma mb f) (ha : ma ≤ ma') (hb : mb' ≤ mb) : @Measurable α β ma' mb' f :=
+    (hf : Measurable[ma, mb] f) (ha : ma ≤ ma') (hb : mb' ≤ mb) : Measurable[ma', mb'] f :=
   fun _t ht => ha _ <| hf <| hb _ ht
 
 lemma Measurable.iSup' {mα : ι → MeasurableSpace α} {_ : MeasurableSpace β} {f : α → β} (i₀ : ι)
@@ -231,13 +231,13 @@ lemma Measurable.sup_of_right {mα mα' : MeasurableSpace α} {_ : MeasurableSpa
     Measurable[mα ⊔ mα'] f :=
   h.mono le_sup_right le_rfl
 
-theorem measurable_id'' {m mα : MeasurableSpace α} (hm : m ≤ mα) : @Measurable α α mα m id :=
+theorem measurable_id'' {m mα : MeasurableSpace α} (hm : m ≤ mα) : Measurable[mα, m] id :=
   measurable_id.mono le_rfl hm
 
 theorem measurable_from_top [MeasurableSpace β] {f : α → β} : Measurable[⊤] f := fun _ _ => trivial
 
 theorem measurable_generateFrom [MeasurableSpace α] {s : Set (Set β)} {f : α → β}
-    (h : ∀ t ∈ s, MeasurableSet (f ⁻¹' t)) : @Measurable _ _ _ (generateFrom s) f :=
+    (h : ∀ t ∈ s, MeasurableSet (f ⁻¹' t)) : Measurable[_, generateFrom s] f :=
   Measurable.of_le_map <| generateFrom_le h
 
 theorem measurableSet_generateFrom_of_mem_supClosure {s : Set (Set α)} {t : Set α}

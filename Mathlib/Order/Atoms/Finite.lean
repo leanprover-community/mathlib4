@@ -11,6 +11,9 @@ public import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Atoms, Coatoms, Simple Lattices, and Finiteness
 

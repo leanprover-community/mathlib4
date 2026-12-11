@@ -14,11 +14,14 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The tensoriality criterion
 
 Given vector bundles `V` and `W` over a manifold `M`, one can construct a section of the hom-bundle
-`Π x, V x →L[𝕜] W x` from a *tensorial* operation sending sections of `V` to sections of `W`.
+`Π x, V x →L[𝕜] W x` from a _tensorial_ operation sending sections of `V` to sections of `W`.
 This file provides this construction.
 
 In fact, we define tensoriality, and provide the above criterion, in slightly greater generality:
@@ -63,7 +66,7 @@ variable
 
 variable {A : Type*} [AddCommGroup A] [Module 𝕜 A]
 
-/-- An operation `Φ` on sections of a vector bundle `V` over `M` is *tensorial* at `x : M`, if it
+/-- An operation `Φ` on sections of a vector bundle `V` over `M` is _tensorial_ at `x : M`, if it
 respects addition and scalar multiplication by germs of differentiable functions at `f`. -/
 structure TensorialAt (Φ : (Π x : M, V x) → A) (x : M) : Prop where
   smul : ∀ {f : M → 𝕜} {σ : Π x : M, V x}, MDiffAt f x → MDiffAt (T% σ) x → Φ (f • σ) = f x • Φ σ

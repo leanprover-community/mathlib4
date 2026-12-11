@@ -113,7 +113,7 @@ lemma measurable_densityProcess_countableFiltration_aux (κ : Kernel α (γ × �
   change Measurable[mα.prod (countableFiltration γ n)]
       ((fun (p : α × countablePartition γ n) ↦ κ p.1 (↑p.2 ×ˢ s) / ν p.1 p.2)
         ∘ (fun (p : α × γ) ↦ (p.1, ⟨countablePartitionSet n p.2, countablePartitionSet_mem n p.2⟩)))
-  have h1 : @Measurable _ _ (mα.prod ⊤) _
+  have h1 : Measurable[mα.prod ⊤]
       (fun p : α × countablePartition γ n ↦ κ p.1 (↑p.2 ×ˢ s) / ν p.1 p.2) := by
     refine Measurable.div ?_ ?_
     · refine measurable_from_prod_countable_left (fun t ↦ ?_)
@@ -122,8 +122,8 @@ lemma measurable_densityProcess_countableFiltration_aux (κ : Kernel α (γ × �
       rintro ⟨t, ht⟩
       exact Kernel.measurable_coe _ (measurableSet_countablePartition _ ht)
   refine h1.comp (measurable_fst.prodMk ?_)
-  change @Measurable (α × γ) (countablePartition γ n) (mα.prod (countableFiltration γ n)) ⊤
-    ((fun c ↦ ⟨countablePartitionSet n c, countablePartitionSet_mem n c⟩) ∘ (fun p : α × γ ↦ p.2))
+  change Measurable[mα.prod (countableFiltration γ n), ⊤]
+    ((fun c ↦ (⟨_, countablePartitionSet_mem n c⟩ : countablePartition γ n)) ∘ Prod.snd)
   exact (measurable_countablePartitionSet_subtype n ⊤).comp measurable_snd
 
 lemma measurable_densityProcess_aux (κ : Kernel α (γ × β)) (ν : Kernel α γ) (n : ℕ)
@@ -296,8 +296,9 @@ lemma condExp_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
 
 lemma martingale_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
     (a : α) {s : Set β} (hs : MeasurableSet s) :
-    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) :=
-  ⟨stronglyAdapted_densityProcess κ ν a hs, fun _ _ h ↦ condExp_densityProcess hκν h a hs⟩
+    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) where
+  stronglyAdapted := stronglyAdapted_densityProcess κ ν a hs
+  condExp_ae_eq h := condExp_densityProcess hκν h a hs
 
 lemma densityProcess_mono_set (hκν : fst κ ≤ ν) (n : ℕ) (a : α) (x : γ)
     {s s' : Set β} (h : s ⊆ s') :

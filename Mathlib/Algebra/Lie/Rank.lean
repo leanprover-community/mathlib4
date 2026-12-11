@@ -15,9 +15,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Zero
 Let `L` be a Lie algebra over a nontrivial commutative ring `R`,
 and assume that `L` is finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `ad R L x` are polynomial in `x`.
-The *rank* of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 
-Continuing to write `n` for the rank of `L`, an element `x` of `L` is *regular*
+Continuing to write `n` for the rank of `L`, an element `x` of `L` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero.
 
 ## Main declarations
@@ -86,7 +86,7 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 def IsRegular (x : L) : Prop := LinearMap.IsNilRegular φ x
 
@@ -159,7 +159,7 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 abbrev IsRegular (x : L) : Prop := LieModule.IsRegular R L x
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Units.Defs
 
 import Mathlib.Basic.Logic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Irreducible elements in a monoid
 

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Formalization of Sion's version of the von Neumann minimax theorem
 
 ## Statements
@@ -29,7 +32,7 @@ The classical case of the theorem assumes that `f` is continuous,
 As a particular case, one get the von Neumann theorem where
 `f` is bilinear and `E`, `F` are finite dimensional.
 
-We follow the proof of [Komiya (1988)][Komiya-1988].
+We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## Remark on implementation
 
@@ -54,14 +57,14 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## References
 
-- [Neumann, John von (1928).
-  ”Zur Theorie der Gesellschaftsspiele”. *Mathematische Annalen* 100 (1): 295‑320][vonNeumann-1928]
+- {cite "vonNeumann-1928"}[Neumann, John von (1928).
+  ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
 
-- [Sion, Maurice (1958).
-  ”On general minimax theorems”. *Pacific Journal of Mathematics* 8 (1): 171‑76.][Sion-1958]
+- {cite "Sion-1958"}[Sion, Maurice (1958).
+  ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
 
-- [Komiya, Hidetoshi (1988).
-  “Elementary Proof for Sion’s Minimax Theorem”. *Kodai Mathematical Journal* 11 (1).][Komiya-1988]
+- {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
+  “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
 open Set Filter

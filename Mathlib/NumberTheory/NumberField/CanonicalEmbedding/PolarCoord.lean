@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polar coordinate change of variables for the mixed space of a number field
 

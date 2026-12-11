@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-separated morphisms
 
@@ -395,7 +398,7 @@ theorem exists_eq_pow_mul_of_isCompact_of_isQuasiSeparated (X : Scheme.{u}) (U :
         ← Functor.map_comp, ← op_comp, homOfLE_comp]
 
 /-- If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
-This is known as the **Qcqs lemma** in [R. Vakil, *The rising sea*][RisingSea]. -/
+This is known as the **Qcqs lemma** in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
 theorem isLocalization_basicOpen_of_qcqs {X : Scheme} {U : X.Opens} (hU : IsCompact U.carrier)
     (hU' : IsQuasiSeparated U.carrier) (f : Γ(X, U)) :
     IsLocalization.Away f (Γ(X, X.basicOpen f)) := by
@@ -444,7 +447,7 @@ lemma exists_of_res_zero_of_qcqs_of_top {X : Scheme} [CompactSpace X] [QuasiSepa
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
-This is known as the **Qcqs lemma** in [R. Vakil, *The rising sea*][RisingSea]. -/
+This is known as the **Qcqs lemma** in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
 instance isIso_ΓSpec_adjunction_unit_app_basicOpen
     [CompactSpace X] [QuasiSeparatedSpace X] (f : Γ(X, ⊤)) :
     IsIso (X.toSpecΓ.app (PrimeSpectrum.basicOpen f)) := by

@@ -12,6 +12,9 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The unitary group in a unital C⋆-algebra is locally path connected
 
 When `A` is a unital C⋆-algebra and `u : unitary A` is a unitary element whose distance to `1` is

@@ -10,6 +10,9 @@ public import Mathlib.Probability.Kernel.Composition.Lemmas
 public import Mathlib.Probability.Kernel.Deterministic
 public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Posterior kernel
 

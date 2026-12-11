@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.ExpGrowth
 public import Mathlib.Dynamics.TopologicalEntropy.DynamicalEntourage
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological entropy via covers
 

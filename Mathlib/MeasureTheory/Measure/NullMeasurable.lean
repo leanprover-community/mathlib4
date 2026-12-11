@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 public import Mathlib.MeasureTheory.Measure.AEDisjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Null measurable sets and complete measures
 
@@ -40,6 +43,11 @@ measurable sets and functions are measurable.
 For each measure `μ`, we define `MeasureTheory.Measure.completion μ` to be the same measure
 interpreted as a measure on `MeasureTheory.NullMeasurableSpace α μ` and prove that this is a
 complete measure.
+
+## Notation
+
+* `NullMeasurableSet[m] s μ` : Notation for `NullMeasurableSet` with respect to a non-standard
+  σ-algebra.
 
 ## Implementation notes
 

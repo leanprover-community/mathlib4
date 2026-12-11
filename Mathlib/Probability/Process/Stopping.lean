@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 public import Mathlib.Probability.Process.Adapted
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stopping times, stopped processes and stopped values
 
@@ -968,7 +971,7 @@ theorem isStronglyProgressive_min_stopping_time [PseudoMetrizableSpace ι]
           Set.preimage_ofPred_eq, Set.mem_ofPred_eq, iff_and_self]
         exact fun _ => ω.prop
       rw [h_set_eq]
-      suffices h_meas : @Measurable _ _ (m_set s) (f i) fun x : s ↦ (x : Set.Iic i × Ω).snd from
+      suffices h_meas : Measurable[m_set s, f i] fun x : s ↦ (x : Set.Iic i × Ω).snd from
         h_meas (f.mono (min_le_left _ _) _ (hτ.measurableSet_le (min i j)))
       exact measurable_snd.comp (@measurable_subtypeVal _ m_prod _)
   · let sc := sᶜ

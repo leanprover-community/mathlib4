@@ -9,6 +9,9 @@ public import Mathlib.Topology.MetricSpace.Congruence
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Similarities
 

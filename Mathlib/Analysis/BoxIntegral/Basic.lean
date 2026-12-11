@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Real
 
 import Mathlib.Analysis.Oscillation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
 
@@ -397,7 +400,7 @@ to be a function `r` such that
   the integral of `f` over `I` by at most `ε`.
 
 The proof is mostly based on
-[Russel A. Gordon, *The integrals of Lebesgue, Denjoy, Perron, and Henstock*][Gordon55].
+{cite "Gordon55"}[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
 -/
 namespace Integrable
 
@@ -426,8 +429,8 @@ theorem dist_integralSum_integral_le_of_memBaseSet (h : Integrable I l f vol) (h
   exact (hasIntegral_iff.1 h.hasIntegral ε h₀).choose_spec.2 c _ hπ hπp
 
 /-- **Henstock-Sacks inequality**. Let `r₁ r₂ : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `rₖ`, `k=1,2`, the integral sum of `f` over this partition differs
-from the integral of `f` by at most `εₖ`. Then for any two tagged *prepartition* `π₁ π₂` subordinate
+_partition_ of `I` subordinate to `rₖ`, `k=1,2`, the integral sum of `f` over this partition differs
+from the integral of `f` by at most `εₖ`. Then for any two tagged _prepartition_ `π₁ π₂` subordinate
 to `r₁` and `r₂` respectively and covering the same part of `I`, the integral sums of `f` over these
 prepartitions differ from each other by at most `ε₁ + ε₂`.
 
@@ -510,8 +513,8 @@ theorem tendsto_integralSum_toFilteriUnion_single (h : Integrable I l f vol) (hJ
   h₁.integral_eq.symm ▸ h₂
 
 /-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
-integral of `f` by at most `ε`. Then for any tagged *prepartition* `π` subordinate to `r`, the
+_partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
+integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
 covered by `π` by at most `ε`.
 
@@ -570,8 +573,8 @@ theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integra
     _ = ε + δ := by simp [field, δ']; ring
 
 /-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
-integral of `f` by at most `ε`. Then for any tagged *prepartition* `π` subordinate to `r`, the
+_partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
+integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
 covered by `π` by at most `ε`.
 

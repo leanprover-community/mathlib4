@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 
 import Mathlib.CategoryTheory.CofilteredSystem
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Invariant Extensions of Rings
 

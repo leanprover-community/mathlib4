@@ -13,6 +13,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions for measurable spaces and functions
 
@@ -316,7 +319,7 @@ section Atoms
 
 variable [MeasurableSpace β]
 
-/-- The *measurable atom* of `x` is the intersection of all the measurable sets containing `x`.
+/-- The _measurable atom_ of `x` is the intersection of all the measurable sets containing `x`.
 It is measurable when the space is countable (or more generally when the measurable space is
 countably generated). -/
 def measurableAtom (x : β) : Set β :=
@@ -451,10 +454,10 @@ theorem measurable_prodMk_right {y : β} : Measurable fun x : α => (x, y) :=
   measurable_id.prodMk measurable_const
 
 @[fun_prop]
-theorem measurable_diag : @Measurable α (α × α) m (m.prod m) Function.diag :=
+theorem measurable_diag : Measurable[m, m.prod m] Function.diag :=
   measurable_id.prodMk measurable_id
 
-theorem measurable_diag' {m'} (h : m' ≤ m) : @Measurable α (α × α) m (m.prod m') Function.diag :=
+theorem measurable_diag' {m'} (h : m' ≤ m) : Measurable[m, m.prod m'] Function.diag :=
   measurable_id.prodMk (measurable_id'' h)
 
 theorem Measurable.of_uncurry_left {f : α → β → γ} (hf : Measurable (uncurry f)) {x : α} :
