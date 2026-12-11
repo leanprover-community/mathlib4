@@ -332,7 +332,8 @@ lemma IsTopologicalBasis.finite_sUnion (hB : IsTopologicalBasis B) :
 
 variable (X)
 
-/-- A separable space is one with a countable dense subset, available through
+/--
+A separable space is one with a countable dense subset, available through
 `TopologicalSpace.exists_countable_dense`. If `X` is also known to be nonempty, then
 `TopologicalSpace.denseSeq` provides a sequence `ℕ → X` with dense range, see
 `TopologicalSpace.denseRange_denseSeq`.
@@ -357,21 +358,25 @@ theorem exists_countable_dense_subset (s : Set X) [SeparableSpace s] :
   obtain ⟨t, ct, dt⟩ := exists_countable_dense s
   exact ⟨Subtype.val '' t, ct.image _, by simp, fun x hx ↦ closure_subtype.1 (dt ⟨x, hx⟩)⟩
 
-/-- A nonempty separable space admits a sequence with dense range. Instead of running `cases` on the
+/--
+A nonempty separable space admits a sequence with dense range. Instead of running `cases` on the
 conclusion of this lemma, you might want to use `TopologicalSpace.denseSeq` and
 `TopologicalSpace.denseRange_denseSeq`.
 
 If `X` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
-separability of `X`. -/
+separability of `X`.
+-/
 theorem exists_dense_seq [SeparableSpace X] [Nonempty X] : ∃ u : ℕ → X, DenseRange u := by
   obtain ⟨s : Set X, hs, s_dense⟩ := exists_countable_dense X
   obtain ⟨u, hu⟩ := Set.countable_iff_exists_subset_range.mp hs
   exact ⟨u, s_dense.mono hu⟩
 
-/-- A dense sequence in a non-empty separable topological space.
+/--
+A dense sequence in a non-empty separable topological space.
 
 If `X` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
-separability of `X`. -/
+separability of `X`.
+-/
 def denseSeq [SeparableSpace X] [Nonempty X] : ℕ → X :=
   Classical.choose (exists_dense_seq X)
 

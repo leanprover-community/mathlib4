@@ -31,13 +31,15 @@ universe u v w
 
 variable {F : Type*} {X : Type u} {β : Type v} {γ : Type w}
 
-/-- `X →ᵇ Y` is the type of bounded continuous functions `X → Y` from a topological space to a
+/--
+`X →ᵇ Y` is the type of bounded continuous functions `X → Y` from a topological space to a
 metric space.
 
 When possible, instead of parametrizing results over `(f : X →ᵇ Y)`,
 you should parametrize over `(F : Type*) [BoundedContinuousMapClass F X Y] (f : F)`.
 
-When you extend this structure, make sure to extend `BoundedContinuousMapClass`. -/
+When you extend this structure, make sure to extend `BoundedContinuousMapClass`.
+-/
 structure BoundedContinuousFunction (X : Type u) (Y : Type v) [TopologicalSpace X]
     [PseudoMetricSpace Y] : Type max u v extends ContinuousMap X Y where
   map_bounded' : ∃ C, ∀ x y, dist (toFun x) (toFun y) ≤ C
@@ -46,9 +48,11 @@ structure BoundedContinuousFunction (X : Type u) (Y : Type v) [TopologicalSpace 
 
 section
 
-/-- `BoundedContinuousMapClass F α β` states that `F` is a type of bounded continuous maps.
+/--
+`BoundedContinuousMapClass F α β` states that `F` is a type of bounded continuous maps.
 
-You should also extend this typeclass when you extend `BoundedContinuousFunction`. -/
+You should also extend this typeclass when you extend `BoundedContinuousFunction`.
+-/
 class BoundedContinuousMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
     [PseudoMetricSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   map_bounded (f : F) : ∃ C, ∀ x y, dist (f x) (f y) ≤ C
@@ -57,8 +61,8 @@ export BoundedContinuousMapClass (map_bounded)
 
 /-- Turn an element of a type `F` satisfying `BoundedContinuousMapClass F X β` into an actual
 `BoundedContinuousFunction`. -/
-def BoundedContinuousFunction.ofClass [TopologicalSpace X] [PseudoMetricSpace β] [FunLike F X β]
-    [BoundedContinuousMapClass F X β] (f : F) :
+protected def BoundedContinuousFunction.ofClass [TopologicalSpace X] [PseudoMetricSpace β]
+    [FunLike F X β] [BoundedContinuousMapClass F X β] (f : F) :
     BoundedContinuousFunction X β where
   toFun := f
   continuous_toFun := map_continuous f
@@ -89,7 +93,7 @@ instance instBoundedContinuousMapClass : BoundedContinuousMapClass (X →ᵇ β)
 
 @[simp]
 protected theorem coe_ofClass [FunLike F X β] [BoundedContinuousMapClass F X β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(BoundedContinuousFunction.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : X →ᵇ β) : (f.toContinuousMap : X → β) = f := rfl

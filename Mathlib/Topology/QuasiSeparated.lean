@@ -19,11 +19,11 @@ open subsets, but their intersection `(0, 1]` is not.
 
 ## Main results
 
-- `IsQuasiSeparated`: A subset `s` of a topological space is quasi-separated if the intersections
+* `IsQuasiSeparated`: A subset `s` of a topological space is quasi-separated if the intersections
   of any pairs of compact open subsets of `s` are still compact.
-- `QuasiSeparatedSpace`: A topological space is quasi-separated if the intersections of any pairs
+* `QuasiSeparatedSpace`: A topological space is quasi-separated if the intersections of any pairs
   of compact open subsets are still compact.
-- `QuasiSeparatedSpace.of_isOpenEmbedding`: If `f : X → Y` is an open embedding, and `Y` is
+* `QuasiSeparatedSpace.of_isOpenEmbedding`: If `f : X → Y` is an open embedding, and `Y` is
   a quasi-separated space, then so is `X`.
 -/
 
@@ -33,10 +33,12 @@ open Set TopologicalSpace Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
-/-- A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
+/--
+A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
 compact open subsets of `s` are still compact.
 
-Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open. -/
+Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open.
+-/
 def IsQuasiSeparated (s : Set X) : Prop :=
   ∀ U V : Set X, U ⊆ s → IsOpen U → IsCompact U → V ⊆ s → IsOpen V → IsCompact V → IsCompact (U ∩ V)
 

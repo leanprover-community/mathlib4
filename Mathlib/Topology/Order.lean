@@ -13,7 +13,7 @@ public import Mathlib.Topology.Defs.Induced
 
 Topologies on a fixed type `α` are ordered, by reverse inclusion.  That is, for topologies `t₁` and
 `t₂` on `α`, we write `t₁ ≤ t₂` if every set open in `t₂` is also open in `t₁`.  (One also calls
-`t₁` *finer* than `t₂`, and `t₂` *coarser* than `t₁`.)
+`t₁` _finer_ than `t₂`, and `t₂` _coarser_ than `t₁`.)
 
 Any function `f : α → β` induces
 
@@ -239,10 +239,12 @@ theorem isOpen_implies_isOpen_iff : (∀ s, IsOpen[t₁] s → IsOpen[t₂] s) �
 
 section nontriviality
 
-/-- A topological space is indiscrete if the only open sets are the empty set and the whole space,
+/--
+A topological space is indiscrete if the only open sets are the empty set and the whole space,
 that is that its topology equals the indiscrete topology `⊤`.
 
-This can also go by the name "trivial topology" or "codiscrete topology". -/
+This can also go by the name "trivial topology" or "codiscrete topology".
+-/
 @[mk_iff]
 class IndiscreteTopology (X) [TopologicalSpace X] where
   eq_top (X) : ‹TopologicalSpace X› = ⊤
@@ -392,10 +394,12 @@ theorem discreteTopology_iff_nhds_ne [TopologicalSpace X] :
     DiscreteTopology X ↔ ∀ x : X, 𝓝[≠] x = ⊥ := by
   simp only [discreteTopology_iff_singleton_mem_nhds, nhdsWithin, inf_principal_eq_bot, compl_compl]
 
-/-- If the codomain of a continuous injective function has discrete topology,
+/--
+If the codomain of a continuous injective function has discrete topology,
 then so does the domain.
 
-See also `Embedding.discreteTopology` for an important special case. -/
+See also `Embedding.discreteTopology` for an important special case.
+-/
 theorem DiscreteTopology.of_continuous_injective
     {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [DiscreteTopology Y] {f : X → Y}
     (hc : Continuous f) (hinj : Injective f) : DiscreteTopology X :=
@@ -731,9 +735,11 @@ theorem clusterPt_of_indiscreteTopology [TopologicalSpace X] [IndiscreteTopology
     {x : X} {f : Filter X} [f.NeBot] : ClusterPt x f := by
   simpa [ClusterPt, IndiscreteTopology.nhds_eq]
 
-/-- In the indiscrete topology no points are separable.
+/--
+In the indiscrete topology no points are separable.
 
-The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`. -/
+The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`.
+-/
 @[simp]
 theorem Inseparable.all [TopologicalSpace X] [IndiscreteTopology X] (x y : X) :
     Inseparable x y :=

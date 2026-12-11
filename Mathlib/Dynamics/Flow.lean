@@ -261,7 +261,7 @@ end Orbit
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] (ψ : Flow τ Y) (χ : Flow τ Z)
 
 /-- Given flows `ϕ` by `τ` on `X` and `ψ` by `τ` on `Y`, a function `π : X → Y` is called a
-*semiconjugacy* from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
+_semiconjugacy_ from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
 all `t : τ`. -/
 structure IsSemiconjugacy (π : X → Y) (ϕ : Flow τ X) (ψ : Flow τ Y) : Prop where
   cont : Continuous π
@@ -277,7 +277,7 @@ theorem IsSemiconjugacy.comp {π : X → Y} {ρ : Y → Z}
 theorem isSemiconjugacy_id_iff_eq (ϕ ψ : Flow τ X) : IsSemiconjugacy id ϕ ψ ↔ ϕ = ψ :=
   ⟨fun h => ext h.semiconj, fun h => h.recOn ⟨continuous_id, surjective_id, fun _ => .id_left⟩⟩
 
-/-- A flow `ψ` is called a *factor* of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
+/-- A flow `ψ` is called a _factor_ of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
 def IsFactorOf (ψ : Flow τ Y) (ϕ : Flow τ X) : Prop := ∃ π : X → Y, IsSemiconjugacy π ϕ ψ
 
 theorem IsSemiconjugacy.isFactorOf {π : X → Y} (h : IsSemiconjugacy π ϕ ψ) : IsFactorOf ψ ϕ :=

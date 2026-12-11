@@ -42,9 +42,11 @@ structure ContinuousOrderHom (α β : Type*) [Preorder α] [Preorder β] [Topolo
 
 section
 
-/-- `ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
+/--
+`ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
 
-You should extend this class when you extend `ContinuousOrderHom`. -/
+You should extend this class when you extend `ContinuousOrderHom`.
+-/
 class ContinuousOrderHomClass (F : Type*) (α β : outParam Type*) [Preorder α] [Preorder β]
     [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β] : Prop
     extends ContinuousMapClass F α β where
@@ -63,7 +65,7 @@ instance (priority := 100) toOrderHomClass :
 
 /-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F X Y` into an actual
 `ContinuousOrderHom`. -/
-def _root_.ContinuousOrderHom.ofClass (f : F) : X →Co Y :=
+protected def _root_.ContinuousOrderHom.ofClass (f : F) : X →Co Y :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }
@@ -100,7 +102,7 @@ instance : ContinuousOrderHomClass (X →Co Y) X Y where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F X Y] [ContinuousOrderHomClass F X Y] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_toOrderHom (f : X →Co Y) : ⇑f.toOrderHom = f := rfl
 

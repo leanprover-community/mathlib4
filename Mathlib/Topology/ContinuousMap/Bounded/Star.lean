@@ -42,7 +42,8 @@ inherits a ⋆-ring structure.
 
 In summary, if `β` is a C⋆-algebra over `𝕜`, then so is `X →ᵇ β`; note that
 completeness is guaranteed when `β` is complete (see
-`BoundedContinuousFunction.complete`). -/
+`BoundedContinuousFunction.complete`).
+-/
 
 section NormedAddCommGroup
 

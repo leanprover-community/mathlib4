@@ -16,6 +16,7 @@ We define a few types of closed sets in a topological space.
 ## Main Definitions
 
 For a topological space `X`,
+
 * `TopologicalSpace.Closeds X`: The type of closed sets.
 * `TopologicalSpace.Clopens X`: The type of clopen sets.
 -/

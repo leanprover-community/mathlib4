@@ -96,7 +96,7 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     exact Submodule.mem_top
 
 instance (X : Type*) [TopologicalSpace X] : HasUniqueDiv (LocallyConstant X ℤ) :=
-  LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
+  FunLike.coeAddMonoidHom_injective.hasUniqueDiv (FunLike.coeAddMonoidHom (LocallyConstant X ℤ) _ _)
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :
     LinearIndependent ℤ (eval ({fun _ ↦ false} : Set (I → Bool))) :=
@@ -121,7 +121,6 @@ directed union is in bijection with the good products w.r.t. `π C (ord I · < o
 ### Main definitions
 
 * `GoodProducts.smaller` is the image of good products coming from a smaller ordinal.
-
 * `GoodProducts.range_equiv`: The image of the `GoodProducts` in `C` is equivalent to the union of
   `smaller C o'` over all ordinals `o' < o`.
 

@@ -28,7 +28,7 @@ infinite distance.
 
 ## Notation
 
-- `α →ᵈ β`: notation for `Dilation α β`.
+* `α →ᵈ β`: notation for `Dilation α β`.
 
 ## Implementation notes
 
@@ -41,13 +41,13 @@ needed.
 
 ## TODO
 
-- Introduce dilation equivs.
-- Refactor the `Isometry` API to match the `*HomClass` API below.
+* Introduce dilation equivs.
+* Refactor the `Isometry` API to match the `*HomClass` API below.
 
 ## References
 
 - https://en.wikipedia.org/wiki/Dilation_(metric_space)
-- [Marcel Berger, *Geometry*][berger1987]
+- [Marcel Berger, _Geometry_][berger1987]
 -/
 
 @[expose] public section
@@ -63,9 +63,11 @@ variable (X : Type*) (Y : Type*) [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 
 /-- A dilation is a map that uniformly scales the edistance between any two points. -/
 structure Dilation where
-  /-- The underlying function.
+  /--
+  The underlying function.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : X → Y
   edist_eq' : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X, edist (toFun x) (toFun y) = r * edist x y
 
@@ -452,11 +454,13 @@ lemma isClosedEmbedding [CompleteSpace X] [EMetricSpace Y] [DilationClass F X Y]
 
 end EMetricDilation
 
-/-- Ratio of the composition `g.comp f` of two dilations is the product of their ratios. We assume
+/--
+Ratio of the composition `g.comp f` of two dilations is the product of their ratios. We assume
 that the domain `X` of `f` is a nontrivial metric space, otherwise
 `Dilation.ratio f = Dilation.ratio (g.comp f) = 1` but `Dilation.ratio g` may have any value.
 
-See also `Dilation.ratio_comp'` for a version that works for more general spaces. -/
+See also `Dilation.ratio_comp'` for a version that works for more general spaces.
+-/
 @[simp]
 theorem ratio_comp [MetricSpace X] [Nontrivial X] [PseudoEMetricSpace Y]
     [PseudoEMetricSpace Z] {g : Y →ᵈ Z} {f : X →ᵈ Y} : ratio (g.comp f) = ratio g * ratio f :=

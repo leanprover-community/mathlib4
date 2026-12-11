@@ -73,9 +73,11 @@ structure SpectralMap (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] wh
 
 section
 
-/-- `SpectralMapClass F X Y` states that `F` is a type of spectral maps.
+/--
+`SpectralMapClass F X Y` states that `F` is a type of spectral maps.
 
-You should extend this class when you extend `SpectralMap`. -/
+You should extend this class when you extend `SpectralMap`.
+-/
 class SpectralMapClass (F X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [FunLike F X Y] : Prop where
   /-- statement that `F` is a type of spectral maps -/
@@ -88,7 +90,7 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-def SpectralMap.ofClass [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y]
+protected def SpectralMap.ofClass [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y]
     [SpectralMapClass F X Y] (f : F) : SpectralMap X Y where
   toFun := f
   spectral' := map_spectral f
@@ -121,7 +123,7 @@ theorem coe_toContinuousMap (f : SpectralMap X Y) : ⇑f.toContinuousMap = f := 
 
 @[simp]
 protected theorem coe_ofClass [FunLike F X Y] [SpectralMapClass F X Y] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : SpectralMap X Y} : f.toFun = (f : X → Y) :=

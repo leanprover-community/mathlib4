@@ -41,7 +41,8 @@ open scoped Uniformity
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 variable {K₁ K₂ : ℝ≥0} {f : X → Y}
 
-/-- If `f : X → Y` is bilipschitz, then the pullback of the uniformity on `Y` through `f` agrees
+/--
+If `f : X → Y` is bilipschitz, then the pullback of the uniformity on `Y` through `f` agrees
 with the uniformity on `X`.
 
 This can be used to provide the replacement equality when applying

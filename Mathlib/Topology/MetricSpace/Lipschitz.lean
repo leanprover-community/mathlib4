@@ -14,11 +14,11 @@ public import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Lipschitz continuous functions
 
-A map `f : X → Y` between two (extended) metric spaces is called *Lipschitz continuous*
+A map `f : X → Y` between two (extended) metric spaces is called _Lipschitz continuous_
 with constant `K ≥ 0` if for all `x, y` we have `edist (f x) (f y) ≤ K * edist x y`.
 For a metric space, the latter inequality is equivalent to `dist (f x) (f y) ≤ K * dist x y`.
 There is also a version asserting this inequality only for `x` and `y` in some set `s`.
-Finally, `f : X → Y` is called *locally Lipschitz continuous* if each `x : X` has a neighbourhood
+Finally, `f : X → Y` is called _locally Lipschitz continuous_ if each `x : X` has a neighbourhood
 on which `f` is Lipschitz continuous (with some constant).
 
 In this file we specialize various facts about Lipschitz continuous maps

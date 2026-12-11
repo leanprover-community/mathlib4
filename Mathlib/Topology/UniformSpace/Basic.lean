@@ -29,8 +29,8 @@ and `○` for composition of relations, seen as terms with type `Set (X × X)`.
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* [N. Bourbaki, _General Topology_][bourbaki1966]
+* [I. M. James, _Topologies and Uniformities_][james1999]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -551,7 +551,7 @@ theorem uniformContinuous_comap' {f : Z → Y} {g : X → Z} [v : UniformSpace Y
 set_option warn.classDefReducibility false in
 /-- Given `f : X → Y` and a uniformity `u` on `X`, the image of `u` under `f`
 is the finest uniformity on `Y` making the map `f` uniformly continuous.
-You almost *never* want to put this as an instance on a type,
+You almost _never_ want to put this as an instance on a type,
 and it does not always agree with the coinduced topology. -/
 def UniformSpace.map (f : X → Y) (u : UniformSpace X) : UniformSpace Y :=
   UniformSpace.generateFilter (𝓤[u].map (Prod.map f f))

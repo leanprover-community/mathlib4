@@ -29,7 +29,7 @@ be satisfied by itself and all stricter types.
 
 ## References
 
-* [Wikipedia, *Esakia space*](https://en.wikipedia.org/wiki/Esakia_space)
+* [Wikipedia, _Esakia space_](https://en.wikipedia.org/wiki/Esakia_space)
 -/
 
 @[expose] public section
@@ -53,17 +53,21 @@ attribute [coe] EsakiaHom.toContinuousOrderHom
 
 section
 
-/-- `PseudoEpimorphismClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
+/--
+`PseudoEpimorphismClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
 
-You should extend this class when you extend `PseudoEpimorphism`. -/
+You should extend this class when you extend `PseudoEpimorphism`.
+-/
 class PseudoEpimorphismClass (F : Type*) (α β : outParam Type*)
     [Preorder α] [Preorder β] [FunLike F α β] : Prop
     extends OrderHomClass F α β where
   exists_map_eq_of_map_le (f : F) ⦃a : α⦄ ⦃b : β⦄ : f a ≤ b → ∃ c, a ≤ c ∧ f c = b
 
-/-- `EsakiaHomClass F α β` states that `F` is a type of lattice morphisms.
+/--
+`EsakiaHomClass F α β` states that `F` is a type of lattice morphisms.
 
-You should extend this class when you extend `EsakiaHom`. -/
+You should extend this class when you extend `EsakiaHom`.
+-/
 class EsakiaHomClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α] [Preorder α]
     [TopologicalSpace β] [Preorder β] [FunLike F α β] : Prop
     extends ContinuousOrderHomClass F α β where
@@ -91,12 +95,12 @@ instance (priority := 100) EsakiaHomClass.toPseudoEpimorphismClass [TopologicalS
     map_rel := ContinuousOrderHomClass.map_monotone }
 
 /-- Turn a bundled morphism with a `PseudoEpimorphismClass` instance into a `PseudoEpimorphism`. -/
-def PseudoEpimorphism.ofClass [Preorder X] [Preorder Y] [PseudoEpimorphismClass F X Y] (f : F) :
-    PseudoEpimorphism X Y :=
+protected def PseudoEpimorphism.ofClass [Preorder X] [Preorder Y] [PseudoEpimorphismClass F X Y]
+    (f : F) : PseudoEpimorphism X Y :=
   { OrderHom.ofClass f with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
 /-- Turn a bundled morphism with an `EsakiaHomClass` instance into an `EsakiaHomClass`. -/
-def EsakiaHom.ofClass [TopologicalSpace X] [Preorder X] [TopologicalSpace Y] [Preorder Y]
+protected def EsakiaHom.ofClass [TopologicalSpace X] [Preorder X] [TopologicalSpace Y] [Preorder Y]
     [EsakiaHomClass F X Y] (f : F) : EsakiaHom X Y :=
   { ContinuousOrderHom.ofClass f with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
@@ -128,7 +132,7 @@ instance : PseudoEpimorphismClass (PseudoEpimorphism X Y) X Y where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F X Y] [PseudoEpimorphismClass F X Y] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(PseudoEpimorphism.ofClass f) = f := rfl
 
 @[simp]
 theorem toOrderHom_eq_coe (f : PseudoEpimorphism X Y) : ⇑f.toOrderHom = f := rfl
@@ -246,7 +250,7 @@ instance : EsakiaHomClass (EsakiaHom X Y) X Y where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F X Y] [EsakiaHomClass F X Y] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(EsakiaHom.ofClass f) = f := rfl
 
 @[simp]
 theorem toContinuousOrderHom_coe {f : EsakiaHom X Y} :

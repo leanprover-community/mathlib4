@@ -12,13 +12,13 @@ import Mathlib.Topology.ContinuousOn
 /-!
 # Semicontinuous maps
 
-A function `f` from a topological space `X` to an ordered space `Y` is *lower semicontinuous* at a
+A function `f` from a topological space `X` to an ordered space `Y` is _lower semicontinuous_ at a
 point `x` if, for any `y < f x`, for any `x'` close enough to `x`, one has `f x' > y`. In other
 words, `f` can jump up, but it cannot jump down.
 
-*Upper semicontinuous* functions are defined similarly. Upper and lower hemicontinuity (of
+_Upper semicontinuous_ functions are defined similarly. Upper and lower hemicontinuity (of
 functions `f : X → Set Y`) are often defined in terms of sequential characterizations, but
-here we take an equivalent approach. `f : X → Set Y` is *upper hemicontinuous* at `x` if for any
+here we take an equivalent approach. `f : X → Set Y` is _upper hemicontinuous_ at `x` if for any
 neighborhood of `f x`, `f x'` is included in this neighborhood for all `x'` close enough to `x`.
 
 Of course, one can see a superficial similarity between upper semicontinuity and upper
@@ -32,12 +32,14 @@ functions.
 ## Main definitions and results
 
 We introduce 4 generic definitions related to semicontinuity:
+
 * `SemicontinuousWithinAt r s x`
 * `SemicontinuousAt r x`
 * `SemicontinuousOn r s`
 * `Semicontinuous r`
 
 We build a basic API using dot notation around these notions, and we prove that
+
 * constant functions are semicontinuous;
 * right composition with continuous functions preserves semicontinuity;
 
@@ -83,11 +85,13 @@ each `x ∈ s`. -/
 def SemicontinuousOn (r : X → Y → Prop) (s : Set X) :=
   ∀ x ∈ s, SemicontinuousWithinAt r s x
 
-/-- A relation `r : X → Y → Prop` is semicontinuous at `x : X`, if whenever `r x y`
+/--
+A relation `r : X → Y → Prop` is semicontinuous at `x : X`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
-lower and upper hemicontinuity of set-valued correspondences. -/
+lower and upper hemicontinuity of set-valued correspondences.
+-/
 def SemicontinuousAt (r : X → Y → Prop) (x : X) : Prop :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝 x, r x' y
 
