@@ -30,7 +30,7 @@ Every associative algebra can be equipped with a symmetrized multiplication (cha
 Jordan algebras arising this way are said to be special.
 
 A real Jordan algebra `A` can be introduced by
-```lean
+```code lean
 variable {A : Type*} [NonUnitalNonAssocCommRing A] [Module ℝ A] [SMulCommClass ℝ A A]
   [IsScalarTower ℝ A A] [IsCommJordan A]
 ```

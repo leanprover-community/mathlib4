@@ -63,7 +63,7 @@ in that each covering is not necessarily downward closed.
 See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or {cite "MM92"}[MM92] Chapter III,
 Section 2, Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
-and [MM92] calls this a basis for a topology."]
+and {cite \"MM92\"}[MM92] calls this a basis for a topology."]
 structure Pretopology extends Precoverage C where
   /-- For all `X : C`, the coverings of `X` (sets of families of morphisms with target `X`) -/
   has_isos : ∀ ⦃X Y⦄ (f : Y ⟶ X) [IsIso f], Presieve.singleton f ∈ coverings X
