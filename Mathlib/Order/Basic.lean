@@ -25,9 +25,9 @@ classes and allows to transfer order instances.
 
 ### Transferring orders
 
-- `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
+* `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
   using a function `f : α → β`.
-- `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
+* `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
   partial (resp., linear) order on `α` using an injective function `f`.
 
 ### Extra class
@@ -49,7 +49,7 @@ provide many aliases to dot notation-less lemmas. For example, `le_trans` is ali
 
 ## TODO
 
-- expand module docs
+* expand module docs
 
 ## Tags
 
@@ -247,8 +247,9 @@ protected theorem Decidable.eq_iff_le_not_lt [DecidableLE α] : a = b ↔ a ≤ 
     h₁.antisymm <| Decidable.byContradiction fun h₃ ↦ h₂ (h₁.lt_of_not_ge h₃)⟩
 
 @[to_dual eq_iff_ge_not_gt]
-theorem eq_iff_le_not_lt : a = b ↔ a ≤ b ∧ ¬a < b := open scoped Classical in
-  Decidable.eq_iff_le_not_lt
+theorem eq_iff_le_not_lt : a = b ↔ a ≤ b ∧ ¬a < b := by
+  classical
+  exact Decidable.eq_iff_le_not_lt
 
 -- See Note [decidable namespace]
 @[to_dual eq_or_lt_of_le']
@@ -280,8 +281,9 @@ protected theorem Decidable.ne_iff_lt_iff_le [DecidableEq α] : (a ≠ b ↔ a <
   ⟨fun h ↦ Decidable.byCases le_of_eq (le_of_lt ∘ h.mp), fun h ↦ ⟨lt_of_le_of_ne h, ne_of_lt⟩⟩
 
 @[to_dual (attr := simp) ne_iff_gt_iff_ge]
-theorem ne_iff_lt_iff_le : (a ≠ b ↔ a < b) ↔ a ≤ b := open scoped Classical in
-  Decidable.ne_iff_lt_iff_le
+theorem ne_iff_lt_iff_le : (a ≠ b ↔ a < b) ↔ a ≤ b := by
+  classical
+  exact Decidable.ne_iff_lt_iff_le
 
 /-- To prove commutativity of a binary operation `○`, we only to check `a ○ b ≤ b ○ a` for all `a`,
 `b`. -/
@@ -754,7 +756,8 @@ theorem compare_of_injective_eq_compareOfLessAndEq (a b : α) [LinearOrder β]
     contradiction
   · grind
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version takes `[Max α]` and `[Min α]` as arguments, then uses
 them for `max` and `min` fields. See `LinearOrder.lift'` for a version that autogenerates `min` and
 `max` fields, and `LinearOrder.liftWithOrd` for one that does not auto-generate `compare`

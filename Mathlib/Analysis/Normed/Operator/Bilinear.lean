@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operator norm: bilinear maps
 
@@ -357,7 +360,7 @@ def compL : (Fₗ' →L[𝕜] Gₗ') →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜]
   compSL E' Fₗ' Gₗ' (RingHom.id 𝕜) (RingHom.id 𝕜)
 
 theorem norm_compL_le : ‖compL 𝕜 E Fₗ Gₗ‖ ≤ 1 :=
-  norm_compSL_le _ _ _ _ _
+  norm_compSL_le ..
 
 @[simp]
 theorem compL_apply (f : Fₗ' →L[𝕜] Gₗ') (g : E' →L[𝕜] Fₗ') : compL 𝕜 E' Fₗ' Gₗ' f g = f.comp g :=

@@ -8,8 +8,8 @@ module
 public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.GroupTheory.FreeAbelianGroup
 
-import Mathlib.CategoryTheory.Adjunction.Limits
-import Mathlib.CategoryTheory.Limits.Types.Coproducts
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adjunctions regarding the category of (abelian) groups
@@ -89,7 +89,8 @@ instance : free.{u}.IsLeftAdjoint :=
 instance : (forget AddCommGrpCat.{u}).IsRightAdjoint :=
   ⟨_, ⟨adj⟩⟩
 
-/-- As an example, we now give a high-powered proof that
+/--
+As an example, we now give a high-powered proof that
 the monomorphisms in `AddCommGroup` are just the injective functions.
 
 (This proof works in all universes.)
@@ -102,11 +103,9 @@ instance : (free.{u}).PreservesMonomorphisms where
     by_cases! hX : IsEmpty X
     · constructor
       intros
-      apply (IsInitial.isInitialObj free _
-        ((Types.initial_iff_empty X).2 hX).some).isZero.eq_of_tgt
-    · have hf : Function.Injective f := by rwa [← mono_iff_injective]
-      obtain ⟨g, hg⟩ := hf.hasLeftInverse
-      have : IsSplitMono f := IsSplitMono.mk' { retraction := ↾g }
+      ext
+      exact Subsingleton.elim _ _ (α := FreeAddCommGroup X)
+    · have : IsSplitMono f := by rwa [isSplitMono_iff_injective, ← mono_iff_injective]
       infer_instance
 
 end AddCommGrpCat
@@ -115,6 +114,7 @@ namespace GrpCat
 
 /-- The free functor `Type u ⥤ Group` sending a type `X` to the free group with generators `x : X`.
 -/
+@[simps obj map]
 def free : Type u ⥤ GrpCat where
   obj α := of (FreeGroup α)
   map f := ofHom (FreeGroup.map f)
@@ -134,8 +134,21 @@ def adj : free ⊣ forget GrpCat.{u} :=
         intros
         rfl }
 
+instance : free.{u}.IsLeftAdjoint :=
+  ⟨_, ⟨adj⟩⟩
+
 instance : (forget GrpCat.{u}).IsRightAdjoint :=
   ⟨_, ⟨adj⟩⟩
+
+instance : (free.{u}).PreservesMonomorphisms where
+  preserves {X Y} f _ := by
+    by_cases! hX : IsEmpty X
+    · constructor
+      intros
+      ext
+      exact Subsingleton.elim _ _ (α := FreeGroup X)
+    · have : IsSplitMono f := by rwa [isSplitMono_iff_injective, ← mono_iff_injective]
+      infer_instance
 
 section Abelianization
 

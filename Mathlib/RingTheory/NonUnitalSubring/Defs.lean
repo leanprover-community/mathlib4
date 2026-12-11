@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `NonUnitalSubring`s
 
@@ -141,8 +144,8 @@ instance : PartialOrder (NonUnitalSubring R) := .ofSetLike (NonUnitalSubring R)
 
 /-- The actual `NonUnitalSubring` obtained from an element of a `NonUnitalSubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R] [NonUnitalSubringClass S R]
-    (s : S) : NonUnitalSubring R where
+protected def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R]
+    [NonUnitalSubringClass S R] (s : S) : NonUnitalSubring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _

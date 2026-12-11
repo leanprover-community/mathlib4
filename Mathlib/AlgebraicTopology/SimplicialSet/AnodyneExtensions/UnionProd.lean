@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Rank
 public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 public import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A pairing for the pushout-product of a horn inclusion and a boundary inclusion
 
@@ -48,7 +51,7 @@ is obtained by removing `x (l.pred _)` from the walk.
 
 ## References
 
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 open scoped Finset

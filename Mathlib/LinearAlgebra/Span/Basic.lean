@@ -845,17 +845,21 @@ theorem eqOn_span_iff {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} :
     Set.EqOn f g (span R s) ↔ Set.EqOn f g s := by
   rw [← le_eqLocus, span_le]; rfl
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
 This version uses `Set.EqOn`, and the hidden argument will expand to `h : x ∈ (span R s : Set M)`.
-See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument. -/
+See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument.
+-/
 theorem eqOn_span' {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) :
     Set.EqOn f g (span R s : Set M) :=
   eqOn_span_iff.2 H
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
-See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`. -/
+See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`.
+-/
 theorem eqOn_span {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) ⦃x⦄ (h : x ∈ span R s) :
     f x = g x :=
   eqOn_span' H h

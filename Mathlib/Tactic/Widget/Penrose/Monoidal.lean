@@ -1,9 +1,43 @@
-/*
+/-
 Copyright (c) 2024 Yuma Mizuno. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuma Mizuno
-*/
+-/
+module
 
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Penrose programs for string diagrams
+
+This file defines the Penrose programs that `Mathlib.Tactic.Widget.StringDiagram` uses to display
+string diagrams in the infoview. See `README.md` in this directory for why these programs are
+string literals.
+-/
+
+public section
+
+namespace Mathlib.Tactic.Widget.Penrose
+
+/-- The Penrose domain program for string diagrams. -/
+def monoidalDsl : String := r#"
+type Mor2
+type Mor1
+
+type Atom <: Mor2
+type Id <: Mor2
+
+predicate Left(Mor2, Mor2)
+predicate Above(Mor2, Mor2)
+
+constructor MakeString(Mor2 f, Mor2 g) -> Mor1
+"#
+
+/-- The Penrose style program for string diagrams. -/
+def monoidalSty : String := r#"
 const {
     -- Minimum size of a row/column in the object grid.
     gridMinSize = 50
@@ -86,3 +120,6 @@ where X := MakeString(f, g) {
     f.textBox above X.shape
     g.textBox above X.shape
 }
+"#
+
+end Mathlib.Tactic.Widget.Penrose
