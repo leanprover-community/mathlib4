@@ -252,9 +252,11 @@ theorem ringHom_eq_id_or_conj_of_continuous {f : ℂ →+* ℂ} (hf : Continuous
 /-- The complex-conjugation function from `ℂ` to itself is a continuous `ℝ`-algebra isomorphism. -/
 def conjCAE : ℂ ≃A[ℝ] ℂ := { conjAe, conjLIE.toContinuousLinearEquiv with }
 
-/-- Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
+/--
+Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
 
-This is an abbreviation for `conjCAE` coerced to a continuous linear map. -/
+This is an abbreviation for `conjCAE` coerced to a continuous linear map.
+-/
 abbrev conjCLE : ℂ ≃L[ℝ] ℂ := conjCAE.toContinuousLinearEquiv
 
 @[simp] lemma conjLIE_toCLE : conjLIE.toContinuousLinearEquiv = conjCLE := rfl
@@ -624,7 +626,7 @@ section slitPlane
 
 open scoped ComplexOrder
 
-/-- The *slit plane* is the complex plane with the closed negative real axis removed. -/
+/-- The _slit plane_ is the complex plane with the closed negative real axis removed. -/
 def slitPlane : Set ℂ := {z | 0 < z.re ∨ z.im ≠ 0}
 
 lemma mem_slitPlane_iff {z : ℂ} : z ∈ slitPlane ↔ 0 < z.re ∨ z.im ≠ 0 := Set.mem_ofPred

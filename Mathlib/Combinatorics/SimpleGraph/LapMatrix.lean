@@ -74,7 +74,7 @@ variable [DecidableEq V]
 /-- The diagonal matrix consisting of the degrees of the vertices in the graph. -/
 def degMatrix [AddMonoidWithOne R] : Matrix V V R := Matrix.diagonal (G.degree ·)
 
-/-- The *Laplacian matrix* `lapMatrix G R` of a graph `G`
+/-- The _Laplacian matrix_ `lapMatrix G R` of a graph `G`
 is the matrix `L = D - A` where `D` is the degree and `A` the adjacency matrix of `G`. -/
 def lapMatrix [AddGroupWithOne R] : Matrix V V R := G.degMatrix R - G.adjMatrix R
 

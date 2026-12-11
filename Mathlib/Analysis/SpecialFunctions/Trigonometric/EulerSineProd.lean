@@ -16,7 +16,7 @@ This file proves the infinite product formula
 $$ \sin \pi z = \pi z \prod_{n = 1}^\infty \left(1 - \frac{z ^ 2}{n ^ 2}\right) $$
 
 for any real or complex `z`. Our proof closely follows the article
-[Salwinski, *Euler's Sine Product Formula: An Elementary Proof*][salwinski2018]: the basic strategy
+[Salwinski, _Euler's Sine Product Formula: An Elementary Proof_][salwinski2018]: the basic strategy
 is to prove a recurrence relation for the integrals `∫ x in 0..π/2, cos 2 z x * cos x ^ (2 * n)`,
 generalising the arguments used to prove Wallis' limit formula for `π`.
 -/

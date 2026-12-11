@@ -23,12 +23,12 @@ basic facts about them.
 
 ## Definitions
 
-- `AB4` -- coproducts are exact (this is formulated in terms of `HasExactColimitsOfShape`).
-- `AB5` -- filtered colimits are exact (this is formulated in terms of `HasExactColimitsOfShape`).
+* `AB4` -- coproducts are exact (this is formulated in terms of `HasExactColimitsOfShape`).
+* `AB5` -- filtered colimits are exact (this is formulated in terms of `HasExactColimitsOfShape`).
 
 ## Theorems
 
-- The implication from `AB5` to `AB4` is established in `AB4.ofAB5`.
+* The implication from `AB5` to `AB4` is established in `AB4.ofAB5`.
 
 ## Remarks
 
