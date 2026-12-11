@@ -214,14 +214,14 @@ def UniqueMDiffOn (s : Set M) :=
 
 variable (I I') in
 /--
-{lean}`MDifferentiableWithinAt I I' f s x` indicates that the function `f` between manifolds
-has a derivative at the point `x` within the set `s`.
+{lean}`MDifferentiableWithinAt I I' f s x` indicates that the function {lean}`f` between manifolds
+has a derivative at the point {lean}`x` within the set {lean}`s`.
 This is a generalization of {name}`DifferentiableWithinAt` to manifolds.
 
-We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant.
+We require continuity in the definition, as otherwise points close to {lean}`x` in {lean}`s` could
+be sent by `f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to
+the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
+differentiable, while this would not mean anything relevant.
 -/
 def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) :=
   LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x
@@ -294,17 +294,19 @@ def OpenPartialHomeomorph.MDifferentiable (f : OpenPartialHomeomorph M M') :=
 
 variable (I I') in
 /--
-{lean}`HasMFDerivWithinAt I I' f s x f'` indicates that the function `f` between manifolds
-has, at the point `x` and within the set `s`, the derivative `f'`. Here, `f'` is a continuous linear
-map from the tangent space at `x` to the tangent space at `f x`.
+{lean}`HasMFDerivWithinAt I I' f s x f'` indicates that the function {lean}`f` between manifolds
+has, at the point {lean}`x` and within the set {lean}`s`, the derivative {lean}`f'`. Here,
+{lean}`f'` is a continuous linear map from the tangent space at {lean}`x` to the tangent space at
+{lean}`f x`.
 
 This is a generalization of {name}`HasFDerivWithinAt` to manifolds (as indicated by the prefix `m`).
-The order of arguments is changed as the type of the derivative `f'` depends on the choice of `x`.
+The order of arguments is changed as the type of the derivative {lean}`f'` depends on the choice of
+{lean}`x`.
 
-We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant.
+We require continuity in the definition, as otherwise points close to {lean}`x` in {lean}`s` could
+be sent by {lean}`f` outside of the chart domain around {lean}`f x`. Then the chart could do
+anything to the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f`
+could be differentiable, while this would not mean anything relevant.
 -/
 def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
     (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
@@ -315,14 +317,14 @@ def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
 
 variable (I I') in
 /--
-{lean}`HasMFDerivAt I I' f x f'` indicates that the function `f` between manifolds
-has, at the point `x`, the derivative `f'`. Here, `f'` is a continuous linear
-map from the tangent space at `x` to the tangent space at `f x`.
+{lean}`HasMFDerivAt I I' f x f'` indicates that the function {lean}`f` between manifolds
+has, at the point {lean}`x`, the derivative {lean}`f'`. Here, {lean}`f'` is a continuous linear
+map from the tangent space at `x` to the tangent space at {lean}`f x`.
 
-We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant.
+We require continuity in the definition, as otherwise points close to {lean}`x` could be sent by
+`f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to the image
+points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
+differentiable, while this would not mean anything relevant.
 -/
 def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousAt f x ∧
@@ -332,9 +334,9 @@ def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] Tangen
 
 open scoped Classical in
 variable (I I') in
-/-- {lean}`mfderivWithin I I' f s x`, given a function `f` between two manifolds,
-is the derivative of `f` at `x` within `s`,
-as a continuous linear map from the tangent space at `x` to the tangent space at `f x`. -/
+/-- {lean}`mfderivWithin I I' f s x`, given a function {lean}`f` between two manifolds,
+is the derivative of {lean}`f` at {lean}`x` within {lean}`s`, as a continuous linear map
+from the tangent space at {lean}`x` to the tangent space at {lean}`f x`. -/
 def mfderivWithin (f : M → M') (s : Set M) (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableWithinAt I I' f s x then
     ((tangentSpaceCastModel I' (f x)).symm) ∘L
@@ -355,8 +357,8 @@ def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I'
   else 0
 
 variable (I I') in
-/-- {lean}`tangentMapWithin I I' f s` is the derivative of {lean}`f : M → M'` within a set `s`,
-as a map between the tangent bundles `TM` and `TM'`. -/
+/-- {lean}`tangentMapWithin I I' f s` is the derivative of {lean}`f : M → M'` within a set
+{lean}`s`, as a map between the tangent bundles `TM` and `TM'`. -/
 def tangentMapWithin (f : M → M') (s : Set M) : TangentBundle I M → TangentBundle I' M' := fun p =>
   ⟨f p.proj, mfderivWithin I I' f s p.proj p.snd⟩
 
