@@ -81,9 +81,12 @@ where `f` is reduced modulo `p`. It tests that the two sides agree at `b` and th
       Nat.ofDigits b r + p * Nat.ofDigits b c &&
     decide (g.sum * h.sum + q.sum * f'.sum < b) && decide (r.sum + p * c.sum < b)
 
+/-- The polynomial in `𝔽ₚ[X]` with coefficients `f`. -/
+noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℤ) : (ZMod p)[X] :=
+  (ofCoeffList f).map (Int.castRingHom (ZMod p))
+
 /-- The class of `g` in `𝔽ₚ[X]/(f)`, where `f` and `g` are lists of coefficients. -/
-noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
-    AdjoinRoot ((ofCoeffList f).map (Int.castRingHom (ZMod p))) :=
+noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) : AdjoinRoot (ofCoeffListZMod p f) :=
   AdjoinRoot.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
 variable {b p : ℕ} {f : List ℤ} {g h q r c u : List ℕ}
@@ -105,14 +108,13 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp : p ≠ 0)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2)
   simpa [polyMod, map_ofCoeffList_toNat_emod hp] using
-    congrArg (fun P ↦ AdjoinRoot.mk ((ofCoeffList f).map (Int.castRingHom (ZMod p)))
-      (P.map (Nat.castRingHom (ZMod p)))) key
+    congrArg (fun P ↦ AdjoinRoot.mk (ofCoeffListZMod p f) (P.map (Nat.castRingHom (ZMod p)))) key
 
 theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
     (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
-    IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ n - X) := by
+    IsCoprime (ofCoeffListZMod p f) (X ^ n - X) := by
   let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
-  obtain ⟨c, hc⟩ : (ofCoeffList f).map (Int.castRingHom (ZMod p)) ∣ v * (X ^ n - X) - 1 := by
+  obtain ⟨c, hc⟩ : ofCoeffListZMod p f ∣ v * (X ^ n - X) - 1 := by
     rw [← hg] at hmul
     rw [← AdjoinRoot.mk_eq_zero]
     simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
@@ -245,7 +247,7 @@ proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` o
 product `u * g = 1 + X * u`. -/
 def proveIsCoprime? (g : CoeffListLit) {e : Q(ℕ)}
     (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
-    Option Q(IsCoprime ((ofCoeffList $fQ).map (Int.castRingHom (ZMod $p))) (X ^ $e - X)) :=
+    Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
   let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
   have u := CoeffListLit.ofZMod (invMod fp d)
   let (quot, rem) := divMod (coeffMul u.toZMod d) fp

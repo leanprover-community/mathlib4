@@ -51,8 +51,7 @@ theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
 of `n`. -/
 structure RabinInvariant (p : ℕ) (f : List ℤ) (n m : ℕ) (g : List ℕ) : Prop where
   pow_eq : polyMod p f [0, 1] ^ p ^ m = polyMod p f g
-  isCoprime : ∀ j < m, j ∣ n →
-    IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ p ^ j - X)
+  isCoprime : ∀ j < m, j ∣ n → IsCoprime (ofCoeffListZMod p f) (X ^ p ^ j - X)
 
 variable {p n m : ℕ} {f : List ℤ} {g g' : List ℕ}
 
@@ -61,7 +60,7 @@ theorem RabinInvariant.zero : RabinInvariant p f n 0 [0, 1] :=
 
 theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
     (hg : polyMod p f g ^ p = polyMod p f g')
-    (hc : m ∣ n → IsCoprime ((ofCoeffList f).map (Int.castRingHom (ZMod p))) (X ^ p ^ m - X)) :
+    (hc : m ∣ n → IsCoprime (ofCoeffListZMod p f) (X ^ p ^ m - X)) :
     RabinInvariant p f n (m + 1) g' := by
   refine ⟨by rw [pow_succ, pow_mul, hm.pow_eq, hg], fun j hj hjn ↦ ?_⟩
   rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
@@ -121,8 +120,7 @@ def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ
   -- `0 < m ≤ n / 2`, which need not divide `n`. Testing every such `m` would let a search reject
   -- `p` after a few rounds, but a `p` that works would pay for tests that its certificate does
   -- not use.
-  let hc : Q($m ∣ $n →
-      IsCoprime ((ofCoeffList $fQ).map (Int.castRingHom (ZMod $p))) (X ^ $p ^ $m - X)) ←
+  let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
       let some hc := proveIsCoprime? b fp fQ hp g q(($hm).pow_eq) | return none
       pure q(fun _ ↦ $hc)
