@@ -5,6 +5,7 @@ Authors: Pavel Zorin-Kranich
 -/
 module
 
+public import Mathlib.Order.Antichain
 public import Mathlib.Order.BoundedOrder.Basic
 
 import Mathlib.Tactic.Tauto
@@ -47,3 +48,15 @@ instance PartialOrder.instBot : Bot (PartialOrder α) where
 
 instance isDiscreteOrder_bot : @IsSymmetricOrder α ⊥ :=
   @IsSymmetricOrder.mk α (⊥ : Preorder α) (fun _ _ hab ↦ hab.symm)
+
+namespace IsSymmetricOrder
+
+variable [Preorder α] [IsSymmetricOrder α]
+
+theorem not_lt (a b : α) : ¬ (a < b) :=
+  fun hab ↦ not_le_of_gt hab (symm hab.le)
+
+theorem antichain (s : Set α) : IsAntichain (α := α) (· < ·) s :=
+  fun a _ b _ _ ↦ not_lt a b
+
+end IsSymmetricOrder
