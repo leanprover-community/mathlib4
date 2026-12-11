@@ -38,7 +38,7 @@ section Prime
 
 variable [CommMonoidWithZero M]
 
-/-- An element `p` of a commutative monoid with zero (e.g., a ring) is called *prime*,
+/-- An element `p` of a commutative monoid with zero (e.g., a ring) is called _prime_,
 if it's not zero, not a unit, and `p ∣ a * b → p ∣ a ∨ p ∣ b` for all `a`, `b`. -/
 def Prime (p : M) : Prop :=
   p ≠ 0 ∧ ¬IsUnit p ∧ ∀ a b, p ∣ a * b → p ∣ a ∨ p ∣ b

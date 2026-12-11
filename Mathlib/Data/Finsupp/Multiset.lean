@@ -26,12 +26,14 @@ variable {α β ι : Type*}
 
 namespace Finsupp
 
-/-- Given `f : α →₀ ℕ`, `f.toMultiset` is the multiset with multiplicities given by the values of
+/--
+Given `f : α →₀ ℕ`, `f.toMultiset` is the multiset with multiplicities given by the values of
 `f` on the elements of `α`. We define this function as an `AddMonoidHom`.
 
 Under the additional assumption of `[DecidableEq α]`, this is available as
 `Multiset.toFinsupp : Multiset α ≃+ (α →₀ ℕ)`; the two declarations are separate as this assumption
-is only needed for one direction. -/
+is only needed for one direction.
+-/
 def toMultiset : (α →₀ ℕ) →+ Multiset α where
   toFun f := Finsupp.sum f fun a n => n • {a}
   -- Porting note: have to specify `h` or add a `dsimp only` before `sum_add_index'`.
@@ -236,10 +238,12 @@ namespace Sym
 variable (α)
 variable [DecidableEq α] (n : ℕ)
 
-/-- The `n`th symmetric power of a type `α` is naturally equivalent to the subtype of
+/--
+The `n`th symmetric power of a type `α` is naturally equivalent to the subtype of
 finitely-supported maps `α →₀ ℕ` with total mass `n`.
 
-See also `Sym.equivNatSumOfFintype` when `α` is finite. -/
+See also `Sym.equivNatSumOfFintype` when `α` is finite.
+-/
 noncomputable def equivNatSum :
     Sym α n ≃ {P : α →₀ ℕ // P.sum (fun _ ↦ id) = n} :=
   Multiset.toFinsupp.toEquiv.subtypeEquiv <| by simp
@@ -252,10 +256,12 @@ noncomputable def equivNatSum :
     ((equivNatSum α n).symm P : Multiset α) = Finsupp.toMultiset P :=
   rfl
 
-/-- The `n`th symmetric power of a finite type `α` is naturally equivalent to the subtype of maps
+/--
+The `n`th symmetric power of a finite type `α` is naturally equivalent to the subtype of maps
 `α → ℕ` with total mass `n`.
 
-See also `Sym.equivNatSum` when `α` is not necessarily finite. -/
+See also `Sym.equivNatSum` when `α` is not necessarily finite.
+-/
 noncomputable def equivNatSumOfFintype [Fintype α] :
     Sym α n ≃ {P : α → ℕ // ∑ i, P i = n} :=
   (equivNatSum α n).trans <| Finsupp.equivFunOnFinite.subtypeEquiv <| by simp [Finsupp.sum_fintype]

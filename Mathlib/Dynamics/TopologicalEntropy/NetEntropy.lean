@@ -32,9 +32,9 @@ Instead of defining a new notion of topological entropy, we prove that
 
 ## Main definitions
 
-- `IsDynNetIn`: property that dynamical balls centered on a subset `s` of `F` are disjoint.
-- `netMaxcard`: maximal cardinality of a dynamical net. Takes values in `ℕ∞`.
-- `netEntropyInfEntourage`/`netEntropyEntourage`: exponential growth of `netMaxcard`. The former is
+* `IsDynNetIn`: property that dynamical balls centered on a subset `s` of `F` are disjoint.
+* `netMaxcard`: maximal cardinality of a dynamical net. Takes values in `ℕ∞`.
+* `netEntropyInfEntourage`/`netEntropyEntourage`: exponential growth of `netMaxcard`. The former is
   defined with a `liminf`, the latter with a `limsup`. Take values in `EReal`.
 
 ## Implementation notes
@@ -45,7 +45,7 @@ we chose the `limsup` definition as the default.
 
 ## Main results
 
-- `coverEntropy_eq_iSup_netEntropyEntourage`: equality between the notions of topological entropy
+* `coverEntropy_eq_iSup_netEntropyEntourage`: equality between the notions of topological entropy
   defined with covers and with nets. Has a variant for `coverEntropyInf`.
 
 ## Tags
