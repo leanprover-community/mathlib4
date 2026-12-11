@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separating and detecting sets
 
@@ -29,6 +32,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;

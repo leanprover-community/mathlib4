@@ -49,7 +49,8 @@ variable {B₂ : Type*} (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace �
   [TopologicalSpace B₂] [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- When `ϕ` is a continuous alternating map
+/--
+When `ϕ` is a continuous alternating map
 between the fibers `E₁ x` and `E₂ y` of two vector bundles `E` and `E'`,
 `ContinuousAlternatingMap.inCoordinates F E F' E' x₀ x y₀ y ϕ`
 is a coordinate change of this continuous linear map

@@ -16,6 +16,9 @@ import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Algebra.Order.Hom.TypeTags
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Further properties of cyclic groups
 
