@@ -19,20 +19,19 @@ set_option doc.verso.suggestions false
 /-- `ℕ+` is the type of positive natural numbers. It is defined as a subtype,
   and the VM representation of `ℕ+` is the same as `ℕ` because the proof
   is not stored. -/
-@[implicit_reducible]
 def PNat := { n : ℕ // 0 < n } deriving DecidableEq, LE, LT
 
 @[inherit_doc]
 notation "ℕ+" => PNat
 
 /-- Helper constructor for `PNat`. -/
-def PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
+protected def PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
 
 example (n : ℕ+) : n = PNat.mk n.val n.property := by
   rfl
 
 /-- The underlying natural number -/
-@[coe, implicit_reducible]
+@[coe]
 def PNat.val : ℕ+ → ℕ := Subtype.val
 
 example (n : ℕ+) : n = PNat.mk (PNat.val n) n.property := by
@@ -45,10 +44,10 @@ instance : Repr ℕ+ :=
   ⟨fun n n' => reprPrec n.val n'⟩
 
 instance : One ℕ+ :=
-  ⟨⟨1, Nat.zero_lt_one⟩⟩
+  ⟨.mk 1 Nat.zero_lt_one⟩
 
 instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
-  ⟨⟨n, Nat.pos_of_ne_zero <| NeZero.ne n⟩⟩
+  ⟨.mk n (Nat.pos_of_ne_zero <| NeZero.ne n)⟩
 
 namespace PNat
 
@@ -69,7 +68,7 @@ theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Subtype.ext_iff.symm
 
 instance : Add ℕ+ where
-  add m n := ⟨m.val + n.val, Nat.add_pos_right m.val n.property⟩
+  add m n := .mk (m.val + n.val) (Nat.add_pos_right m.val n.property)
 
 /-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
 not only to `Prop`. -/
