@@ -151,8 +151,7 @@ def iterateRange (f : M →ₗ[R] M) : ℕ →o (Submodule R M)ᵒᵈ where
 
 lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
     OrderDual.ofDual (iterateRange f (n + 1)) = (OrderDual.ofDual (iterateRange f n)).map f := by
-  simp only [iterateRange_coe, OrderDual.ofDual_toDual, Module.End.iterate_succ', range_eq_map,
-    ← map_comp]
+  simp [Module.End.iterate_succ', range_eq_map, ← map_comp]
 
 /--
 Restrict the codomain of a linear map `f` to `f.range`.
