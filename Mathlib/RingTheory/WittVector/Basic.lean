@@ -51,7 +51,6 @@ noncomputable section
 open MvPolynomial Function
 
 variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
-variable {α : Type*} {β : Type*}
 
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
@@ -62,14 +61,14 @@ namespace WittVector
 
 /-- `f : α → β` induces a map from `𝕎 α` to `𝕎 β` by applying `f` componentwise.
 If `f` is a ring homomorphism, then so is `f`, see `WittVector.map f`. -/
-def mapFun (f : α → β) : 𝕎 α → 𝕎 β := fun x => mk _ (f ∘ x.coeff)
+def mapFun (f : R → S) : 𝕎 R → 𝕎 S := fun x => mk _ (f ∘ x.coeff)
 
 namespace mapFun
 
-theorem injective (f : α → β) (hf : Injective f) : Injective (mapFun f : 𝕎 α → 𝕎 β) :=
+theorem injective (f : R → S) (hf : Injective f) : Injective (mapFun f : 𝕎 R → 𝕎 S) :=
   fun _ _ h => ext fun n => hf congr(coeff $h n)
 
-theorem surjective (f : α → β) (hf : Surjective f) : Surjective (mapFun f : 𝕎 α → 𝕎 β) := fun x =>
+theorem surjective (f : R → S) (hf : Surjective f) : Surjective (mapFun f : 𝕎 R → 𝕎 S) := fun x =>
   ⟨mk _ fun n => Classical.choose <| hf <| x.coeff n,
     by ext n; simp only [mapFun, coeff_mk, comp_apply, Classical.choose_spec (hf (x.coeff n))]⟩
 
@@ -153,8 +152,8 @@ section GhostFun
 -- The following lemmas are not `@[simp]` because they will be bundled in `ghostMap` later on.
 
 @[local simp]
-theorem matrix_vecEmpty_coeff {R} (i j) :
-    @coeff p _ R (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
+theorem matrix_vecEmpty_coeff {R} [CommRing R] (i j) :
+    @coeff p _ R _ (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
   rcases i with ⟨_ | _ | _ | _ | i_val, ⟨⟩⟩
 
 variable (x y : WittVector p R)
