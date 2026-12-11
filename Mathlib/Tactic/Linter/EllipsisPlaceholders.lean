@@ -23,6 +23,8 @@ When a function application ends with at least
 For example, `foo 1 _ _ _ _ _` becomes `foo 1 ..`.
 
 Applications written with `@` are ignored, because `@f ..` also fills implicit arguments.
+A run is reported only when `..` inserts exactly those explicit arguments, so a shorter
+prefix such as `f _ _ _ _ _` is left alone when `f` takes further arguments.
 Only anonymous `_` holes count. A run containing `?_` or a typed hole `(_ : T)` is left alone,
 since `..` does not substitute for those.
 
@@ -31,7 +33,7 @@ since `..` does not substitute for those.
 
 meta section
 
-open Lean Elab Command Linter
+open Lean Elab Command Linter Meta
 
 namespace Mathlib.Linter
 
@@ -250,6 +252,94 @@ private def rewriteApp (c : AppCandidate) : Syntax :=
   let newArgs := c.args.take (c.args.size - c.trailingHoles) |>.push (mkEllipsis info)
   mkNode ``Lean.Parser.Term.app #[c.fn, mkNullNode newArgs]
 
+/-- Arguments supplied before the trailing hole run: positional count, and names from `(`x := e`)`. -/
+private def suppliedPrefix (c : AppCandidate) : Nat × List Name :=
+  let supplied := c.args.take (c.args.size - c.trailingHoles)
+  supplied.foldl (init := (0, [])) fun (n, names) arg =>
+    if arg.isOfKind ``Lean.Parser.Term.namedArgument && arg.getNumArgs > 1 then
+      (n, arg[1].getId.eraseMacroScopes :: names)
+    else
+      (n + 1, names)
+
+private partial def stripMData : Expr → Expr
+  | .mdata _ e => stripMData e
+  | e => e
+
+/-- How many explicit `_`s `..` inserts after `positional` arguments and the `named` bindings.
+`none` if the function type is stuck. -/
+private def countEllipsisHoles (fType : Expr) (positional : Nat) (named : List Name) :
+    MetaM (Option Nat) := do
+  go 256 positional named 0 fType
+where
+  go (fuel positional : Nat) (named : List Name) (holes : Nat) (fType : Expr) :
+      MetaM (Option Nat) := do
+    match fuel with
+    | 0 => return none
+    | fuel + 1 =>
+      let fType ← whnf (← instantiateMVars fType)
+      match fType with
+      | .forallE binderName paramType body bi =>
+        let bname := binderName.eraseMacroScopes
+        if named.contains bname then
+          let arg ← mkFreshExprMVar paramType
+          go fuel positional (named.erase bname) holes (body.instantiate1 arg)
+        else if bi.isStrictImplicit && positional == 0 && named.isEmpty then
+          return some holes
+        else if !bi.isExplicit then
+          let arg ← mkFreshExprMVar paramType
+          go fuel positional named holes (body.instantiate1 arg)
+        else if positional > 0 then
+          let arg ← mkFreshExprMVar paramType
+          go fuel (positional - 1) named holes (body.instantiate1 arg)
+        else if paramType.isOptParam || paramType.isAutoParam then
+          let arg ← mkFreshExprMVar paramType
+          go fuel 0 named holes (body.instantiate1 arg)
+        else
+          let arg ← mkFreshExprMVar paramType
+          go fuel 0 named (holes + 1) (body.instantiate1 arg)
+      | _ =>
+        if positional > 0 || !named.isEmpty then
+          return none
+        else if fType.isMVar || (stripMData fType).getAppFn.isMVar then
+          return none
+        else
+          return some holes
+
+private def syntaxMatches (a b : Syntax) : Bool :=
+  a == b ||
+    match a.getRange?, b.getRange? with
+    | some ra, some rb => ra == rb
+    | _, _ => false
+
+private def collectSnaps (tree : InfoTree) : Array (ContextInfo × TermInfo) :=
+  tree.foldInfo (init := #[]) fun ctx info acc =>
+    match info with
+    | .ofTermInfo ti => acc.push (ctx, ti)
+    | _ => acc
+
+/-- `true` when every elaboration of `c` says `..` inserts exactly `c.trailingHoles` arguments. -/
+private def ellipsisMatches (snaps : Array (ContextInfo × TermInfo)) (c : AppCandidate) :
+    CommandElabM Bool := do
+  let (positional, named) := suppliedPrefix c
+  let mut saw := false
+  for (ctx, ti) in snaps do
+    unless syntaxMatches ti.stx c.stx do
+      continue
+    saw := true
+    let counted ←
+      match ← liftIO (ctx.runMetaM ti.lctx do
+          withNewMCtxDepth do
+            let app := stripMData (← instantiateMVars ti.expr)
+            countEllipsisHoles (← inferType app.getAppFn) positional named).toBaseIO with
+      | .ok n => pure n
+      | .error _ => pure none
+    match counted with
+    | some n =>
+      if n != c.trailingHoles then
+        return false
+    | none => return false
+  return saw
+
 private def warn (c : AppCandidate) : CommandElabM Unit := do
   Linter.logLint linter.style.ellipsisPlaceholders c.stx <|
     m!"Replace {c.trailingHoles} trailing `_` placeholders with `..`."
@@ -264,8 +354,15 @@ def ellipsisPlaceholdersLinter : Linter where
       return
     unless ← sourceHasHole stx do
       return
-    for c in collectApps stx minTrailingHoles do
-      warn c
+    let candidates := collectApps stx minTrailingHoles
+    if candidates.isEmpty then
+      return
+    let mut snaps : Array (ContextInfo × TermInfo) := #[]
+    for tree in ← getInfoTrees do
+      snaps := snaps ++ collectSnaps tree
+    for c in candidates do
+      if ← ellipsisMatches snaps c then
+        warn c
 
 initialize addLinter ellipsisPlaceholdersLinter
 
