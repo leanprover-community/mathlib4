@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Equalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint lifting
 
@@ -55,8 +58,8 @@ Please try to keep them in sync.
 
 * https://ncatlab.org/nlab/show/adjoint+triangle+theorem
 * https://ncatlab.org/nlab/show/adjoint+lifting+theorem
-* [P. T. Johnstone, *Adjoint lifting theorems for categories of algebras*][johnstone1975]
-* [A. J. Power, *A unified approach to the lifting of adjoints*][power1988]
+* {cite "johnstone1975"}[P. T. Johnstone, _Adjoint lifting theorems for categories of algebras_]
+* {cite "power1988"}[A. J. Power, _A unified approach to the lifting of adjoints_]
 -/
 
 @[expose] public section

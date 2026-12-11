@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 import Mathlib.NumberTheory.LucasPrimality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fermat numbers
 
@@ -99,7 +102,7 @@ open Finset
 /--
 **Goldbach's theorem** : no two distinct Fermat numbers share a common factor greater than one.
 
-From a letter to Euler, see page 37 in [juskevic2022].
+From a letter to Euler, see page 37 in {cite "juskevic2022"}[juskevic2022].
 -/
 theorem coprime_fermatNumber_fermatNumber {m n : ℕ} (hmn : m ≠ n) :
     Coprime (fermatNumber m) (fermatNumber n) := by

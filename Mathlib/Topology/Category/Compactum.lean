@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Types
 public import Mathlib.Topology.Category.Profinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compacta and Compact Hausdorff Spaces
 
@@ -66,7 +69,7 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- [E. Manes, *Algebraic theories*][manes1976]
+- {cite "manes1976"}[E. Manes, _Algebraic theories_]
 - https://ncatlab.org/nlab/show/ultrafilter
 -/
 

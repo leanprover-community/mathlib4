@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudoelements and pullbacks
 
@@ -31,7 +34,7 @@ given by `t ↦ (t, 2 * t)` and `y : ℚ ⟶ ℚ ⊞ ℚ` given by `t ↦ (t, t)
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public noncomputable section

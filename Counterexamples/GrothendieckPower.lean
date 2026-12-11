@@ -15,6 +15,9 @@ public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A finite free group scheme of rank four that is not killed by four
 
@@ -100,10 +103,10 @@ AI assistants Codex (OpenAI) and Claude (Anthropic).
 
 ## References
 
-* [F. Oort, J. Tate, *Group schemes of prime order*][oorttate1970]: Deligne's proof that a
+* {cite "oorttate1970"}[F. Oort, J. Tate, _Group schemes of prime order_]: Deligne's proof that a
   commutative finite locally free group scheme is killed by its order is reproduced in §1,
   and the question for possibly non-commutative group schemes is raised on p. 5.
-* [J. Tate, *Finite flat group schemes*][tate1997]: records the question as open in §3.8.
+* {cite "tate1997"}[J. Tate, _Finite flat group schemes_]: records the question as open in §3.8.
 
 ## Tags
 

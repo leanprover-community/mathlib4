@@ -14,12 +14,15 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lindemann-Weierstrass theorem
 
 ## References
 
-* [Jacobson, *Basic Algebra I, 4.12*][jacobson1974]
+* {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_]
 -/
 
 noncomputable section

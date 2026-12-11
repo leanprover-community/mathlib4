@@ -9,6 +9,9 @@ public import Mathlib.Topology.Sequences
 
 import Mathlib.Topology.Perfect
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countably compact sets
 
@@ -43,7 +46,7 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 
 ## References
 
-* [Engelking, _General Topology_][engelking1989]
+* {cite "engelking1989"}[Engelking, _General Topology_]
 -/
 
 @[expose] public section
@@ -219,7 +222,7 @@ theorem isCountablyCompact_iff_countablyCompactSpace :
   isCountablyCompact_iff_isCountablyCompact_univ.trans isCountablyCompact_univ_iff
 
 /-- If a sequential space is countably compact, then it is sequentially compact. We follow the proof
-in [kremsater1972sequential]. -/
+in {cite "kremsater1972sequential"}[kremsater1972sequential]. -/
 instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
     SeqCompactSpace E := by
   -- We prove by contradiction. If `E` is not sequentially compact, then there exists a sequence
