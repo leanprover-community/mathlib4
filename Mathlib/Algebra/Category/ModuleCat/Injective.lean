@@ -47,7 +47,7 @@ theorem injective_iff_injective_object :
   ⟨fun _ => injective_object_of_injective_module R M,
    fun _ => injective_module_of_injective_object R M⟩
 
-theorem Baer.of_divisible [IsPrincipalIdealRing R] [DivisibleBy M R] :
+theorem Baer.of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
     Module.Baer R M := fun I g ↦ by
   rcases IsPrincipalIdealRing.principal I with ⟨m, rfl⟩
   obtain rfl | h0 := eq_or_ne m 0
@@ -55,19 +55,18 @@ theorem Baer.of_divisible [IsPrincipalIdealRing R] [DivisibleBy M R] :
     rw [Submodule.span_zero_singleton] at hn
     subst hn
     exact (map_zero g).symm
-  let gₘ := g ⟨m, Submodule.subset_span (Set.mem_singleton _)⟩
-  refine ⟨LinearMap.toSpanSingleton R M (DivisibleBy.div gₘ m), fun n hn ↦ ?_⟩
+  obtain ⟨d, hd⟩ := IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton _)⟩) h0
+  refine ⟨LinearMap.toSpanSingleton R M d, fun n hn ↦ ?_⟩
   rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
-  rw [map_smul, LinearMap.toSpanSingleton_apply, DivisibleBy.div_cancel gₘ h0, ← map_smul g,
-    SetLike.mk_smul_mk]
+  rw [map_smul, LinearMap.toSpanSingleton_apply, hd, ← map_smul g, SetLike.mk_smul_mk]
 
 end Module
 
 namespace ModuleCat
 
-instance injective_of_divisible [IsPrincipalIdealRing R] [DivisibleBy M R] :
+instance injective_of_divisible [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
     Injective (C := ModuleCat R) (ModuleCat.of R M) :=
-  Module.injective_object_of_injective_module (inj := (Module.Baer.of_divisible R M).injective)
+  Module.injective_object_of_injective_module (inj := (Module.Baer.of_isDivisibleBy R M).injective)
 
 instance ulift_injective_of_injective.{v'} [Small.{v} R]
     [CategoryTheory.Injective <| ModuleCat.of R M] :
