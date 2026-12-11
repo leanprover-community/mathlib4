@@ -7,12 +7,12 @@ module
 
 public meta import Mathlib.Tactic.PolynomialIrred.PolyMod
 public meta import Mathlib.Util.Qq
-public import Mathlib.RingTheory.Polynomial.Content
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.Primality
 
 import Mathlib.Data.List.GetD
 import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # Rabin certificates for the irreducibility of integer polynomials
@@ -35,7 +35,7 @@ namespace Mathlib.Tactic.PolynomialIrred
 /-- The gcd of the coefficients `f`. -/
 @[expose] def coeffGcd (f : List ℤ) : ℕ := f.foldr (fun a d ↦ Int.gcd a d) 0
 
-theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
+private theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
     (ofCoeffList f).IsPrimitive := by
   intro k hk
   have hmem (a : ℤ) (ha : a ∈ f) : k ∣ a := by
@@ -85,8 +85,7 @@ theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
     natDegree_map_of_leadingCoeff_ne_zero _ hlead, hnat]
   refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦
     h.isCoprime m ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm⟩
-  rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← polyMod_X, h.pow_eq, hg,
-    sub_self]
+  rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, ← polyMod_X, h.pow_eq, hg, sub_self]
 
 end Mathlib.Tactic.PolynomialIrred
 

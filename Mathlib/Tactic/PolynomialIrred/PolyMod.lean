@@ -12,15 +12,16 @@ public meta import Qq
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.ZMod.Defs
-public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 /-!
 # Arithmetic modulo a prime and a polynomial
 
 `mulModCheck` checks a product of polynomials modulo a prime `p` and a polynomial `f` on lists of
 coefficients, by evaluating both sides of an equation over `ℕ` at one large number.
-`evalMul`, `evalPow` and `proveEqX?` use it to prove products, powers and equations in
-`AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`, and `proveIsCoprime?` to prove coprimality to `f`.
+`evalMul`, `evalPow` and `proveEqX?` use it to prove products, powers and equations in `𝔽ₚ[X]/(f)`,
+and `proveIsCoprime?` to prove coprimality to `f`.
 -/
 
 open Polynomial
@@ -86,15 +87,16 @@ noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℤ) : (ZMod p)[X] :=
   (ofCoeffList f).map (Int.castRingHom (ZMod p))
 
 /-- The class of `g` in `𝔽ₚ[X]/(f)`, where `f` and `g` are lists of coefficients. -/
-noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) : AdjoinRoot (ofCoeffListZMod p f) :=
-  AdjoinRoot.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
+noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
+    (ZMod p)[X] ⧸ Ideal.span {ofCoeffListZMod p f} :=
+  Ideal.Quotient.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
 variable {b p : ℕ} {f : List ℤ} {g h q r c u : List ℕ}
 
 theorem polyMod_one : polyMod p f [1] = 1 := by
   simp [polyMod, ofCoeffList_cons]
 
-theorem polyMod_X : polyMod p f [0, 1] = AdjoinRoot.root _ := by
+theorem polyMod_X : polyMod p f [0, 1] = Ideal.Quotient.mk _ X := by
   simp [polyMod, ofCoeffList_cons]
 
 theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
@@ -108,7 +110,8 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2)
   simpa [polyMod, map_ofCoeffList_toNat_emod hp0] using
-    congrArg (fun P ↦ AdjoinRoot.mk (ofCoeffListZMod p f) (P.map (Nat.castRingHom (ZMod p)))) key
+    congrArg (fun P ↦ Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f})
+      (P.map (Nat.castRingHom (ZMod p)))) key
 
 theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
     (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
@@ -116,7 +119,7 @@ theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n =
   let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
   obtain ⟨c, hc⟩ : ofCoeffListZMod p f ∣ v * (X ^ n - X) - 1 := by
     rw [← hg] at hmul
-    rw [← AdjoinRoot.mk_eq_zero]
+    rw [← Ideal.Quotient.eq_zero_iff_dvd]
     simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
   refine ⟨-c, v, ?_⟩
   rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
