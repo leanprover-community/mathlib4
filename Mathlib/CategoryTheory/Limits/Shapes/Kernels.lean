@@ -14,8 +14,8 @@ In a category with zero morphisms, the kernel of a morphism `f : X ⟶ Y` is
 the equalizer of `f` and `0 : X ⟶ Y`. (Similarly the cokernel is the coequalizer.)
 
 The basic definitions are
-* `kernel : (X ⟶ Y) → C`
 
+* `kernel : (X ⟶ Y) → C`
 * `kernel.ι : kernel f ⟶ X`
 * `kernel.condition : kernel.ι f ≫ f = 0` and
 * `kernel.lift (k : W ⟶ X) (h : k ≫ f = 0) : W ⟶ kernel f` (as well as the dual versions)
@@ -23,6 +23,7 @@ The basic definitions are
 ## Main statements
 
 Besides the definition and lifts, we prove
+
 * `kernel.ιZeroIsIso`: a kernel map of a zero morphism is an isomorphism
 * `kernel.eq_zero_of_epi_kernel`: if `kernel.ι f` is an epimorphism, then `f = 0`
 * `kernel.ofMono`: the kernel of a monomorphism is the zero object
@@ -34,21 +35,22 @@ Besides the definition and lifts, we prove
 
 and the corresponding dual statements.
 
-## Future work
+## TODO
+
 * TODO: connect this with existing work in the group theory and ring theory libraries.
 
 ## Implementation notes
+
 As with the other special shapes in the limits library, all the definitions here are given as
 `abbrev`s of the general statements for limits, so all the `simp` lemmas and theorems about
 general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -94,7 +96,7 @@ theorem KernelFork.app_one (s : KernelFork f) : s.π.app one = 0 := by
 abbrev KernelFork.ofι {Z : C} (ι : Z ⟶ X) (w : ι ≫ f = 0) : KernelFork f :=
   Fork.ofι ι <| by rw [w, HasZeroMorphisms.comp_zero]
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem KernelFork.ι_ofι {X Y P : C} (f : X ⟶ Y) (ι : P ⟶ X) (w : ι ≫ f = 0) :
     Fork.ι (KernelFork.ofι ι w) = ι := rfl
 
@@ -384,8 +386,10 @@ instance {X' Y' : C} (f' : X' ⟶ Y') [HasKernel f'] (p : X ⟶ X') (q : Y ⟶ Y
     v        v        v
     X' -f'-> Y' -g'-> Z'
 ```
+
 with horizontal arrows composing to zero,
 then we obtain a commutative square
+
 ```
    X ---> kernel g
    |         |
@@ -404,8 +408,10 @@ then we obtain a commutative square
     |        |        |
     X' <-f'- Y' <-g'- Z'
 ```
+
 with horizontal arrows composing to zero,
 then we obtain a commutative square
+
 ```
    cokernel f <--- Z
    ∧               ∧
@@ -711,7 +717,8 @@ end MonoFactorisation
 
 section HasImage
 
-/-- The cokernel of the image inclusion of a morphism `f` is isomorphic to the cokernel of `f`.
+/--
+The cokernel of the image inclusion of a morphism `f` is isomorphic to the cokernel of `f`.
 
 (This result requires that the factorisation through the image is an epimorphism.
 This holds in any category with equalizers.)

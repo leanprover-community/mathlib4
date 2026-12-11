@@ -237,6 +237,7 @@ CochainComplex.Plus (InjectiveObject C) ----------> CochainComplex.Plus C
 HomotopyCategory.Plus (InjectiveObject C) --------> HomotopyCategory.Plus C
                            HomotopyCategory.Plus.localizerMorphism C
 ```
+
 That the square is Guitart exact will follow from the lemma
 `TwoSquare.GuitartExact.quotient_of_nonempty_rightHomotopy`
 from the file `Mathlib/CategoryTheory/GuitartExact/Quotient.lean`.

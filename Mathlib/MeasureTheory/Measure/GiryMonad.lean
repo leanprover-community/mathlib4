@@ -16,7 +16,7 @@ forms a measurable space. This construction forms a monad on
 measurable spaces and measurable functions, called the Giry monad.
 
 Note that most sources use the term "Giry monad" for the restriction
-to *probability* measures. Here we include all measures on X.
+to _probability_ measures. Here we include all measures on X.
 
 See also `Mathlib/MeasureTheory/Category/MeasCat.lean`, containing an upgrade of the type-level
 monad to an honest monad of the functor `measure : MeasCat ⥤ MeasCat`.
@@ -31,7 +31,6 @@ giry monad
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -338,9 +337,13 @@ theorem bind_map {γ} [MeasurableSpace γ] {m : Measure α} {f : α → β} {g :
   have h' : AEMeasurable (fun b ↦ g b s) (map f m) := (measurable_coe hs).comp_aemeasurable hg
   rw [bind_apply hs hg, lintegral_map' (by fun_prop) hf, bind_apply hs (by fun_prop)]
 
+theorem dirac_bind₀ {f : α → Measure β} {a : α} (hf : AEMeasurable f (dirac a)) :
+    bind (dirac a) f = f a := by
+  simp [bind, map_dirac₀ hf]
+
 @[simp]
-theorem dirac_bind {f : α → Measure β} (hf : Measurable f) (a : α) : bind (dirac a) f = f a := by
-  simp [bind, map_dirac' hf]
+theorem dirac_bind {f : α → Measure β} (hf : Measurable f) (a : α) : bind (dirac a) f = f a :=
+  dirac_bind₀ hf.aemeasurable
 
 @[simp]
 theorem bind_dirac {m : Measure α} : bind m dirac = m := by

@@ -32,9 +32,9 @@ for his bachelor's thesis at ETH Zürich.
 
 ## References
 
-* [R. Bojanić, *A simple proof of Mahler's theorem on approximation of continuous functions of a
-  p-adic variable by polynomials*][bojanic74]
-* [P. Colmez, *Fonctions d'une variable p-adique*][colmez2010]
+* [R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous functions of a
+  p-adic variable by polynomials_][bojanic74]
+* [P. Colmez, _Fonctions d'une variable p-adique_][colmez2010]
 
 ## Tags
 
@@ -287,8 +287,7 @@ lemma hasSum_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) :
 /-- Evaluation of a Mahler series is just the pointwise sum. -/
 lemma mahlerSeries_apply (ha : Tendsto a atTop (𝓝 0)) (x : ℤ_[p]) :
     mahlerSeries a x = ∑' n, mahler n x • a n := by
-  simp only [mahlerSeries, ← ContinuousMap.tsum_apply (hasSum_mahlerSeries ha).summable,
-    mahlerTerm_apply]
+  simp only [mahlerSeries, tsum_apply (hasSum_mahlerSeries ha).summable, mahlerTerm_apply]
 
 /--
 The value of a Mahler series at a natural number `n` is given by the finite sum of the first `m`
@@ -407,6 +406,5 @@ lemma ext_mahler {μ : C(ℤ_[p], R) →L[R] R}
   simpa using hμ n
 
 end DenseSpan
-
 
 end PadicInt

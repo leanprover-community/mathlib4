@@ -34,7 +34,8 @@ open Lean Meta Simp
 theorem eq_comm_eq {α : Sort*} (a b : α) : (a = b) = (b = a) := by rw [@eq_comm _ a b]
 theorem iff_comm_eq (a b : Prop) : (a ↔ b) = (b ↔ a) := by rw [@iff_comm a b]
 
-/-- On a goal of the form of `x = y`, also try to simplify `y = x`.
+/--
+On a goal of the form of `x = y`, also try to simplify `y = x`.
 
 If simplifying `y = x` gives `y' = x'` then this simproc returns `x' = y'` (so that the use of
 commutativity is transparent), otherwise it returns the result of simplifying `y = x` unmodified.
@@ -67,7 +68,8 @@ simproc_decl eqComm (_ = _) := fun e => do
       { expr := ← mkEq x' y', proof? := ← mkAppM ``eq_comm_eq #[y', x'] })
   | _ => return .done symmR
 
-/-- On a goal of the form of `x ↔ y`, also try to simplify `y ↔ x`.
+/--
+On a goal of the form of `x ↔ y`, also try to simplify `y ↔ x`.
 
 If simplifying `y ↔ x` gives `y' ↔ x'` then this simproc returns `x' ↔ y'` (so that the use of
 commutativity is transparent), otherwise it returns the result of simplifying `y ↔ x` unmodified.
@@ -149,7 +151,8 @@ theorem dcongr_heq.{u, v}
 lemma ne_and_eq_iff_right {a b c : α} (h : b ≠ c) : a ≠ b ∧ a = c ↔ a = c :=
   and_iff_right_of_imp (fun h2 => h2.symm ▸ h.symm)
 
-/-- Wrapper for adding elementary propositions to the type class systems.
+/--
+Wrapper for adding elementary propositions to the type class systems.
 Warning: this can easily be abused. See the rest of this docstring for details.
 
 Certain propositions should not be treated as a class globally,
@@ -165,7 +168,8 @@ and it is questionable whether making `Nat.Prime` a class is desirable at all.
 The compromise is to add the assumption `[Fact p.Prime]` to `ZMod.instField`.
 
 In particular, this class is not intended for turning the type class system
-into an automated theorem prover for first-order logic. -/
+into an automated theorem prover for first-order logic.
+-/
 class Fact (p : Prop) : Prop where
   /-- `Fact.out` contains the unwrapped witness for the fact represented by the instance of
   `Fact p`. -/
@@ -823,9 +827,11 @@ theorem BEx.elim {b : Prop} : (∃ x h, P x h) → (∀ a h, P a h → b) → b
 theorem BEx.intro (a : α) (h₁ : p a) (h₂ : P a h₁) : ∃ (x : _) (h : p x), P x h :=
   ⟨a, h₁, h₂⟩
 
+@[deprecated forall₂_imp +typeChanged (since := "2026-11-16")]
 theorem BAll.imp_right (H : ∀ x h, P x h → Q x h) (h₁ : ∀ x h, P x h) (x h) : Q x h :=
   H _ _ <| h₁ _ _
 
+@[deprecated Exists₂.imp +typeChanged (since := "2026-11-16")]
 theorem BEx.imp_right (H : ∀ x h, P x h → Q x h) : (∃ x h, P x h) → ∃ x h, Q x h
   | ⟨_, _, h'⟩ => ⟨_, _, H _ _ h'⟩
 
@@ -1067,7 +1073,6 @@ theorem beq_ext {α : Type*} (inst1 : BEq α) (inst2 : BEq α)
   funext x y
   exact h x y
 
-set_option linter.overlappingInstances false in
 theorem lawful_beq_subsingleton {α : Type*} (inst1 : BEq α) (inst2 : BEq α)
     [@LawfulBEq α inst1] [@LawfulBEq α inst2] :
     inst1 = inst2 := by

@@ -29,7 +29,7 @@ integral over `R`. A special case of integrally closed rings are the Dedekind do
 
 The following definitions are closely related, especially in their applications in Mathlib.
 
-A *normal domain* is a domain that is integrally closed in its field of fractions.
+A _normal domain_ is a domain that is integrally closed in its field of fractions.
 [Stacks: normal domain](https://stacks.math.columbia.edu/tag/037B#0309)
 Normal domains are the major use case of `IsIntegrallyClosed` at the time of writing, and we have
 quite a few results that can be moved wholesale to a new `NormalDomain` definition.
@@ -56,7 +56,6 @@ but we could also consider a version of `NormalDomain` that only requires the lo
 
 public section
 
-
 open scoped nonZeroDivisors Polynomial
 
 open Polynomial
@@ -66,7 +65,8 @@ open Polynomial
 abbrev IsIntegrallyClosedIn (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :=
   IsIntegralClosure R R A
 
-/-- `R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
+/--
+`R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
 
 This definition uses `FractionRing R` to denote `Frac(R)`. See `isIntegrallyClosed_iff`
 if you want to choose another field of fractions for `R`.

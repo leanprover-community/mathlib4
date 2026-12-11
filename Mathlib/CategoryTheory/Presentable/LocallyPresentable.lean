@@ -19,7 +19,8 @@ cardinal `κ` is asserted in the typeclasses `IsLocallyPresentable` and
 accessible category, any object is presentable.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 public section

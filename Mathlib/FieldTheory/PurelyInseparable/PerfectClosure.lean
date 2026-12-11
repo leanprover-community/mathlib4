@@ -16,20 +16,20 @@ This file contains basic results about relative perfect closures.
 
 ## Main definitions
 
-- `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
+* `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
   `x` of `E` such that there exists a natural number `n` such that `x ^ (ringExpChar F) ^ n`
   is contained in `F`, where `ringExpChar F` is the exponential characteristic of `F`.
   It is also the maximal purely inseparable subextension of `E / F` (`le_perfectClosure_iff`).
 
 ## Main results
 
-- `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
+* `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
   closure of `F` in `E` if and only if it is purely inseparable over `F`.
 
-- `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
+* `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
   (relative) perfect closure `perfectClosure F E` is perfect.
 
-- `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
+* `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
   characteristic `q`, then `F(S) / F` is a purely inseparable extension if and only if for any
   `x ∈ S`, `x ^ (q ^ n)` is contained in `F` for some `n : ℕ`.
 
@@ -345,13 +345,13 @@ family of elements of `E` which is `F`-linearly independent, then `{ u_i ^ (q ^ 
 theorem LinearIndependent.map_pow_expChar_pow_of_isSeparable [Algebra.IsSeparable F E]
     (h : LinearIndependent F v) : LinearIndependent F (v · ^ q ^ n) := by
   classical
-  rw [linearIndependent_iff_finset_linearIndependent] at h ⊢
+  rw [linearIndependent_iff_linearIndepOn_finset] at h ⊢
   intro s
   let E' := adjoin F (s.image v : Set E)
   have : FiniteDimensional F E' := finiteDimensional_adjoin
     fun x _ ↦ Algebra.IsIntegral.isIntegral x
   let v' (i : s) : E' := ⟨v i.val, subset_adjoin F _ (Finset.mem_image.2 ⟨i.val, i.property, rfl⟩)⟩
-  have h' : LinearIndependent F v' := (h s).of_comp E'.val.toLinearMap
+  have h' : LinearIndependent F v' := .of_comp E'.val.toLinearMap (h s)
   exact (h'.map_pow_expChar_pow_of_fd_isSeparable q n).map'
     E'.val.toLinearMap (LinearMap.ker_eq_bot_of_injective E'.val.injective)
 

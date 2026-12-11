@@ -24,18 +24,18 @@ which are linear sets with linearly independent submonoid generators (periods).
 
 ## Main Definitions
 
-- `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
-- `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
-- `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
+* `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
+* `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
+* `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
   independent.
-- `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
+* `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
 
 ## Main Results
 
-- `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
-- `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
+* `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
+* `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
   sets.
-- `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
+* `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
   ultimately periodic, i.e. periodic after some number `k`.
 
 ## Naming convention
@@ -46,8 +46,8 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, *Bounded ALGOL-Like Languages*][ginsburg1964]
-* [Samuel Eilenberg and M. P. Schützenberger, *Rational Sets in Commutative Monoids*][eilenberg1969]
+* [Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_][ginsburg1964]
+* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
 -/
 
 open scoped Finset
@@ -80,16 +80,16 @@ theorem IsLinearSet.closure_of_finite (hs : s.Finite) :
   ⟨0, s, hs, by simp⟩
 
 theorem isLinearSet_iff_exists_fg_eq_vadd :
-    IsLinearSet s ↔ ∃ (a : M) (P : AddSubmonoid M), P.FG ∧ s = a +ᵥ (P : Set M) := by
+    IsLinearSet s ↔ ∃ (a : M) (P : AddSubmonoid M), IsAddFG P ∧ s = a +ᵥ (P : Set M) := by
   simp [isLinearSet_iff, AddSubmonoid.isAddFG_iff]
 
-theorem IsLinearSet.of_fg {P : AddSubmonoid M} (hP : P.FG) : IsLinearSet (P : Set M) := by
+theorem IsLinearSet.of_fg {P : AddSubmonoid M} (hP : IsAddFG P) : IsLinearSet (P : Set M) := by
   rw [isLinearSet_iff_exists_fg_eq_vadd]
   exact ⟨0, P, hP, by simp⟩
 
 @[simp]
-protected theorem IsLinearSet.univ [AddMonoid.FG M] : IsLinearSet (univ : Set M) :=
-  of_fg AddMonoid.FG.fg_top
+protected theorem IsLinearSet.univ [IsAddFG M] : IsLinearSet (univ : Set M) :=
+  of_fg (inferInstance : IsAddFG (⊤ : AddSubmonoid M))
 
 theorem IsLinearSet.vadd (a : M) (hs : IsLinearSet s) : IsLinearSet (a +ᵥ s) := by
   rcases hs with ⟨b, t, ht, rfl⟩
@@ -133,12 +133,12 @@ theorem IsSemilinearSet.closure_of_finite (hs : s.Finite) :
     IsSemilinearSet (closure s : Set M) :=
   (IsLinearSet.closure_of_finite hs).isSemilinearSet
 
-theorem IsSemilinearSet.of_fg {P : AddSubmonoid M} (hP : P.FG) :
+theorem IsSemilinearSet.of_fg {P : AddSubmonoid M} (hP : IsAddFG P) :
     IsSemilinearSet (P : Set M) :=
   (IsLinearSet.of_fg hP).isSemilinearSet
 
 @[simp]
-protected theorem IsSemilinearSet.univ [AddMonoid.FG M] : IsSemilinearSet (univ : Set M) :=
+protected theorem IsSemilinearSet.univ [IsAddFG M] : IsSemilinearSet (univ : Set M) :=
   IsLinearSet.univ.isSemilinearSet
 
 /-- Semilinear sets are closed under union. -/
@@ -386,8 +386,6 @@ theorem IsSemilinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsSemilinear
   rcases hs with ⟨S, hS, hS', rfl⟩
   simp_rw [sUnion_eq_biUnion]
   exact IsProperSemilinearSet.biUnion hS fun s hs => (hS' s hs).isProperSemilinearSet
-
-
 
 /-- A set of `ℕ` is semilinear if and only if it is ultimately periodic, i.e. periodic after some
 number `k`. -/

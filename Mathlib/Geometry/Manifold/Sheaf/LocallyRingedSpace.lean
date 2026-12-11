@@ -26,7 +26,7 @@ This file equips a smooth manifold with the structure of a locally ringed space.
 
 ## TODO
 
-- Show that every morphism of locally ringed spaces between two smooth manifolds is induced
+* Show that every morphism of locally ringed spaces between two smooth manifolds is induced
   by a smooth map via `ChartedSpace.locallyRingedSpaceMap`.
 -/
 
