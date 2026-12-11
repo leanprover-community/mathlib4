@@ -6,8 +6,8 @@ variable {R : Type*} [Semiring R]
 
 example : (inferInstance : Semiring Rᵈᵐᵃ).toNonUnitalSemiring =
     (inferInstance : NonUnitalSemiring Rᵈᵐᵃ) := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 example : (inferInstance : Semiring Rᵈᵃᵃ).toNonUnitalSemiring =
     (inferInstance : NonUnitalSemiring Rᵈᵃᵃ) := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
