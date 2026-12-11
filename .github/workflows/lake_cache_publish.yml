@@ -26,6 +26,10 @@ name: Publish Lake cache
 # publishes the branch head to a scratch bucket. Users never read that bucket,
 # because mathlib's lakefile points to the production bucket. The `consume` job
 # reads it through its own Lake configuration.
+# Set both `backfill_from` and `backfill_to` to cached master SHAs to test a
+# batch. The job reads both seeds from production and publishes intermediate
+# commits only to scratch. A dispatch without these inputs tests only the
+# branch head, as before.
 # For quick experiments, the branch should leave `Mathlib.lean`, `Mathlib/`,
 # `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` as on a cached
 # master commit, so the `stage` job can fetch from the cache and avoid
@@ -429,11 +433,12 @@ jobs:
             sandbox lake build Mathlib -o "$outputs/mathlib.jsonl" 2>&1 | tee "$log"
             while read -r name; do
               mods="$(sandbox lake query "@$name:defaultModules" | sed 's/^/+/')"
-              sandbox lake build $mods --package="$name" -o "$outputs/$name.jsonl" 2>&1 | tee -a "$log"
+              mapfile -t modules <<< "$mods"
+              sandbox lake build "${modules[@]}" --package="$name" -o "$outputs/$name.jsonl" 2>&1 | tee -a "$log"
             done < <(jq -r '.packages[] | select(.type == "git") | .name' lake-manifest.json)
             printf '| %s | %s | %s | %s |\n' "$sha" "$((SECONDS - started))" \
               "$(grep -cE '\] Built ' "$log" || true)" \
-              "$(grep -cE '\] Fetched ' "$log" || true)" >> "$GITHUB_STEP_SUMMARY"
+              "$(grep -cE '\] Fetched ' "$log" || true)" | tee -a "$GITHUB_STEP_SUMMARY"
             for mapping in "$outputs"/*.jsonl; do
               name="$(basename "$mapping" .jsonl)"
               # Each package has one shared artifact directory. Stage skips
