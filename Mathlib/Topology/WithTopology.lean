@@ -238,10 +238,12 @@ lemma toTopology_le_toTopology_iff [LE X] {x y : X} : toTopology t x ≤ toTopol
 lemma toTopology_lt_toTopology_iff [LT X] {x y : X} : toTopology t x < toTopology t y ↔ x < y :=
   .rfl
 
+@[simp]
 lemma ofTopology_le_ofTopology_iff [LE X] {x y : WithTopology X t} :
     x.ofTopology ≤ y.ofTopology ↔ x ≤ y :=
   .rfl
 
+@[simp]
 lemma ofTopology_lt_ofTopology_iff [LT X] {x y : WithTopology X t} :
     x.ofTopology < y.ofTopology ↔ x < y :=
   .rfl
