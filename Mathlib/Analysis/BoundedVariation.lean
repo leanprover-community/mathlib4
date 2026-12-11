@@ -154,23 +154,23 @@ end
 
 namespace BoundedVariationOn
 
-variable {α E M : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable {X E M : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
   [PseudoEMetricSpace M]
-  [SecondCountableTopologyEither α M] [MeasurableSpace α] [BorelSpace α]
-  [NormedAddCommGroup E] [SecondCountableTopologyEither α E]
+  [SecondCountableTopologyEither X M] [MeasurableSpace X] [BorelSpace X]
+  [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
 
-theorem stronglyMeasurable {f : α → M} (hf : BoundedVariationOn f univ) :
+theorem stronglyMeasurable {f : X → M} (hf : BoundedVariationOn f univ) :
     StronglyMeasurable f :=
   StronglyMeasurable.of_countable_not_continuousAt hf.countable_not_continuousAt
 
-theorem measurable [MeasurableSpace M] [BorelSpace M] {f : α → M} (hf : BoundedVariationOn f univ) :
+theorem measurable [MeasurableSpace M] [BorelSpace M] {f : X → M} (hf : BoundedVariationOn f univ) :
     Measurable f :=
   hf.stronglyMeasurable.measurable
 
-variable {μ : Measure α} {f : α → E}
+variable {μ : Measure X} {f : X → E}
 
 theorem memLp_top (hf : BoundedVariationOn f univ) : MemLp f ∞ μ := by
-  rcases isEmpty_or_nonempty α with hα | ⟨⟨x⟩⟩
+  rcases isEmpty_or_nonempty X with hα | ⟨⟨x⟩⟩
   · simp only [MemLp.of_discrete]
   apply memLp_top_of_bound hf.stronglyMeasurable.aestronglyMeasurable
     (‖f x‖ + (eVariationOn f univ).toReal)

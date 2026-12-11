@@ -66,12 +66,12 @@ namespace TopologicalSpace
 
 universe u
 
-variable {α : Type u} {β : Type*} [t : TopologicalSpace α] {B : Set (Set α)} {s : Set α}
+variable {X : Type u} {Y : Type*} [t : TopologicalSpace X] {B : Set (Set X)} {s : Set X}
 
 /-- A topological basis is one that satisfies the necessary conditions so that
   it suffices to take unions of the basis sets to get a topology (without taking
   finite intersections as well). -/
-structure IsTopologicalBasis (s : Set (Set α)) : Prop where
+structure IsTopologicalBasis (s : Set (Set X)) : Prop where
   /-- For every point `x`, the set of `t ∈ s` such that `x ∈ t` is directed downwards. -/
   exists_subset_inter : ∀ t₁ ∈ s, ∀ t₂ ∈ s, ∀ x ∈ t₁ ∩ t₂, ∃ t₃ ∈ s, x ∈ t₃ ∧ t₃ ⊆ t₁ ∩ t₂
   /-- The sets from `s` cover the whole space. -/
@@ -81,8 +81,8 @@ structure IsTopologicalBasis (s : Set (Set α)) : Prop where
 
 /-- If a family of sets `s` generates the topology, then intersections of finite
 subcollections of `s` form a topological basis. -/
-theorem isTopologicalBasis_of_subbasis {s : Set (Set α)} (hs : t = generateFrom s) :
-    IsTopologicalBasis ((fun f => ⋂₀ f) '' { f : Set (Set α) | f.Finite ∧ f ⊆ s }) := by
+theorem isTopologicalBasis_of_subbasis {s : Set (Set X)} (hs : t = generateFrom s) :
+    IsTopologicalBasis ((fun f => ⋂₀ f) '' { f : Set (Set X) | f.Finite ∧ f ⊆ s }) := by
   subst t; let := generateFrom s
   refine ⟨?_, ?_, le_antisymm (le_generateFrom ?_) <| generateFrom_anti fun t ht => ?_⟩
   · rintro _ ⟨t₁, ⟨hft₁, ht₁b⟩, rfl⟩ _ ⟨t₂, ⟨hft₂, ht₂b⟩, rfl⟩ x h
@@ -94,19 +94,19 @@ theorem isTopologicalBasis_of_subbasis {s : Set (Set α)} (hs : t = generateFrom
   · rw [← sInter_singleton t]
     exact ⟨{t}, ⟨finite_singleton t, singleton_subset_iff.2 ht⟩, rfl⟩
 
-theorem isTopologicalBasis_of_subbasis_of_finiteInter {s : Set (Set α)} (hsg : t = generateFrom s)
+theorem isTopologicalBasis_of_subbasis_of_finiteInter {s : Set (Set X)} (hsg : t = generateFrom s)
     (hsi : FiniteInter s) : IsTopologicalBasis s := by
   convert isTopologicalBasis_of_subbasis hsg
   refine le_antisymm (fun t ht ↦ ⟨{t}, by simpa using ht⟩) ?_
   rintro _ ⟨g, ⟨hg, hgs⟩, rfl⟩
-  lift g to Finset (Set α) using hg
+  lift g to Finset (Set X) using hg
   exact hsi.finiteInter_mem g hgs
 
-theorem isTopologicalBasis_of_subbasis_of_inter {r : Set (Set α)} (hsg : t = generateFrom r)
+theorem isTopologicalBasis_of_subbasis_of_inter {r : Set (Set X)} (hsg : t = generateFrom r)
     (hsi : ∀ ⦃s⦄, s ∈ r → ∀ ⦃t⦄, t ∈ r → s ∩ t ∈ r) : IsTopologicalBasis (insert univ r) :=
   isTopologicalBasis_of_subbasis_of_finiteInter (by simpa using hsg) (FiniteInter.mk₂ hsi)
 
-theorem IsTopologicalBasis.of_hasBasis_nhds {s : Set (Set α)}
+theorem IsTopologicalBasis.of_hasBasis_nhds {s : Set (Set X)}
     (h_nhds : ∀ a, (𝓝 a).HasBasis (fun t ↦ t ∈ s ∧ a ∈ t) id) : IsTopologicalBasis s where
   exists_subset_inter t₁ ht₁ t₂ ht₂ x hx := by
     simpa only [and_assoc, (h_nhds x).mem_iff]
@@ -117,8 +117,8 @@ theorem IsTopologicalBasis.of_hasBasis_nhds {s : Set (Set α)}
 
 /-- If a family of open sets `s` is such that every open neighbourhood contains some
 member of `s`, then `s` is a topological basis. -/
-theorem isTopologicalBasis_of_isOpen_of_nhds {s : Set (Set α)} (h_open : ∀ u ∈ s, IsOpen u)
-    (h_nhds : ∀ (a : α) (u : Set α), a ∈ u → IsOpen u → ∃ v ∈ s, a ∈ v ∧ v ⊆ u) :
+theorem isTopologicalBasis_of_isOpen_of_nhds {s : Set (Set X)} (h_open : ∀ u ∈ s, IsOpen u)
+    (h_nhds : ∀ (a : X) (u : Set X), a ∈ u → IsOpen u → ∃ v ∈ s, a ∈ v ∧ v ⊆ u) :
     IsTopologicalBasis s :=
   .of_hasBasis_nhds <| fun a ↦
     (nhds_basis_opens a).to_hasBasis' (by simpa [and_assoc] using h_nhds a)
@@ -126,7 +126,7 @@ theorem isTopologicalBasis_of_isOpen_of_nhds {s : Set (Set α)} (h_open : ∀ u 
 
 /-- A set `s` is in the neighbourhood of `a` iff there is some basis set `t`, which
 contains `a` and is itself contained in `s`. -/
-theorem IsTopologicalBasis.mem_nhds_iff {a : α} {s : Set α} {b : Set (Set α)}
+theorem IsTopologicalBasis.mem_nhds_iff {a : X} {s : Set X} {b : Set (Set X)}
     (hb : IsTopologicalBasis b) : s ∈ 𝓝 a ↔ ∃ t ∈ b, a ∈ t ∧ t ⊆ s := by
   change s ∈ (𝓝 a).sets ↔ ∃ t ∈ b, a ∈ t ∧ t ⊆ s
   rw [hb.eq_generateFrom, nhds_generateFrom, biInf_sets_eq]
@@ -138,29 +138,29 @@ theorem IsTopologicalBasis.mem_nhds_iff {a : α} {s : Set α} {b : Set (Set α)}
   · rcases eq_univ_iff_forall.1 hb.sUnion_eq a with ⟨i, h1, h2⟩
     exact ⟨i, h2, h1⟩
 
-theorem IsTopologicalBasis.isOpen_iff {s : Set α} {b : Set (Set α)} (hb : IsTopologicalBasis b) :
+theorem IsTopologicalBasis.isOpen_iff {s : Set X} {b : Set (Set X)} (hb : IsTopologicalBasis b) :
     IsOpen s ↔ ∀ a ∈ s, ∃ t ∈ b, a ∈ t ∧ t ⊆ s := by simp [isOpen_iff_mem_nhds, hb.mem_nhds_iff]
 
-theorem IsTopologicalBasis.of_isOpen_of_subset {s s' : Set (Set α)} (h_open : ∀ u ∈ s', IsOpen u)
+theorem IsTopologicalBasis.of_isOpen_of_subset {s s' : Set (Set X)} (h_open : ∀ u ∈ s', IsOpen u)
     (hs : IsTopologicalBasis s) (hss' : s ⊆ s') : IsTopologicalBasis s' :=
   isTopologicalBasis_of_isOpen_of_nhds h_open fun a _ ha u_open ↦
     have ⟨t, hts, ht⟩ := hs.isOpen_iff.mp u_open a ha; ⟨t, hss' hts, ht⟩
 
-theorem IsTopologicalBasis.nhds_hasBasis {b : Set (Set α)} (hb : IsTopologicalBasis b) {a : α} :
-    (𝓝 a).HasBasis (fun t : Set α => t ∈ b ∧ a ∈ t) fun t => t :=
+theorem IsTopologicalBasis.nhds_hasBasis {b : Set (Set X)} (hb : IsTopologicalBasis b) {a : X} :
+    (𝓝 a).HasBasis (fun t : Set X => t ∈ b ∧ a ∈ t) fun t => t :=
   ⟨fun s => hb.mem_nhds_iff.trans <| by simp only [and_assoc]⟩
 
-protected theorem IsTopologicalBasis.isOpen {s : Set α} {b : Set (Set α)}
+protected theorem IsTopologicalBasis.isOpen {s : Set X} {b : Set (Set X)}
     (hb : IsTopologicalBasis b) (hs : s ∈ b) : IsOpen s := by
   rw [hb.eq_generateFrom]
   exact .basic s hs
 
-theorem IsTopologicalBasis.insert_empty {s : Set (Set α)} (h : IsTopologicalBasis s) :
+theorem IsTopologicalBasis.insert_empty {s : Set (Set X)} (h : IsTopologicalBasis s) :
     IsTopologicalBasis (insert ∅ s) :=
   h.of_isOpen_of_subset (by rintro _ (rfl | hu); exacts [isOpen_empty, h.isOpen hu])
     (subset_insert ..)
 
-theorem IsTopologicalBasis.sdiff_empty {s : Set (Set α)} (h : IsTopologicalBasis s) :
+theorem IsTopologicalBasis.sdiff_empty {s : Set (Set X)} (h : IsTopologicalBasis s) :
     IsTopologicalBasis (s \ {∅}) :=
   isTopologicalBasis_of_isOpen_of_nhds (fun _ hu ↦ h.isOpen hu.1) fun a _ ha hu ↦
     have ⟨t, hts, ht⟩ := h.isOpen_iff.mp hu a ha
@@ -169,15 +169,15 @@ theorem IsTopologicalBasis.sdiff_empty {s : Set (Set α)} (h : IsTopologicalBasi
 @[deprecated (since := "2026-06-03")]
 alias IsTopologicalBasis.diff_empty := IsTopologicalBasis.sdiff_empty
 
-protected theorem IsTopologicalBasis.mem_nhds {a : α} {s : Set α} {b : Set (Set α)}
+protected theorem IsTopologicalBasis.mem_nhds {a : X} {s : Set X} {b : Set (Set X)}
     (hb : IsTopologicalBasis b) (hs : s ∈ b) (ha : a ∈ s) : s ∈ 𝓝 a :=
   (hb.isOpen hs).mem_nhds ha
 
-theorem IsTopologicalBasis.exists_subset_of_mem_open {b : Set (Set α)} (hb : IsTopologicalBasis b)
-    {a : α} {u : Set α} (au : a ∈ u) (ou : IsOpen u) : ∃ v ∈ b, a ∈ v ∧ v ⊆ u :=
+theorem IsTopologicalBasis.exists_subset_of_mem_open {b : Set (Set X)} (hb : IsTopologicalBasis b)
+    {a : X} {u : Set X} (au : a ∈ u) (ou : IsOpen u) : ∃ v ∈ b, a ∈ v ∧ v ⊆ u :=
   hb.mem_nhds_iff.1 <| IsOpen.mem_nhds ou au
 
-theorem IsTopologicalBasis.isTopologicalBasis_of_exists_subset {B B' : Set (Set α)}
+theorem IsTopologicalBasis.isTopologicalBasis_of_exists_subset {B B' : Set (Set X)}
     (hB : IsTopologicalBasis B) (h_open : ∀ u ∈ B', IsOpen u)
     (h : ∀ u ∈ B, ∀ x ∈ u, ∃ v ∈ B', x ∈ v ∧ v ⊆ u) : IsTopologicalBasis B' := by
   refine isTopologicalBasis_of_isOpen_of_nhds h_open fun x u hx hu => ?_
@@ -186,7 +186,7 @@ theorem IsTopologicalBasis.isTopologicalBasis_of_exists_subset {B B' : Set (Set 
   exact ⟨v, hvB', hxv, hvw.trans hwu⟩
 
 /-- Any open set is the union of the basis sets contained in it. -/
-theorem IsTopologicalBasis.open_eq_sUnion' {B : Set (Set α)} (hB : IsTopologicalBasis B) {u : Set α}
+theorem IsTopologicalBasis.open_eq_sUnion' {B : Set (Set X)} (hB : IsTopologicalBasis B) {u : Set X}
     (ou : IsOpen u) : u = ⋃₀ { s ∈ B | s ⊆ u } :=
   ext fun _a =>
     ⟨fun ha =>
@@ -194,79 +194,79 @@ theorem IsTopologicalBasis.open_eq_sUnion' {B : Set (Set α)} (hB : IsTopologica
       ⟨b, ⟨hb, bu⟩, ab⟩,
       fun ⟨_b, ⟨_, bu⟩, ab⟩ => bu ab⟩
 
-theorem IsTopologicalBasis.open_eq_sUnion {B : Set (Set α)} (hB : IsTopologicalBasis B) {u : Set α}
+theorem IsTopologicalBasis.open_eq_sUnion {B : Set (Set X)} (hB : IsTopologicalBasis B) {u : Set X}
     (ou : IsOpen u) : ∃ S ⊆ B, u = ⋃₀ S :=
   ⟨{ s ∈ B | s ⊆ u }, fun _ h => h.1, hB.open_eq_sUnion' ou⟩
 
-theorem IsTopologicalBasis.open_iff_eq_sUnion {B : Set (Set α)} (hB : IsTopologicalBasis B)
-    {u : Set α} : IsOpen u ↔ ∃ S ⊆ B, u = ⋃₀ S :=
+theorem IsTopologicalBasis.open_iff_eq_sUnion {B : Set (Set X)} (hB : IsTopologicalBasis B)
+    {u : Set X} : IsOpen u ↔ ∃ S ⊆ B, u = ⋃₀ S :=
   ⟨hB.open_eq_sUnion, fun ⟨_S, hSB, hu⟩ => hu.symm ▸ isOpen_sUnion fun _s hs => hB.isOpen (hSB hs)⟩
 
-theorem IsTopologicalBasis.open_eq_iUnion {B : Set (Set α)} (hB : IsTopologicalBasis B) {u : Set α}
-    (ou : IsOpen u) : ∃ (β : Type u) (f : β → Set α), (u = ⋃ i, f i) ∧ ∀ i, f i ∈ B :=
+theorem IsTopologicalBasis.open_eq_iUnion {B : Set (Set X)} (hB : IsTopologicalBasis B) {u : Set X}
+    (ou : IsOpen u) : ∃ (β : Type u) (f : β → Set X), (u = ⋃ i, f i) ∧ ∀ i, f i ∈ B :=
   ⟨↥({ s ∈ B | s ⊆ u }), (↑), by
     rw [← sUnion_eq_iUnion]
     apply hB.open_eq_sUnion' ou, fun s => And.left s.property⟩
 
 @[elab_as_elim]
-lemma IsTopologicalBasis.isOpen_induction {P : Set α → Prop} (hB : IsTopologicalBasis B)
-    (basis : ∀ b ∈ B, P b) (sUnion : ∀ S, (∀ s ∈ S, P s) → P (⋃₀ S)) {s : Set α} (hs : IsOpen s) :
+lemma IsTopologicalBasis.isOpen_induction {P : Set X → Prop} (hB : IsTopologicalBasis B)
+    (basis : ∀ b ∈ B, P b) (sUnion : ∀ S, (∀ s ∈ S, P s) → P (⋃₀ S)) {s : Set X} (hs : IsOpen s) :
     P s := by
   obtain ⟨S, hS, rfl⟩ := hB.open_eq_sUnion hs; exact sUnion _ fun b hb ↦ basis _ <| hS hb
 
-lemma IsTopologicalBasis.subset_of_forall_subset {t : Set α} (hB : IsTopologicalBasis B)
+lemma IsTopologicalBasis.subset_of_forall_subset {t : Set X} (hB : IsTopologicalBasis B)
     (hs : IsOpen s) (h : ∀ U ∈ B, U ⊆ s → U ⊆ t) : s ⊆ t := by
   rw [hB.open_eq_sUnion' hs]; simpa [sUnion_subset_iff]
 
-lemma IsTopologicalBasis.eq_of_forall_subset_iff {t : Set α} (hB : IsTopologicalBasis B)
+lemma IsTopologicalBasis.eq_of_forall_subset_iff {t : Set X} (hB : IsTopologicalBasis B)
     (hs : IsOpen s) (ht : IsOpen t) (h : ∀ U ∈ B, U ⊆ s ↔ U ⊆ t) : s = t := by
   rw [hB.open_eq_sUnion' hs, hB.open_eq_sUnion' ht]
   exact congr_arg _ (Set.ext fun U ↦ and_congr_right <| h _)
 
 /-- A point `a` is in the closure of `s` iff all basis sets containing `a` intersect `s`. -/
-theorem IsTopologicalBasis.mem_closure_iff {b : Set (Set α)} (hb : IsTopologicalBasis b) {s : Set α}
-    {a : α} : a ∈ closure s ↔ ∀ o ∈ b, a ∈ o → (o ∩ s).Nonempty :=
+theorem IsTopologicalBasis.mem_closure_iff {b : Set (Set X)} (hb : IsTopologicalBasis b) {s : Set X}
+    {a : X} : a ∈ closure s ↔ ∀ o ∈ b, a ∈ o → (o ∩ s).Nonempty :=
   (mem_closure_iff_nhds_basis' hb.nhds_hasBasis).trans <| by simp only [and_imp]
 
 /-- A set is dense iff it has non-trivial intersection with all basis sets. -/
-theorem IsTopologicalBasis.dense_iff {b : Set (Set α)} (hb : IsTopologicalBasis b) {s : Set α} :
+theorem IsTopologicalBasis.dense_iff {b : Set (Set X)} (hb : IsTopologicalBasis b) {s : Set X} :
     Dense s ↔ ∀ o ∈ b, Set.Nonempty o → (o ∩ s).Nonempty := by
   simp only [Dense, hb.mem_closure_iff]
   exact ⟨fun h o hb ⟨a, ha⟩ => h a o hb ha, fun h a o hb ha => h o hb ⟨a, ha⟩⟩
 
-theorem IsTopologicalBasis.isOpenMap_iff [TopologicalSpace β] {B : Set (Set α)}
-    (hB : IsTopologicalBasis B) {f : α → β} : IsOpenMap f ↔ ∀ s ∈ B, IsOpen (f '' s) := by
+theorem IsTopologicalBasis.isOpenMap_iff [TopologicalSpace Y] {B : Set (Set X)}
+    (hB : IsTopologicalBasis B) {f : X → Y} : IsOpenMap f ↔ ∀ s ∈ B, IsOpen (f '' s) := by
   refine ⟨fun H o ho => H _ (hB.isOpen ho), fun hf o ho => ?_⟩
   rw [hB.open_eq_sUnion' ho, sUnion_eq_iUnion, image_iUnion]
   exact isOpen_iUnion fun s => hf s s.property.1
 
-theorem IsTopologicalBasis.exists_nonempty_subset {B : Set (Set α)} (hb : IsTopologicalBasis B)
-    {u : Set α} (hu : u.Nonempty) (ou : IsOpen u) : ∃ v ∈ B, Set.Nonempty v ∧ v ⊆ u :=
+theorem IsTopologicalBasis.exists_nonempty_subset {B : Set (Set X)} (hb : IsTopologicalBasis B)
+    {u : Set X} (hu : u.Nonempty) (ou : IsOpen u) : ∃ v ∈ B, Set.Nonempty v ∧ v ⊆ u :=
   let ⟨x, hx⟩ := hu
   let ⟨v, vB, xv, vu⟩ := hb.exists_subset_of_mem_open hx ou
   ⟨v, vB, ⟨x, xv⟩, vu⟩
 
-theorem isTopologicalBasis_opens : IsTopologicalBasis { U : Set α | IsOpen U } :=
+theorem isTopologicalBasis_opens : IsTopologicalBasis { U : Set X | IsOpen U } :=
   isTopologicalBasis_of_isOpen_of_nhds (by tauto) (by tauto)
 
-protected lemma _root_.Topology.IsInducing.isTopologicalBasis [TopologicalSpace β] {f : α → β}
-    (hf : IsInducing f) {T : Set (Set β)} (h : IsTopologicalBasis T) :
+protected lemma _root_.Topology.IsInducing.isTopologicalBasis [TopologicalSpace Y] {f : X → Y}
+    (hf : IsInducing f) {T : Set (Set Y)} (h : IsTopologicalBasis T) :
     IsTopologicalBasis ((preimage f) '' T) :=
   .of_hasBasis_nhds fun a ↦ by
     convert! (hf.basis_nhds (h.nhds_hasBasis (a := f a))).to_image_id with s
     aesop
 
 @[deprecated Topology.IsInducing.isTopologicalBasis +typeChanged (since := "2026-08-21")]
-protected lemma IsTopologicalBasis.isInducing [TopologicalSpace β] {f : α → β} {T : Set (Set β)}
+protected lemma IsTopologicalBasis.isInducing [TopologicalSpace Y] {f : X → Y} {T : Set (Set Y)}
     (hf : IsInducing f) (h : IsTopologicalBasis T) : IsTopologicalBasis ((preimage f) '' T) :=
   hf.isTopologicalBasis h
 
-protected theorem IsTopologicalBasis.induced {α} [s : TopologicalSpace β] (f : α → β)
-    {T : Set (Set β)} (h : IsTopologicalBasis T) :
+protected theorem IsTopologicalBasis.induced {X} [s : TopologicalSpace Y] (f : X → Y)
+    {T : Set (Set Y)} (h : IsTopologicalBasis T) :
     IsTopologicalBasis (t := induced f s) ((preimage f) '' T) :=
   IsInducing.induced f |>.isTopologicalBasis h (t := induced f s)
 
-protected theorem IsTopologicalBasis.inf {t₁ t₂ : TopologicalSpace β} {B₁ B₂ : Set (Set β)}
+protected theorem IsTopologicalBasis.inf {t₁ t₂ : TopologicalSpace Y} {B₁ B₂ : Set (Set Y)}
     (h₁ : IsTopologicalBasis (t := t₁) B₁) (h₂ : IsTopologicalBasis (t := t₂) B₂) :
     IsTopologicalBasis (t := t₁ ⊓ t₂) (image2 (· ∩ ·) B₁ B₂) := by
   refine .of_hasBasis_nhds (t := ?_) fun a ↦ ?_
@@ -274,20 +274,20 @@ protected theorem IsTopologicalBasis.inf {t₁ t₂ : TopologicalSpace β} {B₁
   convert! ((h₁.nhds_hasBasis (t := t₁)).inf (h₂.nhds_hasBasis (t := t₂))).to_image_id
   aesop
 
-theorem IsTopologicalBasis.inf_induced {γ} [s : TopologicalSpace β] {B₁ : Set (Set α)}
-    {B₂ : Set (Set β)} (h₁ : IsTopologicalBasis B₁) (h₂ : IsTopologicalBasis B₂) (f₁ : γ → α)
-    (f₂ : γ → β) :
+theorem IsTopologicalBasis.inf_induced {γ} [s : TopologicalSpace Y] {B₁ : Set (Set X)}
+    {B₂ : Set (Set Y)} (h₁ : IsTopologicalBasis B₁) (h₂ : IsTopologicalBasis B₂) (f₁ : γ → X)
+    (f₂ : γ → Y) :
     IsTopologicalBasis (t := induced f₁ t ⊓ induced f₂ s) (image2 (f₁ ⁻¹' · ∩ f₂ ⁻¹' ·) B₁ B₂) := by
   simpa only [image2_image_left, image2_image_right] using (h₁.induced f₁).inf (h₂.induced f₂)
 
-protected theorem IsTopologicalBasis.prod [TopologicalSpace β] {B₁ : Set (Set α)}
-    {B₂ : Set (Set β)} (h₁ : IsTopologicalBasis B₁) (h₂ : IsTopologicalBasis B₂) :
+protected theorem IsTopologicalBasis.prod [TopologicalSpace Y] {B₁ : Set (Set X)}
+    {B₂ : Set (Set Y)} (h₁ : IsTopologicalBasis B₁) (h₂ : IsTopologicalBasis B₂) :
     IsTopologicalBasis (image2 (· ×ˢ ·) B₁ B₂) :=
   h₁.inf_induced h₂ Prod.fst Prod.snd
 
-theorem isTopologicalBasis_of_cover {ι} {U : ι → Set α} (Uo : ∀ i, IsOpen (U i))
+theorem isTopologicalBasis_of_cover {ι} {U : ι → Set X} (Uo : ∀ i, IsOpen (U i))
     (Uc : ⋃ i, U i = univ) {b : ∀ i, Set (Set (U i))} (hb : ∀ i, IsTopologicalBasis (b i)) :
-    IsTopologicalBasis (⋃ i : ι, image ((↑) : U i → α) '' b i) := by
+    IsTopologicalBasis (⋃ i : ι, image ((↑) : U i → X) '' b i) := by
   refine isTopologicalBasis_of_isOpen_of_nhds (fun u hu => ?_) ?_
   · simp only [mem_iUnion, mem_image] at hu
     rcases hu with ⟨i, s, sb, rfl⟩
@@ -300,13 +300,13 @@ theorem isTopologicalBasis_of_cover {ι} {U : ι → Set α} (Uo : ∀ i, IsOpen
     exact ⟨(↑) '' v, mem_iUnion.2 ⟨i, mem_image_of_mem _ hvb⟩, mem_image_of_mem _ hav,
       image_subset_iff.2 hvu⟩
 
-protected theorem IsTopologicalBasis.continuous_iff [TopologicalSpace β]
-    {B : Set (Set β)} (hB : IsTopologicalBasis B) {f : α → β} :
+protected theorem IsTopologicalBasis.continuous_iff [TopologicalSpace Y]
+    {B : Set (Set Y)} (hB : IsTopologicalBasis B) {f : X → Y} :
     Continuous f ↔ ∀ s ∈ B, IsOpen (f ⁻¹' s) := by
   rw [hB.eq_generateFrom, continuous_generateFrom_iff]
 
-theorem IsTopologicalBasis.continuousOn_iff [TopologicalSpace β]
-    {B : Set (Set β)} (hB : IsTopologicalBasis B) {f : α → β} :
+theorem IsTopologicalBasis.continuousOn_iff [TopologicalSpace Y]
+    {B : Set (Set Y)} (hB : IsTopologicalBasis B) {f : X → Y} :
     ContinuousOn f s ↔ ∀ t ∈ B, ∃ u, IsOpen u ∧ f ⁻¹' t ∩ s = u ∩ s := by
   rw [continuousOn_iff']
   refine ⟨fun h t ht => h t (hB.isOpen ht), fun h t ht => ?_⟩
@@ -314,32 +314,32 @@ theorem IsTopologicalBasis.continuousOn_iff [TopologicalSpace β]
   choose v hv he using (fun i => h (g i) (hg i))
   exact ⟨⋃ i, v i, isOpen_iUnion hv, by simp_all [iUnion_inter]⟩
 
-@[simp] lemma isTopologicalBasis_empty : IsTopologicalBasis (∅ : Set (Set α)) ↔ IsEmpty α where
+@[simp] lemma isTopologicalBasis_empty : IsTopologicalBasis (∅ : Set (Set X)) ↔ IsEmpty X where
   mp h := by simpa using h.sUnion_eq.symm
   mpr h := ⟨by simp, by simp [Set.univ_eq_empty_iff.2], Subsingleton.elim ..⟩
 
 @[simp]
-lemma isTopologicalBasis_singleton_empty : IsTopologicalBasis {(∅ : Set α)} ↔ IsEmpty α where
+lemma isTopologicalBasis_singleton_empty : IsTopologicalBasis {(∅ : Set X)} ↔ IsEmpty X where
   mp h := by simpa using h.sdiff_empty
   mpr h := ⟨by simp, by simp [Set.univ_eq_empty_iff.2], Subsingleton.elim ..⟩
 
 /-- For a topological basis `B`, the finite unions of sets in `B` also form a topological basis. -/
 lemma IsTopologicalBasis.finite_sUnion (hB : IsTopologicalBasis B) :
-    IsTopologicalBasis (sUnion '' {f : Set (Set α) | f.Finite ∧ f ⊆ B}) := by
+    IsTopologicalBasis (sUnion '' {f : Set (Set X) | f.Finite ∧ f ⊆ B}) := by
   refine hB.of_isOpen_of_subset ?_ (fun u hu ↦ ⟨{u}, by simpa⟩)
   rintro - ⟨f, ⟨hf1, hf2⟩, rfl⟩
   exact isOpen_sUnion fun u hu ↦ hB.isOpen (hf2 hu)
 
-variable (α)
+variable (X)
 
 /--
 A separable space is one with a countable dense subset, available through
-`TopologicalSpace.exists_countable_dense`. If `α` is also known to be nonempty, then
-`TopologicalSpace.denseSeq` provides a sequence `ℕ → α` with dense range, see
+`TopologicalSpace.exists_countable_dense`. If `X` is also known to be nonempty, then
+`TopologicalSpace.denseSeq` provides a sequence `ℕ → X` with dense range, see
 `TopologicalSpace.denseRange_denseSeq`.
 
-If `α` is a uniform space with countably generated uniformity filter (e.g., an `EMetricSpace`), then
-this condition is equivalent to `SecondCountableTopology α`. In this case the
+If `X` is a uniform space with countably generated uniformity filter (e.g., an `EMetricSpace`), then
+this condition is equivalent to `SecondCountableTopology X`. In this case the
 latter should be used as a typeclass argument in theorems because Lean can automatically deduce
 `TopologicalSpace.SeparableSpace` from `SecondCountableTopology` using
 `TopologicalSpace.SecondCountableTopology.to_separableSpace`, but deducing
@@ -347,14 +347,14 @@ latter should be used as a typeclass argument in theorems because Lean can autom
 -/
 @[mk_iff] class SeparableSpace : Prop where
   /-- There exists a countable dense set. -/
-  exists_countable_dense : ∃ s : Set α, s.Countable ∧ Dense s
+  exists_countable_dense : ∃ s : Set X, s.Countable ∧ Dense s
 
-theorem exists_countable_dense [SeparableSpace α] : ∃ s : Set α, s.Countable ∧ Dense s :=
+theorem exists_countable_dense [SeparableSpace X] : ∃ s : Set X, s.Countable ∧ Dense s :=
   SeparableSpace.exists_countable_dense
 
-variable {α} in
-theorem exists_countable_dense_subset (s : Set α) [SeparableSpace s] :
-    ∃ t : Set α, t.Countable ∧ t ⊆ s ∧ s ⊆ closure t := by
+variable {X} in
+theorem exists_countable_dense_subset (s : Set X) [SeparableSpace s] :
+    ∃ t : Set X, t.Countable ∧ t ⊆ s ∧ s ⊆ closure t := by
   obtain ⟨t, ct, dt⟩ := exists_countable_dense s
   exact ⟨Subtype.val '' t, ct.image _, by simp, fun x hx ↦ closure_subtype.1 (dt ⟨x, hx⟩)⟩
 
@@ -363,57 +363,57 @@ A nonempty separable space admits a sequence with dense range. Instead of runnin
 conclusion of this lemma, you might want to use `TopologicalSpace.denseSeq` and
 `TopologicalSpace.denseRange_denseSeq`.
 
-If `α` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
-separability of `α`.
+If `X` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
+separability of `X`.
 -/
-theorem exists_dense_seq [SeparableSpace α] [Nonempty α] : ∃ u : ℕ → α, DenseRange u := by
-  obtain ⟨s : Set α, hs, s_dense⟩ := exists_countable_dense α
+theorem exists_dense_seq [SeparableSpace X] [Nonempty X] : ∃ u : ℕ → X, DenseRange u := by
+  obtain ⟨s : Set X, hs, s_dense⟩ := exists_countable_dense X
   obtain ⟨u, hu⟩ := Set.countable_iff_exists_subset_range.mp hs
   exact ⟨u, s_dense.mono hu⟩
 
 /--
 A dense sequence in a non-empty separable topological space.
 
-If `α` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
-separability of `α`.
+If `X` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
+separability of `X`.
 -/
-def denseSeq [SeparableSpace α] [Nonempty α] : ℕ → α :=
-  Classical.choose (exists_dense_seq α)
+def denseSeq [SeparableSpace X] [Nonempty X] : ℕ → X :=
+  Classical.choose (exists_dense_seq X)
 
-/-- The sequence `TopologicalSpace.denseSeq α` has dense range. -/
+/-- The sequence `TopologicalSpace.denseSeq X` has dense range. -/
 @[simp]
-theorem denseRange_denseSeq [SeparableSpace α] [Nonempty α] : DenseRange (denseSeq α) :=
-  Classical.choose_spec (exists_dense_seq α)
+theorem denseRange_denseSeq [SeparableSpace X] [Nonempty X] : DenseRange (denseSeq X) :=
+  Classical.choose_spec (exists_dense_seq X)
 
-variable {α}
+variable {X}
 
-instance (priority := 100) Countable.to_separableSpace [Countable α] : SeparableSpace α where
+instance (priority := 100) Countable.to_separableSpace [Countable X] : SeparableSpace X where
   exists_countable_dense := ⟨Set.univ, Set.countable_univ, dense_univ⟩
 
 /-- If `f` has a dense range and its domain is countable, then its codomain is a separable space.
 See also `DenseRange.separableSpace`. -/
-theorem SeparableSpace.of_denseRange {ι : Sort _} [Countable ι] (u : ι → α) (hu : DenseRange u) :
-    SeparableSpace α :=
+theorem SeparableSpace.of_denseRange {ι : Sort _} [Countable ι] (u : ι → X) (hu : DenseRange u) :
+    SeparableSpace X :=
   ⟨⟨range u, countable_range u, hu⟩⟩
 
 alias _root_.DenseRange.separableSpace' := SeparableSpace.of_denseRange
 
-/-- If `α` is a separable space and `f : α → β` is a continuous map with dense range, then `β` is
+/-- If `X` is a separable space and `f : X → Y` is a continuous map with dense range, then `Y` is
 a separable space as well. E.g., the completion of a separable uniform space is separable. -/
-protected theorem _root_.DenseRange.separableSpace [SeparableSpace α] [TopologicalSpace β]
-    {f : α → β} (h : DenseRange f) (h' : Continuous f) : SeparableSpace β :=
-  let ⟨s, s_cnt, s_dense⟩ := exists_countable_dense α
+protected theorem _root_.DenseRange.separableSpace [SeparableSpace X] [TopologicalSpace Y]
+    {f : X → Y} (h : DenseRange f) (h' : Continuous f) : SeparableSpace Y :=
+  let ⟨s, s_cnt, s_dense⟩ := exists_countable_dense X
   ⟨⟨f '' s, Countable.image s_cnt f, h.dense_image h' s_dense⟩⟩
 
-theorem _root_.Topology.IsQuotientMap.separableSpace [SeparableSpace α] [TopologicalSpace β]
-    {f : α → β} (hf : IsQuotientMap f) : SeparableSpace β :=
+theorem _root_.Topology.IsQuotientMap.separableSpace [SeparableSpace X] [TopologicalSpace Y]
+    {f : X → Y} (hf : IsQuotientMap f) : SeparableSpace Y :=
   hf.surjective.denseRange.separableSpace hf.continuous
 
-theorem _root_.IsOpenMap.separableSpace_of_isInducing [TopologicalSpace β] [SeparableSpace β]
-    {f : α → β} (h : IsOpenMap f) (h' : IsInducing f) : SeparableSpace α := by
-  cases isEmpty_or_nonempty α
+theorem _root_.IsOpenMap.separableSpace_of_isInducing [TopologicalSpace Y] [SeparableSpace Y]
+    {f : X → Y} (h : IsOpenMap f) (h' : IsInducing f) : SeparableSpace X := by
+  cases isEmpty_or_nonempty X
   · infer_instance
-  obtain ⟨s, s_cnt, s_dense⟩ := exists_countable_dense β
+  obtain ⟨s, s_cnt, s_dense⟩ := exists_countable_dense Y
   refine ⟨f.invFun '' s, s_cnt.image _, ?_⟩
   simp_rw [h'.dense_iff, mem_closure_iff]
   intro x U hU hx
@@ -422,19 +422,19 @@ theorem _root_.IsOpenMap.separableSpace_of_isInducing [TopologicalSpace β] [Sep
   refine ⟨f <| f.invFun <| f x', ?_, mem_image_of_mem _ <| mem_image_of_mem _ hx's⟩
   rwa [Function.apply_invFun_apply (f := f)]
 
-theorem _root_.IsOpenMap.separableSpace_of_injective [TopologicalSpace β] [SeparableSpace β]
-    {f : α → β} (h : IsOpenMap f) (h' : Function.Injective f) : SeparableSpace α :=
-  let ⟨s, s_cnt, s_dense⟩ := exists_countable_dense β
+theorem _root_.IsOpenMap.separableSpace_of_injective [TopologicalSpace Y] [SeparableSpace Y]
+    {f : X → Y} (h : IsOpenMap f) (h' : Function.Injective f) : SeparableSpace X :=
+  let ⟨s, s_cnt, s_dense⟩ := exists_countable_dense Y
   ⟨f ⁻¹' s, s_cnt.preimage h', s_dense.preimage h⟩
 
-theorem _root_.Topology.IsOpenEmbedding.separableSpace [TopologicalSpace β] [SeparableSpace β]
-    {f : α → β} (h : IsOpenEmbedding f) : SeparableSpace α :=
+theorem _root_.Topology.IsOpenEmbedding.separableSpace [TopologicalSpace Y] [SeparableSpace Y]
+    {f : X → Y} (h : IsOpenEmbedding f) : SeparableSpace X :=
   h.isOpenMap.separableSpace_of_injective h.injective
 
 /-- The product of two separable spaces is a separable space. -/
-instance [TopologicalSpace β] [SeparableSpace α] [SeparableSpace β] : SeparableSpace (α × β) := by
-  rcases exists_countable_dense α with ⟨s, hsc, hsd⟩
-  rcases exists_countable_dense β with ⟨t, htc, htd⟩
+instance [TopologicalSpace Y] [SeparableSpace X] [SeparableSpace Y] : SeparableSpace (X × Y) := by
+  rcases exists_countable_dense X with ⟨s, hsc, hsd⟩
+  rcases exists_countable_dense Y with ⟨t, htc, htd⟩
   exact ⟨⟨s ×ˢ t, hsc.prod htc, hsd.prod htd⟩⟩
 
 /-- The product of a countable family of separable spaces is a separable space. -/
@@ -456,34 +456,34 @@ instance {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i,
     simp only [f, dite_eq_left hi]
     exact hyu ⟨i, _⟩
 
-instance [SeparableSpace α] {r : α → α → Prop} : SeparableSpace (Quot r) :=
+instance [SeparableSpace X] {r : X → X → Prop} : SeparableSpace (Quot r) :=
   isQuotientMap_quot_mk.separableSpace
 
-instance [SeparableSpace α] {s : Setoid α} : SeparableSpace (Quotient s) :=
+instance [SeparableSpace X] {s : Setoid X} : SeparableSpace (Quotient s) :=
   isQuotientMap_quot_mk.separableSpace
 
-instance [TopologicalSpace β] [SeparableSpace α] [SeparableSpace β] : SeparableSpace (α ⊕ β) := by
-  obtain ⟨s, hsc, hsd⟩ := exists_countable_dense α
-  obtain ⟨t, htc, htd⟩ := exists_countable_dense β
+instance [TopologicalSpace Y] [SeparableSpace X] [SeparableSpace Y] : SeparableSpace (X ⊕ Y) := by
+  obtain ⟨s, hsc, hsd⟩ := exists_countable_dense X
+  obtain ⟨t, htc, htd⟩ := exists_countable_dense Y
   refine ⟨Sum.inl '' s ∪ Sum.inr '' t, (hsc.image _).union (htc.image _), ?_⟩
   simp_rw [dense_iff_closure_eq, closure_union, IsClosedEmbedding.inl.closure_image_eq,
     hsd.closure_eq, IsClosedEmbedding.inr.closure_image_eq, htd.closure_eq, image_univ,
     range_inl_union_range_inr]
 
-theorem separableSpace_sum_iff [TopologicalSpace β] :
-    SeparableSpace (α ⊕ β) ↔ SeparableSpace α ∧ SeparableSpace β :=
-  ⟨fun _ => ⟨(IsOpenEmbedding.inl (Y := β)).separableSpace,
-    (IsOpenEmbedding.inr (X := α)).separableSpace⟩, fun ⟨_, _⟩ => inferInstance⟩
+theorem separableSpace_sum_iff [TopologicalSpace Y] :
+    SeparableSpace (X ⊕ Y) ↔ SeparableSpace X ∧ SeparableSpace Y :=
+  ⟨fun _ => ⟨(IsOpenEmbedding.inl (Y := Y)).separableSpace,
+    (IsOpenEmbedding.inr (X := X)).separableSpace⟩, fun ⟨_, _⟩ => inferInstance⟩
 
 /-- A topological space with discrete topology is separable iff it is countable. -/
-theorem separableSpace_iff_countable [DiscreteTopology α] : SeparableSpace α ↔ Countable α := by
+theorem separableSpace_iff_countable [DiscreteTopology X] : SeparableSpace X ↔ Countable X := by
   simp [separableSpace_iff, countable_univ_iff]
 
 /-- In a separable space, a family of nonempty disjoint open sets is countable. -/
-theorem _root_.Pairwise.countable_of_isOpen_disjoint [SeparableSpace α] {ι : Type*}
-    {s : ι → Set α} (hd : Pairwise (Disjoint on s)) (ho : ∀ i, IsOpen (s i))
+theorem _root_.Pairwise.countable_of_isOpen_disjoint [SeparableSpace X] {ι : Type*}
+    {s : ι → Set X} (hd : Pairwise (Disjoint on s)) (ho : ∀ i, IsOpen (s i))
     (hne : ∀ i, (s i).Nonempty) : Countable ι := by
-  rcases exists_countable_dense α with ⟨u, u_countable, u_dense⟩
+  rcases exists_countable_dense X with ⟨u, u_countable, u_dense⟩
   choose f hfu hfs using fun i ↦ u_dense.exists_mem_open (ho i) (hne i)
   have f_inj : Injective f := fun i j hij ↦
     hd.eq <| not_disjoint_iff.2 ⟨f i, hfs i, hij.symm ▸ hfs j⟩
@@ -491,14 +491,14 @@ theorem _root_.Pairwise.countable_of_isOpen_disjoint [SeparableSpace α] {ι : T
   exact (f_inj.codRestrict hfu).countable
 
 /-- In a separable space, a family of nonempty disjoint open sets is countable. -/
-theorem _root_.Set.PairwiseDisjoint.countable_of_isOpen [SeparableSpace α] {ι : Type*}
-    {s : ι → Set α} {a : Set ι} (h : a.PairwiseDisjoint s) (ho : ∀ i ∈ a, IsOpen (s i))
+theorem _root_.Set.PairwiseDisjoint.countable_of_isOpen [SeparableSpace X] {ι : Type*}
+    {s : ι → Set X} {a : Set ι} (h : a.PairwiseDisjoint s) (ho : ∀ i ∈ a, IsOpen (s i))
     (hne : ∀ i ∈ a, (s i).Nonempty) : a.Countable :=
   (h.subtype _ _).countable_of_isOpen_disjoint (Subtype.forall.2 ho) (Subtype.forall.2 hne)
 
 /-- In a separable space, a family of disjoint sets with nonempty interiors is countable. -/
-theorem _root_.Set.PairwiseDisjoint.countable_of_nonempty_interior [SeparableSpace α] {ι : Type*}
-    {s : ι → Set α} {a : Set ι} (h : a.PairwiseDisjoint s)
+theorem _root_.Set.PairwiseDisjoint.countable_of_nonempty_interior [SeparableSpace X] {ι : Type*}
+    {s : ι → Set X} {a : Set ι} (h : a.PairwiseDisjoint s)
     (ha : ∀ i ∈ a, (interior (s i)).Nonempty) : a.Countable :=
   (h.mono fun _ => interior_subset).countable_of_isOpen (fun _ _ => isOpen_interior) ha
 
@@ -507,29 +507,29 @@ set `c`. Beware that this definition does not require that `c` is contained in `
 latter, use `TopologicalSpace.SeparableSpace s` or
 `TopologicalSpace.IsSeparable (univ : Set s)`). In metric spaces, the two definitions are
 equivalent, see `TopologicalSpace.IsSeparable.separableSpace`. -/
-def IsSeparable (s : Set α) :=
-  ∃ c : Set α, c.Countable ∧ s ⊆ closure c
+def IsSeparable (s : Set X) :=
+  ∃ c : Set X, c.Countable ∧ s ⊆ closure c
 
-theorem IsSeparable.mono {s u : Set α} (hs : IsSeparable s) (hu : u ⊆ s) : IsSeparable u := by
+theorem IsSeparable.mono {s u : Set X} (hs : IsSeparable s) (hu : u ⊆ s) : IsSeparable u := by
   rcases hs with ⟨c, c_count, hs⟩
   exact ⟨c, c_count, hu.trans hs⟩
 
-theorem IsSeparable.iUnion {ι : Sort*} [Countable ι] {s : ι → Set α}
+theorem IsSeparable.iUnion {ι : Sort*} [Countable ι] {s : ι → Set X}
     (hs : ∀ i, IsSeparable (s i)) : IsSeparable (⋃ i, s i) := by
   choose c hc h'c using hs
   refine ⟨⋃ i, c i, countable_iUnion hc, iUnion_subset_iff.2 fun i => ?_⟩
   exact (h'c i).trans (closure_mono (subset_iUnion _ i))
 
 @[simp]
-theorem isSeparable_iUnion {ι : Sort*} [Countable ι] {s : ι → Set α} :
+theorem isSeparable_iUnion {ι : Sort*} [Countable ι] {s : ι → Set X} :
     IsSeparable (⋃ i, s i) ↔ ∀ i, IsSeparable (s i) :=
   ⟨fun h i ↦ h.mono <| subset_iUnion s i, .iUnion⟩
 
 @[simp]
-theorem isSeparable_union {s t : Set α} : IsSeparable (s ∪ t) ↔ IsSeparable s ∧ IsSeparable t := by
+theorem isSeparable_union {s t : Set X} : IsSeparable (s ∪ t) ↔ IsSeparable s ∧ IsSeparable t := by
   simp [union_eq_iUnion, and_comm]
 
-theorem IsSeparable.union {s u : Set α} (hs : IsSeparable s) (hu : IsSeparable u) :
+theorem IsSeparable.union {s u : Set X} (hs : IsSeparable s) (hu : IsSeparable u) :
     IsSeparable (s ∪ u) :=
   isSeparable_union.2 ⟨hs, hu⟩
 
@@ -539,10 +539,10 @@ theorem isSeparable_closure : IsSeparable (closure s) ↔ IsSeparable s := by
 
 protected alias ⟨_, IsSeparable.closure⟩ := isSeparable_closure
 
-theorem _root_.Set.Countable.isSeparable {s : Set α} (hs : s.Countable) : IsSeparable s :=
+theorem _root_.Set.Countable.isSeparable {s : Set X} (hs : s.Countable) : IsSeparable s :=
   ⟨s, hs, subset_closure⟩
 
-theorem _root_.Set.Finite.isSeparable {s : Set α} (hs : s.Finite) : IsSeparable s :=
+theorem _root_.Set.Finite.isSeparable {s : Set X} (hs : s.Finite) : IsSeparable s :=
   hs.countable.isSeparable
 
 theorem IsSeparable.univ_pi {ι : Type*} [Countable ι] {X : ι → Type*} {s : ∀ i, Set (X i)}
@@ -567,13 +567,13 @@ theorem IsSeparable.univ_pi {ι : Type*} [Countable ι] {X : ι → Type*} {s : 
     intro i hi
     exact mem_closure_iff.1 (hc i <| hf _ trivial) _ (huo i hi).1 (huo i hi).2
 
-lemma isSeparable_pi {ι : Type*} [Countable ι] {α : ι → Type*} {s : ∀ i, Set (α i)}
-    [∀ i, TopologicalSpace (α i)] (h : ∀ i, IsSeparable (s i)) :
-    IsSeparable {f : ∀ i, α i | ∀ i, f i ∈ s i} := by
+lemma isSeparable_pi {ι : Type*} [Countable ι] {X : ι → Type*} {s : ∀ i, Set (X i)}
+    [∀ i, TopologicalSpace (X i)] (h : ∀ i, IsSeparable (s i)) :
+    IsSeparable {f : ∀ i, X i | ∀ i, f i ∈ s i} := by
   simpa only [← mem_univ_pi] using! IsSeparable.univ_pi h
 
-lemma IsSeparable.prod {β : Type*} [TopologicalSpace β]
-    {s : Set α} {t : Set β} (hs : IsSeparable s) (ht : IsSeparable t) :
+lemma IsSeparable.prod {Y : Type*} [TopologicalSpace Y]
+    {s : Set X} {t : Set Y} (hs : IsSeparable s) (ht : IsSeparable t) :
     IsSeparable (s ×ˢ t) := by
   rcases hs with ⟨cs, cs_count, hcs⟩
   rcases ht with ⟨ct, ct_count, hct⟩
@@ -581,29 +581,29 @@ lemma IsSeparable.prod {β : Type*} [TopologicalSpace β]
   rw [closure_prod_eq]
   gcongr
 
-theorem IsSeparable.image {β : Type*} [TopologicalSpace β] {s : Set α} (hs : IsSeparable s)
-    {f : α → β} (hf : Continuous f) : IsSeparable (f '' s) := by
+theorem IsSeparable.image {Y : Type*} [TopologicalSpace Y] {s : Set X} (hs : IsSeparable s)
+    {f : X → Y} (hf : Continuous f) : IsSeparable (f '' s) := by
   rcases hs with ⟨c, c_count, hc⟩
   refine ⟨f '' c, c_count.image _, ?_⟩
   rw [image_subset_iff]
   exact hc.trans (closure_subset_preimage_closure_image hf)
 
 theorem _root_.Dense.isSeparable_iff (hs : Dense s) :
-    IsSeparable s ↔ SeparableSpace α := by
+    IsSeparable s ↔ SeparableSpace X := by
   simp_rw [IsSeparable, separableSpace_iff, dense_iff_closure_eq, ← univ_subset_iff,
     ← hs.closure_eq, isClosed_closure.closure_subset_iff]
 
-theorem isSeparable_univ_iff : IsSeparable (univ : Set α) ↔ SeparableSpace α :=
+theorem isSeparable_univ_iff : IsSeparable (univ : Set X) ↔ SeparableSpace X :=
   dense_univ.isSeparable_iff
 
-theorem isSeparable_range [TopologicalSpace β] [SeparableSpace α] {f : α → β} (hf : Continuous f) :
+theorem isSeparable_range [TopologicalSpace Y] [SeparableSpace X] {f : X → Y} (hf : Continuous f) :
     IsSeparable (range f) :=
   image_univ (f := f) ▸ (isSeparable_univ_iff.2 ‹_›).image hf
 
-theorem IsSeparable.of_subtype (s : Set α) [SeparableSpace s] : IsSeparable s := by
+theorem IsSeparable.of_subtype (s : Set X) [SeparableSpace s] : IsSeparable s := by
   simpa using isSeparable_range (continuous_subtypeVal (p := (· ∈ s)))
 
-theorem IsSeparable.of_separableSpace [h : SeparableSpace α] (s : Set α) : IsSeparable s :=
+theorem IsSeparable.of_separableSpace [h : SeparableSpace X] (s : Set X) : IsSeparable s :=
   IsSeparable.mono (isSeparable_univ_iff.2 h) (subset_univ _)
 
 end TopologicalSpace
@@ -646,14 +646,14 @@ theorem isTopologicalBasis_pi {ι : Type*} {X : ι → Type*} [∀ i, Topologica
       (∀ i, i ∈ F → U i ∈ T i) ∧ S = (F : Set ι).pi U } := by
   simpa only [Set.pi_def] using! IsTopologicalBasis.iInf_induced cond eval
 
-theorem isTopologicalBasis_singletons (α : Type*) [TopologicalSpace α] [DiscreteTopology α] :
-    IsTopologicalBasis { s | ∃ x : α, (s : Set α) = {x} } :=
+theorem isTopologicalBasis_singletons (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
+    IsTopologicalBasis { s | ∃ x : X, (s : Set X) = {x} } :=
   isTopologicalBasis_of_isOpen_of_nhds (fun _ _ => isOpen_discrete _) fun x _ hx _ =>
     ⟨{x}, ⟨x, rfl⟩, mem_singleton x, singleton_subset_iff.2 hx⟩
 
 theorem isTopologicalBasis_subtype
-    {α : Type*} [TopologicalSpace α] {B : Set (Set α)}
-    (h : TopologicalSpace.IsTopologicalBasis B) (p : α → Prop) :
+    {X : Type*} [TopologicalSpace X] {B : Set (Set X)}
+    (h : TopologicalSpace.IsTopologicalBasis B) (p : X → Prop) :
     IsTopologicalBasis (Set.preimage (Subtype.val (p := p)) '' B) :=
   IsInducing.subtypeVal.isTopologicalBasis h
 
@@ -674,107 +674,107 @@ lemma isOpenMap_eval (i : ι) : IsOpenMap (Function.eval i : (∀ i, X i) → X 
 
 end
 
-theorem Dense.exists_countable_dense_subset {α : Type*} [TopologicalSpace α] {s : Set α}
+theorem Dense.exists_countable_dense_subset {X : Type*} [TopologicalSpace X] {s : Set X}
     [SeparableSpace s] (hs : Dense s) : ∃ t ⊆ s, t.Countable ∧ Dense t :=
   let ⟨t, htc, htd⟩ := exists_countable_dense s
   ⟨(↑) '' t, Subtype.coe_image_subset s t, htc.image Subtype.val,
     hs.denseRange_subtypeVal.dense_image continuous_subtypeVal htd⟩
 
-/-- Let `s` be a dense set in a topological space `α` with partial order structure. If `s` is a
-separable space (e.g., if `α` has a second countable topology), then there exists a countable
-dense subset `t ⊆ s` such that `t` contains bottom/top element of `α` when they exist and belong
+/-- Let `s` be a dense set in a topological space `X` with partial order structure. If `s` is a
+separable space (e.g., if `X` has a second countable topology), then there exists a countable
+dense subset `t ⊆ s` such that `t` contains bottom/top element of `X` when they exist and belong
 to `s`. For a dense subset containing neither bot nor top elements, see
 `Dense.exists_countable_dense_subset_no_bot_top`. -/
-theorem Dense.exists_countable_dense_subset_bot_top {α : Type*} [TopologicalSpace α]
-    [PartialOrder α] {s : Set α} [SeparableSpace s] (hs : Dense s) :
+theorem Dense.exists_countable_dense_subset_bot_top {X : Type*} [TopologicalSpace X]
+    [PartialOrder X] {s : Set X} [SeparableSpace s] (hs : Dense s) :
     ∃ t ⊆ s, t.Countable ∧ Dense t ∧ (∀ x, IsBot x → x ∈ s → x ∈ t) ∧
       ∀ x, IsTop x → x ∈ s → x ∈ t := by
   rcases hs.exists_countable_dense_subset with ⟨t, hts, htc, htd⟩
   refine ⟨(t ∪ ({ x | IsBot x } ∪ { x | IsTop x })) ∩ s, ?_, ?_, ?_, ?_, ?_⟩
   exacts [inter_subset_right,
-    (htc.union ((countable_isBot α).union (countable_isTop α))).mono inter_subset_left,
+    (htc.union ((countable_isBot X).union (countable_isTop X))).mono inter_subset_left,
     htd.mono (subset_inter subset_union_left hts), fun x hx hxs => ⟨Or.inr <| Or.inl hx, hxs⟩,
     fun x hx hxs => ⟨Or.inr <| Or.inr hx, hxs⟩]
 
-instance separableSpace_univ {α : Type*} [TopologicalSpace α] [SeparableSpace α] :
-    SeparableSpace (univ : Set α) :=
-  (Equiv.Set.univ α).symm.surjective.denseRange.separableSpace (continuous_id.subtype_mk _)
+instance separableSpace_univ {X : Type*} [TopologicalSpace X] [SeparableSpace X] :
+    SeparableSpace (univ : Set X) :=
+  (Equiv.Set.univ X).symm.surjective.denseRange.separableSpace (continuous_id.subtype_mk _)
 
-/-- If `α` is a separable topological space with a partial order, then there exists a countable
-dense set `s : Set α` that contains those of both bottom and top elements of `α` that actually
+/-- If `X` is a separable topological space with a partial order, then there exists a countable
+dense set `s : Set X` that contains those of both bottom and top elements of `X` that actually
 exist. For a dense set containing neither bot nor top elements, see
 `exists_countable_dense_no_bot_top`. -/
-theorem exists_countable_dense_bot_top (α : Type*) [TopologicalSpace α] [SeparableSpace α]
-    [PartialOrder α] :
-    ∃ s : Set α, s.Countable ∧ Dense s ∧ (∀ x, IsBot x → x ∈ s) ∧ ∀ x, IsTop x → x ∈ s := by
+theorem exists_countable_dense_bot_top (X : Type*) [TopologicalSpace X] [SeparableSpace X]
+    [PartialOrder X] :
+    ∃ s : Set X, s.Countable ∧ Dense s ∧ (∀ x, IsBot x → x ∈ s) ∧ ∀ x, IsTop x → x ∈ s := by
   simpa using dense_univ.exists_countable_dense_subset_bot_top
 
 namespace TopologicalSpace
 
 universe u
 
-variable (α : Type u) [t : TopologicalSpace α]
+variable (X : Type u) [t : TopologicalSpace X]
 
 /-- A first-countable space is one in which every point has a
   countable neighborhood basis. -/
 class _root_.FirstCountableTopology : Prop where
   /-- The filter `𝓝 a` is countably generated for all points `a`. -/
-  nhds_generated_countable : ∀ a : α, (𝓝 a).IsCountablyGenerated
+  nhds_generated_countable : ∀ a : X, (𝓝 a).IsCountablyGenerated
 
 attribute [instance] FirstCountableTopology.nhds_generated_countable
 
-/-- If `β` is a first-countable space, then its induced topology via `f` on `α` is also
+/-- If `X` is a first-countable space, then its induced topology via `f` on `α` is also
 first-countable. -/
-theorem firstCountableTopology_induced (α β : Type*) [t : TopologicalSpace β]
-    [FirstCountableTopology β] (f : α → β) : @FirstCountableTopology α (t.induced f) :=
+theorem firstCountableTopology_induced (α X : Type*) [t : TopologicalSpace X]
+    [FirstCountableTopology X] (f : α → X) : @FirstCountableTopology α (t.induced f) :=
   let _ := t.induced f
   ⟨fun x ↦ nhds_induced f x ▸ inferInstance⟩
 
-variable {α}
+variable {X}
 
-instance Subtype.firstCountableTopology (s : Set α) [FirstCountableTopology α] :
+instance Subtype.firstCountableTopology (s : Set X) [FirstCountableTopology X] :
     FirstCountableTopology s :=
-  firstCountableTopology_induced s α (↑)
+  firstCountableTopology_induced s X (↑)
 
-protected theorem _root_.Topology.IsInducing.firstCountableTopology {β : Type*}
-    [TopologicalSpace β] [FirstCountableTopology β] {f : α → β} (hf : IsInducing f) :
-    FirstCountableTopology α := by
+protected theorem _root_.Topology.IsInducing.firstCountableTopology {Y : Type*}
+    [TopologicalSpace Y] [FirstCountableTopology Y] {f : X → Y} (hf : IsInducing f) :
+    FirstCountableTopology X := by
   rw [hf.eq_induced]
-  exact firstCountableTopology_induced α β f
+  exact firstCountableTopology_induced X Y f
 
-protected theorem _root_.Topology.IsEmbedding.firstCountableTopology {β : Type*}
-    [TopologicalSpace β] [FirstCountableTopology β] {f : α → β} (hf : IsEmbedding f) :
-    FirstCountableTopology α :=
+protected theorem _root_.Topology.IsEmbedding.firstCountableTopology {Y : Type*}
+    [TopologicalSpace Y] [FirstCountableTopology Y] {f : X → Y} (hf : IsEmbedding f) :
+    FirstCountableTopology X :=
   hf.toIsInducing.firstCountableTopology
 
 section FirstCountableTopology
 
-variable [FirstCountableTopology α] {x : α}
+variable [FirstCountableTopology X] {x : X}
 
 /-- In a first-countable space, a cluster point `x` of a countably generated filter is the limit of
 some sequence. -/
-theorem _root_.ClusterPt.exists_seq_tendsto {f : Filter α} [IsCountablyGenerated f]
+theorem _root_.ClusterPt.exists_seq_tendsto {f : Filter X} [IsCountablyGenerated f]
     (hx : ClusterPt x f) :
-    ∃ ψ : ℕ → α, Tendsto ψ atTop (𝓝 x) ∧ Tendsto ψ atTop f := by
+    ∃ ψ : ℕ → X, Tendsto ψ atTop (𝓝 x) ∧ Tendsto ψ atTop f := by
   unfold ClusterPt at hx
   obtain ⟨g, hg⟩ := Filter.exists_seq_tendsto (𝓝 x ⊓ f)
   exact ⟨g, (tendsto_inf.1 hg).1, (tendsto_inf.1 hg).2⟩
 
 theorem _root_.MapClusterPt.exists_seq_tendsto {ι : Type*} {f : Filter ι} [IsCountablyGenerated f]
-    {x : α} {u : ι → α} (hx : MapClusterPt x f u) :
+    {x : X} {u : ι → X} (hx : MapClusterPt x f u) :
     ∃ ψ : ℕ → ι, Tendsto (u ∘ ψ) atTop (𝓝 x) ∧ Tendsto ψ atTop f := by
   grind [exists_seq_comp_tendsto hx]
 
 /-- In a first-countable space, a cluster point `x` of a sequence
 is the limit of some subsequence. -/
-theorem _root_.MapClusterPt.tendsto_subseq {u : ℕ → α} (hx : MapClusterPt x atTop u) :
+theorem _root_.MapClusterPt.tendsto_subseq {u : ℕ → X} (hx : MapClusterPt x atTop u) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ Tendsto (u ∘ ψ) atTop (𝓝 x) :=
   subseq_tendsto_of_neBot hx
 
 end FirstCountableTopology
 
-instance {β} [TopologicalSpace β] [FirstCountableTopology α] [FirstCountableTopology β] :
-    FirstCountableTopology (α × β) :=
+instance {β} [TopologicalSpace β] [FirstCountableTopology X] [FirstCountableTopology β] :
+    FirstCountableTopology (X × β) :=
   ⟨fun ⟨x, y⟩ => by rw [nhds_prod_eq]; infer_instance⟩
 
 section Pi
@@ -785,91 +785,91 @@ instance {ι : Type*} {X : ι → Type*} [Countable ι] [∀ i, TopologicalSpace
 
 end Pi
 
-instance isCountablyGenerated_nhdsWithin (x : α) [IsCountablyGenerated (𝓝 x)] (s : Set α) :
+instance isCountablyGenerated_nhdsWithin (x : X) [IsCountablyGenerated (𝓝 x)] (s : Set X) :
     IsCountablyGenerated (𝓝[s] x) :=
   Inf.isCountablyGenerated _ _
 
-variable (α) in
+variable (X) in
 /-- A second-countable space is one with a countable basis. -/
 class _root_.SecondCountableTopology : Prop where
   /-- There exists a countable set of sets that generates the topology. -/
-  is_open_generated_countable : ∃ b : Set (Set α), b.Countable ∧ t = TopologicalSpace.generateFrom b
+  is_open_generated_countable : ∃ b : Set (Set X), b.Countable ∧ t = TopologicalSpace.generateFrom b
 
-protected theorem IsTopologicalBasis.secondCountableTopology {b : Set (Set α)}
-    (hb : IsTopologicalBasis b) (hc : b.Countable) : SecondCountableTopology α :=
+protected theorem IsTopologicalBasis.secondCountableTopology {b : Set (Set X)}
+    (hb : IsTopologicalBasis b) (hc : b.Countable) : SecondCountableTopology X :=
   ⟨⟨b, hc, hb.eq_generateFrom⟩⟩
 
-lemma SecondCountableTopology.mk' {α} {b : Set (Set α)} (hc : b.Countable) :
-    @SecondCountableTopology α (generateFrom b) :=
-  @SecondCountableTopology.mk α (generateFrom b) ⟨b, hc, rfl⟩
+lemma SecondCountableTopology.mk' {X} {b : Set (Set X)} (hc : b.Countable) :
+    @SecondCountableTopology X (generateFrom b) :=
+  @SecondCountableTopology.mk X (generateFrom b) ⟨b, hc, rfl⟩
 
-instance _root_.Finite.toSecondCountableTopology [Finite α] : SecondCountableTopology α where
+instance _root_.Finite.toSecondCountableTopology [Finite X] : SecondCountableTopology X where
   is_open_generated_countable :=
     ⟨_, {U | IsOpen U}.to_countable, TopologicalSpace.isTopologicalBasis_opens.eq_generateFrom⟩
 
-variable (α)
+variable (X)
 
-theorem exists_countable_basis [SecondCountableTopology α] :
-    ∃ b : Set (Set α), b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b := by
-  obtain ⟨b, hb₁, hb₂⟩ := @SecondCountableTopology.is_open_generated_countable α _ _
+theorem exists_countable_basis [SecondCountableTopology X] :
+    ∃ b : Set (Set X), b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b := by
+  obtain ⟨b, hb₁, hb₂⟩ := @SecondCountableTopology.is_open_generated_countable X _ _
   refine ⟨_, ?_, notMem_sdiff_of_mem ?_, (isTopologicalBasis_of_subbasis hb₂).sdiff_empty⟩
   exacts [((countable_ofPred_finite_subset hb₁).image _).mono sdiff_subset, rfl]
 
-theorem exists_seq_basis [SecondCountableTopology α] :
-    ∃ b : ℕ → Set α, IsTopologicalBasis (range b) := by
-  obtain ⟨t, ht⟩ := TopologicalSpace.exists_countable_basis α
+theorem exists_seq_basis [SecondCountableTopology X] :
+    ∃ b : ℕ → Set X, IsTopologicalBasis (range b) := by
+  obtain ⟨t, ht⟩ := TopologicalSpace.exists_countable_basis X
   by_cases! hn : t.Nonempty
   · obtain ⟨b, rfl⟩ := ht.1.exists_eq_range hn
     exact ⟨b, ht.2.2⟩
   · exact ⟨fun n => ∅, by simp_all⟩
 
-/-- A countable topological basis of `α`. -/
-def countableBasis [SecondCountableTopology α] : Set (Set α) :=
-  (exists_countable_basis α).choose
+/-- A countable topological basis of `X`. -/
+def countableBasis [SecondCountableTopology X] : Set (Set X) :=
+  (exists_countable_basis X).choose
 
-theorem countable_countableBasis [SecondCountableTopology α] : (countableBasis α).Countable :=
-  (exists_countable_basis α).choose_spec.1
+theorem countable_countableBasis [SecondCountableTopology X] : (countableBasis X).Countable :=
+  (exists_countable_basis X).choose_spec.1
 
-instance encodableCountableBasis [SecondCountableTopology α] : Encodable (countableBasis α) :=
-  (countable_countableBasis α).toEncodable
+instance encodableCountableBasis [SecondCountableTopology X] : Encodable (countableBasis X) :=
+  (countable_countableBasis X).toEncodable
 
-theorem empty_notMem_countableBasis [SecondCountableTopology α] : ∅ ∉ countableBasis α :=
-  (exists_countable_basis α).choose_spec.2.1
+theorem empty_notMem_countableBasis [SecondCountableTopology X] : ∅ ∉ countableBasis X :=
+  (exists_countable_basis X).choose_spec.2.1
 
-theorem isBasis_countableBasis [SecondCountableTopology α] :
-    IsTopologicalBasis (countableBasis α) :=
-  (exists_countable_basis α).choose_spec.2.2
+theorem isBasis_countableBasis [SecondCountableTopology X] :
+    IsTopologicalBasis (countableBasis X) :=
+  (exists_countable_basis X).choose_spec.2.2
 
-theorem eq_generateFrom_countableBasis [SecondCountableTopology α] :
-    ‹TopologicalSpace α› = generateFrom (countableBasis α) :=
-  (isBasis_countableBasis α).eq_generateFrom
+theorem eq_generateFrom_countableBasis [SecondCountableTopology X] :
+    ‹TopologicalSpace X› = generateFrom (countableBasis X) :=
+  (isBasis_countableBasis X).eq_generateFrom
 
-variable {α}
+variable {X}
 
-theorem isOpen_of_mem_countableBasis [SecondCountableTopology α] {s : Set α}
-    (hs : s ∈ countableBasis α) : IsOpen s :=
-  (isBasis_countableBasis α).isOpen hs
+theorem isOpen_of_mem_countableBasis [SecondCountableTopology X] {s : Set X}
+    (hs : s ∈ countableBasis X) : IsOpen s :=
+  (isBasis_countableBasis X).isOpen hs
 
-theorem nonempty_of_mem_countableBasis [SecondCountableTopology α] {s : Set α}
-    (hs : s ∈ countableBasis α) : s.Nonempty :=
-  ne_empty_iff_nonempty.1 <| ne_of_mem_of_not_mem hs <| empty_notMem_countableBasis α
+theorem nonempty_of_mem_countableBasis [SecondCountableTopology X] {s : Set X}
+    (hs : s ∈ countableBasis X) : s.Nonempty :=
+  ne_empty_iff_nonempty.1 <| ne_of_mem_of_not_mem hs <| empty_notMem_countableBasis X
 
-variable (α)
+variable (X)
 
 -- see Note [lower instance priority]
 instance (priority := 100) SecondCountableTopology.to_firstCountableTopology
-    [SecondCountableTopology α] : FirstCountableTopology α :=
+    [SecondCountableTopology X] : FirstCountableTopology X :=
   ⟨fun x => HasCountableBasis.isCountablyGenerated
-      ⟨(isBasis_countableBasis α).nhds_hasBasis,
-        (countable_countableBasis α).mono
-          (inter_subset_left (s := countableBasis α) (t := {t | x ∈ t}))⟩⟩
+      ⟨(isBasis_countableBasis X).nhds_hasBasis,
+        (countable_countableBasis X).mono
+          (inter_subset_left (s := countableBasis X) (t := {t | x ∈ t}))⟩⟩
 
 -- see Note [lower instance priority]
-instance (priority := 100) [Countable α] [FirstCountableTopology α] :
-    SecondCountableTopology α where
+instance (priority := 100) [Countable X] [FirstCountableTopology X] :
+    SecondCountableTopology X where
   is_open_generated_countable := by
     -- The countable union of the countable neighborhood bases at each point is a countable basis.
-    choose b hxb hbb using fun x : α => (nhds_basis_opens x).exists_antitone_subbasis
+    choose b hxb hbb using fun x : X => (nhds_basis_opens x).exists_antitone_subbasis
     use range b.uncurry, countable_range b.uncurry
     apply le_antisymm
     · rw [le_generateFrom_iff_subset_isOpen]
@@ -879,92 +879,92 @@ instance (priority := 100) [Countable α] [FirstCountableTopology α] :
       intro x
       rw [(hbb x).ge_iff]
       intro n _
-      refine @IsOpen.mem_nhds α (generateFrom (range b.uncurry)) x (b x n) ?_ (hxb x n).left
+      refine @IsOpen.mem_nhds X (generateFrom (range b.uncurry)) x (b x n) ?_ (hxb x n).left
       exact isOpen_generateFrom_of_mem ⟨⟨x, n⟩, rfl⟩
 
 /-- If `β` is a second-countable space, then its induced topology via
-`f` on `α` is also second-countable. -/
-theorem secondCountableTopology_induced (α β) [t : TopologicalSpace β] [SecondCountableTopology β]
-    (f : α → β) : @SecondCountableTopology α (t.induced f) := by
+`f` on `X` is also second-countable. -/
+theorem secondCountableTopology_induced (X β) [t : TopologicalSpace β] [SecondCountableTopology β]
+    (f : X → β) : @SecondCountableTopology X (t.induced f) := by
   rcases @SecondCountableTopology.is_open_generated_countable β _ _ with ⟨b, hb, eq⟩
   let := t.induced f
   refine { is_open_generated_countable := ⟨preimage f '' b, hb.image _, ?_⟩ }
   rw [eq, induced_generateFrom_eq]
 
-variable {α}
+variable {X}
 
-instance Subtype.secondCountableTopology (s : Set α) [SecondCountableTopology α] :
+instance Subtype.secondCountableTopology (s : Set X) [SecondCountableTopology X] :
     SecondCountableTopology s :=
-  secondCountableTopology_induced s α (↑)
+  secondCountableTopology_induced s X (↑)
 
-instance [SeparableSpace α] : SeparableSpace (Additive α) := ‹SeparableSpace α›
-instance [SeparableSpace α] : SeparableSpace (Multiplicative α) := ‹SeparableSpace α›
+instance [SeparableSpace X] : SeparableSpace (Additive X) := ‹SeparableSpace X›
+instance [SeparableSpace X] : SeparableSpace (Multiplicative X) := ‹SeparableSpace X›
 
-instance [SecondCountableTopology α] : SecondCountableTopology (Additive α) :=
-  ‹SecondCountableTopology α›
-instance [SecondCountableTopology α] : SecondCountableTopology (Multiplicative α) :=
-  ‹SecondCountableTopology α›
+instance [SecondCountableTopology X] : SecondCountableTopology (Additive X) :=
+  ‹SecondCountableTopology X›
+instance [SecondCountableTopology X] : SecondCountableTopology (Multiplicative X) :=
+  ‹SecondCountableTopology X›
 
-lemma secondCountableTopology_iInf {α ι} [Countable ι] {t : ι → TopologicalSpace α}
-    (ht : ∀ i, @SecondCountableTopology α (t i)) : @SecondCountableTopology α (⨅ i, t i) := by
-  rw [funext fun i => @eq_generateFrom_countableBasis α (t i) (ht i), ← generateFrom_iUnion]
+lemma secondCountableTopology_iInf {X ι} [Countable ι] {t : ι → TopologicalSpace X}
+    (ht : ∀ i, @SecondCountableTopology X (t i)) : @SecondCountableTopology X (⨅ i, t i) := by
+  rw [funext fun i => @eq_generateFrom_countableBasis X (t i) (ht i), ← generateFrom_iUnion]
   exact SecondCountableTopology.mk' <|
     countable_iUnion fun i => @countable_countableBasis _ (t i) (ht i)
 
 -- TODO: more fine grained instances for `FirstCountableTopology`, `SeparableSpace`, `T2Space`, ...
-instance {β : Type*} [TopologicalSpace β] [SecondCountableTopology α] [SecondCountableTopology β] :
-    SecondCountableTopology (α × β) :=
-  ((isBasis_countableBasis α).prod (isBasis_countableBasis β)).secondCountableTopology <|
-    (countable_countableBasis α).image2 (countable_countableBasis β) _
+instance {Y : Type*} [TopologicalSpace Y] [SecondCountableTopology X] [SecondCountableTopology Y] :
+    SecondCountableTopology (X × Y) :=
+  ((isBasis_countableBasis X).prod (isBasis_countableBasis Y)).secondCountableTopology <|
+    (countable_countableBasis X).image2 (countable_countableBasis Y) _
 
 instance {ι : Type*} {X : ι → Type*} [Countable ι] [∀ a, TopologicalSpace (X a)]
     [∀ a, SecondCountableTopology (X a)] : SecondCountableTopology (∀ a, X a) :=
   secondCountableTopology_iInf fun _ => secondCountableTopology_induced _ _ _
 
 -- see Note [lower instance priority]
-instance (priority := 100) SecondCountableTopology.to_separableSpace [SecondCountableTopology α] :
-    SeparableSpace α := by
-  choose p hp using fun s : countableBasis α => nonempty_of_mem_countableBasis s.property
-  exact ⟨⟨range p, countable_range _, (isBasis_countableBasis α).dense_iff.2 fun o ho _ =>
+instance (priority := 100) SecondCountableTopology.to_separableSpace [SecondCountableTopology X] :
+    SeparableSpace X := by
+  choose p hp using fun s : countableBasis X => nonempty_of_mem_countableBasis s.property
+  exact ⟨⟨range p, countable_range _, (isBasis_countableBasis X).dense_iff.2 fun o ho _ =>
           ⟨p ⟨o, ho⟩, hp ⟨o, _⟩, mem_range_self _⟩⟩⟩
 
 /-- A countable open cover induces a second-countable topology if all open covers
 are themselves second countable. -/
-theorem secondCountableTopology_of_countable_cover {ι} [Countable ι] {U : ι → Set α}
+theorem secondCountableTopology_of_countable_cover {ι} [Countable ι] {U : ι → Set X}
     [∀ i, SecondCountableTopology (U i)] (Uo : ∀ i, IsOpen (U i)) (hc : ⋃ i, U i = univ) :
-    SecondCountableTopology α :=
-  haveI : IsTopologicalBasis (⋃ i, image ((↑) : U i → α) '' countableBasis (U i)) :=
+    SecondCountableTopology X :=
+  haveI : IsTopologicalBasis (⋃ i, image ((↑) : U i → X) '' countableBasis (U i)) :=
     isTopologicalBasis_of_cover Uo hc fun i => isBasis_countableBasis (U i)
   this.secondCountableTopology (countable_iUnion fun _ => (countable_countableBasis _).image _)
 
 /-- In a second-countable space, an open set, given as a union of open sets,
 is equal to the union of countably many of those sets.
-In particular, any open covering of `α` has a countable subcover: α is a Lindelöf space. -/
-theorem isOpen_iUnion_countable [SecondCountableTopology α] {ι} (s : ι → Set α)
+In particular, any open covering of `X` has a countable subcover: X is a Lindelöf space. -/
+theorem isOpen_iUnion_countable [SecondCountableTopology X] {ι} (s : ι → Set X)
     (H : ∀ i, IsOpen (s i)) : ∃ T : Set ι, T.Countable ∧ ⋃ i ∈ T, s i = ⋃ i, s i := by
-  let B := { b ∈ countableBasis α | ∃ i, b ⊆ s i }
+  let B := { b ∈ countableBasis X | ∃ i, b ⊆ s i }
   choose f hf using fun b : B => b.property.2
-  have : Countable B := ((countable_countableBasis α).mono (sep_subset _ _)).to_subtype
+  have : Countable B := ((countable_countableBasis X).mono (sep_subset _ _)).to_subtype
   refine ⟨_, countable_range f, (iUnion₂_subset_iUnion _ _).antisymm (sUnion_subset ?_)⟩
   rintro _ ⟨i, rfl⟩ x xs
-  rcases (isBasis_countableBasis α).exists_subset_of_mem_open xs (H _) with ⟨b, hb, xb, bs⟩
+  rcases (isBasis_countableBasis X).exists_subset_of_mem_open xs (H _) with ⟨b, hb, xb, bs⟩
   exact ⟨_, ⟨_, rfl⟩, _, ⟨⟨⟨_, hb, _, bs⟩, rfl⟩, rfl⟩, hf _ xb⟩
 
-theorem isOpen_biUnion_countable [SecondCountableTopology α] {ι : Type*} (I : Set ι) (s : ι → Set α)
+theorem isOpen_biUnion_countable [SecondCountableTopology X] {ι : Type*} (I : Set ι) (s : ι → Set X)
     (H : ∀ i ∈ I, IsOpen (s i)) : ∃ T ⊆ I, T.Countable ∧ ⋃ i ∈ T, s i = ⋃ i ∈ I, s i := by
   simp_rw [← Subtype.exists_set_subtype, biUnion_image]
   rcases isOpen_iUnion_countable (fun i : I ↦ s i) fun i ↦ H i i.property with ⟨T, hTc, hU⟩
   exact ⟨T, hTc.image _, hU.trans <| iUnion_subtype ..⟩
 
-theorem isOpen_sUnion_countable [SecondCountableTopology α] (S : Set (Set α))
-    (H : ∀ s ∈ S, IsOpen s) : ∃ T : Set (Set α), T.Countable ∧ T ⊆ S ∧ ⋃₀ T = ⋃₀ S := by
+theorem isOpen_sUnion_countable [SecondCountableTopology X] (S : Set (Set X))
+    (H : ∀ s ∈ S, IsOpen s) : ∃ T : Set (Set X), T.Countable ∧ T ⊆ S ∧ ⋃₀ T = ⋃₀ S := by
   simpa only [and_left_comm, sUnion_eq_biUnion] using! isOpen_biUnion_countable S id H
 
 /-- In a topological space with second countable topology, if `f` is a function that sends each
 point `x` to a neighborhood of `x`, then for some countable set `s`, the neighborhoods `f x`,
 `x ∈ s`, cover the whole space. -/
-theorem countable_cover_nhds [SecondCountableTopology α] {f : α → Set α} (hf : ∀ x, f x ∈ 𝓝 x) :
-    ∃ s : Set α, s.Countable ∧ ⋃ x ∈ s, f x = univ := by
+theorem countable_cover_nhds [SecondCountableTopology X] {f : X → Set X} (hf : ∀ x, f x ∈ 𝓝 x) :
+    ∃ s : Set X, s.Countable ∧ ⋃ x ∈ s, f x = univ := by
   rcases isOpen_iUnion_countable (fun x => interior (f x)) fun x => isOpen_interior with
     ⟨s, hsc, hsU⟩
   suffices ⋃ x ∈ s, interior (f x) = univ from
@@ -972,7 +972,7 @@ theorem countable_cover_nhds [SecondCountableTopology α] {f : α → Set α} (h
   simp only [hsU, eq_univ_iff_forall, mem_iUnion]
   exact fun x => ⟨x, mem_interior_iff_mem_nhds.2 (hf x)⟩
 
-theorem countable_cover_nhdsWithin [SecondCountableTopology α] {f : α → Set α} {s : Set α}
+theorem countable_cover_nhdsWithin [SecondCountableTopology X] {f : X → Set X} {s : Set X}
     (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x := by
   have : ∀ x : s, (↑) ⁻¹' f x ∈ 𝓝 x := fun x => preimage_coe_mem_nhds_subtype.2 (hf x x.property)
   rcases countable_cover_nhds this with ⟨t, htc, htU⟩
@@ -982,8 +982,8 @@ theorem countable_cover_nhdsWithin [SecondCountableTopology α] {f : α → Set 
 
 /-- In a second countable topological space, any open set is a countable union of elements in a
 given topological basis. -/
-lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [SecondCountableTopology α]
-    {t : Set (Set α)} (ht : IsTopologicalBasis t) {u : Set α} (hu : IsOpen u) :
+lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [SecondCountableTopology X]
+    {t : Set (Set X)} (ht : IsTopologicalBasis t) {u : Set X} (hu : IsOpen u) :
     ∃ s ⊆ t, s.Countable ∧ u = ⋃ a ∈ s, a := by
   have A : ∀ x ∈ u, ∃ a ∈ t, x ∈ a ∧ a ⊆ u :=
     fun x hx ↦ ht.exists_subset_of_mem_open hx hu
@@ -1007,21 +1007,21 @@ lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [SecondCountableTopo
 /-- In a second countable topological space, any topological basis contains a countable subset
 which is also a topological basis. -/
 lemma IsTopologicalBasis.exists_countable
-    [SecondCountableTopology α] {t : Set (Set α)} (ht : IsTopologicalBasis t) :
+    [SecondCountableTopology X] {t : Set (Set X)} (ht : IsTopologicalBasis t) :
     ∃ s ⊆ t, s.Countable ∧ IsTopologicalBasis s := by
-  have A : ∀ u ∈ countableBasis α, ∃ s ⊆ t, s.Countable ∧ u = ⋃ a ∈ s, a :=
-    fun u hu ↦ ht.exists_countable_biUnion_of_isOpen ((isBasis_countableBasis α).isOpen hu)
+  have A : ∀ u ∈ countableBasis X, ∃ s ⊆ t, s.Countable ∧ u = ⋃ a ∈ s, a :=
+    fun u hu ↦ ht.exists_countable_biUnion_of_isOpen ((isBasis_countableBasis X).isOpen hu)
   choose! s hst s_count hs using A
-  refine ⟨⋃ u ∈ countableBasis α, s u, by simpa using hst,
-    (countable_countableBasis α).biUnion s_count, ?_⟩
+  refine ⟨⋃ u ∈ countableBasis X, s u, by simpa using hst,
+    (countable_countableBasis X).biUnion s_count, ?_⟩
   apply isTopologicalBasis_of_isOpen_of_nhds
   · simp only [mem_iUnion, exists_prop, forall_exists_index, and_imp]
     have := @ht.isOpen
     grind
   · intro x v hx hv
     simp only [mem_iUnion, exists_prop]
-    obtain ⟨u, u_mem, xu, uv⟩ : ∃ u ∈ countableBasis α, x ∈ u ∧ u ⊆ v :=
-      (isBasis_countableBasis α).isOpen_iff.1 hv _ hx
+    obtain ⟨u, u_mem, xu, uv⟩ : ∃ u ∈ countableBasis X, x ∈ u ∧ u ⊆ v :=
+      (isBasis_countableBasis X).isOpen_iff.1 hv _ hx
     have : x ∈ ⋃ a ∈ s u, a := by
       convert xu
       exact (hs u u_mem).symm
@@ -1033,14 +1033,14 @@ lemma IsTopologicalBasis.exists_countable
 /-- In a second countable topological space, any family generating the topology admits a
 countable generating subfamily. -/
 lemma exists_countable_of_generateFrom
-    {α : Type*} [ts : TopologicalSpace α] [SecondCountableTopology α] {t : Set (Set α)}
+    {X : Type*} [ts : TopologicalSpace X] [SecondCountableTopology X] {t : Set (Set X)}
     (ht : ts = generateFrom t) :
     ∃ s ⊆ t, s.Countable ∧ ts = generateFrom s := by
-  let t' := (fun f => ⋂₀ f) '' { f : Set (Set α) | f.Finite ∧ f ⊆ t }
+  let t' := (fun f => ⋂₀ f) '' { f : Set (Set X) | f.Finite ∧ f ⊆ t }
   have : IsTopologicalBasis t' := TopologicalSpace.isTopologicalBasis_of_subbasis ht
   obtain ⟨s', s't', s'_count, hs'⟩ : ∃ s' ⊆ t', s'.Countable ∧ IsTopologicalBasis s' :=
     this.exists_countable
-  have A : ∀ u ∈ s', ∃ (f : Set (Set α)), f.Finite ∧ f ⊆ t ∧ ⋂₀ f = u :=
+  have A : ∀ u ∈ s', ∃ (f : Set (Set X)), f.Finite ∧ f ⊆ t ∧ ⋂₀ f = u :=
     fun u hu ↦ by simpa [t', and_assoc] using s't' hu
   choose! f f_fin ft hf using A
   refine ⟨⋃ u ∈ s', f u, by simpa using ft, ?_, ?_⟩
@@ -1092,11 +1092,11 @@ end Sigma
 
 section Sum
 
-variable {β : Type*} [TopologicalSpace β]
+variable {Y : Type*} [TopologicalSpace Y]
 
-/-- In a sum space `α ⊕ β`, one can form a topological basis by taking the union of
+/-- In a sum space `X ⊕ Y`, one can form a topological basis by taking the union of
 topological bases on each of the two components. -/
-theorem IsTopologicalBasis.sum {s : Set (Set α)} (hs : IsTopologicalBasis s) {t : Set (Set β)}
+theorem IsTopologicalBasis.sum {s : Set (Set X)} (hs : IsTopologicalBasis s) {t : Set (Set Y)}
     (ht : IsTopologicalBasis t) :
     IsTopologicalBasis ((fun u => Sum.inl '' u) '' s ∪ (fun u => Sum.inr '' u) '' t) := by
   apply isTopologicalBasis_of_isOpen_of_nhds
@@ -1114,11 +1114,11 @@ theorem IsTopologicalBasis.sum {s : Set (Set α)} (hs : IsTopologicalBasis s) {t
         image_subset_iff.2 vu⟩
 
 /-- A sum type of two second countable spaces is second countable. -/
-instance [SecondCountableTopology α] [SecondCountableTopology β] :
-    SecondCountableTopology (α ⊕ β) := by
+instance [SecondCountableTopology X] [SecondCountableTopology Y] :
+    SecondCountableTopology (X ⊕ Y) := by
   let b :=
-    (fun u => Sum.inl '' u) '' countableBasis α ∪ (fun u => Sum.inr '' u) '' countableBasis β
-  have A : IsTopologicalBasis b := (isBasis_countableBasis α).sum (isBasis_countableBasis β)
+    (fun u => Sum.inl '' u) '' countableBasis X ∪ (fun u => Sum.inr '' u) '' countableBasis Y
+  have A : IsTopologicalBasis b := (isBasis_countableBasis X).sum (isBasis_countableBasis Y)
   have B : b.Countable :=
     (Countable.image (countable_countableBasis _) _).union
       (Countable.image (countable_countableBasis _) _)
@@ -1182,20 +1182,20 @@ end TopologicalSpace
 
 open TopologicalSpace
 
-variable {α β : Type*} [TopologicalSpace α] {f : α → β}
+variable {X Y : Type*} [TopologicalSpace X] {f : X → Y}
 
-protected theorem Topology.IsInducing.secondCountableTopology [TopologicalSpace β]
-    [SecondCountableTopology β] (hf : IsInducing f) : SecondCountableTopology α := by
+protected theorem Topology.IsInducing.secondCountableTopology [TopologicalSpace Y]
+    [SecondCountableTopology Y] (hf : IsInducing f) : SecondCountableTopology X := by
   rw [hf.eq_induced]
-  exact secondCountableTopology_induced α β f
+  exact secondCountableTopology_induced X Y f
 
 protected theorem Topology.IsEmbedding.secondCountableTopology
-    [TopologicalSpace β] [SecondCountableTopology β]
-    (hf : IsEmbedding f) : SecondCountableTopology α :=
+    [TopologicalSpace Y] [SecondCountableTopology Y]
+    (hf : IsEmbedding f) : SecondCountableTopology X :=
   hf.toIsInducing.secondCountableTopology
 
 protected theorem Topology.IsEmbedding.separableSpace
-    [TopologicalSpace β] [SecondCountableTopology β] {f : α → β} (hf : IsEmbedding f) :
-    TopologicalSpace.SeparableSpace α := by
+    [TopologicalSpace Y] [SecondCountableTopology Y] {f : X → Y} (hf : IsEmbedding f) :
+    TopologicalSpace.SeparableSpace X := by
   have := hf.secondCountableTopology
   exact SecondCountableTopology.to_separableSpace

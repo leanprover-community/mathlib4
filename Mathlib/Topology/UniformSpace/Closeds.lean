@@ -23,47 +23,47 @@ induced by the Hausdorff metric to hyperspaces of uniform spaces.
 open Topology
 open scoped Uniformity Filter
 
-variable {α β γ : Type*}
+variable {X Y Z : Type*}
 
 section hausdorffEntourage
 
 open SetRel
 
 /-- The set of pairs of sets contained in each other's thickening with respect to an entourage. -/
-def hausdorffEntourage (U : SetRel α α) : SetRel (Set α) (Set α) :=
+def hausdorffEntourage (U : SetRel X X) : SetRel (Set X) (Set X) :=
   {x | x.1 ⊆ U.preimage x.2 ∧ x.2 ⊆ U.image x.1}
 
-theorem mem_hausdorffEntourage (U : SetRel α α) (s t : Set α) :
+theorem mem_hausdorffEntourage (U : SetRel X X) (s t : Set X) :
     (s, t) ∈ hausdorffEntourage U ↔ s ⊆ U.preimage t ∧ t ⊆ U.image s :=
   Iff.rfl
 
 @[gcongr]
-theorem hausdorffEntourage_mono {U V : SetRel α α} (h : U ⊆ V) :
+theorem hausdorffEntourage_mono {U V : SetRel X X} (h : U ⊆ V) :
     hausdorffEntourage U ⊆ hausdorffEntourage V := by
   unfold hausdorffEntourage
   gcongr
 
-theorem monotone_hausdorffEntourage : Monotone (hausdorffEntourage (α := α)) :=
+theorem monotone_hausdorffEntourage : Monotone (hausdorffEntourage (X := X)) :=
   fun _ _ => hausdorffEntourage_mono
 
 @[simp]
-theorem hausdorffEntourage_id : hausdorffEntourage (.id : SetRel α α) = .id := by
+theorem hausdorffEntourage_id : hausdorffEntourage (.id : SetRel X X) = .id := by
   simp_rw [hausdorffEntourage, preimage_id, image_id, ← subset_antisymm_iff, SetRel.id]
 
-instance isRefl_hausdorffEntourage (U : SetRel α α) [U.IsRefl] :
+instance isRefl_hausdorffEntourage (U : SetRel X X) [U.IsRefl] :
     (hausdorffEntourage U).IsRefl :=
   ⟨fun _ => ⟨U.self_subset_preimage _, U.self_subset_image _⟩⟩
 
 @[simp]
-theorem inv_hausdorffEntourage (U : SetRel α α) :
+theorem inv_hausdorffEntourage (U : SetRel X X) :
     (hausdorffEntourage U).inv = hausdorffEntourage U.inv :=
   Set.ext fun _ => And.comm
 
-instance isSymm_hausdorffEntourage (U : SetRel α α) [U.IsSymm] :
+instance isSymm_hausdorffEntourage (U : SetRel X X) [U.IsSymm] :
     (hausdorffEntourage U).IsSymm := by
   rw [← inv_eq_self_iff, inv_hausdorffEntourage, inv_eq_self]
 
-theorem hausdorffEntourage_comp (U V : SetRel α α) :
+theorem hausdorffEntourage_comp (U V : SetRel X X) :
     hausdorffEntourage (U ○ V) = hausdorffEntourage U ○ hausdorffEntourage V := by
   apply subset_antisymm
   · intro ⟨s, t⟩ ⟨hst, hts⟩
@@ -80,25 +80,25 @@ theorem hausdorffEntourage_comp (U V : SetRel α α) :
     grw [mem_hausdorffEntourage, preimage_comp, ← h₂₃, ← h₁₂, image_comp, ← h₂₁, ← h₃₂]
     exact ⟨subset_rfl, subset_rfl⟩
 
-instance isTrans_hausdorffEntourage (U : SetRel α α) [U.IsTrans] :
+instance isTrans_hausdorffEntourage (U : SetRel X X) [U.IsTrans] :
     (hausdorffEntourage U).IsTrans := by
   grw [isTrans_iff_comp_subset_self, ← hausdorffEntourage_comp, comp_subset_self]
 
 @[simp]
-theorem singleton_mem_hausdorffEntourage (U : SetRel α α) (x y : α) :
+theorem singleton_mem_hausdorffEntourage (U : SetRel X X) (x y : X) :
     ({x}, {y}) ∈ hausdorffEntourage U ↔ (x, y) ∈ U := by
   simp [hausdorffEntourage]
 
-theorem union_mem_hausdorffEntourage (U : SetRel α α) {s₁ s₂ t₁ t₂ : Set α}
+theorem union_mem_hausdorffEntourage (U : SetRel X X) {s₁ s₂ t₁ t₂ : Set X}
     (h₁ : (s₁, t₁) ∈ hausdorffEntourage U) (h₂ : (s₂, t₂) ∈ hausdorffEntourage U) :
     (s₁ ∪ s₂, t₁ ∪ t₂) ∈ hausdorffEntourage U := by
   grind [mem_hausdorffEntourage, preimage_union, image_union]
 
-theorem TotallyBounded.exists_prodMk_finset_mem_hausdorffEntourage [UniformSpace α]
-    {s : Set α} (hs : TotallyBounded s) {U : SetRel α α} (hU : U ∈ 𝓤 α) :
-    ∃ t : Finset α, (↑t, s) ∈ hausdorffEntourage U := by
+theorem TotallyBounded.exists_prodMk_finset_mem_hausdorffEntourage [UniformSpace X]
+    {s : Set X} (hs : TotallyBounded s) {U : SetRel X X} (hU : U ∈ 𝓤 X) :
+    ∃ t : Finset X, (↑t, s) ∈ hausdorffEntourage U := by
   obtain ⟨t, ht₁, ht₂⟩ := hs _ (symm_le_uniformity hU)
-  lift t to Finset α using ht₁
+  lift t to Finset X using ht₁
   classical
   refine ⟨{x ∈ t | ∃ y ∈ s, (x, y) ∈ U}, ?_⟩
   rw [Finset.coe_filter]
@@ -107,7 +107,7 @@ theorem TotallyBounded.exists_prodMk_finset_mem_hausdorffEntourage [UniformSpace
   exact ⟨y, ⟨hy, x, hx, hxy⟩, hxy⟩
 
 theorem prod_mem_hausdorffEntourage_entourageProd
-    (U₁ : SetRel α α) (U₂ : SetRel β β) {s₁ t₁ : Set α} {s₂ t₂ : Set β}
+    (U₁ : SetRel X X) (U₂ : SetRel Y Y) {s₁ t₁ : Set X} {s₂ t₂ : Set Y}
     (h₁ : (s₁, t₁) ∈ hausdorffEntourage U₁) (h₂ : (s₂, t₂) ∈ hausdorffEntourage U₂) :
     (s₁ ×ˢ s₂, t₁ ×ˢ t₂) ∈ hausdorffEntourage (entourageProd U₁ U₂) := by
   simp only [mem_hausdorffEntourage] at *
@@ -115,17 +115,17 @@ theorem prod_mem_hausdorffEntourage_entourageProd
 
 end hausdorffEntourage
 
-variable [UniformSpace α] [UniformSpace β] [UniformSpace γ]
+variable [UniformSpace X] [UniformSpace Y] [UniformSpace Z]
 
-variable (α) in
+variable (X) in
 /-- The Hausdorff uniformity on the powerset of a uniform space. Used for defining the uniformities
 on `Closeds`, `Compacts` and `NonemptyCompacts`.
 See note [reducible non-instances]. -/
-protected abbrev UniformSpace.hausdorff : UniformSpace (Set α) := .ofCore
-  { uniformity := (𝓤 α).lift' hausdorffEntourage
+protected abbrev UniformSpace.hausdorff : UniformSpace (Set X) := .ofCore
+  { uniformity := (𝓤 X).lift' hausdorffEntourage
     refl := by
       simp_rw [Filter.principal_le_lift', SetRel.id_subset_iff]
-      intro (U : SetRel α α) hU
+      intro (U : SetRel X X) hU
       have := isRefl_of_mem_uniformity hU
       exact isRefl_hausdorffEntourage U
     symm :=
@@ -141,13 +141,13 @@ protected abbrev UniformSpace.hausdorff : UniformSpace (Set α) := .ofCore
 attribute [local instance] UniformSpace.hausdorff
 
 theorem Filter.HasBasis.uniformity_hausdorff
-    {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)} (h : (𝓤 α).HasBasis p s) :
-    (𝓤 (Set α)).HasBasis p (hausdorffEntourage ∘ s) :=
+    {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)} (h : (𝓤 X).HasBasis p s) :
+    (𝓤 (Set X)).HasBasis p (hausdorffEntourage ∘ s) :=
   h.lift' monotone_hausdorffEntourage
 
 namespace UniformSpace.hausdorff
 
-theorem isOpen_inter_nonempty_of_isOpen {U : Set α} (hU : IsOpen U) :
+theorem isOpen_inter_nonempty_of_isOpen {U : Set X} (hU : IsOpen U) :
     IsOpen {s | (s ∩ U).Nonempty} := by
   rw [isOpen_iff_mem_nhds]
   intro s ⟨x, hx₁, hx₂⟩
@@ -160,12 +160,12 @@ theorem isOpen_inter_nonempty_of_isOpen {U : Set α} (hU : IsOpen U) :
   exact ⟨y, hy, hVU hxy⟩
 
 /-- In the Hausdorff uniformity, the powerset of a closed set is closed. -/
-theorem _root_.IsClosed.powerset_hausdorff {F : Set α} (hF : IsClosed F) :
+theorem _root_.IsClosed.powerset_hausdorff {F : Set X} (hF : IsClosed F) :
     IsClosed F.powerset := by
   simp_rw [Set.powerset, ← isOpen_compl_iff, Set.compl_ofPred, ← Set.inter_compl_nonempty_iff]
   exact isOpen_inter_nonempty_of_isOpen hF.isOpen_compl
 
-theorem isClopen_singleton_empty : IsClopen {(∅ : Set α)} := by
+theorem isClopen_singleton_empty : IsClopen {(∅ : Set X)} := by
   constructor
   · rw [← Set.powerset_empty]
     exact isClosed_empty.powerset_hausdorff
@@ -173,7 +173,7 @@ theorem isClopen_singleton_empty : IsClopen {(∅ : Set α)} := by
     filter_upwards [Filter.mem_lift' <| Filter.mem_lift' Filter.univ_mem] with F ⟨_, hF⟩
     simpa using hF
 
-theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : α → Set α) where
+theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : X → Set X) where
   injective := Set.singleton_injective
   comap_uniformity := by
     change Filter.comap _ (Filter.lift' _ _) = _
@@ -181,30 +181,30 @@ theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : α → Set α)
       singleton_mem_hausdorffEntourage]
     exact Filter.lift'_id
 
-theorem isClosedEmbedding_singleton [T0Space α] :
-    Topology.IsClosedEmbedding ({·} : α → Set α) where
+theorem isClosedEmbedding_singleton [T0Space X] :
+    Topology.IsClosedEmbedding ({·} : X → Set X) where
   __ := isUniformEmbedding_singleton.isEmbedding
   isClosed_range :=
     TopologicalSpace.isClosed_range_singleton
       isClopen_singleton_empty.isOpen
       isOpen_inter_nonempty_of_isOpen
 
-theorem uniformContinuous_union : UniformContinuous (fun x : Set α × Set α => x.1 ∪ x.2) := by
+theorem uniformContinuous_union : UniformContinuous (fun x : Set X × Set X => x.1 ∪ x.2) := by
   refine Filter.tendsto_lift'.mpr fun U hU => ?_
   filter_upwards [entourageProd_mem_uniformity (Filter.mem_lift' hU) (Filter.mem_lift' hU)]
     with _ ⟨h₁, h₂⟩ using union_mem_hausdorffEntourage U h₁ h₂
 
-theorem uniformContinuous_prod : UniformContinuous (fun x : Set α × Set β => x.1 ×ˢ x.2) := by
-  refine (𝓤 α).basis_sets.uniformity_prod (𝓤 β).basis_sets |>.lift' monotone_hausdorffEntourage
+theorem uniformContinuous_prod : UniformContinuous (fun x : Set X × Set Y => x.1 ×ˢ x.2) := by
+  refine (𝓤 X).basis_sets.uniformity_prod (𝓤 Y).basis_sets |>.lift' monotone_hausdorffEntourage
     |>.tendsto_right_iff.mpr fun ⟨U, V⟩ ⟨hU, hV⟩ => ?_
   filter_upwards [entourageProd_mem_uniformity (Filter.mem_lift' hU) (Filter.mem_lift' hV)]
     with ⟨⟨s₁, s₂⟩, ⟨t₁, t₂⟩⟩ ⟨h₁, h₂⟩ using prod_mem_hausdorffEntourage_entourageProd U V h₁ h₂
 
-theorem uniformContinuous_closure : UniformContinuous (closure (X := α)) := by
-  simp_rw [UniformContinuous, (𝓤 α).basis_sets.uniformity_hausdorff.tendsto_iff
-    (𝓤 α).basis_sets.uniformity_hausdorff, Function.comp_id, mem_hausdorffEntourage]
+theorem uniformContinuous_closure : UniformContinuous (closure (X := X)) := by
+  simp_rw [UniformContinuous, (𝓤 X).basis_sets.uniformity_hausdorff.tendsto_iff
+    (𝓤 X).basis_sets.uniformity_hausdorff, Function.comp_id, mem_hausdorffEntourage]
   intro U hU
-  obtain ⟨V : SetRel α α, hV, hVU⟩ := comp_mem_uniformity_sets hU
+  obtain ⟨V : SetRel X X, hV, hVU⟩ := comp_mem_uniformity_sets hU
   refine ⟨V, hV, fun ⟨s, t⟩ ⟨hst, hts⟩ => ?_⟩
   simp only at *
   constructor
@@ -212,29 +212,29 @@ theorem uniformContinuous_closure : UniformContinuous (closure (X := α)) := by
   · grw [closure_subset_image hV t, hts, ← subset_closure, ← hVU, SetRel.image_comp]
 
 @[fun_prop]
-theorem continuous_closure : Continuous (closure (X := α)) :=
+theorem continuous_closure : Continuous (closure (X := X)) :=
   uniformContinuous_closure.continuous
 
-theorem isUniformInducing_closure : IsUniformInducing (closure (X := α)) := by
+theorem isUniformInducing_closure : IsUniformInducing (closure (X := X)) := by
   refine ⟨le_antisymm ?_ <| Filter.map_le_iff_le_comap.mp uniformContinuous_closure⟩
-  rw [(𝓤 α).basis_sets.uniformity_hausdorff.comap _ |>.le_basis_iff
-    (𝓤 α).basis_sets.uniformity_hausdorff, Function.comp_id]
+  rw [(𝓤 X).basis_sets.uniformity_hausdorff.comap _ |>.le_basis_iff
+    (𝓤 X).basis_sets.uniformity_hausdorff, Function.comp_id]
   intro U hU
-  obtain ⟨V : SetRel α α, hV, hVU⟩ := comp_mem_uniformity_sets hU
+  obtain ⟨V : SetRel X X, hV, hVU⟩ := comp_mem_uniformity_sets hU
   refine ⟨V, hV, fun ⟨s, t⟩ ⟨hst, hts⟩ => ?_⟩
   simp only [mem_hausdorffEntourage] at *
   constructor
   · grw [subset_closure (s := s), hst, closure_subset_preimage hV t, ← hVU, SetRel.preimage_comp]
   · grw [subset_closure (s := t), hts, closure_subset_image hV s, ← hVU, SetRel.image_comp]
 
-theorem nhds_closure (s : Set α) : 𝓝 (closure s) = 𝓝 s := by
+theorem nhds_closure (s : Set X) : 𝓝 (closure s) = 𝓝 s := by
   simp_rw +singlePass [isUniformInducing_closure.isInducing.nhds_eq_comap, closure_closure]
 
-theorem isClosed_setOfPred_totallyBounded : IsClosed {s : Set α | TotallyBounded s} := by
+theorem isClosed_setOfPred_totallyBounded : IsClosed {s : Set X | TotallyBounded s} := by
   simp_rw [isClosed_iff_frequently, nhds_eq_comap_uniformity]
   intro s hs U hU
-  obtain ⟨V : SetRel α α, hV, hVU⟩ := comp_mem_uniformity_sets hU
-  rw [(𝓤 α).basis_sets.uniformity_hausdorff.comap _ |>.frequently_iff] at hs
+  obtain ⟨V : SetRel X X, hV, hVU⟩ := comp_mem_uniformity_sets hU
+  rw [(𝓤 X).basis_sets.uniformity_hausdorff.comap _ |>.frequently_iff] at hs
   obtain ⟨t, ⟨hst : s ⊆ V.preimage t, -⟩, ht⟩ := hs V hV
   obtain ⟨u, hu, htu⟩ := ht V hV
   refine ⟨u, hu, ?_⟩
@@ -245,16 +245,16 @@ theorem isClosed_setOfPred_totallyBounded : IsClosed {s : Set α | TotallyBounde
 @[deprecated (since := "2026-07-09")]
 alias isClosed_setOf_totallyBounded := isClosed_setOfPred_totallyBounded
 
-instance [DiscreteUniformity α] : DiscreteUniformity (Set α) := by
+instance [DiscreteUniformity X] : DiscreteUniformity (Set X) := by
   rw [discreteUniformity_iff_setRelId_mem_uniformity]
-  convert! Filter.mem_lift' (DiscreteUniformity.relId_mem_uniformity α)
+  convert! Filter.mem_lift' (DiscreteUniformity.relId_mem_uniformity X)
   rw [hausdorffEntourage_id]
 
 end UniformSpace.hausdorff
 
 /-- When `Set` is equipped with the Hausdorff uniformity, taking the image under a uniformly
 continuous map is uniformly continuous. -/
-theorem UniformContinuous.image_hausdorff {f : α → β} (hf : UniformContinuous f) :
+theorem UniformContinuous.image_hausdorff {f : X → Y} (hf : UniformContinuous f) :
     UniformContinuous (f '' ·) := by
   refine Filter.tendsto_lift'.mpr fun U hU => ?_
   filter_upwards [Filter.mem_lift' (hf hU)] with ⟨s, t⟩ ⟨h₁, h₂⟩
@@ -264,7 +264,7 @@ theorem UniformContinuous.image_hausdorff {f : α → β} (hf : UniformContinuou
 
 /-- When `Set` is equipped with the Hausdorff uniformity, taking the image under a uniform
 inducing map is uniform inducing. -/
-theorem IsUniformInducing.image_hausdorff {f : α → β} (hf : IsUniformInducing f) :
+theorem IsUniformInducing.image_hausdorff {f : X → Y} (hf : IsUniformInducing f) :
     IsUniformInducing (f '' ·) := by
   constructor
   change Filter.comap _ (Filter.lift' _ _) = Filter.lift' _ _
@@ -276,17 +276,17 @@ theorem IsUniformInducing.image_hausdorff {f : α → β} (hf : IsUniformInducin
 
 /-- When `Set` is equipped with the Hausdorff uniformity, taking the image under a uniform
 embedding is a uniform embedding. -/
-theorem IsUniformEmbedding.image_hausdorff {f : α → β} (hf : IsUniformEmbedding f) :
+theorem IsUniformEmbedding.image_hausdorff {f : X → Y} (hf : IsUniformEmbedding f) :
     IsUniformEmbedding (f '' ·) where
   __ := hf.isUniformInducing.image_hausdorff
   injective := hf.injective.image_injective
 
 /-- In the Hausdorff uniformity, the powerset of a totally bounded set is totally bounded. -/
-theorem TotallyBounded.powerset_hausdorff {t : Set α} (ht : TotallyBounded t) :
+theorem TotallyBounded.powerset_hausdorff {t : Set X} (ht : TotallyBounded t) :
     TotallyBounded t.powerset := by
-  simp_rw [(𝓤 α).basis_sets.uniformity_hausdorff.totallyBounded_iff, Function.comp_id,
+  simp_rw [(𝓤 X).basis_sets.uniformity_hausdorff.totallyBounded_iff, Function.comp_id,
     Set.powerset, Set.ofPred_subset, Set.mem_iUnion]
-  intro (U : SetRel α α) hU
+  intro (U : SetRel X X) hU
   obtain ⟨u, hu, ht⟩ := ht U hU
   refine ⟨u.powerset, hu.powerset, fun s hs => ⟨u ∩ U.image s, by grind, fun x hx => ?_,
     fun x ⟨_, hx⟩ => hx⟩⟩
@@ -295,18 +295,18 @@ theorem TotallyBounded.powerset_hausdorff {t : Set α} (ht : TotallyBounded t) :
 
 /-- The neighborhoods of a totally bounded set in the Hausdorff uniformity are neighborhoods in the
 Vietoris topology. -/
-theorem TotallyBounded.nhds_vietoris_le_nhds_hausdorff {s : Set α} (hs : TotallyBounded s) :
-    @nhds _ (.vietoris α) s ≤ 𝓝 s := by
+theorem TotallyBounded.nhds_vietoris_le_nhds_hausdorff {s : Set X} (hs : TotallyBounded s) :
+    @nhds _ (.vietoris X) s ≤ 𝓝 s := by
   open UniformSpace TopologicalSpace.vietoris in
   simp_rw [nhds_eq_comap_uniformity,
     uniformity_hasBasis_open.uniformity_hausdorff |>.comap _ |>.ge_iff, Function.comp_id,
     hausdorffEntourage, Set.preimage_ofPred_eq, Set.ofPred_and]
   intro U ⟨hU₁, hU₂⟩
   have : U.IsRefl := ⟨fun _ => refl_mem_uniformity hU₁⟩
-  let := TopologicalSpace.vietoris α
+  let := TopologicalSpace.vietoris X
   refine Filter.inter_mem ?_ <| hU₂.relImage.powerset_vietoris.mem_nhds <|
     SetRel.self_subset_image _
-  obtain ⟨V : SetRel α α, hV₁, hV₂, _, hVU⟩ := comp_open_symm_mem_uniformity_sets hU₁
+  obtain ⟨V : SetRel X X, hV₁, hV₂, _, hVU⟩ := comp_open_symm_mem_uniformity_sets hU₁
   obtain ⟨t, ht₁, ht₂⟩ := hs.exists_prodMk_finset_mem_hausdorffEntourage hV₁
   dsimp only at ht₁ ht₂
   filter_upwards [(Filter.eventually_all_finset t).mpr fun x hx =>
@@ -316,13 +316,13 @@ theorem TotallyBounded.nhds_vietoris_le_nhds_hausdorff {s : Set α} (hs : Totall
 
 /-- A compact set has the same neighborhoods in the Hausdorff uniformity and the Vietoris topology.
 -/
-theorem IsCompact.nhds_hausdorff_eq_nhds_vietoris {s : Set α} (hs : IsCompact s) :
-    𝓝 s = @nhds _ (.vietoris α) s := by
+theorem IsCompact.nhds_hausdorff_eq_nhds_vietoris {s : Set X} (hs : IsCompact s) :
+    𝓝 s = @nhds _ (.vietoris X) s := by
   refine le_antisymm ?_ hs.totallyBounded.nhds_vietoris_le_nhds_hausdorff
   simp_rw [TopologicalSpace.nhds_generateFrom, le_iInf₂_iff, Filter.le_principal_iff]
   rintro _ ⟨hs', (⟨U, hU, rfl⟩ | ⟨U, hU, rfl⟩)⟩
-  · obtain ⟨V : SetRel α α, hV₁, hV₂⟩ :=
-      hs.nhdsSet_basis_uniformity (𝓤 α).basis_sets |>.mem_iff.mp (hU.mem_nhdsSet.mpr hs')
+  · obtain ⟨V : SetRel X X, hV₁, hV₂⟩ :=
+      hs.nhdsSet_basis_uniformity (𝓤 X).basis_sets |>.mem_iff.mp (hU.mem_nhdsSet.mpr hs')
     filter_upwards [SetRel.ball_mem_nhds _ (Filter.mem_lift' hV₁)]
       with t ⟨ht, _⟩
     exact ht.trans fun x ⟨y, hy, hxy⟩ => hV₂ <| Set.mem_biUnion hy hxy
@@ -330,11 +330,11 @@ theorem IsCompact.nhds_hausdorff_eq_nhds_vietoris {s : Set α} (hs : IsCompact s
 
 namespace UniformSpace.hausdorff
 
-instance [CompactSpace α] : CompactSpace (Set α) where
+instance [CompactSpace X] : CompactSpace (Set X) where
   isCompact_univ := by
     rw [isCompact_iff_ultrafilter_le_nhds]
     rintro f -
-    let := TopologicalSpace.vietoris α
+    let := TopologicalSpace.vietoris X
     -- `f.lim` is the limit of `f` in the Vietoris topology
     refine ⟨closure f.lim, Set.mem_univ _, ?_⟩
     grw [isClosed_closure.isCompact.nhds_hausdorff_eq_nhds_vietoris,
@@ -344,70 +344,70 @@ end UniformSpace.hausdorff
 
 namespace TopologicalSpace.Closeds
 
-instance uniformSpace : UniformSpace (Closeds α) :=
-  .comap (↑) (.hausdorff α)
+instance uniformSpace : UniformSpace (Closeds X) :=
+  .comap (↑) (.hausdorff X)
 
 theorem uniformity_def :
-    𝓤 (Closeds α) = .comap (Prod.map (↑) (↑)) ((𝓤 α).lift' hausdorffEntourage) :=
+    𝓤 (Closeds X) = .comap (Prod.map (↑) (↑)) ((𝓤 X).lift' hausdorffEntourage) :=
   rfl
 
 theorem _root_.Filter.HasBasis.uniformity_closeds
-    {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)} (h : (𝓤 α).HasBasis p s) :
-    (𝓤 (Closeds α)).HasBasis p (fun i => Prod.map (↑) (↑) ⁻¹' (hausdorffEntourage (s i))) :=
+    {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)} (h : (𝓤 X).HasBasis p s) :
+    (𝓤 (Closeds X)).HasBasis p (fun i => Prod.map (↑) (↑) ⁻¹' (hausdorffEntourage (s i))) :=
   h.uniformity_hausdorff.comap _
 
-theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : Closeds α → Set α) where
+theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : Closeds X → Set X) where
   injective := SetLike.coe_injective
   comap_uniformity := rfl
 
-theorem uniformContinuous_coe : UniformContinuous ((↑) : Closeds α → Set α) :=
+theorem uniformContinuous_coe : UniformContinuous ((↑) : Closeds X → Set X) :=
   isUniformEmbedding_coe.uniformContinuous
 
-theorem isOpen_inter_nonempty_of_isOpen {s : Set α} (hs : IsOpen s) :
-    IsOpen {t : Closeds α | ((t : Set α) ∩ s).Nonempty} :=
+theorem isOpen_inter_nonempty_of_isOpen {s : Set X} (hs : IsOpen s) :
+    IsOpen {t : Closeds X | ((t : Set X) ∩ s).Nonempty} :=
   isOpen_induced (UniformSpace.hausdorff.isOpen_inter_nonempty_of_isOpen hs)
 
-theorem isClosed_subsets_of_isClosed {s : Set α} (hs : IsClosed s) :
-    IsClosed {t : Closeds α | (t : Set α) ⊆ s} :=
+theorem isClosed_subsets_of_isClosed {s : Set X} (hs : IsClosed s) :
+    IsClosed {t : Closeds X | (t : Set X) ⊆ s} :=
   isClosed_induced hs.powerset_hausdorff
 
-theorem isClopen_singleton_bot : IsClopen {(⊥ : Closeds α)} := by
+theorem isClopen_singleton_bot : IsClopen {(⊥ : Closeds X)} := by
   convert UniformSpace.hausdorff.isClopen_singleton_empty.preimage uniformContinuous_coe.continuous
   ext; simp
 
-theorem totallyBounded_subsets_of_totallyBounded {t : Set α} (ht : TotallyBounded t) :
-    TotallyBounded {F : Closeds α | ↑F ⊆ t} :=
+theorem totallyBounded_subsets_of_totallyBounded {t : Set X} (ht : TotallyBounded t) :
+    TotallyBounded {F : Closeds X | ↑F ⊆ t} :=
   totallyBounded_preimage isUniformEmbedding_coe.isUniformInducing ht.powerset_hausdorff
 
-theorem isClosed_setOfPred_totallyBounded : IsClosed {s : Closeds α | TotallyBounded (s : Set α)} :=
+theorem isClosed_setOfPred_totallyBounded : IsClosed {s : Closeds X | TotallyBounded (s : Set X)} :=
   UniformSpace.hausdorff.isClosed_setOfPred_totallyBounded.preimage uniformContinuous_coe.continuous
 
 @[deprecated (since := "2026-07-09")]
 alias isClosed_setOf_totallyBounded := isClosed_setOfPred_totallyBounded
 
-instance [DiscreteUniformity α] : DiscreteUniformity (Closeds α) :=
+instance [DiscreteUniformity X] : DiscreteUniformity (Closeds X) :=
   isUniformEmbedding_coe.discreteUniformity
 
 section T0Space
 
-variable [T0Space α]
+variable [T0Space X]
 
-theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : α → Closeds α) :=
+theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : X → Closeds X) :=
   isUniformEmbedding_coe.of_comp_iff.mp UniformSpace.hausdorff.isUniformEmbedding_singleton
 
-theorem uniformContinuous_singleton : UniformContinuous ({·} : α → Closeds α) :=
+theorem uniformContinuous_singleton : UniformContinuous ({·} : X → Closeds X) :=
   isUniformEmbedding_singleton.uniformContinuous
 
 @[fun_prop]
-theorem isEmbedding_singleton : IsEmbedding ({·} : α → Closeds α) :=
+theorem isEmbedding_singleton : IsEmbedding ({·} : X → Closeds X) :=
   isUniformEmbedding_singleton.isEmbedding
 
 @[fun_prop]
-theorem continuous_singleton : Continuous ({·} : α → Closeds α) :=
+theorem continuous_singleton : Continuous ({·} : X → Closeds X) :=
   isEmbedding_singleton.continuous
 
 @[fun_prop]
-theorem isClosedEmbedding_singleton : Topology.IsClosedEmbedding ({·} : α → Closeds α) where
+theorem isClosedEmbedding_singleton : Topology.IsClosedEmbedding ({·} : X → Closeds X) where
   __ := isUniformEmbedding_singleton.isEmbedding
   isClosed_range := by
     rw [← SetLike.coe_injective.preimage_image (s := Set.range ({·})), ← Set.range_comp]
@@ -415,70 +415,70 @@ theorem isClosedEmbedding_singleton : Topology.IsClosedEmbedding ({·} : α → 
       uniformContinuous_coe.continuous
 
 @[simp]
-theorem discreteUniformity_iff : DiscreteUniformity (Closeds α) ↔ DiscreteUniformity α :=
+theorem discreteUniformity_iff : DiscreteUniformity (Closeds X) ↔ DiscreteUniformity X :=
   ⟨fun _ => isUniformEmbedding_singleton.discreteUniformity, fun _ => inferInstance⟩
 
 end T0Space
 
-theorem uniformContinuous_sup : UniformContinuous (fun x : Closeds α × Closeds α => x.1 ⊔ x.2) :=
+theorem uniformContinuous_sup : UniformContinuous (fun x : Closeds X × Closeds X => x.1 ⊔ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_union.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
 theorem _root_.UniformContinuous.sup_closeds
-    {f g : α → Closeds β} (hf : UniformContinuous f) (hg : UniformContinuous g) :
+    {f g : X → Closeds Y} (hf : UniformContinuous f) (hg : UniformContinuous g) :
     UniformContinuous (fun x => f x ⊔ g x) :=
   uniformContinuous_sup.comp <| hf.prodMk hg
 
-instance : ContinuousSup (Closeds α) :=
+instance : ContinuousSup (Closeds X) :=
   ⟨uniformContinuous_sup.continuous⟩
 
-theorem uniformContinuous_prod : UniformContinuous (fun x : Closeds α × Closeds β => x.1 ×ˢ x.2) :=
+theorem uniformContinuous_prod : UniformContinuous (fun x : Closeds X × Closeds Y => x.1 ×ˢ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_prod.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
-theorem _root_.UniformContinuous.prod_closeds {f : α → Closeds β} {g : α → Closeds γ}
+theorem _root_.UniformContinuous.prod_closeds {f : X → Closeds Y} {g : X → Closeds Z}
     (hf : UniformContinuous f) (hg : UniformContinuous g) :
     UniformContinuous (fun x => f x ×ˢ g x) :=
   uniformContinuous_prod.comp (hf.prodMk hg)
 
 @[fun_prop]
-theorem continuous_prod : Continuous (fun x : Closeds α × Closeds β => x.1 ×ˢ x.2) :=
+theorem continuous_prod : Continuous (fun x : Closeds X × Closeds Y => x.1 ×ˢ x.2) :=
   uniformContinuous_prod.continuous
 
-instance : T0Space (Closeds α) := by
-  suffices ∀ F₁ F₂ : Closeds α, Inseparable F₁ F₂ → F₁ ≤ F₂ from
+instance : T0Space (Closeds X) := by
+  suffices ∀ F₁ F₂ : Closeds X, Inseparable F₁ F₂ → F₁ ≤ F₂ from
     ⟨fun F₁ F₂ h => le_antisymm (this F₁ F₂ h) (this F₂ F₁ h.symm)⟩
   refine fun F₁ F₂ h x hx₁ => isClosed_iff_frequently.mp F₂.isClosed _ ?_
   rw [nhds_eq_comap_uniformity, Filter.frequently_comap, Filter.frequently_iff]
-  intro (U : SetRel α α) hU
-  obtain ⟨h : (F₁ : Set α) ⊆ U.preimage F₂, -⟩ :=
+  intro (U : SetRel X X) hU
+  obtain ⟨h : (F₁ : Set X) ⊆ U.preimage F₂, -⟩ :=
     mem_of_mem_nhds <| h.nhds_le_uniformity <| Filter.preimage_mem_comap <| Filter.mem_lift' hU
   obtain ⟨y, hy, hxy⟩ := h hx₁
   exact ⟨(x, y), hxy, y, rfl, hy⟩
 
-theorem isUniformInducing_closure : IsUniformInducing (Closeds.closure (α := α)) :=
+theorem isUniformInducing_closure : IsUniformInducing (Closeds.closure (X := X)) :=
   isUniformEmbedding_coe.isUniformInducing.of_comp_iff.mp
     UniformSpace.hausdorff.isUniformInducing_closure
 
-theorem uniformContinuous_closure : UniformContinuous (Closeds.closure (α := α)) :=
+theorem uniformContinuous_closure : UniformContinuous (Closeds.closure (X := X)) :=
   isUniformInducing_closure.uniformContinuous
 
 @[fun_prop]
-theorem continuous_closure : Continuous (Closeds.closure (α := α)) :=
+theorem continuous_closure : Continuous (Closeds.closure (X := X)) :=
   uniformContinuous_closure.continuous
 
-instance [CompactSpace α] : CompactSpace (Closeds α) where
+instance [CompactSpace X] : CompactSpace (Closeds X) where
   isCompact_univ := by simpa [gi.l_surjective.range_eq]
     using isCompact_univ.image continuous_closure
 
 @[simp]
-theorem compactSpace_iff : CompactSpace (Closeds α) ↔ CompactSpace α := by
+theorem compactSpace_iff : CompactSpace (Closeds X) ↔ CompactSpace X := by
   refine ⟨fun _ => compactSpace_of_finite_subfamily_closed fun {ι} F hF₁ hF₂ => ?_,
     fun _ => inferInstance⟩
   have := isClopen_singleton_bot.compl.isClosed.isCompact.elim_finite_subfamily_closed
-    (fun i => {C : Closeds α | ↑C ⊆ F i})
+    (fun i => {C : Closeds X | ↑C ⊆ F i})
     (fun i => isClosed_subsets_of_isClosed (hF₁ i))
   simp_rw [Set.disjoint_compl_left_iff_subset, ← Set.ofPred_forall, ← Set.subset_iInter_iff, hF₂,
     Set.subset_empty_iff, coe_eq_empty, Set.ofPred_eq_eq_singleton] at this
@@ -487,123 +487,123 @@ theorem compactSpace_iff : CompactSpace (Closeds α) ↔ CompactSpace α := by
   exact ⟨s, congr($hs)⟩
 
 @[simp]
-theorem noncompactSpace_iff : NoncompactSpace (Closeds α) ↔ NoncompactSpace α := by
+theorem noncompactSpace_iff : NoncompactSpace (Closeds X) ↔ NoncompactSpace X := by
   simp_rw [← not_compactSpace_iff, compactSpace_iff]
 
-instance [NoncompactSpace α] : NoncompactSpace (Closeds α) :=
+instance [NoncompactSpace X] : NoncompactSpace (Closeds X) :=
   noncompactSpace_iff.mpr ‹_›
 
 end TopologicalSpace.Closeds
 
 namespace TopologicalSpace.Compacts
 
-instance uniformSpace : UniformSpace (Compacts α) :=
-  .replaceTopology (.comap (↑) (.hausdorff α)) <| ext_nhds fun K ↦ by
+instance uniformSpace : UniformSpace (Compacts X) :=
+  .replaceTopology (.comap (↑) (.hausdorff X)) <| ext_nhds fun K ↦ by
     simp_rw [nhds_induced, K.isCompact.nhds_hausdorff_eq_nhds_vietoris]
 
 theorem uniformity_def :
-    𝓤 (Compacts α) = .comap (Prod.map (↑) (↑)) ((𝓤 α).lift' hausdorffEntourage) :=
+    𝓤 (Compacts X) = .comap (Prod.map (↑) (↑)) ((𝓤 X).lift' hausdorffEntourage) :=
   rfl
 
 theorem _root_.Filter.HasBasis.uniformity_compacts
-    {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)} (h : (𝓤 α).HasBasis p s) :
-    (𝓤 (Compacts α)).HasBasis p (fun i => Prod.map (↑) (↑) ⁻¹' (hausdorffEntourage (s i))) :=
+    {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)} (h : (𝓤 X).HasBasis p s) :
+    (𝓤 (Compacts X)).HasBasis p (fun i => Prod.map (↑) (↑) ⁻¹' (hausdorffEntourage (s i))) :=
   h.uniformity_hausdorff.comap _
 
-theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : Compacts α → Set α) where
+theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : Compacts X → Set X) where
   injective := SetLike.coe_injective
   comap_uniformity := rfl
 
-theorem uniformContinuous_coe : UniformContinuous ((↑) : Compacts α → Set α) :=
+theorem uniformContinuous_coe : UniformContinuous ((↑) : Compacts X → Set X) :=
   isUniformEmbedding_coe.uniformContinuous
 
-theorem isUniformEmbedding_toCloseds [T2Space α] : IsUniformEmbedding (toCloseds (α := α)) where
+theorem isUniformEmbedding_toCloseds [T2Space X] : IsUniformEmbedding (toCloseds (X := X)) where
   injective := toCloseds_injective
   comap_uniformity := Filter.comap_comap
 
-theorem uniformContinuous_toCloseds [T2Space α] : UniformContinuous (toCloseds (α := α)) :=
+theorem uniformContinuous_toCloseds [T2Space X] : UniformContinuous (toCloseds (X := X)) :=
   isUniformEmbedding_toCloseds.uniformContinuous
 
 @[fun_prop]
-theorem isEmbedding_toCloseds [T2Space α] : IsEmbedding (toCloseds (α := α)) :=
+theorem isEmbedding_toCloseds [T2Space X] : IsEmbedding (toCloseds (X := X)) :=
   isUniformEmbedding_toCloseds.isEmbedding
 
 @[fun_prop]
-theorem continuous_toCloseds [T2Space α] : Continuous (toCloseds (α := α)) :=
+theorem continuous_toCloseds [T2Space X] : Continuous (toCloseds (X := X)) :=
   uniformContinuous_toCloseds.continuous
 
 @[fun_prop]
-theorem isClosedEmbedding_toCloseds [T2Space α] [CompleteSpace α] :
-    IsClosedEmbedding (toCloseds (α := α)) where
+theorem isClosedEmbedding_toCloseds [T2Space X] [CompleteSpace X] :
+    IsClosedEmbedding (toCloseds (X := X)) where
   __ := isEmbedding_toCloseds
   isClosed_range :=
-    (show Set.range (toCloseds (α := α)) = {s : Closeds α | TotallyBounded (s : Set α)} from
+    (show Set.range (toCloseds (X := X)) = {s : Closeds X | TotallyBounded (s : Set X)} from
       subset_antisymm
         (Set.range_subset_iff.mpr fun K => K.isCompact.totallyBounded)
         (fun K hK => ⟨⟨K, hK.isCompact_of_isClosed K.isClosed⟩, rfl⟩)) ▸
       Closeds.isClosed_setOfPred_totallyBounded
 
-theorem totallyBounded_subsets_of_totallyBounded {t : Set α} (ht : TotallyBounded t) :
-    TotallyBounded {K : Compacts α | ↑K ⊆ t} :=
+theorem totallyBounded_subsets_of_totallyBounded {t : Set X} (ht : TotallyBounded t) :
+    TotallyBounded {K : Compacts X | ↑K ⊆ t} :=
   totallyBounded_preimage isUniformEmbedding_coe.isUniformInducing ht.powerset_hausdorff
 
-theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : α → Compacts α) :=
+theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : X → Compacts X) :=
   isUniformEmbedding_coe.of_comp_iff.mp UniformSpace.hausdorff.isUniformEmbedding_singleton
 
-theorem uniformContinuous_singleton : UniformContinuous ({·} : α → Compacts α) :=
+theorem uniformContinuous_singleton : UniformContinuous ({·} : X → Compacts X) :=
   isUniformEmbedding_singleton.uniformContinuous
 
 theorem uniformContinuous_sup :
-    UniformContinuous (fun x : Compacts α × Compacts α => x.1 ⊔ x.2) :=
+    UniformContinuous (fun x : Compacts X × Compacts X => x.1 ⊔ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_union.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
 theorem _root_.UniformContinuous.sup_compacts
-    {f g : α → Compacts β} (hf : UniformContinuous f) (hg : UniformContinuous g) :
+    {f g : X → Compacts Y} (hf : UniformContinuous f) (hg : UniformContinuous g) :
     UniformContinuous (fun x => f x ⊔ g x) :=
   uniformContinuous_sup.comp <| hf.prodMk hg
 
 theorem uniformContinuous_prod :
-    UniformContinuous (fun x : Compacts α × Compacts β => x.1 ×ˢ x.2) :=
+    UniformContinuous (fun x : Compacts X × Compacts Y => x.1 ×ˢ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_prod.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
-theorem _root_.UniformContinuous.prod_compacts {f : α → Compacts β} {g : α → Compacts γ}
+theorem _root_.UniformContinuous.prod_compacts {f : X → Compacts Y} {g : X → Compacts Z}
     (hf : UniformContinuous f) (hg : UniformContinuous g) :
     UniformContinuous (fun x => f x ×ˢ g x) :=
   uniformContinuous_prod.comp (hf.prodMk hg)
 
-theorem _root_.UniformContinuous.compacts_map {f : α → β} (hf : UniformContinuous f) :
+theorem _root_.UniformContinuous.compacts_map {f : X → Y} (hf : UniformContinuous f) :
     UniformContinuous (Compacts.map f hf.continuous) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <| hf.image_hausdorff.comp uniformContinuous_coe
 
-theorem _root_.IsUniformInducing.compacts_map {f : α → β} (hf : IsUniformInducing f) :
+theorem _root_.IsUniformInducing.compacts_map {f : X → Y} (hf : IsUniformInducing f) :
     IsUniformInducing (Compacts.map f hf.uniformContinuous.continuous) :=
   .of_comp hf.uniformContinuous.compacts_map uniformContinuous_coe <|
     hf.image_hausdorff.comp isUniformEmbedding_coe.isUniformInducing
 
-theorem _root_.IsUniformEmbedding.compacts_map {f : α → β} (hf : IsUniformEmbedding f) :
+theorem _root_.IsUniformEmbedding.compacts_map {f : X → Y} (hf : IsUniformEmbedding f) :
     IsUniformEmbedding (Compacts.map f hf.uniformContinuous.continuous) where
   __ := hf.isUniformInducing.compacts_map
   injective := map_injective hf.uniformContinuous.continuous hf.injective
 
-instance [DiscreteUniformity α] : DiscreteUniformity (Compacts α) :=
+instance [DiscreteUniformity X] : DiscreteUniformity (Compacts X) :=
   isUniformEmbedding_coe.discreteUniformity
 
 @[simp]
-theorem discreteUniformity_iff : DiscreteUniformity (Compacts α) ↔ DiscreteUniformity α :=
+theorem discreteUniformity_iff : DiscreteUniformity (Compacts X) ↔ DiscreteUniformity X :=
   ⟨fun _ => isUniformEmbedding_singleton.discreteUniformity, fun _ => inferInstance⟩
 
-instance [CompleteSpace α] : CompleteSpace (Compacts α) := by
+instance [CompleteSpace X] : CompleteSpace (Compacts X) := by
   refine ⟨fun {f} ⟨_, hf⟩ => ?_⟩
-  grw [← Filter.curry_le_prod, (𝓤 α).basis_sets.uniformity_compacts.ge_iff] at hf
-  change ∀ {U} (hU : U ∈ 𝓤 α), ∀ᶠ K in f, ∀ᶠ K' in f, (↑K, ↑K') ∈ hausdorffEntourage U at hf
-  let l : Filter α := f.lift' fun s => ⋃ K ∈ s, K
+  grw [← Filter.curry_le_prod, (𝓤 X).basis_sets.uniformity_compacts.ge_iff] at hf
+  change ∀ {U} (hU : U ∈ 𝓤 X), ∀ᶠ K in f, ∀ᶠ K' in f, (↑K, ↑K') ∈ hausdorffEntourage U at hf
+  let l : Filter X := f.lift' fun s => ⋃ K ∈ s, K
   have hl : l.TotallyBounded := by
     intro U hU
-    obtain ⟨V : SetRel α α, hV, hVU⟩ := comp_mem_uniformity_sets hU
+    obtain ⟨V : SetRel X X, hV, hVU⟩ := comp_mem_uniformity_sets hU
     obtain ⟨K, hK⟩ := hf (symm_le_uniformity hV) |>.exists
     obtain ⟨t, ht₁, ht₂⟩ := K.isCompact.totallyBounded V hV
     rw [← SetRel.preimage_eq_biUnion] at ht₂
@@ -611,7 +611,7 @@ instance [CompleteSpace α] : CompleteSpace (Compacts α) := by
     rw [Set.iUnion₂_subset_iff]
     intro K' ⟨_, (hK' : ↑K' ⊆ V.preimage K)⟩
     grw [← hVU, SetRel.preimage_comp, ← ht₂, hK']
-  let L : Compacts α := ⟨{x | ClusterPt x l}, hl.isCompact_setOfPred_clusterPt⟩
+  let L : Compacts X := ⟨{x | ClusterPt x l}, hl.isCompact_setOfPred_clusterPt⟩
   exists L
   simp_rw [nhds_eq_comap_uniformity']
   rw [uniformity_hasBasis_closed.uniformity_compacts.comap _ |>.ge_iff]
@@ -646,112 +646,112 @@ end TopologicalSpace.Compacts
 
 namespace TopologicalSpace.NonemptyCompacts
 
-instance uniformSpace : UniformSpace (NonemptyCompacts α) :=
-  .replaceTopology (.comap (↑) (.hausdorff α)) <| ext_nhds fun K ↦ by
+instance uniformSpace : UniformSpace (NonemptyCompacts X) :=
+  .replaceTopology (.comap (↑) (.hausdorff X)) <| ext_nhds fun K ↦ by
     simp_rw [nhds_induced, K.isCompact.nhds_hausdorff_eq_nhds_vietoris]
 
 theorem uniformity_def :
-    𝓤 (NonemptyCompacts α) = .comap (Prod.map (↑) (↑)) ((𝓤 α).lift' hausdorffEntourage) :=
+    𝓤 (NonemptyCompacts X) = .comap (Prod.map (↑) (↑)) ((𝓤 X).lift' hausdorffEntourage) :=
   rfl
 
 theorem _root_.Filter.HasBasis.uniformity_nonemptyCompacts
-    {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)} (h : (𝓤 α).HasBasis p s) :
-    (𝓤 (NonemptyCompacts α)).HasBasis p
+    {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)} (h : (𝓤 X).HasBasis p s) :
+    (𝓤 (NonemptyCompacts X)).HasBasis p
       (fun i => Prod.map (↑) (↑) ⁻¹' (hausdorffEntourage (s i))) :=
   h.uniformity_hausdorff.comap _
 
-theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : NonemptyCompacts α → Set α) where
+theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : NonemptyCompacts X → Set X) where
   injective := SetLike.coe_injective
   comap_uniformity := rfl
 
-theorem uniformContinuous_coe : UniformContinuous ((↑) : NonemptyCompacts α → Set α) :=
+theorem uniformContinuous_coe : UniformContinuous ((↑) : NonemptyCompacts X → Set X) :=
   isUniformEmbedding_coe.uniformContinuous
 
-theorem isUniformEmbedding_toCloseds [T2Space α] : IsUniformEmbedding (toCloseds (α := α)) where
+theorem isUniformEmbedding_toCloseds [T2Space X] : IsUniformEmbedding (toCloseds (X := X)) where
   injective := toCloseds_injective
   comap_uniformity := Filter.comap_comap
 
-theorem uniformContinuous_toCloseds [T2Space α] : UniformContinuous (toCloseds (α := α)) :=
+theorem uniformContinuous_toCloseds [T2Space X] : UniformContinuous (toCloseds (X := X)) :=
   isUniformEmbedding_toCloseds.uniformContinuous
 
 @[fun_prop]
-theorem isEmbedding_toCloseds [T2Space α] : IsEmbedding (toCloseds (α := α)) :=
+theorem isEmbedding_toCloseds [T2Space X] : IsEmbedding (toCloseds (X := X)) :=
   isUniformEmbedding_toCloseds.isEmbedding
 
 @[fun_prop]
-theorem continuous_toCloseds [T2Space α] : Continuous (toCloseds (α := α)) :=
+theorem continuous_toCloseds [T2Space X] : Continuous (toCloseds (X := X)) :=
   uniformContinuous_toCloseds.continuous
 
 @[fun_prop]
-theorem isClosedEmbedding_toCloseds [T2Space α] [CompleteSpace α] :
-    IsClosedEmbedding (toCloseds (α := α)) :=
+theorem isClosedEmbedding_toCloseds [T2Space X] [CompleteSpace X] :
+    IsClosedEmbedding (toCloseds (X := X)) :=
   Compacts.isClosedEmbedding_toCloseds.comp isClosedEmbedding_toCompacts
 
-theorem isUniformEmbedding_toCompacts : IsUniformEmbedding (toCompacts (α := α)) where
+theorem isUniformEmbedding_toCompacts : IsUniformEmbedding (toCompacts (X := X)) where
   injective := toCompacts_injective
   comap_uniformity := Filter.comap_comap
 
-theorem uniformContinuous_toCompacts : UniformContinuous (toCompacts (α := α)) :=
+theorem uniformContinuous_toCompacts : UniformContinuous (toCompacts (X := X)) :=
   isUniformEmbedding_toCompacts.uniformContinuous
 
-theorem totallyBounded_subsets_of_totallyBounded {t : Set α} (ht : TotallyBounded t) :
-    TotallyBounded {K : NonemptyCompacts α | ↑K ⊆ t} :=
+theorem totallyBounded_subsets_of_totallyBounded {t : Set X} (ht : TotallyBounded t) :
+    TotallyBounded {K : NonemptyCompacts X | ↑K ⊆ t} :=
   totallyBounded_preimage isUniformEmbedding_coe.isUniformInducing ht.powerset_hausdorff
 
-theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : α → NonemptyCompacts α) :=
+theorem isUniformEmbedding_singleton : IsUniformEmbedding ({·} : X → NonemptyCompacts X) :=
   isUniformEmbedding_coe.of_comp_iff.mp UniformSpace.hausdorff.isUniformEmbedding_singleton
 
-theorem uniformContinuous_singleton : UniformContinuous ({·} : α → NonemptyCompacts α) :=
+theorem uniformContinuous_singleton : UniformContinuous ({·} : X → NonemptyCompacts X) :=
   isUniformEmbedding_singleton.uniformContinuous
 
 theorem uniformContinuous_sup :
-    UniformContinuous (fun x : NonemptyCompacts α × NonemptyCompacts α => x.1 ⊔ x.2) :=
+    UniformContinuous (fun x : NonemptyCompacts X × NonemptyCompacts X => x.1 ⊔ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_union.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
 theorem _root_.UniformContinuous.sup_nonemptyCompacts
-    {f g : α → NonemptyCompacts β} (hf : UniformContinuous f) (hg : UniformContinuous g) :
+    {f g : X → NonemptyCompacts Y} (hf : UniformContinuous f) (hg : UniformContinuous g) :
     UniformContinuous (fun x => f x ⊔ g x) :=
   uniformContinuous_sup.comp <| hf.prodMk hg
 
 theorem uniformContinuous_prod :
-    UniformContinuous (fun x : NonemptyCompacts α × NonemptyCompacts β => x.1 ×ˢ x.2) :=
+    UniformContinuous (fun x : NonemptyCompacts X × NonemptyCompacts Y => x.1 ×ˢ x.2) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <|
     UniformSpace.hausdorff.uniformContinuous_prod.comp <|
       uniformContinuous_coe.prodMap uniformContinuous_coe
 
 theorem _root_.UniformContinuous.prod_nonemptyCompacts
-    {f : α → NonemptyCompacts β} {g : α → NonemptyCompacts γ} (hf : UniformContinuous f)
+    {f : X → NonemptyCompacts Y} {g : X → NonemptyCompacts Z} (hf : UniformContinuous f)
     (hg : UniformContinuous g) : UniformContinuous (fun x => f x ×ˢ g x) :=
   uniformContinuous_prod.comp (hf.prodMk hg)
 
-theorem _root_.UniformContinuous.nonemptyCompacts_map {f : α → β} (hf : UniformContinuous f) :
+theorem _root_.UniformContinuous.nonemptyCompacts_map {f : X → Y} (hf : UniformContinuous f) :
     UniformContinuous (NonemptyCompacts.map f hf.continuous) :=
   isUniformEmbedding_coe.uniformContinuous_iff.mpr <| hf.image_hausdorff.comp uniformContinuous_coe
 
-theorem _root_.IsUniformInducing.nonemptyCompacts_map {f : α → β} (hf : IsUniformInducing f) :
+theorem _root_.IsUniformInducing.nonemptyCompacts_map {f : X → Y} (hf : IsUniformInducing f) :
     IsUniformInducing (NonemptyCompacts.map f hf.uniformContinuous.continuous) :=
   .of_comp hf.uniformContinuous.nonemptyCompacts_map uniformContinuous_coe <|
     hf.image_hausdorff.comp isUniformEmbedding_coe.isUniformInducing
 
-theorem _root_.IsUniformEmbedding.nonemptyCompacts_map {f : α → β} (hf : IsUniformEmbedding f) :
+theorem _root_.IsUniformEmbedding.nonemptyCompacts_map {f : X → Y} (hf : IsUniformEmbedding f) :
     IsUniformEmbedding (NonemptyCompacts.map f hf.uniformContinuous.continuous) where
   __ := hf.isUniformInducing.nonemptyCompacts_map
   injective := map_injective hf.uniformContinuous.continuous hf.injective
 
-instance [DiscreteUniformity α] : DiscreteUniformity (NonemptyCompacts α) :=
+instance [DiscreteUniformity X] : DiscreteUniformity (NonemptyCompacts X) :=
   isUniformEmbedding_coe.discreteUniformity
 
 @[simp]
-theorem discreteUniformity_iff : DiscreteUniformity (NonemptyCompacts α) ↔ DiscreteUniformity α :=
+theorem discreteUniformity_iff : DiscreteUniformity (NonemptyCompacts X) ↔ DiscreteUniformity X :=
   ⟨fun _ => isUniformEmbedding_singleton.discreteUniformity, fun _ => inferInstance⟩
 
-instance [CompleteSpace α] : CompleteSpace (NonemptyCompacts α) :=
+instance [CompleteSpace X] : CompleteSpace (NonemptyCompacts X) :=
   isUniformEmbedding_toCompacts.completeSpace isClosedEmbedding_toCompacts.isClosed_range.isComplete
 
 @[simp]
-theorem completeSpace_iff : CompleteSpace (NonemptyCompacts α) ↔ CompleteSpace α := by
+theorem completeSpace_iff : CompleteSpace (NonemptyCompacts X) ↔ CompleteSpace X := by
   refine ⟨fun _ => ⟨fun {f} hf => ?_⟩, fun _ => inferInstance⟩
   obtain ⟨K, hK⟩ := CompleteSpace.complete <| hf.map uniformContinuous_singleton
   obtain ⟨x, hx⟩ := K.nonempty
@@ -763,7 +763,7 @@ theorem completeSpace_iff : CompleteSpace (NonemptyCompacts α) ↔ CompleteSpac
 
 @[simp]
 theorem _root_.TopologicalSpace.Compacts.completeSpace_iff :
-    CompleteSpace (Compacts α) ↔ CompleteSpace α where
+    CompleteSpace (Compacts X) ↔ CompleteSpace X where
   mp _ :=
     NonemptyCompacts.completeSpace_iff.mp <|
       NonemptyCompacts.isUniformEmbedding_toCompacts.completeSpace

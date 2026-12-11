@@ -63,7 +63,7 @@ Scott topology, preorder, d-topology
 
 open Set
 
-variable {α β : Type*}
+variable {X Y : Type*}
 
 namespace Topology
 
@@ -100,28 +100,28 @@ A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound
 For mild conditions on `D`, this is equivalent to saying that open sets are `DirSupInaccOn D`,
 and closed sets are `DirSupClosedOn D`.
 -/
-class IsScottHausdorff (α) (D : Set (Set α)) [Preorder α] [TopologicalSpace α] : Prop where
-  topology_eq_scottHausdorff : ‹TopologicalSpace α› = scottHausdorff α D
+class IsScottHausdorff (X) (D : Set (Set X)) [Preorder X] [TopologicalSpace X] : Prop where
+  topology_eq_scottHausdorff : ‹TopologicalSpace X› = scottHausdorff X D
 
-instance (α) (D : Set (Set α)) [Preorder α] : @IsScottHausdorff α D _ (scottHausdorff α D) :=
-  @IsScottHausdorff.mk _ _ _ (scottHausdorff α D) rfl
+instance (X) (D : Set (Set X)) [Preorder X] : @IsScottHausdorff X D _ (scottHausdorff X D) :=
+  @IsScottHausdorff.mk _ _ _ (scottHausdorff X D) rfl
 
 namespace IsScottHausdorff
-variable {s : Set α} {D : Set (Set α)} [t : TopologicalSpace α]
+variable {s : Set X} {D : Set (Set X)} [t : TopologicalSpace X]
 
 section Preorder
-variable [Preorder α]
+variable [Preorder X]
 
 section General
-variable [IsScottHausdorff α D]
+variable [IsScottHausdorff X D]
 
-variable (α D) in
-lemma topology_eq : ‹_› = scottHausdorff α D := topology_eq_scottHausdorff
+variable (X D) in
+lemma topology_eq : ‹_› = scottHausdorff X D := topology_eq_scottHausdorff
 
 lemma isOpen_iff :
-    IsOpen s ↔ ∀ ⦃d : Set α⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → ∀ ⦃a : α⦄, IsLUB d a →
+    IsOpen s ↔ ∀ ⦃d : Set X⦄, d ∈ D → d.Nonempty → DirectedOn (· ≤ ·) d → ∀ ⦃a : X⦄, IsLUB d a →
       a ∈ s → ∃ b ∈ d, Ici b ∩ d ⊆ s := by
-  simp +instances [topology_eq_scottHausdorff (α := α) (D := D), IsOpen, scottHausdorff]
+  simp +instances [topology_eq_scottHausdorff (X := X) (D := D), IsOpen, scottHausdorff]
 
 lemma dirSupInaccOn_of_isOpen (h : IsOpen s) : DirSupInaccOn D s :=
   .of_inter_subset (isOpen_iff.1 h)
@@ -135,8 +135,8 @@ theorem dirSupInaccOn_interior : DirSupInaccOn D (interior s) :=
 theorem dirSupClosedOn_closure : DirSupClosedOn D (closure s) :=
   dirSupClosedOn_of_isClosed isClosed_closure
 
-theorem mem_closure_of_isLUB {d : Set α} (hD : d ∈ D) (hd : d ⊆ s)
-    (hd₀ : d.Nonempty) (hd₁ : DirectedOn (· ≤ ·) d) {x : α} (hx : IsLUB d x) : x ∈ closure s :=
+theorem mem_closure_of_isLUB {d : Set X} (hD : d ∈ D) (hd : d ⊆ s)
+    (hd₀ : d.Nonempty) (hd₁ : DirectedOn (· ≤ ·) d) {x : X} (hx : IsLUB d x) : x ∈ closure s :=
   dirSupClosedOn_closure hD (hd.trans subset_closure) hd₀ hd₁ hx
 
 theorem isOpen_iff_dirSupInaccOn (hDL : IsLowerSet D) : IsOpen s ↔ DirSupInaccOn D s := by
@@ -154,7 +154,7 @@ theorem isClosed_of_isUpperSet (hDL : IsLowerSet D) (h : IsUpperSet s) : IsClose
 end General
 
 section univ
-variable [IsScottHausdorff α univ]
+variable [IsScottHausdorff X univ]
 
 theorem isOpen_iff_dirSupInacc : IsOpen s ↔ DirSupInacc s := by
   rw [isOpen_iff_dirSupInaccOn isLowerSet_univ, dirSupInaccOn_univ]
@@ -171,7 +171,7 @@ theorem dirSupClosed_closure : DirSupClosed (closure s) := by
   exact isClosed_closure
 
 /-- This theorem can fail in partial orders if the assumption that `d` is directed is added. -/
-theorem closure_subset_setOfPred_isLUB (s : Set α) :
+theorem closure_subset_setOfPred_isLUB (s : Set X) :
     closure s ⊆ {x | ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x} := by
   rw [IsClosed.closure_subset_iff]
   · exact fun x hx ↦ ⟨{x}, singleton_subset_iff.2 hx, singleton_nonempty x, isLUB_singleton⟩
@@ -186,12 +186,12 @@ theorem closure_subset_setOfPred_isLUB (s : Set α) :
     · exact hx.2 fun z hz ↦ (hf hz).2 (upperBounds_mono_set (subset_iUnion _ ⟨z, hz⟩) hy)
 
 /-- This theorem can fail in partial orders if the assumption that `d` is directed is added. -/
-theorem exists_isLUB_of_mem_closure {s : Set α} {x : α} (hx : x ∈ closure s) :
+theorem exists_isLUB_of_mem_closure {s : Set X} {x : X} (hx : x ∈ closure s) :
     ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x :=
   closure_subset_setOfPred_isLUB s hx
 
-private theorem continuous_of_image [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
-    {f : α → β} (hf : LeftOrdContinuous f) (H : ∀ s, DirectedOn (· ≤ ·) (f '' s)) :
+private theorem continuous_of_image [Preorder Y] [TopologicalSpace Y] [IsScottHausdorff Y univ]
+    {f : X → Y} (hf : LeftOrdContinuous f) (H : ∀ s, DirectedOn (· ≤ ·) (f '' s)) :
     Continuous f := by
   rw [continuous_iff_image_closure_subset_closure_image]
   rintro s _ ⟨y, hy, rfl⟩
@@ -202,22 +202,22 @@ end univ
 end Preorder
 
 section LinearOrder
-variable [LinearOrder α] [IsScottHausdorff α univ]
+variable [LinearOrder X] [IsScottHausdorff X univ]
 
-theorem closure_eq_setOfPred_isLUB (s : Set α) :
+theorem closure_eq_setOfPred_isLUB (s : Set X) :
     closure s = {x | ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x} := by
   apply (closure_subset_setOfPred_isLUB s).antisymm
   rintro x ⟨d, hd, hd₀, hx⟩
   exact mem_closure_of_isLUB (mem_univ _) hd hd₀ (.of_linearOrder _) hx
 
-theorem mem_closure_iff_isLUB {s : Set α} {x : α} :
+theorem mem_closure_iff_isLUB {s : Set X} {x : X} :
     x ∈ closure s ↔ ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x :=
   Set.ext_iff.1 (closure_eq_setOfPred_isLUB s) x
 
 /-- See `continuous_of_leftOrdContinuous'` for a version that instead requires the codomain to be
 linearly ordered. -/
-theorem continuous_of_leftOrdContinuous [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
-    {f : α → β} (hf : LeftOrdContinuous f) : Continuous f :=
+theorem continuous_of_leftOrdContinuous [Preorder Y] [TopologicalSpace Y] [IsScottHausdorff Y univ]
+    {f : X → Y} (hf : LeftOrdContinuous f) : Continuous f :=
   continuous_of_image hf hf.mono.directedOn_le_image
 
 /-- See `LeftOrdContinuous.continuous'` for a version that instead requires the codomain to be
@@ -226,8 +226,8 @@ alias _root_.LeftOrdContinuous.continuous := continuous_of_leftOrdContinuous
 
 /-- See `continuous_of_leftOrdContinuous` for a version that instead requires the domain to be
 linearly ordered. -/
-theorem continuous_of_leftOrdContinuous' [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
-    {f : β → α} (hf : LeftOrdContinuous f) : Continuous f :=
+theorem continuous_of_leftOrdContinuous' [Preorder Y] [TopologicalSpace Y] [IsScottHausdorff Y univ]
+    {f : Y → X} (hf : LeftOrdContinuous f) : Continuous f :=
   continuous_of_image hf fun _ ↦ .of_linearOrder _
 
 /-- See `LeftOrdContinuous.continuous` for a version that instead requires the domain to be
@@ -249,11 +249,11 @@ It is defined as the join of the topology of upper sets and the Scott-Hausdorff 
 def scott (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSpace α :=
   upperSet α ⊔ scottHausdorff α D
 
-lemma upperSet_le_scott [Preorder α] : upperSet α ≤ scott α univ := le_sup_left
+lemma upperSet_le_scott [Preorder X] : upperSet X ≤ scott X univ := le_sup_left
 
-lemma scottHausdorff_le_scott [Preorder α] : scottHausdorff α univ ≤ scott α univ := le_sup_right
+lemma scottHausdorff_le_scott [Preorder X] : scottHausdorff X univ ≤ scott X univ := le_sup_right
 
-variable (α) (D) [Preorder α] [TopologicalSpace α]
+variable (X) (D) [Preorder X] [TopologicalSpace X]
 
 /--
 Predicate for an ordered topological space to be equipped with its Scott topology.
@@ -262,71 +262,71 @@ The Scott topology is defined as the join of the topology of upper sets and the 
 topology.
 -/
 class IsScott : Prop where
-  topology_eq_scott : ‹TopologicalSpace α› = scott α D
+  topology_eq_scott : ‹TopologicalSpace X› = scott X D
 
 end Preorder
 
 namespace IsScott
 section Preorder
-variable (α) (D) [Preorder α] [TopologicalSpace α]
+variable (X) (D) [Preorder X] [TopologicalSpace X]
 
-lemma topology_eq [IsScott α D] : ‹_› = scott α D := topology_eq_scott
+lemma topology_eq [IsScott X D] : ‹_› = scott X D := topology_eq_scott
 
-variable {α} {D} {s : Set α} {a : α}
+variable {X} {D} {s : Set X} {a : X}
 
-lemma isOpen_iff_isUpperSet_and_scottHausdorff_open [IsScott α D] :
-    IsOpen s ↔ IsUpperSet s ∧ IsOpen[scottHausdorff α D] s := by rw [topology_eq α D]; rfl
+lemma isOpen_iff_isUpperSet_and_scottHausdorff_open [IsScott X D] :
+    IsOpen s ↔ IsUpperSet s ∧ IsOpen[scottHausdorff X D] s := by rw [topology_eq X D]; rfl
 
-lemma isOpen_iff_isUpperSet_and_dirSupInaccOn [IsScott α D] :
+lemma isOpen_iff_isUpperSet_and_dirSupInaccOn [IsScott X D] :
     IsOpen s ↔ IsUpperSet s ∧ DirSupInaccOn D s := by
   rw [isOpen_iff_isUpperSet_and_scottHausdorff_open (D := D)]
   refine and_congr_right fun h ↦
-    ⟨IsScottHausdorff.dirSupInaccOn_of_isOpen (t := scottHausdorff α D),
+    ⟨IsScottHausdorff.dirSupInaccOn_of_isOpen (t := scottHausdorff X D),
       fun h' d d₀ d₁ d₂ _ d₃ ha ↦ ?_⟩
   obtain ⟨b, hbd, hbu⟩ := h' d₀ d₁ d₂ d₃ ha
   exact ⟨b, hbd, Subset.trans inter_subset_left (h.Ici_subset hbu)⟩
 
-lemma isClosed_iff_isLowerSet_and_dirSupClosed [IsScott α univ] :
+lemma isClosed_iff_isLowerSet_and_dirSupClosed [IsScott X univ] :
     IsClosed s ↔ IsLowerSet s ∧ DirSupClosed s := by
   rw [← isOpen_compl_iff, isOpen_iff_isUpperSet_and_dirSupInaccOn (D := univ), isUpperSet_compl,
     dirSupInaccOn_univ, dirSupInacc_compl]
 
-lemma isUpperSet_of_isOpen [IsScott α D] : IsOpen s → IsUpperSet s := fun h ↦
+lemma isUpperSet_of_isOpen [IsScott X D] : IsOpen s → IsUpperSet s := fun h ↦
   (isOpen_iff_isUpperSet_and_scottHausdorff_open (D := D).mp h).left
 
-lemma isLowerSet_of_isClosed [IsScott α univ] : IsClosed s → IsLowerSet s := fun h ↦
+lemma isLowerSet_of_isClosed [IsScott X univ] : IsClosed s → IsLowerSet s := fun h ↦
   (isClosed_iff_isLowerSet_and_dirSupClosed.mp h).left
 
-lemma dirSupClosed_of_isClosed [IsScott α univ] : IsClosed s → DirSupClosed s := fun h ↦
+lemma dirSupClosed_of_isClosed [IsScott X univ] : IsClosed s → DirSupClosed s := fun h ↦
   (isClosed_iff_isLowerSet_and_dirSupClosed.mp h).right
 
-lemma lowerClosure_subset_closure [IsScott α univ] : ↑(lowerClosure s) ⊆ closure s := by
-  convert closure.mono (@upperSet_le_scott α _)
-  · rw [@IsUpperSet.closure_eq_lowerClosure α _ (upperSet α) ?_ s]
+lemma lowerClosure_subset_closure [IsScott X univ] : ↑(lowerClosure s) ⊆ closure s := by
+  convert closure.mono (@upperSet_le_scott X _)
+  · rw [@IsUpperSet.closure_eq_lowerClosure X _ (upperSet X) ?_ s]
     infer_instance
-  · exact topology_eq α univ
+  · exact topology_eq X univ
 
-instance [IsScott α univ] : ClosedIicTopology α where
+instance [IsScott X univ] : ClosedIicTopology X where
   isClosed_Iic _ := isClosed_iff_isLowerSet_and_dirSupClosed.2 ⟨.Iic _, .Iic _⟩
 
 /--
 The closure of a singleton `{a}` in the Scott topology is the right-closed left-infinite interval
 `(-∞,a]`.
 -/
-@[simp] lemma closure_singleton [IsScott α univ] : closure {a} = Iic a := le_antisymm
+@[simp] lemma closure_singleton [IsScott X univ] : closure {a} = Iic a := le_antisymm
   (closure_minimal (by rw [singleton_subset_iff, mem_Iic]) isClosed_Iic) <| by
     rw [← LowerSet.coe_Iic, ← lowerClosure_singleton]
     apply lowerClosure_subset_closure
 
-variable [Preorder β] [TopologicalSpace β] [IsScott β univ] {f : α → β}
+variable [Preorder Y] [TopologicalSpace Y] [IsScott Y univ] {f : X → Y}
 
-lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := fun _ b hab ↦ by
+lemma monotone_of_continuous [IsScott X D] (hf : Continuous f) : Monotone f := fun _ b hab ↦ by
   by_contra h
   simpa only [mem_compl_iff, mem_preimage, mem_Iic, le_refl, not_true]
     using isUpperSet_of_isOpen (D := D) ((isOpen_compl_iff.2 isClosed_Iic).preimage hf) hab h
 
-@[simp] lemma upperScottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
-    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : UpperScottContinuousOn D f ↔ Continuous f := by
+@[simp] lemma upperScottContinuousOn_iff_continuous {D : Set (Set X)} [Topology.IsScott X D]
+    (hD : ∀ a b : X, a ≤ b → {a, b} ∈ D) : UpperScottContinuousOn D f ↔ Continuous f := by
   refine ⟨fun h ↦ continuous_def.2 fun u hu ↦ ?_, ?_⟩
   · rw [isOpen_iff_isUpperSet_and_dirSupInaccOn (D := D)]
     exact ⟨(isUpperSet_of_isOpen (D := univ) hu).preimage (h.monotone D hD),
@@ -352,9 +352,9 @@ end Preorder
 
 section CompleteLinearOrder
 
-variable [CompleteLinearOrder α]
+variable [CompleteLinearOrder X]
 
-lemma isOpen_iff_Iic_compl_or_univ [TopologicalSpace α] [Topology.IsScott α univ] (U : Set α) :
+lemma isOpen_iff_Iic_compl_or_univ [TopologicalSpace X] [Topology.IsScott X univ] (U : Set X) :
     IsOpen U ↔ U = univ ∨ ∃ a, (Iic a)ᶜ = U := by
   constructor
   · intro hU
@@ -370,21 +370,21 @@ lemma isOpen_iff_Iic_compl_or_univ [TopologicalSpace α] [Topology.IsScott α un
     · exact isOpen_univ
     · exact isClosed_Iic.isOpen_compl
 
--- N.B. A number of conditions equivalent to `scott α = upper α` are given in Gierz _et al_,
+-- N.B. A number of conditions equivalent to `scott X = upper X` are given in Gierz _et al_,
 -- Chapter III, Exercise 3.23.
-lemma scott_eq_upper_of_completeLinearOrder : scott α univ = upper α := by
-  let := upper α
+lemma scott_eq_upper_of_completeLinearOrder : scott X univ = upper X := by
+  let := upper X
   ext U
-  rw [@Topology.IsUpper.isTopologicalSpace_basis _ _ (upper α)
+  rw [@Topology.IsUpper.isTopologicalSpace_basis _ _ (upper X)
     ({ topology_eq_upperTopology := rfl }) U]
-  let := scott α univ
-  rw [@isOpen_iff_Iic_compl_or_univ _ _ (scott α univ) ({ topology_eq_scott := rfl }) U]
+  let := scott X univ
+  rw [@isOpen_iff_Iic_compl_or_univ _ _ (scott X univ) ({ topology_eq_scott := rfl }) U]
 
 /-- The upper topology on a complete linear order is the Scott topology -/
-instance [TopologicalSpace α] [IsUpper α] : IsScott α univ where
+instance [TopologicalSpace X] [IsUpper X] : IsScott X univ where
   topology_eq_scott := by
     rw [scott_eq_upper_of_completeLinearOrder]
-    exact IsUpper.topology_eq α
+    exact IsUpper.topology_eq X
 
 instance : IsScott Prop univ :=
   let := Prop.completeLinearOrder
@@ -392,8 +392,8 @@ instance : IsScott Prop univ :=
 
 end CompleteLinearOrder
 
-lemma isOpen_iff_upperScottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
-    [IsScott α univ] : IsOpen s ↔ UpperScottContinuous fun x ↦ x ∈ s := by
+lemma isOpen_iff_upperScottContinuous_mem [Preorder X] {s : Set X} [TopologicalSpace X]
+    [IsScott X univ] : IsOpen s ↔ UpperScottContinuous fun x ↦ x ∈ s := by
   rw [← upperScottContinuousOn_univ, upperScottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
   exact isOpen_iff_continuous_mem
 
@@ -410,64 +410,64 @@ def WithScott (α : Type*) := α
 namespace WithScott
 
 /-- `toScott` is the identity function to the `WithScott` of a type. -/
-@[match_pattern] def toScott : α ≃ WithScott α := Equiv.refl _
+@[match_pattern] def toScott : X ≃ WithScott X := Equiv.refl _
 
 /-- `ofScott` is the identity function from the `WithScott` of a type. -/
-@[match_pattern] def ofScott : WithScott α ≃ α := Equiv.refl _
+@[match_pattern] def ofScott : WithScott X ≃ X := Equiv.refl _
 
-@[simp] lemma toScott_symm_eq : (@toScott α).symm = ofScott := rfl
-@[simp] lemma ofScott_symm_eq : (@ofScott α).symm = toScott := rfl
-@[simp] lemma toScott_ofScott (a : WithScott α) : toScott (ofScott a) = a := rfl
-@[simp] lemma ofScott_toScott (a : α) : ofScott (toScott a) = a := rfl
+@[simp] lemma toScott_symm_eq : (@toScott X).symm = ofScott := rfl
+@[simp] lemma ofScott_symm_eq : (@ofScott X).symm = toScott := rfl
+@[simp] lemma toScott_ofScott (a : WithScott X) : toScott (ofScott a) = a := rfl
+@[simp] lemma ofScott_toScott (a : X) : ofScott (toScott a) = a := rfl
 
-lemma toScott_inj {a b : α} : toScott a = toScott b ↔ a = b := Iff.rfl
+lemma toScott_inj {a b : X} : toScott a = toScott b ↔ a = b := Iff.rfl
 
-lemma ofScott_inj {a b : WithScott α} : ofScott a = ofScott b ↔ a = b := Iff.rfl
+lemma ofScott_inj {a b : WithScott X} : ofScott a = ofScott b ↔ a = b := Iff.rfl
 /-- A recursor for `WithScott`. Use as `induction x`. -/
 @[elab_as_elim, cases_eliminator, induction_eliminator]
-protected def rec {β : WithScott α → Sort _}
+protected def rec {β : WithScott X → Sort _}
     (h : ∀ a, β (toScott a)) : ∀ a, β a := fun a ↦ h (ofScott a)
 
-instance [Nonempty α] : Nonempty (WithScott α) := ‹Nonempty α›
-instance [Inhabited α] : Inhabited (WithScott α) := ‹Inhabited α›
+instance [Nonempty X] : Nonempty (WithScott X) := ‹Nonempty X›
+instance [Inhabited X] : Inhabited (WithScott X) := ‹Inhabited X›
 
-variable [Preorder α]
+variable [Preorder X]
 
-instance : Preorder (WithScott α) := ‹Preorder α›
+instance : Preorder (WithScott X) := ‹Preorder X›
 
-instance : TopologicalSpace (WithScott α) :=
-  -- fast_instance% scott α univ fails
-  letI : TopologicalSpace α := scott α univ
-  inferInstanceAs <| TopologicalSpace α
+instance : TopologicalSpace (WithScott X) :=
+  -- fast_instance% scott X univ fails
+  letI : TopologicalSpace X := scott X univ
+  inferInstanceAs <| TopologicalSpace X
 
-instance : IsScott (WithScott α) univ := ⟨rfl⟩
+instance : IsScott (WithScott X) univ := ⟨rfl⟩
 
-lemma isOpen_iff_isUpperSet_and_scottHausdorff_open' {u : Set α} :
-    IsOpen (WithScott.ofScott ⁻¹' u) ↔ IsUpperSet u ∧ (scottHausdorff α univ).IsOpen u := Iff.rfl
+lemma isOpen_iff_isUpperSet_and_scottHausdorff_open' {u : Set X} :
+    IsOpen (WithScott.ofScott ⁻¹' u) ↔ IsUpperSet u ∧ (scottHausdorff X univ).IsOpen u := Iff.rfl
 
 end WithScott
 end Scott
 
-variable [Preorder α]
+variable [Preorder X]
 
-lemma scottHausdorff_le_lower : scottHausdorff α univ ≤ lower α :=
-  let : TopologicalSpace α := scottHausdorff α univ
+lemma scottHausdorff_le_lower : scottHausdorff X univ ≤ lower X :=
+  let : TopologicalSpace X := scottHausdorff X univ
   fun s h ↦ IsScottHausdorff.isOpen_of_isLowerSet isLowerSet_univ <|
-    @IsLower.isLowerSet_of_isOpen (Topology.WithLower α) _ _ _ s h
+    @IsLower.isLowerSet_of_isOpen (Topology.WithLower X) _ _ _ s h
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
-/-- If `α` is equipped with the Scott topology, then it is homeomorphic to `WithScott α`.
+/-- If `X` is equipped with the Scott topology, then it is homeomorphic to `WithScott X`.
 -/
-def IsScott.withScottHomeomorph [IsScott α univ] : WithScott α ≃ₜ α :=
-  WithScott.ofScott.toHomeomorphOfIsInducing ⟨IsScott.topology_eq α univ ▸ induced_id.symm⟩
+def IsScott.withScottHomeomorph [IsScott X univ] : WithScott X ≃ₜ X :=
+  WithScott.ofScott.toHomeomorphOfIsInducing ⟨IsScott.topology_eq X univ ▸ induced_id.symm⟩
 
-lemma IsScott.scottHausdorff_le [IsScott α univ] :
-    scottHausdorff α univ ≤ ‹TopologicalSpace α› := by
-  rw [IsScott.topology_eq α univ, scott]; exact le_sup_right
+lemma IsScott.scottHausdorff_le [IsScott X univ] :
+    scottHausdorff X univ ≤ ‹TopologicalSpace X› := by
+  rw [IsScott.topology_eq X univ, scott]; exact le_sup_right
 
-lemma IsLower.scottHausdorff_le [IsLower α] : scottHausdorff α univ ≤ ‹TopologicalSpace α› := by
-  rw [IsLower.topology_eq α]
+lemma IsLower.scottHausdorff_le [IsLower X] : scottHausdorff X univ ≤ ‹TopologicalSpace X› := by
+  rw [IsLower.topology_eq X]
   exact scottHausdorff_le_lower
 
 end Topology

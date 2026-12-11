@@ -19,7 +19,7 @@ endowed with a filter (instead of just `ℕ` with `atTop`).
 
 ## Main results
 
-Let `α` be a topological space, `β` a uniform space, `Fₙ` and `f` be functions from `α` to `β`
+Let `α` be a topological space, `Y` a uniform space, `Fₙ` and `f` be functions from `α` to `Y`
 (where the index `n` belongs to an indexing type `ι` endowed with a filter `p`).
 
 * `TendstoUniformlyOn F f p s`: the fact that `Fₙ` converges uniformly to `f` on `s`. This means
@@ -59,8 +59,8 @@ open Filter Set Uniform
 
 open scoped Topology Uniformity
 
-variable {α β γ ι : Type*} [UniformSpace β]
-variable {F : ι → α → β} {f : α → β} {s s' : Set α} {x : α} {p : Filter ι} {p' : Filter α}
+variable {α Y Z ι : Type*} [UniformSpace Y]
+variable {F : ι → α → Y} {f : α → Y} {s s' : Set α} {x : α} {p : Filter ι} {p' : Filter α}
 
 /-!
 ### Different notions of uniform convergence
@@ -71,8 +71,8 @@ We define uniform convergence, on a set or in the whole space.
 /-- A sequence of functions `Fₙ` converges uniformly on a filter `p'` to a limiting function `f`
 with respect to the filter `p` if, for any entourage of the diagonal `u`, one has
 `p ×ˢ p'`-eventually `(f x, Fₙ x) ∈ u`. -/
-def TendstoUniformlyOnFilter (F : ι → α → β) (f : α → β) (p : Filter ι) (p' : Filter α) :=
-  ∀ u ∈ 𝓤 β, ∀ᶠ n : ι × α in p ×ˢ p', (f n.snd, F n.fst n.snd) ∈ u
+def TendstoUniformlyOnFilter (F : ι → α → Y) (f : α → Y) (p : Filter ι) (p' : Filter α) :=
+  ∀ u ∈ 𝓤 Y, ∀ᶠ n : ι × α in p ×ˢ p', (f n.snd, F n.fst n.snd) ∈ u
 
 /--
 A sequence of functions `Fₙ` converges uniformly on a filter `p'` to a limiting function `f` w.r.t.
@@ -81,14 +81,14 @@ In other words: one knows nothing about the behavior of `x` in this limit beside
 -/
 theorem tendstoUniformlyOnFilter_iff_tendsto :
     TendstoUniformlyOnFilter F f p p' ↔
-      Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ p') (𝓤 β) :=
+      Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ p') (𝓤 Y) :=
   Iff.rfl
 
 /-- A sequence of functions `Fₙ` converges uniformly on a set `s` to a limiting function `f` with
 respect to the filter `p` if, for any entourage of the diagonal `u`, one has `p`-eventually
 `(f x, Fₙ x) ∈ u` for all `x ∈ s`. -/
-def TendstoUniformlyOn (F : ι → α → β) (f : α → β) (p : Filter ι) (s : Set α) :=
-  ∀ u ∈ 𝓤 β, ∀ᶠ n in p, ∀ x : α, x ∈ s → (f x, F n x) ∈ u
+def TendstoUniformlyOn (F : ι → α → Y) (f : α → Y) (p : Filter ι) (s : Set α) :=
+  ∀ u ∈ 𝓤 Y, ∀ᶠ n in p, ∀ x : α, x ∈ s → (f x, F n x) ∈ u
 
 theorem tendstoUniformlyOn_iff_tendstoUniformlyOnFilter :
     TendstoUniformlyOn F f p s ↔ TendstoUniformlyOnFilter F f p (𝓟 s) := by
@@ -106,15 +106,15 @@ In other words: one knows nothing about the behavior of `x` in this limit beside
 -/
 theorem tendstoUniformlyOn_iff_tendsto :
     TendstoUniformlyOn F f p s ↔
-    Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ 𝓟 s) (𝓤 β) := by
+    Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ 𝓟 s) (𝓤 Y) := by
   simp [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter, tendstoUniformlyOnFilter_iff_tendsto]
 
 /-- A sequence of functions `Fₙ` converges uniformly to a limiting function `f` with respect to a
 filter `p` if, for any entourage of the diagonal `u`, one has `p`-eventually
 `(f x, Fₙ x) ∈ u` for all `x`. -/
 @[wikidata Q1411887]
-def TendstoUniformly (F : ι → α → β) (f : α → β) (p : Filter ι) :=
-  ∀ u ∈ 𝓤 β, ∀ᶠ n in p, ∀ x : α, (f x, F n x) ∈ u
+def TendstoUniformly (F : ι → α → Y) (f : α → Y) (p : Filter ι) :=
+  ∀ u ∈ 𝓤 Y, ∀ᶠ n in p, ∀ x : α, (f x, F n x) ∈ u
 
 theorem tendstoUniformlyOn_univ : TendstoUniformlyOn F f p univ ↔ TendstoUniformly F f p := by
   simp [TendstoUniformlyOn, TendstoUniformly]
@@ -139,7 +139,7 @@ filter `p` iff the function `(n, x) ↦ (f x, Fₙ x)` converges along `p ×ˢ �
 In other words: one knows nothing about the behavior of `x` in this limit.
 -/
 theorem tendstoUniformly_iff_tendsto :
-    TendstoUniformly F f p ↔ Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ ⊤) (𝓤 β) := by
+    TendstoUniformly F f p ↔ Tendsto (fun q : ι × α => (f q.2, F q.1 q.2)) (p ×ˢ ⊤) (𝓤 Y) := by
   simp [tendstoUniformly_iff_tendstoUniformlyOnFilter, tendstoUniformlyOnFilter_iff_tendsto]
 
 /-- Uniform convergence implies pointwise convergence. -/
@@ -174,7 +174,7 @@ theorem TendstoUniformlyOn.mono (h : TendstoUniformlyOn F f p s) (h' : s' ⊆ s)
   tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr
     (h.tendstoUniformlyOnFilter.mono_right (le_principal_iff.mpr <| mem_principal.mpr h'))
 
-theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → β}
+theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → Y}
     (hf : TendstoUniformlyOnFilter F f p p')
     (hff' : ∀ᶠ n : ι × α in p ×ˢ p', Inseparable (F n.fst n.snd) (F' n.fst n.snd)) :
     TendstoUniformlyOnFilter F' f p p' := by
@@ -182,40 +182,40 @@ theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → β}
   exact fun i hi => (hf i hi).congr (hff'.mono fun x hx =>
     (Inseparable.rfl.prod hx).mem_open_iff hi.2)
 
-theorem TendstoUniformlyOnFilter.congr {F' : ι → α → β} (hf : TendstoUniformlyOnFilter F f p p')
+theorem TendstoUniformlyOnFilter.congr {F' : ι → α → Y} (hf : TendstoUniformlyOnFilter F f p p')
     (hff' : ∀ᶠ n : ι × α in p ×ˢ p', F n.fst n.snd = F' n.fst n.snd) :
     TendstoUniformlyOnFilter F' f p p' :=
   hf.congr_inseparable (hff'.mono fun _ h => .of_eq h)
 
-theorem TendstoUniformlyOn.congr_inseparable {F' : ι → α → β} (hf : TendstoUniformlyOn F f p s)
+theorem TendstoUniformlyOn.congr_inseparable {F' : ι → α → Y} (hf : TendstoUniformlyOn F f p s)
     (hff' : ∀ᶠ n in p, ∀ x ∈ s, Inseparable (F n x) (F' n x)) : TendstoUniformlyOn F' f p s := by
   rw [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter] at hf ⊢
   refine hf.congr_inseparable ?_
   rwa [eventually_prod_principal_iff]
 
-theorem TendstoUniformlyOn.congr {F' : ι → α → β} (hf : TendstoUniformlyOn F f p s)
+theorem TendstoUniformlyOn.congr {F' : ι → α → Y} (hf : TendstoUniformlyOn F f p s)
     (hff' : ∀ᶠ n in p, Set.EqOn (F n) (F' n) s) : TendstoUniformlyOn F' f p s :=
   hf.congr_inseparable (hff'.mono fun _ h _ hx => .of_eq (h hx))
 
-lemma tendstoUniformly_congr_inseparable {F' : ι → α → β}
+lemma tendstoUniformly_congr_inseparable {F' : ι → α → Y}
     (hF : ∀ᶠ x in p, ∀ y, Inseparable (F x y) (F' x y)) :
     TendstoUniformly F f p ↔ TendstoUniformly F' f p := by
   rw [← tendstoUniformlyOn_univ, ← tendstoUniformlyOn_univ]
   exact ⟨fun h => h.congr_inseparable (hF.mono fun _ hx y _ => hx y),
     fun h => h.congr_inseparable (hF.mono fun _ hx y _ => (hx y).symm)⟩
 
-lemma tendstoUniformly_congr {F' : ι → α → β} (hF : F =ᶠ[p] F') :
+lemma tendstoUniformly_congr {F' : ι → α → Y} (hF : F =ᶠ[p] F') :
     TendstoUniformly F f p ↔ TendstoUniformly F' f p :=
   tendstoUniformly_congr_inseparable (hF.mono fun _ hx y => .of_eq congr($hx y))
 
-theorem TendstoUniformlyOn.congr_inseparable_right {g : α → β} (hf : TendstoUniformlyOn F f p s)
+theorem TendstoUniformlyOn.congr_inseparable_right {g : α → Y} (hf : TendstoUniformlyOn F f p s)
     (hfg : ∀ x ∈ s, Inseparable (f x) (g x)) : TendstoUniformlyOn F g p s := by
   rw [tendstoUniformlyOn_iff_tendsto, uniformity_hasBasis_open.tendsto_right_iff] at hf ⊢
   refine forall₂_imp (fun i hi hf => ?_) hf
   rw [eventually_prod_principal_iff] at hf ⊢
   exact hf.mono fun x hx y hy => (((hfg y hy).prod .rfl).mem_open_iff hi.2).mp (hx y hy)
 
-theorem TendstoUniformlyOn.congr_right {g : α → β} (hf : TendstoUniformlyOn F f p s)
+theorem TendstoUniformlyOn.congr_right {g : α → Y} (hf : TendstoUniformlyOn F f p s)
     (hfg : EqOn f g s) : TendstoUniformlyOn F g p s :=
   hf.congr_inseparable_right fun _ hx => .of_eq (hfg hx)
 
@@ -224,42 +224,42 @@ protected theorem TendstoUniformly.tendstoUniformlyOn (h : TendstoUniformly F f 
   (tendstoUniformlyOn_univ.2 h).mono (subset_univ s)
 
 /-- Composing on the right by a function preserves uniform convergence on a filter -/
-theorem TendstoUniformlyOnFilter.comp (h : TendstoUniformlyOnFilter F f p p') (g : γ → α) :
+theorem TendstoUniformlyOnFilter.comp (h : TendstoUniformlyOnFilter F f p p') (g : Z → α) :
     TendstoUniformlyOnFilter (fun n => F n ∘ g) (f ∘ g) p (p'.comap g) := by
   rw [tendstoUniformlyOnFilter_iff_tendsto] at h ⊢
   exact h.comp (tendsto_id.prodMap tendsto_comap)
 
 /-- Composing on the right by a function preserves uniform convergence on a set -/
-theorem TendstoUniformlyOn.comp (h : TendstoUniformlyOn F f p s) (g : γ → α) :
+theorem TendstoUniformlyOn.comp (h : TendstoUniformlyOn F f p s) (g : Z → α) :
     TendstoUniformlyOn (fun n => F n ∘ g) (f ∘ g) p (g ⁻¹' s) := by
   rw [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter] at h ⊢
   simpa [TendstoUniformlyOn, comap_principal] using TendstoUniformlyOnFilter.comp h g
 
 /-- Composing on the right by a function preserves uniform convergence -/
-theorem TendstoUniformly.comp (h : TendstoUniformly F f p) (g : γ → α) :
+theorem TendstoUniformly.comp (h : TendstoUniformly F f p) (g : Z → α) :
     TendstoUniformly (fun n => F n ∘ g) (f ∘ g) p := by
   rw [tendstoUniformly_iff_tendstoUniformlyOnFilter] at h ⊢
   simpa [principal_univ, comap_principal] using h.comp g
 
 /-- Composing on the left by a uniformly continuous function preserves
   uniform convergence on a filter -/
-theorem UniformContinuous.comp_tendstoUniformlyOnFilter [UniformSpace γ] {g : β → γ}
+theorem UniformContinuous.comp_tendstoUniformlyOnFilter [UniformSpace Z] {g : Y → Z}
     (hg : UniformContinuous g) (h : TendstoUniformlyOnFilter F f p p') :
     TendstoUniformlyOnFilter (fun i => g ∘ F i) (g ∘ f) p p' := fun _u hu => h _ (hg hu)
 
 /-- Composing on the left by a uniformly continuous function preserves
   uniform convergence on a set -/
-theorem UniformContinuous.comp_tendstoUniformlyOn [UniformSpace γ] {g : β → γ}
+theorem UniformContinuous.comp_tendstoUniformlyOn [UniformSpace Z] {g : Y → Z}
     (hg : UniformContinuous g) (h : TendstoUniformlyOn F f p s) :
     TendstoUniformlyOn (fun i => g ∘ F i) (g ∘ f) p s := fun _u hu => h _ (hg hu)
 
 /-- Composing on the left by a uniformly continuous function preserves uniform convergence -/
-theorem UniformContinuous.comp_tendstoUniformly [UniformSpace γ] {g : β → γ}
+theorem UniformContinuous.comp_tendstoUniformly [UniformSpace Z] {g : Y → Z}
     (hg : UniformContinuous g) (h : TendstoUniformly F f p) :
     TendstoUniformly (fun i => g ∘ F i) (g ∘ f) p := fun _u hu => h _ (hg hu)
 
-theorem TendstoUniformlyOnFilter.prodMap {ι' α' β' : Type*} [UniformSpace β'] {F' : ι' → α' → β'}
-    {f' : α' → β'} {q : Filter ι'} {q' : Filter α'} (h : TendstoUniformlyOnFilter F f p p')
+theorem TendstoUniformlyOnFilter.prodMap {ι' α' Y' : Type*} [UniformSpace Y'] {F' : ι' → α' → Y'}
+    {f' : α' → Y'} {q : Filter ι'} {q' : Filter α'} (h : TendstoUniformlyOnFilter F f p p')
     (h' : TendstoUniformlyOnFilter F' f' q q') :
     TendstoUniformlyOnFilter (fun i : ι × ι' => Prod.map (F i.1) (F' i.2)) (Prod.map f f') (p ×ˢ q)
       (p' ×ˢ q') := by
@@ -267,55 +267,55 @@ theorem TendstoUniformlyOnFilter.prodMap {ι' α' β' : Type*} [UniformSpace β'
   rw [uniformity_prod_eq_comap_prod, tendsto_comap_iff, ← map_swap4_prod, tendsto_map'_iff]
   simpa using! h.prodMap h'
 
-theorem TendstoUniformlyOn.prodMap {ι' α' β' : Type*} [UniformSpace β'] {F' : ι' → α' → β'}
-    {f' : α' → β'} {p' : Filter ι'} {s' : Set α'} (h : TendstoUniformlyOn F f p s)
+theorem TendstoUniformlyOn.prodMap {ι' α' Y' : Type*} [UniformSpace Y'] {F' : ι' → α' → Y'}
+    {f' : α' → Y'} {p' : Filter ι'} {s' : Set α'} (h : TendstoUniformlyOn F f p s)
     (h' : TendstoUniformlyOn F' f' p' s') :
     TendstoUniformlyOn (fun i : ι × ι' => Prod.map (F i.1) (F' i.2)) (Prod.map f f') (p ×ˢ p')
       (s ×ˢ s') := by
   rw [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter] at h h' ⊢
   simpa only [prod_principal_principal] using h.prodMap h'
 
-theorem TendstoUniformly.prodMap {ι' α' β' : Type*} [UniformSpace β'] {F' : ι' → α' → β'}
-    {f' : α' → β'} {p' : Filter ι'} (h : TendstoUniformly F f p) (h' : TendstoUniformly F' f' p') :
+theorem TendstoUniformly.prodMap {ι' α' Y' : Type*} [UniformSpace Y'] {F' : ι' → α' → Y'}
+    {f' : α' → Y'} {p' : Filter ι'} (h : TendstoUniformly F f p) (h' : TendstoUniformly F' f' p') :
     TendstoUniformly (fun i : ι × ι' => Prod.map (F i.1) (F' i.2)) (Prod.map f f') (p ×ˢ p') := by
   rw [← tendstoUniformlyOn_univ, ← univ_prod_univ] at *
   exact h.prodMap h'
 
-theorem TendstoUniformlyOnFilter.prodMk {ι' β' : Type*} [UniformSpace β'] {F' : ι' → α → β'}
-    {f' : α → β'} {q : Filter ι'} (h : TendstoUniformlyOnFilter F f p p')
+theorem TendstoUniformlyOnFilter.prodMk {ι' Y' : Type*} [UniformSpace Y'] {F' : ι' → α → Y'}
+    {f' : α → Y'} {q : Filter ι'} (h : TendstoUniformlyOnFilter F f p p')
     (h' : TendstoUniformlyOnFilter F' f' q p') :
     TendstoUniformlyOnFilter (fun (i : ι × ι') a => (F i.1 a, F' i.2 a)) (fun a => (f a, f' a))
       (p ×ˢ q) p' :=
   fun u hu => ((h.prodMap h') u hu).diag_of_prod_right
 
-protected theorem TendstoUniformlyOn.prodMk {ι' β' : Type*} [UniformSpace β'] {F' : ι' → α → β'}
-    {f' : α → β'} {p' : Filter ι'} (h : TendstoUniformlyOn F f p s)
+protected theorem TendstoUniformlyOn.prodMk {ι' Y' : Type*} [UniformSpace Y'] {F' : ι' → α → Y'}
+    {f' : α → Y'} {p' : Filter ι'} (h : TendstoUniformlyOn F f p s)
     (h' : TendstoUniformlyOn F' f' p' s) :
     TendstoUniformlyOn (fun (i : ι × ι') a => (F i.1 a, F' i.2 a)) (fun a => (f a, f' a)) (p ×ˢ p')
       s :=
   (congr_arg _ s.inter_self).mp ((h.prodMap h').comp Function.diag)
 
-theorem TendstoUniformly.prodMk {ι' β' : Type*} [UniformSpace β'] {F' : ι' → α → β'} {f' : α → β'}
+theorem TendstoUniformly.prodMk {ι' Y' : Type*} [UniformSpace Y'] {F' : ι' → α → Y'} {f' : α → Y'}
     {p' : Filter ι'} (h : TendstoUniformly F f p) (h' : TendstoUniformly F' f' p') :
     TendstoUniformly (fun (i : ι × ι') a => (F i.1 a, F' i.2 a)) (fun a => (f a, f' a)) (p ×ˢ p') :=
   (h.prodMap h').comp Function.diag
 
 /-- Uniform convergence on a filter `p'` to a constant function is equivalent to convergence in
 `p ×ˢ p'`. -/
-theorem tendsto_prod_filter_iff {c : β} :
+theorem tendsto_prod_filter_iff {c : Y} :
     Tendsto ↿F (p ×ˢ p') (𝓝 c) ↔ TendstoUniformlyOnFilter F (fun _ => c) p p' := by
   simp_rw [nhds_eq_comap_uniformity, tendsto_comap_iff]
   rfl
 
 /-- Uniform convergence on a set `s` to a constant function is equivalent to convergence in
 `p ×ˢ 𝓟 s`. -/
-theorem tendsto_prod_principal_iff {c : β} :
+theorem tendsto_prod_principal_iff {c : Y} :
     Tendsto ↿F (p ×ˢ 𝓟 s) (𝓝 c) ↔ TendstoUniformlyOn F (fun _ => c) p s := by
   rw [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter]
   exact tendsto_prod_filter_iff
 
 /-- Uniform convergence to a constant function is equivalent to convergence in `p ×ˢ ⊤`. -/
-theorem tendsto_prod_top_iff {c : β} :
+theorem tendsto_prod_top_iff {c : Y} :
     Tendsto ↿F (p ×ˢ ⊤) (𝓝 c) ↔ TendstoUniformly F (fun _ => c) p := by
   rw [tendstoUniformly_iff_tendstoUniformlyOnFilter]
   exact tendsto_prod_filter_iff
@@ -331,29 +331,29 @@ theorem tendstoUniformlyOn_singleton_iff_tendsto :
 
 /-- If a sequence `g` converges to some `b`, then the sequence of constant functions
 `fun n ↦ fun a ↦ g n` converges to the constant function `fun a ↦ b` on any set `s`. -/
-theorem Filter.Tendsto.tendstoUniformlyOnFilter_const {g : ι → β} {b : β} (hg : Tendsto g p (𝓝 b))
+theorem Filter.Tendsto.tendstoUniformlyOnFilter_const {g : ι → Y} {b : Y} (hg : Tendsto g p (𝓝 b))
     (p' : Filter α) :
     TendstoUniformlyOnFilter (fun n : ι => fun _ : α => g n) (fun _ : α => b) p p' := by
   simpa only [nhds_eq_comap_uniformity, tendsto_comap_iff] using! hg.comp (tendsto_fst (g := p'))
 
 /-- If a sequence `g` converges to some `b`, then the sequence of constant functions
 `fun n ↦ fun a ↦ g n` converges to the constant function `fun a ↦ b` on any set `s`. -/
-theorem Filter.Tendsto.tendstoUniformlyOn_const {g : ι → β} {b : β} (hg : Tendsto g p (𝓝 b))
+theorem Filter.Tendsto.tendstoUniformlyOn_const {g : ι → Y} {b : Y} (hg : Tendsto g p (𝓝 b))
     (s : Set α) : TendstoUniformlyOn (fun n : ι => fun _ : α => g n) (fun _ : α => b) p s :=
   tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr (hg.tendstoUniformlyOnFilter_const (𝓟 s))
 
 /-- If a sequence `g` converges to some `b`, then the sequence of constant functions
 `fun n ↦ fun a ↦ g n` converges to the constant function `fun a ↦ b`. -/
-theorem Filter.Tendsto.tendstoUniformly_const {g : ι → β} {b : β} (hg : Tendsto g p (𝓝 b)) :
+theorem Filter.Tendsto.tendstoUniformly_const {g : ι → Y} {b : Y} (hg : Tendsto g p (𝓝 b)) :
     TendstoUniformly (fun n : ι => fun _ : α => g n) (fun _ : α => b) p :=
   tendstoUniformly_iff_tendstoUniformlyOnFilter.mpr (hg.tendstoUniformlyOnFilter_const _)
 
-theorem UniformContinuousOn.tendstoUniformlyOn [UniformSpace α] [UniformSpace γ] {U : Set α}
-    {V : Set β} {F : α → β → γ} (hF : UniformContinuousOn ↿F (U ×ˢ V)) (hU : x ∈ U) :
+theorem UniformContinuousOn.tendstoUniformlyOn [UniformSpace α] [UniformSpace Z] {U : Set α}
+    {V : Set Y} {F : α → Y → Z} (hF : UniformContinuousOn ↿F (U ×ˢ V)) (hU : x ∈ U) :
     TendstoUniformlyOn F (F x) (𝓝[U] x) V := by
-  set φ := fun q : α × β => ((x, q.2), q)
+  set φ := fun q : α × Y => ((x, q.2), q)
   rw [tendstoUniformlyOn_iff_tendsto]
-  change Tendsto (Prod.map ↿F ↿F ∘ φ) (𝓝[U] x ×ˢ 𝓟 V) (𝓤 γ)
+  change Tendsto (Prod.map ↿F ↿F ∘ φ) (𝓝[U] x ×ˢ 𝓟 V) (𝓤 Z)
   simp only [nhdsWithin, Filter.prod_eq_inf, comap_inf, inf_assoc, comap_principal, inf_principal]
   refine Tendsto.comp hF
     (Tendsto.inf ?_ <| tendsto_principal_principal.2 fun x hx => ⟨⟨hU, hx.2⟩, hx⟩)
@@ -361,13 +361,13 @@ theorem UniformContinuousOn.tendstoUniformlyOn [UniformSpace α] [UniformSpace �
     nhds_eq_comap_uniformity, comap_comap]
   exact tendsto_comap.prodMk (tendsto_diag_uniformity _ _)
 
-theorem UniformContinuousOn.tendstoUniformly [UniformSpace α] [UniformSpace γ] {U : Set α}
-    (hU : U ∈ 𝓝 x) {F : α → β → γ} (hF : UniformContinuousOn ↿F (U ×ˢ (univ : Set β))) :
+theorem UniformContinuousOn.tendstoUniformly [UniformSpace α] [UniformSpace Z] {U : Set α}
+    (hU : U ∈ 𝓝 x) {F : α → Y → Z} (hF : UniformContinuousOn ↿F (U ×ˢ (univ : Set Y))) :
     TendstoUniformly F (F x) (𝓝 x) := by
   simpa only [tendstoUniformlyOn_univ, nhdsWithin_eq_nhds.2 hU]
     using hF.tendstoUniformlyOn (mem_of_mem_nhds hU)
 
-theorem UniformContinuous₂.tendstoUniformly [UniformSpace α] [UniformSpace γ] {f : α → β → γ}
+theorem UniformContinuous₂.tendstoUniformly [UniformSpace α] [UniformSpace Z] {f : α → Y → Z}
     (h : UniformContinuous₂ f) : TendstoUniformly f (f x) (𝓝 x) :=
   UniformContinuousOn.tendstoUniformly univ_mem <| by rwa [univ_prod_univ, uniformContinuousOn_univ]
 
@@ -376,52 +376,52 @@ namespace Filter.HasBasis
 variable {X ιX ια ιβ : Type*}
 
 /-- An analogue of `Filter.HasBasis.tendsto_right_iff` for `TendstoUniformlyOnFilter`. -/
-lemma tendstoUniformlyOnFilter_iff_of_uniformity {F : X → α → β} {f : α → β}
-    {l : Filter X} {l' : Filter α} {pβ : ιβ → Prop} {sβ : ιβ → Set (β × β)}
-    (hβ : (uniformity β).HasBasis pβ sβ) :
+lemma tendstoUniformlyOnFilter_iff_of_uniformity {F : X → α → Y} {f : α → Y}
+    {l : Filter X} {l' : Filter α} {pβ : ιβ → Prop} {sβ : ιβ → Set (Y × Y)}
+    (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformlyOnFilter F f l l' ↔
       (∀ i, pβ i → ∀ᶠ n in l ×ˢ l', (f n.2, F n.1 n.2) ∈ sβ i) := by
   rw [tendstoUniformlyOnFilter_iff_tendsto, hβ.tendsto_right_iff]
 
 /-- An analogue of `Filter.HasBasis.tendsto_iff` for `TendstoUniformlyOnFilter`. -/
-lemma tendstoUniformlyOnFilter_iff {F : X → α → β} {f : α → β}
+lemma tendstoUniformlyOnFilter_iff {F : X → α → Y} {f : α → Y}
     {l : Filter X} {l' : Filter α} {pX : ιX → Prop} {sX : ιX → Set X}
-    {pα : ια → Prop} {sα : ια → Set α} {pβ : ιβ → Prop} {sβ : ιβ → Set (β × β)}
+    {pα : ια → Prop} {sα : ια → Set α} {pβ : ιβ → Prop} {sβ : ιβ → Set (Y × Y)}
     (hl : l.HasBasis pX sX) (hl' : l'.HasBasis pα sα)
-    (hβ : (uniformity β).HasBasis pβ sβ) :
+    (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformlyOnFilter F f l l' ↔
       (∀ i, pβ i → ∃ j k, (pX j ∧ pα k) ∧ ∀ x a, x ∈ sX j → a ∈ sα k → (f a, F x a) ∈ sβ i) := by
   simp [hβ.tendstoUniformlyOnFilter_iff_of_uniformity, (hl.prod hl').eventually_iff]
 
 /-- An analogue of `Filter.HasBasis.tendsto_right_iff` for `TendstoUniformlyOn`. -/
-lemma tendstoUniformlyOn_iff_of_uniformity {F : X → α → β} {f : α → β}
-    {l : Filter X} {s : Set α} {pβ : ιβ → Prop} {sβ : ιβ → Set (β × β)}
-    (hβ : (uniformity β).HasBasis pβ sβ) :
+lemma tendstoUniformlyOn_iff_of_uniformity {F : X → α → Y} {f : α → Y}
+    {l : Filter X} {s : Set α} {pβ : ιβ → Prop} {sβ : ιβ → Set (Y × Y)}
+    (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformlyOn F f l s ↔
       (∀ i, pβ i → ∀ᶠ n in l, ∀ x ∈ s, (f x, F n x) ∈ sβ i) := by
   simp_rw [tendstoUniformlyOn_iff_tendsto, hβ.tendsto_right_iff, eventually_prod_principal_iff]
 
 /-- An analogue of `Filter.HasBasis.tendsto_iff` for `TendstoUniformlyOn`. -/
-lemma tendstoUniformlyOn_iff {F : X → α → β} {f : α → β}
+lemma tendstoUniformlyOn_iff {F : X → α → Y} {f : α → Y}
     {l : Filter X} {s : Set α} {pX : ιX → Prop} {sX : ιX → Set X} {pβ : ιβ → Prop}
-    {sβ : ιβ → Set (β × β)} (hl : l.HasBasis pX sX) (hβ : (uniformity β).HasBasis pβ sβ) :
+    {sβ : ιβ → Set (Y × Y)} (hl : l.HasBasis pX sX) (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformlyOn F f l s ↔
       (∀ i, pβ i → ∃ j, pX j ∧ ∀ ⦃x⦄, x ∈ sX j → ∀ a ∈ s, (f a, F x a) ∈ sβ i) := by
   simp [hβ.tendstoUniformlyOn_iff_of_uniformity, hl.eventually_iff]
 
 /-- An analogue of `Filter.HasBasis.tendsto_right_iff` for `TendstoUniformly`. -/
-lemma tendstoUniformly_iff_of_uniformity {F : X → α → β} {f : α → β}
-    {l : Filter X} {pβ : ιβ → Prop} {sβ : ιβ → Set (β × β)}
-    (hβ : (uniformity β).HasBasis pβ sβ) :
+lemma tendstoUniformly_iff_of_uniformity {F : X → α → Y} {f : α → Y}
+    {l : Filter X} {pβ : ιβ → Prop} {sβ : ιβ → Set (Y × Y)}
+    (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformly F f l ↔
       (∀ i, pβ i → ∀ᶠ n in l, ∀ x, (f x, F n x) ∈ sβ i) := by
   simp_rw [← tendstoUniformlyOn_univ, hβ.tendstoUniformlyOn_iff_of_uniformity, mem_univ,
     true_imp_iff]
 
 /-- An analogue of `Filter.HasBasis.tendsto_iff` for `TendstoUniformly`. -/
-lemma tendstoUniformly_iff {F : X → α → β} {f : α → β}
+lemma tendstoUniformly_iff {F : X → α → Y} {f : α → Y}
     {l : Filter X} {pX : ιX → Prop} {sX : ιX → Set X} (hl : l.HasBasis pX sX)
-    {pβ : ιβ → Prop} {sβ : ιβ → Set (β × β)} (hβ : (uniformity β).HasBasis pβ sβ) :
+    {pβ : ιβ → Prop} {sβ : ιβ → Set (Y × Y)} (hβ : (uniformity Y).HasBasis pβ sβ) :
     TendstoUniformly F f l ↔
       (∀ i, pβ i → ∃ j, pX j ∧ ∀ ⦃x⦄, x ∈ sX j → ∀ a, (f a, F x a) ∈ sβ i) := by
   simp only [hβ.tendstoUniformly_iff_of_uniformity, hl.eventually_iff]
@@ -430,13 +430,13 @@ end Filter.HasBasis
 
 /-- A sequence is uniformly Cauchy if eventually all of its pairwise differences are
 uniformly bounded -/
-def UniformCauchySeqOnFilter (F : ι → α → β) (p : Filter ι) (p' : Filter α) : Prop :=
-  ∀ u ∈ 𝓤 β, ∀ᶠ m : (ι × ι) × α in (p ×ˢ p) ×ˢ p', (F m.fst.fst m.snd, F m.fst.snd m.snd) ∈ u
+def UniformCauchySeqOnFilter (F : ι → α → Y) (p : Filter ι) (p' : Filter α) : Prop :=
+  ∀ u ∈ 𝓤 Y, ∀ᶠ m : (ι × ι) × α in (p ×ˢ p) ×ˢ p', (F m.fst.fst m.snd, F m.fst.snd m.snd) ∈ u
 
 /-- A sequence is uniformly Cauchy if eventually all of its pairwise differences are
 uniformly bounded -/
-def UniformCauchySeqOn (F : ι → α → β) (p : Filter ι) (s : Set α) : Prop :=
-  ∀ u ∈ 𝓤 β, ∀ᶠ m : ι × ι in p ×ˢ p, ∀ x : α, x ∈ s → (F m.fst x, F m.snd x) ∈ u
+def UniformCauchySeqOn (F : ι → α → Y) (p : Filter ι) (s : Set α) : Prop :=
+  ∀ u ∈ 𝓤 Y, ∀ᶠ m : ι × ι in p ×ˢ p, ∀ x : α, x ∈ s → (F m.fst x, F m.snd x) ∈ u
 
 theorem uniformCauchySeqOn_iff_uniformCauchySeqOnFilter :
     UniformCauchySeqOn F p s ↔ UniformCauchySeqOnFilter F p (𝓟 s) := by
@@ -531,11 +531,11 @@ theorem UniformCauchySeqOn.comp {γ : Type*} (hf : UniformCauchySeqOn F p s) (g 
 
 /-- Composing on the left by a uniformly continuous function preserves
 uniform Cauchy sequences -/
-theorem UniformContinuous.comp_uniformCauchySeqOn [UniformSpace γ] {g : β → γ}
+theorem UniformContinuous.comp_uniformCauchySeqOn [UniformSpace Z] {g : Y → Z}
     (hg : UniformContinuous g) (hf : UniformCauchySeqOn F p s) :
     UniformCauchySeqOn (fun n => g ∘ F n) p s := fun _u hu => hf _ (hg hu)
 
-theorem UniformCauchySeqOn.prodMap {ι' α' β' : Type*} [UniformSpace β'] {F' : ι' → α' → β'}
+theorem UniformCauchySeqOn.prodMap {ι' α' Y' : Type*} [UniformSpace Y'] {F' : ι' → α' → Y'}
     {p' : Filter ι'} {s' : Set α'} (h : UniformCauchySeqOn F p s)
     (h' : UniformCauchySeqOn F' p' s') :
     UniformCauchySeqOn (fun i : ι × ι' => Prod.map (F i.1) (F' i.2)) (p ×ˢ p') (s ×ˢ s') := by
@@ -548,12 +548,12 @@ theorem UniformCauchySeqOn.prodMap {ι' α' β' : Type*} [UniformSpace β'] {F' 
   intro x hx a b ha hb
   exact hvw ⟨_, mk_mem_prod (hx.1 a ha) (hx.2 b hb), rfl⟩
 
-theorem UniformCauchySeqOn.prod {ι' β' : Type*} [UniformSpace β'] {F' : ι' → α → β'}
+theorem UniformCauchySeqOn.prod {ι' Y' : Type*} [UniformSpace Y'] {F' : ι' → α → Y'}
     {p' : Filter ι'} (h : UniformCauchySeqOn F p s) (h' : UniformCauchySeqOn F' p' s) :
     UniformCauchySeqOn (fun (i : ι × ι') a => (F i.fst a, F' i.snd a)) (p ×ˢ p') s :=
   (congr_arg _ s.inter_self).mp ((h.prodMap h').comp Function.diag)
 
-theorem UniformCauchySeqOn.prod' {β' : Type*} [UniformSpace β'] {F' : ι → α → β'}
+theorem UniformCauchySeqOn.prod' {Y' : Type*} [UniformSpace Y'] {F' : ι → α → Y'}
     (h : UniformCauchySeqOn F p s) (h' : UniformCauchySeqOn F' p s) :
     UniformCauchySeqOn (fun (i : ι) a => (F i a, F' i a)) p s := fun u hu =>
   have hh : Tendsto (fun x : ι => (x, x)) p (p ×ˢ p) := tendsto_diag
@@ -607,7 +607,7 @@ end SeqTendsto
 
 section
 
-variable [NeBot p] {L : ι → β} {ℓ : β}
+variable [NeBot p] {L : ι → Y} {ℓ : Y}
 
 theorem TendstoUniformlyOnFilter.tendsto_of_eventually_tendsto
     (h1 : TendstoUniformlyOnFilter F f p p') (h2 : ∀ᶠ i in p, Tendsto (F i) p' (𝓝 (L i)))

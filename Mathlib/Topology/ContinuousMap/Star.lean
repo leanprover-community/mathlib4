@@ -20,56 +20,56 @@ namespace ContinuousMap
 /-!
 ### Star structure
 
-If `β` has a continuous star operation, we put a star structure on `C(α, β)` by using the
+If `β` has a continuous star operation, we put a star structure on `C(X, β)` by using the
 star operation pointwise.
 
-If `β` is a ⋆-ring, then `C(α, β)` inherits a ⋆-ring structure.
+If `β` is a ⋆-ring, then `C(X, β)` inherits a ⋆-ring structure.
 
-If `β` is a ⋆-ring and a ⋆-module over `R`, then the space of continuous functions from `α` to `β`
+If `β` is a ⋆-ring and a ⋆-module over `R`, then the space of continuous functions from `X` to `β`
 is a ⋆-module over `R`.
 -/
 
 section StarStructure
 
-variable {R α β : Type*}
-variable [TopologicalSpace α] [TopologicalSpace β]
+variable {R X β : Type*}
+variable [TopologicalSpace X] [TopologicalSpace β]
 
 section Star
 
 variable [Star β] [ContinuousStar β]
 
-instance : Star C(α, β) where star f := starContinuousMap.comp f
+instance : Star C(X, β) where star f := starContinuousMap.comp f
 
 @[simp]
-theorem coe_star (f : C(α, β)) : ⇑(star f) = star (⇑f) :=
+theorem coe_star (f : C(X, β)) : ⇑(star f) = star (⇑f) :=
   rfl
 
 @[simp]
-theorem star_apply (f : C(α, β)) (x : α) : star f x = star (f x) :=
+theorem star_apply (f : C(X, β)) (x : X) : star f x = star (f x) :=
   rfl
 
-instance instTrivialStar [TrivialStar β] : TrivialStar C(α, β) where
+instance instTrivialStar [TrivialStar β] : TrivialStar C(X, β) where
   star_trivial _ := ext fun _ => star_trivial _
 
 end Star
 
-instance [InvolutiveStar β] [ContinuousStar β] : InvolutiveStar C(α, β) where
+instance [InvolutiveStar β] [ContinuousStar β] : InvolutiveStar C(X, β) where
   star_involutive _ := ext fun _ => star_star _
 
 instance starAddMonoid [AddMonoid β] [ContinuousAdd β] [StarAddMonoid β] [ContinuousStar β] :
-    StarAddMonoid C(α, β) where
+    StarAddMonoid C(X, β) where
   star_add _ _ := ext fun _ => star_add _ _
 
 instance starMul [Mul β] [ContinuousMul β] [StarMul β] [ContinuousStar β] :
-    StarMul C(α, β) where
+    StarMul C(X, β) where
   star_mul _ _ := ext fun _ => star_mul _ _
 
 instance [NonUnitalNonAssocSemiring β] [IsTopologicalSemiring β] [StarRing β] [ContinuousStar β] :
-    StarRing C(α, β) :=
+    StarRing C(X, β) :=
   { ContinuousMap.starAddMonoid, ContinuousMap.starMul with }
 
 instance [Star R] [Star β] [SMul R β] [StarModule R β] [ContinuousStar β]
-    [ContinuousConstSMul R β] : StarModule R C(α, β) where
+    [ContinuousConstSMul R β] : StarModule R C(X, β) where
   star_smul _ _ := ext fun _ => star_smul _ _
 
 end StarStructure

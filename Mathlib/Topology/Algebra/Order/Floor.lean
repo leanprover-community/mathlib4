@@ -61,7 +61,7 @@ theorem tendsto_pow_div_factorial_atTop (c : K) :
 
 end FloorSemiring
 
-variable {α β γ : Type*} [Ring α] [LinearOrder α] [FloorRing α]
+variable {α X Y : Type*} [Ring α] [LinearOrder α] [FloorRing α]
 
 section
 -- TODO: move to `Mathlib/Order/Filter/AtTopBot/Floor.lean`
@@ -202,11 +202,11 @@ theorem tendsto_fract_right [OrderClosedTopology α] [IsTopologicalAddGroup α] 
 
 local notation "I" => (Icc 0 1 : Set α)
 
-variable [OrderTopology α] [TopologicalSpace β] [TopologicalSpace γ]
+variable [OrderTopology α] [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Do not use this, use `ContinuousOn.comp_fract` instead. -/
-theorem ContinuousOn.comp_fract' {f : β → α → γ} (h : ContinuousOn (uncurry f) <| univ ×ˢ I)
-    (hf : ∀ s, f s 0 = f s 1) : Continuous fun st : β × α => f st.1 (fract st.2) := by
+theorem ContinuousOn.comp_fract' {f : X → α → Y} (h : ContinuousOn (uncurry f) <| univ ×ˢ I)
+    (hf : ∀ s, f s 0 = f s 1) : Continuous fun st : X × α => f st.1 (fract st.2) := by
   change Continuous (uncurry f ∘ Prod.map id fract)
   rw [continuous_iff_continuousAt]
   rintro ⟨s, t⟩
@@ -225,13 +225,13 @@ theorem ContinuousOn.comp_fract' {f : β → α → γ} (h : ContinuousOn (uncur
     refine (h.continuousAt ?_).comp (continuousAt_id.prodMap (continuousAt_fract ht))
     exact prod_mem_nhds univ_mem (Icc_mem_nhds (fract_pos.2 ht) (fract_lt_one _))
 
-theorem ContinuousOn.comp_fract {s : β → α} {f : β → α → γ}
+theorem ContinuousOn.comp_fract {s : X → α} {f : X → α → Y}
     (h : ContinuousOn (uncurry f) <| univ ×ˢ Icc 0 1) (hs : Continuous s)
-    (hf : ∀ s, f s 0 = f s 1) : Continuous fun x : β => f x <| Int.fract (s x) :=
+    (hf : ∀ s, f s 0 = f s 1) : Continuous fun x : X => f x <| Int.fract (s x) :=
   (h.comp_fract' hf).comp (continuous_id.prodMk hs)
 
 /-- A special case of `ContinuousOn.comp_fract`. -/
-theorem ContinuousOn.comp_fract'' {f : α → β} (h : ContinuousOn f I) (hf : f 0 = f 1) :
+theorem ContinuousOn.comp_fract'' {f : α → X} (h : ContinuousOn f I) (hf : f 0 = f 1) :
     Continuous (f ∘ fract) :=
   ContinuousOn.comp_fract (h.comp continuousOn_snd fun _x hx => (mem_prod.mp hx).2) continuous_id
     fun _ => hf

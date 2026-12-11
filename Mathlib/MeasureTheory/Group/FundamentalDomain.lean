@@ -315,9 +315,9 @@ protected theorem measure_eq (hs : IsFundamentalDomain G s μ) (ht : IsFundament
   simpa only [setLIntegral_one] using hs.setLIntegral_eq ht (fun _ => 1) fun _ _ => rfl
 
 @[to_additive]
-protected theorem aestronglyMeasurable_on_iff {β : Type*} [TopologicalSpace β]
-    [PseudoMetrizableSpace β] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
-    {f : α → β} (hf : ∀ (g : G) (x), f (g • x) = f x) :
+protected theorem aestronglyMeasurable_on_iff {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
+    {f : α → X} (hf : ∀ (g : G) (x), f (g • x) = f x) :
     AEStronglyMeasurable f (μ.restrict s) ↔ AEStronglyMeasurable f (μ.restrict t) :=
   calc
     AEStronglyMeasurable f (μ.restrict s) ↔

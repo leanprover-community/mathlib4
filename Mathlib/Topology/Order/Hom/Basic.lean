@@ -31,7 +31,7 @@ be satisfied by itself and all stricter types.
 
 open Function
 
-variable {F α β γ δ : Type*}
+variable {F X Y Z W : Type*}
 
 /-- The type of continuous monotone maps from `α` to `β`, aka Priestley homomorphisms. -/
 structure ContinuousOrderHom (α β : Type*) [Preorder α] [Preorder β] [TopologicalSpace α]
@@ -54,18 +54,18 @@ class ContinuousOrderHomClass (F : Type*) (α β : outParam Type*) [Preorder α]
 
 namespace ContinuousOrderHomClass
 
-variable [Preorder α] [Preorder β] [TopologicalSpace α] [TopologicalSpace β]
-  [FunLike F α β] [ContinuousOrderHomClass F α β]
+variable [Preorder X] [Preorder Y] [TopologicalSpace X] [TopologicalSpace Y]
+  [FunLike F X Y] [ContinuousOrderHomClass F X Y]
 
 -- See note [lower instance priority]
 instance (priority := 100) toOrderHomClass :
-    OrderHomClass F α β :=
-  { ‹ContinuousOrderHomClass F α β› with
+    OrderHomClass F X Y :=
+  { ‹ContinuousOrderHomClass F X Y› with
     map_rel := ContinuousOrderHomClass.map_monotone }
 
-/-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F α β` into an actual
+/-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F X Y` into an actual
 `ContinuousOrderHom`. -/
-protected def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
+protected def _root_.ContinuousOrderHom.ofClass (f : F) : X →Co Y :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }
@@ -78,113 +78,113 @@ end ContinuousOrderHomClass
 
 namespace ContinuousOrderHom
 
-variable [TopologicalSpace α] [Preorder α] [TopologicalSpace β]
+variable [TopologicalSpace X] [Preorder X] [TopologicalSpace Y]
 
 section Preorder
 
-variable [Preorder β] [TopologicalSpace γ] [Preorder γ] [TopologicalSpace δ] [Preorder δ]
+variable [Preorder Y] [TopologicalSpace Z] [Preorder Z] [TopologicalSpace W] [Preorder W]
 
 /-- Reinterpret a `ContinuousOrderHom` as a `ContinuousMap`. -/
-def toContinuousMap (f : α →Co β) : C(α, β) :=
+def toContinuousMap (f : X →Co Y) : C(X, Y) :=
   { f with }
 
 @[macro_inline]
-instance instFunLike : FunLike (α →Co β) α β where
+instance instFunLike : FunLike (X →Co Y) X Y where
   coe f := f.toFun
   coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr
 
-instance : ContinuousOrderHomClass (α →Co β) α β where
+instance : ContinuousOrderHomClass (X →Co Y) X Y where
   map_monotone f := f.monotone'
   map_continuous f := f.continuous_toFun
 
 @[simp]
-protected theorem coe_ofClass [FunLike F α β] [ContinuousOrderHomClass F α β] (f : F) :
+protected theorem coe_ofClass [FunLike F X Y] [ContinuousOrderHomClass F X Y] (f : F) :
     ⇑(ContinuousOrderHom.ofClass f) = f := rfl
 
-@[simp] theorem coe_toOrderHom (f : α →Co β) : ⇑f.toOrderHom = f := rfl
+@[simp] theorem coe_toOrderHom (f : X →Co Y) : ⇑f.toOrderHom = f := rfl
 
-theorem toFun_eq_coe {f : α →Co β} : f.toFun = (f : α → β) := rfl
+theorem toFun_eq_coe {f : X →Co Y} : f.toFun = (f : X → Y) := rfl
 
 @[ext]
-theorem ext {f g : α →Co β} (h : ∀ a, f a = g a) : f = g :=
+theorem ext {f g : X →Co Y} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
 /-- Copy of a `ContinuousOrderHom` with a new `ContinuousMap` equal to the old one. Useful to fix
 definitional equalities. -/
-protected def copy (f : α →Co β) (f' : α → β) (h : f' = f) : α →Co β :=
+protected def copy (f : X →Co Y) (f' : X → Y) (h : f' = f) : X →Co Y :=
   ⟨f.toOrderHom.copy f' h, h.symm.subst f.continuous_toFun⟩
 
 @[simp]
-theorem coe_copy (f : α →Co β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
+theorem coe_copy (f : X →Co Y) (f' : X → Y) (h : f' = f) : ⇑(f.copy f' h) = f' :=
   rfl
 
-theorem copy_eq (f : α →Co β) (f' : α → β) (h : f' = f) : f.copy f' h = f :=
+theorem copy_eq (f : X →Co Y) (f' : X → Y) (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
-variable (α)
+variable (X)
 
 /-- `id` as a `ContinuousOrderHom`. -/
-protected def id : α →Co α :=
+protected def id : X →Co X :=
   ⟨OrderHom.id, continuous_id⟩
 
-instance : Inhabited (α →Co α) :=
+instance : Inhabited (X →Co X) :=
   ⟨ContinuousOrderHom.id _⟩
 
 @[simp, norm_cast]
-theorem coe_id : ⇑(ContinuousOrderHom.id α) = id :=
+theorem coe_id : ⇑(ContinuousOrderHom.id X) = id :=
   rfl
 
-variable {α}
+variable {X}
 
 @[simp]
-theorem id_apply (a : α) : ContinuousOrderHom.id α a = a :=
+theorem id_apply (a : X) : ContinuousOrderHom.id X a = a :=
   rfl
 
 /-- Composition of `ContinuousOrderHom`s as a `ContinuousOrderHom`. -/
-def comp (f : β →Co γ) (g : α →Co β) : ContinuousOrderHom α γ :=
+def comp (f : Y →Co Z) (g : X →Co Y) : ContinuousOrderHom X Z :=
   ⟨f.toOrderHom.comp g.toOrderHom, f.continuous_toFun.comp g.continuous_toFun⟩
 
 @[simp]
-theorem coe_comp (f : β →Co γ) (g : α →Co β) : (f.comp g : α → γ) = f ∘ g :=
+theorem coe_comp (f : Y →Co Z) (g : X →Co Y) : (f.comp g : X → Z) = f ∘ g :=
   rfl
 
 @[simp]
-theorem comp_apply (f : β →Co γ) (g : α →Co β) (a : α) : (f.comp g) a = f (g a) :=
+theorem comp_apply (f : Y →Co Z) (g : X →Co Y) (a : X) : (f.comp g) a = f (g a) :=
   rfl
 
 @[simp]
-theorem comp_assoc (f : γ →Co δ) (g : β →Co γ) (h : α →Co β) :
+theorem comp_assoc (f : Z →Co W) (g : Y →Co Z) (h : X →Co Y) :
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 
 @[simp]
-theorem comp_id (f : α →Co β) : f.comp (ContinuousOrderHom.id α) = f :=
+theorem comp_id (f : X →Co Y) : f.comp (ContinuousOrderHom.id X) = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem id_comp (f : α →Co β) : (ContinuousOrderHom.id β).comp f = f :=
+theorem id_comp (f : X →Co Y) : (ContinuousOrderHom.id Y).comp f = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem cancel_right {g₁ g₂ : β →Co γ} {f : α →Co β} (hf : Surjective f) :
+theorem cancel_right {g₁ g₂ : Y →Co Z} {f : X →Co Y} (hf : Surjective f) :
     g₁.comp f = g₂.comp f ↔ g₁ = g₂ :=
   ⟨fun h => ext <| hf.forall.2 <| DFunLike.ext_iff.1 h, fun h => congr_arg₂ _ h rfl⟩
 
 @[simp]
-theorem cancel_left {g : β →Co γ} {f₁ f₂ : α →Co β} (hg : Injective g) :
+theorem cancel_left {g : Y →Co Z} {f₁ f₂ : X →Co Y} (hg : Injective g) :
     g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
-instance : Preorder (α →Co β) :=
-  Preorder.lift ((↑) : (α →Co β) → α → β)
+instance : Preorder (X →Co Y) :=
+  Preorder.lift ((↑) : (X →Co Y) → X → Y)
 
 end Preorder
 
-instance [PartialOrder β] : PartialOrder (α →Co β) :=
-  PartialOrder.lift ((↑) : (α →Co β) → α → β) DFunLike.coe_injective
+instance [PartialOrder Y] : PartialOrder (X →Co Y) :=
+  PartialOrder.lift ((↑) : (X →Co Y) → X → Y) DFunLike.coe_injective
 
 end ContinuousOrderHom
 

@@ -23,13 +23,13 @@ open Function Topology
 
 section ContinuousMapClass
 
-variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
-variable [ContinuousMapClass F α β]
+variable {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y]
+variable [ContinuousMapClass F X Y]
 
-theorem map_continuousAt (f : F) (a : α) : ContinuousAt f a :=
+theorem map_continuousAt (f : F) (a : X) : ContinuousAt f a :=
   (map_continuous f).continuousAt
 
-theorem map_continuousWithinAt (f : F) (s : Set α) (a : α) : ContinuousWithinAt f s a :=
+theorem map_continuousWithinAt (f : F) (s : Set X) (a : X) : ContinuousWithinAt f s a :=
   (map_continuous f).continuousWithinAt
 
 end ContinuousMapClass
@@ -38,120 +38,120 @@ end ContinuousMapClass
 
 namespace ContinuousMap
 
-variable {α β γ δ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-  [TopologicalSpace δ]
+variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+  [TopologicalSpace W]
 
-variable {f g : C(α, β)}
+variable {f g : C(X, Y)}
 
 /-- Deprecated. Use `map_continuousAt` instead. -/
-protected theorem continuousAt (f : C(α, β)) (x : α) : ContinuousAt f x :=
+protected theorem continuousAt (f : C(X, Y)) (x : X) : ContinuousAt f x :=
   map_continuousAt f x
 
-theorem map_specializes (f : C(α, β)) {x y : α} (h : x ⤳ y) : f x ⤳ f y :=
+theorem map_specializes (f : C(X, Y)) {x y : X} (h : x ⤳ y) : f x ⤳ f y :=
   h.map (by fun_prop)
 
 section DiscreteTopology
-variable [DiscreteTopology α]
+variable [DiscreteTopology X]
 
 /--
-The continuous functions from `α` to `β` are the same as the plain functions when `α` is discrete.
+The continuous functions from `X` to `Y` are the same as the plain functions when `X` is discrete.
 -/
 @[simps]
-def equivFnOfDiscrete : C(α, β) ≃ (α → β) :=
+def equivFnOfDiscrete : C(X, Y) ≃ (X → Y) :=
   ⟨fun f => f,
     fun f => ⟨f, continuous_of_discreteTopology⟩,
     fun _ => by ext; rfl,
     fun _ => by ext; rfl⟩
 
-@[simp] lemma coe_equivFnOfDiscrete : ⇑equivFnOfDiscrete = (DFunLike.coe : C(α, β) → α → β) := rfl
+@[simp] lemma coe_equivFnOfDiscrete : ⇑equivFnOfDiscrete = (DFunLike.coe : C(X, Y) → X → Y) := rfl
 
-@[simp] lemma equivFnOfDiscrete_symm_apply (f : α → β) : equivFnOfDiscrete.symm f = f := rfl
+@[simp] lemma equivFnOfDiscrete_symm_apply (f : X → Y) : equivFnOfDiscrete.symm f = f := rfl
 
 end DiscreteTopology
 
-variable (α)
+variable (X)
 
 /-- The identity as a continuous map. -/
-protected def id : C(α, α) where
+protected def id : C(X, X) where
   toFun := id
 
 @[simp, norm_cast]
-theorem coe_id : ⇑(ContinuousMap.id α) = id :=
+theorem coe_id : ⇑(ContinuousMap.id X) = id :=
   rfl
 
 /-- The constant map as a continuous map. -/
-def const (b : β) : C(α, β) where
-  toFun := fun _ : α => b
+def const (b : Y) : C(X, Y) where
+  toFun := fun _ : X => b
 
 @[simp]
-theorem coe_const (b : β) : ⇑(const α b) = Function.const α b :=
+theorem coe_const (b : Y) : ⇑(const X b) = Function.const X b :=
   rfl
 
-/-- `Function.const α b` as a bundled continuous function of `b`. -/
+/-- `Function.const X b` as a bundled continuous function of `b`. -/
 @[simps -fullyApplied]
-def constPi : C(β, α → β) where
-  toFun b := Function.const α b
+def constPi : C(Y, X → Y) where
+  toFun b := Function.const X b
 
-instance [Inhabited β] : Inhabited C(α, β) :=
-  ⟨const α default⟩
+instance [Inhabited Y] : Inhabited C(X, Y) :=
+  ⟨const X default⟩
 
-variable {α}
+variable {X}
 
 @[simp]
-theorem id_apply (a : α) : ContinuousMap.id α a = a :=
+theorem id_apply (a : X) : ContinuousMap.id X a = a :=
   rfl
 
 @[simp]
-theorem const_apply (b : β) (a : α) : const α b a = b :=
+theorem const_apply (b : Y) (a : X) : const X b a = b :=
   rfl
 
 /-- The composition of continuous maps, as a continuous map. -/
 @[implicit_reducible]
-def comp (f : C(β, γ)) (g : C(α, β)) : C(α, γ) where
+def comp (f : C(Y, Z)) (g : C(X, Y)) : C(X, Z) where
   toFun := f ∘ g
 
 @[simp]
-theorem coe_comp (f : C(β, γ)) (g : C(α, β)) : ⇑(comp f g) = f ∘ g :=
+theorem coe_comp (f : C(Y, Z)) (g : C(X, Y)) : ⇑(comp f g) = f ∘ g :=
   rfl
 
 @[simp]
-theorem comp_apply (f : C(β, γ)) (g : C(α, β)) (a : α) : comp f g a = f (g a) :=
+theorem comp_apply (f : C(Y, Z)) (g : C(X, Y)) (a : X) : comp f g a = f (g a) :=
   rfl
 
 @[simp]
-theorem comp_assoc (f : C(γ, δ)) (g : C(β, γ)) (h : C(α, β)) :
+theorem comp_assoc (f : C(Z, W)) (g : C(Y, Z)) (h : C(X, Y)) :
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 
 @[simp]
-theorem id_comp (f : C(α, β)) : (ContinuousMap.id _).comp f = f :=
+theorem id_comp (f : C(X, Y)) : (ContinuousMap.id _).comp f = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem comp_id (f : C(α, β)) : f.comp (ContinuousMap.id _) = f :=
+theorem comp_id (f : C(X, Y)) : f.comp (ContinuousMap.id _) = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem const_comp (c : γ) (f : C(α, β)) : (const β c).comp f = const α c :=
+theorem const_comp (c : Z) (f : C(X, Y)) : (const Y c).comp f = const X c :=
   ext fun _ => rfl
 
 @[simp]
-theorem comp_const (f : C(β, γ)) (b : β) : f.comp (const α b) = const α (f b) :=
+theorem comp_const (f : C(Y, Z)) (b : Y) : f.comp (const X b) = const X (f b) :=
   ext fun _ => rfl
 
 @[simp]
-theorem cancel_right {f₁ f₂ : C(β, γ)} {g : C(α, β)} (hg : Surjective g) :
+theorem cancel_right {f₁ f₂ : C(Y, Z)} {g : C(X, Y)} (hg : Surjective g) :
     f₁.comp g = f₂.comp g ↔ f₁ = f₂ :=
   ⟨fun h => ext <| hg.forall.2 <| DFunLike.ext_iff.1 h, congr_arg (ContinuousMap.comp · g)⟩
 
 @[simp]
-theorem cancel_left {f : C(β, γ)} {g₁ g₂ : C(α, β)} (hf : Injective f) :
+theorem cancel_left {f : C(Y, Z)} {g₁ g₂ : C(X, Y)} (hf : Injective f) :
     f.comp g₁ = f.comp g₂ ↔ g₁ = g₂ :=
   ⟨fun h => ext fun a => hf <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
-instance [Nonempty α] [Nontrivial β] : Nontrivial C(α, β) :=
-  ⟨let ⟨b₁, b₂, hb⟩ := exists_pair_ne β
-  ⟨const _ b₁, const _ b₂, fun h => hb congr($h (Classical.arbitrary α))⟩⟩
+instance [Nonempty X] [Nontrivial Y] : Nontrivial C(X, Y) :=
+  ⟨let ⟨b₁, b₂, hb⟩ := exists_pair_ne Y
+  ⟨const _ b₁, const _ b₂, fun h => hb congr($h (Classical.arbitrary X))⟩⟩
 
 /-- The bijection `C(X₁, Y₁) ≃ C(X₂, Y₂)` induced by homeomorphisms
 `e : X₁ ≃ₜ X₂` and `e' : Y₁ ≃ₜ Y₂`. -/
@@ -168,38 +168,38 @@ def _root_.Homeomorph.continuousMapCongr {X₁ X₂ Y₁ Y₂ : Type*}
 
 section Prod
 
-variable {α₁ α₂ β₁ β₂ : Type*} [TopologicalSpace α₁] [TopologicalSpace α₂] [TopologicalSpace β₁]
-  [TopologicalSpace β₂]
+variable {X₁ X₂ Y₁ Y₂ : Type*} [TopologicalSpace X₁] [TopologicalSpace X₂] [TopologicalSpace Y₁]
+  [TopologicalSpace Y₂]
 
 /-- `Prod.fst : (x, y) ↦ x` as a bundled continuous map. -/
 @[simps -fullyApplied]
-def fst : C(α × β, α) where
+def fst : C(X × Y, X) where
   toFun := Prod.fst
 
 /-- `Prod.snd : (x, y) ↦ y` as a bundled continuous map. -/
 @[simps -fullyApplied]
-def snd : C(α × β, β) where
+def snd : C(X × Y, Y) where
   toFun := Prod.snd
 
 /-- Given two continuous maps `f` and `g`, this is the continuous map `x ↦ (f x, g x)`. -/
-def prodMk (f : C(α, β₁)) (g : C(α, β₂)) : C(α, β₁ × β₂) where
+def prodMk (f : C(X, Y₁)) (g : C(X, Y₂)) : C(X, Y₁ × Y₂) where
   toFun x := (f x, g x)
 
 /-- Given two continuous maps `f` and `g`, this is the continuous map `(x, y) ↦ (f x, g y)`. -/
 @[simps]
-def prodMap (f : C(α₁, α₂)) (g : C(β₁, β₂)) : C(α₁ × β₁, α₂ × β₂) where
+def prodMap (f : C(X₁, X₂)) (g : C(Y₁, Y₂)) : C(X₁ × Y₁, X₂ × Y₂) where
   toFun := Prod.map f g
 
 @[simp]
-theorem prod_eval (f : C(α, β₁)) (g : C(α, β₂)) (a : α) : (prodMk f g) a = (f a, g a) :=
+theorem prod_eval (f : C(X, Y₁)) (g : C(X, Y₂)) (a : X) : (prodMk f g) a = (f a, g a) :=
   rfl
 
-variable (α β₁ β₂) in
-/-- The equivalence `C(α, β₁ × β₂) ≃ C(α, β₁) × C(α, β₂)`, `f ↦ (fst ∘ f, snd ∘ f)`, whose inverse
+variable (X Y₁ Y₂) in
+/-- The equivalence `C(X, Y₁ × Y₂) ≃ C(X, Y₁) × C(X, Y₂)`, `f ↦ (fst ∘ f, snd ∘ f)`, whose inverse
 is `(f, g) ↦ f.prodMk g`. See `ContinuousMap.prodHomeomorph` and `ContinuousMap.prodHomeomorph'`
 for the corresponding homeomorphisms for the compact-open topologies. -/
 @[simps]
-def prodEquiv : C(α, β₁ × β₂) ≃ C(α, β₁) × C(α, β₂) where
+def prodEquiv : C(X, Y₁ × Y₂) ≃ C(X, Y₁) × C(X, Y₂) where
   toFun f := (fst.comp f, snd.comp f)
   invFun p := p.1.prodMk p.2
   left_inv _ := rfl
@@ -207,7 +207,7 @@ def prodEquiv : C(α, β₁ × β₂) ≃ C(α, β₁) × C(α, β₂) where
 
 /-- `Prod.swap` bundled as a `ContinuousMap`. -/
 @[simps!]
-def prodSwap : C(α × β, β × α) := .prodMk .snd .fst
+def prodSwap : C(X × Y, Y × X) := .prodMk .snd .fst
 
 end Prod
 
@@ -283,32 +283,32 @@ end Pi
 
 section Restrict
 
-variable (s : Set α)
+variable (s : Set X)
 
-/-- The restriction of a continuous function `α → β` to a subset `s` of `α`. -/
-def restrict (f : C(α, β)) : C(s, β) where
-  toFun := f ∘ ((↑) : s → α)
+/-- The restriction of a continuous function `X → Y` to a subset `s` of `X`. -/
+def restrict (f : C(X, Y)) : C(s, Y) where
+  toFun := f ∘ ((↑) : s → X)
 
 @[simp]
-theorem coe_restrict (f : C(α, β)) : ⇑(f.restrict s) = s.domRestrict f :=
+theorem coe_restrict (f : C(X, Y)) : ⇑(f.restrict s) = s.domRestrict f :=
   rfl
 
 @[simp]
-theorem restrict_apply (f : C(α, β)) (s : Set α) (x : s) : f.restrict s x = f x :=
+theorem restrict_apply (f : C(X, Y)) (s : Set X) (x : s) : f.restrict s x = f x :=
   rfl
 
-theorem restrict_apply_mk (f : C(α, β)) (s : Set α) (x : α) (hx : x ∈ s) :
+theorem restrict_apply_mk (f : C(X, Y)) (s : Set X) (x : X) (hx : x ∈ s) :
     f.restrict s ⟨x, hx⟩ = f x :=
   rfl
 
-theorem injective_restrict [T2Space β] {s : Set α} (hs : Dense s) :
-    Injective (restrict s : C(α, β) → C(s, β)) := fun f g h ↦
+theorem injective_restrict [T2Space Y] {s : Set X} (hs : Dense s) :
+    Injective (restrict s : C(X, Y) → C(s, Y)) := fun f g h ↦
   DFunLike.ext' <| (map_continuous f).ext_on hs (map_continuous g) <|
     Set.domRestrict_eq_domRestrict_iff.1 congr($h)
 
 /-- The restriction of a continuous map to the preimage of a set. -/
 @[simps]
-def restrictPreimage (f : C(α, β)) (s : Set β) : C(f ⁻¹' s, s) :=
+def restrictPreimage (f : C(X, Y)) (s : Set Y) : C(f ⁻¹' s, s) :=
   ⟨s.restrictPreimage f, continuous_iff_continuousAt.mpr fun _ ↦
     (map_continuousAt f _).restrictPreimage⟩
 
@@ -317,33 +317,33 @@ end Restrict
 section mkD
 
 /--
-Interpret `f : α → β` as an element of `C(α, β)`, falling back to the default value
-`default : C(α, β)` if `f` is not continuous.
-This is mainly intended to be used for `C(α, β)`-valued integration. For example, if a family of
-functions `f : ι → α → β` satisfies that `f i` is continuous for almost every `i`, you can write
-the `C(α, β)`-valued integral "`∫ i, f i`" as `∫ i, ContinuousMap.mkD (f i) 0`.
+Interpret `f : X → Y` as an element of `C(X, Y)`, falling back to the default value
+`default : C(X, Y)` if `f` is not continuous.
+This is mainly intended to be used for `C(X, Y)`-valued integration. For example, if a family of
+functions `f : ι → X → Y` satisfies that `f i` is continuous for almost every `i`, you can write
+the `C(X, Y)`-valued integral "`∫ i, f i`" as `∫ i, ContinuousMap.mkD (f i) 0`.
 -/
-noncomputable def mkD (f : α → β) (default : C(α, β)) : C(α, β) :=
+noncomputable def mkD (f : X → Y) (default : C(X, Y)) : C(X, Y) :=
   open scoped Classical in
   if h : Continuous f then ⟨_, h⟩ else default
 
-lemma mkD_of_continuous {f : α → β} {g : C(α, β)} (hf : Continuous f) :
+lemma mkD_of_continuous {f : X → Y} {g : C(X, Y)} (hf : Continuous f) :
     mkD f g = ⟨f, hf⟩ := by
   simp only [mkD, hf, ↓reduceDIte]
 
-lemma mkD_of_not_continuous {f : α → β} {g : C(α, β)} (hf : ¬ Continuous f) :
+lemma mkD_of_not_continuous {f : X → Y} {g : C(X, Y)} (hf : ¬ Continuous f) :
     mkD f g = g := by
   simp only [mkD, hf, ↓reduceDIte]
 
-lemma mkD_apply_of_continuous {f : α → β} {g : C(α, β)} {x : α} (hf : Continuous f) :
+lemma mkD_apply_of_continuous {f : X → Y} {g : C(X, Y)} {x : X} (hf : Continuous f) :
     mkD f g x = f x := by
   rw [mkD_of_continuous hf, coe_mk]
 
-lemma mkD_of_continuousOn {s : Set α} {f : α → β} {g : C(s, β)}
+lemma mkD_of_continuousOn {s : Set X} {f : X → Y} {g : C(s, Y)}
     (hf : ContinuousOn f s) :
     mkD (s.domRestrict f) g = ⟨s.domRestrict f, hf.domRestrict⟩ := mkD_of_continuous hf.domRestrict
 
-lemma mkD_of_not_continuousOn {s : Set α} {f : α → β} {g : C(s, β)}
+lemma mkD_of_not_continuousOn {s : Set X} {f : X → Y} {g : C(s, Y)}
     (hf : ¬ ContinuousOn f s) :
     mkD (s.domRestrict f) g = g := by
   rw [continuousOn_iff_continuous_domRestrict] at hf
@@ -352,25 +352,25 @@ lemma mkD_of_not_continuousOn {s : Set α} {f : α → β} {g : C(s, β)}
 grind_pattern mkD_of_not_continuousOn => mkD (s.domRestrict f) g where
   guard ¬ ContinuousOn f s
 
-lemma mkD_apply_of_continuousOn {s : Set α} {f : α → β} {g : C(s, β)} {x : s}
+lemma mkD_apply_of_continuousOn {s : Set X} {f : X → Y} {g : C(s, Y)} {x : s}
     (hf : ContinuousOn f s) :
     mkD (s.domRestrict f) g x = f x := by rw [mkD_of_continuousOn hf, coe_mk, Set.domRestrict_apply]
 
-lemma mkD_eq_self {f g : C(α, β)} : mkD f g = f :=
+lemma mkD_eq_self {f g : C(X, Y)} : mkD f g = f :=
   mkD_of_continuous f.continuous
 
 end mkD
 
 section Gluing
 
-variable {ι : Type*} (S : ι → Set α) (φ : ∀ i : ι, C(S i, β))
-  (hφ : ∀ (i j) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), φ i ⟨x, hxi⟩ = φ j ⟨x, hxj⟩)
-  (hS : ∀ x : α, ∃ i, S i ∈ 𝓝 x)
+variable {ι : Type*} (S : ι → Set X) (φ : ∀ i : ι, C(S i, Y))
+  (hφ : ∀ (i j) (x : X) (hxi : x ∈ S i) (hxj : x ∈ S j), φ i ⟨x, hxi⟩ = φ j ⟨x, hxj⟩)
+  (hS : ∀ x : X, ∃ i, S i ∈ 𝓝 x)
 
-/-- A family `φ i` of continuous maps `C(S i, β)`, where the domains `S i` contain a neighbourhood
-of each point in `α` and the functions `φ i` agree pairwise on intersections, can be glued to
-construct a continuous map in `C(α, β)`. -/
-noncomputable def liftCover : C(α, β) :=
+/-- A family `φ i` of continuous maps `C(S i, Y)`, where the domains `S i` contain a neighbourhood
+of each point in `X` and the functions `φ i` agree pairwise on intersections, can be glued to
+construct a continuous map in `C(X, Y)`. -/
+noncomputable def liftCover : C(X, Y) :=
   haveI H : ⋃ i, S i = Set.univ :=
     Set.iUnion_eq_univ_iff.2 fun x ↦ (hS x).imp fun _ ↦ mem_of_mem_nhds
   mk (Set.liftCover S (fun i ↦ φ i) hφ H) <| continuous_of_cover_nhds hS fun i ↦ by
@@ -389,17 +389,17 @@ theorem liftCover_restrict {i : ι} : (liftCover S φ hφ hS).restrict (S i) = �
   ext
   simp only [restrict_apply, liftCover_coe]
 
-variable (A : Set (Set α)) (F : ∀ s ∈ A, C(s, β))
-  (hF : ∀ (s) (hs : s ∈ A) (t) (ht : t ∈ A) (x : α) (hxi : x ∈ s) (hxj : x ∈ t),
+variable (A : Set (Set X)) (F : ∀ s ∈ A, C(s, Y))
+  (hF : ∀ (s) (hs : s ∈ A) (t) (ht : t ∈ A) (x : X) (hxi : x ∈ s) (hxj : x ∈ t),
     F s hs ⟨x, hxi⟩ = F t ht ⟨x, hxj⟩)
-  (hA : ∀ x : α, ∃ i ∈ A, i ∈ 𝓝 x)
+  (hA : ∀ x : X, ∃ i ∈ A, i ∈ 𝓝 x)
 
-/-- A family `F s` of continuous maps `C(s, β)`, where (1) the domains `s` are taken from a set `A`
-of sets in `α` which contain a neighbourhood of each point in `α` and (2) the functions `F s` agree
-pairwise on intersections, can be glued to construct a continuous map in `C(α, β)`. -/
-noncomputable def liftCover' : C(α, β) :=
-  let F : ∀ i : A, C(i, β) := fun i => F i i.prop
-  liftCover ((↑) : A → Set α) F (fun i j => hF i i.prop j j.prop)
+/-- A family `F s` of continuous maps `C(s, Y)`, where (1) the domains `s` are taken from a set `A`
+of sets in `X` which contain a neighbourhood of each point in `X` and (2) the functions `F s` agree
+pairwise on intersections, can be glued to construct a continuous map in `C(X, Y)`. -/
+noncomputable def liftCover' : C(X, Y) :=
+  let F : ∀ i : A, C(i, Y) := fun i => F i i.prop
+  liftCover ((↑) : A → Set X) F (fun i j => hF i i.prop j j.prop)
     fun x => let ⟨s, hs, hsx⟩ := hA x; ⟨⟨s, hs⟩, hsx⟩
 
 variable {A F hF hA}
@@ -408,35 +408,35 @@ variable {A F hF hA}
 -- closed by `liftCover_coe x'`
 -- Might be something to do with the `let`s in the definition of `liftCover'`?
 @[simp]
-theorem liftCover_coe' {s : Set α} {hs : s ∈ A} (x : s) : liftCover' A F hF hA x = F s hs x :=
-  let x' : ((↑) : A → Set α) ⟨s, hs⟩ := x
+theorem liftCover_coe' {s : Set X} {hs : s ∈ A} (x : s) : liftCover' A F hF hA x = F s hs x :=
+  let x' : ((↑) : A → Set X) ⟨s, hs⟩ := x
   by delta liftCover'; exact ContinuousMap.liftCover_coe x'
 
 @[simp]
-theorem liftCover_restrict' {s : Set α} {hs : s ∈ A} :
+theorem liftCover_restrict' {s : Set X} {hs : s ∈ A} :
     (liftCover' A F hF hA).restrict s = F s hs := ext <| liftCover_coe' (hF := hF) (hA := hA)
 
 end Gluing
 
 /-- `Subtype.val` as a bundled continuous map. -/
 @[simps!]
-def subtypeVal (s : Set α) : C(s, α) where
+def subtypeVal (s : Set X) : C(s, X) where
   toFun := Subtype.val
   continuous_toFun := continuous_subtypeVal
 
 /-- `Set.inclusion` as a bundled continuous map. -/
 @[simps!]
-def inclusion {s t : Set α} (h : s ⊆ t) : C(s, t) where
+def inclusion {s t : Set X} (h : s ⊆ t) : C(s, t) where
   toFun := Set.inclusion h
   continuous_toFun := continuous_inclusion h
 
 @[simp]
-theorem inclusion_comp_inclusion {r s t : Set α} (hst : s ⊆ t) (hrs : r ⊆ s) :
+theorem inclusion_comp_inclusion {r s t : Set X} (hst : s ⊆ t) (hrs : r ⊆ s) :
     (inclusion hst).comp (inclusion hrs) = inclusion (hrs.trans hst) :=
   rfl
 
 @[simp]
-theorem subtypeVal_comp_inclusion {s t : Set α} (h : s ⊆ t) :
+theorem subtypeVal_comp_inclusion {s t : Set X} (h : s ⊆ t) :
     (subtypeVal t).comp (inclusion h) = subtypeVal s :=
   rfl
 
@@ -516,14 +516,14 @@ end Lift
 
 namespace Homeomorph
 
-variable {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-variable (f : α ≃ₜ β) (g : β ≃ₜ γ)
+variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+variable (f : X ≃ₜ Y) (g : Y ≃ₜ Z)
 
-instance instContinuousMapClass : ContinuousMapClass (α ≃ₜ β) α β where
+instance instContinuousMapClass : ContinuousMapClass (X ≃ₜ Y) X Y where
   map_continuous f := f.continuous_toFun
 
 @[simp]
-theorem toContinuousMap_refl : (Homeomorph.refl α).toContinuousMap = ContinuousMap.id α :=
+theorem toContinuousMap_refl : (Homeomorph.refl X).toContinuousMap = ContinuousMap.id X :=
   rfl
 
 @[deprecated (since := "2026-11-25")] alias coe_refl := toContinuousMap_refl
@@ -538,13 +538,13 @@ theorem toContinuousMap_trans :
 /-- Left inverse to a continuous map from a homeomorphism, mirroring `Equiv.symm_comp_self`. -/
 @[simp]
 theorem symm_comp_toContinuousMap :
-    f.symm.toContinuousMap.comp f.toContinuousMap = ContinuousMap.id α := by
+    f.symm.toContinuousMap.comp f.toContinuousMap = ContinuousMap.id X := by
   rw [← toContinuousMap_trans, self_trans_symm, toContinuousMap_refl]
 
 /-- Right inverse to a continuous map from a homeomorphism, mirroring `Equiv.self_comp_symm`. -/
 @[simp]
 theorem toContinuousMap_comp_symm :
-    f.toContinuousMap.comp f.symm.toContinuousMap = ContinuousMap.id β := by
+    f.toContinuousMap.comp f.symm.toContinuousMap = ContinuousMap.id Y := by
   rw [← toContinuousMap_trans, symm_trans_self, toContinuousMap_refl]
 
 end Homeomorph

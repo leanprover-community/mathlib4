@@ -21,7 +21,7 @@ open Filter Function TopologicalSpace Set UniformSpace
 
 open scoped Topology Uniformity SetRel
 
-variable {α : Type u} {β : Type v} [uniformSpace : UniformSpace α]
+variable {α : Type u} {X : Type v} [uniformSpace : UniformSpace α]
 
 /-- A filter `f` is Cauchy if for every entourage `r`, there exists an
   `s ∈ f` such that `s × s ⊆ r`. This is a generalization of Cauchy
@@ -60,12 +60,12 @@ theorem Cauchy.ultrafilter_of {l : Filter α} (h : Cauchy l) :
   have := Ultrafilter.of_le l
   exact ⟨Ultrafilter.neBot _, (Filter.prod_mono this this).trans h.2⟩
 
-theorem cauchy_map_iff {l : Filter β} {f : β → α} :
-    Cauchy (l.map f) ↔ NeBot l ∧ Tendsto (fun p : β × β => (f p.1, f p.2)) (l ×ˢ l) (𝓤 α) := by
+theorem cauchy_map_iff {l : Filter X} {f : X → α} :
+    Cauchy (l.map f) ↔ NeBot l ∧ Tendsto (fun p : X × X => (f p.1, f p.2)) (l ×ˢ l) (𝓤 α) := by
   rw [Cauchy, map_neBot_iff, prod_map_map_eq, Tendsto]
 
-theorem cauchy_map_iff' {l : Filter β} [hl : NeBot l] {f : β → α} :
-    Cauchy (l.map f) ↔ Tendsto (fun p : β × β => (f p.1, f p.2)) (l ×ˢ l) (𝓤 α) :=
+theorem cauchy_map_iff' {l : Filter X} [hl : NeBot l] {f : X → α} :
+    Cauchy (l.map f) ↔ Tendsto (fun p : X × X => (f p.1, f p.2)) (l ×ˢ l) (𝓤 α) :=
   cauchy_map_iff.trans <| and_iff_right hl
 
 theorem Cauchy.mono {f g : Filter α} [hg : NeBot g] (h_c : Cauchy f) (h_le : g ≤ f) : Cauchy g :=
@@ -80,41 +80,41 @@ theorem cauchy_nhds {a : α} : Cauchy (𝓝 a) :=
 theorem cauchy_pure {a : α} : Cauchy (pure a) :=
   cauchy_nhds.mono (pure_le_nhds a)
 
-theorem Filter.Tendsto.cauchy_map {l : Filter β} [NeBot l] {f : β → α} {a : α}
+theorem Filter.Tendsto.cauchy_map {l : Filter X} [NeBot l] {f : X → α} {a : α}
     (h : Tendsto f l (𝓝 a)) : Cauchy (map f l) :=
   cauchy_nhds.mono h
 
-lemma Cauchy.mono_uniformSpace {u v : UniformSpace β} {F : Filter β} (huv : u ≤ v)
+lemma Cauchy.mono_uniformSpace {u v : UniformSpace X} {F : Filter X} (huv : u ≤ v)
     (hF : Cauchy (uniformSpace := u) F) : Cauchy (uniformSpace := v) F :=
   ⟨hF.1, hF.2.trans huv⟩
 
-lemma cauchy_inf_uniformSpace {u v : UniformSpace β} {F : Filter β} :
+lemma cauchy_inf_uniformSpace {u v : UniformSpace X} {F : Filter X} :
     Cauchy (uniformSpace := u ⊓ v) F ↔
     Cauchy (uniformSpace := u) F ∧ Cauchy (uniformSpace := v) F := by
   unfold Cauchy
   rw [inf_uniformity (u := u), le_inf_iff, and_and_left]
 
-lemma cauchy_iInf_uniformSpace {ι : Sort*} [Nonempty ι] {u : ι → UniformSpace β}
-    {l : Filter β} :
+lemma cauchy_iInf_uniformSpace {ι : Sort*} [Nonempty ι] {u : ι → UniformSpace X}
+    {l : Filter X} :
     Cauchy (uniformSpace := ⨅ i, u i) l ↔ ∀ i, Cauchy (uniformSpace := u i) l := by
   unfold Cauchy
   rw [iInf_uniformity, le_iInf_iff, forall_and, forall_const]
 
-lemma cauchy_iInf_uniformSpace' {ι : Sort*} {u : ι → UniformSpace β}
-    {l : Filter β} [l.NeBot] :
+lemma cauchy_iInf_uniformSpace' {ι : Sort*} {u : ι → UniformSpace X}
+    {l : Filter X} [l.NeBot] :
     Cauchy (uniformSpace := ⨅ i, u i) l ↔ ∀ i, Cauchy (uniformSpace := u i) l := by
   simp_rw [cauchy_iff_le (uniformSpace := _), iInf_uniformity, le_iInf_iff]
 
-lemma cauchy_comap_uniformSpace {u : UniformSpace β} {α} {f : α → β} {l : Filter α} :
+lemma cauchy_comap_uniformSpace {u : UniformSpace X} {α} {f : α → X} {l : Filter α} :
     Cauchy (uniformSpace := comap f u) l ↔ Cauchy (map f l) := by
   simp only [Cauchy, map_neBot_iff, prod_map_map_eq, map_le_iff_le_comap]
   rfl
 
-lemma cauchy_prod_iff [UniformSpace β] {F : Filter (α × β)} :
+lemma cauchy_prod_iff [UniformSpace X] {F : Filter (α × X)} :
     Cauchy F ↔ Cauchy (map Prod.fst F) ∧ Cauchy (map Prod.snd F) := by
   simp_rw +instances [instUniformSpaceProd, ← cauchy_comap_uniformSpace, ← cauchy_inf_uniformSpace]
 
-theorem Cauchy.prod [UniformSpace β] {f : Filter α} {g : Filter β} (hf : Cauchy f) (hg : Cauchy g) :
+theorem Cauchy.prod [UniformSpace X] {f : Filter α} {g : Filter X} (hf : Cauchy f) (hg : Cauchy g) :
     Cauchy (f ×ˢ g) := by
   have := hf.1; have := hg.1
   simpa [cauchy_prod_iff, hf.1] using ⟨hf, hg⟩
@@ -149,29 +149,29 @@ theorem le_nhds_iff_adhp_of_cauchy {f : Filter α} {x : α} (hf : Cauchy f) :
     f ≤ 𝓝 x ↔ ClusterPt x f :=
   ⟨fun h => ClusterPt.of_le_nhds' h hf.1, le_nhds_of_cauchy_adhp hf⟩
 
-protected theorem Cauchy.map [UniformSpace β] {f : Filter α} {m : α → β} (hf : Cauchy f)
+protected theorem Cauchy.map [UniformSpace X] {f : Filter α} {m : α → X} (hf : Cauchy f)
     (hm : UniformContinuous m) : Cauchy (map m f) :=
   ⟨hf.1.map _,
     calc
       map m f ×ˢ map m f = map (Prod.map m m) (f ×ˢ f) := Filter.prod_map_map_eq
       _ ≤ Filter.map (Prod.map m m) (𝓤 α) := map_mono hf.right
-      _ ≤ 𝓤 β := hm⟩
+      _ ≤ 𝓤 X := hm⟩
 
-protected theorem Cauchy.comap [UniformSpace β] {f : Filter β} {m : α → β} (hf : Cauchy f)
-    (hm : comap (fun p : α × α => (m p.1, m p.2)) (𝓤 β) ≤ 𝓤 α) [NeBot (comap m f)] :
+protected theorem Cauchy.comap [UniformSpace X] {f : Filter X} {m : α → X} (hf : Cauchy f)
+    (hm : comap (fun p : α × α => (m p.1, m p.2)) (𝓤 X) ≤ 𝓤 α) [NeBot (comap m f)] :
     Cauchy (comap m f) :=
   ⟨‹_›,
     calc
       comap m f ×ˢ comap m f = comap (Prod.map m m) (f ×ˢ f) := prod_comap_comap_eq
-      _ ≤ comap (Prod.map m m) (𝓤 β) := comap_mono hf.right
+      _ ≤ comap (Prod.map m m) (𝓤 X) := comap_mono hf.right
       _ ≤ 𝓤 α := hm⟩
 
-theorem Cauchy.comap' [UniformSpace β] {f : Filter β} {m : α → β} (hf : Cauchy f)
-    (hm : Filter.comap (fun p : α × α => (m p.1, m p.2)) (𝓤 β) ≤ 𝓤 α)
+theorem Cauchy.comap' [UniformSpace X] {f : Filter X} {m : α → X} (hf : Cauchy f)
+    (hm : Filter.comap (fun p : α × α => (m p.1, m p.2)) (𝓤 X) ≤ 𝓤 α)
     (_ : NeBot (Filter.comap m f)) : Cauchy (Filter.comap m f) :=
   hf.comap hm
 
-lemma Cauchy.map_of_le [UniformSpace β] {f : Filter α} {m : α → β} (hf : Cauchy f) {s : Set α}
+lemma Cauchy.map_of_le [UniformSpace X] {f : Filter α} {m : α → X} (hf : Cauchy f) {s : Set α}
     (hm : UniformContinuousOn m s) (hfs : f ≤ 𝓟 s) :
     Cauchy (map m f) := by
   suffices Cauchy (comap (Subtype.val : s → α) f) by
@@ -182,14 +182,14 @@ lemma Cauchy.map_of_le [UniformSpace β] {f : Filter α} {m : α → β} (hf : C
 /-- Cauchy sequences. Usually defined on ℕ, but often it is also useful to say that a function
 defined on ℝ is Cauchy at +∞ to deduce convergence. Therefore, we define it in a type class that
 is general enough to cover both ℕ and ℝ, which are the main motivating examples. -/
-def CauchySeq [Preorder β] (u : β → α) :=
+def CauchySeq [Preorder X] (u : X → α) :=
   Cauchy (atTop.map u)
 
-theorem CauchySeq.tendsto_uniformity [Preorder β] {u : β → α} (h : CauchySeq u) :
+theorem CauchySeq.tendsto_uniformity [Preorder X] {u : X → α} (h : CauchySeq u) :
     Tendsto (Prod.map u u) atTop (𝓤 α) := by
   simpa only [Tendsto, prod_map_map_eq', prod_atTop_atTop_eq] using h.right
 
-theorem CauchySeq.nonempty [Preorder β] {u : β → α} (hu : CauchySeq u) : Nonempty β :=
+theorem CauchySeq.nonempty [Preorder X] {u : X → α} (hu : CauchySeq u) : Nonempty X :=
   @nonempty_of_neBot _ _ <| (map_neBot_iff _).1 hu.1
 
 theorem CauchySeq.mem_entourage {β : Type*} [SemilatticeSup β] {u : β → α} (h : CauchySeq u)
@@ -198,23 +198,23 @@ theorem CauchySeq.mem_entourage {β : Type*} [SemilatticeSup β] {u : β → α}
   have := h.tendsto_uniformity; rw [← prod_atTop_atTop_eq] at this
   simpa [MapsTo] using atTop_basis.prod_self.tendsto_left_iff.1 this V hV
 
-theorem Filter.Tendsto.cauchySeq [SemilatticeSup β] [Nonempty β] {f : β → α} {x}
+theorem Filter.Tendsto.cauchySeq [SemilatticeSup X] [Nonempty X] {f : X → α} {x}
     (hx : Tendsto f atTop (𝓝 x)) : CauchySeq f :=
   hx.cauchy_map
 
-theorem cauchySeq_const [SemilatticeSup β] [Nonempty β] (x : α) : CauchySeq fun _ : β => x :=
+theorem cauchySeq_const [SemilatticeSup X] [Nonempty X] (x : α) : CauchySeq fun _ : X => x :=
   tendsto_const_nhds.cauchySeq
 
-theorem cauchySeq_iff_tendsto [Nonempty β] [SemilatticeSup β] {u : β → α} :
+theorem cauchySeq_iff_tendsto [Nonempty X] [SemilatticeSup X] {u : X → α} :
     CauchySeq u ↔ Tendsto (Prod.map u u) atTop (𝓤 α) :=
   cauchy_map_iff'.trans <| by simp only [prod_atTop_atTop_eq, Prod.map_def]
 
-theorem CauchySeq.comp_tendsto {γ} [Preorder β] [SemilatticeSup γ] [Nonempty γ] {f : β → α}
-    (hf : CauchySeq f) {g : γ → β} (hg : Tendsto g atTop atTop) : CauchySeq (f ∘ g) :=
+theorem CauchySeq.comp_tendsto {γ} [Preorder X] [SemilatticeSup γ] [Nonempty γ] {f : X → α}
+    (hf : CauchySeq f) {g : γ → X} (hg : Tendsto g atTop atTop) : CauchySeq (f ∘ g) :=
   ⟨inferInstance, le_trans (prod_le_prod.mpr ⟨Tendsto.comp le_rfl hg, Tendsto.comp le_rfl hg⟩) hf.2⟩
 
-theorem CauchySeq.comp_injective [SemilatticeSup β] [NoMaxOrder β] [Nonempty β] {u : ℕ → α}
-    (hu : CauchySeq u) {f : β → ℕ} (hf : Injective f) : CauchySeq (u ∘ f) :=
+theorem CauchySeq.comp_injective [SemilatticeSup X] [NoMaxOrder X] [Nonempty X] {u : ℕ → α}
+    (hu : CauchySeq u) {f : X → ℕ} (hf : Injective f) : CauchySeq (u ∘ f) :=
   hu.comp_tendsto <| Nat.cofinite_eq_atTop ▸ hf.tendsto_cofinite.mono_left atTop_le_cofinite
 
 theorem Function.Bijective.cauchySeq_comp_iff {f : ℕ → ℕ} (hf : Bijective f) (u : ℕ → α) :
@@ -238,20 +238,20 @@ theorem cauchySeq_iff {u : ℕ → α} :
     CauchySeq u ↔ ∀ V ∈ 𝓤 α, ∃ N, ∀ k ≥ N, ∀ l ≥ N, (u k, u l) ∈ V := by
   simp only [cauchySeq_iff', Filter.eventually_atTop_prod_self', mem_preimage, Prod.map_apply]
 
-theorem CauchySeq.prodMap {γ δ} [UniformSpace β] [Preorder γ] [Preorder δ] {u : γ → α} {v : δ → β}
+theorem CauchySeq.prodMap {γ δ} [UniformSpace X] [Preorder γ] [Preorder δ] {u : γ → α} {v : δ → X}
     (hu : CauchySeq u) (hv : CauchySeq v) : CauchySeq (Prod.map u v) := by
   simpa only [CauchySeq, prod_map_map_eq', prod_atTop_atTop_eq] using hu.prod hv
 
-theorem CauchySeq.prodMk {γ} [UniformSpace β] [Preorder γ] {u : γ → α} {v : γ → β}
+theorem CauchySeq.prodMk {γ} [UniformSpace X] [Preorder γ] {u : γ → α} {v : γ → X}
     (hu : CauchySeq u) (hv : CauchySeq v) : CauchySeq fun x => (u x, v x) :=
   haveI := hu.1.of_map
   (Cauchy.prod hu hv).mono (tendsto_map.prodMk tendsto_map)
 
-theorem CauchySeq.eventually_eventually [Preorder β] {u : β → α} (hu : CauchySeq u)
+theorem CauchySeq.eventually_eventually [Preorder X] {u : X → α} (hu : CauchySeq u)
     {V : SetRel α α} (hV : V ∈ 𝓤 α) : ∀ᶠ k in atTop, ∀ᶠ l in atTop, (u k, u l) ∈ V :=
   eventually_atTop_curry <| hu.tendsto_uniformity hV
 
-theorem UniformContinuous.comp_cauchySeq {γ} [UniformSpace β] [Preorder γ] {f : α → β}
+theorem UniformContinuous.comp_cauchySeq {γ} [UniformSpace X] [Preorder γ] {f : α → X}
     (hf : UniformContinuous f) {u : γ → α} (hu : CauchySeq u) : CauchySeq (f ∘ u) :=
   hu.map hf
 
@@ -274,8 +274,8 @@ theorem Filter.Tendsto.subseq_mem_entourage {V : ℕ → SetRel α α} (hV : ∀
   exact ⟨fun k => φ k + n, φ_mono.add_const _, hn _ le_add_self, hφV⟩
 
 /-- If a Cauchy sequence has a convergent subsequence, then it converges. -/
-theorem tendsto_nhds_of_cauchySeq_of_subseq [Preorder β] {u : β → α} (hu : CauchySeq u)
-    {ι : Type*} {f : ι → β} {p : Filter ι} [NeBot p] (hf : Tendsto f p atTop) {a : α}
+theorem tendsto_nhds_of_cauchySeq_of_subseq [Preorder X] {u : X → α} (hu : CauchySeq u)
+    {ι : Type*} {f : ι → X} {p : Filter ι} [NeBot p] (hf : Tendsto f p atTop) {a : α}
     (ha : Tendsto (u ∘ f) p (𝓝 a)) : Tendsto u atTop (𝓝 a) :=
   le_nhds_of_cauchy_adhp hu (ha.mapClusterPt.of_comp hf)
 
@@ -290,15 +290,15 @@ theorem cauchySeq_shift {u : ℕ → α} (k : ℕ) : CauchySeq (fun n ↦ u (n +
     convert h (a - k) (Nat.le_sub_of_add_le ha) (b - k) (Nat.le_sub_of_add_le hb) <;> lia
   · exact h.comp_tendsto (tendsto_add_atTop_nat k)
 
-theorem Filter.HasBasis.cauchySeq_iff {γ} [Nonempty β] [SemilatticeSup β] {u : β → α} {p : γ → Prop}
+theorem Filter.HasBasis.cauchySeq_iff {γ} [Nonempty X] [SemilatticeSup X] {u : X → α} {p : γ → Prop}
     {s : γ → SetRel α α} (h : (𝓤 α).HasBasis p s) :
     CauchySeq u ↔ ∀ i, p i → ∃ N, ∀ m, N ≤ m → ∀ n, N ≤ n → (u m, u n) ∈ s i := by
   rw [cauchySeq_iff_tendsto, ← prod_atTop_atTop_eq]
   refine (atTop_basis.prod_self.tendsto_iff h).trans ?_
   simp only [true_and, Prod.forall, mem_prod_eq,
-    mem_Ici, and_imp, Prod.map, @forall_comm (_ ≤ _) β]
+    mem_Ici, and_imp, Prod.map, @forall_comm (_ ≤ _) X]
 
-theorem Filter.HasBasis.cauchySeq_iff' {γ} [Nonempty β] [SemilatticeSup β] {u : β → α}
+theorem Filter.HasBasis.cauchySeq_iff' {γ} [Nonempty X] [SemilatticeSup X] {u : X → α}
     {p : γ → Prop} {s : γ → SetRel α α} (H : (𝓤 α).HasBasis p s) :
     CauchySeq u ↔ ∀ i, p i → ∃ N, ∀ n ≥ N, (u n, u N) ∈ s i := by
   refine H.cauchySeq_iff.trans ⟨fun h i hi => ?_, fun h i hi => ?_⟩
@@ -308,9 +308,9 @@ theorem Filter.HasBasis.cauchySeq_iff' {γ} [Nonempty β] [SemilatticeSup β] {u
     refine (h j hj).imp fun N hN m hm n hn => hts ⟨u N, hjt ?_, ht' <| hjt ?_⟩
     exacts [hN m hm, hN n hn]
 
-theorem cauchySeq_of_controlled [SemilatticeSup β] [Nonempty β] (U : β → SetRel α α)
-    (hU : ∀ s ∈ 𝓤 α, ∃ n, U n ⊆ s) {f : β → α}
-    (hf : ∀ ⦃N m n : β⦄, N ≤ m → N ≤ n → (f m, f n) ∈ U N) : CauchySeq f :=
+theorem cauchySeq_of_controlled [SemilatticeSup X] [Nonempty X] (U : X → SetRel α α)
+    (hU : ∀ s ∈ 𝓤 α, ∃ n, U n ⊆ s) {f : X → α}
+    (hf : ∀ ⦃N m n : X⦄, N ≤ m → N ≤ n → (f m, f n) ∈ U N) : CauchySeq f :=
   cauchySeq_iff_tendsto.2
     (by
       intro s hs
@@ -366,46 +366,46 @@ theorem isComplete_iUnion_separated {ι : Sort*} {s : ι → Set α} (hs : ∀ i
 /-- A complete space is defined here using uniformities. A uniform space
   is complete if every Cauchy filter converges. -/
 @[wikidata Q848569]
-class CompleteSpace (α : Type u) [UniformSpace α] : Prop where
+class CompleteSpace (X : Type u) [UniformSpace X] : Prop where
   /-- In a complete uniform space, every Cauchy filter converges. -/
-  complete : ∀ {f : Filter α}, Cauchy f → ∃ x, f ≤ 𝓝 x
+  complete : ∀ {f : Filter X}, Cauchy f → ∃ x, f ≤ 𝓝 x
 
-theorem isComplete_univ {α : Type u} [UniformSpace α] [CompleteSpace α] :
-    IsComplete (univ : Set α) := fun f hf _ => by
+theorem isComplete_univ {X : Type u} [UniformSpace X] [CompleteSpace X] :
+    IsComplete (univ : Set X) := fun f hf _ => by
   rcases CompleteSpace.complete hf with ⟨x, hx⟩
   exact ⟨x, mem_univ x, hx⟩
 
-theorem CompleteSpace.of_comp_eq_id [UniformSpace β] (f : α → β) (g : β → α)
+theorem CompleteSpace.of_comp_eq_id [UniformSpace X] (f : α → X) (g : X → α)
     (hfg : f ∘ g = id) (hf : Continuous f) (hg : UniformContinuous g) [CompleteSpace α] :
-    CompleteSpace β := by
+    CompleteSpace X := by
   refine ⟨fun h ↦ ?_⟩
   obtain ⟨x, hx⟩ := CompleteSpace.complete (h.map hg)
   exact ⟨f x, by simpa [hfg, Filter.tendsto_id'] using (hf.tendsto x).comp hx⟩
 
 @[deprecated (since := "2026-07-27")] alias complete_univ := isComplete_univ
 
-instance CompleteSpace.prod [UniformSpace β] [CompleteSpace α] [CompleteSpace β] :
-    CompleteSpace (α × β) where
+instance CompleteSpace.prod [UniformSpace X] [CompleteSpace α] [CompleteSpace X] :
+    CompleteSpace (α × X) where
   complete hf :=
     let ⟨x1, hx1⟩ := CompleteSpace.complete <| hf.map uniformContinuous_fst
     let ⟨x2, hx2⟩ := CompleteSpace.complete <| hf.map uniformContinuous_snd
     ⟨(x1, x2), by rw [nhds_prod_eq, le_prod]; constructor <;> assumption⟩
 
-lemma CompleteSpace.fst_of_prod [UniformSpace β] [CompleteSpace (α × β)] [h : Nonempty β] :
+lemma CompleteSpace.fst_of_prod [UniformSpace X] [CompleteSpace (α × X)] [h : Nonempty X] :
     CompleteSpace α :=
   let ⟨y⟩ := h
   CompleteSpace.of_comp_eq_id Prod.fst (·, y) rfl continuous_fst
     (uniformContinuous_id.prodMk uniformContinuous_const)
 
-lemma CompleteSpace.snd_of_prod [UniformSpace β] [CompleteSpace (α × β)] [h : Nonempty α] :
-    CompleteSpace β :=
+lemma CompleteSpace.snd_of_prod [UniformSpace X] [CompleteSpace (α × X)] [h : Nonempty α] :
+    CompleteSpace X :=
   let ⟨x⟩ := h
   CompleteSpace.of_comp_eq_id Prod.snd (x, ·) rfl continuous_snd
     (uniformContinuous_const.prodMk uniformContinuous_id)
 
-lemma completeSpace_prod_of_nonempty [UniformSpace β] [Nonempty α] [Nonempty β] :
-    CompleteSpace (α × β) ↔ CompleteSpace α ∧ CompleteSpace β :=
-  ⟨fun _ ↦ ⟨.fst_of_prod (β := β), .snd_of_prod (α := α)⟩, fun ⟨_, _⟩ ↦ .prod⟩
+lemma completeSpace_prod_of_nonempty [UniformSpace X] [Nonempty α] [Nonempty X] :
+    CompleteSpace (α × X) ↔ CompleteSpace α ∧ CompleteSpace X :=
+  ⟨fun _ ↦ ⟨.fst_of_prod (X := X), .snd_of_prod (α := α)⟩, fun ⟨_, _⟩ ↦ .prod⟩
 
 /-- If `univ` is complete, the space is a complete space -/
 theorem completeSpace_of_isComplete_univ (h : IsComplete (univ : Set α)) : CompleteSpace α :=
@@ -422,18 +422,18 @@ theorem cauchy_iff_exists_le_nhds [CompleteSpace α] {l : Filter α} [NeBot l] :
     Cauchy l ↔ ∃ x, l ≤ 𝓝 x :=
   ⟨CompleteSpace.complete, fun ⟨_, hx⟩ => cauchy_nhds.mono hx⟩
 
-theorem cauchy_map_iff_exists_tendsto [CompleteSpace α] {l : Filter β} {f : β → α} [NeBot l] :
+theorem cauchy_map_iff_exists_tendsto [CompleteSpace α] {l : Filter X} {f : X → α} [NeBot l] :
     Cauchy (l.map f) ↔ ∃ x, Tendsto f l (𝓝 x) :=
   cauchy_iff_exists_le_nhds
 
 /-- A Cauchy sequence in a complete space converges -/
-theorem cauchySeq_tendsto_of_complete [Preorder β] [CompleteSpace α] {u : β → α}
+theorem cauchySeq_tendsto_of_complete [Preorder X] [CompleteSpace α] {u : X → α}
     (H : CauchySeq u) : ∃ x, Tendsto u atTop (𝓝 x) :=
   CompleteSpace.complete H
 
 /-- If `K` is a complete subset, then any Cauchy sequence in `K` converges to a point in `K` -/
-theorem cauchySeq_tendsto_of_isComplete [Preorder β] {K : Set α} (h₁ : IsComplete K)
-    {u : β → α} (h₂ : ∀ n, u n ∈ K) (h₃ : CauchySeq u) : ∃ v ∈ K, Tendsto u atTop (𝓝 v) :=
+theorem cauchySeq_tendsto_of_isComplete [Preorder X] {K : Set α} (h₁ : IsComplete K)
+    {u : X → α} (h₂ : ∀ n, u n ∈ K) (h₃ : CauchySeq u) : ∃ v ∈ K, Tendsto u atTop (𝓝 v) :=
   h₁ _ h₃ <| le_principal_iff.2 <| mem_map_iff_exists_image.2
     ⟨univ, univ_mem, by rwa [image_univ, range_subset_iff]⟩
 
@@ -441,7 +441,7 @@ theorem Cauchy.le_nhds_lim [CompleteSpace α] {f : Filter α} (hf : Cauchy f) :
     haveI := hf.1.nonempty; f ≤ 𝓝 (lim f) :=
   _root_.le_nhds_lim (CompleteSpace.complete hf)
 
-theorem CauchySeq.tendsto_limUnder [Preorder β] [CompleteSpace α] {u : β → α} (h : CauchySeq u) :
+theorem CauchySeq.tendsto_limUnder [Preorder X] [CompleteSpace α] {u : X → α} (h : CauchySeq u) :
     haveI := h.1.nonempty; Tendsto u atTop (𝓝 <| limUnder atTop u) :=
   h.le_nhds_lim
 
@@ -657,13 +657,13 @@ lemma Filter.TotallyBounded.sup {f g : Filter α} (hf : f.TotallyBounded) (hg : 
     (f ⊔ g).TotallyBounded :=
   totallyBounded_sup.2 ⟨hf, hg⟩
 
-theorem Filter.TotallyBounded.map [UniformSpace β] {f : α → β} {g : Filter α}
+theorem Filter.TotallyBounded.map [UniformSpace X] {f : α → X} {g : Filter α}
     (hg : g.TotallyBounded) (hf : UniformContinuous f) : (g.map f).TotallyBounded := fun t ht =>
   let ⟨c, hfc, hct⟩ := hg _ (hf ht)
   ⟨f '' c, hfc.image f, by simpa [SetRel.preimage]⟩
 
 /-- The image of a totally bounded set under a uniformly continuous map is totally bounded. -/
-theorem TotallyBounded.image [UniformSpace β] {f : α → β} {s : Set α} (hs : TotallyBounded s)
+theorem TotallyBounded.image [UniformSpace X] {f : α → X} {s : Set α} (hs : TotallyBounded s)
     (hf : UniformContinuous f) : TotallyBounded (f '' s) := by
   simp only [← Filter.totallyBounded_principal_iff, ← Filter.map_principal] at hs ⊢
   exact hs.map hf
@@ -740,8 +740,8 @@ protected theorem IsCompact.isComplete {s : Set α} (h : IsCompact s) : IsComple
   (isCompact_iff_totallyBounded_isComplete.1 h).2
 
 -- see Note [lower instance priority]
-instance (priority := 100) complete_of_compact {α : Type u} [UniformSpace α] [CompactSpace α] :
-    CompleteSpace α :=
+instance (priority := 100) complete_of_compact {X : Type u} [UniformSpace X] [CompactSpace X] :
+    CompleteSpace X :=
   ⟨fun hf => by simpa using (isCompact_iff_totallyBounded_isComplete.1 isCompact_univ).2 _ hf⟩
 
 theorem TotallyBounded.isCompact_of_isComplete {s : Set α} (ht : TotallyBounded s)

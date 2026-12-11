@@ -206,7 +206,7 @@ lemma hull_kernel_of_isClosed [TopologicalSpace α] [IsLower α]
 
 lemma closedsGC_closureOperator [TopologicalSpace α] [IsLower α]
     (hT : ∀ p ∈ T, InfPrime p) (hG : OrderGenerates T) (S : Set T) :
-    (TopologicalSpace.Closeds.gc (α := T)).closureOperator S = hull T (kernel S) := by
+    (TopologicalSpace.Closeds.gc (X := T)).closureOperator S = hull T (kernel S) := by
   simp only [GaloisConnection.closureOperator_apply, Closeds.coe_closure, closure, le_antisymm_iff]
   constructor
   · exact fun ⦃a⦄ a ↦ a (hull T (kernel S)) ⟨(isClosed_iff hT).mpr ⟨kernel S, rfl⟩,

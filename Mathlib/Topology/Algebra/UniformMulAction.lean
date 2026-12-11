@@ -127,15 +127,15 @@ instance IsUniformGroup.instUniformContinuousConstSMul {G : Type u} [Group G] [U
 
 section Ring
 
-variable {R β : Type*} [Ring R] [UniformSpace R] [UniformSpace β]
+variable {R X : Type*} [Ring R] [UniformSpace R] [UniformSpace X]
 
 @[fun_prop]
-theorem UniformContinuous.const_mul' [UniformContinuousConstSMul R R] {f : β → R}
+theorem UniformContinuous.const_mul' [UniformContinuousConstSMul R R] {f : X → R}
     (hf : UniformContinuous f) (a : R) : UniformContinuous fun x ↦ a * f x :=
   hf.const_smul a
 
 @[fun_prop]
-theorem UniformContinuous.mul_const' [UniformContinuousConstSMul Rᵐᵒᵖ R] {f : β → R}
+theorem UniformContinuous.mul_const' [UniformContinuousConstSMul Rᵐᵒᵖ R] {f : X → R}
     (hf : UniformContinuous f) (a : R) : UniformContinuous fun x ↦ f x * a :=
   hf.const_smul (MulOpposite.op a)
 
@@ -148,8 +148,8 @@ theorem uniformContinuous_mul_right' [UniformContinuousConstSMul Rᵐᵒᵖ R] (
   uniformContinuous_id.mul_const' _
 
 @[fun_prop]
-theorem UniformContinuous.div_const' {R β : Type*} [DivisionRing R] [UniformSpace R]
-    [UniformContinuousConstSMul Rᵐᵒᵖ R] [UniformSpace β] {f : β → R}
+theorem UniformContinuous.div_const' {R X : Type*} [DivisionRing R] [UniformSpace R]
+    [UniformContinuousConstSMul Rᵐᵒᵖ R] [UniformSpace X] {f : X → R}
     (hf : UniformContinuous f) (a : R) :
     UniformContinuous fun x ↦ f x / a := by
   simpa [div_eq_mul_inv] using hf.mul_const' a⁻¹

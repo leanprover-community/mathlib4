@@ -855,13 +855,13 @@ end SummableLeGeometric
 
 /-! ### Summability tests based on comparison with geometric series -/
 
-theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGroup α]
-    [CompleteSpace α] {f : ℕ → α} {r : ℝ} (hr₁ : r < 1)
+theorem summable_of_ratio_norm_eventually_le {E : Type*} [SeminormedAddCommGroup E]
+    [CompleteSpace E] {f : ℕ → E} {r : ℝ} (hr₁ : r < 1)
     (h : ∀ᶠ n in atTop, ‖f (n + 1)‖ ≤ r * ‖f n‖) : Summable f := by
   by_cases! hr₀ : 0 ≤ r
   · rw [eventually_atTop] at h
     rcases h with ⟨N, hN⟩
-    rw [← @summable_nat_add_iff α _ _ _ _ N]
+    rw [← @summable_nat_add_iff E _ _ _ _ N]
     refine .of_norm_bounded (g := fun n ↦ ‖f N‖ * r ^ n)
       (Summable.mul_left _ <| summable_geometric_of_lt_one hr₀ hr₁) fun n ↦ ?_
     conv_rhs => rw [mul_comm, ← zero_add N]
@@ -873,22 +873,22 @@ theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGrou
     by_contra! h
     exact not_lt.mpr (norm_nonneg _) (lt_of_le_of_lt hn <| mul_neg_of_neg_of_pos hr₀ h)
 
-theorem summable_of_ratio_test_tendsto_lt_one {α : Type*} [NormedAddCommGroup α] [CompleteSpace α]
-    {f : ℕ → α} {l : ℝ} (hl₁ : l < 1) (hf : ∀ᶠ n in atTop, f n ≠ 0)
+theorem summable_of_ratio_test_tendsto_lt_one {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
+    {f : ℕ → E} {l : ℝ} (hl₁ : l < 1) (hf : ∀ᶠ n in atTop, f n ≠ 0)
     (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) : Summable f := by
   rcases exists_between hl₁ with ⟨r, hr₀, hr₁⟩
   refine summable_of_ratio_norm_eventually_le hr₁ ?_
   filter_upwards [h.eventually_le_const hr₀, hf] with _ _ h₁
   rwa [← div_le_iff₀ (norm_pos_iff.mpr h₁)]
 
-theorem not_summable_of_ratio_norm_eventually_ge {α : Type*} [SeminormedAddCommGroup α] {f : ℕ → α}
+theorem not_summable_of_ratio_norm_eventually_ge {E : Type*} [SeminormedAddCommGroup E] {f : ℕ → E}
     {r : ℝ} (hr : 1 < r) (hf : ∃ᶠ n in atTop, ‖f n‖ ≠ 0)
     (h : ∀ᶠ n in atTop, r * ‖f n‖ ≤ ‖f (n + 1)‖) : ¬Summable f := by
   rw [eventually_atTop] at h
   rcases h with ⟨N₀, hN₀⟩
   rw [frequently_atTop] at hf
   rcases hf N₀ with ⟨N, hNN₀ : N₀ ≤ N, hN⟩
-  rw [← @summable_nat_add_iff α _ _ _ _ N]
+  rw [← @summable_nat_add_iff E _ _ _ _ N]
   refine mt Summable.tendsto_atTop_zero
     fun h' ↦ not_tendsto_atTop_of_tendsto_nhds (tendsto_norm_zero.comp h') ?_
   convert tendsto_atTop_of_geom_le _ hr _
@@ -899,8 +899,8 @@ theorem not_summable_of_ratio_norm_eventually_ge {α : Type*} [SeminormedAddComm
     exact hN h''.symm
   · grind
 
-theorem not_summable_of_ratio_test_tendsto_gt_one {α : Type*} [SeminormedAddCommGroup α]
-    {f : ℕ → α} {l : ℝ} (hl : 1 < l) (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) :
+theorem not_summable_of_ratio_test_tendsto_gt_one {E : Type*} [SeminormedAddCommGroup E]
+    {f : ℕ → E} {l : ℝ} (hl : 1 < l) (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) :
     ¬Summable f := by
   have key : ∀ᶠ n in atTop, ‖f n‖ ≠ 0 := by
     filter_upwards [h.eventually_const_le hl] with _ hn hc

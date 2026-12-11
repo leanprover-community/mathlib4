@@ -31,7 +31,7 @@ then see `R1Space.t0Space_iff_t2Space` and `RegularSpace.t0Space_iff_t3Space`.
 In this file we prove several facts
 that relate `Inseparable` and `Specializes` to the uniformity filter.
 Most of them are simple corollaries of `Filter.HasBasis.inseparable_iff_uniformity`
-for different filter bases of `𝓤 α`.
+for different filter bases of `𝓤 X`.
 
 Then we study the Kolmogorov quotient `SeparationQuotient X` of a uniform space.
 For a general topological space,
@@ -48,22 +48,22 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
 
 ## Main definitions
 
-* `SeparationQuotient.instUniformSpace`: uniform space structure on `SeparationQuotient α`,
-  where `α` is a uniform space;
-* `SeparationQuotient.lift'`: given a map `f : α → β`
+* `SeparationQuotient.instUniformSpace`: uniform space structure on `SeparationQuotient X`,
+  where `X` is a uniform space;
+* `SeparationQuotient.lift'`: given a map `f : X → Y`
   from a uniform space to a separated uniform space,
-  lift it to a map `SeparationQuotient α → β`;
+  lift it to a map `SeparationQuotient X → Y`;
   if the original map is not uniformly continuous, then returns a constant map.
-* `SeparationQuotient.map`: given a map `f : α → β` between uniform spaces,
-  returns a map `SeparationQuotient α → SeparationQuotient β`.
+* `SeparationQuotient.map`: given a map `f : X → Y` between uniform spaces,
+  returns a map `SeparationQuotient X → SeparationQuotient Y`.
   If the original map is not uniformly continuous, then returns a constant map.
   Otherwise, `SeparationQuotient.map f (SeparationQuotient.mk x) = SeparationQuotient.mk (f x)`.
 
 ## Main results
 
-* `SeparationQuotient.uniformity_eq`: the uniformity filter on `SeparationQuotient α`
-  is the push forward of the uniformity filter on `α`.
-* `SeparationQuotient.comap_mk_uniformity`: the quotient map `α → SeparationQuotient α`
+* `SeparationQuotient.uniformity_eq`: the uniformity filter on `SeparationQuotient X`
+  is the push forward of the uniformity filter on `X`.
+* `SeparationQuotient.comap_mk_uniformity`: the quotient map `X → SeparationQuotient X`
   induces uniform space structure on the original space.
 * `SeparationQuotient.uniformContinuous_lift'`: factoring a uniformly continuous map through the
   separation quotient gives a uniformly continuous map.
@@ -72,9 +72,9 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
 
 ## Implementation notes
 
-This file used to contain definitions of `separationRel α` and `UniformSpace.SeparationQuotient α`.
+This file used to contain definitions of `separationRel X` and `UniformSpace.SeparationQuotient X`.
 These definitions were equal (but not definitionally equal)
-to `{x : α × α | Inseparable x.1 x.2}` and `SeparationQuotient α`, respectively,
+to `{x : X × X | Inseparable x.1 x.2}` and `SeparationQuotient X`, respectively,
 and were added to the library before their generalizations to topological spaces.
 
 In https://github.com/leanprover-community/mathlib4/pull/10644, we migrated from these definitions
@@ -104,14 +104,14 @@ noncomputable section
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
-variable [UniformSpace α] [UniformSpace β] [UniformSpace γ]
+variable {X : Type u} {Y : Type v} {Z : Type w}
+variable [UniformSpace X] [UniformSpace Y] [UniformSpace Z]
 
 /-!
 ### Separated uniform spaces
 -/
 
-instance (priority := 100) UniformSpace.to_regularSpace : RegularSpace α :=
+instance (priority := 100) UniformSpace.to_regularSpace : RegularSpace X :=
   .of_hasBasis
     (fun _ ↦ nhds_basis_uniformity uniformity_hasBasis_closed)
     fun a _V hV ↦ isClosed_ball a hV.2
@@ -120,14 +120,14 @@ instance (priority := 100) UniformSpace.to_regularSpace : RegularSpace α :=
 If the uniformity has a linearly ordered basis, then the space is completely normal.
 -/
 theorem UniformSpace.completelyNormalSpace_of_hasAntitoneBasis {ι : Type*} [LinearOrder ι]
-    {B : ι → SetRel α α} (hB : (uniformity α).HasAntitoneBasis B) : CompletelyNormalSpace α where
+    {B : ι → SetRel X X} (hB : (uniformity X).HasAntitoneBasis B) : CompletelyNormalSpace X where
   completely_normal s t hSt hsT := by
-    let S (b : Bool) : Set α := b.casesOn (false := s) (true := t)
+    let S (b : Bool) : Set X := b.casesOn (false := s) (true := t)
     have hx (b : Bool) (x : S b) : ∃ i, Disjoint (((B i).inv.comp (B i)).ball x.val) (S (!b)) := by
       have hST : Disjoint (S b) (closure (S !b)) := b.casesOn (false := hsT) (true := hSt.symm)
       rw [← disjoint_nhdsSet_principal, disjoint_principal_right] at hST
       obtain ⟨U, hUu, hU⟩ := UniformSpace.mem_nhds_iff.1 (nhds_le_nhdsSet x.property hST)
-      obtain ⟨(V : SetRel α α), hV, hVs, hVU⟩ := comp_symm_mem_uniformity_sets hUu
+      obtain ⟨(V : SetRel X X), hV, hVs, hVU⟩ := comp_symm_mem_uniformity_sets hUu
       obtain ⟨i, hi⟩ := hB.mem_iff.1 hV
       refine ⟨i, subset_compl_iff_disjoint_right.1 (subset_trans (SetRel.ball_mono ?_ _) hU)⟩
       grw [hi, hi, V.inv_eq_self, hVU]
@@ -152,69 +152,69 @@ theorem UniformSpace.completelyNormalSpace_of_hasAntitoneBasis {ι : Type*} [Lin
       (fun h => hdj false x y h) (fun h => (hdj true y x h).symm)
 
 instance (priority := 100) UniformSpace.completelyNormalSpace_of_isCountablyGenerated_uniformity
-    [(uniformity α).IsCountablyGenerated] : CompletelyNormalSpace α :=
-  (has_seq_basis α).elim fun _ hB =>
+    [(uniformity X).IsCountablyGenerated] : CompletelyNormalSpace X :=
+  (has_seq_basis X).elim fun _ hB =>
     UniformSpace.completelyNormalSpace_of_hasAntitoneBasis hB.1
 
-theorem Filter.HasBasis.specializes_iff_uniformity {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)}
-    (h : (𝓤 α).HasBasis p s) {x y : α} : x ⤳ y ↔ ∀ i, p i → (x, y) ∈ s i :=
+theorem Filter.HasBasis.specializes_iff_uniformity {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)}
+    (h : (𝓤 X).HasBasis p s) {x y : X} : x ⤳ y ↔ ∀ i, p i → (x, y) ∈ s i :=
   (nhds_basis_uniformity h).specializes_iff
 
-theorem Filter.HasBasis.inseparable_iff_uniformity {ι : Sort*} {p : ι → Prop} {s : ι → Set (α × α)}
-    (h : (𝓤 α).HasBasis p s) {x y : α} : Inseparable x y ↔ ∀ i, p i → (x, y) ∈ s i :=
+theorem Filter.HasBasis.inseparable_iff_uniformity {ι : Sort*} {p : ι → Prop} {s : ι → Set (X × X)}
+    (h : (𝓤 X).HasBasis p s) {x y : X} : Inseparable x y ↔ ∀ i, p i → (x, y) ∈ s i :=
   specializes_iff_inseparable.symm.trans h.specializes_iff_uniformity
 
-theorem inseparable_iff_ker_uniformity {x y : α} : Inseparable x y ↔ (x, y) ∈ (𝓤 α).ker :=
-  (𝓤 α).basis_sets.inseparable_iff_uniformity
+theorem inseparable_iff_ker_uniformity {x y : X} : Inseparable x y ↔ (x, y) ∈ (𝓤 X).ker :=
+  (𝓤 X).basis_sets.inseparable_iff_uniformity
 
-protected theorem Inseparable.nhds_le_uniformity {x y : α} (h : Inseparable x y) :
-    𝓝 (x, y) ≤ 𝓤 α := by
+protected theorem Inseparable.nhds_le_uniformity {x y : X} (h : Inseparable x y) :
+    𝓝 (x, y) ≤ 𝓤 X := by
   rw [h.prod rfl]
   apply nhds_le_uniformity
 
-theorem inseparable_iff_clusterPt_uniformity {x y : α} :
-    Inseparable x y ↔ ClusterPt (x, y) (𝓤 α) := by
+theorem inseparable_iff_clusterPt_uniformity {x y : X} :
+    Inseparable x y ↔ ClusterPt (x, y) (𝓤 X) := by
   refine ⟨fun h ↦ .of_nhds_le h.nhds_le_uniformity, fun h ↦ ?_⟩
   simp_rw [uniformity_hasBasis_closed.inseparable_iff_uniformity, isClosed_iff_clusterPt]
   exact fun U ⟨hU, hUc⟩ ↦ hUc _ <| h.mono <| le_principal_iff.2 hU
 
 theorem t0Space_iff_uniformity :
-    T0Space α ↔ ∀ x y, (∀ r ∈ 𝓤 α, (x, y) ∈ r) → x = y := by
+    T0Space X ↔ ∀ x y, (∀ r ∈ 𝓤 X, (x, y) ∈ r) → x = y := by
   simp only [t0Space_iff_inseparable, inseparable_iff_ker_uniformity, mem_ker]
 
 theorem t0Space_iff_uniformity' :
-    T0Space α ↔ Pairwise fun x y ↦ ∃ r ∈ 𝓤 α, (x, y) ∉ r := by
+    T0Space X ↔ Pairwise fun x y ↦ ∃ r ∈ 𝓤 X, (x, y) ∉ r := by
   simp [t0Space_iff_not_inseparable, inseparable_iff_ker_uniformity]
 
-theorem t0Space_iff_ker_uniformity : T0Space α ↔ (𝓤 α).ker = diagonal α := by
+theorem t0Space_iff_ker_uniformity : T0Space X ↔ (𝓤 X).ker = diagonal X := by
   simp_rw [t0Space_iff_uniformity, subset_antisymm_iff, diagonal_subset_iff, subset_def,
     Prod.forall, Filter.mem_ker, mem_diagonal_iff, iff_self_and]
   exact fun _ x s hs ↦ refl_mem_uniformity hs
 
-theorem eq_of_uniformity {α : Type*} [UniformSpace α] [T0Space α] {x y : α}
-    (h : ∀ {V}, V ∈ 𝓤 α → (x, y) ∈ V) : x = y :=
-  t0Space_iff_uniformity.mp ‹T0Space α› x y @h
+theorem eq_of_uniformity {X : Type*} [UniformSpace X] [T0Space X] {x y : X}
+    (h : ∀ {V}, V ∈ 𝓤 X → (x, y) ∈ V) : x = y :=
+  t0Space_iff_uniformity.mp ‹T0Space X› x y @h
 
-theorem eq_of_uniformity_basis {α : Type*} [UniformSpace α] [T0Space α] {ι : Sort*}
-    {p : ι → Prop} {s : ι → Set (α × α)} (hs : (𝓤 α).HasBasis p s) {x y : α}
+theorem eq_of_uniformity_basis {X : Type*} [UniformSpace X] [T0Space X] {ι : Sort*}
+    {p : ι → Prop} {s : ι → Set (X × X)} (hs : (𝓤 X).HasBasis p s) {x y : X}
     (h : ∀ {i}, p i → (x, y) ∈ s i) : x = y :=
   (hs.inseparable_iff_uniformity.2 @h).eq
 
-theorem eq_of_forall_symmetric {α : Type*} [UniformSpace α] [T0Space α] {x y : α}
-    (h : ∀ {V}, V ∈ 𝓤 α → SetRel.IsSymm V → (x, y) ∈ V) : x = y :=
+theorem eq_of_forall_symmetric {X : Type*} [UniformSpace X] [T0Space X] {x y : X}
+    (h : ∀ {V}, V ∈ 𝓤 X → SetRel.IsSymm V → (x, y) ∈ V) : x = y :=
   eq_of_uniformity_basis UniformSpace.hasBasis_symmetric (by simpa)
 
-theorem eq_of_clusterPt_uniformity [T0Space α] {x y : α} (h : ClusterPt (x, y) (𝓤 α)) : x = y :=
+theorem eq_of_clusterPt_uniformity [T0Space X] {x y : X} (h : ClusterPt (x, y) (𝓤 X)) : x = y :=
   (inseparable_iff_clusterPt_uniformity.2 h).eq
 
-theorem Filter.Tendsto.inseparable_iff_uniformity {β} {l : Filter β} [NeBot l] {f g : β → α}
-    {a b : α} (ha : Tendsto f l (𝓝 a)) (hb : Tendsto g l (𝓝 b)) :
-    Inseparable a b ↔ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α) := by
+theorem Filter.Tendsto.inseparable_iff_uniformity {Y} {l : Filter Y} [NeBot l] {f g : Y → X}
+    {a b : X} (ha : Tendsto f l (𝓝 a)) (hb : Tendsto g l (𝓝 b)) :
+    Inseparable a b ↔ Tendsto (fun x ↦ (f x, g x)) l (𝓤 X) := by
   refine ⟨fun h ↦ (ha.prodMk_nhds hb).mono_right h.nhds_le_uniformity, fun h ↦ ?_⟩
   rw [inseparable_iff_clusterPt_uniformity]
   exact (ClusterPt.of_le_nhds (ha.prodMk_nhds hb)).mono h
 
-theorem isClosed_of_spaced_out [T0Space α] {V₀ : Set (α × α)} (V₀_in : V₀ ∈ 𝓤 α) {s : Set α}
+theorem isClosed_of_spaced_out [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀ ∈ 𝓤 X) {s : Set X}
     (hs : s.Pairwise fun x y => (x, y) ∉ V₀) : IsClosed s := by
   rcases comp_symm_mem_uniformity_sets V₀_in with ⟨V₁, V₁_in, V₁_symm, h_comp⟩
   apply isClosed_of_closure_subset
@@ -231,8 +231,8 @@ theorem isClosed_of_spaced_out [T0Space α] {V₀ : Set (α × α)} (V₀_in : V
     exact hs hz' hy' hzy (h_comp <| SetRel.prodMk_mem_comp hz₁ (SetRel.symm V₁ hy))
   exact SetRel.symm V hz₂
 
-theorem isClosed_range_of_spaced_out {ι} [T0Space α] {V₀ : Set (α × α)} (V₀_in : V₀ ∈ 𝓤 α)
-    {f : ι → α} (hf : Pairwise fun x y => (f x, f y) ∉ V₀) : IsClosed (range f) :=
+theorem isClosed_range_of_spaced_out {ι} [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀ ∈ 𝓤 X)
+    {f : ι → X} (hf : Pairwise fun x y => (f x, f y) ∉ V₀) : IsClosed (range f) :=
   isClosed_of_spaced_out V₀_in <| by
     rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
     exact hf (ne_of_apply_ne f h)
@@ -243,15 +243,15 @@ theorem isClosed_range_of_spaced_out {ι} [T0Space α] {V₀ : Set (α × α)} (
 
 namespace SeparationQuotient
 
-theorem comap_map_mk_uniformity : comap (Prod.map mk mk) (map (Prod.map mk mk) (𝓤 α)) = 𝓤 α := by
+theorem comap_map_mk_uniformity : comap (Prod.map mk mk) (map (Prod.map mk mk) (𝓤 X)) = 𝓤 X := by
   refine le_antisymm ?_ le_comap_map
-  refine ((((𝓤 α).basis_sets.map _).comap _).le_basis_iff uniformity_hasBasis_open).2 fun U hU ↦ ?_
+  refine ((((𝓤 X).basis_sets.map _).comap _).le_basis_iff uniformity_hasBasis_open).2 fun U hU ↦ ?_
   refine ⟨U, hU.1, fun (x₁, x₂) ⟨(y₁, y₂), hyU, hxy⟩ ↦ ?_⟩
   simp only [Prod.map, Prod.ext_iff, mk_eq_mk] at hxy
   exact ((hxy.1.prod hxy.2).mem_open_iff hU.2).1 hyU
 
-instance instUniformSpace : UniformSpace (SeparationQuotient α) where
-  uniformity := map (Prod.map mk mk) (𝓤 α)
+instance instUniformSpace : UniformSpace (SeparationQuotient X) where
+  uniformity := map (Prod.map mk mk) (𝓤 X)
   symm := tendsto_map' <| tendsto_map.comp tendsto_swap_uniformity
   comp := fun t ht ↦ by
     rcases comp_open_symm_mem_uniformity_sets ht with ⟨U, hU, hUo, -, hUt⟩
@@ -264,32 +264,32 @@ instance instUniformSpace : UniformSpace (SeparationQuotient α) where
     conv_lhs => rw [comap_mk_nhds_mk, nhds_eq_comap_uniformity, ← comap_map_mk_uniformity]
     simp only [Filter.comap_comap, Function.comp_def, Prod.map_apply]
 
-theorem uniformity_eq : 𝓤 (SeparationQuotient α) = (𝓤 α).map (Prod.map mk mk) := rfl
+theorem uniformity_eq : 𝓤 (SeparationQuotient X) = (𝓤 X).map (Prod.map mk mk) := rfl
 
 @[fun_prop]
-theorem uniformContinuous_mk : UniformContinuous (mk : α → SeparationQuotient α) :=
+theorem uniformContinuous_mk : UniformContinuous (mk : X → SeparationQuotient X) :=
   le_rfl
 
-theorem uniformContinuous_dom {f : SeparationQuotient α → β} :
+theorem uniformContinuous_dom {f : SeparationQuotient X → Y} :
     UniformContinuous f ↔ UniformContinuous (f ∘ mk) :=
   .rfl
 
-theorem uniformContinuous_dom₂ {f : SeparationQuotient α × SeparationQuotient β → γ} :
-    UniformContinuous f ↔ UniformContinuous fun p : α × β ↦ f (mk p.1, mk p.2) := by
+theorem uniformContinuous_dom₂ {f : SeparationQuotient X × SeparationQuotient Y → Z} :
+    UniformContinuous f ↔ UniformContinuous fun p : X × Y ↦ f (mk p.1, mk p.2) := by
   simp only [UniformContinuous, uniformity_prod_eq_prod, uniformity_eq, prod_map_map_eq,
     tendsto_map'_iff]
   rfl
 
-theorem uniformContinuous_lift {f : α → β} (h : ∀ a b, Inseparable a b → f a = f b) :
+theorem uniformContinuous_lift {f : X → Y} (h : ∀ a b, Inseparable a b → f a = f b) :
     UniformContinuous (lift f h) ↔ UniformContinuous f :=
   .rfl
 
-theorem uniformContinuous_uncurry_lift₂ {f : α → β → γ}
+theorem uniformContinuous_uncurry_lift₂ {f : X → Y → Z}
     (h : ∀ a c b d, Inseparable a b → Inseparable c d → f a c = f b d) :
     UniformContinuous (uncurry <| lift₂ f h) ↔ UniformContinuous (uncurry f) :=
   uniformContinuous_dom₂
 
-theorem comap_mk_uniformity : (𝓤 (SeparationQuotient α)).comap (Prod.map mk mk) = 𝓤 α :=
+theorem comap_mk_uniformity : (𝓤 (SeparationQuotient X)).comap (Prod.map mk mk) = 𝓤 X :=
   comap_map_mk_uniformity
 
 open scoped Classical in
@@ -298,41 +298,41 @@ Factoring functions to a separated space through the separation quotient.
 
 TODO: unify with `SeparationQuotient.lift`.
 -/
-def lift' [T0Space β] (f : α → β) : SeparationQuotient α → β :=
+def lift' [T0Space Y] (f : X → Y) : SeparationQuotient X → Y :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)
 
-theorem lift'_mk [T0Space β] {f : α → β} (h : UniformContinuous f) (a : α) :
+theorem lift'_mk [T0Space Y] {f : X → Y} (h : UniformContinuous f) (a : X) :
     lift' f (mk a) = f a := by rw [lift', dite_eq_left h, lift_mk]
 
 @[fun_prop]
-theorem uniformContinuous_lift' [T0Space β] (f : α → β) : UniformContinuous (lift' f) := by
+theorem uniformContinuous_lift' [T0Space Y] (f : X → Y) : UniformContinuous (lift' f) := by
   by_cases hf : UniformContinuous f
   · rwa [lift', dite_eq_left hf, uniformContinuous_lift]
   · rw [lift', dite_eq_right hf]
     exact uniformContinuous_of_const fun a _ => rfl
 
 /-- The separation quotient functor acting on functions. -/
-def map (f : α → β) : SeparationQuotient α → SeparationQuotient β := lift' (mk ∘ f)
+def map (f : X → Y) : SeparationQuotient X → SeparationQuotient Y := lift' (mk ∘ f)
 
-theorem map_mk {f : α → β} (h : UniformContinuous f) (a : α) : map f (mk a) = mk (f a) := by
+theorem map_mk {f : X → Y} (h : UniformContinuous f) (a : X) : map f (mk a) = mk (f a) := by
   rw [map, lift'_mk (uniformContinuous_mk.comp h)]; rfl
 
 @[fun_prop]
-theorem uniformContinuous_map (f : α → β) : UniformContinuous (map f) :=
+theorem uniformContinuous_map (f : X → Y) : UniformContinuous (map f) :=
   uniformContinuous_lift' _
 
-theorem map_unique {f : α → β} (hf : UniformContinuous f)
-    {g : SeparationQuotient α → SeparationQuotient β} (comm : mk ∘ f = g ∘ mk) : map f = g := by
+theorem map_unique {f : X → Y} (hf : UniformContinuous f)
+    {g : SeparationQuotient X → SeparationQuotient Y} (comm : mk ∘ f = g ∘ mk) : map f = g := by
   ext ⟨a⟩
   calc
     map f ⟦a⟧ = ⟦f a⟧ := map_mk hf a
     _ = g ⟦a⟧ := congr($comm a)
 
 @[simp]
-theorem map_id : map (@id α) = id := map_unique uniformContinuous_id rfl
+theorem map_id : map (@id X) = id := map_unique uniformContinuous_id rfl
 
-theorem map_comp {f : α → β} {g : β → γ} (hf : UniformContinuous f) (hg : UniformContinuous g) :
+theorem map_comp {f : X → Y} {g : Y → Z} (hf : UniformContinuous f) (hg : UniformContinuous g) :
     map g ∘ map f = map (g ∘ f) :=
   (map_unique (hg.comp hf) <| by simp only [Function.comp_def, map_mk, hf, hg]).symm
 
@@ -340,25 +340,25 @@ end SeparationQuotient
 
 namespace IndiscreteTopology
 
-variable {α : Type*} [u : UniformSpace α]
+variable {X : Type*} [u : UniformSpace X]
 
-theorem of_uniformity_eq_top (h : uniformity α = ⊤) : IndiscreteTopology α :=
+theorem of_uniformity_eq_top (h : uniformity X = ⊤) : IndiscreteTopology X :=
   ⟨(UniformSpace.ext h.symm : ⊤ = u) ▸ rfl⟩
 
-lemma eq_top_uniformSpace [IndiscreteTopology α] : u = ⊤ := by
+lemma eq_top_uniformSpace [IndiscreteTopology X] : u = ⊤ := by
   refine UniformSpace.ext ?_
   rw [top_uniformity, ← Filter.ker_eq_univ]
   ext x
   rw [← inseparable_iff_ker_uniformity]
   simp
 
-lemma eq_top_iff_indiscrete : u = ⊤ ↔ IndiscreteTopology α :=
-  ⟨fun h ↦ IndiscreteTopology.mk <| h ▸ UniformSpace.toTopologicalSpace_top (α := α),
+lemma eq_top_iff_indiscrete : u = ⊤ ↔ IndiscreteTopology X :=
+  ⟨fun h ↦ IndiscreteTopology.mk <| h ▸ UniformSpace.toTopologicalSpace_top (X := X),
   fun _ ↦ eq_top_uniformSpace⟩
 
 @[fun_prop]
-lemma uniformContinuous [IndiscreteTopology β] {f : α → β} : UniformContinuous f := by
-  rw [UniformContinuous, eq_top_uniformSpace (α := β), top_uniformity]
+lemma uniformContinuous [IndiscreteTopology Y] {f : X → Y} : UniformContinuous f := by
+  rw [UniformContinuous, eq_top_uniformSpace (X := Y), top_uniformity]
   exact Filter.tendsto_top
 
 end IndiscreteTopology

@@ -42,8 +42,8 @@ open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
 
 open scoped Topology
 
-variable {α β γ δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [MeasurableSpace δ]
-variable [NormedAddCommGroup β] [NormedAddCommGroup γ]
+variable {α β E δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [MeasurableSpace δ]
+variable [NormedAddCommGroup β] [NormedAddCommGroup E]
   [TopologicalSpace ε] [ContinuousENorm ε] [TopologicalSpace ε'] [ContinuousENorm ε']
 
 namespace MeasureTheory
@@ -87,7 +87,7 @@ theorem Integrable.mono_eNorm {f : α → ε} {g : α → ε'} (hg : Integrable 
 
 @[deprecated (since := "2026-11-06")] alias Integrable.mono_enorm := Integrable.mono_eNorm
 
-theorem Integrable.mono {f : α → β} {g : α → γ} (hg : Integrable g μ)
+theorem Integrable.mono {f : α → β} {g : α → E} (hg : Integrable g μ)
     (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ a ∂μ, ‖f a‖ ≤ ‖g a‖) : Integrable f μ :=
   ⟨hf, hg.hasFiniteIntegral.mono h⟩
 
@@ -113,7 +113,7 @@ theorem Integrable.congr'_eNorm {f : α → ε} {g : α → ε'} (hf : Integrabl
 
 @[deprecated (since := "2026-11-06")] alias Integrable.congr'_enorm := Integrable.congr'_eNorm
 
-theorem Integrable.congr' {f : α → β} {g : α → γ} (hf : Integrable f μ)
+theorem Integrable.congr' {f : α → β} {g : α → E} (hf : Integrable f μ)
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) : Integrable g μ :=
   ⟨hg, hf.hasFiniteIntegral.congr' h⟩
 
@@ -124,7 +124,7 @@ theorem integrable_congr'_eNorm {f : α → ε} {g : α → ε'}
 
 @[deprecated (since := "2026-11-06")] alias integrable_congr'_enorm := integrable_congr'_eNorm
 
-theorem integrable_congr' {f : α → β} {g : α → γ} (hf : AEStronglyMeasurable f μ)
+theorem integrable_congr' {f : α → β} {g : α → E} (hf : AEStronglyMeasurable f μ)
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) :
     Integrable f μ ↔ Integrable g μ :=
   integrable_congr'_eNorm hf hg <| h.mono fun _x hx ↦ eNorm_eq_iff_norm_eq.mpr hx
@@ -667,7 +667,7 @@ lemma integrable_of_le_of_le {f g₁ g₂ : α → ℝ} (hf : AEStronglyMeasurab
 
 -- TODO: generalising this to enorms requires defining a product instance for enormed monoids first
 @[fun_prop]
-theorem Integrable.prodMk {f : α → β} {g : α → γ} (hf : Integrable f μ) (hg : Integrable g μ) :
+theorem Integrable.prodMk {f : α → β} {g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) :
     Integrable (fun x => (f x, g x)) μ :=
   ⟨by fun_prop,
     (hf.norm.add' hg.norm).mono <|
@@ -753,7 +753,7 @@ lemma Integrable.measure_lt_lt_top {f : α → β} [Lattice β] [HasSolidNorm β
   lt_of_le_of_lt (measure_mono (fun _ hx ↦ (Set.mem_ofPred_eq ▸ hx).le))
     (Integrable.measure_le_lt_top hf c_neg)
 
-theorem LipschitzWith.integrable_comp_iff_of_antilipschitz {K K'} {f : α → β} {g : β → γ}
+theorem LipschitzWith.integrable_comp_iff_of_antilipschitz {K K'} {f : α → β} {g : β → E}
     (hg : LipschitzWith K g) (hg' : AntilipschitzWith K' g) (g0 : g 0 = 0) :
     Integrable (g ∘ f) μ ↔ Integrable f μ := by
   simp [← memLp_one_iff_integrable, hg.memLp_comp_iff_of_antilipschitz hg' g0]

@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Distribution.TemperedDistribution
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for
 which `u` vanishes on the complement.
 For this we also define a predicate `IsVanishingOn` that asserts that a map `f : F → V` vanishes on
-`s : Set α` if for all `u : F` with `tsupport u ⊆ s` it follows that `f u = 0`.
+`s : Set X` if for all `u : F` with `tsupport u ⊆ s` it follows that `f u = 0`.
 
 These definitions work independently of a specific class of distributions (classical, tempered, or
 compactly supported) and all basic properties are proved in an abstract setting using `FunLike`.
@@ -33,7 +33,7 @@ compactly supported) and all basic properties are proved in an abstract setting 
 
 @[expose] public noncomputable section
 
-variable {ι α β E F V : Type*}
+variable {ι X β E F V : Type*}
 
 open scoped Topology
 
@@ -41,9 +41,9 @@ namespace Distribution
 
 section IsVanishingOn
 
-variable [FunLike F α β] [TopologicalSpace α] [Zero β]
+variable [FunLike F X β] [TopologicalSpace X] [Zero β]
 
-variable {f : F → V} {s s₁ s₂ : Set α}
+variable {f : F → V} {s s₁ s₂ : Set X}
 
 /-! ### Vanishing of distributions -/
 
@@ -57,15 +57,15 @@ variable [Zero V]
 To make this definition work for all types of distributions, we define it for any function from
 a `FunLike` type to a type with zero. -/
 @[fun_prop]
-def IsVanishingOn (f : F → V) (s : Set α) : Prop :=
+def IsVanishingOn (f : F → V) (s : Set X) : Prop :=
     ∀ (u : F), tsupport u ⊆ s → f u = 0
 
 @[gcongr]
-theorem IsVanishingOn.mono ⦃s₁ s₂ : Set α⦄ (hs : s₂ ⊆ s₁) (hf : IsVanishingOn f s₁) :
+theorem IsVanishingOn.mono ⦃s₁ s₂ : Set X⦄ (hs : s₂ ⊆ s₁) (hf : IsVanishingOn f s₁) :
     IsVanishingOn f s₂ :=
   (hf · <| ·.trans hs)
 
-theorem not_isVanishingOn_mono ⦃s₁ s₂ : Set α⦄ (hs : s₁ ⊆ s₂) (hf : ¬ IsVanishingOn f s₁) :
+theorem not_isVanishingOn_mono ⦃s₁ s₂ : Set X⦄ (hs : s₁ ⊆ s₂) (hf : ¬ IsVanishingOn f s₁) :
     ¬ IsVanishingOn f s₂ :=
   (hf <| ·.mono hs)
 
@@ -83,9 +83,9 @@ section dsupport
 
 section Zero
 
-variable [FunLike F α β] [TopologicalSpace α] [Zero β] [Zero V]
+variable [FunLike F X β] [TopologicalSpace X] [Zero β] [Zero V]
 
-variable {f g : F → V} {s : Set α}
+variable {f g : F → V} {s : Set X}
 
 /--
 The distributional support of `f` is the intersection of all closed sets `s` such that `f`
@@ -94,10 +94,10 @@ vanishes on the complement of `s`.
 To make this definition work for all types of distributions, we define it for any function from
 a `FunLike` type to a type with zero.
 -/
-def dsupport (f : F → V) : Set α := ⋂₀ { s | IsVanishingOn f sᶜ ∧ IsClosed s}
+def dsupport (f : F → V) : Set X := ⋂₀ { s | IsVanishingOn f sᶜ ∧ IsClosed s}
 
-theorem mem_dsupport_iff (x : α) :
-    x ∈ dsupport f ↔ ∀ (s : Set α), IsVanishingOn f sᶜ → IsClosed s → x ∈ s := by
+theorem mem_dsupport_iff (x : X) :
+    x ∈ dsupport f ↔ ∀ (s : Set X), IsVanishingOn f sᶜ → IsClosed s → x ∈ s := by
   simp [dsupport]
 
 /-- The complement of the support is the largest open set on which `f` vanishes. -/
@@ -105,41 +105,41 @@ theorem dsupport_compl_eq : (dsupport f)ᶜ = ⋃₀ { a | IsVanishingOn f a ∧
   simp [dsupport, Set.compl_sInter, Set.compl_image_ofPred]
 
 @[simp high]
-theorem notMem_dsupport_iff (x : α) :
-    x ∉ (dsupport f) ↔ ∃ (s : Set α), IsVanishingOn f s ∧ IsOpen s ∧ x ∈ s := by
+theorem notMem_dsupport_iff (x : X) :
+    x ∉ (dsupport f) ↔ ∃ (s : Set X), IsVanishingOn f s ∧ IsOpen s ∧ x ∈ s := by
   simp [← Set.mem_compl_iff, dsupport_compl_eq, Set.mem_sUnion, and_assoc]
 
-theorem mem_dsupport_iff_not_isVanishingOn (x : α) :
+theorem mem_dsupport_iff_not_isVanishingOn (x : X) :
     x ∈ dsupport f ↔ ∀ s, x ∈ s → IsOpen s → ¬ IsVanishingOn f s := by
   grind only [notMem_dsupport_iff]
 
-theorem mem_dsupport_iff_forall_exists_ne (x : α) :
+theorem mem_dsupport_iff_forall_exists_ne (x : X) :
     x ∈ dsupport f ↔ ∀ s, x ∈ s → IsOpen s → ∃ u : F, tsupport u ⊆ s ∧ f u ≠ 0 := by
   simp_rw [mem_dsupport_iff_not_isVanishingOn, not_isVanishingOn_iff]
 
-theorem mem_dsupport_iff_frequently {x : α} :
+theorem mem_dsupport_iff_frequently {x : X} :
     x ∈ dsupport f ↔ ∃ᶠ u in (𝓝 x).smallSets, ¬ IsVanishingOn f u := by
   rw [nhds_basis_opens x |>.frequently_smallSets not_isVanishingOn_mono]
   simpa using mem_dsupport_iff_not_isVanishingOn x
 
 theorem _root_.Filter.HasBasis.mem_dsupport {ι : Sort*} {p : ι → Prop}
-    {s : ι → Set α} {x : α} (hl : (𝓝 x).HasBasis p s) :
+    {s : ι → Set X} {x : X} (hl : (𝓝 x).HasBasis p s) :
     x ∈ dsupport f ↔ ∀ (i : ι), p i → ¬ IsVanishingOn f (s i) := by
   rw [mem_dsupport_iff_frequently]
   exact hl.frequently_smallSets not_isVanishingOn_mono
 
-theorem notMem_dsupport_iff_eventually {x : α} :
+theorem notMem_dsupport_iff_eventually {x : X} :
     x ∉ dsupport f ↔ ∀ᶠ u in (𝓝 x).smallSets, IsVanishingOn f u := by
   simp [mem_dsupport_iff_frequently]
 
 theorem _root_.Filter.HasBasis.notMem_dsupport {ι : Sort*} {p : ι → Prop}
-    {s : ι → Set α} {x : α} (hl : (𝓝 x).HasBasis p s) :
+    {s : ι → Set X} {x : X} (hl : (𝓝 x).HasBasis p s) :
     x ∉ dsupport f ↔ ∃ i, p i ∧ IsVanishingOn f (s i) := by
   simp [hl.mem_dsupport]
 
 @[gcongr only]
 theorem dsupport_subset_dsupport
-    (h : ∀ (s : Set α) (_ : IsOpen s), IsVanishingOn g s → IsVanishingOn f s) :
+    (h : ∀ (s : Set X) (_ : IsOpen s), IsVanishingOn g s → IsVanishingOn f s) :
     dsupport f ⊆ dsupport g :=
   Set.sInter_mono fun s ⟨g_van, s_cl⟩ ↦ ⟨h sᶜ s_cl.isOpen_compl g_van, s_cl⟩
 
@@ -158,7 +158,7 @@ end dsupport
 
 section normed
 
-variable [FunLike F α β] [PseudoMetricSpace α] [Zero β] [Zero V]
+variable [FunLike F X β] [PseudoMetricSpace X] [Zero β] [Zero V]
 
 variable {f : F → V}
 

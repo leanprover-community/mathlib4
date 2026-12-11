@@ -32,7 +32,7 @@ open Filter UniformSpace Set
 
 open scoped Topology SetRel
 
-variable {γ : Type*}
+variable {X : Type*}
 
 /-!
 ### Uniformity on compact spaces
@@ -40,17 +40,17 @@ variable {γ : Type*}
 
 /-- The unique uniform structure inducing a given compact topological structure. -/
 @[instance_reducible]
-def uniformSpaceOfCompactR1 [TopologicalSpace γ] [CompactSpace γ] [R1Space γ] : UniformSpace γ where
-  uniformity := 𝓝ˢ (diagonal γ)
+def uniformSpaceOfCompactR1 [TopologicalSpace X] [CompactSpace X] [R1Space X] : UniformSpace X where
+  uniformity := 𝓝ˢ (diagonal X)
   symm := continuous_swap.tendsto_nhdsSet fun _ => Eq.symm
   comp := by
       /-
         This is the difficult part of the proof. We need to prove that, for each neighborhood `W`
         of the diagonal `Δ`, there exists a smaller neighborhood `V` such that `V ○ V ⊆ W`.
       -/
-    set 𝓝Δ := 𝓝ˢ (diagonal γ)
+    set 𝓝Δ := 𝓝ˢ (diagonal X)
     -- The filter of neighborhoods of Δ
-    set F := 𝓝Δ.lift' fun s : Set (γ × γ) => s ○ s
+    set F := 𝓝Δ.lift' fun s : Set (X × X) => s ○ s
     -- Compositions of neighborhoods of Δ
     -- If this weren't true, then there would be V ∈ 𝓝Δ such that F ⊓ 𝓟 Vᶜ ≠ ⊥
     rw [le_iff_forall_inf_principal_compl]
@@ -58,7 +58,7 @@ def uniformSpaceOfCompactR1 [TopologicalSpace γ] [CompactSpace γ] [R1Space γ]
     by_contra H
     have : NeBot (F ⊓ 𝓟 Vᶜ) := ⟨H⟩
     -- Hence compactness would give us a cluster point (x, y) for F ⊓ 𝓟 Vᶜ
-    obtain ⟨⟨x, y⟩, hxy⟩ : ∃ p : γ × γ, ClusterPt p (F ⊓ 𝓟 Vᶜ) := exists_clusterPt_of_compactSpace _
+    obtain ⟨⟨x, y⟩, hxy⟩ : ∃ p : X × X, ClusterPt p (F ⊓ 𝓟 Vᶜ) := exists_clusterPt_of_compactSpace _
     -- In particular (x, y) is a cluster point of 𝓟 Vᶜ, hence is not in the interior of V,
     -- so x and y are inseparable
     have clV : ClusterPt (x, y) (𝓟 <| Vᶜ) := hxy.of_inf_right
@@ -69,7 +69,7 @@ def uniformSpaceOfCompactR1 [TopologicalSpace γ] [CompactSpace γ] [R1Space γ]
       apply clV
       rw [mem_interior_iff_mem_nhds]
       exact nhds_le_nhdsSet (mem_diagonal y) V_in
-    -- Since γ is compact and Hausdorff, it is T₄, hence T₃.
+    -- Since X is compact and Hausdorff, it is T₄, hence T₃.
     -- So there are closed neighborhoods V₁ and V₂ of x and y contained in
     -- disjoint open neighborhoods U₁ and U₂.
     obtain

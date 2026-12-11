@@ -50,7 +50,7 @@ open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
 
 open ENNReal Topology MeasureTheory NNReal
 
-variable {α β γ ι : Type*} [Countable ι]
+variable {α β X ι : Type*} [Countable ι]
 
 namespace MeasureTheory
 
@@ -321,7 +321,7 @@ protected theorem aemeasurable {_ : MeasurableSpace α} [TopologicalSpace β]
   hf.measurable.aemeasurable
 
 theorem _root_.Continuous.comp_stronglyMeasurable {_ : MeasurableSpace α} [TopologicalSpace β]
-    [TopologicalSpace γ] {g : β → γ} {f : α → β} (hg : Continuous g) (hf : StronglyMeasurable f) :
+    [TopologicalSpace X] {g : β → X} {f : α → β} (hg : Continuous g) (hf : StronglyMeasurable f) :
     StronglyMeasurable fun x => g (f x) :=
   ⟨fun n => SimpleFunc.map g (hf.approx n), fun x => (hg.tendsto _).comp (hf.tendsto_approx x)⟩
 
@@ -346,50 +346,50 @@ protected theorem eval {δ : Type*} {π : δ → Type*} {m : MeasurableSpace α}
   (continuous_apply i).comp_stronglyMeasurable hf
 
 @[fun_prop]
-protected theorem fst {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace γ]
-    {f : α → β × γ} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).1 :=
+protected theorem fst {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace X]
+    {f : α → β × X} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).1 :=
   continuous_fst.comp_stronglyMeasurable hf
 
 @[fun_prop]
-protected theorem snd {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace γ]
-    {f : α → β × γ} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).2 :=
+protected theorem snd {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace X]
+    {f : α → β × X} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).2 :=
   continuous_snd.comp_stronglyMeasurable hf
 
 @[fun_prop]
-protected theorem prodMk {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace γ]
-    {f : α → β} {g : α → γ} (hf : StronglyMeasurable f) (hg : StronglyMeasurable g) :
+protected theorem prodMk {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace X]
+    {f : α → β} {g : α → X} (hf : StronglyMeasurable f) (hg : StronglyMeasurable g) :
     StronglyMeasurable fun x => (f x, g x) := by
   refine ⟨fun n => SimpleFunc.pair (hf.approx n) (hg.approx n), fun x => ?_⟩
   rw [nhds_prod_eq]
   exact Tendsto.prodMk (hf.tendsto_approx x) (hg.tendsto_approx x)
 
 @[fun_prop]
-theorem comp_measurable [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace γ}
-    {f : α → β} {g : γ → α} (hf : StronglyMeasurable f) (hg : Measurable g) :
+theorem comp_measurable [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace X}
+    {f : α → β} {g : X → α} (hf : StronglyMeasurable f) (hg : Measurable g) :
     StronglyMeasurable (f ∘ g) :=
   ⟨fun n => SimpleFunc.comp (hf.approx n) g hg, fun x => hf.tendsto_approx (g x)⟩
 
-theorem of_uncurry_left [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace γ}
-    {f : α → γ → β} (hf : StronglyMeasurable (uncurry f)) {x : α} : StronglyMeasurable (f x) :=
+theorem of_uncurry_left [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace X}
+    {f : α → X → β} (hf : StronglyMeasurable (uncurry f)) {x : α} : StronglyMeasurable (f x) :=
   hf.comp_measurable measurable_prodMk_left
 
-theorem of_uncurry_right [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace γ}
-    {f : α → γ → β} (hf : StronglyMeasurable (uncurry f)) {y : γ} :
+theorem of_uncurry_right [TopologicalSpace β] {_ : MeasurableSpace α} {_ : MeasurableSpace X}
+    {f : α → X → β} (hf : StronglyMeasurable (uncurry f)) {y : X} :
     StronglyMeasurable fun x => f x y :=
   hf.comp_measurable measurable_prodMk_right
 
-protected theorem prod_swap {_ : MeasurableSpace α} {_ : MeasurableSpace β} [TopologicalSpace γ]
-    {f : β × α → γ} (hf : StronglyMeasurable f) :
+protected theorem prod_swap {_ : MeasurableSpace α} {_ : MeasurableSpace β} [TopologicalSpace X]
+    {f : β × α → X} (hf : StronglyMeasurable f) :
     StronglyMeasurable (fun z : α × β => f z.swap) :=
   hf.comp_measurable measurable_swap
 
-protected theorem comp_fst {_ : MeasurableSpace α} [mβ : MeasurableSpace β] [TopologicalSpace γ]
-    {f : α → γ} (hf : StronglyMeasurable f) :
+protected theorem comp_fst {_ : MeasurableSpace α} [mβ : MeasurableSpace β] [TopologicalSpace X]
+    {f : α → X} (hf : StronglyMeasurable f) :
     StronglyMeasurable (fun z : α × β => f z.1) :=
   hf.comp_measurable measurable_fst
 
-protected theorem comp_snd [mα : MeasurableSpace α] {_ : MeasurableSpace β} [TopologicalSpace γ]
-    {f : β → γ} (hf : StronglyMeasurable f) :
+protected theorem comp_snd [mα : MeasurableSpace α] {_ : MeasurableSpace β} [TopologicalSpace X]
+    {f : β → X} (hf : StronglyMeasurable f) :
     StronglyMeasurable (fun z : α × β => f z.2) :=
   hf.comp_measurable measurable_snd
 
@@ -782,10 +782,10 @@ lemma _root_.HasCompactSupport.stronglyMeasurable_of_prod {X Y : Type*} [Zero α
 
 /-- If `g` is a topological embedding, then `f` is strongly measurable iff `g ∘ f` is. -/
 theorem _root_.Embedding.comp_stronglyMeasurable_iff {m : MeasurableSpace α} [TopologicalSpace β]
-    [PseudoMetrizableSpace β] [TopologicalSpace γ] [PseudoMetrizableSpace γ] {g : β → γ} {f : α → β}
+    [PseudoMetrizableSpace β] [TopologicalSpace X] [PseudoMetrizableSpace X] {g : β → X} {f : α → β}
     (hg : IsEmbedding g) : (StronglyMeasurable fun x => g (f x)) ↔ StronglyMeasurable f := by
-  let := pseudoMetrizableSpacePseudoMetric γ
-  borelize β γ
+  let := pseudoMetrizableSpacePseudoMetric X
+  borelize β X
   refine
     ⟨fun H => stronglyMeasurable_iff_measurable_separable.2 ⟨?_, ?_⟩, fun H =>
       hg.continuous.comp_stronglyMeasurable H⟩
@@ -874,8 +874,8 @@ theorem of_countable_not_continuousAt [MeasurableSpace α] [TopologicalSpace α]
   exact this.stronglyMeasurable_of_countable_compl hf
 
 @[fun_prop]
-theorem _root_.MeasurableEmbedding.stronglyMeasurable_extend {f : α → β} {g : α → γ} {g' : γ → β}
-    {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} [TopologicalSpace β]
+theorem _root_.MeasurableEmbedding.stronglyMeasurable_extend {f : α → β} {g : α → X} {g' : X → β}
+    {mα : MeasurableSpace α} {mγ : MeasurableSpace X} [TopologicalSpace β]
     (hg : MeasurableEmbedding g) (hf : StronglyMeasurable f) (hg' : StronglyMeasurable g') :
     StronglyMeasurable (Function.extend g f g') := by
   refine ⟨fun n => SimpleFunc.extend (hf.approx n) g hg (hg'.approx n), ?_⟩
@@ -887,10 +887,10 @@ theorem _root_.MeasurableEmbedding.stronglyMeasurable_extend {f : α → β} {g 
   · simpa only [hx, SimpleFunc.extend_apply', not_false_iff, extend_apply'] using
       hg'.tendsto_approx x
 
-theorem _root_.MeasurableEmbedding.exists_stronglyMeasurable_extend {f : α → β} {g : α → γ}
-    {_ : MeasurableSpace α} {_ : MeasurableSpace γ} [TopologicalSpace β]
-    (hg : MeasurableEmbedding g) (hf : StronglyMeasurable f) (hne : γ → Nonempty β) :
-    ∃ f' : γ → β, StronglyMeasurable f' ∧ f' ∘ g = f :=
+theorem _root_.MeasurableEmbedding.exists_stronglyMeasurable_extend {f : α → β} {g : α → X}
+    {_ : MeasurableSpace α} {_ : MeasurableSpace X} [TopologicalSpace β]
+    (hg : MeasurableEmbedding g) (hf : StronglyMeasurable f) (hne : X → Nonempty β) :
+    ∃ f' : X → β, StronglyMeasurable f' ∧ f' ∘ g = f :=
   ⟨Function.extend g f fun x => Classical.choice (hne x),
     hg.stronglyMeasurable_extend hf (stronglyMeasurable_const' fun _ _ => rfl),
     funext fun _ => hg.injective.extend_apply _ _ _⟩
@@ -978,24 +978,24 @@ theorem induction' [MeasurableSpace α] [Nonempty β] [TopologicalSpace β]
     exact pcw f.stronglyMeasurable g.stronglyMeasurable hs Pf Pg
 
 @[fun_prop]
-protected theorem dist {_ : MeasurableSpace α} {β : Type*} [PseudoMetricSpace β] {f g : α → β}
+protected theorem dist {_ : MeasurableSpace α} {X : Type*} [PseudoMetricSpace X] {f g : α → X}
     (hf : StronglyMeasurable f) (hg : StronglyMeasurable g) :
     StronglyMeasurable fun x => dist (f x) (g x) :=
   continuous_dist.comp_stronglyMeasurable (hf.prodMk hg)
 
 @[fun_prop]
-protected theorem edist {_ : MeasurableSpace α} {β : Type*} [PseudoEMetricSpace β] {f g : α → β}
+protected theorem edist {_ : MeasurableSpace α} {X : Type*} [PseudoEMetricSpace X] {f g : α → X}
     (hf : StronglyMeasurable f) (hg : StronglyMeasurable g) :
     StronglyMeasurable fun x => edist (f x) (g x) :=
   continuous_edist.comp_stronglyMeasurable (hf.prodMk hg)
 
 @[fun_prop]
-protected theorem norm {_ : MeasurableSpace α} {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
+protected theorem norm {_ : MeasurableSpace α} {E : Type*} [SeminormedAddCommGroup E] {f : α → E}
     (hf : StronglyMeasurable f) : StronglyMeasurable fun x => ‖f x‖ :=
   continuous_norm.comp_stronglyMeasurable hf
 
 @[fun_prop]
-protected theorem nnNorm {_ : MeasurableSpace α} {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
+protected theorem nnNorm {_ : MeasurableSpace α} {E : Type*} [SeminormedAddCommGroup E] {f : α → E}
     (hf : StronglyMeasurable f) : StronglyMeasurable fun x => ‖f x‖₊ :=
   continuous_nnNorm.comp_stronglyMeasurable hf
 
@@ -1279,10 +1279,10 @@ theorem finStronglyMeasurable_of_measurable {_m0 : MeasurableSpace α} (μ : Mea
 
 end SecondCountableTopology
 
-theorem measurable_uncurry_of_continuous_of_measurable {α β ι : Type*} [TopologicalSpace ι]
+theorem measurable_uncurry_of_continuous_of_measurable {α X ι : Type*} [TopologicalSpace ι]
     [MetrizableSpace ι] [MeasurableSpace ι] [SecondCountableTopology ι] [OpensMeasurableSpace ι]
-    {mβ : MeasurableSpace β} [TopologicalSpace β] [PseudoMetrizableSpace β] [BorelSpace β]
-    {m : MeasurableSpace α} {u : ι → α → β} (hu_cont : ∀ x, Continuous fun i => u i x)
+    {mβ : MeasurableSpace X} [TopologicalSpace X] [PseudoMetrizableSpace X] [BorelSpace X]
+    {m : MeasurableSpace α} {u : ι → α → X} (hu_cont : ∀ x, Continuous fun i => u i x)
     (h : ∀ i, Measurable (u i)) : Measurable (Function.uncurry u) := by
   obtain ⟨t_sf, ht_sf⟩ :
     ∃ t : ℕ → SimpleFunc ι ι, ∀ j x, Tendsto (fun n => u (t n j) x) atTop (𝓝 <| u j x) := by
@@ -1299,7 +1299,7 @@ theorem measurable_uncurry_of_continuous_of_measurable {α β ι : Type*} [Topol
       (fun p : ↥(t_sf n).range × α => u (↑p.fst) p.snd) =
         (fun p : α × (t_sf n).range => u (↑p.snd) p.fst) ∘ Prod.swap :=
       rfl
-    rw [this, @measurable_swap_iff α (↥(t_sf n).range) β m]
+    rw [this, @measurable_swap_iff α (↥(t_sf n).range) X m]
     exact measurable_from_prod_countable_left fun j => h j
   have :
     (fun p : ι × α => u (t_sf n p.fst) p.snd) =
@@ -1312,9 +1312,9 @@ theorem measurable_uncurry_of_continuous_of_measurable {α β ι : Type*} [Topol
 
 /-- A countable family of strongly measurable functions is jointly strongly measurable when
 singletons in the index space are measurable. -/
-theorem stronglyMeasurable_uncurry_of_countable {α β ι : Type*} [MeasurableSpace ι]
-    [Countable ι] [MeasurableSingletonClass ι] [MeasurableSpace α] [TopologicalSpace β]
-    {u : ι → α → β} (h : ∀ i, StronglyMeasurable (u i)) :
+theorem stronglyMeasurable_uncurry_of_countable {α X ι : Type*} [MeasurableSpace ι]
+    [Countable ι] [MeasurableSingletonClass ι] [MeasurableSpace α] [TopologicalSpace X]
+    {u : ι → α → X} (h : ∀ i, StronglyMeasurable (u i)) :
     StronglyMeasurable (Function.uncurry u) := by
   cases isEmpty_or_nonempty ι with
   | inl hι => exact .of_subsingleton_dom
@@ -1328,12 +1328,12 @@ theorem stronglyMeasurable_uncurry_of_countable {α β ι : Type*} [MeasurableSp
     filter_upwards [simpleFuncAux_eventuallyEq (f := id) (g := e) (m := k)] with n hn
     simp [hn]
 
-theorem stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable {α β ι : Type*}
+theorem stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable {α X ι : Type*}
     [TopologicalSpace ι] [MetrizableSpace ι] [MeasurableSpace ι] [SecondCountableTopology ι]
-    [OpensMeasurableSpace ι] [TopologicalSpace β] [PseudoMetrizableSpace β] [MeasurableSpace α]
-    {u : ι → α → β} (hu_cont : ∀ x, Continuous fun i => u i x) (h : ∀ i, StronglyMeasurable (u i)) :
+    [OpensMeasurableSpace ι] [TopologicalSpace X] [PseudoMetrizableSpace X] [MeasurableSpace α]
+    {u : ι → α → X} (hu_cont : ∀ x, Continuous fun i => u i x) (h : ∀ i, StronglyMeasurable (u i)) :
     StronglyMeasurable (Function.uncurry u) := by
-  borelize β
+  borelize X
   obtain ⟨t_sf, ht_sf⟩ :
     ∃ t : ℕ → SimpleFunc ι ι, ∀ j x, Tendsto (fun n => u (t n j) x) atTop (𝓝 <| u j x) := by
     have h_str_meas : StronglyMeasurable (id : ι → ι) := stronglyMeasurable_id

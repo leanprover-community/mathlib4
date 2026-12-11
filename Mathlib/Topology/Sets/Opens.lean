@@ -24,7 +24,7 @@ We define the subtype of open sets in a topological space.
 
 ### Bundled open sets
 
-* `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
+* `TopologicalSpace.Opens X` is the type of open subsets of a topological space `X`.
 * `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
   basis.
 * `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
@@ -33,14 +33,14 @@ We define the subtype of open sets in a topological space.
 
 ### Bundled open neighborhoods
 
-* `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
-  `x : α`.
+* `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `X` containing
+  `x : X`.
 * `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
-  `f : C(α, β)`.
+  `f : C(X, Y)`.
 
 ## Main results
 
-We define order structures on both `Opens α` (`CompleteLattice`, `Frame`) and `OpenNhdsOf x`
+We define order structures on both `Opens X` (`CompleteLattice`, `Frame`) and `OpenNhdsOf x`
 (`OrderTop`, `DistribLattice`).
 
 ## TODO
@@ -57,94 +57,94 @@ open Filter Function Order Set
 
 open Topology
 
-variable {ι α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
+variable {ι X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 namespace TopologicalSpace
 
-variable (α) in
+variable (X) in
 /-- The type of open subsets of a topological space. -/
 structure Opens where
   /-- The underlying set of a bundled `TopologicalSpace.Opens` object. -/
-  carrier : Set α
+  carrier : Set X
   /-- The `TopologicalSpace.Opens.carrier _` is an open set. -/
   is_open' : IsOpen carrier
 
 namespace Opens
 
-instance : SetLike (Opens α) α where
+instance : SetLike (Opens X) X where
   coe := Opens.carrier
   coe_injective := fun ⟨_, _⟩ ⟨_, _⟩ _ => by congr
 
-instance : PartialOrder (Opens α) := fast_instance% .ofSetLike (Opens α)
+instance : PartialOrder (Opens X) := fast_instance% .ofSetLike (Opens X)
 
-instance : CanLift (Set α) (Opens α) (↑) IsOpen :=
+instance : CanLift (Set X) (Opens X) (↑) IsOpen :=
   ⟨fun s h => ⟨⟨s, h⟩, rfl⟩⟩
 
-instance instSecondCountableOpens [SecondCountableTopology α] (U : Opens α) :
+instance instSecondCountableOpens [SecondCountableTopology X] (U : Opens X) :
     SecondCountableTopology U := inferInstanceAs (SecondCountableTopology U.carrier)
 
-theorem «forall» {p : Opens α → Prop} : (∀ U, p U) ↔ ∀ (U : Set α) (hU : IsOpen U), p ⟨U, hU⟩ :=
+theorem «forall» {p : Opens X → Prop} : (∀ U, p U) ↔ ∀ (U : Set X) (hU : IsOpen U), p ⟨U, hU⟩ :=
   ⟨fun h _ _ => h _, fun h _ => h _ _⟩
 
-@[simp] theorem carrier_eq_coe (U : Opens α) : U.carrier = ↑U := rfl
+@[simp] theorem carrier_eq_coe (U : Opens X) : U.carrier = ↑U := rfl
 
-/-- the coercion `Opens α → Set α` applied to a pair is the same as taking the first component -/
+/-- the coercion `Opens X → Set X` applied to a pair is the same as taking the first component -/
 @[simp]
-theorem coe_mk {U : Set α} {hU : IsOpen U} : ↑(⟨U, hU⟩ : Opens α) = U :=
+theorem coe_mk {U : Set X} {hU : IsOpen U} : ↑(⟨U, hU⟩ : Opens X) = U :=
   rfl
 
 @[simp]
-theorem mem_mk {x : α} {U : Set α} {h : IsOpen U} : x ∈ mk U h ↔ x ∈ U := Iff.rfl
+theorem mem_mk {x : X} {U : Set X} {h : IsOpen U} : x ∈ mk U h ↔ x ∈ U := Iff.rfl
 
-protected theorem nonempty_coeSort {U : Opens α} : Nonempty U ↔ (U : Set α).Nonempty :=
+protected theorem nonempty_coeSort {U : Opens X} : Nonempty U ↔ (U : Set X).Nonempty :=
   Set.nonempty_coe_sort
 
 -- TODO: should this theorem be proved for a `SetLike`?
-protected theorem nonempty_coe {U : Opens α} : (U : Set α).Nonempty ↔ ∃ x, x ∈ U :=
+protected theorem nonempty_coe {U : Opens X} : (U : Set X).Nonempty ↔ ∃ x, x ∈ U :=
   Iff.rfl
 
 @[ext] -- TODO: replace with `∀ x, x ∈ U ↔ x ∈ V`?
-theorem ext {U V : Opens α} (h : (U : Set α) = V) : U = V :=
+theorem ext {U V : Opens X} (h : (U : Set X) = V) : U = V :=
   SetLike.coe_injective h
 
-theorem coe_inj {U V : Opens α} : (U : Set α) = V ↔ U = V :=
+theorem coe_inj {U V : Opens X} : (U : Set X) = V ↔ U = V :=
   SetLike.ext'_iff.symm
 
 /-- A version of `Set.inclusion` not requiring definitional abuse -/
-abbrev inclusion {U V : Opens α} (h : U ≤ V) : U → V := Set.inclusion h
+abbrev inclusion {U V : Opens X} (h : U ≤ V) : U → V := Set.inclusion h
 
-protected theorem isOpen (U : Opens α) : IsOpen (U : Set α) :=
+protected theorem isOpen (U : Opens X) : IsOpen (U : Set X) :=
   U.is_open'
 
-@[simp] theorem mk_coe (U : Opens α) : mk (↑U) U.isOpen = U := rfl
+@[simp] theorem mk_coe (U : Opens X) : mk (↑U) U.isOpen = U := rfl
 
 /-- See Note [custom simps projection]. -/
-def Simps.coe (U : Opens α) : Set α := U
+def Simps.coe (U : Opens X) : Set X := U
 
 initialize_simps_projections Opens (carrier → coe, as_prefix coe)
 
 /-- The interior of a set, as an element of `Opens`. -/
 @[simps]
-protected def interior (s : Set α) : Opens α :=
+protected def interior (s : Set X) : Opens X :=
   ⟨interior s, isOpen_interior⟩
 
 @[simp]
-theorem mem_interior {s : Set α} {x : α} : x ∈ Opens.interior s ↔ x ∈ _root_.interior s := .rfl
+theorem mem_interior {s : Set X} {x : X} : x ∈ Opens.interior s ↔ x ∈ _root_.interior s := .rfl
 
-theorem gc : GaloisConnection ((↑) : Opens α → Set α) Opens.interior := fun U _ =>
+theorem gc : GaloisConnection ((↑) : Opens X → Set X) Opens.interior := fun U _ =>
   ⟨fun h => interior_maximal h U.isOpen, fun h => le_trans h interior_subset⟩
 
 /-- The Galois coinsertion between sets and opens. -/
-def gi : GaloisCoinsertion (↑) (@Opens.interior α _) where
+def gi : GaloisCoinsertion (↑) (@Opens.interior X _) where
   choice s hs := ⟨s, interior_eq_iff_isOpen.mp <| le_antisymm interior_subset hs⟩
   gc := gc
   u_l_le _ := interior_subset
   choice_eq _s hs := le_antisymm hs interior_subset
 
-instance : CompleteLattice (Opens α) :=
+instance : CompleteLattice (Opens X) :=
   fast_instance% CompleteLattice.copy (GaloisCoinsertion.liftCompleteLattice gi)
     -- le
-    (fun U V => (U : Set α) ⊆ V) rfl
+    (fun U V => (U : Set X) ⊆ V) rfl
     -- top
     ⟨univ, isOpen_univ⟩ (ext interior_univ.symm)
     -- bot
@@ -161,167 +161,167 @@ instance : CompleteLattice (Opens α) :=
     _ rfl
 
 @[simp]
-theorem mk_inf_mk {U V : Set α} {hU : IsOpen U} {hV : IsOpen V} :
-    (⟨U, hU⟩ ⊓ ⟨V, hV⟩ : Opens α) = ⟨U ⊓ V, IsOpen.inter hU hV⟩ :=
+theorem mk_inf_mk {U V : Set X} {hU : IsOpen U} {hV : IsOpen V} :
+    (⟨U, hU⟩ ⊓ ⟨V, hV⟩ : Opens X) = ⟨U ⊓ V, IsOpen.inter hU hV⟩ :=
   rfl
 
 @[simp, norm_cast]
-theorem coe_inf (s t : Opens α) : (↑(s ⊓ t) : Set α) = ↑s ∩ ↑t :=
+theorem coe_inf (s t : Opens X) : (↑(s ⊓ t) : Set X) = ↑s ∩ ↑t :=
   rfl
 
 @[simp]
-lemma mem_inf {s t : Opens α} {x : α} : x ∈ s ⊓ t ↔ x ∈ s ∧ x ∈ t := Iff.rfl
+lemma mem_inf {s t : Opens X} {x : X} : x ∈ s ⊓ t ↔ x ∈ s ∧ x ∈ t := Iff.rfl
 
 @[simp, norm_cast]
-theorem coe_sup (s t : Opens α) : (↑(s ⊔ t) : Set α) = ↑s ∪ ↑t :=
+theorem coe_sup (s t : Opens X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t :=
   rfl
 
 @[simp]
-theorem mem_sup {s t : Opens α} {x : α} : x ∈ (s ⊔ t) ↔ x ∈ s ∨ x ∈ t :=
+theorem mem_sup {s t : Opens X} {x : X} : x ∈ (s ⊔ t) ↔ x ∈ s ∨ x ∈ t :=
   .rfl
 
 @[simp, norm_cast]
-theorem coe_bot : ((⊥ : Opens α) : Set α) = ∅ :=
+theorem coe_bot : ((⊥ : Opens X) : Set X) = ∅ :=
   rfl
 
 @[simp]
-lemma mem_bot {x : α} : x ∈ (⊥ : Opens α) ↔ False := Iff.rfl
+lemma mem_bot {x : X} : x ∈ (⊥ : Opens X) ↔ False := Iff.rfl
 
-@[simp] theorem mk_empty : (⟨∅, isOpen_empty⟩ : Opens α) = ⊥ := rfl
+@[simp] theorem mk_empty : (⟨∅, isOpen_empty⟩ : Opens X) = ⊥ := rfl
 
 @[simp, norm_cast]
-theorem coe_eq_empty {U : Opens α} : (U : Set α) = ∅ ↔ U = ⊥ :=
+theorem coe_eq_empty {U : Opens X} : (U : Set X) = ∅ ↔ U = ⊥ :=
   SetLike.coe_injective.eq_iff' rfl
 
 @[simp]
-lemma mem_top (x : α) : x ∈ (⊤ : Opens α) := trivial
+lemma mem_top (x : X) : x ∈ (⊤ : Opens X) := trivial
 
 @[simp, norm_cast]
-theorem coe_top : ((⊤ : Opens α) : Set α) = Set.univ :=
+theorem coe_top : ((⊤ : Opens X) : Set X) = Set.univ :=
   rfl
 
-@[simp] theorem mk_univ : (⟨univ, isOpen_univ⟩ : Opens α) = ⊤ := rfl
+@[simp] theorem mk_univ : (⟨univ, isOpen_univ⟩ : Opens X) = ⊤ := rfl
 
 @[simp, norm_cast]
-theorem coe_eq_univ {U : Opens α} : (U : Set α) = univ ↔ U = ⊤ :=
+theorem coe_eq_univ {U : Opens X} : (U : Set X) = univ ↔ U = ⊤ :=
   SetLike.coe_injective.eq_iff' rfl
 
 @[simp, norm_cast]
-theorem coe_sSup {S : Set (Opens α)} : (↑(sSup S) : Set α) = ⋃ i ∈ S, ↑i :=
+theorem coe_sSup {S : Set (Opens X)} : (↑(sSup S) : Set X) = ⋃ i ∈ S, ↑i :=
   rfl
 
 @[simp, norm_cast]
-theorem coe_finset_sup (f : ι → Opens α) (s : Finset ι) : (↑(s.sup f) : Set α) = s.sup ((↑) ∘ f) :=
-  map_finset_sup (⟨⟨(↑), coe_sup⟩, coe_bot⟩ : SupBotHom (Opens α) (Set α)) _ _
+theorem coe_finset_sup (f : ι → Opens X) (s : Finset ι) : (↑(s.sup f) : Set X) = s.sup ((↑) ∘ f) :=
+  map_finset_sup (⟨⟨(↑), coe_sup⟩, coe_bot⟩ : SupBotHom (Opens X) (Set X)) _ _
 
 @[simp, norm_cast]
-theorem coe_finset_inf (f : ι → Opens α) (s : Finset ι) : (↑(s.inf f) : Set α) = s.inf ((↑) ∘ f) :=
-  map_finset_inf (⟨⟨(↑), coe_inf⟩, coe_top⟩ : InfTopHom (Opens α) (Set α)) _ _
+theorem coe_finset_inf (f : ι → Opens X) (s : Finset ι) : (↑(s.inf f) : Set X) = s.inf ((↑) ∘ f) :=
+  map_finset_inf (⟨⟨(↑), coe_inf⟩, coe_top⟩ : InfTopHom (Opens X) (Set X)) _ _
 
 @[simp, norm_cast]
-lemma coe_disjoint {s t : Opens α} : Disjoint (s : Set α) t ↔ Disjoint s t := by
+lemma coe_disjoint {s t : Opens X} : Disjoint (s : Set X) t ↔ Disjoint s t := by
   simp [disjoint_iff, ← SetLike.coe_set_eq]
 
-instance : Inhabited (Opens α) := ⟨⊥⟩
+instance : Inhabited (Opens X) := ⟨⊥⟩
 
-instance [IsEmpty α] : Unique (Opens α) where
+instance [IsEmpty X] : Unique (Opens X) where
   uniq _ := ext <| Subsingleton.elim _ _
 
-instance [Nonempty α] : Nontrivial (Opens α) where
+instance [Nonempty X] : Nontrivial (Opens X) where
   exists_pair_ne := ⟨⊥, ⊤, mt coe_inj.2 empty_ne_univ⟩
 
 @[simp, norm_cast]
-theorem coe_iSup {ι} (s : ι → Opens α) : ((⨆ i, s i : Opens α) : Set α) = ⋃ i, s i := by
+theorem coe_iSup {ι} (s : ι → Opens X) : ((⨆ i, s i : Opens X) : Set X) = ⋃ i, s i := by
   simp [iSup]
 
-lemma coe_iInf {ι : Type*} [Finite ι] (U : ι → TopologicalSpace.Opens α) :
-    (((⨅ i, U i) : Opens α) : Set α) = ⋂ i, U i := by
+lemma coe_iInf {ι : Type*} [Finite ι] (U : ι → TopologicalSpace.Opens X) :
+    (((⨅ i, U i) : Opens X) : Set X) = ⋂ i, U i := by
   induction ι using Finite.induction_empty_option with
   | of_equiv e ih => rw [← e.iInf_comp, ← e.surjective.iInter_comp, ih]
   | h_empty => simp
   | h_option ih => rw [iInf_option, Set.iInter_option, Opens.coe_inf, ih]
 
-theorem iSup_def {ι} (s : ι → Opens α) :
+theorem iSup_def {ι} (s : ι → Opens X) :
     ⨆ i, s i = ⟨⋃ i, s i, isOpen_iUnion fun i => (s i).is_open'⟩ :=
   ext <| coe_iSup s
 
 @[simp]
-theorem iSup_mk {ι} (s : ι → Set α) (h : ∀ i, IsOpen (s i)) :
-    (⨆ i, ⟨s i, h i⟩ : Opens α) = ⟨⋃ i, s i, isOpen_iUnion h⟩ :=
+theorem iSup_mk {ι} (s : ι → Set X) (h : ∀ i, IsOpen (s i)) :
+    (⨆ i, ⟨s i, h i⟩ : Opens X) = ⟨⋃ i, s i, isOpen_iUnion h⟩ :=
   iSup_def _
 
 @[simp]
-theorem mem_iSup {ι} {x : α} {s : ι → Opens α} : x ∈ iSup s ↔ ∃ i, x ∈ s i := by
+theorem mem_iSup {ι} {x : X} {s : ι → Opens X} : x ∈ iSup s ↔ ∃ i, x ∈ s i := by
   rw [← SetLike.mem_coe]
   simp
 
 @[simp]
-theorem mem_sSup {Us : Set (Opens α)} {x : α} : x ∈ sSup Us ↔ ∃ u ∈ Us, x ∈ u := by
+theorem mem_sSup {Us : Set (Opens X)} {x : X} : x ∈ sSup Us ↔ ∃ u ∈ Us, x ∈ u := by
   simp_rw [sSup_eq_iSup, mem_iSup, exists_prop]
 
-instance instFrame : Frame (Opens α) := fast_instance% .ofMinimalAxioms {
+instance instFrame : Frame (Opens X) := fast_instance% .ofMinimalAxioms {
   inf_sSup_le_iSup_inf a s :=
     (ext <| by simp only [coe_inf, coe_iSup, coe_sSup, Set.inter_iUnion₂]).le }
 
-theorem mem_himp {U V : Opens α} {x : α} : x ∈ U ⇨ V ↔ ∃ W : Opens α, W ⊓ U ≤ V ∧ x ∈ W := by
+theorem mem_himp {U V : Opens X} {x : X} : x ∈ U ⇨ V ↔ ∃ W : Opens X, W ⊓ U ≤ V ∧ x ∈ W := by
   simp [himp_eq_sSup]
 
-theorem himp_def {U V : Opens α} : U ⇨ V = Opens.interior ((U : Set α) ⇨ V) := by
+theorem himp_def {U V : Opens X} : U ⇨ V = Opens.interior ((U : Set X) ⇨ V) := by
   ext x
   simp_rw [BooleanAlgebra.himp_eq, coe_interior, _root_.mem_interior,
     SetLike.mem_coe, mem_himp, ← SetLike.coe_subset_coe, coe_inf, inter_subset]
   exact ⟨fun ⟨⟨W, hW⟩, hsub, hx⟩ => ⟨W, union_comm _ _ ▸ hsub, hW, hx⟩,
     fun ⟨W, hsub, hW, hx⟩ => ⟨⟨W, hW⟩, union_comm _ _ ▸ hsub, hx⟩⟩
 
-theorem coe_himp {U V : Opens α} : ↑(U ⇨ V) = interior ((U : Set α) ⇨ V) := by
+theorem coe_himp {U V : Opens X} : ↑(U ⇨ V) = interior ((U : Set X) ⇨ V) := by
   rw [himp_def, coe_interior]
 
-theorem mem_compl {U : Opens α} {x : α} : x ∈ Uᶜ ↔ ∃ V : Opens α, Disjoint V U ∧ x ∈ V := by
+theorem mem_compl {U : Opens X} {x : X} : x ∈ Uᶜ ↔ ∃ V : Opens X, Disjoint V U ∧ x ∈ V := by
   simp [compl_eq_sSup_disjoint]
 
-theorem interior_compl {U : Opens α} : Opens.interior (U : Set α)ᶜ = Uᶜ := by
+theorem interior_compl {U : Opens X} : Opens.interior (U : Set X)ᶜ = Uᶜ := by
   simp [← himp_bot, himp_def]
 
-theorem coe_compl_eq_interior_compl {U : Opens α} : ↑(Uᶜ) = interior (U : Set α)ᶜ := by
+theorem coe_compl_eq_interior_compl {U : Opens X} : ↑(Uᶜ) = interior (U : Set X)ᶜ := by
   rw [← interior_compl, coe_interior]
 
 /-- The coercion from open sets to sets as a `FrameHom`. -/
-@[simps] protected def frameHom : FrameHom (Opens α) (Set α) where
+@[simps] protected def frameHom : FrameHom (Opens X) (Set X) where
   toFun := (·)
   map_inf' _ _ := rfl
   map_top' := rfl
   map_sSup' _ := by simp
 
-theorem isOpenEmbedding' (U : Opens α) : IsOpenEmbedding (Subtype.val : U → α) :=
+theorem isOpenEmbedding' (U : Opens X) : IsOpenEmbedding (Subtype.val : U → X) :=
   U.isOpen.isOpenEmbedding_subtypeVal
 
-theorem isOpenEmbedding_of_le {U V : Opens α} (i : U ≤ V) :
+theorem isOpenEmbedding_of_le {U V : Opens X} (i : U ≤ V) :
     IsOpenEmbedding (Set.inclusion <| SetLike.coe_subset_coe.2 i) where
   toIsEmbedding := .inclusion i
   isOpen_range := by
     rw [Set.range_inclusion i]
     exact U.isOpen.preimage continuous_subtypeVal
 
-theorem not_nonempty_iff_eq_bot (U : Opens α) : ¬Set.Nonempty (U : Set α) ↔ U = ⊥ := by
+theorem not_nonempty_iff_eq_bot (U : Opens X) : ¬Set.Nonempty (U : Set X) ↔ U = ⊥ := by
   rw [← coe_inj, coe_bot, ← Set.not_nonempty_iff_eq_empty]
 
-theorem ne_bot_iff_nonempty (U : Opens α) : U ≠ ⊥ ↔ Set.Nonempty (U : Set α) := by
+theorem ne_bot_iff_nonempty (U : Opens X) : U ≠ ⊥ ↔ Set.Nonempty (U : Set X) := by
   rw [Ne, ← not_nonempty_iff_eq_bot, not_not]
 
-theorem eq_bot_or_top [IndiscreteTopology α] (U : Opens α) :
+theorem eq_bot_or_top [IndiscreteTopology X] (U : Opens X) :
     U = ⊥ ∨ U = ⊤ := by
   rw [← coe_eq_empty, ← coe_eq_univ, ← IndiscreteTopology.isOpen_iff]
   exact U.is_open'
 
-instance [Nonempty α] [IndiscreteTopology α] : IsSimpleOrder (Opens α) where
+instance [Nonempty X] [IndiscreteTopology X] : IsSimpleOrder (Opens X) where
   eq_bot_or_eq_top := eq_bot_or_top
 
-/-- A set of `opens α` is a basis if the set of corresponding sets is a topological basis. -/
-def IsBasis (B : Set (Opens α)) : Prop :=
-  IsTopologicalBasis (((↑) : _ → Set α) '' B)
+/-- A set of `opens X` is a basis if the set of corresponding sets is a topological basis. -/
+def IsBasis (B : Set (Opens X)) : Prop :=
+  IsTopologicalBasis (((↑) : _ → Set X) '' B)
 
-theorem isBasis_iff_nbhd {B : Set (Opens α)} :
-    IsBasis B ↔ ∀ {U : Opens α} {x}, x ∈ U → ∃ U' ∈ B, x ∈ U' ∧ U' ≤ U := by
+theorem isBasis_iff_nbhd {B : Set (Opens X)} :
+    IsBasis B ↔ ∀ {U : Opens X} {x}, x ∈ U → ∃ U' ∈ B, x ∈ U' ∧ U' ≤ U := by
   constructor <;> intro h
   · rintro ⟨sU, hU⟩ x hx
     rcases h.mem_nhds_iff.mp (IsOpen.mem_nhds hU hx) with ⟨sV, ⟨⟨V, H₁, H₂⟩, hsV⟩⟩
@@ -337,11 +337,11 @@ theorem isBasis_iff_nbhd {B : Set (Opens α)} :
       rcases @h ⟨sU, hsU⟩ x hx with ⟨V, hV, H⟩
       exact ⟨V, ⟨V, hV, rfl⟩, H⟩
 
-theorem isBasis_iff_cover {B : Set (Opens α)} :
-    IsBasis B ↔ ∀ U : Opens α, ∃ Us, Us ⊆ B ∧ U = sSup Us := by
+theorem isBasis_iff_cover {B : Set (Opens X)} :
+    IsBasis B ↔ ∀ U : Opens X, ∃ Us, Us ⊆ B ∧ U = sSup Us := by
   constructor
   · intro hB U
-    refine ⟨{ V : Opens α | V ∈ B ∧ V ≤ U }, fun U hU => hU.left, ext ?_⟩
+    refine ⟨{ V : Opens X | V ∈ B ∧ V ≤ U }, fun U hU => hU.left, ext ?_⟩
     rw [coe_sSup, hB.open_eq_sUnion' U.isOpen]
     simp_rw [sUnion_eq_biUnion, iUnion, mem_ofPred_eq, iSup_and, iSup_image]
     rfl
@@ -373,10 +373,10 @@ lemma IsBasis.exists_iSup_eq_of_isCompact {X : Type u} [TopologicalSpace X] {ι 
     intro i
     exact le_iSup_of_le _ le_rfl
 
-/-- If `α` has a basis consisting of compact opens, then an open set in `α` is compact open iff
+/-- If `X` has a basis consisting of compact opens, then an open set in `X` is compact open iff
   it is a finite union of some elements in the basis -/
-theorem IsBasis.isCompact_open_iff_eq_finite_iUnion {ι : Type*} (b : ι → Opens α)
-    (hb : IsBasis (Set.range b)) (hb' : ∀ i, IsCompact (b i : Set α)) (U : Set α) :
+theorem IsBasis.isCompact_open_iff_eq_finite_iUnion {ι : Type*} (b : ι → Opens X)
+    (hb : IsBasis (Set.range b)) (hb' : ∀ i, IsCompact (b i : Set X)) (U : Set X) :
     IsCompact U ∧ IsOpen U ↔ ∃ s : Set ι, s.Finite ∧ U = ⋃ i ∈ s, b i := by
   apply isCompact_open_iff_eq_finite_iUnion_of_isTopologicalBasis fun i : ι => (b i).carrier
   · convert (config := { transparency := .default }) hb
@@ -384,7 +384,7 @@ theorem IsBasis.isCompact_open_iff_eq_finite_iUnion {ι : Type*} (b : ι → Ope
     simp
   · exact hb'
 
-lemma IsBasis.exists_finite_of_isCompact {B : Set (Opens α)} (hB : IsBasis B) {U : Opens α}
+lemma IsBasis.exists_finite_of_isCompact {B : Set (Opens X)} (hB : IsBasis B) {U : Opens X}
     (hU : IsCompact U.carrier) : ∃ Us ⊆ B, Us.Finite ∧ U = sSup Us := by
   classical
   obtain ⟨Us', hsub, hsup⟩ := isBasis_iff_cover.mp hB U
@@ -394,29 +394,29 @@ lemma IsBasis.exists_finite_of_isCompact {B : Set (Opens α)} (hB : IsBasis B) {
   exact le_antisymm (subset_trans (a := U.carrier) ht (by simp))
     (le_trans (sSup_le_sSup (by simp)) hsup.ge)
 
-lemma IsBasis.le_iff {α} {t₁ t₂ : TopologicalSpace α}
-    {Us : Set (Opens α)} (hUs : @IsBasis α t₂ Us) :
+lemma IsBasis.le_iff {X} {t₁ t₂ : TopologicalSpace X}
+    {Us : Set (Opens X)} (hUs : @IsBasis X t₂ Us) :
     t₁ ≤ t₂ ↔ ∀ U ∈ Us, IsOpen[t₁] U := by
   conv_lhs => rw [hUs.eq_generateFrom]
   simp [Set.subset_def, le_generateFrom_iff_subset_isOpen]
 
-lemma isBasis_sigma {ι : Type*} {α : ι → Type*} [∀ i, TopologicalSpace (α i)]
-    {B : ∀ i, Set (Opens (α i))} (hB : ∀ i, IsBasis (B i)) :
+lemma isBasis_sigma {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
+    {B : ∀ i, Set (Opens (X i))} (hB : ∀ i, IsBasis (B i)) :
     IsBasis (⋃ i : ι,
       (fun U ↦ ⟨Sigma.mk i '' U.carrier, isOpenMap_sigmaMk _ U.is_open'⟩) '' B i) := by
   convert TopologicalSpace.IsTopologicalBasis.sigma hB
   simp only [IsBasis, Set.image_iUnion, ← Set.image_comp]
   simp
 
-lemma IsBasis.of_isInducing {B : Set (Opens β)} (H : IsBasis B) {f : α → β} (h : IsInducing f) :
+lemma IsBasis.of_isInducing {B : Set (Opens Y)} (H : IsBasis B) {f : X → Y} (h : IsInducing f) :
     IsBasis { ⟨f ⁻¹' U, U.is_open'.preimage h.continuous⟩ | U ∈ B } := by
   simp only [IsBasis] at H ⊢
   convert h.isTopologicalBasis H
   ext; simp
 
 @[simp]
-theorem isCompactElement_iff (s : Opens α) :
-    IsCompactElement s ↔ IsCompact (s : Set α) := by
+theorem isCompactElement_iff (s : Opens X) :
+    IsCompactElement s ↔ IsCompact (s : Set X) := by
   rw [isCompact_iff_finite_subcover, isCompactElement_iff_exists_le_iSup_of_le_iSup]
   refine ⟨?_, fun H ι U hU => ?_⟩
   · introv H hU hU'
@@ -425,43 +425,43 @@ theorem isCompactElement_iff (s : Opens α) :
     rw [coe_finset_sup, Finset.sup_eq_iSup]
     rfl
   · obtain ⟨t, ht⟩ :=
-      H (fun i => U i) (fun i => (U i).isOpen) (by simpa using show (s : Set α) ⊆ ↑(iSup U) from hU)
+      H (fun i => U i) (fun i => (U i).isOpen) (by simpa using show (s : Set X) ⊆ ↑(iSup U) from hU)
     refine ⟨t, Set.Subset.trans ht ?_⟩
     simp only [Set.iUnion_subset_iff]
     change ∀ i ∈ t, U i ≤ t.sup U
     exact fun i => Finset.le_sup
 
 /-- The preimage of an open set, as an open set. -/
-def comap (f : C(α, β)) : FrameHom (Opens β) (Opens α) where
+def comap (f : C(X, Y)) : FrameHom (Opens Y) (Opens X) where
   toFun s := ⟨f ⁻¹' s, s.is_open'.preimage f.continuous⟩
   map_sSup' s := ext <| by simp only [coe_sSup, preimage_iUnion, biUnion_image, coe_mk]
   map_inf' _ _ := rfl
   map_top' := rfl
 
 @[simp]
-theorem comap_id : comap (ContinuousMap.id α) = FrameHom.id _ :=
+theorem comap_id : comap (ContinuousMap.id X) = FrameHom.id _ :=
   FrameHom.ext fun _ => ext rfl
 
 @[gcongr]
-theorem comap_mono (f : C(α, β)) {s t : Opens β} (h : s ≤ t) : comap f s ≤ comap f t :=
+theorem comap_mono (f : C(X, Y)) {s t : Opens Y} (h : s ≤ t) : comap f s ≤ comap f t :=
   OrderHomClass.mono (comap f) h
 
 @[simp]
-theorem coe_comap (f : C(α, β)) (U : Opens β) : ↑(comap f U) = f ⁻¹' U :=
+theorem coe_comap (f : C(X, Y)) (U : Opens Y) : ↑(comap f U) = f ⁻¹' U :=
   rfl
 
 @[simp]
-theorem mem_comap {f : C(α, β)} {U : Opens β} {x : α} : x ∈ comap f U ↔ f x ∈ U := .rfl
+theorem mem_comap {f : C(X, Y)} {U : Opens Y} {x : X} : x ∈ comap f U ↔ f x ∈ U := .rfl
 
-protected theorem comap_comp (g : C(β, γ)) (f : C(α, β)) :
+protected theorem comap_comp (g : C(Y, Z)) (f : C(X, Y)) :
     comap (g.comp f) = (comap f).comp (comap g) :=
   rfl
 
-protected theorem comap_comap (g : C(β, γ)) (f : C(α, β)) (U : Opens γ) :
+protected theorem comap_comap (g : C(Y, Z)) (f : C(X, Y)) (U : Opens Z) :
     comap f (comap g U) = comap (g.comp f) U :=
   rfl
 
-theorem comap_injective [T0Space β] : Injective (comap : C(α, β) → FrameHom (Opens β) (Opens α)) :=
+theorem comap_injective [T0Space Y] : Injective (comap : C(X, Y) → FrameHom (Opens Y) (Opens X)) :=
   fun f g h =>
   ContinuousMap.ext fun a =>
     Inseparable.eq <|
@@ -471,7 +471,7 @@ theorem comap_injective [T0Space β] : Injective (comap : C(α, β) → FrameHom
 
 /-- A homeomorphism induces an order-preserving equivalence on open sets, by taking comaps. -/
 @[simps -fullyApplied apply]
-def _root_.Homeomorph.opensCongr (f : α ≃ₜ β) : Opens α ≃o Opens β where
+def _root_.Homeomorph.opensCongr (f : X ≃ₜ Y) : Opens X ≃o Opens Y where
   toFun := Opens.comap f.symm.toContinuousMap
   invFun := Opens.comap f.toContinuousMap
   left_inv _ := ext <| f.toEquiv.preimage_symm_preimage _
@@ -480,39 +480,39 @@ def _root_.Homeomorph.opensCongr (f : α ≃ₜ β) : Opens α ≃o Opens β whe
     simp only [← SetLike.coe_subset_coe]; exact f.symm.surjective.preimage_subset_preimage_iff
 
 @[simp]
-theorem _root_.Homeomorph.opensCongr_symm (f : α ≃ₜ β) : f.opensCongr.symm = f.symm.opensCongr :=
+theorem _root_.Homeomorph.opensCongr_symm (f : X ≃ₜ Y) : f.opensCongr.symm = f.symm.opensCongr :=
   rfl
 
-instance [Finite α] : Finite (Opens α) :=
+instance [Finite X] : Finite (Opens X) :=
   Finite.of_injective _ SetLike.coe_injective
 
 end Opens
 
 /-- The open neighborhoods of a point. See also `Opens` or `nhds`. -/
-structure OpenNhdsOf (x : α) extends Opens α where
+structure OpenNhdsOf (x : X) extends Opens X where
   /-- The point `x` belongs to every `U : TopologicalSpace.OpenNhdsOf x`. -/
   mem' : x ∈ carrier
 
 namespace OpenNhdsOf
 
-variable {x : α}
+variable {x : X}
 
-theorem toOpens_injective : Injective (toOpens : OpenNhdsOf x → Opens α)
+theorem toOpens_injective : Injective (toOpens : OpenNhdsOf x → Opens X)
   | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
 
-instance : SetLike (OpenNhdsOf x) α where
+instance : SetLike (OpenNhdsOf x) X where
   coe U := U.toOpens
   coe_injective := SetLike.coe_injective.comp toOpens_injective
 
 instance : PartialOrder (OpenNhdsOf x) := fast_instance% .ofSetLike (OpenNhdsOf x)
 
-instance canLiftSet : CanLift (Set α) (OpenNhdsOf x) (↑) fun s => IsOpen s ∧ x ∈ s :=
+instance canLiftSet : CanLift (Set X) (OpenNhdsOf x) (↑) fun s => IsOpen s ∧ x ∈ s :=
   ⟨fun s hs => ⟨⟨⟨s, hs.1⟩, hs.2⟩, rfl⟩⟩
 
 protected theorem mem (U : OpenNhdsOf x) : x ∈ U :=
   U.mem'
 
-protected theorem isOpen (U : OpenNhdsOf x) : IsOpen (U : Set α) :=
+protected theorem isOpen (U : OpenNhdsOf x) : IsOpen (U : Set X) :=
   U.is_open'
 
 instance : OrderTop (OpenNhdsOf x) where
@@ -523,7 +523,7 @@ instance : Inhabited (OpenNhdsOf x) := ⟨⊤⟩
 instance : Min (OpenNhdsOf x) := ⟨fun U V => ⟨U.toOpens ⊓ V.toOpens, U.mem', V.mem'⟩⟩
 instance : Max (OpenNhdsOf x) := ⟨fun U V => ⟨U.toOpens ⊔ V.toOpens, Or.inl U.mem'⟩⟩
 
-instance [Subsingleton α] : Unique (OpenNhdsOf x) where
+instance [Subsingleton X] : Unique (OpenNhdsOf x) where
   uniq U := SetLike.ext' <| Subsingleton.eq_univ_of_nonempty ⟨x, U.mem⟩
 
 instance : DistribLattice (OpenNhdsOf x) := fast_instance%
@@ -534,7 +534,7 @@ theorem basis_nhds : (𝓝 x).HasBasis (fun _ : OpenNhdsOf x => True) (↑) :=
     ⟨U, ⟨⟨U.mem, U.isOpen⟩, Subset.rfl⟩⟩
 
 /-- Preimage of an open neighborhood of `f x` under a continuous map `f` as a `LatticeHom`. -/
-def comap (f : C(α, β)) (x : α) : LatticeHom (OpenNhdsOf (f x)) (OpenNhdsOf x) where
+def comap (f : C(X, Y)) (x : X) : LatticeHom (OpenNhdsOf (f x)) (OpenNhdsOf x) where
   toFun U := ⟨Opens.comap f U.toOpens, U.mem⟩
   map_sup' _ _ := rfl
   map_inf' _ _ := rfl

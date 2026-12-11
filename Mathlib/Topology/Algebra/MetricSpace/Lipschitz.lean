@@ -24,9 +24,9 @@ assert_not_exists Module.Basis Ideal
 
 open Filter Set NNReal Metric
 
-variable {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] {K : ℝ≥0}
+variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0}
 
-lemma LipschitzWith.cauchySeq_comp {f : α → β} (hf : LipschitzWith K f) {u : ℕ → α}
+lemma LipschitzWith.cauchySeq_comp {f : X → Y} (hf : LipschitzWith K f) {u : ℕ → X}
     (hu : CauchySeq u) :
     CauchySeq (f ∘ u) := by
   rcases cauchySeq_iff_le_tendsto_0.1 hu with ⟨b, b_nonneg, hb, blim⟩
@@ -36,8 +36,8 @@ lemma LipschitzWith.cauchySeq_comp {f : α → β} (hf : LipschitzWith K f) {u :
   · rw [← mul_zero (K : ℝ)]
     exact blim.const_mul _
 
-lemma LipschitzOnWith.cauchySeq_comp {s : Set α} {f : α → β} (hf : LipschitzOnWith K f s)
-    {u : ℕ → α} (hu : CauchySeq u) (h'u : range u ⊆ s) :
+lemma LipschitzOnWith.cauchySeq_comp {s : Set X} {f : X → Y} (hf : LipschitzOnWith K f s)
+    {u : ℕ → X} (hu : CauchySeq u) (h'u : range u ⊆ s) :
     CauchySeq (f ∘ u) := by
   rcases cauchySeq_iff_le_tendsto_0.1 hu with ⟨b, b_nonneg, hb, blim⟩
   refine cauchySeq_iff_le_tendsto_0.2 ⟨fun n ↦ K * b n, ?_, ?_, ?_⟩
@@ -50,7 +50,7 @@ lemma LipschitzOnWith.cauchySeq_comp {s : Set α} {f : α → β} (hf : Lipschit
     exact blim.const_mul _
 
 /-- If a function is locally Lipschitz around a point, then it is continuous at this point. -/
-theorem continuousAt_of_locally_lipschitz {f : α → β} {x : α} {r : ℝ} (hr : 0 < r) (K : ℝ)
+theorem continuousAt_of_locally_lipschitz {f : X → Y} {x : X} {r : ℝ} (hr : 0 < r) (K : ℝ)
     (h : ∀ y, dist y x < r → dist (f y) (f x) ≤ K * dist y x) : ContinuousAt f x := by
   -- We use `h` to squeeze `dist (f y) (f x)` between `0` and `K * dist y x`
   refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg)
@@ -59,7 +59,7 @@ theorem continuousAt_of_locally_lipschitz {f : α → β} {x : α} {r : ℝ} (hr
   exact Continuous.tendsto' (by fun_prop) x 0 (by simp)
 
 /-- If `f` is locally Lipschitz on a compact set `s`, it is Lipschitz on `s`. -/
-lemma LocallyLipschitzOn.exists_lipschitzOnWith_of_compact {f : α → β} {s : Set α}
+lemma LocallyLipschitzOn.exists_lipschitzOnWith_of_compact {f : X → Y} {s : Set X}
     (hs : IsCompact s) (hf : LocallyLipschitzOn s f) : ∃ K, LipschitzOnWith K f s := by
   /- `f` being locally Lipschitz on `s` means that it is continuous and that it is Lipschitz on a
   ball of some radius `ε x hx` within `s` with Lipschitz bound `K x hx` around every `x ∈ s`. -/

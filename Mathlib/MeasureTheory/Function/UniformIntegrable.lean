@@ -54,8 +54,8 @@ namespace MeasureTheory
 
 open ENNReal Filter Set
 
-variable {α β ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup β]
-  {f g : ι → α → β} {p : ℝ≥0∞}
+variable {α E ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
+  {f g : ι → α → E} {p : ℝ≥0∞}
 
 /--
 Uniform integrability in the measure theory sense.
@@ -66,12 +66,12 @@ restricted to `s` is less than `ε`.
 
 Uniform integrability is also known as uniformly absolutely continuous integrals.
 -/
-def UnifIntegrable (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
+def UnifIntegrable (f : ι → α → E) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
   Tendsto (fun ε ↦ ⨆ (i : ι) (s : Set α) (_ : μ s ≤ ε), eLpNorm (f i) p (μ.restrict s)) (𝓝 0) (𝓝 0)
 
 /-- In probability theory, a family of measurable functions is uniformly integrable if it is
 uniformly integrable in the measure theory sense and is uniformly bounded. -/
-structure UniformIntegrable (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) : Prop where
+structure UniformIntegrable (f : ι → α → E) (p : ℝ≥0∞) (μ : Measure α) : Prop where
   protected unifIntegrable : UnifIntegrable f p μ
   protected iSup_eLpNorm_lt : ⨆ i, eLpNorm (f i) p μ < ∞
 
@@ -213,7 +213,7 @@ theorem unifIntegrable_zero_meas [MeasurableSpace α] :
     UnifIntegrable f p (0 : Measure α) := by
   simp [UnifIntegrable]
 
-theorem tendsto_indicator_ge (f : α → β) (x : α) :
+theorem tendsto_indicator_ge (f : α → E) (x : α) :
     Tendsto (fun M : ℕ => { x | (M : ℝ) ≤ ‖f x‖₊ }.indicator f x) atTop (𝓝 0) := by
   refine tendsto_atTop_of_eventually_const (i₀ := Nat.ceil (‖f x‖₊ : ℝ) + 1) fun n hn => ?_
   rw [Set.indicator_of_notMem]
@@ -224,7 +224,7 @@ theorem tendsto_indicator_ge (f : α → β) (x : α) :
 
 section
 
-variable {f : α → β}
+variable {f : α → E}
 
 /-- This lemma is weaker than `MeasureTheory.MemLp.integral_indicator_norm_ge_nonneg_le`
 as the latter provides `0 ≤ M` and does not require the measurability of `f`. -/
@@ -342,7 +342,7 @@ theorem MemLp.eLpNorm_indicator_norm_ge_pos_le (hf : MemLp f p μ) {ε : ℝ≥0
 
 end
 
-theorem eLpNorm_indicator_le_of_bound {f : α → β} (hp_top : p ≠ ∞) {ε : ℝ≥0∞} (hε : 0 < ε) {M : ℝ}
+theorem eLpNorm_indicator_le_of_bound {f : α → E} (hp_top : p ≠ ∞) {ε : ℝ≥0∞} (hε : 0 < ε) {M : ℝ}
     (hmeas : AEStronglyMeasurable f μ) (hf : ∀ x, ‖f x‖ < M) :
     ∃ δ > 0, ∀ s, NullMeasurableSet s μ → μ s ≤ δ → eLpNorm (s.indicator f) p μ ≤ ε := by
   by_cases! hM : M ≤ 0
@@ -369,7 +369,7 @@ theorem eLpNorm_indicator_le_of_bound {f : α → β} (hp_top : p ≠ ∞) {ε :
 
 section
 
-variable {f : α → β}
+variable {f : α → E}
 
 /-- Auxiliary lemma for `MeasureTheory.MemLp.eLpNorm_indicator_le`. -/
 private theorem MemLp.eLpNorm_indicator_le' (hp_one : 1 ≤ p) (hp_top : p ≠ ∞) (hf : MemLp f p μ)
@@ -425,7 +425,7 @@ theorem MemLp.tendsto_eLpNorm_restrict_zero (hp_one : 1 ≤ p) (hp_top : p ≠ �
     eLpNorm_mono_measure f (μ.restrict_mono_set hst)]
 
 /-- A constant function is uniformly integrable. -/
-theorem unifIntegrable_const {g : α → β} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞) (hg : MemLp g p μ) :
+theorem unifIntegrable_const {g : α → E} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞) (hg : MemLp g p μ) :
     UnifIntegrable (fun _ : ι ↦ g) p μ := by
   rcases isEmpty_or_nonempty ι with _ | _
   · exact unifIntegrable_of_isEmpty
@@ -435,7 +435,7 @@ theorem unifIntegrable_const {g : α → β} (hp_one : 1 ≤ p) (hp_top : p ≠ 
 
 /-- A single function is uniformly integrable. -/
 theorem unifIntegrable_subsingleton [Subsingleton ι] (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
-    {f : ι → α → β} (hf : ∀ i, MemLp (f i) p μ) : UnifIntegrable f p μ := by
+    {f : ι → α → E} (hf : ∀ i, MemLp (f i) p μ) : UnifIntegrable f p μ := by
   rcases isEmpty_or_nonempty ι with _ | ⟨⟨i⟩⟩
   · exact unifIntegrable_of_isEmpty
   rw [UnifIntegrable]
@@ -443,7 +443,7 @@ theorem unifIntegrable_subsingleton [Subsingleton ι] (hp_one : 1 ≤ p) (hp_top
   exact (hf i).tendsto_eLpNorm_restrict_zero hp_one hp_top
 
 /-- A finite sequence of Lp functions is uniformly integrable. -/
-theorem unifIntegrable_finite [Finite ι] (hp_one : 1 ≤ p) (hp_top : p ≠ ∞) {f : ι → α → β}
+theorem unifIntegrable_finite [Finite ι] (hp_one : 1 ≤ p) (hp_top : p ≠ ∞) {f : ι → α → E}
     (hf : ∀ i, MemLp (f i) p μ) : UnifIntegrable f p μ := by
   refine ENNReal.tendsto_nhds_zero.2 fun ε hε ↦ ?_
   have key := fun i ↦ (hf i).tendsto_eLpNorm_restrict_zero hp_one hp_top
@@ -457,7 +457,7 @@ end
 
 /-- A sequence of uniformly integrable functions which converges μ-a.e. converges in Lp. -/
 theorem tendsto_Lp_finite_of_tendsto_ae [IsFiniteMeasure μ] (hp : 1 ≤ p) (hp' : p ≠ ∞)
-    {f : ℕ → α → β} {g : α → β} (hf : ∀ n, AEStronglyMeasurable (f n) μ)
+    {f : ℕ → α → E} {g : α → E} (hf : ∀ n, AEStronglyMeasurable (f n) μ)
     (hg : MemLp g p μ) (hui : UnifIntegrable f p μ)
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) :
     Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0) := by
@@ -518,14 +518,14 @@ theorem tendsto_Lp_finite_of_tendsto_ae [IsFiniteMeasure μ] (hp : 1 ≤ p) (hp'
   (since := "2026-10-12")] alias tendsto_Lp_finite_of_tendsto_ae_of_meas :=
     tendsto_Lp_finite_of_tendsto_ae
 
-variable {f : ℕ → α → β} {g : α → β}
+variable {f : ℕ → α → E} {g : α → E}
 
 theorem unifIntegrable_of_tendsto_Lp_zero (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : ∀ n, MemLp (f n) p μ)
     (hf_tendsto : Tendsto (fun n ↦ eLpNorm (f n) p μ) atTop (𝓝 0)) : UnifIntegrable f p μ := by
   apply unifIntegrable_iff.2 fun ε hε ↦ ?_
   rw [ENNReal.tendsto_atTop_zero] at hf_tendsto
   obtain ⟨N, hN⟩ := hf_tendsto (ε) (by simpa)
-  let F : Fin N → α → β := fun n ↦ f n
+  let F : Fin N → α → E := fun n ↦ f n
   have hF : ∀ n, MemLp (F n) p μ := fun n => hf n
   obtain ⟨δ₁, hδpos₁, hδ₁⟩ := unifIntegrable_iff.1 (unifIntegrable_finite hp hp' hF) ε hε
   refine ⟨δ₁, hδpos₁, fun n s hμs ↦ ?_⟩
@@ -564,7 +564,7 @@ theorem tendstoInMeasure_iff_tendsto_Lp_finite [IsFiniteMeasure μ] (hp : 1 ≤ 
     ⟨tendstoInMeasure_of_tendsto_eLpNorm (lt_of_lt_of_le zero_lt_one hp).ne' h,
       unifIntegrable_of_tendsto_Lp hp hp' hf hg h⟩⟩
 
-theorem unifIntegrable_of (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → β}
+theorem unifIntegrable_of (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → E}
     (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     (h : ∀ ε > 0, ∃ C : ℝ≥0, ∀ i, eLpNorm ({ x | C ≤ ‖f i x‖₊ }.indicator (f i)) p μ ≤ ε) :
     UnifIntegrable f p μ := by
@@ -628,7 +628,7 @@ theorem unifIntegrable_of (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → β
 
 @[deprecated "This lemma is superseded by `unifIntegrable_of` which do not require `C` to be
 positive." (since := "2026-09-14")]
-theorem unifIntegrable_of' (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → β}
+theorem unifIntegrable_of' (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → E}
     (hf : ∀ i, StronglyMeasurable (f i))
     (h : ∀ ε > 0, ∃ C : ℝ≥0, 0 < C ∧
       ∀ i, eLpNorm ({ x | C ≤ ‖f i x‖₊ }.indicator (f i)) p μ ≤ ε) :
@@ -640,9 +640,9 @@ theorem unifIntegrable_of' (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → �
 /-- If `fn` is `UnifIntegrable`, then the family of limits in probability of sequences of `fn` is
 `UnifIntegrable`. -/
 lemma UnifIntegrable.unifIntegrable_of_tendstoInMeasure {κ : Type*} (u : Filter κ) [NeBot u]
-    [IsCountablyGenerated u] {fn : ι → α → β} (hUI : UnifIntegrable fn p μ)
+    [IsCountablyGenerated u] {fn : ι → α → E} (hUI : UnifIntegrable fn p μ)
     (hfn : ∀ i, AEStronglyMeasurable (fn i) μ) :
-    UnifIntegrable (fun (f : {g : α → β | ∃ ni : κ → ι,
+    UnifIntegrable (fun (f : {g : α → E | ∃ ni : κ → ι,
       TendstoInMeasure μ (fn ∘ ni) u g}) ↦ f.val) p μ := by
   refine unifIntegrable_iff'.2 fun ε hε ↦ ?_
   obtain ⟨δ, hδ, hδ'⟩ := (unifIntegrable_iff.1 hUI) ε hε
@@ -658,9 +658,9 @@ lemma UnifIntegrable.unifIntegrable_of_tendstoInMeasure {κ : Type*} (u : Filter
 /-- If `fn` is `UnifIntegrable`, then the family of a.e. limits of sequences of `fn` is
 `UnifIntegrable`. -/
 lemma UnifIntegrable.unifIntegrable_of_ae_tendsto {κ : Type*} (u : Filter κ) [NeBot u]
-    [IsCountablyGenerated u] {fn : ι → α → β} (hUI : UnifIntegrable fn p μ)
+    [IsCountablyGenerated u] {fn : ι → α → E} (hUI : UnifIntegrable fn p μ)
     (hfn : ∀ i, AEStronglyMeasurable (fn i) μ) :
-    UnifIntegrable (fun (f : {g : α → β | ∃ ni : κ → ι,
+    UnifIntegrable (fun (f : {g : α → E | ∃ ni : κ → ι,
       ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ fn (ni n) x) u (𝓝 (g x))}) ↦ f.val) p μ := by
   refine unifIntegrable_iff'.2 fun ε hε ↦ ?_
   obtain ⟨δ, hδ, hδ'⟩ := (unifIntegrable_iff.1 hUI) ε hε
@@ -686,17 +686,17 @@ In this section, we will develop some API for `UniformIntegrable` and prove that
 `UniformIntegrable` is equivalent to this definition of uniform integrability.
 -/
 
-variable {p : ℝ≥0∞} {f : ι → α → β}
+variable {p : ℝ≥0∞} {f : ι → α → E}
 
 theorem uniformIntegrable_zero_meas [MeasurableSpace α] : UniformIntegrable f p (0 : Measure α) :=
   ⟨unifIntegrable_zero_meas, by simp⟩
 
-theorem UniformIntegrable.ae_eq {g : ι → α → β} (hf : UniformIntegrable f p μ)
+theorem UniformIntegrable.ae_eq {g : ι → α → E} (hf : UniformIntegrable f p μ)
     (hfg : ∀ n, f n =ᵐ[μ] g n) : UniformIntegrable g p μ :=
   ⟨(unifIntegrable_congr_ae hfg).1 hf.unifIntegrable,
     hf.iSup_eLpNorm_lt.trans_eq' (iSup_congr fun i ↦ eLpNorm_congr_ae (hfg i))⟩
 
-theorem uniformIntegrable_congr_ae {g : ι → α → β} (hfg : ∀ n, f n =ᵐ[μ] g n) :
+theorem uniformIntegrable_congr_ae {g : ι → α → E} (hfg : ∀ n, f n =ᵐ[μ] g n) :
     UniformIntegrable f p μ ↔ UniformIntegrable g p μ :=
   ⟨fun h => h.ae_eq hfg, fun h => h.ae_eq fun i => (hfg i).symm⟩
 
@@ -719,7 +719,7 @@ theorem uniformIntegrable_subsingleton [Subsingleton ι] (hp_one : 1 ≤ p) (hp_
   uniformIntegrable_finite hp_one hp_top hf
 
 /-- A constant sequence of functions is uniformly integrable in the probability sense. -/
-theorem uniformIntegrable_const {g : α → β} (hp : 1 ≤ p) (hp' : p ≠ ∞) (hg : MemLp g p μ) :
+theorem uniformIntegrable_const {g : α → E} (hp : 1 ≤ p) (hp' : p ≠ ∞) (hg : MemLp g p μ) :
     UniformIntegrable (fun _ : ι ↦ g) p μ := by
   rcases isEmpty_or_nonempty ι
   · simp
@@ -858,8 +858,8 @@ theorem uniformIntegrable_average_real (hp : 1 ≤ p) {f : ℕ → α → ℝ} (
 /-- If `fn` is `UniformIntegrable`, then the family of limits in probability of sequences of `fn` is
 `UniformIntegrable`. -/
 lemma UniformIntegrable.uniformIntegrable_of_tendstoInMeasure {κ : Type*} (u : Filter κ) [NeBot u]
-    [IsCountablyGenerated u] {fn : ι → α → β} (hUI : UniformIntegrable fn p μ) :
-    UniformIntegrable (fun (f : {g : α → β | ∃ ni : κ → ι,
+    [IsCountablyGenerated u] {fn : ι → α → E} (hUI : UniformIntegrable fn p μ) :
+    UniformIntegrable (fun (f : {g : α → E | ∃ ni : κ → ι,
       TendstoInMeasure μ (fn ∘ ni) u g}) ↦ f.val) p μ := by
   refine ⟨hUI.unifIntegrable.unifIntegrable_of_tendstoInMeasure u
     (fun i ↦ hUI.aestronglyMeasurable i), ?_⟩
@@ -871,7 +871,7 @@ lemma UniformIntegrable.uniformIntegrable_of_tendstoInMeasure {κ : Type*} (u : 
 /-- Suppose `f` is a sequence of functions that converges in measure to `g`. If `f` is
 `UniformIntegrable`, then `g` is in `Lp`. -/
 lemma UniformIntegrable.memLp_of_tendstoInMeasure {κ : Type*} {u : Filter κ} [NeBot u]
-    [IsCountablyGenerated u] {f : κ → α → β} {g : α → β}
+    [IsCountablyGenerated u] {f : κ → α → E} {g : α → E}
     (hUI : UniformIntegrable f p μ) (htends : TendstoInMeasure μ f u g) (hp : p ≠ 0) :
     MemLp g p μ := by
   simpa using (hUI.uniformIntegrable_of_tendstoInMeasure u).memLp hp ⟨g, ⟨fun n => n, htends⟩⟩
@@ -879,7 +879,7 @@ lemma UniformIntegrable.memLp_of_tendstoInMeasure {κ : Type*} {u : Filter κ} [
 /-- Suppose `f` is a sequence of functions that converges in measure to `g`. If `f` is
 `UniformIntegrable`, then `g` is integrable. -/
 lemma UniformIntegrable.integrable_of_tendstoInMeasure {κ : Type*} {u : Filter κ} [NeBot u]
-    [IsCountablyGenerated u] {f : κ → α → β} {g : α → β}
+    [IsCountablyGenerated u] {f : κ → α → E} {g : α → E}
     (hUI : UniformIntegrable f 1 μ) (htends : TendstoInMeasure μ f u g) :
     Integrable g μ :=
   memLp_one_iff_integrable.mp (hUI.memLp_of_tendstoInMeasure htends one_ne_zero)
@@ -887,9 +887,9 @@ lemma UniformIntegrable.integrable_of_tendstoInMeasure {κ : Type*} {u : Filter 
 /-- If `fn` is `UniformIntegrable`, then the family of a.e. limits of sequences of `fn` is
 `UniformIntegrable`. -/
 lemma UniformIntegrable.uniformIntegrable_of_ae_tendsto {κ : Type*} (u : Filter κ) [NeBot u]
-    [IsCountablyGenerated u] {fn : ι → α → β}
+    [IsCountablyGenerated u] {fn : ι → α → E}
     (hUI : UniformIntegrable fn p μ) :
-    UniformIntegrable (fun (f : {g : α → β | ∃ ni : κ → ι,
+    UniformIntegrable (fun (f : {g : α → E | ∃ ni : κ → ι,
       ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ fn (ni n) x) u (𝓝 (g x))}) ↦ f.val) p μ := by
   refine ⟨hUI.unifIntegrable.unifIntegrable_of_ae_tendsto u hUI.aestronglyMeasurable, ?_⟩
   refine hUI.iSup_eLpNorm_lt.trans_le' (iSup_le fun ⟨f, s, hs⟩ ↦ ?_)
@@ -901,7 +901,7 @@ lemma UniformIntegrable.uniformIntegrable_of_ae_tendsto {κ : Type*} (u : Filter
 /-- Suppose `f` is a sequence of functions that converges a.e. to `g`. If `f` is
 `UniformIntegrable`, then `g` is in `Lp`. -/
 lemma UniformIntegrable.memLp_of_ae_tendsto {κ : Type*} {u : Filter κ} [NeBot u]
-    [IsCountablyGenerated u] {f : κ → α → β} {g : α → β} (hUI : UniformIntegrable f p μ)
+    [IsCountablyGenerated u] {f : κ → α → E} {g : α → E} (hUI : UniformIntegrable f p μ)
     (htends : ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ f n x) u (𝓝 (g x))) (hp : p ≠ 0) :
     MemLp g p μ := by
   simpa using (hUI.uniformIntegrable_of_ae_tendsto u).memLp hp ⟨g, ⟨fun n => n, htends⟩⟩
@@ -909,7 +909,7 @@ lemma UniformIntegrable.memLp_of_ae_tendsto {κ : Type*} {u : Filter κ} [NeBot 
 /-- Suppose `f` is a sequence of functions that converges a.e. to `g`. If `f` is
 `UniformIntegrable`, then `g` is integrable. -/
 lemma UniformIntegrable.integrable_of_ae_tendsto {κ : Type*} {u : Filter κ} [NeBot u]
-    [IsCountablyGenerated u] {f : κ → α → β} {g : α → β} (hUI : UniformIntegrable f 1 μ)
+    [IsCountablyGenerated u] {f : κ → α → E} {g : α → E} (hUI : UniformIntegrable f 1 μ)
     (htends : ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ f n x) u (𝓝 (g x))) :
     Integrable g μ :=
   memLp_one_iff_integrable.mp (hUI.memLp_of_ae_tendsto htends one_ne_zero)

@@ -221,7 +221,7 @@ itself Haar. -/]
 theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
-  obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
+  obtain ⟨K⟩ := PositiveCompacts.nonempty' (X := G)
   let K' : PositiveCompacts (G ⧸ Γ) :=
     K.map π QuotientGroup.continuous_mk QuotientGroup.isOpenMap_coe
   have : IsMulLeftInvariant μ :=

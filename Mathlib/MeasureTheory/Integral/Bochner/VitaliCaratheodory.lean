@@ -10,8 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Vitali-Carathéodory theorem
 
-Vitali-Carathéodory theorem asserts the following. Consider an integrable function `f : α → ℝ` on
-a space with a regular measure. Then there exists a function `g : α → EReal` such that `f x < g x`
+Vitali-Carathéodory theorem asserts the following. Consider an integrable function `f : X → ℝ` on
+a space with a regular measure. Then there exists a function `g : X → EReal` such that `f x < g x`
 everywhere, `g` is lower semicontinuous, and the integral of `g` is arbitrarily close to that of
 `f`. This theorem is proved in this file, as `exists_lt_lower_semicontinuous_integral_lt`.
 
@@ -73,7 +73,7 @@ open scoped ENNReal NNReal
 
 open MeasureTheory MeasureTheory.Measure
 
-variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] (μ : Measure α)
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X)
   [WeaklyRegular μ]
 
 namespace MeasureTheory
@@ -86,13 +86,13 @@ local infixr:25 " →ₛ " => SimpleFunc
 function `g ≥ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem SimpleFunc.exists_le_lowerSemicontinuous_lintegral_ge (f : α →ₛ ℝ≥0) {ε : ℝ≥0∞}
+theorem SimpleFunc.exists_le_lowerSemicontinuous_lintegral_ge (f : X →ₛ ℝ≥0) {ε : ℝ≥0∞}
     (ε0 : ε ≠ 0) :
-    ∃ g : α → ℝ≥0, (∀ x, f x ≤ g x) ∧ LowerSemicontinuous g ∧
+    ∃ g : X → ℝ≥0, (∀ x, f x ≤ g x) ∧ LowerSemicontinuous g ∧
       (∫⁻ x, g x ∂μ) ≤ (∫⁻ x, f x ∂μ) + ε := by
   induction f using MeasureTheory.SimpleFunc.induction generalizing ε with
   | @const c s hs =>
-    let f := SimpleFunc.piecewise s hs (SimpleFunc.const α c) (SimpleFunc.const α 0)
+    let f := SimpleFunc.piecewise s hs (SimpleFunc.const X c) (SimpleFunc.const X 0)
     by_cases h : ∫⁻ x, f x ∂μ = ⊤
     · refine
         ⟨fun _ => c, fun x => ?_, lowerSemicontinuous_const, by
@@ -152,14 +152,14 @@ open SimpleFunc in
 function `g ≥ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_le_lowerSemicontinuous_lintegral_ge (f : α → ℝ≥0∞) (hf : Measurable f) {ε : ℝ≥0∞}
+theorem exists_le_lowerSemicontinuous_lintegral_ge (f : X → ℝ≥0∞) (hf : Measurable f) {ε : ℝ≥0∞}
     (εpos : ε ≠ 0) :
-    ∃ g : α → ℝ≥0∞,
+    ∃ g : X → ℝ≥0∞,
       (∀ x, f x ≤ g x) ∧ LowerSemicontinuous g ∧ (∫⁻ x, g x ∂μ) ≤ (∫⁻ x, f x ∂μ) + ε := by
   rcases ENNReal.exists_pos_sum_of_countable' εpos ℕ with ⟨δ, δpos, hδ⟩
   have :
     ∀ n,
-      ∃ g : α → ℝ≥0,
+      ∃ g : X → ℝ≥0,
         (∀ x, eapproxDiff f n x ≤ g x) ∧
           LowerSemicontinuous g ∧
             (∫⁻ x, g x ∂μ) ≤ (∫⁻ x, eapproxDiff f n x ∂μ) + δ n :=
@@ -179,7 +179,7 @@ theorem exists_le_lowerSemicontinuous_lintegral_ge (f : α → ℝ≥0∞) (hf :
         rw [lintegral_tsum fun n => (gcont n).measurable.coe_nnreal_ennreal.aemeasurable]
       _ ≤ ∑' n, ((∫⁻ x, eapproxDiff f n x ∂μ) + δ n) := tsum_le_tsum hg
       _ = ∑' n, ∫⁻ x, eapproxDiff f n x ∂μ + ∑' n, δ n := tsum_add
-      _ ≤ (∫⁻ x : α, f x ∂μ) + ε := by
+      _ ≤ (∫⁻ x : X, f x ∂μ) + ε := by
         gcongr
         rw [← lintegral_tsum]
         · simp_rw [tsum_eapproxDiff f hf, le_refl]
@@ -189,9 +189,9 @@ theorem exists_le_lowerSemicontinuous_lintegral_ge (f : α → ℝ≥0∞) (hf :
 lower semicontinuous function `g > f` with integral arbitrarily close to that of `f`.
 Formulation in terms of `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_lt_lowerSemicontinuous_lintegral_ge [SigmaFinite μ] (f : α → ℝ≥0)
+theorem exists_lt_lowerSemicontinuous_lintegral_ge [SigmaFinite μ] (f : X → ℝ≥0)
     (fmeas : Measurable f) {ε : ℝ≥0∞} (ε0 : ε ≠ 0) :
-    ∃ g : α → ℝ≥0∞,
+    ∃ g : X → ℝ≥0∞,
       (∀ x, (f x : ℝ≥0∞) < g x) ∧ LowerSemicontinuous g ∧ (∫⁻ x, g x ∂μ) ≤ (∫⁻ x, f x ∂μ) + ε := by
   have : ε / 2 ≠ 0 := (ENNReal.half_pos ε0).ne'
   rcases exists_pos_lintegral_lt_of_sigmaFinite μ this with ⟨w, wpos, wmeas, wint⟩
@@ -205,19 +205,19 @@ theorem exists_lt_lowerSemicontinuous_lintegral_ge [SigmaFinite μ] (f : α → 
         simpa only [← ENNReal.coe_lt_coe, add_zero] using add_lt_add_right (wpos x) (f x)
       _ ≤ g x := le_g x
   · calc
-      (∫⁻ x : α, g x ∂μ) ≤ (∫⁻ x : α, f x + w x ∂μ) + ε / 2 := gint
-      _ = ((∫⁻ x : α, f x ∂μ) + ∫⁻ x : α, w x ∂μ) + ε / 2 := by
+      (∫⁻ x : X, g x ∂μ) ≤ (∫⁻ x : X, f x + w x ∂μ) + ε / 2 := gint
+      _ = ((∫⁻ x : X, f x ∂μ) + ∫⁻ x : X, w x ∂μ) + ε / 2 := by
         rw [lintegral_add_right _ wmeas.coe_nnreal_ennreal]
-      _ ≤ (∫⁻ x : α, f x ∂μ) + ε / 2 + ε / 2 := by grw [wint]
-      _ = (∫⁻ x : α, f x ∂μ) + ε := by rw [add_assoc, ENNReal.add_halves]
+      _ ≤ (∫⁻ x : X, f x ∂μ) + ε / 2 + ε / 2 := by grw [wint]
+      _ = (∫⁻ x : X, f x ∂μ) + ε := by rw [add_assoc, ENNReal.add_halves]
 
 /-- Given an almost everywhere measurable function `f` with values in `ℝ≥0` in a sigma-finite space,
 there exists a lower semicontinuous function `g > f` with integral arbitrarily close to that of `f`.
 Formulation in terms of `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_lt_lowerSemicontinuous_lintegral_ge_of_aemeasurable [SigmaFinite μ] (f : α → ℝ≥0)
+theorem exists_lt_lowerSemicontinuous_lintegral_ge_of_aemeasurable [SigmaFinite μ] (f : X → ℝ≥0)
     (fmeas : AEMeasurable f μ) {ε : ℝ≥0∞} (ε0 : ε ≠ 0) :
-    ∃ g : α → ℝ≥0∞,
+    ∃ g : X → ℝ≥0∞,
       (∀ x, (f x : ℝ≥0∞) < g x) ∧ LowerSemicontinuous g ∧ (∫⁻ x, g x ∂μ) ≤ (∫⁻ x, f x ∂μ) + ε := by
   have : ε / 2 ≠ 0 := (ENNReal.half_pos ε0).ne'
   rcases exists_lt_lowerSemicontinuous_lintegral_ge μ (fmeas.mk f) fmeas.measurable_mk this with
@@ -252,9 +252,9 @@ variable {μ}
 lower semicontinuous function `g > f` with integral arbitrarily close to that of `f`.
 Formulation in terms of `integral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : α → ℝ≥0)
+theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : X → ℝ≥0)
     (fint : Integrable (fun x => (f x : ℝ)) μ) {ε : ℝ} (εpos : 0 < ε) :
-    ∃ g : α → ℝ≥0∞,
+    ∃ g : X → ℝ≥0∞,
       (∀ x, (f x : ℝ≥0∞) < g x) ∧
       LowerSemicontinuous g ∧
       (∀ᵐ x ∂μ, g x < ⊤) ∧
@@ -264,14 +264,14 @@ theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : �
     simp only [Real.toNNReal_coe]
   lift ε to ℝ≥0 using εpos.le
   obtain ⟨δ, δpos, hδε⟩ : ∃ δ : ℝ≥0, 0 < δ ∧ δ < ε := exists_between εpos
-  have int_f_ne_top : (∫⁻ a : α, f a ∂μ) ≠ ∞ :=
+  have int_f_ne_top : (∫⁻ a : X, f a ∂μ) ≠ ∞ :=
     (hasFiniteIntegral_iff_ofNNReal.1 fint.hasFiniteIntegral).ne
   rcases exists_lt_lowerSemicontinuous_lintegral_ge_of_aemeasurable μ f fmeas
       (ENNReal.coe_ne_zero.2 δpos.ne') with
     ⟨g, f_lt_g, gcont, gint⟩
-  have gint_ne : (∫⁻ x : α, g x ∂μ) ≠ ∞ := ne_top_of_le_ne_top (by simpa) gint
-  have g_lt_top : ∀ᵐ x : α ∂μ, g x < ∞ := ae_lt_top gcont.measurable gint_ne
-  have Ig : (∫⁻ a : α, ENNReal.ofReal (g a).toReal ∂μ) = ∫⁻ a : α, g a ∂μ := by
+  have gint_ne : (∫⁻ x : X, g x ∂μ) ≠ ∞ := ne_top_of_le_ne_top (by simpa) gint
+  have g_lt_top : ∀ᵐ x : X ∂μ, g x < ∞ := ae_lt_top gcont.measurable gint_ne
+  have Ig : (∫⁻ a : X, ENNReal.ofReal (g a).toReal ∂μ) = ∫⁻ a : X, g a ∂μ := by
     apply lintegral_congr_ae
     filter_upwards [g_lt_top] with _ hx
     simp only [hx.ne, ENNReal.ofReal_toReal, Ne, not_false_iff]
@@ -281,15 +281,15 @@ theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : �
     convert gint_ne.lt_top using 1
   · rw [integral_eq_lintegral_of_nonneg_ae, integral_eq_lintegral_of_nonneg_ae]
     · calc
-        ENNReal.toReal (∫⁻ a : α, ENNReal.ofReal (g a).toReal ∂μ) =
-            ENNReal.toReal (∫⁻ a : α, g a ∂μ) := by congr 1
-        _ ≤ ENNReal.toReal ((∫⁻ a : α, f a ∂μ) + δ) := by
+        ENNReal.toReal (∫⁻ a : X, ENNReal.ofReal (g a).toReal ∂μ) =
+            ENNReal.toReal (∫⁻ a : X, g a ∂μ) := by congr 1
+        _ ≤ ENNReal.toReal ((∫⁻ a : X, f a ∂μ) + δ) := by
           apply ENNReal.toReal_mono _ gint
           simpa using int_f_ne_top
-        _ = ENNReal.toReal (∫⁻ a : α, f a ∂μ) + δ := by
+        _ = ENNReal.toReal (∫⁻ a : X, f a ∂μ) + δ := by
           rw [ENNReal.toReal_add int_f_ne_top ENNReal.coe_ne_top, ENNReal.coe_toReal]
-        _ < ENNReal.toReal (∫⁻ a : α, f a ∂μ) + ε := by gcongr
-        _ = (∫⁻ a : α, ENNReal.ofReal ↑(f a) ∂μ).toReal + ε := by simp
+        _ < ENNReal.toReal (∫⁻ a : X, f a ∂μ) + ε := by gcongr
+        _ = (∫⁻ a : X, ENNReal.ofReal ↑(f a) ∂μ).toReal + ε := by simp
     · apply Filter.Eventually.of_forall fun x => _; simp
     · exact fmeas.coe_nnreal_real.aestronglyMeasurable
     · apply Filter.Eventually.of_forall fun x => _; simp
@@ -301,9 +301,9 @@ theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : �
 function `g ≤ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem SimpleFunc.exists_upperSemicontinuous_le_lintegral_le (f : α →ₛ ℝ≥0)
+theorem SimpleFunc.exists_upperSemicontinuous_le_lintegral_le (f : X →ₛ ℝ≥0)
     (int_f : (∫⁻ x, f x ∂μ) ≠ ∞) {ε : ℝ≥0∞} (ε0 : ε ≠ 0) :
-    ∃ g : α → ℝ≥0, (∀ x, g x ≤ f x) ∧ UpperSemicontinuous g ∧
+    ∃ g : X → ℝ≥0, (∀ x, g x ≤ f x) ∧ UpperSemicontinuous g ∧
       (∫⁻ x, f x ∂μ) ≤ (∫⁻ x, g x ∂μ) + ε := by
   induction f using MeasureTheory.SimpleFunc.induction generalizing ε with
   | @const c s hs =>
@@ -331,7 +331,7 @@ theorem SimpleFunc.exists_upperSemicontinuous_le_lintegral_le (f : α →ₛ ℝ
           rw [ENNReal.mul_div_cancel _ ENNReal.coe_ne_top]
           simpa using hc
   | @add f₁ f₂ _ h₁ h₂ =>
-    have A : ((∫⁻ x : α, f₁ x ∂μ) + ∫⁻ x : α, f₂ x ∂μ) ≠ ⊤ := by
+    have A : ((∫⁻ x : X, f₁ x ∂μ) + ∫⁻ x : X, f₂ x ∂μ) ≠ ⊤ := by
       rwa [← lintegral_add_left f₁.measurable.coe_nnreal_ennreal]
     rcases h₁ (ENNReal.add_ne_top.1 A).1 (ENNReal.half_pos ε0).ne' with
       ⟨g₁, f₁_le_g₁, g₁cont, g₁int⟩
@@ -350,12 +350,12 @@ theorem SimpleFunc.exists_upperSemicontinuous_le_lintegral_le (f : α →ₛ ℝ
 function `g ≤ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `lintegral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_upperSemicontinuous_le_lintegral_le (f : α → ℝ≥0) (int_f : (∫⁻ x, f x ∂μ) ≠ ∞)
+theorem exists_upperSemicontinuous_le_lintegral_le (f : X → ℝ≥0) (int_f : (∫⁻ x, f x ∂μ) ≠ ∞)
     {ε : ℝ≥0∞} (ε0 : ε ≠ 0) :
-    ∃ g : α → ℝ≥0, (∀ x, g x ≤ f x) ∧ UpperSemicontinuous g ∧
+    ∃ g : X → ℝ≥0, (∀ x, g x ≤ f x) ∧ UpperSemicontinuous g ∧
       (∫⁻ x, f x ∂μ) ≤ (∫⁻ x, g x ∂μ) + ε := by
   obtain ⟨fs, fs_le_f, int_fs⟩ :
-    ∃ fs : α →ₛ ℝ≥0, (∀ x, fs x ≤ f x) ∧ (∫⁻ x, f x ∂μ) ≤ (∫⁻ x, fs x ∂μ) + ε / 2 := by
+    ∃ fs : X →ₛ ℝ≥0, (∀ x, fs x ≤ f x) ∧ (∫⁻ x, f x ∂μ) ≤ (∫⁻ x, fs x ∂μ) + ε / 2 := by
     have := ENNReal.lt_add_right int_f (ENNReal.half_pos ε0).ne'
     conv_rhs at this => rw [lintegral_eq_nnreal (fun x => (f x : ℝ≥0∞)) μ]
     rw [ENNReal.biSup_add'] at this <;> [skip; exact ⟨0, fun x => by simp⟩]
@@ -369,7 +369,7 @@ theorem exists_upperSemicontinuous_le_lintegral_le (f : α → ℝ≥0) (int_f :
     refine ne_top_of_le_ne_top int_f (lintegral_mono fun x => ?_)
     simpa only [ENNReal.coe_le_coe] using fs_le_f x
   obtain ⟨g, g_le_fs, gcont, gint⟩ :
-    ∃ g : α → ℝ≥0,
+    ∃ g : X → ℝ≥0,
       (∀ x, g x ≤ fs x) ∧ UpperSemicontinuous g ∧ (∫⁻ x, fs x ∂μ) ≤ (∫⁻ x, g x ∂μ) + ε / 2 :=
     fs.exists_upperSemicontinuous_le_lintegral_le int_fs_lt_top (ENNReal.half_pos ε0).ne'
   refine ⟨g, fun x => (g_le_fs x).trans (fs_le_f x), gcont, ?_⟩
@@ -382,9 +382,9 @@ theorem exists_upperSemicontinuous_le_lintegral_le (f : α → ℝ≥0) (int_f :
 function `g ≤ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `integral`.
 Auxiliary lemma for Vitali-Carathéodory theorem `exists_lt_lower_semicontinuous_integral_lt`. -/
-theorem exists_upperSemicontinuous_le_integral_le (f : α → ℝ≥0)
+theorem exists_upperSemicontinuous_le_integral_le (f : X → ℝ≥0)
     (fint : Integrable (fun x => (f x : ℝ)) μ) {ε : ℝ} (εpos : 0 < ε) :
-    ∃ g : α → ℝ≥0,
+    ∃ g : X → ℝ≥0,
       (∀ x, g x ≤ f x) ∧
       UpperSemicontinuous g ∧
       Integrable (fun x => (g x : ℝ)) μ ∧ (∫ x, (f x : ℝ) ∂μ) - ε ≤ ∫ x, ↑(g x) ∂μ := by
@@ -415,24 +415,24 @@ theorem exists_upperSemicontinuous_le_integral_le (f : α → ℝ≥0)
 /-- **Vitali-Carathéodory Theorem**: given an integrable real function `f`, there exists an
 integrable function `g > f` which is lower semicontinuous, with integral arbitrarily close
 to that of `f`. This function has to be `EReal`-valued in general. -/
-theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : α → ℝ) (hf : Integrable f μ)
+theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : X → ℝ) (hf : Integrable f μ)
     {ε : ℝ} (εpos : 0 < ε) :
-    ∃ g : α → EReal,
+    ∃ g : X → EReal,
       (∀ x, (f x : EReal) < g x) ∧
       LowerSemicontinuous g ∧
       Integrable (fun x => EReal.toReal (g x)) μ ∧
       (∀ᵐ x ∂μ, g x < ⊤) ∧ (∫ x, EReal.toReal (g x) ∂μ) < (∫ x, f x ∂μ) + ε := by
   let δ : ℝ≥0 := .mk (ε / 2) (half_pos εpos).le
   have δpos : 0 < δ := half_pos εpos
-  let fp : α → ℝ≥0 := fun x => Real.toNNReal (f x)
+  let fp : X → ℝ≥0 := fun x => Real.toNNReal (f x)
   have int_fp : Integrable (fun x => (fp x : ℝ)) μ := hf.real_toNNReal
   rcases exists_lt_lowerSemicontinuous_integral_gt_nnreal fp int_fp δpos with
     ⟨gp, fp_lt_gp, gpcont, gp_lt_top, gp_integrable, gpint⟩
-  let fm : α → ℝ≥0 := fun x => Real.toNNReal (-f x)
+  let fm : X → ℝ≥0 := fun x => Real.toNNReal (-f x)
   have int_fm : Integrable (fun x => (fm x : ℝ)) μ := hf.neg.real_toNNReal
   rcases exists_upperSemicontinuous_le_integral_le fm int_fm δpos with
     ⟨gm, gm_le_fm, gmcont, gm_integrable, gmint⟩
-  let g : α → EReal := fun x => (gp x : EReal) - gm x
+  let g : X → EReal := fun x => (gp x : EReal) - gm x
   have ae_g : ∀ᵐ x ∂μ, (g x).toReal = (gp x : EReal).toReal - (gm x : EReal).toReal := by
     filter_upwards [gp_lt_top] with _ hx
     rw [EReal.toReal_sub] <;> simp [hx.ne]
@@ -443,24 +443,24 @@ theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : α → �
     convert! gp_integrable.sub gm_integrable
     simp
   case intlt =>
-    show (∫ x : α, (g x).toReal ∂μ) < (∫ x : α, f x ∂μ) + ε
+    show (∫ x : X, (g x).toReal ∂μ) < (∫ x : X, f x ∂μ) + ε
     exact
       calc
-        (∫ x : α, (g x).toReal ∂μ) = ∫ x : α, EReal.toReal (gp x) - EReal.toReal (gm x) ∂μ :=
+        (∫ x : X, (g x).toReal ∂μ) = ∫ x : X, EReal.toReal (gp x) - EReal.toReal (gm x) ∂μ :=
           integral_congr_ae ae_g
-        _ = (∫ x : α, EReal.toReal (gp x) ∂μ) - ∫ x : α, ↑(gm x) ∂μ := by
+        _ = (∫ x : X, EReal.toReal (gp x) ∂μ) - ∫ x : X, ↑(gm x) ∂μ := by
           simp only [EReal.toReal_coe_ennreal, ENNReal.coe_toReal]
           exact integral_sub gp_integrable gm_integrable
-        _ < (∫ x : α, ↑(fp x) ∂μ) + ↑δ - ∫ x : α, ↑(gm x) ∂μ := by
+        _ < (∫ x : X, ↑(fp x) ∂μ) + ↑δ - ∫ x : X, ↑(gm x) ∂μ := by
           apply sub_lt_sub_right
           convert! gpint
           simp only [EReal.toReal_coe_ennreal]
-        _ ≤ (∫ x : α, ↑(fp x) ∂μ) + ↑δ - ((∫ x : α, ↑(fm x) ∂μ) - δ) := sub_le_sub_left gmint _
-        _ = (∫ x : α, f x ∂μ) + 2 * δ := by
+        _ ≤ (∫ x : X, ↑(fp x) ∂μ) + ↑δ - ((∫ x : X, ↑(fm x) ∂μ) - δ) := sub_le_sub_left gmint _
+        _ = (∫ x : X, f x ∂μ) + 2 * δ := by
           simp_rw [integral_eq_integral_pos_part_sub_integral_neg_part hf]; ring
-        _ = (∫ x : α, f x ∂μ) + ε := by congr 1; simp [field, δ]
+        _ = (∫ x : X, f x ∂μ) + ε := by congr 1; simp [field, δ]
   case aelt =>
-    show ∀ᵐ x : α ∂μ, g x < ⊤
+    show ∀ᵐ x : X ∂μ, g x < ⊤
     filter_upwards [gp_lt_top] with ?_ hx
     simp only [g, sub_eq_add_neg, Ne, (EReal.add_lt_top _ _).ne, lt_top_iff_ne_top,
       lt_top_iff_ne_top.1 hx, EReal.coe_ennreal_eq_top_iff, not_false_iff, EReal.neg_eq_top_iff,
@@ -492,9 +492,9 @@ theorem exists_lt_lowerSemicontinuous_integral_lt [SigmaFinite μ] (f : α → �
 /-- **Vitali-Carathéodory Theorem**: given an integrable real function `f`, there exists an
 integrable function `g < f` which is upper semicontinuous, with integral arbitrarily close to that
 of `f`. This function has to be `EReal`-valued in general. -/
-theorem exists_upperSemicontinuous_lt_integral_gt [SigmaFinite μ] (f : α → ℝ) (hf : Integrable f μ)
+theorem exists_upperSemicontinuous_lt_integral_gt [SigmaFinite μ] (f : X → ℝ) (hf : Integrable f μ)
     {ε : ℝ} (εpos : 0 < ε) :
-    ∃ g : α → EReal,
+    ∃ g : X → EReal,
       (∀ x, (g x : EReal) < f x) ∧
       UpperSemicontinuous g ∧
       Integrable (fun x => EReal.toReal (g x)) μ ∧

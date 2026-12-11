@@ -38,7 +38,7 @@ and analogous statements for the min and max predicates.
 
 universe u v w x
 
-variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type x} [TopologicalSpace α]
+variable {X : Type u} {β : Type v} {γ : Type w} {Y : Type x} [TopologicalSpace X]
 
 open Set Filter
 
@@ -46,7 +46,7 @@ open scoped Topology
 
 section Preorder
 
-variable [Preorder β] [Preorder γ] (f : α → β) (s : Set α) (a : α)
+variable [Preorder β] [Preorder γ] (f : X → β) (s : Set X) (a : X)
 
 /-- `IsLocalMinOn f s a` means that `f a ≤ f x` for all `x ∈ s` in some neighborhood of `a`. -/
 @[to_dual
@@ -93,14 +93,14 @@ theorem IsLocalExtr.isLocalExtrOn (h : IsLocalExtr f a) (s) : IsLocalExtrOn f s 
 @[deprecated (since := "2026-07-17")] alias IsLocalExtr.on := IsLocalExtr.isLocalExtrOn
 
 @[to_dual]
-theorem IsLocalMinOn.mono {t : Set α} (hf : IsLocalMinOn f t a) (h : s ⊆ t) :
+theorem IsLocalMinOn.mono {t : Set X} (hf : IsLocalMinOn f t a) (h : s ⊆ t) :
     IsLocalMinOn f s a :=
   hf.filter_mono <| nhdsWithin_mono a h
 
 @[deprecated (since := "2026-07-17")] alias IsLocalMinOn.on_subset := IsLocalMinOn.mono
 @[deprecated (since := "2026-07-17")] alias IsLocalMaxOn.on_subset := IsLocalMaxOn.mono
 
-theorem IsLocalExtrOn.mono {t : Set α} (hf : IsLocalExtrOn f t a) (h : s ⊆ t) :
+theorem IsLocalExtrOn.mono {t : Set X} (hf : IsLocalExtrOn f t a) (h : s ⊆ t) :
     IsLocalExtrOn f s a :=
   hf.filter_mono <| nhdsWithin_mono a h
 
@@ -215,60 +215,60 @@ nonrec theorem IsLocalExtrOn.comp_antitone (hf : IsLocalExtrOn f s a) {g : β �
 open scoped Relator
 
 @[to_dual none]
-nonrec theorem IsLocalMin.bicomp_mono [Preorder δ] {op : β → γ → δ}
-    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMin f a) {g : α → γ}
+nonrec theorem IsLocalMin.bicomp_mono [Preorder Y] {op : β → γ → Y}
+    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMin f a) {g : X → γ}
     (hg : IsLocalMin g a) : IsLocalMin (fun x => op (f x) (g x)) a :=
   hf.bicomp_mono hop hg
 
 @[to_dual none]
-nonrec theorem IsLocalMax.bicomp_mono [Preorder δ] {op : β → γ → δ}
-    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMax f a) {g : α → γ}
+nonrec theorem IsLocalMax.bicomp_mono [Preorder Y] {op : β → γ → Y}
+    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMax f a) {g : X → γ}
     (hg : IsLocalMax g a) : IsLocalMax (fun x => op (f x) (g x)) a :=
   hf.bicomp_mono hop hg
 
 @[to_dual none]
-nonrec theorem IsLocalMinOn.bicomp_mono [Preorder δ] {op : β → γ → δ}
-    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMinOn f s a) {g : α → γ}
+nonrec theorem IsLocalMinOn.bicomp_mono [Preorder Y] {op : β → γ → Y}
+    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMinOn f s a) {g : X → γ}
     (hg : IsLocalMinOn g s a) : IsLocalMinOn (fun x => op (f x) (g x)) s a :=
   hf.bicomp_mono hop hg
 
 @[to_dual none]
-nonrec theorem IsLocalMaxOn.bicomp_mono [Preorder δ] {op : β → γ → δ}
-    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMaxOn f s a) {g : α → γ}
+nonrec theorem IsLocalMaxOn.bicomp_mono [Preorder Y] {op : β → γ → Y}
+    (hop : ((· ≤ ·) ⇒ (· ≤ ·) ⇒ (· ≤ ·)) op op) (hf : IsLocalMaxOn f s a) {g : X → γ}
     (hg : IsLocalMaxOn g s a) : IsLocalMaxOn (fun x => op (f x) (g x)) s a :=
   hf.bicomp_mono hop hg
 
 /-! ### Composition with `ContinuousAt` -/
 
 @[to_dual]
-theorem IsLocalMin.comp_continuous [TopologicalSpace δ] {g : δ → α} {b : δ}
+theorem IsLocalMin.comp_continuous [TopologicalSpace Y] {g : Y → X} {b : Y}
     (hf : IsLocalMin f (g b)) (hg : ContinuousAt g b) : IsLocalMin (f ∘ g) b :=
   hg hf
 
-theorem IsLocalExtr.comp_continuous [TopologicalSpace δ] {g : δ → α} {b : δ}
+theorem IsLocalExtr.comp_continuous [TopologicalSpace Y] {g : Y → X} {b : Y}
     (hf : IsLocalExtr f (g b)) (hg : ContinuousAt g b) : IsLocalExtr (f ∘ g) b :=
   hf.comp_of_tendsto hg
 
 @[to_dual]
-theorem IsLocalMin.comp_continuousOn [TopologicalSpace δ] {s : Set δ} {g : δ → α} {b : δ}
+theorem IsLocalMin.comp_continuousOn [TopologicalSpace Y] {s : Set Y} {g : Y → X} {b : Y}
     (hf : IsLocalMin f (g b)) (hg : ContinuousOn g s) (hb : b ∈ s) : IsLocalMinOn (f ∘ g) s b :=
   hf.comp_of_tendsto (hg b hb)
 
-theorem IsLocalExtr.comp_continuousOn [TopologicalSpace δ] {s : Set δ} (g : δ → α) {b : δ}
+theorem IsLocalExtr.comp_continuousOn [TopologicalSpace Y] {s : Set Y} (g : Y → X) {b : Y}
     (hf : IsLocalExtr f (g b)) (hg : ContinuousOn g s) (hb : b ∈ s) : IsLocalExtrOn (f ∘ g) s b :=
   hf.elim (fun hf => (hf.comp_continuousOn hg hb).isExtrFilter) fun hf =>
     (IsLocalMax.comp_continuousOn hf hg hb).isExtrFilter
 
 @[to_dual]
-theorem IsLocalMinOn.comp_continuousOn [TopologicalSpace δ] {t : Set α} {s : Set δ} {g : δ → α}
-    {b : δ} (hf : IsLocalMinOn f t (g b)) (hst : s ⊆ g ⁻¹' t) (hg : ContinuousOn g s) (hb : b ∈ s) :
+theorem IsLocalMinOn.comp_continuousOn [TopologicalSpace Y] {t : Set X} {s : Set Y} {g : Y → X}
+    {b : Y} (hf : IsLocalMinOn f t (g b)) (hst : s ⊆ g ⁻¹' t) (hg : ContinuousOn g s) (hb : b ∈ s) :
     IsLocalMinOn (f ∘ g) s b :=
   hf.comp_of_tendsto
     (tendsto_nhdsWithin_mono_right (image_subset_iff.mpr hst)
       (ContinuousWithinAt.tendsto_nhdsWithin_image (hg b hb)))
 
-theorem IsLocalExtrOn.comp_continuousOn [TopologicalSpace δ] {t : Set α} {s : Set δ} (g : δ → α)
-    {b : δ} (hf : IsLocalExtrOn f t (g b)) (hst : s ⊆ g ⁻¹' t) (hg : ContinuousOn g s)
+theorem IsLocalExtrOn.comp_continuousOn [TopologicalSpace Y] {t : Set X} {s : Set Y} (g : Y → X)
+    {b : Y} (hf : IsLocalExtrOn f t (g b)) (hst : s ⊆ g ⁻¹' t) (hg : ContinuousOn g s)
     (hb : b ∈ s) : IsLocalExtrOn (f ∘ g) s b :=
   hf.elim (fun hf => (hf.comp_continuousOn hst hg hb).isExtrFilter) fun hf =>
     (IsLocalMaxOn.comp_continuousOn hf hst hg hb).isExtrFilter
@@ -280,7 +280,7 @@ end Preorder
 section OrderedAddCommMonoid
 
 variable [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β]
-  {f g : α → β} {a : α} {s : Set α}
+  {f g : X → β} {a : X} {s : Set X}
 
 @[to_dual]
 nonrec theorem IsLocalMin.add (hf : IsLocalMin f a) (hg : IsLocalMin g a) :
@@ -299,7 +299,7 @@ end OrderedAddCommMonoid
 section OrderedAddCommGroup
 
 variable [AddCommGroup β] [PartialOrder β] [IsOrderedAddMonoid β]
-  {f g : α → β} {a : α} {s : Set α}
+  {f g : X → β} {a : X} {s : Set X}
 
 @[to_dual]
 nonrec theorem IsLocalMin.neg (hf : IsLocalMin f a) : IsLocalMax (fun x => -f x) a :=
@@ -331,7 +331,7 @@ end OrderedAddCommGroup
 
 section SemilatticeSup
 
-variable [SemilatticeSup β] {f g : α → β} {a : α} {s : Set α}
+variable [SemilatticeSup β] {f g : X → β} {a : X} {s : Set X}
 
 @[to_dual]
 nonrec theorem IsLocalMin.sup (hf : IsLocalMin f a) (hg : IsLocalMin g a) :
@@ -359,7 +359,7 @@ end SemilatticeSup
 
 section LinearOrder
 
-variable [LinearOrder β] {f g : α → β} {a : α} {s : Set α}
+variable [LinearOrder β] {f g : X → β} {a : X} {s : Set X}
 
 @[to_dual]
 nonrec theorem IsLocalMin.min (hf : IsLocalMin f a) (hg : IsLocalMin g a) :
@@ -387,69 +387,69 @@ section Eventually
 
 /-! ### Relation with `eventually` comparisons of two functions -/
 
-variable [Preorder β] {s : Set α}
+variable [Preorder β] {s : Set X}
 
 @[to_dual]
-theorem Filter.EventuallyLE.isLocalMaxOn {f g : α → β} {a : α} (hle : g ≤ᶠ[𝓝[s] a] f)
+theorem Filter.EventuallyLE.isLocalMaxOn {f g : X → β} {a : X} (hle : g ≤ᶠ[𝓝[s] a] f)
     (hfga : f a = g a) (h : IsLocalMaxOn f s a) : IsLocalMaxOn g s a :=
   hle.isMaxFilter hfga h
 
 @[to_dual]
-nonrec theorem IsLocalMaxOn.congr {f g : α → β} {a : α} (h : IsLocalMaxOn f s a)
+nonrec theorem IsLocalMaxOn.congr {f g : X → β} {a : X} (h : IsLocalMaxOn f s a)
     (heq : f =ᶠ[𝓝[s] a] g) (hmem : a ∈ s) : IsLocalMaxOn g s a :=
   h.congr heq <| heq.eq_of_nhdsWithin hmem
 
 @[to_dual]
-theorem Filter.EventuallyEq.isLocalMaxOn_iff {f g : α → β} {a : α} (heq : f =ᶠ[𝓝[s] a] g)
+theorem Filter.EventuallyEq.isLocalMaxOn_iff {f g : X → β} {a : X} (heq : f =ᶠ[𝓝[s] a] g)
     (hmem : a ∈ s) : IsLocalMaxOn f s a ↔ IsLocalMaxOn g s a :=
   heq.isMaxFilter_iff <| heq.eq_of_nhdsWithin hmem
 
-nonrec theorem IsLocalExtrOn.congr {f g : α → β} {a : α} (h : IsLocalExtrOn f s a)
+nonrec theorem IsLocalExtrOn.congr {f g : X → β} {a : X} (h : IsLocalExtrOn f s a)
     (heq : f =ᶠ[𝓝[s] a] g) (hmem : a ∈ s) : IsLocalExtrOn g s a :=
   h.congr heq <| heq.eq_of_nhdsWithin hmem
 
-theorem Filter.EventuallyEq.isLocalExtrOn_iff {f g : α → β} {a : α} (heq : f =ᶠ[𝓝[s] a] g)
+theorem Filter.EventuallyEq.isLocalExtrOn_iff {f g : X → β} {a : X} (heq : f =ᶠ[𝓝[s] a] g)
     (hmem : a ∈ s) : IsLocalExtrOn f s a ↔ IsLocalExtrOn g s a :=
   heq.isExtrFilter_iff <| heq.eq_of_nhdsWithin hmem
 
 @[to_dual]
-theorem Filter.EventuallyLE.isLocalMax {f g : α → β} {a : α} (hle : g ≤ᶠ[𝓝 a] f) (hfga : f a = g a)
+theorem Filter.EventuallyLE.isLocalMax {f g : X → β} {a : X} (hle : g ≤ᶠ[𝓝 a] f) (hfga : f a = g a)
     (h : IsLocalMax f a) : IsLocalMax g a :=
   hle.isMaxFilter hfga h
 
 @[to_dual]
-nonrec theorem IsLocalMax.congr {f g : α → β} {a : α} (h : IsLocalMax f a) (heq : f =ᶠ[𝓝 a] g) :
+nonrec theorem IsLocalMax.congr {f g : X → β} {a : X} (h : IsLocalMax f a) (heq : f =ᶠ[𝓝 a] g) :
     IsLocalMax g a :=
   h.congr heq heq.eq_of_nhds
 
 @[to_dual]
-theorem Filter.EventuallyEq.isLocalMax_iff {f g : α → β} {a : α} (heq : f =ᶠ[𝓝 a] g) :
+theorem Filter.EventuallyEq.isLocalMax_iff {f g : X → β} {a : X} (heq : f =ᶠ[𝓝 a] g) :
     IsLocalMax f a ↔ IsLocalMax g a :=
   heq.isMaxFilter_iff heq.eq_of_nhds
 
-nonrec theorem IsLocalExtr.congr {f g : α → β} {a : α} (h : IsLocalExtr f a) (heq : f =ᶠ[𝓝 a] g) :
+nonrec theorem IsLocalExtr.congr {f g : X → β} {a : X} (h : IsLocalExtr f a) (heq : f =ᶠ[𝓝 a] g) :
     IsLocalExtr g a :=
   h.congr heq heq.eq_of_nhds
 
-theorem Filter.EventuallyEq.isLocalExtr_iff {f g : α → β} {a : α} (heq : f =ᶠ[𝓝 a] g) :
+theorem Filter.EventuallyEq.isLocalExtr_iff {f g : X → β} {a : X} (heq : f =ᶠ[𝓝 a] g) :
     IsLocalExtr f a ↔ IsLocalExtr g a :=
   heq.isExtrFilter_iff heq.eq_of_nhds
 
 end Eventually
 
 /-- If `f` is monotone to the left and antitone to the right, then it has a local maximum. -/
-lemma isLocalMax_of_mono_anti' {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    {β : Type*} [Preorder β] {b : α} {f : α → β}
-    {a : Set α} (ha : a ∈ 𝓝[≤] b) {c : Set α} (hc : c ∈ 𝓝[≥] b)
+lemma isLocalMax_of_mono_anti' {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    {β : Type*} [Preorder β] {b : X} {f : X → β}
+    {a : Set X} (ha : a ∈ 𝓝[≤] b) {c : Set X} (hc : c ∈ 𝓝[≥] b)
     (h₀ : MonotoneOn f a) (h₁ : AntitoneOn f c) : IsLocalMax f b :=
   have : b ∈ a := mem_of_mem_nhdsWithin (by simp) ha
   have : b ∈ c := mem_of_mem_nhdsWithin (by simp) hc
   mem_of_superset (nhds_of_Ici_Iic ha hc) (fun x _ => by rcases le_total x b <;> aesop)
 
 /-- If `f` is antitone to the left and monotone to the right, then it has a local minimum. -/
-lemma isLocalMin_of_anti_mono' {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    {β : Type*} [Preorder β] {b : α} {f : α → β}
-    {a : Set α} (ha : a ∈ 𝓝[≤] b) {c : Set α} (hc : c ∈ 𝓝[≥] b)
+lemma isLocalMin_of_anti_mono' {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    {β : Type*} [Preorder β] {b : X} {f : X → β}
+    {a : Set X} (ha : a ∈ 𝓝[≤] b) {c : Set X} (hc : c ∈ 𝓝[≥] b)
     (h₀ : AntitoneOn f a) (h₁ : MonotoneOn f c) : IsLocalMin f b :=
   have : b ∈ a := mem_of_mem_nhdsWithin (by simp) ha
   have : b ∈ c := mem_of_mem_nhdsWithin (by simp) hc

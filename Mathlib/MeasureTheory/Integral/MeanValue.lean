@@ -28,8 +28,8 @@ public section
 
 open MeasureTheory
 
-variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
-  {s : Set α} {f g : α → ℝ} {μ : Measure α}
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+  {s : Set X} {f g : X → ℝ} {μ : Measure X}
 
 /-- **First mean value theorem for set integrals (a.e. nonnegativity).**
 Let `s` be a connected measurable set. If `f` is continuous on `s`, `g` is integrable on `s`,

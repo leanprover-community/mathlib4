@@ -72,7 +72,7 @@ theorem continuous_mulExpNegMulSq : Continuous (fun x => mulExpNegMulSq ε x) :=
   Continuous.mul continuous_id (by fun_prop)
 
 @[continuity, fun_prop]
-theorem _root_.Continuous.mulExpNegMulSq {α : Type*} [TopologicalSpace α] {f : α → ℝ}
+theorem _root_.Continuous.mulExpNegMulSq {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) : Continuous (fun x => mulExpNegMulSq ε (f x)) :=
   continuous_mulExpNegMulSq.comp hf
 

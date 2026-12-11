@@ -22,7 +22,7 @@ public section
 open Set
 open scoped Topology
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {f : α → β} {s : Set α} [One β]
+variable {X β : Type*} [TopologicalSpace X] [TopologicalSpace β] {f : X → β} {s : Set X} [One β]
 
 @[to_additive]
 lemma continuous_mulIndicator (hs : ∀ a ∈ frontier s, f a = 1) (hf : ContinuousOn f (closure s)) :
@@ -35,7 +35,7 @@ protected lemma Continuous.mulIndicator (hs : ∀ a ∈ frontier s, f a = 1) (hf
   classical exact hf.piecewise hs continuous_const
 
 @[to_additive]
-theorem ContinuousOn.continuousAt_mulIndicator (hf : ContinuousOn f (interior s)) {x : α}
+theorem ContinuousOn.continuousAt_mulIndicator (hf : ContinuousOn f (interior s)) {x : X}
     (hx : x ∉ frontier s) :
     ContinuousAt (s.mulIndicator f) x := by
   rw [← Set.mem_compl_iff, compl_frontier_eq_union_interior] at hx

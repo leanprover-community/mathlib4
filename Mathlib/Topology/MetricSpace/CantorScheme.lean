@@ -10,17 +10,17 @@ public import Mathlib.Topology.MetricSpace.PiNat
 /-!
 # (Topological) Schemes and their induced maps
 
-In topology, and especially descriptive set theory, one often constructs functions `(ℕ → β) → α`,
-where α is some topological space and β is a discrete space, as an appropriate limit of some map
-`List β → Set α`. We call the latter type of map a "`β`-scheme on `α`".
+In topology, and especially descriptive set theory, one often constructs functions `(ℕ → β) → X`,
+where X is some topological space and β is a discrete space, as an appropriate limit of some map
+`List β → Set X`. We call the latter type of map a "`β`-scheme on `X`".
 
 This file develops the basic, abstract theory of these schemes and the functions they induce.
 
 ## Main Definitions
 
-* `CantorScheme.inducedMap A` : The aforementioned "limit" of a scheme `A : List β → Set α`.
+* `CantorScheme.inducedMap A` : The aforementioned "limit" of a scheme `A : List β → Set X`.
   This is a partial function from `ℕ → β` to `a`,
-  implemented here as an object of type `Σ s : Set (ℕ → β), s → α`.
+  implemented here as an object of type `Σ s : Set (ℕ → β), s → X`.
   That is, `(inducedMap A).1` is the domain and `(inducedMap A).2` is the function.
 
 ## Implementation notes
@@ -47,13 +47,13 @@ open List Function Filter Set PiNat
 
 open scoped Topology
 
-variable {β α : Type*} (A : List β → Set α)
+variable {β X : Type*} (A : List β → Set X)
 
-/-- From a `β`-scheme on `α` `A`, we define a partial function from `(ℕ → β)` to `α`
+/-- From a `β`-scheme on `X` `A`, we define a partial function from `(ℕ → β)` to `X`
 which sends each infinite sequence `x` to an element of the intersection along the
 branch corresponding to `x`, if it exists.
 We call this the map induced by the scheme. -/
-noncomputable def inducedMap : Σ s : Set (ℕ → β), s → α :=
+noncomputable def inducedMap : Σ s : Set (ℕ → β), s → X :=
   ⟨{x | Set.Nonempty (⋂ n : ℕ, A (res x n))}, fun x => x.property.some⟩
 
 section Topology
@@ -64,7 +64,7 @@ protected def Antitone : Prop :=
 
 /-- A useful strengthening of being antitone is to require that each set contains
 the closure of each of its children. -/
-def ClosureAntitone [TopologicalSpace α] : Prop :=
+def ClosureAntitone [TopologicalSpace X] : Prop :=
   ∀ l : List β, ∀ a : β, closure (A (a :: l)) ⊆ A l
 
 /-- A scheme is disjoint if the children of each set of pairwise disjoint. -/
@@ -80,10 +80,10 @@ theorem map_mem (x : (inducedMap A).1) (n : ℕ) : (inducedMap A).2 x ∈ A (res
   rw [mem_iInter] at this
   exact this n
 
-protected theorem ClosureAntitone.antitone [TopologicalSpace α] (hA : ClosureAntitone A) :
+protected theorem ClosureAntitone.antitone [TopologicalSpace X] (hA : ClosureAntitone A) :
     CantorScheme.Antitone A := fun l a => subset_closure.trans (hA l a)
 
-protected theorem Antitone.closureAntitone [TopologicalSpace α] (hanti : CantorScheme.Antitone A)
+protected theorem Antitone.closureAntitone [TopologicalSpace X] (hanti : CantorScheme.Antitone A)
     (hclosed : ∀ l, IsClosed (A l)) : ClosureAntitone A := fun _ _ =>
   (hclosed _).closure_eq.subset.trans (hanti _ _)
 
@@ -112,7 +112,7 @@ end Topology
 
 section Metric
 
-variable [PseudoMetricSpace α]
+variable [PseudoMetricSpace X]
 
 /-- A scheme on a metric space has vanishing diameter if diameter approaches 0 along each branch. -/
 def VanishingDiam : Prop :=
@@ -154,7 +154,7 @@ theorem VanishingDiam.map_continuous [TopologicalSpace β] [DiscreteTopology β]
 /-- A scheme on a complete space with vanishing diameter
 such that each set contains the closure of its children
 induces a total map. -/
-theorem ClosureAntitone.map_of_vanishingDiam [CompleteSpace α] (hdiam : VanishingDiam A)
+theorem ClosureAntitone.map_of_vanishingDiam [CompleteSpace X] (hdiam : VanishingDiam A)
     (hanti : ClosureAntitone A) (hnonempty : ∀ l, (A l).Nonempty) : (inducedMap A).1 = univ := by
   rw [eq_univ_iff_forall]
   intro x

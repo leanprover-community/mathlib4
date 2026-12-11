@@ -33,8 +33,8 @@ variable {n R S : Type*} [Fintype n] [DecidableEq n]
 namespace Matrix.GeneralLinearGroup
 
 @[fun_prop]
-theorem continuous_apply {α : Type*} [TopologicalSpace α]
-    (f : α → GL n R) (hf : Continuous f) (i : n) :
+theorem continuous_apply {X : Type*} [TopologicalSpace X]
+    (f : X → GL n R) (hf : Continuous f) (i : n) :
     Continuous (fun x ↦ f x i) :=
   (by fun_prop : Continuous fun A : Matrix n n R ↦ A i).comp <| by fun_prop
 
@@ -86,8 +86,8 @@ instance : TopologicalSpace (SL n R) :=
   inferInstanceAs <| TopologicalSpace (Subtype _)
 
 @[fun_prop]
-theorem continuous_apply {α : Type*} [TopologicalSpace α]
-    (f : α → SL n R) (hf : Continuous f) (i) :
+theorem continuous_apply {X : Type*} [TopologicalSpace X]
+    (f : X → SL n R) (hf : Continuous f) (i) :
     Continuous (fun x ↦ f x i) :=
   (by fun_prop : Continuous fun A : Matrix n n R ↦ A i).comp <| by fun_prop
 

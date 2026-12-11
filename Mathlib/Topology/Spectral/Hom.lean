@@ -29,57 +29,57 @@ Once we have `SpectralSpace`, `IsSpectralMap` should move to `Mathlib/Topology/S
 
 open Function
 
-variable {F α β γ δ : Type*}
+variable {F X Y Z W : Type*}
 
 section Unbundled
 
-variable [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] {f : α → β} {s : Set β}
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y} {s : Set Y}
 
 /-- A function between topological spaces is spectral if it is continuous and the preimage of every
 compact open set is compact open. -/
 @[stacks 005A, stacks 08YG]
-structure IsSpectralMap (f : α → β) : Prop extends Continuous f where
+structure IsSpectralMap (f : X → Y) : Prop extends Continuous f where
   /-- A function between topological spaces is spectral if it is continuous and the preimage of
   every compact open set is compact open. -/
-  isCompact_preimage_of_isOpen ⦃s : Set β⦄ : IsOpen s → IsCompact s → IsCompact (f ⁻¹' s)
+  isCompact_preimage_of_isOpen ⦃s : Set Y⦄ : IsOpen s → IsCompact s → IsCompact (f ⁻¹' s)
 
 theorem IsCompact.preimage_of_isOpen (hf : IsSpectralMap f) (h₀ : IsCompact s) (h₁ : IsOpen s) :
     IsCompact (f ⁻¹' s) :=
   hf.isCompact_preimage_of_isOpen h₁ h₀
 
-theorem IsSpectralMap.continuous {f : α → β} (hf : IsSpectralMap f) : Continuous f :=
+theorem IsSpectralMap.continuous {f : X → Y} (hf : IsSpectralMap f) : Continuous f :=
   hf.toContinuous
 
-theorem isSpectralMap_id : IsSpectralMap (@id α) :=
+theorem isSpectralMap_id : IsSpectralMap (@id X) :=
   ⟨continuous_id, fun _s _ => id⟩
 
 @[stacks 005B]
-theorem IsSpectralMap.comp {f : β → γ} {g : α → β} (hf : IsSpectralMap f) (hg : IsSpectralMap g) :
+theorem IsSpectralMap.comp {f : Y → Z} {g : X → Y} (hf : IsSpectralMap f) (hg : IsSpectralMap g) :
     IsSpectralMap (f ∘ g) :=
   ⟨hf.continuous.comp hg.continuous, fun _s hs₀ hs₁ =>
     ((hs₁.preimage_of_isOpen hf hs₀).preimage_of_isOpen hg) (hs₀.preimage hf.continuous)⟩
 
-theorem IsProperMap.isSpectralMap {f : α → β} (hf : IsProperMap f) : IsSpectralMap f :=
+theorem IsProperMap.isSpectralMap {f : X → Y} (hf : IsProperMap f) : IsSpectralMap f :=
   ⟨hf.toContinuous, fun _ _ ↦ hf.isCompact_preimage⟩
 
 end Unbundled
 
-/-- The type of spectral maps from `α` to `β`. -/
-structure SpectralMap (α β : Type*) [TopologicalSpace α] [TopologicalSpace β] where
+/-- The type of spectral maps from `X` to `Y`. -/
+structure SpectralMap (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] where
   /-- function between topological spaces -/
-  toFun : α → β
+  toFun : X → Y
   /-- proof that `toFun` is a spectral map -/
   spectral' : IsSpectralMap toFun
 
 section
 
 /--
-`SpectralMapClass F α β` states that `F` is a type of spectral maps.
+`SpectralMapClass F X Y` states that `F` is a type of spectral maps.
 
 You should extend this class when you extend `SpectralMap`.
 -/
-class SpectralMapClass (F α β : Type*) [TopologicalSpace α] [TopologicalSpace β]
-    [FunLike F α β] : Prop where
+class SpectralMapClass (F X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [FunLike F X Y] : Prop where
   /-- statement that `F` is a type of spectral maps -/
   map_spectral (f : F) : IsSpectralMap f
 
@@ -90,125 +90,125 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-protected def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
-    [SpectralMapClass F α β] (f : F) : SpectralMap α β where
+protected def SpectralMap.ofClass [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y]
+    [SpectralMapClass F X Y] (f : F) : SpectralMap X Y where
   toFun := f
   spectral' := map_spectral f
 
 -- See note [lower instance priority]
-instance (priority := 100) SpectralMapClass.toContinuousMapClass [TopologicalSpace α]
-    [TopologicalSpace β] [FunLike F α β] [SpectralMapClass F α β] : ContinuousMapClass F α β :=
-  { ‹SpectralMapClass F α β› with map_continuous := fun f => (map_spectral f).continuous }
+instance (priority := 100) SpectralMapClass.toContinuousMapClass [TopologicalSpace X]
+    [TopologicalSpace Y] [FunLike F X Y] [SpectralMapClass F X Y] : ContinuousMapClass F X Y :=
+  { ‹SpectralMapClass F X Y› with map_continuous := fun f => (map_spectral f).continuous }
 
 /-! ### Spectral maps -/
 
 namespace SpectralMap
 
-variable [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W]
 
 /-- Reinterpret a `SpectralMap` as a `ContinuousMap`. -/
-def toContinuousMap (f : SpectralMap α β) : ContinuousMap α β :=
+def toContinuousMap (f : SpectralMap X Y) : ContinuousMap X Y :=
   ⟨_, f.spectral'.continuous⟩
 
 @[macro_inline]
-instance instFunLike : FunLike (SpectralMap α β) α β where
+instance instFunLike : FunLike (SpectralMap X Y) X Y where
   coe := SpectralMap.toFun
   coe_injective f g h := by cases f; cases g; congr
 
-instance : SpectralMapClass (SpectralMap α β) α β where
+instance : SpectralMapClass (SpectralMap X Y) X Y where
   map_spectral f := f.spectral'
 
 @[simp]
-theorem coe_toContinuousMap (f : SpectralMap α β) : ⇑f.toContinuousMap = f := rfl
+theorem coe_toContinuousMap (f : SpectralMap X Y) : ⇑f.toContinuousMap = f := rfl
 
 @[simp]
-protected theorem coe_ofClass [FunLike F α β] [SpectralMapClass F α β] (f : F) :
+protected theorem coe_ofClass [FunLike F X Y] [SpectralMapClass F X Y] (f : F) :
     ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
-theorem toFun_eq_coe {f : SpectralMap α β} : f.toFun = (f : α → β) :=
+theorem toFun_eq_coe {f : SpectralMap X Y} : f.toFun = (f : X → Y) :=
   rfl
 
 @[ext]
-theorem ext {f g : SpectralMap α β} (h : ∀ a, f a = g a) : f = g :=
+theorem ext {f g : SpectralMap X Y} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
 /-- Copy of a `SpectralMap` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
-protected def copy (f : SpectralMap α β) (f' : α → β) (h : f' = f) : SpectralMap α β :=
+protected def copy (f : SpectralMap X Y) (f' : X → Y) (h : f' = f) : SpectralMap X Y :=
   ⟨f', h.symm.subst f.spectral'⟩
 
 @[simp]
-theorem coe_copy (f : SpectralMap α β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
+theorem coe_copy (f : SpectralMap X Y) (f' : X → Y) (h : f' = f) : ⇑(f.copy f' h) = f' :=
   rfl
 
-theorem copy_eq (f : SpectralMap α β) (f' : α → β) (h : f' = f) : f.copy f' h = f :=
+theorem copy_eq (f : SpectralMap X Y) (f' : X → Y) (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
-variable (α)
+variable (X)
 
 /-- `id` as a `SpectralMap`. -/
-protected def id : SpectralMap α α :=
+protected def id : SpectralMap X X :=
   ⟨id, isSpectralMap_id⟩
 
-instance : Inhabited (SpectralMap α α) :=
-  ⟨SpectralMap.id α⟩
+instance : Inhabited (SpectralMap X X) :=
+  ⟨SpectralMap.id X⟩
 
 @[simp, norm_cast]
-theorem coe_id : ⇑(SpectralMap.id α) = id :=
+theorem coe_id : ⇑(SpectralMap.id X) = id :=
   rfl
 
-variable {α}
+variable {X}
 
 @[simp]
-theorem id_apply (a : α) : SpectralMap.id α a = a :=
+theorem id_apply (a : X) : SpectralMap.id X a = a :=
   rfl
 
 /-- Composition of `SpectralMap`s as a `SpectralMap`. -/
-def comp (f : SpectralMap β γ) (g : SpectralMap α β) : SpectralMap α γ :=
+def comp (f : SpectralMap Y Z) (g : SpectralMap X Y) : SpectralMap X Z :=
   ⟨f.toContinuousMap.comp g.toContinuousMap, f.spectral'.comp g.spectral'⟩
 
 @[simp]
-theorem coe_comp (f : SpectralMap β γ) (g : SpectralMap α β) : (f.comp g : α → γ) = f ∘ g :=
+theorem coe_comp (f : SpectralMap Y Z) (g : SpectralMap X Y) : (f.comp g : X → Z) = f ∘ g :=
   rfl
 
 @[simp]
-theorem comp_apply (f : SpectralMap β γ) (g : SpectralMap α β) (a : α) : (f.comp g) a = f (g a) :=
+theorem comp_apply (f : SpectralMap Y Z) (g : SpectralMap X Y) (a : X) : (f.comp g) a = f (g a) :=
   rfl
 
 @[deprecated ContinuousMap.coe_ofClass +typeChanged (since := "2026-11-25")]
-theorem coe_comp_continuousMap (f : SpectralMap β γ) (g : SpectralMap α β) :
+theorem coe_comp_continuousMap (f : SpectralMap Y Z) (g : SpectralMap X Y) :
     f ∘ g = (ContinuousMap.ofClass f) ∘ (ContinuousMap.ofClass g) :=by
   rfl
 
 @[simp]
-theorem toContinuousMap_comp (f : SpectralMap β γ) (g : SpectralMap α β) :
+theorem toContinuousMap_comp (f : SpectralMap Y Z) (g : SpectralMap X Y) :
     (f.comp g).toContinuousMap = f.toContinuousMap.comp g.toContinuousMap :=
   rfl
 
 @[deprecated (since := "2026-11-25")] alias coe_comp_continuousMap' := toContinuousMap_comp
 
 @[simp]
-theorem comp_assoc (f : SpectralMap γ δ) (g : SpectralMap β γ) (h : SpectralMap α β) :
+theorem comp_assoc (f : SpectralMap Z W) (g : SpectralMap Y Z) (h : SpectralMap X Y) :
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 
 @[simp]
-theorem comp_id (f : SpectralMap α β) : f.comp (SpectralMap.id α) = f :=
+theorem comp_id (f : SpectralMap X Y) : f.comp (SpectralMap.id X) = f :=
   ext fun _a => rfl
 
 @[simp]
-theorem id_comp (f : SpectralMap α β) : (SpectralMap.id β).comp f = f :=
+theorem id_comp (f : SpectralMap X Y) : (SpectralMap.id Y).comp f = f :=
   ext fun _a => rfl
 
 @[simp]
-theorem cancel_right {g₁ g₂ : SpectralMap β γ} {f : SpectralMap α β} (hf : Surjective f) :
+theorem cancel_right {g₁ g₂ : SpectralMap Y Z} {f : SpectralMap X Y} (hf : Surjective f) :
     g₁.comp f = g₂.comp f ↔ g₁ = g₂ :=
   ⟨fun h => ext <| hf.forall.2 <| DFunLike.ext_iff.1 h,
    fun a => of_eq congr(comp $a f)⟩
 
 @[simp]
-theorem cancel_left {g : SpectralMap β γ} {f₁ f₂ : SpectralMap α β} (hg : Injective g) :
+theorem cancel_left {g : SpectralMap Y Z} {f₁ f₂ : SpectralMap X Y} (hg : Injective g) :
     g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 

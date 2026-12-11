@@ -16,19 +16,19 @@ import Mathlib.Topology.UniformSpace.Compact
 /-! # Hemicontinuity
 
 This files provides basic facts about upper and lower hemicontinuity of correspondences
-`f : α → Set β`.
+`f : X → Set Y`.
 -/
 
 public section
 
 open Set Filter Topology
 
-variable {α β : Type*} [TopologicalSpace α]
-variable {f g : α → Set β} {s : Set α} {x : α}
+variable {X Y : Type*} [TopologicalSpace X]
+variable {f g : X → Set Y} {s : Set X} {x : X}
 
 section facts
 
-variable [TopologicalSpace β]
+variable [TopologicalSpace Y]
 
 /-! ### Basic facts -/
 
@@ -93,8 +93,8 @@ lemma upperHemicontinuous_iff_preimage_Iic :
     UpperHemicontinuous f ↔ ∀ x, ∀ u ∈ 𝓝ˢ (f x), f ⁻¹' Iic u ∈ 𝓝 x := by
   simp [upperHemicontinuous_iff, upperHemicontinuousAt_iff_preimage_Iic]
 
-/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its _upper inverse_
-(i.e., `u : Set β ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends open sets
+/-- A correspondence `f : X → Set Y` is upper hemicontinuous if and only if its _upper inverse_
+(i.e., `u : Set Y ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends open sets
 to open sets. -/
 lemma upperHemicontinuous_iff_isOpen_preimage_Iic :
     UpperHemicontinuous f ↔ ∀ u, IsOpen u → IsOpen (f ⁻¹' Iic u) := by
@@ -102,10 +102,10 @@ lemma upperHemicontinuous_iff_isOpen_preimage_Iic :
   conv =>
     enter [1, x]
     rw [hasBasis_nhdsSet (f x) |>.forall_iff fun s t hst ↦ by gcongr]
-  simp [forall_comm (α := α)]
+  simp [forall_comm (α := X)]
 
-/-- A correspondence `f : α → Set β` is upper hemicontinuous if and only if its _lower inverse_
-(i.e., `u : Set β ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
+/-- A correspondence `f : X → Set Y` is upper hemicontinuous if and only if its _lower inverse_
+(i.e., `u : Set Y ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
 sends closed sets to closed sets. -/
 lemma upperHemicontinuous_iff_isClosed_compl_preimage_Iic_compl :
     UpperHemicontinuous f ↔ ∀ u, IsClosed u → IsClosed (f ⁻¹' Iic uᶜ)ᶜ := by
@@ -114,7 +114,7 @@ lemma upperHemicontinuous_iff_isClosed_compl_preimage_Iic_compl :
     simp [← isOpen_compl_iff]
   exact upperHemicontinuous_iff_isOpen_preimage_Iic
 
-lemma isClosedMap_iff_upperHemicontinuous {f : α → β} :
+lemma isClosedMap_iff_upperHemicontinuous {f : X → Y} :
     IsClosedMap f ↔ UpperHemicontinuous (f ⁻¹' {·}) := by
   rw [isClosedMap_iff_kernImage, upperHemicontinuous_iff_isOpen_preimage_Iic]
   aesop
@@ -122,19 +122,19 @@ lemma isClosedMap_iff_upperHemicontinuous {f : α → β} :
 lemma lowerHemicontinuous_iff_isOpen_inter_nonempty :
     LowerHemicontinuous f ↔ ∀ u, IsOpen u → IsOpen {x | (f x ∩ u).Nonempty} := by
   simp_rw [lowerHemicontinuous_iff, lowerHemicontinuousAt_iff, isOpen_iff_mem_nhds,
-    forall_comm (α := α), mem_ofPred, Filter.Eventually]
+    forall_comm (α := X), mem_ofPred, Filter.Eventually]
 
-/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its _lower inverse_
-(i.e., `u : Set β ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
+/-- A correspondence `f : X → Set Y` is lower hemicontinuous if and only if its _lower inverse_
+(i.e., `u : Set Y ↦ (f ⁻¹' (Iic uᶜ))ᶜ`, note that `f ⁻¹' (Iic u) = {x | (f x ∩ u).Nonempty}`)
 sends open sets to open sets. -/
 lemma lowerHemicontinuous_iff_isOpen_compl_preimage_Iic_compl :
     LowerHemicontinuous f ↔ ∀ u, IsOpen u → IsOpen (f ⁻¹' Iic uᶜ)ᶜ := by
-  have (u : Set β) : (f ⁻¹' (Iic uᶜ))ᶜ = {x | (f x ∩ u).Nonempty} := by
+  have (u : Set Y) : (f ⁻¹' (Iic uᶜ))ᶜ = {x | (f x ∩ u).Nonempty} := by
     simp [Set.ext_iff, Iic, Set.mem_compl_iff, Set.not_subset, Set.Nonempty]
   simpa [this] using lowerHemicontinuous_iff_isOpen_inter_nonempty
 
-/-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its _upper inverse_
-(i.e., `u : Set β ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends closed sets
+/-- A correspondence `f : X → Set Y` is lower hemicontinuous if and only if its _upper inverse_
+(i.e., `u : Set Y ↦ f ⁻¹' (Iic u)`, note that `f ⁻¹' (Iic u) = {x | f x ⊆ u}`) sends closed sets
 to closed sets. -/
 lemma lowerHemicontinuous_iff_isClosed_preimage_Iic :
     LowerHemicontinuous f ↔ ∀ u, IsClosed u → IsClosed (f ⁻¹' Iic u) := by
@@ -143,7 +143,7 @@ lemma lowerHemicontinuous_iff_isClosed_preimage_Iic :
     simp [← isOpen_compl_iff]
   exact lowerHemicontinuous_iff_isOpen_compl_preimage_Iic_compl
 
-lemma isOpenMap_iff_lowerHemicontinuous {f : α → β} :
+lemma isOpenMap_iff_lowerHemicontinuous {f : X → Y} :
     IsOpenMap f ↔ LowerHemicontinuous (f ⁻¹' {·}) := by
   rw [isOpenMap_iff_kernImage, lowerHemicontinuous_iff_isClosed_preimage_Iic]
   aesop
@@ -152,16 +152,16 @@ section singleton_maps
 
 /-! ### Singleton maps
 
-Functions `f : α → β` are continuous if and only if they are lower hemicontinuous if and only if
-they are upper hemicontinuous. This is in the sense that the map `g : α → Set β` given by
+Functions `f : X → Y` are continuous if and only if they are lower hemicontinuous if and only if
+they are upper hemicontinuous. This is in the sense that the map `g : X → Set Y` given by
 `g x = {f x}` is both lower or upper hemicontinuous.
 
 This section also provides dot notation to access this fact for continuous functions.
 -/
 
-variable {f : α → β} {s : Set α} {x : α}
+variable {f : X → Y} {s : Set X} {x : X}
 
-lemma upperHemicontinuous_singleton_id : UpperHemicontinuous ({·} : α → Set α) := by
+lemma upperHemicontinuous_singleton_id : UpperHemicontinuous ({·} : X → Set X) := by
   simp [upperHemicontinuous_iff, upperHemicontinuousAt_iff]
 
 @[simp]
@@ -199,7 +199,7 @@ lemma upperHemicontinuous_singleton_iff :
 
 alias ⟨_, Continuous.upperHemicontinuous⟩ := upperHemicontinuous_singleton_iff
 
-lemma lowerHemicontinuous_singleton_id : LowerHemicontinuous ({·} : α → Set α) := by
+lemma lowerHemicontinuous_singleton_id : LowerHemicontinuous ({·} : X → Set X) := by
   intro x t ⟨ht, hne⟩
   filter_upwards [ht.mem_nhds (Set.singleton_inter_nonempty.mp hne)] with x' hx'
   exact ⟨ht, Set.singleton_inter_nonempty.mpr hx'⟩
@@ -240,8 +240,8 @@ end singleton_maps
 
 /-! ### Union and intersection, and post-composition with the preimage map -/
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-variable {f g : α → Set β} {s : Set α} {x : α}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {f g : X → Set Y} {s : Set X} {x : X}
 
 /-- Pointwise unions of upper hemicontinuous maps are upper hemicontinuous. -/
 lemma UpperHemicontinuousWithinAt.union (hf : UpperHemicontinuousWithinAt f s x)
@@ -272,7 +272,7 @@ lemma UpperHemicontinuous.union (hf : UpperHemicontinuous f) (hg : UpperHemicont
 /-- The pointwise intersection of an upper hemicontinuous function with a fixed closed set is
 upper hemicontinuous. -/
 lemma UpperHemicontinuousWithinAt.inter (hf : UpperHemicontinuousWithinAt f s x)
-    {u : Set β} (hu : IsClosed u) :
+    {u : Set Y} (hu : IsClosed u) :
     UpperHemicontinuousWithinAt (fun x ↦ f x ∩ u) s x := by
   rw [upperHemicontinuousWithinAt_iff_forall_isOpen] at hf ⊢
   intro t ht_open ht
@@ -281,28 +281,28 @@ lemma UpperHemicontinuousWithinAt.inter (hf : UpperHemicontinuousWithinAt f s x)
 
 /-- The pointwise intersection of an upper hemicontinuous function with a fixed closed set is
 upper hemicontinuous. -/
-lemma UpperHemicontinuousOn.inter (hf : UpperHemicontinuousOn f s) {u : Set β} (hu : IsClosed u) :
+lemma UpperHemicontinuousOn.inter (hf : UpperHemicontinuousOn f s) {u : Set Y} (hu : IsClosed u) :
     UpperHemicontinuousOn (fun x ↦ f x ∩ u) s := by
   rw [upperHemicontinuousOn_iff] at hf ⊢
   exact (hf · · |>.inter hu)
 
 /-- The pointwise intersection of an upper hemicontinuous function with a fixed closed set is
 upper hemicontinuous. -/
-lemma UpperHemicontinuousAt.inter (hf : UpperHemicontinuousAt f x) {u : Set β} (hu : IsClosed u) :
+lemma UpperHemicontinuousAt.inter (hf : UpperHemicontinuousAt f x) {u : Set Y} (hu : IsClosed u) :
     UpperHemicontinuousAt (fun x ↦ f x ∩ u) x := by
   rw [← upperHemicontinuousWithinAt_univ_iff] at hf ⊢
   exact hf.inter hu
 
 /-- The pointwise intersection of an upper hemicontinuous function with a fixed closed set is
 upper hemicontinuous. -/
-lemma UpperHemicontinuous.inter (hf : UpperHemicontinuous f) {u : Set β} (hu : IsClosed u) :
+lemma UpperHemicontinuous.inter (hf : UpperHemicontinuous f) {u : Set Y} (hu : IsClosed u) :
     UpperHemicontinuous (fun x ↦ f x ∩ u) := by
   rw [upperHemicontinuous_iff] at hf ⊢
   exact fun x ↦ (hf x).inter hu
 
 section Inducing
 
-variable {γ : Type*} [TopologicalSpace γ] {i : γ → β}
+variable {Z : Type*} [TopologicalSpace Z] {i : Z → Y}
 
 /-- Post-composition with the preimage of an inducing function whose range is closed preserves
 upper hemicontinuity. -/
@@ -357,16 +357,16 @@ lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
 /-! ### Sequential characterizations -/
 
 /-- **Sequential characterization of upper hemicontinuity**:
-A set-valued function `f : α → Set β` is upper hemicontinuous at `x₀ : α` if for every pair
-of sequences `x : ℕ → α` and `y : ℕ → β` such that `x` tends to `x₀` and `y n ∈ f (x n)` and
-`y` tends to `y₀ : β`, then `y₀ ∈ f x₀`. This requires that there is some (sequentially) compact
+A set-valued function `f : X → Set Y` is upper hemicontinuous at `x₀ : X` if for every pair
+of sequences `x : ℕ → X` and `y : ℕ → Y` such that `x` tends to `x₀` and `y n ∈ f (x n)` and
+`y` tends to `y₀ : Y`, then `y₀ ∈ f x₀`. This requires that there is some (sequentially) compact
 set containing all `f x'` for `x'` sufficiently close to `x`.
 
 This is a partial converse of `UpperHemicontinuousAt.mem_of_tendsto`. -/
-lemma UpperHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGenerated]
-    {K : Set β} (hK : IsSeqCompact K) (hf : ∀ᶠ x in 𝓝 x₀, f x ⊆ K)
-    (h : ∀ x : ℕ → α, Tendsto x atTop (𝓝 x₀) →
-      ∀ y : ℕ → β, (∀ n, y n ∈ f (x n)) → ∀ y₀, Tendsto y atTop (𝓝 y₀) → y₀ ∈ f x₀) :
+lemma UpperHemicontinuousAt.of_sequences {x₀ : X} [(𝓝 x₀).IsCountablyGenerated]
+    {K : Set Y} (hK : IsSeqCompact K) (hf : ∀ᶠ x in 𝓝 x₀, f x ⊆ K)
+    (h : ∀ x : ℕ → X, Tendsto x atTop (𝓝 x₀) →
+      ∀ y : ℕ → Y, (∀ n, y n ∈ f (x n)) → ∀ y₀, Tendsto y atTop (𝓝 y₀) → y₀ ∈ f x₀) :
     UpperHemicontinuousAt f x₀ := by
   refine .of_frequently fun t ht hft ↦ ?_
   obtain ⟨x, hx, hfx⟩ := exists_seq_forall_of_frequently hft
@@ -379,15 +379,15 @@ lemma UpperHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGen
   exact ⟨y₀, h, ht.closure_eq ▸ mem_closure_of_tendsto hyφ <| .of_forall fun n ↦ (hy _).2⟩
 
 /-- **Sequential characterization of upper hemicontinuity**:
-If `β` is a regular space and `f : α → Set β` is upper hemicontinuous at `x₀` and `f x₀` is
-closed, then for any sequences `x` and `y` (in `α` and `β`, respectively) tending to `x₀` and `y₀`,
+If `Y` is a regular space and `f : X → Set Y` is upper hemicontinuous at `x₀` and `f x₀` is
+closed, then for any sequences `x` and `y` (in `X` and `Y`, respectively) tending to `x₀` and `y₀`,
 respectively, if `y n ∈ f (x n)` frequently, then `y₀ ∈ f x₀`.
 
 This is a partial converse of `UpperHemicontinuousAt.of_sequences`. -/
-lemma UpperHemicontinuousAt.mem_of_tendsto {ι : Type*} [RegularSpace β] {x₀ : α}
+lemma UpperHemicontinuousAt.mem_of_tendsto {ι : Type*} [RegularSpace Y] {x₀ : X}
     {l : Filter ι} (hf : UpperHemicontinuousAt f x₀) (hf_closed : IsClosed (f x₀))
-    {x : ι → α} (hx : Tendsto x l (𝓝 x₀))
-    {y : ι → β} (hy : ∃ᶠ n in l, y n ∈ f (x n)) {y₀ : β} (hy₀ : Tendsto y l (𝓝 y₀)) :
+    {x : ι → X} (hx : Tendsto x l (𝓝 x₀))
+    {y : ι → Y} (hy : ∃ᶠ n in l, y n ∈ f (x n)) {y₀ : Y} (hy₀ : Tendsto y l (𝓝 y₀)) :
     y₀ ∈ f x₀ := by
   by_contra
   obtain ⟨s, hs, t, ht, hst⟩ := Filter.disjoint_iff.mp <| RegularSpace.regular hf_closed this
@@ -401,12 +401,12 @@ lemma UpperHemicontinuousAt.mem_of_tendsto {ι : Type*} [RegularSpace β] {x₀ 
   exact interior_subset <| hn hyn
 
 /-- **Sequential characterization of lower hemicontinuity**:
-A set-valued function `f : α → Set β` is lower hemicontinuous at `x₀ : α` if for every sequence
-`x : ℕ → α` tending to `x₀` and every `y₀ ∈ f x₀`, there exists a sequence `y : ℕ → β` with
+A set-valued function `f : X → Set Y` is lower hemicontinuous at `x₀ : X` if for every sequence
+`x : ℕ → X` tending to `x₀` and every `y₀ ∈ f x₀`, there exists a sequence `y : ℕ → Y` with
 `y n ∈ f (x n)` for all `n` that tends to `y₀`. -/
-lemma LowerHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGenerated]
-    (h : ∀ x : ℕ → α, Tendsto x atTop (𝓝 x₀) →
-      ∀ y₀ ∈ f x₀, ∃ y : ℕ → β, (∀ n, y n ∈ f (x n)) ∧ Tendsto y atTop (𝓝 y₀)) :
+lemma LowerHemicontinuousAt.of_sequences {x₀ : X} [(𝓝 x₀).IsCountablyGenerated]
+    (h : ∀ x : ℕ → X, Tendsto x atTop (𝓝 x₀) →
+      ∀ y₀ ∈ f x₀, ∃ y : ℕ → Y, (∀ n, y n ∈ f (x n)) ∧ Tendsto y atTop (𝓝 y₀)) :
     LowerHemicontinuousAt f x₀ := by
   rw [lowerHemicontinuousAt_iff]
   intro U hU ⟨y₀, hy₀f, hy₀U⟩
@@ -418,15 +418,15 @@ lemma LowerHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGen
   exact hxU n ⟨y n, hy_mem n, hn⟩
 
 /-- **Sequential characterization of lower hemicontinuity**:
-If `f : α → Set β` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated, and
-`x : ℕ → α` tends to `x₀`, then there is a companion sequence `y : ℕ → β` that tends to `y₀` with
+If `f : X → Set Y` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated, and
+`x : ℕ → X` tends to `x₀`, then there is a companion sequence `y : ℕ → Y` that tends to `y₀` with
 `y n ∈ f (x n)` for all sufficiently large `n`.
 
 This is a partial converse of `LowerHemicontinuousAt.of_sequences`. -/
-lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : α} (hf : LowerHemicontinuousAt f x₀)
-    {x : ℕ → α} (hx : Tendsto x atTop (𝓝 x₀)) {y₀ : β} (hy₀ : y₀ ∈ f x₀)
+lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : X} (hf : LowerHemicontinuousAt f x₀)
+    {x : ℕ → X} (hx : Tendsto x atTop (𝓝 x₀)) {y₀ : Y} (hy₀ : y₀ ∈ f x₀)
     [(𝓝 y₀).IsCountablyGenerated] :
-    ∃ y : ℕ → β, (∀ᶠ n in atTop, y n ∈ f (x n)) ∧ Tendsto y atTop (𝓝 y₀) := by
+    ∃ y : ℕ → Y, (∀ᶠ n in atTop, y n ∈ f (x n)) ∧ Tendsto y atTop (𝓝 y₀) := by
   classical
   obtain ⟨U, hU, hUbasis⟩ := (nhds_basis_opens y₀).exists_antitone_subbasis
   have hev (k) : ∀ᶠ n in atTop, (f (x n) ∩ U k).Nonempty :=
@@ -436,7 +436,7 @@ lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : α} (hf : LowerHemicontin
   have key (n k) (hkn : k ≤ n) (hk : (f (x n) ∩ U k).Nonempty) : (f (x n) ∩ U (g n)).Nonempty :=
     Nat.findGreatest_spec (P := fun k ↦ (f (x n) ∩ U k).Nonempty) hkn hk
   -- Define `y n` to be some element of `f (x n) ∩ U (g n)` (or be arbitrary)
-  let y : ℕ → β := fun n ↦ if h : (f (x n) ∩ U (g n)).Nonempty then h.some else y₀
+  let y : ℕ → Y := fun n ↦ if h : (f (x n) ∩ U (g n)).Nonempty then h.some else y₀
   have hy (n) (h : (f (x n) ∩ U (g n)).Nonempty) : y n ∈ f (x n) ∩ U (g n) := by
     simpa only [y, dite_eq_left h] using h.some_mem
   refine ⟨y, (hev 0).mono (by grind), ?_⟩
@@ -447,9 +447,9 @@ lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : α} (hf : LowerHemicontin
   exact hUbasis.antitone (Nat.le_findGreatest hkn hk) (hy n (key n k hkn hk)).2
 
 /-- **Lower hemicontinuity along a countably generated filter** (subsequence form):
-if `f : α → Set β` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated and
-`x : ι → α` tends to `x₀` along a nontrivial countably generated filter `l`, then some sequence
-`u : ℕ → ι` converging to `l` admits a companion `y : ℕ → β` tending to `y₀` with
+if `f : X → Set Y` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated and
+`x : ι → X` tends to `x₀` along a nontrivial countably generated filter `l`, then some sequence
+`u : ℕ → ι` converging to `l` admits a companion `y : ℕ → Y` tending to `y₀` with
 `y k ∈ f (x (u k))` eventually.
 
 For a general filter one must pass to the subsequence `u`: the "same-index" conclusion already
@@ -457,9 +457,9 @@ fails for `l = pure i₀` (which is `NeBot` and countably generated). When `l = 
 `u = id`, recovering `LowerHemicontinuousAt.exists_seq_tendsto`.
 -/
 lemma LowerHemicontinuousAt.exists_subseq_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
-    [l.IsCountablyGenerated] {x₀ : α} (hf : LowerHemicontinuousAt f x₀) {x : ι → α}
-    (hx : Tendsto x l (𝓝 x₀)) {y₀ : β} (hy₀ : y₀ ∈ f x₀) [(𝓝 y₀).IsCountablyGenerated] :
-    ∃ (u : ℕ → ι) (y : ℕ → β), Tendsto u atTop l ∧
+    [l.IsCountablyGenerated] {x₀ : X} (hf : LowerHemicontinuousAt f x₀) {x : ι → X}
+    (hx : Tendsto x l (𝓝 x₀)) {y₀ : Y} (hy₀ : y₀ ∈ f x₀) [(𝓝 y₀).IsCountablyGenerated] :
+    ∃ (u : ℕ → ι) (y : ℕ → Y), Tendsto u atTop l ∧
       (∀ᶠ k in atTop, y k ∈ f (x (u k))) ∧ Tendsto y atTop (𝓝 y₀) := by
   obtain ⟨u, hu⟩ := Filter.exists_seq_tendsto l
   obtain ⟨y, hy_mem, hy_lim⟩ := hf.exists_seq_tendsto (hx.comp hu) hy₀
@@ -469,16 +469,16 @@ end facts
 
 /-! ### Open lower sections -/
 
-/-- A correspondence `f : α → Set β` has open lower sections if and only if its _lower inverse_
-(i.e., `b : β ↦ (f ⁻¹' Iic {b}ᶜ)ᶜ = {x | b ∈ f x}`) sends every point to an open set. -/
+/-- A correspondence `f : X → Set Y` has open lower sections if and only if its _lower inverse_
+(i.e., `b : Y ↦ (f ⁻¹' Iic {b}ᶜ)ᶜ = {x | b ∈ f x}`) sends every point to an open set. -/
 lemma hasOpenLowerSections_iff_isOpen_compl_preimage_Iic_compl :
     HasOpenLowerSections f ↔ ∀ b, IsOpen (f ⁻¹' Iic {b}ᶜ)ᶜ := by
-  have h (b : β) : (f ⁻¹' (Iic {b}ᶜ))ᶜ = {x | b ∈ f x} := by
+  have h (b : Y) : (f ⁻¹' (Iic {b}ᶜ))ᶜ = {x | b ∈ f x} := by
     simp [Set.ext_iff, Iic, Set.mem_compl_iff]
   simp_rw [h, hasOpenLowerSections_iff_isOpen]
 
-/-- A correspondence `f : α → Set β` has open lower sections if and only if its _upper inverse_
-(i.e., `b : β ↦ f ⁻¹' (Iic {b}ᶜ) = {x | b ∉ f x}`) sends every point to a closed set. -/
+/-- A correspondence `f : X → Set Y` has open lower sections if and only if its _upper inverse_
+(i.e., `b : Y ↦ f ⁻¹' (Iic {b}ᶜ) = {x | b ∉ f x}`) sends every point to a closed set. -/
 lemma hasOpenLowerSections_iff_isClosed_preimage_Iic :
     HasOpenLowerSections f ↔ ∀ b, IsClosed (f ⁻¹' Iic {b}ᶜ) := by
   simp_rw [← isOpen_compl_iff]
@@ -488,7 +488,7 @@ lemma hasOpenLowerSections_iff_isClosed_preimage_Iic :
 
 /-- A lower hemicontinuous function intersected with a function with an open graph is lower
 hemicontinuous. -/
-lemma LowerHemicontinuous.inter_hasOpenCGraph [TopologicalSpace β] {f g : α → Set β}
+lemma LowerHemicontinuous.inter_hasOpenCGraph [TopologicalSpace Y] {f g : X → Set Y}
     (hf : LowerHemicontinuous f) (hg : HasOpenCGraph g) :
     LowerHemicontinuous (fun x ↦ f x ∩ g x) := by
   simp_rw [lowerHemicontinuous_iff_isOpen_inter_nonempty] at ⊢ hf
@@ -504,14 +504,14 @@ lemma LowerHemicontinuous.inter_hasOpenCGraph [TopologicalSpace β] {f g : α �
 /-! ### Uniform Limits
 
 Like continuity, hemicontinuity is preserved under certain uniform limits, where the uniformity on
-the target `Set β` is the Hausdorff uniformity. In this section, we prove this result for both
+the target `Set Y` is the Hausdorff uniformity. In this section, we prove this result for both
 lower hemicontinuous and upper hemicontinuous limits.
 -/
 
 section limits
 
-variable {ι : Type*} {F : ι → α → Set β} {l : Filter ι} [NeBot l]
-variable [UniformSpace β]
+variable {ι : Type*} {F : ι → X → Set Y} {l : Filter ι} [NeBot l]
+variable [UniformSpace Y]
 open UniformSpace
 attribute [local instance] UniformSpace.hausdorff
 
@@ -523,13 +523,13 @@ theorem TendstoUniformlyOn.lowerHemicontinuousOn (htendsto : TendstoUniformlyOn 
   intro x₀ hx₀s
   rw [lowerHemicontinuousWithinAt_iff]
   intro V hV ⟨y₀, hy₀f, hy₀V⟩
-  -- Obtain entourages W, U ∈ 𝓤 β with U ○ U ○ U ⊆ W
+  -- Obtain entourages W, U ∈ 𝓤 Y with U ○ U ○ U ⊆ W
   obtain ⟨W, hW, hWsub⟩ := UniformSpace.mem_nhds_iff.mp (hV.mem_nhds hy₀V)
   obtain ⟨U₁, hU₁, hU₁sym, hU₁comp⟩ := comp_symm_mem_uniformity_sets hW
   obtain ⟨U, hU, hUsym, hUcomp⟩ := comp_symm_mem_uniformity_sets hU₁
   have hU_le_U₁ : U ⊆ U₁ := fun _p hp => hUcomp ⟨_, refl_mem_uniformity hU, hp⟩
   -- Eventually, ⟨f x, F N x⟩ ∈ hausdorffEntourage U for all x ∈ s
-  have hHU : hausdorffEntourage U ∈ @uniformity (Set β) (UniformSpace.hausdorff (α := β)) :=
+  have hHU : hausdorffEntourage U ∈ @uniformity (Set Y) (UniformSpace.hausdorff (X := Y)) :=
     (mem_lift'_sets monotone_hausdorffEntourage).mpr ⟨U, hU, le_refl _⟩
   obtain ⟨N, hN⟩ := (htendsto (hausdorffEntourage U) hHU).exists
   -- In which case, ⟨y₀, z₀⟩ ∈ U for some z₀ ∈ F N x₀
@@ -561,7 +561,7 @@ theorem TendstoUniformlyOn.upperHemicontinuousOn (htendsto : TendstoUniformlyOn 
   obtain ⟨U, ⟨hUmem, hUopen⟩, hUsub⟩ := uniformity_hasBasis_open.mem_iff.mp hV
   -- Then choose a sufficiently large `N` such that `⟨f x, F N x⟩ ∈ hausdorffEntourage U`
   -- for all `x ∈ s`
-  have hHU : hausdorffEntourage U ∈ @uniformity _ (UniformSpace.hausdorff (α := β)) :=
+  have hHU : hausdorffEntourage U ∈ @uniformity _ (UniformSpace.hausdorff (X := Y)) :=
     (mem_lift'_sets monotone_hausdorffEntourage).mpr ⟨U, hUmem, le_refl _⟩
   obtain ⟨N, hN⟩ := (htendsto (hausdorffEntourage U) hHU).exists
   have hFN_image : F N x₀ ⊆ U.image (f x₀) := ((mem_hausdorffEntourage ..).mp (hN x₀ hx₀s)).2

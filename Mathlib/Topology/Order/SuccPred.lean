@@ -20,24 +20,24 @@ This file proves miscellaneous results under the assumption of `OrderTopology` p
 
 public section
 
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] {a b : α} {s : Set α}
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] {a b : X} {s : Set X}
 
 open Filter Order Set
 
 open scoped Topology
 
 namespace SuccOrder
-variable [SuccOrder α]
+variable [SuccOrder X]
 
 @[to_dual]
-theorem isOpen_Iic [ClosedIciTopology α] : IsOpen (Iic a) := by
+theorem isOpen_Iic [ClosedIciTopology X] : IsOpen (Iic a) := by
   by_cases ha : IsMax a
   · rw [ha.isTop.Iic_eq]
     exact isOpen_univ
   · rw [← (covBy_succ_of_not_isMax ha).Iio_eq]
     exact isOpen_Iio
 
-variable [OrderTopology α]
+variable [OrderTopology X]
 
 @[to_dual]
 theorem isOpen_Ioc : IsOpen (Ioc a b) := by
@@ -71,23 +71,23 @@ theorem isOpen_singleton_of_isMin (ha : IsMin a) : IsOpen {a} :=
   isOpen_singleton_of_not_isSuccLimit ha.not_isSuccLimit
 
 @[to_dual (attr := simp)]
-theorem isOpen_singleton_bot [OrderBot α] : IsOpen {(⊥ : α)} :=
+theorem isOpen_singleton_bot [OrderBot X] : IsOpen {(⊥ : X)} :=
   isOpen_singleton_of_isMin isMin_bot
 
 @[to_dual]
-theorem nhds_eq_pure {a : α} : 𝓝 a = pure a ↔ ¬ IsSuccLimit a :=
+theorem nhds_eq_pure {a : X} : 𝓝 a = pure a ↔ ¬ IsSuccLimit a :=
   (isOpen_singleton_iff_nhds_eq_pure _).symm.trans isOpen_singleton_iff
 
 @[to_dual]
-theorem nhds_of_isMin {a : α} (h : IsMin a) : 𝓝 a = pure a :=
+theorem nhds_of_isMin {a : X} (h : IsMin a) : 𝓝 a = pure a :=
   (isOpen_singleton_iff_nhds_eq_pure _).1 (isOpen_singleton_of_isMin h)
 
 @[to_dual (attr := simp)]
-theorem nhds_bot [OrderBot α] : 𝓝 (⊥ : α) = pure ⊥ :=
+theorem nhds_bot [OrderBot X] : 𝓝 (⊥ : X) = pure ⊥ :=
   nhds_of_isMin isMin_bot
 
 @[to_dual]
-theorem isOpen_iff {s : Set α} : IsOpen s ↔
+theorem isOpen_iff {s : Set X} : IsOpen s ↔
     ∀ o ∈ s, IsSuccLimit o → ∃ a < o, Ioo a o ⊆ s := by
   refine isOpen_iff_mem_nhds.trans <| forall₂_congr fun o ho ↦ ?_
   by_cases ho' : IsSuccLimit o
@@ -96,7 +96,7 @@ theorem isOpen_iff {s : Set α} : IsOpen s ↔
   · simp [nhds_eq_pure.2 ho', ho, ho']
 
 @[to_dual]
-theorem accPt_principal {a : α} {s : Set α} :
+theorem accPt_principal {a : X} {s : Set X} :
     AccPt a (𝓟 s) ↔ ¬ IsMin a ∧ ∀ b < a, (s ∩ Ioo b a).Nonempty := by
   rw [accPt_iff_frequently]
   by_cases ha : IsMin a
@@ -106,17 +106,17 @@ theorem accPt_principal {a : α} {s : Set α} :
     grind
 
 @[to_dual]
-theorem _root_.AccPt.not_isMin {a : α} {s : Set α} (h : AccPt a (𝓟 s)) : ¬ IsMin a :=
+theorem _root_.AccPt.not_isMin {a : X} {s : Set X} (h : AccPt a (𝓟 s)) : ¬ IsMin a :=
   (accPt_principal.1 h).1
 
 @[to_dual]
-theorem _root_.AccPt.isSuccLimit {a : α} {s : Set α} (h : AccPt a (𝓟 s)) : IsSuccLimit a := by
+theorem _root_.AccPt.isSuccLimit {a : X} {s : Set X} (h : AccPt a (𝓟 s)) : IsSuccLimit a := by
   rw [isSuccLimit_iff, IsSuccPrelimit]
   simp_rw [accPt_principal, Set.Nonempty] at h
   grind [covBy_iff_Ioo_eq]
 
 @[to_dual]
-theorem isSuccLimit_of_mem_frontier {a : α} {s : Set α} (ha : a ∈ frontier s) : IsSuccLimit a := by
+theorem isSuccLimit_of_mem_frontier {a : X} {s : Set X} (ha : a ∈ frontier s) : IsSuccLimit a := by
   rw [← isOpen_singleton_iff.not_left]
   rw [frontier_eq_closure_inter_closure] at ha
   grind [mem_closure_iff, Set.Nonempty]

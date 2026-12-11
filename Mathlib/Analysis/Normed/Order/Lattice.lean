@@ -40,11 +40,11 @@ Motivated by the theory of Banach Lattices, this section introduces normed latti
 
 section SolidNorm
 
-/-- Let `α` be an `AddCommGroup` with a `Lattice` structure. A norm on `α` is _solid_ if, for `a`
-and `b` in `α`, with absolute values `|a|` and `|b|` respectively, `|a| ≤ |b|` implies `‖a‖ ≤ ‖b‖`.
+/-- Let `E` be an `AddCommGroup` with a `Lattice` structure. A norm on `E` is _solid_ if, for `a`
+and `b` in `E`, with absolute values `|a|` and `|b|` respectively, `|a| ≤ |b|` implies `‖a‖ ≤ ‖b‖`.
 -/
-class HasSolidNorm (α : Type*) [NormedAddCommGroup α] [Lattice α] : Prop where
-  solid : ∀ ⦃x y : α⦄, |x| ≤ |y| → ‖x‖ ≤ ‖y‖
+class HasSolidNorm (E : Type*) [NormedAddCommGroup E] [Lattice E] : Prop where
+  solid : ∀ ⦃x y : E⦄, |x| ≤ |y| → ‖x‖ ≤ ‖y‖
 
 variable {α : Type*} [NormedAddCommGroup α] [Lattice α] [HasSolidNorm α]
 

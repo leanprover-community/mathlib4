@@ -84,17 +84,17 @@ namespace MeasureTheory
 
 section AECover
 
-variable {α ι : Type*} [MeasurableSpace α] (μ : Measure α) (l : Filter ι)
+variable {X ι : Type*} [MeasurableSpace X] (μ : Measure X) (l : Filter ι)
 
-/-- A sequence `φ` of subsets of `α` is a `MeasureTheory.AECover` w.r.t. a measure `μ` and a filter
-`l` if almost every point (w.r.t. `μ`) of `α` eventually belongs to `φ n` (w.r.t. `l`), and if
+/-- A sequence `φ` of subsets of `X` is a `MeasureTheory.AECover` w.r.t. a measure `μ` and a filter
+`l` if almost every point (w.r.t. `μ`) of `X` eventually belongs to `φ n` (w.r.t. `l`), and if
 each `φ n` is measurable.  This definition is a technical way to avoid duplicating a lot of
 proofs.  It should be thought of as a sufficient condition for being able to interpret
 `∫ x, f x ∂μ` (if it exists) as the limit of `∫ x in φ n, f x ∂μ` as `n` tends to `l`.
 See for example `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated`,
 `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` and
 `MeasureTheory.AECover.integral_tendsto_of_countably_generated`. -/
-structure AECover (φ : ι → Set α) : Prop where
+structure AECover (φ : ι → Set X) : Prop where
   ae_eventually_mem : ∀ᵐ x ∂μ, ∀ᶠ i in l, x ∈ φ i
   protected measurableSet : ∀ i, MeasurableSet <| φ i
 
@@ -107,35 +107,35 @@ namespace AECover
 -/
 
 /-- Elementwise intersection of two `AECover`s is an `AECover`. -/
-theorem inter {φ ψ : ι → Set α} (hφ : AECover μ l φ) (hψ : AECover μ l ψ) :
+theorem inter {φ ψ : ι → Set X} (hφ : AECover μ l φ) (hψ : AECover μ l ψ) :
     AECover μ l (fun i ↦ φ i ∩ ψ i) where
   ae_eventually_mem := hψ.ae_eventually_mem.mp <| hφ.ae_eventually_mem.mono fun _ ↦ Eventually.and
   measurableSet _ := (hφ.measurableSet _).inter (hψ.measurableSet _)
 
-theorem superset {φ ψ : ι → Set α} (hφ : AECover μ l φ) (hsub : ∀ i, φ i ⊆ ψ i)
+theorem superset {φ ψ : ι → Set X} (hφ : AECover μ l φ) (hsub : ∀ i, φ i ⊆ ψ i)
     (hmeas : ∀ i, MeasurableSet (ψ i)) : AECover μ l ψ :=
   ⟨hφ.ae_eventually_mem.mono fun _x hx ↦ hx.mono fun i hi ↦ hsub i hi, hmeas⟩
 
-theorem mono_ac {ν : Measure α} {φ : ι → Set α} (hφ : AECover μ l φ) (hle : ν ≪ μ) :
+theorem mono_ac {ν : Measure X} {φ : ι → Set X} (hφ : AECover μ l φ) (hle : ν ≪ μ) :
     AECover ν l φ := ⟨hle hφ.ae_eventually_mem, hφ.measurableSet⟩
 
-theorem mono {ν : Measure α} {φ : ι → Set α} (hφ : AECover μ l φ) (hle : ν ≤ μ) :
+theorem mono {ν : Measure X} {φ : ι → Set X} (hφ : AECover μ l φ) (hle : ν ≤ μ) :
     AECover ν l φ := hφ.mono_ac hle.absolutelyContinuous
 
 end AECover
 
 section MetricSpace
 
-variable [PseudoMetricSpace α] [OpensMeasurableSpace α]
+variable [PseudoMetricSpace X] [OpensMeasurableSpace X]
 
-theorem aecover_ball {x : α} {r : ι → ℝ} (hr : Tendsto r l atTop) :
+theorem aecover_ball {x : X} {r : ι → ℝ} (hr : Tendsto r l atTop) :
     AECover μ l (fun i ↦ Metric.ball x (r i)) where
   measurableSet _ := Metric.isOpen_ball.measurableSet
   ae_eventually_mem := by
     filter_upwards with y
     filter_upwards [hr (Ioi_mem_atTop (dist x y))] with a ha using by simpa [dist_comm] using ha
 
-theorem aecover_closedBall {x : α} {r : ι → ℝ} (hr : Tendsto r l atTop) :
+theorem aecover_closedBall {x : X} {r : ι → ℝ} (hr : Tendsto r l atTop) :
     AECover μ l (fun i ↦ Metric.closedBall x (r i)) where
   measurableSet _ := Metric.isClosed_closedBall.measurableSet
   ae_eventually_mem := by
@@ -146,15 +146,15 @@ end MetricSpace
 
 section Preorderα
 
-variable [Preorder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b : ι → α}
+variable [Preorder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b : ι → X}
 
 theorem aecover_Ici (ha : Tendsto a l atBot) : AECover μ l fun i => Ici (a i) where
   ae_eventually_mem := ae_of_all μ ha.eventually_le_atBot
   measurableSet _ := measurableSet_Ici
 
 theorem aecover_Iic (hb : Tendsto b l atTop) : AECover μ l fun i => Iic <| b i :=
-  aecover_Ici (α := αᵒᵈ) hb
+  aecover_Ici (X := Xᵒᵈ) hb
 
 theorem aecover_Icc (ha : Tendsto a l atBot) (hb : Tendsto b l atTop) :
     AECover μ l fun i => Icc (a i) (b i) :=
@@ -164,34 +164,34 @@ end Preorderα
 
 section LinearOrderα
 
-variable [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b : ι → α} (ha : Tendsto a l atBot) (hb : Tendsto b l atTop)
+variable [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b : ι → X} (ha : Tendsto a l atBot) (hb : Tendsto b l atTop)
 
 include ha in
-theorem aecover_Ioi [NoMinOrder α] : AECover μ l fun i => Ioi (a i) where
+theorem aecover_Ioi [NoMinOrder X] : AECover μ l fun i => Ioi (a i) where
   ae_eventually_mem := ae_of_all μ ha.eventually_lt_atBot
   measurableSet _ := measurableSet_Ioi
 
 include hb in
-theorem aecover_Iio [NoMaxOrder α] : AECover μ l fun i => Iio (b i) := aecover_Ioi (α := αᵒᵈ) hb
+theorem aecover_Iio [NoMaxOrder X] : AECover μ l fun i => Iio (b i) := aecover_Ioi (X := Xᵒᵈ) hb
 
 include ha hb
 
-theorem aecover_Ioo [NoMinOrder α] [NoMaxOrder α] : AECover μ l fun i => Ioo (a i) (b i) :=
+theorem aecover_Ioo [NoMinOrder X] [NoMaxOrder X] : AECover μ l fun i => Ioo (a i) (b i) :=
   (aecover_Ioi ha).inter (aecover_Iio hb)
 
-theorem aecover_Ioc [NoMinOrder α] : AECover μ l fun i => Ioc (a i) (b i) :=
+theorem aecover_Ioc [NoMinOrder X] : AECover μ l fun i => Ioc (a i) (b i) :=
   (aecover_Ioi ha).inter (aecover_Iic hb)
 
-theorem aecover_Ico [NoMaxOrder α] : AECover μ l fun i => Ico (a i) (b i) :=
+theorem aecover_Ico [NoMaxOrder X] : AECover μ l fun i => Ico (a i) (b i) :=
   (aecover_Ici ha).inter (aecover_Iio hb)
 
 end LinearOrderα
 
 section FiniteIntervals
 
-variable [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b c d : ι → α} {A B : α} (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B))
+variable [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b c d : ι → X} {A B : X} (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B))
   (hc : Tendsto c l atBot) (hd : Tendsto d l atTop)
 
 include ha in
@@ -202,7 +202,7 @@ theorem aecover_Ioi_of_Ioi : AECover (μ.restrict (Ioi A)) l fun i ↦ Ioi (a i)
 
 include hb in
 theorem aecover_Iio_of_Iio : AECover (μ.restrict (Iio B)) l fun i ↦ Iio (b i) :=
-  aecover_Ioi_of_Ioi (α := αᵒᵈ) hb
+  aecover_Ioi_of_Ioi (X := Xᵒᵈ) hb
 
 include ha in
 theorem aecover_Ioi_of_Ici : AECover (μ.restrict (Ioi A)) l fun i ↦ Ici (a i) :=
@@ -210,7 +210,7 @@ theorem aecover_Ioi_of_Ici : AECover (μ.restrict (Ioi A)) l fun i ↦ Ici (a i)
 
 include hb in
 theorem aecover_Iio_of_Iic : AECover (μ.restrict (Iio B)) l fun i ↦ Iic (b i) :=
-  aecover_Ioi_of_Ici (α := αᵒᵈ) hb
+  aecover_Ioi_of_Ici (X := Xᵒᵈ) hb
 
 include hb hc in
 theorem aecover_Iio_of_Ico : AECover (μ.restrict (Iio B)) l fun i ↦ Ico (c i) (b i) where
@@ -221,7 +221,7 @@ theorem aecover_Iio_of_Ico : AECover (μ.restrict (Iio B)) l fun i ↦ Ico (c i)
   measurableSet _ := measurableSet_Ico
 
 include hd in
-theorem aecover_Ici_of_Ico [NoMaxOrder α] : AECover (μ.restrict (Ici B)) l fun i ↦ Ico B (d i) where
+theorem aecover_Ici_of_Ico [NoMaxOrder X] : AECover (μ.restrict (Ici B)) l fun i ↦ Ico B (d i) where
   ae_eventually_mem := by
     refine (ae_restrict_mem measurableSet_Ici).mono fun _x hx ↦ ?_
     simp only [mem_Ico, eventually_and]
@@ -297,30 +297,30 @@ theorem aecover_Icc_of_Ioo (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B
 
 end FiniteIntervals
 
-protected theorem AECover.restrict {φ : ι → Set α} (hφ : AECover μ l φ) {s : Set α} :
+protected theorem AECover.restrict {φ : ι → Set X} (hφ : AECover μ l φ) {s : Set X} :
     AECover (μ.restrict s) l φ :=
   hφ.mono Measure.restrict_le_self
 
-theorem aecover_restrict_of_ae_imp {s : Set α} {φ : ι → Set α} (hs : MeasurableSet s)
+theorem aecover_restrict_of_ae_imp {s : Set X} {φ : ι → Set X} (hs : MeasurableSet s)
     (ae_eventually_mem : ∀ᵐ x ∂μ, x ∈ s → ∀ᶠ n in l, x ∈ φ n)
     (measurable : ∀ n, MeasurableSet <| φ n) : AECover (μ.restrict s) l φ where
   ae_eventually_mem := by rwa [ae_restrict_iff' hs]
   measurableSet := measurable
 
-theorem AECover.inter_restrict {φ : ι → Set α} (hφ : AECover μ l φ) {s : Set α}
+theorem AECover.inter_restrict {φ : ι → Set X} (hφ : AECover μ l φ) {s : Set X}
     (hs : MeasurableSet s) : AECover (μ.restrict s) l fun i => φ i ∩ s :=
   aecover_restrict_of_ae_imp hs
     (hφ.ae_eventually_mem.mono fun _x hx hxs => hx.mono fun _i hi => ⟨hi, hxs⟩) fun i =>
     (hφ.measurableSet i).inter hs
 
-theorem AECover.ae_tendsto_indicator {β : Type*} [Zero β] [TopologicalSpace β] (f : α → β)
-    {φ : ι → Set α} (hφ : AECover μ l φ) :
+theorem AECover.ae_tendsto_indicator {β : Type*} [Zero β] [TopologicalSpace β] (f : X → β)
+    {φ : ι → Set X} (hφ : AECover μ l φ) :
     ∀ᵐ x ∂μ, Tendsto (fun i => (φ i).indicator f x) l (𝓝 <| f x) :=
   hφ.ae_eventually_mem.mono fun _x hx =>
     tendsto_const_nhds.congr' <| hx.mono fun _n hn => (indicator_of_mem hn _).symm
 
 theorem AECover.aemeasurable {β : Type*} [MeasurableSpace β] [l.IsCountablyGenerated] [l.NeBot]
-    {f : α → β} {φ : ι → Set α} (hφ : AECover μ l φ)
+    {f : X → β} {φ : ι → Set X} (hφ : AECover μ l φ)
     (hfm : ∀ i, AEMeasurable f (μ.restrict <| φ i)) : AEMeasurable f μ := by
   obtain ⟨u, hu⟩ := l.exists_seq_tendsto
   have := aemeasurable_iUnion_iff.mpr fun n : ℕ => hfm (u n)
@@ -328,8 +328,8 @@ theorem AECover.aemeasurable {β : Type*} [MeasurableSpace β] [l.IsCountablyGen
   filter_upwards [hφ.ae_eventually_mem] with x hx using
     mem_iUnion.mpr (hu.eventually hx).exists
 
-theorem AECover.aestronglyMeasurable {β : Type*} [TopologicalSpace β] [PseudoMetrizableSpace β]
-    [l.IsCountablyGenerated] [l.NeBot] {f : α → β} {φ : ι → Set α} (hφ : AECover μ l φ)
+theorem AECover.aestronglyMeasurable {Y : Type*} [TopologicalSpace Y] [PseudoMetrizableSpace Y]
+    [l.IsCountablyGenerated] [l.NeBot] {f : X → Y} {φ : ι → Set X} (hφ : AECover μ l φ)
     (hfm : ∀ i, AEStronglyMeasurable f (μ.restrict <| φ i)) : AEStronglyMeasurable f μ := by
   obtain ⟨u, hu⟩ := l.exists_seq_tendsto
   have := aestronglyMeasurable_iUnion_iff.mpr fun n : ℕ => hfm (u n)
