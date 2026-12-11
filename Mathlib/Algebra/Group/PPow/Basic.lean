@@ -52,17 +52,11 @@ section CommSemigroup
 variable [CommSemigroup M]
 
 /-- `(· ^ (n : ℕ+))` as a `MulHom`. -/
-@[to_additive
+@[expose, to_additive (attr := simps)
   /-- `((n : ℕ+) • ·)` as an `AddHom`. -/]
 def ppowMulHom (n : ℕ+) : M →ₙ* M where
   toFun x := x ^ n
   map_mul' := mul_ppow (n := n)
-
--- unclear why `simps` doesn't work, nor `rfl`
-@[to_additive (attr := simp)]
-lemma ppowMulHom_apply (n : ℕ+) (x : M) : ppowMulHom n x = x ^ n := by
-  rw [ppowMulHom]
-  rfl
 
 end CommSemigroup
 
