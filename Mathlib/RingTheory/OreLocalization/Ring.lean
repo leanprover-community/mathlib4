@@ -6,8 +6,8 @@ Authors: Jakob von Raumer, Kevin Klinge, Andrew Yang
 module
 
 public import Mathlib.Algebra.Algebra.Defs
-public import Mathlib.Algebra.Group.PPow.Basic -- FIXME: move
 public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Group.PPow.Basic
 public import Mathlib.RingTheory.OreLocalization.NonZeroDivisors
 
 set_option doc.verso true
@@ -25,16 +25,6 @@ The `Monoid` and `DistribMulAction` instances and additive versions are provided
 assert_not_exists Subgroup
 
 universe u
-
--- FIXME: move
-instance AddSemigroup.instPNatMulAction {S : Type*} [AddSemigroup S] :
-    MulAction ℕ+ S where
-  mul_smul n m x := by
-    induction n with
-    | one => simp
-    | succ n IH =>
-      simp [add_mul, one_mul, add_psmul, IH]
-  one_smul := one_psmul
 
 namespace OreLocalization
 

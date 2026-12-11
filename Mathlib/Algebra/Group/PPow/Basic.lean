@@ -5,6 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.PPow.Defs
 public import Mathlib.Data.PNat.Algebra
 
@@ -41,6 +42,10 @@ lemma ppow_mul (x : M) (n m : ℕ+) : x ^ (n * m) = (x ^ n) ^ m :=
   m.recOn (by simp) fun k hk => by simp [mul_add, ppow_add, hk]
 
 end Semigroup
+
+instance AddSemigroup.instPNatMulAction [AddSemigroup M] : MulAction ℕ+ M where
+  one_smul := one_psmul
+  mul_smul n m x := by rw [mul_comm, mul_psmul]
 
 section CommSemigroup
 
