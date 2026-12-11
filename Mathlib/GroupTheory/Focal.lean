@@ -33,7 +33,7 @@ This file defines the focal subgroup and proves the Focal Subgroup Theorem.
 
 ## References
 
-* [D. Gorenstein, *Finite Groups*][Gorenstein1968]
+* [D. Gorenstein, _Finite Groups_][Gorenstein1968]
 -/
 
 @[expose] public section
@@ -84,7 +84,6 @@ lemma focalSubgroup_le : focalSubgroup H ≤ H := by
 @[to_additive (attr := simp)]
 theorem map_focalSubgroupOf : H.focalSubgroupOf.map H.subtype = H.focalSubgroup :=
   map_subgroupOf_eq_of_le H.focalSubgroup_le
-
 
 /-- Lemma: H* is a normal subgroup of H. -/
 @[to_additive /-- Lemma: H* is a normal subgroup of H. -/]

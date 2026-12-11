@@ -20,10 +20,10 @@ right-closed left-infinite intervals.
 
 ## Main statements
 
-- `IsLower.t0Space` - the lower topology on a partial order is T₀
-- `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
+* `IsLower.t0Space` - the lower topology on a partial order is T₀
+* `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
   subsets form a basis for the lower topology
-- `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
+* `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
 
 ## Implementation notes
 
@@ -44,7 +44,7 @@ of the lower topology to the spectrum of a complete lattice coincides with the h
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
 
 ## Tags
 
@@ -302,18 +302,6 @@ lemma continuous_iff_Ici [TopologicalSpace β] {f : β → α} :
 
 end Preorder
 
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsLower α]
-
--- see Note [lower instance priority]
-/-- The lower topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h =>
-    Ici_injective <| by simpa only [inseparable_iff_closure_eq, closure_singleton] using h
-
-end PartialOrder
-
 section LinearOrder
 
 variable [LinearOrder α] [TopologicalSpace α] [IsLower α]
@@ -374,7 +362,6 @@ lemma isTopologicalSpace_basis (U : Set α) : IsOpen U ↔ U = univ ∨ ∃ a, (
 end CompleteLinearOrder
 
 end IsLower
-
 
 namespace IsUpper
 
@@ -440,18 +427,6 @@ lemma continuous_iff_Iic [TopologicalSpace β] {f : β → α} :
   IsLower.continuous_iff_Ici (α := αᵒᵈ)
 
 end Preorder
-
-
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsUpper α]
-
--- see Note [lower instance priority]
-/-- The upper topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  IsLower.t0Space (α := αᵒᵈ)
-
-end PartialOrder
 
 section LinearOrder
 
@@ -530,7 +505,7 @@ protected lemma _root_.sInfHom.continuous (f : sInfHom α β) : Continuous f := 
   refine IsLower.continuous_iff_Ici.2 fun b => ?_
   convert isClosed_Ici (a := sInf <| f ⁻¹' Ici b)
   refine Subset.antisymm (fun a => sInf_le) fun a ha => le_trans ?_ <|
-    OrderHomClass.mono (f : α →o β) ha
+    OrderHomClass.mono (OrderHom.ofClass f) ha
   refine LE.le.trans ?_ (map_sInf f _).ge
   simp
 

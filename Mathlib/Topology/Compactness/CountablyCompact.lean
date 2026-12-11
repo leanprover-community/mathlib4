@@ -43,7 +43,7 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 
 ## References
 
-* [Engelking, *General Topology*][engelking1989]
+* [Engelking, _General Topology_][engelking1989]
 -/
 
 @[expose] public section
@@ -356,9 +356,6 @@ theorem IsLindelof.isCompact (hA : IsCountablyCompact A) (hl : IsLindelof A) :
 theorem LindelofSpace.compactSpace {X : Type*} [TopologicalSpace X]
     [LindelofSpace X] [h : CountablyCompactSpace X] : CompactSpace X where
   isCompact_univ := isLindelof_univ.isCompact h.isCountablyCompact_univ
-
-@[deprecated (since := "2026-05-19")]
-alias LindelofSpace.CompactSpace := LindelofSpace.compactSpace
 
 /-- In a Hereditarily Lindelöf space, a countably compact set is compact. -/
 theorem IsCountablyCompact.isCompact [HereditarilyLindelofSpace E]

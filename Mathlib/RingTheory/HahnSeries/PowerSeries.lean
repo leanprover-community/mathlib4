@@ -37,11 +37,10 @@ we get the more familiar semiring of formal power series with coefficients in `R
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- [J. van der Hoeven, _Operators on Generalized Power Series_][van_der_hoeven]
 -/
 
 @[expose] public section
-
 
 open Finset Function Polynomial
 

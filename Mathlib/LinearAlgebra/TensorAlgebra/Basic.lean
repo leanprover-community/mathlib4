@@ -40,7 +40,6 @@ modulo the additional relations making the inclusion of `M` into an `R`-linear m
 
 @[expose] public section
 
-
 variable (R : Type*) [CommSemiring R]
 variable (M : Type*) [AddCommMonoid M] [Module R M]
 
@@ -266,10 +265,12 @@ theorem toTrivSqZeroExt_ι (x : M) [Module Rᵐᵒᵖ M] [IsCentralScalar R M] :
     toTrivSqZeroExt (ι R x) = TrivSqZeroExt.inr x :=
   lift_ι_apply _ _
 
-/-- The left-inverse of `ι`.
+/--
+The left-inverse of `ι`.
 
 As an implementation detail, we implement this using `TrivSqZeroExt` which has a suitable
-algebra structure. -/
+algebra structure.
+-/
 def ιInv : TensorAlgebra R M →ₗ[R] M := by
   letI : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   haveI : IsCentralScalar R M := ⟨fun r m => rfl⟩
@@ -317,9 +318,11 @@ theorem ι_range_disjoint_one :
 
 variable (R M)
 
-/-- Construct a product of `n` elements of the module within the tensor algebra.
+/--
+Construct a product of `n` elements of the module within the tensor algebra.
 
-See also `PiTensorProduct.tprod`. -/
+See also `PiTensorProduct.tprod`.
+-/
 def tprod (n : ℕ) : (Fin n → M) →ₘₗ[R] TensorAlgebra R M :=
   (MultilinearMap.mkPiAlgebraFin R n (TensorAlgebra R M)).compLinearMap fun _ => ι R
 
