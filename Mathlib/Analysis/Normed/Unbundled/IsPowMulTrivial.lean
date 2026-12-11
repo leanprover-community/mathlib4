@@ -14,9 +14,9 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Triviality of power-multiplicative ring norms
+# Bounded norms and integral extensions
 
-In this file, we prove triviality of power-multiplicative ring norms on integral elements.
+In this file, we prove that power-multiplicative ring norms are bounded on integral elements.
 
 ## Main Results
 
