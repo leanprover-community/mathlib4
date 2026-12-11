@@ -19,9 +19,9 @@ In this file, we implement notions of measure-theoretic recurrence of sets as we
 dynamical systems.
 
 ## Main definitions
-* `IsRecurrent`: given a map `f : α → α` and a measure `μ`, a set `s` is said to be *recurrent* if
+* `IsRecurrent`: given a map `f : α → α` and a measure `μ`, a set `s` is said to be _recurrent_ if
   `μ`-almost every point in `s` returns to `s` after some number of iterations of `f`.
-* `Conservative`: a map `f : α → α` is said to be a *conservative* system with respect to a measure
+* `Conservative`: a map `f : α → α` is said to be a _conservative_ system with respect to a measure
   `μ` if `f` is non-singular (`QuasiMeasurePreserving`) and all measurable sets are recurrent.
 
 ## Main results
@@ -234,7 +234,7 @@ end Set
 
 namespace MeasureTheory
 
-/-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is *conservative*
+/-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is _conservative_
 if any measurable set `s` is recurrent, i.e. almost every point `x` returns to `s` under some
 iteration of `f`. -/
 structure Conservative (f : α → α) (μ : Measure α) : Prop extends QuasiMeasurePreserving f μ μ where
