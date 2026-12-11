@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Objects which cover the terminal object
 

@@ -14,6 +14,10 @@ public import Mathlib.Tactic.MinImports
 
 meta import Lean.Elab.Command
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
 

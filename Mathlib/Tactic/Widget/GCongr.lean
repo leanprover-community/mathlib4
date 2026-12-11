@@ -9,6 +9,9 @@ public meta import ProofWidgets.Component.Basic
 public import Mathlib.Tactic.Widget.SelectPanelUtils
 
 meta import ProofWidgets.Component.OfRpcMethod
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # GCongr widget
 

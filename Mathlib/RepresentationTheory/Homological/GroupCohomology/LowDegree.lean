@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The low-degree cohomology of a `k`-linear `G`-representation
 

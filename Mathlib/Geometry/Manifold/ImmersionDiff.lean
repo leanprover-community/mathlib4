@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Immersions in the sense of differentials
 

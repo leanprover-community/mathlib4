@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.Instances.RealVectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relationships between unique differentiability over `ℝ` and `ℂ`
 

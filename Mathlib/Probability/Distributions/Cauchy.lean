@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cauchy Distribution over ℝ
 

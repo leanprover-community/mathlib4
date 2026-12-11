@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.Analysis.Matrix.PosDef
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # LDL decomposition
 

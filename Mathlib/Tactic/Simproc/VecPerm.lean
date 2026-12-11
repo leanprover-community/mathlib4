@@ -8,6 +8,10 @@ module
 public meta import Mathlib.Util.Qq
 public import Mathlib.Data.Fin.Tuple.Reflection
 
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The vecPerm simproc
 

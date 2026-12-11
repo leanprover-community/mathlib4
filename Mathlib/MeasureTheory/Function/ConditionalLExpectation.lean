@@ -9,6 +9,9 @@ public import Mathlib.Probability.Notation
 
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditional Lebesgue expectation
 

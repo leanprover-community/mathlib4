@@ -11,6 +11,9 @@ public meta import ProofWidgets.Component.MakeEditLink
 public meta import ProofWidgets.Data.Html
 public import Mathlib.Tactic.Widget.SelectInsertParamsClass
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Selection panel utilities
 

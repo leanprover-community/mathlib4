@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 public import Mathlib.Topology.ContinuousMap.Ordered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous functions as a star-ordered ring
 

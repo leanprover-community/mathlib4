@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completeness of spaces of linear and multilinear maps
 

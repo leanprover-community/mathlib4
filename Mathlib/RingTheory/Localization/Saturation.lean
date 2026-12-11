@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Saturation
 public import Mathlib.RingTheory.Localization.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localization and submonoid saturation
 

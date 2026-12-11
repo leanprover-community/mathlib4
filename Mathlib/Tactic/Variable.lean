@@ -9,6 +9,9 @@ public meta import Lean.Linter.UnusedVariables
 public meta import Lean.Meta.Tactic.TryThis
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `variable?` command
 
@@ -46,6 +49,8 @@ def bracketedBinderType : Syntax → Option Term
   | `(bracketedBinderF|[$[$_ :]? $ty])               => some ty
   | _                                                => none
 
+
+set_option doc.verso false
 /-- The `variable?` command has the same syntax as `variable`, but it will auto-insert
 missing instance arguments wherever they are needed.
 It does not add variables that can already be deduced from others in the current context.
@@ -84,6 +89,8 @@ for quantified binders such as `[∀ i, F i]`. -/
 syntax (name := «variable?»)
   "variable?" (ppSpace bracketedBinder)* (" =>" (ppSpace bracketedBinder)*)? : command
 
+
+set_option doc.verso true
 /--
 Attribute to record aliases for the `variable?` command. Aliases are structures that have no
 fields, and additional typeclasses are recorded as _arguments_ to the structure.

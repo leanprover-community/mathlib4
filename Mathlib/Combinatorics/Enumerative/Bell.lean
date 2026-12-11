@@ -9,6 +9,9 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bell numbers for multisets
 

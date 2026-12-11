@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.ZPow
 
 import Mathlib.Algebra.Star.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hermitian matrices
 

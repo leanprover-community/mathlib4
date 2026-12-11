@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Sheaf.Smooth
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth manifolds as locally ringed spaces
 

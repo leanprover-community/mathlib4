@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Function types of a given heterogeneous arity
 

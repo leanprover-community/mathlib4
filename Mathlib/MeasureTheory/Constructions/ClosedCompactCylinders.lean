@@ -10,6 +10,9 @@ public import Mathlib.Topology.Compactness.CompactSystem
 
 import Mathlib.MeasureTheory.Constructions.Cylinders
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cylinders with closed compact bases
 

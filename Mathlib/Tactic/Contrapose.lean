@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Push
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Contrapose
 
@@ -43,6 +46,8 @@ lemma contrapose_iff₂ {p q : Prop} : (p ↔ ¬ q) → (¬ p ↔ q) := (iff_not
 lemma contrapose_iff₃ {p q : Prop} : (¬ p ↔ q) → (p ↔ ¬ q) := (not_iff_comm.trans Iff.comm).mp
 lemma contrapose_iff₄ {p q : Prop} : (p ↔ q) → (¬ p ↔ ¬ q) := fun ⟨h₁, h₂⟩ ↦ ⟨mt h₂, mt h₁⟩
 
+
+set_option doc.verso false
 /--
 `contrapose` transforms the main goal into its contrapositive. If the goal has the form `⊢ P → Q`,
 then `contrapose` turns it into `⊢ ¬ Q → ¬ P`. If the goal has the form `⊢ P ↔ Q`, then `contrapose`
@@ -85,6 +90,8 @@ example (H : ¬ R → ¬ P ∨ ¬ Q) : (P ∧ Q) → R := by
 ```
 -/
 syntax (name := contrapose) "contrapose" (ppSpace colGt ident (" with " ident)?)? : tactic
+
+set_option doc.verso true
 macro_rules
   | `(tactic| contrapose $e) => `(tactic| (revert $e:ident; contrapose; intro $e:ident))
   | `(tactic| contrapose $e with $e') => `(tactic| (revert $e:ident; contrapose; intro $e':ident))

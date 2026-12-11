@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditions under which the complex of morphisms is bounded below
 

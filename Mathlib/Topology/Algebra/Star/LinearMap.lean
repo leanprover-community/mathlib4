@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Star.LinearMap
 public import Mathlib.Topology.Algebra.Module.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intrinsic star operation on continuous linear maps
 
