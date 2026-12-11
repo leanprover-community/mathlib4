@@ -160,7 +160,7 @@ from mathlib: in summary,
   particularly so when the first tactic of the proof is `exact`
 * when using the old syntax as `obtain foo : type; · proof`, there is an intermediate state with
   multiple goals right before the focusing dot. This can be confusing.
-* the old syntax *could* be slightly nicer when deferring goals: however, this is rare.
+* the old syntax _could_ be slightly nicer when deferring goals: however, this is rare.
   In the 30 replacements of the last PR, this occurred twice. In both cases, the `suffices` tactic
   could also be used, as was in fact clearer.
 -/

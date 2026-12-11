@@ -54,8 +54,8 @@ earlier file and give it a proper API.
 
 ## References
 
-* [*Applications of the FKG Inequality and Its Relatives*, Graham][Graham1983]
-* [*A lattice is distributive iff |A| |B| ≤ |A ∨ B| |A ∧ B|*, Daykin][Daykin1977]
+* [_Applications of the FKG Inequality and Its Relatives_, Graham][Graham1983]
+* [_A lattice is distributive iff |A| |B| ≤ |A ∨ B| |A ∧ B|_, Daykin][Daykin1977]
 -/
 
 public section

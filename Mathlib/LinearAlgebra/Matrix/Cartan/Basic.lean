@@ -48,8 +48,8 @@ joined only to a given index.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] plates I -- IX
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
+* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] plates I -- IX
+* [J. Humphreys, _Introduction to Lie Algebras and Representation Theory_][humphreys1972]
   Chapter 11
 
 ## Tags

@@ -48,7 +48,7 @@ all non-identity elements belong to the same (`Mul`-)`ArchimedeanClass`:
 ## Implementation notes
 
 Archimedean classes are equipped with a linear order, where elements with smaller absolute value
-are placed in a *higher* classes by convention. Ordering backwards this way simplifies
+are placed in a _higher_ classes by convention. Ordering backwards this way simplifies
 formalization of theorems such as the Hahn embedding theorem.
 
 To naturally derive this order, we first define it on the underlying group via the type

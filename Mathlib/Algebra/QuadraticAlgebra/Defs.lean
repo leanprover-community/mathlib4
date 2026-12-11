@@ -18,7 +18,7 @@ and define some algebraic structures on it.
 ## Main definitions
 
 * `QuadraticAlgebra R a b`:
-  [Bourbaki, *Algebra I*][bourbaki1989] with coefficients `a`, `b` in `R`.
+  [Bourbaki, _Algebra I_][bourbaki1989] with coefficients `a`, `b` in `R`.
 
 ## Implementation notes
 

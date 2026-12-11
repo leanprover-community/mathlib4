@@ -11,7 +11,7 @@ public import Mathlib.Topology.Category.Profinite.Basic
 /-!
 # Compacta and Compact Hausdorff Spaces
 
-Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+Recall that, given a monad `M` on `Type*`, an _algebra_ for `M` consists of the following data:
 
 * A type `X : Type*`
 * A "structure" map `M X → X`.
@@ -23,8 +23,8 @@ See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, 
 following link.
 https://ncatlab.org/nlab/show/monad
 
-This file proves the equivalence between the category of *compact Hausdorff topological spaces*
-and the category of algebras for the *ultrafilter monad*.
+This file proves the equivalence between the category of _compact Hausdorff topological spaces_
+and the category of algebras for the _ultrafilter monad_.
 
 ## Notation
 

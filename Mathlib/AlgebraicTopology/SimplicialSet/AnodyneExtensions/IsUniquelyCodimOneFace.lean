@@ -20,7 +20,7 @@ study of strong (inner) anodyne extensions.
 
 ## References
 
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+* [Sean Moss, _Another approach to the Kan-Quillen model structure_][moss-2020]
 -/
 
 @[expose] public section

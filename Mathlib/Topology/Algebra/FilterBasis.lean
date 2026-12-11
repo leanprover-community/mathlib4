@@ -32,7 +32,7 @@ Given a group `G` and a ring `R`:
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
+* [N. Bourbaki, _General Topology_][bourbaki1966]
 -/
 
 @[expose] public section

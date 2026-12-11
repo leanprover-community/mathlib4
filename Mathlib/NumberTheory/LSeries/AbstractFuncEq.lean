@@ -15,7 +15,7 @@ zeta and L-functions.
 
 ### FE-pairs
 
-We define a *weak FE-pair* to be a pair of functions `f, g` on the reals which are locally
+We define a _weak FE-pair_ to be a pair of functions `f, g` on the reals which are locally
 integrable on `(0, ∞)`, have the form "constant" + "rapidly decaying term" at `∞`, and satisfy a
 functional equation of the form
 
@@ -38,8 +38,8 @@ The poles (and their residues) are explicitly given in terms of `f₀` and `g₀
 
 ### Main definitions and results
 
-See the sections *Main theorems on weak FE-pairs* and
-*Main theorems on strong FE-pairs* below.
+See the sections _Main theorems on weak FE-pairs_ and
+_Main theorems on strong FE-pairs_ below.
 
 * Weak FE pairs:
   * `WeakFEPair.Λ₀`: and `WeakFEPair.Λ`: functions of `s : ℂ`
