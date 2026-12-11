@@ -9,6 +9,9 @@ public import Mathlib.SetTheory.Ordinal.FixedPoint
 
 import Mathlib.Order.Cofinal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Principal ordinals
 

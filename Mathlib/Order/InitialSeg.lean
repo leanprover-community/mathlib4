@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Hom.Lex
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Initial and principal segments
 
@@ -185,9 +188,11 @@ theorem antisymm_symm [IsWellOrder α r] [IsWellOrder β s] (f : r ≼i s) (g : 
     (antisymm f g).symm = antisymm g f :=
   RelIso.coe_fn_injective rfl
 
-/-- An initial segment embedding is either an isomorphism, or a principal segment embedding.
+/--
+An initial segment embedding is either an isomorphism, or a principal segment embedding.
 
-See also `InitialSeg.ltOrEq`. -/
+See also `InitialSeg.ltOrEq`.
+-/
 theorem eq_or_principal [IsWellOrder β s] (f : r ≼i s) :
     Surjective f ∨ ∃ b, ∀ x, x ∈ Set.range f ↔ s x b := by
   apply or_iff_not_imp_right.2
@@ -525,10 +530,12 @@ private theorem collapseF_not_lt [IsWellOrder β s] (f : r ↪r s) (a : α) {b}
   dsimp only
   exact WellFounded.not_lt_min _ {b | ∀ a', r a' a → s (collapseF f a') b} h
 
-/-- Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
+/--
+Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
 subsequent element in `α` is mapped to the least element in `β` that hasn't been used yet.
 
-This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`. -/
+This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`.
+-/
 @[no_expose]
 noncomputable def RelEmbedding.collapse [IsWellOrder β s] (f : r ↪r s) : r ≼i s :=
   have H := RelEmbedding.isWellOrder f

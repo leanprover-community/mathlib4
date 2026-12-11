@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.HorizontalComposition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivability structures deduced from localized equivalences
 
@@ -23,6 +26,7 @@ L|        |R
  W₁' ---> W₂'
       B
 ```
+
 In this file, we obtain the lemma
 `LocalizerMorphism.isRightDerivabilityStructure_of_isLocalizedEquivalence` which shows
 that if both `L` and `R` are localized equivalences (with `R.functor` essentially surjective),

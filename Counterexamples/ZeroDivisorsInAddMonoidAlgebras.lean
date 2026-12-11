@@ -85,7 +85,7 @@ theorem zero_divisors_of_torsion {R A} [Nontrivial R] [Ring R] [AddMonoid A] (a 
       ?_⟩
   · apply_fun fun x : R[A] => x.coeff 0
     refine ne_of_eq_of_ne (?_ : (_ : R) = 1) one_ne_zero
-    simp only [single_pow, one_pow, coeff_sum, coeff_single, Finset.sum_apply']
+    simp only [single_pow, one_pow, coeff_sum, coeff_single, sum_apply]
     refine (Finset.sum_eq_single 0 ?_ ?_).trans ?_
     · intro b hb b0
       rw [Finsupp.single_eq_of_ne']

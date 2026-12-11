@@ -238,9 +238,11 @@ def LocallyFiniteOrderTop.ofIci (α : Type*) [PartialOrder α] [DecidableEq α]
 variable {α β : Type*}
 
 -- See note [reducible non-instances]
-/-- An empty type is locally finite.
+/--
+An empty type is locally finite.
 
-This is not an instance as it would not be defeq to more specific instances. -/
+This is not an instance as it would not be defeq to more specific instances.
+-/
 protected abbrev IsEmpty.toLocallyFiniteOrder [Preorder α] [IsEmpty α] : LocallyFiniteOrder α where
   finsetIcc := isEmptyElim
   finsetIco := isEmptyElim
@@ -455,7 +457,8 @@ end Finset
 namespace Mathlib.Meta
 open Lean Elab Term Meta Batteries.ExtendedBinder
 
-/-- Elaborate set builder notation for `Finset`.
+/--
+Elaborate set builder notation for `Finset`.
 
 * `{x ≤ a | p x}` is elaborated as `Finset.filter (fun x ↦ p x) (Finset.Iic a)` if the expected type
   is `Finset ?α`.
@@ -566,7 +569,8 @@ noncomputable def LocallyFiniteOrder.ofFiniteIcc (h : ∀ a b : α, (Set.Icc a b
   @LocallyFiniteOrder.ofIcc' α _ (Classical.decRel _) (fun a b => (h a b).toFinset) fun a b x => by
     rw [Set.Finite.mem_toFinset, Set.mem_Icc]
 
-/-- A fintype is a locally finite order.
+/--
+A fintype is a locally finite order.
 
 This is not an instance as it would not be defeq to better instances such as
 `Fin.locallyFiniteOrder`.
