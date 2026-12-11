@@ -219,7 +219,7 @@ protected lemma IsSubwalk.reverse {u v u' v' : V} {p : G.Walk u v} {q : G.Walk u
   exact ⟨rv.reverse, ru.reverse, by simp [h, append_assoc]⟩
 
 @[simp]
-protected lemma IsSubwalk_reverse_iff {u v u' v' : V} {p : G.Walk u v} {q : G.Walk u' v'} :
+lemma isSubwalk_reverse_iff {u v u' v' : V} {p : G.Walk u v} {q : G.Walk u' v'} :
     p.reverse.IsSubwalk q.reverse ↔ p.IsSubwalk q :=
   ⟨fun h ↦ by simpa using h.reverse, IsSubwalk.reverse⟩
 
