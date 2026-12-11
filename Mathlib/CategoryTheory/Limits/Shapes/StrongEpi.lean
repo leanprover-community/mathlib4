@@ -33,7 +33,7 @@ Show that the dual of a strong epimorphism is a strong monomorphism, and vice ve
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1]
 -/
 
 public section

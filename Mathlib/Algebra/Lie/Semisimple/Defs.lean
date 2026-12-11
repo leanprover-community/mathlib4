@@ -67,8 +67,8 @@ whereas we reserve it for Lie algebras that are a direct sum of simple Lie algeb
 export HasTrivialRadical (radical_eq_bot)
 attribute [simp] radical_eq_bot
 
-/-- A Lie algebra *has central radical* if its radical coincides with its center. Such Lie algebras
-are called *reductive*, if the coefficients are a field of characteristic zero.
+/-- A Lie algebra _has central radical_ if its radical coincides with its center. Such Lie algebras
+are called _reductive_, if the coefficients are a field of characteristic zero.
 
 Note that there is absolutely [no agreement](https://mathoverflow.net/questions/284713/) on what
 the label 'reductive' should mean when the coefficients are not a field of characteristic zero. -/
@@ -92,7 +92,7 @@ class IsSimple : Prop where
   non_abelian : ¬IsLieAbelian L
 
 /--
-A *semisimple* Lie algebra is one that is a direct sum of non-abelian atomic ideals.
+A _semisimple_ Lie algebra is one that is a direct sum of non-abelian atomic ideals.
 These ideals are simple Lie algebras, by `LieAlgebra.IsSemisimple.isSimple_of_isAtom`.
 
 Note that the label 'semisimple' is apparently not universally agreed

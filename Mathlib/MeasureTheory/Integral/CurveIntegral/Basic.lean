@@ -107,7 +107,7 @@ about `CurveIntegrable` and `curveIntegral`. -/
 
 alias curveIntegralFun_def' := curveIntegralFun.eq_def
 
-/-- A 1-form `ω` is *curve integrable* along a path `γ`,
+/-- A 1-form `ω` is _curve integrable_ along a path `γ`,
 if the function `curveIntegralFun ω γ t = ω (γ t) (γ' t)` is integrable on `[0, 1]`.
 
 The actual definition uses `Path.extend γ`,

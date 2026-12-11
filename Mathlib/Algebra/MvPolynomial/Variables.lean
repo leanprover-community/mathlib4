@@ -13,7 +13,7 @@ public import Mathlib.Data.Finsupp.Lex
 
 This file establishes many results about the variable sets of a multivariate polynomial.
 
-The *variable set* of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
+The _variable set_ of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
 that appears in a monomial in $P$.
 
 ## Main declarations
