@@ -5,10 +5,7 @@ Authors: Johannes Hölzl, Yaël Dillies
 -/
 module
 
-public import Mathlib.Logic.Equiv.Set
-public import Mathlib.Logic.Pairwise
 public import Mathlib.Order.CompleteLattice.Lemmas
-public import Mathlib.Order.Directed
 public import Mathlib.Order.GaloisConnection.Basic
 
 /-!
@@ -46,8 +43,8 @@ distributive lattice.
 
 ## References
 
-* [Wikipedia, *Complete Heyting algebra*](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* [Francis Borceux, *Handbook of Categorical Algebra III*][borceux-vol3]
+* [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
+* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
 -/
 
 @[expose] public section
@@ -58,19 +55,23 @@ universe u v w w'
 
 variable {α : Type u} {β : Type v} {ι : Sort w} {κ : ι → Sort w'}
 
-/-- Structure containing the minimal axioms required to check that an order is a frame. Do NOT use,
+/--
+Structure containing the minimal axioms required to check that an order is a frame. Do NOT use,
 except for implementing `Order.Frame` via `Order.Frame.ofMinimalAxioms`.
 
 This structure omits the `himp`, `compl` fields, which can be recovered using
-`Order.Frame.ofMinimalAxioms`. -/
+`Order.Frame.ofMinimalAxioms`.
+-/
 structure Order.Frame.MinimalAxioms (α : Type u) [CompleteLattice α] where
   inf_sSup_le_iSup_inf (a : α) (s : Set α) : a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b
 
-/-- Structure containing the minimal axioms required to check that an order is a coframe. Do NOT
+/--
+Structure containing the minimal axioms required to check that an order is a coframe. Do NOT
 use, except for implementing `Order.Coframe` via `Order.Coframe.ofMinimalAxioms`.
 
 This structure omits the `sdiff`, `hnot` fields, which can be recovered using
-`Order.Coframe.ofMinimalAxioms`. -/
+`Order.Coframe.ofMinimalAxioms`.
+-/
 @[to_dual Frame.MinimalAxioms]
 structure Order.Coframe.MinimalAxioms (α : Type u) [CompleteLattice α] where
   iInf_sup_le_sup_sInf (a : α) (s : Set α) : ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s
@@ -91,12 +92,14 @@ open Order
 theorem inf_sSup_eq [Frame α] {s : Set α} {a : α} : a ⊓ sSup s = ⨆ b ∈ s, a ⊓ b :=
   gc_inf_himp.l_sSup
 
-/-- Structure containing the minimal axioms required to check that an order is a complete
+/--
+Structure containing the minimal axioms required to check that an order is a complete
 distributive lattice. Do NOT use, except for implementing `CompleteDistribLattice` via
 `CompleteDistribLattice.ofMinimalAxioms`.
 
 This structure omits the `himp`, `compl`, `sdiff`, `hnot` fields, which can be recovered using
-`CompleteDistribLattice.ofMinimalAxioms`. -/
+`CompleteDistribLattice.ofMinimalAxioms`.
+-/
 structure CompleteDistribLattice.MinimalAxioms (α : Type u) [CompleteLattice α] extends
     toFrame : Frame.MinimalAxioms α, toCoframe : Coframe.MinimalAxioms α where
 
@@ -112,12 +115,14 @@ class CompleteDistribLattice (α : Type*) extends Frame α, Coframe α, Biheytin
 
 attribute [to_dual existing] CompleteDistribLattice.toFrame
 
-/-- Structure containing the minimal axioms required to check that an order is a completely
+/--
+Structure containing the minimal axioms required to check that an order is a completely
 distributive. Do NOT use, except for implementing `CompletelyDistribLattice` via
 `CompletelyDistribLattice.ofMinimalAxioms`.
 
 This structure omits the `himp`, `compl`, `sdiff`, `hnot` fields, which can be recovered using
-`CompletelyDistribLattice.ofMinimalAxioms`. -/
+`CompletelyDistribLattice.ofMinimalAxioms`.
+-/
 structure CompletelyDistribLattice.MinimalAxioms (α : Type u) [CompleteLattice α] where
   protected iInf_iSup_eq {ι : Type u} {κ : ι → Type u} (f : ∀ a, κ a → α) :
     (⨅ a, ⨆ b, f a b) = ⨆ g : ∀ a, κ a, ⨅ a, f a (g a)
@@ -171,9 +176,11 @@ theorem of [Frame α] : MinimalAxioms α where
 
 end MinimalAxioms
 
-/-- Construct a frame instance using the minimal amount of work needed.
+/--
+Construct a frame instance using the minimal amount of work needed.
 
-This sets `a ⇨ b := sSup {c | c ⊓ a ≤ b}` and `aᶜ := a ⇨ ⊥`. -/
+This sets `a ⇨ b := sSup {c | c ⊓ a ≤ b}` and `aᶜ := a ⇨ ⊥`.
+-/
 -- See note [reducible non-instances]
 abbrev ofMinimalAxioms [CompleteLattice α] (minAx : MinimalAxioms α) : Frame α where
   compl a := sSup {c | c ⊓ a ≤ ⊥}
@@ -186,9 +193,11 @@ end Order.Frame
 
 namespace Order.Coframe
 
-/-- Construct a coframe instance using the minimal amount of work needed.
+/--
+Construct a coframe instance using the minimal amount of work needed.
 
-This sets `a \ b := sInf {c | a ≤ b ⊔ c}` and `￢a := ⊤ \ a`. -/
+This sets `a \ b := sInf {c | a ≤ b ⊔ c}` and `￢a := ⊤ \ a`.
+-/
 -- See note [reducible non-instances]
 @[to_dual existing]
 abbrev ofMinimalAxioms [CompleteLattice α] (minAx : MinimalAxioms α) : Coframe α where
@@ -213,10 +222,12 @@ variable [CompleteLattice α] (minAx : MinimalAxioms α)
 
 end MinimalAxioms
 
-/-- Construct a complete distrib lattice instance using the minimal amount of work needed.
+/--
+Construct a complete distrib lattice instance using the minimal amount of work needed.
 
 This sets `a ⇨ b := sSup {c | c ⊓ a ≤ b}`, `aᶜ := a ⇨ ⊥`, `a \ b := sInf {c | a ≤ b ⊔ c}` and
-`￢a := ⊤ \ a`. -/
+`￢a := ⊤ \ a`.
+-/
 -- See note [reducible non-instances]
 abbrev ofMinimalAxioms [CompleteLattice α] (minAx : MinimalAxioms α) :
     CompleteDistribLattice α where
@@ -231,13 +242,13 @@ private lemma iInf_iSup_eq' [CompleteLattice α] (minAx : MinimalAxioms α) (f :
     ⨅ i, ⨆ j, f i j = ⨆ g : ∀ i, κ i, ⨅ i, f i (g i) := by
   refine le_antisymm ?_ le_iInf_iSup
   calc
-    _ = ⨅ a : range (range <| f ·), ⨆ b : a.1, b.1 := by
+    _ = ⨅ a : range (range <| f ·), ⨆ b : a.val, b.val := by
       simp_rw [iInf_subtype, iInf_range, iSup_subtype, iSup_range]
     _ = _ := minAx.iInf_iSup_eq _
     _ ≤ _ := iSup_le fun g => by
-      refine le_trans ?_ <| le_iSup _ fun a => Classical.choose (g ⟨_, a, rfl⟩).2
+      refine le_trans ?_ <| le_iSup _ fun a => Classical.choose (g ⟨_, a, rfl⟩).property
       refine le_iInf fun a => le_trans (iInf_le _ ⟨range (f a), a, rfl⟩) ?_
-      rw [← Classical.choose_spec (g ⟨_, a, rfl⟩).2]
+      rw [← Classical.choose_spec (g ⟨_, a, rfl⟩).property]
 
 @[to_dual existing iInf_iSup_eq']
 private lemma iSup_iInf_eq [CompleteLattice α] (minAx : MinimalAxioms α) (f : ∀ i, κ i → α) :
@@ -267,7 +278,7 @@ theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α)
           | .up false => j := by simp [sSup_eq_iSup', iSup_unique, iInf_bool_eq]
       _ ≤ _ := by
         simp only [minAx.iInf_iSup_eq, iInf_ulift, iInf_bool_eq, iSup_le_iff]
-        exact fun x ↦ le_biSup _ (x (.up false)).2
+        exact fun x ↦ le_biSup _ (x (.up false)).property
   iInf_sup_le_sup_sInf a s := by
     calc
       _ ≤ ⨆ i : ULift.{u} Bool, ⨅ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
@@ -275,7 +286,7 @@ theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α)
           | .up true => a
           | .up false => j := by
         simp only [minAx.iSup_iInf_eq, iSup_ulift, iSup_bool_eq, le_iInf_iff]
-        exact fun x ↦ biInf_le _ (x (.up false)).2
+        exact fun x ↦ biInf_le _ (x (.up false)).property
       _ = _ := by simp [sInf_eq_iInf', iInf_unique, iSup_bool_eq]
 
 /-- The `CompletelyDistribLattice.MinimalAxioms` element corresponding to a frame. -/
@@ -283,10 +294,12 @@ theorem of [CompletelyDistribLattice α] : MinimalAxioms α := { ‹CompletelyDi
 
 end MinimalAxioms
 
-/-- Construct a completely distributive lattice instance using the minimal amount of work needed.
+/--
+Construct a completely distributive lattice instance using the minimal amount of work needed.
 
 This sets `a ⇨ b := sSup {c | c ⊓ a ≤ b}`, `aᶜ := a ⇨ ⊥`, `a \ b := sInf {c | a ≤ b ⊔ c}` and
-`￢a := ⊤ \ a`. -/
+`￢a := ⊤ \ a`.
+-/
 -- See note [reducible non-instances]
 abbrev ofMinimalAxioms [CompleteLattice α] (minAx : MinimalAxioms α) :
     CompletelyDistribLattice α := fast_instance%
@@ -477,6 +490,54 @@ instance Pi.instFrame {ι : Type*} {π : ι → Type*} [∀ i, Frame (π i)] : F
   __ := instCompleteLattice
   __ := instHeytingAlgebra
 
+section bihimp
+
+variable {f : ι → α}
+open scoped symmDiff
+
+/-- The bi-implication of two `iInf`s is at least the `iInf` of the bi-implications. -/
+@[to_dual iSup_symmDiff_iSup_le
+/-- The symmetric difference of two `iSup`s is at most the `iSup` of the symmetric differences. -/]
+theorem le_iInf_bihimp_iInf {g : ι → α} : ⨅ i, ((f i) ⇔ (g i)) ≤ (⨅ i, f i) ⇔ (⨅ i, g i) := by
+  simp_rw [le_bihimp_iff, ← iInf_inf_eq, left_inf_bihimp, right_inf_bihimp]
+  exact ⟨iInf_mono fun i => inf_le_left, iInf_mono fun i => inf_le_right⟩
+
+@[to_dual iSup_symmDiff_le]
+theorem le_iInf_bihimp [Nonempty ι] {a : α} : ⨅ i, f i ⇔ a ≤ (⨅ i, f i) ⇔ a := by
+  simpa [iInf_const] using le_iInf_bihimp_iInf (g := fun _ : ι ↦ a)
+
+@[to_dual symmDiff_iSup_le]
+theorem le_bihimp_iInf [Nonempty ι] {a : α} : ⨅ i, a ⇔ f i ≤ a ⇔ (⨅ i, f i) := by
+  simpa [bihimp_comm] using le_iInf_bihimp (a := a)
+
+@[to_dual sSup_symmDiff_le]
+theorem le_sInf_bihimp (hs : s.Nonempty) {a : α} : sInf ((· ⇔ a) '' s) ≤ sInf s ⇔ a := by
+  rw [sInf_image', sInf_eq_iInf']
+  have : Nonempty s := Set.nonempty_coe_sort.mpr hs
+  exact le_iInf_bihimp
+
+@[to_dual symmDiff_sSup_le]
+theorem le_bihimp_sInf (hs : s.Nonempty) {a : α} : sInf ((a ⇔ ·) '' s) ≤ a ⇔ sInf s := by
+  simpa [bihimp_comm] using le_sInf_bihimp (a := a) hs
+
+@[to_dual sSup_symmDiff_sSup_le]
+theorem le_sInf_bihimp_sInf {s t : Set α} (hs : s.Nonempty) (ht : t.Nonempty) :
+    sInf (image2 (· ⇔ ·) s t) ≤ sInf s ⇔ sInf t := by
+  rw [sInf_image2]
+  calc
+  _ ≤ ⨅ a ∈ s, a ⇔ sInf t :=
+    iInf₂_mono fun a _ ↦ by simpa [sInf_image] using le_bihimp_sInf ht
+  _ ≤ _ := by simpa [sInf_image] using le_sInf_bihimp hs
+
+/-- A `biInf` version of `le_sInf_bihimp_sInf`. -/
+@[to_dual biSup_symmDiff_biSup_le /-- A `biSup` version of `iSup_symmDiff_iSup_le`. -/]
+theorem le_biInf_bihimp_biInf {p : ι → Prop} {f g : (i : ι) → p i → α} :
+    ⨅ i, ⨅ (h : p i), ((f i h) ⇔ (g i h)) ≤
+    (⨅ i, ⨅ (h : p i), f i h) ⇔ (⨅ i, ⨅ (h : p i), g i h) :=
+  le_trans (iInf_mono fun _ ↦ le_iInf_bihimp_iInf) le_iInf_bihimp_iInf
+
+end bihimp
+
 end Frame
 
 section Coframe
@@ -600,45 +661,6 @@ theorem compl_sInf' : (sInf s)ᶜ = sSup (Compl.compl '' s) :=
 
 theorem compl_sSup' : (sSup s)ᶜ = sInf (Compl.compl '' s) :=
   compl_sSup.trans sInf_image.symm
-
-section symmDiff
-
-open scoped symmDiff
-
-/-- The symmetric difference of two `iSup`s is at most the `iSup` of the symmetric differences. -/
-theorem iSup_symmDiff_iSup_le {g : ι → α} : (⨆ i, f i) ∆ (⨆ i, g i) ≤ ⨆ i, ((f i) ∆ (g i)) := by
-  simp_rw [symmDiff_le_iff, ← iSup_sup_eq]
-  exact ⟨iSup_mono fun i ↦ sup_comm (g i) _ ▸ le_symmDiff_sup_right ..,
-    iSup_mono fun i ↦ sup_comm (f i) _ ▸ symmDiff_comm (f i) _ ▸ le_symmDiff_sup_right ..⟩
-
-theorem iSup_symmDiff_le [Nonempty ι] {a : α} : (⨆ i, f i) ∆ a ≤ ⨆ i, f i ∆ a := by
-  simpa [iSup_const] using iSup_symmDiff_iSup_le (g := fun _ : ι ↦ a)
-
-theorem symmDiff_iSup_le [Nonempty ι] {a : α} : a ∆ (⨆ i, f i) ≤ ⨆ i, a ∆ f i := by
-  simpa [symmDiff_comm] using iSup_symmDiff_le (a := a)
-
-theorem sSup_symmDiff_le (hs : s.Nonempty) {a : α} : sSup s ∆ a ≤ sSup ((· ∆ a) '' s) := by
-  rw [sSup_image', sSup_eq_iSup']
-  have : Nonempty s := Set.nonempty_coe_sort.mpr hs
-  exact iSup_symmDiff_le
-
-theorem symmDiff_sSup_le (hs : s.Nonempty) {a : α} : a ∆ sSup s ≤ sSup ((a ∆ ·) '' s) := by
-  simpa [symmDiff_comm] using sSup_symmDiff_le (a := a) hs
-
-theorem sSup_symmDiff_sSup_le {s t : Set α} (hs : s.Nonempty) (ht : t.Nonempty) :
-    sSup s ∆ sSup t ≤ sSup (image2 (· ∆ ·) s t) := by
-  rw [sSup_image2]
-  calc
-  _ ≤ ⨆ a ∈ s, a ∆ sSup t := by simpa [sSup_image] using sSup_symmDiff_le hs
-  _ ≤ _ := iSup_mono fun a ↦ iSup_mono fun _ ↦ by simpa [sSup_image] using symmDiff_sSup_le ht
-
-/-- A `biSup` version of `iSup_symmDiff_iSup_le`. -/
-theorem biSup_symmDiff_biSup_le {p : ι → Prop} {f g : (i : ι) → p i → α} :
-    (⨆ i, ⨆ (h : p i), f i h) ∆ (⨆ i, ⨆ (h : p i), g i h) ≤
-    ⨆ i, ⨆ (h : p i), ((f i h) ∆ (g i h)) :=
-  le_trans iSup_symmDiff_iSup_le <| iSup_mono fun _ ↦ iSup_symmDiff_iSup_le
-
-end symmDiff
 
 end CompleteBooleanAlgebra
 

@@ -18,6 +18,7 @@ between the localized categories. Assume moreover that `W₂` contains identitie
 Then, `Φ` is a right derivability structure
 (`LocalizerMorphism.IsRightDerivabilityStructure.mk'`) if it satisfies the
 two following conditions:
+
 * for any `X₂ : C₂`, the category `Φ.RightResolution X₂` of resolutions of `X₂` is connected
 * any arrow in `C₂` admits a resolution (i.e. `Φ.arrow.HasRightResolutions` holds, where
   `Φ.arrow` is the induced localizer morphism on categories of arrows in `C₁` and `C₂`)
@@ -29,8 +30,7 @@ This statement is essentially Lemme 6.5 in
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
-
+* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
 -/
 
 @[expose] public section
@@ -56,13 +56,11 @@ namespace Constructor
 variable {D : Type*} [Category* D] (L : C₂ ⥤ D) [L.IsLocalization W₂]
   {X₂ : C₂} {X₃ : D} (y : L.obj X₂ ⟶ X₃)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `Φ : LocalizerMorphism W₁ W₂`, `L : C₂ ⥤ D` a localization functor for `W₂` and
 a morphism `y : L.obj X₂ ⟶ X₃`, this is the functor which sends `R : Φ.RightResolution d` to
 `(isoOfHom L W₂ R.w R.hw).inv ≫ y` in the category `w.CostructuredArrowDownwards y`
 where `w` is `TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _) (Functor.rightUnitor _).inv`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def fromRightResolution :
     Φ.RightResolution X₂ ⥤ (TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _)
       (Functor.rightUnitor _).inv).CostructuredArrowDownwards y where
@@ -75,8 +73,6 @@ noncomputable def fromRightResolution :
       isoOfHom_hom, isoOfHom_hom_inv_id_assoc, assoc, ← L.map_comp_assoc,
       φ.comm, isoOfHom_hom_inv_id_assoc])
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma isConnected :
     IsConnected ((TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _)
       (Functor.rightUnitor _).inv).CostructuredArrowDownwards y) := by
@@ -108,7 +104,6 @@ lemma isConnected :
 
 end Constructor
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- If a localizer morphism `Φ` is a localized equivalence, then it is a right
 derivability structure if the categories of right resolutions are connected and the
 categories of right resolutions of arrows are nonempty. -/

@@ -6,9 +6,6 @@ Authors: Beibei Xiong, Yu Shao, Weijie Jiang, Zhengfeng Yang
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Algebra.GroupWithZero.Nat
 
 /-!
 # Stirling Numbers
@@ -41,7 +38,7 @@ The Stirling numbers of the second kind, represent the number of ways to partiti
 
 ## References
 
-* [Knuth, *The Art of Computer Programming*, Volume 1, §1.2.6][knuth1997]
+* [Knuth, _The Art of Computer Programming_, Volume 1, §1.2.6][knuth1997]
 -/
 
 @[expose] public section
@@ -54,6 +51,7 @@ namespace Nat
 `Nat.stirlingFirst n k` is the (unsigned) Stirling number of the first kind,
 counting the number of permutations of `n` elements with exactly `k` disjoint cycles.
 -/
+@[oeis A132393]
 def stirlingFirst : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ + 1 => 0
@@ -112,11 +110,11 @@ theorem stirlingFirst_one_right (n : ℕ) : stirlingFirst (n + 1) 1 = n.factoria
     rw [stirlingFirst_succ_succ, zero_add, hn, stirlingFirst_succ_zero]
     simp [Nat.factorial_succ]
 
-
 /--
 `Nat.stirlingSecond n k` is the Stirling number of the second kind,
 counting the number of ways to partition a set of `n` elements into `k` nonempty subsets.
 -/
+@[oeis A048993]
 def stirlingSecond : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ + 1 => 0

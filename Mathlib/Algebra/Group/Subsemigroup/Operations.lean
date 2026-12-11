@@ -74,7 +74,6 @@ variable {M N P σ : Type*}
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
 
-
 section
 
 variable [Mul M]
@@ -159,7 +158,6 @@ open Set
 /-!
 ### `comap` and `map`
 -/
-
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
@@ -547,8 +545,12 @@ def srange (f : M →ₙ* N) : Subsemigroup N :=
 theorem coe_srange (f : M →ₙ* N) : (f.srange : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_srange {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_srange' {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
@@ -672,11 +674,11 @@ variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
 @[to_additive (attr := simp)]
 theorem srange_fst [Nonempty N] : (fst M N).srange = ⊤ :=
-  (fst M N).srange_eq_top_of_surjective <| Prod.fst_surjective
+  (fst M N).srange_eq_top_of_surjective Prod.fst_surjective
 
 @[to_additive (attr := simp)]
 theorem srange_snd [Nonempty M] : (snd M N).srange = ⊤ :=
-  (snd M N).srange_eq_top_of_surjective <| Prod.snd_surjective
+  (snd M N).srange_eq_top_of_surjective Prod.snd_surjective
 
 @[to_additive prod_eq_top_iff]
 theorem prod_eq_top_iff [Nonempty M] [Nonempty N] {s : Subsemigroup M} {t : Subsemigroup N} :
@@ -686,11 +688,11 @@ theorem prod_eq_top_iff [Nonempty M] [Nonempty N] {s : Subsemigroup M} {t : Subs
 /-- The semigroup hom associated to an inclusion of subsemigroups. -/
 @[to_additive /-- The `AddSemigroup` hom associated to an inclusion of subsemigroups. -/]
 def inclusion {S T : Subsemigroup M} (h : S ≤ T) : S →ₙ* T :=
-  (MulMemClass.subtype S).codRestrict _ fun x => h x.2
+  (MulMemClass.subtype S).codRestrict _ fun x => h x.property
 
 @[to_additive (attr := simp)]
 theorem range_subtype (s : Subsemigroup M) : (MulMemClass.subtype s).srange = s :=
-  SetLike.coe_injective <| (coe_srange _).trans <| Subtype.range_coe
+  SetLike.coe_injective <| (coe_srange _).trans Subtype.range_coe
 
 @[to_additive]
 theorem eq_top_iff' : S = ⊤ ↔ ∀ x : M, x ∈ S :=
@@ -711,10 +713,12 @@ def subsemigroupCongr (h : S = T) : S ≃* T :=
   { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
 -- this name is primed so that the version to `f.range` instead of `f.srange` can be unprimed.
-/-- A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
+/--
+A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
 equivalence between `M` and `f.srange`.
 
-This is a bidirectional version of `MulHom.srangeRestrict`. -/
+This is a bidirectional version of `MulHom.srangeRestrict`.
+-/
 @[to_additive (attr := simps +simpRhs)
       /-- An additive semigroup homomorphism `f : M →+ N` with a left-inverse
       `g : N → M` defines an additive equivalence between `M` and `f.srange`.

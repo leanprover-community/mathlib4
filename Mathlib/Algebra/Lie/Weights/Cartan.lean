@@ -25,7 +25,6 @@ Basic definitions and properties of the above ideas are provided in this file.
   * `LieAlgebra.rootSpaceWeightSpaceProduct`
   * `LieAlgebra.rootSpaceProduct`
   * `LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`
-
 -/
 
 @[expose] public section
@@ -74,11 +73,11 @@ lemma toEnd_pow_apply_mem {χ₁ χ₂ : H → R} {x : L} {m : M}
   induction n with
   | zero => simpa using hm
   | succ n IH =>
-    simp only [pow_succ', Module.End.mul_apply, toEnd_apply_apply]
-    convert! lie_mem_genWeightSpace_of_mem_genWeightSpace hx IH using 2
+    simp only [pow_succ', mul_apply_eq_comp, toEnd_apply_apply]
+    convert lie_mem_genWeightSpace_of_mem_genWeightSpace hx IH using 2
     rw [succ_nsmul, ← add_assoc, add_comm (n • _)]
 
-lemma mem_biSup_genWeightSpace_of {s : Set (H → R)} (hs : ∀ᵉ (χ₁ ∈ s) (χ₂ ∈ s), χ₁ + χ₂ ∈ s)
+lemma mem_biSup_genWeightSpace_of {s : Set (H → R)} (hs : ∀ χ₁ ∈ s, ∀ χ₂ ∈ s, χ₁ + χ₂ ∈ s)
     {x : L} {m : M} (hx : x ∈ ⨆ χ, ⨆ (_ : χ ∈ s), rootSpace H χ)
     (hm : m ∈ ⨆ χ, ⨆ (_ : χ ∈ s), genWeightSpace M χ) :
     ⁅x, m⁆ ∈ ⨆ χ, ⨆ (_ : χ ∈ s), genWeightSpace M χ := by
@@ -194,7 +193,7 @@ theorem toLieSubmodule_le_rootSpace_zero : H.toLieSubmodule ≤ rootSpace H 0 :=
   rw [Module.End.commute_pow_left_of_commute hfg k]
   have h := iterate_toEnd_mem_lowerCentralSeries R H H y ⟨x, hx⟩ k
   rw [hk, LieSubmodule.mem_bot] at h
-  simp only [Submodule.subtype_apply, Function.comp_apply, Module.End.pow_apply, LinearMap.coe_comp,
+  simp only [Submodule.subtype_apply, Function.comp_apply, pow_apply_eq_iterate, LinearMap.coe_comp,
     Submodule.coe_eq_zero]
   exact h
 
@@ -225,11 +224,13 @@ theorem zeroRootSubalgebra_normalizer_eq_self :
   rw [Module.End.iterate_succ, LinearMap.coe_comp, Function.comp_apply, toEnd_apply_apply,
     LieSubalgebra.coe_bracket_of_module, Submodule.coe_mk, hk]
 
-/-- If the zero root subalgebra of a nilpotent Lie subalgebra `H` is just `H` then `H` is a Cartan
+/--
+If the zero root subalgebra of a nilpotent Lie subalgebra `H` is just `H` then `H` is a Cartan
 subalgebra.
 
 When `L` is Noetherian, it follows from Engel's theorem that the converse holds. See
-`LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan` -/
+`LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`
+-/
 theorem is_cartan_of_zeroRootSubalgebra_eq (h : zeroRootSubalgebra R L H = H) :
     H.IsCartanSubalgebra :=
   { nilpotent := inferInstance
@@ -262,7 +263,8 @@ theorem rootSpace_zero_eq (H : LieSubalgebra R L) [H.IsCartanSubalgebra] [IsNoet
 variable {R L H}
 variable [H.IsCartanSubalgebra] [IsNoetherian R L] (α : H → R)
 
-/-- Given a root `α` relative to a Cartan subalgebra `H`, this is the span of all products of
+/--
+Given a root `α` relative to a Cartan subalgebra `H`, this is the span of all products of
 an element of the `α` root space and an element of the `-α` root space. Informally it is often
 denoted `⁅H(α), H(-α)⁆`.
 
@@ -271,7 +273,8 @@ one-dimensional. See `LieAlgebra.IsKilling.coe_corootSpace_eq_span_singleton` an
 `LieAlgebra.IsKilling.coe_corootSpace_eq_span_singleton'`.
 
 Note that the name "coroot space" is not standard as this space does not seem to have a name in the
-informal literature. -/
+informal literature.
+-/
 def corootSpace : LieIdeal R H :=
   LieModuleHom.range <| ((rootSpace H 0).incl.comp <|
     rootSpaceProduct R L H α (-α) 0 (add_neg_cancel α)).codRestrict H.toLieSubmodule (by
@@ -309,7 +312,7 @@ lemma mem_corootSpace' {x : H} :
     exists_and_right, exists_eq_right, mem_ofPred_eq, s]
   refine ⟨fun ⟨_, y, hy, z, hz, hyz⟩ ↦ ⟨y, hy, z, hz, hyz⟩,
     fun ⟨y, hy, z, hz, hyz⟩ ↦ ⟨?_, y, hy, z, hz, hyz⟩⟩
-  convert!
+  convert
     (rootSpaceProduct R L H α (-α) 0 (add_neg_cancel α) (⟨y, hy⟩ ⊗ₜ[R] ⟨z, hz⟩)).property using 0
   simp [hyz]
 

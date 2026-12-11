@@ -19,11 +19,11 @@ any graph on at least `l` vertices can be partitioned into at least `l` parts an
 such that the resulting partitioned graph is `ε`-uniform.
 
 This statement is very robust to tweaking and many different versions exist. Here, we prove the
-version where the resulting partition is equitable (aka an *equipartition*), namely all parts have
+version where the resulting partition is equitable (aka an _equipartition_), namely all parts have
 the same size up to a difference of `1`.
 
 The proof we formalise goes as follows:
-1. Define an auxiliary measure of edge density, the *energy* of a partition.
+1. Define an auxiliary measure of edge density, the _energy_ of a partition.
 2. Start with an arbitrary equipartition of size `l`.
 3. Repeatedly break up the parts of the current equipartition in a big but controlled number of
   parts. The key point is to break along the witnesses of non-uniformity, so that a lesser portion
@@ -47,7 +47,7 @@ This file only contains the final result. The supporting material is spread acro
   Check that density between non-uniform parts increases, and that density between uniform parts
   doesn't decrease too much.
 * `Combinatorics/SimpleGraph/Regularity/Increment`: Gather all those broken up parts into the new
-  equipartition (aka *increment partition*). Check that energy increases by at least a fixed amount.
+  equipartition (aka _increment partition_). Check that energy increases by at least a fixed amount.
 * `Combinatorics/SimpleGraph/Regularity/Lemma`: Wrap everything up into an induction on the energy.
 
 ## TODO
@@ -60,11 +60,10 @@ We currently only prove the equipartition version of SRL.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
 -/
 
 public section
-
 
 open Finpartition Finset Fintype Function SzemerediRegularity
 
@@ -138,7 +137,7 @@ theorem szemeredi_regularity (hε : 0 < ε) (hl : l ≤ card α) :
   have hi : (i : ℝ) ≤ 4 / ε ^ 5 := by
     have hi : ε ^ 5 / 4 * ↑i ≤ 1 := hP₄.trans (mod_cast P.energy_le_one G)
     rw [div_mul_eq_mul_div, div_le_iff₀ (show (0 : ℝ) < 4 by simp)] at hi
-    norm_num at hi
+    simp at hi
     rwa [le_div_iff₀' (pow_pos hε _)]
   have hsize : #P.parts ≤ stepBound^[⌊4 / ε ^ 5⌋₊] t :=
     hP₃.trans (monotone_iterate_of_id_le le_stepBound (Nat.le_floor hi) _)

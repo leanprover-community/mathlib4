@@ -13,7 +13,7 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 
 This file establishes many results about the degree of a multivariate polynomial.
 
-The *degree set* of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
+The _degree set_ of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
 variable set, $n$ copies of $x$, where $n$ is the maximum number of copies of $x$ appearing in a
 monomial of $P$.
 
@@ -25,7 +25,6 @@ monomial of $P$.
 
 * `MvPolynomial.degreeOf n p : ℕ` : the total degree of `p` with respect to the variable `n`.
   For example if `p = x⁴y+yz` then `degreeOf y p = 1`.
-
 * `MvPolynomial.totalDegree p : ℕ` :
   the max of the sizes of the multisets `s` whose monomials `X^s` occur in `p`.
   For example if `p = x⁴y+yz` then `totalDegree p = 5`.
@@ -34,23 +33,21 @@ monomial of $P$.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ : Type*` (indexing the variables)
+* `σ τ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `r : R`
+* `r : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
-
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -72,7 +69,6 @@ section Degrees
 
 /-! ### `degrees` -/
 
-
 /-- The maximal degrees of each variable in a multi-variable polynomial, expressed as a multiset.
 
 (For example, `degrees (x^2 * y + y^3)` would be `{x, x, y, y, y}`.)
@@ -82,8 +78,9 @@ def degrees (p : MvPolynomial σ R) : Multiset σ :=
   p.support.sup fun s : σ →₀ ℕ => toMultiset s
 
 theorem degrees_def [DecidableEq σ] (p : MvPolynomial σ R) :
-    p.degrees = p.support.sup fun s : σ →₀ ℕ => Finsupp.toMultiset s := by rw [degrees]; convert!
-      rfl
+    p.degrees = p.support.sup fun s : σ →₀ ℕ => Finsupp.toMultiset s := by
+  rw [degrees]
+  convert rfl
 
 theorem degrees_monomial (s : σ →₀ ℕ) (a : R) : degrees (monomial s a) ≤ toMultiset s := by
   classical
@@ -160,7 +157,7 @@ theorem le_degrees_add_left (h : Disjoint p.degrees q.degrees) : p.degrees ≤ (
   · refine Finset.le_sup_of_le (b := d) ?_ le_rfl
     rw [mem_support_iff, coeff_add, Finsupp.add_apply]
     suffices q.coeff d = 0 by rw [this, add_zero]; rwa [← mem_support_iff]
-    rw [Ne, ← Finsupp.support_eq_empty, ← Ne, ← Finset.nonempty_iff_ne_empty] at h0
+    rw [← Finsupp.support_nonempty_iff] at h0
     obtain ⟨j, hj⟩ := h0
     contrapose! h
     rw [mem_support_iff] at hd
@@ -185,7 +182,7 @@ theorem degrees_rename (f : σ → τ) (φ : MvPolynomial σ R) :
   rintro ⟨d, hd, hi⟩
   obtain ⟨x, rfl, hx⟩ := coeff_rename_ne_zero _ _ _ hd
   simp only [Finsupp.mapDomain, Finsupp.mem_support_iff] at hi
-  rw [sum_apply, Finsupp.sum] at hi
+  rw [Finsupp.sum_apply, Finsupp.sum] at hi
   contrapose! hi
   rw [Finset.sum_eq_zero]
   intro j hj
@@ -211,14 +208,13 @@ section DegreeOf
 
 /-! ### `degreeOf` -/
 
-
 /-- `degreeOf n p` gives the highest power of $X_n$ that appears in `p` -/
 def degreeOf (n : σ) (p : MvPolynomial σ R) : ℕ :=
   letI := Classical.decEq σ
   p.degrees.count n
 
 theorem degreeOf_def [DecidableEq σ] (n : σ) (p : MvPolynomial σ R) :
-    p.degreeOf n = p.degrees.count n := by rw [degreeOf]; convert! rfl
+    p.degreeOf n = p.degrees.count n := by rw [degreeOf]; convert rfl
 
 theorem degreeOf_eq_sup (n : σ) (f : MvPolynomial σ R) :
     degreeOf n f = f.support.sup fun m => m n := by
@@ -297,7 +293,7 @@ theorem degreeOf_mul_le (i : σ) (f g : MvPolynomial σ R) :
     degreeOf i (f * g) ≤ degreeOf i f + degreeOf i g := by
   classical
   simp only [degreeOf]
-  convert! Multiset.count_le_of_le i degrees_mul_le
+  convert Multiset.count_le_of_le i degrees_mul_le
   rw [Multiset.count_add]
 
 theorem degreeOf_sum_le {ι : Type*} (i : σ) (s : Finset ι) (f : ι → MvPolynomial σ R) :
@@ -335,7 +331,7 @@ theorem degreeOf_mul_X_self (j : σ) (f : MvPolynomial σ R) :
   simp only [degreeOf]
   apply (Multiset.count_le_of_le j degrees_mul_le).trans
   simp only [Multiset.count_add, add_le_add_iff_left]
-  convert! Multiset.count_le_of_le j <| degrees_X' j
+  convert Multiset.count_le_of_le j <| degrees_X' j
   rw [Multiset.count_singleton_self]
 
 theorem degreeOf_X_pow_of_ne {i j : σ} (k : ℕ) (h : i ≠ j) :
@@ -407,13 +403,13 @@ theorem degreeOf_eq_of_degreeOf_add_lt {i : σ} (h : (p + q).degreeOf i < p.degr
 theorem degreeOf_C_mul_le (p : MvPolynomial σ R) (i : σ) (c : R) :
     (C c * p).degreeOf i ≤ p.degreeOf i := by
   unfold degreeOf
-  convert! Multiset.count_le_of_le i degrees_mul_le
+  convert Multiset.count_le_of_le i degrees_mul_le
   simp only [degrees_C, zero_add]
 
 theorem degreeOf_mul_C_le (p : MvPolynomial σ R) (i : σ) (c : R) :
     (p * C c).degreeOf i ≤ p.degreeOf i := by
   unfold degreeOf
-  convert! Multiset.count_le_of_le i degrees_mul_le
+  convert Multiset.count_le_of_le i degrees_mul_le
   simp only [degrees_C, add_zero]
 
 theorem degreeOf_rename_of_injective {p : MvPolynomial σ R} {f : σ → τ} (h : Function.Injective f)
@@ -426,7 +422,6 @@ end DegreeOf
 section TotalDegree
 
 /-! ### `totalDegree` -/
-
 
 /-- `totalDegree p` gives the maximum |s| over the monomials X^s in `p` -/
 def totalDegree (p : MvPolynomial σ R) : ℕ :=
@@ -541,8 +536,6 @@ theorem totalDegree_finsetProd {ι : Type*} (s : Finset ι) (f : ι → MvPolyno
     (s.prod f).totalDegree ≤ ∑ i ∈ s, (f i).totalDegree :=
   s.apply_prod_le_sum_apply _ totalDegree_one.le totalDegree_mul
 
-@[deprecated (since := "2026-04-08")] alias totalDegree_finset_prod := totalDegree_finsetProd
-
 theorem totalDegree_finsetSum {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ R) :
     (s.sum f).totalDegree ≤ Finset.sup s fun i => (f i).totalDegree := by
   induction s using Finset.cons_induction with
@@ -550,8 +543,6 @@ theorem totalDegree_finsetSum {ι : Type*} (s : Finset ι) (f : ι → MvPolynom
   | cons a s has hind =>
     rw [Finset.sum_cons, Finset.sup_cons]
     exact (MvPolynomial.totalDegree_add _ _).trans (max_le_max le_rfl hind)
-
-@[deprecated (since := "2026-04-08")] alias totalDegree_finset_sum := totalDegree_finsetSum
 
 lemma totalDegree_finsetSum_le {ι : Type*} {s : Finset ι} {f : ι → MvPolynomial σ R} {d : ℕ}
     (hf : ∀ i ∈ s, (f i).totalDegree ≤ d) : (s.sum f).totalDegree ≤ d :=
@@ -645,7 +636,7 @@ lemma degreesLE_add : degreesLE R σ (s + t) = degreesLE R σ s * degreesLE R σ
   simp only [mem_degreesLE, nonpos_iff_eq_zero] at hx
   have := (totalDegree_eq_zero_iff_eq_C (p := x)).mp
     (Nat.eq_zero_of_le_zero (x.totalDegree_le_degrees_card.trans (by simp [hx])))
-  exact ⟨x.coeff 0, by simp [Algebra.smul_def, ← this]⟩
+  exact ⟨x.coeff 0, by simp [← this]⟩
 
 variable (s) in
 lemma degreesLE_nsmul : ∀ n, degreesLE R σ (n • s) = degreesLE R σ s ^ n

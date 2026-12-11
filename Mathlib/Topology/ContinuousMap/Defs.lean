@@ -5,8 +5,7 @@ Authors: Nicolò Cavalleri, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.FunLike.Basic
-public import Mathlib.Tactic.Continuity
+public import Mathlib.Basic.FunLike.Basic
 public import Mathlib.Tactic.Lift
 public import Mathlib.Topology.Defs.Basic
 
@@ -24,12 +23,14 @@ which is meant to be satisfied by itself and all stricter types.
 open Function
 open scoped Topology
 
-/-- The type of continuous maps from `X` to `Y`.
+/--
+The type of continuous maps from `X` to `Y`.
 
 When possible, instead of parametrizing results over `(f : C(X, Y))`,
 you should parametrize over `{F : Type*} [ContinuousMapClass F X Y] (f : F)`.
 
-When you extend this structure, make sure to extend `ContinuousMapClass`. -/
+When you extend this structure, make sure to extend `ContinuousMapClass`.
+-/
 structure ContinuousMap (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] where
   /-- The function `X → Y` -/
   protected toFun : X → Y
@@ -41,9 +42,11 @@ notation "C(" X ", " Y ")" => ContinuousMap X Y
 
 section
 
-/-- `ContinuousMapClass F X Y` states that `F` is a type of continuous maps.
+/--
+`ContinuousMapClass F X Y` states that `F` is a type of continuous maps.
 
-You should extend this class when you extend `ContinuousMap`. -/
+You should extend this class when you extend `ContinuousMap`.
+-/
 class ContinuousMapClass (F : Type*) (X Y : outParam Type*)
     [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y] : Prop where
   /-- Continuity -/
@@ -61,14 +64,13 @@ variable {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X 
 variable [ContinuousMapClass F X Y]
 
 /-- Coerce a bundled morphism with a `ContinuousMapClass` instance to a `ContinuousMap`. -/
-@[coe, reducible] def toContinuousMap (f : F) : C(X, Y) := ⟨f, map_continuous f⟩
+protected def ContinuousMap.ofClass (f : F) : C(X, Y) := ⟨f, map_continuous f⟩
 
-instance : CoeTC F C(X, Y) := ⟨toContinuousMap⟩
+@[deprecated (since := "2026-10-14")] alias toContinuousMap := ContinuousMap.ofClass
 
 end ContinuousMapClass
 
 /-! ### Continuous maps -/
-
 
 namespace ContinuousMap
 
@@ -95,21 +97,30 @@ def Simps.apply (f : C(X, Y)) : X → Y := f
 initialize_simps_projections ContinuousMap (toFun → apply)
 
 @[simp]
-protected theorem coe_coe {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] (f : F) :
-    ⇑(f : C(X, Y)) = f :=
+protected theorem coe_ofClass {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] (f : F) :
+    ⇑(ContinuousMap.ofClass f) = f :=
   rfl
 
+@[deprecated (since := "2026-10-15")] protected alias coe_coe := ContinuousMap.coe_ofClass
+
+@[deprecated ContinuousMap.coe_ofClass +typeChanged (since := "2026-11-24")]
 protected theorem coe_apply {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] (f : F) (x : X) :
-    (f : C(X, Y)) x = f x :=
+    (ContinuousMap.ofClass f : C(X, Y)) x = f x :=
   rfl
 
-/-- Coercion to a `ContinuousMap` is injective.
+/--
+Coercion to a `ContinuousMap` is injective.
 
 The unprimed version `ContinuousMap.coe_injective`
-is used for the coercion from `C(X, Y)` to `X → Y`. -/
-protected theorem coe_injective' {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] :
-    Injective (toContinuousMap : F → C(X, Y)) :=
+is used for the coercion from `C(X, Y)` to `X → Y`.
+-/
+protected theorem injective_ofClass
+    {F : Type*} [FunLike F X Y] [ContinuousMapClass F X Y] :
+    Injective (ContinuousMap.ofClass : F → C(X, Y)) :=
   .of_comp (f := DFunLike.coe) DFunLike.coe_injective
+
+@[deprecated (since := "2026-10-15")]
+protected alias coe_injective' := ContinuousMap.injective_ofClass
 
 @[ext]
 theorem ext {f g : C(X, Y)} (h : ∀ a, f a = g a) : f = g :=

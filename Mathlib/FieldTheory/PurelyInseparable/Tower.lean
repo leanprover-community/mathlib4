@@ -9,45 +9,41 @@ public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 /-!
-
 # Tower law for purely inseparable extensions
 
 This file contains results related to `Field.sepDegree`, `Field.insepDegree` and the tower law.
 
 ## Main results
 
-- `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`: the separable degrees satisfy the
+* `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`: the separable degrees satisfy the
   tower law: $[E:F]_s [K:E]_s = [K:F]_s$.
 
-- `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`:
+* `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`:
   `Field.finInsepDegree_mul_finInsepDegree_of_isAlgebraic`: the inseparable degrees satisfy the
   tower law: $[E:F]_i [K:E]_i = [K:F]_i$.
 
-- `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable`,
+* `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable`,
   `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable'`:
   if `K / E / F` is a field extension tower, such that `E / F` is purely inseparable, then
   for any subset `S` of `K` such that `F(S) / F` is algebraic, the `E(S) / E` and `F(S) / F` have
   the same separable degree. In particular, if `S` is an intermediate field of `K / F` such that
   `S / F` is algebraic, the `E(S) / E` and `S / F` have the same separable degree.
 
-- `minpoly.map_eq_of_isSeparable_of_isPurelyInseparable`: if `K / E / F` is a field extension tower,
+* `minpoly.map_eq_of_isSeparable_of_isPurelyInseparable`: if `K / E / F` is a field extension tower,
   such that `E / F` is purely inseparable, then for any element `x` of `K` separable over `F`,
   it has the same minimal polynomials over `F` and over `E`.
 
-- `Polynomial.Separable.map_irreducible_of_isPurelyInseparable`: if `E / F` is purely inseparable,
+* `Polynomial.Separable.map_irreducible_of_isPurelyInseparable`: if `E / F` is purely inseparable,
   `f` is a separable irreducible polynomial over `F`, then it is also irreducible over `E`.
 
 ## Tags
 
 separable degree, degree, separable closure, purely inseparable
-
 -/
 
 public section
 
 open Polynomial IntermediateField Field
-
-noncomputable section
 
 universe u v w
 
@@ -73,7 +69,7 @@ theorem LinearIndependent.map_of_isPurelyInseparable_of_isSeparable [IsPurelyIns
   have := (expChar_pow_pos F q n).ne'
   replace hf (i : ι) : l i ^ q ^ n ∈ (algebraMap F E).range := by
     by_cases hs : i ∈ l.support
-    · convert! pow_mem (hf i) (q ^ (n - f i)) using 1
+    · convert pow_mem (hf i) (q ^ (n - f i)) using 1
       rw [← pow_mul, ← pow_add, Nat.add_sub_of_le (Finset.le_sup hs)]
     exact ⟨0, by rw [map_zero, Finsupp.notMem_support_iff.1 hs, zero_pow this]⟩
   choose lF hlF using hf
@@ -89,8 +85,8 @@ theorem LinearIndependent.map_of_isPurelyInseparable_of_isSeparable [IsPurelyIns
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     simp_rw [Algebra.smul_def, mul_pow, IsScalarTower.algebraMap_apply F E K, hlF, map_pow]
   refine eq_zero_of_pow_eq_zero ((hlF _).symm.trans ?_)
-  convert! map_zero (algebraMap F E)
-  exact congr($h i)
+  convert map_zero (algebraMap F E)
+  congrm $h i
 
 variable {F K} in
 /-- If `K / E / F` is a field extension tower such that `E / F` is purely inseparable,

@@ -5,11 +5,12 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.Module.NatInt
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Density
-public import Mathlib.Data.Rat.BigOperators
-public import Mathlib.Data.Rat.Cast.Lemmas
+
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Rat.BigOperators
+import Mathlib.Data.Rat.Cast.Lemmas
 
 /-!
 # Energy of a partition
@@ -22,11 +23,10 @@ has an energy greater than the previous one plus some fixed constant.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
 -/
 
 @[expose] public section
-
 
 open Finset
 
@@ -40,8 +40,8 @@ lemma. -/
 def energy : ℚ :=
   ((∑ uv ∈ P.parts.offDiag, G.edgeDensity uv.1 uv.2 ^ 2) : ℚ) / (#P.parts : ℚ) ^ 2
 
-theorem energy_nonneg : 0 ≤ P.energy G := by
-  exact div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) <| sq_nonneg _
+theorem energy_nonneg : 0 ≤ P.energy G :=
+  div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) <| sq_nonneg _
 
 theorem energy_le_one : P.energy G ≤ 1 :=
   div_le_of_le_mul₀ (sq_nonneg _) zero_le_one <|

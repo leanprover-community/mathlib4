@@ -31,6 +31,7 @@ lie algebra, lie subalgebra
 
 @[expose] public section
 
+open scoped Pointwise
 
 universe u v w w₁ w₂
 
@@ -68,7 +69,7 @@ instance : SetLike (LieSubalgebra R L) L where
     congr
     exact SetLike.coe_injective h
 
-instance : PartialOrder (LieSubalgebra R L) := .ofSetLike (LieSubalgebra R L) L
+instance : PartialOrder (LieSubalgebra R L) := .ofSetLike (LieSubalgebra R L)
 
 instance : AddSubgroupClass (LieSubalgebra R L) L where
   add_mem := Submodule.add_mem _
@@ -145,6 +146,7 @@ protected theorem sub_mem {x y : L} : x ∈ L' → y ∈ L' → (x - y : L) ∈ 
 protected theorem smul_mem (t : R) {x : L} (h : x ∈ L') : t • x ∈ L' :=
   SMulMemClass.smul_mem _ h
 
+@[membership .]
 theorem lie_mem {x y : L} (hx : x ∈ L') (hy : y ∈ L') : (⁅x, y⁆ : L) ∈ L' :=
   L'.lie_mem' hx hy
 
@@ -292,9 +294,12 @@ def range : LieSubalgebra R L₂ :=
 theorem coe_range : (f.range : Set L₂) = Set.range f :=
   LinearMap.coe_range (f : L →ₗ[R] L₂)
 
-@[simp]
 theorem mem_range (x : L₂) : x ∈ f.range ↔ ∃ y : L, f y = x :=
   LinearMap.mem_range
+
+@[simp]
+theorem mem_range' (x : L₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
+  Iff.rfl
 
 theorem mem_range_self (x : L) : f x ∈ f.range :=
   LinearMap.mem_range_self (f : L →ₗ[R] L₂) x
@@ -387,12 +392,6 @@ def comap : LieSubalgebra R L :=
 
 section LatticeStructure
 
-open Set
-
-instance : PartialOrder (LieSubalgebra R L) :=
-  { PartialOrder.lift ((↑) : LieSubalgebra R L → Set L) coe_injective with
-    le := fun N N' ↦ ∀ ⦃x⦄, x ∈ N → x ∈ N' }
-
 theorem le_def : K ≤ K' ↔ (K : Set L) ⊆ K' :=
   Iff.rfl
 
@@ -477,10 +476,12 @@ theorem sInf_glb (S : Set (LieSubalgebra R L)) : IsGLB S (sInf S) := by
   simp only [coe_sInf]
   exact isGLB_biInf
 
-/-- The set of Lie subalgebras of a Lie algebra form a complete lattice.
+/--
+The set of Lie subalgebras of a Lie algebra form a complete lattice.
 
 We provide explicit values for the fields `bot`, `top`, `inf` to get more convenient definitions
-than we would otherwise obtain from `completeLatticeOfInf`. -/
+than we would otherwise obtain from `completeLatticeOfInf`.
+-/
 instance completeLattice : CompleteLattice (LieSubalgebra R L) :=
   { completeLatticeOfInf _ sInf_glb with
     bot := ⊥
@@ -568,7 +569,7 @@ def inclusion : K →ₗ⁅R⁆ K' :=
 theorem coe_inclusion (x : K) : (inclusion h x : L) = x :=
   rfl
 
-theorem inclusion_apply (x : K) : inclusion h x = ⟨x.1, h x.2⟩ :=
+theorem inclusion_apply (x : K) : inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by
@@ -664,7 +665,7 @@ theorem coe_lieSpan_submodule_eq_iff {p : Submodule R L} :
 
 open Submodule in
 theorem coe_lieSpan_eq_span_of_forall_lie_eq_zero
-    {s : Set L} (hs : ∀ᵉ (x ∈ s) (y ∈ s), ⁅x, y⁆ = 0) :
+    {s : Set L} (hs : ∀ x ∈ s, ∀ y ∈ s, ⁅x, y⁆ = 0) :
     lieSpan R L s = span R s := by
   suffices ∀ {x y}, x ∈ span R s → y ∈ span R s → ⁅x, y⁆ ∈ span R s by
     refine le_antisymm ?_ submodule_span_le_lieSpan
@@ -686,7 +687,7 @@ theorem map_lieSpan :
   refine le_antisymm ?_ (lieSpan_le.mpr <| Set.image_mono subset_lieSpan)
   rw [map_le_iff_le_comap, lieSpan_le]
   change s ⊆ f ⁻¹' (lieSpan R L₂ (f '' s))
-  exact image_subset_iff.mp <| subset_lieSpan
+  exact image_subset_iff.mp subset_lieSpan
 
 variable (R L)
 
@@ -703,7 +704,7 @@ theorem span_empty : lieSpan R L (∅ : Set L) = ⊥ :=
 
 @[simp]
 theorem span_univ : lieSpan R L (Set.univ : Set L) = ⊤ :=
-  eq_top_iff.2 <| SetLike.le_def.2 <| subset_lieSpan
+  eq_top_iff.2 fun _ _ ↦ subset_lieSpan (Set.mem_univ _)
 
 variable {L}
 

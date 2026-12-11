@@ -5,21 +5,20 @@ Authors: Christopher Hoskin
 -/
 module
 
-public import Mathlib.Topology.UniformSpace.Cauchy
-public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
+
+import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
 /-!
 # Totally Bounded sets and Convex Hulls
 
 ## Main statements
 
-- `totallyBounded_convexHull`: The convex hull of a totally bounded set is totally bounded.
+* `totallyBounded_convexHull`: The convex hull of a totally bounded set is totally bounded.
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## Tags
 

@@ -5,9 +5,9 @@ Authors: Kim Morrison, Kyle Miller
 -/
 module
 
+public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.AddRelatedDecl
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
-public meta import Mathlib.Tactic.ToAdditive
 
 /-!
 # Tools to reformulate category-theoretic lemmas in concrete categories
@@ -23,9 +23,9 @@ For more details, see the documentation attached to the `syntax` declaration.
 
 ## Main definitions
 
-- The `@[elementwise]` attribute.
+* The `@[elementwise]` attribute.
 
-- The `elementwise_of% h` term elaborator.
+* The `elementwise_of% h` term elaborator.
 
 ## Implementation
 
@@ -91,7 +91,7 @@ def elementwiseExpr (src : Name) (pf : Expr) (simpSides := true) :
         -- check that it's not a simp-trivial equality:
         forallTelescope ty' fun _ ty' => do
           if let some (_, lhs, rhs) := ty'.eq? then
-            if ← Batteries.Tactic.Lint.isSimpEq lhs rhs then
+            if ← Batteries.Linter.isSimpEq lhs rhs then
               throwError "applying simp to both sides reduces elementwise lemma for {src} \
                 to the trivial equality {ty'}. \
                 Either add `nosimp` or remove the `elementwise` attribute."
@@ -162,6 +162,7 @@ creates a new lemma for a `ConcreteCategory` giving an equation with those morph
 to some value.
 
 Syntax examples:
+
 - `@[elementwise]`
 - `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
 - `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and

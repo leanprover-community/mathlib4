@@ -5,14 +5,13 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.LinearAlgebra.DirectSum.Finsupp
-public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Tensor Product of (multivariate) polynomial rings
 
 Let `Semiring R`, `Algebra R S` and `Module R N`.
@@ -25,14 +24,14 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
   `MvPolynomial σ R ⊗[R] N ≃ₗ[R] (σ →₀ ℕ) →₀ N`
   such that `MvPolynomial.scalarRTensor (p ⊗ₜ[R] n) d = coeff d p • n`
   for `p : MvPolynomial σ R`, `n : N` and `d : σ →₀ ℕ`, by
-
 * `MvPolynomial.rTensorAlgHom`, the algebra morphism from the tensor product
   of a polynomial algebra by an algebra to a polynomial algebra
 * `MvPolynomial.rTensorAlgEquiv`, `MvPolynomial.scalarRTensorAlgEquiv`,
   the tensor product of a polynomial algebra by an algebra
   is algebraically equivalent to a polynomial algebra
 
-## TODO :
+## TODO
+
 * `MvPolynomial.rTensor` could be phrased in terms of `AddMonoidAlgebra`, and
   `MvPolynomial.rTensor` then has `smul` by the polynomial algebra.
 * `MvPolynomial.rTensorAlgHom` and `MvPolynomial.scalarRTensorAlgEquiv`
@@ -40,7 +39,6 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -123,7 +121,7 @@ lemma algebraTensorAlgEquiv_symm_comp_aeval :
 @[simp]
 lemma algebraTensorAlgEquiv_symm_map (x : MvPolynomial σ R) :
     (algebraTensorAlgEquiv R A).symm (map (algebraMap R A) x) = 1 ⊗ₜ x :=
-  DFunLike.congr_fun (algebraTensorAlgEquiv_symm_comp_aeval R A) x
+  congr($(algebraTensorAlgEquiv_symm_comp_aeval R A) x)
 
 lemma aeval_one_tmul (f : σ → S) (p : MvPolynomial σ R) :
     (aeval fun x ↦ (1 ⊗ₜ[R] f x : N ⊗[R] S)) p = 1 ⊗ₜ[R] (aeval f) p := by

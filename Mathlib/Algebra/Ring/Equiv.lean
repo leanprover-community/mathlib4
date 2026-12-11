@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.GroupWithZero.Equiv
-public import Mathlib.Algebra.GroupWithZero.InjSurj
 public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Util.Delaborators
 
+import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Tactic.DSimpPercent
 
 /-!
@@ -49,7 +49,6 @@ assert_not_exists Field Fintype
 
 variable {F α β R S S' : Type*}
 
-
 /-- makes a `NonUnitalRingHom` from the bijective inverse of a `NonUnitalRingHom` -/
 @[simps] def NonUnitalRingHom.inverse
     [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S]
@@ -84,38 +83,30 @@ add_decl_doc RingEquiv.toMulEquiv
 /-- `RingEquivClass F R S` states that `F` is a type of ring structure preserving equivalences.
 You should extend this class when you extend `RingEquiv`. -/
 class RingEquivClass (F R S : Type*) [Mul R] [Add R] [Mul S] [Add S] [EquivLike F R S] : Prop
-  extends MulEquivClass F R S where
-  /-- By definition, a ring isomorphism preserves the additive structure. -/
-  map_add : ∀ (f : F) (a b), f (a + b) = f a + f b
+  extends MulEquivClass F R S, AddEquivClass F R S where
 
 namespace RingEquivClass
 
 variable [EquivLike F R S]
 
 -- See note [lower instance priority]
-instance (priority := 100) toAddEquivClass [Mul R] [Add R]
-    [Mul S] [Add S] [h : RingEquivClass F R S] : AddEquivClass F R S :=
-  { h with }
+attribute [instance 100] toAddEquivClass
 
 -- See note [lower instance priority]
 instance (priority := 100) toRingHomClass [NonAssocSemiring R] [NonAssocSemiring S]
-    [h : RingEquivClass F R S] : RingHomClass F R S :=
-  { h with
-    map_zero := map_zero
-    map_one := map_one }
+    [RingEquivClass F R S] : RingHomClass F R S where
 
 -- See note [lower instance priority]
 instance (priority := 100) toNonUnitalRingHomClass [NonUnitalNonAssocSemiring R]
-    [NonUnitalNonAssocSemiring S] [h : RingEquivClass F R S] : NonUnitalRingHomClass F R S :=
-  { h with
-    map_zero := map_zero }
+    [NonUnitalNonAssocSemiring S] [RingEquivClass F R S] : NonUnitalRingHomClass F R S where
 
-/-- Turn an element of a type `F` satisfying `RingEquivClass F α β` into an actual
-`RingEquiv`. This is declared as the default coercion from `F` to `α ≃+* β`. -/
-@[coe]
-def toRingEquiv [Mul α] [Add α] [Mul β] [Add β] [EquivLike F α β] [RingEquivClass F α β] (f : F) :
+/-- Turn an element of a type `F` satisfying `RingEquivClass F α β` into an actual `RingEquiv`. -/
+protected def _root_.RingEquiv.ofClass [Mul α] [Add α] [Mul β] [Add β]
+    [EquivLike F α β] [RingEquivClass F α β] (f : F) :
     α ≃+* β :=
   { (f : α ≃* β), (f : α ≃+ β) with }
+
+@[deprecated (since := "2026-11-22")] alias toRingEquiv := RingEquiv.ofClass
 
 end RingEquivClass
 
@@ -143,6 +134,10 @@ instance : RingEquivClass (R ≃+* S) R S where
   map_add f := f.map_add'
   map_mul f := f.map_mul'
 
+@[simp]
+protected theorem coe_ofClass {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
+    ⇑(RingEquiv.ofClass f) = f := rfl
+
 /-- Two ring isomorphisms agree if they are defined by the same underlying function. -/
 @[ext]
 theorem ext {f g : R ≃+* S} (h : ∀ x, f x = g x) : f = g :=
@@ -166,7 +161,7 @@ theorem mk_coe (e : R ≃+* S) (e' h₁ h₂ h₃ h₄) : (⟨⟨e, e', h₁, h�
 theorem toEquiv_eq_coe (f : R ≃+* S) : f.toEquiv = f :=
   rfl
 
-@[simp]
+@[simp, nolint simpNF] -- `nolint` needed while this uses `EquivLike.toEquiv`
 theorem coe_toEquiv (f : R ≃+* S) : ⇑(f : R ≃ S) = f :=
   rfl
 
@@ -458,6 +453,10 @@ theorem ofBijective_apply [NonUnitalRingHomClass F R S] (f : F) (hf : Function.B
     (x : R) : ofBijective f hf x = f x :=
   rfl
 
+-- TODO: Make simp once `toEquiv` is simp nf
+lemma toEquiv_ofBijective [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Bijective f) :
+    (ofBijective f hf).toEquiv = .ofBijective f hf := rfl
+
 @[simp]
 lemma ofBijective_symm_comp (f : R →ₙ+* S) (hf : Function.Bijective f) :
     ((RingEquiv.ofBijective f hf).symm : _ →ₙ+* _).comp f = NonUnitalRingHom.id R := by
@@ -479,10 +478,12 @@ def piUnique {ι : Type*} (R : ι → Type*) [Unique ι] [∀ i, NonUnitalNonAss
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
 
-/-- `Equiv.cast (congrArg _ h)` as a ring equiv.
+/--
+`Equiv.cast (congrArg _ h)` as a ring equiv.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 @[simps!]
 protected def cast
     {ι : Type*} {R : ι → Type*} [∀ i, Mul (R i)] [∀ i, Add (R i)] {i j : ι} (h : i = j) :
@@ -490,7 +491,8 @@ protected def cast
   __ := AddEquiv.cast h
   __ := MulEquiv.cast h
 
-/-- A family of ring isomorphisms `∀ j, (R j ≃+* S j)` generates a
+/--
+A family of ring isomorphisms `∀ j, (R j ≃+* S j)` generates a
 ring isomorphisms between `∀ j, R j` and `∀ j, S j`.
 
 This is the `RingEquiv` version of `Equiv.piCongrRight`, and the dependent version of
@@ -522,9 +524,11 @@ theorem piCongrRight_trans {ι : Type*} {R S T : ι → Type*}
     (piCongrRight e).trans (piCongrRight f) = piCongrRight fun i => (e i).trans (f i) :=
   rfl
 
-/-- Transport dependent functions through an equivalence of the base space.
+/--
+Transport dependent functions through an equivalence of the base space.
 
-This is `Equiv.piCongrLeft'` as a `RingEquiv`. -/
+This is `Equiv.piCongrLeft'` as a `RingEquiv`.
+-/
 @[simps!]
 def piCongrLeft' {ι ι' : Type*} (R : ι → Type*) (e : ι ≃ ι')
     [∀ i, NonUnitalNonAssocSemiring (R i)] :
@@ -541,9 +545,11 @@ theorem piCongrLeft'_symm {R : Type*} [NonUnitalNonAssocSemiring R] (e : α ≃ 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 set_option backward.isDefEq.respectTransparency.types false in
-/-- Transport dependent functions through an equivalence of the base space.
+/--
+Transport dependent functions through an equivalence of the base space.
 
-This is `Equiv.piCongrLeft` as a `RingEquiv`. -/
+This is `Equiv.piCongrLeft` as a `RingEquiv`.
+-/
 @[simps!]
 def piCongrLeft {ι ι' : Type*} (S : ι' → Type*) (e : ι ≃ ι')
     [∀ i, NonUnitalNonAssocSemiring (S i)] :
@@ -618,46 +624,49 @@ protected theorem map_eq_one_iff : f x = 1 ↔ x = 1 :=
 theorem map_ne_one_iff : f x ≠ 1 ↔ x ≠ 1 :=
   EmbeddingLike.map_ne_one_iff
 
-theorem coe_monoidHom_refl : (RingEquiv.refl R : R →* R) = MonoidHom.id R :=
+theorem toMonoidHom_refl : (RingEquiv.refl R : R →* R) = MonoidHom.id R :=
   rfl
 
+@[deprecated (since := "2026-09-15")]
+alias coe_monoidHom_refl := toMonoidHom_refl
+
 @[simp]
-theorem coe_addMonoidHom_refl : (RingEquiv.refl R : R →+ R) = AddMonoidHom.id R :=
+theorem toAddMonoidHom_refl : (RingEquiv.refl R : R →+ R) = AddMonoidHom.id R :=
   rfl
+
+@[deprecated (since := "2026-09-15")]
+alias coe_addMonoidHom_refl := toAddMonoidHom_refl
 
 /-! `RingEquiv.coe_mulEquiv_refl` and `RingEquiv.coe_addEquiv_refl` are proved above
 in higher generality -/
 
-
 @[simp]
-theorem coe_ringHom_refl : (RingEquiv.refl R : R →+* R) = RingHom.id R :=
+theorem toRingHom_refl : (RingEquiv.refl R : R →+* R) = RingHom.id R :=
   rfl
 
 @[simp]
-theorem coe_monoidHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
+theorem toMonoidHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂ : R →* S') = (e₂ : S →* S').comp ↑e₁ :=
   rfl
 
+@[deprecated (since := "2026-09-15")]
+alias coe_monoidHom_trans := toMonoidHom_trans
+
 @[simp]
-theorem coe_addMonoidHom_trans [NonUnitalNonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
+theorem toAddMonoidHom_trans [NonUnitalNonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂ : R →+ S') = (e₂ : S →+ S').comp ↑e₁ :=
   rfl
+
+@[deprecated (since := "2026-09-15")]
+alias coe_addMonoidHom_trans := toAddMonoidHom_trans
 
 /-! `RingEquiv.coe_mulEquiv_trans` and `RingEquiv.coe_addEquiv_trans` are proved above
 in higher generality -/
 
 @[simp]
-theorem coe_ringHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
+theorem toRingHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂ : R →+* S') = (e₂ : S →+* S').comp ↑e₁ :=
   rfl
-
-@[simp]
-theorem comp_symm (e : R ≃+* S) : (e : R →+* S).comp (e.symm : S →+* R) = RingHom.id S :=
-  RingHom.ext e.apply_symm_apply
-
-@[simp]
-theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = RingHom.id R :=
-  RingHom.ext e.symm_apply_apply
 
 end Semiring
 
@@ -718,12 +727,12 @@ theorem toNonUnitalRingHom_refl :
     (RingEquiv.refl R).toNonUnitalRingHom = NonUnitalRingHom.id R :=
   rfl
 
-@[deprecated apply_symm_apply (since := "2026-06-16")]
+@[deprecated apply_symm_apply +typeChanged (since := "2026-06-16")]
 theorem toNonUnitalRingHom_apply_symm_toNonUnitalRingHom_apply (e : R ≃+* S) :
     ∀ y : S, e.toNonUnitalRingHom (e.symm.toNonUnitalRingHom y) = y :=
   e.toEquiv.apply_symm_apply
 
-@[deprecated symm_apply_apply (since := "2026-06-16")]
+@[deprecated symm_apply_apply +typeChanged (since := "2026-06-16")]
 theorem symm_toNonUnitalRingHom_apply_toNonUnitalRingHom_apply (e : R ≃+* S) :
     ∀ x : R, e.symm.toNonUnitalRingHom (e.toNonUnitalRingHom x) = x :=
   Equiv.symm_apply_apply e.toEquiv
@@ -734,10 +743,14 @@ theorem toNonUnitalRingHom_trans (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
   rfl
 
 @[simp]
-theorem toNonUnitalRingHomm_comp_symm_toNonUnitalRingHom (e : R ≃+* S) :
+theorem toNonUnitalRingHom_comp_symm_toNonUnitalRingHom (e : R ≃+* S) :
     e.toNonUnitalRingHom.comp e.symm.toNonUnitalRingHom = NonUnitalRingHom.id _ := by
   ext
   simp
+
+@[deprecated (since := "2026-09-17")]
+alias toNonUnitalRingHomm_comp_symm_toNonUnitalRingHom :=
+  toNonUnitalRingHom_comp_symm_toNonUnitalRingHom
 
 @[simp]
 theorem symm_toNonUnitalRingHom_comp_toNonUnitalRingHom (e : R ≃+* S) :
@@ -758,17 +771,27 @@ def toRingHom (e : R ≃+* S) : R →+* S :=
 theorem toRingHom_injective : Function.Injective (toRingHom : R ≃+* S → R →+* S) := fun _ _ h =>
   RingEquiv.ext (RingHom.ext_iff.1 h)
 
-@[simp] theorem toRingHom_eq_coe (f : R ≃+* S) : f.toRingHom = ↑f :=
+@[simp]
+theorem toRingHom_eq_coe (f : R ≃+* S) : f.toRingHom = ↑f :=
   rfl
 
-@[simp, norm_cast]
-theorem coe_toRingHom (f : R ≃+* S) : ⇑(f : R →+* S) = f :=
+@[simp]
+theorem coe_toRingHom (f : R ≃+* S) : ⇑f.toRingHom = f :=
   rfl
 
-theorem coe_ringHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
+@[simp]
+theorem comp_symm (e : R ≃+* S) : (e : R →+* S).comp (e.symm : S →+* R) = RingHom.id S :=
+  RingHom.ext e.apply_symm_apply
+
+@[simp]
+theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = RingHom.id R :=
+  RingHom.ext e.symm_apply_apply
+
+theorem toRingHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
     (f g : R ≃+* S) : f = g ↔ (f : R →+* S) = g :=
   ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
 
+-- TODO : rename lemma
 /-- The two paths coercion can take to a `NonUnitalRingEquiv` are equivalent -/
 @[simp, norm_cast]
 theorem toNonUnitalRingHom_commutes (f : R ≃+* S) :
@@ -783,30 +806,35 @@ abbrev toMonoidHom (e : R ≃+* S) : R →* S :=
 abbrev toAddMonoidHom (e : R ≃+* S) : R →+ S :=
   e.toRingHom.toAddMonoidHom
 
+-- TODO : rename lemma
 /-- The two paths coercion can take to an `AddMonoidHom` are equivalent -/
-theorem toAddMonoidMom_commutes (f : R ≃+* S) :
+theorem toAddMonoidHom_commutes (f : R ≃+* S) :
     (f : R →+* S).toAddMonoidHom = (f : R ≃+ S).toAddMonoidHom :=
   rfl
 
+@[deprecated (since := "2026-09-17")] alias toAddMonoidMom_commutes := toAddMonoidHom_commutes
+
+-- TODO : rename lemma
 /-- The two paths coercion can take to a `MonoidHom` are equivalent -/
 theorem toMonoidHom_commutes (f : R ≃+* S) :
     (f : R →+* S).toMonoidHom = (f : R ≃* S).toMonoidHom :=
   rfl
 
+-- TODO : rename lemma
 /-- The two paths coercion can take to an `Equiv` are equivalent -/
 theorem toEquiv_commutes (f : R ≃+* S) : (f : R ≃+ S).toEquiv = (f : R ≃* S).toEquiv :=
   rfl
 
-@[simp]
-theorem toRingHom_refl : (RingEquiv.refl R).toRingHom = RingHom.id R :=
+-- TODO: remove lemma when we remove the RingHom.ofClass coercion
+theorem toRingHom_refl' : (RingEquiv.refl R).toRingHom = RingHom.id R :=
   rfl
 
-@[simp]
-theorem toMonoidHom_refl : (RingEquiv.refl R).toMonoidHom = MonoidHom.id R :=
+-- TODO: Delete this lemma after moving `coe` from `.ofClass` to `.toMonoidHom`, in #43765.
+theorem toMonoidHom_refl' : (RingEquiv.refl R).toMonoidHom = MonoidHom.id R :=
   rfl
 
-@[simp]
-theorem toAddMonoidHom_refl : (RingEquiv.refl R).toAddMonoidHom = AddMonoidHom.id R :=
+-- TODO: Delete this lemma after moving `coe` from `.ofClass` to `.toAddMonoidHom`, in #43765.
+theorem toAddMonoidHom_refl' : (RingEquiv.refl R).toAddMonoidHom = AddMonoidHom.id R :=
   rfl
 
 theorem toRingHom_apply_symm_toRingHom_apply (e : R ≃+* S) :
@@ -817,8 +845,8 @@ theorem symm_toRingHom_apply_toRingHom_apply (e : R ≃+* S) :
     ∀ x : R, e.symm.toRingHom (e.toRingHom x) = x :=
   Equiv.symm_apply_apply e.toEquiv
 
-@[simp]
-theorem toRingHom_trans (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
+-- TODO: remove lemma when we remove the RingHom.ofClass coercion
+theorem toRingHom_trans' (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂).toRingHom = e₂.toRingHom.comp e₁.toRingHom :=
   rfl
 
@@ -920,11 +948,11 @@ def ofRingHom (f : R →+* S) (g : S →+* R) (h₁ : f.comp g = RingHom.id S)
 
 attribute [simp] ofRingHom_apply
 
-theorem coe_ringHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) : ofRingHom f g h₁ h₂ = f :=
+theorem toRingHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) : ofRingHom f g h₁ h₂ = f :=
   rfl
 
 @[simp]
-theorem ofRingHom_coe_ringHom (f : R ≃+* S) (g : S →+* R) (h₁ h₂) : ofRingHom (↑f) g h₁ h₂ = f :=
+theorem ofRingHom_toRingHom (f : R ≃+* S) (g : S →+* R) (h₁ h₂) : ofRingHom (↑f) g h₁ h₂ = f :=
   ext fun _ ↦ rfl
 
 @[simp]

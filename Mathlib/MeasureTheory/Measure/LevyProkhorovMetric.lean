@@ -5,9 +5,10 @@ Authors: Kalle Kytölä
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Portmanteau
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # The Lévy-Prokhorov distance on spaces of finite measures and probability measures
@@ -249,7 +250,7 @@ lemma levyProkhorovDist_le_of_forall_le
     refine (ofReal_lt_ofReal_iff ?_).mp ?_
     · exact ENNReal.toReal_pos ε_gt.bot_lt.ne' ε_lt_top.ne
     · simpa [ofReal_toReal_eq_iff.mpr ε_lt_top.ne] using ε_gt
-  convert! h ε.toReal B ε_gt' B_mble
+  convert h ε.toReal B ε_gt' B_mble
   exact (ENNReal.ofReal_toReal ε_lt_top.ne).symm
 
 /-! ### Equipping measures with the Lévy-Prokhorov metric -/
@@ -302,12 +303,14 @@ noncomputable instance instPseudoMetricSpaceFiniteMeasure :
   dist_triangle _ _ _ := levyProkhorovDist_triangle ..
   edist_dist μ ν := by simp [levyProkhorovDist, levyProkhorovEDist_ne_top]
 
-/-- The Lévy-Prokhorov distance `levyProkhorovDist` makes `ProbabilityMeasure Ω` a pseudometric
+/--
+The Lévy-Prokhorov distance `levyProkhorovDist` makes `ProbabilityMeasure Ω` a pseudometric
 space. The instance is recorded on the type synonym
 `LevyProkhorov (ProbabilityMeasure Ω) := ProbabilityMeasure Ω`.
 
 Note: For this pseudometric to give the topology of convergence in distribution, one must
-furthermore assume that `Ω` is separable. -/
+furthermore assume that `Ω` is separable.
+-/
 noncomputable instance instPseudoMetricSpaceProbabilityMeasure :
     PseudoMetricSpace (LevyProkhorov (ProbabilityMeasure Ω)) :=
   .induced (LevyProkhorov.ofMeasure ·.toMeasure.toFiniteMeasure) inferInstance
@@ -327,12 +330,14 @@ lemma edist_probabilityMeasure_def (μ ν : LevyProkhorov (ProbabilityMeasure Ω
 lemma dist_probabilityMeasure_def (μ ν : LevyProkhorov (ProbabilityMeasure Ω)) :
     dist μ ν = levyProkhorovDist μ.toMeasure.toMeasure ν.toMeasure.toMeasure := rfl
 
-/-- If `Ω` is a Borel space, then the Lévy-Prokhorov distance `levyProkhorovDist` makes
+/--
+If `Ω` is a Borel space, then the Lévy-Prokhorov distance `levyProkhorovDist` makes
 `ProbabilityMeasure Ω` into a metric space. The instance is recorded on the type synonym
 `LevyProkhorov (ProbabilityMeasure Ω) := ProbabilityMeasure Ω`.
 
 Note: For this metric to give the topology of convergence in distribution, one must
-furthermore assume that `Ω` is separable. -/
+furthermore assume that `Ω` is separable.
+-/
 noncomputable instance levyProkhorovDist_metricSpace_probabilityMeasure [BorelSpace Ω] :
     MetricSpace (LevyProkhorov (ProbabilityMeasure Ω)) where
   eq_of_dist_eq_zero {μ ν} h := by
@@ -388,7 +393,7 @@ lemma BoundedContinuousFunction.integral_le_of_levyProkhorovEDist_lt (μ ν : Me
               ≤ (fun (t : ℝ) ↦ ν.real (thickening ε {a | t ≤ f a}) + ε) := by
     intro t
     simp only [measureReal_def]
-    convert!
+    convert
       ENNReal.toReal_mono ?_ <|
         left_measure_le_of_levyProkhorovEDist_lt hμν (B := {a | t ≤ f a})
           (f.continuous.measurable measurableSet_Ici)
@@ -465,8 +470,8 @@ lemma LevyProkhorov.continuous_toMeasure_probabilityMeasure :
     have ε_of_room' : Tendsto (fun n ↦ dist (μs n) ν + εs n) atTop (𝓝[>] 0) := by
       rw [tendsto_nhdsWithin_iff]
       refine ⟨by simpa using ε_of_room, Eventually.of_forall fun n ↦ ?_⟩
-      · rw [mem_Ioi]
-        linarith [εs_pos n, dist_nonneg (x := μs n) (y := ν)]
+      rw [mem_Ioi]
+      linarith [εs_pos n, dist_nonneg (x := μs n) (y := ν)]
     rw [add_zero] at ε_of_room
     have key := (tendsto_integral_meas_thickening_le f (A := Ioc 0 ‖f‖) (by simp) P).comp ε_of_room'
     have aux : ∀ (z : ℝ), Iio (z + δ / 2) ∈ 𝓝 z := fun z ↦ Iio_mem_nhds (by linarith)
@@ -529,7 +534,7 @@ lemma ProbabilityMeasure.toMeasure_add_pos_gt_mem_nhds (P : ProbabilityMeasure �
   filter_upwards [gt_mem_sets_of_limsInf_gt (α := ℝ≥0∞) isBounded_ge_of_bot
       (show P.toMeasure G - ε < limsInf ((𝓝 P).map (fun Q ↦ Q.toMeasure G)) from aux)] with Q hQ
   simp only [preimage_ofPred_eq, mem_ofPred_eq] at hQ
-  convert! ENNReal.add_lt_add_right ε_top hQ
+  convert ENNReal.add_lt_add_right ε_top hQ
   exact (tsub_add_cancel_of_le easy).symm
 
 variable [SeparableSpace Ω]
@@ -556,11 +561,10 @@ lemma SeparableSpace.exists_measurable_partition_diam_le {ε : ℝ} (ε_pos : 0 
   · exact fun n ↦ Bornology.IsBounded.subset isBounded_ball <| disjointed_subset Bs n
   · intro n
     apply (diam_mono (disjointed_subset Bs n) isBounded_ball).trans
-    convert! diam_ball half_ε_pos.le
+    convert diam_ball half_ε_pos.le
     ring
-  · have aux : ⋃ n, Bs n = univ := by
-      convert! DenseRange.iUnion_uniformity_ball xs_dense <| Metric.dist_mem_uniformity half_ε_pos
-      exact (ball_eq_ball' _ _).symm
+  · have aux : ⋃ n, Bs n = univ :=
+      xs_dense.iUnion_uniformity_ball <| Metric.dist_mem_uniformity half_ε_pos
     simpa only [← aux] using iUnion_disjointed
   · exact disjoint_disjointed Bs
 

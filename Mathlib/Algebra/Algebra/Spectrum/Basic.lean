@@ -58,13 +58,13 @@ variable [CommSemiring R] [Ring A] [Algebra R A]
 local notation "↑ₐ" => algebraMap R A
 
 -- definition and basic properties
-/-- Given a commutative ring `R` and an `R`-algebra `A`, the *resolvent set* of `a : A`
+/-- Given a commutative ring `R` and an `R`-algebra `A`, the _resolvent set_ of `a : A`
 is the `Set R` consisting of those `r : R` for which `r•1 - a` is a unit of the
 algebra `A`. -/
 def resolventSet (a : A) : Set R :=
   {r : R | IsUnit (↑ₐ r - a)}
 
-/-- Given a commutative ring `R` and an `R`-algebra `A`, the *spectrum* of `a : A`
+/-- Given a commutative ring `R` and an `R`-algebra `A`, the _spectrum_ of `a : A`
 is the `Set R` consisting of those `r : R` for which `r•1 - a` is not a unit of the
 algebra `A`.
 
@@ -74,7 +74,7 @@ def spectrum (a : A) : Set R :=
 
 variable {R}
 
-/-- Given an `a : A` where `A` is an `R`-algebra, the *resolvent* is
+/-- Given an `a : A` where `A` is an `R`-algebra, the _resolvent_ is
     a map `R → A` which sends `r : R` to `(algebraMap R A r - a)⁻¹` when
     `r ∈ resolvent R A` and `0` when `r ∈ spectrum R A`. -/
 noncomputable def resolvent (a : A) (r : R) : A := (↑ₐ r - a)⁻¹ʳ
@@ -168,6 +168,14 @@ theorem of_subsingleton [Subsingleton A] (a : A) : spectrum R a = ∅ := by
 theorem resolvent_eq {a : A} {r : R} (h : r ∈ resolventSet R a) : resolvent a r = ↑h.unit⁻¹ :=
   Ring.inverse_unit h.unit
 
+theorem resolvent_eq_iff_mul_left_eq_one {a b : A} {r : R} (h : r ∈ resolventSet R a) :
+    resolvent a r = b ↔ (↑ₐ r - a) * b = 1 := by
+  rw [resolvent_eq h, ← Units.mul_eq_one_iff_inv_eq, h.unit_spec]
+
+theorem resolvent_eq_iff_mul_right_eq_one {a b : A} {r : R} (h : r ∈ resolventSet R a) :
+    resolvent a r = b ↔ b * (↑ₐ r - a) = 1 := by
+  rw [resolvent_eq h, eq_comm, ← Units.mul_eq_one_iff_eq_inv, h.unit_spec]
+
 /-- The second resolvent identity: for `r` in the resolvent set of both
 `a` and `b`,
 `resolvent a r - resolvent b r = resolvent a r * (a - b) * resolvent b r`. -/
@@ -216,7 +224,7 @@ theorem inv_mem_resolventSet {r : Rˣ} {a : Aˣ} (h : (r : R) ∈ resolventSet R
   exact (hcomm.isUnit_mul_iff.mp (h₁.symm ▸ h)).2
 
 theorem inv_mem_iff {r : Rˣ} {a : Aˣ} : (r : R) ∈ σ (a : A) ↔ (↑r⁻¹ : R) ∈ σ (↑a⁻¹ : A) :=
-  not_iff_not.2 <| ⟨inv_mem_resolventSet, inv_mem_resolventSet⟩
+  not_iff_not.2 ⟨inv_mem_resolventSet, inv_mem_resolventSet⟩
 
 theorem zero_mem_resolventSet_of_unit (a : Aˣ) : 0 ∈ resolventSet R (a : A) := by
   simpa only [mem_resolventSet_iff, ← notMem_iff, zero_notMem_iff] using a.isUnit
@@ -325,7 +333,7 @@ theorem singleton_sub_eq (a : A) (r : R) : {r} - σ a = σ (↑ₐ r - a) := by
   rw [sub_eq_add_neg, neg_eq, singleton_add_eq, sub_eq_add_neg]
 
 theorem sub_singleton_eq (a : A) (r : R) : σ a - {r} = σ (a - ↑ₐ r) := by
-  simpa only [neg_sub, neg_eq] using congr_arg Neg.neg (singleton_sub_eq a r)
+  simpa only [neg_sub, neg_eq] using congr(-$(singleton_sub_eq a r))
 
 end ScalarRing
 

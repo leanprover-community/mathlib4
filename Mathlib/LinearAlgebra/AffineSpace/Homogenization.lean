@@ -5,11 +5,11 @@ Authors: Attila Gáspár
 -/
 module
 
-public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.RingTheory.Finiteness.Defs
 
 import Mathlib.Algebra.Module.Submodule.EqLocus
+import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.Tactic.Module
@@ -36,9 +36,9 @@ Note that the homogenization is isomorphic to `V × R`, where `V` is the vector 
 
 ## References
 
-* [J. Gallier, *Geometric Methods and Applications for Computer Science and
-  Engineering*][Gallier2011GeometricMethods]
-* [X. Gràcia, R. Martín, *Vector Hulls of Affine Spaces and Affine Bundles*][Gracia2008]
+* [J. Gallier, _Geometric Methods and Applications for Computer Science and
+  Engineering_][Gallier2011GeometricMethods]
+* [X. Gràcia, R. Martín, _Vector Hulls of Affine Spaces and Affine Bundles_][Gracia2008]
 -/
 
 public noncomputable section
@@ -66,29 +66,24 @@ variable
 
 namespace Homogenization
 
-/- TODO: define the `AddCommGroup` and `Module` instances using `inferInstanceAs` once
-https://github.com/leanprover/lean4/issues/14470 is fixed -/
-
-/-- Auxiliary definition used for defining the module structure on `Homogenization`. -/
-def equivProdAux : Homogenization R P ≃ V × R :=
-  .refl _
-
--- This instance must be exposed to avoid publicly non-defeq instances for `NSMul`.
-instance : AddCommGroup (Homogenization R P) :=
-  equivProdAux.addCommGroup
-
-section SMul
-
 /- The `[IsScalarTower S R V]` assumption implies that this instance does not depend on the
 arbitrary choice made in the definition of `Homogenization`. -/
 @[nolint unusedArguments]
-instance instModule {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V] :
-    Module S (Homogenization R P) :=
-  equivProdAux.addEquiv.module S
+instance instSMul {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V] :
+    SMul S (Homogenization R P) :=
+  inferInstanceAs (SMul S (V × R))
+
+instance : AddCommGroup (Homogenization R P) :=
+  inferInstanceAs (AddCommGroup (V × R))
+
+section SMul
 
 variable
   {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V]
   {T : Type*} [Semiring T] [Module T R] [Module T V] [IsScalarTower T R V]
+
+instance : Module S (Homogenization R P) :=
+  inferInstanceAs (Module S (V × R))
 
 instance [SMul S T] [IsScalarTower S T R] [IsScalarTower S T V] :
     IsScalarTower S T (Homogenization R P) :=
@@ -115,7 +110,7 @@ theorem ofPoint_linear : ofPoint.linear = ofVector (R := R) (P := P) :=
 
 @[simp]
 theorem ofVector_vsub (p q : P) : ofVector (R := R) (p -ᵥ q) = ofPoint p - ofPoint q :=
-  ofPoint.linearMap_vsub p q
+  ofPoint.linear_apply_vsub p q
 
 @[simp]
 theorem ofVector_smul {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V]
@@ -128,9 +123,11 @@ theorem ofVector_injective : Function.Injective (ofVector (R := R) (P := P)) :=
 theorem ofPoint_injective : Function.Injective (ofPoint (R := R) (P := P)) :=
   ofPoint.linear_injective_iff.mp ofVector_injective
 
-/-- Every element of the homogenization can be written in the form `ofVector v + c • ofPoint p`.
+/--
+Every element of the homogenization can be written in the form `ofVector v + c • ofPoint p`.
 
-See also `induction_of_point` and `ofVector_ofPoint_cases`. -/
+See also `induction_of_point` and `ofVector_ofPoint_cases`.
+-/
 @[induction_eliminator, cases_eliminator]
 theorem induction_on {motive : Homogenization R P → Prop} (x : Homogenization R P)
     (h : ∀ (v : V) (c : R) (p : P), motive (ofVector v + c • ofPoint p)) : motive x := by
@@ -189,10 +186,12 @@ private theorem liftAux_ofPoint (f : P →ᵃ[R] W) (p : P) : liftAux f (ofPoint
   change f.linear (p -ᵥ Classical.arbitrary P) + (1 : R) • f (Classical.arbitrary P) = f p
   simp
 
-/-- An affine map on `P` taking values in a vector space extends uniquely to a linear map on
+/--
+An affine map on `P` taking values in a vector space extends uniquely to a linear map on
 `Homogenization R P`.
 
-See also `Homogenization.liftₗ` for a version that is linear over some semiring. -/
+See also `Homogenization.liftₗ` for a version that is linear over some semiring.
+-/
 @[expose]
 def lift : (P →ᵃ[R] W) ≃+ (Homogenization R P →ₗ[R] W) where
   toFun := private liftAux

@@ -5,10 +5,9 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-public import Mathlib.Data.Fin.Tuple.Reflection
-public import Mathlib.Tactic.Ring.NamePolyVars
+
+import Mathlib.Tactic.Ring.NamePolyVars
 
 /-!
 # Weierstrass equations and the nonsingular condition in projective coordinates
@@ -18,9 +17,9 @@ A point on the unweighted projective plane over a commutative ring `R` is an equ
 `(x, y, z) ∼ (x', y', z')` if there is some unit `u` in `Rˣ` with `(x, y, z) = (ux', uy', uz')`.
 
 Let `W` be a Weierstrass curve over a commutative ring `R` with coefficients `aᵢ`. A
-*projective point* is a point on the unweighted projective plane over `R` satisfying the
-*homogeneous Weierstrass equation* `W(X, Y, Z) = 0` in *projective coordinates*, where
-`W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)`. It is *nonsingular* if its
+_projective point_ is a point on the unweighted projective plane over `R` satisfying the
+_homogeneous Weierstrass equation_ `W(X, Y, Z) = 0` in _projective coordinates_, where
+`W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)`. It is _nonsingular_ if its
 partial derivatives `W_X(x, y, z)`, `W_Y(x, y, z)`, and `W_Z(x, y, z)` do not vanish simultaneously.
 
 This file gives an explicit implementation of equivalence classes of triples up to scaling by units,
@@ -62,7 +61,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Basic.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 
@@ -247,10 +246,12 @@ lemma eval_polynomial_of_Z_ne_zero {P : Fin 3 → F} (hPz : P z ≠ 0) : eval P 
       - W.a₄ * P x / P z * div_self (pow_ne_zero 2 hPz) - W.a₆ * div_self (pow_ne_zero 3 hPz)
 
 variable (W') in
-/-- The proposition that a projective point representative `(x, y, z)` lies in a Weierstrass curve
+/--
+The proposition that a projective point representative `(x, y, z)` lies in a Weierstrass curve
 `W`.
 
-In other words, it satisfies the homogeneous Weierstrass equation `W(X, Y, Z) = 0`. -/
+In other words, it satisfies the homogeneous Weierstrass equation `W(X, Y, Z) = 0`.
+-/
 def Equation (P : Fin 3 → R) : Prop :=
   eval P W'.polynomial = 0
 
@@ -263,7 +264,7 @@ lemma equation_smul (P : Fin 3 → R) {u : R} (hu : IsUnit u) : W'.Equation (u �
   have hP (u : R) {P : Fin 3 → R} (hP : W'.Equation P) : W'.Equation <| u • P := by
     rw [equation_iff] at hP ⊢
     linear_combination (norm := (simp only [smul_fin3_ext]; ring1)) u ^ 3 * hP
-  ⟨fun h => by convert! hP (↑hu.unit⁻¹) h; rw [smul_smul, hu.val_inv_mul, one_smul], hP u⟩
+  ⟨fun h => by convert hP (↑hu.unit⁻¹) h; rw [smul_smul, hu.val_inv_mul, one_smul], hP u⟩
 
 lemma equation_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : W'.Equation P ↔ W'.Equation Q := by
   rcases h with ⟨u, rfl⟩
@@ -361,12 +362,14 @@ theorem polynomial_relation (P : Fin 3 → R) : 3 * eval P W'.polynomial =
   ring1
 
 variable (W') in
-/-- The proposition that a projective point representative `(x, y, z)` on a Weierstrass curve `W` is
+/--
+The proposition that a projective point representative `(x, y, z)` on a Weierstrass curve `W` is
 nonsingular.
 
 In other words, either `W_X(x, y, z) ≠ 0`, `W_Y(x, y, z) ≠ 0`, or `W_Z(x, y, z) ≠ 0`.
 
-Note that this definition is only mathematically accurate for fields. -/
+Note that this definition is only mathematically accurate for fields.
+-/
 -- TODO: generalise this definition to be mathematically accurate for a larger class of rings.
 def Nonsingular (P : Fin 3 → R) : Prop :=
   W'.Equation P ∧
@@ -457,12 +460,14 @@ lemma comp_equiv_comp (f : F →+* K) {P Q : Fin 3 → F} (hP : W.Nonsingular P)
     exact ⟨Units.map f u, (comp_smul ..).symm⟩
 
 variable (W') in
-/-- The proposition that a projective point class on a Weierstrass curve `W` is nonsingular.
+/--
+The proposition that a projective point class on a Weierstrass curve `W` is nonsingular.
 
 If `P` is a projective point representative on `W`, then `W.NonsingularLift ⟦P⟧` is definitionally
 equivalent to `W.Nonsingular P`.
 
-Note that this definition is only mathematically accurate for fields. -/
+Note that this definition is only mathematically accurate for fields.
+-/
 def NonsingularLift (P : PointClass R) : Prop :=
   P.lift W'.Nonsingular fun _ _ => propext ∘ nonsingular_of_equiv
 
@@ -538,7 +543,7 @@ lemma baseChange_polynomial : (W'⁄B).polynomial = .map f (W'⁄A).polynomial :
 
 variable {W'} in
 lemma Equation.baseChange {P : Fin 3 → A} (h : (W'⁄A).Equation P) : (W'⁄B).Equation (f ∘ P) := by
-  convert! Equation.map f.toRingHom h using 1
+  convert Equation.map f.toRingHom h using 1
   rw [AlgHom.toRingHom_eq_coe, map_baseChange]
 
 variable {f} in

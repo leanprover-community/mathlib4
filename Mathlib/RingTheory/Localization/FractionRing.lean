@@ -9,10 +9,8 @@ public import Mathlib.Algebra.Field.Equiv
 public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Order.GroupWithZero.Submonoid
 public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import Mathlib.RingTheory.Localization.Basic
-public import Mathlib.RingTheory.SimpleRing.Basic
 
 /-!
 # Fraction ring / fraction field Frac(R) as localization
@@ -33,6 +31,7 @@ public import Mathlib.RingTheory.SimpleRing.Basic
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -105,7 +104,7 @@ theorem of_field [Field K] [Algebra R K] [FaithfulSMul R K]
   have := inj.noZeroDivisors _ (map_zero _) (map_mul _)
   have := Module.nontrivial R K
 { map_units x :=
-    .mk0 _ <| (map_ne_zero_iff _ inj).mpr <| mem_nonZeroDivisors_iff_ne_zero.mp x.2
+    .mk0 _ <| (map_ne_zero_iff _ inj).mpr <| mem_nonZeroDivisors_iff_ne_zero.mp x.property
   surj z := by
     have ⟨x, y, eq⟩ := surj z
     obtain rfl | hy := eq_or_ne y 0
@@ -114,6 +113,14 @@ theorem of_field [Field K] [Algebra R K] [FaithfulSMul R K]
     exact ⟨⟨x, y, mem_nonZeroDivisors_iff_ne_zero.mpr hy⟩,
       (eq_div_iff_mul_eq <| (map_ne_zero_iff _ inj).mpr hy).mp eq⟩
   exists_of_eq eq := ⟨1, by simpa using inj eq⟩ }
+
+theorem of_semifield_isLocalization
+    {R : Type*} [CommSemiring R] [NoZeroDivisors R] (S : Submonoid R)
+    (K : Type*) [Semifield K] [Algebra R K] [IsLocalization S K] :
+    IsFractionRing R K :=
+  of_le S R⁰
+    (fun s hs ↦ mem_nonZeroDivisors_of_ne_zero <| ne_zero_of_map <| (map_units K ⟨s, hs⟩).ne_zero)
+    (fun _ hr ↦ isUnit_of_mem_nonZeroDivisors <| nonZeroDivisors_le_comap S K hr)
 
 variable {R K}
 
@@ -201,7 +208,8 @@ protected theorem isDomain : IsDomain K :=
   isDomain_of_le_nonZeroDivisors _ (le_refl (nonZeroDivisors A))
 
 /-- The inverse of an element in the field of fractions of an integral domain. -/
-protected noncomputable irreducible_def inv (z : K) : K := open scoped Classical in
+@[no_expose]
+protected noncomputable def inv (z : K) : K := open scoped Classical in
   if h : z = 0 then 0
   else
     mk' K ↑(sec (nonZeroDivisors A) z).2
@@ -243,6 +251,12 @@ lemma surjective_iff_isField [IsDomain R] : Function.Surjective (algebraMap R K)
     (IsLocalization.atUnits R _ (S := K)
       (fun _ hx ↦ Ne.isUnit (mem_nonZeroDivisors_iff_ne_zero.mp hx))).surjective
 
+/-- The ring `R` is an integral domain iff its fraction ring `K` is a field. -/
+theorem isDomain_iff_isField : IsDomain R ↔ IsField K := by
+  refine ⟨fun h ↦ (IsFractionRing.toField R).toIsField K, fun h ↦ ?_⟩
+  let := h.toField
+  exact IsDomain.of_faithfulSMul _ K
+
 end CommRing
 
 variable {B : Type*} [CommRing B] [IsDomain B] [Field K] {L : Type*} [Field L] [Algebra A K]
@@ -251,13 +265,13 @@ variable {B : Type*} [CommRing B] [IsDomain B] [Field K] {L : Type*} [Field L] [
 theorem mk'_mk_eq_div {r s} (hs : s ∈ nonZeroDivisors A) :
     mk' K r ⟨s, hs⟩ = algebraMap A K r / algebraMap A K s :=
   haveI := (algebraMap A K).domain_nontrivial
-  mk'_eq_iff_eq_mul.2 <|
+  mk'_eq_iff_eq_mul.2
     (div_mul_cancel₀ (algebraMap A K r)
         (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hs)).symm
 
 @[simp]
 theorem mk'_eq_div {r} (s : nonZeroDivisors A) : mk' K r s = algebraMap A K r / algebraMap A K s :=
-  mk'_mk_eq_div s.2
+  mk'_mk_eq_div s.property
 
 variable (A) in
 theorem div_surjective (z : K) :
@@ -269,7 +283,7 @@ theorem isUnit_map_of_injective (hg : Function.Injective g) (y : nonZeroDivisors
     IsUnit (g y) :=
   haveI := g.domain_nontrivial
   IsUnit.mk0 (g y) <|
-    show g.toMonoidWithZeroHom y ≠ 0 from map_ne_zero_of_mem_nonZeroDivisors g hg y.2
+    show g.toMonoidWithZeroHom y ≠ 0 from map_ne_zero_of_mem_nonZeroDivisors g hg y.property
 
 theorem mk'_eq_zero_iff_eq_zero [Algebra R K] [IsFractionRing R K] {x : R} {y : nonZeroDivisors R} :
     mk' K x y = 0 ↔ x = 0 := by
@@ -306,8 +320,8 @@ theorem algHom_commutes (e : K₁ →ₐ[A] K₂) (f : L₁ →ₐ[B] L₂) (x :
     IsScalarTower.algebraMap_apply A B L₁, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
 
 theorem algEquiv_commutes (e : K₁ ≃ₐ[A] K₂) (f : L₁ ≃ₐ[B] L₂) (x : K₁) :
-    algebraMap K₂ L₂ (e x) = f (algebraMap K₁ L₁ x) := by
-  exact algHom_commutes e.toAlgHom f.toAlgHom _
+    algebraMap K₂ L₂ (e x) = f (algebraMap K₁ L₁ x) :=
+  algHom_commutes e.toAlgHom f.toAlgHom _
 
 end commutes
 
@@ -363,7 +377,7 @@ theorem ringHom_ext {f1 f2 : K →+* L}
 
 theorem injective_comp_algebraMap :
     Function.Injective fun (f : K →+* L) => f.comp (algebraMap A K) :=
-  fun _ _ h => ringHom_ext (fun x => RingHom.congr_fun h x)
+  fun _ _ h => ringHom_ext (fun x => congr($h x))
 
 section liftAlgHom
 
@@ -458,9 +472,11 @@ theorem ringEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C]
 
 variable (A K)
 
-/-- A ring automorphism of a ring induces an ring automorphism of its fraction field.
+/--
+A ring automorphism of a ring induces an ring automorphism of its fraction field.
 
-This is a bundled version of `ringEquivOfRingEquiv`. -/
+This is a bundled version of `ringEquivOfRingEquiv`.
+-/
 noncomputable def ringEquivOfRingEquivHom : (A ≃+* A) →* (K ≃+* K) where
   toFun := ringEquivOfRingEquiv
   map_one' := ringEquivOfRingEquiv_refl
@@ -493,7 +509,6 @@ noncomputable def semilinearEquivOfRingEquiv : K ≃ₛₗ[(f : A →+* B)] L :=
 { ringEquivOfRingEquiv f with
   map_smul' r x := by simp [Algebra.smul_def] }
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma semilinearEquivOfRingEquiv_apply (x : K) :
     (semilinearEquivOfRingEquiv K L f) x = (ringEquivOfRingEquiv f) x := rfl
 
@@ -503,7 +518,6 @@ lemma semilinearEquivOfRingEquiv_algebraMap (a : A) :
     semilinearEquivOfRingEquiv K L f (algebraMap A K a) = algebraMap B L (f a) := by
   simp [semilinearEquivOfRingEquiv, ringEquivOfRingEquiv]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma semilinearEquivOfRingEquiv_symm_apply (x : L) :
     (semilinearEquivOfRingEquiv K L f).symm x = (ringEquivOfRingEquiv f).symm x := rfl
 
@@ -517,7 +531,7 @@ lemma semilinearEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C] [Comm
       (semilinearEquivOfRingEquiv K L f)
       (semilinearEquivOfRingEquiv L M g) := by
   ext a
-  simp [-RingEquiv.coe_ringHom_trans, semilinearEquivOfRingEquiv_apply,
+  simp [-RingEquiv.toRingHom_trans, semilinearEquivOfRingEquiv_apply,
     semilinearEquivOfRingEquiv_apply K M, ringEquivOfRingEquiv_comp K L M]
 
 end semilinearEquivOfRingEquiv
@@ -563,9 +577,8 @@ variable {A B C D : Type*}
   [Algebra FA FD] [IsScalarTower A FA FD]
 
 /-- An algebra isomorphism of rings induces an algebra isomorphism of fraction fields. -/
-noncomputable def fieldEquivOfAlgEquiv (f : B ≃ₐ[A] C) : FB ≃ₐ[FA] FC where
-  __ := IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv
-  commutes' x := by
+noncomputable def fieldEquivOfAlgEquiv (f : B ≃ₐ[A] C) : FB ≃ₐ[FA] FC :=
+  .ofCommutes (IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv) fun x ↦ by
     obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective A x
     simp_rw [map_div₀, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply A B FB]
     simp [← IsScalarTower.algebraMap_apply A C FC]
@@ -605,9 +618,11 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [Algebra A K] [Algebra B L] [IsFractionRing A K] [IsFractionRing B L]
   [Algebra A L] [IsScalarTower A B L] [Algebra K L] [IsScalarTower A K L]
 
-/-- An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
+/--
+An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
 
-This is a bundled version of `fieldEquivOfAlgEquiv`. -/
+This is a bundled version of `fieldEquivOfAlgEquiv`.
+-/
 noncomputable def fieldEquivOfAlgEquivHom : (B ≃ₐ[A] B) →* (L ≃ₐ[K] L) where
   toFun := fieldEquivOfAlgEquiv K L L
   map_one' := fieldEquivOfAlgEquiv_refl A B K L
@@ -632,7 +647,7 @@ theorem isFractionRing_iff_of_base_ringEquiv (h : R ≃+* P) :
     IsFractionRing R S ↔
       @IsFractionRing P _ S _ ((algebraMap R S).comp h.symm.toRingHom).toAlgebra := by
   delta IsFractionRing
-  convert! isLocalization_iff_of_base_ringEquiv (nonZeroDivisors R) S h
+  convert isLocalization_iff_of_base_ringEquiv (nonZeroDivisors R) S h
   exact (MulEquivClass.map_nonZeroDivisors h).symm
 
 variable (R S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] [h : IsFractionRing R S]
@@ -728,7 +743,7 @@ variable (A)
 We instantiate this definition as generally as possible, and assume that the
 commutative ring `R` is an integral domain only when this is needed for proving.
 
-In this generality, this construction is also known as the *total fraction ring* of `R`.
+In this generality, this construction is also known as the _total fraction ring_ of `R`.
 -/
 abbrev FractionRing :=
   Localization (nonZeroDivisors R)

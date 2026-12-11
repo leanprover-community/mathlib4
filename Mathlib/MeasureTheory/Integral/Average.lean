@@ -22,6 +22,7 @@ Both have a version for the Lebesgue integral rather than Bochner.
 
 We prove several versions of the first moment method: An integrable function is below/above its
 average on a set of positive measure:
+
 * `measure_le_setLAverage_pos` for the Lebesgue integral
 * `measure_le_setAverage_pos` for the Bochner integral
 
@@ -37,7 +38,6 @@ integral, center mass, average value, set average
 -/
 
 @[expose] public section
-
 
 open ENNReal MeasureTheory MeasureTheory.Measure Set Filter TopologicalSpace Function
 
@@ -61,47 +61,57 @@ namespace MeasureTheory
 section ENNReal
 variable (μ) {f g : α → ℝ≥0∞}
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`, denoted `⨍⁻ x, f x ∂μ`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`, denoted `⨍⁻ x, f x ∂μ`.
 
 It is equal to `(μ univ)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `μ` is an infinite measure. If
 `μ` is a probability measure, then the average of any function is equal to its integral.
 
 For the average on a set, use `⨍⁻ x in s, f x ∂μ`, defined as `⨍⁻ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 noncomputable def laverage (f : α → ℝ≥0∞) := ∫⁻ x, f x ∂(μ univ)⁻¹ • μ
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ`.
 
 It is equal to `(μ univ)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `μ` is an infinite measure. If
 `μ` is a probability measure, then the average of any function is equal to its integral.
 
 For the average on a set, use `⨍⁻ x in s, f x ∂μ`, defined as `⨍⁻ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍⁻ " (...) ", " r:60:(scoped f => f) " ∂" μ:70 => laverage μ r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure.
 
 It is equal to `(volume univ)⁻¹ * ∫⁻ x, f x`, so it takes value zero if the space has infinite
 measure. In a probability space, the average of any function is equal to its integral.
 
-For the average on a set, use `⨍⁻ x in s, f x`, defined as `⨍⁻ x, f x ∂(volume.restrict s)`. -/
+For the average on a set, use `⨍⁻ x in s, f x`, defined as `⨍⁻ x, f x ∂(volume.restrict s)`.
+-/
 notation3 "⨍⁻ " (...) ", " r:60:(scoped f => laverage volume f) => r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ` on a set `s`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. a measure `μ` on a set `s`.
 
 It is equal to `(μ s)⁻¹ * ∫⁻ x, f x ∂μ`, so it takes value zero if `s` has infinite measure. If `s`
 has measure `1`, then the average of any function is equal to its integral.
 
-For the average w.r.t. the volume, one can omit `∂volume`. -/
+For the average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍⁻ " (...) " in " s ", " r:60:(scoped f => f) " ∂" μ:70 =>
   laverage (Measure.restrict μ s) r
 
-/-- Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure on a set `s`.
+/--
+Average value of an `ℝ≥0∞`-valued function `f` w.r.t. the standard measure on a set `s`.
 
 It is equal to `(volume s)⁻¹ * ∫⁻ x, f x`, so it takes value zero if `s` has infinite measure. If
-`s` has measure `1`, then the average of any function is equal to its integral. -/
-notation3 (prettyPrint := false)
-  "⨍⁻ " (...) " in " s ", " r:60:(scoped f => laverage Measure.restrict volume s f) => r
+`s` has measure `1`, then the average of any function is equal to its integral.
+-/
+notation3
+  "⨍⁻ " (...) " in " s ", " r:60:(scoped f => laverage (Measure.restrict volume s) f) => r
 
 @[simp]
 theorem laverage_zero : ⨍⁻ _x, (0 : ℝ≥0∞) ∂μ = 0 := by rw [laverage, lintegral_zero]
@@ -166,7 +176,7 @@ theorem laverage_add_measure :
   · rw [not_isFiniteMeasure_iff] at hν
     simp [laverage_eq, hν]
   simp only [← ENNReal.mul_div_right_comm, measure_mul_laverage, ← ENNReal.add_div,
-    ← lintegral_add_measure, ← Measure.add_apply, ← laverage_eq]
+    ← lintegral_add_measure, ← add_apply, ← laverage_eq]
 
 theorem measure_mul_setLAverage (f : α → ℝ≥0∞) (h : μ s ≠ ∞) :
     μ s * ⨍⁻ x in s, f x ∂μ = ∫⁻ x in s, f x ∂μ := by
@@ -192,7 +202,7 @@ theorem laverage_union_mem_segment (hd : AEDisjoint μ s t) (ht : NullMeasurable
     ⨍⁻ x in s ∪ t, f x ∂μ ∈ [⨍⁻ x in s, f x ∂μ -[ℝ≥0∞] ⨍⁻ x in t, f x ∂μ] := by
   by_cases hs₀ : μ s = 0
   · rw [← ae_eq_empty] at hs₀
-    rw [restrict_congr_set (hs₀.union EventuallyEq.rfl), empty_union]
+    rw [restrict_congr_set (hs₀.union .rfl), empty_union]
     exact right_mem_segment _ _ _
   · refine
       ⟨μ s / (μ s + μ t), μ t / (μ s + μ t), zero_le, zero_le, ?_, (laverage_union hd ht).symm⟩
@@ -268,51 +278,61 @@ section NormedAddCommGroup
 variable {f g : α → E}
 
 variable (μ) in
-/-- Average value of a function `f` w.r.t. a measure `μ`, denoted `⨍ x, f x ∂μ`.
+/--
+Average value of a function `f` w.r.t. a measure `μ`, denoted `⨍ x, f x ∂μ`.
 
 It is equal to `(μ.real univ)⁻¹ • ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable or
 if `μ` is an infinite measure. If `μ` is a probability measure, then the average of any function is
 equal to its integral.
 
 For the average on a set, use `⨍ x in s, f x ∂μ`, defined as `⨍ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 noncomputable def average (f : α → E) :=
   ∫ x, f x ∂(μ univ)⁻¹ • μ
 
-/-- Average value of a function `f` w.r.t. a measure `μ`.
+/--
+Average value of a function `f` w.r.t. a measure `μ`.
 
 It is equal to `(μ.real univ)⁻¹ • ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable or
 if `μ` is an infinite measure. If `μ` is a probability measure, then the average of any function is
 equal to its integral.
 
 For the average on a set, use `⨍ x in s, f x ∂μ`, defined as `⨍ x, f x ∂(μ.restrict s)`. For the
-average w.r.t. the volume, one can omit `∂volume`. -/
+average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍ " (...) ", " r:60:(scoped f => f) " ∂" μ:70 => average μ r
 
-/-- Average value of a function `f` w.r.t. the standard measure.
+/--
+Average value of a function `f` w.r.t. the standard measure.
 
 It is equal to `(volume.real univ)⁻¹ * ∫ x, f x`, so it takes value zero if `f` is not integrable
 or if the space has infinite measure. In a probability space, the average of any function is equal
 to its integral.
 
-For the average on a set, use `⨍ x in s, f x`, defined as `⨍ x, f x ∂(volume.restrict s)`. -/
+For the average on a set, use `⨍ x in s, f x`, defined as `⨍ x, f x ∂(volume.restrict s)`.
+-/
 notation3 "⨍ " (...) ", " r:60:(scoped f => average volume f) => r
 
-/-- Average value of a function `f` w.r.t. a measure `μ` on a set `s`.
+/--
+Average value of a function `f` w.r.t. a measure `μ` on a set `s`.
 
 It is equal to `(μ.real s)⁻¹ * ∫ x, f x ∂μ`, so it takes value zero if `f` is not integrable on
 `s` or if `s` has infinite measure. If `s` has measure `1`, then the average of any function is
 equal to its integral.
 
-For the average w.r.t. the volume, one can omit `∂volume`. -/
+For the average w.r.t. the volume, one can omit `∂volume`.
+-/
 notation3 "⨍ " (...) " in " s ", " r:60:(scoped f => f) " ∂" μ:70 =>
   average (Measure.restrict μ s) r
 
-/-- Average value of a function `f` w.r.t. the standard measure on a set `s`.
+/--
+Average value of a function `f` w.r.t. the standard measure on a set `s`.
 
 It is equal to `(volume.real s)⁻¹ * ∫ x, f x`, so it takes value zero `f` is not integrable on `s`
 or if `s` has infinite measure. If `s` has measure `1`, then the average of any function is equal to
-its integral. -/
+its integral.
+-/
 notation3 "⨍ " (...) " in " s ", " r:60:(scoped f => average (Measure.restrict volume s) f) => r
 
 variable (μ) in
@@ -458,7 +478,7 @@ theorem average_union_mem_segment {f : α → E} {s t : Set α} (hd : AEDisjoint
     ⨍ x in s ∪ t, f x ∂μ ∈ [⨍ x in s, f x ∂μ -[ℝ] ⨍ x in t, f x ∂μ] := by
   by_cases hse : μ s = 0
   · rw [← ae_eq_empty] at hse
-    rw [restrict_congr_set (hse.union EventuallyEq.rfl), empty_union]
+    rw [restrict_congr_set (hse.union .rfl), empty_union]
     exact right_mem_segment _ _ _
   · refine
       mem_segment_iff_div.mpr
@@ -513,7 +533,7 @@ theorem integral_sub_average (μ : Measure α) [IsFiniteMeasure μ] (f : α → 
   by_cases hf : Integrable f μ
   · rw [integral_sub hf (integrable_const _), integral_average, sub_self]
   refine integral_undef fun h => hf ?_
-  convert! h.add (integrable_const (⨍ a, f a ∂μ))
+  convert h.add (integrable_const (⨍ a, f a ∂μ))
   exact (sub_add_cancel _ _).symm
 
 theorem setAverage_sub_setAverage (hs : μ s ≠ ∞) (f : α → E) :
@@ -698,7 +718,7 @@ theorem measure_le_setLAverage_pos (hμ : μ s ≠ 0) (hμ₁ : μ s ≠ ∞)
   rw [← ofPred_inter_eq_sep, ← Measure.restrict_apply₀
     (hf.ennreal_toReal.aestronglyMeasurable.nullMeasurableSet_le aestronglyMeasurable_const),
     ← measure_sdiff_null (measure_eq_top_of_lintegral_ne_top hf h)] at this
-  refine this.trans_le (measure_mono ?_)
+  gconvert this
   rintro x ⟨hfx, hx⟩
   dsimp at hfx
   rwa [← toReal_laverage hf, toReal_le_toReal hx (setLAverage_lt_top h).ne] at hfx
@@ -719,7 +739,7 @@ theorem measure_setLAverage_le_pos (hμ : μ s ≠ 0) (hs : NullMeasurableSet s 
   simp_rw [← ofPred_inter_eq_sep, ← Measure.restrict_apply₀' hs, hfg']
   rw [← ofPred_inter_eq_sep, ← Measure.restrict_apply₀' hs, ←
     measure_sdiff_null (measure_eq_top_of_lintegral_ne_top hg.aemeasurable hint)] at this
-  refine this.trans_le (measure_mono ?_)
+  gconvert this
   rintro x ⟨hfx, hx⟩
   dsimp at hfx
   rw [← toReal_laverage hg.aemeasurable, toReal_le_toReal (setLAverage_lt_top hint).ne hx] at hfx

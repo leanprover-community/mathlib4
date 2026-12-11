@@ -11,7 +11,7 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 /-!
 # Partial derivatives of polynomials
 
-This file defines the notion of the formal *partial derivative* of a polynomial,
+This file defines the notion of the formal _partial derivative_ of a polynomial,
 the derivative with respect to a single variable.
 This derivative is not connected to the notion of derivative from analysis.
 It is based purely on the polynomial exponents and coefficients.
@@ -25,23 +25,21 @@ It is based purely on the polynomial exponents and coefficients.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommRing R]` (the coefficients)
+* `R : Type*` `[CommRing R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
-
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -132,6 +130,19 @@ theorem coeff_pderiv {i : σ} (p : MvPolynomial σ R) (m : σ →₀ ℕ) :
     · simp [hn]
     apply ite_eq_right
     rwa [tsub_eq_iff_eq_add_of_le (fun _ ↦ by grind)]
+
+theorem pderiv_comm (i j : σ) (p : MvPolynomial σ R) :
+    pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
+  classical
+  induction p using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq => simp [hp, hq]
+  | mul_X p a h =>
+    simp only [pderiv_mul, map_add, pderiv_X, Pi.single_apply, h]
+    split_ifs <;> simp [add_right_comm]
+
+theorem commute_pderiv (i j : σ) : Function.Commute (pderiv (R := R) i) (pderiv j) :=
+  pderiv_comm i j
 
 theorem pderiv_map {S} [CommSemiring S] {φ : R →+* S} {f : MvPolynomial σ R} {i : σ} :
     pderiv i (map φ f) = map φ (pderiv i f) := by

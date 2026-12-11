@@ -17,14 +17,13 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section
 
 open List (Vector)
 open Denumerable Encodable Function
-
 
 section
 
@@ -45,7 +44,7 @@ private theorem list_casesOn' {f : α → List β} {g : α → σ} {h : α → �
   have :
     @Primrec _ (Option σ) _ _ fun a =>
       (@decode (Option (β × List β)) _ (encode (f a))).map fun o => Option.casesOn o (g a) (h a) :=
-    ((@map_decode_iff _ (Option (β × List β)) _ _ _ _ _).2 <|
+    ((@map_decode_iff _ (Option (β × List β)) ..).2 <|
       to₂ <|
         option_casesOn snd (hg.comp fst) (hh.comp₂ (fst.comp₂ Primrec₂.left) Primrec₂.right)).comp
       .id (encode_iff.2 hf)
@@ -64,7 +63,7 @@ private theorem list_foldl' {f : α → List β} {g : α → σ} {h : α → σ 
   let F := fun (a : α) (n : ℕ) => (G a)^[n] (g a, f a)
   have hF : Primrec fun a => (F a (encode (f a))).1 :=
     (fst.comp <|
-      nat_iterate (encode_iff.2 hf) (pair hg hf) <|
+      nat_iterate (encode_iff.2 hf) (pair hg hf)
       hG)
   suffices ∀ a n, F a n = (((f a).take n).foldl (fun s b => h a (s, b)) (g a), (f a).drop n) by
     refine hF.of_eq fun a => ?_
@@ -131,7 +130,7 @@ instance list : Primcodable (List α) :=
         · rfl
         · injection IH
         · injection IH
-        · exact congr_arg (fun k => (Nat.pair (encode a) k).succ.succ) (Nat.succ.inj IH)⟩
+        · congrm (Nat.pair (encode a) $(Nat.succ.inj IH)).succ.succ⟩
 end Primcodable
 
 namespace Primrec
@@ -253,7 +252,7 @@ theorem listFilterMap {f : α → List β} {g : α → β → Option σ}
 variable {p : α → Prop} [DecidablePred p]
 
 theorem list_length : Primrec (@List.length α) :=
-  (list_foldr (@Primrec.id (List α) _) (const 0) <| to₂ <| (succ.comp <| snd.comp snd).to₂).of_eq
+  (list_foldr (@Primrec.id (List α) _) (const 0) <| to₂ (succ.comp <| snd.comp snd).to₂).of_eq
     fun l => by dsimp; induction l <;> simp [*]
 
 /-- Filtering a list for elements that satisfy a decidable predicate is primitive recursive. -/
@@ -268,6 +267,25 @@ theorem list_findIdx {f : α → List β} {p : α → β → Bool}
   (list_foldr hf (const 0) <|
         to₂ <| cond (hp.comp fst <| fst.comp snd) (const 0) (succ.comp <| snd.comp snd)).of_eq
     fun a => by dsimp; induction f a <;> simp_all [List.findIdx_cons, Bool.cond_eq_ite]
+
+/-- `List.all` of a primitive recursive predicate is primitive recursive. -/
+theorem list_all {f : α → List β} {p : α → β → Bool}
+    (hf : Primrec f) (hp : Primrec₂ p) : Primrec fun a => (f a).all (p a) :=
+  (list_foldr hf (const true) <|
+        to₂ <| Primrec.and.comp (hp.comp fst <| fst.comp snd) (snd.comp snd)).of_eq
+    fun a => by dsimp; induction f a <;> simp [*]
+
+/-- `List.any` of a primitive recursive predicate is primitive recursive. -/
+theorem list_any {f : α → List β} {p : α → β → Bool}
+    (hf : Primrec f) (hp : Primrec₂ p) : Primrec fun a => (f a).any (p a) :=
+  (list_foldr hf (const false) <|
+        to₂ <| Primrec.or.comp (hp.comp fst <| fst.comp snd) (snd.comp snd)).of_eq
+    fun a => by dsimp; induction f a <;> simp [*]
+
+theorem list_sum {f : α → List ℕ} (hf : Primrec f) : Primrec fun a => (f a).sum :=
+  (list_foldr hf (const 0) <|
+        to₂ <| Primrec.nat_add.comp (fst.comp snd) (snd.comp snd)).of_eq
+    fun a => by dsimp; induction f a <;> simp [*]
 
 theorem list_idxOf [DecidableEq α] : Primrec₂ (@List.idxOf α _) :=
   to₂ <| list_findIdx snd <| Primrec.beq.comp₂ snd.to₂ (fst.comp fst).to₂
@@ -532,11 +550,11 @@ variable {α : Type*} {β : Type*} {σ : Type*}
 variable [Primcodable α] [Primcodable β] [Primcodable σ]
 
 theorem vector_toList {n} : Primrec (@List.Vector.toList α n) :=
-  subtype_val (hp := (@Primrec.eq ℕ _).comp list_length (const _))
+  subtypeVal (hp := (@Primrec.eq ℕ _).comp list_length (const _))
 
 theorem vector_toList_iff {n} {f : α → List.Vector β n} :
     (Primrec fun a => (f a).toList) ↔ Primrec f :=
-  subtype_val_iff (hp := (@Primrec.eq ℕ _).comp list_length (const _))
+  subtypeVal_iff (hp := (@Primrec.eq ℕ _).comp list_length (const _))
 
 theorem vector_cons {n} : Primrec₂ (@List.Vector.cons α n) :=
   vector_toList_iff.1 <| by simpa using list_cons.comp fst (vector_toList_iff.2 snd)

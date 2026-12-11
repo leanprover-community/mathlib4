@@ -5,15 +5,15 @@ Authors: Damiano Testa, Jujian Zhang
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.DenomsClearable
 public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Algebra.Polynomial
+
 import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Algebra.Polynomial.DenomsClearable
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
-
 # Liouville's theorem
 
 This file contains a proof of Liouville's theorem stating that all Liouville numbers are
@@ -27,7 +27,6 @@ Liouville numbers.
 -/
 
 @[expose] public section
-
 
 /-- A Liouville number is a real number `x` such that for every natural number `n`, there exist
 `a, b ∈ ℤ` with `1 < b` such that `0 < |x - a/b| < 1/bⁿ`.
@@ -76,7 +75,8 @@ open Polynomial Metric Set Real RingHom
 
 open scoped Polynomial
 
-/-- Let `Z, N` be types, let `R` be a metric space, let `α : R` be a point and let
+/--
+Let `Z, N` be types, let `R` be a metric space, let `α : R` be a point and let
 `j : Z → N → R` be a function.  We aim to estimate how close we can get to `α`, while staying
 in the image of `j`.  The points `j z a` of `R` in the image of `j` come with a "cost" equal to
 `d a`.  As we get closer to `α` while staying in the image of `j`, we are interested in bounding

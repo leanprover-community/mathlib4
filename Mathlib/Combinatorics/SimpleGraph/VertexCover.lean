@@ -7,15 +7,14 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Data.Set.Card
-public import Mathlib.SetTheory.Cardinal.NatCard
 
+import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.ENatToNat
 
 /-!
 # Vertex cover
 
-A *vertex cover* of a simple graph is a set of vertices such that every edge is incident to at least
+A _vertex cover_ of a simple graph is a set of vertices such that every edge is incident to at least
 one of the vertices in the set.
 
 ## Main definitions
@@ -175,7 +174,7 @@ theorem vertexCoverNum_top : vertexCoverNum (completeGraph V) = ENat.card V - 1 
     refine add_le_of_le_tsub_right_of_le (Order.add_one_le_of_lt ENat.one_lt_card) ?_
     grw [ht₁, ENat.natCast_sub, hn]
     simp [add_assoc, one_add_one_eq_two, le_tsub_add]
-  obtain ⟨a, b, _, _, hne⟩ := Set.one_lt_encard_iff.mp <| this
+  obtain ⟨a, b, _, _, hne⟩ := Set.one_lt_encard_iff.mp this
   have := @ht₂ a b (by simp [hne])
   grind
 

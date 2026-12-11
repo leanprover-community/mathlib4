@@ -5,15 +5,14 @@ Authors: Weiyi Wang
 -/
 module
 
-public import Mathlib.Algebra.Field.Rat
-public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.Algebra.Order.Module.HahnEmbedding
 public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Basic.Real.Embedding
-public import Mathlib.GroupTheory.DivisibleHull
+
+import Mathlib.Algebra.Module.LinearMap.Rat
+import Mathlib.Basic.Real.Embedding
+import Mathlib.GroupTheory.DivisibleHull
 
 /-!
-
 # Hahn embedding theorem
 
 In this file, we prove the Hahn embedding theorem: every linearly ordered abelian group
@@ -22,8 +21,7 @@ Archimedean classes of the group. The theorem is stated as `hahnEmbedding_isOrde
 
 ## References
 
-* [A. H. Clifford, *Note on Hahn’s theorem on ordered Abelian groups.*][clifford1954]
-
+* [A. H. Clifford, _Note on Hahn’s theorem on ordered Abelian groups._][clifford1954]
 -/
 
 public section

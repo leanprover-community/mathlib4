@@ -6,13 +6,13 @@ Authors: Weiyi Wang
 module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
-public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Algebra.Module.Submodule.Order
 public import Mathlib.Algebra.Order.Module.Archimedean
 public import Mathlib.Algebra.Order.Module.Equiv
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.RingTheory.HahnSeries.Lex
+
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Hahn embedding theorem on ordered modules
@@ -41,7 +41,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* [M. Hausner, J.G. Wendel, *Ordered vector spaces*][hausnerwendel1952]
+* [M. Hausner, J.G. Wendel, _Ordered vector spaces_][hausnerwendel1952]
 -/
 
 @[expose] public section
@@ -134,7 +134,7 @@ theorem iSupIndep_stratum : iSupIndep u.stratum := by
       exact hxy
     rw [ArchimedeanClass.mk_sum hnonempty hmono, u.archimedeanClassMk_of_mem_stratum (hmem _)
       (by simpa using f.support.min'_mem hnonempty), ← val_mk h0, Subtype.coe_ne_coe]
-    by_contra!
+    by_contra
     obtain h := this ▸ Finset.min'_mem f.support hnonempty
     contrapose! h
     have := u.archimedeanClassMk_of_mem_stratum ha h0
@@ -144,10 +144,12 @@ theorem iSupIndep_stratum : iSupIndep u.stratum := by
     symm
     simpa using h0
 
-/-- The minimal submodule that contains all strata.
+/--
+The minimal submodule that contains all strata.
 
 This is the domain of our "base" embedding into Hahn series, which we will extend into a full
-embedding. -/
+embedding.
+-/
 def baseDomain := ⨆ c, u.stratum c
 
 /-- `ArchimedeanStrata.stratum` as a submodule of
@@ -158,7 +160,7 @@ abbrev stratum' (c : FiniteArchimedeanClass M) : Submodule K (baseDomain u) :=
 theorem iSupIndep_stratum' : iSupIndep u.stratum' := by
   apply (iSupIndep_map_orderIso_iff (Submodule.mapIic u.baseDomain)).mp
   apply iSupIndep.of_coe_Iic_comp
-  convert! u.iSupIndep_stratum
+  convert u.iSupIndep_stratum
   ext1 c
   simpa using! le_iSup _ _
 
@@ -320,7 +322,7 @@ theorem baseEmbedding_pos {x : seed.baseEmbedding.domain} (hx : 0 < x) :
     apply Finset.min'_lt_of_mem_erase_min' (α := FiniteArchimedeanClass M)
     apply Finset.min'_mem _ _
   · -- special case: `f` has a single term, and becomes 0 after removing it
-    simpa [hsupport'] using! (f.support.min' hsupport).2.lt_top
+    simpa [hsupport'] using! (f.support.min' hsupport).property.lt_top
 
 theorem baseEmbedding_strictMono [IsOrderedAddMonoid R] : StrictMono seed.baseEmbedding := by
   intro x y h
@@ -358,7 +360,7 @@ theorem truncLT_mem_range_baseEmbedding (x : seed.baseEmbedding.domain)
   · rw [HahnSeries.coe_truncLTLinearMap, HahnSeries.coeff_truncLT_of_le hdc]
     have hcd : c.val ≤ d.val := hdc
     simp only [DFinsupp.mk_apply, hcd, ↓reduceIte]
-    convert! LinearMap.map_zero _
+    convert LinearMap.map_zero _
     simp
 
 /-- `HahnEmbedding.Seed.baseEmbedding` is a partial Hahn embedding. -/
@@ -564,7 +566,7 @@ def eval [IsOrderedAddMonoid R] [Archimedean R] (x : M) :
 @[simp]
 theorem eval_zero [IsOrderedAddMonoid R] [Archimedean R] : f.eval 0 = 0 := by
   unfold eval
-  convert! toLex_zero
+  convert toLex_zero
   ext c
   rw [f.evalCoeff_eq (y := 0) (by simp)]
   simp
@@ -638,21 +640,23 @@ theorem eval_ne [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.val
   -- `z = x - u = y + v` is also in the domain.
   -- Assuming `f.eval x = f.val y` allows us to use `archimedeanClassMk_le_of_eval_eq` on `z`
   have hyv : y.val + v ∈ f.val.domain := Submodule.add_mem _ (by simp) (f.mem_domain hv)
-  by_contra! h
+  by_contra h
   obtain h := f.archimedeanClassMk_le_of_eval_eq h ⟨y.val + v, hyv⟩
   contrapose! h
   simp_rw [← sub_sub, huv']
   obtain rfl | ne := eq_or_ne u 0
   exacts [Ne.lt_top (by simpa), (mk_lt_mk ..).mp (hu ne)]
 
-/-- If there is a `y` in `f`'s domain with `c = ArchimedeanClass (y - x)`, but there
+/--
+If there is a `y` in `f`'s domain with `c = ArchimedeanClass (y - x)`, but there
 is no closer `z` to `x` where the difference is of a higher `ArchimedeanClass`, then
 `f.eval x` is simply `f.val y` truncated at `c`.
 
 This doesn't mean every `x` can be evaluated this way: it is possible that one can find
 an infinite chain of `y` that keeps getting closer to `x` in terms of Archimedean classes,
 yet `x` is still isolated within a very high Archimedean class. In fact, in the next theorem,
-we will show that there is always such chain for `x` not in `f`'s domain. -/
+we will show that there is always such chain for `x` not in `f`'s domain.
+-/
 theorem eval_eq_truncLT [IsOrderedAddMonoid R] [Archimedean R] {x : M}
     {c : FiniteArchimedeanClass M} {y : f.val.domain}
     (hy : ArchimedeanClass.mk (y.val - x) = c.val) (h : ∀ z : f.val.domain, z.val - x ∉ ball K c) :
@@ -705,7 +709,7 @@ theorem eval_lt [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.val
   -- * `mk (x - y) = mk (z - y)`
   obtain ⟨z, hz⟩ := f.exists_sub_mem_ball hx y
   rw [f.evalCoeff_eq hz]
-  have : z ≠ x := by rintro rfl; exact hx z.2
+  have : z ≠ x := by rintro rfl; exact hx z.property
   have hzy : z < y := by
     change z.val < y.val
     refine (sub_lt_sub_iff_right x).mp <|
@@ -852,7 +856,7 @@ theorem lt_extend [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.v
   apply lt_of_le_of_ne
   · change f.val ≤ (f.extend hx).val
     simpa [extend, extendFun] using! LinearPMap.left_le_sup _ _ _
-  by_contra!
+  by_contra
   have : f.val.domain = (f.extend hx).val.domain := by congr
   rw [this] at hx
   contrapose! hx with h

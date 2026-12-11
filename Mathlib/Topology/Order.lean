@@ -13,7 +13,7 @@ public import Mathlib.Topology.Defs.Induced
 
 Topologies on a fixed type `α` are ordered, by reverse inclusion.  That is, for topologies `t₁` and
 `t₂` on `α`, we write `t₁ ≤ t₂` if every set open in `t₂` is also open in `t₁`.  (One also calls
-`t₁` *finer* than `t₂`, and `t₂` *coarser* than `t₁`.)
+`t₁` _finer_ than `t₂`, and `t₂` _coarser_ than `t₁`.)
 
 Any function `f : α → β` induces
 
@@ -185,7 +185,7 @@ def gciGenerateFrom (α : Type*) :
   gc := gc_generateFrom α
   u_l_le _ s hs := TopologicalSpace.GenerateOpen.basic s hs
   choice g hg := TopologicalSpace.mkOfClosure g
-    (Subset.antisymm hg <| le_generateFrom_iff_subset_isOpen.1 <| le_rfl)
+    (Subset.antisymm hg <| le_generateFrom_iff_subset_isOpen.1 le_rfl)
   choice_eq _ _ := mkOfClosure_sets
 
 /-- Topologies on `α` form a complete lattice, with `⊥` the discrete topology
@@ -239,16 +239,17 @@ theorem isOpen_implies_isOpen_iff : (∀ s, IsOpen[t₁] s → IsOpen[t₂] s) �
 
 section nontriviality
 
-/-- A topological space is indiscrete if the only open sets are the empty set and the whole space,
+/--
+A topological space is indiscrete if the only open sets are the empty set and the whole space,
 that is that its topology equals the indiscrete topology `⊤`.
 
-This can also go by the name "trivial topology" or "codiscrete topology". -/
+This can also go by the name "trivial topology" or "codiscrete topology".
+-/
 @[mk_iff]
 class IndiscreteTopology (α) [TopologicalSpace α] where
   eq_top (α) : ‹TopologicalSpace α› = ⊤
 
 instance : @IndiscreteTopology α ⊤ := @IndiscreteTopology.mk _ ⊤ rfl
-
 
 /-- A topological space is nontrivial if it is not the indiscrete topology. -/
 @[mk_iff]
@@ -393,10 +394,12 @@ theorem discreteTopology_iff_nhds_ne [TopologicalSpace α] :
     DiscreteTopology α ↔ ∀ x : α, 𝓝[≠] x = ⊥ := by
   simp only [discreteTopology_iff_singleton_mem_nhds, nhdsWithin, inf_principal_eq_bot, compl_compl]
 
-/-- If the codomain of a continuous injective function has discrete topology,
+/--
+If the codomain of a continuous injective function has discrete topology,
 then so does the domain.
 
-See also `Embedding.discreteTopology` for an important special case. -/
+See also `Embedding.discreteTopology` for an important special case.
+-/
 theorem DiscreteTopology.of_continuous_injective
     {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [DiscreteTopology β] {f : α → β}
     (hc : Continuous f) (hinj : Injective f) : DiscreteTopology α :=
@@ -495,7 +498,7 @@ theorem coinduced_sSup {s : Set (TopologicalSpace α)} :
 
 theorem induced_id [t : TopologicalSpace α] : t.induced id = t :=
   TopologicalSpace.ext <|
-    funext fun s => propext <| ⟨fun ⟨_, hs, h⟩ => h ▸ hs, fun hs => ⟨s, hs, rfl⟩⟩
+    funext fun s => propext ⟨fun ⟨_, hs, h⟩ => h ▸ hs, fun hs => ⟨s, hs, rfl⟩⟩
 
 theorem induced_fun_id {t : TopologicalSpace α} : t.induced (·) = t := induced_id
 
@@ -528,7 +531,7 @@ theorem Equiv.coinduced_symm {α β : Type*} (e : α ≃ β) :
 
 lemma WithTopology.topology_eq_induced {X : Type*} (t : TopologicalSpace X) :
     instTopologicalSpace X t = .induced ofTopology t :=
-  congrFun (WithTopology.equiv X t).coinduced_symm t
+  congr($((WithTopology.equiv X t).coinduced_symm) t)
 
 end GaloisConnection
 
@@ -723,7 +726,6 @@ theorem isOpen_sup {t₁ t₂ : TopologicalSpace α} {s : Set α} :
     IsOpen[t₁ ⊔ t₂] s ↔ IsOpen[t₁] s ∧ IsOpen[t₂] s :=
   Iff.rfl
 
-
 theorem IndiscreteTopology.nhds_eq [TopologicalSpace α] [IndiscreteTopology α] (a : α) :
     nhds a = ⊤ := by
   cases IndiscreteTopology.eq_top α
@@ -733,9 +735,11 @@ theorem clusterPt_of_indiscreteTopology [TopologicalSpace α] [IndiscreteTopolog
     {x : α} {f : Filter α} [f.NeBot] : ClusterPt x f := by
   simpa [ClusterPt, IndiscreteTopology.nhds_eq]
 
-/-- In the indiscrete topology no points are separable.
+/--
+In the indiscrete topology no points are separable.
 
-The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`. -/
+The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`.
+-/
 @[simp]
 theorem Inseparable.all [TopologicalSpace α] [IndiscreteTopology α] (x y : α) :
     Inseparable x y :=

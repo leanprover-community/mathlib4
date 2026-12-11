@@ -5,9 +5,9 @@ Authors: Bhavik Mehta, Alena Gusakov, Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # `r`-sets and slice
@@ -15,7 +15,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 This file defines the `r`-th slice of a set family and provides a way to say that a set family is
 made of `r`-sets.
 
-An `r`-set is a finset of cardinality `r` (aka of *size* `r`). The `r`-th slice of a set family is
+An `r`-set is a finset of cardinality `r` (aka of _size_ `r`). The `r`-th slice of a set family is
 the set family made of its `r`-sets.
 
 ## Main declarations
@@ -30,7 +30,6 @@ the set family made of its `r`-sets.
 
 @[expose] public section
 
-
 open Finset Nat
 
 variable {α : Type*} {ι : Sort*} {κ : ι → Sort*}
@@ -40,7 +39,6 @@ namespace Set
 variable {A B : Set (Finset α)} {s : Finset α} {r : ℕ}
 
 /-! ### Families of `r`-sets -/
-
 
 /-- `Sized r A` means that every Finset in `A` has size `r`. -/
 def Sized (r : ℕ) (A : Set (Finset α)) : Prop := ∀ ⦃x⦄, x ∈ A → #x = r
@@ -107,7 +105,6 @@ end Sized
 
 /-! ### Slices -/
 
-
 section Slice
 
 variable {𝒜 : Finset (Finset α)} {A A₁ A₂ : Finset α} {r r₁ r₂ : ℕ}
@@ -134,7 +131,7 @@ theorem eq_of_mem_slice (h₁ : A ∈ 𝒜 # r₁) (h₂ : A ∈ 𝒜 # r₂) : 
 
 /-- Elements in distinct slices must be distinct. -/
 theorem ne_of_mem_slice (h₁ : A₁ ∈ 𝒜 # r₁) (h₂ : A₂ ∈ 𝒜 # r₂) : r₁ ≠ r₂ → A₁ ≠ A₂ :=
-  mt fun h => (sized_slice h₁).symm.trans ((congr_arg card h).trans (sized_slice h₂))
+  mt fun h => (sized_slice h₁).symm.trans (congr(card $h).trans (sized_slice h₂))
 
 theorem pairwiseDisjoint_slice : (Set.univ : Set ℕ).PairwiseDisjoint (slice 𝒜) := fun _ _ _ _ hmn =>
   disjoint_filter.2 fun _s _hs hm hn => hmn <| hm.symm.trans hn
@@ -144,7 +141,7 @@ variable [Fintype α] (𝒜)
 @[simp]
 theorem biUnion_slice [DecidableEq α] : (Iic <| Fintype.card α).biUnion 𝒜.slice = 𝒜 :=
   Subset.antisymm (biUnion_subset.2 fun _r _ => slice_subset) fun s hs =>
-    mem_biUnion.2 ⟨#s, mem_Iic.2 <| s.card_le_univ, mem_slice.2 <| ⟨hs, rfl⟩⟩
+    mem_biUnion.2 ⟨#s, mem_Iic.2 s.card_le_univ, mem_slice.2 ⟨hs, rfl⟩⟩
 
 @[simp]
 theorem sum_card_slice : ∑ r ∈ Iic (Fintype.card α), #(𝒜 # r) = #𝒜 := by

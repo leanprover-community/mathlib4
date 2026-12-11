@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation
 
 /-!
@@ -18,15 +19,15 @@ C⋆-algebra. The proof makes use of the integral representation of `rpow` in
 
 ## Main declarations
 
-+ `CFC.monotone_nnrpow`, `CFC.monotone_rpow`: `a ↦ a ^ p` is operator monotone for `p ∈ [0,1]`
-+ `CFC.monotone_sqrt`: `CFC.sqrt` is operator monotone
-+ `CFC.concaveOn_nnrpow`, `CFC.concaveOn_rpow`: `a ↦ a ^ p` is operator concave for `p ∈ [0,1]`
-+ `CFC.concaveOn_sqrt`: `CFC.sqrt` is operator concave
+* `CFC.monotone_nnrpow`, `CFC.monotone_rpow`: `a ↦ a ^ p` is operator monotone for `p ∈ [0,1]`
+* `CFC.monotone_sqrt`: `CFC.sqrt` is operator monotone
+* `CFC.concaveOn_nnrpow`, `CFC.concaveOn_rpow`: `a ↦ a ^ p` is operator concave for `p ∈ [0,1]`
+* `CFC.concaveOn_sqrt`: `CFC.sqrt` is operator concave
 
 ## TODO
 
-+ Show that `rpow` over `Icc (-1) 0` is operator antitone and operator convex
-+ Show operator convexity of `rpow` over `Icc 1 2`
+* Show that `rpow` over `Icc (-1) 0` is operator antitone and operator convex
+* Show operator convexity of `rpow` over `Icc 1 2`
 
 ## References
 
@@ -79,7 +80,7 @@ lemma monotone_sqrt : Monotone (sqrt : A → A) := by
   intro a b hab
   rw [CFC.sqrt_eq_nnrpow a, CFC.sqrt_eq_nnrpow b]
   refine (monotone_nnrpow (A := A) ?_) hab
-  constructor <;> norm_num
+  constructor <;> simp
 
 @[gcongr]
 lemma nnrpow_le_nnrpow {p : ℝ≥0} (hp : p ∈ Icc 0 1) {a b : A} (hab : a ≤ b) :
@@ -119,7 +120,7 @@ lemma concaveOn_nnrpow {p : ℝ≥0} (hp : p ∈ Icc 0 1) :
 lemma concaveOn_sqrt : ConcaveOn ℝ (Ici (0 : A)) (sqrt : A → A) := by
   eta_expand
   simp_rw [sqrt_eq_nnrpow]
-  exact concaveOn_nnrpow ⟨by norm_num, by norm_num⟩
+  exact concaveOn_nnrpow ⟨by simp, by simp⟩
 
 end NonUnitalCStarAlgebra
 

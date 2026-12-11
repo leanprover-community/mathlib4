@@ -5,12 +5,10 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
+public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.RingTheory.MvPowerSeries.PiTopology
-public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Trunc
-public import Mathlib.LinearAlgebra.Finsupp.Pi
-public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 /-! # Product topology on power series
 
@@ -24,34 +22,32 @@ When `R` has `UniformSpace R`, we define the corresponding uniform structure.
 This topology can be included by writing `open scoped PowerSeries.WithPiTopology`.
 
 When the type of coefficients has the discrete topology, it corresponds to the topology defined by
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2][bourbaki1981].
+[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2][bourbaki1981].
 
 It corresponds with the adic topology but this is not proved here.
 
-- `PowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent`,
+* `PowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent`,
   `PowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero`: if the constant
   coefficient of `f` is nilpotent, or vanishes, then `f` is topologically nilpotent.
 
-- `PowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent` :
+* `PowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent` :
   assuming the base ring has the discrete topology, `f` is topologically nilpotent iff the constant
   coefficient of `f` is nilpotent.
 
-- `PowerSeries.WithPiTopology.hasSum_of_monomials_self` : viewed as an infinite sum, a power
+* `PowerSeries.WithPiTopology.hasSum_of_monomials_self` : viewed as an infinite sum, a power
   series converges to itself.
 
 TODO: add the similar result for the series of homogeneous components.
 
 ## Instances
 
-- If `R` is a topological (semi)ring, then so is `PowerSeries σ R`.
-- If the topology of `R` is T0 or T2, then so is that of `PowerSeries σ R`.
-- If `R` is a `IsUniformAddGroup`, then so is `PowerSeries σ R`.
-- If `R` is complete, then so is `PowerSeries σ R`.
-
+* If `R` is a topological (semi)ring, then so is `PowerSeries σ R`.
+* If the topology of `R` is T0 or T2, then so is that of `PowerSeries σ R`.
+* If `R` is a `IsUniformAddGroup`, then so is `PowerSeries σ R`.
+* If `R` is complete, then so is `PowerSeries σ R`.
 -/
 
 public section
-
 
 namespace PowerSeries
 
@@ -235,7 +231,7 @@ theorem multipliable_one_sub_X_pow : Multipliable fun n ↦ (1 : R⟦X⟧) - X ^
 
 theorem tprod_one_sub_X_pow_ne_zero [T2Space R] [Nontrivial R] :
     ∏' i, (1 - X ^ (i + 1)) ≠ (0 : R⟦X⟧) := by
-  by_contra! h
+  by_contra h
   obtain h := PowerSeries.ext_iff.mp h 0
   simp [coeff_zero_eq_constantCoeff, (multipliable_one_sub_X_pow R).map_tprod _
     (continuous_constantCoeff R)] at h
@@ -302,7 +298,7 @@ theorem isTopologicallyNilpotent_of_constantCoeff_zero [CommSemiring R]
 
 /-- Assuming the base ring has a discrete topology, the powers of a `PowerSeries` converge to 0
 iff its constant coefficient is nilpotent.
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981] -/
+[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981] -/
 theorem isTopologicallyNilpotent_iff_constantCoeff_isNilpotent
     [CommRing R] [DiscreteTopology R] (f : PowerSeries R) :
     Tendsto (fun n : ℕ => f ^ n) atTop (nhds 0) ↔

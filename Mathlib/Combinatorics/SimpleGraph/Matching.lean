@@ -8,17 +8,17 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-public import Mathlib.Combinatorics.SimpleGraph.Operations
-public import Mathlib.Data.Set.Card.Arithmetic
-public import Mathlib.Data.Set.Functor
+
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Data.Set.Functor
 
 /-!
 # Matchings
 
-A *matching* for a simple graph is a set of disjoint pairs of adjacent vertices, and the set of all
-the vertices in a matching is called its *support* (and sometimes the vertices in the support are
-said to be *saturated* by the matching). A *perfect matching* is a matching whose support contains
+A _matching_ for a simple graph is a set of disjoint pairs of adjacent vertices, and the set of all
+the vertices in a matching is called its _support_ (and sometimes the vertices in the support are
+said to be _saturated_ by the matching). A _perfect matching_ is a matching whose support contains
 every vertex of the graph.
 
 In this module, we represent a matching as a subgraph whose vertices are each incident to at most
@@ -28,24 +28,19 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 * `SimpleGraph.Subgraph.IsMatching`: `M.IsMatching` means that `M` is a matching of its
   underlying graph.
-
 * `SimpleGraph.Subgraph.IsPerfectMatching` defines when a subgraph `M` of a simple graph is a
   perfect matching, denoted `M.IsPerfectMatching`.
 
 * `SimpleGraph.IsMatchingFree` means that a graph `G` has no perfect matchings.
-
 * `SimpleGraph.IsCycles` means that a graph consists of cycles (including cycles of length 0,
   also known as isolated vertices)
-
 * `SimpleGraph.IsAlternating` means that edges in a graph `G` are alternatingly
   included and not included in some other graph `G'`
 
 ## TODO
 
 * Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
-
 * Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
-
 * Tutte's Theorem
 -/
 
@@ -62,7 +57,7 @@ namespace Subgraph
 
 /--
 The subgraph `M` of `G` is a matching if every vertex of `M` is incident to exactly one edge in `M`.
-We say that the vertices in `M.support` are *matched* or *saturated*.
+We say that the vertices in `M.support` are _matched_ or _saturated_.
 -/
 def IsMatching (M : Subgraph G) : Prop := ∀ ⦃v⦄, v ∈ M.verts → ∃! w, M.Adj v w
 
@@ -168,7 +163,7 @@ lemma IsMatching.coeSubgraph {G' : Subgraph G} {M : Subgraph G'.coe} (hM : M.IsM
   refine ⟨?_, fun y hy => ?_⟩
   · obtain ⟨v, hv⟩ := (Set.mem_image _ _ _).mp <| (Subgraph.verts_coeSubgraph M).symm ▸ hv
     simp only [coeSubgraph_adj, Subtype.coe_eta, Subtype.coe_prop, exists_const]
-    exact ⟨hv.2 ▸ v.2, hw.1⟩
+    exact ⟨hv.2 ▸ v.property, hw.1⟩
   · obtain ⟨_, hw', hvw⟩ := (coeSubgraph_adj _ _ _).mp hy
     rw [← hw.2 ⟨y, hw'⟩ hvw]
 
@@ -319,7 +314,7 @@ lemma even_card_of_isPerfectMatching [Fintype V] [DecidableEq V] [DecidableRel G
 
 lemma odd_matches_node_outside [Finite V] {u : Set V}
     (hM : M.IsPerfectMatching) (c : (Subgraph.deleteVerts ⊤ u).coe.oddComponents) :
-    ∃ᵉ (w ∈ u) (v : ((⊤ : G.Subgraph).deleteVerts u).verts), M.Adj v w ∧ v ∈ c.val.supp := by
+    ∃ w ∈ u, ∃ v : ((⊤ : G.Subgraph).deleteVerts u).verts, M.Adj v w ∧ v ∈ c.val.supp := by
   by_contra! h
   have hMmatch : (M.induce c.val.supp).IsMatching := by
     intro v hv
@@ -351,7 +346,7 @@ def IsMatchingFree (G : SimpleGraph V) := ∀ M : Subgraph G, ¬ M.IsPerfectMatc
 lemma IsMatchingFree.mono {G G' : SimpleGraph V} (h : G ≤ G') (hmf : G'.IsMatchingFree) :
     G.IsMatchingFree := by
   intro x
-  by_contra! hc
+  by_contra hc
   apply hmf (x.map (SimpleGraph.Hom.ofLE h))
   refine ⟨hc.1.map_ofLE h, ?_⟩
   intro v
