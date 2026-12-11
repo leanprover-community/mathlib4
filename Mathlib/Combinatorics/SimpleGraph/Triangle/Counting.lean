@@ -18,7 +18,7 @@ In this file, we prove the triangle counting lemma.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
 -/
 
 public section

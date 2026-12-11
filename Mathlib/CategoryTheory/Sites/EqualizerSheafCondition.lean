@@ -14,7 +14,7 @@ public import Mathlib.Tactic.ApplyFun
 # The equalizer diagram sheaf condition for a presieve
 
 In `Mathlib/CategoryTheory/Sites/IsSheafFor.lean` it is defined what it means for a presheaf to be a
-sheaf *for* a particular presieve. In this file we provide equivalent conditions in terms of
+sheaf _for_ a particular presieve. In this file we provide equivalent conditions in terms of
 equalizer diagrams.
 
 * In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
@@ -26,13 +26,12 @@ equalizer diagrams.
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* [MM92]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 -/
 
 @[expose] public section
-
 
 universe t w v u
 
@@ -93,7 +92,6 @@ def forkMap : P.obj (op X) ⟶ FirstObj P R :=
 This section establishes the equivalence between the sheaf condition of Equation (3) [MM92] and
 the definition of `IsSheafFor`.
 -/
-
 
 namespace Sieve
 
@@ -176,7 +174,6 @@ end Sieve
 This section establishes the equivalence between the sheaf condition of
 https://stacks.math.columbia.edu/tag/00VM and the definition of `isSheafFor`.
 -/
-
 
 namespace Presieve
 

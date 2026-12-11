@@ -5,9 +5,10 @@ Authors: Kenji Nakagawa, Anne Baanen, Filippo A. E. Nuccio
 -/
 module
 
-public import Mathlib.RingTheory.ChainOfDivisors
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
+
+import Mathlib.RingTheory.ChainOfDivisors
 
 /-!
 # Dedekind domains and ideals
@@ -18,7 +19,7 @@ The unique factorization of ideals and invertibility of fractional ideals can be
 
 ## Main definitions
 
-- `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
+* `IsDedekindDomain.HeightOneSpectrum` defines the type of nonzero prime ideals of `R`.
 
 ## Implementation notes
 
@@ -32,25 +33,26 @@ The deprecations have the effect that downstream files now have to use the fully
 even when the corresponding namespace is `open`ed.
 
 After the deprecations have been removed, the shorter names can be restored:
+
 * In Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind:
-  + `Ideal.span_singleton_dvd_span_singleton_iff_dvd` → `span_singleton_dvd_span_singleton_iff_dvd`
+  * `Ideal.span_singleton_dvd_span_singleton_iff_dvd` → `span_singleton_dvd_span_singleton_iff_dvd`
      in line 75 (as of 2026-04-17)
-  + `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
+  * `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
     `normalizedFactorsEquivSpanNormalizedFactors` in line 115
-  + `Ideal.emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` →
+  * `Ideal.emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` →
     `emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` in line 129
-  + `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
+  * `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
     `normalizedFactorsEquivSpanNormalizedFactors` in line 221
 * In Mathlib.NumberTheory.NumberField.ClassNumber:
-  + `Ideal.prod_normalizedFactors_eq_self` → `prod_normalizedFactors_eq_self` in line 122
+  * `Ideal.prod_normalizedFactors_eq_self` → `prod_normalizedFactors_eq_self` in line 122
 * In Mathlib.NumberTheory.RamificationInertia.Basic, one could add `open IsDedekindDomain`
   around line 498 and then remove many `IsDedekindDomain.` prefixes below.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* [D. Marcus, _Number Fields_][marcus1977number]
+* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
+* [J. Neukirch, _Algebraic Number Theory_][Neukirch1992]
 
 ## Tags
 
@@ -171,7 +173,7 @@ theorem pow_lt_self (I : Ideal A) (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) (e : ℕ) 
 
 theorem exists_mem_pow_notMem_pow_succ (I : Ideal A) (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) (e : ℕ) :
     ∃ x ∈ I ^ e, x ∉ I ^ (e + 1) :=
-  IsConcreteLE.exists_of_lt (I.pow_right_strictAnti hI0 hI1 e.lt_succ_self)
+  exists_mem_notMem_of_lt (I.pow_right_strictAnti hI0 hI1 e.lt_succ_self)
 
 open UniqueFactorizationMonoid
 
@@ -236,7 +238,7 @@ theorem exist_integer_multiples_notMem {J : Ideal A} (hJ : J ≠ ⊤) {ι : Type
   have hI0 : I ≠ 0 := spanFinset_ne_zero.mpr ⟨j, hjs, hjf⟩
   -- We claim the multiplier `a` we're looking for is in `I⁻¹ \ (J / I)`.
   suffices ↑J / I < I⁻¹ by
-    obtain ⟨_, a, hI, hpI⟩ := IsConcreteLE.lt_iff_le_and_exists.mp this
+    obtain ⟨_, a, hI, hpI⟩ := lt_iff_le_and_exists_mem_notMem.mp this
     rw [mem_inv_iff hI0] at hI
     refine ⟨a, fun i hi => ?_, ?_⟩
     -- By definition, `a ∈ I⁻¹` multiplies elements of `I` into elements of `1`,
@@ -299,7 +301,6 @@ namespace Ideal
 We show that the gcd of two ideals in a Dedekind domain is just their supremum,
 and the lcm is their infimum, and use this to instantiate `NormalizedGCDMonoid (Ideal A)`.
 -/
-
 
 @[simp]
 theorem sup_mul_inf (I J : Ideal A) : (I ⊔ J) * (I ⊓ J) = I * J := by
@@ -447,9 +448,10 @@ theorem eq_prime_pow_mul_coprime {I : Ideal T} (hI : I ≠ ⊥)
     rw [prod_add, pow_count]
 
 theorem map_prime_of_equiv {R : Type*} [CommRing R] [IsDedekindDomain R]
-    (f : T ≃+* R) {I : Ideal T} (hI : Prime I) (h : I ≠ ⊥) : Prime (I.map f) := by
+    (f : T ≃+* R) {I : Ideal T} (hI : Prime I) (h : I ≠ ⊥) : Prime (I.map f.toRingHom) := by
   rw [prime_iff_isPrime h] at hI
-  exact (prime_iff_isPrime <| (I.map_eq_bot_iff_of_injective f.injective).not.2 h).2
+  exact (prime_iff_isPrime <|
+    (I.map_eq_bot_iff_of_injective (f := (f : T →+* R)) f.injective).not.2 h).2
     (map_isPrime_of_equiv _)
 
 end Ideal
@@ -463,7 +465,6 @@ prime ideals.
 We define `HeightOneSpectrum` and provide lemmas to recover the facts that prime ideals of height
 one are prime and irreducible.
 -/
-
 
 namespace IsDedekindDomain
 
@@ -500,7 +501,8 @@ alias asIdeal_inj := HeightOneSpectrum.ext
 The (nonzero) prime elements of the monoid with zero `Ideal R` correspond
 to an element of type `HeightOneSpectrum R`.
 
-See `IsDedekindDomain.HeightOneSpectrum.prime` for the inverse direction. -/
+See `IsDedekindDomain.HeightOneSpectrum.prime` for the inverse direction.
+-/
 @[simps]
 def ofPrime {p : Ideal R} (hp : Prime p) : HeightOneSpectrum R :=
   ⟨p, Ideal.isPrime_of_prime hp, hp.ne_zero⟩
@@ -582,7 +584,6 @@ def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpect
     ext
     rw [← Ideal.map_comap_eq_self_of_equiv e x.asIdeal]
     simp only [comap_asIdeal, Ideal.mem_comap, RingHom.coe_coe, Ideal.symm_apply_mem_of_equiv_iff]
-    exact Iff.rfl
 
 theorem RingEquiv.nontrivial_heightOneSpectrum {R S : Type*} [CommRing R] [CommRing S]
     [Nontrivial (HeightOneSpectrum S)] (e : R ≃+* S) : Nontrivial (HeightOneSpectrum R) :=
@@ -631,10 +632,10 @@ theorem idealFactorsFunOfQuotHom_id :
     idealFactorsFunOfQuotHom (RingHom.id (A ⧸ J)).surjective = OrderHom.id :=
   OrderHom.ext _ _
     (funext fun X => by
-      simp only [idealFactorsFunOfQuotHom, map_id, OrderHom.coe_mk, OrderHom.id_coe, id,
-        comap_map_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective, ←
-        RingHom.ker_eq_comap_bot (Ideal.Quotient.mk J), mk_ker,
-        sup_eq_left.mpr (dvd_iff_le.mp X.prop), Subtype.coe_eta])
+      simp only [idealFactorsFunOfQuotHom, map_id,
+        comap_map_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective,
+        ← RingHom.ker_eq_comap_bot (Ideal.Quotient.mk J), mk_ker, OrderHom.coe_mk,
+        sup_eq_left.mpr (dvd_iff_le.mp X.prop), Subtype.coe_eta, OrderHom.id_coe, id])
 
 variable {B : Type*} [CommRing B] [IsDedekindDomain B] {L : Ideal B}
 

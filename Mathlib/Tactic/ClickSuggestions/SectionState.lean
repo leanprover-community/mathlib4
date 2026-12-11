@@ -49,10 +49,12 @@ structure SectionState (α : Type) where
   errors : Array ProofWidgets.Html := #[]
   deriving Nonempty
 
-/-- Insert the new result `res` into the array `arr` of already existing results.
+/--
+Insert the new result `res` into the array `arr` of already existing results.
 
 We maintain the invariants that `results` is sorted, and for each set of duplicate results,
-only the first one can have the `filtered` field set to `some`. -/
+only the first one can have the `filtered` field set to `some`.
+-/
 @[specialize]
 def Result.insertInArray (res : Result α) (arr : Array (Result α)) (isDup : α → α → MetaM Bool) :
     MetaM (Array (Result α)) := do

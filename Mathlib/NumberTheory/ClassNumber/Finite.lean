@@ -20,7 +20,8 @@ In this file, we use the notion of "admissible absolute value" to prove
 finiteness of the class group for number fields and function fields.
 
 ## Main definitions
-- `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
+
+* `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
   its integral closure has a finite class group
 -/
 
@@ -112,7 +113,6 @@ theorem norm_lt {T : Type*} [Ring T] [LinearOrder T] [IsStrictOrderedRing T] (a 
   · positivity
   · exact Int.cast_pos.mpr (normBound_pos abv bS)
 
-
 /-- A nonzero ideal has an element of minimal norm. -/
 theorem exists_min (I : (Ideal S)⁰) :
     ∃ b ∈ (I : Ideal S),
@@ -137,7 +137,8 @@ section IsAdmissible
 variable {abv}
 variable (adm : abv.IsAdmissible)
 
-/-- If we have a large enough set of elements in `R^ι`, then there will be a pair
+/--
+If we have a large enough set of elements in `R^ι`, then there will be a pair
 whose remainders are close together. We'll show that all sets of cardinality
 at least `cardM bS adm` elements satisfy this condition.
 
@@ -343,7 +344,8 @@ noncomputable def fintypeOfAdmissibleOfAlgebraic [IsDedekindDomain S]
           rw [Equiv.refl_apply, Ideal.span_le, Set.singleton_subset_iff]; rfl)))
     (ClassGroup.mkMMem bS adm) (ClassGroup.mkMMem_surjective bS adm)
 
-/-- The main theorem: the class group of an integral closure `S` of `R` in a
+/--
+The main theorem: the class group of an integral closure `S` of `R` in a
 finite extension `L` of `K = Frac(R)` is finite if there is an admissible
 absolute value.
 

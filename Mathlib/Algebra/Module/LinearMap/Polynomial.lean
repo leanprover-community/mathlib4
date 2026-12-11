@@ -5,11 +5,12 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Univ
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
+
+import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
 # Characteristic polynomials of linear families of endomorphisms
@@ -42,11 +43,11 @@ that evaluates on elements `x` of `L` to the characteristic polynomial of `φ x`
   are homogeneous polynomials in the parameters.
 * `LinearMap.nilRank`: the smallest index at which `polyCharpoly` has a non-zero coefficient,
   which is independent of the choice of basis for `L`.
-* `LinearMap.IsNilRegular`: an element `x` of `L` is *nil-regular* with respect to `φ`
+* `LinearMap.IsNilRegular`: an element `x` of `L` is _nil-regular_ with respect to `φ`
   if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero,
   where `n` denotes the nil-rank of `φ`.
 
-## Implementation details
+## Implementation notes
 
 We show that `LinearMap.polyCharpoly` does not depend on the choice of basis of the target module.
 This is done via `LinearMap.polyCharpoly_eq_polyCharpolyAux`
@@ -224,7 +225,8 @@ variable [DecidableEq ιM] (b : Basis ι R L) (bₘ : Basis ιM R M)
 
 open Matrix
 
-/-- (Implementation detail, see `LinearMap.polyCharpoly`.)
+/--
+(Implementation detail, see `LinearMap.polyCharpoly`.)
 
 Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear map.
@@ -233,7 +235,8 @@ Then `LinearMap.polyCharpolyAux φ b bₘ` is the polynomial that evaluates on e
 to the characteristic polynomial of `φ x` acting on `M`.
 
 This definition does not depend on the choice of `bₘ`
-(see `LinearMap.polyCharpolyAux_basisIndep`). -/
+(see `LinearMap.polyCharpolyAux_basisIndep`).
+-/
 noncomputable
 def polyCharpolyAux : Polynomial (MvPolynomial ι R) :=
   (charpoly.univ R ιM).map <|
@@ -424,14 +427,16 @@ lemma polyCharpoly_coeff_eq_zero_iff_of_basis (b : Basis ι R L) (b' : Basis ι'
 
 section aux
 
-/-- (Implementation detail, see `LinearMap.nilRank`.)
+/--
+(Implementation detail, see `LinearMap.nilRank`.)
 
 Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms.
 Then `LinearMap.nilRankAux φ b` is the smallest index
 at which `LinearMap.polyCharpoly φ b` has a non-zero coefficient.
 
-This number does not depend on the choice of `b`, see `nilRankAux_basis_indep`. -/
+This number does not depend on the choice of `b`, see `nilRankAux_basis_indep`.
+-/
 noncomputable
 def nilRankAux (φ : L →ₗ[R] Module.End R M) (b : Basis ι R L) : ℕ :=
   (polyCharpoly φ b).natTrailingDegree
@@ -455,13 +460,15 @@ end aux
 
 variable [Module.Finite R L] [Module.Free R L]
 
-/-- Let `L` and `M` be finite free modules over `R`,
+/--
+Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms.
 Then `LinearMap.nilRank φ b` is the smallest index
 at which `LinearMap.polyCharpoly φ b` has a non-zero coefficient.
 
 This number does not depend on the choice of `b`,
-see `LinearMap.nilRank_eq_polyCharpoly_natTrailingDegree`. -/
+see `LinearMap.nilRank_eq_polyCharpoly_natTrailingDegree`.
+-/
 noncomputable
 def nilRank (φ : L →ₗ[R] Module.End R M) : ℕ :=
   nilRankAux φ (Module.Free.chooseBasis R L)
@@ -504,7 +511,7 @@ end
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms,
 and denote `n := nilRank φ`.
 
-An element `x : L` is *nil-regular* with respect to `φ`
+An element `x : L` is _nil-regular_ with respect to `φ`
 if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero. -/
 def IsNilRegular (x : L) : Prop :=
   (φ x).charpoly.coeff (nilRank φ) ≠ 0

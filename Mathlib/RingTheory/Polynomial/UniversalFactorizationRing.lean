@@ -12,12 +12,12 @@ public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.Polynomial.IsIntegral
 
-
 /-!
 # Universal factorization ring
 
 Let `R` be a commutative ring and `p : R[X]` be monic of degree `n` and let `n = m + k`.
 We construct the universal ring of the following functors on `R-Alg`:
+
 - `S ↦ "monic polynomials over S of degree n"`:
   Represented by `R[X₁,...,Xₙ]`. See `MvPolynomial.mapEquivMonic`.
 - `S ↦ "factorizations of p into (monic deg m) * (monic deg k) in S"`:
@@ -656,7 +656,7 @@ lemma UniversalCoprimeFactorizationRing.exists_liesOver_residueFieldMap_bijectiv
   have : Q.LiesOver P := ⟨by rw [Ideal.under, RingHom.comap_ker, AlgHom.toRingHom_eq_coe,
       φ.comp_algebraMap, Ideal.ker_algebraMap_residueField]⟩
   let φ' : Q.ResidueField →ₐ[R] P.ResidueField := Ideal.ResidueField.liftₐ _ φ le_rfl (by
-    simp [IsConcreteLE.le_iff, IsUnit.mem_submonoid_iff, Q])
+    simp [le_iff_mem_imp_mem, IsUnit.mem_submonoid_iff, Q])
   let φi : P.ResidueField →ₐ[R] Q.ResidueField :=
     Ideal.ResidueField.mapₐ _ _ (Algebra.ofId _ _) (Ideal.over_def _ _)
   let e : P.ResidueField ≃ₐ[R] Q.ResidueField :=

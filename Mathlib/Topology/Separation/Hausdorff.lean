@@ -63,7 +63,7 @@ If the space is also compact:
 ## References
 
 * <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's *General Topology*][zbMATH02107988]
+* [Willard's _General Topology_][zbMATH02107988]
 -/
 
 @[expose] public section
@@ -197,10 +197,12 @@ theorem tendsto_nhds_unique_of_forall [T2Space X] {f g : Y → X} {l : Filter Y}
     [NeBot l] (ha : Tendsto f l (𝓝 a)) (hb : Tendsto g l (𝓝 b)) (hfg : ∀ y, f y = g y) : a = b :=
   tendsto_nhds_unique_of_eventuallyEq ha hb (Eventually.of_forall hfg)
 
-/-- If `s` and `t` are compact sets in a T₂ space, then the set neighborhoods filter of `s ∩ t`
+/--
+If `s` and `t` are compact sets in a T₂ space, then the set neighborhoods filter of `s ∩ t`
 is the infimum of set neighborhoods filters for `s` and `t`.
 
-For general sets, only the `≤` inequality holds, see `nhdsSet_inter_le`. -/
+For general sets, only the `≤` inequality holds, see `nhdsSet_inter_le`.
+-/
 theorem IsCompact.nhdsSet_inter_eq [T2Space X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
     𝓝ˢ (s ∩ t) = 𝓝ˢ s ⊓ 𝓝ˢ t := by
   refine le_antisymm (nhdsSet_inter_le _ _) ?_
@@ -228,9 +230,9 @@ lemma IsCompact.disjoint_nhdsSet_nhds {X : Type u_1} [TopologicalSpace X] [T2Spa
 
 /-- If a function `f` is
 
-- injective on a compact set `s`;
-- continuous at every point of this set;
-- injective on a neighborhood of each point of this set,
+* injective on a compact set `s`;
+* continuous at every point of this set;
+* injective on a neighborhood of each point of this set,
 
 then it is injective on a neighborhood of this set. -/
 theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -249,9 +251,9 @@ theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [Topolog
 
 /-- If a function `f` is
 
-- injective on a compact set `s`;
-- continuous at every point of this set;
-- injective on a neighborhood of each point of this set,
+* injective on a compact set `s`;
+* continuous at every point of this set;
+* injective on a neighborhood of each point of this set,
 
 then it is injective on an open neighborhood of this set. -/
 theorem Set.InjOn.exists_isOpen_superset {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -272,7 +274,6 @@ variable [T2Space X] {f : Filter X}
 In this section we use explicit `Nonempty X` instances for `lim` and `limUnder`. This way the lemmas
 are useful without a `Nonempty X` instance.
 -/
-
 
 theorem lim_eq {x : X} [NeBot f] (h : f ≤ 𝓝 x) : @lim _ _ ⟨x⟩ f = x :=
   tendsto_nhds_unique (le_nhds_lim ⟨x, h⟩) h
@@ -334,7 +335,6 @@ Hausdorff spaces:
   provided that there exists a continuous map `f : X → Y` with a Hausdorff codomain such that
   `f x ≠ f y`. We use this lemma to prove that topological spaces defined using `induced` are
   Hausdorff spaces.
-
 * `separated_by_isOpenEmbedding` says that for an open embedding `f : X → Y` of a Hausdorff space
   `X`, the images of two distinct points `x y : X`, `x ≠ y` can be separated by open neighborhoods.
   We use this lemma to prove that topological spaces defined using `coinduced` are Hausdorff spaces.

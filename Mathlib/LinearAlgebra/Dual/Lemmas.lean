@@ -5,7 +5,6 @@ Authors: Johan Commelin, Fabian Glöckle, Kyle Miller
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -14,6 +13,8 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Dual vector spaces
@@ -273,7 +274,7 @@ instance _root_.Prod.instModuleIsReflexive [IsReflexive R N] :
     have : Dual.eval R (M × N) = e.symm.comp ((Dual.eval R M).prodMap (Dual.eval R N)) := by
       ext m f <;> simp [e]
     simp only [this,
-      coe_comp, LinearEquiv.coe_coe, EquivLike.comp_bijective]
+      coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective]
     exact (bijective_dual_eval R M).prodMap (bijective_dual_eval R N)
 
 instance _root_.ULift.instModuleIsReflexive.{w} : IsReflexive R (ULift.{w} M) :=
@@ -595,10 +596,12 @@ variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R 
 
 namespace Submodule
 
-/-- Given a submodule, corestrict to the pairing on `M ⧸ W` by
+/--
+Given a submodule, corestrict to the pairing on `M ⧸ W` by
 simultaneously restricting to `W.dualAnnihilator`.
 
-See `Subspace.dualCopairing_nondegenerate`. -/
+See `Subspace.dualCopairing_nondegenerate`.
+-/
 def dualCopairing (W : Submodule R M) : W.dualAnnihilator →ₗ[R] M ⧸ W →ₗ[R] R :=
   LinearMap.flip <| W.liftQ W.dualAnnihilator.subtype.flip (by
     intro w hw
@@ -618,12 +621,14 @@ theorem dualCopairing_apply {W : Submodule R M} (φ : W.dualAnnihilator) (x : M)
     W.dualCopairing φ (Quotient.mk x) = φ x :=
   rfl
 
-/-- Given a submodule, restrict to the pairing on `W` by
+/--
+Given a submodule, restrict to the pairing on `W` by
 simultaneously corestricting to `Module.Dual R M ⧸ W.dualAnnihilator`.
 This is `Submodule.dualRestrict` factored through the quotient by its kernel (which
 is `W.dualAnnihilator` by definition).
 
-See `Subspace.dualPairing_nondegenerate`. -/
+See `Subspace.dualPairing_nondegenerate`.
+-/
 def dualPairing (W : Submodule R M) : Module.Dual R M ⧸ W.dualAnnihilator →ₗ[R] W →ₗ[R] R :=
   W.dualAnnihilator.liftQ W.dualRestrict le_rfl
 

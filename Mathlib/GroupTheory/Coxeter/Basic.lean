@@ -17,14 +17,14 @@ import Mathlib.Tactic.NormNum.DivMod
 This file defines Coxeter groups and Coxeter systems.
 
 Let `B` be a (possibly infinite) type, and let $M = (M_{i,i'})_{i, i' \in B}$ be a matrix
-of natural numbers. Further assume that $M$ is a *Coxeter matrix* (`CoxeterMatrix`); that is, $M$ is
-symmetric and $M_{i,i'} = 1$ if and only if $i = i'$. The *Coxeter group* associated to $M$
+of natural numbers. Further assume that $M$ is a _Coxeter matrix_ (`CoxeterMatrix`); that is, $M$ is
+symmetric and $M_{i,i'} = 1$ if and only if $i = i'$. The _Coxeter group_ associated to $M$
 (`CoxeterMatrix.Group`) has the presentation
 $$\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.$$
-The elements $s_i$ are called the *simple reflections* (`CoxeterMatrix.simple`) of the Coxeter
+The elements $s_i$ are called the _simple reflections_ (`CoxeterMatrix.simple`) of the Coxeter
 group. Note that every simple reflection is an involution.
 
-A *Coxeter system* (`CoxeterSystem`) is a group $W$, together with an isomorphism between $W$ and
+A _Coxeter system_ (`CoxeterSystem`) is a group $W$, together with an isomorphism between $W$ and
 the Coxeter group associated to some Coxeter matrix $M$. By abuse of language, we also say that $W$
 is a Coxeter group (`IsCoxeterGroup`), and we may speak of the simple reflections $s_i \in W$
 (`CoxeterSystem.simple`). We state all of our results about Coxeter groups in terms of Coxeter
@@ -34,12 +34,12 @@ Let $W$ be a group equipped with a Coxeter system. For all monoids $G$ and all f
 $f \colon B \to G$ whose values satisfy the Coxeter relations, we may lift $f$ to a multiplicative
 homomorphism $W \to G$ (`CoxeterSystem.lift`) in a unique way.
 
-A *word* is a sequence of elements of $B$. The word $(i_1, \ldots, i_\ell)$ has a corresponding
+A _word_ is a sequence of elements of $B$. The word $(i_1, \ldots, i_\ell)$ has a corresponding
 product $s_{i_1} \cdots s_{i_\ell} \in W$ (`CoxeterSystem.wordProd`). Every element of $W$ is the
 product of some word (`CoxeterSystem.wordProd_surjective`). The words that alternate between two
 elements of $B$ (`CoxeterSystem.alternatingWord`) are particularly important.
 
-## Implementation details
+## Implementation notes
 
 Much of the literature on Coxeter groups conflates the set $S = \{s_i : i \in B\} \subseteq W$ of
 simple reflections with the set $B$ that indexes the simple reflections. This is usually permissible
@@ -61,10 +61,9 @@ reflections unless necessary; instead, we state our results in terms of $B$ wher
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] chapter IV
+* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] chapter IV
   pages 4--5, 13--15
-
-* [J. Baez, *Coxeter and Dynkin Diagrams*](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
+* [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 
 ## TODO
 

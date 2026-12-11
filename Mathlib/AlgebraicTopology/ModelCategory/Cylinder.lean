@@ -31,6 +31,7 @@ The existence of very good cylinder objects in model categories is stated
 in the lemma `Cylinder.exists_very_good`.
 
 ## References
+
 * [Daniel G. Quillen, Homotopical algebra][Quillen1967]
 * https://ncatlab.org/nlab/show/cylinder+object
 -/
@@ -87,7 +88,7 @@ section
 variable [HasBinaryCoproduct A A]
 
 /-- the map from the coproduct of two copies of `A` to `P.I`, when `P` is
-a cylinder object for `A`. `P` shall be a *good* cylinder object
+a cylinder object for `A`. `P` shall be a _good_ cylinder object
 when this morphism is a cofibration. -/
 noncomputable def i : A ⨿ A ⟶ P.I := coprod.desc P.i₀ P.i₁
 

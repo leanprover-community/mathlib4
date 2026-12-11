@@ -17,15 +17,17 @@ In `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Topology.lean`, we have given a
 `ProjectiveSpectrum 𝒜`; in this file we will construct a sheaf on `ProjectiveSpectrum 𝒜`.
 
 ## Notation
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ℕ → σ` is the grading of `A`;
-- `U` is opposite object of some open subset of `ProjectiveSpectrum.top`.
+
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ℕ → σ` is the grading of `A`;
+* `U` is opposite object of some open subset of `ProjectiveSpectrum.top`.
 
 ## Main definitions and results
+
 We define the structure sheaf as the subsheaf of all dependent function
 `f : Π x : U, HomogeneousLocalization 𝒜 x` such that `f` is locally expressible as ratio of two
-elements of the *same grading*, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b ∈ 𝒜 i), ∀ z ∈ V, f z = a / b`.
+elements of the _same grading_, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b ∈ 𝒜 i), ∀ z ∈ V, f z = a / b`.
 
 * `AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.isLocallyFraction`: the predicate that
   a dependent function is locally expressible as a ratio of two elements of the same grading.
@@ -36,17 +38,17 @@ elements of the *same grading*, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b 
   restriction map.
 
 Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
+
 * `AlgebraicGeometry.Proj.stalkIso'`: for any `x : ProjectiveSpectrum 𝒜`, the stalk of
   `Proj.StructureSheaf` at `x` is isomorphic to `HomogeneousLocalization 𝒜 x`.
 * `AlgebraicGeometry.Proj.toLocallyRingedSpace`: `Proj` as a locally ringed space.
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* [Robin Hartshorne, _Algebraic Geometry_][har77]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -68,7 +70,7 @@ namespace ProjectiveSpectrum.StructureSheaf
 
 variable {𝒜} in
 /-- The predicate saying that a dependent function on an open `U` is realised as a fixed fraction
-`r / s` of *same grading* in each of the stalks (which are localizations at various prime ideals).
+`r / s` of _same grading_ in each of the stalks (which are localizations at various prime ideals).
 -/
 def IsFraction {U : Opens (ProjectiveSpectrum.top 𝒜)} (f : ∀ x : U, at x.val) : Prop :=
   ∃ (i : ℕ) (r s : 𝒜 i) (s_nin : ∀ x : U, s.val ∉ x.val.asHomogeneousIdeal),
@@ -246,7 +248,7 @@ def openToLocalization (U : Opens (ProjectiveSpectrum.top 𝒜)) (x : Projective
     map_add' _ _ := rfl }
 
 /-- The ring homomorphism from the stalk of the structure sheaf of `Proj` at a point corresponding
-to a homogeneous prime ideal `x` to the *homogeneous localization* at `x`,
+to a homogeneous prime ideal `x` to the _homogeneous localization_ at `x`,
 formed by gluing the `openToLocalization` maps. -/
 def stalkToFiberRingHom (x : ProjectiveSpectrum.top 𝒜) :
     (Proj.structureSheaf 𝒜).presheaf.stalk x ⟶ ↧(at x) :=
