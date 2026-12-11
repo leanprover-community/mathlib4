@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `RestrictScalars` type alias
 
@@ -45,6 +48,8 @@ refer to restricting the scalar type in a bundled type, such as from `A →ₗ[R
 
 variable (R S M A : Type*)
 
+
+set_option doc.verso false
 /-- If we put an `R`-algebra structure on a semiring `S`, we get a natural equivalence from the
 category of `S`-modules to the category of representations of the algebra `S` (over `R`). The type
 synonym `RestrictScalars` is essentially this equivalence.
@@ -79,6 +84,8 @@ over a field of characteristic zero and wishes to make use of the `ℚ`-algebra 
 @[nolint unusedArguments]
 def RestrictScalars (_R _S M : Type*) : Type _ := M
 
+
+set_option doc.verso true
 instance [I : Inhabited M] : Inhabited (RestrictScalars R S M) := I
 
 instance [I : AddCommMonoid M] : AddCommMonoid (RestrictScalars R S M) := I
