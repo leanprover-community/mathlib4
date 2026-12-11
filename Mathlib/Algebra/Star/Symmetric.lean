@@ -40,7 +40,6 @@ Prove that the following are equivalent for a non-unital star ring `R`:
   has real `ℂ`-quasispectrum.
 + If `R` is a real Banach star `ℝ`-algebra with a C⋆-norm,
   then `‖star x * x‖ ≤ ‖star x * x + star y * y‖` for any `x y : R`.
-
 -/
 
 public section
