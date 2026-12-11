@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Interval.Set.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finset intervals in a successor-predecessor order
 
@@ -16,6 +19,7 @@ This file proves relations between the various finset intervals in a successor/p
 ## Notes
 
 Please keep in sync with:
+
 * `Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Algebra/Order/Interval/Set/SuccPred.lean`
 * `Mathlib/Order/Interval/Set/SuccPred.lean`

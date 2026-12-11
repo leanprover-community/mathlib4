@@ -14,34 +14,37 @@ public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
 
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extensive categories
 
 ## Main definitions
 
-- `CategoryTheory.FinitaryExtensive`: A category is (finitary) extensive if it has finite
+* `CategoryTheory.FinitaryExtensive`: A category is (finitary) extensive if it has finite
   coproducts, and binary coproducts are van Kampen.
 
 ## Main Results
 
-- `CategoryTheory.hasStrictInitialObjects_of_finitaryExtensive`: The initial object
+* `CategoryTheory.hasStrictInitialObjects_of_finitaryExtensive`: The initial object
   in extensive categories is strict.
-- `CategoryTheory.FinitaryExtensive.mono_inr_of_isColimit`: Coproduct injections are monic in
+* `CategoryTheory.FinitaryExtensive.mono_inr_of_isColimit`: Coproduct injections are monic in
   extensive categories.
-- `CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen`: In extensive categories,
+* `CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen`: In extensive categories,
   sums are disjoint, i.e. the pullback of `X ⟶ X ⨿ Y` and `Y ⟶ X ⨿ Y` is the initial object.
-- `CategoryTheory.types.finitaryExtensive`: The category of types is extensive.
-- `CategoryTheory.FinitaryExtensive_TopCat`:
+* `CategoryTheory.types.finitaryExtensive`: The category of types is extensive.
+* `CategoryTheory.FinitaryExtensive_TopCat`:
   The category `Top` is extensive.
-- `CategoryTheory.FinitaryExtensive_functor`: The category `C ⥤ D` is extensive if `D`
+* `CategoryTheory.FinitaryExtensive_functor`: The category `C ⥤ D` is extensive if `D`
   has all pullbacks and is extensive.
-- `CategoryTheory.FinitaryExtensive.isVanKampen_finiteCoproducts`: Finite coproducts in a
+* `CategoryTheory.FinitaryExtensive.isVanKampen_finiteCoproducts`: Finite coproducts in a
   finitary extensive category are van Kampen.
 
 ## References
 
 - https://ncatlab.org/nlab/show/extensive+category
-- [Carboni et al, Introduction to extensive and distributive categories][CARBONI1993145]
+- {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
 -/
 
 @[expose] public section
@@ -205,8 +208,6 @@ theorem finitaryExtensive_iff_of_isTerminal (C : Type u) [Category.{v} C] [HasFi
   obtain ⟨hl, hr⟩ := (H c (HT.from _) (HT.from _) d hd.symm hd'.symm).mp ⟨hc⟩
   rw [hl.paste_vert_iff hX.symm, hr.paste_vert_iff hY.symm]
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 instance types.finitaryExtensive : FinitaryExtensive (Type u) := by
   classical
   rw [finitaryExtensive_iff_of_isTerminal (Type u) PUnit Types.isTerminalPUnit _
@@ -427,7 +428,8 @@ end Functor
 
 section FiniteCoproducts
 
-theorem FinitaryPreExtensive.isUniversal_finiteCoproducts_Fin [FinitaryPreExtensive C] {n : ℕ}
+private theorem FinitaryPreExtensive.isUniversal_finiteCoproducts_fin
+    [FinitaryPreExtensive C] {n : ℕ}
     {F : Discrete (Fin n) ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsUniversalColimit c := by
   let f : Fin n → C := F.obj ∘ Discrete.mk
   have : F = Discrete.functor f :=
@@ -443,14 +445,19 @@ theorem FinitaryPreExtensive.isUniversal_finiteCoproducts_Fin [FinitaryPreExtens
     dsimp
     infer_instance
 
+@[deprecated "FinitaryPreExtensive.isUniversal_finiteCoproducts_fin" (since := "2026-11-24")]
+theorem FinitaryPreExtensive.isUniversal_finiteCoproducts_Fin [FinitaryPreExtensive C] {n : ℕ}
+    {F : Discrete (Fin n) ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsUniversalColimit c :=
+  FinitaryPreExtensive.isUniversal_finiteCoproducts_fin hc
+
 theorem FinitaryPreExtensive.isUniversal_finiteCoproducts [FinitaryPreExtensive C] {ι : Type*}
     [Finite ι] {F : Discrete ι ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsUniversalColimit c := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   apply (IsUniversalColimit.whiskerEquivalence_iff (Discrete.equivalence e).symm).mp
-  apply FinitaryPreExtensive.isUniversal_finiteCoproducts_Fin
+  apply FinitaryPreExtensive.isUniversal_finiteCoproducts_fin
   exact (IsColimit.whiskerEquivalenceEquiv (Discrete.equivalence e).symm) hc
 
-theorem FinitaryExtensive.isVanKampen_finiteCoproducts_Fin [FinitaryExtensive C] {n : ℕ}
+private theorem FinitaryExtensive.isVanKampen_finiteCoproducts_fin [FinitaryExtensive C] {n : ℕ}
     {F : Discrete (Fin n) ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsVanKampenColimit c := by
   let f : Fin n → C := F.obj ∘ Discrete.mk
   have : F = Discrete.functor f :=
@@ -470,11 +477,16 @@ theorem FinitaryExtensive.isVanKampen_finiteCoproducts_Fin [FinitaryExtensive C]
     · dsimp
       infer_instance
 
+@[deprecated "FinitaryExtensive.isVanKampen_finiteCoproducts_fin" (since := "2026-10-27")]
+theorem FinitaryExtensive.isVanKampen_finiteCoproducts_Fin [FinitaryExtensive C] {n : ℕ}
+    {F : Discrete (Fin n) ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsVanKampenColimit c :=
+  FinitaryExtensive.isVanKampen_finiteCoproducts_fin hc
+
 theorem FinitaryExtensive.isVanKampen_finiteCoproducts [FinitaryExtensive C] {ι : Type*}
     [Finite ι] {F : Discrete ι ⥤ C} {c : Cocone F} (hc : IsColimit c) : IsVanKampenColimit c := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   apply (IsVanKampenColimit.whiskerEquivalence_iff (Discrete.equivalence e).symm).mp
-  apply FinitaryExtensive.isVanKampen_finiteCoproducts_Fin
+  apply FinitaryExtensive.isVanKampen_finiteCoproducts_fin
   exact (IsColimit.whiskerEquivalenceEquiv (Discrete.equivalence e).symm) hc
 
 set_option backward.isDefEq.respectTransparency false in

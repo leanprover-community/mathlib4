@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Shift.CommShift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Sequences of functors from a category equipped with a shift
 
 Let `F : C ⥤ A` be a functor from a category `C` that is equipped with a
@@ -33,7 +36,6 @@ open CategoryTheory Category ZeroObject Limits
 variable {C D A : Type*} [Category* C] [Category* D] [Category* A] (F : C ⥤ A)
   {π : C ⥤ D} {H : D ⥤ A} (e : π ⋙ H ≅ F)
   (M : Type*) [AddMonoid M] [HasShift C M] [HasShift D M]
-
 
 namespace CategoryTheory
 
@@ -145,7 +147,7 @@ lemma shiftIso_add (n m a a' a'' : M) (ha' : n + a = a') (ha'' : m + a' = a'') :
     F.shiftIso (m + n) a a'' (by rw [add_assoc, ha', ha'']) =
       isoWhiskerRight (shiftFunctorAdd C m n) _ ≪≫ Functor.associator _ _ _ ≪≫
         isoWhiskerLeft _ (F.shiftIso n a a' ha') ≪≫ F.shiftIso m a' a'' ha'' :=
-  ShiftSequence.shiftIso_add _ _ _ _ _ _ _
+  ShiftSequence.shiftIso_add ..
 
 lemma shiftIso_add_hom_app (n m a a' a'' : M) (ha' : n + a = a') (ha'' : m + a' = a'') (X : C) :
     (F.shiftIso (m + n) a a'' (by rw [add_assoc, ha', ha''])).hom.app X =

@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic polynomial
 
@@ -21,7 +24,6 @@ in any basis is in `LinearAlgebra/Charpoly/ToMatrix`.
 -/
 
 @[expose] public section
-
 
 universe u v w
 

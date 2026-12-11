@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Block matrices and their determinant
 
@@ -40,7 +43,6 @@ matrix, diagonal, det, block triangular
 -/
 
 @[expose] public section
-
 
 open Finset Function OrderDual
 
@@ -646,7 +648,6 @@ theorem det_matrixOfPolynomials {n : ℕ} (p : Fin n → R[X])
   rw [Matrix.of_apply, ← h_deg, coeff_natDegree, (h_monic x).leadingCoeff]
 
 /-! ### Invertible -/
-
 
 theorem BlockTriangular.toBlock_inverse_mul_toBlock_eq_one [LinearOrder α] [Invertible M]
     (hM : BlockTriangular M b) (k : α) :

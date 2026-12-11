@@ -28,7 +28,6 @@ lie algebra, lie submodule, lie ideal, lattice structure
 
 @[expose] public section
 
-
 universe u v w w₁ w₂
 
 section LieSubmodule
@@ -849,7 +848,6 @@ Submodules. -/
 
 end LieSubmodule
 
-
 end LieSubmoduleMapAndComap
 
 namespace LieModuleHom
@@ -903,8 +901,11 @@ theorem coe_range : f.range = Set.range f :=
 theorem toSubmodule_range : f.range = LinearMap.range (f : M →ₗ[R] N) :=
   rfl
 
-@[simp]
 theorem mem_range (n : N) : n ∈ f.range ↔ ∃ m, f m = n :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
@@ -1004,9 +1005,11 @@ lemma LieModuleEquiv.ofTop_apply (x : (⊤ : LieSubmodule R L M)) :
 
 variable [LieAlgebra R L] [LieModule R L M]
 
-/-- The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
+/--
+The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
 
-This is the Lie subalgebra version of `Submodule.topEquiv`. -/
+This is the Lie subalgebra version of `Submodule.topEquiv`.
+-/
 def LieSubalgebra.topEquiv : (⊤ : LieSubalgebra R L) ≃ₗ⁅R⁆ L :=
   { (⊤ : LieSubalgebra R L).incl with
     invFun := fun x ↦ ⟨x, Set.mem_univ x⟩ }

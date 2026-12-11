@@ -50,6 +50,7 @@ context to make them more easily usable.
 
 We also restate the following specialized versions of general theorems on differentiation of
 measures:
+
 * `Besicovitch.ae_tendsto_rnDeriv` ensures that `ρ (closedBall x r) / μ (closedBall x r)` tends
   almost surely to the Radon-Nikodym derivative of `ρ` with respect to `μ` at `x`.
 * `Besicovitch.ae_tendsto_measure_inter_div` states that almost every point in an arbitrary set `s`
@@ -93,7 +94,6 @@ balls is the desired almost everywhere covering.
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u
@@ -105,7 +105,6 @@ open scoped Topology ENNReal MeasureTheory NNReal
 /-!
 ### Satellite configurations
 -/
-
 
 /-- A satellite configuration is a configuration of `N+1` points that shows up in the inductive
 construction for the Besicovitch covering theorem. It depends on some parameter `τ ≥ 1`.
@@ -190,7 +189,6 @@ theorem hlast' (i : Fin N.succ) (h : 1 ≤ τ) : a.r (last N) ≤ τ * a.r i := 
 end SatelliteConfig
 
 /-! ### Extracting disjoint subfamilies from a ball covering -/
-
 
 /-- A ball package is a family of balls in a metric space with positive bounded radii. -/
 structure BallPackage (β : Type*) (α : Type*) where
@@ -517,7 +515,6 @@ theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
 /-!
 ### The measurable Besicovitch covering theorem
 -/
-
 
 open scoped NNReal
 
@@ -1096,12 +1093,14 @@ theorem ae_tendsto_measure_inter_div_of_measurableSet (μ : Measure β) [IsLocal
   intro x hx
   exact hx.comp (tendsto_filterAt μ x)
 
-/-- Given an arbitrary set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges
+/--
+Given an arbitrary set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges
 to `1` when `r` tends to `0`, for almost every `x` in `s`.
 This shows that almost every point of `s` is a Lebesgue density point for `s`.
 A stronger version holds for measurable sets, see `ae_tendsto_measure_inter_div_of_measurableSet`.
 
-See also `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`. -/
+See also `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`.
+-/
 theorem ae_tendsto_measure_inter_div (μ : Measure β) [IsLocallyFiniteMeasure μ] (s : Set β) :
     ∀ᵐ x ∂μ.restrict s,
       Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 1) := by

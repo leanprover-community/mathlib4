@@ -23,11 +23,11 @@ quotient group `G ⧸ H` on `fixedPoints H A`.
 
 public section
 
+variable {G A : Type*} [Group G] {H : Subgroup G} [H.Normal]
+
 namespace MulAction
 
-variable {G : Type*} [Group G] {A : Type*} [MulAction G A]
-
-variable {H : Subgroup G} [H.Normal]
+variable [MulAction G A]
 
 instance : MulAction (G ⧸ H) (fixedPoints H A) :=
   ofEndHom <|
@@ -48,9 +48,7 @@ end MulAction
 
 namespace DistribMulAction
 
-variable {G : Type*} [Group G] {A : Type*} [AddMonoid A] [DistribMulAction G A]
-
-variable {H : Subgroup G} [H.Normal]
+variable [AddMonoid A] [DistribMulAction G A]
 
 instance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H A) where
   __ := (inferInstance : MulAction (G ⧸ H) (MulAction.fixedPoints H A))
@@ -67,9 +65,7 @@ namespace MulDistribMulAction
 
 open MulAction
 
-variable {G : Type*} [Group G] {A : Type*} [Monoid A] [MulDistribMulAction G A]
-
-variable {H : Subgroup G} [H.Normal]
+variable [Monoid A] [MulDistribMulAction G A]
 
 instance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H A) where
   __ := (inferInstance : MulAction (G ⧸ H) (fixedPoints H A))

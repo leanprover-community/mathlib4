@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Factorized Rational Functions
 
@@ -228,11 +231,6 @@ set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
 /--
 Compute the trailing coefficient of the factorized rational function associated with `d : 𝕜 → ℤ`.
--/
-/-
-Low-priority TODO: Using that non-trivially normed fields contain infinitely many elements that are
-no roots of unity, it might be possible to drop assumption `h` here and in some of the theorems
-below.
 -/
 theorem meromorphicTrailingCoeffAt_factorizedRational {d : 𝕜 → ℤ} {x : 𝕜} (h : d.HasFiniteSupport) :
     meromorphicTrailingCoeffAt (factorizedRational d) x = ∏ᶠ u, (x - u) ^ update d x 0 u := by

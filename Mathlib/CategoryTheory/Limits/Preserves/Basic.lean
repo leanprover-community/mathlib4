@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preservation and reflection of (co)limits.
 
@@ -17,7 +20,7 @@ preserves all the limits which exist in C.
 
 Note that:
 
-* Of course, we do not want to require F to *strictly* take chosen
+* Of course, we do not want to require F to _strictly_ take chosen
   limit cones of C to chosen limit cones of D. Indeed, the above
   definition makes no reference to a choice of limit cones so it makes
   sense without any conditions on C or D.
@@ -35,7 +38,6 @@ with the above definition of "preserves limits".
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 

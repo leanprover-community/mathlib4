@@ -10,8 +10,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 /-!
 # Order continuity
 
-We say that a function is *left order continuous* if it sends all least upper bounds
-to least upper bounds. The order dual notion is called *right order continuity*.
+We say that a function is _left order continuous_ if it sends all least upper bounds
+to least upper bounds. The order dual notion is called _right order continuity_.
 
 For monotone functions `ℝ → ℝ` these notions correspond to the usual left and right continuity.
 
@@ -20,7 +20,6 @@ and right order continuous.
 -/
 
 @[expose] public section
-
 
 universe u v w x
 
@@ -31,7 +30,6 @@ open Function OrderDual Set
 /-!
 ### Definitions
 -/
-
 
 /-- A function `f` between preorders is left order continuous if it preserves all suprema of
 nonempty sets. We define it using `IsLUB` instead of `sSup` so that the proof works both for
@@ -150,7 +148,7 @@ variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β] [No
 @[to_dual]
 theorem map_csSup (hf : LeftOrdContinuous f) {s : Set α} (sne : s.Nonempty) (sbdd : BddAbove s) :
     f (sSup s) = sSup (f '' s) :=
-  ((hf sne <| isLUB_csSup sne sbdd).csSup_eq <| sne.image f).symm
+  (hf sne <| isLUB_csSup sne sbdd).sSup_eq.symm
 
 @[to_dual]
 theorem map_ciSup (hf : LeftOrdContinuous f) {g : ι → α} (hg : BddAbove (range g)) :
