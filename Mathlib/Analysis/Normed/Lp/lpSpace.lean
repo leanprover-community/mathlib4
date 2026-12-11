@@ -66,12 +66,12 @@ variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞}
 -/
 
 /--
-The property that `f : ∀ i : α, E i`
+The property that `f : Π i, E i`
 * is finitely supported, if `p = 0`, or
 * admits an upper bound for `Set.range (fun i ↦ ‖f i‖)`, if `p = ∞`, or
 * has the series `∑' i, ‖f i‖ ^ p` be summable, if `0 < p < ∞`.
 -/
-def Memℓp (f : ∀ i, E i) (p : ℝ≥0∞) : Prop :=
+def Memℓp (f : Π i, E i) (p : ℝ≥0∞) : Prop :=
   if p = 0 then Set.Finite { i | f i ≠ 0 }
   else if p = ∞ then BddAbove (Set.range fun i => ‖f i‖)
   else Summable fun i => ‖f i‖ ^ p.toReal
