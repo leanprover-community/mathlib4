@@ -5,12 +5,13 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
+public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Tactic.Positivity
 
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Triangles in graphs
