@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Topology.Instances.AddCircle.Defs
 
+import Mathlib.Algebra.EuclideanDomain.Int
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -103,6 +105,7 @@ lemma dual_injective_of_surjective (f : A →ₗ[R] B) (hf : Function.Surjective
 lemma dual_surjective_of_injective (f : A →ₗ[R] B) (hf : Function.Injective f) :
     Function.Surjective (dual f) :=
   (Module.Baer.of_isDivisibleBy _).extension_property_addMonoidHom _ hf
+  (Module.Baer.of_isDivisibleBy _ _).extension_property_addMonoidHom _ hf
 
 /--
 Two isomorphic modules have isomorphic character modules.
