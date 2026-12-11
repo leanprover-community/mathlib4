@@ -5,8 +5,6 @@ name: Backfill Lake cache
 # master endpoints and publish only to the existing scratch environment.
 
 on:
-  push:
-    branches: [ci-dev/lake-cache-backfill-20261211]
   workflow_run:
     workflows: ["Publish Lake cache"]
     branches: [master]
