@@ -5,7 +5,7 @@ Authors: Jun Kwon, Thomas Waring
 -/
 module
 
-public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Pairwise.Basic
 
 /-!
@@ -64,9 +64,6 @@ primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
 @[expose] public section
 
 open Set Function
-open scoped symmDiff
-
-attribute [grind =] Set.mem_iUnion
 
 /-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
