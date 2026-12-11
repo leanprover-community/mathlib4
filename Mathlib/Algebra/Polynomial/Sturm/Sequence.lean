@@ -242,6 +242,7 @@ theorem signVariations_sturmSeq_congr {p q : K[X]} {x y : K}
     signVariations_map_sign, signVariations_map_sign, key]
 
 omit [LinearOrder K] in
+@[simp]
 theorem sturmSeq_comp_neg_X (p q : K[X]) :
     sturmSeq (p.comp (-X)) (q.comp (-X)) = (sturmSeq p q).map (·.comp (-X)) := by
   induction p, q using sturmSeq.induct with
@@ -250,6 +251,7 @@ theorem sturmSeq_comp_neg_X (p q : K[X]) :
     rw [sturmSeq_cons hp, sturmSeq_cons (comp_neg_X_eq_zero_iff.not.mpr hp), map_cons, ← ih,
       mod_comp_neg_X, neg_comp]
 
+@[simp]
 theorem tarskiQueryOn_comp_neg_X_Ioi (p q : K[X]) (b : K) :
     tarskiQueryOn (p.comp (-X)) (q.comp (-X)) (Set.Ioi (-b)) = tarskiQueryOn p q (Set.Iio b) := by
   rw [tarskiQueryOn, tarskiQueryOn, roots_comp_neg_X]

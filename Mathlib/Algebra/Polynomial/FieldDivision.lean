@@ -805,8 +805,8 @@ theorem mod_comp_neg_X (p q : R[X]) : (p % q).comp (-X) = p.comp (-X) % q.comp (
   have hdvd : q.comp (-X) ∣ p.comp (-X) - (p % q).comp (-X) := by
     rw [← sub_comp, dvd_comp_neg_X_iff, comp_neg_X_comp_neg_X]
     exact ⟨p / q, sub_eq_of_eq_add (EuclideanDomain.div_add_mod p q).symm⟩
-  rw [mod_eq_of_dvd_sub hdvd, (mod_eq_self_iff (comp_neg_X_eq_zero_iff.not.mpr hq)).mpr]
-  rw [degree_comp_neg_X, degree_comp_neg_X]
+  rw [mod_eq_of_dvd_sub hdvd, (mod_eq_self_iff (comp_neg_X_eq_zero_iff.not.mpr hq)).mpr,
+    degree_comp_neg_X, degree_comp_neg_X]
   exact EuclideanDomain.mod_lt p hq
 
 end Field
