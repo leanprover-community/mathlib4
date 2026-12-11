@@ -14,7 +14,7 @@ set_option doc.verso.suggestions false
 /-!
 # Relative gluing
 
-In this file we show a relative gluing lemma (see https://stacks.math.columbia.edu/tag/01LH):
+In this file we show a relative gluing lemma (see {url}`https://stacks.math.columbia.edu/tag/01LH`):
 If `{Uᵢ}` is a locally directed open cover of `S` and we have a compatible family of `Xᵢ` over `Uᵢ`,
 the `Xᵢ` glue to a morphism `f : X ⟶ S` such that `Xᵢ ≅ f⁻¹ Uᵢ`.
 -/

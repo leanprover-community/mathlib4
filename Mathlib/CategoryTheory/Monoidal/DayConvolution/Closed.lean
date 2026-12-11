@@ -24,7 +24,7 @@ the Day convolution monoidal structure.
 
 ## TODO
 
-* When `LawfulDayConvolutionMonoidalStruct` (https://github.com/leanprover-community/mathlib4/issues/26820) lands, transport the
+* Now that `LawfulDayConvolutionMonoidalStruct` is merged, transport the
   constructions here to produce actual `CategoryTheory.MonoidalClosed` instances.
 -/
 

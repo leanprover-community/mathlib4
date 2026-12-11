@@ -20,7 +20,7 @@ This proves the lattice `Seminorm ℝ (ℝ × ℝ)` is not distributive.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Seminorm#Examples
+* {url}`https://en.wikipedia.org/wiki/Seminorm#Examples`
 -/
 
 @[expose] public section
