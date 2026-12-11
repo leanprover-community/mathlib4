@@ -91,11 +91,9 @@ meta def condLExpUnexpander : Lean.PrettyPrinter.Unexpander
 /-- info: P⁻[X | mΩ] : Ω → ℝ≥0∞ -/
 #guard_msgs in
 #check P⁻[X|mΩ]
-
-variable (ω : Ω) in
-/-- info: P⁻[X | mΩ] ω : ℝ≥0∞ -/
+/-- info: P⁻[X | mΩ] sorry : ℝ≥0∞ -/
 #guard_msgs in
-#check P⁻[X|mΩ] ω
+#check P⁻[X|mΩ] (sorry : Ω)
 
 theorem condLExp_of_not_le (hm_not : ¬mΩ ≤ mΩ₀) (P : Measure[mΩ₀] Ω) (X : Ω → ℝ≥0∞) :
     P⁻[X|mΩ] = 0 := by
