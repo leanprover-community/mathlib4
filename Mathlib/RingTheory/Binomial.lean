@@ -7,13 +7,13 @@ module
 
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Module.Rat
-public import Mathlib.Algebra.Order.Ring.NNRat
 public import Mathlib.Algebra.Polynomial.Smeval
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Module
 
+import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.GroupTheory.GroupAction.Ring
 
 /-!
@@ -51,11 +51,12 @@ of cardinality `n`.
 
 ## References
 
-* [J. Elliott, *Binomial rings, integer-valued polynomials, and λ-rings*][elliott2006binomial]
+* [J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_][elliott2006binomial]
 
 ## TODO
 
 Further results in Elliot's paper:
+
 * A CommRing is binomial if and only if it admits a λ-ring structure with trivial Adams operations.
 * The free commutative binomial ring on a set `X` is the ring of integer-valued polynomials in the
   variables `X`.  (also, noncommutative version?)

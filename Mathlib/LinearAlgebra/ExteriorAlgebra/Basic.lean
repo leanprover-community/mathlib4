@@ -34,6 +34,7 @@ The canonical linear map `M → ExteriorAlgebra R M` is denoted `ExteriorAlgebra
 
 The main theorems proved ensure that `ExteriorAlgebra R M` satisfies the universal property
 of the exterior algebra.
+
 1. `ι_comp_lift` is the fact that the composition of `ι R` with `lift R f cond` agrees with `f`.
 2. `lift_unique` ensures the uniqueness of `lift R f cond` with respect to 1.
 
@@ -41,14 +42,13 @@ of the exterior algebra.
 
 * `ιMulti` is the `AlternatingMap` corresponding to the wedge product of `ι R m` terms.
 
-## Implementation details
+## Implementation notes
 
 The exterior algebra of `M` is constructed as simply `CliffordAlgebra (0 : QuadraticForm R M)`,
 as this avoids us having to duplicate API.
 -/
 
 @[expose] public section
-
 
 universe u1 u2 u3 u4 u5
 
@@ -196,10 +196,12 @@ theorem toTrivSqZeroExt_ι [Module Rᵐᵒᵖ M] [IsCentralScalar R M] (x : M) :
     toTrivSqZeroExt (ι R x) = TrivSqZeroExt.inr x :=
   lift_ι_apply _ _ _ _
 
-/-- The left-inverse of `ι`.
+/--
+The left-inverse of `ι`.
 
 As an implementation detail, we implement this using `TrivSqZeroExt` which has a suitable
-algebra structure. -/
+algebra structure.
+-/
 def ιInv : ExteriorAlgebra R M →ₗ[R] M := by
   letI : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   haveI : IsCentralScalar R M := ⟨fun r m => rfl⟩
@@ -264,10 +266,12 @@ theorem ι_mul_prod_list {n : ℕ} (f : Fin n → M) (i : Fin n) :
 end
 
 variable (R) in
-/-- The product of `n` terms of the form `ι R m` is an alternating map.
+/--
+The product of `n` terms of the form `ι R m` is an alternating map.
 
 This is a special case of `MultilinearMap.mkPiAlgebraFin`, and the exterior algebra version of
-`TensorAlgebra.tprod`. -/
+`TensorAlgebra.tprod`.
+-/
 def ιMulti (n : ℕ) : M [⋀^Fin n]→ₗ[R] ExteriorAlgebra R M :=
   let F := (MultilinearMap.mkPiAlgebraFin R n (ExteriorAlgebra R M)).compLinearMap fun _ => ι R
   { F with
@@ -347,7 +351,7 @@ lemma ιMulti_span_fixedDegree (n : ℕ) :
   rw [exteriorPower, Submodule.pow_eq_span_pow_set, Submodule.span_le]
   refine fun u hu ↦ Submodule.subset_span ?_
   obtain ⟨f, rfl⟩ := Set.mem_pow.mp hu
-  refine ⟨fun i => ιInv (f i).1, ?_⟩
+  refine ⟨fun i => ιInv (f i).val, ?_⟩
   rw [ιMulti_apply]
   congr with i
   obtain ⟨v, hv⟩ := (f i).prop

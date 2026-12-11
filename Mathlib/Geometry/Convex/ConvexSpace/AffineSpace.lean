@@ -99,10 +99,12 @@ end AddTorsor
 
 namespace Convexity
 
-/-- Any affine space is a convex space.
+/--
+Any affine space is a convex space.
 
 This is not an instance because its convex combination operation is defined through the choice of an
-arbitrary basepoint, which makes it very diamond-prone. -/
+arbitrary basepoint, which makes it very diamond-prone.
+-/
 @[implicit_reducible]
 def ConvexSpace.ofAddTorsor : ConvexSpace R P where
   sConvexComb := AddTorsor.convexCombination
@@ -145,9 +147,6 @@ attribute [simp] sConvexComb_eq_convexComb
 theorem sConvexComb_eq_affineCombination (s : StdSimplex R P) :
     s.sConvexComb = s.weights.support.affineCombination R id s.weights :=
   IsAffineConvexSpace.sConvexComb_eq_convexComb s
-
-@[deprecated (since := "2026-05-15")]
-alias convexCombination_eq_affineCombination := sConvexComb_eq_affineCombination
 
 theorem iConvexComb_eq_affineCombination (s : StdSimplex R I) (f : I → P) :
     s.iConvexComb f = s.weights.support.affineCombination R f s.weights := by

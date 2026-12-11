@@ -33,7 +33,6 @@ lie algebra, ring commutator, adjoint action
 
 @[expose] public section
 
-
 universe u v w w₁ w₂
 
 section OfAssociative
@@ -106,11 +105,13 @@ section AssociativeRepresentation
 
 variable {M : Type w} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A representation of an associative algebra `A` is also a representation of `A`, regarded as a
+/--
+A representation of an associative algebra `A` is also a representation of `A`, regarded as a
 Lie algebra via the ring commutator.
 
 See the comment at `LieRingModule.ofAssociativeModule` for why the possibility `M = A` means
-this cannot be a global instance. -/
+this cannot be a global instance.
+-/
 theorem LieModule.ofAssociativeModule : LieModule R A M where
   smul_lie := smul_assoc
   lie_smul := smul_algebra_smul_comm
@@ -179,9 +180,11 @@ variable (R : Type u) (L : Type v) (M : Type w)
 variable [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
+/--
+A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
 
-See also `LieModule.toModuleHom`. -/
+See also `LieModule.toModuleHom`.
+-/
 @[simps]
 def LieModule.toEnd : L →ₗ⁅R⁆ Module.End R M where
   toFun x :=
@@ -219,7 +222,7 @@ open Function
 
 namespace LieModule
 
-/-- A Lie module is *faithful* if the associated map `L → End M` is injective. -/
+/-- A Lie module is _faithful_ if the associated map `L → End M` is injective. -/
 @[mk_iff]
 class IsFaithful : Prop where
   injective_toEnd : Injective <| toEnd R L M
@@ -259,7 +262,6 @@ instance : IsFaithful R (Module.End R M) M where
 end LieModule
 
 end IsFaithful
-
 
 section
 

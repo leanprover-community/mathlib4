@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Hasse
 /-!
 # Acyclic graphs and trees
 
-This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
+This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 ## Main definitions
 
@@ -41,17 +41,16 @@ acyclic graphs, trees
 
 @[expose] public section
 
-
 namespace SimpleGraph
 
 open Walk
 
 variable {V V' : Type*} (G : SimpleGraph V) (G' : SimpleGraph V')
 
-/-- A graph is *acyclic* (or a *forest*) if it has no cycles. -/
+/-- A graph is _acyclic_ (or a _forest_) if it has no cycles. -/
 def IsAcyclic : Prop := ∀ ⦃v : V⦄ (c : G.Walk v v), ¬c.IsCycle
 
-/-- A *tree* is a connected acyclic graph. -/
+/-- A _tree_ is a connected acyclic graph. -/
 @[mk_iff]
 structure IsTree : Prop extends
   connected : G.Connected where

@@ -40,7 +40,7 @@ multiplication follows trivially from this after some point-free nonsense.
 ## References
 
 * https://math.stackexchange.com/q/202718/1896
-* [*Algebra I*, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* [_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
 -/
 
 @[expose] public section
@@ -70,9 +70,11 @@ section gradedComm
 local notation "𝒜ℬ" => (fun i : ι × ι => 𝒜 (Prod.fst i) ⊗[R] ℬ (Prod.snd i))
 local notation "ℬ𝒜" => (fun i : ι × ι => ℬ (Prod.fst i) ⊗[R] 𝒜 (Prod.snd i))
 
-/-- Auxiliary construction used to build `TensorProduct.gradedComm`.
+/--
+Auxiliary construction used to build `TensorProduct.gradedComm`.
 
-This operates on direct sums of tensors instead of tensors of direct sums. -/
+This operates on direct sums of tensors instead of tensors of direct sums.
+-/
 def gradedCommAux : DirectSum _ 𝒜ℬ →ₗ[R] DirectSum _ ℬ𝒜 :=
   DirectSum.toModule R _ _ fun i =>
     have o := DirectSum.lof R _ ℬ𝒜 (i.2, i.1)
@@ -142,11 +144,11 @@ theorem gradedComm_of_zero_tmul (a : 𝒜 0) (b : ⨁ i, ℬ i) :
 
 theorem gradedComm_tmul_one [GradedMonoid.GOne ℬ] (a : ⨁ i, 𝒜 i) :
     gradedComm R 𝒜 ℬ (a ⊗ₜ 1) = 1 ⊗ₜ a :=
-  gradedComm_tmul_of_zero _ _ _ _ _
+  gradedComm_tmul_of_zero ..
 
 theorem gradedComm_one_tmul [GradedMonoid.GOne 𝒜] (b : ⨁ i, ℬ i) :
     gradedComm R 𝒜 ℬ (1 ⊗ₜ b) = b ⊗ₜ 1 :=
-  gradedComm_of_zero_tmul _ _ _ _ _
+  gradedComm_of_zero_tmul ..
 
 @[simp]
 theorem gradedComm_one [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ] : gradedComm R 𝒜 ℬ 1 = 1 :=
@@ -155,12 +157,12 @@ theorem gradedComm_one [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ] : gr
 theorem gradedComm_tmul_algebraMap [DirectSum.GSemiring ℬ] [DirectSum.GAlgebra R ℬ]
     (a : ⨁ i, 𝒜 i) (r : R) :
     gradedComm R 𝒜 ℬ (a ⊗ₜ algebraMap R _ r) = algebraMap R _ r ⊗ₜ a :=
-  gradedComm_tmul_of_zero _ _ _ _ _
+  gradedComm_tmul_of_zero ..
 
 theorem gradedComm_algebraMap_tmul [DirectSum.GSemiring 𝒜] [DirectSum.GAlgebra R 𝒜]
     (r : R) (b : ⨁ i, ℬ i) :
     gradedComm R 𝒜 ℬ (algebraMap R _ r ⊗ₜ b) = b ⊗ₜ algebraMap R _ r :=
-  gradedComm_of_zero_tmul _ _ _ _ _
+  gradedComm_of_zero_tmul ..
 
 theorem gradedComm_algebraMap [DirectSum.GSemiring 𝒜] [DirectSum.GSemiring ℬ]
     [DirectSum.GAlgebra R 𝒜] [DirectSum.GAlgebra R ℬ] (r : R) :
@@ -189,8 +191,8 @@ theorem tmul_of_gradedMul_of_tmul (j₁ i₂ : ι)
     gradedMul R 𝒜 ℬ (a₁ ⊗ₜ lof R _ ℬ j₁ b₁) (lof R _ 𝒜 i₂ a₂ ⊗ₜ b₂) =
       (-1 : ℤˣ) ^ (j₁ * i₂) • ((a₁ * lof R _ 𝒜 _ a₂) ⊗ₜ (lof R _ ℬ _ b₁ * b₂)) := by
   rw [gradedMul]
-  dsimp only [curry_apply, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, assoc_tmul,
-    map_tmul, LinearMap.id_coe, id_eq, assoc_symm_tmul, LinearMap.rTensor_tmul,
+  dsimp only [curry_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+    assoc_tmul, map_tmul, LinearMap.id_coe, id_eq, assoc_symm_tmul, LinearMap.rTensor_tmul,
     LinearMap.lTensor_tmul]
   rw [mul_comm j₁ i₂, gradedComm_of_tmul_of]
   -- the tower smul lemmas elaborate too slowly
@@ -241,7 +243,7 @@ theorem gradedMul_assoc (x y z : DirectSum _ 𝒜 ⊗[R] DirectSum _ ℬ) :
   ext ixa xa ixb xb iya ya iyb yb iza za izb zb
   dsimp only [LinearMap.coe_comp, Function.comp_apply, AlgebraTensorModule.curry_apply,
     LinearMap.restrictScalars_self, curry_apply, LinearMap.llcomp_apply, LinearMap.flip_apply,
-    LinearEquiv.coe_coe, LinearMap.lflip_apply]
+    LinearEquiv.coe_toLinearMap, LinearMap.lflip_apply]
   simp_rw [tmul_of_gradedMul_of_tmul, Units.smul_def, ← Int.cast_smul_eq_zsmul R,
     LinearMap.map_smul₂, map_smul, DirectSum.lof_eq_of, DirectSum.of_mul_of,
     ← DirectSum.lof_eq_of R, tmul_of_gradedMul_of_tmul, DirectSum.lof_eq_of, ← DirectSum.of_mul_of,
