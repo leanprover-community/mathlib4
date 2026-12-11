@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete uniformities and discrete topology
 
 Exactly as different metrics can induce equivalent topologies on a space, it is possible that
 different uniform structures (a notion that generalises that of a metric structure) induce the same
-topology on a space. In this file we are concerned in particular with the *discrete topology*,
-formalised using the class `DiscreteTopology`, and the *discrete uniformity*, that is the bottom
+topology on a space. In this file we are concerned in particular with the _discrete topology_,
+formalised using the class `DiscreteTopology`, and the _discrete uniformity_, that is the bottom
 element of the lattice of uniformities on a type (see `bot_uniformity`).
 
 The theorem `discreteTopology_of_discrete_uniformity` shows that the topology induced by the
@@ -32,9 +35,9 @@ Cauchy sequence if and only if it is eventually constant: when claiming this equ
 implicitly endowing `ℕ` with the metric inherited from `ℝ`, that induces the discrete uniformity
 on `ℕ`. Hence, the intuition suggesting that a Cauchy sequence, whose
 terms are "closer and closer to each other", valued in `ℕ` must be eventually constant for
-*topological* reasons, namely the fact that `ℕ` is a discrete topological space, is *wrong* in the
+_topological_ reasons, namely the fact that `ℕ` is a discrete topological space, is _wrong_ in the
 sense that the reason is intrinsically "metric". In particular, if a non-constant sequence (like
-the identity `id : ℕ → ℕ` is Cauchy, then the uniformity is certainly *not discrete*.
+the identity `id : ℕ → ℕ` is Cauchy, then the uniformity is certainly _not discrete_.
 
 ## The counterexamples
 
@@ -76,7 +79,7 @@ Since most of the statements evolve around membership of explicit natural number
 inequality) to explicit subsets, many proofs are easily closed by `aesop` or `omega` or `linarith`.
 
 ### References
-* [N. Bourbaki, *General Topology*, Chapter II][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_, Chapter II]
 -/
 
 @[expose] public section

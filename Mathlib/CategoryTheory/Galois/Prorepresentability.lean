@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pro-Representability of fiber functors
 
@@ -50,7 +53,7 @@ an arbitrary `FintypeCat.{w}`.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Enumerative.Bell
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.
@@ -43,14 +46,14 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 ## References
 
-* [P. Berthelot (1974), *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
-* [P. Berthelot and A. Ogus (1978), _Notes on crystalline
-  cohomology_][BerthelotOgus-1978]
+* {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+  caractéristique $p$ > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_]
 
-* [N. Roby (1963), _Lois polynomes et lois formelles en théorie des
-  modules_][Roby-1963]
-* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
+* {cite "Roby-1963"}[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby (1965), _Les algèbres à puissances dividées_]
 
 ## Discussion
 
@@ -223,7 +226,7 @@ theorem dpow_eval_zero {n : ℕ} (hn : n ≠ 0) : hI.dpow n 0 = 0 := by
 /-- If an element of a divided power ideal is killed by multiplication
 by some nonzero integer `n`, then its `n`th power is zero.
 
-Proposition 1.2.7 of [Berthelot-1974], part (i). -/
+Proposition 1.2.7 of {cite "Berthelot-1974"}[Berthelot-1974], part (i). -/
 theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ I → n • y = 0)
     (hI : DividedPowers I) (ha : a ∈ I) : a ^ n = 0 := by
   have h_fac : (n ! : A) * hI.dpow n a = n • ((n - 1)! : A) * hI.dpow n a := by
@@ -234,7 +237,7 @@ theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ 
 /-- If J is another ideal of A with divided powers,
 then the divided powers of I and J coincide on I • J
 
-[Berthelot-1974], 1.6.1 (ii) -/
+{cite "Berthelot-1974"}[Berthelot-1974], 1.6.1 (ii) -/
 theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a ∈ I • J) :
     hI.dpow n a = hJ.dpow n a := by
   induction ha using Submodule.smul_induction_on' generalizing n with
@@ -251,7 +254,7 @@ theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a 
 
 /-- A product of divided powers is a multinomial coefficient times the divided power
 
-[Roby-1965], formula (III') -/
+{cite "Roby-1965"}[Roby-1965], formula (III') -/
 theorem prod_dpow {ι : Type*} {s : Finset ι} {n : ι → ℕ} (ha : a ∈ I) :
     (s.prod fun i ↦ hI.dpow (n i) a) = multinomial s n * hI.dpow (s.sum n) a := by
   classical

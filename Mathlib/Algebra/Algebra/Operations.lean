@@ -15,6 +15,9 @@ public import Mathlib.Algebra.Ring.Submonoid.Pointwise
 public import Mathlib.Data.Set.Semiring
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplication and division of submodules of an algebra.
 
@@ -757,7 +760,8 @@ theorem mker_spanSingleton :
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in [Weibel2013] or Theorem 2.4 in [RobertsSingh1993]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel2013] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[RobertsSingh1993]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lax-Milgram Theorem
 
@@ -23,7 +26,7 @@ that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
 ## References
 
 * We follow the notes of Peter Howard's Spring 2020 _M612: Partial Differential Equations_ lecture,
-  see[howard]
+  see{cite "howard"}[howard]
 
 ## Tags
 

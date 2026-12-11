@@ -11,15 +11,18 @@ public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Ring.Torsion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The basics of valuation theory.
 
 The basic theory of valuations (non-archimedean norms) on a commutative ring,
-following T. Wedhorn's unpublished notes “Adic Spaces” ([wedhorn_adic]).
+following T. Wedhorn's unpublished notes “Adic Spaces” ({cite "wedhorn_adic"}[wedhorn\_adic]).
 
-The definition of a valuation we use here is Definition 1.22 of [wedhorn_adic].
-A valuation on a ring `R` is a monoid homomorphism `v` to a linearly ordered
-commutative monoid with zero, that in addition satisfies the following two axioms:
+The definition of a valuation we use here is Definition 1.22 of
+{cite "wedhorn_adic"}[wedhorn\_adic]. A valuation on a ring `R` is a monoid homomorphism `v` to a
+linearly ordered commutative monoid with zero, that in addition satisfies the following two axioms:
 
 * `v 0 = 0`
 * `∀ x y, v (x + y) ≤ max (v x) (v y)`
@@ -28,12 +31,13 @@ commutative monoid with zero, that in addition satisfies the following two axiom
 function. If `v` is a valuation from `R` to `Γ₀` then the induced group
 homomorphism `Units(R) → Γ₀` is called `unit_map v`.
 
-The equivalence "relation" `IsEquiv v₁ v₂ : Prop` defined in 1.27 of [wedhorn_adic] is not strictly
-speaking a relation, because `v₁ : Valuation R Γ₁` and `v₂ : Valuation R Γ₂` might
-not have the same type. This corresponds in ZFC to the set-theoretic difficulty
-that the class of all valuations (as `Γ₀` varies) on a ring `R` is not a set.
-The "relation" is however reflexive, symmetric and transitive in the obvious
-sense. Note that we use 1.27(iii) of [wedhorn_adic] as the definition of equivalence.
+The equivalence "relation" `IsEquiv v₁ v₂ : Prop` defined in 1.27 of
+{cite "wedhorn_adic"}[wedhorn\_adic] is not strictly speaking a relation, because
+`v₁ : Valuation R Γ₁` and `v₂ : Valuation R Γ₂` might not have the same type. This corresponds in
+ZFC to the set-theoretic difficulty that the class of all valuations (as `Γ₀` varies) on a ring `R`
+is not a set. The "relation" is however reflexive, symmetric and transitive in the obvious
+sense. Note that we use 1.27(iii) of {cite "wedhorn_adic"}[wedhorn\_adic] as the definition of
+equivalence.
 
 ## Main definitions
 

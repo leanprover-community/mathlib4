@@ -12,6 +12,9 @@ public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
 public import Mathlib.Order.ScottContinuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Omega Complete Partial Orders
 
@@ -51,9 +54,9 @@ supremum helps define the meaning of recursive procedures.
 
 ## References
 
-* [Chain-complete posets and directed sets with applications][markowsky1976]
-* [Recursive definitions of partial functions and their computations][cadiou1972]
-* [Semantics of Programming Languages: Structures and Techniques][gunter1992]
+* {cite "markowsky1976"}[Chain-complete posets and directed sets with applications]
+* {cite "cadiou1972"}[Recursive definitions of partial functions and their computations]
+* {cite "gunter1992"}[Semantics of Programming Languages: Structures and Techniques]
 -/
 
 @[expose] public section
@@ -70,7 +73,7 @@ namespace OmegaCompletePartialOrder
 This is made a one-field structure around order homomorphisms `ℕ →o α` because we want to endow
 chains with the domination order rather than the pointwise order. See `Chain.instLE`.
 
-See the definition on page 114 of [gunter1992]. -/
+See the definition on page 114 of {cite "gunter1992"}[gunter1992]. -/
 structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 
 namespace Chain
@@ -86,7 +89,7 @@ initialize_simps_projections Chain (toFun → apply)
 instance : OrderHomClass (Chain α) ℕ α where
   map_rel c _m _n hmn := c.monotone hmn
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See note \[partially-applied ext lemmas\]. -/
 @[ext] lemma ext ⦃f g : Chain α⦄ (h : ⇑f = ⇑g) : f = g := DFunLike.ext' h
 
 @[simp] lemma coe_toOrderHom (c : Chain α) : ⇑c.toOrderHom = c := rfl
@@ -172,7 +175,7 @@ operation on increasing sequences indexed by natural numbers (which we
 call `ωSup`). In this sense, it is strictly weaker than join complete
 semi-lattices as only ω-sized totally ordered sets have a supremum.
 
-See the definition on page 114 of [gunter1992]. -/
+See the definition on page 114 of {cite "gunter1992"}[gunter1992]. -/
 class OmegaCompletePartialOrder (α : Type*) extends PartialOrder α where
   /-- The supremum of an increasing sequence -/
   ωSup : Chain α → α
@@ -524,8 +527,8 @@ theorem toOrderHom_eq_ofClass (f : α →𝒄 β) : f.toOrderHom = .ofClass f :=
 
 @[simp] theorem coe_toOrderHom (f : α →𝒄 β) : ⇑f.toOrderHom = f := rfl
 
-/-- See Note [custom simps projection]. We specify this explicitly because we don't have a DFunLike
-instance.
+/-- See Note \[custom simps projection\]. We specify this explicitly because we don't have a
+DFunLike instance.
 -/
 def Simps.apply (h : α →𝒄 β) : α → β :=
   h

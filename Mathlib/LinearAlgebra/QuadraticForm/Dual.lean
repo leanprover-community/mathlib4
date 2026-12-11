@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic form structures related to `Module.Dual`
 
@@ -126,7 +129,8 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The isometry sending `(Q.prod <| -Q)` to `(QuadraticForm.dualProd R M)`.
 
 This is `σ` from Proposition 4.8, page 84 of
-[_Hermitian K-Theory and Geometric Applications_][hyman1973]; though we swap the order of the pairs.
+{cite "hyman1973"}[_Hermitian K-Theory and Geometric Applications_]; though we swap the order of the
+pairs.
 -/
 @[simps!]
 def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :

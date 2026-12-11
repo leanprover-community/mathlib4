@@ -9,9 +9,13 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.RingTheory.MvPolynomial.Groebner
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Alon's Combinatorial Nullstellensatz
 
-This is a formalization of Noga Alon's Combinatorial Nullstellensatz. It follows [Alon_1999].
+This is a formalization of Noga Alon's Combinatorial Nullstellensatz. It follows
+{cite "Alon_1999"}[Alon\_1999].
 
 We consider a family `S : σ → Finset R` of finite subsets of a domain `R`
 and a multivariate polynomial `f` in `MvPolynomial σ R`.
@@ -36,14 +40,14 @@ the vanishing of `f` at any `x : σ → R` such that `x s ∈ S s` for all `s`.
 ## TODO
 
 * Applications
-* relation with Schwartz–Zippel lemma, as in [Rote_2023]
+* relation with Schwartz–Zippel lemma, as in {cite "Rote_2023"}[Rote\_2023]
 
 ## References
 
-- [Alon, _Combinatorial Nullstellensatz_][Alon_1999]
+- {cite "Alon_1999"}[Alon, _Combinatorial Nullstellensatz_]
 
-- [Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
-  Nullstellensatz Lemma_][Rote_2023]
+- {cite "Rote_2023"}[Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
+  Nullstellensatz Lemma_]
 -/
 
 public section
@@ -195,7 +199,7 @@ then it can be written as a linear combination
 for some `h : σ →₀ MvPolynomial σ R` such that
 `((∏ r ∈ S s, (X i - C r)) * h i).totalDegree ≤ f.totalDegree` for all `s`.
 
-[Alon_1999], theorem 1. -/
+{cite "Alon_1999"}[Alon\_1999], theorem 1. -/
 theorem combinatorial_nullstellensatz_exists_linearCombination
     [IsDomain R] (S : σ → Finset R) (Sne : ∀ i, (S i).Nonempty)
     (f : MvPolynomial σ R) (Heval : ∀ (x : σ → R), (∀ i, x i ∈ S i) → eval x f = 0) :
@@ -230,7 +234,7 @@ Given a multi-index `t : σ →₀ ℕ` such that `t s < #(S s)` for all `s`,
 `f.totalDegree = t.degree` and `f.coeff t ≠ 0`,
 there exists a point `x : σ → R` such that `x s ∈ S s` for all `s` and `f.eval s ≠ 0`.
 
-[Alon_1999], theorem 2 -/
+{cite "Alon_1999"}[Alon\_1999], theorem 2 -/
 theorem combinatorial_nullstellensatz_exists_eval_ne_zero [IsDomain R]
     (f : MvPolynomial σ R)
     (t : σ →₀ ℕ) (ht : f.coeff t ≠ 0) (ht' : f.totalDegree = t.degree)

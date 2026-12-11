@@ -10,12 +10,15 @@ public import Mathlib.Analysis.Polynomial.CauchyIndex
 
 import Mathlib.Analysis.Polynomial.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sturm's theorem and the Sturm–Tarski theorem
 
 Sturm's theorem counts the distinct real roots of a polynomial `p` in an interval `(a, b)`: their
 number is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus the
-number at `b`. The Sturm–Tarski theorem generalises this to the *Tarski query* of a second
+number at `b`. The Sturm–Tarski theorem generalises this to the _Tarski query_ of a second
 polynomial `q`, the sum of the signs of `q` at the roots of `p` in `(a, b)`, using the Sturm
 sequence of `p` and `p' * q`.
 
@@ -39,8 +42,8 @@ fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][basu2006]
-* [W. Li, *The Sturm–Tarski Theorem*, Archive of Formal Proofs][li2014]
+* {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs]
 -/
 
 open List RatFunc Set SignType Topology

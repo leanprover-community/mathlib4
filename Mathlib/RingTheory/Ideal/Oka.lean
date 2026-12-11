@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Oka predicates
 
@@ -21,8 +24,8 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## References
 
-- [stacks-project]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
-- [lam_reyes_2009]: _Oka and Ako ideal families in commutative rings_, 2009
+- {cite "stacks-project"}[stacks-project]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+- {cite "lam_reyes_2009"}[lam\_reyes\_2009]: _Oka and Ako ideal families in commutative rings_, 2009
 -/
 
 public section

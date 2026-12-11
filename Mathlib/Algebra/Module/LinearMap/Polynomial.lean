@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.TensorProduct.Free
 
 import Mathlib.Algebra.MvPolynomial.Monad
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic polynomials of linear families of endomorphisms
 
@@ -60,7 +63,7 @@ The proof concludes because characteristic polynomials are independent of the ch
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
 -/
 
 @[expose] public section

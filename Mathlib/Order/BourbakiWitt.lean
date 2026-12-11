@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.OmegaCompletePartialOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bourbaki-Witt Theorem
 
@@ -25,7 +28,7 @@ This file proves the Bourbaki-Witt Theorem.
 
 ## References
 
-The proof used can be found in [serge_lang_algebra]
+The proof used can be found in {cite "serge_lang_algebra"}[serge\_lang\_algebra]
 -/
 
 public section
@@ -117,7 +120,7 @@ lemma map_mem_bot {y : α} (le_map : ∀ x, x ≤ f x) (h : y ∈ bot x f) : f y
 
 /-- `y` is an extreme point for `x : α` and `f : α → α` if it is in the bottom admissible set and
 `y` is larger than `f z` for any `z < y` in the bottom admissible set.
-This definition comes from [serge_lang_algebra] -/
+This definition comes from {cite "serge_lang_algebra"}[serge\_lang\_algebra] -/
 structure IsExtremePt (x : α) (f : α → α) (y : α) : Prop where
   mem_bot : y ∈ bot x f
   map_le_of_mem_of_lt {z : α} (h : z ∈ bot x f) (h' : z < y) : f z ≤ y

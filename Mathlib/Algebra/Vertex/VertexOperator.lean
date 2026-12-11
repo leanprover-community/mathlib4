@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Vertex.HVertexOperator
 public import Mathlib.Data.Int.Interval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vertex operators
 
@@ -26,9 +29,9 @@ In this file we introduce vertex operators as linear maps to Laurent series.
 
 ## References
 
-* [G. Mason, _Vertex rings and Pierce bundles_][mason2017]
-* [A. Matsuo, K. Nagatomo, _On axioms for a vertex algebra and locality of quantum
-  fields_][matsuo1997]
+* {cite "mason2017"}[G. Mason, _Vertex rings and Pierce bundles_]
+* {cite "matsuo1997"}[A. Matsuo, K. Nagatomo, _On axioms for a vertex algebra and locality of
+  quantum fields_]
 -/
 
 @[expose] public section

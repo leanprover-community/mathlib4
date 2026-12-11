@@ -11,6 +11,9 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Snowflaking of a metric space
 
@@ -27,13 +30,15 @@ where we equip that space with the natural metric induced by the `α⁻¹`-Hausd
 Snowflake metrics are used regularly in the geometry of metric spaces where, among other things,
 they characterize doubling metrics. In particular, a metric is doubling if and only
 if every `α`-snowflaking (with `0 < α < 1`) of it is bilipschitz equivalent to a subset of some
-Euclidean space (the dimension of the Euclidean space depends on `α`). See [heinonen2001].
+Euclidean space (the dimension of the Euclidean space depends on `α`). See
+{cite "heinonen2001"}[heinonen2001].
 
 Another reason to introduce this definition is the following.
 In the proof of his version of the Morse-Sard theorem,
-Moreira [Moreira2001] studies maps of two variables that are Lipschitz continuous in one variable,
-but satisfy a stronger assumption `‖f (a, y) - f (a, b)‖ = O(‖y - b‖ ^ (k + α))`
-along the second variable, as long as `(a, b)` is one of the "interesting" points.
+Moreira {cite "Moreira2001"}[Moreira2001] studies maps of two variables that are Lipschitz
+continuous in one variable, but satisfy a stronger assumption
+`‖f (a, y) - f (a, b)‖ = O(‖y - b‖ ^ (k + α))` along the second variable, as long as `(a, b)` is one
+of the "interesting" points.
 
 If we want to apply Vitali covering theorem in this context, we need to cover the set by products
 `closedBall a (R ^ (k + α)) ×ˢ closedBall b R` so that both components make a similar contribution
@@ -46,7 +51,8 @@ then these sets become balls, and we can apply Vitali theorem.
 
 ## References
 
-* [Carlos Gustavo T. de A. Moreira, _Hausdorff measures and the Morse-Sard theorem_][Moreira2001]
+* {cite "Moreira2001"}[Carlos Gustavo T. de A. Moreira, _Hausdorff measures and the Morse-Sard
+  theorem_]
 -/
 
 @[expose] public section

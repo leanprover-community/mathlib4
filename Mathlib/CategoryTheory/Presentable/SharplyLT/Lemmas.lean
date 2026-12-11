@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about sharply smaller regular cardinals
 
@@ -19,7 +22,8 @@ that is sharply greater than all the cardinals in the family.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_]
 -/
 
 @[expose] public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Effective epimorphisms
 
@@ -30,7 +33,7 @@ our notion of `EffectiveEpi` is often called "strict epi" in the literature.
 
 ## References
 
-- [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
+- {cite "Elephant"}[Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
 - [nlab: _Effective Epimorphism_](https://ncatlab.org/nlab/show/effective+epimorphism) and
 - [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP) for the standard definitions.
 -/

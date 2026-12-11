@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsCardinalClosure
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally presentable categories and strong generators
 
@@ -20,7 +23,8 @@ locally `κ'`-presentable for any regular cardinal `κ'` such that `κ ≤ κ'`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_]
 -/
 
 public section

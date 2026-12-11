@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Rel.Cover
 public import Mathlib.Topology.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform spaces
 
@@ -95,15 +98,15 @@ the uniformity filter `𝓤 X : Filter (X × X)`.
 
 The structure `UniformSpace X` bundles a uniform structure on `X`, a topology on `X` and
 an assumption saying those are compatible. This may not seem mathematically reasonable at first,
-but is in fact an instance of the forgetful inheritance pattern. See Note [forgetful inheritance]
+but is in fact an instance of the forgetful inheritance pattern. See Note \[forgetful inheritance\]
 below.
 
 ## References
 
 The formalization uses the books:
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
-* [I. M. James, _Topologies and Uniformities_][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 But it makes a more systematic use of the filter library.
 -/

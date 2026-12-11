@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # An MIU Decision Procedure in Lean
 
@@ -52,9 +55,9 @@ natural number' into the nonrecursive constructor `zero` of the inductive type `
 
 ## References
 
-* [Jeremy Avigad, Leonardo de Moura and Soonho Kong, _Theorem Proving in Lean_]
-  [avigad_moura_kong-2017]
-* [Douglas R Hofstadter, _Gödel, Escher, Bach_][Hofstadter-1979]
+* \[Jeremy Avigad, Leonardo de Moura and Soonho Kong, _Theorem Proving in Lean_\]
+  {cite "avigad_moura_kong-2017"}[avigad\_moura\_kong-2017]
+* {cite "Hofstadter-1979"}[Douglas R Hofstadter, _Gödel, Escher, Bach_]
 
 ## Tags
 

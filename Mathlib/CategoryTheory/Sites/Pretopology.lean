@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import Mathlib.CategoryTheory.Sites.Precoverage
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Grothendieck pretopologies
 
@@ -28,7 +31,7 @@ coverage, pretopology, site
 ## References
 
 * [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
-* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
@@ -57,7 +60,7 @@ three axioms:
 In some sense, a pretopology can be seen as Grothendieck topology with weaker saturation conditions,
 in that each covering is not necessarily downward closed.
 
-See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or [MM92] Chapter III,
+See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or {cite "MM92"}[MM92] Chapter III,
 Section 2, Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
 and [MM92] calls this a basis for a topology."]
@@ -106,7 +109,7 @@ variable {C}
 /-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
-See also [MM92] Chapter III, Section 2, Equation (2).
+See also {cite "MM92"}[MM92] Chapter III, Section 2, Equation (2).
 -/
 @[stacks 00ZC]
 def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
@@ -134,7 +137,7 @@ end Pretopology
 variable {C} in
 /-- The largest pretopology generating the given Grothendieck topology.
 
-See [MM92] Chapter III, Section 2, Equations (3,4).
+See {cite "MM92"}[MM92] Chapter III, Section 2, Equations (3,4).
 -/
 def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopology C where
   coverings X := {R | Sieve.generate R ∈ J X}

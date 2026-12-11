@@ -19,6 +19,9 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semilinear sets are closed under intersection, set difference and complement
 
@@ -38,8 +41,9 @@ any commutative monoid.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_][ginsburg1964]
-* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
+* {cite "ginsburg1964"}[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_]
+* {cite "eilenberg1969"}[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
+  Monoids_]
 -/
 
 open Set Pointwise AddSubmonoid Matrix

@@ -11,6 +11,9 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Data.Set.Finite.Powerset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroids
 
@@ -68,7 +71,7 @@ There are a few design decisions worth discussing.
   and that all lack nice properties.
   Many different competing notions of infinite matroid were studied through the years;
   in fact, the problem of which definition is the best was only really solved in 2013,
-  when Bruhn et al. [2] showed that there is a unique 'reasonable' notion of an infinite matroid
+  when Bruhn et al. \[2\] showed that there is a unique 'reasonable' notion of an infinite matroid
   (these objects had previously defined by Higgs under the name 'B-matroid').
   These are defined by adding one carefully chosen axiom to the standard set,
   and adapting existing axioms to not mention set cardinalities;
@@ -89,7 +92,7 @@ There are a few design decisions worth discussing.
   all bases of a finite matroid `M` are finite and have the same cardinality;
   this cardinality is an important invariant known as the 'rank' of `M`.
   For infinite matroids, bases are not in general equicardinal;
-  in fact the equicardinality of bases of infinite matroids is independent of ZFC [3].
+  in fact the equicardinality of bases of infinite matroids is independent of ZFC \[3\].
   What is still true is that either all bases are finite and equicardinal,
   or all bases are infinite. This means that the natural notion of 'size'
   for a set in matroid theory is given by the function `Set.encard`, which
@@ -154,11 +157,11 @@ There are a few design decisions worth discussing.
 
 ## References
 
-* [J. Oxley, Matroid Theory][oxley2011]
-* [H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
-  Adv. Math 239 (2013), 18-46][bruhnDiestelKriesellPendavinghWollan2013]
-* [N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
-  Proc. Amer. Math. Soc. 144 (2016), 459-471][bowlerGeschke2015]
+* {cite "oxley2011"}[J. Oxley, Matroid Theory]
+* {cite "bruhnDiestelKriesellPendavinghWollan2013"}[H. Bruhn, R. Diestel, M. Kriesell, R.
+  Pendavingh, P. Wollan, Axioms for infinite matroids, Adv. Math 239 (2013), 18-46]
+* {cite "bowlerGeschke2015"}[N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
+  Proc. Amer. Math. Soc. 144 (2016), 459-471]
 -/
 
 @[expose] public section

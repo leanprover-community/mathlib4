@@ -12,6 +12,9 @@ public import Mathlib.NumberTheory.RamificationInertia.Galois
 
 import Mathlib.RingTheory.Ideal.IsPrincipal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Class numbers of number fields
 
@@ -31,15 +34,15 @@ on the class number.
   be a number field. To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
   `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, all ideals `P` above `p` such that
   `p ^ (span ({p}).inertiaDeg P) ≤ ⌊(M K)⌋₊` are principal. This is the standard technique to prove
-  that `𝓞 K` is principal, see [marcus1977number], discussion after Theorem 37.
-  The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
-  to deal with the finite number of primes `p` in the interval.
+  that `𝓞 K` is principal, see {cite "marcus1977number"}[marcus1977number], discussion after
+  Theorem 37. The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use
+  `fin_cases` to deal with the finite number of primes `p` in the interval.
 * `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`: let `K`
   be a number field such that `K/ℚ` is Galois. To show that `𝓞 K` is a PID it is enough to show
   that, for all (natural) primes `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, there is an ideal `P` above `p` such
   that either `⌊(M K)⌋₊ < p ^ (span ({p}).inertiaDeg P)` or `P` is principal. This is the standard
-  technique to prove that `𝓞 K` is principal in the Galois case, see [marcus1977number], discussion
-  after Theorem 37.
+  technique to prove that `𝓞 K` is principal in the Galois case, see
+  {cite "marcus1977number"}[marcus1977number], discussion after Theorem 37.
   The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
   to deal with the finite number of primes `p` in the interval.
 -/
@@ -144,8 +147,8 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
 `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, all ideals `P` above `p` such that
 `p ^ (span ({p}).inertiaDeg P) ≤ ⌊(M K)⌋₊` are principal. This is the standard technique to prove
-that `𝓞 K` is principal, see [marcus1977number], discussion after Theorem 37.
-If `K/ℚ` is Galois, one can use the more convenient
+that `𝓞 K` is principal, see {cite "marcus1977number"}[marcus1977number], discussion after
+Theorem 37. If `K/ℚ` is Galois, one can use the more convenient
 `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`.
 
 The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
@@ -184,8 +187,8 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_I
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
 `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, there is an ideal `P` above `p` such that
 either `⌊(M K)⌋₊ < p ^ (span ({p}).inertiaDeg P)` or `P` is principal. This is the standard
-technique to prove that `𝓞 K` is principal in the Galois case, see [marcus1977number], discussion
-after Theorem 37.
+technique to prove that `𝓞 K` is principal in the Galois case, see
+{cite "marcus1977number"}[marcus1977number], discussion after Theorem 37.
 
 The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
 to deal with the finite number of primes `p` in the interval. -/

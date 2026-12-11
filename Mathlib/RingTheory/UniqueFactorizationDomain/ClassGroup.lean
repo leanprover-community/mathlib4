@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.ClassGroup.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The class group of a Unique Factorization Domain is trivial
 
@@ -21,7 +24,7 @@ which are known to be GCD Domains.
 
 ## References
 
-- [stacks-project]: The Stacks project, [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
+- {cite "stacks-project"}[stacks-project]: The Stacks project, [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
 -/
 
 open scoped nonZeroDivisors

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally fully faithful functors into sites
 
@@ -23,7 +26,8 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
 ## References
 
-* [caramello2020]: Olivia Caramello, _Denseness conditions, morphisms and equivalences of toposes_
+* {cite "caramello2020"}[caramello2020]: Olivia Caramello, _Denseness conditions, morphisms and
+  equivalences of toposes_
 -/
 
 @[expose] public section

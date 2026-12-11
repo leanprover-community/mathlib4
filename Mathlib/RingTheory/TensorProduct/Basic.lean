@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The tensor product of R-algebras
 
@@ -24,7 +27,7 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## References
 
-* [C. Kassel, _Quantum Groups_ (§II.4)][Kassel1995]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_ (§II.4)]
 -/
 
 @[expose] public section
@@ -303,7 +306,7 @@ Using this as the `@[ext]` lemma instead of `Algebra.TensorProduct.ext'` allows 
 lemmas specific to `A →ₐ[S] _` and `B →ₐ[R] _`; notably this allows recursion into nested tensor
 products of algebras.
 
-See note [partially-applied ext lemmas]. -/
+See note \[partially-applied ext lemmas\]. -/
 @[ext high]
 theorem ext ⦃f g : (A ⊗[R] B) →ₐ[S] C⦄
     (ha : f.comp includeLeft = g.comp includeLeft)

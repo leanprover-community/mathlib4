@@ -16,16 +16,19 @@ public import Mathlib.Tactic.Module
 import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial rings
 
 In this file we introduce the binomial property as a mixin, and define the `multichoose`
 and `choose` functions generalizing binomial coefficients.
 
-According to our main reference [elliott2006binomial] (which lists many equivalent conditions), a
-binomial ring is a torsion-free commutative ring `R` such that for any `x ∈ R` and any `k ∈ ℕ`, the
-product `x(x-1)⋯(x-k+1)` is divisible by `k!`. The torsion-free condition lets us divide by `k!`
-unambiguously, so we get uniquely defined binomial coefficients.
+According to our main reference {cite "elliott2006binomial"}[elliott2006binomial] (which lists many
+equivalent conditions), a binomial ring is a torsion-free commutative ring `R` such that for any
+`x ∈ R` and any `k ∈ ℕ`, the product `x(x-1)⋯(x-k+1)` is divisible by `k!`. The torsion-free
+condition lets us divide by `k!` unambiguously, so we get uniquely defined binomial coefficients.
 
 The defining condition doesn't require commutativity or associativity, and we get a theory with
 essentially the same power by replacing subtraction with addition. Thus, we consider any additive
@@ -51,7 +54,8 @@ of cardinality `n`.
 
 ## References
 
-* [J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_][elliott2006binomial]
+* {cite "elliott2006binomial"}[J. Elliott, _Binomial rings, integer-valued polynomials, and
+  λ-rings_]
 
 ## TODO
 

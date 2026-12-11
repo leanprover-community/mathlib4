@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
 
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Distributions
 
@@ -71,7 +74,7 @@ do not hesitate to refactor to a `def` instead.
 
 The theory of vector-valued distributions is not as well-known as its scalar-valued analog. The
 definition we choose is studied in
-[L. Schwartz, _Théorie des distributions à valeurs vectorielles_][schwartz1957].
+{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_].
 
 Let us give two examples of how we plan to use this level of generality:
 
@@ -122,30 +125,30 @@ Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace to
 ### Choice of topology
 
 Our choice of the compact convergence topology on `𝓓'^{n}(Ω, F)` follows
-[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49][schwartz1957].
+{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49].
 
 Note that, since `𝓓(Ω, ℝ)` is a Montel space, the topology on `𝓓'(Ω, F)` is also that of
 bounded convergence. Hence, our definition also agrees with
-[L. Schwartz, _Théorie des distributions_, Chapitre III, §3][schwartz1950].
+{cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §3].
 
 When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space
-(see [L. Schwartz, _Théorie des distributions_, Chapitre III, §2, p. 71][schwartz1950]), hence
-these two topologies have no reason to be the same. Schwartz uses compact convergence as a default
-(see [L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 50][schwartz1957]),
-which we follow here.
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §2, p. 71]),
+hence these two topologies have no reason to be the same. Schwartz uses compact convergence as a
+default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_,
+§2, p. 50]), which we follow here.
 
 Finally, note that a **sequence** of distributions converges in `𝓓'(Ω, F)` if and only if it
 converges pointwise
-(see [L. Schwartz, _Théorie des distributions_, Chapitre III, §3, Théorème XIII][schwartz1950]).
-Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While this
-gives the same converging sequences as the topology of bounded/compact convergence, this is no
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §3, Théorème
+XIII]). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While
+this gives the same converging sequences as the topology of bounded/compact convergence, this is no
 longer true for general filters.
 
 ## References
 
-* [L. Schwartz, _Théorie des distributions_][schwartz1950]
-* [L. Schwartz, _Théorie des distributions à valeurs vectorielles_][schwartz1957]
-* [L. Hörmander, _The Analysis of Linear Partial Differential Operators I_][hormander2003]
+* {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_]
+* {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_]
+* {cite "hormander2003"}[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_]
 -/
 
 @[expose] public section

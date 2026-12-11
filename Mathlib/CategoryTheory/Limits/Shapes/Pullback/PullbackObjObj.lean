@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Parametrized
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Leibniz Constructions
 
@@ -39,7 +42,8 @@ a parameterized adjunction `F.leibnizAdjunction G adj₂ : F.leibnizPushout ⊣�
 
 ## References
 
-* [Emily Riehl, Dominic Verity, _Elements of ∞-Category Theory_, Definition C.2.8][RiehlVerity2022]
+* {cite "RiehlVerity2022"}[Emily Riehl, Dominic Verity, _Elements of ∞-Category Theory_, Definition
+  C.2.8]
 * https://ncatlab.org/nlab/show/pushout-product
 * https://ncatlab.org/nlab/show/pullback-power
 

@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A counterexample on Pettis integrability
 
@@ -28,7 +31,7 @@ say that a function is Pettis integrable if its Dunford integral belongs to the 
 `B` in `B**`. In this case, we define the Pettis integral as the Dunford integral inside `B`.
 
 This integral is very general, but not really usable to do analysis. This file illustrates this,
-by giving an example of a function with nice properties but which is *not* Pettis-integrable.
+by giving an example of a function with nice properties but which is _not_ Pettis-integrable.
 This function:
 
 - is defined from `[0, 1]` to a complete Banach space;
@@ -36,8 +39,8 @@ This function:
 - has norm everywhere bounded by `1` (in particular, its norm is integrable);
 - and yet it is not Pettis-integrable with respect to Lebesgue measure.
 
-This construction is due to [Ralph S. Phillips, *Integration in a convex linear
-topological space*][phillips1940], in Example 10.8. It requires the continuum hypothesis. The
+This construction is due to {cite "phillips1940"}[Ralph S. Phillips, _Integration in a convex linear
+topological space_], in Example 10.8. It requires the continuum hypothesis. The
 example is the following.
 
 Under the continuum hypothesis, one can find a subset of `ℝ²` which,
@@ -165,7 +168,7 @@ We define bounded finitely additive signed measures on the space of all subsets 
 and show that such an object can be split into a discrete part and a continuous part.
 -/
 
-/-- A bounded signed finitely additive measure defined on *all* subsets of a type. -/
+/-- A bounded signed finitely additive measure defined on _all_ subsets of a type. -/
 structure BoundedAdditiveMeasure (α : Type u) where
   toFun : Set α → ℝ
   additive' : ∀ s t, Disjoint s t → toFun (s ∪ t) = toFun s + toFun t

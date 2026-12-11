@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.StrictIdeal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients of Lie-Rinehart algebras by strict Lie-Rinehart ideals
 
@@ -20,13 +23,13 @@ structure of a Lie-Rinehart algebra.
 
 ## Implementation notes
 
-Quotients by strict ideals appear in [huebschmann_1999] in the form of extensions; in our notation
-these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
+Quotients by strict ideals appear in {cite "huebschmann_1999"}[huebschmann\_1999] in the form of
+extensions; in our notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 
 ## References
 
-* [J. Huebschmann,
-  _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_][huebschmann_1999]
+* {cite "huebschmann_1999"}[J. Huebschmann,
+  _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_]
 -/
 
 public section

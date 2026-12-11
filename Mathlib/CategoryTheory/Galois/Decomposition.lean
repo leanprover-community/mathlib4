@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Galois.GaloisObjects
 import Mathlib.Basic.Finite.Sum
 import Mathlib.CategoryTheory.Limits.Shapes.CombinedProducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Decomposition of objects into connected components and applications
 
@@ -30,7 +33,7 @@ is represented by a Galois object.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
 -/
 
 public section
@@ -177,7 +180,7 @@ that has at each index `x : F.obj X` the element `x`.
 
 This `A` is Galois and evaluation at `a` is bijective.
 
-Reference: [lenstraGSchemes, 3.14]
+Reference: \[lenstraGSchemes, 3.14\]
 -/
 
 variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Ring.SumsOfSquares
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semireal rings
 
@@ -21,7 +24,7 @@ not.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+- {cite "lam_1984"}[_An introduction to real algebra_, by T.Y. Lam.]
 -/
 
 public section

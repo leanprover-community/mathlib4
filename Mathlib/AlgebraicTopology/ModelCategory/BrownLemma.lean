@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The factorization lemma by K. S. Brown
 
@@ -27,7 +30,8 @@ between fibrant objects.)
 
 ## References
 
-* [Brown, Kenneth S., _Abstract homotopy theory and generalized sheaf cohomology_, §I.1][brown-1973]
+* {cite "brown-1973"}[Brown, Kenneth S., _Abstract homotopy theory and generalized sheaf
+  cohomology_, §I.1]
 -/
 
 @[expose] public section

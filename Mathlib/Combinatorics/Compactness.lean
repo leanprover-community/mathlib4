@@ -11,6 +11,9 @@ public import Mathlib.Tactic.ToAdditive
 
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Combinatorial compactness and the Rado selection lemma
 
@@ -44,9 +47,9 @@ have the finite intersection property, so their intersection is nonempty.
 
 ## References
 
-* [N. G. de Bruijn, P. Erdős, *A colour problem for infinite graphs and a problem in the theory
-  of relations*][debruijnerdos1951]
-* [R. Rado, *Axiomatic treatment of rank in infinite sets*][rado1949]
+* {cite "debruijnerdos1951"}[N. G. de Bruijn, P. Erdős, _A colour problem for infinite graphs and a
+  problem in the theory of relations_]
+* {cite "rado1949"}[R. Rado, _Axiomatic treatment of rank in infinite sets_]
 -/
 
 public section

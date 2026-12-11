@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Actions from a monoidal category on a category
 
@@ -22,7 +25,8 @@ on `d` is `d ⊙ᵣ c`, and the structure isomorphisms are of the form
 
 ## References
 
-* [Janelidze, G, and Kelly, G.M., _A note on actions of a monoidal category_][JanelidzeKelly2001]
+* {cite "JanelidzeKelly2001"}[Janelidze, G, and Kelly, G.M., _A note on actions of a monoidal
+  category_]
 
 ## TODO
 

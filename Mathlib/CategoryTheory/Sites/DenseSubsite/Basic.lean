@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.LocallyFullyFaithful
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dense subsites
 
@@ -40,7 +43,7 @@ that factors through images of the functor for each object in `D`.
 
 ## References
 
-* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.2.
+* {cite "Elephant"}[Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.2.
 * https://ncatlab.org/nlab/show/dense+sub-site
 * https://ncatlab.org/nlab/show/comparison+lemma
 -/

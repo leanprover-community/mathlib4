@@ -10,6 +10,9 @@ public import Mathlib.Order.Irreducible
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Sets.Closeds
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hull-Kernel Topology
 
@@ -44,8 +47,9 @@ primitive spectrum of the lattice of M-ideals of a Banach space.
 
 ## References
 
-* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
-* [Henriksen et al, _Joincompact spaces, continuous lattices and C⋆-algebras_][henriksen_et_al1997]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
+* {cite "henriksen_et_al1997"}[Henriksen et al, _Joincompact spaces, continuous lattices and
+  C⋆-algebras_]
 
 ## Tags
 

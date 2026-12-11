@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # ZeroDivisors in a MvPowerSeries ring
 
 * `mem_nonZeroDivisors_of_constantCoeff` proves that
@@ -31,7 +34,7 @@ If `R` has `NoZeroDivisors`, then so does `MvPowerSeries σ R`.
 
 The analogue of `Polynomial.notMem_nonZeroDivisors_iff`
 (McCoy theorem) holds for power series over a Noetherian ring,
-but not in general. See [Fields1971]
+but not in general. See {cite "Fields1971"}[Fields1971]
 -/
 
 public section

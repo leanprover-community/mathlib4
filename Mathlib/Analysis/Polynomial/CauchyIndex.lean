@@ -11,6 +11,9 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.Analysis.Polynomial.Order
 import Mathlib.Basic.Sign.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Cauchy index of a rational function
 
@@ -44,9 +47,9 @@ The jump is defined algebraically, through the reduced representation `f = f.num
 `rootMultiplicity x f.denom` is odd, and only poles of odd order make `f` change sign. At such a
 pole the direction of the jump is the sign of `f.num * f.denom` (which is equal to the sign of `f`)
 immediately to the right of `x`, that is `signRight x (f.num * f.denom)`. For an arbitrary
-representation `f = q / p`, `RatFunc.jump_div` recovers the formula of [li2014]: the jump is
-`signRight x (p * q)` when `rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated
-subtraction), and `0` otherwise.
+representation `f = q / p`, `RatFunc.jump_div` recovers the formula of {cite "li2014"}[li2014]: the
+jump is `signRight x (p * q)` when `rootMultiplicity x p - rootMultiplicity x q` is odd (with
+truncated subtraction), and `0` otherwise.
 
 Most results hold over any linearly ordered field. Those computing a Cauchy index from the signs
 of a polynomial at the endpoints of the interval rely on the intermediate value theorem for
@@ -57,8 +60,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_][basu2006]
-* [W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs][li2014]
+* {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs]
 -/
 
 open Polynomial Set SignType

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Walks
 
@@ -19,7 +22,7 @@ homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph
-counterparts in [Chou1994].
+counterparts in {cite "Chou1994"}[Chou1994].
 
 ## Main definitions
 
