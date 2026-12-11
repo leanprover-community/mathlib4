@@ -20,8 +20,8 @@ In this file we define the cycle type of a permutation.
 
 ## Main definitions
 
-- `Equiv.Perm.cycleType σ` where `σ` is a permutation of a `Fintype`
-- `Equiv.Perm.partition σ` where `σ` is a permutation of a `Fintype`
+* `Equiv.Perm.cycleType σ` where `σ` is a permutation of a `Fintype`
+* `Equiv.Perm.partition σ` where `σ` is a permutation of a `Fintype`
 
 ## Main results
 

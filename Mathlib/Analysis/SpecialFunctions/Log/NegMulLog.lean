@@ -14,8 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 The purpose of this file is to record basic analytic properties of
 
-- `x ↦ x * log x`, called `mul_log` in theorem statements
-- `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
+* `x ↦ x * log x`, called `mul_log` in theorem statements
+* `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
 
 ## Main definitions
 

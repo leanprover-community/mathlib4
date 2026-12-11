@@ -20,9 +20,7 @@ This file defines the altitudes of a simplex and their feet.
 
 * `altitude` is the line that passes through a vertex of a simplex and
   is orthogonal to the opposite face.
-
 * `altitudeFoot` is the orthogonal projection of a vertex of a simplex onto the opposite face.
-
 * `height` is the distance between a vertex of a simplex and its `altitudeFoot`.
 
 ## References
@@ -337,7 +335,8 @@ variable [Nat.AtLeastTwo n]
 The inner product of two distinct altitudes has absolute value strictly less than the product of
 their lengths.
 
-Equivalently, neither vector is a multiple of the other; the angle between them is not 0 or π. -/
+Equivalently, neither vector is a multiple of the other; the angle between them is not 0 or π.
+-/
 lemma abs_inner_vsub_altitudeFoot_lt_mul {i j : Fin (n + 1)} (hij : i ≠ j) :
     |⟪s.points i -ᵥ s.altitudeFoot i, s.points j -ᵥ s.altitudeFoot j⟫|
       < s.height i * s.height j := by

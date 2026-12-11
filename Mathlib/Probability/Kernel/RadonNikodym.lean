@@ -82,11 +82,13 @@ variable {α γ : Type*} {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} {
   [hαγ : MeasurableSpace.CountableOrCountablyGenerated α γ]
 
 open scoped Classical in
-/-- Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
+/--
+Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
 `ProbabilityTheory.Kernel.singularPart`.
 
 This has the properties we want for a Radon-Nikodym derivative only if `κ ≪ ν`. The definition of
-`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`. -/
+`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`.
+-/
 noncomputable
 def rnDerivAux (κ η : Kernel α γ) (a : α) (x : γ) : ℝ :=
   if hα : Countable α then ((κ a).rnDeriv (η a) x).toReal

@@ -60,7 +60,8 @@ attribute [local instance] Ideal.Quotient.field
 
 section DecEq
 
-/-- The ramification index of `P` over `p` is the largest exponent `n` such that
+/--
+The ramification index of `P` over `p` is the largest exponent `n` such that
 `p` is contained in `P^n`.
 
 In particular, if `p` is not contained in `P^n`, then the ramification index is 0.

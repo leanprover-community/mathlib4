@@ -194,7 +194,8 @@ bi-infinite sequences of `0`s and `1`s whose entries on positions `0` and `1`
 respectively are `1` and `0`.
 
 When `A` has the discrete topology, cylinder sets form a basis of clopen sets
-for the product topology on `G → A`. -/
+for the product topology on `G → A`.
+-/
 def cylinder (U : Finset G) (x : G → A) : Set (G → A) :=
   { y | ∀ i ∈ U, y i = x i }
 
@@ -288,7 +289,8 @@ Intuitively, a pattern is a "partial configuration" specifying finitely many val
 a configuration in `G → A` (the rest being `default`).
 Patterns are the basic building blocks used to define subshifts via forbidden configurations.
 Note that each pattern corresponds to a cylinder, which is the set of configurations
-which agree with this pattern on its support. -/
+which agree with this pattern on its support.
+-/
 structure Pattern (A : Type*) (G : Type*) [Inhabited A] where
   /-- The full configuration in the full shift `A^G`. -/
   config : G → A
@@ -301,7 +303,8 @@ section Forbidden
 
 variable {A G : Type*} [Inhabited A] [Monoid G]
 
-/-- `p.mulOccursInAt x g` means that the finite pattern
+/--
+`p.mulOccursInAt x g` means that the finite pattern
 `p` appears in the configuration `x`
 at position `g`.
 
@@ -310,9 +313,11 @@ at `g * h` coincides with the value of `p.config` at `h`.
 
 Intuitively, if you shift the configuration `x` by `g` (using `mulShift g`),
 then on the support of `p` you exactly recover the pattern `p`. This is the basic
-notion of "pattern occurrence" used to define subshifts via forbidden patterns. -/
+notion of "pattern occurrence" used to define subshifts via forbidden patterns.
+-/
 @[to_additive Pattern.occursInAt
-/-- `p.occursInAt x g` means that the finite pattern `p` appears in the configuration `x`
+/--
+`p.occursInAt x g` means that the finite pattern `p` appears in the configuration `x`
 at position `g`.
 
 Formally: for every position `h` in the support of `p`, the value of the configuration
@@ -621,10 +626,12 @@ lemma finite_setOfPred_pattern_support_eq
 @[deprecated (since := "2026-07-09")]
 alias finite_setOf_pattern_support_eq := finite_setOfPred_pattern_support_eq
 
-/-- The language of a set of configurations `X` on a finite shape `U`.
+/--
+The language of a set of configurations `X` on a finite shape `U`.
 
 This is the set of all finite patterns obtained by restricting some configuration
-`x ∈ X` to `U`. -/
+`x ∈ X` to `U`.
+-/
 def LanguageOn (X : Set (G → A)) (U : Finset G) : Set (Pattern A G) :=
   { p | ∃ x ∈ X, Pattern.fromConfig x U = p }
 
