@@ -185,66 +185,38 @@ lemma sub {f g : 𝕜 → E} (hf : MeromorphicAt f x) (hg : MeromorphicAt g x) :
 If `f` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `g` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_add_iff_meromorphicAt₁]
 lemma meromorphicAt_add_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
     MeromorphicAt (f + g) x ↔ MeromorphicAt g x :=
   ⟨fun h ↦ by simpa using h.sub hf, fun _ ↦ by fun_prop⟩
 
 /--
-If `f` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `g` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_add_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
-    MeromorphicAt (fun z ↦ f z + g z) x ↔ MeromorphicAt g x :=
-  meromorphicAt_add_iff_meromorphicAt₁ hf
-
-/--
 If `g` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `f` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_add_iff_meromorphicAt₂]
 lemma meromorphicAt_add_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
     MeromorphicAt (f + g) x ↔ MeromorphicAt f x := by
   rw [add_comm]
   exact meromorphicAt_add_iff_meromorphicAt₁ hg
 
 /--
-If `g` is meromorphic at `x`, then `f + g` is meromorphic at `x` if and only if `f` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_add_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
-    MeromorphicAt (fun z ↦ f z + g z) x ↔ MeromorphicAt f x :=
-  meromorphicAt_add_iff_meromorphicAt₂ hg
-
-/--
 If `f` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `g` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_sub_iff_meromorphicAt₁]
 lemma meromorphicAt_sub_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
     MeromorphicAt (f - g) x ↔ MeromorphicAt g x :=
   ⟨fun h ↦ by simpa using h.sub hf, fun _ ↦ by fun_prop⟩
 
 /--
-If `f` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `g` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_sub_iff_meromorphicAt₁ {f g : 𝕜 → E} (hf : MeromorphicAt f x) :
-    MeromorphicAt (fun z ↦ f z - g z) x ↔ MeromorphicAt g x :=
-  meromorphicAt_sub_iff_meromorphicAt₁ hf
-
-/--
 If `g` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `f` is meromorphic
 at `x`.
 -/
+@[to_fun meromorphicAt_fun_sub_iff_meromorphicAt₂]
 lemma meromorphicAt_sub_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
     MeromorphicAt (f - g) x ↔ MeromorphicAt f x :=
   ⟨fun h ↦ by simpa using h.add hg, fun _ ↦ by fun_prop⟩
-
-/--
-If `g` is meromorphic at `x`, then `f - g` is meromorphic at `x` if and only if `f` is meromorphic
-at `x`.
--/
-lemma meromorphicAt_fun_sub_iff_meromorphicAt₂ {f g : 𝕜 → E} (hg : MeromorphicAt g x) :
-    MeromorphicAt (fun z ↦ f z - g z) x ↔ MeromorphicAt f x :=
-  meromorphicAt_sub_iff_meromorphicAt₂ hg
 
 /-- With our definitions, `MeromorphicAt f x` depends only on the values of `f` on a punctured
 neighbourhood of `x` (not on `f x`) -/
@@ -906,25 +878,17 @@ Meromorphic functions are measurable.
     (by simp [-mem_compl_iff]) h₃.domRestrict.measurable (measurable_of_countable _)
 
 /-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_comp_add_const_iff_meromorphic {c : 𝕜} :
+@[to_fun (attr := simp) meromorphic_fun_comp_add_const_iff_meromorphic]
+theorem meromorphic_comp_add_const_iff_meromorphic {c : 𝕜} :
     Meromorphic (f ∘ (· + c)) ↔ Meromorphic f := by
   rw [Meromorphic, Meromorphic, (Equiv.subRight c).surjective.forall]
   simp [meromorphicAt_comp_add_const_iff_meromorphicAt]
 
 /-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_fun_comp_add_const_iff_meromorphic {c : 𝕜} :
-    Meromorphic (fun z ↦ f (z + c)) ↔ Meromorphic f :=
-  meromorphic_comp_add_const_iff_meromorphic
-
-/-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_comp_sub_const_iff_meromorphic {c : 𝕜} :
+@[to_fun (attr := simp) meromorphic_fun_comp_sub_const_iff_meromorphic]
+theorem meromorphic_comp_sub_const_iff_meromorphic {c : 𝕜} :
     Meromorphic (f ∘ (· - c)) ↔ Meromorphic f := by
   nth_rw 2 [← meromorphic_comp_add_const_iff_meromorphic (c := -c)]
   simp_rw [sub_eq_add_neg]
-
-/-- `Meromorphic` is invariant under translation. -/
-@[simp] theorem meromorphic_fun_comp_sub_const_iff_meromorphic {c : 𝕜} :
-    Meromorphic (fun z ↦ f (z - c)) ↔ Meromorphic f :=
-  meromorphic_comp_sub_const_iff_meromorphic
 
 end Meromorphic
