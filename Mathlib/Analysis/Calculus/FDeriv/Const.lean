@@ -214,7 +214,7 @@ theorem fderivWithin_ofNat (n : ℕ) [OfNat F n] : fderivWithin 𝕜 (ofNat(n) :
 theorem fderiv_const_apply (c : F) : fderiv 𝕜 (fun _ => c) x = 0 := by
   rw [← fderivWithin_univ, fderivWithin_const_apply]
 
-@[to_fun (attr := simp)]
+@[to_fun (attr := simp) fderiv_fun_const]
 theorem fderiv_const (c : F) : fderiv 𝕜 (Function.const E c) = 0 := by
   rw [← fderivWithin_univ, fderivWithin_const]
 
