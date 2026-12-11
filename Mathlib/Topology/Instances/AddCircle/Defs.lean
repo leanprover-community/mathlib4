@@ -585,7 +585,7 @@ theorem coe_equivIco_mk_apply (x : 𝕜) :
   toIcoMod_eq_fract_mul _ x
 
 @[deprecated "use the `IsDivisibleBy` instance, which can be inferred automatically" +typeChanged
-(since := "2026-11-13")]
+(since := "2026-12-11")]
 instance : DivisibleBy (AddCircle p) ℤ where
   div x n := (↑((n : 𝕜)⁻¹ * (equivIco p 0 x : 𝕜)) : AddCircle p)
   div_zero x := by simp

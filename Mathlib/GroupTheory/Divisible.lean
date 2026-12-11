@@ -69,14 +69,14 @@ Here we adopt a constructive approach where we ask an explicit `div : A → α �
 * `div a 0 = 0` for all `a ∈ A`
 * `n • div a n = a` for all `n ≠ 0 ∈ α` and `a ∈ A`.
 -/
-@[deprecated IsDivisibleBy +typeChanged (since := "2026-11-13")]
+@[deprecated IsDivisibleBy +typeChanged (since := "2026-12-11")]
 class DivisibleBy where
   /-- The division function -/
   div : A → α → A
   div_zero : ∀ a, div a 0 = 0
   div_cancel : ∀ {n : α} (a : A), n ≠ 0 → n • div a n = a
 
-attribute [deprecated IsDivisibleBy +typeChanged (since := "2026-11-13")]
+attribute [deprecated IsDivisibleBy +typeChanged (since := "2026-12-11")]
   DivisibleBy.div DivisibleBy.div_zero DivisibleBy.div_cancel
 
 end AddMonoid
@@ -98,14 +98,14 @@ Here we adopt a constructive approach where we ask an explicit `root : A → α 
 * `root a 0 = 1` for all `a ∈ A`
 * `(root a n)ⁿ = a` for all `n ≠ 0 ∈ α` and `a ∈ A`.
 -/
-@[to_additive existing, deprecated IsRootableBy +typeChanged (since := "2026-11-13")]
+@[to_additive existing, deprecated IsRootableBy +typeChanged (since := "2026-12-11")]
 class RootableBy where
   /-- The root function -/
   root : A → α → A
   root_zero : ∀ a, root a 0 = 1
   root_cancel : ∀ {n : α} (a : A), n ≠ 0 → root a n ^ n = a
 
-attribute [deprecated IsRootableBy +typeChanged (since := "2026-11-13")]
+attribute [deprecated IsRootableBy +typeChanged (since := "2026-12-11")]
   RootableBy.root RootableBy.root_zero RootableBy.root_cancel
 
 @[to_additive IsDivisibleBy.surjective_smul]
@@ -114,7 +114,7 @@ theorem IsRootableBy.surjective_pow [IsRootableBy A α] {n : α} (hn : n ≠ 0) 
   IsRootableBy.exists_root x hn
 
 set_option linter.deprecated false in
-@[to_additive (attr := deprecated IsRootableBy.surjective_pow +typeChanged (since := "2026-11-13"))
+@[to_additive (attr := deprecated IsRootableBy.surjective_pow +typeChanged (since := "2026-12-11"))
 DivisibleBy.surjective_smul]
 theorem RootableBy.surjective_pow [RootableBy A α] {n : α} (hn : n ≠ 0) :
     Function.Surjective fun a : A => a ^ n := fun x =>
@@ -131,7 +131,7 @@ A `Monoid A` is `α`-rootable iff the `pow _ n` function is surjective, i.e. the
 implies the textbook approach.
 -/
 @[to_additive (attr := instance_reducible,
-deprecated isRootableBy_iff_pow_surjective +typeChanged (since := "2026-11-13"))
+deprecated isRootableBy_iff_pow_surjective +typeChanged (since := "2026-12-11"))
 divisibleByOfSMulRightSurj
   /-- An `AddMonoid A` is `α`-divisible iff `n • _` is a surjective function, i.e. the
   constructive version implies the textbook approach. -/]
@@ -163,7 +163,7 @@ variable {ι β : Type*} (B : ι → Type*) [∀ i : ι, Pow (B i) β]
 variable [Zero β] [∀ i : ι, Monoid (B i)]
 
 set_option linter.deprecated false in
-@[to_additive (attr := deprecated Pi.isRootableBy +typeChanged (since := "2026-11-13"))]
+@[to_additive (attr := deprecated Pi.isRootableBy +typeChanged (since := "2026-12-11"))]
 instance Pi.rootableBy [∀ i, RootableBy (B i) β] : RootableBy (∀ i, B i) β where
   root x n i := RootableBy.root (x i) n
   root_zero _x := funext fun _i => RootableBy.root_zero _
@@ -191,7 +191,7 @@ variable {β B B' : Type*} [Pow B β] [Pow B' β]
 variable [Zero β] [Monoid B] [Monoid B']
 
 set_option linter.deprecated false in
-@[to_additive (attr := deprecated Prod.isRootableBy +typeChanged (since := "2026-11-13"))]
+@[to_additive (attr := deprecated Prod.isRootableBy +typeChanged (since := "2026-12-11"))]
 instance Prod.rootableBy [RootableBy B β] [RootableBy B' β] : RootableBy (B × B') β where
   root p n := (RootableBy.root p.1 n, RootableBy.root p.2 n)
   root_zero _p := Prod.ext (RootableBy.root_zero _) (RootableBy.root_zero _)
@@ -212,7 +212,7 @@ end ULift
 section ULift
 
 set_option linter.deprecated false in
-@[to_additive (attr := deprecated ULift.isRootableBy +typeChanged (since := "2026-11-13"))]
+@[to_additive (attr := deprecated ULift.isRootableBy +typeChanged (since := "2026-12-11"))]
 instance ULift.instRootableBy [RootableBy A α] : RootableBy (ULift A) α where
   root x a := ULift.up <| RootableBy.root x.down a
   root_zero x := ULift.ext <| RootableBy.root_zero x.down
@@ -244,7 +244,7 @@ open Int in
 /-- A group is `ℤ`-rootable if it is `ℕ`-rootable.
 -/
 @[to_additive (attr := instance_reducible,
-deprecated isRootableBy_int_iff_isRootableBy_nat +typeChanged (since := "2026-11-13"))
+deprecated isRootableBy_int_iff_isRootableBy_nat +typeChanged (since := "2026-12-11"))
   /-- An additive group is `ℤ`-divisible if it is `ℕ`-divisible. -/]
 def rootableByIntOfRootableByNat [RootableBy A ℕ] : RootableBy A ℤ where
   root a z :=
@@ -262,7 +262,7 @@ set_option linter.deprecated false in
 /-- A group is `ℕ`-rootable if it is `ℤ`-rootable
 -/
 @[to_additive (attr := instance_reducible,
-deprecated isRootableBy_int_iff_isRootableBy_nat +typeChanged (since := "2026-11-13"))
+deprecated isRootableBy_int_iff_isRootableBy_nat +typeChanged (since := "2026-12-11"))
   /-- An additive group is `ℕ`-divisible if it `ℤ`-divisible. -/]
 def rootableByNatOfRootableByInt [RootableBy A ℤ] : RootableBy A ℕ where
   root a n := RootableBy.root a (n : ℤ)
@@ -285,7 +285,7 @@ theorem smul_top_eq_top_of_isDivisibleBy [IsDivisibleBy A ℕ] {n : ℤ} (hn : n
     n • (⊤ : AddSubgroup A) = ⊤ :=
   AddSubgroup.map_top_of_surjective _ (IsDivisibleBy.exists_div · hn)
 
-@[deprecated smul_top_eq_top_of_isDivisibleBy +typeChanged (since := "2026-11-13")]
+@[deprecated smul_top_eq_top_of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 theorem smul_top_eq_top_of_divisibleBy_int [DivisibleBy A ℤ] {n : ℤ} (hn : n ≠ 0) :
     n • (⊤ : AddSubgroup A) = ⊤ :=
   AddSubgroup.map_top_of_surjective _ fun a => ⟨DivisibleBy.div a n, DivisibleBy.div_cancel _ hn⟩
@@ -303,7 +303,7 @@ theorem isDivisibleBy_of_zsmul_top_eq (H : ∀ {n : ℤ}, n ≠ 0 → n • (⊤
 /-- If for all `n ≠ 0 ∈ ℤ`, `n • A = A`, then `A` is divisible.
 -/
 @[instance_reducible,
-deprecated isDivisibleBy_of_zsmul_top_eq +typeChanged (since := "2026-11-13")]
+deprecated isDivisibleBy_of_zsmul_top_eq +typeChanged (since := "2026-12-11")]
 noncomputable def divisibleByIntOfSMulTopEqTop
     (H : ∀ {n : ℤ} (_hn : n ≠ 0), n • (⊤ : AddSubgroup A) = ⊤) : DivisibleBy A ℤ where
   div a n :=
@@ -354,7 +354,7 @@ set_option linter.deprecated false in
 If `f : A → B` is a surjective homomorphism and `A` is `α`-rootable, then `B` is also `α`-rootable.
 -/
 @[to_additive (attr := instance_reducible,
-deprecated Function.Surjective.isRootableBy +typeChanged (since := "2026-11-13"))
+deprecated Function.Surjective.isRootableBy +typeChanged (since := "2026-12-11"))
       /-- If `f : A → B` is a surjective homomorphism and `A` is `α`-divisible, then `B` is also
       `α`-divisible. -/]
 noncomputable def Function.Surjective.rootableBy [RootableBy A α] (hf : Function.Surjective f)
@@ -377,7 +377,7 @@ instance QuotientGroup.isRootableBy [IsRootableBy A ℕ] : IsRootableBy (A ⧸ B
 
 set_option linter.deprecated false in
 /-- Any quotient group of a rootable group is rootable. -/
-@[to_additive (attr := deprecated QuotientGroup.isRootableBy +typeChanged (since := "2026-11-13"))
+@[to_additive (attr := deprecated QuotientGroup.isRootableBy +typeChanged (since := "2026-12-11"))
 /-- Any quotient group of a divisible group is divisible -/]
 noncomputable instance QuotientGroup.rootableBy [RootableBy A ℕ] : RootableBy (A ⧸ B) ℕ :=
   QuotientGroup.mk_surjective.rootableBy _ fun _ _ => rfl

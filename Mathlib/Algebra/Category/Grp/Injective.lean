@@ -44,7 +44,7 @@ theorem Module.Baer.of_isDivisibleBy [IsDivisibleBy A ℕ] : Module.Baer ℤ A :
   rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
   rw [map_zsmul, LinearMap.toSpanSingleton_apply, hd, ← map_zsmul g, SetLike.mk_smul_mk]
 
-@[deprecated Module.Baer.of_isDivisibleBy +typeChanged (since := "2026-11-13")]
+@[deprecated Module.Baer.of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 theorem Module.Baer.of_divisible [DivisibleBy A ℤ] : Module.Baer ℤ A := fun I g ↦ by
   rcases IsPrincipalIdealRing.principal I with ⟨m, rfl⟩
   obtain rfl | h0 := eq_or_ne m 0
@@ -69,7 +69,7 @@ instance injective_of_isDivisibleBy [IsDivisibleBy A ℕ] :
   (injective_as_module_iff A).mp <|
     Module.injective_object_of_injective_module (inj := (Module.Baer.of_isDivisibleBy A).injective)
 
-@[deprecated injective_of_isDivisibleBy +typeChanged (since := "2026-11-13")]
+@[deprecated injective_of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 instance injective_of_divisible [DivisibleBy A ℤ] :
     Injective (C := AddCommGrpCat) ↧A :=
   (injective_as_module_iff A).mp <|
