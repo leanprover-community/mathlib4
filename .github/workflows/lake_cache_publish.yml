@@ -555,16 +555,16 @@ jobs:
               --scope="$sha" --staging-dir="$staging/artifacts")
           done < <(jq -r '.[]' <<< "$BACKFILL_COMMITS")
 
+  # Backfill does not delay or trigger the main publishing alert.
   report_failure:
     name: Report failure
-    needs: [stage, publish, stage_backfill, publish_backfill]
+    needs: [stage, publish]
     if: failure() && github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     permissions:
       actions: read
     steps:
-      # The message lists every job of the run with its result. Without the
-      # list, the message has only the link to the run.
+      # Include only the main staging and publishing results.
       - name: List the jobs
         id: jobs
         continue-on-error: true
@@ -574,7 +574,7 @@ jobs:
           set -euo pipefail
           list="$(gh api --paginate \
             "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs" \
-            --jq '.jobs[] | select(.name != "Report failure")
+            --jq '.jobs[] | select(.name == "Stage Lake cache" or .name == "Publish Lake cache")
               | "- \({"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}[.conclusion] // "❔") [\(.name)](\(.html_url))"')"
           {
             echo 'list<<EOF'
