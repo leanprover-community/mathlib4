@@ -17,6 +17,7 @@ This file develops key properties of upper and lower semicontinuous functions.
 
 We have some equivalent definitions of lower- and upper-semicontinuity (under certain
 restrictions on the order on the codomain):
+
 * `lowerSemicontinuous_iff_isOpen_preimage` in a linear order;
 * `lowerSemicontinuous_iff_isClosed_preimage` in a linear order;
 * `lowerSemicontinuousAt_iff_le_liminf` in a complete linear order;
@@ -40,7 +41,7 @@ Similar results are stated and proved for upper semicontinuity.
 We also prove that a function is continuous if and only if it is both lower and upper
 semicontinuous.
 
-## Implementation details
+## Implementation notes
 
 All the nontrivial results for upper semicontinuous functions are deduced from the corresponding
 ones for lower semicontinuous functions using `OrderDual`.
@@ -50,9 +51,10 @@ ones for lower semicontinuous functions using `OrderDual`.
 * <https://en.wikipedia.org/wiki/Closed_convex_function>
 * <https://en.wikipedia.org/wiki/Semi-continuity>
 
+In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : α → β → Prop`:
 
-+ lower and upper semicontinuity correspond to `r := (f · > ·)` and `r := (f · < ·)`;
-+ lower and upper hemicontinuity correspond to `r := (fun x s ↦ IsOpen s ∧ ((f x) ∩ s).Nonempty)`
+* lower and upper semicontinuity correspond to `r := (f · > ·)` and `r := (f · < ·)`;
+* lower and upper hemicontinuity correspond to `r := (fun x s ↦ IsOpen s ∧ ((f x) ∩ s).Nonempty)`
   and `r := (fun x s ↦ s ∈ 𝓝ˢ (f x))`, respectively.
 -/
 
@@ -64,16 +66,17 @@ open scoped Topology
 
 open Set Function Filter
 
-variable {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace γ] {f : α → β} {s t : Set α}
-  {x : α} {y z : β}
+variable {α β γ δ : Type*} [TopologicalSpace α] {f : α → β} {s t : Set α} {x : α} {y z : β}
 
-/-! ### lower bounds -/
+/-! ### lower and upper bounds -/
 
 section
 
 variable [LinearOrder β]
 
 /-- A lower semicontinuous function attains its lower bound on a nonempty compact set. -/
+@[to_dual
+/-- An upper semicontinuous function attains its upper bound on a nonempty compact set. -/]
 theorem LowerSemicontinuousOn.exists_isMinOn {s : Set α} (ne_s : s.Nonempty)
     (hs : IsCompact s) (hf : LowerSemicontinuousOn f s) :
     ∃ a ∈ s, IsMinOn f s a := by
@@ -89,7 +92,7 @@ theorem LowerSemicontinuousOn.exists_isMinOn {s : Set α} (ne_s : s.Nonempty)
         principal_mono.mpr (inter_subset_inter_right _ (preimage_mono <| Iic_subset_Iic.mpr hxy)))
         (Std.Total.directed _)
     · intro x
-      have : (pure x : Filter α) ≤ φ (f x) := le_principal_iff.mpr ⟨x.2, le_refl (f x)⟩
+      have : (pure x : Filter α) ≤ φ (f x) := le_principal_iff.mpr ⟨x.property, le_refl (f x)⟩
       exact neBot_of_le this
   have hℱs : ℱ ≤ 𝓟 s :=
     iInf_le_of_le (Classical.choice inferInstance) (principal_mono.mpr inter_subset_left)
@@ -103,6 +106,7 @@ theorem LowerSemicontinuousOn.exists_isMinOn {s : Set α} (ne_s : s.Nonempty)
     (hℱ x hx).filter_mono (inf_le_right : 𝓝 a ⊓ ℱ ≤ ℱ)] using fun y h₁ h₂ ↦ not_le_of_gt h₁ h₂
 
 /-- A lower semicontinuous function is bounded below on a compact set. -/
+@[to_dual /-- An upper semicontinuous function is bounded above on a compact set. -/]
 theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set α} (hs : IsCompact s)
     (hf : LowerSemicontinuousOn f s) : BddBelow (f '' s) := by
   cases s.eq_empty_or_nonempty with
@@ -117,11 +121,11 @@ end
 
 /-! #### Indicators -/
 
-
 section
 
 variable [Zero β] [Preorder β]
 
+@[to_dual]
 theorem IsOpen.lowerSemicontinuous_indicator (hs : IsOpen s) (hy : 0 ≤ y) :
     LowerSemicontinuous (indicator s fun _x => y) := by
   intro x z hz
@@ -131,18 +135,22 @@ theorem IsOpen.lowerSemicontinuous_indicator (hs : IsOpen s) (hy : 0 ≤ y) :
   · refine Filter.Eventually.of_forall fun x' => ?_
     by_cases h' : x' ∈ s <;> simp [h', hz.trans_le hy, hz]
 
+@[to_dual]
 theorem IsOpen.lowerSemicontinuousOn_indicator (hs : IsOpen s) (hy : 0 ≤ y) :
     LowerSemicontinuousOn (indicator s fun _x => y) t :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousOn t
 
+@[to_dual]
 theorem IsOpen.lowerSemicontinuousAt_indicator (hs : IsOpen s) (hy : 0 ≤ y) :
     LowerSemicontinuousAt (indicator s fun _x => y) x :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousAt x
 
+@[to_dual]
 theorem IsOpen.lowerSemicontinuousWithinAt_indicator (hs : IsOpen s) (hy : 0 ≤ y) :
     LowerSemicontinuousWithinAt (indicator s fun _x => y) t x :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousWithinAt t x
 
+@[to_dual]
 theorem IsClosed.lowerSemicontinuous_indicator (hs : IsClosed s) (hy : y ≤ 0) :
     LowerSemicontinuous (indicator s fun _x => y) := by
   intro x z hz
@@ -152,14 +160,17 @@ theorem IsClosed.lowerSemicontinuous_indicator (hs : IsClosed s) (hy : y ≤ 0) 
   · filter_upwards [hs.isOpen_compl.mem_nhds h]
     simp +contextual [hz]
 
+@[to_dual]
 theorem IsClosed.lowerSemicontinuousOn_indicator (hs : IsClosed s) (hy : y ≤ 0) :
     LowerSemicontinuousOn (indicator s fun _x => y) t :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousOn t
 
+@[to_dual]
 theorem IsClosed.lowerSemicontinuousAt_indicator (hs : IsClosed s) (hy : y ≤ 0) :
     LowerSemicontinuousAt (indicator s fun _x => y) x :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousAt x
 
+@[to_dual]
 theorem IsClosed.lowerSemicontinuousWithinAt_indicator (hs : IsClosed s) (hy : y ≤ 0) :
     LowerSemicontinuousWithinAt (indicator s fun _x => y) t x :=
   (hs.lowerSemicontinuous_indicator hy).lowerSemicontinuousWithinAt t x
@@ -172,15 +183,18 @@ section
 
 variable [Preorder β]
 
+@[to_dual]
 theorem lowerSemicontinuous_iff_isOpen_preimage :
     LowerSemicontinuous f ↔ ∀ y, IsOpen (f ⁻¹' Ioi y) :=
   ⟨fun H y => isOpen_iff_mem_nhds.2 fun x hx => H x y hx, fun H _x y y_lt =>
     IsOpen.mem_nhds (H y) y_lt⟩
 
+@[to_dual]
 theorem LowerSemicontinuous.isOpen_preimage (hf : LowerSemicontinuous f) (y : β) :
     IsOpen (f ⁻¹' Ioi y) :=
   lowerSemicontinuous_iff_isOpen_preimage.1 hf y
 
+@[to_dual]
 theorem lowerSemicontinuousOn_iff_preimage_Ioi :
     LowerSemicontinuousOn f s ↔ ∀ b, ∃ u, IsOpen u ∧ s ∩ f ⁻¹' Set.Ioi b = s ∩ u := by
   simp only [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
@@ -198,6 +212,12 @@ for each `x : α`, there is a choice `M x : ι` such that the maximum value of
 evaluation at `x` is achieved by the function `f (M x)`, then the pointwise
 maximum of the family `f` is lower semicontinuous.
 In the statement we restrict to subsets `I : Set ι` and `s : Set α` for more generality. -/
+@[to_dual
+/-- Given a family of upper semicontinuous functions `f : ι → α → β` such that
+for each `x : α`, there is a choice `m x : ι` such that the minimum value of
+evaluation at `x` is achieved by the function `f (m x)`, then the pointwise
+maximum of the family `f` is upper semicontinuous.
+In the statement we restrict to subsets `I : Set ι` and `s : Set α` for more generality. -/]
 theorem lowerSemicontinuousOn_of_forall_isMaxOn_and_mem
     (hfy : ∀ i ∈ I, LowerSemicontinuousOn (f i) s)
     {M : α → ι}
@@ -210,34 +230,24 @@ theorem lowerSemicontinuousOn_of_forall_isMaxOn_and_mem
   intro z hz h
   exact lt_of_lt_of_le h (M_max z hz (M_mem x hx))
 
-/-- Given a family of upper semicontinuous functions `f : ι → α → β` such that
-for each `x : α`, there is a choice `m x : ι` such that the minimum value of
-evaluation at `x` is achieved by the function `f (m x)`, then the pointwise
-maximum of the family `f` is upper semicontinuous.
-In the statement we restrict to subsets `I : Set ι` and `s : Set α` for more generality. -/
-theorem upperSemicontinuousOn_of_forall_isMinOn_and_mem
-    (hfy : ∀ i ∈ I, UpperSemicontinuousOn (f i) s)
-    {m : α → ι}
-    (m_mem : ∀ x ∈ s, m x ∈ I)
-    (m_min : ∀ x ∈ s, IsMinOn (fun i ↦ f i x) I (m x)) :
-    UpperSemicontinuousOn (fun x ↦ f (m x) x) s :=
-  lowerSemicontinuousOn_of_forall_isMaxOn_and_mem (β := βᵒᵈ) hfy m_mem m_min
-
 end
 
 section
 
-variable {γ : Type*} [LinearOrder γ]
+variable [LinearOrder γ]
 
+@[to_dual]
 theorem lowerSemicontinuous_iff_isClosed_preimage {f : α → γ} :
     LowerSemicontinuous f ↔ ∀ y, IsClosed (f ⁻¹' Iic y) := by
   rw [lowerSemicontinuous_iff_isOpen_preimage]
   simp only [← isOpen_compl_iff, ← preimage_compl, compl_Iic]
 
+@[to_dual]
 theorem LowerSemicontinuous.isClosed_preimage {f : α → γ} (hf : LowerSemicontinuous f) (y : γ) :
     IsClosed (f ⁻¹' Iic y) :=
   lowerSemicontinuous_iff_isClosed_preimage.1 hf y
 
+@[to_dual]
 theorem lowerSemicontinuousOn_iff_preimage_Iic {f : α → γ} :
     LowerSemicontinuousOn f s ↔ ∀ b, ∃ v, IsClosed v ∧ s ∩ f ⁻¹' Set.Iic b = s ∩ v := by
   simp only [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
@@ -246,15 +256,19 @@ theorem lowerSemicontinuousOn_iff_preimage_Iic {f : α → γ} :
 
 variable [TopologicalSpace γ] [OrderTopology γ]
 
+@[to_dual]
 theorem ContinuousWithinAt.lowerSemicontinuousWithinAt {f : α → γ} (h : ContinuousWithinAt f s x) :
     LowerSemicontinuousWithinAt f s x := fun _y hy => h (Ioi_mem_nhds hy)
 
+@[to_dual]
 theorem ContinuousAt.lowerSemicontinuousAt {f : α → γ} (h : ContinuousAt f x) :
     LowerSemicontinuousAt f x := fun _y hy => h (Ioi_mem_nhds hy)
 
+@[to_dual]
 theorem ContinuousOn.lowerSemicontinuousOn {f : α → γ} (h : ContinuousOn f s) :
     LowerSemicontinuousOn f s := fun x hx => (h x hx).lowerSemicontinuousWithinAt
 
+@[to_dual]
 theorem Continuous.lowerSemicontinuous {f : α → γ} (h : Continuous f) : LowerSemicontinuous f :=
   fun _x => h.continuousAt.lowerSemicontinuousAt
 
@@ -264,8 +278,9 @@ end
 
 section
 
-variable {γ : Type*} [CompleteLinearOrder γ]
+variable [CompleteLinearOrder γ]
 
+@[to_dual upperSemicontinuousWithinAt_iff_limsup_le]
 theorem lowerSemicontinuousWithinAt_iff_le_liminf {f : α → γ} :
     LowerSemicontinuousWithinAt f s x ↔ f x ≤ liminf f (𝓝[s] x) := by
   constructor
@@ -277,34 +292,43 @@ theorem lowerSemicontinuousWithinAt_iff_le_liminf {f : α → γ} :
         le_of_not_gt fun h₃ => (h₁ _ h₃ _ h₂).false))
   exact fun hf y ylt => eventually_lt_of_lt_liminf (ylt.trans_le hf)
 
+@[to_dual limsup_le]
 alias ⟨LowerSemicontinuousWithinAt.le_liminf, _⟩ := lowerSemicontinuousWithinAt_iff_le_liminf
 
+@[to_dual upperSemicontinuousAt_iff_limsup_le]
 theorem lowerSemicontinuousAt_iff_le_liminf {f : α → γ} :
     LowerSemicontinuousAt f x ↔ f x ≤ liminf f (𝓝 x) := by
   rw [← lowerSemicontinuousWithinAt_univ_iff, lowerSemicontinuousWithinAt_iff_le_liminf,
     ← nhdsWithin_univ]
 
+@[to_dual limsup_le]
 alias ⟨LowerSemicontinuousAt.le_liminf, _⟩ := lowerSemicontinuousAt_iff_le_liminf
 
+@[to_dual upperSemicontinuous_iff_limsup_le]
 theorem lowerSemicontinuous_iff_le_liminf {f : α → γ} :
     LowerSemicontinuous f ↔ ∀ x, f x ≤ liminf f (𝓝 x) := by
   simp only [← lowerSemicontinuousAt_iff_le_liminf, lowerSemicontinuous_iff]
 
+@[to_dual limsup_le]
 alias ⟨LowerSemicontinuous.le_liminf, _⟩ := lowerSemicontinuous_iff_le_liminf
 
+@[to_dual upperSemicontinuousOn_iff_limsup_le]
 theorem lowerSemicontinuousOn_iff_le_liminf {f : α → γ} :
     LowerSemicontinuousOn f s ↔ ∀ x ∈ s, f x ≤ liminf f (𝓝[s] x) := by
   simp only [← lowerSemicontinuousWithinAt_iff_le_liminf, lowerSemicontinuousOn_iff]
 
+@[to_dual limsup_le]
 alias ⟨LowerSemicontinuousOn.le_liminf, _⟩ := lowerSemicontinuousOn_iff_le_liminf
 
 end
 
 section
 
-variable {γ : Type*} [LinearOrder γ]
+variable [LinearOrder γ]
 
 /-- The sublevel sets of a lower semicontinuous function on a compact set are compact. -/
+@[to_dual
+/-- The overlevel sets of an upper semicontinuous function on a compact set are compact. -/]
 theorem LowerSemicontinuousOn.isCompact_inter_preimage_Iic {f : α → γ}
     (hfs : LowerSemicontinuousOn f s) (ks : IsCompact s) (c : γ) :
     IsCompact (s ∩ f ⁻¹' Iic c) := by
@@ -315,6 +339,9 @@ theorem LowerSemicontinuousOn.isCompact_inter_preimage_Iic {f : α → γ}
 open scoped Set.Notation in
 /-- An intersection of sublevel sets of a lower semicontinuous function on a compact set is
 disjoint from the compact set if and only if a finite sub-intersection already is. -/
+@[to_dual disjoint_biInter_preimage_Ici_iff_exists_finset
+/-- An intersection of overlevel sets of an upper semicontinuous function on a compact set is
+disjoint from the compact set if and only if a finite sub-intersection already is. -/]
 theorem LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset
     {ι : Type*} {f : ι → α → γ}
     (ks : IsCompact s) {I : Set ι} {c : γ} (hfi : ∀ i ∈ I, LowerSemicontinuousOn (f i) s) :
@@ -332,8 +359,13 @@ theorem LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset
 alias LowerSemicontinuousOn.inter_biInter_preimage_Iic_eq_empty_iff_exists_finset :=
   LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset
 
+@[deprecated (since := "2026-08-17")]
+alias UpperSemicontinuousOn.inter_biInter_preimage_Ici_eq_empty_iff_exists_finset :=
+  UpperSemicontinuousOn.disjoint_biInter_preimage_Ici_iff_exists_finset
+
 variable [TopologicalSpace γ] [ClosedIciTopology γ]
 
+@[to_dual]
 theorem lowerSemicontinuousOn_iff_isClosed_epigraph {f : α → γ} {s : Set α} (hs : IsClosed s) :
     LowerSemicontinuousOn f s ↔ IsClosed {p : α × γ | p.1 ∈ s ∧ f p.1 ≤ p.2} := by
   simp_rw [lowerSemicontinuousOn_iff, lowerSemicontinuousWithinAt_iff,
@@ -350,11 +382,19 @@ theorem lowerSemicontinuousOn_iff_isClosed_epigraph {f : α → γ} {s : Set α}
   · intro hf x _ y hy
     exact ((Continuous.prodMk_left y).tendsto x).eventually (hf (x, y) (fun _ => hy))
 
+@[to_dual]
 theorem lowerSemicontinuous_iff_isClosed_epigraph {f : α → γ} :
     LowerSemicontinuous f ↔ IsClosed {p : α × γ | f p.1 ≤ p.2} := by
   simp [← lowerSemicontinuousOn_univ_iff, lowerSemicontinuousOn_iff_isClosed_epigraph]
 
+@[to_dual]
 alias ⟨LowerSemicontinuous.isClosed_epigraph, _⟩ := lowerSemicontinuous_iff_isClosed_epigraph
+
+@[deprecated (since := "2026-11-29")]
+alias upperSemicontinuous_iff_IsClosed_hypograph := upperSemicontinuous_iff_isClosed_hypograph
+
+@[deprecated (since := "2026-11-29")]
+alias UpperSemicontinuous.IsClosed_hypograph := UpperSemicontinuous.isClosed_hypograph
 
 end
 
@@ -363,9 +403,10 @@ end
 section
 
 variable [Preorder β]
-variable {γ : Type*} [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
-variable {δ : Type*} [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
+variable [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
+variable [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
 
+@[to_dual]
 theorem ContinuousAt.comp_lowerSemicontinuousWithinAt {g : γ → δ} {f : α → γ}
     (hg : ContinuousAt g (f x)) (hf : LowerSemicontinuousWithinAt f s x) (gmon : Monotone g) :
     LowerSemicontinuousWithinAt (g ∘ f) s x := by
@@ -379,33 +420,40 @@ theorem ContinuousAt.comp_lowerSemicontinuousWithinAt {g : γ → δ} {f : α �
       _ ≤ g (f a) := gmon (min_le_right _ _)
   · exact Filter.Eventually.of_forall fun a => hy.trans_le (gmon (h (f a)))
 
+@[to_dual]
 theorem ContinuousAt.comp_lowerSemicontinuousAt {g : γ → δ} {f : α → γ} (hg : ContinuousAt g (f x))
     (hf : LowerSemicontinuousAt f x) (gmon : Monotone g) : LowerSemicontinuousAt (g ∘ f) x := by
   simp only [← lowerSemicontinuousWithinAt_univ_iff] at hf ⊢
   exact hg.comp_lowerSemicontinuousWithinAt hf gmon
 
+@[to_dual]
 theorem Continuous.comp_lowerSemicontinuousOn {g : γ → δ} {f : α → γ} (hg : Continuous g)
     (hf : LowerSemicontinuousOn f s) (gmon : Monotone g) : LowerSemicontinuousOn (g ∘ f) s :=
   fun x hx => hg.continuousAt.comp_lowerSemicontinuousWithinAt (hf x hx) gmon
 
+@[to_dual]
 theorem Continuous.comp_lowerSemicontinuous {g : γ → δ} {f : α → γ} (hg : Continuous g)
     (hf : LowerSemicontinuous f) (gmon : Monotone g) : LowerSemicontinuous (g ∘ f) := fun x =>
   hg.continuousAt.comp_lowerSemicontinuousAt (hf x) gmon
 
+@[to_dual]
 theorem ContinuousAt.comp_lowerSemicontinuousWithinAt_antitone {g : γ → δ} {f : α → γ}
     (hg : ContinuousAt g (f x)) (hf : LowerSemicontinuousWithinAt f s x) (gmon : Antitone g) :
     UpperSemicontinuousWithinAt (g ∘ f) s x :=
   ContinuousAt.comp_lowerSemicontinuousWithinAt (δ := δᵒᵈ) hg hf gmon
 
+@[to_dual]
 theorem ContinuousAt.comp_lowerSemicontinuousAt_antitone {g : γ → δ} {f : α → γ}
     (hg : ContinuousAt g (f x)) (hf : LowerSemicontinuousAt f x) (gmon : Antitone g) :
     UpperSemicontinuousAt (g ∘ f) x :=
   ContinuousAt.comp_lowerSemicontinuousAt (δ := δᵒᵈ) hg hf gmon
 
+@[to_dual]
 theorem Continuous.comp_lowerSemicontinuousOn_antitone {g : γ → δ} {f : α → γ} (hg : Continuous g)
     (hf : LowerSemicontinuousOn f s) (gmon : Antitone g) : UpperSemicontinuousOn (g ∘ f) s :=
   fun x hx => hg.continuousAt.comp_lowerSemicontinuousWithinAt_antitone (hf x hx) gmon
 
+@[to_dual]
 theorem Continuous.comp_lowerSemicontinuous_antitone {g : γ → δ} {f : α → γ} (hg : Continuous g)
     (hf : LowerSemicontinuous f) (gmon : Antitone g) : UpperSemicontinuous (g ∘ f) := fun x =>
   hg.continuousAt.comp_lowerSemicontinuousAt_antitone (hf x) gmon
@@ -413,7 +461,6 @@ theorem Continuous.comp_lowerSemicontinuous_antitone {g : γ → δ} {f : α →
 end
 
 /-! #### Addition -/
-
 
 section
 
@@ -423,6 +470,10 @@ variable {ι : Type*} {γ : Type*} [AddCommMonoid γ] [LinearOrder γ] [IsOrdere
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with an
 explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
 the lemma uses `[ContinuousAdd]`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
+explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
+the lemma uses `[ContinuousAdd]`. -/]
 theorem LowerSemicontinuousWithinAt.add' {f g : α → γ} (hf : LowerSemicontinuousWithinAt f s x)
     (hg : LowerSemicontinuousWithinAt g s x)
     (hcont : ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
@@ -485,6 +536,10 @@ theorem LowerSemicontinuousWithinAt.add' {f g : α → γ} (hf : LowerSemicontin
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with an
 explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
 the lemma uses `[ContinuousAdd]`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
+explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
+the lemma uses `[ContinuousAdd]`. -/]
 theorem LowerSemicontinuousAt.add' {f g : α → γ} (hf : LowerSemicontinuousAt f x)
     (hg : LowerSemicontinuousAt g x)
     (hcont : ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
@@ -495,6 +550,10 @@ theorem LowerSemicontinuousAt.add' {f g : α → γ} (hf : LowerSemicontinuousAt
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with an
 explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
 the lemma uses `[ContinuousAdd]`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
+explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
+the lemma uses `[ContinuousAdd]`. -/]
 theorem LowerSemicontinuousOn.add' {f g : α → γ} (hf : LowerSemicontinuousOn f s)
     (hg : LowerSemicontinuousOn g s)
     (hcont : ∀ x ∈ s, ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
@@ -504,6 +563,10 @@ theorem LowerSemicontinuousOn.add' {f g : α → γ} (hf : LowerSemicontinuousOn
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with an
 explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
 the lemma uses `[ContinuousAdd]`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
+explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
+the lemma uses `[ContinuousAdd]`. -/]
 theorem LowerSemicontinuous.add' {f g : α → γ} (hf : LowerSemicontinuous f)
     (hg : LowerSemicontinuous g)
     (hcont : ∀ x, ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
@@ -515,6 +578,10 @@ variable [ContinuousAdd γ]
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with
 `[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
 addition, for application to `EReal`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
+`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
+addition, for application to `EReal`. -/]
 theorem LowerSemicontinuousWithinAt.add {f g : α → γ} (hf : LowerSemicontinuousWithinAt f s x)
     (hg : LowerSemicontinuousWithinAt g s x) :
     LowerSemicontinuousWithinAt (fun z => f z + g z) s x :=
@@ -523,6 +590,10 @@ theorem LowerSemicontinuousWithinAt.add {f g : α → γ} (hf : LowerSemicontinu
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with
 `[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
 addition, for application to `EReal`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
+`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
+addition, for application to `EReal`. -/]
 theorem LowerSemicontinuousAt.add {f g : α → γ} (hf : LowerSemicontinuousAt f x)
     (hg : LowerSemicontinuousAt g x) : LowerSemicontinuousAt (fun z => f z + g z) x :=
   hf.add' hg continuous_add.continuousAt
@@ -530,6 +601,10 @@ theorem LowerSemicontinuousAt.add {f g : α → γ} (hf : LowerSemicontinuousAt 
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with
 `[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
 addition, for application to `EReal`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
+`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
+addition, for application to `EReal`. -/]
 theorem LowerSemicontinuousOn.add {f g : α → γ} (hf : LowerSemicontinuousOn f s)
     (hg : LowerSemicontinuousOn g s) : LowerSemicontinuousOn (fun z => f z + g z) s :=
   hf.add' hg fun _x _hx => continuous_add.continuousAt
@@ -537,10 +612,15 @@ theorem LowerSemicontinuousOn.add {f g : α → γ} (hf : LowerSemicontinuousOn 
 /-- The sum of two lower semicontinuous functions is lower semicontinuous. Formulated with
 `[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
 addition, for application to `EReal`. -/
+@[to_dual
+/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
+`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
+addition, for application to `EReal`. -/]
 theorem LowerSemicontinuous.add {f g : α → γ} (hf : LowerSemicontinuous f)
     (hg : LowerSemicontinuous g) : LowerSemicontinuous fun z => f z + g z :=
   hf.add' hg fun _x => continuous_add.continuousAt
 
+@[to_dual]
 theorem lowerSemicontinuousWithinAt_sum {f : ι → α → γ} {a : Finset ι}
     (ha : ∀ i ∈ a, LowerSemicontinuousWithinAt (f i) s x) :
     LowerSemicontinuousWithinAt (fun z => ∑ i ∈ a, f i z) s x := by
@@ -553,20 +633,70 @@ theorem lowerSemicontinuousWithinAt_sum {f : ι → α → γ} {a : Finset ι}
         LowerSemicontinuousWithinAt.add (ha _ (Finset.mem_insert_self ..))
           (IH fun j ja => ha j (Finset.mem_insert_of_mem ja))
 
+@[to_dual]
 theorem lowerSemicontinuousAt_sum {f : ι → α → γ} {a : Finset ι}
     (ha : ∀ i ∈ a, LowerSemicontinuousAt (f i) x) :
     LowerSemicontinuousAt (fun z => ∑ i ∈ a, f i z) x := by
   simp_rw [← lowerSemicontinuousWithinAt_univ_iff] at *
   exact lowerSemicontinuousWithinAt_sum ha
 
+@[to_dual]
 theorem lowerSemicontinuousOn_sum {f : ι → α → γ} {a : Finset ι}
     (ha : ∀ i ∈ a, LowerSemicontinuousOn (f i) s) :
     LowerSemicontinuousOn (fun z => ∑ i ∈ a, f i z) s := fun x hx =>
   lowerSemicontinuousWithinAt_sum fun i hi => ha i hi x hx
 
+@[to_dual]
 theorem lowerSemicontinuous_sum {f : ι → α → γ} {a : Finset ι}
     (ha : ∀ i ∈ a, LowerSemicontinuous (f i)) : LowerSemicontinuous fun z => ∑ i ∈ a, f i z :=
   fun x => lowerSemicontinuousAt_sum fun i hi => ha i hi x
+
+end
+
+/-! #### Negation -/
+
+section
+
+variable [PartialOrder β] [CommGroup β] [IsOrderedMonoid β]
+
+@[to_dual (attr := to_additive (attr := simp))]
+theorem lowerSemicontinuousWithinAt_inv_iff :
+    LowerSemicontinuousWithinAt f⁻¹ s x ↔ UpperSemicontinuousWithinAt f s x := by
+  rw [lowerSemicontinuousWithinAt_iff, inv_surjective.forall, upperSemicontinuousWithinAt_iff]
+  simp
+
+@[to_dual (attr := to_additive)]
+alias ⟨_, UpperSemicontinuousWithinAt.inv⟩ := lowerSemicontinuousWithinAt_inv_iff
+
+@[to_dual (attr := to_additive (attr := simp))]
+theorem lowerSemicontinuousAt_inv_iff :
+    LowerSemicontinuousAt f⁻¹ x ↔ UpperSemicontinuousAt f x := by
+  simp [← lowerSemicontinuousWithinAt_univ_iff, ← upperSemicontinuousWithinAt_univ_iff]
+
+@[deprecated (since := "2026-10-13")]
+alias lowerSemicontinuouAt_inv_iff := lowerSemicontinuousAt_inv_iff
+
+@[deprecated (since := "2026-10-13")]
+alias lowerSemicontinuouAt_neg_iff := lowerSemicontinuousAt_neg_iff
+
+@[to_dual (attr := to_additive)]
+alias ⟨_, UpperSemicontinuousAt.inv⟩ := lowerSemicontinuousAt_inv_iff
+
+@[to_dual (attr := to_additive (attr := simp))]
+theorem lowerSemicontinuousOn_inv_iff :
+    LowerSemicontinuousOn f⁻¹ s ↔ UpperSemicontinuousOn f s := by
+  simp [lowerSemicontinuousOn_iff, upperSemicontinuousOn_iff]
+
+@[to_dual (attr := to_additive)]
+alias ⟨_, UpperSemicontinuousOn.inv⟩ := lowerSemicontinuousOn_inv_iff
+
+@[to_dual (attr := to_additive (attr := simp))]
+theorem lowerSemiContinuous_inv_iff :
+    LowerSemicontinuous f⁻¹ ↔ UpperSemicontinuous f := by
+  simp [← upperSemicontinuousOn_univ_iff, ← lowerSemicontinuousOn_univ_iff]
+
+@[to_dual (attr := to_additive)]
+alias ⟨_, UpperSemicontinuous.inv⟩ := lowerSemiContinuous_inv_iff
 
 end
 
@@ -574,9 +704,9 @@ end
 
 section
 
-variable {α : Type*} {β : Type*} [TopologicalSpace α] [LinearOrder β]
-  {f g : α → β} {s : Set α} {a : α}
+variable [LinearOrder β] {f g : α → β} {s : Set α} {a : α}
 
+@[to_dual]
 theorem LowerSemicontinuousWithinAt.sup
     (hf : LowerSemicontinuousWithinAt f s a) (hg : LowerSemicontinuousWithinAt g s a) :
     LowerSemicontinuousWithinAt (fun x ↦ f x ⊔ g x) s a := by
@@ -586,22 +716,26 @@ theorem LowerSemicontinuousWithinAt.sup
   · filter_upwards [hf b hb] with x using Or.intro_left _
   · filter_upwards [hg b hb] with x using Or.intro_right _
 
+@[to_dual]
 theorem LowerSemicontinuousAt.sup
     (hf : LowerSemicontinuousAt f a) (hg : LowerSemicontinuousAt g a) :
     LowerSemicontinuousAt (fun x ↦ f x ⊔ g x) a := by
   rw [← lowerSemicontinuousWithinAt_univ_iff] at *
   exact hf.sup hg
 
+@[to_dual]
 theorem LowerSemicontinuousOn.sup
     (hf : LowerSemicontinuousOn f s) (hg : LowerSemicontinuousOn g s) :
     LowerSemicontinuousOn (fun x ↦ f x ⊔ g x) s := fun a ha ↦
   LowerSemicontinuousWithinAt.sup (hf a ha) (hg a ha)
 
+@[to_dual]
 theorem LowerSemicontinuous.sup
     (hf : LowerSemicontinuous f) (hg : LowerSemicontinuous g) :
     LowerSemicontinuous fun x ↦ f x ⊔ g x := fun a ↦
   LowerSemicontinuousAt.sup (hf a) (hg a)
 
+@[to_dual]
 theorem LowerSemicontinuousWithinAt.inf
     (hf : LowerSemicontinuousWithinAt f s a) (hg : LowerSemicontinuousWithinAt g s a) :
     LowerSemicontinuousWithinAt (fun x ↦ f x ⊓ g x) s a := by
@@ -609,17 +743,20 @@ theorem LowerSemicontinuousWithinAt.inf
   simp only [lt_inf_iff] at hb ⊢
   exact Eventually.and (hf b hb.1) (hg b hb.2)
 
+@[to_dual]
 theorem LowerSemicontinuousAt.inf
     (hf : LowerSemicontinuousAt f a) (hg : LowerSemicontinuousAt g a) :
     LowerSemicontinuousAt (fun x ↦ f x ⊓ g x) a := by
   rw [← lowerSemicontinuousWithinAt_univ_iff] at *
   exact hf.inf hg
 
+@[to_dual]
 theorem LowerSemicontinuousOn.inf
     (hf : LowerSemicontinuousOn f s) (hg : LowerSemicontinuousOn g s) :
     LowerSemicontinuousOn (fun x ↦ f x ⊓ g x) s := fun a ha ↦
   LowerSemicontinuousWithinAt.inf (hf a ha) (hg a ha)
 
+@[to_dual]
 theorem LowerSemicontinuous.inf (hf : LowerSemicontinuous f)
     (hg : LowerSemicontinuous g) :
     LowerSemicontinuous fun x ↦ f x ⊓ g x := fun a ↦
@@ -631,6 +768,7 @@ section
 
 variable {ι : Sort*} {δ δ' : Type*} [CompleteLinearOrder δ] [ConditionallyCompleteLinearOrder δ']
 
+@[to_dual]
 theorem lowerSemicontinuousWithinAt_ciSup {f : ι → α → δ'}
     (bdd : ∀ᶠ y in 𝓝[s] x, BddAbove (range fun i => f i y))
     (h : ∀ i, LowerSemicontinuousWithinAt (f i) s x) :
@@ -641,16 +779,19 @@ theorem lowerSemicontinuousWithinAt_ciSup {f : ι → α → δ'}
     rcases exists_lt_of_lt_ciSup hy with ⟨i, hi⟩
     filter_upwards [h i y hi, bdd] with y hy hy' using hy.trans_le (le_ciSup hy' i)
 
+@[to_dual]
 theorem lowerSemicontinuousWithinAt_iSup {f : ι → α → δ}
     (h : ∀ i, LowerSemicontinuousWithinAt (f i) s x) :
     LowerSemicontinuousWithinAt (fun x' => ⨆ i, f i x') s x :=
   lowerSemicontinuousWithinAt_ciSup (by simp) h
 
+@[to_dual]
 theorem lowerSemicontinuousWithinAt_biSup {p : ι → Prop} {f : ∀ i, p i → α → δ}
     (h : ∀ i hi, LowerSemicontinuousWithinAt (f i hi) s x) :
     LowerSemicontinuousWithinAt (fun x' => ⨆ (i) (hi), f i hi x') s x :=
   lowerSemicontinuousWithinAt_iSup fun i => lowerSemicontinuousWithinAt_iSup fun hi => h i hi
 
+@[to_dual]
 theorem lowerSemicontinuousAt_ciSup {f : ι → α → δ'}
     (bdd : ∀ᶠ y in 𝓝 x, BddAbove (range fun i => f i y)) (h : ∀ i, LowerSemicontinuousAt (f i) x) :
     LowerSemicontinuousAt (fun x' => ⨆ i, f i x') x := by
@@ -658,37 +799,45 @@ theorem lowerSemicontinuousAt_ciSup {f : ι → α → δ'}
   rw [← nhdsWithin_univ] at bdd
   exact lowerSemicontinuousWithinAt_ciSup bdd h
 
+@[to_dual]
 theorem lowerSemicontinuousAt_iSup {f : ι → α → δ} (h : ∀ i, LowerSemicontinuousAt (f i) x) :
     LowerSemicontinuousAt (fun x' => ⨆ i, f i x') x :=
   lowerSemicontinuousAt_ciSup (by simp) h
 
+@[to_dual]
 theorem lowerSemicontinuousAt_biSup {p : ι → Prop} {f : ∀ i, p i → α → δ}
     (h : ∀ i hi, LowerSemicontinuousAt (f i hi) x) :
     LowerSemicontinuousAt (fun x' => ⨆ (i) (hi), f i hi x') x :=
   lowerSemicontinuousAt_iSup fun i => lowerSemicontinuousAt_iSup fun hi => h i hi
 
+@[to_dual]
 theorem lowerSemicontinuousOn_ciSup {f : ι → α → δ'}
     (bdd : ∀ x ∈ s, BddAbove (range fun i => f i x)) (h : ∀ i, LowerSemicontinuousOn (f i) s) :
     LowerSemicontinuousOn (fun x' => ⨆ i, f i x') s := fun x hx =>
   lowerSemicontinuousWithinAt_ciSup (eventually_nhdsWithin_of_forall bdd) fun i => h i x hx
 
+@[to_dual]
 theorem lowerSemicontinuousOn_iSup {f : ι → α → δ} (h : ∀ i, LowerSemicontinuousOn (f i) s) :
     LowerSemicontinuousOn (fun x' => ⨆ i, f i x') s :=
   lowerSemicontinuousOn_ciSup (by simp) h
 
+@[to_dual]
 theorem lowerSemicontinuousOn_biSup {p : ι → Prop} {f : ∀ i, p i → α → δ}
     (h : ∀ i hi, LowerSemicontinuousOn (f i hi) s) :
     LowerSemicontinuousOn (fun x' => ⨆ (i) (hi), f i hi x') s :=
   lowerSemicontinuousOn_iSup fun i => lowerSemicontinuousOn_iSup fun hi => h i hi
 
+@[to_dual]
 theorem lowerSemicontinuous_ciSup {f : ι → α → δ'} (bdd : ∀ x, BddAbove (range fun i => f i x))
     (h : ∀ i, LowerSemicontinuous (f i)) : LowerSemicontinuous fun x' => ⨆ i, f i x' := fun x =>
   lowerSemicontinuousAt_ciSup (Eventually.of_forall bdd) fun i => h i x
 
+@[to_dual]
 theorem lowerSemicontinuous_iSup {f : ι → α → δ} (h : ∀ i, LowerSemicontinuous (f i)) :
     LowerSemicontinuous fun x' => ⨆ i, f i x' :=
   lowerSemicontinuous_ciSup (by simp) h
 
+@[to_dual]
 theorem lowerSemicontinuous_biSup {p : ι → Prop} {f : ∀ i, p i → α → δ}
     (h : ∀ i hi, LowerSemicontinuous (f i hi)) :
     LowerSemicontinuous fun x' => ⨆ (i) (hi), f i hi x' :=
@@ -697,7 +846,6 @@ theorem lowerSemicontinuous_biSup {p : ι → Prop} {f : ∀ i, p i → α → �
 end
 
 /-! #### Infinite sums -/
-
 
 section
 
@@ -724,531 +872,9 @@ theorem lowerSemicontinuous_tsum {f : ι → α → ℝ≥0∞} (h : ∀ i, Lowe
 
 end
 
-/-!
-### Upper semicontinuous functions
--/
-
-/-! ### upper bounds -/
-
 section
 
-variable {α : Type*} [TopologicalSpace α] {β : Type*} [LinearOrder β] {f : α → β} {s : Set α}
-
-/-- An upper semicontinuous function attains its upper bound on a nonempty compact set. -/
-theorem UpperSemicontinuousOn.exists_isMaxOn {s : Set α} (ne_s : s.Nonempty)
-    (hs : IsCompact s) (hf : UpperSemicontinuousOn f s) :
-    ∃ a ∈ s, IsMaxOn f s a :=
-  LowerSemicontinuousOn.exists_isMinOn (β := βᵒᵈ) ne_s hs hf
-
-/-- An upper semicontinuous function is bounded above on a compact set. -/
-theorem UpperSemicontinuousOn.bddAbove_of_isCompact [Nonempty β] {s : Set α}
-    (hs : IsCompact s) (hf : UpperSemicontinuousOn f s) : BddAbove (f '' s) :=
-  LowerSemicontinuousOn.bddBelow_of_isCompact (β := βᵒᵈ) hs hf
-
-end
-
-/-! #### Indicators -/
-
-
-section
-
-variable [Zero β] [Preorder β]
-
-theorem IsOpen.upperSemicontinuous_indicator (hs : IsOpen s) (hy : y ≤ 0) :
-    UpperSemicontinuous (indicator s fun _x => y) :=
-  IsOpen.lowerSemicontinuous_indicator (β := βᵒᵈ) hs hy
-
-theorem IsOpen.upperSemicontinuousOn_indicator (hs : IsOpen s) (hy : y ≤ 0) :
-    UpperSemicontinuousOn (indicator s fun _x => y) t :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousOn t
-
-theorem IsOpen.upperSemicontinuousAt_indicator (hs : IsOpen s) (hy : y ≤ 0) :
-    UpperSemicontinuousAt (indicator s fun _x => y) x :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousAt x
-
-theorem IsOpen.upperSemicontinuousWithinAt_indicator (hs : IsOpen s) (hy : y ≤ 0) :
-    UpperSemicontinuousWithinAt (indicator s fun _x => y) t x :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousWithinAt t x
-
-theorem IsClosed.upperSemicontinuous_indicator (hs : IsClosed s) (hy : 0 ≤ y) :
-    UpperSemicontinuous (indicator s fun _x => y) :=
-  IsClosed.lowerSemicontinuous_indicator (β := βᵒᵈ) hs hy
-
-theorem IsClosed.upperSemicontinuousOn_indicator (hs : IsClosed s) (hy : 0 ≤ y) :
-    UpperSemicontinuousOn (indicator s fun _x => y) t :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousOn t
-
-theorem IsClosed.upperSemicontinuousAt_indicator (hs : IsClosed s) (hy : 0 ≤ y) :
-    UpperSemicontinuousAt (indicator s fun _x => y) x :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousAt x
-
-theorem IsClosed.upperSemicontinuousWithinAt_indicator (hs : IsClosed s) (hy : 0 ≤ y) :
-    UpperSemicontinuousWithinAt (indicator s fun _x => y) t x :=
-  (hs.upperSemicontinuous_indicator hy).upperSemicontinuousWithinAt t x
-
-end
-
-/-! #### Relationship with continuity -/
-
-section
-
-variable [Preorder β]
-
-theorem upperSemicontinuous_iff_isOpen_preimage :
-    UpperSemicontinuous f ↔ ∀ y, IsOpen (f ⁻¹' Iio y) :=
-  ⟨fun H y => isOpen_iff_mem_nhds.2 fun x hx => H x y hx, fun H _x y y_lt =>
-    IsOpen.mem_nhds (H y) y_lt⟩
-
-theorem UpperSemicontinuous.isOpen_preimage (hf : UpperSemicontinuous f) (y : β) :
-    IsOpen (f ⁻¹' Iio y) :=
-  upperSemicontinuous_iff_isOpen_preimage.1 hf y
-
-end
-section
-
-variable {γ : Type*} [LinearOrder γ]
-
-theorem upperSemicontinuous_iff_isClosed_preimage {f : α → γ} :
-    UpperSemicontinuous f ↔ ∀ y, IsClosed (f ⁻¹' Ici y) := by
-  rw [upperSemicontinuous_iff_isOpen_preimage]
-  simp only [← isOpen_compl_iff, ← preimage_compl, compl_Ici]
-
-theorem UpperSemicontinuous.isClosed_preimage {f : α → γ} (hf : UpperSemicontinuous f) (y : γ) :
-    IsClosed (f ⁻¹' Ici y) :=
-  upperSemicontinuous_iff_isClosed_preimage.1 hf y
-
-variable [TopologicalSpace γ] [OrderTopology γ]
-
-theorem ContinuousWithinAt.upperSemicontinuousWithinAt {f : α → γ} (h : ContinuousWithinAt f s x) :
-    UpperSemicontinuousWithinAt f s x := fun _y hy => h (Iio_mem_nhds hy)
-
-theorem ContinuousAt.upperSemicontinuousAt {f : α → γ} (h : ContinuousAt f x) :
-    UpperSemicontinuousAt f x := fun _y hy => h (Iio_mem_nhds hy)
-
-theorem ContinuousOn.upperSemicontinuousOn {f : α → γ} (h : ContinuousOn f s) :
-    UpperSemicontinuousOn f s := fun x hx => (h x hx).upperSemicontinuousWithinAt
-
-theorem Continuous.upperSemicontinuous {f : α → γ} (h : Continuous f) : UpperSemicontinuous f :=
-  fun _x => h.continuousAt.upperSemicontinuousAt
-
-end
-
-/-! #### Equivalent definitions -/
-
-section
-
-variable {γ : Type*} [CompleteLinearOrder γ]
-
-theorem upperSemicontinuousWithinAt_iff_limsup_le {f : α → γ} :
-    UpperSemicontinuousWithinAt f s x ↔ limsup f (𝓝[s] x) ≤ f x :=
-  lowerSemicontinuousWithinAt_iff_le_liminf (γ := γᵒᵈ)
-
-alias ⟨UpperSemicontinuousWithinAt.limsup_le, _⟩ := upperSemicontinuousWithinAt_iff_limsup_le
-
-theorem upperSemicontinuousAt_iff_limsup_le {f : α → γ} :
-    UpperSemicontinuousAt f x ↔ limsup f (𝓝 x) ≤ f x :=
-  lowerSemicontinuousAt_iff_le_liminf (γ := γᵒᵈ)
-
-alias ⟨UpperSemicontinuousAt.limsup_le, _⟩ := upperSemicontinuousAt_iff_limsup_le
-
-theorem upperSemicontinuous_iff_limsup_le {f : α → γ} :
-    UpperSemicontinuous f ↔ ∀ x, limsup f (𝓝 x) ≤ f x :=
-  lowerSemicontinuous_iff_le_liminf (γ := γᵒᵈ)
-
-alias ⟨UpperSemicontinuous.limsup_le, _⟩ := upperSemicontinuous_iff_limsup_le
-
-theorem upperSemicontinuousOn_iff_limsup_le {f : α → γ} :
-    UpperSemicontinuousOn f s ↔ ∀ x ∈ s, limsup f (𝓝[s] x) ≤ f x :=
-  lowerSemicontinuousOn_iff_le_liminf (γ := γᵒᵈ)
-
-alias ⟨UpperSemicontinuousOn.limsup_le, _⟩ := upperSemicontinuousOn_iff_limsup_le
-
-end
-
-section
-
-variable {γ : Type*} [LinearOrder γ]
-
-/-- The overlevel sets of an upper semicontinuous function on a compact set are compact. -/
-theorem UpperSemicontinuousOn.isCompact_inter_preimage_Ici {f : α → γ}
-    (hfs : UpperSemicontinuousOn f s) (ks : IsCompact s) (c : γ) :
-    IsCompact (s ∩ f ⁻¹' Ici c) :=
-  LowerSemicontinuousOn.isCompact_inter_preimage_Iic (γ := γᵒᵈ) hfs ks c
-
-open scoped Set.Notation in
-/-- An intersection of overlevel sets of an upper semicontinuous function on a compact set is
-disjoint from the compact set if and only if a finite sub-intersection already is. -/
-theorem UpperSemicontinuousOn.disjoint_biInter_preimage_Ici_iff_exists_finset
-    {ι : Type*} {f : ι → α → γ}
-    (ks : IsCompact s) {I : Set ι} {c : γ} (hfi : ∀ i ∈ I, UpperSemicontinuousOn (f i) s) :
-    Disjoint s (⋂ i ∈ I, (f i) ⁻¹' Ici c) ↔ ∃ u : Finset I, ∀ x ∈ s, ∃ i ∈ u, f i x < c :=
-  LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset ks hfi (γ := γᵒᵈ)
-
-@[deprecated (since := "2026-08-17")]
-alias UpperSemicontinuousOn.inter_biInter_preimage_Ici_eq_empty_iff_exists_finset :=
-  UpperSemicontinuousOn.disjoint_biInter_preimage_Ici_iff_exists_finset
-
-variable [TopologicalSpace γ] [ClosedIicTopology γ]
-
-theorem upperSemicontinuousOn_iff_isClosed_hypograph {f : α → γ} (hs : IsClosed s) :
-    UpperSemicontinuousOn f s ↔ IsClosed {p : α × γ | p.1 ∈ s ∧ p.2 ≤ f p.1} :=
-  lowerSemicontinuousOn_iff_isClosed_epigraph hs (γ := γᵒᵈ)
-
-theorem upperSemicontinuous_iff_IsClosed_hypograph {f : α → γ} :
-    UpperSemicontinuous f ↔ IsClosed {p : α × γ | p.2 ≤ f p.1} :=
-  lowerSemicontinuous_iff_isClosed_epigraph (γ := γᵒᵈ)
-
-alias ⟨UpperSemicontinuous.IsClosed_hypograph, _⟩ := upperSemicontinuous_iff_IsClosed_hypograph
-
-end
-
-/-! ### Composition -/
-
-section
-
-variable {α : Type*} [TopologicalSpace α]
-variable {β : Type*}
-variable {γ : Type*} [TopologicalSpace γ]
-variable {f : α → β} {s : Set α} {a : α}
-
-theorem upperSemicontinuousOn_iff_preimage_Iio [Preorder β] :
-    UpperSemicontinuousOn f s ↔ ∀ b, ∃ u : Set α, IsOpen u ∧ s ∩ f ⁻¹' Set.Iio b = s ∩ u :=
-  lowerSemicontinuousOn_iff_preimage_Ioi (β := βᵒᵈ)
-
-theorem upperSemicontinuousOn_iff_preimage_Ici [LinearOrder β] :
-    UpperSemicontinuousOn f s ↔ ∀ b, ∃ v : Set α, IsClosed v ∧ s ∩ f ⁻¹' Set.Ici b = s ∩ v :=
-  lowerSemicontinuousOn_iff_preimage_Iic (γ := βᵒᵈ)
-
-variable [PartialOrder β] [CommGroup β] [IsOrderedMonoid β]
-
-@[to_additive (attr := simp)]
-theorem lowerSemicontinuousWithinAt_inv_iff :
-    LowerSemicontinuousWithinAt f⁻¹ s a ↔ UpperSemicontinuousWithinAt f s a := by
-  rw [lowerSemicontinuousWithinAt_iff, inv_surjective.forall, upperSemicontinuousWithinAt_iff]
-  simp
-
-@[to_additive]
-alias ⟨_, UpperSemicontinuousWithinAt.inv⟩ := lowerSemicontinuousWithinAt_inv_iff
-
-@[to_additive (attr := simp)]
-theorem upperSemicontinuousWithinAt_inv_iff :
-    UpperSemicontinuousWithinAt f⁻¹ s a ↔ LowerSemicontinuousWithinAt f s a := by
-  simp [← lowerSemicontinuousWithinAt_inv_iff]
-
-@[to_additive]
-alias ⟨_, LowerSemicontinuousWithinAt.inv⟩ := upperSemicontinuousWithinAt_inv_iff
-
-@[to_additive (attr := simp)]
-theorem lowerSemicontinuousAt_inv_iff :
-    LowerSemicontinuousAt f⁻¹ a ↔ UpperSemicontinuousAt f a := by
-  simp [← lowerSemicontinuousWithinAt_univ_iff, ← upperSemicontinuousWithinAt_univ_iff]
-
-@[deprecated (since := "2026-10-13")]
-alias lowerSemicontinuouAt_inv_iff := lowerSemicontinuousAt_inv_iff
-
-@[deprecated (since := "2026-10-13")]
-alias lowerSemicontinuouAt_neg_iff := lowerSemicontinuousAt_neg_iff
-
-@[to_additive]
-alias ⟨_, UpperSemicontinuousAt.inv⟩ := lowerSemicontinuousAt_inv_iff
-
-@[to_additive (attr := simp)]
-theorem upperSemicontinuousAt_inv_iff :
-    UpperSemicontinuousAt f⁻¹ a ↔ LowerSemicontinuousAt f a := by
-  simp [← lowerSemicontinuousWithinAt_univ_iff, ← upperSemicontinuousWithinAt_univ_iff]
-
-@[to_additive]
-alias ⟨_, LowerSemicontinuousAt.inv⟩ := upperSemicontinuousAt_inv_iff
-
-@[to_additive (attr := simp)]
-theorem lowerSemicontinuousOn_inv_iff :
-    LowerSemicontinuousOn f⁻¹ s ↔ UpperSemicontinuousOn f s := by
-  simp [lowerSemicontinuousOn_iff, upperSemicontinuousOn_iff]
-
-@[to_additive]
-alias ⟨_, UpperSemicontinuousOn.inv⟩ := lowerSemicontinuousOn_inv_iff
-
-@[to_additive (attr := simp)]
-theorem upperSemicontinuousOn_inv_iff :
-    UpperSemicontinuousOn f⁻¹ s ↔ LowerSemicontinuousOn f s := by
-  simp [← lowerSemicontinuousOn_inv_iff]
-
-@[to_additive]
-alias ⟨_, LowerSemicontinuousOn.inv⟩ := upperSemicontinuousOn_inv_iff
-
-@[to_additive (attr := simp)]
-theorem lowerSemiContinuous_inv_iff :
-    LowerSemicontinuous f⁻¹ ↔ UpperSemicontinuous f := by
-  simp [← upperSemicontinuousOn_univ_iff, ← lowerSemicontinuousOn_univ_iff]
-
-@[to_additive]
-alias ⟨_, UpperSemicontinuous.inv⟩ := lowerSemiContinuous_inv_iff
-
-@[to_additive (attr := simp)]
-theorem upperSemiContinuous_inv_iff :
-    UpperSemicontinuous f⁻¹ ↔ LowerSemicontinuous f := by
-  simp [← upperSemicontinuousOn_univ_iff, ← lowerSemicontinuousOn_univ_iff]
-
-@[to_additive]
-alias ⟨_, LowerSemicontinuous.inv⟩ := upperSemiContinuous_inv_iff
-
-end
-
-section
-
-variable {γ : Type*} [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
-variable {δ : Type*} [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
-
-theorem ContinuousAt.comp_upperSemicontinuousWithinAt {g : γ → δ} {f : α → γ}
-    (hg : ContinuousAt g (f x)) (hf : UpperSemicontinuousWithinAt f s x) (gmon : Monotone g) :
-    UpperSemicontinuousWithinAt (g ∘ f) s x :=
-  ContinuousAt.comp_lowerSemicontinuousWithinAt (γ := γᵒᵈ) (δ := δᵒᵈ) hg hf gmon.dual
-
-theorem ContinuousAt.comp_upperSemicontinuousAt {g : γ → δ} {f : α → γ} (hg : ContinuousAt g (f x))
-    (hf : UpperSemicontinuousAt f x) (gmon : Monotone g) : UpperSemicontinuousAt (g ∘ f) x :=
-  ContinuousAt.comp_lowerSemicontinuousAt (γ := γᵒᵈ) (δ := δᵒᵈ) hg hf gmon.dual
-
-theorem Continuous.comp_upperSemicontinuousOn {g : γ → δ} {f : α → γ} (hg : Continuous g)
-    (hf : UpperSemicontinuousOn f s) (gmon : Monotone g) : UpperSemicontinuousOn (g ∘ f) s :=
-  fun x hx => hg.continuousAt.comp_upperSemicontinuousWithinAt (hf x hx) gmon
-
-theorem Continuous.comp_upperSemicontinuous {g : γ → δ} {f : α → γ} (hg : Continuous g)
-    (hf : UpperSemicontinuous f) (gmon : Monotone g) : UpperSemicontinuous (g ∘ f) := fun x =>
-  hg.continuousAt.comp_upperSemicontinuousAt (hf x) gmon
-
-theorem ContinuousAt.comp_upperSemicontinuousWithinAt_antitone {g : γ → δ} {f : α → γ}
-    (hg : ContinuousAt g (f x)) (hf : UpperSemicontinuousWithinAt f s x) (gmon : Antitone g) :
-    LowerSemicontinuousWithinAt (g ∘ f) s x :=
-  ContinuousAt.comp_upperSemicontinuousWithinAt (δ := δᵒᵈ) hg hf gmon
-
-theorem ContinuousAt.comp_upperSemicontinuousAt_antitone {g : γ → δ} {f : α → γ}
-    (hg : ContinuousAt g (f x)) (hf : UpperSemicontinuousAt f x) (gmon : Antitone g) :
-    LowerSemicontinuousAt (g ∘ f) x :=
-  ContinuousAt.comp_upperSemicontinuousAt (δ := δᵒᵈ) hg hf gmon
-
-theorem Continuous.comp_upperSemicontinuousOn_antitone {g : γ → δ} {f : α → γ} (hg : Continuous g)
-    (hf : UpperSemicontinuousOn f s) (gmon : Antitone g) : LowerSemicontinuousOn (g ∘ f) s :=
-  fun x hx => hg.continuousAt.comp_upperSemicontinuousWithinAt_antitone (hf x hx) gmon
-
-theorem Continuous.comp_upperSemicontinuous_antitone {g : γ → δ} {f : α → γ} (hg : Continuous g)
-    (hf : UpperSemicontinuous f) (gmon : Antitone g) : LowerSemicontinuous (g ∘ f) := fun x =>
-  hg.continuousAt.comp_upperSemicontinuousAt_antitone (hf x) gmon
-
-variable [Preorder β]
-
-end
-
-/-! #### Addition -/
-
-
-section
-
-variable {ι : Type*} {γ : Type*} [AddCommMonoid γ] [LinearOrder γ] [IsOrderedAddMonoid γ]
-  [TopologicalSpace γ] [OrderTopology γ]
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
-explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
-the lemma uses `[ContinuousAdd]`. -/
-theorem UpperSemicontinuousWithinAt.add' {f g : α → γ} (hf : UpperSemicontinuousWithinAt f s x)
-    (hg : UpperSemicontinuousWithinAt g s x)
-    (hcont : ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
-    UpperSemicontinuousWithinAt (fun z => f z + g z) s x :=
-  LowerSemicontinuousWithinAt.add' (γ := γᵒᵈ) hf hg hcont
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
-explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
-the lemma uses `[ContinuousAdd]`. -/
-theorem UpperSemicontinuousAt.add' {f g : α → γ} (hf : UpperSemicontinuousAt f x)
-    (hg : UpperSemicontinuousAt g x)
-    (hcont : ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
-    UpperSemicontinuousAt (fun z => f z + g z) x := by
-  simp_rw [← upperSemicontinuousWithinAt_univ_iff] at *
-  exact hf.add' hg hcont
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
-explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
-the lemma uses `[ContinuousAdd]`. -/
-theorem UpperSemicontinuousOn.add' {f g : α → γ} (hf : UpperSemicontinuousOn f s)
-    (hg : UpperSemicontinuousOn g s)
-    (hcont : ∀ x ∈ s, ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
-    UpperSemicontinuousOn (fun z => f z + g z) s := fun x hx =>
-  UpperSemicontinuousWithinAt.add' (hf x hx) (hg x hx) (hcont x hx)
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with an
-explicit continuity assumption on addition, for application to `EReal`. The unprimed version of
-the lemma uses `[ContinuousAdd]`. -/
-theorem UpperSemicontinuous.add' {f g : α → γ} (hf : UpperSemicontinuous f)
-    (hg : UpperSemicontinuous g)
-    (hcont : ∀ x, ContinuousAt (fun p : γ × γ => p.1 + p.2) (f x, g x)) :
-    UpperSemicontinuous fun z => f z + g z :=
-  fun x => UpperSemicontinuousAt.add' (hf x) (hg x) (hcont x)
-
-variable [ContinuousAdd γ]
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
-`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
-addition, for application to `EReal`. -/
-theorem UpperSemicontinuousWithinAt.add {f g : α → γ} (hf : UpperSemicontinuousWithinAt f s x)
-    (hg : UpperSemicontinuousWithinAt g s x) :
-    UpperSemicontinuousWithinAt (fun z => f z + g z) s x :=
-  hf.add' hg continuous_add.continuousAt
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
-`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
-addition, for application to `EReal`. -/
-theorem UpperSemicontinuousAt.add {f g : α → γ} (hf : UpperSemicontinuousAt f x)
-    (hg : UpperSemicontinuousAt g x) : UpperSemicontinuousAt (fun z => f z + g z) x :=
-  hf.add' hg continuous_add.continuousAt
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
-`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
-addition, for application to `EReal`. -/
-theorem UpperSemicontinuousOn.add {f g : α → γ} (hf : UpperSemicontinuousOn f s)
-    (hg : UpperSemicontinuousOn g s) : UpperSemicontinuousOn (fun z => f z + g z) s :=
-  hf.add' hg fun _x _hx => continuous_add.continuousAt
-
-/-- The sum of two upper semicontinuous functions is upper semicontinuous. Formulated with
-`[ContinuousAdd]`. The primed version of the lemma uses an explicit continuity assumption on
-addition, for application to `EReal`. -/
-theorem UpperSemicontinuous.add {f g : α → γ} (hf : UpperSemicontinuous f)
-    (hg : UpperSemicontinuous g) : UpperSemicontinuous fun z => f z + g z :=
-  hf.add' hg fun _x => continuous_add.continuousAt
-
-theorem upperSemicontinuousWithinAt_sum {f : ι → α → γ} {a : Finset ι}
-    (ha : ∀ i ∈ a, UpperSemicontinuousWithinAt (f i) s x) :
-    UpperSemicontinuousWithinAt (fun z => ∑ i ∈ a, f i z) s x :=
-  lowerSemicontinuousWithinAt_sum (γ := γᵒᵈ) ha
-
-theorem upperSemicontinuousAt_sum {f : ι → α → γ} {a : Finset ι}
-    (ha : ∀ i ∈ a, UpperSemicontinuousAt (f i) x) :
-    UpperSemicontinuousAt (fun z => ∑ i ∈ a, f i z) x := by
-  simp_rw [← upperSemicontinuousWithinAt_univ_iff] at *
-  exact upperSemicontinuousWithinAt_sum ha
-
-theorem upperSemicontinuousOn_sum {f : ι → α → γ} {a : Finset ι}
-    (ha : ∀ i ∈ a, UpperSemicontinuousOn (f i) s) :
-    UpperSemicontinuousOn (fun z => ∑ i ∈ a, f i z) s := fun x hx =>
-  upperSemicontinuousWithinAt_sum fun i hi => ha i hi x hx
-
-theorem upperSemicontinuous_sum {f : ι → α → γ} {a : Finset ι}
-    (ha : ∀ i ∈ a, UpperSemicontinuous (f i)) : UpperSemicontinuous fun z => ∑ i ∈ a, f i z :=
-  fun x => upperSemicontinuousAt_sum fun i hi => ha i hi x
-
-end
-
-/-! #### Infimum -/
-
-section
-
-variable {α : Type*} {β : Type*} [TopologicalSpace α] [LinearOrder β]
-    {f g : α → β} {s : Set α} {a : α}
-
-theorem UpperSemicontinuousWithinAt.inf
-    (hf : UpperSemicontinuousWithinAt f s a) (hg : UpperSemicontinuousWithinAt g s a) :
-    UpperSemicontinuousWithinAt (fun x ↦ f x ⊓ g x) s a :=
-  LowerSemicontinuousWithinAt.sup (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuousAt.inf
-    (hf : UpperSemicontinuousAt f a) (hg : UpperSemicontinuousAt g a) :
-    UpperSemicontinuousAt (fun x ↦ f x ⊓ g x) a :=
-  LowerSemicontinuousAt.sup (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuousOn.inf
-    (hf : UpperSemicontinuousOn f s) (hg : UpperSemicontinuousOn g s) :
-    UpperSemicontinuousOn (fun x ↦ f x ⊓ g x) s :=
-  LowerSemicontinuousOn.sup (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuous.inf (hf : UpperSemicontinuous f) (hg : UpperSemicontinuous g) :
-    UpperSemicontinuous (fun x ↦ f x ⊓ g x) :=
-  LowerSemicontinuous.sup (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuousWithinAt.sup
-    (hf : UpperSemicontinuousWithinAt f s a) (hg : UpperSemicontinuousWithinAt g s a) :
-    UpperSemicontinuousWithinAt (fun x ↦ f x ⊔ g x) s a :=
-  LowerSemicontinuousWithinAt.inf (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuousAt.sup
-    (hf : UpperSemicontinuousAt f a) (hg : UpperSemicontinuousAt g a) :
-    UpperSemicontinuousAt (fun x ↦ f x ⊔ g x) a :=
-  LowerSemicontinuousAt.inf (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuousOn.sup
-    (hf : UpperSemicontinuousOn f s) (hg : UpperSemicontinuousOn g s) :
-    UpperSemicontinuousOn (fun x ↦ f x ⊔ g x) s :=
-  LowerSemicontinuousOn.inf (β := βᵒᵈ) hf hg
-
-theorem UpperSemicontinuous.sup (hf : UpperSemicontinuous f) (hg : UpperSemicontinuous g) :
-    UpperSemicontinuous fun x ↦ f x ⊔ g x :=
-  LowerSemicontinuous.inf (β := βᵒᵈ) hf hg
-
-
-end
-
-section
-
-variable {ι : Sort*} {δ δ' : Type*} [CompleteLinearOrder δ] [ConditionallyCompleteLinearOrder δ']
-
-theorem upperSemicontinuousWithinAt_ciInf {f : ι → α → δ'}
-    (bdd : ∀ᶠ y in 𝓝[s] x, BddBelow (range fun i => f i y))
-    (h : ∀ i, UpperSemicontinuousWithinAt (f i) s x) :
-    UpperSemicontinuousWithinAt (fun x' => ⨅ i, f i x') s x :=
-  lowerSemicontinuousWithinAt_ciSup (δ' := δ'ᵒᵈ) bdd h
-
-theorem upperSemicontinuousWithinAt_iInf {f : ι → α → δ}
-    (h : ∀ i, UpperSemicontinuousWithinAt (f i) s x) :
-    UpperSemicontinuousWithinAt (fun x' => ⨅ i, f i x') s x :=
-  lowerSemicontinuousWithinAt_iSup (δ := δᵒᵈ) h
-
-theorem upperSemicontinuousWithinAt_biInf {p : ι → Prop} {f : ∀ i, p i → α → δ}
-    (h : ∀ i hi, UpperSemicontinuousWithinAt (f i hi) s x) :
-    UpperSemicontinuousWithinAt (fun x' => ⨅ (i) (hi), f i hi x') s x :=
-  upperSemicontinuousWithinAt_iInf fun i => upperSemicontinuousWithinAt_iInf fun hi => h i hi
-
-theorem upperSemicontinuousAt_ciInf {f : ι → α → δ'}
-    (bdd : ∀ᶠ y in 𝓝 x, BddBelow (range fun i => f i y)) (h : ∀ i, UpperSemicontinuousAt (f i) x) :
-    UpperSemicontinuousAt (fun x' => ⨅ i, f i x') x :=
-  @lowerSemicontinuousAt_ciSup α _ x ι δ'ᵒᵈ _ f bdd h
-
-theorem upperSemicontinuousAt_iInf {f : ι → α → δ} (h : ∀ i, UpperSemicontinuousAt (f i) x) :
-    UpperSemicontinuousAt (fun x' => ⨅ i, f i x') x :=
-  @lowerSemicontinuousAt_iSup α _ x ι δᵒᵈ _ f h
-
-theorem upperSemicontinuousAt_biInf {p : ι → Prop} {f : ∀ i, p i → α → δ}
-    (h : ∀ i hi, UpperSemicontinuousAt (f i hi) x) :
-    UpperSemicontinuousAt (fun x' => ⨅ (i) (hi), f i hi x') x :=
-  upperSemicontinuousAt_iInf fun i => upperSemicontinuousAt_iInf fun hi => h i hi
-
-theorem upperSemicontinuousOn_ciInf {f : ι → α → δ'}
-    (bdd : ∀ x ∈ s, BddBelow (range fun i => f i x)) (h : ∀ i, UpperSemicontinuousOn (f i) s) :
-    UpperSemicontinuousOn (fun x' => ⨅ i, f i x') s := fun x hx =>
-  upperSemicontinuousWithinAt_ciInf (eventually_nhdsWithin_of_forall bdd) fun i => h i x hx
-
-theorem upperSemicontinuousOn_iInf {f : ι → α → δ} (h : ∀ i, UpperSemicontinuousOn (f i) s) :
-    UpperSemicontinuousOn (fun x' => ⨅ i, f i x') s := fun x hx =>
-  upperSemicontinuousWithinAt_iInf fun i => h i x hx
-
-theorem upperSemicontinuousOn_biInf {p : ι → Prop} {f : ∀ i, p i → α → δ}
-    (h : ∀ i hi, UpperSemicontinuousOn (f i hi) s) :
-    UpperSemicontinuousOn (fun x' => ⨅ (i) (hi), f i hi x') s :=
-  upperSemicontinuousOn_iInf fun i => upperSemicontinuousOn_iInf fun hi => h i hi
-
-theorem upperSemicontinuous_ciInf {f : ι → α → δ'} (bdd : ∀ x, BddBelow (range fun i => f i x))
-    (h : ∀ i, UpperSemicontinuous (f i)) : UpperSemicontinuous fun x' => ⨅ i, f i x' := fun x =>
-  upperSemicontinuousAt_ciInf (Eventually.of_forall bdd) fun i => h i x
-
-theorem upperSemicontinuous_iInf {f : ι → α → δ} (h : ∀ i, UpperSemicontinuous (f i)) :
-    UpperSemicontinuous fun x' => ⨅ i, f i x' := fun x => upperSemicontinuousAt_iInf fun i => h i x
-
-theorem upperSemicontinuous_biInf {p : ι → Prop} {f : ∀ i, p i → α → δ}
-    (h : ∀ i hi, UpperSemicontinuous (f i hi)) :
-    UpperSemicontinuous fun x' => ⨅ (i) (hi), f i hi x' :=
-  upperSemicontinuous_iInf fun i => upperSemicontinuous_iInf fun hi => h i hi
-
-end
-
-section
-
-variable {γ : Type*} [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
+variable [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
 
 theorem continuousWithinAt_iff_lower_upperSemicontinuousWithinAt {f : α → γ} :
     ContinuousWithinAt f s x ↔

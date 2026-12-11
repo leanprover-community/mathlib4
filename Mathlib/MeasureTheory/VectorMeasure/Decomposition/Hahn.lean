@@ -37,7 +37,6 @@ Hahn decomposition theorem
 
 @[expose] public section
 
-
 noncomputable section
 
 open scoped NNReal ENNReal MeasureTheory
@@ -73,13 +72,13 @@ $i \setminus \bigcup_{k = 0}^\infty A_k$ is the required negative set.
 
 To implement this in Lean, we define several auxiliary definitions.
 
-- given the sets `i` and the natural number `n`, `ExistsOneDivLT s i n` is the property that
+* given the sets `i` and the natural number `n`, `ExistsOneDivLT s i n` is the property that
   there exists a measurable set `k ⊆ i` such that `1 / (n + 1) < s k`.
-- given the sets `i` and that `i` is not negative, `findExistsOneDivLT s i` is the
+* given the sets `i` and that `i` is not negative, `findExistsOneDivLT s i` is the
   least natural number `n` such that `ExistsOneDivLT s i n`.
-- given the sets `i` and that `i` is not negative, `someExistsOneDivLT` chooses the set
+* given the sets `i` and that `i` is not negative, `someExistsOneDivLT` chooses the set
   `k` from `ExistsOneDivLT s i (findExistsOneDivLT s i)`.
-- lastly, given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively
+* lastly, given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively
   where
   `restrictNonposSeq s i 0 = someExistsOneDivLT s (i \ ∅)` and
   `restrictNonposSeq s i (n + 1) = someExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq k)`.
@@ -88,7 +87,6 @@ To implement this in Lean, we define several auxiliary definitions.
 With these definitions, we are able to consider the case where the sequence terminates separately,
 allowing us to prove `exists_subset_restrict_nonpos`.
 -/
-
 
 /-- Given the set `i` and the natural number `n`, `ExistsOneDivLT s i j` is the property that
 there exists a measurable set `k ⊆ i` such that `1 / (n + 1) < s k`. -/
@@ -156,12 +154,14 @@ private theorem someExistsOneDivLT_lt (hi : ¬s ≤[i] 0) :
   let ⟨_, _, h⟩ := someExistsOneDivLT_spec hi
   h
 
-/-- Given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively where
+/--
+Given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively where
 `restrictNonposSeq s i 0 = someExistsOneDivLT s (i \ ∅)` and
 `restrictNonposSeq s i (n + 1) = someExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq k)`.
 
 For each `n : ℕ`,`s (restrictNonposSeq s i n)` is close to maximal among all subsets of
-`i \ ⋃ k ≤ n, restrictNonposSeq s i k`. -/
+`i \ ⋃ k ≤ n, restrictNonposSeq s i k`.
+-/
 private def restrictNonposSeq (s : SignedMeasure α) (i : Set α) : ℕ → Set α
   | 0 => someExistsOneDivLT s (i \ ∅) -- I used `i \ ∅` instead of `i` to simplify some proofs
   | n + 1 =>
@@ -176,7 +176,7 @@ private theorem restrictNonposSeq_succ (n : ℕ) :
   rw [restrictNonposSeq]
 
 private theorem restrictNonposSeq_subset (n : ℕ) : restrictNonposSeq s i n ⊆ i := by
-  cases n <;> · rw [restrictNonposSeq]; exact someExistsOneDivLT_subset'
+  cases n <;> rw [restrictNonposSeq] <;> exact someExistsOneDivLT_subset'
 
 private theorem restrictNonposSeq_lt (n : ℕ) (hn : ¬s ≤[i \ ⋃ k ≤ n, restrictNonposSeq s i k] 0) :
     (1 / (findExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq s i k) + 1) : ℝ) <
@@ -202,9 +202,10 @@ private theorem measure_of_restrictNonposSeq (hi₂ : ¬s ≤[i] 0) (n : ℕ)
 
 private theorem restrictNonposSeq_measurableSet (n : ℕ) :
     MeasurableSet (restrictNonposSeq s i n) := by
-  cases n <;>
-    · rw [restrictNonposSeq]
-      exact someExistsOneDivLT_measurableSet
+  cases n
+  all_goals
+    rw [restrictNonposSeq]
+    exact someExistsOneDivLT_measurableSet
 
 private theorem restrictNonposSeq_disjoint' {n m : ℕ} (h : n < m) :
     restrictNonposSeq s i n ∩ restrictNonposSeq s i m = ∅ := by
@@ -278,10 +279,11 @@ theorem exists_subset_restrict_nonpos (hi : s i < 0) :
   set bdd : ℕ → ℕ := fun n => findExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq s i k)
   have hn' : ∀ n : ℕ, ¬s ≤[i \ ⋃ l ≤ n, restrictNonposSeq s i l] 0 := by
     intro n
-    convert hn (n + 1) using 5 <;>
-      · ext l
-        simp only [exists_prop, Set.mem_iUnion, and_congr_left_iff]
-        exact fun _ => Nat.lt_succ_iff.symm
+    convert hn (n + 1) using 5
+    all_goals
+      ext l
+      simp only [exists_prop, Set.mem_iUnion, and_congr_left_iff]
+      exact fun _ => Nat.lt_succ_iff.symm
   have h₁ : s i = s A + ∑' l, s (restrictNonposSeq s i l) := by
     rw [hA, ← s.of_disjoint_iUnion, add_comm, of_add_of_sdiff]
     · exact MeasurableSet.iUnion fun _ => restrictNonposSeq_measurableSet _

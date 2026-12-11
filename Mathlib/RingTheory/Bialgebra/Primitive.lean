@@ -26,7 +26,7 @@ This file collects facts about primitive elements in a bialgebra.
 
 ## References
 
-* [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
+* [D. Grinberg, V. Reiner, _Hopf algebras in combinatorics_][GrinbergReiner2020]
 -/
 
 public section

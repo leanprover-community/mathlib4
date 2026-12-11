@@ -8,9 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Module.FunLike
-public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.Algebra.Order.Archimedean.Basic
 
+import Mathlib.Algebra.Module.NatInt
 import Mathlib.Algebra.Order.Group.Basic
 
 /-!
@@ -37,10 +37,12 @@ assert_not_exists Finset
 
 open Function Set
 
-/-- A bundled map `f : G → H` such that `f (x + a) = f x + b` for all `x`,
+/--
+A bundled map `f : G → H` such that `f (x + a) = f x + b` for all `x`,
 denoted as `f : G →+c[a, b] H`.
 
-One can think about `f` as a lift to `G` of a map between two `AddCircle`s. -/
+One can think about `f` as a lift to `G` of a map between two `AddCircle`s.
+-/
 structure AddConstMap (G H : Type*) [Add G] [Add H] (a : G) (b : H) where
   /-- The underlying function of an `AddConstMap`.
   Use automatic coercion to function instead. -/
@@ -51,11 +53,13 @@ structure AddConstMap (G H : Type*) [Add G] [Add H] (a : G) (b : H) where
 @[inherit_doc]
 scoped[AddConstMap] notation:25 G " →+c[" a ", " b "] " H => AddConstMap G H a b
 
-/-- Typeclass for maps satisfying `f (x + a) = f x + b`.
+/--
+Typeclass for maps satisfying `f (x + a) = f x + b`.
 
 Note that `a` and `b` are `outParam`s,
 so one should not add instances like
-`[AddConstMapClass F G H a b] : AddConstMapClass F G H (-a) (-b)`. -/
+`[AddConstMapClass F G H a b] : AddConstMapClass F G H (-a) (-b)`.
+-/
 class AddConstMapClass (F : Type*) (G H : outParam Type*) [Add G] [Add H]
     (a : outParam G) (b : outParam H) [FunLike F G H] : Prop where
   /-- A map of `AddConstMapClass` class semiconjugates shift by `a` to the shift by `b`:
@@ -508,7 +512,7 @@ def mkFract : (Ico (0 : R) 1 → G) ≃ (R →+c[1, a] G) where
   toFun f := ⟨fun x ↦ f ⟨Int.fract x, Int.fract_nonneg _, Int.fract_lt_one _⟩ + ⌊x⌋ • a, fun x ↦ by
     simp [add_one_zsmul, add_assoc]⟩
   invFun f x := f x
-  left_inv _ := by ext x; simp [Int.fract_eq_self.2 x.2, Int.floor_eq_zero_iff.2 x.2]
+  left_inv _ := by ext x; simp [Int.fract_eq_self.2 x.property, Int.floor_eq_zero_iff.2 x.property]
   right_inv f := by ext x; simp [map_fract]
 
 end FloorRing
