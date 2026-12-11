@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subcomplexes
 
@@ -20,7 +23,7 @@ The definition of subcomplexes is in the file `Mathlib/Topology/CWComplex/Classi
 
 ## References
 
-* [K. Jänich, *Topology*][Janich1984]
+* {cite "Janich1984"}[K. Jänich, _Topology_]
 -/
 
 public section

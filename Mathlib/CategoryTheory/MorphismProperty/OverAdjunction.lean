@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunction of pushforward and pullback in `P.Over Q X`
 
 Under suitable assumptions on `P`, `Q` and `f`,
 a morphism `f : X ⟶ Y` defines two functors:
 
-- `Over.map`: post-composition with `f`
-- `Over.pullback`: base-change along `f`
+* `Over.map`: post-composition with `f`
+* `Over.pullback`: base-change along `f`
 
 such that `Over.map` is the left adjoint to `Over.pullback`.
 -/
@@ -90,8 +93,6 @@ instance {X Y Z} (f : X ⟶ Y) (g : Y ⟶ Z)
   HasPullbacksAlong.hasPullback (pullback.snd A.hom g)
   (IsStableUnderBaseChangeAlong.of_isPullback (IsPullback.of_hasPullback A.hom g) A.prop)
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- If `P` and `Q` are stable under base change and pullbacks along `f` exist for morphisms in `P`,
 this is the functor `P.Over Q Y ⥤ P.Over Q X` given by base change along `f`. -/
 @[simps! obj_left obj_hom map_left]
@@ -272,7 +273,6 @@ instance {X Y Z} (f : Y ⟶ X) (g : Z ⟶ Y)
   HasPushoutsAlong.hasPushout (pushout.inr A.hom g)
   (IsStableUnderCobaseChangeAlong.of_isPushout (IsPushout.of_hasPushout A.hom g).flip A.prop)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `P` and `Q` are stable under cobase change and pushouts along `f` exist for morphisms in `P`,
 this is the functor `P.Under Q X ⥤ P.Under Q Y` given by cobase change along `f`. -/
 @[simps! obj_right obj_hom map_right]

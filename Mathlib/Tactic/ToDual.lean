@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Translate.ToDual
 
 import all Init.Core  -- TODO: for accessing proofs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `@[to_dual]` attributes for basic types
 -/

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intrinsic frontier and interior
 
@@ -29,6 +32,7 @@ same as the topological closure.
 ## Results
 
 The main results are:
+
 * `AffineIsometry.intrinsicInterior_image`/`AffineIsometry.intrinsicFrontier_image`/
   `AffineIsometry.intrinsicClosure_image`: Intrinsic interiors/frontiers/closures commute with
   taking the image under an affine isometry.
@@ -36,8 +40,8 @@ The main results are:
 
 ## References
 
-* Chapter 8 of [Barry Simon, *Convexity*][simon2011]
-* Chapter 1 of [Rolf Schneider, *Convex Bodies: The Brunn-Minkowski theory*][schneider2014].
+* Chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
+* Chapter 1 of {cite "schneider2014"}[Rolf Schneider, _Convex Bodies: The Brunn-Minkowski theory_].
 
 ## TODO
 
@@ -351,15 +355,6 @@ theorem intrinsicClosure_image (φ : P →ᵃⁱ[𝕜] Q) (s : Set P) :
       (map_span φ.toAffineMap s).trans <| congrArg _ <| congrArg (· '' s) φ.coe_toAffineMap
   intrinsicClosure_image_of_homeomorph_affineSpan
     (fun [_] => e.toHomeomorph) (fun [_] => e.toHomeomorph.isHomeomorph) (fun [_] _ => rfl)
-
-@[deprecated intrinsicInterior_image (since := "2026-05-08")]
-alias image_intrinsicInterior := intrinsicInterior_image
-
-@[deprecated intrinsicFrontier_image (since := "2026-05-08")]
-alias image_intrinsicFrontier := intrinsicFrontier_image
-
-@[deprecated intrinsicClosure_image (since := "2026-05-08")]
-alias image_intrinsicClosure := intrinsicClosure_image
 
 end AffineIsometry
 

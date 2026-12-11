@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 import Mathlib.Combinatorics.Pigeonhole
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measure-theoretic recurrence and conservative systems
 In this file, we implement notions of measure-theoretic recurrence of sets as well as conservative

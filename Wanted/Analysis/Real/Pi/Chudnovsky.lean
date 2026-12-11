@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Chudnovsky
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open scoped Real
 
 /-- **Chudnovsky's formula**: the sum `chudnovskySum` (defined in

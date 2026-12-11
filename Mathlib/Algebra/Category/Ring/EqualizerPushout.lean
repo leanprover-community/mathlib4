@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equalizer of inclusions to pushouts in `CommRingCat`
 

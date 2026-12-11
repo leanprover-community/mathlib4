@@ -11,20 +11,23 @@ public import Mathlib.Data.Set.Inclusion
 public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Data.Set.SymmDiff
 
+import Batteries.Tactic.SeqFocus
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Images and preimages of sets
 
 ## Main definitions
 
 * `preimage f t : Set α` : the preimage f⁻¹(t) (written `f ⁻¹' t` in Lean) of a subset of β.
-
 * `range f : Set β` : the image of `univ` under `f`.
   Also works for `{p : Prop} (f : p → α)` (unlike `image`)
 
 ## Notation
 
 * `f ⁻¹' t` for `Set.preimage f t`
-
 * `f '' s` for `Set.image f s`
 
 ## Tags

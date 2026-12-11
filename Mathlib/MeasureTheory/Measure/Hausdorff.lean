@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.MetricSeparated
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff measure and metric (outer) measures
 
@@ -22,6 +25,7 @@ the Hausdorff measure `μH[d] s` of `s` is defined as `⨆ δ > 0, μ d δ s`. B
 `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`, this is a Borel measure on `X`.
 
 The value of `μH[d]`, `d > 0`, on a set `s` (measurable or not) is given by
+
 ```
 μH[d] s = ⨆ (r : ℝ≥0∞) (hr : 0 < r), ⨅ (t : ℕ → Set X) (hts : s ⊆ ⋃ n, t n)
     (ht : ∀ n, ediam (t n) ≤ r), ∑' n, ediam (t n) ^ d
@@ -48,7 +52,7 @@ measures.
 
 ## Main definitions
 
-* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called *metric* if
+* `MeasureTheory.OuterMeasure.IsMetric`: an outer measure `μ` is called _metric_ if
   `μ (s ∪ t) = μ s + μ t` for any two metric separated sets `s` and `t`. A metric outer measure in a
   Borel extended metric space is guaranteed to satisfy the Carathéodory condition, see
   `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`.
@@ -78,7 +82,7 @@ measures.
 * `MeasureTheory.Measure.hausdorffMeasure_zero_or_top`: if `d₁ < d₂`, then for any `s`, either
   `μH[d₂] s = 0` or `μH[d₁] s = ∞`. Together with the previous lemma, this means that `μH[d] s` is
   equal to infinity on some ray `(-∞, D)` and is equal to zero on `(D, +∞)`, where `D` is a possibly
-  infinite number called the *Hausdorff dimension* of `s`; `μH[D] s` can be zero, infinity, or
+  infinite number called the _Hausdorff dimension_ of `s`; `μH[D] s` can be zero, infinity, or
   anything in between.
 * `MeasureTheory.Measure.nullSingletonClass_hausdorff`: Hausdorff measure has value zero on
   singletons.
@@ -92,7 +96,7 @@ measures.
 
 We use the following notation localized in `MeasureTheory`.
 
-- `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
+* `μH[d]` : `MeasureTheory.Measure.hausdorffMeasure d`
 
 ## Implementation notes
 
@@ -103,7 +107,7 @@ dimension.
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.10][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.10]
 
 ## Tags
 
@@ -131,7 +135,7 @@ In this section we define metric outer measures and prove Carathéodory's theore
 measure has the Carathéodory property.
 -/
 
-/-- We say that an outer measure `μ` in an (e)metric space is *metric* if `μ (s ∪ t) = μ s + μ t`
+/-- We say that an outer measure `μ` in an (e)metric space is _metric_ if `μ (s ∪ t) = μ s + μ t`
 for any two metric separated sets `s`, `t`. -/
 def IsMetric (μ : OuterMeasure X) : Prop :=
   ∀ s t : Set X, Metric.AreSeparated s t → μ (s ∪ t) = μ s + μ t
@@ -408,13 +412,13 @@ variable [MeasurableSpace X] [BorelSpace X]
 
 /-- Given a function `m : Set X → ℝ≥0∞`, `mkMetric' m` is the supremum of `μ r`
 over `r > 0`, where `μ r` is the maximal outer measure `μ` such that `μ s ≤ m s`
-for all `s`. While each `μ r` is an *outer* measure, the supremum is a measure. -/
+for all `s`. While each `μ r` is an _outer_ measure, the supremum is a measure. -/
 def mkMetric' (m : Set X → ℝ≥0∞) : Measure X :=
   (OuterMeasure.mkMetric' m).toMeasure (OuterMeasure.mkMetric'_isMetric _).le_caratheodory
 
 /-- Given a function `m : ℝ≥0∞ → ℝ≥0∞`, `mkMetric m` is the supremum of `μ r` over `r > 0`, where
 `μ r` is the maximal outer measure `μ` such that `μ s ≤ m s` for all sets `s` that contain at least
-two points. While each `mkMetric'.pre` is an *outer* measure, the supremum is a measure. -/
+two points. While each `mkMetric'.pre` is an _outer_ measure, the supremum is a measure. -/
 def mkMetric (m : ℝ≥0∞ → ℝ≥0∞) : Measure X :=
   (OuterMeasure.mkMetric m).toMeasure (OuterMeasure.mkMetric'_isMetric _).le_caratheodory
 
@@ -945,10 +949,9 @@ theorem hausdorffMeasure_pi_real {ι : Type*} [Fintype ι] :
     _ ≤ liminf (fun n : ℕ => ∑ i : γ n, (1 / (n : ℝ≥0∞)) ^ Fintype.card ι) atTop := by
       refine liminf_le_liminf ?_ ?_
       · filter_upwards [B] with _ hn
-        apply Finset.sum_le_sum fun i _ => _
         simp only [ENNReal.rpow_natCast]
-        intro i _
-        exact pow_le_pow_left' (hn i) _
+        gcongr with i
+        exact hn _
       · isBoundedDefault
     _ = liminf (fun n : ℕ => ∏ i : ι, (⌈((b i : ℝ) - a i) * n⌉₊ : ℝ≥0∞) / n) atTop := by
       simp only [γ, Finset.card_univ, Nat.cast_prod, one_mul, Fintype.card_fin, Finset.sum_const,
@@ -1079,9 +1082,11 @@ section RealAffine
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace P]
 variable [MetricSpace P] [NormedAddTorsor E P] [BorelSpace P]
 
-/-- Mapping a set of reals along a line segment scales the measure by the length of a segment.
+/--
+Mapping a set of reals along a line segment scales the measure by the length of a segment.
 
-This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`. -/
+This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`.
+-/
 theorem hausdorffMeasure_lineMap_image (x y : P) (s : Set ℝ) :
     μH[1] (AffineMap.lineMap x y '' s) = nnDist x y • μH[1] s := by
   suffices μH[1] (IsometryEquiv.vaddConst x '' (· • (y -ᵥ x)) '' s) = nnDist x y • μH[1] s by
@@ -1116,9 +1121,6 @@ theorem hausdorffMeasure_orthogonalProjectionOnto_le [RCLike 𝕜]
     (d : ℝ) (s : Set E) (hs : 0 ≤ d) :
     μH[d] (K.orthogonalProjectionOnto '' s) ≤ μH[d] s := by
   simpa using K.lipschitzWith_orthogonalProjectionOnto.hausdorffMeasure_image_le hs s
-
-@[deprecated (since := "2026-05-05")] alias hausdorffMeasure_orthogonalProjection_le :=
-  hausdorffMeasure_orthogonalProjectionOnto_le
 
 end Geometric
 

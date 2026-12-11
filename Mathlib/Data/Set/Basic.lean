@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.PropInstances
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of sets
 
@@ -30,24 +33,22 @@ Lean.
 
 Notation used here:
 
--  `f : α → β` is a function,
+*  `f : α → β` is a function,
 
--  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
+*  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
 
--  `t : Set β` is a subset of `β`.
+*  `t : Set β` is a subset of `β`.
 
 Definitions in the file:
 
 * `Nonempty s : Prop` : the predicate `s ≠ ∅`. Note that this is the preferred way to express the
   fact that `s` has an element (see the Implementation Notes).
-
 * `inclusion s₁ s₂ : ↥s₁ → ↥s₂` : the map `↥s₁ → ↥s₂` induced by an inclusion `s₁ ⊆ s₂`.
 
 ## Implementation notes
 
 * `s.Nonempty` is to be preferred to `s ≠ ∅` or `∃ x, x ∈ s`. It has the advantage that
   the `s.Nonempty` dot notation can be used.
-
 * For `s : Set α`, do not use `Subtype s`. Instead use `↥s` or `(s : Type*)` or `s`.
 
 ## Tags
@@ -117,32 +118,6 @@ theorem sup_eq_union : ((· ⊔ ·) : Set α → Set α → Set α) = (· ∪ ·
 @[deprecated "This is now a syntactic equality" (since := "2026-10-23"), nolint synTaut]
 theorem inf_eq_inter : ((· ⊓ ·) : Set α → Set α → Set α) = (· ∩ ·) :=
   rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_eq_ssubset : ((· < ·) : Set α → Set α → Prop) = (· ⊂ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_iff_subset : s ≤ t ↔ s ⊆ t :=
-  Iff.rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_iff_ssubset : s < t ↔ s ⊂ t :=
-  Iff.rfl
-
--- `alias` fills in `le_iff_subset` as the deprecation target, and that is itself deprecated
--- without a replacement, as `≤` and `⊆` are now syntactically equal.
-set_option linter.deprecated.deprecatedTarget false in
-@[deprecated "this is now a syntactic identity" +typeChanged (since := "2026-05-24")]
-alias ⟨_root_.LE.le.subset, _root_.HasSubset.Subset.le⟩ := le_iff_subset
-
-set_option linter.deprecated.deprecatedTarget false in
-@[deprecated "this is now a syntactic identity" +typeChanged (since := "2026-05-24")]
-alias ⟨_root_.LT.lt.ssubset, _root_.HasSSubset.SSubset.lt⟩ := lt_iff_ssubset
 
 instance PiSetCoe.canLift (ι : Type u) (α : ι → Type v) [∀ i, Nonempty (α i)] (s : Set ι) :
     CanLift (∀ i : s, α i) (∀ i, α i) (fun f i => f i) fun _ => True :=

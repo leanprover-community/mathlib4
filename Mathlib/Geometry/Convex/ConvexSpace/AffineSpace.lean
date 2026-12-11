@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine spaces are convex spaces
 
@@ -81,7 +84,7 @@ theorem convexCombination_assoc (f : StdSimplex R (StdSimplex R P)) :
   -- Both sides are now double sums; show the inner sums match
   congr 1
   ext d
-  simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   -- Show that d.support = (f.weights d • d.weights).support
   by_cases hd : f.weights d = 0
   · simp [hd]
@@ -92,17 +95,18 @@ theorem convexCombination_assoc (f : StdSimplex R (StdSimplex R P)) :
     · intro hp
       exact (mul_pos ((f.nonneg d).lt_of_ne' hd) ((d.nonneg p).lt_of_ne' hp)).ne'
     · intro hp hp'
-      simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, hp', mul_zero,
-        not_true_eq_false] at hp
+      simp [hp'] at hp
 
 end AddTorsor
 
 namespace Convexity
 
-/-- Any affine space is a convex space.
+/--
+Any affine space is a convex space.
 
 This is not an instance because its convex combination operation is defined through the choice of an
-arbitrary basepoint, which makes it very diamond-prone. -/
+arbitrary basepoint, which makes it very diamond-prone.
+-/
 @[implicit_reducible]
 def ConvexSpace.ofAddTorsor : ConvexSpace R P where
   sConvexComb := AddTorsor.convexCombination
@@ -146,9 +150,6 @@ theorem sConvexComb_eq_affineCombination (s : StdSimplex R P) :
     s.sConvexComb = s.weights.support.affineCombination R id s.weights :=
   IsAffineConvexSpace.sConvexComb_eq_convexComb s
 
-@[deprecated (since := "2026-05-15")]
-alias convexCombination_eq_affineCombination := sConvexComb_eq_affineCombination
-
 theorem iConvexComb_eq_affineCombination (s : StdSimplex R I) (f : I → P) :
     s.iConvexComb f = s.weights.support.affineCombination R f s.weights := by
   let p : P := Nonempty.some inferInstance
@@ -175,7 +176,7 @@ theorem convexCombPair_eq_lineMap (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t)
     trans (Finsupp.single x s + Finsupp.single y t).sum fun _ r => r
     · apply Finset.sum_congr rfl
       intro i _
-      simp only [Finsupp.coe_add, Pi.add_apply]
+      simp
     · rw [Finsupp.sum_add_index (by simp) (by simp), Finsupp.sum_single_index (by simp),
         Finsupp.sum_single_index (by simp), h]
   -- Now simplify the weighted subtraction
