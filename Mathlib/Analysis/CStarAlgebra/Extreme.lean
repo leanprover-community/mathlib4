@@ -25,16 +25,16 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 * `isStarPartialIsometry_of_mem_extremePoints_unitClosedBall`: In a C⋆-algebra, an extreme point of
   the closed unit ball is a star partial isometry.
-* `CStarAlgebra.isUnital_iff`: a C⋆-algebra is unital iff the extreme points of the closed unit ball
+* `CStarAlgebra.extremePoints_unitClosedBall_eq`,
+  `CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub`:
+  The set of extreme points of the closed unit ball in a (nonunital) C⋆-algebra is
+  `{ x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 }`.
+* `CStarAlgebra.isUnital_iff`: A C⋆-algebra is unital iff the extreme points of the closed unit ball
   is nonempty.
-* `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: the star
+* `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: The star
   projections in a C⋆-algebra are exactly the extreme points of the nonnegative closed unit ball.
-
-## TODO
-
-+ Prove that the conclusion of `eq_zero_of_mem_extremePoints_unitClosedBall` (private lemma) is
-  in fact also sufficient to conclude that `x` is an extreme point of the closed unit ball.
-  Consequently, this characterizes the extreme points of the closed unit ball in unital C⋆-algebra.
+* `mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary`: The
+  extreme points of the self-adjoint closed unit ball is exactly the set of self-adjoint unitaries.
 
 ## References
 
@@ -220,7 +220,7 @@ theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
 /-- For the nonunital version see `extremePoints_unitClosedBall_eq`. -/
 theorem CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub {A : Type*} [CStarAlgebra A] :
     extremePoints ℝ (closedBall 0 1) =
-      {x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0} := by
+      { x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 } := by
   simp [extremePoints_unitClosedBall_eq, sub_mul, mul_sub]
   grind
 
