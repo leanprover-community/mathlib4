@@ -206,7 +206,8 @@ theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
     grw [star_left_conjugate_le_norm_smul .., CStarRing.norm_star_mul_self, hc, hc]
     · simp [← hpv, ← mul_assoc, hv.star_mul_mul_star_self]
     all_goals exact star_mul_self_nonneg _
-  /- And so `2 • (p + star (w * p) * (w * p)) ≤ 2 • p`. Thus `w * p = 0`. -/
+  /- And so using the fact that `‖v + w‖ ≤ 1` and `‖v - w‖ ≤ 1`, we get
+  `2 • (p + star (w * p) * (w * p)) ≤ 2 • p`. Thus `w * p = 0`. -/
   have := calc
     _ ≥ _ := add_le_add (hc h1) (hc h2)
     _ = p + p + (star (w * p) * (w * p) + star (w * p) * (w * p)) := by
