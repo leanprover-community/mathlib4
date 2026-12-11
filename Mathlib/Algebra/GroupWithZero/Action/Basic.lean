@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Action.Prod
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions of group actions
 

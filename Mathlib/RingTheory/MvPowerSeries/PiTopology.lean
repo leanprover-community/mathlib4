@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Instances.ENat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Product topology on multivariate power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`
@@ -23,9 +26,9 @@ When `R` has `UniformSpace R`, we define the corresponding uniform structure.
 This topology can be included by writing `open scoped MvPowerSeries.WithPiTopology`.
 
 When the type of coefficients has the discrete topology, it corresponds to the topology defined by
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2][bourbaki1981].
+{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2].
 
-It is *not* the adic topology in general.
+It is _not_ the adic topology in general.
 
 ## Main results
 
@@ -52,7 +55,7 @@ TODO: add the similar result for the series of homogeneous components.
 ## Implementation notes
 
 In `Mathlib/RingTheory/MvPowerSeries/LinearTopology.lean`, we generalize the criterion for
-topological nilpotency by proving that, if the base ring is equipped with a *linear* topology, then
+topological nilpotency by proving that, if the base ring is equipped with a _linear_ topology, then
 a power series is topologically nilpotent if and only if its constant coefficient is.
 This is lemma `MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constantCoeff`.
 
@@ -63,7 +66,7 @@ formalizing this yields a few (minor) annoyances:
   (likely, in a new dedicated file);
 * we would have to work in `CommRing`s rather than `CommSemiring`s (this probably does not
   matter in any way though);
-* because `isTopologicallyNilpotent_of_constantCoeff_isNilpotent` holds for *any* topology,
+* because `isTopologicallyNilpotent_of_constantCoeff_isNilpotent` holds for _any_ topology,
   not necessarily discrete nor linear, the proof going through the general case involves
   juggling a bit with the topologies.
 
@@ -219,7 +222,7 @@ theorem isTopologicallyNilpotent_of_constantCoeff_zero [CommSemiring R]
 
 /-- Assuming the base ring has a discrete topology, the powers of a `MvPowerSeries` converge to 0
 iff its constant coefficient is nilpotent.
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981]
+{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, corollary of prop. 3]
 
 See also `MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constantCoeff`. -/
 theorem isTopologicallyNilpotent_iff_constantCoeff_isNilpotent

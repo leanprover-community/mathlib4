@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Increment
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Szemerédi's Regularity Lemma
 
@@ -19,11 +22,11 @@ any graph on at least `l` vertices can be partitioned into at least `l` parts an
 such that the resulting partitioned graph is `ε`-uniform.
 
 This statement is very robust to tweaking and many different versions exist. Here, we prove the
-version where the resulting partition is equitable (aka an *equipartition*), namely all parts have
+version where the resulting partition is equitable (aka an _equipartition_), namely all parts have
 the same size up to a difference of `1`.
 
 The proof we formalise goes as follows:
-1. Define an auxiliary measure of edge density, the *energy* of a partition.
+1. Define an auxiliary measure of edge density, the _energy_ of a partition.
 2. Start with an arbitrary equipartition of size `l`.
 3. Repeatedly break up the parts of the current equipartition in a big but controlled number of
   parts. The key point is to break along the witnesses of non-uniformity, so that a lesser portion
@@ -60,7 +63,7 @@ We currently only prove the equipartition version of SRL.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 public section

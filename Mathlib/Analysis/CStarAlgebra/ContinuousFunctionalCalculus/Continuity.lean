@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuity of the continuous functional calculus in each variable
 
 The continuous functional calculus is a map which takes a pair `a : A` (`A` is a C⋆-algebra) and
@@ -338,7 +341,7 @@ theorem ContinuousOn.cfc' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s)
 and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
-This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `ContinuousOn.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets. -/
@@ -389,7 +392,7 @@ theorem Continuous.cfc' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s) (
 predicate `p` associated to `𝕜` and `s` is a common neighborhood of the spectra of `a x` for
 all `x`, then `fun x ↦ cfc f (a x)` is continuous.
 
-This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `Continuous.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets. -/
@@ -524,7 +527,7 @@ and `a x` is nonnegative for all `x ∈ t` and `s` is a common neighborhood of t
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets. -/
@@ -576,7 +579,7 @@ for all `x` and `s` is a common neighborhood of the spectra of `a x` for all `x`
 `fun x ↦ cfc f (a x)` is continuous.
 
 This is weaker than `Continuous.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets. -/
@@ -886,7 +889,7 @@ and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common n
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
 compact sets. -/
@@ -940,7 +943,7 @@ theorem Continuous.cfcₙ' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s
 satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the quasispectra
 of `a x` for all `x`, then `fun x ↦ cfcₙ f (a x)` is continuous.
 
-This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a _neighborhood_ of
 the quasispectra, but in practice it is often easier to apply because `s` is not required to be
 compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
@@ -1081,7 +1084,7 @@ theorem ContinuousOn.cfcₙ_nnreal' [TopologicalSpace X] {s : Set ℝ≥0} (hs :
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets. -/
@@ -1135,7 +1138,7 @@ nonnegative for all `x` and `s` is a common neighborhood of the quasispectra of 
 then `fun x ↦ cfcₙ f (a x)` is continuous.
 
 This is weaker than `Continuous.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets. -/

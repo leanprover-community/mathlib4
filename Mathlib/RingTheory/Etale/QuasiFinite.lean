@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.ZariskisMainTheorem
 
 import Mathlib.RingTheory.Ideal.Quotient.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Etale local structure of finite maps
 

@@ -11,6 +11,9 @@ public import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Analysis.LocallyConvex.AbsConvex
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Michael's selection theorem
 

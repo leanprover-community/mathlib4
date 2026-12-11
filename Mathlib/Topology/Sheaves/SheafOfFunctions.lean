@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Sheaves.PresheafOfFunctions
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaf conditions for presheaves of (continuous) functions.
 

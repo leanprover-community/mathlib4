@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Abelian.Images
 public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Every NonPreadditiveAbelian category is preadditive
 
@@ -44,7 +47,7 @@ reconstruct any natural preadditive structure the category may have.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

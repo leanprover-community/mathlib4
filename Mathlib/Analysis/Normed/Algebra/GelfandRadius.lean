@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Subadditive
 import Mathlib.Algebra.Order.Group.DenselyOrdered
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Gelfand radius in a normed ring
 

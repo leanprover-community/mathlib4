@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Defs.Ultrafilter
 public import Mathlib.Topology.Ultrafilter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compact sets and compact spaces
 
@@ -527,7 +530,7 @@ protected theorem IsCompact.insert (hs : IsCompact s) (a) : IsCompact (insert a 
   isCompact_singleton.union hs
 
 /-- If `V : ι → Set X` is a decreasing family of closed compact sets then any neighborhood of
-`⋂ i, V i` contains some `V i`. We assume each `V i` is compact *and* closed because `X` is
+`⋂ i, V i` contains some `V i`. We assume each `V i` is compact _and_ closed because `X` is
 not assumed to be Hausdorff. See `exists_subset_nhds_of_isCompact` for a version assuming this. -/
 theorem exists_subset_nhds_of_isCompact' [Nonempty ι] {V : ι → Set X}
     (hV : Directed (· ⊇ ·) V) (hV_cpct : ∀ i, IsCompact (V i)) (hV_closed : ∀ i, IsClosed (V i))

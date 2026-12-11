@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import Mathlib.Topology.Homotopy.Product
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental groupoid preserves products
 

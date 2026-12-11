@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spectrum and quasispectrum of products
 

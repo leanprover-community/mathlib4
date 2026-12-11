@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FreeModule.PID
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattices
 
@@ -44,7 +47,7 @@ quotient by it is the vertex set of the Bruhat-Tits tree of `GL 2 K`.
 
 ## References
 
-* [S. Viguié, *Index-modules and applications*][viguie2011]
+* {cite "viguie2011"}[S. Viguié, _Index-modules and applications_]
 -/
 @[expose] public section
 

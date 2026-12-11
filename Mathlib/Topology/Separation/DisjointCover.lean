@@ -13,6 +13,9 @@ public import Mathlib.Topology.Sets.OpenCover
 
 import Mathlib.Order.Disjointed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disjoint covers of profinite spaces
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Total separatedness of nonarchimedean groups
 
@@ -26,7 +29,7 @@ is implied by the fact that a nonarchimedean group is totally separated.
 
 ## References
 
-See Proposition 2.3.9 and Problem 63 in [F. Q. Gouvêa, *p-adic numbers*][gouvea1997].
+See Proposition 2.3.9 and Problem 63 in {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_].
 -/
 
 public section

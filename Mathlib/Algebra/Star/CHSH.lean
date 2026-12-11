@@ -70,9 +70,9 @@ There is a CHSH tuple in 4-by-4 matrices such that
 ## References
 
 * [Clauser, Horne, Shimony, Holt,
-  *Proposed experiment to test local hidden-variable theories*][zbMATH06785026]
-* [Bell, *On the Einstein Podolsky Rosen Paradox*][MR3790629]
-* [Tsirelson, *Quantum generalizations of Bell's inequality*][MR577178]
+  _Proposed experiment to test local hidden-variable theories_][zbMATH06785026]
+* [Bell, _On the Einstein Podolsky Rosen Paradox_][MR3790629]
+* [Tsirelson, _Quantum generalizations of Bell's inequality_][MR577178]
 -/
 
 public section
@@ -108,7 +108,7 @@ theorem CHSH_id [CommRing R] {A₀ A₁ B₀ B₁ : R} (A₀_inv : A₀ ^ 2 = 1)
       4 * (2 - A₀ * B₀ - A₀ * B₁ - A₁ * B₀ + A₁ * B₁) := by
   grind
 
-/-- Given a CHSH tuple (A₀, A₁, B₀, B₁) in a *commutative* ordered \*-algebra over ℝ,
+/-- Given a CHSH tuple (A₀, A₁, B₀, B₁) in a _commutative_ ordered \*-algebra over ℝ,
 `A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2`.
 
 (We could work over ℤ[⅟2] if we wanted to!)

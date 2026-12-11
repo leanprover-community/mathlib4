@@ -248,14 +248,14 @@ In general, neither of meagre and measure zero implies the other.
   of measure `α`. Cantor sets are nowhere dense (hence meagre). Taking a countable union of
   fat Cantor sets whose measure approaches 1 even yields a meagre set of measure 1.
 
-However, with respect to a measure which is positive on non-empty open sets, *closed* measure
+However, with respect to a measure which is positive on non-empty open sets, _closed_ measure
 zero sets are nowhere dense and σ-compact measure zero sets in a Hausdorff space are meagre.
 -/
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] {s : Set X}
   {μ : Measure X} [IsOpenPosMeasure μ]
 
-/-- A *closed* measure zero subset is nowhere dense. (Closedness is required: for instance, the
+/-- A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
 rational numbers are countable (thus have measure zero), but are dense (hence not nowhere dense).)
 -/
 lemma IsNowhereDense.of_isClosed_null (h₁s : IsClosed s) (h₂s : μ s = 0) :

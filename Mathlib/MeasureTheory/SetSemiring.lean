@@ -10,6 +10,9 @@ public import Mathlib.Order.Partition.Finpartition
 public import Mathlib.Order.SetAccumulate
 public import Mathlib.Order.SupClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Semirings and rings of sets
 
 A semi-ring of sets `C` (in the sense of measure theory) is a family of sets containing `∅`,

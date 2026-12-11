@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Distribution.FourierMultiplier
 public import Mathlib.Analysis.Fourier.LpSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Sobolev tempered distributions
 
 In this file we define Sobolev spaces on normed vector spaces via the Fourier transform.
@@ -44,8 +47,8 @@ The bundled variant of `TemperedDistribution.MemSobolev` is called `BesselPotent
 
 ## References
 
-* [M. Taylor, *Partial Differential Equations 1*][taylorPDE1]
-* [W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*][mclean2000]
+* {cite "taylorPDE1"}[M. Taylor, _Partial Differential Equations 1_]
+* {cite "mclean2000"}[W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_]
 -/
 
 @[expose] public noncomputable section

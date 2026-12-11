@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Module.Lattice.Discrete
 public import Mathlib.Analysis.BoxIntegral.Integrability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unit Partition
 

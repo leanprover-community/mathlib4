@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Split
 public import Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filters used in box-based integrals
 
@@ -61,7 +64,7 @@ the library.
   `bDistortion = false`): this value corresponds to the most natural generalization of
   Henstock-Kurzweil integral to higher dimension; the only (but important!) difference between this
   theory and Riemann integral is that instead of a constant upper estimate on the size of all boxes
-  of a partition, we require that the partition is *subordinate* to a possibly discontinuous
+  of a partition, we require that the partition is _subordinate_ to a possibly discontinuous
   function `r : (ι → ℝ) → {x : ℝ | 0 < x}`, i.e. each box `J` is included in a closed ball with
   center `π.tag J` and radius `r J`.
 

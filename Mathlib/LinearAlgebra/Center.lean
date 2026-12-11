@@ -8,11 +8,14 @@ module
 
 public import Mathlib.LinearAlgebra.Transvection.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Center of the algebra of linear endomorphisms
 
 If `V` is an `R`-module, we say that an endomorphism `f : Module.End R V`
-is a *homothety* with central ratio if there exists `a ∈ Set.center R`
+is a _homothety_ with central ratio if there exists `a ∈ Set.center R`
 such that `f x = a • x` for all `x`.
 By `Module.End.mem_subsemiringCenter_iff`, these linear maps constitute
 the center of `Module.End R V`.
@@ -103,8 +106,8 @@ which switches the use of `StrongRankInduction` and `finrank`
 for the cardinality of a given basis.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : R`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     [Ring R] [IsDomain R] [AddCommGroup V] [Module R V]
     {f : V →ₗ[R] V}
@@ -139,8 +142,8 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     simp only [Nat.succ_eq_add_one, Nat.reduceAdd,
       LinearIndependent.pair_iff, not_forall, not_and] at h
     obtain ⟨s, t, h, hst⟩ := h
-    simp only [b.ext_elem_iff, map_add, _root_.map_smul, coe_add, Finsupp.coe_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    simp only [b.ext_elem_iff, map_add, _root_.map_smul, add_apply, smul_apply, smul_eq_mul,
+      map_zero, zero_apply] at h
     have hx : x = b i + r • b j := by
       simp only [Basis.repr_symm_apply, linearCombination_apply, x]
       rw [← add_right_cancel_iff, sum_update_add] <;>
@@ -189,8 +192,8 @@ When `R` does not satisfy `StrongRankCondition`, use
 `LinearMap.exists_mem_center_apply_eq_smul_of_basis`.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : R`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent
     [Ring R] [IsDomain R] [StrongRankCondition R]
     [AddCommGroup V] [Module R V] [Free R V]

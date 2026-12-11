@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.CoprodI
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pushouts of Monoids and Groups
 

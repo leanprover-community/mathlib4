@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structures on the type of nonnegative elements
 -/
