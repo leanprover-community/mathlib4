@@ -11,7 +11,8 @@ public import Mathlib.Topology.Order.LeftRightLim
 
 import Mathlib.Topology.MetricSpace.Bounded
 
-/-! # Càdlàg functions
+/-!
+# Càdlàg functions
 
 This file defines _càdlàg functions_, i.e. right-continuous functions with left limits. These
 are for instance a common hypothesis made on stochastic processes.

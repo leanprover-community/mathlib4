@@ -55,9 +55,11 @@ universe u v w
 
 namespace Ordinal
 
-/-- An ordinal is initial when it is the first ordinal with a given cardinality.
+/--
+An ordinal is initial when it is the first ordinal with a given cardinality.
 
-This is written as `o.card.ord = o`, i.e. `o` is the smallest ordinal with cardinality `o.card`. -/
+This is written as `o.card.ord = o`, i.e. `o` is the smallest ordinal with cardinality `o.card`.
+-/
 def IsInitial (o : Ordinal) : Prop :=
   o.card.ord = o
 
@@ -283,10 +285,12 @@ end Ordinal
 
 namespace Cardinal
 
-/-- The "pre-aleph" function gives the cardinals listed by their ordinal index. `preAleph n = n`,
+/--
+The "pre-aleph" function gives the cardinals listed by their ordinal index. `preAleph n = n`,
 `preAleph ω = ℵ₀`, `preAleph (ω + 1) = succ ℵ₀`, etc.
 
-For the more common aleph function skipping over finite cardinals, see `Cardinal.aleph`. -/
+For the more common aleph function skipping over finite cardinals, see `Cardinal.aleph`.
+-/
 def preAleph : Ordinal.{u} ≃o Cardinal.{u} :=
   (enum _ isCofinal_setOfPred_isInitial).trans isInitialIso
 
@@ -549,11 +553,13 @@ end Cardinal
 
 namespace Cardinal
 
-/-- The "pre-beth" function is defined so that `preBeth o` is the supremum of `2 ^ preBeth a` for
+/--
+The "pre-beth" function is defined so that `preBeth o` is the supremum of `2 ^ preBeth a` for
 `a < o`. This implies `beth 0 = 0`, `beth (succ o) = 2 ^ beth o`, and that for a limit ordinal `o`,
 `beth o` is the supremum of `beth a` for `a < o`.
 
-For the usual function starting at `ℵ₀`, see `Cardinal.beth`. -/
+For the usual function starting at `ℵ₀`, see `Cardinal.beth`.
+-/
 def preBeth (o : Ordinal.{u}) : Cardinal.{u} :=
   ⨆ a : Iio o, 2 ^ preBeth a
 termination_by o

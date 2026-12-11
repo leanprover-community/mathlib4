@@ -91,7 +91,8 @@ variable {R A B S : Type*}
 variable [CommRing R] [CommRing A] [Ring B] [CommRing S]
 variable [Algebra R A] [Algebra R B] {f : R →+* S}
 
-/-- The [Kurosh problem](https://en.wikipedia.org/wiki/Kurosh_problem) asks to show that
+/--
+The [Kurosh problem](https://en.wikipedia.org/wiki/Kurosh_problem) asks to show that
   this is still true when `A` is not necessarily commutative and `R` is a field, but it has
   been solved in the negative. See https://arxiv.org/pdf/1706.02383.pdf for criteria for a
   finitely generated algebraic (= integral) algebra over a field to be finite dimensional.

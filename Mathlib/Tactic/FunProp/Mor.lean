@@ -117,9 +117,11 @@ def app (f : Expr) (arg : Arg) : Expr :=
   | none => f.app arg.expr
   | some coe => (coe.app f).app arg.expr
 
-/-- Given `e = f a₁ a₂ ... aₙ`, returns `k f #[a₁, ..., aₙ]` where `f` can be bundled morphism.
+/--
+Given `e = f a₁ a₂ ... aₙ`, returns `k f #[a₁, ..., aₙ]` where `f` can be bundled morphism.
 
-`∀ x, p x` is represented as `Forall p`. -/
+`∀ x, p x` is represented as `Forall p`.
+-/
 partial def withApp {α} (e : Expr) (k : Expr → Array Arg → MetaM α) : MetaM α :=
   go e #[]
 where

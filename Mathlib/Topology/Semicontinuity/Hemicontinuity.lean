@@ -13,7 +13,8 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.Compact
 
-/-! # Hemicontinuity
+/-!
+# Hemicontinuity
 
 This files provides basic facts about upper and lower hemicontinuity of correspondences
 `f : α → Set β`.
@@ -150,7 +151,8 @@ lemma isOpenMap_iff_lowerHemicontinuous {f : α → β} :
 
 section singleton_maps
 
-/-! ### Singleton maps
+/-!
+### Singleton maps
 
 Functions `f : α → β` are continuous if and only if they are lower hemicontinuous if and only if
 they are upper hemicontinuous. This is in the sense that the map `g : α → Set β` given by
@@ -356,13 +358,15 @@ lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
 
 /-! ### Sequential characterizations -/
 
-/-- **Sequential characterization of upper hemicontinuity**:
+/--
+**Sequential characterization of upper hemicontinuity**:
 A set-valued function `f : α → Set β` is upper hemicontinuous at `x₀ : α` if for every pair
 of sequences `x : ℕ → α` and `y : ℕ → β` such that `x` tends to `x₀` and `y n ∈ f (x n)` and
 `y` tends to `y₀ : β`, then `y₀ ∈ f x₀`. This requires that there is some (sequentially) compact
 set containing all `f x'` for `x'` sufficiently close to `x`.
 
-This is a partial converse of `UpperHemicontinuousAt.mem_of_tendsto`. -/
+This is a partial converse of `UpperHemicontinuousAt.mem_of_tendsto`.
+-/
 lemma UpperHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGenerated]
     {K : Set β} (hK : IsSeqCompact K) (hf : ∀ᶠ x in 𝓝 x₀, f x ⊆ K)
     (h : ∀ x : ℕ → α, Tendsto x atTop (𝓝 x₀) →
@@ -378,12 +382,14 @@ lemma UpperHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGen
   specialize h (x ∘ φ) (hx.comp hφ.tendsto_atTop) (y ∘ φ) (fun n ↦ (hy _).1) _ hyφ
   exact ⟨y₀, h, ht.closure_eq ▸ mem_closure_of_tendsto hyφ <| .of_forall fun n ↦ (hy _).2⟩
 
-/-- **Sequential characterization of upper hemicontinuity**:
+/--
+**Sequential characterization of upper hemicontinuity**:
 If `β` is a regular space and `f : α → Set β` is upper hemicontinuous at `x₀` and `f x₀` is
 closed, then for any sequences `x` and `y` (in `α` and `β`, respectively) tending to `x₀` and `y₀`,
 respectively, if `y n ∈ f (x n)` frequently, then `y₀ ∈ f x₀`.
 
-This is a partial converse of `UpperHemicontinuousAt.of_sequences`. -/
+This is a partial converse of `UpperHemicontinuousAt.of_sequences`.
+-/
 lemma UpperHemicontinuousAt.mem_of_tendsto {ι : Type*} [RegularSpace β] {x₀ : α}
     {l : Filter ι} (hf : UpperHemicontinuousAt f x₀) (hf_closed : IsClosed (f x₀))
     {x : ι → α} (hx : Tendsto x l (𝓝 x₀))
@@ -417,12 +423,14 @@ lemma LowerHemicontinuousAt.of_sequences {x₀ : α} [(𝓝 x₀).IsCountablyGen
   obtain ⟨n, hn⟩ := (hy_lim.eventually (hU.mem_nhds hy₀U)).exists
   exact hxU n ⟨y n, hy_mem n, hn⟩
 
-/-- **Sequential characterization of lower hemicontinuity**:
+/--
+**Sequential characterization of lower hemicontinuity**:
 If `f : α → Set β` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated, and
 `x : ℕ → α` tends to `x₀`, then there is a companion sequence `y : ℕ → β` that tends to `y₀` with
 `y n ∈ f (x n)` for all sufficiently large `n`.
 
-This is a partial converse of `LowerHemicontinuousAt.of_sequences`. -/
+This is a partial converse of `LowerHemicontinuousAt.of_sequences`.
+-/
 lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : α} (hf : LowerHemicontinuousAt f x₀)
     {x : ℕ → α} (hx : Tendsto x atTop (𝓝 x₀)) {y₀ : β} (hy₀ : y₀ ∈ f x₀)
     [(𝓝 y₀).IsCountablyGenerated] :
@@ -446,7 +454,8 @@ lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : α} (hf : LowerHemicontin
   filter_upwards [hev k, eventually_ge_atTop k] with n hk hkn
   exact hUbasis.antitone (Nat.le_findGreatest hkn hk) (hy n (key n k hkn hk)).2
 
-/-- **Lower hemicontinuity along a countably generated filter** (subsequence form):
+/--
+**Lower hemicontinuity along a countably generated filter** (subsequence form):
 if `f : α → Set β` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated and
 `x : ι → α` tends to `x₀` along a nontrivial countably generated filter `l`, then some sequence
 `u : ℕ → ι` converging to `l` admits a companion `y : ℕ → β` tending to `y₀` with
@@ -501,7 +510,8 @@ lemma LowerHemicontinuous.inter_hasOpenCGraph [TopologicalSpace β] {f g : α �
   intro x' ⟨hx'U, z, hzf, hzt, hzV⟩
   exact ⟨z, ⟨hzf, hUV (Set.mk_mem_prod hx'U hzV)⟩, hzt⟩
 
-/-! ### Uniform Limits
+/-!
+### Uniform Limits
 
 Like continuity, hemicontinuity is preserved under certain uniform limits, where the uniformity on
 the target `Set β` is the Hausdorff uniformity. In this section, we prove this result for both

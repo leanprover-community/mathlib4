@@ -64,11 +64,13 @@ algebra `A`. -/
 def resolventSet (a : A) : Set R :=
   {r : R | IsUnit (↑ₐ r - a)}
 
-/-- Given a commutative ring `R` and an `R`-algebra `A`, the _spectrum_ of `a : A`
+/--
+Given a commutative ring `R` and an `R`-algebra `A`, the _spectrum_ of `a : A`
 is the `Set R` consisting of those `r : R` for which `r•1 - a` is not a unit of the
 algebra `A`.
 
-The spectrum is simply the complement of the resolvent set. -/
+The spectrum is simply the complement of the resolvent set.
+-/
 def spectrum (a : A) : Set R :=
   (resolventSet R a)ᶜ
 

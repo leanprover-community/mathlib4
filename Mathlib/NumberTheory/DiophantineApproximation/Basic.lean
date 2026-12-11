@@ -90,11 +90,13 @@ such that `q.den ≤ n` and `|ξ - q| ≤ 1/((n+1)*q.den)`.
 
 open Finset Int
 
-/-- _Dirichlet's approximation theorem:_
+/--
+_Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there are integers `j` and `k`,
 with `0 < k ≤ n` and `|k*ξ - j| ≤ 1/(n+1)`.
 
-See also `Real.exists_nat_abs_mul_sub_round_le`. -/
+See also `Real.exists_nat_abs_mul_sub_round_le`.
+-/
 theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     ∃ j k : ℤ, 0 < k ∧ k ≤ n ∧ |↑k * ξ - j| ≤ 1 / (n + 1) := by
   let f : ℤ → ℤ := fun m => ⌊fract (ξ * m) * (n + 1)⌋
@@ -142,11 +144,13 @@ theorem exists_nat_abs_mul_sub_round_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
   rw [← hk] at hk₀ hk₁ h
   exact ⟨k.toNat, natCast_pos.mp hk₀, Nat.cast_le.mp hk₁, (round_le (↑k.toNat * ξ) j).trans h⟩
 
-/-- _Dirichlet's approximation theorem:_
+/--
+_Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there is a fraction `q`
 such that `q.den ≤ n` and `|ξ - q| ≤ 1/((n+1)*q.den)`.
 
-See also `AddCircle.exists_norm_nsmul_le`. -/
+See also `AddCircle.exists_norm_nsmul_le`.
+-/
 theorem exists_rat_abs_sub_le_and_den_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     ∃ q : ℚ, |ξ - q| ≤ 1 / ((n + 1) * q.den) ∧ q.den ≤ n := by
   obtain ⟨j, k, hk₀, hk₁, h⟩ := exists_int_int_abs_mul_sub_le ξ n_pos

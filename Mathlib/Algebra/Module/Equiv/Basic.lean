@@ -360,7 +360,8 @@ theorem piApply_apply_apply {V : M → Type*}
 variable (R S M)
 variable [Semiring R] [Semiring S] [AddCommMonoid M] [Module R M]
 
-/-- The equivalence between R-linear maps from `R` to `M`, and points of `M` itself.
+/--
+The equivalence between R-linear maps from `R` to `M`, and points of `M` itself.
 This says that the forgetful functor from `R`-modules to types is representable, by `R`.
 
 This is an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
@@ -536,9 +537,11 @@ theorem toLinearMap_ofLinearMap (h₁ h₂) : (ofLinearMap f g h₁ h₂ : M ≃
 
 @[deprecated (since := "2026-08-04")] alias ofLinear_toLinearMap := toLinearMap_ofLinearMap
 
-/-- The equivalence created from `LinearMap.id` maps is definitionally `LinearEquiv.refl R M`.
+/--
+The equivalence created from `LinearMap.id` maps is definitionally `LinearEquiv.refl R M`.
 
-See also `ofLinearMap_id_left` and `ofLinearMap_id_right` for stronger but non-defeq versions. -/
+See also `ofLinearMap_id_left` and `ofLinearMap_id_right` for stronger but non-defeq versions.
+-/
 @[simp]
 theorem ofLinearMap_id : ofLinearMap .id .id rfl rfl = .refl R M := rfl
 

@@ -164,8 +164,10 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
 @[simp]
 def multSum (d : ℕ) : ℝ := ∑ n ∈ s.support, if d ∣ n then s.weights n else 0
 
-/-- The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
-  fails to approximate the proportion of the weight that is a multiple of `d`. -/
+/--
+The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
+  fails to approximate the proportion of the weight that is a multiple of `d`.
+-/
 @[simp]
 def rem (d : ℕ) : ℝ := s.multSum d - s.nu d * s.totalMass
 
@@ -188,8 +190,10 @@ theorem siftedSum_eq_sum_support_mul_ite :
   simp_rw [mul_ite, mul_one, mul_zero]
 
 omit s in
-/-- A sequence of coefficients $\mu^{+}$ is upper Moebius if $\mu * \zeta ≤ \mu^{+} * \zeta$. These
-  coefficients then yield an upper bound on the sifted sum. -/
+/--
+A sequence of coefficients $\mu^{+}$ is upper Moebius if $\mu * \zeta ≤ \mu^{+} * \zeta$. These
+  coefficients then yield an upper bound on the sifted sum.
+-/
 def IsUpperMoebius (muPlus : ℕ → ℝ) : Prop :=
   ∀ n : ℕ, (if n = 1 then 1 else 0) ≤ ∑ d ∈ n.divisors, muPlus d
 
@@ -272,9 +276,11 @@ section SelbergTerms
 
 variable {s : BoundingSieve}
 
-/-- These are the terms that appear in the sum `S` in the main term of the fundamental theorem.
+/--
+These are the terms that appear in the sum `S` in the main term of the fundamental theorem.
 
-$$S = \sum_{l \mid P, l \le \sqrt{y}} g(l)$$ -/
+$$S = \sum_{l \mid P, l \le \sqrt{y}} g(l)$$
+-/
 def selbergTerms : ArithmeticFunction ℝ :=
   s.nu.pmul (.prodPrimeFactors fun p ↦  (1 - s.nu p)⁻¹)
 

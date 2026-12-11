@@ -51,7 +51,8 @@ local notation "ε " σ:arg => ((sign σ : ℤ) : R)
 def detRowAlternating : (n → R) [⋀^n]→ₗ[R] R :=
   MultilinearMap.alternatization ((MultilinearMap.mkPiAlgebra R n R).compLinearMap LinearMap.proj)
 
-/-- The determinant of a matrix given by the Leibniz formula.
+/--
+The determinant of a matrix given by the Leibniz formula.
 
 This is available in bundled forms as:
 
@@ -469,7 +470,8 @@ theorem det_updateCol_sum (A : Matrix n n R) (j : n) (c : n → R) :
 
 section DetEq
 
-/-! ### `det_eq` section
+/-!
+### `det_eq` section
 
 Lemmas showing the determinant is invariant under a variety of operations.
 -/

@@ -29,7 +29,8 @@ variable {R : Type*} {α : Type v} {β : Type w}
 
 namespace Matrix
 
-/-- The conjugate transpose of a matrix defined in term of `star`.
+/--
+The conjugate transpose of a matrix defined in term of `star`.
 
 This is available in bundled forms as:
 
@@ -130,7 +131,8 @@ section ConjTranspose
 
 open Matrix
 
-/-- Tell `simp` what the entries are in a conjugate transposed matrix.
+/--
+Tell `simp` what the entries are in a conjugate transposed matrix.
 
   Compare with `mul_apply`, `diagonal_apply_eq`, etc.
 -/
@@ -268,7 +270,8 @@ theorem conjTranspose_sub [AddGroup α] [StarAddMonoid α] (M N : Matrix m n α)
     (M - N)ᴴ = Mᴴ - Nᴴ :=
   Matrix.ext <| by simp
 
-/-- Note that `StarModule` is quite a strong requirement; as such we also provide the following
+/--
+Note that `StarModule` is quite a strong requirement; as such we also provide the following
 variants which this lemma would not apply to:
 
 * `Matrix.conjTranspose_smul_non_comm`

@@ -284,10 +284,12 @@ theorem IsHilbertSum.mkInternal [∀ i, CompleteSpace <| F i]
     IsHilbertSum 𝕜 (fun i => F i) fun i => (F i).subtypeₗᵢ :=
   IsHilbertSum.mk hFortho (by simpa [subtypeₗᵢ_toLinearMap, range_subtype] using hFtotal)
 
-/-- _A_ Hilbert sum `(E, V)` of `G` is canonically isomorphic to _the_ Hilbert sum of `G`,
+/--
+_A_ Hilbert sum `(E, V)` of `G` is canonically isomorphic to _the_ Hilbert sum of `G`,
 i.e `lp G 2`.
 
-Note that this goes in the opposite direction from `OrthogonalFamily.linearIsometry`. -/
+Note that this goes in the opposite direction from `OrthogonalFamily.linearIsometry`.
+-/
 noncomputable def IsHilbertSum.linearIsometryEquiv (hV : IsHilbertSum 𝕜 G V) : E ≃ₗᵢ[𝕜] lp G 2 :=
   LinearIsometryEquiv.symm <|
     LinearIsometryEquiv.ofSurjective hV.OrthogonalFamily.linearIsometry hV.surjective_isometry
@@ -566,10 +568,12 @@ theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
       Set.mem_iUnion_of_mem {i} <| Finset.mem_coe.mpr <| Finset.mem_image_of_mem _ <|
       Finset.mem_singleton_self i))
 
-/-- In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
+/--
+In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
 
 Note that because of junk value alignment the finite-dimensionality assumption is not present (the
-LHS and RHS are both `0` in infinite dimensions). -/
+LHS and RHS are both `0` in infinite dimensions).
+-/
 protected theorem finrank_eq_natCard (b : HilbertBasis ι 𝕜 E) : Module.finrank 𝕜 E = Nat.card ι :=
   b.orthonormal.linearIndependent.finrank_eq_natCard_of_dense <|
     Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span

@@ -128,9 +128,11 @@ def minSqFac (n : ℕ) : Option ℕ :=
     if 2 ∣ n' then some 2 else minSqFacAux n' 3
   else minSqFacAux n 3
 
-/-- The correctness property of the return value of `minSqFac`.
+/--
+The correctness property of the return value of `minSqFac`.
   * If `none`, then `n` is squarefree;
-  * If `some d`, then `d` is a minimal square factor of `n` -/
+  * If `some d`, then `d` is a minimal square factor of `n`
+-/
 def MinSqFacProp (n : ℕ) : Option ℕ → Prop
   | none => Squarefree n
   | some d => Prime d ∧ d * d ∣ n ∧ ∀ p, Prime p → p * p ∣ n → d ≤ p

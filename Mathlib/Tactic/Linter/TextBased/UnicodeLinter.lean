@@ -192,7 +192,8 @@ public def unrestricted : Array Char := #[
   '⚠' -- ⚠️, ⚠. Lake output uses '⚠' and does not include the text selector.
 ]
 
-/-- If `false`, the character is not allowed in Mathlib.
+/--
+If `false`, the character is not allowed in Mathlib.
 
 Implemented using an allowlist consisting of:
 

@@ -35,17 +35,21 @@ section DyadicDiv
 
 variable (a b : Dyadic) (prec : ℕ)
 
-/-- Divide two dyadic numbers, rounding the quotient downward to the `2 ^ (-prec)` grid.
+/--
+Divide two dyadic numbers, rounding the quotient downward to the `2 ^ (-prec)` grid.
 
 The current implementation goes through `ℚ` (core's `Dyadic.divAtPrec`) and is a placeholder.
-TODO: replace this with a division that stays in `Dyadic`. -/
+TODO: replace this with a division that stays in `Dyadic`.
+-/
 @[expose]
 def Dyadic.fdiv : Dyadic := divAtPrec a b prec
 
-/-- Divide two dyadic numbers, rounding the quotient upward to the `2 ^ (-prec)` grid.
+/--
+Divide two dyadic numbers, rounding the quotient upward to the `2 ^ (-prec)` grid.
 
 The current implementation goes through `ℚ` (via `fdiv`) and is a placeholder.
-TODO: replace this with a division that stays in `Dyadic`. -/
+TODO: replace this with a division that stays in `Dyadic`.
+-/
 @[expose]
 def Dyadic.cdiv : Dyadic := -fdiv (-a) b prec
 
@@ -93,12 +97,14 @@ theorem le_map_divBound (a b : Option Dyadic) (prec : ℕ) {z : ℝ}
   apply hdiv a b rfl rfl |>.trans
   simpa only [toReal, ← Rat.cast_div] using mod_cast le_cdiv a b prec
 
-/-- Divide dyadic intervals, rounding finite quotient bounds outward to the `2 ^ (-prec)` grid.
+/--
+Divide dyadic intervals, rounding finite quotient bounds outward to the `2 ^ (-prec)` grid.
 
 When the denominator excludes zero, select the two extremal quotients directly. Infinite
 denominator bounds contribute the limiting value zero. When the denominator contains zero,
 include the value `x / 0 = 0` as well as the nonzero quotients. For nonempty inputs, the result is
-the smallest closed interval on this grid containing all real quotients. -/
+the smallest closed interval on this grid containing all real quotients.
+-/
 @[expose]
 def div (I J : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   if 0 < J.lb then
@@ -163,10 +169,12 @@ theorem div_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ J
       mul_nonneg, mul_nonneg_of_nonpos_of_nonpos,
       mul_nonpos_of_nonneg_of_nonpos, mul_nonpos_of_nonpos_of_nonneg]
 
-/-- Invert a dyadic interval, rounding the finite quotient bounds outward to the `2 ^ (-prec)` grid.
+/--
+Invert a dyadic interval, rounding the finite quotient bounds outward to the `2 ^ (-prec)` grid.
 
 This is division of the singleton interval `[1, 1]` by the given interval, so it inherits the
-handling of denominator bounds that contain zero. -/
+handling of denominator bounds that contain zero.
+-/
 @[expose]
 def inv (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   div (.singleton 1) I prec

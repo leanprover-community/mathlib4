@@ -645,10 +645,12 @@ theorem prod_multiset_count_of_subset [DecidableEq M] (m : Multiset M) (s : Fins
   simp only [quot_mk_to_coe', prod_coe, coe_count]
   apply prod_list_count_of_subset l s
 
-/-- For any product along `{0, ..., n - 1}` of a commutative-monoid-valued function, we can verify
+/--
+For any product along `{0, ..., n - 1}` of a commutative-monoid-valued function, we can verify
 that it's equal to a different function just by checking ratios of adjacent terms up to `n`.
 
-This is a multiplicative discrete analogue of the fundamental theorem of calculus. -/
+This is a multiplicative discrete analogue of the fundamental theorem of calculus.
+-/
 @[to_additive /-- For any sum along `{0, ..., n - 1}` of a commutative-monoid-valued function, we
 can verify that it's equal to a different function just by checking differences of adjacent terms
 up to `n`.
@@ -768,10 +770,12 @@ theorem eq_of_card_le_one_of_prod_eq {s : Finset ι} (hc : #s ≤ 1) {f : ι →
     rw [card_eq_one] at h1
     grind
 
-/-- Taking a product over `s : Finset ι` is the same as multiplying the value on a single element
+/--
+Taking a product over `s : Finset ι` is the same as multiplying the value on a single element
 `f a` by the product of `s.erase a`.
 
-See `Multiset.prod_map_erase` for the `Multiset` version. -/
+See `Multiset.prod_map_erase` for the `Multiset` version.
+-/
 @[to_additive /-- Taking a sum over `s : Finset ι` is the same as adding the value on a single
 element `f a` to the sum over `s.erase a`.
 

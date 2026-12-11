@@ -229,13 +229,15 @@ section SMul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f f' : ℝ → ℝ} {g g' : ℝ → E}
 
-/-- Change of variables, general form. If `f` is continuous on `[a, b]` and has
+/--
+Change of variables, general form. If `f` is continuous on `[a, b]` and has
 right-derivative `f'` in `(a, b)`, `g` is continuous on `f '' (a, b)` and integrable on
 `f '' [a, b]`, and `f' x • (g ∘ f) x` is integrable on `[a, b]`,
 then we can substitute `u = f x` to get `∫ x in a..b, f' x • (g ∘ f) x = ∫ u in f a..f b, g u`.
 
 If the function `f` is monotone or antitone, see also `integral_deriv_smul_comp_of_deriv_nonneg`
-and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`. -/
+and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`.
+-/
 theorem integral_deriv_smul_comp''' (hf : ContinuousOn f [[a, b]])
     (hff' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivWithinAt f (f' x) (Ioi x) x)
     (hg_cont : ContinuousOn g (f '' Ioo (min a b) (max a b))) (hg1 : IntegrableOn g (f '' [[a, b]]))

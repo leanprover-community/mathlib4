@@ -941,16 +941,20 @@ lemma homologyι_naturality (φ : S₁ ⟶ S₂) [S₁.HasHomology] [S₂.HasHom
   simp only [homologyι, assoc, Iso.hom_inv_id_assoc]
 
 variable (C) in
-/-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+/--
+The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
+as a natural transformation`.
+-/
 @[simps]
 noncomputable def homologyπNatTrans [CategoryWithHomology C] :
     cyclesFunctor C ⟶ homologyFunctor C where
   app S := S.homologyπ
 
 variable (C) in
-/-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+/--
+The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
+as a natural transformation`.
+-/
 @[simps]
 noncomputable def homologyιNatTrans [CategoryWithHomology C] :
     homologyFunctor C ⟶ opcyclesFunctor C where

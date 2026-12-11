@@ -104,7 +104,8 @@ for the cardinality of a given basis.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
 then any `f` is _right_-multiplication by some `a : R`,
-but not necessarily _left_-multiplication by an element of the center of `R`. -/
+but not necessarily _left_-multiplication by an element of the center of `R`.
+-/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     [Ring R] [IsDomain R] [AddCommGroup V] [Module R V]
     {f : V →ₗ[R] V}
@@ -190,7 +191,8 @@ When `R` does not satisfy `StrongRankCondition`, use
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
 then any `f` is _right_-multiplication by some `a : R`,
-but not necessarily _left_-multiplication by an element of the center of `R`. -/
+but not necessarily _left_-multiplication by an element of the center of `R`.
+-/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent
     [Ring R] [IsDomain R] [StrongRankCondition R]
     [AddCommGroup V] [Module R V] [Free R V]

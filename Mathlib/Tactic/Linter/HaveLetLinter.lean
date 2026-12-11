@@ -34,7 +34,8 @@ open Lean Elab Command Meta
 
 namespace Mathlib.Linter
 
-/-- The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
+/--
+The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
 Type is not `Prop`.
 There are three settings:
 

@@ -143,13 +143,15 @@ so we cannot tolerate this universe bump.
 
 mutual
 
-/-- `ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
+/--
+`ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
 as the base of an exponent expression `e^n`. The `sum` constructor is only used when the exponent
 `n` is not a constant.
 
 Used to represent normalized natural number expressions in exponents.
 
-`ExBaseNat q($e)` is equivalent to `ExBase btℕ sℕ q($e)`, and one can cast between the two. -/
+`ExBaseNat q($e)` is equivalent to `ExBase btℕ sℕ q($e)`, and one can cast between the two.
+-/
 meta inductive ExBaseNat : (e : Q(ℕ)) → Type
   /--
   An atomic expression `e` with id `id`.
@@ -166,7 +168,8 @@ meta inductive ExBaseNat : (e : Q(ℕ)) → Type
   /-- A sum of monomials. -/
   | sum {e} (_ : ExSumNat e) : ExBaseNat e
 
-/-- `ExProdNat e` stores the structure of a normalized monomial expression `e : Q(ℕ)`.
+/--
+`ExProdNat e` stores the structure of a normalized monomial expression `e : Q(ℕ)`.
 A monomial here is a product of powers of `ExBaseNat` expressions, terminated by a (nonzero)
 constant coefficient.
 
@@ -306,10 +309,12 @@ structure RingCompute {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
     AtomM (Σ y : Q($α), ExSum BaseType sα q($y) × Q(∀ a : $α, $x • a = $y * a))
   /-- Evaluate the negation of a coefficient. -/
   neg {x : Q($α)} (rα : Q(CommRing $α)) : BaseType x → MetaM (Result BaseType q(-$x))
-  /-- Raise a coefficient to some natural power.
+  /--
+  Raise a coefficient to some natural power.
 
   The exponent is not necessarily a natural literal. If the tactic can only raise coefficients to
-  the power of a literal (e.g. `ring`), it should check for this and return `none` otherwise. -/
+  the power of a literal (e.g. `ring`), it should check for this and return `none` otherwise.
+  -/
   pow {x : Q($α)} {b : Q(ℕ)} : BaseType x → (vb : ExProdNat q($b)) →
     OptionT MetaM (Result BaseType q($x ^ $b))
   /-- Evaluate the inverse of a coefficient. -/
@@ -754,7 +759,8 @@ def evalNeg {a : Q($α)} (rα : Q(CommRing $α)) (va : ExSum bt sα a) :
 theorem sub_pf {R} [CommRing R] {a b c d : R}
     (_ : -b = c) (_ : a + c = d) : a - b = d := by subst_vars; simp [sub_eq_add_neg]
 
-/-- Subtracts two polynomials `va, vb` to get a normalized result polynomial.
+/--
+Subtracts two polynomials `va, vb` to get a normalized result polynomial.
 
 * `a - b = a + -b`
 -/
@@ -1244,7 +1250,8 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
-/-- Checks whether `e` would be processed by `eval` as a ring expression,
+/--
+Checks whether `e` would be processed by `eval` as a ring expression,
 or otherwise if it is an atom or something simplifiable via `norm_num`.
 
 We use this in `ring_nf` to avoid rewriting atoms unnecessarily.

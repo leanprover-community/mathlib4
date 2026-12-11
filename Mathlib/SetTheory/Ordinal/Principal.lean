@@ -52,10 +52,12 @@ variable {op : Ordinal → Ordinal → Ordinal}
 
 /-! ### Principal ordinals under an arbitrary operation -/
 
-/-- An ordinal `o` is said to be principal (or indecomposable) under an operation when `Iio o` is
+/--
+An ordinal `o` is said to be principal (or indecomposable) under an operation when `Iio o` is
 closed under that operation.
 
-For simplicity, we break usual convention and regard `0` as principal. -/
+For simplicity, we break usual convention and regard `0` as principal.
+-/
 def IsPrincipal (op : Ordinal → Ordinal → Ordinal) (o : Ordinal) : Prop :=
   ∀ ⦃a b⦄, a < o → b < o → op a b < o
 

@@ -116,7 +116,8 @@ theorem expSeries_eq_ofScalars : expSeries 𝕂 𝔸 = ofScalars 𝔸 fun n ↦ 
 variable {𝕂 𝔸}
 
 open scoped Classical in
-/-- `NormedSpace.exp : 𝔸 → 𝔸` is the exponential map. It is defined as the sum of the
+/--
+`NormedSpace.exp : 𝔸 → 𝔸` is the exponential map. It is defined as the sum of the
 `FormalMultilinearSeries` `expSeries ℚ 𝔸`.
 
 If `𝔸` can't be equipped with a `ℚ`-algebra structure, we use the junk value `1`. For details on why
@@ -125,7 +126,8 @@ this approach is taken, see the module documentation for
 
 Note that when `𝔸 = Matrix n n 𝕂`, this is the **Matrix Exponential**; see
 `Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean` for lemmas
-specific to that case. -/
+specific to that case.
+-/
 @[no_expose] noncomputable def exp (x : 𝔸) : 𝔸 :=
   if h : Nonempty (Algebra ℚ 𝔸) then
     letI _ := h.some

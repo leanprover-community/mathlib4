@@ -158,7 +158,8 @@ lemma fderivWithin_const_smul_field' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} 
   · exact fderivWithin_const_smul_field c hsx
   · simp [fderivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-/-- Special case of `fderiv_const_smul_of_invertible` over a division semiring: any constant is
+/--
+Special case of `fderiv_const_smul_of_invertible` over a division semiring: any constant is
 allowed.
 
 TODO: This would work for scalars in a `GroupWithZero` if we had a `DistribMulActionWithZero`

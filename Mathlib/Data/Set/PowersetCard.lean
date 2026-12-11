@@ -9,7 +9,8 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Data.ENat.Lattice
 
-/-! # Combinations
+/-!
+# Combinations
 
 Combinations in a type are finite subsets of given cardinality.
 

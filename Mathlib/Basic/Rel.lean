@@ -82,20 +82,24 @@ Simultaneously, uniform spaces need a theory of relations on a type `α` as elem
 
 variable {α β γ δ : Type*} {ι : Sort*}
 
-/-- A relation on `α` and `β`, aka a set-valued function, aka a partial multifunction.
+/--
+A relation on `α` and `β`, aka a set-valued function, aka a partial multifunction.
 
-We represent them as sets due to how relations are used in the context of uniform spaces. -/
+We represent them as sets due to how relations are used in the context of uniform spaces.
+-/
 abbrev SetRel (α β : Type*) := Set (α × β)
 
 namespace SetRel
 variable {R R₁ R₂ : SetRel α β} {S : SetRel β γ} {s s₁ s₂ : Set α} {t t₁ t₂ : Set β} {u : Set γ}
   {a a₁ a₂ : α} {b : β} {c : γ}
 
-/-- Notation for apply a relation `R : SetRel α β` to `a : α`, `b : β`,
+/--
+Notation for apply a relation `R : SetRel α β` to `a : α`, `b : β`,
 scoped to the `SetRel` namespace.
 
 Since `SetRel α β := Set (α × β)`, `a ~[R] b` is simply notation for `(a, b) ∈ R`, but this should
-be considered an implementation detail. -/
+be considered an implementation detail.
+-/
 scoped notation:50 a:50 " ~[" R "] " b:50 => (a, b) ∈ R
 
 variable (R) in

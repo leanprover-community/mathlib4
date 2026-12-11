@@ -65,20 +65,24 @@ theorem polar_eq_biInter_preimage (s : Set E) :
     B.polar s = ⋂ x ∈ s, ((B x) ⁻¹' Metric.closedBall (0 : 𝕜) 1) := by aesop
 
 variable {B} in
-/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if the topology on `F` is stronger than the weak
+/--
+For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if the topology on `F` is stronger than the weak
 topology induced by `B.flip` (i.e., for each `x : E`, `B x` is continuous), then the polar (under
 `B`) of any set `s : Set E` is closed.
 
-See also `LinearMap.isClosed_polar`. -/
+See also `LinearMap.isClosed_polar`.
+-/
 theorem isClosed_polar_of_continuous [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
     (s : Set E) : IsClosed (B.polar s) := by
   rw [polar_eq_biInter_preimage]
   exact isClosed_biInter fun x _ ↦ Metric.isClosed_closedBall.preimage (hB x)
 
-/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces a compatible dual system,
+/--
+For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces a compatible dual system,
 then the polar (under `B`) of any set `s : Set E` is closed.
 
-See also `LinearMap.isClosed_polar_of_continuous`. -/
+See also `LinearMap.isClosed_polar_of_continuous`.
+-/
 theorem isClosed_polar [TopologicalSpace F] [B.flip.IsCompatibleDual] (s : Set E) :
     IsClosed (B.polar s) :=
   isClosed_polar_of_continuous (IsCompatibleDual.continuous_eval B.flip) s

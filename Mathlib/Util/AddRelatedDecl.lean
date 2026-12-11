@@ -63,7 +63,8 @@ marked `@[implicit_reducible]` to fix the mismatch.
 
 The check is gated by the existing core option `linter.tacticCheckInstances` and is silent
 otherwise; following the convention of the core linter, it does _not_ participate in
-`linter.all`. -/
+`linter.all`.
+-/
 def warnIfImplicitIllTyped (ref : Syntax) (declName : Name) (declType : Expr) : MetaM Unit := do
   let lintOpt : Lean.Option Bool :=
     { name := `linter.tacticCheckInstances, defValue := false }
@@ -76,7 +77,8 @@ def warnIfImplicitIllTyped (ref : Syntax) (declName : Name) (declType : Expr) : 
       `.implicit` transparency; consider marking some of the following as \
       `@[implicit_reducible]`:{indentD bullets}"
 
-/-- A helper function for constructing a related declaration from an existing one.
+/--
+A helper function for constructing a related declaration from an existing one.
 
 This is currently used by the attributes `reassoc` and `elementwise`,
 and has been factored out to avoid code duplication.

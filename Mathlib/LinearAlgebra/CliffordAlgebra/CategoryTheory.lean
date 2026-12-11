@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Category.AlgCat.Basic
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat
 
-/-! # Category-theoretic interpretations of `CliffordAlgebra`
+/-!
+# Category-theoretic interpretations of `CliffordAlgebra`
 
 ## Main definitions
 

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Probability.Distributions.Gamma
 
-/-! # Exponential distributions over ℝ
+/-!
+# Exponential distributions over ℝ
 
 Define the Exponential measure over the reals.
 

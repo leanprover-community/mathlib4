@@ -64,7 +64,8 @@ follows: for a given property, we prove it for `eLpNorm'` and `eLpNormEssSup` wh
 deduce it for `eLpNorm`.
 -/
 
-/-- `(∫⁻ ‖f a‖ₑ^q ∂μ) ^ (1/q)`, which is a seminorm on the space of measurable functions for which
+/--
+`(∫⁻ ‖f a‖ₑ^q ∂μ) ^ (1/q)`, which is a seminorm on the space of measurable functions for which
 this quantity is finite.
 
 Note: this is a purely auxiliary quantity; lemmas about `eLpNorm'` should only be used to
@@ -213,13 +214,15 @@ finite `inhmgELpNorm f p μ`.
 
 variable [TopologicalSpace ε] {f : α → ε}
 
-/-- An inhomogeneous version of the `eLpNorm`;
+/--
+An inhomogeneous version of the `eLpNorm`;
 agreeing with it on `1 ≤ p`, equal to `∫⁻ ‖f a‖ₑ ^ p ∂μ` for `0 < p ≤ 1`
 and  `μ (Function.support fun x ↦ ‖f x‖ₑ)` for `p = 0`. For not almost everywhere strongly
 measurable functions, it is defined to be `∞`.
 
 Under this modification, the triangle inequality holds for all `p`. This makes the inhomogeneous
-version sometimes more convenient. -/
+version sometimes more convenient.
+-/
 def inhmgELpNorm {_ : MeasurableSpace α}
     (f : α → ε) (p : ℝ≥0∞) (μ : Measure α := by volume_tac) : ℝ≥0∞ :=
   open scoped Classical in

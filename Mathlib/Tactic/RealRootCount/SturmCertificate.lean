@@ -51,42 +51,52 @@ namespace Mathlib.Tactic.RealRootCount
 
 variable {R : Type*}
 
-/-- The derivative of the polynomial that `p` represents.
+/--
+The derivative of the polynomial that `p` represents.
 
-`ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p)` -/
+`ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p)`
+-/
 def coeffDerivative [Semiring R] (p : List R) : List R :=
   (p.tail.zipIdx 1).map fun x => x.2 * x.1
 
-/-- The last entry of `p`, or `0` for `[]`. When it is nonzero, it is the leading coefficient of
+/--
+The last entry of `p`, or `0` for `[]`. When it is nonzero, it is the leading coefficient of
 the polynomial that `p` represents.
 
-`coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
+`coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p`
+-/
 def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
 
-/-- The coefficient list of `c • p + q`.
+/--
+The coefficient list of `c • p + q`.
 
-`ofCoeffList (coeffAddSmul c p q) = c • ofCoeffList p + ofCoeffList q` -/
+`ofCoeffList (coeffAddSmul c p q) = c • ofCoeffList p + ofCoeffList q`
+-/
 def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
   | [], q => q
   | x :: p, [] => c * x :: coeffAddSmul c p []
   | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
 
-/-- The coefficient list of `p * q`.
+/--
+The coefficient list of `p * q`.
 
-`ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q` -/
+`ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q`
+-/
 def coeffMul [Semiring R] (p q : List R) : List R :=
   p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
 
 variable (R)
 
-/-- A step of a Sturm sequence.
+/--
+A step of a Sturm sequence.
 
 Let `p` and `q` be positive multiples of two consecutive entries of a Sturm sequence. `SturmStep`
 stores `a`, `b`, `c` and `r` that satisfy `a • p + b * q + c • r = 0`, where `a` and `c` are
 positive and `r` is of lower degree than `q`.
 
 These conditions give `r = (a / c) • (-p % q)`, i.e. `r` is a positive multiple of the next entry
-in the sequence. -/
+in the sequence.
+-/
 structure SturmStep where
   /-- The positive scalar that multiplies `p`. -/
   a : R
@@ -152,23 +162,27 @@ def realRootCount? [Ring R] [LinearOrder R] (d : SturmCertificate R) : Option �
       let l := coeffLead e; if e.length % 2 = 0 then -l else l).signVariations
     atBot - atTop
 
-/-- Compute `d ^ (p.length - 1) * f (n / d)`, where `f` is the polynomial that `p` represents and
+/--
+Compute `d ^ (p.length - 1) * f (n / d)`, where `f` is the polynomial that `p` represents and
 `d > 0`, without dividing by `d`.
 
-`evalScaled n d p = ∑ i : Fin p.length, p[i] * n ^ (i : ℕ) * d ^ (p.length - 1 - i)` -/
+`evalScaled n d p = ∑ i : Fin p.length, p[i] * n ^ (i : ℕ) * d ^ (p.length - 1 - i)`
+-/
 def evalScaled [Semiring R] (n d : R) (p : List R) : R :=
   match p with
   | [] => 0
   | c :: p => c * d ^ p.length + n * evalScaled n d p
 
-/-- Compute the number of distinct real roots of the polynomial in the `SturmCertificate` that are
+/--
+Compute the number of distinct real roots of the polynomial in the `SturmCertificate` that are
 in the open interval from `an / ad` to `bn / bd`. The function returns `none` if the certificate is
 invalid, `ad` or `bd` is not positive, `an / ad < bn / bd` is false, or an endpoint is a root of the
 certificate's polynomial.
 
 Each endpoint is given by a separate numerator and denominator instead of an element of a field
 because we want the kernel computation to use arithmetic in `R` only (e.g. integer arithmetic when
-`R = ℤ`), and the result does not depend on the numerator and denominator being coprime. -/
+`R = ℤ`), and the result does not depend on the numerator and denominator being coprime.
+-/
 def realRootCountIoo? [Semiring R] [LinearOrder R] (d : SturmCertificate R) (an ad bn bd : R) :
     Option ℕ :=
   if 0 < ad && 0 < bd && an * bd < bn * ad && evalScaled an ad d.p != 0 &&
@@ -198,10 +212,12 @@ def primitiveFactor (p : List ℚ) : ℚ :=
 /-- Remove the trailing zeros of `p`. -/
 def trim (p : List ℚ) : List ℚ := (p.reverse.dropWhile (· == 0)).reverse
 
-/-- Compute the division over `ℚ` of the polynomials that `p` and `q` represent.
+/--
+Compute the division over `ℚ` of the polynomials that `p` and `q` represent.
 
 Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
-Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
+Division by the zero polynomial is defined as: `divMod p [] = ([], p)`.
+-/
 def divMod (p q : List ℚ) : List ℚ × List ℚ := Id.run do
   let q := trim q
   if q.isEmpty then return ([], trim p)

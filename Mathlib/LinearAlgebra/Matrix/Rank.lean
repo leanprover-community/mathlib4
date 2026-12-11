@@ -501,7 +501,8 @@ theorem eRank_diagonal [DecidableEq m] (w : m → R) :
 
 end Field
 
-/-! ### Lemmas about transpose and conjugate transpose
+/-!
+### Lemmas about transpose and conjugate transpose
 
 This section contains lemmas about the rank of `Matrix.transpose` and `Matrix.conjTranspose`.
 

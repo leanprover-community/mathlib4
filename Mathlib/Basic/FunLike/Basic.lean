@@ -135,7 +135,8 @@ the entire `extends` hierarchy.
 
 public section
 
-/-- The class `DFunLike F α β` expresses that terms of type `F` have an
+/--
+The class `DFunLike F α β` expresses that terms of type `F` have an
 injective coercion to (dependent) functions from `α` to `β`.
 
 For non-dependent functions you can also use the abbreviation `FunLike`.

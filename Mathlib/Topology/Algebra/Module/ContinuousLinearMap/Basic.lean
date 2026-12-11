@@ -186,8 +186,10 @@ def toContinuousMap (f : M₁ →SL[σ₁₂] M₂) : C(M₁, M₂) := .ofClass 
 @[simp]
 lemma coe_toContinuousMap (f : M₁ →SL[σ₁₂] M₂) : ⇑f.toContinuousMap = f := rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/--
+See Note [custom simps projection]. We need to specify this projection explicitly in this case,
+  because it is a composition of multiple projections.
+-/
 def Simps.apply (h : M₁ →SL[σ₁₂] M₂) : M₁ → M₂ :=
   h
 

@@ -415,7 +415,8 @@ end Solution₁
 
 end Existence
 
-/-! ### Fundamental solutions
+/-!
+### Fundamental solutions
 
 We define the notion of a _fundamental solution_ of Pell's equation and
 show that it exists and is unique (when `d` is positive and non-square)

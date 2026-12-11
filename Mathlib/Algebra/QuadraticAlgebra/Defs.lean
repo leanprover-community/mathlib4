@@ -34,9 +34,11 @@ Quadratic algebra, quadratic extension
 
 universe u
 
-/-- Quadratic algebra over a type with fixed coefficient where $ω^2 = a + bω$, implemented as
+/--
+Quadratic algebra over a type with fixed coefficient where $ω^2 = a + bω$, implemented as
 a structure with two fields, `re` and `im`. When `R` is a commutative ring, this is isomorphic to
-`R[X]/(X^2-b*X-a)`. -/
+`R[X]/(X^2-b*X-a)`.
+-/
 @[ext]
 structure QuadraticAlgebra (R : Type u) (a b : R) : Type u where
   /-- Real part of an element in quadratic algebra -/

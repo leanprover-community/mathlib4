@@ -43,7 +43,8 @@ section PartialOrder
 
 variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
 
-/-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
+/--
+The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
 
 This ordering on matrices is defined whenever the underlying ring is both a star ring and itself
 has an ordering. So long as the underlying ring is additively torsion free, and satisfies
@@ -231,8 +232,10 @@ section hadamard
 
 variable {ι : Type*}
 
-/-- [**Schur product theorem**][schur1911] (positive semidefinite version): the Hadamard (entrywise)
-product of positive semidefinite matrices is positive semidefinite. -/
+/--
+[**Schur product theorem**][schur1911] (positive semidefinite version): the Hadamard (entrywise)
+product of positive semidefinite matrices is positive semidefinite.
+-/
 theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜}
     (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef :=
   (hA.kronecker hB).submatrix fun i ↦ (i, i)

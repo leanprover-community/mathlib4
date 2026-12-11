@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-/-! # Exponential module of a commutative ring
+/-!
+# Exponential module of a commutative ring
 
 Let `R` be a commutative ring. The exponential module of `R` is the set of all power series
 `f : R⟦X⟧` that are _exponential_ or _of exponential type_, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`

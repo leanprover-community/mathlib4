@@ -639,7 +639,8 @@ lemma IsFundamentalDomain.quotientMeasure_eq [Countable G] {s t : Set α}
 
 end FundamentalDomainMeasure
 
-/-! ## `HasFundamentalDomain` typeclass
+/-!
+## `HasFundamentalDomain` typeclass
 
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
@@ -696,7 +697,8 @@ lemma IsFundamentalDomain.covolume_eq_volume (ν : Measure α) [Countable G]
 
 end HasFundamentalDomain
 
-/-! ## `QuotientMeasureEqMeasurePreimage` typeclass
+/-!
+## `QuotientMeasureEqMeasurePreimage` typeclass
 
 This typeclass describes a situation in which a measure `μ` on `α ⧸ G` can be computed by
 taking a measure `ν` on `α` of the intersection of the pullback with a fundamental domain.

@@ -11,7 +11,8 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 /-!
 # Miscellany about preservation of (co)limits in monoidal categories
 
-This file records some `PreservesColimits` instances on tensor products in monoidal categories. -/
+This file records some `PreservesColimits` instances on tensor products in monoidal categories.
+-/
 
 public section
 

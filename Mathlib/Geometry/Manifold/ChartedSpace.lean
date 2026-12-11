@@ -401,14 +401,18 @@ the two `chartedSpaceSelf` on each component. They are equal, but not defeq (bec
 of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
 solves this problem. -/
 
-/-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+/--
+Same thing as `H × H'`. We introduce it for technical reasons,
+see note [Manifold type tags].
+-/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
-/-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+/--
+Same thing as `∀ i, H i`. We introduce it for technical reasons,
+see note [Manifold type tags].
+-/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i

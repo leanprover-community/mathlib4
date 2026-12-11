@@ -1263,7 +1263,8 @@ theorem nnreal_rpow_isRat_eq_inv_nnreal_rpow (a : ℝ≥0) (b : ℝ) (n d : ℕ)
 
 open Lean
 
-/-- Given proofs
+/--
+Given proofs
 * that `a` is a natural number `na`;
 * that `b` is a nonnegative rational number `nb / db`;
 

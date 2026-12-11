@@ -1092,7 +1092,8 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts
 def Indecomposable (X : C) : Prop :=
   ¬IsZero X ∧ ∀ Y Z, (X ≅ Y ⊞ Z) → IsZero Y ∨ IsZero Z
 
-/-- If
+/--
+If
 ```
 (f 0)
 (0 g)
@@ -1113,7 +1114,8 @@ theorem isIso_left_of_isIso_biprod_map {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z)
         simp only [Category.assoc]
         simp [t]⟩⟩⟩
 
-/-- If
+/--
+If
 ```
 (f 0)
 (0 g)

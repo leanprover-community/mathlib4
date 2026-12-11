@@ -79,7 +79,8 @@ theorem isLittleO_pow_pow_of_abs_lt_left {r₁ r₂ : ℝ} (h : |r₁| < |r₂|)
   exact (isLittleO_pow_pow_of_lt_left (abs_nonneg r₁) h).congr (pow_abs r₁) (pow_abs r₂)
 
 open List in
-/-- Various statements equivalent to the fact that `f n` grows exponentially slower than `R ^ n`.
+/--
+Various statements equivalent to the fact that `f n` grows exponentially slower than `R ^ n`.
 
 * 0: $f n = o(a ^ n)$ for some $-R < a < R$;
 * 1: $f n = o(a ^ n)$ for some $0 < a < R$;
@@ -92,7 +93,8 @@ open List in
 * 7: there exists `0 < a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`.
 
 NB: For backwards compatibility, if you add more items to the list, please append them at the end of
-the list. -/
+the list.
+-/
 theorem tfae_exists_lt_isLittleO_pow (f : ℕ → ℝ) (R : ℝ) :
     TFAE
       [∃ a ∈ Ioo (-R) R, f =o[atTop] (a ^ ·), ∃ a ∈ Ioo 0 R, f =o[atTop] (a ^ ·),
@@ -273,14 +275,16 @@ end AbsoluteValue
 
 /-! ### Geometric series -/
 
-/-- A non-unital normed ring has summable geometric series if, for all `ξ` of norm `< 1`, the
+/--
+A non-unital normed ring has summable geometric series if, for all `ξ` of norm `< 1`, the
 geometric series `∑' n, ξ ^ (n + 1)` converges. This holds both in non-unital complete normed rings
 and in normed fields, providing a convenient abstraction of these two classes to avoid repeating
 the same proofs.
 
 Due to the fact that Mathlib has no `Pow G ℕ+` instance for semigroups, this is currently stated
 using iterated multiplication. Once semigroups implement this bundled `Pow` instance, then we can
-switch the statements to use that instead, and improve the proofs. -/
+switch the statements to use that instead, and improve the proofs.
+-/
 @[mk_iff hasSummableGeomSeries_iff_summable_iterate_mul]
 class HasSummableGeomSeries (K : Type*) [NonUnitalNormedRing K] : Prop where
   summable_geometric_of_norm_lt_one : ∀ (ξ : K), ‖ξ‖ < 1 → Summable ((· * ξ)^[·] ξ)

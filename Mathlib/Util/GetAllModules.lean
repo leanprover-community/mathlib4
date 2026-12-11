@@ -19,7 +19,8 @@ public section
 
 open Lean System.FilePath
 
-/-- `getAllFiles git dir` takes all `.lean` files in the directory `dir`
+/--
+`getAllFiles git dir` takes all `.lean` files in the directory `dir`
 (recursing into sub-directories) and returns the `Array` of `System.FilePath`s
 ```
 #[file₁, ..., fileₙ]
@@ -45,13 +46,15 @@ def getAllFiles (git : Bool) (dir : System.FilePath) : IO (Array System.FilePath
   -- This check is helpful in case the `git` option is on and a local file has been removed.
   allModules.filterM fun modPath => modPath.pathExists
 
-/-- Like `getAllFiles`, but return an array of _module_ names instead,
+/--
+Like `getAllFiles`, but return an array of _module_ names instead,
 i.e. names of the form `Mathlib.Algebra.Algebra.Basic`. The resulting array is sorted
 alphabetically.
 
 `srcDir` is the part of the path that is not part of the module name, and should be specified when
 not using a top-level directory in order to peel off the correct number of components from the path
-for the resulting names. -/
+for the resulting names.
+-/
 def getAllModulesSorted (git : Bool) (dir : System.FilePath)
     (srcDir := dir.parent.getD ".") : IO (Array Name) := do
   let files ← getAllFiles git dir

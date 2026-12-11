@@ -293,7 +293,8 @@ theorem mahlerMeasure_le_sum_norm_coeff (p : ℂ[X]) : p.mahlerMeasure ≤ p.sum
     simp
 
 open MeasureTheory Set in
-/-- **Landau's inequality**: the Mahler measure of a polynomial is at most the ℓ² norm
+/--
+**Landau's inequality**: the Mahler measure of a polynomial is at most the ℓ² norm
 of its coefficient vector, `√(∑ ‖coeff i‖²)`.
 
 This is the classical inequality due to Landau (1905). Combined with the multiplicativity of the
@@ -423,7 +424,8 @@ theorem supNorm_le_choose_natDegree_div_two_mul_mahlerMeasure (p : Polynomial �
 ### The Mignotte bound
 -/
 
-/-- **Mignotte's coefficient bound**: if `f = g * h` and `h` has Mahler measure at least 1
+/--
+**Mignotte's coefficient bound**: if `f = g * h` and `h` has Mahler measure at least 1
 (which holds in particular when `h` has integer coefficients with nonzero leading coefficient),
 then the coefficients of `g` are bounded by a binomial coefficient times the Mahler measure
 of `g * h`.

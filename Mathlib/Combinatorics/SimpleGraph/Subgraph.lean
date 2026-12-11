@@ -1107,10 +1107,12 @@ lemma coeSubgraph_restrict_eq {H : G.Subgraph} (H' : G.Subgraph) :
 
 /-! ### Edge deletion -/
 
-/-- Given a subgraph `G'` and a set of vertex pairs, remove all of the corresponding edges
+/--
+Given a subgraph `G'` and a set of vertex pairs, remove all of the corresponding edges
 from its edge set, if present.
 
-See also: `SimpleGraph.deleteEdges`. -/
+See also: `SimpleGraph.deleteEdges`.
+-/
 def deleteEdges (G' : G.Subgraph) (s : Set (Sym2 V)) : G.Subgraph where
   verts := G'.verts
   Adj := G'.Adj \ Sym2.ToRel s

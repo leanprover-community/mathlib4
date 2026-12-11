@@ -11,7 +11,8 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-/-! # The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
+/-!
+# The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
 
 Here we show that the bundle of continuous alternating linear maps is a `C^n` vector bundle,
 when the base field has characteristic zero.

@@ -43,13 +43,15 @@ section
 
 variable {ι : Type*} {f : ι → Ordinal.{u} → Ordinal.{u}}
 
-/-- The next common fixed point, at least `a`, for a family of normal functions.
+/--
+The next common fixed point, at least `a`, for a family of normal functions.
 
 This is defined for any family of functions, as the supremum of all values reachable by applying
 finitely many functions in the family to `a`.
 
 `Ordinal.nfpFamily_fp` shows this is a fixed point, `Ordinal.le_nfpFamily` shows it's at
-least `a`, and `Ordinal.nfpFamily_le_fp` shows this is the least ordinal with these properties. -/
+least `a`, and `Ordinal.nfpFamily_le_fp` shows this is the least ordinal with these properties.
+-/
 def nfpFamily (f : ι → Ordinal.{u} → Ordinal.{u}) (a : Ordinal.{u}) : Ordinal :=
   ⨆ i, List.foldr f a i
 
@@ -241,9 +243,11 @@ section
 
 variable {f : Ordinal.{u} → Ordinal.{u}}
 
-/-- The next fixed point function, the least fixed point of the normal function `f`, at least `a`.
+/--
+The next fixed point function, the least fixed point of the normal function `f`, at least `a`.
 
-This is defined as `nfpFamily` applied to a family consisting only of `f`. -/
+This is defined as `nfpFamily` applied to a family consisting only of `f`.
+-/
 def nfp (f : Ordinal → Ordinal) : Ordinal → Ordinal :=
   nfpFamily fun _ : Unit => f
 

@@ -42,10 +42,12 @@ open Lean Elab Term Meta PrettyPrinter Delaborator SubExpr
 
 namespace OfNotation
 
-/-- The number of explicit arguments of a declaration of type `ty`, together with the index of the
+/--
+The number of explicit arguments of a declaration of type `ty`, together with the index of the
 last one among _all_ of its arguments.
 
-Metadata is ignored. Returns `none` if `ty` takes no explicit argument. -/
+Metadata is ignored. Returns `none` if `ty` takes no explicit argument.
+-/
 def explicitArgs? (ty : Expr) : Option (Nat × Nat) := go ty 0 0 none where
   /-- Walk down the binders of `ty`, where `idx` is the index of the current argument, `num` the
   number of explicit arguments seen so far and `lastIdx?` the index of the last one. -/
@@ -80,7 +82,8 @@ end OfNotation
 
 open OfNotation
 
-/-- `↧X` is the object of a concrete category corresponding to the type `X`, i.e. `FooCat.of X`
+/--
+`↧X` is the object of a concrete category corresponding to the type `X`, i.e. `FooCat.of X`
 where the category `FooCat` is determined by the expected type.
 
 `↧X` elaborates to a literal application of `FooCat.of`.
@@ -88,7 +91,8 @@ where the category `FooCat` is determined by the expected type.
 * `(↧M : ModuleCat R)` is `ModuleCat.of R M`,
 * `(↧A : CommAlgCat R)` is `CommAlgCat.of R A`.
 
-The expected type must be known. -/
+The expected type must be known.
+-/
 syntax:max "↧" term:max : term
 
 elab_rules : term <= expectedType
@@ -102,7 +106,8 @@ elab_rules : term <= expectedType
     let holes ← (Array.range (num - 1)).mapM fun _ => `(_)
     elabTerm (← `($(mkCIdent ofName) $holes* $x)) expectedType
 
-/-- Delaborate `FooCat.of … X` to `↧X`.
+/--
+Delaborate `FooCat.of … X` to `↧X`.
 
 Tag `FooCat.of` with this to make it print using the `↧` notation:
 ```
@@ -110,7 +115,8 @@ Tag `FooCat.of` with this to make it print using the `↧` notation:
 ```
 This falls back to `delabApp`, so that `FooCat.of X` doesn't get printed as `{ carrier := X, … }`
 by `delabStructureInstance` even if delaboration fails in case `FooCat.of` is the constructor of
-`structure FooCat`. -/
+`structure FooCat`.
+-/
 def delabOf : Delab := go <|> delabApp where
   /-- Delaborate `FooCat.of … X` to `↧X`, failing if the `↧` notation does not apply. -/
   go := whenNotPPOption getPPExplicit <| whenPPOption getPPNotation do

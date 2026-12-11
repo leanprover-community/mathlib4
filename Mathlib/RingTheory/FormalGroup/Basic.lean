@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-/-! # Formal group laws over commutative ring
+/-!
+# Formal group laws over commutative ring
 
 Let `R` be a commutative ring, a one dimensional formal group law is a formal power series
 `F(X,Y) ∈ R⟦X,Y⟧` such that
@@ -112,13 +113,15 @@ namespace FormalGroup
 variable {σ : Type*} (F : FormalGroup R)
 
 set_option linter.unusedVariables false in
-/-- `F.Point σ` represents the mathematical space of points of a formal group $F$
+/--
+`F.Point σ` represents the mathematical space of points of a formal group $F$
 taking values in the formal power series ring `MvPowerSeries σ R` with the property
 that constant coefficient is nilpotent.
 
 TODO: Mathematically, a 1-dimensional formal group law $F$ over a ring $R$ defines a group
 structure on the elements of a complete local $R$-algebra (specifically, its maximal ideal)
-via the substitution operation $x +_F y = F(x, y)$. -/
+via the substitution operation $x +_F y = F(x, y)$.
+-/
 @[nolint unusedArguments]
 def Point (F : FormalGroup R) (σ : Type*) := {f : MvPowerSeries σ R // PowerSeries.HasSubst f}
 

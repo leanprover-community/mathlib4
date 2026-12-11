@@ -48,7 +48,8 @@ open Filter hiding prod_eq map
 variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 variable [NormedAddCommGroup E]
 
-/-! ### Measurability
+/-!
+### Measurability
 
 Before we define the product measure, we can talk about the measurability of operations on binary
 functions. We show that if `f` is a binary measurable function, then the function that integrates

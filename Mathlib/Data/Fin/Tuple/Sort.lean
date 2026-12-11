@@ -97,14 +97,16 @@ theorem monotone_sort (f : Fin n → α) : Monotone (f ∘ sort f) := by
   rw [self_comp_sort]
   exact (monotone_proj f).comp (graphEquiv₂ f).monotone
 
-/-- `sortDesc f` is the permutation that orders `Fin n` according to the reverse order of the
+/--
+`sortDesc f` is the permutation that orders `Fin n` according to the reverse order of the
 outputs of `f`, so that `f ∘ sortDesc f` is decreasing.
 
 Unlike `sort f ∘ Fin.revPerm`, which also arranges `f` in decreasing order, `sortDesc f` is a
 _stable_ sort: among indices with equal `f`-value it keeps their original order
 (`isStable_sortDesc`), whereas `sort f ∘ Fin.revPerm` reverses it and so is stable only when `f`
 is injective (`isStable_sort_comp_rev_iff`), in which case the two coincide
-(`sort_comp_rev_eq_sortDesc_of_injective`). -/
+(`sort_comp_rev_eq_sortDesc_of_injective`).
+-/
 def sortDesc (f : Fin n → α) : Equiv.Perm (Fin n) :=
   sort (OrderDual.toDual ∘ f)
 

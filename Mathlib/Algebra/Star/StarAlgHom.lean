@@ -455,9 +455,11 @@ end StarAlgHom
 
 end Unital
 
-/-! ### Operations on the product type
+/-!
+### Operations on the product type
 
-Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg). -/
+Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg).
+-/
 
 namespace NonUnitalStarAlgHom
 

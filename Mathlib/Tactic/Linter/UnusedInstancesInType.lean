@@ -126,7 +126,8 @@ partial def _root_.Lean.Expr.collectUnnecessaryInstanceBinderIdxsWhere (p : Expr
   let (instances, fvarIdSet) ← go e 0 #[] |>.run {}
   return instances.filterMap fun i => if fvarIdSet.contains i.fvarId then none else some i.idx
 where
-  /-- Enter foralls recursively, creating a telescope for binders which are instances of concern
+  /--
+  Enter foralls recursively, creating a telescope for binders which are instances of concern
   and instantiating all other bvars with `sorry`. The only free variables therefore arise from
   instances of concern which we want to track the usage of.
 
@@ -136,7 +137,8 @@ where
 
   Used fvarIds (i.e., instances of concern) are recorded in the `StateRefT`'s `FVarIdSet`; the
   returned `Array InstanceOfConcern` records all instances of concern that have been introduced,
-  used or not. -/
+  used or not.
+  -/
   go (e : Expr) (currentBinderIdx : Nat) (currentFVars : Array InstanceOfConcern) :
       StateRefT FVarIdSet MetaM (Array InstanceOfConcern) := do
     let e := e.cleanupAnnotations

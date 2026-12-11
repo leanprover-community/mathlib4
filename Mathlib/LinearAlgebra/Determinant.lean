@@ -116,7 +116,8 @@ theorem det_toMatrix_eq_det_toMatrix [DecidableEq κ] (b : Basis ι A M) (c : Ba
       Matrix.det_conj_of_mul_eq_one] <;>
     rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]
 
-/-- The determinant of an endomorphism given a basis.
+/--
+The determinant of an endomorphism given a basis.
 
 See `LinearMap.det` for a version that populates the basis non-computably.
 

@@ -229,7 +229,8 @@ def cartesianClosedOfReflective : MonoidalClosed D :=
 
 variable [BraidedCategory C]
 
-/-- We construct a bijection between morphisms `L(A ⊗ B) ⟶ X` and morphisms `LA ⊗ LB ⟶ X`.
+/--
+We construct a bijection between morphisms `L(A ⊗ B) ⟶ X` and morphisms `LA ⊗ LB ⟶ X`.
 This bijection has two key properties:
 
 * It is natural in `X`: See `bijection_natural`.

@@ -151,7 +151,8 @@ instance yoneda_full : (yoneda : C ⥤ Cᵒᵖ ⥤ Type v₁).Full :=
 instance yoneda_faithful : (yoneda : C ⥤ Cᵒᵖ ⥤ Type v₁).Faithful :=
   fullyFaithful.faithful
 
-/-- Extensionality via Yoneda. The typical usage would be
+/--
+Extensionality via Yoneda. The typical usage would be
 ```
 -- Goal is `X ≅ Y`
 apply Yoneda.ext
@@ -217,7 +218,8 @@ instance coyoneda_full : (coyoneda : Cᵒᵖ ⥤ C ⥤ Type v₁).Full :=
 instance coyoneda_faithful : (coyoneda : Cᵒᵖ ⥤ C ⥤ Type v₁).Faithful :=
   fullyFaithful.faithful
 
-/-- Extensionality via Coyoneda. The typical usage would be
+/--
+Extensionality via Coyoneda. The typical usage would be
 ```
 -- Goal is `X ≅ Y`
 apply Coyoneda.ext

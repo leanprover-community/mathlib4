@@ -104,7 +104,8 @@ section singlePass
 
 initialize registerTraceClass `Meta.grewrite
 
-/-- The congruence loop keeps track of its progress using 3 states.
+/--
+The congruence loop keeps track of its progress using 3 states.
 * Each rewrite starts off as `noMatch`.
 * As soon as a rewrite has successfully been applied with `GRewriteLemma.apply`,
   this switches to `matched`. In this state we continue trying to rewrite.

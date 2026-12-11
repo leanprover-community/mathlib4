@@ -199,12 +199,14 @@ protected theorem PolynormableSpace.banach_steinhaus
 
 variable [ContinuousSMul 𝕜₂ F]
 
-/-- Given a sequence of continuous linear maps which converges pointwise and for which the
+/--
+Given a sequence of continuous linear maps which converges pointwise and for which the
 domain is barrelled, the Banach-Steinhaus theorem is used to guarantee that the limit map
 is a _continuous_ linear map as well.
 
 This actually works for any _countably generated_ filter instead of `atTop : Filter ℕ`,
-but the proof ultimately goes back to sequences. -/
+but the proof ultimately goes back to sequences.
+-/
 def continuousLinearMapOfTendsto
     [T2Space F] {l : Filter α} [l.IsCountablyGenerated]
     [l.NeBot] (g : α → E →SL[σ₁₂] F) {f : E → F} (h : Tendsto (fun n x ↦ g n x) l (𝓝 f)) :

@@ -10,7 +10,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
-/-! # Riemannian manifolds
+/-!
+# Riemannian manifolds
 
 A Riemannian manifold `M` is a real manifold such that its tangent spaces are endowed with an
 inner product, depending smoothly on the point, and such that `M` has an emetric space
@@ -70,7 +71,8 @@ variable [PseudoEMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun (x : M) ↦ TangentSpace% x)]
 
 variable (I M) in
-/-- Consider a manifold in which the tangent spaces are already endowed with an inner product, and
+/--
+Consider a manifold in which the tangent spaces are already endowed with an inner product, and
 the space is already endowed with an extended distance. We say that this is a Riemannian manifold
 if the distance is given by the infimum of the lengths of `C^1` paths, measured using the norm in
 the tangent spaces.
@@ -78,7 +80,8 @@ the tangent spaces.
 This is a `Prop`-valued typeclass, on top of existing data.
 
 If you need to _construct_ a distance using a Riemannian structure,
-see `EMetricSpace.ofRiemannianMetric`. -/
+see `EMetricSpace.ofRiemannianMetric`.
+-/
 class IsRiemannianManifold : Prop where
   out (x y : M) : edist x y = riemannianEDist I x y
 

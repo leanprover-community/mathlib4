@@ -26,10 +26,12 @@ section CommMonoid
 
 variable [CommMonoid β]
 
-/-- The product over a sigma type equals the product of the fiberwise products.
+/--
+The product over a sigma type equals the product of the fiberwise products.
 For rewriting in the reverse direction, use `Finset.prod_sigma'`.
 
-See also `Fintype.prod_sigma` for the product over the whole type. -/
+See also `Fintype.prod_sigma` for the product over the whole type.
+-/
 @[to_additive /-- The sum over a sigma type equals the sum of the fiberwise sums. For rewriting
 in the reverse direction, use `Finset.sum_sigma'`.
 

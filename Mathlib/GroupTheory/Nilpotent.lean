@@ -161,7 +161,8 @@ In particular, the identities
 hold.
 -/
 @[to_additive
-/-- `upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
+/--
+`upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
 
 This is the increasing chain of additive subgroups of `G` that starts with the trivial additive
 subgroup `⊥` of `G` and then continues defining `upperCentralSeries G (n + 1)` to be all the

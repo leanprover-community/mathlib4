@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 
 import Mathlib.RingTheory.Ideal.Quotient.Defs
 
-/-! # Linear topology on the ring of multivariate power series
+/-!
+# Linear topology on the ring of multivariate power series
 
 * `MvPowerSeries.LinearTopology.basis`: the ideals of the ring of multivariate power series
   all coefficients the exponent of which is smaller than some bound vanish.

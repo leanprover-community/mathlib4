@@ -671,9 +671,11 @@ end Function
 
 /-! ### Pullbacks of order instances -/
 
-/-- Pull back a `Preorder` instance along an injective function.
+/--
+Pull back a `Preorder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual self]
 abbrev Function.Injective.preorder [Preorder β] [LE α] [LT α] (f : α → β)
     (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) (lt : ∀ {x y}, f x < f y ↔ x < y) :
@@ -683,9 +685,11 @@ abbrev Function.Injective.preorder [Preorder β] [LE α] [LT α] (f : α → β)
   lt_iff_le_not_ge _ _ := by
     rw [← le, ← le, ← lt, lt_iff_le_not_ge]
 
-/-- Pull back a `PartialOrder` instance along an injective function.
+/--
+Pull back a `PartialOrder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual self]
 abbrev Function.Injective.partialOrder [PartialOrder β] [LE α] [LT α] (f : α → β)
     (hf : Function.Injective f)
@@ -694,9 +698,11 @@ abbrev Function.Injective.partialOrder [PartialOrder β] [LE α] [LT α] (f : α
   __ := Function.Injective.preorder f le lt
   le_antisymm _ _ h₁ h₂ := hf <| le_antisymm (le.2 h₁) (le.2 h₂)
 
-/-- Pull back a `LinearOrder` instance along an injective function.
+/--
+Pull back a `LinearOrder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] [Min α] [Ord α]
     [DecidableEq α] [DecidableLE α] [DecidableLT α] (f : α → β)
     (hf : Function.Injective f) (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) (lt : ∀ {x y}, f x < f y ↔ x < y)
@@ -721,22 +727,26 @@ Unlike the constructions above, these construct new data fields.
 They should be avoided if the types already define any order or decidability instances.
 -/
 
-/-- Transfer a `Preorder` on `β` to a `Preorder` on `α` using a function `f : α → β`.
+/--
+Transfer a `Preorder` on `β` to a `Preorder` on `α` using a function `f : α → β`.
 
 See also `Function.Injective.preorder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev Preorder.lift [Preorder β] (f : α → β) : Preorder α :=
   letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩
   letI _instLT : LT α := ⟨fun a b ↦ f a < f b⟩
   Function.Injective.preorder f .rfl .rfl
 
-/-- Transfer a `PartialOrder` on `β` to a `PartialOrder` on `α` using an injective
+/--
+Transfer a `PartialOrder` on `β` to a `PartialOrder` on `α` using an injective
 function `f : α → β`.
 
 See also `Function.Injective.partialOrder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev PartialOrder.lift [PartialOrder β] (f : α → β) (inj : Injective f) : PartialOrder α :=
   letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩
   letI _instLT : LT α := ⟨fun a b ↦ f a < f b⟩
@@ -763,7 +773,8 @@ fields.
 
 See also `Function.Injective.linearOrder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual self (reorder := 4 5, hsup hinf)]
 abbrev LinearOrder.lift [LinearOrder β] [Max α] [Min α] (f : α → β) (inj : Injective f)
     (hsup : ∀ x y, f (x ⊔ y) = max (f x) (f y)) (hinf : ∀ x y, f (x ⊓ y) = min (f x) (f y)) :
@@ -776,23 +787,27 @@ abbrev LinearOrder.lift [LinearOrder β] [Max α] [Min α] (f : α → β) (inj 
   letI _decidableEq := fun x y ↦ decidable_of_iff (f x = f y) inj.eq_iff
   inj.linearOrder _ .rfl .rfl hinf hsup (fun _ _ => rfl)
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version autogenerates `min` and `max` fields. See `LinearOrder.lift`
 for a version that takes `[Max α]` and `[Min α]`, then uses them as `max` and `min`. See
 `LinearOrder.liftWithOrd'` for a version which does not auto-generate `compare` fields.
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev LinearOrder.lift' [LinearOrder β] (f : α → β) (inj : Injective f) : LinearOrder α :=
   @LinearOrder.lift α β _ ⟨fun x y ↦ if f x ≤ f y then y else x⟩
     ⟨fun x y ↦ if f x ≤ f y then x else y⟩ f inj
     (fun _ _ ↦ (apply_ite f _ _ _).trans (max_def _ _).symm) fun _ _ ↦
     (apply_ite f _ _ _).trans (min_def _ _).symm
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version takes `[Max α]` and `[Min α]` as arguments, then uses
 them for `max` and `min` fields. It also takes `[Ord α]` as an argument and uses them for `compare`
 fields. See `LinearOrder.lift` for a version that autogenerates `compare` fields, and
 `LinearOrder.liftWithOrd'` for one that auto-generates `min` and `max` fields.
-fields. See note [reducible non-instances]. -/
+fields. See note [reducible non-instances].
+-/
 @[to_dual self (reorder := 4 5, hsup hinf)]
 abbrev LinearOrder.liftWithOrd [LinearOrder β] [Max α] [Min α] [Ord α] (f : α → β)
     (inj : Injective f) (hsup : ∀ x y, f (x ⊔ y) = max (f x) (f y))
@@ -805,11 +820,13 @@ abbrev LinearOrder.liftWithOrd [LinearOrder β] [Max α] [Min α] [Ord α] (f : 
   letI _decidableEq := fun x y ↦ decidable_of_iff (f x = f y) inj.eq_iff
   inj.linearOrder _ .rfl .rfl hinf hsup (fun _ _ => (compare_f _ _).symm)
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version auto-generates `min` and `max` fields. It also takes `[Ord α]`
 as an argument and uses them for `compare` fields. See `LinearOrder.lift` for a version that
 autogenerates `compare` fields, and `LinearOrder.liftWithOrd` for one that doesn't auto-generate
-`min` and `max` fields. fields. See note [reducible non-instances]. -/
+`min` and `max` fields. fields. See note [reducible non-instances].
+-/
 abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
     (inj : Injective f)
     (compare_f : ∀ a b : α, compare a b = compare (f a) (f b)) : LinearOrder α :=

@@ -149,8 +149,10 @@ end IsTopologicalGroup
 
 namespace unitInterval
 
-/-- `qRight` is analogous to the function `Q` defined on p. 475 of [serre1951] that helps proving
-continuity of `delayReflRight`. -/
+/--
+`qRight` is analogous to the function `Q` defined on p. 475 of [serre1951] that helps proving
+continuity of `delayReflRight`.
+-/
 def qRight (p : I × I) : I :=
   Set.projIcc 0 1 zero_le_one (2 * p.1 / (1 + p.2))
 
@@ -192,8 +194,10 @@ open unitInterval
 
 variable {X : Type u} [TopologicalSpace X] {x y : X}
 
-/-- This is the function analogous to the one on p. 475 of [serre1951], defining a homotopy from
-the product path `γ ∧ e` to `γ`. -/
+/--
+This is the function analogous to the one on p. 475 of [serre1951], defining a homotopy from
+the product path `γ ∧ e` to `γ`.
+-/
 def delayReflRight (θ : I) (γ : Path x y) : Path x y where
   toFun t := γ (qRight (t, θ))
   continuous_toFun := by fun_prop
@@ -220,8 +224,10 @@ theorem delayReflRight_one (γ : Path x y) : delayReflRight 1 γ = γ := by
   ext t
   congrm γ $(qRight_one_right t)
 
-/-- This is the function on p. 475 of [serre1951], defining a homotopy from a path `γ` to the
-product path `e ∧ γ`. -/
+/--
+This is the function on p. 475 of [serre1951], defining a homotopy from a path `γ` to the
+product path `e ∧ γ`.
+-/
 def delayReflLeft (θ : I) (γ : Path x y) : Path x y :=
   (delayReflRight θ γ.symm).symm
 

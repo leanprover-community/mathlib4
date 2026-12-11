@@ -68,7 +68,8 @@ variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞}
 /-- The property that `f : Π i, E i`
 * is finitely supported, if `p = 0`, or
 * admits an upper bound for `Set.range (fun i ↦ ‖f i‖)`, if `p = ∞`, or
-* has the series `∑' i, ‖f i‖ ^ p` be summable, if `0 < p < ∞`. -/
+* has the series `∑' i, ‖f i‖ ^ p` be summable, if `0 < p < ∞`.
+-/
 def Memℓp (f : Π i, E i) (p : ℝ≥0∞) : Prop :=
   if p = 0 then Set.Finite { i | f i ≠ 0 }
   else if p = ∞ then BddAbove (Set.range fun i => ‖f i‖)
@@ -342,13 +343,15 @@ end Memℓp
 The space of elements of `Π i, E i` satisfying the predicate `Memℓp`.
 -/
 
-/-- **The (little) ℓᵖ space**: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
+/--
+**The (little) ℓᵖ space**: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
 `f` has finite `p`-norm). This is implemented as a structure bundling a function `Π i, E i` with a
 proof of `Memℓp f p`.
 
 The non-dependent version comes equipped with the notation `ℓ^p(ι, E)` in the `lp` namespace. When
 `p` takes the values `0`, `1` or `2`, the notation `ℓ⁰(ι, E)`, `ℓ¹(ι, E)`, `ℓ²(ι, E)` is also
-available. -/
+available.
+-/
 structure lp (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0∞) where
   /-- The underlying function of an element of `lp E p`. -/
   toFun : Π i, E i
@@ -465,9 +468,11 @@ section Inclusion
 
 variable {p q r : ℝ≥0∞}
 
-/-- The inclusion `lp E p → lp E q` when `p ≤ q`.
+/--
+The inclusion `lp E p → lp E q` when `p ≤ q`.
 
-See also the bundled versions `lp.inclusionAddMonoidHom` and `lp.inclusionLinearMap`. -/
+See also the bundled versions `lp.inclusionAddMonoidHom` and `lp.inclusionLinearMap`.
+-/
 def inclusion (h : p ≤ q) (f : lp E p) : lp E q :=
   ⟨f, f.memℓp.of_exponent_ge h⟩
 
@@ -1277,9 +1282,11 @@ protected theorem hasSum_single [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : lp E p) :
     simp only [Real.abs_rpow_of_nonneg (norm_nonneg _), abs_norm]
   exact this ▸ hs
 
-/-- Two continuous additive maps from `lp E p` agree if they agree on `lp.single`.
+/--
+Two continuous additive maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousAddMonoidHom
     {F : Type*} [AddCommMonoid F] [TopologicalSpace F] [T2Space F]
@@ -1293,9 +1300,11 @@ theorem ext_continuousAddMonoidHom
   congr! 2 with i
   congrm $(h i) (x i)
 
-/-- Two continuous linear maps from `lp E p` agree if they agree on `lp.single`.
+/--
+Two continuous linear maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousLinearMap
     {F : Type*} [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] [T2Space F]

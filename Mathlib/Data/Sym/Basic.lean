@@ -50,7 +50,8 @@ deriving [DecidableEq α] → DecidableEq _
 instance Sym.hasCoe (α : Type*) (n : ℕ) : CoeOut (Sym α n) (Multiset α) :=
   ⟨Sym.toMultiset⟩
 
-/-- This is the `List.Perm` setoid lifted to `Vector`.
+/--
+This is the `List.Perm` setoid lifted to `Vector`.
 
 See note [reducible non-instances].
 -/

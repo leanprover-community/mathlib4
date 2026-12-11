@@ -191,13 +191,15 @@ def findContradictionWithNle (g : Graph)
       return some <| mkApp proof pf
   return none
 
-/-- Adds edges to the `≤`-graph using two types of facts:
+/--
+Adds edges to the `≤`-graph using two types of facts:
 1. Each fact `¬ (x < y)` allows to add the edge `(x, y)` when `y` is reachable from `x` in the
    graph.
 2. Each fact `x ⊔ y = z` allows to add the edge `(z, s)` when `s` is reachable from both `x`
    and `y`.
 
-We repeat the process until no more edges can be added. -/
+We repeat the process until no more edges can be added.
+-/
 def updateGraphWithNltInfSup (g : Graph)
     (facts : Array AtomicFact) : AtomM Graph := do
   let nltFacts := facts.filter fun fact => fact matches .nlt ..

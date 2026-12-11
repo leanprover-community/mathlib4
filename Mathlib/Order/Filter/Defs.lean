@@ -312,16 +312,20 @@ def EventuallyEqSet (l : Filter α) (s t : Set α) : Prop :=
 def EventuallySubset (l : Filter α) (s t : Set α) : Prop :=
   ∀ᶠ x in l, x ∈ s → x ∈ t
 
-/-- `x =ᶠ[l] y` means that `x` and `y` are _eventually equal_ along the filter `l`.
+/--
+`x =ᶠ[l] y` means that `x` and `y` are _eventually equal_ along the filter `l`.
 
 This is `Filter.EventuallyEq l x y` if `x` is a function or `Filter.EventuallyEqSet l x y` if `x`
-is a set. -/
+is a set.
+-/
 syntax:50 (name := eventuallyEqStx) term:51 " =ᶠ[" term "] " term:50 : term
 
-/-- `x ≤ᶠ[l] y` means that `x` is _eventually less than or equal to_ `y` along the filter `l`.
+/--
+`x ≤ᶠ[l] y` means that `x` is _eventually less than or equal to_ `y` along the filter `l`.
 
 This is `Filter.EventuallyLE l x y` if `x` is a function and `Filter.EventuallySubset l x y` if `x`
-is a set. -/
+is a set.
+-/
 syntax:50 (name := eventuallyLEStx) term:51 " ≤ᶠ[" term "] " term:50 : term
 
 open Lean Elab Term Meta in
@@ -500,7 +504,8 @@ the relation `≺`, i.e. eventually, it is bounded by some uniform bound. -/
 def IsBoundedUnder (r : α → α → Prop) (f : Filter β) (u : β → α) :=
   (map u f).IsBounded r
 
-/-- `IsCobounded (≺) f` states that the filter `f` does not tend to infinity w.r.t. `≺`. This is
+/--
+`IsCobounded (≺) f` states that the filter `f` does not tend to infinity w.r.t. `≺`. This is
 also called frequently bounded. Will be usually instantiated with `≤` or `≥`.
 
 There is a subtlety in this definition: we want `f.IsCobounded` to hold for any `f` in the case of

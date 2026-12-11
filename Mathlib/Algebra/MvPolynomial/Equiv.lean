@@ -797,7 +797,8 @@ theorem degreeOf_coeff_finSuccEquiv (p : MvPolynomial (Fin (n + 1)) R) (j : Fin 
     (f := fun (g : Fin (Nat.succ n) →₀ ℕ) => g (Fin.succ j))
     (mem_support_coeff_finSuccEquiv.1 hm)
 
-/-- Consider a multivariate polynomial `φ` whose variables are indexed by `Option σ`,
+/--
+Consider a multivariate polynomial `φ` whose variables are indexed by `Option σ`,
 and suppose that `σ ≃ Fin n`.
 Then one may view `φ` as a polynomial over `MvPolynomial (Fin n) R`, by
 
@@ -806,7 +807,8 @@ Then one may view `φ` as a polynomial over `MvPolynomial (Fin n) R`, by
 2. first viewing it as polynomial over `MvPolynomial σ R` via `MvPolynomial.optionEquivLeft`,
     and then renaming the variables.
 
-This lemma shows that both constructions are the same. -/
+This lemma shows that both constructions are the same.
+-/
 lemma finSuccEquiv_rename_finSuccEquiv (e : σ ≃ Fin n) (φ : MvPolynomial (Option σ) R) :
     ((finSuccEquiv R n) ((rename ((Equiv.optionCongr e).trans (_root_.finSuccEquiv n).symm)) φ)) =
       Polynomial.map (rename e).toRingHom (optionEquivLeft R σ φ) := by

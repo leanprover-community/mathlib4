@@ -486,11 +486,13 @@ lemma ModularFormClass.qExpansion_isBigO {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup
   rw [max_eq_right, zpow_neg, Real.norm_of_nonneg (by positivity), one_div]
   exact one_le_one_div (by positivity) (zpow_le_one₀ τ.im_pos hτ hk)
 
-/-- **Hecke's bound** for the coefficients of a cusp form: if `f` is a weight `k` modular form for
+/--
+**Hecke's bound** for the coefficients of a cusp form: if `f` is a weight `k` modular form for
 an arithmetic subgroup, then its `q`-expansion coefficients are `O (n ^ (k / 2))`.
 
 This is not optimal -- the optimal exponent is `(k - 1) / 2 + ε` for any `0 < ε`, at least for
-congruence levels -- but is much easier to prove than the optimal result. -/
+congruence levels -- but is much easier to prove than the optimal result.
+-/
 lemma CuspFormClass.qExpansion_isBigO {k : ℤ} {Γ : Subgroup (GL (Fin 2) ℝ)}
     [Γ.IsArithmetic] {F : Type*} [FunLike F ℍ ℂ] [CuspFormClass F Γ k] (f : F) :
     (fun n ↦ (UpperHalfPlane.qExpansion Γ.strictWidthInfty f).coeff n)

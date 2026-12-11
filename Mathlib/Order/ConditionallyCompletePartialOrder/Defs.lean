@@ -10,7 +10,8 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
 
-/-! # Conditionally complete partial orders
+/-!
+# Conditionally complete partial orders
 
 This file defines _conditionally complete partial orders_ with suprema, infima or both. These are
 partial orders where every nonempty, upwards (downwards) directed set which is

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Lean.Meta.CongrTheorems
 
-/-! # `congr(...)` congruence quotations
+/-!
+# `congr(...)` congruence quotations
 
 This module defines a term elaborator for generating congruence lemmas
 from patterns written using quotation syntax.
@@ -81,7 +82,8 @@ For debugging, you can set `set_option trace.Elab.congr true`.
 -/
 syntax (name := termCongr) "congr(" withoutForbidden(ppDedentIfGrouped(term)) ")" : term
 
-/-! ### Congruence holes
+/-!
+### Congruence holes
 
 This section sets up the way congruence holes are elaborated for `congr(...)` quotations.
 The basic problem is that if we have `$h` with `h : x = y`, we need to elaborate it once
@@ -266,18 +268,21 @@ This complexity is to support two features:
    and we're able to transform them into whatever is appropriate for a
    given congruence lemma.
 2. If the congruence hole is a metavariable, then we can specialize that
-   hole to an Iff, Eq, or HEq depending on what's necessary at that site. -/
+   hole to an Iff, Eq, or HEq depending on what's necessary at that site.
+-/
 structure CongrResult where
   /-- The left-hand side of the congruence result. -/
   lhs : Expr
   /-- The right-hand side of the congruence result. -/
   rhs : Expr
-  /-- A generator for an `Eq lhs rhs` or `HEq lhs rhs` proof.
+  /--
+  A generator for an `Eq lhs rhs` or `HEq lhs rhs` proof.
   If such a proof is impossible, the generator can throw an error.
   The inferred type of the generated proof needs only be defeq to `Eq lhs rhs` or `HEq lhs rhs`.
   This function can assign metavariables when constructing the proof.
 
-  If `pf? = none`, then `lhs` and `rhs` are defeq, and the proof is by reflexivity. -/
+  If `pf? = none`, then `lhs` and `rhs` are defeq, and the proof is by reflexivity.
+  -/
   (pf? : Option (CongrType → MetaM Expr))
 
 /-- Returns whether the proof is by reflexivity.
@@ -402,7 +407,8 @@ def CongrResult.defeq (res : CongrResult) : MetaM CongrResult := do
     discard res.eq
     return {res with pf? := none}
 
-/-- Tries to make a congruence between `lhs` and `rhs` automatically.
+/--
+Tries to make a congruence between `lhs` and `rhs` automatically.
 1. If they are defeq, returns a trivial congruence.
 2. Tries using `Subsingleton.elim`.
 3. Tries `proof_irrel_heq` as another effort to avoid doing congruence on proofs.
@@ -410,7 +416,8 @@ def CongrResult.defeq (res : CongrResult) : MetaM CongrResult := do
 
 Note: `mkAppM` uses `withNewMCtxDepth`, which prevents typeclass inference
 from accidentally specializing `Sort _` to `Prop`, which could otherwise happen
-because there is a `Subsingleton Prop` instance. -/
+because there is a `Subsingleton Prop` instance.
+-/
 def CongrResult.mkDefault (lhs rhs : Expr) : MetaM CongrResult := do
   if ← isDefEq lhs rhs then
     return {lhs, rhs, pf? := none}

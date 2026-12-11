@@ -46,9 +46,11 @@ open TensorProduct MvPolynomial
 
 variable (R : Type u) (S : Type v) (ι : Type w) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Given a type `ι` of variables, a family of generators of an `R`-algebra `S` consists of
+/--
+Given a type `ι` of variables, a family of generators of an `R`-algebra `S` consists of
 1. `val : ι → S`: The assignment of each variable to a value in `S`.
-2. `σ`: A section of `R[X] → S`, where we write `R[X]` for `R[ι]`. -/
+2. `σ`: A section of `R[X] → S`, where we write `R[X]` for `R[ι]`.
+-/
 structure Algebra.Generators where
   /-- The assignment of each variable to a value in `S`. -/
   val : ι → S
@@ -387,7 +389,8 @@ section
 variable [Algebra R R'] [Algebra R' R''] [Algebra R' S'']
 variable [Algebra S S'] [Algebra S' S''] [Algebra S S'']
 
-/-- Given a commuting square
+/--
+Given a commuting square
 R --→ P = R[X] ---→ S
 |                   |
 ↓                   ↓

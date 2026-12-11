@@ -53,13 +53,15 @@ lemma exteriorPower_hodgeStar_eq_wedgePairing (x : ⋀[R]^k M) :
     B.exteriorPower l (hodgeStar B hB vol hkl x) = wedgePairing vol hkl x := by
   simp
 
-/-- If `bᵢ` and `cᵢ` are two bases for `M`, in duality wrt `B`, and `I` is a subset of the type
+/--
+If `bᵢ` and `cᵢ` are two bases for `M`, in duality wrt `B`, and `I` is a subset of the type
 indexing the bases, then:
   `★ ∧_{i ∈ I} bᵢ = ± D ∧_{j ∈ Iᶜ} cⱼ`
 where `★` is the Hodge star and `D` is the volume of the basis `b`.
 
 In the case that `b` is orthonormal wrt `B` we have `c = b`, `D = ±1` and the lemma takes a familiar
-form. -/
+form.
+-/
 public lemma hodgeStar_basis_exteriorPower [Nontrivial R] {ι : Type*} [LinearOrder ι] [Fintype ι]
     (b c : Basis ι R M) (hc : ∀ i, B (c i) = b.dualBasis i)
     (I : powersetCard ι k) (J : powersetCard ι l) (hIJ : (J : Finset ι)ᶜ = I) :

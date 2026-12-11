@@ -395,7 +395,8 @@ instance respectsIso_of
   · intro _ _ _ _ _ _; apply MorphismProperty.RespectsIso.precomp
   · intro _ _ _ _ _ _; apply MorphismProperty.RespectsIso.postcomp
 
-/-- We say that `P : AffineTargetMorphismProperty` is a local property if
+/--
+We say that `P : AffineTargetMorphismProperty` is a local property if
 1. `P` respects isomorphisms.
 2. If `P` holds for `f : X ⟶ Y`, then `P` holds for `f ∣_ Y.basicOpen r` for any
   global section `r`.

@@ -156,12 +156,14 @@ theorem lift_mk_compr₂ₛₗ (g : M ⊗ N →ₛₗ[σ₁₂] P₂) : lift ((m
 theorem lift_mk_compr₂ (f : M ⊗ N →ₗ[R] P) : lift ((mk R M N).compr₂ f) = f := by
   rw [lift_compr₂ f, lift_mk, LinearMap.comp_id]
 
-/-- This used to be an `@[ext]` lemma, but it fails very slowly when the `ext` tactic tries to apply
+/--
+This used to be an `@[ext]` lemma, but it fails very slowly when the `ext` tactic tries to apply
 it in some cases, notably when one wants to show equality of two linear maps. The `@[ext]`
 attribute is now added locally where it is needed. Using this as the `@[ext]` lemma instead of
 `TensorProduct.ext'` allows `ext` to apply lemmas specific to `M →ₗ _` and `N →ₗ _`.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 theorem ext {g h : M ⊗ N →ₛₗ[σ₁₂] P₂} (H : (mk R M N).compr₂ₛₗ g = (mk R M N).compr₂ₛₗ h) :
     g = h := by
   rw [← lift_mk_compr₂ₛₗ g, H, lift_mk_compr₂ₛₗ]
@@ -309,10 +311,12 @@ variable (R) (A S M N : Type*) [AddCommMonoid M] [AddCommMonoid N] [Module R M]
   [CommSemiring S] [Module S M] [SMulCommClass R S M] [SMulCommClass A S M]
   [CompatibleSMul R A M N]
 
-/-- The natural map `M ⊗[A] N → M ⊗[R] N` where `M` and `N` are both `R` and `A` -modules,
+/--
+The natural map `M ⊗[A] N → M ⊗[R] N` where `M` and `N` are both `R` and `A` -modules,
 satisfying both `SMulCommClass R A M` and `CompatibleSMul R A M N`, as an additive monoid hom.
 
-See also `TensorProduct.mapOfCompatibleSMul`. -/
+See also `TensorProduct.mapOfCompatibleSMul`.
+-/
 def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
   __ :=
     lift (σ₁₂ := RingHom.id A)

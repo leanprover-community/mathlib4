@@ -195,10 +195,12 @@ end Falling
 
 variable [Fintype α] {𝒜 : Finset (Finset α)}
 
-/-- The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
+/--
+The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
 
 If `𝒜` is an antichain, then the sum of the proportion of elements it takes from each layer is less
-than `1`. -/
+than `1`.
+-/
 theorem lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
     (h𝒜 : IsAntichain (· ⊆ ·) (𝒜 : Set (Finset α))) :
     ∑ r ∈ range (Fintype.card α + 1), (#(𝒜 # r) / (Fintype.card α).choose r : 𝕜) ≤ 1 := by
@@ -214,9 +216,11 @@ theorem lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
 @[inherit_doc lubell_yamamoto_meshalkin_inequality_sum_card_div_choose]
 alias sum_card_slice_div_choose_le_one := lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
 
-/-- The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
+/--
+The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
 
-If `𝒜` is an antichain, then the sum of `(#α.choose #s)⁻¹` over `s ∈ 𝒜` is less than `1`. -/
+If `𝒜` is an antichain, then the sum of `(#α.choose #s)⁻¹` over `s ∈ 𝒜` is less than `1`.
+-/
 theorem lubell_yamamoto_meshalkin_inequality_sum_inv_choose
     (h𝒜 : IsAntichain (· ⊆ ·) (SetLike.coe 𝒜)) :
     ∑ s ∈ 𝒜, ((Fintype.card α).choose #s : 𝕜)⁻¹ ≤ 1 := by

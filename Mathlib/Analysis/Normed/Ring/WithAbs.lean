@@ -29,11 +29,13 @@ import Mathlib.Algebra.Algebra.Tower
 
 variable {R : Type*} {S : Type*} [Semiring S] [PartialOrder S]
 
-/-- Type synonym for a semiring which depends on an absolute value. This is a function that takes
+/--
+Type synonym for a semiring which depends on an absolute value. This is a function that takes
 an absolute value on a semiring and returns the semiring. We use this to assign and infer instances
 on a semiring that depend on absolute values.
 
-This is also helpful when dealing with several absolute values on the same semiring. -/
+This is also helpful when dealing with several absolute values on the same semiring.
+-/
 structure WithAbs [Semiring R] (v : AbsoluteValue R S) where
   /-- Converts an element of `R` to an element of `WithAbs v`. -/
   toAbs (v) ::

@@ -58,7 +58,8 @@ variable {𝕜 E F G : Type*}
   {n m : ℕ} {r : WithTop ℕ∞}
   {ω ω₁ ω₂ : E → E [⋀^Fin n]→L[𝕜] F} {s t : Set E} {x : E}
 
-/-- Exterior derivative of a differential form.
+/--
+Exterior derivative of a differential form.
 
 There are a few competing definitions of the exterior derivative of a differential form
 that differ from each other by a normalization factor.
@@ -73,7 +74,8 @@ where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDeri
 noncomputable def extDeriv (ω : E → E [⋀^Fin n]→L[𝕜] F) (x : E) : E [⋀^Fin (n + 1)]→L[𝕜] F :=
   .alternatizeUncurryFin (fderiv 𝕜 ω x)
 
-/-- Exterior derivative of a differential form within a set.
+/--
+Exterior derivative of a differential form within a set.
 
 There are a few competing definitions of the exterior derivative of a differential form
 that differ from each other by a normalization factor.

@@ -27,16 +27,20 @@ We also provide 4 instances:
 
 public section
 
-/-- A mixin typeclass saying that the `(c +ᵥ ·)` is a proper map for all `c`.
+/--
+A mixin typeclass saying that the `(c +ᵥ ·)` is a proper map for all `c`.
 
-Note that this is **not** the same as a proper additive action (not yet in `Mathlib`). -/
+Note that this is **not** the same as a proper additive action (not yet in `Mathlib`).
+-/
 class ProperConstVAdd (M X : Type*) [VAdd M X] [TopologicalSpace X] : Prop where
   /-- `(c +ᵥ ·)` is a proper map. -/
   isProperMap_vadd (c : M) : IsProperMap ((c +ᵥ ·) : X → X)
 
-/-- A mixin typeclass saying that `(c • ·)` is a proper map for all `c`.
+/--
+A mixin typeclass saying that `(c • ·)` is a proper map for all `c`.
 
-Note that this is **not** the same as a proper multiplicative action (not yet in `Mathlib`). -/
+Note that this is **not** the same as a proper multiplicative action (not yet in `Mathlib`).
+-/
 @[to_additive]
 class ProperConstSMul (M X : Type*) [SMul M X] [TopologicalSpace X] : Prop where
   /-- `(c • ·)` is a proper map. -/

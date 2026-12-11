@@ -100,7 +100,8 @@ namespace FiniteMeasure
 
 section FiniteMeasure
 
-/-! ### Finite measures
+/-!
+### Finite measures
 
 In this section we define the `Type` of `MeasureTheory.FiniteMeasure Ω`, when `Ω` is a measurable
 space. Finite measures on `Ω` are a module over `ℝ≥0`.
@@ -622,7 +623,8 @@ end FiniteMeasure
 -- section
 section FiniteMeasureBoundedConvergence
 
-/-! ### Bounded convergence results for finite measures
+/-!
+### Bounded convergence results for finite measures
 
 This section is about bounded convergence theorems for finite measures.
 -/
@@ -646,7 +648,8 @@ theorem tendsto_lintegral_nn_of_le_const (μ : FiniteMeasure Ω) {fs : ℕ → �
     (.of_forall fun n ↦ .of_forall (fs_le_const n))
     (.of_forall fs_lim)
 
-/-- A bounded convergence theorem for a finite measure:
+/--
+A bounded convergence theorem for a finite measure:
 If bounded continuous non-negative functions are uniformly bounded by a constant and tend to a
 limit, then their integrals against the finite measure tend to the integral of the limit.
 This formulation assumes:
@@ -668,7 +671,8 @@ theorem tendsto_testAgainstNN_filter_of_le_const {ι : Type*} {L : Filter ι}
   apply (ENNReal.tendsto_toNNReal (f.lintegral_lt_top_of_nnreal (μ : Measure Ω)).ne).comp
   exact tendsto_lintegral_nn_filter_of_le_const (Ω := Ω) μ fs_le_const fs_lim
 
-/-- A bounded convergence theorem for a finite measure:
+/--
+A bounded convergence theorem for a finite measure:
 If a sequence of bounded continuous non-negative functions are uniformly bounded by a constant and
 tend pointwise to a limit, then their integrals (`MeasureTheory.FiniteMeasure.testAgainstNN`)
 against the finite measure tend to the integral of the limit.
@@ -693,7 +697,8 @@ end FiniteMeasureBoundedConvergence
 -- section
 section FiniteMeasureConvergenceByBoundedContinuousFunctions
 
-/-! ### Weak convergence of finite measures with bounded continuous real-valued functions
+/-!
+### Weak convergence of finite measures with bounded continuous real-valued functions
 
 In this section we characterize the weak convergence of finite measures by the usual (defining)
 condition that the integrals of all bounded continuous real-valued functions converge.

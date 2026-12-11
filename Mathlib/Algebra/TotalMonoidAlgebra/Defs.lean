@@ -10,7 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
-/-! # Total Monoid Algebras
+/-!
+# Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
 finiteness condition on the support of the elements. In the literature,
@@ -351,7 +352,8 @@ end One
 
 section Mul
 
-/-! ### The multiplication in a total monoid algebra.
+/-!
+### The multiplication in a total monoid algebra.
 
 Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
 elements with infinite support. Consequently, to ensure that the convolution product is
@@ -831,7 +833,8 @@ lemma of'_commute [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] {a : M}
     (h : ∀ a', AddCommute a a') (f : TotalAddMonoidAlgebra R M) : Commute (of' R M a) f :=
   single_commute h .one_left f
 
-/-- `TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
+/--
+`TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
 monoid algebra.
 
 The factors are ordered as the coefficient followed by the index, while

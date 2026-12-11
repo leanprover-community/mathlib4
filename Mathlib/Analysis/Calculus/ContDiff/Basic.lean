@@ -632,7 +632,8 @@ lemma contDiff_of_contDiffOn_iUnion_of_isOpen {ι : Type*} {s : ι → Set E}
 
 end contDiffOn_union
 
-/-- The natural equivalence `(E × F) × G ≃ E × (F × G)` is smooth.
+/--
+The natural equivalence `(E × F) × G ≃ E × (F × G)` is smooth.
 
 Warning: if you think you need this lemma, it is likely that you can simplify your proof by
 reformulating the lemma that you're applying next using the tips in
@@ -641,7 +642,8 @@ Note [continuity lemma statement]
 theorem contDiff_prodAssoc {n : ℕ∞ω} : ContDiff 𝕜 n <| Equiv.prodAssoc E F G :=
   (LinearIsometryEquiv.prodAssoc 𝕜 E F G).contDiff
 
-/-- The natural equivalence `E × (F × G) ≃ (E × F) × G` is smooth.
+/--
+The natural equivalence `E × (F × G) ≃ (E × F) × G` is smooth.
 
 Warning: see remarks attached to `contDiff_prodAssoc`
 -/

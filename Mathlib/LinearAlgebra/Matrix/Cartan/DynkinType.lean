@@ -23,10 +23,12 @@ public section
 
 namespace CartanMatrix
 
-/-- The types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` of the Cartan matrices of finite type.
+/--
+The types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` of the Cartan matrices of finite type.
 
 The lower bounds on `n` exclude the small cases that are empty, decomposable, or isomorphic to
-another type, such as `C₂ ≅ B₂` and `D₃ ≅ A₃`. -/
+another type, such as `C₂ ≅ B₂` and `D₃ ≅ A₃`.
+-/
 inductive DynkinType
   | protected A (n : ℕ) (hn : 1 ≤ n := by lia)
   | protected B (n : ℕ) (hn : 2 ≤ n := by lia)

@@ -248,11 +248,13 @@ def homeoBot : (Π i, R i) ≃ₜ (Πʳ i, [R i, A i]_[⊥]) where
   continuous_toFun := continuous_rng_of_bot.mpr <| continuous_pi fun i ↦ continuous_apply i
   continuous_invFun := continuous_pi continuous_eval
 
-/-- Assume that `S` is a subset of `ι` with finite complement, that each `R i` is weakly locally
+/--
+Assume that `S` is a subset of `ι` with finite complement, that each `R i` is weakly locally
 compact, and that `A i` is _compact_ for all `i ∈ S`. Then the restricted product
 `Πʳ i, [R i, A i]_[𝓟 S]` is locally compact.
 
-Note: we spell "`S` has finite complement" as `cofinite ≤ 𝓟 S`. -/
+Note: we spell "`S` has finite complement" as `cofinite ≤ 𝓟 S`.
+-/
 theorem weaklyLocallyCompactSpace_of_principal [∀ i, WeaklyLocallyCompactSpace (R i)]
     (hS : cofinite ≤ 𝓟 S) (hAcompact : ∀ i ∈ S, IsCompact (A i)) :
     WeaklyLocallyCompactSpace (Πʳ i, [R i, A i]_[𝓟 S]) where
@@ -298,11 +300,13 @@ theorem topologicalSpace_eq_iSup :
       .coinduced (inclusion R A hS) (topologicalSpace R A (𝓟 S)) := by
   simp_rw [topologicalSpace_eq_of_principal, topologicalSpace]
 
-/-- The **universal property** of the topology on the restricted product: a map from
+/--
+The **universal property** of the topology on the restricted product: a map from
 `Πʳ i, [R i, A i]_[𝓕]` is continuous _iff_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]`
 (with `𝓕 ≤ 𝓟 s`) is continuous.
 
-See also `RestrictedProduct.continuous_dom_prod_left`. -/
+See also `RestrictedProduct.continuous_dom_prod_left`.
+-/
 theorem continuous_dom {X : Type*} [TopologicalSpace X]
     {f : Πʳ i, [R i, A i]_[𝓕] → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : 𝓕 ≤ 𝓟 S), Continuous (f ∘ inclusion R A hS) := by
@@ -467,11 +471,13 @@ theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [Topological
   exact H S hS |>.tendsto ⟨y, x'⟩
 
 include hAopen in
-/-- A map from `Πʳ i, [R i, A i] × Πʳ i, [R' i, A' i]` is continuous
+/--
+A map from `Πʳ i, [R i, A i] × Πʳ i, [R' i, A' i]` is continuous
 _iff_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 S] × Πʳ i, [R' i, A' i]_[𝓟 S]`
 (with `S` cofinite) is continuous.
 
-This is the key result for continuity of multiplication and addition. -/
+This is the key result for continuity of multiplication and addition.
+-/
 theorem continuous_dom_prod {R' : ι → Type*} {A' : (i : ι) → Set (R' i)}
     [∀ i, TopologicalSpace (R' i)] (hAopen' : ∀ i, IsOpen (A' i))
     {X : Type*} [TopologicalSpace X]

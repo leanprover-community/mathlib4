@@ -95,7 +95,8 @@ namespace MeasureTheory
 
 section LimsupClosedLEAndLELiminfOpen
 
-/-! ### Portmanteau: limsup condition for closed sets iff liminf condition for open sets
+/-!
+### Portmanteau: limsup condition for closed sets iff liminf condition for open sets
 
 In this section we prove that for a sequence of Borel probability measures on a topological space
 and its candidate limit measure, the following two conditions are equivalent:
@@ -188,7 +189,8 @@ end LimsupClosedLEAndLELiminfOpen -- section
 
 section TendstoOfNullFrontier
 
-/-! ### Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
+/-!
+### Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
 
 In this section we prove that for a sequence of Borel probability measures on a topological space
 and its candidate limit measure, either of the following equivalent conditions:
@@ -251,7 +253,8 @@ end TendstoOfNullFrontier --section
 
 section ConvergenceImpliesLimsupClosedLE
 
-/-! ### Portmanteau implication: weak convergence implies a limsup condition for closed sets
+/-!
+### Portmanteau implication: weak convergence implies a limsup condition for closed sets
 
 In this section we prove, under the assumption that the underlying topological space `Ω` is
 pseudo-emetrizable, that
@@ -369,7 +372,8 @@ end ConvergenceImpliesLimsupClosedLE --section
 
 section LimitBorelImpliesLimsupClosedLE
 
-/-! ### Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
+/-!
+### Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
 
 In this section we prove, under the assumption that the underlying topological space `Ω` is
 pseudo-emetrizable, that
@@ -476,7 +480,8 @@ end LimitBorelImpliesLimsupClosedLE --section
 
 section le_liminf_open_implies_convergence
 
-/-! ### Portmanteau implication: liminf condition for open sets implies weak convergence
+/-!
+### Portmanteau implication: liminf condition for open sets implies weak convergence
 
 In this section we prove for a sequence (μsₙ)ₙ Borel probability measures that
 

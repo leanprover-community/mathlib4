@@ -10,7 +10,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
-/-! # Proper spaces
+/-!
+# Proper spaces
 
 ## Main definitions and results
 

@@ -69,10 +69,12 @@ lemma antitoneOn_extremalNumber_div_choose_two (H : SimpleGraph W) :
     simpa [edgeFinset_deleteIncidenceSet_eq_filter]
       using! card_edgeFinset_deleteIncidenceSet_le_extremalNumber h v
 
-/-- The **Turán density** of a simple graph `H` is the limit of `extremalNumber n H / n.choose 2`
+/--
+The **Turán density** of a simple graph `H` is the limit of `extremalNumber n H / n.choose 2`
 as `n` approaches `∞`.
 
-See `SimpleGraph.tendsto_turanDensity` for proof of existence. -/
+See `SimpleGraph.tendsto_turanDensity` for proof of existence.
+-/
 noncomputable def turanDensity (H : SimpleGraph W) :=
   limUnder atTop fun n ↦ (extremalNumber n H / n.choose 2 : ℝ)
 

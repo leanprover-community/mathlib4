@@ -76,7 +76,8 @@ theorem mul_lt_sin {x : ℝ} (hx : 0 < x) (hx' : x < π / 2) : 2 / π * x < sin 
   simpa [-inv_div, mul_inv_cancel_left₀ pi_div_two_pos.ne'] using @lt_sin_mul ((π / 2)⁻¹ * x)
     (mul_pos (inv_pos.2 pi_div_two_pos) hx) (by rwa [← div_eq_inv_mul, div_lt_one pi_div_two_pos])
 
-/-- One half of **Jordan's inequality**.
+/--
+One half of **Jordan's inequality**.
 
 In the range `[0, π / 2]`, we have a linear lower bound on `sin`. The other half is given by
 `Real.sin_le`.

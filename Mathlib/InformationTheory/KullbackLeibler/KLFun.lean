@@ -65,8 +65,10 @@ lemma strictConvexOn_klFun : StrictConvexOn ℝ (Ici 0) klFun :=
 /-- `klFun` is convex on $[0,∞)$. -/
 lemma convexOn_klFun : ConvexOn ℝ (Ici 0) klFun := strictConvexOn_klFun.convexOn
 
-/-- `klFun` is convex on $(0,∞)$.
-This is an often useful consequence of `convexOn_klFun`, which states convexity on $[0, ∞)$. -/
+/--
+`klFun` is convex on $(0,∞)$.
+This is an often useful consequence of `convexOn_klFun`, which states convexity on $[0, ∞)$.
+-/
 lemma convexOn_Ioi_klFun : ConvexOn ℝ (Ioi 0) klFun :=
   convexOn_klFun.subset (Ioi_subset_Ici le_rfl) (convex_Ioi _)
 

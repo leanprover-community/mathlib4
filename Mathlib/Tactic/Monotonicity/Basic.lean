@@ -8,7 +8,8 @@ module
 public meta import Lean.Elab.Tactic.SolveByElim
 public import Mathlib.Tactic.Monotonicity.Attr
 
-/-! # Monotonicity tactic
+/-!
+# Monotonicity tactic
 
 The tactic `mono` applies monotonicity rules (collected through the library by being tagged
 `@[mono]`).

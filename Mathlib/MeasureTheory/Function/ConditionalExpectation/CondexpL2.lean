@@ -8,7 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique
 public import Mathlib.MeasureTheory.Function.L2Space
 
-/-! # Conditional expectation in L2
+/-!
+# Conditional expectation in L2
 
 This file contains one step of the construction of the conditional expectation, which is completed
 in `Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean`. See that file for a

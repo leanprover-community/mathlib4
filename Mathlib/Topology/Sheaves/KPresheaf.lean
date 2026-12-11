@@ -115,11 +115,13 @@ variable (K) in
 @[no_expose]
 def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
 
-/-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
+/--
+Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
 neighbourhood of `K`, and `F`a presheaf over `X`.
 
 Then `ιToKPresheafObj U` corresponds to the canonical map from `F.obj (op U.val)` to
-`F.toKPresheafObj K`. -/
+`F.toKPresheafObj K`.
+-/
 @[no_expose]
 def ιToKPresheafObj (U : K.openNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
@@ -160,11 +162,13 @@ lemma toKPresheafObj_ι_desc {K : Compacts X}
     c.ι.app (op U) :=
   (isColimitToKPresheafObjCocone F K).fac ..
 
-/-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
+/--
+Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
 neighbourhood of `K`, and `F`a presheaf over `X`.
 
 Then `ιToKPresheafObjRc U` corresponds to the canonical map from `F.obj (op U.val)` to
-`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that Ù` is relatively compact. -/
+`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that Ù` is relatively compact.
+-/
 abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
@@ -288,10 +292,12 @@ variable (U) in
 def toPresheafObj (U : Opens X) : A :=
   limit ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G)
 
-/-- Let `U` be an open subset of a topological space `X`, and `K` be a compact inside `U`.
+/--
+Let `U` be an open subset of a topological space `X`, and `K` be a compact inside `U`.
 
 Then `πToPresheafObj K` corresponds to the canonical map from `G.toPresheafObj U` to
-`G.obj (op K.val)`. -/
+`G.obj (op K.val)`.
+-/
 @[no_expose]
 def πToPresheafObj (K : U.compactsInside) :
     G.toPresheafObj U ⟶ G.obj (op K.val) :=

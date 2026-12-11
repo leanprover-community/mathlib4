@@ -96,7 +96,8 @@ theorem Adapted.isStoppingTime_hittingBtwn_isStoppingTime [ConditionallyComplete
     (f.mono hi _ (hτ.measurableSet_eq i)).inter ?_
   simpa using hf.isStoppingTime_hittingBtwn hs n
 
-/-! ### Deprecated process-based hitting times
+/-!
+### Deprecated process-based hitting times
 
 TODO: Inside `namespace MeasureTheory`, the deprecated declarations below shadow their deterministic
 replacements even when `Function` is open. Once the deprecated declarations are deleted, downstream

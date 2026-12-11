@@ -148,10 +148,12 @@ theorem map_invOf {R : Type*} {S : Type*} {F : Type*} [MulOneClass R] [Monoid S]
     f (⅟r) = ⅟(f r) := by
   obtain rfl : ifr = Invertible.map f r := Subsingleton.elim _ _; rfl
 
-/-- If a function `f : R → S` has a left-inverse that is a monoid hom,
+/--
+If a function `f : R → S` has a left-inverse that is a monoid hom,
   then `r : R` is invertible if `f r` is.
 
-The inverse is computed as `g (⅟(f r))` -/
+The inverse is computed as `g (⅟(f r))`
+-/
 @[simps! -isSimp, instance_reducible]
 def Invertible.ofLeftInverse {R : Type*} {S : Type*} {G : Type*} [MulOneClass R] [MulOneClass S]
     [FunLike G S R] [MonoidHomClass G S R] (f : R → S) (g : G) (r : R)

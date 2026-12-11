@@ -225,18 +225,22 @@ lemma ProperSMul.isProperMap_smul_pair_set [ProperSMul G X] {t : Set X} :
   exact β.symm.isProperMap.comp (Φ_proper.restrictPreimage (snd ⁻¹' t)) |>.comp α.isProperMap
 
 open scoped Pointwise in
-/-- If `G` acts on `X` properly, the set `s • t` is closed when `s : Set G` is _closed_ and
+/--
+If `G` acts on `X` properly, the set `s • t` is closed when `s : Set G` is _closed_ and
 `t : Set X` is _compact_.
 
 See also `IsClosed.smul_left_of_isCompact` for a version with the assumptions on `s` and `t`
-reversed. -/
+reversed.
+-/
 @[to_additive
-/-- If `G` acts on `X` properly, the set `s +ᵥ t` is closed when `s : Set G` is _closed_ and
+/--
+If `G` acts on `X` properly, the set `s +ᵥ t` is closed when `s : Set G` is _closed_ and
 `t : Set X` is _compact_. In particular, this applies when the action comes from an
 `IsTopologicalAddTorsor`.
 
 See also `IsClosed.vadd_left_of_isCompact` for a version with the assumptions on `s` and `t`
-reversed. -/]
+reversed.
+-/]
 theorem IsClosed.smul_right_of_isCompact [ProperSMul G X] {s : Set G} {t : Set X} (hs : IsClosed s)
     (ht : IsCompact t) : IsClosed (s • t) := by
   let Ψ : G × t → X × t := fun gx ↦ (gx.1 • gx.2, gx.2)
@@ -256,11 +260,13 @@ closed and `t` is compact, but `s +ᵥ t` is the set of all rationals, which is 
 closed in `ℝ`. -/
 
 open scoped Pointwise in
-/-- If `G` acts properly on `X`, then for each pair of compacts `U, V ⊆ X`,
+/--
+If `G` acts properly on `X`, then for each pair of compacts `U, V ⊆ X`,
 the set of `g` such that `g • U` intersects `V` is compact.
 
 See `MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty` for the two-way implication
-under additional conditions on `G` and `X`. -/
+under additional conditions on `G` and `X`.
+-/
 @[to_additive /-- If `G` acts properly on `X`, then for each pair of compacts `U, V ⊆ X`,
 the set of `g` such that `g +ᵥ U` intersects `V` is compact.
 

@@ -87,7 +87,8 @@ instance {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] : (Over.map f).IsLeftAdjo
 instance {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] : (Over.pullback f).IsRightAdjoint :=
   (Over.mapPullbackAdj f).isRightAdjoint
 
-/-- The pullback along an epi that's preserved under pullbacks is faithful.
+/--
+The pullback along an epi that's preserved under pullbacks is faithful.
 
 This "preserved under pullbacks" condition is automatically satisfied in abelian categories:
 ```
@@ -226,7 +227,8 @@ def mapPushoutAdj {X Y : C} (f : X ⟶ Y) [HasPushoutsAlong f] :
   }
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The pushout along a mono that's preserved under pushouts is faithful.
+/--
+The pushout along a mono that's preserved under pushouts is faithful.
 
 This "preserved under pushouts" condition is automatically satisfied in abelian categories:
 ```

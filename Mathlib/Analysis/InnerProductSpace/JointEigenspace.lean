@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.Eigenspace.Pi
 
-/-! # Joint eigenspaces of commuting symmetric operators
+/-!
+# Joint eigenspaces of commuting symmetric operators
 
 This file collects various decomposition results for joint eigenspaces of commuting
 symmetric operators on a finite-dimensional inner product space.

@@ -175,8 +175,10 @@ protected theorem zero : smoothTransition 0 = 0 :=
 protected theorem one : smoothTransition 1 = 1 :=
   one_of_one_le le_rfl
 
-/-- Since `Real.smoothTransition` is constant on $(-∞, 0]$ and $[1, ∞)$, applying it to the
-projection of `x : ℝ` to $[0, 1]$ gives the same result as applying it to `x`. -/
+/--
+Since `Real.smoothTransition` is constant on $(-∞, 0]$ and $[1, ∞)$, applying it to the
+projection of `x : ℝ` to $[0, 1]$ gives the same result as applying it to `x`.
+-/
 @[simp]
 protected theorem projIcc :
     smoothTransition (projIcc (0 : ℝ) 1 zero_le_one x) = smoothTransition x := by

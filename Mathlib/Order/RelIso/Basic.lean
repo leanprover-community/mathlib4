@@ -631,8 +631,10 @@ protected def symm (f : r ≃r s) : s ≃r r :=
   ⟨f.toEquiv.symm, @fun a b => by
     erw [← f.map_rel_iff, f.toEquiv.apply_symm_apply, f.toEquiv.apply_symm_apply]⟩
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because `RelIso` defines custom coercions other than the ones given by `DFunLike`. -/
+/--
+See Note [custom simps projection]. We need to specify this projection explicitly in this case,
+  because `RelIso` defines custom coercions other than the ones given by `DFunLike`.
+-/
 def Simps.apply (h : r ≃r s) : α → β :=
   h
 

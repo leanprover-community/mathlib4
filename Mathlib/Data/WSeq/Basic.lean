@@ -22,7 +22,8 @@ open Function
 
 universe u v w
 
-/-- Weak sequences.
+/--
+Weak sequences.
 
   While the `Seq` structure allows for lists which may not be finite,
   a weak sequence also allows the computation of each element to
@@ -32,7 +33,8 @@ universe u v w
 
   This model is appropriate for Haskell style lazy lists, and is closed
   under most interesting computation patterns on infinite lists,
-  but conversely it is difficult to extract elements from it. -/
+  but conversely it is difficult to extract elements from it.
+-/
 def WSeq (α) :=
   Seq (Option α)
 

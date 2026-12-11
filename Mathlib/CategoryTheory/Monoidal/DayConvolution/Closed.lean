@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.End
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
-/-! # Internal homs for day convolution
+/-!
+# Internal homs for day convolution
 
 Given a category `V` that is monoidal closed, a category `C` that
 is monoidal, a functor `C ⥤ V`, and given the data of suitable day convolutions

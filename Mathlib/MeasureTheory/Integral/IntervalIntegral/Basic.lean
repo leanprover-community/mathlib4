@@ -574,11 +574,13 @@ section
 
 variable {f : ℝ → E}
 
-/-- An even function is interval integrable (with respect to the volume measure) on every interval
+/--
+An even function is interval integrable (with respect to the volume measure) on every interval
 of the form `0..x` if it is interval integrable (with respect to the volume measure) on every
 interval of the form `0..x`, for positive `x`.
 
-See `intervalIntegrable_of_even` for a stronger result. -/
+See `intervalIntegrable_of_even` for a stronger result.
+-/
 lemma intervalIntegrable_of_even₀ (h₁f : ∀ x, f x = f (-x))
     (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x)
     {t : ℝ} (ht : ‖f (min 0 t)‖ₑ ≠ ∞ := by finiteness) :
@@ -634,7 +636,8 @@ end
 ## Limits of intervals
 -/
 
-/-- Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
+/--
+Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
 eventually includes `Ioc u v` as both `u` and `v` tend to `l`. Let `μ` be a measure finite at `l'`.
 
 Suppose that `f : ℝ → E` has a finite limit at `l' ⊓ ae μ`. Then `f` is interval integrable on

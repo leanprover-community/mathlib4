@@ -10,7 +10,8 @@ public import Mathlib.Order.Partition.Finpartition
 public import Mathlib.Order.SetAccumulate
 public import Mathlib.Order.SupClosed
 
-/-! # Semirings and rings of sets
+/-!
+# Semirings and rings of sets
 
 A semi-ring of sets `C` (in the sense of measure theory) is a family of sets containing `∅`,
 stable by intersection and such that for all `s, t ∈ C`, `t \ s` is equal to a disjoint union of

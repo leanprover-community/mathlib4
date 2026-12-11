@@ -49,7 +49,8 @@ public section
 
 namespace Subgroup
 
-/-- A subgroup `H` of a group `G` satisfies `IsSubnormal` if
+/--
+A subgroup `H` of a group `G` satisfies `IsSubnormal` if
 * either `H = ⊤`;
 * or there is a subgroup `K` of `G` containing `H` and such that `H` is normal in `K` and
   `K` satisfies `IsSubnormal`.
@@ -70,7 +71,8 @@ inductive IsSubnormal : Subgroup G → Prop where
   | step : ∀ H K, (h_le : H ≤ K) → (hSubn : IsSubnormal K) → (hN : (H.subgroupOf K).Normal) →
     IsSubnormal H
 
-/-- An additive subgroup `H` of an additive group `G` satisfies `IsSubnormal` if
+/--
+An additive subgroup `H` of an additive group `G` satisfies `IsSubnormal` if
 * either `H = ⊤`;
 * or there is an additive subgroup `K` of `G` containing `H` and such that `H` is normal in `K` and
   `K` satisfies `IsSubnormal`.

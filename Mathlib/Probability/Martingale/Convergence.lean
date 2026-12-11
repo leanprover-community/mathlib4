@@ -339,12 +339,14 @@ theorem Martingale.ae_eq_condExp_limitProcess (hf : Martingale f ℱ μ)
   apply MemLp.integrable le_rfl
   exact memLp_limitProcess_of_eLpNorm_bdd hbdd.aestronglyMeasurable hbdd.iSup_eLpNorm_lt one_ne_zero
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/--
+Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges almost everywhere to `g`.
 
 This martingale also converges to `g` in L¹ and this result is provided by
-`MeasureTheory.Integrable.tendsto_eLpNorm_condExp` -/
+`MeasureTheory.Integrable.tendsto_eLpNorm_condExp`
+-/
 theorem Integrable.tendsto_ae_condExp (hg : Integrable g μ)
     (hgmeas : StronglyMeasurable[⨆ n, ℱ n] g) :
     ∀ᵐ x ∂μ, Tendsto (fun n => (μ[g | ℱ n]) x) atTop (𝓝 (g x)) := by
@@ -394,12 +396,14 @@ theorem Integrable.tendsto_ae_condExp (hg : Integrable g μ)
       integral_iUnion (fun n => hle _ (hfmeas n)) hf hlimint.integrableOn]
     exact tsum_congr fun n => heq _ (measure_lt_top _ _)
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/--
+Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges in L¹ to `g`.
 
 This martingale also converges to `g` almost everywhere and this result is provided by
-`MeasureTheory.Integrable.tendsto_ae_condExp` -/
+`MeasureTheory.Integrable.tendsto_ae_condExp`
+-/
 theorem Integrable.tendsto_eLpNorm_condExp (hg : Integrable g μ)
     (hgmeas : StronglyMeasurable[⨆ n, ℱ n] g) :
     Tendsto (fun n => eLpNorm (μ[g | ℱ n] - g) 1 μ) atTop (𝓝 0) :=

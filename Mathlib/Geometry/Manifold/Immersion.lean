@@ -12,7 +12,8 @@ public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-/-! # Smooth immersions
+/-!
+# Smooth immersions
 
 In this file, we define `C^n` immersions between `C^n` manifolds.
 The correct definition in the infinite-dimensional setting differs from the standard

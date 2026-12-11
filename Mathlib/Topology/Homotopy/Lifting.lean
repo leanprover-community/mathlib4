@@ -36,14 +36,16 @@ namespace IsLocalHomeomorph
 variable (homeo : IsLocalHomeomorph p)
 include homeo
 
-/-- If `p : E → X` is a local homeomorphism, and if `g : I × A → E` is a lift of `f : C(I × A, X)`
+/--
+If `p : E → X` is a local homeomorphism, and if `g : I × A → E` is a lift of `f : C(I × A, X)`
   continuous on `{0} × A ∪ I × {a}` for some `a : A`, then there exists a neighborhood `N ∈ 𝓝 a`
   and `g' : I × A → E` continuous on `I × N` that agrees with `g` on `{0} × A ∪ I × {a}`.
   The proof follows [hatcher02], Proof of Theorem 1.7, p.30.
 
   Possible TODO: replace `I` by an arbitrary space assuming `A` is locally connected
   and `p` is a separated map, which guarantees uniqueness and therefore well-definedness
-  on the intersections. -/
+  on the intersections.
+-/
 theorem exists_lift_nhds {f : C(I × A, X)} {g : I × A → E} (g_lifts : p ∘ g = f)
     (cont_0 : Continuous (g ⟨0, ·⟩)) (a : A) (cont_a : Continuous (g ⟨·, a⟩)) :
     ∃ N ∈ 𝓝 a, ∃ g' : I × A → E, ContinuousOn g' (Set.univ ×ˢ N) ∧ p ∘ g' = f ∧
@@ -134,7 +136,8 @@ theorem continuous_lift (f : C(I × A, X)) {g : I × A → E} (g_lifts : p ∘ g
    (cont_g'.comp_continuous (.prodMk_left a) fun _ ↦ ⟨⟨⟩, ha⟩) ?_ 0 (g'_0 a).symm) t
   ext t; apply congr_fun (g_lifts.trans g'_lifts.symm)
 
-/-- The abstract monodromy theorem: if `γ₀` and `γ₁` are two paths in a topological space `X`,
+/--
+The abstract monodromy theorem: if `γ₀` and `γ₁` are two paths in a topological space `X`,
   `γ` is a homotopy between them relative to the endpoints, and the path at each time step of
   the homotopy, `γ (t, ·)`, lifts to a continuous path `Γ t` through a separated local
   homeomorphism `p : E → X`, starting from some point in `E` independent of `t`. Then the
@@ -149,7 +152,8 @@ theorem continuous_lift (f : C(I × A, X)) {g : I × A → E} (g_lifts : p ∘ g
   homotopy and the germ admits continuation along every path `γ (t, ·)`, then the result of the
   continuations are independent of `t`. In particular, if `X` is simply connected and an analytic
   germ at `p : X` admits a continuation along every path in `X` from `p` to `q : X`, then the
-  continuation to `q` is independent of the path chosen. -/
+  continuation to `q` is independent of the path chosen.
+-/
 theorem monodromy_theorem {γ₀ γ₁ : C(I, X)} (γ : γ₀.HomotopyRel γ₁ {0,1}) (Γ : I → C(I, E))
     (Γ_lifts : ∀ t s, p (Γ t s) = γ (t, s)) (Γ_0 : ∀ t, Γ t 0 = Γ 0 0) (t : I) :
     Γ t 1 = Γ 0 1 := by
@@ -309,10 +313,12 @@ end path_lifting
 section homotopy_lifting
 variable (H : C(I × A, X)) (f : C(A, E)) (H_0 : ∀ a, H (0, a) = p (f a))
 
-/-- The existence of `liftHomotopy` satisfying `liftHomotopy_lifts` and `liftHomotopy_zero` is
+/--
+The existence of `liftHomotopy` satisfying `liftHomotopy_lifts` and `liftHomotopy_zero` is
   the homotopy lifting property for covering maps.
   In other words, a covering map is a Hurewicz fibration.
-  Proposition 1.30 of [hatcher02]. -/
+  Proposition 1.30 of [hatcher02].
+-/
 @[simps] def liftHomotopy : C(I × A, E) where
   toFun ta := cov.liftPath (H.comp <| (ContinuousMap.id I).prodMk <| .const I ta.2)
     (f ta.2) (H_0 ta.2) ta.1
@@ -483,8 +489,10 @@ theorem monodromy_bijective {x y : X} (γ : Path.Homotopic.Quotient x y) :
     (cov.monodromy γ).Bijective :=
   (isIso_iff_bijective _).mp (cov.monodromyFunctor.map_isIso _)
 
-/-- A covering map induces an injection on all Hom-sets of the fundamental groupoid,
-  in particular on the fundamental group. The first part of Proposition 1.31 of [hatcher02]. -/
+/--
+A covering map induces an injection on all Hom-sets of the fundamental groupoid,
+  in particular on the fundamental group. The first part of Proposition 1.31 of [hatcher02].
+-/
 lemma injective_path_homotopic_map (e₀ e₁ : E) :
     Injective fun γ : Path.Homotopic.Quotient e₀ e₁ ↦ γ.map ⟨p, cov.continuous⟩ := by
   refine Quotient.ind₂ fun γ₀ γ₁ ↦ ?_
@@ -515,10 +523,12 @@ theorem existsUnique_continuousMap_lifts [SimplyConnectedSpace A] [LocallyPathCo
   exacts [⟨Γ_lifts, Γ_0⟩, ⟨Γ'_lifts, Γ'_0⟩]
 
 open FundamentalGroup Path.Homotopic.Quotient in
-/-- A continuous map `f` from a path connected, locally path-connected space `A` to another
+/--
+A continuous map `f` from a path connected, locally path-connected space `A` to another
   space `X` lifts uniquely through a covering map `p : E → X` (such that `f a₀` is lifted to `e₀`)
   if `f⁎ π₁(A, a₀) ⊆ p⁎ π₁(E, e₀)`. Proposition 1.33 of [hatcher02], known as
-  the lifting criterion. -/
+  the lifting criterion.
+-/
 theorem existsUnique_continuousMap_lifts_of_range_le
     [PathConnectedSpace A] [LocallyPathConnectedSpace A]
     {f : C(A, X)} {a₀ : A} {e₀ : E} (he : p e₀ = f a₀)

@@ -601,7 +601,8 @@ open IsScalarTower (toAlgHom algebraMap_apply)
 
 variable (R S R' S')
 
-/-- A type-class stating that the following diagram of scalar towers
+/--
+A type-class stating that the following diagram of scalar towers
 ```
 R  →  S
 ↓     ↓

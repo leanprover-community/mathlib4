@@ -67,23 +67,27 @@ open MulAction Pointwise
 
 section basic
 
-/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
+/--
+`P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
 ring_ of the prime `P`: the ring `B` is Galois over `R` with Galois group the _decomposition group_
 of `P`, that is the stabilizer of `P` under the action of `G`.
 
 This is the ring-level characteristic predicate; the classical decomposition _field_ is
-recovered by passing to fraction fields. -/
+recovered by passing to fraction fields.
+-/
 @[mk_iff]
 class IsDecompositionRing extends IsGaloisGroup (stabilizer G P) R B
 
 instance [IsGaloisGroup (stabilizer G P) R B] : IsDecompositionRing G P R where
 
-/-- `P.IsInertiaRing G R` states that the intermediate ring `R` of `B` is an _inertia ring_ of the
+/--
+`P.IsInertiaRing G R` states that the intermediate ring `R` of `B` is an _inertia ring_ of the
 prime `P`: the ring `B` is Galois over `R` with Galois group the _inertia group_ of `P`, that is the
 elements of `G` acting trivially modulo `P` (a subgroup of the decomposition group).
 
 This is the ring-level characteristic predicate; the classical inertia _field_ is recovered by
-passing to fraction fields. -/
+passing to fraction fields.
+-/
 @[mk_iff]
 class IsInertiaRing extends IsGaloisGroup (inertia G P) R B
 

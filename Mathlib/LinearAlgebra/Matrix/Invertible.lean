@@ -9,7 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 import Mathlib.Tactic.Abel
 
-/-! # Extra lemmas about invertible matrices
+/-!
+# Extra lemmas about invertible matrices
 
 A few of the `Invertible` lemmas generalize to multiplication of rectangular matrices.
 
@@ -193,9 +194,11 @@ def invertibleAddMulMul : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_invOf_mul_eq_one' _ _ _ _
   mul_invOf_self := add_mul_mul_invOf_mul_eq_one _ _ _ _
 
-/-- The **Woodbury Identity** (`⅟` version).
+/--
+The **Woodbury Identity** (`⅟` version).
 
-See `Matrix.invOf_add_mul_mul'` for the Binomial Inverse Theorem. -/
+See `Matrix.invOf_add_mul_mul'` for the Binomial Inverse Theorem.
+-/
 theorem invOf_add_mul_mul [Invertible (A + U * C * V)] :
     ⅟(A + U * C * V) = ⅟A - ⅟A * U * ⅟(⅟C + V * ⅟A * U) * V * ⅟A := by
   let := invertibleAddMulMul A U C V
@@ -237,9 +240,11 @@ def invertibleAddMulMul' : Invertible (A + U * C * V) where
   invOf_mul_self := add_mul_mul_mul_invOf_eq_one' A U C V
   mul_invOf_self := add_mul_mul_mul_invOf_eq_one A U C V
 
-/-- The **Binomial Inverse Theorem** (`⅟` version).
+/--
+The **Binomial Inverse Theorem** (`⅟` version).
 
-See `Matrix.invOf_add_mul_mul` for the Woodbury identity. -/
+See `Matrix.invOf_add_mul_mul` for the Woodbury identity.
+-/
 theorem invOf_add_mul_mul' [Invertible (A + U * C * V)] :
     ⅟(A + U * C * V) = ⅟A - ⅟A * U * C * ⅟(C + C * V * ⅟A * U * C) * C * V * ⅟A := by
   let := invertibleAddMulMul' A U C V

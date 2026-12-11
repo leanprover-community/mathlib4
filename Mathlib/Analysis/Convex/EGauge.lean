@@ -243,7 +243,8 @@ section Pi
 variable {𝕜 : Type*} {ι : Type*} {E : ι → Type*}
 variable [NormedDivisionRing 𝕜] [∀ i, AddCommGroup (E i)] [∀ i, Module 𝕜 (E i)]
 
-/-- The extended gauge of a point `x` in an indexed product
+/--
+The extended gauge of a point `x` in an indexed product
 with respect to a product of finitely many balanced sets `U i`, `i ∈ I`,
 (and the whole spaces for the other indices)
 is the supremum of the extended gauges of the components of `x`

@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.CategoryTheory.Shift.ShiftSequence
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
-/-! # Homological functors
+/-!
+# Homological functors
 
 In this file, given a functor `F : C ⥤ A` from a pretriangulated category to
 an abelian category, we define the type class `F.IsHomological`, which is the property

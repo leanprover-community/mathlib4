@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Group.TypeTags.Pointwise
 import Mathlib.Data.Finsupp.Antidiagonal
 
-/-! # weights of Finsupp functions
+/-!
+# weights of Finsupp functions
 
 The theory of multivariate polynomials and power series is built
 on the type `σ →₀ ℕ` which gives the exponents of the monomials.

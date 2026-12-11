@@ -44,10 +44,12 @@ its norm in `s` is equal to its norm in `E`. -/]
 theorem coe_norm (x : s) : ‖x‖ = ‖(x : E)‖ :=
   rfl
 
-/-- If `x` is an element of a subgroup `s` of a seminormed group `E`, its norm in `s` is equal to
+/--
+If `x` is an element of a subgroup `s` of a seminormed group `E`, its norm in `s` is equal to
 its norm in `E`.
 
-This is a reversed version of the `simp` lemma `Subgroup.coe_norm` for use by `norm_cast`. -/
+This is a reversed version of the `simp` lemma `Subgroup.coe_norm` for use by `norm_cast`.
+-/
 @[to_additive (attr := norm_cast) /-- If `x` is an element of a subgroup `s` of a seminormed group
 `E`, its norm in `s` is equal to its norm in `E`.
 

@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-/-! # `E →L[ℂ] E` as a C⋆-algebra
+/-!
+# `E →L[ℂ] E` as a C⋆-algebra
 
 We place this here because, for reasons related to the import hierarchy, it should not be placed
 in earlier files.

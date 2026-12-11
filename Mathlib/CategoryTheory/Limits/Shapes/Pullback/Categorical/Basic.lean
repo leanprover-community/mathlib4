@@ -7,7 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.CatCospanTransform
 
-/-! # Categorical pullbacks
+/-!
+# Categorical pullbacks
 
 This file defines the basic properties of categorical pullbacks.
 

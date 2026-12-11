@@ -38,8 +38,10 @@ open scoped Topology
 namespace Metric
 
 -- See note [lower instance priority]
-/-- A `PseudoEMetricSpace` is always a paracompact space.
-Formalization is based on [MR0236876]. -/
+/--
+A `PseudoEMetricSpace` is always a paracompact space.
+Formalization is based on [MR0236876].
+-/
 instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : ParacompactSpace α := by
   /- We start with trivial observations about `1 / 2 ^ k`. Here and below we use `1 / 2 ^ k` in
     the comments and `2⁻¹ ^ k` in the code. -/

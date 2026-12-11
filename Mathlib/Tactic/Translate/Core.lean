@@ -92,7 +92,8 @@ syntax renameOption := &"rename" " := " renameRule,+
 syntax bracketedOption := "(" attrOption <|> reorderOption <|>
   relevantArgOption <|> dontTranslateOption <|> renameOption ")"
 
-/-- A hint about the translated declaration
+/--
+A hint about the translated declaration
 
 * `existing` indicates that the translated form of the declaration is a pre-existing declaration.
   This is useful when the value cannot be translated, either because of a limitation in the
@@ -465,7 +466,8 @@ where
         (isMainTranslation := false)
       modifyEnv (t.translations.addEntry · (cls, { translation := cls, relevantArg }))
 
-/-- Translate the declaration `src` and recursively all declarations `rootSrc._proof_i`
+/--
+Translate the declaration `src` and recursively all declarations `rootSrc._proof_i`
 occurring in `src` using the `translations` dictionary.
 
 * `rootSrc` is the declaration that got the translation attribute and `rootTgt` is its target.
@@ -571,9 +573,11 @@ partial def transformDeclRec (t : TranslateData) (cfg : Config) (rootSrc rootTgt
   -- necessary so that e.g. match equations can be generated for `tgt`
   enableRealizationsForConst tgt
 
-/-- Copy the instance attribute in a `to_additive`
+/--
+Copy the instance attribute in a `to_additive`
 
-[todo] it seems not to work when the `to_additive` is added as an attribute later. -/
+[todo] it seems not to work when the `to_additive` is added as an attribute later.
+-/
 def copyInstanceAttribute (src tgt : Name) : CoreM Unit := do
   if let some prio ← getInstancePriority? src then
     let attr_kind := (← getInstanceAttrKind? src).getD .global
@@ -880,14 +884,16 @@ def translateAttribute (t : TranslateData) (attr : Attribute) : CoreM Attribute 
     return { attr with stx := ← `(attr| inherit_doc $name)}
   | _ => return attr
 
-/-- Elaboration of the configuration options for a translation attribute. It is assumed that
+/--
+Elaboration of the configuration options for a translation attribute. It is assumed that
 * `stx[0]` is the attribute (e.g. `to_additive`)
 * `stx[1]` is the optional tracing `?`
 * `stx[2]` is the remaining `attrArgs`
 
 TODO: Currently, we don't deduce any `dont_translate` arguments based on the type of `declName`.
 In the future we would like that the presence of `MonoidAlgebra k G` will automatically
-flag `k` as a type to not be translated. -/
+flag `k` as a type to not be translated.
+-/
 def elabTranslationAttr (declName : Name) (stx : Syntax) : CoreM Config := do
   match stx[2] with
   | `(attrArgs| $hint $[$opts:bracketedOption]* $[$tgt]? $[$doc]?) =>

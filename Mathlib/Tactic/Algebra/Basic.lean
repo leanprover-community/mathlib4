@@ -73,10 +73,12 @@ section BaseType
 variable {u v : Lean.Level} {R : Q(Type u)} {A : Q(Type v)} {sR : Q(CommSemiring $R)}
   {sA : Q(CommSemiring $A)} (sAlg : Q(Algebra $R $A)) (a : Q($A)) (b : Q($A))
 
-/-- The type used to store the coefficients of the algebra tactic, which are expressions in `R`
+/--
+The type used to store the coefficients of the algebra tactic, which are expressions in `R`
   kept in ring normal form and mapped into `A` by the algebraMap.
 
-  Note that these are sums, not products! -/
+  Note that these are sums, not products!
+-/
 inductive BaseType : (a : Q($A)) → Type
   | mk (r : Q($R)) (_ : Ring.ExSum q($sR) r) : BaseType q(algebraMap $R $A $r)
 

@@ -43,7 +43,8 @@ We work in a preadditive category `C` equipped with an additive shift.
 -/
 variable (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
 
-/-- A preadditive category `C` with an additive shift, and a class of "distinguished triangles"
+/--
+A preadditive category `C` with an additive shift, and a class of "distinguished triangles"
 relative to that shift is called pretriangulated if the following hold:
 
 * Any triangle that is isomorphic to a distinguished triangle is also distinguished.
@@ -113,12 +114,14 @@ theorem inv_rot_of_distTriang (T : Triangle C) (H : T ∈ distTriang C) :
   (rotate_distinguished_triangle T.invRotate).mpr
     (isomorphic_distinguished T H T.invRotate.rotate (invRotCompRot.app T))
 
-/-- Given any distinguished triangle
+/--
+Given any distinguished triangle
 ```
       f       g       h
   X  ───> Y  ───> Z  ───> X⟦1⟧
 ```
-the composition `f ≫ g = 0`. -/
+the composition `f ≫ g = 0`.
+-/
 @[reassoc, stacks 0146]
 theorem comp_distTriang_mor_zero₁₂ (T) (H : T ∈ distTriang C) : T.mor₁ ≫ T.mor₂ = 0 := by
   obtain ⟨c, hc⟩ :=
@@ -126,23 +129,27 @@ theorem comp_distTriang_mor_zero₁₂ (T) (H : T ∈ distTriang C) : T.mor₁ �
       T.mor₁ rfl
   simpa only [contractibleTriangle_mor₂, zero_comp] using hc.left.symm
 
-/-- Given any distinguished triangle
+/--
+Given any distinguished triangle
 ```
       f       g       h
   X  ───> Y  ───> Z  ───> X⟦1⟧
 ```
-the composition `g ≫ h = 0`. -/
+the composition `g ≫ h = 0`.
+-/
 @[reassoc, stacks 0146]
 theorem comp_distTriang_mor_zero₂₃ (T : Triangle C) (H : T ∈ distTriang C) :
     T.mor₂ ≫ T.mor₃ = 0 :=
   comp_distTriang_mor_zero₁₂ T.rotate (rot_of_distTriang T H)
 
-/-- Given any distinguished triangle
+/--
+Given any distinguished triangle
 ```
       f       g       h
   X  ───> Y  ───> Z  ───> X⟦1⟧
 ```
-the composition `h ≫ f⟦1⟧ = 0`. -/
+the composition `h ≫ f⟦1⟧ = 0`.
+-/
 @[reassoc, stacks 0146]
 theorem comp_distTriang_mor_zero₃₁ (T : Triangle C) (H : T ∈ distTriang C) :
     T.mor₃ ≫ T.mor₁⟦1⟧' = 0 := by

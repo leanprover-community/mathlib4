@@ -44,10 +44,12 @@ section Filter
 
 variable (p : α → Prop) [DecidablePred p] {s t : Finset α}
 
-/-- `Finset.filter p s` is the set of elements of `s` that satisfy `p`.
+/--
+`Finset.filter p s` is the set of elements of `s` that satisfy `p`.
 
 For example, one can use `s.filter (· ∈ t)` to get the intersection of `s` with `t : Set α`
-as a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available). -/
+as a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available).
+-/
 def filter (s : Finset α) : Finset α :=
   ⟨_, s.nodup.filter p⟩
 
@@ -76,7 +78,8 @@ meta def knownToBeFinsetNotSet (expectedType? : Option Expr) : TermElabM Bool :=
   -- If the expected type is not known, return `false`.
   | none => pure false
 
-/-- Elaborate set builder notation for `Finset`.
+/--
+Elaborate set builder notation for `Finset`.
 
 `{x ∈ s | p x}` is elaborated as `Finset.filter (fun x ↦ p x) s` if either the expected type is
 `Finset ?α` or the expected type is not `Set ?α` and `s` has expected type `Finset ?α`.

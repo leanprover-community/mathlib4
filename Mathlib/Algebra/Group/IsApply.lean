@@ -11,7 +11,8 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
-/-! # Typeclasses for `FunLike` and algebraic operations
+/-!
+# Typeclasses for `FunLike` and algebraic operations
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.
 

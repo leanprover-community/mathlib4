@@ -212,10 +212,12 @@ theorem variance_nonneg (X : Ω → ℝ) (μ : Measure Ω) : 0 ≤ variance X μ
   ENNReal.toReal_nonneg
 
 open Lean.Meta Qq Mathlib.Meta.Positivity in
-/-- The `positivity` extension which proves that `Var[X; μ]` is nonnegative.
+/--
+The `positivity` extension which proves that `Var[X; μ]` is nonnegative.
 
 This extension only proves nonnegativity: strict positivity requires assumptions
-that `positivity` cannot check. -/
+that `positivity` cannot check.
+-/
 @[positivity variance _ _]
 meta def _root_.Mathlib.Meta.Positivity.evalVariance : PositivityExt where
   eval {u α} _zα pα? e :=
@@ -497,10 +499,12 @@ lemma variance_sum_pi [Fintype ι] {Ω : ι → Type*} {mΩ : ∀ i, MeasurableS
   · exact fun i _ j _ hij ↦
       (iIndepFun_pi fun i ↦ (h i).aestronglyMeasurable.aemeasurable).indepFun hij
 
-/-- **The Bhatia-Davis inequality on variance**
+/--
+**The Bhatia-Davis inequality on variance**
 
 The variance of a random variable `X` satisfying `a ≤ X ≤ b` almost everywhere is at most
-`(b - 𝔼 X) * (𝔼 X - a)`. -/
+`(b - 𝔼 X) * (𝔼 X - a)`.
+-/
 lemma variance_le_sub_mul_sub [IsProbabilityMeasure μ] {a b : ℝ} {X : Ω → ℝ}
     (h : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc a b) (hX : AEMeasurable X μ) :
     variance X μ ≤ (b - μ[X]) * (μ[X] - a) := by
@@ -530,10 +534,12 @@ lemma variance_le_sub_mul_sub [IsProbabilityMeasure μ] {a b : ℝ} {X : Ω → 
       linarith
     _ = (b - μ[X]) * (μ[X] - a) := by ring
 
-/-- **Popoviciu's inequality on variances**
+/--
+**Popoviciu's inequality on variances**
 
 The variance of a random variable `X` satisfying `a ≤ X ≤ b` almost everywhere is at most
-`((b - a) / 2) ^ 2`. -/
+`((b - a) / 2) ^ 2`.
+-/
 lemma variance_le_sq_of_bounded [IsProbabilityMeasure μ] {a b : ℝ} {X : Ω → ℝ}
     (h : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc a b) (hX : AEMeasurable X μ) :
     variance X μ ≤ ((b - a) / 2) ^ 2 :=

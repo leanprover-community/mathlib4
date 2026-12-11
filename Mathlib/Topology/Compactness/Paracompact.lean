@@ -203,7 +203,8 @@ See also `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis` for a version
 dealing with a covering of the whole space.
 
 In most cases (namely, if `B c r ∪ B c r'` is again a set of the form `B c r''`) it is possible
-to choose `α = X`. This fact is not yet formalized in `mathlib`. -/
+to choose `α = X`. This fact is not yet formalized in `mathlib`.
+-/
 theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] [T2Space X] {ι : X → Type u} {p : ∀ x, ι x → Prop} {B : ∀ x, ι x → Set X}
     {s : Set X} (hs : IsClosed s) (hB : ∀ x ∈ s, (𝓝 x).HasBasis (p x) (B x)) :
@@ -271,7 +272,8 @@ See also `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set` for a ver
 dealing with a covering of a closed set.
 
 In most cases (namely, if `B c r ∪ B c r'` is again a set of the form `B c r''`) it is possible
-to choose `α = X`. This fact is not yet formalized in `mathlib`. -/
+to choose `α = X`. This fact is not yet formalized in `mathlib`.
+-/
 theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] [T2Space X] {ι : X → Type u} {p : ∀ x, ι x → Prop} {B : ∀ x, ι x → Set X}
     (hB : ∀ x, (𝓝 x).HasBasis (p x) (B x)) :

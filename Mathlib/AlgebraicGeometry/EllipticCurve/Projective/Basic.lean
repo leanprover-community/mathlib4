@@ -223,11 +223,13 @@ lemma Y_eq_iff {P Q : Fin 3 → F} (hPz : P z ≠ 0) (hQz : Q z ≠ 0) :
 /-! ## Weierstrass equations in projective coordinates -/
 
 variable (W') in
-/-- The polynomial `W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)` associated to a
+/--
+The polynomial `W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)` associated to a
 Weierstrass curve `W` over a ring `R` in projective coordinates.
 
 This is represented as a term of type `MvPolynomial (Fin 3) R`, where `X`, `Y`, and `Z`
-represent `X`, `Y`, and `Z` respectively. -/
+represent `X`, `Y`, and `Z` respectively.
+-/
 noncomputable def polynomial : MvPolynomial (Fin 3) R :=
   Y ^ 2 * Z + C W'.a₁ * X * Y * Z + C W'.a₃ * Y * Z ^ 2
     - (X ^ 3 + C W'.a₂ * X ^ 2 * Z + C W'.a₄ * X * Z ^ 2 + C W'.a₆ * Z ^ 3)

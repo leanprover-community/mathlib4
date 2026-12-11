@@ -252,10 +252,12 @@ public lemma killingCompl_top_le_radical :
   rw [LieModule.traceForm_comm]
   exact (LieIdeal.mem_killingCompl R L ⊤).mp hx y (LieSubmodule.mem_top y)
 
-/-- **Cartan's criterion for semisimplicity**: if a finite-dimensional Lie algebra has trivial
+/--
+**Cartan's criterion for semisimplicity**: if a finite-dimensional Lie algebra has trivial
 solvable radical, then its Killing form is non-degenerate.
 
-See also `LieAlgebra.hasTrivialRadical_iff_isKilling`. -/
+See also `LieAlgebra.hasTrivialRadical_iff_isKilling`.
+-/
 public instance HasTrivialRadical.instIsKilling [HasTrivialRadical R L] : IsKilling R L where
   killingCompl_top_eq_bot := by simpa using killingCompl_top_le_radical R L
 

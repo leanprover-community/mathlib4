@@ -119,7 +119,8 @@ section ShiftDefinition
 
 variable {A G : Type*} [Monoid G]
 
-/-- The **left-translation shift** on configurations.
+/--
+The **left-translation shift** on configurations.
 
 We call _configuration_ an element of `G → A`.
 
@@ -132,7 +133,8 @@ at position `h` in the shifted configuration is the value that was at position
 
 For example, if `G = ℤ` (with addition) and `A = {0, 1}`, then
 `mulShift 1 x` is the sequence obtained from `x` by shifting every symbol one
-step to the left. -/
+step to the left.
+-/
 @[to_additive /-- The **left-translation shift** on configurations, in additive notation.
 
 We call _configuration_ an element of `G → A`.
@@ -182,7 +184,8 @@ section Cylinders
 
 variable {A G : Type*}
 
-/-- A _cylinder set_ is the set of all configurations that agree with a given
+/--
+A _cylinder set_ is the set of all configurations that agree with a given
 reference configuration `x` on a fixed finite subset `U` of the index set `G`.
 
 The set `U` is called the _support_ of the cylinder.
@@ -225,13 +228,15 @@ end Cylinders
 
 /-! ## Patterns and occurrences -/
 
-/-- A _subshift_ on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
+/--
+A _subshift_ on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
 composed of:
 
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
-  `(shift g)`. -/
+  `(shift g)`.
+-/
 structure Subshift (A : Type*) [TopologicalSpace A] (G : Type*) [AddMonoid G] where
   /-- The underlying set of configurations (additive monoid version). -/
   carrier : Set (G → A)
@@ -244,14 +249,16 @@ section MulSubshiftDef
 variable (A : Type*) [TopologicalSpace A]
 variable (G : Type*) [Monoid G]
 
-/-- A _subshift_ on an alphabet `A` over a multiplicative monoid `G` is a closed,
+/--
+A _subshift_ on an alphabet `A` over a multiplicative monoid `G` is a closed,
 shift-invariant subset of `G → A`, where the shift is given by left-multiplication.
 Formally, it is composed of:
 
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
-  `(mulShift g)`. -/
+  `(mulShift g)`.
+-/
 @[to_additive existing]
 structure MulSubshift where
   /-- The underlying set of configurations. -/
@@ -267,7 +274,8 @@ end MulSubshiftDef
 It is the subshift whose underlying set is the set of all configurations
 `G → A`. -/
 @[to_additive fullShift
-/-- Example: the **full shift** on alphabet `A` over the additive monoid `G`.
+/--
+Example: the **full shift** on alphabet `A` over the additive monoid `G`.
 
 It is the subshift whose underlying set is the set of all configurations
 `G → A`.
@@ -277,7 +285,8 @@ def mulFullShift (A G) [TopologicalSpace A] [Monoid G] : MulSubshift A G where
   isClosed := isClosed_univ
   mapsTo := fun _ _ _ => trivial
 
-/-- A _pattern_ is a finite configuration in the full shift `A^G`.
+/--
+A _pattern_ is a finite configuration in the full shift `A^G`.
 
 It consists of:
 
@@ -325,27 +334,32 @@ at `g + h` coincides with the value of `p.config` at `h`.
 
 Intuitively, if you shift the configuration `x` by `g` (using `shift g`),
 then on the support of `p` you exactly recover the pattern `p`. This is the basic
-notion of "pattern occurrence" used to define subshifts via forbidden patterns. -/]
+notion of "pattern occurrence" used to define subshifts via forbidden patterns.
+-/]
 def Pattern.mulOccursInAt (p : Pattern A G) (x : G → A) (g : G) : Prop :=
   ∀ (h) (_ : h ∈ p.support), x (g * h) = p.config h
 
-/-- `mulForbidden F` is the set of configurations that avoid every pattern in `F`.
+/--
+`mulForbidden F` is the set of configurations that avoid every pattern in `F`.
 
 Formally: `x ∈ mulForbidden F` if and only if for every pattern `p ∈ F` and every
 monoid element `g : G`, the pattern `p` does not occur in `x` at position `g`.
 
 Intuitively, `mulForbidden F` is the shift space defined by declaring the finite set
 (or family) of patterns `F` to be _forbidden_. A configuration belongs to the subshift if and only
-it avoids all the forbidden patterns. -/
+it avoids all the forbidden patterns.
+-/
 @[to_additive forbidden
-/-- `forbidden F` is the set of configurations that avoid every pattern in `F`.
+/--
+`forbidden F` is the set of configurations that avoid every pattern in `F`.
 
 Formally: `x ∈ forbidden F` if and only if for every pattern `p ∈ F` and every
 monoid element `g : G`, the pattern `p` does not occur in `x` at position `g`.
 
 Intuitively, `forbidden F` is the shift space defined by declaring the finite set
 (or family) of patterns `F` to be _forbidden_. A configuration belongs to the subshift if and only
-it avoids all the forbidden patterns. -/]
+it avoids all the forbidden patterns.
+-/]
 def mulForbidden (F : Set (Pattern A G)) : Set (G → A) :=
   { x | ∀ p ∈ F, ∀ g : G, ¬ p.mulOccursInAt x g }
 
@@ -356,7 +370,8 @@ section OccursInAt
 variable {A : Type*} [Inhabited A]
 variable {G : Type*} [Monoid G] [IsLeftCancelMul G]
 
-/-- Translate a finite pattern `p` so that it occurs at the translate `v`, before completing into
+/--
+Translate a finite pattern `p` so that it occurs at the translate `v`, before completing into
 a configuration.
 
 On input `h : G`, we proceed as follows:
@@ -370,7 +385,8 @@ Uniqueness (and the usual equations such as `Pattern.mulShift p v (v * w) = p.co
 require a left-cancellation hypothesis and are proved in separate lemmas.
 -/
 @[to_additive
-/-- Translate a finite pattern `p` so that it occurs at the translate `v`, before completing into
+/--
+Translate a finite pattern `p` so that it occurs at the translate `v`, before completing into
 a configuration.
 
 On input `h : G`, we proceed as follows:
@@ -394,33 +410,39 @@ protected noncomputable def Pattern.mulShift (p : Pattern A G) (v : G) : G → A
     exact default
 
 namespace Pattern
-/-- Extract the finite pattern given by restricting a configuration `x : G → A`
+/--
+Extract the finite pattern given by restricting a configuration `x : G → A`
 to a finite subset `U : Finset G`.
 
 The pattern has `config g = x g` for `g ∈ U` and `config g = default` outside `U`,
 with support `U`. In other words, `Pattern.fromConfig x U` is the partial configuration of
-`x` visible on the coordinates in `U`, padded with `default` elsewhere. -/
+`x` visible on the coordinates in `U`, padded with `default` elsewhere.
+-/
 noncomputable def fromConfig (x : G → A) (U : Finset G) : Pattern A G := by
   classical
   exact { config := fun g => if g ∈ U then x g else default,
           support := U,
           condition := fun g hg => ite_eq_right hg }
 
-/-- On the translated support, `p.mulShift v` agrees with `p.config` at the preimage.
+/--
+On the translated support, `p.mulShift v` agrees with `p.config` at the preimage.
 
 More precisely, if `w ∈ p.support`, then at the translated site `v * w`,
 the configuration `p.mulShift v` takes the value `p.config w`.
 
 This uses `[IsLeftCancelMul G]` to identify the unique preimage of `v * w`
-under left-multiplication by `v`. -/
+under left-multiplication by `v`.
+-/
 @[to_additive
-  /-- On the translated support, `p.shift v` agrees with `p.config` at the preimage.
+  /--
+  On the translated support, `p.shift v` agrees with `p.config` at the preimage.
 
   More precisely, if `w ∈ p.support`, then at the translated site `v + w`,
   the configuration `p.shift v` takes the value `p.config w`.
 
   This uses `[IsLeftCancelAdd G]` to identify the unique preimage of `v + w`
-  under left-translation by `v`. -/]
+  under left-translation by `v`.
+  -/]
 lemma mulShift_apply_mul_left_of_mem
     (p : Pattern A G) (v w : G) (hw : w ∈ p.support) :
     p.mulShift v (v * w) = p.config w := by
@@ -439,31 +461,39 @@ lemma mulShift_apply_mul_left_of_mem
   have h_eq : Classical.choose ex = w := mul_left_cancel hwv'
   rw [h1, h_eq]
 
-/-- Shifting a configuration commutes with occurrences of a pattern.
+/--
+Shifting a configuration commutes with occurrences of a pattern.
 
 Formally: a pattern `p` occurs in the shifted configuration `mulShift h x` at
 position `g` if and only if it occurs in the original configuration `x` at
-position `g * h`. -/
+position `g * h`.
+-/
 @[to_additive occursInAt_shift
-/-- Shifting a configuration commutes with occurrences of a pattern.
+/--
+Shifting a configuration commutes with occurrences of a pattern.
 
 Formally: a pattern `p` occurs in the shifted configuration `shift h x` at
 position `g` if and only if it occurs in the original configuration `x` at
-position `g + h`. -/]
+position `g + h`.
+-/]
 lemma mulOccursInAt_mulShift {A G : Type*} [Inhabited A] [Monoid G]
     (p : Pattern A G) (x : G → A) (g h : G) :
     p.mulOccursInAt (mulShift g x) h ↔ p.mulOccursInAt x (g * h) := by
   simp only [Pattern.mulOccursInAt, mulShift_apply, mul_assoc]
 
-/-- Configurations that avoid a family `F` of patterns are stable under the shift.
+/--
+Configurations that avoid a family `F` of patterns are stable under the shift.
 
 Formally: if `x` avoids every `p ∈ F` at every position, then for any `h : G`,
-the shifted configuration `mulShift h x` also avoids every `p ∈ F` at every position. -/
+the shifted configuration `mulShift h x` also avoids every `p ∈ F` at every position.
+-/
 @[to_additive mapsTo_shift_forbidden
-  /-- Configurations that avoid a family `F` of patterns are stable under the shift.
+  /--
+  Configurations that avoid a family `F` of patterns are stable under the shift.
 
 Formally: if `x` avoids every `p ∈ F` at every position, then for any `h : G`,
-the shifted configuration `shift h x` also avoids every `p ∈ F` at every position. -/]
+the shifted configuration `shift h x` also avoids every `p ∈ F` at every position.
+  -/]
 lemma mapsTo_mulShift_mulForbidden {A G : Type*} [Inhabited A] [Monoid G]
     (F : Set (Pattern A G)) (h : G) :
     Set.MapsTo (mulShift h) (mulForbidden (A := A) (G := G) F) (mulForbidden F) := by
@@ -476,7 +506,8 @@ lemma mapsTo_mulShift_mulForbidden {A G : Type*} [Inhabited A] [Monoid G]
 end Pattern
 
 open scoped Classical in
-/-- We call _occurrence set_ for pattern `p` and position `g` the set of configurations
+/--
+We call _occurrence set_ for pattern `p` and position `g` the set of configurations
 in which a pattern `p` occurs at position `g`.
 
 This proves that it is exactly the cylinder corresponding to the
@@ -486,9 +517,11 @@ Equivalently, `p.mulOccursInAt x g` iff on every translated site
 `g * w` (with `w ∈ p.support`)
 the configuration `x` agrees with the translated pattern `Pattern.mulShift p g`.
 
-(This uses `[IsLeftCancelMul G]` to identify the preimage along left-multiplication by `g`.) -/
+(This uses `[IsLeftCancelMul G]` to identify the preimage along left-multiplication by `g`.)
+-/
 @[to_additive occursInAt_eq_cylinder
-  /-- We call _occurrence set_ for pattern `p` and position `g` the set of configurations
+  /--
+  We call _occurrence set_ for pattern `p` and position `g` the set of configurations
 in which a pattern `p` occurs at position `g`.
 
 This proves that it is exactly the cylinder corresponding to the
@@ -497,7 +530,8 @@ pattern obtained by translating `p` by `g`.
 Equivalently, `p.occursInAt x g` iff on every translated site `g + w` (with `w ∈ p.support`)
 the configuration `x` agrees with the translated pattern `Pattern.shift p g`.
 
-(This uses `[IsLeftCancelMul G]` to identify the preimage along left-multiplication by `g`.) -/]
+(This uses `[IsLeftCancelMul G]` to identify the preimage along left-multiplication by `g`.)
+  -/]
 lemma mulOccursInAt_eq_cylinder
     (p : Pattern A G) (g : G) :
     { x | p.mulOccursInAt x g } = cylinder (p.support.image (g * ·)) (p.mulShift g) := by
@@ -530,11 +564,13 @@ lemma isOpen_mulOccursInAt [DiscreteTopology A] (p : Pattern A G) (g : G) :
     IsOpen { x | p.mulOccursInAt x g } := by
   simpa [mulOccursInAt_eq_cylinder] using isOpen_cylinder _ _
 
-/-- Avoiding a fixed family of patterns is a closed condition (in the product topology on `G → A`).
+/--
+Avoiding a fixed family of patterns is a closed condition (in the product topology on `G → A`).
 
 Since each occurrence set `{ x | p.mulOccursInAt x v }` is open (when `A` is discrete),
 its complement `{ x | ¬ p.mulOccursInAt x v }` is closed; `forbidden F` is the intersection
-of these closed sets over `p ∈ F` and `v ∈ G`. -/
+of these closed sets over `p ∈ F` and `v ∈ G`.
+-/
 @[to_additive isClosed_forbidden /-- Avoiding a fixed family of patterns is a closed
 condition (in the product topology on `G → A`).
 
@@ -562,7 +598,8 @@ lemma isClosed_mulOccursInAt [T1Space A] (p : Pattern A G) (g : G) :
     IsClosed { x | p.mulOccursInAt x g } := by
   simpa [mulOccursInAt_eq_cylinder] using isClosed_cylinder _ _
 
-/-- The subshift defined by a family of forbidden patterns `F`.
+/--
+The subshift defined by a family of forbidden patterns `F`.
 
 This is a standard way to construct subshifts:
 `MulSubshift.ofForbidden F` consists of all configurations `x : G → A` in which no pattern
@@ -572,7 +609,8 @@ Formally:
 
 * the carrier is `forbidden F` (configurations avoiding `F`),
 * it is closed because each occurrence set is open, and
-* it is shift-invariant since avoidance is preserved by shifts. -/
+* it is shift-invariant since avoidance is preserved by shifts.
+-/
 @[to_additive /-- The subshift defined by a family of forbidden patterns `F`.
 
 This is a standard way to construct subshifts:

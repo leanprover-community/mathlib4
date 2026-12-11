@@ -519,7 +519,8 @@ variable {α : Type*}
 
 /-! ## Dynkin systems and Π-λ theorem -/
 
-/-- A Dynkin system is a collection of subsets of a type `α` that contains the empty set,
+/--
+A Dynkin system is a collection of subsets of a type `α` that contains the empty set,
   is closed under complementation and under countable union of pairwise disjoint sets.
   The disjointness condition is the only difference with `σ`-algebras.
 
@@ -696,7 +697,8 @@ theorem generateFrom_eq {s : Set (Set α)} (hs : IsPiSystem s) :
 
 end DynkinSystem
 
-/-- Induction principle for measurable sets.
+/--
+Induction principle for measurable sets.
 If `s` is a π-system that generates the product `σ`-algebra on `α`
 and a predicate `C` defined on measurable sets is true
 
@@ -705,7 +707,8 @@ and a predicate `C` defined on measurable sets is true
 * on the complement of a measurable set that satisfies `C`;
 * on the union of a sequence of pairwise disjoint measurable sets that satisfy `C`,
 
-then it is true on all measurable sets in `α`. -/
+then it is true on all measurable sets in `α`.
+-/
 @[elab_as_elim]
 theorem induction_on_inter {m : MeasurableSpace α} {C : ∀ s : Set α, MeasurableSet s → Prop}
     {s : Set (Set α)} (h_eq : m = generateFrom s) (h_inter : IsPiSystem s)

@@ -146,7 +146,8 @@ lemma image_insert_memberSubfamily (𝒜 : Finset (Finset α)) (a : α) :
     exact ⟨hs, mem_insert_self _ _⟩
   · rwa [insert_erase ha]
 
-/-- Induction principle for finset families. To prove a statement for every finset family,
+/--
+Induction principle for finset families. To prove a statement for every finset family,
 it suffices to prove it for
 
 * the empty finset family.
@@ -180,7 +181,8 @@ lemma memberFamily_induction_on {p : Finset (Finset α) → Prop}
     · simp only [mem_memberSubfamily, and_imp]
       exact fun s hs ha ↦ (insert_subset_insert_iff ha).1 <| hu _ hs
 
-/-- Induction principle for finset families. To prove a statement for every finset family,
+/--
+Induction principle for finset families. To prove a statement for every finset family,
 it suffices to prove it for
 
 * the empty finset family.

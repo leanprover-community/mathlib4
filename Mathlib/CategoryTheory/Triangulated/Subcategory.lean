@@ -11,7 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
 import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
-/-! # Triangulated subcategories
+/-!
+# Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,
 we introduce a typeclass `P.IsTriangulated` to express that `P`

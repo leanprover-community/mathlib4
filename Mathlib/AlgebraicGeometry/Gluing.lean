@@ -67,7 +67,8 @@ namespace AlgebraicGeometry
 
 namespace Scheme
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A scheme `U i` for each `i : J`.
 3. A scheme `V i j` for each `i j : J`.
@@ -189,7 +190,8 @@ This is a pullback diagram (`vPullbackConeIsLimit`). -/
 def vPullbackCone (i j : D.J) : PullbackCone (D.ι i) (D.ι j) :=
   PullbackCone.mk (D.f i j) (D.t i j ≫ D.f j i) (by simp)
 
-/-- The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
+/--
+The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
 ```
 Vᵢⱼ ⟶ Uᵢ
  |      |

@@ -12,7 +12,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Topology.MetricSpace.Bilipschitz
 
-/-! # Constructions of Hilbert C⋆-modules
+/-!
+# Constructions of Hilbert C⋆-modules
 
 In this file we define the following constructions of `CStarModule`s where `A` denotes a C⋆-algebra.
 For some of the types listed below, the instance is declared on the type synonym `WithCStarModule E`
@@ -81,9 +82,11 @@ section Self
 
 variable [StarOrderedRing A]
 
-/-- Reinterpret a C⋆-algebra `A` as a `CStarModule` over itself, with `⟪x, y⟫_A = y * star x`.
+/--
+Reinterpret a C⋆-algebra `A` as a `CStarModule` over itself, with `⟪x, y⟫_A = y * star x`.
 
-This is a scoped instance: use `open scoped WithCStarModule`. -/
+This is a scoped instance: use `open scoped WithCStarModule`.
+-/
 scoped instance : CStarModule A A where
   inner x y := y * star x
   inner_add_right := add_mul ..
@@ -352,11 +355,13 @@ variable {E : Type*}
 variable [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 open scoped InnerProductSpace in
-/-- Reinterpret an inner product space `E` over `ℂ` as a `CStarModule` over `ℂ`, with the inner
+/--
+Reinterpret an inner product space `E` over `ℂ` as a `CStarModule` over `ℂ`, with the inner
 product of `E` as its `ℂ`-valued inner product.
 
 This is a scoped instance (use `open scoped WithCStarModule`): as a global instance it would apply
-to every complex inner product space. -/
+to every complex inner product space.
+-/
 noncomputable scoped instance instCStarModuleComplex : CStarModule ℂ E where
   inner x y := ⟪x, y⟫_ℂ
   inner_add_right := by simp [_root_.inner_add_right]

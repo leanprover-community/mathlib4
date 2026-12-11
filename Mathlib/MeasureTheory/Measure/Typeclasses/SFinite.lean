@@ -686,7 +686,8 @@ theorem SigmaFinite.of_map (μ : Measure α) {f : α → β} (hf : AEMeasurable 
           measure_spanningSets_lt_top],
         by rw [← preimage_iUnion, iUnion_spanningSets, preimage_univ]⟩⟩⟩
 
-/-- The pullback of a σ-finite measure along a null measurable function is a σ-finite measure.
+/--
+The pullback of a σ-finite measure along a null measurable function is a σ-finite measure.
 
 This theorem is not true without the measurability assumption.
 For example, let `β` be `ℕ` with σ-algebra `⊥`, i.e., only `∅` and `Set.univ` are measurable.

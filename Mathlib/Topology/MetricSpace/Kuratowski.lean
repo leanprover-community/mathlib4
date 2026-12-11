@@ -103,7 +103,8 @@ def kuratowskiEmbedding (α : Type u) [MetricSpace α] [SeparableSpace α] : α 
 
 /--
 The Kuratowski embedding is an isometry.
-Theorem 2.1 of [Assaf Naor, _Metric Embeddings and Lipschitz Extensions_][Naor-2015]. -/
+Theorem 2.1 of [Assaf Naor, _Metric Embeddings and Lipschitz Extensions_][Naor-2015].
+-/
 protected theorem kuratowskiEmbedding.isometry (α : Type u) [MetricSpace α] [SeparableSpace α] :
     Isometry (kuratowskiEmbedding α) :=
   Classical.choose_spec (exists_isometric_embedding α)

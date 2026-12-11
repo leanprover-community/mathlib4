@@ -157,9 +157,11 @@ def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[
 
 section Map
 
-/-- `Polynomial.map` as an `AlgHom` for noncommutative algebras.
+/--
+`Polynomial.map` as an `AlgHom` for noncommutative algebras.
 
-  This is the algebra version of `Polynomial.mapRingHom`. -/
+  This is the algebra version of `Polynomial.mapRingHom`.
+-/
 def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
   toRingHom := mapRingHom f.toRingHom
   commutes' := by simp

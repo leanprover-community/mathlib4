@@ -211,7 +211,8 @@ lemma d₃₂_single_one_thd (g h : G) (a : A) :
 
 variable (A)
 
-/-- Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
+/--
+Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₁₀` gives a simpler expression for the 0th differential: that is, the following
 square commutes:
 ```
@@ -237,7 +238,8 @@ theorem eq_d₁₀_comp_inv :
     (chainsIso₁ A).inv ≫ (inhomogeneousChains A).d 1 0 = d₁₀ A ≫ (chainsIso₀ A).inv :=
   (CommSq.horiz_inv ⟨comp_d₁₀_eq A⟩).w
 
-/-- Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
+/--
+Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₂₁` gives a simpler expression for the 1st differential: that is, the following
 square commutes:
 ```
@@ -263,7 +265,8 @@ theorem eq_d₂₁_comp_inv :
     (chainsIso₂ A).inv ≫ (inhomogeneousChains A).d 2 1 = d₂₁ A ≫ (chainsIso₁ A).inv :=
   (CommSq.horiz_inv ⟨comp_d₂₁_eq A⟩).w
 
-/-- Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
+/--
+Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₃₂` gives a simpler expression for the 2nd differential: that is, the following
 square commutes:
 ```

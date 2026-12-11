@@ -534,12 +534,14 @@ protected theorem nnNorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β
 
 @[deprecated (since := "2026-10-31")] protected alias nnnorm := AEStronglyMeasurable.nnNorm
 
-/-- The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
+/--
+The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
 
 Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnNorm`, this lemma proves
 a.e. measurability, **not** a.e. strong measurability. This is an intentional decision:
 for functions taking values in `ℝ≥0∞`, a.e. measurability is much more useful than
-a.e. strong measurability. -/
+a.e. strong measurability.
+-/
 @[fun_prop]
 protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEMeasurable (‖f ·‖ₑ) μ :=
@@ -547,11 +549,13 @@ protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] 
 
 @[deprecated (since := "2026-11-06")] protected alias enorm := AEStronglyMeasurable.eNorm
 
-/-- Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
+/--
+Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
 
 Note that this lemma proves a.e. measurability, **not** a.e. strong measurability.
 This is an intentional decision: for functions taking values in ℝ≥0∞,
-a.e. measurability is much more useful than a.e. strong measurability. -/
+a.e. measurability is much more useful than a.e. strong measurability.
+-/
 @[fun_prop]
 protected theorem edist {β : Type*} [PseudoEMetricSpace β] {f g : α → β}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :

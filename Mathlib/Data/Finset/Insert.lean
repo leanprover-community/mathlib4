@@ -56,7 +56,8 @@ section Singleton
 
 variable {s : Finset α} {a b : α}
 
-/-- `{a} : Finset a` is the set `{a}` containing `a` and nothing else.
+/--
+`{a} : Finset a` is the set `{a}` containing `a` and nothing else.
 
 This differs from `insert a ∅` in that it does not require a `DecidableEq` instance for `α`.
 -/

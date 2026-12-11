@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
-/-! # Division algorithm with respect to monomial orders
+/-!
+# Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
 Let `R` be a commutative ring, `σ` a type of indeterminates and `m : MonomialOrder σ`

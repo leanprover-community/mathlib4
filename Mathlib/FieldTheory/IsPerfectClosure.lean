@@ -134,13 +134,15 @@ section CommSemiring
 variable [CommSemiring K] [CommSemiring L] [CommSemiring M]
   (i : K →+* L) (j : K →+* M) (f : L →+* M) (p : ℕ)
 
-/-- If `i : K →+* L` is a ring homomorphism of characteristic `p` rings, then it is called
+/--
+If `i : K →+* L` is a ring homomorphism of characteristic `p` rings, then it is called
 `p`-radical if the following conditions are satisfied:
 
 * For any element `x` of `L` there is `n : ℕ` such that `x ^ (p ^ n)` is contained in `K`.
 * The kernel of `i` is contained in the `p`-nilradical of `K`.
 
-It is a generalization of purely inseparable extension for fields. -/
+It is a generalization of purely inseparable extension for fields.
+-/
 @[mk_iff]
 class IsPRadical : Prop where
   pow_mem' : ∀ x : L, ∃ (n : ℕ) (y : K), i y = x ^ p ^ n

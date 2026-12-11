@@ -16,7 +16,8 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
-/-! # Extreme points of the closed unit ball in C⋆-algebras
+/-!
+# Extreme points of the closed unit ball in C⋆-algebras
 
 This file contains results on the extreme points of the closed unit ball in (unital) C⋆-algebras.
 
@@ -37,7 +38,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## References
 
-[C⋆-algebras and W⋆-algebras][sakai1971] -/
+[C⋆-algebras and W⋆-algebras][sakai1971]
+-/
 
 public section
 
@@ -228,11 +230,13 @@ lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
     ← image_extremePoints]
   exact ⟨1 , ⟨one_mem_extremePoints_unitClosedBall A, by simp⟩⟩
 
-/-- A C⋆-algebra is unital iff there exists an extreme point of the closed unit ball.
+/--
+A C⋆-algebra is unital iff there exists an extreme point of the closed unit ball.
 
 To upgrade a non-unital C⋆-algebra to a unital one, use `IsUnital.toCStarAlgebra`.
 
-This is 1.6.1 from [sakai1971]. -/
+This is 1.6.1 from [sakai1971].
+-/
 theorem CStarAlgebra.isUnital_iff :
     IsUnital A ↔ (extremePoints ℝ (closedBall (0 : A) 1)).Nonempty := by
   rw [nonempty_def]

@@ -136,7 +136,8 @@ theorem multinomial_single [DecidableEq α] :
     intro _ hb
     rw [Pi.single_apply, ite_eq_right (ne_of_mem_of_not_mem hb ha), factorial_zero]
 
-/-! ### Connection to binomial coefficients
+/-!
+### Connection to binomial coefficients
 
 When `Nat.multinomial` is applied to a `Finset` of two elements `{a, b}`, the
 result is a binomial coefficient. We use `binomial` in the names of lemmas that

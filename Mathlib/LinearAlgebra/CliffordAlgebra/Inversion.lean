@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 
-/-! # Results about inverses in Clifford algebras
+/-!
+# Results about inverses in Clifford algebras
 
 This contains some basic results about the inversion of vectors, related to the fact that
 $ι(m)^{-1} = \frac{ι(m)}{Q(m)}$.

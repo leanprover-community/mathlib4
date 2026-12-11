@@ -161,13 +161,15 @@ section EDist
 
 variable [EDist α] [EDist β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
 separate from `WithLp.instProdPseudoEMetric` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future emetric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
+-/
 instance instProdEDist : EDist (WithLp p (α × β)) where
   edist f g :=
     if _hp : p = 0 then
@@ -232,13 +234,15 @@ section Dist
 
 variable [Dist α] [Dist β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
 separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future metric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
+-/
 instance instProdDist : Dist (WithLp p (α × β)) where
   dist f g :=
     if _hp : p = 0 then
@@ -268,12 +272,14 @@ section Norm
 
 variable [Norm α] [Norm β]
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
 separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires the type class
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `WithLp p (α × β)` for
-`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
+`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_.
+-/
 instance instProdNorm : Norm (WithLp p (α × β)) where
   norm f :=
     if _hp : p = 0 then
@@ -377,7 +383,8 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist

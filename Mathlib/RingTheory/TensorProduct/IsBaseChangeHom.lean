@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
-/-! # Base change properties for modules of linear maps
+/-!
+# Base change properties for modules of linear maps
 
 * `IsBaseChange.linearMapRight`:
   If `M` is finite free and `P` is a base change of `N` to `S`,

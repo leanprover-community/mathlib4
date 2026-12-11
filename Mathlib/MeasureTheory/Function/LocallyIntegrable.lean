@@ -40,13 +40,15 @@ namespace MeasureTheory
 
 section LocallyIntegrableOn
 
-/-- A function `f : X → E` is _locally integrable on s_, for `s ⊆ X`, if for every `x ∈ s` there is
+/--
+A function `f : X → E` is _locally integrable on s_, for `s ⊆ X`, if for every `x ∈ s` there is
 a neighbourhood of `x` within `s` on which `f` is integrable.
 
 Note that this is, in general, strictly weaker than local integrability with respect to
 `μ.restrict s`. For example, `fun (x : ℝ) ↦ 1/x` is locally integrable on `Set.Ioo 0 1` with
 respect to the Lebesgue measure, but it is _not_ locally integrable with respect to the
-Lebesgue measure restricted to `Set.Ioo 0 1`. -/
+Lebesgue measure restricted to `Set.Ioo 0 1`.
+-/
 def LocallyIntegrableOn (f : X → ε) (s : Set X) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, x ∈ s → IntegrableAtFilter f (𝓝[s] x) μ
 

@@ -33,7 +33,8 @@ namespace Triangulated
 
 variable {C}
 
-/-- An octahedron is a type of datum whose existence is asserted by the
+/--
+An octahedron is a type of datum whose existence is asserted by the
 octahedron axiom (TR 4). The input is given by the following diagram:
 ```
      u₁₃      v₂₃
@@ -193,7 +194,8 @@ def ofIso {X₁' X₂' X₃' Z₁₂' Z₂₃' Z₁₃' : C} (u₁₂' : X₁' �
 
 end Octahedron
 
-/-- An octahedron' is a type of datum whose existence follows from
+/--
+An octahedron' is a type of datum whose existence follows from
 the octahedron axiom (TR 4). It is a rotated version of an octahedron.
 The input is given by the following diagram:
 ```

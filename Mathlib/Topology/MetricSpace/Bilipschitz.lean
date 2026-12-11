@@ -9,7 +9,8 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-/-! # Bilipschitz equivalence
+/-!
+# Bilipschitz equivalence
 
 A common pattern in Mathlib is to replace the topology, uniformity and bornology on a type
 synonym with those of the underlying type.
@@ -58,7 +59,8 @@ Users should instead write something like:
 ```
 instance : UniformSpace α := (inferInstance : UniformSpace β).comap f
 ```
-in order to avoid abuse of the definitional equality `α := β`. -/
+in order to avoid abuse of the definitional equality `α := β`.
+-/
 lemma uniformity_eq_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f) :
     𝓤[(inferInstance : UniformSpace β).comap f] = 𝓤 α :=
   hf₁.isUniformInducing hf₂.uniformContinuous |>.comap_uniformity
@@ -78,7 +80,8 @@ lemma bornology_eq_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : Li
     @cobounded _ (induced f) = cobounded α :=
   le_antisymm hf₂.comap_cobounded_le hf₁.tendsto_cobounded.le_comap
 
-/-- If `f : α → β` is bilipschitz, then the pullback of the bornology on `β` through `f` agrees
+/--
+If `f : α → β` is bilipschitz, then the pullback of the bornology on `β` through `f` agrees
 with the bornology on `α`.
 
 This can be used to provide the replacement equality when applying
@@ -94,7 +97,8 @@ Users should instead write something like:
 ```
 instance : Bornology α := Bornology.induced (f : α → β)
 ```
-in order to avoid abuse of the definitional equality `α := β`. -/
+in order to avoid abuse of the definitional equality `α := β`.
+-/
 lemma isBounded_iff_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f)
     (s : Set α) : @IsBounded _ (induced f) s ↔ Bornology.IsBounded s :=
   Filter.ext_iff.1 (bornology_eq_of_bilipschitz hf₁ hf₂) (sᶜ)

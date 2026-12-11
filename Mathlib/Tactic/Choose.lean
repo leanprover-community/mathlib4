@@ -42,7 +42,8 @@ def mkSometimes (u : Level) (α nonemp p : Expr) :
       mkApp7 (Expr.const ``Function.sometimes_spec [u]) t α nonemp p val' e spec)
   else pure (val, spec)
 
-/-- Results of searching for nonempty instances,
+/--
+Results of searching for nonempty instances,
 to eliminate dependencies on propositions (`choose!`).
 `success` means we found at least one instance;
 `failure ts` means we didn't find instances for any `t ∈ ts`.
@@ -82,11 +83,13 @@ structure ChooseArg where
 syntax chooseBinder := binderIdent <|> Batteries.ExtendedBinder.extBinderParenthesized
 
 open Batteries.ExtendedBinder in
-/-- Parse a `choose` argument from `chooseBinder` syntax. Accepts:
+/--
+Parse a `choose` argument from `chooseBinder` syntax. Accepts:
 * `x` - plain identifier
 * `_` - anonymous
 * `(x : T)` - identifier with type annotation
-* `(_ : T)` - anonymous with type annotation -/
+* `(_ : T)` - anonymous with type annotation
+-/
 def parseChooseArg (stx : TSyntax ``chooseBinder) : MetaM ChooseArg := do
   match stx with
   | `(chooseBinder| $id:binderIdent) => return parseBinderIdent id
@@ -102,7 +105,8 @@ where
     | `(binderIdent| $h:ident) => ⟨h, h.getId, none⟩
     | _ => ⟨id, `_, none⟩
 
-/-- Changes `(h : ∀ xs, ∃ a:α, p a) ⊢ g` to `(d : ∀ xs, a) ⊢ (s : ∀ xs, p (d xs)) → g` and
+/--
+Changes `(h : ∀ xs, ∃ a:α, p a) ⊢ g` to `(d : ∀ xs, a) ⊢ (s : ∀ xs, p (d xs)) → g` and
 `(h : ∀ xs, p xs ∧ q xs) ⊢ g` to `(d : ∀ xs, p xs) ⊢ (s : ∀ xs, q xs) → g`.
 `choose1` returns a tuple of
 
@@ -112,7 +116,8 @@ where
 
 If `nondep` is true and `α` is inhabited, then it will remove the dependency of `d` on
 all propositional assumptions in `xs`. For example if `ys` are propositions then
-`(h : ∀ xs ys, ∃ a:α, p a) ⊢ g` becomes `(d : ∀ xs, a) (s : ∀ xs ys, p (d xs)) ⊢ g`. -/
+`(h : ∀ xs ys, ∃ a:α, p a) ⊢ g` becomes `(d : ∀ xs, a) (s : ∀ xs ys, p (d xs)) ⊢ g`.
+-/
 def choose1 (g : MVarId) (nondep : Bool) (h : Option Expr) (data : Name) :
     MetaM (ElimStatus × Expr × MVarId) := do
   let (g, h) ← match h with

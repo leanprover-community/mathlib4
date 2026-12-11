@@ -926,7 +926,8 @@ theorem prod_inf_prod {S T : NonUnitalSubalgebra R A} {S₁ T₁ : NonUnitalSuba
 
 end Prod
 
-/-- The map `S → T` when `S` is a non-unital subalgebra contained in the non-unital subalgebra `T`.
+/--
+The map `S → T` when `S` is a non-unital subalgebra contained in the non-unital subalgebra `T`.
 
 This is the non-unital subalgebra version of `Submodule.inclusion`, or `Subring.inclusion`
 -/

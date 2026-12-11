@@ -1005,7 +1005,8 @@ theorem darts_toPath_subset_darts (p : G.Walk u v) : (p.toPath : G.Walk u v).dar
 theorem edges_toPath_subset_edges (p : G.Walk u v) : (p.toPath : G.Walk u v).edges ⊆ p.edges :=
   p.edges_bypass_subset_edges
 
-/-- Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
+/--
+Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
 
 This is intended to be used for closed walks, for which `Walk.bypass` unhelpfully returns the empty
 walk.

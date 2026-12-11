@@ -10,7 +10,8 @@ public meta import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Tactic.NormNum
 
-/-! # `norm_num` extensions for `Nat.log` and `Nat.clog`
+/-!
+# `norm_num` extensions for `Nat.log` and `Nat.clog`
 
 This module defines `norm_num` extensions for `Nat.log` and `Nat.clog`.
 -/

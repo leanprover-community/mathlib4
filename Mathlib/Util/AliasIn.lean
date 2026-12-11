@@ -12,7 +12,8 @@ public import Mathlib.Tactic.Core
 
 public meta section
 
-/-- Adds an alias of this declaration in a different namespace.
+/--
+Adds an alias of this declaration in a different namespace.
 Example:
 ```
 @[alias_in Foo.Bar] def A.B.C.d := ...

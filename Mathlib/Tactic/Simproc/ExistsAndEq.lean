@@ -138,7 +138,8 @@ partial def proveFromHoisted {T T' : Q(Prop)} (h : Q($T')) (exs : List VarQ) (pa
       let f : Q(∀ k, $c' k → @Exists $S $c) ← mkLambdaFVars #[k, hc] inner
       return q(Exists.elim $h $f)
 
-/-- Given `P : Prop` and `a : α`, traverses the expression `P` to find a subexpression of
+/--
+Given `P : Prop` and `a : α`, traverses the expression `P` to find a subexpression of
 the form `a = a'` or `a' = a` for some `a'`. It branches at each `And` and walks into
 existential quantifiers.
 
@@ -149,7 +150,8 @@ Returns a tuple `(fvars, lctx, P', a')`, where:
 * `P'` is `P` with all existential quantifiers along the path removed, and corresponding bound
   variables replaced with `fvars`.
 * `a'` is the expression found that must be equal to `a`.
-  It may contain free variables from `fvars`. -/
+  It may contain free variables from `fvars`.
+-/
 partial def findEq {u : Level} {α : Q(Sort u)} (a : Q($α)) (P : Q(Prop)) (path : Path) :
     MetaM (List VarQ × LocalContext × Q(Prop) × Q($α)) := do
    go a P path
@@ -306,7 +308,8 @@ partial def construct {goal : Q(Prop)} (exs : List VarQ) (path : Path) (leaves :
     have leaf : Q($pb $w) := leaf
     return q(Exists.intro $w $leaf)
 
-/-- Generates a proof of `(∃ a, p a) → P'`. We assume that `fvars = [f₁, ..., fₙ]` are free
+/--
+Generates a proof of `(∃ a, p a) → P'`. We assume that `fvars = [f₁, ..., fₙ]` are free
 variables and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:
@@ -358,7 +361,8 @@ def mkBeforeToAfter {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     let pf3 : Q($P') := q(Exists.elim $h $pf2)
     mkLambdaFVars #[h] pf3
 
-/-- Generates a proof of `P' → ∃ a, p a`. We assume that `fvars = [f₁, ..., fₙ]` are free variables
+/--
+Generates a proof of `P' → ∃ a, p a`. We assume that `fvars = [f₁, ..., fₙ]` are free variables
 and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:
@@ -463,7 +467,8 @@ def hasEqBinder (e : Expr) (d : Nat) : Bool :=
     hasEqBinder b (d + 1)
   | _ => false
 
-/-- Walks the binders of `e`, introducing them as local variables, until it finds a hypothesis of
+/--
+Walks the binders of `e`, introducing them as local variables, until it finds a hypothesis of
 the form `a = a'` or `a' = a` where `a'` doesn't contain any of the free variables in `forbidden`.
 
 At each binder `x : T` on the way, `x` is marked as *hoisted* (to be moved in front of the
@@ -475,7 +480,8 @@ Once the equation is found, calls `k xs hoisted h rest a' symm`, where:
 * `xs` are the binders on the way, and `hoisted` says which of them are hoisted.
 * `h` is the hypothesis `a = a'` or `a' = a`.
 * `rest` is the remainder of `e` after `h`.
-* `symm` is `true` if `h : a' = a` and `false` if `h : a = a'`. -/
+* `symm` is `true` if `h : a' = a` and `false` if `h : a = a'`.
+-/
 partial def walk {β : Type} (a e : Expr) (forbidden : Array FVarId) (xs : Array Expr)
     (hoisted : Array Bool) (k : Array Expr → Array Bool → Expr → Expr → Expr → Bool → MetaM β) :
     MetaM (Option β) := do
@@ -490,7 +496,8 @@ partial def walk {β : Type} (a e : Expr) (forbidden : Array FVarId) (xs : Array
     walk a rest (if hoist then forbidden else forbidden.push x.fvarId!) (xs.push x)
       (hoisted.push hoist) k
 
-/-- The implementation of `forallImpEq`, for an expression without metavariables.
+/--
+The implementation of `forallImpEq`, for an expression without metavariables.
 
 Given `e = ∀ a, ∀ x₁ ... xₙ, ∀ h : a = a', R`, where the `xᵢ` are partitioned into hoisted binders
 `ys` and kept binders `zs`, it produces `e' = ∀ ys, ∀ zs[a'/a], ∀ h : a' = a', R[a'/a]`, along with
@@ -498,7 +505,8 @@ the proof of `e = e'`:
 
 * `e → e'` is `fun H ys zs h ↦ H a' x₁ ... xₙ h`.
 * `e' → e` is `fun H' a x₁ ... xₙ h ↦ ?_`, where the goal is closed by substituting `a` with `a'`
-  (`substCore`) and applying `H'`. -/
+  (`substCore`) and applying `H'`.
+-/
 def forallImpEqCore (e : Expr) : MetaM Simp.Step := do
   let .forallE n α body bi := e | return .continue
   unless hasEqBinder body 0 do return .continue
@@ -524,13 +532,15 @@ def forallImpEqCore (e : Expr) : MetaM Simp.Step := do
   have fwd : Q($e → $e') := fwd; have bwd : Q($e' → $e) := bwd
   return .visit { expr := e', proof? := some q(propext ⟨$fwd, $bwd⟩) }
 
-/-- Triggers at goals of the form `∀ a, body` and checks if `body` has a hypothesis `a = a'` or
+/--
+Triggers at goals of the form `∀ a, body` and checks if `body` has a hypothesis `a = a'` or
 `a' = a`. If so, replaces `a` with `a'` and removes the quantifier.
 
 It looks through nested universal quantifiers and implications searching for the hypothesis.
 Quantifiers on the way that do not depend on `a` are moved outside.
 
-This is the dual of `existsAndEq`. -/
+This is the dual of `existsAndEq`.
+-/
 simproc ↓ forallImpEq (∀ _, _) := fun e =>
   ExistsAndEq.withAbstractMVars e ForallImpEq.forallImpEqCore
 

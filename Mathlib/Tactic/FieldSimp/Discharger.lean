@@ -49,7 +49,8 @@ private def dischargerTraceMessage {ε : Type*} (prop : Expr) :
     Except ε (Option Expr) → SimpM MessageData
 | _ => return m!"discharge {prop}"
 
-/-- Default discharge strategy for `field` and `field_simp`: try to solve the (in)equality `prop`,
+/--
+Default discharge strategy for `field` and `field_simp`: try to solve the (in)equality `prop`,
 of the form `t = 0` or `t > 0`, by one of the following strategies:
 
 * Use an assumption from the context.

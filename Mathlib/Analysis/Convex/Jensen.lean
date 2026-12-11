@@ -81,19 +81,23 @@ lemma ConvexOn.map_add_sum_le (hf : ConvexOn 𝕜 s f) (h₀ : ∀ i ∈ t, 0 �
 
 /-! ### Strict Jensen inequality -/
 
-/-- Convex **strict Jensen inequality**.
+/--
+Convex **strict Jensen inequality**.
 
 If the function is strictly convex, the weights are strictly positive and the indexed family of
 points is non-constant, then Jensen's inequality is strict.
 
-See also `StrictConvexOn.map_sum_eq_iff`. -/
+See also `StrictConvexOn.map_sum_eq_iff`.
+-/
 @[to_dual (dont_translate := 𝕜) lt_map_sum
-/-- Concave **strict Jensen inequality**.
+/--
+Concave **strict Jensen inequality**.
 
 If the function is strictly concave, the weights are strictly positive and the indexed family of
 points is non-constant, then Jensen's inequality is strict.
 
-See also `StrictConcaveOn.map_sum_eq_iff`. -/]
+See also `StrictConcaveOn.map_sum_eq_iff`.
+-/]
 lemma StrictConvexOn.map_sum_lt (hf : StrictConvexOn 𝕜 s f) (h₀ : ∀ i ∈ t, 0 < w i)
     (h₁ : ∑ i ∈ t, w i = 1) (hmem : ∀ i ∈ t, p i ∈ s) (hp : ∃ j ∈ t, ∃ k ∈ t, p j ≠ p k) :
     f (∑ i ∈ t, w i • p i) < ∑ i ∈ t, w i • f (p i) := by
@@ -134,19 +138,23 @@ lemma StrictConvexOn.map_sum_lt (hf : StrictConvexOn 𝕜 s f) (h₀ : ∀ i ∈
 
 /-! ### Equality case of Jensen's inequality -/
 
-/-- A form of the **equality case of Jensen's equality**.
+/--
+A form of the **equality case of Jensen's equality**.
 
 For a strictly convex function `f` and positive weights `w`, if
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)`, then the points `p` are all equal.
 
-See also `StrictConvexOn.map_sum_eq_iff`. -/
+See also `StrictConvexOn.map_sum_eq_iff`.
+-/
 @[to_dual (dont_translate := 𝕜) eq_of_map_sum_le
-/-- A form of the **equality case of Jensen's equality**.
+/--
+A form of the **equality case of Jensen's equality**.
 
 For a strictly concave function `f` and positive weights `w`, if
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)`, then the points `p` are all equal.
 
-See also `StrictConcaveOn.map_sum_eq_iff`. -/]
+See also `StrictConcaveOn.map_sum_eq_iff`.
+-/]
 lemma StrictConvexOn.eq_of_le_map_sum (hf : StrictConvexOn 𝕜 s f) (h₀ : ∀ i ∈ t, 0 < w i)
     (h₁ : ∑ i ∈ t, w i = 1) (hmem : ∀ i ∈ t, p i ∈ s)
     (h_eq : ∑ i ∈ t, w i • f (p i) ≤ f (∑ i ∈ t, w i • p i)) :
@@ -201,17 +209,21 @@ theorem StrictConvexOn.map_sum_lt_iff_of_nonneg (hf : StrictConvexOn 𝕜 s f) (
       ∃ j ∈ t, ∃ k ∈ t, w j ≠ 0 ∧ w k ≠ 0 ∧ p j ≠ p k := by
   grind [hf.convexOn.map_sum_le h₀ h₁ hmem |>.not_lt_iff_eq, hf.map_sum_eq_iff_of_nonneg h₀ h₁ hmem]
 
-/-- Canonical form of the **equality case of Jensen's equality**.
+/--
+Canonical form of the **equality case of Jensen's equality**.
 
 For a strictly convex function `f` and positive weights `w`, we have
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)` if and only if the points `p` are all equal
-(and in fact all equal to their center of mass w.r.t. `w`). -/
+(and in fact all equal to their center of mass w.r.t. `w`).
+-/
 @[to_dual (dont_translate := 𝕜)
-/-- Canonical form of the **equality case of Jensen's equality**.
+/--
+Canonical form of the **equality case of Jensen's equality**.
 
 For a strictly concave function `f` and positive weights `w`, we have
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)` if and only if the points `p` are all equal
-(and in fact all equal to their center of mass w.r.t. `w`). -/]
+(and in fact all equal to their center of mass w.r.t. `w`).
+-/]
 lemma StrictConvexOn.map_sum_eq_iff {w : ι → 𝕜} {p : ι → E} (hf : StrictConvexOn 𝕜 s f)
     (h₀ : ∀ i ∈ t, 0 < w i) (h₁ : ∑ i ∈ t, w i = 1) (hmem : ∀ i ∈ t, p i ∈ s) :
     f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i) ↔ ∀ j ∈ t, p j = ∑ i ∈ t, w i • p i := by
@@ -227,17 +239,21 @@ lemma StrictConvexOn.map_sum_eq_iff {w : ι → 𝕜} {p : ι → E} (hf : Stric
       _ = ∑ j ∈ t, (w j • p j) := by congr! 2 with j hj; rw [← H _ hj]
   · grind [hf.map_sum_eq_iff_of_pos h₀ h₁ hmem]
 
-/-- Canonical form of the **equality case of Jensen's equality**.
+/--
+Canonical form of the **equality case of Jensen's equality**.
 
 For a strictly convex function `f` and nonnegative weights `w`, we have
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)` if and only if the points `p` with nonzero
-weight are all equal (and in fact all equal to their center of mass w.r.t. `w`). -/
+weight are all equal (and in fact all equal to their center of mass w.r.t. `w`).
+-/
 @[to_dual (dont_translate := 𝕜)
-/-- Canonical form of the **equality case of Jensen's equality**.
+/--
+Canonical form of the **equality case of Jensen's equality**.
 
 For a strictly concave function `f` and nonnegative weights `w`, we have
 `f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i)` if and only if the points `p` with nonzero
-weight are all equal (and in fact all equal to their center of mass w.r.t. `w`). -/]
+weight are all equal (and in fact all equal to their center of mass w.r.t. `w`).
+-/]
 lemma StrictConvexOn.map_sum_eq_iff' (hf : StrictConvexOn 𝕜 s f) (h₀ : ∀ i ∈ t, 0 ≤ w i)
     (h₁ : ∑ i ∈ t, w i = 1) (hmem : ∀ i ∈ t, p i ∈ s) :
     f (∑ i ∈ t, w i • p i) = ∑ i ∈ t, w i • f (p i) ↔

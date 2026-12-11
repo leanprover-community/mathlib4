@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Util.Superscript
 
-/-! # The simplex category
+/-!
+# The simplex category
 
 We construct a skeletal model of the simplex category, with an object `⦋n⦌` for each `n : ℕ`, and
 morphisms `⦋n⦌ ⟶ ⦋m⦌` identify to monotone maps from `Fin (n + 1)` to `Fin (m + 1)`.
@@ -42,7 +43,8 @@ universe v
 
 open CategoryTheory
 
-/-- The simplex category:
+/--
+The simplex category:
 * for each `n : ℕ`, there is an object `⦋n⦌`;
 * morphisms `⦋n⦌ ⟶ ⦋m⦌` are monotone functions `Fin (n+1) → Fin (m+1)`
 -/

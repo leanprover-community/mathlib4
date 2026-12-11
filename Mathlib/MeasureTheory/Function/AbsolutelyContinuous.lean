@@ -70,7 +70,8 @@ open scoped Topology NNReal
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
+/--
+The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
 function that maps the finite sequence of the intervals to the total length of the intervals.
 Details:
 1. Technically the filter is on `ℕ × (ℕ → X × X)`. A finite sequence `uIoc (a i) (b i)`, `i < n`

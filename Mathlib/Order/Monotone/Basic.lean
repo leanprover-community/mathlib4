@@ -59,7 +59,8 @@ universe u v
 
 variable {α : Type u} {β : Type v}
 
-/-! ### Monotonicity on the dual order
+/-!
+### Monotonicity on the dual order
 
 Strictly, many of the `*On.dual` lemmas in this section should use `ofDual ⁻¹' s` instead of `s`,
 but right now this is not possible as `Set.preimage` is not defined yet, and importing it creates

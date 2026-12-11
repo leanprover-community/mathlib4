@@ -164,7 +164,8 @@ if the image of any closed `U : Set X` is closed in `Y`. -/
 @[wikidata Q3754530]
 def IsClosedMap (f : X → Y) : Prop := ∀ U : Set X, IsClosed U → IsClosed (f '' U)
 
-/-- An open quotient map is an open map `f : X → Y` which is both an open map and a quotient map.
+/--
+An open quotient map is an open map `f : X → Y` which is both an open map and a quotient map.
 Equivalently, it is a surjective continuous open map.
 We use the latter characterization as a definition.
 

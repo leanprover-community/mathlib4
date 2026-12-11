@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Trunc
 
-/-! # Product topology on power series
+/-!
+# Product topology on power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`
 In this file we define the topology on `PowerSeries σ R`
@@ -296,9 +297,11 @@ theorem isTopologicallyNilpotent_of_constantCoeff_zero [CommSemiring R]
     Tendsto (fun n : ℕ => f ^ n) atTop (nhds 0) :=
   MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero hf
 
-/-- Assuming the base ring has a discrete topology, the powers of a `PowerSeries` converge to 0
+/--
+Assuming the base ring has a discrete topology, the powers of a `PowerSeries` converge to 0
 iff its constant coefficient is nilpotent.
-[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981] -/
+[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981]
+-/
 theorem isTopologicallyNilpotent_iff_constantCoeff_isNilpotent
     [CommRing R] [DiscreteTopology R] (f : PowerSeries R) :
     Tendsto (fun n : ℕ => f ^ n) atTop (nhds 0) ↔

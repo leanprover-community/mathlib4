@@ -237,7 +237,8 @@ theorem measure_closedEBall_pos (x : X) {r : ℝ≥0∞} (hr : r ≠ 0) : 0 < μ
 end Metric
 
 section MeasureZero
-/-! ## Meagre sets and measure zero
+/-!
+## Meagre sets and measure zero
 In general, neither of meagre and measure zero implies the other.
 
 * The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.

@@ -77,7 +77,8 @@ theorem injective_quotient_le_comap_map (P : Ideal R[X]) :
   refine fun p hp ↦ polynomial_mem_ideal_of_coeff_mem_ideal P p fun n ↦ ?_
   simpa [Quotient.eq_zero_iff_mem] using congr($(hp).coeff n)
 
-/-- The identity in this lemma asserts that the "obvious" square
+/--
+The identity in this lemma asserts that the "obvious" square
 ```
     R    → (R / (P ∩ R))
     ↓          ↓

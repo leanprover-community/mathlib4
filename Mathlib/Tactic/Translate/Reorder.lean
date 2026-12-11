@@ -348,14 +348,17 @@ For example:
 * `(reorder := H (x y))` will swap the arguments `x` and `y` that appear in the hypothesis `H`.
 
 If the translated declaration already exists (i.e. when using `existing` or `self`), the reorder
-argument is automatically inferred using the function `guessReorder`. -/
+argument is automatically inferred using the function `guessReorder`.
+-/
 syntax (name := reorder) reorderPart,* : translateReorder
 
-/-- Elaborate syntax that refers to an argument of a declaration or hypothesis.
+/--
+Elaborate syntax that refers to an argument of a declaration or hypothesis.
 This is either a 1-indexed number, or a name from `argNames`.
 
 * `fvars` is only used to add hover information to `stx`
-* `head` is only used for the error message. -/
+* `head` is only used for the error message.
+-/
 def elabArgStx (stx : TSyntax [`ident, `num]) (argNames : Array Name) (fvars : Array Expr)
     (head : MessageData) : MetaM Nat := do
   let n ← match stx with

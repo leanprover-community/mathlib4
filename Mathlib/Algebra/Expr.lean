@@ -10,7 +10,8 @@ public import Qq
 import Mathlib.Init
 import Qq.Typ
 
-/-! # Helpers to invoke functions involving algebra at tactic time
+/-!
+# Helpers to invoke functions involving algebra at tactic time
 
 This file provides instances on `x y : Q($α)` such that `x + y = q($x + $y)`.
 -/

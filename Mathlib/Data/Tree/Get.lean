@@ -43,12 +43,14 @@ def indexOf (lt : α → α → Prop) [DecidableRel lt] (x : α) : BinaryTree α
 abbrev _root_.Tree.indexOf (lt : α → α → Prop) [DecidableRel lt] (x : α) : Tree α → Option PosNum :=
   BinaryTree.indexOf lt x
 
-/-- Retrieves an element uniquely determined by a `PosNum` from the tree,
+/--
+Retrieves an element uniquely determined by a `PosNum` from the tree,
 taking the following path to get to the element:
 
 * `bit0` - go to left child
 * `bit1` - go to right child
-* `PosNum.one` - retrieve from here -/
+* `PosNum.one` - retrieve from here
+-/
 def get : PosNum → BinaryTree α → Option α
   | _, nil => none
   | PosNum.one, node a _t₁ _t₂ => some a

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.Basic
 
-/-! # Discrete uniformity
+/-!
+# Discrete uniformity
 
 The discrete uniformity is the smallest possible uniformity, the one for which
 the diagonal is an entourage of itself.

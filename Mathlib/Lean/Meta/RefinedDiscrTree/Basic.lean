@@ -296,7 +296,8 @@ namespace RefinedDiscrTree
 
 variable {α : Type}
 
-/-- Format a `RefinedDiscrTree` as a flowchart.
+/--
+Format a `RefinedDiscrTree` as a flowchart.
 * Non-terminal nodes are of the form `{key} =>`, followed by all of the following nodes,
   indented with 2 more spaces.
 * Terminal nodes have either "entries", containing the return values,

@@ -124,8 +124,10 @@ def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/-- The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
-We use the transpose of Bourbaki's matrix for consistency with F₄. -/
+/--
+The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
+We use the transpose of Bourbaki's matrix for consistency with F₄.
+-/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]
@@ -157,11 +159,13 @@ def C (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       if i.val = n - 1 then -2 else -1
     else 0
 
-/-- The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
+/--
+The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
 
 Note that rows are columns have the opposite ordering to Bourbaki. Thus the first three nodes in the
 corresponding Dynkin diagram are the non-linear part of the diagram. See `CartanMatrix.D_three` and
-`CartanMatrix.D_four`. -/
+`CartanMatrix.D_four`.
+-/
 def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j =>
     if i = j then 2
@@ -821,11 +825,13 @@ namespace CartanMatrix
 
 open Matrix
 
-/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
+/--
+Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
 top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
 `1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
 
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`.
+-/
 @[expose] def addLeaf' {ι : Type*} [DecidableEq ι] (M : Matrix ι ι ℤ) (k : ι) (a b : ℤ) :
     Matrix (ι ⊕ Fin 1) (ι ⊕ Fin 1) ℤ :=
   fromBlocks M (single k 0 a) (single 0 k b) !![2]
@@ -833,9 +839,11 @@ See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
 variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
 
 open Fin in
-/-- A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
+/--
+A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
 
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`.
+-/
 @[expose] def addLeaf :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)

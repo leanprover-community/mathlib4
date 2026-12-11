@@ -84,14 +84,16 @@ namespace Filter
 theorem _root_.StrictMono.tendsto_atTop {φ : ℕ → ℕ} (h : StrictMono φ) : Tendsto φ atTop atTop :=
   tendsto_atTop_mono h.id_le tendsto_id
 
-/-- If `f` is a monotone function and `g` tends to `atTop` along a nontrivial filter.
+/--
+If `f` is a monotone function and `g` tends to `atTop` along a nontrivial filter.
 then the upper bounds of the range of `f ∘ g`
 are the same as the upper bounds of the range of `f`.
 
 This lemma together with `exists_seq_monotone_tendsto_atTop_atTop` below
 is useful to reduce a statement
 about a monotone family indexed by a type with countably generated `atTop` (e.g., `ℝ`)
-to the case of a family indexed by natural numbers. -/
+to the case of a family indexed by natural numbers.
+-/
 @[to_dual
 /-- If `f` is a monotone function and `g` tends to `atBot` along a nontrivial filter.
 then the lower bounds of the range of `f ∘ g`

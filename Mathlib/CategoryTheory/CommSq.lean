@@ -31,7 +31,8 @@ namespace CategoryTheory
 variable {C : Type*} [Category* C]
 
 set_option linter.translate.warnInvalid false in
-/-- The proposition that a square
+/--
+The proposition that a square
 ```
   W ---f---> X
   |          |
@@ -87,7 +88,8 @@ theorem horiz_inv {f : W ≅ X} {i : Y ≅ Z} (p : CommSq f.hom g h i.hom) :
     CommSq f.inv h g i.inv :=
   flip (vert_inv (flip p))
 
-/-- The horizontal composition of two commutative squares as below is a commutative square.
+/--
+The horizontal composition of two commutative squares as below is a commutative square.
 ```
   W ---f---> X ---f'--> X'
   |          |          |
@@ -104,7 +106,8 @@ lemma horiz_comp {W X X' Y Z Z' : C} {f : W ⟶ X} {f' : X ⟶ X'} {g : W ⟶ Y}
     CommSq (f ≫ f') g h' (i ≫ i') :=
   ⟨by rw [← Category.assoc, Category.assoc, ← hsq₁.w, hsq₂.w, Category.assoc]⟩
 
-/-- The vertical composition of two commutative squares as below is a commutative square.
+/--
+The vertical composition of two commutative squares as below is a commutative square.
 ```
   W ---f---> X
   |          |
@@ -161,7 +164,8 @@ namespace CommSq
 variable {A B X Y : C} {f : A ⟶ X} {i : A ⟶ B} {p : X ⟶ Y} {g : B ⟶ Y}
 
 set_option linter.translate.warnInvalid false in
-/-- Now we consider a square:
+/--
+Now we consider a square:
 ```
   A ---f---> X
   |          |

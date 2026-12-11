@@ -60,13 +60,15 @@ variable {R : Type*} [CommRing R]
 
 namespace Submodule
 
-/-- An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
+/--
+An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
 `R`-linearly independent subset of `M` is `A`-linearly independent. If `A` is a domain, this is
 equivalent to the `R`-rank of `M` being equal to the `A`-rank of its `A`-span, see
 `Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank`.
 
 Note: for `R = ℤ` and `A` a normed field there is also `IsZLattice`, the analogue of
-`Submodule.IsFullLattice` with discreteness in place of the two conditions here. -/
+`Submodule.IsFullLattice` with discreteness in place of the two conditions here.
+-/
 @[mk_iff]
 class IsLattice (A : Type*) [CommRing A] [Algebra R A] {V : Type*} [AddCommGroup V]
     [Module R V] [Module A V] [IsScalarTower R A V] (M : Submodule R V) : Prop where
@@ -234,10 +236,12 @@ theorem span_of_linearIndependent {ι : Type*} [Finite ι] {v : ι → V}
   refine (iff_fg_and_finrank_span_eq_finrank _ _).mpr ⟨fg_span (Set.finite_range v), ?_⟩
   rw [span_span_of_tower, finrank_span_eq_card hv, finrank_span_eq_card (hv.restrict_scalars' R)]
 
-/-- Any lattice is contained in the `R`-span of a finite `K`-linearly independent set with the
+/--
+Any lattice is contained in the `R`-span of a finite `K`-linearly independent set with the
 same `K`-span. In particular, every lattice is contained in a free lattice with the same `K`-span.
 
-Note that if `R` is a PID, every lattice is free (`IsLattice.free`), so this holds trivially. -/
+Note that if `R` is a PID, every lattice is free (`IsLattice.free`), so this holds trivially.
+-/
 theorem exists_finite_linearIndepOn_le_span [IsLattice K M] :
     ∃ s : Set V, s.Finite ∧ LinearIndepOn K id s ∧ M ≤ span R s ∧
       span K s = span K (M : Set V) := by

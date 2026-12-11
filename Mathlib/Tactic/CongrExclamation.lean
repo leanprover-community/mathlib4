@@ -122,26 +122,31 @@ structure Congr!.Config where
   `.reducible`.
   -/
   postTransparency : TransparencyMode := TransparencyMode.default
-  /-- For passes that synthesize a congruence lemma using one side of the equality,
+  /--
+  For passes that synthesize a congruence lemma using one side of the equality,
   we run the pass both for the left-hand side and the right-hand side. If `preferLHS` is `true`
   then we start with the left-hand side.
 
   This can be used to control which side's definitions are expanded when applying the
-  congruence lemma (if `preferLHS = true` then the RHS can be expanded). -/
+  congruence lemma (if `preferLHS = true` then the RHS can be expanded).
+  -/
   preferLHS : Bool := true
-  /-- Allow both sides to be partial applications, and allow overapplications.
+  /--
+  Allow both sides to be partial applications, and allow overapplications.
   When false, given an equality `f a b = g x y z` this means we never consider
   proving `f a = g x y`.
 
   In this case, we might still consider `f = g x` if a pass generates a congruence lemma using the
   left-hand side. Use `sameFun := true` to ensure both sides are applications
-  of the same function (making it be similar to the `congr` tactic). -/
+  of the same function (making it be similar to the `congr` tactic).
+  -/
   partialApp : Bool := true
   /-- Whether to require that both sides of an equality be applications of defeq functions.
   That is, if true, `f a = g x` is only considered if `f` and `g` are defeq (making it be similar
   to the `congr` tactic). -/
   sameFun : Bool := false
-  /-- The maximum number of arguments to consider when doing congruence of function applications.
+  /--
+  The maximum number of arguments to consider when doing congruence of function applications.
   For example, with `f a b c = g w x y z`, setting `maxArgs := some 2` means it will only consider
   either `f a b = g w x y` and `c = z` or `f a = g w x`, `b = y`, and `c = z`. Setting
   `maxArgs := none` (the default) means no limit.
@@ -152,9 +157,11 @@ structure Congr!.Config where
 
   When there aren't such dependency issues, setting `maxArgs := some 1` causes `congr!` to
   do congruence on a single argument at a time. This can be used in conjunction with the
-  iteration limit to control exactly how many arguments are to be processed by congruence. -/
+  iteration limit to control exactly how many arguments are to be processed by congruence.
+  -/
   maxArgs : Option Nat := none
-  /-- For type arguments that are implicit or have forward dependencies, whether or not `congr!`
+  /--
+  For type arguments that are implicit or have forward dependencies, whether or not `congr!`
   should generate equalities even if the types do not look plausibly equal.
 
   We have a heuristic in the main congruence generator that types
@@ -175,7 +182,8 @@ structure Congr!.Config where
   The way this is implemented is that when the congruence generator is comparing arguments when
   looking at an equality of function applications, it marks a function parameter as "fixed" if the
   provided arguments are types that are not plausibly equal. The effect of this is that congruence
-  succeeds only if those arguments are defeq at `transparency` transparency. -/
+  succeeds only if those arguments are defeq at `transparency` transparency.
+  -/
   typeEqs : Bool := false
   /-- As a last pass, perform eta expansion of both sides of an equality. For example,
   this transforms a bare `HAdd.hAdd` into `fun x y => x + y`. -/
@@ -228,7 +236,8 @@ private def applyCongrThm?
       trace[congr!] "{e.toMessageData}"
     throw e
 
-/-- Returns whether or not it's reasonable to consider an equality between types `ty1` and `ty2`.
+/--
+Returns whether or not it's reasonable to consider an equality between types `ty1` and `ty2`.
 The heuristic is the following:
 
 * If `ty1` and `ty2` are in `Prop`, then yes.
@@ -239,7 +248,8 @@ The heuristic is the following:
 This helps keep congr from going too far and generating hypotheses like `ℝ = ℤ`.
 
 To keep things from going out of control, there is a `maxDepth`. Additionally, if we do the check
-with `maxDepth = 0` then the heuristic answers "no". -/
+with `maxDepth = 0` then the heuristic answers "no".
+-/
 def Congr!.plausiblyEqualTypes (ty1 ty2 : Expr) (maxDepth : Nat := 5) : MetaM Bool :=
   match maxDepth with
   | 0 => return false

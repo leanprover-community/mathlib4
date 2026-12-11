@@ -562,7 +562,8 @@ partial def getCompositeOfProjectionsAux (proj : String) (e : Expr) (pos : Array
   forallTelescopeReducing type fun typeArgs _tgt ↦ do
     getCompositeOfProjectionsAux projRest (mkAppN newE typeArgs) newPos (args ++ typeArgs)
 
-/-- Suppose we are given a structure `str` and a projection `proj`, that could be multiple nested
+/--
+Suppose we are given a structure `str` and a projection `proj`, that could be multiple nested
 projections (separated by `_`), where each projection could be a projection of a parent structure.
 This function returns an expression that is the composition of these projections and a
 list of natural numbers, that are the projection numbers of the applied projections.
@@ -576,7 +577,8 @@ initialize_simps_projections (toFun_toFun_toFun → myMul)
 ```
 we will be able to generate the "projection"
   `fun {A} (f : gradedFun A) (x : A i) (y : A j) ↦ ↑(↑(f.toFun i j) x) y`,
-which projection notation cannot do. -/
+which projection notation cannot do.
+-/
 def getCompositeOfProjections (structName : Name) (proj : String) : MetaM (Expr × Array Nat) := do
   let strExpr ← mkConstWithLevelParams structName
   let type ← inferType strExpr
@@ -703,7 +705,8 @@ def checkForUnusedCustomProjs (stx : Syntax) (str : Name) (projs : Array ParsedP
       Not all of the custom declarations {customDeclarations} are used. Double check the \
       spelling, and use `?` to get more information."
 
-/-- If a structure has a field that corresponds to a coercion to functions or sets, or corresponds
+/--
+If a structure has a field that corresponds to a coercion to functions or sets, or corresponds
   to notation, find the custom projection that uses this coercion or notation.
   Returns the custom projection and the name of the projection used.
 
@@ -711,7 +714,8 @@ We catch most errors this function causes, so that we don't fail if an unrelated
 an applicable name. (e.g. `Iso.inv`)
 
 Implementation note: getting rid of TermElabM is tricky, since `Expr.mkAppOptM` doesn't allow to
-keep metavariables around, which are necessary for `OutParam`. -/
+keep metavariables around, which are necessary for `OutParam`.
+-/
 def findAutomaticProjectionsAux (str : Name) (proj : ParsedProjectionData) (args : Array Expr) :
     TermElabM <| Option (Expr × Name) := do
   if let some ⟨className, isNotation, findArgs⟩ :=
@@ -928,16 +932,19 @@ declare_core_config_elab elabSimpsConfig Config where
     | _ =>
       throwErrorAt item.value "Expecting a list of one or more attributes."
 
-/-- `instantiateLambdasOrApps es e` instantiates lambdas in `e` by expressions from `es`.
+/--
+`instantiateLambdasOrApps es e` instantiates lambdas in `e` by expressions from `es`.
 If the length of `es` is larger than the number of lambdas in `e`,
 then the term is applied to the remaining terms.
 Also reduces head let-expressions in `e`, including those after instantiating all lambdas.
 
-This is very similar to `expr.substs`, but this also reduces head let-expressions. -/
+This is very similar to `expr.substs`, but this also reduces head let-expressions.
+-/
 partial def _root_.Lean.Expr.instantiateLambdasOrApps (es : Array Expr) (e : Expr) : Expr :=
   e.betaRev es.reverse true -- check if this is what I want
 
-/-- Get the projections of a structure used by `@[simps]` applied to the appropriate arguments.
+/--
+Get the projections of a structure used by `@[simps]` applied to the appropriate arguments.
 Returns a list of tuples
 ```
 (corresponding right-hand-side, given projection name, projection Expression,

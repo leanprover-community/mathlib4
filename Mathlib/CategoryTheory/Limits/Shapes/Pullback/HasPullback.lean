@@ -193,7 +193,8 @@ lemma pullback.lift_fst_snd {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback
     lift (fst f g) (snd f g) condition = 𝟙 (pullback f g) := by
   apply hom_ext <;> simp
 
-/-- Given such a diagram, then there is a natural morphism `W ×ₛ X ⟶ Y ×ₜ Z`.
+/--
+Given such a diagram, then there is a natural morphism `W ×ₛ X ⟶ Y ×ₜ Z`.
 
 ```
 W ⟶ Y
@@ -204,7 +205,8 @@ X ⟶ Z
 ```
 -/
 @[to_dual (reorder := f₁ g₁, f₂ g₂, 11 14)
-/-- Given such a diagram, then there is a natural morphism `Y ⨿ₛ Z ⟶ W ⨿ₜ X`.
+/--
+Given such a diagram, then there is a natural morphism `Y ⨿ₛ Z ⟶ W ⨿ₜ X`.
 
 ```
   Y ⟶ W

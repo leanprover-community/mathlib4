@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
-/-! # Isometric continuous functional calculus
+/-!
+# Isometric continuous functional calculus
 
 This file adds a class for an _isometric_ continuous functional calculus. This is separate from the
 usual `ContinuousFunctionalCalculus` class because we prefer not to require a metric (or a norm) on
@@ -467,7 +468,8 @@ end QuasispectrumRestricts
 
 end NonUnital
 
-/-! ### Instances of isometric continuous functional calculi
+/-!
+### Instances of isometric continuous functional calculi
 
 The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual

@@ -186,13 +186,15 @@ theorem UniformSpace.Core.nhds_toTopologicalSpace {α : Type u} (u : Core α) (x
 
 -- the topological structure is embedded in the uniform structure
 -- to avoid instance diamond issues. See Note [forgetful inheritance].
-/-- A uniform space is a generalization of the "uniform" topological aspects of a
+/--
+A uniform space is a generalization of the "uniform" topological aspects of a
   metric space. It consists of a filter on `α × α` called the "uniformity", which
   satisfies properties analogous to the reflexivity, symmetry, and triangle properties
   of a metric.
 
   A metric space has a natural uniformity, and a uniform space has a natural topology.
-  A topological group also has a natural uniformity, even when it is not metrizable. -/
+  A topological group also has a natural uniformity, even when it is not metrizable.
+-/
 @[wikidata Q652446]
 class UniformSpace (α : Type u) extends TopologicalSpace α where
   /-- The uniformity filter. -/

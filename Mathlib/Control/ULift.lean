@@ -10,7 +10,8 @@ import Mathlib.Init
 /-!
 # Monadic instances for `ULift` and `PLift`
 
-In this file we define `Monad` and `IsLawfulMonad` instances on `PLift` and `ULift`. -/
+In this file we define `Monad` and `IsLawfulMonad` instances on `PLift` and `ULift`.
+-/
 
 @[expose] public section
 

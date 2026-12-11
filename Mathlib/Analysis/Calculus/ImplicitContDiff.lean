@@ -36,8 +36,10 @@ open scoped Topology ContDiff
 
 namespace ImplicitFunctionData
 
-/-- The implicit function defined by a $C^n$ implicit equation is $C^n$. This applies to the general
-form of the implicit function theorem. -/
+/--
+The implicit function defined by a $C^n$ implicit equation is $C^n$. This applies to the general
+form of the implicit function theorem.
+-/
 theorem contDiffAt_implicitFunction {φ : ImplicitFunctionData 𝕜 E₁ E₂ F} {n : ℕ∞ω}
     (hl : ContDiffAt 𝕜 n φ.leftFun φ.pt) (hr : ContDiffAt 𝕜 n φ.rightFun φ.pt) (pn : n ≠ 0) :
     ContDiffAt 𝕜 n φ.implicitFunction.uncurry (φ.prodFun φ.pt) := by
@@ -86,8 +88,10 @@ theorem hasStrictFDerivAt_implicitFunction
       (-(fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).inverse ∘L (fderiv 𝕜 f u ∘L .inl 𝕜 E₁ E₂)) u.1 :=
   (cdf.hasStrictFDerivAt_fderiv pn).hasStrictFDerivAt_implicitFunctionOfProdDomain if₂
 
-/-- If the implicit equation `f` is $C^n$ at `(u₁, u₂)`, then its implicit function `ψ` around `u₁`
-is also $C^n$ at `u₁`. -/
+/--
+If the implicit equation `f` is $C^n$ at `(u₁, u₂)`, then its implicit function `ψ` around `u₁`
+is also $C^n$ at `u₁`.
+-/
 theorem contDiffAt_implicitFunction
     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
     ContDiffAt 𝕜 n (cdf.implicitFunction pn if₂) u.1 := by

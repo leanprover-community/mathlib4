@@ -72,13 +72,15 @@ open scoped Topology
 
 variable (α : Type*)
 
-/-- A standard Borel space is a measurable space arising as the Borel sets of some Polish topology.
+/--
+A standard Borel space is a measurable space arising as the Borel sets of some Polish topology.
 This is useful in situations where a space has no natural topology or
 the natural topology in a space is non-Polish.
 
 To endow a standard Borel space `α` with a compatible Polish topology, use
 `letI := upgradeStandardBorel α`. One can then use `eq_borel_upgradeStandardBorel α` to
-rewrite the `MeasurableSpace α` instance to `borel α t`, where `t` is the new topology. -/
+rewrite the `MeasurableSpace α` instance to `borel α t`, where `t` is the new topology.
+-/
 @[wikidata Q25378068]
 class StandardBorelSpace [MeasurableSpace α] : Prop where
   /-- There exists a compatible Polish topology. -/
@@ -176,7 +178,8 @@ variable [TopologicalSpace α]
 
 /-! ### Analytic sets -/
 
-/-- An analytic set is a set which is the continuous image of some Polish space. There are several
+/--
+An analytic set is a set which is the continuous image of some Polish space. There are several
 equivalent characterizations of this definition. For the definition, we pick one that avoids
 universe issues: a set is analytic if and only if it is a continuous image of `ℕ → ℕ` (or if it
 is empty). The above more usual characterization is given

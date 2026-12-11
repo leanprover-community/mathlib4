@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Tactic.PPWithUniv
 
-/-! # `ToLevel` class
+/-!
+# `ToLevel` class
 
 This module defines `Lean.ToLevel`, which is the `Lean.Level` analogue to `Lean.ToExpr`.
 

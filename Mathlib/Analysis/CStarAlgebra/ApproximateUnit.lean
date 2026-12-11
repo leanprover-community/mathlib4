@@ -11,7 +11,8 @@ public import Mathlib.Topology.ApproximateUnit
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart
 
-/-! # Nonnegative contractions in a C⋆-algebra form an approximate unit
+/-!
+# Nonnegative contractions in a C⋆-algebra form an approximate unit
 
 This file shows that the collection of positive contractions (of norm strictly less than one)
 in a possibly non-unital C⋆-algebra form a directed set. The key step uses the continuous functional

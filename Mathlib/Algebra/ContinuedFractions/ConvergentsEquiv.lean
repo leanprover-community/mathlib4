@@ -171,7 +171,8 @@ theorem succ_succ_nth_conv'Aux_eq_succ_nth_conv'Aux_squashSeq :
 
 /-! Let us now lift the squashing operation to gcfs. -/
 
-/-- Given a gcf `g = [h; (a₀, b₀), (a₁, b₁), ...]`, we have
+/--
+Given a gcf `g = [h; (a₀, b₀), (a₁, b₁), ...]`, we have
 * `squashGCF g 0 = [h + a₀ / b₀; (a₁, b₁), ...]`,
 * `squashGCF g (n + 1) = ⟨g.h, squashSeq g.s n⟩`
 -/

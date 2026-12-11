@@ -10,7 +10,8 @@ public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
 import Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 
-/-! # Presentable objects
+/-!
+# Presentable objects
 
 A functor `F : C ⥤ D` is `κ`-accessible (`Functor.IsCardinalAccessible`)
 if it commutes with colimits of shape `J` where `J` is any `κ`-filtered category
@@ -393,7 +394,8 @@ lemma IsCardinalPresentable.exists_eq_of_isColimit'_of_hasCardinalLT
   have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall X κ J
   exists_eq_of_preservesColimit_coyoneda_self_of_hasCardinalLT _ hc hι f hf
 
-/-- In a category `C`, given a diagram `F : J ⥤ C` where `J` is κ-filtered
+/--
+In a category `C`, given a diagram `F : J ⥤ C` where `J` is κ-filtered
 and a commutative square
 ```
  X₀ ------> X₁

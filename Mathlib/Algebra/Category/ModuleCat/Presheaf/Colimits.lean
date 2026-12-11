@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 
-/-! # Colimits in categories of presheaves of modules
+/-!
+# Colimits in categories of presheaves of modules
 
 In this file, it is shown that under suitable assumptions,
 colimits exist in the category `PresheafOfModules R`.

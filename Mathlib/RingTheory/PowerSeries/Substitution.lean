@@ -11,7 +11,8 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-/-! # Substitutions in power series
+/-!
+# Substitutions in power series
 
 A (possibly multivariate) power series can be substituted into
 a (univariate) power series if and only if its constant coefficient is nilpotent.

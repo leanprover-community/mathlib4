@@ -124,7 +124,8 @@ def funPropTac : Tactic
 
   | _ => throwUnsupportedSyntax
 
-/-- Command that prints all function properties attached to a function.
+/--
+Command that prints all function properties attached to a function.
 
 For example
 ```

@@ -424,7 +424,8 @@ lemma rel_iff_partOf_eq_partOf (P : Partition u) :
 
 end partOf
 
-/-! ### Representative functions
+/-!
+### Representative functions
 
 See the module docstring for motivation (graph simplification, minors, and why we use an explicit
 `IsRepFun` hypothesis rather than a global choice of representatives).

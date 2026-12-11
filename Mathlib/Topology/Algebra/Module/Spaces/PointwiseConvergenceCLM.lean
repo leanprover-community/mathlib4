@@ -51,11 +51,13 @@ variable {E F Fᵤ G : Type*} [AddCommGroup E] [TopologicalSpace E]
 open Set Topology
 
 variable (σ E F) in
-/-- The space of continuous linear maps equipped with the topology of pointwise convergence,
+/--
+The space of continuous linear maps equipped with the topology of pointwise convergence,
 sometimes also called the _strong operator topology_. We avoid this terminology since so many other
 things share similar names, and using "pointwise convergence" in the name is more informative.
 
-This topology is also known as the weak⋆-topology in the case that `σ = RingHom.id 𝕜` and `F = 𝕜` -/
+This topology is also known as the weak⋆-topology in the case that `σ = RingHom.id 𝕜` and `F = 𝕜`
+-/
 abbrev PointwiseConvergenceCLM := UniformConvergenceCLM σ F {s : Set E | Finite s}
 
 @[inherit_doc]

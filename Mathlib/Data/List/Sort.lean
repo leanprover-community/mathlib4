@@ -279,7 +279,8 @@ end Correctness
 
 end InsertionSort
 
-/-! ### Merge sort
+/-!
+### Merge sort
 
 We provide some wrapper functions around the theorems for `mergeSort` provided in Lean,
 which rather than using explicit hypotheses for transitivity and totality,

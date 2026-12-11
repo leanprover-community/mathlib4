@@ -404,7 +404,8 @@ The space of multilinear maps with `0` variables is trivial: such a multilinear 
 arbitrary constant (note that multilinear maps in `0` variables need not map `0` to `0`!).
 Therefore, the space of continuous multilinear maps on `(Fin 0) → G` with values in `E₂` is
 isomorphic (and even isometric) to `E₂`. As this is the zeroth step in the construction of iterated
-derivatives, we register this isomorphism. -/
+derivatives, we register this isomorphism.
+-/
 
 section
 

@@ -151,13 +151,15 @@ section Def
 variable [Zero E]
 
 open scoped Classical in
-/-- Given a process `X` and a filtration `𝓕`, if `X` converges to some `g` almost everywhere and
+/--
+Given a process `X` and a filtration `𝓕`, if `X` converges to some `g` almost everywhere and
 `g` is `⨆ t, 𝓕 t`-measurable (i.e. `HasLimitProcess X 𝓕 P` holds),
 then `limitProcess X 𝓕 P` chooses said `g`, else it returns 0.
 
 This definition is used to phrase the a.e. martingale convergence theorem
 `Submartingale.ae_tendsto_limitProcess` where an L¹-bounded submartingale `X` adapted to `𝓕`
-converges to `limitProcess X 𝓕 P` `P`-almost everywhere. -/
+converges to `limitProcess X 𝓕 P` `P`-almost everywhere.
+-/
 noncomputable def limitProcess (X : ι → Ω → E) (𝓕 : Filtration ι mΩ) (P : Measure Ω) :=
   if h : 𝓕.HasLimitProcess X P then h.choose else 0
 

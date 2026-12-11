@@ -607,9 +607,11 @@ instance (priority := 100) NormalSpace.of_compactSpace_r1Space [CompactSpace X] 
     NormalSpace X where
   normal _s _t hs ht := .of_isCompact_isCompact_isClosed hs.isCompact ht.isCompact ht
 
-/-- A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
+/--
+A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
 Corollaries 20.8 and 20.10 of [Willard's _General Topology_][zbMATH02107988] (without the
-assumption of Hausdorff). -/
+assumption of Hausdorff).
+-/
 instance (priority := 100) NormalSpace.of_regularSpace_lindelofSpace
     [RegularSpace X] [LindelofSpace X] : NormalSpace X where
   normal _ _ hcl kcl hkdis :=

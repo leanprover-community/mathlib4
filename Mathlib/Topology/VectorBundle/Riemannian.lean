@@ -9,7 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 
-/-! # Riemannian vector bundles
+/-!
+# Riemannian vector bundles
 
 Given a real vector bundle over a topological space whose fibers are all endowed with an inner
 product, we say that this bundle is Riemannian if the inner product depends continuously on the
@@ -401,7 +402,8 @@ instance defined on it, otherwise this will create a second non-defeq norm insta
   definite v h := by contrapose! h; exact (g.pos b v h).ne'
 
 variable (E) in
-/-- Class used to create an inner product structure space on the fibers of a fiber bundle, without
+/--
+Class used to create an inner product structure space on the fibers of a fiber bundle, without
 creating diamonds. Use as follows:
 
 * `instance : RiemannianBundle E := ⟨g⟩` where `g : RiemannianMetric E` registers the inner product

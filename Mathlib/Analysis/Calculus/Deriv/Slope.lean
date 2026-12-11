@@ -297,7 +297,8 @@ See also
 * `HasDerivWithinAt.limsup_norm_slope_le` for a stronger version using
   limit superior and any set `s`;
 * `HasDerivWithinAt.liminf_right_norm_slope_le` for a stronger version using
-  `‖f z - f xp‖` instead of `‖f z‖ - ‖f x‖`. -/
+  `‖f z - f xp‖` instead of `‖f z‖ - ‖f x‖`.
+-/
 theorem HasDerivWithinAt.liminf_right_slope_norm_le (hf : HasDerivWithinAt f f' (Ici x) x)
     (hr : ‖f'‖ < r) : ∃ᶠ z in 𝓝[>] x, (z - x)⁻¹ * (‖f z‖ - ‖f x‖) < r := by
   have := (hf.Ioi_of_Ici.limsup_slope_norm_le hr).frequently

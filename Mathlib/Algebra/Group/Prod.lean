@@ -578,9 +578,11 @@ def prodCongr (f : M ≃* M') (g : N ≃* N') : M × N ≃* M' × N' :=
   { f.toEquiv.prodCongr g.toEquiv with
     map_mul' := fun _ _ => Prod.ext (map_mul f _ _) (map_mul g _ _) }
 
-/-- Multiplying by the trivial monoid doesn't change the structure.
+/--
+Multiplying by the trivial monoid doesn't change the structure.
 
-This is the `MulEquiv` version of `Equiv.uniqueProd`. -/
+This is the `MulEquiv` version of `Equiv.uniqueProd`.
+-/
 @[to_additive (attr := simps!) uniqueProd /-- Multiplying by the trivial monoid doesn't change the
 structure.
 
@@ -588,9 +590,11 @@ This is the `AddEquiv` version of `Equiv.uniqueProd`. -/]
 def uniqueProd [Unique N] : N × M ≃* M :=
   { Equiv.uniqueProd M N with map_mul' := fun _ _ => rfl }
 
-/-- Multiplying by the trivial monoid doesn't change the structure.
+/--
+Multiplying by the trivial monoid doesn't change the structure.
 
-This is the `MulEquiv` version of `Equiv.prodUnique`. -/
+This is the `MulEquiv` version of `Equiv.prodUnique`.
+-/
 @[to_additive (attr := simps!) prodUnique /-- Multiplying by the trivial monoid doesn't change the
 structure.
 

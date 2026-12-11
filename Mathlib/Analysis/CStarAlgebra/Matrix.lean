@@ -396,9 +396,11 @@ lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
       √(Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+/--
+The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
 
-TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
+TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`.
+-/
 lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖₊) ≤
       .sqrt (min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖₊) := by
@@ -406,9 +408,11 @@ lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
   · simpa [h] using frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A
   · simpa [h] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+/--
+The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
 
-TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
+TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`.
+-/
 lemma frobenius_norm_le_sqrt_min_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖) ≤
       √(min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖) := by

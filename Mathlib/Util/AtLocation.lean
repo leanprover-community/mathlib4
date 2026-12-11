@@ -24,7 +24,8 @@ combination of these.
 
 public meta section
 
-/-- Runs the given `atLocal` and `atTarget` methods on each of the locations selected by the given
+/--
+Runs the given `atLocal` and `atTarget` methods on each of the locations selected by the given
 `loc`.
 * If `loc` is a list of locations, runs at each specified hypothesis (and finally the goal if `⊢` is
   included), and fails if any of the tactic applications fail. If an earlier location closes the
@@ -32,7 +33,8 @@ public meta section
 * If `loc` is `*`, runs at the target and at the nondependent `Prop` hypotheses in reversed order
   (those produced by `Lean.MVarId.getNondepPropHyps`), calling `failed` if no location succeeds.
 
-The implementation adapts `Lean.Elab.Tactic.withLocation` with a restricted wildcard. -/
+The implementation adapts `Lean.Elab.Tactic.withLocation` with a restricted wildcard.
+-/
 def Lean.Elab.Tactic.withNondepPropLocation (loc : Location) (atLocal : FVarId → TacticM Unit)
     (atTarget : TacticM Unit) (failed : MVarId → TacticM Unit) : TacticM Unit := do
   match loc with
@@ -56,14 +58,16 @@ def Lean.Elab.Tactic.withNondepPropLocation (loc : Location) (atLocal : FVarId �
         atLocal fvarId)
       atTarget failed
 
-/-- Collect the values from running the `atLocal` and `atTarget` methods on each of the locations
+/--
+Collect the values from running the `atLocal` and `atTarget` methods on each of the locations
 selected by the given `loc`.
 
 * If `loc` is a list of locations, collects the results of running at each specified hypothesis (and
   finally the goal if `⊢` is included), and fails if any of the applications fail.
 * If `loc` is `*`, collects the results of running at the target and at the nondependent `Prop`
   hypotheses (those produced by `Lean.MVarId.getNondepPropHyps`). Locations where the application
-  fails are skipped, so the result can be empty. -/
+  fails are skipped, so the result can be empty.
+-/
 def Lean.Elab.Tactic.mapNondepPropLocation {α : Type} (loc : Location)
     (atLocal : FVarId → TacticM α) (atTarget : TacticM α) : TacticM (Array α) := do
   let results ← IO.mkRef (#[] : Array α)

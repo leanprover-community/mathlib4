@@ -8,7 +8,8 @@ module
 public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.Subgroup.Simple
 
-/-! # Iwasawa criterion for simplicity
+/-!
+# Iwasawa criterion for simplicity
 
 * `IwasawaStructure` : the structure underlying the Iwasawa criterion.
   For a group `G`, this consists of an action of `G` on a type `α` and,

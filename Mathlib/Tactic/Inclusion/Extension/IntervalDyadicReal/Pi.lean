@@ -39,7 +39,8 @@ namespace IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
 open scoped Real
 
-/-- An enclosure of `π / 2` by `x + cos x ± |cos x|³` from an approximation `x`, which is valid
+/--
+An enclosure of `π / 2` by `x + cos x ± |cos x|³` from an approximation `x`, which is valid
 for `x` within `1` of `π / 2`. As a result `x` is clamped into `[1, 2]` to ensure that the bound
 is always valid (because calls to other extensions do not guarantee the width of their results).
 

@@ -168,15 +168,19 @@ variable [TopologicalSpace F]
 def ConvolutionExistsAt (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') (x : M) : Prop :=
   Summable fun ab : mulFiber x => L (f ab.val.1) (g ab.val.2)
 
-/-- The convolution of `f` and `g` with bilinear map `L` exists at every point, that is,
+/--
+The convolution of `f` and `g` with bilinear map `L` exists at every point, that is,
 `ConvolutionExistsAt L f g x` holds for every `x`.
 
-This does not assert that the resulting function `convolution L f g` is summable over `M`. -/
+This does not assert that the resulting function `convolution L f g` is summable over `M`.
+-/
 @[to_additive (dont_translate := S E E' F) AddConvolutionExists
-  /-- The additive convolution of `f` and `g` with bilinear map `L` exists at every point, that
+  /--
+  The additive convolution of `f` and `g` with bilinear map `L` exists at every point, that
   is, `AddConvolutionExistsAt L f g x` holds for every `x`.
 
-  This does not assert that the resulting function `addConvolution L f g` is summable over `M`. -/]
+  This does not assert that the resulting function `addConvolution L f g` is summable over `M`.
+  -/]
 def ConvolutionExists (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') : Prop :=
   ∀ x, ConvolutionExistsAt L f g x
 

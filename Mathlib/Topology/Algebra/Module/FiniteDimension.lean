@@ -579,10 +579,12 @@ theorem Submodule.isClosed_of_finiteDimensional
 @[deprecated (since := "2026-10-29")]
 alias Submodule.closed_of_finiteDimensional := Submodule.isClosed_of_finiteDimensional
 
-/-- If a linearly independent family spans a dense subspace of a Hausdorff topological vector
+/--
+If a linearly independent family spans a dense subspace of a Hausdorff topological vector
 space, then the dimension of the space is the cardinality of the family.
 
-When the family is infinite, both sides are `0` due to the junk values. -/
+When the family is infinite, both sides are `0` due to the junk values.
+-/
 theorem LinearIndependent.finrank_eq_natCard_of_dense [T2Space E] {ι : Type*} {v : ι → E}
     (hv : LinearIndependent 𝕜 v) (hd : Dense (Submodule.span 𝕜 (Set.range v) : Set E)) :
     Module.finrank 𝕜 E = Nat.card ι := by

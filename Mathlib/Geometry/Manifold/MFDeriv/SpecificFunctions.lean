@@ -826,7 +826,8 @@ end disjointUnion
 
 section Arithmetic
 
-/-! #### Arithmetic
+/-!
+#### Arithmetic
 
 Note that in the `HasMFDerivAt` lemmas there is an abuse of the defeq between `E'` and
 `TangentSpace 𝓘(𝕜, E') (f z)` (similarly for `g',F',p',q'`). In general this defeq is not

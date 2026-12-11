@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-/-! # The groupoid of `C^n`, fiberwise-linear maps
+/-!
+# The groupoid of `C^n`, fiberwise-linear maps
 
 This file contains preliminaries for the definition of a `C^n` vector bundle: an associated
 `StructureGroupoid`, the groupoid of `contMDiffFiberwiseLinear` functions.

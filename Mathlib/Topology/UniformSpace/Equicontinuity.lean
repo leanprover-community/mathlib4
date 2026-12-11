@@ -763,7 +763,8 @@ theorem IsUniformInducing.uniformEquicontinuousOn_iff {F : ι → β → α} {S 
   simp only [uniformEquicontinuousOn_iff_uniformContinuousOn, this.uniformContinuousOn_iff]
   rfl
 
-/-- If a set of functions is equicontinuous at some `x₀` within a set `S`, the same is true for its
+/--
+If a set of functions is equicontinuous at some `x₀` within a set `S`, the same is true for its
 closure in _any_ topology for which evaluation at any `x ∈ S ∪ {x₀}` is continuous. Since
 this will be applied to `DFunLike` types, we state it for any topological space with a map
 to `X → α` satisfying the right continuity conditions. See also `Set.EquicontinuousWithinAt.closure`
@@ -772,7 +773,8 @@ for a more familiar (but weaker) statement.
 Note: This could _technically_ be called `EquicontinuousWithinAt.closure` without name clashes
 with `Set.EquicontinuousWithinAt.closure`, but we don't do it because, even with a `protected`
 marker, it would introduce ambiguities while working in namespace `Set` (e.g, in the proof of
-any theorem called `Set.something`). -/
+any theorem called `Set.something`).
+-/
 theorem EquicontinuousWithinAt.closure' {A : Set Y} {u : Y → X → α} {S : Set X} {x₀ : X}
     (hA : EquicontinuousWithinAt (u ∘ (↑) : A → X → α) S x₀) (hu₁ : Continuous (S.domRestrict ∘ u))
     (hu₂ : Continuous (eval x₀ ∘ u)) :
@@ -959,12 +961,14 @@ theorem Filter.Tendsto.uniformContinuous_of_uniformEquicontinuous {l : Filter ι
   rw [← uniformContinuousOn_univ, ← uniformEquicontinuousOn_univ, tendsto_pi_nhds] at *
   exact uniformContinuousOn_of_uniformEquicontinuousOn (fun x _ ↦ h₁ x) h₂
 
-/-- If `F : ι → X → α` is a family of functions equicontinuous at `x`,
+/--
+If `F : ι → X → α` is a family of functions equicontinuous at `x`,
 it tends to `f y` along a filter `l` for any `y ∈ s`,
 the limit function `f` tends to `z` along `𝓝[s] x`, and `x ∈ closure s`,
 then `(F · x)` tends to `z` along `l`.
 
-In some sense, this is a converse of `EquicontinuousAt.closure`. -/
+In some sense, this is a converse of `EquicontinuousAt.closure`.
+-/
 theorem EquicontinuousAt.tendsto_of_mem_closure {l : Filter ι} {F : ι → X → α} {f : X → α}
     {s : Set X} {x : X} {z : α} (hF : EquicontinuousAt F x) (hf : Tendsto f (𝓝[s] x) (𝓝 z))
     (hs : ∀ y ∈ s, Tendsto (F · y) l (𝓝 (f y))) (hx : x ∈ closure s) :

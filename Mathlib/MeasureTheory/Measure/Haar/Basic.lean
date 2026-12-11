@@ -607,37 +607,46 @@ private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerReg
      not_disjoint_iff.1 fun hd ↦ by simp [hd.symm.sdiff_eq_right, measure_smul] at hg
   simpa using div_mem_div (hKE hgxK) (hKE hxK)
 
-/-- **Steinhaus Theorem** for finite mass sets.
+/--
+**Steinhaus Theorem** for finite mass sets.
 
 In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
 sets, for any measurable set `E` of finite positive measure, the set `E / E` is a neighbourhood of
-`1`. -/
+`1`.
+-/
 @[to_additive
-/-- **Steinhaus Theorem** for finite mass sets.
+/--
+**Steinhaus Theorem** for finite mass sets.
 
 In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
 sets, for any measurable set `E` of finite positive measure, the set `E - E` is a neighbourhood of
-`0`. -/]
+`0`.
+-/]
 theorem div_mem_nhds_one_of_haar_pos_ne_top (μ : Measure G) [IsHaarMeasure μ]
     [LocallyCompactSpace G] [μ.InnerRegularCompactLTTop] (E : Set G) (hE : MeasurableSet E)
     (hEpos : 0 < μ E) (hEfin : μ E ≠ ∞) : E / E ∈ 𝓝 (1 : G) :=
   steinhaus_mul_aux μ E hE <| hE.exists_lt_isCompact_of_ne_top hEfin hEpos
 
-/-- **Steinhaus Theorem**.
+/--
+**Steinhaus Theorem**.
 
 In any locally compact group `G` with an inner regular Haar measure `μ`,
-for any measurable set `E` of positive measure, the set `E / E` is a neighbourhood of `1`. -/
+for any measurable set `E` of positive measure, the set `E / E` is a neighbourhood of `1`.
+-/
 @[to_additive
-/-- **Steinhaus Theorem**.
+/--
+**Steinhaus Theorem**.
 
 In any locally compact group `G` with an inner regular Haar measure `μ`,
-for any measurable set `E` of positive measure, the set `E - E` is a neighbourhood of `0`. -/]
+for any measurable set `E` of positive measure, the set `E - E` is a neighbourhood of `0`.
+-/]
 theorem div_mem_nhds_one_of_haar_pos (μ : Measure G) [IsHaarMeasure μ] [LocallyCompactSpace G]
     [InnerRegular μ] (E : Set G) (hE : MeasurableSet E) (hEpos : 0 < μ E) :
     E / E ∈ 𝓝 (1 : G) := steinhaus_mul_aux μ E hE <| hE.exists_lt_isCompact hEpos
 
 section SecondCountable_SigmaFinite
-/-! In this section, we investigate uniqueness of left-invariant measures without assuming that
+/-!
+In this section, we investigate uniqueness of left-invariant measures without assuming that
 the measure is finite on compact sets, but assuming σ-finiteness instead. We also rely on
 second-countability, to ensure that the group operations are measurable: in this case, one can
 bypass all topological arguments, and conclude using uniqueness of σ-finite left-invariant measures
