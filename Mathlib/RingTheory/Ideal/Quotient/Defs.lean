@@ -19,11 +19,11 @@ See `RingCon.Quotient` for quotients of (possibly non-commutative) semirings.
 
 ## Main definitions
 
-- `Ideal.instHasQuotient`: the quotient of a commutative ring `R` by an ideal `I : Ideal R`
-- `Ideal.Quotient.commRing`: the ring structure of the ideal quotient
-- `Ideal.Quotient.mk`: map an element of `R` to the quotient `R ⧸ I`
-- `Ideal.Quotient.lift`: turn a map `R → S` into a map `R ⧸ I → S`
-- `Ideal.quotEquivOfEq`: quotienting by equal ideals gives isomorphic rings
+* `Ideal.instHasQuotient`: the quotient of a commutative ring `R` by an ideal `I : Ideal R`
+* `Ideal.Quotient.commRing`: the ring structure of the ideal quotient
+* `Ideal.Quotient.mk`: map an element of `R` to the quotient `R ⧸ I`
+* `Ideal.Quotient.lift`: turn a map `R → S` into a map `R ⧸ I → S`
+* `Ideal.quotEquivOfEq`: quotienting by equal ideals gives isomorphic rings
 -/
 
 @[expose] public section
@@ -165,12 +165,14 @@ theorem lift_surjective_of_surjective {f : R →+* S} (H : ∀ a : R, a ∈ I �
 
 variable {S T U : Ideal R} [S.IsTwoSided] [T.IsTwoSided] [U.IsTwoSided]
 
-/-- The ring homomorphism from the quotient by a smaller ideal to the quotient by a larger ideal.
+/--
+The ring homomorphism from the quotient by a smaller ideal to the quotient by a larger ideal.
 
 This is the `Ideal.Quotient` version of `Quot.Factor`
 
 When the two ideals are of the form `I^m` and `I^n` and `n ≤ m`,
-please refer to the dedicated version `Ideal.Quotient.factorPow`. -/
+please refer to the dedicated version `Ideal.Quotient.factorPow`.
+-/
 def factor (H : S ≤ T) : R ⧸ S →+* R ⧸ T :=
   Ideal.Quotient.lift S (mk T) fun _ hx => eq_zero_iff_mem.2 (H hx)
 
@@ -207,7 +209,8 @@ end Quotient
 
 variable {I J} [I.IsTwoSided] [J.IsTwoSided]
 
-/-- Quotienting by equal ideals gives equivalent rings.
+/--
+Quotienting by equal ideals gives equivalent rings.
 
 See also `Submodule.quotEquivOfEq` and `Ideal.quotientEquivAlgOfEq`.
 -/

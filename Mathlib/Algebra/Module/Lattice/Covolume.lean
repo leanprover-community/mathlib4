@@ -124,7 +124,8 @@ theorem covolume_eq_det_inv {ι : Type*} [Fintype ι] (L : Submodule ℤ (ι →
   classical
   rw [covolume_eq_det L b, ← Pi.basisFun_det_apply, ← b.coe_extendOfIsFullLattice ℝ,
     ← Module.Basis.det_inv, ← abs_inv, Units.val_inv_eq_inv_val, IsUnit.unit_spec,
-    ← Module.Basis.det_basis, Module.Basis.equiv_basisFun, LinearEquiv.coe_det]
+    ← Module.Basis.det_basis, Module.Basis.equiv_piBasisFun, Module.Basis.reindex_refl,
+    LinearEquiv.coe_det]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Let `L₁` be a sublattice of `L₂`. Then the index of `L₁` inside `L₂` is equal to

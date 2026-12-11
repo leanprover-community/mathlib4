@@ -50,9 +50,9 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 
 * Maclane-Moerdijk [MM92]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
   are equivalent. There are also alternate definitions given:
-  - Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
+  * Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
     `isSheafFor_iff_yonedaSheafCondition`.
-  - Matching family for presieves with pullback: `pullbackCompatible_iff`.
+  * Matching family for presieves with pullback: `pullbackCompatible_iff`.
 
 ## Implementation
 
@@ -557,6 +557,7 @@ theorem isSheafFor_iff_yonedaSheafCondition {P : Cᵒᵖ ⥤ Type v₁} :
 /--
 If `P` is a sheaf for the sieve `S` on `X`, a natural transformation from `S` (viewed as a functor)
 to `P` can be (uniquely) extended to all of `yoneda.obj X`.
+
 ```
       f
    S  →  P
@@ -571,6 +572,7 @@ noncomputable def IsSheafFor.extend {P : Cᵒᵖ ⥤ Type v₁} (h : IsSheafFor 
 /--
 Show that the extension of `f : S.functor ⟶ P` to all of `yoneda.obj X` is in fact an extension,
 i.e. that the triangle below commutes, provided `P` is a sheaf for `S`
+
 ```
       f
    S  →  P
