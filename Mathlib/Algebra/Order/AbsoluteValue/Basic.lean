@@ -265,6 +265,22 @@ lemma eq_on_nat_iff_eq_on_int {f g : AbsoluteValue R S} :
 
 end OrderedCommRing
 
+section LinearOrderedSemiring
+
+variable [Ring R] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+
+instance : RingNormClass (AbsoluteValue R S) R S where
+  map_zero v := v.map_zero
+  map_neg_eq_map v r := by
+    simp only [← sq_eq_sq₀ (v.nonneg (-r)) (v.nonneg r), sq, ← map_mul, neg_mul_neg]
+  map_mul_le_mul v a b := (v.map_mul a b).le
+  eq_zero_of_map_eq_zero f := f.eq_zero.mp
+
+instance [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+  map_one v :=v.map_one_of_isLeftRegular (strictMono_mul_left_of_pos (v.pos one_ne_zero)).injective
+
+end LinearOrderedSemiring
+
 section LinearOrderedRing
 
 variable {S : Type*} [Ring S] [LinearOrder S] [IsStrictOrderedRing S]

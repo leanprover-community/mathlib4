@@ -104,15 +104,7 @@ lemma IsNonarchimedean.apply_le_one_of_isIntegral {A B S : Type*} [CommRing A] [
     {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
   rcases subsingleton_or_nontrivial B with hB | hB
   · simp [Subsingleton.elim x 0]
-  let : RingSeminormClass (AbsoluteValue B S) B S := { AbsoluteValue.subadditiveHomClass with
-    map_zero v := v.map_zero
-    map_neg_eq_map v b := by
-      simp only [← sq_eq_sq₀ (v.nonneg (-b)) (v.nonneg b), sq, ← map_mul, neg_mul_neg]
-    map_mul_le_mul v a b := (v.map_mul a b).le }
-  let : MonoidHomClass (AbsoluteValue B S) B S := { AbsoluteValue.mulHomClass with
-    map_one v :=
-      v.map_one_of_isLeftRegular (strictMono_mul_left_of_pos (v.pos one_ne_zero)).injective }
-  exact hf.apply_le_one_of_isIntegral_of_isPowMul (IsPowMul.ofHom f) hR hx
+  · exact hf.apply_le_one_of_isIntegral_of_isPowMul (IsPowMul.ofHom f) hR hx
 
 end IsNonarchimedean
 
