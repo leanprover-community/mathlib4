@@ -5,14 +5,14 @@ Authors: Michael Stoll, David Loeffler, Terence Tao, Haruto Chan
 -/
 module
 
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-
-public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
