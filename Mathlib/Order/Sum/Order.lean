@@ -736,16 +736,16 @@ theorem sumLexDualAntidistrib_symm_inr :
 def sumEmpty [IsEmpty β] : α ⊕ β ≃o α :=
   ⟨Equiv.sumEmpty α β, by simp⟩
 
-/-- `Equiv.emptySum` as an `OrderIso` . -/
+/-- `Equiv.emptySum` as an `OrderIso`. -/
 def emptySum [IsEmpty β] : β ⊕ α ≃o α :=
   ⟨Equiv.emptySum β α, by simp⟩
 
 @[simp]
-lemma sumEmpty_apply_inl [IsEmpty β] (x : α) : sumEmpty (β := β) (toLex <| .inl x) = x :=
+lemma sumEmpty_apply_inl [IsEmpty β] (x : α) : sumEmpty (β := β) (.inl x) = x :=
   rfl
 
 @[simp]
-lemma emptySum_apply_inr [IsEmpty β] (x : α) : emptySum (β := β) (toLex <| .inr x) = x :=
+lemma emptySum_apply_inr [IsEmpty β] (x : α) : emptySum (β := β) (.inr x) = x :=
   rfl
 
 /-- `Equiv.sumEmpty` as an `OrderIso` with the lexicographic sum. -/
@@ -794,12 +794,12 @@ theorem insertAbove_symm_apply_inr (ha : ∀ b ∈ s, b < a) (b : PUnit.{u + 1})
 
 @[simp]
 theorem insertAbove_apply_left (ha : ∀ b ∈ s, b < a) :
-    Set.insertAbove ha ⟨a, Or.inl rfl⟩ = Sum.inr PUnit.unit :=
+    Set.insertAbove ha ⟨a, Or.inl rfl⟩ = toLex (Sum.inr PUnit.unit) :=
   (Set.insertAbove ha).eq_symm_apply.1 rfl
 
 @[simp]
 theorem insertAbove_apply_right (ha : ∀ b ∈ s, b < a) (b : s) :
-    Set.insertAbove ha ⟨b, Or.inr b.property⟩ = Sum.inl b :=
+    Set.insertAbove ha ⟨b, Or.inr b.property⟩ = toLex (Sum.inl b) :=
   (Set.insertAbove ha).eq_symm_apply.1 rfl
 
 /-- An order isomorphism between `insert a s` and `PUnit ⊕ₗ s`, where
@@ -819,22 +819,22 @@ protected def insertBelow (ha : ∀ b ∈ s, a < b) : (insert a s :) ≃o PUnit 
 
 @[simp]
 theorem insertBelow_symm_apply_inr (ha : ∀ b ∈ s, a < b) (b : s) :
-    (Set.insertBelow ha).symm (Sum.inr b) = ⟨b, .inr b.property⟩ :=
+    (Set.insertBelow ha).symm (toLex (Sum.inr b)) = ⟨b, .inr b.property⟩ :=
   rfl
 
 @[simp]
 theorem insertBelow_symm_apply_inl (ha : ∀ b ∈ s, a < b) (b : PUnit.{u + 1}) :
-    (Set.insertBelow ha).symm (Sum.inl b) = ⟨a, Or.inl rfl⟩ :=
+    (Set.insertBelow ha).symm (toLex (Sum.inl b)) = ⟨a, Or.inl rfl⟩ :=
   rfl
 
 @[simp]
 theorem insertBelow_apply_left (ha : ∀ b ∈ s, a < b) :
-    Set.insertBelow ha ⟨a, Or.inl rfl⟩ = Sum.inl PUnit.unit :=
+    Set.insertBelow ha ⟨a, Or.inl rfl⟩ = toLex (Sum.inl PUnit.unit) :=
   (Set.insertBelow ha).eq_symm_apply.1 rfl
 
 @[simp]
 theorem insertBelow_apply_right (ha : ∀ b ∈ s, a < b) (b : s) :
-    Set.insertBelow ha ⟨b, Or.inr b.property⟩ = Sum.inr b :=
+    Set.insertBelow ha ⟨b, Or.inr b.property⟩ = toLex (Sum.inr b) :=
   (Set.insertBelow ha).eq_symm_apply.1 rfl
 
 end Set
