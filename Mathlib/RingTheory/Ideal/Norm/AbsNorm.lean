@@ -344,10 +344,8 @@ theorem absNorm_dvd_absNorm_of_liesOver {A : Type*} [CommRing A] [IsDedekindDoma
     absNorm p ∣ absNorm P := by
   obtain rfl | hP := eq_or_ne P ⊥
   · simp
-  rw [P.over_def p, absNorm_of_ne_bot hP, absNorm_apply, Submodule.cardQuot_apply,
-    Submodule.cardQuot_apply]
-  exact AddSubgroup.card_dvd_of_injective (quotientMap P (algebraMap A S) le_rfl)
-    quotientMap_injective
+  rw [P.over_def p, absNorm_of_ne_bot hP, absNorm_apply, cardQuot_apply, cardQuot_apply]
+  exact AddSubgroup.card_dvd_of_injective _ quotientMap_injective
 
 theorem irreducible_of_irreducible_absNorm {I : Ideal S} (hI : Irreducible (Ideal.absNorm I)) :
     Irreducible I :=
