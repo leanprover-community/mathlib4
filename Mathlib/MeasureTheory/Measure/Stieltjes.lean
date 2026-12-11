@@ -215,6 +215,14 @@ instance : IsSMulApply S (StieltjesFunction R) where
 
 end SMul
 
+instance : SMul ℕ+ (StieltjesFunction R) where
+  smul c f := {
+    toFun := fun x ↦ c • f x
+    mono' := fun _ _ h ↦ psmul_le_psmul_right (f.mono h) c
+    right_continuous' := fun x ↦ (f.right_continuous x).const_smul c }
+
+instance : IsSMulApply ℕ+ (StieltjesFunction R) where
+
 instance : AddCommMonoid (StieltjesFunction R) := fast_instance% FunLike.addCommMonoid
 
 section Module

@@ -137,7 +137,7 @@ instance instInv : Inv (G ≃+c[a, a] G) := ⟨.symm⟩
 instance instDiv : Div (G ≃+c[a, a] G) := ⟨fun f g ↦ f * g⁻¹⟩
 
 instance instPowPNat : Pow (G ≃+c[a, a] G) ℕ+ where
-  pow e n := ⟨e^n, (e.toAddConstMap^n).map_add_const'⟩
+  pow e n := ⟨e ^ n, (e.toAddConstMap ^ (n : ℕ)).map_add_const'⟩
 
 instance instPowNat : Pow (G ≃+c[a, a] G) ℕ where
   pow e n := ⟨e^n, (e.toAddConstMap^n).map_add_const'⟩

@@ -303,7 +303,7 @@ protected lemma coe_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousCon
     (m : M) (f : C(X, R)₀) : ⇑(m • f) = m • f := rfl
 
 instance instPPow [SemigroupWithZero R] [ContinuousMul R] : Pow C(X, R)₀ ℕ+ where
-  pow f n := ⟨f ^ n, by simp⟩
+  pow f n := ⟨f.toContinuousMap ^ n, by simp⟩
 
 instance [SemigroupWithZero R] [ContinuousMul R] : IsPowApply ℕ+ C(X, R)₀ where
 

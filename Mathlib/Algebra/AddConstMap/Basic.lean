@@ -440,9 +440,6 @@ theorem coe_one : ⇑(1 : G →+c[a, a] G) = id := rfl
 @[deprecated FunLike.coe_pow_eq_iterate +typeChanged (since := "2026-10-27")]
 theorem coe_pow (f : G →+c[a, a] G) (n : ℕ) : ⇑(f ^ n) = f^[n] := rfl
 
-theorem ppow_apply (f : G →+c[a, a] G) (n : ℕ+) (x : G) : (f ^ n) x = f^[n] x := by
-  rw [← npow_val_eq_ppow, pow_apply_eq_iterate]
-
 @[deprecated pow_apply_eq_iterate +typeChanged (since := "2026-10-27")]
 protected theorem pow_apply (f : G →+c[a, a] G) (n : ℕ) (x : G) : (f ^ n) x = f^[n] x := rfl
 

@@ -222,7 +222,7 @@ theorem mul_apply [MulZeroClass β] [ContinuousMul β] (f g : C_c(α, β)) : (f 
   rfl
 
 instance [SemigroupWithZero β] [ContinuousMul β] : Pow C_c(α, β) ℕ+ :=
-  ⟨fun f n => ⟨f ^ n, HasCompactSupport.ppow f.2 n⟩⟩
+  ⟨fun f n ↦ ⟨f.toContinuousMap ^ n, HasCompactSupport.ppow f.hasCompactSupport' n⟩⟩
 
 @[simp]
 theorem coe_ppow [SemigroupWithZero β] [ContinuousMul β] (f : C_c(α, β)) (n : ℕ+) :

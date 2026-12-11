@@ -490,7 +490,7 @@ theorem val_sub (y1 y2 : HomogeneousLocalization 𝒜 x) : (y1 - y2).val = y1.va
 
 @[simp]
 theorem val_ppow (y : HomogeneousLocalization 𝒜 x) (n : ℕ+) : (y ^ n).val = y.val ^ n := by
-  induction y using Quotient.ind'
+  induction y using Quotient.ind
   rw [← mk_ppow, val_mk, val_mk, Localization.mk_ppow]
   simp only [num_ppow, den_ppow]
   rfl
