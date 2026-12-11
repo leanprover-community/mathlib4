@@ -66,7 +66,8 @@ def addRangeLines (fileMap : FileMap) (range : Syntax.Range)
     lines := lines.insert line
   return lines
 
-/-- Collect the lines containing original code tokens in `stx`.
+/--
+Collect the lines containing original code tokens in `stx`.
 
 Leading and trailing whitespace and comments are outside the token ranges. Multiline tokens,
 including string literals, contribute all their lines as code.

@@ -348,8 +348,7 @@ section Semiring
 
 variable [Semiring R] [NoZeroDivisors R]
 
-/--
-The degree of a product of polynomials is equal to
+/-- The degree of a product of polynomials is equal to
 the sum of the degrees, where the degree of the zero polynomial is ⊥.
 `[Nontrivial R]` is needed, otherwise for `l = []` we have `⊥` in the LHS and `0` in the RHS.
 -/
@@ -384,15 +383,13 @@ theorem natDegree_multiset_prod (h : (0 : R[X]) ∉ t) :
   rintro ⟨_, h, rfl⟩
   contradiction
 
-/--
-The degree of a product of polynomials is equal to
+/-- The degree of a product of polynomials is equal to
 the sum of the degrees, where the degree of the zero polynomial is ⊥.
 -/
 theorem degree_multiset_prod [Nontrivial R] : t.prod.degree = (t.map fun f => degree f).sum :=
   map_multiset_prod (@degreeMonoidHom R _ _ _) _
 
-/--
-The degree of a product of polynomials is equal to
+/-- The degree of a product of polynomials is equal to
 the sum of the degrees, where the degree of the zero polynomial is ⊥.
 -/
 theorem degree_prod [Nontrivial R] : (∏ i ∈ s, f i).degree = ∑ i ∈ s, (f i).degree :=

@@ -130,13 +130,15 @@ both directions. Along the way, we prove useful bounds on the difference `‖f m
 
 namespace MultilinearMap
 
-/-- If `f` is a continuous multilinear map on `E`
+/--
+If `f` is a continuous multilinear map on `E`
 and `m` is an element of `∀ i, E i` such that one of the `m i` has norm `0`,
 then `f m` has norm `0`.
 
 Note that we cannot drop the continuity assumption because `f (m : Unit → E) = f (m ())`,
 where the domain has zero norm and the codomain has a nonzero norm
-does not satisfy this condition. -/
+does not satisfy this condition.
+-/
 lemma norm_map_coord_zero (f : (Π i, E i) →ₘₛₗ[σ] G) (hf : Continuous f)
     {m : ∀ i, E i} {i : ι} (hi : ‖m i‖ = 0) : ‖f m‖ = 0 := by
   classical
@@ -147,7 +149,8 @@ lemma norm_map_coord_zero (f : (Π i, E i) →ₘₛₗ[σ] G) (hf : Continuous 
 
 variable [Fintype ι]
 
-/-- If a multilinear map in finitely many variables on seminormed spaces
+/--
+If a multilinear map in finitely many variables on seminormed spaces
 sends vectors with a component of norm zero to vectors of norm zero
 and satisfies the inequality `‖f m‖ ≤ C * ∏ i, ‖m i‖` on a shell `ε i / ‖c i‖ < ‖m i‖ < ε i`
 for some positive numbers `ε i` and elements `c i : 𝕜`, `1 < ‖c i‖`,
@@ -155,7 +158,8 @@ then it satisfies this inequality for all `m`.
 
 The first assumption is automatically satisfied on normed spaces, see `bound_of_shell` below.
 For seminormed spaces, it follows from continuity of `f`, see next lemma,
-see `bound_of_shell_of_continuous` below. -/
+see `bound_of_shell_of_continuous` below.
+-/
 theorem bound_of_shell_of_norm_map_coord_zero (f : (Π i, E i) →ₘₗ[𝕜] G)
     (hf₀ : ∀ {m i}, ‖m i‖ = 0 → ‖f m‖ = 0)
     {ε : ι → ℝ} {C : ℝ} (hε : ∀ i, 0 < ε i) {c : ι → 𝕜} (hc : ∀ i, 1 < ‖c i‖)
@@ -199,14 +203,16 @@ theorem exists_bound_of_continuous (f : (Π i, E i) →ₘₗ[𝕜] G) (hf : Con
   gcongr
   apply hcm
 
-/-- If a multilinear map `f` satisfies a boundedness property around `0`,
+/--
+If a multilinear map `f` satisfies a boundedness property around `0`,
 one can deduce a bound on `f m₁ - f m₂` using the multilinearity.
 Here, we give a precise but hard to use version.
 See `norm_image_sub_le_of_bound` for a less precise but more usable version.
 The bound reads
 `‖f m - f m'‖ ≤
   C * ‖m 1 - m' 1‖ * max ‖m 2‖ ‖m' 2‖ * max ‖m 3‖ ‖m' 3‖ * ... * max ‖m n‖ ‖m' n‖ + ...`,
-where the other terms in the sum are the same products where `1` is replaced by any `i`. -/
+where the other terms in the sum are the same products where `1` is replaced by any `i`.
+-/
 theorem norm_image_sub_le_of_bound' [DecidableEq ι] (f : (Π i, E i) →ₘₛₗ[σ] G) {C : ℝ} (hC : 0 ≤ C)
     (H : ∀ m, ‖f m‖ ≤ C * ∏ i, ‖m i‖) (m₁ m₂ : ∀ i, E i) :
     ‖f m₁ - f m₂‖ ≤ C * ∑ i, ∏ j, if j = i then ‖m₁ i - m₂ i‖ else max ‖m₁ j‖ ‖m₂ j‖ := by
@@ -443,12 +449,14 @@ theorem opNorm_smul_le (c : 𝕜') (f : ContinuousMultilinearMap 𝕜 E G) : ‖
     grw [smul_apply, norm_smul_le, mul_assoc, le_opNorm]
 
 variable (𝕜 E G) in
-/-- Operator seminorm on the space of continuous multilinear maps, as `Seminorm`.
+/--
+Operator seminorm on the space of continuous multilinear maps, as `Seminorm`.
 
 We use this seminorm
 to define a `SeminormedAddCommGroup` structure on `ContinuousMultilinearMap 𝕜 E G`,
 but we have to override the projection `UniformSpace`
-so that it is definitionally equal to the one coming from the topologies on `E` and `G`. -/
+so that it is definitionally equal to the one coming from the topologies on `E` and `G`.
+-/
 protected def seminorm : Seminorm 𝕜 (ContinuousMultilinearMap 𝕜 E G) :=
   .ofSMulLE norm opNorm_zero opNorm_add_le fun c f ↦ f.opNorm_smul_le c
 
@@ -662,11 +670,13 @@ def restrictScalarsₗᵢ : ContinuousMultilinearMap 𝕜 E G →ₗᵢ[𝕜'] C
 
 end RestrictScalars
 
-/-- The difference `f m₁ - f m₂` is controlled in terms of `‖f‖` and `‖m₁ - m₂‖`, precise version.
+/--
+The difference `f m₁ - f m₂` is controlled in terms of `‖f‖` and `‖m₁ - m₂‖`, precise version.
 For a less precise but more usable version, see `norm_image_sub_le`. The bound reads
 `‖f m - f m'‖ ≤
   ‖f‖ * ‖m 1 - m' 1‖ * max ‖m 2‖ ‖m' 2‖ * max ‖m 3‖ ‖m' 3‖ * ... * max ‖m n‖ ‖m' n‖ + ...`,
-where the other terms in the sum are the same products where `1` is replaced by any `i`. -/
+where the other terms in the sum are the same products where `1` is replaced by any `i`.
+-/
 theorem norm_image_sub_le' [DecidableEq ι] (f : ContinuousMultilinearMap 𝕜 E G) (m₁ m₂ : ∀ i, E i) :
     ‖f m₁ - f m₂‖ ≤ ‖f‖ * ∑ i, ∏ j, if j = i then ‖m₁ i - m₂ i‖ else max ‖m₁ j‖ ‖m₂ j‖ :=
   f.toMultilinearMap.norm_image_sub_le_of_bound' (norm_nonneg _) f.le_opNorm _ _
@@ -855,14 +865,16 @@ open ContinuousMultilinearMap
 
 namespace MultilinearMap
 
-/-- Given a map `f : G →ₗ[𝕜] (Π i, E i) →ₘₗ[𝕜] G'` and an estimate
+/--
+Given a map `f : G →ₗ[𝕜] (Π i, E i) →ₘₗ[𝕜] G'` and an estimate
 `H : ∀ x m, ‖f x m‖ ≤ C * ‖x‖ * ∏ i, ‖m i‖`, construct a continuous linear
 map from `G` to `ContinuousMultilinearMap 𝕜 E G'`.
 
 In order to lift, e.g., a map `f : ((Π i, E i) →ₘₗ[𝕜] G) →ₗ[𝕜] (Π i, E' i) →ₘₗ[𝕜] G'`
 to a map `(ContinuousMultilinearMap 𝕜 E G) →L[𝕜] ContinuousMultilinearMap 𝕜 E' G'`,
 one can apply this construction to `f.comp ContinuousMultilinearMap.toMultilinearMapLinear`
-which is a linear map from `ContinuousMultilinearMap 𝕜 E G` to `(Π i, E' i) →ₘₗ[𝕜] G'`. -/
+which is a linear map from `ContinuousMultilinearMap 𝕜 E G` to `(Π i, E' i) →ₘₗ[𝕜] G'`.
+-/
 def mkContinuousLinear (f : G →ₗ[𝕜] (Π i, E i) →ₘₗ[𝕜] G') (C : ℝ)
     (H : ∀ x m, ‖f x m‖ ≤ C * ‖x‖ * ∏ i, ‖m i‖) : G →L[𝕜] ContinuousMultilinearMap 𝕜 E G' :=
   LinearMap.mkContinuous
@@ -1067,13 +1079,15 @@ theorem norm_compContinuousLinearMapL_le (f : ∀ i, E i →L[𝕜] E₁ i) :
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun g ↦
     norm_compContinuousLinearMap_le _ _ |>.trans_eq <| mul_comm _ _
 
-/-- `ContinuousMultilinearMap.compContinuousLinearMap` as a bundled continuous linear map.
+/--
+`ContinuousMultilinearMap.compContinuousLinearMap` as a bundled continuous linear map.
 This implementation fixes `g : ContinuousMultilinearMap 𝕜 E₁ G`.
 
 Actually, the map is linear in `g`,
 see `ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`.
 
-For a version fixing `f` and varying `g`, see `compContinuousLinearMapL`. -/
+For a version fixing `f` and varying `g`, see `compContinuousLinearMapL`.
+-/
 def compContinuousLinearMapLRight (g : ContinuousMultilinearMap 𝕜 E₁ G) :
     ContinuousMultilinearMap 𝕜 (fun i ↦ E i →L[𝕜] E₁ i) (ContinuousMultilinearMap 𝕜 E G) :=
   MultilinearMap.mkContinuous
@@ -1207,7 +1221,8 @@ lemma norm_iteratedFDerivComponent_le {α : Type*} [Fintype α]
   _ = ‖f‖ * ‖x‖ ^ (Fintype.card ι - Fintype.card α) := by simp [Fintype.card_congr e]
 
 open scoped Classical in
-/-- The `k`-th iterated derivative of a continuous multilinear map `f` at the point `x`. It is a
+/--
+The `k`-th iterated derivative of a continuous multilinear map `f` at the point `x`. It is a
 continuous multilinear map of `k` vectors `v₁, ..., vₖ` (with the same type as `x`), mapping them
 to `∑ f (x₁, (v_{i₁})₂, x₃, ...)`, where at each index `j` one uses either `xⱼ` or one
 of the `(vᵢ)ⱼ`, and each `vᵢ` has to be used exactly once.

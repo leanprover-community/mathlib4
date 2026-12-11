@@ -307,8 +307,7 @@ meta def add (iR : Q(Semiring $R)) : qNF R M → qNF R M → qNF R M
     else
       ((a₂, x₂), k₂) :: add iR (((a₁, x₁), k₁) :: t₁) t₂
 
-/--
-Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
+/-- Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
 and a natural number), recursively construct a proof that in the `$R`-module `$M`, the sum of the
 "linear combinations" represented by `l₁` and `l₂` is the linear combination represented by
 `Module.qNF.add iR l₁ l₁`. -/
@@ -354,8 +353,7 @@ def sub (iR : Q(Ring $R)) : qNF R M → qNF R M → qNF R M
     else
       ((q(-$a₂), x₂), k₂) :: sub iR (((a₁, x₁), k₁) :: t₁) t₂
 
-/--
-Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
+/-- Given two terms `l₁`, `l₂` of type `qNF R M`, i.e. lists of `(Q($R) × Q($M)) × ℕ`s (two `Expr`s
 and a natural number), recursively construct a proof that in the `$R`-module `$M`, the difference
 of the "linear combinations" represented by `l₁` and `l₂` is the linear combination represented by
 `Module.qNF.sub iR l₁ l₁`. -/
@@ -631,8 +629,7 @@ def postprocess (mvarId : MVarId) : MetaM MVarId := do
     throwError "internal error in match_scalars tactic: postprocessing should not close goals"
   return r
 
-/--
-Given a goal which is an equality in a type `M` (with `M` an `AddCommMonoid`), parse the LHS and
+/-- Given a goal which is an equality in a type `M` (with `M` an `AddCommMonoid`), parse the LHS and
 RHS of the goal as linear combinations of `M`-atoms over some semiring `R`, and reduce the goal to
 the respective equalities of the `R`-coefficients of each atom. -/
 def matchScalars (g : MVarId) : MetaM (List MVarId) := do

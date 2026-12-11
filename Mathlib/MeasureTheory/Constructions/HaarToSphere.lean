@@ -212,8 +212,7 @@ theorem toSphereBallBound_pos (n : ℕ) (ε : ℝ) : 0 < toSphereBallBound n ε 
     positivity
   · positivity
 
-/--
-A ball of radius `ε` on the unit sphere in a real normed space
+/-- A ball of radius `ε` on the unit sphere in a real normed space
 has measure at least `toSphereBallBound n ε * μ (ball 0 1)`,
 where `n` is the dimension of the space,
 `toSphereBallBound n ε` is a lower estimate that depends only on the dimension and `ε`,

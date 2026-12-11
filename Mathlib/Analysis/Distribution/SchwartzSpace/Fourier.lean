@@ -285,7 +285,8 @@ theorem integral_sesq_fourier_fourier (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E �
 Plancherel's theorem for Schwartz functions.
 
 Version for the inverse Fourier transform, where the inner product is replaced by a general
-sesquilinear form `M`. -/
+sesquilinear form `M`.
+-/
 theorem integral_sesq_fourierInv_fourierInv (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕⁻ f ξ) (𝓕⁻ g ξ) = ∫ x, M (f x) (g x) := by
   simpa using (integral_sesq_fourier_eq (𝓕⁻ f) g M).symm
@@ -362,9 +363,11 @@ theorem inner_fourier_toL2_eq (f g : 𝓢(V, H)) :
     ‖(𝓕 f).toLp 2‖ = ‖f.toLp 2‖ := by
   simp_rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), inner_fourier_toL2_eq]
 
-/-- Plancherel's theorem for Schwartz functions.
+/--
+Plancherel's theorem for Schwartz functions.
 
-Version for the inverse Fourier transform. -/
+Version for the inverse Fourier transform.
+-/
 @[simp] theorem integral_inner_fourierInv_fourierInv (f g : 𝓢(V, H)) :
     ∫ ξ, ⟪𝓕⁻ f ξ, 𝓕⁻ g ξ⟫ = ∫ x, ⟪f x, g x⟫ :=
   integral_sesq_fourierInv_fourierInv f g (innerSL ℂ)

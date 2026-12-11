@@ -49,7 +49,8 @@ section Nonarchimedean
 ### The non-archimedean case
 
 Every nontrivial non-archimedean absolute value on `K` is equivalent to a `v`-adic absolute value
-for some `v : HeightOneSpectrum (𝓞 K)`. -/
+for some `v : HeightOneSpectrum (𝓞 K)`.
+-/
 
 open Finset Polynomial in
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a

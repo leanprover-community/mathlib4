@@ -292,10 +292,8 @@ protected def Frequently (p : α → Prop) (f : Filter α) : Prop :=
 @[inherit_doc Filter.Frequently]
 notation3 "∃ᶠ "(...)" in "f", "r:(scoped p => Filter.Frequently p f) => r
 
-/--
-Two functions `f` and `g` are _eventually equal_ along a filter `l` if the set of `x` such that
-`f x = g x` belongs to `l`.
--/
+/-- Two functions `f` and `g` are _eventually equal_ along a filter `l` if the set of `x` such that
+`f x = g x` belongs to `l`. -/
 def EventuallyEq (l : Filter α) (f g : α → β) : Prop :=
   ∀ᶠ x in l, f x = g x
 
@@ -304,17 +302,13 @@ def EventuallyEq (l : Filter α) (f g : α → β) : Prop :=
 def EventuallyLE [LE β] (l : Filter α) (f g : α → β) : Prop :=
   ∀ᶠ x in l, f x ≤ g x
 
-/--
-Two sets `s` and `t` are _eventually equal_ along a filter `l` if the set of `x` such that
-`x ∈ s ↔ x ∈ t` belongs to `l`.
--/
+/-- Two sets `s` and `t` are _eventually equal_ along a filter `l` if the set of `x` such that
+`x ∈ s ↔ x ∈ t` belongs to `l`. -/
 def EventuallyEqSet (l : Filter α) (s t : Set α) : Prop :=
   ∀ᶠ x in l, x ∈ s ↔ x ∈ t
 
-/--
-A set `s` is _eventually contained_ in a set `t` along a filter `l` if the set of `x` such that
-`x ∈ s → x ∈ t` belongs to `l`.
--/
+/-- A set `s` is _eventually contained_ in a set `t` along a filter `l` if the set of `x` such that
+`x ∈ s → x ∈ t` belongs to `l`. -/
 def EventuallySubset (l : Filter α) (s t : Set α) : Prop :=
   ∀ᶠ x in l, x ∈ s → x ∈ t
 

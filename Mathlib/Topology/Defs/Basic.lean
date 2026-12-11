@@ -154,17 +154,13 @@ structure Continuous (f : X → Y) : Prop where
   instead. -/
   isOpen_preimage : ∀ s, IsOpen s → IsOpen (f ⁻¹' s)
 
-/--
-A map `f : X → Y` is said to be an _open map_,
-if the image of any open `U : Set X` is open in `Y`.
--/
+/-- A map `f : X → Y` is said to be an _open map_,
+if the image of any open `U : Set X` is open in `Y`. -/
 @[wikidata Q56653513]
 def IsOpenMap (f : X → Y) : Prop := ∀ U : Set X, IsOpen U → IsOpen (f '' U)
 
-/--
-A map `f : X → Y` is said to be a _closed map_,
-if the image of any closed `U : Set X` is closed in `Y`.
--/
+/-- A map `f : X → Y` is said to be a _closed map_,
+if the image of any closed `U : Set X` is closed in `Y`. -/
 @[wikidata Q3754530]
 def IsClosedMap (f : X → Y) : Prop := ∀ U : Set X, IsClosed U → IsClosed (f '' U)
 

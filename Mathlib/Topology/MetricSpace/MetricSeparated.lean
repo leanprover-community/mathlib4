@@ -93,10 +93,8 @@ In this section we define the predicate `Metric.AreSeparated`. We say that two s
 This notion is useful, e.g., to define metric outer measures.
 -/
 
-/--
-Two sets in an (extended) metric space are called _metric separated_ if the (extended) distance
-between `x ∈ s` and `y ∈ t` is bounded from below by a positive constant.
--/
+/-- Two sets in an (extended) metric space are called _metric separated_ if the (extended) distance
+between `x ∈ s` and `y ∈ t` is bounded from below by a positive constant. -/
 def AreSeparated (s t : Set X) := ∃ r, r ≠ 0 ∧ ∀ x ∈ s, ∀ y ∈ t, r ≤ edist x y
 
 namespace AreSeparated

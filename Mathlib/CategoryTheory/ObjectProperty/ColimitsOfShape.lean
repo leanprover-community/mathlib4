@@ -55,10 +55,8 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/--
-The property of objects that are _equal_ to `colimit F` for some
-functor `F : J ⥤ C` where all `F.obj j` satisfy `P`.
--/
+/-- The property of objects that are _equal_ to `colimit F` for some
+functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictColimitsOfShape : ObjectProperty C
   | colimit (F : J ⥤ C) [HasColimit F] (hF : ∀ j, P (F.obj j)) :
     strictColimitsOfShape (colimit F)

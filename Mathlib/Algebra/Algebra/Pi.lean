@@ -145,7 +145,8 @@ variable [Π i, NonUnitalNonAssocSemiring (A₁ i)] [Π i, NonUnitalNonAssocSemi
   [Π i, NonUnitalNonAssocSemiring (A₃ i)]
 variable [Π i, SMul R (A₁ i)] [Π i, SMul R (A₂ i)] [Π i, SMul R (A₃ i)]
 
-/-- A family of algebra equivalences `Π i, (A₁ i ≃ₐ A₂ i)` generates a
+/--
+A family of algebra equivalences `Π i, (A₁ i ≃ₐ A₂ i)` generates a
 multiplicative equivalence between `Π i, A₁ i` and `Π i, A₂ i`.
 
 This is the `AlgEquiv` version of `Equiv.piCongrRight`, and the dependent version of

@@ -294,8 +294,7 @@ def Stained.toFMVarId (mv : MVarId) (lctx: LocalContext) : Stained → Array (FV
   | goal     => #[(default, mv)]
   | wildcard => (lctx.getFVarIds.push default).map (·, mv)
 
-/--
-`SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
+/-- `SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
 because we do not want the linter to spend time on them.
 The nodes that they contain will be visited by the linter anyway.
 The nodes that _follow_ them, though, will _not_ be visited by the linter.

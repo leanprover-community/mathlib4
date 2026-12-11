@@ -133,10 +133,8 @@ theorem continuous_of_continuous_eval {g : α → E →SLₚₜ[σ] F}
   simp [(PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous_iff, continuous_pi_iff, h]
 
 variable (G) in
-/--
-Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
-convergence topology.
--/
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
+convergence topology. -/
 @[simps! apply]
 def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ[τ] G) →L[𝕜₃] E →SLₚₜ[ρ] G where
   toFun f := f.comp L
@@ -144,10 +142,8 @@ def precomp [ContinuousConstSMul 𝕜₃ G] (L : E →SL[σ] F) : (F →SLₚₜ
     {(S : Set F) | Finite S} L (fun S hS ↦ letI : Finite S := hS; Finite.Set.finite_image _ _)
 
 variable (E) in
-/--
-Post-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
-convergence topology.
--/
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the pointwise
+convergence topology. -/
 @[simps! apply]
 def postcomp [ContinuousConstSMul 𝕜₂ F] [ContinuousConstSMul 𝕜₃ G] (L : F →SL[τ] G) :
     (E →SLₚₜ[σ] F) →SL[τ] E →SLₚₜ[ρ] G where

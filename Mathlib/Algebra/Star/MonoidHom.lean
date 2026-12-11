@@ -166,10 +166,8 @@ end StarMonoidHom
 
 /-! ### Star monoid equivalences -/
 
-/--
-A _star monoid equivalence_ is an equivalence preserving multiplication and the star
-operation.
--/
+/-- A _star monoid equivalence_ is an equivalence preserving multiplication and the star
+operation. -/
 structure StarMulEquiv (A B : Type*) [Mul A] [Mul B] [Star A] [Star B]
     extends A ≃* B where
   /-- By definition, a star monoid equivalence preserves the `star` operation. -/

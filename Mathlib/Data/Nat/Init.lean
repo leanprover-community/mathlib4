@@ -326,8 +326,7 @@ lemma decreasingInduction_succ_left {motive : (m : ℕ) → m ≤ n → Sort*} (
 /-- Given `motive : ℕ → ℕ → Sort*`, if for all `m n : ℕ` we can extend `motive` from the rectangle
 strictly below `(m, n)` to `motive m n`, then we have `motive n m` for all `n m : ℕ`.
 Note that for non-`Prop` output it is preferable to use the equation compiler directly if possible,
-since this produces equation lemmas.
--/
+since this produces equation lemmas. -/
 @[elab_as_elim]
 def strongSubRecursion {motive : ℕ → ℕ → Sort*}
     (ind : ∀ m n, (∀ x y, x < m → y < n → motive x y) → motive m n) :

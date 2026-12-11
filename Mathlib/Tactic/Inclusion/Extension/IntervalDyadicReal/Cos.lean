@@ -88,7 +88,8 @@ theorem cosDoubling_mem {x : ℝ} {I : Interval Dyadic} {k : ℕ} (hx : Real.cos
       ring
     exact ih (h ▸ roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec)
 
-/-- The cosine of an interval `I`. As a shortcut, this is `[-1, 1]` when `I.abs` is wider than
+/--
+The cosine of an interval `I`. As a shortcut, this is `[-1, 1]` when `I.abs` is wider than
 `7 > 2π` (so that no enclosure of `π` is needed); this is only an optimisation. Otherwise,
 `cos I` is computed by halving `I.abs = [a, b]` `k` times to a small enough interval so that `cos`
 is antitone on it.

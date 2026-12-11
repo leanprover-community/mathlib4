@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
-/-! # ZeroDivisors in a MvPowerSeries ring
+/-!
+# ZeroDivisors in a MvPowerSeries ring
 
 * `mem_nonZeroDivisors_of_constantCoeff` proves that
   a multivariate power series whose constant coefficient is not a zero divisor

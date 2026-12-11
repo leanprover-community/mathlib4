@@ -122,22 +122,26 @@ def CachedResult.toStrictness (pα? : Option Q(PartialOrder $α)) (e : Q($α)) (
 
 /-- The state of the `positivity` tactic. -/
 structure State where
-  /-- The results of earlier `Positivity.core` calls, including failures.
+  /--
+  The results of earlier `Positivity.core` calls, including failures.
 
   The key is the expression together with whether `core` was given a `PartialOrder` instance.
   Without one, `core` can only prove `e ≠ 0`, and it does not use hypotheses such as `0 < e`. So a
   result found without an order must not be reused when there is one, nor the other way around,
   even for the same expression, e.g. when an extension runs `core` without an order on a type that
-  has one. -/
+  has one.
+  -/
   cache : Std.HashMap (Expr × Bool) CachedResult := {}
 
-/-- The monad in which `positivity` and its extensions run: `MetaM` together with a cache of the
+/--
+The monad in which `positivity` and its extensions run: `MetaM` together with a cache of the
 results of `Positivity.core`.
 
 The cache does not record the local context. An extension that calls `core` in an extended local
 context may add new variables (as the extensions for `∑` and `∫` do), but it must not add
 hypotheses that `core` could use, such as `0 < x`: a result found before the hypothesis was added
-would be reused, and a proof using the hypothesis could be reused outside its scope. -/
+would be reused, and a proof using the hypothesis could be reused outside its scope.
+-/
 abbrev PositivityM := StateRefT State MetaM
 
 section AssertInstancesCommute
@@ -159,11 +163,13 @@ elab_rules : term <= expectedType | `(assertInstancesCommuteLiftImpl $cont) => d
       expectedType
   | none => elabTerm cont expectedType
 
-/-- `assertInstancesCommute` expands to a bind in `MetaM`, so by itself it cannot be used in a
+/--
+`assertInstancesCommute` expands to a bind in `MetaM`, so by itself it cannot be used in a
 `do` block in `PositivityM`. While `Mathlib.Meta.Positivity` is open, we expand it to the lifted
 variant above instead, so that `positivity` extensions can keep using it.
 
-TODO: remove this override once leanprover-community/quote4#181 is available in Mathlib. -/
+TODO: remove this override once leanprover-community/quote4#181 is available in Mathlib.
+-/
 scoped macro_rules
   | `(assert! assertInstancesCommuteDummy; $cont) => `(assertInstancesCommuteLiftImpl $cont)
 
@@ -612,12 +618,14 @@ def coreUncached (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
     trace[Tactic.positivity] "{e} => {result.toString}"
     return result
 
-/-- Run each registered `positivity` extension on an expression `e`, and return the best
+/--
+Run each registered `positivity` extension on an expression `e`, and return the best
 `Strictness` result found. Results, including failures, are cached, so each expression is
 analysed only once per `positivity` call.
 
 This fails if nothing can be proved about `e`: it never returns `.none`.
-Use `catchNone` to get `.none` instead of a failure. -/
+Use `catchNone` to get `.none` instead of a failure.
+-/
 def core (pα? : Option Q(PartialOrder $α)) (e : Q($α)) : PositivityM (Strictness zα e pα?) := do
   let key : Expr × Bool := (e, pα?.isSome)
   let r ← do

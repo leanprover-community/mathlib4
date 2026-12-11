@@ -221,10 +221,8 @@ after a `decreasing_by` block with focus dots.
 See https://github.com/leanprover/lean4/issues/12573
 -/
 
-/--
-Division by a _set_ of multivariate polynomials
-whose leading coefficients are invertible with respect to a monomial order
--/
+/-- Division by a _set_ of multivariate polynomials
+whose leading coefficients are invertible with respect to a monomial order -/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :
     ∃ (g : B →₀ (MvPolynomial σ R)) (r : MvPolynomial σ R),

@@ -163,11 +163,9 @@ lemma Equicontinuous.inducing_uniformFun_iff_pi [TopologicalSpace ι] [CompactSp
          (_ = (Pi.uniformSpace _ |>.comap F |>.toTopologicalSpace))
   rw [F_eqcont.comap_uniformFun_eq]
 
-/--
-Let `X` be a compact topological space, `α` a uniform space, `F : ι → (X → α)` an
+/-- Let `X` be a compact topological space, `α` a uniform space, `F : ι → (X → α)` an
 equicontinuous family, and `ℱ` a filter on `ι`. Then, `F` tends _uniformly_ to `f : X → α` along
-`ℱ` iff it tends to `f` _pointwise_ along `ℱ`.
--/
+`ℱ` iff it tends to `f` _pointwise_ along `ℱ`. -/
 theorem Equicontinuous.tendsto_uniformFun_iff_pi [CompactSpace X]
     (F_eqcont : Equicontinuous F) (ℱ : Filter ι) (f : X → α) :
     Tendsto (UniformFun.ofFun ∘ F) ℱ (𝓝 <| UniformFun.ofFun f) ↔
@@ -340,12 +338,10 @@ lemma EquicontinuousOn.isInducing_uniformOnFun_iff_pi [TopologicalSpace ι]
 
 -- TODO: find a way to factor common elements of this proof and the proof of
 -- `EquicontinuousOn.comap_uniformOnFun_eq`
-/--
-Let `X` be a topological space, `𝔖` a family of compact subsets of `X`,
+/-- Let `X` be a topological space, `𝔖` a family of compact subsets of `X`,
 `α` a uniform space, `F : ι → (X → α)` a family equicontinuous on each `K ∈ 𝔖`, and `ℱ` a filter
 on `ι`. Then, `F` tends to `f : X → α` along `ℱ` _uniformly on each `K ∈ 𝔖`_ iff it tends to `f`
-_pointwise on `⋃₀ 𝔖`_ along `ℱ`.
--/
+_pointwise on `⋃₀ 𝔖`_ along `ℱ`. -/
 theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi'
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) (ℱ : Filter ι) (f : X → α) :

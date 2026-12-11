@@ -61,10 +61,8 @@ variable {G G'} {u u' v w : V} {p : G.Walk u v} {f : G →g G'}
 structure IsTrail {u v : V} (p : G.Walk u v) : Prop where
   edges_nodup : p.edges.Nodup
 
-/--
-A _path_ is a walk with no repeating vertices.
-Use `SimpleGraph.Walk.IsPath.mk'` for a simpler constructor.
--/
+/-- A _path_ is a walk with no repeating vertices.
+Use `SimpleGraph.Walk.IsPath.mk'` for a simpler constructor. -/
 structure IsPath {u v : V} (p : G.Walk u v) : Prop extends isTrail : IsTrail p where
   support_nodup : p.support.Nodup
 
@@ -73,10 +71,8 @@ structure IsPath {u v : V} (p : G.Walk u v) : Prop extends isTrail : IsTrail p w
 structure IsCircuit {u : V} (p : G.Walk u u) : Prop extends isTrail : IsTrail p where
   ne_nil : p ≠ nil
 
-/--
-A _cycle_ at `u : V` is a circuit at `u` whose only repeating vertex
-is `u` (which appears exactly twice).
--/
+/-- A _cycle_ at `u : V` is a circuit at `u` whose only repeating vertex
+is `u` (which appears exactly twice). -/
 structure IsCycle {u : V} (p : G.Walk u u) : Prop extends isCircuit : IsCircuit p where
   support_nodup : p.support.tail.Nodup
 

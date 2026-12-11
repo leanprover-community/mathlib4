@@ -27,18 +27,14 @@ public section
 
 open scoped Pointwise
 
-/--
-An action of an additive monoid `M` on a topological space is called _minimal_ if the `M`-orbit
-of every point `x : α` is dense.
--/
+/-- An action of an additive monoid `M` on a topological space is called _minimal_ if the `M`-orbit
+of every point `x : α` is dense. -/
 class AddAction.IsMinimal (M α : Type*) [AddMonoid M] [TopologicalSpace α] [AddAction M α] :
     Prop where
   dense_orbit : ∀ x : α, Dense (AddAction.orbit M x)
 
-/--
-An action of a monoid `M` on a topological space is called _minimal_ if the `M`-orbit of every
-point `x : α` is dense.
--/
+/-- An action of a monoid `M` on a topological space is called _minimal_ if the `M`-orbit of every
+point `x : α` is dense. -/
 @[to_additive]
 class MulAction.IsMinimal (M α : Type*) [Monoid M] [TopologicalSpace α] [MulAction M α] :
     Prop where

@@ -194,8 +194,7 @@ theorem AEStronglyMeasurable.convolution_integrand_swap_snd' {x : G}
     AEStronglyMeasurable (fun t => L (f (x - t)) (g t)) μ :=
   L.aestronglyMeasurable_comp₂ (hf.comp_measurable <| measurable_id.const_sub x) hg
 
-/--
-A sufficient condition to prove that `f ⋆[L, μ] g` exists.
+/-- A sufficient condition to prove that `f ⋆[L, μ] g` exists.
 We assume that `f` is integrable on a set `s` and `g` is bounded and ae strongly measurable
 on `x₀ - s` (note that both properties hold if `g` is continuous with compact support). -/
 theorem _root_.BddAbove.convolutionExistsAt' {x₀ : G} {s : Set G}

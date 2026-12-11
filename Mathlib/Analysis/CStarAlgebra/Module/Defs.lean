@@ -67,7 +67,8 @@ then an `InnerProductSpace` over `ℂ`.
 
 open scoped ComplexOrder RightActions
 
-/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
+/--
+A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties.
 -/

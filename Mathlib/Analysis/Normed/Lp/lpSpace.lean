@@ -65,8 +65,7 @@ variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞}
 ### `Memℓp` predicate
 -/
 
-/--
-The property that `f : Π i, E i`
+/-- The property that `f : Π i, E i`
 * is finitely supported, if `p = 0`, or
 * admits an upper bound for `Set.range (fun i ↦ ‖f i‖)`, if `p = ∞`, or
 * has the series `∑' i, ‖f i‖ ^ p` be summable, if `0 < p < ∞`.
@@ -351,7 +350,8 @@ proof of `Memℓp f p`.
 
 The non-dependent version comes equipped with the notation `ℓ^p(ι, E)` in the `lp` namespace. When
 `p` takes the values `0`, `1` or `2`, the notation `ℓ⁰(ι, E)`, `ℓ¹(ι, E)`, `ℓ²(ι, E)` is also
-available. -/
+available.
+-/
 structure lp (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0∞) where
   /-- The underlying function of an element of `lp E p`. -/
   toFun : Π i, E i
@@ -363,10 +363,8 @@ structure lp (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0�
 be used outside of the context of `ℓ^p(ι, E)` spaces, and one should instead prefer `Finsupp`
 in other situations. -/
 scoped[lp] notation "ℓ⁰(" ι ", " E ")" => lp (fun _ : ι ↦ E) 0
-/--
-`ℓ¹(ι, E)` is the space of summable functions `ι → E`. To be more precise, it is the space
-of functions whose _norms_ are summable, but when `E` is complete these coincide.
--/
+/-- `ℓ¹(ι, E)` is the space of summable functions `ι → E`. To be more precise, it is the space
+of functions whose _norms_ are summable, but when `E` is complete these coincide. -/
 scoped[lp] notation "ℓ¹(" ι ", " E ")" => lp (fun _ : ι ↦ E) 1
 /-- `ℓ²(ι, E)` is the space of square-summable functions `ι → E`. When `E := 𝕜`, with `RCLike 𝕜`,
 this is a Hilbert space. -/
@@ -470,9 +468,11 @@ section Inclusion
 
 variable {p q r : ℝ≥0∞}
 
-/-- The inclusion `lp E p → lp E q` when `p ≤ q`.
+/--
+The inclusion `lp E p → lp E q` when `p ≤ q`.
 
-See also the bundled versions `lp.inclusionAddMonoidHom` and `lp.inclusionLinearMap`. -/
+See also the bundled versions `lp.inclusionAddMonoidHom` and `lp.inclusionLinearMap`.
+-/
 def inclusion (h : p ≤ q) (f : lp E p) : lp E q :=
   ⟨f, f.memℓp.of_exponent_ge h⟩
 

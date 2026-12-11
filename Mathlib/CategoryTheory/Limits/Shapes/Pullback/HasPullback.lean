@@ -205,7 +205,8 @@ X ⟶ Z
 ```
 -/
 @[to_dual (reorder := f₁ g₁, f₂ g₂, 11 14)
-/-- Given such a diagram, then there is a natural morphism `Y ⨿ₛ Z ⟶ W ⨿ₜ X`.
+/--
+Given such a diagram, then there is a natural morphism `Y ⨿ₛ Z ⟶ W ⨿ₜ X`.
 
 ```
   Y ⟶ W

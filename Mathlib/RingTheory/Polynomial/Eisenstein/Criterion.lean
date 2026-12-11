@@ -8,7 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Content
 
-/-! # The Eisenstein criterion
+/-!
+# The Eisenstein criterion
 
 * `Polynomial.generalizedEisenstein` :
   Let `R` be an integral domain

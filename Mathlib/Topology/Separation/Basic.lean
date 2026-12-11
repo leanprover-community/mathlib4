@@ -815,10 +815,8 @@ theorem ContinuousWithinAt.eqOn_const_closure [TopologicalSpace Y] [T1Space Y]
   intro x hx
   apply ContinuousWithinAt.eq_const_of_mem_closure (h x hx) hx ht
 
-/--
-To prove a function to a `T1Space` is continuous at some point `x`, it suffices to prove that
-`f` admits _some_ limit at `x`.
--/
+/-- To prove a function to a `T1Space` is continuous at some point `x`, it suffices to prove that
+`f` admits _some_ limit at `x`. -/
 theorem continuousAt_of_tendsto_nhds [TopologicalSpace Y] [T1Space Y] {f : X → Y} {x : X} {y : Y}
     (h : Tendsto f (𝓝 x) (𝓝 y)) : ContinuousAt f x := by
   rwa [ContinuousAt, eq_of_tendsto_nhds h]
@@ -953,10 +951,8 @@ lemma Function.update_eventuallyEq_nhdsNE
 
 section R1Space
 
-/--
-A topological space is called a _preregular_ (a.k.a. R₁) space,
-if any two topologically distinguishable points have disjoint neighbourhoods.
--/
+/-- A topological space is called a _preregular_ (a.k.a. R₁) space,
+if any two topologically distinguishable points have disjoint neighbourhoods. -/
 @[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where
   specializes_or_disjoint_nhds (x y : X) : Specializes x y ∨ Disjoint (𝓝 x) (𝓝 y)

@@ -256,8 +256,7 @@ zero sets are nowhere dense and σ-compact measure zero sets in a Hausdorff spac
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] {s : Set X}
   {μ : Measure X} [IsOpenPosMeasure μ]
 
-/--
-A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
+/-- A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
 rational numbers are countable (thus have measure zero), but are dense (hence not nowhere dense).)
 -/
 lemma IsNowhereDense.of_isClosed_null (h₁s : IsClosed s) (h₂s : μ s = 0) :

@@ -302,10 +302,8 @@ theorem tendsto_log_gamma {x : ℝ} (hx : 0 < x) :
 end BohrMollerup
 
 -- (namespace)
-/--
-The **Bohr-Mollerup theorem**: the Gamma function is the _unique_ log-convex, positive-valued
-function on the positive reals which satisfies `f 1 = 1` and `f (x + 1) = x * f x` for all `x`.
--/
+/-- The **Bohr-Mollerup theorem**: the Gamma function is the _unique_ log-convex, positive-valued
+function on the positive reals which satisfies `f 1 = 1` and `f (x + 1) = x * f x` for all `x`. -/
 theorem eq_Gamma_of_log_convex {f : ℝ → ℝ} (hf_conv : ConvexOn ℝ (Ioi 0) (log ∘ f))
     (hf_feq : ∀ {y : ℝ}, 0 < y → f (y + 1) = y * f y) (hf_pos : ∀ {y : ℝ}, 0 < y → 0 < f y)
     (hf_one : f 1 = 1) : EqOn f Gamma (Ioi (0 : ℝ)) := by

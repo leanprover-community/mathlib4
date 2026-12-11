@@ -311,10 +311,12 @@ variable (R) (A S M N : Type*) [AddCommMonoid M] [AddCommMonoid N] [Module R M]
   [CommSemiring S] [Module S M] [SMulCommClass R S M] [SMulCommClass A S M]
   [CompatibleSMul R A M N]
 
-/-- The natural map `M ⊗[A] N → M ⊗[R] N` where `M` and `N` are both `R` and `A` -modules,
+/--
+The natural map `M ⊗[A] N → M ⊗[R] N` where `M` and `N` are both `R` and `A` -modules,
 satisfying both `SMulCommClass R A M` and `CompatibleSMul R A M N`, as an additive monoid hom.
 
-See also `TensorProduct.mapOfCompatibleSMul`. -/
+See also `TensorProduct.mapOfCompatibleSMul`.
+-/
 def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
   __ :=
     lift (σ₁₂ := RingHom.id A)

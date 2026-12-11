@@ -214,10 +214,8 @@ section DeleteFar
 variable {𝕜 : Type*} [Ring 𝕜] [PartialOrder 𝕜]
   [Fintype G.edgeSet] {p : SimpleGraph V → Prop} {r r₁ r₂ : 𝕜}
 
-/--
-A graph is `r`-_delete-far_ from a property `p` if we must delete at least `r` edges from it to
-get a graph with the property `p`.
--/
+/-- A graph is `r`-_delete-far_ from a property `p` if we must delete at least `r` edges from it to
+get a graph with the property `p`. -/
 def DeleteFar (p : SimpleGraph V → Prop) (r : 𝕜) : Prop :=
   ∀ ⦃s⦄, s ⊆ G.edgeFinset → p (G.deleteEdges s) → r ≤ #s
 

@@ -206,15 +206,11 @@ instance QuotientGroup.instT2Space [IsTopologicalGroup G] {H : Subgroup G} [IsCl
     T2Space (G ⧸ H) :=
   t2Space_quotient_mulAction_of_properSMul
 
-/--
-If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g • t, t)` is still
-proper for _any_ subset `T` of `X`.
--/
+/-- If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g • t, t)` is still
+proper for _any_ subset `T` of `X`. -/
 @[to_additive
-/--
-If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g +ᵥ t, t)` is still
-proper for _any_ subset `T` of `X`.
--/]
+/-- If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g +ᵥ t, t)` is still
+proper for _any_ subset `T` of `X`. -/]
 lemma ProperSMul.isProperMap_smul_pair_set [ProperSMul G X] {t : Set X} :
     IsProperMap (fun (gx : G × t) ↦ ((gx.1 • gx.2, gx.2) : X × t)) := by
   let Φ : G × X → X × X := fun gx ↦ (gx.1 • gx.2, gx.2)

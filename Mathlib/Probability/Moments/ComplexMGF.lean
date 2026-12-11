@@ -246,8 +246,7 @@ lemma integrableExpSet_eq_of_mgf' (hXY : mgf X μ = mgf Y μ') (hμμ' : μ = 0 
   have : NeZero μ' := ⟨(not_iff_not.mpr hμμ').mp hμ⟩
   rw [← mgf_pos_iff, ← mgf_pos_iff, hXY]
 
-/--
-If two random variables have the same moment-generating function then they have
+/-- If two random variables have the same moment-generating function then they have
 the same `integrableExpSet`. -/
 lemma integrableExpSet_eq_of_mgf [IsProbabilityMeasure μ]
     (hXY : mgf X μ = mgf Y μ') :

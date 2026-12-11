@@ -266,12 +266,10 @@ theorem integral_sub' {f g : α → G} (hf : Integrable f μ) (hg : Integrable g
     ∫ a, (f - g) a ∂μ = ∫ a, f a ∂μ - ∫ a, g a ∂μ :=
   integral_sub hf hg
 
-/--
-The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
+/-- The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
 to ensure that for `c ≠ 0`, the function `c • f` is integrable iff `f` is. For an analogous
 statement for more general rings with an _a priori_ integrability assumption on `f`, see
-`MeasureTheory.Integrable.integral_smul`.
--/
+`MeasureTheory.Integrable.integral_smul`. -/
 @[integral_simps]
 theorem integral_smul [Module 𝕜 G] [NormSMulClass 𝕜 G] [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) :
     ∫ a, c • f a ∂μ = c • ∫ a, f a ∂μ := by

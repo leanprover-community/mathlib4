@@ -517,12 +517,10 @@ lemma exists_fourier_eq : ∃ g : 𝓢(ℝ, ℂ), ∀ y > 0, 𝓕 g ((2 * π)⁻
   simp [exp_log hy]
 
 include h hsmooth hsupp hplus in
-/--
-A smoothed _Wiener-Ikehara Tauberian Theorem_: If `f` is a nonnegative arithmetic
+/-- A smoothed _Wiener-Ikehara Tauberian Theorem_: If `f` is a nonnegative arithmetic
 function with `∑ i < n, f i ≤ C * n` whose L-series has a simple pole at `s = 1` with residue `A`
 and otherwise extends continuously to the closed half-plane `re s ≥ 1`, then `f` behaves like `A`
-asymptotically with respect to smooth weights with compact support in `(0, ∞)`.
--/
+asymptotically with respect to smooth weights with compact support in `(0, ∞)`. -/
 public lemma tendsto_sum_div_smooth : Tendsto (fun x ↦ (∑' n, f n * ψ (n / x)) / x)
     atTop (𝓝 (A * ∫ y in Ioi 0, ψ y)) := by
   have hψ₀ : ψ =ᶠ[𝓝 0] 0 := notMem_tsupport_iff_eventuallyEq.mp fun h₀ ↦ lt_irrefl 0 (hplus h₀)
@@ -633,18 +631,14 @@ lemma eventually_sum_range_div_lt {c : ℝ} (hc : A < c) :
     hcs.summable_mul_natCast_div f hN₀.ne']
 
 include h in
-/--
-The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n < N`; see
-`WienerIkehara.tendsto_sum_div` for the version summing over reals `n ≤ x`.
--/
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n < N`; see
+`WienerIkehara.tendsto_sum_div` for the version summing over reals `n ≤ x`. -/
 public theorem tendsto_sum_range_div : Tendsto (fun N ↦ (∑ i ∈ .range N, f i) / N) atTop (𝓝 A) :=
   tendsto_order.mpr ⟨fun _ ↦ eventually_lt_sum_range_div h, fun _ ↦ eventually_sum_range_div_lt h⟩
 
 include h in
-/--
-The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n ≤ x` for real `x`; see
-`WienerIkehara.tendsto_sum_range_div` for the version summing over naturals `n < N`.
--/
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n ≤ x` for real `x`; see
+`WienerIkehara.tendsto_sum_range_div` for the version summing over naturals `n < N`. -/
 public theorem tendsto_sum_div : Tendsto (fun x ↦ (∑ n ∈ .Icc 0 ⌊x⌋₊, f n) / x) atTop (𝓝 A) := by
   have : Tendsto (fun x ↦ (∑ i ∈ .range (⌊x⌋₊ + 1), f i) / (⌊x⌋₊ + 1) * ((⌊x⌋₊ + 1) / x)) atTop
       (𝓝 A) := by

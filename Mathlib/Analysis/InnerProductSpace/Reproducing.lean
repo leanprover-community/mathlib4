@@ -621,11 +621,13 @@ lemma inner_outerKernel (f : X → V) (x y : X) (u v : V) :
     ⟪u, outerKernel 𝕜 f x y v⟫_𝕜 = conj ⟪v, f y⟫_𝕜 * ⟪u, f x⟫_𝕜 := by
   simp [inner_smul_right]
 
-/-- For any Hilbert basis `b` of the RKHS `H`, the reproducing kernel applied to a vector `v` is
+/--
+For any Hilbert basis `b` of the RKHS `H`, the reproducing kernel applied to a vector `v` is
 equal to the sum of the outer kernels `outerKernel 𝕜 (b i)` of the basis elements applied to `v`,
 i.e. `kernel H x y v = ∑ i, ⟪b i y, v⟫ • b i x`.
 
-The sum converges only pointwise in general, not in operator norm. -/
+The sum converges only pointwise in general, not in operator norm.
+-/
 theorem hasSum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
     HasSum (fun i ↦ outerKernel 𝕜 (b i) x y v) (kernel H x y v) := by
   simpa [HilbertBasis.repr_apply_apply] using (b.hasSum_repr (kerFun H y v)).mapL (eval H x)

@@ -531,8 +531,7 @@ theorem image_isVonNBounded_iff {α : Type*} {f : α → E} {s : Set α} :
   simp_rw [isVonNBounded_iff', Set.forall_mem_image]
 
 /-- In a normed space, the von Neumann bornology (`Bornology.vonNBornology`) is equal to the
-metric bornology.
--/
+metric bornology. -/
 theorem vonNBornology_eq : Bornology.vonNBornology 𝕜 E = PseudoMetricSpace.toBornology := by
   rw [Bornology.ext_iff_isBounded]
   intro s

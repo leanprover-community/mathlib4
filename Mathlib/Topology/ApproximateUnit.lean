@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 
-/-! # Approximate units
+/-!
+# Approximate units
 
 An _approximate unit_ is a filter `l` such that multiplication on the left (or right) by `m : α`
 tends to `𝓝 m` along the filter, and additionally `l ≠ ⊥`.
@@ -26,10 +27,8 @@ open Filter
 
 open scoped Topology
 
-/--
-An _approximate unit_ is a proper filter (i.e., `≠ ⊥`) such that multiplication on the left
-(and separately on the right) by `m : α` tends to `𝓝 m` along the filter.
--/
+/-- An _approximate unit_ is a proper filter (i.e., `≠ ⊥`) such that multiplication on the left
+(and separately on the right) by `m : α` tends to `𝓝 m` along the filter. -/
 structure Filter.IsApproximateUnit {α : Type*} [TopologicalSpace α] [Mul α]
     (l : Filter α) : Prop where
   /-- Multiplication on the left by `m` tends to `𝓝 m` along the filter. -/

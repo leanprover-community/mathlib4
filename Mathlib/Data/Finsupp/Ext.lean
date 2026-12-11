@@ -39,8 +39,7 @@ theorem add_closure_setOfPred_eq_single :
 @[deprecated (since := "2026-07-09")]
 alias add_closure_setOf_eq_single := add_closure_setOfPred_eq_single
 
-/--
-If two additive homomorphisms from `α →₀ M` are equal on each `single a b`,
+/-- If two additive homomorphisms from `α →₀ M` are equal on each `single a b`,
 then they are equal. -/
 theorem addHom_ext [AddZeroClass N] ⦃f g : (α →₀ M) →+ N⦄
     (H : ∀ x y, f (single x y) = g (single x y)) : f = g := by

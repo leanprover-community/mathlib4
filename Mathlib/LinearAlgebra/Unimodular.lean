@@ -42,10 +42,8 @@ namespace Module
 
 variable (R : Type*) [Semiring R] {M : Type*} [AddCommMonoid M] [Module R M]
 
-/--
-An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
-`1` at `v`.
--/
+/-- An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
+`1` at `v`. -/
 def IsUnimodular (v : M) : Prop := ∃ f : M →ₗ[R] R, f v = 1
 
 variable {R} {v : M}

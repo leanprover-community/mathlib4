@@ -849,8 +849,7 @@ section tmulEquivDep
 variable (N : ι ⊕ ι₂ → Type*) [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
 set_option backward.isDefEq.respectTransparency false in
-/--
-Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
+/-- Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
 `PiTensorProduct` indexed by a `Sum` type. If `N` is a constant family of
 modules, use the non-dependent version `PiTensorProduct.tmulEquiv` instead. -/
 def tmulEquivDep :

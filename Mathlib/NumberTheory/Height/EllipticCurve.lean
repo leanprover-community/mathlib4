@@ -108,10 +108,8 @@ instance [Northcott (logHeight₁ (K := F))] : Northcott (Point.naiveHeight (F :
 variable [Northcott (logHeight₁ (K := F))]
 
 variable (W) in
-/--
-The set of `F`-points on `W` with naïve height bounded by `B` is finite.
-This is an important ingredient for the _Mordell-Weil Theorem_.
--/
+/-- The set of `F`-points on `W` with naïve height bounded by `B` is finite.
+This is an important ingredient for the _Mordell-Weil Theorem_. -/
 lemma finite_naiveHeight_le (B : ℝ) : {P : W.Point | P.naiveHeight ≤ B}.Finite :=
   Northcott.finite_le B
 

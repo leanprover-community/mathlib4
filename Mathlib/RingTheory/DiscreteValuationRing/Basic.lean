@@ -51,10 +51,8 @@ universe u
 
 open Ideal IsLocalRing
 
-/--
-An integral domain is a _discrete valuation ring_ (DVR) if it's a local PID which
-  is not a field.
--/
+/-- An integral domain is a _discrete valuation ring_ (DVR) if it's a local PID which
+  is not a field. -/
 class IsDiscreteValuationRing (R : Type u) [CommRing R] [IsDomain R] : Prop
     extends IsPrincipalIdealRing R, IsLocalRing R where
   not_a_field' : maximalIdeal R ≠ ⊥

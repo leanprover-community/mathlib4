@@ -24,10 +24,8 @@ variable {α β : Type*} {l : Filter α}
 
 namespace Filter
 
-/--
-We say that a filter is a _subsingleton_ if there exists a subsingleton set
-that belongs to the filter.
--/
+/-- We say that a filter is a _subsingleton_ if there exists a subsingleton set
+that belongs to the filter. -/
 protected def Subsingleton (l : Filter α) : Prop := ∃ s ∈ l, Set.Subsingleton s
 
 theorem HasBasis.subsingleton_iff {ι : Sort*} {p : ι → Prop} {s : ι → Set α} (h : l.HasBasis p s) :

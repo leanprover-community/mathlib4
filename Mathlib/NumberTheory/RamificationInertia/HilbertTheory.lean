@@ -67,7 +67,8 @@ open MulAction Pointwise
 
 section basic
 
-/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
+/--
+`P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
 ring_ of the prime `P`: the ring `B` is Galois over `R` with Galois group the _decomposition group_
 of `P`, that is the stabilizer of `P` under the action of `G`.
 

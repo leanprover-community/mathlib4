@@ -410,10 +410,8 @@ theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :
     μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   rw [prod_apply hs, lintegral_eq_zero_iff (measurable_measure_prodMk_left hs)]
 
-/--
-Note: the converse is not true without assuming that `s` is measurable. For a counterexample,
-  see Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9.
--/
+/-- Note: the converse is not true without assuming that `s` is measurable. For a counterexample,
+  see Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
 theorem measure_ae_null_of_prod_null {s : Set (α × β)} (h : μ.prod ν s = 0) :
     (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   obtain ⟨t, hst, mt, ht⟩ := exists_measurable_superset_of_null h
@@ -439,11 +437,9 @@ omit hν in
   _ ≤ ∫⁻ x, ν' (Prod.mk x ⁻¹' s) ∂μ' := by gcongr
   _ = (μ'.prod ν') s := (prod_apply hs).symm
 
-/--
-Note: the converse is not true. For a counterexample, see
+/-- Note: the converse is not true. For a counterexample, see
   Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. It is true if the set is
-  measurable, see `ae_prod_mem_iff_ae_ae_mem`.
--/
+  measurable, see `ae_prod_mem_iff_ae_ae_mem`. -/
 theorem ae_ae_of_ae_prod {p : α × β → Prop} (h : ∀ᵐ z ∂μ.prod ν, p z) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, p (x, y) :=
   measure_ae_null_of_prod_null h

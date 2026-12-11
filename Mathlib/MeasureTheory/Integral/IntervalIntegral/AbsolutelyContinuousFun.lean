@@ -224,10 +224,8 @@ theorem AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero {f : ℝ → 
     (fun s hs ↦ hu₁ s hs |>.left) hu₂ hu₃ hu₄
   linarith
 
-/--
-_Fundamental Theorem of Calculus_ for absolutely continuous functions: if `f` is absolutely
-continuous on `uIcc a b`, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`.
--/
+/-- _Fundamental Theorem of Calculus_ for absolutely continuous functions: if `f` is absolutely
+continuous on `uIcc a b`, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`. -/
 theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) :
     ∫ (x : ℝ) in a..b, deriv f x = f b - f a := by

@@ -183,8 +183,7 @@ def mul : qNF q($M) → qNF q($M) → qNF q($M)
     else
       ((a₂, x₂), k₂) :: mul (((a₁, x₁), k₁) :: t₁) t₂
 
-/--
-Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), recursively construct a proof that in the field `$M`, the product of
 the "multiplicative linear combinations" represented by `l₁` and `l₂` is the multiplicative linear
 combination represented by `FieldSimp.qNF.mul l₁ l₁`. -/
@@ -229,8 +228,7 @@ def div : qNF M → qNF M → qNF M
     else
       ((-a₂, x₂), k₂) :: div (((a₁, x₁), k₁) :: t₁) t₂
 
-/--
-Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), recursively construct a proof that in the field `$M`, the quotient
 of the "multiplicative linear combinations" represented by `l₁` and `l₂` is the multiplicative
 linear combination represented by `FieldSimp.qNF.div l₁ l₁`. -/
@@ -304,8 +302,7 @@ def mkDenomConditionProofSucc {iM : Q(CommGroupWithZero $M)}
     let pf' := q(NF.cons_pos $r (x := $e) $pf $pf₀)
     return (q(LT.lt.ne' $pf), pf')
 
-/--
-Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
+/-- Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
 `DenomCondition`) of a field-simp-normal-form expression `L` (a product of powers of atoms),
 construct a corresponding proof for `((r, e), i) :: L`. -/
 def mkDenomConditionProofSucc' {iM : Q(CommGroupWithZero $M)}

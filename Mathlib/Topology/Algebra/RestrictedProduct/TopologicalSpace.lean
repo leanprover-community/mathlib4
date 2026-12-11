@@ -430,11 +430,9 @@ instance [hAopen : Fact (∀ i, IsOpen (A i))] [∀ i, WeaklyLocallyCompactSpace
     .of_forall fun _ ↦ isCompact_iff_compactSpace.mpr inferInstance
 
 include hAopen in
-/--
-The **universal property with parameters** of the topology on the restricted product:
+/-- The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `(Πʳ i, [R i, A i]) × Y` is continuous
-_iff_ its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous.
--/
+_iff_ its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : Πʳ i, [R i, A i] × Y → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : cofinite ≤ 𝓟 S),
@@ -453,11 +451,9 @@ theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [Topologica
 
 -- TODO: get from the previous one instead of copy-pasting
 include hAopen in
-/--
-The **universal property with parameters** of the topology on the restricted product:
+/-- The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `Y × Πʳ i, [R i, A i]` is continuous
-_iff_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous.
--/
+_iff_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : Y × Πʳ i, [R i, A i] → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : cofinite ≤ 𝓟 S),

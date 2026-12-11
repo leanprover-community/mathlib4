@@ -94,8 +94,7 @@ open MulOpposite
 
 universe u v
 
-/--
-A _Shelf_ is a structure with a self-distributive binary operation.
+/-- A _Shelf_ is a structure with a self-distributive binary operation.
 The binary operation is regarded as a left action of the type on itself.
 -/
 class Shelf (α : Type u) where

@@ -212,10 +212,12 @@ theorem variance_nonneg (X : Ω → ℝ) (μ : Measure Ω) : 0 ≤ variance X μ
   ENNReal.toReal_nonneg
 
 open Lean.Meta Qq Mathlib.Meta.Positivity in
-/-- The `positivity` extension which proves that `Var[X; μ]` is nonnegative.
+/--
+The `positivity` extension which proves that `Var[X; μ]` is nonnegative.
 
 This extension only proves nonnegativity: strict positivity requires assumptions
-that `positivity` cannot check. -/
+that `positivity` cannot check.
+-/
 @[positivity variance _ _]
 meta def _root_.Mathlib.Meta.Positivity.evalVariance : PositivityExt where
   eval {u α} _zα pα? e :=

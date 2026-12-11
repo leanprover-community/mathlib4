@@ -25,17 +25,21 @@ Prove derivative properties of strongly convex functions.
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A function `f` from a real normed space is `m`-strongly convex if it is uniformly convex with
+/--
+A function `f` from a real normed space is `m`-strongly convex if it is uniformly convex with
 modulus `φ(r) = m / 2 * r ^ 2`.
 
-In an inner product space, this is equivalent to `x ↦ f x - m / 2 * ‖x‖ ^ 2` being convex. -/
+In an inner product space, this is equivalent to `x ↦ f x - m / 2 * ‖x‖ ^ 2` being convex.
+-/
 def StrongConvexOn (s : Set E) (m : ℝ) : (E → ℝ) → Prop :=
   UniformConvexOn s fun r ↦ m / (2 : ℝ) * r ^ 2
 
-/-- A function `f` from a real normed space is `m`-strongly concave if is strongly concave with
+/--
+A function `f` from a real normed space is `m`-strongly concave if is strongly concave with
 modulus `φ(r) = m / 2 * r ^ 2`.
 
-In an inner product space, this is equivalent to `x ↦ f x + m / 2 * ‖x‖ ^ 2` being concave. -/
+In an inner product space, this is equivalent to `x ↦ f x + m / 2 * ‖x‖ ^ 2` being concave.
+-/
 def StrongConcaveOn (s : Set E) (m : ℝ) : (E → ℝ) → Prop :=
   UniformConcaveOn s fun r ↦ m / (2 : ℝ) * r ^ 2
 

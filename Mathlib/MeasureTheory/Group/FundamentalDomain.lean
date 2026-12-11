@@ -49,22 +49,18 @@ open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
-/--
-A measurable set `s` is a _fundamental domain_ for an additive action of an additive group `G`
+/-- A measurable set `s` is a _fundamental domain_ for an additive action of an additive group `G`
 on a measurable space `α` with respect to a measure `μ` if the sets `g +ᵥ s`, `g : G`, are pairwise
-a.e. disjoint and cover the whole space.
--/
+a.e. disjoint and cover the whole space. -/
 structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [MeasurableSpace α]
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where
   protected nullMeasurableSet : NullMeasurableSet s μ
   protected ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g +ᵥ x ∈ s
   protected aedisjoint : Pairwise (AEDisjoint μ on fun g : G => g +ᵥ s)
 
-/--
-A measurable set `s` is a _fundamental domain_ for an action of a group `G` on a measurable
+/-- A measurable set `s` is a _fundamental domain_ for an action of a group `G` on a measurable
 space `α` with respect to a measure `μ` if the sets `g • s`, `g : G`, are pairwise a.e. disjoint and
-cover the whole space.
--/
+cover the whole space. -/
 @[to_additive IsAddFundamentalDomain]
 structure IsFundamentalDomain (G : Type*) {α : Type*} [One G] [SMul G α] [MeasurableSpace α]
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where

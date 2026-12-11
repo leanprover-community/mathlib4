@@ -167,10 +167,8 @@ def nhdsSetWithin (s t : Set X) : Filter X := 𝓝ˢ s ⊓ 𝓟 t
 
 @[inherit_doc] scoped[Topology] notation "𝓝ˢ[" t "] " s:100 => nhdsSetWithin s t
 
-/--
-The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods. In an
-Alexandrov-discrete space, this is the smallest neighborhood of the set.
--/
+/-- The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods. In an
+Alexandrov-discrete space, this is the smallest neighborhood of the set. -/
 def nhdsKer (s : Set X) : Set X := (𝓝ˢ s).ker
 
 /-- A function between topological spaces is continuous at a point `x₀`
@@ -211,7 +209,8 @@ def Specializes (x y : X) : Prop := 𝓝 x ≤ 𝓝 y
 @[inherit_doc]
 infixl:300 " ⤳ " => Specializes
 
-/-- Two points `x` and `y` in a topological space are `Inseparable`, or _topologically
+/--
+Two points `x` and `y` in a topological space are `Inseparable`, or _topologically
 indistinguishable_, if any of the following equivalent properties hold:
 
 * `𝓝 x = 𝓝 y`; we use this property as the definition;
@@ -270,12 +269,10 @@ noncomputable def Filter.limUnder {α : Type*} [Nonempty X] (f : Filter α) (g :
 
 end Lim
 
-/--
-A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
+/-- A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
 Also known as an accumulation point or a limit point, but beware that terminology varies.
 This is _not_ the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib.
-See `mem_closure_iff_clusterPt` in particular.
--/
+See `mem_closure_iff_clusterPt` in particular. -/
 def ClusterPt (x : X) (F : Filter X) : Prop :=
   NeBot (𝓝 x ⊓ F)
 
@@ -308,10 +305,8 @@ class NoncompactSpace : Prop where
   /-- In a noncompact space, `Set.univ` is not a compact set. -/
   noncompact_univ : ¬IsCompact (Set.univ : Set X)
 
-/--
-We say that a topological space is a _weakly locally compact space_,
-if each point of this space admits a compact neighborhood.
--/
+/-- We say that a topological space is a _weakly locally compact space_,
+if each point of this space admits a compact neighborhood. -/
 class WeaklyLocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every point of a weakly locally compact space admits a compact neighborhood. -/
   exists_compact_mem_nhds (x : X) : ∃ s, IsCompact s ∧ s ∈ 𝓝 x

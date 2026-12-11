@@ -169,10 +169,12 @@ theorem fromBlocks_submatrix_sum_swap_sum_swap {l m n o α : Type*} (A : Matrix 
 def IsTwoBlockDiagonal [Zero α] (A : Matrix (n ⊕ o) (l ⊕ m) α) : Prop :=
   toBlocks₁₂ A = 0 ∧ toBlocks₂₁ A = 0
 
-/-- Let `p` pick out certain rows and `q` pick out certain columns of a matrix `M`.
+/--
+Let `p` pick out certain rows and `q` pick out certain columns of a matrix `M`.
 Then `toBlock M p q` is the corresponding block matrix.
 
-This is a convenience alias for a special case of `Matrix.submatrix`. -/
+This is a convenience alias for a special case of `Matrix.submatrix`.
+-/
 abbrev toBlock (M : Matrix m n α) (p : m → Prop) (q : n → Prop) :
     Matrix { a // p a } { a // q a } α :=
   M.submatrix (↑) (↑)

@@ -425,10 +425,8 @@ and generates the group of solutions up to sign.
 
 variable {d : ℤ}
 
-/--
-We define a solution to be _fundamental_ if it has `x > 1` and `y > 0`
-and its `x` is the smallest possible among solutions with `x > 1`.
--/
+/-- We define a solution to be _fundamental_ if it has `x > 1` and `y > 0`
+and its `x` is the smallest possible among solutions with `x > 1`. -/
 def IsFundamental (a : Solution₁ d) : Prop :=
   1 < a.x ∧ 0 < a.y ∧ ∀ {b : Solution₁ d}, 1 < b.x → a.x ≤ b.x
 

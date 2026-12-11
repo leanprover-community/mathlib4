@@ -487,10 +487,8 @@ variable (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
 
 set_option backward.isDefEq.respectTransparency false in
 variable (G) in
-/--
-Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
-convergence topology.
--/
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
+convergence topology. -/
 @[simps]
 def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
     (L : E →SL[σ] F) (hL : MapsTo (L '' ·) 𝔖 𝔗) :
@@ -506,10 +504,8 @@ def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 
         (UniformConvergenceCLM.isEmbedding_coeFn _ _ _).continuous
 
 set_option backward.isDefEq.respectTransparency false in
-/--
-Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
-convergence topology.
--/
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
+convergence topology. -/
 @[simps]
 def postcompUniformConvergenceCLM [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
     [ContinuousConstSMul 𝕜₃ G] [ContinuousConstSMul 𝕜₂ F] (L : F →SL[τ] G) :

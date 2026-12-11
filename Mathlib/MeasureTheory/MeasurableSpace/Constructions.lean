@@ -316,11 +316,9 @@ section Atoms
 
 variable [MeasurableSpace β]
 
-/--
-The _measurable atom_ of `x` is the intersection of all the measurable sets containing `x`.
+/-- The _measurable atom_ of `x` is the intersection of all the measurable sets containing `x`.
 It is measurable when the space is countable (or more generally when the measurable space is
-countably generated).
--/
+countably generated). -/
 def measurableAtom (x : β) : Set β :=
   ⋂ (s : Set β) (_h's : x ∈ s) (_hs : MeasurableSet s), s
 

@@ -561,7 +561,8 @@ If the left adjoint of `G` is `F`, then the left adjoint of `post G` is given by
 If `F` is a left adjoint, then so is `post F : Under X ⥤ Under (F X)`.
 
 If the right adjoint of `F` is `G`, then the right adjoint of `post F` is given by
-`(F X ⟶ Y) ↦ (X ⟶ G F X ⟶ G Y)`. -/]
+`(F X ⟶ Y) ↦ (X ⟶ G F X ⟶ G Y)`.
+-/]
 def postAdjunctionRight {Y : D} {F : T ⥤ D} {G : D ⥤ T} (a : F ⊣ G) :
     post F ⋙ map (a.counit.app Y) ⊣ post G where
   unit.app A := homMk <| a.unit.app A.left

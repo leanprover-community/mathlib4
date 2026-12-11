@@ -59,13 +59,15 @@ edge data.
 `V(G)`, `E(G)`, and `I(G)` specify which labels are vertices, edges, and incidences of `G`.
 The maps `edgeMap'` and `attach'` act on the subtype `I(G)`. Prefer the total maps `edgeMap G`
 and `attach G` when the respective edge or vertex label type is nonempty. They agree with the
-primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
+primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`.
+-/
 
 @[expose] public section
 
 open Set Function
 
-/-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
+/--
+`HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
 
 The class is indexed by a graph-like object `G : Gr`. For `G : Gr`, `V(G)`, `E(G)`, and `I(G)`
@@ -74,7 +76,8 @@ say, `ν : Type*` as all possible labels for vertices and only those in `V(G)` a
 actively being used in the given graph-like structure.
 The maps `edgeMap'` and `attach'` assign an edge and endpoint to each incidence in `G`.
 `IsSource` and `IsTarget` orient the incidences. The derived relations `IsLink G e u v` and
-`Adj G u v` use two distinct incidences of one edge, with a source at `u` and a target at `v`. -/
+`Adj G u v` use two distinct incidences of one edge, with a source at `u` and a target at `v`.
+-/
 class HypergraphLike (ν ι ε : outParam Type*) {Gr : Type*} (G : Gr) where
   /-- The set of vertices present in a graph-like structure. -/
   verts : Set ν
@@ -115,13 +118,15 @@ lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.
 
 lemma IsTarget.mem_incs (h : IsTarget G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inr h)
 
-/-- A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
+/--
+A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
 vertex `v`, that is, a walk of length one. It consists of a source incidence of `e` attached to `u`
 and a distinct target incidence of `e` attached to `v`. The vertices `u` and `v` may coincide.
 
 For example, an undirected edge joining distinct vertices `u` and `v` has a link from `u` to `v`
 and a link from `v` to `u`, while an edge directed from `u` to `v` has only the first. A loop at
-`u` has links from `u` to itself, and an edge with a single incidence has no links. -/
+`u` has links from `u` to itself, and an edge with a single incidence has no links.
+-/
 @[ext]
 structure Link (G : Gr) [HypergraphLike V I E G] (e : E) (u v : V) where
   /-- The source incidence of the link. -/

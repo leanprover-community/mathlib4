@@ -373,11 +373,9 @@ section Enriched
 used to equip `C` with the structure of a `C`-category -/
 def id (x : C) [Closed x] : 𝟙_ C ⟶ (ihom x).obj x := curry (ρ_ x).hom
 
-/--
-The _uncurried_ composition morphism
+/-- The _uncurried_ composition morphism
   `x ⊗ (hom(x, y) ⊗ hom(y, z)) ⟶ (x ⊗ hom(x, y)) ⊗ hom(y, z) ⟶ y ⊗ hom(y, z) ⟶ z`.
-The `C`-composition morphism will be defined as the adjoint transpose of this map.
--/
+The `C`-composition morphism will be defined as the adjoint transpose of this map. -/
 def compTranspose (x y z : C) [Closed x] [Closed y] : x ⊗ (ihom x).obj y ⊗ (ihom y).obj z ⟶ z :=
   (α_ x ((ihom x).obj y) ((ihom y).obj z)).inv ≫
     (ihom.ev x).app y ▷ ((ihom y).obj z) ≫ (ihom.ev y).app z

@@ -408,7 +408,8 @@ A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m 
 
 Note that the forward direction does not require `DecidableEq` and is `Matrix.mulVecLin`.
 Lemmas are stated in terms of the simp-normal form `Matrix.mulVecLin`
-(or `Matrix.mulVec`, when applied to a vector) rather than `M.toLin'`. -/
+(or `Matrix.mulVec`, when applied to a vector) rather than `M.toLin'`.
+-/
 def Matrix.toLin' : Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R :=
   LinearMap.toMatrix'.symm
 

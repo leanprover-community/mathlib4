@@ -135,8 +135,7 @@ theorem finrank_span_le_finrank_span {s : Set V} (hs : s.Finite) :
     finrank K (span K s) ≤ finrank R (span R s) :=
   span_span_of_tower R K s ▸ finrank_span_le_finrank _ (Submodule.fg_span hs)
 
-/--
-If every `R`-linearly independent subset of `M` is `K`-linearly independent, then the
+/-- If every `R`-linearly independent subset of `M` is `K`-linearly independent, then the
 `K`-rank of the `K`-span of `M` equals the `R`-rank of `M`. -/
 theorem rank_span_eq_rank_of_linearIndepOn
     (H : ∀ s ⊆ (M : Set V), LinearIndepOn R id s → LinearIndepOn K id s) :
@@ -180,8 +179,7 @@ theorem linearIndepOn_of_finrank_le_finrank_span (hfg : M.FG)
 
 /-- The `K`-rank of the `K`-span of a finitely generated `M` is equal to the `R`-rank of `M` if
 and only if every `R`-linearly independent subset of `M` is `K`-linearly independent. See also
-`Submodule.finrank_span_eq_finrank` for an equality in a different setting.
--/
+`Submodule.finrank_span_eq_finrank` for an equality in a different setting. -/
 theorem finrank_span_eq_finrank_iff (hfg : M.FG) :
     finrank K (span K (M : Set V)) = finrank R M ↔
       ∀ s ⊆ (M : Set V), LinearIndepOn R id s → LinearIndepOn K id s :=

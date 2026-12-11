@@ -203,10 +203,8 @@ theorem coe_fn_injective : Injective fun (μ : OuterMeasure α) (s : Set α) => 
 theorem ext {μ₁ μ₂ : OuterMeasure α} (h : ∀ s, μ₁ s = μ₂ s) : μ₁ = μ₂ :=
   DFunLike.ext _ _ h
 
-/--
-A version of `MeasureTheory.OuterMeasure.ext` that assumes `μ₁ s = μ₂ s` on all _nonempty_
-sets `s`, and gets `μ₁ ∅ = μ₂ ∅` from `MeasureTheory.OuterMeasure.empty'`.
--/
+/-- A version of `MeasureTheory.OuterMeasure.ext` that assumes `μ₁ s = μ₂ s` on all _nonempty_
+sets `s`, and gets `μ₁ ∅ = μ₂ ∅` from `MeasureTheory.OuterMeasure.empty'`. -/
 theorem ext_nonempty {μ₁ μ₂ : OuterMeasure α} (h : ∀ s : Set α, s.Nonempty → μ₁ s = μ₂ s) :
     μ₁ = μ₂ :=
   ext fun s => s.eq_empty_or_nonempty.elim (fun he => by simp [he]) (h s)

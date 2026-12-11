@@ -142,8 +142,7 @@ theorem mem_extremePoints : x ∈ A.extremePoints 𝕜 ↔
   apply h.2 hx₂ hx₁
   rwa [openSegment_symm]
 
-/--
-A point `x` is an extreme point of a set `A`
+/-- A point `x` is an extreme point of a set `A`
 iff `x ∈ A` and for any `x₁`, `x₂` such that `x` belongs to the open segment `(x₁, x₂)`,
 we have `x₁ = x`. -/
 theorem mem_extremePoints_iff_left : x ∈ A.extremePoints 𝕜 ↔

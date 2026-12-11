@@ -36,11 +36,9 @@ open EquivLike
 
 /-! ### Non-unital star ring homomorphisms -/
 
-/--
-A _non-unital ⋆-ring homomorphism_ is a non-unital ring homomorphism between non-unital
+/-- A _non-unital ⋆-ring homomorphism_ is a non-unital ring homomorphism between non-unital
 non-associative semirings `A` and `B` equipped with a `star` operation, and this homomorphism is
-also `star`-preserving.
--/
+also `star`-preserving. -/
 structure NonUnitalStarRingHom (A B : Type*) [NonUnitalNonAssocSemiring A]
     [Star A] [NonUnitalNonAssocSemiring B] [Star B] extends A →ₙ+* B where
   /-- By definition, a non-unital ⋆-ring homomorphism preserves the `star` operation. -/
@@ -236,11 +234,9 @@ end NonUnitalStarRingHom
 
 /-! ### Star ring equivalences -/
 
-/--
-A _⋆-ring_ equivalence is an equivalence preserving addition, multiplication, and the star
+/-- A _⋆-ring_ equivalence is an equivalence preserving addition, multiplication, and the star
 operation, which allows for considering both unital and non-unital equivalences with a single
-structure.
--/
+structure. -/
 structure StarRingEquiv (A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [Star A] [Star B]
     extends A ≃+* B where
   /-- By definition, a ⋆-ring equivalence preserves the `star` operation. -/

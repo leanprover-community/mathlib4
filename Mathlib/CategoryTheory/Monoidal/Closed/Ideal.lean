@@ -41,8 +41,7 @@ section Ideal
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₁} D] {i : D ⥤ C}
 variable (i) [CartesianMonoidalCategory C] [MonoidalClosed C]
 
-/--
-The subcategory `D` of `C` expressed as an inclusion functor is an _exponential ideal_ if
+/-- The subcategory `D` of `C` expressed as an inclusion functor is an _exponential ideal_ if
 `B ∈ D` implies `A ⟹ B ∈ D` for all `A`.
 -/
 class ExponentialIdeal : Prop where

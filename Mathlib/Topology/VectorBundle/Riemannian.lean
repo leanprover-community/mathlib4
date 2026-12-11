@@ -55,12 +55,10 @@ variable
 local notation "⟪" x ", " y "⟫" => inner ℝ x y
 
 variable (F E) in
-/--
-Consider a real vector bundle in which each fiber is endowed with an inner product.
+/-- Consider a real vector bundle in which each fiber is endowed with an inner product.
 We say that the bundle is _Riemannian_ if the inner product depends continuously on the base point.
 This assumption is spelled `IsContinuousRiemannianBundle F E` where `F` is the model fiber,
-and `E : B → Type*` is the bundle.
--/
+and `E : B → Type*` is the bundle. -/
 class IsContinuousRiemannianBundle : Prop where
   /-- There exists a bilinear form, depending continuously on the basepoint and defining the
   inner product in the fibers. This is expressed as an existence statement so that it is Prop-valued

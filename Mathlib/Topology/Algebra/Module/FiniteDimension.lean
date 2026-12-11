@@ -102,10 +102,8 @@ variable {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v} [Ad
   [AddCommGroup F'] [Module 𝕜 F'] [TopologicalSpace F'] [IsTopologicalAddGroup F']
   [ContinuousSMul 𝕜 F']
 
-/--
-If `𝕜` is a nontrivially normed field, any T2 topology on `𝕜` which makes it a topological
-vector space over itself (with the norm topology) is _equal_ to the norm topology.
--/
+/-- If `𝕜` is a nontrivially normed field, any T2 topology on `𝕜` which makes it a topological
+vector space over itself (with the norm topology) is _equal_ to the norm topology. -/
 theorem unique_topology_of_t2 {t : TopologicalSpace 𝕜} (h₁ : @IsTopologicalAddGroup 𝕜 t _)
     (h₂ : @ContinuousSMul 𝕜 𝕜 _ hnorm.toUniformSpace.toTopologicalSpace t) (h₃ : @T2Space 𝕜 t) :
     t = hnorm.toUniformSpace.toTopologicalSpace := by
@@ -581,10 +579,12 @@ theorem Submodule.isClosed_of_finiteDimensional
 @[deprecated (since := "2026-10-29")]
 alias Submodule.closed_of_finiteDimensional := Submodule.isClosed_of_finiteDimensional
 
-/-- If a linearly independent family spans a dense subspace of a Hausdorff topological vector
+/--
+If a linearly independent family spans a dense subspace of a Hausdorff topological vector
 space, then the dimension of the space is the cardinality of the family.
 
-When the family is infinite, both sides are `0` due to the junk values. -/
+When the family is infinite, both sides are `0` due to the junk values.
+-/
 theorem LinearIndependent.finrank_eq_natCard_of_dense [T2Space E] {ι : Type*} {v : ι → E}
     (hv : LinearIndependent 𝕜 v) (hd : Dense (Submodule.span 𝕜 (Set.range v) : Set E)) :
     Module.finrank 𝕜 E = Nat.card ι := by

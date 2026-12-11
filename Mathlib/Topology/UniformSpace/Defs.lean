@@ -660,11 +660,9 @@ theorem Filter.HasBasis.biInter_biUnion_ball {p : ι → Prop} {U : ι → SetRe
 
 variable [UniformSpace β]
 
-/--
-A function `f : α → β` is _uniformly continuous_ if `(f x, f y)` tends to the diagonal
+/-- A function `f : α → β` is _uniformly continuous_ if `(f x, f y)` tends to the diagonal
 as `(x, y)` tends to the diagonal. In other words, if `x` is sufficiently close to `y`, then
-`f x` is close to `f y` no matter where `x` and `y` are located in `α`.
--/
+`f x` is close to `f y` no matter where `x` and `y` are located in `α`. -/
 @[fun_prop]
 def UniformContinuous (f : α → β) :=
   Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α) (𝓤 β)
@@ -672,12 +670,10 @@ def UniformContinuous (f : α → β) :=
 /-- Notation for uniform continuity with respect to non-standard `UniformSpace` instances. -/
 scoped[Uniformity] notation "UniformContinuous[" u₁ ", " u₂ "]" => @UniformContinuous _ _ u₁ u₂
 
-/--
-A function `f : α → β` is _uniformly continuous_ on `s : Set α` if `(f x, f y)` tends to
+/-- A function `f : α → β` is _uniformly continuous_ on `s : Set α` if `(f x, f y)` tends to
 the diagonal as `(x, y)` tends to the diagonal while remaining in `s ×ˢ s`.
 In other words, if `x` is sufficiently close to `y`, then `f x` is close to
-`f y` no matter where `x` and `y` are located in `s`.
--/
+`f y` no matter where `x` and `y` are located in `s`. -/
 @[fun_prop]
 def UniformContinuousOn (f : α → β) (s : Set α) : Prop :=
   Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α ⊓ 𝓟 (s ×ˢ s)) (𝓤 β)
@@ -735,21 +731,17 @@ theorem Filter.HasBasis.uniformContinuousOn_iff {ι'} {p : ι → Prop}
   ((ha.inf_principal (S ×ˢ S)).tendsto_iff hb).trans <| by
     simp_rw [Prod.forall, Set.inter_comm (s _), forall_mem_comm, mem_inter_iff, mem_prod, and_imp]
 
-/--
-A map `f : α → β` between uniform spaces is called _uniform inducing_ if the uniformity filter
+/-- A map `f : α → β` between uniform spaces is called _uniform inducing_ if the uniformity filter
 on `α` is the pullback of the uniformity filter on `β` under `Prod.map f f`. If `α` is a separated
-space, then this implies that `f` is injective, hence it is a `IsUniformEmbedding`.
--/
+space, then this implies that `f` is injective, hence it is a `IsUniformEmbedding`. -/
 @[mk_iff, fun_prop]
 structure IsUniformInducing (f : α → β) : Prop where
   /-- The uniformity filter on the domain is the pullback of the uniformity filter on the codomain
   under `Prod.map f f`. -/
   comap_uniformity : comap (fun x : α × α ↦ (f x.1, f x.2)) (𝓤 β) = 𝓤 α
 
-/--
-A map `f : α → β` between uniform spaces is a _uniform embedding_ if it is uniform inducing and
-injective. If `α` is a separated space, then the latter assumption follows from the former.
--/
+/-- A map `f : α → β` between uniform spaces is a _uniform embedding_ if it is uniform inducing and
+injective. If `α` is a separated space, then the latter assumption follows from the former. -/
 @[mk_iff, fun_prop]
 structure IsUniformEmbedding (f : α → β) : Prop extends IsUniformInducing f where
   /-- A uniform embedding is injective. -/

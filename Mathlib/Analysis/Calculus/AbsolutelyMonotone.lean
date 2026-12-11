@@ -69,10 +69,8 @@ theorem contDiffOn (hf : AbsolutelyMonotoneOn f s) : ContDiffOn ℝ ∞ f s := b
   obtain ⟨_, hp, _⟩ := hf
   exact hp.contDiffOn
 
-/--
-A globally `C^∞` function whose iterated derivatives are nonnegative on `s` is absolutely
-monotone on `s`. The set `s` need _not_ satisfy `UniqueDiffOn`.
--/
+/-- A globally `C^∞` function whose iterated derivatives are nonnegative on `s` is absolutely
+monotone on `s`. The set `s` need _not_ satisfy `UniqueDiffOn`. -/
 theorem of_contDiff (hf : ContDiff ℝ ∞ f) (h : ∀ n : ℕ, ∀ x ∈ s, 0 ≤ iteratedDeriv n f x) :
     AbsolutelyMonotoneOn f s := by
   refine ⟨ftaylorSeries ℝ f, (hf.ftaylorSeries).hasFTaylorSeriesUpToOn s, fun n x hx => ?_⟩

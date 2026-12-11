@@ -347,7 +347,8 @@ pushout. Given `F : WalkingSpan ⥤ C`, which is really the same as
 we get a cocone on `F`.
 
 If you're thinking about using this, have a look at `hasPushouts_of_hasColimit_span`, which
-you may find to be an easier way of achieving your goal. -/]
+you may find to be an easier way of achieving your goal.
+-/]
 def Cone.ofPullbackCone {F : WalkingCospan ⥤ C} (t : PullbackCone (F.map inl) (F.map inr)) :
     Cone F where
   pt := t.pt

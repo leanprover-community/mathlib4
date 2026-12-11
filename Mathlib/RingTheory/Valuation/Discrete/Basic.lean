@@ -70,12 +70,10 @@ section Ring
 
 variable {A : Type*} [Ring A] (v : Valuation A Γ)
 
-/--
-Given a linearly ordered commutative group with zero `Γ` such that `Γˣ` is
+/-- Given a linearly ordered commutative group with zero `Γ` such that `Γˣ` is
 nontrivial cyclic, a valuation `v : A → Γ` on a ring `A` is _discrete_, if
 `genLTOne Γˣ` belongs to the image. Note that the latter is equivalent to
-asking that `1 : ℤ` belongs to the image of the corresponding additive valuation.
--/
+asking that `1 : ℤ` belongs to the image of the corresponding additive valuation. -/
 class IsRankOneDiscrete : Prop where
   exists_generator_lt_one' : ∃ (γ : Γˣ), zpowers γ = v.valueGroup ∧ γ < 1
 

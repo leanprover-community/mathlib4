@@ -133,8 +133,7 @@ theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     · congr; push_cast; simp only [fract]; ring
     exact (abs_sub_lt_one_of_floor_eq_floor hxy.symm).le
 
-/--
-_Dirichlet's approximation theorem:_
+/-- _Dirichlet's approximation theorem:_
 For any real number `ξ` and positive natural `n`, there is a natural number `k`,
 with `0 < k ≤ n` such that `|k*ξ - round(k*ξ)| ≤ 1/(n+1)`.
 -/
@@ -165,12 +164,10 @@ theorem exists_rat_abs_sub_le_and_den_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
   rwa [← abs_of_pos hk₀', Rat.cast_div, Rat.cast_intCast, Rat.cast_intCast, ← abs_mul, sub_mul,
     div_mul_cancel₀ _ hk₀'.ne', mul_comm]
 
-/--
-_Simultaneous Dirichlet's approximation theorem:_
+/-- _Simultaneous Dirichlet's approximation theorem:_
 For any `d`-tuple of real numbers `ξ` and positive natural `n`,
 there exist a natural `k` with `0 < k ≤ n ^ d` and a `d`-tuple of integers `j`
-with `|k * ξ i - j i| < 1 / n` for all `i`.
--/
+with `|k * ξ i - j i| < 1 / n` for all `i`. -/
 theorem exists_pi_nat_abs_mul_sub_lt {d n : ℕ} (ξ : Fin d → ℝ) (n_pos : 0 < n) :
     ∃ j : Fin d → ℤ, ∃ k : ℕ, 0 < k ∧ k ≤ n ^ d ∧ ∀ i, |k * ξ i - j i| < 1 / n := by
   let f (m : ℕ) (i : Fin d) : ℤ := ⌊fract (ξ i * m) * n⌋
@@ -561,12 +558,10 @@ theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :
       (mod_cast toNat_of_nonneg huv₀.le : ((u - ⌊ξ⌋ * v).toNat : ℚ) = u - ⌊ξ⌋ * v),
       cast_natCast, inv_div, sub_div, mul_div_cancel_right₀ _ Hv, add_sub_cancel]
 
-/--
-The main result, _Legendre's Theorem_ on rational approximation:
+/-- The main result, _Legendre's Theorem_ on rational approximation:
 if `ξ` is a real number and `q` is a rational number such that `|ξ - q| < 1/(2*q.den^2)`,
 then `q` is a convergent of the continued fraction expansion of `ξ`.
-This version uses `Real.convergent`.
--/
+This version uses `Real.convergent`. -/
 theorem exists_rat_eq_convergent {q : ℚ} (h : |ξ - q| < 1 / (2 * (q.den : ℝ) ^ 2)) :
     ∃ n, q = ξ.convergent n := by
   refine q.num_div_den ▸ exists_rat_eq_convergent' ⟨?_, fun hd => ?_, ?_⟩

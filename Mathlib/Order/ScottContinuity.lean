@@ -164,17 +164,21 @@ lemma UpperScottContinuousOn.snd {D} : UpperScottContinuousOn D (Prod.snd : α �
 
 @[deprecated (since := "2026-11-08")] alias ScottContinuousOn.snd := UpperScottContinuousOn.snd
 
-/-- A function between preorders is said to be upper Scott continuous if it preserves `IsLUB`
+/--
+A function between preorders is said to be upper Scott continuous if it preserves `IsLUB`
 on directed sets.
 
 It can be shown that a function is Scott continuous if and only if it is continuous w.r.t. the
-upper Scott topology. -/
+upper Scott topology.
+-/
 @[to_dual (attr := fun_prop)
-/-- A function between preorders is said to be Scott continuous for infima if it preserves `IsGLB`
+/--
+A function between preorders is said to be Scott continuous for infima if it preserves `IsGLB`
 on codirected sets.
 
 It can be shown that a function is Scott continuous if and only if it is continuous w.r.t. the
-lower Scott topology. -/
+lower Scott topology.
+-/
 ]
 def UpperScottContinuous (f : α → β) : Prop :=
   ∀ ⦃d : Set α⦄, d.Nonempty → DirectedOn (· ≤ ·) d → ∀ ⦃a⦄, IsLUB d a → IsLUB (f '' d) (f a)

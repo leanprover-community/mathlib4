@@ -191,8 +191,7 @@ def lift (d : D) : C :=
 def homToLift (d : D) : d ⟶ F.obj (lift F d) :=
   (Classical.arbitrary (StructuredArrow d F)).hom
 
-/--
-We provide an induction principle for reasoning about `lift` and `homToLift`.
+/-- We provide an induction principle for reasoning about `lift` and `homToLift`.
 We want to perform some construction (usually just a proof) about
 the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
@@ -532,8 +531,7 @@ def lift (d : D) : C :=
 def homToLift (d : D) : F.obj (lift F d) ⟶ d :=
   (Classical.arbitrary (CostructuredArrow F d)).hom
 
-/--
-We provide an induction principle for reasoning about `lift` and `homToLift`.
+/-- We provide an induction principle for reasoning about `lift` and `homToLift`.
 We want to perform some construction (usually just a proof) about
 the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices

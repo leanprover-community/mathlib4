@@ -162,8 +162,7 @@ lemma lt_iff :
 
 end NonUnitalSemiring
 
-/--
-When `R` is a non-unital ring, to construct a `StarOrderedRing` instance it suffices to
+/-- When `R` is a non-unital ring, to construct a `StarOrderedRing` instance it suffices to
 show that the nonnegative elements are precisely those elements in the `AddSubmonoid` generated
 by `star s * s` for `s : R`. -/
 lemma of_nonneg_iff [NonUnitalRing R] [PartialOrder R] [StarRing R]

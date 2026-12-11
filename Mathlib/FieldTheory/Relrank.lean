@@ -309,7 +309,8 @@ theorem relfinrank_sup_left_le (h : A.relfinrank B ≠ 0) :
   exact Cardinal.toNat_le_toNat (relrank_sup_left_le h) h
 
 variable {A B} in
-/-- If `A.relrank B` is finite, adjoining `C` to both sides does not increase relative rank.
+/--
+If `A.relrank B` is finite, adjoining `C` to both sides does not increase relative rank.
 
 If finiteness doesn't hold, counterexamples can be found: take $A = ℚ$, $B = ℚ(t)$ and $C = ℝ$ as
 subfields of $ℝ(t)$, we have $[B ⊔ C : A ⊔ C] = [ℝ(t) : ℝ] = 𝔠 > ℵ₀ = [B : A]$

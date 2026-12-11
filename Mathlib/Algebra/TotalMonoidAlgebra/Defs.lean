@@ -833,7 +833,8 @@ lemma of'_commute [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] {a : M}
     (h : ∀ a', AddCommute a a') (f : TotalAddMonoidAlgebra R M) : Commute (of' R M a) f :=
   single_commute h .one_left f
 
-/-- `TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
+/--
+`TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
 monoid algebra.
 
 The factors are ordered as the coefficient followed by the index, while

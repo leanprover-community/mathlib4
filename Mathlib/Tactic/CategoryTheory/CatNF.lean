@@ -22,7 +22,8 @@ this simp set.
 
 public meta section
 
-/-- The `cat_nf` simp set records normal forms in category theory.
+/--
+The `cat_nf` simp set records normal forms in category theory.
 
 Definitional unfolding theorems for functors, natural transformations and other categorical
 structures usually belong to this simp set.
@@ -41,7 +42,8 @@ register_simp_attr cat_nf
 
 open Lean Meta Elab Command Std Tactic
 
-/-- `cat_nf% foo` simplifies the term `foo` using the `cat_nf` simp set.
+/--
+`cat_nf% foo` simplifies the term `foo` using the `cat_nf` simp set.
 
 If `foo` is a proof, then its type is simplified instead.
 For instance, `cat_nf% (f ≫ g) ≫ h` will be the term `f ≫ g ≫ h`, while

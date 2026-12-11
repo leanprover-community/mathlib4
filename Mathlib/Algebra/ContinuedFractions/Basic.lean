@@ -227,8 +227,7 @@ def SimpContFract.IsContFract [One α] [Zero α] [LT α]
     (↑s : GenContFract α).partDens.get? n = some bₙ → 0 < bₙ
 
 variable (α) in
-/--
-A _(regular) continued fraction_ ((r)cf) is a simple continued fraction (scf) whose partial
+/-- A _(regular) continued fraction_ ((r)cf) is a simple continued fraction (scf) whose partial
 denominators are all positive. It is the subtype of scfs that satisfy `SimpContFract.IsContFract`.
 -/
 def ContFract [One α] [Zero α] [LT α] :=

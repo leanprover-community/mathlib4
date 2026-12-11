@@ -300,8 +300,7 @@ def costarAdjForget : costar X ⊣ forget X := (Monad.adj _).comp (algebraEquivU
 instance : (costar X).IsLeftAdjoint := ⟨_, ⟨costarAdjForget X⟩⟩
 
 /-- Note that the binary coproducts assumption is necessary: the existence of a left adjoint to
-`Under.forget X` is equivalent to the existence of each binary coproduct `X ⨿ -`.
--/
+`Under.forget X` is equivalent to the existence of each binary coproduct `X ⨿ -`. -/
 instance : (forget X).IsRightAdjoint := ⟨_, ⟨costarAdjForget X⟩⟩
 
 end HasBinaryCoproducts

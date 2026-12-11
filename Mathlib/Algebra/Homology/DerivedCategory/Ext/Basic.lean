@@ -238,12 +238,10 @@ noncomputable instance : AddCommGroup (Ext X Y n) :=
   letI := HasDerivedCategory.standard C
   homEquiv.addCommGroup
 
-/--
-The map from `Ext X Y n` to a `ShiftedHom` type in the _constructed_ derived
+/-- The map from `Ext X Y n` to a `ShiftedHom` type in the _constructed_ derived
 category given by `HasDerivedCategory.standard`: this definition is introduced
 only in order to prove properties of the abelian group structure on `Ext`-groups.
-Do not use this definition: use the more general `hom` instead.
--/
+Do not use this definition: use the more general `hom` instead. -/
 noncomputable abbrev hom' (α : Ext X Y n) :
     letI := HasDerivedCategory.standard C
     ShiftedHom ((singleFunctor C 0).obj X) ((singleFunctor C 0).obj Y) (n : ℤ) :=

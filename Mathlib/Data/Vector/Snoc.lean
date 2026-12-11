@@ -94,10 +94,8 @@ def revInductionOn {C : ∀ {n : ℕ}, Vector α n → Sort*} {n : ℕ} (v : Vec
     nil
     (@fun n x xs (r : C xs.reverse) => cast (by simp) <| snoc xs.reverse x r)
 
-/--
-Define `C v w` by _reverse_ induction on a pair of vectors `v : Vector α n` and
-`w : Vector β n`.
--/
+/-- Define `C v w` by _reverse_ induction on a pair of vectors `v : Vector α n` and
+`w : Vector β n`. -/
 @[elab_as_elim]
 def revInductionOn₂ {C : ∀ {n : ℕ}, Vector α n → Vector β n → Sort*} {n : ℕ}
     (v : Vector α n) (w : Vector β n)
@@ -113,10 +111,8 @@ def revInductionOn₂ {C : ∀ {n : ℕ}, Vector α n → Vector β n → Sort*}
     (@fun n x y xs ys (r : C xs.reverse ys.reverse) =>
       cast (by simp) <| snoc xs.reverse ys.reverse x y r)
 
-/--
-Define `C v` by _reverse_ case analysis, i.e. by handling the cases `nil` and `xs.snoc x`
-separately
--/
+/-- Define `C v` by _reverse_ case analysis, i.e. by handling the cases `nil` and `xs.snoc x`
+separately -/
 @[elab_as_elim]
 def revCasesOn {C : ∀ {n : ℕ}, Vector α n → Sort*} {n : ℕ} (v : Vector α n)
     (nil : C nil)

@@ -126,10 +126,8 @@ lemma range_coe_principal {S : Set ι} :
 @[simp] lemma eventually (x : Πʳ i, [R i, A i]_[𝓕]) : ∀ᶠ i in 𝓕, x i ∈ A i := x.property
 
 variable (𝓕) in
-/--
-The _structure map_ of the restricted product is the obvious inclusion from `Π i, A i`
-into `Πʳ i, [R i, A i]_[𝓕]`.
--/
+/-- The _structure map_ of the restricted product is the obvious inclusion from `Π i, A i`
+into `Πʳ i, [R i, A i]_[𝓕]`. -/
 def structureMap (x : Π i, A i) : Πʳ i, [R i, A i]_[𝓕] :=
   ⟨fun i ↦ x i, .of_forall fun i ↦ (x i).property⟩
 

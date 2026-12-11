@@ -45,19 +45,15 @@ open Polynomial
 
 namespace Polynomial
 
-/--
-Given an ideal `𝓟` of a commutative semiring `R`, we say that a polynomial `f : R[X]`
-is _weakly Eisenstein at `𝓟`_ if `∀ n, n < f.natDegree → f.coeff n ∈ 𝓟`.
--/
+/-- Given an ideal `𝓟` of a commutative semiring `R`, we say that a polynomial `f : R[X]`
+is _weakly Eisenstein at `𝓟`_ if `∀ n, n < f.natDegree → f.coeff n ∈ 𝓟`. -/
 @[mk_iff]
 structure IsWeaklyEisensteinAt [CommSemiring R] (f : R[X]) (𝓟 : Ideal R) : Prop where
   mem : ∀ {n}, n < f.natDegree → f.coeff n ∈ 𝓟
 
-/--
-Given an ideal `𝓟` of a commutative semiring `R`, we say that a polynomial `f : R[X]`
+/-- Given an ideal `𝓟` of a commutative semiring `R`, we say that a polynomial `f : R[X]`
 is _Eisenstein at `𝓟`_ if `f.leadingCoeff ∉ 𝓟`, `∀ n, n < f.natDegree → f.coeff n ∈ 𝓟` and
-`f.coeff 0 ∉ 𝓟 ^ 2`.
--/
+`f.coeff 0 ∉ 𝓟 ^ 2`. -/
 @[mk_iff]
 structure IsEisensteinAt [CommSemiring R] (f : R[X]) (𝓟 : Ideal R) : Prop where
   leading : f.leadingCoeff ∉ 𝓟

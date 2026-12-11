@@ -358,8 +358,7 @@ theorem ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto {Ω ι : 
   have key := tendsto_measure_of_null_frontier_of_tendsto' μs_lim (by simpa using E_nullbdry)
   exact (ENNReal.tendsto_toNNReal (measure_ne_top (↑μ) E)).comp key
 
-/--
-One implication of the portmanteau theorem:
+/-- One implication of the portmanteau theorem:
 Weak convergence of probability measures implies that if a set is clopen, then the limit of the
 measures of the set equals the measure of the set under the limit probability measure.
 -/
@@ -588,8 +587,7 @@ theorem tendsto_of_forall_isOpen_le_liminf' {ι : Type*} {μ : ProbabilityMeasur
   apply tendsto_of_forall_isOpen_le_liminf_nat' fun G hG ↦ ?_
   exact (h_opens G hG).trans (liminf_le_liminf_of_le hu)
 
-/--
-One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
+/-- One implication of the portmanteau theorem: if for all open sets `G` we have the liminf
 condition `μ(G) ≤ liminf μsₙ(G)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 Formulated here for countably generated filters. -/
 theorem tendsto_of_forall_isOpen_le_liminf {ι : Type*} {μ : ProbabilityMeasure Ω}
@@ -639,8 +637,7 @@ lemma tendsto_of_forall_isClosed_limsup_le_nat {μs : ℕ → ProbabilityMeasure
   convert! obs
   simp
 
-/--
-One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
+/-- One implication of the portmanteau theorem: if for all closed sets `F` we have the limsup
 condition `limsup μsₙ(F) ≤ μ(F)`, then the measures `μsₙ` converge weakly to the measure `μ`.
 Formulated here for countably generated filters. -/
 theorem tendsto_of_forall_isClosed_limsup_le

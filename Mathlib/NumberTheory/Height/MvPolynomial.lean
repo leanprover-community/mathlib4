@@ -294,8 +294,7 @@ private lemma mulHeight_constantCoeff_le_mulHeightBound {p : ι' → MvPolynomia
 variable [Finite ι]
 
 open Real Finsupp Multiset in
-/--
-Let `K` be a field with an admissible family of absolute values (giving rise
+/-- Let `K` be a field with an admissible family of absolute values (giving rise
 to a multiplicative height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,
@@ -367,8 +366,7 @@ theorem mulHeight_eval_le' {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i
   ⟨_, by positivity, mulHeight_eval_le hp⟩
 
 open Real in
-/--
-Let `K` be a field with an admissible family of absolute values (giving rise
+/-- Let `K` be a field with an admissible family of absolute values (giving rise
 to a logarithmic height).
 Let `p` be a family (indexed by `ι'`) of homogeneous polynomials in variables indexed by
 the finite type `ι` and of the same degree `N`. Then for any `x : ι →  K`,

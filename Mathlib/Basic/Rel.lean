@@ -331,10 +331,8 @@ lemma image_eq_biUnion : R.image s = ⋃ x ∈ s, {y | x ~[R] y} := by grind [Se
 lemma preimage_eq_biUnion : R.preimage t = ⋃ y ∈ t, {x | x ~[R] y} := by grind [Set.mem_iUnion]
 
 variable (R t) in
-/--
-Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related _only_
-to elements of `S`. Other generalization of `Function.preimage`.
--/
+/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related _only_
+to elements of `S`. Other generalization of `Function.preimage`. -/
 def core : Set α := {a | ∀ ⦃b⦄, a ~[R] b → b ∈ t}
 
 @[simp, grind =] lemma mem_core : a ∈ R.core t ↔ ∀ ⦃b⦄, a ~[R] b → b ∈ t := .rfl

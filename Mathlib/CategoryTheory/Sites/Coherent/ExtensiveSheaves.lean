@@ -33,10 +33,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 
 variable [FinitaryPreExtensive C]
 
-/--
-A presieve is _extensive_ if it is finite and its arrows induce an isomorphism from the
-coproduct to the target.
--/
+/-- A presieve is _extensive_ if it is finite and its arrows induce an isomorphism from the
+coproduct to the target. -/
 class Presieve.Extensive {X : C} (R : Presieve X) : Prop where
   /-- `R` consists of a finite collection of arrows that together induce an isomorphism from the
   coproduct of their sources. -/

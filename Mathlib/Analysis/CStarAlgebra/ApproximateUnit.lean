@@ -139,10 +139,8 @@ open Metric Filter
 
 open scoped Topology
 
-/--
-An _increasing approximate unit_ in a C⋆-algebra is an approximate unit contained in the
-closed unit ball of nonnegative elements.
--/
+/-- An _increasing approximate unit_ in a C⋆-algebra is an approximate unit contained in the
+closed unit ball of nonnegative elements. -/
 structure Filter.IsIncreasingApproximateUnit (l : Filter A) : Prop extends l.IsApproximateUnit where
   eventually_nonneg : ∀ᶠ x in l, 0 ≤ x
   eventually_norm : ∀ᶠ x in l, ‖x‖ ≤ 1

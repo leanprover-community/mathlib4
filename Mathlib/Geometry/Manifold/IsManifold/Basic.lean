@@ -1054,13 +1054,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x : M}
 
-/--
-Definitional identification between the tangent space of a manifold at a point and the
+/-- Definitional identification between the tangent space of a manifold at a point and the
 model space. _Do not use_, unless when setting up foundational properties of the tangent space:
 this definition is a technical detail related to our specific implementation of tangent spaces,
 but it has no mathematical meaning. The mathematically meaningful version of this definition
-is the derivative of the extended chart at `x`, in its `mvfderiv` version.
--/
+is the derivative of the extended chart at `x`, in its `mvfderiv` version. -/
 def tangentSpaceCastModel (x : M) : TangentSpace I x ≃L[𝕜] E where
   toFun v := v
   invFun v := v

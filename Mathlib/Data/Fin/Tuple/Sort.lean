@@ -285,10 +285,8 @@ theorem isStable_iff {α γ : Type*} [LinearOrder α] (f : α → γ) (σ : Equi
   · intro h i j hfij
     exact (h hfij).mpr
 
-/--
-`sort f ∘ Fin.rev` is a stable sort exactly when `f` is injective: on tied values it orders
-them by _decreasing_ index, the opposite of the stable `sortDesc f`.
--/
+/-- `sort f ∘ Fin.rev` is a stable sort exactly when `f` is injective: on tied values it orders
+them by _decreasing_ index, the opposite of the stable `sortDesc f`. -/
 theorem isStable_sort_comp_rev_iff :
     IsStable f (sort f ∘ Fin.rev) ↔ Function.Injective f := by
   refine ⟨fun hσ => ?_, fun inj => ?_⟩

@@ -49,8 +49,7 @@ variable {A : Type u₃} [Category.{v₃} A]
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable {L : GrothendieckTopology A}
 
-/--
-A functor `G : (C, J) ⥤ (D, K)` between sites is _cover-preserving_
+/-- A functor `G : (C, J) ⥤ (D, K)` between sites is _cover-preserving_
 if for all covering sieves `R` in `C`, `R.functorPushforward G` is a covering sieve in `D`.
 -/
 structure CoverPreserving (G : C ⥤ D) : Prop where

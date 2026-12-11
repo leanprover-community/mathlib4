@@ -149,10 +149,8 @@ theorem initialMul_inv (X : C) [HasBinaryProduct (⊥_ C) X] : (initialMul X).in
 
 end
 
-/--
-If `C` has an initial object such that every morphism _to_ it is an isomorphism, then `C`
-has strict initial objects.
--/
+/-- If `C` has an initial object such that every morphism _to_ it is an isomorphism, then `C`
+has strict initial objects. -/
 theorem hasStrictInitialObjects_of_initial_is_strict [HasInitial C]
     (h : ∀ (A) (f : A ⟶ ⊥_ C), IsIso f) : HasStrictInitialObjects C :=
   { out := fun {I A} f hI =>
@@ -251,10 +249,8 @@ theorem terminal.subsingleton_to {A : C} : Subsingleton (⊤_ C ⟶ A) :=
 
 end
 
-/--
-If `C` has an object such that every morphism _from_ it is an isomorphism, then `C`
-has strict terminal objects.
--/
+/-- If `C` has an object such that every morphism _from_ it is an isomorphism, then `C`
+has strict terminal objects. -/
 theorem hasStrictTerminalObjects_of_terminal_is_strict (I : C) (h : ∀ (A) (f : I ⟶ A), IsIso f) :
     HasStrictTerminalObjects C :=
   { out := fun {I' A} f hI' =>

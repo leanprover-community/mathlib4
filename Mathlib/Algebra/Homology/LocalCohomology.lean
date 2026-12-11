@@ -158,11 +158,9 @@ end Diagrams
 
 end localCohomology
 
-/-!
-We give two models for the local cohomology with support in an ideal `J`: first in terms of
+/-! We give two models for the local cohomology with support in an ideal `J`: first in terms of
 the powers of `J` (`localCohomology`), then in terms of _all_ ideals with radical
-containing `J` (`localCohomology.ofSelfLERadical`).
--/
+containing `J` (`localCohomology.ofSelfLERadical`). -/
 
 section ModelsForLocalCohomology
 
@@ -176,10 +174,8 @@ of `Ext^i(R/J^t, M)` over all powers `t : ℕ`. -/
 def localCohomology (J : Ideal R) (i : ℕ) : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
   ofDiagram (idealPowersDiagram J) i
 
-/--
-Local cohomology as the direct limit of `Ext^i(R/J', M)` over _all_ ideals `J'` with radical
-containing `J`.
--/
+/-- Local cohomology as the direct limit of `Ext^i(R/J', M)` over _all_ ideals `J'` with radical
+containing `J`. -/
 def localCohomology.ofSelfLERadical (J : Ideal R) (i : ℕ) : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
   ofDiagram.{u} (selfLERadicalDiagram.{u} J) i
 

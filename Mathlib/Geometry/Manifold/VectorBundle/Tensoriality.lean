@@ -63,10 +63,8 @@ variable
 
 variable {A : Type*} [AddCommGroup A] [Module 𝕜 A]
 
-/--
-An operation `Φ` on sections of a vector bundle `V` over `M` is _tensorial_ at `x : M`, if it
-respects addition and scalar multiplication by germs of differentiable functions at `f`.
--/
+/-- An operation `Φ` on sections of a vector bundle `V` over `M` is _tensorial_ at `x : M`, if it
+respects addition and scalar multiplication by germs of differentiable functions at `f`. -/
 structure TensorialAt (Φ : (Π x : M, V x) → A) (x : M) : Prop where
   smul : ∀ {f : M → 𝕜} {σ : Π x : M, V x}, MDiffAt f x → MDiffAt (T% σ) x → Φ (f • σ) = f x • Φ σ
   add : ∀ {σ σ'}, MDiffAt (T% σ) x → MDiffAt (T% σ') x → Φ (σ + σ') = Φ σ + Φ σ'
@@ -130,8 +128,7 @@ theorem sum (hΦ : TensorialAt I F Φ x) {ι : Type*} {s : Finset ι} (σ : ι �
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F']
   [ContMDiffVectorBundle 1 F V I] [ContMDiffVectorBundle 1 F' V' I]
 
-/--
-If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
+/-- If the operation `Φ` on sections of a vector bundle `V` is tensorial at `x`, then it depends
 only on the value of the section at `x`. -/
 lemma pointwise (hΦ : TensorialAt I F Φ x) {σ σ' : Π x : M, V x}
     (hσ : MDiffAt (T% σ) x) (hσ' : MDiffAt (T% σ') x) (hσσ' : σ x = σ' x) :

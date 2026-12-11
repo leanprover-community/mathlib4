@@ -75,10 +75,8 @@ variable {R : Type*} [Ring R] {M N : Type*} [TopologicalSpace M] [TopologicalSpa
 
 open ContinuousLinearMap
 
-/--
-Two submodules `p` and `q` are _topological complements_ if they are algebraic complements and
-the projection on `p` along `q` is continuous.
--/
+/-- Two submodules `p` and `q` are _topological complements_ if they are algebraic complements and
+the projection on `p` along `q` is continuous. -/
 @[pp_nodot]
 structure IsTopCompl (p q : Submodule R M) : Prop where
   isCompl : IsCompl p q

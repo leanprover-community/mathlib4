@@ -61,10 +61,8 @@ a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
 @[expose] public section
 
-/--
-A _Coxeter matrix_ is a symmetric matrix of natural numbers whose diagonal entries are equal to
-1 and whose off-diagonal entries are not equal to 1.
--/
+/-- A _Coxeter matrix_ is a symmetric matrix of natural numbers whose diagonal entries are equal to
+1 and whose off-diagonal entries are not equal to 1. -/
 @[ext]
 structure CoxeterMatrix (B : Type*) where
   /-- The underlying matrix of the Coxeter matrix. -/

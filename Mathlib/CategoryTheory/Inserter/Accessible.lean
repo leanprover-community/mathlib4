@@ -15,7 +15,8 @@ import Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc
 import Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
-/-! # Inserter categories are accessible
+/-!
+# Inserter categories are accessible
 
 In this file, we show that categories of inserters are accessible in good situations.
 
@@ -141,7 +142,8 @@ local macro "iio% " i:term:max j:term:max : term => `((⟨$i, by valid⟩ : Set.
 /-- `iic% i j` builds i as a term of `Set.Iic j` using `valid` to discharge the side goal. -/
 local macro "iic% " i:term:max j:term:max : term => `((⟨$i, by valid⟩ : Set.Iic $j))
 
-/-- A structure that partially encodes the chain to be constructed for the proof of
+/--
+A structure that partially encodes the chain to be constructed for the proof of
 Lemma 4.5 from [positselski2024], with its requirements.
 
 Given an inserter `F(E) ⟶ G(E)`, a regular cardinal κ and an element `i` in a `SuccOrder Λ`,
@@ -183,7 +185,8 @@ This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξ�
 
 Later, we transform the assignment `j ↦ PartialChainUpTo κ Λ E j` into a
 presheaf of types on `Λ` so that we can use `Functor.WellOrderInductionData`.
-From a section of that presheaf, we will extract the chain out of `Λ`. -/
+From a section of that presheaf, we will extract the chain out of `Λ`.
+-/
 @[ext]
 structure PartialChainUpTo (Λ : Type*) [Preorder Λ] [SuccOrder Λ]
     (E : Inserter F G) (i : Λ) where
@@ -476,7 +479,8 @@ section limit
 /- This section sets up the limit case of the transfinite induction extending a partial
 chain to a section of `PartialChainUpTo.functor`. -/
 
-/-- A wrapper type around sections of the restriction of `PartialChainUpTo.functor` to
+/--
+A wrapper type around sections of the restriction of `PartialChainUpTo.functor` to
 `Set.Iio j`.
 
 Terms of this types are (strictly) compatible systems `i ↦ Sᵢ : PartialChainUpTo κ Λ E i`
@@ -484,7 +488,8 @@ for `i < j`. For `S : ISeg κ Λ E j`, and `i < j`, we’ll write `Sᵢ` in docs
 to denote the value of `S` at `i`.
 
 Wrapping this type in a `def` is useful as directly using sections yields very poor typing at
-`implicit_reducible` transparency. -/
+`implicit_reducible` transparency.
+-/
 @[implicit_reducible]
 def ISeg (E : Inserter F G) (j : Λ) : Type _ :=
   ((OrderHom.Subtype.val (· ∈ Set.Iio j)).monotone.functor.op ⋙
@@ -518,14 +523,16 @@ abbrev ξ'ObjIso (S : ISeg κ Λ E j) (i k : Λ) (hi : i ≤ k) (hij : k < j) :
     S.ξ' (iio% i j) ≅ (S.val k).ξ.obj (iic% i k) :=
   eqToIso <| congr($(S.prop i k hi hij).ξ.obj _).symm
 
-/-- Repackage the `ξ` fields of all the `PartialChainUpTo`s constituting an `ISeg κ Λ E j`
+/--
+Repackage the `ξ` fields of all the `PartialChainUpTo`s constituting an `ISeg κ Λ E j`
 into a functor out of `Set.Iio j`.
 
 More precisely, `S : ISeg κ Λ E j` encodes a strictly compatible system (for indices `< j`) of
 `PartialChainUpTo κ Λ E`s. Given `k < j`, each component `Sₖ` of `S` bundles a compatible
 system of κ-presentable objects over `E.obj` (via `Sₖ.ξ : Set.Iic k ⥤ …`), so the
 construction `k ↦ Sₖ.ξ k` extracts a functor
-`Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`. -/
+`Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`.
+-/
 @[implicit_reducible]
 def ξ (S : ISeg κ Λ E j) :
     Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
@@ -772,13 +779,15 @@ lemma exists_extension_isSuccLimit [NoMaxOrder Λ] [IsCardinalAccessibleCategory
 
 end ISeg
 
-/-- A wrapper around sections of `PartialChainUpTo.functor`.
+/--
+A wrapper around sections of `PartialChainUpTo.functor`.
 
 Terms of this types are (strictly) compatible systems `i ↦ Sᵢ : PartialChainUpTo κ Λ E i`.
 For `S : Seg κ Λ E j`, we’ll write `Sᵢ` in docstrings to denote the value of `S` at `i`.
 
 Again, this is mostly needed to provide good typing where direct use of `Sections.val` would
-lead to transparency issues. -/
+lead to transparency issues.
+-/
 @[implicit_reducible]
 def Seg (E : Inserter F G) : Type _ := (PartialChainUpTo.functor κ Λ E).sections
 
@@ -806,12 +815,14 @@ def ξObjIso (i k : Λ) (hi : i ≤ k) :
     S.ξ i ≅ (S.val (op k)).ξ.obj (iic% i k) :=
   eqToIso <| S.ξ_obj_eq i k hi
 
-/-- Given `S : Seg κ Λ E`, extract the `ξ` fields of the components of `S` and packages them into a
+/--
+Given `S : Seg κ Λ E`, extract the `ξ` fields of the components of `S` and packages them into a
 a functor out of Λ. This is similar to the construction `ISeg.ξ`: the value at `i : Λ` is `Sᵢ.ξ i`
 (recall that `Sᵢ` is a `PartialChainUpTo κ Λ E i`).
 
 Functors constructed this way are going to be the chains that we use for the proof of
-[positselski2024], 4.5. -/
+[positselski2024], 4.5.
+-/
 @[implicit_reducible]
 def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
   obj := S.ξ
@@ -830,9 +841,11 @@ def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj whe
         (⟨v, by simpa using (leOfHom g)⟩ : Set.Iic w) ⟶ iic% w w).op).ξ).symm
     simp [ξObjIso, ξ, e, Functor.congr_hom this, trunc]
 
-/-- Given, `S : Seg κ Λ E` and `u < v`,
+/--
+Given, `S : Seg κ Λ E` and `u < v`,
 this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
-(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v`). -/
+(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v`).
+-/
 def ψ (u v : Λ) (huv : u < v := by valid) :
     F.obj (S.functor.obj u).left.obj ⟶ G.obj (S.functor.obj v).left.obj :=
   F.map (S.ξObjIso u v huv.le).hom.left.hom ≫
@@ -1066,7 +1079,8 @@ lemma exists_seg_of_pentagon
     simp [hv₀]
 
 open PartialChainUpTo Order Limits in
-/-- The key technical ingredient in the proof that inserters are accessible: given a diagram
+/--
+The key technical ingredient in the proof that inserters are accessible: given a diagram
 ```
      F(u)      F(v)
 F(S) --> F(T) ---> F(E)
