@@ -25,8 +25,6 @@ namespace WithConv
 
 variable {R A : Type*}
 
-/-! ### Topology -/
-
 section Topology
 
 variable [TopologicalSpace A]
@@ -66,8 +64,6 @@ theorem toHomeomorph_continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Modul
 
 end Topology
 
-/-! ### Uniform structure -/
-
 section Uniform
 
 variable [UniformSpace A]
@@ -81,8 +77,6 @@ instance [CompleteSpace A] : CompleteSpace (WithConv A) :=
   (isUniformInducing_ofConv.completeSpace_congr ofConv_surjective).2 ‹_›
 
 end Uniform
-
-/-! ### Metric -/
 
 section Metric
 
