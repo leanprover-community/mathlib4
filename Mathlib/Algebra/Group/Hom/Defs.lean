@@ -896,7 +896,7 @@ theorem MulHom.comp_id [Mul M] [Mul N] (f : M →ₙ* N) : f.comp (MulHom.id M) 
 
 @[to_additive (attr := simp)]
 theorem MonoidHom.comp_id [MulOne M] [MulOne N] (f : M →* N) :
-    f.comp (MonoidHom.id M) = f := MonoidHom.ext fun _ => rfl
+    f.comp (MonoidHom.id M) = f := rfl
 
 @[to_additive (attr := simp)]
 theorem OneHom.id_comp [One M] [One N] (f : OneHom M N) : (OneHom.id N).comp f = f :=

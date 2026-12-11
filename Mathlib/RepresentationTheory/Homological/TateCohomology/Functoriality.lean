@@ -62,17 +62,13 @@ lemma cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep
     (e1 : G ≃* H) (e2 : H ≃* Q) (φ : M ⟶ res e1 N) (ψ : N ⟶ res e2 P) :
     cochainsMap (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom).map ψ) =
       cochainsMap e1 φ ≫ cochainsMap e2 ψ := by
-  simp only [CochainComplex.ConnectData.map_comp_map, cochainsMap, MulEquiv.toMonoidHom_trans,
-    MulEquiv.toMonoidHom_eq_coe, Rep.hom_comp, Representation.IntertwiningMap.comp_toLinearMap]
-  congr -- this is defEq abusive but I don't know how to fix
-  simp [← chainsMap_comp]
+  simp [cochainsMap, CochainComplex.ConnectData.map_comp_map, ← chainsMap_comp,
+    ← groupCohomology.cochainsMap_comp, MulEquiv.symm_trans, resMap, ← Rep.ofHom_comp,
+    Representation.IntertwiningMap.comp]
 
 @[simp]
 lemma cochainsMap_id {M : Rep R G} : cochainsMap (MulEquiv.refl G) (𝟙 M) = 𝟙 _ := by
-  rw [← CochainComplex.ConnectData.map_id]
-  unfold cochainsMap
-  congr
-  simp [← chainsMap_id]
+  simp [cochainsMap, Representation.IntertwiningMap.mk_id]
 
 /-- The map `tateCohomology M n ⟶ tateCohomology N n` on `n`-th Tate cohomology induced by a group
 isomorphism `e : G ≃* H` and a representation morphism `φ : M ⟶ Res e N`. -/
@@ -87,16 +83,9 @@ lemma map_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep R H} {P
       map e1 φ n ≫ map e2 ψ n := by
   rw [map, cochainsMap_comp, HomologicalComplex.homologyMap_comp]
 
--- Here we give this attribute because the following example fails
--- `example {M : Rep R G} : res (MulEquiv.refl G) M = M := by with_implicit rfl`
--- which boils down to
--- `example : MonoidHom.ofClass (MulEquiv.refl G) = MonoidHom.id G := by with_implicit rfl`
--- if without this attribute then we have to do `unfold map` and `rw [map]` would fail
-attribute [local implicit_reducible] MulEquiv.refl Equiv.refl in
 lemma map_id {M : Rep R G} (n : ℤ) :
     map (MulEquiv.refl G) (𝟙 M) n = 𝟙 (tateCohomology M n) := by
-  rw [map, cochainsMap_id, HomologicalComplex.homologyMap_id]
-  dsimp [tateCohomology, tateCohomologyFunctor]
+  simp [map, tateCohomology, tateCohomologyFunctor]
 
 lemma map_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} (he : e1 = e2) {φ : M ⟶ res e1 N}
     {ψ : M ⟶ res e2 N} (h : φ.hom.toLinearMap = ψ.hom.toLinearMap) (n : ℤ) :
@@ -110,10 +99,8 @@ noncomputable def mapIso {M : Rep R G} (e : G ≃* H) {N : Rep R H} (e' : M.V �
     (he : ∀ (g : G), e' ∘ₗ M.ρ g = N.ρ (e g) ∘ₗ e') (n : ℤ) :
     tateCohomology M n ≅ tateCohomology N n where
   hom := map e (Rep.ofHom ⟨e', by simp [he]⟩) n
-  inv := map e.symm (Rep.ofHom ⟨e'.symm, e.surjective.forall.mpr <| fun g ↦ by
-      apply_fun (fun f ↦ e'.toLinearMap ∘ₗ f ∘ₗ e'.toLinearMap) using fun _ _ h ↦
-        e'.eq_comp_toLinearMap_iff _ _|>.1 <| e'.comp_toLinearMap_eq_iff _ _|>.1 h
-      simp [LinearMap.comp_assoc, he]⟩) n
+  inv := map e.symm (Rep.ofHom ⟨e'.symm, e.surjective.forall.mpr fun g ↦ by
+    simpa using e'.isIntertwining_symm_isIntertwining (σ := N.ρ.comp e) he g⟩) n
   hom_inv_id := by
     rw [← map_comp, ← map_id]
     exact map_congr e.self_trans_symm (by simp) n
