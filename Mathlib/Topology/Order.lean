@@ -248,7 +248,7 @@ that is that its topology equals the indiscrete topology `⊤`.
 
 This can also go by the name "trivial topology" or "codiscrete topology".
 -/
-@[mk_iff]
+@[mk_iff, pibase topology P000129]
 class IndiscreteTopology (α) [TopologicalSpace α] where
   eq_top (α) : ‹TopologicalSpace α› = ⊤
 
