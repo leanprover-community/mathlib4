@@ -82,7 +82,7 @@ theorem absNorm_under_eq_sInf :
     rw [← cast_natCast, cast_mem_ideal_iff, natCast_dvd_natCast] at h₂
     exact lt_iff_not_ge.mp h₀ <| Nat.le_of_dvd (Nat.sInf_mem (Set.nonempty_of_mem h₁)).1 h₂
 
-@[deprecated Ideal.absNorm_dvd_absNorm_of_liesOver +typeChanged (since := "2026-10-24")]
+@[deprecated Ideal.absNorm_dvd_absNorm_of_liesOver +typeChanged (since := "2026-12-11")]
 theorem absNorm_under_dvd_absNorm {S : Type*} [CommRing S] [IsDedekindDomain S] (I : Ideal S) :
     absNorm (under ℤ I) ∣ absNorm I :=
   Ideal.absNorm_dvd_absNorm_of_liesOver _ I
