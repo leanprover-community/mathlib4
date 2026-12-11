@@ -1023,7 +1023,8 @@ requires that `M` is a `C^n` manifold. The definition is put here to avoid impor
 all the smooth bundle structure when defining manifold derivatives. -/
 
 set_option linter.unusedVariables false in
-/-- Let `M` be a manifold modelled on `I : ModelWithCorners 𝕜 E H`. For `x : M`, the type
+/--
+Let `M` be a manifold modelled on `I : ModelWithCorners 𝕜 E H`. For `x : M`, the type
 `TangentSpace I x` is the tangent space to `M` at `x`. It depends on the base field through `I`,
 and is canonically a topological vector space over `𝕜`.
 
