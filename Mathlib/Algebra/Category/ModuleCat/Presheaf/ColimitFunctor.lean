@@ -361,7 +361,7 @@ noncomputable def colimitAdjunction :
     colimitFunctor.{w} hcR ⊣ constFunctor.{w} cR :=
   Adjunction.mkOfHomEquiv
     { homEquiv _ _ := (ModuleColimit.homEquiv _ _).toEquiv
-      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm _ _ _ _ _
+      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm ..
       homEquiv_naturality_right _ _ := ModuleColimit.homEquiv_naturality_right _ _ _ _ }
 
 set_option backward.isDefEq.respectTransparency.types false in

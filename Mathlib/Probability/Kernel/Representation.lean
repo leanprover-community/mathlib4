@@ -25,7 +25,6 @@ of the uniform measure on `[0,1]` by a deterministic map. It corresponds to Lemm
   for a Markov kernel `κ : Kernel X Y` with `Y` a standard Borel space,
   there exists a jointly measurable function `f : X → I → Y` such that for all `a : X`,
   `volume.map (f a) = κ a`.
-
 * `ProbabilityTheory.Kernel.exists_measurable_map_eq`:
   for a probability measure `μ` on a standard Borel space `Y`,
   there exists a measurable function `f : I → Y` such that `volume.map f = μ`.

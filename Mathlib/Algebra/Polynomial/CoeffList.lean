@@ -171,7 +171,8 @@ theorem coeffList_eraseLead (h : P ≠ 0) :
     · simp
       lia
 
-/-- Construct a polynomial from a little-endian (i.e. constant term first) coefficient list.
+/--
+Construct a polynomial from a little-endian (i.e. constant term first) coefficient list.
 
 `ofCoeffList [c₀, c₁, ...] = C c₀ + C c₁ * X + ...`
 
