@@ -314,14 +314,6 @@ lemma commProb_three : commProb (DihedralGroup 3) = 1 / 2 := by
   rw [commProb_odd (by decide)]
   norm_num
 
-/-- The dihedral group of order `8` has commuting probability `5 / 8`, so the bound in
-`isMulCommutative_of_five_eighths_lt_commProb` is optimal. -/
-lemma commProb_four : commProb (DihedralGroup 4) = 5 / 8 := by
-  simp only [commProb_def, Commute, SemiconjBy, nat_card]
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype, show (Finset.univ.filter
-    fun p : DihedralGroup 4 × DihedralGroup 4 ↦ p.1 * p.2 = p.2 * p.1).card = 40 by decide]
-  norm_num
-
 /-- A list of Dihedral groups whose product will have commuting probability `1 / n`. -/
 def reciprocalFactors (n : ℕ) : List ℕ :=
   if _ : n = 0 then [0]
