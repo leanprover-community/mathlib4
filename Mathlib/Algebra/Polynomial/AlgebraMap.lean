@@ -315,7 +315,7 @@ theorem aeval_comp {A : Type*} [Semiring A] [Algebra R A] (x : A) :
 @[gcongr]
 theorem aeval_dvd (h : p ∣ q) : p.aeval x ∣ q.aeval x := _root_.map_dvd (aeval x) h
 
-theorem algebraMap_sub_dvd_aeval_sub {A : Type*} [CommRing A] [Algebra R A] (a b : A) (p : R[X]) :
+theorem sub_dvd_aeval_sub {A : Type*} [CommRing A] [Algebra R A] (a b : A) (p : R[X]) :
     a - b ∣ p.aeval a - p.aeval b := by
   induction p using Polynomial.induction_on with
   | C => simp
