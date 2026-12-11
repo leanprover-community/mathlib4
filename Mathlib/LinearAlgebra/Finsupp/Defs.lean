@@ -138,12 +138,20 @@ theorem lapply_apply (a : α) (f : α →₀ M) : (lapply a : (α →₀ M) →�
   rfl
 
 @[simp]
-theorem lapply_comp_lsingle_same (a : α) :
+theorem evalLinearMap_comp_lsingle_same (a : α) :
     FunLike.evalLinearMap R (α →₀ M) a ∘ₗ lsingle a = (.id : M →ₗ[R] M) := by ext; simp
 
+@[deprecated evalLinearMap_comp_lsingle_same +typeChanged (since := "2026-12-11")]
+theorem lapply_comp_lsingle_same (a : α) : lapply a ∘ₗ lsingle a = (.id : M →ₗ[R] M) := by
+  ext; simp [lapply]
+
 @[simp]
-theorem lapply_comp_lsingle_of_ne (a a' : α) (h : a ≠ a') :
+theorem evalLinearMap_comp_lsingle_of_ne (a a' : α) (h : a ≠ a') :
     FunLike.evalLinearMap R (α →₀ M) a ∘ₗ lsingle a' = (0 : M →ₗ[R] M) := by ext; simp [h.symm]
+
+@[deprecated evalLinearMap_comp_lsingle_of_ne +typeChanged (since := "2026-12-11")]
+theorem lapply_comp_lsingle_of_ne (a a' : α) (h : a ≠ a') :
+    lapply a ∘ₗ lsingle a' = (0 : M →ₗ[R] M) := by ext; simp [lapply, h.symm]
 
 section LMapDomain
 
