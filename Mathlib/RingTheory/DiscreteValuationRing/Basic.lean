@@ -51,7 +51,7 @@ universe u
 
 open Ideal IsLocalRing
 
-/-- An integral domain is a *discrete valuation ring* (DVR) if it's a local PID which
+/-- An integral domain is a _discrete valuation ring_ (DVR) if it's a local PID which
   is not a field. -/
 class IsDiscreteValuationRing (R : Type u) [CommRing R] [IsDomain R] : Prop
     extends IsPrincipalIdealRing R, IsLocalRing R where
@@ -300,7 +300,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing A] [EquivLike E A B] [RingEquivClass E A B]
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
-    .of_surjective _ (EquivLike.surjective e)
+    .of_surjective (e : A →+* B) (EquivLike.surjective e)
   __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr

@@ -58,13 +58,15 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 namespace RootPairing
 
-/-- A base of a root pairing.
+/--
+A base of a root pairing.
 
 For reduced root pairings this definition is equivalent to the usual definition appearing in the
 informal literature but not for non-reduced root pairings it is more restrictive. See the module
 doc string for further remarks.
 
-See also `RootPairing.Base.mk'`. -/
+See also `RootPairing.Base.mk'`.
+-/
 structure Base (P : RootPairing ι R M N) where
   /-- The indices of the simple roots / coroots. -/
   support : Finset ι
@@ -138,9 +140,11 @@ private lemma Base.mkOfPairwiseLEZero_aux (i : ι) :
   · exact .inl <| by simpa [← hc] using this h
   · exact .inr <| by simpa [← hc] using this <| neg_nonneg.mpr h
 
-/-- An alternate condition for a subset of linearly independent (co)roots to form a base.
+/--
+An alternate condition for a subset of linearly independent (co)roots to form a base.
 
-This is useful when constructing a root pairing from a realisation of a Cartan matrix. -/
+This is useful when constructing a root pairing from a realisation of a Cartan matrix.
+-/
 @[no_expose] def Base.mkOfPairwiseLEZero : P.Base where
   support := s
   linearIndepOn_root := h₀

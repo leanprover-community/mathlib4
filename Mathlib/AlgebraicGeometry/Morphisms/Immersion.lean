@@ -18,10 +18,10 @@ if and only if it can be factored into a closed immersion followed by an open im
 
 ## Main results
 
-- `isImmersion_iff_exists`:
+* `isImmersion_iff_exists`:
   A morphism is a (locally-closed) immersion if and only if it can be factored into
   a closed immersion followed by a (dominant) open immersion.
-- `isImmersion_iff_exists_of_quasiCompact`:
+* `isImmersion_iff_exists_of_quasiCompact`:
   A quasicompact morphism is a (locally-closed) immersion if and only if it can be factored into
   an open immersion followed by a closed immersion.
 -/

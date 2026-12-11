@@ -46,7 +46,8 @@ open ContinuousMap in
 lemma toContinuousMap_X_eq_id : X.toContinuousMap = .id R := by
   ext; simp
 
-/-- A polynomial as a continuous function,
+/--
+A polynomial as a continuous function,
 with domain restricted to some subset of the semiring of coefficients.
 
 (This is particularly useful when restricting to compact sets, e.g. `[0,1]`.)
