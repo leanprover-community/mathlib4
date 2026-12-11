@@ -225,3 +225,16 @@ theorem LocallyFinite.eventually_subset {s : ι → Set X}
   filter_upwards [hs.iInter_compl_mem_nhds hs' x] with y hy i hi
   push _ ∈ _ at hy
   exact not_imp_not.mp (hy i) hi
+
+/-- Let `f` be a locally finite family of sets such that the closure of each `f i` is contained in
+an open set `U i`. Then every point `x` has a neighbourhood `n` and a finite set of indices `t` such
+that `n ⊆ U i` for all `i ∈ t`, and every `f i` containing a point of `n` has `i ∈ t`. -/
+theorem LocallyFinite.exists_finset_nhds_subset {U : ι → Set X} (hf : LocallyFinite f)
+    (hfU : ∀ i, closure (f i) ⊆ U i) (hU : ∀ i, IsOpen (U i)) (x : X) :
+    ∃ t : Finset ι, ∃ n ∈ 𝓝 x, n ⊆ ⋂ i ∈ t, U i ∧ ∀ y ∈ n, {i | y ∈ f i} ⊆ t := by
+  have hx : {i | x ∈ closure (f i)}.Finite := hf.closure.point_finite x
+  have hxU : ⋂ i ∈ hx.toFinset, U i ∈ 𝓝 x :=
+    (biInter_finset_mem _).2 fun i hi ↦ (hU i).mem_nhds (hfU i (hx.mem_toFinset.1 hi))
+  have hcl := hf.closure.eventually_subset (fun _ ↦ isClosed_closure) x
+  refine ⟨hx.toFinset, _, inter_mem hxU hcl, inter_subset_left, fun y hy i hi ↦ ?_⟩
+  simpa using hy.2 (subset_closure hi)
