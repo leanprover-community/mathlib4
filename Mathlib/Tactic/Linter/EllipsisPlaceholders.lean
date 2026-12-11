@@ -6,47 +6,32 @@ Authors: Aditya Menon
 module
 
 public meta import Lean.Elab.Command
-public meta import Lean.Elab.Term
 public meta import Lean.Meta.Tactic.TryThis
 public meta import Lean.Parser.Term
-public meta import Mathlib.Lean.ContextInfo
-public meta import Mathlib.Lean.Elab.InfoTree
 public meta import Mathlib.Lean.Linter
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 /-!
-# Linter for trailing `_` placeholders in function applications
+# Linter for trailing `_` placeholders
 
 When a function application ends with at least
 `linter.style.ellipsisPlaceholders.minTrailingHoles` consecutive `_` placeholders
-(default: `5`, i.e. `≥ 5`), the linter suggests replacing them with `..`.
+(default: `5`), the linter suggests replacing them with `..`.
 
 For example, `foo 1 _ _ _ _ _` becomes `foo 1 ..`.
 
-This is a **high-recall** finder: it only requires that the rewritten term elaborates at the
-expected type. It deliberately does **not** reject partial applications, proof-body metavariable
-sites, or function-valued codomains. False positives are expected to be rare enough to triage by
-hand (or by rebuilding after a mass apply).
+Applications written with `@` are ignored, because `@f ..` also fills implicit arguments.
+Only anonymous `_` holes count. A run containing `?_` or a typed hole `(_ : T)` is left alone,
+since `..` does not substitute for those.
 
-The Mathlib CI threshold starts at **5** trailing holes; it is expected to drop to **4** later via
-the `minTrailingHoles` option. Suggestions of the form `@f ..` may still appear; some are fine and
-some over-fill implicits, so treat them carefully.
-
-This linter does **not** cover awkward 0- or 1-hole applications; that is left to a separate style
-linter.
-
-Only anonymous `_` holes count toward the trailing run. Synthetic holes `?_` are ignored for
-counting, and any application whose suffix (after the last concrete argument) contains `?_` is
-skipped entirely, since `..` does not reliably substitute for them.
-
-Set `linter.style.ellipsisPlaceholders.trace` to log skipped sites during validation.
+`..` that stands for 0 or 1 holes is a separate linter.
 -/
 
 meta section
 
-open Lean Elab Command Linter Meta Term
+open Lean Elab Command Linter
 
 namespace Mathlib.Linter
 
@@ -62,12 +47,6 @@ public register_option linter.style.ellipsisPlaceholders.minTrailingHoles : Nat 
   descr := "minimum trailing `_` count (≥) before suggesting `..` in function applications"
 }
 
-/-- Log when a candidate is skipped after validation fails or throws. -/
-public register_option linter.style.ellipsisPlaceholders.trace : Bool := {
-  defValue := false
-  descr := "trace ellipsisPlaceholders validation skips"
-}
-
 namespace Style.ellipsisPlaceholders
 
 /-!
@@ -75,7 +54,7 @@ namespace Style.ellipsisPlaceholders
 -/
 
 /-- Parsed application meeting the configured trailing-hole threshold. -/
-structure AppCandidate where
+private structure AppCandidate where
   stx : Syntax
   fn : Syntax
   args : Array Syntax
@@ -170,10 +149,21 @@ private def splitAppArgs (rawArgs : Array Syntax) : Array Syntax × Bool :=
   else
     (rawArgs, false)
 
+/-- `@f` and `(@f)`. `@f ..` fills implicits, so those applications are not rewritten. -/
+private partial def isExplicit (stx : Syntax) : Bool :=
+  if stx.isOfKind ``Lean.Parser.Term.paren && stx.getNumArgs > 1 then
+    isExplicit stx[1]
+  else if stx.getKind == nullKind && stx.getNumArgs == 1 then
+    isExplicit stx[0]
+  else
+    stx.isOfKind ``Lean.Parser.Term.explicit
+
 private def analyzeApp? (stx : Syntax) (minTrailingHoles : Nat) : Option AppCandidate :=
   if !stx.isOfKind ``Lean.Parser.Term.app then
     none
   else if stx.getNumArgs < 2 then
+    none
+  else if isExplicit stx[0] then
     none
   else
     let rawArgs := stx[1].getArgs
@@ -188,9 +178,16 @@ private def analyzeApp? (stx : Syntax) (minTrailingHoles : Nat) : Option AppCand
       else
         some { stx, fn := stx[0], args, trailingHoles := analysis.trailingHoles }
 
+/-- Syntax that contains terms which are not function applications in the current file. -/
 private def skippedContextKinds : Array SyntaxNodeKind := #[
   ``Lean.Parser.Term.namedPattern,
-  ``Lean.Parser.Term.attributes]
+  ``Lean.Parser.Term.attributes,
+  ``Lean.Parser.Term.quot,
+  ``Lean.Parser.Term.precheckedQuot,
+  ``Lean.Parser.Term.dynamicQuot,
+  ``Lean.Parser.Command.quot,
+  ``Lean.Parser.Tactic.quot,
+  ``Lean.Parser.Tactic.quotSeq]
 
 private def markerBeforeTermKind (k : SyntaxNodeKind) : Option String :=
   if k == ``Lean.Parser.Term.matchAlt || k == ``Lean.Parser.Term.matchAltExpr then
@@ -203,7 +200,7 @@ private def markerBeforeTermKind (k : SyntaxNodeKind) : Option String :=
   else
     none
 
-/-- Traverse command syntax, skipping patterns and other non-term regions. -/
+/-- Traverse command syntax, skipping patterns, quotations, and other non-term regions. -/
 private partial def collectApps (stx : Syntax) (minTrailingHoles : Nat) : Array AppCandidate :=
   go stx #[] true
 where
@@ -238,47 +235,12 @@ where
         acc
     loop 0 acc false
 
-private def candidateRangeKey (stx : Syntax) : Option (Nat × Nat) :=
-  stx.getRange?.map fun r => (r.start.byteIdx, r.stop.byteIdx)
-
-private def syntaxRangesMatch (a b : Syntax) : Bool :=
-  match a.getRange?, b.getRange? with
-  | some ra, some rb => ra == rb
-  | _, _ => false
-
-private def termInfoMatchesCandidate (ti : TermInfo) (c : AppCandidate) : Bool :=
-  ti.stx == c.stx || syntaxRangesMatch c.stx ti.stx
-
-/-!
-### Validation (high recall)
--/
-
-private def traceSkip (msg : MessageData) : CommandElabM Unit := do
-  if linter.style.ellipsisPlaceholders.trace.get (← getOptions) then
-    logInfo msg
-
-/-- True when `replacement` elaborates at the expected type of `info`.
-
-Deliberately does **not** require defeq with the original term, and does not reject partial
-applications / function-valued codomains. Validation runs under `withNewMCtxDepth` so temporary
-metavariables do not pollute the surrounding context.
--/
-private def replacementElaborates (ctx : ContextInfo) (lctx : LocalContext) (info : TermInfo)
-    (replacement : Syntax) : CommandElabM Bool := do
-  try
-    ctx.runMetaMWithMessages lctx do
-      withNewMCtxDepth do
-        let _ ← TermElabM.run' do
-          withoutErrToSorry do
-            withSynthesize do
-              let expected ← match info.expectedType? with
-                | some ty => instantiateMVars ty
-                | none => inferType (← instantiateMVars info.expr)
-              discard <| elabTermEnsuringType replacement expected
-        return true
-  catch e =>
-    traceSkip m!"ellipsisPlaceholders: elaboration failed ({e.toMessageData})"
-    return false
+/-- `true` when the command source contains `_`. Commands without one cannot match. -/
+private def sourceHasHole (stx : Syntax) : CommandElabM Bool := do
+  let some range := stx.getRange? | return true
+  let text := (← getFileMap).source
+  let slice : Substring.Raw := { str := text, startPos := range.start, stopPos := range.stop }
+  return slice.any (· == '_')
 
 private def mkEllipsis (info : SourceInfo) : Syntax :=
   mkNode ``Lean.Parser.Term.ellipsis #[Syntax.atom info ".."]
@@ -288,131 +250,24 @@ private def rewriteApp (c : AppCandidate) : Syntax :=
   let newArgs := c.args.take (c.args.size - c.trailingHoles) |>.push (mkEllipsis info)
   mkNode ``Lean.Parser.Term.app #[c.fn, mkNullNode newArgs]
 
-private partial def replaceSyntax (root old new : Syntax) : Syntax :=
-  if root == old || syntaxRangesMatch root old then
-    new
-  else
-    match root with
-    | .node info k args => .node info k (args.map fun arg => replaceSyntax arg old new)
-    | _ => root
-
-private def rewriteStopPos (stx : Syntax) : Nat :=
-  stx.getRange?.map (·.stop.byteIdx) |>.getD 0
-
-/-- Apply validated rewrites from right to left so ranges stay stable. -/
-private def applyAllRewrites (stx : Syntax) (rewrites : Array (Syntax × Syntax)) : Syntax :=
-  let rewrites := rewrites.qsort fun a b => rewriteStopPos a.1 > rewriteStopPos b.1
-  rewrites.foldl (fun acc (old, new) => replaceSyntax acc old new) stx
-
-private def foldInfoM {α m} [Monad m] (f : ContextInfo → Info → α → m α) (init : α) (t : InfoTree) :
-    m α :=
-  InfoTree.foldInfo (fun ctx i ma => do f ctx i (← ma)) (pure init) t
-
-/-- Collect `(old, new)` rewrites that elaborate for a command. Requires info trees. -/
-private def collectValidatedRewrites (cmdStx : Syntax) (minTrailingHoles : Nat) :
-    CommandElabM (Array (Syntax × Syntax)) := do
-  let candidates := collectApps cmdStx minTrailingHoles
-  if candidates.isEmpty then
-    return #[]
-  let mut acc : Array (Syntax × Syntax) × Std.HashSet (Nat × Nat) := (#[], {})
-  for tree in ← getInfoTrees do
-    acc ← foldInfoM (fun ctx info acc => do
-      let (rewrites, seen) := acc
-      let .ofTermInfo ti := info | return acc
-      let mut rewrites := rewrites
-      let mut seen := seen
-      for c in candidates do
-        unless termInfoMatchesCandidate ti c do
-          continue
-        match candidateRangeKey c.stx with
-        | none => continue
-        | some key =>
-          if seen.contains key then
-            continue
-          let some (lctx, _) := Info.getLCtx? info | continue
-          let suggested := rewriteApp c
-          unless ← replacementElaborates ctx lctx ti suggested do
-            continue
-          rewrites := rewrites.push (c.stx, suggested)
-          seen := seen.insert key
-      return (rewrites, seen)) acc tree
-  return acc.1
-
-/-- Re-elaborate a command after applying all validated rewrites; return an error if it fails. -/
-private def validateCommandWithAllRewrites (cmdStx : Syntax) (minTrailingHoles : Nat) :
-    CommandElabM (Option MessageData) := do
-  let rewrites ← collectValidatedRewrites cmdStx minTrailingHoles
-  if rewrites.isEmpty then
-    return none
-  let modified := applyAllRewrites cmdStx rewrites
-  try
-    elabCommand modified
-    return none
-  catch e =>
-    return some e.toMessageData
-
-/-!
-### Linter driver
--/
-
-private def tryLintCandidate (ctx : ContextInfo) (lctx : LocalContext) (ti : TermInfo)
-    (c : AppCandidate) : CommandElabM Bool := do
-  try
-    let suggested := rewriteApp c
-    unless ← replacementElaborates ctx lctx ti suggested do
-      return false
-    Linter.logLint linter.style.ellipsisPlaceholders c.stx <|
-      m!"Replace {c.trailingHoles} trailing `_` placeholders with `..`."
-    liftCoreM <| Lean.Meta.Tactic.TryThis.addSuggestion c.stx
-      { suggestion := .tsyntax (kind := `term) ⟨suggested⟩ } (origSpan? := c.stx)
-    return true
-  catch e =>
-    traceSkip m!"ellipsisPlaceholders: skipped application ({e.toMessageData})"
-    return false
-
-private def lintCandidatesFromTree (tree : InfoTree) (candidates : Array AppCandidate)
-    (seen : Std.HashSet (Nat × Nat)) : CommandElabM (Std.HashSet (Nat × Nat)) :=
-  foldInfoM (fun ctx info seen => do
-    let .ofTermInfo ti := info | return seen
-    let mut seen := seen
-    for c in candidates do
-      unless termInfoMatchesCandidate ti c do
-        continue
-      match candidateRangeKey c.stx with
-      | none => continue
-      | some key =>
-        if seen.contains key then
-          continue
-        let some (lctx, _) := Info.getLCtx? info | continue
-        if ← tryLintCandidate ctx lctx ti c then
-          seen := seen.insert key
-    return seen) seen tree
+private def warn (c : AppCandidate) : CommandElabM Unit := do
+  Linter.logLint linter.style.ellipsisPlaceholders c.stx <|
+    m!"Replace {c.trailingHoles} trailing `_` placeholders with `..`."
+  liftCoreM <| Lean.Meta.Tactic.TryThis.addSuggestion c.stx
+    { suggestion := .tsyntax (kind := `term) ⟨rewriteApp c⟩ } (origSpan? := c.stx)
 
 @[inherit_doc linter.style.ellipsisPlaceholders]
 def ellipsisPlaceholdersLinter : Linter where
   run := whenLinterActivated linter.style.ellipsisPlaceholders fun stx => do
-    unless (← getInfoState).enabled do
-      return
     let minTrailingHoles := linter.style.ellipsisPlaceholders.minTrailingHoles.get (← getOptions)
     if minTrailingHoles == 0 then
       return
-    let candidates := collectApps stx minTrailingHoles
-    if candidates.isEmpty then
+    unless ← sourceHasHole stx do
       return
-    let mut seen : Std.HashSet (Nat × Nat) := {}
-    for tree in ← getInfoTrees do
-      seen ← lintCandidatesFromTree tree candidates seen
+    for c in collectApps stx minTrailingHoles do
+      warn c
 
 initialize addLinter ellipsisPlaceholdersLinter
-
-/-- Test-only: elaborate `cmd`, apply every validated ellipsis rewrite, and re-elaborate. -/
-elab "#guard_ellipsis_rewrites " cmd:command : command => do
-  elabCommand cmd
-  let minTrailingHoles := linter.style.ellipsisPlaceholders.minTrailingHoles.get (← getOptions)
-  match ← validateCommandWithAllRewrites cmd.raw minTrailingHoles with
-  | none => pure ()
-  | some err =>
-    throwError "batch ellipsis rewrite failed to re-elaborate:{indentD err}"
 
 end Style.ellipsisPlaceholders
 

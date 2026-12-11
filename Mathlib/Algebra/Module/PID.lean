@@ -252,8 +252,6 @@ theorem equiv_directSum_of_isTorsion [h' : Module.Finite R M] (hM : Module.IsTor
 
 variable (R M)
 
--- `@Module.basisOfFiniteTypeTorsionFree' ... ..` fails to synthesize; keep explicit holes.
-set_option linter.style.ellipsisPlaceholders false in
 /-- **Structure theorem of finitely generated modules over a PID** : A finitely generated
   module over a PID is isomorphic to the product of a free module and a direct sum of some
   `R ⧸ R ∙ (p i ^ e i)` where the `p i ^ e i` are prime powers. -/

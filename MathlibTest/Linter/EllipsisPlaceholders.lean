@@ -35,3 +35,13 @@ Note: This linter can be disabled with `set_option linter.style.ellipsisPlacehol
 -- Already uses `..`
 #guard_msgs(warning, drop info) in
 #check fiveArg 1 ..
+
+-- `@f` is ignored: `@f ..` would fill implicits as well as the explicit holes.
+#guard_msgs(warning, drop info) in
+#check @fiveArg _ _ _ _ _
+
+-- Syntax quotations are not applications in this file.
+#guard_msgs(warning, drop info) in
+run_cmd do
+  let _ ← `(fiveArg _ _ _ _ _)
+  pure ()

@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linter.EllipsisPlaceholders
 set_option linter.style.ellipsisPlaceholders true
 set_option linter.unusedVariables false
 
-/-! Threshold boundary tests for `ellipsisPlaceholders` (default `5`; later expected `4`). -/
+/-! Threshold boundary tests for `ellipsisPlaceholders` (default `5`). -/
 
 private def fourArg (a b c d : Nat) : Nat := a + b + c + d
 private def fiveArg (a b c d e : Nat) : Nat := a + b + c + d + e
