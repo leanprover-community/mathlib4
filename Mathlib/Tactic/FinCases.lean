@@ -105,10 +105,12 @@ These should be definitionally equal to and in the same order as the
 default enumeration of the cases.
 
 For example,
+
 ```
 example (x y : ℕ) (h : x ∈ [1, 2]) : x = y := by
   fin_cases h with 1, 1+1
 ```
+
 produces two cases: `1 = y` and `1 + 1 = y`.
 
 When using `fin_cases a` on data `a` defined with `let`,

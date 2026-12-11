@@ -9,6 +9,9 @@ public meta import Lean.Elab.Command
 public meta import Lean.Elab.InfoTree.Util
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `have` vs `let` linter
 
@@ -34,7 +37,8 @@ open Lean Elab Command Meta
 
 namespace Mathlib.Linter
 
-/-- The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
+/--
+The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
 Type is not `Prop`.
 There are three settings:
 

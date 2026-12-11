@@ -45,7 +45,8 @@ section TangentConeAt
 
 variable [AddCommGroup E] [SMul R E] [TopologicalSpace E] {s : Set E} {x y : E}
 
-/-- The set of all tangent directions to the set `s` at the point `x`.
+/--
+The set of all tangent directions to the set `s` at the point `x`.
 
 A point `y` belongs to the tangent cone of `s` at `x` iff
 there exist a family of scalars `c n`, a family of vectors `d n`,
@@ -70,7 +71,8 @@ alias tangentConeAt_def := tangentConeAt.eq_def
 
 variable {R}
 
-/-- Let `c n` be a family of scalars, `d n` be a family of vectors, and `l` be a filter such that
+/--
+Let `c n` be a family of scalars, `d n` be a family of vectors, and `l` be a filter such that
 
 * `d n → 0` along `l`;
 * `x + d n ∈ s` frequently along `l`;
@@ -99,7 +101,8 @@ theorem mem_tangentConeAt_of_seq {α : Type*} (l : Filter α) [l.NeBot] (c : α 
     (hcd : Tendsto (fun n ↦ c n • d n) l (𝓝 y)) : y ∈ tangentConeAt R s x :=
   mem_tangentConeAt_of_frequently l c d hd₀ hds.frequently hcd
 
-/-- If `y` belongs to the tangent cone of `s` at `x`, then there exist
+/--
+If `y` belongs to the tangent cone of `s` at `x`, then there exist
 
 * an index type `α` and a nontrivial filter `l` on `α`;
 * a family of scalars `c n`, `n : α`, and a family of vectors `d n`, `n : α` such that
@@ -110,7 +113,8 @@ theorem mem_tangentConeAt_of_seq {α : Type*} (l : Filter α) [l.NeBot] (c : α 
 In fact, one can take `α = R × E`, `c = Prod.fst`, and `d = Prod.snd`, but this is not important,
 so the lemma statement hides these details.
 
-This lemma provides a convenient way to unfold the definition of `tangentConeAt`. -/
+This lemma provides a convenient way to unfold the definition of `tangentConeAt`.
+-/
 theorem exists_fun_of_mem_tangentConeAt (h : y ∈ tangentConeAt R s x) :
     ∃ (α : Type (max u v)) (l : Filter α) (_hl : l.NeBot) (c : α → R) (d : α → E),
       Tendsto d l (𝓝 0) ∧ (∀ᶠ n in l, x + d n ∈ s) ∧ Tendsto (fun n ↦ c n • d n) l (𝓝 y) := by

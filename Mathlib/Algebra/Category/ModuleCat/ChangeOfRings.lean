@@ -79,7 +79,8 @@ def map' {M M' : ModuleCat.{v} S} (g : M ⟶ M') : obj' f M ⟶ obj' f M' :=
 
 end RestrictScalars
 
-/-- The restriction of scalars operation is functorial. For any `f : R →+* S` a ring homomorphism,
+/--
+The restriction of scalars operation is functorial. For any `f : R →+* S` a ring homomorphism,
 * an `S`-module `M` can be considered as `R`-module by `r • m = f r • m`
 * an `S`-linear map is also `R`-linear
 -/

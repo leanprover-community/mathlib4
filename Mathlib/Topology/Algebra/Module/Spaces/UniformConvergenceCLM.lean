@@ -417,12 +417,14 @@ theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h 
 
 variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {σ : 𝕜₁ →+* 𝕜₂} [Module 𝕜₁ E] in
 variable {F} in
-/-- Let `𝔖` be a family of bounded subsets of `F`, and `B : E × F → G` a bilinear map.
+/--
+Let `𝔖` be a family of bounded subsets of `F`, and `B : E × F → G` a bilinear map.
 If `B` is (jointly) continuous, then it is `𝔖`-**hypocontinuous**:
 in curried form, it defines a continuous linear map `E →L[𝕜] (F →Lᵤ[𝕜, 𝔖] G)`.
 
 Note that, in full generality, the converse is not true.
-See also `ContinuousLinearMap.continuous_of_continuous_uncurry`. -/
+See also `ContinuousLinearMap.continuous_of_continuous_uncurry`.
+-/
 protected theorem continuous_of_continuous_uncurry [AddCommGroup G]
     {𝕜₃ : Type*} [NormedField 𝕜₃] [Module 𝕜₃ G]
     {τ : 𝕜₃ →+* 𝕜₂} [RingHomSurjective τ]
@@ -485,8 +487,10 @@ variable (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
 
 set_option backward.isDefEq.respectTransparency false in
 variable (G) in
-/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
-convergence topology. -/
+/--
+Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
+convergence topology.
+-/
 @[simps]
 def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
     (L : E →SL[σ] F) (hL : MapsTo (L '' ·) 𝔖 𝔗) :
@@ -502,8 +506,10 @@ def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 
         (UniformConvergenceCLM.isEmbedding_coeFn _ _ _).continuous
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
-convergence topology. -/
+/--
+Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
+convergence topology.
+-/
 @[simps]
 def postcompUniformConvergenceCLM [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
     [ContinuousConstSMul 𝕜₃ G] [ContinuousConstSMul 𝕜₂ F] (L : F →SL[τ] G) :

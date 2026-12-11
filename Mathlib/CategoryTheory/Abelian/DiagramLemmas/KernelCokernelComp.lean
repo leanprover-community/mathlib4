@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Long exact sequence for the kernel and cokernel of a composition
 
@@ -61,8 +64,10 @@ lemma ι_fst : ι f g ≫ biprod.fst = kernel.ι (f ≫ g) := by simp [ι]
 @[reassoc (attr := simp)]
 lemma ι_snd : ι f g ≫ biprod.snd = kernel.ι (f ≫ g) ≫ f := by simp [ι]
 
-/-- If `f : X ⟶ Y` and `g : Y ⟶ Z` are composable morphisms,
+/--
+If `f : X ⟶ Y` and `g : Y ⟶ Z` are composable morphisms,
 this is the morphism `X ⊞ Y ⟶ Y ⊞ Z` given by the matrix
+
 ```
 (f  -𝟙 Y)
 (0     g)

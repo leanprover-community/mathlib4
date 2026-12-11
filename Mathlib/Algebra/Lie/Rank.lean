@@ -85,9 +85,11 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
     rank R L M ≤ (toEnd R L M x).charpoly.natTrailingDegree :=
   nilRank_le_natTrailingDegree_charpoly _ _
 
-/-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
+/--
+Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
 Then `x` is _regular_
-if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
+if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero.
+-/
 def IsRegular (x : L) : Prop := LinearMap.IsNilRegular φ x
 
 lemma isRegular_def :
@@ -158,9 +160,11 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
     rank R L ≤ (ad R L x).charpoly.natTrailingDegree :=
   nilRank_le_natTrailingDegree_charpoly _ _
 
-/-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
+/--
+Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
 Then `x` is _regular_
-if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
+if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero.
+-/
 abbrev IsRegular (x : L) : Prop := LieModule.IsRegular R L x
 
 lemma isRegular_def :

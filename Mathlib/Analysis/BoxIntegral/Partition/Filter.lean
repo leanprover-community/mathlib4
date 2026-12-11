@@ -56,7 +56,6 @@ the library.
   filter, we require that the diameters of all boxes `J` of a tagged partition are bounded from
   above by a constant upper estimate that may not depend on the geometry of `J`, and each tag
   belongs to the corresponding closed box.
-
 * `BoxIntegral.IntegrationParams.Henstock` (`bRiemann = false`, `bHenstock = true`,
   `bDistortion = false`): this value corresponds to the most natural generalization of
   Henstock-Kurzweil integral to higher dimension; the only (but important!) difference between this
@@ -64,12 +63,10 @@ the library.
   of a partition, we require that the partition is _subordinate_ to a possibly discontinuous
   function `r : (ι → ℝ) → {x : ℝ | 0 < x}`, i.e. each box `J` is included in a closed ball with
   center `π.tag J` and radius `r J`.
-
 * `BoxIntegral.IntegrationParams.McShane` (`bRiemann = false`, `bHenstock = false`,
   `bDistortion = false`): this value corresponds to the McShane integral; the only difference with
   the Henstock integral is that we allow tags to be outside of their boxes; the tags still have to
   be in the ambient closed box, and the partition still has to be subordinate to a function.
-
 * `BoxIntegral.IntegrationParams.GP = ⊥` (`bRiemann = false`, `bHenstock = true`,
   `bDistortion = true`): this is the least integration theory in our list, i.e., all functions
   integrable in any other theory is integrable in this one as well.  This is a non-standard
@@ -185,10 +182,12 @@ structure IntegrationParams : Type where
   /-- `true` if we require that each tag belongs to its own closed
   box; the value `false` means that we only require that tags belong to the ambient box. -/
   (bHenstock : Bool)
-  /-- `true` if `r` can depend on the maximal ratio of sides of the
+  /--
+  `true` if `r` can depend on the maximal ratio of sides of the
   same box of a partition. Presence of this case makes quite a few proofs harder but we can prove
   the divergence theorem only for the filter `BoxIntegral.IntegrationParams.GP = ⊥ =
-  {bRiemann := false, bHenstock := true, bDistortion := true}`. -/
+  {bRiemann := false, bHenstock := true, bDistortion := true}`.
+  -/
   (bDistortion : Bool)
 
 variable {l l₁ l₂ : IntegrationParams}

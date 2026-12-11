@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 
-/-! # Quadratic form on product and pi types
+/-!
+# Quadratic form on product and pi types
 
 ## Main definitions
 

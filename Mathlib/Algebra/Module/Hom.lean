@@ -96,9 +96,11 @@ end
 instance instModule [Semiring R] [AddCommMonoid A] [Module R A] : Module R (AddMonoid.End A) :=
   inferInstanceAs <| Module R (A →+ A)
 
-/-- The tautological action by `AddMonoid.End α` on `α`.
+/--
+The tautological action by `AddMonoid.End α` on `α`.
 
-This generalizes `AddMonoid.End.applyDistribMulAction`. -/
+This generalizes `AddMonoid.End.applyDistribMulAction`.
+-/
 instance applyModule [AddCommMonoid A] : Module (AddMonoid.End A) A where
   add_smul _ _ _ := rfl
   zero_smul _ := rfl

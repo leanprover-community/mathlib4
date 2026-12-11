@@ -112,6 +112,7 @@ errors or silent misresolution.
 
 The `@[univ_out_params]` attribute
 (from https://github.com/leanprover/lean4/pull/12423) overrides the default:
+
 * `@[univ_out_params]` — no universe parameters are output (all kept in cache key)
 * `@[univ_out_params v]` — only `v` is output
 

@@ -62,22 +62,26 @@ theorem primeIdealZetaSum_nonneg (s : ℝ) :
   tsum_nonneg fun _ ↦ by positivity
 
 variable {S} in
-/-- For a finite set `S` of prime ideals, the partial sum
+/--
+For a finite set `S` of prime ideals, the partial sum
 $\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}$ is bounded above by the number of
-elements of `S`. -/
+elements of `S`.
+-/
 theorem primeIdealZetaSum_le_card_of_finite (hS : S.Finite) {s : ℝ} (hs : 0 ≤ s) :
     S.primeIdealZetaSum s ≤ S.ncard := by
   replace hS := hS.to_subtype
   grw [primeIdealZetaSum_def, Real.rpow_le_one_of_one_le_of_nonpos] <;>
   simp [Summable.of_finite, Nat.one_le_iff_ne_zero, hs, HeightOneSpectrum.ne_bot]
 
-/-- `S` has Dirichlet density `δ` when the ratio of the partial sum over `S` to the sum over all
+/--
+`S` has Dirichlet density `δ` when the ratio of the partial sum over `S` to the sum over all
 nonzero prime ideals,
 $$
 \frac{\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}}
   {\sum_{\mathfrak p} \operatorname{N} \mathfrak p^{-s}},
 $$
-tends to `δ` as $s \to 1^+$. -/
+tends to `δ` as $s \to 1^+$.
+-/
 def HasDirichletDensity (δ : ℝ) : Prop :=
   Tendsto (fun s : ℝ ↦ S.primeIdealZetaSum s /
     primeIdealZetaSum (univ : Set (HeightOneSpectrum (𝓞 K))) s) (𝓝[>] 1) (𝓝 δ)

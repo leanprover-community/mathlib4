@@ -292,7 +292,8 @@ lemma ofCoeff_update (m : M) (r : R) (x : M →₀ R) :
 
 section SMul
 
-/-! ### Basic scalar multiplication instances
+/-!
+### Basic scalar multiplication instances
 
 This section collects instances needed for the algebraic structure of `Polynomial`,
 which is defined in terms of `MonoidAlgebra`.
@@ -371,13 +372,17 @@ lemma single_add_erase (m : M) (x : R[M]) : single m (x.coeff m) + x.erase m = x
   lemma erase_add_single (m : M) (x : R[M]) : x.erase m + single m (x.coeff m) = x := by
   ext; simp [Finsupp.erase_add_single]
 
-/-- `MonoidAlgebra.single` as an `AddMonoidHom`.
+/--
+`MonoidAlgebra.single` as an `AddMonoidHom`.
 
-TODO: Rename to `singleAddMonoidHom`. -/
+TODO: Rename to `singleAddMonoidHom`.
+-/
 @[to_additive (attr := simps)
-/-- `AddMonoidAlgebra.single` as an `AddMonoidHom`.
+/--
+`AddMonoidAlgebra.single` as an `AddMonoidHom`.
 
-TODO: Rename to `singleAddMonoidHom`. -/]
+TODO: Rename to `singleAddMonoidHom`.
+-/]
 def singleAddHom (m : M) : R →+ R[M] where
   toFun := single m
   map_zero' := single_zero _
@@ -394,22 +399,26 @@ lemma addMonoidHom_ext [AddZeroClass N] ⦃f g : R[M] →+ N⦄
     Finsupp.addHom_ext h
   convert congr(($this).comp coeffAddEquiv.toAddMonoidHom) <;> ext <;> simp
 
-/-- If two additive homomorphisms from `R[M]` are equal on each `single r m`,
+/--
+If two additive homomorphisms from `R[M]` are equal on each `single r m`,
 then they are equal.
 
 We formulate this using equality of `AddMonoidHom`s so that `ext` tactic can apply a type-specific
 extensionality lemma after this one.  E.g., if the fiber `M` is `ℕ` or `ℤ`, then it suffices to
 verify `f (single a 1) = g (single a 1)`.
 
-TODO: Rename to `addMonoidHom_ext'`. -/
+TODO: Rename to `addMonoidHom_ext'`.
+-/
 @[to_additive (attr := ext high)
-/-- If two additive homomorphisms from `R[M]` are equal on each `single r m`, then they are equal.
+/--
+If two additive homomorphisms from `R[M]` are equal on each `single r m`, then they are equal.
 
 We formulate this using equality of `AddMonoidHom`s so that `ext` tactic can apply a type-specific
 extensionality lemma after this one.  E.g., if the fiber `M` is `ℕ` or `ℤ`, then it suffices to
 verify `f (single a 1) = g (single a 1)`.
 
-TODO: Rename to `addMonoidHom_ext'`. -/]
+TODO: Rename to `addMonoidHom_ext'`.
+-/]
 lemma addHom_ext' {N : Type*} [AddZeroClass N] ⦃f g : R[M] →+ N⦄
     (hfg : ∀ m, f.comp (singleAddHom m) = g.comp (singleAddHom m)) : f = g :=
   addMonoidHom_ext <| by simpa [DFunLike.ext_iff] using hfg
@@ -483,13 +492,17 @@ end One
 section Mul
 variable [Mul M]
 
-/-- The multiplication in a monoid algebra.
+/--
+The multiplication in a monoid algebra.
 
-We make it irreducible so that Lean doesn't unfold it when trying to unify two different things. -/
+We make it irreducible so that Lean doesn't unfold it when trying to unify two different things.
+-/
 @[no_expose, to_additive (dont_translate := R) mul'
-/-- The multiplication in an additive monoid algebra.
+/--
+The multiplication in an additive monoid algebra.
 
-We make it irreducible so that Lean doesn't unfold it when trying to unify two different things. -/]
+We make it irreducible so that Lean doesn't unfold it when trying to unify two different things.
+-/]
 def mul' (x y : R[M]) : R[M] :=
   x.coeff.sum fun m₁ r₁ ↦ y.coeff.sum fun m₂ r₂ ↦ single (m₁ * m₂) (r₁ * r₂)
 
@@ -719,10 +732,12 @@ lemma ringHom_ext [Semiring S] {f g : R[M] →+* S}
   RingHom.toAddMonoidHom_injective <| addMonoidHom_ext fun m r ↦ by
     simpa [← map_mul] using! congr($(h₁ r) * $(h_of m))
 
-/-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
+/--
+If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 1 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[ext high]
 lemma ringHom_ext' [Semiring S] {f g : R[M] →+* S}
     (h₁ : f.comp singleOneRingHom = g.comp singleOneRingHom)
@@ -1025,10 +1040,12 @@ theorem induction_on [AddMonoid M] {motive : R[M] → Prop} (x : R[M])
     (fun x y hf hg ↦ add (ofCoeff x) (ofCoeff y) hf hg)
     fun m r ↦ by simpa using! smul r (.of R M m) (of m)
 
-/-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
+/--
+If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 0 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[ext high]
 theorem ringHom_ext' [Semiring S] [AddMonoid M] {f g : R[M] →+* S}
     (h₁ : f.comp singleZeroRingHom = g.comp singleZeroRingHom)

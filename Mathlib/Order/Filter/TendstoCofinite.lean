@@ -131,10 +131,12 @@ instance Finsupp.mapDomain_tendstoCofinite [TendstoCofinite f] :
     simpa [← hy, mapDomain, sum, Finset.subset_iff, single_apply, s] using
       fun i hi ↦ ⟨i, by simp [hi]⟩
 
-/-- When a magma satisfies the `HasMulAntidiagonal` property, its multiplication map has
+/--
+When a magma satisfies the `HasMulAntidiagonal` property, its multiplication map has
 finite fibers.
 
-For the reverse implication, see `Filter.TendstoCofinite.hasMulAntidiagonal`. -/
+For the reverse implication, see `Filter.TendstoCofinite.hasMulAntidiagonal`.
+-/
 @[to_additive /-- When an additive type satisfies the `HasAntidiagonal` property,
 its addition map has finite fibers.
 

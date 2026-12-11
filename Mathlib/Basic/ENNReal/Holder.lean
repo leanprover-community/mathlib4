@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Basic.ENNReal.Inv
 
-/-! # Hölder triples
+/-!
+# Hölder triples
 
 This file defines a new class: `ENNReal.HolderTriple` which takes arguments `p q r : ℝ≥0∞`,
 with `r` marked as a `semiOutParam`, and states that `p⁻¹ + q⁻¹ = r⁻¹`. This is exactly the
@@ -27,7 +28,8 @@ public section
 
 namespace ENNReal
 
-/-- A class stating that `p q r : ℝ≥0∞` satisfy `p⁻¹ + q⁻¹ = r⁻¹`.
+/--
+A class stating that `p q r : ℝ≥0∞` satisfy `p⁻¹ + q⁻¹ = r⁻¹`.
 This is exactly the condition for which **Hölder's inequality** is valid
 (see `MeasureTheory.MemLp.smul`).
 
@@ -37,7 +39,8 @@ This class exists so that we can define a heterogeneous scalar multiplication
 on `MeasureTheory.Lp`, and this is why `r` must be marked as a
 `semiOutParam`. We don't mark it as an `outParam` because this would
 prevent Lean from using `HolderTriple p q r` and `HolderTriple p q r'`
-within a single proof, as may be occasionally convenient. -/
+within a single proof, as may be occasionally convenient.
+-/
 @[mk_iff]
 class HolderTriple (p q : ℝ≥0∞) (r : semiOutParam ℝ≥0∞) : Prop where
   inv_add_inv_eq_inv (p q r) : p⁻¹ + q⁻¹ = r⁻¹

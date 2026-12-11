@@ -90,7 +90,8 @@ variable [CommRing R] [AddCommGroup M] [AddCommGroup N]
 
 namespace QuadraticMap
 
-/-- Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
+/--
+Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
 
 Source of this name: https://en.wikipedia.org/wiki/Quadratic_form#Generalization
 -/

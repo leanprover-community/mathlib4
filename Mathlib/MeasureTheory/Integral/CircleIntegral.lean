@@ -173,12 +173,14 @@ theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
 ### Integrability of a function on a circle
 -/
 
-/-- We say that a function `f : ℂ → E` is integrable on the circle with center `c` and radius `R` if
+/--
+We say that a function `f : ℂ → E` is integrable on the circle with center `c` and radius `R` if
 the function `f ∘ circleMap c R` is integrable on `[0, 2π]`.
 
 Note that the actual function used in the definition of `circleIntegral` is
 `(deriv (circleMap c R) θ) • f (circleMap c R θ)`. Integrability of this function is equivalent
-to integrability of `f ∘ circleMap c R` whenever `R ≠ 0`. -/
+to integrability of `f ∘ circleMap c R` whenever `R ≠ 0`.
+-/
 @[fun_prop]
 def CircleIntegrable (f : ℂ → E) (c : ℂ) (R : ℝ) : Prop :=
   IntervalIntegrable (fun θ : ℝ ↦ f (circleMap c R θ)) volume 0 (2 * π)
@@ -645,13 +647,15 @@ theorem integral_sub_zpow_of_ne {n : ℤ} (hn : n ≠ -1) (c w : ℂ) (R : ℝ) 
 
 end circleIntegral
 
-/-- The power series that is equal to
+/--
+The power series that is equal to
 $\frac{1}{2πi}\sum_{n=0}^{\infty}
   \oint_{|z-c|=R} \left(\frac{w-c}{z - c}\right)^n \frac{1}{z-c}f(z)\,dz$ at
 `w - c`. The coefficients of this power series depend only on `f ∘ circleMap c R`, and the power
 series converges to `f w` if `f` is differentiable on the closed ball `Metric.closedBall c R` and
 `w` belongs to the corresponding open ball. For any circle integrable function `f`, this power
-series converges to the Cauchy integral for `f`. -/
+series converges to the Cauchy integral for `f`.
+-/
 def cauchyPowerSeries (f : ℂ → E) (c : ℂ) (R : ℝ) : FormalMultilinearSeries ℂ ℂ E := fun n =>
   ContinuousMultilinearMap.mkPiRing ℂ _ <|
     (2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - c)⁻¹ ^ n • (z - c)⁻¹ • f z

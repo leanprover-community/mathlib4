@@ -9,7 +9,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 import Mathlib.Geometry.Manifold.Notation
 
-/-! # Tangent bundles
+/-!
+# Tangent bundles
 
 This file defines the tangent bundle as a `C^n` vector bundle.
 
@@ -21,10 +22,12 @@ In this file, when `M` is `C^1`, we construct a vector bundle structure
 on `TangentBundle I M` using the `VectorBundleCore` construction indexed by the charts of `M`
 with fibers `E`. Given two charts `i, j : OpenPartialHomeomorph M H`, the coordinate change
 between `i` and `j` at a point `x : M` is the derivative of the composite
+
 ```
   I.symm   i.symm    j     I
 E -----> H -----> M --> H --> E
 ```
+
 within the set `range I ⊆ E` at `I (i x) : E`.
 This defines a vector bundle `TangentBundle` with fibers `TangentSpace`.
 
@@ -73,15 +76,18 @@ open IsManifold
 variable [IsManifold I 1 M] [IsManifold I' 1 M']
 
 variable (I M) in
-/-- Let `M` be a `C^1` manifold with model `I` on `(E, H)`.
+/--
+Let `M` be a `C^1` manifold with model `I` on `(E, H)`.
 Then `tangentBundleCore I M` is the vector bundle core for the tangent bundle over `M`.
 It is indexed by the atlas of `M`, with fiber `E` and its change of coordinates from the chart `i`
 to the chart `j` at point `x : M` is the derivative of the composite
+
 ```
   I.symm   i.symm    j     I
 E -----> H -----> M --> H --> E
 ```
-within the set `range I ⊆ E` at `I (i x) : E`. -/
+within the set `range I ⊆ E` at `I (i x) : E`.
+-/
 @[simps indexAt coordChange]
 def tangentBundleCore : VectorBundleCore 𝕜 M E (atlas H M) where
   baseSet i := i.val.source

@@ -95,7 +95,8 @@ the definition of `IsSheafFor`.
 
 namespace Sieve
 
-/-- The rightmost object of the fork diagram of Equation (3) [MM92], which contains the data used
+/--
+The rightmost object of the fork diagram of Equation (3) [MM92], which contains the data used
 to check a family is compatible.
 -/
 abbrev SecondObj : Type (max v u) :=

@@ -114,12 +114,16 @@ structure PComp : Type where
   src : CompSource
   /-- The set of original assumptions which have been used in constructing this comparison. -/
   history : TreeSet ℕ Ord.compare
-  /-- The variables which have been _effectively eliminated_,
-  i.e. by running the elimination algorithm on that variable. -/
+  /--
+  The variables which have been _effectively eliminated_,
+  i.e. by running the elimination algorithm on that variable.
+  -/
   effective : TreeSet ℕ Ord.compare
-  /-- The variables which have been _implicitly eliminated_.
+  /--
+  The variables which have been _implicitly eliminated_.
   These are variables that appear in the historical set,
-  do not appear in `c` itself, and are not in `effective`. -/
+  do not appear in `c` itself, and are not in `effective`.
+  -/
   implicit : TreeSet ℕ Ord.compare
   /-- The union of all variables appearing in those original assumptions
   which appear in the `history` set. -/

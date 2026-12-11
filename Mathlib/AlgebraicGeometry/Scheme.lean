@@ -178,7 +178,8 @@ abbrev app (U : Y.Opens) : Γ(Y, U) ⟶ Γ(X, f ⁻¹ᵁ U) :=
   f.c.app (op U)
 
 /-- Given a morphism of schemes `f : X ⟶ Y`, this is the induced map `Γ(Y, ⊤) ⟶ Γ(X, ⊤)`.
-This is treated as a suffix in lemma names. -/
+This is treated as a suffix in lemma names.
+-/
 abbrev appTop : Γ(Y, ⊤) ⟶ Γ(X, ⊤) :=
   f.app ⊤
 

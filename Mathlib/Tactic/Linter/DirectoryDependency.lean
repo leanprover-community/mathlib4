@@ -14,7 +14,8 @@ meta import Lean.Data.Json.FromToJson.Extra
 
 -- This file is imported by the Header linter, hence has no mathlib imports.
 
-/-! # The `directoryDependency` linter
+/-!
+# The `directoryDependency` linter
 
 The `directoryDependency` linter detects imports between directories that are supposed to be
 independent. By specifying that one directory does not import from another, we can improve the
@@ -303,7 +304,8 @@ def mathlibRoots : List Name := [`Mathlib, `MathlibTest, `Archive, `Counterexamp
 /-- Cache for `forbiddenImportDirs`: the configuration file is read at most once per process. -/
 initialize forbiddenImportDirsCache : IO.Ref (Option NamePrefixRel) ← IO.mkRef none
 
-/-- `forbiddenImportDirs` relates module prefixes, specifying that modules with the first prefix
+/--
+`forbiddenImportDirs` relates module prefixes, specifying that modules with the first prefix
 should not import modules with the second prefix (except if specifically allowed in
 `overrideAllowedImportDirs`).
 
@@ -326,7 +328,8 @@ def forbiddenImportDirs (srcDir : System.FilePath) : IO NamePrefixRel := do
   forbiddenImportDirsCache.set (some rel)
   return rel
 
-/-- `overrideAllowedImportDirs` relates module prefixes, specifying that modules with the first
+/--
+`overrideAllowedImportDirs` relates module prefixes, specifying that modules with the first
 prefix are allowed to import modules with the second prefix, even if disallowed in
 `forbiddenImportDirs`.
 

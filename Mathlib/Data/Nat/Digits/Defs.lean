@@ -60,7 +60,8 @@ theorem digitsAux_def (b : ℕ) (h : 2 ≤ b) (n : ℕ) (w : 0 < n) :
   · cases w
   · rw [digitsAux]
 
-/-- `digits b n` gives the digits, in little-endian order,
+/--
+`digits b n` gives the digits, in little-endian order,
 of a natural number `n` in a specified base `b`.
 
 In any base, we have `ofDigits b L = L.foldr (fun x y ↦ x + b * y) 0`.

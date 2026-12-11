@@ -11,7 +11,8 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 import Mathlib.Tactic.Push
 
-/-! # Embeddings of complex shapes
+/-!
+# Embeddings of complex shapes
 
 Given two complex shapes `c : ComplexShape ι` and `c' : ComplexShape ι'`,
 an embedding from `c` to `c'` (`e : c.Embedding c'`) consists of the data

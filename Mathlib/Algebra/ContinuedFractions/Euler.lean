@@ -43,7 +43,8 @@ variable {K : Type*} [Field K]
 
 variable {n : ℕ} {h : K} {ρ : Stream'.Seq K} {g : GenContFract K}
 
-/-- An _Euler continued fraction_ is a generalized continued fraction of the form
+/--
+An _Euler continued fraction_ is a generalized continued fraction of the form
 $$
   h + \cfrac{\rho_0}
             {1 - \cfrac{\rho_1}
@@ -213,7 +214,8 @@ private theorem nums_euler_aux : (euler h ρ).nums (n + 1) - (euler h ρ).nums n
   congr; ext n'
   rcases ρ.get? (n' + 1) with _ | _ <;> simp
 
-/-- The numerators of an Euler continued fraction are given by the formula
+/--
+The numerators of an Euler continued fraction are given by the formula
 $$
   A_n = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
 $$ -/
@@ -223,7 +225,8 @@ theorem nums_euler :
   simp only [← nums_euler_aux (h := h)]
   erw [Finset.sum_range_sub, zeroth_num_eq_h, euler_h, add_sub_cancel]
 
-/-- **Euler's continued fraction formula**: the convergents of an Euler continued fraction
+/--
+**Euler's continued fraction formula**: the convergents of an Euler continued fraction
 are given by the formula
 $$
   \dfrac{A_n}{B_n} = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
@@ -233,7 +236,8 @@ for example:
 * `A₀ / B₀ = h`
 * `A₁ / B₁ = h + ρ₀`
 * `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`
-* `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁` -/
+* `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁`
+-/
 @[wikidata Q5361532]
 theorem convs_euler :
     (euler h ρ).convs n =

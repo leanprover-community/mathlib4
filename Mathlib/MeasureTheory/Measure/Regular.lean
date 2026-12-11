@@ -206,12 +206,14 @@ namespace MeasureTheory
 
 namespace Measure
 
-/-- We say that a measure `μ` is _inner regular_ with respect to predicates `p q : Set α → Prop`,
+/--
+We say that a measure `μ` is _inner regular_ with respect to predicates `p q : Set α → Prop`,
 if for every `U` such that `q U` and `r < μ U`, there exists a subset `K ⊆ U` satisfying `p K`
 of measure greater than `r`.
 
 This definition is used to prove some facts about regular and weakly regular measures without
-repeating the proofs. -/
+repeating the proofs.
+-/
 def InnerRegularWRT {α} {_ : MeasurableSpace α} (μ : Measure α) (p q : Set α → Prop) :=
   ∀ ⦃U⦄, q U → ∀ r < μ U, ∃ K, K ⊆ U ∧ p K ∧ r < μ K
 
@@ -305,26 +307,32 @@ section Classes
 
 variable [TopologicalSpace α]
 
-/-- A measure `μ` is outer regular if `μ(A) = inf {μ(U) | A ⊆ U open}` for a measurable set `A`.
+/--
+A measure `μ` is outer regular if `μ(A) = inf {μ(U) | A ⊆ U open}` for a measurable set `A`.
 
 This definition implies the same equality for any (not necessarily measurable) set, see
-`Set.measure_eq_iInf_isOpen`. -/
+`Set.measure_eq_iInf_isOpen`.
+-/
 class OuterRegular (μ : Measure α) : Prop where
   protected outerRegular :
     ∀ ⦃A : Set α⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
 
-/-- A measure `μ` is regular if
+/--
+A measure `μ` is regular if
   * it is finite on all compact sets;
   * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
   * it is inner regular for open sets, using compact sets:
-    `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
+    `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open.
+-/
 class Regular (μ : Measure α) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
   innerRegular : InnerRegularWRT μ IsCompact IsOpen
 
-/-- A measure `μ` is weakly regular if
+/--
+A measure `μ` is weakly regular if
   * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
   * it is inner regular for open sets, using closed sets:
-    `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
+    `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open.
+-/
 class WeaklyRegular (μ : Measure α) : Prop extends OuterRegular μ where
   protected innerRegular : InnerRegularWRT μ IsClosed IsOpen
 

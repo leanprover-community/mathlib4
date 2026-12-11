@@ -87,7 +87,8 @@ assumption later, for the lemmas where it is relevant.
 
 These are defined in an identical way to infinite sums (`HasSum`). For example, we say that
 the function `ℕ → ℝ` sending `n` to `1 / 2` has a product of `0`, rather than saying that it does
-not converge as some authors would. -/
+not converge as some authors would.
+-/
 @[to_additive /-- `HasSum f a L` means that the (potentially infinite) sum of the `f b` for `b : β`
 converges to `a` along the SummationFilter `L`.
 
@@ -179,11 +180,13 @@ lemma multipliable_bot (hL : ¬L.NeBot) (f : β → α) :
     Multipliable f L :=
   ⟨1, hasProd_bot hL ..⟩
 
-/-- If the summation filter is the trivial filter `⊥`, then the topological product is equal to the
+/--
+If the summation filter is the trivial filter `⊥`, then the topological product is equal to the
 finite product (which is taken to be 1 if the multiplicative support of `f` is infinite).
 
 Note that in this case `HasProd f a` is satisfied for _every_ element `a` of the target, so the
-value assigned to the `tprod` is a question of conventions. -/
+value assigned to the `tprod` is a question of conventions.
+-/
 @[to_additive /-- If the summation filter is the trivial filter `⊥`, then the topological sum is
 equal to the finite sum (which is taken to be 1 if the support of `f` is infinite).
 

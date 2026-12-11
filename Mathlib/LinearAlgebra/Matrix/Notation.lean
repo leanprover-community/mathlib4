@@ -9,6 +9,9 @@ public meta import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix and vector notation
 
@@ -77,7 +80,8 @@ end toExpr
 section Parser
 open Lean Meta Elab Term Macro TSyntax PrettyPrinter.Delaborator SubExpr
 
-/-- Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
+/--
+Notation for m×n matrices, aka `Matrix (Fin m) (Fin n) α`.
 
 For instance:
 

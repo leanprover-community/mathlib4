@@ -37,7 +37,8 @@ namespace Mathlib.Tactic.Echelon
 
 variable {α : Type*}
 
-/-! ### Lower triangularity and nonzero diagonal of `L`
+/-!
+### Lower triangularity and nonzero diagonal of `L`
 
 Both conditions read the same suffix of each row, so one sweep certifies them together.
 -/

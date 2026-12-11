@@ -261,7 +261,8 @@ Return `some n` if `e` is one of the following
 * a nat literal (numeral)
 * `Nat.zero`
 * `Nat.succ x` where `isNumeral x`
-* `OfNat.ofNat _ x _` where `isNumeral x` -/
+* `OfNat.ofNat _ x _` where `isNumeral x`
+-/
 partial def numeral? (e : Expr) : Option Nat :=
   if let some n := e.rawNatLit? then n
   else
@@ -443,10 +444,12 @@ def reduceProjStruct? (e : Expr) : MetaM (Option Expr) := do
 def containsConst (e : Expr) (p : Name → Bool) : Bool :=
   Option.isSome <| e.find? fun | .const n _ => p n | _ => false
 
-/-- Given `(hNotEx : Not ex)` where `ex` is of the form `Exists x, p x`,
+/--
+Given `(hNotEx : Not ex)` where `ex` is of the form `Exists x, p x`,
 return a `forall x, Not (p x)` and a proof for it.
 
-This function handles nested existentials. -/
+This function handles nested existentials.
+-/
 partial def forallNot_of_notExists (ex hNotEx : Expr) : MetaM (Expr × Expr) := do
   let .app (.app (.const ``Exists [lvl]) A) p := ex | failure
   go lvl A p hNotEx

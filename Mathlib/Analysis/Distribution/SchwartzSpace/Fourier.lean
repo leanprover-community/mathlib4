@@ -281,7 +281,8 @@ theorem integral_sesq_fourier_fourier (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E �
     ∫ ξ, M (𝓕 f ξ) (𝓕 g ξ) = ∫ x, M (f x) (g x) := by
   simpa using integral_sesq_fourier_eq f (𝓕 g) M
 
-/-- Plancherel's theorem for Schwartz functions.
+/--
+Plancherel's theorem for Schwartz functions.
 
 Version for the inverse Fourier transform, where the inner product is replaced by a general
 sesquilinear form `M`. -/

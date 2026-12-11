@@ -10,7 +10,8 @@ public import Mathlib.Data.Set.Basic
 
 import Mathlib.Data.Set.Disjoint
 
-/-! # Constructions of embeddings of `Fin n` into a type
+/-!
+# Constructions of embeddings of `Fin n` into a type
 
 * `Fin.Embedding.cons` : from an embedding `x : Fin n ↪ α` and `a : α` such that
   `a ∉ x.range`, construct an embedding `Fin (n + 1) ↪ α` by putting `a` at `0`

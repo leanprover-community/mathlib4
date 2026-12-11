@@ -72,9 +72,11 @@ protected def subtypeEquiv (p : α → Prop) [DecidablePred p] :
         simp_rw [exists_prop, ← forall_and, ← iff_iff_implies_and_implies]
 
 universe u
-/-- The set of permutations that fix either `a` or nothing is equivalent to the sum of:
+/--
+The set of permutations that fix either `a` or nothing is equivalent to the sum of:
 * derangements on `α`
-* derangements on `α` minus `a`. -/
+* derangements on `α` minus `a`.
+-/
 def atMostOneFixedPointEquivSum_derangements [DecidableEq α] (a : α) :
     { f : Perm α // fixedPoints f ⊆ {a} } ≃ (derangements ({a}ᶜ : Set α)) ⊕ (derangements α) :=
   calc

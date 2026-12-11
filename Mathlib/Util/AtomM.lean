@@ -11,6 +11,9 @@ public import Mathlib.Init
 
 meta import Qq.Typ
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A monad for tracking and deduplicating atoms
 
@@ -60,7 +63,8 @@ TODO: don't catch any other errors
 def isDefEqSafe (a b : Expr) : MetaM Bool :=
   try isDefEq a b catch _ => pure false
 
-/-- If an atomic expression has already been encountered, return `true`, the index and the stored
+/--
+If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
 syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
@@ -76,7 +80,8 @@ def AtomM.containsThenAdd (e : Expr) : AtomM (Bool × Nat × Expr) := do
   modifyGet fun c ↦ ((false, c.atoms.size, e), { c with atoms := c.atoms.push e })
 
 open Qq in
-/-- If an atomic expression has already been encountered, return `true`, the index and the stored
+/--
+If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
 syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
@@ -91,7 +96,8 @@ def AtomM.containsThenAddQ {u : Level} {α : Q(Type u)} (e : Q($α)) :
   let (b, n, e') ← AtomM.containsThenAdd e
   return (b, n, ⟨e', ⟨⟩⟩)
 
-/-- If an atomic expression has already been encountered, get the index and the stored form of the
+/--
+If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
 If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).
@@ -102,7 +108,8 @@ def AtomM.addAtom (e : Expr) : AtomM (Nat × Expr) :=
   Prod.snd <$> AtomM.containsThenAdd e
 
 open Qq in
-/-- If an atomic expression has already been encountered, get the index and the stored form of the
+/--
+If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
 If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).

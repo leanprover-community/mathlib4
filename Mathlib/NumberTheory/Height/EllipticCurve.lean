@@ -19,6 +19,7 @@ We then prove the _approximate parallelogram law_ for (affine) points on ellipti
 ```
   |h(P+Q) + h(P-Q) - 2*(h(P) + h(Q))| ≤ C
 ```
+
 where `h` is the naïve height, `P` and `Q` are affine points on a `WeierstrassCurve` and `C`
 is some real constant depending only on the Weierstrass model.
 -/
@@ -108,8 +109,10 @@ instance [Northcott (logHeight₁ (K := F))] : Northcott (Point.naiveHeight (F :
 variable [Northcott (logHeight₁ (K := F))]
 
 variable (W) in
-/-- The set of `F`-points on `W` with naïve height bounded by `B` is finite.
-This is an important ingredient for the _Mordell-Weil Theorem_. -/
+/--
+The set of `F`-points on `W` with naïve height bounded by `B` is finite.
+This is an important ingredient for the _Mordell-Weil Theorem_.
+-/
 lemma finite_naiveHeight_le (B : ℝ) : {P : W.Point | P.naiveHeight ≤ B}.Finite :=
   Northcott.finite_le B
 

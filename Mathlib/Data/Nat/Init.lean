@@ -127,12 +127,14 @@ lemma rec_add_one {motive : ℕ → Sort*} (zero : motive 0) (succ : ∀ n, moti
     (succ : ∀ n, motive n → motive (n + 1)) :
     @Nat.rec motive zero succ 1 = succ 0 zero := rfl
 
-/-- Recursion starting at a non-zero number:
+/--
+Recursion starting at a non-zero number:
 given a map `motive k → motive (k + 1)` for each `k ≥ n`,
 there is a map from `motive n` to each `motive m`, `n ≤ m`.
 
 This is a version of `Nat.le.rec` that works for `Sort u`.
 Similarly to `Nat.le.rec`, it can be used as
+
 ```
 induction hle using Nat.leRec with
 | refl => sorry
@@ -249,12 +251,14 @@ def twoStepInduction {motive : ℕ → Sort*} (zero : motive 0) (one : motive 1)
   | 1 => one
   | _ + 2 => more _ (twoStepInduction zero one more _) (twoStepInduction zero one more _)
 
-/-- Induction principle deriving the next case from the `k` previous ones. Use as
+/--
+Induction principle deriving the next case from the `k` previous ones. Use as
 ```
 induction n using stepInduction 3 with
 | base n hn => ...
 | step n ih => ...
-``` -/
+```
+-/
 @[elab_as_elim]
 def stepInduction {motive : ℕ → Sort*} (k : ℕ) (base : ∀ i < k, motive i)
     (step : ∀ n, (∀ i < k, motive (n + i)) → motive (n + k)) (a : ℕ) : motive a :=
@@ -323,7 +327,8 @@ lemma decreasingInduction_succ_left {motive : (m : ℕ) → m ≤ n → Sort*} (
 /-- Given `motive : ℕ → ℕ → Sort*`, if for all `m n : ℕ` we can extend `motive` from the rectangle
 strictly below `(m, n)` to `motive m n`, then we have `motive n m` for all `n m : ℕ`.
 Note that for non-`Prop` output it is preferable to use the equation compiler directly if possible,
-since this produces equation lemmas. -/
+since this produces equation lemmas.
+-/
 @[elab_as_elim]
 def strongSubRecursion {motive : ℕ → ℕ → Sort*}
     (ind : ∀ m n, (∀ x y, x < m → y < n → motive x y) → motive m n) :
@@ -437,7 +442,8 @@ instance (n : ℤ) [NeZero n] : NeZero n.natAbs where
 
 /-! ### `Nat.AtLeastTwo` -/
 
-/-- A type class for natural numbers which are greater than or equal to `2`.
+/--
+A type class for natural numbers which are greater than or equal to `2`.
 
 `NeZero` and `AtLeastTwo` are used for numeric literals, and also for groups of related lemmas
 sharing a common value of `n` that needs to be nonzero, or at least `2`, and where it is

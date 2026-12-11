@@ -14,6 +14,10 @@ public import Mathlib.Tactic.MinImports
 
 meta import Lean.Elab.Command
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
 
@@ -138,7 +142,8 @@ For example, `set_option pp.all true in extract_goal` gives the `pp.all` form.
 -/
 syntax (name := extractGoal) "extract_goal" config (" using " ident)? : tactic
 
-/-- Format a goal into a type signature for a declaration named `name`.
+/--
+Format a goal into a type signature for a declaration named `name`.
 
 Example output: `myTheorem (a b : Nat) : a + b = b + a`.
 

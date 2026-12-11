@@ -8,11 +8,15 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting properties in cochain complexes
 
 Let `C` be an abelian category. Consider a commutative diagram
 in the category `CochainComplex C ℤ`.
+
 ```
    t
  A ⟶ X
@@ -137,10 +141,12 @@ i|   |p
  B ⟶ Y
    b
 ```
+
 Assume that there exists a degreewise lifting `B.X n ⟶ X.X n` for any `n : ℤ`,
 that `Q` is a cokernel of `i`, and `K` is a kernel of `p`.
 If the cocycle `cocycle₁ sq hsq hQ hK : Cocycle Q K 1` is a coboundary,
-we show that the square admits a lifting `B ⟶ X`. -/
+we show that the square admits a lifting `B ⟶ X`.
+-/
 lemma hasLift (α : Cochain Q K 0) (hα : δ 0 1 α = (cocycle₁ sq hsq hQ hK).val) :
     sq.HasLift where
   exists_lift := by

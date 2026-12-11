@@ -24,12 +24,14 @@ section OrderedSemiring
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S]
   (v w : AbsoluteValue R S)
 
-/-- Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
+/--
+Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
 `w x ≤ w y`.
 
 Note that for real absolute values this condition is equivalent to the existence of a positive
 real number `c` such that `v x ^ c = w x` for all `x`. See
-`AbsoluteValue.isEquiv_iff_exists_rpow_eq`. -/
+`AbsoluteValue.isEquiv_iff_exists_rpow_eq`.
+-/
 def IsEquiv : Prop := ∀ x y, v x ≤ v y ↔ w x ≤ w y
 
 theorem IsEquiv.refl : v.IsEquiv v := fun _ _ ↦ .rfl

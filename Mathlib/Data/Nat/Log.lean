@@ -32,6 +32,7 @@ The actual implementations use fuel recursion so that `(by decide : Nat.log 2 20
 Adapted from https://downloads.haskell.org/~ghc/9.0.1/docs/html/libraries/ghc-bignum-1.0/GHC-Num-BigNat.html#v:bigNatLogBase-35-
 
 Note a tail-recursive version of `Nat.log` is also possible:
+
 ```
 def logTR (b n : ℕ) : ℕ :=
   let rec go : ℕ → ℕ → ℕ | n, acc => if h : b ≤ n ∧ 1 < b then go (n / b) (acc + 1) else acc

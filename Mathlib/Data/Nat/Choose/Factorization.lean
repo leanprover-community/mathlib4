@@ -35,10 +35,12 @@ open Finset List Finsupp
 namespace Nat
 variable {a b c : ℕ}
 
-/-- **Legendre's Theorem**
+/--
+**Legendre's Theorem**
 
 The multiplicity of a prime in `n!` is the sum of the quotients `n / p ^ i`. This sum is expressed
-over the finset `Ico 1 b` where `b` is any bound greater than `log p n`. -/
+over the finset `Ico 1 b` where `b` is any bound greater than `log p n`.
+-/
 theorem factorization_factorial {p : ℕ} (hp : p.Prime) :
     ∀ {n b : ℕ}, log p n < b → (n)!.factorization p = ∑ i ∈ Ico 1 b, n / p ^ i
   | 0, b, _ => by simp

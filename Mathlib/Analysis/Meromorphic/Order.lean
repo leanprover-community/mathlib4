@@ -39,14 +39,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 -/
 
 open scoped Classical in
-/-- The order of a meromorphic function `f` at `z₀`, as an element of `ℤ ∪ {∞}`.
+/--
+The order of a meromorphic function `f` at `z₀`, as an element of `ℤ ∪ {∞}`.
 
 The order is defined to be `∞` if `f` is identically 0 on a neighbourhood of `z₀`, and otherwise the
 unique `n` such that `f` can locally be written as `f z = (z - z₀) ^ n • g z`, where `g` is analytic
 and does not vanish at `z₀`. See `MeromorphicAt.meromorphicOrderAt_eq_top_iff` and
 `MeromorphicAt.meromorphicOrderAt_eq_int_iff` for these equivalences.
 
-If the function is not meromorphic at `x`, we use the junk value `0`. -/
+If the function is not meromorphic at `x`, we use the junk value `0`.
+-/
 noncomputable def meromorphicOrderAt (f : 𝕜 → E) (x : 𝕜) : WithTop ℤ :=
   if hf : MeromorphicAt f x then
     ((analyticOrderAt (fun z ↦ (z - x) ^ hf.choose • f z) x).map (↑· : ℕ → ℤ)) - hf.choose

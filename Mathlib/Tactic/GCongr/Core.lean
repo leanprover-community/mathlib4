@@ -19,6 +19,7 @@ public import Mathlib.Tactic.GCongr.ForwardAttr
 The `gcongr` tactic applies "generalized congruence" rules, reducing a relational goal
 between an LHS and RHS matching the same pattern to relational subgoals between the differing
 inputs to the pattern.  For example,
+
 ```
 example {a b x c d : ℝ} (h1 : a + 1 ≤ b + 1) (h2 : c + 2 ≤ d + 2) :
     x ^ 2 * a + c ≤ x ^ 2 * b + d := by
@@ -367,7 +368,8 @@ def makeGCongrLemma (hyps : Array Expr) (target : Expr) (declName : Name) (prio 
     keys := { relName, head := lhsHead, arity := lhsArgs.size } :: keys
   return { keys, declName, mainSubgoals, numHyps := hyps.size, prio, numVarying, forGrw }
 
-/-- Attribute marking "generalized congruence" (`gcongr`) lemmas.  Such lemmas must have a
+/--
+Attribute marking "generalized congruence" (`gcongr`) lemmas.  Such lemmas must have a
 conclusion of a form such as `f x₁ y z₁ ∼ f x₂ y z₂`; that is, a relation between the application of
 a function to two argument lists, in which the "varying argument" pairs (here `x₁`/`x₂` and
 `z₁`/`z₂`) are all free variables. These lemmas are used by the `gcongr` and `grw` tactics.

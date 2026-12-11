@@ -30,7 +30,8 @@ universe v u₁ u₂
 
 variable (C : Type u₁) [Category.{v} C] {C' : Type u₂} [Category.{v} C']
 
-/-- A gluing datum consists of
+/--
+A gluing datum consists of
 1. An index type `J`
 2. An object `U i` for each `i : J`.
 3. An object `V i j` for each `i j : J`.

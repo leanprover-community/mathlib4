@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Topology.Defs.Filter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sequences in topological spaces
 
@@ -82,14 +85,18 @@ class SeqCompactSpace : Prop where
 
 export SeqCompactSpace (isSeqCompact_univ)
 
-/-- A topological space is called a _Fréchet-Urysohn space_, if the sequential closure of any set
+/--
+A topological space is called a _Fréchet-Urysohn space_, if the sequential closure of any set
 is equal to its closure. Since one of the inclusions is trivial, we require only the non-trivial one
-in the definition. -/
+in the definition.
+-/
 class FrechetUrysohnSpace : Prop where
   closure_subset_seqClosure : ∀ s : Set X, closure s ⊆ seqClosure s
 
-/-- A topological space is said to be a _sequential space_ if any sequentially closed set in this
-space is closed. This condition is weaker than being a Fréchet-Urysohn space. -/
+/--
+A topological space is said to be a _sequential space_ if any sequentially closed set in this
+space is closed. This condition is weaker than being a Fréchet-Urysohn space.
+-/
 class SequentialSpace : Prop where
   isClosed_of_seq : ∀ s : Set X, IsSeqClosed s → IsClosed s
 

@@ -419,7 +419,8 @@ end ProdAndSum
 
 end DFinsupp
 
-/-! ### Product and sum lemmas for bundled morphisms.
+/-!
+### Product and sum lemmas for bundled morphisms.
 
 In this section, we provide analogues of `AddMonoidHom.map_sum`, `AddMonoidHom.coe_finsetSum`,
 and `AddMonoidHom.finsetSum_apply` for `DFinsupp.sum` and `DFinsupp.sumAddHom` instead of

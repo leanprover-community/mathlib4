@@ -122,15 +122,19 @@ class CircularPreorder (α : Type*) extends Btw α, SBtw α where
   This is motivated by imagining three points on a circle. -/
   btw_cyclic_left {a b c : α} : btw a b c → btw b c a
   sbtw := fun a b c => btw a b c ∧ ¬btw c b a
-  /-- Strict betweenness is given by betweenness in one direction and non-betweenness in the other.
+  /--
+  Strict betweenness is given by betweenness in one direction and non-betweenness in the other.
 
   I.e., if `b` is between `a` and `c` but not between `c` and `a`, then we say `b` is strictly
-  between `a` and `c`. -/
+  between `a` and `c`.
+  -/
   sbtw_iff_btw_not_btw {a b c : α} : sbtw a b c ↔ btw a b c ∧ ¬btw c b a := by intros; rfl
-  /-- For any fixed `c`, `fun a b ↦ sbtw a b c` is a transitive relation.
+  /--
+  For any fixed `c`, `fun a b ↦ sbtw a b c` is a transitive relation.
 
   I.e., given `a` `b` `d` `c` in that "order", if we have `b` strictly between `a` and `c`, and `d`
-  strictly between `b` and `c`, then `d` is strictly between `a` and `c`. -/
+  strictly between `b` and `c`, then `d` is strictly between `a` and `c`.
+  -/
   sbtw_trans_left {a b c d : α} : sbtw a b c → sbtw b d c → sbtw a d c
 
 export CircularPreorder (btw_refl btw_cyclic_left sbtw_trans_left)
@@ -337,13 +341,17 @@ end Set
 
 /-! ### Circularizing instances -/
 
-/-- The betweenness relation obtained from "looping around" `≤`.
-See note [reducible non-instances]. -/
+/--
+The betweenness relation obtained from "looping around" `≤`.
+See note [reducible non-instances].
+-/
 abbrev LE.toBtw (α : Type*) [LE α] : Btw α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
 
-/-- The strict betweenness relation obtained from "looping around" `<`.
-See note [reducible non-instances]. -/
+/--
+The strict betweenness relation obtained from "looping around" `<`.
+See note [reducible non-instances].
+-/
 abbrev LT.toSBtw (α : Type*) [LT α] : SBtw α where
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
 
@@ -362,8 +370,10 @@ lemma sbtw_iff [LT α] : sbtw a b c ↔ a < b ∧ b < c ∨ b < c ∧ c < a ∨ 
 
 end
 
-/-- The circular preorder obtained from "looping around" a preorder.
-See note [reducible non-instances]. -/
+/--
+The circular preorder obtained from "looping around" a preorder.
+See note [reducible non-instances].
+-/
 abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
@@ -379,8 +389,10 @@ abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder
     simp_rw [lt_iff_le_not_ge]
     grind
 
-/-- The circular partial order obtained from "looping around" a partial order.
-See note [reducible non-instances]. -/
+/--
+The circular partial order obtained from "looping around" a partial order.
+See note [reducible non-instances].
+-/
 abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : CircularPartialOrder α :=
   { Preorder.toCircularPreorder α with
     btw_antisymm := fun {a b c} => by
@@ -395,8 +407,10 @@ abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : Circ
       · exact Or.inl (hab.antisymm hba)
       · exact Or.inr (Or.inr <| hca.antisymm hac) }
 
-/-- The circular order obtained from "looping around" a linear order.
-See note [reducible non-instances]. -/
+/--
+The circular order obtained from "looping around" a linear order.
+See note [reducible non-instances].
+-/
 abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder α :=
   { PartialOrder.toCircularPartialOrder α with
     btw_total := fun a b c => by

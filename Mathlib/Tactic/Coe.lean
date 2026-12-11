@@ -11,6 +11,7 @@ public import Mathlib.Init
 # Additional coercion notation
 
 Defines notation for coercions.
+
 1. `↑ t` is defined in core.
 2. `(↑)` is equivalent to the eta-reduction of `(↑ ·)`
 3. `⇑ t` is a coercion to a function type.

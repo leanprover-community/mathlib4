@@ -21,6 +21,7 @@ dimensional subspaces of the vector space.
 space `V`.
 
 ## Constructing terms of `ℙ K V`.
+
 We have three ways to construct terms of `ℙ K V`:
 
 * `Projectivization.mk K v hv` where `v : V` and `hv : v ≠ 0`.

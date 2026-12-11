@@ -38,10 +38,12 @@ namespace Limits
 
 to_dual_name_hint To From
 
-/-- An object `X` in a category is a _zero object_ if for every object `Y`
+/--
+An object `X` in a category is a _zero object_ if for every object `Y`
 there is a unique morphism `to : X → Y` and a unique morphism `from : Y → X`.
 
-This is a characteristic predicate for `HasZeroObject`. -/
+This is a characteristic predicate for `HasZeroObject`.
+-/
 structure IsZero (X : C) : Prop where
   /-- there are unique morphisms to the object -/
   unique_to : ∀ Y, Nonempty (Unique (X ⟶ Y))

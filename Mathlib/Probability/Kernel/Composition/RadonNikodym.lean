@@ -124,7 +124,8 @@ section CountableOrCountablyGenerated
 
 variable [MeasurableSpace.CountableOrCountablyGenerated α β]
 
-/-- The Radon-Nikodym derivative `∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η)` equals the product of `∂μ/∂ν` and
+/--
+The Radon-Nikodym derivative `∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η)` equals the product of `∂μ/∂ν` and
 `∂κ/∂η`. -/
 lemma rnDeriv_measure_compProd (μ ν : Measure α) (κ η : Kernel α β)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFiniteKernel κ] [IsFiniteKernel η] :

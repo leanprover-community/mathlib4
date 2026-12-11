@@ -39,7 +39,8 @@ assert_not_exists Equiv.Perm.equivUnitsEnd Prod.fst_mul
 
 universe u v
 
-/-- Typeclass for multiplicative actions by monoids on semirings.
+/--
+Typeclass for multiplicative actions by monoids on semirings.
 
 This combines `DistribMulAction` with `MulDistribMulAction`: it expresses
 the interplay between the action and both addition and multiplication on the target.
@@ -92,8 +93,10 @@ section
 
 variable {M N}
 
-/-- Compose a `MulSemiringAction` with a `MonoidHom`, with action `f r' • m`.
-See note [reducible non-instances]. -/
+/--
+Compose a `MulSemiringAction` with a `MonoidHom`, with action `f r' • m`.
+See note [reducible non-instances].
+-/
 abbrev MulSemiringAction.compHom (f : N →* M) [MulSemiringAction M R] : MulSemiringAction N R :=
   { DistribMulAction.compHom R f, MulDistribMulAction.compHom R f with }
 

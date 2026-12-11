@@ -13,7 +13,8 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
-/-! # Blocks
+/-!
+# Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
 
@@ -95,24 +96,32 @@ variable (G : Type*) {X : Type*} [SMul G X] {B : Set X} {a : X}
 @[to_additive /-- A set `B` is a `G`-fixed block if `g +ᵥ B = B` for all `g : G`. -/]
 def IsFixedBlock (B : Set X) := ∀ g : G, g • B = B
 
-/-- A set `B` is a `G`-invariant block if `g • B ⊆ B` for all `g : G`.
+/--
+A set `B` is a `G`-invariant block if `g • B ⊆ B` for all `g : G`.
 
-Note: It is not necessarily a block when the action is not by a group. -/
+Note: It is not necessarily a block when the action is not by a group.
+-/
 @[to_additive
-/-- A set `B` is a `G`-invariant block if `g +ᵥ B ⊆ B` for all `g : G`.
+/--
+A set `B` is a `G`-invariant block if `g +ᵥ B ⊆ B` for all `g : G`.
 
-Note: It is not necessarily a block when the action is not by a group. -/]
+Note: It is not necessarily a block when the action is not by a group.
+-/]
 def IsInvariantBlock (B : Set X) := ∀ g : G, g • B ⊆ B
 
 section IsTrivialBlock
 
-/-- A trivial block is a `Set X` which is either a subsingleton or `univ`.
+/--
+A trivial block is a `Set X` which is either a subsingleton or `univ`.
 
-Note: It is not necessarily a block when the action is not by a group. -/
+Note: It is not necessarily a block when the action is not by a group.
+-/
 @[to_additive
-/-- A trivial block is a `Set X` which is either a subsingleton or `univ`.
+/--
+A trivial block is a `Set X` which is either a subsingleton or `univ`.
 
-Note: It is not necessarily a block when the action is not by a group. -/]
+Note: It is not necessarily a block when the action is not by a group.
+-/]
 def IsTrivialBlock (B : Set X) := B.Subsingleton ∨ B = univ
 
 variable {M α N β : Type*}
@@ -704,11 +713,15 @@ theorem subsingleton_of_card_lt [Finite X] (hB : IsBlock G B)
   For G = ℤ acting on itself, a = 0 and B = ℕ, the translates `k • B` of the statement
   are just `k + ℕ`, for `k ≤ 0`, and the corresponding intersection is `ℕ`, which is not a block.
   (Remark by Thomas Browning) -/
-/-- The intersection of the translates of a _finite_ subset which contain a given point
-is a block (Wielandt, th. 7.3). -/
+/--
+The intersection of the translates of a _finite_ subset which contain a given point
+is a block (Wielandt, th. 7.3).
+-/
 @[to_additive
-  /-- The intersection of the translates of a _finite_ subset which contain a given point
-  is a block (Wielandt, th. 7.3). -/]
+  /--
+  The intersection of the translates of a _finite_ subset which contain a given point
+  is a block (Wielandt, th. 7.3).
+  -/]
 theorem of_subset (a : X) (hfB : B.Finite) :
     IsBlock G (⋂ (k : G) (_ : a ∈ k • B), k • B) := by
   let B' := ⋂ (k : G) (_ : a ∈ k • B), k • B

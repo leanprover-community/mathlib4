@@ -52,9 +52,11 @@ abbrev Function.Surjective.moduleLeft {R S M : Type*} [Semiring R] [AddCommMonoi
 
 variable {R} (M)
 
-/-- Compose a `Module` with a `RingHom`, with action `f s • m`.
+/--
+Compose a `Module` with a `RingHom`, with action `f s • m`.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev Module.compHom [Semiring S] (f : S →+* R) : Module S M :=
   { MulActionWithZero.compHom M f.toMonoidWithZeroHom, DistribMulAction.compHom M (f : S →* R) with
     -- Porting note: the `show f (r + s) • x = f r • x + f s • x` wasn't needed in mathlib3.
@@ -66,8 +68,10 @@ abbrev Module.compHom [Semiring S] (f : S →+* R) : Module S M :=
 
 end AddCommMonoid
 
-/-- A ring homomorphism `f : R →+* M` defines a module structure by `r • x = f r * x`.
-See note [reducible non-instances]. -/
+/--
+A ring homomorphism `f : R →+* M` defines a module structure by `r • x = f r * x`.
+See note [reducible non-instances].
+-/
 abbrev RingHom.toModule [Semiring R] [Semiring S] (f : R →+* S) : Module R S :=
   Module.compHom S f
 

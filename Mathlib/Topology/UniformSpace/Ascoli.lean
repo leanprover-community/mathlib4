@@ -163,9 +163,11 @@ lemma Equicontinuous.inducing_uniformFun_iff_pi [TopologicalSpace ι] [CompactSp
          (_ = (Pi.uniformSpace _ |>.comap F |>.toTopologicalSpace))
   rw [F_eqcont.comap_uniformFun_eq]
 
-/-- Let `X` be a compact topological space, `α` a uniform space, `F : ι → (X → α)` an
+/--
+Let `X` be a compact topological space, `α` a uniform space, `F : ι → (X → α)` an
 equicontinuous family, and `ℱ` a filter on `ι`. Then, `F` tends _uniformly_ to `f : X → α` along
-`ℱ` iff it tends to `f` _pointwise_ along `ℱ`. -/
+`ℱ` iff it tends to `f` _pointwise_ along `ℱ`.
+-/
 theorem Equicontinuous.tendsto_uniformFun_iff_pi [CompactSpace X]
     (F_eqcont : Equicontinuous F) (ℱ : Filter ι) (f : X → α) :
     Tendsto (UniformFun.ofFun ∘ F) ℱ (𝓝 <| UniformFun.ofFun f) ↔
@@ -338,10 +340,12 @@ lemma EquicontinuousOn.isInducing_uniformOnFun_iff_pi [TopologicalSpace ι]
 
 -- TODO: find a way to factor common elements of this proof and the proof of
 -- `EquicontinuousOn.comap_uniformOnFun_eq`
-/-- Let `X` be a topological space, `𝔖` a family of compact subsets of `X`,
+/--
+Let `X` be a topological space, `𝔖` a family of compact subsets of `X`,
 `α` a uniform space, `F : ι → (X → α)` a family equicontinuous on each `K ∈ 𝔖`, and `ℱ` a filter
 on `ι`. Then, `F` tends to `f : X → α` along `ℱ` _uniformly on each `K ∈ 𝔖`_ iff it tends to `f`
-_pointwise on `⋃₀ 𝔖`_ along `ℱ`. -/
+_pointwise on `⋃₀ 𝔖`_ along `ℱ`.
+-/
 theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi'
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) (ℱ : Filter ι) (f : X → α) :
@@ -363,13 +367,15 @@ theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi'
   rw [← (equicontinuous_restrict_iff _ |>.mpr <| F_eqcont K hK).tendsto_uniformFun_iff_pi]
   rfl
 
-/-- Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets,
+/--
+Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets,
 `α` a uniform space, `F : ι → (X → α)` a family equicontinuous on each `K ∈ 𝔖`, and `ℱ` a filter
 on `ι`. Then, `F` tends to `f : X → α` along `ℱ` _uniformly on each `K ∈ 𝔖`_ iff it tends to `f`
 _pointwise_ along `ℱ`.
 
 This is a specialization of `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'` to the case
-where `𝔖` covers `X`. -/
+where `𝔖` covers `X`.
+-/
 theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K) (𝔖_covers : ⋃₀ 𝔖 = univ)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) (ℱ : Filter ι) (f : X → α) :
@@ -423,7 +429,8 @@ theorem EquicontinuousOn.isClosed_range_uniformOnFun_iff_pi
 alias ⟨EquicontinuousOn.isClosed_range_pi_of_uniformOnFun, _⟩ :=
   EquicontinuousOn.isClosed_range_uniformOnFun_iff_pi
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/--
+A version of the **Arzela-Ascoli theorem**.
 
 Let `X` be a topological space, `𝔖` a family of compact subsets of `X`, `α` a uniform space,
 and `F : ι → (X → α)`. Assume that:
@@ -432,7 +439,8 @@ and `F : ι → (X → α)`. Assume that:
 * `F` is equicontinuous on each `K ∈ 𝔖`
 * For all `x ∈ ⋃₀ 𝔖`, the range of `i ↦ F i x` is contained in some fixed compact subset.
 
-Then `ι` is compact. -/
+Then `ι` is compact.
+-/
 theorem ArzelaAscoli.compactSpace_of_closed_inducing' [TopologicalSpace ι] {𝔖 : Set (Set X)}
     (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K) (F_ind : IsInducing (UniformOnFun.ofFun 𝔖 ∘ F))
     (F_cl : IsClosed <| range <| UniformOnFun.ofFun 𝔖 ∘ F)
@@ -458,7 +466,8 @@ theorem ArzelaAscoli.compactSpace_of_closed_inducing' [TopologicalSpace ι] {�
     (EquicontinuousOn.isClosed_range_pi_of_uniformOnFun' 𝔖_compact F_eqcont F_cl)
     (range_subset_iff.mpr fun i x _ ↦ F_in_Q x x.property i)
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/--
+A version of the **Arzela-Ascoli theorem**.
 
 Let `X, ι` be topological spaces, `𝔖` a covering of `X` by compact subsets, `α` a uniform space,
 and `F : ι → (X → α)`. Assume that:
@@ -468,7 +477,8 @@ and `F : ι → (X → α)`. Assume that:
 * `F` is equicontinuous on each `K ∈ 𝔖`
 * For all `x`, the range of `i ↦ F i x` is contained in some fixed compact subset.
 
-Then `ι` is compact. -/
+Then `ι` is compact.
+-/
 theorem ArzelaAscoli.compactSpace_of_isClosedEmbedding [TopologicalSpace ι] {𝔖 : Set (Set X)}
     (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K) (F_clemb : IsClosedEmbedding (UniformOnFun.ofFun 𝔖 ∘ F))
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K)
@@ -477,16 +487,19 @@ theorem ArzelaAscoli.compactSpace_of_isClosedEmbedding [TopologicalSpace ι] {�
   compactSpace_of_closed_inducing' 𝔖_compact F_clemb.isInducing F_clemb.isClosed_range
     F_eqcont F_pointwiseCompact
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/--
+A version of the **Arzela-Ascoli theorem**.
 
 Let `X, ι` be topological spaces, `𝔖` a covering of `X` by compact subsets, `α` a T2 uniform space,
 `F : ι → (X → α)`, and `s` a subset of `ι`. Assume that:
+
 * `F`, viewed as a function `ι → (X →ᵤ[𝔖] α)`, is a closed embedding (in other words, `ι`
   identifies to a closed subset of `X →ᵤ[𝔖] α` through `F`)
 * `F '' s` is equicontinuous on each `K ∈ 𝔖`
 * For all `x ∈ ⋃₀ 𝔖`, the image of `s` under `i ↦ F i x` is contained in some fixed compact subset.
 
-Then `s` has compact closure in `ι`. -/
+Then `s` has compact closure in `ι`.
+-/
 theorem ArzelaAscoli.isCompact_closure_of_isClosedEmbedding [TopologicalSpace ι] [T2Space α]
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_clemb : IsClosedEmbedding (UniformOnFun.ofFun 𝔖 ∘ F))
@@ -508,10 +521,12 @@ theorem ArzelaAscoli.isCompact_closure_of_isClosedEmbedding [TopologicalSpace ι
     (F_clemb.comp isClosed_closure.isClosedEmbedding_subtypeVal) cls_eqcont
     fun K hK x hx ↦ (cls_pointwiseCompact K hK x hx).imp fun Q hQ ↦ ⟨hQ.1, by simpa using! hQ.2⟩
 
-/-- A version of the **Arzela-Ascoli theorem**.
+/--
+A version of the **Arzela-Ascoli theorem**.
 
 If an equicontinuous family of continuous functions is compact in the pointwise topology, then it
-is compact in the compact open topology. -/
+is compact in the compact open topology.
+-/
 theorem ArzelaAscoli.isCompact_of_equicontinuous
     (S : Set C(X, α)) (hS1 : IsCompact (ContinuousMap.toFun '' S))
     (hS2 : Equicontinuous ((↑) : S → X → α)) : IsCompact S := by

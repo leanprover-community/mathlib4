@@ -172,7 +172,8 @@ theorem lt_eq_cancel_lt {M : Type*} [MonoidWithZero M] [PartialOrder M] [PosMulS
   apply Iff.eq
   exact mul_lt_mul_iff_of_pos_left HL
 
-/-! ### Theory of lists of pairs (exponent, atom)
+/-!
+### Theory of lists of pairs (exponent, atom)
 
 This section contains the lemmas which are orchestrated by the `field_simp` tactic
 to prove goals in fields.  The basic object which these lemmas concern is `NF M`, a type synonym
@@ -382,10 +383,12 @@ open Lean Qq
 
 variable {v : Level} {M : Q(Type v)}
 
-/-- Inductive type representing the options for the sign of an element in a type-expression `M`
+/--
+Inductive type representing the options for the sign of an element in a type-expression `M`
 
 If the sign is "-", then we also carry an expression for a field instance on `M`, to allow us to
-construct that negation when needed. -/
+construct that negation when needed.
+-/
 inductive Sign (M : Q(Type v))
   | plus
   | minus (iM : Q(Field $M))

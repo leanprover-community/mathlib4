@@ -205,7 +205,8 @@ theorem induction_on {motive : M ∗ N → Prop} (m : M ∗ N)
     (mul : ∀ x y, motive x → motive y → motive (x * y)) : motive m :=
   induction_on' m (by simpa using inl 1) (fun _ _ ↦ mul _ _ (inl _)) fun _ _ ↦ mul _ _ (inr _)
 
-/-- Lift a monoid homomorphism `FreeMonoid (M ⊕ N) →* P` satisfying additional properties to
+/--
+Lift a monoid homomorphism `FreeMonoid (M ⊕ N) →* P` satisfying additional properties to
 `M ∗ N →* P`. In many cases, `Coprod.lift` is more convenient.
 
 Compared to `Coprod.lift`,
@@ -328,9 +329,11 @@ theorem map_map {M'' N''} [MulOneClass M''] [MulOneClass N''] (f' : M' →* M'')
 
 variable (M N)
 
-/-- Map `M ∗ N` to `N ∗ M` by applying `Sum.swap` to each element of the underlying list.
+/--
+Map `M ∗ N` to `N ∗ M` by applying `Sum.swap` to each element of the underlying list.
 
-See also `MulEquiv.coprodComm` for a `MulEquiv` version. -/
+See also `MulEquiv.coprodComm` for a `MulEquiv` version.
+-/
 @[to_additive /-- Map `AddMonoid.Coprod M N` to `AddMonoid.Coprod N M`
   by applying `Sum.swap` to each element of the underlying list.
 
@@ -394,7 +397,8 @@ section Lift
 
 variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [Monoid P]
 
-/-- Lift a pair of monoid homomorphisms `f : M →* P`, `g : N →* P`
+/--
+Lift a pair of monoid homomorphisms `f : M →* P`, `g : N →* P`
 to a monoid homomorphism `M ∗ N →* P`.
 
 See also `Coprod.clift` for a version that allows custom computational behavior

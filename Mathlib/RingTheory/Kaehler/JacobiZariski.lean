@@ -492,9 +492,11 @@ private lemma auxMemKer (z : T ⊗[S] P.toExtension.H1Cotangent) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 open LinearMap in
-/-- When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
+/--
+When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
-naturally extends via a base change map. -/
+naturally extends via a base change map.
+-/
 theorem exact_liftBaseChange_map_of_flat [Module.Flat S T] :
     Function.Exact ((Extension.H1Cotangent.map (toComp Q P).toExtensionHom).liftBaseChange T)
       (Extension.H1Cotangent.map (ofComp Q P).toExtensionHom) := by
@@ -541,24 +543,30 @@ noncomputable
 def H1Cotangent.δ : H1Cotangent S T →ₗ[T] T ⊗[S] Ω[S⁄R] :=
   Generators.H1Cotangent.δ (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$, the sequence
+/--
+Given algebras $R \to S \to T$, the sequence
 $H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R}$
-is exact. -/
+is exact.
+-/
 @[stacks 00S2]
 lemma H1Cotangent.exact_map_δ : Function.Exact (map R S T T) (δ R S T) :=
   Generators.H1Cotangent.exact_map_δ' (Generators.self S T)
     (Generators.self R S) (Generators.self R T) (Generators.defaultHom _ _)
 
-/-- Given algebras $R \to S \to T$, the sequence
+/--
+Given algebras $R \to S \to T$, the sequence
 $H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R}$
-is exact. -/
+is exact.
+-/
 @[stacks 00S2]
 lemma H1Cotangent.exact_δ_mapBaseChange : Function.Exact (δ R S T) (mapBaseChange R S T) :=
   Generators.H1Cotangent.exact_δ_map (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$ and $T$ flat over $S$, the sequence
+/--
+Given algebras $R \to S \to T$ and $T$ flat over $S$, the sequence
 $T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})$
-is exact. -/
+is exact.
+-/
 @[stacks 00S2]
 lemma H1Cotangent.exact_liftBaseChange_map_of_flat [Module.Flat S T] :
     Function.Exact ((map R R S T).liftBaseChange T) (map R S T T) :=

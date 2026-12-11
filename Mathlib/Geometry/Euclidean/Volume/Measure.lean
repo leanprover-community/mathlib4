@@ -260,7 +260,8 @@ instance [AddGroup X] [IsIsometricVAdd Xᵃᵒᵖ X] (d : ℕ) :
 ### Integration formula for `μHE[d]`
 -/
 
-/-- A measurable equivalence between an affine space and its orthogonal decomposition by a base
+/--
+A measurable equivalence between an affine space and its orthogonal decomposition by a base
 point and a direction. We show that this is measure preserving between `μHE[finrank ℝ V]` and
 `volume` at `Submodule.measurePreserving_measurableEquivProd`.
 
@@ -289,9 +290,11 @@ theorem Submodule.measurePreserving_measurableEquivProd (s : Submodule ℝ V) (p
   refine s.orthogonalDecomposition.measurePreserving.trans ?_
   exact WithLp.volume_preserving_ofLp _ _
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
+/--
+The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
 of the volume of $(n-d)$-dimensional cross-section along an orthogonal $d$-dimensional subspace.
-This is an analogue to `MeasureTheory.Measure.prod_apply`. -/
+This is an analogue to `MeasureTheory.Measure.prod_apply`.
+-/
 theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspace ℝ P)
     [hs : Nonempty s] {t : Set P} (ht : MeasurableSet t) :
     μHE[finrank ℝ V] t = ∫⁻ (x : s), μHE[finrank ℝ s.directionᗮ] (t ∩ mk' x.val s.directionᗮ)
@@ -324,10 +327,12 @@ theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspac
   ext y
   simp [u, vadd_vadd, add_comm]
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
+/--
+The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
 of the volume of $(n-1)$-dimensional orthogonal cross-section along a line defined by a direction
 vector. This is a special case of `AffineSubspace.euclideanHausdorffMeasure_eq_lintegral` with a
-one-dimensional subspace. -/
+one-dimensional subspace.
+-/
 theorem EuclideanGeometry.euclideanHausdorffMeasure_eq_lintegral (p : P) {v : V} (hv : v ≠ 0)
     {t : Set P} (ht : MeasurableSet t) :
     μHE[finrank ℝ V] t =

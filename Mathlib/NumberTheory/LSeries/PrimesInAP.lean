@@ -18,6 +18,7 @@ and `a : ZMod q` is invertible, then there are infinitely many prime numbers `p`
 `(p : ZMod q) = a`.
 
 The main steps of the proof are as follows.
+
 1. Define `ArithmeticFunction.vonMangoldt.residueClass a` for `a : ZMod q`, which is
    a function `ℕ → ℝ` taking the value zero when `(n : ZMod q) ≠ a` and `Λ n` else
    (where `Λ` is the von Mangoldt function `ArithmeticFunction.vonMangoldt`; we have

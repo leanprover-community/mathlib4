@@ -14,7 +14,8 @@ public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Defs
 
-/-! # Image and map operations on finite sets
+/-!
+# Image and map operations on finite sets
 
 This file provides the finite analog of `Set.image`, along with some other similar functions.
 
@@ -578,12 +579,14 @@ end Image
 
 section FilterMap
 
-/-- `filterMap f s` is a combination filter/map operation on `s`.
+/--
+`filterMap f s` is a combination filter/map operation on `s`.
   The function `f : α → Option β` is applied to each element of `s`;
   if `f a` is `some b` then `b` is included in the result, otherwise
   `a` is excluded from the resulting finset.
 
-  In notation, `filterMap f s` is the finset `{b : β | ∃ a ∈ s, f a = some b}`. -/
+  In notation, `filterMap f s` is the finset `{b : β | ∃ a ∈ s, f a = some b}`.
+-/
 -- TODO: should there be `filterImage` too?
 def filterMap (f : α → Option β) (s : Finset α)
     (f_inj : ∀ a a' b, b ∈ f a → b ∈ f a' → a = a') : Finset β :=

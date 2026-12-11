@@ -791,8 +791,10 @@ theorem domRestrict_comp_codRestrict (g : N →[L] P) (f : M →[L] N) (p : L.Su
     (g.domRestrict p).comp (f.codRestrict p h) = g.comp f :=
   rfl
 
-/-- The range of a first-order hom `f : M → N` is a submodule of `N`.
-See Note [range copy pattern]. -/
+/--
+The range of a first-order hom `f : M → N` is a submodule of `N`.
+See Note [range copy pattern].
+-/
 def range (f : M →[L] N) : L.Substructure N :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 

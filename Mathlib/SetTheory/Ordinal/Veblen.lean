@@ -53,7 +53,8 @@ variable {f : Ordinal.{u} → Ordinal.{u}} {o o₁ o₂ a b x : Ordinal.{u}}
 
 section veblenWith
 
-/-- `veblenWith f o` is the `o`-th function in the Veblen hierarchy starting with `f`. This is
+/--
+`veblenWith f o` is the `o`-th function in the Veblen hierarchy starting with `f`. This is
 defined so that
 
 * `veblenWith f 0 = f`.
@@ -232,30 +233,36 @@ theorem cmp_veblenWith :
     conv_lhs => rw [← veblenWith_veblenWith_of_lt hf h]
     simp [h.cmp_eq_lt, h.cmp_eq_gt, (veblenWith_right_strictMono hf _).cmp_map_eq]
 
-/-- `veblenWith f o₁ a < veblenWith f o₂ b` iff one of the following holds:
+/--
+`veblenWith f o₁ a < veblenWith f o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a < b`
 * `o₁ < o₂` and `a < veblenWith f o₂ b`
-* `o₁ > o₂` and `veblenWith f o₁ a < b` -/
+* `o₁ > o₂` and `veblenWith f o₁ a < b`
+-/
 theorem veblenWith_lt_veblenWith_iff :
     veblenWith f o₁ a < veblenWith f o₂ b ↔
       o₁ = o₂ ∧ a < b ∨ o₁ < o₂ ∧ a < veblenWith f o₂ b ∨ o₂ < o₁ ∧ veblenWith f o₁ a < b := by
   rw [← cmp_eq_lt_iff, cmp_veblenWith hf]
   aesop (add simp lt_asymm)
 
-/-- `veblenWith f o₁ a ≤ veblenWith f o₂ b` iff one of the following holds:
+/--
+`veblenWith f o₁ a ≤ veblenWith f o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a ≤ b`
 * `o₁ < o₂` and `a ≤ veblenWith f o₂ b`
-* `o₁ > o₂` and `veblenWith f o₁ a ≤ b` -/
+* `o₁ > o₂` and `veblenWith f o₁ a ≤ b`
+-/
 theorem veblenWith_le_veblenWith_iff :
     veblenWith f o₁ a ≤ veblenWith f o₂ b ↔
       o₁ = o₂ ∧ a ≤ b ∨ o₁ < o₂ ∧ a ≤ veblenWith f o₂ b ∨ o₂ < o₁ ∧ veblenWith f o₁ a ≤ b := by
   rw [← not_lt, ← cmp_eq_gt_iff, cmp_veblenWith hf]
   aesop (add simp [not_lt_of_ge, lt_asymm])
 
-/-- `veblenWith f o₁ a = veblenWith f o₂ b` iff one of the following holds:
+/--
+`veblenWith f o₁ a = veblenWith f o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a = b`
 * `o₁ < o₂` and `a = veblenWith f o₂ b`
-* `o₁ > o₂` and `veblenWith f o₁ a = b` -/
+* `o₁ > o₂` and `veblenWith f o₁ a = b`
+-/
 theorem veblenWith_eq_veblenWith_iff :
     veblenWith f o₁ a = veblenWith f o₂ b ↔
       o₁ = o₂ ∧ a = b ∨ o₁ < o₂ ∧ a = veblenWith f o₂ b ∨ o₂ < o₁ ∧ veblenWith f o₁ a = b := by
@@ -268,7 +275,8 @@ end veblenWith
 
 section veblen
 
-/-- `veblen o` is the `o`-th function in the Veblen hierarchy starting with `ω ^ ·`. That is:
+/--
+`veblen o` is the `o`-th function in the Veblen hierarchy starting with `ω ^ ·`. That is:
 
 * `veblen 0 a = ω ^ a`.
 * `veblen o` for `o ≠ 0` enumerates the fixed points of `veblen o'` for `o' < o`.
@@ -381,28 +389,34 @@ theorem cmp_veblen : cmp (veblen o₁ a) (veblen o₂ b) =
     | .gt => cmp (veblen o₁ a) b :=
   cmp_veblenWith (isNormal_opow one_lt_omega0)
 
-/-- `veblen o₁ a < veblen o₂ b` iff one of the following holds:
+/--
+`veblen o₁ a < veblen o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a < b`
 * `o₁ < o₂` and `a < veblen o₂ b`
-* `o₁ > o₂` and `veblen o₁ a < b` -/
+* `o₁ > o₂` and `veblen o₁ a < b`
+-/
 theorem veblen_lt_veblen_iff :
     veblen o₁ a < veblen o₂ b ↔
       o₁ = o₂ ∧ a < b ∨ o₁ < o₂ ∧ a < veblen o₂ b ∨ o₂ < o₁ ∧ veblen o₁ a < b :=
   veblenWith_lt_veblenWith_iff (isNormal_opow one_lt_omega0)
 
-/-- `veblen o₁ a ≤ veblen o₂ b` iff one of the following holds:
+/--
+`veblen o₁ a ≤ veblen o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a ≤ b`
 * `o₁ < o₂` and `a ≤ veblen o₂ b`
-* `o₁ > o₂` and `veblen o₁ a ≤ b` -/
+* `o₁ > o₂` and `veblen o₁ a ≤ b`
+-/
 theorem veblen_le_veblen_iff :
     veblen o₁ a ≤ veblen o₂ b ↔
       o₁ = o₂ ∧ a ≤ b ∨ o₁ < o₂ ∧ a ≤ veblen o₂ b ∨ o₂ < o₁ ∧ veblen o₁ a ≤ b :=
   veblenWith_le_veblenWith_iff (isNormal_opow one_lt_omega0)
 
-/-- `veblen o₁ a ≤ veblen o₂ b` iff one of the following holds:
+/--
+`veblen o₁ a ≤ veblen o₂ b` iff one of the following holds:
 * `o₁ = o₂` and `a = b`
 * `o₁ < o₂` and `a = veblen o₂ b`
-* `o₁ > o₂` and `veblen o₁ a = b` -/
+* `o₁ > o₂` and `veblen o₁ a = b`
+-/
 theorem veblen_eq_veblen_iff :
     veblen o₁ a = veblen o₂ b ↔
       o₁ = o₂ ∧ a = b ∨ o₁ < o₂ ∧ a = veblen o₂ b ∨ o₂ < o₁ ∧ veblen o₁ a = b :=
@@ -412,11 +426,13 @@ end veblen
 
 /-! ### Inverse Veblen function -/
 
-/-- For any given `x`, there exists a unique pair `(o, a)` such that `ω ^ x = veblen o a` and
+/--
+For any given `x`, there exists a unique pair `(o, a)` such that `ω ^ x = veblen o a` and
 `a < ω ^ x`. `invVeblen₁ x` and `invVeblen₂ x` return the first and second entries of this pair,
 respectively. See `veblen_eq_opow_iff` for a proof.
 
-Composing this function with `Ordinal.CNF` yields a predicative ordinal notation up to `Γ₀`. -/
+Composing this function with `Ordinal.CNF` yields a predicative ordinal notation up to `Γ₀`.
+-/
 def invVeblen₁ (x : Ordinal) : Ordinal :=
   sInf {y | veblen y x ≠ x}
 
@@ -608,9 +624,11 @@ theorem invVeblen₂_epsilon (h : o < ε_ o) : invVeblen₂ (ε_ o) = o :=
 
 /-! ### Gamma function -/
 
-/-- The gamma function enumerates the fixed points of `veblen · 0`.
+/--
+The gamma function enumerates the fixed points of `veblen · 0`.
 
-Of particular importance is `Γ₀ = gamma 0`, the Feferman-Schütte ordinal. -/
+Of particular importance is `Γ₀ = gamma 0`, the Feferman-Schütte ordinal.
+-/
 def gamma : Ordinal → Ordinal :=
   deriv (veblen · 0)
 

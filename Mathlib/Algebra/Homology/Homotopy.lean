@@ -490,7 +490,8 @@ def mkInductiveAux₁ :
 
 section
 
-/-- An auxiliary construction for `mkInductive`.
+/--
+An auxiliary construction for `mkInductive`.
 -/
 def mkInductiveAux₂ :
     ∀ n, Σ' (f : P.xNext n ⟶ Q.X n) (f' : P.X n ⟶ Q.xPrev n), e.f n = P.dFrom n ≫ f + f' ≫ Q.dTo n

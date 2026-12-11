@@ -43,12 +43,14 @@ Note that the homogenization is isomorphic to `V × R`, where `V` is the vector 
 
 public noncomputable section
 
-/-- Given an affine space `P` over `R`, `Homogenization R P` is a vector space containing `P` as a
+/--
+Given an affine space `P` over `R`, `Homogenization R P` is a vector space containing `P` as a
 hyperplane that does not pass through the origin.
 
 Values of type `Homogenization R P` can be constructed as linear combinations of
 `Homogenization.ofPoint` and `Homogenization.ofVector`. To define a linear map on
-`Homogenization R P`, use `Homogenization.lift`. -/
+`Homogenization R P`, use `Homogenization.lift`.
+-/
 /- To simplify the implementation, we define the homogenization as `V × R`, with the element
 `(v, c)` representing `ofVector v + c • ofPoint (Classical.arbitrary P)`. -/
 @[nolint unusedArguments]

@@ -32,7 +32,8 @@ section CofilteredLimit
 
 variable {J : Type v} [Category.{w} J] [IsCofiltered J] (F : J ⥤ TopCat.{max v u}) (C : Cone F)
 
-/-- Given a _compatible_ collection of topological bases for the factors in a cofiltered limit
+/--
+Given a _compatible_ collection of topological bases for the factors in a cofiltered limit
 which contain `Set.univ` and are closed under intersections, the induced _naive_ collection
 of sets in the limit is, in fact, a topological basis.
 -/

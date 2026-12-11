@@ -73,7 +73,8 @@ variable (C : Type u) [Category.{v} C]
 
 namespace PresheafedSpace
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A presheafed space `U i` for each `i : J`.
 3. A presheafed space `V i j` for each `i j : J`.
@@ -533,7 +534,8 @@ end PresheafedSpace
 
 namespace SheafedSpace
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A sheafed space `U i` for each `i : J`.
 3. A sheafed space `V i j` for each `i j : J`.
@@ -610,7 +612,8 @@ end SheafedSpace
 
 namespace LocallyRingedSpace
 
-/-- A family of gluing data consists of
+/--
+A family of gluing data consists of
 1. An index type `J`
 2. A locally ringed space `U i` for each `i : J`.
 3. A locally ringed space `V i j` for each `i j : J`.
@@ -670,7 +673,8 @@ theorem ι_jointly_surjective (x : 𝖣.glued) : ∃ (i : D.J) (y : D.U i), (�
     ((LocallyRingedSpace.forgetToSheafedSpace.{u} ⋙ SheafedSpace.forget CommRingCat.{u}) ⋙
       forget TopCat.{u}) x
 
-/-- The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
+/--
+The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
 ```
 Vᵢⱼ ⟶ Uᵢ
  |      |

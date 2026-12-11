@@ -282,7 +282,8 @@ theorem linearCombination_onFinset {s : Finset α} {f : α → R} (g : α → M)
 variable [Module S M] [SMulCommClass R S M]
 
 variable (S) in
-/-- `Finsupp.bilinearCombination R S v f` is the linear combination of vectors in `v` with weights
+/--
+`Finsupp.bilinearCombination R S v f` is the linear combination of vectors in `v` with weights
 in `f`, as a bilinear map of `v` and `f`.
 In the absence of `SMulCommClass R S M`, use `Finsupp.linearCombination`.
 
@@ -308,7 +309,8 @@ variable {α M : Type*} (R : Type*) [Fintype α] [Semiring R] [AddCommMonoid M] 
 variable (S : Type*) [Semiring S] [Module S M] [SMulCommClass R S M]
 variable (v : α → M)
 
-/-- `Fintype.linearCombination R v f` is the linear combination of vectors in `v` with weights
+/--
+`Fintype.linearCombination R v f` is the linear combination of vectors in `v` with weights
 in `f`. This variant of `Finsupp.linearCombination` is defined on fintype indexed vectors.
 
 This map is linear in `v` if `R` is commutative, and always linear in `f`.
@@ -353,7 +355,8 @@ theorem span_range_eq_top_iff_surjective_fintypeLinearCombination :
       Function.Surjective (Fintype.linearCombination R v) := by
   rw [← LinearMap.range_eq_top, Fintype.range_linearCombination]
 
-/-- `Fintype.bilinearCombination R S v f` is the linear combination of vectors in `v` with weights
+/--
+`Fintype.bilinearCombination R S v f` is the linear combination of vectors in `v` with weights
 in `f`. This variant of `Finsupp.linearCombination` is defined on fintype indexed vectors.
 
 This map is linear in `v` if `R` is commutative, and always linear in `f`.

@@ -204,10 +204,12 @@ instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
       h S ⟨Sigma.mk i ∘ f, continuous_sigmaMk.comp hf⟩
 
 open OnePoint in
-/-- A sequential space is compactly generated.
+/--
+A sequential space is compactly generated.
 
 The proof is taken from <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>,
-Proposition 1.6. -/
+Proposition 1.6.
+-/
 instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X := by
   refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦
     SequentialSpace.isClosed_of_seq _ fun u p hu hup ↦ ?_

@@ -720,7 +720,8 @@ namespace Tactic.Positivity
 
 open Tactic
 
-/-- `positivity` solves goals of the form `0 ≤ x`, `0 < x` and `x ≠ 0`. The tactic works recursively
+/--
+`positivity` solves goals of the form `0 ≤ x`, `0 < x` and `x ≠ 0`. The tactic works recursively
 according to the syntax of the expression `x`, by attempting to prove subexpressions are
 positive/nonnegative/nonzero and combining this into a final proof. This tactic either closes the
 goal or fails.

@@ -119,7 +119,8 @@ inductive Stmt
 instance Stmt.inhabited [Inhabited Γ] : Inhabited (Stmt Γ) :=
   ⟨Stmt.write default⟩
 
-/-- A Post-Turing machine with symbol type `Γ` and label type `Λ`
+/--
+A Post-Turing machine with symbol type `Γ` and label type `Λ`
   is a function which, given the current state `q : Λ` and
   the tape head `a : Γ`, either halts (returns `none`) or returns
   a new state `q' : Λ` and a `Stmt` describing what to do,
@@ -127,7 +128,8 @@ instance Stmt.inhabited [Inhabited Γ] : Inhabited (Stmt Γ) :=
 
   Both `Λ` and `Γ` are required to be inhabited; the default value
   for `Γ` is the "blank" tape value, and the default value of `Λ` is
-  the initial state. -/
+  the initial state.
+-/
 @[nolint unusedArguments] -- this is a deliberate addition, see comment
 def Machine [Inhabited Λ] :=
   Λ → Γ → Option (Λ × (Stmt Γ))

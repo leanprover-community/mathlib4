@@ -58,14 +58,16 @@ section RingHoms
 
 variable (p) (r : ℚ)
 
-/-- `modPart p r` is an integer that satisfies
+/--
+`modPart p r` is an integer that satisfies
 `‖(r - modPart p r : ℚ_[p])‖ < 1` when `‖(r : ℚ_[p])‖ ≤ 1`,
 see `PadicInt.norm_sub_modPart`.
 It is the unique non-negative integer that is `< p` with this property.
 
 (Note that this definition assumes `r : ℚ`.
 See `PadicInt.zmodRepr` for a version that takes values in `ℕ`
-and works for arbitrary `x : ℤ_[p]`.) -/
+and works for arbitrary `x : ℤ_[p]`.)
+-/
 def modPart : ℤ :=
   r.num * gcdA r.den p % p
 

@@ -8,7 +8,8 @@ module
 public import Mathlib.Data.Nat.Factorial.NatCast
 public import Mathlib.RingTheory.DividedPowers.Basic
 
-/-! # Examples of divided power structures
+/-!
+# Examples of divided power structures
 
 In this file we show that, for certain choices of a commutative (semi)ring `A` and an ideal `I` of
 `A`, the family of maps `ℕ → A → A` given by `fun n x ↦ x^n/n!` is a divided power structure on `I`.
@@ -169,8 +170,10 @@ theorem dpow_comp {n : ℕ} (hn_fac : IsUnit ((n - 1).factorial : A)) (hnI : I ^
       mul_pow, ← pow_mul, ← mul_assoc, mul_comm k, hxmk, mul_zero, mul_zero, mul_zero]
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- If `(n-1)!` is invertible in `A` and `I^n = 0`, then `I` admits a divided power structure.
-  Proposition 1.2.7 of [Berthelot-1974], part (ii). -/
+/--
+If `(n-1)!` is invertible in `A` and `I^n = 0`, then `I` admits a divided power structure.
+  Proposition 1.2.7 of [Berthelot-1974], part (ii).
+-/
 noncomputable def dividedPowers {n : ℕ} (hn_fac : IsUnit ((n - 1).factorial : A))
     (hnI : I ^ n = 0) : DividedPowers I where
   dpow            := dpow I

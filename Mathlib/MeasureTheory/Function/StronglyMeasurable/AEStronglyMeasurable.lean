@@ -534,12 +534,14 @@ protected theorem nnNorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β
 
 @[deprecated (since := "2026-10-31")] protected alias nnnorm := AEStronglyMeasurable.nnNorm
 
-/-- The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
+/--
+The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
 
 Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnNorm`, this lemma proves
 a.e. measurability, **not** a.e. strong measurability. This is an intentional decision:
 for functions taking values in `ℝ≥0∞`, a.e. measurability is much more useful than
-a.e. strong measurability. -/
+a.e. strong measurability.
+-/
 @[fun_prop]
 protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEMeasurable (‖f ·‖ₑ) μ :=
@@ -547,11 +549,13 @@ protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] 
 
 @[deprecated (since := "2026-11-06")] protected alias enorm := AEStronglyMeasurable.eNorm
 
-/-- Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
+/--
+Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
 
 Note that this lemma proves a.e. measurability, **not** a.e. strong measurability.
 This is an intentional decision: for functions taking values in ℝ≥0∞,
-a.e. measurability is much more useful than a.e. strong measurability. -/
+a.e. measurability is much more useful than a.e. strong measurability.
+-/
 @[fun_prop]
 protected theorem edist {β : Type*} [PseudoEMetricSpace β] {f g : α → β}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
@@ -868,9 +872,11 @@ theorem _root_.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul G β] (c
     AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h => by simpa only [inv_smul_smul] using h.fun_const_smul c⁻¹, fun h => h.const_smul c⟩
 
-/-- Multiplying by an a.e. strongly measurable scalar _function_ with values in a group preserves
+/--
+Multiplying by an a.e. strongly measurable scalar _function_ with values in a group preserves
 a.e. strong measurability. This is the varying-scalar analogue of
-`aestronglyMeasurable_const_smul_iff`. -/
+`aestronglyMeasurable_const_smul_iff`.
+-/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff]
 theorem _root_.aestronglyMeasurable_smul_iff [TopologicalSpace G] [ContinuousInv G]
     [ContinuousSMul G β] {c : α → G} (hc : AEStronglyMeasurable c μ) :
@@ -890,8 +896,10 @@ theorem _root_.aestronglyMeasurable_const_smul_iff₀ [ContinuousConstSMul G₀ 
     AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   (IsUnit.mk0 _ hc).aestronglyMeasurable_const_smul_iff
 
-/-- Multiplying by an almost-everywhere nonzero scalar _function_ preserves a.e. strong
-measurability. This is the varying-scalar analogue of `aestronglyMeasurable_const_smul_iff₀`. -/
+/--
+Multiplying by an almost-everywhere nonzero scalar _function_ preserves a.e. strong
+measurability. This is the varying-scalar analogue of `aestronglyMeasurable_const_smul_iff₀`.
+-/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff₀]
 theorem _root_.aestronglyMeasurable_smul_iff₀ [TopologicalSpace G₀] [ContinuousInv₀ G₀]
     [MetrizableSpace G₀] [ContinuousSMul G₀ β] {c : α → G₀}

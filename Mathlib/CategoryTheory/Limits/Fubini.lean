@@ -439,11 +439,13 @@ variable [HasLimitsOfShape K C] [HasLimitsOfShape J C]
 
 open CategoryTheory.prod
 
-/-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
+/--
+A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
 showing that $\lim_k \lim_j G(j,k) ≅ \lim_j \lim_k G(j,k)$.
 -/
 @[to_dual
-/-- A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
+/--
+A variant of the Fubini theorem for a functor `G : J × K ⥤ C`,
 showing that $\colim_k \colim_j G(j,k) ≅ \colim_j \colim_k G(j,k)$.
 -/]
 noncomputable def limitCurrySwapCompLimIsoLimitCurryCompLim :

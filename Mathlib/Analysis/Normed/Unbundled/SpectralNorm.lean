@@ -231,9 +231,11 @@ open Real
 variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]
 
 open Nat in
-/-- The norm of any root of `p` is bounded by the spectral value of `p`. See
+/--
+The norm of any root of `p` is bounded by the spectral value of `p`. See
 [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
-(Proposition 3.1.2/1(1))][bosch-guntzer-remmert]. -/
+(Proposition 3.1.2/1(1))][bosch-guntzer-remmert].
+-/
 theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) {p : K[X]} (hp : p.Monic) {x : L} (hx : aeval x p = 0) :
     f x ≤ spectralValue p := by
@@ -280,10 +282,12 @@ theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
 open Multiset
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- If `f` is a nonarchimedean, power-multiplicative `K`-algebra norm on `L`, then the spectral
+/--
+If `f` is a nonarchimedean, power-multiplicative `K`-algebra norm on `L`, then the spectral
 value of a polynomial `p : K[X]` that decomposes into linear factors in `L` is equal to the
 maximum of the norms of the roots. See [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
-(Proposition 3.1.2/1(2))][bosch-guntzer-remmert]. -/
+(Proposition 3.1.2/1(2))][bosch-guntzer-remmert].
+-/
 theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) (hf1 : f 1 = 1) (p : K[X]) (s : Multiset L)
     (hp : mapAlg K L p = (map (fun a : L ↦ X - C a) s).prod) :

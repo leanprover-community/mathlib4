@@ -687,11 +687,13 @@ section IsTrivialOn
 
 variable [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- A valuation on an `A`-algebra `B` is trivial on constants if the nonzero elements of the
+/--
+A valuation on an `A`-algebra `B` is trivial on constants if the nonzero elements of the
   base ring `A` are mapped to `1`.
 
   This is true, for example, when `A` is a finite field.
-  See `Valuation.FiniteField.instIsTrivialOn`. -/
+  See `Valuation.FiniteField.instIsTrivialOn`.
+-/
 class IsTrivialOn {B : Type*} (A : Type*) [CommSemiring A] [Ring B] [Algebra A B]
     (v : Valuation B Γ₀) where
   eq_one : ∀ a : A, a ≠ 0 → v (algebraMap A B a) = 1

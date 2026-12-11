@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Order.Bounds.OrderIso
 import Mathlib.Order.OrdContinuous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conjugation in star-ordered rings
 

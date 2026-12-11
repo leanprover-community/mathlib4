@@ -702,7 +702,8 @@ end Order
 
 open Order
 
-/-! ### `WithBot`, `WithTop`
+/-!
+### `WithBot`, `WithTop`
 Adding a greatest/least element to a `SuccOrder` or to a `PredOrder`.
 
 As far as successors and predecessors are concerned, there are four ways to add a bottom or top

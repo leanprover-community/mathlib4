@@ -128,13 +128,17 @@ noncomputable instance forget_preservesLimitsOfShape [Small.{u} J] :
   preservesLimit {F} := preservesLimit_of_preserves_limit_cone (limitConeIsLimit F)
     (Types.Small.limitConeIsLimit (F ⋙ forget _))
 
-/-- The forgetful functor from monoids to types preserves all limits.
+/--
+The forgetful functor from monoids to types preserves all limits.
 
-This means the underlying type of a limit can be computed as a limit in the category of types. -/
+This means the underlying type of a limit can be computed as a limit in the category of types.
+-/
 @[to_additive
-/-- The forgetful functor from additive monoids to types preserves all limits.
+/--
+The forgetful functor from additive monoids to types preserves all limits.
 
-This means the underlying type of a limit can be computed as a limit in the category of types. -/]
+This means the underlying type of a limit can be computed as a limit in the category of types.
+-/]
 noncomputable instance forget_preservesLimitsOfSize [UnivLE.{v, u}] :
     PreservesLimitsOfSize.{w, v} (forget MonCat.{u}) where
   preservesLimitsOfShape := { }
@@ -215,10 +219,12 @@ noncomputable instance limitCommMonoid :
 instance : Small.{u} (Functor.sections ((F ⋙ forget₂ CommMonCat MonCat) ⋙ forget MonCat)) :=
   inferInstanceAs <| Small.{u} (Functor.sections (F ⋙ forget CommMonCat))
 
-/-- We show that the forgetful functor `CommMonCat ⥤ MonCat` creates limits.
+/--
+We show that the forgetful functor `CommMonCat ⥤ MonCat` creates limits.
 
 All we need to do is notice that the limit point has a `CommMonoid` instance available,
-and then reuse the existing limit. -/
+and then reuse the existing limit.
+-/
 @[to_additive /-- We show that the forgetful functor `AddCommMonCat ⥤ AddMonCat` creates limits.
 
 All we need to do is notice that the limit point has an `AddCommMonoid` instance available,
@@ -275,15 +281,19 @@ instance hasLimitsOfSize [UnivLE.{v, u}] : HasLimitsOfSize.{w, v} CommMonCat.{u}
 instance hasLimits : HasLimits CommMonCat.{u} :=
   CommMonCat.hasLimitsOfSize.{u, u}
 
-/-- The forgetful functor from commutative monoids to monoids preserves all limits.
+/--
+The forgetful functor from commutative monoids to monoids preserves all limits.
 
-This means the underlying type of a limit can be computed as a limit in the category of monoids. -/
+This means the underlying type of a limit can be computed as a limit in the category of monoids.
+-/
 @[to_additive AddCommMonCat.forget₂AddMonPreservesLimitsOfSize
-/-- The forgetful functor from
+/--
+The forgetful functor from
 additive commutative monoids to additive monoids preserves all limits.
 
 This means the underlying type of a limit can be computed as a limit in the category of additive
-monoids. -/]
+monoids.
+-/]
 instance forget₂Mon_preservesLimitsOfSize [UnivLE.{v, u}] :
     PreservesLimitsOfSize.{w, v} (forget₂ CommMonCat.{u} MonCat.{u}) where
   preservesLimitsOfShape {J} 𝒥 := { }
@@ -302,9 +312,11 @@ instance forget_preservesLimitsOfShape [Small.{u} J] :
   preservesLimit {F} := preservesLimit_of_preserves_limit_cone (limitConeIsLimit F)
     (Types.Small.limitConeIsLimit (F ⋙ forget _))
 
-/-- The forgetful functor from commutative monoids to types preserves all limits.
+/--
+The forgetful functor from commutative monoids to types preserves all limits.
 
-This means the underlying type of a limit can be computed as a limit in the category of types. -/
+This means the underlying type of a limit can be computed as a limit in the category of types.
+-/
 @[to_additive /-- The forgetful functor from additive commutative monoids to types preserves all
 limits.
 

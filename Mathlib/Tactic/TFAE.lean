@@ -24,7 +24,8 @@ public meta section
 
 namespace Mathlib.Tactic.TFAE
 
-/-! ### Parsing and syntax
+/-!
+### Parsing and syntax
 
 We implement `tfae_have` in terms of a syntactic `have`. To support as much of the same syntax as
 possible, we recreate the parsers for `have`, except with the changes necessary for `tfae_have`.

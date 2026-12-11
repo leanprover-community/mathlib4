@@ -44,24 +44,30 @@ variable [FunLike F α β]
 
 /-! ### Ring (semi)norms -/
 
-/-- `RingSeminormClass F α` states that `F` is a type of `β`-valued seminorms on the ring `α`.
+/--
+`RingSeminormClass F α` states that `F` is a type of `β`-valued seminorms on the ring `α`.
 
-You should extend this class when you extend `RingSeminorm`. -/
+You should extend this class when you extend `RingSeminorm`.
+-/
 class RingSeminormClass (F : Type*) (α β : outParam Type*)
     [NonUnitalNonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends AddGroupSeminormClass F α β, SubmultiplicativeHomClass F α β
 
-/-- `RingNormClass F α` states that `F` is a type of `β`-valued norms on the ring `α`.
+/--
+`RingNormClass F α` states that `F` is a type of `β`-valued norms on the ring `α`.
 
-You should extend this class when you extend `RingNorm`. -/
+You should extend this class when you extend `RingNorm`.
+-/
 class RingNormClass (F : Type*) (α β : outParam Type*)
     [NonUnitalNonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends RingSeminormClass F α β, AddGroupNormClass F α β
 
-/-- `MulRingSeminormClass F α` states that `F` is a type of `β`-valued multiplicative seminorms
+/--
+`MulRingSeminormClass F α` states that `F` is a type of `β`-valued multiplicative seminorms
 on the ring `α`.
 
-You should extend this class when you extend `MulRingSeminorm`. -/
+You should extend this class when you extend `MulRingSeminorm`.
+-/
 class MulRingSeminormClass (F : Type*) (α β : outParam Type*)
     [NonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends AddGroupSeminormClass F α β, MonoidWithZeroHomClass F α β

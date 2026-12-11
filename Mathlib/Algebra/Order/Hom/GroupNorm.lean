@@ -42,10 +42,12 @@ variable {F α β : Type*} [FunLike F α β]
 
 /-! ### Group (semi)norms -/
 
-/-- `AddGroupSeminormClass F α` states that `F` is a type of `β`-valued seminorms on the additive
+/--
+`AddGroupSeminormClass F α` states that `F` is a type of `β`-valued seminorms on the additive
 group `α`.
 
-You should extend this class when you extend `AddGroupSeminorm`. -/
+You should extend this class when you extend `AddGroupSeminorm`.
+-/
 class AddGroupSeminormClass (F : Type*) (α β : outParam Type*)
     [AddGroup α] [AddCommMonoid β] [PartialOrder β] [FunLike F α β] : Prop
   extends SubadditiveHomClass F α β where

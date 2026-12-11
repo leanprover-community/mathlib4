@@ -7,7 +7,11 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 
-/-! # Functors that are linear with respect to an action
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Functors that are linear with respect to an action
 
 Given a monoidal category `C` acting on the left or on the right on categories
 `D` and `D'`, we introduce the following typeclasses on functors `F : D ⥤ D'` to

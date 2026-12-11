@@ -8,7 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
-/-! # Free modules over PID
+/-!
+# Free modules over PID
 
 A free `R`-module `M` is a module with a basis over `R`,
 equivalently it is an `R`-module linearly equivalent to `ι →₀ R` for some `ι`.
@@ -672,7 +673,8 @@ theorem Ideal.exists_smith_normal_form (b : Basis ι R S) (I : Ideal S) (hI : I 
     ∃ (b' : Basis ι R S) (a : ι → R) (ab' : Basis ι R I), ∀ i, (ab' i : S) = a i • b' i :=
   Submodule.exists_smith_normal_form_of_rank_eq b (finrank_eq_finrank b I hI)
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `S`. See
@@ -684,7 +686,8 @@ matrix; this is the basis for `S`. See
 noncomputable def Ideal.ringBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ ⊥) : Basis ι R S :=
   (Ideal.exists_smith_normal_form b I hI).choose
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; this is the basis for `I`. See:
@@ -696,7 +699,8 @@ matrix; this is the basis for `I`. See:
 noncomputable def Ideal.selfBasis (b : Basis ι R S) (I : Ideal S) (hI : I ≠ ⊥) : Basis ι R I :=
   (Ideal.exists_smith_normal_form b I hI).choose_spec.choose_spec.choose
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix; these are the entries of the diagonal matrix. See :
@@ -708,7 +712,8 @@ matrix; these are the entries of the diagonal matrix. See :
 noncomputable def Ideal.smithCoeffs (b : Basis ι R S) (I : Ideal S) (hI : I ≠ ⊥) : ι → R :=
   (Ideal.exists_smith_normal_form b I hI).choose_spec.choose
 
-/-- If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
+/--
+If `S` a finite-dimensional ring extension of a PID `R` which is free as an `R`-module,
 then any nonzero `S`-ideal `I` is free as an `R`-submodule of `S`, and we can
 find a basis for `S` and `I` such that the inclusion map is a square diagonal
 matrix.

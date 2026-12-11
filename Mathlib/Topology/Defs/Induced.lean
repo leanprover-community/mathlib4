@@ -113,7 +113,8 @@ end WithTopology
 namespace Topology
 variable {X Y : Type*} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
 
-/-- We say that restrictions of the topology on `X` to sets from a family `S`
+/--
+We say that restrictions of the topology on `X` to sets from a family `S`
 generates the original topology,
 if either of the following equivalent conditions hold:
 

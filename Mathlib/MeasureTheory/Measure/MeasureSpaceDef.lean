@@ -301,7 +301,8 @@ theorem measure_inter_null_of_null_left {S : Set α} (T : Set α) (h : μ S = 0)
 /-! ### The almost everywhere filter -/
 section ae
 
-/-- Given a predicate on `β` and `Set α` where both `α` and `β` are measurable spaces, if the
+/--
+Given a predicate on `β` and `Set α` where both `α` and `β` are measurable spaces, if the
 predicate holds for almost every `x : β` and
 
 * `∅ : Set α`
@@ -311,7 +312,8 @@ Moreover, if for almost every `x : β`, the predicate is closed under complement
 disjoint unions, then the predicate holds for almost every `x : β` and all measurable sets of `α`.
 
 This is an AE version of `MeasurableSpace.induction_on_inter` where the condition is dependent
-on a measurable space `β`. -/
+on a measurable space `β`.
+-/
 theorem _root_.MeasurableSpace.ae_induction_on_inter
     {α β : Type*} [MeasurableSpace β] {μ : Measure β}
     {C : β → Set α → Prop} {s : Set (Set α)} [m : MeasurableSpace α]

@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.DFinsupp
 
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-/-! # Constructions of continuous linear maps between (semi-)normed spaces
+/-!
+# Constructions of continuous linear maps between (semi-)normed spaces
 
 A fundamental fact about (semi-)linear maps between normed spaces over sensible fields is that
 continuity and boundedness are equivalent conditions.  That is, for normed spaces `E`, `F`, a

@@ -12,7 +12,8 @@ public import Batteries.Linter.Basic
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-/-! # The `tacticDocs` linter
+/-!
+# The `tacticDocs` linter
 
 The `tacticDocs` environment linter checks that all tactics defined in a module come with
 a (nonempty) docstring.

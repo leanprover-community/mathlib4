@@ -128,7 +128,8 @@ theorem exists_iff_exists_finsupp (P : R[X] → Prop) : (∃ p, P p) ↔ ∃ q, 
 @[deprecated "Now a tautology" (since := "2026-07-18")]
 theorem eta (f : R[X]) : Polynomial.ofFinsupp f.toFinsupp = f := rfl
 
-/-! ### Conversions to and from `AddMonoidAlgebra`
+/-!
+### Conversions to and from `AddMonoidAlgebra`
 
 Since `R[X]` is not defeq to `R[ℕ]`, but instead is a structure wrapping
 it, we have to copy across all the arithmetic operators manually, along with the lemmas about how

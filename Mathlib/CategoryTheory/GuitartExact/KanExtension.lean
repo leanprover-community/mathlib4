@@ -8,10 +8,14 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.GuitartExact.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Guitart exact squares and Kan extensions
 
 Given a Guitart exact square `w : T ⋙ R ⟶ L ⋙ B`,
+
 ```
      T
   C₁ ⥤ C₂

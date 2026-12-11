@@ -38,7 +38,8 @@ namespace Module.Flat
 
 section Composition
 
-/-! ### Composition
+/-!
+### Composition
 
 Let `R` be a ring, `S` a flat `R`-algebra and `M` a flat `S`-module. To show that `M` is flat
 as an `R`-module, we show that the inclusion of an `R`-submodule `N` into an `R`-module `P`
@@ -82,7 +83,8 @@ end Composition
 
 section BaseChange
 
-/-! ### Base change
+/-!
+### Base change
 
 Let `R` be a ring, `M` a flat `R`-module and `S` an `R`-algebra, then
 `S ⊗[R] M` is a flat `S`-module. This is a special case of `Module.Flat.instTensorProduct`.

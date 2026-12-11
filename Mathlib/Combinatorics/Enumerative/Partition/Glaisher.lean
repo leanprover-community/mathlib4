@@ -45,7 +45,8 @@ open PowerSeries PowerSeries.WithPiTopology Finset
 section Semiring
 variable [CommSemiring R]
 
-/-- The generating function of `Nat.Partition.restricted n p` is
+/--
+The generating function of `Nat.Partition.restricted n p` is
 $$
 \prod_{i \in p} \sum_{j = 0}^{\infty} X^{ij}
 $$ -/
@@ -76,7 +77,8 @@ theorem powerSeriesMk_card_restricted_eq_tprod [IsTopologicalSemiring R]
     ∏' i, if p (i + 1) then ∑' j : ℕ, X ^ ((i + 1) * j) else 1 :=
   (hasProd_powerSeriesMk_card_restricted R p).tprod_eq.symm
 
-/-- The generating function of `Nat.Partition.countRestricted n m` is
+/--
+The generating function of `Nat.Partition.countRestricted n m` is
 $$
 \prod_{i = 1}^{\infty} \sum_{j = 0}^{m - 1} X^{ij}
 $$ -/

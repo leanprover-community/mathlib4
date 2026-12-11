@@ -51,7 +51,8 @@ section
 
 variable (p : FormalMultilinearSeries 𝕜 E F) {x y : E} {r : ℝ≥0}
 
-/-- A term of `FormalMultilinearSeries.changeOriginSeries`.
+/--
+A term of `FormalMultilinearSeries.changeOriginSeries`.
 
 Given a formal multilinear series `p` and a point `x` in its ball of convergence,
 `p.changeOrigin x` is a formal multilinear series such that

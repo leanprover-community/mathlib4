@@ -281,7 +281,8 @@ lemma hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range
   have hy₄ : 0 < 1 + y := by grind
   field
 
-/-- A lemma estimating the difference between $\frac{1}{2} * \log(\frac{1+x}{1-x})$ and its
+/--
+A lemma estimating the difference between $\frac{1}{2} * \log(\frac{1+x}{1-x})$ and its
 Taylor series at `0`, where the bound tends to `0`. This bound is particularly useful for explicit
 estimates of logarithms.
 

@@ -19,6 +19,7 @@ square
           ↓                             ↓
 QuadraticAlgebra R a b  →  QuadraticAlgebra S (algebraMap R S a) (algebraMap R S b)
 ```
+
 is a pushout.
 
 ## Main results

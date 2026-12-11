@@ -225,9 +225,11 @@ In this case `to_additive` adds all structure fields to its mapping.
   name parts (“mul”, “one”, “inv”, “prod”) with their additive versions.
 
 * You can add a namespace translation using the following command:
+
   ```
   insert_to_additive_translation QuotientGroup QuotientAddGroup
   ```
+
   Later uses of `@[to_additive]` on declarations in the `QuotientGroup`
   namespace will be created in the `QuotientAddGroup` namespace.
   This is not necessary if there is already a declaration with name `QuotientGroup`.
@@ -241,7 +243,8 @@ In this case `to_additive` adds all structure fields to its mapping.
   new name as is.
 
 As a safety check, in the first case `to_additive` double checks
-that the new name differs from the original one. -/
+that the new name differs from the original one.
+-/
 syntax (name := to_additive) "to_additive" "?"? attrArgs : attr
 
 @[inherit_doc to_additive]

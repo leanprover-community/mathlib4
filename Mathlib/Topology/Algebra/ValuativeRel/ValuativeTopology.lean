@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topology on a ring induced by a valuation
 
@@ -28,6 +31,7 @@ not relevant). Additional input `(v : Valuation R Γ₀) [v.Compatible]` can be 
 a specific compatible valuation is chosen.
 
 The canonical way to introduce the topological structure from a chosen valuation is:
+
 1. First define the `ValuativeRel` structure using `ValuativeRel.ofValuation`;
 2. Then define the `UniformSpace` structure using `ValuativeRel.uniformSpace`.
 -/

@@ -11,7 +11,8 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
-/-! # Typeclasses for `FunLike` and algebraic operations
+/-!
+# Typeclasses for `FunLike` and algebraic operations
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.
 
@@ -45,6 +46,7 @@ For every type that declares a `FunLike` instance and an `Add` instance, there s
 an `IsAddApply` instance with the proof usually being solved automatically using `rfl`.
 So for instance for the continuous linear maps equipped with the uniform convergence topology,
 we have the instance
+
 ```
 instance instIsAddApply [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
     IsAddApply (E →SLᵤ[σ, 𝔖] F) where

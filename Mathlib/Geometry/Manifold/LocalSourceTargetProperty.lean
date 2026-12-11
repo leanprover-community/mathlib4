@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
-/-! # Local properties of smooth functions which depend on both the source and target
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Local properties of smooth functions which depend on both the source and target
 
 In this file, we consider local properties of functions between manifolds, which depend on both the
 source and the target: more precisely, properties `P` of functions `f : M → N` such that

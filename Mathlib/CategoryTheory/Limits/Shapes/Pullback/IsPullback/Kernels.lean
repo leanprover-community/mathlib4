@@ -8,10 +8,14 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Horizontal maps in a pullback square have the same kernel
 
 Consider a commutative square:
+
 ```
     t
  X₁ --> X₂

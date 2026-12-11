@@ -285,7 +285,8 @@ def ExBase.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α)) (va : ExBase sβ a) 
     let ⟨_, vc, p⟩ ← ExSum.evalIntCast rα va
     pure ⟨_, .sum vc, p⟩
 
-/-- Applies `Int.cast` to an int monomial to produce a monomial in `α`.
+/--
+Applies `Int.cast` to an int monomial to produce a monomial in `α`.
 
 * `↑c = c` if `c` is a numeric literal
 * `↑(a ^ n * b) = ↑a ^ n * ↑b`

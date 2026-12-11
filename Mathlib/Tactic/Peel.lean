@@ -10,6 +10,9 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Order.Filter.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `peel` tactic
 
@@ -72,6 +75,7 @@ hn : N ≤ n
 h_peel : 1 / (n + 1 : ℝ) < ε
 ⊢ 1 / (n + 1 : ℝ) ≤ ε
 ```
+
 and the goal can be closed with `exact h_peel.le`.
 Note that in this example, `h` and the goal are logically equivalent statements, but `peel`
 _cannot_ be immediately applied to show that the goal implies `h`.

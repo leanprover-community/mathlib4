@@ -20,7 +20,8 @@ module structures on `ℕ →₀ M` of interest. See the docstring of `Polynomia
 universe u v
 open Polynomial
 
-/-- The `R[X]`-module `M[X]` for an `R`-module `M`.
+/--
+The `R[X]`-module `M[X]` for an `R`-module `M`.
 This is isomorphic (as an `R`-module) to `M[X]` when `M` is a ring.
 
 We require all the module instances `Module S (PolynomialModule R M)` to factor through `R` except

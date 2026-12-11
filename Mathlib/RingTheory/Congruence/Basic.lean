@@ -38,7 +38,8 @@ section Quotient
 
 section Algebraic
 
-/-! ### Scalar multiplication
+/-!
+### Scalar multiplication
 
 The operation of scalar multiplication `•` descends naturally to the quotient.
 -/
@@ -123,7 +124,8 @@ end Algebraic
 
 end Quotient
 
-/-! ### Lattice structure
+/-!
+### Lattice structure
 
 The API in this section is copied from `Mathlib/GroupTheory/Congruence/Defs.lean`
 -/

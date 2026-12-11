@@ -692,7 +692,8 @@ end Subtype
 
 end Subfield
 
-/-! ### Actions by `Subfield`s
+/-!
+### Actions by `Subfield`s
 
 These are just copies of the definitions about `Subsemiring` starting from
 `Subsemiring.MulAction`.

@@ -40,26 +40,31 @@ section IsTopologicalSemiring
 
 variable (R : Type*)
 
-/-- A topological semiring is a semiring `R` where addition and multiplication are continuous.
+/--
+A topological semiring is a semiring `R` where addition and multiplication are continuous.
 We allow for non-unital and non-associative semirings as well.
 
 The `IsTopologicalSemiring` class should _only_ be instantiated in the presence of a
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsTopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes are
 mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or
-`IsTopologicalSemiring.toIsTopologicalRing`). -/
+`IsTopologicalSemiring.toIsTopologicalRing`).
+-/
 class IsTopologicalSemiring [TopologicalSpace R] [NonUnitalNonAssocSemiring R] : Prop
     extends ContinuousAdd R, ContinuousMul R
 
-/-- A topological ring is a ring `R` where addition, multiplication and negation are continuous.
+/--
+A topological ring is a ring `R` where addition, multiplication and negation are continuous.
 
 If `R` is a (unital) ring, then continuity of negation can be derived from continuity of
 multiplication as it is multiplication with `-1`. (See `IsTopologicalSemiring.continuousNeg_of_mul`
-and `IsTopologicalSemiring.toIsTopologicalRing`) -/
+and `IsTopologicalSemiring.toIsTopologicalRing`)
+-/
 class IsTopologicalRing [TopologicalSpace R] [NonUnitalNonAssocRing R] : Prop
     extends IsTopologicalSemiring R, ContinuousNeg R
 
-/-- A semitopological semiring is a semiring `R` where addition is jointly continuous and
+/--
+A semitopological semiring is a semiring `R` where addition is jointly continuous and
 multiplication is continuous in each variable separately.
 We allow for non-unital and non-associative semirings as well.
 
@@ -67,17 +72,20 @@ The `IsSemitopologicalSemiring` class should _only_ be instantiated in the prese
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsSemitopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes
 are mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or
-`IsSemitopologicalSemiring.toIsTopologicalRing`). -/
+`IsSemitopologicalSemiring.toIsTopologicalRing`).
+-/
 class IsSemitopologicalSemiring (R : Type*) [TopologicalSpace R] [NonUnitalNonAssocSemiring R]
   extends ContinuousAdd R, SeparatelyContinuousMul R
 
-/-- A semitopological ring is a ring `R` where addition is jointly continuous and
+/--
+A semitopological ring is a ring `R` where addition is jointly continuous and
 multiplication is continuous in each variable separately, and negation is continuous as well.
 We allow for non-unital and non-associative rings as well.
 
 If `R` is a (unital) ring, then continuity of negation can be derived from continuity of
 multiplication as it is multiplication with `-1`. (See `IsTopologicalSemiring.continuousNeg_of_mul`
-and `IsSemitopologicalSemiring.toIsSemitopologicalRing`) -/
+and `IsSemitopologicalSemiring.toIsSemitopologicalRing`)
+-/
 class IsSemitopologicalRing (R : Type*) [TopologicalSpace R] [NonUnitalNonAssocRing R]
   extends IsSemitopologicalSemiring R, ContinuousNeg R
 
@@ -177,10 +185,12 @@ instance isMulCommutative_topologicalClosure [T2Space R] (s : NonUnitalSubsemiri
   s.toSubsemigroup.isMulCommutative_topologicalClosure
 
 open scoped IsMulCommutative in
-/-- If a non-unital subsemiring of a non-unital topological semiring is commutative, then so is its
+/--
+If a non-unital subsemiring of a non-unital topological semiring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space R] (s : NonUnitalSubsemiring R)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
@@ -244,10 +254,12 @@ instance Subsemiring.isMulCommutative_topologicalClosure [T2Space R] (s : Subsem
   s.toSubmonoid.isMulCommutative_topologicalClosure
 
 open scoped IsMulCommutative in
-/-- If a subsemiring of a topological semiring is commutative, then so is its
+/--
+If a subsemiring of a topological semiring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subsemiring.commSemiringTopologicalClosure [T2Space R] (s : Subsemiring R)
     (hs : ∀ x y : s, x * y = y * x) : CommSemiring s.topologicalClosure :=
@@ -460,10 +472,12 @@ instance isMulCommutative_topologicalClosure [T2Space R] (s : NonUnitalSubring R
   s.toSubsemigroup.isMulCommutative_topologicalClosure
 
 open scoped IsMulCommutative in
-/-- If a non-unital subring of a non-unital topological ring is commutative, then so is its
+/--
+If a non-unital subring of a non-unital topological ring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space R] (s : NonUnitalSubring R)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=
@@ -516,9 +530,11 @@ instance Subring.isMulCommutative_topologicalClosure [T2Space R] (s : Subring R)
   s.toSubsemigroup.isMulCommutative_topologicalClosure
 
 open scoped IsMulCommutative in
-/-- If a subring of a topological ring is commutative, then so is its topological closure.
+/--
+If a subring of a topological ring is commutative, then so is its topological closure.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subring.commRingTopologicalClosure [T2Space R] (s : Subring R)
     (hs : ∀ x y : s, x * y = y * x) : CommRing s.topologicalClosure :=
@@ -535,7 +551,8 @@ operations are continuous.
 Ring topologies on a fixed ring `R` are ordered, by reverse inclusion. They form a complete lattice,
 with `⊥` the discrete topology and `⊤` the indiscrete topology.
 
-Any function `f : R → S` induces `coinduced f : TopologicalSpace R → RingTopology S`. -/
+Any function `f : R → S` induces `coinduced f : TopologicalSpace R → RingTopology S`.
+-/
 
 universe u v
 

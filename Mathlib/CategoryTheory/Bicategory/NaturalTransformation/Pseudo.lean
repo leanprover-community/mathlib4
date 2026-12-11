@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Oplax
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strong transformations of pseudofunctors
 
@@ -44,7 +47,8 @@ universe w₁ w₂ v₁ v₂ u₁ u₂
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
 
-/-- A strong transformation between pseudofunctors `F` and `G` is a natural transformation
+/--
+A strong transformation between pseudofunctors `F` and `G` is a natural transformation
 that is "natural up to 2-isomorphisms".
 More precisely, it consists of the following:
 

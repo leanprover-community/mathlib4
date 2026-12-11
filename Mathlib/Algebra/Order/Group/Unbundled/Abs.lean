@@ -284,8 +284,10 @@ end LinearOrder
 namespace LatticeOrderedAddCommGroup
 variable [Lattice α] [AddCommGroup α] {s t : Set α}
 
-/-- A set `s` in a lattice ordered group is _solid_ if for all `x ∈ s` and all `y ∈ α` such that
-`|y| ≤ |x|`, then `y ∈ s`. -/
+/--
+A set `s` in a lattice ordered group is _solid_ if for all `x ∈ s` and all `y ∈ α` such that
+`|y| ≤ |x|`, then `y ∈ s`.
+-/
 def IsSolid (s : Set α) : Prop := ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, |y| ≤ |x| → y ∈ s
 
 /-- The solid closure of a subset `s` is the smallest superset of `s` that is solid. -/

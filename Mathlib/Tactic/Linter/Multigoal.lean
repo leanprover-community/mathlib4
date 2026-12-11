@@ -11,6 +11,9 @@ public meta import Lean.Parser.Term
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The "multiGoal" linter
 
@@ -57,7 +60,8 @@ public register_option linter.style.multiGoal : Bool := {
 
 namespace Style.multiGoal
 
-/-- The `SyntaxNodeKind`s in `exclusions` correspond to tactics that the linter allows,
+/--
+The `SyntaxNodeKind`s in `exclusions` correspond to tactics that the linter allows,
 even though there are multiple active goals.
 Reasons for admitting a kind in `exclusions` include
 
@@ -109,7 +113,8 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
     `tacticSleep_heartbeats_
   ]
 
-/-- The `SyntaxNodeKind`s in `ignoreBranch` correspond to tactics that disable the linter from
+/--
+The `SyntaxNodeKind`s in `ignoreBranch` correspond to tactics that disable the linter from
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
 
@@ -133,7 +138,8 @@ abbrev ignoreBranch : Std.HashSet SyntaxNodeKind := .ofArray #[
     `Mathlib.Tactic.successIfFailWithMsg
   ]
 
-/-- `getManyGoals t` returns the syntax nodes of the `InfoTree` `t` corresponding to tactic calls
+/--
+`getManyGoals t` returns the syntax nodes of the `InfoTree` `t` corresponding to tactic calls
 which
 
 * leave at least one goal that was present before it ran

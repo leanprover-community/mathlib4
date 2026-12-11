@@ -744,11 +744,13 @@ instance : Module R (P1 →ᵃ[k] V2) := fast_instance% FunLike.module
 
 variable (R)
 
-/-- The space of affine maps between two modules is linearly equivalent to the product of the
+/--
+The space of affine maps between two modules is linearly equivalent to the product of the
 domain with the space of linear maps, by taking the value of the affine map at `(0 : V1)` and the
 linear part.
 
-See note [bundled maps over different rings] -/
+See note [bundled maps over different rings]
+-/
 @[simps]
 def toConstProdLinearMap : (V1 →ᵃ[k] V2) ≃ₗ[R] V2 × (V1 →ₗ[k] V2) where
   toFun f := ⟨f 0, f.linear⟩
@@ -839,8 +841,10 @@ theorem pi_ext_nonempty [Nonempty ι] (h : ∀ i x, f (Pi.single i x) = g (Pi.si
   rw [← Pi.single_zero default]
   apply h
 
-/-- This is used as the ext lemma instead of `AffineMap.pi_ext_nonempty` for reasons explained in
-note [partially-applied ext lemmas]. Analogous to `LinearMap.pi_ext'` -/
+/--
+This is used as the ext lemma instead of `AffineMap.pi_ext_nonempty` for reasons explained in
+note [partially-applied ext lemmas]. Analogous to `LinearMap.pi_ext'`
+-/
 @[ext (iff := false)]
 theorem pi_ext_nonempty' [Nonempty ι] (h : ∀ i, f.comp (LinearMap.single _ _ i).toAffineMap =
     g.comp (LinearMap.single _ _ i).toAffineMap) : f = g := by

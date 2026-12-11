@@ -554,9 +554,11 @@ def _root_.CategoryTheory.Functor.FullyFaithful.over (h : F.FullyFaithful) :
 If `G` is a right adjoint, then so is `post G : Over Y ⥤ Over (G Y)`.
 
 If the left adjoint of `G` is `F`, then the left adjoint of `post G` is given by
-`(X ⟶ G Y) ↦ (F X ⟶ F G Y ⟶ Y)`. -/
+`(X ⟶ G Y) ↦ (F X ⟶ F G Y ⟶ Y)`.
+-/
 @[to_dual (attr := simps)
-/-- If `F` is a left adjoint, then so is `post F : Under X ⥤ Under (F X)`.
+/--
+If `F` is a left adjoint, then so is `post F : Under X ⥤ Under (F X)`.
 
 If the right adjoint of `F` is `G`, then the right adjoint of `post F` is given by
 `(F X ⟶ Y) ↦ (X ⟶ G F X ⟶ G Y)`. -/]

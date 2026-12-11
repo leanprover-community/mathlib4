@@ -178,7 +178,8 @@ end Finset
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-!
+### Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).

@@ -237,7 +237,8 @@ theorem measure_closedEBall_pos (x : X) {r : ℝ≥0∞} (hr : r ≠ 0) : 0 < μ
 end Metric
 
 section MeasureZero
-/-! ## Meagre sets and measure zero
+/-!
+## Meagre sets and measure zero
 In general, neither of meagre and measure zero implies the other.
 
 * The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.
@@ -255,7 +256,8 @@ zero sets are nowhere dense and σ-compact measure zero sets in a Hausdorff spac
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] {s : Set X}
   {μ : Measure X} [IsOpenPosMeasure μ]
 
-/-- A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
+/--
+A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
 rational numbers are countable (thus have measure zero), but are dense (hence not nowhere dense).)
 -/
 lemma IsNowhereDense.of_isClosed_null (h₁s : IsClosed s) (h₂s : μ s = 0) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SuccPred.Limit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transfinite iteration of a function `I → I`
 
@@ -39,11 +42,15 @@ variable {I J : Type*} [LinearOrder J] [WellFoundedLT J] (φ : I → I) (i₀ : 
 section SupSet
 variable [SupSet I]
 
-/-- The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
-defined by taking _suprema_ at limit points. -/
+/--
+The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
+defined by taking _suprema_ at limit points.
+-/
 @[to_dual (dont_translate := J)
-/-- The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
-defined by taking _infima_ at limit points. -/]
+/--
+The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
+defined by taking _infima_ at limit points.
+-/]
 noncomputable def supTransfiniteIterate (j : J) : I → I :=
   let := SuccOrder.ofLinearWellFoundedLT J
   SuccOrder.limitRecOn j

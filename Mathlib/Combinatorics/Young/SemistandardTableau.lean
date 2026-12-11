@@ -44,7 +44,8 @@ Semistandard Young tableau
 
 @[expose] public section
 
-/-- A semistandard Young tableau is a filling of the cells of a Young diagram by natural
+/--
+A semistandard Young tableau is a filling of the cells of a Young diagram by natural
 numbers, such that the entries in each row are weakly increasing (left to right), and the entries
 in each column are strictly increasing (top to bottom).
 

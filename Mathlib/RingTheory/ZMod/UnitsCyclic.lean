@@ -13,7 +13,8 @@ public import Mathlib.GroupTheory.Complement
 
 import Mathlib.Data.Nat.Choose.Dvd
 
-/-! # Cyclicity of the units of `ZMod n`
+/-!
+# Cyclicity of the units of `ZMod n`
 
 `ZMod.isCyclic_units_iff` : `(ZMod n)ˣ` is cyclic iff
 one of the following mutually exclusive cases happens:

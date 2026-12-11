@@ -123,11 +123,13 @@ lemma sum_right {ι : Type*} {s : Finset ι} {f : ι → R} (h : ∀ i ∈ s, p 
     p ⋆⟂ (∑ i ∈ s, f i) :=
   (sum_left fun i hi ↦ (h i hi).symm).symm
 
-/-! ### Multiplication
+/-!
+### Multiplication
 
 The properties of star-orthogonality involving multiplication below could be proven manually,
 and sometimes with weaker hypotheses, but these are provided for convenience because they come up
-in practice. -/
+in practice.
+-/
 
 /-- A version of `IsStarOrtho.mul_left` with slightly weaker hypotheses. -/
 lemma mul_left' {p₁ p₂ q : R} (h₁ : star q * p₁ = 0) (h₂ : p₂ * star q = 0) :

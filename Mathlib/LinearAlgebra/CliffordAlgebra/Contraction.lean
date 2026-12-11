@@ -74,11 +74,13 @@ theorem contractLeftAux_contractLeftAux (v : M) (x : CliffordAlgebra Q) (fx : Cl
 variable {Q}
 
 set_option backward.defeqAttrib.useBackward true in
-/-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
+/--
+Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
 
 Note that $v ⌋ x$ is spelt `contractLeft (Q.associated v) x`.
 
-This includes [grinberg_clifford_2016] Theorem 10.75 -/
+This includes [grinberg_clifford_2016] Theorem 10.75
+-/
 def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q where
   toFun d := foldr' Q (contractLeftAux Q d) (contractLeftAux_contractLeftAux Q d) 0
   map_add' d₁ d₂ :=
@@ -102,12 +104,14 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
         dsimp only [contractLeftAux_apply_apply]
         rw [LinearMap.smul_apply, smul_assoc, mul_smul_comm, smul_sub]
 
-/-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
+/--
+Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
 right.
 
 Note that $x ⌊ v$ is spelt `contractRight x (Q.associated v)`.
 
-This includes [grinberg_clifford_2016] Theorem 16.75 -/
+This includes [grinberg_clifford_2016] Theorem 16.75
+-/
 def contractRight : CliffordAlgebra Q →ₗ[R] Module.Dual R M →ₗ[R] CliffordAlgebra Q :=
   LinearMap.flip (LinearMap.compl₂ (LinearMap.compr₂ contractLeft reverse) reverse)
 
@@ -232,10 +236,12 @@ theorem changeFormAux_changeFormAux (B : BilinForm R M) (v : M) (x : CliffordAlg
 variable {Q}
 variable {Q' Q'' : QuadraticForm R M} {B B' : BilinForm R M}
 
-/-- Convert between two algebras of different quadratic forms, sending vectors to vectors, scalars
+/--
+Convert between two algebras of different quadratic forms, sending vectors to vectors, scalars
 to scalars, and adjusting products by a contraction term.
 
-This is $\lambda_B$ from [bourbaki2007] §9 Lemma 2. -/
+This is $\lambda_B$ from [bourbaki2007] §9 Lemma 2.
+-/
 def changeForm (h : B.toQuadraticMap = Q' - Q) : CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q' :=
   foldr Q (changeFormAux Q' B)
     (fun m x =>
@@ -321,9 +327,11 @@ theorem changeForm_comp_changeForm :
     (changeForm h').comp (changeForm h) = changeForm (changeForm.add_proof h h') :=
   LinearMap.ext <| changeForm_changeForm _ h'
 
-/-- Any two algebras whose quadratic forms differ by a bilinear form are isomorphic as modules.
+/--
+Any two algebras whose quadratic forms differ by a bilinear form are isomorphic as modules.
 
-This is $\bar \lambda_B$ from [bourbaki2007] §9 Proposition 3. -/
+This is $\bar \lambda_B$ from [bourbaki2007] §9 Proposition 3.
+-/
 @[simps apply]
 def changeFormEquiv : CliffordAlgebra Q ≃ₗ[R] CliffordAlgebra Q' :=
   { changeForm h with

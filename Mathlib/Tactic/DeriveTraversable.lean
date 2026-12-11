@@ -370,8 +370,10 @@ def traverseConstructor (c n : Name) (applInst f α β : Expr) (args₀ : List E
       (fun e garg => mkFunUnit garg >>= fun e' => mkAppM ``Seq.seq #[e, e']) constr'
   m.assign r
 where
-  /-- `mkFunCtor ctor [(true, (arg₁ : m type₁)), (false, (arg₂ : type₂)), (true, (arg₃ : m type₃)),
-  (false, (arg₄ : type₄))]` makes `fun (x₁ : type₁) (x₃ : type₃) => ctor x₁ arg₂ x₃ arg₄`. -/
+  /--
+  `mkFunCtor ctor [(true, (arg₁ : m type₁)), (false, (arg₂ : type₂)), (true, (arg₃ : m type₃)),
+  (false, (arg₄ : type₄))]` makes `fun (x₁ : type₁) (x₃ : type₃) => ctor x₁ arg₂ x₃ arg₄`.
+  -/
   mkFunCtor (c : Name) (args : List (Bool × Expr)) (fvars : Array Expr := #[])
       (aargs : Array Expr := #[]) : TermElabM Expr := do
     match args with

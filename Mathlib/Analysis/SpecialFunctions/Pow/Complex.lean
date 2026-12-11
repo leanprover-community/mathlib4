@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
-/-! # Power function on `ℂ`
+/-!
+# Power function on `ℂ`
 
 We construct the power functions `x ^ y`, where `x` and `y` are complex numbers.
 -/

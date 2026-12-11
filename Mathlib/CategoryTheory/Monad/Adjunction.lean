@@ -245,7 +245,8 @@ instance (G : Comonad C) : (Comonad.comparison G.adj).EssSurj where
         coassoc := by simpa using X.coassoc },
       ⟨Comonad.Coalgebra.isoMk (Iso.refl _)⟩⟩
 
-/-- A right adjoint functor `R : D ⥤ C` is _monadic_ if the comparison functor `Monad.comparison R`
+/--
+A right adjoint functor `R : D ⥤ C` is _monadic_ if the comparison functor `Monad.comparison R`
 from `D` to the category of Eilenberg-Moore algebras for the adjunction is an equivalence.
 -/
 class MonadicRightAdjoint (R : D ⥤ C) where
@@ -396,16 +397,20 @@ end Coreflective
 -- It is possible to do this computably since the construction gives the data of the inverse, not
 -- just the existence of an inverse on each object.
 -- see Note [lower instance priority]
-/-- Any reflective inclusion has a monadic right adjoint.
-cf Prop 5.3.3 of [Riehl][riehl2017] -/
+/--
+Any reflective inclusion has a monadic right adjoint.
+cf Prop 5.3.3 of [Riehl][riehl2017]
+-/
 instance (priority := 100) monadicOfReflective [Reflective R] :
     MonadicRightAdjoint R where
   L := reflector R
   adj := reflectorAdjunction R
   eqv := { full := Reflective.comparison_full _ }
 
-/-- Any coreflective inclusion has a comonadic left adjoint.
-cf Dual statement of Prop 5.3.3 of [Riehl][riehl2017] -/
+/--
+Any coreflective inclusion has a comonadic left adjoint.
+cf Dual statement of Prop 5.3.3 of [Riehl][riehl2017]
+-/
 instance (priority := 100) comonadicOfCoreflective [Coreflective R] :
     ComonadicLeftAdjoint R where
   R := coreflector R

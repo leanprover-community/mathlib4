@@ -40,8 +40,10 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 variable {R A B : Type*}
 
-/-- The type of dual numbers, numbers of the form $a + bε$ where $ε^2 = 0$.
-`R[ε]` is notation for `DualNumber R`. -/
+/--
+The type of dual numbers, numbers of the form $a + bε$ where $ε^2 = 0$.
+`R[ε]` is notation for `DualNumber R`.
+-/
 abbrev DualNumber (R : Type*) : Type _ :=
   TrivSqZeroExt R R
 

@@ -235,9 +235,11 @@ theorem csSup_Iio [NoMinOrder α] [DenselyOrdered α] : sSup (Iio a) = a :=
 theorem csSup_Ioo [DenselyOrdered α] (h : a < b) : sSup (Ioo a b) = b :=
   (isLUB_Ioo h).sSup_eq
 
-/-- Introduction rule to prove that `b` is the supremum of `s`: it suffices to check that
+/--
+Introduction rule to prove that `b` is the supremum of `s`: it suffices to check that
 1) `b` is an upper bound
-2) every other upper bound `b'` satisfies `b ≤ b'`. -/
+2) every other upper bound `b'` satisfies `b ≤ b'`.
+-/
 theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub : ∀ a ∈ s, a ≤ b)
     (h_b_le_ub : ∀ ub, (∀ a ∈ s, a ≤ ub) → b ≤ ub) : sSup s = b :=
   (csSup_le hs h_is_ub).antisymm ((h_b_le_ub _) fun _ => le_csSup ⟨b, h_is_ub⟩)

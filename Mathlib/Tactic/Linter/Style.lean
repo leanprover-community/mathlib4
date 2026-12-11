@@ -72,7 +72,8 @@ def parseSetOption : Syntax → Option Name
 public def isSetOption : Syntax → Bool :=
   fun stx ↦ parseSetOption stx matches some _name
 
-/-- The `setOption` linter: this lints any `set_option` command, term or tactic
+/--
+The `setOption` linter: this lints any `set_option` command, term or tactic
 which sets a `debug`, `pp`, `profiler` or `trace` option.
 This also warns if an option containing `maxHeartbeats` (typically, the `maxHeartbeats` or
 `synthInstance.maxHeartbeats` option) or the `linter.flexible` or
@@ -319,7 +320,8 @@ initialize addLinter longLineLinter
 
 end Style.longLine
 
-/-- The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
+/--
+The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
 (Currently, this only includes declarations whose name includes a double underscore.)
 
 **Why is this bad?** Double underscores in theorem names can be considered non-standard style and
@@ -356,7 +358,8 @@ def doubleUnderscore : Linter where run := withSetOptionIn fun stx => do
 
 initialize addLinter doubleUnderscore
 
-/-- Check `name` is a `Name` containing an underscore that should be linted against
+/--
+Check `name` is a `Name` containing an underscore that should be linted against
 by the `defsWithUnderscore` linter. Namely, we do not lint
 
 * names ending in an underscore, or in a namespace ending with an underscore,

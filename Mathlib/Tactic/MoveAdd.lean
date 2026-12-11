@@ -23,20 +23,20 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
 
   In this case, the effect of `move_add []` is equivalent to `simp only [← add_assoc]`:
   essentially the tactic removes all visible parentheses.
-
 * Singleton input: `move_add [a]` and `move_add [← a]`
 
   If `⊢ b + a + c` is (a summand in) the goal, then
+
   * `move_add [← a]` changes the goal to `a + b + c` (effectively, `a` moved to the left).
   * `move_add [a]` changes the goal to `b + c + a` (effectively, `a` moved to the right);
 
   The tactic reorders _all_ sub-expressions of the target at the same time.
   For instance, if `⊢ 0 < if b + a < b + a + c then a + b else b + a` is the goal, then
+
   * `move_add [a]` changes the goal to `0 < if b + a < b + c + a then b + a else b + a`
     (`a` moved to the right in three sums);
   * `move_add [← a]` changes the goal to `0 < if a + b < a + b + c then a + b else a + b`
     (`a` again moved to the left in three sums).
-
 * Longer inputs: `move_add [..., a, ..., ← b, ...]`
 
   If the list contains more than one term, the tactic effectively tries to move each term preceded
@@ -56,7 +56,6 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   on which rearrangements have already happened.
   Also note, though, that `move_add [a, b]` may differ from `move_add [a]; move_add [b]`,
   for instance when `a` and `b` are `DefEq`.
-
 * Unification of inputs and repetitions: `move_add [_, ← _, a * _]`
 
   The matching of the user inputs with the atoms of the summands in the target expression
@@ -68,6 +67,7 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   Thus, if again the target contains `2 * 3 + 4 * (5 + 6) + 4 * 7 + 10 * 10`, then
   `move_add [_, ← _, 4 * _]`
   matches
+
   * the first input (`_`) with `2 * 3`;
   * the second input (`_`) with `4 * (5 + 6)`;
   * the third input (`4 * _`) with `4 * 7`.
@@ -139,7 +139,8 @@ In the final ordering,
 * all remaining terms remain in their current relative order.
 -/
 
-/-- `uniquify L` takes a list `L : List α` as input and it returns a list `L' : List (α × ℕ)`.
+/--
+`uniquify L` takes a list `L : List α` as input and it returns a list `L' : List (α × ℕ)`.
 The two lists `L` and `L'.map Prod.fst` coincide.
 The second component of each entry `(a, n)` in `L'` is the number of times that `a` appears in `L`
 before the current location.
@@ -152,7 +153,8 @@ def uniquify : List α → List (α × ℕ)
     let lms := uniquify ms
     (m, 0) :: (lms.map fun (x, n) => if x == m then (x, n + 1) else (x, n))
 
-/-- Return a sorting key so that all `(a, true)`s are in the list's order
+/--
+Return a sorting key so that all `(a, true)`s are in the list's order
 and sorted before all `(a, false)`s, which are also in the list's order.
 Although `weight` does not require this, we use `weight` in the case where the list obtained
 from `L` by only keeping the first component (i.e. `L.map Prod.fst`) has no duplicates.
@@ -176,7 +178,8 @@ def weight (L : List (α × Bool)) (a : α) : ℤ :=
     | some (_, b) => if b then - l + (L.idxOf (a, b) : ℤ) else (L.idxOf (a, b) + 1 : ℤ)
     | none => 0
 
-/-- `reorderUsing toReorder instructions` produces a reordering of `toReorder : List α`,
+/--
+`reorderUsing toReorder instructions` produces a reordering of `toReorder : List α`,
 following the requirements imposed by `instructions : List (α × Bool)`.
 
 These are the requirements:
@@ -223,7 +226,8 @@ def prepareOp (sum : Expr) : Expr :=
   let opargs := sum.getAppArgs
   (opargs.toList.take (opargs.size - 2)).foldl (fun x y => Expr.app x y) sum.getAppFn
 
-/-- `sumList prepOp left_assoc? exs` assumes that `prepOp` is an `Expr`ession representing a
+/--
+`sumList prepOp left_assoc? exs` assumes that `prepOp` is an `Expr`ession representing a
 binary operation already fully applied up until its last two arguments and assumes that the
 last two arguments are the operands of the operation.
 Such an expression is the result of `prepareOp`.
@@ -274,7 +278,8 @@ partial def getOps (sum : Expr) : MetaM (Array ((Array Expr) × Expr)) := do
   let rest ← rest.mapM getOps
   return rest.foldl Array.append first
 
-/-- `rankSums op tgt instructions` takes as input
+/--
+`rankSums op tgt instructions` takes as input
 * the name `op` of a binary operation,
 * an `Expr`ession `tgt`,
 * a list `instructions` of pair `(expression, Boolean)`.
@@ -383,7 +388,8 @@ def reorderAndSimp (mv : MVarId) (instr : List (Expr × Bool)) :
     | (some x, _) => throwError m!"'move_oper' could not solve {indentD x.2}"
     | (none, _) => return permGoal
 
-/-- `unifyMovements` takes as input
+/--
+`unifyMovements` takes as input
 * an array of `Expr × Bool × Syntax`, as in the output of `parseArrows`,
 * the `Name` `op` of a binary operation,
 * an `Expr`ession `tgt`.
@@ -413,7 +419,8 @@ def unifyMovements (data : Array (Expr × Bool × Syntax)) (tgt : Expr) :
 section parsing
 open Elab Parser Tactic
 
-/-- `parseArrows` parses an input of the form `[a, ← b, _ * (1 : ℤ)]`, consisting of a list of
+/--
+`parseArrows` parses an input of the form `[a, ← b, _ * (1 : ℤ)]`, consisting of a list of
 terms, each optionally preceded by the arrow `←`.
 It returns an array of triples consisting of
 

@@ -592,7 +592,8 @@ section AlgebraStructure
 
 In this section we show that continuous functions valued in a topological algebra `A` over a ring
 `R` inherit the structure of an algebra. Note that the hypothesis that `A` is a topological algebra
-is obtained by requiring that `A` be both a `ContinuousSMul` and a `IsTopologicalSemiring`. -/
+is obtained by requiring that `A` be both a `ContinuousSMul` and a `IsTopologicalSemiring`.
+-/
 
 section Subtype
 
@@ -759,7 +760,8 @@ section ModuleOverContinuousFunctions
 ### Structure as module over scalar functions
 
 If `M` is a module over `R`, then we show that the space of continuous functions from `α` to `M`
-is naturally a module over the ring of continuous functions from `α` to `R`. -/
+is naturally a module over the ring of continuous functions from `α` to `R`.
+-/
 
 namespace ContinuousMap
 

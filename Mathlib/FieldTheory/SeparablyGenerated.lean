@@ -19,6 +19,7 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 We aim to formalize the following result:
 
 Let `K/k` be a finitely generated field extension with characteristic `p > 0`, then TFAE
+
 1. `K/k` is separably generated
 2. If `{ sᵢ } ⊆ K` is an arbitrary `k`-linearly independent set,
   `{ sᵢᵖ } ⊆ K` is also `k`-linearly independent

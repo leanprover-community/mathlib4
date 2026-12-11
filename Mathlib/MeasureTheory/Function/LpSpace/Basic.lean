@@ -934,8 +934,10 @@ variable (μ p)
       coeFn_compLp L f] with _ ha1 ha2 ha3 ha4
     simp only [ha1, ha2, ha3, ha4, Pi.smul_apply, map_smulₛₗ]
 
-/-- Composing `f : Lp E p μ` with `L : E →L[𝕜] F`, seen as a continuous `𝕜`-linear map on
+/--
+Composing `f : Lp E p μ` with `L : E →L[𝕜] F`, seen as a continuous `𝕜`-linear map on
 `Lp E p μ`. See also the similar
+
 * `LinearMap.compLeft` for functions,
 * `ContinuousLinearMap.compLeftContinuous` for continuous functions,
 * `ContinuousLinearMap.compLeftContinuousBounded` for bounded continuous functions,

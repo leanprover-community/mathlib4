@@ -32,13 +32,15 @@ open scoped Topology
 
 namespace Complex
 
-/-- We say that `l : Filter ℂ` is an _exponential comparison filter_ if the real part tends to
+/--
+We say that `l : Filter ℂ` is an _exponential comparison filter_ if the real part tends to
 infinity along `l` and the imaginary part grows subexponentially compared to the real part. These
 properties guarantee that `(fun z ↦ z ^ a₁ * exp (b₁ * z)) =o[l] (fun z ↦ z ^ a₂ * exp (b₂ * z))`
 for any complex `a₁`, `a₂` and real `b₁ < b₂`.
 
 In particular, the second property is automatically satisfied if the imaginary part is bounded along
-`l`. -/
+`l`.
+-/
 structure IsExpCmpFilter (l : Filter ℂ) : Prop where
   tendsto_re : Tendsto re l atTop
   isBigO_im_pow_re : ∀ n : ℕ, (fun z : ℂ => z.im ^ n) =O[l] fun z => Real.exp z.re
@@ -107,7 +109,8 @@ theorem abs_im_pow_eventuallyLE_exp_re (hl : IsExpCmpFilter l) (n : ℕ) :
     (fun z : ℂ => |z.im| ^ n) ≤ᶠ[l] fun z => Real.exp z.re := by
   simpa using! (hl.isLittleO_im_pow_exp_re n).bound zero_lt_one
 
-/-- If `l : Filter ℂ` is an "exponential comparison filter", then $\log |z| =o(ℜ z)$ along `l`.
+/--
+If `l : Filter ℂ` is an "exponential comparison filter", then $\log |z| =o(ℜ z)$ along `l`.
 This is the main lemma in the proof of `Complex.IsExpCmpFilter.isLittleO_cpow_exp` below.
 -/
 theorem isLittleO_log_norm_re (hl : IsExpCmpFilter l) : (fun z => Real.log ‖z‖) =o[l] re :=

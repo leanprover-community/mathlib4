@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
-/-! # Properties of C⋆-algebra homomorphisms
+/-!
+# Properties of C⋆-algebra homomorphisms
 
 Here we collect properties of C⋆-algebra homomorphisms.
 

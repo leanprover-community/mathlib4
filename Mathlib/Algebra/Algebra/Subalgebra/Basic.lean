@@ -799,7 +799,8 @@ theorem coe_equivMapOfInjective_apply (x : S) : ↑(equivMapOfInjective S f hf x
 
 end equivMapOfInjective
 
-/-! ## Actions by `Subalgebra`s
+/-!
+## Actions by `Subalgebra`s
 
 These are just copies of the definitions about `Subsemiring` starting from
 `Subring.mulAction`.

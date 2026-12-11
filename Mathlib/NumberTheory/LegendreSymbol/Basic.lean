@@ -94,7 +94,8 @@ open ZMod
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The Legendre symbol of `a : ℤ` and a prime `p`, `legendreSym p a`,
+/--
+The Legendre symbol of `a : ℤ` and a prime `p`, `legendreSym p a`,
 is an integer defined as
 
 * `0` if `a` is `0` modulo `p`;

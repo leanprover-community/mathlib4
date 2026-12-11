@@ -135,7 +135,8 @@ The universal property of `MonoidHom.noncommPiCoprod`
 
 Given monoid morphisms `φᵢ : Nᵢ → M` whose images pairwise commute,
 there exists a unique monoid morphism `φ : Πᵢ Nᵢ → M` that induces the `φᵢ`,
-and it is given by `MonoidHom.noncommPiCoprod`. -/
+and it is given by `MonoidHom.noncommPiCoprod`.
+-/
 @[to_additive /-- The universal property of `MonoidHom.noncommPiCoprod`
 
 Given monoid morphisms `φᵢ : Nᵢ → M` whose images pairwise commute,

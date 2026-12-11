@@ -327,9 +327,11 @@ lemma polyCharpolyAux_map_aeval
   exact DFunLike.ext _ _ fun f ↦ (MvPolynomial.eval_map (algebraMap R A) x f).symm
 
 open Algebra.TensorProduct MvPolynomial in
-/-- `LinearMap.polyCharpolyAux` is independent of the choice of basis of the target module.
+/--
+`LinearMap.polyCharpolyAux` is independent of the choice of basis of the target module.
 
 Proof strategy:
+
 1. Rewrite `polyCharpolyAux` as the (honest, ordinary) characteristic polynomial
    of the base change of `φ` to the multivariate polynomial ring `MvPolynomial ι R`.
 2. Use that the characteristic polynomial of a linear map is independent of the choice of basis.
@@ -357,7 +359,8 @@ open Module Matrix
 
 variable [Module.Free R M] [Module.Finite R M] (b : Basis ι R L)
 
-/-- Let `L` and `M` be finite free modules over `R`,
+/--
+Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms.
 Let `b` be a basis of `L` and `bₘ` a basis of `M`.
 Then `LinearMap.polyCharpoly φ b` is the polynomial that evaluates on elements `x` of `L`
@@ -507,12 +510,14 @@ lemma nilRank_le_natTrailingDegree_charpoly (x : L) :
 
 end
 
-/-- Let `L` and `M` be finite free modules over `R`,
+/--
+Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms,
 and denote `n := nilRank φ`.
 
 An element `x : L` is _nil-regular_ with respect to `φ`
-if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero. -/
+if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero.
+-/
 def IsNilRegular (x : L) : Prop :=
   (φ x).charpoly.coeff (nilRank φ) ≠ 0
 

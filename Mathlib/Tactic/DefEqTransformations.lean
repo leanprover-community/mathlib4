@@ -8,7 +8,8 @@ module
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
-/-! # Tactics that transform types into definitionally equal types
+/-!
+# Tactics that transform types into definitionally equal types
 
 This module defines a standard wrapper that can be used to create tactics that
 change hypotheses and the goal to things that are definitionally equal.
@@ -47,13 +48,15 @@ def _root_.Lean.MVarId.changeLocalDecl' (mvarId : MVarId) (fvarId : FVarId) (typ
     | _ => throwTacticEx `changeLocalDecl mvarId "unexpected auxiliary target"
   return mvarId
 
-/-- For the main goal, use `m` to transform the types of locations specified by `loc?`.
+/--
+For the main goal, use `m` to transform the types of locations specified by `loc?`.
 If `loc?` is none, then transforms the type of target. `m` is provided with an expression
 with instantiated metavariables as well as, if the location is a local hypothesis, the fvar.
 
 `m` _must_ transform expressions to defeq expressions.
 If `checkDefEq = true` (the default) then `runDefEqTactic` will throw an error
-if the resulting expression is not definitionally equal to the original expression. -/
+if the resulting expression is not definitionally equal to the original expression.
+-/
 def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)
     (loc? : Option (TSyntax ``Parser.Tactic.location))
     (tacticName : String)
@@ -214,9 +217,11 @@ elab "eta_reduce" : conv => runDefEqConvTactic etaReduceAll
 
 /-! ### `eta_expand` -/
 
-/-- Eta expand every sub-expression in the given expression.
+/--
+Eta expand every sub-expression in the given expression.
 
-As a side-effect, beta reduces any pre-existing instances of eta expanded terms. -/
+As a side-effect, beta reduces any pre-existing instances of eta expanded terms.
+-/
 partial def etaExpandAll (e : Expr) : MetaM Expr := do
   if e.isLambda then
     expandSubterms e

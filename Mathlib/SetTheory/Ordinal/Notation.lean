@@ -12,6 +12,9 @@ import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Ordering.Lemmas
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinal notation
 
@@ -968,12 +971,14 @@ private theorem exists_lt_omega0_opow' {α} {o b : Ordinal} (hb : 1 < b) (ho : I
   obtain ⟨d, hd, h'⟩ := (lt_opow_of_isSuccLimit (zero_lt_one.trans hb).ne' ho).1 h
   exact (H hd).imp fun i hi => h'.trans <| (opow_lt_opow_iff_right hb).2 hi
 
-/-- The property satisfied by `fundamentalSequence o`:
+/--
+The property satisfied by `fundamentalSequence o`:
 
 * `inl none` means `o = 0`
 * `inl (some a)` means `o = succ a`
 * `inr f` means `o` is a limit ordinal and `f` is a strictly increasing sequence which converges to
-  `o` -/
+  `o`
+-/
 def FundamentalSequenceProp (o : ONote) : (Option ONote) ⊕ (ℕ → ONote) → Prop
   | Sum.inl none => o = 0
   | Sum.inl (some a) => o.repr = succ a.repr ∧ (o.NF → a.NF)
@@ -1057,13 +1062,15 @@ theorem fundamentalSequence_has_prop (o) : FundamentalSequenceProp o (fundamenta
           H.fst.oadd _ (NF.below_of_lt' (lt_trans (h2 i).2.1 H.snd'.repr_lt) ((h2 i).2.2 H.snd))⟩,
         exists_lt_add h3⟩
 
-/-- The fast growing hierarchy for ordinal notations `< ε₀`. This is a sequence of functions `ℕ → ℕ`
+/--
+The fast growing hierarchy for ordinal notations `< ε₀`. This is a sequence of functions `ℕ → ℕ`
 indexed by ordinals, with the definition:
 
 * `f_0(n) = n + 1`
 * `f_(α + 1)(n) = f_α^[n](n)`
 * `f_α(n) = f_(α[n])(n)` where `α` is a limit ordinal and `α[i]` is the fundamental sequence
-  converging to `α` -/
+  converging to `α`
+-/
 def fastGrowing : ONote → ℕ → ℕ
   | o =>
     match fundamentalSequence o, fundamentalSequence_has_prop o with

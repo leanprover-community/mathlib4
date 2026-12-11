@@ -54,7 +54,8 @@ def fixAux {p : ℕ → Prop} (i : Nat.Upto p) (g : ∀ j : Nat.Upto p, i < j �
     ∀ a, Part (β a) :=
   f fun x : α => (assert ¬p i.val) fun h : ¬p i.val => g (i.succ h) (Nat.lt_succ_self _) x
 
-/-- The least fixed point of `f`.
+/--
+The least fixed point of `f`.
 
 If `f` is a continuous function (according to complete partial orders),
 it satisfies the equations:

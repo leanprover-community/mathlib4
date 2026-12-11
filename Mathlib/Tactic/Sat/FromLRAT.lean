@@ -300,7 +300,8 @@ structure LClause where
   reference the variable from multiple binder depths.) -/
   depth : Nat
 
-/-- Construct an individual proof step `⊢ ctx.proof c`.
+/--
+Construct an individual proof step `⊢ ctx.proof c`.
 
   * `db`: the current global context
   * `ns`, `clause`: the new clause
@@ -398,7 +399,8 @@ inductive LRATStep
   | /-- A (multiple) deletion step, which deletes all the listed clause IDs from the context -/
     del (ids : Array Nat) : LRATStep
 
-/-- Build the main proof of `⊢ ctx.proof []` using the LRAT proof trace.
+/--
+Build the main proof of `⊢ ctx.proof []` using the LRAT proof trace.
 
   * `arr`: The input CNF
   * `ctx`: The abbreviated formula, a constant like `foo.ctx_1`
@@ -553,7 +555,8 @@ end Parser
 
 open Std.Internal
 
-/-- Core of `fromLRAT`. Constructs the context and main proof definitions,
+/--
+Core of `fromLRAT`. Constructs the context and main proof definitions,
 but not the reification theorem. Returns:
 
   * `nvars`: the number of variables specified in the CNF file

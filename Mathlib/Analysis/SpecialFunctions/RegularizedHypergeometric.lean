@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 
-/-! # Generalized hypergeometric function
+/-!
+# Generalized hypergeometric function
 
 In this file we define the generalized hypergeometric function as well as the Gaussian
 hypergeometric function.

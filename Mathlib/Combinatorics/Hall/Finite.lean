@@ -230,7 +230,8 @@ theorem hall_hard_inductive (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) :
 
 end HallMarriageTheorem
 
-/-- This is the version of **Hall's Marriage Theorem** in terms of indexed
+/--
+This is the version of **Hall's Marriage Theorem** in terms of indexed
 families of finite sets `t : ι → Finset α` with `ι` finite.
 It states that there is a set of distinct representatives if and only
 if every union of `k` of the sets has at least `k` elements.

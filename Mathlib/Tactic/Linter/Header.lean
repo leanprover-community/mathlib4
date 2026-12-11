@@ -15,6 +15,7 @@ public import Std.Sync.Mutex
 # The "header" linter
 
 The "header" style linter checks that a file starts with
+
 ```
 /-
 Copyright ...
@@ -60,7 +61,8 @@ def toSyntax (s pattern : String) (offset : String.Pos.Raw := 0) : Syntax :=
   let fin := (((s.splitOn pattern).getD 0 "") ++ pattern).rawEndPos.offsetBy offset
   mkAtomFrom (.ofRange ⟨beg, fin⟩) pattern
 
-/-- Return if `line` looks like a correct authors line in a copyright header.
+/--
+Return if `line` looks like a correct authors line in a copyright header.
 
 The `offset` input is used to shift the position information of the `Syntax` that the command
 produces.
@@ -94,7 +96,8 @@ def authorsLineChecks (line : String) (offset : String.Pos.Raw) : Array (Syntax 
   else
     return #[]
 
-/-- The main function to validate the copyright string.
+/--
+The main function to validate the copyright string.
 The input is the copyright string, the output is an array of `Syntax × String` encoding:
 
 * the `Syntax` factors are atoms whose ranges are "best guesses" for where the changes should
@@ -212,8 +215,10 @@ def isInLibraryRoot (rootPath : System.FilePath) (modName : Name) : IO Bool := d
     return res.imports.any (·.module == modName)
   else return false
 
-/-- `inLibraryRootMutex` caches whether the current file is imported in the library root file
+/--
+`inLibraryRootMutex` caches whether the current file is imported in the library root file
 (e.g. `Mathlib.lean`), as computed by `isInLibraryRoot`. It is
+
 * `none` at initialization time;
 * `some true` if the `header` linter has already discovered that the current file
   is imported in the library root file;
@@ -224,6 +229,7 @@ initialize inLibraryRootMutex : Std.Mutex (Option Bool) ← Std.Mutex.new none
 
 /--
 The "header" style linter checks that a file starts with
+
 ```
 /-
 Copyright ...

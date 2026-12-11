@@ -8,7 +8,8 @@ module
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 
-/-! # Complements to pretransitive actions
+/-!
+# Complements to pretransitive actions
 
 When `f : X →ₑ[φ] Y` is an equivariant map with respect to a map
 of monoids `φ: M → N`,

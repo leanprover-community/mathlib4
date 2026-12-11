@@ -8,6 +8,9 @@ module
 public meta import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Datatypes for bicategory like structures
 
@@ -325,7 +328,8 @@ structure Atom where
   tgt : Mor₁
   deriving Inhabited
 
-/-- `Mor₂` expressions defined below will have the `isoLift? : Option IsoLift` field.
+/--
+`Mor₂` expressions defined below will have the `isoLift? : Option IsoLift` field.
 For `η : Mor₂` such that `η.isoLift? = some isoLift`, we have the following data:
 
 * `isoLift.e`: an expression for a 2-isomorphism `η'`, given as a `Mor₂Iso` term,

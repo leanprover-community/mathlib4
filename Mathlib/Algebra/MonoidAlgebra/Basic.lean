@@ -72,13 +72,17 @@ end NonUnitalNonAssocAlgebra
 section Algebra
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Monoid M] [Monoid N]
 
-/-- The instance `Algebra R A[M]` whenever we have `Algebra R A`.
+/--
+The instance `Algebra R A[M]` whenever we have `Algebra R A`.
 
-In particular this provides the instance `Algebra R R[M]`. -/
+In particular this provides the instance `Algebra R R[M]`.
+-/
 @[to_additive (dont_translate := R A)
-/-- The instance `Algebra R A[M]` whenever we have `Algebra R A`.
+/--
+The instance `Algebra R A[M]` whenever we have `Algebra R A`.
 
-In particular this provides the instance `Algebra R R[M]`. -/]
+In particular this provides the instance `Algebra R R[M]`.
+-/]
 instance algebra : Algebra R A[M] where
   algebraMap := singleOneRingHom.comp (algebraMap R A)
   smul_def' r a := by ext; simp [coeff_single_one_mul, Algebra.smul_def]
@@ -508,15 +512,19 @@ end
 
 variable [CommMonoid M] [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-/-- If `S` is an `R`-algebra, then `S[M]` is a `R[M]` algebra.
+/--
+If `S` is an `R`-algebra, then `S[M]` is a `R[M]` algebra.
 
 Warning: This produces a diamond for `Algebra R[M] S[M][M]` and another one for `Algebra R[M] R[M]`.
-That's why it is not a global instance. -/
+That's why it is not a global instance.
+-/
 @[to_additive
-/-- If `S` is an `R`-algebra, then `S[M]` is an `R[M]`-algebra.
+/--
+If `S` is an `R`-algebra, then `S[M]` is an `R[M]`-algebra.
 
 Warning: This produces a diamond for `Algebra R[M] S[M][M]` and another one for `Algebra R[M] R[M]`.
-That's why it is not a global instance. -/]
+That's why it is not a global instance.
+-/]
 noncomputable abbrev algebraMonoidAlgebra : Algebra R[M] S[M] :=
   (mapRingHom M (algebraMap R S)).toAlgebra
 

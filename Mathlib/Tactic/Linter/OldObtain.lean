@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `oldObtain` linter, against stream-of-consciousness `obtain`
 
@@ -30,6 +33,7 @@ theorem foo : True := by
   obtain h : True
   · trivial
 ```
+
 We allow the first four (since an explicit proof is provided), but lint against the last two.
 
 ## Why is this bad?

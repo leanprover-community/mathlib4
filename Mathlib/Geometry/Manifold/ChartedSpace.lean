@@ -303,8 +303,10 @@ theorem chartAt_comp (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalS
     (letI := ChartedSpace.comp H H' M; chartAt H x) = chartAt H' x ≫ₕ chartAt H (chartAt H' x x) :=
   rfl
 
-/-- A charted space over a T1 space is T1. Note that this is _not_ true for T2 (for instance for
-the real line with a double origin). -/
+/--
+A charted space over a T1 space is T1. Note that this is _not_ true for T2 (for instance for
+the real line with a double origin).
+-/
 theorem ChartedSpace.t1Space [T1Space H] : T1Space M := by
   apply t1Space_iff_exists_open.2 (fun x y hxy ↦ ?_)
   by_cases hy : y ∈ (chartAt H x).source
@@ -401,14 +403,17 @@ the two `chartedSpaceSelf` on each component. They are equal, but not defeq (bec
 of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
 solves this problem. -/
 
-/-- Same thing as `H × H'`. We introduce it for technical reasons,
+/--
+Same thing as `H × H'`. We introduce it for technical reasons,
 see note [Manifold type tags]. -/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
-/-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+/--
+Same thing as `∀ i, H i`. We introduce it for technical reasons,
+see note [Manifold type tags].
+-/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i

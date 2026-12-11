@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.BoxIntegral.Box.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction on subboxes
 
@@ -98,7 +101,8 @@ theorem upper_sub_lower_splitCenterBox (I : Box ι) (s : Set ι) (i : ι) :
     (I.splitCenterBox s).upper i - (I.splitCenterBox s).lower i = (I.upper i - I.lower i) / 2 := by
   by_cases i ∈ s <;> simp [field, splitCenterBox, *] <;> ring
 
-/-- Let `p` be a predicate on `Box ι`, let `I` be a box. Suppose that the following two properties
+/--
+Let `p` be a predicate on `Box ι`, let `I` be a box. Suppose that the following two properties
 hold true.
 
 * `H_ind` : Consider a smaller box `J ≤ I`. The hyperplanes passing through the center of `J` split

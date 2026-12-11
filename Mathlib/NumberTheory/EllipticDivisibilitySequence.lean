@@ -730,14 +730,16 @@ noncomputable def normEDSRec' {P : ℕ → Sort*}
   n.evenOddStrongRec (by rintro (_ | _ | _ | _) h; exacts [zero, two, four, even _ h])
     (by rintro (_ | _ | _) h; exacts [one, three, odd _ h])
 
-/-- Recursion principle for a normalised EDS: if we have
+/--
+Recursion principle for a normalised EDS: if we have
 * `P 0`, `P 1`, `P 2`, `P 3`, and `P 4`,
 * for all `m : ℕ` we can prove `P (2 * (m + 3))` from `P (m + 1)`, `P (m + 2)`, `P (m + 3)`,
   `P (m + 4)`, and `P (m + 5)`, and
 * for all `m : ℕ` we can prove `P (2 * (m + 2) + 1)` from `P (m + 1)`, `P (m + 2)`, `P (m + 3)`,
   and `P (m + 4)`,
 
-then we have `P n` for all `n : ℕ`. -/
+then we have `P n` for all `n : ℕ`.
+-/
 @[elab_as_elim]
 noncomputable def normEDSRec {P : ℕ → Sort*}
     (zero : P 0) (one : P 1) (two : P 2) (three : P 3) (four : P 4)
@@ -843,12 +845,14 @@ lemma complEDS_odd (m : ℤ) : complEDS b c d k (2 * m + 1) =
       ← neg_add', complEDS_neg, normEDS_neg, ih]
     ring1
 
-/-- Strong recursion principle for the complement sequence for a normalised EDS: if we have
+/--
+Strong recursion principle for the complement sequence for a normalised EDS: if we have
 * `P 0`, `P 1`,
 * for all `m : ℕ` we can prove `P (2 * (m + 3))` from `P k` for all `k < 2 * (m + 3)`, and
 * for all `m : ℕ` we can prove `P (2 * (m + 2) + 1)` from `P k` for all `k < 2 * (m + 2) + 1`,
 
-then we have `P n` for all `n : ℕ`. -/
+then we have `P n` for all `n : ℕ`.
+-/
 @[elab_as_elim]
 noncomputable def complEDSRec' {P : ℕ → Sort*} (zero : P 0) (one : P 1)
     (even : ∀ m : ℕ, (∀ k < 2 * (m + 1), P k) → P (2 * (m + 1)))
@@ -856,14 +860,16 @@ noncomputable def complEDSRec' {P : ℕ → Sort*} (zero : P 0) (one : P 1)
   n.evenOddStrongRec (by rintro (_ | _) h; exacts [zero, even _ h])
     (by rintro (_ | _) h; exacts [one, odd _ h])
 
-/-- Recursion principle for the complement sequence for a normalised EDS: if we have
+/--
+Recursion principle for the complement sequence for a normalised EDS: if we have
 * `P 0`, `P 1`,
 * for all `m : ℕ` we can prove `P (2 * (m + 3))` from `P (m + 1)`, `P (m + 2)`, `P (m + 3)`,
   `P (m + 4)`, and `P (m + 5)`, and
 * for all `m : ℕ` we can prove `P (2 * (m + 2) + 1)` from `P (m + 1)`, `P (m + 2)`, `P (m + 3)`,
   and `P (m + 4)`,
 
-then we have `P n` for all `n : ℕ`. -/
+then we have `P n` for all `n : ℕ`.
+-/
 @[elab_as_elim]
 noncomputable def complEDSRec {P : ℕ → Sort*} (zero : P 0) (one : P 1)
     (even : ∀ m : ℕ, P (m + 1) → P (2 * (m + 1)))

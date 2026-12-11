@@ -84,10 +84,12 @@ variable (K)
 
 open scoped RestrictedProduct
 
-/-! ### The finite adèle ring of a Dedekind domain
+/-!
+### The finite adèle ring of a Dedekind domain
 We define the finite adèle ring of `R` as the restricted product over all maximal ideals `v` of `R`
 of `adicCompletion` with respect to `adicCompletionIntegers`. We prove that it is a commutative
-ring. -/
+ring.
+-/
 
 /--
 If `K` is the field of fractions of the Dedekind domain `R` then `FiniteAdeleRing R K` is

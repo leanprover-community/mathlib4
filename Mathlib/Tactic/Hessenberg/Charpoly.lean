@@ -146,7 +146,8 @@ theorem hessP_succ (k : ℕ) :
 
 theorem hessCharpoly_eq : hessCharpoly n H = hessP n H n := rfl
 
-/-! ## The recurrence on coefficient lists
+/-!
+## The recurrence on coefficient lists
 
 This section defines the recurrence on a polynomial representation (lists of coefficients) that the
 kernel can compute.

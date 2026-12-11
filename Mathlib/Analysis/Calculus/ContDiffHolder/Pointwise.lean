@@ -47,10 +47,12 @@ variable {E F G : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {k l m : ℕ} {α β : I} {f : E → F} {a : E}
 
-/-- A map `f` is said to be $C^{k+(α)}$ at `a`, where `k` is a natural number and `0 ≤ α ≤ 1`,
+/--
+A map `f` is said to be $C^{k+(α)}$ at `a`, where `k` is a natural number and `0 ≤ α ≤ 1`,
 if it is $C^k$ at this point and $D^kf(x)-D^kf(a) = O(‖x - a‖ ^ α)$ as `x → a`.
 
-When naming lemmas about this predicate, `k` is called "order", and `α` is called "exponent". -/
+When naming lemmas about this predicate, `k` is called "order", and `α` is called "exponent".
+-/
 @[mk_iff]
 structure ContDiffPointwiseHolderAt (k : ℕ) (α : I) (f : E → F) (a : E) : Prop where
   /-- A $C^{k+(α)}$ map is a $C^k$ map. -/
@@ -84,9 +86,11 @@ theorem zero_exponent_iff : ContDiffPointwiseHolderAt k 0 f a ↔ ContDiffAt ℝ
   refine ⟨contDiffAt, fun h ↦ ⟨h, ?_⟩⟩
   simpa using ((h.continuousAt_iteratedFDeriv le_rfl).sub_const _).norm.isBoundedUnder_le
 
-/-- A function is $C^{0+(α)}$ at a point if and only if
+/--
+A function is $C^{0+(α)}$ at a point if and only if
 it is $C^0$ at the point (i.e., it is continuous on a neighborhood of the point)
-and $f(x) - f(a) = O(‖x - a‖ ^ α)$. -/
+and $f(x) - f(a) = O(‖x - a‖ ^ α)$.
+-/
 theorem zero_order_iff :
     ContDiffPointwiseHolderAt 0 α f a ↔
       ContDiffAt ℝ 0 f a ∧ (f · - f a) =O[𝓝 a] (‖· - a‖ ^ (α : ℝ)) := by
@@ -116,9 +120,11 @@ theorem of_order_le (hf : ContDiffPointwiseHolderAt k α f a) (hl : l ≤ k) :
     ContDiffPointwiseHolderAt l α f a :=
   hf.of_toLex_le <| Prod.Lex.toLex_mono ⟨hl, le_rfl⟩
 
-/-- If a function is $C^{k+α}$ on a neighborhood of a point `a`,
+/--
+If a function is $C^{k+α}$ on a neighborhood of a point `a`,
 i.e., it is $C^k$ on this neighborhood and $D^k f$ is Hölder continuous on it,
-then the function is $C^{k+(α)}$ at `a`. -/
+then the function is $C^{k+(α)}$ at `a`.
+-/
 theorem of_contDiffOn_holderOnWith {s : Set E} {C : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : s ∈ 𝓝 a)
     (hd : HolderOnWith C ⟨α, α.property.1⟩ (iteratedFDeriv ℝ k f) s) :
     ContDiffPointwiseHolderAt k α f a where
@@ -151,11 +157,13 @@ theorem prodMk {g : E → G} (hf : ContDiffPointwiseHolderAt k α f a)
       exact (hf.isBigO.prod_left hg.isBigO).norm_left
 
 variable (a) in
-/-- Composition of two $C^{k+(α)}$ functions is a $C^{k+(α)}$ function,
+/--
+Composition of two $C^{k+(α)}$ functions is a $C^{k+(α)}$ function,
 provided that one of them is differentiable.
 
 The latter condition follows automatically from the functions being $C^{k+(α)}$,
-if `k ≠ 0`, see `comp` below. -/
+if `k ≠ 0`, see `comp` below.
+-/
 theorem comp_of_differentiableAt {g : F → G} (hg : ContDiffPointwiseHolderAt k α g (f a))
     (hf : ContDiffPointwiseHolderAt k α f a)
     (hd : DifferentiableAt ℝ g (f a) ∨ DifferentiableAt ℝ f a) :

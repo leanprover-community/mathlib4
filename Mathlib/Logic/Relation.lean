@@ -930,7 +930,8 @@ protected alias EqvGen.reflTransGen_symmGen := reflTransGen_symmGen
 
 end EqvGen
 
-/-- The join of a relation on a single type is a new relation for which
+/--
+The join of a relation on a single type is a new relation for which
 pairs of terms are related if there is a third term they are both
 related to.  For example, if `r` is a relation representing rewrites
 in a term rewriting system, then _confluence_ is the property that if

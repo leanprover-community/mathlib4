@@ -192,13 +192,15 @@ section
 variable [Algebra R R'] [Algebra R' R''] [Algebra R R'']
 variable [Algebra S S'] [Algebra S' S''] [Algebra S S'']
 
-/-- Given a commuting square
+/--
+Given a commuting square
 ```
 R --→ P -→ S
 |          |
 ↓          ↓
 R' -→ P' → S
 ```
+
 A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 -/
 @[ext]

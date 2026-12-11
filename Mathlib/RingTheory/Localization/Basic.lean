@@ -571,7 +571,8 @@ theorem IsLocalization.algebraMap_mk' (x : R) (y : M) :
 
 variable (M)
 
-/-- If the square below commutes, the bottom map is uniquely specified:
+/--
+If the square below commutes, the bottom map is uniquely specified:
 ```
 R  →  S
 ↓     ↓
@@ -586,7 +587,8 @@ theorem IsLocalization.algebraMap_eq_map_map_submonoid :
     IsLocalization.map_unique _ (algebraMap Rₘ Sₘ) fun x => by
       rw [← IsScalarTower.algebraMap_apply R S Sₘ, ← IsScalarTower.algebraMap_apply R Rₘ Sₘ]
 
-/-- If the square below commutes, the bottom map is uniquely specified:
+/--
+If the square below commutes, the bottom map is uniquely specified:
 ```
 R  →  S
 ↓     ↓

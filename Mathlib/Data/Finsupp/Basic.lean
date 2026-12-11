@@ -1316,7 +1316,8 @@ section Sigma
 
 variable {αs : ι → Type*} [Zero M] (l : (Σ i, αs i) →₀ M)
 
-/-- Given `l`, a finitely supported function from the sigma type `Σ (i : ι), αs i` to `M` and
+/--
+Given `l`, a finitely supported function from the sigma type `Σ (i : ι), αs i` to `M` and
 an index element `i : ι`, `split l i` is the `i`th component of `l`,
 a finitely supported function from `as i` to `M`.
 

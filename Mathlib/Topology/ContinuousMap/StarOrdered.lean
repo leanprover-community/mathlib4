@@ -9,7 +9,11 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 public import Mathlib.Topology.ContinuousMap.Ordered
 
-/-! # Continuous functions as a star-ordered ring
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Continuous functions as a star-ordered ring
 
 The type class `ContinuousSqrt` gives a sufficient condition on `R` to make `C(α, R)`
 and `C(α, R)₀` into a `StarOrderedRing` for any topological space `α`, thereby providing a means

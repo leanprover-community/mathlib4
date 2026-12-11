@@ -54,14 +54,16 @@ which bump up our constant to `9`.
 
 open Nat
 
-/-- The two-argument Ackermann function, defined so that
+/--
+The two-argument Ackermann function, defined so that
 
 * `ack 0 n = n + 1`
 * `ack (m + 1) 0 = ack m 1`
 * `ack (m + 1) (n + 1) = ack m (ack (m + 1) n)`.
 
 This is of interest as both a fast-growing function, and as an example of a recursive function that
-isn't primitive recursive. -/
+isn't primitive recursive.
+-/
 def ack : ℕ → ℕ → ℕ
   | 0, n => n + 1
   | m + 1, 0 => ack m 1

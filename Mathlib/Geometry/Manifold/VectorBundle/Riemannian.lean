@@ -10,7 +10,8 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-/-! # Riemannian vector bundles
+/-!
+# Riemannian vector bundles
 
 Given a vector bundle over a manifold whose fibers are all endowed with a scalar product, we
 say that this bundle is Riemannian if the scalar product depends smoothly on the base point.

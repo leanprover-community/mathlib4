@@ -16,6 +16,7 @@ import Mathlib.RingTheory.Artinian.Instances
 
 Given an `R`-module `M` together with an `R`-linear endomorphism `f : M → M`, the following two
 conditions are equivalent:
+
 1. Every `f`-invariant submodule of `M` has an `f`-invariant complement.
 2. `M` is a semisimple `R[X]`-module, where the action of the polynomial ring is induced by `f`.
 
@@ -49,9 +50,11 @@ section CommRing
 
 variable (f : End R M)
 
-/-- A linear endomorphism of an `R`-module `M` is called _semisimple_ if the induced `R[X]`-module
+/--
+A linear endomorphism of an `R`-module `M` is called _semisimple_ if the induced `R[X]`-module
 structure on `M` is semisimple. This is equivalent to saying that every `f`-invariant `R`-submodule
-of `M` has an `f`-invariant complement: see `Module.End.isSemisimple_iff`. -/
+of `M` has an `f`-invariant complement: see `Module.End.isSemisimple_iff`.
+-/
 def IsSemisimple := IsSemisimpleModule R[X] (AEval' f)
 
 /-- A weaker version of semisimplicity that only prescribes behaviour on finitely-generated

@@ -15,6 +15,7 @@ In this file we define and provide API for (co)frames, completely distributive l
 complete Boolean algebras.
 
 We distinguish two different distributivity properties:
+
 1. `inf_iSup_eq : (a ⊓ ⨆ i, f i) = ⨆ i, a ⊓ f i` (finite `⊓` distributes over infinite `⨆`).
   This is required by `Frame`, `CompleteDistribLattice`, and `CompleteBooleanAlgebra`
   (`Coframe`, etc., require the dual property).

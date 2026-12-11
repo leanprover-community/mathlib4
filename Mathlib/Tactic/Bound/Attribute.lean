@@ -90,11 +90,13 @@ def scoreToConfig (decl : Lean.Name) (score : Nat) : Aesop.Frontend.RuleConfig :
     builderOptions := {}
     ruleSets := ⟨#[`Bound]⟩ }
 
-/-- Register a lemma as an `apply` rule for the `bound` tactic.
+/--
+Register a lemma as an `apply` rule for the `bound` tactic.
 
 A lemma is appropriate for `bound` if it proves an inequality using structurally simpler
 inequalities, "recursing" on the structure of the expressions involved, assuming positivity or
 nonnegativity where useful. Examples include
+
 1. `gcongr`-like inequalities over `<` and `≤` such as `f x ≤ f y` where `f` is monotone (note that
    `gcongr` supports other relations).
 2. `mul_le_mul` which proves `a * b ≤ c * d` from `a ≤ c ∧ b ≤ d ∧ 0 ≤ b ∧ 0 ≤ c`
@@ -105,6 +107,7 @@ nonnegativity where useful. Examples include
 
 Each `@[bound]` lemma is assigned a score based on the number and complexity of its hypotheses,
 and the `aesop` implementation chooses lemmas with lower scores first:
+
 1. Inequality hypotheses involving `0` add 1 to the score.
 2. General inequalities add `10`.
 3. Disjunctions `a ∨ b` add `100` plus the sum of the scores of `a` and `b`.
@@ -116,7 +119,8 @@ by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_rig
 uses specialized lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.
 
 See also `@[bound_forward]` which marks a lemma as a forward rule for `bound`: these lemmas are
-applied to hypotheses to extract inequalities (e.g. `HasPowerSeriesOnBall.r_pos`). -/
+applied to hypotheses to extract inequalities (e.g. `HasPowerSeriesOnBall.r_pos`).
+-/
 initialize Lean.registerBuiltinAttribute {
   name := `bound
   descr := "Register a theorem as an apply rule for the `bound` tactic."

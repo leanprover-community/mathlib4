@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Order.SuccPred.IntervalSucc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolutely Continuous Functions
 
@@ -70,9 +73,11 @@ open scoped Topology NNReal
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
+/--
+The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
 function that maps the finite sequence of the intervals to the total length of the intervals.
 Details:
+
 1. Technically the filter is on `ℕ × (ℕ → X × X)`. A finite sequence `uIoc (a i) (b i)`, `i < n`
    is represented by any `E : ℕ × (ℕ → X × X)` which satisfies `E.1 = n` and `E.2 i = (a i, b i)`
    for `i < n`. Its total length is `∑ i ∈ Finset.range n, dist (a i) (b i)`.
@@ -149,22 +154,26 @@ lemma tendsto_volume_restrict_totalLengthFilter_disjWithin_nhds_zero (a b : ℝ)
     simp only [Finset.mem_range]
     apply Measure.restrict_le_self
 
-/-- `AbsolutelyContinuousOnInterval f a b`: A function `f` is _absolutely continuous_ on `uIcc a b`
+/--
+`AbsolutelyContinuousOnInterval f a b`: A function `f` is _absolutely continuous_ on `uIcc a b`
 if the function which (intuitively) maps `uIoc (a i) (b i)`, `i < n` to
 `∑ i ∈ Finset.range n, dist (f (a i)) (f (b i))` tendsto `𝓝 0` wrt `totalLengthFilter` restricted
 to `disjWithin a b`. This is equivalent to the traditional `ε`-`δ` definition: for any `ε > 0`,
 there is `δ > 0` such that for any finite disjoint collection of intervals `uIoc (a i) (b i)` for
 `i < n` where `a i`, `b i` are all in `uIcc a b` for `i < n`, if
-`∑ i ∈ range n, dist (a i) (b i) < δ`, then `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`. -/
+`∑ i ∈ range n, dist (a i) (b i) < δ`, then `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`.
+-/
 def _root_.AbsolutelyContinuousOnInterval (f : ℝ → X) (a b : ℝ) :=
   Tendsto (fun E ↦ ∑ i ∈ Finset.range E.1, dist (f (E.2 i).1) (f (E.2 i).2))
     (totalLengthFilter ⊓ 𝓟 (disjWithin a b)) (𝓝 0)
 
-/-- The traditional `ε`-`δ` definition of absolutely continuous: A function `f` is
+/--
+The traditional `ε`-`δ` definition of absolutely continuous: A function `f` is
 _absolutely continuous_ on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such that for
 any finite disjoint collection of intervals `uIoc (a i) (b i)` for `i < n` where `a i`, `b i` are
 all in `uIcc a b` for `i < n`, if `∑ i ∈ range n, dist (a i) (b i) < δ`, then
-`∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`. -/
+`∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`.
+-/
 theorem _root_.absolutelyContinuousOnInterval_iff (f : ℝ → X) (a b : ℝ) :
     AbsolutelyContinuousOnInterval f a b ↔
     ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ E, E ∈ disjWithin a b →

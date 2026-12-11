@@ -18,7 +18,8 @@ open Lean Meta
 
 namespace Meta.FunProp
 
-/-- Basic information about function property
+/--
+Basic information about function property
 
 To use `funProp` to prove a function property `P : (α→β)→Prop` one has to provide `FunPropDecl`.
 -/

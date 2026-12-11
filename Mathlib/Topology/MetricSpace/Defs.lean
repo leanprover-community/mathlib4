@@ -67,7 +67,8 @@ We make the uniformity/topology part of the data instead of deriving it from the
 This e.g. ensures that we do not get a diamond when doing
 `[MetricSpace α] [MetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See Note [forgetful inheritance].
+-/
 @[wikidata Q180953]
 class MetricSpace (α : Type u) : Type u extends PseudoMetricSpace α where
   eq_of_dist_eq_zero : ∀ {x y : α}, dist x y = 0 → x = y
@@ -155,7 +156,8 @@ theorem subsingleton_sphere (x : γ) {r : ℝ} (hr : r ≤ 0) : (sphere x r).Sub
 
 end Metric
 
-/-- Build a new metric space from an old one where the bundled uniform structure is provably
+/--
+Build a new metric space from an old one where the bundled uniform structure is provably
 (but typically non-definitionally) equal to some given uniform structure.
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
@@ -169,7 +171,8 @@ theorem MetricSpace.replaceUniformity_eq {γ} [U : UniformSpace γ] (m : MetricS
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : m.replaceUniformity H = m := by
   ext; rfl
 
-/-- Build a new metric space from an old one where the bundled topological structure is provably
+/--
+Build a new metric space from an old one where the bundled topological structure is provably
 (but typically non-definitionally) equal to some given topological structure.
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
@@ -183,7 +186,8 @@ theorem MetricSpace.replaceTopology_eq {γ} [U : TopologicalSpace γ] (m : Metri
     m.replaceTopology H = m := by
   ext; rfl
 
-/-- Build a new metric space from an old one where the bundled bornology structure is provably
+/--
+Build a new metric space from an old one where the bundled bornology structure is provably
 (but typically non-definitionally) equal to some given bornology structure.
 See Note [forgetful inheritance].
 See Note [reducible non-instances].

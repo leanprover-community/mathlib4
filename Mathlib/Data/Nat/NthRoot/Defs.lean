@@ -16,17 +16,20 @@ The function is defined in terms of natural numbers with no dependencies outside
 
 @[expose] public section
 
-/-- `Nat.nthRoot n a = ⌊(a : ℝ) ^ (1 / n : ℝ)⌋₊` defined in terms of natural numbers.
+/--
+`Nat.nthRoot n a = ⌊(a : ℝ) ^ (1 / n : ℝ)⌋₊` defined in terms of natural numbers.
 
 We use Newton's method to find a root of $x^n = a$,
-so it converges superexponentially fast. -/
+so it converges superexponentially fast.
+-/
 def Nat.nthRoot : Nat → Nat → Nat
   | 0, _ => 1
   | 1, a => a
   | n + 2, a =>
     go n a a a
     where
-      /-- Auxiliary definition for `Nat.nthRoot`.
+      /--
+      Auxiliary definition for `Nat.nthRoot`.
 
       Given natural numbers `n`, `a`, `fuel`, `guess`
       such that `⌊(a : ℝ) ^ (1 / (n + 2) : ℝ)⌋₊ ≤ guess ≤ fuel`,

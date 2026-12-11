@@ -182,7 +182,8 @@ theorem foldr'Aux_foldr'Aux (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
   simp only [foldr'Aux_apply_apply]
   rw [← mul_assoc, ι_sq_scalar, ← Algebra.smul_def, hf, Prod.smul_mk]
 
-/-- Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
+/--
+Fold a bilinear map along the generators of a term of the clifford algebra, with the rule
 given by `foldr' Q f hf n (ι Q m * x) = f m (x, foldr' Q f hf n x)`.
 Note this is like `CliffordAlgebra.foldr`, but with an extra `x` argument.
 Implement the recursion scheme `F[n0](m * x) = f(m, (x, F[n0](x)))`. -/

@@ -53,9 +53,11 @@ variable (C : Type u) [Category.{v} C]
 /-- A category `C` `IsSiftedOrEmpty` if the diagonal functor `C ⥤ C × C` is final. -/
 abbrev IsSiftedOrEmpty : Prop := Final (diag C)
 
-/-- A category `C` `IsSifted` if
+/--
+A category `C` `IsSifted` if
 1. the diagonal functor `C ⥤ C × C` is final.
-2. there exists some object. -/
+2. there exists some object.
+-/
 class IsSifted : Prop extends IsSiftedOrEmpty C where
   [nonempty : Nonempty C]
 

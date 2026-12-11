@@ -8,7 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
-/-! # Torsion of an affine connection
+/-!
+# Torsion of an affine connection
 
 We define the torsion tensor of an affine connection, i.e. a covariant derivative on the tangent
 bundle `TM` of some manifold `M`.

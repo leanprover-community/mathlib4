@@ -11,6 +11,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Precoverages
 
@@ -39,8 +42,10 @@ universe w w' v u
 
 namespace CategoryTheory
 
-/-- A precoverage is a collection of _covering_ presieves on every object `X : C`.
-See `CategoryTheory.Coverage` and `CategoryTheory.Pretopology` for common extensions of this. -/
+/--
+A precoverage is a collection of _covering_ presieves on every object `X : C`.
+See `CategoryTheory.Coverage` and `CategoryTheory.Pretopology` for common extensions of this.
+-/
 @[ext]
 structure Precoverage (C : Type*) [Category* C] where
   /-- The collection of covering presieves for an object `X`. -/

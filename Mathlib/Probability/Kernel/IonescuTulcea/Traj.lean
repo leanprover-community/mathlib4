@@ -509,14 +509,16 @@ theorem measurable_trajFun (a : ℕ) : Measurable (trajFun κ a) := by
     simpa [measure_compl mt (measure_ne_top _ _)] using Measurable.const_sub ht _
   · simpa [measure_iUnion disf mf] using Measurable.tsum hf
 
-/-- _Ionescu-Tulcea Theorem_ : Given a family of kernels `κ n` taking variables in `Iic n` with
+/--
+_Ionescu-Tulcea Theorem_ : Given a family of kernels `κ n` taking variables in `Iic n` with
 value in `X (n + 1)`, the kernel `traj κ a` takes a variable `x` depending on the
 variables `i ≤ a` and associates to it a kernel on trajectories depending on all variables,
 where the entries with index `≤ a` are those of `x`, and then one follows iteratively the
 kernels `κ a`, then `κ (a + 1)`, and so on.
 
 The fact that such a kernel exists on infinite trajectories is not obvious, and is the content of
-the Ionescu-Tulcea theorem. -/
+the Ionescu-Tulcea theorem.
+-/
 noncomputable def traj (a : ℕ) : Kernel (Π i : Iic a, X i) (Π n, X n) where
   toFun := trajFun κ a
   measurable' := measurable_trajFun a

@@ -132,12 +132,14 @@ the form `Iic (2 ^ 1024)`.
 -/
 namespace Finset
 
-/-- Simproc to compute `Finset.Icc a b` where `a` and `b` are numerals.
+/--
+Simproc to compute `Finset.Icc a b` where `a` and `b` are numerals.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Icc_ofNat_ofNat (Icc _ _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Icc $em $en) =>
@@ -152,12 +154,14 @@ simproc_decl Icc_ofNat_ofNat (Icc _ _) := .ofQ fun u α e ↦ do
     return .done <| .mk es <| .some p
   | _, _, _ => return .continue
 
-/-- Simproc to compute `Finset.Ico a b` where `a` and `b` are numerals.
+/--
+Simproc to compute `Finset.Ico a b` where `a` and `b` are numerals.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Ico_ofNat_ofNat (Ico _ _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Ico $em $en) =>
@@ -181,12 +185,14 @@ simproc_decl Ico_ofNat_ofNat (Ico _ _) := .ofQ fun u α e ↦ do
     return .done { expr := es, proof? := q(Int.Ico_eq_of_Icc_pred_eq $p) }
   | _, _, _ => return .continue
 
-/-- Simproc to compute `Finset.Ioc a b` where `a` and `b` are numerals.
+/--
+Simproc to compute `Finset.Ioc a b` where `a` and `b` are numerals.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Ioc_ofNat_ofNat (Ioc _ _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Ioc $em $en) =>
@@ -205,12 +211,14 @@ simproc_decl Ioc_ofNat_ofNat (Ioc _ _) := .ofQ fun u α e ↦ do
     return .done { expr := es, proof? := q(Int.Ioc_eq_of_Icc_succ_eq $p) }
   | _, _, _ => return .continue
 
-/-- Simproc to compute `Finset.Ioo a b` where `a` and `b` are numerals.
+/--
+Simproc to compute `Finset.Ioo a b` where `a` and `b` are numerals.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Ioo_ofNat_ofNat (Ioo _ _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Ioo $em $en) =>
@@ -229,12 +237,14 @@ simproc_decl Ioo_ofNat_ofNat (Ioo _ _) := .ofQ fun u α e ↦ do
     return .done { expr := es, proof? := q(Int.Ioo_eq_of_Icc_succ_pred_eq $p) }
   | _, _, _ => return .continue
 
-/-- Simproc to compute `Finset.Iic b` where `b` is a numeral.
+/--
+Simproc to compute `Finset.Iic b` where `b` is a numeral.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Iic_ofNat (Iic _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Iic $en) =>
@@ -243,12 +253,14 @@ simproc_decl Iic_ofNat (Iic _) := .ofQ fun u α e ↦ do
     return .done <| .mk es <| .some q(Nat.Iic_eq_of_Icc_zero_eq $p)
   | _, _, _ => return .continue
 
-/-- Simproc to compute `Finset.Iio b` where `b` is a numeral.
+/--
+Simproc to compute `Finset.Iio b` where `b` is a numeral.
 
 **Warnings**:
 * With the standard depth recursion limit, this simproc can compute intervals of size 250 at most.
 * Make sure to exclude `Finset.insert_eq_of_mem` from your simp call when using this simproc. This
-  avoids a quadratic time performance hit. -/
+  avoids a quadratic time performance hit.
+-/
 simproc_decl Iio_ofNat (Iio _) := .ofQ fun u α e ↦ do
   match u, α, e with
   | 1, ~q(Finset ℕ), ~q(Iio $en) =>

@@ -9,7 +9,8 @@ public import Mathlib.GroupTheory.GroupAction.MultiplePrimitivity
 
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 
-/-! # Theorems of Jordan
+/-!
+# Theorems of Jordan
 
 A proof of theorems of Jordan regarding primitive permutation groups.
 

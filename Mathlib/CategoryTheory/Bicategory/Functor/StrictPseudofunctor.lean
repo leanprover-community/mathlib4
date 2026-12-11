@@ -67,7 +67,8 @@ structure StrictPseudofunctorPreCore extends PrelaxFunctor B C where
         map₂ (η ▷ g) = eqToHom (map_comp f g) ≫
           map₂ η ▷ map g ≫ eqToHom (map_comp f' g).symm := by cat_disch
 
-/-- A helper structure that bundles the necessary data to
+/--
+A helper structure that bundles the necessary data to
 construct a `StrictPseudofunctor` without specifying the redundant
 fields `mapId` and `mapComp`. -/
 structure StrictPseudofunctorCore extends StrictPseudofunctorPreCore B C where

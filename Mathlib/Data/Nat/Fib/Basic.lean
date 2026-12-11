@@ -44,7 +44,8 @@ Fibonacci numbers, Fibonacci sequence
 
 namespace Nat
 
-/-- Implementation of the Fibonacci sequence satisfying
+/--
+Implementation of the Fibonacci sequence satisfying
 `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.
 
 _Note:_ We use a stream iterator for better performance when compared to the naive recursive
@@ -125,8 +126,10 @@ lemma le_fib_add_one : ∀ n, n ≤ fib n + 1
   | 4 => le_rfl
   | _n + 5 => (le_fib_self le_add_self).trans <| le_succ _
 
-/-- Subsequent Fibonacci numbers are coprime,
-  see https://proofwiki.org/wiki/Consecutive_Fibonacci_Numbers_are_Coprime -/
+/--
+Subsequent Fibonacci numbers are coprime,
+  see https://proofwiki.org/wiki/Consecutive_Fibonacci_Numbers_are_Coprime
+-/
 theorem fib_coprime_fib_succ (n : ℕ) : Nat.Coprime (fib n) (fib (n + 1)) := by
   induction n with
   | zero => simp
@@ -221,8 +224,10 @@ theorem gcd_fib_add_mul_self (m n : ℕ) : ∀ k, gcd (fib m) (fib (n + k * m)) 
   | k + 1 => by
     rw [← gcd_fib_add_mul_self m n k, add_mul, ← add_assoc, one_mul, gcd_fib_add_self _ _]
 
-/-- `fib n` is a strong divisibility sequence,
-  see https://proofwiki.org/wiki/GCD_of_Fibonacci_Numbers -/
+/--
+`fib n` is a strong divisibility sequence,
+  see https://proofwiki.org/wiki/GCD_of_Fibonacci_Numbers
+-/
 theorem fib_gcd (m n : ℕ) : fib (gcd m n) = gcd (fib m) (fib n) := by
   induction m, n using Nat.gcd.induction with
   | H0 => simp

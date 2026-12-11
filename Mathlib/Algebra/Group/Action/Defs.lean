@@ -59,9 +59,11 @@ variable {M N G H α β γ δ : Type*}
 /- See also `Monoid.toMulAction` and `MulZeroClass.toSMulWithZero`. -/
 attribute [to_additive /-- See also `AddMonoid.toAddAction` -/] instSMulOfMul
 
-/-- Like `Mul.toSMul`, but multiplies on the right.
+/--
+Like `Mul.toSMul`, but multiplies on the right.
 
-See also `Monoid.toOppositeMulAction` and `MonoidWithZero.toOppositeMulActionWithZero`. -/
+See also `Monoid.toOppositeMulAction` and `MonoidWithZero.toOppositeMulActionWithZero`.
+-/
 @[to_additive /-- Like `Add.toVAdd`, but adds on the right.
 
   See also `AddMonoid.toOppositeAddAction`. -/]
@@ -304,18 +306,22 @@ abbrev comp (g : N → M) : SMul N α where smul := SMul.comp.smul g
 
 variable {α}
 
-/-- Given a tower of scalar actions `M → α → β`, if we use `SMul.comp`
+/--
+Given a tower of scalar actions `M → α → β`, if we use `SMul.comp`
 to pull back both of `M`'s actions by a map `g : N → M`, then we obtain a new
 tower of scalar actions `N → α → β`.
 
 This cannot be an instance because it can cause infinite loops whenever the `SMul` arguments
-are still metavariables. -/
+are still metavariables.
+-/
 @[to_additive
-/-- Given a tower of additive actions `M → α → β`, if we use `SMul.comp` to pull back both of
+/--
+Given a tower of additive actions `M → α → β`, if we use `SMul.comp` to pull back both of
 `M`'s actions by a map `g : N → M`, then we obtain a new tower of scalar actions `N → α → β`.
 
 This cannot be an instance because it can cause infinite loops whenever the `SMul` arguments
-are still metavariables. -/]
+are still metavariables.
+-/]
 lemma comp.isScalarTower [SMul M β] [SMul α β] [IsScalarTower M α β] (g : N → M) : by
     haveI := comp α g; haveI := comp β g; exact IsScalarTower N α β where
   __ := comp α g
@@ -441,8 +447,10 @@ theorem smul_iterate (a : M) : ∀ n : ℕ, (a • · : α → α)^[n] = (a ^ n 
 lemma smul_iterate_apply (a : M) (n : ℕ) (x : α) : (a • ·)^[n] x = a ^ n • x := by
   rw [smul_iterate]
 
-/-- Pullback a multiplicative action along an injective map respecting `•`.
-See note [reducible non-instances]. -/
+/--
+Pullback a multiplicative action along an injective map respecting `•`.
+See note [reducible non-instances].
+-/
 @[to_additive
     /-- Pullback an additive action along an injective map respecting `+ᵥ`. -/]
 protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : Injective f)
@@ -450,8 +458,10 @@ protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : 
   one_smul x := hf <| (smul _ _).trans <| one_smul _ (f x)
   mul_smul c₁ c₂ x := hf <| by simp only [smul, mul_smul]
 
-/-- Pushforward a multiplicative action along a surjective map respecting `•`.
-See note [reducible non-instances]. -/
+/--
+Pushforward a multiplicative action along a surjective map respecting `•`.
+See note [reducible non-instances].
+-/
 @[to_additive
     /-- Pushforward an additive action along a surjective map respecting `+ᵥ`. -/]
 protected abbrev Function.Surjective.mulAction [SMul M β] (f : α → β) (hf : Surjective f)
@@ -463,13 +473,17 @@ section
 variable (M)
 
 -- see Note [higher instance priority]
-/-- The regular action of a monoid on itself by left multiplication.
+/--
+The regular action of a monoid on itself by left multiplication.
 
-This is promoted to a module by `Semiring.toModule`. -/
+This is promoted to a module by `Semiring.toModule`.
+-/
 @[to_additive
-/-- The regular action of a monoid on itself by left addition.
+/--
+The regular action of a monoid on itself by left addition.
 
-This is promoted to an `AddTorsor` by `addGroup_is_addTorsor`. -/]
+This is promoted to an `AddTorsor` by `addGroup_is_addTorsor`.
+-/]
 instance (priority := 1100) Monoid.toMulAction : MulAction M M where
   smul := (· * ·)
   one_smul := one_mul
@@ -619,7 +633,8 @@ scalar towers, then `Q / P / N` is also a scalar tower.
 
 end CompatibleScalar
 
-/-- Typeclass for multiplicative actions on multiplicative structures.
+/--
+Typeclass for multiplicative actions on multiplicative structures.
 
 The key axiom here is `smul_mul : g • (x * y) = (g • x) * (g • y)`.
 If `G` is a multiplicative group with automorphism group `Γ`, then there is a natural instance of
@@ -627,7 +642,8 @@ If `G` is a multiplicative group with automorphism group `Γ`, then there is a n
 
 The axiom is also satisfied by a Galois group $Gal(L/K)$ acting on the field `L`,
 but here you can use the even stronger class `MulSemiringAction`, which captures
-how the action plays with both multiplication and addition. -/
+how the action plays with both multiplication and addition.
+-/
 @[ext]
 class MulDistribMulAction (M N : Type*) [Monoid M] [Monoid N] extends MulAction M N where
   /-- Multiplying `1` by a scalar gives `1` -/
@@ -685,17 +701,21 @@ lemma IsLeftCancelSMul.left_cancel {G P} [SMul G P] [IsLeftCancelSMul G P] (a : 
 instance [Mul G] [IsLeftCancelMul G] : IsLeftCancelSMul G G where
   left_cancel' := IsLeftCancelMul.mul_left_cancel
 
-/-- A vector addition is cancellative if it is pointwise injective on the left and right.
+/--
+A vector addition is cancellative if it is pointwise injective on the left and right.
 
 A group action is cancellative in this sense if and only if it is **free**.
-See `isCancelVAdd_iff_eq_zero_of_vadd_eq` for a more familiar condition. -/
+See `isCancelVAdd_iff_eq_zero_of_vadd_eq` for a more familiar condition.
+-/
 class IsCancelVAdd [VAdd G P] : Prop extends IsLeftCancelVAdd G P where
   protected right_cancel' : ∀ (a b : G) (c : P), a +ᵥ c = b +ᵥ c → a = b
 
-/-- A scalar multiplication is cancellative if it is pointwise injective on the left and right.
+/--
+A scalar multiplication is cancellative if it is pointwise injective on the left and right.
 
 A group action is cancellative in this sense if and only if it is **free**.
-See `isCancelSMul_iff_eq_one_of_smul_eq` for a more familiar condition. -/
+See `isCancelSMul_iff_eq_one_of_smul_eq` for a more familiar condition.
+-/
 @[to_additive]
 class IsCancelSMul [SMul G P] : Prop extends IsLeftCancelSMul G P where
   protected right_cancel' : ∀ (a b : G) (c : P), a • c = b • c → a = b

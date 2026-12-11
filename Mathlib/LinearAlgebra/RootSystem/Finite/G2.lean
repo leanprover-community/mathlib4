@@ -172,12 +172,14 @@ lemma zero_le_pairingIn_of_root_sub_mem [P.IsNotG2] (h : P.root i - P.root j ∈
   replace h : P.root i + P.root (P.reflectionPerm j j) ∈ range P.root := by simpa [← sub_eq_add_neg]
   simpa using P.pairingIn_le_zero_of_root_add_mem h
 
-/-- For a reduced, crystallographic, irreducible root pairing other than `𝔤₂`, if the sum of two
+/--
+For a reduced, crystallographic, irreducible root pairing other than `𝔤₂`, if the sum of two
 roots is a root, the bottom chain coefficient is either one or zero according to whether they are
 perpendicular.
 
 To see that this lemma fails for `𝔤₂`, let `α` (short) and `β` (long) be a base. Then the roots
-`α` and `α + β` provide a counterexample. -/
+`α` and `α + β` provide a counterexample.
+-/
 lemma chainBotCoeff_if_one_zero [P.IsNotG2] (h : P.root i + P.root j ∈ range P.root) :
     P.chainBotCoeff i j = if P.pairingIn ℤ i j = 0 then 1 else 0 := by
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap

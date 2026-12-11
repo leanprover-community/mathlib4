@@ -37,7 +37,8 @@ variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filte
 ### Derivative of the composition of two functions
 
 For composition lemmas, we put `x` explicit to help the elaborator, as otherwise Lean tends to
-get confused since there are too many possibilities for composition. -/
+get confused since there are too many possibilities for composition.
+-/
 
 variable (x)
 

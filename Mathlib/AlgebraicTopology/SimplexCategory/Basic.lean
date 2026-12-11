@@ -11,7 +11,8 @@ public import Mathlib.Order.Category.NonemptyFinLinOrd
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 
-/-! # Basic properties of the simplex category
+/-!
+# Basic properties of the simplex category
 
 In `Mathlib/AlgebraicTopology/SimplexCategory/Defs.lean`, we define the simplex
 category with objects `ℕ` and morphisms `n ⟶ m` the monotone maps from

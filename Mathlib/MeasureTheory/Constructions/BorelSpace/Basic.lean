@@ -118,7 +118,8 @@ namespace Mathlib.Tactic.Borelize
 
 open Lean Elab Term Tactic Meta
 
-/-- The behaviour of `borelize α` depends on the existing assumptions on `α`.
+/--
+The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
 * if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
   `borelize α` replaces the former instance by `borel α`;

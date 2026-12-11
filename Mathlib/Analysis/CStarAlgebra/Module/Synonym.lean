@@ -12,7 +12,8 @@ public import Mathlib.Topology.UniformSpace.Equiv
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 
-/-! # Type synonym for types with a `CStarModule` structure
+/-!
+# Type synonym for types with a `CStarModule` structure
 
 It is often the case that we want to construct a `CStarModule` instance on a type that is already
 endowed with a norm, but this norm is not the one associated to its `CStarModule` structure. For
@@ -213,10 +214,12 @@ instance [Semiring R] [TopologicalSpace R] [AddCommGroup E] [UniformSpace E] [Mo
 
 end Basic
 
-/-! ## Prod
+/-!
+## Prod
 
 Register simplification lemmas for the applications of `WithCStarModule (E × F)` elements, as
-the usual lemmas for `Prod` will not trigger. -/
+the usual lemmas for `Prod` will not trigger.
+-/
 
 section Prod
 
@@ -291,12 +294,14 @@ theorem equiv_symm_snd (x : E × F) : ((equiv A (E × F)).symm x).snd = x.snd :=
 
 end Prod
 
-/-! ## Pi
+/-!
+## Pi
 
 Register simplification lemmas for the applications of `WithCStarModule (Π i, E i)` elements, as
 the usual lemmas for `Pi` will not trigger.
 
-We also provide a `CoeFun` instance for `WithCStarModule (Π i, E i)`. -/
+We also provide a `CoeFun` instance for `WithCStarModule (Π i, E i)`.
+-/
 
 section Pi
 

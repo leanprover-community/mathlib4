@@ -49,10 +49,12 @@ variable {V W X Y : Type*} (G : SimpleGraph V) (G' : SimpleGraph W) {u v : V}
 
 /-! ## Map and comap -/
 
-/-- Given a function, there is a covariant induced map on graphs by pushing forward
+/--
+Given a function, there is a covariant induced map on graphs by pushing forward
 the adjacency relation.
 
-This is injective when the function is (see `SimpleGraph.map_injective`). -/
+This is injective when the function is (see `SimpleGraph.map_injective`).
+-/
 protected def map (f : V → W) (G : SimpleGraph V) : SimpleGraph W where
   Adj := Ne ⊓ Relation.Map G.Adj f f
   symm.symm a b := by aesop (add norm unfold Relation.Map) (add forward safe Adj.symm)
@@ -393,20 +395,25 @@ theorem IsCompleteBetween.induce {s t : Set V} (h : G.IsCompleteBetween s t) (u 
 
 /-! ## Homomorphisms, embeddings and isomorphisms -/
 
-/-- A graph homomorphism is a map on vertex sets that respects adjacency relations.
+/--
+A graph homomorphism is a map on vertex sets that respects adjacency relations.
 
-The notation `G →g G'` represents the type of graph homomorphisms. -/
+The notation `G →g G'` represents the type of graph homomorphisms.
+-/
 abbrev Hom :=
   RelHom G.Adj G'.Adj
 
-/-- A graph embedding is an embedding `f` such that for vertices `v w : V`,
+/--
+A graph embedding is an embedding `f` such that for vertices `v w : V`,
 `G'.Adj (f v) (f w) ↔ G.Adj v w`. Its image is an induced subgraph of G'.
 
-The notation `G ↪g G'` represents the type of graph embeddings. -/
+The notation `G ↪g G'` represents the type of graph embeddings.
+-/
 abbrev Embedding :=
   RelEmbedding G.Adj G'.Adj
 
-/-- A graph isomorphism is a bijective map on vertex sets that respects adjacency relations.
+/--
+A graph isomorphism is a bijective map on vertex sets that respects adjacency relations.
 
 The notation `G ≃g G'` represents the type of graph isomorphisms.
 -/

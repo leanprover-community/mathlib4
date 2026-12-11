@@ -60,13 +60,17 @@ def boundary (N : Type*) : Set (I^N) :=
 
 variable {N : Type*} [DecidableEq N]
 
-/-- The forward direction of the homeomorphism
-  between the cube $I^N$ and $I × I^{N\setminus\{j\}}$. -/
+/--
+The forward direction of the homeomorphism
+  between the cube $I^N$ and $I × I^{N\setminus\{j\}}$.
+-/
 abbrev splitAt (i : N) : (I^N) ≃ₜ I × I^{ j // j ≠ i } :=
   funSplitAt I i
 
-/-- The backward direction of the homeomorphism
-  between the cube $I^N$ and $I × I^{N\setminus\{j\}}$. -/
+/--
+The backward direction of the homeomorphism
+  between the cube $I^N$ and $I × I^{N\setminus\{j\}}$.
+-/
 abbrev insertAt (i : N) : (I × I^{ j // j ≠ i }) ≃ₜ I^N :=
   (funSplitAt I i).symm
 

@@ -67,10 +67,12 @@ lemma cmem_asymm : A ᶜ∈ B → B ᶜ∉ A := asymm_of ZFClass.CMem
 
 lemma cmem_irrefl : A ᶜ∉ A := irrefl_of _ _
 
-/-- **There is no universal set.**
+/--
+**There is no universal set.**
 
 This is stated as `univ ᶜ∉ univ`, meaning that `univ` (the class of all sets) is proper
-(does not belong to the class of all sets). -/
+(does not belong to the class of all sets).
+-/
 lemma univ_notCMem_univ : .univ ᶜ∉ .univ := cmem_irrefl
 
 /-- Convert a conglomerate (a collection of classes) into a class -/

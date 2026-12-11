@@ -33,19 +33,23 @@ section LT
 
 variable [LT α]
 
-/-- A successor pre-limit is a value that doesn't cover any other.
+/--
+A successor pre-limit is a value that doesn't cover any other.
 
 It's so named because in a successor order, a successor pre-limit can't be the successor of anything
 smaller.
 
-Use `IsSuccLimit` if you want to exclude the case of a minimal element. -/
+Use `IsSuccLimit` if you want to exclude the case of a minimal element.
+-/
 @[to_dual
-/-- A predecessor pre-limit is a value that isn't covered by any other.
+/--
+A predecessor pre-limit is a value that isn't covered by any other.
 
 It's so named because in a predecessor order, a predecessor pre-limit can't be the predecessor of
 anything smaller.
 
-Use `IsPredLimit` to exclude the case of a maximal element. -/]
+Use `IsPredLimit` to exclude the case of a maximal element.
+-/]
 def IsSuccPrelimit (a : α) : Prop :=
   ∀ b, ¬b ⋖ a
 

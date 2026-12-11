@@ -191,25 +191,29 @@ theorem contMDiffAt_iff {n : ℕ∞ω} {f : M → M'} {x : M} :
   liftPropAt_iff.trans <| by rw [ContDiffWithinAtProp, preimage_univ, univ_inter]; rfl
 
 variable (I I') in
-/-- `ContMDiffOn I I' n f s` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiffOn I I' n f s` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable in a set `s : Set M`.
 
 `f` is `n` times continuously differentiable on `s` if it is continuous on `s` and,
 for any pair of points, it is `n` times continuously differentiable `s` in the charts
 around these points.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiffOn (n : ℕ∞ω) (f : M → M') (s : Set M) :=
   ∀ x ∈ s, ContMDiffWithinAt I I' n f s x
 
 variable (I I') in
-/-- `ContMDiff I I' n f` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiff I I' n f` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable.
 
 `f` is `n` times continuously differentiable if it is continuous and, for any pair of points,
 it is `n` times continuously differentiable in the charts around these points.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiff (n : ℕ∞ω) (f : M → M') :=
   ∀ x, ContMDiffAt I I' n f x
 

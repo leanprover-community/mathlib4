@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free groupoid on a category
 
@@ -50,9 +53,11 @@ universe v u v₁ u₁ v₂ u₂
 variable (C : Type u) [Category.{v} C]
 
 open Quiver in
-/-- The relation on the free groupoid on the underlying _quiver_ of C that
+/--
+The relation on the free groupoid on the underlying _quiver_ of C that
 promotes the prefunctor `C ⥤q FreeGroupoid C` into a functor
-`C ⥤ Quotient (FreeGroupoid.homRel C)`. -/
+`C ⥤ Quotient (FreeGroupoid.homRel C)`.
+-/
 inductive FreeGroupoid.homRel : HomRel (Quiver.FreeGroupoid C) where
 | map_id (X : C) : homRel ((FreeGroupoid.of C).map (𝟙 X)) (𝟙 ((FreeGroupoid.of C).obj X))
 | map_comp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : homRel ((FreeGroupoid.of C).map (f ≫ g))

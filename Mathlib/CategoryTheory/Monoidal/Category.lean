@@ -55,6 +55,7 @@ performed by the `coherence` tactic.
 
 The simp-normal form of morphisms is defined to be an expression that has the minimal number of
 parentheses. More precisely,
+
 1. it is a composition of morphisms like `f₁ ≫ f₂ ≫ f₃ ≫ f₄ ≫ f₅` such that each `fᵢ` is
   either a structural morphism (morphisms made up only of identities, associators, unitors)
   or a non-structural morphism, and
