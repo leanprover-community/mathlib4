@@ -297,19 +297,6 @@ lemma biUnion_vertexFiber (G : Gr) [HypergraphLike V I E G] :
   ext i
   simp [vertexFiber]
 
-def incsBetween (G : Gr) [HypergraphLike V I E G] (S : Set V) (F : Set E) : Set I :=
-  {i | ∃ hi : i ∈ I(G), (attach' (G := G) ⟨i, hi⟩ : V) ∈ S ∧ (edgeMap' ⟨i, hi⟩ : E) ∈ F}
-
-lemma incsBetween_symmDiff_left (S T : Set V) (F : Set E) :
-    incsBetween G (S ∆ T) F = incsBetween G S F ∆ incsBetween G T F := by
-  ext i
-  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
-
-lemma incsBetween_symmDiff_right (S : Set V) (F D : Set E) :
-    incsBetween G S (F ∆ D) = incsBetween G S F ∆ incsBetween G S D := by
-  ext i
-  by_cases hi : i ∈ I(G) <;> grind [incsBetween]
-
 /-! ### Links and adjacency -/
 
 @[simp]
@@ -437,13 +424,17 @@ lemma mem_edges_of_mem_incVerts (h : v ∈ incVerts G e) : e ∈ E(G) :=
 lemma mem_verts_of_mem_incEdges (h : e ∈ incEdges G v) : v ∈ V(G) :=
   incVerts_subset_verts (mem_incEdges.mp h)
 
-@[simp, grind →]
+@[simp]
 lemma incVerts_of_notMem_edges (he : e ∉ E(G)) : incVerts G e = ∅ :=
   eq_empty_iff_forall_notMem.mpr fun _ hv ↦ he (mem_edges_of_mem_incVerts hv)
 
-@[simp, grind →]
+grind_pattern incVerts_of_notMem_edges => incVerts G e where guard e ∉ E(G)
+
+@[simp]
 lemma incEdges_of_notMem_verts (hv : v ∉ V(G)) : incEdges G v = ∅ :=
   eq_empty_iff_forall_notMem.mpr fun _ he ↦ hv (mem_verts_of_mem_incEdges he)
+
+grind_pattern incEdges_of_notMem_verts => incEdges G v where guard v ∉ V(G)
 
 -- Emptiness and nonemptiness simplify to the incidence fibers, removing the endpoint/edge image.
 @[simp]
