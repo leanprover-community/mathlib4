@@ -346,25 +346,6 @@ theorem uintegral_zero_measure {m : MeasurableSpace α} (f : α → ℝ≥0∞) 
     ∫⁺ a, f a ∂(0 : Measure α) = 0 := by
   simp [uintegral_eq_lintegral_ae]
 
-@[simp]
-theorem uintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
-    ∫⁺ a, f a ∂(μ + ν) = ∫⁺ a, f a ∂μ + ∫⁺ a, f a ∂ν := by
-  simp only [uintegral_def, lintegral_add_measure, iInf_and', iInf_subtype']
-  refine (ENNReal.iInf_add_iInf ?_).symm
-  rintro ⟨g, hg, hfg⟩ ⟨h, hh, hfh⟩
-  refine ⟨⟨g ⊓ h, hg.inf hh, le_inf hfg hfh⟩, ?_⟩
-  exact add_le_add (lintegral_mono inf_le_left) (lintegral_mono inf_le_right)
-
-@[simp]
-theorem uintegral_finsetSum_measure {ι} (s : Finset ι) (f : α → ℝ≥0∞)
-    (μ : ι → Measure α) :
-    ∫⁺ a, f a ∂(∑ i ∈ s, μ i) = ∑ i ∈ s, ∫⁺ a, f a ∂μ i :=
-  let F : Measure α →+ ℝ≥0∞ :=
-    { toFun := (uintegral · f)
-      map_zero' := uintegral_zero_measure f
-      map_add' := uintegral_add_measure f }
-  map_sum F μ s
-
 theorem le_uintegral_sum_measure {m : MeasurableSpace α} {ι} (f : α → ℝ≥0∞)
     (μ : ι → Measure α) :
     ∑' i, ∫⁺ a, f a ∂μ i ≤ ∫⁺ a, f a ∂Measure.sum μ := by
@@ -380,6 +361,18 @@ theorem uintegral_sum_measure {m : MeasurableSpace α} {ι} [Countable ι]
   obtain ⟨g, hg, hfg, h⟩ := exists_measurable_ge_forall_uintegral_eq μ f
   grw [uintegral_le_lintegral hg hfg, lintegral_sum_measure]
   simp [h, uintegral_eq_lintegral hg]
+
+@[simp]
+theorem uintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
+    ∫⁺ a, f a ∂(μ + ν) = ∫⁺ a, f a ∂μ + ∫⁺ a, f a ∂ν := by
+  simpa using uintegral_sum_measure f (fun b ↦ cond b μ ν)
+
+@[simp]
+theorem uintegral_finsetSum_measure {ι} (s : Finset ι) (f : α → ℝ≥0∞)
+    (μ : ι → Measure α) :
+    ∫⁺ a, f a ∂(∑ i ∈ s, μ i) = ∑ i ∈ s, ∫⁺ a, f a ∂μ i := by
+  rw [← Measure.sum_coe_finset, uintegral_sum_measure]
+  exact Finset.tsum_subtype s (fun i ↦ ∫⁺ a, f a ∂μ i)
 
 theorem uintegral_sum_measure_of_aemeasurable {m : MeasurableSpace α} {ι}
     (f : α → ℝ≥0∞) (μ : ι → Measure α) (hf : AEMeasurable f (Measure.sum μ)) :
@@ -439,18 +432,16 @@ theorem uintegral_indicator_le (f : α → ℝ≥0∞) (s : Set α) :
   grw [h, ← hgt, ← lintegral_indicator ht, uintegral_le_lintegral (hg.indicator ht)]
   grw [hfg, hst]
 
-@[simp]
-theorem uintegral_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
-    ∫⁺ a, s.indicator f a ∂μ = ∫⁺ a in s, f a ∂μ := by
-  refine le_antisymm (uintegral_indicator_le f s) ?_
-  grw [← uintegral_congr_ae (indicator_ae_eq_restrict hs.nullMeasurableSet)]
-  exact setUIntegral_le_uintegral s _
-
 theorem uintegral_indicator₀ {s : Set α} (hs : NullMeasurableSet s μ) (f : α → ℝ≥0∞) :
     ∫⁺ a, s.indicator f a ∂μ = ∫⁺ a in s, f a ∂μ := by
   refine le_antisymm (uintegral_indicator_le f s) ?_
   rw [← uintegral_congr_ae (indicator_ae_eq_restrict hs)]
   exact setUIntegral_le_uintegral s _
+
+@[simp]
+theorem uintegral_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
+    ∫⁺ a, s.indicator f a ∂μ = ∫⁺ a in s, f a ∂μ :=
+  uintegral_indicator₀ hs.nullMeasurableSet f
 
 lemma setUIntegral_indicator₀ (f : α → ℝ≥0∞) {s t : Set α}
     (hs : NullMeasurableSet s (μ.restrict t)) :
@@ -590,18 +581,17 @@ theorem setUIntegral_iUnion_of_directed {ι : Type*} [Countable ι]
   grw [uintegral_le_lintegral hg hfg, setLIntegral_iUnion_of_directed _ hd]
   simp [h, uintegral_eq_lintegral hg]
 
-theorem uintegral_max {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
-    ∫⁺ x, max (f x) (g x) ∂μ =
-      ∫⁺ x in {x | f x ≤ g x}, g x ∂μ + ∫⁺ x in {x | g x < f x}, f x ∂μ := by
-  rw [uintegral_eq_lintegral_ae (hf.max hg), uintegral_eq_lintegral_ae hg.restrict,
-    uintegral_eq_lintegral_ae hf.restrict, lintegral_max hf hg]
-
 theorem setUIntegral_max {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     (s : Set α) :
     ∫⁺ x in s, max (f x) (g x) ∂μ =
       ∫⁺ x in s ∩ {x | f x ≤ g x}, g x ∂μ + ∫⁺ x in s ∩ {x | g x < f x}, f x ∂μ := by
   rw [uintegral_eq_lintegral_ae (hf.max hg).restrict, uintegral_eq_lintegral_ae hg.restrict,
     uintegral_eq_lintegral_ae hf.restrict, setLIntegral_max hf hg]
+
+theorem uintegral_max {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
+    ∫⁺ x, max (f x) (g x) ∂μ =
+      ∫⁺ x in {x | f x ≤ g x}, g x ∂μ + ∫⁺ x in {x | g x < f x}, f x ∂μ := by
+  simpa using setUIntegral_max hf hg Set.univ
 
 /-- The upper integral of an essentially bounded function over a set of finite measure is finite. -/
 theorem setUIntegral_lt_top_of_ae_le_nnreal {s : Set α} (hs : μ s ≠ ∞) {f : α → ℝ≥0∞}
