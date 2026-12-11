@@ -89,6 +89,17 @@ jobs:
               *) echo "::error::Cache probe for $sha returned HTTP $status" >&2; exit 1 ;;
             esac
           }
+          # Search in Git's output order, nearest candidate first.
+          first_cached() {
+            local sha
+            git rev-list --first-parent "$@" > candidates.txt || exit 1
+            while read -r sha; do
+              if cached "$sha"; then echo "$sha"; return; fi
+            done < candidates.txt
+            echo "::error::No cached commit found for git rev-list --first-parent $*" >&2
+            exit 1
+          }
+
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             last="${REQUESTED_TO:-$REQUESTED_FROM}"
             if ! [[ "$REQUESTED_FROM" =~ ^[0-9a-f]{40}$ && "$last" =~ ^[0-9a-f]{40}$ ]]; then
@@ -99,46 +110,27 @@ jobs:
             grep -Fxq "$REQUESTED_FROM" master-commits.txt
             grep -Fxq "$last" master-commits.txt
             git merge-base --is-ancestor "$REQUESTED_FROM" "$last"
-            git rev-list --first-parent --reverse "$REQUESTED_FROM^..$last" > commits.txt
-            # Seed from the first cached commit at or after the requested end.
-            git rev-list --first-parent --reverse "$last^..origin/master" > descendants.txt
-            BUILT_SHA=''
-            while read -r sha; do
-              if cached "$sha"; then BUILT_SHA="$sha"; break; fi
-            done < descendants.txt
-            if [[ -z "$BUILT_SHA" ]]; then
-              echo '::error::No cached commit at or after the requested end. Wait for the main publisher.'
-              exit 1
-            fi
-            previous="$REQUESTED_FROM^"
+            # Include both requested commits, even if the last is already cached.
+            base="$REQUESTED_FROM^"
+            from="$(first_cached --max-count=1000 "$base")"
+            head="$(first_cached --reverse "$last^..origin/master")"
           else
-            cached "$BUILT_SHA" || { echo '::error::The batch head has no production cache.'; exit 1; }
-            previous="$BUILT_SHA^"
+            head="$BUILT_SHA"
+            cached "$head" || { echo '::error::The batch head has no production cache.'; exit 1; }
+            last="$head^"
+            from="$(first_cached --max-count=1000 "$last")"
+            base="$from"
           fi
-          # Bound a broken deployment's search, and fail instead of silently
-          # dropping a gap.
-          git rev-list --first-parent --max-count=1000 "$previous" > ancestors.txt
-          from=''
-          while read -r sha; do
-            if cached "$sha"; then from="$sha"; break; fi
-          done < ancestors.txt
-          if [[ -z "$from" ]]; then
-            echo '::error::No cached ancestor in the preceding 1000 commits.'
-            exit 1
+          git rev-list --first-parent --reverse "$base..$last" > "$RUNNER_TEMP/commits"
+          echo "Backfill with cache seeds $from and $head:"
+          cat "$RUNNER_TEMP/commits"
+          if [[ -s "$RUNNER_TEMP/commits" ]]; then
+            echo "head=$head" >> "$GITHUB_OUTPUT"
+            echo "from=$from" >> "$GITHUB_OUTPUT"
           fi
-          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
-            git rev-list --first-parent --reverse "$from..$BUILT_SHA^" > commits.txt
-          fi
-          {
-            echo "head=$BUILT_SHA"
-            echo "from=$from"
-            echo "commits=$(jq -Rsc 'split("\n") | map(select(length > 0))' commits.txt)"
-          } >> "$GITHUB_OUTPUT"
-          echo "Backfill with cache seeds $from and $BUILT_SHA:"
-          cat commits.txt
 
       - name: Checkout local actions
-        if: steps.range.outputs.commits != '[]'
+        if: steps.range.outputs.head != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
@@ -148,7 +140,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up build environment
-        if: steps.range.outputs.commits != '[]'
+        if: steps.range.outputs.head != ''
         uses: ./workflow-actions/.github/actions/setup-build-env
         with:
           pr_branch_ref: ${{ steps.range.outputs.head }}
@@ -156,12 +148,11 @@ jobs:
 
       - name: Seed both endpoints, then build and stage in order
         id: build
-        if: steps.range.outputs.commits != '[]'
+        if: steps.range.outputs.head != ''
         shell: bash
         env:
           BUILT_SHA: ${{ steps.range.outputs.head }}
           BACKFILL_FROM: ${{ steps.range.outputs.from }}
-          BACKFILL_COMMITS: ${{ steps.range.outputs.commits }}
         run: |
           set -euo pipefail
           mkdir -p lake-cache-backfill/artifacts lake-cache-backfill/revisions
@@ -210,8 +201,9 @@ jobs:
               sandbox lake build "${modules[@]}" --package="$name" -o "$outputs/$name.jsonl" || return
             done <<< "$deps"
           }
+          mapfile -t commits < "$RUNNER_TEMP/commits"
           built=()
-          while read -r sha; do
+          for sha in "${commits[@]}"; do
             outputs="$staging/revisions/$sha"
             mkdir -p "$outputs"
             echo "::group::Backfill $sha"
@@ -230,8 +222,8 @@ jobs:
               rm -rf "$outputs"
             fi
             echo '::endgroup::'
-          done < <(jq -r '.[]' <<< "$BACKFILL_COMMITS")
-          echo "commits=$(printf '%s\n' "${built[@]}" | jq -Rsc 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+          done
+          echo "commits=${built[*]}" >> "$GITHUB_OUTPUT"
           other="$(find "$staging" -mindepth 1 ! -type f ! -type d)"
           if [[ -n "$other" ]]; then
             echo "::error::The staging directory contains non-regular entries: $other"
@@ -240,7 +232,7 @@ jobs:
           du -sh "$staging"
 
       - name: Upload the backfill staging directory
-        if: steps.build.outputs.commits != '' && steps.build.outputs.commits != '[]'
+        if: steps.build.outputs.commits != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lake-cache-backfill
@@ -252,8 +244,7 @@ jobs:
   publish_backfill:
     name: Publish intermediate commits
     needs: stage_backfill
-    if: >-
-      needs.stage_backfill.outputs.commits != '' && needs.stage_backfill.outputs.commits != '[]'
+    if: needs.stage_backfill.outputs.commits != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     # The environment selects the bucket and pins the OIDC `sub` claim. The
@@ -334,7 +325,8 @@ jobs:
           # Use each successful revision's staged metadata, without loading a
           # historical lakefile. CacheM locates Mathlib via LEAN_SRC_PATH.
           # put guards artifact uploads with If-None-Match: *.
-          while read -r sha; do
+          read -ra commits <<< "$BACKFILL_COMMITS"
+          for sha in "${commits[@]}"; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
             revision="$staging/revisions/$sha"
             rm -f "$staging"/artifacts/*/outputs.jsonl
@@ -344,4 +336,4 @@ jobs:
             done
             (cd "$revision" && LEAN_SRC_PATH=. "$cache" put --lake-cache \
               --scope="$sha" --staging-dir="$staging/artifacts")
-          done < <(jq -r '.[]' <<< "$BACKFILL_COMMITS")
+          done
