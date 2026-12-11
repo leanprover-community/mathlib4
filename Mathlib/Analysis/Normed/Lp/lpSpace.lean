@@ -1019,7 +1019,7 @@ instance : IsIntCastApply (lp B ∞) where
 instance inftyRing : Ring (lp B ∞) := fast_instance% FunLike.ring
 
 variable (B) in
-/-- The `𝕜`-subring of elements of `∀ i : α, B i` whose `lp` norm is finite. This is `lp E ∞`,
+/-- The `𝕜`-subring of elements of `Π i : α, B i` whose `lp` norm is finite. This is `lp E ∞`,
 with extra structure. -/
 @[deprecated "use `(FunLike.coeRingHom (lp B ∞)).range`" (since := "2026-11-27")]
 def _root_.lpInftySubring : Subring (Π i, B i) :=
