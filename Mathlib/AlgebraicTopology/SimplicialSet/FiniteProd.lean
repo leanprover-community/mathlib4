@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A binary product of finite simplicial sets is finite
 
@@ -28,7 +31,6 @@ namespace SSet
 
 variable {X₁ X₂ X₃ X₄ : SSet.{u}}
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (X₁ X₂) in
 lemma iSup_subcomplexOfSimplex_prod_eq_top :
     ⨆ (x₁ : X₁.N) (x₂ : X₂.N),
