@@ -34,7 +34,7 @@ exists at least one power-multiplicative `K`-algebra norm on `L` extending the n
 * `exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional` : if `K` is a normed field with a
   nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists at
   least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`. This is
-  \[BGR, Lemma 3.2.1./3\].
+  {cite "bosch-guntzer-remmert"}[BGR, Lemma 3.2.1./3].
 
 ## References
 

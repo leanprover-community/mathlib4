@@ -43,11 +43,11 @@ Grothendieck topology, coverage, pretopology, site
 
 ## Implementation notes
 
-We use the definition of \[nlab\] and {cite "MM92"}[MM92] (Chapter III, Section 2), where
-Grothendieck topologies are saturated collections of morphisms, rather than the notions of the
-Stacks project (00VG) and the Elephant, in which topologies are allowed to be unsaturated, and are
-then completed. TODO (BM): Add the definition from Stacks, as a pretopology, and complete to a
-topology.
+We use the definition of [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) and
+{cite "MM92"}[MM92] (Chapter III, Section 2), where Grothendieck topologies are saturated
+collections of morphisms, rather than the notions of the Stacks project (00VG) and the Elephant, in
+which topologies are allowed to be unsaturated, and are then completed. TODO (BM): Add the
+definition from Stacks, as a pretopology, and complete to a topology.
 
 This is so that we can produce a bijective correspondence between Grothendieck topologies on a
 small category and Lawvere-Tierney topologies on its presheaf topos, as well as the equivalence
@@ -71,7 +71,8 @@ three axioms:
 
 A sieve `S` on `X` is referred to as `J`-covering, (or just covering), if `S ∈ J X`.
 
-See also \[nlab\] or {cite "MM92"}[MM92] Chapter III, Section 2, Definition 1. -/
+See also [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) or
+{cite "MM92"}[MM92] Chapter III, Section 2, Definition 1. -/
 @[stacks 00Z4, wikidata Q1062242]
 structure GrothendieckTopology where
   /-- A Grothendieck topology on `C` consists of a set of sieves for each object `X`,
@@ -372,7 +373,8 @@ lemma bot_lt_top_iff_nonempty : (⊥ : GrothendieckTopology C) < ⊤ ↔ Nonempt
 
 /-- The dense Grothendieck topology.
 
-See https://ncatlab.org/nlab/show/dense+topology, or {cite "MM92"}[MM92] Chapter III, Section 2, example (e).
+See https://ncatlab.org/nlab/show/dense+topology, or {cite "MM92"}[MM92] Chapter III, Section 2,
+example (e).
 -/
 def dense : GrothendieckTopology C where
   sieves X := {S | ∀ {Y : C} (f : Y ⟶ X), ∃ (Z : _) (g : Z ⟶ Y), S (g ≫ f)}
@@ -404,7 +406,8 @@ theorem right_ore_of_pullbacks [Limits.HasPullbacks C] : RightOreCondition C := 
 /-- The atomic Grothendieck topology: a sieve is covering iff it is nonempty.
 For the pullback stability condition, we need the right Ore condition to hold.
 
-See https://ncatlab.org/nlab/show/atomic+site, or {cite "MM92"}[MM92] Chapter III, Section 2, example (f).
+See https://ncatlab.org/nlab/show/atomic+site, or {cite "MM92"}[MM92] Chapter III, Section 2,
+example (f).
 -/
 def atomic (hro : RightOreCondition C) : GrothendieckTopology C where
   sieves X := {S | ∃ (Y : _) (f : Y ⟶ X), S f}

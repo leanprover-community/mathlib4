@@ -55,8 +55,8 @@ natural number' into the nonrecursive constructor `zero` of the inductive type `
 
 ## References
 
-* \[Jeremy Avigad, Leonardo de Moura and Soonho Kong, _Theorem Proving in Lean_\]
-  {cite "avigad_moura_kong-2017"}[avigad\_moura\_kong-2017]
+* {cite "avigad_moura_kong-2017"}[Jeremy Avigad, Leonardo de Moura and Soonho Kong,
+  _Theorem Proving in Lean_]
 * {cite "Hofstadter-1979"}[Douglas R Hofstadter, _Gödel, Escher, Bach_]
 
 ## Tags

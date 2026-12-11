@@ -68,7 +68,8 @@ inner product space, Hilbert space, norm
 * {cite "boldoetal2017"}[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal
   proof of the Lax–Milgram theorem_]
 
-The Coq code is available at the following address: {url}`http://www.lri.fr/~sboldo/elfic/index.html`
+The Coq code is available at the following address:
+{url}`http://www.lri.fr/~sboldo/elfic/index.html`
 -/
 
 @[expose] public section

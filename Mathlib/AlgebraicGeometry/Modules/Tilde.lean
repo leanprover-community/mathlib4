@@ -624,7 +624,7 @@ variable (M : (Spec R).Modules)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary structure used in the proof of `Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent`.
-These are conditions d1) and d2) from \[Theoreme 1.4.1, grothendieck-1971\]. -/
+These are conditions d1) and d2) from {cite "grothendieck-1971"}[Theoreme 1.4.1]. -/
 -- TODO: Generalise this to a general scheme, replacing `f : R` by sections over a suitable set.
 private structure Aux (V : (Spec R).Opens) where
   existence (f : R) (hf : basicOpen f ≤ V) (s : Γ(M, basicOpen f)) :

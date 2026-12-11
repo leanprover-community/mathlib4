@@ -21,9 +21,9 @@ set_option doc.verso.suggestions false
 If C is a category with a Grothendieck topology, we define the notion of a sheaf taking values in
 an arbitrary category `A`. We follow the definition in https://stacks.math.columbia.edu/tag/00VR,
 noting that the presheaf of sets "defined above" can be seen in the comments between tags 00VQ and
-00VR on the page {url}`https://stacks.math.columbia.edu/tag/00VL`. The advantage of this definition is
-that we need no assumptions whatsoever on `A` other than the assumption that the morphisms in `C`
-and `A` live in the same universe.
+00VR on the page {url}`https://stacks.math.columbia.edu/tag/00VL`. The advantage of this
+definition is that we need no assumptions whatsoever on `A` other than the assumption that the
+morphisms in `C` and `A` live in the same universe.
 
 * An `A`-valued presheaf `P : Cᵒᵖ ⥤ A` is defined to be a sheaf (for the topology `J`) iff for
   every `E : A`, the type-valued presheaves of sets given by sending `U : Cᵒᵖ` to `Hom_{A}(E, P U)`

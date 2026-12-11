@@ -382,9 +382,10 @@ theorem FamilyOfElements.Compatible.map (f : P ⟶ Q) {x : FamilyOfElements P R}
 The given element `t` of `P.obj (op X)` is an _amalgamation_ for the family of elements `x` if every
 restriction `P.map f.op t = x_f` for every arrow `f` in the presieve `R`.
 
-This is the definition given in {url}`https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents`,
-and https://ncatlab.org/nlab/show/matching+family, as well as {cite "MM92"}[MM92], Chapter III, Section 4,
-equation (2).
+This is the definition given in
+{url}`https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents`, and
+https://ncatlab.org/nlab/show/matching+family, as well as {cite "MM92"}[MM92], Chapter III,
+Section 4, equation (2).
 -/
 def FamilyOfElements.IsAmalgamation (x : FamilyOfElements P R) (t : P.obj (op X)) : Prop :=
   ∀ ⦃Y : C⦄ (f : Y ⟶ X) (h : R f), P.map f.op t = x f h
@@ -459,7 +460,8 @@ theorem isSeparatedFor_top (P : Cᵒᵖ ⥤ Type w) : IsSeparatedFor P (⊤ : Pr
 amalgamation.
 
 This is the definition of a sheaf for the given presieve given in C2.1.2 of
-{cite "Elephant"}[Elephant], and {url}`https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents`.
+{cite "Elephant"}[Elephant], and
+{url}`https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents`.
 Using `compatible_iff_sieveCompatible`,
 this is equivalent to the definition of a sheaf in {cite "MM92"}[MM92], Chapter III, Section 4.
 -/
