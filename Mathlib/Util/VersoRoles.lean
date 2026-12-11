@@ -152,19 +152,10 @@ Exports a {name}`Mathlib.VersoRoles.Citation` to Markdown as the reference-style
 Doc-gen renders Verso docstrings through their Markdown export, and turns a reference-style link
 whose key is in {lit}`docs/references.bib` into a link to that bibliography entry. Without this
 renderer, the export would keep only the text and drop the key, so the link would be lost.
-
-When the text is exactly the key, as in {lit}`{cite "K"}[K]`, it is exported unescaped: doc-gen
-then shows the entry's label instead of the key, but only if the link text is a single Markdown
-text node, which escaping (e.g. of the underscores in {lit}`grinberg_clifford_2016`) would split.
 -/
 @[doc_inline_md]
 def Mathlib.VersoRoles.citationMarkdown : InlineMdRendererOf Mathlib.VersoRoles.Citation :=
   fun go citation content ↦ do
-    let text := content.foldlM (init := "") fun
-      | acc, .text s => some (acc ++ s)
-      | _, _ => none
-    if text == some citation.key then
-      return #["[" ++ citation.key ++ "][" ++ citation.key ++ "]"]
     return joinInlines (#[#["["]] ++ (← content.mapM go) ++ #[#["][" ++ citation.key ++ "]"]])
 
 -- `@[doc_inline_md]` generates this wrapper without a docstring.
