@@ -22,10 +22,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 open Limits
 
 variable {κ ι : Type*} [Preorder ι] {c : ℤ → ComplexShape κ} {r₀ : ℤ}
-
-section
-
-variable (X : SpectralObject C ι) [OrderBot ι] [OrderTop ι]
+  (X : SpectralObject C ι) [OrderBot ι] [OrderTop ι]
 
 abbrev abutment (n : ℤ) := (X.H n).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ ⊤))
 
@@ -56,6 +53,10 @@ instance (n : ℤ) (i : ι) : Mono (X.abutmentFiltrationι n i) := by
   dsimp [abutmentFiltrationι]
   infer_instance
 
+instance (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂) :
+    Mono (X.abutmentFiltrationMap n j₁ j₂ h) :=
+  mono_of_mono_fac (X.abutmentFiltrationMap_ι n j₁ j₂)
+
 @[simps!, implicit_reducible]
 noncomputable def abutmentFiltration (n : ℤ) :
     Filtration (X.abutment n) ι where
@@ -67,8 +68,50 @@ noncomputable def filteredObject (n : ℤ) : FilteredObject C ι where
   X := (X.H n).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ ⊤))
   filtration := X.abutmentFiltration n
 
-end
+section
+variable (n₀ n₁ n₂ : ℤ) (i j : ι)
 
+@[no_expose]
+noncomputable def toPageInfinity (hij : i ≤ j := by lia)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    (X.abutmentFiltration n₁).obj j ⟶ X.pageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂ :=
+  X.opcyclesToE _ _ _ _ (by simp) ..
+
+instance (hij : i ≤ j) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
+    dsimp% Epi (X.toPageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂) := by
+  dsimp [toPageInfinity, abutmentFiltration]
+  infer_instance
+
+@[reassoc (attr := simp)]
+lemma abutmentFiltrationMap_toPageInfinity (hij : i ≤ j := by lia)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    X.abutmentFiltrationMap n₁ i j hij ≫
+      X.toPageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂ = 0 :=
+  X.opcyclesMap_threeδ₂Toδ₁_opcyclesToE _ _ _ _ _ _ rfl ..
+
+@[simps!, implicit_reducible]
+noncomputable
+def abutmentFiltrationShortComplex (hij : i ≤ j := by lia)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    ShortComplex C :=
+  ShortComplex.mk _ _ (X.abutmentFiltrationMap_toPageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂)
+
+instance (hij : i ≤ j) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
+    Mono (X.abutmentFiltrationShortComplex n₀ n₁ n₂ i j hij hn₁ hn₂).f := by
+  dsimp
+  infer_instance
+
+instance (hij : i ≤ j) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
+    Epi (X.abutmentFiltrationShortComplex n₀ n₁ n₂ i j hij hn₁ hn₂).g := by
+  dsimp [toPageInfinity]
+  infer_instance
+
+lemma abutmentFiltrationShortComplex_shortExact (hij : i ≤ j := by lia)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    (X.abutmentFiltrationShortComplex n₀ n₁ n₂ i j hij hn₁ hn₂).ShortExact :=
+  X.shortComplexOpcyclesThreeδ₂Toδ₁_shortExact _ _ _ _ _ _ rfl ..
+
+end
 
 variable (data : SpectralSequenceDataCore ι c r₀)
   {σ : Type*} {α : σ → Type*} [∀ n, LinearOrder (α n)]
@@ -111,30 +154,46 @@ def coreE₂CohomologicalNatCompatibility :
     · grind [isMin_iff_eq_bot]
     · aesop
 
-variable {data s} [OrderBot ι] [OrderTop ι]
+variable {data s}
 
 class ConvergesInDegree
     (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ) : Prop where
   stationnaryAt (X hdata) (pq : κ) (hpq : s.stripe pq = n) : X.StationaryAt data pq :=
     by infer_instance
-  isZero₁ (X hdata) : ∃ (i : α n), ∀ (j : α n) (hj : ¬ IsMin j), j ≤ i →
-    IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ data.i₂ (s.position n j hj))))
-  isZero₂ (X hdata) : ∃ (i : α n) (hi : ¬ IsMin i),
-    IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE le_top : data.i₂ (s.position n i hi) ⟶ ⊤)))
+  --isZero₁ (X hdata) : ∃ (i : α n), ∀ (j : α n) (hj : ¬ IsMin j), j ≤ i →
+  --  IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ data.i₂ (s.position n j hj))))
+  --isZero₂ (X hdata) : ∃ (i : α n) (hi : ¬ IsMin i),
+  --  IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE le_top : data.i₂ (s.position n i hi) ⟶ ⊤)))
   -- more conditions are needed
 
 variable (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ)
 
-lemma hasPageInfinityAt_of_convergesInDegree
+omit [OrderTop ι] [OrderBot ι] in
+lemma stationaryAt_of_convergesInDegree
     [X.ConvergesInDegree hdata n] (pq : κ) (hpq : s.stripe pq = n) :
     X.StationaryAt data pq :=
   ConvergesInDegree.stationnaryAt X hdata pq hpq
 
-variable [X.HasSpectralSequence data] [∀ n, PredOrder (α n)]
+omit [OrderTop ι] [OrderBot ι] in
+lemma hasPageInfinityAt_of_convergesInDegree
+    [X.HasSpectralSequence data] [X.ConvergesInDegree hdata n] (pq : κ)
+    (hpq : s.stripe pq = n) :
+    (X.spectralSequence data).HasPageInfinityAt pq := by
+  have := X.stationaryAt_of_convergesInDegree hdata n pq hpq
+  infer_instance
 
-def veryWeaklyConvergesToInDegree :
+variable [X.HasSpectralSequence data] [∀ n, PredOrder (α n)]
+  [X.ConvergesInDegree hdata n]
+
+noncomputable def veryWeaklyConvergesToInDegree :
     (X.spectralSequence data).VeryWeaklyConvergesToInDegree s n
-      ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)) := by
-  sorry
+      ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)) where
+  hasPageInfinityAt := X.hasPageInfinityAt_of_convergesInDegree hdata n
+  grIso i pq hi hpq := by
+    have := X.stationaryAt_of_convergesInDegree hdata n pq (by simp [← hpq])
+    refine ?_ ≪≫ (X.spectralSequencePageInfinityIso data pq (hdata.deg n - 1) (hdata.deg n) _
+      (by simp [← hdata.deg_stripe, ← hpq]) _ _ rfl rfl (by simp) rfl).symm
+    dsimp [pageInfinity]
+    sorry
 
 end CategoryTheory.Abelian.SpectralObject
