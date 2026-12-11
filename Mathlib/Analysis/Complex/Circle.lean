@@ -150,8 +150,7 @@ def expHom : ℝ →+ Additive Circle where
   map_add' := exp_add
 
 @[simp] lemma exp_neg (x : ℝ) : exp (-x) = (exp x)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  rw [← exp_add, neg_add_cancel, exp_zero]
+  rw [eq_inv_iff_mul_eq_one, ← exp_add, neg_add_cancel, exp_zero]
 
 @[simp] lemma exp_sub (x y : ℝ) : exp (x - y) = exp x / exp y := by
   rw [sub_eq_add_neg, exp_add, exp_neg, div_eq_mul_inv]
