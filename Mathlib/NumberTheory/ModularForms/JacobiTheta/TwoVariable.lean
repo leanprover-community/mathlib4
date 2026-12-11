@@ -140,7 +140,7 @@ lemma summable_jacobiTheta₂_term_iff (z τ : ℂ) : Summable (jacobiTheta₂_t
               n * (n * (-π * τ.im) - 2 * π * z.im) by ring]
       refine tendsto_exp_atTop.comp (tendsto_natCast_atTop_atTop.atTop_mul_atTop₀ ?_)
       exact tendsto_atTop_add_const_right _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const
-        (mul_pos_of_neg_of_neg (neg_lt_zero.mpr pi_pos) hτ))
+        (by positivity))
     · -- case im τ = 0: 3-way split according to `im z`
       simp_rw [← summable_norm_iff (E := ℂ), norm_jacobiTheta₂_term, hτ, mul_zero, zero_sub] at h
       rcases lt_trichotomy (im z) 0 with hz | hz | hz

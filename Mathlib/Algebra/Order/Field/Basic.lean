@@ -722,6 +722,14 @@ lemma div_ne_zero_of_pos_of_ne_zero (ha : 0 < a) (hb : b ≠ 0) : a / b ≠ 0 :=
 lemma div_ne_zero_of_ne_zero_of_pos (ha : a ≠ 0) (hb : 0 < b) : a / b ≠ 0 :=
   div_ne_zero ha hb.ne'
 
+lemma inv_lt_zero_of_lt_zero {α : Type*} [GroupWithZero α] [LinearOrder α] [PosMulMono α] {a : α}
+    (ha : a < 0) : a⁻¹ < 0 :=
+  inv_lt_zero.mpr ha
+
+lemma inv_nonpos_of_nonpos {α : Type*} [GroupWithZero α] [LinearOrder α] [PosMulMono α] {a : α}
+    (ha : a ≤ 0) : a⁻¹ ≤ 0 :=
+  inv_nonpos.mpr ha
+
 lemma zpow_zero_pos {α : Type*} [Semifield α] [PartialOrder α] [IsStrictOrderedRing α]
     (a : α) : 0 < a ^ (0 : ℤ) :=
   zero_lt_one.trans_eq (zpow_zero a).symm
@@ -747,16 +755,56 @@ such that `positivity` successfully recognises both `a` and `b`. -/
     let _a ← synthInstanceQ q(GroupWithZero $α)
     let _a ← synthInstanceQ q(PosMulReflectLT $α)
     assumeInstancesCommute
-    let ra ← core zα pα a; let rb ← core zα pα b
-    match ra, rb with
-    | .positive pa, .positive pb => pure (.positive q(div_pos $pa $pb))
-    | .positive pa, .nonnegative pb => pure (.nonnegative q(div_nonneg_of_pos_of_nonneg $pa $pb))
-    | .nonnegative pa, .positive pb => pure (.nonnegative q(div_nonneg_of_nonneg_of_pos $pa $pb))
-    | .nonnegative pa, .nonnegative pb => pure (.nonnegative q(div_nonneg $pa $pb))
-    | .positive pa, .nonzero pb => pure (.nonzero q(div_ne_zero_of_pos_of_ne_zero $pa $pb))
-    | .nonzero pa, .positive pb => pure (.nonzero q(div_ne_zero_of_ne_zero_of_pos $pa $pb))
-    | .nonzero pa, .nonzero pb => pure (.nonzero q(div_ne_zero $pa $pb))
-    | _, _ => pure .none
+    let goal ← getGoal
+    let ra ← core zα pα a goal.mulLeft; let rb ← core zα pα b (goal.mulRight ra)
+    -- The lemmas about `a / b` with `a < 0` or `b < 0` need a field.
+    let ofField (k : ∀ (_ : Q(Field $α)) (_ : Q(IsStrictOrderedRing $α)),
+        MetaM (Strictness zα e (some pα))) : MetaM (Strictness zα e (some pα)) := do
+      let fα ← synthInstanceQ q(Field $α)
+      let oα ← synthInstanceQ q(IsStrictOrderedRing $α)
+      k fα oα
+    let mut result : Strictness zα e (some pα) := .none
+    result ← orElse result do
+      let pa ← liftOption ra.toPositive; let pb ← liftOption rb.toPositive
+      pure (.positive q(div_pos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNegative; let pb ← liftOption rb.toNegative
+      ofField fun _ _ => do
+        assumeInstancesCommute
+        pure (.positive q(div_pos_of_neg_of_neg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toPositive; let pb ← liftOption rb.toNegative
+      ofField fun _ _ => do
+        assumeInstancesCommute
+        pure (.negative q(div_neg_of_pos_of_neg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNegative; let pb ← liftOption rb.toPositive
+      ofField fun _ _ => do
+        assumeInstancesCommute
+        pure (.negative q(div_neg_of_neg_of_pos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonneg; let pb ← liftOption rb.toNonneg
+      pure (.nonnegative q(div_nonneg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonpos; let pb ← liftOption rb.toNonpos
+      ofField fun _ _ => do
+        assumeInstancesCommute
+        pure (.nonnegative q(div_nonneg_of_nonpos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonneg; let pb ← liftOption rb.toNonpos
+      let _a ← synthInstanceQ q(LinearOrder $α)
+      let _a ← synthInstanceQ q(PosMulMono $α)
+      assumeInstancesCommute
+      pure (.nonpositive q(div_nonpos_of_nonneg_of_nonpos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonpos; let pb ← liftOption rb.toNonneg
+      let _a ← synthInstanceQ q(MulPosReflectLT $α)
+      assumeInstancesCommute
+      pure (.nonpositive q(div_nonpos_of_nonpos_of_nonneg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonzero; let pb ← liftOption rb.toNonzero
+      pure (.nonzero q(div_ne_zero $pa $pb))
+    return result
 
 /-- The `positivity` extension which identifies expressions of the form `a⁻¹`,
 such that `positivity` successfully recognises `a`. -/
@@ -779,7 +827,7 @@ meta def evalInv : PositivityExt where eval {u α} zα pα? e := do
     let _a ← synthInstanceQ q(PartialOrder $α)
     let _a ← synthInstanceQ q(PosMulReflectLT $α)
     assumeInstancesCommute
-    let ra ← core zα (some pα) a
+    let ra ← core zα (some pα) a (← getGoal)
     match ra with
     | .positive pa =>
       assumeInstancesCommute
@@ -787,6 +835,16 @@ meta def evalInv : PositivityExt where eval {u α} zα pα? e := do
     | .nonnegative pa =>
       assumeInstancesCommute
       pure (.nonnegative q(inv_nonneg_of_nonneg $pa))
+    | .negative pa =>
+      let _a ← synthInstanceQ q(LinearOrder $α)
+      let _a ← synthInstanceQ q(PosMulMono $α)
+      assumeInstancesCommute
+      pure (.negative (← mkAppM ``inv_lt_zero_of_lt_zero #[pa]))
+    | .nonpositive pa =>
+      let _a ← synthInstanceQ q(LinearOrder $α)
+      let _a ← synthInstanceQ q(PosMulMono $α)
+      assumeInstancesCommute
+      pure (.nonpositive (← mkAppM ``inv_nonpos_of_nonpos #[pa]))
     | .nonzero pa => pure (.nonzero q(inv_ne_zero $pa))
     | .none => pure .none
 

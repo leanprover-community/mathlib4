@@ -265,7 +265,7 @@ open Lean Qq
 @[positivity Rat.cast _]
 meta def evalRatCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Rat.cast _ (_) ($a : ℚ)) := e | throwError "not Rat.cast"
-  match ← core q(inferInstance) (some q(inferInstance)) a with
+  match ← core q(inferInstance) (some q(inferInstance)) a (← getGoal) with
   | .positive pa => id <|
     match pα? with
     | none => do
@@ -291,6 +291,26 @@ meta def evalRatCast : PositivityExt where eval {u α} _zα pα? e := do
     let _cα ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
     return .nonzero q((Rat.cast_ne_zero (α := $α)).mpr $pa)
+  | .negative pa => id <|
+    match pα? with
+    | none => do
+      let _oα ← synthInstanceQ q(DivisionRing $α)
+      let _cα ← synthInstanceQ q(CharZero $α)
+      assumeInstancesCommute
+      return .nonzero q((Rat.cast_ne_zero (α := $α)).mpr (ne_of_lt $pa))
+    | some _ => do
+      let _oα ← synthInstanceQ q(Field $α)
+      let _oα ← synthInstanceQ q(LinearOrder $α)
+      let _oα ← synthInstanceQ q(IsStrictOrderedRing $α)
+      assumeInstancesCommute
+      return .negative q((Rat.cast_lt_zero (K := $α)).mpr $pa)
+  | .nonpositive pa => id <|
+    match pα? with | none => pure .none | some _ => do
+    let _oα ← synthInstanceQ q(Field $α)
+    let _oα ← synthInstanceQ q(LinearOrder $α)
+    let _oα ← synthInstanceQ q(IsStrictOrderedRing $α)
+    assumeInstancesCommute
+    return .nonpositive q((Rat.cast_nonpos (K := $α)).mpr $pa)
   | .none => pure .none
 
 /-- Extension for NNRat.cast. -/
@@ -298,7 +318,7 @@ meta def evalRatCast : PositivityExt where eval {u α} _zα pα? e := do
 meta def evalNNRatCast : PositivityExt where eval {u α} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
   let ~q(@NNRat.cast _ (_) ($a : ℚ≥0)) := e | throwError "not NNRat.cast"
-  match ← core q(inferInstance) (some q(inferInstance)) a with
+  match ← core q(inferInstance) (some q(inferInstance)) a (← getGoal) with
   | .positive pa =>
     let _oα ← synthInstanceQ q(Semifield $α)
     let _oα ← synthInstanceQ q(LinearOrder $α)

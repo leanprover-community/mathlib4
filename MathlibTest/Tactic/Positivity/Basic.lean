@@ -197,6 +197,150 @@ example : 0 ≤ max (-3 : ℤ) 5 := by positivity
 
 end MinMax
 
+/- ## Negativity and nonpositivity -/
+
+section Negative
+
+example : (-3 : ℤ) < 0 := by positivity
+example : (-3 : ℤ) ≤ 0 := by positivity
+example : (-1/2 : ℚ) < 0 := by positivity
+example : (-3 : ℝ) ≠ 0 := by positivity
+example : 0 < (-3 : ℤ) ^ 2 := by positivity
+example : (-3 : ℤ) ^ 3 < 0 := by positivity
+
+/- ### From hypotheses -/
+
+example {a : ℤ} (ha : a < 0) : a < 0 := by positivity
+example {a : ℤ} (ha : a < 0) : a ≤ 0 := by positivity
+example {a : ℤ} (ha : a < 0) : a ≠ 0 := by positivity
+example {a : ℤ} (ha : a ≤ 0) : a ≤ 0 := by positivity
+example {a : ℤ} (ha : 0 > a) : a < 0 := by positivity
+example {a : ℤ} (ha : a < -2) : a < 0 := by positivity
+example {a : ℤ} (ha : a ≤ -2) : a < 0 := by positivity
+example {a : ℤ} (ha : a = -2) : a < 0 := by positivity
+example {a : ℤ} (ha : a ≤ 0) (ha' : a ≠ 0) : a < 0 := by positivity
+
+/- ### Negation -/
+
+example {a : ℤ} (ha : 0 < a) : -a < 0 := by positivity
+example {a : ℤ} (ha : 0 ≤ a) : -a ≤ 0 := by positivity
+example {a : ℤ} (ha : a < 0) : 0 < -a := by positivity
+example {a : ℤ} (ha : a ≤ 0) : 0 ≤ -a := by positivity
+example {a : ℤ} (ha : a ≠ 0) : -a ≠ 0 := by positivity
+example {a : ℤ} (ha : 0 < a) : 0 < -(-a) := by positivity
+example {a : ℤ} : -(a ^ 2) ≤ 0 := by positivity
+example {a : ℝ} (ha : a ≠ 0) : -(a ^ 2) < 0 := by positivity
+example {a : ℂ} (ha : a ≠ 0) : -a ≠ 0 := by positivity
+
+/- ### Addition and subtraction -/
+
+example {a b : ℤ} (ha : a < 0) (hb : b < 0) : a + b < 0 := by positivity
+example {a b : ℤ} (ha : a < 0) (hb : b ≤ 0) : a + b < 0 := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : b < 0) : a + b < 0 := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : b ≤ 0) : a + b ≤ 0 := by positivity
+example {a b : ℤ} (ha : a < 0) (hb : b < 0) : a + b ≠ 0 := by positivity
+example {a b : ℤ} (ha : 0 < a) : -a - b ^ 2 < 0 := by positivity
+example {a b : ℤ} (ha : 0 < a) (hb : b ≤ 0) : 0 < a - b := by positivity
+example {a b : ℤ} (ha : 0 ≤ a) (hb : b < 0) : 0 < a - b := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : 0 ≤ b) : a - b ≤ 0 := by positivity
+example {a b : ℤ} (hab : a < b) : a - b < 0 := by positivity
+example {a b : ℤ} (hab : a ≤ b) : a - b ≤ 0 := by positivity
+
+/- ### Multiplication and division -/
+
+example {a b : ℤ} (ha : a < 0) (hb : b < 0) : 0 < a * b := by positivity
+example {a b : ℤ} (ha : 0 < a) (hb : b < 0) : a * b < 0 := by positivity
+example {a b : ℤ} (ha : a < 0) (hb : 0 < b) : a * b < 0 := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a * b := by positivity
+example {a b : ℤ} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : 0 ≤ b) : a * b ≤ 0 := by positivity
+example {a b : ℤ} (ha : a < 0) (hb : b ≠ 0) : a * b ≠ 0 := by positivity
+example {a b : ℝ} (ha : a < 0) (hb : b < 0) : 0 < a / b := by positivity
+example {a b : ℝ} (ha : 0 < a) (hb : b < 0) : a / b < 0 := by positivity
+example {a b : ℝ} (ha : a < 0) (hb : 0 < b) : a / b < 0 := by positivity
+example {a b : ℝ} (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a / b := by positivity
+example {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ 0) : a / b ≤ 0 := by positivity
+example {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) : a / b ≤ 0 := by positivity
+example {a : ℝ} (ha : a < 0) : a⁻¹ < 0 := by positivity
+example {a : ℝ} (ha : a ≤ 0) : a⁻¹ ≤ 0 := by positivity
+example {a : ℝ} (ha : 0 < a) : -a / (2 * Real.pi) < 0 := by positivity
+example {a : ℝ} (ha : 0 < a) : -Real.pi * a < 0 := by positivity
+
+/- ### Powers -/
+
+example {a : ℤ} (ha : a < 0) : a ^ 3 < 0 := by positivity
+example {a : ℤ} (ha : a ≤ 0) : a ^ 3 ≤ 0 := by positivity
+example {a : ℤ} (ha : a < 0) : 0 < a ^ 2 := by positivity
+example {a : ℤ} (ha : a < 0) (n : ℕ) : a ^ n ≠ 0 := by positivity
+example {a : ℝ} (ha : a < 0) (n : ℤ) : a ^ n ≠ 0 := by positivity
+
+/- ### Other operations -/
+
+example {a b : ℤ} (ha : a < 0) : min a b < 0 := by positivity
+example {a b : ℤ} (hb : b ≤ 0) : min a b ≤ 0 := by positivity
+example {a b : ℤ} (ha : a < 0) (hb : b < 0) : max a b < 0 := by positivity
+example {a b : ℤ} (ha : a ≤ 0) (hb : b < 0) : max a b ≤ 0 := by positivity
+example {p : Prop} [Decidable p] {a b : ℤ} (ha : a < 0) (hb : b < 0) : ite p a b < 0 := by
+  positivity
+example {a : ℤ} (ha : a < 0) : 0 < |a| := by positivity
+example {a : ℤ} (ha : a < 0) : 0 < a.natAbs := by positivity
+example {a : ℤ} (ha : a < 0) : (a : ℝ) < 0 := by positivity
+example {a : ℤ} (ha : a ≤ 0) : (a : ℝ) ≤ 0 := by positivity
+example {a : ℚ} (ha : a < 0) : (a : ℝ) < 0 := by positivity
+example {a : ℚ} (ha : a < 0) : a.num < 0 := by positivity
+example {a : ℝ} (ha : a < 0) : Real.arctan a < 0 := by positivity
+
+/- ### Error messages -/
+
+/-- error: failed to prove strict negativity, but it would be possible to prove nonpositivity if
+desired -/
+#guard_msgs in
+example {a : ℤ} (ha : a ≤ 0) : a < 0 := by positivity
+
+/-- error: failed to prove strict negativity, but it would be possible to prove strict positivity
+if desired -/
+#guard_msgs in
+example {a : ℤ} (ha : 0 < a) : a < 0 := by positivity
+
+/-- error: failed to prove negativity/nonpositivity/nonzeroness -/
+#guard_msgs in
+example {a : ℤ} : a < 0 := by positivity
+
+end Negative
+
+
+/- ## `1 ≤ x` in types where it is equivalent to `0 < x` -/
+
+example {n : ℕ} (hn : n ≠ 0) : 1 ≤ n := by positivity
+example {n m : ℕ} (hn : n ≠ 0) : 1 ≤ n * (m + 1) := by positivity
+example {n m : ℕ} : 1 ≤ n ! * 2 ^ m := by positivity
+example {n m : ℤ} (hn : n ≠ 0) : 1 ≤ n ^ 2 + m ^ 2 := by positivity
+example {n : ℤ} (hn : n < 0) : 1 ≤ -n := by positivity
+example {n : ℕ∞} (hn : n ≠ 0) : 1 ≤ n := by positivity
+
+/-- error: failed to prove strict positivity, but it would be possible to prove nonnegativity if
+desired -/
+#guard_msgs in
+example {n : ℕ} : 1 ≤ n := by positivity
+
+/-- error: not a positivity goal: `1 ≤ x` is not known to be equivalent to `0 < x` -/
+#guard_msgs in
+example {x : ℚ} (hx : 1 ≤ x) : 1 ≤ x := by positivity
+
+/- ## Nonnegativity from `IsBotZeroClass` -/
+
+example (c : Cardinal) : 0 ≤ c := by positivity
+example (o : Ordinal) : 0 ≤ o := by positivity
+example (x : WithZero (Multiplicative ℤ)) : 0 ≤ x := by positivity
+
+/- ## Truncated subtraction -/
+
+example {a b : ℕ} (h : a < b) : 0 < b - a := by positivity
+example {a b : ℕ} (h : a < b) : b - a ≠ 0 := by positivity
+example {a b : ℕ} (h : b > a) : 1 ≤ b - a := by positivity
+example {a b : ℝ≥0} (h : a < b) : 0 < b - a := by positivity
+example {a b c : ℕ} (h : a < b) (hc : 0 < c) : 0 < (b - a) * c := by positivity
+
 example {a b : ℚ} (ha : a ≤ b) : 0 ≤ b - a := by positivity
 example {a b : ℚ} (ha : a ≠ b) : 0 ≠ b - a := by positivity
 example {a b : ℚ} (ha : a ≠ b) : 0 ≠ a - b := by positivity
@@ -319,7 +463,7 @@ example : 0 ≤ a * b := by positivity
 example (ha : a ≠ 0) : 0 < 2 * a := by positivity
 example (ha : a ≠ 0) : 0 < a * 37 := by positivity
 example (ha : a ≠ 0) (hb : b ≠ 0) : 0 < a * b := by positivity
-example (ha : a ≠ 0) : 0 ≤ a * b := by positivity
+example (_ha : a ≠ 0) : 0 ≤ a * b := by positivity
 
 example : 0 ≤ a.toReal := by positivity
 example {a' : ℝ≥0} : 0 ≤ ENNReal.ofNNReal a' := by positivity
@@ -401,7 +545,7 @@ example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 2 + a := by positivity
 example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 3 + a := by positivity
 example {a : ℤ} (ha : 3 < a) : 0 < a ^ 2 + a := by positivity
 
-example {a b : ℤ} (ha : 3 < a) (hb : b ≥ 4) : 0 ≤ 3 * a ^ 2 * b + b * 7 + 14 := by positivity
+example {a b : ℤ} (_ha : 3 < a) (hb : b ≥ 4) : 0 ≤ 3 * a ^ 2 * b + b * 7 + 14 := by positivity
 
 example {a b : ℤ} (ha : 3 < a) (hb : b ≥ 4) : 0 < 3 * a ^ 2 * b + b * 7 + 14 := by positivity
 

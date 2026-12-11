@@ -163,7 +163,7 @@ theorem angle_eq_zero_of_angle_eq_pi_left {p₁ p₂ p₃ : P} (h : ∠ p₁ p�
   unfold angle
   rw [angle_eq_zero_iff]
   rw [← neg_vsub_eq_vsub_rev, neg_ne_zero] at hp₁p₂
-  use hp₁p₂, -r + 1, add_pos (neg_pos_of_neg hr) zero_lt_one
+  use hp₁p₂, -r + 1, by positivity
   rw [add_smul, ← neg_vsub_eq_vsub_rev p₁ p₂, smul_neg]
   simp [← hpr]
 
@@ -278,7 +278,7 @@ theorem _root_.Sbtw.angle₁₂₃_eq_pi {p₁ p₂ p₃ : P} (h : Sbtw ℝ p₁
     simp at hp₂p₃
   replace hr0 := hr0.lt_of_ne hr0'.symm
   replace hr1 := hr1.lt_of_ne hr1'
-  refine ⟨div_neg_of_neg_of_pos (Left.neg_neg_iff.2 (sub_pos.2 hr1)) hr0, ?_⟩
+  refine ⟨by positivity, ?_⟩
   rw [← hp₂, AffineMap.lineMap_apply, vsub_vadd_eq_vsub_sub, vsub_vadd_eq_vsub_sub, vsub_self,
     zero_sub, smul_neg, smul_smul, div_mul_cancel₀ _ hr0', neg_smul, neg_neg, sub_eq_iff_eq_add, ←
     add_smul, sub_add_cancel, one_smul]

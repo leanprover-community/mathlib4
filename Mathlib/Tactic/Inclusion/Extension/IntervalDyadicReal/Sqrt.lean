@@ -62,7 +62,7 @@ theorem lowerSqrt_le {lb : Dyadic} {prec : ℕ} {x : ℝ} (hx : Dyadic.toReal lb
     simpa [mul_pow, ← pow_mul, field] using h
   · have : (lb <<< (2 * prec)).toRat < 0 := by
       rw [toRat_shiftLeft_nat]
-      exact mul_neg_of_neg_of_pos hlb (by positivity)
+      positivity
     simp [lowerSqrt, Nat.floor_eq_zero.mpr <| zero_lt_one.trans' this, Dyadic.toReal]
 
 theorem le_upperSqrt {ub : Dyadic} {prec : ℕ} {x : ℝ} (hx : x ≤ Dyadic.toReal ub) :
