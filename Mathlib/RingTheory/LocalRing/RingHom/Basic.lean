@@ -34,6 +34,12 @@ theorem isLocalHom_ringHomOfClass {F : Type*} [FunLike F R S]
     [RingHomClass F R S] (f : F) [IsLocalHom f] : IsLocalHom (RingHom.ofClass f) :=
   ⟨IsLocalHom.map_nonunit (f := f)⟩
 
+-- see note [lower instance priority]
+@[instance 100]
+theorem AlgHom.isLocalHom_toRingHom {R : Type*} [CommSemiring R] [Algebra R S] [Algebra R T]
+    (f : S →ₐ[R] T) [IsLocalHom f] : IsLocalHom f.toRingHom :=
+  ⟨IsLocalHom.map_nonunit (f := f)⟩
+
 @[deprecated (since := "2026-12-09")] alias isLocalHom_toRingHom := isLocalHom_ringHomOfClass
 
 @[instance]

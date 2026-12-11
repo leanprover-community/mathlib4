@@ -148,7 +148,7 @@ theorem surjective_pullbackSnd_of_surjective (f : A →ₐ[R] C) (g : B →ₐ[R
 
 theorem isLocalRing_pullback [IsLocalRing A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     [IsLocalHom g] : IsLocalRing (f.pullback g) :=
-  RingHom.isLocalRing_pullback f.toRingHom (.ofClass g)
+  RingHom.isLocalRing_pullback f.toRingHom g.toRingHom
 
 end Ring
 
