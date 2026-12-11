@@ -5,8 +5,8 @@ Authors: Emlis
 -/
 module
 
-public import Mathlib.Analysis.Complex.HalfPlane
 public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Complex.HalfPlane
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -361,7 +361,7 @@ theorem mul_deriv_polylogIntegral_add_one (hs : 0 < s.re) (hz : z ∉ Ici 1 ×�
       mul_deriv_polylogIntegral_add_one_aux hs hz
     _ = ∫ t : ℝ in Ioi 0, polylogKernel z t * (s * t ^ (s - 1)) :=
       setIntegral_congr_fun measurableSet_Ioi fun t ht =>
-        congrArg _ <| deriv_ofReal_cpow_const ht.ne' hs₀
+        congrArg _ <| deriv_ofReal_cpow_const s ht.ne'
     _ = ∫ t : ℝ in Ioi 0, s * (t ^ (s - 1) * polylogKernel z t) := by ac_rfl
     _ = s * ∫ t : ℝ in Ioi 0, t ^ (s - 1) * polylogKernel z t := by
       rw [← integral_const_mul]
@@ -415,8 +415,7 @@ private theorem polylog_of_notMem (hz : z ∉ Ici 1 ×ℂ {0}) : polylog s z = p
 private theorem deriv_polylog_of_notMem (hz : z ∉ Ici 1 ×ℂ {0}) :
     deriv (Li_ s) z = deriv (polylogAux2 s) z := by
   apply EventuallyEq.deriv_eq
-  filter_upwards [isClosed_Ici_one_reProdIm.compl_mem_nhds hz]
-    with z hz using polylog_of_notMem hz
+  filter_upwards [isClosed_Ici_one_reProdIm.compl_mem_nhds hz] with z hz using polylog_of_notMem hz
 
 theorem mul_deriv_polylog_add_one (hz : z ∉ Ici 1 ×ℂ {0}) :
     z * deriv (Li_ (s + 1)) z = Li_ s z := by
