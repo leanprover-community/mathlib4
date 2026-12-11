@@ -102,11 +102,7 @@ theorem condProb_of_not_sigmaFinite (hm : mΩ ≤ mΩ₀) (hσ_not : ¬SigmaFini
 
 theorem condProb_eq_zero_or_sigmaFinite (mΩ : MeasurableSpace Ω) (P : Measure[mΩ₀] Ω) :
     (∀ s, P⸨s | mΩ⸩ = 0) ∨ ∃ hm : mΩ ≤ mΩ₀, SigmaFinite (P.trim hm) := by
-  by_cases hm : mΩ ≤ mΩ₀
-  · by_cases hσ : SigmaFinite (P.trim hm)
-    · exact .inr ⟨hm, hσ⟩
-    · exact .inl (condProb_of_not_sigmaFinite hm hσ)
-  · exact .inl (condProb_of_not_le hm P)
+  grind [condProb_of_not_le, condProb_of_not_sigmaFinite]
 
 theorem condProb_of_measurableSet (hm : mΩ ≤ mΩ₀) (P : Measure[mΩ₀] Ω)
     [hσ : SigmaFinite (P.trim hm)] (hs : MeasurableSet[mΩ] s) : P⸨s | mΩ⸩ = s.indicator 1 := by
