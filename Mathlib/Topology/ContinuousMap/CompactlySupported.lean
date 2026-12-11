@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Order.Support
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactly supported continuous functions
 

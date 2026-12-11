@@ -9,6 +9,9 @@ public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Archive.Kuratowski
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kuratowski's closure-complement theorem is sharp
 

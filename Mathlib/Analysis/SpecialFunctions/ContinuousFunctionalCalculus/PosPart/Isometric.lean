@@ -9,6 +9,9 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continu
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Facts about `CFC.posPart` and `CFC.negPart` involving norms
 
 This file collects various facts about the positive and negative parts of elements of a

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Order.Filter.Ring
 public import Mathlib.Order.Filter.Ultrafilter.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ultraproducts
 

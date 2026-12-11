@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lagrange multipliers
 

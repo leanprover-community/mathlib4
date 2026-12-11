@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Flat.Rank
 
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rank of a finite flat morphism of schemes
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.Order.Category.PartOrd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of finite partial orders
 

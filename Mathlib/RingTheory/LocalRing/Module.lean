@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Support
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite modules over local rings
 

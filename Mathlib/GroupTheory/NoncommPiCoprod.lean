@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.GCD.BigOperators
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Order.SupIndep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Canonical homomorphism from a finite family of monoids
 

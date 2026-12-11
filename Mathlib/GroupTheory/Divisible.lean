@@ -13,6 +13,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.Tactic.NormNum.Eq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Divisible Group and rootable group
 

@@ -10,6 +10,9 @@ public import Mathlib.ModelTheory.Substructures
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely Generated First-Order Structures
 

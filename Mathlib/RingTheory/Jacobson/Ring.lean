@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Jacobson.Polynomial
 
 import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson Rings
 

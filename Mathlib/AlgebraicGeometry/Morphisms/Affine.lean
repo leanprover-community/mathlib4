@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine morphisms of schemes
 

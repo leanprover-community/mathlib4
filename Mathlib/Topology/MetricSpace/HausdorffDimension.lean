@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 
 import Mathlib.Analysis.Convex.Intrinsic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff dimension
 

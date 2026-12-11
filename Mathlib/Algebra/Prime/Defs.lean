@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Irreducible.Defs
 public import Mathlib.Algebra.GroupWithZero.Divisibility
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prime elements
 

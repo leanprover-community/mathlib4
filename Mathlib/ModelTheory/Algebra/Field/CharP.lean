@@ -10,6 +10,9 @@ public import Mathlib.ModelTheory.Algebra.Ring.FreeCommRing
 
 import Mathlib.Algebra.CharP.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # First-order theory of fields
 

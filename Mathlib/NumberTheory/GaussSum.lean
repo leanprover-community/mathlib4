@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 import Mathlib.Algebra.CharP.CharAndCard
 import Mathlib.NumberTheory.MulChar.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gauss sums
 

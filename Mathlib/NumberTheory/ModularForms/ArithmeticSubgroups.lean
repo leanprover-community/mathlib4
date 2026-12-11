@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Arithmetic subgroups of `GL(2, ℝ)`
 

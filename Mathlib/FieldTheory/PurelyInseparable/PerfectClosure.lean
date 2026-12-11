@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results about relative perfect closure
 

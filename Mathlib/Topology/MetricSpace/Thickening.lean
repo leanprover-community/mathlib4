@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Thickenings in pseudo-metric spaces
 

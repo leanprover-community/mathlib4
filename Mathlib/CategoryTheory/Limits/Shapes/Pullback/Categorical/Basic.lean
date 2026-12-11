@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.CatCospanTransform
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Categorical pullbacks
 
 This file defines the basic properties of categorical pullbacks.

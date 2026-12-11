@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-Measure-Preserving Functions
 

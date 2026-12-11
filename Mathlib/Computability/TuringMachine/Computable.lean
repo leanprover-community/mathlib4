@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Computability.Encoding
 public import Mathlib.Computability.TuringMachine.StackTuringMachine
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computable functions
 

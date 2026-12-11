@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.Subgroup.MulOpposite
 public import Mathlib.Algebra.Quotient
 public import Mathlib.GroupTheory.GroupAction.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cosets
 

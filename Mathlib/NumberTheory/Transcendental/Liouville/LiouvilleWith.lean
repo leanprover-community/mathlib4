@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
 
 import Mathlib.Topology.Instances.Irrational
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Liouville numbers with a given exponent
 
