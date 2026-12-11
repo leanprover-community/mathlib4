@@ -196,30 +196,30 @@ example [CommSemiring R] [Nontrivial R] :
 /-- `AddMonoidAlgebra.algebra` is consistent with `Semiring.toNatAlgebra`. -/
 example [Semiring R] [AddMonoid M] :
     (AddMonoidAlgebra.algebra : Algebra ℕ R[M]) = Semiring.toNatAlgebra := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- `AddMonoidAlgebra.algebra` is consistent with `Ring.toIntAlgebra`. -/
 example [Ring R] [AddMonoid M] :
     (AddMonoidAlgebra.algebra : Algebra ℤ R[M]) = Ring.toIntAlgebra _ := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- `MvPolynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Semiring.toNatAlgebra`. -/
 example (σ : Type*) :
     (AddMonoidAlgebra.algebra : Algebra ℕ (MvPolynomial σ ℕ)) = Semiring.toNatAlgebra := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- `MvPolynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Ring.toIntAlgebra`. -/
 example (σ : Type*) :
     (AddMonoidAlgebra.algebra : Algebra ℤ (MvPolynomial σ ℤ)) = Ring.toIntAlgebra _ := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- `Polynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Semiring.toNatAlgebra`. -/
 example : (AddMonoidAlgebra.algebra : Algebra ℕ ℕ[X]) = Semiring.toNatAlgebra := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- `Polynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Ring.toIntAlgebra`. -/
 example : (AddMonoidAlgebra.algebra : Algebra ℤ ℤ[X]) = Ring.toIntAlgebra _ := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 end Polynomial
 
