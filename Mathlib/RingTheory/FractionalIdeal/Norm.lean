@@ -66,8 +66,7 @@ theorem absNorm_eq_div_of_mul_eq {I : FractionalIdeal R⁰ K} {I₀ J₀ : Ideal
 
 theorem absNorm_eq_num_div_den (I : FractionalIdeal R⁰ K) :
     absNorm I = Ideal.absNorm I.num / Ideal.absNorm (Ideal.span {(I.den : R)}) :=
-  absNorm_eq_div_of_mul_eq (by simp)
-    (by rw [coeIdeal_span_singleton]; exact den_mul_self_eq_num' R⁰ K I)
+  absNorm_eq_div_of_mul_eq (by simp) (by simp [den_mul_self_eq_num' R⁰ K I])
 
 theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
   rw [absNorm_eq_num_div_den]
