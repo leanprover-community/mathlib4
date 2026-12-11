@@ -44,7 +44,7 @@ open Real
 noncomputable section
 
 -- Register `UnitAddCircle` as the additive version of `Circle`, see the implementation notes.
-attribute [to_additive existing] Circle Circle.instCommGroup Circle.instTopologicalSpace
+attribute [to_additive existing] Circle Circle.instCommGroup instTopologicalSpaceCircle
   Circle.instIsTopologicalGroup
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]

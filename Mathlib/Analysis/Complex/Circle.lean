@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Field.UnitBall
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The circle
 
@@ -25,7 +22,6 @@ We furthermore define `Circle.exp` to be the natural map `fun t ↦ exp (t * I)`
 `Circle`, and show that this map is a group homomorphism.
 
 We define two additive characters onto the circle:
-
 * `Real.fourierChar`: The character `fun x ↦ exp ((2 * π * x) * I)` (for which we introduce the
   notation `𝐞` in the scope `FourierTransform`). This uses the analyst convention that there is a
   `2 * π` in the exponent.
@@ -44,6 +40,7 @@ is the kernel of the homomorphism `Complex.normSq` from `ℂ` to `ℝ`.
 
 @[expose] public section
 
+
 noncomputable section
 
 open Complex Function Metric
@@ -53,14 +50,12 @@ open scoped ComplexConjugate
 /-- The unit circle in `ℂ`. -/
 @[wikidata Q203425]
 def Circle : Type := Submonoid.unitSphere ℂ
+deriving TopologicalSpace
 
 namespace Circle
 variable {x y : Circle}
 
 instance instCoeOut : CoeOut Circle ℂ := subtypeCoe
-
-instance instTopologicalSpace : TopologicalSpace Circle :=
-  inferInstanceAs <| TopologicalSpace (sphere _ _)
 
 instance instCommGroup : CommGroup Circle := inferInstanceAs <| CommGroup (sphere _ _)
 instance : HasDistribNeg Circle := inferInstanceAs <| HasDistribNeg (sphere _ _)

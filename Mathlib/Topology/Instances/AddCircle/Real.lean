@@ -59,7 +59,7 @@ abbrev UnitAddCircle.instAddCommGroup : AddCommGroup UnitAddCircle := inferInsta
 
 /-- The topology on `UnitAddCircle`, named so that it can be registered as the additive version of
 `Circle.instTopologicalSpace`. -/
-abbrev UnitAddCircle.instTopologicalSpace : TopologicalSpace UnitAddCircle := inferInstance
+abbrev instTopologicalSpaceUnitAddCircle : TopologicalSpace UnitAddCircle := inferInstance
 
 theorem UnitAddCircle.instIsTopologicalAddGroup :
     IsTopologicalAddGroup UnitAddCircle := inferInstance
