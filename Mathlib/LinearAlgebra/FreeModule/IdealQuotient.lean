@@ -7,11 +7,14 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Ideals in free modules over PIDs
 
 ## Main results
 
-- `Ideal.quotientEquivPiSpan`: `S ⧸ I`, if `S` is finite free as a module over a PID `R`,
+* `Ideal.quotientEquivPiSpan`: `S ⧸ I`, if `S` is finite free as a module over a PID `R`,
   can be written as a product of quotients of `R` by principal ideals.
 -/
 
@@ -21,7 +24,6 @@ open Module
 open scoped DirectSum
 
 namespace Ideal
-
 
 variable {ι R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable [IsDomain R] [IsPrincipalIdealRing R] [IsDomain S] [Finite ι]

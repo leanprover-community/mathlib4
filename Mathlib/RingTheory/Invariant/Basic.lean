@@ -62,14 +62,10 @@ section Quotient
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subring B H) where
-  __ := (inferInstance : MulAction (G ⧸ H) (MulAction.fixedPoints H B))
-  smul_zero := Quotient.ind fun _ ↦ Subtype.ext (smul_zero _)
-  smul_add := Quotient.ind fun _ _ _ ↦ Subtype.ext (smul_add _ _ _)
-  smul_one := Quotient.ind fun _ ↦ Subtype.ext (smul_one _)
-  smul_mul := Quotient.ind fun _ _ _ ↦ Subtype.ext (MulSemiringAction.smul_mul _ _ _)
+  __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
+  __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
 
 instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subring B H) where
   __ := (inferInstance : MulAction G (MulAction.fixedPoints H B))

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Division
 public import Mathlib.Algebra.Polynomial.EraseLead
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction on polynomials
 
@@ -15,7 +18,6 @@ This file contains lemmas dealing with different flavours of induction on polyno
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

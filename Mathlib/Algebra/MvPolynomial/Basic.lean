@@ -33,13 +33,13 @@ corresponding to the terms in `σ`, and coefficients in `R`.
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
 ### Definitions
 
@@ -630,9 +630,6 @@ theorem coeff_X_pow [DecidableEq σ] (i : σ) (m) (k : ℕ) :
 theorem coeff_X [DecidableEq σ] (i : σ) (m) :
     (X i : MvPolynomial σ R).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
   rw [← coeff_X_pow, pow_one]
-
-@[deprecated (since := "2026-05-25")]
-alias coeff_X' := coeff_X
 
 @[simp]
 theorem coeff_X_same (i : σ) :

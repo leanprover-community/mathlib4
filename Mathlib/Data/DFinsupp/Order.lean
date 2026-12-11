@@ -11,6 +11,9 @@ public import Mathlib.Data.DFinsupp.Module
 
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise order on finitely supported dependent functions
 
@@ -31,7 +34,6 @@ variable {ι : Type*} {α : ι → Type*}
 namespace DFinsupp
 
 /-! ### Order structures -/
-
 
 section Zero
 variable [∀ i, Zero (α i)]
@@ -103,7 +105,7 @@ instance [∀ i, SemilatticeInf (α i)] : SemilatticeInf (Π₀ i, α i) :=
 lemma coe_inf [∀ i, SemilatticeInf (α i)] (f g : Π₀ i, α i) : f ⊓ g = ⇑f ⊓ g := rfl
 
 theorem inf_apply [∀ i, SemilatticeInf (α i)] (f g : Π₀ i, α i) (i : ι) : (f ⊓ g) i = f i ⊓ g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 instance [∀ i, SemilatticeSup (α i)] : SemilatticeSup (Π₀ i, α i) :=
   { (inferInstance : PartialOrder (DFinsupp α)) with
@@ -116,7 +118,7 @@ instance [∀ i, SemilatticeSup (α i)] : SemilatticeSup (Π₀ i, α i) :=
 lemma coe_sup [∀ i, SemilatticeSup (α i)] (f g : Π₀ i, α i) : f ⊔ g = ⇑f ⊔ g := rfl
 
 theorem sup_apply [∀ i, SemilatticeSup (α i)] (f g : Π₀ i, α i) (i : ι) : (f ⊔ g) i = f i ⊔ g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 section Lattice
 variable [∀ i, Lattice (α i)] (f g : Π₀ i, α i)
@@ -198,13 +200,7 @@ instance [∀ i, IsBotZeroClass (α i)] : OrderBot (Π₀ i, α i) where
 instance [∀ i, IsBotZeroClass (α i)] : IsBotZeroClass (Π₀ i, α i) where
   isBot_zero := isBot_bot
 
-variable {α}
-
-@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-05-07")]
-protected theorem bot_eq_zero [∀ i, IsBotZeroClass (α i)] : (⊥ : Π₀ i, α i) = 0 :=
-  rfl
-
-variable [∀ i, CanonicallyOrderedAdd (α i)]
+variable {α} [∀ i, CanonicallyOrderedAdd (α i)]
 
 @[simp]
 theorem add_eq_zero_iff (f g : Π₀ i, α i) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
@@ -253,7 +249,7 @@ instance tsub : Sub (Π₀ i, α i) :=
 variable {α}
 
 theorem tsub_apply (f g : Π₀ i, α i) (i : ι) : (f - g) i = f i - g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 @[simp, norm_cast]
 theorem coe_tsub (f g : Π₀ i, α i) : ⇑(f - g) = f - g := by

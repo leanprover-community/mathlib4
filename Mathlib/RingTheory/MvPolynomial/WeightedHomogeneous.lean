@@ -9,6 +9,9 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weighted homogeneous polynomials
 
@@ -24,25 +27,19 @@ occurring in `φ` have the same weighted degree `m`.
 
 * `weightedTotalDegree' w φ` : the weighted total degree of a multivariate polynomial with respect
   to the weights `w`, taking values in `WithBot M`.
-
 * `weightedTotalDegree w φ` : When `M` has a `⊥` element, we can define the weighted total degree
   of a multivariate polynomial as a function taking values in `M`.
-
 * `IsWeightedHomogeneous w φ m`: a predicate that asserts that `φ` is weighted homogeneous
   of weighted degree `m` with respect to the weights `w`.
-
 * `weightedHomogeneousSubmodule R w m`: the submodule of homogeneous polynomials
   of weighted degree `m`.
-
 * `weightedHomogeneousComponent w m`: the additive morphism that projects polynomials
   onto their summand that is weighted homogeneous of degree `n` with respect to `w`.
-
 * `sum_weightedHomogeneousComponent`: every polynomial is the sum of its weighted homogeneous
   components.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -59,7 +56,6 @@ section AddCommMonoid
 variable [AddCommMonoid M]
 
 /-! ### `weight` -/
-
 
 section SemilatticeSup
 
@@ -132,7 +128,7 @@ def weightedHomogeneousSubmodule (w : σ → M) (m : M) : Submodule R (MvPolynom
     exact ha (right_ne_zero_of_mul hc)
   zero_mem' _ hd := False.elim (hd <| by simp)
   add_mem' {a} {b} ha hb c hc := by
-    rw [coeff_add, Finsupp.add_apply] at hc
+    rw [coeff_add, add_apply] at hc
     obtain h | h : a.coeff c ≠ 0 ∨ b.coeff c ≠ 0 := by
       contrapose! hc
       simp only [hc, add_zero]
@@ -575,7 +571,7 @@ theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDi
     simp only [weight, LinearMap.toAddMonoidHom_coe, Finsupp.linearCombination_apply, Finsupp.sum,
       sum_eq_zero_iff, Finsupp.mem_support_iff, Ne, smul_eq_zero, not_forall, not_or,
       and_self_left, exists_prop]
-    simp only [DFunLike.ext_iff, Finsupp.coe_zero, Pi.zero_apply, not_forall] at hd
+    simp only [DFunLike.ext_iff, zero_apply, not_forall] at hd
     obtain ⟨i, hi⟩ := hd
     exact ⟨i, hi, hw i⟩
 
@@ -688,7 +684,6 @@ def weightedDecomposition [DecidableEq M] :
     intro m
     rw [← Subtype.coe_inj, decompose'_apply]
     exact weightedHomogeneousComponent_directSum R w x m
-
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Given a weight, `MvPolynomial` as a graded algebra -/

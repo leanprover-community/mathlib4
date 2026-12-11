@@ -6,7 +6,11 @@ Authors: Bryan Wang
 module
 
 public import Mathlib.Algebra.Group.Action.End
+<<<<<<< HEAD
 public import Mathlib.GroupTheory.GroupAction.Quotient
+=======
+public import Mathlib.Algebra.Ring.Action.Submonoid
+>>>>>>> master
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
@@ -14,19 +18,20 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# MulAction and MulDistribMulAction of quotient group on fixed points
+# MulAction, DistribMulAction and MulDistribMulAction of quotient group on fixed points
 
-Given a `MulAction`/`MulDistribMulAction` of a group `G` on `A` and a normal subgroup `H` of `G`,
-there is a `MulAction`/`MulDistribMulAction` of the quotient group `G ⧸ H` on `fixedPoints H A`.
+Given a `MulAction`/`DistribMulAction`/`MulDistribMulAction` of a group `G` on `A` and a normal
+subgroup `H` of `G`, there is a `MulAction`/`DistribMulAction`/`MulDistribMulAction` of the
+quotient group `G ⧸ H` on `fixedPoints H A`.
 -/
 
 public section
 
+variable {G A : Type*} [Group G] {H : Subgroup G} [H.Normal]
+
 namespace MulAction
 
-variable {G : Type*} [Group G] {A : Type*} [MulAction G A]
-
-variable {H : Subgroup G} [H.Normal]
+variable [MulAction G A]
 
 instance : MulAction (G ⧸ H) (fixedPoints H A) :=
   ofEndHom <|
@@ -48,13 +53,26 @@ instance : IsScalarTower G (G ⧸ H) (fixedPoints H A) where
 
 end MulAction
 
+namespace DistribMulAction
+
+variable [AddMonoid A] [DistribMulAction G A]
+
+instance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H A) where
+  __ := (inferInstance : MulAction (G ⧸ H) (MulAction.fixedPoints H A))
+  smul_zero g := g.induction_on fun g ↦ Subtype.ext (smul_zero g)
+  smul_add g a b := g.induction_on fun g ↦ Subtype.ext (smul_add g a.val b.val)
+
+instance {α : Type*} [AddGroup α] [DistribMulAction G α] :
+    DistribMulAction (G ⧸ H) (FixedPoints.addSubgroup H α) :=
+  inferInstanceAs <| DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H α)
+
+end DistribMulAction
+
 namespace MulDistribMulAction
 
 open MulAction
 
-variable {G : Type*} [Group G] {A : Type*} [Monoid A] [MulDistribMulAction G A]
-
-variable {H : Subgroup G} [H.Normal]
+variable [Monoid A] [MulDistribMulAction G A]
 
 instance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H A) where
   __ := (inferInstance : MulAction (G ⧸ H) (fixedPoints H A))

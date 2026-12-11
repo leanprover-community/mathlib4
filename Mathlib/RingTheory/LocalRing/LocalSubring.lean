@@ -9,13 +9,16 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local subrings of fields
 
 ## Main results
 
-- `LocalSubring` : The class of local subrings of a commutative ring.
-- `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
+* `LocalSubring` : The class of local subrings of a commutative ring.
+* `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
 -/
 
 @[expose] public section
@@ -46,6 +49,10 @@ attribute [instance] isLocalRing
 
 lemma toSubring_injective : Function.Injective (toSubring (R := R)) := by
   rintro ⟨a, b⟩ ⟨c, d⟩ rfl; rfl
+
+@[simp]
+lemma toSubring_inj {S T : LocalSubring R} : S.toSubring = T.toSubring ↔ S = T :=
+  toSubring_injective.eq_iff
 
 /-- Copy of a local subring with a new `carrier` equal to the old one.
 Useful to fix definitional equalities. -/

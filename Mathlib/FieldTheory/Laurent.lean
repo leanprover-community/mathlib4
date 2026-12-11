@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Laurent expansions of rational functions
 
@@ -23,7 +26,6 @@ An auxiliary definition is provided first to make the construction of the `AlgHo
 -/
 
 @[expose] public section
-
 
 universe u
 

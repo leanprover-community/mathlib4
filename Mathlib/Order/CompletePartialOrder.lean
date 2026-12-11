@@ -5,9 +5,12 @@ Authors: Christopher Hoskin
 -/
 module
 
-public import Mathlib.Order.CompleteLattice.Defs
+public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 public import Mathlib.Order.OmegaCompletePartialOrder
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Complete Partial Orders
@@ -17,17 +20,17 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## Main declarations
 
-- `CompletePartialOrder`: Typeclass for (directly) complete partial orders.
+* `CompletePartialOrder`: Typeclass for (directly) complete partial orders.
 
 ## Main statements
 
-- `CompletePartialOrder.toOmegaCompletePartialOrder`: A complete partial order is an ω-complete
+* `CompletePartialOrder.toOmegaCompletePartialOrder`: A complete partial order is an ω-complete
   partial order.
-- `CompleteLattice.toCompletePartialOrder`: A complete lattice is a complete partial order.
+* `CompleteLattice.toCompletePartialOrder`: A complete lattice is a complete partial order.
 
 ## References
 
-- [B. A. Davey and H. A. Priestley, Introduction to lattices and order][davey_priestley]
+- {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
 
 ## Tags
 
@@ -47,7 +50,8 @@ class CompletePartialOrder (α : Type*) extends PartialOrder α, SupSet α, Orde
   /-- For each directed set `d`, `sSup d` is the least upper bound of `d`. -/
   lubOfDirected : ∀ d, DirectedOn (· ≤ ·) d → IsLUB d (sSup d)
 
-/-- Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
+/--
+Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
 such that for every directed set `d`, `sSup d` is the least upper bound of `d`.
 
 The bottom element is defined as `sSup ∅`.
@@ -64,29 +68,32 @@ def CompletePartialOrder.ofLubOfDirected (α : Type*) [H1 : PartialOrder α] [H2
 variable [CompletePartialOrder α] [Preorder β] {f : ι → α} {d : Set α} {a : α}
 
 protected lemma DirectedOn.isLUB_sSup : DirectedOn (· ≤ ·) d → IsLUB d (sSup d) :=
-CompletePartialOrder.lubOfDirected _
+  CompletePartialOrder.lubOfDirected _
 
 protected lemma DirectedOn.le_sSup (hd : DirectedOn (· ≤ ·) d) (ha : a ∈ d) : a ≤ sSup d :=
-hd.isLUB_sSup.1 ha
+  hd.isLUB_sSup.1 ha
 
 protected lemma DirectedOn.sSup_le (hd : DirectedOn (· ≤ ·) d) (ha : ∀ b ∈ d, b ≤ a) : sSup d ≤ a :=
-hd.isLUB_sSup.2 ha
+  hd.isLUB_sSup.2 ha
 
 protected lemma Directed.le_iSup (hf : Directed (· ≤ ·) f) (i : ι) : f i ≤ ⨆ j, f j :=
-hf.directedOn_range.le_sSup <| Set.mem_range_self _
+  hf.directedOn_range.le_sSup <| Set.mem_range_self _
 
 protected lemma Directed.iSup_le (hf : Directed (· ≤ ·) f) (ha : ∀ i, f i ≤ a) : ⨆ i, f i ≤ a :=
-hf.directedOn_range.sSup_le <| Set.forall_mem_range.2 ha
+  hf.directedOn_range.sSup_le <| Set.forall_mem_range.2 ha
 
 --TODO: We could mimic more `sSup`/`iSup` lemmas
 
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
-lemma CompletePartialOrder.scottContinuous {f : α → β} :
-    ScottContinuous f ↔
+lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
+    UpperScottContinuous f ↔
     ∀ ⦃d : Set α⦄, d.Nonempty → DirectedOn (· ≤ ·) d → IsLUB (f '' d) (f (sSup d)) := by
   refine ⟨fun h d hd₁ hd₂ ↦ h hd₁ hd₂ hd₂.isLUB_sSup, fun h d hne hd a hda ↦ ?_⟩
   rw [hda.unique hd.isLUB_sSup]
   exact h hne hd
+
+@[deprecated (since := "2026-11-08")]
+alias CompletePartialOrder.scottContinuous := CompletePartialOrder.upperScottContinuous_iff
 
 open OmegaCompletePartialOrder
 
@@ -102,6 +109,37 @@ instance (priority := 100) : ConditionallyCompletePartialOrderSup α where
   isLUB_csSup_of_directed _ h_dir _ _ := h_dir.isLUB_sSup
 
 end CompletePartialOrder
+
+namespace ULift
+
+universe u v in
+instance {α : Type v} [CompletePartialOrder α] : CompletePartialOrder (ULift.{u, v} α) where
+  lubOfDirected s hs := by
+    rw [isLUB_ulift, down_sSup]
+    refine DirectedOn.isLUB_sSup fun _ hx _ hy ↦ ?_
+    obtain ⟨z, hz, hxz, hyz⟩ := hs _ hx _ hy
+    exact ⟨z.down, hz, hxz, hyz⟩
+
+end ULift
+
+namespace Prod
+
+instance [CompletePartialOrder α] [CompletePartialOrder β] : CompletePartialOrder (α × β) where
+  lubOfDirected s hs := by
+    rw [isLUB_prod]
+    exact ⟨hs.fst.isLUB_sSup, hs.snd.isLUB_sSup⟩
+
+end Prod
+
+namespace Pi
+
+instance {β : α → Type*} [∀ a, CompletePartialOrder (β a)] : CompletePartialOrder (∀ a, β a) where
+  lubOfDirected s hs := by
+    refine isLUB_pi.2 fun a ↦ ?_
+    rw [sSup_apply, ← sSup_image' (f := Function.eval a)]
+    exact (hs.mono_comp fun _ _ h ↦ h a).isLUB_sSup
+
+end Pi
 
 /-- A complete lattice is a complete partial order. -/
 instance (priority := 100) CompleteLattice.toCompletePartialOrder [CompleteLattice α] :

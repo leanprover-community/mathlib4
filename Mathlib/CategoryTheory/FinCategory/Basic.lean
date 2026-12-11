@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.Data.Fintype.EquivFin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite categories
 
@@ -24,7 +27,6 @@ having to supply instances or delay with non-defeq conflicts between instances.
 -/
 
 public section
-
 
 universe w v u
 

@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Solvable
 
 import Mathlib.GroupTheory.Commutator.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lower Central Series
 
@@ -24,11 +27,11 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     computed in the ambient group `G`. These are the iterated commutators
     `H, ⁅H, H⁆, ⁅⁅H, H⁆, H⁆, …`. The classical lower central series of `G` is the case `H = ⊤`.
 * `IsDescendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-    a "central series" for a group is usually defined to be a *finite* sequence of normal subgroups
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
-    on an infinite sequence of subgroups `H n` of `G`: we say a sequence is a *descending central
-    series* if it starts at `G` and `⁅H n, ⊤⁆ ⊆ H (n + 1)` for all `n`. Note that this series
+    on an infinite sequence of subgroups `H n` of `G`: we say a sequence is a _descending central
+    series_ if it starts at `G` and `⁅H n, ⊤⁆ ⊆ H (n + 1)` for all `n`. Note that this series
     may not terminate at `⊥`, and the `H i` need not be normal.
 -/
 
@@ -77,12 +80,6 @@ theorem top_lowerCentralSeries_one : (⊤ : Subgroup G).lowerCentralSeries 1 = _
 theorem lowerCentralSeries_one_eq_bot_iff :
     lowerCentralSeries (G := G) ⊤ 1 = ⊥ ↔ IsMulCommutative G := by
   rw [top_lowerCentralSeries_one, commutator_eq_bot_iff]
-
-@[deprecated (since := "2026-05-25")]
-alias _root_.AddSubgroup.lowerCentralSeries_one := AddSubgroup.top_lowerCentralSeries_one
-
-@[to_additive existing lowerCentralSeries_one, deprecated (since := "2026-05-25")]
-alias lowerCentralSeries_one := top_lowerCentralSeries_one
 
 @[to_additive]
 theorem mem_lowerCentralSeries_succ_iff (n : ℕ) (q : G) :
@@ -164,20 +161,6 @@ theorem lowerCentralSeries_mono (n : ℕ) :
   induction n with
   | zero => intro H T h; simpa
   | succ d hd => intro H T h; simp only [lowerCentralSeries_succ]; exact commutator_mono (hd h) h
-
-@[to_additive (attr := deprecated "Use `top_subtype_lowerCentralSeries` and \
-  `lowerCentralSeries_mono` instead." (since := "2026-05-27"))]
-theorem lowerCentralSeries_map_subtype_le (n : ℕ) :
-    ((⊤ : Subgroup H).lowerCentralSeries n).map H.subtype ≤ lowerCentralSeries ⊤ n := by
-  rw [top_subtype_lowerCentralSeries]
-  exact lowerCentralSeries_mono n le_top
-
-@[to_additive (attr := deprecated "Use `map_lowerCentralSeries` and \
-  `lowerCentralSeries_mono` instead." (since := "2026-05-28"))]
-theorem lowerCentralSeries.map {G' : Type*} [Group G'] (f : G →* G') (n : ℕ) :
-    ((⊤ : Subgroup G).lowerCentralSeries n).map f ≤ (⊤ : Subgroup G').lowerCentralSeries n := by
-  rw [map_lowerCentralSeries]
-  exact lowerCentralSeries_mono n le_top
 
 @[to_additive]
 theorem lowerCentralSeries_succ_eq_bot {n : ℕ} (h : H.lowerCentralSeries n ≤ center G) :

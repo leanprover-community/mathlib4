@@ -9,12 +9,15 @@ public import Mathlib.Basic.ENNReal.Holder
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real conjugate exponents
 
 This file defines Hölder triple and Hölder conjugate exponents in `ℝ` and `ℝ≥0`. Real numbers `p`,
-`q` and `r` form a *Hölder triple* if `0 < p` and `0 < q` and `p⁻¹ + q⁻¹ = r⁻¹` (which of course
-implies `0 < r`). We say `p` and `q` are *Hölder conjugate* if `p`, `q` and `1` are a Hölder triple.
+`q` and `r` form a _Hölder triple_ if `0 < p` and `0 < q` and `p⁻¹ + q⁻¹ = r⁻¹` (which of course
+implies `0 < r`). We say `p` and `q` are _Hölder conjugate_ if `p`, `q` and `1` are a Hölder triple.
 In this case, `1 < p` and `1 < q`. This property shows up often in analysis, especially when dealing
 with `L^p` spaces.
 
@@ -415,7 +418,6 @@ lemma coe_conjExponent {p : ℝ≥0} (hp : 1 < p) : p.conjExponent = conjExponen
   norm_cast
   field_simp [(tsub_pos_of_lt hp).ne']
   rw [tsub_add_cancel_of_le hp.le]
-
 
 variable {a b p q r : ℝ≥0∞}
 

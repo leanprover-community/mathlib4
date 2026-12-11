@@ -8,11 +8,14 @@ module
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Identically distributed random variables
 
 Two random variables defined on two (possibly different) probability spaces but taking value in
-the same space are *identically distributed* if their distributions (i.e., the image probability
+the same space are _identically distributed_ if their distributions (i.e., the image probability
 measures on the target space) coincide. We define this concept and establish its basic properties
 in this file.
 
@@ -38,7 +41,6 @@ instance:
   are the same.
 * `IdentDistrib.variance_eq`: if `f` and `g` are identically distributed, then their variances
   are the same.
-
 * `IdentDistrib.aestronglyMeasurable_snd`: if `f` and `g` are identically distributed and `f`
   is almost everywhere strongly measurable, then so is `g`.
 * `IdentDistrib.memLp_snd`: if `f` and `g` are identically distributed and `f`
@@ -51,7 +53,6 @@ so on.
 -/
 
 public section
-
 
 open MeasureTheory Filter
 
@@ -218,11 +219,22 @@ theorem eLpNorm_eq [NormedAddCommGroup γ] [BorelSpace γ] (h : IdentDistrib f g
   exact h.comp (Measurable.pow_const (measurable_coe_nnreal_ennreal.comp measurable_nnNorm)
     p.toReal)
 
+theorem inhmgELpNorm_eq [NormedAddCommGroup γ] [BorelSpace γ] (h : IdentDistrib f g μ ν)
+    (p : ℝ≥0∞) : inhmgELpNorm f p μ = inhmgELpNorm g p ν := by
+  rcases ne_or_eq p 0 with hp | rfl
+  · simpa [inhmgELpNorm_eq_iff_eLpNorm_eq hp] using h.eLpNorm_eq p
+  by_cases hf : AEStronglyMeasurable f μ; swap
+  · have hg : ¬ AEStronglyMeasurable g ν := by simpa [h.aestronglyMeasurable_iff] using hf
+    simp [inhmgELpNorm, hf, hg]
+  simp only [inhmgELpNorm_exponent_zero, hf, h.aestronglyMeasurable_iff.1 hf, Function.support]
+  have A : { x | ‖f x‖ₑ ≠ 0 } = (fun x ↦ ‖f x‖ₑ)⁻¹' { x | x ≠ 0 } := by simp
+  have B : { x | ‖g x‖ₑ ≠ 0 } = (fun x ↦ ‖g x‖ₑ)⁻¹' { x | x ≠ 0 } := by simp
+  rw [A, B]
+  exact measure_mem_eq (h.comp measurable_eNorm) (by measurability)
+
 theorem memLp_snd [NormedAddCommGroup γ] [BorelSpace γ] {p : ℝ≥0∞} (h : IdentDistrib f g μ ν)
     (hf : MemLp f p μ) : MemLp g p ν := by
-  rw [memLp_iff]
-  rw [← h.eLpNorm_eq]
-  exact hf
+  rwa [memLp_iff, ← h.inhmgELpNorm_eq]
 
 theorem memLp_iff [NormedAddCommGroup γ] [BorelSpace γ] {p : ℝ≥0∞} (h : IdentDistrib f g μ ν) :
     MemLp f p μ ↔ MemLp g p ν :=
