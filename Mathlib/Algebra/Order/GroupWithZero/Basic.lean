@@ -783,16 +783,6 @@ end MonoidWithZero.LinearOrder
 
 In a group with zero, this implies `a⁻¹ < 0 ↔ a < 0` and `a⁻¹ ≤ 0 ↔ a ≤ 0`,
 see `inv_neg_iff` and `inv_nonpos`.
-The corresponding statements for positive elements follow from `PosMulReflectLT`,
-see `inv_pos` and `inv_nonneg`.
-
-This typeclass has instances in two cases that are not covered by a common typeclass:
-
-* linearly ordered groups with zero satisfying `PosMulMono`, e.g., linearly ordered semifields,
-  see `PosMulMono.toInvLTZeroClass`;
-* partially ordered division semirings such that `a ≤ b` implies `b = a + c` for some `c`,
-  e.g., partially ordered fields such as `ℂ` with its partial order `ComplexOrder`,
-  see `DivisionSemiring.toInvLTZeroClass`.
 -/
 class InvLTZeroClass (α : Type*) [Zero α] [Inv α] [LT α] : Prop where
   /-- The inverse of a negative element is negative. Use `inv_neg_iff` instead. -/
