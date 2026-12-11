@@ -5,9 +5,9 @@ Authors: Jeremy Avigad, Robert Y. Lewis, Yury Kudryashov
 -/
 module
 
+public import Mathlib.Algebra.Group.PPow.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
-public import Mathlib.Algebra.Group.PPow.Defs
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Monotonicity.Attr
 
@@ -70,8 +70,8 @@ theorem pow_lt_one_of_lt {a : M} {n : ℕ} (h : a < 1) (hn : n ≠ 0) : a ^ n < 
 end Left
 
 @[to_additive psmul_nonneg] alias one_le_ppow_of_one_le := Left.one_le_ppow_of_le
-@[to_additive psmul_nonpos] alias ppow_le_one := Left.ppow_le_one_of_le
-@[to_additive psmul_neg] alias ppow_lt_one := Left.ppow_lt_one_of_lt
+@[to_additive] alias ppow_le_one := Left.ppow_le_one_of_le
+@[to_additive] alias ppow_lt_one := Left.ppow_lt_one_of_lt
 @[to_additive nsmul_nonneg] alias one_le_pow_of_one_le := Left.one_le_pow_of_le
 @[to_additive] alias pow_le_one := Left.pow_le_one_of_le
 @[to_additive] alias pow_lt_one := Left.pow_lt_one_of_lt

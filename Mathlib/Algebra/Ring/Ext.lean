@@ -5,11 +5,10 @@ Authors: Raghuram Sundararajan
 -/
 module
 
-public import Mathlib.Algebra.Group.Ext
 public import Mathlib.Algebra.Ring.Defs
-public import Mathlib.Tactic.CongrM
 
 import Mathlib.Algebra.Group.Ext
+import Mathlib.Tactic.TermCongr
 
 /-!
 # Extensionality lemmas for rings and similar structures
@@ -199,8 +198,7 @@ namespace NonUnitalRing
     inst₁ = inst₂ := by
   have : inst₁.toNonUnitalNonAssocRing = inst₂.toNonUnitalNonAssocRing := by
     ext : 1 <;> assumption
-  have : inst₁.toSemigroup = inst₂.toSemigroup := by
-    ext : 1 <;> assumption
+  have : inst₁.toSemigroup = inst₂.toSemigroup := Semigroup.ext h_mul
   have := congr($(this).toPPow)
   -- Split into fields and prove they are equal using the above.
   cases inst₁; cases inst₂

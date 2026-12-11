@@ -42,6 +42,8 @@ This file defines the order of an element of a finite group. For a finite group 
 order of an element
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 assert_not_exists Field
