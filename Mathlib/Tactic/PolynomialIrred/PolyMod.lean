@@ -28,7 +28,7 @@ open Polynomial
 namespace Mathlib.Tactic.PolynomialIrred
 
 /-- The polynomial with coefficients `f` reduced into `[0, p)` is `f` modulo `p`. -/
-theorem map_ofCoeffList_emod_toNat {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
+theorem map_ofCoeffList_toNat_emod {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
     (ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat)).map (Nat.castRingHom (ZMod p)) =
       (ofCoeffList f).map (Int.castRingHom (ZMod p)) := by
   simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp]
@@ -39,7 +39,8 @@ public section
 
 namespace Polynomial
 
-theorem eval_ofCoeffList (l : List ℕ) (b : ℕ) : (ofCoeffList l).eval b = Nat.ofDigits b l := by
+theorem eval_ofCoeffList_eq_ofDigits (l : List ℕ) (b : ℕ) :
+    (ofCoeffList l).eval b = Nat.ofDigits b l := by
   induction l <;> simp_all [ofCoeffList_cons, Nat.ofDigits_cons]
 
 /-- The digits in base `b` of the value at `b` of a polynomial over `ℕ` with coefficients below
@@ -49,7 +50,7 @@ theorem digits_eval {b : ℕ} {p : ℕ[X]} (hp : ∀ i, p.coeff i < b) :
   rcases eq_or_ne p 0 with rfl | h0
   · simp
   have hb : 1 < b := (Nat.one_le_iff_ne_zero.mpr (leadingCoeff_ne_zero.mpr h0)).trans_lt (hp _)
-  conv_lhs => rw [← ofCoeffList_reverse_coeffList p, eval_ofCoeffList]
+  conv_lhs => rw [← ofCoeffList_reverse_coeffList p, eval_ofCoeffList_eq_ofDigits]
   refine Nat.digits_ofDigits b hb _ (fun c hc ↦ ?_) fun _ ↦ by simpa using h0
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hc
   rw [List.getElem_eq_getD 0, ← coeff_ofCoeffList, ofCoeffList_reverse_coeffList]
@@ -82,43 +83,42 @@ where `f` is reduced modulo `p`. It tests that the two sides agree at `b` and th
 
 /-- The class of the polynomial with coefficients `g` modulo `p` and the polynomial with
 coefficients `f`. -/
-noncomputable def adjoinRootMk (p : ℕ) (f : List ℤ) (g : List ℕ) :
+noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
     AdjoinRoot ((ofCoeffList f).map (Int.castRingHom (ZMod p))) :=
   AdjoinRoot.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
 variable {b p : ℕ} {f : List ℤ} {g h q r c u : List ℕ}
 
-theorem adjoinRootMk_one (p : ℕ) (f : List ℤ) : adjoinRootMk p f [1] = 1 := by
-  simp [adjoinRootMk, ofCoeffList_cons]
+theorem polyMod_one : polyMod p f [1] = 1 := by
+  simp [polyMod, ofCoeffList_cons]
 
-theorem adjoinRootMk_X (p : ℕ) (f : List ℤ) : adjoinRootMk p f [0, 1] = AdjoinRoot.root _ := by
-  simp [adjoinRootMk, ofCoeffList_cons]
+theorem polyMod_X : polyMod p f [0, 1] = AdjoinRoot.root _ := by
+  simp [polyMod, ofCoeffList_cons]
 
-theorem adjoinRootMk_mul_of_mulModCheck (hp : p ≠ 0)
+theorem polyMod_mul_polyMod_of_mulModCheck (hp : p ≠ 0)
     (hc : mulModCheck b p f g h q r c = true) :
-    adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r := by
+    polyMod p f g * polyMod p f h = polyMod p f r := by
   simp only [mulModCheck, Bool.and_eq_true] at hc
   have key : ofCoeffList g * ofCoeffList h +
       ofCoeffList q * ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat) =
         ofCoeffList r + C p * ofCoeffList c :=
-    eq_of_eval_eq_of_eval_one_lt (b := b) (by simpa [eval_ofCoeffList] using hc.1.1)
-      (by simpa [eval_ofCoeffList, Nat.ofDigits_one] using hc.1.2)
-      (by simpa [eval_ofCoeffList, Nat.ofDigits_one] using hc.2)
-  simpa [adjoinRootMk, map_ofCoeffList_emod_toNat hp] using
+    eq_of_eval_eq_of_eval_one_lt (b := b) (by simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1)
+      (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2)
+      (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2)
+  simpa [polyMod, map_ofCoeffList_toNat_emod hp] using
     congrArg (fun P ↦ AdjoinRoot.mk ((ofCoeffList f).map (Int.castRingHom (ZMod p)))
       (P.map (Nat.castRingHom (ZMod p)))) key
 
-theorem isUnit_adjoinRootMk_sub_of_mul_eq
-    (hmul : adjoinRootMk p f u * adjoinRootMk p f g = adjoinRootMk p f (1 :: u)) :
-    IsUnit (adjoinRootMk p f g - adjoinRootMk p f [0, 1]) := by
-  refine .of_mul_eq_one_right (adjoinRootMk p f u) ?_
+theorem isUnit_polyMod_sub_X_of_mul_eq
+    (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
+    IsUnit (polyMod p f g - polyMod p f [0, 1]) := by
+  refine .of_mul_eq_one_right (polyMod p f u) ?_
   rw [mul_sub, hmul]
-  simp [adjoinRootMk, ofCoeffList_cons, mul_comm]
+  simp [polyMod, ofCoeffList_cons, mul_comm]
 
-theorem adjoinRootMk_eq_of_mul_one_eq
-    (h : adjoinRootMk p f g * adjoinRootMk p f [1] = adjoinRootMk p f r) :
-    adjoinRootMk p f g = adjoinRootMk p f r := by
-  rwa [adjoinRootMk_one, mul_one] at h
+theorem polyMod_eq_of_mul_one_eq (hmul : polyMod p f g * polyMod p f [1] = polyMod p f r) :
+    polyMod p f g = polyMod p f r := by
+  rwa [polyMod_one, mul_one] at hmul
 
 variable {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
 
@@ -171,10 +171,10 @@ def invMod (f a : List K) : List K := Id.run do
   let mut (r₀, r₁) := (f, a.rdropWhile (· == 0))
   let mut (t₀, t₁) : List K × List K := ([], [1])
   for _ in [0:f.length] do
-    let (q, r) := divMod r₀ r₁
-    if r.isEmpty then break
-    (r₀, r₁) := (r₁, r)
-    (t₀, t₁) := (t₁, coeffAddSmul (-1) (coeffMul q t₁) t₀)
+    let (quot, rem) := divMod r₀ r₁
+    if rem.isEmpty then break
+    (r₀, r₁) := (r₁, rem)
+    (t₀, t₁) := (t₁, coeffAddSmul (-1) (coeffMul quot t₁) t₀)
   return coeffAddSmul (coeffLead r₁)⁻¹ t₁ []
 
 end CommRing
@@ -182,81 +182,81 @@ end CommRing
 /-- A list of coefficients as natural numbers, with a term for it. -/
 structure CoeffListLit where
   /-- The coefficients, with the constant term first. -/
-  vals : List ℕ
-  /-- A term for `vals`. -/
+  coeffs : List ℕ
+  /-- A term for `coeffs`. -/
   lit : Q(List ℕ)
 
 /-- The values of the coefficients `g`, with their literal. -/
-def CoeffListLit.ofCoeffs {p : ℕ} (g : List (ZMod p)) : CoeffListLit :=
+def CoeffListLit.ofZMod {p : ℕ} (g : List (ZMod p)) : CoeffListLit :=
   ⟨g.map ZMod.val, toExpr (g.map ZMod.val)⟩
 
 /-- The coefficients of `g` modulo `p`. -/
-def CoeffListLit.coeffs {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.vals.map Nat.cast
+def CoeffListLit.toZMod {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.coeffs.map Nat.cast
 
 /- The functions below take the modulus twice. Their statements share the term `fQ` for its
-integer coefficients, and their computations use the values `f` of those coefficients modulo `p`.
+integer coefficients, and their computations use the values `fp` of those coefficients modulo `p`.
 Every `mulModCheck` evaluates at `b`. -/
-variable {p : ℕ} (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ)) (hp : Q($p ≠ 0))
+variable {p : ℕ} (b : ℕ) (fp : List (ZMod p)) (fQ : Q(List ℤ)) (hp : Q($p ≠ 0))
 
-/-- Proves `adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r`, where `quot` is the
+/-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `quot` is the
 quotient of `g * h - r` by `f` modulo `p` and the coefficients of `r` are below `p`. -/
 def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
-    Q((adjoinRootMk $p $fQ $(g.lit)) * (adjoinRootMk $p $fQ $(h.lit)) =
-      adjoinRootMk $p $fQ $(r.lit)) :=
-  have negQuot := CoeffListLit.ofCoeffs (quot.map (-·))
-  have c : Q(List ℕ) := toExpr <|
-    (coeffAddSmul 1 (coeffMul g.vals h.vals) (coeffMul negQuot.vals (f.map ZMod.val))).map (· / p)
+    Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
+      polyMod $p $fQ $(r.lit)) :=
+  have negQuot := CoeffListLit.ofZMod (quot.map (-·))
+  have c : Q(List ℕ) := toExpr <| (coeffAddSmul 1 (coeffMul g.coeffs h.coeffs)
+    (coeffMul negQuot.coeffs (fp.map ZMod.val))).map (· / p)
   have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(negQuot.lit) $(r.lit) $c = true) :=
     reflBoolTrue
-  q(adjoinRootMk_mul_of_mulModCheck $hp $hc)
+  q(polyMod_mul_polyMod_of_mulModCheck $hp $hc)
 
 /-- The remainder `r` of `g * h` modulo `f`, with a proof of
-`adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r`. -/
+`polyMod p f g * polyMod p f h = polyMod p f r`. -/
 def proveMul (g h : CoeffListLit) : (r : CoeffListLit) ×
-    Q((adjoinRootMk $p $fQ $(g.lit)) * (adjoinRootMk $p $fQ $(h.lit)) =
-      adjoinRootMk $p $fQ $(r.lit)) :=
-  let (quot, rem) := divMod (coeffMul g.coeffs h.coeffs) f
-  have r := CoeffListLit.ofCoeffs rem
-  ⟨r, certifyMul b f fQ hp g h quot r⟩
+    Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
+      polyMod $p $fQ $(r.lit)) :=
+  let (quot, rem) := divMod (coeffMul g.toZMod h.toZMod) fp
+  have r := CoeffListLit.ofZMod rem
+  ⟨r, certifyMul b fp fQ hp g h quot r⟩
 
 /-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
-`adjoinRootMk p f g ^ e = adjoinRootMk p f r` by repeated squaring. -/
+`polyMod p f g ^ e = polyMod p f r` by repeated squaring. -/
 partial def provePow (g : CoeffListLit) (e : ℕ) :
-    (r : CoeffListLit) × Q((adjoinRootMk $p $fQ $(g.lit)) ^ $e = adjoinRootMk $p $fQ $(r.lit)) :=
+    (r : CoeffListLit) × Q((polyMod $p $fQ $(g.lit)) ^ $e = polyMod $p $fQ $(r.lit)) :=
   match e with
   | 1 => ⟨g, q(pow_one _)⟩
   | e =>
     have e₂ : ℕ := e / 2
     let ⟨y, hy⟩ := provePow g e₂
-    let ⟨z, hz⟩ := proveMul b f fQ hp y y
+    let ⟨z, hz⟩ := proveMul b fp fQ hp y y
     if e % 2 = 0 then
       have he : Q($e = 2 * $e₂) := (q(Eq.refl $e) : Expr)
       ⟨z, q(pow_eq_of_eq_two_mul $he $hy $hz)⟩
     else
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
-      let ⟨w, hw⟩ := proveMul b f fQ hp z g
+      let ⟨w, hw⟩ := proveMul b fp fQ hp z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
 /-- Proves that `g - X` is a unit modulo `p` and `f` (`none` when it is not), from its inverse
 `u` and the product `u * g = 1 + X * u`. -/
 def proveIsUnitSubX? (g : CoeffListLit) :
-    Option Q(IsUnit (adjoinRootMk $p $fQ $(g.lit) - adjoinRootMk $p $fQ [0, 1])) :=
-  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.coeffs
-  have u := CoeffListLit.ofCoeffs (invMod f d)
-  let (quot, rem) := divMod (coeffMul u.coeffs d) f
+    Option Q(IsUnit (polyMod $p $fQ $(g.lit) - polyMod $p $fQ [0, 1])) :=
+  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
+  have u := CoeffListLit.ofZMod (invMod fp d)
+  let (quot, rem) := divMod (coeffMul u.toZMod d) fp
   if rem == [1] then
-    have hmul := certifyMul b f fQ hp u g quot ⟨1 :: u.vals, q(1 :: $(u.lit))⟩
-    some q(isUnit_adjoinRootMk_sub_of_mul_eq $hmul)
+    have hmul := certifyMul b fp fQ hp u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
+    some q(isUnit_polyMod_sub_X_of_mul_eq $hmul)
   else none
 
 /-- Proves that `g` is `X` modulo `p` and `f` (`none` when it is not), from the product
 `g * 1 = X`. -/
 def proveEqX? (g : CoeffListLit) :
-    Option Q(adjoinRootMk $p $fQ $(g.lit) = adjoinRootMk $p $fQ [0, 1]) :=
-  let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.coeffs) f
+    Option Q(polyMod $p $fQ $(g.lit) = polyMod $p $fQ [0, 1]) :=
+  let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.toZMod) fp
   if rem.isEmpty then
-    have hmul := certifyMul b f fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
-    some q(adjoinRootMk_eq_of_mul_one_eq $hmul)
+    have hmul := certifyMul b fp fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
+    some q(polyMod_eq_of_mul_one_eq $hmul)
   else none
 
 end Mathlib.Tactic.PolynomialIrred
