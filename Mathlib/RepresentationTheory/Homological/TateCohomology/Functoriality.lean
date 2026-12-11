@@ -22,9 +22,9 @@ covariant in the group, and the cochain complex, which is contravariant.
 
 ## Main results
 
-* `TateCohomology.map_id` and `TateCohomology.map_comp`: `TateCohomology.map` respects identities and
-  composition.
-* `TateCohomology.map_congr`: `TateCohomology.map e φ n` only depends on `e` and the underlying
+* `TateCohomology.map_id` and `TateCohomology.map_comp`: `TateCohomology.map` respects identities
+  and composition.
+* `TateCohomology.map_congr`: `TateCohomology.map e φ n` depends on `e` and the underlying
   linear map of `φ`.
 -/
 
