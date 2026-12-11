@@ -108,15 +108,6 @@ theorem lift₀_eq (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, 
     f.lift₀ g hg (f x) = g x :=
   f.lift_eq _ x
 
-@[simp]
-theorem lift₀_comp (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) :
-    (f.lift₀ g hg : N →* P).comp f.toMonoidHom = g :=
-  f.lift_comp _
-
-theorem lift₀_unique (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y))
-    {j : N →*₀ P} (hj : ∀ x, j (f x) = g x) : f.lift₀ g hg = j :=
-  MonoidWithZeroHom.toMonoidHom_injective (f.lift_unique _ hj)
-
 section GroupWithZero
 
 variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : M →*₀ G₀)
@@ -125,9 +116,6 @@ variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : 
 @[simp]
 theorem lift₀_mk' (x : M) (y : S) : f.lift₀ g hg (f.mk' x y) = g x / g y := by
   rw [eq_div_iff (hg y).ne_zero, ← lift₀_eq f g hg (y : M), ← map_mul, f.mk'_spec, lift₀_eq]
-
-theorem lift₀_mk'_eq_zero_iff (x : M) (y : S) : f.lift₀ g hg (f.mk' x y) = 0 ↔ g x = 0 := by
-  simp [(hg y).ne_zero]
 
 end GroupWithZero
 

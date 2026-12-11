@@ -65,19 +65,9 @@ theorem absNorm_eq_div_of_mul_eq {I : FractionalIdeal R⁰ K} {I₀ J₀ : Ideal
   rw [eq_div_iff (by simpa), ← coeIdeal_absNorm (K := K), ← coeIdeal_absNorm (K := K), mul_comm,
     ← map_mul, h]
 
-theorem absNorm_eq_absNorm_span' {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
-    (h : a • (I : Submodule R K) = Submodule.map (Algebra.linearMap R K) I₀) :
-    absNorm I = (Ideal.absNorm I₀ : ℚ) / (Ideal.absNorm (Ideal.span {(a : R)}) : ℚ) := by
-  rw [absNorm_eq_div_of_mul_eq (I₀ := I₀) (J₀ := Ideal.span {(a : R)}) (by simp)]
-  rwa [← coeToSubmodule_inj, coeToSubmodule_mul, coeIdeal_span_singleton,
-    coeToSubmodule_spanSingleton, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
-
-theorem absNorm_eq_absNorm_span (I : FractionalIdeal R⁰ K) :
-    absNorm I = (Ideal.absNorm I.num : ℚ) / (Ideal.absNorm (Ideal.span {(I.den : R)}) : ℚ) :=
-  absNorm_eq_absNorm_span' I.den I.num I.den_mul_self_eq_num
-
 theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
-  rw [absNorm_eq_absNorm_span]
+  rw [absNorm_eq_div_of_mul_eq (J₀ := Ideal.span {(I.den : R)}) (I₀ := I.num) (by simp)
+    (by rw [coeIdeal_span_singleton]; exact den_mul_self_eq_num' R⁰ K I)]
   positivity
 
 theorem absNorm_bot : absNorm (⊥ : FractionalIdeal R⁰ K) = 0 := by
@@ -88,11 +78,8 @@ theorem absNorm_one : absNorm (1 : FractionalIdeal R⁰ K) = 1 := by
 
 theorem absNorm_eq_zero_iff {I : FractionalIdeal R⁰ K} :
     absNorm I = 0 ↔ I = 0 := by
-  obtain ⟨I₀, J, rfl⟩ := (localizationMap R⁰ K le_rfl).mk'_surjective I
-  rw [absNorm, Submonoid.LocalizationMap.lift₀_mk'_eq_zero_iff,
-    Submonoid.LocalizationMap.mk'_eq_iff_eq_mul, zero_mul, localizationMap_apply,
-    MonoidWithZeroHom.comp_apply, RingHom.coe_toMonoidWithZeroHom, Nat.coe_castRingHom,
-    Rat.natCast_eq_zero_iff, Ideal.absNorm_eq_zero_iff, coeIdeal_eq_zero' le_rfl]
+  obtain ⟨I₀, ⟨-, ⟨x, rfl⟩⟩, rfl⟩ := (localizationMap R⁰ K le_rfl).mk'_surjective I
+  simp [absNorm, Submonoid.LocalizationMap.mk'_eq_iff_eq_mul, coeIdeal_eq_zero' le_rfl]
 
 end HasFiniteQuotients
 
@@ -105,7 +92,10 @@ local instance : Ring.HasFiniteQuotients R := .of_module_finite ℤ R
 theorem absNorm_eq' {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
     (h : a • (I : Submodule R K) = Submodule.map (Algebra.linearMap R K) I₀) :
     absNorm I = (Ideal.absNorm I₀ : ℚ) / |Algebra.norm ℤ (a : R)| := by
-  rw [absNorm_eq_absNorm_span' a I₀ h, Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs]
+  rw [Int.abs_eq_natAbs, Int.cast_natCast, ← Ideal.absNorm_span_singleton]
+  refine absNorm_eq_div_of_mul_eq (by simp) ?_
+  rwa [← coeToSubmodule_inj, coeToSubmodule_mul, coeIdeal_span_singleton,
+    coeToSubmodule_spanSingleton, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
 
 theorem absNorm_eq (I : FractionalIdeal R⁰ K) :
     absNorm I = (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| :=
