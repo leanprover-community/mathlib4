@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Rify
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Power function on `ℝ≥0` and `ℝ≥0∞`
 
@@ -1160,7 +1163,7 @@ end ENNReal
 
 -- end Tactics
 
-/-! ### Positivity extension -/
+/-! # Positivity extension -/
 
 namespace Mathlib.Meta.Positivity
 open Lean Meta Qq
@@ -1224,7 +1227,7 @@ meta def evalENNRealRpow : PositivityExt where eval {u α} _ pα? e :=
 end Mathlib.Meta.Positivity
 
 /-!
-## NormNum extension for NNReal powers
+# NormNum extension for NNReal powers
 -/
 
 namespace Mathlib.Meta.NormNum

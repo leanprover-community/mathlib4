@@ -13,6 +13,9 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2024 Q5
 
@@ -47,7 +50,7 @@ zigzag path such that if it encounters a monster the third attempt can avoid all
 
 namespace Imo2024Q5
 
-/-! ### Definitions for setting up the problem -/
+/-! ## Definitions for setting up the problem -/
 
 -- There are N monsters, N+1 columns and N+2 rows.
 variable {N : ℕ}

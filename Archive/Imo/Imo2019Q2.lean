@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Sphere
 public import Mathlib.Geometry.Euclidean.Sphere.SecondInter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2019 Q2
 
@@ -127,7 +130,7 @@ def symm : Imo2019q2Cfg V Pt where
     angle_comm cfg.P cfg.P₁ cfg.C ▸ angle_comm cfg.B cfg.A cfg.C ▸ cfg.angle_PP₁C_eq_angle_BAC
   C_ne_Q₁ := cfg.C_ne_P₁
 
-/-! ### Configuration properties that are obvious from the diagram, and construction of the
+/-! ## Configuration properties that are obvious from the diagram, and construction of the
 points `A₂` and `B₂` -/
 
 theorem A_ne_B : cfg.A ≠ cfg.B :=

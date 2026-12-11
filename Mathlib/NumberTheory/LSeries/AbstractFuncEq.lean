@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.MellinTransform
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Abstract functional equations for Mellin transforms
 
 This file formalises a general version of an argument used to prove functional equations for
 zeta and L-functions.
 
-### FE-pairs
+## FE-pairs
 
 We define a _weak FE-pair_ to be a pair of functions `f, g` on the reals which are locally
 integrable on `(0, ∞)`, have the form "constant" + "rapidly decaying term" at `∞`, and satisfy a
@@ -36,7 +39,7 @@ respectively both have meromorphic continuation and satisfy a functional equatio
 The poles (and their residues) are explicitly given in terms of `f₀` and `g₀`; in particular, if
 `(f, g)` are a strong FE-pair, then the Mellin transforms of `f` and `g` are entire functions.
 
-### Main definitions and results
+## Main definitions and results
 
 See the sections _Main theorems on weak FE-pairs_ and
 _Main theorems on strong FE-pairs_ below.
@@ -73,7 +76,7 @@ open scoped Topology
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-!
-## Definitions and symmetry
+# Definitions and symmetry
 -/
 
 /-- A structure designed to hold the hypotheses for the Mellin-functional-equation argument
@@ -144,7 +147,7 @@ namespace WeakFEPair
 variable (P : WeakFEPair E)
 
 /-!
-## Auxiliary results I: lemmas on asymptotics
+# Auxiliary results I: lemmas on asymptotics
 -/
 
 /-- As `x → 0`, we have `f x = x ^ (-P.k) • constant` up to a rapidly decaying error. -/
@@ -239,7 +242,7 @@ namespace WeakFEPair
 variable (P : WeakFEPair E)
 
 /-!
-## Auxiliary results II: building a strong FE-pair from a weak FE-pair
+# Auxiliary results II: building a strong FE-pair from a weak FE-pair
 -/
 
 /-- Piecewise modified version of `f` with optimal asymptotics. We deliberately choose intervals
@@ -371,7 +374,7 @@ lemma f_modif_aux2 [CompleteSpace E] {s : ℂ} (hs : P.k < re s) :
       · simp [integral_cpow (.inl h_re2), zero_cpow (show s - P.k ≠ 0 by grind [P.hk, ofReal_re])]
         grind
 /-!
-## Main theorems on weak FE-pairs
+# Main theorems on weak FE-pairs
 -/
 
 /-- An entire function which differs from the Mellin transform of `f - f₀`, where defined, by a
@@ -463,7 +466,7 @@ end WeakFEPair
 
 namespace IsStrongFEPair
 /-!
-## Main theorems on strong FE-pairs
+# Main theorems on strong FE-pairs
 -/
 
 open WeakFEPair

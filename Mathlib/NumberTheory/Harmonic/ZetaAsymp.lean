@@ -12,12 +12,15 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotics of `ζ s` as `s → 1` or `s → 0`
 
 The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s → 1`.
 
-### Main results
+## Main results
 
 * `tendsto_riemannZeta_sub_one_div`: the limit of `ζ s - 1 / (s - 1)`, at the filter of punctured
   neighbourhoods of 1 in `ℂ`, exists and is equal to the Euler-Mascheroni constant `γ`.
@@ -31,7 +34,7 @@ The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s →
 * `riemannZeta_conj`: the conjugation symmetry `ζ (conj s) = conj (ζ s)` (valid for all `s`,
   since the junk value `ζ 1` is real).
 
-### Outline of arguments
+## Outline of arguments
 
 We consider the sum `F s = ∑' n : ℕ, f (n + 1) s`, where `s` is a real variable and
 `f n s = ∫ x in n..(n + 1), (x - n) / x ^ (s + 1)`. We show that `F s` is continuous on `[1, ∞)`,
@@ -57,7 +60,7 @@ namespace ZetaAsymptotics
 open Real
 
 /-!
-## Definitions
+# Definitions
 -/
 
 /-- Auxiliary function used in studying zeta-function asymptotics. -/
@@ -86,7 +89,7 @@ lemma term_welldef {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 0 < s) :
 section s_eq_one
 
 /-!
-## Evaluation of the sum for `s = 1`
+# Evaluation of the sum for `s = 1`
 -/
 
 lemma term_one {n : ℕ} (hn : 0 < n) :
@@ -157,7 +160,7 @@ end s_eq_one
 section s_gt_one
 
 /-!
-## Evaluation of the sum for `1 < s`
+# Evaluation of the sum for `1 < s`
 -/
 
 lemma term_of_lt {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 1 < s) :
@@ -260,7 +263,7 @@ end s_gt_one
 section continuity
 
 /-!
-## Continuity of the sum
+# Continuity of the sum
 -/
 
 lemma continuousOn_term (n : ℕ) :
@@ -542,7 +545,7 @@ theorem deriv_riemannZeta_zero :
 section near_one
 
 /-!
-## More asymptotics near `s = 1`
+# More asymptotics near `s = 1`
 
 To facilitate the analysis of `riemannZeta` near `s = 1`, we write `riemannZeta s` additively as
 `(s-1)⁻¹ + riemannZeta₀ s` and multiplicatively as `(s-1)⁻¹ * riemannZeta₁ s` for certain
