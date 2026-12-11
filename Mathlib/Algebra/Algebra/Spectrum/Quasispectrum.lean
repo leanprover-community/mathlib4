@@ -215,28 +215,15 @@ lemma IsQuasiregular.map {F R S : Type*} [NonUnitalSemiring R] [NonUnitalSemirin
 
 section IsQuasiregular
 
-variable {R S : Type*} [NonUnitalSemiring R] [NonUnitalSemiring S]
+variable {R : Type*} [NonUnitalSemiring R]
 
 theorem Commute.isQuasiregular_add_add_mul_iff {x y : R} (h : Commute x y) :
-    IsQuasiregular (y + x + x * y) ↔ IsQuasiregular x ∧ IsQuasiregular y := by
+    IsQuasiregular (x + y + x * y) ↔ IsQuasiregular x ∧ IsQuasiregular y := by
   have hc : Commute (PreQuasiregular.equiv x) (PreQuasiregular.equiv y) :=
     congr(PreQuasiregular.mk $(show y + x + x * y = x + y + y * x by rw [add_comm y x, h.eq]))
+  rw [add_comm x y]
   simp_rw [isQuasiregular_iff']
   exact hc.isUnit_mul_iff
-
-theorem isQuasiregular_prod_iff {x : R × S} :
-    IsQuasiregular x ↔ IsQuasiregular x.fst ∧ IsQuasiregular x.snd := by
-  refine ⟨fun h ↦ ⟨h.map (NonUnitalRingHom.fst R S), h.map (NonUnitalRingHom.snd R S)⟩, ?_⟩
-  simp only [isQuasiregular_iff]
-  rintro ⟨⟨y₁, h₁, h₁'⟩, ⟨y₂, h₂, h₂'⟩⟩
-  exact ⟨(y₁, y₂), Prod.ext h₁ h₂, Prod.ext h₁' h₂'⟩
-
-theorem isQuasiregular_pi_iff {ι : Type*} {R : ι → Type*} [∀ i, NonUnitalSemiring (R i)]
-    {x : ∀ i, R i} : IsQuasiregular x ↔ ∀ i, IsQuasiregular (x i) := by
-  refine ⟨fun h i ↦ h.map (Pi.evalNonUnitalRingHom R i), fun h ↦ ?_⟩
-  simp only [isQuasiregular_iff] at h ⊢
-  choose y h₁ h₂ using h
-  exact ⟨y, funext h₁, funext h₂⟩
 
 @[simp]
 theorem MulOpposite.isQuasiregular_op_iff {x : R} :
@@ -244,6 +231,11 @@ theorem MulOpposite.isQuasiregular_op_iff {x : R} :
   simp only [isQuasiregular_iff, MulOpposite.exists, ← op_add, ← op_mul, op_eq_zero_iff]
   congr! 2 with y
   simp [and_comm, add_comm]
+
+@[simp]
+theorem MulOpposite.isQuasiregular_unop_iff {x : Rᵐᵒᵖ} :
+    IsQuasiregular x.unop ↔ IsQuasiregular x := by
+  rw [← isQuasiregular_op_iff, op_unop]
 
 end IsQuasiregular
 

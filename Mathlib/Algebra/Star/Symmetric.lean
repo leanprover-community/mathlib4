@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
+public import Mathlib.Algebra.Algebra.Spectrum.Pi
 
 /-! # Symmetric star rings
 
@@ -21,23 +21,25 @@ with a C⋆-norm that fails to be a real C⋆-algebra is `ℂ` itself, with the 
 trivial star operation `star z := z`. Then `1 + star I * I = 1 + I * I = 0` is not invertible
 in `ℂ`, so `ℂ` is not symmetric as a star `ℝ`-algebra.
 
-Symmetry is also eqwuivalent to a handful of other properties.
-In fact, the following are equivalent for a non-unital star ring `R`:
-
-+ `R` is symmetric.
-+ if `R` is an `ℝ`-algebra, the `ℝ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
-+ If `R` is a `ℂ`-algebra, the `ℂ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
-+ If `R` is a Banach `ℂ`-algebra, `R` is *hermitian*; that is, every selfadjoint element
-  has real `ℂ`-quasispectrum.
-+ If `R` is a real Banach star `ℝ`-algebra with a C⋆-norm,
-  then `‖star x * x‖ ≤ ‖star x * x + star y * y‖` for any `x y : R`.
-
+Symmetry is also equivalent to a handful of other properties; see the TODO section below.
 We choose to define symmetry in terms of quasiregularity because it is the most general concept.
 
 ## Main declarations
 
 + `IsSymmetricStarRing`: a typeclass guaranteeing `star x * x` is quasiregular for every `x`.
 + `skewAdjoint.isQuasiregular_of_mem`
+
+## TODO
+
+Prove that the following are equivalent for a non-unital star ring `R`:
+
++ `R` is symmetric.
++ if `R` is an `ℝ`-algebra, the `ℝ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
++ If `R` is a `ℂ`-algebra, the `ℂ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
++ If `R` is a Banach `ℂ`-algebra, `R` is *Hermitian*; that is, every selfadjoint element
+  has real `ℂ`-quasispectrum.
++ If `R` is a real Banach star `ℝ`-algebra with a C⋆-norm,
+  then `‖star x * x‖ ≤ ‖star x * x + star y * y‖` for any `x y : R`.
 
 -/
 
@@ -78,8 +80,8 @@ variable {R : Type*} [NonUnitalRing R] [StarRing R] [IsSymmetricStarRing R]
 
 theorem skewAdjoint.isQuasiregular_of_mem {x : R} (hx : x ∈ skewAdjoint R) :
     IsQuasiregular x := by
-  have h : -x + x + x * -x = star x * x := by
-    rw [skewAdjoint.mem_iff.mp hx, neg_add_cancel, zero_add, mul_neg, neg_mul]
+  have h : x + -x + x * -x = star x * x := by
+    rw [skewAdjoint.mem_iff.mp hx, add_neg_cancel, zero_add, mul_neg, neg_mul]
   exact ((Commute.refl x).neg_right.isQuasiregular_add_add_mul_iff.mp
     (congr(IsQuasiregular $h).mpr (isQuasiregular_star_mul_self x))).left
 
@@ -140,13 +142,13 @@ theorem of_surjective {F : Type*} [Star R] [Star S] [IsSymmetricStarRing R] [Fun
 
 instance [Star R] [Star S] [IsSymmetricStarRing R] [IsSymmetricStarRing S] :
     IsSymmetricStarRing (R × S) where
-  isQuasiregular_star_mul_self x := isQuasiregular_prod_iff.mpr
+  isQuasiregular_star_mul_self x := (isQuasiregular_prod_iff _ _).mpr
     ⟨isQuasiregular_star_mul_self x.fst, isQuasiregular_star_mul_self x.snd⟩
 
 instance {ι : Type*} {R : ι → Type*} [∀ i, NonUnitalSemiring (R i)] [∀ i, Star (R i)]
-    [∀ i, IsSymmetricStarRing (R i)] : IsSymmetricStarRing (∀ i, R i) where
+    [∀ i, IsSymmetricStarRing (R i)] : IsSymmetricStarRing (Π i, R i) where
   isQuasiregular_star_mul_self x :=
-    isQuasiregular_pi_iff.mpr fun i ↦ isQuasiregular_star_mul_self (x i)
+    (isQuasiregular_pi_iff _).mpr fun i ↦ isQuasiregular_star_mul_self (x i)
 
 instance [StarRing R] [IsSymmetricStarRing R] : IsSymmetricStarRing Rᵐᵒᵖ where
   isQuasiregular_star_mul_self x :=
