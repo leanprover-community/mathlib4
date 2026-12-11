@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 
 set_option doc.verso true
+set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -30,7 +31,7 @@ Every associative algebra can be equipped with a symmetrized multiplication (cha
 Jordan algebras arising this way are said to be special.
 
 A real Jordan algebra `A` can be introduced by
-```code lean
+```lean
 variable {A : Type*} [NonUnitalNonAssocCommRing A] [Module ℝ A] [SMulCommClass ℝ A A]
   [IsScalarTower ℝ A A] [IsCommJordan A]
 ```
@@ -51,33 +52,28 @@ and substitution instead.
 ## Motivation
 
 Every Jordan algebra `A` has a triple product defined, for `a` `b` and `c` in `A` by
-$$`{a\,b\,c} = (a * b) * c - (a * c) * b + a * (b * c).`
+$$
+{a\,b\,c} = (a * b) * c - (a * c) * b + a * (b * c).
+$$
 Via this triple product Jordan algebras are related to a number of other mathematical structures:
 Jordan triples, partial Jordan triples, Jordan pairs and quadratic Jordan algebras. In addition to
-their considerable algebraic interest ({cite "mccrimmon2004"}[McCrimmon,
-_A Taste of Jordan Algebras_]) these structures have been shown to have deep connections to
-mathematical physics, functional analysis and differential geometry. For more information about
-these connections the interested reader is referred to
-{cite "alfsenshultz2003"}[Alfsen and Shultz, _Geometry of State Spaces of Operator Algebras_];
-{cite "chu2012"}[Chu, _Jordan Structures in Geometry and Analysis_];
-{cite "friedmanscarr2005"}[Friedman, _Physical Applications of Homogeneous Balls_];
-{cite "iordanescu2003"}[Iordănescu, _Jordan Structures in Geometry and Physics_]; and
-{cite "upmeier1987"}[Upmeier,
-_Jordan Algebras in Analysis, Operator Theory, and Quantum Mechanics_].
+their considerable algebraic interest ([mccrimmon2004]) these structures have been shown to have
+deep connections to mathematical physics, functional analysis and differential geometry. For more
+information about these connections the interested reader is referred to [alfsenshultz2003],
+[chu2012], [friedmanscarr2005], [iordanescu2003] and [upmeier1987].
 
 There are also exceptional Jordan algebras which can be shown not to be the symmetrization of any
 associative algebra. The 3x3 matrices of octonions is the canonical example.
 
 Non-commutative Jordan algebras have connections to the Vidav-Palmer theorem
-({cite "cabreragarciarodriguezpalacios2014"}[Cabrera García and Rodríguez Palacios,
-_Non-Associative Normed Algebras, Volume 1_]).
+[cabreragarciarodriguezpalacios2014].
 
 ## References
 
-* {cite "cabreragarciarodriguezpalacios2014"}[Cabrera García and Rodríguez Palacios, Non-associative
-  normed algebras. Volume 1]
-* {cite "hancheolsenstormer1984"}[Hanche-Olsen and Størmer, Jordan Operator Algebras]
-* {cite "mccrimmon2004"}[McCrimmon, A taste of Jordan algebras]
+* [Cabrera García and Rodríguez Palacios, Non-associative normed algebras.
+  Volume 1][cabreragarciarodriguezpalacios2014]
+* [Hanche-Olsen and Størmer, Jordan Operator Algebras][hancheolsenstormer1984]
+* [McCrimmon, A taste of Jordan algebras][mccrimmon2004]
 -/
 
 public section
