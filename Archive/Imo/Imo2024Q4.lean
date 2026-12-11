@@ -138,11 +138,9 @@ lemma A_ne_C : cfg.A ≠ cfg.C :=
 lemma B_ne_C : cfg.B ≠ cfg.C :=
   cfg.affineIndependent_ABC.injective.ne (by decide : (1 : Fin 3) ≠ 2)
 
-lemma A_notMem_BC : cfg.A ∉ line[ℝ, cfg.B, cfg.C] := by
-  intro h
-  have h' := collinear_insert_of_mem_affineSpan_pair h
-  rw [collinear_iff_not_affineIndependent_set] at h'
-  exact h' cfg.triangleABC.independent
+lemma A_notMem_BC : cfg.A ∉ line[ℝ, cfg.B, cfg.C] := fun h ↦
+  (collinear_iff_not_affineIndependent_set.1 (collinear_insert_of_mem_affineSpan_pair h))
+    cfg.triangleABC.independent
 
 lemma A_mem_circumsphere : cfg.A ∈ cfg.triangleABC.circumsphere :=
   cfg.triangleABC.mem_circumsphere 0
@@ -291,7 +289,7 @@ lemma PAB_eq_BAC_div_two : ∠ cfg.P cfg.A cfg.B = ∠ cfg.B cfg.A cfg.C / 2 := 
 lemma ACB_lt_BAC : ∠ cfg.A cfg.C cfg.B < ∠ cfg.B cfg.A cfg.C := by
   rw [angle_comm, angle_lt_iff_dist_lt, dist_comm]
   · exact cfg.AB_lt_BC
-  · rw [Set.insert_comm, ←affineIndependent_iff_not_collinear_set]
+  · rw [Set.insert_comm, ← affineIndependent_iff_not_collinear_set]
     exact cfg.affineIndependent_ABC
 
 lemma CBA_lt_BAC : ∠ cfg.C cfg.B cfg.A < ∠ cfg.B cfg.A cfg.C := by
@@ -308,19 +306,15 @@ lemma pi_div_three_lt_BAC : π / 3 < ∠ cfg.B cfg.A cfg.C :=
     (.inr (.inl cfg.CBA_lt_BAC.ne'))
 
 lemma pi_div_six_lt_PAB : π / 6 < ∠ cfg.P cfg.A cfg.B := by
-  rw [PAB_eq_BAC_div_two, lt_div_iff₀ (by norm_num)]
-  convert! cfg.pi_div_three_lt_BAC using 1
-  ring
+  rw [PAB_eq_BAC_div_two]
+  linarith [cfg.pi_div_three_lt_BAC]
 
 variable [hf2 : Fact (finrank ℝ V = 2)]
 
 lemma circumradius_lt_PB : cfg.triangleABC.circumradius < dist cfg.P cfg.B := by
   have hc : Cospherical {cfg.A, cfg.B, cfg.C, cfg.P} := by
-    refine ⟨cfg.triangleABC.circumcenter, cfg.triangleABC.circumradius, ?_⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, triangleABC, forall_eq_or_imp,
-      forall_eq]
-    exact ⟨cfg.A_mem_circumsphere, cfg.B_mem_circumsphere, cfg.C_mem_circumsphere,
-      cfg.P_mem_circumsphere⟩
+    convert cfg.cospherical_APCB using 1
+    grind
   have hi : AffineIndependent ℝ ![cfg.A, cfg.B, cfg.P] :=
     hc.affineIndependent_of_mem_of_ne (by grind) (by grind) (by grind) cfg.A_ne_B cfg.P_ne_A.symm
       cfg.P_ne_B.symm
@@ -505,7 +499,7 @@ variable [Module.Oriented ℝ V (Fin 2)]
 
 lemma two_zsmul_oangle_APX_eq_two_zsmul_oangle_A'BC :
     (2 : ℤ) • (∡ cfg.A cfg.P cfg.X) = (2 : ℤ) • (∡ cfg.A' cfg.B cfg.C) := calc
-  (2 : ℤ) • (∡ cfg.A cfg.P cfg.X) = (2 : ℤ) • (∡ cfg.A' cfg.P cfg.X):= by
+  (2 : ℤ) • (∡ cfg.A cfg.P cfg.X) = (2 : ℤ) • (∡ cfg.A' cfg.P cfg.X) := by
     rw [cfg.sbtw_A_A'_P.symm.oangle_eq_left]
   _ = (2 : ℤ) • (∡ cfg.A' cfg.B cfg.X) := cfg.cospherical_A'PBX.two_zsmul_oangle_eq
     cfg.P_ne_A' cfg.X_ne_P.symm cfg.B_ne_A' cfg.B_ne_X
