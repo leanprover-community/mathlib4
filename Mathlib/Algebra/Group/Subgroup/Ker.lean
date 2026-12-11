@@ -161,7 +161,7 @@ theorem range_eq_top_of_surjective {N} [Group N] (f : G →* N) (hf : Function.S
 
 @[to_additive (attr := simp)]
 theorem range_one : (1 : G →* N).range = ⊥ :=
-  SetLike.ext fun x => by simpa using @comm _ (· = ·) _ 1 x
+  SetLike.ext fun x => by simp
 
 @[to_additive (attr := simp)]
 theorem _root_.Subgroup.range_subtype (H : Subgroup G) : H.subtype.range = H :=
