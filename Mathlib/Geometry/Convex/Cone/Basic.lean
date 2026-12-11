@@ -34,8 +34,8 @@ While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex co
 ## References
 
 * https://en.wikipedia.org/wiki/Convex_cone
-* [Stephen P. Boyd and Lieven Vandenberghe, *Convex Optimization*][boydVandenberghe2004]
-* [Emo Welzl and Bernd Gärtner, *Cone Programming*][welzl_garter]
+* [Stephen P. Boyd and Lieven Vandenberghe, _Convex Optimization_][boydVandenberghe2004]
+* [Emo Welzl and Bernd Gärtner, _Cone Programming_][welzl_garter]
 -/
 
 @[expose] public section
@@ -89,7 +89,7 @@ instance : PartialOrder (ConvexCone R M) := .ofSetLike (ConvexCone R M)
 theorem ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
 
 variable (C) in
-@[aesop 90% (rule_sets := [SetLike])]
+@[aesop 90% (rule_sets := [SetLike]), membership .]
 protected lemma smul_mem (hc : 0 < c) (hx : x ∈ C) : c • x ∈ C := C.smul_mem' hc hx
 
 variable (C) in
@@ -264,7 +264,6 @@ end LinearOrderedField
 
 /-! ### Convex cones with extra properties -/
 
-
 section OrderedSemiring
 
 variable [Semiring R] [PartialOrder R]
@@ -426,7 +425,7 @@ theorem IsReproducing.of_span_eq_top {R : Type*} {M : Type*} [Ring R] [LinearOrd
   rw [IsReproducing, Set.eq_univ_iff_forall]
   intro x
   -- A generating cone in a nontrivial module must be nonempty
-  have hne : (C : Set M).Nonempty := Set.nonempty_iff_ne_empty.2 fun h' => by simp [h'] at h
+  have hne : (C : Set M).Nonempty := Set.ne_empty_iff_nonempty.1 fun h' => by simp [h'] at h
   -- Build the submodule S = C - C and show span C ⊆ S
   let S : Submodule R M := {
     carrier := (C : Set M) - (C : Set M)
@@ -507,7 +506,6 @@ namespace Submodule
 
 /-! ### Submodules are cones -/
 
-
 section OrderedSemiring
 
 variable [Semiring R] [PartialOrder R]
@@ -585,10 +583,12 @@ variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrde
   [Module R M] [PosSMulStrictMono R M] {x : M}
 
 variable (R M) in
-/-- The cone of strictly positive elements.
+/--
+The cone of strictly positive elements.
 
 Note that this naming diverges from the mathlib convention of `pos` and `nonneg` due to "positive
-cone" (`ConvexCone.positive`) being established terminology for the non-negative elements. -/
+cone" (`ConvexCone.positive`) being established terminology for the non-negative elements.
+-/
 def strictlyPositive : ConvexCone R M where
   carrier := Set.Ioi 0
   smul_mem' _ hc _ (hx : _ < _) := smul_pos hc hx

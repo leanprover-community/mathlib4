@@ -6,9 +6,9 @@ Authors: Jovan Gerbscheid
 module
 
 public meta import Lean.Server.FileWorker.RequestHandling
+public meta import Lean.Widget.InteractiveGoal
 public meta import Mathlib.Lean.GoalsLocation
 public meta import Mathlib.Lean.Meta.KAbstractPositions
-public meta import Lean.Widget.InteractiveGoal
 public import Mathlib.Tactic.ClickSuggestions.TryPremises
 public import Mathlib.Tactic.ClickSuggestions.Unfold
 public import ProofWidgets.Component.OfRpcMethod
@@ -28,11 +28,12 @@ so that it can be pasted into the editor when selected by the user.
 The `RefinedDiscrTree` lookup groups the results by match pattern and gives a score to each pattern.
 This is used to display the results in sections. The sections are ordered by this score.
 Within each section, the lemmas are sorted by
-- lemmas with fewer extra goals come first
-- left-to-right rewrites come before right-to-left rewrites
-- shorter lemma names come first
-- shorter replacement expressions come first (when taken as a string)
-- alphabetically ordered by lemma name
+
+* lemmas with fewer extra goals come first
+* left-to-right rewrites come before right-to-left rewrites
+* shorter lemma names come first
+* shorter replacement expressions come first (when taken as a string)
+* alphabetically ordered by lemma name
 
 The lemmas are optionally filtered to avoid duplicate rewrites, or trivial rewrites. This
 is controlled by the filter button on the top right of the results.
@@ -41,16 +42,16 @@ When a rewrite lemma introduces new goals, these are shown after a `⊢`.
 
 ## TODO
 
-- When selecting the whole goal, or a whole hypothesis, try running `symm` before library search.
-- Improve user extensibility:
-  - Modifying which tactics are suggested.
-  - Modifying which lemmas are suggested.
-- The `n` in `nth_rw` can be incorrect when the lemma has too many implicit arguments, such as
+* When selecting the whole goal, or a whole hypothesis, try running `symm` before library search.
+* Improve user extensibility:
+  * Modifying which tactics are suggested.
+  * Modifying which lemmas are suggested.
+* The `n` in `nth_rw` can be incorrect when the lemma has too many implicit arguments, such as
   `add_pos_of_left` or `and_comm`.
-- When selecting multiple expressions, consider doing a rewrite at all these expressions.
-- It may be possible to have integrated support for creating sequences of `calc` blocks,
+* When selecting multiple expressions, consider doing a rewrite at all these expressions.
+* It may be possible to have integrated support for creating sequences of `calc` blocks,
   using the suggested rewrites.
-- Detect whether we are in `conv` mode, by detecting the relevant mdata.
+* Detect whether we are in `conv` mode, by detecting the relevant mdata.
   Though the suggestions seem to work mostly fine in conv mode already.
 -/
 
@@ -95,7 +96,7 @@ public def generateSuggestions (loc : SubExpr.GoalsLocation) (parentDecl? : Opti
     | some fvarId => fvarId.getType
     | none => loc.mvarId.getType
   viewKAbstractSubExpr' rootExpr pos fun subExpr rwKind ↦ do
-  let mut htmls : Array Html := #[]
+  let mut htmls : Array ProofWidgets.Html := #[]
 
   -- In a follow-up PR: suggestions for
   -- `induction`/`cases`, `contrapose`, if `subExpr` is an fvar.
@@ -114,8 +115,9 @@ public def generateSuggestions (loc : SubExpr.GoalsLocation) (parentDecl? : Opti
 
 /-- Rpc function for the `#click_suggestions` widget. -/
 @[server_rpc_method]
-public def rpc (props : PanelWidgetProps) : RequestM (RequestTask Html) :=
+public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.Html) :=
   RequestM.asTask do
+  if props.goals.isEmpty then return .text ""
   let some loc := props.selectedLocations.back? |
     return .text "Shift-click an expression in the tactic state to get suggestions."
   let doc ← RequestM.readDoc
@@ -132,6 +134,8 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask Html) :=
       let goals := if useAfter then tacticInfo.goalsAfter else tacticInfo.goalsBefore
       goals.contains loc.mvarId
     | return .text "#click_suggestions: Please reload the tactic state"
+  -- Focus with a `·` if there are multiple goals, or the previous tactic was also a `·`.
+  let focus := onGoal.isNone && (2 ≤ props.goals.size || stx.isOfKind ``cdot)
   goal.ctx.val.runMetaM {} do withConfig Elab.Term.setElabConfig do loc.mvarId.withContext do
     let (statusHtml, statusToken) ← mkRefreshComponent
     let (solvedHtml, solvedToken) ← mkRefreshComponent
@@ -143,7 +147,7 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask Html) :=
     let html ← mkRefreshComponentM
       (.text "#click_suggestions has started searching.") fun masterToken ↦ do
       (generateSuggestions loc parentDecl? masterToken).run {
-        onGoal, masterToken, statusToken, solvedToken
+        onGoal, focus, masterToken, statusToken, solvedToken
         stx := if useAfter then some ⟨stx⟩ else none
         «meta» := doc.meta
         cursorPos := props.pos
@@ -166,10 +170,12 @@ public def clickSuggestionsComponent : Component PanelWidgetProps :=
 
 /--
 `#click_suggestions` enables a widget in the infoview that gives tactic suggestions for
-the expression in the tactic state that was (most recently) selected with shift-click.
-Each suggestion has an insert button for pasting it into the editor, at the position of the cursor.
+the (most recently) selected expression in the tactic state.
+To select an expression, use `shift`+click in VS Code, and `ctrl`+click or `gK` in Neovim.
+Each suggestion starts with a button for pasting the tactic into the editor
+at the position of the cursor.
 
-Theorems are searched for use in `apply`, `apply at`, `rw` and `grw`.
+Theorems are searched for the `apply`, `apply at`, `rw` and `grw` tactics.
 These suggestions are grouped and sorted by the pattern that the lemmas match with.
 Rewrites that don't change the goal and rewrites that create the same goal as another rewrite
 are filtered out, as well as suggestions that create new goal(s) with metavariables in them.

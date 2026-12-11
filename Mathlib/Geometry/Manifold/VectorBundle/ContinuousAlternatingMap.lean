@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Geometry.Manifold.VectorBundle.Hom
-public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+
+import Mathlib.Geometry.Manifold.Notation
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 /-! # The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
 
@@ -67,23 +68,24 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 
 @[simp] theorem chartAt_continuousAlternatingMap (y₀ y : AE₁E₂) :
     chartAt (ModelProd HB (F₁ [⋀^ι]→L[𝕜] F₂)) y₀ y =
-      (chartAt HB y₀.1 y.1, inCoordinates F₁ F₂ y₀.1 y.1 y₀.1 y.1 y.2) := by
+      (chartAt HB y₀.proj y.proj, inCoordinates F₁ F₂ y₀.proj y.proj y₀.proj y.proj y.snd) := by
   rw [FiberBundle.chartedSpace_chartAt, trans_apply, OpenPartialHomeomorph.prod_apply,
     Trivialization.coe_coe, OpenPartialHomeomorph.refl_apply, Function.id_def,
     trivializationAt_continuousAlternatingMap_apply]
 
 theorem contMDiffWithinAt_continuousAlternatingMap_bundle (f : M → AE₁E₂) {s : Set M} {x₀ : M} :
     CMDiffAt[s] n f x₀ ↔
-      CMDiffAt[s] n (fun x ↦ (f x).1) x₀ ∧
+      CMDiffAt[s] n (fun x ↦ (f x).proj) x₀ ∧
         CMDiffAt[s] n
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
-  contMDiffWithinAt_totalSpace
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
+  contMDiffWithinAt_totalSpace_iff
 
 theorem contMDiffAt_continuousAlternatingMap_bundle (f : M → AE₁E₂) {x₀ : M} :
     CMDiffAt n f x₀ ↔
-      CMDiffAt n (fun x ↦ (f x).1) x₀ ∧ CMDiffAt n
-        (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
-  contMDiffAt_totalSpace
+      CMDiffAt n (fun x ↦ (f x).proj) x₀ ∧ CMDiffAt n
+        (fun x ↦ inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
+  contMDiffAt_totalSpace_iff
 
 end
 
@@ -103,16 +105,18 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 theorem mdifferentiableWithinAt_continuousAlternatingMap_bundle
     (f : M → AE₁E₂) {s : Set M} {x₀ : M} :
     MDiffAt[s] f x₀ ↔
-      MDiffAt[s] (fun x ↦ (f x).1) x₀ ∧
+      MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧
         MDiffAt[s]
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
-  mdifferentiableWithinAt_totalSpace IB ..
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
+  mdifferentiableWithinAt_totalSpace_iff IB ..
 
 theorem mdifferentiableAt_continuousAlternatingMap_bundle (f : M → AE₁E₂) {x₀ : M} :
     MDiffAt f x₀ ↔
-      MDiffAt (fun x ↦ (f x).1) x₀ ∧
-        MDiffAt (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
-  mdifferentiableAt_totalSpace ..
+      MDiffAt (fun x ↦ (f x).proj) x₀ ∧
+        MDiffAt (fun x ↦
+          inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
+  mdifferentiableAt_totalSpace_iff ..
 
 end
 
@@ -161,7 +165,8 @@ variable {𝕜 F₁ F₂ B₁ B₂ M ι : Type*} [Fintype ι]
   {b₁ : M → B₁} {b₂ : M → B₂} {m₀ : M}
   {ϕ : Π (m : M), E₁ (b₁ m) [⋀^ι]→L[𝕜] E₂ (b₂ m)} {v : ι → Π (m : M), E₁ (b₁ m)} {s : Set M}
 
-/-- Consider `C^n` maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`,
+/--
+Consider `C^n` maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`,
 and another base map `b₂ : M → B₂`. Given alternating maps `ϕ m : E₁ (b₁ m) [⋀^ι]→L[𝕜] E₂ (b₂ m)`
 depending smoothly on `m`, one can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the
 resulting map is `C^n`.
@@ -191,7 +196,7 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates
     intro i
     rw [contMDiffWithinAt_insert_self]
     exact hv i
-  simp_rw [contMDiffWithinAt_totalSpace] at hv ⊢
+  simp_rw [contMDiffWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hb₂, ?_⟩
   apply (ContMDiffWithinAt.continuousAlternatingMap_apply hϕ
     (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert m₀ s)
@@ -222,7 +227,8 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates
     ext i
     simp [*]
 
-/-- Consider a `C^n` map `v : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`, and
+/--
+Consider a `C^n` map `v : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`, and
 another base map `b₂ : M → B₂`. Given linear maps `ϕ m : E₁ (b₁ m) → E₂ (b₂ m)` depending smoothly
 on `m`, one can apply `ϕ m` to `v m`, and the resulting map is `C^n`.
 
@@ -246,7 +252,8 @@ lemma ContMDiffAt.continuousAlternatingMap_apply_of_inCoordinates
   simp_rw [← contMDiffWithinAt_univ] at hϕ hv hb₂ ⊢
   exact ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates hϕ hv hb₂
 
-/-- Consider differentiable maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base
+/--
+Consider differentiable maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base
 map `b₁ : M → B₁`, and another base map `b₂ : M → B₂`. Given alternating maps
 `ϕ m : E₁ (b₁ m) [⋀^ι]→L[𝕜] E₂ (b₂ m)` depending differentiably on `m`, one can
 apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable.
@@ -271,7 +278,7 @@ lemma MDifferentiableWithinAt.continuousAlternatingMap_apply_of_inCoordinates
   /- The version in vector spaces is `DifferentiableWithinAt.continuousAlternatingMap_apply`.
   To apply this version, we need to write down the expressions in coordinates of the various
   objects that show up in the formula. -/
-  simp_rw [mdifferentiableWithinAt_totalSpace] at hv ⊢
+  simp_rw [mdifferentiableWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hb₂, ?_⟩
   apply (MDifferentiableWithinAt.continuousAlternatingMap_apply hϕ
     (fun i ↦ (hv i).2)).congr_of_eventuallyEq_insert ?_
@@ -302,7 +309,8 @@ lemma MDifferentiableWithinAt.continuousAlternatingMap_apply_of_inCoordinates
     ext i
     simp [*]
 
-/-- Consider differentiable maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base
+/--
+Consider differentiable maps `v₁, ..., vᵢ : M → E₁` to a vector bundle, over a base
 map `b₁ : M → B₁`, and another base map `b₂ : M → B₂`. Given alternating maps
 `ϕ m : E₁ (b₁ m) [⋀^ι]→L[𝕜] E₂ (b₂ m)` depending differentiably on `m`, one can
 apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable.
@@ -358,11 +366,13 @@ variable {𝕜 B F₁ F₂ F₃ M ι : Type*} [Fintype ι] [NontriviallyNormedFi
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   {ϕ : Π x, (E₁ (b x) [⋀^ι]→L[𝕜] E₂ (b x))}
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is `C^n`.
 
-We give here a version of this statement within a set at a point. -/
+We give here a version of this statement within a set at a point.
+-/
 lemma ContMDiffWithinAt.continuousAlternatingMap_bundle_apply
     (hϕ : CMDiffAt[s] n
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))
@@ -372,11 +382,13 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_bundle_apply
   simp only [contMDiffWithinAt_continuousAlternatingMap_bundle] at hϕ
   exact hϕ.2.continuousAlternatingMap_apply_of_inCoordinates hv hϕ.1
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is `C^n`.
 
-We give here a version of this statement at a point. -/
+We give here a version of this statement at a point.
+-/
 lemma ContMDiffAt.continuousAlternatingMap_bundle_apply
     (hϕ : CMDiffAt n
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))
@@ -385,11 +397,13 @@ lemma ContMDiffAt.continuousAlternatingMap_bundle_apply
     CMDiffAt n (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) x :=
   ContMDiffWithinAt.continuousAlternatingMap_bundle_apply hϕ hv
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is `C^n`.
 
-We give here a version of this statement on a set. -/
+We give here a version of this statement on a set.
+-/
 lemma ContMDiffOn.continuousAlternatingMap_bundle_apply
     (hϕ : CMDiff[s] n
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))
@@ -409,11 +423,13 @@ lemma ContMDiff.continuousAlternatingMap_bundle_apply
     CMDiff n (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) :=
   fun x ↦ (hϕ x).continuousAlternatingMap_bundle_apply (fun i ↦ hv i x)
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending differentiably on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable.
 
-We give here a version of this statement within a set at a point. -/
+We give here a version of this statement within a set at a point.
+-/
 lemma MDifferentiableWithinAt.continuousAlternatingMap_bundle_apply
     (hϕ : MDiffAt[s]
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))
@@ -423,11 +439,13 @@ lemma MDifferentiableWithinAt.continuousAlternatingMap_bundle_apply
   simp only [mdifferentiableWithinAt_continuousAlternatingMap_bundle] at hϕ
   exact hϕ.2.continuousAlternatingMap_apply_of_inCoordinates hv hϕ.1
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending differentiably on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable.
 
-We give here a version of this statement at a point. -/
+We give here a version of this statement at a point.
+-/
 lemma MDifferentiableAt.continuousAlternatingMap_bundle_apply
     (hϕ : MDiffAt
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))
@@ -436,11 +454,13 @@ lemma MDifferentiableAt.continuousAlternatingMap_bundle_apply
     MDiffAt (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) x :=
   MDifferentiableWithinAt.continuousAlternatingMap_bundle_apply hϕ hv
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 alternating linear maps `ϕ m : E₁ (b m) [⋀^ι]→ E₂ (b m)` depending differentiably on `m`.
 One can apply `ϕ m` to `(v₁ m, ..., vᵢ m)`, and the resulting map is differentiable.
 
-We give here a version of this statement on a set. -/
+We give here a version of this statement on a set.
+-/
 lemma MDifferentiableOn.continuousAlternatingMap_bundle_apply
     (hϕ : MDiff[s]
       (fun m ↦ TotalSpace.mk' (F₁ [⋀^ι]→L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x [⋀^ι]→L[𝕜] E₂ x))

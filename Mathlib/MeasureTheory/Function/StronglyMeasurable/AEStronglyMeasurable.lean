@@ -5,6 +5,7 @@ Authors: Rémy Degenne, Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
@@ -20,10 +21,10 @@ Almost everywhere strongly measurable functions form the largest class of functi
 integrated using the Bochner integral.
 
 ## Main definitions
+
 * `AEStronglyMeasurable f μ`: `f` is almost everywhere equal to a `StronglyMeasurable` function.
 * `AEFinStronglyMeasurable f μ`: `f` is almost everywhere equal to a `FinStronglyMeasurable`
   function.
-
 * `AEFinStronglyMeasurable.sigmaFiniteSet`: a measurable set `t` such that
   `f =ᵐ[μ.restrict tᶜ] 0` and `μ.restrict t` is sigma-finite.
 
@@ -39,7 +40,6 @@ measurable functions, as a basis for the Bochner integral.
 
 * [Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
   Springer, 2016.][Hytonen_VanNeerven_Veraar_Wies_2016]
-
 -/
 
 @[expose] public section
@@ -58,11 +58,13 @@ section Definitions
 
 variable [TopologicalSpace β]
 
-/-- A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
+/--
+A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
 equal to the limit of a sequence of simple functions.
 
 One can specify the sigma-algebra according to which simple functions are taken using the
-`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope. -/
+`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope.
+-/
 @[fun_prop]
 def AEStronglyMeasurable [m : MeasurableSpace α] {m₀ : MeasurableSpace α} (f : α → β)
     (μ : Measure[m₀] α := by volume_tac) : Prop :=
@@ -149,7 +151,7 @@ lemma aestronglyMeasurable_id_of_isSeparable [TopologicalSpace α]
     Filter.mem_of_superset h2 (fun x hx ↦ by simp [subset_closure hx])⟩
   have h : StronglyMeasurable ((↑) : closure s → α) := by
     have := h1.closure.secondCountableTopology
-    exact continuous_subtype_val.stronglyMeasurable
+    exact continuous_subtypeVal.stronglyMeasurable
   have : (closure s).piecewise id (fun _ ↦ a) =
       ((↑) : closure s → α).extend ((↑) : closure s → α) (fun _ ↦ a) := by
     ext x
@@ -157,7 +159,7 @@ lemma aestronglyMeasurable_id_of_isSeparable [TopologicalSpace α]
     · simp [Function.extend_val_apply, hx]
     · simp [hx]
   rw [this]
-  exact (MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet).stronglyMeasurable_extend
+  exact (MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet).stronglyMeasurable_extend
     h stronglyMeasurable_const
 
 namespace AEStronglyMeasurable
@@ -242,6 +244,11 @@ theorem _root_.Continuous.aestronglyMeasurable [TopologicalSpace α] [OpensMeasu
     AEStronglyMeasurable f μ :=
   hf.stronglyMeasurable.aestronglyMeasurable
 
+protected theorem eval {δ : Type*} {π : δ → Type*} [∀ i, TopologicalSpace (π i)]
+    {i : δ} {f : α → ∀ i, π i} (hf : AEStronglyMeasurable[m] f μ) :
+    AEStronglyMeasurable[m] (fun x ↦ f x i) μ :=
+  (continuous_apply i).comp_aestronglyMeasurable hf
+
 @[fun_prop]
 protected theorem fst {f : α → β × γ} (hf : AEStronglyMeasurable[m] f μ) :
     AEStronglyMeasurable[m] (fun x ↦ (f x).1) μ :=
@@ -317,10 +324,21 @@ protected theorem inv [Inv β] [ContinuousInv β] (hf : AEStronglyMeasurable[m] 
     AEStronglyMeasurable[m] f⁻¹ μ :=
   ⟨(hf.mk f)⁻¹, hf.stronglyMeasurable_mk.inv, hf.ae_eq_mk.inv⟩
 
+@[to_fun (attr := to_additive)]
+theorem _root_.MeasureTheory.aestronglyMeasurable_inv_iff [InvolutiveInv β] [ContinuousInv β] :
+    AEStronglyMeasurable[m] f⁻¹ μ ↔ AEStronglyMeasurable[m] f μ :=
+  ⟨fun h ↦ by simpa using h.inv, fun h ↦ h.inv⟩
+
 @[to_fun (attr := fun_prop)]
 theorem inv₀ [GroupWithZero β] [ContinuousInv₀ β] [MetrizableSpace β]
     (hf : AEStronglyMeasurable[m] f μ) : AEStronglyMeasurable[m] f⁻¹ μ :=
   ⟨(hf.mk f)⁻¹, hf.stronglyMeasurable_mk.inv₀, hf.ae_eq_mk.inv⟩
+
+@[to_fun]
+theorem _root_.MeasureTheory.aestronglyMeasurable_inv_iff₀
+    [GroupWithZero β] [ContinuousInv₀ β] [MetrizableSpace β] :
+    AEStronglyMeasurable[m] f⁻¹ μ ↔ AEStronglyMeasurable[m] f μ :=
+  ⟨fun h ↦ by simpa using h.inv₀, fun h ↦ h.inv₀⟩
 
 @[to_fun (attr := to_additive (attr := fun_prop))]
 protected theorem div [Group β] [IsTopologicalGroup β] (hf : AEStronglyMeasurable[m] f μ)
@@ -421,7 +439,6 @@ end Order
 ### Big operators: `∏` and `∑`
 -/
 
-
 section Monoid
 
 variable {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousMul M]
@@ -511,20 +528,24 @@ protected theorem norm {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
   continuous_norm.comp_aestronglyMeasurable hf
 
 @[fun_prop]
-protected theorem nnnorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
+protected theorem nnNorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurable (fun x => ‖f x‖₊) μ :=
-  continuous_nnnorm.comp_aestronglyMeasurable hf
+  continuous_nnNorm.comp_aestronglyMeasurable hf
 
-/-- The `enorm` of a strongly a.e. measurable function is a.e. measurable.
+@[deprecated (since := "2026-10-31")] protected alias nnnorm := AEStronglyMeasurable.nnNorm
 
-Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnnorm`, this lemma proves
+/-- The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
+
+Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnNorm`, this lemma proves
 a.e. measurability, **not** a.e. strong measurability. This is an intentional decision:
 for functions taking values in `ℝ≥0∞`, a.e. measurability is much more useful than
 a.e. strong measurability. -/
 @[fun_prop]
-protected theorem enorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
+protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEMeasurable (‖f ·‖ₑ) μ :=
-  (continuous_enorm.comp_aestronglyMeasurable hf).aemeasurable
+  (continuous_eNorm.comp_aestronglyMeasurable hf).aemeasurable
+
+@[deprecated (since := "2026-11-06")] protected alias enorm := AEStronglyMeasurable.eNorm
 
 /-- Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
 
@@ -621,7 +642,7 @@ theorem comp_measurable {γ : Type*} {_ : MeasurableSpace γ} {_ : MeasurableSpa
 theorem comp_quasiMeasurePreserving {γ : Type*} {_ : MeasurableSpace γ} {_ : MeasurableSpace α}
     {f : γ → α} {μ : Measure γ} {ν : Measure α} (hg : AEStronglyMeasurable g ν)
     (hf : QuasiMeasurePreserving f μ ν) : AEStronglyMeasurable (g ∘ f) μ :=
-  (hg.mono_ac hf.absolutelyContinuous).comp_measurable hf.measurable
+  (hg.mono_ac hf.absolutelyContinuous).comp_aemeasurable hf.aemeasurable
 
 theorem isSeparable_ae_range (hf : AEStronglyMeasurable f μ) :
     ∃ t : Set β, IsSeparable t ∧ ∀ᵐ x ∂μ, f x ∈ t := by
@@ -847,7 +868,7 @@ theorem _root_.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul G β] (c
     AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h => by simpa only [inv_smul_smul] using h.fun_const_smul c⁻¹, fun h => h.const_smul c⟩
 
-/-- Multiplying by an a.e. strongly measurable scalar *function* with values in a group preserves
+/-- Multiplying by an a.e. strongly measurable scalar _function_ with values in a group preserves
 a.e. strong measurability. This is the varying-scalar analogue of
 `aestronglyMeasurable_const_smul_iff`. -/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff]
@@ -869,7 +890,7 @@ theorem _root_.aestronglyMeasurable_const_smul_iff₀ [ContinuousConstSMul G₀ 
     AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   (IsUnit.mk0 _ hc).aestronglyMeasurable_const_smul_iff
 
-/-- Multiplying by an almost-everywhere nonzero scalar *function* preserves a.e. strong
+/-- Multiplying by an almost-everywhere nonzero scalar _function_ preserves a.e. strong
 measurability. This is the varying-scalar analogue of `aestronglyMeasurable_const_smul_iff₀`. -/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff₀]
 theorem _root_.aestronglyMeasurable_smul_iff₀ [TopologicalSpace G₀] [ContinuousInv₀ G₀]
@@ -886,7 +907,6 @@ end AEStronglyMeasurable
 end AEStronglyMeasurable
 
 /-! ## Almost everywhere finitely strongly measurable functions -/
-
 
 namespace AEFinStronglyMeasurable
 

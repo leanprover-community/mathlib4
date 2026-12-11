@@ -7,12 +7,12 @@ module
 
 public meta import ImportGraph.Imports.Redundant
 public meta import ImportGraph.Imports.RequiredModules
+public meta import Lean.Elab.DeclModifiers
 public meta import Lean.Elab.DefView
 public meta import Lean.Util.CollectAxioms
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public meta import Lean.Elab.DeclModifiers
 
 /-! # `#min_imports in` a command to find minimal imports
 
@@ -190,6 +190,7 @@ def getDeclName (cmd : Syntax) : CommandElabM Name := do
 
 /-- `getAllDependencies cmd id` takes a `Syntax` input `cmd` and returns the `NameSet` of all the
 declaration names that are implied by
+
 * the `SyntaxNodeKinds`,
 * the attributes of `cmd` (if there are any),
 * the identifiers contained in `cmd`,
@@ -214,6 +215,7 @@ def getAllDependencies (cmd id : Syntax) :
 
 /-- `getAllImports cmd id` takes a `Syntax` input `cmd` and returns the `NameSet` of all the
 module names that are implied by
+
 * the `SyntaxNodeKinds`,
 * the attributes of `cmd` (if there are any),
 * the identifiers contained in `cmd`,

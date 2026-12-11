@@ -16,7 +16,7 @@ locally convex.
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## TODO
 

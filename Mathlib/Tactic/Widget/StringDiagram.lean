@@ -7,12 +7,13 @@ module
 
 public meta import Mathlib.Data.List.Defs
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
+public meta import Mathlib.Tactic.Widget.Penrose.Monoidal
+public meta import ProofWidgets.Component.HtmlDisplay
 public meta import ProofWidgets.Component.Panel.Basic
 public meta import ProofWidgets.Component.PenroseDiagram
+public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Normalize
-public meta import ProofWidgets.Component.HtmlDisplay
-public meta import ProofWidgets.Presentation.Expr
 
 /-!
 # String Diagram Widget
@@ -58,7 +59,6 @@ will sometimes refer to objects and morphisms in monoidal categories as 1-morphi
 respectively, borrowing the terminology of bicategories. Note that the relation between monoidal
 categories and bicategories is formalized in `Mathlib/CategoryTheory/Bicategory/SingleObj.lean`,
 although the string diagram widget does not use it directly.
-
 -/
 
 public meta section
@@ -284,13 +284,11 @@ def mkStringDiagram (nodes : List (List Node)) (strands : List (List Strand)) :
       addConstructor "Mor1" s.toPenroseVar
         "MakeString" [s.startPoint.toPenroseVar, s.endPoint.toPenroseVar]
 
-/-- Penrose dsl file for string diagrams. -/
-def dsl :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.dsl"
+/-- The Penrose domain program for string diagrams. -/
+def dsl := Penrose.monoidalDsl
 
-/-- Penrose sty file for string diagrams. -/
-def sty :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.sty"
+/-- The Penrose style program for string diagrams. -/
+def sty := Penrose.monoidalSty
 
 /-- The kind of the context. -/
 inductive Kind where
@@ -320,7 +318,7 @@ def mkKind (e : Expr) : MetaM Kind := do
     | none => return .none
 
 /-- Given a 2-morphism, return a string diagram. Otherwise `none`. -/
-def stringM? (e : Expr) : MetaM (Option Html) := do
+def stringM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do
   let e ← instantiateMVars e
   let k ← mkKind e
   let x : Option (List (List Node) × List (List Strand)) ← (match k with
@@ -346,7 +344,7 @@ def stringM? (e : Expr) : MetaM (Option Html) := do
       | none => return jsx%{<span>No non-structural morphisms found.</span>}
 
 /-- Help function for displaying two string diagrams in an equality. -/
-def mkEqHtml (lhs rhs : Html) : Html :=
+def mkEqHtml (lhs rhs : ProofWidgets.Html) : ProofWidgets.Html :=
   jsx%{<div className="flex">
     <div className="w-50">
       <details open={true}>
@@ -362,7 +360,7 @@ def mkEqHtml (lhs rhs : Html) : Html :=
 
 /-- Given an equality between 2-morphisms, return a string diagram of the LHS and RHS.
 Otherwise `none`. -/
-def stringEqM? (e : Expr) : MetaM (Option Html) := do
+def stringEqM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do
   let e ← whnfR <| ← instantiateMVars e
   let some (_, lhs, rhs) := e.eq? | return none
   let some lhs ← stringM? lhs | return none
@@ -371,7 +369,7 @@ def stringEqM? (e : Expr) : MetaM (Option Html) := do
 
 /-- Given an 2-morphism or equality between 2-morphisms, return a string diagram.
 Otherwise `none`. -/
-def stringMorOrEqM? (e : Expr) : MetaM (Option Html) := do
+def stringMorOrEqM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do
   forallTelescopeReducing (← whnfR <| ← inferType e) fun xs a => do
     if let some html ← stringM? (mkAppN e xs) then
       return some html
@@ -392,9 +390,9 @@ def stringPresenter : ExprPresenter where
 
 /-- The RPC method for displaying string diagrams. -/
 @[server_rpc_method]
-def rpc (props : PanelWidgetProps) : RequestM (RequestTask Html) :=
+def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.Html) :=
   RequestM.asTask do
-    let html : Option Html ← (do
+    let html : Option ProofWidgets.Html ← (do
       if props.goals.isEmpty then
         return none
       let some g := props.goals[0]? | unreachable!
@@ -421,6 +419,7 @@ open Command
 Display the string diagram for a given term.
 
 Example usage:
+
 ```
 /- String diagram for the equality theorem. -/
 #string_diagram MonoidalCategory.whisker_exchange

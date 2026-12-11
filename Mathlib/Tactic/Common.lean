@@ -100,7 +100,7 @@ public import Mathlib.Tactic.Subsingleton
 public import Mathlib.Tactic.Substs
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 public import Mathlib.Tactic.SudoSetOption
-public import Mathlib.Tactic.SwapVar
+public import Mathlib.Tactic.SwapVar -- deprecated_module: ignore
 public import Mathlib.Tactic.Tauto
 public import Mathlib.Tactic.ToFun
 public import Mathlib.Tactic.TermCongr
@@ -123,6 +123,9 @@ public import Mathlib.Util.TransImports
 public import Mathlib.Util.WhatsNew
 public meta import Lean.Elab.Tactic.Try
 public meta import Lean.Meta.Tactic.Try.Collect
+
+-- Preserve custom import ordering:
+set_option linter.style.header.imports false
 
 /-!
 # Common tactics, linters, and utilities

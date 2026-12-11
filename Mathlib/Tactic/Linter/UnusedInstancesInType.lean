@@ -6,12 +6,7 @@ Authors: Thomas R. Murrills
 module
 
 public meta import Batteries.Lean.Position
-public meta import Lean.Linter.Basic
-public meta import Mathlib.Lean.Elab.InfoTree
-public meta import Mathlib.Lean.Environment
 public meta import Mathlib.Lean.Expr.Basic
-public meta import Batteries.Tactic.Lint.Basic
-public meta import Batteries.Tactic.Lint.Misc
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
@@ -25,7 +20,7 @@ in the remainder of the type. They are registered as linters in `Mathlib.Tactic.
 Currently, these linters only handle theorems. (This also includes `lemma`s and `instance`s of
 `Prop` classes.)
 
-- `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
+* `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
   `Decidable*` instance hypotheses, and could therefore be replaced by `classical` in the proof.
 
 TODO: log on type signature instead of whole command
@@ -117,9 +112,9 @@ structure InstanceOfConcern where
 /--
 Gets the indices `i` (in ascending order) of the binders of a nested `.forallE`,
 `(x₀ : A₀) → (x₁ : A₁) → ⋯ → X`, such that
-- the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
--  `p Aᵢ` is `true`
-- The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
+* the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
+*  `p Aᵢ` is `true`
+* The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
 
 This is like `getForallUnusedInstanceBinderIdxsWhere`, but ignores dependence that arises from
 within proof terms.
@@ -185,7 +180,7 @@ whose types satisfy `p`. (Does not consider the body of the declaration.) Collec
 Since `logOnUnused` will only be run if its argument is nonempty, it is allowed to be expensive.
 
 Note that `p` is non-monadic, and may encounter loose bvars in its argument. This is a performance
-optimization. However, the `Parameter`s are created in a telescope, and their fields will *not*
+optimization. However, the `Parameter`s are created in a telescope, and their fields will _not_
 have loose bound variables.
 -/
 def _root_.Lean.ConstantVal.onUnusedInstancesWhere (decl : ConstantVal)
@@ -254,12 +249,12 @@ section Decidable
 /--
 Checks if `type` is an application of (or forall with return type which is an application of) a
 `Decidable*` constant. Specifically, checks if the constant is one of:
-- `Decidable`
-- `DecidablePred`
-- `DecidableRel`
-- `DecidableEq`
-- `DecidableLE`
-- `DecidableLT`
+* `Decidable`
+* `DecidablePred`
+* `DecidableRel`
+* `DecidableEq`
+* `DecidableLE`
+* `DecidableLT`
 
 Ignores metadata and cleans up annotations.
 -/
@@ -322,7 +317,7 @@ public def unusedDecidableInType (thm : ConstantVal) (bodyRef : Syntax) : CoreM 
       /- Log the warning from the declaration's selection range (usually the declaration name,
       or `instance`) to the body if possible. This underlines the hypotheses and type,
       and makes the warning visible in the infoview when the cursor is within the body. -/
-      let ref := (← findDeclarationSyntaxRange? thm.name).elim (← getRef)
+      let ref := (← findDeclarationSyntaxRange? thm.name).elim bodyRef
         (mkNullNode #[.ofRange ·, bodyRef])
       logLint linter.unusedDecidableInType ref m!"\
         {thm.name.unusedInstancesMsg unusedParams}\n\n\

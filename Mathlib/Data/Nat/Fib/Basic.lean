@@ -20,15 +20,15 @@ proves results about the sequence and introduces methods to compute it quickly.
 
 ## Main definitions
 
-- `Nat.fib` returns the stream of Fibonacci numbers.
+* `Nat.fib` returns the stream of Fibonacci numbers.
 
 ## Main statements
 
-- `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
-- `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
-- `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
-- `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
-- `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
+* `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
+* `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
+* `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
+* `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
+* `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
   compute `fib` (see `Nat.fastFib`).
 
 ## Implementation notes
@@ -44,12 +44,10 @@ Fibonacci numbers, Fibonacci sequence
 
 namespace Nat
 
-
-
 /-- Implementation of the Fibonacci sequence satisfying
 `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.
 
-*Note:* We use a stream iterator for better performance when compared to the naive recursive
+_Note:_ We use a stream iterator for better performance when compared to the naive recursive
 implementation.
 -/
 @[pp_nodot, oeis A000045]
