@@ -10,6 +10,7 @@ public import Mathlib.Algebra.BigOperators.Balance
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Analysis.CStarAlgebra.Basic
+public import Mathlib.Analysis.Complex.NormedField
 public import Mathlib.Analysis.Normed.Group.RadialFunction
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Ring.Finite
@@ -84,10 +85,16 @@ class RCLike (K : semiOutParam Type*) extends DenselyNormedField K, StarRing K,
   le_iff_re_im {z w : K} : z ≤ w ↔ re z ≤ re w ∧ im z = im w
   -- note we cannot put this in the `extends` clause
   [toDecidableEq : DecidableEq K]
+  [toNormedAlgebraComplex : NormedAlgebra K ℂ]
+  algebraMap_complex_ax (z : K) : Algebra.algebraMap K ℂ z = ⟨re z, im z⟩
+  /-- The Galois conjugation of `ℂ` over `K`. -/
+  galoisConj (K) : ℂ →+* ℂ
+  galoisConj_eq_self_iff_ax (z : ℂ) : galoisConj z = z ↔ z ∈ (Algebra.algebraMap K ℂ).range
 
 attribute [instance_reducible] RCLike.toPartialOrder RCLike.toDecidableEq
+  RCLike.toNormedAlgebraComplex
 scoped[ComplexOrder] attribute [instance 100] RCLike.toPartialOrder
-attribute [instance 100] RCLike.toDecidableEq
+attribute [instance 100] RCLike.toDecidableEq RCLike.toNormedAlgebraComplex
 
 end
 
@@ -824,6 +831,10 @@ noncomputable instance Real.instRCLike : RCLike ℝ where
     mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
   mul_im_I_ax _ := by simp only [mul_zero, AddMonoidHom.zero_apply]
   le_iff_re_im := (and_iff_left rfl).symm
+  toNormedAlgebraComplex := inferInstance
+  algebraMap_complex_ax _ := rfl
+  galoisConj := starRingEnd ℂ
+  galoisConj_eq_self_iff_ax z := by simpa [eq_comm] using Complex.conj_eq_iff_real (z := z)
 
 end Instances
 
@@ -1525,6 +1536,23 @@ noncomputable def RCLike.copy_of_normedField {𝕜 : Type*} (h : RCLike 𝕜) (h
   norm_sq_eq_def_ax := by subst h''; exact h.norm_sq_eq_def_ax
   mul_im_I_ax := by subst h''; exact h.mul_im_I_ax
   le_iff_re_im := by subst h''; exact h.le_iff_re_im
+  toNormedAlgebraComplex :=
+    letI := hk
+    { smul := (@Algebra.toSMul _ _ _ (_)
+        (@NormedAlgebra.toAlgebra _ _ _ (_) h.toNormedAlgebraComplex)).smul
+      algebraMap :=
+      { toFun := @Algebra.algebraMap _ _ _ (_)
+          (@NormedAlgebra.toAlgebra _ _ _ (_) h.toNormedAlgebraComplex)
+        map_one' := by subst h''; exact (algebraMap 𝕜 ℂ).map_one'
+        map_mul' := by subst h''; exact (algebraMap 𝕜 ℂ).map_mul'
+        map_zero' := by subst h''; exact (algebraMap 𝕜 ℂ).map_zero'
+        map_add' := by subst h''; exact (algebraMap 𝕜 ℂ).map_add' }
+      commutes' := by subst h''; exact h.toNormedAlgebraComplex.commutes'
+      smul_def' := by subst h''; exact h.toNormedAlgebraComplex.smul_def'
+      norm_smul_le := by subst h''; exact h.toNormedAlgebraComplex.norm_smul_le }
+  algebraMap_complex_ax := by subst h''; exact h.algebraMap_complex_ax
+  galoisConj := h.galoisConj
+  galoisConj_eq_self_iff_ax := by subst h''; exact h.galoisConj_eq_self_iff_ax
 
 /-- Given a normed field `𝕜` satisfying `IsRCLikeNormedField 𝕜`, build an associated `RCLike 𝕜`
 structure on `𝕜` which is definitionally compatible with the given normed field structure. -/

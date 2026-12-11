@@ -21,9 +21,8 @@ This file gathers basic facts of analytic nature on the complex numbers.
 
 ## Main results
 
-This file registers `ℂ` as a normed field, expresses basic properties of the norm, and gives tools
-on the real vector space structure of `ℂ`. Notably, it defines the following functions in the
-namespace `Complex`.
+This file expresses basic properties of the norm on `ℂ`, and gives tools on the real vector space
+structure of `ℂ`. Notably, it defines the following functions in the namespace `Complex`.
 
 |Name              |Type         |Description                                             |
 |------------------|-------------|--------------------------------------------------------|
@@ -42,14 +41,6 @@ We also register the fact that `ℂ` is an `RCLike` field.
 
 assert_not_exists Absorbs
 
-namespace Complex
-
-/-- A shortcut instance to ensure computability; otherwise we get the noncomputable instance
-`Complex.instNormedField.toNormedModule.toModule`. -/
-instance instModuleSelf : Module ℂ ℂ := delta% inferInstance
-
-end Complex
-
 noncomputable section
 
 namespace Complex
@@ -58,19 +49,6 @@ variable {z : ℂ}
 open Topology Filter
 
 open scoped ComplexConjugate
-
-instance : NormedField ℂ where
-  dist_eq _ _ := rfl
-  norm_mul := Complex.norm_mul
-
-instance : DenselyNormedField ℂ where
-  lt_norm_lt r₁ r₂ h₀ hr :=
-    let ⟨x, h⟩ := exists_between hr
-    ⟨x, by rwa [norm_real, Real.norm_of_nonneg (h₀.trans_lt h.1).le]⟩
-
-instance {R : Type*} [NormedField R] [NormedAlgebra R ℝ] : NormedAlgebra R ℂ where
-  norm_smul_le r x := by
-    rw [← algebraMap_smul ℝ r x, real_smul, norm_mul, norm_real, norm_algebraMap']
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
 
@@ -348,6 +326,10 @@ noncomputable instance : RCLike ℂ where
   mul_im_I_ax _ := mul_one _
   toPartialOrder := Complex.partialOrder
   le_iff_re_im := Iff.rfl
+  toNormedAlgebraComplex := NormedAlgebra.id ℂ
+  algebraMap_complex_ax _ := rfl
+  galoisConj := RingHom.id ℂ
+  galoisConj_eq_self_iff_ax _ := by simp
 
 theorem _root_.RCLike.re_eq_complex_re : ⇑(RCLike.re : ℂ →+ ℝ) = Complex.re :=
   rfl
