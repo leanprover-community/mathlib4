@@ -43,7 +43,7 @@ The Koszul complex of a sequence `f₁, …, fᵣ` of elements of `R` is the spe
 
 @[expose] public section
 
-universe u v w w'
+universe u v
 
 open CategoryTheory Category MonoidalCategory Limits Module ModuleCat
 
