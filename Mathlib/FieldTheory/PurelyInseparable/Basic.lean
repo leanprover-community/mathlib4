@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.CharP.IntermediateField
 public import Mathlib.FieldTheory.IsSepClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results about purely inseparable extensions
 

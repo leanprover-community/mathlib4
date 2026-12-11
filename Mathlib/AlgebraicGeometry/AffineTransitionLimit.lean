@@ -13,9 +13,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Connected
 import Mathlib.Algebra.Category.Ring.FinitePresentation
 import Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse limits of schemes with affine transition maps
 
