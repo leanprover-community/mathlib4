@@ -9,8 +9,6 @@ public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 public import Mathlib.Order.OmegaCompletePartialOrder
 
-import Mathlib.Order.Bounds.OrderIso
-
 /-!
 # Complete Partial Orders
 
@@ -107,16 +105,13 @@ end CompletePartialOrder
 
 namespace ULift
 
-lemma isLUB_ulift [Preorder α] [SupSet α] {s : Set (ULift α)} {a : ULift α} :
-    IsLUB s a ↔ IsLUB (ULift.down '' s) a.down :=
-  (ULift.orderIso (α := α).isLUB_image).symm
-
 universe u v in
 instance {α : Type v} [CompletePartialOrder α] : CompletePartialOrder (ULift.{u, v} α) where
   lubOfDirected s hs := by
-    have : up ⁻¹' s = down '' s := Equiv.ulift.image_eq_preimage_symm _ |>.symm
-    rw [isLUB_ulift, down_sSup, this]
-    refine (hs.mono_comp fun _ _ => ULift.down_le.{v}.1).isLUB_sSup
+    rw [isLUB_ulift, down_sSup]
+    refine DirectedOn.isLUB_sSup fun _ hx _ hy ↦ ?_
+    obtain ⟨z, hz, hxz, hyz⟩ := hs _ hx _ hy
+    exact ⟨z.down, hz, hxz, hyz⟩
 
 end ULift
 
