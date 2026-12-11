@@ -336,13 +336,15 @@ theorem le_lmarginalPartialTraj_succ {f : ℕ → (Π n, X n) → ℝ≥0∞} {a
   rw [mem_coe, mem_Iic] at hi
   lia
 
-/-- This is the key theorem to prove the existence of the `traj`:
+/--
+This is the key theorem to prove the existence of the `traj`:
 the `trajContent` of a decreasing sequence of cylinders with empty intersection
 converges to `0`.
 
 This implies the `σ`-additivity of `trajContent`
 (see `addContent_iUnion_eq_sum_of_tendsto_zero`),
-which allows to extend it to the `σ`-algebra by Carathéodory's theorem. -/
+which allows to extend it to the `σ`-algebra by Carathéodory's theorem.
+-/
 theorem trajContent_tendsto_zero {A : ℕ → Set (Π n, X n)}
     (A_mem : ∀ n, A n ∈ measurableCylinders X) (A_anti : Antitone A) (A_inter : ⋂ n, A n = ∅)
     {p : ℕ} (x₀ : Π i : Iic p, X i) :

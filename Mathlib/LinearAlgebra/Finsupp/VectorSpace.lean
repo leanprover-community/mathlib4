@@ -32,9 +32,11 @@ namespace DFinsupp
 variable {ι : Type*} {R : Type*} {M : ι → Type*}
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The direct sum of free modules is free.
+/--
+The direct sum of free modules is free.
 
-Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq. -/
+Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq.
+-/
 noncomputable def basis {η : ι → Type*} (b : ∀ i, Basis (η i) R (M i)) :
     Basis (Σ i, η i) R (Π₀ i, M i) :=
   .ofRepr
@@ -122,8 +124,8 @@ theorem coe_basisSingleOne : (Finsupp.basisSingleOne : ι → ι →₀ R) = fun
   funext fun _ => Basis.apply_eq_iff.mpr rfl
 
 @[simp]
-theorem _root_.Module.Basis.equiv_basisSingleOne (b : Basis ι R M) :
-    b.equiv Finsupp.basisSingleOne (Equiv.refl ι) = b.repr :=
+theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) {ι' : Type*}
+    (e : ι ≃ ι') : b.equiv Finsupp.basisSingleOne e = (b.reindex e).repr :=
   b.ext' fun i ↦ by simp
 
 variable (ι R) in

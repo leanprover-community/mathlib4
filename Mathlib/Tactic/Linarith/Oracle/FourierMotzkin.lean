@@ -98,9 +98,9 @@ and `PComp.vars` contain variable indices.
 * `PComp.implicit` contains the variables that have been implicitly eliminated from `PComp`.
   A variable `n` is said to be *implicitly eliminated* in `p` if it satisfies the following
   properties:
-  - `n` appears in some inequality in the historical set (i.e. in `p.vars`).
-  - `n` does not appear in `p.c.vars` (i.e. it has been eliminated).
-  - `n` was not effectively eliminated.
+  * `n` appears in some inequality in the historical set (i.e. in `p.vars`).
+  * `n` does not appear in `p.c.vars` (i.e. it has been eliminated).
+  * `n` was not effectively eliminated.
 
 We track these sets in order to compute whether the history of a `PComp` is *minimal*.
 Checking this directly is expensive, but effective approximations can be defined in terms of these
@@ -294,6 +294,7 @@ def update (maxVar : ℕ) (comps : PCompSet) : LinarithM Unit := do
 
 /--
 `splitSetByVarSign a comps` partitions the set `comps` into three parts.
+
 * `pos` contains the elements of `comps` in which `a` has a positive coefficient.
 * `neg` contains the elements of `comps` in which `a` has a negative coefficient.
 * `notPresent` contains the elements of `comps` in which `a` has coefficient 0.

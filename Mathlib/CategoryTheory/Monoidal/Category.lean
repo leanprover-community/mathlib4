@@ -892,7 +892,8 @@ theorem tensorLeftTensor_inv_app (X Y Z : C) :
 
 variable (C)
 
-/-- Tensoring on the left, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the left, as a functor from `C` into endofunctors of `C`.
 
 TODO: show this is an op-monoidal functor.
 -/
@@ -904,7 +905,8 @@ instance : (tensoringLeft C).Faithful where
     replace h := congr($h (𝟙_ C))
     simpa using h
 
-/-- Tensoring on the right, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the right, as a functor from `C` into endofunctors of `C`.
 
 We later show this is a monoidal functor.
 -/
