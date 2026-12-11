@@ -115,7 +115,7 @@ variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : 
 
 @[simp]
 theorem lift₀_mk' (x : M) (y : S) : f.lift₀ g hg (f.mk' x y) = g x / g y := by
-  rw [eq_div_iff (hg y).ne_zero, ← lift₀_eq f g hg (y : M), ← map_mul, f.mk'_spec, lift₀_eq]
+  rw [eq_div_iff (hg y).ne_zero, ← lift₀_eq f g hg y, ← map_mul, f.mk'_spec, lift₀_eq]
 
 end GroupWithZero
 

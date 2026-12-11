@@ -860,7 +860,7 @@ variable (S P) in
 of the monoid of ideals of `R` at the principal ideals spanned by elements of `S`. -/
 def localizationMap (h : S ≤ nonZeroDivisors R) :
     (Ideal.spanSubmonoid S).LocalizationMap (FractionalIdeal S P) :=
-  ⟨(coeIdealHom S P : Ideal R →ₙ* FractionalIdeal S P), isLocalizationMap_coeIdealHom S P h⟩
+  ⟨coeIdealHom S P, isLocalizationMap_coeIdealHom S P h⟩
 
 @[simp]
 theorem localizationMap_apply (h : S ≤ nonZeroDivisors R) (I : Ideal R) :

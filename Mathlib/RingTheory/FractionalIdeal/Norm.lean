@@ -57,17 +57,20 @@ noncomputable def absNorm : FractionalIdeal R⁰ K →*₀ ℚ :=
 @[simp]
 theorem coeIdeal_absNorm (I₀ : Ideal R) :
     absNorm (I₀ : FractionalIdeal R⁰ K) = Ideal.absNorm I₀ :=
-  Submonoid.LocalizationMap.lift₀_eq _ _ _ I₀
+  Submonoid.LocalizationMap.lift₀_eq ..
 
 theorem absNorm_eq_div_of_mul_eq {I : FractionalIdeal R⁰ K} {I₀ J₀ : Ideal R} (hJ₀ : J₀ ≠ ⊥)
     (h : (J₀ : FractionalIdeal R⁰ K) * I = I₀) :
     absNorm I = Ideal.absNorm I₀ / Ideal.absNorm J₀ := by
-  rw [eq_div_iff (by simpa), ← coeIdeal_absNorm (K := K), ← coeIdeal_absNorm (K := K), mul_comm,
-    ← map_mul, h]
+  rw [eq_div_iff (by simpa), ← coeIdeal_absNorm (K := K), ← map_mul, mul_comm, h, coeIdeal_absNorm]
+
+theorem absNorm_eq_num_div_den (I : FractionalIdeal R⁰ K) :
+    absNorm I = Ideal.absNorm I.num / Ideal.absNorm (Ideal.span {(I.den : R)}) :=
+  absNorm_eq_div_of_mul_eq (by simp)
+    (by rw [coeIdeal_span_singleton]; exact den_mul_self_eq_num' R⁰ K I)
 
 theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
-  rw [absNorm_eq_div_of_mul_eq (J₀ := Ideal.span {(I.den : R)}) (I₀ := I.num) (by simp)
-    (by rw [coeIdeal_span_singleton]; exact den_mul_self_eq_num' R⁰ K I)]
+  rw [absNorm_eq_num_div_den]
   positivity
 
 theorem absNorm_bot : absNorm (⊥ : FractionalIdeal R⁰ K) = 0 := by
@@ -94,8 +97,7 @@ theorem absNorm_eq' {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
     absNorm I = (Ideal.absNorm I₀ : ℚ) / |Algebra.norm ℤ (a : R)| := by
   rw [Int.abs_eq_natAbs, Int.cast_natCast, ← Ideal.absNorm_span_singleton]
   refine absNorm_eq_div_of_mul_eq (by simp) ?_
-  rwa [← coeToSubmodule_inj, coeToSubmodule_mul, coeIdeal_span_singleton,
-    coeToSubmodule_spanSingleton, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
+  simpa [← coeToSubmodule_inj, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
 
 theorem absNorm_eq (I : FractionalIdeal R⁰ K) :
     absNorm I = (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| :=
@@ -142,14 +144,12 @@ variable (R) in
 theorem absNorm_span_singleton (x : K) :
     absNorm (spanSingleton R⁰ x) = |(Algebra.norm ℚ x)| := by
   obtain ⟨d, ⟨r, hr⟩⟩ := IsLocalization.exists_integer_multiple R⁰ x
-  rw [absNorm_eq' d (Ideal.span {r})]
-  · rw [div_eq_iff (by simp), Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs,
-      show ((Algebra.norm ℤ _) : ℚ) = algebraMap ℤ ℚ (Algebra.norm ℤ _) by rfl,
-      ← Algebra.norm_localization ℤ ℤ⁰ (Sₘ := K), hr, Algebra.smul_def, map_mul, abs_mul, mul_comm,
-      Int.cast_abs, show ((Algebra.norm ℤ _) : ℚ) = algebraMap ℤ ℚ (Algebra.norm ℤ _) by rfl,
-      ← Algebra.norm_localization ℤ ℤ⁰ (Sₘ := K)]
-  · rw [Submodule.map_span, Set.image_singleton, Algebra.linearMap_apply, hr, Submonoid.smul_def,
-      coeToSubmodule_spanSingleton, Submodule.smul_span, Set.smul_set_singleton]
+  have h z : Algebra.norm ℤ z = Algebra.norm ℚ (algebraMap R K z) := by
+    simp [Algebra.norm_localization ℤ ℤ⁰]
+  rw [absNorm_eq_div_of_mul_eq (I₀ := .span {r}) (J₀ := .span {↑d}) (by simp)
+    (by simpa [Algebra.smul_def] using congr(spanSingleton R⁰ $hr.symm)), div_eq_iff (by simp),
+    mul_comm]
+  simp [Algebra.smul_def, h, hr]
 
 end IsLocalization
 
