@@ -315,7 +315,7 @@ private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
   let := spectralOrder A
   let := spectralOrderedRing A
   simp_rw [isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall]
-  simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_ofPred_eq,
+  simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_ofPred,
     mem_inter_iff] at he ⊢
   refine ⟨⟨⟨posPart_nonneg e, ?_⟩, ?_⟩, ⟨⟨negPart_nonneg e, ?_⟩, ?_⟩⟩
   on_goal 2 4 => intro x hx y hy ⟨α, β, hα, hβ, hαβ, h⟩
@@ -355,7 +355,7 @@ theorem mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_a
   refine ⟨fun he ↦ ⟨he.1.1, ?_⟩, fun he ↦ ?_⟩
   · have h1 := isStarProjection_negPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
     have h2 := isStarProjection_posPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
-    simp only [mem_extremePoints_iff_left, mem_inter_iff, mem_ofPred_eq, mem_closedBall_zero_iff]
+    simp only [mem_extremePoints_iff_left, mem_inter_iff, mem_ofPred, mem_closedBall_zero_iff]
       at he
     rw [Unitary.mem_iff, he.1.1, and_self, ← posPart_sub_negPart e he.1.1]
     simp only [mul_sub, sub_mul, h2.isIdempotentElem.eq, negPart_mul_posPart, sub_zero,
