@@ -177,7 +177,7 @@ lemma algebraMap_apply (r : R') (i : ι) [DecidableEq ι] :
   have : Pi.mulSingle i (algebraMap R' (A i) r) = update (fun i ↦ 1) i (r • 1) := by
     rw [Algebra.algebraMap_eq_smul_one]; rfl
   rw [this, ← smul_one_smul R r (1 : A i), MultilinearMap.map_update_smul, update_eq_self,
-    smul_one_smul, Pi.one_def]
+    RingHom.id_apply, smul_one_smul, Pi.one_def]
 
 /--
 The map `Aᵢ ⟶ ⨂ᵢ Aᵢ` given by `a ↦ 1 ⊗ ... ⊗ a ⊗ 1 ⊗ ...`
@@ -188,7 +188,7 @@ def singleAlgHom [DecidableEq ι] (i : ι) : A i →ₐ[R] ⨂[R] i, A i where
   map_one' := by simp only [map_one]; rfl
   map_mul' a a' := by simp [map_mul]
   map_zero' := MultilinearMap.map_update_zero _ _ _
-  map_add' _ _ := MultilinearMap.map_update_add _ _ _ _ _
+  map_add' _ _ := MultilinearMap.map_update_add ..
   commutes' r := show tprodCoeff R _ _ = r • tprodCoeff R _ _ by
     rw [Algebra.algebraMap_eq_smul_one, ← Pi.one_apply, MonoidHom.mulSingle_apply, Pi.mulSingle,
       smul_tprodCoeff]

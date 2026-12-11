@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.Notation
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Definition and notation for positive natural numbers -/
 
 @[expose] public section
@@ -39,7 +42,7 @@ instance coePNatNat : Coe ℕ+ ℕ :=
   ⟨PNat.val⟩
 
 instance : Repr ℕ+ :=
-  ⟨fun n n' => reprPrec n.1 n'⟩
+  ⟨fun n n' => reprPrec n.val n'⟩
 
 instance : One ℕ+ :=
   ⟨⟨1, Nat.zero_lt_one⟩⟩
@@ -49,7 +52,6 @@ instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
 
 namespace PNat
 
-@[simp]
 lemma mk_one : PNat.mk 1 Nat.zero_lt_one = (1 : ℕ+) :=
   rfl
 
@@ -67,7 +69,7 @@ theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Subtype.ext_iff.symm
 
 instance : Add ℕ+ where
-  add m n := ⟨m.1 + n.1, Nat.add_pos_right m.val n.property⟩
+  add m n := ⟨m.val + n.val, Nat.add_pos_right m.val n.property⟩
 
 /-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
 not only to `Prop`. -/
@@ -102,7 +104,7 @@ theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
 def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) :
     (∀ k, (∀ m, m < k → p m) → p k) → p n
   | IH => IH _ fun a _ => strongInductionOn a IH
-termination_by n.1
+termination_by n.val
 
 /-- We now define a long list of structures on ℕ+ induced by
 similar structures on ℕ. Most of these behave in a completely
@@ -127,7 +129,7 @@ theorem coe_lt_coe (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
 
 @[simp]
 theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.2
+  n.property
 
 theorem eq {m n : ℕ+} : (m : ℕ) = n → m = n :=
   Subtype.ext
@@ -137,18 +139,10 @@ theorem coe_injective : Function.Injective PNat.val :=
 
 @[simp]
 theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  Nat.ne_of_gt n.2
+  Nat.ne_of_gt n.property
 
 instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
   ⟨a.ne_zero⟩
-
-@[deprecated "use `one_le`" (since := "2026-05-07")]
-protected theorem one_le (n : ℕ+) : (1 : ℕ+) ≤ n :=
-  n.2
-
-@[deprecated "use `not_lt_one`" (since := "2026-05-07")]
-protected theorem not_lt_one (n : ℕ+) : ¬n < 1 :=
-  Nat.not_lt_of_ge n.2
 
 instance : Inhabited ℕ+ :=
   ⟨1⟩

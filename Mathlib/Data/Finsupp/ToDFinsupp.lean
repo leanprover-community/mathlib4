@@ -61,11 +61,9 @@ these arguments are also present on the `noncomputable` equivs.
 
 @[expose] public section
 
-
 variable {ι : Type*} {R : Type*} {M : Type*}
 
 /-! ### Basic definitions and lemmas -/
-
 
 section Defs
 
@@ -74,7 +72,7 @@ def Finsupp.toDFinsupp [Zero M] (f : ι →₀ M) : Π₀ _ : ι, M where
   toFun := f
   support' :=
     Trunc.mk
-      ⟨f.support.1, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
+      ⟨f.support.val, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
 
 @[simp]
 theorem Finsupp.toDFinsupp_coe [Zero M] (f : ι →₀ M) : ⇑f.toDFinsupp = f :=
@@ -97,11 +95,13 @@ theorem toDFinsupp_support (f : ι →₀ M) : f.toDFinsupp.support = f.support 
   ext
   simp
 
-/-- Interpret a homogeneous `DFinsupp` as a `Finsupp`.
+/--
+Interpret a homogeneous `DFinsupp` as a `Finsupp`.
 
 Note that the elaborator has a lot of trouble with this definition - it is often necessary to
 write `(DFinsupp.toFinsupp f : ι →₀ M)` instead of `f.toFinsupp`, as for some unknown reason
-using dot notation or omitting the type ascription prevents the type being resolved correctly. -/
+using dot notation or omitting the type ascription prevents the type being resolved correctly.
+-/
 def DFinsupp.toFinsupp (f : Π₀ _ : ι, M) : ι →₀ M :=
   ⟨f.support, f, fun i => by simp only [DFinsupp.mem_support_iff]⟩
 
@@ -133,7 +133,6 @@ end
 end Defs
 
 /-! ### Lemmas about arithmetic operations -/
-
 
 section Lemmas
 
@@ -197,7 +196,6 @@ end DFinsupp
 end Lemmas
 
 /-! ### Bundled `Equiv`s -/
-
 
 section Equivs
 

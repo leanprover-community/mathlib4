@@ -24,7 +24,7 @@ deriving instance AddLeftMono, AddLeftStrictMono,
 namespace PNat
 
 @[gcongr, mono]
-theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.2.ne' h
+theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.property.ne' h
 
 @[gcongr, mono]
 theorem natPred_monotone : Monotone natPred :=
@@ -102,17 +102,10 @@ instance instOrderBot : OrderBot ℕ+ where
   bot_le a := a.property
 
 instance : IsBotOneClass ℕ+ where
-  isBot_one a := a.2
+  isBot_one a := a.property
 
 @[simp]
 theorem bot_eq_one : (⊥ : ℕ+) = 1 :=
   rfl
-
-@[deprecated le_one_iff_eq_one +typeChanged (since := "2026-05-07")]
-theorem le_one_iff {n : ℕ+} : n ≤ 1 ↔ n = 1 := by
-  simp
-
-@[deprecated one_lt_of_gt +typeChanged (since := "2026-05-07")]
-theorem one_lt_of_lt {a b : ℕ+} (hab : a < b) : 1 < b := hab.one_lt
 
 end PNat
