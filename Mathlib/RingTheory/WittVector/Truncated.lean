@@ -40,7 +40,7 @@ open Function (Injective Surjective)
 
 noncomputable section
 
-variable {p : ℕ} [Fact p.Prime] (n : ℕ) (R : Type*)
+variable {p : ℕ} [Fact p.Prime] (n : ℕ) (R : Type*) [CommRing R]
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
@@ -57,10 +57,10 @@ and under this assumption we construct a ring structure on `TruncatedWittVector 
 equal as types but will have different ring operations.)
 -/
 @[nolint unusedArguments]
-def TruncatedWittVector (p : ℕ) [Fact p.Prime] (n : ℕ) (R : Type*) :=
+def TruncatedWittVector (p : ℕ) [Fact p.Prime] (n : ℕ) (R : Type*) [CommRing R] :=
   Fin n → R
 
-instance (p n : ℕ) [Fact p.Prime] (R : Type*) [Inhabited R] :
+instance (p n : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] :
     Inhabited (TruncatedWittVector p n R) :=
   ⟨fun _ => default⟩
 
