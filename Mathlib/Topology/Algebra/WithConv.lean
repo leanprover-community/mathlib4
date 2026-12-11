@@ -9,6 +9,9 @@ public import Mathlib.Algebra.WithConv
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological, uniform and metric structures on `WithConv`
 

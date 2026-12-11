@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Algebra.WithConv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed structures on `WithConv`
 
