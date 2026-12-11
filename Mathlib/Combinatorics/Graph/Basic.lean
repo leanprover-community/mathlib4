@@ -25,7 +25,7 @@ and these objects are also formalized as `SimpleGraph`.
 
 This module defines `Graph α β` for a vertex type `α` and an edge type `β`,
 and gives basic API for incidence, adjacency and extensionality.
-The design broadly follows {cite "Chou1994"}[Chou1994].
+The design broadly follows {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 

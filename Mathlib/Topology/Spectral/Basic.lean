@@ -24,7 +24,7 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 ## References
 
-See {cite "stacks-project"}[stacks-project], tag 08YF for details.
+See {cite "stacks-project"}[Stacks Project], tag 08YF for details.
 -/
 
 public section

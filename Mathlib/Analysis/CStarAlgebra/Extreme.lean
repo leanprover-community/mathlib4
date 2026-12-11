@@ -235,7 +235,7 @@ lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
 
 To upgrade a non-unital C⋆-algebra to a unital one, use `IsUnital.toCStarAlgebra`.
 
-This is 1.6.1 from {cite "sakai1971"}[sakai1971]. -/
+This is 1.6.1 from {cite "sakai1971"}[Sakai 1971]. -/
 theorem CStarAlgebra.isUnital_iff :
     IsUnital A ↔ (extremePoints ℝ (closedBall (0 : A) 1)).Nonempty := by
   rw [nonempty_def]

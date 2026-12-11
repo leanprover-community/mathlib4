@@ -33,7 +33,7 @@ already follows from the sheaf category being abelian.
 
 ## References
 
-We follow the proof of Proposition 3.4.13 in {cite "borceux-vol3"}[borceux-vol3]
+We follow the proof of Proposition 3.4.13 in {cite "borceux-vol3"}[Borceux 1994]
 _Handbook of Categorical Algebra: Volume 3, Sheaf Theory_, by Borceux, 1994.
 The first part of that proof, the result for presheaf categories, is proved in the file
 `Mathlib.CategoryTheory.Functor.RegularEpi`.

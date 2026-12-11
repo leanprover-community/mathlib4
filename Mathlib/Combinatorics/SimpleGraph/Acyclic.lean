@@ -35,7 +35,7 @@ This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 The structure of the proofs for `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree`, including
 supporting lemmas about `SimpleGraph.IsBridge`, generally follows the high-level description
-for these theorems for multigraphs from {cite "Chou1994"}[Chou1994].
+for these theorems for multigraphs from {cite "Chou1994"}[Chou 1994].
 
 ## Tags
 

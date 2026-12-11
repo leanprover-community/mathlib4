@@ -22,7 +22,7 @@ homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph
-counterparts in {cite "Chou1994"}[Chou1994].
+counterparts in {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 

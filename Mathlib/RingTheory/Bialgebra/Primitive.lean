@@ -53,7 +53,7 @@ lemma IsPrimitiveElem.ne_one [Nontrivial R] (ha : IsPrimitiveElem R a) : a ≠ 1
 
 variable [IsCancelAdd A]
 
-/-- See Proposition 1.4.17 in {cite "GrinbergReiner2020"}[GrinbergReiner2020]. -/
+/-- See Proposition 1.4.17 in {cite "GrinbergReiner2020"}[Grinberg–Reiner 2020]. -/
 lemma counit_eq_zero_of_comul_eq_tmul_add_tmul (ha : comul a = 1 ⊗ₜ[R] a + a ⊗ₜ[R] 1) :
     counit (R := R) a = 0 :=
   Coalgebra.counit_eq_zero_of_comul_eq_tmul_add_tmul counit_one counit_one ha
