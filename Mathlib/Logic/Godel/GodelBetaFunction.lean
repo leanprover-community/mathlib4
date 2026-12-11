@@ -28,7 +28,7 @@ definability is needed for the proof of the First Incompleteness Theorem.
 
 ## Main result
 
-- `beta_unbeta_coe`: Gödel's Beta Function Lemma.
+* `beta_unbeta_coe`: Gödel's Beta Function Lemma.
 
 ## Implementation notes
 
@@ -37,7 +37,7 @@ and other key results from the repository https://github.com/iehality/lean4-logi
 
 ## References
 
-* [R. Kaye, *Models of Peano arithmetic*][kaye1991]
+* [R. Kaye, _Models of Peano arithmetic_][kaye1991]
 * <https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function>
 
 ## Tags

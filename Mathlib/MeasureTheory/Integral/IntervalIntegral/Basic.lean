@@ -64,7 +64,7 @@ variable {ι 𝕜 ε ε' E F A : Type*} [NormedAddCommGroup E]
 ### Integrability on an interval
 -/
 
-/-- A function `f` is called *interval integrable* with respect to a measure `μ` on an unordered
+/-- A function `f` is called _interval integrable_ with respect to a measure `μ` on an unordered
 interval `a..b` if it is integrable on both intervals `(a, b]` and `(b, a]`. One of these
 intervals is always empty, so this property is equivalent to `f` being integrable on
 `(min a b, max a b]`. -/
@@ -181,10 +181,10 @@ end
 
 /-!
 ## Basic properties of interval integrability
-- interval integrability is symmetric, reflexive, transitive
-- monotonicity and strong measurability of the interval integral
-- if `f` is interval integrable, so are its absolute value and norm
-- arithmetic properties
+* interval integrability is symmetric, reflexive, transitive
+* monotonicity and strong measurability of the interval integral
+* if `f` is interval integrable, so are its absolute value and norm
+* arithmetic properties
 -/
 namespace IntervalIntegrable
 
@@ -601,11 +601,13 @@ theorem intervalIntegrable_of_even
   (intervalIntegrable_of_even₀ h₁f h₂f ha).symm.trans (b := 0)
     (intervalIntegrable_of_even₀ h₁f h₂f hb)
 
-/-- An odd function is interval integrable (with respect to the volume measure) on every interval
+/--
+An odd function is interval integrable (with respect to the volume measure) on every interval
 of the form `0..x` if it is interval integrable (with respect to the volume measure) on every
 interval of the form `0..x`, for positive `x`.
 
-See `intervalIntegrable_of_odd` for a stronger result. -/
+See `intervalIntegrable_of_odd` for a stronger result.
+-/
 lemma intervalIntegrable_of_odd₀ (h₁f : ∀ x, -f x = f (-x))
     (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {t : ℝ} :
     IntervalIntegrable f volume 0 t := by
@@ -640,7 +642,8 @@ Suppose that `f : ℝ → E` has a finite limit at `l' ⊓ ae μ`. Then `f` is i
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable_ae` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Measure ℝ}
     {l l' : Filter ℝ} (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l']
     [IsMeasurablyGenerated l'] (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f (l' ⊓ ae μ) (𝓝 c))
@@ -649,7 +652,8 @@ theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Me
   have := (hf.integrableAtFilter_ae hfm hμ).eventually
   ((hu.Ioc hv).eventually this).and <| (hv.Ioc hu).eventually this
 
-/-- Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
+/--
+Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
 eventually includes `Ioc u v` as both `u` and `v` tend to `l`. Let `μ` be a measure finite at `l'`.
 
 Suppose that `f : ℝ → E` has a finite limit at `l`. Then `f` is interval integrable on `u..v`
@@ -657,7 +661,8 @@ provided that both `u` and `v` tend to `l`.
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable {f : ℝ → E} {μ : Measure ℝ} {l l' : Filter ℝ}
     (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l'] [IsMeasurablyGenerated l']
     (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f l' (𝓝 c)) {u v : ι → ℝ} {lt : Filter ι}

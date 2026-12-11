@@ -692,7 +692,8 @@ protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
 variable {𝕜 : Type*} [TopologicalSpace 𝕜]
 variable (s : Set C(α, 𝕜)) (f : s) (x : α)
 
-/-- A set of continuous maps "separates points strongly"
+/--
+A set of continuous maps "separates points strongly"
 if for each pair of distinct points there is a function with specified values on them.
 
 We give a slightly unusual formulation, where the specified values are given by some
@@ -709,7 +710,8 @@ def Set.SeparatesPointsStrongly (s : Set C(α, 𝕜)) : Prop :=
 
 variable [Field 𝕜] [IsTopologicalRing 𝕜]
 
-/-- Working in continuous functions into a topological field,
+/--
+Working in continuous functions into a topological field,
 a subalgebra of functions that separates points also separates points strongly.
 
 By the hypothesis, we can find a function `f` so `f x ≠ f y`.
