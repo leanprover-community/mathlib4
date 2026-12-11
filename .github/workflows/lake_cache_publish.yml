@@ -11,7 +11,7 @@ name: Publish Lake cache
 # - `publish` uploads the staged files with a short-lived credential from the
 #   cache broker.
 # - `backfill_range` finds the preceding cached commit on master.
-# - `stage_backfill` imports both endpoint mappings, builds the intervening
+# - `stage_backfill` downloads both endpoint caches, builds the intervening
 #   commits in order, and stages their artifacts without upload credentials.
 # - `publish_backfill` uploads the artifacts and each commit's mappings.
 # - `consume` builds a project that requires mathlib at the published commit,
@@ -417,11 +417,11 @@ jobs:
           }
           for sha in "$BACKFILL_FROM" "$BUILT_SHA"; do
             checkout "$sha"
-            # An argument requests mappings only. writeMap adds entries keyed
-            # by input hash; it does not replace the package's other entries.
-            # Checkout each endpoint so its manifest and toolchain select the
-            # correct dependency revisions, even if the pins differ.
-            sandbox lake env ../tools-branch/.lake/build/bin/cache get --lake-cache Mathlib
+            # With no module argument, get batches artifact downloads. The
+            # second get skips artifacts already present. writeMap adds entries
+            # by input hash, so both endpoint mappings remain available.
+            # Checkout each endpoint to use its own manifest and toolchain.
+            sandbox lake env ../tools-branch/.lake/build/bin/cache get --lake-cache
           done
           printf '| Commit | Seconds | Built | Fetched |\n| --- | ---: | ---: | ---: |\n' >> "$GITHUB_STEP_SUMMARY"
           while read -r sha; do
@@ -549,6 +549,8 @@ jobs:
           # The uploader needs the manifest and toolchain of EACH revision.
           # Read them as data from Git. Do not load historical lakefiles while
           # holding upload credentials. CacheM locates Mathlib via LEAN_SRC_PATH.
+          # put guards artifact uploads with If-None-Match: *. Each SHA gets
+          # its own revision mappings; existing artifacts are never overwritten.
           touch "$metadata/Mathlib.lean"
           while read -r sha; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
