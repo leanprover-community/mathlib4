@@ -6,7 +6,11 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Group action on the upper half-plane
@@ -296,7 +300,7 @@ theorem specialLinearGroup_apply {R : Type*} [CommRing R] [Algebra R ℝ] (g : S
       (coe_specialLinearGroup_apply g z ▸ (g • z).im_pos) := by
   ext; simp [coe_specialLinearGroup_apply]
 
-/-! these next few lemmas are *not* flagged `@simp` because of the constructors on the RHS;
+/-! these next few lemmas are _not_ flagged `@simp` because of the constructors on the RHS;
 instead we use the versions with coercions to `ℂ` as simp lemmas instead. -/
 
 theorem modular_S_smul (z : ℍ) :
@@ -391,6 +395,11 @@ lemma denom_J_mul (g : GL (Fin 2) ℝ) (τ : ℂ) : denom (J * g) τ = denom g �
   simp [denom, vecMul, vecHead, vecTail]
 
 end J
+
+lemma upperRightHom_smul (r : ℝ) (τ : ℍ) :
+    GeneralLinearGroup.upperRightHom r • τ = r +ᵥ τ := by
+  ext
+  simp [coe_smul, coe_vadd, σ, num, denom, add_comm]
 
 end UpperHalfPlane
 

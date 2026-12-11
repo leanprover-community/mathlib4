@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Characterization of positive continuous linear functionals on C⋆-algebras
 
 In this file we show that a continuous linear functional `f` on a non-unital C⋆-algebra is

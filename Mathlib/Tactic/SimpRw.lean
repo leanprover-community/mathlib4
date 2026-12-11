@@ -68,7 +68,8 @@ namespace Mathlib.Tactic
 open Lean Elab.Tactic
 open Parser.Tactic (optConfig rwRuleSeq location getConfigItems)
 
-/-- A version of `withRWRulesSeq` (in core) that doesn't attempt to find equation lemmas, and simply
+/--
+A version of `withRWRulesSeq` (in core) that doesn't attempt to find equation lemmas, and simply
 passes the rw rules on to `x`.
 
 In this case, `x` passes the rules to `simp only`, and `simp only` already finds the equation

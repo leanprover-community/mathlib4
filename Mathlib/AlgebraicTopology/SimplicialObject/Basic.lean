@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplicial objects in a category.
 
@@ -19,14 +22,14 @@ A simplicial object in a category `C` is a `C`-valued presheaf on `SimplexCatego
 
 The following notations can be enabled via `open Simplicial`.
 
-- `X _⦋n⦌` denotes the `n`-th term of a simplicial object `X`, where `n : ℕ`.
-- `X ^⦋n⦌` denotes the `n`-th term of a cosimplicial object `X`, where `n : ℕ`.
+* `X _⦋n⦌` denotes the `n`-th term of a simplicial object `X`, where `n : ℕ`.
+* `X ^⦋n⦌` denotes the `n`-th term of a cosimplicial object `X`, where `n : ℕ`.
 
 The following notations can be enabled via
 `open CategoryTheory.SimplicialObject.Truncated`.
 
-- `X _⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated simplicial object `X`.
-- `X ^⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated cosimplicial object `X`.
+* `X _⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated simplicial object `X`.
+* `X ^⦋m⦌ₙ` denotes the `m`-th term of an `n`-truncated cosimplicial object `X`.
 -/
 
 @[expose] public section
@@ -277,7 +280,6 @@ def truncationCompTrunc {n m : ℕ} (h : m ≤ n) :
 
 end Truncation
 
-
 noncomputable section
 
 /-- The n-skeleton as a functor `SimplicialObject.Truncated C n ⥤ SimplicialObject C`. -/
@@ -307,7 +309,6 @@ end
 section adjunctions
 /- When the left and right Kan extensions exist, `Truncated.sk n` and `Truncated.cosk n`
 respectively define left and right adjoints to `truncation n`. -/
-
 
 variable (n : ℕ)
 variable [∀ (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C),

@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Unramified.LocalRing
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.QuasiFinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification index
 
@@ -42,14 +45,16 @@ section
 variable {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R] [Algebra R S]
 
 open scoped Classical in
-/-- Let `S/R` be an extension of rings, and let `q` be a prime ideal of `S` lying over a prime ideal
+/--
+Let `S/R` be an extension of rings, and let `q` be a prime ideal of `S` lying over a prime ideal
 `p` of `R`. Let `Sq` be the localization of `S` and `q`, and let `pSq` be the image of `p` in `Sq`.
 Then the ramification index of `q` over `R` is defined to be the length of the quotient `Sq/pSq` as
 an `Sq`-module.
 
 When `q` is not prime, we use a junk value of `0`.
 
-This will eventually replace the existing definition of `Ideal.ramificationIdx'`. -/
+This will eventually replace the existing definition of `Ideal.ramificationIdx'`.
+-/
 noncomputable def ramificationIdx : ℕ :=
   if _ : q.IsPrime then
     letI Sq := Localization.AtPrime q
@@ -162,11 +167,13 @@ theorem ramificationIdx_pos_of_mem_minimalPrimes [q.LiesOver p] [q.IsPrime]
     rwa [← hmax.eq_of_le IsPrime.ne_top' (h1 (IsLocalRing.le_maximalIdeal_of_isPrime (r.under Sq)))]
 
 variable {p} in
-/-- This theorem proves positivity of `ramificationIdx` when `S` is a Dedekind domain.
+/--
+This theorem proves positivity of `ramificationIdx` when `S` is a Dedekind domain.
 
 In particular, the dimension and Noetherian assumptions hold under `[IsDedekindDomain S]`.
 
-See `Ideal.ramificationIdx_pos` for a version that holds when `S` is finite as an `R`-module. -/
+See `Ideal.ramificationIdx_pos` for a version that holds when `S` is finite as an `R`-module.
+-/
 theorem ramificationIdx_pos_of_isDedekindDomain [q.IsPrime] [q.LiesOver p]
     (hp : p.map (algebraMap R S) ≠ ⊥) [Ring.DimensionLEOne S]
     [IsNoetherianRing (Localization.AtPrime q ⧸ p.map (algebraMap R (Localization.AtPrime q)))] :
@@ -175,11 +182,13 @@ theorem ramificationIdx_pos_of_isDedekindDomain [q.IsPrime] [q.LiesOver p]
     (mem_minimalPrimes_of_ne_bot hp (map_le_of_le_comap (q.over_def p).le))
 
 variable {p} in
-/-- This theorem proves positivity of `ramificationIdx` when `S` is a Dedekind domain.
+/--
+This theorem proves positivity of `ramificationIdx` when `S` is a Dedekind domain.
 
 In particular, the dimension and Noetherian assumptions hold under `[IsDedekindDomain S]`.
 
-See `Ideal.ramificationIdx_pos` for a version that holds when `S` is finite as an `R`-module. -/
+See `Ideal.ramificationIdx_pos` for a version that holds when `S` is finite as an `R`-module.
+-/
 theorem ramificationIdx_pos_of_isDedekindDomain' [q.IsPrime] [q.LiesOver p]
     (hp : p ≠ ⊥) [FaithfulSMul R S] [Ring.DimensionLEOne S]
     [IsNoetherianRing (Localization.AtPrime q ⧸ p.map (algebraMap R (Localization.AtPrime q)))] :
@@ -187,12 +196,14 @@ theorem ramificationIdx_pos_of_isDedekindDomain' [q.IsPrime] [q.LiesOver p]
   ramificationIdx_pos_of_isDedekindDomain q (map_ne_bot_of_ne_bot hp)
 
 variable (R) in
-/-- This theorem proves positivity of `ramificationIdx` when `S` is finite as an `R`-module.
+/--
+This theorem proves positivity of `ramificationIdx` when `S` is finite as an `R`-module.
 
 In particular, the integrality and Noetherian assumptions hold under `[Module.Finite R S]`.
 
 See `Ideal.ramificationIdx_pos_of_isDedekindDomain` for a version that holds when `S` is a Dedekind
-domain. -/
+domain.
+-/
 theorem ramificationIdx_pos [q.IsPrime] [Algebra.IsIntegral R S]
     [IsNoetherianRing (Localization.AtPrime q ⧸
       (q.under R).map (algebraMap R (Localization.AtPrime q)))] :
@@ -245,8 +256,33 @@ theorem ramificationIdx_eq_multiplicity [IsDedekindDomain S]
     multiplicity_eq_of_emultiplicity_eq_some (emultiplicity_eq_count_normalizedFactors
       (prime_of_isPrime hq inferInstance).irreducible hp), normalize_eq]
 
+theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekindDomain R]
+    [q.LiesOver p] [q.IsPrime] (hq : q ≠ ⊥) (I : Ideal R) :
+    multiplicity q (I.map (algebraMap R S)) = q.ramificationIdx R * multiplicity p I := by
+  by_cases hI : I = ⊥
+  · simp [hI]
+  have hpq : FiniteMultiplicity p I := finiteMultiplicity (isPrime_of_liesOver q p).ne_top hI
+  have hqp : q.comap (algebraMap R S) = p := (Ideal.over_def q p).symm
+  by_cases hp : p.map (algebraMap R S) = ⊥
+  · have hq1 : multiplicity q (I.map (algebraMap R S)) = 0 := by
+      by_cases hI : I.map (algebraMap R S) = ⊥
+      · rw [hI, bot_eq_zero, multiplicity_zero_right]
+      · apply multiplicity_eq_zero_of_not_dvd
+        contrapose hI
+        rw [dvd_iff_le, map_le_iff_le_comap, hqp] at hI
+        grw [eq_bot_iff, hI, hp]
+    have hq2 : q.ramificationIdx R = 0 := by
+      have := isDiscreteValuationRing_of_dedekind_domain S hq (Localization.AtPrime q)
+      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, Module.length_quotient,
+        ← map_map, hp, map_bot, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+    rw [hq1, hq2, zero_mul]
+  · rw [ramificationIdx_eq_multiplicity p q hp]
+    refine multiplicity_map_eq_mul (prime_of_isPrime hq ‹_›) hpq (mapHom (algebraMap R S)) ?_
+    simp [dvd_iff_le, map_le_iff_le_comap, hqp]
+
 end IsDedekindDomain
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
     [q.LiesOver p] [hq : q.IsPrime] (hpS : p.map (algebraMap R S) ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
@@ -254,15 +290,18 @@ theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
   rw [IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hpS hq hq',
     IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p q hpS]
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx'' :=
   ramificationIdx'_eq_ramificationIdx'
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx [IsDomain R] [IsDedekindDomain S]
     [Module.IsTorsionFree R S] [q.LiesOver p] [hq : q.IsPrime] (hp : p ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
   have hpS : p.map (algebraMap R S) ≠ ⊥ := map_ne_bot_of_ne_bot hp
   exact ramificationIdx'_eq_ramificationIdx' p q hpS
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx' :=
   ramificationIdx'_eq_ramificationIdx
 
@@ -321,7 +360,6 @@ theorem ramificationIdx_above_le [r.IsPrime] [r.LiesOver q] [Module.Finite R T] 
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx'_above_le := ramificationIdx_above_le
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in
 open Pointwise in
 @[simp]
@@ -333,16 +371,18 @@ theorem ramificationIdx_smul {G : Type*} [Group G] [MulSemiringAction G S] [SMul
     let f₀ := MulSemiringAction.toAlgAut G R S g
     have hg : g • q = q.map f₀ := q.pointwise_smul_def
     let Sq := Localization.AtPrime q
-    let Sq' := Localization.AtPrime (q.map f₀)
+    have : (map (f₀ : S →+* S) q).IsPrime := map_isPrime_of_equiv f₀.toRingEquiv
+    let Sq' := Localization.AtPrime (q.map (f₀ : S →+* S))
     let f : Sq ≃ₐ[R] Sq' :=
-      Localization.localAlgEquiv q (q.map f₀) f₀ (comap_map_of_bijective f₀ f₀.bijective).symm
+      Localization.localAlgEquiv q (q.map (f₀ : S →+* S)) f₀
+        (comap_map_of_bijective (RingHomClass.toRingHom f₀) f₀.bijective).symm
     let : Algebra Sq Sq' := f.toRingHom.toAlgebra
     have : IsScalarTower R Sq Sq' := IsScalarTower.of_algHom f.toAlgHom
     let e : (Sq ⧸ p.map (algebraMap R Sq)) ≃ₐ[Sq] Sq' ⧸ p.map (algebraMap R Sq') :=
       Ideal.quotientEquivAlg _ _ (AlgEquiv.ofBijective (Algebra.ofId Sq Sq') f.bijective)
-        (by rw [IsScalarTower.algebraMap_eq R Sq Sq', Ideal.map_map,
-          ← AlgEquiv.toAlgHom_toRingHom, AlgEquiv.toAlgHom_ofBijective, Algebra.toRingHom_ofId])
-    rw [hg, ramificationIdx_eq p q, ramificationIdx_eq p (q.map f₀),
+        (by rw [IsScalarTower.algebraMap_eq R Sq Sq', Ideal.map_map]; congr)
+    have : (map (f₀ : S →+* S) q).LiesOver p := map_equiv_liesOver q p f₀
+    rw [hg, ramificationIdx_eq p q, ramificationIdx_eq p (q.map (f₀ : S →+* S)),
       e.toLinearEquiv.length_eq, Module.length_eq_of_surjective f.surjective]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx'_smul := ramificationIdx_smul

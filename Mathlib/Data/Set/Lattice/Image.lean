@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The set lattice and (pre)images of functions
 
@@ -19,6 +22,7 @@ In order to accommodate `Set.image2`, the file includes results on union/interse
 ## Naming convention
 
 In lemma names,
+
 * `⋃ i, s i` is called `iUnion`
 * `⋂ i, s i` is called `iInter`
 * `⋃ i j, s i j` is called `iUnion₂`. This is an `iUnion` inside an `iUnion`.
@@ -178,7 +182,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 
 /-! ### `restrictPreimage` -/
 
-
 section
 
 open Function
@@ -210,7 +213,6 @@ theorem bijective_iff_bijective_of_iUnion_eq_univ :
 end
 
 /-! ### `InjOn` -/
-
 
 theorem InjOn.image_iInter_eq [Nonempty ι] {s : ι → Set α} {f : α → β} (h : InjOn f (⋃ i, s i)) :
     (f '' ⋂ i, s i) = ⋂ i, f '' s i := by
@@ -253,7 +255,6 @@ theorem inj_on_iUnion_of_directed {s : ι → Set α} (hs : Directed (· ⊆ ·)
 
 /-! ### `SurjOn` -/
 
-
 theorem surjOn_sUnion {s : Set α} {T : Set (Set β)} {f : α → β} (H : ∀ t ∈ T, SurjOn f s t) :
     SurjOn f s (⋃₀ T) := fun _ ⟨t, ht, hx⟩ => H t ht hx
 
@@ -285,7 +286,6 @@ theorem surjOn_iInter_iInter [Nonempty ι] {s : ι → Set α} {t : ι → Set �
 
 /-! ### `BijOn` -/
 
-
 theorem bijOn_iUnion {s : ι → Set α} {t : ι → Set β} {f : α → β} (H : ∀ i, BijOn f (s i) (t i))
     (Hinj : InjOn f (⋃ i, s i)) : BijOn f (⋃ i, s i) (⋃ i, t i) :=
   ⟨mapsTo_iUnion_iUnion fun i => (H i).mapsTo, Hinj, surjOn_iUnion_iUnion fun i => (H i).surjOn⟩
@@ -307,7 +307,6 @@ theorem bijOn_iInter_of_directed [Nonempty ι] {s : ι → Set α} (hs : Directe
 end Function
 
 /-! ### `image`, `preimage` -/
-
 
 section Image
 

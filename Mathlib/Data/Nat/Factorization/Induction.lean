@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction principles involving factorizations
 -/
@@ -19,7 +22,6 @@ namespace Nat
 variable {a b n p : ℕ}
 
 /-! ## Definitions -/
-
 
 /-- Given `P 0, P 1` and a way to extend `P a` to `P (p ^ n * a)` for prime `p` not dividing `a`,
 we can define `P` for all natural numbers. -/

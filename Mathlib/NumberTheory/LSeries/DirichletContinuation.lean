@@ -8,6 +8,11 @@ module
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZMod
 
+import Mathlib.Analysis.Analytic.Uniqueness
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Analytic continuation of Dirichlet L-functions
 
@@ -20,7 +25,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 ## Main definitions
 
 * `LFunction χ s`: the L-function, defined as a linear combination of Hurwitz zeta functions.
-* `completedLFunction χ s`: the completed L-function, which for *almost* all `s` is equal to
+* `completedLFunction χ s`: the completed L-function, which for _almost_ all `s` is equal to
   `LFunction χ s * gammaFactor χ s` where `gammaFactor χ s` is the archimedean Gamma-factor.
 * `rootNumber`: the global root number of the L-series of `χ` (for `χ` primitive; junk otherwise).
 
@@ -36,7 +41,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
   differentiable everywhere.
 * `IsPrimitive.completedLFunction_one_sub`: the **functional equation** for Dirichlet L-functions,
   showing that if `χ` is primitive modulo `N`, then
-  `completedLFunction χ s = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
+  `completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
 -/
 
 @[expose] public section

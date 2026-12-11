@@ -87,7 +87,6 @@ Proofs of identities between polynomial functions will often follow the pattern
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -112,7 +111,6 @@ noncomputable section
 /-!
 ### The `IsPoly` predicate
 -/
-
 
 theorem poly_eq_of_wittPolynomial_aeval_eq' [Fact p.Prime] (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
     (h : ∀ n, aeval f (wittPolynomial p ℤ n) = aeval g (wittPolynomial p ℤ n)) : f = g := by
@@ -148,7 +146,7 @@ theorem poly_eq_of_wittPolynomial_bind_eq [Fact p.Prime] (f g : ℕ → MvPolyno
 -- But we don't have a good theory of n-ary compositions in mathlib
 /--
 A function `f : Π R, 𝕎 R → 𝕎 R` that maps Witt vectors to Witt vectors over arbitrary base rings
-is said to be *polynomial* if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
+is said to be _polynomial_ if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
 coefficient of `f x` is given by evaluating `φₙ` at the coefficients of `x`.
 
 See also `WittVector.IsPoly₂` for the binary variant.
@@ -214,7 +212,7 @@ instance comp {g f} [hg : IsPoly p g] [hf : IsPoly p f] :
 end IsPoly
 
 /-- A binary function `f : Π R, 𝕎 R → 𝕎 R → 𝕎 R` on Witt vectors
-is said to be *polynomial* if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
+is said to be _polynomial_ if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
 coefficient of `f x y` is given by evaluating `φₙ` at the coefficients of `x` and `y`.
 
 See also `WittVector.IsPoly` for the unary variant.
@@ -404,7 +402,6 @@ macro_rules
   | `(tactic| ghost_simp $[[$simpArgs,*]]?) => do
     let args := simpArgs.map (·.getElems) |>.getD #[]
     `(tactic| simp only [← sub_eq_add_neg, ghost_simps, $args,*])
-
 
 /-- `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.Multiset.Count
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sum and difference of multisets
 
@@ -362,7 +365,6 @@ theorem mem_sub {a : α} {s t : Multiset α} :
 end sub
 
 /-! ### Lift a relation to `Multiset`s -/
-
 
 section Rel
 

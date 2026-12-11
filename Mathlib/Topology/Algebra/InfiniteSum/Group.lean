@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Cauchy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sums and products in topological groups
 
@@ -130,7 +133,8 @@ theorem hasProd_ite_div_hasProd [L.LeAtTop] [DecidableEq β] (hf : HasProd f a L
     rw [Function.update_apply]
   · rw [div_mul_eq_mul_div, one_mul]
 
-/-- A more general version of `Multipliable.congr`, allowing the functions to
+/--
+A more general version of `Multipliable.congr`, allowing the functions to
 disagree on a finite set.
 
 Note that this requires the target to be a group, and hence fails for products valued

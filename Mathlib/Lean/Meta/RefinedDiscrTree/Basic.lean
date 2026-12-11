@@ -8,10 +8,14 @@ module
 public import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Definitions for `RefinedDiscrTree`
 
 We define
+
 * `Key`, the discrimination tree key
 * `LazyEntry`, the partial, lazy computation of a sequence of `Key`s
 * `Trie`, a node of the discrimination tree, which is indexed with `Key`s
@@ -22,7 +26,6 @@ We define
 public section
 
 namespace Lean.Meta.RefinedDiscrTree
-
 
 /-- Discrimination tree key. -/
 inductive Key where
@@ -51,7 +54,8 @@ inductive Key where
   | proj (typeName : Name) (idx nargs : Nat)
   deriving Inhabited, BEq
 
-/-- Compute the hash of a `RefinedDiscrTree.Key`.
+/--
+Compute the hash of a `RefinedDiscrTree.Key`.
 
 Note: at the root, `.const` is the most common key, and it is very uncommon
 to get the same constant name with a different arity.
@@ -251,9 +255,11 @@ abbrev TrieIndex := Nat
 Discrimination tree trie. See `RefinedDiscrTree`.
 
 A `Trie` will normally have exactly one of the following
-- nonempty `values`
-- nonempty `stars`, `labelledStars` and/or `children`
-- nonempty `pending`
+
+* nonempty `values`
+* nonempty `stars`, `labelledStars` and/or `children`
+* nonempty `pending`
+
 But defining it as a structure that can have all at the same time turns out to be easier.
 -/
 structure Trie (α : Type) where
@@ -294,9 +300,9 @@ namespace RefinedDiscrTree
 variable {α : Type}
 
 /-- Format a `RefinedDiscrTree` as a flowchart.
-- Non-terminal nodes are of the form `{key} =>`, followed by all of the following nodes,
+* Non-terminal nodes are of the form `{key} =>`, followed by all of the following nodes,
   indented with 2 more spaces.
-- Terminal nodes have either "entries", containing the return values,
+* Terminal nodes have either "entries", containing the return values,
   or "pending entries", for nodes that have not been evaluated/expanded.
 
 For example:

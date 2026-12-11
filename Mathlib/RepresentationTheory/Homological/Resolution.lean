@@ -13,6 +13,9 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.CategoryTheory.Abelian.Ext
 public import Mathlib.RepresentationTheory.Rep.Iso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The standard and bar resolutions of `k` as a trivial `k`-linear `G`-representation
 

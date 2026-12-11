@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monads
 
@@ -32,9 +35,9 @@ variable (C : Type u₁) [Category.{v₁} C]
 
 /-- The data of a monad on C consists of an endofunctor T together with natural transformations
 `η : 𝟭 C ⟶ T` and `μ : T ⋙ T ⟶ T` satisfying three equations:
-- `T μ_X ≫ μ_X = μ_(TX) ≫ μ_X` (associativity)
-- `η_(TX) ≫ μ_X = 1_X` (left unit)
-- `Tη_X ≫ μ_X = 1_X` (right unit)
+* `T μ_X ≫ μ_X = μ_(TX) ≫ μ_X` (associativity)
+* `η_(TX) ≫ μ_X = 1_X` (left unit)
+* `Tη_X ≫ μ_X = 1_X` (right unit)
 -/
 structure Monad extends C ⥤ C where
   /-- The unit for the monad. -/
@@ -47,9 +50,9 @@ structure Monad extends C ⥤ C where
 
 /-- The data of a comonad on C consists of an endofunctor G together with natural transformations
 `ε : G ⟶ 𝟭 C` and `δ : G ⟶ G ⋙ G` satisfying three equations:
-- `δ_X ≫ G δ_X = δ_X ≫ δ_(GX)` (coassociativity)
-- `δ_X ≫ ε_(GX) = 1_X` (left counit)
-- `δ_X ≫ G ε_X = 1_X` (right counit)
+* `δ_X ≫ G δ_X = δ_X ≫ δ_(GX)` (coassociativity)
+* `δ_X ≫ ε_(GX) = 1_X` (left counit)
+* `δ_X ≫ G ε_X = 1_X` (right counit)
 -/
 @[to_dual]
 structure Comonad extends C ⥤ C where
@@ -121,7 +124,6 @@ attribute [reassoc (attr := simp)] ComonadHom.app_ε ComonadHom.app_δ
 @[to_dual]
 instance : Quiver (Monad C) where
   Hom := MonadHom
-
 
 @[to_dual (attr := ext)]
 lemma MonadHom.ext' {T₁ T₂ : Monad C} (f g : T₁ ⟶ T₂) (h : f.app = g.app) : f = g :=

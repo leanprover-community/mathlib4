@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Implicit function theorem
 
@@ -41,7 +44,7 @@ invertible derivative `∂f/∂y`, see `ContDiffAt.implicitFunction`.
   differentiable in a neighborhood as well. Current setup only proves differentiability at one
   point for the implicit function constructed in this file (as opposed to an unspecified implicit
   function). One of the ways to overcome this difficulty is to use uniqueness of the implicit
-  function in the general version of the theorem. Another way is to prove that *any* implicit
+  function in the general version of the theorem. Another way is to prove that _any_ implicit
   function satisfying some predicate is strictly differentiable.
 
 ## Tags
@@ -91,13 +94,13 @@ This version of the theorem is used to prove the other versions and can be used 
 needs to have a complete control over the choice of the implicit function.
 -/
 
-
 /-- Data for the general version of the implicit function theorem. It holds two functions
 `f : E → F` and `g : E → G` (named `leftFun` and `rightFun`) and a point `a` (named `pt`) such that
 
 * both functions are strictly differentiable at `a`;
 * the derivatives are surjective;
-* the kernels of the derivatives are complementary subspaces of `E`. -/
+* the kernels of the derivatives are complementary subspaces of `E`.
+-/
 structure ImplicitFunctionData (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] (F : Type*) [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [CompleteSpace F] (G : Type*) [NormedAddCommGroup G] [NormedSpace 𝕜 G]

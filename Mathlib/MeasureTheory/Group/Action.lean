@@ -13,14 +13,13 @@ public import Mathlib.MeasureTheory.Measure.Regular
 /-!
 # Measures invariant under group actions
 
-A measure `μ : Measure α` is said to be *invariant* under an action of a group `G` if scalar
+A measure `μ : Measure α` is said to be _invariant_ under an action of a group `G` if scalar
 multiplication by `c : G` is a measure-preserving map for all `c`. In this file we define a
 typeclass for measures invariant under action of an (additive or multiplicative) group and prove
 some basic properties of such measures.
 -/
 
 public section
-
 
 open scoped ENNReal NNReal Pointwise Topology symmDiff
 open MeasureTheory.Measure Set Function Filter
@@ -279,19 +278,19 @@ theorem smulInvariantMeasure_tfae :
 
 /-- Equivalent definitions of a measure invariant under an additive action of a group.
 
-- 0: `VAddInvariantMeasure G α μ`;
+* 0: `VAddInvariantMeasure G α μ`;
 
-- 1: for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
+* 1: for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
      vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
 
-- 2: for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
+* 2: for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
      vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
 
-- 3, 4: properties 2, 3 for any set, including non-measurable ones;
+* 3, 4: properties 2, 3 for any set, including non-measurable ones;
 
-- 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
+* 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
 
-- 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
+* 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
 add_decl_doc vaddInvariantMeasure_tfae
 
 variable {G}
