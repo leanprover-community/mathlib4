@@ -129,7 +129,6 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
             git rev-list --first-parent --reverse "$from..$BUILT_SHA^" > commits.txt
           fi
-          echo "BUILT_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
           {
             echo "head=$BUILT_SHA"
             echo "from=$from"
@@ -152,7 +151,7 @@ jobs:
         if: steps.range.outputs.commits != '[]'
         uses: ./workflow-actions/.github/actions/setup-build-env
         with:
-          pr_branch_ref: ${{ env.BUILT_SHA }}
+          pr_branch_ref: ${{ steps.range.outputs.head }}
           fetch_depth: 0
 
       - name: Seed both endpoints, then build and stage in order
@@ -160,6 +159,7 @@ jobs:
         if: steps.range.outputs.commits != '[]'
         shell: bash
         env:
+          BUILT_SHA: ${{ steps.range.outputs.head }}
           BACKFILL_FROM: ${{ steps.range.outputs.from }}
           BACKFILL_COMMITS: ${{ steps.range.outputs.commits }}
         run: |
@@ -216,6 +216,9 @@ jobs:
             mkdir -p "$outputs"
             echo "::group::Backfill $sha"
             if checkout "$sha" && build_commit; then
+              # Save the uploader's metadata with this revision's mappings.
+              cp lean-toolchain lake-manifest.json "$outputs/"
+              touch "$outputs/Mathlib.lean"
               for mapping in "$outputs"/*.jsonl; do
                 name="$(basename "$mapping" .jsonl)"
                 # Share artifact files across commits; keep each revision map.
@@ -277,7 +280,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.BUILT_SHA }}
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Configure Lean
@@ -329,23 +331,17 @@ jobs:
           set -euo pipefail
           cache="$PWD/.lake/build/bin/cache"
           staging="$RUNNER_TEMP/lake-cache-backfill"
-          metadata="$RUNNER_TEMP/lake-backfill-metadata"
-          mkdir -p "$metadata"
-          # The uploader needs the manifest and toolchain of EACH revision.
-          # Read them as data from Git. Do not load historical lakefiles while
-          # holding upload credentials. CacheM locates Mathlib via LEAN_SRC_PATH.
-          # put guards artifact uploads with If-None-Match: *. Each SHA gets
-          # its own revision mappings; existing artifacts are never overwritten.
-          touch "$metadata/Mathlib.lean"
+          # Use each successful revision's staged metadata, without loading a
+          # historical lakefile. CacheM locates Mathlib via LEAN_SRC_PATH.
+          # put guards artifact uploads with If-None-Match: *.
           while read -r sha; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-            git show "$sha:lean-toolchain" > "$metadata/lean-toolchain"
-            git show "$sha:lake-manifest.json" > "$metadata/lake-manifest.json"
+            revision="$staging/revisions/$sha"
             rm -f "$staging"/artifacts/*/outputs.jsonl
-            for mapping in "$staging/revisions/$sha"/*.jsonl; do
+            for mapping in "$revision"/*.jsonl; do
               name="$(basename "$mapping" .jsonl)"
               cp "$mapping" "$staging/artifacts/$name/outputs.jsonl"
             done
-            (cd "$metadata" && LEAN_SRC_PATH=. "$cache" put --lake-cache \
+            (cd "$revision" && LEAN_SRC_PATH=. "$cache" put --lake-cache \
               --scope="$sha" --staging-dir="$staging/artifacts")
           done < <(jq -r '.[]' <<< "$BACKFILL_COMMITS")
