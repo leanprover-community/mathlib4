@@ -5,9 +5,13 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Basic.ENNReal.Action
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
+
+import Mathlib.Basic.ENNReal.Action
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Induced Outer Measure
@@ -24,7 +28,6 @@ at the end.
 ## Tags
 
 outer measure
-
 -/
 
 @[expose] public section
@@ -37,7 +40,6 @@ open scoped NNReal Topology ENNReal
 namespace MeasureTheory
 
 open OuterMeasure
-
 
 section Extend
 
@@ -116,7 +118,7 @@ theorem extend_iUnion_le_tsum_nat' (s : ℕ → Set α) :
     funext i
     apply extend_eq _ (h i)
   · obtain ⟨i, hi⟩ := h
-    grw [← ENNReal.le_tsum i, extend_eq_top _ hi]
+    grw [← le_tsum _ i, extend_eq_top _ hi]
     exact le_top
 
 end Subadditive
@@ -167,11 +169,13 @@ theorem le_inducedOuterMeasure {μ : OuterMeasure α} :
     μ ≤ inducedOuterMeasure m P0 m0 ↔ ∀ (s) (hs : P s), μ s ≤ m s hs :=
   le_ofFunction.trans <| forall_congr' fun _s => le_iInf_iff
 
-/-- If `P u` is `False` for any set `u` that has nonempty intersection both with `s` and `t`, then
+/--
+If `P u` is `False` for any set `u` that has nonempty intersection both with `s` and `t`, then
 `μ (s ∪ t) = μ s + μ t`, where `μ = inducedOuterMeasure m P0 m0`.
 
 E.g., if `α` is an (e)metric space and `P u = diam u < r`, then this lemma implies that
-`μ (s ∪ t) = μ s + μ t` on any two sets such that `r ≤ edist x y` for all `x ∈ s` and `y ∈ t`. -/
+`μ (s ∪ t) = μ s + μ t` on any two sets such that `r ≤ edist x y` for all `x ∈ s` and `y ∈ t`.
+-/
 theorem inducedOuterMeasure_union_of_false_of_nonempty_inter {s t : Set α}
     (h : ∀ u, (s ∩ u).Nonempty → (t ∩ u).Nonempty → ¬P u) :
     inducedOuterMeasure m P0 m0 (s ∪ t) =
@@ -263,7 +267,6 @@ end ExtendSet
 /-! If `P` is `MeasurableSet` for some measurable space, then we can remove some hypotheses of the
   above lemmas. -/
 
-
 section MeasurableSpace
 
 variable {α : Type*} [MeasurableSpace α]
@@ -290,7 +293,7 @@ theorem extend_iUnion_le_tsum_nat : ∀ s : ℕ → Set α,
   refine extend_iUnion_le_tsum_nat' MeasurableSet.iUnion ?_; intro f h
   simp +singlePass only [iUnion_disjointed.symm]
   rw [mU (MeasurableSet.disjointed h) (disjoint_disjointed _)]
-  refine ENNReal.tsum_le_tsum fun i => ?_
+  refine tsum_le_tsum fun i => ?_
   rw [← extend_eq m, ← extend_eq m]
   exact extend_mono m0 mU (MeasurableSet.disjointed h _) (disjointed_le f _)
 
@@ -333,7 +336,7 @@ theorem trim_congr {m₁ m₂ : OuterMeasure α} (H : ∀ {s : Set α}, Measurab
 
 @[gcongr, mono]
 theorem trim_mono : Monotone (trim : OuterMeasure α → OuterMeasure α) := fun _m₁ _m₂ H _s =>
-  iInf₂_mono fun _f _hs => ENNReal.tsum_le_tsum fun _b => iInf_mono fun _hf => H _
+  iInf₂_mono fun _f _hs => tsum_le_tsum fun _b => iInf_mono fun _hf => H _
 
 /-- `OuterMeasure.trim` is antitone in the σ-algebra. -/
 theorem trim_anti_measurableSpace {α} (m : OuterMeasure α) {m0 m1 : MeasurableSpace α}
@@ -374,8 +377,7 @@ theorem trim_zero : (0 : OuterMeasure α).trim = 0 := by
 theorem trim_sum_ge {ι} (m : ι → OuterMeasure α) : (sum fun i => (m i).trim) ≤ (sum m).trim :=
   fun s => by
   simp only [sum_apply, trim_eq_iInf, le_iInf_iff]
-  exact fun t st ht =>
-    ENNReal.tsum_le_tsum fun i => iInf_le_of_le t <| iInf_le_of_le st <| iInf_le _ ht
+  exact fun t st ht => tsum_le_tsum fun i => iInf_le_of_le t <| iInf_le_of_le st <| iInf_le _ ht
 
 theorem exists_measurable_superset_eq_trim (m : OuterMeasure α) (s : Set α) :
     ∃ t, s ⊆ t ∧ MeasurableSet t ∧ m t = m.trim s := by

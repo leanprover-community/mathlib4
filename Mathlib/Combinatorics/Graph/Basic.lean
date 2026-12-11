@@ -12,12 +12,12 @@ public import Mathlib.Data.Sym.Sym2
 
 A multigraph is a set of vertices and a set of edges,
 together with incidence data that associates each edge `e`
-with an unordered pair `s(x,y)` of vertices called the *ends* of `e`.
-The pair of `e` and `s(x,y)` is called a *link*.
-The vertices `x` and `y` may be equal, in which case `e` is a *loop*.
+with an unordered pair `s(x,y)` of vertices called the _ends_ of `e`.
+The pair of `e` and `s(x,y)` is called a _link_.
+The vertices `x` and `y` may be equal, in which case `e` is a _loop_.
 There may be more than one edge with the same ends.
 
-If a multigraph has no loops and has at most one edge for every given ends, it is called *simple*,
+If a multigraph has no loops and has at most one edge for every given ends, it is called _simple_,
 and these objects are also formalized as `SimpleGraph`.
 
 This module defines `Graph α β` for a vertex type `α` and an edge type `β`,
@@ -75,7 +75,8 @@ variable {α β : Type*} {x y z u v w : α} {e f : β}
 
 open Set
 
-/-- A multigraph with vertices of type `α` and edges of type `β`,
+/--
+A multigraph with vertices of type `α` and edges of type `β`,
 as described by vertex and edge sets `vertexSet : Set α` and `edgeSet : Set β`,
 and a predicate `IsLink` describing whether an edge `e : β` has vertices `x y : α` as its ends.
 
@@ -542,8 +543,6 @@ abbrev bouquet (v : α) (edgeSet : Set β) : Graph α β :=
   banana v v edgeSet
 
 lemma vertexSet_bouquet (v : α) (edgeSet : Set β) : V(bouquet v edgeSet) = {v} := by simp
-
-@[deprecated (since := "2026-04-09")] alias bouquet_vertexSet := vertexSet_bouquet
 
 lemma bouquet_isLink (v : α) (edgeSet : Set β) :
     (bouquet v edgeSet).IsLink e x y ↔ e ∈ edgeSet ∧ x = v ∧ y = v := by simp

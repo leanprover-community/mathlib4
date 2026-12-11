@@ -23,12 +23,10 @@ This file defines affine subspaces (over modules) and the affine span of a set o
   in an `AffineSubspace`. There are various lemmas relating to the set of vectors in the
   `direction`, and relating the lattice structure on affine subspaces to that on their directions.
 * `affineSpan` gives the affine subspace spanned by a set of points, with `vectorSpan` giving its
-  direction. The `affineSpan` is defined in terms of `spanPoints`, which gives an explicit
-  description of the points contained in the affine span; `spanPoints` itself should generally only
-  be used when that description is required, with `affineSpan` being the main definition for other
-  purposes. Two other descriptions of the affine span are proved equivalent: it is the `sInf` of
-  affine subspaces containing the points, and (if `[Nontrivial k]`) it contains exactly those points
-  that are affine combinations of points in the given set.
+  direction. `mem_affineSpan_iff_exists` gives an explicit description of the points contained in
+  the affine span. Two other descriptions of the affine span are proved equivalent: it is the `sInf`
+  of affine subspaces containing the points, and (if `[Nontrivial k]`) it contains exactly those
+  points that are affine combinations of points in the given set.
 
 ## Implementation notes
 
@@ -44,10 +42,6 @@ topology are defined elsewhere; see `Analysis.Normed.Affine.AddTorsor` and
 
 * https://en.wikipedia.org/wiki/Affine_space
 * https://en.wikipedia.org/wiki/Principal_homogeneous_space
-
-## TODO
-
-* Delete `spanPoints`
 -/
 
 @[expose] public section
@@ -105,46 +99,6 @@ lemma vectorSpan_eq_bot_iff_subsingleton {s : Set P} : vectorSpan k s = ⊥ ↔ 
   obtain ⟨p, hp, q, hq, hpq⟩ := hns
   have hpq' := vsub_mem_vectorSpan k hp hq
   simp_all
-
-/-- The points in the affine span of a (possibly empty) set of points. Use `affineSpan` instead to
-get an `AffineSubspace k P`. -/
-def spanPoints (s : Set P) : Set P :=
-  { p | ∃ p₁ ∈ s, ∃ v ∈ vectorSpan k s, p = v +ᵥ p₁ }
-
-/-- A point in a set is in its affine span. -/
-theorem mem_spanPoints (p : P) (s : Set P) : p ∈ s → p ∈ spanPoints k s
-  | hp => ⟨p, hp, 0, Submodule.zero_mem _, (zero_vadd V p).symm⟩
-
-/-- A set is contained in its `spanPoints`. -/
-theorem subset_spanPoints (s : Set P) : s ⊆ spanPoints k s := fun p => mem_spanPoints k p s
-
-/-- The `spanPoints` of a set is nonempty if and only if that set is. -/
-@[simp]
-theorem spanPoints_nonempty (s : Set P) : (spanPoints k s).Nonempty ↔ s.Nonempty := by
-  constructor
-  · contrapose
-    rw [Set.not_nonempty_iff_eq_empty, Set.not_nonempty_iff_eq_empty]
-    intro h
-    simp [h, spanPoints]
-  · exact fun h => h.mono (subset_spanPoints _ _)
-
-/-- Adding a point in the affine span and a vector in the spanning submodule produces a point in the
-affine span. -/
-theorem vadd_mem_spanPoints_of_mem_spanPoints_of_mem_vectorSpan {s : Set P} {p : P} {v : V}
-    (hp : p ∈ spanPoints k s) (hv : v ∈ vectorSpan k s) : v +ᵥ p ∈ spanPoints k s := by
-  rcases hp with ⟨p₂, ⟨hp₂, ⟨v₂, ⟨hv₂, hv₂p⟩⟩⟩⟩
-  rw [hv₂p, vadd_vadd]
-  exact ⟨p₂, hp₂, v + v₂, (vectorSpan k s).add_mem hv hv₂, rfl⟩
-
-/-- Subtracting two points in the affine span produces a vector in the spanning submodule. -/
-theorem vsub_mem_vectorSpan_of_mem_spanPoints_of_mem_spanPoints {s : Set P} {p₁ p₂ : P}
-    (hp₁ : p₁ ∈ spanPoints k s) (hp₂ : p₂ ∈ spanPoints k s) : p₁ -ᵥ p₂ ∈ vectorSpan k s := by
-  rcases hp₁ with ⟨p₁a, ⟨hp₁a, ⟨v₁, ⟨hv₁, hv₁p⟩⟩⟩⟩
-  rcases hp₂ with ⟨p₂a, ⟨hp₂a, ⟨v₂, ⟨hv₂, hv₂p⟩⟩⟩⟩
-  rw [hv₁p, hv₂p, vsub_vadd_eq_vsub_sub (v₁ +ᵥ p₁a), vadd_vsub_assoc, add_comm, add_sub_assoc]
-  have hv₁v₂ : v₁ - v₂ ∈ vectorSpan k s := (vectorSpan k s).sub_mem hv₁ hv₂
-  refine (vectorSpan k s).add_mem ?_ hv₁v₂
-  exact vsub_mem_vectorSpan k hp₁a hp₂a
 
 end
 
@@ -232,6 +186,23 @@ theorem coe_toAffineSubspace (p : Submodule k V) : (p.toAffineSubspace : Set V) 
 theorem mem_toAffineSubspace {p : Submodule k V} {x : V} :
     x ∈ (p : AffineSubspace k V) ↔ x ∈ p := Iff.rfl
 
+@[simp]
+theorem toAffineSubspace_le_toAffineSubspace {p q : Submodule k V} :
+    (p : AffineSubspace k V) ≤ q ↔ p ≤ q :=
+  .rfl
+
+@[gcongr]
+theorem monotone_toAffineSubspace : Monotone ((↑) : Submodule k V → AffineSubspace k V) :=
+  fun _ _ => toAffineSubspace_le_toAffineSubspace.mpr
+
+theorem toAffineSubspace_injective :
+    Function.Injective ((↑) : Submodule k V → AffineSubspace k V) := by
+  simp [Function.Injective, le_antisymm_iff]
+
+@[simp]
+theorem toAffineSubspace_inj {p q : Submodule k V} : (p : AffineSubspace k V) = q ↔ p = q :=
+  toAffineSubspace_injective.eq_iff
+
 /-- Reinterprets `p : AffineSubspace k V` that includes `0` as a `Submodule k V`. -/
 def ofAffineSubspace (p : AffineSubspace k V) (hp : 0 ∈ p) : Submodule k V where
   carrier := p
@@ -273,7 +244,8 @@ lemma vsub_self_of_zero_mem {s : AffineSubspace k V} (hs : 0 ∈ s) :
   rw [← h, mem_vsub]
   aesop
 
-/-- The direction of an affine subspace is the submodule spanned by
+/--
+The direction of an affine subspace is the submodule spanned by
 the pairwise differences of points.  (Except in the case of an empty
 affine subspace, where the direction is the zero submodule, every
 vector in the direction is the difference of two points in the affine
@@ -486,18 +458,6 @@ yields the original subspace. -/
 theorem mk'_eq {s : AffineSubspace k P} {p : P} (hp : p ∈ s) : mk' p s.direction = s :=
   ext_of_direction_eq (direction_mk' p s.direction) ⟨p, Set.mem_inter (self_mem_mk' _ _) hp⟩
 
-/-- If an affine subspace contains a set of points, it contains the `spanPoints` of that set. -/
-theorem spanPoints_subset_coe_of_subset_coe {s : Set P} {s₁ : AffineSubspace k P} (h : s ⊆ s₁) :
-    spanPoints k s ⊆ s₁ := by
-  rintro p ⟨p₁, hp₁, v, hv, hp⟩
-  rw [hp]
-  have hp₁s₁ : p₁ ∈ (s₁ : Set P) := Set.mem_of_mem_of_subset hp₁ h
-  refine vadd_mem_of_mem_direction ?_ hp₁s₁
-  have hs : vectorSpan k s ≤ s₁.direction := vectorSpan_mono k h
-  rw [IsConcreteLE.le_iff] at hs
-  rw [← SetLike.mem_coe]
-  exact Set.mem_of_mem_of_subset hv hs
-
 end AffineSubspace
 
 namespace Submodule
@@ -518,24 +478,29 @@ variable (k : Type*) {V : Type*} {P : Type*} [Ring k] [AddCommGroup V] [Module k
 /-- The affine span of a set of points is the smallest affine subspace containing those points.
 (Actually defined here in terms of spans in modules.) -/
 def affineSpan (s : Set P) : AffineSubspace k P where
-  carrier := spanPoints k s
-  smul_vsub_vadd_mem' c _ _ _ hp₁ hp₂ hp₃ :=
-    vadd_mem_spanPoints_of_mem_spanPoints_of_mem_vectorSpan k hp₃
-      ((vectorSpan k s).smul_mem c
-        (vsub_mem_vectorSpan_of_mem_spanPoints_of_mem_spanPoints k hp₁ hp₂))
-
-/-- The affine span, converted to a set, is `spanPoints`. -/
-theorem coe_affineSpan (s : Set P) : (affineSpan k s : Set P) = spanPoints k s :=
-  rfl
+  carrier := { p | ∃ p₁ ∈ s, ∃ v ∈ vectorSpan k s, p = v +ᵥ p₁ }
+  smul_vsub_vadd_mem' c _ _ _ hp₁ hp₂ hp₃ := by
+    obtain ⟨p₁, hp₁, v₁, hv₁, rfl⟩ := hp₁
+    obtain ⟨p₂, hp₂, v₂, hv₂, rfl⟩ := hp₂
+    obtain ⟨p₃, hp₃, v₃, hv₃, rfl⟩ := hp₃
+    refine ⟨p₃, hp₃, c • ((v₁ +ᵥ p₁) -ᵥ (v₂ +ᵥ p₂)) + v₃,
+      (vectorSpan k s).add_mem ((vectorSpan k s).smul_mem c ?_) hv₃, vadd_vadd _ _ _⟩
+    rw [vsub_vadd_eq_vsub_sub, vadd_vsub_assoc]
+    exact (vectorSpan k s).sub_mem
+      ((vectorSpan k s).add_mem hv₁ (vsub_mem_vectorSpan k hp₁ hp₂)) hv₂
 
 /-- The condition for a point to be in the affine span, in terms of `vectorSpan`. -/
 lemma mem_affineSpan_iff_exists {p : P} {s : Set P} : p ∈ affineSpan k s ↔
     ∃ p₁ ∈ s, ∃ v ∈ vectorSpan k s, p = v +ᵥ p₁ :=
   Iff.rfl
 
+/-- A point in a set is in its affine span. -/
+theorem mem_affineSpan {p : P} {s : Set P} (hp : p ∈ s) : p ∈ affineSpan k s :=
+  ⟨p, hp, 0, Submodule.zero_mem _, (zero_vadd V p).symm⟩
+
 /-- A set is contained in its affine span. -/
 theorem subset_affineSpan (s : Set P) : s ⊆ affineSpan k s :=
-  subset_spanPoints k s
+  fun _ hp ↦ mem_affineSpan k hp
 
 /-- The direction of the affine span is the `vectorSpan`. -/
 theorem direction_affineSpan (s : Set P) : (affineSpan k s).direction = vectorSpan k s := by
@@ -546,16 +511,12 @@ theorem direction_affineSpan (s : Set P) : (affineSpan k s).direction = vectorSp
     rw [hp₁, hp₃, vsub_vadd_eq_vsub_sub, vadd_vsub_assoc]
     exact
       (vectorSpan k s).sub_mem ((vectorSpan k s).add_mem hv₁ (vsub_mem_vectorSpan k hp₂ hp₄)) hv₂
-  · exact vectorSpan_mono k (subset_spanPoints k s)
-
-/-- A point in a set is in its affine span. -/
-theorem mem_affineSpan {p : P} {s : Set P} (hp : p ∈ s) : p ∈ affineSpan k s :=
-  mem_spanPoints k p s hp
+  · exact vectorSpan_mono k (subset_affineSpan k s)
 
 @[simp]
 lemma vectorSpan_add_self (s : Set V) : (vectorSpan k s : Set V) + s = affineSpan k s := by
   ext
-  simp [mem_add, coe_affineSpan, spanPoints]
+  simp [mem_add, mem_affineSpan_iff_exists]
   grind
 
 variable {k}
@@ -563,18 +524,23 @@ variable {k}
 /-- Adding a point in the affine span and a vector in the spanning submodule produces a point in the
 affine span. -/
 theorem vadd_mem_affineSpan_of_mem_affineSpan_of_mem_vectorSpan {s : Set P} {p : P} {v : V}
-    (hp : p ∈ affineSpan k s) (hv : v ∈ vectorSpan k s) : v +ᵥ p ∈ affineSpan k s :=
-  vadd_mem_spanPoints_of_mem_spanPoints_of_mem_vectorSpan k hp hv
+    (hp : p ∈ affineSpan k s) (hv : v ∈ vectorSpan k s) : v +ᵥ p ∈ affineSpan k s := by
+  obtain ⟨p₁, hp₁, v₁, hv₁, rfl⟩ := hp
+  exact ⟨p₁, hp₁, v + v₁, (vectorSpan k s).add_mem hv hv₁, vadd_vadd _ _ _⟩
 
 /-- Subtracting two points in the affine span produces a vector in the spanning submodule. -/
 theorem vsub_mem_vectorSpan_of_mem_affineSpan_of_mem_affineSpan {s : Set P} {p₁ p₂ : P}
-    (hp₁ : p₁ ∈ affineSpan k s) (hp₂ : p₂ ∈ affineSpan k s) : p₁ -ᵥ p₂ ∈ vectorSpan k s :=
-  vsub_mem_vectorSpan_of_mem_spanPoints_of_mem_spanPoints k hp₁ hp₂
+    (hp₁ : p₁ ∈ affineSpan k s) (hp₂ : p₂ ∈ affineSpan k s) : p₁ -ᵥ p₂ ∈ vectorSpan k s := by
+  obtain ⟨p₁, hp₁, v₁, hv₁, rfl⟩ := hp₁
+  obtain ⟨p₂, hp₂, v₂, hv₂, rfl⟩ := hp₂
+  rw [vsub_vadd_eq_vsub_sub, vadd_vsub_assoc]
+  exact (vectorSpan k s).sub_mem ((vectorSpan k s).add_mem hv₁ (vsub_mem_vectorSpan k hp₁ hp₂)) hv₂
 
 /-- If an affine subspace contains a set of points, it contains the affine span of that set. -/
 theorem affineSpan_le_of_subset_coe {s : Set P} {s₁ : AffineSubspace k P} (h : s ⊆ s₁) :
-    affineSpan k s ≤ s₁ :=
-  AffineSubspace.spanPoints_subset_coe_of_subset_coe h
+    affineSpan k s ≤ s₁ := by
+  rintro p ⟨p₁, hp₁, v, hv, rfl⟩
+  exact AffineSubspace.vadd_mem_of_mem_direction (vectorSpan_mono k h hv) (h hp₁)
 
 end affineSpan
 
@@ -586,10 +552,10 @@ variable {k : Type*} {V : Type*} {P : Type*} [Ring k] [AddCommGroup V] [Module k
 instance : CompleteLattice (AffineSubspace k P) where
   sup := fun s₁ s₂ => affineSpan k (s₁ ∪ s₂)
   le_sup_left := fun _ _ =>
-    Set.Subset.trans Set.subset_union_left (subset_spanPoints k _)
+    Set.Subset.trans Set.subset_union_left (subset_affineSpan k _)
   le_sup_right := fun _ _ =>
-    Set.Subset.trans Set.subset_union_right (subset_spanPoints k _)
-  sup_le := fun _ _ _ hs₁ hs₂ => spanPoints_subset_coe_of_subset_coe (Set.union_subset hs₁ hs₂)
+    Set.Subset.trans Set.subset_union_right (subset_affineSpan k _)
+  sup_le := fun _ _ _ hs₁ hs₂ => affineSpan_le_of_subset_coe (Set.union_subset hs₁ hs₂)
   inf := fun s₁ s₂ =>
     mk (s₁ ∩ s₂) fun c _ _ _ hp₁ hp₂ hp₃ =>
       ⟨s₁.smul_vsub_vadd_mem c hp₁.1 hp₂.1 hp₃.1, s₂.smul_vsub_vadd_mem c hp₁.2 hp₂.2 hp₃.2⟩
@@ -610,8 +576,8 @@ instance : CompleteLattice (AffineSubspace k P) where
         rw [Set.mem_iInter₂] at *
         exact s₂.smul_vsub_vadd_mem c (hp₁ s₂ hs₂) (hp₂ s₂ hs₂) (hp₃ s₂ hs₂)
   isLUB_sSup _ :=
-    ⟨fun _ h => Set.Subset.trans (Set.subset_biUnion_of_mem h) (subset_spanPoints k _),
-      fun _ h => spanPoints_subset_coe_of_subset_coe (Set.iUnion₂_subset h)⟩
+    ⟨fun _ h => Set.Subset.trans (Set.subset_biUnion_of_mem h) (subset_affineSpan k _),
+      fun _ h => affineSpan_le_of_subset_coe (Set.iUnion₂_subset h)⟩
   isGLB_sInf _ := .of_image SetLike.coe_subset_coe isGLB_biInf
   le_inf := fun _ _ _ => Set.subset_inter
 
@@ -667,7 +633,7 @@ variable (k V)
 theorem affineSpan_eq_sInf (s : Set P) :
     affineSpan k s = sInf { s' : AffineSubspace k P | s ⊆ s' } :=
   le_antisymm (affineSpan_le_of_subset_coe <| Set.subset_iInter₂ fun _ => id)
-    (sInf_le (subset_spanPoints k _))
+    (sInf_le (subset_affineSpan k _))
 
 variable (P)
 
@@ -675,8 +641,8 @@ variable (P)
 protected def gi : GaloisInsertion (affineSpan k) ((↑) : AffineSubspace k P → Set P) where
   choice s _ := affineSpan k s
   gc s₁ _s₂ :=
-    ⟨fun h => Set.Subset.trans (subset_spanPoints k s₁) h, affineSpan_le_of_subset_coe⟩
-  le_l_u _ := subset_spanPoints k _
+    ⟨fun h => Set.Subset.trans (subset_affineSpan k s₁) h, affineSpan_le_of_subset_coe⟩
+  le_l_u _ := subset_affineSpan k _
   choice_eq _ _ := rfl
 
 /-- The span of the empty set is `⊥`. -/
@@ -747,8 +713,7 @@ instance : Nontrivial (AffineSubspace k P) :=
   ⟨⟨⊥, ⊤, bot_ne_top k V P⟩⟩
 
 theorem nonempty_of_affineSpan_eq_top {s : Set P} (h : affineSpan k s = ⊤) : s.Nonempty := by
-  rw [Set.nonempty_iff_ne_empty]
-  rintro rfl
+  by_contra! rfl
   rw [AffineSubspace.span_empty] at h
   exact bot_ne_top k V P h
 
@@ -809,8 +774,7 @@ theorem coe_eq_univ_iff (Q : AffineSubspace k P) : (Q : Set P) = univ ↔ Q = �
   coe_injective.eq_iff' (top_coe _ _ _)
 
 theorem nonempty_iff_ne_bot (Q : AffineSubspace k P) : (Q : Set P).Nonempty ↔ Q ≠ ⊥ := by
-  rw [nonempty_iff_ne_empty]
-  exact not_congr Q.coe_eq_bot_iff
+  simp [← ne_empty_iff_nonempty]
 
 theorem eq_bot_or_nonempty (Q : AffineSubspace k P) : Q = ⊥ ∨ (Q : Set P).Nonempty := by
   rw [nonempty_iff_ne_bot]
@@ -944,7 +908,7 @@ theorem sup_direction_lt_of_nonempty_of_inter_empty {s₁ s₂ : AffineSubspace 
     s₁.direction ⊔ s₂.direction < (s₁ ⊔ s₂).direction := by
   obtain ⟨p₁, hp₁⟩ := h1
   obtain ⟨p₂, hp₂⟩ := h2
-  rw [IsConcreteLE.lt_iff_le_and_exists]
+  rw [lt_iff_le_and_exists_mem_notMem]
   use sup_direction_le s₁ s₂, p₂ -ᵥ p₁,
     vsub_mem_direction ((le_sup_right : s₂ ≤ s₁ ⊔ s₂) hp₂) ((le_sup_left : s₁ ≤ s₁ ⊔ s₂) hp₁)
   intro h
@@ -994,7 +958,7 @@ theorem affineSpan_coe (s : AffineSubspace k P) : affineSpan k (s : Set P) = s :
 
 @[simp, gcongr]
 theorem mk'_le_mk'_iff (p : P) {d₁ d₂ : Submodule k V} : mk' p d₁ ≤ mk' p d₂ ↔ d₁ ≤ d₂ := by
-  simp_rw [IsConcreteLE.le_iff, mem_mk']
+  simp_rw [le_iff_mem_imp_mem, mem_mk']
   refine ⟨fun h x hx ↦ ?_, fun h x hx ↦ h hx⟩
   simpa using h (show (x +ᵥ p) -ᵥ p ∈ d₁ by simpa using hx)
 
@@ -1025,8 +989,13 @@ section
 variable {s : Set P}
 
 /-- The affine span of a set is nonempty if and only if that set is. -/
-theorem affineSpan_nonempty : (affineSpan k s : Set P).Nonempty ↔ s.Nonempty :=
-  spanPoints_nonempty k s
+theorem affineSpan_nonempty : (affineSpan k s : Set P).Nonempty ↔ s.Nonempty := by
+  constructor
+  · contrapose
+    rw [Set.not_nonempty_iff_eq_empty, Set.not_nonempty_iff_eq_empty]
+    intro h
+    simp [h]
+  · exact fun h ↦ h.mono (subset_affineSpan _ _)
 
 alias ⟨_, _root_.Set.Nonempty.affineSpan⟩ := affineSpan_nonempty
 
@@ -1042,12 +1011,11 @@ instance (x : P) : Nonempty ({x} : AffineSubspace k P) :=
 @[simp]
 theorem affineSpan_eq_bot : affineSpan k s = ⊥ ↔ s = ∅ := by
   rw [← not_iff_not, ← Ne, ← Ne, ← nonempty_iff_ne_bot, affineSpan_nonempty,
-    nonempty_iff_ne_empty]
+    ← ne_empty_iff_nonempty]
 
 @[simp]
 theorem bot_lt_affineSpan : ⊥ < affineSpan k s ↔ s.Nonempty := by
-  rw [bot_lt_iff_ne_bot, nonempty_iff_ne_empty]
-  exact (affineSpan_eq_bot _).not
+  simp [bot_lt_iff_ne_bot]
 
 @[simp]
 lemma affineSpan_eq_top_iff_nonempty_of_subsingleton [Subsingleton P] :
@@ -1204,3 +1172,98 @@ theorem affineSpan_eq_span_iff_zero_mem {s : Set V} :
 alias ⟨_, affineSpan_eq_span_of_zero_mem⟩ := affineSpan_eq_span_iff_zero_mem
 
 end AffineSpace'
+
+namespace Submodule
+
+variable {k V : Type*} [Ring k] [AddCommGroup V] [Module k V]
+
+@[simp]
+theorem toAffineSubspace_top : ((⊤ : Submodule k V) : AffineSubspace k V) = ⊤ :=
+  rfl
+
+@[simp]
+theorem toAffineSubspace_eq_top {p : Submodule k V} : (p : AffineSubspace k V) = ⊤ ↔ p = ⊤ := by
+  rw [← toAffineSubspace_top, toAffineSubspace_inj]
+
+@[simp]
+theorem toAffineSubspace_bot : ((⊥ : Submodule k V) : AffineSubspace k V) = {0} :=
+  rfl
+
+@[simp]
+theorem toAffineSubspace_inf (p q : Submodule k V) :
+    ((p ⊓ q : Submodule k V) : AffineSubspace k V) = (p : AffineSubspace k V) ⊓ q :=
+  rfl
+
+@[simp]
+theorem toAffineSubspace_sInf (s : Set (Submodule k V)) :
+    ((sInf s : Submodule k V) : AffineSubspace k V) = ⨅ p ∈ s, (p : AffineSubspace k V) :=
+  SetLike.coe_injective <| by simp
+
+@[simp]
+theorem toAffineSubspace_iInf {ι : Type*} (p : ι → Submodule k V) :
+    ((⨅ i, p i : Submodule k V) : AffineSubspace k V) = ⨅ i, (p i : AffineSubspace k V) :=
+  SetLike.coe_injective <| by simp
+
+theorem toAffineSubspace_sSup {s : Set (Submodule k V)} (hs : s.Nonempty) :
+    ((sSup s : Submodule k V) : AffineSubspace k V) = ⨆ p ∈ s, (p : AffineSubspace k V) := by
+  refine le_antisymm (le_of_forall_ge fun q hq => ?_) monotone_toAffineSubspace.le_map_sSup
+  rw [iSup₂_le_iff] at hq
+  obtain ⟨p, hp⟩ := hs
+  lift q to Submodule k V using hq p hp p.zero_mem
+  simpa using hq
+
+theorem toAffineSubspace_iSup {ι : Type*} [Nonempty ι] (p : ι → Submodule k V) :
+    ((⨆ i, p i : Submodule k V) : AffineSubspace k V) = ⨆ i, (p i : AffineSubspace k V) := by
+  rw [← sSup_range, toAffineSubspace_sSup (range_nonempty _), iSup_range]
+
+theorem toAffineSubspace_sup (p q : Submodule k V) :
+    ((p ⊔ q : Submodule k V) : AffineSubspace k V) = (p : AffineSubspace k V) ⊔ q := by
+  simp_rw [sup_eq_iSup, toAffineSubspace_iSup, Bool.apply_cond]
+
+end Submodule
+
+section Deprecated
+
+variable (k : Type*) {V P : Type*} [Ring k] [AddCommGroup V] [Module k V] [AffineSpace V P]
+
+/-- The points in the affine span of a (possibly empty) set of points. Use `affineSpan` instead to
+get an `AffineSubspace k P`. -/
+@[deprecated affineSpan +typeChanged (since := "2026-12-07")]
+def spanPoints (s : Set P) : Set P :=
+  { p | ∃ p₁ ∈ s, ∃ v ∈ vectorSpan k s, p = v +ᵥ p₁ }
+
+@[deprecated mem_affineSpan_iff_exists +typeChanged (since := "2026-12-07")]
+theorem coe_affineSpan (s : Set P) : (affineSpan k s : Set P) = spanPoints k s :=
+  rfl
+
+@[deprecated mem_affineSpan +typeChanged (since := "2026-12-07")]
+theorem mem_spanPoints (p : P) (s : Set P) : p ∈ s → p ∈ spanPoints k s :=
+  mem_affineSpan k
+
+@[deprecated subset_affineSpan +typeChanged (since := "2026-12-07")]
+theorem subset_spanPoints (s : Set P) : s ⊆ spanPoints k s :=
+  subset_affineSpan k s
+
+@[deprecated affineSpan_nonempty +typeChanged (since := "2026-12-07")]
+theorem spanPoints_nonempty (s : Set P) : (spanPoints k s).Nonempty ↔ s.Nonempty :=
+  affineSpan_nonempty k
+
+@[deprecated vadd_mem_affineSpan_of_mem_affineSpan_of_mem_vectorSpan +typeChanged
+  (since := "2026-12-07")]
+theorem vadd_mem_spanPoints_of_mem_spanPoints_of_mem_vectorSpan {s : Set P} {p : P} {v : V}
+    (hp : p ∈ spanPoints k s) (hv : v ∈ vectorSpan k s) : v +ᵥ p ∈ spanPoints k s :=
+  vadd_mem_affineSpan_of_mem_affineSpan_of_mem_vectorSpan hp hv
+
+@[deprecated vsub_mem_vectorSpan_of_mem_affineSpan_of_mem_affineSpan +typeChanged
+  (since := "2026-12-07")]
+theorem vsub_mem_vectorSpan_of_mem_spanPoints_of_mem_spanPoints {s : Set P} {p₁ p₂ : P}
+    (hp₁ : p₁ ∈ spanPoints k s) (hp₂ : p₂ ∈ spanPoints k s) : p₁ -ᵥ p₂ ∈ vectorSpan k s :=
+  vsub_mem_vectorSpan_of_mem_affineSpan_of_mem_affineSpan hp₁ hp₂
+
+variable {k} in
+@[deprecated affineSpan_le_of_subset_coe +typeChanged (since := "2026-12-07")]
+theorem AffineSubspace.spanPoints_subset_coe_of_subset_coe {s : Set P} {s₁ : AffineSubspace k P}
+    (h : s ⊆ s₁) : spanPoints k s ⊆ s₁ :=
+  affineSpan_le_of_subset_coe h
+
+end Deprecated

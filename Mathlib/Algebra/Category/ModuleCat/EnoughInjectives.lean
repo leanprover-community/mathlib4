@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.Grp.EnoughInjectives
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Mathlib.Algebra.Ring.Shrink
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of $R$-modules has enough injectives
 

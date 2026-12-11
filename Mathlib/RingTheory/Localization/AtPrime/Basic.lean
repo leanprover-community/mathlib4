@@ -8,8 +8,9 @@ module
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.RingTheory.Localization.Ideal
+
+import Mathlib.RingTheory.Localization.Basic
 
 /-!
 # Localizations of commutative rings at the complement of a prime ideal
@@ -30,6 +31,7 @@ public import Mathlib.RingTheory.Localization.Ideal
 See `RingTheory.Localization.Basic` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -62,7 +64,7 @@ theorem AtPrime.nontrivial [IsLocalization.AtPrime S P] : Nontrivial S :=
     rw [← (algebraMap R S).map_one, ← (algebraMap R S).map_zero] at hze
     obtain ⟨t, ht⟩ := (eq_iff_exists P.primeCompl S).1 hze
     have htz : (t : R) = 0 := by simpa using ht.symm
-    exact t.2 (htz.symm ▸ P.zero_mem : ↑t ∈ P)
+    exact t.property (htz.symm ▸ P.zero_mem : ↑t ∈ P)
 
 theorem AtPrime.isLocalRing [IsLocalization.AtPrime S P] : IsLocalRing S :=
   letI := AtPrime.nontrivial S P -- Can't be a local instance because we can't figure out `P`.
@@ -82,8 +84,8 @@ theorem AtPrime.isLocalRing [IsLocalization.AtPrime S P] : IsLocalRing S :=
       obtain ⟨t, ht⟩ := IsLocalization.eq.1 hxyz
       simp only [mul_one, one_mul, Submonoid.coe_mul] at ht
       suffices (t : R) * (sx * sy * sz) ∈ P from
-        not_or_intro (mt hp.mem_or_mem <| not_or_intro sx.2 sy.2) sz.2
-          (hp.mem_or_mem <| (hp.mem_or_mem this).resolve_left t.2)
+        not_or_intro (mt hp.mem_or_mem <| not_or_intro sx.property sy.property) sz.property
+          (hp.mem_or_mem <| (hp.mem_or_mem this).resolve_left t.property)
       rw [← ht]
       exact
         P.mul_mem_left _ <| P.mul_mem_right _ <|
@@ -149,7 +151,8 @@ def orderIsoOfPrime : { p : Ideal S // p.IsPrime } ≃o { p : Ideal R // p.IsPri
 order-preserving bijection with the interval $(-∞, I]$ in the prime spectrum of R. -/
 @[simps!] def primeSpectrumOrderIso : PrimeSpectrum S ≃o Set.Iic (⟨I, hI⟩ : PrimeSpectrum R) :=
   (PrimeSpectrum.equivSubtype S).trans <| (orderIsoOfPrime S I).trans
-    ⟨⟨fun p ↦ ⟨⟨p, p.2.1⟩, p.2.2⟩, fun p ↦ ⟨p.1.1, p.1.2, p.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩, .rfl⟩
+    ⟨⟨fun p ↦ ⟨⟨p, p.property.1⟩, p.property.2⟩, fun p ↦ ⟨p.val.asIdeal, p.val.isPrime, p.property⟩,
+      fun _ ↦ rfl, fun _ ↦ rfl⟩, .rfl⟩
 
 theorem isUnit_to_map_iff (x : R) : IsUnit ((algebraMap R S) x) ↔ x ∈ I.primeCompl :=
   ⟨fun h hx =>
@@ -168,8 +171,6 @@ theorem to_map_mem_maximal_iff (x : R) (h : IsLocalRing S := isLocalRing S I) :
 theorem under_maximalIdeal (h : IsLocalRing S := isLocalRing S I) :
     (IsLocalRing.maximalIdeal S).under R = I :=
   Ideal.ext fun x => by simpa only [Ideal.mem_comap] using to_map_mem_maximal_iff _ I x
-
-@[deprecated (since := "2026-04-09")] alias comap_maximalIdeal := under_maximalIdeal
 
 instance liesOver_maximalIdeal (h : IsLocalRing S := isLocalRing S I) :
     (IsLocalRing.maximalIdeal S).LiesOver I :=
@@ -201,8 +202,6 @@ theorem AtPrime.under_maximalIdeal :
     (IsLocalRing.maximalIdeal (Localization I.primeCompl)).under R = I :=
   IsLocalization.AtPrime.under_maximalIdeal _ _
 
-@[deprecated (since := "2026-04-09")] alias AtPrime.comap_maximalIdeal := AtPrime.under_maximalIdeal
-
 /-- The image of `I` in the localization at `I.primeCompl` is a maximal ideal, and in particular
 it is the unique maximal ideal given by the local ring structure `AtPrime.isLocalRing` -/
 theorem AtPrime.map_eq_maximalIdeal :
@@ -217,9 +216,6 @@ lemma AtPrime.eq_maximalIdeal_iff_under_eq {J : Ideal (Localization.AtPrime I)} 
     simpa [← AtPrime.map_eq_maximalIdeal, ← h] using Ideal.map_comap_le
   mpr h := h.symm ▸ AtPrime.under_maximalIdeal
 
-@[deprecated (since := "2026-04-09")] alias AtPrime.eq_maximalIdeal_iff_comap_eq :=
-  AtPrime.eq_maximalIdeal_iff_under_eq
-
 theorem le_comap_primeCompl_iff {J : Ideal P} [J.IsPrime] {f : R →+* P} :
     I.primeCompl ≤ J.primeCompl.comap f ↔ J.comap f ≤ I :=
   ⟨fun h x hx => by
@@ -229,7 +225,8 @@ theorem le_comap_primeCompl_iff {J : Ideal P} [J.IsPrime] {f : R →+* P} :
 
 variable (I)
 
-/-- For a ring hom `f : R →+* S` and a prime ideal `J` in `S`, the induced ring hom from the
+/--
+For a ring hom `f : R →+* S` and a prime ideal `J` in `S`, the induced ring hom from the
 localization of `R` at `J.comap f` to the localization of `S` at `J`.
 
 To make this definition more flexible, we allow any ideal `I` of `R` as input, together with a proof
@@ -249,7 +246,7 @@ theorem localRingHom_mk' (J : Ideal P) [J.IsPrime] (f : R →+* P) (hIJ : I = J.
     (y : I.primeCompl) :
     localRingHom I J f hIJ (IsLocalization.mk' _ x y) =
       IsLocalization.mk' (Localization.AtPrime J) (f x)
-        (⟨f y, le_comap_primeCompl_iff.mpr (ge_of_eq hIJ) y.2⟩ : J.primeCompl) :=
+        (⟨f y, le_comap_primeCompl_iff.mpr (ge_of_eq hIJ) y.property⟩ : J.primeCompl) :=
   map_mk' _ _ _
 
 @[simp]
@@ -286,19 +283,21 @@ theorem localRingHom_comp {S : Type*} [CommSemiring S] (J : Ideal S) [hJ : J.IsP
 
 /-- Isomorphic rings have isomorphic localizations. -/
 @[simps]
-noncomputable def localRingEquiv (J : Ideal P) [J.IsPrime] (f : R ≃+* P) (hIJ : I = J.comap f) :
+noncomputable def localRingEquiv (J : Ideal P) [J.IsPrime] (f : R ≃+* P)
+    (hIJ : I = J.comap f.toRingHom) :
     Localization.AtPrime I ≃+* Localization.AtPrime J where
-  __ := localRingHom I J f hIJ
-  invFun := localRingHom J I f.symm
-    (by rw [hIJ, ← Ideal.comap_coe f, Ideal.comap_comap, RingEquiv.comp_symm, Ideal.comap_id])
+  __ := localRingHom I J f.toRingHom hIJ
+  invFun := localRingHom J I f.symm.toRingHom (by rw [hIJ, Ideal.comap_comap]; simp)
   left_inv x := by simp [localRingHom, map_map]
   right_inv x := by simp [localRingHom, map_map]
 
 variable {S} in
-/-- For an `R`-algebra homomorphism `f : S →ₐ[R] P` and prime ideals `I = f⁻¹(J)`, the induced
+/--
+For an `R`-algebra homomorphism `f : S →ₐ[R] P` and prime ideals `I = f⁻¹(J)`, the induced
 `R`-algebra homomorphism from the localization of `S` at `I` to the localization of `P` at `J`.
 
-See `localAlgHom'` for a variant where the base ring `R` is also localized. -/
+See `localAlgHom'` for a variant where the base ring `R` is also localized.
+-/
 noncomputable def localAlgHom [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal P) [J.IsPrime]
     (f : S →ₐ[R] P) (hIJ : I = J.comap f) :
     Localization.AtPrime I →ₐ[R] Localization.AtPrime J where
@@ -313,9 +312,11 @@ variable {S} in
     localAlgHom I J f hIJ x = localRingHom I J f.toRingHom hIJ x := rfl
 
 variable {S} in
-/-- Isomorphic algebras have isomorphic localizations.
+/--
+Isomorphic algebras have isomorphic localizations.
 
-See `localAlgEquiv'` for a variant where the base ring is also localized. -/
+See `localAlgEquiv'` for a variant where the base ring is also localized.
+-/
 @[simps]
 noncomputable def localAlgEquiv [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal P) [J.IsPrime]
     (f : S ≃ₐ[R] P) (hIJ : I = J.comap f) :
@@ -363,8 +364,6 @@ noncomputable def algebraOfLiesOver
     (p : Ideal A) [p.IsPrime] (P : Ideal B) [P.IsPrime] [P.LiesOver p] :
     Algebra (Localization.AtPrime p) (Localization.AtPrime P) :=
   (Localization.localRingHom p P (algebraMap A B) Ideal.LiesOver.over).toAlgebra
-
-@[deprecated (since := "2026-04-24")] alias instAlgebraOfLiesOver := algebraOfLiesOver
 
 /-- A deprecated predicate on the algebra map between two localizations. -/
 @[deprecated "Use `IsScalarTower` instead." (since := "2026-06-27")]
@@ -442,11 +441,13 @@ variable {S} [Algebra R P] (J : Ideal S) (K : Ideal P) [J.IsPrime] [K.IsPrime]
   [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime J)]
   [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime K)]
 
-/-- For an `R`-algebra homomorphism `f : S →ₐ[R] P` and prime ideals `J = f⁻¹(K)` lying over `I`,
+/--
+For an `R`-algebra homomorphism `f : S →ₐ[R] P` and prime ideals `J = f⁻¹(K)` lying over `I`,
 the induced algebra homomorphism from the localization of `S` at `J` to the localization of `P` at
 `K` over the localization of `R` at `I`.
 
-See `localAlgHom` for a variant where the base ring `R` is not localized. -/
+See `localAlgHom` for a variant where the base ring `R` is not localized.
+-/
 @[simps!]
 noncomputable def localAlgHom' (f : S →ₐ[R] P) (h : J = K.comap f) :
     Localization.AtPrime J →ₐ[Localization.AtPrime I] Localization.AtPrime K :=
@@ -455,9 +456,11 @@ noncomputable def localAlgHom' (f : S →ₐ[R] P) (h : J = K.comap f) :
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 set_option backward.isDefEq.respectTransparency.types false in
-/-- Isomorphic algebras have isomorphic localizations.
+/--
+Isomorphic algebras have isomorphic localizations.
 
-See `localAlgEquiv` for a variant where the base ring is not localized. -/
+See `localAlgEquiv` for a variant where the base ring is not localized.
+-/
 @[simps!]
 noncomputable def localAlgEquiv' (f : S ≃ₐ[R] P) (h : J = K.comap f) :
     Localization.AtPrime J ≃ₐ[Localization.AtPrime I] Localization.AtPrime K :=
@@ -491,7 +494,7 @@ lemma IsLocalization.subsingleton_primeSpectrum_of_mem_minimalPrimes
   have := hp.1.1
   have : Unique (Set.Iic (⟨p, hp.1.1⟩ : PrimeSpectrum R)) := ⟨⟨⟨p, hp.1.1⟩, by exact
     fun ⦃x⦄ a ↦ a⟩, fun i ↦ Subtype.ext <| PrimeSpectrum.ext <|
-    (minimalPrimes_eq_minimals (R := R) ▸ hp).eq_of_le i.1.2 i.2⟩
+    (minimalPrimes_eq_minimals (R := R) ▸ hp).eq_of_le i.val.isPrime i.property⟩
   (IsLocalization.AtPrime.primeSpectrumOrderIso S p).subsingleton
 
 open Ideal in
@@ -539,8 +542,6 @@ theorem under_map_of_isMaximal [P.IsMaximal] [P.LiesOver p] :
     (Ideal.map (algebraMap S Sₚ) P).under S = P :=
   comap_map_eq_self_of_isMaximal _ (isPrime_map_of_liesOver S p Sₚ P).ne_top
 
-@[deprecated (since := "2026-04-09")] alias comap_map_of_isMaximal := under_map_of_isMaximal
-
 lemma under_maximalIdeal_pow [p.IsMaximal] (n : ℕ) :
     (IsLocalRing.maximalIdeal Rₚ ^ n).under R = p ^ n := by
   ext
@@ -548,8 +549,6 @@ lemma under_maximalIdeal_pow [p.IsMaximal] (n : ℕ) :
     algebraMap_mem_map_algebraMap_iff p.primeCompl Rₚ]
   refine ⟨fun ⟨m, hm, h⟩ ↦ ?_, fun h ↦ ⟨1, by simp, by simp [h]⟩⟩
   exact (IsMaximal.mul_mem_pow _ h).resolve_left (mem_primeCompl_iff.mp hm)
-
-@[deprecated (since := "2026-04-09")] alias comap_maximalIdeal_pow := under_maximalIdeal_pow
 
 section isomorphisms
 
@@ -566,7 +565,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable
 def equivQuotMaximalIdealPow (n : ℕ) : (R ⧸ p ^ n) ≃ₐ[R] Rₚ ⧸ IsLocalRing.maximalIdeal Rₚ ^ n := by
   refine AlgEquiv.ofAlgHom (Ideal.Quotient.liftₐ _ (Algebra.ofId _ _) ?_) ?_ ?_ ?_
-  · simp_rw [ofId_apply, ← RingHom.mem_ker, ← IsConcreteLE.le_iff]
+  · simp_rw [ofId_apply, ← RingHom.mem_ker, ← le_iff_mem_imp_mem]
     rw [← Quotient.mk_comp_algebraMap, ← RingHom.comap_ker, mk_ker, ← under_def,
       under_maximalIdeal_pow p]
   · refine Ideal.Quotient.liftₐ _
@@ -593,10 +592,12 @@ theorem equivQuotMaximalIdealPow_symm_apply_mk_mul (n : ℕ) (x : R) (s : p.prim
       Ideal.Quotient.mk (p ^ n) s = Ideal.Quotient.mk (p ^ n) x := by
   simp [equivQuotMaximalIdealPow, lift_mk', IsUnit.liftRight_apply, mul_assoc]
 
-/-- The isomorphism `R ⧸ p ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ`, where `Rₚ` satisfies
+/--
+The isomorphism `R ⧸ p ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ`, where `Rₚ` satisfies
 `IsLocalization.AtPrime Rₚ p`. In particular, localization preserves the residue field.
 
-This is the `n = 1` case of `equivQuotMaximalIdealPow`. -/
+This is the `n = 1` case of `equivQuotMaximalIdealPow`.
+-/
 noncomputable
 def equivQuotMaximalIdeal : (R ⧸ p) ≃ₐ[R] Rₚ ⧸ maximalIdeal Rₚ :=
   (Ideal.quotientEquivAlgOfEq R (pow_one p).symm).trans <|
@@ -652,8 +653,6 @@ lemma under_map_eq_map : (Ideal.map (algebraMap R Sₚ) p).under S = pS := by
   apply Ideal.mul_mem_right
   exact Ideal.mem_map_of_mem _ hγ
 
-@[deprecated (since := "2026-04-09")] alias comap_map_eq_map := under_map_eq_map
-
 variable [IsScalarTower R Rₚ Sₚ]
 
 variable (S Sₚ) in
@@ -663,8 +662,8 @@ the complement of `p`
 -/
 noncomputable def equivQuotientMapMaximalIdeal : S ⧸ pS ≃+* Sₚ ⧸ pSₚ := by
   haveI h : pSₚ = Ideal.map (algebraMap S Sₚ) pS := by
-    rw [← map_eq_maximalIdeal p, Ideal.map_map,
-      ← IsScalarTower.algebraMap_eq, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
+    rw [← map_eq_maximalIdeal p, Ideal.map_map, ← IsScalarTower.algebraMap_eq, Ideal.map_map,
+      ← IsScalarTower.algebraMap_eq]
   refine (Ideal.quotEquivOfEq ?_).trans
     (RingHom.quotientKerEquivOfSurjective (f := algebraMap S (Sₚ ⧸ pSₚ)) ?_)
   · rw [IsScalarTower.algebraMap_eq S Sₚ, Ideal.Quotient.algebraMap_eq, ← RingHom.comap_ker,
@@ -710,6 +709,6 @@ end isomorphisms
 lemma map_eq_top_of_not_le {I : Ideal R} {p : Ideal R} [p.IsPrime] [IsLocalization.AtPrime S p]
     (hle : ¬ I ≤ p) : Ideal.map (algebraMap R S) I = ⊤ := by
   apply IsLocalization.map_eq_top_of_not_subset p.primeCompl
-  simpa [IsConcreteLE.le_iff, Set.not_subset_iff_exists_mem_notMem] using hle
+  simpa [le_iff_mem_imp_mem, Set.not_subset_iff_exists_mem_notMem] using hle
 
 end IsLocalization.AtPrime

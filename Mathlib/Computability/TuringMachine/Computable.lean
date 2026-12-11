@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Computability.Encoding
 public import Mathlib.Computability.TuringMachine.StackTuringMachine
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computable functions
 
@@ -19,8 +22,8 @@ any time function) of a function between two types that have an encoding (as in 
 
 ## Main theorems
 
-- `idComputableInPolyTime` : a TM + a proof it computes the identity on a type in polytime.
-- `idComputable`           : a TM + a proof it computes the identity on a type.
+* `idComputableInPolyTime` : a TM + a proof it computes the identity on a type in polytime.
+* `idComputable`           : a TM + a proof it computes the identity on a type.
 
 ## Implementation notes
 
@@ -33,10 +36,7 @@ once, this execution time is up to multiplication by a constant the amount of fu
 
 @[expose] public section
 
-
-
 open Computability StateTransition
-
 
 namespace Turing
 
@@ -121,11 +121,6 @@ def haltList (tm : FinTM2) (s : List (tm.Γ tm.k₁)) : tm.Cfg where
   stk k :=
     @dite (List (tm.Γ k)) (k = tm.k₁) (tm.kDecidableEq k tm.k₁) (fun h => by rw [h]; exact s)
       fun _ => []
-
-@[deprecated (since := "2026-03-06")] protected alias EvalsTo :=
-  StateTransition.EvalsTo
-@[deprecated (since := "2026-03-06")] protected alias EvalsToInTime :=
-  StateTransition.EvalsToInTime
 
 /-- A proof of tm outputting l' when given l. -/
 def TM2Outputs (tm : FinTM2) (l : List (tm.Γ tm.k₀)) (l' : Option (List (tm.Γ tm.k₁))) :=

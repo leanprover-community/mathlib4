@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Azumaya Algebras
 
@@ -20,9 +23,9 @@ TODO : Add the three more definitions and prove they are equivalent:
 · `Aᵐᵒᵖ ⊗[R] A` is Morita equivalent to `R`;
 · The center of `A` is `R` and `A` is a separable algebra.
 
-## Reference
+## References
 
-* [Benson Farb, R. Keith Dennis, *Noncommutative Algebra*][bensonfarb1993]
+* {cite "bensonfarb1993"}[Benson Farb, R. Keith Dennis, _Noncommutative Algebra_]
 
 ## Tags
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Tactic.ExtendDoc
 
-
 /-!
 # Orders
 
@@ -196,18 +195,12 @@ theorem stdIsLinearOrder_iff {α : Type*} [LE α] :
 
 section
 
-/-- `Std.Refl` as a definition, suitable for use in proofs. -/
-@[deprecated Std.Refl (since := "2026-03-27")]
-def Reflexive := ∀ x, x ≺ x
-
 /-- `Std.Symm` as a definition, suitable for use in proofs. -/
 @[deprecated Std.Symm (since := "2026-06-10")]
 def Symmetric := ∀ ⦃x y⦄, x ≺ y → y ≺ x
 
 theorem Equivalence.stdRefl (h : Equivalence r) : Std.Refl r where
   refl := h.refl
-
-@[deprecated (since := "2026-03-27")] alias Equivalence.reflexive := Equivalence.stdRefl
 
 theorem Equivalence.stdSymm (h : Equivalence r) : Std.Symm r where
   symm _ _ := h.symm
@@ -309,9 +302,11 @@ def IsRelUpperSet {α : Type*} [LE α] (s : Set α) (P : α → Prop) : Prop :=
 structure RelUpperSet {α : Type*} [LE α] (P : α → Prop) where
   /-- The carrier of a `RelUpperSet`. -/
   carrier : Set α
-  /-- The carrier of a `RelUpperSet` is an upper set relative to `P`.
+  /--
+  The carrier of a `RelUpperSet` is an upper set relative to `P`.
 
-  Do NOT use directly. Please use `RelUpperSet.isRelUpperSet` instead. -/
+  Do NOT use directly. Please use `RelUpperSet.isRelUpperSet` instead.
+  -/
   isRelUpperSet' : IsRelUpperSet carrier P
 
 extend_docs RelUpperSet before "The type of upper sets of an order relative to `P`."
@@ -320,9 +315,11 @@ extend_docs RelUpperSet before "The type of upper sets of an order relative to `
 structure RelLowerSet {α : Type*} [LE α] (P : α → Prop) where
   /-- The carrier of a `RelLowerSet`. -/
   carrier : Set α
-  /-- The carrier of a `RelLowerSet` is a lower set relative to `P`.
+  /--
+  The carrier of a `RelLowerSet` is a lower set relative to `P`.
 
-  Do NOT use directly. Please use `RelLowerSet.isRelLowerSet` instead. -/
+  Do NOT use directly. Please use `RelLowerSet.isRelLowerSet` instead.
+  -/
   isRelLowerSet' : IsRelLowerSet carrier P
 
 extend_docs RelLowerSet before "The type of lower sets of an order relative to `P`."
@@ -342,23 +339,29 @@ theorem antisymm_iff [Std.Refl r] [Std.Antisymm r] {a b : α} : r a b ∧ r b a 
     rintro rfl
     exact ⟨refl _, refl _⟩⟩
 
-/-- A version of `antisymm` with `r` explicit.
+/--
+A version of `antisymm` with `r` explicit.
 
-This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there. -/
+This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there.
+-/
 @[elab_without_expected_type]
 theorem antisymm_of (r : α → α → Prop) [Std.Antisymm r] {a b : α} : r a b → r b a → a = b :=
   antisymm
 
-/-- A version of `antisymm'` with `r` explicit.
+/--
+A version of `antisymm'` with `r` explicit.
 
-This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there. -/
+This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there.
+-/
 @[elab_without_expected_type]
 theorem antisymm_of' (r : α → α → Prop) [Std.Antisymm r] {a b : α} : r a b → r b a → b = a :=
   antisymm'
 
-/-- A version of `comm` with `r` explicit.
+/--
+A version of `comm` with `r` explicit.
 
-This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there. -/
+This lemma matches the lemmas from lean core in `Init.Algebra.Classes`, but is missing there.
+-/
 theorem comm_of (r : α → α → Prop) [Std.Symm r] {a b : α} : r a b ↔ r b a :=
   comm
 

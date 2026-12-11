@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 
 import Mathlib.LinearAlgebra.Dimension.Localization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nondegeneracy of the polarization on a finite root pairing
 
@@ -40,8 +43,8 @@ Weyl group.
 
 ## References
 
-* [N. Bourbaki, *Lie groups and Lie algebras. Chapters 4--6*][bourbaki1968]
-* [M. Demazure, *SGA III, Exposé XXI, Données Radicielles*][demazure1970]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_]
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 
 ## TODO
 
@@ -66,12 +69,14 @@ section CommRing
 
 variable [CommRing R] [Module R M] [Module R N] (P : RootPairing ι R M N)
 
-/-- We say a finite root pairing is anisotropic if there are no roots / coroots which have length
+/--
+We say a finite root pairing is anisotropic if there are no roots / coroots which have length
 zero w.r.t. the root / coroot forms.
 
 Examples include crystallographic pairings in characteristic zero
 `RootPairing.instIsAnisotropicOfIsCrystallographic` and pairings over ordered scalars.
-`RootPairing.instIsAnisotropicOfLinearOrderedCommRing`. -/
+`RootPairing.instIsAnisotropicOfLinearOrderedCommRing`.
+-/
 class IsAnisotropic : Prop where
   rootForm_root_ne_zero (i : ι) : P.RootForm (P.root i) (P.root i) ≠ 0
   corootForm_coroot_ne_zero (i : ι) : P.CorootForm (P.coroot i) (P.coroot i) ≠ 0
@@ -217,8 +222,9 @@ lemma posRootForm_posForm_anisotropic :
 
 lemma posRootForm_posForm_nondegenerate :
     (P.posRootForm S).posForm.Nondegenerate := by
-  constructor <;>
-  · intro x
+  constructor
+  all_goals
+    intro x
     contrapose!
     exact fun hx ↦ ⟨x, (posRootForm_posForm_pos_of_ne_zero P S hx).ne'⟩
 
@@ -262,6 +268,20 @@ lemma rootForm_nondegenerate [P.IsRootSystem] :
     P.RootForm.Nondegenerate := by
   simpa [(rootForm_symmetric P).isRefl.nondegenerate_iff_separatingLeft,
     LinearMap.separatingLeft_iff_ker_eq_bot] using P.disjoint_rootSpan_ker_rootForm
+
+private lemma linearIndepOn_coroot_iff_aux (s : Set ι) (h : LinearIndepOn R P.root s) :
+    LinearIndepOn R P.coroot s := by
+  classical
+  refine .of_comp (2 • P.CoPolarization) ?_
+  rw [← linearIndependent_restrict_iff, Fintype.linearIndependent_iff] at h ⊢
+  intro c hc i
+  specialize h (fun j ↦ c j * P.CorootForm (P.coroot j) (P.coroot j))
+    (by simp [mul_smul, ← corootForm_self_smul_root, -CoPolarization_apply, ← hc]) i
+  simpa [IsAnisotropic.corootForm_coroot_ne_zero] using h
+
+@[simp] lemma linearIndepOn_coroot_iff {s : Set ι} :
+    LinearIndepOn R P.coroot s ↔ LinearIndepOn R P.root s :=
+  ⟨P.flip.linearIndepOn_coroot_iff_aux s, P.linearIndepOn_coroot_iff_aux s⟩
 
 end IsDomain
 
@@ -312,10 +332,12 @@ instance : P.IsBalanced where
     isCompl_right := by
       simpa only [ker_corootForm_eq_dualAnnihilator] using! P.isCompl_corootSpan_ker_corootForm }
 
-/-- See also `RootPairing.rootForm_restrict_nondegenerate_of_ordered`.
+/--
+See also `RootPairing.rootForm_restrict_nondegenerate_of_ordered`.
 
 Note that this applies to crystallographic root systems in characteristic zero via
-`RootPairing.instIsAnisotropicOfIsCrystallographic`. -/
+`RootPairing.instIsAnisotropicOfIsCrystallographic`.
+-/
 lemma rootForm_restrict_nondegenerate_of_isAnisotropic :
     LinearMap.Nondegenerate (P.RootForm.restrict (P.rootSpan R)) :=
   P.rootForm_symmetric.nondegenerate_restrict_of_isCompl_ker P.isCompl_rootSpan_ker_rootForm
@@ -327,7 +349,7 @@ lemma orthogonal_rootSpan_eq :
   refine le_antisymm ?_ (by intro; simp_all)
   rintro x hx y -
   simp only [LinearMap.BilinForm.mem_orthogonal_iff] at hx ⊢
-  obtain ⟨u, hu, v, hv, rfl⟩ : ∃ᵉ (u ∈ P.rootSpan R) (v ∈ LinearMap.ker P.RootForm), u + v = y := by
+  obtain ⟨u, hu, v, hv, rfl⟩ : ∃ u ∈ P.rootSpan R, ∃ v ∈ LinearMap.ker P.RootForm, u + v = y := by
     rw [← Submodule.mem_sup, P.isCompl_rootSpan_ker_rootForm.sup_eq_top]; exact Submodule.mem_top
   simp only [LinearMap.mem_ker] at hv
   simp [hx _ hu, hv]
@@ -380,24 +402,6 @@ lemma coroot_eq_polarizationEquiv_apply_root (i : ι) :
 lemma polarizationEquiv_symm_apply_coroot {i : ι} :
     P.PolarizationEquiv.symm (P.coroot i) = (2 / P.RootForm (P.root i) (P.root i)) • P.root i := by
   simp [coroot_eq_polarizationEquiv_apply_root]
-
-variable [NeZero (2 : R)]
-
-private lemma linearIndepOn_coroot_iff_aux {s : Set ι} (h : LinearIndepOn R P.root s) :
-    LinearIndepOn R P.coroot s := by
-  obtain ⟨f, hf⟩ : ∃ f : s → Rˣ, ∀ i : s, P.coroot i = f i • P.PolarizationEquiv (P.root i) :=
-    ⟨fun i ↦ Units.mk0 (2 / P.RootForm (P.root i) (P.root i))
-      (by simp [two_ne_zero, IsAnisotropic.rootForm_root_ne_zero]),
-     fun i ↦ by simp [coroot_eq_polarizationEquiv_apply_root]⟩
-  have : s.domRestrict P.coroot = P.PolarizationEquiv.toLinearMap ∘ (f • s.domRestrict P.root) := by
-    ext; simp [hf, polarizationEquiv_apply]
-  rw [← linearIndependent_restrict_iff, this,
-    LinearMap.linearIndependent_iff_of_injOn _ P.PolarizationEquiv.injective.injOn]
-  simpa
-
-@[simp] lemma linearIndepOn_coroot_iff {s : Set ι} :
-    LinearIndepOn R P.coroot s ↔ LinearIndepOn R P.root s :=
-  ⟨P.flip.linearIndepOn_coroot_iff_aux, P.linearIndepOn_coroot_iff_aux⟩
 
 end IsRootSystem
 

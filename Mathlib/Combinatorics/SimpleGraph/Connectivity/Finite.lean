@@ -10,15 +10,19 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 
 import Mathlib.Algebra.BigOperators.Ring.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Counting walks of a given length
 
 ## Main definitions
-- `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
-from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
-- `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
-This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
-can also be useful as a recursive description of this set when `V` is finite.
+
+* `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
+  from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
+* `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
+  This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
+  can also be useful as a recursive description of this set when `V` is finite.
 
 TODO: should this be extended further?
 -/
@@ -124,7 +128,7 @@ lemma ncard_oddComponents_mono [Finite V] {G' : SimpleGraph V} (h : G ≤ G') :
   refine Nat.card_le_card_of_injective f fun c c' fcc' ↦ ?_
   simp only [Subtype.mk.injEq, f] at fcc'
   exact Subtype.val_injective (ConnectedComponent.eq_of_common_vertex
-    ((fcc' ▸ (aux c.1 c.2).choose_spec.2) (ConnectedComponent.nonempty_supp _).some_mem)
-      ((aux c'.1 c'.2).choose_spec.2 (ConnectedComponent.nonempty_supp _).some_mem))
+    ((fcc' ▸ (aux c.val c.property).choose_spec.2) (ConnectedComponent.nonempty_supp _).some_mem)
+      ((aux c'.val c'.property).choose_spec.2 (ConnectedComponent.nonempty_supp _).some_mem))
 
 end SimpleGraph

@@ -10,6 +10,9 @@ public import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.FieldTheory.Relrank
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lüroth's theorem
 
@@ -24,12 +27,11 @@ field extension `K⟮X⟯/K⟮f⟯` equals the maximum of the degrees of `p` and
 see `finrank_eq_max_natDegree`. Since `finrank` is defined to be zero when the
 extension is infinite, this holds even when `f` is constant.
 
-References:
+## References
 
 - https://github.com/leanprover-community/mathlib4/pull/7788#issuecomment-1788132019
-- [P. M. Cohn, *Basic Algebra: Groups, Rings and Fields*][cohn_2003], Theorem 11.3.4
-- [N. Jacobson, *Basic Algebra II: Second Edition*][jacobson1989], Theorem 8.38
-
+- {cite "cohn_2003"}[P. M. Cohn, _Basic Algebra: Groups, Rings and Fields_], Theorem 11.3.4
+- {cite "jacobson1989"}[N. Jacobson, _Basic Algebra II: Second Edition_], Theorem 8.38
 -/
 
 variable {K : Type*} [Field K]
@@ -176,8 +178,8 @@ lemma C_c_mul_φ (h : E ≠ ⊥) :
     enter [1, 2]
     rw [← Polynomial.smul_eq_C_mul, algebraMap_smul, ← Φ'_map, eq_C_content_mul_primPart (Φ' E)]
   rw [Polynomial.map_mul, map_C, ← mul_assoc, ← C_mul, inv_mul_cancel₀, map_one, one_mul]
-  · rw [ne_eq, FaithfulSMul.algebraMap_eq_zero_iff, content_eq_zero_iff]
-    exact Φ'_ne_zero h
+  rw [ne_eq, FaithfulSMul.algebraMap_eq_zero_iff, content_eq_zero_iff]
+  exact Φ'_ne_zero h
 
 lemma Φ_natDegree_eq_φ_natDegree (h : E ≠ ⊥) : (Φ E).natDegree = (φ E).natDegree := by
   rw [← natDegree_map_eq_of_injective (algebraMap_injective K), ← C_c_mul_φ h,
