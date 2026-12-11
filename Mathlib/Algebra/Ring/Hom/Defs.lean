@@ -345,11 +345,6 @@ variable [FunLike F α β]
 variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β} [RingHomClass F α β]
 
 /-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual `RingHom`. -/
-/- TODO: We are currently explicitly using `RingHomClass.toRingHom` instead of the coercion notation
-in a few places because the later requires double annotations of the form
-`((f : α →ₐ[R] β) : α →+* β)`. When changing the coercion to use `Foo.toRingHom`, these have to be
-fixed as well.
--/
 def RingHom.ofClass (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
 
