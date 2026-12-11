@@ -45,11 +45,11 @@ instance : Mul (α →₀ β) :=
 
 instance : IsMulApply (α →₀ β) where
 
-@[deprecated FunLike.coe_mul +typeChanged (since := "2026-10-26")]
+@[deprecated FunLike.coe_mul +typeChanged (since := "2026-12-11")]
 theorem coe_mul (g₁ g₂ : α →₀ β) : ⇑(g₁ * g₂) = g₁ * g₂ :=
   rfl
 
-@[deprecated mul_apply +typeChanged (since := "2026-10-26")]
+@[deprecated mul_apply +typeChanged (since := "2026-12-11")]
 protected theorem mul_apply {g₁ g₂ : α →₀ β} {a : α} : (g₁ * g₂) a = g₁ a * g₂ a :=
   rfl
 

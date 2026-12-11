@@ -136,10 +136,10 @@ instance instZero : Zero (α →₀ M) :=
 
 instance : IsZeroApply (α →₀ M) where
 
-@[deprecated FunLike.coe_zero +typeChanged (since := "2026-10-26")]
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-12-11")]
 lemma coe_zero : ⇑(0 : α →₀ M) = 0 := rfl
 
-@[deprecated zero_apply +typeChanged (since := "2026-10-26")]
+@[deprecated zero_apply +typeChanged (since := "2026-12-11")]
 protected theorem zero_apply {a : α} : (0 : α →₀ M) a = 0 :=
   rfl
 
@@ -163,7 +163,7 @@ theorem fun_support_eq (f : α →₀ M) : Function.support f = f.support :=
 theorem notMem_support_iff {f : α →₀ M} {a} : a ∉ f.support ↔ f a = 0 :=
   not_iff_comm.1 mem_support_iff.symm
 
-@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-10-26")]
+@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-12-11")]
 theorem coe_eq_zero {f : α →₀ M} : (f : α → M) = 0 ↔ f = 0 := by rw [← coe_zero, DFunLike.coe_fn_eq]
 
 theorem ext_iff' {f g : α →₀ M} : f = g ↔ f.support = g.support ∧ ∀ x ∈ f.support, f x = g x :=

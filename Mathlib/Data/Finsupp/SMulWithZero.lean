@@ -55,11 +55,11 @@ Throughout this section, some `Monoid` and `Semiring` arguments are specified wi
 `[]`. See note [implicit instance arguments].
 -/
 
-@[deprecated FunLike.coe_smul +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-12-11")]
 theorem coe_smul [Zero M] [SMulZeroClass R M] (b : R) (v : α →₀ M) : ⇑(b • v) = b • ⇑v :=
   rfl
 
-@[deprecated smul_apply +typeChanged (since := "2026-10-27")]
+@[deprecated smul_apply +typeChanged (since := "2026-12-11")]
 protected theorem smul_apply [Zero M] [SMulZeroClass R M] (b : R) (v : α →₀ M) (a : α) :
     (b • v) a = b • v a :=
   rfl

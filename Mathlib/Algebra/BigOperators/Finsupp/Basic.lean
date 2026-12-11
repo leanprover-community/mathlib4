@@ -263,7 +263,7 @@ theorem prod_neg_index [SubtractionMonoid G] [CommMonoid M] {g : α →₀ G} {h
     (h0 : ∀ a, h a 0 = 1) : (-g).prod h = g.prod fun a b => h a (-b) :=
   prod_mapRange_index h0
 
-@[deprecated sum_apply +typeChanged (since := "2026-10-27")]
+@[deprecated sum_apply +typeChanged (since := "2026-12-11")]
 theorem finsetSum_apply [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N) (a : α) :
     (∑ i ∈ S, f i) a = ∑ i ∈ S, f i a :=
   map_sum (applyAddHom a) _ _
@@ -274,7 +274,7 @@ protected theorem sum_apply {A F : Type*} [Zero A] [AddCommMonoid F] [FunLike F 
     (g.sum k) x = g.sum fun i a ↦ k i a x :=
   sum_apply _ _ _
 
-@[deprecated FunLike.coe_sum +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coe_sum +typeChanged (since := "2026-12-11")]
 theorem coe_finsetSum [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N) :
     ⇑(∑ i ∈ S, f i) = ∑ i ∈ S, ⇑(f i) :=
   map_sum (coeFnAddHom : (α →₀ N) →+ _) _ _
@@ -596,14 +596,14 @@ lemma prod_mul_eq_prod_mul_of_exists [Zero M] [CommMonoid N]
 
 end Finsupp
 
-@[deprecated sum_apply +typeChanged (since := "2026-11-30")]
+@[deprecated sum_apply +typeChanged (since := "2026-12-11")]
 theorem Finset.sum_apply' : (∑ k ∈ s, f k) i = ∑ k ∈ s, f k i :=
   sum_apply _ _ _
 
 theorem Finsupp.sum_apply' : g.sum k x = g.sum fun i b => k i b x :=
   Finset.sum_apply _ _ _
 
-@[deprecated Finsupp.sum_apply +typeChanged (since := "2026-11-30")]
+@[deprecated Finsupp.sum_apply +typeChanged (since := "2026-12-11")]
 theorem Finsupp.sum_apply'' {A F : Type*} [AddZeroClass A] [AddCommMonoid F] [FunLike F γ B]
     (g : ι →₀ A) (k : ι → A → F) (x : γ)
     (h0 : (0 : F) x = 0) (hadd : ∀ (f g : F), (f + g : F) x = f x + g x) :

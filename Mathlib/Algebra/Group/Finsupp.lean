@@ -59,10 +59,10 @@ instance instAdd : Add (ι →₀ M) where add := zipWith (· + ·) (add_zero 0)
 
 instance : IsAddApply (ι →₀ M) where
 
-@[deprecated FunLike.coe_add +typeChanged (since := "2026-10-26")]
+@[deprecated FunLike.coe_add +typeChanged (since := "2026-12-11")]
 lemma coe_add (f g : ι →₀ M) : ⇑(f + g) = f + g := rfl
 
-@[deprecated add_apply +typeChanged (since := "2026-10-26")]
+@[deprecated add_apply +typeChanged (since := "2026-12-11")]
 protected lemma add_apply (g₁ g₂ : ι →₀ M) (a : ι) : (g₁ + g₂) a = g₁ a + g₂ a := rfl
 
 lemma support_add [DecidableEq ι] : (g₁ + g₂).support ⊆ g₁.support ∪ g₂.support := support_zipWith
@@ -109,23 +109,23 @@ instance instIsCancelAdd [IsCancelAdd M] : IsCancelAdd (ι →₀ M) where
 
 See `Finsupp.lapply` in `Mathlib/LinearAlgebra/Finsupp/Defs.lean` for the stronger version as a
 linear map. -/
-@[deprecated FunLike.evalAddMonoidHom +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.evalAddMonoidHom +typeChanged (since := "2026-12-11")]
 def applyAddHom (a : ι) : (ι →₀ M) →+ M where
   toFun g := g a
   map_zero' := Finsupp.zero_apply
   map_add' _ _ := Finsupp.add_apply _ _ _
 
-@[deprecated FunLike.evalAddMonoidHom_apply +typeChanged (since := "2026-10-29")]
+@[deprecated FunLike.evalAddMonoidHom_apply +typeChanged (since := "2026-12-11")]
 lemma applyAddHom_apply (a : ι) (g : ι →₀ M) : (applyAddHom a) g = g a := rfl
 
 /-- Coercion from a `Finsupp` to a function type is an `AddMonoidHom`. -/
-@[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-12-11")]
 noncomputable def coeFnAddHom : (ι →₀ M) →+ ι → M where
   toFun := (⇑)
   map_zero' := coe_zero
   map_add' := coe_add
 
-@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-10-29")]
+@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-12-11")]
 lemma coeFnAddHom_apply (f : ι →₀ M) (a : ι) : coeFnAddHom f a = f a := rfl
 
 lemma mapRange_add {hf : f 0 = 0} (hf' : ∀ x y, f (x + y) = f x + f y) (v₁ v₂ : ι →₀ M) :
@@ -346,10 +346,10 @@ instance instNatSMul : SMul ℕ (ι →₀ M) where smul n v := v.mapRange (n �
 
 instance : IsSMulApply ℕ (ι →₀ M) where
 
-@[deprecated FunLike.coe_smul +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-12-11")]
 lemma coe_nsmul (n : ℕ) (f : ι →₀ M) : ⇑(n • f) = n • ⇑f := rfl
 
-@[deprecated smul_apply +typeChanged (since := "2026-10-27")]
+@[deprecated smul_apply +typeChanged (since := "2026-12-11")]
 lemma nsmul_apply (n : ℕ) (f : ι →₀ M) (x : ι) : (n • f) x = n • f x := rfl
 
 instance instAddMonoid : AddMonoid (ι →₀ M) :=
@@ -428,10 +428,10 @@ instance instNeg [NegZeroClass G] : Neg (ι →₀ G) where neg := mapRange Neg.
 
 instance [NegZeroClass G] : IsNegApply (ι →₀ G) where
 
-@[deprecated FunLike.coe_neg +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coe_neg +typeChanged (since := "2026-12-11")]
 lemma coe_neg [NegZeroClass G] (g : ι →₀ G) : ⇑(-g) = -g := rfl
 
-@[deprecated neg_apply +typeChanged (since := "2026-10-27")]
+@[deprecated neg_apply +typeChanged (since := "2026-12-11")]
 protected lemma neg_apply [NegZeroClass G] (g : ι →₀ G) (a : ι) : (-g) a = -g a :=
   rfl
 
@@ -444,10 +444,10 @@ instance instSub [SubNegZeroMonoid G] : Sub (ι →₀ G) :=
 
 instance [SubNegZeroMonoid G] : IsSubApply (ι →₀ G) where
 
-@[deprecated FunLike.coe_sub +typeChanged (since := "2026-10-27")]
+@[deprecated FunLike.coe_sub +typeChanged (since := "2026-12-11")]
 lemma coe_sub [SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) : ⇑(g₁ - g₂) = g₁ - g₂ := rfl
 
-@[deprecated sub_apply +typeChanged (since := "2026-10-27")]
+@[deprecated sub_apply +typeChanged (since := "2026-12-11")]
 protected lemma sub_apply [SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι) :
     (g₁ - g₂) a = g₁ a - g₂ a := rfl
 

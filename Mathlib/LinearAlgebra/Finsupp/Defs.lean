@@ -106,7 +106,7 @@ theorem lhom_ext' ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a, 
   lhom_ext fun a => LinearMap.congr_fun (h a)
 
 /-- Interpret `fun f : α →₀ M ↦ f a` as a linear map. -/
-@[deprecated FunLike.evalLinearMap +typeChanged (since := "2026-11-30")]
+@[deprecated FunLike.evalLinearMap +typeChanged (since := "2026-12-11")]
 def lapply (a : α) : (α →₀ M) →ₗ[R] M :=
   { FunLike.evalAddMonoidHom (α →₀ M) a with map_smul' := fun _ _ => rfl }
 
@@ -133,7 +133,7 @@ end LSubtypeDomain
 theorem lsingle_apply (a : α) (b : M) : (lsingle a : M →ₗ[R] α →₀ M) b = single a b :=
   rfl
 
-@[deprecated FunLike.evalLinearMap_apply +typeChanged (since := "2026-11-30")]
+@[deprecated FunLike.evalLinearMap_apply +typeChanged (since := "2026-12-11")]
 theorem lapply_apply (a : α) (f : α →₀ M) : (lapply a : (α →₀ M) →ₗ[R] M) f = f a :=
   rfl
 
