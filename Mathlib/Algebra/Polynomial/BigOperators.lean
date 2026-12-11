@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas for the interaction between polynomials and `∑` and `∏`.
 

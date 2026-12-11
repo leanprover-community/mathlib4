@@ -8,6 +8,9 @@ module
 public import Mathlib.Control.ULiftable
 public import Mathlib.Order.Fin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rand Monad and Random Class
 

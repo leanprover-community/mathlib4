@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inner product space structure on exterior powers
 

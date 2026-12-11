@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Matrix.Normed
 
 import Mathlib.Data.Pi.Interval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Siegel's Lemma
 
@@ -30,7 +33,7 @@ coefficients.
 
 ## References
 
-See [M. Hindry and J. Silverman, Diophantine Geometry: an Introduction][hindrysilverman00].
+See {cite "hindrysilverman00"}[M. Hindry and J. Silverman, Diophantine Geometry: an Introduction].
 -/
 
 public section

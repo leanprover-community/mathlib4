@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monad.Algebra
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.Topology.Category.TopCat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of measurable spaces
 

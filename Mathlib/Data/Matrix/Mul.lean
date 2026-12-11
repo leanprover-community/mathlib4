@@ -14,6 +14,9 @@ public import Mathlib.Data.Matrix.Diagonal
 
 import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix multiplication
 

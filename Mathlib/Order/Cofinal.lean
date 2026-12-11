@@ -8,6 +8,9 @@ module
 import Mathlib.Order.Bounds.Lattice
 import Mathlib.Order.Bounds.OrderIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofinal sets
 -/

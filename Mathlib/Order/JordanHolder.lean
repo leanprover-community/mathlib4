@@ -12,6 +12,9 @@ import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jordan-Hölder Theorem
 

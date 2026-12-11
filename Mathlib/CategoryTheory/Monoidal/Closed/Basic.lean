@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Tactic.BDSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed monoidal categories
 

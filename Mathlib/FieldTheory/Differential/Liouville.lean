@@ -12,11 +12,14 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Liouville's theorem
 
 A proof of Liouville's theorem. Follows
-[Rosenlicht, M. Integration in finite terms][Rosenlicht_1972].
+{cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite terms].
 
 ## Liouville field extension
 

@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Module.Torsion.Free
 
 import Mathlib.Algebra.Group.PowIterate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Endomorphisms of a module
 

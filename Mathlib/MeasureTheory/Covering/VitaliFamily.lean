@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vitali families
 
@@ -45,7 +48,7 @@ Let `v` be such a Vitali family.
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.8][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.8]
   (Vitali families are called Vitali relations there)
 -/
 

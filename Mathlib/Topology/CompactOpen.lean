@@ -9,6 +9,9 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Hom.ContinuousEval
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The compact-open topology
 

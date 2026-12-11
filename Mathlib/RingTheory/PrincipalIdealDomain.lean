@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Ideal.Nonunits
 public import Mathlib.RingTheory.Ideal.Prod
 public import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Principal ideal rings, principal ideal domains, and Bézout rings
 

@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bipartite graphs
 
