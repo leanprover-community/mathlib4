@@ -50,11 +50,9 @@ This file defines ordered first-order languages and structures, as well as their
   theory of linear orders is Fraïssé.
 - `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
   `ℵ₀`-categorical, and thus complete.
-
 -/
 
 @[expose] public section
-
 
 universe u v w w'
 
@@ -573,7 +571,7 @@ example (α β : Type w') [LinearOrder α] [LinearOrder β]
   let := orderStructure α
   let := orderStructure β
   let := StrongHomClass.toOrderIsoClass Language.order α β (α ≃[Language.order] β)
-  exact ⟨(IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
+  exact ⟨.ofClass (IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
     (isFraisseLimit_of_countable_nonempty_dlo β)).some⟩
 
 end Order

@@ -24,12 +24,12 @@ See also `CategoryTheory.FunctorCat`, where we provide the category structure on
 functors and natural transformations.
 
 Introduces notations
+
 * `τ.app X` for the components of natural transformations,
 * `F ⟶ G` for the type of natural transformations between functors `F` and `G`
   (this and the next require `CategoryTheory.FunctorCat`),
 * `σ ≫ τ` for vertical compositions, and
 * `σ ◫ τ` for horizontal compositions.
-
 -/
 
 @[expose] public section
@@ -59,6 +59,7 @@ structure NatTrans (F G : C ⥤ D) : Type max u₁ v₂ where
 
 to_dual_for NatTrans.naturality := (self.naturality f).symm
 to_dual_for NatTrans.mk := { app }
+to_dual_for NatTrans.casesOn := t.casesOn fun app naturality ↦ mk app (by simp [naturality])
 
 -- Rather arbitrarily, we say that the 'simpler' form is
 -- components of natural transformations moving earlier.

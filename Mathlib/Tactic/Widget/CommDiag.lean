@@ -6,12 +6,17 @@ Authors: Wojciech Nawrocki
 module
 
 public meta import Mathlib.Tactic.ToDual
+public meta import Mathlib.Tactic.Widget.Penrose.Commutative
+public meta import ProofWidgets.Component.PenroseDiagram
+public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.CategoryTheory.Category.Basic
-public import ProofWidgets.Component.PenroseDiagram
-public import ProofWidgets.Presentation.Expr
 
-/-! This module defines tactic/meta infrastructure for displaying commutative diagrams in the
-infoview. -/
+/-!
+# Commutative diagram widgets
+
+This module defines tactic/meta infrastructure for displaying commutative diagrams in the
+infoview.
+-/
 
 public meta section
 
@@ -57,14 +62,14 @@ abbrev ExprEmbeds := Array (String × Expr)
 
 /-- Construct a commutative diagram from a Penrose `sub`stance program and expressions `embeds` to
 display as labels in the diagram. -/
-def mkCommDiag (sub : String) (embeds : ExprEmbeds) : MetaM Html := do
+def mkCommDiag (sub : String) (embeds : ExprEmbeds) : MetaM ProofWidgets.Html := do
   let embeds ← embeds.mapM fun (s, h) =>
       return (s, jsx%{<InteractiveCode fmt={← Widget.ppExprTagged h} />})
   return jsx%{
     <PenroseDiagram
       embeds={embeds}
-      dsl={include_str ".."/".."/".."/"widget"/"src"/"penrose"/"commutative.dsl"}
-      sty={include_str ".."/".."/".."/"widget"/"src"/"penrose"/"commutative.sty"}
+      dsl={Penrose.commutativeDsl}
+      sty={Penrose.commutativeSty}
       sub={sub} />}
 
 /-! ## Commutative triangles -/
@@ -77,11 +82,11 @@ A f B
     C
 ```
 -/
-def subTriangle := include_str ".."/".."/".."/"widget"/"src"/"penrose"/"triangle.sub"
+def subTriangle := Penrose.triangleSub
 
 /-- Given a commutative triangle `f ≫ g = h` or `e ≡ h = f ≫ g`, return a triangle diagram.
 Otherwise `none`. -/
-def commTriangleM? (e : Expr) : MetaM (Option Html) := do
+def commTriangleM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do
   let e ← instantiateMVars e
   let some (_, lhs, rhs) := e.eq? | return none
   if let some (f, g) := homComp? lhs then
@@ -117,10 +122,10 @@ i   g
 D h C
 ```
 -/
-def subSquare := include_str ".."/".."/".."/"widget"/"src"/"penrose"/"square.sub"
+def subSquare := Penrose.squareSub
 
 /-- Given a commutative square `f ≫ g = i ≫ h`, return a square diagram. Otherwise `none`. -/
-def commSquareM? (e : Expr) : MetaM (Option Html) := do
+def commSquareM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do
   let e ← instantiateMVars e
   let some (_, lhs, rhs) := e.eq? | return none
   let some (f, g) := homComp? lhs | return none

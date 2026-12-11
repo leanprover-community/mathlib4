@@ -74,7 +74,6 @@ TODO: Show that divisibility implies injectivity in the category of `AddCommGrou
 
 @[expose] public section
 
-
 open scoped Pointwise
 
 section AddMonoid
@@ -84,6 +83,7 @@ variable (A α : Type*) [AddMonoid A] [SMul α A] [Zero α]
 /--
 An `AddMonoid A` is `α`-divisible iff `n • x = a` has a solution for all `n ≠ 0 ∈ α` and `a ∈ A`.
 Here we adopt a constructive approach where we ask an explicit `div : A → α → A` function such that
+
 * `div a 0 = 0` for all `a ∈ A`
 * `n • div a n = a` for all `n ≠ 0 ∈ α` and `a ∈ A`.
 -/
@@ -101,6 +101,7 @@ variable (A α : Type*) [Monoid A] [Pow A α] [Zero α]
 
 /-- A `Monoid A` is `α`-rootable iff `xⁿ = a` has a solution for all `n ≠ 0 ∈ α` and `a ∈ A`.
 Here we adopt a constructive approach where we ask an explicit `root : A → α → A` function such that
+
 * `root a 0 = 1` for all `a ∈ A`
 * `(root a n)ⁿ = a` for all `n ≠ 0 ∈ α` and `a ∈ A`.
 -/
@@ -115,12 +116,6 @@ class RootableBy where
 theorem RootableBy.surjective_pow [RootableBy A α] {n : α} (hn : n ≠ 0) :
     Function.Surjective fun a : A => a ^ n := fun x =>
   ⟨RootableBy.root x n, RootableBy.root_cancel _ hn⟩
-
-@[deprecated (since := "2026-04-19")] alias pow_left_surj_of_rootableBy :=
-  RootableBy.surjective_pow
-
-@[deprecated (since := "2026-04-19")] alias smul_right_surj_of_divisibleBy :=
-  DivisibleBy.surjective_smul
 
 /--
 A `Monoid A` is `α`-rootable iff the `pow _ n` function is surjective, i.e. the constructive version

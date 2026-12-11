@@ -6,10 +6,10 @@ Authors: Anne Baanen
 module
 
 public meta import Lean.Compiler.IR.CompilerM
+public meta import Lean.Elab.Command
 public meta import Lean.Elab.InfoTree.Util
 public meta import Lean.Util.Heartbeats
 public meta import Mathlib.Lean.Elab.Tactic.Meta
-public import Lean.Elab.Command
 public import Mathlib.Lean.ContextInfo
 
 /-! # Tactic analysis framework
@@ -172,6 +172,7 @@ by
   · tac4; tac5
 ```
 would result in three sequences:
+
 * `#[tac1, (· tac2; tac3), (· tac4; tac5)]`
 * `#[tac2, tac3]`
 * `#[tac4, tac5]`

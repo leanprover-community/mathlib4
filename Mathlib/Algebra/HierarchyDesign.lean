@@ -20,7 +20,6 @@ refer to files/types that currently only exist in mathlib3.
 
 Add sections about algebra-order and algebra-topology mixins and interactions with
 normed typeclasses.
-
 -/
 
 @[expose] public section
@@ -150,6 +149,7 @@ so for example we have `AddCommGrpCat` as a bundled `AddCommGroup`, and `TopComm
 (which bundles together `CommRing`, `TopologicalSpace`, and `IsTopologicalRing`).
 
 These bundled versions have many appealing features:
+
 * a uniform notation for morphisms `X ⟶ Y`
 * a uniform notation (and definition) for isomorphisms `X ≅ Y`
 * a uniform API for subobjects, via the partial order `Subobject X`
@@ -319,7 +319,7 @@ In practice, we wish to be able to use the library of theorems about (bundled) c
 subobjects as well, and so we also provide instances which take as input the unbundled
 `Group G` and `IsMulCommutative G` and produce the bundled `CommGroup G`. However, to avoid
 deleterious effects to type class synthesis for bundled commutativity (by forcing Lean to search
-the entirery of both the bundled and unbundled hierarchies), these instances are only
+the entirety of both the bundled and unbundled hierarchies), these instances are only
 available inside the `IsMulCommutative` scope and are simultaneously given the very low priority
 `50`.
 -/

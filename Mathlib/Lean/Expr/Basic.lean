@@ -8,6 +8,8 @@ module
 
 public import Lean.Meta.AppBuilder
 public import Lean.Meta.Match.MatcherInfo
+public import Lean.ProjFns
+public import Lean.Structure
 
 import Lean.Meta.Transform
 -- Import this linter explicitly to ensure that
@@ -254,6 +256,7 @@ section recognizers
 
 /--
 Return `some n` if `e` is one of the following
+
 - a nat literal (numeral)
 - `Nat.zero`
 - `Nat.succ x` where `isNumeral x`

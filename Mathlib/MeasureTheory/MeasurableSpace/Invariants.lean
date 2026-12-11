@@ -6,11 +6,13 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+
 /-!
 # σ-algebra of sets invariant under a self-map
 
 In this file we define `MeasurableSpace.invariants (f : α → α)`
 to be the σ-algebra of sets `s : Set α` such that
+
 - `s` is measurable w.r.t. the canonical σ-algebra on `α`;
 - and `f ⁻¹' s = s`.
 -/

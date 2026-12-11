@@ -17,6 +17,7 @@ Fix `𝕜` a `NontriviallyNormedField`, `E`, `F` two topological vector spaces o
 such that the restriction `V → F` is an embedding, then `f` itself is an embedding.
 
 Note that this result is false for topological groups, as shown by the following counterexamples:
+
 * first, in the group setting, there are local embeddings (even local homeomorphisms) which
   are not globally injective; an example is the quotient map `ℝ → 𝕋 := ℝ ⧸ ℤ`;
 * even if assume that `f` is globally injective, the theorem still fails. Consider for example
@@ -43,7 +44,7 @@ We will also need the fact that if the restriction `V → F` is a *closed* embed
 `f : E → F` is a *closed* embedding. This will follow from the fact that a subgroup which is
 locally closed at `0` is in fact closed, which we don't have yet
 
-## Implementation details
+## Implementation notes
 
 The content of this file is essentially (variations of)
 [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023], except
@@ -59,7 +60,6 @@ proof for more details.
 ## References
 
 * [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023]
-
 -/
 
 public section

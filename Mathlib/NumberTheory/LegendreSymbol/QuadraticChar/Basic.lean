@@ -5,6 +5,7 @@ Authors: Michael Stoll
 -/
 module
 
+public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
@@ -21,13 +22,11 @@ quadratic character
 
 @[expose] public section
 
-
 /-!
 ### Definition of the quadratic character
 
 We define the quadratic character of a finite field `F` with values in ℤ.
 -/
-
 
 section Define
 
@@ -54,7 +53,6 @@ We prove some properties of the quadratic character.
 We work with a finite field `F` here.
 The interesting case is when the characteristic of `F` is odd.
 -/
-
 
 section quadraticChar
 
@@ -206,7 +204,7 @@ when the domain has odd characteristic. -/
 theorem quadraticChar_ne_one (hF : ringChar F ≠ 2) : quadraticChar F ≠ 1 := by
   rcases quadraticChar_exists_neg_one' hF with ⟨a, ha⟩
   intro hχ
-  simp only [hχ, one_apply a.isUnit, reduceCtorEq] at ha
+  simp [hχ] at ha
 
 open Finset in
 /-- The number of solutions to `x^2 = a` is determined by the quadratic character. -/
@@ -234,9 +232,28 @@ theorem quadraticChar_card_sqrts (hF : ringChar F ≠ 2) (a : F) :
       simp only [neg_add_cancel, Int.natCast_eq_zero, card_eq_zero, eq_empty_iff_forall_notMem]
       simpa [s, isSquare_iff_exists_sq, eq_comm] using h
 
+open Finset in
+/-- The number of pairs `(x, y)` with `y ^ 2 = f x` is determined by the sum of the values of the
+quadratic character on `f`. -/
+theorem quadraticChar_card_sqrts_comp {ι : Type*} [Fintype ι] (hF : ringChar F ≠ 2) (f : ι → F) :
+    #{(x, y) : ι × F | y ^ 2 = f x} = ∑ x, quadraticChar F (f x) + Fintype.card ι := by
+  have h (x : ι) : #{y : F | y ^ 2 = f x} = quadraticChar F (f x) + 1 := by
+    simpa using quadraticChar_card_sqrts hF (f x)
+  rw [card_filter, Fintype.sum_prod_type]
+  simp [h, sum_add_distrib]
+
 /-- The sum over the values of the quadratic character is zero when the characteristic is odd. -/
 theorem quadraticChar_sum_zero (hF : ringChar F ≠ 2) : ∑ a : F, quadraticChar F a = 0 :=
   sum_eq_zero_of_ne_one (quadraticChar_ne_one hF)
+
+/-- The sum of the quadratic character over the values of an odd function is zero when
+`-1` is not a square. -/
+theorem quadraticChar_sum_comp_eq_zero_of_odd (hF : ¬IsSquare (-1 : F)) {f : F → F}
+    (hf : Function.Odd f) : ∑ x : F, quadraticChar F (f x) = 0 := by
+  rw [← quadraticChar_neg_one_iff_not_isSquare] at hF
+  suffices quadraticChar F (-1) * ∑ x, quadraticChar F (f x) = ∑ x, quadraticChar F (f x) by grind
+  simp_rw [Finset.mul_sum, ← map_mul, neg_one_mul, ← hf.eq]
+  exact Equiv.sum_comp (Equiv.neg F) (quadraticChar F ∘ f)
 
 end quadraticChar
 
@@ -245,7 +262,6 @@ end quadraticChar
 
 We express `quadraticChar F (-1)` in terms of `χ₄`.
 -/
-
 
 section SpecialValues
 
