@@ -15,7 +15,8 @@ This module defines omissions, which can be specified with `to_mdifferentiable (
 argument(s) omitted during translation.
 
 An omission is specified with a single number: for example, `1 2` will omit the 1st and 2nd
-argument of the declaration during translation.
+argument of the declaration during translation. There will be a warning if this argument is not
+a literal or variable.
 
 Instead of using numbers to refer to argument, you can also refer to them by name. For example
 `a b` will omit the arguments named `a` and `b`. This is implemented in `elabArgStx`.

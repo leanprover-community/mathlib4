@@ -160,6 +160,22 @@ lemma contDiff_cos : ContDiff R n (cos : R → R) := fun _ ↦ rfl
 lemma differentiable_cos : Differentiable R (cos : R → R) :=
   contDiff_cos.differentiable (n := 1) (by simp)
 
+-- Translating a lemma whose argument to be omitted is a literal is fine,
+@[to_differentiable existing differentiable_cos]
+lemma contDiff_cos' : ContDiff R 2 (cos : R → R) := fun _ ↦ rfl
+
+-- same as for operations involving only literals.
+@[to_differentiable existing differentiable_cos]
+lemma contDiff_cos'' : ContDiff R (2 + 1) (cos : R → R) := fun _ ↦ rfl
+
+-- but if it's neither that nor a variable there is a warning.
+-- TODO: this should throw a warning
+@[to_differentiable differentiable_cos']
+lemma contDiff_cos''' : ContDiff R (n + 2) (cos : R → R) := fun _ ↦ rfl
+
+-- NB. In the "recurse into hypotheses" step, the argument to be replaced can involve a variable,
+-- e.g. IsManifold I (n + 1) M becoming IsManifold I 1 M.
+
 -- TODO: need to manually specify the `n` argument to be removed!
 attribute [to_differentiable existing (omit := 3) differentiable_cos] contDiff_cos
 
