@@ -252,6 +252,10 @@ private def rewriteApp (c : AppCandidate) : Syntax :=
   let newArgs := c.args.take (c.args.size - c.trailingHoles) |>.push (mkEllipsis info)
   mkNode ``Lean.Parser.Term.app #[c.fn, mkNullNode newArgs]
 
+/-- `x.f` has already supplied `x`. That argument is not in the argument list. -/
+private def funLeading (fn : Syntax) : Nat :=
+  if fn.isOfKind ``Lean.Parser.Term.proj then 1 else 0
+
 /-- Arguments supplied before the trailing hole run: positional count, and names from `(`x := e`)`. -/
 private def suppliedPrefix (c : AppCandidate) : Nat × List Name :=
   let supplied := c.args.take (c.args.size - c.trailingHoles)
@@ -321,6 +325,7 @@ private def collectSnaps (tree : InfoTree) : Array (ContextInfo × TermInfo) :=
 private def ellipsisMatches (snaps : Array (ContextInfo × TermInfo)) (c : AppCandidate) :
     CommandElabM Bool := do
   let (positional, named) := suppliedPrefix c
+  let positional := positional + funLeading c.fn
   let mut saw := false
   for (ctx, ti) in snaps do
     unless syntaxMatches ti.stx c.stx do

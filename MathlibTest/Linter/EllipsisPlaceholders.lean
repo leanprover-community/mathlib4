@@ -54,6 +54,23 @@ Note: This linter can be disabled with `set_option linter.style.ellipsisPlacehol
 #guard_msgs(warning, drop info) in
 #check sevenArg 1 2 _ _ _ _ _
 
+-- Field notation. Five holes match `..`; the sixth is a defaulted argument, which `..` would not leave open.
+structure NatBox where
+  n : Nat
+
+def NatBox.take (b : NatBox) (a c d e f : Nat) (h : a = a := by rfl) : Nat := a + b.n
+
+/--
+warning: Replace 5 trailing `_` placeholders with `..`.
+
+Note: This linter can be disabled with `set_option linter.style.ellipsisPlaceholders false`
+-/
+#guard_msgs(warning, drop info) in
+#check (NatBox.mk 0).take _ _ _ _ _
+
+#guard_msgs(warning, drop info) in
+#check (NatBox.mk 0).take _ _ _ _ _ _
+
 -- Syntax quotations are not applications in this file.
 #guard_msgs(warning, drop info) in
 run_cmd do
