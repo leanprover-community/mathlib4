@@ -35,24 +35,24 @@ even when the corresponding namespace is `open`ed.
 After the deprecations have been removed, the shorter names can be restored:
 
 * In Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind:
-  + `Ideal.span_singleton_dvd_span_singleton_iff_dvd` → `span_singleton_dvd_span_singleton_iff_dvd`
+  * `Ideal.span_singleton_dvd_span_singleton_iff_dvd` → `span_singleton_dvd_span_singleton_iff_dvd`
      in line 75 (as of 2026-04-17)
-  + `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
+  * `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
     `normalizedFactorsEquivSpanNormalizedFactors` in line 115
-  + `Ideal.emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` →
+  * `Ideal.emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` →
     `emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity` in line 129
-  + `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
+  * `Ideal.normalizedFactorsEquivSpanNormalizedFactors` →
     `normalizedFactorsEquivSpanNormalizedFactors` in line 221
 * In Mathlib.NumberTheory.NumberField.ClassNumber:
-  + `Ideal.prod_normalizedFactors_eq_self` → `prod_normalizedFactors_eq_self` in line 122
+  * `Ideal.prod_normalizedFactors_eq_self` → `prod_normalizedFactors_eq_self` in line 122
 * In Mathlib.NumberTheory.RamificationInertia.Basic, one could add `open IsDedekindDomain`
   around line 498 and then remove many `IsDedekindDomain.` prefixes below.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* [D. Marcus, _Number Fields_][marcus1977number]
+* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
+* [J. Neukirch, _Algebraic Number Theory_][Neukirch1992]
 
 ## Tags
 

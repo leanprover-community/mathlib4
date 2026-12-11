@@ -275,7 +275,7 @@ limit of the `𝓓^{n}_{K}(E, F)`s **in the category of locally convex topologic
 (over ℝ). See `TestFunction.continuous_iff_continuous_comp` for the corresponding universal
 property.
 
-More concretely, this is defined as the infimum of *all* locally convex topologies which are
+More concretely, this is defined as the infimum of _all_ locally convex topologies which are
 coarser than the "original topology" `TestFunction.originalTop`, which corresponds to taking
 the inductive limit in the category of topological spaces. -/
 noncomputable instance topologicalSpace : TopologicalSpace 𝓓^{n}(Ω, F) :=
@@ -694,8 +694,8 @@ protected theorem integrable_smul {f : E → F} {μ : Measure E}
 
 /-- A test function on `Ω` is `μ`-integrable for any measure `μ` on `E` satisfying
 `LocallyIntegrableOn 1 Ω μ`. Note that this is a weaker assumption than both
-- `IsLocallyFiniteMeasure (μ.restrict Ω)` (because we say nothing about points outside of `Ω`)
-- `IsFiniteMeasureOnCompacts (μ.restrict Ω)` (because we say nothing about compacts not
+* `IsLocallyFiniteMeasure (μ.restrict Ω)` (because we say nothing about points outside of `Ω`)
+* `IsFiniteMeasureOnCompacts (μ.restrict Ω)` (because we say nothing about compacts not
   contained in `Ω`)
 
 For example, if `μ` is the measure with density `fun (x : ℝ) ↦ x⁻¹` with respect to the Lebesgue
@@ -715,7 +715,7 @@ variable [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F₁] [NormedSpace ℝ F₃]
 
 -- TODO: semilinearize
 /-- Given a continuous `𝕜`-bilinear map `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃`, a measure `μ` on `E`,
-and a function `φ : E → F₂` which is locally `μ`-integrable, this is the *continuous* `𝕜`-linear map
+and a function `φ : E → F₂` which is locally `μ`-integrable, this is the _continuous_ `𝕜`-linear map
 `f ↦ ∫ x, B (f x) (φ x) ∂μ` from `𝓓^{n}(E, F₁)` to `F₃`. Otherwise, this is the zero map. -/
 noncomputable def integralAgainstBilinCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (μ : Measure E) (φ : E → F₂) :
     𝓓^{n}(Ω, F₁) →L[𝕜] F₃ := open scoped Classical in

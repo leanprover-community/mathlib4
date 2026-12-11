@@ -18,23 +18,23 @@ The logarithmic counting function of a meromorphic function `f` is a logarithmic
 measure of the number of times the function `f` takes a given value `a` within the disk `∣z∣ ≤ r`,
 taking multiplicities into account.
 
-See Section VI.1 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation*][MR3156076] for a detailed discussion.
+See Section VI.1 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
+[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
+Approximation_][MR3156076] for a detailed discussion.
 
 ## Implementation notes
 
-- This file defines the logarithmic counting function first for functions with locally finite
+* This file defines the logarithmic counting function first for functions with locally finite
   support on `𝕜` and then specializes to the setting where the function with locally finite support
   is the pole or zero-divisor of a meromorphic function.
 
-- Even though value distribution theory is best developed for meromorphic functions on the complex
+* Even though value distribution theory is best developed for meromorphic functions on the complex
   plane (and therefore placed in the complex analysis section of Mathlib), we introduce the
   logarithmic counting function for arbitrary normed fields.
 
 ## TODO
 
-- Discuss the logarithmic counting function for rational functions, add a forward reference to the
+* Discuss the logarithmic counting function for rational functions, add a forward reference to the
   upcoming converse, formulated in terms of the Nevanlinna height.
 -/
 

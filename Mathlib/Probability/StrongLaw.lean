@@ -32,7 +32,7 @@ of Banach-space-valued random variables follows from this case and approximation
 functions. The real version is given in `ProbabilityTheory.strong_law_ae_real`.
 
 We follow the proof by Etemadi
-[Etemadi, *An elementary proof of the strong law of large numbers*][etemadi_strong_law],
+[Etemadi, _An elementary proof of the strong law of large numbers_][etemadi_strong_law],
 which goes as follows.
 
 It suffices to prove the result for nonnegative `X`, as one can prove the general result by

@@ -50,12 +50,12 @@ We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following
 
 ## Main definitions and statements
 
-- `Algebra.ZariskisMainProperty`:
+* `Algebra.ZariskisMainProperty`:
   We say that an `R` algebra `S` satisfies the Zariski's main property at a prime `p` of `S`
   if there exists `r ∉ p` in the integral closure `S'` of `R` in `S`, such that `S'[1/r] = S[1/r]`.
-- `Algebra.ZariskisMainProperty.of_finiteType`:
+* `Algebra.ZariskisMainProperty.of_finiteType`:
   If `S` is finite type over `R` and quasi-finite at `p`, then `ZariskisMainProperty` holds.
-- `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
+* `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
   If `S` is finite type over `R` and quasi-finite at `p`,
   then there exists a subalgebra `S'` of `R` that is finitely generated as an `R`-module,
   and some `r ∈ S'` such that `r ∉ p` and `S'[1/r] = S[1/r]`.

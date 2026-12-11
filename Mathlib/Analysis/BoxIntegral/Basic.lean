@@ -391,13 +391,13 @@ Instead of using predicate assumptions on `r`, we define
 `BoxIntegral.Integrable.convergenceR (h : integrable I l f vol) (ε : ℝ) (c : ℝ≥0) : ℝⁿ → (0, ∞)`
 to be a function `r` such that
 
-- if `l.bRiemann`, then `r` is a constant;
-- if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
+* if `l.bRiemann`, then `r` is a constant;
+* if `ε > 0`, then for any tagged partition `π` of `I` subordinate to `r` (more precisely,
   satisfying the predicate `l.mem_base_set I c r`), the integral sum of `f` over `π` differs from
   the integral of `f` over `I` by at most `ε`.
 
 The proof is mostly based on
-[Russel A. Gordon, *The integrals of Lebesgue, Denjoy, Perron, and Henstock*][Gordon55].
+[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_][Gordon55].
 -/
 namespace Integrable
 
@@ -426,15 +426,15 @@ theorem dist_integralSum_integral_le_of_memBaseSet (h : Integrable I l f vol) (h
   exact (hasIntegral_iff.1 h.hasIntegral ε h₀).choose_spec.2 c _ hπ hπp
 
 /-- **Henstock-Sacks inequality**. Let `r₁ r₂ : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `rₖ`, `k=1,2`, the integral sum of `f` over this partition differs
-from the integral of `f` by at most `εₖ`. Then for any two tagged *prepartition* `π₁ π₂` subordinate
+_partition_ of `I` subordinate to `rₖ`, `k=1,2`, the integral sum of `f` over this partition differs
+from the integral of `f` by at most `εₖ`. Then for any two tagged _prepartition_ `π₁ π₂` subordinate
 to `r₁` and `r₂` respectively and covering the same part of `I`, the integral sums of `f` over these
 prepartitions differ from each other by at most `ε₁ + ε₂`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion.
 
@@ -510,18 +510,18 @@ theorem tendsto_integralSum_toFilteriUnion_single (h : Integrable I l f vol) (hJ
   h₁.integral_eq.symm ▸ h₂
 
 /-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
-integral of `f` by at most `ε`. Then for any tagged *prepartition* `π` subordinate to `r`, the
+_partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
+integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
 covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
-- takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
+* takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
   using `π.to_prepartition`.
 -/
 theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integrable I l f vol)
@@ -570,15 +570,15 @@ theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integra
     _ = ε + δ := by simp [field, δ']; ring
 
 /-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
-*partition* of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
-integral of `f` by at most `ε`. Then for any tagged *prepartition* `π` subordinate to `r`, the
+_partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
+integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
 covered by `π` by at most `ε`.
 
 The actual statement
 
-- uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
-- uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
+* uses `BoxIntegral.Integrable.convergenceR` instead of a predicate assumption on `r`;
+* uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
 -/
@@ -865,8 +865,8 @@ countable set `s` with the following property.
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `x ∈ J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε` if `x ∈ s` and is less than or equal to `ε * B J` otherwise.
@@ -890,8 +890,8 @@ theorem HasIntegral.of_le_Henstock_of_forall_isLittleO (hl : l ≤ Henstock) (B 
 For every `c : ℝ≥0`, a point `x ∈ I.Icc`, and a positive `ε` there exists `δ > 0` such that for any
 box `J ≤ I` such that
 
-- `J.Icc ⊆ Metric.closedBall x δ`;
-- if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
+* `J.Icc ⊆ Metric.closedBall x δ`;
+* if `l.bDistortion` (i.e., `l = ⊥`), then the distortion of `J` is less than or equal to `c`,
 
 the distance between the term `vol J (f x)` of an integral sum corresponding to `J` and `g J` is
 less than or equal to `ε * B J`.

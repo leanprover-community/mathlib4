@@ -18,8 +18,8 @@ Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 `X` being moreover compact,
 and let `f : X × Y → ℝ` be a function such that
 
-- for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
-- for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+* for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
+* for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
 
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
@@ -47,21 +47,21 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## TODO
 
-- Spell out the particular case of von Neumann theorem.
+* Spell out the particular case of von Neumann theorem.
 
-- Use the Dedekind MacNeille completion of a linear order to simplify
+* Use the Dedekind MacNeille completion of a linear order to simplify
   the statement of `DMCompletion.exists_isSaddlePointOn`.
 
 ## References
 
 - [Neumann, John von (1928).
-  ”Zur Theorie der Gesellschaftsspiele”. *Mathematische Annalen* 100 (1): 295‑320][vonNeumann-1928]
+  ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320][vonNeumann-1928]
 
 - [Sion, Maurice (1958).
-  ”On general minimax theorems”. *Pacific Journal of Mathematics* 8 (1): 171‑76.][Sion-1958]
+  ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.][Sion-1958]
 
 - [Komiya, Hidetoshi (1988).
-  “Elementary Proof for Sion’s Minimax Theorem”. *Kodai Mathematical Journal* 11 (1).][Komiya-1988]
+  “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).][Komiya-1988]
 -/
 
 open Set Filter

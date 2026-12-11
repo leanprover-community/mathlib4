@@ -26,14 +26,14 @@ of `Bornology.IsVonNBounded`).
 
 The most important examples for such topologies are:
 
-- the topology of bounded convergence (also called the "strong topology" on the dual space),
+* the topology of bounded convergence (also called the "strong topology" on the dual space),
   when `𝔖` is the set of `IsVonNBounded` subsets.
   This coincides with the operator norm topology in the case of `NormedSpace`s,
   and is declared as an instance on `E →L[𝕜] F`
-- the topology of pointwise convergence (also called "weak-\* topology"
+* the topology of pointwise convergence (also called "weak-\* topology"
   or "strong-operator topology" depending on the context), when `𝔖` is the set of finite
   sets or the set of singletons. This is declared as an instance on `PointwiseConvergenceCLM`.
-- the topology of compact convergence, when `𝔖` is the set of compact
+* the topology of compact convergence, when `𝔖` is the set of compact
   sets. This is declared as an instance on `CompactConvergenceCLM`.
 
 ## Main definitions
@@ -55,7 +55,7 @@ The most important examples for such topologies are:
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## Tags
 
@@ -485,7 +485,7 @@ variable (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
 
 set_option backward.isDefEq.respectTransparency false in
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
@@ -502,7 +502,7 @@ def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 
         (UniformConvergenceCLM.isEmbedding_coeFn _ _ _).continuous
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def postcompUniformConvergenceCLM [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]

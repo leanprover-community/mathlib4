@@ -13,9 +13,9 @@ public import Mathlib.Algebra.Star.Orthogonal
 
 ## Main results
 
-+ `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
+* `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
   when `p` and `q` are star projections.
-+ `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
+* `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
   projections in a star-ordered ring with a proper star (e.g., a C⋆-algebra).
   This list subsumes the one appearing in `IsStarProjection.sub_tfae`.
 -/
