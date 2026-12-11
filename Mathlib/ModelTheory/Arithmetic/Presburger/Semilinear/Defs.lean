@@ -12,9 +12,6 @@ import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.Dimension.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear and semilinear sets
 
@@ -49,9 +46,8 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* {cite "ginsburg1964"}[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_]
-* {cite "eilenberg1969"}[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
-  Monoids_]
+* [Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_][ginsburg1964]
+* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
 -/
 
 open scoped Finset

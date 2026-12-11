@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Convenient.GeneratedBy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `X`-continuous maps
 
@@ -20,9 +17,8 @@ the composition `g ∘ f` is continuous.
 
 ## References
 
-* {cite "escardo-lawson-simpson-2004"}[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing
-  Cartesian closed
-  categories of (core) compactly generated spaces_]
+* [Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
+  categories of (core) compactly generated spaces_][escardo-lawson-simpson-2004]
 -/
 
 universe v v' t u

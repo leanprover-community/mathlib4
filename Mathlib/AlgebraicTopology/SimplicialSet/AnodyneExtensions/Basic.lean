@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.SmallObject.Basic
 
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Anodyne extensions
 
@@ -52,9 +49,8 @@ we show that a strong anodyne extension is an anodyne extension.
 
 ## References
 
-* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_,
-  IV.2]
-* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
+* [P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_, IV.2][gabriel-zisman-1967]
+* [Sean Moss, _Another approach to the Kan-Quillen model structure_][moss-2020]
 -/
 
 @[expose] public section

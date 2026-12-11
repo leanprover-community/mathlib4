@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Order.RelClasses
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euclidean domains
 
@@ -53,11 +50,10 @@ value of `j`.
 
 ## References
 
-* {cite "MR32592"}[Th. Motzkin, _The Euclidean algorithm_]
-* {cite "MR399081"}[J.-J. Hiblot, _Des anneaux euclidiens dont le plus petit algorithme n'est pas à
-  valeurs
-  finies_]
-* {cite "MR541021"}[M. Nagata, _On Euclid algorithm_]
+* [Th. Motzkin, _The Euclidean algorithm_][MR32592]
+* [J.-J. Hiblot, _Des anneaux euclidiens dont le plus petit algorithme n'est pas à valeurs
+  finies_][MR399081]
+* [M. Nagata, _On Euclid algorithm_][MR541021]
 
 ## Tags
 

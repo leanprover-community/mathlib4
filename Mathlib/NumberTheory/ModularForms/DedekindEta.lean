@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 
 import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind eta function
 
@@ -25,8 +22,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], section
-  1.2
+* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005], section 1.2
 -/
 
 @[expose] public section

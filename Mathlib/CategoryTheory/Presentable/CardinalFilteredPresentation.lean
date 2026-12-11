@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Generator.StrongGenerator
 public import Mathlib.CategoryTheory.Presentable.Limits
 public import Mathlib.CategoryTheory.Presentable.Retracts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentable generators
 
@@ -30,8 +27,7 @@ such that `P.IsCardinalFilteredGenerator κ` holds.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 public section

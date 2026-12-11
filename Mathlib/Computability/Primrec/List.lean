@@ -8,9 +8,6 @@ module
 public import Mathlib.Computability.Primrec.Basic
 public import Mathlib.Logic.Encodable.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Primitive recursive functions on Lists
 
@@ -20,8 +17,7 @@ relate to operation on lists.
 
 ## References
 
-* {cite "carneiro2019"}[Mario Carneiro, _Formalizing computability theory via partial recursive
-  functions_]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section

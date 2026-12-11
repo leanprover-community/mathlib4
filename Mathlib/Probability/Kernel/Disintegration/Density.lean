@@ -9,9 +9,6 @@ public import Mathlib.Probability.Kernel.Composition.MapComap
 public import Mathlib.Probability.Martingale.Convergence
 public import Mathlib.Probability.Process.PartitionFiltration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernel density
 
@@ -79,8 +76,7 @@ We have obtained the desired density function.
 ## References
 
 The construction of the density process in this file follows the proof of Theorem 9.27 in
-{cite "kallenberg2021"}[O. Kallenberg, Foundations of modern probability], adapted to use a
-countably
+[O. Kallenberg, Foundations of modern probability][kallenberg2021], adapted to use a countably
 generated hypothesis instead of specializing to `ℝ`.
 -/
 

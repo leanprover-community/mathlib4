@@ -14,9 +14,6 @@ import Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The spectral norm and the norm extension theorem
 
@@ -30,8 +27,8 @@ algebraic closure of `ℚ_[p]`, for example.
 ## Details
 
 We define the spectral value and the spectral norm. We prove the norm extension theorem
-{cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
-(Theorem 3.2.1/2)] : given a nonarchimedean normed field `K` and an algebraic
+[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
+(Theorem 3.2.1/2)][bosch-guntzer-remmert] : given a nonarchimedean normed field `K` and an algebraic
 extension `L/K`, the spectral norm is a power-multiplicative `K`-algebra norm on `L` extending
 the norm on `K`. All `K`-algebra automorphisms of `L` are isometries with respect to this norm.
 If `L/K` is finite, we get a formula relating the spectral norm on `L` with any other
@@ -41,13 +38,11 @@ Moreover, we also prove the unique norm extension theorem: if `K` is a field com
 to a nontrivial nonarchimedean multiplicative norm and `L/K` is an algebraic extension, then the
 spectral norm on `L` is a nonarchimedean multiplicative norm, and any power-multiplicative
 `K`-algebra norm on `L` coincides with the spectral norm. More over, if `L/K` is finite, then `L`
-is a complete space. This result is {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert,
-_Non-Archimedean Analysis_
-(Theorem 3.2.4/2)].
+is a complete space. This result is [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
+(Theorem 3.2.4/2)][bosch-guntzer-remmert].
 
-As a prerequisite, we formalize the proof of {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R.
-Remmert,
-_Non-Archimedean Analysis_ (Proposition 3.1.2/1)].
+As a prerequisite, we formalize the proof of [S. Bosch, U. Güntzer, R. Remmert,
+_Non-Archimedean Analysis_ (Proposition 3.1.2/1)][bosch-guntzer-remmert].
 
 ## Main Definitions
 
@@ -76,7 +71,7 @@ _Non-Archimedean Analysis_ (Proposition 3.1.2/1)].
 
 ## References
 
-* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
+* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
 
 ## Tags
 
@@ -237,8 +232,8 @@ variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]
 
 open Nat in
 /-- The norm of any root of `p` is bounded by the spectral value of `p`. See
-{cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
-(Proposition 3.1.2/1(1))]. -/
+[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
+(Proposition 3.1.2/1(1))][bosch-guntzer-remmert]. -/
 theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) {p : K[X]} (hp : p.Monic) {x : L} (hx : aeval x p = 0) :
     f x ≤ spectralValue p := by
@@ -287,9 +282,8 @@ open Multiset
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If `f` is a nonarchimedean, power-multiplicative `K`-algebra norm on `L`, then the spectral
 value of a polynomial `p : K[X]` that decomposes into linear factors in `L` is equal to the
-maximum of the norms of the roots. See {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R.
-Remmert, _Non-Archimedean Analysis_
-(Proposition 3.1.2/1(2))]. -/
+maximum of the norms of the roots. See [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
+(Proposition 3.1.2/1(2))][bosch-guntzer-remmert]. -/
 theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) (hf1 : f 1 = 1) (p : K[X]) (s : Multiset L)
     (hp : mapAlg K L p = (map (fun a : L ↦ X - C a) s).prod) :

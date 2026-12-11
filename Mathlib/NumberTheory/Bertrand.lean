@@ -12,9 +12,6 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Mathlib.NumberTheory.Primorial
 import Mathlib.Tactic.NormNum.Prime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bertrand's Postulate
 
@@ -28,19 +25,15 @@ coefficient, and if the postulate does not hold, this upper bound conflicts with
 bound for large enough `n`. This proves the result holds for large enough `n`, and for smaller `n`
 an explicit list of primes is provided which covers the remaining cases.
 
-As in the {cite "carneiro2015arithmetic"}[Metamath implementation], we rely on some optimizations
-from
-{cite "tochiori_bertrand"}[Shigenori Tochiori]. In particular we use the cleaner bound on the
-central
+As in the [Metamath implementation][carneiro2015arithmetic], we rely on some optimizations from
+[Shigenori Tochiori][tochiori_bertrand]. In particular we use the cleaner bound on the central
 binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References
 
-* {cite "aigner1999proofs"}[M. Aigner and G. M. Ziegler _Proofs from THE BOOK_]
-* {cite "tochiori_bertrand"}[S. Tochiori, _Considering the Proof of “There is a Prime between n and
-  2n”_]
-* {cite "carneiro2015arithmetic"}[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's
-  Postulate_]
+* [M. Aigner and G. M. Ziegler _Proofs from THE BOOK_][aigner1999proofs]
+* [S. Tochiori, _Considering the Proof of “There is a Prime between n and 2n”_][tochiori_bertrand]
+* [M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's Postulate_][carneiro2015arithmetic]
 
 ## Tags
 

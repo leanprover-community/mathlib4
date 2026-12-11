@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Lie.Solvable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semisimple Lie algebras
 
@@ -61,8 +58,7 @@ Note that the label 'semisimple' is apparently not universally agreed
 [upon](https://mathoverflow.net/questions/149391/on-radicals-of-a-lie-algebra#comment383669_149391)
 for general coefficients.
 
-For example {cite "seligman1967"}[Seligman, page 15] uses the label for
-`LieAlgebra.HasTrivialRadical`,
+For example [Seligman, page 15][seligman1967] uses the label for `LieAlgebra.HasTrivialRadical`,
 whereas we reserve it for Lie algebras that are a direct sum of simple Lie algebras.
 -/
 @[mk_iff] class HasTrivialRadical : Prop where
@@ -103,8 +99,7 @@ Note that the label 'semisimple' is apparently not universally agreed
 [upon](https://mathoverflow.net/questions/149391/on-radicals-of-a-lie-algebra#comment383669_149391)
 for general coefficients.
 
-For example {cite "seligman1967"}[Seligman, page 15] uses the label for
-`LieAlgebra.HasTrivialRadical`,
+For example [Seligman, page 15][seligman1967] uses the label for `LieAlgebra.HasTrivialRadical`,
 the weakest of the various properties which are all equivalent over a field of characteristic zero.
 -/
 class IsSemisimple : Prop where

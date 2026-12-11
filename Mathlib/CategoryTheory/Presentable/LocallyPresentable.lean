@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally presentable and accessible categories
 
@@ -23,8 +20,7 @@ accessible category, any object is presentable.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 public section

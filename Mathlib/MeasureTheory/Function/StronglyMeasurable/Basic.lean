@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Function.SimpleFunc
 
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strongly measurable and finitely strongly measurable functions
 
@@ -40,9 +37,8 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 
 ## References
 
-* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and
-  Lutz Weis. Analysis in Banach spaces.
-  Springer, 2016.]
+* [Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
+  Springer, 2016.][Hytonen_VanNeerven_Veraar_Wies_2016]
 -/
 
 @[expose] public section

@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.SuccPred.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graded orders
 
@@ -37,11 +34,10 @@ Visually, `grade ℕ a` is the height of `a` in the Hasse diagram of `α`.
 
 Here are the translations between common references and our `GradeOrder`:
 
-* {cite "stanley2012"}[Stanley] defines a graded order of rank `n` as an order where all maximal
-  chains
+* [Stanley][stanley2012] defines a graded order of rank `n` as an order where all maximal chains
   have "length" `n` (so the number of elements of a chain is `n + 1`). This corresponds to
   `GradeBoundedOrder (Fin (n + 1)) α`.
-* {cite "engel1997"}[Engel]'s ranked orders are somewhere between `GradeOrder ℕ α` and
+* [Engel][engel1997]'s ranked orders are somewhere between `GradeOrder ℕ α` and
   `GradeMinOrder ℕ α`, in that he requires `∃ a, IsMin a ∧ grade ℕ a = 0` rather than
   `∀ a, IsMin a → grade ℕ a = 0`. He defines a graded order as an order where all minimal elements
   have grade `0` and all maximal elements have the same grade. This is roughly a less bundled
@@ -57,8 +53,8 @@ Instead, we define graded orders by their grade function, without talking about 
 
 ## References
 
-* {cite "engel1997"}[Konrad Engel, _Sperner Theory_]
-* {cite "stanley2012"}[Richard Stanley, _Enumerative Combinatorics_]
+* [Konrad Engel, _Sperner Theory_][engel1997]
+* [Richard Stanley, _Enumerative Combinatorics_][stanley2012]
 -/
 
 @[expose] public section

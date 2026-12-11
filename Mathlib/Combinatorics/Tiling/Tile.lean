@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Finite
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Coset.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tiles for tilings
 
@@ -57,11 +54,10 @@ be used with the theory here.
 
 ## References
 
-* {cite "GrunbaumShephard1987"}[Branko Grünbaum and G. C. Shephard, _Tilings and Patterns_]
-* {cite "GoodmanStrauss2000"}[Chaim Goodman-Strauss, _Open Questions in Tiling_]
-* {cite "GreenfeldTao2024"}[Rachel Greenfeld and Terence Tao, _A counterexample to the periodic
-  tiling
-  conjecture_]
+* [Branko Grünbaum and G. C. Shephard, _Tilings and Patterns_][GrunbaumShephard1987]
+* [Chaim Goodman-Strauss, _Open Questions in Tiling_][GoodmanStrauss2000]
+* [Rachel Greenfeld and Terence Tao, _A counterexample to the periodic tiling
+  conjecture_][GreenfeldTao2024]
 -/
 
 @[expose] public section

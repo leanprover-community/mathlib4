@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.WittVector.TeichmullerSeries
 
 import Mathlib.RingTheory.AdicCompletion.Functoriality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fontaine's θ map
 
@@ -44,10 +41,9 @@ Fontaine's theta map, perfectoid theory, p-adic Hodge theory
 
 ## References
 
-* {cite "fontaine1982certains"}[Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe
-  de Galois d'un Corps Local;
-  Construction d'un Anneau de Barsotti-Tate_]
-* {cite "fontaine1994corps"}[Fontaine, _Le corps des périodes p-adiques_]
+* [Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
+  Construction d'un Anneau de Barsotti-Tate_][fontaine1982certains]
+* [Fontaine, _Le corps des périodes p-adiques_][fontaine1994corps]
 -/
 
 @[expose] public section

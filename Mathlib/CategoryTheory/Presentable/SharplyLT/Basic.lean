@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Presentable.CardinalDirectedPoset
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.Directed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sharply smaller regular cardinals
 
@@ -36,8 +33,7 @@ in the proof of the uniformization theorem for accessible categories.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 universe w v u

@@ -15,9 +15,6 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schauder Bases and Generalized Bases
 
@@ -75,10 +72,9 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* {cite "Albiac_Kalton_2016"}[Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space
-  Theory].
-* {cite "Singer_1970"}[Singer, Ivan, Bases in Banach spaces].
-* {cite "MartiJurg1969"}[Marti, Jürg T., Introduction to the theory of bases].
+* [Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space Theory][Albiac_Kalton_2016].
+* [Singer, Ivan, Bases in Banach spaces][Singer_1970].
+* [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969].
 -/
 
 @[expose] public section
@@ -132,10 +128,9 @@ An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
 
-* An **Extended Basis** {cite "MartiJurg1969"}[Marti, Jürg T., Introduction to the theory of bases]:
+* An **Extended Basis** [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969]:
   Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** {cite "Singer_1970"}[Singer, Ivan., Bases in Banach spaces]: On an
-  arbitrary
+* An **Unconditional Basis** [Singer, Ivan., Bases in Banach spaces][Singer_1970]: On an arbitrary
   set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential

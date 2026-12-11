@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
 import Mathlib.RingTheory.Noetherian.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Hopkins–Levitzki theorem
 
@@ -33,8 +30,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
-  Topics_]
+* [F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics_][Lorenz2008]
 -/
 
 public section

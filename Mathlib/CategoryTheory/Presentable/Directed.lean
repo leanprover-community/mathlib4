@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
 import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `κ`-filtered categories and `κ`-directed poset
 
@@ -32,10 +29,9 @@ have to be multiplicative.)
 
 ## References
 
-* {cite "sga-4-tome-1"}[Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
-  SGA 4 I 8.1.6]
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
+  SGA 4 I 8.1.6][sga-4-tome-1]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section

@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Array
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hessenberg.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The characteristic polynomial recurrence for upper Hessenberg matrices
 
@@ -20,8 +17,7 @@ This file contains a recurrence formula for the characteristic polynomial of an 
 matrix, in a noncomputable and a computable form, and a proof that the recurrence computes
 `Matrix.charpoly`.
 
-The recurrence comes from equation 5.1 of {cite "rehmanipsen2011"}[Rehman-Ipsen]. For an `n × n`
-upper
+The recurrence comes from equation 5.1 of [Rehman-Ipsen][rehmanipsen2011]. For an `n × n` upper
 Hessenberg matrix `H` it successively computes the characteristic polynomials
 `pᵢ(X) = det (X * I - Hᵢ)` of the leading principal submatrices `Hᵢ` of order `i`:
 
@@ -110,8 +106,8 @@ In the formalization:
 
 ## References
 
-* {cite "rehmanipsen2011"}[Rizwana Rehman, Ilse C. F. Ipsen,
-  _La Budde's method for computing characteristic polynomials_]
+* [Rizwana Rehman, Ilse C. F. Ipsen,
+  _La Budde's method for computing characteristic polynomials_][rehmanipsen2011]
 -/
 
 public section

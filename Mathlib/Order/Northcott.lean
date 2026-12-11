@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Filter.TendstoCofinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Northcott Functions
 
@@ -27,8 +24,7 @@ In number theory, the height function `h` satisfies the _Northcott property_ tha
 
 ## References
 
-* {cite "northcott1949"}[D. Northcott, _An inequality in the theory of arithmetic on algebraic
-  varieties_]
+* [D. Northcott, _An inequality in the theory of arithmetic on algebraic varieties_][northcott1949]
 -/
 
 public section

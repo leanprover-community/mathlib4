@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Convenient.ContinuousMapGeneratedBy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of `X`-generated spaces
 
@@ -32,9 +29,8 @@ structure on `GeneratedByTopCat X` under suitable assumptions (TODO @joelriou).
 
 ## References
 
-* {cite "escardo-lawson-simpson-2004"}[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing
-  Cartesian closed
-  categories of (core) compactly generated spaces_]
+* [Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
+  categories of (core) compactly generated spaces_][escardo-lawson-simpson-2004]
 -/
 
 @[expose] public section

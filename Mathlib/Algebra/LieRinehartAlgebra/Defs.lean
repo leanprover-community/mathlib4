@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Derivation.Lie
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie-Rinehart algebras
 
@@ -21,9 +18,8 @@ terms of the Chevalley-Eilenberg algebra of a Lie-Rinehart algebra.
 
 ## References
 
-* {cite "rinehart_1963"}[Rinehart, G. S., Differential forms on general commutative algebras. Zbl
-  0113.26204
-  Trans. Am. Math. Soc. 108, 195-222 (1963).]
+* [Rinehart, G. S., Differential forms on general commutative algebras. Zbl 0113.26204
+  Trans. Am. Math. Soc. 108, 195-222 (1963).][rinehart_1963]
 -/
 
 @[expose] public section

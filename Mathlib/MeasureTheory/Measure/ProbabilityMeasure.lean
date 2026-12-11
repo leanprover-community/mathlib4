@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Probability measures
 
@@ -70,7 +67,7 @@ composition `ENNReal.toNNReal` and the coercion to function of `MeasureTheory.Me
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* [Billingsley, _Convergence of probability measures_][billingsley1999]
 
 ## Tags
 
@@ -280,9 +277,8 @@ lemma measurableSet_isProbabilityMeasure :
   apply isProbabilityMeasure_iff
 
 /-- The monoidal product is a measurable function from the product of probability spaces over
-`α` and `β` into the type of probability spaces over `α × β`. Lemma 4.1 of {cite "fritz2020"}[A
-synthetic approach to
-Markov kernels, conditional independence and theorems on sufficient statistics]. -/
+`α` and `β` into the type of probability spaces over `α × β`. Lemma 4.1 of [A synthetic approach to
+Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]. -/
 theorem measurable_fun_prod {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] :
     Measurable (fun (μ : ProbabilityMeasure α × ProbabilityMeasure β)
       ↦ μ.1.toMeasure.prod μ.2.toMeasure) := by

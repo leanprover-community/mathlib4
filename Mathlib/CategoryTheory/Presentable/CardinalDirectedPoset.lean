@@ -11,9 +11,6 @@ public import Mathlib.Order.Category.PartOrdEmb
 
 import Mathlib.Order.Hom.WithTopBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The κ-accessible category of κ-directed posets
 
@@ -33,8 +30,7 @@ cardinality `< κ'`.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section

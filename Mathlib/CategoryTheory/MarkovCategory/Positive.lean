@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic
 public import Mathlib.CategoryTheory.MarkovCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Positive Categories
 
@@ -39,10 +36,9 @@ deterministic process.
 
 ## References
 
-* {cite "fritz2020"}[Fritz, _A synthetic approach to Markov kernels, conditional independence
-  and theorems on sufficient statistics_, Def. 11.22]
-* {cite "moss2023"}[Moss and Perrone, _A category-theoretic proof of the ergodic decomposition
-  theorem_]
+* [Fritz, _A synthetic approach to Markov kernels, conditional independence
+  and theorems on sufficient statistics_, Def. 11.22][fritz2020]
+* [Moss and Perrone, _A category-theoretic proof of the ergodic decomposition theorem_][moss2023]
 -/
 
 public section

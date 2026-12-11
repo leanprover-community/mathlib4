@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Envelopes of Semicontinuous functions on Hereditarily Lindelöf spaces
 
@@ -37,8 +34,7 @@ equipped with the order topology.
 
 ## References
 
-* {cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I] (this appendix
-  does
+* [N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
   not seem to exist in the English translation)
 -/
 
@@ -56,7 +52,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the infimum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-{cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X → E)}
@@ -93,7 +89,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the supremum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-{cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_lowerSemicontinuous_isLUB {s : X → E} {𝓕 : Set (X → E)}

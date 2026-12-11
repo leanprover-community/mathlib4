@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Types.Coyoneda
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Enriched categories
 
@@ -35,9 +32,8 @@ We verify that when `V = Type v`, all these notions reduce to the usual ones.
 
 ## References
 
-* {cite "morrison-penney-enriched"}[Kim Morrison, David Penneys, _Monoidal Categories Enriched in
-  Braided Monoidal
-  Categories_]
+* [Kim Morrison, David Penneys, _Monoidal Categories Enriched in Braided Monoidal
+  Categories_][morrison-penney-enriched]
 -/
 
 @[expose] public section

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Presentable.Uniformization
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Presentable.IsDiscrete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comma categories are accessible
 
@@ -46,8 +43,7 @@ identify to `f.right`.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 universe w

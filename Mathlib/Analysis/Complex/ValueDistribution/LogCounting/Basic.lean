@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.JensenFormula
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Logarithmic Counting Function of Value Distribution Theory
 
@@ -21,11 +18,9 @@ The logarithmic counting function of a meromorphic function `f` is a logarithmic
 measure of the number of times the function `f` takes a given value `a` within the disk `∣z∣ ≤ r`,
 taking multiplicities into account.
 
-See Section VI.1 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
-1.1 of
-{cite "MR3156076"}[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and
-Diophantine
-Approximation_] for a detailed discussion.
+See Section VI.1 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
+[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
+Approximation_][MR3156076] for a detailed discussion.
 
 ## Implementation notes
 

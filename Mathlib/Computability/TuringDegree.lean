@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Computability.RecursiveIn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Turing degrees
 
@@ -30,9 +27,8 @@ equivalence relation, and defines Turing degrees as the quotient under this rela
 
 ## References
 
-* {cite "odifreddi1989"}[Odifreddi, Piergiorgio, _Classical Recursion Theory: The Theory of
-  Functions and Sets of
-  Natural Numbers_]
+* [Odifreddi, Piergiorgio, _Classical Recursion Theory: The Theory of Functions and Sets of
+  Natural Numbers_][odifreddi1989]
 
 ## Tags
 
