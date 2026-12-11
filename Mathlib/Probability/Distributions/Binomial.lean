@@ -10,6 +10,9 @@ public import Mathlib.Probability.Distributions.SetBernoulli
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import Mathlib.Order.Interval.Set.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial random variables
 
@@ -139,7 +142,7 @@ lemma binomial_eq_sum_dirac (n : ℕ) (p : I) :
   · simp_all
   · simp_all [Nat.choose_eq_zero_of_lt]
 
-lemma map_cast_binomial_eq_sum_dirac [MeasurableSingletonClass R] (n : ℕ) (p : I) :
+lemma map_cast_binomial_eq_sum_dirac (n : ℕ) (p : I) :
     Bin(R, n, p) =
       ∑ k ∈ Finset.Iic n, ENNReal.ofReal ((n.choose k) * p ^ k * (1 - p) ^ (n - k)) •
         dirac (k : R) := by

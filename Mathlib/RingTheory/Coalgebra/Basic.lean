@@ -30,9 +30,11 @@ universe u v w
 
 open scoped TensorProduct
 
-/-- Data fields for `Coalgebra`, to allow API to be constructed before proving `Coalgebra.coassoc`.
+/--
+Data fields for `Coalgebra`, to allow API to be constructed before proving `Coalgebra.coassoc`.
 
-See `Coalgebra` for documentation. -/
+See `Coalgebra` for documentation.
+-/
 class CoalgebraStruct (R : Type u) (A : Type v)
     [CommSemiring R] [AddCommMonoid A] [Module R A] where
   /-- The comultiplication of the coalgebra -/
@@ -340,12 +342,14 @@ end coalgebraStruct
 
 variable [∀ i, Coalgebra R (A i)]
 
-/-- The `R`-module whose elements are dependent functions `(i : ι) → A i` which are zero on all but
+/--
+The `R`-module whose elements are dependent functions `(i : ι) → A i` which are zero on all but
 finitely many elements of `ι` has a coalgebra structure.
 
 The coproduct `Δ` is given by `Δ(fᵢ a) = fᵢ a₁ ⊗ fᵢ a₂` where `Δ(a) = a₁ ⊗ a₂` and the counit `ε`
 by `ε(fᵢ a) = ε(a)`, where `fᵢ a` is the function sending `i` to `a` and all other elements of `ι`
-to zero. -/
+to zero.
+-/
 instance instCoalgebra : Coalgebra R (Π₀ i, A i) where
   rTensor_counit_comp_comul := by
     ext : 1
@@ -396,7 +400,9 @@ theorem comul_comp_lsingle (i : ι) :
   ext; simp
 
 theorem comul_comp_lapply (i : ι) :
-    comul ∘ₗ (lapply i : _ →ₗ[R] A) = TensorProduct.map (lapply i) (lapply i) ∘ₗ comul := by
+    comul ∘ₗ (FunLike.evalLinearMap R (ι →₀ A) i) =
+      TensorProduct.map (FunLike.evalLinearMap R (ι →₀ A) i)
+        (FunLike.evalLinearMap R (ι →₀ A) i) ∘ₗ comul := by
   ext j; have := eq_or_ne i j
   aesop (add simp [TensorProduct.map_map, proj_comp_single, diag])
 
@@ -447,10 +453,10 @@ instance instCoalgebraStruct : CoalgebraStruct R (Π i, A i) where
 
 @[simp] theorem comul_single (i : n) (a : A i) :
     comul (single i a) = map (.single R _ i) (.single R _ i) (comul a) :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 @[simp] theorem counit_single (i : n) (a : A i) : counit (single i a) = counit (R := R) a :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 theorem comul_comp_single (i : n) :
     comul ∘ₗ .single R _ i = map (.single R A i) (.single R A i) ∘ₗ comul := by

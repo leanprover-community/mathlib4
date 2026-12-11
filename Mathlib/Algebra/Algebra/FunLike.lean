@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Ring.FunLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `FunLike` classes between algebras
 In this file we prove that for `FunLike F α β`, `r : R`, and `x : α`, the `algebraMap R F r x`
 is given by `algebraMap R β r`.

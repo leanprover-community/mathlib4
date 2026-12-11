@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 import Mathlib.Data.FunLike.Fintype
 import Mathlib.Logic.Embedding.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps between graphs
 
@@ -123,11 +126,13 @@ theorem map_top {f : V → W} (hf : f.Surjective) : SimpleGraph.map f ⊤ = ⊤ 
   obtain ⟨v, rfl⟩ := hf v
   exact ⟨u, v, ne_of_apply_ne f h.ne, rfl, rfl⟩
 
-/-- Given a function, there is a contravariant induced map on graphs by pulling back the
+/--
+Given a function, there is a contravariant induced map on graphs by pulling back the
 adjacency relation.
 This is one of the ways of creating induced graphs. See `SimpleGraph.induce` for a wrapper.
 
-This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`). -/
+This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`).
+-/
 protected def comap (f : V → W) (G : SimpleGraph W) : SimpleGraph V where
   Adj u v := G.Adj (f u) (f v)
   symm.symm _ _ h := h.symm
@@ -248,9 +253,11 @@ Two vertices are adjacent if and only if their indices are not equal. -/
 abbrev completeMultipartiteGraph {ι : Type*} (V : ι → Type*) : SimpleGraph (Σ i, V i) :=
   .comap Sigma.fst ⊤
 
-/-- Equivalent types have equivalent simple graphs.
+/--
+Equivalent types have equivalent simple graphs.
 
-See `equivOfBijective` to lift a bijection instead of an `Equiv`. -/
+See `equivOfBijective` to lift a bijection instead of an `Equiv`.
+-/
 @[simps apply]
 protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .comap e.symm
@@ -267,9 +274,11 @@ protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleG
 @[simp]
 lemma _root_.Equiv.symm_simpleGraph (e : V ≃ W) : e.simpleGraph.symm = e.symm.simpleGraph := rfl
 
-/-- A bijective function between vertex types induces an equivalence between simple graphs on them.
+/--
+A bijective function between vertex types induces an equivalence between simple graphs on them.
 
-See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function. -/
+See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function.
+-/
 def equivOfBijective (f : V → W) (hf : f.Bijective) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .map f
   invFun := .comap f
@@ -625,10 +634,12 @@ protected def map (f : V ↪ W) (G : SimpleGraph V) : G ↪g G.map f where
 theorem map_apply (f : V ↪ W) (G : SimpleGraph V) (v : V) : Embedding.map f G v = f v :=
   rfl
 
-/-- Induced graphs embed in the original graph.
+/--
+Induced graphs embed in the original graph.
 
 Note that if `G.induce s = ⊤` (i.e., if `s` is a clique) then this gives the embedding of a
-complete graph. -/
+complete graph.
+-/
 protected abbrev induce (s : Set V) : G.induce s ↪g G :=
   .comap (.subtype _) G
 

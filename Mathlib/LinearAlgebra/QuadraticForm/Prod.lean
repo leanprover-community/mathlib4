@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Quadratic form on product and pi types
 
 ## Main definitions
@@ -127,7 +130,7 @@ def IsometryEquiv.prodProdProdComm
     (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R N₁ P) (Q₄ : QuadraticMap R N₂ P) :
     ((Q₁.prod Q₂).prod (Q₃.prod Q₄)).IsometryEquiv ((Q₁.prod Q₃).prod (Q₂.prod Q₄)) where
-  toLinearEquiv := LinearEquiv.prodProdProdComm _ _ _ _ _
+  toLinearEquiv := LinearEquiv.prodProdProdComm ..
   map_app' _ := add_add_add_comm _ _ _ _
 
 /-- If a product is anisotropic then its components must be. The converse is not true. -/

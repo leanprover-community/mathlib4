@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unbounded lattice homomorphisms
 
@@ -69,24 +72,30 @@ attribute [to_dual existing] LatticeHom.toInfHom
 
 section
 
-/-- `SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
+/--
+`SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
 
-You should extend this class when you extend `SupHom`. -/
+You should extend this class when you extend `SupHom`.
+-/
 class SupHomClass (F α β : Type*) [Max α] [Max β] [FunLike F α β] : Prop where
   /-- A `SupHomClass` morphism preserves suprema. -/
   map_sup (f : F) (a b : α) : f (a ⊔ b) = f a ⊔ f b
 
-/-- `InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
+/--
+`InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
 
-You should extend this class when you extend `InfHom`. -/
+You should extend this class when you extend `InfHom`.
+-/
 @[to_dual existing]
 class InfHomClass (F α β : Type*) [Min α] [Min β] [FunLike F α β] : Prop where
   /-- An `InfHomClass` morphism preserves infima. -/
   map_inf (f : F) (a b : α) : f (a ⊓ b) = f a ⊓ f b
 
-/-- `LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
+/--
+`LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
 
-You should extend this class when you extend `LatticeHom`. -/
+You should extend this class when you extend `LatticeHom`.
+-/
 class LatticeHomClass (F α β : Type*) [Lattice α] [Lattice β] [FunLike F α β] : Prop
   extends SupHomClass F α β, InfHomClass F α β where
 
@@ -102,14 +111,14 @@ attribute [simp] map_sup map_inf
 
 /-- Turn a bundled morphism with a `SupHomClass` instance into a `SupHom`. -/
 @[to_dual /-- Turn a bundled morphism with a `InfHomClass` instance into a `InfHom`. -/]
-def SupHom.ofClass [Max α] [Max β] [FunLike F α β] [SupHomClass F α β] (f : F) :
+protected def SupHom.ofClass [Max α] [Max β] [FunLike F α β] [SupHomClass F α β] (f : F) :
     SupHom α β where
   toFun := f
   map_sup' := map_sup f
 
 /-- Turn a bundled morphism with a `LatticeHomClass` instance into a `LatticeHom`. -/
-def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β] (f : F) :
-    LatticeHom α β where
+protected def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β]
+    (f : F) : LatticeHom α β where
   toFun := f
   map_sup' := map_sup f
   map_inf' := map_inf f
@@ -179,7 +188,7 @@ instance : SupHomClass (SupHom α β) α β where
   map_sup := SupHom.map_sup'
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [SupHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [SupHomClass F α β] (f : F) : ⇑(SupHom.ofClass f) = f := rfl
 
 @[to_dual (attr := simp)] lemma toFun_eq_coe (f : SupHom α β) : f.toFun = f := rfl
 
@@ -381,7 +390,7 @@ instance : LatticeHomClass (LatticeHom α β) α β where
   map_inf f := f.map_inf'
 
 @[simp]
-protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(LatticeHom.ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : LatticeHom α β) : f.toFun = f := rfl
 

@@ -11,6 +11,9 @@ public meta import Std.Sync.Mutex
 public import Mathlib.Tactic.Linter.DirectoryDependency
 public import Std.Sync.Mutex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The "header" linter
 
@@ -28,7 +31,9 @@ module doc-string*
 
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -62,7 +67,7 @@ def toSyntax (s pattern : String) (offset : String.Pos.Raw := 0) : Syntax :=
 
 The `offset` input is used to shift the position information of the `Syntax` that the command
 produces.
-`authorsLineChecks` computes a position for its warning *relative to `line`*.
+`authorsLineChecks` computes a position for its warning _relative to `line`_.
 The `offset` input passes on the starting position of `line` in the whole file.
 -/
 def authorsLineChecks (line : String) (offset : String.Pos.Raw) : Array (Syntax × String) :=
@@ -94,11 +99,13 @@ def authorsLineChecks (line : String) (offset : String.Pos.Raw) : Array (Syntax 
 
 /-- The main function to validate the copyright string.
 The input is the copyright string, the output is an array of `Syntax × String` encoding:
+
 * the `Syntax` factors are atoms whose ranges are "best guesses" for where the changes should
   take place; the embedded string is the current text that the linter flagged;
 * the `String` factor is the linter message.
 
 The linter checks that
+
 * the first and last line of the copyright are a `("/-", "-/")` pair, each on its own line;
 * the first line is begins with `Copyright (c) 20` and ends with `. All rights reserved.`;
 * the second line equals `expectedLicense` (determined by the `linter.style.header.license` option,
@@ -214,7 +221,7 @@ def isInLibraryRoot (rootPath : System.FilePath) (modName : Name) : IO Bool := d
 * `some true` if the `header` linter has already discovered that the current file
   is imported in the library root file;
 * `some false` if the `header` linter has already discovered that the current file
-  is *not* imported in the library root file.
+  is _not_ imported in the library root file.
 -/
 initialize inLibraryRootMutex : Std.Mutex (Option Bool) ← Std.Mutex.new none
 
@@ -231,7 +238,9 @@ import statements*
 module doc-string*
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -287,11 +296,13 @@ def headerTestFiles : NameSet := .ofList [
   `MathlibTest.Linter.Header.Verso,
   `MathlibTest.DirectoryDependencyLinter.Test]
 
-/-- Check the `Syntax` `imports` for broad imports:
+/--
+Check the `Syntax` `imports` for broad imports:
 `Mathlib.Tactic`, any import starting with `Lake`, or `Mathlib.Tactic.{Have,Replace}`.
 
 This currently returns without logging if `mainModule` is not in `Mathlib` (nor the linter's test
-files). TODO: make this extensible for use in other libraries. -/
+files). TODO: make this extensible for use in other libraries.
+-/
 def broadImportsCheck (imports : Array ImportRef) (mainModule : Name) : CommandElabM Unit := do
   unless mainModule.getRoot == `Mathlib || headerTestFiles.contains mainModule do
     return

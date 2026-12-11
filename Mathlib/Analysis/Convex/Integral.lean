@@ -9,26 +9,29 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Integral.Average
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jensen's inequality for integrals
 
 In this file we prove several forms of Jensen's inequality for integrals.
 
-- for convex sets: `Convex.average_mem`, `Convex.set_average_mem`, `Convex.integral_mem`;
+* for convex sets: `Convex.average_mem`, `Convex.set_average_mem`, `Convex.integral_mem`;
 
-- for convex functions: `ConvexOn.average_mem_epigraph`, `ConvexOn.map_average_le`,
+* for convex functions: `ConvexOn.average_mem_epigraph`, `ConvexOn.map_average_le`,
   `ConvexOn.set_average_mem_epigraph`, `ConvexOn.map_set_average_le`, `ConvexOn.map_integral_le`;
 
-- for strictly convex sets: `StrictConvex.ae_eq_const_or_average_mem_interior`;
+* for strictly convex sets: `StrictConvex.ae_eq_const_or_average_mem_interior`;
 
-- for a closed ball in a strictly convex normed space:
+* for a closed ball in a strictly convex normed space:
   `ae_eq_const_or_norm_integral_lt_of_norm_le_const`;
 
-- for strictly convex functions: `StrictConvexOn.ae_eq_const_or_map_average_lt`.
+* for strictly convex functions: `StrictConvexOn.ae_eq_const_or_map_average_lt`.
 
 ## TODO
 
-- Use a typeclass for strict convexity of a closed ball.
+* Use a typeclass for strict convexity of a closed ball.
 
 ## Tags
 
