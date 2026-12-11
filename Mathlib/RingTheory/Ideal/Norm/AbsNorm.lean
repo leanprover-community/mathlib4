@@ -365,7 +365,7 @@ theorem absNorm_mem (I : Ideal S) : ↑(Ideal.absNorm I) ∈ I := by
       Quotient.index_eq_zero]
 
 theorem span_singleton_absNorm_le (I : Ideal S) : Ideal.span {(Ideal.absNorm I : S)} ≤ I := by
-  simp only [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.absNorm_mem I]
+  simp [Ideal.span_le, Ideal.absNorm_mem I]
 
 theorem span_singleton_absNorm {I : Ideal S} (hI : (Ideal.absNorm I).Prime) :
     Ideal.span (singleton (Ideal.absNorm I : ℤ)) = I.comap (algebraMap ℤ S) := by

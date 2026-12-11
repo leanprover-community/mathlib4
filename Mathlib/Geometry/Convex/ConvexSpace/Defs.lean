@@ -527,7 +527,7 @@ lemma iConvexComb_id (w : StdSimplex R X) : w.iConvexComb id = w.sConvexComb := 
 
 @[simp] lemma iConvexComb_map (s : StdSimplex R I) (f : I → J) (g : J → X) :
     (s.map f).iConvexComb g = s.iConvexComb (fun i ↦ g (f i)) := by
-  simp only [iConvexComb, map_map]
+  simp [iConvexComb, map_map]
 
 @[congr] lemma iConvexComb_congr {w w' : StdSimplex R I} {f g : I → X}
     (hw : w = w') (hfg : ∀ i, w.weights i ≠ 0 → f i = g i) :
@@ -686,7 +686,7 @@ theorem convexCombPair_same {x : X} :
     convexCombPair s t hs ht h x x = x := by
   unfold convexCombPair
   convert sConvexComb_single x
-  simp only [StdSimplex.duple, StdSimplex.single, ← single_add, h]
+  simp [StdSimplex.duple, StdSimplex.single, ← single_add, h]
 
 theorem convexCombPair_symm {x y : X} :
     convexCombPair s t hs ht h x y = convexCombPair t s ht hs ((add_comm _ _).trans h) y x := by

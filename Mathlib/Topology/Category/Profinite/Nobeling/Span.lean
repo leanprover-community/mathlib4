@@ -63,7 +63,7 @@ instance : Fintype (π C (· ∈ s)) := by
   ext i
   by_cases hi : i ∈ s
   · congrm $h ⟨i, hi⟩
-  · simp only [Proj, ite_eq_right hi]
+  · simp [Proj, ite_eq_right hi]
 
 open scoped Classical in
 /-- The Kronecker delta as a locally constant map from `π C (· ∈ s)` to `ℤ`. -/
@@ -166,7 +166,7 @@ theorem GoodProducts.finsuppSum_mem_span_eval {a : I} {as : List I}
     apply hc
     simpa only [Finset.mem_coe, Finsupp.mem_support_iff] using hm
   refine ⟨⟨a :: m.val, ha.cons_of_le m.prop hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
-  simp only [Products.eval, List.map, List.prod_cons]
+  simp [Products.eval, List.map]
 
 /-- If `s` is a finite subset of `I`, then the good products span. -/
 theorem GoodProducts.spanFin [WellFoundedLT I] :

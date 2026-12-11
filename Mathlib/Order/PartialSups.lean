@@ -128,7 +128,7 @@ def partialSups.gi :
 protected lemma Pi.partialSups_apply {τ : Type*} {π : τ → Type*} [∀ t, SemilatticeSup (π t)]
     (f : ι → (t : τ) → π t) (i : ι) (t : τ) :
     partialSups f i t = partialSups (f · t) i := by
-  simp only [partialSups_apply, Finset.sup'_apply]
+  simp [partialSups_apply]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma comp_partialSups {F : Type*} [FunLike F α β] [SupHomClass F α β] (f : ι → α) (g : F) :
@@ -157,8 +157,8 @@ theorem partialSups_bot [PartialOrder ι] [LocallyFiniteOrder ι] [OrderBot ι]
     (f : ι → α) : partialSups f ⊥ = f ⊥ := by
   simp only [partialSups_apply]
   -- should we add a lemma `Finset.Iic_bot`?
-  suffices Iic (⊥ : ι) = {⊥} by simp only [this, sup'_singleton]
-  simp only [← coe_eq_singleton, coe_Iic, Set.Iic_bot]
+  suffices Iic (⊥ : ι) = {⊥} by simp [this]
+  simp
 
 /-!
 ### Functions out of `ℕ`

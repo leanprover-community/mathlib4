@@ -269,7 +269,7 @@ theorem span_fourierLp_closure_eq_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p 
   rw [map_span]
   unfold fourierLp
   rw [range_comp']
-  simp only [ContinuousLinearMap.coe_coe]
+  simp
 
 /-- The monomials `fourier n` are an orthonormal set with respect to normalised Haar measure. -/
 theorem orthonormal_fourier : Orthonormal ℂ (@fourierLp T _ 2 _) := by

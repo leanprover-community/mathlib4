@@ -173,7 +173,7 @@ noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
 
 @[simp]
 theorem restrictScalars_apply (i : ι) : (b.restrictScalars R i : M) = b i := by
-  simp only [Basis.restrictScalars, Basis.span_apply]
+  simp [Basis.restrictScalars]
 
 @[simp]
 theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :

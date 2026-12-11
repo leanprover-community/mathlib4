@@ -60,7 +60,7 @@ def algEquiv (e : α ≃ β) [Semiring β] [Algebra R β] :
   intros
   exact .ofCommutes (Equiv.ringEquiv e) fun r => by
     apply e.symm.injective
-    simp only [ringEquiv_apply, symm_apply_apply, algebraMap_def]
+    simp [algebraMap_def]
 
 @[simp]
 theorem algEquiv_apply (e : α ≃ β) [Semiring β] [Algebra R β] (a : α) : (algEquiv R e) a = e a :=

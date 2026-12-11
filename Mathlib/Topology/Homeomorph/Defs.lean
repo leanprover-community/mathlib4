@@ -233,14 +233,14 @@ lemma image_compl (h : X ≃ₜ Y) (s : Set X) : h '' (sᶜ) = (h '' s)ᶜ :=
   h.toEquiv.image_compl s
 
 lemma isInducing (h : X ≃ₜ Y) : IsInducing h :=
-  .of_comp h.continuous h.symm.continuous <| by simp only [symm_comp_self, IsInducing.id]
+  .of_comp h.continuous h.symm.continuous <| by simp [IsInducing.id]
 
 theorem induced_eq (h : X ≃ₜ Y) : TopologicalSpace.induced h ‹_› = ‹_› :=
   h.isInducing.eq_induced.symm
 
 theorem isQuotientMap (h : X ≃ₜ Y) : IsQuotientMap h :=
   IsQuotientMap.of_comp h.symm.continuous h.continuous <| by
-    simp only [self_comp_symm, IsQuotientMap.id]
+    simp [IsQuotientMap.id]
 
 theorem coinduced_eq (h : X ≃ₜ Y) : TopologicalSpace.coinduced h ‹_› = ‹_› :=
   h.isQuotientMap.isCoinducing.eq_coinduced.symm
@@ -282,7 +282,7 @@ protected theorem isOpenQuotientMap (h : X ≃ₜ Y) : IsOpenQuotientMap h :=
 
 @[simp]
 theorem isClosed_preimage (h : X ≃ₜ Y) {s : Set Y} : IsClosed (h ⁻¹' s) ↔ IsClosed s := by
-  simp only [← isOpen_compl_iff, ← preimage_compl, isOpen_preimage]
+  simp [← isOpen_compl_iff, ← preimage_compl]
 
 @[simp]
 theorem isClosed_image (h : X ≃ₜ Y) {s : Set X} : IsClosed (h '' s) ↔ IsClosed s := by

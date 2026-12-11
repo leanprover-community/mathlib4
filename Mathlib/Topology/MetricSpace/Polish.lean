@@ -189,8 +189,8 @@ This definition ensures the `TopologicalSpace` structure on
 instance instMetricSpace : MetricSpace (CompleteCopy s) := by
   refine @MetricSpace.ofT0PseudoMetricSpace (CompleteCopy s)
     (.ofDistTopology dist (fun _ ↦ ?_) (fun _ _ ↦ ?_) (fun x y z ↦ ?_) fun t ↦ ?_) _
-  · simp only [dist_eq, dist_self, one_div, sub_self, abs_zero, add_zero]
-  · simp only [dist_eq, dist_comm, abs_sub_comm]
+  · simp [dist_eq]
+  · simp [dist_eq, dist_comm, abs_sub_comm]
   · calc
       dist x z = dist x.val z.val + |1 / infDist x.val sᶜ - 1 / infDist z.val sᶜ| := rfl
       _ ≤ dist x.val y.val + dist y.val z.val + (|1 / infDist x.val sᶜ - 1 / infDist y.val sᶜ| +

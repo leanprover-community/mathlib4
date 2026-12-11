@@ -138,7 +138,7 @@ lemma rootSpace_neg_nsmul_add_chainTop_of_lt (hα : α.IsNonZero) {n : ℕ} (hn 
 
 lemma chainTopCoeff_le_chainLength : chainTopCoeff α β ≤ chainLength α β := by
   by_cases hα : α.IsZero
-  · simp only [hα.eq, chainTopCoeff_zero, zero_le]
+  · simp [hα.eq]
   rw [← not_lt, ← Nat.succ_le_iff]
   intro e
   apply genWeightSpace_nsmul_add_ne_bot_of_le α β

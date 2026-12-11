@@ -99,7 +99,7 @@ lemma lift_d_comp_eq_zero_iff' ⦃W : C⦄ (f' : K.X i ⟶ cone.pt)
     rw [← cancel_epi (K.extendXIso e hi'').hom, comp_zero, ← this, assoc]
   · have h₁ : f' = 0 := by
       apply Fork.IsLimit.hom_ext hcone
-      simp only [zero_comp, hf', K.shape _ _ hij]
+      simp [hf', K.shape _ _ hij]
     have h₂ : f'' = 0 := by
       apply Fork.IsLimit.hom_ext hcone
       rw [← cancel_mono (extendXIso K e hj').inv, assoc, hf'', zero_comp, zero_comp,
@@ -190,7 +190,7 @@ lemma d_comp_desc_eq_zero_iff' ⦃W : C⦄ (f' : cocone.pt ⟶ K.X k)
     rw [← cancel_mono (K.extendXIso e hk'').inv, zero_comp, assoc, this]
   · have h₁ : f' = 0 := by
       apply Cofork.IsColimit.hom_ext hcocone
-      simp only [hf', comp_zero, K.shape _ _ hjk]
+      simp [hf', K.shape _ _ hjk]
     have h₂ : f'' = 0 := by
       apply Cofork.IsColimit.hom_ext hcocone
       rw [← cancel_epi (extendXIso K e hj').hom, hf'', comp_zero, comp_zero,

@@ -155,7 +155,7 @@ def multifork (F : Cᵒᵖ ⥤ A) :
   Multifork.ofι _ (F.obj (Opposite.op S)) (fun i₀ => F.map (E.f i₀).op) (by
     rintro ⟨⟨i₁, i₂⟩, (j : E.I₁ i₁ i₂)⟩
     dsimp
-    simp only [← F.map_comp, ← op_comp, E.w])
+    simp [← F.map_comp, ← op_comp, E.w])
 
 @[simp]
 lemma multifork_ι (F : Cᵒᵖ ⥤ A) (i : E.I₀) : (E.multifork F).ι i = F.map (E.f i).op := rfl

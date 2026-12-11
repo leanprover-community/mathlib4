@@ -195,7 +195,7 @@ instance {f : β → C} [HasProduct f] : IsIso (Pi.lift (Pi.π f)) := by
 @[to_dual (attr := reassoc, elementwise) ι_comp_desc]
 theorem Pi.lift_comp_π {β : Type w} {f : β → C} [HasProduct f] {P : C} (p : ∀ b, P ⟶ f b) (b : β) :
     Pi.lift p ≫ Pi.π f b = p b := by
-  simp only [limit.lift_π, Fan.mk_π_app]
+  simp
 
 @[deprecated (since := "2026-08-17")] alias Pi.lift_π_apply := Pi.lift_comp_π_apply
 @[deprecated (since := "2026-08-17")] alias Pi.lift_π_assoc := Pi.lift_comp_π_assoc

@@ -211,7 +211,7 @@ variable [K.HasHomology i]
 lemma comp_liftCycles {A' A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) (α : A' ⟶ A) :
     α ≫ K.liftCycles k j hj hk = K.liftCycles (α ≫ k) j hj (by rw [assoc, hk, comp_zero]) := by
-  simp only [← cancel_mono (K.iCycles i), assoc, liftCycles_i]
+  simp [← cancel_mono (K.iCycles i)]
 
 @[reassoc]
 lemma liftCycles_homologyπ_eq_zero_of_boundary {A : C} (k : A ⟶ K.X i) (j : ι)
@@ -307,7 +307,7 @@ instance : Mono (K.homologyι i) :=
 @[reassoc (attr := simp)]
 lemma fromOpcycles_d :
     K.fromOpcycles i j ≫ K.d j k = 0 := by
-  simp only [← cancel_epi (K.pOpcycles i), p_fromOpcycles_assoc, d_comp_d, comp_zero]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 variable {i j} in
 lemma fromOpcycles_eq_zero (hij : ¬ c.Rel i j) :
@@ -321,7 +321,7 @@ lemma descOpcycles_comp {A A' : C} (k : K.X i ⟶ A) (j : ι) (hj : c.prev i = j
     (hk : K.d j i ≫ k = 0) (α : A ⟶ A') :
     K.descOpcycles k j hj hk ≫ α = K.descOpcycles (k ≫ α) j hj
       (by rw [reassoc_of% hk, zero_comp]) := by
-  simp only [← cancel_epi (K.pOpcycles i), p_descOpcycles_assoc, p_descOpcycles]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 @[reassoc]
 lemma homologyι_descOpcycles_eq_zero_of_boundary {A : C} (k : K.X i ⟶ A) (j : ι)
@@ -493,14 +493,14 @@ lemma opcyclesMap_comp_descOpcycles {A : C} (k : L.X i ⟶ A) (j : ι) (hj : c.p
     (hk : L.d j i ≫ k = 0) (φ : K ⟶ L) :
     opcyclesMap φ i ≫ L.descOpcycles k j hj hk = K.descOpcycles (φ.f i ≫ k) j hj
       (by rw [← φ.comm_assoc, hk, comp_zero]) := by
-  simp only [← cancel_epi (K.pOpcycles i), p_opcyclesMap_assoc, p_descOpcycles]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 @[reassoc (attr := simp)]
 lemma liftCycles_comp_cyclesMap {A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) (φ : K ⟶ L) :
     K.liftCycles k j hj hk ≫ cyclesMap φ i = L.liftCycles (k ≫ φ.f i) j hj
       (by rw [assoc, φ.comm, reassoc_of% hk, zero_comp]) := by
-  simp only [← cancel_mono (L.iCycles i), assoc, cyclesMap_i, liftCycles_i_assoc, liftCycles_i]
+  simp [← cancel_mono (L.iCycles i)]
 
 section
 

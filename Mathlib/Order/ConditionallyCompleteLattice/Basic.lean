@@ -410,7 +410,7 @@ variable [ConditionallyCompleteLinearOrderBot α] {s : Set α} {a : α}
 
 theorem isLUB_csSup' {s : Set α} (hs : BddAbove s) : IsLUB s (sSup s) := by
   rcases eq_empty_or_nonempty s with (rfl | hne)
-  · simp only [sSup_empty, isLUB_empty]
+  · simp
   · exact isLUB_csSup hne hs
 
 /-- In conditionally complete orders with a bottom element, the nonempty condition can be omitted

@@ -295,7 +295,7 @@ theorem comp_eval₂ (hφ : Continuous φ) (ha : HasEval a)
     simp only [Function.comp_apply, eval₂_coe]
     rw [← MvPolynomial.coe_eval₂Hom, ← comp_apply, MvPolynomial.comp_eval₂Hom,
       MvPolynomial.coe_eval₂Hom]
-  · simp only [coe_comp, Continuous.comp hε hφ]
+  · simp [Continuous.comp hε hφ]
 
 variable [Algebra R S] [ContinuousSMul R S]
 
@@ -309,7 +309,7 @@ noncomputable def aeval (ha : HasEval a) : MvPowerSeries σ R →ₐ[R] S where
 
 theorem coe_aeval (ha : HasEval a) :
     ↑(aeval ha) = eval₂ (algebraMap R S) a := by
-  simp only [aeval, AlgHom.coe_mk, coe_eval₂Hom]
+  simp [aeval, coe_eval₂Hom]
 
 theorem continuous_aeval (ha : HasEval a) :
     Continuous (aeval ha : MvPowerSeries σ R → S) := by
@@ -354,7 +354,7 @@ theorem comp_aeval (ha : HasEval a)
   rw [← RingHom.coe_coe,
     comp_eval₂ (continuous_algebraMap R S) ha (show Continuous (ε : S →+* T) from hε), coe_aeval]
   congr!
-  simp only [AlgHom.comp_algebraMap_of_tower]
+  simp
 
 end Evaluation
 

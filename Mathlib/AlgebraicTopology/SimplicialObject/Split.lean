@@ -80,7 +80,7 @@ theorem ext (A₁ A₂ : IndexSet Δ) (h₁ : A₁.1 = A₂.1) (h₂ : A₁.e �
   simp only at h₁
   subst h₁
   simp only [eqToHom_refl, comp_id, IndexSet.e] at h₂
-  simp only [h₂]
+  simp [h₂]
 
 instance : Fintype (IndexSet Δ) :=
   Fintype.ofInjective
@@ -364,7 +364,7 @@ instance : Category (Split C) where
       f := fun n => Φ₁₂.f n ≫ Φ₂₃.f n
       comm := fun n => by
         dsimp
-        simp only [assoc, Split.Hom.comm_assoc, Split.Hom.comm] }
+        simp [Split.Hom.comm_assoc] }
 
 variable {C}
 

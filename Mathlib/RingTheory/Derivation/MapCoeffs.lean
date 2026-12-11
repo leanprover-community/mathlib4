@@ -44,10 +44,10 @@ def mapCoeffs : Derivation R A[X] (PolynomialModule A M) where
   leibniz' p q := by
     dsimp
     induction p using Polynomial.induction_on' with
-    | add => simp only [add_mul, map_add, add_smul, smul_add, add_add_add_comm, *]
+    | add => simp [add_mul, add_smul, add_add_add_comm, *]
     | monomial n a =>
       induction q using Polynomial.induction_on' with
-      | add => simp only [mul_add, map_add, add_smul, smul_add, add_add_add_comm, *]
+      | add => simp [mul_add, add_smul, add_add_add_comm, *]
       | monomial m b => ext; simp [Polynomial.monomial_mul_monomial, add_comm]
 
 @[simp]

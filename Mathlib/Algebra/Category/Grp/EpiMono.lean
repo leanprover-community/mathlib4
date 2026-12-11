@@ -119,7 +119,7 @@ theorem mul_smul (b b' : B) (x : X') : (b * b') • x = b • b' • x :=
   match x with
   | fromCoset y => by
     change fromCoset _ = fromCoset _
-    simp only [leftCoset_assoc]
+    simp [leftCoset_assoc]
   | ∞ => rfl
 
 theorem one_smul (x : X') : (1 : B) • x = x :=

@@ -54,7 +54,7 @@ theorem cons_succ : cons y s i.succ = s i :=
 
 @[simp]
 theorem tail_cons : tail (cons y s) = s :=
-  ext fun k => by simp only [tail_apply, cons_succ]
+  ext fun k => by simp [tail_apply]
 
 @[simp]
 theorem tail_update_zero : tail (update t 0 y) = tail t := by simp [tail]
