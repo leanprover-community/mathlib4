@@ -31,9 +31,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, *Ostrowski's Theorem for Q*][conradQ]
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
-* [J. W. S. Cassels, *Local fields*][cassels1986local]
+* [K. Conrad, _Ostrowski's Theorem for Q_][conradQ]
+* [K. Conrad, _Ostrowski for number fields_][conradnumbfield]
+* [J. W. S. Cassels, _Local fields_][cassels1986local]
 
 ## Tags
 

@@ -58,7 +58,7 @@ written `≠ ∞` rather than `< ∞`. See `Ne.lt_top` and `ne_of_lt` to switch 
 
 ## References
 
-* [D. L. Cohn, *Measure Theory*][cohn2013measure]
+* [D. L. Cohn, _Measure Theory_][cohn2013measure]
 
 ## Tags
 

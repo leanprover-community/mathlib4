@@ -20,7 +20,7 @@ Special cases are considered when any of `A = ∅`, `K = ∅`, or `Y = ⋆` are 
 
 ## References
 
-* [Charles Rezk, *Introduction to Quasi-categories*, Proposition 21.5][Rezk2022]
+* [Charles Rezk, _Introduction to Quasi-categories_, Proposition 21.5][Rezk2022]
 -/
 
 public section

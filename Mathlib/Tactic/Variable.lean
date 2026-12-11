@@ -86,7 +86,7 @@ syntax (name := «variable?»)
 
 /--
 Attribute to record aliases for the `variable?` command. Aliases are structures that have no
-fields, and additional typeclasses are recorded as *arguments* to the structure.
+fields, and additional typeclasses are recorded as _arguments_ to the structure.
 
 Example:
 ```

@@ -51,7 +51,7 @@ def _root_.Lean.MVarId.changeLocalDecl' (mvarId : MVarId) (fvarId : FVarId) (typ
 If `loc?` is none, then transforms the type of target. `m` is provided with an expression
 with instantiated metavariables as well as, if the location is a local hypothesis, the fvar.
 
-`m` *must* transform expressions to defeq expressions.
+`m` _must_ transform expressions to defeq expressions.
 If `checkDefEq = true` (the default) then `runDefEqTactic` will throw an error
 if the resulting expression is not definitionally equal to the original expression. -/
 def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)

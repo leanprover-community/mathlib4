@@ -15,7 +15,7 @@ Let `f : ℝ → ℝ` be a monotone map such that `f (x + 1) = f x + 1` for all 
 $$
   \tau(f)=\lim_{n\to\infty}{f^n(x)-x}{n}
 $$
-exists and does not depend on `x`. This number is called the *translation number* of `f`.
+exists and does not depend on `x`. This number is called the _translation number_ of `f`.
 Different authors use different notation for this number: `τ`, `ρ`, `rot`, etc
 
 In this file we define a structure `CircleDeg1Lift` for bundled maps with these properties, define
@@ -29,7 +29,7 @@ consider a real number `a` such that
 `⟦a⟧ = f 0`, where `⟦⟧` means the natural projection `ℝ → ℝ/ℤ`. Then there exists a unique
 continuous function `F : ℝ → ℝ` such that `F 0 = a` and `⟦F x⟧ = f ⟦x⟧` for all `x` (this fact is
 not formalized yet). This function is strictly monotone, continuous, and satisfies
-`F (x + 1) = F x + 1`. The number `⟦τ F⟧ : ℝ / ℤ` is called the *rotation number* of `f`.
+`F (x + 1) = F x + 1`. The number `⟦τ F⟧ : ℝ / ℤ` is called the _rotation number_ of `f`.
 It does not depend on the choice of `a`.
 
 ## Main definitions
