@@ -61,6 +61,7 @@ def IsCountablyCompact (A : Set E) : Prop :=
 
 /-- A topological space is countably compact if every countably generated proper filter has a
 cluster point. -/
+@[pibase topology P000019]
 class CountablyCompactSpace (E : Type*) [TopologicalSpace E] : Prop where
   isCountablyCompact_univ : IsCountablyCompact (Set.univ : Set E)
 
