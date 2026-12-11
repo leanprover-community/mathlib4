@@ -46,8 +46,8 @@ instance : SMul ℕ+ { x : M // 0 < x } :=
     | zero => exact absurd h (by decide)
     | succ n IH =>
       rcases n with - | n
-      · simp [one_nsmul, x.2]
-      · simpa [succ_nsmul _ (n + 1)] using add_pos (IH (Nat.zero_lt_succ n)) x.2
+      · simp [one_nsmul, x.property]
+      · simpa [succ_nsmul _ (n + 1)] using add_pos (IH (Nat.zero_lt_succ n)) x.property
   ⟩⟩
 
 @[simp, norm_cast]
@@ -108,7 +108,7 @@ instance : Pow { x : R // 0 < x } ℕ :=
   ⟨fun x n => ⟨(x : R) ^ n, pow_pos x.property n⟩⟩
 
 instance : Pow { x : R // 0 < x } ℕ+ :=
-  ⟨fun x n => ⟨(x : R) ^ n, ppow_pos x.2 n⟩⟩
+  ⟨fun x n => ⟨(x : R) ^ n, ppow_pos x.property n⟩⟩
 
 theorem val_pow (x : { x : R // 0 < x }) (n : ℕ) :
     ↑(x ^ n) = (x : R) ^ n :=

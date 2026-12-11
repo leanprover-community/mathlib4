@@ -113,7 +113,7 @@ lemma add_toLinearMap (f g : IntertwiningMap ρ σ) :
 
 instance : SMul ℕ+ (IntertwiningMap ρ σ) :=
   ⟨fun n f ↦ ⟨n • f.toLinearMap, by
-    simp [← nsmul_val_eq_psmul, LinearMap.smul_comp, LinearMap.comp_smul, f.2]⟩⟩
+    simp [← nsmul_val_eq_psmul, LinearMap.smul_comp, LinearMap.comp_smul, f.isIntertwining']⟩⟩
 
 @[simp] lemma coe_psmul (f : IntertwiningMap ρ σ) (n : ℕ+) :
     ((n • f : IntertwiningMap ρ σ) : V → W) = n • f := rfl

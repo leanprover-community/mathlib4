@@ -429,7 +429,7 @@ theorem toContinuousAddMonoidHom_add (f g : M₁ →SL[σ₁₂] M₂) :
       f.toContinuousAddMonoidHom + g.toContinuousAddMonoidHom := rfl
 
 instance instPSMul : SMul ℕ+ (M₁ →SL[σ₁₂] M₂) where
-  smul c f := ⟨c • (f : M₁ →ₛₗ[σ₁₂] M₂), f.2.const_smul c⟩
+  smul c f := ⟨c • (f : M₁ →ₛₗ[σ₁₂] M₂), f.cont.const_smul c⟩
 
 instance : IsSMulApply ℕ+ (M₁ →SL[σ₁₂] M₂) where
 

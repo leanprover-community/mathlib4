@@ -126,7 +126,7 @@ instance : SMul α (UpperSet α) :=
 
 @[to_additive]
 instance : Pow (UpperSet α) ℕ+ :=
-  ⟨fun s n ↦ ⟨s ^ n, s.2.ppow _⟩⟩
+  ⟨fun s n ↦ ⟨s ^ n, s.upper'.ppow _⟩⟩
 
 omit [IsOrderedMonoid α] in
 @[to_additive (attr := simp, norm_cast)]
@@ -195,7 +195,7 @@ instance : SMul α (LowerSet α) :=
 
 @[to_additive]
 instance : Pow (LowerSet α) ℕ+ :=
-  ⟨fun s n ↦ ⟨s ^ n, s.2.ppow _⟩⟩
+  ⟨fun s n ↦ ⟨s ^ n, s.lower'.ppow _⟩⟩
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_mul (s t : LowerSet α) : (↑(s * t) : Set α) = s * t :=

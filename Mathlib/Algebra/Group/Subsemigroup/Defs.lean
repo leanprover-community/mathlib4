@@ -300,14 +300,14 @@ lemma ppow_coe_mem {M A : Type*} [Semigroup M] [SetLike A M] [hA : MulMemClass A
   | one => simp [ppow_one]
   | succ n IH =>
     rw [ppow_succ]
-    exact mul_mem IH x.2
+    exact mul_mem IH x.property
 
 -- lower priority so other instances are found first
 /-- Iterated multiplication via exponentiation by a `ℕ+` is inherited by a submagma. -/
 @[to_additive /-- An additive submagma of an additive magma inherits an addition. -/]
 instance (priority := 900) {M A : Type*} [Semigroup M] [SetLike A M] [hA : MulMemClass A M]
     {S' : A} : Pow S' ℕ+ :=
-  ⟨fun x n => ⟨x.1 ^ n, ppow_coe_mem _ _⟩⟩
+  ⟨fun x n => ⟨x.val ^ n, ppow_coe_mem _ _⟩⟩
 
 @[to_additive (attr := simp low, norm_cast)]
 theorem coe_ppow {M A : Type*} [Semigroup M] [SetLike A M] [hA : MulMemClass A M] {S' : A}

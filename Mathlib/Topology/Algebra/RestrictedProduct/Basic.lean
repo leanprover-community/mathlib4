@@ -245,7 +245,7 @@ lemma div_apply [Π i, DivInvMonoid (R i)] [∀ i, SubgroupClass (S i) (R i)]
 @[to_additive]
 instance instPPow [Π i, Semigroup (R i)] [∀ i, MulMemClass (S i) (R i)] :
     Pow (Πʳ i, [R i, B i]_[𝓕]) ℕ+ where
-  pow x n := ⟨fun i ↦ x i ^ n, x.2.mono fun _ hi ↦ ppow_mem hi n⟩
+  pow x n := ⟨fun i ↦ x i ^ n, x.property.mono fun _ hi ↦ ppow_mem hi n⟩
 
 @[to_additive]
 instance instPow [Π i, Monoid (R i)] [∀ i, SubmonoidClass (S i) (R i)] :

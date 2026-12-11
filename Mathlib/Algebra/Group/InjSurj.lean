@@ -337,8 +337,8 @@ protected abbrev semigroup [Pow M₂ ℕ+] [Semigroup M₁] (f : M₁ → M₂) 
     (ppow : ∀ x (n : ℕ+), f (x ^ n) = f x ^ n) : Semigroup M₂ where
   mul_assoc := hf.forall₃.2 fun x y z => by simp only [← mul, mul_assoc]
   ppow := fun n x => x ^ n
-  ppow_one := hf.forall.2 fun x => by simp [← ppow]
-  ppow_succ n := hf.forall.2 fun n => by simp [← ppow, ← mul, ppow_succ]
+  ppow_one := hf.forall.mpr fun x => by simp [← ppow]
+  ppow_succ n := hf.forall.mpr fun n => by simp [← ppow, ← mul, ppow_succ]
 
 /-- A type endowed with `*` is a commutative semigroup, if it admits a surjective map that preserves
 `*` from a commutative semigroup. See note [reducible non-instances]. -/

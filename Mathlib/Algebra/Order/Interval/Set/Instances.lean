@@ -127,7 +127,8 @@ instance instMul : Mul (Icc (0 : R) 1) where
     by grw [p.property.2, one_mul, q.property.2]; exact q.property.1⟩⟩
 
 instance instPPow : Pow (Icc (0 : R) 1) ℕ+ where
-  pow p n := ⟨p.1 ^ n, ⟨ppow_nonneg p.2.1 n, ppow_le_one₀ p.2.1 p.2.2⟩⟩
+  pow p n := ⟨p.val ^ n, ⟨ppow_nonneg p.property.left n,
+    ppow_le_one₀ p.property.left p.property.right⟩⟩
 
 instance instPow : Pow (Icc (0 : R) 1) ℕ where
   pow p n := ⟨p.val ^ n, ⟨pow_nonneg p.property.1 n, pow_le_one₀ p.property.1 p.property.2⟩⟩
@@ -255,7 +256,8 @@ instance instMul : Mul (Ico (0 : R) 1) where
       by grw [p.property.2, one_mul, q.property.2]; exact q.property.1⟩⟩
 
 instance instPPow : Pow (Ico (0 : R) 1) ℕ+ where
-  pow p n := ⟨p.1 ^ n, ⟨ppow_nonneg p.2.1 n, ppow_lt_one₀ p.2.1 p.2.2 n⟩⟩
+  pow p n := ⟨p.val ^ n, ⟨ppow_nonneg p.property.left n,
+    ppow_lt_one₀ p.property.left p.property.right n⟩⟩
 
 @[simp, norm_cast]
 theorem coe_mul (x y : Ico (0 : R) 1) : ↑(x * y) = (x * y : R) :=
@@ -353,7 +355,8 @@ instance instMul : Mul (Ioc (0 : R) 1) where
     by grw [p.property.2, one_mul, q.property.2]; exact q.property.1.le⟩⟩
 
 instance instPPow : Pow (Ioc (0 : R) 1) ℕ+ where
-  pow p n := ⟨p.1 ^ n, ⟨ppow_pos p.2.1 n, ppow_le_one₀ (le_of_lt p.2.1) p.2.2⟩⟩
+  pow p n := ⟨p.val ^ n, ⟨ppow_pos p.property.left n,
+    ppow_le_one₀ p.property.left.le p.property.right⟩⟩
 
 instance instPow : Pow (Ioc (0 : R) 1) ℕ where
   pow p n := ⟨p.val ^ n, ⟨pow_pos p.property.1 n, pow_le_one₀ (le_of_lt p.property.1) p.property.2⟩⟩
@@ -452,7 +455,8 @@ instance instMul : Mul (Ioo (0 : R) 1) where
       by grw [p.property.2, one_mul, q.property.2]; exact q.property.1⟩⟩
 
 instance instPPow : Pow (Ioo (0 : R) 1) ℕ+ where
-  pow p n := ⟨p.1 ^ n, ⟨ppow_pos p.2.1 n, ppow_lt_one₀ (le_of_lt p.2.1) p.2.2 n⟩⟩
+  pow p n := ⟨p.val ^ n, ⟨ppow_pos p.property.left n,
+    ppow_lt_one₀ p.property.left.le p.property.right n⟩⟩
 
 @[simp, norm_cast]
 theorem coe_mul (x y : Ioo (0 : R) 1) : ↑(x * y) = (x * y : R) :=

@@ -225,7 +225,7 @@ section PPow
 variable [SemigroupWithZero α] [Preorder α] [PosMulMono α]
 
 instance ppow : PPow (Nonneg α) where
-  ppow n x := ⟨(x : α) ^ n, ppow_nonneg x.2 _⟩
+  ppow n x := ⟨(x : α) ^ n, ppow_nonneg x.property _⟩
 
 @[simp, norm_cast]
 protected theorem coe_ppow (a : Nonneg α) (n : ℕ+) :
