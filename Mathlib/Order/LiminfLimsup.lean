@@ -649,7 +649,7 @@ theorem exists_lt_of_limsup_le [AddZeroClass α] [AddLeftStrictMono α] {x ε : 
   have h : ∀ᶠ n : ℕ in atTop, u n < x + ε := eventually_lt_add_pos_of_limsup_le hu_bdd hu hε
   simp only [eventually_atTop] at h
   obtain ⟨n, hn⟩ := h
-  exact ⟨⟨n + 1, Nat.succ_pos _⟩, hn (n + 1) (Nat.le_succ _)⟩
+  exact ⟨.mk (n + 1) (Nat.succ_pos _), hn (n + 1) (Nat.le_succ _)⟩
 
 end ConditionallyCompleteLinearOrder
 

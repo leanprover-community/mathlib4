@@ -64,10 +64,10 @@ theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     rw [Finset.univ_eq_empty_iff, hrank]
     infer_instance
   obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.property
-  replace hn : (↑u : K) ^ ((⟨n, hnpos⟩ : ℕ+) : ℕ) = 1 := by
+  replace hn : (↑u : K) ^ (PNat.mk n hnpos : ℕ) = 1 := by
     rw [← map_pow]
     convert map_one (algebraMap (𝓞 K) K)
-    rw_mod_cast [hxu, hn]
+    rw_mod_cast [hxu, PNat.mk_coe, hn]
     simp
   obtain ⟨r, hr3, hru⟩ := hζ.exists_pow_or_neg_mul_pow_of_isOfFinOrder (by decide)
     (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hnpos, hn⟩)

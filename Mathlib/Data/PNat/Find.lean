@@ -23,15 +23,15 @@ variable {p q : ℕ+ → Prop} [DecidablePred p] [DecidablePred q] (h : ∃ n, p
 set_option backward.isDefEq.respectTransparency false in
 instance decidablePredExistsNat : DecidablePred fun n' : ℕ => ∃ (n : ℕ+) (_ : n' = n), p n :=
   fun n' =>
-  decidable_of_iff' (∃ h : 0 < n', p ⟨n', h⟩) <|
-    Subtype.exists.trans <| by
-      simp_rw [mk_coe, @exists_comm (_ < _) (_ = _), exists_prop, exists_eq_left']
+  decidable_of_iff' (∃ h : 0 < n', p (.mk n' h))
+    ⟨fun ⟨n, hn, pn⟩ ↦ ⟨hn ▸ n.pos, by subst hn; exact pn⟩,
+      fun ⟨h, pn⟩ ↦ ⟨.mk n' h, (mk_coe n' h).symm, pn⟩⟩
 
 /-- The `PNat` version of `Nat.findX` -/
 protected def findX : { n // p n ∧ ∀ m : ℕ+, m < n → ¬p m } := by
   have : ∃ (n' : ℕ) (n : ℕ+) (_ : n' = n), p n := Exists.elim h fun n hn => ⟨n, n, rfl, hn⟩
   have n := Nat.findX this
-  refine ⟨⟨n, ?_⟩, ?_, fun m hm pm => ?_⟩
+  refine ⟨.mk n ?_, ?_, fun m hm pm => ?_⟩
   · obtain ⟨n', hn', -⟩ := n.prop.1
     rw [hn']
     exact n'.prop

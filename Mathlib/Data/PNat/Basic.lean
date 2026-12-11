@@ -41,7 +41,7 @@ lemma val_ofNat (n : ℕ) [NeZero n] :
 
 @[simp]
 lemma mk_ofNat (n : ℕ) (h : 0 < n) :
-    @Eq ℕ+ (⟨ofNat(n), h⟩ : ℕ+) (haveI : NeZero n := ⟨h.ne'⟩; OfNat.ofNat n) :=
+    @Eq ℕ+ (.mk ofNat(n) h) (haveI : NeZero n := ⟨h.ne'⟩; OfNat.ofNat n) :=
   rfl
 
 /-- Strong induction on `ℕ+`, with `n = 1` treated separately. -/
@@ -53,7 +53,7 @@ def caseStrongInductionOn {p : ℕ+ → Sort*} (a : ℕ+) (hz : p 1)
   · exact (lt_irrefl 0 kprop).elim
   rcases k with - | k
   · exact hz
-  exact hi ⟨k.succ, Nat.succ_pos _⟩ fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
+  exact hi (.mk k.succ (Nat.succ_pos _)) fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
 
 @[simp]
 theorem ofNat_le_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
@@ -73,6 +73,6 @@ theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
 /-- If `n : ℕ+` is different from `1`, then it is the successor of some `k : ℕ+`. -/
 theorem exists_eq_succ_of_ne_one : ∀ {n : ℕ+} (_ : n ≠ 1), ∃ k : ℕ+, n = k + 1
   | ⟨1, _⟩, h₁ => False.elim <| h₁ rfl
-  | ⟨n + 2, _⟩, _ => ⟨⟨n + 1, by simp⟩, rfl⟩
+  | ⟨n + 2, _⟩, _ => ⟨.mk (n + 1) (by simp), rfl⟩
 
 end PNat

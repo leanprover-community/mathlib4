@@ -60,7 +60,7 @@ lemma val_one : (1 : ℕ+).val = 1 :=
 
 -- Note: similar to Subtype.coe_mk
 @[simp]
-theorem mk_coe (n h) : (PNat.val (⟨n, h⟩ : ℕ+) : ℕ) = n :=
+theorem mk_coe (n h) : PNat.val (.mk n h) = n :=
   rfl
 
 @[simp, norm_cast, basify_simp ←]
@@ -111,11 +111,11 @@ obvious way, but there are a few things to be said about
 subtraction, division and powers.
 -/
 theorem mk_le_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
-    (⟨n, hn⟩ : ℕ+) ≤ ⟨k, hk⟩ ↔ n ≤ k :=
+    PNat.mk n hn ≤ .mk k hk ↔ n ≤ k :=
   Iff.rfl
 
 theorem mk_lt_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
-    (⟨n, hn⟩ : ℕ+) < ⟨k, hk⟩ ↔ n < k :=
+    PNat.mk n hn < .mk k hk ↔ n < k :=
   Iff.rfl
 
 @[simp high, norm_cast, basify_simp ←]

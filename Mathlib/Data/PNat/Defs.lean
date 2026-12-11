@@ -36,7 +36,7 @@ def natPred (i : ℕ+) : ℕ :=
   i - 1
 
 @[simp]
-theorem natPred_eq_pred {n : ℕ} (h : 0 < n) : natPred (⟨n, h⟩ : ℕ+) = n.pred :=
+theorem natPred_eq_pred {n : ℕ} (h : 0 < n) : natPred (.mk n h) = n.pred :=
   rfl
 
 end PNat
@@ -46,11 +46,11 @@ namespace Nat
 /-- Convert a natural number to a positive natural number. The
   positivity assumption is inferred by `dec_trivial`. -/
 def toPNat (n : ℕ) (h : 0 < n := by decide) : ℕ+ :=
-  ⟨n, h⟩
+  .mk n h
 
 /-- Write a successor as an element of `ℕ+`. -/
 def succPNat (n : ℕ) : ℕ+ :=
-  ⟨succ n, succ_pos n⟩
+  .mk (succ n) (succ_pos n)
 
 @[simp]
 theorem succPNat_coe (n : ℕ) : (succPNat n : ℕ) = succ n :=

@@ -29,7 +29,7 @@ namespace PNat
 -/
 def modDivAux : ℕ+ → ℕ → ℕ → ℕ+ × ℕ
   | k, 0, q => ⟨k, q.pred⟩
-  | _, r + 1, q => ⟨⟨r + 1, Nat.succ_pos r⟩, q⟩
+  | _, r + 1, q => ⟨.mk (r + 1) (Nat.succ_pos r), q⟩
 
 /-- `modDiv m k = (m % k, m / k)`.
   We define `m % k` and `m / k` in the same way as for `ℕ`
@@ -79,7 +79,7 @@ theorem div_coe (m k : ℕ+) :
 
 /-- If `h : k ∣ m`, then `k * (divExact m k) = m`. Note that this is not equal to `m / k`. -/
 def divExact (m k : ℕ+) : ℕ+ :=
-  ⟨(div m k).succ, Nat.succ_pos _⟩
+  .mk (div m k).succ (Nat.succ_pos _)
 
 theorem modDivAux_spec :
     ∀ (k : ℕ+) (r q : ℕ) (_ : ¬(r = 0 ∧ q = 0)),
