@@ -19,7 +19,7 @@ set_option doc.verso.suggestions false
 /-- `ℕ+` is the type of positive natural numbers. It is defined as a subtype,
   and the VM representation of `ℕ+` is the same as `ℕ` because the proof
   is not stored. -/
-@[instance_reducible]
+@[implicit_reducible]
 def PNat := { n : ℕ // 0 < n } deriving DecidableEq, LE, LT
 
 @[inherit_doc]
@@ -29,14 +29,14 @@ notation "ℕ+" => PNat
 abbrev PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
 
 example (n : ℕ+) : n = PNat.mk n.val n.property := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 /-- The underlying natural number -/
 @[coe]
 abbrev PNat.val : ℕ+ → ℕ := Subtype.val
 
 example (n : ℕ+) : n = PNat.mk (PNat.val n) n.property := by
-  with_reducible_and_instances rfl
+  with_implicit rfl
 
 instance coePNatNat : Coe ℕ+ ℕ :=
   ⟨PNat.val⟩
