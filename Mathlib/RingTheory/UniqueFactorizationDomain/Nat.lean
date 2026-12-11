@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Nat.Factors
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
-import Mathlib.Data.ENat.Basic
 import Mathlib.Data.ENat.Monoid
 
 set_option doc.verso true

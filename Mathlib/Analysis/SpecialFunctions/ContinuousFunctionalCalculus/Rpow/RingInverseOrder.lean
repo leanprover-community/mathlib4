@@ -12,8 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Tactic.NormNum.GCD
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

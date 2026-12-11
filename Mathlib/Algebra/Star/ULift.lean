@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Star.Basic
 
-import Mathlib.Tactic.FastInstance
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

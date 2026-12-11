@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
-import Mathlib.Algebra.Group.FunLike
-
 /-! # Positive linear maps
 
 This file defines positive linear maps as a linear map that is also an order homomorphism.

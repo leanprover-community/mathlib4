@@ -8,8 +8,6 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.Adjoin.Field
 
-import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 set_option doc.verso true

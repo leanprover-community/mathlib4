@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
-
 /-! # `norm_num` extension for `Irrational`
 
 This module defines a `norm_num` extension for `Irrational x ^ y` for rational `x` and `y`. It also

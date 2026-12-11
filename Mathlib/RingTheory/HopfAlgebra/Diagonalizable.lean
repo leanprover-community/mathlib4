@@ -5,7 +5,6 @@ Authors: Sophie Morel, Yaël Dillies
 -/
 module
 
-public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
