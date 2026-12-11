@@ -47,13 +47,18 @@ def topologicalClosure (s : NonUnitalSubalgebra R A) : NonUnitalSubalgebra R A :
   { s.toNonUnitalSubsemiring.topologicalClosure, s.toSubmodule.topologicalClosure with
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
 /-- A non-unital subalgebra of a non-unital topological algebra is dense if and only if its
 topological closure is the entire algebra. -/
 theorem dense_iff_topologicalClosure_eq_top [IsScalarTower R A A] [SMulCommClass R A A]
     {s : NonUnitalSubalgebra R A} :
     Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
-  exact Iff.rfl
+  simp
 
 theorem le_topologicalClosure (s : NonUnitalSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure

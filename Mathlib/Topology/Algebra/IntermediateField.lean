@@ -27,7 +27,7 @@ theorem Subfield.dense_iff_topologicalClosure_eq_top {α : Type*} [Field α] [To
     [IsTopologicalDivisionRing α] {s : Subfield α} :
     Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
-  exact Iff.rfl
+  simp
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
     [TopologicalSpace L] [IsTopologicalRing L]

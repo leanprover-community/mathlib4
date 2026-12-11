@@ -50,6 +50,11 @@ def topologicalClosure (s : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgeb
     star_mem' := fun h ↦ map_mem_closure continuous_star h fun _ ↦ star_mem
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalStarSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
 theorem le_topologicalClosure (s : NonUnitalStarSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
@@ -116,7 +121,7 @@ theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [Star
     {s : NonUnitalStarSubalgebra R A} :
     Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
-  exact Iff.rfl
+  simp
 
 end Semiring
 
