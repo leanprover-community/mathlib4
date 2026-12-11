@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Order.ScottTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lawson topology
 
@@ -40,7 +43,7 @@ It is shown that `Topology.WithLawson α` is an instance of `Topology.IsLawson`.
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
 
 ## Tags
 

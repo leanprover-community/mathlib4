@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Reverse
 
 import Mathlib.Algebra.Polynomial.EraseLead
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A list of coefficients of a polynomial
 

@@ -15,6 +15,9 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Order.Interval.Set.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Parallelepipeds
 

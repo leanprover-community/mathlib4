@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Algebra.Order.Group.Action
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Pointwise instances on `Submodule`s
 
 This file provides:
@@ -247,6 +250,10 @@ theorem smul_iSup' (a : α) {ι : Sort*} (f : ι → Submodule R M) :
 instance pointwiseCentralScalar [DistribMulAction αᵐᵒᵖ M] [SMulCommClass αᵐᵒᵖ R M]
     [IsCentralScalar α M] : IsCentralScalar α (Submodule R M) :=
   ⟨fun _a S => (congr_arg fun f : Module.End R M => S.map f) <| LinearMap.ext <| op_smul_eq_smul _⟩
+
+instance {β : Type*} [Monoid β] [DistribMulAction β M] [SMulCommClass β R M] [SMul α β]
+    [IsScalarTower α β M] : IsScalarTower α β (Submodule R M) where
+  smul_assoc _ _ _ := SetLike.coe_injective <| by simp
 
 @[simp]
 theorem smul_le_self_of_tower {α : Type*} [Monoid α] [SMul α R] [DistribMulAction α M]

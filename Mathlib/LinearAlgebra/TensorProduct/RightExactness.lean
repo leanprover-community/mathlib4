@@ -76,7 +76,7 @@ to compute some kernels.
 * Treat the case of modules over semirings
   (For a possible definition of an exact sequence of commutative semigroups, see
   [Grillet-1969b], Pierre-Antoine Grillet,
-  *The tensor product of commutative semigroups*,
+  _The tensor product of commutative semigroups_,
   Trans. Amer. Math. Soc. 138 (1969), 281-293, doi:10.1090/S0002-9947-1969-0237688-1 .)
 -/
 

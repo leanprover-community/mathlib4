@@ -11,6 +11,9 @@ public import Mathlib.Topology.TietzeExtension
 
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional topological vector spaces over `ℝ` satisfy the Tietze extension property
 

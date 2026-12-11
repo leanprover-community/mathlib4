@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.Harmonic.Poisson
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jensen's Formula of Complex Analysis
 

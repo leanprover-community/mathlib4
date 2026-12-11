@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Restrict
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of affine subspaces.
 

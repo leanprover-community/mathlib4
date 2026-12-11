@@ -10,14 +10,17 @@ public import Mathlib.Tactic.Basify.Attr
 public import Mathlib.Tactic.Cases
 public import Mathlib.Util.AtomM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `basify` tactic
 
 Mathlib has many types built from a well-behaved type by a construction that makes the resulting
 arithmetic partial or truncated. The two most common are
 
-* *extensions* by a point at infinity, such as `ℕ∞ = WithTop ℕ`;
-* *subtypes* cut out by an inequality, such as `ℝ≥0 = {r : ℝ // 0 ≤ r}`.
+* _extensions_ by a point at infinity, such as `ℕ∞ = WithTop ℕ`;
+* _subtypes_ cut out by an inequality, such as `ℝ≥0 = {r : ℝ // 0 ≤ r}`.
 
 Goals about them are painful, because the decision procedures one would like to use (`grind`,
 `linarith`, `norm_num`) only understand the underlying type. `basify` ("base" + "ify")
@@ -33,7 +36,7 @@ example (a b : ℝ≥0∞) (h : a + b = 0) : a = 0 := by
 
 We proceed in three phases.
 
-1. We traverse the goal and the hypotheses and collect the *atoms*: the subexpressions of a
+1. We traverse the goal and the hypotheses and collect the _atoms_: the subexpressions of a
   compound type, the type we are going to shift to its base type. A compound type is one
   registered with `@[basify_elim]`. During the search we look through operations that can
   themselves be translated to the base type, so in `a + b` with `a b : ℝ≥0∞` we collect `a` and
@@ -118,7 +121,7 @@ def isRegisteredType (ty : Expr) : MetaM Bool := return (← elimEntryFor? ty).i
 
 /-- Is `e` an atom, i.e. a term of a registered type that `basify` cannot see inside of?
 
-A term of a registered type is *not* an atom when its head is an operation registered with
+A term of a registered type is _not_ an atom when its head is an operation registered with
 `@[basify_op]`, in which case its arguments are visited instead, and when it is a `let`, whose value
 is visited instead. Everything else is opaque and gets generalized and case split as a whole. -/
 def isAtom (e : Expr) : MetaM Bool := do

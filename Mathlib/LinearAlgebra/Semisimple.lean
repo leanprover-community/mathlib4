@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.AnnihilatingPolynomial
 
 import Mathlib.RingTheory.Artinian.Instances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semisimple linear endomorphisms
 
@@ -19,7 +22,7 @@ conditions are equivalent:
 1. Every `f`-invariant submodule of `M` has an `f`-invariant complement.
 2. `M` is a semisimple `R[X]`-module, where the action of the polynomial ring is induced by `f`.
 
-A linear endomorphism `f` satisfying these equivalent conditions is known as a *semisimple*
+A linear endomorphism `f` satisfying these equivalent conditions is known as a _semisimple_
 endomorphism. We provide basic definitions and results about such endomorphisms in this file.
 
 ## Main definitions / results
@@ -49,7 +52,7 @@ section CommRing
 
 variable (f : End R M)
 
-/-- A linear endomorphism of an `R`-module `M` is called *semisimple* if the induced `R[X]`-module
+/-- A linear endomorphism of an `R`-module `M` is called _semisimple_ if the induced `R[X]`-module
 structure on `M` is semisimple. This is equivalent to saying that every `f`-invariant `R`-submodule
 of `M` has an `f`-invariant complement: see `Module.End.isSemisimple_iff`. -/
 def IsSemisimple := IsSemisimpleModule R[X] (AEval' f)

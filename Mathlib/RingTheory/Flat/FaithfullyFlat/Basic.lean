@@ -10,10 +10,13 @@ public import Mathlib.RingTheory.Flat.Stability
 
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Faithfully flat modules
 
-A module `M` over a commutative ring `R` is *faithfully flat* if it is flat and `IM ≠ M` whenever
+A module `M` over a commutative ring `R` is _faithfully flat_ if it is flat and `IM ≠ M` whenever
 `I` is a maximal ideal of `R`.
 
 ## Main declaration
@@ -30,10 +33,10 @@ A module `M` over a commutative ring `R` is *faithfully flat* if it is flat and 
   is flat and tensoring with `M` is faithful, i.e. `N ≠ 0` implies `M ⊗ N ≠ 0`.
 * `Module.FaithfullyFlat.iff_exact_iff_rTensor_exact`: an `R`-module `M` is faithfully flat iff
   tensoring with `M` preserves and reflects exact sequences, i.e. the sequence `N₁ → N₂ → N₃` is
-  exact *iff* the sequence `N₁ ⊗ M → N₂ ⊗ M → N₃ ⊗ M` is exact.
+  exact _iff_ the sequence `N₁ ⊗ M → N₂ ⊗ M → N₃ ⊗ M` is exact.
 * `Module.FaithfullyFlat.iff_exact_iff_lTensor_exact`: an `R`-module `M` is faithfully flat iff
   tensoring with `M` preserves and reflects exact sequences, i.e. the sequence `N₁ → N₂ → N₃` is
-  exact *iff* the sequence `M ⊗ N₁ → M ⊗ N₂ → M ⊗ N₃` is exact.
+  exact _iff_ the sequence `M ⊗ N₁ → M ⊗ N₂ → M ⊗ N₃` is exact.
 * `Module.FaithfullyFlat.iff_zero_iff_lTensor_zero`: an `R`-module `M` is faithfully flat iff for
   all linear maps `f : N → N'`, `f = 0` iff `M ⊗ f = 0`.
 * `Module.FaithfullyFlat.iff_zero_iff_rTensor_zero`: an `R`-module `M` is faithfully flat iff for

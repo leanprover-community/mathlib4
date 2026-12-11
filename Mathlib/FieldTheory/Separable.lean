@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerBasis
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separable polynomials
 
@@ -541,7 +544,7 @@ variable (F L K : Type*) [CommRing F] [Ring K] [Algebra F K]
 
 variable {K} in
 /--
-An element `x` of an algebra `K` over a commutative ring `F` is said to be *separable*, if its
+An element `x` of an algebra `K` over a commutative ring `F` is said to be _separable_, if its
 minimal polynomial over `K` is separable. Note that the minimal polynomial of any element not
 integral over `F` is defined to be `0`, which is not a separable polynomial.
 -/

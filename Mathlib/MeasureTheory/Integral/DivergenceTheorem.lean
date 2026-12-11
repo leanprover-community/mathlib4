@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Divergence theorem for Bochner integral
 

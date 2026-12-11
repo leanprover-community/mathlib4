@@ -44,7 +44,7 @@ are partially unbundled.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*][bourbaki1975]
+* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_][bourbaki1975]
 
 ## Tags
 
@@ -80,7 +80,7 @@ identity. Forgetting the scalar multiplication, every Lie algebra is a Lie ring.
 
 /-- A Lie ring module is an additive group, together with an additive action of a
 Lie ring on this group, such that the Lie bracket acts as the commutator of endomorphisms.
-(For representations of Lie *algebras* see `LieModule`.) -/
+(For representations of Lie _algebras_ see `LieModule`.) -/
 class LieRingModule (L : Type v) (M : Type w) [LieRing L] [AddCommGroup M] extends Bracket L M where
   /-- A Lie ring module bracket is additive in its first component. -/
   protected add_lie : ∀ (x y : L) (m : M), ⁅x + y, m⁆ = ⁅x, m⁆ + ⁅y, m⁆

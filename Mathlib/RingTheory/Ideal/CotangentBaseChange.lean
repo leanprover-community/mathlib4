@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Base change of cotangent spaces
 

@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 
 import Mathlib.Data.Fintype.Perm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of `Equiv.Perm` on `Finite` types
 
 Let `α` be a `Finite` type.

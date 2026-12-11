@@ -9,6 +9,9 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique
 
 import Mathlib.Algebra.Algebra.Spectrum.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The continuous functional calculus on product types
 
 This file contains results about the continuous functional calculus on (indexed) product types.

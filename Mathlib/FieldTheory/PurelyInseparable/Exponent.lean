@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The exponent of purely inseparable extensions
 
@@ -58,7 +61,7 @@ theorem hasExponent_iff' (p : ℕ) [ExpChar K p] :
   ringExpChar.eq K p ▸ hasExponent_iff K L
 
 open scoped Classical in
-/-- The *exponent* of a purely inseparable extension is the smallest
+/-- The _exponent_ of a purely inseparable extension is the smallest
 natural number `e` such that `a ^ ringExpChar K ^ e ∈ K` for all `a ∈ L`. -/
 noncomputable def exponent [HasExponent K L] : ℕ :=
   Nat.find ‹HasExponent K L›.has_exponent

@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projective spectrum of a graded ring
 
@@ -26,7 +29,7 @@ It is naturally endowed with a topology: the Zariski topology.
 
 * `ProjectiveSpectrum 𝒜`: The projective spectrum of a graded ring `A`, or equivalently, the set of
   all homogeneous ideals of `A` that is both prime and relevant i.e. not containing irrelevant
-  ideal. Henceforth, we call elements of projective spectrum *relevant homogeneous prime ideals*.
+  ideal. Henceforth, we call elements of projective spectrum _relevant homogeneous prime ideals_.
 * `ProjectiveSpectrum.zeroLocus 𝒜 s`: The zero locus of a subset `s` of `A`
   is the subset of `ProjectiveSpectrum 𝒜` consisting of all relevant homogeneous prime ideals that
   contain `s`.

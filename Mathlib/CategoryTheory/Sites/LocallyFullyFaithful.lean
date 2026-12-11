@@ -23,7 +23,7 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
 ## References
 
-* [caramello2020]: Olivia Caramello, *Denseness conditions, morphisms and equivalences of toposes*
+* [caramello2020]: Olivia Caramello, _Denseness conditions, morphisms and equivalences of toposes_
 -/
 
 @[expose] public section

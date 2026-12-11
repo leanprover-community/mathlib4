@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Unramified.LocalRing
 
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formally unramified morphisms
 

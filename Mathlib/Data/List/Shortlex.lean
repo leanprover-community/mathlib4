@@ -9,6 +9,9 @@ public import Mathlib.Tactic.NormNum
 
 import Mathlib.Data.List.Lex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Shortlex ordering of lists.
 

@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Unramified.LocalRing
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.QuasiFinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification index
 

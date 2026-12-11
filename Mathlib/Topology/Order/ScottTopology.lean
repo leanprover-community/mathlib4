@@ -9,6 +9,9 @@ public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.ScottContinuity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scott topology
 
@@ -46,13 +49,13 @@ are monotone and preserve limits of countable chains (`OmegaCompletePartialOrder
 A Scott continuous function between `OmegaCompletePartialOrder`s is always
 `OmegaCompletePartialOrder.Continuous'` (`OmegaCompletePartialOrder.ScottContinuous.continuous'`).
 The converse is true in some special cases, but not in general
-([Domain Theory, 2.2.4][abramsky_gabbay_maibaum_1994]).
+({cite "abramsky_gabbay_maibaum_1994"}[Domain Theory, 2.2.4]).
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
-* [Karner, *Continuous monoids and semirings*][Karner2004]
+* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
+* {cite "Karner2004"}[Karner, _Continuous monoids and semirings_]
 
 ## Tags
 

@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 
 import Mathlib.RingTheory.ZMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relating `ℤ_[p]` to `ZMod (p ^ n)`, aka `ℤ/p^nℤ`.
 

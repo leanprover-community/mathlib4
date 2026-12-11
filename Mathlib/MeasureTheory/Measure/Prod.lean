@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Doubling
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The product measure
 
@@ -403,13 +406,13 @@ See `measure_ae_null_of_prod_null` for the forward implication without the measu
 and `measure_prod_null_of_ae_null` for the reverse implication without the s-finiteness assumption.
 
 Note: the assumption `hs` cannot be dropped. For a counterexample, see
-Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. -/
+Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
 theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :
     μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   rw [prod_apply hs, lintegral_eq_zero_iff (measurable_measure_prodMk_left hs)]
 
 /-- Note: the converse is not true without assuming that `s` is measurable. For a counterexample,
-  see Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. -/
+  see Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
 theorem measure_ae_null_of_prod_null {s : Set (α × β)} (h : μ.prod ν s = 0) :
     (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   obtain ⟨t, hst, mt, ht⟩ := exists_measurable_superset_of_null h
@@ -436,7 +439,7 @@ omit hν in
   _ = (μ'.prod ν') s := (prod_apply hs).symm
 
 /-- Note: the converse is not true. For a counterexample, see
-  Walter Rudin *Real and Complex Analysis*, example (c) in section 8.9. It is true if the set is
+  Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. It is true if the set is
   measurable, see `ae_prod_mem_iff_ae_ae_mem`. -/
 theorem ae_ae_of_ae_prod {p : α × β → Prop} (h : ∀ᵐ z ∂μ.prod ν, p z) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, p (x, y) :=
@@ -899,7 +902,7 @@ Also suppose that `g` is measurable as a function of two arguments.
 Then the map `fun (a, c) ↦ (f a, g a c)` is a measure-preserving map
 for the product measures on `α × γ` and `β × δ`.
 
-Some authors call a map of the form `fun (a, c) ↦ (f a, g a c)` a *skew product* over `f`,
+Some authors call a map of the form `fun (a, c) ↦ (f a, g a c)` a _skew product_ over `f`,
 thus the choice of a name.
 -/
 theorem skew_product [SFinite μa] [SFinite μc] {f : α → β} (hf : MeasurePreserving f μa μb)

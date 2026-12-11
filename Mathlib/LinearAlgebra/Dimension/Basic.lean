@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dimension of modules and vector spaces
 
@@ -253,7 +256,7 @@ end
 end Semiring
 
 /-- TODO: prove that nontrivial commutative semirings satisfy the strong rank condition,
-following *Free sets and free subsemimodules in a semimodule* by Yi-Jia Tan, Theorem 3.2.
+following _Free sets and free subsemimodules in a semimodule_ by Yi-Jia Tan, Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
 https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition. -/

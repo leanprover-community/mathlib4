@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.ModelTheory.Bundled
 public import Mathlib.ModelTheory.PartialEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fraïssé Classes and Fraïssé Limits
 
@@ -58,8 +61,8 @@ Fraïssé limit - the countable ultrahomogeneous structure with that age.
 
 ## References
 
-- [W. Hodges, *A Shorter Model Theory*][Hodges97]
-- [K. Tent, M. Ziegler, *A Course in Model Theory*][Tent_Ziegler]
+- {cite "Hodges97"}[W. Hodges, _A Shorter Model Theory_]
+- {cite "Tent_Ziegler"}[K. Tent, M. Ziegler, _A Course in Model Theory_]
 
 ## TODO
 

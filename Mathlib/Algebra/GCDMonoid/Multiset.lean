@@ -11,6 +11,9 @@ public import Mathlib.Data.Multiset.Fold
 
 import Mathlib.Algebra.Order.Group.Multiset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # GCD and LCM operations on multisets
 

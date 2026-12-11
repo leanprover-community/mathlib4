@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.NumberTheory.ModularForms.Petersson
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounds for the norm of a modular form
 

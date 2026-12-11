@@ -13,6 +13,9 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Convex.Integral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mahler measure of complex polynomials
 

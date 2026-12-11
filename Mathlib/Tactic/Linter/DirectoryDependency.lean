@@ -12,6 +12,9 @@ public meta import Lean.Message
 
 meta import Lean.Data.Json.FromToJson.Extra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 -- This file is imported by the Header linter, hence has no mathlib imports.
 
 /-! # The `directoryDependency` linter

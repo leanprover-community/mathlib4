@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convolution of functions
 
@@ -78,7 +81,7 @@ The following notations are localized in the scope `Convolution`:
   one of the maps is in `ℒ^p` and the other in `ℒ^q` with `1 / p + 1 / q = 1`.
   This might require a generalization of `MeasureTheory.MemLp.smul` where `smul` is generalized
   to a continuous bilinear map.
-  (see e.g. [Fremlin, *Measure Theory* (volume 2)][fremlin_vol2], 255K)
+  (see e.g. {cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)], 255K)
 * Prove properties about the convolution if both functions are rapidly decreasing.
 * Use `@[to_additive]` everywhere (this likely requires changes in `to_additive`)
 -/

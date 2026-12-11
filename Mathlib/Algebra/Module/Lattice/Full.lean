@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Full lattices
 

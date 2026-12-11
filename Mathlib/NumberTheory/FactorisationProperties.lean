@@ -12,6 +12,9 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Factorisation properties of natural numbers
 
@@ -43,7 +46,7 @@ relations with prime and perfect numbers.
 
 ## References
 
-* [R. W. Prielipp, *PERFECT NUMBERS, ABUNDANT NUMBERS, AND DEFICIENT NUMBERS*][Prielipp1970]
+* {cite "Prielipp1970"}[R. W. Prielipp, _PERFECT NUMBERS, ABUNDANT NUMBERS, AND DEFICIENT NUMBERS_]
 
 ## Tags
 

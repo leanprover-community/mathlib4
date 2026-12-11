@@ -13,6 +13,9 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Order.Setoid.Partition.Card
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Primitive actions
 
@@ -20,7 +23,7 @@ import Mathlib.Order.Setoid.Partition.Card
 
 * `MulAction.IsPreprimitive G X`
   A structure that says that the action of a type `G` on a type `X`
-  (defined by an instance `SMul G X`) is *preprimitive*,
+  (defined by an instance `SMul G X`) is _preprimitive_,
   namely, it is pretransitive and the only blocks are ⊤ and subsingletons.
   (The pretransitivity assumption is essentially trivial,
   because orbits are blocks, unless the action itself is trivial.)
@@ -29,11 +32,11 @@ import Mathlib.Order.Setoid.Partition.Card
   is restricted to group actions.
   In fact, it may be irrelevant if the action is degenerate,
   when “trivial blocks” might not be blocks.
-  Moreover, the classical notion is *primitive*,
+  Moreover, the classical notion is _primitive_,
   which further assumes that `X` is not empty.
 
 * `MulAction.IsQuasiPreprimitive G X`
-  A structure that says that the action of the group `G` on the type `X` is *quasipreprimitive*,
+  A structure that says that the action of the group `G` on the type `X` is _quasipreprimitive_,
   namely, normal subgroups of `G` which act nontrivially act pretransitively.
 
 * We prove some straightforward theorems that relate preprimitivity

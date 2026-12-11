@@ -10,10 +10,13 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Algebra.Star.Real
 public import Mathlib.Topology.ContinuousMap.StarOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The continuous functional calculus
 
-This file defines a generic API for the *continuous functional calculus* which is suitable in a wide
+This file defines a generic API for the _continuous functional calculus_ which is suitable in a wide
 range of settings.
 
 A continuous functional calculus for an element `a : A` in a topological `R`-algebra is a continuous
@@ -89,7 +92,7 @@ positive semidefinite (because `cfc` preserves the predicate), and this is truly
 √a * √a = cfc NNReal.sqrt a * cfc NNReal.sqrt a =
   cfc (NNReal.sqrt ^ 2) a = cfc id a = a
 ```
-The composition property allows us to show that, in fact, this is the *unique* positive semidefinite
+The composition property allows us to show that, in fact, this is the _unique_ positive semidefinite
 square root of `a` because, if `b` is any positive semidefinite square root, then
 ```
 b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
@@ -145,7 +148,7 @@ open Topology ContinuousMap
 
 section Basic
 
-/-- A star `R`-algebra `A` has a *continuous functional calculus* for elements satisfying the
+/-- A star `R`-algebra `A` has a _continuous functional calculus_ for elements satisfying the
 property `p : A → Prop` if
 
 * for every such element `a : A` there is a star algebra homomorphism
@@ -298,7 +301,7 @@ end cfcL
 section CFC
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` applied to bare functions.
+/-- This is the _continuous functional calculus_ of an element `a : A` applied to bare functions.
 When either `a` does not satisfy the predicate `p` (i.e., `a` is not `IsStarNormal`,
 `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when `f : R → R` is
 not continuous on the spectrum of `a`, then `cfc f a` returns the junk value `0`.
