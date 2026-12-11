@@ -41,11 +41,11 @@ public section
 
 namespace Module
 
-variable {R A M ι : Type*}
+variable {R A F M N ι : Type*}
 
 section Semiring
 
-variable [Semiring R] [AddCommMonoid M] [Module R M] {v : M}
+variable [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] {v : M}
 
 variable (R v) in
 /-- An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
@@ -60,13 +60,22 @@ theorem IsUnimodular.ne_zero [Nontrivial R] (h : IsUnimodular R v) : v ≠ 0 := 
   rintro rfl
   simp [isUnimodular_iff] at h
 
-theorem IsUnimodular.smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v := by
-  rcases h with ⟨f, h⟩
-  exact ⟨f.smulRight ↑u⁻¹, by simp [u.smul_def, h]⟩
+theorem IsUnimodular.of_map [FunLike F M N] [LinearMapClass F R M N] {f : F}
+    (hv : IsUnimodular R <| f v) : IsUnimodular R v :=
+  hv.imp' (LinearMap.comp · <| .ofClass f) fun _ ↦ id
+
+theorem IsUnimodular.units_smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v :=
+  h.elim fun f hf ↦ .of_map (f := f.smulRight ↑u⁻¹) ⟨.id, by simp [u.smul_def, hf]⟩
 
 @[simp]
-theorem isUnimodular_smul_iff (u : Rˣ) : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
-  ⟨(by simpa using ·.smul u⁻¹), (·.smul u)⟩
+theorem isUnimodular_map_iff [EquivLike F M N] [LinearEquivClass F R M N] (f : F) :
+    IsUnimodular R (f v) ↔ IsUnimodular R v :=
+  ⟨.of_map, fun h ↦ .of_map (f := LinearEquiv.ofClass f |>.symm) <| by
+    rwa [← LinearEquiv.coe_ofClass f, LinearEquiv.symm_apply_apply]⟩
+
+@[simp]
+theorem isUnimodular_units_smul_iff (u : Rˣ) : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
+  ⟨(by simpa using ·.units_smul u⁻¹), (·.units_smul u)⟩
 
 /-- A vector is unimodular iff its coordinates in a basis satisfy a Bézout identity. -/
 theorem Basis.isUnimodular_iff_exists_sum_repr_eq_one (b : Basis ι R M) :
@@ -80,8 +89,8 @@ section Ring
 variable [Ring R] [AddCommGroup M] [Module R M] {v : M}
 
 @[simp]
-theorem isUnimodular_neg_iff : IsUnimodular R (-v) ↔ IsUnimodular R v := by
-  simpa using isUnimodular_smul_iff (v := v) (-1 : Rˣ)
+theorem isUnimodular_neg_iff : IsUnimodular R (-v) ↔ IsUnimodular R v :=
+  isUnimodular_map_iff <| LinearEquiv.neg R
 
 alias ⟨_, IsUnimodular.neg⟩ := isUnimodular_neg_iff
 
