@@ -477,8 +477,13 @@ def liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
   { c.lift f.toRingHom H with
     commutes' r := AlgHomClass.commutes ↑f r }
 
-theorem liftₐ_coe_toRingHom (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
+theorem toRingHom_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
     (c.liftₐ f H).toRingHom = c.lift f.toRingHom H :=
+  rfl
+
+@[deprecated toRingHom_liftₐ +typeChanged (since := "2026-12-11")]
+theorem liftₐ_coe_toRingHom (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
+    (c.liftₐ f H).toRingHom = c.lift (.ofClass f) H :=
   rfl
 
 theorem coe_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
