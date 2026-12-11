@@ -55,6 +55,9 @@ instance [TopologicalSpace R] : TopologicalSpace (Matrix m n R) :=
 instance [TopologicalSpace R] [T2Space R] : T2Space (Matrix m n R) :=
   inferInstanceAs <| T2Space (m → n → R)
 
+instance [TopologicalSpace R] [CompactSpace R] : CompactSpace (Matrix m n R) :=
+  inferInstanceAs <| CompactSpace (m → n → R)
+
 /-- The topology on finite matrices over a discrete space is discrete. -/
 instance [TopologicalSpace R] [Finite m] [Finite n] [DiscreteTopology R] :
     DiscreteTopology (Matrix m n R) :=
@@ -113,6 +116,27 @@ lemma continuous_matrixOf [TopologicalSpace α] {f : α → m → n → R} :
 
 @[fun_prop]
 alias ⟨_, Continuous.matrixOf⟩ := continuous_matrixOf
+
+/-- `Matrix.of` bundled as a homeomorphism. -/
+@[expose] def Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R where
+  toEquiv := Matrix.of
+  continuous_toFun := continuous_matrixOf.2 continuous_id
+  continuous_invFun := continuous_matrixOf.1 continuous_id
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R) = Matrix.of :=
+  rfl
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph_symm :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).symm = Matrix.of.symm :=
+  rfl
+
+@[simp]
+lemma Matrix.ofHomeomorph_toEquiv :
+    (Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).toEquiv = Matrix.of :=
+  rfl
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_map [TopologicalSpace S] {A : X → Matrix m n S} {f : S → R}

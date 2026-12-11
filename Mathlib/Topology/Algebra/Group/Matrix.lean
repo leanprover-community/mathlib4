@@ -7,10 +7,12 @@ Authors: David Loeffler
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Instances.Matrix
 
 import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
 # Topology on matrix groups
@@ -198,5 +200,25 @@ lemma isClosedEmbedding_mapGL [IsTopologicalRing R] [T1Space R] [T1Space S]
 end mapGL
 
 end Matrix.SpecialLinearGroup
+
+/-!
+### Topology of the special unitary group
+-/
+namespace Matrix
+
+lemma isClosed_specialUnitaryGroup [StarRing R] [ContinuousStar R] [IsTopologicalRing R]
+    [T1Space R] : IsClosed (specialUnitaryGroup n R : Set (Matrix n n R)) := by
+  have : (specialUnitaryGroup n R : Set (Matrix n n R)) =
+      (unitaryGroup n R : Set (Matrix n n R)) ∩ (Matrix.det ⁻¹' {1}) := by
+    ext A
+    simp [mem_specialUnitaryGroup_iff]
+  rw [this]
+  exact isClosed_unitary.inter (isClosed_singleton.preimage continuous_id.matrix_det)
+
+instance [StarRing R] [ContinuousStar R] [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
+    CompactSpace (specialUnitaryGroup n R) :=
+  isCompact_iff_compactSpace.mp isClosed_specialUnitaryGroup.isCompact
+
+end Matrix
 
 end
