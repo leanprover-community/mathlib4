@@ -400,7 +400,9 @@ theorem comul_comp_lsingle (i : ι) :
   ext; simp
 
 theorem comul_comp_lapply (i : ι) :
-    comul ∘ₗ (lapply i : _ →ₗ[R] A) = TensorProduct.map (lapply i) (lapply i) ∘ₗ comul := by
+    comul ∘ₗ (FunLike.evalLinearMap R (ι →₀ A) i) =
+      TensorProduct.map (FunLike.evalLinearMap R (ι →₀ A) i)
+        (FunLike.evalLinearMap R (ι →₀ A) i) ∘ₗ comul := by
   ext j; have := eq_or_ne i j
   aesop (add simp [TensorProduct.map_map, proj_comp_single, diag])
 
