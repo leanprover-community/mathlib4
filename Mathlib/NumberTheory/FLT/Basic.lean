@@ -36,8 +36,8 @@ specific exponent, along with the usual statement over the naturals.
 
 Fermat's Last Theorem was an open problem in number theory for hundreds of years, until it was
 finally solved by Andrew Wiles, assisted by Richard Taylor, in 1994 (see
-[A. Wiles, *Modular elliptic curves and Fermat's last theorem*][Wiles-FLT] and
-[R. Taylor and A. Wiles, *Ring-theoretic properties of certain Hecke algebras*][Taylor-Wiles-FLT]).
+[A. Wiles, _Modular elliptic curves and Fermat's last theorem_][Wiles-FLT] and
+[R. Taylor and A. Wiles, _Ring-theoretic properties of certain Hecke algebras_][Taylor-Wiles-FLT]).
 An ongoing Lean formalisation of the proof, using mathlib as a dependency, is taking place at
 https://github.com/ImperialCollegeLondon/FLT .
 -/
@@ -53,12 +53,14 @@ def FermatLastTheoremWith (R : Type*) [Semiring R] (n : ℕ) : Prop :=
 /-- Statement of Fermat's Last Theorem over the naturals for a given exponent. -/
 def FermatLastTheoremFor (n : ℕ) : Prop := FermatLastTheoremWith ℕ n
 
-/-- Statement of Fermat's Last Theorem: `a ^ n + b ^ n = c ^ n` has no nontrivial natural solution
+/--
+Statement of Fermat's Last Theorem: `a ^ n + b ^ n = c ^ n` has no nontrivial natural solution
 when `n ≥ 3`.
 
 This is now a theorem of Wiles and Taylor--Wiles; see
 https://github.com/ImperialCollegeLondon/FLT for an ongoing Lean formalisation of
-a proof. -/
+a proof.
+-/
 def FermatLastTheorem : Prop := ∀ n ≥ 3, FermatLastTheoremFor n
 
 lemma fermatLastTheoremFor_zero : FermatLastTheoremFor 0 :=
