@@ -56,7 +56,7 @@ open scoped ENNReal Function ProbabilityTheory
 
 namespace MeasureTheory
 
-variable {Ω : Type*} {mΩ mΩ₀ : MeasurableSpace Ω} {P : Measure[mΩ₀] Ω} {s t : Set Ω}
+variable {Ω : Type*} {mΩ₀ mΩ : MeasurableSpace Ω} {P : Measure[mΩ₀] Ω} {s t : Set Ω}
   {f : Ω → ℝ≥0∞}
 
 open scoped Classical in
@@ -270,10 +270,10 @@ theorem condProb_inter_of_measurableSet (P : Measure[mΩ₀] Ω) (s : Set Ω)
 
 section
 
-variable (mΩ : MeasurableSpace Ω) {mΩ₀ : MeasurableSpace Ω} {P : Measure[mΩ₀] Ω} {s t : Set Ω}
+variable {mΩ₀ : MeasurableSpace Ω} (mΩ : MeasurableSpace Ω) {P : Measure[mΩ₀] Ω} {s t : Set Ω}
 
 theorem condProb_toMeasurable (P : Measure[mΩ₀] Ω) (s : Set Ω) :
-    P⸨toMeasurable P s | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ := by
+    P⸨@toMeasurable Ω mΩ₀ P s | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
   have := SigmaFinite.of_trim (μ := P) hm
