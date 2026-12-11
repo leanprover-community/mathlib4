@@ -34,6 +34,9 @@ instance instAddCancelCommMonoid : AddCancelCommMonoid ℕ where
   zero_add := Nat.zero_add
   add_zero := Nat.add_zero
   add_comm := Nat.add_comm
+  psmul m n := m * n
+  psmul_one := Nat.one_mul
+  psmul_succ _ _ := succ_mul _ _
   nsmul m n := m * n
   nsmul_zero := Nat.zero_mul
   nsmul_succ := succ_mul
@@ -46,6 +49,9 @@ instance instCommMonoid : CommMonoid ℕ where
   one_mul := Nat.one_mul
   mul_one := Nat.mul_one
   mul_comm := Nat.mul_comm
+  ppow m n := n ^ (m : ℕ)
+  ppow_one := Nat.pow_one
+  ppow_succ _ _ := rfl
   npow m n := n ^ m
   npow_zero := Nat.pow_zero
   npow_succ _ _ := rfl

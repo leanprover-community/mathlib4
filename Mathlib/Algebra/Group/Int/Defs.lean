@@ -29,6 +29,9 @@ instance instCommMonoid : CommMonoid ℤ where
   mul_comm := Int.mul_comm
   mul_one := Int.mul_one
   one_mul := Int.one_mul
+  ppow n x := x ^ (n : ℕ)
+  ppow_one := Int.pow_one
+  ppow_succ _ _ := Int.pow_succ ..
   npow n x := x ^ n
   npow_zero _ := by simp [Int.pow_zero]
   npow_succ _ _ := by simp [Int.pow_succ]
@@ -40,6 +43,10 @@ instance instAddCommGroup : AddCommGroup ℤ where
   add_zero := Int.add_zero
   zero_add := Int.zero_add
   neg_add_cancel := Int.add_left_neg
+  psmul n x := (n : ℕ) * x
+  psmul_one := Int.one_mul
+  psmul_succ n x :=
+    show ((n + 1 : ℕ) : ℤ) * x = (n : ℕ) * x + x by rw [natCast_succ, Int.add_mul, Int.one_mul]
   nsmul := (· * ·)
   nsmul_zero := Int.zero_mul
   nsmul_succ n x :=
