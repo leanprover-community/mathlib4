@@ -29,7 +29,7 @@ public section
 open scoped Manifold
 open Set
 
-/-! # Unique derivative sets in manifolds -/
+/-! ## Unique derivative sets in manifolds -/
 
 section UniqueMDiff
 

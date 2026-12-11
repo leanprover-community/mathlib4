@@ -89,7 +89,7 @@ namespace VectorField
 
 section Pullback
 
-/-! # Pullback of vector fields in manifolds -/
+/-! ## Pullback of vector fields in manifolds -/
 
 open ContinuousLinearMap
 
@@ -244,8 +244,7 @@ lemma mpullbackWithin_comp_of_right
   rw [mfderivWithin_comp _ hg hf h hu, IsInvertible.inverse_comp_apply_of_right hf',
     Function.comp_apply]
 
-/-!
-# Regularity of pullback of vector fields
+/-! ### Regularity of pullback of vector fields
 
 In this paragraph, we assume that the model space is complete, to ensure that the set of invertible
 linear maps is open and that inversion is a smooth map there. Otherwise, the pullback of vector

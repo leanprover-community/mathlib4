@@ -414,7 +414,7 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-# Star-convex sets in an ordered space
+### Star-convex sets in an ordered space
 
 Relates `starConvex` and `Set.ordConnected`.
 -/

@@ -21,7 +21,7 @@ public section
 
 variable {α : Type*}
 
-/-! # Order dual -/
+/-! ## Order dual -/
 
 namespace OrderDual
 
@@ -52,7 +52,7 @@ instance [CommGroupWithZero α] : CommGroupWithZero αᵒᵈ := inferInstanceAs 
 
 end OrderDual
 
-/-! # Lexicographic order -/
+/-! ### Lexicographic order -/
 
 namespace Lex
 

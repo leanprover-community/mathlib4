@@ -27,7 +27,7 @@ assert_not_exists RelIso
 
 namespace Nat
 
-/-! # Sets -/
+/-! ## Sets -/
 
 instance Subtype.orderBot (s : Set ℕ) [DecidablePred (· ∈ s)] [h : Nonempty s] : OrderBot s where
   bot := ⟨Nat.find (nonempty_subtype.1 h), Nat.find_spec (nonempty_subtype.1 h)⟩

@@ -33,7 +33,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ContinuousAffineMap
 
-/-! # Continuous affine maps -/
+/-!
+## Continuous affine maps
+-/
 
 section hasFDeriv
 

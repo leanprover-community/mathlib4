@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals
 
@@ -706,7 +709,7 @@ theorem Icc_inter_Icc : Icc a₁ b₁ ∩ Icc a₂ b₂ = Icc (a₁ ⊔ a₂) (b
 
 end Lattice
 
-/-! ### Closed intervals in `α × β` -/
+/-! ## Closed intervals in `α × β` -/
 
 section Prod
 

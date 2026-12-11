@@ -32,7 +32,9 @@ open scoped LSeries.notation
 
 open Complex LSeries
 
-/-! # Dirichlet convolution of two functions -/
+/-!
+## Dirichlet convolution of two functions
+-/
 
 open Nat
 
@@ -92,7 +94,9 @@ lemma convolution_def {R : Type*} [Semiring R] (f g : ℕ → R) :
 lemma convolution_map_zero {R : Type*} [Semiring R] (f g : ℕ → R) : (f ⍟ g) 0 = 0 := by
   simp [convolution_def]
 
-/-! # Multiplication of L-series -/
+/-!
+### Multiplication of L-series
+-/
 
 /-- We give an expression of the `LSeries.term` of the convolution of two functions
 in terms of a sum over `Nat.divisorsAntidiagonal`. -/
@@ -174,7 +178,9 @@ lemma LSeries.abscissaOfAbsConv_convolution_le (f g : ℕ → ℂ) :
 
 namespace ArithmeticFunction
 
-/-! # Versions for arithmetic functions -/
+/-!
+### Versions for arithmetic functions
+-/
 
 /-- The L-series of the (convolution) product of two `ℂ`-valued arithmetic functions `f` and `g`
 equals the product of their L-series, assuming both L-series converge. -/

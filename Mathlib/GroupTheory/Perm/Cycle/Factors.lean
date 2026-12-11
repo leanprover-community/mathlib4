@@ -32,7 +32,9 @@ variable {α β : Type*}
 
 namespace Equiv.Perm
 
-/-! # `cycleOf` -/
+/-!
+## `cycleOf`
+-/
 
 section CycleOf
 
@@ -382,7 +384,9 @@ theorem zpow_eq_zpow_on_iff [DecidableEq α] [Fintype α]
 
 end CycleOf
 
-/-! # `cycleFactors` -/
+/-!
+### `cycleFactors`
+-/
 
 section cycleFactors
 

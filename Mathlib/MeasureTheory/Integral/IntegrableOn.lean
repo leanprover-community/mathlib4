@@ -11,8 +11,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# Functions integrable on a set and at a filter
+/-! # Functions integrable on a set and at a filter
 
 We define `IntegrableOn f s μ := Integrable f (μ.restrict s)` and prove theorems like
 `integrableOn_union : IntegrableOn f (s ∪ t) μ ↔ IntegrableOn f s μ ∧ IntegrableOn f t μ`.
@@ -889,8 +888,7 @@ theorem ContinuousOn.stronglyMeasurableAtFilter_nhdsWithin {α β : Type*} [Meas
     StronglyMeasurableAtFilter f (𝓝[s] x) μ :=
   ⟨s, self_mem_nhdsWithin, hf.aestronglyMeasurable hs⟩
 
-/-!
-# Lemmas about adding and removing interval boundaries
+/-! ## Lemmas about adding and removing interval boundaries
 
 The primed lemmas take explicit arguments about the measure being finite at the endpoint, while
 the unprimed ones use `[NullSingletonClass μ]`.

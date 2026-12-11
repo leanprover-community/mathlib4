@@ -49,7 +49,7 @@ variable
 namespace Real
 
 /-!
-# Definition
+## Definition
 -/
 
 variable (f c R) in
@@ -117,7 +117,7 @@ theorem circleAverage_eq_circleIntegral {F : Type*} [NormedAddCommGroup F] [Norm
     field_simp [circleMap_ne_center h]
 
 /-!
-# Congruence Lemmata
+## Congruence Lemmata
 -/
 
 /-- Circle averages do not change when shifting the angle. -/
@@ -191,7 +191,7 @@ theorem circleAverage_zero_one_congr_inv {f : ℂ → E} :
     simpa using (t₀.intervalIntegral_add_eq (-(2 * π)) 0)
 
 /-!
-# Continuity
+## Continuity
 -/
 
 /--
@@ -242,7 +242,7 @@ lemma ContinuousOn.eq_of_eqOn_Ioo {f : ℝ → ℝ} {c r R : ℝ}
   exact Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hR) h₂f
 
 /-!
-# Constant Functions
+## Constant Functions
 -/
 
 /--
@@ -268,7 +268,7 @@ theorem circleAverage_const_on_circle [CompleteSpace E] {a : E}
   apply circleAverage_const a c R
 
 /-!
-# Inequalities
+## Inequalities
 -/
 
 /--
@@ -323,7 +323,7 @@ theorem circleAverage_nonneg_of_nonneg {c : ℂ} {R : ℝ} {f : ℂ → ℝ}
   · rw [circleAverage.integral_undef hf]
 
 /-!
-# Commutativity with Linear Maps
+## Commutativity with Linear Maps
 -/
 
 /-- Circle averages commute with continuous linear maps. -/
@@ -336,7 +336,7 @@ theorem _root_.ContinuousLinearMap.circleAverage_comp_comm [CompleteSpace E] (L 
   exact L.intervalIntegral_comp_comm hf
 
 /-!
-# Behaviour with Respect to Arithmetic Operations
+## Behaviour with Respect to Arithmetic Operations
 -/
 
 /-- Circle averages commute with scalar multiplication. -/

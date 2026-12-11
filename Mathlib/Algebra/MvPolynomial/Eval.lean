@@ -29,7 +29,7 @@ In the definitions below, we use the following notation:
 * `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 * `p : MvPolynomial σ R`
 
-## Definitions
+### Definitions
 
 * `eval₂ (f : R → S₁) (g : σ → S₁) p` : given a semiring homomorphism from `R` to another
   semiring `S₁`, and a map `σ → S₁`, evaluates `p` at this valuation, returning a term of type `S₁`.
@@ -565,7 +565,7 @@ end Map
 
 section Aeval
 
-/-! # The algebra of multivariate polynomials -/
+/-! ### The algebra of multivariate polynomials -/
 
 variable [Algebra R S₁] [CommSemiring S₂]
 variable (f : σ → S₁)

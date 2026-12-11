@@ -41,7 +41,9 @@ open AddCircle
 
 namespace ZMod
 
-/-! # Additive characters valued in the complex circle -/
+/-!
+## Additive characters valued in the complex circle
+-/
 
 open scoped Real
 

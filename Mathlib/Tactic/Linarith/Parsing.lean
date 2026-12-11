@@ -65,7 +65,7 @@ local instance {α β : Type*} {c : α → α → Ordering} [Add β] [Zero β] [
 
 namespace Mathlib.Tactic.Linarith
 
-/-! # Parsing datatypes -/
+/-! ## Parsing datatypes -/
 
 /-- Variables (represented by natural numbers) map to their power. -/
 abbrev Monom : Type := TreeMap ℕ ℕ
@@ -124,7 +124,7 @@ def scalar (z : ℤ) : Sum :=
 def var (n : ℕ) : Sum :=
   TreeMap.empty.insert (TreeMap.empty.insert n 1) 1
 
-/-! # Parsing algorithms -/
+/-! ### Parsing algorithms -/
 
 open Lean Elab Tactic Meta
 

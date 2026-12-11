@@ -58,7 +58,9 @@ theorem Ico_add_bij : BijOn (· + d) (Ico a b) (Ico (a + d) (b + d)) := by
   rw [← Ici_inter_Iio, ← Ici_inter_Iio]
   exact (Ici_add_bij a d).inter_mapsTo (by simp [MapsTo]) fun x hx => lt_of_add_lt_add_right hx.2
 
-/-! # Images under `x ↦ x + a` -/
+/-!
+## Images under `x ↦ x + a`
+-/
 
 @[simp]
 theorem image_add_const_Ici : (fun x => x + a) '' Ici b = Ici (b + a) :=
@@ -84,7 +86,9 @@ theorem image_add_const_Ioc : (fun x => x + a) '' Ioc b c = Ioc (b + a) (c + a) 
 theorem image_add_const_Ioo : (fun x => x + a) '' Ioo b c = Ioo (b + a) (c + a) :=
   (Ioo_add_bij _ _ _).image_eq
 
-/-! # Images under `x ↦ a + x` -/
+/-!
+### Images under `x ↦ a + x`
+-/
 
 @[simp]
 theorem image_const_add_Ici : (fun x => a + x) '' Ici b = Ici (a + b) := by

@@ -54,7 +54,7 @@ theorem unop_op (S : Subalgebra R A) : S.op.unop = S := rfl
 @[simp]
 theorem op_unop (S : Subalgebra R Aᵐᵒᵖ) : S.unop.op = S := rfl
 
-/-! # Lattice results -/
+/-! ## Lattice results -/
 
 theorem op_le_iff {S₁ : Subalgebra R A} {S₂ : Subalgebra R Aᵐᵒᵖ} : S₁.op ≤ S₂ ↔ S₁ ≤ S₂.unop :=
   MulOpposite.op_surjective.forall

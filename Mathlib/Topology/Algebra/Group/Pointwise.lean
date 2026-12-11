@@ -26,7 +26,7 @@ universe u v w x
 variable {G : Type w} {H : Type x} {α : Type u} {β : Type v}
 
 /-!
-# Topological operations on pointwise sums and products
+## Topological operations on pointwise sums and products
 
 A few results about interior and closure of the pointwise addition/multiplication of sets in groups
 with continuous addition/multiplication. See also `Submonoid.top_closure_mul_self_eq` in

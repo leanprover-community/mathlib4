@@ -12,7 +12,9 @@ public import Mathlib.Basic.Unique
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # The unit of the natural numbers -/
+/-!
+# The unit of the natural numbers
+-/
 
 public section
 
@@ -20,7 +22,7 @@ assert_not_exists MonoidWithZero DenselyOrdered
 
 namespace Nat
 
-/-! # Units -/
+/-! ## Units -/
 
 lemma units_eq_one (u : ℕˣ) : u = 1 := Units.ext <| Nat.eq_one_of_dvd_one ⟨u.inv, u.val_inv.symm⟩
 

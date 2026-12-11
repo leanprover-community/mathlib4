@@ -13,7 +13,9 @@ import Mathlib.Algebra.Order.Group.Nat
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Properties of LUB and GLB in an order topology -/
+/-!
+# Properties of LUB and GLB in an order topology
+-/
 
 public section
 
@@ -216,7 +218,9 @@ protected lemma IsClosed.upperClosure {s : Set α} (hs : IsClosed s) :
 
 end ConditionallyCompleteLinearOrder
 
-/-! # Existence of sequences tending to `sInf` or `sSup` of a given set -/
+/-!
+## Existence of sequences tending to `sInf` or `sSup` of a given set
+-/
 
 theorem IsLUB.exists_seq_strictMono_tendsto_of_notMem {t : Set α} {x : α}
     [IsCountablyGenerated (𝓝 x)] (htx : IsLUB t x) (notMem : x ∉ t) (ht : t.Nonempty) :

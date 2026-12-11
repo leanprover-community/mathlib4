@@ -20,7 +20,7 @@ Further facts relying on Gauss sums.
 public section
 
 /-!
-# Basic properties of the quadratic character
+## Basic properties of the quadratic character
 
 We prove some properties of the quadratic character.
 We work with a finite field `F` here.

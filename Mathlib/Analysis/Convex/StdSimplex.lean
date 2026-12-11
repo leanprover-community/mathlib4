@@ -279,7 +279,7 @@ lemma stdSimplexHomeomorphUnitInterval_zero :
 lemma stdSimplexHomeomorphUnitInterval_one :
     stdSimplexHomeomorphUnitInterval ⟨_, single_mem_stdSimplex _ 1⟩ = 1 := rfl
 
-/-! # Diameter of a Standard Simplex (sup metric) -/
+/-! ## Diameter of a Standard Simplex (sup metric) -/
 
 variable {ι}
 
@@ -442,7 +442,7 @@ lemma eq_one_of_unique [Unique X] (s : stdSimplex S X) (x : X) :
 
 end
 
-/-! # Barycenter of a Standard Simplex -/
+/-! ### Barycenter of a Standard Simplex -/
 
 section Barycenter
 

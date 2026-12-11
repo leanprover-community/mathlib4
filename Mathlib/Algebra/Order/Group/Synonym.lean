@@ -25,7 +25,7 @@ open OrderDual
 
 variable {α β : Type*}
 
-/-! # `OrderDual` -/
+/-! ## `OrderDual` -/
 
 namespace OrderDual
 
@@ -174,7 +174,7 @@ lemma isRegular_ofDual {a : αᵒᵈ} : IsRegular (ofDual a) ↔ IsRegular a := 
 
 end Monoid
 
-/-! # Lexicographical order -/
+/-! ### Lexicographical order -/
 
 namespace Lex
 
@@ -331,7 +331,7 @@ lemma isRegular_ofLex {a : Lex α} : IsRegular (ofLex a) ↔ IsRegular a := .rfl
 
 end Monoid
 
-/-! # Colexicographical order -/
+/-! ### Colexicographical order -/
 
 namespace Colex
 

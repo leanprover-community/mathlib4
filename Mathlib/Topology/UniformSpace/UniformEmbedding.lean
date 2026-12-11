@@ -28,7 +28,9 @@ universe u v w
 variable {α : Type u} {β : Type v} {γ : Type w} [UniformSpace α] [UniformSpace β] [UniformSpace γ]
   {f : α → β}
 
-/-! # Uniform inducing maps -/
+/-!
+## Uniform inducing maps
+-/
 
 lemma isUniformInducing_iff_uniformSpace {f : α → β} :
     IsUniformInducing f ↔ ‹UniformSpace β›.comap f = ‹UniformSpace α› := by
@@ -118,7 +120,9 @@ protected theorem IsUniformInducing.injective [T0Space α] {f : α → β} (h : 
     Injective f :=
   h.isInducing.injective
 
-/-! # Uniform embeddings -/
+/-!
+### Uniform embeddings
+-/
 
 theorem isUniformEmbedding_iff' {f : α → β} :
     IsUniformEmbedding f ↔

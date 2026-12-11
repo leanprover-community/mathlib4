@@ -167,7 +167,7 @@ theorem cast_mul_floor_div_cancel {n : ℕ} (hn : n ≠ 0) (a : R) :
 
 end floor
 
-/-! # Ceil -/
+/-! ### Ceil -/
 
 section ceil
 
@@ -249,7 +249,7 @@ theorem floor_lt_ceil_of_lt_of_pos {a b : R} (h : a < b) (h' : 0 < b) : ⌊a⌋�
 
 end ceil
 
-/-! # Intervals -/
+/-! #### Intervals -/
 
 @[simp]
 theorem preimage_Ioo {a b : R} (ha : 0 ≤ a) :

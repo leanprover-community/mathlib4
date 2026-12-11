@@ -72,7 +72,7 @@ protected theorem IsLowerSet.cthickening' (hs : IsLowerSet s) (ε : ℝ) :
 
 end NormedOrderedGroup
 
-/-! # `ℝⁿ` -/
+/-! ## `ℝⁿ` -/
 
 section Finite
 variable [Finite ι] {s : Set (ι → ℝ)} {x y : ι → ℝ}
@@ -197,7 +197,7 @@ section Finite
 variable [Finite ι] {s : Set (ι → ℝ)}
 
 /-!
-# Note
+### Note
 
 The closure and frontier of an antichain might not be antichains. Take for example the union
 of the open segments from `(0, 2)` to `(1, 1)` and from `(2, 1)` to `(3, 0)`. `(1, 1)` and `(2, 1)`

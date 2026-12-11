@@ -37,7 +37,7 @@ theorem map_continuousWithinAt (f : F) (s : Set α) (a : α) : ContinuousWithinA
 
 end ContinuousMapClass
 
-/-! # Continuous maps -/
+/-! ## Continuous maps -/
 
 namespace ContinuousMap
 

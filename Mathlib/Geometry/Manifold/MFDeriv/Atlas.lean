@@ -58,7 +58,7 @@ namespace ModelWithCorners
 this section is about `I` as a map, not as a parameter. Therefore, we make it explicit. -/
 variable (I)
 
-/-! # Model with corners -/
+/-! ### Model with corners -/
 
 protected theorem hasMFDerivAt {x} : HasMFDerivAt I 𝓘(𝕜, E) I x (ContinuousLinearMap.id _ _) :=
   ⟨I.continuousAt, (hasFDerivWithinAt_id _ _).congr' I.rightInvOn (mem_range_self _)⟩
@@ -131,7 +131,7 @@ theorem mdifferentiable_chart (x : M) : (chartAt H x).MDifferentiable I I :=
 
 end Charts
 
-/-! # Differentiable open partial homeomorphisms -/
+/-! ### Differentiable open partial homeomorphisms -/
 
 namespace OpenPartialHomeomorph.MDifferentiable
 variable {e : OpenPartialHomeomorph M M'} (he : e.MDifferentiable I I')
@@ -215,7 +215,7 @@ theorem trans (he' : e'.MDifferentiable I' I'') : (e.trans e').MDifferentiable I
 
 end OpenPartialHomeomorph.MDifferentiable
 
-/-! # Differentiability of `extChartAt` -/
+/-! ### Differentiability of `extChartAt` -/
 
 section
 

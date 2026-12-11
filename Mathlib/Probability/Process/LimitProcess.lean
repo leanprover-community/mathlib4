@@ -49,7 +49,7 @@ variable {ι Ω E F G : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω} [Topolog
 
 section HasLimitProcess
 
-/-! # `HasLimitProcess` predicate -/
+/-! ## `HasLimitProcess` predicate -/
 
 /-- A stochastic process `X` satisfies `𝓕.HasLimitProcess X P` if it converges `P`-almost surely
 towards a `⨆ t, 𝓕 t`-strongly measurable random variable. -/
@@ -147,7 +147,7 @@ end HasLimitProcess
 
 section limitProcess
 
-/-! # The limit of a process -/
+/-! ### The limit of a process -/
 
 section Def
 

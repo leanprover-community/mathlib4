@@ -81,7 +81,7 @@ end Filter
 namespace Filter
 
 /-!
-# Sequences
+## Sequences
 -/
 
 theorem _root_.StrictMono.tendsto_atTop {φ : ℕ → ℕ} (h : StrictMono φ) : Tendsto φ atTop atTop :=

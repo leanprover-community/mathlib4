@@ -11,7 +11,9 @@ public import Mathlib.Algebra.GroupWithZero.Action.Defs
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Actions by nonnegative rational numbers -/
+/-!
+# Actions by nonnegative rational numbers
+-/
 
 public section
 
@@ -19,7 +21,7 @@ assert_not_exists IsOrderedMonoid
 
 variable {R : Type*}
 
-/-! # Scalar multiplication -/
+/-! ## Scalar multiplication -/
 
 namespace NNRat
 variable [DivisionSemiring R]

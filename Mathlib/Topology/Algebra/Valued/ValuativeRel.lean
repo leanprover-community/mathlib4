@@ -26,7 +26,7 @@ namespace IsValuativeTopology
 
 section
 
-/-! # Alternate constructors -/
+/-! ## Alternate constructors -/
 
 variable {R : Type*} [Ring R] [ValuativeRel R] [TopologicalSpace R]
 

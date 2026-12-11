@@ -36,7 +36,7 @@ variable {G' : Type*} [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
 
 section BilinearMap
 
-/-! # Derivative of a bounded bilinear map -/
+/-! ## Derivative of a bounded bilinear map -/
 
 variable {b : E × F → G} {u : Set (E × F)}
 

@@ -31,7 +31,7 @@ register_simp_attr basify_simp
 
 namespace Mathlib.Tactic.Basify
 
-/-! # The registries -/
+/-! ## The registries -/
 
 /-- Information about an eliminator registered with `@[basify_elim]`. -/
 structure ElimEntry where

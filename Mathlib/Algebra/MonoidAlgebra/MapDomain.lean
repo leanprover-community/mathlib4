@@ -436,7 +436,7 @@ end Ring
 end MonoidAlgebra
 
 /-!
-# Conversions between `AddMonoidAlgebra` and `MonoidAlgebra`
+## Conversions between `AddMonoidAlgebra` and `MonoidAlgebra`
 -/
 
 namespace AddMonoidAlgebra

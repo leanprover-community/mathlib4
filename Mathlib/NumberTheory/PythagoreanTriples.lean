@@ -235,7 +235,7 @@ end PythagoreanTriple
 section circleEquivGen
 
 /-!
-# A parametrization of the unit circle
+## A parametrization of the unit circle
 
 For the classification of Pythagorean triples, we will use a parametrization of the unit circle.
 -/

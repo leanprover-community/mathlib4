@@ -10,8 +10,7 @@ public import Mathlib.Analysis.Distribution.Sobolev
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# Bessel potential spaces
+/-! # Bessel potential spaces
 
 We define the Bessel potential space or Fourier-theoretic Sobolev space, with smoothness parameter
 `s` and integrability parameter `p`. Informally, this space is given as the set of all tempered

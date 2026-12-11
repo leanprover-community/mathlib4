@@ -27,7 +27,7 @@ noncomputable section
 
 open Set Int Set.Icc
 
-/-! # The unit interval -/
+/-! ## The unit interval -/
 
 /-- The unit interval `[0,1]` in ℝ. -/
 abbrev unitInterval : Set ℝ :=

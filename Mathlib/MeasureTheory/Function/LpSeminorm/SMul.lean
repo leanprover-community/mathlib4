@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scalar multiplication on ℒp space
 -/
@@ -25,7 +28,7 @@ variable {α F : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ 
 section Lp
 
 /-!
-### Bounded actions by normed rings
+## Bounded actions by normed rings
 In this section we show inequalities on the norm.
 -/
 

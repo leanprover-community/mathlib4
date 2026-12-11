@@ -31,7 +31,9 @@ variable {α : Type*}
 
 section LinearOrder
 
-/-! # Definition of `LinearOrder` and lemmas about types with a linear order -/
+/-!
+## Definition of `LinearOrder` and lemmas about types with a linear order
+-/
 
 /-- Default definition of `max`. -/
 def maxDefault [LE α] [DecidableLE α] (a b : α) :=

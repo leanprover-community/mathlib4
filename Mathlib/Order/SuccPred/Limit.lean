@@ -30,7 +30,7 @@ namespace Order
 
 open Function Set OrderDual
 
-/-! # Successor and predecessor limits -/
+/-! ## Successor and predecessor limits -/
 
 section LT
 
@@ -548,7 +548,7 @@ end LinearOrder
 
 end Order
 
-/-! # Induction principles -/
+/-! ### Induction principles -/
 
 variable {motive : α → Sort*}
 

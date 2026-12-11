@@ -24,7 +24,7 @@ open Function
 
 variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 
-/-! # Intervals -/
+/-! ## Intervals -/
 
 namespace Set
 

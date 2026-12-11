@@ -432,7 +432,9 @@ theorem meromorphicAt_const_smul_iff_meromorphicAt {f : 𝕜 → E} {s : 𝕜} (
 end smul_iff
 
 section composition
-/-! # Composition with an analytic function -/
+/-!
+## Composition with an analytic function
+-/
 
 variable
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F]

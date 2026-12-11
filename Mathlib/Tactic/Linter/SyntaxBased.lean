@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 import Batteries.Util.ExtendedBinder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Syntax based linters
 
@@ -25,7 +28,7 @@ namespace Mathlib.Linter
 
 open Lean Linter Elab.Command
 
-/-! ### The `cdot` linter -/
+/-! ## The `cdot` linter -/
 
 /--
 The `cdot` linter flags uses of a dot (`.`) that could instead be a "cdot" (`·`).

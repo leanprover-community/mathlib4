@@ -14,7 +14,9 @@ public import Mathlib.Tactic.NormNum.Eq
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # `norm_num` extensions for inequalities. -/
+/-!
+# `norm_num` extensions for inequalities.
+-/
 
 public meta section
 
@@ -149,7 +151,7 @@ theorem isRat_lt_false [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
     (ha : IsRat a na da) (hb : IsRat b nb db) (h : decide (nb * da ≤ na * db)) : ¬a < b :=
   not_lt_of_ge (isRat_le_true hb ha h)
 
-/-! # (In)equalities -/
+/-! ## (In)equalities -/
 
 theorem isNat_lt_true [Semiring α] [PartialOrder α] [IsOrderedRing α] [CharZero α] :
     {a b : α} → {a' b' : ℕ} →

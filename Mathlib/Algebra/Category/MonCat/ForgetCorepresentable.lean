@@ -30,7 +30,7 @@ universe u
 open CategoryTheory Opposite
 
 /-!
-# `(ULift ℕ →+ G) ≃ G`
+## `(ULift ℕ →+ G) ≃ G`
 
 These universe-monomorphic variants of `multiplesHom`/`powersHom` are put here since they
 shouldn't be useful outside of category theory.

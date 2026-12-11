@@ -24,7 +24,7 @@ variable {α β ι : Type*}
 
 namespace Finset
 
-/-! # max and min of finite sets -/
+/-! ## max and min of finite sets -/
 
 section MaxMin
 

@@ -144,7 +144,7 @@ theorem nonempty_Ico_sdiff {x dx y dy : α} (h : dy < dx) (hx : 0 < dx) :
 
 end LinearOrderedAddCommGroup
 
-/-! # Lemmas about disjointness of translates of intervals -/
+/-! ## Lemmas about disjointness of translates of intervals -/
 
 open scoped Function -- required for scoped `on` notation
 section PairwiseDisjoint

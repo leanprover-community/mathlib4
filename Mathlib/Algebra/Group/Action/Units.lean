@@ -68,7 +68,7 @@ instance smulCommClass_right [Monoid N] [SMul M α] [SMul N α] [SMulCommClass M
 instance [Monoid M] [SMul M N] [SMul M α] [SMul N α] [IsScalarTower M N α] :
     IsScalarTower Mˣ N α where smul_assoc m n := smul_assoc (m : M) n
 
-/-! # Action of a group `G` on units of `M` -/
+/-! ## Action of a group `G` on units of `M` -/
 
 /-- If an action `G` associates and commutes with multiplication on `M`, then it lifts to an
 action on `Mˣ`. Notably, this provides `MulAction Mˣ Nˣ` under suitable conditions. -/

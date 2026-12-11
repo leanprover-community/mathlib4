@@ -63,7 +63,7 @@ end Batteries.Linter
 namespace Mathlib.Linter
 
 /-!
-# `dupNamespace` linter
+## `dupNamespace` linter
 
 The `dupNamespace` linter produces a warning when a component of a declaration name is repeated
 several times. The repetition does not have to be consecutive. Examples: `Nat.Nat.foo`,

@@ -377,7 +377,7 @@ lemma ciInf_eq_iff [Nonempty ι] (f : ι → α) (n : α) :
 end ConditionallyCompleteLinearOrder
 
 /-!
-# Lemmas about a conditionally complete linear order with bottom element
+## Lemmas about a conditionally complete linear order with bottom element
 
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/

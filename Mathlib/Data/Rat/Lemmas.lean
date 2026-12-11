@@ -14,7 +14,9 @@ import Mathlib.Algebra.GroupWithZero.Divisibility
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Further lemmas for the Rational Numbers -/
+/-!
+# Further lemmas for the Rational Numbers
+-/
 
 @[expose] public section
 
@@ -325,7 +327,9 @@ protected theorem «forall» {p : ℚ → Prop} : (∀ r, p r) ↔ ∀ a b : ℤ
 protected theorem «exists» {p : ℚ → Prop} : (∃ r, p r) ↔ ∃ a b : ℤ, b ≠ 0 ∧ p (a / b) := by
   simpa using Rat.forall (p := (¬ p ·)).not
 
-/-! # Denominator as `ℕ+` -/
+/-!
+## Denominator as `ℕ+`
+-/
 
 section PNatDen
 

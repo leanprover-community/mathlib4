@@ -51,7 +51,7 @@ end Real
 
 alias ⟨_, IsPreconnected.convex⟩ := Real.convex_iff_isPreconnected
 
-/-! # Topological vector spaces -/
+/-! ## Topological vector spaces -/
 section TopologicalSpace
 
 variable [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DenselyOrdered 𝕜]

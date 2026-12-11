@@ -14,6 +14,9 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about (linear) ordered (semi)fields
 -/
@@ -31,7 +34,7 @@ variable [Semifield α] [PartialOrder α] [PosMulReflectLT α] {a b c d e : α} 
 attribute [local instance] PosMulReflectLT.toMulPosReflectLT
 
 /-!
-### Relating one division and involving `1`
+## Relating one division and involving `1`
 -/
 
 @[bound]

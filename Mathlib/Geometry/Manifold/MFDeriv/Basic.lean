@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of the manifold Fréchet derivative
 
@@ -32,7 +35,7 @@ assert_not_exists tangentBundleCore
 open scoped Topology Manifold
 open Function Set Bundle ChartedSpace
 
-/-! ### Unique differentiability sets in manifolds -/
+/-! ## Unique differentiability sets in manifolds -/
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]

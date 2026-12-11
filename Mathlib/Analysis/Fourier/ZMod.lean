@@ -145,7 +145,7 @@ end defs
 
 section arith
 /-!
-# Compatibility with scalar multiplication
+## Compatibility with scalar multiplication
 
 These lemmas are more general than `LinearEquiv.map_mul` etc, since they allow any scalars that
 commute with the `ℂ`-action, rather than just `ℂ` itself.

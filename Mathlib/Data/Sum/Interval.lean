@@ -208,7 +208,7 @@ namespace Sum
 
 variable {α β : Type*}
 
-/-! # Disjoint sum of orders -/
+/-! ## Disjoint sum of orders -/
 
 section Disjoint
 
@@ -323,7 +323,7 @@ end LocallyFiniteOrderTop
 
 end Disjoint
 
-/-! # Lexicographical sum of orders -/
+/-! ### Lexicographical sum of orders -/
 
 namespace Lex
 

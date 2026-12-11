@@ -447,7 +447,7 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-# Segments in an ordered space
+### Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/

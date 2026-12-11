@@ -14,7 +14,9 @@ import Mathlib.Algebra.Group.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Units in the integers -/
+/-!
+# Units in the integers
+-/
 
 public section
 
@@ -22,7 +24,7 @@ open Nat
 
 namespace Int
 
-/-! # Units -/
+/-! ## Units -/
 
 variable {u v : ℤ}
 

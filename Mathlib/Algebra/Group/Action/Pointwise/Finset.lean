@@ -13,7 +13,9 @@ public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Pointwise actions of finsets -/
+/-!
+# Pointwise actions of finsets
+-/
 
 @[expose] public section
 
@@ -29,7 +31,7 @@ variable {F α β γ : Type*}
 
 namespace Finset
 
-/-! # Instances -/
+/-! ## Instances -/
 
 section Instances
 

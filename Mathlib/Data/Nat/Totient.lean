@@ -282,7 +282,7 @@ theorem totient_coprime_totient_iff (m n : ℕ) :
     rintro (h | h) <;> rw [h]
     exacts [Nat.coprime_one_left _, Nat.coprime_one_right _]
 
-/-! # Euler's product formula for the totient function
+/-! ## Euler's product formula for the totient function
 
 We prove several different statements of this formula. -/
 

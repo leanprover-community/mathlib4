@@ -567,7 +567,7 @@ theorem coe_toContinuousMapₐ (f : α →ᵇ γ) : (f.toContinuousMapₐ 𝕜 :
 
 variable {𝕜} [SeminormedAddCommGroup β] [NormedSpace 𝕜 β]
 
-/-! # Structure as normed module over scalar functions
+/-! ## Structure as normed module over scalar functions
 
 If `β` is a normed `𝕜`-space, then we show that the space of bounded continuous
 functions from `α` to `β` is naturally a module over the algebra of bounded continuous

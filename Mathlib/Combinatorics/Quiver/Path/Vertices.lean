@@ -171,7 +171,7 @@ lemma end_mem_vertices {a b : V} (p : Path a b) : b ∈ p.vertices := by
   have h₂ := getLast_mem (l := p.vertices) (vertices_ne_nil p)
   simpa [h₁] using h₂
 
-/-!  # Path vertices decomposition -/
+/-!  ## Path vertices decomposition -/
 section
 
 variable {a b : V} (p : Path a b)

@@ -12,7 +12,9 @@ public import Mathlib.Data.Multiset.Fold
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # The fold operation for a commutative associative operation over a finset. -/
+/-!
+# The fold operation for a commutative associative operation over a finset.
+-/
 
 @[expose] public section
 
@@ -24,7 +26,7 @@ open Multiset
 
 variable {α β γ : Type*}
 
-/-! # fold -/
+/-! ## fold -/
 
 section Fold
 

@@ -369,7 +369,7 @@ namespace AddCircle
 
 variable {T : ℝ}
 
-/-! # Map from `AddCircle` to `Circle` -/
+/-! ## Map from `AddCircle` to `Circle` -/
 
 theorem scaled_exp_map_periodic : Function.Periodic (fun x => Circle.exp (2 * π / T * x)) T := by
   -- The case T = 0 is not interesting, but it is true, so we prove it to save hypotheses

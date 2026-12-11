@@ -32,7 +32,9 @@ def Substring.Raw.getRange : Substring.Raw → Syntax.Range
   | {startPos := st, stopPos := en, ..} => ⟨st, en⟩
 
 namespace Syntax
-/-! # `Syntax` filters -/
+/-!
+## `Syntax` filters
+-/
 
 /--
 `filterMapM stx f` takes as input a `Syntax` `stx` and a monadic function `f : Syntax → m α`.

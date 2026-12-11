@@ -31,7 +31,7 @@ open Set
 namespace EReal
 
 /-!
-# Topological structure on `EReal`
+## Topological structure on `EReal`
 
 We endow `EReal` with the order topology.
 Most proofs are adapted from the corresponding proofs on `ℝ≥0∞`.

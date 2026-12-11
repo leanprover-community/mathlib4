@@ -186,7 +186,9 @@ protected theorem iInter_of_antitone {ι : Type*} [Preorder ι] [IsDirectedOrder
   rw [← compl_iff, compl_iInter]
   exact .iUnion_of_monotone (compl_anti.comp hsm) fun i ↦ (hs i).compl
 
-/-! # Typeclasses on `Subtype MeasurableSet` -/
+/-!
+## Typeclasses on `Subtype MeasurableSet`
+-/
 
 instance Subtype.instMembership : Membership α (Subtype (MeasurableSet : Set α → Prop)) :=
   ⟨fun s a => a ∈ (s : Set α)⟩

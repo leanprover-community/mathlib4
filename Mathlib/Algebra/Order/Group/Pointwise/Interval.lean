@@ -37,8 +37,7 @@ variable {α : Type*}
 
 namespace Set
 
-/-!
-# Binary pointwise operations
+/-! ## Binary pointwise operations
 
 Note that the subset operations below only cover the cases with the largest possible intervals on
 the LHS: to conclude that `Ioo a b * Ioo c d ⊆ Ioo (a * c) (c * d)`, you can use monotonicity of `*`
@@ -219,7 +218,9 @@ lemma Icc_div_Icc_subset (a b c d : α) : Icc a b / Icc c d ⊆ Icc (a / d) (b /
 @[deprecated (since := "2026-11-22"), to_additive existing Icc_sub_Icc_subset]
 alias Icc_div_Icc_subset' := Set.Icc_div_Icc_subset
 
-/-! # Preimages under `x ↦ a * x` -/
+/-!
+### Preimages under `x ↦ a * x`
+-/
 
 @[to_additive (attr := simp)]
 theorem preimage_const_mul_Ici : (fun x => a * x) ⁻¹' Ici b = Ici (b / a) :=
@@ -253,7 +254,9 @@ theorem preimage_const_mul_Ioc : (fun x => a * x) ⁻¹' Ioc b c = Ioc (b / a) (
 theorem preimage_const_mul_Ioo : (fun x => a * x) ⁻¹' Ioo b c = Ioo (b / a) (c / a) := by
   simp [← Ioi_inter_Iio]
 
-/-! # Preimages under `x ↦ x * a` -/
+/-!
+### Preimages under `x ↦ x * a`
+-/
 
 @[to_additive (attr := simp)]
 theorem preimage_mul_const_Ici : (fun x => x * a) ⁻¹' Ici b = Ici (b / a) :=
@@ -287,7 +290,9 @@ theorem preimage_mul_const_Ioc : (fun x => x * a) ⁻¹' Ioc b c = Ioc (b / a) (
 theorem preimage_mul_const_Ioo : (fun x => x * a) ⁻¹' Ioo b c = Ioo (b / a) (c / a) := by
   simp [← Ioi_inter_Iio]
 
-/-! # Preimages under `x ↦ x / a` -/
+/-!
+### Preimages under `x ↦ x / a`
+-/
 
 @[to_additive (attr := simp)]
 theorem preimage_div_const_Ici : (fun x => x / a) ⁻¹' Ici b = Ici (b * a) := by
@@ -321,7 +326,9 @@ theorem preimage_div_const_Ioc : (fun x => x / a) ⁻¹' Ioc b c = Ioc (b * a) (
 theorem preimage_div_const_Ioo : (fun x => x / a) ⁻¹' Ioo b c = Ioo (b * a) (c * a) := by
   simp [div_eq_mul_inv]
 
-/-! # Preimages under `x ↦ a / x` -/
+/-!
+### Preimages under `x ↦ a / x`
+-/
 
 @[to_additive (attr := simp)]
 theorem preimage_const_div_Ici : (fun x => a / x) ⁻¹' Ici b = Iic (a / b) :=
@@ -355,7 +362,9 @@ theorem preimage_const_div_Ioc : (fun x => a / x) ⁻¹' Ioc b c = Ico (a / c) (
 theorem preimage_const_div_Ioo : (fun x => a / x) ⁻¹' Ioo b c = Ioo (a / c) (a / b) := by
   simp [← Ioi_inter_Iio, inter_comm]
 
-/-! # Images under `x ↦ a * x` -/
+/-!
+### Images under `x ↦ a * x`
+-/
 
 -- simp can prove this modulo `mul_comm`
 @[to_additive]
@@ -365,7 +374,9 @@ theorem image_const_mul_Iic : (fun x => a * x) '' Iic b = Iic (a * b) := by simp
 @[to_additive]
 theorem image_const_mul_Iio : (fun x => a * x) '' Iio b = Iio (a * b) := by simp [mul_comm]
 
-/-! # Images under `x ↦ x * a` -/
+/-!
+### Images under `x ↦ x * a`
+-/
 
 @[to_additive]
 theorem image_mul_const_Iic : (fun x => x * a) '' Iic b = Iic (b * a) := by simp
@@ -373,7 +384,9 @@ theorem image_mul_const_Iic : (fun x => x * a) '' Iic b = Iic (b * a) := by simp
 @[to_additive]
 theorem image_mul_const_Iio : (fun x => x * a) '' Iio b = Iio (b * a) := by simp
 
-/-! # Images under `x ↦ x⁻¹` -/
+/-!
+### Images under `x ↦ x⁻¹`
+-/
 
 @[to_additive]
 theorem image_inv_Ici : Inv.inv '' Ici a = Iic (a⁻¹) := by simp
@@ -399,7 +412,9 @@ theorem image_inv_Ioc : Inv.inv '' Ioc a b = Ico (b⁻¹) (a⁻¹) := by simp
 @[to_additive]
 theorem image_inv_Ioo : Inv.inv '' Ioo a b = Ioo (b⁻¹) (a⁻¹) := by simp
 
-/-! # Images under `x ↦ a / x` -/
+/-!
+### Images under `x ↦ a / x`
+-/
 
 @[to_additive (attr := simp)]
 theorem image_const_div_Ici : (fun x => a / x) '' Ici b = Iic (a / b) := by
@@ -441,7 +456,9 @@ theorem image_const_div_Ioo : (fun x => a / x) '' Ioo b c = Ioo (a / c) (a / b) 
   have := image_comp (fun x => a * x) fun x => x⁻¹; dsimp [Function.comp_def] at this
   simp [div_eq_mul_inv, this, mul_comm]
 
-/-! # Images under `x ↦ x / a` -/
+/-!
+### Images under `x ↦ x / a`
+-/
 
 @[to_additive (attr := simp)]
 theorem image_div_const_Ici : (fun x => x / a) '' Ici b = Ici (b / a) := by simp [div_eq_mul_inv]
@@ -471,7 +488,9 @@ theorem image_div_const_Ioc : (fun x => x / a) '' Ioc b c = Ioc (b / a) (c / a) 
 theorem image_div_const_Ioo : (fun x => x / a) '' Ioo b c = Ioo (b / a) (c / a) := by
   simp [div_eq_mul_inv]
 
-/-! # Bijections -/
+/-!
+### Bijections
+-/
 
 @[to_additive]
 theorem Iic_mul_bij : BijOn (· * a) (Iic b) (Iic (b * a)) :=
@@ -676,7 +695,7 @@ theorem inv_Ioi₀ (ha : 0 < a) : (Ioi a)⁻¹ = Ioo 0 a⁻¹ := by
 end GroupWithZero
 
 /-!
-# Commutative group with zero
+### Commutative group with zero
 
 The only reason why we need `G₀` to be commutative in this section
 is that we write `a / c`, not `c⁻¹ * a`.
@@ -723,7 +742,9 @@ theorem preimage_const_mul_Ico₀ (a b : G₀) (h : 0 < c) :
 
 end CommGroupWithZero
 
-/-! # Images under `x ↦ a * x + b` in a semifield -/
+/-!
+### Images under `x ↦ a * x + b` in a semifield
+-/
 
 section OrderedSemifield
 
@@ -762,7 +783,9 @@ theorem image_affine_Ioo (h : 0 < a) (b c d : K) :
 
 end OrderedSemifield
 
-/-! # Multiplication and inverse in a field -/
+/-!
+### Multiplication and inverse in a field
+-/
 
 section LinearOrderedField
 

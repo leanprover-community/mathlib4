@@ -12,7 +12,9 @@ public import Mathlib.Data.Set.Pairwise.Lattice
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # The powerset of a finset -/
+/-!
+# The powerset of a finset
+-/
 
 @[expose] public section
 
@@ -22,7 +24,7 @@ open Function Multiset
 
 variable {α : Type*} {s t : Finset α}
 
-/-! # powerset -/
+/-! ## powerset -/
 
 section Powerset
 

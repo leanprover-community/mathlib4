@@ -22,7 +22,7 @@ involving it. The type `Ineq` is one of the fundamental objects manipulated by t
 
 namespace Mathlib
 
-/-! # Inequalities -/
+/-! ## Inequalities -/
 
 /-- The three-element type `Ineq` is used to represent the strength of a comparison between
 terms. -/

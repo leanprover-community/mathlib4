@@ -273,7 +273,7 @@ theorem pi_comap {β : ι → Type*} {f : ∀ i, α i → β i} {l : ∀ i, Filt
 
 end Pi
 
-/-! # `n`-ary coproducts of filters -/
+/-! ## `n`-ary coproducts of filters -/
 
 section CoprodCat
 

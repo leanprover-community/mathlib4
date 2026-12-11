@@ -1072,7 +1072,9 @@ lemma hom_coe_pow {F : Type*} [Monoid F] (c : F → M → M) (h1 : c 1 = id)
     rfl
   | n + 1 => by rw [pow_succ, iterate_succ, hmul, hom_coe_pow c h1 hmul f n]
 
-/-! # Instances for `grind`. -/
+/-!
+## Instances for `grind`.
+-/
 
 open Lean
 

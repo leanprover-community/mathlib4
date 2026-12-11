@@ -25,7 +25,7 @@ universe u
 open CategoryTheory Opposite
 
 /-!
-# `(ULift ℤ →+ G) ≃ G`
+## `(ULift ℤ →+ G) ≃ G`
 
 These universe-monomorphic variants of `zmultiplesHom`/`zpowersHom` are put here since they
 shouldn't be useful outside of category theory.

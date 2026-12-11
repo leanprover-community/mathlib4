@@ -398,7 +398,7 @@ theorem Monotone.map_csInf {β : Type*} [ConditionallyCompleteLattice β] {f : �
 end ConditionallyCompleteLinearOrder
 
 /-!
-# Lemmas about a conditionally complete linear order with bottom element
+## Lemmas about a conditionally complete linear order with bottom element
 
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
@@ -562,7 +562,7 @@ theorem AntitoneOn.sInf_image_Icc [Preorder α] [PartialOrder β] [OrderInfSet �
   exact h'.dual_left.sInf_image_Icc (α := αᵒᵈ) hab
 
 /-!
-# Supremum/infimum of `Set.image2`
+### Supremum/infimum of `Set.image2`
 
 A collection of lemmas showing what happens to the suprema/infima of `s` and `t` when mapped under
 a binary function whose partial evaluations are lower/upper adjoints of Galois connections.

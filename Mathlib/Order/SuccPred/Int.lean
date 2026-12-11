@@ -52,7 +52,7 @@ instance : IsPredArchimedean ℤ :=
   ⟨fun {a b} h =>
     ⟨(b - a).toNat, by rw [pred_iterate, toNat_sub_of_le h, sub_sub_cancel]⟩⟩
 
-/-! # Covering relation -/
+/-! ## Covering relation -/
 
 @[simp, norm_cast]
 theorem natCast_covBy {a b : ℕ} : (a : ℤ) ⋖ b ↔ a ⋖ b := by

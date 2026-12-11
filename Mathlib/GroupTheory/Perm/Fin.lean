@@ -13,7 +13,9 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Permutations of `Fin n` -/
+/-!
+# Permutations of `Fin n`
+-/
 
 @[expose] public section
 
@@ -83,8 +85,7 @@ theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fi
 
 section CycleRange
 
-/-!
-# `cycleRange` section
+/-! ## `cycleRange` section
 
 Define the permutations `Fin.cycleRange i`, the cycle `(0 1 2 ... i)`.
 -/
@@ -332,8 +333,7 @@ end CycleRange
 
 section cycleIcc
 
-/-!
-# The permutation `cycleIcc`
+/-! ### The permutation `cycleIcc`
 
 In this section, we define the permutation `cycleIcc i j`, which is the cycle `(i i+1 .... j)`
 leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged when `i ≤ j` and returning the dummy value `id`

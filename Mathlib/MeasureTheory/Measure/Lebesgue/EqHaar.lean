@@ -109,7 +109,9 @@ namespace MeasureTheory
 
 open Measure TopologicalSpace.PositiveCompacts Module
 
-/-! # The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`. -/
+/-!
+## The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`.
+-/
 
 /-- The Haar measure equals the Lebesgue measure on `ℝ`. -/
 theorem addHaarMeasure_eq_volume : addHaarMeasure Icc01 = volume := by
@@ -128,7 +130,9 @@ theorem isAddHaarMeasure_volume_pi (ι : Type*) [Fintype ι] :
 
 namespace Measure
 
-/-! # Strict subspaces have zero measure -/
+/-!
+### Strict subspaces have zero measure
+-/
 
 open scoped Function -- required for scoped `on` notation
 
@@ -207,7 +211,7 @@ theorem addHaar_affineSubspace {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     image_add_right, neg_neg, measure_preimage_add_right] using addHaar_submodule μ s.direction hs
 
 /-!
-# Applying a linear map rescales Haar measure by the determinant
+### Applying a linear map rescales Haar measure by the determinant
 
 We first prove this on `ι → ℝ`, using that this is already known for the product Lebesgue
 measure (thanks to matrices computations). Then, we extend this to any finite-dimensional real
@@ -328,7 +332,9 @@ theorem ContinuousLinearMap.quasiMeasurePreserving (f : E →L[ℝ] E) (hf : f.d
     QuasiMeasurePreserving f μ μ :=
   LinearMap.quasiMeasurePreserving μ (f : E →ₗ[ℝ] E) hf
 
-/-! # Basic properties of Haar measures on real vector spaces -/
+/-!
+### Basic properties of Haar measures on real vector spaces
+-/
 
 theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
     Measure.map (r • ·) μ = ENNReal.ofReal (abs (r ^ finrank ℝ E)⁻¹) • μ := by
@@ -413,7 +419,7 @@ theorem addHaar_image_homothety (x : E) (r : ℝ) (s : Set E) :
 /-! We don't need to state `map_addHaar_neg` here, because it has already been proved for
 general Haar measures on general commutative groups. -/
 
-/-! # Measure of balls -/
+/-! ### Measure of balls -/
 
 theorem addHaar_ball_center {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [IsAddHaarMeasure μ] (x : E) (r : ℝ) : μ (ball x r) = μ (ball (0 : E) r) := by
@@ -557,7 +563,9 @@ instance (priority := 100) isUnifLocDoublingMeasureOfIsAddHaarMeasure :
 
 section
 
-/-! # The Lebesgue measure associated to an alternating map -/
+/-!
+### The Lebesgue measure associated to an alternating map
+-/
 
 variable {ι G : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup G] [NormedSpace ℝ G]
   [MeasurableSpace G] [BorelSpace G]
@@ -596,7 +604,7 @@ instance (ω : G [⋀^Fin n]→ₗ[ℝ] ℝ) : IsLocallyFiniteMeasure ω.measure
 end
 
 /-!
-# Density points
+### Density points
 
 Besicovitch covering theorem ensures that, for any locally finite measure on a finite-dimensional
 real vector space, almost every point of a set `s` is a density point, i.e.,

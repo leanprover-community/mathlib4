@@ -438,7 +438,7 @@ instance (priority := 100) SeminormedCommGroup.to_isUniformGroup : IsUniformGrou
 instance (priority := 100) SeminormedCommGroup.toIsTopologicalGroup : IsTopologicalGroup E :=
   inferInstance
 
-/-! # SeparationQuotient -/
+/-! ## SeparationQuotient -/
 
 namespace SeparationQuotient
 

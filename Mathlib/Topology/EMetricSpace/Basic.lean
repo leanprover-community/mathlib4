@@ -284,7 +284,9 @@ theorem countable_closure_of_compact {s : Set γ} (hs : IsCompact s) :
 
 end EMetric
 
-/-! # Separation quotient -/
+/-!
+## Separation quotient
+-/
 
 instance [PseudoEMetricSpace X] : EDist (SeparationQuotient X) where
   edist := SeparationQuotient.lift₂ edist fun _ _ _ _ hx hy =>

@@ -26,7 +26,7 @@ universe u v w
 
 variable {α γ : Type u} {β : Type v}
 
-/-! # Cofinality of orders -/
+/-! ## Cofinality of orders -/
 
 namespace Order
 section Preorder

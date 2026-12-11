@@ -183,7 +183,7 @@ theorem AddMonoid.End.intCast_apply [AddCommGroup M] (z : ℤ) (m : M) :
 end End
 
 /-!
-# Morphisms of morphisms
+## Morphisms of morphisms
 
 The structures above permit morphisms that themselves produce morphisms, provided the codomain
 is commutative.

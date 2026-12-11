@@ -13,8 +13,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# `L^2` space
+/-! # `L^2` space
 
 If `E` is an inner product space over `𝕜` (`ℝ` or `ℂ`), then `Lp E 2 μ`
 (defined in `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`)

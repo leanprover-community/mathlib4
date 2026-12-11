@@ -101,7 +101,7 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   exact Ideal.mul_mem_left _ _ hx
 
 /-!
-# Units of products
+## Units of products
 
 This section contains the instances that the units in a product of two or finitely many topological
 monoids with open units are open.

@@ -24,7 +24,7 @@ variable {ι : Type*} {α : ι → Type*} [LinearOrder ι] [∀ i, CompleteLinea
 
 namespace Pi
 
-/-! # Lexicographic ordering -/
+/-! ## Lexicographic ordering -/
 
 namespace Lex
 
@@ -103,7 +103,7 @@ noncomputable instance : CompleteLinearOrder (Πₗ i, α i) where
 
 end Lex
 
-/-! # Colexicographic ordering -/
+/-! ### Colexicographic ordering -/
 
 namespace Colex
 variable [WellFoundedGT ι]

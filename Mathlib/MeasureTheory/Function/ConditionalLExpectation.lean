@@ -12,8 +12,7 @@ import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# Conditional Lebesgue expectation
+/-! # Conditional Lebesgue expectation
 
 We define the conditional expectation of a `ℝ≥0∞`-valued function using the Lebesgue integral.
 Given a measure `P : Measure[mΩ₀] Ω` and a sub-σ-algebra `mΩ` of `mΩ₀` (meaning `hm : mΩ ≤ mΩ₀`)
