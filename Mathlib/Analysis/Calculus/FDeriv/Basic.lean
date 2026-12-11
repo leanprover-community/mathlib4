@@ -13,6 +13,10 @@ public import Mathlib.Analysis.Normed.Operator.Asymptotics
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.Calculus.TangentCone.DimOne
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # The Fréchet derivative: basic properties
 
@@ -43,6 +47,7 @@ relatively straightforward properties of the derivative.
 
 Deeper properties are defined in other files in the folder `Analysis/Calculus/FDeriv/`, which
 contain the usual formulas (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * bounded linear maps (`Linear.lean`)
 * bounded bilinear maps (`Bilinear.lean`)
@@ -84,7 +89,7 @@ The simplifier is not set up to compute the Fréchet derivative of maps (as thes
 complicated multidimensional linear maps), but it will compute one-dimensional derivatives,
 see `Deriv.lean`.
 
-## Implementation details
+## Implementation notes
 
 For a discussion of the definitions and their rationale, see the file docstring of
 `Mathlib.Analysis.Calculus.FDeriv.Defs`.
@@ -702,9 +707,6 @@ theorem differentiableAt_id : DifferentiableAt 𝕜 id x :=
 theorem differentiableWithinAt_id : DifferentiableWithinAt 𝕜 id s x :=
   differentiableAt_id.differentiableWithinAt
 
-@[deprecated (since := "2026-05-17")]
-alias differentiableWithinAt_id' := differentiableWithinAt_fun_id
-
 @[to_fun (attr := simp, fun_prop) differentiable_fun_id]
 theorem differentiable_id : Differentiable 𝕜 (id : E → E) := fun _ => differentiableAt_id
 
@@ -716,15 +718,11 @@ theorem differentiableOn_id : DifferentiableOn 𝕜 id s :=
 theorem fderiv_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E] : fderiv 𝕜 id x = .id 𝕜 E :=
   HasFDerivAt.fderiv (hasFDerivAt_id x)
 
-@[deprecated (since := "2026-05-17")] alias fderiv_id' := fderiv_fun_id
-
 @[to_fun fderivWithin_fun_id]
 theorem fderivWithin_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E]
     (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 id s x = .id 𝕜 E := by
   rw [DifferentiableAt.fderivWithin differentiableAt_id hxs]
   exact fderiv_id
-
-@[deprecated (since := "2026-05-17")] alias fderivWithin_id' := fderivWithin_fun_id
 
 end id
 

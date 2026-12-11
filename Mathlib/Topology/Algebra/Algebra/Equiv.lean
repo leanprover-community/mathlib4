@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of topological algebras
 
@@ -35,7 +38,6 @@ are also topological spaces.
 @[expose] public section
 
 open scoped Topology
-
 
 /--
 `ContinuousAlgEquiv R A B`, with notation `A ≃A[R] B`, is the type of bijections
@@ -94,7 +96,7 @@ instance equivLike : EquivLike (A ≃A[R] B) A B where
 instance continuousAlgEquivClass : ContinuousAlgEquivClass (A ≃A[R] B) R A B where
   map_add f := f.map_add'
   map_mul f := f.map_mul'
-  commutes f := f.commutes'
+  map_smulₛₗ f := f.map_smul'
   map_continuous := continuous_toFun
   inv_continuous := continuous_invFun
 
@@ -135,7 +137,6 @@ instance : Coe (A ≃A[R] B) (A ≃L[R] B) := ⟨toContinuousLinearEquiv⟩
 
 @[simp] theorem coe_coeCLE (e : A ≃A[R] B) : ⇑(e : A ≃L[R] B) = e := rfl
 
-@[simp]
 theorem toContinuousLinearEquiv_apply (e : A ≃A[R] B) (a : A) :
     e.toContinuousLinearEquiv a = e a := rfl
 
@@ -211,7 +212,6 @@ theorem coeCLE_refl : (refl R A).toContinuousLinearEquiv = ContinuousLinearEquiv
 @[simp]
 theorem coe_refl' : ⇑(refl R A) = id := rfl
 
-@[simp]
 theorem refl_toContinuousLinearEquiv :
     (refl R A).toContinuousLinearEquiv = .refl R A := rfl
 
@@ -349,10 +349,12 @@ theorem _root_.AlgEquiv.isUniformEmbedding {E₁ E₂ : Type*} [UniformSpace E�
 
 theorem surjective (e : A ≃A[R] B) : Function.Surjective e := e.toAlgEquiv.surjective
 
-/-- `Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
+/--
+`Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 def cast {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)]
     [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j) :
     A i ≃A[R] A j where

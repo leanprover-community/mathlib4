@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Determinant
 
 import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials with degree strictly less than `n`
 
@@ -20,15 +23,12 @@ This file contains the properties of the submodule of polynomials of degree less
 
 * `degreeLT.basis R n`: a basis for `R[X]_n` the submodule of polynomials with degree `< n`,
   given by the monomials `X^i` for `i < n`.
-
 * `degreeLT.basisProd R m n`: a basis for `R[X]_m × R[X]_n`, which is the sum of two instances of
   the basis given above.
-
 * `degreeLT.addLinearEquiv R m n`: an isomorphism between `R[X]_(m + n)` and `R[X]_m × R[X]_n`,
   given by the fact that the bases are both indexed by `Fin (m + n)`. This is used for the Sylvester
   matrix, which is the matrix representing the Sylvester map between these two spaces, in a future
   file.
-
 * `taylorLinear r n`: The linear automorphism induced by `taylor r` on `R[X]_n` which sends `X` to
   `X + r` and preserves degrees.
 -/
@@ -183,7 +183,7 @@ noncomputable def taylorLinearEquiv (r : R) (n : ℕ) : R[X]_n ≃ₗ[R] R[X]_n 
     change (taylor r (degreeLT.basis R n i)).coeff _ = 1
     rw [degreeLT.basis_val, coeff_taylor_natDegree, leadingCoeff_X_pow]
   · intro i j hji
-    rw [LinearMap.toMatrix_apply, LinearEquiv.coe_coe, degreeLT.basis_repr]
+    rw [LinearMap.toMatrix_apply, LinearEquiv.coe_toLinearMap, degreeLT.basis_repr]
     change (taylor r (degreeLT.basis R n j)).coeff i = 0
     rw [degreeLT.basis_val, coeff_eq_zero_of_degree_lt (by simpa [-taylor_X_pow, -taylor_pow])]
 

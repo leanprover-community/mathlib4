@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Order.Interval.Set.OrdConnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-### Order instances on quotients
+# Order instances on quotients
 
 We define a `Preorder` instance on a general `Quotient`, as the transitive closure of the
 `x ≤ y ∨ x ≈ y` relation. This is the quotient object in the category of preorders.

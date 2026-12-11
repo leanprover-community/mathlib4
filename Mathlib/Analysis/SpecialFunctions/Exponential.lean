@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Normed.Algebra.Exponential
-public import Mathlib.Topology.MetricSpace.CauSeqFilter
+
+import Mathlib.Topology.MetricSpace.CauSeqFilter
 
 /-!
 # Calculus results on exponential in a Banach algebra
@@ -23,14 +24,14 @@ We prove most results for an arbitrary field `𝕂`, and then specialize to `�
 
 ### General case
 
-- `hasStrictFDerivAt_exp_zero_of_radius_pos` : `NormedSpace.exp` has strict Fréchet derivative
+* `hasStrictFDerivAt_exp_zero_of_radius_pos` : `NormedSpace.exp` has strict Fréchet derivative
   `1 : 𝔸 →L[𝕂] 𝔸` at zero, as long as it converges on a neighborhood of zero
   (see also `hasStrictDerivAt_exp_zero_of_radius_pos` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_of_lt_radius` : if `𝕂` has characteristic zero and `𝔸` is commutative,
+* `hasStrictFDerivAt_exp_of_lt_radius` : if `𝕂` has characteristic zero and `𝔸` is commutative,
   then given a point `x` in the disk of convergence, `NormedSpace.exp` has strict Fréchet
   derivative `NormedSpace.exp x • 1 : 𝔸 →L[𝕂] 𝔸` at x
   (see also `hasStrictDerivAt_exp_of_lt_radius` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_smul_const_of_mem_ball`: even when `𝔸` is non-commutative,
+* `hasStrictFDerivAt_exp_smul_const_of_mem_ball`: even when `𝔸` is non-commutative,
   if we have an intermediate algebra `𝕊` which is commutative, the function
   `(u : 𝕊) ↦ NormedSpace.exp (u • x)`, still has strict Fréchet derivative
   `NormedSpace.exp (t • x) • (1 : 𝕊 →L[𝕂] 𝕊).smulRight x` at `t` if
@@ -38,24 +39,23 @@ We prove most results for an arbitrary field `𝕂`, and then specialize to `�
 
 ### `𝕂 = ℝ` or `𝕂 = ℂ`
 
-- `hasStrictFDerivAt_exp_zero` : `NormedSpace.exp` has strict Fréchet derivative `1 : 𝔸 →L[𝕂] 𝔸`
+* `hasStrictFDerivAt_exp_zero` : `NormedSpace.exp` has strict Fréchet derivative `1 : 𝔸 →L[𝕂] 𝔸`
   at zero (see also `hasStrictDerivAt_exp_zero` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp` : if `𝔸` is commutative, then given any point `x`, `NormedSpace.exp`
+* `hasStrictFDerivAt_exp` : if `𝔸` is commutative, then given any point `x`, `NormedSpace.exp`
   has strict Fréchet derivative `NormedSpace.exp x • 1 : 𝔸 →L[𝕂] 𝔸` at x
   (see also `hasStrictDerivAt_exp` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_smul_const`: even when `𝔸` is non-commutative, if we have
+* `hasStrictFDerivAt_exp_smul_const`: even when `𝔸` is non-commutative, if we have
   an intermediate algebra `𝕊` which is commutative, the function
   `(u : 𝕊) ↦ NormedSpace.exp (u • x)` still has strict Fréchet derivative
   `NormedSpace.exp (t • x) • (1 : 𝔸 →L[𝕂] 𝔸).smulRight x` at `t`.
 
 ### Compatibility with `Real.exp` and `Complex.exp`
 
-- `Complex.exp_eq_exp_ℂ` : `Complex.exp = NormedSpace.exp ℂ ℂ`
-- `Real.exp_eq_exp_ℝ` : `Real.exp = NormedSpace.exp ℝ ℝ`
+* `Complex.exp_eq_exp_ℂ` : `Complex.exp = NormedSpace.exp ℂ ℂ`
+* `Real.exp_eq_exp_ℝ` : `Real.exp = NormedSpace.exp ℝ ℝ`
 -/
 
 public section
-
 
 open Filter RCLike ContinuousMultilinearMap NormedField NormedSpace Asymptotics
 
@@ -233,7 +233,6 @@ but this is harder to prove, and typically is shown by going via these results f
 
 TODO: prove this result too!
 -/
-
 
 section exp_smul
 

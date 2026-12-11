@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.QuasiFinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weakly Quasi-finite primes
 
@@ -19,7 +22,7 @@ equivalent to `Algebra.QuasiFiniteAt` under all relevant scenarios.
 This class should only be used in stating (and proving) Zariski's main theorem and should not be
 used elsewhere, and all public API shall have a `Algebra.QuasiFiniteAt` version.
 
-## Implementation details
+## Implementation notes
 
 The definition of `Algebra.QuasiFiniteAt R q` as is says that the whole `S_q` is quasi-finite,
 which requires not only `q` to be quasi-finite, but also all primes below it (i.e. all generic
@@ -38,13 +41,15 @@ variable {R S T : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable (p : Ideal R) (q : Ideal S) [q.IsPrime]
 
 variable (R) in
-/-- (Implementation) An a priori weaker notion of being quasi-finite at a prime,
+/--
+(Implementation) An a priori weaker notion of being quasi-finite at a prime,
 which turns out to be equivalent to `Algebra.QuasiFiniteAt` (for finite type algebras)
 due to Zariski's main theorem.
 
 This class should not be used outside of this context,
 and `Algebra.QuasiFiniteAt` should be used instead.
-See `Algebra.QuasiFiniteAt.of_weaklyQuasiFiniteAt`. -/
+See `Algebra.QuasiFiniteAt.of_weaklyQuasiFiniteAt`.
+-/
 abbrev Algebra.WeaklyQuasiFiniteAt :=
   Algebra.QuasiFiniteAt R (q.map (Ideal.Quotient.mk ((q.under R).map (algebraMap R S))))
 
@@ -137,7 +142,7 @@ lemma finite_localization {K : Type*} [Field K] [Algebra K S] [WeaklyQuasiFinite
   have H : Algebra.WeaklyQuasiFiniteAt K q := ‹_›
   rw [Algebra.weaklyQuasiFiniteAt_iff, ← Ideal.over_def q ⊥, Ideal.map_bot] at H
   have : QuasiFinite K (Localization.AtPrime q) := .of_surjective_algHom
-    (AlgEquiv.quotientBot K _).toAlgHom (AlgEquiv.quotientBot K _).surjective
+    (AlgEquiv.quotientBot K (Localization.AtPrime q)).toAlgHom (AlgEquiv.quotientBot K _).surjective
   exact .of_quasiFinite
 
 @[deprecated (since := "2026-10-08")] alias finite_locoalization := finite_localization
@@ -178,12 +183,12 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have hφ₂ : RingHom.ker φ.toRingHom = (q.under A).map (algebraMap _ _) := by
     refine (Algebra.TensorProduct.map_ker _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective).trans ?_
-    rw [← RingHom.ker_coe_toRingHom, ← RingHom.ker_coe_toRingHom (F := AlgHom _ _ _),
-      ← Ideal.map_coe, ← Ideal.map_coe (F := AlgHom _ _ _)]
+    rw [show TensorProduct.includeRightRingHom =
+        RingHomClass.toRingHom TensorProduct.includeRight by ext; simp]
     simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, AlgHom.toRingHom_eq_coe, Ideal.comap_comap,
       AlgHom.comp_algebraMap_of_tower, Ideal.map_map]
     refine sup_eq_left.mpr ?_
-    simp only [← TensorProduct.includeLeft.comp_algebraMap, ← Ideal.map_map, ← Ideal.comap_comap]
+    simp_rw [← TensorProduct.includeLeft.comp_algebraMap, ← Ideal.map_map, ← Ideal.comap_comap]
     exact Ideal.map_mono Ideal.map_comap_le
   have hφ₃ : φ.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom =
       Algebra.TensorProduct.includeRight.toRingHom.comp (Ideal.Quotient.mk _) := rfl
@@ -201,8 +206,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
     (Ideal.quotientKerAlgEquivOfSurjective hφ₁)
   refine .of_surjectiveOnStalks (q.map φ.toRingHom) e.symm.toAlgHom
     e.symm.toRingEquiv.surjectiveOnStalks _ ?_
-  erw [Ideal.comap_symm] -- This should be fixed once `Ideal.map` does not take homclasses.
-  rw [← Ideal.map_coe e.toRingEquiv, Ideal.map_map]
+  rw [AlgEquiv.toRingHom_toAlgHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map]
   rfl
 
 open _root_.TensorProduct in
@@ -238,7 +242,7 @@ lemma of_quasiFiniteAt_residueField [p.IsPrime] [q.LiesOver p]
   let φ₁ : p.ResidueField →ₐ[R] Sq ⧸ p.map (algebraMap R Sq) :=
     Ideal.quotientMapₐ _ (IsScalarTower.toAlgHom _ _ _) (by
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal p, Ideal.map_le_iff_le_comap,
-      ← Ideal.comap_coe (F := AlgHom _ _ _), Ideal.comap_comap]
+      Ideal.comap_comap]
     simpa [← IsScalarTower.algebraMap_eq] using Ideal.le_comap_map)
   let φ₂ : p.Fiber S →ₐ[R] Sq ⧸ p.map (algebraMap R Sq) :=
     Algebra.TensorProduct.lift φ₁ (IsScalarTower.toAlgHom _ _ _) fun _ _ ↦ .all _ _

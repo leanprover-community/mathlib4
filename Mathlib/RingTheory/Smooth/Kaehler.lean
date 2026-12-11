@@ -12,24 +12,24 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
 ## Main results
 
-- `retractionKerToTensorEquivSection`:
+* `retractionKerToTensorEquivSection`:
   Given a surjective algebra homomorphism `f : P →ₐ[R] S` with square-zero kernel `I`,
   there is a one-to-one correspondence between `P`-linear retractions of `I →ₗ[P] S ⊗[P] Ω[P/R]`
   and algebra homomorphism sections of `f`.
-- `retractionKerCotangentToTensorEquivSection`:
+* `retractionKerCotangentToTensorEquivSection`:
   Given a surjective algebra homomorphism `f : P →ₐ[R] S` with kernel `I`,
   there is a one-to-one correspondence between `P`-linear retractions of `I/I² →ₗ[P] S ⊗[P] Ω[P/R]`
   and algebra homomorphism sections of `f‾ : P/I² → S`.
 
 ## Future projects
 
-- Show that being smooth is local on stalks.
-- Show that being formally smooth is Zariski-local (very hard).
+* Show that being smooth is local on stalks.
+* Show that being formally smooth is Zariski-local (very hard).
 
 ## References
 
 - https://stacks.math.columbia.edu/tag/00TH
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+- [B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_][iversen]
 -/
 
 @[expose] public section
@@ -55,8 +55,9 @@ and a section `g : S →ₐ[R] P` (as an algebra homomorphism),
 we get an `R`-derivation `P → I` via `x ↦ x - g (f x)`.
 -/
 @[simps]
-def derivationOfSectionOfKerSqZero (f : P →ₐ[R] S) (hf' : (RingHom.ker f) ^ 2 = ⊥) (g : S →ₐ[R] P)
-    (hg : f.comp g = AlgHom.id R S) : Derivation R P (RingHom.ker f) where
+def derivationOfSectionOfKerSqZero (f : P →ₐ[R] S)
+    (hf' : (RingHom.ker (f : P →+* S)) ^ 2 = ⊥) (g : S →ₐ[R] P)
+    (hg : f.comp g = AlgHom.id R S) : Derivation R P (RingHom.ker (f : P →+* S)) where
   toFun x := ⟨x - g (f x), by
     simpa [RingHom.mem_ker, sub_eq_zero] using congr($hg.symm (f x))⟩
   map_add' x y := by simp only [map_add, AddMemClass.mk_add_mk, Subtype.mk.injEq]; ring
@@ -351,7 +352,7 @@ def retractionKerCotangentToTensorEquivSection :
   · ext x
     rw [H]
     apply e₁.injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, LinearMap.coe_restrictScalars,
       Function.comp_apply, LinearEquiv.symm_apply_apply, LinearMap.id_coe, id_eq,
       LinearEquiv.apply_symm_apply]
     congrm $hl (e₁ x)
@@ -359,13 +360,13 @@ def retractionKerCotangentToTensorEquivSection :
     ext x
     simp only [AlgebraTensorModule.curry_apply, Derivation.coe_comp, LinearMap.coe_comp,
       LinearMap.coe_restrictScalars, Derivation.coeFn_coe, Function.comp_apply, curry_apply,
-      LinearEquiv.coe_coe, LinearMap.coe_mk, AddHom.coe_coe,
+      LinearEquiv.coe_toLinearMap, LinearMap.coe_mk, AddHom.coe_coe,
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
   · intro f
     ext x
     simp only [AlgebraTensorModule.curry_apply, Derivation.coe_comp, LinearMap.coe_comp,
       LinearMap.coe_restrictScalars, Derivation.coeFn_coe, Function.comp_apply, curry_apply,
-      LinearMap.coe_mk, AddHom.coe_coe, LinearEquiv.coe_coe,
+      LinearMap.coe_mk, AddHom.coe_coe, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, LinearEquiv.apply_symm_apply]
 
 namespace Algebra.Extension

@@ -8,12 +8,16 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.ZeroCons
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Empty and nonempty finite sets
 
 This file defines the empty finite set ∅ and a predicate for nonempty `Finset`s.
 
 ## Main declarations
+
 * `Finset.Nonempty`: A finset is nonempty if it has elements. This is equivalent to saying `s ≠ ∅`.
 * `Finset.empty`: Denoted by `∅`. The finset associated to any type consisting of no elements.
 
@@ -37,7 +41,6 @@ variable {α : Type*}
 namespace Finset
 
 /-! ### Nonempty -/
-
 
 /-- The property `s.Nonempty` expresses the fact that the finset `s` is not empty. It should be used
 in theorem assumptions instead of `∃ x, x ∈ s` or `s ≠ ∅` as it gives access to a nice API thanks
@@ -82,7 +85,6 @@ theorem Nonempty.to_subtype {s : Finset α} : s.Nonempty → Nonempty s :=
 theorem Nonempty.to_type {s : Finset α} : s.Nonempty → Nonempty α := fun ⟨x, _hx⟩ => ⟨x⟩
 
 /-! ### empty -/
-
 
 section Empty
 
@@ -204,37 +206,18 @@ end Empty
 end Finset
 
 namespace Mathlib.Meta
-open Qq Lean
+open Qq Lean Meta
 
-/-- Attempt to prove that a finset is nonempty using the `finsetNonempty` aesop rule-set.
-
-You can add lemmas to the rule-set by tagging them with either:
-* `aesop safe apply (rule_sets := [finsetNonempty])` if they are always a good idea to follow or
-* `aesop unsafe apply (rule_sets := [finsetNonempty])` if they risk directing the search to a blind
-  alley.
-
-TODO: should some of the lemmas be `aesop safe simp` instead?
--/
+/-- Attempt to prove that a finset is nonempty using `simp`. -/
 meta def proveFinsetNonempty {u : Level} {α : Q(Type u)} (s : Q(Finset $α)) :
     MetaM (Option Q(Finset.Nonempty $s)) := do
-  -- Aesop expects to operate on goals, so we're going to make a new goal.
-  let goal ← Lean.Meta.mkFreshExprMVar q(Finset.Nonempty $s)
-  let mvar := goal.mvarId!
-  -- We want this to be fast, so use only the basic and `Finset.Nonempty`-specific rules.
-  let rulesets ← Aesop.Frontend.getGlobalRuleSets #[`builtin, `finsetNonempty]
-  let options : Aesop.Options' :=
-    { terminal := true -- Fail if the new goal is not closed.
-      generateScript := false
-      useDefaultSimpSet := false -- Avoiding the whole simp set to speed up the tactic.
-      warnOnNonterminal := false -- Don't show a warning on failure, simply return `none`.
-      forwardMaxDepth? := none }
-  let rules ← Aesop.mkLocalRuleSet rulesets options
-  let (remainingGoals, _) ←
-    try Aesop.search (options := options.toOptions) mvar (.some rules)
-    catch _ => return none
-  -- Fail if there are open goals remaining, this serves as an extra check for the
-  -- Aesop configuration option `terminal := true`.
-  if remainingGoals.size > 0 then return none
-  Lean.getExprMVarAssignment? mvar
+  let mut simpTheorems : SimpTheoremsArray := #[← getSimpTheorems]
+  for h in ← getPropHyps do
+    simpTheorems ← simpTheorems.addTheorem (.fvar h) (.fvar h)
+  let ctx ← Simp.mkContext (simpTheorems := simpTheorems)
+  let (r, _) ← simp q(Finset.Nonempty $s) ctx
+  unless r.expr.isTrue do
+    return none
+  return some <| ← mkAppOptM ``of_eq_true #[q(Finset.Nonempty $s), ← r.getProof]
 
 end Mathlib.Meta

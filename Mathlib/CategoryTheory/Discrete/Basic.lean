@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.Data.Set.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete categories
 
@@ -88,10 +91,12 @@ to_dual_for Discrete.Hom.eq := self.eq.symm
 to_dual_for Discrete.Hom.mk := ⟨eq.symm⟩
 to_dual_for Discrete.Hom.casesOn := t.casesOn (mk ·.symm)
 
-/-- The "Discrete" category on a type, whose morphisms are equalities.
+/--
+The "Discrete" category on a type, whose morphisms are equalities.
 
 Because we do not allow morphisms in `Prop` (only in `Type`),
-somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`. -/
+somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`.
+-/
 @[stacks 001A]
 instance discreteCategory (α : Type u₁) : SmallCategory (Discrete α) where
   Hom X Y := Discrete.Hom X.as Y.as
@@ -125,10 +130,12 @@ macro "discrete_cases" : tactic =>
 open Lean Elab Tactic in
 /--
 Use:
+
 ```
 attribute [local aesop safe tactic (rule_sets := [CategoryTheory])]
   CategoryTheory.Discrete.discreteCases
 ```
+
 to locally give `cat_disch` the ability to call `cases` on
 `Discrete` and `(_ : Discrete _) ⟶ (_ : Discrete _)` hypotheses.
 -/
@@ -174,7 +181,6 @@ abbrev eqToIso' {a b : α} (h : a = b) : Discrete.mk a ≅ Discrete.mk b :=
 theorem id_def (X : Discrete α) : Discrete.Hom.mk (Eq.refl X.as) = 𝟙 X :=
   rfl
 
-@[simp]
 theorem id_def' (X : α) : Discrete.Hom.mk (Eq.refl X) = 𝟙 (⟨X⟩ : Discrete α) :=
   rfl
 
@@ -196,7 +202,6 @@ def functor {I : Type u₁} (F : I → C) : Discrete I ⥤ C where
     rcases f with ⟨h⟩
     exact eqToHom (congrArg _ h)
 
-@[simp]
 theorem functor_obj {I : Type u₁} (F : I → C) (i : I) :
     (Discrete.functor F).obj (Discrete.mk i) = F i :=
   rfl
@@ -338,7 +343,7 @@ lemma Discrete.exists {α : Type*} {p : Discrete α → Prop} :
   simp [discreteEquiv]
 
 /-- The equivalence of categories `(J → C) ≌ (Discrete J ⥤ C)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁} C] :
     (J → C) ≌ (Discrete J ⥤ C) where
   functor :=
@@ -355,7 +360,6 @@ def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁
       obtain rfl : f = 𝟙 _ := rfl
       simp))) (by cat_disch)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `piEquivalenceFunctorDiscrete` is compatible with `evaluation`. -/
 @[simps!]
 def piEquivalenceFunctorDiscreteCompEvaluationIso (C : Type*) [Category* C] {J : Type*} (j : J) :

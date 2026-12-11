@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Matrix.Composition
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Block Matrices
 
@@ -169,33 +172,41 @@ theorem fromBlocks_submatrix_sum_swap_sum_swap {l m n o α : Type*} (A : Matrix 
 def IsTwoBlockDiagonal [Zero α] (A : Matrix (n ⊕ o) (l ⊕ m) α) : Prop :=
   toBlocks₁₂ A = 0 ∧ toBlocks₂₁ A = 0
 
-/-- Let `p` pick out certain rows and `q` pick out certain columns of a matrix `M`. Then
-  `toBlock M p q` is the corresponding block matrix. -/
-def toBlock (M : Matrix m n α) (p : m → Prop) (q : n → Prop) : Matrix { a // p a } { a // q a } α :=
+/-- Let `p` pick out certain rows and `q` pick out certain columns of a matrix `M`.
+Then `toBlock M p q` is the corresponding block matrix.
+
+This is a convenience alias for a special case of `Matrix.submatrix`. -/
+abbrev toBlock (M : Matrix m n α) (p : m → Prop) (q : n → Prop) :
+    Matrix { a // p a } { a // q a } α :=
   M.submatrix (↑) (↑)
 
-@[simp]
+theorem toBlock_def (M : Matrix m n α) (p : m → Prop) (q : n → Prop) :
+    toBlock M p q = M.submatrix (↑) (↑) :=
+  rfl
+
 theorem toBlock_apply (M : Matrix m n α) (p : m → Prop) (q : n → Prop) (i : { a // p a })
     (j : { a // q a }) : toBlock M p q i j = M ↑i ↑j :=
   rfl
 
 /-- Let `p` pick out certain rows and columns of a square matrix `M`. Then
   `toSquareBlockProp M p` is the corresponding block matrix. -/
-def toSquareBlockProp (M : Matrix m m α) (p : m → Prop) : Matrix { a // p a } { a // p a } α :=
+@[deprecated toBlock +typeChanged (since := "2026-11-15")]
+abbrev toSquareBlockProp (M : Matrix m m α) (p : m → Prop) : Matrix { a // p a } { a // p a } α :=
   toBlock M _ _
 
+@[deprecated "unfold `submatrix` instead or use `toBlock_apply`" (since := "2026-11-15")]
 theorem toSquareBlockProp_def (M : Matrix m m α) (p : m → Prop) :
     toSquareBlockProp M p = of (fun i j : { a // p a } => M ↑i ↑j) :=
   rfl
 
 /-- Let `b` map rows and columns of a square matrix `M` to blocks. Then
   `toSquareBlock M b k` is the block `k` matrix. -/
-def toSquareBlock (M : Matrix m m α) (b : m → β) (k : β) :
+abbrev toSquareBlock (M : Matrix m m α) (b : m → β) (k : β) :
     Matrix { a // b a = k } { a // b a = k } α :=
-  toSquareBlockProp M _
+  toBlock M _ _
 
 theorem toSquareBlock_def (M : Matrix m m α) (b : m → β) (k : β) :
-    toSquareBlock M b k = of (fun i j : { a // b a = k } => M ↑i ↑j) :=
+    toSquareBlock M b k = toBlock M (b · = k) (b · = k) :=
   rfl
 
 theorem fromBlocks_smul [SMul R α] (x : R) (A : Matrix n l α) (B : Matrix n m α) (C : Matrix o l α)
@@ -327,7 +338,8 @@ section Zero
 
 variable [Zero α] [Zero β]
 
-/-- `Matrix.blockDiagonal M` turns a homogeneously-indexed collection of matrices
+/--
+`Matrix.blockDiagonal M` turns a homogeneously-indexed collection of matrices
 `M : o → Matrix m n α'` into an `m × o`-by-`n × o` block matrix which has the entries of `M` along
 the diagonal and zero elsewhere.
 
@@ -464,9 +476,11 @@ end BlockDiagonal
 
 section BlockDiag
 
-/-- Extract a block from the diagonal of a block diagonal matrix.
+/--
+Extract a block from the diagonal of a block diagonal matrix.
 
-This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal`. -/
+This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal`.
+-/
 def blockDiag (M : Matrix (m × o) (n × o) α) (k : o) : Matrix m n α :=
   of fun i j => M (i, k) (j, k)
 
@@ -569,11 +583,13 @@ section Zero
 
 variable [Zero α] [Zero β]
 
-/-- `Matrix.blockDiagonal' M` turns `M : Π i, Matrix (m i) (n i) α` into a
+/--
+`Matrix.blockDiagonal' M` turns `M : Π i, Matrix (m i) (n i) α` into a
 `Σ i, m i`-by-`Σ i, n i` block matrix which has the entries of `M` along the diagonal
 and zero elsewhere.
 
-This is the dependently-typed version of `Matrix.blockDiagonal`. -/
+This is the dependently-typed version of `Matrix.blockDiagonal`.
+-/
 def blockDiagonal' (M : ∀ i, Matrix (m' i) (n' i) α) : Matrix (Σ i, m' i) (Σ i, n' i) α :=
   of
     (fun ⟨k, i⟩ ⟨k', j⟩ => if h : k = k' then M k i (cast congr(n' $h.symm) j) else 0 :
@@ -722,9 +738,11 @@ end BlockDiagonal'
 
 section BlockDiag'
 
-/-- Extract a block from the diagonal of a block diagonal matrix.
+/--
+Extract a block from the diagonal of a block diagonal matrix.
 
-This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal'`. -/
+This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal'`.
+-/
 def blockDiag' (M : Matrix (Σ i, m' i) (Σ i, n' i) α) (k : o) : Matrix (m' k) (n' k) α :=
   of fun i j => M ⟨k, i⟩ ⟨k, j⟩
 
@@ -829,11 +847,8 @@ variable [CommRing R]
 
 theorem toBlock_mul_eq_mul {m n k : Type*} [Fintype n] (p : m → Prop) (q : k → Prop)
     (A : Matrix m n R) (B : Matrix n k R) :
-    (A * B).toBlock p q = A.toBlock p ⊤ * B.toBlock ⊤ q := by
-  ext i k
-  simp only [toBlock_apply, Matrix.mul_apply]
-  rw [Finset.sum_subtype]
-  simp [Pi.top_apply, Prop.top_eq_true]
+    (A * B).toBlock p q = A.toBlock p ⊤ * B.toBlock ⊤ q :=
+  submatrix_mul _ _ _ _ _ <| (Equiv.Set.univ _).bijective
 
 theorem toBlock_mul_eq_add {m n k : Type*} [Fintype n] (p : m → Prop) (q : n → Prop)
     [DecidablePred q] (r : k → Prop) (A : Matrix m n R) (B : Matrix n k R) : (A * B).toBlock p r =

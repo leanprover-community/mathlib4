@@ -25,19 +25,18 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 * `IsArtinianRing.localization_surjective`: the canonical homomorphism from a commutative Artinian
   ring to any localization of itself is surjective.
-
 * `IsArtinianRing.isNilpotent_jacobson`: the Jacobson radical of a commutative Artinian ring
   is a nilpotent ideal.
 
-## Implementation Details
+## Implementation notes
 
 The predicate `IsArtinianRing` is defined in `Mathlib/RingTheory/Artinian/Ring.lean` instead,
 so that we can apply basic API on Artinian modules to division rings without a heavy import.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
+* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
 
 ## Tags
 

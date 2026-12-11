@@ -8,12 +8,14 @@ module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.LocallyConstant.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The algebra morphism from locally constant functions to continuous functions.
 -/
 
 @[expose] public section
-
 
 namespace LocallyConstant
 
@@ -56,7 +58,7 @@ def toContinuousMapAlgHom (R : Type*) [CommSemiring R] [Semiring Y] [Algebra R Y
   __ := toContinuousMapAddMonoidHom
   commutes' r := by
     ext x
-    simp [Algebra.smul_def]
+    simp
 
 @[simp] lemma toLinearMap_toContinuousMapAlgHom (R : Type*) [CommSemiring R] [Semiring Y]
     [Algebra R Y] [IsTopologicalSemiring Y] :

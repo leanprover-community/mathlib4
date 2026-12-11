@@ -5,11 +5,14 @@ Authors: Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
+import Mathlib.Algebra.Order.Module.PositiveLinearMap
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Positive linear maps in C⋆-algebras
 

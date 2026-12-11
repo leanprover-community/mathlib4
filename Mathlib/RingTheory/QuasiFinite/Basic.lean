@@ -5,16 +5,19 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Module.FinitePresentation
-public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
+import Mathlib.Algebra.Module.FinitePresentation
+import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Finiteness.NilpotentKer
 import Mathlib.RingTheory.Localization.InvSubmonoid
 import Mathlib.RingTheory.Localization.Submodule
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 import Mathlib.RingTheory.TensorProduct.Pi
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Quasi-finite algebras
@@ -22,6 +25,7 @@ import Mathlib.RingTheory.TensorProduct.Pi
 In this file, we define the notion of quasi-finite algebras and prove basic properties about them
 
 ## Main definition and results
+
 - `Algebra.QuasiFinite`: The class of quasi-finite algebras.
   We say that an `R`-algebra `S` is quasi-finite
   if `κ(p) ⊗[R] S` is finite-dimensional over `κ(p)` for all primes `p` of `R`.
@@ -95,10 +99,10 @@ instance (p : Ideal R) (q : Ideal S) [q.LiesOver p] [q.IsPrime] [QuasiFinite R S
   have : p.IsPrime := isPrime_of_liesOver q p
   let Sq := Localization.AtPrime q
   let r := PrimeSpectrum.primesOverOrderIsoFiber R S p (primesOver.mk p q)
-  have : q = r.asIdeal.comap Algebra.TensorProduct.includeRight := by
+  have : q = r.asIdeal.comap (RingHomClass.toRingHom <| Algebra.TensorProduct.includeRight) := by
     rw [← PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply, OrderIso.symm_apply_apply]
   let := Localization.AtPrime.algebraOfLiesOver p
-    (r.asIdeal.comap Algebra.TensorProduct.includeRight)
+    (r.asIdeal.comap <| RingHomClass.toRingHom <| Algebra.TensorProduct.includeRight)
   convert (Fiber.localizationAlgEquivQuotient p r.asIdeal).toRingEquiv.isArtinianRing
 
 lemma finite_comap_preimage [QuasiFinite R S] {s : Set (PrimeSpectrum R)} (hs : s.Finite) :
@@ -124,8 +128,8 @@ instance baseChange [QuasiFinite R S] {A : Type*} [CommRing A] [Algebra R A] :
   let p := P.under R
   let := Localization.AtPrime.algebraOfLiesOver p P
   let e : P.Fiber (A ⊗[R] S) ≃ₐ[P.ResidueField] P.ResidueField ⊗[p.ResidueField] (p.Fiber S) :=
-    (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).trans
-      (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).symm
+    (Algebra.TensorProduct.cancelBaseChange ..).trans
+      (Algebra.TensorProduct.cancelBaseChange ..).symm
   exact .of_surjective e.symm.toLinearMap e.symm.surjective
 
 open IsLocalRing in
@@ -146,7 +150,7 @@ private lemma finite_of_isArtinianRing_of_isLocalRing
   · refine Ideal.mk_ker.trans_le ?_
     rw [Ideal.map_le_iff_le_comap, ← Ring.KrullDimLE.nilradical_eq_maximalIdeal]
     exact fun x hx ↦ IsNilpotent.map hx _
-  · rw [← RingHom.ker_coe_toRingHom, Ideal.Quotient.mkₐ_ker]
+  · rw [AlgHom.toRingHom_eq_coe, Ideal.Quotient.mkₐ_ker]
     exact Ideal.FG.map (IsNoetherian.noetherian _) _
 
 lemma _root_.Module.Finite.of_quasiFinite [IsArtinianRing R] [QuasiFinite R S] :
@@ -183,14 +187,14 @@ lemma trans [QuasiFinite R S] [QuasiFinite S T] : QuasiFinite R T := by
   have : Module.Finite P.ResidueField ((P.Fiber S) ⊗[S] T) :=
     .trans (P.Fiber S) _
   let e : P.Fiber S ≃ₐ[S] S ⊗[R] P.ResidueField :=
-    { __ := Algebra.TensorProduct.comm _ _ _, commutes' _ := rfl }
+    .ofCommutes (Algebra.TensorProduct.comm _ _ _).toRingEquiv fun _ ↦ rfl
   let e' : (P.Fiber S) ⊗[S] T ≃ₐ[R] P.Fiber T :=
     ((Algebra.TensorProduct.congr e .refl).restrictScalars R).trans <|
     ((Algebra.TensorProduct.comm _ _ _).restrictScalars R).trans <|
     ((Algebra.TensorProduct.cancelBaseChange _ _ T _ _).restrictScalars R).trans
     (Algebra.TensorProduct.comm _ _ _)
   let e'' : (P.Fiber S) ⊗[S] T ≃ₐ[P.ResidueField] P.Fiber T :=
-    { __ := e', commutes' _ := by simp [e', e] }
+    .ofCommutes e'.toRingEquiv fun _ ↦ by simp [e', e]
   exact .of_surjective e''.toLinearMap e''.surjective
 
 omit [Algebra S T] in
@@ -393,11 +397,11 @@ set_option backward.isDefEq.respectTransparency false in
 omit [Algebra S T] in
 lemma QuasiFiniteAt.of_surjectiveOnStalks (p : Ideal S) [p.IsPrime] [QuasiFiniteAt R p]
     (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (q : Ideal T) [q.IsPrime]
-    (hq : p = q.comap f.toRingHom) :
+    (hq : p = q.comap (f : S →+* T)) :
     QuasiFiniteAt R q := by
   subst hq
   refine .of_surjective_algHom
-    { Localization.localRingHom _ q f.toRingHom rfl with commutes' := ?_ }
+    { Localization.localRingHom _ q (f : S →+* T) rfl with commutes' := ?_ }
     (hf q ‹_›)
   simp [IsScalarTower.algebraMap_apply R S (Localization.AtPrime (q.comap _)),
     IsScalarTower.algebraMap_apply R T (Localization.AtPrime _)]

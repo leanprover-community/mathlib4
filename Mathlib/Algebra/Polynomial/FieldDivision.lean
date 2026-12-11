@@ -8,12 +8,12 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.RingTheory.EuclideanDomain
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Algebra.Order.Group.Finset
+import Mathlib.Data.Multiset.Fintype
 
 /-!
 # Theory of univariate polynomials
@@ -22,7 +22,6 @@ This file starts looking like the ring theory of $R[X]$
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -197,7 +196,6 @@ theorem isRoot_of_isRoot_of_dvd_derivative_mul [CharZero R] {f g : R[X]} (hf0 : 
     rootMultiplicity_eq_zero hg, add_zero, rootMultiplicity_mul (hr ▸ hdfg0), add_comm,
     Nat.sub_eq_iff_eq_add (Nat.succ_le_iff.2 ((rootMultiplicity_pos hf0).2 haf))] at hr'
   lia
-
 
 instance instNormalizationMonoid [NormalizationMonoid R] : NormalizationMonoid R[X] where
   normUnit p :=
@@ -448,6 +446,17 @@ theorem mul_mod (p₁ p₂ q : R[X]) : (p₁ * p₂) % q = (p₁ % q) * (p₂ % 
   simp_rw [Polynomial.mod_def]
   apply Polynomial.mul_modByMonic
 
+protected theorem add_div (p₁ p₂ q : R[X]) : (p₁ + p₂) / q = p₁ / q + p₂ / q := by
+  simp only [div_def, add_divByMonic, mul_add]
+
+theorem mul_add_mod_of_degree_lt {d q r : R[X]} (h : r.degree < q.degree) :
+    (d * q + r) % q = r := by
+  simp [add_mod, mul_mod, mod_eq_self_iff (ne_zero_of_degree_gt h), h]
+
+theorem mul_add_div_of_degree_lt {d q r : R[X]} (h : r.degree < q.degree) :
+    (d * q + r) / q = d := by
+  simp [Polynomial.add_div, Polynomial.div_eq_zero_iff, ne_zero_of_degree_gt h, h]
+
 lemma eval_mod_eq_self_of_root {p q : R[X]} {x : R} (hx : eval x q = 0) :
     (p % q).eval x = p.eval x :=
   eval₂_modByMonic_eq_self_of_root (by simp [hx])
@@ -621,8 +630,14 @@ theorem prime_of_degree_eq_one (hp1 : degree p = 1) : Prime p := by
       (monic_normalize fun hp0 ↦ absurd hp1 (by simp [hp0]))
   exact (normalize_associated _).prime this
 
+theorem prime_of_natDegree_eq_one (hp1 : natDegree p = 1) : Prime p :=
+  prime_of_degree_eq_one ((degree_eq_iff_natDegree_eq_of_pos one_pos).mpr hp1)
+
 theorem irreducible_of_degree_eq_one (hp1 : degree p = 1) : Irreducible p :=
   (prime_of_degree_eq_one hp1).irreducible
+
+theorem irreducible_of_natDegree_eq_one (hp1 : natDegree p = 1) : Irreducible p :=
+  (prime_of_natDegree_eq_one hp1).irreducible
 
 theorem not_irreducible_C (x : R) : ¬Irreducible (C x) := by
   by_cases H : x = 0
@@ -666,7 +681,8 @@ theorem isCoprime_of_is_root_of_eval_derivative_ne_zero {K : Type*} [Field K] (f
   rw [← modByMonic_eq_zero_iff_dvd (monic_X_sub_C _), modByMonic_X_sub_C_eq_C_eval] at this
   rwa [← C_inj, C_0]
 
-/-- To check a polynomial over a field is irreducible, it suffices to check only for
+/--
+To check a polynomial over a field is irreducible, it suffices to check only for
 divisors that have smaller degree.
 
 See also: `Polynomial.Monic.irreducible_iff_natDegree`.
@@ -679,7 +695,8 @@ theorem irreducible_iff_degree_lt (p : R[X]) (hp0 : p ≠ 0) (hpu : ¬ IsUnit p)
   · contrapose hpu
     exact .of_mul_eq_one _ hpu
 
-/-- To check a polynomial `p` over a field is irreducible, it suffices to check there are no
+/--
+To check a polynomial `p` over a field is irreducible, it suffices to check there are no
 divisors of degree `0 < d ≤ degree p / 2`.
 
 See also: `Polynomial.Monic.irreducible_iff_natDegree'`.
@@ -730,14 +747,20 @@ theorem exists_monic_irreducible_factor (p : R[X]) (hu : ¬IsUnit p) :
   rcases exists_mem_normalizedFactors hp hu with ⟨q, hq⟩
   grind [Polynomial.mem_normalizedFactors_iff]
 
+/-- If every monic irreducible factor of a polynomial `f` has `natDegree` divisible by `n`,
+  then so does `f` itself. -/
+lemma dvd_natDegree_of_monic_of_irreducible (f : R[X]) (n : ℕ)
+    (h : ∀ d, Monic d → Irreducible d → d ∣ f → n ∣ d.natDegree) : n ∣ f.natDegree := by
+  classical
+  by_cases h0 : f = 0
+  · simp [h0]
+  · rw [← sum_natDegree_normalizedFactors]
+    grind [Multiset.dvd_sum, Multiset.mem_map, Polynomial.mem_normalizedFactors_iff]
+
 theorem exists_odd_natDegree_monic_irreducible_factor (p : R[X]) (hp : Odd p.natDegree) :
     ∃ q : R[X], Odd q.natDegree ∧ q.Monic ∧ Irreducible q ∧ q ∣ p := by
-  classical
-  suffices ∃ q ∈ normalizedFactors p, Odd q.natDegree by
-    grind [Polynomial.mem_normalizedFactors_iff, show p ≠ 0 by grind]
-  contrapose! hp
-  rw [← p.sum_natDegree_normalizedFactors, Multiset.sum_map_eq_sum_toEnumFinset]
-  exact Finset.even_sum _ fun _ hq ↦ hp _ (Multiset.mem_of_mem_toEnumFinset hq)
+  have := dvd_natDegree_of_monic_of_irreducible p 2
+  grind
 
 end normalizedFactors
 
@@ -777,6 +800,14 @@ theorem mul_mod_mul_left {p₁ p₂ q : R[X]} : (q * p₁) % (q * p₂) = q * (p
       mod_eq_of_dvd_sub ⟨p₁ / p₂, by rw [← mul_sub, EuclideanDomain.mod_eq_sub_mul_div]; ring⟩
     rw [h1, mod_eq_self_iff (mul_ne_zero hq hp₂), degree_mul, degree_mul]
     exact WithBot.add_lt_add_left (degree_ne_bot.mpr hq) (degree_mod_lt p₁ hp₂)
+
+theorem mod_comp_neg_X (p q : R[X]) : (p % q).comp (-X) = p.comp (-X) % q.comp (-X) := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hdvd : q.comp (-X) ∣ (p % q).comp (-X) - p.comp (-X) := by
+    simp [EuclideanDomain.mod_eq_sub_mul_div]
+  rw [← mod_eq_of_dvd_sub hdvd, eq_comm, mod_eq_self_iff (by simpa)]
+  simpa using degree_mod_lt p hq
 
 end Field
 

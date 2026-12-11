@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.CauSeq.Completion
 public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Data.Rat.Cast.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real numbers from Cauchy sequences
 
@@ -26,7 +29,6 @@ The fact that the real numbers are a (trivial) \*-ring has similarly been deferr
 -/
 
 @[expose] public section
-
 
 assert_not_exists Finset Module Submonoid FloorRing
 
@@ -189,11 +191,13 @@ def ringEquivCauchy : ℝ ≃+* CauSeq.Completion.Cauchy (abs : ℚ → ℚ) :=
     map_add' := cauchy_add
     map_mul' := cauchy_mul }
 
-/-! Extra instances to short-circuit type class resolution.
+/-!
+Extra instances to short-circuit type class resolution.
 
 These short-circuits have an additional property of ensuring that a computable path is found; if
 `Field ℝ` is found first, then decaying it to these typeclasses would result in a `noncomputable`
-version of them. -/
+version of them.
+-/
 
 instance instRing : Ring ℝ := by infer_instance
 
@@ -479,7 +483,8 @@ noncomputable instance decidableLE (a b : ℝ) : Decidable (a ≤ b) := by infer
 
 noncomputable instance decidableEq (a b : ℝ) : Decidable (a = b) := by infer_instance
 
-/-- Show an underlying Cauchy sequence for real numbers.
+/--
+Show an underlying Cauchy sequence for real numbers.
 
 The representative chosen is the one passed in the VM to `Quot.mk`, so two Cauchy sequences
 converging to the same number may be printed differently.
@@ -537,6 +542,15 @@ end Real
 `f (r ^ n) = (f r) ^ n`. -/
 def IsPowMul {R S : Type*} [Pow R ℕ] [Pow S ℕ] (f : R → S) :=
   ∀ (a : R) {n : ℕ}, 1 ≤ n → f (a ^ n) = f a ^ n
+
+protected theorem IsPowMul.comp {R S T : Type*} [Pow R ℕ] [Pow S ℕ] [Pow T ℕ]
+    {f : S → T} {g : R → S} (hf : IsPowMul f) (hg : IsPowMul g) :
+    IsPowMul (f ∘ g) :=
+  fun x ↦ by simp +contextual [hf (g x), hg x]
+
+theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
+    (f : F) : IsPowMul f :=
+  fun a n _ ↦ map_pow f a n
 
 lemma IsPowMul.map_one_eq_zero_or_one {R S : Type*} [Monoid R] [MonoidWithZero S]
     [IsRightCancelMulZero S] {f : R → S} (hf : IsPowMul f) : f 1 = 0 ∨ f 1 = 1 :=

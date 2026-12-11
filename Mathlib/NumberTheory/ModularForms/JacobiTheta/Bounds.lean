@@ -7,6 +7,9 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotic bounds for Jacobi theta functions
 
@@ -62,7 +65,6 @@ private lemma isBigO_one_aux :
     using! tendsto_id.const_mul_atTop pi_pos
 
 end lemmas
-
 
 section nat
 

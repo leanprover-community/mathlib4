@@ -8,20 +8,26 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.Opposites
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Opposite bicategories
 
 We construct the 1-cell opposite of a bicategory `B`, called `Bᵒᵖ`. It is defined as follows
+
 * The objects of `Bᵒᵖ` correspond to objects of `B`.
 * The morphisms `X ⟶ Y` in `Bᵒᵖ` are the morphisms `Y ⟶ X` in `B`.
 * The 2-morphisms `f ⟶ g` in `Bᵒᵖ` are the 2-morphisms `f ⟶ g` in `B`. In other words, the
   directions of the 2-morphisms are preserved.
 
 ## Remarks
+
 There are multiple notions of opposite categories for bicategories.
-- There is 1-cell dual `Bᵒᵖ` as defined above.
-- There is the 2-cell dual, `Cᶜᵒ` where only the 2-morphisms are reversed
-- There is the bi-dual `Cᶜᵒᵒᵖ` where the directions of both the 1-morphisms and the 2-morphisms
+
+* There is 1-cell dual `Bᵒᵖ` as defined above.
+* There is the 2-cell dual, `Cᶜᵒ` where only the 2-morphisms are reversed
+* There is the bi-dual `Cᶜᵒᵒᵖ` where the directions of both the 1-morphisms and the 2-morphisms
   are reversed.
 
 ## TODO
@@ -50,7 +56,6 @@ structure Hom2 {a b : Bᵒᵖ} (f g : a ⟶ b) where
 
 open Hom2
 
-@[simps!]
 instance homCategory (a b : Bᵒᵖ) : Category.{w} (a ⟶ b) where
   Hom f g := Hom2 f g
   id f := op2' (𝟙 f.unop)
@@ -86,11 +91,9 @@ theorem unop2_comp {a b : Bᵒᵖ} {f g h : a ⟶ b} (η : f ⟶ g) (θ : g ⟶ 
 theorem unop2_id {a b : Bᵒᵖ} {f : a ⟶ b} : unop2 (𝟙 f) = 𝟙 f.unop :=
   rfl
 
-@[simp]
 theorem unop2_id_bop {a b : B} {f : a ⟶ b} : unop2 (𝟙 f.op) = 𝟙 f :=
   rfl
 
-@[simp]
 theorem op2_id_unbop {a b : Bᵒᵖ} {f : a ⟶ b} : op2 (𝟙 f.unop) = 𝟙 f :=
   rfl
 
@@ -145,12 +148,13 @@ variable {B : Type u} [Bicategory.{w, v} B]
 /-- The 1-cell dual bicategory `Bᵒᵖ`.
 
 It is defined as follows.
+
 * The objects of `Bᵒᵖ` correspond to objects of `B`.
 * The morphisms `X ⟶ Y` in `Bᵒᵖ` are the morphisms `Y ⟶ X` in `B`.
 * The 2-morphisms `f ⟶ g` in `Bᵒᵖ` are the 2-morphisms `f ⟶ g` in `B`. In other words, the
   directions of the 2-morphisms are preserved.
 -/
-@[simps! homCategory_id_unop2 homCategory_comp_unop2 whiskerLeft_unop2 whiskerRight_unop2
+@[simps! whiskerLeft_unop2 whiskerRight_unop2
   associator_hom_unop2 associator_inv_unop2 leftUnitor_hom_unop2 leftUnitor_inv_unop2
   rightUnitor_hom_unop2 rightUnitor_inv_unop2]
 instance bicategory : Bicategory.{w, v} Bᵒᵖ where

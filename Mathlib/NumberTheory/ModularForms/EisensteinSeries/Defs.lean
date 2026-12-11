@@ -22,7 +22,8 @@ public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 * We show that they define a slash invariant form of level `Γ(N)` and weight `k`.
 
 ## References
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005]
+
+* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005]
 -/
 
 @[expose] public section

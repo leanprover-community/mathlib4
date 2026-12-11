@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
 
 import Mathlib.Data.List.Zip
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on walks
 
@@ -26,6 +29,7 @@ Operations on walks that produce a new walk in the same graph.
 * `SimpleGraph.Walk.dropLast`: Remove the last dart of a walk
 
 ## Tags
+
 walks
 -/
 
@@ -40,12 +44,14 @@ namespace Walk
 universe u
 variable {V : Type u} {G : SimpleGraph V} {u v w : V}
 
-/-- Change the endpoints of a walk using equalities. This is helpful for relaxing
+/--
+Change the endpoints of a walk using equalities. This is helpful for relaxing
 definitional equality constraints and to be able to state otherwise difficult-to-state
 lemmas. While this is a simple wrapper around `Eq.rec`, it gives a canonical way to write it.
 
 The simp-normal form is for the `copy` to be pushed outward. That way calculations can
-occur within the "copy context." -/
+occur within the "copy context."
+-/
 protected def copy {u v u' v'} (p : G.Walk u v) (hu : u = u') (hv : v = v') : G.Walk u' v' :=
   hu ▸ hv ▸ p
 
@@ -101,7 +107,6 @@ def reverse {u v : V} (w : G.Walk u v) : G.Walk v u := w.reverseAux nil
 theorem cons_append {u v w x : V} (h : G.Adj u v) (p : G.Walk v w) (q : G.Walk w x) :
     (cons h p).append q = cons h (p.append q) := rfl
 
-@[simp]
 theorem cons_nil_append {u v w : V} (h : G.Adj u v) (p : G.Walk v w) :
     (cons h nil).append p = cons h p := rfl
 
@@ -276,10 +281,12 @@ def concatRecAux {u v : V} : (p : G.Walk u v) → motive v u p.reverse
   | nil => Hnil
   | cons h p => reverse_cons h p ▸ Hconcat p.reverse h.symm (concatRecAux p)
 
-/-- Recursor on walks by inducting on `SimpleGraph.Walk.concat`.
+/--
+Recursor on walks by inducting on `SimpleGraph.Walk.concat`.
 
 This is inducting from the opposite end of the walk compared
-to `SimpleGraph.Walk.rec`, which inducts on `SimpleGraph.Walk.cons`. -/
+to `SimpleGraph.Walk.rec`, which inducts on `SimpleGraph.Walk.cons`.
+-/
 @[elab_as_elim]
 def concatRec {u v : V} (p : G.Walk u v) : motive u v p :=
   reverse_reverse p ▸ concatRecAux @Hnil @Hconcat p.reverse
@@ -392,9 +399,6 @@ theorem support_subset_support_append_left {V : Type u} {G : SimpleGraph V} {u v
     (p : G.Walk u v) (q : G.Walk v w) : p.support ⊆ (p.append q).support :=
   support_prefix_support_append p q |>.subset
 
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_left := support_subset_support_append_left
-
 theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support <:+ (p.append q).support := by
   simp [support_append_eq_support_dropLast_append]
@@ -403,9 +407,6 @@ theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : 
 theorem support_subset_support_append_right {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support ⊆ (p.append q).support :=
   support_suffix_support_append p q |>.subset
-
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_right := support_subset_support_append_right
 
 theorem coe_support_append {u v w : V} (p : G.Walk u v) (p' : G.Walk v w) :
     ((p.append p').support : Multiset V) = {u} + p.support.tail + p'.support.tail := by
@@ -625,8 +626,6 @@ lemma nil_take_iff (p : G.Walk u v) (n : ℕ) : (p.take n).Nil ↔ p.Nil ∨ n =
 lemma support_take {u v} (p : G.Walk u v) (n : ℕ) :
     (p.take n).support = p.support.take (n + 1) := by
   induction p generalizing n <;> cases n <;> simp [*, take]
-
-@[deprecated (since := "2026-05-20")] alias take_support_eq_support_take_succ := support_take
 
 @[simp]
 lemma take_take (p : G.Walk u v) (n m : ℕ) :

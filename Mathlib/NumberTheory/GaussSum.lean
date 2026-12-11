@@ -5,11 +5,14 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Algebra.CharP.CharAndCard
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
+import Mathlib.Algebra.CharP.CharAndCard
 import Mathlib.NumberTheory.MulChar.Lemmas
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Gauss sums
@@ -22,7 +25,7 @@ character of a finite field and prove some results about them.
 Let `R` be a finite commutative ring and let `R'` be another commutative ring.
 If `χ` is a multiplicative character `R → R'` (type `MulChar R R'`) and `ψ`
 is an additive character `R → R'` (type `AddChar R R'`, which abbreviates
-`(Multiplicative R) →* R'`), then the *Gauss sum* of `χ` and `ψ` is `∑ a, χ a * ψ a`.
+`(Multiplicative R) →* R'`), then the _Gauss sum_ of `χ` and `ψ` is `∑ a, χ a * ψ a`.
 
 ## Main results
 
@@ -50,7 +53,6 @@ additive character, multiplicative character, Gauss sum
 -/
 
 @[expose] public section
-
 
 universe u v
 

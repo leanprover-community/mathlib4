@@ -6,12 +6,16 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Basic.Nontrivial.Basic
-public import Mathlib.Data.Option.Basic
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.TypeTags
 public import Mathlib.Tactic.Lift
+
+import Mathlib.Data.Option.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `WithBot`, `WithTop`
@@ -62,8 +66,12 @@ theorem none_eq_bot : (none : WithBot α) = (⊥ : WithBot α) :=
   rfl
 
 @[to_dual]
-theorem some_eq_coe (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
+theorem optionSome_eq_some (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
   rfl
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_some
+@[deprecated (since := "2026-11-20")]
+protected alias _root_.WithTop.some_eq_coe := _root_.WithTop.optionSome_eq_some
 
 @[to_dual (attr := simp)]
 theorem bot_ne_coe : ⊥ ≠ (a : WithBot α) :=

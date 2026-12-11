@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Category.Cat.AsSmall
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Elements
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Grothendieck construction
 
@@ -32,13 +35,13 @@ where morphisms consist again of `β : b ⟶ b'` and `φ : f ⟶ (G.map (op β))
 
 ## Notable constructions
 
-- `Grothendieck F` is the Grothendieck construction.
-- Elements of `Grothendieck F` whose base is `c : C` can be transported along `f : c ⟶ d` using
+* `Grothendieck F` is the Grothendieck construction.
+* Elements of `Grothendieck F` whose base is `c : C` can be transported along `f : c ⟶ d` using
   `transport`.
-- A natural transformation `α : F ⟶ G` induces `map α : Grothendieck F ⥤ Grothendieck G`.
-- The Grothendieck construction and `map` together form a functor (`functor`) from the functor
+* A natural transformation `α : F ⟶ G` induces `map α : Grothendieck F ⥤ Grothendieck G`.
+* The Grothendieck construction and `map` together form a functor (`functor`) from the functor
   category `E ⥤ Cat` to the over category `Over E`.
-- A functor `G : D ⥤ C` induces `pre F G : Grothendieck (G ⋙ F) ⥤ Grothendieck F`.
+* A functor `G : D ⥤ C` induces `pre F G : Grothendieck (G ⋙ F) ⥤ Grothendieck F`.
 
 ## References
 
@@ -49,7 +52,6 @@ See also `CategoryTheory.Functor.Elements` for the category of elements of a fun
 -/
 
 @[expose] public section
-
 
 universe w u v u₁ v₁ u₂ v₂
 
@@ -64,6 +66,7 @@ variable (F : C ⥤ Cat.{v₂, u₂})
 /--
 The Grothendieck construction (often written as `∫ F` in mathematics) for a functor `F : C ⥤ Cat`
 gives a category whose
+
 * objects `X` consist of `X.base : C` and `X.fiber : F.obj base`
 * morphisms `f : X ⟶ Y` consist of
   `base : X.base ⟶ Y.base` and
@@ -255,7 +258,6 @@ def map (α : F ⟶ G) : Grothendieck F ⥤ Grothendieck G where
     simp only [comp_fiber, map_comp, ← Cat.Hom.comp_map,
       Functor.congr_hom congr($(α.naturality g.base).toFunctor) f.fiber]
     simp
-
 
 theorem map_obj {α : F ⟶ G} (X : Grothendieck F) :
     (Grothendieck.map α).obj X = ⟨X.base, (α.app X.base).toFunctor.obj X.fiber⟩ := rfl

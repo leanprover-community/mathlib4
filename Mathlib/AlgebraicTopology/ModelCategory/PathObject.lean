@@ -32,6 +32,7 @@ The existence of very good path objects in model categories is stated
 in the lemma `PathObject.exists_very_good`.
 
 ## References
+
 * [Daniel G. Quillen, Homotopical algebra][Quillen1967]
 * https://ncatlab.org/nlab/show/path+space+object
 -/
@@ -88,7 +89,7 @@ section
 variable [HasBinaryProduct A A]
 
 /-- The map from `P.P` to the product of two copies of `A`, when `P` is
-a pre-path object for `A`. `P` shall be a *good* path object
+a pre-path object for `A`. `P` shall be a _good_ path object
 when this morphism is a fibration. -/
 noncomputable def p : P.P ⟶ A ⨯ A := prod.lift P.p₀ P.p₁
 
@@ -213,7 +214,6 @@ variable [CategoryWithFibrations C] [CategoryWithCofibrations C]
 instance [HasBinaryProduct A A] [HasInitial C] [IsCofibrant A] [P.IsVeryGood] : IsCofibrant P.P :=
   isCofibrant_of_cofibration P.ι
 
-set_option backward.defeqAttrib.useBackward true in
 instance [(fibrations C).RespectsIso] [HasBinaryProducts C] [P.IsVeryGood] :
     P.symm.IsVeryGood where
   cofibration_ι := by dsimp; infer_instance
