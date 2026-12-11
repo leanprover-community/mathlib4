@@ -270,14 +270,18 @@ lemma length_eq_zero [r.IsIrrefl] : s.length = 0 ↔ (Set.range s).Subsingleton 
 @[simp] theorem isConst_iff [r.IsIrrefl] : Function.IsConst s ↔ s.length = 0 := by
   simp [length_eq_zero]
 
-/-- Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
+/--
+Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
 
-Since a relation series is assumed to be non-empty, this is well defined. -/
+Since a relation series is assumed to be non-empty, this is well defined.
+-/
 def head (x : RelSeries r) : α := x 0
 
-/-- End of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its last element is `aₙ`.
+/--
+End of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its last element is `aₙ`.
 
-Since a relation series is assumed to be non-empty, this is well defined. -/
+Since a relation series is assumed to be non-empty, this is well defined.
+-/
 def last (x : RelSeries r) : α := x <| Fin.last _
 
 lemma apply_zero (p : RelSeries r) : p 0 = p.head := rfl
@@ -935,7 +939,6 @@ lemma longestOf_len_unique [FiniteDimensionalOrder α] (p : LTSeries α)
     (is_longest : ∀ (q : LTSeries α), q.length ≤ p.length) :
     p.length = (LTSeries.longestOf α).length :=
   le_antisymm (longestOf_is_longest _) (is_longest _)
-
 
 lemma strictMono (x : LTSeries α) : StrictMono x :=
   fun _ _ h => x.rel_of_lt h

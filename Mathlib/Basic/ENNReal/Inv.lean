@@ -20,16 +20,16 @@ with integer exponent.
 
 A few order isomorphisms are worthy of mention:
 
-  - `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
+  * `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
 
-  - `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
+  * `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
     `ℝ≥0∞` and the unit interval `Set.Iic (1 : ℝ≥0∞)` given by `x ↦ (x⁻¹ + 1)⁻¹` with inverse
     `x ↦ (x⁻¹ - 1)⁻¹`
 
-  - `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
+  * `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
     interval in `ℝ≥0∞` and an initial interval in `ℝ≥0` given by the identity map.
 
-  - `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
+  * `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
     the extended nonnegative real numbers and the unit interval. This is `orderIsoIicOneBirational`
     composed with the identity order isomorphism between `Iic (1 : ℝ≥0∞)` and `Icc (0 : ℝ) 1`.
 -/
@@ -464,9 +464,10 @@ theorem inv_le_iff_le_mul (h₁ : b = ∞ → a ≠ 0) (h₂ : a = ∞ → b ≠
 
 @[simp 900]
 theorem le_inv_iff_mul_le : a ≤ b⁻¹ ↔ a * b ≤ 1 := by
-  rw [← one_div, ENNReal.le_div_iff_mul_le] <;>
-    · right
-      simp
+  rw [← one_div, ENNReal.le_div_iff_mul_le]
+  all_goals
+    right
+    simp
 
 @[gcongr] protected theorem div_le_div (hab : a ≤ b) (hdc : d ≤ c) : a / c ≤ b / d :=
   div_eq_mul_inv b d ▸ div_eq_mul_inv a c ▸ mul_le_mul' hab (ENNReal.inv_le_inv.mpr hdc)
@@ -764,7 +765,7 @@ theorem zpow_le_of_le {x : ℝ≥0∞} (hx : 1 ≤ x) {a b : ℤ} (h : a ≤ b) 
   · apply absurd h (not_le_of_gt _)
     exact lt_of_lt_of_le (Int.negSucc_lt_zero _) (Int.natCast_nonneg _)
   · simp only [zpow_negSucc, Int.ofNat_eq_natCast, zpow_natCast]
-    refine (ENNReal.inv_le_one.2 ?_).trans ?_ <;> exact one_le_pow_of_one_le' hx _
+    refine (ENNReal.inv_le_one.2 ?_).trans ?_ <;> grw [← hx, one_pow]
   · simp only [zpow_negSucc, ENNReal.inv_le_inv]
     apply pow_right_mono₀ hx
     simpa only [← Int.ofNat_le, neg_le_neg_iff, Int.natCast_add, Int.ofNat_one] using! h
@@ -848,10 +849,12 @@ lemma sSup_mul {a : ℝ≥0∞} : sSup s * a = ⨆ b ∈ s, b * a := by
 lemma iSup_div (f : ι → ℝ≥0∞) (a : ℝ≥0∞) : iSup f / a = ⨆ i, f i / a := iSup_mul ..
 lemma sSup_div (s : Set ℝ≥0∞) (a : ℝ≥0∞) : sSup s / a = ⨆ b ∈ s, b / a := sSup_mul ..
 
-/-- Very general version for distributivity of multiplication over an infimum.
+/--
+Very general version for distributivity of multiplication over an infimum.
 
 See `ENNReal.mul_iInf_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.mul_iInf` for the special case assuming `Nonempty ι`. -/
+`ENNReal.mul_iInf` for the special case assuming `Nonempty ι`.
+-/
 lemma mul_iInf' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = 0 → Nonempty ι) :
     a * ⨅ i, f i = ⨅ i, a * f i := by
   obtain rfl | ha₀ := eq_or_ne a 0
@@ -864,24 +867,30 @@ lemma mul_iInf' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ :
       exact fun i ↦ top_mul fun hi ↦ hf ⟨i, hi⟩
   · exact (mulLeftOrderIso _ <| isUnit_iff.2 ⟨ha₀, ha⟩).map_iInf _
 
-/-- Very general version for distributivity of multiplication over an infimum.
+/--
+Very general version for distributivity of multiplication over an infimum.
 
 See `ENNReal.iInf_mul_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.iInf_mul` for the special case assuming `Nonempty ι`. -/
+`ENNReal.iInf_mul` for the special case assuming `Nonempty ι`.
+-/
 lemma iInf_mul' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = 0 → Nonempty ι) :
     (⨅ i, f i) * a = ⨅ i, f i * a := by simpa only [mul_comm a] using mul_iInf' hinfty h₀
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
 
 See `ENNReal.mul_iInf'` for the general case, and `ENNReal.iInf_mul` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ 0`, and `ENNReal`. -/
+assumes `Nonempty ι` but does not require `a ≠ 0`, and `ENNReal`.
+-/
 lemma mul_iInf_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : a * ⨅ i, f i = ⨅ i, a * f i :=
   mul_iInf' (by simp [ha]) (by simp [ha₀])
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
 
 See `ENNReal.iInf_mul'` for the general case, and `ENNReal.iInf_mul` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ 0`. -/
+assumes `Nonempty ι` but does not require `a ≠ 0`.
+-/
 lemma iInf_mul_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : (⨅ i, f i) * a = ⨅ i, f i * a :=
   iInf_mul' (by simp [ha]) (by simp [ha₀])
 
@@ -895,17 +904,21 @@ case that assumes `a ≠ 0` but does not require `Nonempty ι`. -/
 lemma iInf_mul [Nonempty ι] (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) :
     (⨅ i, f i) * a = ⨅ i, f i * a := iInf_mul' hinfty fun _ ↦ ‹Nonempty ι›
 
-/-- Very general version for distributivity of division over an infimum.
+/--
+Very general version for distributivity of division over an infimum.
 
 See `ENNReal.iInf_div_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.iInf_div` for the special case assuming `Nonempty ι`. -/
+`ENNReal.iInf_div` for the special case assuming `Nonempty ι`.
+-/
 lemma iInf_div' (hinfty : a = 0 → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = ∞ → Nonempty ι) :
     (⨅ i, f i) / a = ⨅ i, f i / a := iInf_mul' (by simpa) (by simpa)
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then division by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then division by `a` maps infimum to infimum.
 
 See `ENNReal.iInf_div'` for the general case, and `ENNReal.iInf_div` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ ∞`. -/
+assumes `Nonempty ι` but does not require `a ≠ ∞`.
+-/
 lemma iInf_div_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : (⨅ i, f i) / a = ⨅ i, f i / a :=
   iInf_div' (by simp [ha₀]) (by simp [ha])
 
@@ -927,7 +940,6 @@ lemma le_iInf_mul {ι : Type*} (u v : ι → ℝ≥0∞) :
 lemma iSup_mul_le {ι : Type*} {u v : ι → ℝ≥0∞} :
     ⨆ i, u i * v i ≤ (⨆ i, u i) * ⨆ i, v i :=
   iSup_le fun i ↦ mul_le_mul' (le_iSup u i) (le_iSup v i)
-
 
 lemma le_iInf_mul_iInf {g : κ → ℝ≥0∞} (hf : ∃ i, f i ≠ ∞) (hg : ∃ j, g j ≠ ∞)
     (ha : ∀ i j, a ≤ f i * g j) : a ≤ (⨅ i, f i) * ⨅ j, g j := by

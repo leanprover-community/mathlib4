@@ -29,17 +29,23 @@ open Order InfHom Set
 
 variable {X : Type*}
 
-/-- A nucleus is an inflationary idempotent `inf`-preserving endomorphism of a semilattice.
+/--
+A nucleus is an inflationary idempotent `inf`-preserving endomorphism of a semilattice.
 
-In a frame, nuclei correspond to sublocales. See `nucleusIsoSublocale`. -/
+In a frame, nuclei correspond to sublocales. See `nucleusIsoSublocale`.
+-/
 structure Nucleus (X : Type*) [SemilatticeInf X] extends InfHom X X where
-  /-- A nucleus is idempotent.
+  /--
+  A nucleus is idempotent.
 
-  Do not use this directly. Instead use `NucleusClass.idempotent`. -/
+  Do not use this directly. Instead use `NucleusClass.idempotent`.
+  -/
   idempotent' (x : X) : toFun (toFun x) ≤ toFun x
-  /-- A nucleus is increasing.
+  /--
+  A nucleus is increasing.
 
-  Do not use this directly. Instead use `NucleusClass.le_apply`. -/
+  Do not use this directly. Instead use `NucleusClass.le_apply`.
+  -/
   le_apply' (x : X) : x ≤ toFun x
 
 /-- `NucleusClass F X` states that F is a type of nuclei. -/
@@ -62,7 +68,7 @@ instance : FunLike (Nucleus X) X X where
 /-- See Note [custom simps projection] -/
 def Simps.apply (n : Nucleus X) : X → X := n
 
-@[simp] lemma toFun_eq_coe (n : Nucleus X) : n.toFun = n := rfl
+lemma toFun_eq_coe (n : Nucleus X) : n.toFun = n := rfl
 @[simp] lemma coe_toInfHom (n : Nucleus X) : ⇑n.toInfHom = n := rfl
 @[simp] lemma coe_mk (f : InfHom X X) (h1 h2) : ⇑(mk f h1 h2) = f := rfl
 
@@ -256,7 +262,7 @@ instance : CompleteLattice (range n) := n.giAux.liftCompleteLattice
 instance : Frame (range n) := .ofMinimalAxioms {
   inf_sSup_le_iSup_inf a s := by
     simp_rw [← Subtype.coe_le_coe, iSup_subtype', iSup, sSup, n.giAux.gc.u_inf]
-    rw [rangeFactorization_coe, ← mem_range.1 a.prop, ← map_inf]
+    rw [subtypeVal_rangeFactorization, ← mem_range.1 a.prop, ← map_inf]
     apply n.monotone
     simp_rw [inf_sSup_eq, sSup_image, iSup_range, iSup_image, iSup_subtype', n.giAux.gc.u_inf,
       le_rfl] }

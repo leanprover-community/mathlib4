@@ -52,7 +52,8 @@ universe u v w
 variable {α : Type u} {β : Type v} {X : Type*}
 variable [PseudoMetricSpace α]
 
-/-- A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
+/--
+A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
 `dist x y = 0 ↔ x = y`, commutativity `dist x y = dist y x`, and the triangle inequality
 `dist x z ≤ dist x y + dist y z`.
 
@@ -223,7 +224,6 @@ instance : MetricSpace PUnit.{u + 1} where
 
 The distance on those type synonyms is inherited without change.
 -/
-
 
 open Additive Multiplicative
 

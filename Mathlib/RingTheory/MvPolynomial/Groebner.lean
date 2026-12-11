@@ -19,8 +19,8 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 (with respect to `m`): we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`.
 
 * `MonomialOrder.div hb f` furnishes
-  - a finitely supported family `g : ι →₀ MvPolynomial σ R`
-  - and a “remainder” `r : MvPolynomial σ R`
+  * a finitely supported family `g : ι →₀ MvPolynomial σ R`
+  * and a “remainder” `r : MvPolynomial σ R`
     such that the three properties hold:
     1. One has `f = ∑ (g i) * (b i) + r`
     2. For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
@@ -30,14 +30,10 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 The proof is done by induction, using two standard constructions
 
 * `MonomialOrder.subLTerm f` deletes the leading term of a polynomial `f`
-
 * `MonomialOrder.reduce hb f` subtracts from `f` the appropriate multiple of `b : MvPolynomial σ R`,
   provided `IsUnit (m.leadingCoeff b)`.
-
 * `MonomialOrder.div_set` is the variant of `MonomialOrder.div` for a set of polynomials.
-
 * `MonomialOrder.div_single` is the variant of `MonomialOrder.div` for a single polynomial.
-
 
 ## References
 
@@ -224,7 +220,7 @@ after a `decreasing_by` block with focus dots.
 See https://github.com/leanprover/lean4/issues/12573
 -/
 
-/-- Division by a *set* of multivariate polynomials
+/-- Division by a _set_ of multivariate polynomials
 whose leading coefficients are invertible with respect to a monomial order -/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :
@@ -249,11 +245,7 @@ theorem div_single {b : MvPolynomial σ R}
   simp only [Set.mem_singleton_iff, forall_eq] at h2
   simp only at h1
   refine ⟨q, r, ?_, h1, h2⟩
-  rw [hgr]
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id_eq, smul_eq_mul, add_left_inj]
-  rw [Finsupp.sum_eq_single ⟨b, by simp⟩ _ (by simp)]
-  simp +contextual
+  simp [Finsupp.linearCombination, Finsupp.sum_eq_single (⟨b, by simp⟩ : ({b} : Set _)), q, hgr]
 
 theorem div_single_of_isWeightedHomogeneous {M : Type*} [AddCommMonoid M] [PartialOrder M]
     [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {w : σ → M} {i n : M}

@@ -44,8 +44,8 @@ derived functors.
 ## References
 
 * https://ncatlab.org/nlab/show/exact+square
-* [René Guitart, *Relations et carrés exacts*][Guitart1980]
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+* [René Guitart, _Relations et carrés exacts_][Guitart1980]
+* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
 -/
 
 @[expose] public section

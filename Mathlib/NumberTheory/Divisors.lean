@@ -26,6 +26,7 @@ for defining Dirichlet convolution.
 ## Main Definitions
 
 Let `n : ℕ`. All of the following definitions are in the `Nat` namespace:
+
 * `divisors n` is the `Finset` of natural numbers that divide `n`.
 * `properDivisors n` is the `Finset` of natural numbers that divide `n`, other than `n`.
 * `divisorsAntidiagonal n` is the `Finset` of pairs `(x,y)` such that `x * y = n`.
@@ -59,17 +60,20 @@ By convention, we set `properDivisors 0 = ∅`. -/
 @[oeis A027751 "starting from the 2nd element"]
 def properDivisors : Finset ℕ := {d ∈ Ico 1 n | d ∣ n}
 
-/-- Pairs of divisors of a natural number as a finset.
+/--
+Pairs of divisors of a natural number as a finset.
 
 `n.divisorsAntidiagonal` is the finset of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`.
 By convention, we set `Nat.divisorsAntidiagonal 0 = ∅`.
 
-O(n). -/
+O(n).
+-/
 def divisorsAntidiagonal : Finset (ℕ × ℕ) :=
   (Icc 1 n).filterMap (fun x ↦ let y := n / x; if x * y = n then some (x, y) else none)
     fun x₁ x₂ (x, y) hx₁ hx₂ ↦ by aesop
 
-/-- Pairs of divisors of a natural number, as a list.
+/--
+Pairs of divisors of a natural number, as a list.
 
 `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`, ordered
 by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
@@ -605,14 +609,16 @@ local notation "negNatCast" =>
 def divisors (z : ℤ) : Finset ℤ :=
   letI s := z.natAbs.divisors
   (s.map natCast).disjUnion (s.map negNatCast) <| by
-    simp +contextual [s, disjoint_left, Eq.comm, forall_comm (β := _ = _)]
+    simp +contextual [s, disjoint_left]
 
-/-- Pairs of divisors of an integer as a finset.
+/--
+Pairs of divisors of an integer as a finset.
 
 `z.divisorsAntidiag` is the finset of pairs `(a, b) : ℤ × ℤ` such that `a * b = z`.
 By convention, we set `Int.divisorsAntidiag 0 = ∅`.
 
-O(|z|). Computed from `Nat.divisorsAntidiagonal`. -/
+O(|z|). Computed from `Nat.divisorsAntidiagonal`.
+-/
 def divisorsAntidiag : (z : ℤ) → Finset (ℤ × ℤ)
   | (n : ℕ) =>
     let s : Finset (ℕ × ℕ) := n.divisorsAntidiagonal
@@ -621,7 +627,7 @@ def divisorsAntidiag : (z : ℤ) → Finset (ℤ × ℤ)
   | negSucc n =>
     let s : Finset (ℕ × ℕ) := (n + 1).divisorsAntidiagonal
     (s.map <| .prodMap natCast negNatCast).disjUnion (s.map <| .prodMap negNatCast natCast) <| by
-      simp +contextual [s, disjoint_left, eq_comm, forall_comm (α := _ * _ = _)]
+      simp [s, disjoint_left]
 
 theorem mem_divisors_iff_natAbs_mem_divisors_natAbs :
     x ∈ z.divisors ↔ x.natAbs ∈ z.natAbs.divisors := calc

@@ -90,9 +90,11 @@ variable [SMulCommClass S R A] [SMulCommClass S A A] [IsScalarTower R A A]
 
 variable (R S)
 
-/-- `Matrix.vecMul` as a bilinear map.
+/--
+`Matrix.vecMul` as a bilinear map.
 
-When `A` is non-commutative, this can be instantiated as `vecMulBilin A Aᵐᵒᵖ` -/
+When `A` is non-commutative, this can be instantiated as `vecMulBilin A Aᵐᵒᵖ`
+-/
 def Matrix.vecMulBilin [Fintype m] : (m → A) →ₗ[R] Matrix m n A →ₗ[S] (n → A) where
   toFun x :=
   { toFun M := x ᵥ* M
@@ -107,9 +109,11 @@ theorem Matrix.vecMulBilin_apply [Fintype m] (v : m → A) (M : Matrix m n A) :
 
 example {A} [Semiring A] [Fintype m] := (vecMulBilin A Aᵐᵒᵖ : _ →ₗ[_] Matrix m n A →ₗ[_] _)
 
-/-- `Matrix.mulVec` as a bilinear map.
+/--
+`Matrix.mulVec` as a bilinear map.
 
-When `A` is non-commutative, this can be instantiated as `mulVecBilin A Aᵐᵒᵖ` -/
+When `A` is non-commutative, this can be instantiated as `mulVecBilin A Aᵐᵒᵖ`
+-/
 def Matrix.mulVecBilin [Fintype n] : Matrix m n A →ₗ[R] (n → A) →ₗ[S] (m → A) where
   toFun M :=
   { toFun x := M *ᵥ x
@@ -124,9 +128,11 @@ theorem Matrix.mulVecBilin_apply [Fintype n] (M : Matrix m n A) (v : n → A) :
 
 example {A} [Semiring A] [Fintype n] := (mulVecBilin A Aᵐᵒᵖ : Matrix m n A →ₗ[_] _ →ₗ[_] _)
 
-/-- `vecMulVec` as a bilinear map.
+/--
+`vecMulVec` as a bilinear map.
 
-When `A` is noncommutative, `R` and `S` can be instantiated as `vecMulVecBilin A Aᵐᵒᵖ`. -/
+When `A` is noncommutative, `R` and `S` can be instantiated as `vecMulVecBilin A Aᵐᵒᵖ`.
+-/
 @[simps]
 def vecMulVecBilin : (m → A) →ₗ[R] (n → A) →ₗ[S] Matrix m n A where
   toFun x :=
@@ -138,9 +144,11 @@ def vecMulVecBilin : (m → A) →ₗ[R] (n → A) →ₗ[S] Matrix m n A where
 
 example {A} [Semiring A] := (vecMulVecBilin A Aᵐᵒᵖ : (m → A) →ₗ[_] (n → A) →ₗ[_] _)
 
-/-- `dotProduct` as a bilinear map.
+/--
+`dotProduct` as a bilinear map.
 
-When `A` is noncommutative, `R` and `S` can be instantiated as `dotProductBilin A Aᵐᵒᵖ`. -/
+When `A` is noncommutative, `R` and `S` can be instantiated as `dotProductBilin A Aᵐᵒᵖ`.
+-/
 @[simps]
 def dotProductBilin [Fintype m] : (m → A) →ₗ[R] (m → A) →ₗ[S] A where
   toFun x :=
@@ -158,13 +166,15 @@ section ToMatrixRight
 variable {R : Type*} [Semiring R]
 variable {l m n : Type*}
 
-/-- `Matrix.vecMul M` is a linear map.
+/--
+`Matrix.vecMul M` is a linear map.
 
-Note this is a special case of `Matrix.vecMulBilin`. -/
+Note this is a special case of `Matrix.vecMulBilin`.
+-/
 abbrev Matrix.vecMulLinear [Fintype m] (M : Matrix m n R) : (m → R) →ₗ[R] n → R :=
   Matrix.vecMulBilin R Rᵐᵒᵖ |>.flip M
 
-@[simp] theorem Matrix.vecMulLinear_apply [Fintype m] (M : Matrix m n R) (x : m → R) :
+theorem Matrix.vecMulLinear_apply [Fintype m] (M : Matrix m n R) (x : m → R) :
     M.vecMulLinear x = x ᵥ* M := rfl
 
 theorem Matrix.coe_vecMulLinear [Fintype m] (M : Matrix m n R) :
@@ -275,21 +285,21 @@ and fail to distinguish between `Rᵐᵒᵖ` and `R`.
 This should eventually be remedied.
 -/
 
-
 section mulVec
 
 variable {R : Type*} [CommSemiring R]
 variable {k l m n : Type*}
 
-/-- `Matrix.mulVec M` as a linear map.
+/--
+`Matrix.mulVec M` as a linear map.
 
-Note this is a special case of `Matrix.mulVecBilin`. -/
+Note this is a special case of `Matrix.mulVecBilin`.
+-/
 abbrev Matrix.mulVecLin [Fintype n] (M : Matrix m n R) : (n → R) →ₗ[R] m → R := mulVecBilin R R M
 
 theorem Matrix.coe_mulVecLin [Fintype n] (M : Matrix m n R) :
     (M.mulVecLin : _ → _) = M.mulVec := rfl
 
-@[simp]
 theorem Matrix.mulVecLin_apply [Fintype n] (M : Matrix m n R) (v : n → R) :
     M.mulVecLin v = M *ᵥ v :=
   rfl
@@ -336,6 +346,18 @@ theorem Matrix.mulVecLin_mul [Fintype m] (M : Matrix l m R) (N : Matrix m n R) :
     Matrix.mulVecLin (M * N) = (Matrix.mulVecLin M).comp (Matrix.mulVecLin N) :=
   LinearMap.ext fun _ ↦ (mulVec_mulVec _ _ _).symm
 
+/-- `Matrix.mulVecLin` bundled as a monoid hom `Matrix n n R →* Module.End R (n → R)`. -/
+@[simps]
+def Matrix.mulVecModuleEnd [DecidableEq n] : Matrix n n R →* Module.End R (n → R) where
+  toFun := mulVecLin
+  map_one' := mulVecLin_one
+  map_mul' := mulVecLin_mul
+
+@[simp]
+theorem Matrix.mulVecLin_pow [DecidableEq n] (M : Matrix n n R) (k : ℕ) :
+    (M ^ k).mulVecLin = M.mulVecLin ^ k :=
+  map_pow mulVecModuleEnd M k
+
 theorem Matrix.ker_mulVecLin_eq_bot_iff {M : Matrix m n R} :
     (LinearMap.ker M.mulVecLin) = ⊥ ↔ ∀ v, M *ᵥ v = 0 → v = 0 := by
   simp only [Submodule.eq_bot_iff, LinearMap.mem_ker, Matrix.mulVecLin_apply]
@@ -381,12 +403,16 @@ def LinearMap.toMatrix' : ((n → R) →ₗ[R] m → R) ≃ₗ[R] Matrix m n R w
     ext i j
     simp only [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, of_apply, Matrix.smul_apply]
 
-/-- A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
+/--
+A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
 
-Note that the forward-direction does not require `DecidableEq` and is `Matrix.mulVecLin`. -/
+Note that the forward direction does not require `DecidableEq` and is `Matrix.mulVecLin`.
+Lemmas are stated in terms of the simp-normal form `Matrix.mulVecLin`
+(or `Matrix.mulVec`, when applied to a vector) rather than `M.toLin'`. -/
 def Matrix.toLin' : Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R :=
   LinearMap.toMatrix'.symm
 
+@[simp]
 theorem Matrix.toLin'_apply' (M : Matrix m n R) : Matrix.toLin' M = M.mulVecLin :=
   rfl
 
@@ -401,10 +427,33 @@ theorem Matrix.toLin'_symm :
   rfl
 
 @[simp]
+theorem Matrix.toMatrix'_mulVecLin (M : Matrix m n R) : M.mulVecLin.toMatrix' = M :=
+  LinearMap.toMatrix'.apply_symm_apply M
+
+omit [DecidableEq n] in
+theorem Matrix.mulVecLin_injective : Function.Injective (Matrix.mulVecLin : Matrix m n R → _) := by
+  classical exact Matrix.toLin'.injective
+
+omit [DecidableEq n] in
+@[simp]
+theorem Matrix.mulVecLin_inj {M N : Matrix m n R} : M.mulVecLin = N.mulVecLin ↔ M = N :=
+  Matrix.mulVecLin_injective.eq_iff
+
+@[simp]
+theorem Matrix.toMatrix'_vecMulLinear (M : Matrix n m R) :
+    M.vecMulLinear.toMatrix' = Mᵀ := by
+  simpa using Mᵀ.toMatrix'_mulVecLin
+
+@[deprecated Matrix.toMatrix'_mulVecLin +typeChanged (since := "2026-11-25")]
 theorem LinearMap.toMatrix'_toLin' (M : Matrix m n R) : LinearMap.toMatrix' (Matrix.toLin' M) = M :=
   LinearMap.toMatrix'.apply_symm_apply M
 
 @[simp]
+theorem LinearMap.mulVecLin_toMatrix' (f : (n → R) →ₗ[R] m → R) :
+    f.toMatrix'.mulVecLin = f :=
+  Matrix.toLin'.apply_symm_apply f
+
+@[deprecated LinearMap.mulVecLin_toMatrix' +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_toMatrix' (f : (n → R) →ₗ[R] m → R) :
     Matrix.toLin' (LinearMap.toMatrix' f) = f :=
   Matrix.toLin'.apply_symm_apply f
@@ -414,16 +463,16 @@ theorem LinearMap.toMatrix'_apply (f : (n → R) →ₗ[R] m → R) (i j) :
     LinearMap.toMatrix' f i j = f (Pi.single j 1) i :=
   rfl
 
-@[simp]
+@[deprecated Matrix.mulVecLin_apply +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_apply (M : Matrix m n R) (v : n → R) : Matrix.toLin' M v = M *ᵥ v :=
   rfl
 
 @[simp]
 theorem LinearMap.toMatrix'_mulVec (f : (n → R) →ₗ[R] m → R) (v : n → R) :
     LinearMap.toMatrix' f *ᵥ v = f v := by
-  rw [← toLin'_apply, toLin'_toMatrix']
+  rw [← mulVecLin_apply, mulVecLin_toMatrix']
 
-@[simp]
+@[deprecated Matrix.mulVecLin_one +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_one : Matrix.toLin' (1 : Matrix n n R) = LinearMap.id :=
   Matrix.mulVecLin_one
 
@@ -436,19 +485,17 @@ theorem LinearMap.toMatrix'_id : LinearMap.toMatrix' (LinearMap.id : (n → R) �
 theorem LinearMap.toMatrix'_one : LinearMap.toMatrix' (1 : (n → R) →ₗ[R] n → R) = 1 :=
   LinearMap.toMatrix'_id
 
-@[simp]
+@[deprecated Matrix.mulVecLin_mul +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_mul [Fintype m] [DecidableEq m] (M : Matrix l m R) (N : Matrix m n R) :
     Matrix.toLin' (M * N) = (Matrix.toLin' M).comp (Matrix.toLin' N) :=
   Matrix.mulVecLin_mul _ _
 
-@[simp]
+@[deprecated Matrix.mulVecLin_pow +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_pow (M : Matrix n n R) (k : ℕ) :
-    (M ^ k).toLin' = M.toLin' ^ k := by
-  induction k with
-  | zero => simp [End.one_eq_id]
-  | succ n ih => rw [pow_succ, pow_succ, toLin'_mul, ih, Module.End.mul_eq_comp]
+    (M ^ k).toLin' = M.toLin' ^ k :=
+  M.mulVecLin_pow k
 
-@[simp]
+@[deprecated Matrix.mulVecLin_submatrix +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_submatrix [Fintype l] [DecidableEq l] (f₁ : m → k) (e₂ : n ≃ l)
     (M : Matrix k l R) :
     Matrix.toLin' (M.submatrix f₁ e₂) =
@@ -456,6 +503,7 @@ theorem Matrix.toLin'_submatrix [Fintype l] [DecidableEq l] (f₁ : m → k) (e�
   Matrix.mulVecLin_submatrix _ _ _
 
 /-- A variant of `Matrix.toLin'_submatrix` that keeps around `LinearEquiv`s. -/
+@[deprecated Matrix.mulVecLin_reindex +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_reindex [Fintype l] [DecidableEq l] (e₁ : k ≃ m) (e₂ : l ≃ n)
     (M : Matrix k l R) :
     Matrix.toLin' (reindex e₁ e₂ M) =
@@ -464,16 +512,15 @@ theorem Matrix.toLin'_reindex [Fintype l] [DecidableEq l] (e₁ : k ≃ m) (e₂
   Matrix.mulVecLin_reindex _ _ _
 
 /-- Shortcut lemma for `Matrix.toLin'_mul` and `LinearMap.comp_apply` -/
+@[deprecated Matrix.mulVec_mulVec +typeChanged (since := "2026-11-25")]
 theorem Matrix.toLin'_mul_apply [Fintype m] [DecidableEq m] (M : Matrix l m R) (N : Matrix m n R)
     (x) : Matrix.toLin' (M * N) x = Matrix.toLin' M (Matrix.toLin' N x) := by
-  rw [Matrix.toLin'_mul, LinearMap.comp_apply]
+  simp
 
 theorem LinearMap.toMatrix'_comp [Fintype l] [DecidableEq l] (f : (n → R) →ₗ[R] m → R)
     (g : (l → R) →ₗ[R] n → R) :
     LinearMap.toMatrix' (f.comp g) = LinearMap.toMatrix' f * LinearMap.toMatrix' g := by
-  suffices f.comp g = Matrix.toLin' (LinearMap.toMatrix' f * LinearMap.toMatrix' g) by
-    rw [this, LinearMap.toMatrix'_toLin']
-  rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix']
+  simp [← LinearEquiv.eq_symm_apply]
 
 theorem LinearMap.toMatrix'_mul [Fintype m] [DecidableEq m] (f g : (m → R) →ₗ[R] m → R) :
     LinearMap.toMatrix' (f * g) = LinearMap.toMatrix' f * LinearMap.toMatrix' g :=
@@ -484,10 +531,12 @@ theorem LinearMap.toMatrix'_algebraMap (x : R) :
     LinearMap.toMatrix' (algebraMap R (Module.End R (n → R)) x) = scalar n x := by
   simp [Module.algebraMap_end_eq_smul_id, smul_eq_diagonal_mul]
 
+@[deprecated Matrix.ker_mulVecLin_eq_bot_iff +typeChanged (since := "2026-11-25")]
 theorem Matrix.ker_toLin'_eq_bot_iff {M : Matrix m n R} :
     LinearMap.ker (Matrix.toLin' M) = ⊥ ↔ ∀ v, M *ᵥ v = 0 → v = 0 :=
   Matrix.ker_mulVecLin_eq_bot_iff
 
+@[deprecated Matrix.range_mulVecLin +typeChanged (since := "2026-11-25")]
 theorem Matrix.range_toLin' (M : Matrix m n R) :
     LinearMap.range (Matrix.toLin' M) = span R (range M.col) :=
   Matrix.range_mulVecLin _
@@ -497,12 +546,11 @@ and `n → A` corresponding to `M.mulVec` and `M'.mulVec`. -/
 @[simps]
 def Matrix.toLin'OfInv [Fintype m] [DecidableEq m] {M : Matrix m n R} {M' : Matrix n m R}
     (hMM' : M * M' = 1) (hM'M : M' * M = 1) : (m → R) ≃ₗ[R] n → R :=
-  { Matrix.toLin' M' with
-    toFun := Matrix.toLin' M'
-    invFun := Matrix.toLin' M
-    left_inv := fun x ↦ by rw [← Matrix.toLin'_mul_apply, hMM', Matrix.toLin'_one, id_apply]
-    right_inv := fun x ↦ by
-      rw [← Matrix.toLin'_mul_apply, hM'M, Matrix.toLin'_one, id_apply] }
+  { M'.mulVecLin with
+    toFun := M'.mulVec
+    invFun := M.mulVec
+    left_inv := fun x ↦ by simp [Matrix.mulVec_mulVec, hMM']
+    right_inv := fun x ↦ by simp [Matrix.mulVec_mulVec, hM'M] }
 
 /-- Linear maps `(n → R) →ₗ[R] (n → R)` are algebra equivalent to `Matrix n n R`. -/
 def LinearMap.toMatrixAlgEquiv' : ((n → R) →ₗ[R] n → R) ≃ₐ[R] Matrix n n R :=
@@ -543,7 +591,7 @@ theorem Matrix.toLinAlgEquiv'_apply (M : Matrix n n R) (v : n → R) :
   rfl
 
 theorem Matrix.toLinAlgEquiv'_one : Matrix.toLinAlgEquiv' (1 : Matrix n n R) = LinearMap.id :=
-  Matrix.toLin'_one
+  Matrix.mulVecLin_one
 
 @[simp]
 theorem LinearMap.toMatrixAlgEquiv'_id :
@@ -565,6 +613,10 @@ theorem LinearMap.isUnit_toMatrix'_iff {f : (n → R) →ₗ[R] n → R} : IsUni
   isUnit_map_iff LinearMap.toMatrixAlgEquiv' f
 
 @[simp]
+theorem Matrix.isUnit_mulVecLin_iff {M : Matrix n n R} : IsUnit M.mulVecLin ↔ IsUnit M :=
+  isUnit_map_iff LinearMap.toMatrixAlgEquiv'.symm M
+
+@[deprecated Matrix.isUnit_mulVecLin_iff +typeChanged (since := "2026-11-25")]
 theorem Matrix.isUnit_toLin'_iff {M : Matrix n n R} : IsUnit M.toLin' ↔ IsUnit M :=
   isUnit_map_iff LinearMap.toMatrixAlgEquiv'.symm M
 
@@ -670,7 +722,7 @@ theorem LinearMap.toMatrix_algebraMap (x : R) :
 theorem LinearMap.toMatrix_mulVec_repr (f : M₁ →ₗ[R] M₂) (x : M₁) :
     LinearMap.toMatrix v₁ v₂ f *ᵥ v₁.repr x = v₂.repr (f x) := by
   ext i
-  rw [← Matrix.toLin'_apply, LinearMap.toMatrix, LinearEquiv.trans_apply, Matrix.toLin'_toMatrix',
+  rw [← mulVecLin_apply, LinearMap.toMatrix, LinearEquiv.trans_apply, LinearMap.mulVecLin_toMatrix',
     LinearEquiv.arrowCongr_apply, v₂.equivFun_apply]
   congr
   exact v₁.equivFun.symm_apply_apply x
@@ -730,8 +782,8 @@ lemma LinearMap.toMatrix_smulRight [Finite m] (f : M₁ →ₗ[R] R) (x : M₂) 
 
 theorem Matrix.toLin_apply [Fintype m] (M : Matrix m n R) (v : M₁) :
     Matrix.toLin v₁ v₂ M v = ∑ j, (M *ᵥ v₁.repr v) j • v₂ j :=
-  show v₂.equivFun.symm (Matrix.toLin' M (v₁.repr v)) = _ by
-    rw [Matrix.toLin'_apply, v₂.equivFun_symm_apply]
+  show v₂.equivFun.symm (M.mulVecLin (v₁.repr v)) = _ by
+    rw [Matrix.mulVecLin_apply, v₂.equivFun_symm_apply]
 
 @[simp]
 theorem Matrix.toLin_self [Fintype m] (M : Matrix m n R) (i : n) :
@@ -913,7 +965,7 @@ theorem toMatrix_distrib_mul_action_toLinearMap (x : R) :
     Matrix.diagonal fun _ ↦ x := by
   ext
   rw [LinearMap.toMatrix_apply, DistribSMul.toLinearMap_apply, map_smul,
-    Basis.repr_self, Finsupp.smul_single_one, Finsupp.single_eq_pi_single, Matrix.diagonal_apply,
+    Basis.repr_self, Finsupp.smul_single_one, Finsupp.coe_single, Matrix.diagonal_apply,
     Pi.single_apply]
 
 variable {m' n' M₁' M₂' : Type*} [Finite n'] [Finite m'] [AddCommMonoid M₁'] [AddCommMonoid M₂']
@@ -983,7 +1035,8 @@ theorem toMatrix_lsmul (x : R) :
     LinearMap.toMatrix b b (Algebra.lsmul R R S x) = Matrix.diagonal fun _ ↦ x :=
   toMatrix_distrib_mul_action_toLinearMap b x
 
-/-- `leftMulMatrix b x` is the matrix corresponding to the linear map `fun y ↦ x * y`.
+/--
+`leftMulMatrix b x` is the matrix corresponding to the linear map `fun y ↦ x * y`.
 
 `leftMulMatrix_eq_repr_mul` gives a formula for the entries of `leftMulMatrix`.
 
@@ -1107,14 +1160,16 @@ variable [Fintype ι] [Fintype ι₁] [Fintype ι₂]
 variable [DecidableEq ι] [DecidableEq ι₁]
 variable (b : Basis ι R M) (b₁ : Basis ι₁ R M₁) (b₂ : Basis ι₂ R M₂)
 
-/-- The standard basis of the space linear maps between two modules
+/--
+The standard basis of the space linear maps between two modules
 induced by a basis of the domain and codomain.
 
 If `M₁` and `M₂` are modules with basis `b₁` and `b₂` respectively indexed
 by finite types `ι₁` and `ι₂`,
 then `Basis.linearMap b₁ b₂` is the basis of `M₁ →ₗ[R] M₂` indexed by `ι₂ × ι₁`
 where `(i, j)` indexes the linear map that sends `b j` to `b i`
-and sends all other basis vectors to `0`. -/
+and sends all other basis vectors to `0`.
+-/
 @[simps! -isSimp repr_apply repr_symm_apply]
 noncomputable
 def linearMap (b₁ : Basis ι₁ R M₁) (b₂ : Basis ι₂ R M₂) :
@@ -1134,13 +1189,15 @@ lemma linearMap_apply_apply (ij : ι₂ × ι₁) (k : ι₁) :
   dsimp only [Matrix.single, of_apply]
   simp_rw [ite_smul, one_smul, zero_smul, ite_and, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- The standard basis of the endomorphism algebra of a module
+/--
+The standard basis of the endomorphism algebra of a module
 induced by a basis of the module.
 
 If `M` is a module with basis `b` indexed by a finite type `ι`,
 then `Basis.end b` is the basis of `Module.End R M` indexed by `ι × ι`
 where `(i, j)` indexes the linear map that sends `b j` to `b i`
-and sends all other basis vectors to `0`. -/
+and sends all other basis vectors to `0`.
+-/
 @[simps! -isSimp repr_apply repr_symm_apply]
 noncomputable
 abbrev «end» (b : Basis ι R M) : Basis (ι × ι) R (Module.End R M) :=

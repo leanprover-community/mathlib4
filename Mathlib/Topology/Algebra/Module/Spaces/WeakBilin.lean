@@ -41,7 +41,7 @@ The main definition is the type `WeakBilin B`.
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* [H. H. Schaefer, _Topological Vector Spaces_][schaefer1966]
 
 ## Tags
 
@@ -49,7 +49,6 @@ weak-star, weak dual, duality
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -182,7 +181,6 @@ section Ring
 variable [TopologicalSpace 𝕜] [CommRing 𝕜]
 variable [AddCommGroup E] [Module 𝕜 E]
 variable [AddCommGroup F] [Module 𝕜 F]
-
 
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 

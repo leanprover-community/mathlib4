@@ -23,11 +23,9 @@ into the type `(K →+* ℂ) → ℂ` of `ℂ`-vectors indexed by the complex em
 
 * `NumberField.canonicalEmbedding`: the ring homomorphism `K →+* ((K →+* ℂ) → ℂ)` defined by
   sending `x : K` to the vector `(φ x)` indexed by `φ : K →+* ℂ`.
-
 * `NumberField.canonicalEmbedding.integerLattice.inter_ball_finite`: the intersection of the
   image of the ring of integers by the canonical embedding and any ball centered at `0` of finite
   radius is finite.
-
 * `NumberField.mixedEmbedding`: the ring homomorphism from `K` to the mixed space
   `K →+* ({ w // IsReal w } → ℝ) × ({ w // IsComplex w } → ℂ)` that sends `x ∈ K` to `(φ_w x)_w`
   where `φ_w` is the embedding associated to the infinite place `w`. In particular, if `w` is real
@@ -978,7 +976,6 @@ theorem negAt_signSet_apply_isReal (x : mixedSpace K) (w : {w // IsReal w}) :
   · rw [negAt_apply_isReal_and_mem _ hw, Real.norm_of_nonpos hw]
   · rw [negAt_apply_isReal_and_notMem _ hw, Real.norm_of_nonneg (lt_of_not_ge hw).le]
 
-@[simp]
 theorem negAt_signSet_apply_isComplex (x : mixedSpace K) (w : {w // IsComplex w}) :
     (negAt (signSet x) x).2 w = x.2 w := rfl
 
