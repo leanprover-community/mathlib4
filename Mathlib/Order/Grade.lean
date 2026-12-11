@@ -178,11 +178,23 @@ end Preorder
 -- grading
 section PartialOrder
 
-variable [PartialOrder 𝕆] [Preorder α]
+variable [PartialOrder 𝕆]
 
 @[to_dual (attr := simp)]
-theorem grade_bot [OrderBot 𝕆] [OrderBot α] [GradeMinOrder 𝕆 α] : grade 𝕆 (⊥ : α) = ⊥ :=
+theorem grade_bot [OrderBot 𝕆] [Preorder α] [OrderBot α] [GradeMinOrder 𝕆 α] :
+    grade 𝕆 (⊥ : α) = ⊥ :=
   (isMin_bot.grade _).eq_bot
+
+@[to_dual (attr := simp)]
+theorem grade_eq_bot_iff [OrderBot 𝕆] [PartialOrder α] [OrderBot α] [GradeMinOrder 𝕆 α] {a : α} :
+    grade 𝕆 a = ⊥ ↔ a = ⊥ := by
+  simpa using isMin_grade_iff (𝕆 := 𝕆) (a := a)
+
+@[to_additive (attr := simp)]
+theorem grade_eq_one_iff [One 𝕆] [IsBotOneClass 𝕆] [PartialOrder α] [OrderBot α] [GradeMinOrder 𝕆 α]
+    {a : α} : grade 𝕆 a = 1 ↔ a = ⊥ :=
+  let := IsBotOneClass.toOrderBot 𝕆
+  grade_eq_bot_iff
 
 end PartialOrder
 
@@ -358,14 +370,14 @@ lemma isMin_coe : IsMin (a : α) ↔ IsMin a where
 variable [Preorder 𝕆]
 
 instance [GradeOrder 𝕆 α] (s : Flag α) : GradeOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) fun _ _ ↦ coe_covBy_coe.2
+  .liftRight _ (Subtype.val_strictMono _) fun _ _ ↦ coe_covBy_coe.2
 
 @[to_dual]
 instance [GradeMinOrder 𝕆 α] (s : Flag α) : GradeMinOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) (fun _ _ ↦ coe_covBy_coe.2) fun _ ↦ isMin_coe.2
+  .liftRight _ (Subtype.val_strictMono _) (fun _ _ ↦ coe_covBy_coe.2) fun _ ↦ isMin_coe.2
 
 instance [GradeBoundedOrder 𝕆 α] (s : Flag α) : GradeBoundedOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) (fun _ _ ↦ coe_covBy_coe.2) (fun _ ↦ isMin_coe.2)
+  .liftRight _ (Subtype.val_strictMono _) (fun _ _ ↦ coe_covBy_coe.2) (fun _ ↦ isMin_coe.2)
     fun _ ↦ isMax_coe.2
 
 @[simp, norm_cast] lemma grade_coe [GradeOrder 𝕆 α] (a : s) : grade 𝕆 (a : α) = grade 𝕆 a := rfl

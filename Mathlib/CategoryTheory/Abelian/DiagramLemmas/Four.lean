@@ -30,7 +30,7 @@ We show:
   then `γ` is an epimorphism,
 - the five lemma: if `α`, `β`, `δ` and `ε` are isomorphisms, then `γ` is an isomorphism.
 
-## Implementation details
+## Implementation notes
 
 The diagram of the five lemma is given by a morphism in the category `ComposableArrows C 4`
 between two objects which satisfy `ComposableArrows.Exact`. Similarly, the two versions of the
@@ -46,7 +46,6 @@ four lemma, five lemma, diagram lemma, diagram chase
 -/
 
 public section
-
 
 namespace CategoryTheory
 
@@ -133,7 +132,6 @@ section Five
 variable {R₁ R₂ : ComposableArrows C 4} (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (φ : R₁ ⟶ R₂)
 include hR₁ hR₂
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The five lemma. -/
 theorem isIso_of_epi_of_isIso_of_isIso_of_mono (h₀ : Epi (app' φ 0)) (h₁ : IsIso (app' φ 1))
     (h₃ : IsIso (app' φ 3)) (h₄ : Mono (app' φ 4)) : IsIso (app' φ 2) := by
@@ -281,7 +279,6 @@ theorem epi_of_epi_of_epi_of_epi (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1
 
 open ZeroObject
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isIso_of_epi_of_isIso (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1 2))
     (hR₂' : Epi (R₂.map' 1 2)) (h₀ : Epi (app' φ 0)) (h₁ : IsIso (app' φ 1)) :
     IsIso (app' φ 2) := by
@@ -303,7 +300,6 @@ lemma isIso_of_epi_of_isIso (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (hR₁' : 
       rw [ShortComplex.exact_iff_epi _ (by simp)]
       infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isIso_of_isIso_of_mono (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (hR₁' : Mono (R₁.map' 0 1))
     (hR₂' : Mono (R₂.map' 0 1)) (h₁ : IsIso (app' φ 1)) (h₂ : Mono (app' φ 2)) :
     IsIso (app' φ 0) := by
@@ -335,13 +331,11 @@ variable {R₁ R₂ : ShortComplex C} (φ : R₁ ⟶ R₂)
 
 attribute [local simp] ComposableArrows.Precomp.map
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mono_of_epi_of_epi_of_mono (hR₂ : R₂.Exact) (hR₁' : Epi R₁.g)
     (h₀ : Epi φ.τ₁) (h₁ : Mono φ.τ₂) : Mono (φ.τ₃) :=
   Abelian.mono_of_epi_of_epi_mono' (ShortComplex.mapToComposableArrows φ)
     (by simp) hR₁' hR₂.exact_toComposableArrows h₀ h₁
 
-set_option backward.isDefEq.respectTransparency false in
 theorem epi_of_mono_of_epi_of_mono (hR₁ : R₁.Exact)
     (hR₂' : Mono R₂.f) (h₀ : Epi φ.τ₂) (h₁ : Mono φ.τ₃) : Epi φ.τ₁ :=
   Abelian.epi_of_mono_of_epi_of_mono' (ShortComplex.mapToComposableArrows φ)

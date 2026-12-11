@@ -5,10 +5,14 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Integral over a circle in `ℂ`
@@ -100,6 +104,7 @@ theorem hasDerivAt_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) :
   simpa only [mul_assoc, one_mul, ofRealCLM_apply, circleMap, ofReal_one, zero_add]
     using! (((ofRealCLM.hasDerivAt (x := θ)).mul_const I).cexp.const_mul (R : ℂ)).const_add c
 
+@[fun_prop]
 theorem differentiable_circleMap (c : ℂ) (R : ℝ) : Differentiable ℝ (circleMap c R) := fun θ =>
   (hasDerivAt_circleMap c R θ).differentiableAt
 
@@ -114,6 +119,7 @@ theorem analyticOnNhd_circleMap (c : ℂ) (R : ℝ) {u : Set ℝ} :
   apply analyticAt_cexp.restrictScalars.comp ((ofRealCLM.analyticAt z).mul (by fun_prop))
 
 /-- The circleMap is continuously differentiable. -/
+@[fun_prop]
 theorem contDiff_circleMap (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (circleMap c R) :=
   (analyticOnNhd_circleMap c R).contDiff
@@ -275,6 +281,16 @@ theorem continuousOn_mul {f g : ℂ → 𝕜} (hf : CircleIntegrable f c R)
     CircleIntegrable (g * f) c R :=
   IntervalIntegrable.continuousOn_mul hf
     (hg.comp (by fun_prop) (fun x hx ↦ circleMap_mem_sphere' c R x))
+
+/-- If `f : ℂ → ℝ` is circle integrable, then `log⁺ ∘ f` is circle integrable. -/
+@[to_fun (attr := fun_prop)]
+theorem posLog_comp {f : ℂ → ℝ} (hu : CircleIntegrable f c R) :
+    CircleIntegrable (log⁺ ∘ f) c R := by
+  apply IntervalIntegrable.mono_fun (IntervalIntegrable.abs hu)
+  · exact Real.continuous_posLog.comp_aestronglyMeasurable
+      (intervalIntegrable_iff.1 hu).aestronglyMeasurable
+  · filter_upwards with θ
+    simp [abs_of_nonneg, Real.posLog_nonneg, Real.posLog_le_abs]
 
 /--
 If `f` is circle integrable and `g` is continuous on the circle `sphere c |R|`, then `f * g` is
