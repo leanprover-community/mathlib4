@@ -54,6 +54,7 @@ f.app _ x ---> g.app _ x
     v         v    v
 f.app _ y ---> g.app _ y
 ```
+
 The horizontal edges are obtained by `Edge.ofSimplicialObjectHomotopy`,
 the vertical edges are the images of `e` by `f` and `g`, and
 the diagonal edge is defined as `Edge.diagOfSimplicialObjectHomotopy h e`.

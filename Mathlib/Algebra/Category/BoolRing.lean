@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Algebra.Ring.BooleanRing
 public import Mathlib.Order.Category.BoolAlg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Boolean rings
 

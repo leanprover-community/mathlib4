@@ -10,6 +10,9 @@ public import Mathlib.Data.Rat.Defs
 
 import Mathlib.Algebra.Ring.Int.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The rational numbers possess a linear order
 

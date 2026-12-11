@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Topology.MetricSpace.Cover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covering numbers
 
@@ -49,7 +52,7 @@ in the set), but we have the following inequality:
 
 ## References
 
-* [R. Vershynin, *High-dimensional probability*][vershynin2018high]
+* {cite "vershynin2018high"}[R. Vershynin, _High-dimensional probability_]
 -/
 
 @[expose] public section

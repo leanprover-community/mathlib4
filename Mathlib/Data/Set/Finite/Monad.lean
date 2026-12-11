@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Functor
 
 import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of the Set monad operations
 

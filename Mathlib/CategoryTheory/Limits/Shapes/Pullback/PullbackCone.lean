@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # PullbackCone
 
@@ -17,6 +20,7 @@ This file provides API for interacting with cones (resp. cocones) in the case of
 
 * `PullbackCone f g`: Given morphisms `f : X ⟶ Z` and `g : Y ⟶ Z`, a term `t : PullbackCone f g`
   provides the data of a cone pictured as follows
+
   ```
   t.pt ---t.snd---> Y
     |               |
@@ -38,6 +42,7 @@ This file provides API for interacting with cones (resp. cocones) in the case of
     v               v
     Z ---t.inl---> t.pt
   ```
+
   Similar to `PullbackCone`, `PushoutCone f g` is implemented as an abbreviation for
   `Cocone (span f g)`, so general results about cocones are also available for `PushoutCone f g`.
 
@@ -328,7 +333,8 @@ end Flip
 
 end PullbackCone
 
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 pullbacks. Given `F : WalkingCospan ⥤ C`, which is really the same as
 `cospan (F.map inl) (F.map inr)`, and a pullback cone on `F.map inl` and `F.map inr`, we
 get a cone on `F`.

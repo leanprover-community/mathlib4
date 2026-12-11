@@ -9,6 +9,9 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuous functional calculus
 
 In this file we construct the `continuousFunctionalCalculus` for a normal element `a` of a
@@ -346,11 +349,13 @@ variable [NonUnitalCStarAlgebra A]
 open scoped CStarAlgebra
 
 variable (A) in
-/-- The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
+/--
+The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
 selfadjoint and has nonnegative spectrum.
 
 This is not declared as an instance because one may already have a partial order with better
-definitional properties. However, it can be useful to invoke this as an instance in proofs. -/
+definitional properties. However, it can be useful to invoke this as an instance in proofs.
+-/
 @[reducible]
 def CStarAlgebra.spectralOrder : PartialOrder A where
   le x y := IsSelfAdjoint (y - x) ∧ QuasispectrumRestricts (y - x) ContinuousMap.realToNNReal

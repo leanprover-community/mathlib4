@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Tactic.Algebra.Lemmas  -- shake: keep (Qq output dependency)
 public import Mathlib.Tactic.Ring.RingNF  -- shake: keep (`initialize`s `Ring.ringCleanupRef`)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `algebra` tactic
 
@@ -307,7 +310,8 @@ def preprocess (e : Expr) : MetaM Simp.Result := do
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
   return (← Simp.main e ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
 
-/-- Collect all scalar rings from scalar multiplications using a state monad for performance.
+/--
+Collect all scalar rings from scalar multiplications using a state monad for performance.
 
 Note: The match in this definition should be kept up to date with the `Common.eval` function.
 -/
@@ -417,7 +421,8 @@ where
       have : $a =Q $b := ⟨⟩
       return q($pb ▸ $pa)
 
-/-- `algebra` solves equalities in the language of algebras: ring operations and scalar
+/--
+`algebra` solves equalities in the language of algebras: ring operations and scalar
 multiplications.
 
 Given a goal which is an equality in a commutative `R`-algebra `A`, `algebra` parses the LHS and

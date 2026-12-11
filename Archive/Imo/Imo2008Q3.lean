@@ -12,6 +12,9 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 public import Mathlib.NumberTheory.PrimesCongruentOne
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2008 Q3
 
