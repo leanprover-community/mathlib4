@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Category
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Thin categories
 
@@ -22,7 +25,6 @@ in each direction.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

@@ -15,7 +15,7 @@ import Mathlib.Topology.MetricSpace.Infsep
 This file will, in the future, establish the second main theorem of Value Distribution Theory. At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
+See Section VI.4 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
 discussion. A full formalized proof of the second main theorem is available at
 https://github.com/kebekus/ProjectVD
 -/

@@ -11,7 +11,6 @@ import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 
 /-!
-
 # Category of abelian groups has enough injectives
 
 Given an abelian group `A`, then `i : A ⟶ ∏_{A⋆} ℚ ⧸ ℤ` defined by `i : a ↦ c ↦ c a` is an
@@ -19,9 +18,9 @@ injective presentation for `A`, hence category of abelian groups has enough inje
 
 ## Main results
 
-- `AddCommGrpCat.enoughInjectives` : the category of abelian groups (written additively) has
+* `AddCommGrpCat.enoughInjectives` : the category of abelian groups (written additively) has
   enough injectives.
-- `CommGrpCat.enoughInjectives` : the category of abelian groups (written multiplicatively) has
+* `CommGrpCat.enoughInjectives` : the category of abelian groups (written multiplicatively) has
   enough injectives.
 
 ## Implementation notes
@@ -48,7 +47,6 @@ instance enoughInjectives : EnoughInjectives AddCommGrpCat.{u} where
         fun _ h0 ↦ eq_zero_of_character_apply (congr(ULift.down <| $h0 ·)) }
 
 end AddCommGrpCat
-
 
 namespace CommGrpCat
 

@@ -12,6 +12,7 @@ public import Mathlib.Control.Traversable.Lemmas
 # Bitraversable instances
 
 This file provides `Bitraversable` instances for concrete bifunctors:
+
 * `Prod`
 * `Sum`
 * `Functor.Const`
@@ -29,7 +30,6 @@ traversable bitraversable functor bifunctor applicative
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -61,7 +61,6 @@ instance : Bitraversable Sum where bitraverse := @Sum.bitraverse
 instance : LawfulBitraversable Sum := by
   constructor <;> intros <;> casesm _ ⊕ _ <;>
     simp [bitraverse, Sum.bitraverse, functor_norm] <;> rfl
-
 
 set_option linter.unusedVariables false in
 /-- The bitraverse function for `Const`. It throws away the second map. -/

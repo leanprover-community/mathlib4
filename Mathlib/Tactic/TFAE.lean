@@ -57,10 +57,12 @@ syntax (which, unlike `have`, omits `" : "`).
 /-- We need this to ensure `<|>` in `tfaeHaveIdLhs` takes in the same number of syntax trees on
 each side. -/
 def binder := leading_parser ppSpace >> binderIdent >> " : "
-/-- See `haveIdLhs`.
+/--
+See `haveIdLhs`.
 
 We omit `many (ppSpace >> letIdBinder)`, as it makes no sense to add extra arguments to a
-`tfae_have` decl. -/
+`tfae_have` decl.
+-/
 def tfaeHaveIdLhs := leading_parser
   (binder <|> hygieneInfo)  >> tfaeType
 /-- See `haveIdDecl`. E.g. `h : 1 → 3 := term`. -/
@@ -161,7 +163,6 @@ example : TFAE [P, Q, R] := by
 ```
 -/
 syntax (name := tfaeFinish) "tfae_finish" : tactic
-
 
 /-! ### Setup -/
 
@@ -340,12 +341,10 @@ elab_rules : tactic
 end Mathlib.Tactic.TFAE
 
 /-!
-
 ### Deprecated "Goal-style" `tfae_have`
 
 This syntax and its implementation, which behaves like "Mathlib `have`" is deprecated; we preserve
 it here to provide graceful deprecation behavior.
-
 -/
 
 /-- Re-enables "goal-style" syntax for `tfae_have` when `true`. -/

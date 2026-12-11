@@ -365,12 +365,15 @@ lemma disjoint_smul_set_right : Disjoint s (a • t) ↔ Disjoint (a⁻¹ • s)
   exact ⟨fun h a ↦ by simpa using @h a 1,
     fun h i j ne ↦ by simpa [inv_mul_eq_one, eq_comm] using h _ ne⟩
 
-/-- Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
+/--
+Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
 `(s⁻¹ * s) ∩ (t⁻¹ * t)`.
 
-This is useful to show that the intersection of approximate subgroups is an approximate subgroup. -/
+This is useful to show that the intersection of approximate subgroups is an approximate subgroup.
+-/
 @[to_additive
-/-- Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
+/--
+Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
 `(-s + s) ∩ (-t + t)`.
 
 This is useful to show that the intersection of approximate subgroups is an approximate subgroup.

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Matroid.IndepAxioms
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid Duality
 
@@ -25,7 +28,6 @@ This is an abbreviation for `M✶.Indep X`, but has its own name for the sake of
 
 * `M.Dual`, written `M✶`, is the matroid on `M.E` which a set `B ⊆ M.E` is a base if and only if
   `M.E \ B` is a base for `M`.
-
 * `M.Coindep X` means `M✶.Indep X`, or equivalently that `X` is contained in `M.E \ B` for some
   base `B` of `M`.
 -/
@@ -184,7 +186,7 @@ theorem IsBase.compl_inter_isBasis_of_inter_isBasis (hB : M.IsBase B) (hBX : M.I
   simp_rw [dual_dep_iff_forall, insert_subset_iff, and_iff_right he.1.1,
     and_iff_left (inter_subset_left.trans sdiff_subset)]
   refine fun B' hB' ↦ by_contra (fun hem ↦ ?_)
-  rw [nonempty_iff_ne_empty, not_ne_iff, ← union_singleton, sdiff_inter_sdiff,
+  rw [not_nonempty_iff_eq_empty, ← union_singleton, sdiff_inter_sdiff,
     union_inter_distrib_right, union_empty_iff, singleton_inter_eq_empty, sdiff_eq,
     inter_right_comm, inter_eq_self_of_subset_right hB'.subset_ground, ← sdiff_eq,
     sdiff_eq_empty] at hem

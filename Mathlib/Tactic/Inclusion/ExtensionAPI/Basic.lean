@@ -8,6 +8,9 @@ module
 public meta import Mathlib.Lean.Meta.Basic
 public meta import Mathlib.Tactic.Inclusion.Core.Inclusion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic API for `inclusion` extensions
 
@@ -67,7 +70,7 @@ open PrettyPrinter Delaborator SubExpr in
 @[delab mdata.Inclusion.Internal.iVarDisplay]
 def delabIVarDisplay : Delab := do
   let iVarDisplayExpr ← getExpr
-  let some (.letE _ _ _ _ _) := annotation? `Inclusion.Internal.iVarDisplay iVarDisplayExpr
+  let some (.letE ..) := annotation? `Inclusion.Internal.iVarDisplay iVarDisplayExpr
     | failure
   let exprSyntax ← withMDataExpr (withLetValue delab)
   let stx ← `($(mkIdent `I)[$exprSyntax])

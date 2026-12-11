@@ -21,7 +21,7 @@ result is of the form "if `IsGLB 𝓕 s`, then there is a countable `𝓕' ⊆ �
 
 Of course we also provide the dual statements for lower semicontinuous functions.
 
-## Implementation Notes
+## Implementation notes
 
 There is currently no way to state the hypothesis "`E` admits a countable order-dense subset"
 which would be inferrable by typeclass inference. Instead, we assume
@@ -34,7 +34,7 @@ equipped with the order topology.
 
 ## References
 
-* [N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
+* [N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
   not seem to exist in the English translation)
 -/
 
@@ -49,10 +49,10 @@ variable {X E : Type*} [TopologicalSpace X] [HereditarilyLindelofSpace X] [Linea
 
 /-- If a function `s : X → E` can be written as the infimum of a family `𝓕` of upper semicontinuous
 functions then, assuming that `X` is hereditarily Lindelöf (for example, second countable),
-`s` can in fact be written as the infimum of some *countable* subfamily `𝓕'`.
+`s` can in fact be written as the infimum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X → E)}
@@ -67,7 +67,8 @@ theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X 
     simp [U, isGLB_lt_iff (h𝓕 x)]
   have (d : E) : ∃ A ⊆ 𝓕, A.Countable ∧ {x | s x < d} = ⋃ f ∈ A, U f d := by
     simp_rw [this d]
-    rcases eq_open_union_countable (fun f : 𝓕 ↦ U f d) (fun f ↦ U_open f.2 d) with ⟨t, t_count, ht⟩
+    rcases eq_open_union_countable (fun f : 𝓕 ↦ U f d) (fun f ↦ U_open f.property d) with
+      ⟨t, t_count, ht⟩
     use (↑) '' t, image_val_subset, t_count.image _
     rw [← ht, biUnion_image]
   choose A A_sub A_count hA using this
@@ -85,10 +86,10 @@ theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X 
 
 /-- If a function `s : X → E` can be written as the supremum of a family `𝓕` of lower semicontinuous
 functions then, assuming that `X` is hereditarily Lindelöf (for example, second countable),
-`s` can in fact be written as the supremum of some *countable* subfamily `𝓕'`.
+`s` can in fact be written as the supremum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_lowerSemicontinuous_isLUB {s : X → E} {𝓕 : Set (X → E)}

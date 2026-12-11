@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Category.MonCat.FilteredColimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The forgetful functor from (commutative) (additive) groups preserves filtered colimits.
 
@@ -20,11 +23,9 @@ group,
 thereby showing that the forgetful functor `forget₂ GrpCat MonCat` preserves filtered colimits.
 In particular, this implies that `forget GrpCat` preserves filtered colimits.
 Similarly for `AddGrpCat`, `CommGrpCat` and `AddCommGrpCat`.
-
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -69,7 +70,7 @@ theorem colimit_one_eq (j : J) : (1 : G.{v, u} F) = G.mk F ⟨j, 1⟩ :=
 @[to_additive]
 theorem colimit_mul_mk_eq (x y : Σ j, F.obj j) (k : J) (f : x.1 ⟶ k) (g : y.1 ⟶ k) :
     G.mk.{v, u} F x * G.mk F y = G.mk F ⟨k, F.map f x.2 * F.map g y.2⟩ :=
-  MonCat.FilteredColimits.colimit_mul_mk_eq _ _ _ _ _ _
+  MonCat.FilteredColimits.colimit_mul_mk_eq ..
 
 @[to_additive]
 lemma colimit_mul_mk_eq' {j : J} (x y : F.obj j) :

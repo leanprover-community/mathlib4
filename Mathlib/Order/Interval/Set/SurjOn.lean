@@ -9,6 +9,9 @@ public import Mathlib.Order.Interval.Set.LinearOrder
 
 import Mathlib.Data.Set.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotone surjective functions are surjective on intervals
 
@@ -18,7 +21,6 @@ permutations of interval endpoints.
 -/
 
 public section
-
 
 variable {α : Type*} {β : Type*} [LinearOrder α] [PartialOrder β] {f : α → β}
 

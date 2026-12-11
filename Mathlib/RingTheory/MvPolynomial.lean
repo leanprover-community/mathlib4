@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate polynomials over fields
 
@@ -18,7 +21,6 @@ finitely supported functions from the indexing set to `ℕ`.
 -/
 
 public section
-
 
 noncomputable section
 

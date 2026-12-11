@@ -19,7 +19,7 @@ follows exactly the same path.
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* [N. Bourbaki, _Topologie générale_][bourbaki1966]
 
 ## Tags
 
@@ -46,6 +46,6 @@ def uniformSpace : UniformSpace R :=
 
 theorem hasBasis_uniformity :
     𝓤[abv.uniformSpace].HasBasis ((0 : 𝕜) < ·) fun ε => { p : R × R | abv (p.2 - p.1) < ε } :=
-  UniformSpace.hasBasis_ofFun (exists_gt _) _ _ _ _ _
+  UniformSpace.hasBasis_ofFun (exists_gt _) ..
 
 end AbsoluteValue

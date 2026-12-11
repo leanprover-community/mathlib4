@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Pi.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dependent-typed matrices
 -/
 
 @[expose] public section
-
 
 universe u u' v w z
 

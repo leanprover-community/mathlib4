@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic independence persists to the algebraic closure
 
@@ -16,7 +19,6 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 * `AlgebraicIndependent.extendScalars`: if A/S/R is a tower of algebras with S/R algebraic,
   then a family of elements in A that are algebraically independent over R remains algebraically
   independent over S, provided that S has no zero divisors.
-
 * `AlgebraicIndependent.algebraicClosure`: an algebraically independent family remains
   algebraically independent over the algebraic closure.
 -/
@@ -53,8 +55,9 @@ theorem extendScalars [alg : Algebra.IsAlgebraic R S] : AlgebraicIndependent S x
     have := Algebra.IsAlgebraic.nontrivial R S
     have := hx.algebraMap_injective.nontrivial
     exact adjoin_induction (fun _ h ↦ isAlgebraic_algebraMap (⟨_, subset_adjoin h⟩ : Rt))
-      (fun z ↦ ((alg.1 z).algHom (IsScalarTower.toAlgHom R S A)).extendScalars fun _ _ eq ↦ by
-        exact hx.algebraMap_injective congr($eq.1)) (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) hy⟩
+      (fun z ↦ ((alg.isAlgebraic z).algHom (IsScalarTower.toAlgHom R S A)).extendScalars
+        fun _ _ eq ↦ by exact hx.algebraMap_injective congr($(eq).val))
+      (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) hy⟩
   change Transcendental St (x i)
   exact (hx.transcendental_adjoin hi).extendScalars _
 

@@ -18,9 +18,9 @@ we construct the corresponding subobject of `M` in the category
 
 ## Main definitions
 
-- `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
+* `PresheafOfModules.Submodule M`: a family of submodules of `M`, stable
   under restriction.
-- `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
+* `PresheafOfModules.Submodule.toPresheafOfModules`: the associated
   presheaf of modules.
 
 The families of submodules of `M` form a `CompleteLattice`, with all the lattice

@@ -5,9 +5,12 @@ Authors: Damiano Testa
 -/
 
 --import Mathlib.Init
-import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+module
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 
 /-!
@@ -15,6 +18,8 @@ import Lean.Meta.Tactic.TryThis
 
 This file defines the lean script for creating a deprecated module.
 -/
+
+meta section
 
 open Lean Elab Command
 
@@ -40,6 +45,7 @@ def runCmd (s : String) : IO String := do
 /--
 `getHeader fname fileContent keepTrailing` takes as input two strings and a `Bool`ean.
 It uses
+
 * `fname`, as the path of a file (which need not exist);
 * `fileContent`, as the content of `fname` (regardless of whether the file exists and what its
   content is);
@@ -210,6 +216,7 @@ def mkModName (fname : System.FilePath) : String :=
 * an optional comment to add in the `deprecated module` syntax.
 
 It returns a pair consisting of
+
 * an array of `MessageData` giving details about the last time that `fname` was modified
   and when it was deleted;
 * if `rename = some preRenamedModule`, then a suggestion to create a file with `import newName`
@@ -388,9 +395,12 @@ the deprecations later on.
 #find_deleted_files 500 10%
 
 /--
-info: import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+info: module -- shake: keep-all
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -/
 #guard_msgs in
 run_cmd
@@ -399,9 +409,12 @@ run_cmd
   logInfo head
 
 /--
-info: import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+info: module -- shake: keep-all
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 -/
 #guard_msgs in

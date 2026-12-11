@@ -311,6 +311,11 @@ lemma geom_sum₂_mul (x y : R) (n : ℕ) :
 lemma sub_dvd_pow_sub_pow (x y : R) (n : ℕ) : x - y ∣ x ^ n - y ^ n :=
   (Commute.all x y).sub_dvd_pow_sub_pow n
 
+/-- `x ^ n - y ^ n` can be expressed as `z * (x - y)` for some `z` in the ring. -/
+@[deprecated "Use `geom_sum₂_mul` instead." (since := "2026-11-30")]
+def powSubPowFactor (x y : R) (n : ℕ) : { z : R // x ^ n - y ^ n = z * (x - y) } :=
+  ⟨∑ i ∈ range n, x ^ i * y ^ (n - 1 - i), (geom_sum₂_mul x y n).symm⟩
+
 lemma Odd.add_dvd_pow_add_pow (x y : R) {n : ℕ} (h : Odd n) : x + y ∣ x ^ n + y ^ n := by
   have h₁ := geom_sum₂_mul x (-y) n
   rw [Odd.neg_pow h y, sub_neg_eq_add, sub_neg_eq_add] at h₁
@@ -323,6 +328,41 @@ lemma geom_sum₂_succ_eq (x y : R) {n : ℕ} :
 lemma mul_geom_sum₂_Ico (x y : R) {m n : ℕ} (hmn : m ≤ n) :
     ((x - y) * ∑ i ∈ Finset.Ico m n, x ^ i * y ^ (n - 1 - i)) = x ^ n - x ^ m * y ^ (n - m) :=
   (Commute.all x y).mul_geom_sum₂_Ico hmn
+
+/-- Summing `k` against the weights `x ^ k * (1 - x)` for `k < m`, plus `m` against the
+boundary weight `x ^ m`, gives the geometric sum `∑ k ∈ Icc 1 m, x ^ k`. This is the identity
+behind the mean of a censored geometric distribution: `x ^ k * (1 - x)` is the mass at `k` and
+`x ^ m` the mass collected at `m`. -/
+theorem sum_range_mul_geometric_add (x : R) (m : ℕ) :
+    (∑ k ∈ range m, (k : R) * (x ^ k * (1 - x))) + (m : R) * x ^ m =
+      ∑ k ∈ Finset.Icc 1 m, x ^ k := by
+  induction m with
+  | zero => simp
+  | succ m ih => grind [sum_range_succ, sum_Icc_succ_top]
+
+theorem dvd_geom_sum₂_iff_of_dvd_sub {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * y ^ (n - 1) := by
+  apply dvd_iff_dvd_of_dvd_sub
+  rw [← geom_sum₂_self, ← sum_sub_distrib]
+  refine dvd_sum fun i mi ↦ ?_
+  grw [← sub_mul, ← dvd_mul_right, ← sub_dvd_pow_sub_pow, h]
+
+theorem dvd_geom_sum₂_iff_of_dvd_sub' {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * x ^ (n - 1) := by
+  rw [geom_sum₂_comm, dvd_geom_sum₂_iff_of_dvd_sub]; simpa using h.neg_right
+
+theorem dvd_geom_sum₂_self {x y : R} {n : ℕ} (h : ↑n ∣ x - y) :
+    ↑n ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
+  (dvd_geom_sum₂_iff_of_dvd_sub h).mpr (dvd_mul_right ..)
+
+/-- If `p` divides `a - b`, then `p ^ (k + 1)` divides `a ^ p ^ k - b ^ p ^ k`. -/
+theorem dvd_sub_pow_of_dvd_sub {p : ℕ} {a b : R} (h : (p : R) ∣ a - b) (k : ℕ) :
+    (p ^ (k + 1) : R) ∣ a ^ p ^ k - b ^ p ^ k := by
+  induction k with
+  | zero => simp [h]
+  | succ k ih =>
+    grw [pow_succ p, pow_mul, pow_mul, ← geom_sum₂_mul, ← dvd_geom_sum₂_self, pow_succ', ih]
+    grw [dvd_pow_self (p : R) k.add_one_ne_zero, ih]
 
 end CommRing
 

@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Algebra.Module.Submodule.Lattice
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiples of a real number form a discrete subgroup of `ℝ`
 
@@ -19,7 +22,6 @@ intersection with compact sets is finite.
 -/
 
 public section
-
 
 noncomputable section
 

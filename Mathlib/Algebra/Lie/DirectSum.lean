@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.Ideal
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Direct sums of Lie algebras and Lie modules
 
@@ -19,7 +22,6 @@ lie algebra, lie module, direct sum
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 
@@ -35,7 +37,6 @@ section Modules
 
 /-! The direct sum of Lie modules over a fixed Lie algebra carries a natural Lie module
 structure. -/
-
 
 variable {L : Type w₁} {M : ι → Type w}
 variable [LieRing L] [LieAlgebra R L]
@@ -93,7 +94,6 @@ end Modules
 section Algebras
 
 /-! The direct sum of Lie algebras carries a natural Lie algebra structure. -/
-
 
 variable (L : ι → Type w)
 variable [∀ i, LieRing (L i)] [∀ i, LieAlgebra R (L i)]

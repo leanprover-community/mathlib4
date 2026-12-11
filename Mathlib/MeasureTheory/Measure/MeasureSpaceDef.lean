@@ -16,6 +16,7 @@ See `MeasureTheory.MeasureSpace` for their properties and for extended documenta
 
 Given a measurable space `α`, a measure on `α` is a function that sends measurable sets to the
 extended nonnegative reals that satisfies the following conditions:
+
 1. `μ ∅ = 0`;
 2. `μ` is countably additive. This means that the measure of a countable union of pairwise disjoint
    sets is equal to the sum of the measures of the individual sets.
@@ -31,7 +32,7 @@ Measures on `α` form a complete lattice, and are closed under scalar multiplica
 
 ## Implementation notes
 
-Given `μ : Measure α`, `μ s` is the value of the *outer measure* applied to `s`.
+Given `μ : Measure α`, `μ s` is the value of the _outer measure_ applied to `s`.
 This conveniently allows us to apply the measure to sets without proving that they are measurable.
 We get countable subadditivity for all sets, but only countable additivity for measurable sets.
 
@@ -67,7 +68,8 @@ variable {α β δ : Type*} {ι : Sort*}
 
 namespace MeasureTheory
 
-/-- A measure is defined to be an outer measure that is countably additive on
+/--
+A measure is defined to be an outer measure that is countably additive on
 measurable sets, with the additional assumption that the outer measure is the canonical
 extension of the restricted measure.
 
@@ -91,7 +93,6 @@ instance Measure.instFunLike [MeasurableSpace α] : FunLike (Measure α) (Set α
   coe μ := μ.toOuterMeasure
   coe_injective | ⟨_, _, _⟩, ⟨_, _, _⟩, h => toOuterMeasure_injective <| DFunLike.coe_injective h
 
-
 instance Measure.instOuterMeasureClass [MeasurableSpace α] : OuterMeasureClass (Measure α) α where
   measure_empty m := measure_empty (μ := m.toOuterMeasure)
   measure_iUnion_nat_le m := m.iUnion_nat
@@ -114,7 +115,7 @@ variable [MeasurableSpace α] {μ μ₁ μ₂ : Measure α} {s s₁ s₂ t : Set
 namespace Measure
 
 theorem trimmed (μ : Measure α) : μ.toOuterMeasure.trim = μ.toOuterMeasure :=
-  le_antisymm μ.trim_le μ.1.le_trim
+  le_antisymm μ.trim_le μ.toOuterMeasure.le_trim
 
 /-! ### General facts about measures -/
 
@@ -148,8 +149,9 @@ theorem ext (h : ∀ s, MeasurableSet s → μ₁ s = μ₂ s) : μ₁ = μ₂ :
 theorem ext_iff' : μ₁ = μ₂ ↔ ∀ s, μ₁ s = μ₂ s :=
   ⟨by rintro rfl s; rfl, fun h ↦ Measure.ext (fun s _ ↦ h s)⟩
 
-theorem outerMeasure_le_iff {m : OuterMeasure α} : m ≤ μ.1 ↔ ∀ s, MeasurableSet s → m s ≤ μ s := by
-  simpa only [μ.trimmed] using! OuterMeasure.le_trim_iff (m₂ := μ.1)
+theorem outerMeasure_le_iff {m : OuterMeasure α} :
+    m ≤ μ.toOuterMeasure ↔ ∀ s, MeasurableSet s → m s ≤ μ s := by
+  simpa only [μ.trimmed] using! OuterMeasure.le_trim_iff (m₂ := μ.toOuterMeasure)
 
 lemma mono_null ⦃s t : Set α⦄ (h : s ⊆ t) (ht : μ t = 0) : μ s = 0 := measure_mono_null h ht
 
@@ -188,7 +190,7 @@ theorem measure_eq_extend (hs : MeasurableSet s) :
   exact hs
 
 theorem nonempty_of_measure_ne_zero (h : μ s ≠ 0) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h' => h <| h'.symm ▸ measure_empty
+  ne_empty_iff_nonempty.1 fun h' => h <| h'.symm ▸ measure_empty
 
 theorem measure_mono_top (h : s₁ ⊆ s₂) (h₁ : μ s₁ = ∞) : μ s₂ = ∞ :=
   top_unique <| h₁ ▸ measure_mono h
@@ -203,6 +205,14 @@ theorem measure_le_measure_union_right : μ t ≤ μ (s ∪ t) := μ.mono subset
 theorem exists_measurable_superset (μ : Measure α) (s : Set α) :
     ∃ t, s ⊆ t ∧ MeasurableSet t ∧ μ t = μ s := by
   simpa only [← measure_eq_trim] using! μ.toOuterMeasure.exists_measurable_superset_eq_trim s
+
+/-- For every subset `s` of a measurable set `t` there exists a measurable set `u` with
+`s ⊆ u ⊆ t` of the same measure as `s`. -/
+theorem exists_measurable_superset_of_subset (μ : Measure α) (hst : s ⊆ t)
+    (ht : MeasurableSet t) : ∃ u, s ⊆ u ∧ u ⊆ t ∧ MeasurableSet u ∧ μ u = μ s := by
+  obtain ⟨v, hsv, hv, hvs⟩ := exists_measurable_superset μ s
+  exact ⟨v ∩ t, subset_inter hsv hst, inter_subset_right, hv.inter ht,
+    le_antisymm (hvs ▸ measure_mono inter_subset_left) (measure_mono (subset_inter hsv hst))⟩
 
 /-- For every set `s` and a countable collection of measures `μ i` there exists a measurable
 superset `t ⊇ s` such that each measure `μ i` takes the same value on `s` and `t`. -/
@@ -293,8 +303,9 @@ section ae
 
 /-- Given a predicate on `β` and `Set α` where both `α` and `β` are measurable spaces, if the
 predicate holds for almost every `x : β` and
-- `∅ : Set α`
-- a family of sets generating the σ-algebra of `α`
+
+* `∅ : Set α`
+* a family of sets generating the σ-algebra of `α`
 
 Moreover, if for almost every `x : β`, the predicate is closed under complements and countable
 disjoint unions, then the predicate holds for almost every `x : β` and all measurable sets of `α`.
@@ -324,14 +335,16 @@ This property holds without the assumption `μ s ≠ ∞` when the space is s-fi
 If `s` is a null measurable set, then
 we also have `t =ᵐ[μ] s`, see `NullMeasurableSet.toMeasurable_ae_eq`.
 This notion is sometimes called a "measurable hull" in the literature. -/
-irreducible_def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
+@[no_expose] def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
   if h : ∃ t, t ⊇ s ∧ MeasurableSet t ∧ t =ᵐ[μ] s then h.choose else
     if h' : ∃ t, t ⊇ s ∧ MeasurableSet t ∧
       ∀ u, MeasurableSet u → μ (t ∩ u) = μ (s ∩ u) then h'.choose
     else (exists_measurable_superset μ s).choose
 
+alias toMeasurable_def := toMeasurable.eq_def
+
 theorem subset_toMeasurable (μ : Measure α) (s : Set α) : s ⊆ toMeasurable μ s := by
-  rw [toMeasurable_def]; split_ifs with hs h's
+  rw [toMeasurable]; split_ifs with hs h's
   exacts [hs.choose_spec.1, h's.choose_spec.1, (exists_measurable_superset μ s).choose_spec.1]
 
 theorem ae_le_toMeasurable : s ≤ᵐ[μ] toMeasurable μ s :=
@@ -340,13 +353,13 @@ theorem ae_le_toMeasurable : s ≤ᵐ[μ] toMeasurable μ s :=
 @[simp]
 theorem measurableSet_toMeasurable (μ : Measure α) (s : Set α) :
     MeasurableSet (toMeasurable μ s) := by
-  rw [toMeasurable_def]; split_ifs with hs h's
+  rw [toMeasurable]; split_ifs with hs h's
   exacts [hs.choose_spec.2.1, h's.choose_spec.2.1,
           (exists_measurable_superset μ s).choose_spec.2.1]
 
 @[simp]
 theorem measure_toMeasurable (s : Set α) : μ (toMeasurable μ s) = μ s := by
-  rw [toMeasurable_def]; split_ifs with hs h's
+  rw [toMeasurable]; split_ifs with hs h's
   · exact measure_congr hs.choose_spec.2.2
   · simpa only [inter_univ] using h's.choose_spec.2.2 univ MeasurableSet.univ
   · exact (exists_measurable_superset μ s).choose_spec.2.2
@@ -363,16 +376,20 @@ add_decl_doc volume
 
 section MeasureSpace
 
-/-- `∀ᵐ a, p a` means that `p a` for a.e. `a`, i.e. `p` holds true away from a null set.
+/--
+`∀ᵐ a, p a` means that `p a` for a.e. `a`, i.e. `p` holds true away from a null set.
 
-This is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`. -/
+This is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`.
+-/
 notation3 "∀ᵐ "(...)", "r:(scoped P =>
   Filter.Eventually P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
-/-- `∃ᵐ a, p a` means that `p` holds frequently, i.e. on a set of positive measure,
+/--
+`∃ᵐ a, p a` means that `p` holds frequently, i.e. on a set of positive measure,
 w.r.t. the volume measure.
 
-This is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`. -/
+This is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`.
+-/
 notation3 "∃ᵐ "(...)", "r:(scoped P =>
   Filter.Frequently P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
@@ -398,14 +415,15 @@ function. We define this property, called `AEMeasurable f μ`. It's properties a
 `MeasureTheory.MeasureSpace`.
 -/
 
-
 variable {m : MeasurableSpace α} [MeasurableSpace β] {f g : α → β} {μ : Measure α}
 
-/-- A function is almost everywhere measurable if it coincides almost everywhere with a measurable
+/--
+A function is almost everywhere measurable if it coincides almost everywhere with a measurable
 function.
 
 A similar notion is `MeasureTheory.NullMeasurable`. That notion is equivalent to `AEMeasurable` if
-the σ-algebra on the codomain is countably generated, but weaker in general. -/
+the σ-algebra on the codomain is countably generated, but weaker in general.
+-/
 @[fun_prop]
 def AEMeasurable {_m : MeasurableSpace α} (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∃ g : α → β, Measurable g ∧ f =ᵐ[μ] g

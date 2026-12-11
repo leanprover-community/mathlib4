@@ -27,7 +27,7 @@ compact Hausdorff spaces.
 
 ## References
 
-[Gleason, *Projective topological spaces*][gleason1958]
+[Gleason, _Projective topological spaces_][gleason1958]
 -/
 
 @[expose] public section
@@ -105,7 +105,7 @@ protected theorem CompactT2.Projective.extremallyDisconnected [CompactSpace X] [
   have hZ₂ : IsClosed Z₂ := isClosed_closure.prod (T1Space.t1 false)
   have hZ : IsClosed Z := hZ₁.union hZ₂
   let f : Z → X := Prod.fst ∘ Subtype.val
-  have f_cont : Continuous f := continuous_fst.comp continuous_subtype_val
+  have f_cont : Continuous f := continuous_fst.comp continuous_subtypeVal
   have f_sur : Surjective f := by
     intro x
     by_cases hx : x ∈ U
@@ -114,16 +114,16 @@ protected theorem CompactT2.Projective.extremallyDisconnected [CompactSpace X] [
   have : CompactSpace Z := isCompact_iff_compactSpace.mp hZ.isCompact
   obtain ⟨g, hg, g_sec⟩ := h continuous_id f_cont f_sur
   let φ := Subtype.val ∘ g
-  have hφ : Continuous φ := continuous_subtype_val.comp hg
+  have hφ : Continuous φ := continuous_subtypeVal.comp hg
   have hφ₁ : ∀ x, (φ x).1 = x := congr_fun g_sec
   suffices closure U = φ ⁻¹' Z₂ by
     rw [this, preimage_comp, ← isClosed_compl_iff, ← preimage_compl,
-      ← preimage_subtype_coe_eq_compl Subset.rfl]
+      ← preimage_subtypeVal_eq_compl Subset.rfl]
     · exact hZ₁.preimage hφ
     · rw [hZ₁₂.inter_eq, inter_empty]
   refine (closure_minimal ?_ <| hZ₂.preimage hφ).antisymm fun x hx => ?_
   · intro x hx
-    have : φ x ∈ Z₁ ∪ Z₂ := (g x).2
+    have : φ x ∈ Z₁ ∪ Z₂ := (g x).property
     rcases this with hφ | hφ
     · exact ((hφ₁ x ▸ hφ.1) hx).elim
     · exact hφ
@@ -136,7 +136,7 @@ section
 
 variable {A D E : Type u} [TopologicalSpace A] [TopologicalSpace D] [TopologicalSpace E]
 
-/-- Lemma 2.4 in [Gleason, *Projective topological spaces*][gleason1958]:
+/-- Lemma 2.4 in [Gleason, _Projective topological spaces_][gleason1958]:
 a continuous surjection $\pi$ from a compact space $D$ to a Fréchet space $A$ restricts to
 a compact subset $E$ of $D$, such that $\pi$ maps $E$ onto $A$ and satisfies the
 "Zorn subset condition", where $\pi(E_0) \ne A$ for any proper closed subset $E_0 \subsetneq E$. -/
@@ -175,7 +175,7 @@ lemma exists_compact_surjective_zorn_subset [T1Space A] [CompactSpace D] {X : D 
     all_goals exact (C_sub c.mem).left.inter <| (T1Space.t1 a).preimage X_cont
   · rw [@iInter_of_empty _ _ <| not_nonempty_iff.mp hC, image_univ_of_surjective X_surj]
 
-/-- Lemma 2.1 in [Gleason, *Projective topological spaces*][gleason1958]:
+/-- Lemma 2.1 in [Gleason, _Projective topological spaces_][gleason1958]:
 if $\rho$ is a continuous surjection from a topological space $E$ to a topological space $A$
 satisfying the "Zorn subset condition", then $\rho(G)$ is contained in
 the closure of $A \setminus \rho(E \setminus G)$ for any open set $G$ of $E$. -/
@@ -203,7 +203,7 @@ lemma image_subset_closure_compl_image_compl_of_isOpen {ρ : E → A} (ρ_cont :
     have hy : y ∈ G ∩ ρ ⁻¹' N := by simpa using mt (mem_image_of_mem ρ) <| mem_compl hx
     exact ⟨ρ y, mem_inter (mem_preimage.mp <| mem_of_mem_inter_right hy) hx'⟩
 
-/-- Lemma 2.2 in [Gleason, *Projective topological spaces*][gleason1958]:
+/-- Lemma 2.2 in [Gleason, _Projective topological spaces_][gleason1958]:
 in an extremally disconnected space, if $U_1$ and $U_2$ are disjoint open sets,
 then $\overline{U_1}$ and $\overline{U_2}$ are also disjoint. -/
 lemma ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen [ExtremallyDisconnected A]
@@ -242,7 +242,7 @@ private lemma ExtremallyDisconnected.homeoCompactToT2_injective [ExtremallyDisco
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- Lemma 2.3 in [Gleason, *Projective topological spaces*][gleason1958]:
+/-- Lemma 2.3 in [Gleason, _Projective topological spaces_][gleason1958]:
 a continuous surjection from a compact Hausdorff space to an extremally disconnected Hausdorff space
 satisfying the "Zorn subset condition" is a homeomorphism. -/
 noncomputable def ExtremallyDisconnected.homeoCompactToT2 [ExtremallyDisconnected A] [T2Space A]
@@ -251,7 +251,7 @@ noncomputable def ExtremallyDisconnected.homeoCompactToT2 [ExtremallyDisconnecte
   ρ_cont.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective ρ ⟨homeoCompactToT2_injective ρ_cont ρ_surj zorn_subset, ρ_surj⟩)
 
-/-- Theorem 2.5 in [Gleason, *Projective topological spaces*][gleason1958]:
+/-- Theorem 2.5 in [Gleason, _Projective topological spaces_][gleason1958]:
 in the category of compact spaces and continuous maps,
 the projective spaces are precisely the extremally disconnected spaces. -/
 protected theorem CompactT2.ExtremallyDisconnected.projective [ExtremallyDisconnected A]
@@ -264,7 +264,7 @@ protected theorem CompactT2.ExtremallyDisconnected.projective [ExtremallyDisconn
     (isClosed_eq (φ_cont.comp continuous_fst) (f_cont.comp continuous_snd)).isCompact
   -- apply Lemma 2.4 to get closed $E$ satisfying "Zorn subset condition"
   let X₁ : D → A := Prod.fst ∘ Subtype.val
-  have X₁_cont : Continuous X₁ := continuous_fst.comp continuous_subtype_val
+  have X₁_cont : Continuous X₁ := continuous_fst.comp continuous_subtypeVal
   have X₁_surj : X₁.Surjective := fun a => ⟨⟨⟨a, _⟩, (f_surj <| φ a).choose_spec.symm⟩, rfl⟩
   rcases exists_compact_surjective_zorn_subset X₁_cont X₁_surj with ⟨E, _, E_onto, E_min⟩
   -- apply Lemma 2.3 to get homeomorphism $\pi_1|_E : E \to A$
@@ -275,7 +275,7 @@ protected theorem CompactT2.ExtremallyDisconnected.projective [ExtremallyDisconn
   let ρ' := ExtremallyDisconnected.homeoCompactToT2 ρ_cont ρ_surj E_min
   -- prove $\rho := \pi_2|_E \circ \pi_1|_E^{-1}$ satisfies $\phi = f \circ \rho$
   let X₂ : D → B := Prod.snd ∘ Subtype.val
-  have X₂_cont : Continuous X₂ := continuous_snd.comp continuous_subtype_val
+  have X₂_cont : Continuous X₂ := continuous_snd.comp continuous_subtypeVal
   refine ⟨E.domRestrict X₂ ∘ ρ'.symm,
     ⟨X₂_cont.continuousOn.domRestrict.comp ρ'.symm.continuous, ?_⟩⟩
   suffices f ∘ E.domRestrict X₂ = φ ∘ ρ' by

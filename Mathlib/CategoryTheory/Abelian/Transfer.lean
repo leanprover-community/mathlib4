@@ -24,7 +24,8 @@ see `ShrinkHoms.abelian`. In this case, we also transfer the `Preadditive` struc
 
 See <https://stacks.math.columbia.edu/tag/03A3>
 
-## Notes
+## Implementation notes
+
 The hypotheses, following the statement from the Stacks project,
 may appear surprising: we don't ask that the counit of the adjunction is an isomorphism,
 but just that we have some potentially unrelated isomorphism `i : F ⋙ G ≅ 𝟭 C`.
@@ -37,7 +38,6 @@ Someone may like to formalize that lemma, and restate this theorem in terms of `
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -147,7 +147,6 @@ noncomputable instance abelian [Abelian C] :
     Abelian.{w} (ShrinkHoms C) := abelianOfEquivalence (inverse C)
 
 end ShrinkHoms
-
 
 namespace AsSmall
 

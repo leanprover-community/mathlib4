@@ -25,7 +25,8 @@ import Mathlib.Algebra.Module.Basic
 * `midpoint_unique`: `midpoint R x y` does not depend on `R`;
 * `midpoint x y` is linear both in `x` and `y`;
 * `pointReflection_midpoint_left`, `pointReflection_midpoint_right`:
-  `Equiv.pointReflection (midpoint R x y)` swaps `x` and `y`.
+  `Equiv.pointReflection (midpoint R x y)` swaps `x` and `y`;
+* `midpoint_midpoint_midpoint_rotate`: **Varignon's theorem**.
 
 We do not mark most lemmas as `@[simp]` because it is hard to tell which side is simpler.
 
@@ -84,11 +85,11 @@ theorem Equiv.pointReflection_midpoint_right (x y : P) :
 
 theorem midpoint_vsub_midpoint (p₁ p₂ p₃ p₄ : P) :
     midpoint R p₁ p₂ -ᵥ midpoint R p₃ p₄ = midpoint R (p₁ -ᵥ p₃) (p₂ -ᵥ p₄) :=
-  lineMap_vsub_lineMap _ _ _ _ _
+  lineMap_vsub_lineMap ..
 
 theorem midpoint_vadd_midpoint (v v' : V) (p p' : P) :
     midpoint R v v' +ᵥ midpoint R p p' = midpoint R (v +ᵥ p) (v' +ᵥ p') :=
-  lineMap_vadd_lineMap _ _ _ _ _
+  lineMap_vadd_lineMap ..
 
 theorem midpoint_eq_iff {x y z : P} : midpoint R x y = z ↔ pointReflection R z x = y :=
   eq_comm.trans
@@ -226,6 +227,23 @@ theorem midpoint_vsub_midpoint_same_left (p₁ p₂ p₃ : P) :
 theorem midpoint_vsub_midpoint_same_right (p₁ p₂ p₃ : P) :
     midpoint R p₁ p₃ -ᵥ midpoint R p₂ p₃ = (⅟2 : R) • (p₁ -ᵥ p₂) := by
   rw [midpoint_vsub_midpoint, vsub_self, midpoint_eq_smul_add, add_zero]
+
+/-- The medial property of `midpoint`. See
+<https://teorth.github.io/equational_theories/implications/?934128>. -/
+lemma midpoint_midpoint_midpoint_comm (p₁ p₂ p₃ p₄ : P) :
+    midpoint R (midpoint R p₁ p₂) (midpoint R p₃ p₄) =
+      midpoint R (midpoint R p₁ p₃) (midpoint R p₂ p₄) := by
+  rw [midpoint_eq_midpoint_iff_vsub_eq_vsub, midpoint_vsub_midpoint_same_left,
+    midpoint_vsub_midpoint_same_right]
+
+/-- **Varignon's theorem**: the midpoints of the sides of the quadrilateral `p₁ p₂ p₃ p₄` form a
+parallelogram. The statement says that the two diagonals of this parallelogram have the same
+midpoint. See <https://en.wikipedia.org/wiki/Varignon%27s_theorem> and
+<https://teorth.github.io/equational_theories/implications/?934154>. -/
+theorem midpoint_midpoint_midpoint_rotate (p₁ p₂ p₃ p₄ : P) :
+    midpoint R (midpoint R p₁ p₂) (midpoint R p₃ p₄) =
+      midpoint R (midpoint R p₂ p₃) (midpoint R p₄ p₁) := by
+  rw [midpoint_comm p₁, midpoint_midpoint_midpoint_comm, midpoint_comm p₁]
 
 end
 

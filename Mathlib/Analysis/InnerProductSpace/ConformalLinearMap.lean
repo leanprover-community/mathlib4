@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Conformal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conformal maps between inner product spaces
 
@@ -15,7 +18,6 @@ In an inner product space, a map is conformal iff it preserves inner products up
 -/
 
 public section
-
 
 variable {E F : Type*}
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]

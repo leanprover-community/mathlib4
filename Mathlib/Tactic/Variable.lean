@@ -18,7 +18,7 @@ arguments. For example, `variable? [Module R M]` is the same as
 arguments can be inferred from previous variables then they will be omitted.
 
 An inherent limitation with this command is that variables are recorded in the scope as
-*syntax*. This means that `variable?` needs to pretty print the expressions we get
+_syntax_. This means that `variable?` needs to pretty print the expressions we get
 from typeclass synthesis errors, and these might fail to round trip.
 -/
 
@@ -86,7 +86,7 @@ syntax (name := «variable?»)
 
 /--
 Attribute to record aliases for the `variable?` command. Aliases are structures that have no
-fields, and additional typeclasses are recorded as *arguments* to the structure.
+fields, and additional typeclasses are recorded as _arguments_ to the structure.
 
 Example:
 ```
@@ -152,11 +152,13 @@ partial def getSubproblem
   | .ok v _ => return v
   | .error .. => Term.applyResult res
 
-/-- Tries elaborating binders, inserting new binders whenever typeclass inference fails.
+/--
+Tries elaborating binders, inserting new binders whenever typeclass inference fails.
 `i` is the index of the next binder that needs to be checked.
 
 The `toOmit` array keeps track of which binders should be removed at the end,
-in particular the `variable_alias` binders and any redundant binders. -/
+in particular the `variable_alias` binders and any redundant binders.
+-/
 partial def completeBinders' (maxSteps : Nat) (gas : Nat)
     (checkRedundant : Bool)
     (binders : TSyntaxArray ``bracketedBinder)

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coproducts in `Type`
 
@@ -14,7 +17,6 @@ If `F : J → Type max v u` (with `J : Type v`), we show that the coproduct
 of `F` exists in `Type max v u` and identifies to the sigma type `Σ j, F j`.
 Similarly, the binary coproduct of two types `X` and `Y` identifies to
 `X ⊕ Y`, and the initial object of `Type u` if `PEmpty`.
-
 -/
 
 @[expose] public section
@@ -40,7 +42,7 @@ abbrev inj (c : CofanTypes.{w} F) (i : C) : F i → c.pt := c.ι ⟨i⟩
 
 variable (F) in
 /-- The cofan given by a sigma type. -/
-@[simps]
+@[simps, implicit_reducible]
 def sigma : CofanTypes F where
   pt := Σ (i : C), F i
   ι := fun ⟨i⟩ x ↦ ⟨i, x⟩
@@ -70,7 +72,6 @@ lemma isColimit_mk (c : CofanTypes.{w} F)
       obtain ⟨i, y, rfl⟩ := h₁ x
       exact ⟨(Discrete.functor F).ιColimitType ⟨i⟩ y, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 variable (F) in
 lemma isColimit_sigma : Functor.CoconeTypes.IsColimit (sigma F) :=
   isColimit_mk _ (by aesop)
@@ -84,7 +85,6 @@ from the Sigma type to the point of the cofan. -/
 def fromSigma (c : CofanTypes.{w} F) (x : Σ (i : C), F i) : c.pt :=
   c.inj x.1 x.2
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isColimit_iff_bijective_fromSigma (c : CofanTypes.{w} F) :
     c.IsColimit ↔ Function.Bijective c.fromSigma := by
   rw [(isColimit_sigma F).iff_bijective]
@@ -216,9 +216,8 @@ lemma initial_iff_empty (X : Type u) : Nonempty (IsInitial X) ↔ IsEmpty X := b
   · intro h
     exact ⟨IsInitial.ofIso Types.isInitialPEmpty <| Equiv.toIso <| Equiv.equivOfIsEmpty PEmpty X⟩
 
-
 /-- The sum type `X ⊕ Y` forms a cocone for the binary coproduct of `X` and `Y`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def binaryCoproductCocone (X Y : Type u) : Cocone (pair X Y) :=
   BinaryCofan.mk (↾Sum.inl) (↾Sum.inr)
 
@@ -267,8 +266,6 @@ theorem binaryCoproductIso_inr_comp_inv (X Y : Type u) :
 
 open Function (Injective)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem binaryCofan_isColimit_iff {X Y : Type u} (c : BinaryCofan X Y) :
     Nonempty (IsColimit c) ↔
       Injective c.inl ∧ Injective c.inr ∧ IsCompl (Set.range c.inl) (Set.range c.inr) := by
@@ -310,7 +307,7 @@ theorem binaryCofan_isColimit_iff {X Y : Type u} (c : BinaryCofan X Y) :
           forall_exists_index]
         intro y e
         have : c.inr x ∈ Set.range c.inl ⊓ Set.range c.inr := ⟨⟨_, e⟩, ⟨_, rfl⟩⟩
-        rw [disjoint_iff.mp h₃.1] at this
+        rw [disjoint_iff.mp h₃.disjoint] at this
         exact this.elim
       · rintro T _ _ m rfl rfl
         ext x

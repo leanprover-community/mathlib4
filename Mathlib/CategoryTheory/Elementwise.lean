@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.CategoryTheory.Elementwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Use the `elementwise` attribute to create applied versions of lemmas.
 
@@ -17,9 +20,7 @@ so we need to add the attribute after the fact.
 
 public section
 
-
 /-! We now add some `elementwise` attributes to lemmas that were proved earlier. -/
-
 
 open CategoryTheory
 

@@ -13,6 +13,7 @@ import Mathlib.Data.List.Lex
 # Shortlex ordering of lists.
 
 Given a relation `r` on `α`, the shortlex order on `List α` is defined by `L < M` iff
+
 * `L.length < M.length`
 * `L.length = M.length` and `L < M` under the lexicographic ordering over `r` on lists
 
@@ -23,6 +24,7 @@ We show that if `r` is well-founded, so too is the shortlex order over `r`
 ## See also
 
 Related files are:
+
 * `Mathlib/Data/List/Lex.lean`: Lexicographic order on `List α`.
 * `Mathlib/Data/DFinsupp/WellFounded.lean`: Well-foundedness of lexicographic orders on `DFinsupp`
   and `Pi`.

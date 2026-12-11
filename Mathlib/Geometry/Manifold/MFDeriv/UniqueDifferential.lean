@@ -11,6 +11,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 # Unique derivative sets in manifolds
 
 In this file, we prove various properties of unique derivative sets in manifolds.
+
 * `image_denseRange`: suppose `f` is differentiable on `s` and its derivative at every point of `s`
   has dense range. If `s` has the unique differential property, then so does `f '' s`.
 * `uniqueMDiffOn_preimage`: the unique differential property is preserved by local diffeomorphisms
@@ -138,7 +139,7 @@ private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
   suffices ((extChartAt I p.proj).symm ⁻¹' s ∩ range I) ×ˢ univ ⊆
       (extChartAt (I.prod 𝓘(𝕜, F)) p).symm ⁻¹' (TotalSpace.proj ⁻¹' s) ∩ range (I.prod 𝓘(𝕜, F)) by
     let w := (extChartAt (I.prod 𝓘(𝕜, F)) p p).2
-    have A : extChartAt (I.prod 𝓘(𝕜, F)) p p = (extChartAt I p.1 p.1, w) := by
+    have A : extChartAt (I.prod 𝓘(𝕜, F)) p p = (extChartAt I p.proj p.proj, w) := by
       ext
       · simp [FiberBundle.chartedSpace_chartAt]
       · rfl

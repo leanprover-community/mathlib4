@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Small.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # UnivLE
 
@@ -50,7 +53,6 @@ class UnivLE : Prop where
   small (α : Type u) : Small.{v} α
 
 attribute [instance] UnivLE.small
-
 
 /- This is useless as an instance due to https://github.com/leanprover/lean4/issues/2297 -/
 theorem univLE_max : UnivLE.{u, max u v} where small α := small_max.{v} α

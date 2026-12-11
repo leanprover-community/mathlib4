@@ -32,7 +32,6 @@ invariant" property is preserved under restriction and gluing.
 
 @[expose] public section
 
-
 open scoped Manifold Topology
 
 open Set TopologicalSpace StructureGroupoid StructureGroupoid.LocalInvariantProp Opposite
@@ -82,8 +81,8 @@ def StructureGroupoid.LocalInvariantProp.sheaf (hG : LocalInvariantProp G G' P) 
 
 instance StructureGroupoid.LocalInvariantProp.sheafHasCoeToFun (hG : LocalInvariantProp G G' P)
     (U : (Opens (TopCat.of M))ᵒᵖ) : CoeFun ((hG.sheaf M M').obj.obj U) fun _ => ↑(unop U) → M' where
-  coe a := a.1
+  coe a := a.val
 
 theorem StructureGroupoid.LocalInvariantProp.section_spec (hG : LocalInvariantProp G G' P)
     (U : (Opens (TopCat.of M))ᵒᵖ) (f : (hG.sheaf M M').obj.obj U) : ChartedSpace.LiftProp P f :=
-  f.2
+  f.property

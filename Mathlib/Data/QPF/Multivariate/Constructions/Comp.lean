@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The composition of QPFs is itself a QPF
 
@@ -15,7 +18,6 @@ and show that it preserves the QPF structure
 -/
 
 @[expose] public section
-
 
 universe u
 

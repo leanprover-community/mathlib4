@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GroupWithZero.WithZero
 public import Mathlib.Algebra.Ring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoining a zero to a semiring
 -/
@@ -32,8 +35,6 @@ instance instRightDistribClass [Mul α] [Add α] [RightDistribClass α] :
     congrm some $(right_distrib ..)
 
 instance instDistrib [Distrib α] : Distrib (WithZero α) where
-  left_distrib := left_distrib
-  right_distrib := right_distrib
 
 instance instSemiring [Semiring α] : Semiring (WithZero α) where
 

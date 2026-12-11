@@ -18,7 +18,7 @@ parallelogram identity. The parallelogram identity is a way to express the inner
 
 ## Main results
 
-- `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
+* `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
   can be seen as an inner product space.
 
 ## Implementation notes
@@ -44,7 +44,7 @@ Move upstream to `Analysis.InnerProductSpace.Basic`.
 
 ## References
 
-- [Jordan, P. and von Neumann, J., *On inner products in linear, metric spaces*][Jordan1935]
+- [Jordan, P. and von Neumann, J., _On inner products in linear, metric spaces_][Jordan1935]
 - https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law
 - https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf
 
@@ -54,7 +54,6 @@ inner product space, Hilbert space, norm
 -/
 
 @[expose] public section
-
 
 open RCLike
 
@@ -128,7 +127,7 @@ theorem inner_.conj_symm (x y : E) : conj (inner_ 𝕜 y x) = inner_ 𝕜 x y :=
   rw [add_comm y x, norm_sub_rev]
   by_cases hI : (I : 𝕜) = 0
   · simp only [hI, neg_zero, zero_mul]
-  have hI' := I_mul_I_of_nonzero hI
+  have hI' := I_mul_I_of_ne_zero hI
   have I_smul (v : E) : ‖(I : 𝕜) • v‖ = ‖v‖ := by rw [norm_smul, norm_I_of_ne_zero hI, one_mul]
   have h₁ : ‖(I : 𝕜) • y - x‖ = ‖(I : 𝕜) • x + y‖ := by
     convert I_smul ((I : 𝕜) • x + y)
@@ -179,7 +178,7 @@ private theorem I_prop : innerProp' E (I : 𝕜) := by
   · rw [hI]
     simpa using real_prop (𝕜 := 𝕜) 0
   intro x y
-  have hI' := I_mul_I_of_nonzero hI
+  have hI' := I_mul_I_of_ne_zero hI
   rw [conj_I, inner_, inner_, mul_left_comm, smul_smul, hI', neg_one_smul]
   have h₁ : ‖-x - y‖ = ‖x + y‖ := by rw [← neg_add', norm_neg]
   have h₂ : ‖-x + y‖ = ‖x - y‖ := by rw [← neg_sub, norm_neg, sub_eq_neg_add]

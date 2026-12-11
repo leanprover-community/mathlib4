@@ -12,6 +12,9 @@ public import Mathlib.Data.Set.Functor
 import Mathlib.Control.Applicative
 import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # LawfulTraversable instances
 
@@ -20,7 +23,6 @@ This file provides instances of `LawfulTraversable` for types from the core libr
 -/
 
 public section
-
 
 universe u v
 

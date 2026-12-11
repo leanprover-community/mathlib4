@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 # Linear independence and nonsingularity of matrices
 
 In this file we formalize several theorems proved by Yi-Jia Tan in his paper [Tan2016]
-*Free sets and free subsemimodules in a semimodule*. As consequences, we show that
+_Free sets and free subsemimodules in a semimodule_. As consequences, we show that
 commutative semirings satisfy the strong rank condition, and that the columns of a square matrix
 are linearly independent if and only if the matrix is nonsingular (over a commutative ring,
 a matrix is nonsingular if and only if its determinant is not a zero divisor).
@@ -23,7 +23,6 @@ a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 * `Matrix.Nonsingular.of_linearIndependent_col`: if the columns of a square matrix are linearly
   independent, then the matrix is nonsingular. Corollary 3.2(1) of [Tan2016].
-
 * `Matrix.Nonsingular.linearIndependent_col`: if a matrix over a commutative semiring with
   cancellative addition is nonsingular, then its columns are linearly independent.
   Corollary 3.2(2) of [Tan2016].
@@ -70,7 +69,7 @@ theorem Nonsingular.of_linearIndependent_col (ind : LinearIndependent R A.col) :
   refine ind (funext fun i ↦ ?_)
   let Ai := A.submatrix (Option.rec i f) (Option.rec j₀ g)
   have (s : ℤˣ) : Ai.detp s = ∑ j, (Aj j).detp (-s) * A.col (g j) i + D.detp s * A.col j₀ i := by
-    simp_rw [mul_comm]; rw [detp_option_expand_row_none, add_comm]
+    simp_rw [mul_comm <| detp ..]; rw [detp_option_expand_row_none, add_comm]
     congr!; aesop (add simp Function.update)
   have (a b : R) : (v a b).linearCombination R A.col i = a * Ai.detp 1 + b * Ai.detp (-1) := by
     simp [v, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum, add_add_add_comm, mul_add, this]

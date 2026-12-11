@@ -14,7 +14,7 @@ import Mathlib.Tactic.ENatToNat
 /-!
 # Vertex cover
 
-A *vertex cover* of a simple graph is a set of vertices such that every edge is incident to at least
+A _vertex cover_ of a simple graph is a set of vertices such that every edge is incident to at least
 one of the vertices in the set.
 
 ## Main definitions

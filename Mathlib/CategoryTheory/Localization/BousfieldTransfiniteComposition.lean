@@ -10,12 +10,14 @@ public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # ObjectProperty.isLocal is stable under transfinite compositions
 
 If `P : ObjectProperty C`, then `P.isLocal : MorphismProperty C`
 is stable under transfinite compositions.
-
 -/
 
 public section
@@ -32,7 +34,6 @@ namespace ObjectProperty
 
 variable (P : ObjectProperty C)
 
-set_option backward.defeqAttrib.useBackward true in
 instance (J : Type w) [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J] :
     P.isLocal.IsStableUnderTransfiniteCompositionOfShape J where
   le := fun X Y f ⟨hf⟩ Z hZ ↦ by
@@ -50,19 +51,17 @@ instance (J : Type w) [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT 
         .ofExists (fun j hj ↦ (hf.map_mem j hj _ hZ).2) (fun j hj s ↦ by
           let c : Cocone ((Set.principalSegIio j).monotone.functor ⋙ hf.F) :=
             { pt := Z
-              ι.app k := s.1 (op k)
-              ι.naturality _ _ g := by
-                dsimp
-                simpa only [Category.comp_id] using! s.2 g.op }
+              ι.app k := s.val (op k)
+              ι.naturality _ _ g := by simpa using s.property g.op }
           exact ⟨(hf.F.isColimitOfIsWellOrderContinuous j hj).desc c, fun k hk ↦
             by simpa using! (hf.F.isColimitOfIsWellOrderContinuous j hj).fac c ⟨k, hk⟩⟩)
       let σ := d.sectionsMk (hf.isoBot.hom ≫ g)
       let c : Cocone hf.F :=
         { pt := Z
-          ι.app j := σ.1 (op j)
+          ι.app j := σ.val (op j)
           ι.naturality _ _ f := by
             dsimp
-            simpa only [Category.comp_id] using! σ.2 f.op }
+            simpa only [Category.comp_id] using! σ.property f.op }
       exact ⟨hf.isColimit.desc c, by
         simp only [← hf.fac, Category.assoc, hf.isColimit.fac c ⊥, c, σ,
           d.sectionsMk_val_op_bot, Iso.inv_hom_id_assoc]⟩

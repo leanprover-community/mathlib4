@@ -16,6 +16,7 @@ This file defines the symmetric difference and bi-implication operators in (co-)
 ## Examples
 
 Some examples are
+
 * The symmetric difference of two sets is the set of elements that are in either but not both.
 * The symmetric difference on propositions is `Xor`.
 * The symmetric difference on `Bool` is `Bool.xor`.
@@ -82,8 +83,6 @@ theorem symmDiff_def [Max α] [SDiff α] (a b : α) : a ∆ b = a \ b ⊔ b \ a 
 
 theorem symmDiff_eq_xor (p q : Prop) : p ∆ q = Xor p q :=
   rfl
-
-@[deprecated (since := "2026-04-27")] alias symmDiff_eq_Xor' := symmDiff_eq_xor
 
 @[simp]
 theorem bihimp_iff_iff {p q : Prop} : p ⇔ q ↔ (p ↔ q) :=
@@ -586,7 +585,6 @@ end BooleanAlgebra
 
 /-! ### Prod -/
 
-
 section Prod
 
 @[to_dual (attr := simp)]
@@ -602,7 +600,6 @@ theorem symmDiff_snd [GeneralizedCoheytingAlgebra α] [GeneralizedCoheytingAlgeb
 end Prod
 
 /-! ### Pi -/
-
 
 namespace Pi
 

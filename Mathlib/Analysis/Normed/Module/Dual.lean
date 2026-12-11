@@ -71,7 +71,7 @@ theorem smul_mem_polar {s : Set E} {x' : StrongDual 𝕜 E} {c : 𝕜} (hc : ∀
   have le : ∀ z, z ∈ s → ‖c⁻¹ • x' z‖ ≤ ‖c⁻¹‖ * ‖c‖ := by
     intro z hzs
     rw [eq z]
-    apply mul_le_mul (le_of_eq rfl) (hc z hzs) (norm_nonneg _) (norm_nonneg _)
+    grw [hc z hzs]
   have cancel : ‖c⁻¹‖ * ‖c‖ = 1 := by
     simp only [c_zero, norm_eq_zero, Ne, not_false_iff, inv_mul_cancel₀, norm_inv]
   rwa [cancel] at le
@@ -148,11 +148,13 @@ variable [Module 𝕜 E] [Module 𝕜 F]
 variable {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} (s : Set E)
 
 open ComplexOrder in
-theorem polar_AbsConvex : AbsConvex 𝕜 (B.polar s) := by
+theorem absConvex_polar : AbsConvex 𝕜 (B.polar s) := by
   rw [polar_eq_biInter_preimage]
   exact AbsConvex.iInter₂ fun i hi =>
     ⟨balanced_closedBall_zero.mulActionHom_preimage (f := (B i : (F →ₑ[(RingHom.id 𝕜)] 𝕜))),
       (convex_RCLike_iff_convex_real.mpr (convex_closedBall 0 1)).linear_preimage _⟩
+
+@[deprecated (since := "2026-12-02")] alias polar_AbsConvex := absConvex_polar
 
 end NormedField
 

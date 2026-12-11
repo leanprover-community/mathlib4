@@ -42,7 +42,7 @@ This file is a place to collect results which are specific to bimodules.
 * `Subbimodule.toSubmodule`
 * `Subbimodule.toSubmodule'`
 
-## Implementation details
+## Implementation notes
 
 For many definitions and lemmas it is preferable to set things up without opposites, i.e., as:
 `[Module S M] [SMulCommClass R S M]` rather than `[Module Sᵐᵒᵖ M] [SMulCommClass R Sᵐᵒᵖ M]`.
@@ -52,11 +52,9 @@ advantage of the fact that `(Sᵐᵒᵖ)ᵐᵒᵖ` is defeq to `S`.
 ## TODO
 
 Develop the theory of two-sided ideals, which have type `Submodule (R ⊗[ℕ] Rᵐᵒᵖ) R`.
-
 -/
 
 @[expose] public section
-
 
 open TensorProduct
 
@@ -73,11 +71,13 @@ variable [Algebra R A] [Algebra R B]
 variable [IsScalarTower R A M] [IsScalarTower R B M]
 variable [SMulCommClass A B M]
 
-/-- A constructor for a subbimodule which demands closure under the two sets of scalars
+/--
+A constructor for a subbimodule which demands closure under the two sets of scalars
 individually, rather than jointly via their tensor product.
 
 Note that `R` plays no role but it is convenient to make this generalisation to support the cases
-`R = ℕ` and `R = ℤ` which both show up naturally. See also `Subbimodule.baseChange`. -/
+`R = ℕ` and `R = ℤ` which both show up naturally. See also `Subbimodule.baseChange`.
+-/
 @[simps]
 def mk (p : AddSubmonoid M) (hA : ∀ (a : A) {m : M}, m ∈ p → a • m ∈ p)
     (hB : ∀ (b : B) {m : M}, m ∈ p → b • m ∈ p) : Submodule (A ⊗[R] B) M :=

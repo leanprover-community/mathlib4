@@ -23,7 +23,7 @@ variable {m n a : ℕ}
 /-!
 ### `sqrt`
 
-See [Wikipedia, *Methods of computing square roots*]
+See [Wikipedia, _Methods of computing square roots_]
 (https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_(base_2)).
 -/
 

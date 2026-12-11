@@ -82,7 +82,7 @@ theorem map_id (M : CStarMatrix m n A) : M.map id = M := by
 @[simp]
 theorem map_id' (M : CStarMatrix m n A) : M.map (·) = M := map_id M
 
-theorem map_map {C : Type*} {M : Matrix m n A} {f : A → B} {g : B → C} :
+theorem map_map {C : Type*} {M : CStarMatrix m n A} {f : A → B} {g : B → C} :
     (M.map f).map g = M.map (g ∘ f) := by ext; rfl
 
 theorem map_injective {f : A → B} (hf : Function.Injective f) :
@@ -511,8 +511,6 @@ lemma toCLM_apply_eq_sum {M : CStarMatrix m n A} {v : C⋆ᵐᵒᵈ(A, m → A)}
   ext i
   simp [toCLM_apply, Matrix.vecMul, dotProduct]
 
-
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Interpret a `CStarMatrix m n A` as a continuous linear map acting on `C⋆ᵐᵒᵈ (n → A)`. This
 version is specialized to the case `m = n` and is bundled as a non-unital algebra homomorphism. -/
@@ -523,7 +521,7 @@ noncomputable def toCLMNonUnitalAlgHom [Fintype n] :
     map_mul' := by
       intros
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_comp,
-        LinearEquiv.coe_coe, MulOpposite.coe_opLinearEquiv, Function.comp_apply,
+        LinearEquiv.coe_toLinearMap, MulOpposite.coe_opLinearEquiv, Function.comp_apply,
         ← MulOpposite.op_mul, MulOpposite.op_inj]
       ext
       simp [toCLM] }
@@ -653,15 +651,15 @@ which induces a topology that is not defeq with the matrix one, and the elementw
 matrices, in order to show that the two topologies are in fact equal -/
 open scoped Matrix.Norms.Elementwise
 
-private lemma nnnorm_le_of_forall_inner_le {M : CStarMatrix m n A} {C : ℝ≥0}
+private lemma nnNorm_le_of_forall_inner_le {M : CStarMatrix m n A} {C : ℝ≥0}
     (h : ∀ v w, ‖⟪w, CStarMatrix.toCLM M v⟫_A‖₊ ≤ C * ‖v‖₊ * ‖w‖₊) : ‖M‖₊ ≤ C :=
   CStarMatrix.norm_le_of_forall_inner_le fun v w => h v w
 
 open Finset in
 private lemma lipschitzWith_toMatrixAux :
     LipschitzWith 1 (ofMatrixₗ.symm (R := ℂ) : CStarMatrix m n A → Matrix m n A) := by
-  refine AddMonoidHomClass.lipschitz_of_bound_nnnorm _ _ fun M => ?_
-  rw [one_mul, ← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Matrix.norm_le_iff (norm_nonneg _)]
+  refine AddMonoidHomClass.lipschitz_of_bound_nnNorm _ _ fun M => ?_
+  rw [one_mul, ← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm, Matrix.norm_le_iff (norm_nonneg _)]
   exact fun _ _ ↦ CStarMatrix.norm_entry_le_norm
 
 open CStarMatrix WithCStarModule in
@@ -684,7 +682,7 @@ private lemma antilipschitzWith_toMatrixAux :
       exact norm_apply_le_norm v j
     _ ≤ ∑ _ : n, ∑ _ : m, ‖ofMatrixₗ.symm (R := ℂ) M‖ := by
       gcongr with j _ i _
-      exact ofMatrixₗ.symm (R := ℂ) M |>.norm_entry_le_entrywise_sup_norm
+      exact ofMatrixₗ.symm (R := ℂ) M |>.norm_apply_le_norm
     _ = _ := by simp [mul_assoc]
 
 private lemma uniformInducing_toMatrixAux :
@@ -739,7 +737,6 @@ instance instCompleteSpace : CompleteSpace (CStarMatrix m n A) :=
 
 instance instT2Space : T2Space (CStarMatrix m n A) := inferInstanceAs <| T2Space (Matrix m n A)
 instance instT3Space : T3Space (CStarMatrix m n A) := inferInstanceAs <| T3Space (Matrix m n A)
-
 
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (CStarMatrix m n A) :=
   inferInstanceAs <| IsTopologicalAddGroup (Matrix m n A)

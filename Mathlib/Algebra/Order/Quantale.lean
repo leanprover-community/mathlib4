@@ -41,14 +41,12 @@ integral, and involutive quantales easier to add on later.
 
 * `leftMulResiduation`, `rightMulResiduation`, `leftAddResiduation`, `rightAddResiduation` :
   Defining the left- and right- residuations of the semigroup (see notation below).
-
 * Finally, we provide basic distributivity laws for sSup into iSup and sup, monotonicity of
   the semigroup operator, and basic equivalences for left- and right-residuation.
 
 ## Notation
 
 * `x ⇨ₗ y` : `sSup {z | z * x ≤ y}`, the `leftMulResiduation` of `y` over `x`;
-
 * `x ⇨ᵣ y` : `sSup {z | x * z ≤ y}`, the `rightMulResiduation` of `y` over `x`;
 
 ## References
@@ -56,7 +54,6 @@ integral, and involutive quantales easier to add on later.
 <https://en.wikipedia.org/wiki/Quantale>
 <https://encyclopediaofmath.org/wiki/Quantale>
 <https://ncatlab.org/nlab/show/quantale>
-
 -/
 
 @[expose] public section
@@ -88,10 +85,8 @@ class IsQuantale (α : Type*) [Semigroup α] [CompleteLattice α] where
 structure Quantale (α : Type*)
   [Semigroup α] [CompleteLattice α] [IsQuantale α]
 
-section
-
-variable {α : Type*} {x y : α} {s : Set α}
-variable [Semigroup α] [CompleteLattice α] [IsQuantale α]
+variable {α ι : Type*} [Semigroup α] [CompleteLattice α] [IsQuantale α]
+variable {x y z : α} {s : Set α} {f : ι → α}
 
 @[to_additive]
 theorem mul_sSup_distrib : x * sSup s = ⨆ y ∈ s, x * y := IsQuantale.mul_sSup_distrib _ _
@@ -99,12 +94,7 @@ theorem mul_sSup_distrib : x * sSup s = ⨆ y ∈ s, x * y := IsQuantale.mul_sSu
 @[to_additive]
 theorem sSup_mul_distrib : sSup s * x = ⨆ y ∈ s, y * x := IsQuantale.sSup_mul_distrib _ _
 
-end
-
 namespace Quantale
-
-variable {α : Type*} {ι : Type*} {x y z : α} {f : ι → α}
-variable [Semigroup α] [CompleteLattice α] [IsQuantale α]
 
 /-- Left- and right-residuation operators on a quantale are similar to the Heyting
 operator on complete lattices, but for a non-commutative logic.
@@ -153,13 +143,13 @@ theorem sup_mul_distrib : (x ⊔ y) * z = (x * z) ⊔ (y * z) := by
   rw [← (@iSup_pair _ _ _ (fun _? => _? * z) _ _), ← sSup_pair, sSup_mul_distrib]
 
 @[to_additive]
-instance : MulLeftMono α where
+instance (priority := 90) : MulLeftMono α where
   elim := by
     intro _ _ _; simp only; intro
     rwa [← left_eq_sup, ← mul_sup_distrib, sup_of_le_left]
 
 @[to_additive]
-instance : MulRightMono α where
+instance (priority := 90) : MulRightMono α where
   elim := by
     intro _ _ _; simp only; intro
     rwa [← left_eq_sup, ← sup_mul_distrib, sup_of_le_left]
@@ -181,9 +171,6 @@ theorem rightMulResiduation_le_iff_mul_le : x ≤ y ⇨ᵣ z ↔ y * x ≤ z whe
   mpr h1 := le_sSup h1
 
 section Zero
-
-variable {α : Type*} [Semigroup α] [CompleteLattice α] [IsQuantale α]
-variable {x : α}
 
 @[to_additive (attr := simp)]
 theorem bot_mul : ⊥ * x = ⊥ := by

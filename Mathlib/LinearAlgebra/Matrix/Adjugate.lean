@@ -43,7 +43,6 @@ cramer, cramer's rule, adjugate
 
 @[expose] public section
 
-
 namespace Matrix
 
 universe u v w
@@ -63,7 +62,6 @@ section Cramer
   we will restrict our proofs to using `cramer`.
 -/
 
-
 variable (A : Matrix n n α) (b : n → α)
 
 /-- `cramerMap A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
@@ -81,8 +79,8 @@ theorem cramerMap_is_linear (i : n) : IsLinearMap α fun b => cramerMap A b i :=
 
 theorem cramer_is_linear : IsLinearMap α (cramerMap A) := by
   constructor <;> intros <;> ext i
-  · apply (cramerMap_is_linear A i).1
-  · apply (cramerMap_is_linear A i).2
+  · apply (cramerMap_is_linear A i).map_add
+  · apply (cramerMap_is_linear A i).map_smul
 
 /-- `cramer A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
   and thus `cramer A b` is the vector output by Cramer's rule on `A` and `b`.
@@ -175,7 +173,6 @@ Define the `adjugate` matrix and a few equations.
 These will hold for any matrix over a commutative ring.
 -/
 
-
 /-- The adjugate matrix is the transpose of the cofactor matrix.
 
   Typically, the cofactor matrix is defined by taking minors,
@@ -262,7 +259,7 @@ theorem mul_adjugate_apply (A : Matrix n n α) (i j k) :
 set_option backward.isDefEq.respectTransparency false in
 theorem mul_adjugate (A : Matrix n n α) : A * adjugate A = A.det • (1 : Matrix n n α) := by
   ext i j
-  rw [mul_apply, Pi.smul_apply, Pi.smul_apply, one_apply, smul_eq_mul, mul_boole]
+  rw [Matrix.mul_apply, Pi.smul_apply, Pi.smul_apply, Matrix.one_apply, smul_eq_mul, mul_boole]
   simp [mul_adjugate_apply, sum_cramer_apply, cramer_transpose_row_self, Pi.single_apply, eq_comm]
 
 theorem adjugate_mul (A : Matrix n n α) : adjugate A * A = A.det • (1 : Matrix n n α) :=
@@ -290,7 +287,7 @@ theorem det_eq_zero_of_mulVec_eq_zero_of_mem_nonZeroDivisors {M : Matrix n n α}
 
 theorem adjugate_subsingleton [Subsingleton n] (A : Matrix n n α) : adjugate A = 1 := by
   ext i j
-  simp [Subsingleton.elim i j, adjugate_apply, det_eq_elem_of_subsingleton _ i, one_apply]
+  simp [Subsingleton.elim i j, adjugate_apply, det_eq_elem_of_subsingleton _ i, Matrix.one_apply]
 
 theorem adjugate_eq_one_of_card_eq_one {A : Matrix n n α} (h : Fintype.card n = 1) :
     adjugate A = 1 :=
@@ -449,7 +446,7 @@ theorem adjugate_mul_distrib_aux (A B : Matrix n n α) (hA : IsLeftRegular A.det
   rw [mul_adjugate, Matrix.mul_assoc, ← Matrix.mul_assoc B, mul_adjugate,
     smul_mul, Matrix.one_mul, Matrix.mul_smul, mul_adjugate, smul_smul, mul_comm, ← det_mul]
 
-/-- Proof follows from "The trace Cayley-Hamilton theorem" by Darij Grinberg, Section 5.3
+/-- Proof follows [D. Grinberg, *The trace Cayley-Hamilton theorem*][grinberg2025], Section 5.3.
 -/
 theorem adjugate_mul_distrib (A B : Matrix n n α) : adjugate (A * B) = adjugate B * adjugate A := by
   let g : Matrix n n α → Matrix n n α[X] := fun M =>

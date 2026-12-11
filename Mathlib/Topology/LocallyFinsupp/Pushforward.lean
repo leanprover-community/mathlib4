@@ -17,7 +17,7 @@ of algebraic cycles in algebraic geometry.
 
 ## Main declarations
 
-- `Function.locallyFinsupp.map`: If `f : X → Y` is a spectral map between spectral spaces and
+* `Function.locallyFinsupp.map`: If `f : X → Y` is a spectral map between spectral spaces and
   `c : X → R` is locally of finite support, the pushforward of `c` along `f` at `y : Y` is
   `∑ᶠ x ∈ f ⁻¹' {y}, c x * w x`, where `w : X → R` is a weight function.
 
@@ -60,8 +60,8 @@ def map (hf : IsSpectralMap f) (c : locallyFinsupp X R) : Function.locallyFinsup
       grind
     suffices (f ⁻¹' (U ∩ {z | (f ⁻¹' {z} ∩ c.support).Nonempty}) ∩ c.support).Finite from
       (this.image f).subset (fun a ha ↦ by grind [Set.Nonempty])
-    exact (c.locallyFiniteSupport.finite_inter_support_of_isCompact <| hf.2 hU.1.1 hU.1.2).subset
-      (by simp; grind)
+    exact (c.locallyFiniteSupport.finite_inter_support_of_isCompact <|
+      hf.isCompact_preimage_of_isOpen hU.1.1 hU.1.2).subset (by simp; grind)
 
 @[simp]
 lemma map_apply (hf : IsSpectralMap f) (c : locallyFinsupp X R) (y : Y) :

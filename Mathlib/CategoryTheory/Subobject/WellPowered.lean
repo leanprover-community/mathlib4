@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Well-powered categories
 
@@ -28,7 +31,6 @@ and
 -/
 
 public section
-
 
 universe w v v₂ u₁ u₂
 

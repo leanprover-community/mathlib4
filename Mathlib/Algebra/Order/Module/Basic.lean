@@ -10,6 +10,9 @@ public import Mathlib.Algebra.GroupWithZero.Invertible
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Order.Module.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Further lemmas about monotonicity of scalar multiplication
 -/
@@ -59,3 +62,20 @@ lemma sup_eq_half_smul_add_add_abs_sub' (x y : M) : x ⊔ y = (2⁻¹ : 𝕜) �
   let := invertibleOfNonzero (two_ne_zero' 𝕜); sup_eq_half_smul_add_add_abs_sub 𝕜 x y
 
 end DivisionSemiring
+
+section
+
+variable {R M : Type*} [Preorder R] [PartialOrder M] [IsDiscreteOrder M]
+
+instance (priority := low) IsDiscreteOrder.toPosSMulMono
+    [Zero R] [SMul R M] : PosSMulMono R M where
+  smul_le_smul_of_nonneg_left _ _ _ _ hb := by rw [eq_of_le hb]
+
+instance (priority := low) IsDiscreteOrder.toSMulPosMono
+    [Monoid R] [AddMonoid M] [DistribMulAction R M] : SMulPosMono R M where
+  smul_le_smul_of_nonneg_right _ hb _ _ _ := by rw [← eq_of_le hb, smul_zero, smul_zero]
+
+instance (priority := low) IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
+    [AddMonoid M] [DistribMulAction R M] : IsOrderedModule R M where
+
+end

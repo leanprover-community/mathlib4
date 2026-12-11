@@ -10,6 +10,9 @@ public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Topology.Instances.Discrete
 public import Mathlib.Topology.MetricSpace.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the integers
 
@@ -17,7 +20,6 @@ The structure of a metric space on `ℤ` is introduced in this file, induced fro
 -/
 
 public section
-
 
 noncomputable section
 

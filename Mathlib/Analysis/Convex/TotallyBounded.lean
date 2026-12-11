@@ -14,11 +14,11 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
 ## Main statements
 
-- `totallyBounded_convexHull`: The convex hull of a totally bounded set is totally bounded.
+* `totallyBounded_convexHull`: The convex hull of a totally bounded set is totally bounded.
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* [Bourbaki, _Topological Vector Spaces_][bourbaki1987]
 
 ## Tags
 

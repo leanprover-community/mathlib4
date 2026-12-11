@@ -8,12 +8,12 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 /-!
-
 # `compute_degree` and `monicity`: tactics for explicit polynomials
 
 This file defines two related tactics: `compute_degree` and `monicity`.
 
 Using `compute_degree` when the goal is of one of the seven forms
+
 * `natDegree f ≤ d` (or `<`),
 * `degree f ≤ d` (or `<`),
 * `natDegree f = d`,
@@ -31,7 +31,7 @@ Lean to try harder to close the goal.
 
 See the doc-strings for more details.
 
-## Future work
+## TODO
 
 * Currently, `compute_degree` does not deal correctly with some edge cases.  For instance,
   ```lean
@@ -46,12 +46,13 @@ See the doc-strings for more details.
 * Add support for proving goals of the from `natDegree f ≠ 0` and `degree f ≠ 0`.
 * Make sure that `degree`, `natDegree` and `coeff` are equally supported.
 
-## Implementation details
+## Implementation notes
 
 Assume that `f : R[X]` is a polynomial with coefficients in a semiring `R` and
 `d` is either in `ℕ` or in `WithBot ℕ`.
 
 If the goal has the form `natDegree f < d`, then we convert it to two separate goals:
+
 * `natDegree f ≤ ?_`, on which we apply the following steps;
 * `?_ < d`;
 
@@ -59,16 +60,19 @@ where `?_` is a metavariable that `compute_degree` computes in its process.
 We proceed similarly for `degree f < d`.
 
 If the goal has the form `natDegree f = d`, then we convert it to three separate goals:
+
 * `natDegree f ≤ d`;
 * `coeff f d = r`;
 * `r ≠ 0`.
 
 Similarly, an initial goal of the form `degree f = d` gives rise to goals of the form
+
 * `degree f ≤ d`;
 * `coeff f d = r`;
 * `r ≠ 0`.
 
 Next, we apply successively lemmas whose side-goals all have the shape
+
 * `natDegree f ≤ d`;
 * `degree f ≤ d`;
 * `coeff f d = r`;
@@ -77,13 +81,14 @@ plus possibly "numerical" identities and choices of elements in `ℕ`, `WithBot 
 
 Recursing into `f`, we break apart additions, multiplications, powers, subtractions,...
 The leaves of the process are
+
 * numerals, `C a`, `X` and `monomial a n`, to which we assign degree `0`, `1` and `a` respectively;
 * `fvar`s `f`, to which we tautologically assign degree `natDegree f`.
 -/
 
 public meta section
 
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 namespace Mathlib.Tactic.ComputeDegree
 
@@ -109,7 +114,7 @@ theorem natDegree_one_le : natDegree (1 : R[X]) ≤ 0 := natDegree_one.le
 
 theorem coeff_add_of_eq {n : ℕ} {a b : R} {f g : R[X]}
     (h_add_left : f.coeff n = a) (h_add_right : g.coeff n = b) :
-    (f + g).coeff n = a + b := by subst ‹_› ‹_›; apply coeff_add
+    (f + g).coeff n = a + b := by subst ‹_› ‹_›; apply Polynomial.coeff_add
 
 theorem coeff_mul_add_of_le_natDegree_of_eq_ite {d df dg : ℕ} {a b : R} {f g : R[X]}
     (h_mul_left : natDegree f ≤ df) (h_mul_right : natDegree g ≤ dg)
@@ -154,7 +159,8 @@ section congr_lemmas
 
 /-- The following two lemmas should be viewed as a hand-made "congr"-lemmas.
 They achieve the following goals.
-* They introduce *two* fresh metavariables replacing the given one `deg`,
+
+* They introduce _two_ fresh metavariables replacing the given one `deg`,
   one for the `natDegree ≤` computation and one for the `coeff =` computation.
   This helps `compute_degree`, since it does not "pre-estimate" the degree,
   but it "picks it up along the way".
@@ -197,7 +203,10 @@ variable [Ring R]
 theorem natDegree_intCast_le (n : ℤ) : natDegree (n : R[X]) ≤ 0 := (natDegree_intCast _).le
 
 theorem coeff_sub_of_eq {n : ℕ} {a b : R} {f g : R[X]} (hf : f.coeff n = a) (hg : g.coeff n = b) :
-    (f - g).coeff n = a - b := by subst hf hg; apply coeff_sub
+    (f - g).coeff n = a - b := by subst hf hg; apply Polynomial.coeff_sub
+
+theorem coeff_neg_of_eq {n : ℕ} {a : R} {f : R[X]} (hf : f.coeff n = a) :
+    (-f).coeff n = -a := by subst hf; apply Polynomial.coeff_neg
 
 theorem coeff_intCast_ite {n : ℕ} {a : ℤ} : (Int.cast a : R[X]).coeff n = ite (n = 0) a 0 := by
   simp only [← C_eq_intCast, coeff_C, Int.cast_ite, Int.cast_zero]
@@ -214,6 +223,7 @@ open Lean Elab Tactic Meta Expr
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of
 `natDegree f, degree f, coeff f d`.
 It returns
+
 * the function being applied on the LHS (`natDegree`, `degree`, or `coeff`),
   or else `.anonymous` if it's none of these;
 * the name of the relation (`Eq`, `LE.le` or `LT.lt`), or else `.anonymous` if it's none of these;
@@ -228,6 +238,7 @@ This is all the data needed to figure out whether `compute_degree` can make prog
 and, if so, which lemma it should apply.
 
 Sample outputs:
+
 * `natDegree (f + g) ≤ d => (natDegree, LE.le, HAdd.hAdd, d.isMVar, none)` (similarly for `=`);
 * `degree (f * g) = d => (degree, Eq, HMul.hMul, d.isMVar, none)` (similarly for `≤`);
 * `coeff (1 : ℕ[X]) c = x => (coeff, Eq, one, x.isMVar, c.isMVar)` (no `≤` option!).
@@ -245,9 +256,11 @@ def twoHeadsArgs (e : Expr) : Name × Name × (Name ⊕ Name) × List Bool := Id
     -- `Finsupp` `coeff p` applied to `n`.
     | (``DFunLike.coe, #[_, _, _, _, cf, c]) =>
       match cf.getAppFnArgs with
-        | (``Polynomial.coeff, #[_, _, pol]) => (``Polynomial.coeff, pol, [rhs.isMVar, c.isMVar])
+        | (``AddMonoidAlgebra.coeff, #[_, _, _, pol]) =>
+          (``AddMonoidAlgebra.coeff, pol, [rhs.isMVar, c.isMVar])
         | _ => return (.anonymous, eq_or_le, .inl .anonymous, [])
     | _ => return (.anonymous, eq_or_le, .inl .anonymous, [])
+  let pol := pol.consumeMData
   let head := match pol.numeral? with
     -- can I avoid the tri-splitting `n = 0`, `n = 1`, and generic `n`?
     | some 0 => .inl `zero
@@ -266,6 +279,7 @@ def twoHeadsArgs (e : Expr) : Name × Name × (Name ⊕ Name) × List Bool := Id
 /--
 `getCongrLemma (lhs_name, rel_name, Mvars?)` returns the name of a lemma that preprocesses
 one of the seven targets
+
 *  `natDegree f ≤ d`;
 *  `natDegree f < d`;
 *  `natDegree f = d`;
@@ -275,6 +289,7 @@ one of the seven targets
 *  `coeff f d = r`.
 
 The end goals are of the form
+
 * `natDegree f ≤ ?_`, `degree f ≤ ?_`, `coeff f ?_ = ?_`, or `?_ < d` with fresh metavariables;
 * `coeff f m ≠ s` with `m, s` not necessarily metavariables;
 * several equalities/inequalities between expressions and assignments for metavariables.
@@ -339,7 +354,7 @@ def dispatchLemma
           dbg_trace f!"{lem.lastComponentAsString}\n{msg}"
         lem
       match head with
-        | .inl `zero => π ``natDegree_zero_le ``degree_zero_le ``coeff_zero
+        | .inl `zero => π ``natDegree_zero_le ``degree_zero_le ``Polynomial.coeff_zero
         | .inl `one  => π ``natDegree_one_le ``degree_one_le ``coeff_one
         | .inl `many => π ``natDegree_natCast_le ``degree_natCast_le ``coeff_natCast_ite
         | .inl .anonymous => π ``le_rfl ``le_rfl ``rfl
@@ -352,7 +367,7 @@ def dispatchLemma
         | .inr ``HPow.hPow =>
           π ``natDegree_pow_le_of_le ``degree_pow_le_of_le ``coeff_pow_of_natDegree_le_of_eq_ite'
         | .inr ``Neg.neg =>
-          π ``natDegree_neg_le_of_le ``degree_neg_le_of_le ``coeff_neg
+          π ``natDegree_neg_le_of_le ``degree_neg_le_of_le ``coeff_neg_of_eq
         | .inr ``Polynomial.X =>
           π ``natDegree_X_le ``degree_X_le ``coeff_X
         | .inr ``Nat.cast =>
@@ -364,14 +379,15 @@ def dispatchLemma
         | .inr ``IntCast.intCast =>
           π ``natDegree_intCast_le ``degree_intCast_le ``coeff_intCast_ite
         | .inr ``Polynomial.monomial =>
-          π ``natDegree_monomial_le ``degree_monomial_le ``coeff_monomial
+          π ``natDegree_monomial_le ``degree_monomial_le ``coeff_monomial_apply
         | .inr ``Polynomial.C =>
           π ``natDegree_C_le ``degree_C_le ``coeff_C
         | .inr ``HSMul.hSMul =>
           π ``natDegree_smul_le_of_le ``degree_smul_le_of_le ``coeff_smul
         | _ => π ``le_rfl ``le_rfl ``rfl
 
-/-- `tryRfl mvs` takes as input a list of `MVarId`s, scans them partitioning them into two
+/--
+`tryRfl mvs` takes as input a list of `MVarId`s, scans them partitioning them into two
 lists: the goals containing some metavariables and the goals not containing any metavariable.
 
 If a goal containing a metavariable has the form `?_ = x`, `x = ?_`, where `?_` is a metavariable
@@ -399,8 +415,6 @@ def tryRfl (mvs : List MVarId) : MetaM (List MVarId) := do
         return [g]
   return (assignable.flatten ++ tried_rfl.flatten)
 
-@[deprecated (since := "2026-05-27")] alias try_rfl := tryRfl
-
 /--
 `splitApply mvs static` takes two lists of `MVarId`s.  The first list, `mvs`,
 corresponds to goals that are potentially within the scope of `compute_degree`:
@@ -410,7 +424,8 @@ namely, goals of the form
 `splitApply` determines which of these goals are actually within the scope, it applies the relevant
 lemma and returns two lists: the left-over goals of all the applications, followed by the
 concatenation of the previous `static` list, followed by the newly discovered goals outside of the
-scope of `compute_degree`. -/
+scope of `compute_degree`.
+-/
 def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId)) := do
   let (can_progress, curr_static) ← mvs.partitionM fun mv => do
     return dispatchLemma (twoHeadsArgs (← mv.getType'')) != ``id
@@ -427,6 +442,7 @@ def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId
 Although inconsequential for this function, the list of goals `false_goals` reduces to `False`
 if `norm_num`med.
 `miscomputedDegree?` extracts error information from goals of the form
+
 * `a ≠ b`, assuming it comes from `⊢ coeff_of_given_degree ≠ 0` —
   reducing to `False` means that the coefficient that was supposed to vanish, does not;
 * `a ≤ b`, assuming it comes from `⊢ degree_of_subterm ≤ degree_of_polynomial` —
@@ -517,7 +533,8 @@ elab_rules : tactic | `(tactic| compute_degree $[!%$bang]?) => focus <| withMain
             throwError Lean.MessageData.joinSep
               (m!"The given degree is '{deg}'.  However,\n" :: errors) "\n"
 
-/-- `monicity` tries to solve a goal of the form `Monic f`.
+/--
+`monicity` tries to solve a goal of the form `Monic f`.
 It converts the goal into a goal of the form `natDegree f ≤ n` and one of the form `f.coeff n = 1`
 and calls `compute_degree` on those two goals.
 

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connected limits
 
@@ -27,7 +30,6 @@ preserved by the functor `(X × -)`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -61,7 +63,6 @@ def constCocone : Cocone ((Functor.const J).obj X) where
 
 variable [IsConnected J]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `J` is a connected category, the limit of a
 constant functor `J ⥤ C` with value `X : C` identifies to `X`. -/
 def isLimitConstCone : IsLimit (constCone J X) where
@@ -73,7 +74,6 @@ def isLimitConstCone : IsLimit (constCone J X) where
       (fun _ _ f ↦ by simpa using s.w f) _ _
   uniq s m hm := by simpa using hm (Classical.arbitrary _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `J` is a connected category, the colimit of a
 constant functor `J ⥤ C` with value `X : C` identifies to `X`. -/
 def isColimitConstCocone : IsColimit (constCocone J X) where
@@ -185,12 +185,10 @@ variable {J : Type v₂} [SmallCategory J]
 
 namespace ProdPreservesConnectedLimits
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (Impl). The obvious natural transformation from (X × K -) to K. -/
 @[simps]
 def γ₂ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ K where app _ := Limits.prod.snd
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (Impl). The obvious natural transformation from (X × K -) to X -/
 @[simps]
 def γ₁ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ (Functor.const J).obj X where
@@ -198,7 +196,7 @@ def γ₁ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ (Functor.const J)
 
 /-- (Impl).
 Given a cone for (X × K -), produce a cone for K using the natural transformation `γ₂` -/
-@[simps]
+@[simps, implicit_reducible]
 def forgetCone {X : C} {K : J ⥤ C} (s : Cone (K ⋙ prod.functor.obj X)) : Cone K where
   pt := s.pt
   π := s.π ≫ γ₂ X
@@ -207,7 +205,6 @@ end ProdPreservesConnectedLimits
 
 open ProdPreservesConnectedLimits
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The functor `(X × -)` preserves any connected limit.
 Note that this functor does not preserve the two most obvious disconnected limits - that is,
 `(X × -)` does not preserve products or terminal object, e.g. `(X ⨯ A) ⨯ (X ⨯ B)` is not isomorphic

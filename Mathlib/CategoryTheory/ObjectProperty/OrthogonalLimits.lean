@@ -5,10 +5,11 @@ Authors: Blake Farman
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
-public import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
+
+import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
+import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 
 /-!
 # Orthogonals are closed under (co)limits, quotients and subobjects
@@ -26,7 +27,7 @@ see `CategoryTheory.Abelian.isTorsionClass_iff`.
 
 ## References
 
-* [S. E. Dickson, *A torsion theory for Abelian categories*][dickson1966]
+* [S. E. Dickson, _A torsion theory for Abelian categories_][dickson1966]
 -/
 
 @[expose] public section

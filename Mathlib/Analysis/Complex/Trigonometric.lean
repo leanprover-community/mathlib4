@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trigonometric and hyperbolic trigonometric functions
 
 This file contains the definitions of the sine, cosine, tangent,
 hyperbolic sine, hyperbolic cosine, and hyperbolic tangent functions.
-
 -/
 
 @[expose] public section
@@ -58,6 +60,11 @@ def cosh (z : ℂ) : ℂ :=
 @[pp_nodot, dlmf 4.28.E4]
 def tanh (z : ℂ) : ℂ :=
   sinh z / cosh z
+
+/-- The complex hyperbolic cotangent function, defined as `cosh z / sinh z` -/
+@[pp_nodot, dlmf 4.28.E7 "defined as the reciprocal of tanh"]
+def coth (z : ℂ) : ℂ :=
+  cosh z / sinh z
 
 end
 
@@ -105,6 +112,12 @@ the complex hyperbolic tangent -/
 @[pp_nodot]
 nonrec def tanh (x : ℝ) : ℝ :=
   (tanh x).re
+
+/-- The real hyperbolic cotangent function, defined as the real part of
+the complex hyperbolic cotangent -/
+@[pp_nodot]
+nonrec def coth (x : ℝ) : ℝ :=
+  (coth x).re
 
 end
 
@@ -216,6 +229,34 @@ theorem tanh_ofReal_im (x : ℝ) : (tanh x).im = 0 := by rw [← ofReal_tanh_ofR
 theorem tanh_ofReal_re (x : ℝ) : (tanh x).re = Real.tanh x :=
   rfl
 
+theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
+  rfl
+
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ := (inv_div _ _).symm
+
+@[simp]
+theorem coth_zero : coth 0 = 0 := by simp [coth]
+
+@[simp]
+theorem coth_neg : coth (-x) = -coth x := by simp [coth, div_neg]
+
+theorem coth_conj : coth (conj x) = conj (coth x) := by
+  rw [coth, sinh_conj, cosh_conj, ← map_div₀, coth]
+
+@[simp]
+theorem ofReal_coth_ofReal_re (x : ℝ) : ((coth x).re : ℂ) = coth x :=
+  conj_eq_iff_re.1 <| by rw [← coth_conj, conj_ofReal]
+
+@[simp, norm_cast]
+theorem ofReal_coth (x : ℝ) : (Real.coth x : ℂ) = coth x :=
+  ofReal_coth_ofReal_re _
+
+@[simp]
+theorem coth_ofReal_im (x : ℝ) : (coth x).im = 0 := by rw [← ofReal_coth_ofReal_re, ofReal_im]
+
+theorem coth_ofReal_re (x : ℝ) : (coth x).re = Real.coth x :=
+  rfl
+
 @[simp]
 theorem cosh_add_sinh : cosh x + sinh x = exp x := by
   rw [← mul_right_inj' (two_ne_zero' ℂ), mul_add, two_cosh, two_sinh, add_add_sub_cancel, two_mul]
@@ -297,6 +338,9 @@ theorem cosh_mul_I : cosh (x * I) = cos x := by
 theorem tanh_mul_I : tanh (x * I) = tan x * I := by
   rw [tanh_eq_sinh_div_cosh, cosh_mul_I, sinh_mul_I, mul_div_right_comm, tan]
 
+theorem coth_mul_I : coth (x * I) = -cot x * I := by
+  rw [coth_eq_cosh_div_sinh, cosh_mul_I, sinh_mul_I, cot, div_mul_eq_div_div, div_I, neg_mul]
+
 theorem cos_mul_I : cos (x * I) = cosh x := by rw [← cosh_mul_I]; ring_nf; simp
 
 theorem sin_mul_I : sin (x * I) = sinh x * I := by
@@ -309,6 +353,9 @@ theorem sin_mul_I : sin (x * I) = sinh x * I := by
 
 theorem tan_mul_I : tan (x * I) = tanh x * I := by
   rw [tan, sin_mul_I, cos_mul_I, mul_div_right_comm, tanh_eq_sinh_div_cosh]
+
+theorem cot_mul_I : cot (x * I) = -coth x * I := by
+  rw [cot, sin_mul_I, cos_mul_I, coth_eq_cosh_div_sinh, div_mul_eq_div_div, div_I, neg_mul]
 
 theorem sin_add : sin (x + y) = sin x * cos y + cos x * sin y := by
   rw [← mul_left_inj' I_ne_zero, ← sinh_mul_I, add_mul, add_mul, mul_right_comm, ← sinh_mul_I,
@@ -541,7 +588,7 @@ theorem exp_ofReal_mul_I (x : ℝ) : exp (x * I) = Real.cos x + (Real.sin x) * I
 /-- **De Moivre's formula** -/
 theorem cos_add_sin_mul_I_pow (n : ℕ) (z : ℂ) :
     (cos z + sin z * I) ^ n = cos (↑n * z) + sin (↑n * z) * I := by
-  rw [← exp_mul_I, ← exp_mul_I, ← exp_nat_mul, mul_assoc]
+  rw [← exp_mul_I, ← exp_mul_I, ← exp_natCast_mul, mul_assoc]
 
 open Finset
 
@@ -576,6 +623,17 @@ theorem sin_bound {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - (x - x ^ 3 / 6)‖
         ‖x * I‖ ^ 5 * (Nat.succ 5 * (Nat.factorial 5 * (5 : ℕ) : ℝ)⁻¹) / 2 := by
       grw [exp_bound (by simpa) (by simp), exp_bound (by simpa) (by simp)]
     _ = ‖x‖ ^ 5 / 100 := by norm_num [mul_one_div]
+
+theorem norm_sin_sub_le_norm_sin_pow_three {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - x‖ ≤ ‖sin x‖ ^ 3 := by
+  have h₁ : ‖sin x - x‖ ≤ ‖x‖ ^ 3 / 5 := by
+    have hcubic : ‖x - x ^ 3 / 6 - x‖ = ‖x‖ ^ 3 / 6 := by simp [Complex.norm_pow]
+    have hpow : ‖x‖ ^ 5 ≤ ‖x‖ ^ 3 := pow_le_pow_of_le_one (norm_nonneg x) hx (by simp)
+    linarith [sin_bound hx, norm_sub_le_norm_sub_add_norm_sub (sin x) (x - x ^ 3 / 6) x,
+      pow_nonneg (norm_nonneg x) 3]
+  have h₂ : 4 / 5 * ‖x‖ ≤ ‖sin x‖ := by
+    linarith [norm_le_norm_add_norm_sub (sin x) x,
+      pow_le_of_le_one (norm_nonneg x) hx three_ne_zero]
+  linarith [pow_le_pow_left₀ (by positivity) h₂ 3, pow_nonneg (norm_nonneg x) 3]
 
 end Complex
 
@@ -792,11 +850,26 @@ nonrec theorem tanh_eq_sinh_div_cosh : tanh x = sinh x / cosh x :=
 theorem tanh_eq (x : ℝ) : tanh x = (exp x - exp (-x)) / (exp x + exp (-x)) := by
   rw [tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq, div_div_div_cancel_right₀ two_ne_zero]
 
+theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_cosh_div_sinh]
+
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_inv_tanh]
+
+theorem coth_eq (x : ℝ) : coth x = (exp x + exp (-x)) / (exp x - exp (-x)) := by
+  rw [coth_eq_inv_tanh, tanh_eq, inv_div]
+
 @[simp]
 theorem tanh_zero : tanh 0 = 0 := by simp [tanh]
 
 @[simp]
 theorem tanh_neg : tanh (-x) = -tanh x := by simp [tanh]
+
+@[simp]
+theorem coth_zero : coth 0 = 0 := by simp [coth]
+
+@[simp]
+theorem coth_neg : coth (-x) = -coth x := by simp [coth]
 
 @[simp]
 theorem cosh_add_sinh : cosh x + sinh x = exp x := by rw [← ofReal_inj]; simp
@@ -851,6 +924,12 @@ theorem cosh_pos (x : ℝ) : 0 < Real.cosh x :=
 theorem sinh_lt_cosh : sinh x < cosh x :=
   lt_of_pow_lt_pow_left₀ 2 (cosh_pos _).le <| (cosh_sq x).symm ▸ lt_add_one _
 
+theorem neg_sinh_lt_cosh : -sinh x < cosh x := by
+  simpa using sinh_lt_cosh (-x)
+
+theorem abs_sinh_lt_cosh : |sinh x| < cosh x :=
+  abs_lt.mpr ⟨neg_lt.mp (neg_sinh_lt_cosh x), sinh_lt_cosh x⟩
+
 theorem tanh_lt_one (x : ℝ) : tanh x < 1 := by
   rw [tanh_eq]
   field_simp
@@ -878,6 +957,10 @@ theorem cos_bound {x : ℝ} (hx : |x| ≤ 1) : |cos x - (1 - x ^ 2 / 2)| ≤ |x|
 
 theorem sin_bound {x : ℝ} (hx : |x| ≤ 1) : |sin x - (x - x ^ 3 / 6)| ≤ |x| ^ 5 / 100 := by
   simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real] using Complex.sin_bound (x := x) (by simpa)
+
+theorem abs_sin_sub_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |sin x - x| ≤ |sin x| ^ 3 := by
+  simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real]
+    using Complex.norm_sin_sub_le_norm_sin_pow_three (x := x) (by simpa)
 
 theorem cos_pos_of_le_one {x : ℝ} (hx : |x| ≤ 1) : 0 < cos x :=
   calc 0 < 1 - x ^ 2 / 2 - |x| ^ 4 * (5 / 96) :=
@@ -957,21 +1040,33 @@ theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖exp (I * x)‖ = 1 := by
   rw [mul_comm, norm_exp_ofReal_mul_I]
 
 @[simp]
-theorem nnnorm_exp_ofReal_mul_I (x : ℝ) : ‖exp (x * I)‖₊ = 1 := by
-  rw [← nnnorm_norm, norm_exp_ofReal_mul_I, ← NNReal.coe_eq_one]; simp
+theorem nnNorm_exp_ofReal_mul_I (x : ℝ) : ‖exp (x * I)‖₊ = 1 := by
+  rw [← nnNorm_norm, norm_exp_ofReal_mul_I, ← NNReal.coe_eq_one]; simp
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_exp_ofReal_mul_I := nnNorm_exp_ofReal_mul_I
 
 @[simp]
-theorem nnnorm_exp_I_mul_ofReal (x : ℝ) : ‖exp (I * x)‖₊ = 1 := by
-  rw [← nnnorm_norm, norm_exp_I_mul_ofReal, ← NNReal.coe_eq_one]; simp
+theorem nnNorm_exp_I_mul_ofReal (x : ℝ) : ‖exp (I * x)‖₊ = 1 := by
+  rw [← nnNorm_norm, norm_exp_I_mul_ofReal, ← NNReal.coe_eq_one]; simp
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_exp_I_mul_ofReal := nnNorm_exp_I_mul_ofReal
 
 @[simp]
-theorem enorm_exp_ofReal_mul_I (x : ℝ) : ‖exp (x * I)‖ₑ = 1 := by
+theorem eNorm_exp_ofReal_mul_I (x : ℝ) : ‖exp (x * I)‖ₑ = 1 := by
   simp [← ENNReal.toReal_eq_one_iff]
 
+@[deprecated (since := "2026-11-06")] alias enorm_exp_ofReal_mul_I := eNorm_exp_ofReal_mul_I
+
 @[simp]
-theorem enorm_exp_I_mul_ofReal (x : ℝ) : ‖exp (I * x)‖ₑ = 1 := by
+theorem eNorm_exp_I_mul_ofReal (x : ℝ) : ‖exp (I * x)‖ₑ = 1 := by
   simp [← ENNReal.toReal_eq_one_iff]
 
+@[deprecated (since := "2026-11-06")] alias enorm_exp_I_mul_ofReal := eNorm_exp_I_mul_ofReal
+
+/--
+Length of the chord from `exp (I * x)` to `1`. For the chord between two arbitrary points, see
+`Complex.norm_sub_sq_eq_norm_sub_norm_sq_add`.
+-/
 theorem norm_exp_I_mul_ofReal_sub_one (x : ℝ) : ‖exp (I * x) - 1‖ = ‖2 * Real.sin (x / 2)‖ := by
   rw [show ‖2 * Real.sin (x / 2)‖ = ‖2 * sin (x / 2)‖ by norm_cast, two_sin]
   nth_rw 2 [← one_mul (_ - _), ← exp_zero]
@@ -994,7 +1089,7 @@ theorem norm_exp_mul_I (x : ℂ) : ‖exp (x * I)‖ = Real.exp (-x.im) := by
 
 theorem abs_one_sub_rexp_re_le (x : ℂ) : |1 - Real.exp x.re| ≤ ‖1 - exp x‖ := by
   rw [← norm_exp]
-  exact_mod_cast abs_norm_sub_norm_le (1 : ℂ) (exp x)
+  exact mod_cast abs_norm_sub_norm_le (1 : ℂ) (exp x)
 
 theorem one_sub_rexp_re_le (x : ℂ) : 1 - Real.exp x.re ≤ ‖1 - exp x‖ :=
   (le_abs_self _).trans (abs_one_sub_rexp_re_le x)

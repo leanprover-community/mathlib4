@@ -53,7 +53,7 @@ macro "∃!" xs:explicitBinders ", " b:term : term => do
 
 /--
 Pretty-printing for `ExistsUnique`, following the same pattern as pretty printing for `Exists`.
-However, it does *not* merge binders.
+However, it does _not_ merge binders.
 -/
 @[app_unexpander ExistsUnique] meta def unexpandExistsUnique : Lean.PrettyPrinter.Unexpander
   | `($(_) fun $x:ident ↦ $b)                      => `(∃! $x:ident, $b)

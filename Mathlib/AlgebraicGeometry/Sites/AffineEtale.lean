@@ -24,9 +24,9 @@ dense, which allows to show that if `S : Scheme.{u}`, then we can sheafify
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv`: The category of sheaves on the
+* `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv`: The category of sheaves on the
   small affine étale site is equivalent to the category of schemes on the small étale site.
-- `AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology`: The category of
+* `AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology`: The category of
   sheaves on the étale site with values in a Grothendieck abelian category is Grothendieck abelian.
 -/
 
@@ -112,11 +112,6 @@ instance : ((AffineEtale.Spec S).sheafPushforwardContinuous A
 instance : HasSheafify S.smallEtaleTopology A :=
   Functor.IsDenseSubsite.hasSheafify_of_isEquivalence
     (AffineEtale.topology S) S.smallEtaleTopology (AffineEtale.Spec S)
-
-instance :
-    ((AffineEtale.Spec S).sheafPushforwardContinuous A
-      (AffineEtale.topology S) S.smallEtaleTopology).IsEquivalence :=
-  Functor.isEquivalence_of_isOneHypercoverDense _ _ _ _
 
 instance : (AffineEtale.topology S).WEqualsLocallyBijective A :=
   .ofEssentiallySmall (AffineEtale.topology S)

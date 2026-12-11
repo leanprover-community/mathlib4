@@ -22,7 +22,6 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 * `Topology.ClosureCompl.IsObtainable` is the binary inductive predicate saying that a set can be
   obtained from another using the closure and complement operations.
-
 * `Topology.ClosureCompl.theFourteen` is an explicit multiset of fourteen sets obtained from a
   given set using the closure and complement operations.
 
@@ -30,7 +29,6 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 * `Topology.ClosureCompl.mem_theFourteen_iff_isObtainable`:
   a set `t` is obtainable by from `s` if and only if they are in the Multiset `theFourteen s`.
-
 * `Topology.ClosureCompl.ncard_isObtainable_le_fourteen`:
   for an arbitrary set `s`, there are at most 14 distinct sets that can be obtained from `s` using
   the closure and complement operations (the **Kuratowski closure-complement theorem**).

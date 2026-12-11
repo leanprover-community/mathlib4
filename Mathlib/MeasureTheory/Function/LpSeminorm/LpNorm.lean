@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real-valued Lᵖ norm
 
@@ -36,14 +39,18 @@ lemma lpNorm_of_not_aestronglyMeasurable (hf : ¬ AEStronglyMeasurable f μ) : l
   rw [← toReal_eLpNorm, eLpNorm_of_not_aestronglyMeasurable hf, ENNReal.toReal_top]
 
 @[simp]
-lemma lpNorm_of_not_memLp (hf' : ¬ MemLp f p μ) : lpNorm f p μ = 0 := by simp_all [MemLp, lpNorm]
+lemma lpNorm_of_not_memLp (hf' : ¬ MemLp f p μ) : lpNorm f p μ = 0 := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp only [lpNorm, eLpNorm, ↓reduceIte]
+    split_ifs <;> simp
+  · simp_all [lpNorm, memLp_iff_eLpNorm_of_ne_zero hp]
 
 @[simp] lemma lpNorm_nonneg : 0 ≤ lpNorm f p μ := by simp [lpNorm]
 
 lemma lpNorm_eq_integral_norm_rpow_toReal (hp₀ : p ≠ 0) (hp : p ≠ ∞)
     (hf : AEStronglyMeasurable f μ) :
     lpNorm f p μ = (∫ x, ‖f x‖ ^ p.toReal ∂μ) ^ p.toReal⁻¹ := by
-  rw [← toReal_eLpNorm, eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hf,
+  rw [← toReal_eLpNorm, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hf,
     ← ENNReal.toReal_rpow, ← integral_toReal]
   · simp [← ENNReal.toReal_rpow]
   · simp_rw [← ofReal_norm]
@@ -70,15 +77,15 @@ lemma ae_le_lpNorm_exponent_top (hf : MemLp f ∞ μ) : ∀ᵐ x ∂μ, ‖f x�
   have htop : eLpNormEssSup f μ ≠ ∞ := by
     simpa only [eLpNorm_exponent_top hf.aestronglyMeasurable] using hf.eLpNorm_ne_top
   filter_upwards [ae_le_eLpNormEssSup (f := f) (μ := μ)] with x hx
-  rw [← toReal_enorm, ← toReal_eLpNorm,
+  rw [← toReal_eNorm, ← toReal_eLpNorm,
     eLpNorm_exponent_top hf.aestronglyMeasurable]
-  exact (ENNReal.toReal_le_toReal enorm_ne_top htop).2 hx
+  exact (ENNReal.toReal_le_toReal eNorm_ne_top htop).2 hx
 
 lemma lpNorm_exponent_top_eq_essSup (hf : MemLp f ∞ μ) : lpNorm f ∞ μ = essSup (‖f ·‖) μ := by
   simp only [← toReal_eLpNorm,
     eLpNorm_exponent_top hf.aestronglyMeasurable, eLpNormEssSup]
-  refine ENNReal.toReal_essSup (.of_forall fun _ ↦ enorm_ne_top) ⟨lpNorm f ∞ μ, ?_⟩
-  simpa [-toReal_enorm, lpNorm] using! ae_le_lpNorm_exponent_top hf
+  refine ENNReal.toReal_essSup (.of_forall fun _ ↦ eNorm_ne_top) ⟨lpNorm f ∞ μ, ?_⟩
+  simpa [-toReal_eNorm, lpNorm] using! ae_le_lpNorm_exponent_top hf
 
 @[simp]
 lemma lpNorm_zero (p : ℝ≥0∞) (μ : Measure α) : lpNorm (0 : α → E) p μ = 0 := by simp [lpNorm]

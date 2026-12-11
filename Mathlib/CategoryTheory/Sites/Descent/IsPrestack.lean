@@ -27,15 +27,15 @@ In this file, we use the language of pseudofunctors to formalize prestacks.
 Similar notions could also be phrased in terms of fibered categories.
 In the mathematical literature, various uses of the words "prestacks" and
 "stacks" exists. Our definitions are consistent with Giraud's definition II 1.2.1
-in *Cohomologie non abélienne*: a prestack is defined by the descent of morphisms
+in _Cohomologie non abélienne_: a prestack is defined by the descent of morphisms
 condition with respect to a Grothendieck topology, and a stack by the effectiveness
-of the descent. However, contrary to Laumon and Moret-Bailly in *Champs algébriques* 3.1,
+of the descent. However, contrary to Laumon and Moret-Bailly in _Champs algébriques_ 3.1,
 we do not require that target categories are groupoids.
 
 ## References
-* [Jean Giraud, *Cohomologie non abélienne*][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, *Champs algébriques*][laumon-morel-bailly-2000]
 
+* [Jean Giraud, _Cohomologie non abélienne_][giraud1971]
+* [Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_][laumon-morel-bailly-2000]
 -/
 
 @[expose] public section
@@ -67,7 +67,6 @@ def pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.o
     (F.map g.op.toLoc).toFunctor.map φ ≫
       (F.mapComp' f₂.op.toLoc g.op.toLoc gf₂.op.toLoc (by aesop)).inv.toNatTrans.app _
 
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc]
 lemma map_eq_pullHom
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
@@ -88,7 +87,6 @@ lemma pullHom_id ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ 
   simp [pullHom, mapComp'_comp_id_hom_app, mapComp'_comp_id_inv_app,
     ← reassoc_of% Cat.Hom₂.comp_app, Iso.inv_hom_id]
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma pullHom_pullHom
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄

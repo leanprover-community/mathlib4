@@ -14,6 +14,10 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Data.Nat.Pairing
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # `Countable` deriving handler
 
@@ -97,7 +101,6 @@ theorem pair_encode_step {p : Prop} {α : Sort*} [Countable α]
     {a b : α} {m n : ℕ}
     (h : a = b → m = n → p) : Nat.pair (encode a) m = Nat.pair (encode b) n → p :=
   cons_eq_imp fun ha => h (encode_injective ha)
-
 
 /-!
 ### Implementation

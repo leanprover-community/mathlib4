@@ -36,10 +36,11 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, *Behrend’s Construction*]
+* [Bryan Gillespie, _Behrend’s Construction_]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* Behrend, F. A., "On sets of integers which contain no three terms in arithmetical progression"
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
+  progression*][behrend1946]
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 
@@ -92,7 +93,6 @@ integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphe
 `Fin n → ℕ` into a set in `ℕ` using `Behrend.map`, which preserves `ThreeAPFree` because it is
 an additive monoid homomorphism.
 -/
-
 
 /-- The box `{0, ..., d - 1}^n` as a `Finset`. -/
 def box (n d : ℕ) : Finset (Fin n → ℕ) :=
@@ -234,7 +234,6 @@ that we then optimize by tweaking the parameters. The (almost) optimal parameter
 `Behrend.nValue` and `Behrend.dValue`.
 -/
 
-
 theorem exists_large_sphere_aux (n d : ℕ) : ∃ k ∈ range (n * (d - 1) ^ 2 + 1),
     (↑(d ^ n) / ((n * (d - 1) ^ 2 :) + 1) : ℝ) ≤ #(sphere n d k) := by
   refine exists_le_card_fiber_of_nsmul_le_card_of_maps_to (fun x hx => ?_) nonempty_range_add_one ?_
@@ -366,7 +365,7 @@ theorem dValue_pos (hN₃ : 8 ≤ N) : 0 < dValue N := by
       apply le_sqrt_of_sq_le
       rw [one_pow, le_log_iff_exp_le hN₀]
       exact (exp_one_lt_d9.le.trans <| by norm_num).trans (cast_le.2 hN₃)
-    apply (mul_le_mul_of_nonneg_left this <| log_nonneg one_le_two).trans _
+    grw [this]
     rw [← mul_assoc, ← le_div_iff₀ (Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 _), div_sqrt]
     · apply log_two_mul_two_le_sqrt_log_eight.trans
       apply Real.sqrt_le_sqrt

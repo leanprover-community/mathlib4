@@ -29,8 +29,8 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+* [F. Q. Gouvêa, _p-adic numbers_][gouvea1997]
+* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
 * <https://en.wikipedia.org/wiki/P-adic_number>
 
 ## Tags
@@ -40,10 +40,9 @@ p-adic, p adic, padic, norm, valuation
 
 @[expose] public section
 
-
 /-- If `q ≠ 0`, the `p`-adic norm of a rational `q` is `p ^ (-padicValRat p q)`.
 If `q = 0`, the `p`-adic norm of `q` is `0`. -/
-def padicNorm (p : ℕ) (q : ℚ) : ℚ :=
+noncomputable def padicNorm (p : ℕ) (q : ℚ) : ℚ :=
   if q = 0 then 0 else (p : ℚ) ^ (-padicValRat p q)
 
 namespace padicNorm
@@ -54,8 +53,11 @@ variable {p : ℕ}
 
 /-- Unfolds the definition of the `p`-adic norm of `q` when `q ≠ 0`. -/
 @[simp]
-protected theorem eq_zpow_of_nonzero {q : ℚ} (hq : q ≠ 0) :
+protected theorem eq_zpow_of_ne_zero {q : ℚ} (hq : q ≠ 0) :
     padicNorm p q = (p : ℚ) ^ (-padicValRat p q) := by simp [hq, padicNorm]
+
+@[deprecated (since := "2026-10-13")]
+protected alias eq_zpow_of_nonzero := padicNorm.eq_zpow_of_ne_zero
 
 /-- The `p`-adic norm is nonnegative. -/
 protected theorem nonneg (q : ℚ) : 0 ≤ padicNorm p q :=
@@ -73,15 +75,19 @@ protected theorem zero : padicNorm p 0 = 0 := by simp [padicNorm]
 /-- The `p`-adic norm of `1` is `1`. -/
 protected theorem one : padicNorm p 1 = 1 := by simp [padicNorm]
 
-/-- The `p`-adic norm of `p` is `p⁻¹` if `p > 1`.
+/--
+The `p`-adic norm of `p` is `p⁻¹` if `p > 1`.
 
-See also `padicNorm.padicNorm_p_of_prime` for a version assuming `p` is prime. -/
+See also `padicNorm.padicNorm_p_of_prime` for a version assuming `p` is prime.
+-/
 theorem padicNorm_p (hp : 1 < p) : padicNorm p p = (p : ℚ)⁻¹ := by
-  simp [padicNorm, (pos_of_gt hp).ne', padicValNat.self hp]
+  simp [padicNorm, (pos_of_gt hp).ne', Nat.multiplicity_self hp]
 
-/-- The `p`-adic norm of `p` is `p⁻¹` if `p` is prime.
+/--
+The `p`-adic norm of `p` is `p⁻¹` if `p` is prime.
 
-See also `padicNorm.padicNorm_p` for a version assuming `1 < p`. -/
+See also `padicNorm.padicNorm_p` for a version assuming `1 < p`.
+-/
 @[simp]
 theorem padicNorm_p_of_prime [Fact p.Prime] : padicNorm p p = (p : ℚ)⁻¹ :=
   padicNorm_p <| Nat.Prime.one_lt Fact.out
@@ -89,20 +95,24 @@ theorem padicNorm_p_of_prime [Fact p.Prime] : padicNorm p p = (p : ℚ)⁻¹ :=
 /-- The `p`-adic norm of `q` is `1` if `q` is prime and not equal to `p`. -/
 theorem padicNorm_of_prime_of_ne {q : ℕ} [p_prime : Fact p.Prime] [q_prime : Fact q.Prime]
     (ne : p ≠ q) : padicNorm p q = 1 := by
-  have p : padicValRat p q = 0 := mod_cast padicValNat_primes ne
+  have p : padicValRat p q = 0 := mod_cast multiplicity_primes ne
   rw [padicNorm, p]
-  simp [q_prime.1.ne_zero]
+  simp [q_prime.out.ne_zero]
 
-/-- The `p`-adic norm of `p` is less than `1` if `1 < p`.
+/--
+The `p`-adic norm of `p` is less than `1` if `1 < p`.
 
-See also `padicNorm.padicNorm_p_lt_one_of_prime` for a version assuming `p` is prime. -/
+See also `padicNorm.padicNorm_p_lt_one_of_prime` for a version assuming `p` is prime.
+-/
 theorem padicNorm_p_lt_one (hp : 1 < p) : padicNorm p p < 1 := by
   rw [padicNorm_p hp, inv_lt_one_iff₀]
   exact mod_cast Or.inr hp
 
-/-- The `p`-adic norm of `p` is less than `1` if `p` is prime.
+/--
+The `p`-adic norm of `p` is less than `1` if `p` is prime.
 
-See also `padicNorm.padicNorm_p_lt_one` for a version assuming `1 < p`. -/
+See also `padicNorm.padicNorm_p_lt_one` for a version assuming `1 < p`.
+-/
 theorem padicNorm_p_lt_one_of_prime [Fact p.Prime] : padicNorm p p < 1 :=
   padicNorm_p_lt_one <| Nat.Prime.one_lt Fact.out
 
@@ -118,10 +128,12 @@ protected theorem neg (q : ℚ) : padicNorm p (-q) = padicNorm p q :=
 variable [hp : Fact p.Prime]
 
 /-- If `q ≠ 0`, then `padicNorm p q ≠ 0`. -/
-protected theorem nonzero {q : ℚ} (hq : q ≠ 0) : padicNorm p q ≠ 0 := by
-  rw [padicNorm.eq_zpow_of_nonzero hq]
+protected theorem ne_zero {q : ℚ} (hq : q ≠ 0) : padicNorm p q ≠ 0 := by
+  rw [padicNorm.eq_zpow_of_ne_zero hq]
   apply zpow_ne_zero
-  exact mod_cast ne_of_gt hp.1.pos
+  exact mod_cast ne_of_gt hp.out.pos
+
+@[deprecated (since := "2026-10-13")] protected alias nonzero := padicNorm.ne_zero
 
 /-- If the `p`-adic norm of `q` is 0, then `q` is `0`. -/
 theorem zero_of_padicNorm_eq_zero {q : ℚ} (h : padicNorm p q = 0) : q = 0 := by
@@ -129,7 +141,7 @@ theorem zero_of_padicNorm_eq_zero {q : ℚ} (h : padicNorm p q = 0) : q = 0 := b
   unfold padicNorm at h; rw [ite_eq_right hq] at h
   apply absurd h
   apply zpow_ne_zero
-  exact mod_cast hp.1.ne_zero
+  exact mod_cast hp.out.ne_zero
 
 /-- The `p`-adic norm is multiplicative. -/
 @[simp]
@@ -138,21 +150,21 @@ protected theorem mul (q r : ℚ) : padicNorm p (q * r) = padicNorm p q * padicN
   else
     if hr : r = 0 then by simp [hr]
     else by
-      have : (p : ℚ) ≠ 0 := by simp [hp.1.ne_zero]
+      have : (p : ℚ) ≠ 0 := by simp [hp.out.ne_zero]
       simp [padicNorm, *, padicValRat.mul, zpow_add₀ this, mul_comm]
 
 /-- The `p`-adic norm respects division. -/
 @[simp]
 protected theorem div (q r : ℚ) : padicNorm p (q / r) = padicNorm p q / padicNorm p r :=
   if hr : r = 0 then by simp [hr]
-  else eq_div_of_mul_eq (padicNorm.nonzero hr) (by rw [← padicNorm.mul, div_mul_cancel₀ _ hr])
+  else eq_div_of_mul_eq (padicNorm.ne_zero hr) (by rw [← padicNorm.mul, div_mul_cancel₀ _ hr])
 
 /-- The `p`-adic norm of an integer is at most `1`. -/
 protected theorem of_int (z : ℤ) : padicNorm p z ≤ 1 := by
   obtain rfl | hz := eq_or_ne z 0
   · simp
   · rw [padicNorm, ite_eq_right (mod_cast hz)]
-    exact zpow_le_one_of_nonpos₀ (mod_cast hp.1.one_le) (by simp)
+    exact zpow_le_one_of_nonpos₀ (mod_cast hp.out.one_le) (by simp)
 
 private theorem nonarchimedean_aux {q r : ℚ} (h : padicValRat p q ≤ padicValRat p r) :
     padicNorm p (q + r) ≤ max (padicNorm p q) (padicNorm p r) :=
@@ -168,7 +180,7 @@ private theorem nonarchimedean_aux {q r : ℚ} (h : padicValRat p q ≤ padicVal
         apply le_max_iff.2
         left
         apply zpow_le_zpow_right₀
-        · exact mod_cast le_of_lt hp.1.one_lt
+        · exact mod_cast le_of_lt hp.out.one_lt
         · apply neg_le_neg
           have : padicValRat p q = min (padicValRat p q) (padicValRat p r) := (min_eq_left h).symm
           rw [this]
@@ -221,7 +233,7 @@ theorem dvd_iff_norm_le {n : ℕ} {z : ℤ} : ↑(p ^ n) ∣ z ↔ padicNorm p z
       rw [← FiniteMultiplicity.pow_dvd_iff_le_multiplicity]
       · norm_cast
       · apply Int.finiteMultiplicity_iff.2 ⟨by simp [hp.out.ne_one], mod_cast hz⟩
-    · exact_mod_cast hp.out.one_lt
+    · exact mod_cast hp.out.one_lt
 
 /-- The `p`-adic norm of an integer `m` is one iff `p` doesn't divide `m`. -/
 theorem int_eq_one_iff (m : ℤ) : padicNorm p m = 1 ↔ ¬(p : ℤ) ∣ m := by

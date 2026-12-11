@@ -11,6 +11,9 @@ public import Mathlib.Basic.SProd
 public import Mathlib.Control.Functor
 public import Mathlib.Data.Nat.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions on lists
 
@@ -36,7 +39,7 @@ instance [DecidableEq α] : SDiff (List α) :=
 def getI [Inhabited α] (l : List α) (n : Nat) : α :=
   getD l n default
 
-/-- The head of a list, or the default element of the type is the list is `nil`. -/
+/-- The head of a list, or the default element of the type if the list is `nil`. -/
 def headI [Inhabited α] : List α → α
   | [] => default
   | (a :: _) => a
@@ -112,7 +115,6 @@ def foldrIdxM {α β} (f : ℕ → α → β → m β) (b : β) (as : List α) :
     (pure b)
 
 end foldIdxM
-
 
 section mapIdxM
 
@@ -340,7 +342,6 @@ map₂Right' prod.mk [1, 2] ['a'] = ([(some 1, 'a')], [2])
 def map₂Right' (f : Option α → β → γ) (as : List α) (bs : List β) : List γ × List α :=
   map₂Left' (flip f) bs as
 
-
 /-- Left-biased version of `List.map₂`. `map₂Left f as bs` applies `f` to each pair
 `aᵢ ∈ as` and `bᵢ ∈ bs`. If `bs` is shorter than `as`, `f` is applied to `none`
 for the remaining `aᵢ`.
@@ -379,7 +380,6 @@ def map₂Right (f : Option α → β → γ) (as : List α) (bs : List β) : Li
 -/
 def mapAsyncChunked {α β} (f : α → β) (xs : List α) (chunk_size := 1024) : List β :=
   ((xs.toChunks chunk_size).map fun xs => Task.spawn fun _ => List.map f xs).flatMap Task.get
-
 
 /-!
 We add some n-ary versions of `List.zipWith` for functions with more than two arguments.

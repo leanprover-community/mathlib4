@@ -22,19 +22,18 @@ measure.
 
 ## Main definitions
 
-- `char he hL w : V →ᵇ ℂ`: Bounded continuous mapping `fun v ↦ e (L v w)` from `V` to `ℂ`, where
+* `char he hL w : V →ᵇ ℂ`: Bounded continuous mapping `fun v ↦ e (L v w)` from `V` to `ℂ`, where
   `e` is a continuous additive character and `L : V →ₗ[ℝ] W →ₗ[ℝ] ℝ` is a continuous bilinear map.
-- `charPoly he hL : W → ℂ`: The `StarSubalgebra ℂ (V →ᵇ ℂ)` consisting of `ℂ`-linear combinations of
+* `charPoly he hL : W → ℂ`: The `StarSubalgebra ℂ (V →ᵇ ℂ)` consisting of `ℂ`-linear combinations of
   `char he hL w`, where `w : W`.
 
 ## Main statements
 
-- `ext_of_char_eq`: If `e` and `L` are non-trivial, then `char he hL w, w : W` separates
+* `ext_of_char_eq`: If `e` and `L` are non-trivial, then `char he hL w, w : W` separates
   points in `V`.
-- `star_mem_range_charAlgHom`: The family of `ℂ`-linear combinations of `char he hL w, w : W`, is
+* `star_mem_range_charAlgHom`: The family of `ℂ`-linear combinations of `char he hL w, w : W`, is
   closed under `star`.
-- `separatesPoints_charPoly`: The family `charPoly he hL w, w : W` separates points in `V`.
-
+* `separatesPoints_charPoly`: The family `charPoly he hL w, w : W` separates points in `V`.
 -/
 
 @[expose] public section
@@ -89,8 +88,8 @@ theorem ext_of_char_eq (he : Continuous e) (he' : e ≠ 1)
   simp only [map_sub, LinearMap.sub_apply, char_apply, ne_eq]
   rw [← div_eq_one_iff_eq (Circle.coe_ne_zero _), div_eq_inv_mul, ← Metric.unitSphere.coe_inv,
     ← e.map_neg_eq_inv, ← Submonoid.coe_mul, ← e.map_add_eq_mul, OneMemClass.coe_eq_one]
-  simp only [map_sub, LinearMap.sub_apply, LinearMap.zero_apply, AddChar.one_apply,
-    map_smul, smul_eq_mul] at ha hw ⊢
+  simp only [one_apply, ne_eq, map_sub, LinearMap.sub_apply, LinearMap.zero_apply, map_smul,
+    smul_eq_mul] at ha hw ⊢
   #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
   It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new

@@ -10,6 +10,9 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence to ±infinity in ordered commutative monoids
 -/
@@ -86,7 +89,7 @@ theorem Tendsto.atBot_mul_atBot (hf : Tendsto f l atBot) (hg : Tendsto g l atBot
 theorem Tendsto.atTop_pow (hf : Tendsto f l atTop) {n : ℕ} (hn : 0 < n) :
     Tendsto (fun x => f x ^ n) l atTop := by
   refine tendsto_atTop_mono' _ ((hf.eventually_ge_atTop 1).mono fun x hx ↦ ?_) hf
-  simpa only [pow_one] using pow_le_pow_right' hx hn
+  exact le_self_pow hx hn.ne'
 
 @[to_additive nsmul_atBot]
 theorem Tendsto.atBot_pow (hf : Tendsto f l atBot) {n : ℕ} (hn : 0 < n) :

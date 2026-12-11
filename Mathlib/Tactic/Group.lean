@@ -21,8 +21,8 @@ some `ring_nf` invocations.
 
 ## TODO
 
-- Surface non-progress-related errors from `repeat`.
-- Allow `group`s `ifUnchanged` behavior to be configurable.
+* Surface non-progress-related errors from `repeat`.
+* Allow `group`s `ifUnchanged` behavior to be configurable.
 
 ## Tags
 

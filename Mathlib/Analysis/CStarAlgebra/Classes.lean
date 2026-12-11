@@ -15,11 +15,10 @@ This file defines classes for complex C⋆-algebras. These are (unital or non-un
 noncommutative) Banach algebra over `ℂ` with an antimultiplicative conjugate-linear involution
 (`star`) satisfying the C⋆-identity `∥star x * x∥ = ∥x∥ ^ 2`.
 
-## Notes
+## Implementation notes
 
 These classes are not defined in `Mathlib/Analysis/CStarAlgebra/Basic.lean` because they require
 heavier imports.
-
 -/
 
 public section
@@ -171,10 +170,12 @@ noncomputable instance [CommCStarAlgebra A] : CommCStarAlgebra Aᵐᵒᵖ where
 end MulOpposite
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital C⋆-algebra is a C⋆-algebra.
+/--
+A unital non-unital C⋆-algebra is a C⋆-algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toCStarAlgebra {A : Type*} [NonUnitalCStarAlgebra A] [IsUnital A] :
     CStarAlgebra A where
   __ := ‹NonUnitalCStarAlgebra A›
@@ -182,9 +183,11 @@ noncomputable abbrev IsUnital.toCStarAlgebra {A : Type*} [NonUnitalCStarAlgebra 
   __ := toAlgebra
 
 attribute [local instance] IsUnital.toCStarAlgebra in
-/-- A unital non-unital commutative C⋆-algebra is a commutative C⋆-algebra.
+/--
+A unital non-unital commutative C⋆-algebra is a commutative C⋆-algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toCommCStarAlgebra {A : Type*} [NonUnitalCommCStarAlgebra A]
     [IsUnital A] : CommCStarAlgebra A where

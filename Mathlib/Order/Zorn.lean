@@ -17,11 +17,13 @@ This file proves several formulations of Zorn's Lemma.
 
 The primary statement of Zorn's lemma is `exists_maximal_of_chains_bounded`. Then it is specialized
 to particular relations:
+
 * `(≤)` with `zorn_le`
 * `(⊆)` with `zorn_subset`
 * `(⊇)` with `zorn_superset`
 
 Lemma names carry modifiers:
+
 * `₀`: Quantifies over a set, as opposed to over a type.
 * `_nonempty`: Doesn't ask to prove that the empty chain is bounded and lets you give an element
   that will be smaller than the maximal element found (the maximal element is no smaller than any

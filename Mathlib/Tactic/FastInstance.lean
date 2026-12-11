@@ -37,6 +37,7 @@ def error {α : Type _} (trace : Array Name) (m : MessageData) : MetaM α :=
 
 /--
 Core algorithm for normalizing instances.
+
 * Ideally, the term is replaced with a synthesized instance.
 * If not, it is reduced to a constructor
   and each instance implicit field is given the same treatment.

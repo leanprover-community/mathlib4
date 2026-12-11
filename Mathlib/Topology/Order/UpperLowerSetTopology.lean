@@ -23,15 +23,16 @@ topology does not coincide with the lower topology.
 
 ## Main statements
 
-- `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
-- `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
-- `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
-- `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
+* `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
+* `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
+* `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
+* `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
   functions
-- `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
+* `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
   set topology to a preorder with the upper topology is continuous.
 
 We provide the upper set topology in three ways (and similarly for the lower set topology):
+
 * `Topology.upperSet`: The upper set topology as a `TopologicalSpace α`
 * `Topology.IsUpperSet`: Prop-valued mixin typeclass stating that an existing topology is the upper
   set topology.
@@ -57,9 +58,11 @@ variable {α β γ : Type*}
 
 namespace Topology
 
-/-- Topology whose open sets are upper sets.
+/--
+Topology whose open sets are upper sets.
 
-Note: In general the upper set topology does not coincide with the upper topology. -/
+Note: In general the upper set topology does not coincide with the upper topology.
+-/
 @[instance_reducible]
 def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsUpperSet
@@ -67,9 +70,11 @@ def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   isOpen_inter _ _ := IsUpperSet.inter
   isOpen_sUnion _ := isUpperSet_sUnion
 
-/-- Topology whose open sets are lower sets.
+/--
+Topology whose open sets are lower sets.
 
-Note: In general the lower set topology does not coincide with the lower topology. -/
+Note: In general the lower set topology does not coincide with the lower topology.
+-/
 @[instance_reducible]
 def lowerSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsLowerSet

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about the support of an element of a skew monoid algebra
 
@@ -30,8 +33,6 @@ variable [AddCommMonoid k] {a : G} {b : k}
 
 @[simp] lemma support_single (a : G) (h : b ≠ 0) : (single a b).support = {a} :=
   Finsupp.support_single _ h
-
-@[deprecated (since := "2026-05-05")] alias support_single_ne_zero := support_single
 
 theorem support_single_subset : (single a b).support ⊆ {a} := Finsupp.support_single_subset
 

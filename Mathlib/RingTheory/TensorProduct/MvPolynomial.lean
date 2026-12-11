@@ -8,8 +8,10 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Tensor Product of (multivariate) polynomial rings
 
 Let `Semiring R`, `Algebra R S` and `Module R N`.
@@ -22,14 +24,14 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
   `MvPolynomial σ R ⊗[R] N ≃ₗ[R] (σ →₀ ℕ) →₀ N`
   such that `MvPolynomial.scalarRTensor (p ⊗ₜ[R] n) d = coeff d p • n`
   for `p : MvPolynomial σ R`, `n : N` and `d : σ →₀ ℕ`, by
-
 * `MvPolynomial.rTensorAlgHom`, the algebra morphism from the tensor product
   of a polynomial algebra by an algebra to a polynomial algebra
 * `MvPolynomial.rTensorAlgEquiv`, `MvPolynomial.scalarRTensorAlgEquiv`,
   the tensor product of a polynomial algebra by an algebra
   is algebraically equivalent to a polynomial algebra
 
-## TODO :
+## TODO
+
 * `MvPolynomial.rTensor` could be phrased in terms of `AddMonoidAlgebra`, and
   `MvPolynomial.rTensor` then has `smul` by the polynomial algebra.
 * `MvPolynomial.rTensorAlgHom` and `MvPolynomial.scalarRTensorAlgEquiv`
@@ -37,7 +39,6 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
 -/
 
 @[expose] public section
-
 
 universe u v
 

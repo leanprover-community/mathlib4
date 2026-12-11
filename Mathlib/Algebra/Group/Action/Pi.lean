@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Set.Piecewise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pi instances for multiplicative actions
 
@@ -116,6 +119,10 @@ is not present. -/
 /-- Non-dependent version of `Pi.vadd`. Lean gets confused by the dependent instance
 if this is not present. -/]
 instance hasSMul {α : Type*} [SMul M α] : SMul M (ι → α) := Pi.instSMul
+
+protected lemma smul_def {R E X : Type*} [SMul R E] (c : R) (f : X → E) :
+    (fun (_ : X) ↦ c) • f = c • f :=
+  rfl
 
 /-- Non-dependent version of `Pi.smulCommClass`. Lean gets confused by the dependent instance if
 this is not present. -/

@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # Invertible elements
 
@@ -72,7 +76,6 @@ See Zulip: [https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topi
 ## Tags
 
 invertible, inverse element, invOf, a half, one half, a third, one third, ½, ⅓
-
 -/
 
 @[expose] public section

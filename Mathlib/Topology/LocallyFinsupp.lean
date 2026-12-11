@@ -692,7 +692,7 @@ lemma restrictOrderMonoidHom_apply [AddCommGroup Y] [LinearOrder Y] {V : Set X}
     restrictOrderMonoidHom h D = D.restrict h := by rfl
 
 /--
-Present a function with with finite support as a finsum of singleton indicator functions.
+Present a function with finite support as a finsum of singleton indicator functions.
 -/
 @[simp] lemma sum_apply_smul_single_eq_self [DecidableEq X] [AddCommMonoid Y] {U : Set X}
     {F : Function.locallyFinsuppWithin U Y} (h : F.support.Finite) :
@@ -775,7 +775,6 @@ lemma _root_.Function.locallyFinsupp.disjoint_nhdsWithin_cofinite
     Disjoint (𝓝[f.support] p) cofinite :=
   disjoint_nhdsWithin_cofinite_of_mem f p (mem_univ _)
 
-
 /-!
 ### Composition a.k.a. `mapRange`
 
@@ -809,7 +808,6 @@ theorem support_mapRange_subset (f : Y → Z) (hf : f 0 = 0) (g : locallyFinsupp
 
 end MapRange
 
-
 section Truncation
 
 /-!
@@ -836,7 +834,7 @@ noncomputable abbrev truncate₁ [One Y] [ZeroLEOneClass Y] (D : locallyFinsuppW
     locallyFinsuppWithin U Y := D.truncate 1 zero_le_one
 
 /-- Evaluation of the truncation. -/
-@[simp] lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
+lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
     D.truncate y hy z = min (D z) y := by simp
 
 /-- Truncation of the zero function. -/

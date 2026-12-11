@@ -24,7 +24,6 @@ variable {α β : Type*} [DecidableEq α]
 
 /-! ### dedup -/
 
-
 /-- `dedup s` removes duplicates from `s`, yielding a `nodup` multiset. -/
 def dedup (s : Multiset α) : Multiset α :=
   Quot.liftOn s (fun l => (l.dedup : Multiset α)) fun _ _ p => Quot.sound p.dedup
@@ -76,7 +75,7 @@ alias ⟨_, Nodup.dedup⟩ := dedup_eq_self
 
 theorem count_dedup (m : Multiset α) (a : α) : m.dedup.count a = if a ∈ m then 1 else 0 :=
   Quot.induction_on m fun _ => by
-    simp only [quot_mk_to_coe'', coe_dedup, mem_coe, coe_count]
+    simp only [quot_mk_to_coe', coe_dedup, mem_coe, coe_count]
     apply List.count_dedup _ _
 
 @[simp]

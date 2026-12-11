@@ -26,7 +26,6 @@ We also define a predicate saying that `f ∘ torusMap c R` is integrable on the
 
 * `torusMap c R`: the generalized multidimensional exponential map from `ℝⁿ` to `ℂⁿ` that sends
   $θ=(θ_0,…,θ_{n-1})$ to $z=(z_0,…,z_{n-1})$, where $z_k= c_k + R_ke^{θ_k i}$;
-
 * `TorusIntegrable f c R`: a function `f : ℂⁿ → E` is integrable over the generalized torus
   with center `c : ℂⁿ` and radius `R : ℝⁿ` if `f ∘ torusMap c R` is integrable on the
   closed cube `Icc (0 : ℝⁿ) (fun _ ↦ 2 * π)`;
@@ -42,14 +41,14 @@ We also define a predicate saying that `f ∘ torusMap c R` is integrable on the
 
 ## Notation
 
-- `ℝ⁰`, `ℝ¹`, `ℝⁿ`, `ℝⁿ⁺¹`: local notation for `Fin 0 → ℝ`, `Fin 1 → ℝ`, `Fin n → ℝ`, and
+* `ℝ⁰`, `ℝ¹`, `ℝⁿ`, `ℝⁿ⁺¹`: local notation for `Fin 0 → ℝ`, `Fin 1 → ℝ`, `Fin n → ℝ`, and
   `Fin (n + 1) → ℝ`, respectively;
-- `ℂ⁰`, `ℂ¹`, `ℂⁿ`, `ℂⁿ⁺¹`: local notation for `Fin 0 → ℂ`, `Fin 1 → ℂ`, `Fin n → ℂ`, and
+* `ℂ⁰`, `ℂ¹`, `ℂⁿ`, `ℂⁿ⁺¹`: local notation for `Fin 0 → ℂ`, `Fin 1 → ℂ`, `Fin n → ℂ`, and
   `Fin (n + 1) → ℂ`, respectively;
-- `∯ z in T(c, R), f z`: notation for `torusIntegral f c R`;
-- `∮ z in C(c, R), f z`: notation for `circleIntegral f c R`, defined elsewhere;
-- `∏ k, f k`: notation for `Finset.prod`, defined elsewhere;
-- `π`: notation for `Real.pi`, defined elsewhere.
+* `∯ z in T(c, R), f z`: notation for `torusIntegral f c R`;
+* `∮ z in C(c, R), f z`: notation for `circleIntegral f c R`, defined elsewhere;
+* `∏ k, f k`: notation for `Finset.prod`, defined elsewhere;
+* `π`: notation for `Real.pi`, defined elsewhere.
 
 ## Tags
 
@@ -57,7 +56,6 @@ integral, torus
 -/
 
 @[expose] public section
-
 
 variable {n : ℕ}
 variable {E : Type*} [NormedAddCommGroup E]
@@ -180,7 +178,7 @@ theorem norm_torusIntegral_le_of_norm_le_const {C : ℝ} (hf : ∀ θ, ‖f (tor
         calc
           ‖(∏ i : Fin n, R i * exp (θ i * I) * I : ℂ) • f (torusMap c R θ)‖ =
               (∏ i : Fin n, |R i|) * ‖f (torusMap c R θ)‖ := by simp [norm_smul]
-          _ ≤ (∏ i : Fin n, |R i|) * C := mul_le_mul_of_nonneg_left (hf _) <| by positivity
+          _ ≤ (∏ i : Fin n, |R i|) * C := by grw [hf]
     _ = ((2 * π) ^ (n : ℕ) * ∏ i, |R i|) * C := by
       simp only [Pi.zero_def, Real.volume_Icc_pi_toReal fun _ => Real.two_pi_pos.le, sub_zero,
         Fin.prod_const, mul_assoc, mul_comm ((2 * π) ^ (n : ℕ))]

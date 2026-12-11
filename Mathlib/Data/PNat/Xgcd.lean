@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Data.PNat.Prime
 
-import Mathlib.Algebra.Order.Sub.Basic
 import Mathlib.Tactic.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Euclidean algorithm for ℕ
 
 This file sets up a version of the Euclidean algorithm that only works with natural numbers.
 Given `0 < a, b`, it computes the unique `(w, x, y, z, d)` such that the following identities hold:
+
 * `a = (w + x) d`
 * `b = (y + z) d`
 * `w * z = x * y + 1`
@@ -37,7 +40,6 @@ See `Nat.Xgcd` for a very similar algorithm allowing values in `ℤ`.
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -141,7 +143,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   dsimp [IsSpecial, IsSpecial']
   let ⟨wp, x, y, zp, ap, bp⟩ := u
-  constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
+  constructor <;> intro h <;> simp only [w, succPNat, Nat.succ_eq_add_one, z] at * <;>
     simp only [← coe_inj, mul_coe, mk_coe] at *
   · simp_all [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,

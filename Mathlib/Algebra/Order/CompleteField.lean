@@ -72,7 +72,6 @@ the rationals. Hence we define `LinearOrderedField.cutMap β : α → Set β` wh
 "rationals in `β`" that are less than `a`.
 -/
 
-
 section CutMap
 
 variable [Field α] [LinearOrder α]
@@ -145,7 +144,6 @@ open LinearOrderedField
 
 `LinearOrderedField.cutMap` spits out a `Set β`. To get something in `β`, we now take the supremum.
 -/
-
 
 section InducedMap
 
@@ -284,8 +282,9 @@ def inducedOrderRingIso : β ≃+*o γ :=
     map_le_map_iff' := by
       dsimp
       refine ⟨fun h => ?_, fun h => inducedMap_mono _ _ h⟩
-      convert inducedMap_mono γ β h <;>
-      · rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
+      convert inducedMap_mono γ β h
+      all_goals
+        rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
         dsimp
         rw [inducedMap_inv_self β γ _] }
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The convolution monoid.
 
@@ -21,31 +24,39 @@ open MonoidalCategory
 open MonObj ComonObj
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
-/--
-The morphisms in `C` between the underlying objects of a pair of bimonoids in `C` naturally have a
-(set-theoretic) monoid structure. -/
-def Conv (M N : C) : Type v₁ := M ⟶ N
+/-- A morphism equipped with the convolution operations when its source is a comonoid and its
+target is a monoid. -/
+@[ext]
+structure Conv (M N : C) : Type v₁ where
+  /-- The underlying morphism. -/
+  hom : M ⟶ N
 
 namespace Conv
 
 variable {M : C} {N : C} [ComonObj M] [MonObj N]
 
+@[simps]
 instance : One (Conv M N) where
-  one := ε[M] ≫ η[N]
+  one := ⟨ε[M] ≫ η[N]⟩
 
-theorem one_eq : (1 : Conv M N) = ε[M] ≫ η[N] := rfl
-
+@[simps]
 instance : Mul (Conv M N) where
-  mul := fun f g => Δ[M] ≫ f ▷ M ≫ N ◁ g ≫ μ[N]
+  mul f g := ⟨Δ[M] ≫ f.hom ▷ M ≫ N ◁ g.hom ≫ μ[N]⟩
 
-theorem mul_eq (f g : Conv M N) : f * g = Δ[M] ≫ f ▷ M ≫ N ◁ g ≫ μ[N] := rfl
+@[deprecated (since := "2026-12-06")] alias one_eq := one_hom
 
-set_option backward.isDefEq.respectTransparency.types false in
+@[deprecated (since := "2026-12-06")] alias mul_eq := mul_hom
+
 instance : Monoid (Conv M N) where
-  one_mul f := by simp [one_eq, mul_eq, ← whisker_exchange_assoc]
-  mul_one f := by simp [one_eq, mul_eq, ← whisker_exchange_assoc]
+  one_mul f := by
+    ext
+    simp [← whisker_exchange_assoc]
+  mul_one f := by
+    ext
+    simp [← whisker_exchange_assoc]
   mul_assoc f g h := by
-    simp only [mul_eq]
+    ext
+    simp only [mul_hom]
     simp only [comp_whiskerRight, whisker_assoc, Category.assoc,
       MonoidalCategory.whiskerLeft_comp]
     slice_lhs 7 8 =>

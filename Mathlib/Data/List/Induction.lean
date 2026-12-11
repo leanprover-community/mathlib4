@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Induction principles for lists -/
 
 @[expose] public section
@@ -74,7 +77,6 @@ theorem bidirectionalRec_nil {motive : List α → Sort*}
     (nil : motive []) (singleton : ∀ a : α, motive [a])
     (cons_append : ∀ (a : α) (l : List α) (b : α), motive l → motive (a :: (l ++ [b]))) :
     bidirectionalRec nil singleton cons_append [] = nil := by grind [bidirectionalRec]
-
 
 @[simp]
 theorem bidirectionalRec_singleton {motive : List α → Sort*}

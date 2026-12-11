@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Valuation.Integers
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valuation Rings
 
@@ -27,6 +30,7 @@ there is a natural valuation `Valuation A K` on `K` with values in `value_group 
 the image of `A` under `algebraMap A K` agrees with `(Valuation A K).integer`.
 
 We also provide the equivalence of the following notions for a domain `R` in `ValuationRing.TFAE`.
+
 1. `R` is a valuation ring.
 2. For each `x : FractionRing K`, either `x` or `x⁻¹` is in `R`.
 3. "divides" is a total relation on the elements of `R`.
@@ -36,13 +40,12 @@ We also provide the equivalence of the following notions for a domain `R` in `Va
 We also show that, given a valuation `v` on a field `K`, the ring of valuation integers is a
 valuation ring and `K` is the fraction field of this ring.
 
-## Implementation details
+## Implementation notes
 
 The Mathlib definition of a valuation ring requires `IsDomain A` even though the condition
 does not mention zero divisors. Thus, there is a technical `PreValuationRing A` that
 is defined in further generality that can be used in places where the ring cannot be a domain.
 The `ValuationRing` class is kept to be in sync with the literature.
-
 -/
 
 @[expose] public section
@@ -406,7 +409,7 @@ instance (priority := 100) [IsLocalRing R] [IsBezout R] : ValuationRing R := by
 theorem iff_local_bezout_domain : ValuationRing R ↔ IsLocalRing R ∧ IsBezout R :=
   ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
 
-protected theorem TFAE (R : Type u) [CommRing R] [IsDomain R] :
+theorem tfae (R : Type u) [CommRing R] [IsDomain R] :
     List.TFAE
       [ValuationRing R,
         ∀ x : FractionRing R, IsLocalization.IsInteger R x ∨ IsLocalization.IsInteger R x⁻¹,
@@ -416,6 +419,8 @@ protected theorem TFAE (R : Type u) [CommRing R] [IsDomain R] :
   tfae_have 1 ↔ 4 := iff_ideal_total
   tfae_have 1 ↔ 5 := iff_local_bezout_domain
   tfae_finish
+
+@[deprecated (since := "2026-10-27")] protected alias TFAE := tfae
 
 end
 

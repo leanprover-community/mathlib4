@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.Logic.Small.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Essentially small categories.
 
@@ -24,7 +27,6 @@ the type `Skeleton C` is `w`-small, and `C` is `w`-locally small.
 -/
 
 @[expose] public section
-
 
 universe w w' v v' u u'
 
@@ -234,10 +236,10 @@ theorem essentiallySmall_iff (C : Type u) [Category.{v} C] :
     fconstructor
     · rcases h with ⟨S, 𝒮, ⟨e⟩⟩
       refine ⟨⟨Skeleton S, ⟨?_⟩⟩⟩
-      exact e.skeletonEquiv
+      exact e.skeletonIsoCat.objEquiv
     · infer_instance
   · rintro ⟨⟨S, ⟨e⟩⟩, L⟩
-    let e' := (ShrinkHoms.equivalence C).skeletonEquiv.symm
+    let e' := (ShrinkHoms.equivalence C).skeletonIsoCat.objEquiv.symm
     exact ⟨⟨InducedCategory _ (e'.trans e).symm, inferInstance,
       ⟨(ShrinkHoms.equivalence C).trans
       ((skeletonEquivalence (ShrinkHoms C)).symm.trans
@@ -268,7 +270,7 @@ instance essentiallySmall_fullSubcategory_mem (s : Set C) [Small.{w} s] [Locally
     EssentiallySmall.{w} (ObjectProperty.FullSubcategory (· ∈ s)) :=
   suffices Small.{w} (ObjectProperty.FullSubcategory (· ∈ s)) from
     essentiallySmall_of_small_of_locallySmall _
-  small_of_injective (f := fun x => (⟨x.1, x.2⟩ : s)) (by cat_disch)
+  small_of_injective (f := fun x => (⟨x.obj, x.property⟩ : s)) (by cat_disch)
 
 end FullSubcategory
 

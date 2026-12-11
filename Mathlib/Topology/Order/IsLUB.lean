@@ -28,6 +28,7 @@ section OrderTopology
 
 variable [TopologicalSpace α] [LinearOrder α] [OrderTopology α]
 
+@[to_dual]
 theorem IsLUB.frequently_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
     ∃ᶠ x in 𝓝[≤] a, x ∈ s := by
   rcases hs with ⟨a', ha'⟩
@@ -38,32 +39,21 @@ theorem IsLUB.frequently_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.None
     rcases ha.exists_between hba with ⟨b', hb's, hb'⟩
     exact hb hb' hb's
 
+@[to_dual]
 theorem IsLUB.frequently_nhds_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
     ∃ᶠ x in 𝓝 a, x ∈ s :=
   (ha.frequently_mem hs).filter_mono inf_le_left
 
-theorem IsGLB.frequently_mem {a : α} {s : Set α} (ha : IsGLB s a) (hs : s.Nonempty) :
-    ∃ᶠ x in 𝓝[≥] a, x ∈ s :=
-  IsLUB.frequently_mem (α := αᵒᵈ) ha hs
-
-theorem IsGLB.frequently_nhds_mem {a : α} {s : Set α} (ha : IsGLB s a) (hs : s.Nonempty) :
-    ∃ᶠ x in 𝓝 a, x ∈ s :=
-  (ha.frequently_mem hs).filter_mono inf_le_left
-
+@[to_dual]
 theorem IsLUB.mem_closure {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) : a ∈ closure s :=
   (ha.frequently_nhds_mem hs).mem_closure
 
-theorem IsGLB.mem_closure {a : α} {s : Set α} (ha : IsGLB s a) (hs : s.Nonempty) : a ∈ closure s :=
-  (ha.frequently_nhds_mem hs).mem_closure
-
+@[to_dual]
 theorem IsLUB.nhdsWithin_neBot {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
     NeBot (𝓝[s] a) :=
   mem_closure_iff_nhdsWithin_neBot.1 (ha.mem_closure hs)
 
-theorem IsGLB.nhdsWithin_neBot {a : α} {s : Set α} (ha : IsGLB s a) (hs : s.Nonempty) :
-    NeBot (𝓝[s] a) :=
-  IsLUB.nhdsWithin_neBot (α := αᵒᵈ) ha hs
-
+@[to_dual]
 theorem isLUB_of_mem_nhds {s : Set α} {a : α} {f : Filter α} (hsa : a ∈ upperBounds s) (hsf : s ∈ f)
     [NeBot (f ⊓ 𝓝 a)] : IsLUB s a :=
   ⟨hsa, fun b hb =>
@@ -73,21 +63,13 @@ theorem isLUB_of_mem_nhds {s : Set α} {a : α} {f : Filter α} (hsa : a ∈ upp
       have : b < b := lt_of_lt_of_le hxb <| hb hxs
       lt_irrefl b this⟩
 
+@[to_dual]
 theorem isLUB_of_mem_closure {s : Set α} {a : α} (hsa : a ∈ upperBounds s) (hsf : a ∈ closure s) :
     IsLUB s a := by
   rw [mem_closure_iff_clusterPt, ClusterPt, inf_comm] at hsf
   exact isLUB_of_mem_nhds hsa (mem_principal_self s)
 
-set_option backward.isDefEq.respectTransparency false in
-theorem isGLB_of_mem_nhds {s : Set α} {a : α} {f : Filter α} (hsa : a ∈ lowerBounds s) (hsf : s ∈ f)
-    [NeBot (f ⊓ 𝓝 a)] :
-    IsGLB s a :=
-  isLUB_of_mem_nhds (α := αᵒᵈ) hsa hsf
-
-theorem isGLB_of_mem_closure {s : Set α} {a : α} (hsa : a ∈ lowerBounds s) (hsf : a ∈ closure s) :
-    IsGLB s a :=
-  isLUB_of_mem_closure (α := αᵒᵈ) hsa hsf
-
+@[to_dual]
 theorem IsLUB.mem_upperBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
     {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) (ha : IsLUB s a)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ upperBounds (f '' s) := by
@@ -98,7 +80,9 @@ theorem IsLUB.mem_upperBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [Or
   exact mem_of_superset self_mem_nhdsWithin fun y hy => hf hx hy.1 hy.2
 
 -- For a version of this theorem in which the convergence considered on the domain `α` is as `x : α`
--- tends to infinity, rather than tending to a point `x` in `α`, see `isLUB_of_tendsto_atTop`
+-- tends to infinity, rather than tending to a point `x` in `α`,
+-- see `isLUB_of_tendsto_atTop`/`isGLB_of_tendsto_atBot`
+@[to_dual]
 theorem IsLUB.isLUB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
     {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : IsLUB (f '' s) b :=
@@ -106,75 +90,44 @@ theorem IsLUB.isLUB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedT
   ⟨ha.mem_upperBounds_of_tendsto hf hb, fun _b' hb' =>
     le_of_tendsto hb (mem_of_superset self_mem_nhdsWithin fun _ hx => hb' <| mem_image_of_mem _ hx)⟩
 
-theorem IsGLB.mem_lowerBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
-    {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) (ha : IsGLB s a)
-    (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ lowerBounds (f '' s) :=
-  IsLUB.mem_upperBounds_of_tendsto (α := αᵒᵈ) (γ := γᵒᵈ) hf.dual ha hb
-
--- For a version of this theorem in which the convergence considered on the domain `α` is as
--- `x : α` tends to negative infinity, rather than tending to a point `x` in `α`, see
--- `isGLB_of_tendsto_atBot`
-@[to_dual existing]
-theorem IsGLB.isGLB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
-    {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) :
-    IsGLB s a → s.Nonempty → Tendsto f (𝓝[s] a) (𝓝 b) → IsGLB (f '' s) b :=
-  IsLUB.isLUB_of_tendsto (α := αᵒᵈ) (γ := γᵒᵈ) hf.dual
-
+@[to_dual]
 theorem IsLUB.mem_lowerBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
     {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsLUB s a)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ lowerBounds (f '' s) :=
   IsLUB.mem_upperBounds_of_tendsto (γ := γᵒᵈ) hf ha hb
 
+@[to_dual]
 theorem IsLUB.isGLB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
     {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : IsGLB (f '' s) b :=
   IsLUB.isLUB_of_tendsto (γ := γᵒᵈ) hf ha hs hb
 
-theorem IsGLB.mem_upperBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
-    {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsGLB s a)
-    (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ upperBounds (f '' s) :=
-  IsGLB.mem_lowerBounds_of_tendsto (γ := γᵒᵈ) hf ha hb
-
-theorem IsGLB.isLUB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
-    {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsGLB s a) (hs : s.Nonempty)
-    (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : IsLUB (f '' s) b :=
-  IsGLB.isGLB_of_tendsto (γ := γᵒᵈ) hf ha hs hb
-
+@[to_dual]
 theorem IsLUB.mem_of_isClosed {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty)
     (sc : IsClosed s) : a ∈ s :=
   sc.closure_subset <| ha.mem_closure hs
 
+@[to_dual]
 alias IsClosed.isLUB_mem := IsLUB.mem_of_isClosed
 
-theorem IsGLB.mem_of_isClosed {a : α} {s : Set α} (ha : IsGLB s a) (hs : s.Nonempty)
-    (sc : IsClosed s) : a ∈ s :=
-  sc.closure_subset <| ha.mem_closure hs
-
-alias IsClosed.isGLB_mem := IsGLB.mem_of_isClosed
-
+@[to_dual]
 theorem isLUB_iff_of_subset_of_subset_closure {α : Type*} [TopologicalSpace α] [Preorder α]
     [ClosedIicTopology α] {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ closure s) {x : α} :
     IsLUB s x ↔ IsLUB t x :=
   isLUB_congr <| (upperBounds_closure (s := s) ▸ upperBounds_mono_set hts).antisymm <|
     upperBounds_mono_set hst
 
-theorem isGLB_iff_of_subset_of_subset_closure {α : Type*} [TopologicalSpace α] [Preorder α]
-    [ClosedIciTopology α] {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ closure s) {x : α} :
-    IsGLB s x ↔ IsGLB t x :=
-  isLUB_iff_of_subset_of_subset_closure (α := αᵒᵈ) hst hts
-
+@[to_dual]
 theorem Dense.isLUB_inter_iff {α : Type*} [TopologicalSpace α] [Preorder α] [ClosedIicTopology α]
     {s t : Set α} (hs : Dense s) (ht : IsOpen t) {x : α} :
     IsLUB (t ∩ s) x ↔ IsLUB t x :=
   isLUB_iff_of_subset_of_subset_closure (by simp) <| hs.open_subset_closure_inter ht
 
-theorem Dense.isGLB_inter_iff {α : Type*} [TopologicalSpace α] [Preorder α] [ClosedIciTopology α]
-    {s t : Set α} (hs : Dense s) (ht : IsOpen t) {x : α} :
-    IsGLB (t ∩ s) x ↔ IsGLB t x :=
-  hs.isLUB_inter_iff (α := αᵒᵈ) ht
-
 /-- The upper bounds of the image of a continuous function on a dense set are equal to the upper
 bounds of the range of the universe. -/
+@[to_dual
+/-- The lower bounds of the image of a continuous function on a dense set are equal to the lower
+bounds of the range of the universe. -/]
 theorem Dense.upperBounds_image {α : Type*} [TopologicalSpace α] [Preorder α]
     [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ] {S : Set γ} (hS : Dense S)
     (hf : Continuous f) :
@@ -185,16 +138,11 @@ theorem Dense.upperBounds_image {α : Type*} [TopologicalSpace α] [Preorder α]
   rw [mem_closure_iff_frequently] at hi
   exact (hi.mono hx).mem_of_closed isClosed_Iic
 
-/-- The lower bounds of the image of a continuous function on a dense set are equal to the lower
-bounds of the range of the universe. -/
-theorem Dense.lowerBounds_image {α : Type*} [TopologicalSpace α] [Preorder α]
-    [ClosedIciTopology α] {f : γ → α} [TopologicalSpace γ] {S : Set γ} (hS : Dense S)
-    (hf : Continuous f) :
-    lowerBounds (f '' S) = lowerBounds (range f) :=
-  hS.upperBounds_image (α := αᵒᵈ) hf
-
 /-- The supremum of a bounded above, continuous function on a dense set is equal to the supremum on
 the universe. -/
+@[to_dual
+/-- The infimum of a bounded below, continuous function on a dense set is equal to the infimum on
+the universe. -/]
 theorem Dense.ciSup {α : Type*} [TopologicalSpace α]
     [ConditionallyCompleteLattice α] [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ]
     {S : Set γ} (hS : Dense S) (hf : Continuous f) (h : BddAbove (range f)) :
@@ -206,16 +154,11 @@ theorem Dense.ciSup {α : Type*} [TopologicalSpace α]
   refine (isLUB_congr (hS.upperBounds_image hf)).mp (isLUB_ciSup_set ?_ hS.nonempty)
   exact h.mono (by grind)
 
-/-- The infimum of a bounded below, continuous function on a dense set is equal to the infimum on
-the universe. -/
-theorem Dense.ciInf {α : Type*} [TopologicalSpace α]
-    [ConditionallyCompleteLattice α] [ClosedIciTopology α] {f : γ → α} [TopologicalSpace γ]
-    {S : Set γ} (hS : Dense S) (hf : Continuous f) (h : BddBelow (range f)) :
-    ⨅ s : S, f s = ⨅ i, f i :=
-  hS.ciSup (α := αᵒᵈ) hf h
-
 /-- This is an analogue of `Dense.continuous_sup` for functions taking values in a conditionally
 complete linear order. The assumption of `BddAbove (range f)` is not needed in this theorem. -/
+@[to_dual
+/-- This is an analogue of `Dense.continuous_inf` for functions taking values in a conditionally
+complete linear order. The assumption of `BddBelow (range f)` is not needed in this theorem. -/]
 theorem Dense.ciSup' {α : Type*} [TopologicalSpace α]
     [ConditionallyCompleteLinearOrder α] [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ]
     {S : Set γ} (hS : Dense S) (hf : Continuous f) :
@@ -227,20 +170,13 @@ theorem Dense.ciSup' {α : Type*} [TopologicalSpace α]
     contrapose h
     grind [h.mono]
 
-/-- This is an analogue of `Dense.continuous_inf` for functions taking values in a conditionally
-complete linear order. The assumption of `BddBelow (range f)` is not needed in this theorem. -/
-theorem Dense.ciInf' {α : Type*} [TopologicalSpace α]
-    [ConditionallyCompleteLinearOrder α] [ClosedIciTopology α] {f : γ → α} [TopologicalSpace γ]
-    {S : Set γ} (hS : Dense S) (hf : Continuous f) :
-    ⨅ s : S, f s = ⨅ i, f i :=
-  hS.ciSup' (α := αᵒᵈ) hf
-
 section ConditionallyCompleteLinearOrder
 
 variable {α : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
 
 /-- A closed interval in a conditionally complete linear order is compact.
 Also see general API on `CompactIccSpace`. -/
+@[to_dual self]
 protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : α) :
     IsCompact (Icc a b) := by
   simp only [isCompact_iff_ultrafilter_le_nhds, le_principal_iff]
@@ -262,15 +198,13 @@ protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : α) :
   have : Icc a x ∈ f := by simpa [s, this.1, this.2] using notMem_of_csSup_lt hx ⟨b, hsb⟩
   exact hpt _ ‹_› (by filter_upwards [f.compl_mem_iff_notMem.mpr hxf, this]; grind)
 
+@[to_dual]
 lemma upperClosure_eq_Ici_csInf {s : Set α} (h₁ : s.Nonempty) (h₂ : BddBelow s) (hs : IsClosed s) :
     upperClosure s = Ici (sInf s) :=
   Set.ext fun _ ↦ ⟨fun ⟨_, h, h'⟩ ↦ csInf_le_of_le h₂ h h',
     (⟨_, (isGLB_csInf h₁ h₂).mem_of_isClosed h₁ hs, ·⟩)⟩
 
-lemma lowerClosure_eq_Iic_csSup {s : Set α} (h₁ : s.Nonempty) (h₂ : BddAbove s) (hs : IsClosed s) :
-    lowerClosure s = Iic (sSup s) :=
-  upperClosure_eq_Ici_csInf (α := αᵒᵈ) h₁ h₂ hs
-
+@[to_dual]
 protected lemma IsClosed.upperClosure {s : Set α} (hs : IsClosed s) :
     IsClosed (upperClosure s : Set α) := by
   obtain rfl | h₁ := s.eq_empty_or_nonempty
@@ -278,10 +212,6 @@ protected lemma IsClosed.upperClosure {s : Set α} (hs : IsClosed s) :
   by_cases h₂ : BddBelow s
   · exact upperClosure_eq_Ici_csInf h₁ h₂ hs ▸ isClosed_Ici
   · exact upperClosure_eq_bot h₂ ▸ isClosed_univ
-
-protected lemma IsClosed.lowerClosure {s : Set α} (hs : IsClosed s) :
-    IsClosed (lowerClosure s).1 :=
-  IsClosed.upperClosure (α := αᵒᵈ) hs
 
 end ConditionallyCompleteLinearOrder
 
@@ -457,6 +387,7 @@ theorem eventually_le_const_iff_forall_gt_eventually_lt_const [FirstCountableTop
       rw [← Set.compl_Iic, ← Set.compl_Iio, compl_inj_iff] at H0
       simpa [← Set.mem_Iic, ← Set.mem_Iio, H0] using hx
 
+@[to_dual existing eventually_le_const_iff_forall_gt_eventually_lt_const]
 theorem eventually_const_le_iff_forall_lt_eventually_const_lt [FirstCountableTopology α]
     {l : Filter γ} [CountableInterFilter l] {f : γ → α} {a : α} :
     (∀ᶠ x in l, a ≤ f x) ↔ ∀ b, b < a → ∀ᶠ x in l, b < f x :=

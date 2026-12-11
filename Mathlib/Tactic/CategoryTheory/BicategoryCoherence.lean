@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Free
 public import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A `coherence` tactic for bicategories
 
@@ -130,8 +133,6 @@ meta def bicategoryCoherence (g : MVarId) : TermElabM Unit := g.withContext do
     | exception g "congrArg failed in coherence"
   let [] ← g₂.applyConst ``Subsingleton.elim
     | exception g "This shouldn't happen; Subsingleton.elim does not create goals."
-
-@[deprecated (since := "2026-05-27")] alias bicategory_coherence := bicategoryCoherence
 
 open Lean.Parser.Tactic
 

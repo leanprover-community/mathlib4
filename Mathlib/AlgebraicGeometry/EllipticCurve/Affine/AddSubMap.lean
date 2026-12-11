@@ -142,10 +142,12 @@ namespace WeierstrassCurve.Affine.Point
 
 variable {R : Type*} [CommRing R] {W' : Affine R}
 
-/-- This map sends a pair `P`, `Q` of nonsingular points in affine coordinates on `W`
+/--
+This map sends a pair `P`, `Q` of nonsingular points in affine coordinates on `W`
 to a triple projectively equivalent to `![x(P) * x(Q), x(P) + x(Q), 1]`.
 
-In more geometric terms, this is the map `Sym² W → Sym² ℙ¹ ≃ ℙ²` induced by `x : W → ℙ¹`. -/
+In more geometric terms, this is the map `Sym² W → Sym² ℙ¹ ≃ ℙ²` induced by `x : W → ℙ¹`.
+-/
 noncomputable def sym2x (P Q : W'.Point) : Fin 3 → R :=
   letI Px := P.xRep
   letI Qx := Q.xRep

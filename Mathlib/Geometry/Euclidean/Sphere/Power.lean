@@ -31,7 +31,6 @@ secants) in spheres in real inner product spaces and Euclidean affine spaces.
 
 @[expose] public section
 
-
 open Real EuclideanGeometry Real Module
 
 open scoped RealInnerProductSpace
@@ -46,7 +45,6 @@ namespace InnerProductGeometry
 This section develops some results on spheres in real inner product spaces,
 which are used to deduce corresponding results for Euclidean affine spaces.
 -/
-
 
 theorem mul_norm_eq_abs_sub_sq_norm {x y z : V} (h₁ : ∃ k : ℝ, x = k • y)
     (h₃ : ‖z - y‖ = ‖z + y‖) : ‖x - y‖ * ‖x + y‖ = |‖z + y‖ ^ 2 - ‖z - x‖ ^ 2| := by
@@ -74,7 +72,6 @@ namespace EuclideanGeometry
 
 This section develops some results on spheres in Euclidean affine spaces.
 -/
-
 
 open InnerProductGeometry EuclideanGeometry
 
@@ -196,7 +193,7 @@ theorem cospherical_of_mul_dist_eq_mul_dist_of_angle_eq_pi {p₁ p₂ p₃ p₄ 
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was:
     `grind [Set.image_insert_eq, Set.image_singleton]` -/
-    simpa using Cospherical.subtype_val h_cospherical'
+    simpa using Cospherical.subtypeVal h_cospherical'
   have hncol : ¬ Collinear ℝ {p₁', p', p₃'} := by
     rw [← affineIndependent_iff_not_collinear_set,
       ← s_isom.toAffineMap.affineIndependent_iff s_isom.injective]

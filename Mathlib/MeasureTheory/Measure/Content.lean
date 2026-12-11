@@ -11,7 +11,7 @@ public import Mathlib.Topology.Sets.Compacts
 /-!
 # Contents
 
-In this file we work with *contents*. A content `λ` is a function from a certain class of subsets
+In this file we work with _contents_. A content `λ` is a function from a certain class of subsets
 (such as the compact subsets) to `ℝ≥0` that is
 * additive: If `K₁` and `K₂` are disjoint sets in the domain of `λ`,
   then `λ(K₁ ∪ K₂) = λ(K₁) + λ(K₂)`;
@@ -19,9 +19,10 @@ In this file we work with *contents*. A content `λ` is a function from a certai
 * monotone: If `K₁ ⊆ K₂` are in the domain of `λ`, then `λ(K₁) ≤ λ(K₂)`.
 
 We show that:
+
 * Given a content `λ` on compact sets, let us define a function `λ*` on open sets, by letting
   `λ* U` be the supremum of `λ K` for `K` included in `U`. This is a countably subadditive map that
-  vanishes at `∅`. In Halmos (1950) this is called the *inner content* `λ*` of `λ`, and formalized
+  vanishes at `∅`. In Halmos (1950) this is called the _inner content_ `λ*` of `λ`, and formalized
   as `innerContent`.
 * Given an inner content, we define an outer measure `μ*`, by letting `μ* E` be the infimum of
   `λ* U` over the open sets `U` containing `E`. This is indeed an outer measure. It is formalized
@@ -36,6 +37,7 @@ other choices can be made, and it is not a priori clear what the best interface 
 ## Main definitions
 
 For `μ : Content G`, we define
+
 * `μ.innerContent` : the inner content associated to `μ`.
 * `μ.outerMeasure` : the outer measure associated to `μ`.
 * `μ.measure`      : the Borel measure associated to `μ`.
@@ -46,14 +48,13 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* [P. R. Halmos, *Measure Theory*][halmos1950measure], §53
+* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
 * <https://en.wikipedia.org/wiki/Content_(measure_theory)>
 -/
 
 open scoped Finset
 
 @[expose] public section
-
 
 universe u v w
 
@@ -179,7 +180,7 @@ theorem innerContent_iSup_nat [R1Space G] (U : ℕ → Opens G) :
   · ext1
     rw [Compacts.coe_finset_sup, Finset.sup_eq_iSup]
     exact h3K'
-  refine le_trans (Finset.sum_le_sum ?_) (ENNReal.sum_le_tsum t)
+  refine le_trans (Finset.sum_le_sum ?_) (sum_le_tsum t)
   intro i _
   refine le_trans ?_ (le_iSup _ (L i))
   refine le_trans ?_ (le_iSup _ (h2K' i))
@@ -195,7 +196,7 @@ theorem innerContent_iUnion_nat [R1Space G] ⦃U : ℕ → Set G⦄
   rwa [Opens.iSup_def] at this
 
 theorem innerContent_comap (f : G ≃ₜ G) (h : ∀ ⦃K : Compacts G⦄, μ (K.map f f.continuous) = μ K)
-    (U : Opens G) : μ.innerContent (Opens.comap f U) = μ.innerContent U := by
+    (U : Opens G) : μ.innerContent (Opens.comap f.toContinuousMap U) = μ.innerContent U := by
   refine (Compacts.equiv f).surjective.iSup_congr _ fun K => iSup_congr_Prop image_subset_iff ?_
   intro hK
   simp only [Compacts.equiv]
@@ -205,7 +206,7 @@ theorem innerContent_comap (f : G ≃ₜ G) (h : ∀ ⦃K : Compacts G⦄, μ (K
 theorem is_mul_left_invariant_innerContent [Group G] [SeparatelyContinuousMul G]
     (h : ∀ (g : G) {K : Compacts G}, μ (K.map _ <| continuous_const_mul g) = μ K) (g : G)
     (U : Opens G) :
-    μ.innerContent (Opens.comap (Homeomorph.mulLeft g) U) = μ.innerContent U := by
+    μ.innerContent (Opens.comap (Homeomorph.mulLeft g).toContinuousMap U) = μ.innerContent U := by
   convert μ.innerContent_comap (Homeomorph.mulLeft g) (fun K => h g) U
 
 @[to_additive]
@@ -213,16 +214,17 @@ theorem innerContent_pos_of_is_mul_left_invariant [Group G] [IsTopologicalGroup 
     (h3 : ∀ (g : G) {K : Compacts G}, μ (K.map _ <| continuous_const_mul g) = μ K) (K : Compacts G)
     (hK : μ K ≠ 0) (U : Opens G) (hU : (U : Set G).Nonempty) : 0 < μ.innerContent U := by
   have : (interior (U : Set G)).Nonempty := by rwa [U.isOpen.interior_eq]
-  rcases compact_covered_by_mul_left_translates K.2 this with ⟨s, hs⟩
+  rcases compact_covered_by_mul_left_translates K.isCompact' this with ⟨s, hs⟩
   suffices μ K ≤ #s * μ.innerContent U by
     exact (ENNReal.mul_pos_iff.mp <| hK.bot_lt.trans_le this).2
-  have : (K : Set G) ⊆ ↑(⨆ g ∈ s, Opens.comap (Homeomorph.mulLeft g : C(G, G)) U) := by
+  have : (K : Set G) ⊆ ↑(⨆ g ∈ s, Opens.comap (Homeomorph.mulLeft g).toContinuousMap U) := by
     simpa only [Opens.iSup_def, Opens.coe_comap, Subtype.coe_mk]
   refine (μ.le_innerContent _ _ this).trans ?_
   refine
     (rel_iSup_sum μ.innerContent μ.innerContent_bot (· ≤ ·) μ.innerContent_iSup_nat _ _).trans ?_
   simp only [μ.is_mul_left_invariant_innerContent h3, Finset.sum_const, nsmul_eq_mul, le_refl]
 
+@[deprecated innerContent_mono (since := "2026-11-16")]
 theorem innerContent_mono' ⦃U V : Set G⦄ (hU : IsOpen U) (hV : IsOpen V) (h2 : U ⊆ V) :
     μ.innerContent ⟨U, hU⟩ ≤ μ.innerContent ⟨V, hV⟩ :=
   biSup_mono fun _ hK => hK.trans h2
@@ -236,7 +238,8 @@ protected def outerMeasure : OuterMeasure G :=
 variable [R1Space G]
 
 theorem outerMeasure_opens (U : Opens G) : μ.outerMeasure U = μ.innerContent U :=
-  inducedOuterMeasure_eq' (fun _ => isOpen_iUnion) μ.innerContent_iUnion_nat μ.innerContent_mono U.2
+  inducedOuterMeasure_eq' (fun _ => isOpen_iUnion) μ.innerContent_iUnion_nat μ.innerContent_mono
+    U.is_open'
 
 theorem outerMeasure_of_isOpen (U : Set G) (hU : IsOpen U) :
     μ.outerMeasure U = μ.innerContent ⟨U, hU⟩ :=
@@ -302,7 +305,7 @@ theorem outerMeasure_caratheodory (A : Set G) :
   rw [Opens.forall]
   apply inducedOuterMeasure_caratheodory
   · apply innerContent_iUnion_nat
-  · apply innerContent_mono'
+  · apply innerContent_mono
 
 @[to_additive]
 theorem outerMeasure_pos_of_is_mul_left_invariant [Group G] [IsTopologicalGroup G]
@@ -331,11 +334,12 @@ theorem borel_le_caratheodory : S ≤ μ.outerMeasure.caratheodory := by
   dsimp
   grw [show μ L ≤ μ L' from μ.mono _ _ subset_closure]
   simp only [subset_inter_iff] at hL
-  have hL'U : (L' : Set G) ⊆ U := IsCompact.closure_subset_of_isOpen L.2 hU hL.2
-  have hL'U' : (L' : Set G) ⊆ (U' : Set G) := IsCompact.closure_subset_of_isOpen L.2 U'.2 hL.1
+  have hL'U : (L' : Set G) ⊆ U := IsCompact.closure_subset_of_isOpen L.isCompact' hU hL.2
+  have hL'U' : (L' : Set G) ⊆ (U' : Set G) :=
+    IsCompact.closure_subset_of_isOpen L.isCompact' U'.is_open' hL.1
   have : ↑U' \ U ⊆ U' \ L' := sdiff_subset_sdiff_right hL'U
   grw [this]
-  rw [μ.outerMeasure_of_isOpen (↑U' \ L') (IsOpen.sdiff U'.2 isClosed_closure)]
+  rw [μ.outerMeasure_of_isOpen (↑U' \ L') (IsOpen.sdiff U'.is_open' isClosed_closure)]
   simp only [innerContent, iSup_subtype']
   rw [Opens.coe_mk]
   have : Nonempty { M : Compacts G // (M : Set G) ⊆ ↑U' \ closure L } := ⟨⟨⊥, empty_subset _⟩⟩
@@ -346,11 +350,11 @@ theorem borel_le_caratheodory : S ≤ μ.outerMeasure.caratheodory := by
   dsimp
   grw [show μ M ≤ μ M' from μ.mono _ _ subset_closure]
   have hM' : (M' : Set G) ⊆ U' \ L' :=
-    IsCompact.closure_subset_of_isOpen M.2 (IsOpen.sdiff U'.2 isClosed_closure) hM
+    IsCompact.closure_subset_of_isOpen M.isCompact' (IsOpen.sdiff U'.is_open' isClosed_closure) hM
   have : (↑(L' ⊔ M') : Set G) ⊆ U' := by
     simp only [Compacts.coe_sup, union_subset_iff, hL'U', true_and]
     exact hM'.trans sdiff_subset
-  rw [μ.outerMeasure_of_isOpen (↑U') U'.2]
+  rw [μ.outerMeasure_of_isOpen (↑U') U'.is_open']
   refine le_trans (ge_of_eq ?_) (μ.le_innerContent _ _ this)
   exact μ.sup_disjoint L' M' (subset_sdiff.1 hM').2.symm isClosed_closure isClosed_closure
 
@@ -380,7 +384,7 @@ instance regular [WeaklyLocallyCompactSpace G] : μ.measure.Regular := by
   rw [measure_apply _ hU.measurableSet, μ.outerMeasure_of_isOpen U hU] at hr
   simp only [innerContent, lt_iSup_iff] at hr
   rcases hr with ⟨K, hKU, hr⟩
-  refine ⟨K, hKU, K.2, hr.trans_le ?_⟩
+  refine ⟨K, hKU, K.isCompact', hr.trans_le ?_⟩
   exact (μ.le_outerMeasure_compacts K).trans (le_toMeasure_apply _ _ _)
 
 end OuterMeasure
@@ -422,11 +426,11 @@ theorem measure_eq_content_of_regular (H : MeasureTheory.Content.ContentRegular 
         exact μ.outerMeasure_interior_compacts K'
       _ ≤ μ K + ε := K'_hyp.right
   · calc
-    μ K ≤ μ ⟨closure K, K.2.closure⟩ := μ.mono _ _ subset_closure
+    μ K ≤ μ ⟨closure K, K.isCompact'.closure⟩ := μ.mono _ _ subset_closure
     _ ≤ μ.measure (closure K) := by
       rw [μ.measure_apply (isClosed_closure.measurableSet)]
       exact μ.le_outerMeasure_compacts _
-    _ = μ.measure K := K.2.measure_closure _
+    _ = μ.measure K := K.isCompact'.measure_closure _
 
 end RegularContents
 

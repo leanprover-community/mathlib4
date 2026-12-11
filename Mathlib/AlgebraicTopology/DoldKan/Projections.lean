@@ -7,8 +7,10 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.Faces
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Construction of projections for the Dold-Kan correspondence
 
 In this file, we construct endomorphisms `P q : K[X] ⟶ K[X]` for all
@@ -25,11 +27,9 @@ By passing to the limit, these endomorphisms `P q` shall be used in `PInfty.lean
 in order to define `PInfty : K[X] ⟶ K[X]`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
   CategoryTheory.SimplicialObject Opposite CategoryTheory.Idempotents

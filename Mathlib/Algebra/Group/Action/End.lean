@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Group.End
 # Interaction between actions and endomorphisms/automorphisms
 
 This file provides two things:
+
 * The tautological actions by endomorphisms/automorphisms on their base type.
 * An action by a monoid/group on a type is the same as a hom from the monoid/group to
   endomorphisms/automorphisms of the type.
@@ -39,6 +40,7 @@ namespace Function.End
 /-- The tautological action by `Function.End α` on `α`.
 
 This is generalized to bundled endomorphisms by:
+
 * `Equiv.Perm.applyMulAction`
 * `AddMonoid.End.applyDistribMulAction`
 * `AddMonoid.End.applyModule`
@@ -114,9 +116,11 @@ instance applyMulAction : MulAction (MulAut M) M where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- The tautological action by `MulAut M` on `M`.
+/--
+The tautological action by `MulAut M` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 @[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
   smul_one := map_one
@@ -129,16 +133,6 @@ instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
 instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul := MulEquiv.ext
 
 end MulAut
-
-/-! #### Tautological action by `AddAut` -/
-
-namespace AddAut
-variable [AddMonoid M]
-
-@[deprecated (since := "2026-05-26")] alias smul_def := AddAut.vadd_def
-@[deprecated (since := "2026-05-26")] alias apply_faithfulSMul := apply_faithfulVAdd
-
-end AddAut
 
 /-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
@@ -214,17 +208,21 @@ end AddGroup
 section MulDistribMulAction
 variable (M) [Group G] [Monoid M] [MulDistribMulAction G M]
 
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPerm`. -/
+This is a stronger version of `MulAction.toPerm`.
+-/
 @[simps +simpRhs]
 def MulDistribMulAction.toMulEquiv (x : G) : M ≃* M :=
   { MulDistribMulAction.toMonoidHom M x, MulAction.toPermHom G M x with }
 
 variable (G) in
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPermHom`. -/
+This is a stronger version of `MulAction.toPermHom`.
+-/
 @[simps]
 def MulDistribMulAction.toMulAut : G →* MulAut M where
   toFun := MulDistribMulAction.toMulEquiv M

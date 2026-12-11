@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.PPow.Rec
 public import Mathlib.Tactic.MkIffOfInductiveProp
 public import Mathlib.Tactic.Simps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semigroups and algebraic structures without identities
 
@@ -19,6 +22,8 @@ supporting lemmas and instances.
 -/
 
 public section
+
+universe u
 
 open Function
 
@@ -227,6 +232,11 @@ lemma ppow_succ' (a : G) (n : ℕ+) :
   | one => simp [ppow_succ]
   | succ n IH => rw [ppow_succ _ n, ppow_succ, IH, mul_assoc]
 
+@[to_additive]
+instance : Semigroup PEmpty.{u + 1} where
+  mul x _ := by cases x
+  mul_assoc x y z := by cases x
+
 end Semigroup
 
 section IsCommutative
@@ -407,7 +417,6 @@ add_decl_doc RightCancelSemigroup.toIsRightCancelMul
 
 /-- Any `AddRightCancelSemigroup` satisfies `IsRightCancelAdd`. -/
 add_decl_doc AddRightCancelSemigroup.toIsRightCancelAdd
-
 
 /-! We initialize the projections for the semigroup structures for `@[simps]` here.
 

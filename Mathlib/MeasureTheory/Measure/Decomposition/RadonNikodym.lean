@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Radon-Nikodym theorem
 
@@ -29,6 +32,7 @@ expectation of a real function, but we take a different approach (see the file
   the Radon-Nikodym theorem for signed measures
 
 The file also contains properties of `rnDeriv` that use the Radon-Nikodym theorem, notably
+
 * `MeasureTheory.Measure.rnDeriv_withDensity_left`: the Radon-Nikodym derivative of
   `μ.withDensity f` with respect to `ν` is `f * μ.rnDeriv ν`.
 * `MeasureTheory.Measure.rnDeriv_withDensity_right`: the Radon-Nikodym derivative of
@@ -135,8 +139,8 @@ lemma rnDeriv_withDensity_left {μ ν : Measure α} [SigmaFinite μ] [SigmaFinit
   have h := rnDeriv_withDensity_left_of_absolutelyContinuous hμ'ν hfν
   have h1 : μ'.rnDeriv ν =ᵐ[ν] μ.rnDeriv ν :=
     Measure.rnDeriv_withDensity _ (Measure.measurable_rnDeriv _ _)
-  have h2 : (μ'.withDensity f).rnDeriv ν =ᵐ[ν] (μ.withDensity f).rnDeriv ν := by
-    exact rnDeriv_withDensity_withDensity_rnDeriv_left μ ν hf_ne_top
+  have h2 : (μ'.withDensity f).rnDeriv ν =ᵐ[ν] (μ.withDensity f).rnDeriv ν :=
+    rnDeriv_withDensity_withDensity_rnDeriv_left μ ν hf_ne_top
   filter_upwards [h, h1, h2] with x hx hx1 hx2
   rw [← hx2, hx, hx1]
 

@@ -33,7 +33,6 @@ back and forth, dense, countable, order
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace Order
@@ -80,7 +79,7 @@ lemma exists_orderEmbedding_insert [DenselyOrdered β] [NoMinOrder β] [NoMaxOrd
     obtain ⟨_, hy, _, rfl⟩ := hy
     exact f.strictMono (hx.trans hy))
   refine ⟨OrderEmbedding.ofStrictMono
-    (fun (x : (insert a S : Finset α)) => if hx : x.1 ∈ S then f ⟨x.1, hx⟩ else b) ?_, ?_⟩
+    (fun (x : (insert a S : Finset α)) => if hx : x.val ∈ S then f ⟨x.val, hx⟩ else b) ?_, ?_⟩
   · rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
     if hxS : x ∈ S
     then if hyS : y ∈ S
@@ -117,7 +116,8 @@ instance : Inhabited (PartialIso α β) := ⟨⟨∅, fun _p h _q ↦ (Finset.no
 
 variable {α β}
 
-/-- For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
+/--
+For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
 the domain of `f` is `b`'s relation to the image of `f`.
 
 Thus, if `a` is not already in `f`, then we can extend `f` by sending `a` to `b`.

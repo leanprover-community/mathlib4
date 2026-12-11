@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normal closure of an extension of domains
 
@@ -48,7 +51,6 @@ local notation3 "K" => FractionRing R
 local notation3 "L" => FractionRing S
 local notation3 "E" => IntermediateField.normalClosure (FractionRing R) (FractionRing S)
     (AlgebraicClosure (FractionRing S))
-
 
 /--
 This is a local instance since it is only used in this file to construct `Ring.NormalClosure`.

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Units in ordered monoids
 -/
@@ -41,7 +44,6 @@ instance [Monoid α] [LinearOrder α] : Max αˣ where
 @[to_additive]
 instance [Monoid α] [LinearOrder α] : Min αˣ where
   min a b := if a ≤ b then a else b
-
 
 @[to_additive (attr := simp, norm_cast)]
 theorem max_val [Monoid α] [LinearOrder α] (a b : αˣ) : (max a b).val = max a.val b.val := by

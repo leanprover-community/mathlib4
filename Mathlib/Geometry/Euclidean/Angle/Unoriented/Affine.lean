@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Angles between points
 
@@ -21,7 +24,6 @@ This file defines unoriented angles in Euclidean affine spaces.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -152,7 +154,6 @@ nonrec theorem angle_le_pi (p₁ p₂ p₃ : P) : ∠ p₁ p₂ p₃ ≤ π :=
 
 /-- The angle ∠ABA at a point is `0`, unless `A = B`. -/
 theorem angle_self_of_ne (h : p ≠ p₀) : ∠ p p₀ p = 0 := angle_self <| vsub_ne_zero.2 h
-
 
 /-- If the angle ∠ABC at a point is π, the angle ∠BAC is 0. -/
 theorem angle_eq_zero_of_angle_eq_pi_left {p₁ p₂ p₃ : P} (h : ∠ p₁ p₂ p₃ = π) : ∠ p₂ p₁ p₃ = 0 := by
@@ -523,5 +524,20 @@ theorem collinear_of_sin_eq_zero {p₁ p₂ p₃ : P} (h : Real.sin (∠ p₁ p�
   revert h
   contrapose
   exact sin_ne_zero_of_not_collinear
+
+/-- When `q`, `r` and `s` are collinear, `∠ p r q` and `∠ p r s` are either equal or complementary,
+so their `Real.sin` are equal. -/
+theorem _root_.Collinear.sin_angle_eq_right (p : P) {q r s : P} (h : Collinear ℝ {q, r, s})
+    (hqr : q ≠ r) (hrs : r ≠ s) : Real.sin (∠ p r q) = Real.sin (∠ p r s) := by
+  rcases h.wbtw_or_wbtw_or_wbtw with h | h | h
+  · suffices ∠ p r q = π - ∠ p r s by rw [this, Real.sin_pi_sub]
+    rw [eq_sub_iff_add_eq, angle_add_angle_eq_pi_of_angle_eq_pi]
+    exact Sbtw.angle₁₂₃_eq_pi ⟨h, hqr.symm, hrs⟩
+  · rw [h.angle_eq_right p hrs.symm]
+  · rw [h.symm.angle_eq_right p hqr]
+
+theorem _root_.Collinear.sin_angle_eq_left (p : P) {q r s : P} (h : Collinear ℝ {q, r, s})
+    (hqr : q ≠ r) (hrs : r ≠ s) : Real.sin (∠ q r p) = Real.sin (∠ s r p) := by
+  rw [angle_comm q r p, angle_comm s r p, h.sin_angle_eq_right p hqr hrs]
 
 end EuclideanGeometry

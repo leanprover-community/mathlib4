@@ -6,8 +6,12 @@ Authors: Anatole Dedecker
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Order.Filter.AtTopBot.Floor
 public import Mathlib.Topology.Algebra.Order.Group
+
+import Mathlib.Order.Filter.AtTopBot.Floor
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological facts about `Int.floor`, `Int.ceil` and `Int.fract`
@@ -27,7 +31,6 @@ This file proves statements about limits and continuity of functions involving `
 -/
 
 public section
-
 
 open Filter Function Int Set Topology
 

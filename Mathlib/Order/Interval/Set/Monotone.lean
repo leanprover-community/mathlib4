@@ -10,6 +10,9 @@ public import Mathlib.Order.SuccPred.Archimedean
 
 import Mathlib.Order.Interval.Set.Disjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity on intervals
 
@@ -18,7 +21,6 @@ about functions monotone on intervals in `SuccOrder`s.
 -/
 
 public section
-
 
 open Set
 

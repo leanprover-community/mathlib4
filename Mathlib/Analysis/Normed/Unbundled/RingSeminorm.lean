@@ -17,6 +17,7 @@ consider multiple (semi)norms on a given ring.
 ## Main declarations
 
 For a ring `R`:
+
 * `RingSeminorm`: A seminorm on a ring `R` is a function `f : R → ℝ` that preserves zero, takes
   nonnegative values, is subadditive and submultiplicative and such that `f (-x) = f x` for all
   `x ∈ R`.
@@ -27,16 +28,17 @@ For a ring `R`:
   `MulRingNorm R` is essentially the same as `AbsoluteValue R ℝ`, and it is recommended to
   use the latter instead to avoid duplicating results.
 
-## Notes
+## Implementation notes
 
 The corresponding hom classes are defined in `Mathlib/Algebra/Order/Hom/Basic.lean` to be used by
 absolute values; see `Mathlib/Algebra/Order/AbsoluteValue/Basic.lean` for the bundled version.
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
 
 ## Tags
+
 ring_seminorm, ring_norm
 -/
 
@@ -61,11 +63,13 @@ multiplication, takes nonnegative values, is subadditive and such that `f (-x) =
 structure MulRingSeminorm (R : Type*) [NonAssocRing R] extends AddGroupSeminorm R,
   MonoidWithZeroHom R ℝ
 
-/-- A multiplicative norm on a ring `R` is a multiplicative ring seminorm such that `f x = 0`
+/--
+A multiplicative norm on a ring `R` is a multiplicative ring seminorm such that `f x = 0`
 implies `x = 0`.
 
 It is recommended to use `AbsoluteValue R ℝ` instead (which works for `Semiring R`
-and is equivalent to `MulRingNorm R` for a nontrivial `Ring R`). -/
+and is equivalent to `MulRingNorm R` for a nontrivial `Ring R`).
+-/
 structure MulRingNorm (R : Type*) [NonAssocRing R] extends MulRingSeminorm R, AddGroupNorm R
 
 attribute [nolint docBlame]
@@ -95,6 +99,18 @@ instance ringSeminormClass : RingSeminormClass (RingSeminorm R) R ℝ where
   map_mul_le_mul f := f.mul_le'
   map_neg_eq_map f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `RingSeminormClass F R ℝ` into an actual
+`RingSeminorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    RingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  mul_le' := map_mul_le_mul f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    ⇑(RingSeminorm.ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toFun_eq_coe (p : RingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
   rfl
@@ -121,10 +137,11 @@ instance [DecidableEq R] : One (RingSeminorm R) :=
   ⟨{ (1 : AddGroupSeminorm R) with
       mul_le' := fun x y => by
         by_cases h : x * y = 0
-        · refine (ite_eq_left h).trans_le (mul_nonneg ?_ ?_) <;>
-            · change _ ≤ ite _ _ _
-              split_ifs
-              exacts [le_rfl, zero_le_one]
+        · refine (ite_eq_left h).trans_le (mul_nonneg ?_ ?_)
+          all_goals
+            change _ ≤ ite _ _ _
+            split_ifs
+            exacts [le_rfl, zero_le_one]
         · change ite _ _ _ ≤ ite _ _ _ * ite _ _ _
           simp only [ite_false, h, left_ne_zero_of_mul h, right_ne_zero_of_mul h, mul_one,
             le_refl] }⟩
@@ -241,6 +258,17 @@ instance ringNormClass : RingNormClass (RingNorm R) R ℝ where
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
 
+/-- Turn an element of a type `F` satisfying `RingNormClass F R ℝ` into an actual
+`RingNorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) : RingNorm R where
+  __ := RingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) :
+    ⇑(RingNorm.ofClass f) = f :=
+  rfl
+
 theorem toFun_eq_coe (p : RingNorm R) : p.toFun = p := rfl
 
 @[simp]
@@ -297,6 +325,18 @@ instance mulRingSeminormClass : MulRingSeminormClass (MulRingSeminorm R) R ℝ w
   map_mul f := f.map_mul'
   map_neg_eq_map f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `MulRingSeminormClass F R ℝ` into an actual
+`MulRingSeminorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    MulRingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  __ := MonoidWithZeroHom.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    ⇑(MulRingSeminorm.ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toFun_eq_coe (p : MulRingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
   rfl
@@ -349,6 +389,18 @@ instance mulRingNormClass : MulRingNormClass (MulRingNorm R) R ℝ where
   map_mul f := f.map_mul'
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
+
+/-- Turn an element of a type `F` satisfying `MulRingNormClass F R ℝ` into an actual
+`MulRingNorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    MulRingNorm R where
+  __ := MulRingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    ⇑(MulRingNorm.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe (p : MulRingNorm R) : p.toFun = p := rfl
 

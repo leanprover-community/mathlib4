@@ -91,11 +91,13 @@ def lsingle (a : α) : M →ₗ[R] α →₀ M :=
 theorem lhom_ext ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a b, φ (single a b) = ψ (single a b)) : φ = ψ :=
   LinearMap.toAddMonoidHom_injective <| addHom_ext h
 
-/-- Two `R`-linear maps from `Finsupp X M` which agree on each `single x y` agree everywhere.
+/--
+Two `R`-linear maps from `Finsupp X M` which agree on each `single x y` agree everywhere.
 
 We formulate this fact using equality of linear maps `φ.comp (lsingle a)` and `ψ.comp (lsingle a)`
 so that the `ext` tactic can apply a type-specific extensionality lemma to prove equality of these
-maps. E.g., if `M = R`, then it suffices to verify `φ (single a 1) = ψ (single a 1)`. -/
+maps. E.g., if `M = R`, then it suffices to verify `φ (single a 1) = ψ (single a 1)`.
+-/
 -- The priority should be higher than `LinearMap.ext`.
 @[ext high]
 theorem lhom_ext' ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a, φ.comp (lsingle a) = ψ.comp (lsingle a)) :
@@ -190,11 +192,13 @@ section LComapDomain
 
 variable {β : Type*}
 
-/-- Given `f : α → β` and a proof `hf` that `f` is injective, `lcomapDomain f hf` is the linear map
+/--
+Given `f : α → β` and a proof `hf` that `f` is injective, `lcomapDomain f hf` is the linear map
 sending `l : β →₀ M` to the finitely supported function from `α` to `M` given by composing
 `l` with `f`.
 
-This is the linear version of `Finsupp.comapDomain`. -/
+This is the linear version of `Finsupp.comapDomain`.
+-/
 @[simps]
 def lcomapDomain (f : α → β) (hf : Function.Injective f) : (β →₀ M) →ₗ[R] α →₀ M where
   toFun l := Finsupp.comapDomain f l hf.injOn
@@ -277,9 +281,11 @@ section Prod
 variable {α β R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R) in
-/-- The linear equivalence between `α × β →₀ M` and `α →₀ β →₀ M`.
+/--
+The linear equivalence between `α × β →₀ M` and `α →₀ β →₀ M`.
 
-This is the `LinearEquiv` version of `Finsupp.curryEquiv`. -/
+This is the `LinearEquiv` version of `Finsupp.curryEquiv`.
+-/
 @[simps +simpRhs]
 noncomputable def curryLinearEquiv : (α × β →₀ M) ≃ₗ[R] α →₀ β →₀ M where
   toAddEquiv := curryAddEquiv

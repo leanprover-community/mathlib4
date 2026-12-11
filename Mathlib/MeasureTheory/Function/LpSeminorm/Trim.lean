@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lp seminorm with respect to trimmed measure
 
@@ -48,7 +51,7 @@ theorem essSup_trim (hm : m ≤ m0) {f : α → ℝ≥0∞} (hf : Measurable[m] 
 
 theorem eLpNormEssSup_trim (hm : m ≤ m0) {f : α → ε} (hf : StronglyMeasurable[m] f) :
     eLpNormEssSup f (μ.trim hm) = eLpNormEssSup f μ :=
-  essSup_trim _ (@StronglyMeasurable.enorm _ m _ _ _ _ hf)
+  essSup_trim _ (@StronglyMeasurable.eNorm _ m _ _ _ _ hf)
 
 theorem eLpNorm_trim (hm : m ≤ m0) {f : α → ε} (hf : StronglyMeasurable[m] f) :
     eLpNorm f p (μ.trim hm) = eLpNorm f p μ := by
@@ -72,7 +75,21 @@ theorem eLpNorm_trim_ae (hm : m ≤ m0) {f : α → ε} (hf : AEStronglyMeasurab
     eLpNorm_congr_ae (ae_eq_of_ae_eq_trim hf.ae_eq_mk)]
   exact eLpNorm_trim hm hf.stronglyMeasurable_mk
 
+theorem inhmgELpNorm_trim_ae
+    (hm : m ≤ m0) {f : α → ε} (hf : AEStronglyMeasurable[m] f (μ.trim hm)) :
+    inhmgELpNorm f p (μ.trim hm) = inhmgELpNorm f p μ := by
+  rcases ne_or_eq p 0 with hp | rfl
+  · rw [inhmgELpNorm_eq_iff_eLpNorm_eq hp]
+    exact eLpNorm_trim_ae hm hf
+  have hfμ := aestronglyMeasurable_of_aestronglyMeasurable_trim hm hf
+  simp only [inhmgELpNorm_exponent_zero, hf, hfμ]
+  exact trim_nullMeasurableSet_eq hm hf.eNorm.aestronglyMeasurable.nullMeasurableSet_support
+
+theorem inhmgELpNorm_trim (hm : m ≤ m0) {f : α → ε} (hf : StronglyMeasurable[m] f) :
+    inhmgELpNorm f p (μ.trim hm) = inhmgELpNorm f p μ :=
+  inhmgELpNorm_trim_ae hm hf.aestronglyMeasurable
+
 theorem memLp_of_memLp_trim (hm : m ≤ m0) {f : α → ε} (hf : MemLp f p (μ.trim hm)) : MemLp f p μ :=
-  (le_of_eq (eLpNorm_trim_ae hm hf.aestronglyMeasurable).symm).trans_lt hf
+  lt_of_eq_of_lt (inhmgELpNorm_trim_ae hm hf.aestronglyMeasurable).symm hf
 
 end MeasureTheory

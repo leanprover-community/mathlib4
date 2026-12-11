@@ -13,6 +13,9 @@ import Mathlib.Combinatorics.Quiver.Cast
 import Mathlib.Data.Sum.Basic
 import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covering
 
@@ -45,7 +48,6 @@ Cover, covering, quiver, path, lift
 -/
 
 @[expose] public section
-
 
 open Function Quiver
 
@@ -257,7 +259,7 @@ namespace Prefunctor.IsCovering
 variable {φ}
 
 protected theorem pathStar_bijective (hφ : φ.IsCovering) (u : U) : Bijective (φ.pathStar u) :=
-  φ.pathStar_bijective hφ.1 u
+  φ.pathStar_bijective hφ.star_bijective u
 
 end Prefunctor.IsCovering
 

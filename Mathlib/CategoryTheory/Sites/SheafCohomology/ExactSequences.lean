@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Long exact sequence for sheaf cohomology
 
@@ -24,14 +27,12 @@ so the objects in it are really `AddCommGrpCat.of (H F n)`). To do this, you can
 * `CategoryTheory.Sheaf.H.longSequence`: Given a short exact sequence of sheaves `S`, this
   is the long exact sequence:
   `Hⁿ(S.X₁) ⟶ Hⁿ(S.X₂) ⟶ Hⁿ(S.X₃) ⟶ Hⁿ⁺¹(S.X₁) ⟶ Hⁿ⁺¹(S.X₂) ⟶ Hⁿ⁺¹(S.X₃)`
-
 * `CategoryTheory.Sheaf.H.longSequenceHom`: Given a morphism of short exact sequences of sheaves
   `f : S₁ ⟶ S₂`, this is the induced morphism between their long exact sequences. On each object,
   it is just `CategoryTheory.Sheaf.H.map` applied to the corresponding morphism in `f`. E.g. the
   first morphism is `H.map` applied to `f.τ₁`.
 * `CategoryTheory.Sheaf.H.longSequenceFunctor`: This is the functor that sends a short exact
   sequence to its long exact sequence on cohomology and sends morphisms to `longSequenceHom`.
-
 -/
 
 @[expose] public section
@@ -48,7 +49,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 namespace Sheaf
 
-variable [HasSheafify J AddCommGrpCat.{w}] [HasExt.{w'} (Sheaf J AddCommGrpCat.{w})]
+variable [HasSheafify J AddCommGrpCat.{w}]
+  [HasExt.{w', max u w, max (max u v) (w + 1)} (Sheaf J AddCommGrpCat.{w})]
 
 variable {S : ShortComplex (Sheaf J AddCommGrpCat.{w})} (hS : S.ShortExact) (n₀ n₁ : ℕ)
   (h : n₀ + 1 = n₁)
@@ -80,12 +82,12 @@ open ComposableArrows
 theorem longSequence_exact : (longSequence hS n₀ n₁ h).Exact :=
   Ext.covariantSequence_exact _ hS n₀ n₁ h
 
-/-- The induced homomorphism of long exact equences obtained by applying `H.map` everywhere. -/
+/-- The induced homomorphism of long exact sequences obtained by applying `H.map` everywhere. -/
 noncomputable abbrev longSequenceHom (h : n₀ + 1 = n₁ := by lia) :
     longSequence h₁ n₀ n₁ h ⟶ longSequence h₂ n₀ n₁ h := by
   refine ComposableArrows.homMk₅ (ofHom (map f.τ₁ n₀)) (ofHom (map f.τ₂ n₀)) (ofHom (map f.τ₃ n₀))
     (ofHom (map f.τ₁ n₁)) (ofHom (map f.τ₂ n₁)) (ofHom (map f.τ₃ n₁)) ?_ ?_ ?_ ?_ ?_
-  any_goals
+  all_goals
     dsimp
     ext
     simp [← H.map_comp_apply, f.comm₁₂, f.comm₂₃, ← δ_naturality n₀ n₁ h h₁ h₂ f]

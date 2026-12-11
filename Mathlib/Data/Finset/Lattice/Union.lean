@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Union
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relating `Finset.biUnion` with lattice operations
 
@@ -44,7 +47,7 @@ variable [SemilatticeInf α] [OrderTop α]
 
 @[simp, grind =] theorem inf_biUnion [DecidableEq β] (s : Finset γ) (t : γ → Finset β) :
     (s.biUnion t).inf f = s.inf fun x => (t x).inf f :=
-  @sup_biUnion αᵒᵈ _ _ _ _ _ _ _ _
+  @sup_biUnion αᵒᵈ ..
 
 end Inf
 

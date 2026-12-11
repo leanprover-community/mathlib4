@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Logarithm Tonality
 
@@ -19,7 +22,6 @@ logarithm, tonality
 -/
 
 public section
-
 
 open Set Filter Function
 

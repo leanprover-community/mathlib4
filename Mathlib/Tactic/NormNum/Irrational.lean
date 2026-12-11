@@ -17,7 +17,8 @@ import Mathlib.Tactic.Qify
 This module defines a `norm_num` extension for `Irrational x ^ y` for rational `x` and `y`. It also
 supports `Irrational √x` expressions.
 
-## Implementation details
+## Implementation notes
+
 To prove that `(a / b) ^ (p / q)` is irrational, we reduce the problem to showing that `(a / b) ^ p`
 is not a `q`-th power of any rational number. This, in turn, reduces to proving that either `a` or
 `b` is not a `q`-th power of a natural number, assuming `p` and `q` are coprime.
@@ -25,8 +26,8 @@ To show that a given `n : ℕ` is not a `q`-th power, we find a natural number `
 such that `k ^ q < n < (k + 1) ^ q`, using binary search.
 
 ## TODO
-Disprove `Irrational x` for rational `x`.
 
+Disprove `Irrational x` for rational `x`.
 -/
 
 public meta section
@@ -70,8 +71,8 @@ private theorem not_power_nat_of_bounds {n k d : ℕ}
     n ≠ m ^ d := by
   intro h
   rw [h] at h_left h_right
-  have : k < m := lt_of_pow_lt_pow_left' d h_left
-  have : m < k + 1 := lt_of_pow_lt_pow_left' d h_right
+  have : k < m := lt_of_pow_lt_pow_left d h_left
+  have : m < k + 1 := lt_of_pow_lt_pow_left d h_right
   lia
 
 private theorem not_power_nat_pow_of_bounds {n k p q : ℕ}

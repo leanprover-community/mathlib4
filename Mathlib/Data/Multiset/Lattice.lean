@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Multiset.FinsetOps
 public import Mathlib.Data.Multiset.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice operations on multisets
 
@@ -16,7 +19,6 @@ via `to_dual`.
 -/
 
 @[expose] public section
-
 
 namespace Multiset
 
@@ -48,7 +50,7 @@ theorem sup_singleton {a : α} : ({a} : Multiset α).sup = a := sup_bot_eq _
 
 @[to_dual (attr := simp)]
 theorem sup_add (s₁ s₂ : Multiset α) : (s₁ + s₂).sup = s₁.sup ⊔ s₂.sup :=
-  Eq.trans (by simp [sup]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [sup]) (fold_add ..)
 
 @[to_dual (attr := simp) le_inf]
 theorem sup_le {s : Multiset α} {a : α} : s.sup ≤ a ↔ ∀ b ∈ s, b ≤ a :=

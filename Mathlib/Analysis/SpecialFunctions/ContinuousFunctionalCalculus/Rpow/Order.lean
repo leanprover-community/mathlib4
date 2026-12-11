@@ -19,15 +19,15 @@ C⋆-algebra. The proof makes use of the integral representation of `rpow` in
 
 ## Main declarations
 
-+ `CFC.monotone_nnrpow`, `CFC.monotone_rpow`: `a ↦ a ^ p` is operator monotone for `p ∈ [0,1]`
-+ `CFC.monotone_sqrt`: `CFC.sqrt` is operator monotone
-+ `CFC.concaveOn_nnrpow`, `CFC.concaveOn_rpow`: `a ↦ a ^ p` is operator concave for `p ∈ [0,1]`
-+ `CFC.concaveOn_sqrt`: `CFC.sqrt` is operator concave
+* `CFC.monotone_nnrpow`, `CFC.monotone_rpow`: `a ↦ a ^ p` is operator monotone for `p ∈ [0,1]`
+* `CFC.monotone_sqrt`: `CFC.sqrt` is operator monotone
+* `CFC.concaveOn_nnrpow`, `CFC.concaveOn_rpow`: `a ↦ a ^ p` is operator concave for `p ∈ [0,1]`
+* `CFC.concaveOn_sqrt`: `CFC.sqrt` is operator concave
 
 ## TODO
 
-+ Show that `rpow` over `Icc (-1) 0` is operator antitone and operator convex
-+ Show operator convexity of `rpow` over `Icc 1 2`
+* Show that `rpow` over `Icc (-1) 0` is operator antitone and operator convex
+* Show operator convexity of `rpow` over `Icc 1 2`
 
 ## References
 

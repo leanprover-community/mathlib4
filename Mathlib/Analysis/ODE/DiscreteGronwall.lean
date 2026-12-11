@@ -28,8 +28,8 @@ inequalities `u (n+1) ≤ c n * u n + b n` and `u (n+1) ≤ (1 + c n) * u n + b 
 
 ## References
 
-* [T. H. Grönwall, *Note on the derivatives with respect to a parameter of the solutions of a
-  system of differential equations*][Gronwall_1919]
+* [T. H. Grönwall, _Note on the derivatives with respect to a parameter of the solutions of a
+  system of differential equations_][Gronwall_1919]
 
 ## See also
 

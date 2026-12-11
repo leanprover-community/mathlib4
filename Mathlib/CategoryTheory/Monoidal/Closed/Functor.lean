@@ -18,20 +18,21 @@ Define the Frobenius morphism, and show it is an isomorphism iff the exponential
 isomorphism.
 
 ## TODO
+
 Some of the results here are true more generally for closed objects and for closed monoidal
 categories, and these could be generalised.
 
 ## References
+
 https://ncatlab.org/nlab/show/cartesian+closed+functor
 https://ncatlab.org/nlab/show/Frobenius+reciprocity
 
 ## Tags
-Frobenius reciprocity, Cartesian closed functor
 
+Frobenius reciprocity, Cartesian closed functor
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -99,7 +100,6 @@ theorem uncurry_expComparison (A B : C) :
       inv (prodComparison F _ _) ≫ F.map ((ihom.ev _).app _) := by
   rw [uncurry_eq, expComparison_ev]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The exponential comparison map is natural in `A`. -/
 theorem expComparison_whiskerLeft {A A' : C} (f : A' ⟶ A) :
     (expComparison F A).whiskerBottom (MonoidalClosed.pre (F.map f)) =
@@ -129,7 +129,6 @@ class MonoidalClosedFunctor : Prop where
 
 attribute [instance] MonoidalClosedFunctor.comparison_iso
 
-set_option backward.defeqAttrib.useBackward true in
 theorem frobeniusMorphism_mate (h : L ⊣ F) (A : C) :
     conjugateEquiv (h.comp (ihom.adjunction A)) ((ihom.adjunction (F.obj A)).comp h)
         (frobeniusMorphism F h A) = (expComparison F A) := by
@@ -176,7 +175,8 @@ theorem expComparison_iso_of_frobeniusMorphism_iso (h : L ⊣ F) (A : C)
   rw [← frobeniusMorphism_mate F h]; infer_instance
 
 open Limits in
-/-- If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
+/--
+If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
 Cartesian closed.
 
 TODO: Show the converse, that if `F` is Cartesian closed and its left adjoint preserves binary

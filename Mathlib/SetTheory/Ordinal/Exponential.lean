@@ -25,16 +25,18 @@ universe u v w
 
 namespace Ordinal
 
-/-- The ordinal exponential, defined by transfinite recursion.
+/--
+The ordinal exponential, defined by transfinite recursion.
 
-We call this `opow` in theorems in order to disambiguate from other exponentials. -/
+We call this `opow` in theorems in order to disambiguate from other exponentials.
+-/
 @[no_expose]
 instance instPow : Pow Ordinal Ordinal :=
   ⟨fun a b ↦ if a = 0 then 1 - b else
-    limitRecOn b 1 (fun _ x ↦ x * a) fun o _ f ↦ ⨆ x : Iio o, f x.1 x.2⟩
+    limitRecOn b 1 (fun _ x ↦ x * a) fun o _ f ↦ ⨆ x : Iio o, f x.val x.property⟩
 
 private theorem opow_of_ne_zero {a b : Ordinal} (h : a ≠ 0) : a ^ b =
-    limitRecOn b 1 (fun _ x ↦ x * a) fun o _ f ↦ ⨆ x : Iio o, f x.1 x.2 :=
+    limitRecOn b 1 (fun _ x ↦ x * a) fun o _ f ↦ ⨆ x : Iio o, f x.val x.property :=
   ite_eq_right h
 
 /-- `0 ^ a = 1` if `a = 0` and `0 ^ a = 0` otherwise. -/
@@ -67,7 +69,7 @@ theorem opow_succ (a b : Ordinal) : a ^ succ b = a ^ b * a :=
   opow_add_one a b
 
 theorem opow_limit {a b : Ordinal} (ha : a ≠ 0) (hb : IsSuccLimit b) :
-    a ^ b = ⨆ x : Iio b, a ^ x.1 := by
+    a ^ b = ⨆ x : Iio b, a ^ x.val := by
   simp_rw [opow_of_ne_zero ha, limitRecOn_limit _ _ _ _ hb]
 
 theorem opow_le_of_isSuccLimit {a b c : Ordinal} (a0 : a ≠ 0) (h : IsSuccLimit b) :
@@ -106,6 +108,11 @@ theorem opow_ne_zero {a : Ordinal} (b : Ordinal) (a0 : a ≠ 0) : a ^ b ≠ 0 :=
 @[simp]
 theorem opow_eq_zero {a b : Ordinal} : a ^ b = 0 ↔ a = 0 ∧ b ≠ 0 := by
   by_cases a = 0 <;> by_cases b = 0 <;> simp_all [opow_ne_zero]
+
+theorem opow_le_one {a : Ordinal} (ha : a ≤ 1) (b : Ordinal) : a ^ b ≤ 1 := by
+  obtain rfl | rfl := le_one_iff.1 ha
+  · exact zero_opow_le b
+  · simp
 
 @[simp, norm_cast]
 theorem opow_natCast (a : Ordinal) (n : ℕ) : a ^ (n : Ordinal) = a ^ n := by
@@ -287,7 +294,7 @@ def log (b x : Ordinal) : Ordinal :=
 @[simp]
 theorem log_of_left_le_one {b : Ordinal} (h : b ≤ 1) (x : Ordinal) : log b x = 0 := by
   obtain rfl | rfl := le_one_iff.1 h
-  · apply (csSup_of_not_bddAbove _).trans csSup_empty
+  · apply (csSup_of_not_bddAbove _).trans sSup_empty
     by_contra hb
     refine not_bddAbove_Ici 1 (hb.mono fun a ↦ ?_)
     simp +contextual [one_le_iff_ne_zero]
@@ -302,23 +309,27 @@ theorem log_zero_right (b : Ordinal) : log b 0 = 0 := by
   obtain rfl | hb := eq_or_ne b 0
   · exact log_zero_left 0
   · rw [log]
-    convert csSup_empty
+    convert sSup_empty
     aesop
 
-/-- `opow b` and `log b` (almost) form a Galois connection.
+/--
+`opow b` and `log b` (almost) form a Galois connection.
 
 See `opow_le_iff_le_log'` for a variant assuming `c ≠ 0` rather than `x ≠ 0`. See also
 `le_log_of_opow_le` and `opow_le_of_le_log`, which are both separate implications under weaker
-assumptions. -/
+assumptions.
+-/
 theorem opow_le_iff_le_log {b x c : Ordinal} (hb : 1 < b) (hx : x ≠ 0) :
     b ^ c ≤ x ↔ c ≤ log b x :=
   (isNormal_opow hb).le_iff_le_sSup' ⟨0, by simpa [one_le_iff_ne_zero]⟩
 
-/-- `opow b` and `log b` (almost) form a Galois connection.
+/--
+`opow b` and `log b` (almost) form a Galois connection.
 
 See `opow_le_iff_le_log` for a variant assuming `x ≠ 0` rather than `c ≠ 0`. See also
 `le_log_of_opow_le` and `opow_le_of_le_log`, which are both separate implications under weaker
-assumptions. -/
+assumptions.
+-/
 theorem opow_le_iff_le_log' {b x c : Ordinal} (hb : 1 < b) (hc : c ≠ 0) :
     b ^ c ≤ x ↔ c ≤ log b x := by
   obtain rfl | hx := eq_or_ne x 0
@@ -337,19 +348,23 @@ theorem opow_le_of_le_log {b x c : Ordinal} (hc : c ≠ 0) (h : c ≤ log b x) :
     exact (h.not_gt (pos_iff_ne_zero.2 hc)).elim
   · rwa [opow_le_iff_le_log' hb hc]
 
-/-- `opow b` and `log b` (almost) form a Galois connection.
+/--
+`opow b` and `log b` (almost) form a Galois connection.
 
 See `lt_opow_iff_log_lt'` for a variant assuming `c ≠ 0` rather than `x ≠ 0`. See also
 `lt_opow_of_log_lt` and `lt_log_of_lt_opow`, which are both separate implications under weaker
-assumptions. -/
+assumptions.
+-/
 theorem lt_opow_iff_log_lt {b x c : Ordinal} (hb : 1 < b) (hx : x ≠ 0) : x < b ^ c ↔ log b x < c :=
   lt_iff_lt_of_le_iff_le (opow_le_iff_le_log hb hx)
 
-/-- `opow b` and `log b` (almost) form a Galois connection.
+/--
+`opow b` and `log b` (almost) form a Galois connection.
 
 See `lt_opow_iff_log_lt` for a variant assuming `x ≠ 0` rather than `c ≠ 0`. See also
 `lt_opow_of_log_lt` and `lt_log_of_lt_opow`, which are both separate implications under weaker
-assumptions. -/
+assumptions.
+-/
 theorem lt_opow_iff_log_lt' {b x c : Ordinal} (hb : 1 < b) (hc : c ≠ 0) : x < b ^ c ↔ log b x < c :=
   lt_iff_lt_of_le_iff_le (opow_le_iff_le_log' hb hc)
 

@@ -93,7 +93,7 @@ lemma norm_integral_inv_smul_sub_le (hf : LocallyIntegrableOn f (Ioi 0)) (ha : 0
             have hx_pos : 0 < x :=
               lt_of_lt_of_le (lt_min ha hb) (uIoc_subset_uIcc hx).1
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hx_pos)]
-            exact mul_le_mul_of_nonneg_left (h x hx) (inv_nonneg.2 hx_pos.le)
+            grw [h x hx]
         · exact hint_inv
     _ = δ * |log (b / a)| := by
         simp_rw [mul_comm, intervalIntegral.integral_const_mul, integral_inv_of_pos ha hb]

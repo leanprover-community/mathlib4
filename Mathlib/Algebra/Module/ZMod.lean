@@ -74,10 +74,12 @@ variable (n)
 
 namespace AddMonoidHom
 
-/-- Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
+/--
+Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
 
 See also:
-`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap` -/
+`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap`
+-/
 def toZModLinearMap (f : M →+ M₁) : M →ₗ[ZMod n] M₁ := { f with map_smul' := ZMod.map_smul f }
 
 theorem toZModLinearMap_injective : Function.Injective <| toZModLinearMap n (M := M) (M₁ := M₁) :=
@@ -96,9 +98,11 @@ end AddMonoidHom
 
 namespace AddSubgroup
 
-/-- Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
+/--
+Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
 
-See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`. -/
+See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`.
+-/
 def toZModSubmodule : AddSubgroup M ≃o Submodule (ZMod n) M where
   toFun S := { S with smul_mem' := fun c _ h ↦ ZMod.smul_mem (K := S) h c }
   invFun := Submodule.toAddSubgroup
@@ -134,7 +138,7 @@ lemma exists_submodule_subset_card_le (hp : p.Prime) [Module (ZMod p) G]
     ∃ H' : Submodule (ZMod p) G, Nat.card H' ≤ k ∧ k < p * Nat.card H' ∧ H' ≤ H := by
   obtain ⟨H'm, H'mHm, H'mk, kH'm⟩ := Sylow.exists_subgroup_le_card_le
     (H := AddSubgroup.toSubgroup ((AddSubgroup.toZModSubmodule _).symm H)) hp
-      isPGroup_multiplicative hk h'k
+      (isPGroup_multiplicative p G) hk h'k
   exact ⟨AddSubgroup.toZModSubmodule _ (AddSubgroup.toSubgroup.symm H'm), H'mk, kH'm, H'mHm⟩
 
 end ZModModule

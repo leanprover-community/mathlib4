@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Decision.Risk.Defs
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of the risk of an estimator
 
@@ -24,6 +27,7 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
 In several cases, there is no information in the data about the parameter and the Bayes risk takes
 its maximal value.
+
 * `bayesRisk_const`: if the data generating kernel is constant, then the Bayes risk is equal to
   `⨅ y, ∫⁻ θ, ℓ θ y ∂π`.
 * `bayesRisk_of_subsingleton`: if the observation space is a subsingleton, then the Bayes risk is
@@ -33,7 +37,6 @@ its maximal value.
 
 In many cases, the maximal Bayes risk and the minimax risk are equal
 (by a so-called minimax theorem).
-
 -/
 
 public section
@@ -207,8 +210,8 @@ lemma bayesRisk_eq_iInf_measure_of_subsingleton :
   obtain x := hX.some
   rw [bayesRisk, iInf_subtype', iInf_subtype']
   let e : {κ : Kernel 𝓧 𝓨 // IsMarkovKernel κ} ≃ {μ : Measure 𝓨 // IsProbabilityMeasure μ} :=
-    { toFun κ := ⟨κ.1 x, κ.2.isProbabilityMeasure x⟩
-      invFun μ := ⟨Kernel.const 𝓧 μ, ⟨fun _ ↦ μ.2⟩⟩
+    { toFun κ := ⟨κ.val x, κ.property.isProbabilityMeasure x⟩
+      invFun μ := ⟨Kernel.const 𝓧 μ, ⟨fun _ ↦ μ.property⟩⟩
       left_inv κ := by ext y; simp only [Kernel.const_apply, Subsingleton.elim x y]
       right_inv μ := by simp }
   rw [← Equiv.iInf_comp e.symm]

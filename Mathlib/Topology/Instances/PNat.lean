@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Instances.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the positive natural numbers
 
@@ -34,7 +37,7 @@ theorem dist_eq (x y : ℕ+) : dist x y = |(↑x : ℝ) - ↑y| := rfl
 theorem dist_coe (x y : ℕ+) : dist (↑x : ℕ) (↑y : ℕ) = dist x y := rfl
 
 theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : ℕ+ → ℕ) := by
-  convert isUniformEmbedding_subtype_val (p := (fun n => 0 < n))
+  convert isUniformEmbedding_subtypeVal (p := (fun n => 0 < n))
   exact UniformSpace.ext rfl
 
 instance : ProperSpace ℕ+ where

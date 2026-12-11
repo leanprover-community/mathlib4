@@ -22,7 +22,6 @@ example [AddCommGroup α] (a : α) : 0 + a = a := by abel1
 example [AddCommGroup α] (n : ℕ) (a : α) : n • a = n • a := by abel1
 example [AddCommGroup α] (n : ℕ) (a : α) : 0 + n • a = n • a := by abel1
 
-
 example [AddCommMonoid α] (a b c d e : α) :
   a + (b + (a + (c + (a + (d + (a + e)))))) = e + d + c + b + 4 • a := by abel1
 example [AddCommGroup α] (a b c d e : α) :
@@ -66,10 +65,29 @@ example : MyTrue := by
 
 -- `abel!` should see through terms that are definitionally equal,
 def id' (x : α) := x
+
+/--
+warning: The `!` variants of `abel` and the `red` configuration option
+-/
+#guard_msgs (substring := true) in
 example [AddCommGroup α] (a b : α) : a + b - b - id' a = 0 := by
   fail_if_success
     abel1
   abel1!
+
+/--
+warning: The `!` variants of `abel` and the `red` configuration option
+-/
+#guard_msgs (substring := true) in
+example [AddCommGroup α] (a b : α) : a + b - b - id' a = 0 := by
+  abel!
+
+/--
+warning: The `!` variants of `abel` and the `red` configuration option
+-/
+#guard_msgs (substring := true) in
+example [AddCommGroup α] (a b : α) : a + b = b + a := by
+  abel_nf (red := .reducible)
 
 -- https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Interaction.20of.20abel.20with.20casting/near/319895001
 example [AddCommGroup α] : True := by
@@ -185,6 +203,8 @@ example (x : ℤ) (R : ℤ → ℤ → Prop) [Std.Refl R] : True := by
 end
 
 -- Test that `abel_nf` doesn't unfold local let expressions, and `abel_nf!` does
+#guard_msgs in
+set_option warn.abelTransparency false in
 example [AddCommGroup α] (x : α) (f : α → α) : True := by
   let y := x
   have : x = y := by

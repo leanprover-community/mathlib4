@@ -338,7 +338,8 @@ theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_measure_n
   convert! this
   simp_rw [φ, ← smul_smul, integral_smul]
 
-/-- If a continuous function `c` realizes its maximum at a unique point `x₀` in a compact set `s`,
+/--
+If a continuous function `c` realizes its maximum at a unique point `x₀` in a compact set `s`,
 then the sequence of functions `(c x) ^ n / ∫ (c x) ^ n` is a sequence of peak functions
 concentrating around `x₀`. Therefore, `∫ (c x) ^ n * g / ∫ (c x) ^ n` converges to `g x₀` if `g` is
 integrable on `s` and continuous at `x₀`.

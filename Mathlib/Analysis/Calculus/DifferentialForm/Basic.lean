@@ -33,14 +33,14 @@ where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDeri
 
 ## TODO
 
-- Introduce notation for:
-  - an unbundled `n`-form on a normed space;
-  - a bundled `C^r`-smooth `n`-form on a normed space;
-  - same for manifolds (not defined yet).
-- Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
-  - Discuss the future API and the use cases that need to be covered on Zulip.
-  - Introduce new types & notation, copy the API.
-- Add shorter and more readable definitions (or abbreviations?)
+* Introduce notation for:
+  * an unbundled `n`-form on a normed space;
+  * a bundled `C^r`-smooth `n`-form on a normed space;
+  * same for manifolds (not defined yet).
+* Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
+  * Discuss the future API and the use cases that need to be covered on Zulip.
+  * Introduce new types & notation, copy the API.
+* Add shorter and more readable definitions (or abbreviations?)
   for `0`-forms (`constOfIsEmpty`) and `1`-forms (`ofSubsingleton`),
   sync with the API for `ContinuousMultilinearMap`.
 -/

@@ -297,4 +297,23 @@ instance instDiv [Div α] : Div αᵃᵒᵖ where div a b := op (unop a / unop b
 
 @[simp] lemma unop_div [Div α] (a b : αᵃᵒᵖ) : unop (a / b) = unop a / unop b := rfl
 
+instance [Mul α] [IsLeftCancelMul α] : IsLeftCancelMul αᵃᵒᵖ where
+  mul_left_cancel _ _ _ eq := unop_injective <| mul_left_cancel (congr_arg unop eq)
+
+instance [Mul α] [IsRightCancelMul α] : IsRightCancelMul αᵃᵒᵖ where
+  mul_right_cancel _ _ _ eq := unop_injective <| mul_right_cancel (congr_arg unop eq)
+
+instance [Mul α] [IsCancelMul α] : IsCancelMul αᵃᵒᵖ where
+
+theorem isLeftCancelMul_iff [Mul α] : IsLeftCancelMul αᵃᵒᵖ ↔ IsLeftCancelMul α where
+  mp _ := ⟨fun _ _ _ eq ↦ op_injective <| mul_left_cancel (congr_arg op eq)⟩
+  mpr _ := inferInstance
+
+theorem isRightCancelMul_iff [Mul α] : IsRightCancelMul αᵃᵒᵖ ↔ IsRightCancelMul α where
+  mp _ := ⟨fun _ _ _ eq ↦ op_injective <| mul_right_cancel (congr_arg op eq)⟩
+  mpr _ := inferInstance
+
+protected theorem isCancelMul_iff [Mul α] : IsCancelMul αᵃᵒᵖ ↔ IsCancelMul α := by
+  simp_rw [isCancelMul_iff, isLeftCancelMul_iff, isRightCancelMul_iff]
+
 end AddOpposite

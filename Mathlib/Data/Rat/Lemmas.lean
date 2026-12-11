@@ -5,18 +5,17 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Data.PNat.Defs
 
+import Mathlib.Algebra.GroupWithZero.Divisibility
+
 /-!
 # Further lemmas for the Rational Numbers
-
 -/
 
 @[expose] public section
-
 
 namespace Rat
 
@@ -153,7 +152,6 @@ theorem add_num_den (q r : ℚ) :
   conv_lhs => rw [← num_divInt_den q, ← num_divInt_den r, divInt_add_divInt _ _ hqd hrd]
   rw [mul_comm r.num q.den]
 
-
 theorem isSquare_iff {q : ℚ} : IsSquare q ↔ IsSquare q.num ∧ IsSquare q.den := by
   constructor
   · rintro ⟨qr, rfl⟩
@@ -176,8 +174,10 @@ theorem isSquare_ofNat_iff {n : ℕ} :
     IsSquare (ofNat(n) : ℚ) ↔ IsSquare (OfNat.ofNat n : ℕ) :=
   isSquare_natCast_iff
 
-theorem mkRat_add_mkRat_of_den (n₁ n₂ : Int) {d : Nat} (h : d ≠ 0) :
+theorem mkRat_add_mkRat_of_den (n₁ n₂ : Int) (d : Nat) :
     mkRat n₁ d + mkRat n₂ d = mkRat (n₁ + n₂) d := by
+  rcases eq_or_ne d 0 with rfl | h
+  · simp
   rw [mkRat_add_mkRat _ _ h h, ← add_mul, mkRat_mul_right h]
 
 section Casts
@@ -222,8 +222,7 @@ theorem add_num_den' (q r : ℚ) :
 
 theorem sub_num_den' (q r : ℚ) :
     (q - r).num * q.den * r.den = (q.num * r.den - r.num * q.den) * (q - r).den := by
-  rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← num_neg_eq_neg_num, ← den_neg_eq_den r,
-    add_num_den' q (-r)]
+  rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← neg_num, ← neg_den r, add_num_den' q (-r)]
 
 @[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_den'
 
@@ -328,7 +327,6 @@ protected theorem «exists» {p : ℚ → Prop} : (∃ r, p r) ↔ ∃ a b : ℤ
 /-!
 ### Denominator as `ℕ+`
 -/
-
 
 section PNatDen
 

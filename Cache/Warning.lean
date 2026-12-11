@@ -92,6 +92,7 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
 Print a prominent security warning to stderr when reading at a non-default scope.
 
 The warning includes:
+
 - A clear statement that the user is trusting artifacts at a non-default scope
 - The scope details (container, repo, SHA as applicable)
 - Why the warning is being issued (which condition triggered it)
@@ -176,7 +177,8 @@ published fork cache: a previous CI build of this fork may hold the missing
 files, so the message points at `cache query` and the SHA-scoped workflow.
 Selected by `forkHintSHA?`.
 -/
-def missingFilesForkLines (repo sha : String) (missing : Nat) : List String := [
+def missingFilesForkLines (repo sha : String) (missing : Nat)
+    (repoExplicit? : Option String := none) : List String := [
   "",
   s!"NOTE: {missing} file(s) were not found in any cache for fork {repo}.",
   s!"CI has not published a fork cache for HEAD ({sha}) — most likely it",
@@ -184,10 +186,10 @@ def missingFilesForkLines (repo sha : String) (missing : Nat) : List String := [
   "by `lake build`.",
   "",
   "To reuse a previous CI build from this fork instead, find a cached commit:",
-  "    lake exe cache query",
+  s!"    lake exe cache query{repoFlag repoExplicit?}",
   "",
   "then re-run with:",
-  "    lake exe cache get --scope=<that-sha>",
+  s!"    lake exe cache get{repoFlag repoExplicit?} --scope=<that-sha>",
   "",
   "Important: using another commit's scope means trusting the artifacts",
   "produced at that commit. `cache get` will print a security notice",
@@ -217,6 +219,7 @@ generic divergence warning applies.
 
 The fork hint fires only for a naive `cache get` on a fork checkout whose
 HEAD has no published fork cache:
+
 - not in `--unsafe` mode (that read already walked fork scopes and reported
   what they served)
 - no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
@@ -255,11 +258,11 @@ even though no fork cache exists for its commits — its absence has no
 consequence. When files are missing, reads that `forkHintSHA?` accepts get
 the fork-workflow hint; every other read gets the generic divergence warning.
 -/
-def warnIfMissingFiles (repo : String) (missing : Nat) (unsafeMode : Bool := false) :
-    IO.CacheM Unit := do
+def warnIfMissingFiles (repo : String) (missing : Nat) (unsafeMode : Bool := false)
+    (repoExplicit? : Option String := none) : IO.CacheM Unit := do
   if missing == 0 then return
   let lines ← match ← forkHintSHA? repo unsafeMode with
-    | some sha => pure (missingFilesForkLines repo sha missing)
+    | some sha => pure (missingFilesForkLines repo sha missing repoExplicit?)
     | none => pure (missingFilesGenericLines missing)
   for line in lines do
     IO.eprintln line

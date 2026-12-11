@@ -10,12 +10,12 @@ public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Algebra.Group.Equiv.Defs
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
 
 public section
-
 
 variable {α β : Type*}
 
@@ -56,7 +56,6 @@ theorem OrderIso.map_tsub {M N : Type*} [Preorder M] [Add M] [Sub M] [OrderedSub
   exact e.monotone (e_add.symm.toAddHom.le_map_tsub e.symm.monotone _ _)
 
 /-! ### Preorder -/
-
 
 section Preorder
 

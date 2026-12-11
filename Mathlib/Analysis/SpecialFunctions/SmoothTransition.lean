@@ -20,7 +20,6 @@ cannot have:
 
 * `expNegInvGlue` is equal to zero for `x ≤ 0` and is strictly positive otherwise; it is given by
   `x ↦ exp (-1/x)` for `x > 0`;
-
 * `Real.smoothTransition` is equal to zero for `x ≤ 0` and is equal to one for `x ≥ 1`; it is given
   by `expNegInvGlue x / (expNegInvGlue x + expNegInvGlue (1 - x))`;
 -/

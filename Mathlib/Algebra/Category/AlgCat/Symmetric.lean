@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.AlgCat.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monoidal structure on `AlgCat` is symmetric.
 
@@ -18,7 +21,6 @@ In this file we show:
 
 public section
 open CategoryTheory
-
 
 noncomputable section
 

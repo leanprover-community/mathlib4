@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 
@@ -41,9 +42,7 @@ refined properties of the Gamma function using these relations.
 
 @[expose] public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory
 
@@ -52,7 +51,6 @@ open scoped Nat Topology Real
 section BetaIntegral
 
 /-! ## The Beta function -/
-
 
 namespace Complex
 
@@ -83,7 +81,7 @@ theorem betaIntegral_convergent {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
   convert ((betaIntegral_convergent_left hv u).comp_add_right 1).symm using 1
   · ext1 x
     conv_lhs => rw [mul_comm]
-    congr 2 <;> · push_cast; ring
+    congr 2 <;> push_cast <;> ring
   · norm_num
   · simp
 
@@ -114,9 +112,9 @@ theorem betaIntegral_scaled (s t : ℂ) {a : ℝ} (ha : 0 < a) :
   refine setIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
   rw [mul_mul_mul_comm]
   congr 1
-  · rw [← mul_cpow_ofReal_nonneg ha.le (div_pos hx.1 ha).le, ofReal_div, mul_div_cancel₀ _ ha']
+  · rw [← ofReal_mul_cpow ha.le, ofReal_div, mul_div_cancel₀ _ ha']
   · rw [(by norm_cast : (1 : ℂ) - ↑(x / a) = ↑(1 - x / a)), ←
-      mul_cpow_ofReal_nonneg ha.le (sub_nonneg.mpr <| (div_le_one ha).mpr hx.2)]
+      ofReal_mul_cpow ha.le]
     push_cast
     rw [mul_sub, mul_one, mul_div_cancel₀ _ ha']
 
@@ -222,7 +220,6 @@ section LimitFormula
 
 /-! ## The Euler limit formula -/
 
-
 namespace Complex
 
 /-- The sequence with `n`-th term `n ^ s * n! / (s * (s + 1) * ... * (s + n))`, for complex `s`.
@@ -263,10 +260,7 @@ theorem GammaSeq_eq_approx_Gamma_integral {s : ℂ} (hs : 0 < re s) {n : ℕ} (h
   have A : (n : ℂ) ^ s = (n : ℂ) ^ (s - 1) * n := by
     conv_lhs => rw [(by ring : s = s - 1 + 1), cpow_add _ _ hn']
     simp
-  have B : ((x : ℂ) * ↑n) ^ (s - 1) = (x : ℂ) ^ (s - 1) * (n : ℂ) ^ (s - 1) := by
-    rw [← ofReal_natCast,
-      mul_cpow_ofReal_nonneg hx.1.le (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)).le]
-  rw [A, B, cpow_natCast]; ring
+  rw [A, mul_natCast_cpow, cpow_natCast]; ring
 
 /-- The main technical lemma for `GammaSeq_tendsto_Gamma`, expressing the integral defining the
 Gamma function for `0 < re s` as the limit of a sequence of integrals over finite intervals. -/
@@ -368,7 +362,6 @@ section GammaReflection
 
 /-! ## The reflection formula -/
 
-
 namespace Complex
 
 theorem GammaSeq_mul (z : ℂ) {n : ℕ} (hn : n ≠ 0) :
@@ -450,6 +443,27 @@ theorem Gamma_eq_zero_iff (s : ℂ) : Gamma s = 0 ↔ ∃ m : ℕ, s = -m := by
   · contrapose!; exact Gamma_ne_zero
   · rintro ⟨m, rfl⟩; exact Gamma_neg_nat_eq_zero m
 
+theorem norm_Gamma_le_norm_Gamma_add_one_iff (s : ℂ) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + 1)‖ ↔ s = 0 ∨ 1 ≤ ‖s‖ := by
+  by_cases hs : Gamma s = 0
+  · grind [Nat.cast_eq_zero, norm_neg, RCLike.norm_natCast, Nat.one_le_cast]
+  have hs0 : s ≠ 0 := fun h ↦ by simp [h] at hs
+  have hs' : 0 < ‖Gamma s‖ := by simp [hs]
+  grind [norm_mul, le_mul_iff_one_le_left]
+
+theorem norm_Gamma_le_norm_Gamma_add_one {s : ℂ} (hs : 1 ≤ ‖s‖) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + 1)‖ := by
+  grind [norm_Gamma_le_norm_Gamma_add_one_iff]
+
+/-- This bound is not tight and is provided for convenience. -/
+theorem norm_Gamma_le_norm_Gamma_add_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) (n : ℕ) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + n)‖ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    grw [ih, norm_Gamma_le_norm_Gamma_add_one (le_trans (by simp; grind) (Complex.re_le_norm _))]
+    grind
+
 /-- A weaker, but easier-to-apply, version of `Complex.Gamma_ne_zero`. -/
 theorem Gamma_ne_zero_of_re_pos {s : ℂ} (hs : 0 < re s) : Gamma s ≠ 0 := by
   refine Gamma_ne_zero fun m => ?_
@@ -509,7 +523,6 @@ We show that the reciprocal Gamma function `1 / Γ(s)` is entire. These lemmas s
 case at least) mathlib's conventions for division by zero do actually give a mathematically useful
 answer! (These results are useful in the theory of zeta and L-functions.) -/
 
-
 /-- A reformulation of the Gamma recurrence relation which is true for `s = 0` as well. -/
 theorem one_div_Gamma_eq_self_mul_one_div_Gamma_add_one (s : ℂ) :
     (Gamma s)⁻¹ = s * (Gamma (s + 1))⁻¹ := by
@@ -552,7 +565,6 @@ We prove the doubling formula for arbitrary real or complex arguments, by analyt
 the positive real case. (Knowing that `Γ⁻¹` is analytic everywhere makes this much simpler, since we
 do not have to do any special-case handling for the poles of `Γ`.)
 -/
-
 
 namespace Complex
 

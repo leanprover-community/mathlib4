@@ -21,7 +21,7 @@ $k$ of these subsets has at least $k$ elements.
 Rather than a list of finite subsets, one may consider indexed families
 `t : ι → Finset α` of finite subsets with `ι` a `Fintype`, and then the list
 of distinct representatives is given by an injective function `f : ι → α`
-such that `∀ i, f i ∈ t i`, called a *matching*.
+such that `∀ i, f i ∈ t i`, called a _matching_.
 This version is formalized as `Finset.all_card_le_biUnion_card_iff_exists_injective'`
 in a separate module.
 

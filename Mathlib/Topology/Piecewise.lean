@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuity of piecewise defined functions
 -/
@@ -19,7 +22,6 @@ open scoped Topology
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
   {f g : α → β} {s s' t : Set α} {x : α}
-
 
 @[simp]
 theorem continuousWithinAt_update_same [DecidableEq α] {y : β} :

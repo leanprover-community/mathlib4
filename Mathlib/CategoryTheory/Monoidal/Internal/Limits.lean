@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Creates
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of monoid objects.
 
@@ -19,7 +22,6 @@ in particular `MonCat`, `SemiRingCat`, `RingCat`, and `AlgCat R`.)
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits MonoidalCategory
 

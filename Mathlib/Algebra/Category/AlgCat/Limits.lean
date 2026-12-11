@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.AlgCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Category.Ring.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of R-algebras has all limits
 
@@ -20,7 +23,6 @@ the underlying types are just the limits in the category of types.
 set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
-
 
 open CategoryTheory Limits
 

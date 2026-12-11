@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Order.Monoid.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered instances on submonoids
 -/
@@ -36,7 +39,6 @@ instance (priority := 75) toIsOrderedCancelMonoid
     [CommMonoid M] [Preorder M] [IsOrderedCancelMonoid M]
     [SubmonoidClass S M] (s : S) : IsOrderedCancelMonoid s :=
   Function.Injective.isOrderedCancelMonoid Subtype.val (fun _ _ => rfl) .rfl
-
 
 end SubmonoidClass
 

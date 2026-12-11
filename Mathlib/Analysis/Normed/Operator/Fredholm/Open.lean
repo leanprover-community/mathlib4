@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 
 In this file, we show two closely related results about Fredholm operators between two Banach
 spaces:
+
 * `isOpen_setOfPred_isFredholm`: the set of Fredholm operators is open
   (for the operator norm) in the space of continuous linear maps;
 * `index_continuousOn_isFredholm`: the integer-valued map `T ↦ T.index` is continuous

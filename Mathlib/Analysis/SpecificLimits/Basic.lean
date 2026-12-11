@@ -172,7 +172,6 @@ theorem Filter.Tendsto.num_atTop_iff_den_atTop {α K : Type*}
 
 /-! ### Powers -/
 
-
 theorem tendsto_add_one_pow_atTop_atTop_of_pos
     [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [Archimedean α] {r : α}
     (h : 0 < r) : Tendsto (fun n : ℕ ↦ (r + 1) ^ n) atTop atTop :=
@@ -326,7 +325,6 @@ theorem summable_geometric_of_lt_one {r : ℝ} (h₁ : 0 ≤ r) (h₂ : r < 1) :
     Summable fun n : ℕ ↦ r ^ n :=
   ⟨_, hasSum_geometric_of_lt_one h₁ h₂⟩
 
-
 theorem tsum_geometric_of_lt_one {r : ℝ} (h₁ : 0 ≤ r) (h₂ : r < 1) : ∑' n : ℕ, r ^ n = (1 - r)⁻¹ :=
   (hasSum_geometric_of_lt_one h₁ h₂).tsum_eq
 
@@ -425,13 +423,13 @@ protected lemma ENNReal.tsum_geometric_two : ∑' n, (2⁻¹ : ℝ≥0∞) ^ n =
 
 lemma ENNReal.tsum_geometric_two_encode_le_two {ι : Type*} [Encodable ι] :
     ∑' i : ι, (2⁻¹ : ℝ≥0∞) ^ encode i ≤ 2 :=
-  (ENNReal.tsum_comp_le_tsum_of_injective encode_injective _).trans_eq ENNReal.tsum_geometric_two
+  (tsum_comp_le_tsum_of_injective encode_injective _).trans_eq ENNReal.tsum_geometric_two
 
 lemma tsum_geometric_lt_top {r : ℝ≥0∞} : ∑' n, r ^ n < ∞ ↔ r < 1 := by simp
 
 lemma tsum_geometric_encode_lt_top {r : ℝ≥0∞} (hr : r < 1) {ι : Type*} [Encodable ι] :
     ∑' i : ι, (r : ℝ≥0∞) ^ encode i < ∞ :=
-  (ENNReal.tsum_comp_le_tsum_of_injective encode_injective _).trans_lt <| by simpa
+  (tsum_comp_le_tsum_of_injective encode_injective _).trans_lt <| by simpa
 
 end Geometric
 
@@ -443,7 +441,6 @@ between two consecutive terms decays geometrically. We show that such sequences 
 sequences, and bound their distances to the limit. We also discuss series with geometrically
 decaying terms.
 -/
-
 
 section EDistLeGeometric
 
@@ -572,7 +569,6 @@ end LeGeometric
 
 /-! ### Summability tests based on comparison with geometric series -/
 
-
 /-- A series whose terms are bounded by the terms of a converging geometric series converges. -/
 theorem summable_one_div_pow_of_le {m : ℝ} {f : ℕ → ℕ} (hm : 1 < m) (fi : ∀ i, i ≤ f i) :
     Summable fun i ↦ 1 / m ^ f i := by
@@ -584,7 +580,6 @@ theorem summable_one_div_pow_of_le {m : ℝ} {f : ℕ → ℕ} (hm : 1 < m) (fi 
     exact pow_pos (zero_lt_one.trans hm) _
 
 /-! ### Positive sequences with small sums on countable types -/
-
 
 /-- For any positive `ε`, define on an encodable type a positive sequence with sum less than `ε` -/
 def posSumOfEncodable {ε : ℝ} (hε : 0 < ε) (ι) [Encodable ι] :
@@ -655,7 +650,7 @@ theorem exists_pos_tsum_mul_lt_of_countable {ε : ℝ≥0∞} (hε : ε ≠ 0) {
   rcases exists_pos_sum_of_countable hε ι with ⟨δ', Hpos, Hsum⟩
   have : ∀ i, 0 < max 1 (w i) := fun i ↦ zero_lt_one.trans_le (le_max_left _ _)
   refine ⟨fun i ↦ δ' i / max 1 (w i), fun i ↦ div_pos (Hpos _) (this i), ?_⟩
-  refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun i ↦ ?_) Hsum
+  refine lt_of_le_of_lt (tsum_le_tsum fun i ↦ ?_) Hsum
   rw [coe_div (this i).ne']
   refine mul_le_of_le_div' ?_
   grw [← le_max_right]
@@ -665,7 +660,6 @@ end ENNReal
 /-!
 ### Factorial
 -/
-
 
 theorem factorial_tendsto_atTop : Tendsto Nat.factorial atTop atTop :=
   tendsto_atTop_atTop_of_monotone (fun _ _ ↦ Nat.factorial_le) fun n ↦ ⟨n, n.self_le_factorial⟩
@@ -696,7 +690,6 @@ theorem tendsto_factorial_div_pow_self_atTop :
 /-!
 ### Ceil and floor
 -/
-
 
 section
 

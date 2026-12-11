@@ -35,7 +35,7 @@ The numerator is real, by `completedRiemannZeta_conj` together with the function
 
 ### References
 
-* [E. C. Titchmarsh, *The theory of the Riemann zeta-function*, §4.17][Titchmarsh1986]
+* [E. C. Titchmarsh, _The theory of the Riemann zeta-function_, §4.17][Titchmarsh1986]
 -/
 
 @[expose] public section

@@ -10,6 +10,9 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gaussian integers
 
@@ -25,6 +28,7 @@ The homomorphism `GaussianInt.toComplex` into the complex numbers is also define
 ## See also
 
 See `NumberTheory.Zsqrtd.QuadraticReciprocity` for:
+
 * `prime_iff_mod_four_eq_three_of_nat_prime`:
   A prime natural number is prime in `ℤ[i]` if and only if it is `3` mod `4`
 
@@ -40,7 +44,6 @@ and definitions about `Zsqrtd` can easily be used.
 -/
 
 @[expose] public section
-
 
 open Zsqrtd Complex
 
@@ -245,12 +248,12 @@ theorem sq_add_sq_of_nat_prime_of_not_irreducible (p : ℕ) [hp : Fact p.Prime]
   have hpu : ¬IsUnit (p : ℤ[i]) :=
     mt norm_eq_one_iff.2 <| by
       rw [norm_natCast, Int.natAbs_mul, mul_eq_one]
-      exact fun h => (ne_of_lt hp.1.one_lt).symm h.1
+      exact fun h => (ne_of_lt hp.out.one_lt).symm h.1
   have hab : ∃ a b, (p : ℤ[i]) = a * b ∧ ¬IsUnit a ∧ ¬IsUnit b := by
     simpa [irreducible_iff, hpu, not_forall, not_or] using hpi
   let ⟨a, b, hpab, hau, hbu⟩ := hab
   have hnap : (norm a).natAbs = p :=
-    ((hp.1.mul_eq_prime_sq_iff (mt norm_eq_one_iff.1 hau) (mt norm_eq_one_iff.1 hbu)).1 <| by
+    ((hp.out.mul_eq_prime_sq_iff (mt norm_eq_one_iff.1 hau) (mt norm_eq_one_iff.1 hbu)).1 <| by
         rw [← Int.natCast_inj, Int.natCast_pow, sq, ← @norm_natCast (-1), hpab]; simp).1
   ⟨a.re.natAbs, a.im.natAbs, by simpa [natAbs_norm_eq, sq] using hnap⟩
 

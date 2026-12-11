@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.WittVector.Verschiebung
 import Mathlib.RingTheory.WittVector.MulP
 
 /-!
-## Identities between operations on the ring of Witt vectors
+# Identities between operations on the ring of Witt vectors
 
 In this file we derive common identities between the Frobenius and Verschiebung operators.
 
@@ -23,13 +23,11 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* [Hazewinkel, _Witt Vectors_][Haze09]
+* [Commelin and Lewis, _Formalizing the Ring of Witt Vectors_][CL21]
 -/
 
 public section
-
 
 namespace WittVector
 
@@ -84,12 +82,16 @@ theorem coeff_p_zero [CharP R p] : (p : 𝕎 R).coeff 0 = 0 := by
 @[simp]
 theorem coeff_p_one [CharP R p] : (p : 𝕎 R).coeff 1 = 1 := by rw [coeff_p, ite_eq_left rfl]
 
-theorem p_nonzero [Nontrivial R] [CharP R p] : (p : 𝕎 R) ≠ 0 := by
+theorem p_ne_zero [Nontrivial R] [CharP R p] : (p : 𝕎 R) ≠ 0 := by
   intro h
   simpa only [h, zero_coeff, zero_ne_one] using coeff_p_one p R
 
-theorem FractionRing.p_nonzero [Nontrivial R] [CharP R p] : (p : FractionRing (𝕎 R)) ≠ 0 := by
-  simpa using (IsFractionRing.injective (𝕎 R) (FractionRing (𝕎 R))).ne (WittVector.p_nonzero _ _)
+@[deprecated (since := "2026-10-13")] alias p_nonzero := p_ne_zero
+
+theorem FractionRing.p_ne_zero [Nontrivial R] [CharP R p] : (p : FractionRing (𝕎 R)) ≠ 0 := by
+  simpa using (IsFractionRing.injective (𝕎 R) (FractionRing (𝕎 R))).ne (WittVector.p_ne_zero _ _)
+
+@[deprecated (since := "2026-10-13")] alias FractionRing.p_nonzero := FractionRing.p_ne_zero
 
 variable {p R}
 
@@ -147,7 +149,6 @@ theorem verschiebung_frobenius_comm [CharP R p] :
 ## Iteration lemmas
 -/
 
-
 open Function
 
 theorem iterate_verschiebung_coeff_eq_zero (x : 𝕎 R) {n : ℕ} {m : ℕ} (h : m < n) :
@@ -203,7 +204,7 @@ theorem iterate_frobenius_coeff (x : 𝕎 R) (i k : ℕ) :
   | zero => simp
   | succ i ih => rw [iterate_succ_apply', coeff_frobenius_charP, ih]; ring_nf
 
-/-- This is a slightly specialized form of [Hazewinkel, *Witt Vectors*][Haze09] 6.2 equation 5. -/
+/-- This is a slightly specialized form of [Hazewinkel, _Witt Vectors_][Haze09] 6.2 equation 5. -/
 theorem iterate_verschiebung_mul_coeff (x y : 𝕎 R) (i j : ℕ) :
     (verschiebung^[i] x * verschiebung^[j] y).coeff (i + j) =
       x.coeff 0 ^ p ^ j * y.coeff 0 ^ p ^ i := by

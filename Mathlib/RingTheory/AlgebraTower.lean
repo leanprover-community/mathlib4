@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Towers of algebras
 
@@ -63,7 +66,6 @@ namespace Module.Basis
 variable {R} {ι M : Type*} [CommSemiring R] [Semiring A] [AddCommMonoid M]
 variable [Algebra R A] [Module A M] [Module R M] [IsScalarTower R A M]
 variable (b : Basis ι R M) (h : Function.Bijective (algebraMap R A))
-
 
 /-- If `R` and `A` have a bijective `algebraMap R A` and act identically on `M`,
 then a basis for `M` as `R`-module is also a basis for `M` as `R'`-module. -/
@@ -193,8 +195,8 @@ def AlgHom.domRestrict : B →ₐ[A] D :=
 
 /-- Extend the scalars of an `AlgHom`. -/
 def AlgHom.extendScalars : @AlgHom B C D _ _ _ _ (f.domRestrict B).toRingHom.toAlgebra where
-  __ := f
-  commutes' := fun _ ↦ rfl
+  __ := f.toRingHom
+  commutes' _ := rfl
   __ := (f.domRestrict B).toRingHom.toAlgebra
 
 variable {B}

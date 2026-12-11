@@ -1,4 +1,6 @@
-import Mathlib.Tactic.Check
+module
+
+public import Mathlib.Tactic.Check
 
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
@@ -48,7 +50,6 @@ x : Nat
 example (x : Nat) : True := by
   have := x + _
 
-
 /-!
 `#check` cannot be used to accidentally assign metavariables, since it saves the state.
 This is in contrasted against `have`.
@@ -97,7 +98,6 @@ example (x : Nat) : True := by
   let y : Nat := ?a
   have := (by refine rfl : ?a = x)
   trace_state
-
 
 /-! The same tests for check' -/
 
@@ -165,7 +165,6 @@ variable (x : {i : Nat} → (y : Nat) → String → String → {j : Nat} → F 
 #check' x
 
 end arrow
-
 -/
 
 /-!

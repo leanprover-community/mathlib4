@@ -18,14 +18,13 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## Main declarations
 
-- `Algebra.TensorProduct.semiring`: the ring structure on `A ⊗[R] B` for two `R`-algebras `A`, `B`.
-- `Algebra.TensorProduct.leftAlgebra`: the `S`-algebra structure on `A ⊗[R] B`, for when `A` is
+* `Algebra.TensorProduct.semiring`: the ring structure on `A ⊗[R] B` for two `R`-algebras `A`, `B`.
+* `Algebra.TensorProduct.leftAlgebra`: the `S`-algebra structure on `A ⊗[R] B`, for when `A` is
   additionally an `S` algebra.
 
 ## References
 
-* [C. Kassel, *Quantum Groups* (§II.4)][Kassel1995]
-
+* [C. Kassel, _Quantum Groups_ (§II.4)][Kassel1995]
 -/
 
 @[expose] public section
@@ -35,7 +34,6 @@ assert_not_exists Equiv.Perm.cycleType
 open scoped TensorProduct
 
 open TensorProduct
-
 
 namespace Algebra
 
@@ -186,11 +184,7 @@ variable [NonUnitalSemiring B] [Module R B] [SMulCommClass R B B] [IsScalarTower
 
 unseal mul in
 protected theorem mul_assoc (x y z : A ⊗[R] B) : mul (mul x y) z = mul x (mul y z) := by
-  -- restate as an equality of morphisms so that we can use `ext`
-  suffices LinearMap.llcomp R _ _ _ mul ∘ₗ mul =
-      (LinearMap.llcomp R _ _ _ LinearMap.lflip.toLinearMap <|
-        LinearMap.llcomp R _ _ _ mul.flip ∘ₗ mul).flip by
-    congrm $this x y z
+  apply mul.assoc_iff.mpr
   ext xa xb ya yb za zb
   congrm $(mul_assoc xa ya za) ⊗ₜ $(mul_assoc xb yb zb)
 
@@ -229,6 +223,13 @@ def includeLeftRingHom : A →+* A ⊗[R] B where
   map_one' := rfl
   map_mul' := by simp
 
+/-- The ring morphism `B →+* A ⊗[R] B` sending `b` to `1 ⊗ₜ b`. -/
+@[simps!]
+def includeRightRingHom : B →+* A ⊗[R] B where
+  __ := (AlgebraTensorModule.mk R R A B) 1 |>.toAddMonoidHom
+  map_one' := rfl
+  map_mul' := by simp
+
 variable [CommSemiring S] [Algebra S A]
 
 set_option backward.defeqAttrib.useBackward true in
@@ -242,7 +243,7 @@ instance leftAlgebra [SMulCommClass R S A] : Algebra S (A ⊗[R] B) :=
       rw [algebraMap_eq_smul_one, ← smul_tmul', smul_mul_assoc, ← one_def, one_mul]
     algebraMap := TensorProduct.includeLeftRingHom.comp (algebraMap S A) }
 
-lemma algebraMap_def [SMulCommClass R S A] :
+lemma algebraMap_def :
     algebraMap S (A ⊗[R] B) = includeLeftRingHom.comp (algebraMap S A) := rfl
 
 example : (Semiring.toNatAlgebra : Algebra ℕ (ℕ ⊗[ℕ] B)) = leftAlgebra := rfl
@@ -253,7 +254,7 @@ instance instAlgebra : Algebra R (A ⊗[R] B) :=
   inferInstance
 
 @[simp]
-theorem algebraMap_apply [SMulCommClass R S A] (r : S) :
+theorem algebraMap_apply (r : S) :
     algebraMap S (A ⊗[R] B) r = (algebraMap S A) r ⊗ₜ 1 :=
   rfl
 
@@ -266,11 +267,11 @@ def includeLeft [SMulCommClass R S A] : A →ₐ[S] A ⊗[R] B :=
   { includeLeftRingHom with commutes' := by simp }
 
 @[simp]
-theorem includeLeft_apply [SMulCommClass R S A] (a : A) :
+theorem includeLeft_apply (a : A) :
     (includeLeft : A →ₐ[S] A ⊗[R] B) a = a ⊗ₜ 1 :=
   rfl
 
-@[simp] theorem toLinearMap_includeLeft [SMulCommClass R S A] :
+@[simp] theorem toLinearMap_includeLeft :
     (includeLeft : A →ₐ[S] A ⊗[R] B).toLinearMap = (AlgebraTensorModule.mk R S A B).flip 1 := rfl
 
 /-- The algebra morphism `B →ₐ[R] A ⊗[R] B` sending `b` to `1 ⊗ₜ b`. -/
@@ -551,7 +552,8 @@ theorem moduleAux_apply (a : A) (b : B) (m : M) : moduleAux (a ⊗ₜ[R] b) m = 
 
 variable [SMulCommClass A B M]
 
-/-- If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
+/--
+If `M` is a representation of two different `R`-algebras `A` and `B` whose actions commute,
 then it is a representation the `R`-algebra `A ⊗[R] B`.
 
 An important example arises from a semiring `S`; allowing `S` to act on itself via left and right
@@ -654,7 +656,7 @@ lemma Algebra.TensorProduct.includeRight_surjective (h : Function.Surjective (al
 
 lemma Algebra.TensorProduct.includeLeft_surjective
     (S A : Type*) [CommSemiring S] [Semiring A] [Algebra S A] [Algebra R A]
-    [SMulCommClass R S A] (h : Function.Surjective (algebraMap R T)) :
+    (h : Function.Surjective (algebraMap R T)) :
     Function.Surjective (includeLeft : A →ₐ[S] A ⊗[R] T) :=
   TensorProduct.flip_mk_surjective _ h
 

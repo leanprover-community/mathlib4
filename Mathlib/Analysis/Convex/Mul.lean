@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Convex.Function
 This file proves that the product of convex functions is convex, provided they monovary.
 
 As corollaries, we also prove that `x ↦ x ^ n` is convex
+
 * `Even.convexOn_pow`: for even `n : ℕ`.
 * `convexOn_pow`: over $[0, +∞)$ for `n : ℕ`.
 * `convexOn_zpow`: over $(0, +∞)$ For `n : ℤ`.
@@ -109,7 +110,7 @@ lemma ConcaveOn.smul_convexOn' (hf : ConcaveOn 𝕜 s f) (hg : ConvexOn 𝕜 s g
   rw [← neg_convexOn_iff, ← smul_neg]
   exact hf.smul'' hg.neg hf₀ (fun x hx ↦ neg_nonpos.2 <| hg₀ hx) hfg.neg_right
 
-variable [IsOrderedModule 𝕜 E] [IsScalarTower 𝕜 E E] [SMulCommClass 𝕜 E E] {f g : G → E}
+variable [IsOrderedModule 𝕜 E] [IsScalarTower 𝕜 E E] {f g : G → E}
 
 lemma ConvexOn.mul (hf : ConvexOn 𝕜 s f) (hg : ConvexOn 𝕜 s g) (hf₀ : ∀ ⦃x⦄, x ∈ s → 0 ≤ f x)
     (hg₀ : ∀ ⦃x⦄, x ∈ s → 0 ≤ g x) (hfg : MonovaryOn f g s) :

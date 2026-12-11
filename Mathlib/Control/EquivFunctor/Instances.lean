@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Fintype.OfMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `EquivFunctor` instances
 
@@ -14,7 +17,6 @@ We derive some `EquivFunctor` instances, to enable `equiv_rw` to rewrite under t
 -/
 
 public section
-
 
 open Equiv
 

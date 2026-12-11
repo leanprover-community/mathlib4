@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
 /-!
-
 # Distributive categories
 
 ## Main definitions
@@ -19,22 +18,21 @@ A category `C` with finite products and binary coproducts is called distributive
 canonical distributivity morphism `(X ⨯ Y) ⨿ (X ⨯ Z) ⟶ X ⨯ (Y ⨿ Z)` is an isomorphism
 for all objects `X`, `Y`, and `Z` in `C`.
 
-## Implementation Details
+## Implementation notes
 
 A Cartesian distributive category is defined as a Cartesian monoidal category which is
 monoidal distributive.
 
 ## Main results
 
-- The coproduct coprojections are monic in a Cartesian distributive category.
-
+* The coproduct coprojections are monic in a Cartesian distributive category.
 
 ## TODO
 
-- Every Cartesian distributive category is finitary distributive, meaning that
+* Every Cartesian distributive category is finitary distributive, meaning that
   the left tensor product functor `X ⊗ -` preserves all finite coproducts.
 
-- Show that any extensive distributive category can be embedded into a topos.
+* Show that any extensive distributive category can be embedded into a topos.
 
 ## References
 
