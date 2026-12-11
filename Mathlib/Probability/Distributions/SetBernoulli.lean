@@ -72,45 +72,59 @@ variable (u) in
 variable (u) in
 @[simp] lemma setBernoulli_one : setBer(u, 1) = dirac u := by simp [setBernoulli_eq_map]
 
+lemma _root_.MeasureTheory.measurePreserving_mem_setBernoulli (u : Set ι) (p : I) (i : ι) :
+    MeasurePreserving (fun s : Set ι ↦ i ∈ s) setBer(u, p) Ber(i ∈ u, False, p) where
+  measurable := by fun_prop
+  map_eq := by
+    simp (disch := fun_prop) [setBernoulli_eq_map, map_map, Function.comp_def, infinitePi_map_eval]
+
+@[fun_prop]
+lemma HasLaw.mem_of_setBernoulli (hX : HasLaw X setBer(u, p) P) (i : ι) :
+    HasLaw (i ∈ X ·) Ber(i ∈ u, False, p) P :=
+  (measurePreserving_mem_setBernoulli u p i).comp_hasLaw hX
+
 lemma setBernoulli_mem_of_mem (p : I) (hi : i ∈ u) :
     setBer(u, p) {s | i ∈ s} = toNNReal p := by
-  rw [setBernoulli_eq_map]
-  have h1 : {s : Set ι | i ∈ s} = (i ∈ ·) ⁻¹' {True} := by grind
-  have h2 : (fun x ↦ i ∈ x) ∘ (fun (p : ι → Prop) ↦ {j | p j}) = (fun x ↦ x i) := by grind
-  rw [h1, ← map_apply, map_map, h2, infinitePi_map_eval (fun j ↦ Ber(j ∈ u, False, p))]
-  · simp [hi]
-  any_goals fun_prop
-  simp
+  simpa [hi] using (measurePreserving_mem_setBernoulli u p i).hasLaw.measure_eq (p := id) (by simp)
+
+lemma HasLaw.measure_mem_of_mem_of_setBernoulli
+    (p : I) (hi : i ∈ u) (hX : HasLaw X setBer(u, p) P) :
+    P {ω | i ∈ X ω} = toNNReal p := by
+  simpa [hi] using (hX.mem_of_setBernoulli i).measure_eq (p := id)
 
 lemma setBernoulli_real_mem_of_mem (p : I) (hi : i ∈ u) :
     setBer(u, p).real {s | i ∈ s} = p := by
   simp [measureReal_def, setBernoulli_mem_of_mem p hi]
 
+lemma HasLaw.measureReal_mem_of_mem_of_setBernoulli
+    (p : I) (hi : i ∈ u) (hX : HasLaw X setBer(u, p) P) :
+    P.real {ω | i ∈ X ω} = p := by
+  simpa [hi] using (hX.mem_of_setBernoulli i).measureReal_eq (p := id)
+
 lemma setBernoulli_mem_of_notMem (p : I) (hi : i ∉ u) :
     setBer(u, p) {s | i ∈ s} = 0 := by
-  rw [setBernoulli_eq_map]
-  have h1 : {s : Set ι | i ∈ s} = (i ∈ ·) ⁻¹' {True} := by grind
-  have h2 : (fun x ↦ i ∈ x) ∘ (fun (p : ι → Prop) ↦ {j | p j}) = (fun x ↦ x i) := by grind
-  rw [h1, ← map_apply, map_map, h2, infinitePi_map_eval (fun j ↦ Ber(j ∈ u, False, p))]
-  · simp [hi]
-  any_goals fun_prop
-  simp
+  simpa [hi] using (measurePreserving_mem_setBernoulli u p i).hasLaw.measure_eq (p := id) (by simp)
+
+lemma HasLaw.measure_mem_of_notMem_of_setBernoulli
+    (p : I) (hi : i ∉ u) (hX : HasLaw X setBer(u, p) P) :
+    P {ω | i ∈ X ω} = 0 := by
+  simpa [hi] using (hX.mem_of_setBernoulli i).measure_eq (p := id)
 
 lemma setBernoulli_real_mem_of_notMem (p : I) (hi : i ∉ u) :
     setBer(u, p).real {s | i ∈ s} = 0 := by
   simp [measureReal_def, setBernoulli_mem_of_notMem p hi]
 
+lemma HasLaw.measureReal_mem_of_notMem_of_setBernoulli
+    (p : I) (hi : i ∉ u) (hX : HasLaw X setBer(u, p) P) :
+    P.real {ω | i ∈ X ω} = 0 := by
+  simpa [hi] using (hX.mem_of_setBernoulli i).measureReal_eq (p := id)
+
 lemma HasLaw.indicator_const_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι} {M : Type*}
     [Zero M] [MeasurableSpace M] (c : M) (hS : HasLaw S setBer(u, p) P) :
     HasLaw ({ω | i ∈ S ω}.indicator (fun _ ↦ c)) Ber(c, 0, p) P := by
-  have := hS.isProbabilityMeasure
-  have : p = ⟨P.real {ω | i ∈ S ω}, by simp⟩ := by
-    ext
-    simp only
-    rw [hS.measureReal_eq (p := (i ∈ ·)) (by measurability), ← setBernoulli_real_mem_of_mem _ hi]
-  rw [this]
-  exact hasLaw_indicator_bernoulliMeasure c
-    (hS.aemeasurable.nullMeasurableSet_preimage (s := {t | i ∈ t}) (by measurability))
+  have hP : IsProbabilityMeasure P := hS.isProbabilityMeasure
+  convert hasLaw_indicator_bernoulliMeasure (s := {ω | i ∈ S ω}) c (by measurability)
+  rw [hS.measureReal_mem_of_mem_of_setBernoulli p hi]
 
 lemma HasLaw.indicator_one_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι} {M : Type*} [Zero M]
     [One M] [MeasurableSpace M] (hS : HasLaw S setBer(u, p) P) :
@@ -121,10 +135,8 @@ lemma HasLaw.indicator_of_setBernoulli_of_notMem (hi : i ∉ u) {S : Ω → Set 
     [MeasurableSpace M] (hS : HasLaw S setBer(u, p) P) (f : Ω → M) :
     HasLaw ({ω | i ∈ S ω}.indicator f) (dirac 0) P := by
   have := hS.isProbabilityMeasure
-  apply hasLaw_dirac_of_ae_eq
-  have : setBer(u, p) {s | ¬ (i ∉ s)} = 0 := by simp [setBernoulli_mem_of_notMem p hi]
-  filter_upwards [hS.ae_iff (by fun_prop) |>.2 this] with ω hω
-  grind [Set.indicator]
+  refine hasLaw_dirac_of_ae_eq (indicator_meas_zero ?_)
+  rw [hS.measure_mem_of_notMem_of_setBernoulli p hi]
 
 section Countable
 variable [Countable ι]
