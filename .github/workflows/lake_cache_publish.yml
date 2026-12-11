@@ -22,12 +22,13 @@ name: Publish Lake cache
 # master's copy of this file, which publishes to production.
 #
 # For testing:
-# A dispatch from a `ci-dev/*` branch runs the branch's copy of this file and
+# By default, a dispatch from `ci-dev/*` runs the branch's copy of this file and
 # publishes the branch head to a scratch bucket. Users never read that bucket,
 # because mathlib's lakefile points to the production bucket. The `consume` job
 # reads it through its own Lake configuration.
 # Set both `backfill_from` and `backfill_to` to cached master SHAs to test a
-# batch. The job reads both seeds from production and publishes intermediate
+# batch without restaging its head. The job reads both seeds from production
+# and publishes intermediate
 # commits only to scratch. A dispatch without these inputs tests only the
 # branch head, as before.
 # For quick experiments, the branch should leave `Mathlib.lean`, `Mathlib/`,
@@ -70,6 +71,8 @@ jobs:
     # repository.
     if: >-
       github.repository == 'leanprover-community/mathlib4'
+      && (github.event_name != 'workflow_dispatch'
+        || (inputs.backfill_from == '' && inputs.backfill_to == ''))
       && (github.event_name == 'workflow_dispatch'
         || (github.event.workflow_run.conclusion == 'success'
           && github.event.workflow_run.event == 'push'
@@ -101,8 +104,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
-          BACKFILL_FROM: ${{ inputs.backfill_from }}
-          BACKFILL_TO: ${{ inputs.backfill_to }}
         run: |
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch ]]; then
@@ -110,13 +111,7 @@ jobs:
               echo "::error::A dispatch publishes to the scratch area, and MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset."
               exit 1
             fi
-            if [[ -z "$BACKFILL_FROM" && -z "$BACKFILL_TO" ]]; then
-              exit 0
-            fi
-            if ! [[ "$BACKFILL_FROM" =~ ^[0-9a-f]{40}$ && "$BACKFILL_TO" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::Set both backfill_from and backfill_to to full commit SHAs."
-              exit 1
-            fi
+            exit 0
           fi
           master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/branches/master" --jq .commit.sha)"
           status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BUILT_SHA}...${master_sha}?per_page=1" --jq .status)"
@@ -290,7 +285,11 @@ jobs:
   backfill_range:
     name: Find the backfill range
     needs: publish
-    if: github.event_name == 'workflow_run' || inputs.backfill_from != ''
+    if: >-
+      !cancelled() && github.repository == 'leanprover-community/mathlib4'
+      && ((github.event_name == 'workflow_run' && needs.publish.result == 'success')
+        || (github.event_name == 'workflow_dispatch'
+          && (inputs.backfill_from != '' || inputs.backfill_to != '')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -312,8 +311,23 @@ jobs:
         id: range
         env:
           BACKFILL_FROM: ${{ inputs.backfill_from }}
+          BACKFILL_TO: ${{ inputs.backfill_to }}
+          SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if ! [[ "$BACKFILL_FROM" =~ ^[0-9a-f]{40}$ && "$BACKFILL_TO" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::Set both backfill_from and backfill_to to full commit SHAs."
+              exit 1
+            fi
+            if [[ -z "$SCRATCH_GET_URL" ]]; then
+              echo '::error::MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset.'
+              exit 1
+            fi
+          fi
+          # A scratch backfill skips stage/publish, so validate its endpoint
+          # here too. The base must be on its first-parent chain below.
+          git merge-base --is-ancestor "$BUILT_SHA" origin/master
           cached() {
             local sha="$1" toolchain slug status
             toolchain="$(git show "$sha:lean-toolchain")"
@@ -397,13 +411,17 @@ jobs:
           staging="$PWD/lake-cache-backfill"
           log="$RUNNER_TEMP/lake-backfill-build.log"
           cd pr-branch
+          # Lake's bulk downloader writes a temporary curl configuration.
+          # Keep temporary files within the sandbox's writable build directory.
+          mkdir -p .lake/tmp
+          export TMPDIR="$PWD/.lake/tmp"
           # Checkout runs outside landrun. Built code can write only .lake and
           # staging, so it cannot change Git history or the workflow actions.
           sandbox() {
             landrun --unrestricted-network --rox /usr --rox /etc --rw /dev \
               --rox /home/lean/.elan --rox /home/lean/actions-runner/_work \
               --rw "$PWD/.lake" --rw "$staging" \
-              --env PATH --env HOME --env CI --env LEAN_SRC_PATH \
+              --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TMPDIR \
               --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- "$@"
           }
           checkout() {
