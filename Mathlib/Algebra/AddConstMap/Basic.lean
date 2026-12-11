@@ -37,10 +37,12 @@ assert_not_exists Finset
 
 open Function Set
 
-/-- A bundled map `f : G → H` such that `f (x + a) = f x + b` for all `x`,
+/--
+A bundled map `f : G → H` such that `f (x + a) = f x + b` for all `x`,
 denoted as `f : G →+c[a, b] H`.
 
-One can think about `f` as a lift to `G` of a map between two `AddCircle`s. -/
+One can think about `f` as a lift to `G` of a map between two `AddCircle`s.
+-/
 structure AddConstMap (G H : Type*) [Add G] [Add H] (a : G) (b : H) where
   /-- The underlying function of an `AddConstMap`.
   Use automatic coercion to function instead. -/
@@ -51,11 +53,13 @@ structure AddConstMap (G H : Type*) [Add G] [Add H] (a : G) (b : H) where
 @[inherit_doc]
 scoped[AddConstMap] notation:25 G " →+c[" a ", " b "] " H => AddConstMap G H a b
 
-/-- Typeclass for maps satisfying `f (x + a) = f x + b`.
+/--
+Typeclass for maps satisfying `f (x + a) = f x + b`.
 
 Note that `a` and `b` are `outParam`s,
 so one should not add instances like
-`[AddConstMapClass F G H a b] : AddConstMapClass F G H (-a) (-b)`. -/
+`[AddConstMapClass F G H a b] : AddConstMapClass F G H (-a) (-b)`.
+-/
 class AddConstMapClass (F : Type*) (G H : outParam Type*) [Add G] [Add H]
     (a : outParam G) (b : outParam H) [FunLike F G H] : Prop where
   /-- A map of `AddConstMapClass` class semiconjugates shift by `a` to the shift by `b`:

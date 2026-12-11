@@ -40,7 +40,7 @@ general $R$-algebras.
 
 ## TODO
 
-- Induction principle for `FreeProduct`
+* Induction principle for `FreeProduct`
 -/
 
 @[expose] public section

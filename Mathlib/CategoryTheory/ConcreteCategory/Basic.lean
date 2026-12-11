@@ -76,14 +76,16 @@ attribute [simp] ConcreteCategory.hom_ofHom ConcreteCategory.ofHom_hom
 variable {C : Type u} [Category.{v} C] {FC : C → C → Type*} {CC : C → Type w}
 variable [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
 
-/-- `ToType X` converts the object `X` of the concrete category `C` to a type.
+/--
+`ToType X` converts the object `X` of the concrete category `C` to a type.
 
 This is an `abbrev` so that instances on `X` (e.g. `Ring`) do not need to be redeclared.
 -/
 @[nolint unusedArguments] -- Need the instance to trigger unification that finds `CC`.
 abbrev ToType [ConcreteCategory C FC] := CC
 
-/-- `ToHom X Y` is the type of (bundled) functions between objects `X Y : C`.
+/--
+`ToHom X Y` is the type of (bundled) functions between objects `X Y : C`.
 
 This is an `abbrev` so that instances (e.g. `RingHomClass`) do not need to be redeclared.
 -/

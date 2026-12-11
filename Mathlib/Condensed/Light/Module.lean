@@ -21,7 +21,6 @@ This file defines light condensed modules over a ring `R`.
 ## Main results
 
 * Light condensed `R`-modules form an abelian category.
-
 * The forgetful functor from light condensed `R`-modules to light condensed sets has a left
   adjoint, sending a light condensed set to the corresponding *free* light condensed `R`-module.
 -/
@@ -60,7 +59,7 @@ lemma LightCondensed.forget_map_hom_app_hom_apply
   rfl
 
 /--
-The left adjoint to the forgetful functor. The *free light condensed `R`-module* on a light
+The left adjoint to the forgetful functor. The _free light condensed `R`-module_ on a light
 condensed set.
 -/
 noncomputable

@@ -15,15 +15,15 @@ equivalence relation, and defines Turing degrees as the quotient under this rela
 
 ## Main definitions
 
-- `TuringReducible`: A relation defining Turing reducibility between partial functions.
-- `TuringEquivalent`: An equivalence relation defining Turing equivalence between partial functions.
-- `TuringDegree`: The type of Turing degrees, defined as the quotient of partial functions under
+* `TuringReducible`: A relation defining Turing reducibility between partial functions.
+* `TuringEquivalent`: An equivalence relation defining Turing equivalence between partial functions.
+* `TuringDegree`: The type of Turing degrees, defined as the quotient of partial functions under
   `TuringEquivalent`.
 
 ## Notation
 
-- `f ≤ᵀ g` : `f` is Turing reducible to `g`.
-- `f ≡ᵀ g` : `f` is Turing equivalent to `g`.
+* `f ≤ᵀ g` : `f` is Turing reducible to `g`.
+* `f ≡ᵀ g` : `f` is Turing equivalent to `g`.
 
 ## References
 
