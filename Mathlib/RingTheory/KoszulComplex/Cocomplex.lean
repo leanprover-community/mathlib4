@@ -59,7 +59,7 @@ def GradedAlgebra.linearGMul (h : k = i + j) : 𝒜 i →ₗ[R] (𝒜 j →ₗ[R
 
 @[simp]
 lemma GradedAlgebra.linearGMul_eq_mul (h : k = i + j) (x : 𝒜 i) (y : 𝒜 j) :
-    (GradedAlgebra.linearGMul 𝒜 h) x y = x.1 * y.1 := by
+    GradedAlgebra.linearGMul 𝒜 h x y = x.val * y.val := by
   subst h
   rfl
 
