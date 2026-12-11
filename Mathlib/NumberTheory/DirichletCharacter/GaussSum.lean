@@ -25,7 +25,9 @@ set_option doc.verso.suggestions false
 public section
 variable {N : ℕ} [NeZero N] {R : Type*} [CommRing R] (e : AddChar (ZMod N) R)
 
-open AddChar DirichletCharacter
+open AddChar
+
+namespace DirichletCharacter
 
 lemma gaussSum_aux_of_mulShift (χ : DirichletCharacter R N) {d : ℕ}
     (hd : d ∣ N) (he : e.mulShift d = 1) {u : (ZMod N)ˣ} (hu : ZMod.unitsMap hd u = 1) :
@@ -48,13 +50,13 @@ lemma gaussSum_aux_of_mulShift (χ : DirichletCharacter R N) {d : ℕ}
 lemma factorsThrough_of_gaussSum_ne_zero [IsDomain R] {χ : DirichletCharacter R N} {d : ℕ}
     (hd : d ∣ N) (he : e.mulShift d = 1) (h_ne : gaussSum χ e ≠ 0) :
     χ.FactorsThrough d := by
-  rw [DirichletCharacter.factorsThrough_iff_ker_unitsMap hd]
+  rw [factorsThrough_iff_ker_unitsMap hd]
   intro _ hu
   simpa [← Units.val_inj, h_ne] using gaussSum_aux_of_mulShift e χ hd he hu
 
 /-- If `χ` is primitive, but `e` is not, then `gaussSum χ e = 0`. -/
 lemma gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive [IsDomain R]
-    {χ : DirichletCharacter R N} (hχ : IsPrimitive χ) (he : ¬IsPrimitive e) :
+    {χ : DirichletCharacter R N} (hχ : χ.IsPrimitive) (he : ¬e.IsPrimitive) :
     gaussSum χ e = 0 := by
   contrapose! hχ
   rcases e.exists_divisor_of_not_isPrimitive he with ⟨d, hd₁, hd₂, hed⟩
@@ -64,9 +66,21 @@ lemma gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive [IsDomain R]
 /-- If `χ` is a primitive character, then the function `a ↦ gaussSum χ (e.mulShift a)`, for any
 fixed additive character `e`, is a constant multiple of `χ⁻¹`. -/
 lemma gaussSum_mulShift_of_isPrimitive [IsDomain R] {χ : DirichletCharacter R N}
-    (hχ : IsPrimitive χ) (a : ZMod N) :
+    (hχ : χ.IsPrimitive) (a : ZMod N) :
     gaussSum χ (e.mulShift a) = χ⁻¹ a * gaussSum χ e := by
   by_cases ha : IsUnit a
   · simpa [ha.unit_spec] using gaussSum_mulShift_eq χ e ha.unit
   · rw [MulChar.map_nonunit _ ha, zero_mul]
     exact gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive _ hχ (not_isPrimitive_mulShift e ha)
+
+end DirichletCharacter
+
+@[deprecated (since := "2026-12-11")]
+alias gaussSum_aux_of_mulShift := DirichletCharacter.gaussSum_aux_of_mulShift
+@[deprecated (since := "2026-12-11")]
+alias factorsThrough_of_gaussSum_ne_zero := DirichletCharacter.factorsThrough_of_gaussSum_ne_zero
+@[deprecated (since := "2026-12-11")]
+alias gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive :=
+  DirichletCharacter.gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive
+@[deprecated (since := "2026-12-11")]
+alias gaussSum_mulShift_of_isPrimitive := DirichletCharacter.gaussSum_mulShift_of_isPrimitive
