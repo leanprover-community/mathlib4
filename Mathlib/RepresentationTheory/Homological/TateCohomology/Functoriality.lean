@@ -48,8 +48,7 @@ noncomputable def cochainsMap {M : Rep R G} {N : Rep R H} (e : G ≃* H) (φ : M
     (groupCohomology.cochainsMap e.symm.toMonoidHom (Rep.ofHom ⟨φ.hom.toLinearMap, fun h ↦ by
       simpa using φ.hom.isIntertwining' (e.symm h)⟩)) <| by
   ext f0 (m : M)
-  simpa [tateNorm_eq, cochainsMap_f, map_zero, Finsupp.sum_single_index, compLeft_apply,
-    funLeft_apply, Representation.norm, hom_comm_apply φ _ m] using
+  simpa [tateNorm_eq, cochainsMap_f, Representation.norm, hom_comm_apply φ _ m] using
     Finset.sum_equiv e.symm (by simp) (by simp)
 
 lemma cochainsMap_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} {φ : M ⟶ res e1 N}
