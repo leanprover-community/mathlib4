@@ -140,6 +140,7 @@ noncomputable def map (f : M →ₗ[R] N) (φ' : N →ₗ[R] R) (h : φ' ∘ₗ 
   ChainComplex.ofHom (fun i ↦ ofHom (exteriorPower.map i f))
     (fun i ↦ by simpa [d_def] using map_d_comm φ f φ' h i)
 
+@[simp]
 lemma map_f (f : M →ₗ[R] N) (φ' : N →ₗ[R] R) (h : φ' ∘ₗ f = φ) (i : ℕ) :
     (map φ f φ' h).f i = ofHom (exteriorPower.map i f) := rfl
 
