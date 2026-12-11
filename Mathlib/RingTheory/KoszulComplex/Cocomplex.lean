@@ -25,7 +25,7 @@ The Koszul complex of a sequence `f₁, …, fᵣ` of elements of `R` is the spe
 
 * `koszulCocomplex.d x n`: the induced linear map `⋀[R]^n M →ₗ[R] ⋀[R]^(n + 1) M`, the Koszul
   differential.
-* `koszulCocomplex φ`: the Koszul complex of `φ`, as a `ChainComplex (ModuleCat R) ℕ`.
+* `koszulCocomplex φ`: the Koszul cocomplex of `φ`, as a `CochainComplex (ModuleCat R) ℕ`.
 * `koszulCocomplex.ofList l`: the Koszul complex of a list `l` of elements of `R`.
 * `koszulCocomplex.map`: the chain map `koszulCocomplex φ ⟶ koszulCocomplex φ'` induced by a
   linear map `f : M →ₗ[R] N` with `φ' ∘ₗ f = φ`, and `koszulCocomplex.isoOfEquiv`, the
@@ -69,7 +69,7 @@ section
 
 variable (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M] [Module R M]
 
-/-- The differential of Koszul cocoplex defined as wedging with `x` on the right. -/
+/-- The differential of Koszul cocoplex defined as wedging with `x` on the left. -/
 noncomputable abbrev koszulCocomplex.d (x : M) (n : ℕ) :
     ⋀[R]^n M →ₗ[R] ⋀[R]^(n + 1) M :=
   GradedAlgebra.linearGMul (fun i : ℕ ↦ ⋀[R]^i M) (add_comm n 1)
