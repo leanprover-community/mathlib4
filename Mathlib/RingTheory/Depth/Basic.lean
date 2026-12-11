@@ -5,10 +5,14 @@ Authors: Nailin Guan
 -/
 module
 
-public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 public import Mathlib.RingTheory.Depth.Rees
+
+import Mathlib.Algebra.Category.Grp.Zero
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Definition of Depth
@@ -22,14 +26,12 @@ all modules refer to `R`-module.
 
 * `ModuleCat.depth` : The depth between two `R`-modules defined as the minimal nontrivial `Ext`
   between them, equal to `⊤ : ℕ∞` if no such index.
-
 * `Ideal.depth` : The depth of an `R`-module `M` with respect to an ideal `I`,
   defined as `depth (R ⧸ I) M`.
   This is `grade(I, M)` in Bruns–Herzog, where "depth" is reserved for the local case below.
 
 * `IsLocalRing.depth` : For a local ring `R`, the depth of an `R`-module with respect to
   the maximal ideal.
-
 * `ModuleCat.depth_eq_depth_of_support_eq` : For `I : Ideal R`, if support of a finitely generated
   module `N` is equal to `PrimeSpectrum.zeroLocus I`, then for any finitely generated nontrivial
   module `M` with `IM < M`, `depth N M = I.depth M`
@@ -44,8 +46,8 @@ all modules refer to `R`-module.
 
 ## References
 
-* [Commutative Algebra, Theorem 28][matsumuraCommAlg]
-* [W. Bruns, J. Herzog, Cohen–Macaulay rings][brunsHerzog1998]
+* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
+* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, Cohen–Macaulay rings]
 -/
 
 @[expose] public section

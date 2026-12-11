@@ -13,6 +13,9 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.Preorder.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise order on finitely supported functions
 
@@ -40,7 +43,6 @@ namespace Finsupp
   grind [Finset.sum_eq_zero_iff_of_nonneg, Finsupp.le_def]
 
 /-! ### Order structures -/
-
 
 section Zero
 
@@ -222,10 +224,6 @@ instance orderBot [IsBotZeroClass α] : OrderBot (ι →₀ α) where
 instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
   isBot_zero := isBot_bot
 
-@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-05-07")]
-protected theorem bot_eq_zero [IsBotZeroClass α] : (⊥ : ι →₀ α) = 0 :=
-  rfl
-
 variable [CanonicallyOrderedAdd α]
 
 @[simp]
@@ -304,11 +302,13 @@ lemma embDomain_tsub (f : ι ↪ κ) (f1 f2 : ι →₀ α) :
     (f1 - f2).embDomain f = f1.embDomain f - f2.embDomain f := by
   simp_rw [embDomain_eq_mapDomain, mapDomain_tsub f.injective]
 
-/-- The support of a sum is the union of the supports, when the coefficients satisfy
+/--
+The support of a sum is the union of the supports, when the coefficients satisfy
 `CanonicallyOrderedAdd`.
 
 In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
-which holds in any `AddZeroClass`. -/
+which holds in any `AddZeroClass`.
+-/
 lemma support_add_eq_union {f1 f2 : ι →₀ α} [DecidableEq ι] :
     (f1 + f2).support = f1.support ∪ f2.support :=
   le_antisymm support_add <| Finset.union_subset

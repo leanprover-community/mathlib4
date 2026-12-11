@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Topology.ShrinkingLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth partition of unity
 
@@ -35,7 +38,7 @@ functions `f i : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯`, `i : ι`, such that
 * for each `x ∈ s`, the sum `∑ᶠ i, f i x` equals one;
 * for each `x`, the sum `∑ᶠ i, f i x` is less than or equal to one.
 
-We say that `f : SmoothBumpCovering ι I M s` is *subordinate* to a map `U : M → Set M` if for each
+We say that `f : SmoothBumpCovering ι I M s` is _subordinate_ to a map `U : M → Set M` if for each
 index `i`, we have `tsupport (f i) ⊆ U (f i).c`. This notion is a bit more general than
 being subordinate to an open covering of `M`, because we make no assumption about the way `U x`
 depends on `x`.
@@ -85,11 +88,13 @@ partition of unity in some proofs.
 
 We prove that on a smooth finite-dimensional real manifold with `σ`-compact Hausdorff topology, for
 any `U : M → Set M` such that `∀ x ∈ s, U x ∈ 𝓝 x` there exists a `SmoothBumpCovering ι I M s`
-subordinate to `U`. -/
+subordinate to `U`.
+-/
 
 variable (ι M)
 
-/-- We say that a collection of `SmoothBumpFunction`s is a `SmoothBumpCovering` of a set `s` if
+/--
+We say that a collection of `SmoothBumpFunction`s is a `SmoothBumpCovering` of a set `s` if
 
 * `(f i).c ∈ s` for all `i`;
 * the family `fun i ↦ support (f i)` is locally finite;
@@ -101,7 +106,8 @@ then for every covering `U : M → Set M`, `∀ x, U x ∈ 𝓝 x`, there exists
 subordinate to `U`, see `SmoothBumpCovering.exists_isSubordinate`.
 
 This covering can be used, e.g., to construct a partition of unity and to prove the weak
-Whitney embedding theorem. -/
+Whitney embedding theorem.
+-/
 structure SmoothBumpCovering [FiniteDimensional ℝ E] (s : Set M := univ) where
   /-- The center point of each bump in the smooth covering. -/
   c : ι → M
@@ -114,12 +120,14 @@ structure SmoothBumpCovering [FiniteDimensional ℝ E] (s : Set M := univ) where
   /-- Around each point in `s`, one of the bump functions is equal to `1`. -/
   eventuallyEq_one' : ∀ x ∈ s, ∃ i, toFun i =ᶠ[𝓝 x] 1
 
-/-- We say that a collection of functions form a smooth partition of unity on a set `s` if
+/--
+We say that a collection of functions form a smooth partition of unity on a set `s` if
 
 * all functions are infinitely smooth and nonnegative;
 * the family `fun i ↦ support (f i)` is locally finite;
 * for all `x ∈ s` the sum `∑ᶠ i, f i x` equals one;
-* for all `x`, the sum `∑ᶠ i, f i x` is less than or equal to one. -/
+* for all `x`, the sum `∑ᶠ i, f i x` is less than or equal to one.
+-/
 structure SmoothPartitionOfUnity (s : Set M := univ) where
   /-- The family of functions forming the partition of unity. -/
   toFun : ι → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯
@@ -165,7 +173,10 @@ theorem sum_le_one (x : M) : ∑ᶠ i, f i x ≤ 1 :=
 /-- Reinterpret a smooth partition of unity as a continuous partition of unity. -/
 @[simps]
 def toPartitionOfUnity : PartitionOfUnity ι M s :=
-  { f with toFun := fun i => f i }
+  { f with toFun := fun i => (f i).toContinuousMap }
+
+lemma toPartitionOfUnity_toFun_apply (i : ι) (a : M) :
+    f.toPartitionOfUnity i a = f i a := rfl
 
 theorem contMDiff_sum : CMDiff ∞ fun x => ∑ᶠ i, f i x :=
   contMDiff_finsum (fun i => (f i).contMDiff) f.locallyFinite
@@ -307,13 +318,15 @@ theorem contMDiff_toPartitionOfUnity {E : Type uE} [NormedAddCommGroup E] [Norme
 
 variable {s : Set M}
 
-/-- A `BumpCovering` such that all functions in this covering are smooth generates a smooth
+/--
+A `BumpCovering` such that all functions in this covering are smooth generates a smooth
 partition of unity.
 
 In our formalization, not every `f : BumpCovering ι M s` with smooth functions `f i` is a
 `SmoothBumpCovering`; instead, a `SmoothBumpCovering` is a covering by supports of
 `SmoothBumpFunction`s. So, we define `BumpCovering.toSmoothPartitionOfUnity`, then reuse it
-in `SmoothBumpCovering.toSmoothPartitionOfUnity`. -/
+in `SmoothBumpCovering.toSmoothPartitionOfUnity`.
+-/
 def toSmoothPartitionOfUnity (f : BumpCovering ι M s) (hf : ∀ i, CMDiff ∞ (f i)) :
     SmoothPartitionOfUnity ι I M s :=
   { f.toPartitionOfUnity with
@@ -346,7 +359,7 @@ instance : CoeFun (SmoothBumpCovering ι I M s) fun x => ∀ i : ι, SmoothBumpF
   ⟨toFun⟩
 
 /--
-We say that `f : SmoothBumpCovering ι I M s` is *subordinate* to a map `U : M → Set M` if for each
+We say that `f : SmoothBumpCovering ι I M s` is _subordinate_ to a map `U : M → Set M` if for each
 index `i`, we have `tsupport (f i) ⊆ U (f i).c`. This notion is a bit more general than
 being subordinate to an open covering of `M`, because we make no assumption about the way `U x`
 depends on `x`.
@@ -462,7 +475,8 @@ theorem exists_finset_toSmoothPartitionOfUnity_eventuallyEq (i : ι) (x : M) :
     ∃ t : Finset ι,
       fs.toSmoothPartitionOfUnity i =ᶠ[𝓝 x]
         fs i * ∏ j ∈ t with WellOrderingRel j i, ((1 : M → ℝ) - fs j) := by
-  simpa using! fs.toBumpCovering.exists_finset_toPartitionOfUnity_eventuallyEq i x
+  simpa [FunLike.coe_prod] using!
+    fs.toBumpCovering.exists_finset_toPartitionOfUnity_eventuallyEq i x
 
 theorem toSmoothPartitionOfUnity_zero_of_zero {i : ι} {x : M} (h : fs i x = 0) :
     fs.toSmoothPartitionOfUnity i x = 0 :=
@@ -542,9 +556,8 @@ def single (i : ι) (s : Set M) : SmoothPartitionOfUnity ι I M s :=
   (BumpCovering.single i s).toSmoothPartitionOfUnity fun j => by
     classical
     rcases eq_or_ne j i with (rfl | h)
-    · simp only [contMDiff_one, ContinuousMap.coe_one, BumpCovering.coe_single, Pi.single_eq_same]
-    · simp only [contMDiff_zero, BumpCovering.coe_single, Pi.single_eq_of_ne h,
-        ContinuousMap.coe_zero]
+    · simp only [contMDiff_one, FunLike.coe_one, BumpCovering.coe_single, Pi.single_eq_same]
+    · simp only [contMDiff_zero, BumpCovering.coe_single, Pi.single_eq_of_ne h, FunLike.coe_zero]
 
 instance [Inhabited ι] (s : Set M) : Inhabited (SmoothPartitionOfUnity ι I M s) :=
   ⟨single I default s⟩
@@ -564,7 +577,7 @@ theorem exists_isSubordinate {s : Set M} (hs : IsClosed s) (U : ι → Set M) (h
     exact ⟨f.toSmoothPartitionOfUnity hf, hfU.toSmoothPartitionOfUnity hf⟩
   · intro s t hs ht hd
     rcases exists_contMDiffMap_zero_one_of_isClosed I hs ht hd with ⟨f, hf⟩
-    exact ⟨f, f.contMDiff, hf⟩
+    exact ⟨f.toContinuousMap, f.contMDiff, hf⟩
 
 theorem exists_isSubordinate_chartAt_source_of_isClosed {s : Set M} (hs : IsClosed s) :
     ∃ f : SmoothPartitionOfUnity s I M s,

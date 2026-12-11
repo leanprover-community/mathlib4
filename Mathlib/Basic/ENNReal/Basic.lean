@@ -34,31 +34,30 @@ making it into a `DivInvOneMonoid`.
 As a consequence of being a `DivInvOneMonoid`, `ℝ≥0∞` inherits a power operation with integer
 exponent: this and other properties is shown in `Mathlib.Basic.ENNReal.Inv`.
 
-
 ## Main definitions
 
 * `ℝ≥0∞`: the extended nonnegative real numbers `[0, ∞]`; defined as `WithTop ℝ≥0`; it is
   equipped with the following structures:
 
-  - coercion from `ℝ≥0` defined in the natural way;
+  * coercion from `ℝ≥0` defined in the natural way;
 
-  - the natural structure of a complete dense linear order: `↑p ≤ ↑q ↔ p ≤ q` and `∀ a, a ≤ ∞`;
+  * the natural structure of a complete dense linear order: `↑p ≤ ↑q ↔ p ≤ q` and `∀ a, a ≤ ∞`;
 
-  - `a + b` is defined so that `↑p + ↑q = ↑(p + q)` for `(p q : ℝ≥0)` and `a + ∞ = ∞ + a = ∞`;
+  * `a + b` is defined so that `↑p + ↑q = ↑(p + q)` for `(p q : ℝ≥0)` and `a + ∞ = ∞ + a = ∞`;
 
-  - `a * b` is defined so that `↑p * ↑q = ↑(p * q)` for `(p q : ℝ≥0)`, `0 * ∞ = ∞ * 0 = 0`, and
+  * `a * b` is defined so that `↑p * ↑q = ↑(p * q)` for `(p q : ℝ≥0)`, `0 * ∞ = ∞ * 0 = 0`, and
     `a * ∞ = ∞ * a = ∞` for `a ≠ 0`;
 
-  - `a - b` is defined as the minimal `d` such that `a ≤ d + b`; this way we have
+  * `a - b` is defined as the minimal `d` such that `a ≤ d + b`; this way we have
     `↑p - ↑q = ↑(p - q)`, `∞ - ↑p = ∞`, `↑p - ∞ = ∞ - ∞ = 0`; note that there is no negation, only
     subtraction;
 
   The addition and multiplication defined this way together with `0 = ↑0` and `1 = ↑1` turn
   `ℝ≥0∞` into a canonically ordered commutative semiring of characteristic zero.
 
-  - `a⁻¹` is defined as `Inf {b | 1 ≤ a * b}`. This way we have `(↑p)⁻¹ = ↑(p⁻¹)` for
+  * `a⁻¹` is defined as `Inf {b | 1 ≤ a * b}`. This way we have `(↑p)⁻¹ = ↑(p⁻¹)` for
     `p : ℝ≥0`, `p ≠ 0`, `0⁻¹ = ∞`, and `∞⁻¹ = 0`.
-  - `a / b` is defined as `a * b⁻¹`.
+  * `a / b` is defined as `a * b⁻¹`.
 
   This inversion and division include `Inv` and `Div` instances on `ℝ≥0∞`,
   making it into a `DivInvOneMonoid`. Further properties of these are shown in
@@ -66,16 +65,16 @@ exponent: this and other properties is shown in `Mathlib.Basic.ENNReal.Inv`.
 
 * Coercions to/from other types:
 
-  - coercion `ℝ≥0 → ℝ≥0∞` is defined as `Coe`, so one can use `(p : ℝ≥0)` in a context that
+  * coercion `ℝ≥0 → ℝ≥0∞` is defined as `Coe`, so one can use `(p : ℝ≥0)` in a context that
     expects `a : ℝ≥0∞`, and Lean will apply `coe` automatically;
 
-  - `ENNReal.toNNReal` sends `↑p` to `p` and `∞` to `0`;
+  * `ENNReal.toNNReal` sends `↑p` to `p` and `∞` to `0`;
 
-  - `ENNReal.toReal := coe ∘ ENNReal.toNNReal` sends `↑p`, `p : ℝ≥0` to `(↑p : ℝ)` and `∞` to `0`;
+  * `ENNReal.toReal := coe ∘ ENNReal.toNNReal` sends `↑p`, `p : ℝ≥0` to `(↑p : ℝ)` and `∞` to `0`;
 
-  - `ENNReal.ofReal := coe ∘ Real.toNNReal` sends `x : ℝ` to `↑⟨max x 0, _⟩`
+  * `ENNReal.ofReal := coe ∘ Real.toNNReal` sends `x : ℝ` to `↑⟨max x 0, _⟩`
 
-  - `ENNReal.neTopEquivNNReal` is an equivalence between `{a : ℝ≥0∞ // a ≠ 0}` and `ℝ≥0`.
+  * `ENNReal.neTopEquivNNReal` is an equivalence between `{a : ℝ≥0∞ // a ≠ 0}` and `ℝ≥0`.
 
 ## Implementation notes
 
@@ -204,9 +203,13 @@ instance canLift : CanLift ℝ≥0∞ ℝ≥0 ofNNReal (· ≠ ∞) := WithTop.c
 
 @[simp] theorem none_eq_top : (none : ℝ≥0∞) = ∞ := rfl
 
-@[simp] theorem some_eq_coe (a : ℝ≥0) : (Option.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+@[simp] theorem optionSome_eq_ofNNReal (a : ℝ≥0) : (Option.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
 
-@[simp] theorem some_eq_coe' (a : ℝ≥0) : (WithTop.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_ofNNReal
+
+@[simp] theorem withTopSome_eq_ofNNReal (a : ℝ≥0) : (WithTop.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe' := withTopSome_eq_ofNNReal
 
 lemma coe_injective : Injective ((↑) : ℝ≥0 → ℝ≥0∞) := WithTop.coe_injective
 
@@ -454,14 +457,18 @@ def neTopEquivNNReal : { a | a ≠ ∞ } ≃ ℝ≥0 where
   left_inv := fun x => Subtype.ext <| coe_toNNReal x.property
   right_inv := toNNReal_coe
 
-theorem cinfi_ne_top [InfSet α] (f : ℝ≥0∞ → α) : ⨅ x : { x // x ≠ ∞ }, f x = ⨅ x : ℝ≥0, f x :=
+theorem ciInf_ne_top [InfSet α] (f : ℝ≥0∞ → α) : ⨅ x : { x // x ≠ ∞ }, f x = ⨅ x : ℝ≥0, f x :=
   Eq.symm <| neTopEquivNNReal.symm.surjective.iInf_congr _ fun _ => rfl
 
-theorem iInf_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
-    ⨅ (x) (_ : x ≠ ∞), f x = ⨅ x : ℝ≥0, f x := by rw [iInf_subtype', cinfi_ne_top]
+@[deprecated (since := "2026-12-01")] alias cinfi_ne_top := ciInf_ne_top
 
-theorem csupr_ne_top [SupSet α] (f : ℝ≥0∞ → α) : ⨆ x : { x // x ≠ ∞ }, f x = ⨆ x : ℝ≥0, f x :=
-  @cinfi_ne_top αᵒᵈ _ _
+theorem iInf_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
+    ⨅ (x) (_ : x ≠ ∞), f x = ⨅ x : ℝ≥0, f x := by rw [iInf_subtype', ciInf_ne_top]
+
+theorem ciSup_ne_top [SupSet α] (f : ℝ≥0∞ → α) : ⨆ x : { x // x ≠ ∞ }, f x = ⨆ x : ℝ≥0, f x :=
+  @ciInf_ne_top αᵒᵈ _ _
+
+@[deprecated (since := "2026-12-01")] alias csupr_ne_top := ciSup_ne_top
 
 theorem iSup_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
     ⨆ (x) (_ : x ≠ ∞), f x = ⨆ x : ℝ≥0, f x :=
@@ -532,8 +539,8 @@ lemma ofNat_lt_top {n : ℕ} [Nat.AtLeastTwo n] : ofNat(n) < ∞ := natCast_lt_t
 @[simp, norm_cast] lemma natCast_le_ofNNReal : (n : ℝ≥0∞) ≤ r ↔ n ≤ r := by simp [← coe_le_coe]
 @[simp, norm_cast] lemma ofNNReal_le_natCast : r ≤ (n : ℝ≥0∞) ↔ r ≤ n := by simp [← coe_le_coe]
 
-@[simp, norm_cast] lemma ofNNReal_add_natCast (r : ℝ≥0) (n : ℕ) : ofNNReal (r + n) = r + n := rfl
-@[simp, norm_cast] lemma ofNNReal_natCast_add (n : ℕ) (r : ℝ≥0) : ofNNReal (n + r) = n + r := rfl
+lemma ofNNReal_add_natCast (r : ℝ≥0) (n : ℕ) : ofNNReal (r + n) = r + n := rfl
+lemma ofNNReal_natCast_add (n : ℕ) (r : ℝ≥0) : ofNNReal (n + r) = n + r := rfl
 
 @[simp, norm_cast] lemma ofNNReal_sub_natCast (r : ℝ≥0) (n : ℕ) : ofNNReal (r - n) = r - n := rfl
 @[simp, norm_cast] lemma ofNNReal_natCast_sub (n : ℕ) (r : ℝ≥0) : ofNNReal (n - r) = n - r := rfl
@@ -568,20 +575,6 @@ theorem lt_iff_exists_coe : a < b ↔ ∃ p : ℝ≥0, a = p ∧ ↑p < b :=
 theorem toReal_le_coe_of_le_coe {a : ℝ≥0∞} {b : ℝ≥0} (h : a ≤ b) : a.toReal ≤ b := by
   lift a to ℝ≥0 using ne_top_of_le_ne_top coe_ne_top h
   simpa using h
-
-@[deprecated max_eq_zero +typeChanged (since := "2026-05-07")]
-theorem max_eq_zero_iff : max a b = 0 ↔ a = 0 ∧ b = 0 := max_eq_bot
-
-@[deprecated min_eq_zero +typeChanged (since := "2026-05-07")]
-theorem min_eq_zero_iff : min a b = 0 ↔ a = 0 ∨ b = 0 := min_eq_bot
-
-@[deprecated zero_max +typeChanged (since := "2026-05-07")]
-theorem max_zero_left : max 0 a = a :=
-  max_eq_right zero_le
-
-@[deprecated max_zero +typeChanged (since := "2026-05-07")]
-theorem max_zero_right : max a 0 = a :=
-  max_eq_left zero_le
 
 theorem lt_iff_exists_rat_btwn :
     a < b ↔ ∃ q : ℚ, 0 ≤ q ∧ a < Real.toNNReal q ∧ (Real.toNNReal q : ℝ≥0∞) < b :=
@@ -788,7 +781,6 @@ meta def evalENNRealOfNNReal : PositivityExt where eval {u α} _zα pα? e :=
   | _, _, _ => throwError "not ENNReal.ofNNReal"
 
 end Mathlib.Meta.Positivity
-
 
 /-- `ENNReal.coe_ofNat` read from right to left, restated because the `ofNat(n)` on the right-hand
 side of `ENNReal.coe_ofNat` is `no_index`ed, which would make the reversed lemma match every term.

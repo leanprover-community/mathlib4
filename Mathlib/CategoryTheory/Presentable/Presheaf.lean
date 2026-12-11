@@ -9,11 +9,14 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
 public import Mathlib.CategoryTheory.Generator.Presheaf
 public import Mathlib.CategoryTheory.Limits.Preorder
 public import Mathlib.CategoryTheory.Presentable.Adjunction
-public import Mathlib.CategoryTheory.Presentable.StrongGenerator
 public import Mathlib.CategoryTheory.Subfunctor.Colimits
 public import Mathlib.CategoryTheory.Subfunctor.Image
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+import Mathlib.CategoryTheory.Presentable.StrongGenerator
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Categories of presheaves are locally presentable
@@ -220,7 +223,7 @@ instance : IsFiltered (hasCardinalLTSubfunctorToFunctorElements κ P) :=
 variable (κ P) in
 @[expose, simps, implicit_reducible]
 def cocone :
-    Cocone ((Set.mono_coe (hasCardinalLTSubfunctorToFunctorElements κ P)).functor ⋙
+    Cocone ((Set.subtypeVal_monotone (hasCardinalLTSubfunctorToFunctorElements κ P)).functor ⋙
       Subfunctor.toFunctorFunctor) where
   pt := P
   ι.app _ := Subfunctor.ι _
@@ -232,7 +235,7 @@ noncomputable def isColimitCocone (hκ : HasCardinalLT (Arrow A) κ) :
   refine IsColimit.ofIsoColimit
     (isColimitOfPreserves Subfunctor.toFunctorFunctor
     ((Preorder.colimitCoconeOfIsLUB
-    (hasCardinalLTSubfunctorToFunctorElements κ P).mono_coe.functor ?_).isColimit))
+    (hasCardinalLTSubfunctorToFunctorElements κ P).subtypeVal_monotone.functor ?_).isColimit))
     (Cocone.ext (Subfunctor.topIso _))
   refine ⟨by tauto, fun Q hQ X x _ ↦
     hQ ⟨⟨Subfunctor.range (coyonedaEquiv.symm x), ?_⟩, rfl⟩ _ ⟨𝟙 X, by simp⟩⟩

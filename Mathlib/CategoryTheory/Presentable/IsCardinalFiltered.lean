@@ -22,7 +22,8 @@ A preordered type `J` is a `κ`-filtered category (i.e. `κ`-directed set)
 if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section
@@ -165,8 +166,6 @@ lemma IsCardinalFiltered.nonempty (J : Type u) [Category.{v} J]
   have := isFiltered_of_isCardinalFiltered J κ
   IsFiltered.nonempty
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 lemma isCardinalFiltered_aleph0_iff (J : Type u) [Category.{v} J] :
     IsCardinalFiltered J Cardinal.aleph0.{w} ↔ IsFiltered J := by
   constructor
@@ -205,7 +204,6 @@ instance (κ : Cardinal.{w}) [hκ : Fact κ.IsRegular] :
 
 open IsCardinalFiltered
 
-set_option backward.defeqAttrib.useBackward true in
 instance isCardinalFiltered_under
     (J : Type u) [Category.{v} J] (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalFiltered J κ] (j₀ : J) : IsCardinalFiltered (Under j₀) κ where
@@ -241,7 +239,6 @@ instance isCardinalFiltered_prod (J₁ : Type u) (J₂ : Type u')
           · simpa using c₁.w f
           · simpa using c₂.w f }⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance isCardinalFiltered_pi {ι : Type u'} (J : ι → Type u) [∀ i, Category.{v} (J i)]
     (κ : Cardinal.{w}) [Fact κ.IsRegular] [∀ i, IsCardinalFiltered (J i) κ] :
     IsCardinalFiltered (∀ i, J i) κ where
@@ -288,7 +285,7 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
 variable (J κ) in
 /-- A category is `κ`-filtered iff
 1. any family of objects of cardinality `< κ` admits a map towards a common object, and
-2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between *fixed* objects
+2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between _fixed_ objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.
 -/
 lemma isCardinalFiltered_iff :

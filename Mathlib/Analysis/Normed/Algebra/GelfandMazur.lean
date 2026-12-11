@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Polynomial.Factorization
 /-!
 # A (new?) proof of the Gelfand-Mazur Theorem
 
-We provide a formalization of proofs of the following versions of the *Gelfand-Mazur Theorem*.
+We provide a formalization of proofs of the following versions of the _Gelfand-Mazur Theorem_.
 
 * `NormedAlgebra.Complex.algEquivOfNormMul`: if `F` is a nontrivial normed `ℂ`-algebra
   with multiplicative norm, then we obtain a `ℂ`-algebra equivalence with `ℂ`.
@@ -34,7 +34,7 @@ We provide a formalization of proofs of the following versions of the *Gelfand-M
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
-[A. Ostrowski, *Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)*
+[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_
   (Section 7)][ostrowski1916].
 See also the concise version provided by Peter Scholze on
 [Math Overflow](https://mathoverflow.net/questions/10535/ways-to-prove-the-fundamental-theorem-of-algebra/420803#420803).
@@ -250,7 +250,6 @@ theorem nonempty_algEquiv : Nonempty (ℂ ≃ₐ[ℂ] F) := ⟨algEquivOfNormMul
 
 end Complex
 
-
 /-!
 ### The real case
 -/
@@ -284,7 +283,7 @@ private lemma le_aeval_of_isMonicOfDegree {x : F} {M : ℝ} (hM : 0 ≤ M)
     obtain ⟨f₁, f₂, hf₁, hf₂, H⟩ := hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
     obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
     rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab, aeval_eq_φ x (a, b)]
-    exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
+    grw [ih hf₂, h (a, b)]
 
 /-- The key step in the proof: if `a` and `b` are real numbers minimizing `‖φ x (a, b)‖`,
 and the minimal value is strictly positive, then the function `(s, t) ↦ ‖φ x (s, t)‖`

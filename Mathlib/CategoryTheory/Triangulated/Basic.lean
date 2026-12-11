@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Shift.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangles
 
@@ -19,7 +22,6 @@ TODO: generalise this to n-angles in n-angulated categories as in https://arxiv.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

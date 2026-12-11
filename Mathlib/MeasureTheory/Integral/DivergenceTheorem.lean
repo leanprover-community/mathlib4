@@ -5,12 +5,15 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 public import Mathlib.Analysis.BoxIntegral.Integrability
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 
+import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Divergence theorem for Bochner integral
@@ -53,7 +56,6 @@ divergence theorem, Bochner integral
 
 public section
 
-
 open Set Finset TopologicalSpace Function BoxIntegral MeasureTheory Filter
 
 open scoped Topology Interval
@@ -92,12 +94,10 @@ in several aspects.
 * We use Bochner integral instead of a Henstock-Kurzweil integral. This modification is done in
   `MeasureTheory.integral_divergence_of_hasFDerivWithinAt_off_countable_aux₁`. As a side effect
   of this change, we need to assume that the divergence is integrable.
-
 * We don't assume differentiability on the boundary of the box. This modification is done in
   `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable_aux₂`. To prove it, we
   choose an increasing sequence of smaller boxes that cover the interior of the original box, then
   apply the previous lemma to these smaller boxes and take the limit of both sides of the equation.
-
 * We assume `a ≤ b` instead of `∀ i, a i < b i`. This is the last step of the proof, and it is done
   in the main theorem `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`.
 -/
@@ -263,7 +263,8 @@ We represent both faces `x i = a i` and `x i = b i` as the box
 `Fin.succAbove : Fin n ↪o Fin (n + 1)` is the order embedding with range `{i}ᶜ`. The restrictions
 of `f : ℝⁿ⁺¹ → Eⁿ⁺¹` to these faces are given by `f ∘ backFace i` and `f ∘ frontFace i`, where
 `backFace i = Fin.insertNth i (a i)` and `frontFace i = Fin.insertNth i (b i)` are embeddings
-`ℝⁿ → ℝⁿ⁺¹` that take `y : ℝⁿ` and insert `a i` (resp., `b i`) as `i`-th coordinate. -/
+`ℝⁿ → ℝⁿ⁺¹` that take `y : ℝⁿ` and insert `a i` (resp., `b i`) as `i`-th coordinate.
+-/
 theorem integral_divergence_of_hasFDerivAt_off_countable (hle : a ≤ b)
     (f : ℝⁿ⁺¹ → Eⁿ⁺¹) (f' : ℝⁿ⁺¹ → ℝⁿ⁺¹ →L[ℝ] Eⁿ⁺¹)
     (s : Set ℝⁿ⁺¹) (hs : s.Countable) (Hc : ContinuousOn f (Icc a b))
@@ -358,7 +359,6 @@ open scoped Interval
 
 open ContinuousLinearMap (smulRight)
 
-
 local macro:arg t:term:max noWs "¹" : term => `(Fin 1 → $t)
 local macro:arg t:term:max noWs "²" : term => `(Fin 2 → $t)
 
@@ -424,7 +424,8 @@ boundary.
 
 See also `MeasureTheory.integral2_divergence_prod_of_hasFDerivAt_off_countable` for a
 version that does not assume `a ≤ b` and uses iterated interval integral instead of the integral
-over `Icc a b`. -/
+over `Icc a b`.
+-/
 theorem integral_divergence_prod_Icc_of_hasFDerivAt_off_countable_of_le (f g : ℝ × ℝ → E)
     (f' g' : ℝ × ℝ → ℝ × ℝ →L[ℝ] E) (a b : ℝ × ℝ) (hle : a ≤ b) (s : Set (ℝ × ℝ)) (hs : s.Countable)
     (Hcf : ContinuousOn f (Icc a b)) (Hcg : ContinuousOn g (Icc a b))
@@ -479,7 +480,8 @@ version that does not assume `a ≤ b` and uses iterated interval integral inste
 over `Icc a b`.
 
 See also `integral_divergence_prod_Icc_of_hasFDerivAt_off_countable_of_le`
-for a version that assumes differentiability out of a countable set. -/
+for a version that assumes differentiability out of a countable set.
+-/
 theorem integral_divergence_prod_Icc_of_hasFDerivAt_of_le (f g : ℝ × ℝ → E)
     (f' g' : ℝ × ℝ → ℝ × ℝ →L[ℝ] E) (a b : ℝ × ℝ) (hle : a ≤ b)
     (Hcf : ContinuousOn f (Icc a b)) (Hcg : ContinuousOn g (Icc a b))
@@ -500,7 +502,8 @@ divergence of `F` inside the rectangle with vertices `(aᵢ, bⱼ)`, `i, j =1,2`
 the normal derivative of `F` along the boundary.
 
 See also `MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_off_countable_of_le`
-for a version that uses an integral over `Icc a b`, where `a b : ℝ × ℝ`, `a ≤ b`. -/
+for a version that uses an integral over `Icc a b`, where `a b : ℝ × ℝ`, `a ≤ b`.
+-/
 theorem integral2_divergence_prod_of_hasFDerivAt_off_countable (f g : ℝ × ℝ → E)
     (f' g' : ℝ × ℝ → ℝ × ℝ →L[ℝ] E) (a₁ a₂ b₁ b₂ : ℝ) (s : Set (ℝ × ℝ)) (hs : s.Countable)
     (Hcf : ContinuousOn f ([[a₁, b₁]] ×ˢ [[a₂, b₂]]))
@@ -547,7 +550,8 @@ See also `MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le`
 for a version that uses an integral over `Icc a b`, where `a b : ℝ × ℝ`, `a ≤ b`.
 
 See also `integral2_divergence_prod_of_hasFDerivAt_off_countable`
-for a version that assumes differentiability outside of a countable set. -/
+for a version that assumes differentiability outside of a countable set.
+-/
 theorem integral2_divergence_prod_of_hasFDerivAt (f g : ℝ × ℝ → E)
     (f' g' : ℝ × ℝ → ℝ × ℝ →L[ℝ] E) (a₁ a₂ b₁ b₂ : ℝ)
     (Hcf : ContinuousOn f ([[a₁, b₁]] ×ˢ [[a₂, b₂]]))

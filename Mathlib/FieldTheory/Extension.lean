@@ -5,8 +5,9 @@ Authors: Thomas Browning, Junyan Xu
 -/
 module
 
-public import Mathlib.Data.Fintype.Order
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+import Mathlib.Data.Fintype.Order
 
 /-!
 # Extension of field embeddings
@@ -18,7 +19,7 @@ extends to an embedding of E/F into K/F.
 
 ## References
 
-[Isaacs1980] *Roots of Polynomials in Algebraic Extensions of Fields*,
+[Isaacs1980] _Roots of Polynomials in Algebraic Extensions of Fields_,
 The American Mathematical Monthly
 -/
 
@@ -333,7 +334,6 @@ include hS in
 theorem exists_algHom_of_adjoin_splits_of_aeval : ∃ φ : E →ₐ[F] K, φ x = y :=
   have ⟨φ, hφ⟩ := exists_algHom_adjoin_of_splits_of_aeval hK (hS ▸ mem_top) hy
   ⟨φ.comp ((equivOfEq hS).trans topEquiv).symm.toAlgHom, hφ⟩
-
 
 include hK'
 

@@ -761,7 +761,10 @@ lemma isAccessibleCategory_fullSubcategory_iff
               exact ⟨J, inferInstance, inferInstance, inferInstance,
                 ⟨{diag := P.lift (F ⋙ wideSubcategoryInclusion _) hF
                   ι.app j := ObjectProperty.homMk j.hom.hom
-                  ι.naturality j₁ j₂ f := by ext; simpa [F] using congr($(f.w).hom)
+                  ι.naturality j₁ j₂ f := by
+                    ext
+                    dsimp
+                    simpa only [Category.comp_id] using! congr($(f.w).hom)
                   isColimit :=
                     isColimitOfReflects P.ι (by
                       have := (respectsColimitsOfShapeWideSubcategory_isCardinalPure

@@ -8,7 +8,11 @@ module
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.LinearAlgebra.DFinsupp
-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Constructions of continuous linear maps between (semi-)normed spaces
 

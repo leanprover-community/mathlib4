@@ -372,7 +372,7 @@ instance : ConditionallyCompleteLinearOrderBot Cardinal :=
 
 @[simp]
 theorem sInf_empty : sInf (∅ : Set Cardinal.{u}) = 0 :=
-  dite_eq_right Set.not_nonempty_empty
+  dite_eq_right fun ⟨_, h⟩ ↦ not_isTop _ (isGLB_empty_iff.mp h)
 
 /-- Note that the successor of `c` is not the same as `c + 1` except in the case of finite `c`. -/
 @[no_expose] instance : SuccOrder Cardinal := .ofLinearWellFoundedLT _
@@ -415,16 +415,20 @@ protected theorem isSuccLimit_iff {c : Cardinal} : IsSuccLimit c ↔ c ≠ 0 ∧
 protected theorem not_isSuccLimit_zero : ¬ IsSuccLimit (0 : Cardinal) :=
   not_isSuccLimit_bot
 
-/-- A cardinal is a strong pre-limit if it's closed under powersets.
+/--
+A cardinal is a strong pre-limit if it's closed under powersets.
 
-See `IsStrongLimit` for a version excluding `0`. -/
+See `IsStrongLimit` for a version excluding `0`.
+-/
 def IsStrongPrelimit (c : Cardinal) : Prop :=
   ∀ ⦃x⦄, x < c → 2 ^ x < c
 
-/-- A cardinal is a strong limit if it is not zero and it is closed under powersets.
+/--
+A cardinal is a strong limit if it is not zero and it is closed under powersets.
 Note that `ℵ₀` is a strong limit by this definition.
 
-See `IsStrongPrelimit` for a version including `0`. -/
+See `IsStrongPrelimit` for a version including `0`.
+-/
 @[mk_iff]
 structure IsStrongLimit (c : Cardinal) : Prop where
   ne_zero : c ≠ 0

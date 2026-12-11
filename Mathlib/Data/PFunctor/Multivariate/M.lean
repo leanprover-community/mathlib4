@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.PFunctor.Multivariate.Basic
 public import Mathlib.Data.PFunctor.Univariate.M
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The M construction as a multivariate polynomial functor.
 
@@ -40,15 +43,13 @@ its valid paths to values of `α`
 The difference with the polynomial functor of an initial algebra is
 that `A` is a possibly infinite tree.
 
-## Reference
+## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
-
-
 
 universe u v
 

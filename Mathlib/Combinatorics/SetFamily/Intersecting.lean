@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intersecting families
 
@@ -25,7 +28,7 @@ This file defines intersecting families and proves their basic properties.
 
 ## References
 
-* [D. J. Kleitman, *Families of non-disjoint subsets*][kleitman1966]
+* {cite "kleitman1966"}[D. J. Kleitman, _Families of non-disjoint subsets_]
 -/
 
 @[expose] public section

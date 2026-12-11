@@ -6,19 +6,19 @@ Authors: Robert Y. Lewis, Leonardo de Moura, Mario Carneiro, Floris van Doorn
 module
 
 public import Mathlib.Algebra.Field.Basic
-public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 public import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Set.Monotone
 public import Mathlib.Order.Bounds.OrderIso
 public import Mathlib.Tactic.Positivity.Core
 
+import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+
 /-!
 # Lemmas about (linear) ordered (semi)fields
 -/
 
 @[expose] public section
-
 
 open Function OrderDual
 
@@ -250,7 +250,6 @@ theorem div_nat_lt_self_of_pos_of_two_le (ha : 0 < a) {n : ℕ} (hn : 2 ≤ n) :
 
 /-! ### Results about `IsGLB` -/
 
-
 theorem IsGLB.mul_left {s : Set α} (ha : 0 ≤ a) (hs : IsGLB s b) :
     IsGLB ((fun b => a * b) '' s) (a * b) := by
   rcases lt_or_eq_of_le ha with (ha | rfl)
@@ -263,7 +262,6 @@ theorem IsGLB.mul_right {s : Set α} (ha : 0 ≤ a) (hs : IsGLB s b) :
     IsGLB ((fun b => b * a) '' s) (b * a) := by simpa [mul_comm] using hs.mul_left ha
 
 /-! ### Results about `IsLUB` -/
-
 
 theorem IsLUB.mul_left {s : Set α} (ha : 0 ≤ a) (hs : IsLUB s b) :
     IsLUB ((fun b => a * b) '' s) (a * b) := by
@@ -402,7 +400,6 @@ theorem lt_inv_of_neg (ha : a < 0) (hb : b < 0) : a < b⁻¹ ↔ b < a⁻¹ := b
 ### Monotonicity results involving inversion
 -/
 
-
 theorem sub_inv_antitoneOn_Ioi :
     AntitoneOn (fun x ↦ (x - c)⁻¹) (Set.Ioi c) :=
   antitoneOn_iff_forall_lt.mpr fun _ ha _ hb hab ↦
@@ -447,7 +444,6 @@ theorem inv_antitoneOn_Icc_left (hb : b < 0) :
 
 /-! ### Relating two divisions -/
 
-
 theorem div_le_div_of_nonpos_of_le (hc : c ≤ 0) (h : b ≤ a) : a / c ≤ b / c := by
   rw [div_eq_mul_inv a c, div_eq_mul_inv b c]
   exact mul_le_mul_of_nonpos_right h (inv_nonpos'.2 hc)
@@ -463,7 +459,6 @@ theorem div_lt_div_right_of_neg (hc : c < 0) : a / c < b / c ↔ b < a := by
   rw [div_lt_iff_of_neg hc, div_mul_cancel₀ _ hc.ne]
 
 /-! ### Relating one division and involving `1` -/
-
 
 theorem one_le_div_of_neg (hb : b < 0) : 1 ≤ a / b ↔ a ≤ b := by rw [le_div_iff_of_neg hb, one_mul]
 
@@ -486,7 +481,6 @@ theorem lt_one_div_of_neg (ha : a < 0) (hb : b < 0) : a < 1 / b ↔ b < 1 / a :=
   simpa using lt_inv_of_neg ha hb
 
 /-! ### Relating two divisions, involving `1` -/
-
 
 theorem one_div_le_one_div_of_neg_of_le (hb : b < 0) (h : a ≤ b) : 1 / b ≤ 1 / a := by
   rwa [div_le_iff_of_neg' hb, ← div_eq_mul_one_div, div_le_one_of_neg (h.trans_lt hb)]
@@ -547,7 +541,6 @@ theorem sub_one_div_inv_le_two (a2 : 2 ≤ a) : (1 - 1 / a)⁻¹ ≤ 2 := by
   rw [sub_eq_iff_eq_add, ← two_mul, mul_inv_cancel₀ two_ne_zero]
 
 /-! ### Miscellaneous lemmas -/
-
 
 omit [PosMulReflectLT α] in
 theorem mul_sub_mul_div_mul_neg_iff (hc : c ≠ 0) (hd : d ≠ 0) :
@@ -712,7 +705,13 @@ open Lean Meta Qq
 
 section PositivityExt
 
-variable {α : Type*} [GroupWithZero α] [PartialOrder α]
+section
+
+variable {α : Type*} [GroupWithZero α]
+
+lemma zpow_zero_ne_zero (x : α) : x ^ (0 : ℤ) ≠ 0 := by simp
+
+variable [PartialOrder α]
 variable {a b : α}
 
 lemma div_nonneg_of_pos_of_nonneg [PosMulReflectLT α] (ha : 0 < a) (hb : 0 ≤ b) :
@@ -729,9 +728,11 @@ lemma div_ne_zero_of_pos_of_ne_zero (ha : 0 < a) (hb : b ≠ 0) : a / b ≠ 0 :=
 lemma div_ne_zero_of_ne_zero_of_pos (ha : a ≠ 0) (hb : 0 < b) : a / b ≠ 0 :=
   div_ne_zero ha hb.ne'
 
-lemma zpow_zero_pos {α : Type*} [Semifield α] [PartialOrder α] [IsStrictOrderedRing α]
+lemma zpow_zero_pos {α : Type*} [GroupWithZero α] [PartialOrder α] [ZeroLEOneClass α]
     (a : α) : 0 < a ^ (0 : ℤ) :=
   zero_lt_one.trans_eq (zpow_zero a).symm
+
+end
 
 /-- The `positivity` extension which identifies expressions of the form `a / b`,
 such that `positivity` successfully recognises both `a` and `b`. -/
@@ -740,18 +741,16 @@ such that `positivity` successfully recognises both `a` and `b`. -/
     | throwError "not /"
   let _e_eq : $e =Q $f $a $b := ⟨⟩
   trace[Tactic.positivity.zeroness] "evalDiv: {a} divided by {b}"
-  let _a ← synthInstanceQ q(Semifield $α)
+  let _a ← synthInstanceQ q(GroupWithZero $α)
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(HDiv.hDiv)
   match (dependent := true) pα? with
   | none =>
     match ← core zα pα? a, ← core zα pα? b with
     | .nonzero pa, .nonzero pb =>
-      let _a ← synthInstanceQ q(GroupWithZero $α)
       assumeInstancesCommute
       pure (.nonzero q(div_ne_zero $pa $pb))
     | _, _ => pure .none
   | some pα =>
-    let _a ← synthInstanceQ q(GroupWithZero $α)
     let _a ← synthInstanceQ q(PosMulReflectLT $α)
     assumeInstancesCommute
     let ra ← core zα pα a; let rb ← core zα pα b
@@ -771,18 +770,16 @@ such that `positivity` successfully recognises `a`. -/
 meta def evalInv : PositivityExt where eval {u α} zα pα? e := do
   let .app (f : Q($α → $α)) (a : Q($α)) ← whnf e | throwError "not ⁻¹"
   let _e_eq : $e =Q $f $a := ⟨⟩
-  let _a ← synthInstanceQ q(Semifield $α)
+  let _a ← synthInstanceQ q(GroupWithZero $α)
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(Inv.inv)
   match (dependent := true) pα? with
   | none =>
     match ← core zα pα? a with
     | .nonzero pa =>
-      let _a ← synthInstanceQ q(GroupWithZero $α)
       assumeInstancesCommute
       pure (.nonzero q(inv_ne_zero $pa))
     | _ => pure .none
   | some pα =>
-    let _a ← synthInstanceQ q(GroupWithZero $α)
     let _a ← synthInstanceQ q(PartialOrder $α)
     let _a ← synthInstanceQ q(PosMulReflectLT $α)
     assumeInstancesCommute
@@ -799,15 +796,23 @@ meta def evalInv : PositivityExt where eval {u α} zα pα? e := do
 
 /-- The `positivity` extension which identifies expressions of the form `a ^ (0:ℤ)`. -/
 @[positivity _ ^ (0 : ℤ), Pow.pow _ (0 : ℤ)]
-meta def evalPowZeroInt : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalPowZeroInt : PositivityExt where eval {u α} _zα pα? e := do
   let .app (.app _ (a : Q($α))) _ ← whnf e | throwError "not ^"
-  let _a ← synthInstanceQ q(Semifield $α)
-  let _a ← synthInstanceQ q(LinearOrder $α)
-  let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
-  assumeInstancesCommute
+  let _a ← synthInstanceQ q(GroupWithZero $α)
   let ⟨_a⟩ ← Qq.assertDefEqQ q($e) q($a ^ (0 : ℤ))
-  pure (.positive q(zpow_zero_pos $a))
+  match (dependent := true) pα? with
+  | none =>
+    assumeInstancesCommute
+    pure (.nonzero q(zpow_zero_ne_zero $a))
+  | some _ => do
+    match ← trySynthInstanceQ q(ZeroLEOneClass $α) with
+    | .some _ => do
+      let _a ← synthInstanceQ q(PartialOrder $α)
+      assumeInstancesCommute
+      pure (.positive q(zpow_zero_pos $a))
+    | _ =>
+      assumeInstancesCommute
+      pure (.nonzero q(zpow_zero_ne_zero $a))
 
 end PositivityExt
 

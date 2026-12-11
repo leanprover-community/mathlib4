@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # HomLift
 
@@ -23,7 +26,8 @@ We also define a macro `subst_hom_lift p f φ` which can be used to substitute `
 goal, this tactic is just short for `obtain ⟨⟩ := (inferInstance : p.IsHomLift f φ)`, and
 it is used to make the code more readable.
 
-## Implementation
+## Implementation notes
+
 The class `IsHomLift` is defined as an inductive with the single constructor
 `.map (φ : a ⟶ b) : IsHomLift p (p.map φ) φ`, similar to how `Eq a b` has the single constructor
 `.rfl (a : α) : Eq a a`.
@@ -163,7 +167,6 @@ lemma id_lift_eqToHom_domain {p : 𝒳 ⥤ 𝒮} {R S : 𝒮} (hRS : R = S) {a :
 lemma id_lift_eqToHom_codomain {p : 𝒳 ⥤ 𝒮} {R S : 𝒮} (hRS : R = S) {b : 𝒳} (hb : p.obj b = S) :
     p.IsHomLift (eqToHom hRS) (𝟙 b) := by
   subst hRS hb; simp
-
 
 section
 

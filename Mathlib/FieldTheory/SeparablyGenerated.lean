@@ -6,12 +6,15 @@ Authors: Andrew Yang, Christian Merten, Junyan Xu
 module
 
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
-public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-public import Mathlib.Algebra.Order.Ring.Finset
 public import Mathlib.FieldTheory.SeparableClosure
-public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 import Mathlib.Algebra.CharP.IntermediateField
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+import Mathlib.Algebra.Order.Ring.Finset
+import Mathlib.RingTheory.Polynomial.GaussLemma
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Separably generated extensions
@@ -27,7 +30,8 @@ Let `K/k` be a finitely generated field extension with characteristic `p > 0`, t
 5. `k` and `Kᵖ` are linearly disjoint over `kᵖ` in `K`.
 
 ## Main result
-- `exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow`: (2) ⇒ (1)
+
+* `exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow`: (2) ⇒ (1)
 -/
 
 @[expose] public noncomputable section
