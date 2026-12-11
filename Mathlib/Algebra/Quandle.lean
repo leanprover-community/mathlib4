@@ -94,7 +94,7 @@ open MulOpposite
 
 universe u v
 
-/-- A *Shelf* is a structure with a self-distributive binary operation.
+/-- A _Shelf_ is a structure with a self-distributive binary operation.
 The binary operation is regarded as a left action of the type on itself.
 -/
 class Shelf (α : Type u) where
@@ -123,7 +123,7 @@ structure ShelfHom (S₁ : Type*) (S₂ : Type*) [Shelf S₁] [Shelf S₂] where
   /-- The homomorphism property of a Shelf Homomorphism -/
   map_act' : ∀ {x y : S₁}, toFun (Shelf.act x y) = Shelf.act (toFun x) (toFun y)
 
-/-- A *rack* is an automorphic set (a set with an action on itself by
+/-- A _rack_ is an automorphic set (a set with an action on itself by
 bijections) that is self-distributive.  It is a shelf such that each
 element's action is invertible.
 
@@ -226,7 +226,7 @@ theorem self_distrib_inv {x y z : R} : x ◃⁻¹ y ◃⁻¹ z = (x ◃⁻¹ y) 
   rw [← left_cancel (x ◃⁻¹ y), right_inv, ← left_cancel x, right_inv, self_distrib]
   repeat' rw [right_inv]
 
-/-- The *adjoint action* of a rack on itself is `op'`, and the adjoint
+/-- The _adjoint action_ of a rack on itself is `op'`, and the adjoint
 action of `x ◃ y` is the conjugate of the action of `y` by the action
 of `x`. It is another way to understand the self-distributivity axiom.
 

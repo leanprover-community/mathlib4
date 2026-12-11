@@ -31,7 +31,7 @@ public section
 
 namespace Tuple
 
-/-- *Bubble sort induction*: Prove that the sorted version of `f` has some property `P`
+/-- _Bubble sort induction_: Prove that the sorted version of `f` has some property `P`
 if `f` satisfies `P` and `P` is preserved on permutations of `f` when swapping two
 antitone values. -/
 theorem bubble_sort_induction' {n : ℕ} {α : Type*} [LinearOrder α] {f : Fin n → α}
@@ -46,7 +46,7 @@ theorem bubble_sort_induction' {n : ℕ} {α : Type*} [LinearOrder α] {f : Fin 
   obtain ⟨i, j, hij₁, hij₂⟩ := antitone_pair_of_not_sorted' hσ
   exact ⟨σ * Equiv.swap i j, Pi.lex_desc hij₁.le hij₂, h σ i j hij₁ hij₂ hfσ⟩
 
-/-- *Bubble sort induction*: Prove that the sorted version of `f` has some property `P`
+/-- _Bubble sort induction_: Prove that the sorted version of `f` has some property `P`
 if `f` satisfies `P` and `P` is preserved when swapping two antitone values. -/
 theorem bubble_sort_induction {n : ℕ} {α : Type*} [LinearOrder α] {f : Fin n → α}
     {P : (Fin n → α) → Prop} (hf : P f)

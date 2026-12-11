@@ -23,7 +23,7 @@ import Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects
   Y ---i---> Z
 
 ```
-is a pullback square *and* a pushout square.
+is a pullback square _and_ a pushout square.
 
 We show that the pullback and pushout squares for a biproduct are bi-Cartesian.
 -/
@@ -42,7 +42,7 @@ namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
-/-- A *bi-Cartesian* square is a commutative square
+/-- A _bi-Cartesian_ square is a commutative square
 ```
   W ---f---> X
   |          |
