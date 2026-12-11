@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Shift.CommShift
 public import Mathlib.Tactic.CategoryTheory.CancelIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoints commute with shifts
 

@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 import Mathlib.MeasureTheory.SpecificCodomains.ContinuousMapZero
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals and the continuous functional calculus
 

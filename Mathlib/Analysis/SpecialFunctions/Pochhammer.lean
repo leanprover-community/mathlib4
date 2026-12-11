@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Convex.Piecewise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pochhammer polynomials
 

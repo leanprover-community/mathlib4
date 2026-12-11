@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Totally nonnegative matrices
 

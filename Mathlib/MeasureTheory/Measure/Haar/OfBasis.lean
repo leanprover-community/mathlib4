@@ -9,6 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive Haar measure constructed from a basis
 

@@ -9,6 +9,9 @@ public import Lean.Util.Path
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Utility functions for finding all `.lean` files or modules in a project.
 

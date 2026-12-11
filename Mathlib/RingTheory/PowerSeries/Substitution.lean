@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Substitutions in power series
 
 A (possibly multivariate) power series can be substituted into

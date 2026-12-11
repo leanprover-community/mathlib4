@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.HopkinsLevitzki
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Artinian rings over Jacobson rings
 

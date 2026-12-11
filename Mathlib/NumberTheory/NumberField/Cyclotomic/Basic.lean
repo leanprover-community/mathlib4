@@ -13,6 +13,9 @@ import Mathlib.NumberTheory.Cyclotomic.Discriminant
 import Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral
 import Mathlib.RingTheory.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring of integers of cyclotomic fields
 

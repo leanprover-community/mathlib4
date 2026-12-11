@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.Topology.Homotopy.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homotopic maps induce naturally isomorphic functors
 

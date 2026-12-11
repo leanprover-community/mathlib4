@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 public import Mathlib.MeasureTheory.Measure.AEDisjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Null measurable sets and complete measures
 

@@ -13,6 +13,9 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Order.ExtrClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maximum modulus principle
 

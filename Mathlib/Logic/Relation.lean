@@ -14,6 +14,9 @@ public import Mathlib.Tactic.Use
 
 import Batteries.Logic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation closures
 

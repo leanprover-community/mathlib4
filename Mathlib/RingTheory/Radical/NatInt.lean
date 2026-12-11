@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Radical.Basic
 
 import Mathlib.Data.Nat.Prime.Int
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The radical in `ℕ` and `ℤ`
 

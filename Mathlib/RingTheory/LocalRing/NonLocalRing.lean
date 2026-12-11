@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 import Mathlib.RingTheory.Spectrum.Maximal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-local rings
 

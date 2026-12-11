@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.LinearMap
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The convolutive star ring on matrices
 
 In this file, we provide the star algebra instance on `WithConv (Matrix m n R)` given by

@@ -12,6 +12,9 @@ public import Mathlib.Data.Sigma.Basic
 import Mathlib.Data.List.Lookmap
 import Mathlib.Data.List.Pairwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Utilities for lists of sigmas
 

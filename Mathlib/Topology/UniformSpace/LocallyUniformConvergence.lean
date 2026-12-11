@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally uniform convergence
 

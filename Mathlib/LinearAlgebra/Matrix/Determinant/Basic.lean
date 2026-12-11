@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Determinant of a matrix
 
