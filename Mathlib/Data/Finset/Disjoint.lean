@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Finset.Insert
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disjoint finite sets
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCone
 public import Mathlib.CategoryTheory.Triangulated.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The pretriangulated structure on the homotopy category of complexes
 
 In this file, we define the pretriangulated structure on the homotopy
@@ -21,14 +24,14 @@ cochain complexes `φ : K ⟶ L`.
 This result first appeared in the Liquid Tensor Experiment. In the LTE, the
 formalization followed the Stacks Project: in particular, the distinguished
 triangles were defined using degreewise-split short exact sequences of cochain
-complexes. Here, we follow the original definitions in [Verdier's thesis, I.3][verdier1996]
+complexes. Here, we follow the original definitions in {cite "verdier1996"}[Verdier's thesis, I.3]
 (with the better sign conventions from the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000]).
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_]).
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
 * https://stacks.math.columbia.edu/tag/014P
 -/
 

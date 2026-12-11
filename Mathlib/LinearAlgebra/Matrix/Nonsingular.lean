@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 # Linear independence and nonsingularity of matrices
 
 In this file we formalize several theorems proved by Yi-Jia Tan in his paper [Tan2016]
-*Free sets and free subsemimodules in a semimodule*. As consequences, we show that
+_Free sets and free subsemimodules in a semimodule_. As consequences, we show that
 commutative semirings satisfy the strong rank condition, and that the columns of a square matrix
 are linearly independent if and only if the matrix is nonsingular (over a commutative ring,
 a matrix is nonsingular if and only if its determinant is not a zero divisor).
@@ -23,7 +23,6 @@ a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 * `Matrix.Nonsingular.of_linearIndependent_col`: if the columns of a square matrix are linearly
   independent, then the matrix is nonsingular. Corollary 3.2(1) of [Tan2016].
-
 * `Matrix.Nonsingular.linearIndependent_col`: if a matrix over a commutative semiring with
   cancellative addition is nonsingular, then its columns are linearly independent.
   Corollary 3.2(2) of [Tan2016].

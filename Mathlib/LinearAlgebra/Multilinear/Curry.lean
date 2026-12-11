@@ -96,13 +96,15 @@ theorem MultilinearMap.uncurry_curryLeft (f : (Π i, M i) →ₘₛₗ[σ] M₂)
 
 variable (σ M M₂)
 
-/-- The space of multilinear maps on `Π (i : Fin (n+1)), M i` is canonically isomorphic to
+/--
+The space of multilinear maps on `Π (i : Fin (n+1)), M i` is canonically isomorphic to
 the space of linear maps from `M 0` to the space of multilinear maps on
 `Π (i : Fin n), M i.succ`, by separating the first variable. We register this isomorphism as a
 linear isomorphism in `multilinearCurryLeftEquiv R M M₂`.
 
 The direct and inverse maps are given by `f.curryLeft` and `f.uncurryLeft`. Use these
-unless you need the full framework of linear equivs. -/
+unless you need the full framework of linear equivs.
+-/
 @[simps]
 def multilinearCurryLeftEquiv :
     ((Π i, M i) →ₘₛₗ[σ] M₂) ≃ₗ[S] M 0 →ₛₗ[σ] (Π i : Fin n, M i.succ) →ₘₛₗ[σ] M₂ where
@@ -163,13 +165,15 @@ theorem MultilinearMap.uncurry_curryRight (f : (Π i, M i) →ₘₛₗ[σ] M₂
 
 variable (σ M M₂)
 
-/-- The space of multilinear maps on `Π (i : Fin (n+1)), M i` is canonically isomorphic to
+/--
+The space of multilinear maps on `Π (i : Fin (n+1)), M i` is canonically isomorphic to
 the space of linear maps from the space of multilinear maps on `Π (i : Fin n), M (castSucc i)` to
 the space of linear maps on `M (last n)`, by separating the last variable. We register this
 isomorphism as a linear isomorphism in `multilinearCurryRightEquiv R M M₂`.
 
 The direct and inverse maps are given by `f.curryRight` and `f.uncurryRight`. Use these
-unless you need the full framework of linear equivs. -/
+unless you need the full framework of linear equivs.
+-/
 def multilinearCurryRightEquiv :
     ((Π i, M i) →ₘₛₗ[σ] M₂) ≃ₗ[S] (Π i : Fin n, M (castSucc i)) →ₘₛₗ[σ] M (last n) →ₛₗ[σ] M₂ where
   toFun := MultilinearMap.curryRight

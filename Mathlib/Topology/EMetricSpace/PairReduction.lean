@@ -31,13 +31,16 @@ covering numbers of the pseudometric space. As a simple example of how it could 
 `T` has an `ε`-covering number `N` and suppose `J` is an `ε`-covering of `T` with `|J| = N`.
 Let `f : Ω → T → E` be any stochastic process such that `𝔼 d(f(s), f(t)) ≤ d (s, t)` for all
 `s, t ∈ T`. Then naively
+
 ```
   𝔼[sup_{(s, t) ∈ J} : d(s, t) ≤ c} d(f(s), f(t))]
     ≤ ∑_{(s, t) ∈ J² : d(s, t) ≤ c} 𝔼[d(f(s), f(t))]
     ≤ |J|² c
     = c N²
 ```
+
 but applying `pair_reduction` with `n = log |J|` we get
+
 ```
   𝔼[sup_{(s, t) ∈ J : d(s, t) ≤ c} d(f(s), f(t))]
     ≤ 2 𝔼[sup_{(s, t) ∈ K} d(f(s), f(t))]
@@ -73,6 +76,7 @@ We will show that `K = ⋃_{i=1}^|J| {tᵢ} × {x ∈ Vᵢ | d(tᵢ, x) ≤ cr�
 (see `pairSet` and `pairSetSeq`).
 
 To prove (1) we have that
+
 ```
   |K| ≤ ∑_{i=0}^|J| |{x ∈ Vᵢ : d(t, x) ≤ crᵢ}|
       ≤ ∑_{i=0}^|J| a ^ rᵢ  (by definition of `rᵢ`)
@@ -80,6 +84,7 @@ To prove (1) we have that
       ≤ a ∑_{i=0}^|J| |Bᵢ| (by definition of `rᵢ`)
       ≤ a |J| (since the `Bᵢ` are disjoint (see `disjoint_smallBall_logSizeBallSeq`))
 ```
+
 (see `card_pairSet_le`).
 
 (2) follows easily from the definition of K and the fact that `rᵢ ≤ n` for each `i`
@@ -99,9 +104,9 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
 
-* [V. Krätschmer, M. Urusov, *A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
-  Applications to Limit Theorems for Banach-Valued Processes*][kratschmer_urusov2023]
-* [M. Talagrand, *Upper and Lower Bounds for Stochastic Processes*][talagrand2014]
+* [V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
+  Applications to Limit Theorems for Banach-Valued Processes_][kratschmer_urusov2023]
+* [M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_][talagrand2014]
 -/
 
 @[expose] public section
@@ -495,9 +500,7 @@ theorem EMetric.pair_reduction (hJ_card : #J ≤ a ^ n) (c : ℝ≥0∞) (E : Ty
       rw [← Finset.card_eq_one]
       refine le_antisymm ?_ ?_
       · suffices (#J : ENNReal) ≤ 1 by norm_cast at this
-        refine hJ_card.trans ?_
-        conv_rhs => rw [← one_pow n]
-        exact ENNReal.pow_le_pow_left ha1
+        grw [hJ_card, ha1, one_pow]
       · rwa [Finset.one_le_card, ← Finset.nonempty_coe_sort]
     simp_all
   · exact ⟨pairSet J a c, pairSet_subset, card_pairSet_le ha1,
