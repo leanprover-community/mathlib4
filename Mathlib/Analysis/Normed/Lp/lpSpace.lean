@@ -453,7 +453,7 @@ theorem coeFn_sum {ι : Type*} (f : ι → lp E p) (s : Finset ι) :
 
 protected theorem range_coeAddMonoidHom_mono {p q : ℝ≥0∞} (hpq : q ≤ p) :
     (FunLike.coeAddMonoidHom (lp E q) α E).range ≤ (FunLike.coeAddMonoidHom (lp E p) α E).range :=
-  fun _ hf ↦ by simpa using Memℓp.of_exponent_ge (by simpa using hf) hpq
+  fun _ hf ↦ lp.range_coe_mono hpq hf
 
 @[deprecated (since := "2026-11-27")] alias monotone := lp.range_coeAddMonoidHom_mono
 
