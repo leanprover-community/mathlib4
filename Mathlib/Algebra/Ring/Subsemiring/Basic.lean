@@ -929,7 +929,7 @@ theorem subsemiringMap_symm_apply_coe (e : R ≃+* S) (s : Subsemiring R) (x : s
 
 end RingEquiv
 
-/-! ### Actions by `Subsemiring`s
+/-! ## Actions by `Subsemiring`s
 
 These are just copies of the definitions about `Submonoid` starting from `Submonoid.mulAction`.
 The only new result is `Subsemiring.module`.

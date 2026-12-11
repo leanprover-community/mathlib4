@@ -917,7 +917,7 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
   PseudoEMetricSpace.uniformity_edist
 
 /-!
-### `Additive`, `Multiplicative`
+## `Additive`, `Multiplicative`
 
 The distance on those type synonyms is inherited without change.
 -/
@@ -955,7 +955,7 @@ instance [EMetricSpace X] : EMetricSpace (Additive X) := ‹EMetricSpace X›
 instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X›
 
 /-!
-### Order dual
+## Order dual
 
 The distance on this type synonym is inherited without change.
 -/

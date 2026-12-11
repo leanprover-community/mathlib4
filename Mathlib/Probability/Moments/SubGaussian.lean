@@ -37,7 +37,7 @@ inequalities using Chernoff's method.
 TODO: implement definitions for (i)-(iv) when it makes sense. For example the maximal constant `K₄`
 such that (iv) is true is an Orlicz norm. Prove relations between those properties.
 
-### Conditionally sub-Gaussian random variables and kernels
+## Conditionally sub-Gaussian random variables and kernels
 
 A related notion to sub-Gaussian random variables is that of conditionally sub-Gaussian random
 variables. A random variable `X` is conditionally sub-Gaussian in the sense of (v) with respect to

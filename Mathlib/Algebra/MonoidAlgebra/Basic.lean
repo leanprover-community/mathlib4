@@ -21,11 +21,11 @@ open Finsupp hiding single mapDomain
 
 variable {R S T A B C M N O : Type*}
 
-/-! ### Multiplicative monoids -/
+/-! ## Multiplicative monoids -/
 
 namespace MonoidAlgebra
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ### Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 
@@ -67,7 +67,7 @@ def liftMagma [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
 
 end NonUnitalNonAssocAlgebra
 
-/-! #### Algebra structure -/
+/-! ### Algebra structure -/
 
 section Algebra
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Monoid M] [Monoid N]
@@ -540,7 +540,7 @@ end MonoidAlgebra
 
 namespace AddMonoidAlgebra
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ### Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 
@@ -573,7 +573,7 @@ def liftMagma [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
 
 end NonUnitalNonAssocAlgebra
 
-/-! #### Algebra structure -/
+/-! ### Algebra structure -/
 
 section lift
 

@@ -912,7 +912,7 @@ end NormedRing
 
 end NormMulClass
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 

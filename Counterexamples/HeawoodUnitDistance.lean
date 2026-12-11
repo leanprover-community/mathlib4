@@ -59,7 +59,7 @@ lemma heawoodGraph_neighborFinset (i : Fin 14) :
 lemma isRegularOfDegree_heawoodGraph : heawoodGraph.IsRegularOfDegree 3 := fun i ↦ by
   rw [← card_neighborFinset_eq_degree, heawoodGraph_neighborFinset]; revert i; decide
 
-/-! ### A key number -/
+/-! ## A key number -/
 
 namespace Heawood
 
@@ -81,7 +81,7 @@ lemma root_bounds : c ∈ Set.Ioo (-1 / 3) (-5 / 16) :=
 lemma root_equation : 2 * c ^ 3 + 3 * c + 1 = 0 :=
   exists_root_in_Ioo.choose_spec.2
 
-/-! ### The embedding proper -/
+/-! ## The embedding proper -/
 
 /-- Notation for the Euclidean plane. -/
 notation "Plane" => EuclideanSpace ℝ (Fin 2)

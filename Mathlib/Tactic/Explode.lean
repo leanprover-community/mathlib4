@@ -176,7 +176,7 @@ iff_of_true : ∀ {a b : Prop}, a → b → (a ↔ b)
 9│0,1,2,3,8│ ∀I        │ ∀ {a b : Prop}, a → b → (a ↔ b)
 ```
 
-## Overview
+# Overview
 
 The `#explode` command takes the body of the theorem and decomposes it into its parts,
 displaying each expression constructor one at a time. The constructor is indicated
@@ -220,7 +220,7 @@ These are the main constructor types:
     0│  │ x │ X
     ```
 
-## In more detail
+# In more detail
 
 The output of `#explode` is a Fitch-style proof in a four-column diagram modeled after Metamath
 proof displays like [this](http://us.metamath.org/mpeuni/ru.html). The headers of the columns are

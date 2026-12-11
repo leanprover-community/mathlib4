@@ -357,7 +357,7 @@ theorem nnNorm_mul_toNNReal (x : ℝ) {y : ℝ} (hy : 0 ≤ y) : ‖x‖₊ * y.
 
 end Real
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 

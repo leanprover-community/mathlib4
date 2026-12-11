@@ -459,7 +459,7 @@ export StarHomClass (map_star)
 
 end
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 namespace Units
 

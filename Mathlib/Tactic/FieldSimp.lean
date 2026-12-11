@@ -29,7 +29,7 @@ initialize registerTraceClass `Tactic.field_simp
 
 variable {v : Level} {M : Q(Type v)}
 
-/-! ### Lists of expressions representing exponents and atoms, and operations on such lists -/
+/-! ## Lists of expressions representing exponents and atoms, and operations on such lists -/
 
 /-- Basic meta-code "normal form" object of the `field_simp` tactic: a type synonym
 for a list of ordered triples comprising an expression representing a term of a type `M` (where
@@ -413,7 +413,7 @@ partial def gcd (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M)
 
 end qNF
 
-/-! ### Core of the `field_simp` tactic -/
+/-! ## Core of the `field_simp` tactic -/
 
 /-- The main algorithm behind the `field_simp` tactic: partially-normalizing an
 expression in a field `M` into the form x1 ^ c1 * x2 ^ c2 * ... x_k ^ c_k,
@@ -648,7 +648,7 @@ def reduceProp (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type)) (t :
     let t' ← mkAppM `LT.lt #[a', b']
     return { expr := t', proof? := pf }
 
-/-! ### Frontend -/
+/-! ## Frontend -/
 
 open Elab Tactic Lean.Parser.Tactic
 

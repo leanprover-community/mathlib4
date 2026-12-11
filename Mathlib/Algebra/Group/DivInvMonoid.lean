@@ -55,7 +55,7 @@ theorem inv_inv (a : G) : a⁻¹⁻¹ = a :=
 end InvolutiveInv
 
 /-!
-### Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
+## Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
 
 Those two pairs of made-up classes fulfill slightly different roles.
 
