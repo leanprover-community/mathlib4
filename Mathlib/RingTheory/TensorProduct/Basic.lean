@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
+import Mathlib.Tactic.Ext
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -306,7 +308,7 @@ Using this as the `@[ext]` lemma instead of `Algebra.TensorProduct.ext'` allows 
 lemmas specific to `A →ₐ[S] _` and `B →ₐ[R] _`; notably this allows recursion into nested tensor
 products of algebras.
 
-See note \[partially-applied ext lemmas\]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ext ⦃f g : (A ⊗[R] B) →ₐ[S] C⦄
     (ha : f.comp includeLeft = g.comp includeLeft)

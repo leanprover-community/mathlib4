@@ -12,6 +12,8 @@ public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
 public import Mathlib.Order.ScottContinuity
 
+import Mathlib.Tactic.Ext
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -90,7 +92,7 @@ initialize_simps_projections Chain (toFun → apply)
 instance : OrderHomClass (Chain α) ℕ α where
   map_rel c _m _n hmn := c.monotone hmn
 
-/-- See note \[partially-applied ext lemmas\]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext] lemma ext ⦃f g : Chain α⦄ (h : ⇑f = ⇑g) : f = g := DFunLike.ext' h
 
 @[simp] lemma coe_toOrderHom (c : Chain α) : ⇑c.toOrderHom = c := rfl
@@ -529,7 +531,7 @@ theorem toOrderHom_eq_ofClass (f : α →𝒄 β) : f.toOrderHom = .ofClass f :=
 
 @[simp] theorem coe_toOrderHom (f : α →𝒄 β) : ⇑f.toOrderHom = f := rfl
 
-/-- See Note \[custom simps projection\]. We specify this explicitly because we don't have a
+/-- See {library_note}`custom simps projection`. We specify this explicitly because we don't have a
 DFunLike instance.
 -/
 def Simps.apply (h : α →𝒄 β) : α → β :=

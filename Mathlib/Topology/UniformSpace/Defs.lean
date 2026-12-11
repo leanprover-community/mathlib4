@@ -98,8 +98,8 @@ the uniformity filter `𝓤 X : Filter (X × X)`.
 
 The structure `UniformSpace X` bundles a uniform structure on `X`, a topology on `X` and
 an assumption saying those are compatible. This may not seem mathematically reasonable at first,
-but is in fact an instance of the forgetful inheritance pattern. See Note \[forgetful inheritance\]
-below.
+but is in fact an instance of the forgetful inheritance pattern. See
+{library_note}`forgetful inheritance` below.
 
 ## References
 

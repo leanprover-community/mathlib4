@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.Congruence.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.SetTheory.Cardinal.Basic
 
+import Mathlib.Tactic.Ext
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -127,7 +129,7 @@ theorem of_apply {i} (m : M i) : of m = Con.mk' _ (FreeMonoid.of <| Sigma.mk i m
 variable {N : Type*} [Monoid N]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- See note \[partially-applied ext lemmas\]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100] -- This needs a higher `ext` priority
 theorem ext_hom (f g : CoprodI M →* N) (h : ∀ i, f.comp (of : M i →* _) = g.comp of) : f = g :=
   (MonoidHom.cancel_right Con.mk'_surjective).mp <|

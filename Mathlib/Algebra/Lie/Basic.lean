@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Tactic.Abel
 
+import Mathlib.Algebra.HierarchyDesign
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -477,7 +479,7 @@ variable (f : L₁ →ₗ⁅R⁆ L₂)
 
 /-- A Lie ring module may be pulled back along a morphism of Lie algebras.
 
-See note \[reducible non-instances\]. -/
+See {library_note}`reducible non-instances`. -/
 @[instance_reducible]
 def LieRingModule.compLieHom : LieRingModule L₁ M where
   bracket x m := ⁅f x, m⁆
