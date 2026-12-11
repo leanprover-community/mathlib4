@@ -192,19 +192,15 @@ lemma dens_union_le (s t : Finset α) : dens (s ∪ t) ≤ dens s + dens t :=
 lemma dens_le_dens_sdiff_add_dens : dens s ≤ dens (s \ t) + dens t :=
   dens_sdiff_add_dens s _ ▸ dens_le_dens subset_union_left
 
+@[grind =]
 lemma dens_sdiff (h : s ⊆ t) : dens (t \ s) = dens t - dens s :=
   eq_tsub_of_add_eq (dens_sdiff_add_dens_eq_dens h)
 
 lemma le_dens_sdiff (s t : Finset α) : dens t - dens s ≤ dens (t \ s) :=
   tsub_le_iff_right.2 dens_le_dens_sdiff_add_dens
 
-lemma dens_union_eq_dens_add_dens : (s ∪ t).dens = s.dens + t.dens ↔ Disjoint s t := by
+lemma dens_union_eq_dens_add_dens_iff : (s ∪ t).dens = s.dens + t.dens ↔ Disjoint s t := by
   rw [← dens_union_add_dens_inter]; simp [disjoint_iff_inter_eq_empty]
-
-@[grind =]
-lemma dens_sdiff_of_subset (h : s ⊆ t) : (t \ s).dens = t.dens - s.dens := by
-  suffices (t \ s).dens = (t \ s ∪ s).dens - s.dens by rwa [sdiff_union_of_subset h] at this
-  rw [dens_union_of_disjoint sdiff_disjoint, add_tsub_cancel_right]
 
 end Lattice
 
@@ -222,14 +218,14 @@ variable [DivisionRing 𝕜] [CharZero 𝕜]
 
 variable [DecidableEq α]
 
-lemma cast_dens_inter : ((s ∩ t).dens : 𝕜) = s.dens + t.dens - (s ∪ t).dens := by
+lemma nnratCast_dens_inter : ((s ∩ t).dens : 𝕜) = s.dens + t.dens - (s ∪ t).dens := by
   rw [eq_sub_iff_add_eq]; norm_cast; exact dens_inter_add_dens_union ..
 
-lemma cast_dens_union : ((s ∪ t).dens : 𝕜) = s.dens + t.dens - (s ∩ t).dens := by
+lemma nnratCast_dens_union : ((s ∪ t).dens : 𝕜) = s.dens + t.dens - (s ∩ t).dens := by
   rw [eq_sub_iff_add_eq]; norm_cast; exact dens_union_add_dens_inter ..
 
-lemma cast_dens_sdiff (h : s ⊆ t) : ((t \ s).dens : 𝕜) = t.dens - s.dens := by
-  rw [dens_sdiff_of_subset h, NNRat.cast_sub (dens_mono h)]
+lemma nnratCast_dens_sdiff (h : s ⊆ t) : ((t \ s).dens : 𝕜) = t.dens - s.dens := by
+  rw [dens_sdiff h, NNRat.cast_sub (dens_mono h)]
 
 end DivisionRing
 end Finset
