@@ -432,6 +432,11 @@ theorem inr_apply (x : B) : inr R A B x = (0, x) :=
 
 end Prod
 
+/-- Interpret a non-unital algebra morphism as a non-unital ring morphism. -/
+def toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : A →ₙ+* B := NonUnitalRingHomClass.toNonUnitalRingHom f
+
+@[simp] lemma coe_toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : ⇑f.toNonUnitalRingHom = f := rfl
+
 end NonUnitalAlgHom
 
 /-! ### Interaction with `AlgHom` -/
