@@ -1397,6 +1397,7 @@ public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.Subsemiring
+public import Mathlib.Algebra.Star.Symmetric
 public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.Algebra.Star.TransferInstance
 public import Mathlib.Algebra.Star.ULift
