@@ -28,7 +28,6 @@ open Filter Asymptotics ContinuousLinearMap Set
 section
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
 variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G]
