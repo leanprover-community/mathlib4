@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Abelian.Preradical.Colon
 # Radicals
 
 In this file we define what it means for a preradical `Φ : Preradical C` on an
-abelian category `C` to be *radical*, and we define `Radical C` as the full
+abelian category `C` to be _radical_, and we define `Radical C` as the full
 subcategory of `Preradical C` consisting of radicals.
 
 Following Stenström, a preradical `Φ` is called radical if it coincides with its self colon.
@@ -23,7 +23,6 @@ of the vanishing of `Φ.r` on `Φ.quotient`.
 
 * `Preradical.IsRadical` :
   The property that a preradical `Φ` is radical, i.e. that `(Φ.colon Φ) ≅ Φ`.
-
 * `Radical C` :
   The type of radicals on `C`, as a full subcategory of `Preradical C`.
 
@@ -35,7 +34,7 @@ of the vanishing of `Φ.r` on `Φ.quotient`.
 ## References
 
 * [Bo Stenström, Rings and Modules of Quotients][stenstrom1971]
-* [Bo Stenström, *Rings of Quotients*][stenstrom1975]
+* [Bo Stenström, _Rings of Quotients_][stenstrom1975]
 
 ## Tags
 
@@ -52,7 +51,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 namespace Preradical
 
 variable (C)
-/-- A preradical `Φ` is *radical* if `Φ.colon Φ ≅ Φ`. -/
+/-- A preradical `Φ` is _radical_ if `Φ.colon Φ ≅ Φ`. -/
 def isRadical : ObjectProperty (Preradical C) :=
   fun Φ ↦ IsIso (toColon Φ Φ)
 

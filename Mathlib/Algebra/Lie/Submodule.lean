@@ -1005,9 +1005,11 @@ lemma LieModuleEquiv.ofTop_apply (x : (⊤ : LieSubmodule R L M)) :
 
 variable [LieAlgebra R L] [LieModule R L M]
 
-/-- The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
+/--
+The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
 
-This is the Lie subalgebra version of `Submodule.topEquiv`. -/
+This is the Lie subalgebra version of `Submodule.topEquiv`.
+-/
 def LieSubalgebra.topEquiv : (⊤ : LieSubalgebra R L) ≃ₗ⁅R⁆ L :=
   { (⊤ : LieSubalgebra R L).incl with
     invFun := fun x ↦ ⟨x, Set.mem_univ x⟩ }

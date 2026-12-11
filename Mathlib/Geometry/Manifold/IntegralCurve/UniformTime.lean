@@ -125,14 +125,16 @@ lemma eqOn_piecewise_of_isMIntegralCurveOn_Ioo [BoundarylessManifold I M]
     (hγ'.mono (Ioo_subset_Ioo (le_max_right ..) (min_le_right ..))) h
   exact ⟨max_lt ht₀.1.1 ht₀.2.1, lt_min ht₀.1.2 ht₀.2.2⟩
 
-/-- The extension of an integral curve by another integral curve is an integral curve.
+/--
+The extension of an integral curve by another integral curve is an integral curve.
 
 If two integral curves are defined on overlapping open intervals, and they agree at a point in
 their common domain, then they can be patched together to form a longer integral curve.
 
 This is stated for manifolds without boundary for simplicity. We actually only need to assume that
 the images of `γ` and `γ'` lie in the interior of the manifold.
-TODO: Generalise to manifolds with boundary. -/
+TODO: Generalise to manifolds with boundary.
+-/
 lemma isMIntegralCurveOn_piecewise [BoundarylessManifold I M]
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     {a b a' b' : ℝ} (hγ : IsMIntegralCurveOn γ v (Ioo a b))

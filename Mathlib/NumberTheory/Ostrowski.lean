@@ -21,7 +21,7 @@ Ostrowski's Theorem for the field `ℚ`: every absolute value on `ℚ` is equiva
 
 ## Main results
 
-- `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
+* `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
   to the standard Archimedean (Euclidean) absolute value `Rat.AbsoluteValue.real` or to a `p`-adic
   absolute value `Rat.AbsoluteValue.padic p` for a unique prime number `p`.
 
@@ -31,9 +31,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, *Ostrowski's Theorem for Q*][conradQ]
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
-* [J. W. S. Cassels, *Local fields*][cassels1986local]
+* [K. Conrad, _Ostrowski's Theorem for Q_][conradQ]
+* [K. Conrad, _Ostrowski for number fields_][conradnumbfield]
+* [J. W. S. Cassels, _Local fields_][cassels1986local]
 
 ## Tags
 

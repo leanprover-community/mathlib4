@@ -16,13 +16,12 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 The file contains the definitions of several convex bodies lying in the mixed space `ℝ^r₁ × ℂ^r₂`
 associated to a number field of signature `K` and proves several existence theorems by applying
-*Minkowski Convex Body Theorem* to those.
+_Minkowski Convex Body Theorem_ to those.
 
 ## Main definitions and results
 
 * `NumberField.mixedEmbedding.convexBodyLT`: The set of points `x` such that `‖x w‖ < f w` for all
   infinite places `w` with `f : InfinitePlace K → ℝ≥0`.
-
 * `NumberField.mixedEmbedding.convexBodySum`: The set of points `x` such that
   `∑ w real, ‖x w‖ + 2 * ∑ w complex, ‖x w‖ ≤ B`
 

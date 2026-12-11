@@ -32,8 +32,8 @@ The proof relies on the following result:
 
 This requires:
 
-- Local convexity and Hausdorff separation (for Hahn-Banach)
-- A continuous perfect pairing between the module and its dual.
+* Local convexity and Hausdorff separation (for Hahn-Banach)
+* A continuous perfect pairing between the module and its dual.
 
 ## Main results
 
@@ -47,7 +47,7 @@ This requires:
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
+* [Aubrun et al. _Entangleability of cones_][aubrunEntangleabilityCones2021]
 -/
 
 public section

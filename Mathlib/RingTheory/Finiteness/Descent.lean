@@ -16,9 +16,9 @@ import Mathlib.RingTheory.RingHom.FiniteType
 
 In this file we show that
 
-- `Algebra.FiniteType`:
-- `Algebra.FinitePresentation`:
-- `Module.Finite`:
+* `Algebra.FiniteType`:
+* `Algebra.FinitePresentation`:
+* `Module.Finite`:
 
 descend along faithfully flat base change.
 -/

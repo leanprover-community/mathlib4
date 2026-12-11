@@ -31,11 +31,9 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
   prove results about the relationships between these definitions,
   and (where appropriate) choose a uniform canonical way of expressing these ideas.
-
 * Moreover, the results here should be generalised to an arbitrary unique factorization monoid
   with a normalization function, and then deduplicated.  The basics of this have been started in
   `Mathlib/RingTheory/UniqueFactorizationDomain/`.
-
 * Extend the inductions to any `NormalizationMonoid` with unique factorization.
 -/
 
@@ -357,7 +355,7 @@ def factorizationLCMLeft (a b : ℕ) : ℕ :=
 `kᵢ = mᵢ` if `nᵢ < mᵢ` and `0` otherwise. Note that the product is over the divisors of `lcm a b`,
 so if one of `a` or `b` is `0` then the result is `1`.
 
-Note that `factorizationLCMRight a b` is *not* `factorizationLCMLeft b a`: the difference is
+Note that `factorizationLCMRight a b` is _not_ `factorizationLCMLeft b a`: the difference is
 that in `factorizationLCMLeft a b` there are the primes whose exponent in `a` is bigger or equal
 than the exponent in `b`, while in `factorizationLCMRight a b` there are the primes whose
 exponent in `b` is strictly bigger than in `a`. For example `factorizationLCMLeft 2 2 = 2`, but
