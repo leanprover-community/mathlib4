@@ -31,7 +31,8 @@ equivalent to `A` (resp. `L`) having bounded (resp. trivial) norm.
 
 public section
 
-variable {S F : Type*} [Ring S] [LinearOrder S] [IsStrictOrderedRing S] [Archimedean S]
+variable {S F : Type*} [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+  [Archimedean S] [ExistsAddOfLE S]
 
 section Ring
 
