@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Ideal.MonicSpan
 import Mathlib.RingTheory.KrullDimension.Polynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial over Regular Ring
 

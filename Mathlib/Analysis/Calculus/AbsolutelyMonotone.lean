@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolutely monotone functions
 
@@ -41,7 +44,7 @@ iterated derivative within `s` nonnegative.
 
 ## References
 
-* [D. V. Widder, _The Laplace Transform_][widder1941]
+* {cite "widder1941"}[D. V. Widder, _The Laplace Transform_]
 -/
 
 public section

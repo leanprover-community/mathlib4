@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Barrelled spaces and the Banach-Steinhaus theorem / Uniform Boundedness Principle
 
@@ -67,7 +70,7 @@ with the seminorm characterization!
 
 ## References
 
-* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 

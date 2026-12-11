@@ -10,6 +10,9 @@ public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The structure sheaf on `ProjectiveSpectrum 𝒜`.
 
@@ -45,7 +48,7 @@ Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
 
 ## References
 
-* [Robin Hartshorne, _Algebraic Geometry_][har77]
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section

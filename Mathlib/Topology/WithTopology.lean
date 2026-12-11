@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Defs.Induced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas and instances about the `WithTopology` type synonym
 

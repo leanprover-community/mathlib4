@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normal subgroup objects
 
@@ -27,7 +30,7 @@ This is applied in the study of group schemes.
 ## References
 
 * In the context of group schemes:
-  [Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3][goertz-wedhorn-2]
+  {cite "goertz-wedhorn-2"}[Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3]
 -/
 
 public section

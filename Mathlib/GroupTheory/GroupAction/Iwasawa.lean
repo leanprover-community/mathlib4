@@ -8,6 +8,9 @@ module
 public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.Subgroup.Simple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Iwasawa criterion for simplicity
 
 * `IwasawaStructure` : the structure underlying the Iwasawa criterion.

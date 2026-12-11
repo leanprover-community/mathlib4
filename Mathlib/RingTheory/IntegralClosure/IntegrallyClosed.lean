@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrally closed rings
 

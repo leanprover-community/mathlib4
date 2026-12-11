@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # HasPullback
 

@@ -12,6 +12,9 @@ public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.MeasureTheory.VectorMeasure.AddContent
 import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vector valued Stieltjes measure associated to a bounded variation function
 

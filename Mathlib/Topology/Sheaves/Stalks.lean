@@ -10,6 +10,9 @@ public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stalks
 

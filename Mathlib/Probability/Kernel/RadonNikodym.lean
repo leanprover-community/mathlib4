@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Disintegration.Density
 public import Mathlib.Probability.Kernel.WithDensity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Radon-Nikodym derivative and Lebesgue decomposition for kernels
 
@@ -67,7 +70,7 @@ Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` 
 
 ## References
 
-Theorem 1.28 in [O. Kallenberg, Random Measures, Theory and Applications][kallenberg2017].
+Theorem 1.28 in {cite "kallenberg2017"}[O. Kallenberg, Random Measures, Theory and Applications].
 -/
 
 @[expose] public section

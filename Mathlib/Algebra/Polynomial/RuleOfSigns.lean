@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Data.List.SignVariations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Descartes' Rule of Signs
 

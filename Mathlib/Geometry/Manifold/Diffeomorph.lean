@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Diffeomorphisms
 

@@ -11,6 +11,9 @@ import Mathlib.ModelTheory.Skolem
 import Mathlib.ModelTheory.Ultraproducts
 import Mathlib.Order.Filter.AtTopBot.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # First-Order Satisfiability
 

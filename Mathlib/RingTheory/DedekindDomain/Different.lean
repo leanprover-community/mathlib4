@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Trace.Quotient
 
 import Mathlib.RingTheory.Finiteness.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The different ideal
 

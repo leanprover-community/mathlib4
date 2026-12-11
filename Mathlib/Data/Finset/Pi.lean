@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Multiset.Pi
 public import Mathlib.Logic.Function.DependsOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Cartesian product of finsets
 

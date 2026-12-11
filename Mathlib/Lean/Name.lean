@@ -9,6 +9,9 @@ public import Mathlib.Init
 
 import Lean.Meta.Match.MatcherInfo
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additional functions on `Lean.Name`.
 

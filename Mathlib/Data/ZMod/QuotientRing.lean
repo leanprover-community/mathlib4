@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.ZMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ZMod n` and quotient groups / rings
 

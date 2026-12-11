@@ -11,6 +11,9 @@ public import Std.Data.HashSet.Basic
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Custom grind-sets
 

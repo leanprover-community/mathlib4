@@ -10,6 +10,9 @@ public import Mathlib.Condensed.Basic
 public import Mathlib.Topology.Category.Profinite.EffectiveEpi
 public import Mathlib.Topology.Category.Stonean.EffectiveEpi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves on CompHaus are equivalent to sheaves on Stonean
 

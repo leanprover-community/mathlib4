@@ -17,6 +17,9 @@ import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Riemann mapping theorem
 

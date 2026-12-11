@@ -13,6 +13,9 @@ public import Mathlib.Tactic.ClickSuggestions.TryPremises
 public import Mathlib.Tactic.ClickSuggestions.Unfold
 public import ProofWidgets.Component.OfRpcMethod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Point & click suggestions
 

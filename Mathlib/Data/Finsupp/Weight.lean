@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Group.TypeTags.Pointwise
 import Mathlib.Data.Finsupp.Antidiagonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # weights of Finsupp functions
 
 The theory of multivariate polynomials and power series is built

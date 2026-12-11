@@ -16,6 +16,9 @@ public import Mathlib.Tactic.GRewrite
 public import Mathlib.Tactic.NthRewrite
 public import Mathlib.Tactic.SimpRw
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Various utilities used in `#click_suggestions`
 -/
