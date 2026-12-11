@@ -16,6 +16,7 @@ We provide a formalization of proofs of the following versions of the _Gelfand-M
   with multiplicative norm, then we obtain a `ℂ`-algebra equivalence with `ℂ`.
 
   This differs from `NormedRing.algEquivComplexOfComplete` in the assumptions: there,
+
   * `F` is assumed to be complete,
   * `F` is assumed to be a (nontrivial) division ring,
   * but the norm is only required to be submultiplicative.

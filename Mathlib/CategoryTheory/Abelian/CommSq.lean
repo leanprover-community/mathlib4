@@ -63,6 +63,7 @@ X₁ ⟶ X₂
 v    v
 X₃ ⟶ X₄
 ```
+
 the morphism `X₂ ⊞ X₃ ⟶ X₄` is an epimorphism. This lemma translates this
 as the existence of liftings up to refinements: a morphism `z : T ⟶ X₄`
 can be written as a sum of a morphism to `X₂` and a morphism to `X₃`,

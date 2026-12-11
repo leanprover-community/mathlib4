@@ -128,10 +128,13 @@ def funPropTac : Tactic
 Command that prints all function properties attached to a function.
 
 For example
+
 ```
 #print_fun_prop_theorems HAdd.hAdd
 ```
+
 might print out
+
 ```
 Continuous
   continuous_add, args: [4,5], priority: 1000

@@ -21,6 +21,7 @@ is equivalent to `NonemptyFinLinOrd`.
 ## Remarks
 
 We provide the following functions to work with these objects:
+
 1. `SimplexCategory.mk` creates an object of `SimplexCategory` out of a natural number.
   Use the notation `⦋n⦌` in the `Simplicial` locale.
 2. `SimplexCategory.len` gives the "length" of an object of `SimplexCategory`, as a natural.

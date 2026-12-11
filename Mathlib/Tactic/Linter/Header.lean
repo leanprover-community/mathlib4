@@ -15,6 +15,7 @@ public import Std.Sync.Mutex
 # The "header" linter
 
 The "header" style linter checks that a file starts with
+
 ```
 /-
 Copyright ...
@@ -217,6 +218,7 @@ def isInLibraryRoot (rootPath : System.FilePath) (modName : Name) : IO Bool := d
 /--
 `inLibraryRootMutex` caches whether the current file is imported in the library root file
 (e.g. `Mathlib.lean`), as computed by `isInLibraryRoot`. It is
+
 * `none` at initialization time;
 * `some true` if the `header` linter has already discovered that the current file
   is imported in the library root file;
@@ -227,6 +229,7 @@ initialize inLibraryRootMutex : Std.Mutex (Option Bool) ← Std.Mutex.new none
 
 /--
 The "header" style linter checks that a file starts with
+
 ```
 /-
 Copyright ...

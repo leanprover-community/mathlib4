@@ -657,6 +657,7 @@ variable [LocallyFiniteOrder α] (a b : α)
 Note we define `Icc (toDual a) (toDual b)` as `Icc α _ _ b a` (which has type `Finset α` not
 `Finset αᵒᵈ`!) instead of `(Icc b a).map toDual.toEmbedding` as this means the
 following is defeq:
+
 ```
 lemma this : (Icc (toDual (toDual a)) (toDual (toDual b)) :) = (Icc a b :) := rfl
 ```
@@ -716,6 +717,7 @@ variable [LocallyFiniteOrderTop α]
 /--
 Note we define `Iic (toDual a)` as `Ici a` (which has type `Finset α` not `Finset αᵒᵈ`!)
 instead of `(Ici a).map toDual.toEmbedding` as this means the following is defeq:
+
 ```
 lemma this : (Iic (toDual (toDual a)) :) = (Iic a :) := rfl
 ```
@@ -724,6 +726,7 @@ lemma this : (Iic (toDual (toDual a)) :) = (Iic a :) := rfl
 /--
 Note we define `Ici (toDual a)` as `Iic a` (which has type `Finset α` not `Finset αᵒᵈ`!)
 instead of `(Iic a).map toDual.toEmbedding` as this means the following is defeq:
+
 ```
 lemma this : (Ici (toDual (toDual a)) :) = (Ici a :) := rfl
 ```

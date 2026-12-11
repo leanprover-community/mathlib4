@@ -101,6 +101,7 @@ variable (n : ℕ)
 The Coxeter matrix of type Aₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
     o --- o --- o ⬝ ⬝ ⬝ ⬝ o --- o
 ```
@@ -117,6 +118,7 @@ protected def A : CoxeterMatrix (Fin n) where
 The Coxeter matrix of type Bₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        4
     o --- o --- o ⬝ ⬝ ⬝ ⬝ o --- o
@@ -139,6 +141,7 @@ For n = 3, the resulting path is 1 — 0 — 2, so D₃ is A₃ up to reindexing
 The Coxeter matrix of type Dₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
     o
      \
@@ -161,6 +164,7 @@ protected def D : CoxeterMatrix (Fin n) where
 The Coxeter matrix of type I₂(m).
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
      m + 2
     o --- o
@@ -177,6 +181,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type E₆.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -196,6 +201,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type E₇.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -216,6 +222,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type E₈.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -237,6 +244,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type F₄.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
              4
     o --- o --- o --- o
@@ -253,6 +261,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type G₂.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        6
     o --- o
@@ -267,6 +276,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type H₃.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        5
     o --- o --- o
@@ -282,6 +292,7 @@ set_option backward.isDefEq.respectTransparency false in
 The Coxeter matrix of type H₄.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        5
     o --- o --- o --- o

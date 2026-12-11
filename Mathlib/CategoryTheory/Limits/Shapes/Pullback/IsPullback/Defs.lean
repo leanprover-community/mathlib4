@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 We provide another API for pullbacks and pushouts.
 
 `IsPullback fst snd f g` is the proposition that
+
 ```
   P --fst--> X
   |          |

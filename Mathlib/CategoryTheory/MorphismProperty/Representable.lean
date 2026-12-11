@@ -92,6 +92,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /--
 A morphism `f : X ⟶ Y` in `D` is said to be relatively representable if for any
 `g : F.obj a ⟶ Y`, there exists a pullback square of the following form
+
 ```
 F.obj b --F.map snd--> F.obj a
     |                     |
@@ -118,6 +119,7 @@ variable {X Y : D} {f : X ⟶ Y} (hf : F.relativelyRepresentable f)
 Let `f : X ⟶ Y` be a relatively representable morphism in `D`. Then, for any
 `g : F.obj a ⟶ Y`, `hf.pullback g` denotes the (choice of) a corresponding object in `C` such that
 there is a pullback square of the following form
+
 ```
 hf.pullback g --F.map snd--> F.obj a
     |                          |
@@ -133,6 +135,7 @@ noncomputable def pullback : C :=
 /--
 Given a representable morphism `f : X ⟶ Y`, then for any `g : F.obj a ⟶ Y`, `hf.snd g`
 denotes the morphism in `C` giving rise to the following diagram
+
 ```
 hf.pullback g --F.map (hf.snd g)--> F.obj a
     |                                 |
@@ -149,6 +152,7 @@ noncomputable abbrev snd : hf.pullback g ⟶ a :=
 Given a relatively representable morphism `f : X ⟶ Y`, then for any `g : F.obj a ⟶ Y`,
 `hf.fst g` denotes the first projection in the following diagram, given by the defining property
 of `f` being relatively representable
+
 ```
 hf.pullback g --F.map (hf.snd g)--> F.obj a
     |                                 |
@@ -322,6 +326,7 @@ variable {X Y : D} (P : MorphismProperty C)
 /--
 Given a morphism property `P` in a category `C`, a functor `F : C ⥤ D` and a morphism
 `f : X ⟶ Y` in `D`. Then `f` satisfies the morphism property `P.relative` with respect to `F` iff:
+
 * The morphism is representable with respect to `F`
 * For any morphism `g : F.obj a ⟶ Y`, the property `P` holds for any represented pullback of
   `f` by `g`.
@@ -362,6 +367,7 @@ lemma relative.property_snd {f : X ⟶ Y} (hf : P.relative F f) {a : C} (g : F.o
 /--
 Given a morphism property `P` which respects isomorphisms, then to show that a morphism
 `f : X ⟶ Y` satisfies `P.relative` it suffices to show that:
+
 * The morphism is representable.
 * For any morphism `g : F.obj a ⟶ G`, the property `P` holds for _some_ represented pullback
   of `f` by `g`.

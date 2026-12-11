@@ -229,6 +229,7 @@ from the fact that `CochainComplex.Plus.localizerMorphism` is.
 
 The strategy is to observe that the following commutative square
 of localizer morphisms gives a Guitart exact square:
+
 ```
                            CochainComplex.Plus.localizerMorphism C
 CochainComplex.Plus (InjectiveObject C) ----------> CochainComplex.Plus C

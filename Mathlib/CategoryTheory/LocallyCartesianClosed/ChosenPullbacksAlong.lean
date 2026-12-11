@@ -248,6 +248,7 @@ variable (f g)
 The functoriality of `pullbackObj f g` in both arguments: Given a map from the pullback cospans
 of `f' : Y' ⟶ X'` and `g' : Z' ⟶ X'` to the pullback cospan of `f : Y ⟶ X` and `g : Z ⟶ X`
 as in the diagram below
+
 ```
 Y' ⟶ Y
   ↘   ↘

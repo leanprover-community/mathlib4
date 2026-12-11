@@ -62,6 +62,7 @@ is used.
 
 Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` is such that
 `ξ a ⟂ₘ η a` for some `a : α` then
+
 * `ProbabilityTheory.Kernel.eq_rnDeriv`: `f a =ᵐ[η a] Kernel.rnDeriv κ η a`
 * `ProbabilityTheory.Kernel.eq_singularPart`: `ξ a = Kernel.singularPart κ η a`
 
@@ -188,6 +189,7 @@ def mutuallySingularSet (κ η : Kernel α γ) : Set (α × γ) := {p | 1 ≤ rn
 
 /-- A set of points in `α × γ` related to the absolute continuity / mutual singularity of
 `κ` and `η`. That is,
+
 * `withDensity η (rnDeriv κ η) a (mutuallySingularSetSlice κ η a) = 0`,
 * `singularPart κ η a (mutuallySingularSetSlice κ η a)ᶜ = 0`.
 -/

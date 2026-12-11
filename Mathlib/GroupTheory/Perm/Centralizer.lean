@@ -66,6 +66,7 @@ This is shown by constructing a right inverse
   `k : Subgroup.centralizer {g}` belongs to the kernel of
   `Equiv.Perm.OnCycleFactors.toPermHom g` if and only if it commutes with
   each cycle of `g`.  This is equivalent to the conjunction of two properties:
+
   * `k` preserves the set of fixed points of `g`;
   * on each cycle `c`, `k` acts as a power of that cycle.
 

@@ -35,6 +35,7 @@ variable [HasUniqueDiv R] {p q : R}
 /--
 For star projections `p` and `q` in a star ring with no additive torsion, the following are
 equivalent:
+
 1. `q - p` is a star projection
 2. `q - p` is idempotent
 3. `p ⋆⟂ (q - p)`
@@ -69,6 +70,7 @@ variable [PartialOrder R] [StarOrderedRing R] [IsProperStar R] {p q : R}
 /--
 For star projections `p` and `q` in a star-ordered ring with a proper star (e.g., a
 C⋆-algebra), the following are equivalent:
+
 1. `p ≤ q`
 2. `q - p` is a star projection
 3. `q - p` is idempotent

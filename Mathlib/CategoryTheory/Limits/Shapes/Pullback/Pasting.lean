@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 # Pasting lemma
 
 This file proves the pasting lemma for pullbacks. That is, given the following diagram:
+
 ```
   X₁ - f₁ -> X₂ - f₂ -> X₃
   |          |          |

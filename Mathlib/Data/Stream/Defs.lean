@@ -84,6 +84,7 @@ def corec (f : α → β) (g : α → α) : α → Stream' β := fun a => map f 
 /--
 Given an initial value `a : α` and functions `f : α → β` and `g : α → α`,
 `corecOn a f g` creates a stream by repeatedly:
+
 1. Applying `f` to the current value to get the next stream element
 2. Applying `g` to get the next value to process
 

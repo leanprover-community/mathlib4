@@ -69,6 +69,7 @@ attribute [instance] IsCartesian.toIsHomLift
 /--
 A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is strongly Cartesian if for
 all morphisms `φ' : a' ⟶ b` and all diagrams of the form
+
 ```
 a'        a --φ--> b
 |         |        |
@@ -211,6 +212,7 @@ a'        a --φ--> b
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and a morphism `φ' : a' ⟶ b`. Then `map` is the map `a' ⟶ a`
 lying over `g` obtained from the universal property of `φ`.
 -/
@@ -232,6 +234,7 @@ a'        a --φ--> b
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and morphisms `φ' : a' ⟶ b`, `ψ : a' ⟶ a` such that
 `ψ ≫ φ = φ'`. Then `ψ` is the map induced by the universal property.
 -/
@@ -248,6 +251,7 @@ a'        a --φ--> b
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and morphisms `ψ ψ' : a' ⟶ a` such that
 `g ≫ ψ = φ' = g ≫ ψ'`. Then we have that `ψ = ψ'`.
 -/
@@ -264,26 +268,32 @@ lemma map_self : map p f φ (id_comp f).symm φ = 𝟙 a := by
 /--
 When its possible to compare the two, the composition of two `IsStronglyCartesian.map` will also
 be given by a `IsStronglyCartesian.map`. In other words, given diagrams
+
 ```
 a''         a'        a --φ--> b
 |           |         |        |
 v           v         v        v
 R'' --g'--> R' --g--> R --f--> S
 ```
+
 and
+
 ```
 a' --φ'--> b
 |          |
 v          v
 R' --f'--> S
 ```
+
 and
+
 ```
 a'' --φ''--> b
 |            |
 v            v
 R'' --f''--> S
 ```
+
 such that `φ` and `φ'` are strongly Cartesian morphisms, and such that `f' = g ≫ f` and
 `f'' = g' ≫ f'`. Then composing the induced map from `a'' ⟶ a'` with the induced map from
 `a' ⟶ a` gives the induced map from `a'' ⟶ a`.

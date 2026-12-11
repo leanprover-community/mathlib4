@@ -65,6 +65,7 @@ namespace Subobject
 A monomorphism `truth : Ω₀ ⟶ Ω` is a subobject classifier if, for every monomorphism
 `m : U ⟶ X` in `C`, there is a unique map `χ : X ⟶ Ω` such that for some (necessarily unique)
 `χ₀ : U ⟶ Ω₀` the following square is a pullback square:
+
 ```
       U ---------m----------> X
       |                       |
@@ -175,6 +176,7 @@ The diagram
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 is a pullback square.
 -/
 lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=

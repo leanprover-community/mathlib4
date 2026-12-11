@@ -29,6 +29,7 @@ $$
                                                        {b_3 + \dots}}}}
 $$
 One can compute the convergents of `c` in two ways:
+
 1. Directly evaluating the fraction described by `c` up to a given `n` (`convs'`)
 2. Using the recurrence (`convs`):
   * `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and

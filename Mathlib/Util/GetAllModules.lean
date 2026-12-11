@@ -24,6 +24,7 @@ open Lean System.FilePath
 ```
 #[file₁, ..., fileₙ]
 ```
+
 of all their file names. These are not sorted in general.
 
 The input `git` is a `Bool`ean flag:

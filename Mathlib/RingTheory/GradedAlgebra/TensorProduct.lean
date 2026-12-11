@@ -116,6 +116,7 @@ open TensorProduct
 A map from the base change of a graded algebra is the same as a map to the scalar restriction.
 
 In category-theoretical terms, this is an adjunction between:
+
 1. `𝒜 ↦ (𝒜 · |>.baseChange S)`, a functor from Graded `R`-Algebra to Graded `S`-Algebra; and:
 2. `ℬ ↦ (ℬ · |>.restrictScalars R)`, a functor from Graded `S`-Algebra to Graded `R`-Algebra.
 -/

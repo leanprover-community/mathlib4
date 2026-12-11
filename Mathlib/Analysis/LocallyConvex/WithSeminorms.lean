@@ -294,6 +294,7 @@ variable (𝕜 E) in
 A topological vector space `E` is **normable** over `𝕜` if its topology is induced by
 _some_ `𝕜`-seminorm. Note that this does not imply that the space is Hausdorff.
 To endow such a space with a normed space structure with the same topology, use:
+
 ```
   let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E

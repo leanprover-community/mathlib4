@@ -74,6 +74,7 @@ lemma isJacobsonRing_iff_jacobsonSpace :
 
 /--
 If `R` is both Noetherian and Jacobson, then the following are equivalent for `x : Spec R`:
+
 1. `{x}` is open (i.e. `x` is an isolated point)
 2. `{x}` is clopen
 3. `{x}` is both closed and stable under generalization

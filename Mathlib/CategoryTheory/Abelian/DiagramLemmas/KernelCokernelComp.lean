@@ -64,6 +64,7 @@ lemma ι_snd : ι f g ≫ biprod.snd = kernel.ι (f ≫ g) ≫ f := by simp [ι]
 /--
 If `f : X ⟶ Y` and `g : Y ⟶ Z` are composable morphisms,
 this is the morphism `X ⊞ Y ⟶ Y ⊞ Z` given by the matrix
+
 ```
 (f  -𝟙 Y)
 (0     g)

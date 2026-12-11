@@ -134,6 +134,7 @@ there is a map from `motive n` to each `motive m`, `n ≤ m`.
 
 This is a version of `Nat.le.rec` that works for `Sort u`.
 Similarly to `Nat.le.rec`, it can be used as
+
 ```
 induction hle using Nat.leRec with
 | refl => sorry

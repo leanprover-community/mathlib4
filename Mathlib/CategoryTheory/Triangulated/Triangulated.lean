@@ -36,6 +36,7 @@ variable {C}
 /--
 An octahedron is a type of datum whose existence is asserted by the
 octahedron axiom (TR 4). The input is given by the following diagram:
+
 ```
      u₁₃      v₂₃
   X₁ ────> X₃ ────> Z₂₃       Z₁₂⟦1⟧
@@ -198,6 +199,7 @@ end Octahedron
 An octahedron' is a type of datum whose existence follows from
 the octahedron axiom (TR 4). It is a rotated version of an octahedron.
 The input is given by the following diagram:
+
 ```
        v₁₂       u₁₃      w₂₃
   Z₁₂ ────> X₁ ─────> X₃ ─────> Z₂₃⟦1⟧

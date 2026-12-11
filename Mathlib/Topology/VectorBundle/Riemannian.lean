@@ -421,6 +421,7 @@ creating diamonds. Use as follows:
 Note that this is only useful when there is a preexisting topology in the fibers of a vector
 bundle, like for the tangent bundle. This should _not_ be used to express theorems for general
 bundles with a metric. Instead, use
+
 ```
 variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]

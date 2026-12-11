@@ -24,6 +24,7 @@ field `L`.
 ## TODO
 
 Show that
+
 1. if `K` is perfect, then `L` is perfect;
 2. if `L` is separably closed, then `K` is separably closed;
 3. upgrade `IsAlgClosed.of_denseRange` to:  If `K` is separably closed, then `L` is

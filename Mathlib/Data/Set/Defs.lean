@@ -121,6 +121,7 @@ Elaborate set builder notation for `Set`.
 * `{binder x | p x}`, where `x` is bound by the `binder` binder, is elaborated as
   `{x | binder x ∧ p x}`. The typical example is `{x ∈ s | p x}`, which is elaborated as
   `{x | x ∈ s ∧ p x}`. The possible binders are
+
   * `· ∈ s`, `· ∉ s`
   * `· ⊆ s`, `· ⊂ s`, `· ⊇ s`, `· ⊃ s`
   * `· ≤ a`, `· ≥ a`, `· < a`, `· > a`, `· ≠ a`

@@ -119,6 +119,7 @@ to `M`, where `M` is a (commutative) monoid object in a (braided) monoidal categ
 **This `simp` set is incompatible with the standard simp set.**
 If you want to use it, make sure to add the following to your simp call to disable the problematic
 default simp lemmas:
+
 ```
 -MonoidalCategory.whiskerLeft_id, -MonoidalCategory.id_whiskerRight,
 -MonoidalCategory.tensor_comp, -MonoidalCategory.tensor_comp_assoc,

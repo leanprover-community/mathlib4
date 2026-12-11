@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 This file constructs the ring structure on bialgebra homs `C → A` where `C` and `A` are Hopf
 algebras and multiplication is given by
+
 ```
          |
          μ
@@ -22,6 +23,7 @@ f * g = f g
          δ
          |
 ```
+
 diagrammatically, where `μ` stands for multiplication and `δ` for comultiplication.
 
 It also provides:

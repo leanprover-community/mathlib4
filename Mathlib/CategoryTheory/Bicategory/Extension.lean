@@ -207,6 +207,7 @@ variable {d : B} {f : a ⟶ b} {g : a ⟶ c} {h : b ⟶ d}
 /--
 Given a left extension `t` of `g` along `f` and a left extension `s` of `t` along `h`, we
 obtain a left extension `t.paste s` of `g` along `f ≫ h`.
+
 ```
   b                 d                    d
   △ \               △ \                  △ \
@@ -408,6 +409,7 @@ variable {d : B} {f : b ⟶ a} {g : d ⟶ a} {h : c ⟶ b}
 /--
 Given a left lift `t` of `g` along `f` and a left lift `s` of `t` along `h`, we obtain a
 left lift `t.paste s` of `g` along `h ≫ f`.
+
 ```
             b                 c                     c
           ◹ |               ◹ |                   ◹ |
@@ -609,6 +611,7 @@ variable {d : B} {f : a ⟶ b} {g : a ⟶ c} {h : b ⟶ d}
 /--
 Given a right extension `t` of `g` along `f` and a right extension `s` of `t` along `h`, we
 obtain a right extension `t.paste s` of `g` along `f ≫ h`.
+
 ```
   b                 d                    d
   △ \               △ \                  △ \
@@ -812,6 +815,7 @@ variable {d : B} {f : b ⟶ a} {g : d ⟶ a} {h : c ⟶ b}
 /--
 Given a right lift `t` of `g` along `f` and a right lift `s` of `t` along `h`, we obtain a
 right lift `t.paste s` of `g` along `h ≫ f`.
+
 ```
             b                 c                     c
           ◹ |               ◹ |                   ◹ |

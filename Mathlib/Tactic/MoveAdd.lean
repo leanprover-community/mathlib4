@@ -23,20 +23,20 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
 
   In this case, the effect of `move_add []` is equivalent to `simp only [← add_assoc]`:
   essentially the tactic removes all visible parentheses.
-
 * Singleton input: `move_add [a]` and `move_add [← a]`
 
   If `⊢ b + a + c` is (a summand in) the goal, then
+
   * `move_add [← a]` changes the goal to `a + b + c` (effectively, `a` moved to the left).
   * `move_add [a]` changes the goal to `b + c + a` (effectively, `a` moved to the right);
 
   The tactic reorders _all_ sub-expressions of the target at the same time.
   For instance, if `⊢ 0 < if b + a < b + a + c then a + b else b + a` is the goal, then
+
   * `move_add [a]` changes the goal to `0 < if b + a < b + c + a then b + a else b + a`
     (`a` moved to the right in three sums);
   * `move_add [← a]` changes the goal to `0 < if a + b < a + b + c then a + b else a + b`
     (`a` again moved to the left in three sums).
-
 * Longer inputs: `move_add [..., a, ..., ← b, ...]`
 
   If the list contains more than one term, the tactic effectively tries to move each term preceded
@@ -56,7 +56,6 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   on which rearrangements have already happened.
   Also note, though, that `move_add [a, b]` may differ from `move_add [a]; move_add [b]`,
   for instance when `a` and `b` are `DefEq`.
-
 * Unification of inputs and repetitions: `move_add [_, ← _, a * _]`
 
   The matching of the user inputs with the atoms of the summands in the target expression
@@ -68,6 +67,7 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   Thus, if again the target contains `2 * 3 + 4 * (5 + 6) + 4 * 7 + 10 * 10`, then
   `move_add [_, ← _, 4 * _]`
   matches
+
   * the first input (`_`) with `2 * 3`;
   * the second input (`_`) with `4 * (5 + 6)`;
   * the third input (`4 * _`) with `4 * 7`.

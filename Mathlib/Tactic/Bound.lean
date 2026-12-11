@@ -79,6 +79,7 @@ it as `@[bound]` will add a +100 penalty to the score, so that it will be used o
 Aesop will then try both ways by splitting on the resulting `∨` hypothesis.
 
 Currently the two types of guessing rules are
+
 1. `min` and `max` rules, for both `≤` and `<`
 2. `pow` and `rpow` monotonicity rules which branch on `1 ≤ a` or `a ≤ 1`.
 

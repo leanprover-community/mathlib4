@@ -52,9 +52,9 @@ We define the following variants.
 ## TODO
 
 * Add `Height.AdmissibleAbsValues` instances for
+
   * Fields of rational functions in `n` variables and
   * Finite extensions of fields with `Height.AdmissibleAbsValues`.
-
 * Prove upper and lower bounds on the height of the image of a tuple under a tuple
   of homogeneous polynomial maps of the same degree.
 

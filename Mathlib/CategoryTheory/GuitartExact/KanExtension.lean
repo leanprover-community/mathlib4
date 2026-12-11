@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.GuitartExact.Basic
 # Guitart exact squares and Kan extensions
 
 Given a Guitart exact square `w : T ⋙ R ⟶ L ⋙ B`,
+
 ```
      T
   C₁ ⥤ C₂

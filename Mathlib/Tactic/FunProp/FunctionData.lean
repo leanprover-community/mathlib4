@@ -271,6 +271,7 @@ def FunctionData.decomposition (fData : FunctionData) : MetaM DecompositionResul
 Decompose function `fun x ↦ f y₁ ... yₙ` over specified argument indices `#[i, j, ...]`.
 
 The result is:
+
 ```
 (fun (yᵢ',yⱼ',...) ↦ f y₁ .. yᵢ' .. yⱼ' .. yₙ) ∘ (fun x ↦ (yᵢ, yⱼ, ...))
 ```

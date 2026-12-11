@@ -123,10 +123,12 @@ scoped[Witt] notation "W" => wittPolynomial p _
 /--
 `wittStructureRat Φ` is a family of polynomials `ℕ → MvPolynomial (idx × ℕ) ℚ`
 that are uniquely characterised by the property that
+
 ```
 aeval (wittStructureRat p Φ) (wittPolynomial p ℚ n) =
 aeval (fun i ↦ (rename (prod.mk i) (wittPolynomial p ℚ n))) Φ
 ```
+
 In other words: evaluating the `n`-th Witt polynomial on the family `wittStructureRat Φ`
 is the same as evaluating `Φ` on the (appropriately renamed) `n`-th Witt polynomials.
 
@@ -193,10 +195,12 @@ theorem wittStructureRat_rec (Φ : MvPolynomial idx ℚ) (n : ℕ) :
 /--
 `wittStructureInt Φ` is a family of polynomials `ℕ → MvPolynomial (idx × ℕ) ℤ`
 that are uniquely characterised by the property that
+
 ```
 aeval (wittStructureInt p Φ) (wittPolynomial p ℤ n) =
 aeval (fun i ↦ (rename (prod.mk i) (wittPolynomial p ℤ n))) Φ
 ```
+
 In other words: evaluating the `n`-th Witt polynomial on the family `wittStructureInt Φ`
 is the same as evaluating `Φ` on the (appropriately renamed) `n`-th Witt polynomials.
 

@@ -38,6 +38,7 @@ variable {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
 /--
 Given a regular cardinal `κ`, we say that a morphism `f : X ⟶ Y`
 is `κ`-pure if for any commutative square:
+
 ```
       t
  X' -----> Y'
@@ -47,6 +48,7 @@ l|         |r
  X  -----> Y
       f
 ```
+
 where `X'` and `Y'` are `κ`-presentable, there exists a morphism
 `ρ : Y' ⟶ X` such that `t ≫ ρ = l`.
 -/

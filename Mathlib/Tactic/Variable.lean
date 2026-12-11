@@ -89,11 +89,13 @@ Attribute to record aliases for the `variable?` command. Aliases are structures 
 fields, and additional typeclasses are recorded as _arguments_ to the structure.
 
 Example:
+
 ```
 @[variable_alias]
 structure VectorSpace (k V : Type*)
   [Field k] [AddCommGroup V] [Module k V]
 ```
+
 Then `variable? [VectorSpace k V]` ensures that these three typeclasses are present in
 the current scope. Notice that it's looking at the arguments to the `VectorSpace` type
 constructor. You should not have any fields in `variable_alias` structures.

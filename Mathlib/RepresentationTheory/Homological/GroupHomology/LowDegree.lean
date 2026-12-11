@@ -215,6 +215,7 @@ variable (A)
 Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₁₀` gives a simpler expression for the 0th differential: that is, the following
 square commutes:
+
 ```
   C₁(G, A) --d 1 0--> C₀(G, A)
     |                   |
@@ -242,6 +243,7 @@ theorem eq_d₁₀_comp_inv :
 Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₂₁` gives a simpler expression for the 1st differential: that is, the following
 square commutes:
+
 ```
   C₂(G, A) --d 2 1--> C₁(G, A)
     |                    |
@@ -269,6 +271,7 @@ theorem eq_d₂₁_comp_inv :
 Let `C(G, A)` denote the complex of inhomogeneous chains of `A : Rep k G`. This lemma
 says `d₃₂` gives a simpler expression for the 2nd differential: that is, the following
 square commutes:
+
 ```
    C₃(G, A) --d 3 2--> C₂(G, A)
     |                    |

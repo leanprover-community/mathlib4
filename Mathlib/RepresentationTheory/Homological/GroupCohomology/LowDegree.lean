@@ -145,6 +145,7 @@ def d₂₃ : ModuleCat.of k (G × G → A) ⟶ ModuleCat.of k (G × G × G → 
 Let `C(G, A)` denote the complex of inhomogeneous cochains of `A : Rep k G`. This lemma
 says `d₀₁` gives a simpler expression for the 0th differential: that is, the following
 square commutes:
+
 ```
   C⁰(G, A) --d 0 1--> C¹(G, A)
   |                     |
@@ -183,6 +184,7 @@ theorem eq_d₀₁_comp_inv :
 Let `C(G, A)` denote the complex of inhomogeneous cochains of `A : Rep k G`. This lemma
 says `d₁₂` gives a simpler expression for the 1st differential: that is, the following
 square commutes:
+
 ```
   C¹(G, A) ---d 1 2---> C²(G, A)
     |                      |
@@ -215,6 +217,7 @@ theorem eq_d₁₂_comp_inv :
 Let `C(G, A)` denote the complex of inhomogeneous cochains of `A : Rep k G`. This lemma
 says `d₂₃` gives a simpler expression for the 2nd differential: that is, the following
 square commutes:
+
 ```
       C²(G, A) ----d 2 3----> C³(G, A)
         |                         |

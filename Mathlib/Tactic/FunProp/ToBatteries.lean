@@ -106,6 +106,7 @@ def mkUncurryFun (n : Nat) (f : Expr) : MetaM Expr := do
 Eta expand `f` in only one variable and reduce in others.
 
 Examples:
+
 ```
   f                ==> fun x => f x
   fun x y => f x y ==> fun x => f x
@@ -135,6 +136,7 @@ Apply the given arguments to `f`, beta-reducing if `f` is a lambda expression. T
 does beta-reduction through let bindings without inlining them.
 
 Example
+
 ```
 beta' (fun x => let y := x * x; fun z => x + y + z) #[a,b]
 ==>
@@ -149,6 +151,7 @@ Beta reduces head of an expression, `(fun x => e) a` ==> `e[x/a]`. This version 
 arguments through let bindings without inlining them.
 
 Example
+
 ```
 headBeta' ((fun x => let y := x * x; fun z => x + y + z) a b)
 ==>

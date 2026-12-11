@@ -161,6 +161,7 @@ that returns the greatest lower bound of a set. Usually this constructor provide
 poor definitional equalities.  If other fields are known explicitly, they should be
 provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
 instance as
+
 ```
 instance : CompleteLattice my_T where
   inf := better_inf
@@ -210,6 +211,7 @@ that returns the least upper bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
 provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
 instance as
+
 ```
 instance : CompleteLattice my_T where
   inf := better_inf

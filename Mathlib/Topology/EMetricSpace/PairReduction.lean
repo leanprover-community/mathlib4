@@ -93,13 +93,17 @@ To prove (1) we have that
 Finally we prove (3). Let `s, t ∈ J` such that `d(s, t) ≤ c`. Let `i` be the largest integer
 such that both `s, t ∈ Vᵢ`. WLOG suppose `s ∉ Vᵢ₊₁` so that in particular `s ∈ Bᵢ` which means
 by definition that `d(tᵢ, s) ≤ (rᵢ - 1)c`. Then we also have
+
 ```
 d(tᵢ, t) ≤ d(tᵢ, s) + d(s, t) ≤ (rᵢ - 1)c + c = rᵢc
 ```
+
 hence `(tᵢ, s), (tᵢ, t) ∈ K`. Furthermore
+
 ```
 d(f(s), f(t)) ≤ d(f(tᵢ), f(s)) + d(f(tᵢ), f(t))
 ```
+
 taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
@@ -482,6 +486,7 @@ open PairReduction in
 **Pair Reduction**: Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of
 `T` such that `|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a
 set `K ⊆ J²` such that for any function `f : T → E`:
+
 1. `|K| ≤ a|J|`
 2. `∀ (s, t) ∈ K, d(s, t) ≤ cn`
 3. `sup_{s, t ∈ J : d(s, t) ≤ c} d(f(s), f(t)) ≤ 2 sup_{(s, t) ∈ K} d(f(s), f(t))`

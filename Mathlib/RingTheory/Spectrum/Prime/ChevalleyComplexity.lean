@@ -173,6 +173,7 @@ universe u
 /--
 The structure of the induction in the proof of Chevalley's theorem:
 Consider a property on a vector `e` of polynomials. Suppose that it holds for the following cases:
+
 1. The vector contains zeroes only.
 2. The vector contains a single monic polynomial (and zero otherwise).
 3. Suppose `eᵢ` has the lowest degree among all monic polynomials and `eⱼ` is some other polynomial.

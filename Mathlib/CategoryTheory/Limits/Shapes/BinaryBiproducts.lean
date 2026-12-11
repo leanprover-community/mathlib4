@@ -1098,6 +1098,7 @@ If
 (f 0)
 (0 g)
 ```
+
 is invertible, then `f` is invertible.
 -/
 theorem isIso_left_of_isIso_biprod_map {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z)
@@ -1120,6 +1121,7 @@ If
 (f 0)
 (0 g)
 ```
+
 is invertible, then `g` is invertible.
 -/
 theorem isIso_right_of_isIso_biprod_map {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z)

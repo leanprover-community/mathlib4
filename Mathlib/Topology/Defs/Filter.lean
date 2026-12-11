@@ -24,15 +24,12 @@ as well as other definitions that rely on `Filter`s.
 * `nhds x`: the filter of neighborhoods of a point in a topological space,
   denoted by `𝓝 x` in the `Topology` scope.
   A set is called a neighborhood of `x`, if it includes an open set around `x`.
-
 * `nhdsWithin x s`: the filter of neighborhoods of a point within a set,
   defined as `𝓝 x ⊓ 𝓟 s` and denoted by `𝓝[s] x`.
   We also introduce notation for some special sets `s`, see below.
-
 * `nhdsSet s`: the filter of neighborhoods of a set in a topological space,
   denoted by `𝓝ˢ s` in the `Topology` scope.
   A set `t` is called a neighborhood of `s`, if it includes an open set that includes `s`.
-
 * `nhdsSetWithin s t`: the filter of neighborhoods of a set `s` within another set `t`,
   defined as `𝓝ˢ s ⊓ 𝓟 t` and denoted by `𝓝ˢ[t] s` in the `Topology` scope.
 * `nhdsKer s`: The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods.
@@ -57,11 +54,9 @@ as well as other definitions that rely on `Filter`s.
   otherwise it is `Classical.choice _`.
 
   In a Hausdorff topological space, the limit is unique if it exists.
-
 * `Ultrafilter.lim f`: a limit of an ultrafilter `f`,
   defined as the limit of `(f : Filter X)`
   with a proof of `Nonempty X` deduced from existence of an ultrafilter on `X`.
-
 * `limUnder f g`: a limit of a filter `f` along a function `g`, defined as `lim (Filter.map g f)`.
 
 ### Cluster points and accumulation points

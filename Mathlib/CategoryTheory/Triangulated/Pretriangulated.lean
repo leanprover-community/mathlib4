@@ -52,6 +52,7 @@ relative to that shift is called pretriangulated if the following hold:
 * For any morphism `f : X ⟶ Y` there exists a distinguished triangle of the form `(X,Y,Z,f,g,h)`.
 * The triangle `(X,Y,Z,f,g,h)` is distinguished if and only if `(Y,Z,X⟦1⟧,g,h,-f⟦1⟧)` is.
 * Given a diagram:
+
   ```
         f       g       h
     X  ───> Y  ───> Z  ───> X⟦1⟧

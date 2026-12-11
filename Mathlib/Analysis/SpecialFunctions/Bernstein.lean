@@ -17,9 +17,11 @@ import Mathlib.Analysis.Normed.Order.Lattice
 # Bernstein approximations and Weierstrass' theorem
 
 We prove that the Bernstein approximations
+
 ```
 ∑ k : Fin (n+1), (n.choose k * x^k * (1-x)^(n-k)) • f (k/n : ℝ)
 ```
+
 for a continuous function `f : C([0,1], E)` taking values in a locally convex vector space
 converge uniformly to `f` as `n` tends to infinity.
 This statement directly applies to the cases when the codomain is a (semi)normed space
@@ -176,6 +178,7 @@ The Bernstein approximations
 ```
 ∑ k : Fin (n+1), f (k/n : ℝ) * n.choose k * x^k * (1-x)^(n-k)
 ```
+
 for a continuous function `f : C([0,1], ℝ)` converge uniformly to `f` as `n` tends to infinity.
 
 This is the proof given in [Richard Beals' _Analysis, an introduction_][beals2004], §7D,

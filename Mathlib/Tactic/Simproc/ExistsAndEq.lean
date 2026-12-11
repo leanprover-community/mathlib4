@@ -315,6 +315,7 @@ Generates a proof of `(∃ a, p a) → P'`. We assume that `fvars = [f₁, ..., 
 variables and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:
+
 ```
 example (f : β → α) {P Q : β → Prop} :
     (∃ x b, P b ∧ (∃ c, f c = x ∧ Q c) ∧ Q b) → ∃ b c, P b ∧ (f c = f c ∧ Q c) ∧ Q b := by
@@ -368,6 +369,7 @@ Generates a proof of `P' → ∃ a, p a`. We assume that `fvars = [f₁, ..., f�
 and `P' = ∃ f₁ ... fₙ, newBody`, and `path` leads to `a = a'` in `∃ a, p a`.
 
 The proof follows the following structure:
+
 ```
 example (f : β → α) {P Q : β → Prop} :
     (∃ b c, P b ∧ (f c = f c ∧ Q c) ∧ Q b) → ∃ x b, P b ∧ (∃ c, f c = x ∧ Q c) ∧ Q b := by

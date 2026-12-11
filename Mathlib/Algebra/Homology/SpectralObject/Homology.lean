@@ -131,6 +131,7 @@ lemma map_fourδ₁Toδ₀_EMap_fourδ₄Toδ₃
 /--
 The homology data of the short complex
 `E^{n-1}(f₅, f₆, f₇) ⟶ E^{n}(f₃, f₄, f₅) ⟶ E^{n+1}(f₁, f₂, f₃)` for which
+
 * the cycles are `E^n(f₂ ≫ f₃, f₄, f₅)`;
 * the opcycles are `E^n(f₃, f₄, f₅ ≫ f₆)`;
 * the homology is `E^n(f₂ ≫ f₃, f₄, f₅ ≫ f₆)`.

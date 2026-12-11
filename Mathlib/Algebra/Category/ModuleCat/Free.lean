@@ -65,6 +65,7 @@ In the commutative diagram
          v|     u|     w|
           ι  → ι ⊕ ι' ← ι'
 ```
+
 where the top row is an exact sequence of modules and the maps on the bottom are `Sum.inl` and
 `Sum.inr`. If `u` is injective and `v` and `w` are linearly independent, then `u` is linearly
 independent.
@@ -104,6 +105,7 @@ In the commutative diagram
 v|     u|     w|
  ι  → ι ⊕ ι' ← ι'
 ```
+
 where the top row is an exact sequence of modules and the maps on the bottom are `Sum.inl` and
 `Sum.inr`. If `v` spans `X₁` and `w` spans `X₃`, then `u` spans `X₂`.
 -/

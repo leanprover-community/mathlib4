@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
 Let `C` be an abelian category. Consider a commutative diagram
 in the category `CochainComplex C ℤ`.
+
 ```
    t
  A ⟶ X
@@ -137,6 +138,7 @@ i|   |p
  B ⟶ Y
    b
 ```
+
 Assume that there exists a degreewise lifting `B.X n ⟶ X.X n` for any `n : ℤ`,
 that `Q` is a cokernel of `i`, and `K` is a kernel of `p`.
 If the cocycle `cocycle₁ sq hsq hQ hK : Cocycle Q K 1` is a coboundary,

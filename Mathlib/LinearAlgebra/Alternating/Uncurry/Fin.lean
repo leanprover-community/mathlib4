@@ -96,6 +96,7 @@ and is alternating in the other `n` arguments,
 build an alternating form in `n + 1` arguments.
 
 The function is given by
+
 ```
 alternatizeUncurryFin f v = ∑ i : Fin (n + 1), (-1) ^ (i : ℕ) • f (v i) (removeNth i v)
 ```

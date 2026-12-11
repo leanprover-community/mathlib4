@@ -40,6 +40,7 @@ There are three attributes being defined here
   [this is not correctly implemented in Lean 4 yet]
 
 ### Possible Future Improvements
+
 * If multiple declarations are generated from a `simps` without explicit projection names, then
   only the first one is shown when mousing over `simps`.
 
@@ -570,11 +571,13 @@ list of natural numbers, that are the projection numbers of the applied projecti
 Note that this function is similar to elaborating dot notation, but it can do a little more.
 
 Example: if we do
+
 ```
 structure gradedFun (A : ℕ → Type*) where
   toFun := ∀ i j, A i →+ A j →+ A (i + j)
 initialize_simps_projections (toFun_toFun_toFun → myMul)
 ```
+
 we will be able to generate the "projection"
   `fun {A} (f : gradedFun A) (x : A i) (y : A j) ↦ ↑(↑(f.toFun i j) x) y`,
 which projection notation cannot do.
@@ -946,10 +949,12 @@ partial def _root_.Lean.Expr.instantiateLambdasOrApps (es : Array Expr) (e : Exp
 /--
 Get the projections of a structure used by `@[simps]` applied to the appropriate arguments.
 Returns a list of tuples
+
 ```
 (corresponding right-hand-side, given projection name, projection Expression,
   future projection numbers, used by default, is prefix)
 ```
+
 (where all fields except the first are packed in a `ProjectionData` structure)
 one for each projection. The given projection name is the name for the projection used by the user
 used to generate (and parse) projection names. For example, in the structure

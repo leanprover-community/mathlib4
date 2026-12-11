@@ -695,9 +695,11 @@ def traceCrossRefs (db : Database) (verbose : Bool := false) :
 `#stacks_tags` retrieves all declarations that have the `stacks` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#stacks_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -708,9 +710,11 @@ elab (name := stacksTags) "#stacks_tags" tk:("!")? : command =>
 The `#kerodon_tags` command retrieves all declarations that have the `kerodon` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#kerodon_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -721,9 +725,11 @@ elab (name := kerodonTags) "#kerodon_tags" tk:("!")? : command =>
 The `#wikidata_tags` command retrieves all declarations that have the `wikidata` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#wikidata_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -734,9 +740,11 @@ elab (name := wikidataTags) "#wikidata_tags" tk:("!")? : command =>
 The `#lmfdb_tags` command retrieves all declarations that have the `lmfdb` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#lmfdb_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -748,9 +756,11 @@ The `#pibase_tags topic` command retrieves all declarations that have the `pibas
 with the given topic.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#pibase_tags! topic` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -762,9 +772,11 @@ elab (name := pibaseTags) "#pibase_tags" tk:("!")? ppSpace topic:pibaseTopic : c
 The `#dlmf_tags` command retrieves all declarations that have the `dlmf` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#dlmf_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -775,9 +787,11 @@ elab (name := dlmfTags) "#dlmf_tags" tk:("!")? : command =>
 The `#oeis_tags` command retrieves all declarations that have the `oeis` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#oeis_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/

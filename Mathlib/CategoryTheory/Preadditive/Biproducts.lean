@@ -715,6 +715,7 @@ The unipotent upper triangular matrix
 (1 r)
 (0 1)
 ```
+
 as an isomorphism.
 -/
 @[simps]
@@ -728,6 +729,7 @@ The unipotent lower triangular matrix
 (1 0)
 (r 1)
 ```
+
 as an isomorphism.
 -/
 @[simps]

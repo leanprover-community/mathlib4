@@ -60,6 +60,7 @@ attribute [instance] IsCocartesian.toIsHomLift
 /--
 A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is strongly co-Cartesian if for
 all morphisms `φ' : a ⟶ b'` and all diagrams of the form
+
 ```
 a --φ--> b        b'
 |        |        |
@@ -196,6 +197,7 @@ a --φ--> b        b'
 v        v        v
 R --f--> S --g--> S'
 ```
+
 such that `φ` is strongly co-Cartesian, and a morphism `φ' : a ⟶ b'`. Then `map` is the map
 `b ⟶ b'` lying over `g` obtained from the universal property of `φ`.
 -/
@@ -217,6 +219,7 @@ a --φ--> b        b'
 v        v        v
 R --f--> S --g--> S'
 ```
+
 such that `φ` is strongly co-Cartesian, and morphisms `φ' : a ⟶ b'`, `ψ : b ⟶ b'` such that
 `g ≫ ψ = φ'`. Then `ψ` is the map induced by the universal property.
 -/
@@ -233,6 +236,7 @@ a --φ--> b        b'
 v        v        v
 R --f--> S --g--> S'
 ```
+
 such that `φ` is strongly co-Cartesian, and morphisms `ψ ψ' : b ⟶ b'` such that
 `g ≫ ψ = φ' = g ≫ ψ'`. Then we have that `ψ = ψ'`.
 -/
@@ -249,13 +253,16 @@ lemma map_self : map p f φ (comp_id f).symm φ = 𝟙 b := by
 /--
 When its possible to compare the two, the composition of two `IsStronglyCocartesian.map` will
 also be given by a `IsStronglyCocartesian.map`. In other words, given diagrams
+
 ```
 a --φ--> b        b'         b''
 |        |        |          |
 v        v        v          v
 R --f--> S --g--> S' --g'--> S'
 ```
+
 and
+
 ```
 a --φ'--> b'
 |         |
@@ -263,13 +270,16 @@ v         v
 R --f'--> S'
 
 ```
+
 and
+
 ```
 a --φ''--> b''
 |          |
 v          v
 R --f''--> S''
 ```
+
 such that `φ` and `φ'` are strongly co-Cartesian morphisms, and such that `f' = f ≫ g` and
 `f'' = f' ≫ g'`. Then composing the induced map from `b ⟶ b'` with the induced map from
 `b' ⟶ b''` gives the induced map from `b ⟶ b''`.

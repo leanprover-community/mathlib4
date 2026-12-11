@@ -14,6 +14,7 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 Let `F : C ⥤ D` be a functor and `X : C`. One may consider the
 commutative square of categories where vertical functors are `Over.forget`:
+
 ```
     Over.post F
 Over X ⥤ Over (F.obj X)

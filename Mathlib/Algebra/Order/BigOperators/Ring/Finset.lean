@@ -229,9 +229,11 @@ The `positivity` extension which proves that `∏ i ∈ s, f i` is nonnegative i
 positive if each `f i` is.
 
 TODO: The following example does not work
+
 ```
 example (s : Finset ℕ) (f : ℕ → ℤ) (hf : ∀ n, 0 ≤ f n) : 0 ≤ s.prod f := by positivity
 ```
+
 because `compareHyp` can't look for assumptions behind binders.
 -/
 @[positivity Finset.prod _ _]

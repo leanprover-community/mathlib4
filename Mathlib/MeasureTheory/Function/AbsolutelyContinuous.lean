@@ -74,6 +74,7 @@ namespace AbsolutelyContinuousOnInterval
 The filter on the collection of all the finite sequences of `uIoc` intervals induced by the
 function that maps the finite sequence of the intervals to the total length of the intervals.
 Details:
+
 1. Technically the filter is on `ℕ × (ℕ → X × X)`. A finite sequence `uIoc (a i) (b i)`, `i < n`
    is represented by any `E : ℕ × (ℕ → X × X)` which satisfies `E.1 = n` and `E.2 i = (a i, b i)`
    for `i < n`. Its total length is `∑ i ∈ Finset.range n, dist (a i) (b i)`.

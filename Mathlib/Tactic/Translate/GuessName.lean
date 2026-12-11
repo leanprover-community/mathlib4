@@ -158,13 +158,17 @@ def fixAbbreviationAux (g : GuessNameData) : List String → List String → Str
 Replace substrings according to `abbreviationDict`, matching the case of the first letter.
 
 Example:
+
 ```
 #eval applyNameDict ["Mul", "Support"]
 ```
+
 gives the preliminary translation `["Add", "Support"]`. Subsequently
+
 ```
 #eval fixAbbreviation ["Add", "Support"]
 ```
+
 "fixes" this translation and returns `Support`.
 -/
 def fixAbbreviation (g : GuessNameData) (l : List String) : String :=

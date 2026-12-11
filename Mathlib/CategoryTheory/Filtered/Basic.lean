@@ -14,6 +14,7 @@ import Mathlib.Data.Fin.VecNotation
 
 A category is filtered if every finite diagram admits a cocone.
 We give a simple characterisation of this condition as
+
 1. for every pair of objects there exists another object "to the right",
 2. for every pair of parallel morphisms there exists a morphism to the right so the compositions
    are equal, and

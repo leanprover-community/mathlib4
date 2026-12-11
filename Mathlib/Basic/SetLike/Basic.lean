@@ -93,12 +93,15 @@ This has the effect of giving terms of `A` elements of type `B` (through a `Memb
 instance) and a compatible coercion to `Type*` as a subtype.
 
 Note: if `SetLike.coe` is a projection, implementers should create a simp lemma such as
+
 ```
 @[simp] lemma mem_carrier {p : MySubobject X} : x ∈ p.carrier ↔ x ∈ (p : Set X) := Iff.rfl
 ```
+
 to normalize terms.
 
 If you declare an unbundled subclass of `SetLike`, for example:
+
 ```
 class MulMemClass (S : Type*) (M : Type*) [Mul M] [SetLike S M] where
   ...

@@ -535,6 +535,7 @@ A tensor product analogue of `mul_right_comm`.
 
 Suppose we have a diagram of algebras `R → B ← S`,
 and a `B`-module `M`, `S`-module `P`, `R`-module `Q`, then
+
 ```
 (M ⊗ˢ P)      ⎛ M ⎞ ⊗ˢ P
  ⊗ᴿ       ≅ᴮ  ⎜ ⊗ᴿ⎟
@@ -585,6 +586,7 @@ Heterobasic version of `tensorTensorTensorComm`.
 
 Suppose we have towers of algebras `R → S → B` and `R → A → B`, and
 a `B`-module `M`, `S`-module `N`, `A`-module `P`, `R`-module `Q`, then
+
 ```
 (M ⊗ˢ N)      ⎛ M ⎞ ⊗ˢ ⎛ N ⎞
  ⊗ᴬ       ≅ᴮ  ⎜ ⊗ᴬ⎟    ⎜ ⊗ᴿ⎟

@@ -23,6 +23,7 @@ pullbacks.
 
 * `pullback f g`: Given a `HasPullback f g` instance, this function returns the choice of a limit
   object corresponding to the pullback of `f` and `g`. It fits into the following diagram:
+
   ```
     pullback f g ---pullback.fst f g---> X
         |                                |
@@ -39,6 +40,7 @@ pullbacks.
   abbreviation for `HasColimitsOfShape WalkingSpan C`
 * `pushout f g`: Given a `HasPushout f g` instance, this function returns the choice of a colimit
   object corresponding to the pushout of `f` and `g`. It fits into the following diagram:
+
   ```
       X --------------f--------------> Y
       |                                |

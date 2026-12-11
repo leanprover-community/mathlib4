@@ -17,6 +17,7 @@ discrete (hence finite) quotients.
 ## Definitions
 
 There are a handful of definitions in this file, given `X : Profinite`:
+
 1. `X.fintypeDiagram` is the functor `DiscreteQuotient X ⥤ FintypeCat` whose limit
   is isomorphic to `X` (the limit taking place in `Profinite` via `FintypeCat.toProfinite`, see 2).
 2. `X.diagram` is an abbreviation for `X.fintypeDiagram ⋙ FintypeCat.toProfinite`.

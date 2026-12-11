@@ -19,6 +19,7 @@ We then prove the _approximate parallelogram law_ for (affine) points on ellipti
 ```
   |h(P+Q) + h(P-Q) - 2*(h(P) + h(Q))| ≤ C
 ```
+
 where `h` is the naïve height, `P` and `Q` are affine points on a `WeierstrassCurve` and `C`
 is some real constant depending only on the Weierstrass model.
 -/

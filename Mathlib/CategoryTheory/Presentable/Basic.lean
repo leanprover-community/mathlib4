@@ -397,6 +397,7 @@ lemma IsCardinalPresentable.exists_eq_of_isColimit'_of_hasCardinalLT
 /--
 In a category `C`, given a diagram `F : J ⥤ C` where `J` is κ-filtered
 and a commutative square
+
 ```
  X₀ ------> X₁
  |          |

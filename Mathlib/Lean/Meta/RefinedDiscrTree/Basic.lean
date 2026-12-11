@@ -304,6 +304,7 @@ Format a `RefinedDiscrTree` as a flowchart.
   or "pending entries", for nodes that have not been evaluated/expanded.
 
 For example:
+
 ```
 Discrimination tree flowchart:
 ⟨HMul.hMul, 6⟩ =>

@@ -258,9 +258,11 @@ The presheaf (of commutative rings), consisting of functions on an open set `U â
 values in some topological commutative ring `T`.
 
 For example, we could construct the presheaf of continuous complex-valued functions of `X` as
+
 ```
 presheafToTopCommRing X (TopCommRingCat.of â„‚)
 ```
+
 (this requires `import Topology.Instances.Complex`).
 -/
 def presheafToTopCommRing (T : TopCommRingCat.{v}) : X.Presheaf CommRingCat.{v} :=

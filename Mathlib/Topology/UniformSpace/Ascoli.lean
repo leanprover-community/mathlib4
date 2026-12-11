@@ -492,6 +492,7 @@ A version of the **Arzela-Ascoli theorem**.
 
 Let `X, ι` be topological spaces, `𝔖` a covering of `X` by compact subsets, `α` a T2 uniform space,
 `F : ι → (X → α)`, and `s` a subset of `ι`. Assume that:
+
 * `F`, viewed as a function `ι → (X →ᵤ[𝔖] α)`, is a closed embedding (in other words, `ι`
   identifies to a closed subset of `X →ᵤ[𝔖] α` through `F`)
 * `F '' s` is equicontinuous on each `K ∈ 𝔖`

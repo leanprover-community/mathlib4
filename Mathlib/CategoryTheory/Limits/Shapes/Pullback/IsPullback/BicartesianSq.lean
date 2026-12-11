@@ -14,6 +14,7 @@ import Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects
 # Bi-Cartesian squares
 
 `BicartesianSq f g h i` is the proposition that
+
 ```
   W ---f---> X
   |          |
@@ -311,6 +312,7 @@ end
    v            v
    Y -----0---> 0
 ```
+
 is a bi-Cartesian square.
 -/
 theorem of_is_biproduct₁ {b : BinaryBicone X Y} (h : b.IsBilimit) :
@@ -325,6 +327,7 @@ theorem of_is_biproduct₁ {b : BinaryBicone X Y} (h : b.IsBilimit) :
    v            v
    Y --inr--> X ⊞ Y
 ```
+
 is a bi-Cartesian square.
 -/
 theorem of_is_biproduct₂ {b : BinaryBicone X Y} (h : b.IsBilimit) :

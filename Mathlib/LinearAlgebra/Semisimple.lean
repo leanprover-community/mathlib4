@@ -16,6 +16,7 @@ import Mathlib.RingTheory.Artinian.Instances
 
 Given an `R`-module `M` together with an `R`-linear endomorphism `f : M → M`, the following two
 conditions are equivalent:
+
 1. Every `f`-invariant submodule of `M` has an `f`-invariant complement.
 2. `M` is a semisimple `R[X]`-module, where the action of the polynomial ring is induced by `f`.
 

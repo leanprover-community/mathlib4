@@ -18,11 +18,13 @@ hence, we lint against it.
 
 _Example_: before this was discovered, `Mathlib/Topology/Category/TopCat/Basic.lean`
 contained the following code:
+
 ```
 attribute [instance] HasForget.instFunLike in
 instance (X Y : TopCat.{u}) : CoeFun (X ⟶ Y) fun _ => X → Y where
   coe f := f
 ```
+
 Despite the `in`, this makes `HasForget.instFunLike` a global instance.
 
 This seems to apply to all attributes. For example:
@@ -43,6 +45,7 @@ attribute [ext] who in
 -- the `ext` attribute persists
 example {x y : Nat} : x = y := by ext
 ```
+
 Therefore, we lint against this pattern on all instances.
 
 For _removing_ attributes, the `in` works as expected.

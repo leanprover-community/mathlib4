@@ -60,6 +60,7 @@ Uniqueness of the conditional expectation
 
 For a measure `μ` defined on a measurable space structure `m₀`, another measurable space structure
 `m` with `hm : m ≤ m₀` (a sub-σ-algebra) and a function `f`, we define the notation
+
 * `μ[f | m] = condExp m μ f`.
 
 ## TODO

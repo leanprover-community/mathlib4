@@ -139,11 +139,13 @@ def getLambdaTheorems (funPropName : Name) (type : LambdaTheoremType) :
 Function theorems are stated in uncurried or compositional form.
 
 uncurried
+
 ```
 theorem Continuous_add : Continuous (fun x ↦ x.1 + x.2)
 ```
 
 compositional
+
 ```
 theorem Continuous_add (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ (f x) + (g x))
 ```

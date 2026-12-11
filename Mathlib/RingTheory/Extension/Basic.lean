@@ -200,6 +200,7 @@ R --→ P -→ S
 ↓          ↓
 R' -→ P' → S
 ```
+
 A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 -/
 @[ext]

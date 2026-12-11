@@ -282,6 +282,7 @@ def getStained! (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std
 `Stained.toFMVarId mv lctx st` takes a metavariable `mv`, a local context `lctx` and
 a `Stained` `st` and returns the array of pairs `(FVarId, mv)`s that `lctx` assigns to `st`
 (the second component is always `mv`):
+
 * if `st` "is" a `Name`, returns the singleton of the `FVarId` with the name carried by `st`;
 * if `st` is `.goal`, returns the singleton `#[default]`;
 * if `st` is `.wildcard`, returns the array of all the `FVarId`s in `lctx` with also `default`

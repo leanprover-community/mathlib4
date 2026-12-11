@@ -26,11 +26,12 @@ This file provides API for interacting with cones (resp. cocones) in the case of
     v               v
     X -----f------> Z
   ```
+
   The type `PullbackCone f g` is implemented as an abbreviation for `Cone (cospan f g)`, so general
   results about cones are also available for `PullbackCone f g`.
-
 * `PushoutCone f g`: Given morphisms `f : X ⟶ Y` and `g : X ⟶ Z`, a term `t : PushoutCone f g`
   provides the data of a cocone pictured as follows
+
   ```
     X -----f------> Y
     |               |

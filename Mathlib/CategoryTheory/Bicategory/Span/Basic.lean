@@ -14,6 +14,7 @@ In this file, given a category `C` and two morphism properties
 `Wₗ` and `Wᵣ` in `C` that are stable under compositions, contain identities and
 such that for any morphism `b : x₃ ⟶ x₄` in Wₗ and any morphism `r : x₂ ⟶ x₃` in `Wᵣ`,
 there exists a pullback square
+
 ```
      t
   x₁ --> x₂
@@ -121,6 +122,7 @@ open Limits MorphismProperty in
 The composition of two spans: if the relevant pullback exists and if the
 morphism properties are stable under the relevant base change, it is given by the
 total span
+
 ```
      P
     /  \

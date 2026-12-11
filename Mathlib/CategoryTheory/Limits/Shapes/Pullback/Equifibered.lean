@@ -37,6 +37,7 @@ namespace NatTrans
 /--
 A natural transformation is equifibered if every commutative square of the following form is
 a pullback.
+
 ```
 F(X) → F(Y)
  ↓      ↓
@@ -77,6 +78,7 @@ theorem Equifibered.of_discrete {F G : Discrete ι ⥤ C} (α : F ⟶ G) : Equif
 /--
 A natural transformation is co-equifibered if every commutative square of the following form is
 a pushout.
+
 ```
 F(X) → F(Y)
  ↓      ↓

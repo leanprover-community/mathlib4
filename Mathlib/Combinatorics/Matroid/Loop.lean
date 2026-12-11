@@ -11,6 +11,7 @@ public import Mathlib.Combinatorics.Matroid.Circuit
 # Matroid loops and coloops
 
 ## Loops
+
 A 'loop' of a matroid `M` is an element `e` satisfying one of the following equivalent conditions:
 
 * `e ∈ M.closure ∅`;

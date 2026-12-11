@@ -39,11 +39,9 @@ variable.
 
   A subtle point is that the "near x₀" in the last condition has to be uniform in `a`. This is
   controlled by a fixed neighborhood `s` of `x₀`.
-
 * `hasFDerivAt_integral_of_dominated_of_fderiv_le`: this version assumes `fun x ↦ F x a` has
   derivative `F' x a` for `x` near `x₀` and `F' x` is bounded by an integrable function independent
   from `x` near `x₀`.
-
 * `hasFDerivAt_integral_of_continuousOn_fderiv`: this version assumes that `F : H → α → E` is
   continuously differentiable in the first argument near `x₀` in the sense that:
   * `F.uncurry : H × α → E` is continuous on `u ×ˢ k` for a neighbourhood `u` of `x₀`,
@@ -52,7 +50,6 @@ variable.
 
   Here `k : Set α` is the domain of integration and is required to be compact, regarding some
   sufficiently compatible topology on `α`.
-
 * `ContDiffOn.parametric_integral` : If `f.uncurry : H × H' → E` is `Cⁿ` on `u ×ˢ k` for an open
   set `u` and a compact set `k`, then given any subset `s₀` of `k` the parametric
   integral `fun x ↦ ∫ a in s₀, f x a ∂μ` is `Cⁿ` on `u` too.

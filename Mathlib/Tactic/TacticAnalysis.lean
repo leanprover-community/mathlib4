@@ -173,12 +173,14 @@ Parse an infotree to find all the sequences of tactics contained in the original
 
 We consider a sequence here to be a maximal interval of tactics joined by `;` or newlines.
 This function returns an array of sequences. For example, a proof of the form:
+
 ```
 by
   tac1
   · tac2; tac3
   · tac4; tac5
 ```
+
 would result in three sequences:
 
 * `#[tac1, (· tac2; tac3), (· tac4; tac5)]`

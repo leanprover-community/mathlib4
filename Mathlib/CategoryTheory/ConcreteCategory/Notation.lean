@@ -87,6 +87,7 @@ open OfNotation
 where the category `FooCat` is determined by the expected type.
 
 `↧X` elaborates to a literal application of `FooCat.of`.
+
 * `(↧R : CommRingCat)` is `CommRingCat.of R`,
 * `(↧M : ModuleCat R)` is `ModuleCat.of R M`,
 * `(↧A : CommAlgCat R)` is `CommAlgCat.of R A`.
@@ -110,9 +111,11 @@ elab_rules : term <= expectedType
 Delaborate `FooCat.of … X` to `↧X`.
 
 Tag `FooCat.of` with this to make it print using the `↧` notation:
+
 ```
 @[app_delab FooCat.of] meta def FooCat.delabOf := CategoryTheory.delabOf
 ```
+
 This falls back to `delabApp`, so that `FooCat.of X` doesn't get printed as `{ carrier := X, … }`
 by `delabStructureInstance` even if delaboration fails in case `FooCat.of` is the constructor of
 `structure FooCat`.

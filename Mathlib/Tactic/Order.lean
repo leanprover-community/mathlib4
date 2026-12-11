@@ -25,6 +25,7 @@ This module defines the `order` tactic, a decision procedure for the theories of
 ## Implementation notes
 
 Below, we describe the algorithm for each type of order. All algorithms begin with two steps:
+
 1. Negate the goal so that our goal now is to derive `False`.
 2. Collect the set of _facts_, i.e., atomic expressions in one of six forms: `x = y`, `x ≠ y`,
    `x ≤ y`, `¬(x ≤ y)`, `x < y`, and `¬(x < y)`. We then attempt to derive a contradiction from this
@@ -33,6 +34,7 @@ Below, we describe the algorithm for each type of order. All algorithms begin wi
 ### Preorder
 3. **Preprocessing**.
    We replace some facts as follows:
+
    * Replace `x < y` with two equivalent facts: `x ≤ y` and `¬(y ≤ x)`.
    * Replace `x = y` with `x ≤ y` and `y ≤ x`.
    * Remove `x ≠ y`.
@@ -50,6 +52,7 @@ Below, we describe the algorithm for each type of order. All algorithms begin wi
    derive the desired contradiction.
 
 #### Why is this a decision procedure?
+
 Technically, it is not, because it cannot prove `(x = y) → (y ≠ z) → (x ≠ z)`. Goals involving
 only `=` and `≠` can be handled by the `cc` tactic. Assume, then, that a set `T` of facts is
 contradictory, but there is no chain `x₁ = x₂ = ... = xₖ` in `T` along with the fact `x₁ ≠ xₖ`. Then
@@ -99,6 +102,7 @@ fact in `T'` is satisfied:
    is provable, contradicting `x ≠ y`.
 
 #### Why is this a decision procedure?
+
 Assume that a set `T` of facts is contradictory. We must show that the described algorithm can
 derive a contradiction. Let `T'` be the set of facts after preprocessing. By construction, `T'` is
 also contradictory (they are equisatisfiable). If, at step 6, no contradictory `≠`-facts were found,
@@ -127,6 +131,7 @@ Note that the algorithm for linear orders is simply the algorithm for partial or
 additional preprocessing step. It also skips the growing step because there is no `≮`-facts.
 
 #### Why is this a decision procedure?
+
 We need to slightly modify the proof for partial orders. In this case, `T` and `T'` are again
 equisatisfiable. Suppose the algorithm cannot find a contradiction, and construct the model of `T'`.
 The carrier of the model is once again the set of strongly connected components in the `≤`-graph,

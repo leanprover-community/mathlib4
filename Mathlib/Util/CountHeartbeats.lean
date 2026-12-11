@@ -15,10 +15,12 @@ public import Mathlib.Init
 Defines a command wrapper that prints the number of heartbeats used in the enclosed command.
 
 For example
+
 ```
 #count_heartbeats in
 theorem foo : 42 = 6 * 7 := rfl
 ```
+
 will produce an info message containing a number around 51.
 If this number is above the current `maxHeartbeats`, we also print a `Try this:` suggestion.
 -/

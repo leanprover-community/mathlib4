@@ -19,6 +19,7 @@ public import Mathlib.Tactic.GCongr.ForwardAttr
 The `gcongr` tactic applies "generalized congruence" rules, reducing a relational goal
 between an LHS and RHS matching the same pattern to relational subgoals between the differing
 inputs to the pattern.  For example,
+
 ```
 example {a b x c d : ℝ} (h1 : a + 1 ≤ b + 1) (h2 : c + 2 ≤ d + 2) :
     x ^ 2 * a + c ≤ x ^ 2 * b + d := by
