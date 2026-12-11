@@ -59,7 +59,7 @@ multiple of a single monomial. If `p` maps to zero, then `r (1, 1) = 0` because 
 
 ## References
 
-* [J.-P. Serre, *A Course in Arithmetic*][serre1973], VII.3.2.
+* [J.-P. Serre, _A Course in Arithmetic_][serre1973], VII.3.2.
 -/
 
 public noncomputable section

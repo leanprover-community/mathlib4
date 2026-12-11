@@ -32,7 +32,6 @@ obtained by adding a `step prec`.
 ## References
 
 * <http://numbers.computation.free.fr/Constants/Algorithms/splitting.html>
-
 -/
 
 public section

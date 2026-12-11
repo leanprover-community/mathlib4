@@ -16,18 +16,18 @@ This file defines concept lattices. A concept of a relation `r : α → β → P
 of `t`, and `t` is the set of all `b : β` that are related to all elements of `s`.
 
 Ordering the concepts of a relation `r` by inclusion on the first component gives rise to a
-*concept lattice*. Every concept lattice is complete and in fact every complete lattice arises as
+_concept lattice_. Every concept lattice is complete and in fact every complete lattice arises as
 the concept lattice of its `≤`.
 
 ## Implementation notes
 
-Concept lattices are usually defined from a *context*, that is the triple `(α, β, r)`, but the type
+Concept lattices are usually defined from a _context_, that is the triple `(α, β, r)`, but the type
 of `r` determines `α` and `β` already, so we do not define contexts as a separate object.
 
 ## References
 
-* [Davey, Priestley *Introduction to Lattices and Order*][davey_priestley]
-* [Birkhoff, Garrett *Lattice Theory*][birkhoff1940]
+* [Davey, Priestley _Introduction to Lattices and Order_][davey_priestley]
+* [Birkhoff, Garrett _Lattice Theory_][birkhoff1940]
 
 ## Tags
 
@@ -175,8 +175,8 @@ variable {r}
 /--
 A set is an extent when either of the following equivalent definitions holds:
 
-- The `lowerPolar` of its `upperPolar` is itself.
-- The set is the `lowerPolar` of some other set.
+* The `lowerPolar` of its `upperPolar` is itself.
+* The set is the `lowerPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsExtent.eq`.
 -/
@@ -215,8 +215,8 @@ theorem IsExtent.lowerPolar_upperPolar_subset {s' : Set α} (h : IsExtent r s) (
 /--
 A set is an intent when either of the following equivalent definitions holds:
 
-- The `upperPolar` of its `lowerPolar` is itself.
-- The set is the `upperPolar` of some other set.
+* The `upperPolar` of its `lowerPolar` is itself.
+* The set is the `upperPolar` of some other set.
 
 The latter is used as a definition, but one can rewrite using the former via `IsIntent.eq`.
 -/

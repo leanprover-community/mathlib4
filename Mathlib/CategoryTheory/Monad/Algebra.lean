@@ -20,7 +20,7 @@ cofree functors, respectively from and to the original category.
 
 ## References
 
-* [Riehl, *Category theory in context*, Section 5.2.4][riehl2017]
+* [Riehl, _Category theory in context_, Section 5.2.4][riehl2017]
 -/
 
 @[expose] public section
