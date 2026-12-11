@@ -471,7 +471,7 @@ theorem uintegral_indicator_const (s : Set α) (c : ℝ≥0∞) :
 lemma setUIntegral_eq_of_support_subset {s : Set α} {f : α → ℝ≥0∞} (hsf : f.support ⊆ s) :
     ∫⁺ x in s, f x ∂μ = ∫⁺ x, f x ∂μ := by
   refine le_antisymm (setUIntegral_le_uintegral s f) ?_
-  simpa only [Set.indicator_eq_self.mpr hsf] using uintegral_indicator_le f s
+  simpa [Set.indicator_eq_self.mpr hsf] using uintegral_indicator_le f s
 
 theorem setUIntegral_eq_const {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (r : ℝ≥0∞) :
     ∫⁺ x in {x | f x = r}, f x ∂μ = r * μ {x | f x = r} := by
@@ -617,7 +617,7 @@ theorem setUIntegral_lt_top_of_le_nnreal₀ {s : Set α} (hs : μ s ≠ ∞) {f 
   exact setUIntegral_lt_top_of_ae_le_nnreal hs
     ⟨M, (ae_restrict_iff'₀ hsm).2 (Filter.Eventually.of_forall hM)⟩
 
-theorem setUIntegral_lt_top_of_le_nnreal' {s : Set α} (hs : μ s ≠ ∞)
+theorem setUIntegral_lt_top_of_le_nnreal {s : Set α} (hs : μ s ≠ ∞)
     {f : α → ℝ≥0∞} (hbdd : ∃ y : ℝ≥0, ∀ x ∈ s, f x ≤ y)
     (hf : AEMeasurable f (μ.restrict s)) : ∫⁺ x in s, f x ∂μ < ∞ := by
   rw [uintegral_eq_lintegral_ae hf]
@@ -631,7 +631,7 @@ theorem setUIntegral_lt_top_of_bddAbove₀ {s : Set α} (hs : μ s ≠ ∞) {f :
 theorem setUIntegral_lt_top_of_bddAbove {s : Set α} (hs : μ s ≠ ∞)
     {f : α → ℝ≥0} (hbdd : BddAbove (f '' s)) (hf : AEMeasurable f (μ.restrict s)) :
     ∫⁺ x in s, f x ∂μ < ∞ := by
-  refine setUIntegral_lt_top_of_le_nnreal' hs ?_ hf.coe_nnreal_ennreal
+  refine setUIntegral_lt_top_of_le_nnreal hs ?_ hf.coe_nnreal_ennreal
   exact hbdd.imp fun _ hM x hx ↦ ENNReal.coe_le_coe.mpr (hM (Set.mem_image_of_mem f hx))
 
 theorem setUIntegral_lt_top_of_isCompact₀ [TopologicalSpace α] {s : Set α}
