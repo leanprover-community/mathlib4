@@ -265,21 +265,25 @@ lemma eq_on_nat_iff_eq_on_int {f g : AbsoluteValue R S} :
 
 end OrderedCommRing
 
-section LinearOrderedSemiring
+section PosMulReflectLE
 
-variable [Ring R] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+variable [Semiring S] [PartialOrder S] [PosMulReflectLE S]
 
-instance : RingNormClass (AbsoluteValue R S) R S where
+instance [Ring R] [AddLeftMono S] : RingNormClass (AbsoluteValue R S) R S where
   map_zero v := v.map_zero
-  map_neg_eq_map v r := by
-    simp only [← sq_eq_sq₀ (v.nonneg (-r)) (v.nonneg r), sq, ← map_mul, neg_mul_neg]
+  map_neg_eq_map v a := by
+    by_cases ha : a = 0
+    · simp [ha]
+    rw [← mul_left_cancel_iff_of_pos (add_pos_of_pos_of_nonneg (v.pos ha) (v.nonneg (-a)))]
+    simp_rw [add_mul, ← map_mul, mul_neg, neg_mul, neg_neg, add_comm]
   map_mul_le_mul v a b := (v.map_mul a b).le
-  eq_zero_of_map_eq_zero f := f.eq_zero.mp
+  eq_zero_of_map_eq_zero v := v.eq_zero.mp
 
-instance [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
-  map_one v :=v.map_one_of_isLeftRegular (strictMono_mul_left_of_pos (v.pos one_ne_zero)).injective
+instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+  map_one v :=
+    v.map_one_of_isLeftRegular (fun _ _ ↦ (mul_left_cancel_iff_of_pos (v.pos one_ne_zero)).mp)
 
-end LinearOrderedSemiring
+end PosMulReflectLE
 
 section LinearOrderedRing
 
