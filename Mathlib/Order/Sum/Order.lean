@@ -5,6 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Order.Heyting.Basic
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Lex
@@ -30,6 +31,8 @@ type synonym.
 -/
 
 @[expose] public section
+
+universe u
 
 variable {α β γ : Type*}
 
@@ -729,6 +732,22 @@ theorem sumLexDualAntidistrib_symm_inr :
     (sumLexDualAntidistrib α β).symm (inr (toDual a)) = toDual (inl a) :=
   rfl
 
+/-- `Equiv.sumEmpty` as an `OrderIso`. -/
+def sumEmpty [IsEmpty β] : α ⊕ β ≃o α :=
+  ⟨Equiv.sumEmpty α β, by simp⟩
+
+/-- `Equiv.emptySum` as an `OrderIso` . -/
+def emptySum [IsEmpty β] : β ⊕ α ≃o α :=
+  ⟨Equiv.emptySum β α, by simp⟩
+
+@[simp]
+lemma sumEmpty_apply_inl [IsEmpty β] (x : α) : sumEmpty (β := β) (toLex <| .inl x) = x :=
+  rfl
+
+@[simp]
+lemma emptySum_apply_inr [IsEmpty β] (x : α) : emptySum (β := β) (toLex <| .inr x) = x :=
+  rfl
+
 /-- `Equiv.sumEmpty` as an `OrderIso` with the lexicographic sum. -/
 def sumLexEmpty [IsEmpty β] : Lex (α ⊕ β) ≃o α :=
   RelIso.sumLexEmpty ..
@@ -745,6 +764,80 @@ lemma sumLexEmpty_apply_inl [IsEmpty β] (x : α) : sumLexEmpty (β := β) (toLe
 lemma emptySumLex_apply_inr [IsEmpty β] (x : α) : emptySumLex (β := β) (toLex <| .inr x) = x :=
   rfl
 
+namespace Set
+variable {α : Type u} [Preorder α] {s : Set α} [DecidablePred (· ∈ s)] {a : α}
+
+/-- An order isomorphism between `insert a s` and `s ⊕ₗ PUnit`, where
+`a` is larger than everything in `s`. -/
+protected def insertAbove (ha : ∀ b ∈ s, b < a) : (insert a s :) ≃o s ⊕ₗ PUnit :=
+  ⟨(Equiv.Set.insert fun h ↦ (ha a h).false).trans toLex, by
+    simp only [Equiv.trans_apply, Subtype.forall, Set.mem_insert_iff]
+    rintro b (rfl | hb) c (rfl | hc)
+    · simp
+    · rw [Equiv.Set.insert_apply_right _ ⟨c, hc⟩]
+      simpa using (ha c hc).not_ge
+    · rw [Equiv.Set.insert_apply_right _ ⟨b, hb⟩]
+      simpa using (ha b hb).le
+    · rw [Equiv.Set.insert_apply_right _ ⟨b, hb⟩, Equiv.Set.insert_apply_right _ ⟨c, hc⟩]
+      simp
+  ⟩
+
+@[simp]
+theorem insertAbove_symm_apply_inl (ha : ∀ b ∈ s, b < a) (b : s) :
+    (Set.insertAbove ha).symm (Sum.inl b) = ⟨b, .inr b.property⟩ :=
+  rfl
+
+@[simp]
+theorem insertAbove_symm_apply_inr (ha : ∀ b ∈ s, b < a) (b : PUnit.{u + 1}) :
+    (Set.insertAbove ha).symm (Sum.inr b) = ⟨a, Or.inl rfl⟩ :=
+  rfl
+
+@[simp]
+theorem insertAbove_apply_left (ha : ∀ b ∈ s, b < a) :
+    Set.insertAbove ha ⟨a, Or.inl rfl⟩ = Sum.inr PUnit.unit :=
+  (Set.insertAbove ha).eq_symm_apply.1 rfl
+
+@[simp]
+theorem insertAbove_apply_right (ha : ∀ b ∈ s, b < a) (b : s) :
+    Set.insertAbove ha ⟨b, Or.inr b.property⟩ = Sum.inl b :=
+  (Set.insertAbove ha).eq_symm_apply.1 rfl
+
+/-- An order isomorphism between `insert a s` and `PUnit ⊕ₗ s`, where
+`a` is smaller than everything in `s`. -/
+protected def insertBelow (ha : ∀ b ∈ s, a < b) : (insert a s :) ≃o PUnit ⊕ₗ s :=
+  ⟨(Equiv.Set.insert fun h ↦ (ha a h).false).trans ((Equiv.sumComm _ _).trans toLex), by
+    simp only [Equiv.trans_apply, Subtype.forall, Set.mem_insert_iff]
+    rintro b (rfl | hb) c (rfl | hc)
+    · simp
+    · rw [Equiv.Set.insert_apply_right _ ⟨c, hc⟩]
+      simpa using (ha c hc).le
+    · rw [Equiv.Set.insert_apply_right _ ⟨b, hb⟩]
+      simpa using (ha b hb).not_ge
+    · rw [Equiv.Set.insert_apply_right _ ⟨b, hb⟩, Equiv.Set.insert_apply_right _ ⟨c, hc⟩]
+      simp
+  ⟩
+
+@[simp]
+theorem insertBelow_symm_apply_inr (ha : ∀ b ∈ s, a < b) (b : s) :
+    (Set.insertBelow ha).symm (Sum.inr b) = ⟨b, .inr b.property⟩ :=
+  rfl
+
+@[simp]
+theorem insertBelow_symm_apply_inl (ha : ∀ b ∈ s, a < b) (b : PUnit.{u + 1}) :
+    (Set.insertBelow ha).symm (Sum.inl b) = ⟨a, Or.inl rfl⟩ :=
+  rfl
+
+@[simp]
+theorem insertBelow_apply_left (ha : ∀ b ∈ s, a < b) :
+    Set.insertBelow ha ⟨a, Or.inl rfl⟩ = Sum.inl PUnit.unit :=
+  (Set.insertBelow ha).eq_symm_apply.1 rfl
+
+@[simp]
+theorem insertBelow_apply_right (ha : ∀ b ∈ s, a < b) (b : s) :
+    Set.insertBelow ha ⟨b, Or.inr b.property⟩ = Sum.inr b :=
+  (Set.insertBelow ha).eq_symm_apply.1 rfl
+
+end Set
 end OrderIso
 
 variable [LE α]
