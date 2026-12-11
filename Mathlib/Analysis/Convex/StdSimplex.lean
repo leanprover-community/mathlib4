@@ -442,7 +442,7 @@ lemma eq_one_of_unique [Unique X] (s : stdSimplex S X) (x : X) :
 
 end
 
-/-! ### Barycenter of a Standard Simplex -/
+/-! ## Barycenter of a Standard Simplex -/
 
 section Barycenter
 

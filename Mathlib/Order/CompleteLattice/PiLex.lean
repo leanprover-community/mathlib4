@@ -103,7 +103,7 @@ noncomputable instance : CompleteLinearOrder (Πₗ i, α i) where
 
 end Lex
 
-/-! ### Colexicographic ordering -/
+/-! ## Colexicographic ordering -/
 
 namespace Colex
 variable [WellFoundedGT ι]

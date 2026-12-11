@@ -210,7 +210,7 @@ def elaboratePattern (t : Term) (expectedType? : Option Expr) (forLhs : Bool) :
     let t' ← processAntiquot t (fun h => if forLhs then `(cHole% lhs $h) else `(cHole% rhs $h))
     Term.elabTermEnsuringType t' expectedType?
 
-/-! ### Congruence generation -/
+/-! ## Congruence generation -/
 
 /-- Ensures the expected type is an equality. Returns the equality.
 The returned expression satisfies `Lean.Expr.eq?`. -/
@@ -707,7 +707,7 @@ partial def mkCongrOf (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr) :
     MetaM CongrResult :=
   mkCongrOfAux depth mvarCounterSaved lhs rhs |>.run
 
-/-! ### Elaborating congruence quotations -/
+/-! ## Elaborating congruence quotations -/
 
 @[term_elab termCongr, inherit_doc termCongr]
 def elabTermCongr : Term.TermElab := fun stx expectedType? => do

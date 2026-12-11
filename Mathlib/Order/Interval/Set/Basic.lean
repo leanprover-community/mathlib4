@@ -733,7 +733,7 @@ theorem Icc_prod_eq (a b : α × β) : Icc a b = Icc a.1 b.1 ×ˢ Icc a.2 b.2 :=
 
 end Prod
 
-/-! ### Lemmas about intervals in dense orders -/
+/-! ## Lemmas about intervals in dense orders -/
 
 section Dense
 
@@ -759,7 +759,7 @@ instance : NoMinOrder (Ioi x) :=
 
 end Dense
 
-/-! ### Intervals in `Prop` -/
+/-! ## Intervals in `Prop` -/
 
 @[simp] lemma Iic_false : Iic False = {False} := by aesop
 @[simp] lemma Iic_true : Iic True = univ := by aesop

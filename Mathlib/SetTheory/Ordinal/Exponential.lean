@@ -537,7 +537,7 @@ theorem lt_omega0_omega0_opow {a b : Ordinal} (hb : b ≠ 0) :
     · simp [mul_lt_mul_iff_right₀, opow_pos]
     · simpa
 
-/-! ### Interaction with `Nat.cast` -/
+/-! ## Interaction with `Nat.cast` -/
 
 @[simp, norm_cast]
 theorem natCast_pow (m : ℕ) : ∀ n : ℕ, ↑(m ^ n : ℕ) = (m : Ordinal) ^ n

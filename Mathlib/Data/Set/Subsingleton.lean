@@ -145,7 +145,7 @@ theorem _root_.ExistsUnique.setSubsingleton {α : Type*} {p : α → Prop} (h : 
 
 end Subsingleton
 
-/-! ### Nontrivial -/
+/-! ## Nontrivial -/
 
 section Nontrivial
 
@@ -330,7 +330,7 @@ theorem univ_set_eq_singleton_empty_iff : @Set.univ (Set α) = {∅} ↔ IsEmpty
 end Nontrivial
 section Monotonicity
 
-/-! ### Monotonicity on singletons -/
+/-! ## Monotonicity on singletons -/
 
 variable {α : Type u} {β : Type v} {a : α} {s : Set α} [Preorder α] [Preorder β] (f : α → β)
 

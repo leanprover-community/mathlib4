@@ -96,7 +96,7 @@ end Basic
 end ContinuousLinearMap
 
 /-!
-### Chain rule for a composition with a continuous linear map
+## Chain rule for a composition with a continuous linear map
 
 The chain rule says that given two differentiable functions `g` and `f`,
 the function `g ∘ f` is differentiable too, with derivative `g' ∘L f'`.
@@ -227,7 +227,7 @@ theorem Differentiable.comp_continuousLinearMap (h : Differentiable 𝕜 g) :
 
 end CompRight
 
-/-! ### Unbundled continuous linear maps -/
+/-! ## Unbundled continuous linear maps -/
 
 namespace IsBoundedLinearMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

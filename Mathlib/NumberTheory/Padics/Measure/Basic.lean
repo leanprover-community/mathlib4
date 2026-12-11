@@ -155,7 +155,7 @@ lemma coe_arrowCongrLeft (φ : X ≃ₜ Y) :
 section Prod
 
 /-!
-### Product structure
+## Product structure
 -/
 
 -- note we define `contractSnd` first, because `f.curry` only works one way round

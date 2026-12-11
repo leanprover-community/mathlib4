@@ -91,7 +91,7 @@ may contain subexpressions which have not been reduced.
 elab "whnf" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (checkDefEq := false) (fun _ => whnf) loc? "whnf"
 
-/-! ### `beta_reduce` -/
+/-! ## `beta_reduce` -/
 
 /--
 `beta_reduce at loc` completely beta reduces the given location.
@@ -107,7 +107,7 @@ elab (name := betaReduceStx) "beta_reduce" loc?:(ppSpace Parser.Tactic.location)
 @[inherit_doc betaReduceStx]
 elab "beta_reduce" : conv => runDefEqConvTactic (Core.betaReduce ·)
 
-/-! ### `reduce` -/
+/-! ## `reduce` -/
 
 /--
 `reduce at loc` completely reduces the given location.
@@ -118,7 +118,7 @@ This does the same transformation as the `#reduce` command.
 elab "reduce" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (fun _ e => reduce e (skipTypes := false) (skipProofs := false)) loc? "reduce"
 
-/-! ### `unfold_let` -/
+/-! ## `unfold_let` -/
 
 /-- Unfold all the fvars from `fvars` in `e` that have local definitions (are "let-bound"). -/
 def unfoldFVars (fvars : Array FVarId) (e : Expr) : MetaM Expr := do
@@ -134,7 +134,7 @@ def unfoldFVars (fvars : Array FVarId) (e : Expr) : MetaM Expr := do
         return .continue
     | _ => return .continue
 
-/-! ### `refold_let` -/
+/-! ## `refold_let` -/
 
 /-- For each fvar, looks for its body in `e` and replaces it with the fvar. -/
 def refoldFVars (fvars : Array FVarId) (loc? : Option FVarId) (e : Expr) : MetaM Expr := do
@@ -174,7 +174,7 @@ elab_rules : conv
   | `(conv| refold_let $hs:term*) => do
     runDefEqConvTactic (refoldFVars (← getFVarIds hs) none)
 
-/-! ### `unfold_projs` -/
+/-! ## `unfold_projs` -/
 
 /-- Recursively unfold all the projection applications for class instances. -/
 def unfoldProjs (e : Expr) : MetaM Expr := do
@@ -194,7 +194,7 @@ elab (name := unfoldProjsStx) "unfold_projs" loc?:(ppSpace Parser.Tactic.locatio
 @[inherit_doc unfoldProjsStx]
 elab "unfold_projs" : conv => runDefEqConvTactic unfoldProjs
 
-/-! ### `eta_reduce` -/
+/-! ## `eta_reduce` -/
 
 /-- Eta reduce everything -/
 def etaReduceAll (e : Expr) : MetaM Expr := do
@@ -215,7 +215,7 @@ elab (name := etaReduceStx) "eta_reduce" loc?:(ppSpace Parser.Tactic.location)? 
 @[inherit_doc etaReduceStx]
 elab "eta_reduce" : conv => runDefEqConvTactic etaReduceAll
 
-/-! ### `eta_expand` -/
+/-! ## `eta_expand` -/
 
 /-- Eta expand every sub-expression in the given expression.
 
@@ -277,7 +277,7 @@ elab (name := etaExpandStx) "eta_expand" loc?:(ppSpace Parser.Tactic.location)? 
 @[inherit_doc etaExpandStx]
 elab "eta_expand" : conv => runDefEqConvTactic etaExpandAll
 
-/-! ### `eta_struct` -/
+/-! ## `eta_struct` -/
 
 /-- Given an expression that's either a native projection or a registered projection
 function, gives (1) the name of the structure type, (2) the index of the projection, and

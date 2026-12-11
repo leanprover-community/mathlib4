@@ -170,7 +170,7 @@ end id
 
 section Const
 
-/-! #### Constants -/
+/-! ### Constants -/
 
 variable {c : M'}
 
@@ -206,7 +206,7 @@ end Const
 
 section Prod
 
-/-! ### Operations on the product of two manifolds -/
+/-! ## Operations on the product of two manifolds -/
 
 theorem MDifferentiableWithinAt.prodMk {f : M → M'} {g : M → M''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
@@ -630,7 +630,7 @@ end Prod
 section Pi
 
 /-!
-### Differentiability of functions with codomain `Π i, M i`
+## Differentiability of functions with codomain `Π i, M i`
 -/
 
 variable {ι : Type*} [Fintype ι] {Mi Hi Ei : ι → Type*}
@@ -829,7 +829,7 @@ end disjointUnion
 
 section Arithmetic
 
-/-! #### Arithmetic
+/-! ### Arithmetic
 
 Note that in the `HasMFDerivAt` lemmas there is an abuse of the defeq between `E'` and
 `TangentSpace 𝓘(𝕜, E') (f z)` (similarly for `g',F',p',q'`). In general this defeq is not

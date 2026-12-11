@@ -110,7 +110,7 @@ theorem HasStrictFDerivAt.of_comp_of_leftInverse
     (hcomp.prodMap_nhds hcomp) hf'symm
 
 /-!
-### Embedding
+## Embedding
 
 In this section we show that `g` has derivative `g'`
 provided that `h = f ∘ g` has derivative `f' ∘ g'`, where `f'` is a topological embedding.
@@ -153,7 +153,7 @@ theorem HasStrictFDerivAt.of_comp_of_isEmbedding
 end OfComp
 
 /-!
-### Local left inverse (equivalence)
+## Local left inverse (equivalence)
 -/
 
 section LeftInverse

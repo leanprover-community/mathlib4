@@ -231,7 +231,7 @@ end
 
 end
 
-/-! ### Minimal and maximal -/
+/-! ## Minimal and maximal -/
 
 section LE
 
@@ -267,7 +267,7 @@ lemma MinimalFor.le_of_le (h : MinimalFor P f i) (hj : P j) (hji : f j ≤ f i) 
 
 end LE
 
-/-! ### Upper and lower sets -/
+/-! ## Upper and lower sets -/
 
 /-- An upper set in an order `α` is a set such that any element greater than one of its members is
 also a member. Also called up-set, upward-closed set. -/

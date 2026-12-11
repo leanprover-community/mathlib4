@@ -323,7 +323,7 @@ end LocallyFiniteOrderTop
 
 end Disjoint
 
-/-! ### Lexicographical sum of orders -/
+/-! ## Lexicographical sum of orders -/
 
 namespace Lex
 

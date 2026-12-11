@@ -319,7 +319,7 @@ def in₂ (c : γ) : α ⊕ (β ⊕ γ) :=
 end Sum3
 
 /-!
-### PSum
+## PSum
 -/
 
 namespace PSum

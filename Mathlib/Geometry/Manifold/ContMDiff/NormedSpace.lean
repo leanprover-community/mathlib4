@@ -250,7 +250,7 @@ theorem ContMDiff.clm_prodMap {g : M → F₁ →L[𝕜] F₃} {f : M → F₂ �
     (hg : CMDiff n g) (hf : CMDiff n f) : CMDiff n fun x => (g x).prodMap (f x) := fun x =>
   (hg x).clm_prodMap (hf x)
 
-/-! ### Continuous alternating maps between normed spaces are smooth -/
+/-! ## Continuous alternating maps between normed spaces are smooth -/
 
 variable {ι : Type*} [Fintype ι]
 

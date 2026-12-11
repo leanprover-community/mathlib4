@@ -65,7 +65,7 @@ theorem Hom.eq_cast_iff_heq {u v u' v' : U} (hu : u = u') (hv : v = v') (e : u �
   exact ⟨HEq.symm, HEq.symm⟩
 
 /-!
-### Rewriting paths along equalities of vertices
+## Rewriting paths along equalities of vertices
 -/
 
 open Path

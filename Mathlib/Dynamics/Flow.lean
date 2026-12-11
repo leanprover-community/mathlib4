@@ -78,7 +78,7 @@ theorem isForwardInvariant_iff_isInvariant [Preorder τ] [Zero τ] [IsBotZeroCla
 end Invariant
 
 /-!
-### Flows
+## Flows
 -/
 
 variable (τ α) in

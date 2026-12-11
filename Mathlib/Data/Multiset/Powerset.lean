@@ -186,7 +186,7 @@ lemma powerset_strictMono : StrictMono (@Multiset.powerset α) :=
 lemma powerset_mono : Monotone (@Multiset.powerset α) :=
   powerset_strictMono.monotone
 
-/-! ### powersetCard -/
+/-! ## powersetCard -/
 
 /-- Helper function for `powersetCard`. Given a list `l`, `powersetCardAux n l` is the list
 of sublists of length `n`, as multisets. -/

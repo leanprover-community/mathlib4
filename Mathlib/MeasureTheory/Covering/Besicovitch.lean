@@ -82,7 +82,7 @@ controlled: they form a satellite configuration with `N + 1` balls (essentially 
 satellite configurations). Since we assume that there are no such configurations, this is a
 contradiction.
 
-#### Sketch of proof of the measurable Besicovitch theorem:
+### Sketch of proof of the measurable Besicovitch theorem:
 
 From the topological Besicovitch theorem, one can find a disjoint countable family of balls
 covering a proportion `> 1 / (N + 1)` of the space. Taking a large enough finite subset of these

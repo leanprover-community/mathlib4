@@ -67,7 +67,7 @@ theorem length_toList (s : Multiset α) : s.toList.length = card s := by
 
 end ToList
 
-/-! ### Induction principles -/
+/-! ## Induction principles -/
 
 /-- The strong induction principle for multisets. -/
 @[elab_as_elim]

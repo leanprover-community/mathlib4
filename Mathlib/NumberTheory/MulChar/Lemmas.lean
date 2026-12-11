@@ -133,7 +133,7 @@ end IsCyclic
 section FiniteField
 
 /-!
-### Multiplicative characters on finite fields
+## Multiplicative characters on finite fields
 -/
 
 section Fintype

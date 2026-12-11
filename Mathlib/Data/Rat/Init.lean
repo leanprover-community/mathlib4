@@ -62,7 +62,7 @@ instance NNRatCast.toCoeHTCT : CoeHTCT ℚ≥0 K where coe := NNRat.cast
 
 instance Rat.instNNRatCast : NNRatCast ℚ := ⟨Subtype.val⟩
 
-/-! ### Numerator and denominator of a nonnegative rational -/
+/-! ## Numerator and denominator of a nonnegative rational -/
 
 namespace NNRat
 

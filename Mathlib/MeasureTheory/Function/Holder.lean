@@ -173,7 +173,7 @@ end Bilinear
 namespace MeasureTheory
 namespace Lp
 
-/-! ### Heterogeneous scalar multiplication
+/-! ## Heterogeneous scalar multiplication
 
 While the previous section is _nominally_ more general than this one, and indeed, we could
 use the constructions of the previous section to define the scalar multiplication herein,

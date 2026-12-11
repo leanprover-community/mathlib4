@@ -153,7 +153,7 @@ end Prime
 
 section Coprime
 
-/-! ### Coprime numbers and gcd -/
+/-! ## Coprime numbers and gcd -/
 
 /-- Two pnats are coprime if their gcd is 1. -/
 def Coprime (m n : ℕ+) : Prop :=

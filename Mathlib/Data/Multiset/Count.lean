@@ -114,7 +114,7 @@ theorem countP_congr {s s' : Multiset α} (hs : s = s')
 
 end
 
-/-! ### Multiplicity of an element -/
+/-! ## Multiplicity of an element -/
 
 section
 
@@ -198,7 +198,7 @@ theorem le_iff_count {s t : Multiset α} : s ≤ t ↔ ∀ a, count a s ≤ coun
 
 end
 
-/-! ### Lift a relation to `Multiset`s -/
+/-! ## Lift a relation to `Multiset`s -/
 
 section Rel
 

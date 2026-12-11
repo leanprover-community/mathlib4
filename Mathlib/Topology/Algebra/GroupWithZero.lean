@@ -90,7 +90,7 @@ variable [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀] 
   {s : Set α} {a : α}
 
 /-!
-### Continuity of `fun x ↦ x⁻¹` at a non-zero point
+## Continuity of `fun x ↦ x⁻¹` at a non-zero point
 
 We define `ContinuousInv₀` to be a `GroupWithZero` such that the operation `x ↦ x⁻¹`
 is continuous at all nonzero points. In this section we prove dot-style `*.inv₀` lemmas for
@@ -177,7 +177,7 @@ lemma tendsto_inv_iff₀ {l : Filter α} {f : α → G₀} (hx : x ≠ 0) :
 end NhdsInv
 
 /-!
-### Continuity of division
+## Continuity of division
 
 If `G₀` is a `GroupWithZero` with `x ↦ x⁻¹` continuous at all nonzero points and `(*)`, then
 division `(/)` is continuous at any point where the denominator is continuous.
@@ -274,7 +274,7 @@ theorem Continuous.comp_div_cases {f g : α → G₀} (h : α → G₀ → β) (
 
 end Div
 
-/-! ### Left and right multiplication as homeomorphisms -/
+/-! ## Left and right multiplication as homeomorphisms -/
 
 namespace Homeomorph
 

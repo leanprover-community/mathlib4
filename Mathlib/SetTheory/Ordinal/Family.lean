@@ -202,7 +202,7 @@ theorem iSup_Iio_add_one {a : Ordinal.{u}} {f : Iio a → Ordinal.{u}}
 
 end Ordinal
 
-/-! ### Results about injectivity and surjectivity -/
+/-! ## Results about injectivity and surjectivity -/
 
 theorem not_surjective_of_ordinal {α : Type*} [Small.{u} α] (f : α → Ordinal.{u}) :
     ¬ Surjective f := by
@@ -233,7 +233,7 @@ theorem Ordinal.not_bddAbove_compl_of_small (s : Set Ordinal.{u}) [hs : Small.{u
 
 namespace Ordinal
 
-/-! ### Casting naturals into ordinals, compatibility with operations -/
+/-! ## Casting naturals into ordinals, compatibility with operations -/
 
 @[simp]
 theorem iSup_natCast : iSup Nat.cast = ω :=

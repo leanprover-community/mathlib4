@@ -39,7 +39,7 @@ respectively both have meromorphic continuation and satisfy a functional equatio
 The poles (and their residues) are explicitly given in terms of `f₀` and `g₀`; in particular, if
 `(f, g)` are a strong FE-pair, then the Mellin transforms of `f` and `g` are entire functions.
 
-### Main definitions and results
+## Main definitions and results
 
 See the sections _Main theorems on weak FE-pairs_ and
 _Main theorems on strong FE-pairs_ below.

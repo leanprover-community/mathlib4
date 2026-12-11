@@ -512,7 +512,7 @@ end Gluing --section
 section InductiveLimit
 
 /-!
-### Inductive limit of metric spaces
+## Inductive limit of metric spaces
 
 In this section, we define the inductive limit of
 

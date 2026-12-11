@@ -90,7 +90,7 @@ theorem isBounded_prod_self : IsBounded (s ×ˢ s) ↔ IsBounded s := by
   exact (isBounded_prod_of_nonempty (hs.prod hs)).trans and_self_iff
 
 /-!
-### Bounded sets in `Π i, X i`
+## Bounded sets in `Π i, X i`
 -/
 
 theorem cobounded_pi : cobounded (∀ i, X i) = Filter.coprodᵢ fun i => cobounded (X i) :=
@@ -119,7 +119,7 @@ theorem isBounded_pi : IsBounded (pi univ S) ↔ (∃ i, S i = ∅) ∨ ∀ i, I
     exact isBounded_pi_of_nonempty hne
 
 /-!
-### Bounded sets in `{x // p x}`
+## Bounded sets in `{x // p x}`
 -/
 
 theorem isBounded_induced {α β : Type*} [Bornology β] {f : α → β} {s : Set α} :
@@ -136,7 +136,7 @@ alias isBounded_image_subtype_val := isBounded_image_subtypeVal
 end Bornology
 
 /-!
-### Bounded spaces
+## Bounded spaces
 -/
 
 open Bornology
@@ -166,7 +166,7 @@ instance [BoundedSpace α] {p : α → Prop} : BoundedSpace (Subtype p) :=
   (IsBounded.all { x | p x }).boundedSpace_subtype
 
 /-!
-### `Additive`, `Multiplicative`
+## `Additive`, `Multiplicative`
 
 The bornology on those type synonyms is inherited without change.
 -/
@@ -184,7 +184,7 @@ instance [BoundedSpace α] : BoundedSpace (Multiplicative α) :=
   ‹BoundedSpace α›
 
 /-!
-### Order dual
+## Order dual
 
 The bornology on this type synonym is inherited without change.
 -/

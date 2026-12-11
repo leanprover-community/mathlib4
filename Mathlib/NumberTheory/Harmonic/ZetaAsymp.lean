@@ -34,7 +34,7 @@ The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s →
 * `riemannZeta_conj`: the conjugation symmetry `ζ (conj s) = conj (ζ s)` (valid for all `s`,
   since the junk value `ζ 1` is real).
 
-### Outline of arguments
+## Outline of arguments
 
 We consider the sum `F s = ∑' n : ℕ, f (n + 1) s`, where `s` is a real variable and
 `f n s = ∫ x in n..(n + 1), (x - n) / x ^ (s + 1)`. We show that `F s` is continuous on `[1, ∞)`,

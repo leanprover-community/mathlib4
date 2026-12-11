@@ -194,7 +194,7 @@ end
 section
 
 /-!
-### Constructing a distance from a Riemannian structure
+## Constructing a distance from a Riemannian structure
 
 Let `M` be a real manifold with a Riemannian structure. We construct the associated distance and
 show that the associated topology coincides with the pre-existing topology. Therefore, one may

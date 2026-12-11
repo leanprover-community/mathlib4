@@ -272,7 +272,7 @@ end CanonicallyOrderedAddCommMonoid
 
 end DirectSum
 
-/-! #### From `Submodule`s -/
+/-! ### From `Submodule`s -/
 
 namespace Submodule
 

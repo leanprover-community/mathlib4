@@ -104,7 +104,7 @@ theorem ofDual_ofNat [NatCast R] (n : ℕ) [n.AtLeastTwo] :
 
 @[simp] lemma ofDual_intCast [IntCast R] (n : ℤ) : (ofDual n : R) = n := rfl
 
-/-! ### Lexicographical order -/
+/-! ## Lexicographical order -/
 
 namespace Lex
 

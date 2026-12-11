@@ -91,7 +91,7 @@ instance Metric.unitBall.instIsCancelMulZero [NonUnitalSeminormedRing 𝕜]
     [IsCancelMulZero 𝕜] : IsCancelMulZero (ball (0 : 𝕜) 1) where
 
 /-!
-### Algebraic instances for `Metric.closedBall 0 1`
+## Algebraic instances for `Metric.closedBall 0 1`
 -/
 
 /-- Closed unit ball in a non-unital seminormed ring as a bundled `Subsemigroup`. -/
@@ -179,7 +179,7 @@ instance Metric.unitClosedBall.instIsCancelMulZero [SeminormedRing 𝕜] [IsCanc
   Subtype.val_injective.isCancelMulZero _ rfl fun _ _ ↦ rfl
 
 /-!
-### Algebraic instances on the unit sphere
+## Algebraic instances on the unit sphere
 -/
 
 /-- Unit sphere in a seminormed ring (with strictly multiplicative norm) as a bundled

@@ -31,7 +31,7 @@ vanishing of its `q`-expansion (divided by the period).
 * `orderAtInfty_eq_of_isTheta`: matching exponential upper and lower bounds determine the order at
   infinity.
 
-### Main statements (periodic holomorphic functions)
+## Main statements (periodic holomorphic functions)
 
 Here the functions are holomorphic on `ℍ`, bounded at infinity, and periodic with positive
 period `h`. (The obvious examples are modular forms, but we keep the hypotheses un-bundled, since

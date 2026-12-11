@@ -162,7 +162,7 @@ theorem takeD_left' {l₁ l₂ : List α} {n} {a} (h : length l₁ = n) : takeD 
 
 end TakeD
 
-/-! ### filter -/
+/-! ## filter -/
 
 section Filter
 
@@ -182,7 +182,7 @@ theorem span_eq_takeWhile_dropWhile (l : List α) : span p l = (takeWhile p l, d
 
 end Filter
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 theorem dropSlice_eq (xs : List α) (n m : ℕ) : dropSlice n m xs = xs.take n ++ xs.drop (n + m) := by
   induction n generalizing xs with cases xs with grind [dropSlice]

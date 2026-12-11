@@ -121,7 +121,7 @@ protected theorem IsUniformInducing.injective [T0Space α] {f : α → β} (h : 
   h.isInducing.injective
 
 /-!
-### Uniform embeddings
+## Uniform embeddings
 -/
 
 theorem isUniformEmbedding_iff' {f : α → β} :

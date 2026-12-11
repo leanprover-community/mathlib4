@@ -70,7 +70,7 @@ theorem ClosedSubmodule.coe_inner (W : Submodule 𝕜 E) (x y : W) : ⟪x, y⟫_
 
 end ClosedSubmodule
 
-/-! ### Families of mutually-orthogonal subspaces of an inner product space -/
+/-! ## Families of mutually-orthogonal subspaces of an inner product space -/
 
 section OrthogonalFamily_Seminormed
 

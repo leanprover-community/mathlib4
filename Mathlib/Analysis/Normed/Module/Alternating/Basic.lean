@@ -63,7 +63,7 @@ variable {𝕜 : Type u} {n : ℕ} {E : Type wE} {F : Type wF} {G : Type wG} {ι
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 /-!
-### Continuity properties of alternating maps
+## Continuity properties of alternating maps
 
 We relate continuity of alternating maps to the inequality `‖f m‖ ≤ C * ∏ i, ‖m i‖`, in
 both directions. Along the way, we prove useful bounds on the difference `‖f m₁ - f m₂‖`.
@@ -160,7 +160,7 @@ def mkContinuous (f : E [⋀^ι]→ₗ[𝕜] F) (C : ℝ) (H : ∀ m, ‖f m‖ 
 end AlternatingMap
 
 /-!
-### Continuous alternating maps
+## Continuous alternating maps
 
 We define the norm `‖f‖` of a continuous alternating map `f` in finitely many variables
 as the smallest nonnegative number such that `‖f m‖ ≤ ‖f‖ * ∏ i, ‖m i‖` for all `m`.

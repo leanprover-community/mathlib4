@@ -176,7 +176,7 @@ end AddLECancellable
 
 section Contra
 
-/-! ### Lemmas where addition is order-reflecting. -/
+/-! ## Lemmas where addition is order-reflecting. -/
 
 variable [AddLeftReflectLE α]
 

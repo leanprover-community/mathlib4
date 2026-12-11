@@ -467,7 +467,7 @@ lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E �
   exact leibniz_identity_lieBracketWithin hn uniqueDiffOn_univ (by simp) (mem_univ _) hU hV hW
 
 /-!
-### The pullback of vector fields in a vector space
+## The pullback of vector fields in a vector space
 -/
 
 variable (𝕜) in

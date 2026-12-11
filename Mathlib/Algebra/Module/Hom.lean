@@ -60,7 +60,7 @@ instance instDomMulActModule
 end AddMonoidHom
 
 /-!
-### Instances for `AddMonoid.End`
+## Instances for `AddMonoid.End`
 
 These are direct copies of the instances above.
 -/
@@ -108,7 +108,7 @@ instance applyModule [AddCommMonoid A] : Module (AddMonoid.End A) A where
 
 end AddMonoid.End
 
-/-! ### Miscellaneous morphisms -/
+/-! ## Miscellaneous morphisms -/
 
 namespace AddMonoidHom
 

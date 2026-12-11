@@ -58,7 +58,7 @@ theorem EqOn.congr_strictAntiOn (h : s.EqOn f₁ f₂) : StrictAntiOn f₁ s ↔
 
 end Order
 
-/-! ### Monotonicity lemmas -/
+/-! ## Monotonicity lemmas -/
 section Mono
 
 variable {s s₂ : Set α} {f : α → β} [Preorder α] [Preorder β]
@@ -107,7 +107,7 @@ end Set
 
 open Function
 
-/-! ### Monotone -/
+/-! ## Monotone -/
 namespace Monotone
 
 variable [Preorder α] [Preorder β] {f : α → β}

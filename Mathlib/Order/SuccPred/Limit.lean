@@ -548,7 +548,7 @@ end LinearOrder
 
 end Order
 
-/-! ### Induction principles -/
+/-! ## Induction principles -/
 
 variable {motive : α → Sort*}
 

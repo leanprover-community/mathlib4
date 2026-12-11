@@ -159,7 +159,7 @@ lemma find_add {hₘ : ∃ m, p (m + n)} {hₙ : ∃ n, p n} (hn : n ≤ Nat.fin
 
 end Find
 
-/-! ### `Nat.findGreatest` -/
+/-! ## `Nat.findGreatest` -/
 
 section FindGreatest
 

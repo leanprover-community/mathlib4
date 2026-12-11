@@ -147,7 +147,7 @@ theorem cardSupp_div_le [AddCommGroup Γ] [IsOrderedAddMonoid Γ] [Field R] (x y
 
 end LinearOrder
 
-/-! ### Substructures -/
+/-! ## Substructures -/
 
 variable (κ : Cardinal)
 

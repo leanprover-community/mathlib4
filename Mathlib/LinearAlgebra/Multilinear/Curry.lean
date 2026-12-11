@@ -120,7 +120,7 @@ def multilinearCurryLeftEquiv :
 
 variable {σ M M₂}
 
-/-! #### Right currying -/
+/-! ### Right currying -/
 
 /-- Given a multilinear map `f` in `n` variables to the space of linear maps from `M (last n)` to
 `M₂`, construct the corresponding multilinear map on `n+1` variables obtained by concatenating

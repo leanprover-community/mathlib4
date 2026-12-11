@@ -309,7 +309,7 @@ end OrderDual
 
 @[simp] lemma ofDual_ratCast [RatCast K] (n : ℚ) : (ofDual n : K) = n := rfl
 
-/-! ### Lexicographic order -/
+/-! ## Lexicographic order -/
 
 namespace Lex
 

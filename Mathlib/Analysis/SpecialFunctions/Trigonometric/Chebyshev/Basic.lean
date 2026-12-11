@@ -137,7 +137,7 @@ theorem S_two_mul_complex_cosh (n : ℤ) : (S ℂ n).eval (2 * cosh θ) * sinh �
 
 end Complex
 
-/-! ### Real versions -/
+/-! ## Real versions -/
 
 section Real
 

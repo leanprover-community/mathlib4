@@ -242,7 +242,7 @@ theorem principal_surjective [Finite α] : Surjective (𝓟 : Set α → Filter 
 
 end Lattice
 
-/-! ### Eventually and Frequently -/
+/-! ## Eventually and Frequently -/
 
 @[simp]
 theorem eventually_all {ι : Sort*} [Finite ι] {l} {p : ι → α → Prop} :
@@ -287,7 +287,7 @@ lemma eventually_subset_of_finite {ι : Type*} {f : Filter ι} {s : ι → Set �
   simpa [Set.subset_def, eventually_all_finite ht] using hs
 
 /-!
-### Relation “eventually equal”
+## Relation “eventually equal”
 -/
 
 section EventuallyEq

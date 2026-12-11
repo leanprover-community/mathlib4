@@ -267,7 +267,7 @@ theorem _root_.AffineMap.isOpenMap {F : Type*} [NormedAddCommGroup F] [NormedSpa
     ContinuousLinearMap.isOpenMap { f.linear with cont := AffineMap.continuous_linear_iff.mpr hf }
       (f.linear_surjective_iff.mpr surj)
 
-/-! ### Applications of the Banach open mapping theorem -/
+/-! ## Applications of the Banach open mapping theorem -/
 
 section
 include σ'

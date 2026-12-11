@@ -79,7 +79,7 @@ lemma continuous_upperRightHom {R : Type*} [Ring R] [TopologicalSpace R] [IsTopo
 end Matrix.GeneralLinearGroup
 
 /-!
-### Topology of the special linear group
+## Topology of the special linear group
 -/
 namespace Matrix.SpecialLinearGroup
 
@@ -137,7 +137,7 @@ instance isTopologicalGroup : IsTopologicalGroup (SL n R) where
 @[deprecated (since := "2026-08-21")] alias topologicalGroup := isTopologicalGroup
 
 /-!
-### Mapping `SL(n, R)` to `GL(n, R)`
+## Mapping `SL(n, R)` to `GL(n, R)`
 -/
 section toGL
 
@@ -175,7 +175,7 @@ end toGL
 section mapGL
 
 /-!
-### Shortcuts for the composite `SL(n, R) → GL(n, S)`
+## Shortcuts for the composite `SL(n, R) → GL(n, S)`
 -/
 variable [Algebra R S] [IsTopologicalRing S]
 

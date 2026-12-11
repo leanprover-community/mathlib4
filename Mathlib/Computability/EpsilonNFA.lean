@@ -354,7 +354,7 @@ theorem toεNFA_correct (M : NFA α σ) : M.toεNFA.accepts = M.accepts := by
 
 end NFA
 
-/-! ### Regex-like operations -/
+/-! ## Regex-like operations -/
 
 namespace εNFA
 

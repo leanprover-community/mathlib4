@@ -91,7 +91,7 @@ section LocallyCompact
 variable [LocallyCompactSpace G]
 
 /-!
-### Convolution of two measures
+## Convolution of two measures
 -/
 @[simps! (isSimp := false)]
 instance : Mul D(G, R) where

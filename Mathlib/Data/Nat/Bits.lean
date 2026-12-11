@@ -179,7 +179,7 @@ theorem div2_bit0 (n) : div2 (2 * n) = n :=
 theorem div2_bit1 (n) : div2 (2 * n + 1) = n :=
   div2_bit true n
 
-/-! ### `bit0` and `bit1` -/
+/-! ## `bit0` and `bit1` -/
 
 theorem bit_add : ∀ (b : Bool) (n m : ℕ), bit b (n + m) = bit false n + bit b m
   | true, _, _ => by dsimp [bit]; lia

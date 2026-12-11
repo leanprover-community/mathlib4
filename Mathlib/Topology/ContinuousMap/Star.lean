@@ -172,7 +172,7 @@ def compStarAlgEquiv' (f : X ≃ₜ Y) : C(Y, A) ≃⋆ₐ[𝕜] C(X, A) :=
 
 end Homeomorph
 
-/-! ### Evaluation as a bundled map -/
+/-! ## Evaluation as a bundled map -/
 
 variable {X : Type*} (S R : Type*) [TopologicalSpace X] [CommSemiring S] [CommSemiring R]
 variable [Algebra S R] [TopologicalSpace R] [IsTopologicalSemiring R]

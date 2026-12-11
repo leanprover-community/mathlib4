@@ -203,7 +203,7 @@ def shiftRightFill (v : Vector α n) (i : ℕ) (fill : α) : Vector α n :=
 
 end Shift
 
-/-! ### Basic Theorems -/
+/-! ## Basic Theorems -/
 /-- Vector is determined by the underlying list. -/
 protected theorem eq {n : ℕ} : ∀ a1 a2 : Vector α n, toList a1 = toList a2 → a1 = a2
   | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl

@@ -127,7 +127,7 @@ lemma holderConjugate_div_div (hr₀ : r ≠ 0) (hr : r ≠ ∞) : HolderConjuga
 
 end HolderTriple
 
-/-! ### Hölder conjugates -/
+/-! ## Hölder conjugates -/
 
 namespace HolderConjugate
 

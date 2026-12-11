@@ -236,7 +236,7 @@ end ContinuousLinearEquiv
 
 namespace LinearIsometryEquiv
 
-/-! ### Differentiability of linear isometry equivs, and invariance of differentiability -/
+/-! ## Differentiability of linear isometry equivs, and invariance of differentiability -/
 
 variable (iso : E ≃ₗᵢ[𝕜] F)
 

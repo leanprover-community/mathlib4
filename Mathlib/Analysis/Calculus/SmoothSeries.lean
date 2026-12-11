@@ -185,7 +185,7 @@ theorem deriv_tsum (hu : Summable u) (hg : ∀ n, Differentiable 𝕜 (g n))
   ext1 x
   exact deriv_tsum_apply hu hg hg' hg0 x
 
-/-! ### Higher smoothness -/
+/-! ## Higher smoothness -/
 
 /-- Consider a series of `C^n` functions, with summable uniform bounds on the successive
 derivatives. Then the iterated derivative of the sum is the sum of the iterated derivative. -/

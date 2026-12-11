@@ -109,7 +109,7 @@ lemma ofNat_injOn_Iio {n m : ℕ} [NeZero n] (hmn : m ≤ n) :
   grind [Fin.val_ofNat, Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj]
 
 /-!
-### Preimages under `Fin.castLE`
+## Preimages under `Fin.castLE`
 -/
 
 @[simp]
@@ -211,7 +211,7 @@ theorem image_castLE_uIoo (i j : Fin m) (h : m ≤ n) :
   val_injective.image_injective <| by simp [image_image]
 
 /-!
-### (Pre)images under `Fin.castAdd`
+## (Pre)images under `Fin.castAdd`
 -/
 
 @[simp]
@@ -323,7 +323,7 @@ theorem image_castAdd_uIoo (m) (i j : Fin n) :
   image_castLE_uIoo ..
 
 /-!
-### (Pre)images under `Fin.cast`
+## (Pre)images under `Fin.cast`
 -/
 
 theorem image_cast (h : m = n) (s : Set (Fin m)) : Fin.cast h '' s = Fin.cast h.symm ⁻¹' s :=
@@ -381,7 +381,7 @@ theorem preimage_cast_uIoo (h : m = n) (i j : Fin n) :
   rfl
 
 /-!
-### `Fin.castSucc`
+## `Fin.castSucc`
 -/
 
 @[simp]
@@ -476,7 +476,7 @@ theorem image_castSucc_uIoo (i j : Fin n) : castSucc '' uIoo i j = uIoo i.castSu
   image_castAdd_uIoo ..
 
 /-!
-### `Fin.natAdd`
+## `Fin.natAdd`
 -/
 
 theorem range_natAdd (m n : ℕ) : range (natAdd m : Fin n → Fin (m + n)) = {i | m ≤ i.val} := by
@@ -599,7 +599,7 @@ theorem image_natAdd_uIoo (m) (i j : Fin n) :
   simp [uIoo, ← (strictMono_natAdd m).monotone.map_max, ← (strictMono_natAdd m).monotone.map_min]
 
 /-!
-### `Fin.addNat`
+## `Fin.addNat`
 -/
 
 @[simp]
@@ -706,7 +706,7 @@ theorem image_addNat_uIoo (m) (i j : Fin n) :
   simp [uIoo, ← (strictMono_addNat m).monotone.map_max, ← (strictMono_addNat m).monotone.map_min]
 
 /-!
-### `Fin.succ`
+## `Fin.succ`
 -/
 
 @[simp]
@@ -795,7 +795,7 @@ theorem image_succ_uIoo (i j : Fin n) : succ '' uIoo i j = uIoo i.succ j.succ :=
   image_addNat_uIoo ..
 
 /-!
-### `Fin.rev`
+## `Fin.rev`
 -/
 
 @[simp]

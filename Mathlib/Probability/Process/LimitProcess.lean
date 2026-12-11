@@ -147,7 +147,7 @@ end HasLimitProcess
 
 section limitProcess
 
-/-! ### The limit of a process -/
+/-! ## The limit of a process -/
 
 section Def
 

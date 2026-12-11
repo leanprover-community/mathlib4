@@ -230,7 +230,7 @@ theorem _root_.Filter.Eventually.volume_pos_of_nhds_real {p : ℝ → Prop} {a :
   simpa [-mem_Ioo] using hx.1.trans hx.2
 
 /-!
-### Volume of a box in `ℝⁿ`
+## Volume of a box in `ℝⁿ`
 -/
 
 theorem volume_Icc_pi {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
@@ -300,7 +300,7 @@ theorem volume_pi_le_diam_pow (s : Set (ι → ℝ)) : volume s ≤ ediam s ^ Fi
       simp only [ENNReal.coe_one, one_mul, Finset.prod_const, Fintype.card]
 
 /-!
-### Images of the Lebesgue measure under multiplication in ℝ
+## Images of the Lebesgue measure under multiplication in ℝ
 -/
 
 theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
@@ -346,7 +346,7 @@ theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
     _ = ENNReal.ofReal (abs a⁻¹) * volume s := by rw [map_volume_mul_right h]; rfl
 
 /-!
-### Images of the Lebesgue measure under translation/linear maps in ℝⁿ
+## Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 -/
 
 open Matrix

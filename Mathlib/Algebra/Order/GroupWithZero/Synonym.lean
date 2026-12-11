@@ -52,7 +52,7 @@ instance [CommGroupWithZero α] : CommGroupWithZero αᵒᵈ := inferInstanceAs 
 
 end OrderDual
 
-/-! ### Lexicographic order -/
+/-! ## Lexicographic order -/
 
 namespace Lex
 

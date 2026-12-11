@@ -431,7 +431,7 @@ theorem exists_mem_of_measure_ne_zero_of_ae (hs : μ s ≠ 0) {p : α → Prop}
   rw [← μ.restrict_apply_self, ← frequently_ae_mem_iff] at hs
   exact (hs.and_eventually hp).exists
 
-/-! ### Extensionality results -/
+/-! ## Extensionality results -/
 
 /-- Two measures are equal if they have equal restrictions on a spanning collection of sets
   (formulated using `Union`). -/
@@ -786,7 +786,7 @@ namespace Measure
 
 section Subtype
 
-/-! ### Subtype of a measure space -/
+/-! ## Subtype of a measure space -/
 
 section ComapAnyMeasure
 
@@ -970,7 +970,7 @@ theorem ae_restrict_iff_subtype {m0 : MeasurableSpace α} {μ : Measure α} {s :
 variable [MeasureSpace α] {s t : Set α}
 
 /-!
-### Volume on `s : Set α`
+## Volume on `s : Set α`
 
 Note the instance is provided earlier as `Subtype.measureSpace`.
 -/

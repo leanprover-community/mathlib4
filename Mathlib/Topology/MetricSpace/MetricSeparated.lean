@@ -87,7 +87,7 @@ lemma IsSeparated.image_antilipschitz {ε K₁ : ℝ≥0} {f : X → Y}
   exact ENNReal.coe_div hK₁.ne' ▸ ENNReal.div_lt_of_lt_mul hmul
 
 /-!
-### Metric separated pairs of sets
+## Metric separated pairs of sets
 
 In this section we define the predicate `Metric.AreSeparated`. We say that two sets in an
 (extended) metric space are _metric separated_ if the (extended) distance between `x ∈ s` and

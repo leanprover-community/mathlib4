@@ -150,7 +150,7 @@ end CLMCompApply
 
 section ContinuousMultilinearApplyConst
 
-/-! ### Derivative of the application of continuous multilinear maps to a constant -/
+/-! ## Derivative of the application of continuous multilinear maps to a constant -/
 
 variable {ι : Type*}
   {M : ι → Type*} [∀ i, NormedAddCommGroup (M i)] [∀ i, NormedSpace 𝕜 (M i)]
@@ -237,7 +237,7 @@ end ContinuousMultilinearApplyConst
 section ContinuousAlternatingMapApplyConst
 
 /-!
-### Derivative of the application of continuous alternating maps to a constant
+## Derivative of the application of continuous alternating maps to a constant
 
 Given a differentiable family of continuous alternating maps `c : E → F [⋀^ι]→L[𝕜] G`
 and a tuple of vectors `u : ι → F`,
