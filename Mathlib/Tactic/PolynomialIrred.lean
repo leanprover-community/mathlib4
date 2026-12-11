@@ -46,6 +46,9 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
   | some (.rabin p) => ofExcept (← proveRabin p l hprim)
   | none =>
     let smallPrimes := Primality.smallPrimes rabinSearchBound
+    -- TODO: a prime that does not work can take all `n` rounds of Rabin's test to be rejected,
+    -- where `n` is the degree. Testing coprimality in every round up to `n / 2` would reject it
+    -- sooner, but would add unneeded tests for a prime that works.
     for p in smallPrimes do
       if let .ok pf ← proveRabin p l hprim then return pf
     throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound} \

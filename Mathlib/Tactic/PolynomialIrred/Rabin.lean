@@ -114,53 +114,48 @@ def RabinState.init (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) : RabinState p fQ n :
 /-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not coprime
 to the polynomial, which is then not irreducible modulo `p`). -/
 def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ n) (b : ℕ)
-    (fp : List (ZMod p)) (hp : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
+    (fp : List (ZMod p)) (hp0 : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
   let ⟨m, g, hm⟩ := s
-  -- TODO: a polynomial that is reducible modulo `p` is not coprime to `X ^ p ^ m - X` for some
-  -- `0 < m ≤ n / 2`, which need not divide `n`. Testing every such `m` would let a search reject
-  -- `p` after a few rounds, but a `p` that works would pay for tests that its certificate does
-  -- not use.
   let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
-      let some hc := proveIsCoprime? b fp fQ hp g q(($hm).pow_eq) | return none
-      pure q(fun _ ↦ $hc)
+      let some h := proveIsCoprime? b fp fQ hp0 g q(($hm).pow_eq) | return none
+      pure q(fun _ ↦ $h)
     else
       let hd ← mkDecideProofQ q(¬ $m ∣ $n)
       pure q(fun hmn ↦ absurd hmn $hd)
-  let ⟨g', hg⟩ := provePow b fp fQ hp g p
+  let ⟨g', hg⟩ := evalPow b fp fQ hp0 g p
   return some ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
-/-- Proves `Irreducible (ofCoeffList l)` by Rabin's test modulo `p`, for a list `l` of at least two
+/-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least two
 coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives no
 certificate, and throws when `p` is not prime. -/
-def proveRabin (p : ℕ) (l : List ℤ) (hprim : Q(coeffGcd $l = 1)) :
-    MetaM (Except MessageData Q(Irreducible (ofCoeffList $l))) := do
+def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
+    MetaM (Except MessageData Q(Irreducible (ofCoeffList $f))) := do
   let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
-  if (l.getLastD 0).natAbs % p == 0 then
+  if (f.getLastD 0).natAbs % p == 0 then
     return .error m!"{p} divides the leading coefficient of the polynomial"
   let notIrreducible := m!"the polynomial is not irreducible modulo {p}"
-  -- One term for `l`, shared by every statement below (each `$l` would build its own copy).
-  have lQ : Q(List ℤ) := toExpr l
-  have hprim : Q(coeffGcd $lQ = 1) := hprim
-  let fp : List (ZMod p) := l.map Int.cast
-  have n : ℕ := l.length - 1
+  -- One term for `f`, shared by every statement below (each `$f` would build its own copy).
+  have fQ : Q(List ℤ) := toExpr f
+  have hprim : Q(coeffGcd $fQ = 1) := hprim
+  let fp : List (ZMod p) := f.map Int.cast
+  have n : ℕ := f.length - 1
   -- The two sides of every equation that `mulModCheck` tests below have a value at `1` below `b`
-  -- (the left side is a sum of two products of polynomials with at most `l.length` coefficients,
+  -- (the left side is a sum of two products of polynomials with at most `f.length` coefficients,
   -- all below `p`, and the right side equals it).
-  have b : ℕ := 2 * (l.length * p) ^ 2
+  have b : ℕ := 2 * (f.length * p) ^ 2
   have hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
-  let mut s := RabinState.init p lQ n
-  for _ in 0...n do
+  let mut s := RabinState.init p fQ n
+  while s.m < n do
     let some s' ← s.next? b fp hp0 | return .error notIrreducible
     s := s'
   let ⟨_, g, h⟩ := s
-  -- After `n` rounds the state is at `m = n`.
-  have h : Q(RabinInvariant $p $lQ $n $n $(g.lit)) := h
-  let some hg := proveEqX? b fp lQ hp0 g | return .error notIrreducible
-  let hlc ← mkDecideProofQ q((List.getD $lQ $n 0).natAbs % $p ≠ 0)
-  have hn : Q(List.length $lQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
+  have h : Q(RabinInvariant $p $fQ $n $n $(g.lit)) := h
+  let some hg := proveEqX? b fp fQ hp0 g | return .error notIrreducible
+  let hlc ← mkDecideProofQ q((List.getD $fQ $n 0).natAbs % $p ≠ 0)
+  have hn : Q(List.length $fQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
   let hn0 ← mkDecideProofQ q($n ≠ 0)
-  have pf : Q(Irreducible (ofCoeffList $l)) :=
+  have pf : Q(Irreducible (ofCoeffList $f)) :=
     (q(($h).irreducible $hp $hprim $hlc $hn $hn0 $hg) : Expr)
   return .ok pf
 

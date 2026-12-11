@@ -19,7 +19,7 @@ public import Mathlib.RingTheory.AdjoinRoot
 
 `mulModCheck` checks a product of polynomials modulo a prime `p` and a polynomial `f` on lists of
 coefficients, by evaluating both sides of an equation over `ℕ` at one large number.
-`proveMul`, `provePow` and `proveEqX?` use it to prove products, powers and equations in
+`evalMul`, `evalPow` and `proveEqX?` use it to prove products, powers and equations in
 `AdjoinRoot (f.map (Int.castRingHom (ZMod p)))`, and `proveIsCoprime?` to prove coprimality to `f`.
 -/
 
@@ -28,10 +28,10 @@ open Polynomial
 namespace Mathlib.Tactic.PolynomialIrred
 
 /-- The polynomial with coefficients `f` reduced into `[0, p)` is `f` modulo `p`. -/
-theorem map_ofCoeffList_toNat_emod {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
+theorem map_ofCoeffList_toNat_emod {p : ℕ} (hp0 : p ≠ 0) (f : List ℤ) :
     (ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat)).map (Nat.castRingHom (ZMod p)) =
       (ofCoeffList f).map (Int.castRingHom (ZMod p)) := by
-  simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp]
+  simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp0]
 
 end Mathlib.Tactic.PolynomialIrred
 
@@ -97,7 +97,7 @@ theorem polyMod_one : polyMod p f [1] = 1 := by
 theorem polyMod_X : polyMod p f [0, 1] = AdjoinRoot.root _ := by
   simp [polyMod, ofCoeffList_cons]
 
-theorem polyMod_mul_polyMod_of_mulModCheck (hp : p ≠ 0)
+theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
     (hc : mulModCheck b p f g h q r c = true) :
     polyMod p f g * polyMod p f h = polyMod p f r := by
   simp only [mulModCheck, Bool.and_eq_true] at hc
@@ -107,7 +107,7 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp : p ≠ 0)
     eq_of_eval_eq_of_eval_one_lt (b := b) (by simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2)
-  simpa [polyMod, map_ofCoeffList_toNat_emod hp] using
+  simpa [polyMod, map_ofCoeffList_toNat_emod hp0] using
     congrArg (fun P ↦ AdjoinRoot.mk (ofCoeffListZMod p f) (P.map (Nat.castRingHom (ZMod p)))) key
 
 theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
@@ -201,7 +201,7 @@ def CoeffListLit.toZMod {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.coeffs
 /- The functions below take the modulus twice. Their statements share the term `fQ` for its
 integer coefficients, and their computations use the values `fp` of those coefficients modulo `p`.
 Every `mulModCheck` evaluates at `b`. -/
-variable {p : ℕ} (b : ℕ) (fp : List (ZMod p)) (fQ : Q(List ℤ)) (hp : Q($p ≠ 0))
+variable {p : ℕ} (b : ℕ) (fp : List (ZMod p)) (fQ : Q(List ℤ)) (hp0 : Q($p ≠ 0))
 
 /-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `quot` is the
 quotient of `g * h - r` by `f` modulo `p` and the coefficients of `r` are below `p`. -/
@@ -213,33 +213,33 @@ def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
     (coeffMul negQuot.coeffs (fp.map ZMod.val))).map (· / p)
   have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(negQuot.lit) $(r.lit) $c = true) :=
     reflBoolTrue
-  q(polyMod_mul_polyMod_of_mulModCheck $hp $hc)
+  q(polyMod_mul_polyMod_of_mulModCheck $hp0 $hc)
 
 /-- The remainder `r` of `g * h` modulo `f`, with a proof of
 `polyMod p f g * polyMod p f h = polyMod p f r`. -/
-def proveMul (g h : CoeffListLit) : (r : CoeffListLit) ×
+def evalMul (g h : CoeffListLit) : (r : CoeffListLit) ×
     Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
       polyMod $p $fQ $(r.lit)) :=
   let (quot, rem) := divMod (coeffMul g.toZMod h.toZMod) fp
   have r := CoeffListLit.ofZMod rem
-  ⟨r, certifyMul b fp fQ hp g h quot r⟩
+  ⟨r, certifyMul b fp fQ hp0 g h quot r⟩
 
 /-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
 `polyMod p f g ^ e = polyMod p f r` by repeated squaring. -/
-partial def provePow (g : CoeffListLit) (e : ℕ) :
+partial def evalPow (g : CoeffListLit) (e : ℕ) :
     (r : CoeffListLit) × Q((polyMod $p $fQ $(g.lit)) ^ $e = polyMod $p $fQ $(r.lit)) :=
   match e with
   | 1 => ⟨g, q(pow_one _)⟩
   | e =>
     have e₂ : ℕ := e / 2
-    let ⟨y, hy⟩ := provePow g e₂
-    let ⟨z, hz⟩ := proveMul b fp fQ hp y y
+    let ⟨y, hy⟩ := evalPow g e₂
+    let ⟨z, hz⟩ := evalMul b fp fQ hp0 y y
     if e % 2 = 0 then
       have he : Q($e = 2 * $e₂) := (q(Eq.refl $e) : Expr)
       ⟨z, q(pow_eq_of_eq_two_mul $he $hy $hz)⟩
     else
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
-      let ⟨w, hw⟩ := proveMul b fp fQ hp z g
+      let ⟨w, hw⟩ := evalMul b fp fQ hp0 z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
 /-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
@@ -252,7 +252,7 @@ def proveIsCoprime? (g : CoeffListLit) {e : Q(ℕ)}
   have u := CoeffListLit.ofZMod (invMod fp d)
   let (quot, rem) := divMod (coeffMul u.toZMod d) fp
   if rem == [1] then
-    have hmul := certifyMul b fp fQ hp u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
+    have hmul := certifyMul b fp fQ hp0 u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
     some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
   else none
 
@@ -262,7 +262,7 @@ def proveEqX? (g : CoeffListLit) :
     Option Q(polyMod $p $fQ $(g.lit) = polyMod $p $fQ [0, 1]) :=
   let (quot, rem) := divMod (coeffAddSmul (-1) [0, 1] g.toZMod) fp
   if rem.isEmpty then
-    have hmul := certifyMul b fp fQ hp g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
+    have hmul := certifyMul b fp fQ hp0 g ⟨[1], q([1])⟩ quot ⟨[0, 1], q([0, 1])⟩
     some q(polyMod_eq_of_mul_one_eq $hmul)
   else none
 
