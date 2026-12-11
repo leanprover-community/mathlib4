@@ -19,8 +19,8 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 (with respect to `m`): we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`.
 
 * `MonomialOrder.div hb f` furnishes
-  - a finitely supported family `g : ι →₀ MvPolynomial σ R`
-  - and a “remainder” `r : MvPolynomial σ R`
+  * a finitely supported family `g : ι →₀ MvPolynomial σ R`
+  * and a “remainder” `r : MvPolynomial σ R`
     such that the three properties hold:
     1. One has `f = ∑ (g i) * (b i) + r`
     2. For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
@@ -218,7 +218,7 @@ after a `decreasing_by` block with focus dots.
 See https://github.com/leanprover/lean4/issues/12573
 -/
 
-/-- Division by a *set* of multivariate polynomials
+/-- Division by a _set_ of multivariate polynomials
 whose leading coefficients are invertible with respect to a monomial order -/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :

@@ -24,7 +24,7 @@ All orderings are preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, T.Y. Lam][lam_1984]
+- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
 -/
 
 @[expose] public section

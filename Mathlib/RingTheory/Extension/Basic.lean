@@ -15,10 +15,10 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 ## Main definitions
 
-- `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
+* `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
   surjection `P →ₐ[R] R`.
 
-- `Algebra.Extension.Hom`: Given a commuting square
+* `Algebra.Extension.Hom`: Given a commuting square
   ```
   R --→ P -→ S
   |          |
@@ -27,7 +27,7 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
   ```
   A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 
-- `Algebra.Extension.Cotangent`:
+* `Algebra.Extension.Cotangent`:
   The cotangent space w.r.t. an extension `P → S` by `I`, i.e. the space `I/I²`.
 -/
 

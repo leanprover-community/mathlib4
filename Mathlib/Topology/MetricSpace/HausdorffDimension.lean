@@ -16,8 +16,8 @@ import Mathlib.Analysis.Convex.Intrinsic
 The Hausdorff dimension of a set `X` in an (extended) metric space is the unique number
 `dimH s : ℝ≥0∞` such that for any `d : ℝ≥0` we have
 
-- `μH[d] s = 0` if `dimH s < d`, and
-- `μH[d] s = ∞` if `d < dimH s`.
+* `μH[d] s = 0` if `dimH s < d`, and
+* `μH[d] s = ∞` if `d < dimH s`.
 
 In this file we define `dimH s` to be the Hausdorff dimension of `s`, then prove some basic
 properties of Hausdorff dimension.

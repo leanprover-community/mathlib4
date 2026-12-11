@@ -19,12 +19,12 @@ positive semidefinite matrices.
 
 ## Main definitions
 
-- `RKHS`: the class of reproducing kernel Hilbert spaces
-- `RKHS.eval`: the evaluation operator of a RKHS.
-- `RKHS.kerFun`: the kernel functions of a RKHS.
-- `RKHS.kernel`: the kernel of a RKHS as a matrix.
-- `RKHS.OfKernel`: RKHS constructed from a positive semidefinite matrix.
-- `RKHS.outerKernel`: the kernel generated from a function `f : X → V` with the rank-one operators
+* `RKHS`: the class of reproducing kernel Hilbert spaces
+* `RKHS.eval`: the evaluation operator of a RKHS.
+* `RKHS.kerFun`: the kernel functions of a RKHS.
+* `RKHS.kernel`: the kernel of a RKHS as a matrix.
+* `RKHS.OfKernel`: RKHS constructed from a positive semidefinite matrix.
+* `RKHS.outerKernel`: the kernel generated from a function `f : X → V` with the rank-one operators
   `⟪f y, ·⟫ • f x` as its entries.
 
 ## Main results
@@ -48,12 +48,12 @@ positive semidefinite matrices.
 
 ## TODO
 
-- Privatize `RKHS.H₀`
+* Privatize `RKHS.H₀`
 
 ## References
 
 * [Paulsen, Vern I. and Raghupathi, Mrinal,
-  *An introduction to the theory of reproducing kernel Hilbert spaces*][MR3526117]
+  _An introduction to the theory of reproducing kernel Hilbert spaces_][MR3526117]
 -/
 
 public noncomputable section

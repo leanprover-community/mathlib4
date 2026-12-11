@@ -49,8 +49,8 @@ naturality proofs in this file (both lemmas are in the `CompHausLike.LocallyCons
 * `CompHausLike.LocallyConstant.functor`: the functor from the category of sets to the category of
   sheaves for the coherent topology on `CompHausLike P`, which takes a set `X` to
   `LocallyConstant - X`
-  - `CondensedSet.LocallyConstant.functor` is the above functor in the case of condensed sets.
-  - `LightCondSet.LocallyConstant.functor` is the above functor in the case of light condensed sets.
+  * `CondensedSet.LocallyConstant.functor` is the above functor in the case of condensed sets.
+  * `LightCondSet.LocallyConstant.functor` is the above functor in the case of light condensed sets.
 
 * `CompHausLike.LocallyConstant.adjunction`: the functor described above is left adjoint to the
   "underlying set" functor `(sheafSections _ _).obj ⟨CompHausLike.of P PUnit.{u + 1}⟩`, which takes

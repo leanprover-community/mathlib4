@@ -14,7 +14,7 @@ public import Mathlib.Topology.Order.DenselyOrdered
 /-!
 # Proper cones
 
-We define a *proper cone* as a closed, pointed cone. Proper cones are used in defining conic
+We define a _proper cone_ as a closed, pointed cone. Proper cones are used in defining conic
 programs which generalize linear programs. A linear program is a conic program for the positive
 cone. We then prove Farkas' lemma for conic programs following the proof in the reference below.
 Farkas' lemma is equivalent to strong duality. So, once we have the definitions of conic and
@@ -31,11 +31,11 @@ assuming `𝕜` is a dense topological field.
 
 The next steps are:
 
-- Add `ConvexConeClass` that extends `SetLike` and replace the below instance
-- Define primal and dual cone programs and prove weak duality.
-- Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
-- Define linear programs and prove LP duality as a special case of cone duality.
-- Find a better reference (textbook instead of lecture notes).
+* Add `ConvexConeClass` that extends `SetLike` and replace the below instance
+* Define primal and dual cone programs and prove weak duality.
+* Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
+* Define linear programs and prove LP duality as a special case of cone duality.
+* Find a better reference (textbook instead of lecture notes).
 
 ## References
 

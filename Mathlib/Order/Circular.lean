@@ -17,14 +17,14 @@ This file defines circular preorders, circular partial orders and circular order
 ## Hierarchy
 
 * A ternary "betweenness" relation `btw : α → α → α → Prop` forms a `CircularOrder` if it is
-  - reflexive: `btw a a a`
-  - cyclic: `btw a b c → btw b c a`
-  - antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
-  - total: `btw a b c ∨ btw c b a`
+  * reflexive: `btw a a a`
+  * cyclic: `btw a b c → btw b c a`
+  * antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
+  * total: `btw a b c ∨ btw c b a`
 
   along with a strict betweenness relation `sbtw : α → α → α → Prop` which respects
   `sbtw a b c ↔ btw a b c ∧ ¬ btw c b a`, analogously to how `<` and `≤` are related, and is
-  - transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
+  * transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
 
 * A `CircularPartialOrder` drops totality.
 * A `CircularPreorder` further drops antisymmetry.

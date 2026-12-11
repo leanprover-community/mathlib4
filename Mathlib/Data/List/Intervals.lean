@@ -18,11 +18,11 @@ and strictly less than `n`.
 
 ## TODO
 
-- Define `Ioo` and `Icc`, state basic lemmas about them.
-- Also do the versions for integers?
-- One could generalise even further, defining 'locally finite partial orders', for which
+* Define `Ioo` and `Icc`, state basic lemmas about them.
+* Also do the versions for integers?
+* One could generalise even further, defining 'locally finite partial orders', for which
   `Set.Ico a b` is `[Finite]`, and 'locally finite total orders', for which there is a list model.
-- Once the above is done, get rid of `Int.range` (and maybe `List.range'`?).
+* Once the above is done, get rid of `Int.range` (and maybe `List.range'`?).
 -/
 
 @[expose] public section

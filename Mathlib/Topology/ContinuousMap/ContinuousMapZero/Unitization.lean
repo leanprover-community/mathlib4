@@ -17,7 +17,7 @@ with inverse given by `fun f ↦ (f 0, fun x ↦ f x - f 0)`.
 
 ## Main declarations
 
-+ `ContinuousMapZero.unitizationStarAlgEquiv`: the star algebra isomorphism
+* `ContinuousMapZero.unitizationStarAlgEquiv`: the star algebra isomorphism
   `Unitization R C(X, R)₀ ≃⋆ₐ[R] C(X, R)`
 -/
 

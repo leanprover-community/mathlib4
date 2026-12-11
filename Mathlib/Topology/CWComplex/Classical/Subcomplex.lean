@@ -20,7 +20,7 @@ The definition of subcomplexes is in the file `Mathlib/Topology/CWComplex/Classi
 
 ## References
 
-* [K. Jänich, *Topology*][Janich1984]
+* [K. Jänich, _Topology_][Janich1984]
 -/
 
 public section

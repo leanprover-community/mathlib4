@@ -35,7 +35,7 @@ In practice, `A` is often assumed to be a convex set.
 
 ## References
 
-See chapter 8 of [Barry Simon, *Convexity*][simon2011]
+See chapter 8 of [Barry Simon, _Convexity_][simon2011]
 
 ## TODO
 

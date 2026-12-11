@@ -105,10 +105,10 @@ section singlePass
 initialize registerTraceClass `Meta.grewrite
 
 /-- The congruence loop keeps track of its progress using 3 states.
-- Each rewrite starts off as `noMatch`.
-- As soon as a rewrite has successfully been applied with `GRewriteLemma.apply`,
+* Each rewrite starts off as `noMatch`.
+* As soon as a rewrite has successfully been applied with `GRewriteLemma.apply`,
   this switches to `matched`. In this state we continue trying to rewrite.
-- When the rewrite lemma is not valid anymore in the local context, i.e. if the lemma depends on a
+* When the rewrite lemma is not valid anymore in the local context, i.e. if the lemma depends on a
   free variable that is not in scope anymore, then we switch to `matchedOutOfScope`.
   In this state we stop trying to rewrite.
 -/

@@ -112,9 +112,9 @@ structure InstanceOfConcern where
 /--
 Gets the indices `i` (in ascending order) of the binders of a nested `.forallE`,
 `(x₀ : A₀) → (x₁ : A₁) → ⋯ → X`, such that
-- the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
--  `p Aᵢ` is `true`
-- The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
+* the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
+*  `p Aᵢ` is `true`
+* The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
 
 This is like `getForallUnusedInstanceBinderIdxsWhere`, but ignores dependence that arises from
 within proof terms.
@@ -249,12 +249,12 @@ section Decidable
 /--
 Checks if `type` is an application of (or forall with return type which is an application of) a
 `Decidable*` constant. Specifically, checks if the constant is one of:
-- `Decidable`
-- `DecidablePred`
-- `DecidableRel`
-- `DecidableEq`
-- `DecidableLE`
-- `DecidableLT`
+* `Decidable`
+* `DecidablePred`
+* `DecidableRel`
+* `DecidableEq`
+* `DecidableLE`
+* `DecidableLT`
 
 Ignores metadata and cleans up annotations.
 -/

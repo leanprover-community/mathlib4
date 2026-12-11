@@ -14,11 +14,11 @@ import Mathlib.SetTheory.Cardinal.NatCard
 
 In a simple graph,
 
-* A *trail* is a walk whose edges each appear no more than once.
-* A *circuit* is a nonempty trail whose first and last vertices are the
+* A _trail_ is a walk whose edges each appear no more than once.
+* A _circuit_ is a nonempty trail whose first and last vertices are the
   same.
-* A *path* is a trail whose vertices appear no more than once.
-* A *cycle* is a nonempty trail whose first and last vertices are the
+* A _path_ is a trail whose vertices appear no more than once.
+* A _cycle_ is a nonempty trail whose first and last vertices are the
   same and whose vertices except for the first appear no more than once.
 
 **Warning:** graph theorists mean something different by "path" than do homotopy theorists.
@@ -56,22 +56,22 @@ variable {G G'} {u u' v w : V} {p : G.Walk u v} {f : G →g G'}
 
 /-! ### Trails, paths, circuits, cycles -/
 
-/-- A *trail* is a walk with no repeating edges. -/
+/-- A _trail_ is a walk with no repeating edges. -/
 @[mk_iff isTrail_def]
 structure IsTrail {u v : V} (p : G.Walk u v) : Prop where
   edges_nodup : p.edges.Nodup
 
-/-- A *path* is a walk with no repeating vertices.
+/-- A _path_ is a walk with no repeating vertices.
 Use `SimpleGraph.Walk.IsPath.mk'` for a simpler constructor. -/
 structure IsPath {u v : V} (p : G.Walk u v) : Prop extends isTrail : IsTrail p where
   support_nodup : p.support.Nodup
 
-/-- A *circuit* at `u : V` is a nonempty trail beginning and ending at `u`. -/
+/-- A _circuit_ at `u : V` is a nonempty trail beginning and ending at `u`. -/
 @[mk_iff isCircuit_def]
 structure IsCircuit {u : V} (p : G.Walk u u) : Prop extends isTrail : IsTrail p where
   ne_nil : p ≠ nil
 
-/-- A *cycle* at `u : V` is a circuit at `u` whose only repeating vertex
+/-- A _cycle_ at `u : V` is a circuit at `u` whose only repeating vertex
 is `u` (which appears exactly twice). -/
 structure IsCycle {u : V} (p : G.Walk u u) : Prop extends isCircuit : IsCircuit p where
   support_nodup : p.support.tail.Nodup

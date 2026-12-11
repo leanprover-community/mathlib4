@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Polynomial.Content
 
 /-! # The Eisenstein criterion
 
-- `Polynomial.generalizedEisenstein` :
+* `Polynomial.generalizedEisenstein` :
   Let `R` be an integral domain
   and let `K` an `R`-algebra which is a field
   Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.
