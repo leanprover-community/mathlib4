@@ -42,8 +42,9 @@ namespace Nat
 
 open Finset
 
-/-- A variant of the traditional prime counting function which gives the number of primes
-*strictly* less than the input. More convenient for avoiding off-by-one errors.
+/--
+A variant of the traditional prime counting function which gives the number of primes
+_strictly_ less than the input. More convenient for avoiding off-by-one errors.
 
 With `open scoped Nat.Prime`, this has notation `π'`.
 -/

@@ -13,9 +13,9 @@ import Mathlib.Algebra.Algebra.Tower
 /-!
 # Quasiregularity and quasispectrum
 
-For a non-unital ring `R`, an element `r : R` is *quasiregular* if it is invertible in the monoid
+For a non-unital ring `R`, an element `r : R` is _quasiregular_ if it is invertible in the monoid
 `(R, ∘)` where `x ∘ y := y + x + x * y` with identity `0 : R`. We implement this both as a type
-synonym `PreQuasiregular` which has an associated `Monoid` instance (note: *not* an `AddMonoid`
+synonym `PreQuasiregular` which has an associated `Monoid` instance (note: _not_ an `AddMonoid`
 instance despite the fact that `0 : R` is the identity in this monoid) so that one may access
 the quasiregular elements of `R` as `(PreQuasiregular R)ˣ`, but also as a predicate
 `IsQuasiregular`.
@@ -28,12 +28,12 @@ with multiplicative invertibility, that we choose a `Monoid` (as opposed to an `
 structure on `PreQuasiregular`.  In addition, in unital rings, we even have
 `IsQuasiregular x ↔ IsUnit (1 + x)`.
 
-The *quasispectrum* of `a : A` (with respect to `R`) is defined in terms of quasiregularity, and
+The _quasispectrum_ of `a : A` (with respect to `R`) is defined in terms of quasiregularity, and
 this is the natural analogue of the `spectrum` for non-unital rings. Indeed, it is true that
 `quasispectrum R a = spectrum R a ∪ {0}` when `A` is unital.
 
 In Mathlib, the quasispectrum is the domain of the continuous functions associated to the
-*non-unital* continuous functional calculus.
+_non-unital_ continuous functional calculus.
 
 ## Main definitions
 

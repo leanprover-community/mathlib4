@@ -64,7 +64,7 @@ bundled as `Subshift A G`. Working inside a subshift is done by restriction.
 
 **Motivation.**
 
-If cylinders and shifts were defined only *inside* a subshift, local ergonomics
+If cylinders and shifts were defined only _inside_ a subshift, local ergonomics
 would improve but global operations would become awkward. For instance, to prove
 that for finite shape `U`:
 
@@ -77,7 +77,7 @@ Thus the file develops the theory ambiently, and subshifts reuse it by restricti
 
 **Working inside a subshift.**
 
-For `Y : Subshift A G`, cylinders and occurrence sets *inside `Y`* are simply
+For `Y : Subshift A G`, cylinders and occurrence sets _inside `Y`_ are simply
 preimages of the ambient ones under the inclusion `Y → (G → A)`. For example:
 
 `{ y : Y | ∀ i ∈ U, (y : G → A) i = (x : G → A) i } = (Subtype.val) ⁻¹' (cylinder U (x : G → A)).`
@@ -122,7 +122,7 @@ variable {A G : Type*} [Monoid G]
 /--
 The **left-translation shift** on configurations.
 
-We call *configuration* an element of `G → A`.
+We call _configuration_ an element of `G → A`.
 
 Given a configuration `x : G → A` and an element `g : G` of the monoid, the shifted configuration
 `mulShift g x` is defined by `(mulShift g x) h = x (g * h)`.
@@ -137,7 +137,7 @@ step to the left.
 -/
 @[to_additive /-- The **left-translation shift** on configurations, in additive notation.
 
-We call *configuration* an element of `G → A`.
+We call _configuration_ an element of `G → A`.
 
 Given a configuration `x : G → A` and an element `g : G` of the additive monoid,
 the shifted configuration `shift g x` is defined by `(shift g x) h = x (g + h)`.
@@ -184,10 +184,11 @@ section Cylinders
 
 variable {A G : Type*}
 
-/-- A *cylinder set* is the set of all configurations that agree with a given
+/--
+A _cylinder set_ is the set of all configurations that agree with a given
 reference configuration `x` on a fixed finite subset `U` of the index set `G`.
 
-The set `U` is called the *support* of the cylinder.
+The set `U` is called the _support_ of the cylinder.
 
 Intuitively, cylinders specify the "letters" on finitely many coordinates, while
 leaving all other coordinates free. For example, in the full shift `{0, 1}^ℤ`,
@@ -227,7 +228,8 @@ end Cylinders
 
 /-! ## Patterns and occurrences -/
 
-/-- A *subshift* on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
+/--
+A _subshift_ on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
 composed of:
 
 * `carrier`: the underlying set of allowed configurations.
@@ -247,7 +249,8 @@ section MulSubshiftDef
 variable (A : Type*) [TopologicalSpace A]
 variable (G : Type*) [Monoid G]
 
-/-- A *subshift* on an alphabet `A` over a multiplicative monoid `G` is a closed,
+/--
+A _subshift_ on an alphabet `A` over a multiplicative monoid `G` is a closed,
 shift-invariant subset of `G → A`, where the shift is given by left-multiplication.
 Formally, it is composed of:
 
@@ -282,7 +285,8 @@ def mulFullShift (A G) [TopologicalSpace A] [Monoid G] : MulSubshift A G where
   isClosed := isClosed_univ
   mapsTo := fun _ _ _ => trivial
 
-/-- A *pattern* is a finite configuration in the full shift `A^G`.
+/--
+A _pattern_ is a finite configuration in the full shift `A^G`.
 
 It consists of:
 
@@ -342,8 +346,9 @@ Formally: `x ∈ mulForbidden F` if and only if for every pattern `p ∈ F` and 
 monoid element `g : G`, the pattern `p` does not occur in `x` at position `g`.
 
 Intuitively, `mulForbidden F` is the shift space defined by declaring the finite set
-(or family) of patterns `F` to be *forbidden*. A configuration belongs to the subshift if and only
-it avoids all the forbidden patterns. -/
+(or family) of patterns `F` to be _forbidden_. A configuration belongs to the subshift if and only
+it avoids all the forbidden patterns.
+-/
 @[to_additive forbidden
 /--
 `forbidden F` is the set of configurations that avoid every pattern in `F`.
@@ -352,8 +357,9 @@ Formally: `x ∈ forbidden F` if and only if for every pattern `p ∈ F` and eve
 monoid element `g : G`, the pattern `p` does not occur in `x` at position `g`.
 
 Intuitively, `forbidden F` is the shift space defined by declaring the finite set
-(or family) of patterns `F` to be *forbidden*. A configuration belongs to the subshift if and only
-it avoids all the forbidden patterns. -/]
+(or family) of patterns `F` to be _forbidden_. A configuration belongs to the subshift if and only
+it avoids all the forbidden patterns.
+-/]
 def mulForbidden (F : Set (Pattern A G)) : Set (G → A) :=
   { x | ∀ p ∈ F, ∀ g : G, ¬ p.mulOccursInAt x g }
 
@@ -374,7 +380,7 @@ On input `h : G`, we proceed as follows:
   choose (noncomputably) `w ∈ p.support` with `v * w = h` and return `p.config w`;
 * otherwise return `default`.
 
-This definition does not assume left-cancellation; it only *chooses* a preimage.
+This definition does not assume left-cancellation; it only _chooses_ a preimage.
 Uniqueness (and the usual equations such as `Pattern.mulShift p v (v * w) = p.config w`)
 require a left-cancellation hypothesis and are proved in separate lemmas.
 -/
@@ -389,7 +395,7 @@ On input `h : G`, we proceed as follows:
   choose (noncomputably) `w ∈ p.support` with `v + w = h` and return `p.config w`;
 * otherwise return `default`.
 
-This definition does not assume left-cancellation; it only *chooses* a preimage.
+This definition does not assume left-cancellation; it only _chooses_ a preimage.
 Uniqueness (and the usual equations such as `Pattern.shift p v (v + w) = p.config w`)
 require a left-cancellation hypothesis and are proved in separate lemmas.
 -/]
@@ -500,7 +506,8 @@ lemma mapsTo_mulShift_mulForbidden {A G : Type*} [Inhabited A] [Monoid G]
 end Pattern
 
 open scoped Classical in
-/-- We call *occurrence set* for pattern `p` and position `g` the set of configurations
+/--
+We call _occurrence set_ for pattern `p` and position `g` the set of configurations
 in which a pattern `p` occurs at position `g`.
 
 This proves that it is exactly the cylinder corresponding to the
@@ -513,7 +520,8 @@ the configuration `x` agrees with the translated pattern `Pattern.mulShift p g`.
 (This uses `[IsLeftCancelMul G]` to identify the preimage along left-multiplication by `g`.)
 -/
 @[to_additive occursInAt_eq_cylinder
-  /-- We call *occurrence set* for pattern `p` and position `g` the set of configurations
+  /--
+  We call _occurrence set_ for pattern `p` and position `g` the set of configurations
 in which a pattern `p` occurs at position `g`.
 
 This proves that it is exactly the cylinder corresponding to the

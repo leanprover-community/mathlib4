@@ -25,7 +25,7 @@ and `λ = η - 1`.
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma* (see for example [washington_cyclotomic],
+This is a special case of the so-called _Kummer's lemma_ (see for example [washington_cyclotomic],
 Theorem 5.36).
 -/
 
@@ -97,7 +97,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /--
 If a unit `u` is congruent to an integer modulo `λ ^ 2`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma*. -/
+This is a special case of the so-called _Kummer's lemma_.
+-/
 theorem eq_one_or_neg_one_of_unit_of_congruent
     [NumberField K] [IsCyclotomicExtension {3} ℚ K] (hcong : ∃ n : ℤ, λ ^ 2 ∣ (u - n : 𝓞 K)) :
     u = 1 ∨ u = -1 := by

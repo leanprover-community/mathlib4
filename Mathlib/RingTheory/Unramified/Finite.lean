@@ -40,7 +40,7 @@ Let `S/R` be formally unramified and essentially of finite type.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+- [B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_][iversen]
 -/
 
 @[expose] public section

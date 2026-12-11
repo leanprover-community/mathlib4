@@ -19,7 +19,7 @@ extends to an embedding of E/F into K/F.
 
 ## References
 
-[Isaacs1980] *Roots of Polynomials in Algebraic Extensions of Fields*,
+[Isaacs1980] _Roots of Polynomials in Algebraic Extensions of Fields_,
 The American Mathematical Monthly
 -/
 

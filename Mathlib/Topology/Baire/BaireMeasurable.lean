@@ -85,7 +85,8 @@ We say a set is a `BaireMeasurableSet` if it differs from some Borel set by
 a meager set. This forms a σ-algebra.
 
 It is equivalent, and a more standard definition, to say that the set differs from
-some *open* set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen` -/
+some _open_ set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen`
+-/
 def BaireMeasurableSet (s : Set α) : Prop :=
   @MeasurableSet _ (eventuallyMeasurableSpace (borel _) (residual _)) s
 

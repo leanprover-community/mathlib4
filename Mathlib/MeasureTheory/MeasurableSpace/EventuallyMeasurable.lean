@@ -94,7 +94,8 @@ We say a function is `EventuallyMeasurable` with respect to a given
 `m`-measurable set modulo `l`.
 Warning: This is not always the same as being equal to some `m`-measurable function modulo `l`.
 In general it is weaker. See `Measurable.eventuallyMeasurable_of_eventuallyEq`.
-*TODO*: Add lemmas about when these are equivalent. -/
+_TODO_: Add lemmas about when these are equivalent.
+-/
 def EventuallyMeasurable (f : α → β) : Prop := @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
 
 variable {m l} {f g : α → β} {h : β → γ}

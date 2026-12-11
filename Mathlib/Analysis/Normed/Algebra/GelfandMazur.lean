@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Polynomial.Factorization
 /-!
 # A (new?) proof of the Gelfand-Mazur Theorem
 
-We provide a formalization of proofs of the following versions of the *Gelfand-Mazur Theorem*.
+We provide a formalization of proofs of the following versions of the _Gelfand-Mazur Theorem_.
 
 * `NormedAlgebra.Complex.algEquivOfNormMul`: if `F` is a nontrivial normed `ℂ`-algebra
   with multiplicative norm, then we obtain a `ℂ`-algebra equivalence with `ℂ`.
@@ -34,7 +34,7 @@ We provide a formalization of proofs of the following versions of the *Gelfand-M
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
-[A. Ostrowski, *Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)*
+[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_
   (Section 7)][ostrowski1916].
 See also the concise version provided by Peter Scholze on
 [Math Overflow](https://mathoverflow.net/questions/10535/ways-to-prove-the-fundamental-theorem-of-algebra/420803#420803).

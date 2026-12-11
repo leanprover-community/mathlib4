@@ -166,7 +166,8 @@ lemma norm_tsum_smoothNumbers_sub_tsum_lt (hsum : Summable f) (hf₀ : f 0 = 0)
   exact mem_range.mpr <| (lt_of_mem_primesBelow hp).trans_le hN
 
 include hf₁ hmul in
-/-- The *Euler Product* for multiplicative (on coprime arguments) functions.
+/--
+The _Euler Product_ for multiplicative (on coprime arguments) functions.
 
 If `f : ℕ → R`, where `R` is a complete normed commutative ring, `f 0 = 0`, `f 1 = 1`, `f` is
 multiplicative on coprime arguments, and `‖f ·‖` is summable, then
@@ -188,7 +189,8 @@ theorem eulerProduct_hasProd (hsum : Summable (‖f ·‖)) (hf₀ : f 0 = 0) :
   exact hN₀ s fun p hp ↦ hs <| mem_range.mpr <| lt_of_mem_primesBelow hp
 
 include hf₁ hmul in
-/-- The *Euler Product* for multiplicative (on coprime arguments) functions.
+/--
+The _Euler Product_ for multiplicative (on coprime arguments) functions.
 
 If `f : ℕ → R`, where `R` is a complete normed commutative ring, `f 0 = 0`, `f 1 = 1`, `f` is
 multiplicative on coprime arguments, and `‖f ·‖` is summable, then
@@ -202,7 +204,8 @@ theorem eulerProduct_hasProd_mulIndicator (hsum : Summable (‖f ·‖)) (hf₀ 
 
 open Filter in
 include hf₁ hmul in
-/-- The *Euler Product* for multiplicative (on coprime arguments) functions.
+/--
+The _Euler Product_ for multiplicative (on coprime arguments) functions.
 
 If `f : ℕ → R`, where `R` is a complete normed commutative ring, `f 0 = 0`, `f 1 = 1`, `f` is
 multiplicative on coprime arguments, and `‖f ·‖` is summable, then
@@ -219,7 +222,8 @@ theorem eulerProduct (hsum : Summable (‖f ·‖)) (hf₀ : f 0 = 0) :
   simpa only [F, H]
 
 include hf₁ hmul in
-/-- The *Euler Product* for multiplicative (on coprime arguments) functions.
+/--
+The _Euler Product_ for multiplicative (on coprime arguments) functions.
 
 If `f : ℕ → R`, where `R` is a complete normed commutative ring, `f 0 = 0`, `f 1 = 1`, `f` is
 multiplicative on coprime arguments, and `‖f ·‖` is summable, then
@@ -239,7 +243,8 @@ namespace ArithmeticFunction
 
 open EulerProduct
 
-/-- The *Euler Product* for a multiplicative arithmetic function `f` with values in a
+/--
+The _Euler Product_ for a multiplicative arithmetic function `f` with values in a
 complete normed commutative ring `R`: if `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, ∑' e, f (p ^ e) = ∑' n, f n`.
 This version is stated in terms of `HasProd`.
@@ -250,7 +255,8 @@ nonrec theorem IsMultiplicative.eulerProduct_hasProd {f : ArithmeticFunction R}
   eulerProduct_hasProd hf.1 hf.2 hsum f.map_zero
 
 open Filter in
-/-- The *Euler Product* for a multiplicative arithmetic function `f` with values in a
+/--
+The _Euler Product_ for a multiplicative arithmetic function `f` with values in a
 complete normed commutative ring `R`: if `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, ∑' e, f (p ^ e) = ∑' n, f n`.
 This version is stated in the form of convergence of finite partial products.
@@ -260,7 +266,8 @@ nonrec theorem IsMultiplicative.eulerProduct {f : ArithmeticFunction R} (hf : f.
     Tendsto (fun n : ℕ ↦ ∏ p ∈ primesBelow n, ∑' e, f (p ^ e)) atTop (𝓝 (∑' n, f n)) :=
   eulerProduct hf.1 hf.2 hsum f.map_zero
 
-/-- The *Euler Product* for a multiplicative arithmetic function `f` with values in a
+/--
+The _Euler Product_ for a multiplicative arithmetic function `f` with values in a
 complete normed commutative ring `R`: if `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, ∑' e, f (p ^ e) = ∑' n, f n`.
 -/
@@ -344,7 +351,8 @@ lemma prod_primesBelow_geometric_eq_tsum_smoothNumbers {f : ℕ →* F} (hsum : 
   rw [smoothNumbers_eq_factoredNumbers, primesBelow]
   exact prod_filter_prime_geometric_eq_tsum_factoredNumbers hsum _
 
-/-- The *Euler Product* for completely multiplicative functions.
+/--
+The _Euler Product_ for completely multiplicative functions.
 
 If `f : ℕ →*₀ F`, where `F` is a complete normed field and `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, (1 - f p)⁻¹ = ∑' n, f n`.
@@ -357,7 +365,8 @@ theorem eulerProduct_completely_multiplicative_hasProd {f : ℕ →*₀ F} (hsum
   simpa only [map_pow, H]
     using eulerProduct_hasProd f.map_one (fun {m n} _ ↦ f.map_mul m n) hsum f.map_zero
 
-/-- The *Euler Product* for completely multiplicative functions.
+/--
+The _Euler Product_ for completely multiplicative functions.
 
 If `f : ℕ →*₀ F`, where `F` is a complete normed field and `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, (1 - f p)⁻¹ = ∑' n, f n`.
@@ -367,7 +376,8 @@ theorem eulerProduct_completely_multiplicative_tprod {f : ℕ →*₀ F} (hsum :
   (eulerProduct_completely_multiplicative_hasProd hsum).tprod_eq
 
 open Filter in
-/-- The *Euler Product* for completely multiplicative functions.
+/--
+The _Euler Product_ for completely multiplicative functions.
 
 If `f : ℕ →*₀ F`, where `F` is a complete normed field and `‖f ·‖` is summable, then
 `∏' p : Nat.Primes, (1 - f p)⁻¹ = ∑' n, f n`.

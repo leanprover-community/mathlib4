@@ -41,7 +41,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
 In particular:
 
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
-  taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
+  taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all _cofinite_ sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since
   `s` belongs to the indexing set of the inductive limit.
 
@@ -60,10 +60,10 @@ and that the topology for a general `𝓕` is indeed the expected inductive limi
   inductive limit / final topology associated to the natural maps
   `Πʳ i, [R i, A i]_[𝓟 S] → Πʳ i, [R i, A i]_[𝓕]`, where `𝓕 ≤ 𝓟 S`.
 * `RestrictedProduct.continuous_dom`: a map from `Πʳ i, [R i, A i]_[𝓕]` is continuous
-  *if and only if* its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]` (with `𝓕 ≤ 𝓟 s`) is continuous.
+  _if and only if_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]` (with `𝓕 ≤ 𝓟 s`) is continuous.
   * `RestrictedProduct.continuous_dom_prod_left`: assume that each `A i` is an **open** subset of
     `R i`. Then, for any topological space `Y`, a map from `Y × Πʳ i, [R i, A i]` is continuous
-    *if and only if* its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite)
+    _if and only if_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite)
     is continuous.
 
 * `RestrictedProduct.isTopologicalGroup`: if each `R i` is a topological group and each `A i` is an
@@ -121,7 +121,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
 In particular:
 
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
-  taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
+  taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all _cofinite_ sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since
   `s` belongs to the indexing set of the inductive limit.
 
@@ -248,8 +248,9 @@ def homeoBot : (Π i, R i) ≃ₜ (Πʳ i, [R i, A i]_[⊥]) where
   continuous_toFun := continuous_rng_of_bot.mpr <| continuous_pi fun i ↦ continuous_apply i
   continuous_invFun := continuous_pi continuous_eval
 
-/-- Assume that `S` is a subset of `ι` with finite complement, that each `R i` is weakly locally
-compact, and that `A i` is *compact* for all `i ∈ S`. Then the restricted product
+/--
+Assume that `S` is a subset of `ι` with finite complement, that each `R i` is weakly locally
+compact, and that `A i` is _compact_ for all `i ∈ S`. Then the restricted product
 `Πʳ i, [R i, A i]_[𝓟 S]` is locally compact.
 
 Note: we spell "`S` has finite complement" as `cofinite ≤ 𝓟 S`.
@@ -299,8 +300,9 @@ theorem topologicalSpace_eq_iSup :
       .coinduced (inclusion R A hS) (topologicalSpace R A (𝓟 S)) := by
   simp_rw [topologicalSpace_eq_of_principal, topologicalSpace]
 
-/-- The **universal property** of the topology on the restricted product: a map from
-`Πʳ i, [R i, A i]_[𝓕]` is continuous *iff* its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]`
+/--
+The **universal property** of the topology on the restricted product: a map from
+`Πʳ i, [R i, A i]_[𝓕]` is continuous _iff_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]`
 (with `𝓕 ≤ 𝓟 s`) is continuous.
 
 See also `RestrictedProduct.continuous_dom_prod_left`.
@@ -431,7 +433,8 @@ include hAopen in
 /--
 The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `(Πʳ i, [R i, A i]) × Y` is continuous
-*iff* its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous. -/
+_iff_ its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous.
+-/
 theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : Πʳ i, [R i, A i] × Y → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : cofinite ≤ 𝓟 S),
@@ -453,7 +456,8 @@ include hAopen in
 /--
 The **universal property with parameters** of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `Y × Πʳ i, [R i, A i]` is continuous
-*iff* its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous. -/
+_iff_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous.
+-/
 theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : Y × Πʳ i, [R i, A i] → X} :
     Continuous f ↔ ∀ (S : Set ι) (hS : cofinite ≤ 𝓟 S),
@@ -471,8 +475,9 @@ theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [Topological
   exact H S hS |>.tendsto ⟨y, x'⟩
 
 include hAopen in
-/-- A map from `Πʳ i, [R i, A i] × Πʳ i, [R' i, A' i]` is continuous
-*iff* its restriction to each `Πʳ i, [R i, A i]_[𝓟 S] × Πʳ i, [R' i, A' i]_[𝓟 S]`
+/--
+A map from `Πʳ i, [R i, A i] × Πʳ i, [R' i, A' i]` is continuous
+_iff_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 S] × Πʳ i, [R' i, A' i]_[𝓟 S]`
 (with `S` cofinite) is continuous.
 
 This is the key result for continuity of multiplication and addition.

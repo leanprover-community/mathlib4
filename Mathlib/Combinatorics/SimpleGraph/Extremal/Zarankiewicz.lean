@@ -29,7 +29,8 @@ The **Zarankiewicz function** of natural numbers `m`, `n`, `s`, and `t` is the m
 number of edges in a `completeBipartiteGraph (Fin s) (Fin t)`-free bipartite graph with parts of
 size `m` and `n`.
 
-This is the *extremal graph theory* version of the **Zarankiewicz function**. -/
+This is the _extremal graph theory_ version of the **Zarankiewicz function**.
+-/
 noncomputable def zarankiewicz (m n s t : ℕ) : ℕ :=
   open Classical in
   sup { G : SimpleGraph (Fin m ⊕ Fin n) | G ≤ completeBipartiteGraph (Fin m) (Fin n)

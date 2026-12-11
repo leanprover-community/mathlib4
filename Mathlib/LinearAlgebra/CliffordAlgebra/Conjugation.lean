@@ -90,8 +90,10 @@ def reverseOpEquiv : CliffordAlgebra Q ≃ₐ[R] (CliffordAlgebra Q)ᵐᵒᵖ :=
 theorem reverseOpEquiv_opComm :
     AlgEquiv.opComm (reverseOpEquiv (Q := Q)) = reverseOpEquiv.symm := rfl
 
-/-- Grade reversion, inverting the multiplication order of basis vectors.
-Also called *transpose* in some literature. -/
+/--
+Grade reversion, inverting the multiplication order of basis vectors.
+Also called _transpose_ in some literature.
+-/
 def reverse : CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q :=
   (opLinearEquiv R).symm.toLinearMap.comp reverseOp.toLinearMap
 

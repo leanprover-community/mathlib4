@@ -193,8 +193,9 @@ theorem geom_mean_eq_arith_mean_weighted_of_constant (w z : ι → ℝ) (x : ℝ
     ∏ i ∈ s, z i ^ w i = ∑ i ∈ s, w i * z i := by
   rw [geom_mean_weighted_of_constant, arith_mean_weighted_of_constant] <;> assumption
 
-/-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
-*positive* weighted version of the AM-GM inequality for real-valued nonnegative functions.
+/--
+**AM-GM inequality - equality condition**: This theorem provides the equality condition for the
+_positive_ weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` are equal to their center of mass `∑ i ∈ s, w i * z i`;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos` for a version that compares the elements to each
@@ -311,8 +312,9 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
       (sum_filter_ne_zero _ |>.trans hw') (hz _ <| mem_of_mem_filter · ·)
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
-/-- **AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
-condition for the *positive* weighted version of the AM-GM inequality for real-valued nonnegative
+/--
+**AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
+condition for the _positive_ weighted version of the AM-GM inequality for real-valued nonnegative
 functions.
 
 The condition is that not all elements of `z` are equal to each other;

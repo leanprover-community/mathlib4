@@ -45,8 +45,8 @@ This file introduces versions of `WellFounded` and `WellQuasiOrdered` for sets.
 
 ## References
 
-* [Higman, *Ordering by Divisibility in Abstract Algebras*][Higman52]
-* [Nash-Williams, *On Well-Quasi-Ordering Finite Trees*][Nash-Williams63]
+* [Higman, _Ordering by Divisibility in Abstract Algebras_][Higman52]
+* [Nash-Williams, _On Well-Quasi-Ordering Finite Trees_][Nash-Williams63]
 -/
 
 @[expose] public section

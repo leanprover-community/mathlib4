@@ -46,7 +46,8 @@ open EquivLike
 
 /-! ### Non-unital star algebra homomorphisms -/
 
-/-- A *non-unital ⋆-algebra homomorphism* is a non-unital algebra homomorphism between
+/--
+A _non-unital ⋆-algebra homomorphism_ is a non-unital algebra homomorphism between
 non-unital `R`-algebras `A` and `B` equipped with a `star` operation, and this homomorphism is
 also `star`-preserving.
 -/
@@ -275,8 +276,10 @@ end NonUnitalStarAlgHom
 
 section Unital
 
-/-- A *⋆-algebra homomorphism* is an algebra homomorphism between `R`-algebras `A` and `B`
-equipped with a `star` operation, and this homomorphism is also `star`-preserving. -/
+/--
+A _⋆-algebra homomorphism_ is an algebra homomorphism between `R`-algebras `A` and `B`
+equipped with a `star` operation, and this homomorphism is also `star`-preserving.
+-/
 structure StarAlgHom (R A B : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
   [Semiring B] [Algebra R B] [Star B] extends AlgHom R A B where
   /-- By definition, a ⋆-algebra homomorphism preserves the `star` operation. -/
@@ -617,7 +620,8 @@ end StarAlgHom
 
 /-! ### Star algebra equivalences -/
 
-/-- A *⋆-algebra* equivalence is an equivalence preserving addition, multiplication, scalar
+/--
+A _⋆-algebra_ equivalence is an equivalence preserving addition, multiplication, scalar
 multiplication and the star operation, which allows for considering both unital and non-unital
 equivalences with a single structure.
 -/

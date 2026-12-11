@@ -340,7 +340,7 @@ If `f : 𝕜 → 𝕜` is continuous on `s` and `a : X → A` is continuous on `
 and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
-This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `ContinuousOn.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets.
@@ -393,7 +393,7 @@ If `f : 𝕜 → 𝕜` is continuous on `s` and `a : X → A` is continuous and 
 predicate `p` associated to `𝕜` and `s` is a common neighborhood of the spectra of `a x` for
 all `x`, then `fun x ↦ cfc f (a x)` is continuous.
 
-This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `Continuous.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets.
@@ -530,7 +530,7 @@ and `a x` is nonnegative for all `x ∈ t` and `s` is a common neighborhood of t
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets.
@@ -584,7 +584,7 @@ for all `x` and `s` is a common neighborhood of the spectra of `a x` for all `x`
 `fun x ↦ cfc f (a x)` is continuous.
 
 This is weaker than `Continuous.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets.
@@ -896,7 +896,7 @@ and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common n
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
 compact sets.
@@ -952,7 +952,7 @@ If `f : 𝕜 → 𝕜` is continuous on `s` and `f 0 = 0` and `a : X → A` is c
 satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the quasispectra
 of `a x` for all `x`, then `fun x ↦ cfcₙ f (a x)` is continuous.
 
-This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a _neighborhood_ of
 the quasispectra, but in practice it is often easier to apply because `s` is not required to be
 compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
@@ -1095,7 +1095,7 @@ If `f : ℝ≥0 → ℝ≥0` is continuous on `s` and `f 0 = 0` and `a : X → A
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets.
@@ -1151,7 +1151,7 @@ nonnegative for all `x` and `s` is a common neighborhood of the quasispectra of 
 then `fun x ↦ cfcₙ f (a x)` is continuous.
 
 This is weaker than `Continuous.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets.

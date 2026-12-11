@@ -31,16 +31,16 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     equivalently if its lower central series reaches `⊥`.
 * `Group.nilpotencyClass` : the length of the upper central series of a nilpotent group.
 * `IsAscendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-    a "central series" for a group is usually defined to be a *finite* sequence of normal subgroups
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
     on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
-    *ascending central series* if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
+    _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
     requirement that the series reaches `⊤` or that the `H i` are normal.
 
 ## Main theorems
 
-`G` is *defined* to be nilpotent if the upper central series reaches `⊤`.
+`G` is _defined_ to be nilpotent if the upper central series reaches `⊤`.
 * `nilpotent_iff_finite_ascending_central_series` : `G` is nilpotent iff some ascending central
     series reaches `⊤`.
 * `nilpotent_iff_finite_descending_central_series` : `G` is nilpotent iff some descending central

@@ -143,7 +143,7 @@ There are a few design decisions worth discussing.
   Second, because we are typically interested in subsets of the ground set `M.E`,
   using `Set.compl` is inconvenient, since `Xᶜ ⊆ M.E` is typically false for `X ⊆ M.E`.
   On the other hand (especially when duals arise), it is common to complement
-  a set `X ⊆ M.E` *within* the ground set, giving `M.E \ X`.
+  a set `X ⊆ M.E` _within_ the ground set, giving `M.E \ X`.
   For this reason, we use the term `compl` in theorem names to refer to taking a set difference
   with respect to the ground set, rather than a complement within a type. The lemma
   `compl_isBase_dual` is one of the many examples of this.

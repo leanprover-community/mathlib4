@@ -40,10 +40,10 @@ the vanishing of `f` at any `x : σ → R` such that `x s ∈ S s` for all `s`.
 
 ## References
 
-- [Alon, *Combinatorial Nullstellensatz*][Alon_1999]
+- [Alon, _Combinatorial Nullstellensatz_][Alon_1999]
 
-- [Rote, *The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
-  Nullstellensatz Lemma*][Rote_2023]
+- [Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
+  Nullstellensatz Lemma_][Rote_2023]
 -/
 
 public section

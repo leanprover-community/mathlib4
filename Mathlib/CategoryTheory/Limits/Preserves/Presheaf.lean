@@ -39,8 +39,8 @@ is small, we leave this as a TODO.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.3.13
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Proposition 6.1.2
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Proposition 3.3.13
+* [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1], Proposition 6.1.2
 -/
 
 @[expose] public section

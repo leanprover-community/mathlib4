@@ -33,7 +33,7 @@ variable {F A B C D : Type*}
 
 /-! ### Star monoid homomorphisms -/
 
-/-- A *star monoid homomorphism* is a monoid homomorphism which is `star`-preserving. -/
+/-- A _star monoid homomorphism_ is a monoid homomorphism which is `star`-preserving. -/
 structure StarMonoidHom (A B : Type*) [Monoid A] [Star A] [Monoid B] [Star B]
     extends A →* B where
   /-- By definition, a star monoid homomorphism preserves the `star` operation. -/
@@ -166,8 +166,10 @@ end StarMonoidHom
 
 /-! ### Star monoid equivalences -/
 
-/-- A *star monoid equivalence* is an equivalence preserving multiplication and the star
-operation. -/
+/--
+A _star monoid equivalence_ is an equivalence preserving multiplication and the star
+operation.
+-/
 structure StarMulEquiv (A B : Type*) [Mul A] [Mul B] [Star A] [Star B]
     extends A ≃* B where
   /-- By definition, a star monoid equivalence preserves the `star` operation. -/

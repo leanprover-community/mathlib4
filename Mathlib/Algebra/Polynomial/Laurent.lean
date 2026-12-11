@@ -48,7 +48,7 @@ natural exponents would be allowed.  Moreover, in the end, it seems likely that 
 perform computations on exponents in `ℤ` anyway and separating this via the symbol `T` seems
 convenient.
 
-I made a *heavy* use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
+I made a _heavy_ use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
 Any comments or suggestions for improvements is greatly appreciated!
 
 ## TODO
@@ -361,8 +361,9 @@ theorem induction_on_mul_T {motive : R[T;T⁻¹] → Prop} (f : R[T;T⁻¹])
     ← mul_assoc, ← hf]
   exact mul_T ..
 
-/-- Suppose that `Q` is a statement about Laurent polynomials such that
-* `Q` is true on *ordinary* polynomials;
+/--
+Suppose that `Q` is a statement about Laurent polynomials such that
+* `Q` is true on _ordinary_ polynomials;
 * `Q (f * T)` implies `Q f`;
 
 it follow that `Q` is true on all Laurent polynomials.

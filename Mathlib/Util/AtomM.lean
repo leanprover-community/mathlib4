@@ -63,7 +63,7 @@ def isDefEqSafe (a b : Expr) : MetaM Bool :=
 /--
 If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
-syntactically equal). If the atomic expression has *not* already been encountered, store it in the
+syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `containsThenAdd` should be considered
@@ -80,7 +80,7 @@ open Qq in
 /--
 If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
-syntactically equal). If the atomic expression has *not* already been encountered, store it in the
+syntactically equal). If the atomic expression has _not_ already been encountered, store it in the
 list of atoms, and return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `AtomM.containsThenAddQ` should be considered
@@ -96,7 +96,7 @@ def AtomM.containsThenAddQ {u : Level} {α : Q(Type u)} (e : Q($α)) :
 /--
 If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
-If the atomic expression has *not* already been encountered, store it in the list of atoms, and
+If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `addAtom` should be considered the normal form.
@@ -108,7 +108,7 @@ open Qq in
 /--
 If an atomic expression has already been encountered, get the index and the stored form of the
 atom (which will be defeq at the specified transparency, but not necessarily syntactically equal).
-If the atomic expression has *not* already been encountered, store it in the list of atoms, and
+If the atomic expression has _not_ already been encountered, store it in the list of atoms, and
 return the new index (and the stored form of the atom, which will be itself).
 
 In a normalizing tactic, the expression returned by `addAtomQ` should be considered the normal form.

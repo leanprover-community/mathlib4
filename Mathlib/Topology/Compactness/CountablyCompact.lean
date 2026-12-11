@@ -43,7 +43,7 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 
 ## References
 
-* [Engelking, *General Topology*][engelking1989]
+* [Engelking, _General Topology_][engelking1989]
 -/
 
 @[expose] public section

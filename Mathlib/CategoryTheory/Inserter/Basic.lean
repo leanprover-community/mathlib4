@@ -41,7 +41,8 @@ namespace CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D]
 
-/-- The *inserter* of a pair of parallel functors `F G : C ⥤ D` is the
+/--
+The _inserter_ of a pair of parallel functors `F G : C ⥤ D` is the
 category of arrows `F.obj K ⟶ G.obj K`, with morphisms `K ⟶ K'` making the
 obvious square commute as morphims.
 -/

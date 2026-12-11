@@ -53,7 +53,7 @@ positive semidefinite matrices.
 ## References
 
 * [Paulsen, Vern I. and Raghupathi, Mrinal,
-  *An introduction to the theory of reproducing kernel Hilbert spaces*][MR3526117]
+  _An introduction to the theory of reproducing kernel Hilbert spaces_][MR3526117]
 -/
 
 public noncomputable section

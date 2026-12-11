@@ -12,14 +12,14 @@ public import Mathlib.RingTheory.Flat.Tensor
 /-! # The equational criterion for flatness
 
 Let $M$ be a module over a commutative ring $R$. Let us say that a relation
-$\sum_{i \in \iota} f_i x_i = 0$ in $M$ is *trivial* (`Module.IsTrivialRelation`) if there exist a
+$\sum_{i \in \iota} f_i x_i = 0$ in $M$ is _trivial_ (`Module.IsTrivialRelation`) if there exist a
 finite index type $\kappa$ = `Fin k`, elements $(y_j)_{j \in \kappa}$ of $M$,
 and elements $(a_{ij})_{i \in \iota, j \in \kappa}$ of $R$ such that for all $i$,
 $$x_i = \sum_j a_{ij} y_j$$
 and for all $j$,
 $$\sum_i f_i a_{ij} = 0.$$
 
-The *equational criterion for flatness* [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK)
+The _equational criterion for flatness_ [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK)
 (`Module.Flat.iff_forall_isTrivialRelation`) states that $M$ is flat if and only if every relation
 in $M$ is trivial.
 

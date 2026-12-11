@@ -326,10 +326,11 @@ def mkDenomConditionProofSucc' {iM : Q(CommGroupWithZero $M)}
 
 namespace qNF
 
-/-- Extract a common factor `L` of two products-of-powers `l₁` and `l₂` in `M`, in the sense that
-both `l₁` and `l₂` are quotients by `L` of products of *positive* powers.
+/--
+Extract a common factor `L` of two products-of-powers `l₁` and `l₂` in `M`, in the sense that
+both `l₁` and `l₂` are quotients by `L` of products of _positive_ powers.
 
-The variable `cond` specifies whether we extract a *certified nonzero(/positive)* (and therefore
+The variable `cond` specifies whether we extract a _certified nonzero(/positive)_ (and therefore
 potentially smaller) common factor. If so, the metaprogram returns a "proof" that this common factor
 is nonzero/positive, i.e. an expression `Q(NF.eval $(L.toNF) ≠ 0)` / `Q(0 < NF.eval $(L.toNF))`.
 -/

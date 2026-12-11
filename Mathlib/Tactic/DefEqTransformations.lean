@@ -53,7 +53,7 @@ For the main goal, use `m` to transform the types of locations specified by `loc
 If `loc?` is none, then transforms the type of target. `m` is provided with an expression
 with instantiated metavariables as well as, if the location is a local hypothesis, the fvar.
 
-`m` *must* transform expressions to defeq expressions.
+`m` _must_ transform expressions to defeq expressions.
 If `checkDefEq = true` (the default) then `runDefEqTactic` will throw an error
 if the resulting expression is not definitionally equal to the original expression.
 -/

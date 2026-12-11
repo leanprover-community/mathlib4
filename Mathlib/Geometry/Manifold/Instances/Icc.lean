@@ -57,7 +57,7 @@ Unit vector in the tangent space to a segment, as the image of the unit vector i
 under the canonical projection. It is also mapped to the unit vector in the real line through
 the canonical injection, see `mfderiv_subtypeVal_Icc_one`.
 
-Note that one cannot abuse defeqs for this definition: this is *not* the same as the vector
+Note that one cannot abuse defeqs for this definition: this is _not_ the same as the vector
 `fun _ ↦ 1` in `EuclideanSpace ℝ (Fin 1)` through defeqs, as one of the charts of `Icc x y` is
 orientation-reversing.
 -/

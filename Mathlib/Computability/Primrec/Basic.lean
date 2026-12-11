@@ -25,7 +25,7 @@ for this.)
 
 In the above, the pairing function is primitive recursive by definition.
 This deviates from the textbook definition of primitive recursive functions,
-which instead work with *`n`-ary* functions. We formalize the textbook
+which instead work with _`n`-ary_ functions. We formalize the textbook
 definition in `Nat.Primrec'`. `Nat.Primrec'.prim_iff` then proves it is
 equivalent to our chosen formulation. For more discussion of this and
 other design choices in this formalization, see [carneiro2019].
@@ -39,7 +39,7 @@ other design choices in this formalization, see [carneiro2019].
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section

@@ -75,7 +75,7 @@ Mathematically there is something to prove. The main point is proved in the auxi
 admits as basis of neighborhoods in the quotient topology the sets `{x | ‖x‖ < ε}` for positive `ε`.
 
 Once this mathematical point is settled, we have two topologies that are propositionally equal. This
-is not good enough for the type class system. As usual we ensure *definitional* equality
+is not good enough for the type class system. As usual we ensure _definitional_ equality
 using forgetful inheritance, see Note [forgetful inheritance]. A (semi)-normed group structure
 includes a uniform space structure which includes a topological space structure, together
 with propositional fields asserting compatibility conditions.

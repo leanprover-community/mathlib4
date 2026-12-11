@@ -50,9 +50,9 @@ The converse is true in some special cases, but not in general
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
-* [Karner, *Continuous monoids and semirings*][Karner2004]
+* [Abramsky and Jung, _Domain Theory_][abramsky_gabbay_maibaum_1994]
+* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
+* [Karner, _Continuous monoids and semirings_][Karner2004]
 
 ## Tags
 
