@@ -10,14 +10,11 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.Analysis.Convex.Approximation
 import Mathlib.Analysis.Convex.Continuous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditional Jensen's Inequality
 
 This file contains the conditional Jensen's inequality. We follow the proof in
-{cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytonen\_VanNeerven\_Veraar\_Wies\_2016].
+[Hytonen_VanNeerven_Veraar_Wies_2016].
 
 ## Main Statement
 

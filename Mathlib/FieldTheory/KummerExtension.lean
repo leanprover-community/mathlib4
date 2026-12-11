@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.RingTheory.Norm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kummer Extensions
 
@@ -51,7 +48,7 @@ Criteria for `X ^ n - C a` to be irreducible is given:
 * `X_pow_sub_C_irreducible_iff_of_odd`:
   For `n` odd, `X ^ n - C a` is irreducible iff `a` is not a `d`-th power for `d ∣ n` and `d ≠ 1`.
 
-TODO: criteria for even `n`. See {cite "serge_lang_algebra"}[serge\_lang\_algebra] VI,§9.
+TODO: criteria for even `n`. See [serge_lang_algebra] VI,§9.
 
 TODO: relate Kummer extensions of degree 2 with the class `Algebra.IsQuadraticExtension`.
 
