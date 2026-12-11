@@ -374,7 +374,9 @@ jobs:
   stage_backfill:
     name: Build and stage intermediate commits
     needs: backfill_range
-    if: needs.backfill_range.outputs.commits != '' && needs.backfill_range.outputs.commits != '[]'
+    if: >-
+      !cancelled() && needs.backfill_range.result == 'success'
+      && needs.backfill_range.outputs.commits != '' && needs.backfill_range.outputs.commits != '[]'
     runs-on: pr
     timeout-minutes: 360
     permissions:
@@ -484,6 +486,7 @@ jobs:
   publish_backfill:
     name: Publish intermediate commits
     needs: [backfill_range, stage_backfill]
+    if: ${{ !cancelled() && needs.backfill_range.result == 'success' && needs.stage_backfill.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     # The environment selects the bucket and pins the OIDC `sub` claim. The
@@ -602,7 +605,9 @@ jobs:
   consume_backfill:
     name: Consume intermediate commit (${{ matrix.commit }})
     needs: [backfill_range, publish_backfill]
-    if: needs.backfill_range.outputs.commits != '' && needs.backfill_range.outputs.commits != '[]'
+    if: >-
+      !cancelled() && needs.publish_backfill.result == 'success'
+      && needs.backfill_range.outputs.commits != '' && needs.backfill_range.outputs.commits != '[]'
     strategy:
       fail-fast: false
       matrix:
