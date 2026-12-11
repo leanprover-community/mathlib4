@@ -97,6 +97,10 @@ def const : Filtration X I where
 lemma const_ι_app (i : I) :
     (const (X := X)).ι.app i = 𝟙 _ := by rfl
 
+@[simps, implicit_reducible]
+def reindex (F : Filtration X I) {J : Type*} [Category* J] (G : J ⥤ I) : Filtration X J where
+  toMonoOver := G ⋙ F.toMonoOver
+
 end Filtration
 
 /-- A filtered object: an object equipped with a filtration. -/
@@ -171,6 +175,12 @@ def isoMk {F G : FilteredObject C I}
     rw [← cancel_mono iso.hom, Category.assoc, ← comm]
     simp)
 
+@[simps, implicit_reducible]
+def reindex (F : FilteredObject C I) {J : Type*} [Category* J] (G : J ⥤ I) :
+    FilteredObject C J where
+  X := F.X
+  filtration := F.filtration.reindex G
+
 /-- Strictness of a filtered morphism: each compatibility square is a pullback. -/
 class IsStrictHom {F G : FilteredObject C I} (f : F ⟶ G) : Prop where
   /-- The square at each filtration step is a pullback square. -/
@@ -217,6 +227,16 @@ def diagramFunctor : FilteredObject C I ⥤ I ⥤ C where
 
 instance {F G : FilteredObject C I} (f : F ⟶ G) [IsIso f] : IsIso f.natTrans :=
   inferInstanceAs (IsIso (diagramFunctor.map f))
+
+@[simps, implicit_reducible]
+def reindexFunctor {J : Type*} [Category* J] (G : J ⥤ I) :
+    FilteredObject C I ⥤ FilteredObject C J where
+  obj F := F.reindex G
+  map f :=
+    { hom := f.hom
+      natTrans.app j := f.natTrans.app _
+      natTrans.naturality _ _ g := f.natTrans.naturality (G.map g)
+      comm j := f.comm (G.obj j) }
 
 lemma Hom.isIso_iff {F G : FilteredObject C I} (f : F ⟶ G) :
     IsIso f ↔ IsIso f.hom ∧ IsIso f.natTrans :=

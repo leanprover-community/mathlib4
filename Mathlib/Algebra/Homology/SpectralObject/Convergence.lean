@@ -1,0 +1,140 @@
+/-
+Copyright (c) 2026 Joël Riou. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joël Riou
+-/
+module
+
+public import Mathlib.Algebra.Homology.SpectralObject.StationaryAt
+public import Mathlib.Algebra.Homology.SpectralSequence.ConvergenceStripes
+
+/-!
+# Convergence
+
+-/
+
+@[expose] public section
+
+namespace CategoryTheory.Abelian.SpectralObject
+
+variable {C : Type*} [Category* C] [Abelian C]
+
+open Limits
+
+variable {κ ι : Type*} [Preorder ι] {c : ℤ → ComplexShape κ} {r₀ : ℤ}
+
+section
+
+variable (X : SpectralObject C ι) [OrderBot ι] [OrderTop ι]
+
+abbrev abutment (n : ℤ) := (X.H n).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ ⊤))
+
+@[no_expose, local implicit_reducible]
+noncomputable def abutmentFiltrationObj (n : ℤ) (i : ι) : C :=
+  X.opcycles (homOfLE bot_le : ⊥ ⟶ i) (homOfLE le_top : i ⟶ ⊤) n
+
+@[no_expose]
+noncomputable def abutmentFiltrationι (n : ℤ) (i : ι) :
+    X.abutmentFiltrationObj n i ⟶ X.abutment n :=
+  X.fromOpcycles _ _ _ (by simp) n
+
+@[no_expose]
+noncomputable def abutmentFiltrationMap (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by lia) :
+    X.abutmentFiltrationObj n j₁ ⟶ X.abutmentFiltrationObj n j₂ :=
+  X.opcyclesMap _ _ _ _ (by exact ComposableArrows.homMk₂ (𝟙 _) (homOfLE h) (𝟙 _)) _
+
+@[reassoc (attr := simp)]
+lemma abutmentFiltrationMap_ι (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by lia) :
+    X.abutmentFiltrationMap n j₁ j₂ h ≫ X.abutmentFiltrationι n j₂ =
+    X.abutmentFiltrationι n j₁ := by
+  dsimp [abutmentFiltrationMap, abutmentFiltrationι]
+  rw [← cancel_epi (X.pOpcycles ..), p_fromOpcycles,
+    p_opcyclesMap_assoc .., p_fromOpcycles, ← Functor.map_comp]
+  rfl
+
+instance (n : ℤ) (i : ι) : Mono (X.abutmentFiltrationι n i) := by
+  dsimp [abutmentFiltrationι]
+  infer_instance
+
+@[simps!, implicit_reducible]
+noncomputable def abutmentFiltration (n : ℤ) :
+    Filtration (X.abutment n) ι where
+  toMonoOver.obj i := MonoOver.mk (X.abutmentFiltrationι n i)
+  toMonoOver.map f := MonoOver.homMk (X.abutmentFiltrationMap n _ _ (leOfHom f))
+
+@[simps, implicit_reducible]
+noncomputable def filteredObject (n : ℤ) : FilteredObject C ι where
+  X := (X.H n).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ ⊤))
+  filtration := X.abutmentFiltration n
+
+end
+
+
+variable (data : SpectralSequenceDataCore ι c r₀)
+  {σ : Type*} {α : σ → Type*} [∀ n, LinearOrder (α n)]
+  (s : SpectralSequence.ConvergenceStripes κ α)
+
+namespace SpectralSequenceDataCore
+
+structure CompatibleWithConvergenceStripes where
+  deg : σ → ℤ
+  deg_stripe (pq : κ) : deg (s.stripe pq) = data.deg pq := by aesop
+  i₂ (n : σ) (i : α n) : ι
+  monotone_i₂ (n : σ) : Monotone (i₂ n) := by intro _ _ _ _; aesop
+  hi₂ (n : σ) (i : α n) (hi : ¬ IsMin i) : i₂ n i = data.i₂ (s.position n i hi) := by aesop
+
+namespace CompatibleWithConvergenceStripes
+
+variable {data s} (hdata : data.CompatibleWithConvergenceStripes s) (n : σ)
+
+abbrev functor : α n ⥤ ι := (hdata.monotone_i₂ n).functor
+
+end CompatibleWithConvergenceStripes
+
+end SpectralSequenceDataCore
+
+@[simps, implicit_reducible]
+def coreE₂CohomologicalCompatibility :
+    coreE₂Cohomological.CompatibleWithConvergenceStripes
+      SpectralSequence.cohomologicalStripes where
+  deg n := n
+  i₂ n i := i
+
+@[simps, implicit_reducible]
+def coreE₂CohomologicalNatCompatibility :
+    coreE₂CohomologicalNat.CompatibleWithConvergenceStripes
+      SpectralSequence.cohomologicalStripesNat where
+  deg n := n
+  i₂ n i := i
+  hi₂ n i hi := by
+    obtain ⟨_ | i, hi⟩ := i
+    · grind [isMin_iff_eq_bot]
+    · aesop
+
+variable {data s} [OrderBot ι] [OrderTop ι]
+
+class ConvergesInDegree
+    (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ) : Prop where
+  stationnaryAt (X hdata) (pq : κ) (hpq : s.stripe pq = n) : X.StationaryAt data pq :=
+    by infer_instance
+  isZero₁ (X hdata) : ∃ (i : α n), ∀ (j : α n) (hj : ¬ IsMin j), j ≤ i →
+    IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ data.i₂ (s.position n j hj))))
+  isZero₂ (X hdata) : ∃ (i : α n) (hi : ¬ IsMin i),
+    IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE le_top : data.i₂ (s.position n i hi) ⟶ ⊤)))
+  -- more conditions are needed
+
+variable (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ)
+
+lemma hasPageInfinityAt_of_convergesInDegree
+    [X.ConvergesInDegree hdata n] (pq : κ) (hpq : s.stripe pq = n) :
+    X.StationaryAt data pq :=
+  ConvergesInDegree.stationnaryAt X hdata pq hpq
+
+variable [X.HasSpectralSequence data] [∀ n, PredOrder (α n)]
+
+def veryWeaklyConvergesToInDegree :
+    (X.spectralSequence data).VeryWeaklyConvergesToInDegree s n
+      ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)) := by
+  sorry
+
+end CategoryTheory.Abelian.SpectralObject
