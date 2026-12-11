@@ -69,32 +69,18 @@ lemma IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul {A B S F : Type*}
     (hpow : IsPowMul f) (hR : ∀ r : A, f (algebraMap A B r) ≤ 1)
     {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
   obtain ⟨p, hp, hpx⟩ := hx
-  by_contra! h
+  apply_fun f at hpx
+  contrapose! hpx with h
   have hxpos : 0 < f x := one_pos.trans h
-  -- The base bound and submultiplicativity give the exponent-zero case.
-  have hf_one : f (1 : B) = 1 := by
-    refine le_antisymm (by simpa using hR 1) ((mul_le_mul_iff_left₀ hxpos).mp ?_)
-    simpa using map_mul_le_mul f (1 : B) x
   have hxpow (n : ℕ) : f (x ^ n) = f x ^ n := by
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simpa only [pow_zero] using hf_one
+    · exact le_antisymm (by simpa using hR 1) (by simpa [hxpos] using map_mul_le_mul f 1 x)
     · exact hpow x hn
-  let term (i : ℕ) := algebraMap A B (p.coeff i) * x ^ i
-  -- If the leading term determines the value of the sum, then evaluating the monic
-  -- polynomial at its root gives `0 = f x ^ p.natDegree`, contradicting positivity.
-  suffices f (∑ i ∈ range (p.natDegree + 1), term i) = f (term p.natDegree) by
-    refine (pow_pos hxpos p.natDegree).ne ?_
-    simpa [term, ← eval₂_eq_sum_range, hpx, hp.coeff_natDegree, hxpow]
-  -- Every lower term is bounded by the corresponding power of `f x`, since its
-  -- coefficient has value at most `1`. These powers are strictly increasing.
-  refine hf.apply_sum_eq_of_lt term (map_neg_eq_map f) (self_mem_range_succ p.natDegree)
-    fun j hj hjn ↦ ?_
-  simp only [term, hp.coeff_natDegree, map_one, one_mul, hxpow]
-  calc f (algebraMap A B (p.coeff j) * x ^ j)
-    _ ≤ f (algebraMap A B (p.coeff j)) * f x ^ j := by
-      simpa only [hxpow] using map_mul_le_mul f (algebraMap A B (p.coeff j)) (x ^ j)
-    _ ≤ f x ^ j := mul_le_of_le_one_left (pow_nonneg hxpos.le _) (hR _)
-    _ < f x ^ p.natDegree := pow_lt_pow_right₀ h <| by lia [mem_range.mp hj]
+  rw [eval₂_eq_sum_range, hf.apply_sum_eq_of_lt _ (map_neg_eq_map f) (self_mem_range_succ _)]
+  · simpa [hp.coeff_natDegree, hxpow] using (pow_pos hxpos p.natDegree).ne'
+  · intro j hj hjn
+    grw [hp.coeff_natDegree, map_one, one_mul, hxpow, map_mul_le_mul, hR, one_mul, hxpow,
+      show j < p.natDegree by grind]
 
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
