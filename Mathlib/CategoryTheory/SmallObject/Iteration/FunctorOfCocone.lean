@@ -136,6 +136,14 @@ lemma ofCoconeObjIso_hom_naturality (i₁ i₂ : J) (hi : i₁ ≤ i₂) (hi₂ 
       (ofCoconeObjIso c i₁ (lt_of_le_of_lt hi hi₂)).hom ≫ F.map (homOfLE hi) := by
   rw [ofCocone_map c i₁ i₂ hi hi₂, assoc, assoc, Iso.inv_hom_id, comp_id]
 
+@[reassoc]
+lemma ofCoconeObjIso_inv_naturality (i₁ i₂ : J) (hi : i₁ ≤ i₂) (hi₂ : i₂ < j) :
+    (ofCoconeObjIso c i₁ (lt_of_le_of_lt hi hi₂)).inv ≫
+      (ofCocone c).map (homOfLE hi : (⟨i₁, Set.mem_Iic.mpr (hi.trans hi₂.le)⟩ : Set.Iic _) ⟶
+        ⟨i₂, Set.mem_Iic.mpr hi₂.le⟩) =
+      F.map (homOfLE hi) ≫ (ofCoconeObjIso c i₂ hi₂).inv := by
+ simp [Eq.comm, Iso.comp_inv_eq, Category.assoc, ofCoconeObjIso_hom_naturality]
+
 /-- The isomorphism expressing that `ofCocone c` extends the functor `F`
 when `c : Cocone F`. -/
 @[simps!]
@@ -159,7 +167,7 @@ def isColimitCoconeOfLEOfCocone (hc : IsColimit c) :
 lemma arrowMap_ofCocone (i₁ i₂ : J) (h₁₂ : i₁ ≤ i₂) (h₂ : i₂ < j) :
     arrowMap (ofCocone c) i₁ i₂ h₁₂ h₂.le =
       Arrow.mk (F.map (homOfLE h₁₂ : ⟨i₁, lt_of_le_of_lt h₁₂ h₂⟩ ⟶ ⟨i₂, h₂⟩)) :=
-  Arrow.ext (ofCocone_obj_eq _ _ _) (ofCocone_obj_eq _ _ _) (ofCocone_map _ _ _ _ _)
+  Arrow.ext (ofCocone_obj_eq _ _ _) (ofCocone_obj_eq _ _ _) (ofCocone_map ..)
 
 lemma arrowMap_ofCocone_to_top (i : J) (hi : i < j) :
     arrowMap (ofCocone c) i j hi.le (by simp) = Arrow.mk (c.ι.app ⟨i, hi⟩) := by

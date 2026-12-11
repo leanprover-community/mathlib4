@@ -51,7 +51,6 @@ def cdotLinter (stx : Syntax) : CommandElabM Unit := do
         Linter.logLintIf linter.style.cdot stx
           m!"This central dot `·` is isolated; please merge it with the next line."
 
-
 /-! ### The `dollarSyntax` linter -/
 
 /--
@@ -67,7 +66,6 @@ public register_option linter.style.dollarSyntax : Bool := {
 def dollarLinter (stx : Syntax) : CommandElabM Unit := do
   Linter.logLintIf linter.style.dollarSyntax stx
     m!"Please use `<|` instead of `$` for the pipe operator."
-
 
 /-! ### The `lambdaSyntax` linter -/
 
@@ -86,7 +84,6 @@ def lambdaLinter (stx : Syntax) : CommandElabM Unit := do
     Linter.logLintIf linter.style.lambdaSyntax stx[0] m!"\
       Please use `fun` and not `λ` to define anonymous functions.\n\
       The `λ` syntax is deprecated in mathlib4."
-
 
 /-! ### The auxiliary declaration linter -/
 
@@ -129,7 +126,6 @@ def auxLemmaLinter (stx : Syntax) : CommandElabM Unit := do
       m!"`{stx.getId}` refers to an auto-generated auxiliary declaration. \
         These are not stable across refactors; consider using a different approach."
 
-
 /-!
 ### The `oldObtain` linter, against stream-of-consciousness `obtain`
 
@@ -158,12 +154,13 @@ We allow the first four (since an explicit proof is provided), but lint against 
 
 This is similar to removing all uses of `Tactic.Replace` and `Tactic.Have`
 from mathlib: in summary,
-- this version is a Lean3-ism, which can be unlearned now
-- the syntax `obtain foo : type := proof` is slightly shorter;
+
+* this version is a Lean3-ism, which can be unlearned now
+* the syntax `obtain foo : type := proof` is slightly shorter;
   particularly so when the first tactic of the proof is `exact`
-- when using the old syntax as `obtain foo : type; · proof`, there is an intermediate state with
+* when using the old syntax as `obtain foo : type; · proof`, there is an intermediate state with
   multiple goals right before the focusing dot. This can be confusing.
-- the old syntax *could* be slightly nicer when deferring goals: however, this is rare.
+* the old syntax _could_ be slightly nicer when deferring goals: however, this is rare.
   In the 30 replacements of the last PR, this occurred twice. In both cases, the `suffices` tactic
   could also be used, as was in fact clearer.
 -/

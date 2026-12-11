@@ -31,19 +31,18 @@ data-carrying typeclass containing these two operations, which generalises the n
   has a right adjoint;
 
 * `Quantale` and `AddQuantale` : Structures serving as a typeclass alias, so one can write
-  `variable? [Quantale α]` instead of
-  `variable [Semigroup α] [CompleteLattice α] [HasMulResidual α]`, and similarly for the additive
-  variant.
+  `variable? [Quantale α]` instead of `variable [Semigroup α] [CompleteLattice α] [IsQuantale α]`,
+  and similarly for the additive variant.
 
-* `HasMulResidual.ofSSupDistrib` and `HasAddResidual.ofSSupDistrib` : constructors for
-  `Has{Mul/Add}Residual` on a complete lattice whose multiplication (resp. addition) distributes
-  over `sSup`.
+* `leftMulResiduation`, `rightMulResiduation`, `leftAddResiduation`, `rightAddResiduation` :
+  Defining the left- and right- residuations of the semigroup (see notation below).
+* Finally, we provide basic distributivity laws for sSup into iSup and sup, monotonicity of
+  the semigroup operator, and basic equivalences for left- and right-residuation.
 
 ## Notation
 
-* `x ⇨ₗ y` : the `leftMulResidual` of `y` over `x`;
-
-* `x ⇨ᵣ y` : the `rightMulResidual` of `y` over `x`;
+* `x ⇨ₗ y` : `sSup {z | z * x ≤ y}`, the `leftMulResiduation` of `y` over `x`;
+* `x ⇨ᵣ y` : `sSup {z | x * z ≤ y}`, the `rightMulResiduation` of `y` over `x`;
 
 ## References
 
