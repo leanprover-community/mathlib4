@@ -225,6 +225,21 @@ theorem commProb_le_index_center :
     (Nat.cast_pos.mpr hp), this]
   linarith
 
+/-- An upper bound on `commProb G` in terms of the index `i` of the center:
+`commProb G ≤ (1 + 1 / i) / 2`. -/
+theorem commProb_le_index_center' :
+    commProb G ≤ (1 + 1 / (center G).index) / 2 := by
+  rcases le_or_gt (center G).index 1 with hi | hi
+  · rw [hi.antisymm (center G).index_pos]
+    norm_num [commProb_le_one]
+  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
+    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; omega)).two_le
+  refine commProb_le_index_center.trans ?_
+  have hi : (2 : ℚ) ≤ (center G).index := by exact_mod_cast hi
+  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := by exact_mod_cast hp
+  rw [div_le_div_iff₀ (by positivity) (by positivity), ← sub_nonneg]
+  field_simp; nlinarith
+
 /-- A finite group with commuting probability greater than `5 / 8` is commutative. -/
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
@@ -237,14 +252,9 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ]; exact one_dvd 2)
     · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ])
     · exact isCyclic_of_card_dvd_prime (p := 3) (by rw [← index_eq_card, hZ])
-  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
-    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; omega)).two_le
-  refine h.not_ge (commProb_le_index_center.trans ?_)
+  refine h.not_ge (commProb_le_index_center'.trans ?_)
   have hi : (4 : ℚ) ≤ (center G).index := by exact_mod_cast hi
-  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := by exact_mod_cast hp
-  rw [div_le_iff₀ (by positivity)]
-  have : ((Nat.card G).minFac - 1 : ℚ) / (center G).index ≤ ((Nat.card G).minFac - 1) / 4 :=
-    div_le_div_of_nonneg_left (by linarith) (by norm_num) hi
+  have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
   linarith
 
 /-- A finite group is commutative if and only if its commuting probability is greater than
