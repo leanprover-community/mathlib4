@@ -62,16 +62,32 @@ theorem IsUnimodular.ne_zero [Nontrivial R] (h : IsUnimodular R v) : v ≠ 0 := 
 
 theorem IsUnimodular.of_map [FunLike F M N] [LinearMapClass F R M N] {f : F}
     (hv : IsUnimodular R <| f v) : IsUnimodular R v :=
-  hv.imp' (LinearMap.comp · <| .ofClass f) fun _ ↦ id
+  hv.imp' (.comp · <| .ofClass f) fun _ ↦ id
 
-theorem IsUnimodular.units_smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v :=
-  h.elim fun f hf ↦ .of_map (f := f.smulRight ↑u⁻¹) ⟨.id, by simp [u.smul_def, hf]⟩
+theorem IsUnimodular.map [EquivLike F M N] [LinearEquivClass F R M N] (h : IsUnimodular R v)
+    (f : F) : IsUnimodular R <| f v :=
+  .of_map <| by rwa [← LinearEquiv.coe_ofClass f, LinearEquiv.symm_apply_apply]
 
 @[simp]
 theorem isUnimodular_map_iff [EquivLike F M N] [LinearEquivClass F R M N] (f : F) :
     IsUnimodular R (f v) ↔ IsUnimodular R v :=
-  ⟨.of_map, fun h ↦ .of_map (f := LinearEquiv.ofClass f |>.symm) <| by
-    rwa [← LinearEquiv.coe_ofClass f, LinearEquiv.symm_apply_apply]⟩
+  ⟨.of_map, (·.map f)⟩
+
+theorem IsUnimodular.of_smul {G : Type*} [DistribSMul G M] [SMulCommClass G R M] {g : G}
+    (h : IsUnimodular R <| g • v) : IsUnimodular R v :=
+  h.of_map (f := DistribSMul.toLinearMap ..)
+
+theorem IsUnimodular.smul {G : Type*} [Group G] [DistribMulAction G M] [SMulCommClass G R M]
+    (h : IsUnimodular R v) (g : G) : IsUnimodular R <| g • v :=
+  h.map <| DistribMulAction.toLinearEquiv ..
+
+@[simp]
+theorem isUnimodular_smul_iff {G : Type*} [Group G] [DistribMulAction G M] [SMulCommClass G R M]
+    (g : G) : IsUnimodular R (g • v) ↔ IsUnimodular R v :=
+  ⟨.of_smul, (·.smul g)⟩
+
+theorem IsUnimodular.units_smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v :=
+  h.elim fun f hf ↦ .of_map (f := f.smulRight ↑u⁻¹) ⟨.id, by simp [u.smul_def, hf]⟩
 
 @[simp]
 theorem isUnimodular_units_smul_iff (u : Rˣ) : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
