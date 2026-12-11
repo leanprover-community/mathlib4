@@ -42,7 +42,7 @@ For implementation details, see `SSet/AnodyneExtensions/PushoutProduct`.
 
 The result that the internal hom into a quasi-category is also a quasi-category was first
 formalized by Jack McKoen for his master's thesis, following an approach outlined on
-Kerodon (https://kerodon.net/tag/0066). Specifically, this approach hinges on the lemma
+Kerodon ({url}`https://kerodon.net/tag/0066`). Specifically, this approach hinges on the lemma
 https://kerodon.net/tag/0079 which is avoided in the mathlib implementation.
 -/
 
