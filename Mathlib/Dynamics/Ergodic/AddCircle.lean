@@ -163,21 +163,20 @@ theorem ergodic_nsmul {n : ℕ} (hn : 1 < n) : Ergodic fun y : AddCircle T => n 
 
 theorem ergodic_zsmul_add (x : AddCircle T) {n : ℤ} (h : 1 < |n|) : Ergodic fun y => n • y + x := by
   have h' : n - 1 ≠ 0 := by grind
-  obtain ⟨d, hd⟩ := IsDivisibleBy.exists_div x h'
-  set f : AddCircle T → AddCircle T := fun y => n • y + x
+  obtain ⟨d, rfl⟩ := IsDivisibleBy.exists_div x h'
+  set f : AddCircle T → AddCircle T := fun y => n • y + (n - 1) • d
   let e : AddCircle T ≃ᵐ AddCircle T := MeasurableEquiv.addLeft d
   have he : MeasurePreserving e volume volume := measurePreserving_add_left volume d
   suffices e ∘ f ∘ e.symm = fun y => n • y by
     rw [← he.ergodic_conjugate_iff, this]; exact ergodic_zsmul h
-  have hnx : n • d = x + d := by
-    conv_rhs => congr; rw [← hd]
+  have hnx : n • d = ((n - 1) • d) + d := by
     rw [sub_smul, one_smul, sub_add_cancel]
   ext y
   simp only [f, e, hnx, MeasurableEquiv.coe_addLeft, MeasurableEquiv.symm_addLeft, comp_apply,
-    smul_add, zsmul_neg', neg_smul, neg_add_rev]
+    smul_add, zsmul_neg', neg_smul]
   abel
 
 theorem ergodic_nsmul_add (x : AddCircle T) {n : ℕ} (h : 1 < n) : Ergodic fun y => n • y + x :=
-  ergodic_zsmul_add x (by simp [h] : 1 < |(n : ℤ)|)
+  ergodic_zsmul_add x (n := n) (mod_cast h)
 
 end AddCircle
