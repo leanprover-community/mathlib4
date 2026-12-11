@@ -361,7 +361,7 @@ lemma ContMDiffAt.clm_bundle_apply_trivial_source {ψ : ∀ x, F₁ →L[𝕜] E
     {w : M → F₁} (hb : CMDiffAt n b x) (hw : CMDiffAt n w x) :
     CMDiffAt n (fun m ↦ TotalSpace.mk' F₂ (b m) (ψ m (w m))) x := by
   apply ContMDiffAt.clm_bundle_apply (E₁ := Bundle.Trivial B F₁) (F₁ := F₁) hψ
-  simp [contMDiffAt_totalSpace, hb, hw]
+  simp [contMDiffAt_totalSpace_iff, hb, hw]
 
 /-- Applying a trivialization of a `C^n` vector bundle to a constant vector yields a `C^n`
 function into the total space. Version for differentiability at a point. -/
@@ -390,7 +390,7 @@ lemma Bundle.Trivialization.contMDiffWithinAt_apply [ContMDiffVectorBundle n F�
     (e : Trivialization F₁ (TotalSpace.proj : TotalSpace F₁ E₁ → B)) [MemTrivializationAtlas e]
     {x : B} (hx : x ∈ e.baseSet) {s : Set B} {σ : Π b, E₁ b} (hσ : CMDiffAt[s] n (T% σ) x) :
     CMDiffAt[s] n (fun b ↦ e.continuousLinearMapAt 𝕜 b (σ b)) x := by
-  apply (contMDiffWithinAt_section s hx).mp hσ |>.congr_of_eventuallyEq
+  apply (contMDiffWithinAt_section_iff s hx).mp hσ |>.congr_of_eventuallyEq
   · apply mem_nhdsWithin_of_mem_nhds
     filter_upwards [e.open_baseSet.mem_nhds hx] with x' hx'
     simp [hx']
@@ -522,7 +522,7 @@ lemma MDifferentiableAt.clm_bundle_apply_trivial_source {ψ : ∀ x, F₁ →L[�
     {w : M → F₁} (hb : MDiffAt b x) (hw : MDiffAt w x) :
     MDiffAt (fun m ↦ TotalSpace.mk' F₂ (b m) (ψ m (w m))) x := by
   apply MDifferentiableAt.clm_bundle_apply (E₁ := Bundle.Trivial B F₁) (F₁ := F₁) hψ
-  simp [mdifferentiableAt_totalSpace, hb, hw]
+  simp [mdifferentiableAt_totalSpace_iff, hb, hw]
 
 /-- Applying a trivialization of a `C¹` vector bundle to a constant vector yields a
 differentiable function into the total space. Version for differentiability at a point. -/
