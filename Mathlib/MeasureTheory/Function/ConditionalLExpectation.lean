@@ -59,7 +59,7 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-variable {Ω : Type*} {mΩ mΩ₀ : MeasurableSpace Ω} {P : Measure[mΩ₀] Ω} {X Y : Ω → ℝ≥0∞}
+variable {Ω : Type*} {mΩ₀ mΩ : MeasurableSpace Ω} {P : Measure[mΩ₀] Ω} {X Y : Ω → ℝ≥0∞}
 
 open scoped Classical in
 /--
