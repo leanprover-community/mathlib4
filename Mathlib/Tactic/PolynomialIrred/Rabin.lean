@@ -118,6 +118,10 @@ unit, in which case the polynomial is not irreducible modulo `p`). -/
 def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ n) (b : ℕ)
     (f : List (ZMod p)) (hp : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
   let ⟨m, g, hm⟩ := s
+  -- TODO: a polynomial that is reducible modulo `p` makes `X ^ p ^ m - X` a non-unit for some
+  -- `0 < m ≤ n / 2`, which need not divide `n`. Testing every such `m` would let a search reject
+  -- `p` after a few rounds, but a `p` that works would pay for tests that its certificate does
+  -- not use.
   let hu : Q($m ∣ $n → IsUnit (adjoinRootMk $p $fQ $(g.lit) - adjoinRootMk $p $fQ [0, 1])) ←
     if m ∣ n then
       let some hu := proveIsUnitSubX? b f fQ hp g | return none
