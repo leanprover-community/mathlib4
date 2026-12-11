@@ -5,8 +5,8 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Star.Symmetric
 public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Algebra.Star.Symmetric
 
 /-! # Symmetric star ordered rings -/
 
