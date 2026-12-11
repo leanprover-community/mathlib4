@@ -52,7 +52,8 @@ variable [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ)
 
 open DirectSum
 
-/-- An internally-graded `R`-algebra `A` is one that can be decomposed into a collection
+/--
+An internally-graded `R`-algebra `A` is one that can be decomposed into a collection
 of `Submodule R A`s indexed by `ι` such that the canonical map `A → ⨁ i, 𝒜 i` is bijective and
 respects multiplication, i.e. the product of an element of degree `i` and an element of degree `j`
 is an element of degree `i + j`.

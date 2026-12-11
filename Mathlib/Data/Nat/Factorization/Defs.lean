@@ -17,6 +17,7 @@ import Batteries.Data.List.Count
 
 `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
 mapping each prime factor of `n` to its multiplicity in `n`.  For example, since 2000 = 2^4 * 5^3,
+
 * `factorization 2000 2` is 4
 * `factorization 2000 5` is 3
 * `factorization 2000 k` is 0 for all other `k : ℕ`.
@@ -30,11 +31,9 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
   prove results about the relationships between these definitions,
   and (where appropriate) choose a uniform canonical way of expressing these ideas.
-
 * Moreover, the results here should be generalised to an arbitrary unique factorization monoid
   with a normalization function, and then deduplicated.  The basics of this have been started in
   `Mathlib/RingTheory/UniqueFactorizationDomain/`.
-
 * Extend the inductions to any `NormalizationMonoid` with unique factorization.
 -/
 

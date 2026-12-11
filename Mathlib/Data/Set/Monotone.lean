@@ -96,7 +96,7 @@ lemma monotoneOn_insert_iff {a : α} :
 lemma antitoneOn_insert_iff {a : α} :
     AntitoneOn f (insert a s) ↔
       (∀ b ∈ s, b ≤ a → f a ≤ f b) ∧ (∀ b ∈ s, a ≤ b → f b ≤ f a) ∧ AntitoneOn f s :=
-  @monotoneOn_insert_iff α βᵒᵈ _ _ _ _ _
+  @monotoneOn_insert_iff α βᵒᵈ ..
 
 end Mono
 
@@ -151,7 +151,7 @@ lemma strictMonoOn_insert_iff {a : α} :
 lemma strictAntiOn_insert_iff {a : α} :
     StrictAntiOn f (insert a s) ↔
        (∀ b ∈ s, b < a → f a < f b) ∧ (∀ b ∈ s, a < b → f b < f a) ∧ StrictAntiOn f s :=
-  @strictMonoOn_insert_iff α βᵒᵈ _ _ _ _ _
+  @strictMonoOn_insert_iff α βᵒᵈ ..
 
 lemma strictMonoOn_insert_iff_of_forall_le {a : α} (ha : ∀ x ∈ s, x ≤ a) :
     StrictMonoOn f (insert a s) ↔ (∀ b ∈ s, b < a → f b < f a) ∧ StrictMonoOn f s := by
