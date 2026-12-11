@@ -310,7 +310,7 @@ Functions with locally finite support within `U` form an additive subgroup of fu
 protected def addSubgroup [AddGroup Y] : AddSubgroup (X → Y) where
   carrier := {f | f.support ⊆ U ∧ ∀ z ∈ U, ∃ t ∈ 𝓝 z, Set.Finite (t ∩ f.support)}
   __ := locallyFinsuppWithin.addSubmonoid U
-  neg_mem' {f} hf := by sorry -- TODO: fix broken proof! simp_all
+  neg_mem' {f} hf := by simp_all
 
 protected lemma memAddSubgroup [AddGroup Y] (D : locallyFinsuppWithin U Y) :
     (D : X → Y) ∈ locallyFinsuppWithin.addSubgroup U :=

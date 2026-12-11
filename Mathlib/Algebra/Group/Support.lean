@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Notation.Support
-public import Mathlib.Tactic.ToFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -51,9 +50,13 @@ section DivisionMonoid
 
 variable [DivisionMonoid G] (f g : α → G)
 
-@[to_fun (attr := to_additive, simp) mulSupport_fun_inv]
-theorem mulSupport_inv : mulSupport f⁻¹ = mulSupport f :=
+@[to_additive (attr := simp)]
+theorem mulSupport_fun_inv : (mulSupport fun x => (f x)⁻¹) = mulSupport f :=
   ext fun _ => inv_ne_one
+
+@[to_additive (attr := simp)]
+theorem mulSupport_inv : mulSupport f⁻¹ = mulSupport f :=
+  mulSupport_fun_inv f
 
 @[to_additive]
 theorem mulSupport_mul_inv : (mulSupport fun x => f x * (g x)⁻¹) ⊆ mulSupport f ∪ mulSupport g :=
