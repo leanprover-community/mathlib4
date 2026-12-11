@@ -262,22 +262,6 @@ jobs:
         run: |
           lake env .lake/build/bin/cache put --lake-cache --staging-dir="$RUNNER_TEMP/lake-cache-staging"
 
-      - name: Record the published commit
-        continue-on-error: true
-        run: |
-          mkdir -p "$RUNNER_TEMP/lake-cache-head"
-          printf '%s\n' "$BUILT_SHA" > "$RUNNER_TEMP/lake-cache-head/sha"
-
-      - name: Pass the commit to backfill
-        # A handoff failure must not fail the main cache publication.
-        continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: lake-cache-head
-          path: ${{ runner.temp }}/lake-cache-head/sha
-          retention-days: 14
-          if-no-files-found: error
-
   # Builds a project that requires mathlib at the published commit, as a user
   # builds it: `lake exe cache get` with Lake's defaults, then `lake build`.
   # The job fails if `lake build` compiles a module outside the project.
