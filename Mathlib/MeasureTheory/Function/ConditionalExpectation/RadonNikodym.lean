@@ -89,7 +89,7 @@ lemma rnDeriv_map [IsFiniteMeasure μ] (hμν : μ ≪ ν)
   have h_ne_top1 : ∀ᵐ x ∂ν, (μ.map g).rnDeriv (ν.map g) (g x) ≠ ∞ :=
     ae_of_ae_map hg.aemeasurable (Measure.rnDeriv_ne_top (μ.map g) (ν.map g))
   have h_ne_top2 : ∀ᵐ x ∂ν, ν⁻[μ.rnDeriv ν|MeasurableSpace.comap g m𝓨] x ≠ ∞ := by
-    refine condLExp_ne_top ?_
+    refine condLExp_ne_top _ ?_
     simp [Measure.lintegral_rnDeriv hμν]
   have h_condExp := toReal_condLExp (m𝓨.comap g) (f := μ.rnDeriv ν) (μ := ν) (by fun_prop) ?_
   swap; · simp [Measure.lintegral_rnDeriv hμν]
