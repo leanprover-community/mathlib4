@@ -217,10 +217,12 @@ def directLimitDiagram : ι ⥤ ModuleCat R where
     symm
     apply Module.DirectedSystem.map_map f
 
-/-- The `Cocone` on `directLimitDiagram` corresponding to
+/--
+The `Cocone` on `directLimitDiagram` corresponding to
 the unbundled `directLimit` of modules.
 
-In `directLimitIsColimit` we show that it is a colimit cocone. -/
+In `directLimitIsColimit` we show that it is a colimit cocone.
+-/
 @[simps]
 def directLimitCocone : Cocone (directLimitDiagram G f) where
   pt := ModuleCat.of R <| DirectLimit G f

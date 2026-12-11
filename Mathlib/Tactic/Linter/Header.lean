@@ -28,6 +28,7 @@ module doc-string*
 
 remaining file
 ```
+
 It emits a warning if
 
 * the copyright statement is malformed;
@@ -234,6 +235,7 @@ import statements*
 module doc-string*
 remaining file
 ```
+
 It emits a warning if
 
 * the copyright statement is malformed;
@@ -291,11 +293,13 @@ def headerTestFiles : NameSet := .ofList [
   `MathlibTest.Linter.Header.Verso,
   `MathlibTest.DirectoryDependencyLinter.Test]
 
-/-- Check the `Syntax` `imports` for broad imports:
+/--
+Check the `Syntax` `imports` for broad imports:
 `Mathlib.Tactic`, any import starting with `Lake`, or `Mathlib.Tactic.{Have,Replace}`.
 
 This currently returns without logging if `mainModule` is not in `Mathlib` (nor the linter's test
-files). TODO: make this extensible for use in other libraries. -/
+files). TODO: make this extensible for use in other libraries.
+-/
 def broadImportsCheck (imports : Array ImportRef) (mainModule : Name) : CommandElabM Unit := do
   unless mainModule.getRoot == `Mathlib || headerTestFiles.contains mainModule do
     return

@@ -41,7 +41,6 @@ in this file.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -51,7 +50,7 @@ noncomputable section
 
 open MvPolynomial Function
 
-variable {p : ℕ} {R S : Type*} [CommRing R] [CommRing S]
+variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 variable {α : Type*} {β : Type*}
 
 local notation "𝕎" => WittVector p
@@ -87,7 +86,6 @@ local macro "map_fun_tac" : tactic => `(tactic| (
   ext ⟨i, k⟩ <;>
     fin_cases i <;> rfl))
 
-variable [Fact p.Prime]
 -- Porting note: using `(x y : 𝕎 R)` instead of `(x y : WittVector p R)` produced sorries.
 variable (f : R →+* S) (x y : WittVector p R)
 
@@ -156,10 +154,9 @@ section GhostFun
 
 @[local simp]
 theorem matrix_vecEmpty_coeff {R} (i j) :
-    @coeff p R (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
+    @coeff p _ R (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
   rcases i with ⟨_ | _ | _ | _ | i_val, ⟨⟩⟩
 
-variable [Fact p.Prime]
 variable (x y : WittVector p R)
 
 set_option backward.privateInPublic true in
@@ -222,8 +219,6 @@ private def ghostEquiv' [Invertible (p : R)] : 𝕎 R ≃ (ℕ → R) where
     ext n
     simpa [ghostFun, aeval_wittPolynomial] using
       congrArg (aeval x) (aeval_xInTermsOfW_wittPolynomial p R n)
-
-variable [Fact p.Prime]
 
 private local instance comm_ring_aux₁ : CommRing (𝕎 (MvPolynomial R ℚ)) :=
   (ghostEquiv' p (MvPolynomial R ℚ)).injective.commRing ghostFun ghostFun_zero ghostFun_one

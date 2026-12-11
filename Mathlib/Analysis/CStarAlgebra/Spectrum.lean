@@ -36,15 +36,15 @@ we can still establish a form of spectral permanence.
 
 ## Main statements
 
-+ `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
+* `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
   sphere in `ℂ`.
-+ `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
+* `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
   to its norm.
-+ `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
+* `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
   its norm.
-+ `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
+* `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
   the square of the norm of `a`.
-+ `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
+* `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
 * `StarSubalgebra.spectrum_eq`: **spectral permanence** for `x : S`, where `S` is a C⋆-Subalgebra
@@ -52,8 +52,8 @@ we can still establish a form of spectral permanence.
 
 ## TODO
 
-+ prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
-+ prove a variation of spectral permanence for `quasispectrum`.
+* prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
+* prove a variation of spectral permanence for `quasispectrum`.
 -/
 
 public section

@@ -17,7 +17,6 @@ case.
 
 * `SimpleGraph.deleteEdges G s` is the simple graph `G` with the edges `s : Set (Sym2 V)` removed
   from the edge set.
-
 * `SimpleGraph.deleteIncidenceSet G v` is the simple graph `G` with the incidence set of `v`
   removed from the edge set.
 
@@ -35,10 +34,12 @@ variable {V : Type*} {v w : V} (G : SimpleGraph V)
 
 section DeleteEdges
 
-/-- Given a set of vertex pairs, remove all of the corresponding edges from the
+/--
+Given a set of vertex pairs, remove all of the corresponding edges from the
 graph's edge set, if present.
 
-See also: `SimpleGraph.Subgraph.deleteEdges`. -/
+See also: `SimpleGraph.Subgraph.deleteEdges`.
+-/
 def deleteEdges (s : Set (Sym2 V)) : SimpleGraph V := G \ fromEdgeSet s
 
 variable {G} {H : SimpleGraph V} {s s₁ s₂ : Set (Sym2 V)}

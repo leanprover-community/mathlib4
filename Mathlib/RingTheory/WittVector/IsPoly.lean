@@ -87,7 +87,6 @@ Proofs of identities between polynomial functions will often follow the pattern
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -97,7 +96,7 @@ namespace WittVector
 
 universe u
 
-variable {p : ℕ} {R S : Type u} {idx : Type*} [CommRing R] [CommRing S]
+variable {p : ℕ} [hp : Fact p.Prime] {R S : Type u} {idx : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
@@ -113,7 +112,7 @@ noncomputable section
 ### The `IsPoly` predicate
 -/
 
-theorem poly_eq_of_wittPolynomial_aeval_eq' [Fact p.Prime] (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
+theorem poly_eq_of_wittPolynomial_aeval_eq' (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
     (h : ∀ n, aeval f (wittPolynomial p ℤ n) = aeval g (wittPolynomial p ℤ n)) : f = g := by
   ext1 n
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
@@ -124,11 +123,11 @@ theorem poly_eq_of_wittPolynomial_aeval_eq' [Fact p.Prime] (f g : ℕ → MvPoly
     aeval_wittPolynomial_xInTermsOfW, aeval_X] using h
 
 @[deprecated poly_eq_of_wittPolynomial_aeval_eq' +typeChanged (since := "2026-09-09")]
-theorem poly_eq_of_wittPolynomial_bind_eq' [Fact p.Prime] (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
+theorem poly_eq_of_wittPolynomial_bind_eq' (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
     (h : ∀ n, bind₁ f (wittPolynomial p _ n) = bind₁ g (wittPolynomial p _ n)) : f = g :=
   poly_eq_of_wittPolynomial_aeval_eq' p f g h
 
-theorem poly_eq_of_wittPolynomial_aeval_eq [Fact p.Prime] (f g : ℕ → MvPolynomial ℕ ℤ)
+theorem poly_eq_of_wittPolynomial_aeval_eq (f g : ℕ → MvPolynomial ℕ ℤ)
     (h : ∀ n, aeval f (wittPolynomial p ℤ n) = aeval g (wittPolynomial p ℤ n)) : f = g := by
   ext1 n
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
@@ -139,7 +138,7 @@ theorem poly_eq_of_wittPolynomial_aeval_eq [Fact p.Prime] (f g : ℕ → MvPolyn
     aeval_wittPolynomial_xInTermsOfW, aeval_X] using h
 
 @[deprecated poly_eq_of_wittPolynomial_aeval_eq +typeChanged (since := "2026-09-09")]
-theorem poly_eq_of_wittPolynomial_bind_eq [Fact p.Prime] (f g : ℕ → MvPolynomial ℕ ℤ)
+theorem poly_eq_of_wittPolynomial_bind_eq (f g : ℕ → MvPolynomial ℕ ℤ)
     (h : ∀ n, bind₁ f (wittPolynomial p _ n) = bind₁ g (wittPolynomial p _ n)) : f = g :=
   poly_eq_of_wittPolynomial_aeval_eq p f g h
 
@@ -147,7 +146,7 @@ theorem poly_eq_of_wittPolynomial_bind_eq [Fact p.Prime] (f g : ℕ → MvPolyno
 -- But we don't have a good theory of n-ary compositions in mathlib
 /--
 A function `f : Π R, 𝕎 R → 𝕎 R` that maps Witt vectors to Witt vectors over arbitrary base rings
-is said to be *polynomial* if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
+is said to be _polynomial_ if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
 coefficient of `f x` is given by evaluating `φₙ` at the coefficients of `x`.
 
 See also `WittVector.IsPoly₂` for the binary variant.
@@ -176,7 +175,7 @@ instance : Inhabited (IsPoly p fun _ _ => id) :=
 
 variable {p}
 
-theorem ext [Fact p.Prime] {f g} (hf : IsPoly p f) (hg : IsPoly p g)
+theorem ext {f g} (hf : IsPoly p f) (hg : IsPoly p g)
     (h : ∀ (R : Type u) [_Rcr : CommRing R] (x : 𝕎 R) (n : ℕ),
         ghostComponent n (f x) = ghostComponent n (g x)) :
     ∀ (R : Type u) [_Rcr : CommRing R] (x : 𝕎 R), f x = g x := by
@@ -267,7 +266,7 @@ instance IsPoly₂.diag {f} [hf : IsPoly₂ p f] : IsPoly p fun _ _Rcr x => f x 
   fin_cases i <;> simp
 
 /-- The additive negation is a polynomial function on Witt vectors. -/
-instance negIsPoly [Fact p.Prime] : IsPoly p fun R _ => @Neg.neg (𝕎 R) _ :=
+instance negIsPoly : IsPoly p fun R _ => @Neg.neg (𝕎 R) _ :=
   ⟨⟨fun n => rename Prod.snd (wittNeg p n), by
       intros; funext n
       rw [neg_coeff, aeval_eq_eval₂Hom, eval₂Hom_rename]
@@ -279,15 +278,15 @@ section ZeroOne
 /- To avoid a theory of 0-ary functions (a.k.a. constants)
 we model them as constant unary functions. -/
 /-- The function that is constantly zero on Witt vectors is a polynomial function. -/
-instance zeroIsPoly [Fact p.Prime] : IsPoly p fun _ _ _ => 0 :=
+instance zeroIsPoly : IsPoly p fun _ _ _ => 0 :=
   ⟨⟨0, by intros; funext n; simp only [Pi.zero_apply, map_zero, zero_coeff]⟩⟩
 
-theorem aeval_zero_wittPolynomial [Fact p.Prime] (n : ℕ) :
+theorem aeval_zero_wittPolynomial (n : ℕ) :
     aeval (0 : ℕ → MvPolynomial ℕ R) (wittPolynomial p R n) = 0 := by
   simp
 
 @[deprecated aeval_zero_wittPolynomial +typeChanged (since := "2026-09-09")]
-theorem bind₁_zero_wittPolynomial [Fact p.Prime] (n : ℕ) :
+theorem bind₁_zero_wittPolynomial (n : ℕ) :
     bind₁ (0 : ℕ → MvPolynomial ℕ R) (wittPolynomial p R n) = 0 :=
   aeval_zero_wittPolynomial n
 
@@ -296,7 +295,7 @@ def onePoly (n : ℕ) : MvPolynomial ℕ ℤ :=
   if n = 0 then 1 else 0
 
 @[simp]
-theorem aeval_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
+theorem aeval_onePoly_wittPolynomial (n : ℕ) :
     aeval onePoly (wittPolynomial p ℤ n) = 1 := by
   rw [wittPolynomial_eq_sum_C_mul_X_pow, map_sum, Finset.sum_eq_single 0]
   · simp only [onePoly, one_pow, one_mul, map_pow, C_1, pow_zero, aeval_X, ite_true]
@@ -306,12 +305,12 @@ theorem aeval_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
   · simp
 
 @[deprecated aeval_onePoly_wittPolynomial +typeChanged (since := "2026-09-09")]
-theorem bind₁_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
+theorem bind₁_onePoly_wittPolynomial (n : ℕ) :
     bind₁ onePoly (wittPolynomial p ℤ n) = 1 :=
   aeval_onePoly_wittPolynomial n
 
 /-- The function that is constantly one on Witt vectors is a polynomial function. -/
-instance oneIsPoly [Fact p.Prime] : IsPoly p fun _ _ _ => 1 :=
+instance oneIsPoly : IsPoly p fun _ _ _ => 1 :=
   ⟨⟨onePoly, by
       intros; funext n; cases n
       · simp only [one_coeff_zero, onePoly, ite_true, map_one]
@@ -322,15 +321,15 @@ instance oneIsPoly [Fact p.Prime] : IsPoly p fun _ _ _ => 1 :=
 end ZeroOne
 
 /-- Addition of Witt vectors is a polynomial function. -/
-instance addIsPoly₂ [Fact p.Prime] : IsPoly₂ p fun _ _ => (· + ·) :=
+instance addIsPoly₂ : IsPoly₂ p fun _ _ => (· + ·) :=
   ⟨⟨wittAdd p, by intros; ext; exact add_coeff _ _ _⟩⟩
 
 /-- Multiplication of Witt vectors is a polynomial function. -/
-instance mulIsPoly₂ [Fact p.Prime] : IsPoly₂ p fun _ _ => (· * ·) :=
+instance mulIsPoly₂ : IsPoly₂ p fun _ _ => (· * ·) :=
   ⟨⟨wittMul p, by intros; ext; exact mul_coeff _ _ _⟩⟩
 
 -- unfortunately this is not universe polymorphic, merely because `f` isn't
-theorem IsPoly.map [Fact p.Prime] {f} (hf : IsPoly p f) (g : R →+* S) (x : 𝕎 R) :
+theorem IsPoly.map {f} (hf : IsPoly p f) (g : R →+* S) (x : 𝕎 R) :
     map g (f x) = f (map g x) := by
   -- this could be turned into a tactic “macro” (taking `hf` as parameter)
   -- so that applications do not have to worry about the universe issue
@@ -342,10 +341,10 @@ theorem IsPoly.map [Fact p.Prime] {f} (hf : IsPoly p f) (g : R →+* S) (x : �
 
 namespace IsPoly₂
 
-instance [Fact p.Prime] : Inhabited (IsPoly₂ p (fun _ _ => (· + ·))) :=
+instance : Inhabited (IsPoly₂ p (fun _ _ => (· + ·))) :=
   ⟨addIsPoly₂⟩
 
-theorem ext [Fact p.Prime] {f g} (hf : IsPoly₂ p f) (hg : IsPoly₂ p g)
+theorem ext {f g} (hf : IsPoly₂ p f) (hg : IsPoly₂ p g)
     (h : ∀ (R : Type u) [_Rcr : CommRing R] (x y : 𝕎 R) (n : ℕ),
         ghostComponent n (f x y) = ghostComponent n (g x y)) :
     ∀ (R) [_Rcr : CommRing R] (x y : 𝕎 R), f x y = g x y := by
@@ -372,7 +371,7 @@ theorem ext [Fact p.Prime] {f g} (hf : IsPoly₂ p f) (hg : IsPoly₂ p g)
     fin_cases b <;> rfl
 
 -- unfortunately this is not universe polymorphic, merely because `f` isn't
-theorem map [Fact p.Prime] {f} (hf : IsPoly₂ p f) (g : R →+* S) (x y : 𝕎 R) :
+theorem map {f} (hf : IsPoly₂ p f) (g : R →+* S) (x y : 𝕎 R) :
     map g (f x y) = f (map g x) (map g y) := by
   -- this could be turned into a tactic “macro” (taking `hf` as parameter)
   -- so that applications do not have to worry about the universe issue
@@ -450,7 +449,7 @@ elab_rules : tactic | `(tactic| ghost_calc $[$ids']*) => do
   let idsS ← ids.mapM (fun id => Elab.Term.exprToSyntax (.fvar id))
   let some (α, lhs, rhs) := (← getMainTarget'').eq?
     | throwError "ghost_calc expecting target to be an equality"
-  let (``WittVector, #[_, R]) := α.getAppFnArgs
+  let (``WittVector, #[_, _, R]) := α.getAppFnArgs
     | throwError "ghost_calc expecting target to be an equality of `WittVector`s"
   let instR ← Meta.synthInstance (← Meta.mkAppM ``CommRing #[R])
   unless instR.isFVar do

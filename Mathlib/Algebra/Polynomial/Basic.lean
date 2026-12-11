@@ -62,11 +62,13 @@ in general not be used once the basic API for polynomials is constructed.
 
 noncomputable section
 
-/-- `Polynomial R` is the type of univariate polynomials over `R`,
+/--
+`Polynomial R` is the type of univariate polynomials over `R`,
 denoted as `R[X]` within the `Polynomial` namespace.
 
 Polynomials should be seen as (semi-)rings with the additional constructor `X`.
-The embedding from `R` is called `C`. -/
+The embedding from `R` is called `C`.
+-/
 @[wikidata Q43260]
 abbrev Polynomial (R : Type*) [Semiring R] : Type _ := AddMonoidAlgebra R ℕ
 
@@ -432,16 +434,20 @@ theorem X_pow_mul {n : ℕ} : X ^ n * p = p * X ^ n := by
     conv_lhs => rw [pow_succ]
     rw [mul_assoc, X_mul, ← mul_assoc, ih, mul_assoc, ← pow_succ]
 
-/-- Prefer putting constants to the left of `X`.
+/--
+Prefer putting constants to the left of `X`.
 
-This lemma is the loop-avoiding `simp` version of `Polynomial.X_mul`. -/
+This lemma is the loop-avoiding `simp` version of `Polynomial.X_mul`.
+-/
 @[simp]
 theorem X_mul_C (r : R) : X * C r = C r * X :=
   X_mul
 
-/-- Prefer putting constants to the left of `X ^ n`.
+/--
+Prefer putting constants to the left of `X ^ n`.
 
-This lemma is the loop-avoiding `simp` version of `X_pow_mul`. -/
+This lemma is the loop-avoiding `simp` version of `X_pow_mul`.
+-/
 @[simp]
 theorem X_pow_mul_C (r : R) (n : ℕ) : X ^ n * C r = C r * X ^ n :=
   X_pow_mul
@@ -449,9 +455,11 @@ theorem X_pow_mul_C (r : R) (n : ℕ) : X ^ n * C r = C r * X ^ n :=
 theorem X_pow_mul_assoc {n : ℕ} : p * X ^ n * q = p * q * X ^ n := by
   rw [mul_assoc, X_pow_mul, ← mul_assoc]
 
-/-- Prefer putting constants to the left of `X ^ n`.
+/--
+Prefer putting constants to the left of `X ^ n`.
 
-This lemma is the loop-avoiding `simp` version of `X_pow_mul_assoc`. -/
+This lemma is the loop-avoiding `simp` version of `X_pow_mul_assoc`.
+-/
 @[simp]
 theorem X_pow_mul_assoc_C {n : ℕ} (r : R) : p * X ^ n * C r = p * C r * X ^ n :=
   X_pow_mul_assoc

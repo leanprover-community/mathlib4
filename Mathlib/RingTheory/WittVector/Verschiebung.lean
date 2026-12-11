@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -23,13 +22,14 @@ namespace WittVector
 
 open MvPolynomial
 
-variable {p : ℕ} {R S : Type*} [CommRing R] [CommRing S]
+variable {p : ℕ} [hp : Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
 noncomputable section
 
-/-- `verschiebungFun x` shifts the coefficients of `x` up by one,
+/--
+`verschiebungFun x` shifts the coefficients of `x` up by one,
 by inserting 0 as the 0th coefficient.
 `x.coeff i` then becomes `(verschiebungFun x).coeff (i + 1)`.
 
@@ -51,13 +51,13 @@ theorem verschiebungFun_coeff_succ (x : 𝕎 R) (n : ℕ) :
   rfl
 
 @[ghost_simps]
-theorem ghostComponent_zero_verschiebungFun [hp : Fact p.Prime] (x : 𝕎 R) :
+theorem ghostComponent_zero_verschiebungFun (x : 𝕎 R) :
     ghostComponent 0 (verschiebungFun x) = 0 := by
   rw [ghostComponent_apply, aeval_wittPolynomial, Finset.range_one, Finset.sum_singleton,
     verschiebungFun_coeff_zero, pow_zero, pow_zero, pow_one, one_mul]
 
 @[ghost_simps]
-theorem ghostComponent_verschiebungFun [hp : Fact p.Prime] (x : 𝕎 R) (n : ℕ) :
+theorem ghostComponent_verschiebungFun (x : 𝕎 R) (n : ℕ) :
     ghostComponent (n + 1) (verschiebungFun x) = p * ghostComponent n x := by
   simp only [ghostComponent_apply, aeval_wittPolynomial]
   rw [Finset.sum_range_succ', verschiebungFun_coeff, ite_eq_left rfl,
@@ -87,18 +87,18 @@ variable (p)
 
 /-- `WittVector.verschiebung` has polynomial structure given by `WittVector.verschiebungPoly`.
 -/
-instance verschiebungFun_isPoly : IsPoly p fun R _Rcr => @verschiebungFun p R _Rcr := by
+instance verschiebungFun_isPoly : IsPoly p fun R _Rcr => @verschiebungFun p _ R _Rcr := by
   use verschiebungPoly
   simp only [aeval_verschiebung_poly', forall₃_true_iff]
 
 -- We add this example as a verification that Lean 4's instance resolution can handle the `IsPoly`
 -- typeclass, whereas Lean 3 needed a bespoke `@[is_poly]` attribute.
-example (p : ℕ) (f : ⦃R : Type _⦄ → [CommRing R] → WittVector p R → WittVector p R) [IsPoly p f] :
+example (p : ℕ) [Fact p.Prime]
+    (f : ⦃R : Type _⦄ → [CommRing R] → WittVector p R → WittVector p R) [IsPoly p f] :
     IsPoly p (fun (R : Type*) (I : CommRing R) ↦ verschiebungFun ∘ (@f R I)) :=
   inferInstance
 
 variable {p}
-variable [hp : Fact p.Prime]
 
 /--
 `verschiebung x` shifts the coefficients of `x` up by one, by inserting 0 as the 0th coefficient.

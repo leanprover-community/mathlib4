@@ -53,7 +53,8 @@ private def checkImplicitTransparency (declType : Expr) : MetaM (Option (List Na
   modify ({ · with diag := origDiag })
   return result
 
-/-- Extension of `linter.tacticCheckInstances` to lemmas produced by Mathlib attributes such as
+/--
+Extension of `linter.tacticCheckInstances` to lemmas produced by Mathlib attributes such as
 `@[simps]`, `@[reassoc]`, and `@[elementwise]`. Call sites pass the syntax of the user's
 attribute (`ref`), the name of the generated lemma (`declName`), and the lemma's type
 (`declType`); a warning is emitted at `ref` if `declType` is type-correct at `.default` but

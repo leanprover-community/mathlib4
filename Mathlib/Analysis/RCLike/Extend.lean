@@ -98,10 +98,12 @@ namespace StrongDual
 variable [TopologicalSpace F] [AddCommGroup F] [Module 𝕜 F] [ContinuousConstSMul 𝕜 F]
 variable [Module ℝ F] [IsScalarTower ℝ 𝕜 F]
 
-/-- Extend `fr : StrongDual ℝ F` to `StrongDual 𝕜 F`.
+/--
+Extend `fr : StrongDual ℝ F` to `StrongDual 𝕜 F`.
 
 Norm properties of this extension can be found in
-`Mathlib/Analysis/Normed/Module/RCLike/Extend.lean`. -/
+`Mathlib/Analysis/Normed/Module/RCLike/Extend.lean`.
+-/
 noncomputable def extendRCLike (fr : StrongDual ℝ F) : StrongDual 𝕜 F where
   __ := Module.Dual.extendRCLike fr.toLinearMap
   cont := show Continuous fun x ↦ (fr x : 𝕜) - (I : 𝕜) * (fr ((I : 𝕜) • x) : 𝕜) by fun_prop

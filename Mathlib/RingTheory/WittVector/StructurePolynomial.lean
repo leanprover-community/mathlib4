@@ -19,9 +19,11 @@ with polynomials variables indexed by an arbitrary type `idx`.
 
 Then there exists a unique family of polynomials `φ : ℕ → MvPolynomial (idx × ℕ) ℤ`
 such that for all `n : ℕ` we have (`aeval_wittStructureInt_wittPolynomial`)
+
 ```
 aeval φ (wittPolynomial p ℤ n) = aeval (fun i ↦ (rename (Prod.mk i) (wittPolynomial p ℤ n))) Φ
 ```
+
 In other words: evaluating the `n`-th Witt polynomial on the family `φ`
 is the same as evaluating `Φ` on the (appropriately renamed) `n`-th Witt polynomials.
 
@@ -44,11 +46,11 @@ addition and multiplication on the ring of Witt vectors.
   the proof that `wittStructureInt` indeed satisfies the property.
 * Five families of polynomials that will be used to define the ring structure
   on the ring of Witt vectors:
-  - `WittVector.wittZero`
-  - `WittVector.wittOne`
-  - `WittVector.wittAdd`
-  - `WittVector.wittMul`
-  - `WittVector.wittNeg`
+  * `WittVector.wittZero`
+  * `WittVector.wittOne`
+  * `WittVector.wittAdd`
+  * `WittVector.wittMul`
+  * `WittVector.wittNeg`
 
   (We also define `WittVector.wittSub`, and later we will prove that it describes subtraction,
   which is defined as `fun a b ↦ a + -b`. See `WittVector.sub_coeff` for this proof.)
@@ -56,7 +58,6 @@ addition and multiplication on the ring of Witt vectors.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -220,7 +221,8 @@ These polynomials turn out to have integral coefficients,
 but it requires some effort to show this.
 See `wittStructureInt` for the version with integral coefficients,
 and `map_wittStructureInt` for the fact that it is equal to `wittStructureRat`
-when mapped to polynomials over the rationals. -/
+when mapped to polynomials over the rationals.
+-/
 @[expose,
 deprecated "use `map (Int.castRingHom ℚ) (wittStructureInt p Φ n)`"
 +typeChanged (since := "2026-12-10")]

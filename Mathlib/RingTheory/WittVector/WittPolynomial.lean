@@ -22,7 +22,8 @@ which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 
 An element of `WittVector p R` is represented as a sequence `ℕ → R` of elements of `R`.
 The sequence `x = (x0, x1, x2, ...)` is thought of as a `p`-adic series
-`ω(x0) + p * ω(x1) + p^2 * ω(x2) + ...`, where `ω(x)` is the Teichmüller representative of `x`.
+`ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...`,
+where `ω(x)` is the Teichmüller representative of `x`.
 
 To define the ring operations on `WittVector p R`, we need to study the so-called Witt polynomials.
 
@@ -32,7 +33,7 @@ The variables of these polynomials are indexed by natural numbers.
 These polynomials satisfy the property that if
 `c0 ≡ ω(x0) (mod p)`, `c1 ≡ ω(x1) (mod p)`, `c2 ≡ ω(x2) (mod p)`, ..., `cn = ω(xn) (mod p)`,
 then the `n`th `wittPolynomial` evaluated on the variables `ci`
-is congruent to `x` modulo `p^(n+1)`.
+is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 
 These polynomials are used to define the ring operations on the type of Witt vectors.
 
@@ -51,7 +52,6 @@ form a basis for `MvPolynomial ℕ R`, equivalent to the standard basis.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 
@@ -63,16 +63,22 @@ open Finset hiding map
 
 open Finsupp (single)
 
-variable (p : ℕ)
+variable (p : ℕ) [hp : Fact p.Prime]
 variable (R : Type*) [CommRing R]
 
-/-- `wittPolynomial p R n` is the `n`-th Witt polynomial
+/--
+`wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 
-If `x = x0 + p * x1 + p^2 * x2 + ...`, where each `xi` satisfies `xi ^ p = xi`,
-and `ci` is a family of variables with `ci ≡ xi (mod p)` for each `0 ≤ i ≤ n`,
-then `wittPolynomial p R n` evaluated on the variables `ci` is congruent to `x` modulo `p^(n+1)`. -/
-noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
+If `x = ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...` is a Witt vector,
+and `ci` is a family of variables with `ci ≡ ω(xi) (mod p)` for each `0 ≤ i ≤ n`,
+then `wittPolynomial p R n` evaluated on the variables `ci`
+is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
+-/
+-- this definition is only correct when `p` is prime
+@[nolint unusedArguments]
+noncomputable def wittPolynomial (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R]
+    (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
 theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
@@ -102,7 +108,7 @@ theorem map_wittPolynomial (f : R →+* S) (n : ℕ) : map f (W n) = W n := by
 variable (R)
 
 @[simp]
-theorem constantCoeff_wittPolynomial [NeZero p] (n : ℕ) :
+theorem constantCoeff_wittPolynomial (n : ℕ) :
     constantCoeff (wittPolynomial p R n) = 0 := by
   simp [wittPolynomial_eq_sum_C_mul_X_pow, zero_pow (Nat.pow_pos (Nat.pos_of_neZero p)).ne']
 
@@ -174,8 +180,10 @@ The polynomials `xInTermsOfW` give the coordinate transformation in the backward
 
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
-noncomputable def xInTermsOfW [Invertible (p : R)] (n : ℕ) : MvPolynomial ℕ R :=
-  (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
+@[nolint unusedArguments] noncomputable
+def xInTermsOfW (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] [Invertible (p : R)]
+    (n : ℕ) : MvPolynomial ℕ R :=
+  (X n - ∑ i : Fin n, C ((p : R) ^ i.val) * xInTermsOfW p R i ^ p ^ (n - i.val)) * C ((⅟p : R) ^ n)
 
 theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
     (X n - ∑ i ∈ range n, C ((p : R) ^ i) *
@@ -185,14 +193,12 @@ theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
 @[simp]
 theorem constantCoeff_xInTermsOfW [Invertible (p : R)] (n : ℕ) :
     constantCoeff (xInTermsOfW p R n) = 0 := by
-  nontriviality R
   induction n using Nat.strongRecOn with | ind n ih
   rw [xInTermsOfW_eq, mul_comm, map_mul, map_sub, map_sum, constantCoeff_C,
     constantCoeff_X, zero_sub, mul_neg, neg_eq_zero, mul_sum]
   refine sum_eq_zero fun m hm => ?_
-  have hp0 : p ≠ 0 := fun hp => Invertible.ne_zero (p : R) (by simp [hp])
   rw [map_mul, constantCoeff_C, map_pow, ih m (mem_range.1 hm),
-    zero_pow (pow_ne_zero _ hp0), mul_zero, mul_zero]
+    zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero, mul_zero]
 
 @[simp]
 theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
@@ -200,8 +206,6 @@ theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
   simp
 
 section PPrime
-
-variable [hp : Fact p.Prime]
 
 theorem xInTermsOfW_vars_aux (n : ℕ) :
     n ∈ (xInTermsOfW p ℚ n).vars ∧ (xInTermsOfW p ℚ n).vars ⊆ range (n + 1) := by
