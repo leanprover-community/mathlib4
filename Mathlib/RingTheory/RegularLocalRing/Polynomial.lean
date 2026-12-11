@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Ideal.MonicSpan
 import Mathlib.RingTheory.KrullDimension.Polynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial over Regular Ring
 
@@ -19,7 +22,6 @@ In this file we prove that the polynomial ring over a regular ring is regular.
 
 * `Polynomial.isRegularRing_of_isRegularRing` : the polynomial ring over a regular ring is
   a regular ring.
-
 * `MvPolynomial.isRegularRing_of_isRegularRing` : the multivariate polynomial ring with finite
   variates over a regular ring is a regular ring.
 -/

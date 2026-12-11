@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Category.Profinite.Basic
 public import Mathlib.Topology.DiscreteQuotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Profinite sets as limits of finite sets.
 

@@ -12,6 +12,9 @@ public import Mathlib.Data.Finset.SMulAntidiagonal
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.RingTheory.HahnSeries.Addition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative properties of Hahn series
 
@@ -51,7 +54,7 @@ The following may be useful for composing vertex operators, but they seem to tak
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

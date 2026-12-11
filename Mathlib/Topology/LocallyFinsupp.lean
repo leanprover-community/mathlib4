@@ -16,6 +16,9 @@ public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Type of functions with locally finite support
 

@@ -10,6 +10,9 @@ public import Mathlib.Probability.Kernel.Condexp
 
 import Mathlib.Probability.Kernel.CompProdEqIff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditional Independence
 
@@ -754,7 +757,8 @@ lemma condIndepFun_self_right {mβ : MeasurableSpace β} {mβ' : MeasurableSpace
     X ⟂ᵢ[Z, hZ; μ] Z :=
   condIndepFun_of_measurable_right hX (comap_measurable Z)
 
-/-- Two random variables are conditionally independent iff they satisfy the almost sure equality
+/--
+Two random variables are conditionally independent iff they satisfy the almost sure equality
 of conditional expectations `μ⟦f ⁻¹' s ∩ g ⁻¹' t | m'⟧ =ᵐ[μ] μ⟦f ⁻¹' s | m'⟧ * μ⟦g ⁻¹' t | m'⟧`
 for all measurable sets `s` and `t` (see `condIndepFun_iff_condExp_inter_preimage_eq_mul`).
 Here, this is phrased with Markov kernels associated to the conditional expectations, and the
@@ -763,7 +767,8 @@ equivalent to a.e. equality. See `condIndepFun_iff_map_prod_eq_prod_map_map` for
 version with kernels.
 
 For a random variable `f`, `(condExpKernel μ m').map f` is the law of the conditional expectation
-of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`. -/
+of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`.
+-/
 theorem condIndepFun_iff_compProd_map_prod_eq_compProd_prod_map_map
     {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'} (hf : Measurable f) (hg : Measurable g) :
     CondIndepFun m' hm' f g μ
@@ -771,13 +776,15 @@ theorem condIndepFun_iff_compProd_map_prod_eq_compProd_prod_map_map
         = (μ.trim hm') ⊗ₘ ((condExpKernel μ m').map f ×ₖ (condExpKernel μ m').map g) :=
   Kernel.indepFun_iff_compProd_map_prod_eq_compProd_prod_map_map hf hg
 
-/-- Two random variables are conditionally independent iff they satisfy the almost sure equality
+/--
+Two random variables are conditionally independent iff they satisfy the almost sure equality
 of conditional expectations `μ⟦f ⁻¹' s ∩ g ⁻¹' t | m'⟧ =ᵐ[μ] μ⟦f ⁻¹' s | m'⟧ * μ⟦g ⁻¹' t | m'⟧`
 for all measurable sets `s` and `t` (see `condIndepFun_iff_condExp_inter_preimage_eq_mul`).
 Here, this is phrased with Markov kernels associated to the conditional expectations.
 
 For a random variable `f`, `(condExpKernel μ m').map f` is the law of the conditional expectation
-of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`. -/
+of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`.
+-/
 theorem condIndepFun_iff_map_prod_eq_prod_map_map
     {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'} [CountableOrCountablyGenerated Ω (β × β')]
     (hf : Measurable f) (hg : Measurable g) :
@@ -786,12 +793,14 @@ theorem condIndepFun_iff_map_prod_eq_prod_map_map
         =ᵐ[μ.trim hm'] (condExpKernel μ m').map f ×ₖ (condExpKernel μ m').map g := by
   rw [condIndepFun_iff_compProd_map_prod_eq_compProd_prod_map_map hf hg, ← Kernel.compProd_eq_iff]
 
-/-- Two random variables are conditionally independent with respect to `m'` iff the law of
+/--
+Two random variables are conditionally independent with respect to `m'` iff the law of
 `(id, f, g)` under `μ`, in which the identity is to the space with σ-algebra `m'`, can be written
 as a product involving the conditional expectations of `f` and `g` given `m'`.
 
 For a random variable `f`, `(condExpKernel μ m').map f` is the law of the conditional expectation
-of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`. -/
+of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻¹' s | m'⟧ ω`.
+-/
 lemma condIndepFun_iff_map_prod_eq_prod_comp_trim
     {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'} (hf : Measurable f) (hg : Measurable g) :
     CondIndepFun m' hm' f g μ

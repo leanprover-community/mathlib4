@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 public import Mathlib.CategoryTheory.Localization.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Left homotopies in model categories
 
@@ -22,7 +25,7 @@ relation on `X ⟶ Y`.
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra, section I.1][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, section I.1]
 -/
 
 @[expose] public section

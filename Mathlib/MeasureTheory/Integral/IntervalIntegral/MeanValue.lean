@@ -43,10 +43,10 @@ A vector-valued inequality variant of the second mean value theorem
 
 ## References
 
-* [V. A. Zorich, *Mathematical Analysis I*][zorich2015],
+* [V. A. Zorich, _Mathematical Analysis I_][zorich2015],
     Thm. 5 (First mean-value theorem for the integral).
 * <https://proofwiki.org/wiki/Mean_Value_Theorem_for_Integrals/Generalization>
-* [E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 5th edition][WW21]
+* [E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 5th edition][WW21]
     p. 63
 
 ## Tags
@@ -227,9 +227,9 @@ theorem exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn
     _ = ∫ x in a..b, f x * L (g x) := by rw [← L.intervalIntegral_comp_comm hfg_interval]; simp
     _ = f a * ∫ x in a..ξ, L (g x) := hξ_eq
     _ = f a * L (∫ x in a..ξ, g x) := by rw [L.intervalIntegral_comp_comm hg_aξ]
-    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := mul_le_mul_of_nonneg_left
-      ((le_abs_self _).trans <| by simpa using
-        (L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x))) hfa
+    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := by
+      gcongr
+      exact (le_abs_self _).trans <| by simpa using L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x)
 
 /-- An inequality version of the second mean value theorem for interval integrals
 for vector-valued functions with a nonnegative monotone weight.

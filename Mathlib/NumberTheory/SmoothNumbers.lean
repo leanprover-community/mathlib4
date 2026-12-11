@@ -204,8 +204,8 @@ def equivProdNatFactoredNumbers {s : Finset ℕ} {p : ℕ} (hp : p.Prime) (hs : 
     have hpm : ¬ p ∣ m := by grind [mem_primeFactorsList]
     simp only [Prod.mk.injEq, Subtype.mk.injEq]
     constructor
-    · rw [factorization_mul (pow_ne_zero e hp.ne_zero) hm₀, Finsupp.add_apply,
-        factorization_pow_self hp, factorization_eq_zero_of_not_dvd hpm, add_zero]
+    · rw [factorization_mul (pow_ne_zero e hp.ne_zero) hm₀, add_apply, factorization_pow_self hp,
+        factorization_eq_zero_of_not_dvd hpm, add_zero]
     · conv_rhs => rw [← prod_primeFactorsList hm₀]
       refine prod_eq <|
         (filter _ <| perm_primeFactorsList_mul (pow_ne_zero e hp.ne_zero) hm₀).trans ?_
@@ -235,7 +235,7 @@ lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.P
 ### `n`-smooth numbers
 -/
 
-/-- `smoothNumbers n` is the set of *`n`-smooth positive natural numbers*, i.e., the
+/-- `smoothNumbers n` is the set of _`n`-smooth positive natural numbers_, i.e., the
 positive natural numbers all of whose prime factors are less than `n`. -/
 def smoothNumbers (n : ℕ) : Set ℕ := {m | m ≠ 0 ∧ ∀ p ∈ primeFactorsList m, p < n}
 

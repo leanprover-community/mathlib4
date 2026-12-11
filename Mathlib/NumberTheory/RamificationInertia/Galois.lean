@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Invariant.Galois
 public import Mathlib.RingTheory.RamificationInertia.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification theory in Galois extensions of Dedekind domains
 
@@ -39,7 +42,7 @@ Assume `B / A` is a finite extension of Dedekind domains, `K` is the fraction ri
 
 ## References
 
-* [J Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section

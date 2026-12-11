@@ -17,12 +17,12 @@ import Mathlib.Geometry.Manifold.Notation
 In this file, we show various properties of the manifold Fréchet derivative,
 mimicking the API for Fréchet derivatives.
 
-- basic properties of unique differentiability sets
-- various general lemmas about the manifold Fréchet derivative
-- deducing differentiability from smoothness,
-- deriving continuity from differentiability on manifolds,
-- congruence lemmas for derivatives on manifolds
-- composition lemmas and the chain rule
+* basic properties of unique differentiability sets
+* various general lemmas about the manifold Fréchet derivative
+* deducing differentiability from smoothness,
+* deriving continuity from differentiability on manifolds,
+* congruence lemmas for derivatives on manifolds
+* composition lemmas and the chain rule
 -/
 
 public section
