@@ -38,7 +38,8 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (G : C ⥤ D)
 variable {X Y : C} (f g : X ⟶ Y)
 
-/-- A split equalizer diagram consists of morphisms
+/--
+A split equalizer diagram consists of morphisms
 
 ```
       ι   f

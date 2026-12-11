@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Topology.Algebra.GroupWithZero
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topology on linearly ordered commutative groups with zero
 

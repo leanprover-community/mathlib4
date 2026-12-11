@@ -13,6 +13,9 @@ public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 import Mathlib.CategoryTheory.Products.Bifunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtered colimits commute with finite limits.
 
@@ -24,7 +27,7 @@ colimit (over `K`) of the limits (over `J`) with the limit of the colimits is an
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4
 * [Stacks: Filtered colimits](https://stacks.math.columbia.edu/tag/002W)
 -/
 
@@ -66,7 +69,7 @@ only that there are finitely many objects.
 variable [Finite J]
 
 /-- This follows the proof from
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4
 -/
 theorem colimitLimitToLimitColimit_injective :
     Function.Injective (colimitLimitToLimitColimit F) := by
@@ -156,7 +159,7 @@ open CategoryTheory.Prod
 variable [IsFiltered K]
 
 /-- This follows the proof from
-[F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4,
+{cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4,
 although with different names.
 -/
 theorem colimitLimitToLimitColimit_surjective :

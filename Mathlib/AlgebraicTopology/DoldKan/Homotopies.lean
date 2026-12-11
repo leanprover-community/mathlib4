@@ -33,7 +33,7 @@ a big enough `q` will be contained in the normalized subcomplex. This
 construction is done in `Projections.lean`.
 
 It would be easy to define the `P q` degreewise (similarly as it is done
-in *Simplicial Homotopy Theory* by Goerss-Jardine p. 149), but then we would
+in _Simplicial Homotopy Theory_ by Goerss-Jardine p. 149), but then we would
 have to prove that they are compatible with the differential (i.e. they
 are chain complex maps), and also that they are homotopic to the identity.
 These two verifications are quite technical. In order to reduce the number
@@ -52,8 +52,8 @@ compatible with the application of additive functors (see `map_Hσ`).
 
 ## References
 
-* [Albrecht Dold, *Homology of Symmetric Products and Other Functors of Complexes*][dold1958]
-* [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
+* [Albrecht Dold, _Homology of Symmetric Products and Other Functors of Complexes_][dold1958]
+* [Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_][goerss-jardine-2009]
 -/
 
 @[expose] public section

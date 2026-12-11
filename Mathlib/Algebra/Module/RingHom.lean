@@ -38,7 +38,8 @@ variable [Semiring R] [AddCommMonoid M] [Module R M] (r s : R) (x : M)
 
 variable (R)
 
-/-- Push forward the action of `R` on `M` along a compatible surjective map `f : R →+* S`.
+/--
+Push forward the action of `R` on `M` along a compatible surjective map `f : R →+* S`.
 
 See also `Function.Surjective.mulActionLeft` and `Function.Surjective.distribMulActionLeft`.
 -/
@@ -75,12 +76,14 @@ lemma RingHom.toModule_smul [Semiring R] [Semiring S] (f : R →+* S) (x : R) (y
     x • y = f x * y :=
   rfl
 
-/-- If the module action of `R` on `S` is compatible with multiplication on `S`, then
+/--
+If the module action of `R` on `S` is compatible with multiplication on `S`, then
 `fun x ↦ x • 1` is a ring homomorphism from `R` to `S`.
 
 This is the `RingHom` version of `MonoidHom.smulOneHom`.
 
-When `R` is commutative, usually `algebraMap` should be preferred. -/
+When `R` is commutative, usually `algebraMap` should be preferred.
+-/
 @[simps!] def RingHom.smulOneHom
     [Semiring R] [NonAssocSemiring S] [Module R S] [IsScalarTower R S S] : R →+* S where
   __ := MonoidHom.smulOneHom

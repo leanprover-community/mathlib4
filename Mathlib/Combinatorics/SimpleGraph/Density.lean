@@ -11,6 +11,9 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Edge density
 
@@ -19,6 +22,7 @@ This file defines the number and density of edges of a relation/graph.
 ## Main declarations
 
 Between two finsets of vertices,
+
 * `Rel.interedges`: Finset of edges of a relation.
 * `Rel.edgeDensity`: Edge density of a relation.
 * `SimpleGraph.interedges`: Finset of edges of a graph.
@@ -324,7 +328,7 @@ theorem interedges_biUnion_right (s : Finset α) (t : Finset ι) (f : ι → Fin
 theorem interedges_biUnion (s : Finset ι) (t : Finset κ) (f : ι → Finset α) (g : κ → Finset α) :
     G.interedges (s.biUnion f) (t.biUnion g) =
       (s ×ˢ t).biUnion fun ab ↦ G.interedges (f ab.1) (g ab.2) :=
-  Rel.interedges_biUnion _ _ _ _ _
+  Rel.interedges_biUnion ..
 
 theorem card_interedges_add_card_interedges_compl (h : Disjoint s t) :
     #(G.interedges s t) + #(Gᶜ.interedges s t) = #s * #t := by
