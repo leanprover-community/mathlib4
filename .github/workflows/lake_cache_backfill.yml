@@ -2,12 +2,23 @@ name: Backfill Lake cache
 
 # Disable this workflow to pause backfill independently of publishing and alerts.
 # Runs follow successful production publishes on master.
+# Manual runs on master backfill an inclusive range into the same cache.
 
 on:
   workflow_run:
     workflows: ["Publish Lake cache"]
     branches: [master]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: 'First master commit to backfill (full SHA, inclusive)'
+        type: string
+        required: true
+      backfill_to:
+        description: 'Last master commit to backfill (full SHA, inclusive; defaults to the first)'
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -21,16 +32,17 @@ jobs:
     name: Build and stage intermediate commits
     if: >-
       github.repository == 'leanprover-community/mathlib4'
-      && github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.event == 'workflow_run'
-      && github.event.workflow_run.head_repository.full_name == github.repository
+      && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+        || (github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'workflow_run'
+          && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: pr
     timeout-minutes: 360
     permissions:
       contents: read
       actions: read
     outputs:
-      head: ${{ steps.head.outputs.sha }}
+      head: ${{ steps.range.outputs.head }}
       commits: ${{ steps.build.outputs.commits }}
     env:
       LAKE_CACHE_DIR: .lake/cache
@@ -39,6 +51,7 @@ jobs:
     steps:
       # workflow_run.head_sha can be newer than the commit that was published.
       - name: Download the published commit
+        if: github.event_name == 'workflow_run'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: lake-cache-head
@@ -46,17 +59,18 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Select the batch head
-        id: head
+      - name: Select the checkout commit
         run: |
           set -euo pipefail
-          sha="$(cat published-head/sha)"
+          sha="$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            sha="$(cat published-head/sha)"
+          fi
           if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
             echo '::error::The published commit must be a full SHA.'
             exit 1
           fi
           echo "BUILT_SHA=$sha" >> "$GITHUB_ENV"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: Checkout the batch head and its history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,9 +83,12 @@ jobs:
       # Probe the revision files themselves, not workflow run order: batches
       # can finish out of order. A mathlib revision is uploaded last, after all
       # packages and artifacts. Both seeds come from the production cache.
-      - name: Find the preceding cached commit
+      - name: Select the commits and cached endpoints
         id: range
         working-directory: pr-branch
+        env:
+          REQUESTED_FROM: ${{ inputs.backfill_from }}
+          REQUESTED_TO: ${{ inputs.backfill_to }}
         run: |
           set -euo pipefail
           # Validate the published commit against master.
@@ -94,10 +111,35 @@ jobs:
               *) echo "::error::Cache probe for $sha returned HTTP $status" >&2; exit 1 ;;
             esac
           }
-          cached "$BUILT_SHA" || { echo '::error::The batch head has no production cache.'; exit 1; }
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            last="${REQUESTED_TO:-$REQUESTED_FROM}"
+            if ! [[ "$REQUESTED_FROM" =~ ^[0-9a-f]{40}$ && "$last" =~ ^[0-9a-f]{40}$ ]]; then
+              echo '::error::Specify full commit SHAs for the inclusive range.'
+              exit 1
+            fi
+            git rev-list --first-parent origin/master > master-commits.txt
+            grep -Fxq "$REQUESTED_FROM" master-commits.txt
+            grep -Fxq "$last" master-commits.txt
+            git merge-base --is-ancestor "$REQUESTED_FROM" "$last"
+            git rev-list --first-parent --reverse "$REQUESTED_FROM^..$last" > commits.txt
+            # Seed from the first cached commit at or after the requested end.
+            git rev-list --first-parent --reverse "$last^..origin/master" > descendants.txt
+            BUILT_SHA=''
+            while read -r sha; do
+              if cached "$sha"; then BUILT_SHA="$sha"; break; fi
+            done < descendants.txt
+            if [[ -z "$BUILT_SHA" ]]; then
+              echo '::error::No cached commit at or after the requested end. Wait for the main publisher.'
+              exit 1
+            fi
+            previous="$REQUESTED_FROM^"
+          else
+            cached "$BUILT_SHA" || { echo '::error::The batch head has no production cache.'; exit 1; }
+            previous="$BUILT_SHA^"
+          fi
           # Bound a broken deployment's search, and fail instead of silently
           # dropping a gap.
-          git rev-list --first-parent --max-count=1000 "$BUILT_SHA^" > ancestors.txt
+          git rev-list --first-parent --max-count=1000 "$previous" > ancestors.txt
           from=''
           while read -r sha; do
             if cached "$sha"; then from="$sha"; break; fi
@@ -106,10 +148,16 @@ jobs:
             echo '::error::No cached ancestor in the preceding 1000 commits.'
             exit 1
           fi
-          git rev-list --first-parent --reverse "$from..$BUILT_SHA^" > commits.txt
-          echo "from=$from" >> "$GITHUB_OUTPUT"
-          echo "commits=$(jq -Rsc 'split("\n") | map(select(length > 0))' commits.txt)" >> "$GITHUB_OUTPUT"
-          echo "Backfill after $from and before $BUILT_SHA:"
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            git rev-list --first-parent --reverse "$from..$BUILT_SHA^" > commits.txt
+          fi
+          echo "BUILT_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
+          {
+            echo "head=$BUILT_SHA"
+            echo "from=$from"
+            echo "commits=$(jq -Rsc 'split("\n") | map(select(length > 0))' commits.txt)"
+          } >> "$GITHUB_OUTPUT"
+          echo "Backfill with cache seeds $from and $BUILT_SHA:"
           cat commits.txt
 
       - name: Checkout local actions
