@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.Order.SuccPred.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reedy categories
 
@@ -26,7 +29,7 @@ the literature).
 
 ## References
 
-* [Emily Riehl and Dominic Verity, *Elements of ∞-Category Theory*, C.4][RiehlVerity2022]
+* {cite "RiehlVerity2022"}[Emily Riehl and Dominic Verity, _Elements of ∞-Category Theory_, C.4]
 -/
 
 @[expose] public section

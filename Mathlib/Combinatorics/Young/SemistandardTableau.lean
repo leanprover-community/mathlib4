@@ -49,7 +49,8 @@ numbers, such that the entries in each row are weakly increasing (left to right)
 in each column are strictly increasing (top to bottom).
 
 Here, a semistandard Young tableau is represented as an unrestricted function `ℕ → ℕ → ℕ` that, for
-reasons of extensionality, is required to vanish outside `μ`. -/
+reasons of extensionality, is required to vanish outside `μ`.
+-/
 structure SemistandardYoungTableau (μ : YoungDiagram) where
   /-- `entry i j` is value of the `(i, j)` entry of the SSYT `μ`. -/
   entry : ℕ → ℕ → ℕ
@@ -71,9 +72,11 @@ instance instFunLike {μ : YoungDiagram} : FunLike (SemistandardYoungTableau μ)
     congr
 
 @[simp]
-theorem to_fun_eq_coe {μ : YoungDiagram} {T : SemistandardYoungTableau μ} :
+theorem entry_eq_coe {μ : YoungDiagram} {T : SemistandardYoungTableau μ} :
     T.entry = (T : ℕ → ℕ → ℕ) :=
   rfl
+
+@[deprecated (since := "2026-12-09")] alias to_fun_eq_coe := entry_eq_coe
 
 @[ext]
 theorem ext {μ : YoungDiagram} {T T' : SemistandardYoungTableau μ} (h : ∀ i j, T i j = T' i j) :

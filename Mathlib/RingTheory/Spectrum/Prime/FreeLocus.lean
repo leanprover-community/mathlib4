@@ -15,6 +15,9 @@ import Mathlib.RingTheory.Localization.Free
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The free locus of a module
 
@@ -22,13 +25,13 @@ import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 Let `M` be a finitely presented `R`-module.
 
-- `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
-- `Module.freeLocus_eq_univ_iff`:
+* `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
+* `Module.freeLocus_eq_univ_iff`:
   The free locus is the whole `Spec R` if and only if `M` is projective.
-- `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
+* `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
   `M_f` is projective over `R_f`.
-- `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
-- `Module.isLocallyConstant_rankAtStalk`:
+* `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
+* `Module.isLocallyConstant_rankAtStalk`:
   If `M` is flat over `R`, then `rankAtStalk` is locally constant.
 -/
 

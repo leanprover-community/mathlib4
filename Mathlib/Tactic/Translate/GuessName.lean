@@ -9,6 +9,9 @@ public meta import Mathlib.Data.String.Defs
 public meta import Std.Data.TreeMap.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Name generation APIs for `to_additive`-like attributes
 -/
@@ -58,11 +61,13 @@ def endCapitalNames : TreeMap String (List String) compare :=
     ("Coe", ["TC", "T", "HTCT"])]
 
 open String in
-/-- This function takes a String and splits it into separate parts based on the following
+/--
+This function takes a String and splits it into separate parts based on the following
 [naming conventions](https://leanprover-community.github.io/contribute/naming.html).
 
 E.g. `#eval "InvHMulLEConjugate₂SMul_ne_top".splitCase` yields
-`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`. -/
+`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`.
+-/
 partial def String.splitCase (s : String) (i₀ : Pos.Raw := 0) (r : List String := []) :
     List String := Id.run do
   -- We test if we need to split between `i₀` and `i₁`.
@@ -114,9 +119,11 @@ def decapitalizeFirstLike (s : String) : List String → List String
 Apply the `nameDict` and decapitalize the output like the input.
 
 E.g.
+
 ```
 #eval applyNameDict ["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]
 ```
+
 yields `["Neg", "HAdd", "LE", "Conjugate₂", "VAdd", "_", "ne", "_", "top"]`.
 -/
 def applyNameDict (g : GuessNameData) : List String → List String

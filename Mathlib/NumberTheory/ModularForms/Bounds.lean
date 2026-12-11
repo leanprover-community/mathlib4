@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.NumberTheory.ModularForms.Petersson
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounds for the norm of a modular form
 
@@ -69,11 +72,13 @@ lemma exists_bound_fundamental_domain_of_isBigO
   · rw [← div_le_iff₀ (by positivity)]
     exact (hE τ ⟨hτ, hτ'⟩).trans (le_max_right _ _)
 
-/-- A function on `ℍ` which is invariant under `SL(2, ℤ)`, and is `O ((im τ) ^ t)` at `I∞` for
+/--
+A function on `ℍ` which is invariant under `SL(2, ℤ)`, and is `O ((im τ) ^ t)` at `I∞` for
 some `0 ≤ t`, is bounded on `ℍ` by a constant multiple of `(max (im τ) (1 / im τ)) ^ t`.
 
 This will be applied to `f τ * (im τ) ^ (k / 2)` for `f` a modular form of weight `k`, taking
-`t = 0` if `f` is cuspidal, and `t = k / 2` otherwise. -/
+`t = 0` if `f` is cuspidal, and `t = k / 2` otherwise.
+-/
 lemma exists_bound_of_invariant_of_isBigO {f : ℍ → E} (hf_cont : Continuous f) {t : ℝ} (ht : 0 ≤ t)
     (hf_infinity : f =O[atImInfty] fun z ↦ (im z) ^ t)
     (hf_inv : ∀ (g : SL(2, ℤ)) τ, f (g • τ) = f τ) :
@@ -462,13 +467,15 @@ lemma qExpansion_coeff_isBigO_of_norm_isBigO {k : ℤ} {Γ : Subgroup (GL (Fin 2
   · exact continuous_const.intervalIntegrable ..
   · simp [field, intervalIntegral.integral_const, hne]
 
-/-- Bound for the coefficients of a modular form: if `f` is a weight `k` modular form for an
+/--
+Bound for the coefficients of a modular form: if `f` is a weight `k` modular form for an
 arithmetic subgroup, then its `q`-expansion coefficients are `O (n ^ k)`.
 
 This is not optimal -- the optimal exponent is `k - 1 + ε` for any `0 < ε`, at least for congruence
 levels -- but is much easier to prove than the optimal result.
 
-See `CuspFormClass.qExpansion_isBigO` for a sharper bound assuming `f` is cuspidal. -/
+See `CuspFormClass.qExpansion_isBigO` for a sharper bound assuming `f` is cuspidal.
+-/
 lemma ModularFormClass.qExpansion_isBigO {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup (GL (Fin 2) ℝ)}
     [Γ.IsArithmetic] {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F Γ k] (f : F) :
     (fun n ↦ (qExpansion Γ.strictWidthInfty f).coeff n) =O[atTop] fun n ↦ (n : ℝ) ^ k := by

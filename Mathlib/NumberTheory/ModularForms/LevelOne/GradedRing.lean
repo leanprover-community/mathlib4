@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.MvPolynomial.Groebner
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The graded ring of level-1 modular forms
 
@@ -59,7 +62,7 @@ multiple of a single monomial. If `p` maps to zero, then `r (1, 1) = 0` because 
 
 ## References
 
-* [J.-P. Serre, *A Course in Arithmetic*][serre1973], VII.3.2.
+* {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_], VII.3.2.
 -/
 
 public noncomputable section

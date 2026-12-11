@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingFour
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing monoidal categories and monoidal functors from multifunctors
 
@@ -42,7 +45,8 @@ abbrev source : C ⥤ C ⥤ C ⥤ C ⥤ C :=
 abbrev target : C ⥤ C ⥤ C ⥤ C ⥤ C :=
   trifunctorComp₂₃₄ tensor (bifunctorComp₂₃ tensor tensor)
 
-/-- The three-associator path along the top and right of the monoidal pentagon.
+/--
+The three-associator path along the top and right of the monoidal pentagon.
 
 ```
 ((X₁ ⊗ X₂) ⊗ X₃) ⊗ X₄  ---->  (X₁ ⊗ (X₂ ⊗ X₃)) ⊗ X₄
@@ -96,7 +100,8 @@ def leftUnitorMap (unit : C) (leftUnitor : tensor.obj unit ≅ 𝟭 C) :
     middle tensor unit ⟶ tensor where
   app X := { app Y := (tensor.obj X).map (leftUnitor.hom.app Y) }
 
-/-- The path around the top and right of the monoidal triangle through the associator and left
+/--
+The path around the top and right of the monoidal triangle through the associator and left
 unitor.
 
 ```
