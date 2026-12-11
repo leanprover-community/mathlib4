@@ -949,6 +949,9 @@ instance [MulSemiringActionSemiHomClass F φ R S] :
   ⟨MulSemiringActionHomClass.toMulSemiringActionHom⟩
 
 @[simp]
+theorem coe_toDistribMulAction (f : R →ₑ+*[φ] S) : ⇑f.toDistribMulActionHom = f := rfl
+
+-- Already proven by `simp`
 theorem coe_toRingHom (f : R →ₑ+*[φ] S) : ⇑f.toRingHom = f := rfl
 
 @[deprecated RingHom.coe_ofClass +typeChanged (since := "2026-12-09")]
