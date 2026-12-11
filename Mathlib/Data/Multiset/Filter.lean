@@ -6,8 +6,12 @@ Authors: Mario Carneiro, Rudy Peterson
 module
 
 public import Mathlib.Data.Multiset.MapFold
-public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Hom.Basic
+
+import Mathlib.Data.Set.Function
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Filtering multisets by a predicate
@@ -33,7 +37,6 @@ namespace Multiset
 
 /-! ### `Multiset.filter` -/
 
-
 section
 
 variable (p : α → Prop) [DecidablePred p]
@@ -49,10 +52,16 @@ def filter (s : Multiset α) : Multiset α :=
 theorem filter_zero : filter p 0 = 0 :=
   rfl
 
-@[congr]
 theorem filter_congr {p q : α → Prop} [DecidablePred p] [DecidablePred q] {s : Multiset α} :
     (∀ x ∈ s, p x ↔ q x) → filter p s = filter q s :=
-  Quot.inductionOn s fun _l h => congr(ofList $(List.filter_congr <| by simpa using h))
+  Quot.inductionOn s fun _l h ↦
+    congr(ofList $(List.filter_congr <| by simpa using h))
+
+@[congr]
+theorem filter_congr' {p q : α → Prop} [DecidablePred p] [DecidablePred q]
+    {s t : Multiset α} (hs : s = t) :
+    (∀ x ∈ s, p x ↔ q x) → filter p s = filter q t :=
+  hs ▸ filter_congr
 
 @[simp]
 theorem filter_add (s t : Multiset α) : filter p (s + t) = filter p s + filter p t :=
@@ -172,7 +181,6 @@ lemma card_filter_le_iff (s : Multiset α) (P : α → Prop) [DecidablePred P] (
     exact fun H ↦ ⟨s.filter P, filter_le _ _, H, fun a ha ↦ (mem_filter.mp ha).2⟩
 
 /-! ### Simultaneously filter and map elements of a multiset -/
-
 
 /-- `filterMap f s` is a combination filter/map operation on `s`.
   The function `f : α → Option β` is applied to each element of `s`;
@@ -295,7 +303,6 @@ end
 
 /-! ### Multiplicity of an element -/
 
-
 section
 
 variable [DecidableEq α] {s : Multiset α}
@@ -304,7 +311,7 @@ variable [DecidableEq α] {s : Multiset α}
 theorem count_filter_of_pos {p} [DecidablePred p] {a} {s : Multiset α} (h : p a) :
     count a (filter p s) = count a s :=
   Quot.inductionOn s fun _l => by
-    simp only [quot_mk_to_coe'', filter_coe, coe_count]
+    simp only [quot_mk_to_coe', filter_coe, coe_count]
     apply count_filter
     simpa using h
 

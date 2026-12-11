@@ -6,22 +6,23 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
-public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Finsupp.Span
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Projection
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Linear structures on function with finite support `ι →₀ M`
 
 This file contains results on the `R`-module structure on functions of finite support from a type
 `ι` to an `R`-module `M`, in particular in the case that `R` is a field.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -34,9 +35,11 @@ namespace DFinsupp
 variable {ι : Type*} {R : Type*} {M : ι → Type*}
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The direct sum of free modules is free.
+/--
+The direct sum of free modules is free.
 
-Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq. -/
+Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq.
+-/
 noncomputable def basis {η : ι → Type*} (b : ∀ i, Basis (η i) R (M i)) :
     Basis (Σ i, η i) R (Π₀ i, M i) :=
   .ofRepr
@@ -123,6 +126,11 @@ protected def basisSingleOne : Basis ι R (ι →₀ R) :=
 theorem coe_basisSingleOne : (Finsupp.basisSingleOne : ι → ι →₀ R) = fun i => Finsupp.single i 1 :=
   funext fun _ => Basis.apply_eq_iff.mpr rfl
 
+@[simp]
+theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) {ι' : Type*}
+    (e : ι ≃ ι') : b.equiv Finsupp.basisSingleOne e = (b.reindex e).repr :=
+  b.ext' fun i ↦ by simp
+
 variable (ι R) in
 lemma linearIndependent_single_one : LinearIndependent R fun i : ι ↦ single i (1 : R) :=
   Finsupp.basisSingleOne.linearIndependent
@@ -153,16 +161,17 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
         (lmapDomain _ _ u) (mapDomain_injective hu) (isCompl_range_lmapDomain_span h) := by
   classical
   refine Finsupp.basisSingleOne.ext fun i ↦ ?_
-  obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ : i ∈ Set.range u ⊔ .range v := by rw [codisjoint_iff.mp h.2]; trivial
+  obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ : i ∈ Set.range u ⊔ .range v := by
+    rw [codisjoint_iff.mp h.codisjoint]; trivial
   · have : single (u i) 1 = lmapDomain R R u (.single i 1) := by simp
     simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_single]
     rw [this, LinearMap.linearProjOfIsCompl_apply_left]
   · rw [LinearMap.linearProjOfIsCompl_apply_right']
     · ext j
       simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_apply, single_apply,
-        coe_zero, Pi.zero_apply, ite_eq_right_iff]
+        zero_apply, ite_eq_right_iff]
       intro hij
-      exact (Set.disjoint_range_iff.mp h.1 j i hij.symm).elim
+      exact (Set.disjoint_range_iff.mp h.disjoint j i hij.symm).elim
     · exact Submodule.subset_span ⟨i, rfl⟩
 
 end Ring
@@ -179,7 +188,6 @@ lemma Module.Free.trans {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R
   .of_equiv e.symm
 
 /-! TODO: move this section to an earlier file. -/
-
 
 namespace Basis
 
@@ -208,16 +216,16 @@ variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] {ι : Type*} (B : Bas
   `B.repr ((algebra_map R S r) * s) i = r * (B.repr s i) `. -/
 theorem Module.Basis.repr_smul' (i : ι) (r : R) (s : S) :
     B.repr (algebraMap R S r * s) i = r * B.repr s i := by
-  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, Finsupp.smul_apply]
+  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, smul_apply]
 
 end Algebra
 
-namespace FreeAbelianGroup
+namespace FreeAddCommGroup
 
-instance {σ : Type*} : Module.Free ℤ (FreeAbelianGroup σ) where
-  exists_basis := ⟨σ, ⟨(FreeAbelianGroup.equivFinsupp _).toIntLinearEquiv⟩⟩
+instance {σ : Type*} : Module.Free ℤ (FreeAddCommGroup σ) where
+  exists_basis := ⟨σ, ⟨(FreeAddCommGroup.equivFinsupp _).toIntLinearEquiv⟩⟩
 
-end FreeAbelianGroup
+end FreeAddCommGroup
 
 namespace AddMonoidAlgebra
 variable {M R S : Type*} [Semiring R] [Semiring S] [Module R S] [Module.Free R S]
@@ -232,10 +240,3 @@ variable {M R S : Type*} [Semiring R] [Semiring S] [Module R S] [Module.Free R S
 instance : Module.Free R S[M] := .of_equiv (coeffLinearEquiv _).symm
 
 end MonoidAlgebra
-
-namespace Polynomial
-variable {R : Type*} [Semiring R]
-
-instance : Module.Free R R[X] := .of_equiv (Polynomial.toFinsuppIsoLinear _).symm
-
-end Polynomial

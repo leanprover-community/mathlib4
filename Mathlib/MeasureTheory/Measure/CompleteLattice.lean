@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The complete lattice of measures
 
@@ -27,7 +30,6 @@ namespace MeasureTheory.Measure
 
 variable {α R : Type*} {mα : MeasurableSpace α}
   {μ μ₁ μ₂ ν ν' : Measure α} {s t : Set α}
-
 
 /-- Measures are partially ordered. -/
 instance : PartialOrder (Measure α) where

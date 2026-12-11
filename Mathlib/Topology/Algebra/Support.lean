@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topological support of a function
 
@@ -32,7 +35,6 @@ worth reconsidering namespacing the definitions here.
 -/
 
 @[expose] public section
-
 
 open Function Set Filter Topology
 
@@ -206,10 +208,10 @@ section CompactSupport
 variable [TopologicalSpace α] [TopologicalSpace α'] [One β] [One γ] [One δ]
   {g : β → γ} {f : α → β} {f₂ : α → γ} {m : β → γ → δ}
 
-/-- A function `f` *has compact multiplicative support* or is *compactly supported* if the closure
+/-- A function `f` _has compact multiplicative support_ or is _compactly supported_ if the closure
 of the multiplicative support of `f` is compact. In a T₂ space this is equivalent to `f` being equal
 to `1` outside a compact set. -/
-@[to_additive /-- A function `f` *has compact support* or is *compactly supported* if the closure of
+@[to_additive /-- A function `f` _has compact support_ or is _compactly supported_ if the closure of
 the support of `f` is compact. In a T₂ space this is equivalent to `f` being equal to `0` outside a
 compact set. -/]
 def HasCompactMulSupport (f : α → β) : Prop :=
@@ -245,6 +247,11 @@ theorem intro' (hK : IsCompact K) (h'K : IsClosed K) (hfK : ∀ x, x ∉ K → f
 theorem of_mulSupport_subset_isCompact [R1Space α] (hK : IsCompact K) (h : mulSupport f ⊆ K) :
     HasCompactMulSupport f :=
   hK.closure_of_subset h
+
+@[to_additive]
+theorem _root_.hasCompactMulSupport_mulIndicator {s : Set α} (hs : IsCompact (closure s)) :
+    HasCompactMulSupport (s.mulIndicator f) :=
+  hs.of_isClosed_subset isClosed_closure (closure_mono mulSupport_mulIndicator_subset)
 
 @[to_additive]
 theorem isCompact (hf : HasCompactMulSupport f) : IsCompact (mulTSupport f) := hf
@@ -343,7 +350,7 @@ theorem continuous_extend_one [TopologicalSpace β] {U : Set α'} (hU : IsOpen U
     Continuous (Subtype.val.extend f 1) :=
   continuous_of_mulTSupport fun x h ↦ by
     rw [show x = ↑(⟨x, Subtype.coe_image_subset _ _
-      (supp.mulTSupport_extend_one_subset continuous_subtype_val h)⟩ : U) by rfl,
+      (supp.mulTSupport_extend_one_subset continuous_subtypeVal h)⟩ : U) by rfl,
       ← (hU.isOpenEmbedding_subtypeVal).continuousAt_iff, extend_comp Subtype.val_injective]
     exact cont.continuousAt
 

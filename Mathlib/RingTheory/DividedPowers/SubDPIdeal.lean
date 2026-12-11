@@ -11,13 +11,13 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 /-! # Sub-divided power-ideals
 
 Let `A` be a commutative (semi)ring and let `I` be an ideal of `A` with a divided power
-structure `hI`. A subideal `J` of `I` is a *sub-dp-ideal* of `(I, hI)` if, for all `n ∈ ℕ > 0` and
+structure `hI`. A subideal `J` of `I` is a _sub-dp-ideal_ of `(I, hI)` if, for all `n ∈ ℕ > 0` and
 all `x ∈ J`, `hI.dpow n x ∈ J`.
 
 ## Main definitions
 
 * `DividedPowers.IsSubDPIdeal` : A sub-ideal `J` of a divided power ideal `(I, hI)` is a
-  *sub-dp-ideal* if for all `n > 0` and all `x ∈ J`, `hI.dpow n j ∈ J`.
+  _sub-dp-ideal_ if for all `n > 0` and all `x ∈ J`, `hI.dpow n j ∈ J`.
 * `DividedPowers.SubDPIdeal` : A bundled version of `IsSubDPIdeal`.
 * `DividedPowers.IsSubDPIdeal.dividedPowers`: the divided power structure on a sub-dp-ideal.
 * `DividedPowers.IsSubDPIdeal.prod` : if `J` is an `A`-ideal, then `I ⬝ J` is a sub-dp-ideal of `I`.
@@ -62,12 +62,9 @@ lattice.
 ## References
 
 * [P. Berthelot, *Cohomologie cristalline des schémas de caractéristique $p$ > 0*][Berthelot-1974]
-
-* [P. Berthelot and A. Ogus, *Notes on crystalline cohomology*][BerthelotOgus-1978]
-
-* [N. Roby, *Lois polynomes et lois formelles en théorie des modules*][Roby-1963]
-
-* [N. Roby, *Les algèbres à puissances dividées*][Roby-1965]
+* [P. Berthelot and A. Ogus, _Notes on crystalline cohomology_][BerthelotOgus-1978]
+* [N. Roby, _Lois polynomes et lois formelles en théorie des modules_][Roby-1963]
+* [N. Roby, _Les algèbres à puissances dividées_][Roby-1965]
 -/
 
 @[expose] public section
@@ -123,8 +120,8 @@ lemma dpow_eq_of_mem {n : ℕ} {a : A} (ha : a ∈ J) :
 
 theorem isDPMorphism (hJ : IsSubDPIdeal hI J) :
     (IsSubDPIdeal.dividedPowers hI hJ).IsDPMorphism hI (RingHom.id A) := by
-  simpa only [isDPMorphism_iff, Ideal.map_id, RingHom.id_apply]
-    using ⟨hJ.1, fun _ _ _ ha ↦ by rw [dpow_eq_of_mem _ _ ha]⟩
+  simpa [isDPMorphism_iff]
+    using ⟨hJ.isSubideal, fun _ _ _ ha ↦ by rw [dpow_eq_of_mem _ _ ha]⟩
 
 end IsSubDPIdeal
 
@@ -148,7 +145,7 @@ theorem isSubDPIdeal_inf_iff {A : Type*} [CommRing A] {I : Ideal A} (hI : Divide
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} {hI : DividedPowers I} [CommSemiring B]
   {J : Ideal B} {hJ : DividedPowers J}
 
-/-- [P. Berthelot and A. Ogus, *Notes on crystalline cohomology* (Lemma 3.6)][BerthelotOgus-1978] -/
+/-- [P. Berthelot and A. Ogus, _Notes on crystalline cohomology_ (Lemma 3.6)][BerthelotOgus-1978] -/
 theorem span_isSubDPIdeal_iff {S : Set A} (hS : S ⊆ I) :
     IsSubDPIdeal hI (span S) ↔ ∀ {n : ℕ} (_ : n ≠ 0), ∀ s ∈ S, hI.dpow n s ∈ span S := by
   refine ⟨fun hhI n hn s hs ↦ hhI.dpow_mem n hn (subset_span hs), fun hhI ↦ ?_⟩
@@ -175,18 +172,18 @@ theorem span_isSubDPIdeal_iff {S : Set A} (hS : S ⊆ I) :
 theorem isSubDPIdeal_sup {J K : Ideal A} (hJ : IsSubDPIdeal hI J) (hK : IsSubDPIdeal hI K) :
     IsSubDPIdeal hI (J ⊔ K) := by
   rw [← J.span_eq, ← K.span_eq, ← span_union,
-    span_isSubDPIdeal_iff (Set.union_subset_iff.mpr ⟨hJ.1, hK.1⟩)]
+    span_isSubDPIdeal_iff (Set.union_subset_iff.mpr ⟨hJ.isSubideal, hK.isSubideal⟩)]
   intro n hn a ha
   rcases ha with ha | ha
-  · exact span_mono Set.subset_union_left (subset_span (hJ.2 n hn ha))
-  · exact span_mono Set.subset_union_right (subset_span (hK.2 n hn ha))
+  · exact span_mono Set.subset_union_left (subset_span (hJ.dpow_mem n hn ha))
+  · exact span_mono Set.subset_union_right (subset_span (hK.dpow_mem n hn ha))
 
 theorem isSubDPIdeal_iSup {ι : Type*} {J : ι → Ideal A} (hJ : ∀ i, IsSubDPIdeal hI (J i)) :
     IsSubDPIdeal hI (iSup J) := by
-  rw [iSup_eq_span, span_isSubDPIdeal_iff (Set.iUnion_subset_iff.mpr <| fun i ↦ (hJ i).1)]
+  rw [iSup_eq_span, span_isSubDPIdeal_iff (Set.iUnion_subset_iff.mpr <| fun i ↦ (hJ i).isSubideal)]
   simp_rw [Set.mem_iUnion]
   rintro n hn a ⟨i, ha⟩
-  exact span_mono (Set.subset_iUnion _ i) (subset_span ((hJ i).2 n hn ha))
+  exact span_mono (Set.subset_iUnion _ i) (subset_span ((hJ i).dpow_mem n hn ha))
 
 theorem isSubDPIdeal_iInf {ι : Type*} {J : ι → Ideal A} (hJ : ∀ i, IsSubDPIdeal hI (J i)) :
     IsSubDPIdeal hI (I ⊓ iInf (fun i ↦ J i)) := by
@@ -204,9 +201,9 @@ theorem isSubDPIdeal_map_of_isSubDPIdeal {f : A →+* B} (hf : IsDPMorphism hI h
     (hK : IsSubDPIdeal hI K) : IsSubDPIdeal hJ (map f K) := by
   rw [Ideal.map, span_isSubDPIdeal_iff]
   · rintro n hn y ⟨x, hx, rfl⟩
-    exact hf.2 x (hK.1 hx) ▸ mem_map_of_mem _ (hK.2 _ hn hx)
+    exact hf.dpow_comp x (hK.isSubideal hx) ▸ mem_map_of_mem _ (hK.dpow_mem _ hn hx)
   · rintro y ⟨x, hx, rfl⟩
-    exact hf.1 (mem_map_of_mem f (hK.1 hx))
+    exact hf.ideal_comp (mem_map_of_mem f (hK.isSubideal hx))
 
 /-- The image of a divided power morphism from `I` to `J` is a sub-dp-ideal of `J`. -/
 theorem isSubDPIdeal_map {f : A →+* B} (hf : IsDPMorphism hI hJ f) :
@@ -229,7 +226,7 @@ namespace SubDPIdeal
 variable {A : Type*} [CommSemiring A] {I : Ideal A} {hI : DividedPowers I}
 
 /-- Constructs a `SubPDIdeal` given an ideal `J` satisfying `hI.IsSubDPIdeal J`. -/
-def mk' {J : Ideal A} (hJ : hI.IsSubDPIdeal J) : hI.SubDPIdeal := ⟨J, hJ.1, hJ.2⟩
+def mk' {J : Ideal A} (hJ : hI.IsSubDPIdeal J) : hI.SubDPIdeal := ⟨J, hJ.isSubideal, hJ.dpow_mem⟩
 
 instance : SetLike (SubDPIdeal hI) A where
   coe s := s.carrier
@@ -267,7 +264,7 @@ def prod (J : Ideal A) : SubDPIdeal hI where
     induction hx using Submodule.smul_induction_on' generalizing m with
     | smul a ha b hb =>
       rw [smul_eq_mul, smul_eq_mul, mul_comm a b, hI.dpow_mul ha, mul_comm]
-      exact Submodule.mul_mem_mul (J.pow_mem_of_mem hb m (zero_lt_iff.mpr hm))
+      exact Submodule.mul_mem_mul (J.pow_mem_of_mem hb m hm.pos)
         (hI.dpow_mem hm ha)
     | add x hx y hy hx' hy' =>
       rw [hI.dpow_add' (mul_le_left hx) (mul_le_left hy)]
@@ -346,7 +343,6 @@ instance : SupSet (SubDPIdeal hI) :=
 
 theorem sSup_carrier_def (S : Set (SubDPIdeal hI)) : (sSup S).carrier = sSup ((toIdeal) '' S) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 instance : CompleteLattice (SubDPIdeal hI) := by
   refine Function.Injective.completeLattice (fun J : SubDPIdeal hI ↦ (J : Set.Iic I))
     (fun J J' h ↦ by simpa only [SubDPIdeal.ext_iff, Subtype.mk.injEq] using h)
@@ -465,7 +461,7 @@ def DPMorphism.ker (f : DPMorphism hI hJ) : SubDPIdeal hI where
   dpow_mem _ hn a := by
     simp only [mem_inf, and_imp, RingHom.mem_ker]
     intro ha ha'
-    rw [← f.isDPMorphism.2 a ha', ha]
+    rw [← f.isDPMorphism.dpow_comp a ha', ha]
     exact ⟨dpow_eval_zero hJ hn, hI.dpow_mem hn ha'⟩
 
 end Ker
@@ -514,7 +510,7 @@ theorem le_equalizer_of_isDPMorphism {B : Type*} [CommSemiring B] (f : A →+* B
     Ideal.map f I ≤ dpEqualizer hK hK' := by
   rw [Ideal.map, span_le]
   rintro b ⟨a, ha, rfl⟩
-  exact ⟨hI_le_K (mem_map_of_mem f ha), fun n ↦ by rw [hIK.2 a ha, hIK'.2 a ha]⟩
+  exact ⟨hI_le_K (mem_map_of_mem f ha), fun n ↦ by rw [hIK.dpow_comp a ha, hIK'.dpow_comp a ha]⟩
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- If there is a divided power structure on `I⬝(A/J)` such that the quotient map is
@@ -625,7 +621,7 @@ theorem dividedPowers_unique (hquot : DividedPowers J)
     (hm : DividedPowers.IsDPMorphism hI hquot f) : hquot = dividedPowers hI hf hIJ hIf :=
   ext _ _ fun n x hx ↦ by
     obtain ⟨a, ha, rfl⟩ := (mem_map_iff_of_surjective f hf).mp (hIJ ▸ hx)
-    rw [hm.2 a ha, dpow_apply hI hf hIJ hIf ha]
+    rw [hm.dpow_comp a ha, dpow_apply hI hf hIJ hIf ha]
 
 end OfSurjective
 

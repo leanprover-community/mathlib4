@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie subalgebras
 
@@ -31,6 +34,7 @@ lie algebra, lie subalgebra
 
 @[expose] public section
 
+open scoped Pointwise
 
 universe u v w w₁ w₂
 
@@ -145,6 +149,7 @@ protected theorem sub_mem {x y : L} : x ∈ L' → y ∈ L' → (x - y : L) ∈ 
 protected theorem smul_mem (t : R) {x : L} (h : x ∈ L') : t • x ∈ L' :=
   SMulMemClass.smul_mem _ h
 
+@[membership .]
 theorem lie_mem {x y : L} (hx : x ∈ L') (hy : y ∈ L') : (⁅x, y⁆ : L) ∈ L' :=
   L'.lie_mem' hx hy
 
@@ -292,9 +297,12 @@ def range : LieSubalgebra R L₂ :=
 theorem coe_range : (f.range : Set L₂) = Set.range f :=
   LinearMap.coe_range (f : L →ₗ[R] L₂)
 
-@[simp]
 theorem mem_range (x : L₂) : x ∈ f.range ↔ ∃ y : L, f y = x :=
   LinearMap.mem_range
+
+@[simp]
+theorem mem_range' (x : L₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
+  Iff.rfl
 
 theorem mem_range_self (x : L) : f x ∈ f.range :=
   LinearMap.mem_range_self (f : L →ₗ[R] L₂) x
@@ -471,10 +479,12 @@ theorem sInf_glb (S : Set (LieSubalgebra R L)) : IsGLB S (sInf S) := by
   simp only [coe_sInf]
   exact isGLB_biInf
 
-/-- The set of Lie subalgebras of a Lie algebra form a complete lattice.
+/--
+The set of Lie subalgebras of a Lie algebra form a complete lattice.
 
 We provide explicit values for the fields `bot`, `top`, `inf` to get more convenient definitions
-than we would otherwise obtain from `completeLatticeOfInf`. -/
+than we would otherwise obtain from `completeLatticeOfInf`.
+-/
 instance completeLattice : CompleteLattice (LieSubalgebra R L) :=
   { completeLatticeOfInf _ sInf_glb with
     bot := ⊥
@@ -562,7 +572,7 @@ def inclusion : K →ₗ⁅R⁆ K' :=
 theorem coe_inclusion (x : K) : (inclusion h x : L) = x :=
   rfl
 
-theorem inclusion_apply (x : K) : inclusion h x = ⟨x.1, h x.2⟩ :=
+theorem inclusion_apply (x : K) : inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by

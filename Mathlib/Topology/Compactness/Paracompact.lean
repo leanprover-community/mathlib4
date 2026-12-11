@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Paracompact topological spaces
 
@@ -14,7 +17,7 @@ A topological space `X` is said to be paracompact if every open covering of `X` 
 finite refinement.
 
 The definition requires that each set of the new covering is a subset of one of the sets of the
-initial covering. However, one can ensure that each open covering `s : ι → Set X` admits a *precise*
+initial covering. However, one can ensure that each open covering `s : ι → Set X` admits a _precise_
 locally finite refinement, i.e., an open covering `t : ι → Set X` with the same index set such that
 `∀ i, t i ⊆ s i`, see lemma `precise_refinement`. We also provide a convenience lemma
 `precise_refinement_set` that deals with open coverings of a closed subset of `X` instead of the
@@ -23,16 +26,13 @@ whole space.
 We also prove the following facts.
 
 * Every compact space is paracompact, see instance `paracompact_of_compact`.
-
 * A locally compact sigma compact Hausdorff space is paracompact, see instance
   `paracompact_of_locallyCompact_sigmaCompact`. Moreover, we can choose a locally finite
   refinement with sets in a given collection of filter bases of `𝓝 x`, `x : X`, see
   `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis`. For example, in a proper metric space
   every open covering `⋃ i, s i` admits a refinement `⋃ i, Metric.ball (c i) (r i)`.
-
 * Every paracompact Hausdorff space is normal. This statement is not an instance to avoid loops in
   the instance graph.
-
 * Every `EMetricSpace` is a paracompact space, see instance `EMetric.instParacompactSpace` in
   `Topology/EMetricSpace/Paracompact`.
 
@@ -47,7 +47,6 @@ compact space, paracompact space, locally finite covering
 
 public section
 
-
 open Set Filter Function
 
 open Filter Topology
@@ -57,7 +56,7 @@ universe u v w
 /-- A topological space is called paracompact, if every open covering of this space admits a locally
 finite refinement. We use the same universe for all types in the definition to avoid creating a
 class like `ParacompactSpace.{u v}`. Due to lemma `precise_refinement` below, every open covering
-`s : α → Set X` indexed on `α : Type v` has a *precise* locally finite refinement, i.e., a locally
+`s : α → Set X` indexed on `α : Type v` has a _precise_ locally finite refinement, i.e., a locally
 finite refinement `t : α → Set X` indexed on the same type such that each `∀ i, t i ⊆ s i`. -/
 class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
   /-- Every open cover of a paracompact space assumes a locally finite refinement. -/
@@ -68,7 +67,7 @@ class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
 
 variable {ι : Type u} {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Any open cover of a paracompact space has a locally finite *precise* refinement, that is,
+/-- Any open cover of a paracompact space has a locally finite _precise_ refinement, that is,
 one indexed on the same type with each open set contained in the corresponding original one. -/
 theorem precise_refinement [ParacompactSpace X] (u : ι → Set X) (uo : ∀ a, IsOpen (u a))
     (uc : ⋃ i, u i = univ) : ∃ v : ι → Set X, (∀ a, IsOpen (v a)) ∧ ⋃ i, v i = univ ∧
@@ -139,12 +138,14 @@ theorem Topology.IsClosedEmbedding.paracompactSpace [ParacompactSpace Y] {e : X 
 theorem Homeomorph.paracompactSpace_iff (e : X ≃ₜ Y) : ParacompactSpace X ↔ ParacompactSpace Y :=
   ⟨fun _ ↦ e.symm.isClosedEmbedding.paracompactSpace, fun _ ↦ e.isClosedEmbedding.paracompactSpace⟩
 
-/-- The product of a compact space and a paracompact space is a paracompact space. The formalization
+/--
+The product of a compact space and a paracompact space is a paracompact space. The formalization
 is based on https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/
 with some minor modifications.
 
 This version assumes that `X` in `X × Y` is compact and `Y` is paracompact, see next lemma for the
-other case. -/
+other case.
+-/
 instance (priority := 200) [CompactSpace X] [ParacompactSpace Y] : ParacompactSpace (X × Y) where
   locallyFinite_refinement α s ho hu := by
     have : ∀ (x : X) (y : Y), ∃ (a : α) (U : Set X) (V : Set Y),
@@ -158,7 +159,7 @@ instance (priority := 200) [CompactSpace X] [ParacompactSpace Y] : ParacompactSp
     have hW : ∀ y, y ∈ W y := fun _ ↦ mem_iInter₂.2 fun _ _ ↦ hyV _ _
     rcases precise_refinement W hWo (iUnion_eq_univ_iff.2 fun y ↦ ⟨y, hW y⟩)
       with ⟨E, hEo, hE, hEf, hEA⟩
-    refine ⟨Σ y, T y, fun z ↦ U z.2.1 z.1 ×ˢ E z.1, fun _ ↦ (hUo _ _).prod (hEo _),
+    refine ⟨Σ y, T y, fun z ↦ U z.2.val z.1 ×ˢ E z.1, fun _ ↦ (hUo _ _).prod (hEo _),
       iUnion_eq_univ_iff.2 fun (x, y) ↦ ?_, fun (x, y) ↦ ?_, fun ⟨y, x, hx⟩ ↦ ?_⟩
     · rcases iUnion_eq_univ_iff.1 hE y with ⟨b, hb⟩
       rcases iUnion₂_eq_univ_iff.1 (hT b) x with ⟨a, ha, hx⟩
@@ -184,7 +185,8 @@ instance (priority := 100) paracompact_of_compact [CompactSpace X] : Paracompact
     fun t ↦ ⟨t, Subset.rfl⟩⟩
   simpa only [iUnion_coe_set, ← univ_subset_iff]
 
-/-- Let `X` be a locally compact sigma compact Hausdorff topological space, let `s` be a closed set
+/--
+Let `X` be a locally compact sigma compact Hausdorff topological space, let `s` be a closed set
 in `X`. Suppose that for each `x ∈ s` the sets `B x : ι x → Set X` with the predicate
 `p x : ι x → Prop` form a basis of the filter `𝓝 x`. Then there exists a locally finite covering
 `fun i ↦ B (c i) (r i)` of `s` such that all “centers” `c i` belong to `s` and each `r i` satisfies
@@ -196,6 +198,7 @@ the user should use a basis obtained by `Filter.HasBasis.restrict_subset` or a s
 the proof of `paracompact_of_locallyCompact_sigmaCompact` for an example.
 
 The formalization is based on two [ncatlab](https://ncatlab.org/) proofs:
+
 * [locally compact and sigma compact spaces are paracompact](https://ncatlab.org/nlab/show/locally+compact+and+sigma-compact+spaces+are+paracompact);
 * [open cover of smooth manifold admits locally finite refinement by closed balls](https://ncatlab.org/nlab/show/partition+of+unity#ExistenceOnSmoothManifolds).
 
@@ -223,8 +226,8 @@ theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocal
   -- Next we choose a finite covering `B (c n i) (r n i)` of each
   -- `Kdiff (n + 1) ∩ s` such that `B (c n i) (r n i) ∩ s` is disjoint with `K n`
   have : ∀ (n) (x : ↑(Kdiff (n + 1) ∩ s)), (K n)ᶜ ∈ 𝓝 (x : X) :=
-    fun n x ↦ (K.isClosed n).compl_mem_nhds fun hx' ↦ x.2.1.2 <| K.subset_interior_succ _ hx'
-  choose! r hrp hr using fun n (x : ↑(Kdiff (n + 1) ∩ s)) ↦ (hB x x.2.2).mem_iff.1 (this n x)
+    fun n x ↦ (K.isClosed n).compl_mem_nhds fun hx' ↦ x.property.1.2 <| K.subset_interior_succ _ hx'
+  choose! r hrp hr using fun n (x : ↑(Kdiff (n + 1) ∩ s)) ↦ (hB x x.property.2).mem_iff.1 (this n x)
   have hxr : ∀ (n x) (hx : x ∈ Kdiff (n + 1) ∩ s), B x (r n ⟨x, hx⟩) ∈ 𝓝 x := fun n x hx ↦
     (hB x hx.2).mem_of_mem (hrp _ ⟨x, hx⟩)
   choose T hT using fun n ↦ (Kdiffc (n + 1)).elim_nhds_subcover' _ (hxr n)
@@ -232,7 +235,7 @@ theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocal
   -- Finally, we take the union of all these coverings
   refine ⟨Σ n, T' n, fun a ↦ a.2, fun a ↦ r a.1 a.2, ?_, ?_, ?_⟩
   · rintro ⟨n, x, hx⟩
-    exact ⟨x.2.2, hrp _ _⟩
+    exact ⟨x.property.2, hrp _ _⟩
   · refine fun x hx ↦ mem_iUnion.2 ?_
     rcases mem_iUnion₂.1 (hT _ ⟨hKcov x, hx⟩) with ⟨⟨c, hc⟩, hcT, hcx⟩
     exact ⟨⟨_, ⟨c, hc⟩, hcT⟩, hcx⟩
@@ -251,7 +254,8 @@ theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocal
     contrapose! this with hnk
     exact K.subset hnk (interior_subset hxK)
 
-/-- Let `X` be a locally compact sigma compact Hausdorff topological space. Suppose that for each
+/--
+Let `X` be a locally compact sigma compact Hausdorff topological space. Suppose that for each
 `x` the sets `B x : ι x → Set X` with the predicate `p x : ι x → Prop` form a basis of the filter
 `𝓝 x`. Then there exists a locally finite covering `fun i ↦ B (c i) (r i)` of `X` such that each
 `r i` satisfies `p (c i)`.
@@ -262,6 +266,7 @@ the user should use a basis obtained by `Filter.HasBasis.restrict_subset` or a s
 the proof of `paracompact_of_locallyCompact_sigmaCompact` for an example.
 
 The formalization is based on two [ncatlab](https://ncatlab.org/) proofs:
+
 * [locally compact and sigma compact spaces are paracompact](https://ncatlab.org/nlab/show/locally+compact+and+sigma-compact+spaces+are+paracompact);
 * [open cover of smooth manifold admits locally finite refinement by closed balls](https://ncatlab.org/nlab/show/partition+of+unity#ExistenceOnSmoothManifolds).
 

@@ -16,6 +16,9 @@ public import Mathlib.Tactic.GRewrite
 public import Mathlib.Tactic.NthRewrite
 public import Mathlib.Tactic.SimpRw
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Various utilities used in `#click_suggestions`
 -/
@@ -73,14 +76,13 @@ def formatToHtmlWithDoc (fmt : Format) (n : Name) : MetaM ProofWidgets.Html := d
   -- colour and style of the text (namely the expression style)
   return jsx%{<InteractiveCode fmt={← tagCodeInfos ctx infos tt} />}
 
-
 /-- Pretty print a tactic with its docstring as hover info.
 
 I would love to print `tac` with another colour, e.g. the keyword highlighting used by the editor,
 but I have no idea how to do this.
 -/
 def tacticToHtml (tac : TSyntax `tactic) : MetaM ProofWidgets.Html := do
-  formatToHtmlWithDoc (← PrettyPrinter.ppTactic tac) tac.1.getKind
+  formatToHtmlWithDoc (← PrettyPrinter.ppTactic tac) tac.raw.getKind
 
 end
 
@@ -154,19 +156,23 @@ structure State where
 
 /-- The information required for pasting a suggestion into the editor. -/
 structure Context where
-  /-- The current document -/
-  «meta» : DocumentMeta
-  /-- The range that should be replaced.
-  In tactic mode, this should be the range of the suggestion tactic.
-  In infoview mode, the start and end of the range should both be the cursor position. -/
+  /-- The text in the current file. -/
+  fileMap : FileMap
+  /-- An identifier for the current file version. -/
+  fileVersion : Lsp.VersionedTextDocumentIdentifier
+  /-- The cursor position. -/
   cursorPos : Lsp.Position
-  /-- Whether to use the `on_goal n =>` combinator. -/
-  onGoal : Option Nat
-  /-- Whether to use the `·` combinator. -/
-  focus : Bool
-  /-- The preceding piece of syntax, if available. It is not available if the cursor is
-  at the start of the next tactic. This is used for merging consecutive `rw` tactics. -/
-  stx : Option (TSyntax `tactic)
+  /--
+  The number of goals in the tactic state.
+
+  Note: if there are multiple different tactic states (e.g. when using `all_goals`),
+  we only consider the one relevant tactic state.
+  -/
+  numGoals : Nat
+  /-- The index of the selected goal in the tactic state. -/
+  onGoal : Nat
+  /-- The goal information from the info tree. This is used to format suggested tactics. -/
+  goalsAt : Elab.GoalsAtResult
   /-- The token for updating the main HTML body of suggestions.
   This is used for displaying a message that no progress has happened. -/
   masterToken : RefreshToken
@@ -240,37 +246,33 @@ where
 section Meta
 
 /-- Determine whether the explicit parts of two expressions are equal,
-and the implicit parts are definitionally equal, up to `reducible_and_instances` transparency.
+and the implicit parts are definitionally equal, up to `implicit` transparency.
 This says whether two expressions are 'morally equal', and is used for deduplicating suggestions. -/
 partial def isExplicitEq (t s : Expr) : MetaM Bool := do
   let t := t.cleanupAnnotations; let s := s.cleanupAnnotations
   if t == s then
     return true
-  unless t.getAppNumArgs == s.getAppNumArgs && t.getAppFn == s.getAppFn do
+  -- Unify lambdas and foralls
+  if t.isLambda && s.isLambda || t.isForall && s.isForall then
+    unless ← withNewMCtxDepth <| isDefEqI t.bindingDomain! s.bindingDomain! do
+      return false
+    return ← withLocalDeclD `_ t.bindingDomain! fun x ↦
+      isExplicitEq (t.bindingBody!.instantiate1 x) (s.bindingBody!.instantiate1 x)
+  -- Unify applications of the same head function.
+  unless t.isApp && t.getAppNumArgs == s.getAppNumArgs do
+    return false
+  unless ← isExplicitEq t.getAppFn s.getAppFn do
     return false
   let tArgs := t.getAppArgs
   let sArgs := s.getAppArgs
-  -- TODO: let's just use `getFunInfo`.
-  let bis ← getBinderInfos t.getAppFn tArgs
-  t.getAppNumArgs.allM fun i _ =>
-    if bis[i]!.isExplicit then
+  let info ← getFunInfoNArgs t.getAppFn t.getAppNumArgs
+  t.getAppNumArgs.allM fun i _ => do
+    -- `info.paramInfo[i]?` may be `none` due to over-application,
+    -- which we treat the same as an explicit application.
+    if info.paramInfo[i]?.all (·.isExplicit) then
       isExplicitEq tArgs[i]! sArgs[i]!
     else
-      withNewMCtxDepth <| withReducibleAndInstances <| isDefEq tArgs[i]! sArgs[i]!
-where
-  /-- Get the `BinderInfo`s for the arguments of `mkAppN fn args`. -/
-  getBinderInfos (fn : Expr) (args : Array Expr) : MetaM (Array BinderInfo) := do
-    let mut fnType ← inferType fn
-    let mut result := Array.mkEmpty args.size
-    let mut j := 0
-    for i in [:args.size] do
-      unless fnType.isForall do
-        fnType ← whnfD (fnType.instantiateRevRange j i args)
-        j := i
-      let .forallE _ _ b bi := fnType | throwError m! "expected function type {indentExpr fnType}"
-      fnType := b
-      result := result.push bi
-    return result
+      withNewMCtxDepth <| isDefEqI tArgs[i]! sArgs[i]!
 
 end Meta
 
@@ -332,28 +334,76 @@ partial def mergeTactics? {m} [Monad m] [MonadQuotation m] (stx₁ stx₂ : TSyn
 
 /-- Given tactic syntax `tac` that we want to paste into the editor, return it as a string.
 This function respects the 100 character limit for long lines. -/
-def tacticPasteString (tac : TSyntax `tactic) : ClickSuggestionsM String := do
-  let column := (← read).cursorPos.character
+def tacticPasteString (tac : TSyntax `tactic) (column : Nat) : CoreM String := do
   let indent := column
   return (← PrettyPrinter.ppTactic tac).pretty 100 indent column
 
-/-- Given tactic syntax `tac`, compute the text edit that will paste it into the editor.
-We return the range that should be replaced, and the new text that will replace it. -/
+/--
+Compute the text edit that will paste tactic `tac` into the editor.
+Return the range that should be replaced, and the new text that will replace it.
+
+- If the goal comes from some existing tactic syntax, align the inserted tactic with this syntax.
+- If the cursor is on a `by`, add a space between the `by` and the inserted tactic.
+- Otherwise, for example if the cursor is after a `by` or a `=>`,
+  simply insert it at the cursor position.
+
+TODO: we might want to add support for inserting in the middle of a `rw [...]` sequence.
+-/
 def mkInsertion (tac : TSyntax `tactic) : ClickSuggestionsM (Lsp.Range × String) := do
-  let tac ← match (← read).onGoal with
-    | some n => `(tactic| on_goal $(Syntax.mkNatLit (n + 1)):num => $tac:tactic)
-    | none => pure tac
-  if let some stx := (← read).stx then
-    if let some tac ← mergeTactics? stx tac then
-      if let some range := stx.raw.getRange? then
-        let text := (← read).meta.text
-        let endPos := max (text.lspPosToUtf8Pos (← read).cursorPos) range.stop
-        let extraWhitespace := range.stop.extract text.source endPos
-        let tactic ← tacticPasteString tac
-        return (text.utf8RangeToLspRange ⟨range.start, endPos⟩, tactic ++ extraWhitespace)
-  let tac ← if (← read).focus then `(tactic| · $tac:tactic) else pure tac
-  return (⟨(← read).cursorPos, (← read).cursorPos⟩,
-    s!"{← tacticPasteString tac}\n{String.replicate (← read).cursorPos.character ' '}")
+  let { onGoal, numGoals, goalsAt, cursorPos, fileMap .. } ← read
+  let tac ←
+    if onGoal = 0 then
+      pure tac
+    else
+      `(tactic| on_goal $(Syntax.mkNatLit (onGoal + 1)):num => $tac:tactic)
+  let sourceStx := match goalsAt.tacticInfo.stx with
+    |`(by%$tk $[$tacs]*) =>
+      if _ : tacs.size = 0 then tk else if goalsAt.useAfter then tacs.back else tacs[0]
+    | sourceStx => sourceStx
+  let tacFocused ←
+    -- Focus with a `·` if there are multiple goals, or the previous tactic is also a `·`.
+    if onGoal = 0 && (1 < numGoals || sourceStx.isOfKind ``cdot) then
+      `(tactic| · $tac:tactic)
+    else
+      pure tac
+  if let some range := sourceStx.getRange? then
+    let range := fileMap.utf8RangeToLspRange range
+    -- If the goal comes from a `by` that the cursor is on, then add a space after the `by`.
+    -- Ideally we would add a newline, but it is hard to determine the right indentation level.
+    if sourceStx matches .atom _ "by" then
+      if cursorPos ≤ range.end then
+        let tactic ← tacticPasteString tac (range.end.character + 1)
+        return (⟨range.end, range.end⟩, " " ++ tactic)
+    -- If the source syntax has kind `tactic`, then align the inserted tactic with it.
+    let stxCategories := (Parser.parserExtension.getState (← getEnv)).categories
+    if (stxCategories.find! `tactic).kinds.contains sourceStx.getKind then
+      let column := range.start.character
+      -- `useAfter` determines whether `tac` should go before or after the existing tactic syntax.
+      if goalsAt.useAfter then
+        -- Try merging `tac` at the end of the existing tactic syntax.
+        if let some tac ← mergeTactics? ⟨sourceStx⟩ tac then
+          return (range, ← tacticPasteString tac column)
+        let tactic ← tacticPasteString tacFocused column
+        return (⟨range.end, range.end⟩, "\n" ++ .replicate column ' ' ++ tactic)
+      else
+        -- Try merging `tac` at the start of the existing tactic syntax.
+        if let some tac ← mergeTactics? tac ⟨sourceStx⟩ then
+          return (range, ← tacticPasteString tac column)
+        let tactic ← tacticPasteString tacFocused column
+        return (⟨range.start, range.start⟩, tactic ++ "\n" ++ .replicate column ' ')
+  return (⟨cursorPos, cursorPos⟩, ← tacticPasteString tacFocused cursorPos.character)
+
+/--
+Determine where to place the cursor after replacing `range` with `newText`.
+If the cursor is below the range, preserve the relative position.
+Otherwise, put the cursor at the end of the inserted text.
+-/
+def newCursorPos (current : Lsp.Position) (range : Lsp.Range) (newText : String) : Lsp.Position :=
+  let endPos := range.start.advance newText.toRawSubstring
+  if current.line ≤ range.end.line then
+    endPos
+  else
+    { current with line := endPos.line + (current.line - range.end.line) }
 
 end Syntax
 
@@ -366,11 +416,16 @@ open Widget
 If `solves := true`, then a `🎉️` emoji is added. -/
 def mkSuggestion (tac : TSyntax `tactic) (button : String) (html : ProofWidgets.Html)
     (solves : Bool) : ClickSuggestionsM ProofWidgets.Html := do
-  let (range, newText) ← mkInsertion tac (← read)
+  let (range, newText) ← mkInsertion tac
+  let newCursorPos := newCursorPos (← read).cursorPos range newText
+  let edit := {
+    edit := ⟨(← read).fileVersion, #[{ range, newText }]⟩
+    newSelection? := some ⟨newCursorPos, newCursorPos⟩
+    title? := some newText }
   let buttonText := s!"{if solves then "🎉️" else ""}[{button}] "
   let button :=
     jsx%{<span style={json% { "white-space" : "pre"}} className="font-code">
-    { .ofComponent MakeEditLink (.ofReplaceRange (← read).meta range newText) #[.text buttonText] }
+    { .ofComponent MakeEditLink edit #[.text buttonText] }
     </span>}
   return jsx%{<div
     style={json% { "display" : "flex", "align-items" : "flex-start", "margin-bottom" : "1em" }}>
@@ -428,7 +483,8 @@ def kabstractFindsPositions (e p : Expr) (targetPos : SubExpr.Pos) : MetaM Bool 
   catch _ =>
     return false
 
-/-- Determine which metavariables count as "unhelpful", given the old and new metavariables.
+/--
+Determine which metavariables count as "unhelpful", given the old and new metavariables.
 This is used in suggestions of e.g. `apply`, to filter out suggestions with unhelpful metavariables.
 
 A metavariable is unhelpful if it was freshly introduced, and is not used in the assignment

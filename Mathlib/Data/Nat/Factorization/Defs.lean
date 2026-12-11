@@ -17,6 +17,7 @@ import Batteries.Data.List.Count
 
 `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
 mapping each prime factor of `n` to its multiplicity in `n`.  For example, since 2000 = 2^4 * 5^3,
+
 * `factorization 2000 2` is 4
 * `factorization 2000 5` is 3
 * `factorization 2000 k` is 0 for all other `k : ℕ`.
@@ -30,13 +31,10 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
   prove results about the relationships between these definitions,
   and (where appropriate) choose a uniform canonical way of expressing these ideas.
-
 * Moreover, the results here should be generalised to an arbitrary unique factorization monoid
   with a normalization function, and then deduplicated.  The basics of this have been started in
   `Mathlib/RingTheory/UniqueFactorizationDomain/`.
-
 * Extend the inductions to any `NormalizationMonoid` with unique factorization.
-
 -/
 
 @[expose] public section
@@ -60,23 +58,27 @@ theorem primeFactorsList_count_eq {n p : ℕ} : n.primeFactorsList.count p = n.f
 /-- We can write both `n.factorization p` and `n.factors.count p` to represent the power
 of `p` in the factorization of `n`: we declare the former to be the simp-normal form. -/
 @[simp]
-theorem factorization_def (n : ℕ) {p : ℕ} (pp : p.Prime) : n.factorization p = padicValNat p n := by
+theorem factorization_def (n : ℕ) {p : ℕ} (pp : p.Prime) :
+    n.factorization p = multiplicity p n := by
   rw [← primeFactorsList_count_eq]
   rcases n.eq_zero_or_pos with (rfl | hn0)
   · simp [count]
   apply _root_.le_antisymm
-  · rw [le_padicValNat_iff_replicate_subperm_primeFactorsList pp hn0.ne']
+  · rw [le_multiplicity_iff_replicate_subperm_primeFactorsList pp hn0.ne']
     exact List.replicate_sublist_iff.mpr le_rfl |>.subperm
   · rw [← Nat.lt_add_one_iff, lt_iff_not_ge,
-      le_padicValNat_iff_replicate_subperm_primeFactorsList pp hn0.ne']
+      le_multiplicity_iff_replicate_subperm_primeFactorsList pp hn0.ne']
     intro h
     have := h.count_le p
     simp at this
 
-theorem factorization_le_padicValNat {n p : ℕ} : n.factorization p ≤ padicValNat p n := by
+theorem factorization_le_multiplicity {n p : ℕ} : n.factorization p ≤ multiplicity p n := by
   by_cases pp : p.Prime
   · exact (factorization_def n pp).le
   · simp [n.factorization.notMem_support_iff.mp (mt prime_of_mem_primeFactors pp)]
+
+@[deprecated (since := "2026-10-28")] alias factorization_le_padicValNat :=
+  factorization_le_multiplicity
 
 theorem factorization_eq_primeFactorsList_multiset (n : ℕ) :
     n.factorization = Multiset.toFinsupp (n.primeFactorsList : Multiset ℕ) :=
@@ -88,10 +90,9 @@ theorem Prime.factorization_pos_of_dvd {n p : ℕ} (hp : p.Prime) (hn : n ≠ 0)
 
 theorem multiplicity_eq_factorization {n p : ℕ} (pp : p.Prime) :
     multiplicity p n = n.factorization p := by
-  rw [factorization_def n pp, padicValNat_def]
+  rw [factorization_def n pp]
 
 /-! ### Basic facts about factorization -/
-
 
 @[simp]
 theorem prod_factorization_pow_eq_self {n : ℕ} (hn : n ≠ 0) : n.factorization.prod (· ^ ·) = n := by
@@ -107,7 +108,6 @@ theorem eq_of_factorization_eq {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0)
 theorem eq_of_factorization_eq' {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0)
     (h : a.factorization = b.factorization) : a = b :=
   eq_of_factorization_eq ha hb (congrFun (congrArg DFunLike.coe h))
-
 
 /-- Every nonzero natural number has a unique prime factorization -/
 theorem factorization_inj : Set.InjOn factorization { x : ℕ | x ≠ 0 } := fun a ha b hb h =>
@@ -152,8 +152,7 @@ theorem factorization_eq_zero_of_remainder {p r : ℕ} (i : ℕ) (hr : ¬p ∣ r
 theorem factorization_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
     (a * b).factorization = a.factorization + b.factorization := by
   ext p
-  simp only [add_apply, ← primeFactorsList_count_eq,
-    perm_iff_count.mp (perm_primeFactorsList_mul ha hb) p, count_append]
+  simp [← primeFactorsList_count_eq, perm_iff_count.mp (perm_primeFactorsList_mul ha hb) p]
 
 theorem factorization_le_iff_dvd {d n : ℕ} (hd : d ≠ 0) (hn : n ≠ 0) :
     d.factorization ≤ n.factorization ↔ d ∣ n := by
@@ -304,7 +303,6 @@ def factorizationEquiv : ℕ+ ≃ { f : ℕ →₀ ℕ // ∀ p ∈ f.support, P
 
 /-! ### Factorization and coprimes -/
 
-
 /-- For coprime `a` and `b`, the power of `p` in `a * b` is the sum of the powers in `a` and `b` -/
 theorem factorization_mul_apply_of_coprime {p a b : ℕ} (hab : Coprime a b) :
     (a * b).factorization p = a.factorization p + b.factorization p := by
@@ -315,7 +313,7 @@ theorem factorization_mul_apply_of_coprime {p a b : ℕ} (hab : Coprime a b) :
 theorem factorization_mul_of_coprime {a b : ℕ} (hab : Coprime a b) :
     (a * b).factorization = a.factorization + b.factorization := by
   ext q
-  rw [Finsupp.add_apply, factorization_mul_apply_of_coprime hab]
+  rw [add_apply, factorization_mul_apply_of_coprime hab]
 
 /-! ### Generalisation of the "even part" and "odd part" of a natural number -/
 
@@ -345,7 +343,6 @@ lemma ordProj_dvd_ordProj_iff_dvd (ha : a ≠ 0) (hb : b ≠ 0) :
 
 /-! ### Factorization LCM definitions -/
 
-
 /-- If `a = ∏ pᵢ ^ nᵢ` and `b = ∏ pᵢ ^ mᵢ`, then `factorizationLCMLeft = ∏ pᵢ ^ kᵢ`, where
 `kᵢ = nᵢ` if `mᵢ ≤ nᵢ` and `0` otherwise. Note that the product is over the divisors of `lcm a b`,
 so if one of `a` or `b` is `0` then the result is `1`. -/
@@ -357,7 +354,7 @@ def factorizationLCMLeft (a b : ℕ) : ℕ :=
 `kᵢ = mᵢ` if `nᵢ < mᵢ` and `0` otherwise. Note that the product is over the divisors of `lcm a b`,
 so if one of `a` or `b` is `0` then the result is `1`.
 
-Note that `factorizationLCMRight a b` is *not* `factorizationLCMLeft b a`: the difference is
+Note that `factorizationLCMRight a b` is _not_ `factorizationLCMLeft b a`: the difference is
 that in `factorizationLCMLeft a b` there are the primes whose exponent in `a` is bigger or equal
 than the exponent in `b`, while in `factorizationLCMRight a b` there are the primes whose
 exponent in `b` is strictly bigger than in `a`. For example `factorizationLCMLeft 2 2 = 2`, but

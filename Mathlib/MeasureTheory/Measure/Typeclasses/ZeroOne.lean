@@ -8,6 +8,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Zero-one measures
 
@@ -68,7 +71,7 @@ lemma measure_inter_eq_one {s t : Set α} (hs : MeasurableSet s) (ht : Measurabl
     rw [measure_compl (hs.inter ht) (by simp), measure_univ ‹_›] at this
     simp_all
   calc
-  _ = μ (sᶜ ∪ tᶜ) := by simp [compl_inter]
+  _ = μ (sᶜ ∪ tᶜ) := by simp
   _ ≤ μ sᶜ + μ tᶜ := measure_union_le _ _
   _ ≤ 0 := by
     rw [measure_compl hs (by simp), measure_univ hμs, hμs, tsub_self,
@@ -81,6 +84,12 @@ lemma measure_inter_eq_prod {s t : Set α} (hs : MeasurableSet s) (ht : Measurab
   have : μ (s ∩ t) ≤ μ t := measure_mono inter_subset_right
   cases μ.zero_one s <;> cases μ.zero_one t <;> cases μ.zero_one (s ∩ t)
   all_goals simp_all [measure_inter_eq_one]
+
+lemma restrict_eq_smul (s : Set α) : μ.restrict s = μ s • μ := by
+  ext t ht
+  rw [← Measure.restrict_toMeasurable (measure_ne_top μ s), Measure.restrict_apply ht,
+    measure_inter_eq_prod ht (measurableSet_toMeasurable ..)]
+  simp [mul_comm]
 
 end IsZeroOneMeasure
 

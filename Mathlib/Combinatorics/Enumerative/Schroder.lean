@@ -18,11 +18,14 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.NormNum.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Schröder numbers
 
-The Schröder numbers (https://oeis.org/A006318) are a sequence of integers that appear in various
-combinatorial contexts.
+The Schröder numbers ({url}`https://oeis.org/A006318`) are a sequence of integers that appear in
+various combinatorial contexts.
 
 ## Main definitions
 
@@ -109,8 +112,9 @@ theorem smallSchroder_succ (hn : 1 < n) :
           ∑ i ∈ Ioo 0 (n + 1), (2 * (i + 1).smallSchroder) * (2 * (n + 2 - i).smallSchroder) := by
       congr! 2 with i hi
       simp at hi
-      rw [← two_mul_smallSchroder_succ, ← two_mul_smallSchroder_succ] <;>
-      · #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+      rw [← two_mul_smallSchroder_succ, ← two_mul_smallSchroder_succ]
+      all_goals
+        #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
         we need to re-enable model-based theory combination in `lia` for this to go through. -/
         lia +mbtc
     _ = 6 * (n + 2).smallSchroder +

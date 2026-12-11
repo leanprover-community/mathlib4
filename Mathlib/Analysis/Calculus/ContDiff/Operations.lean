@@ -11,6 +11,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Higher differentiability of usual operations
 
@@ -238,6 +241,36 @@ The iterated derivative of the sum of two functions is the sum of the iterated d
 
 end Add
 
+section AddConst
+
+theorem iteratedFDerivWithin_add_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F}
+    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (c : F) :
+    iteratedFDerivWithin 𝕜 i (fun x ↦ f x + c) s x = iteratedFDerivWithin 𝕜 i f s x := by
+  induction i, hi using Nat.le_induction generalizing x with
+  | base =>
+    ext
+    simp [iteratedFDerivWithin_one_apply (hu.uniqueDiffWithinAt hx)]
+  | succ i hi IH =>
+    ext h
+    calc
+      iteratedFDerivWithin 𝕜 (i + 1) (fun x ↦ f x + c) s x h =
+          fderivWithin 𝕜 (iteratedFDerivWithin _ i (fun x ↦ f x + c) s) s x (h 0) (Fin.tail h) :=
+        iteratedFDerivWithin_succ_apply_left _
+      _ = fderivWithin _ (iteratedFDerivWithin _ i f s) s x (h 0) (Fin.tail h) := by
+        rw [fderivWithin_congr' _ hx]
+        exact fun y hy ↦ IH hy
+
+theorem iteratedFDeriv_add_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x + c) x = iteratedFDeriv 𝕜 i f x := by
+  simp_rw [← iteratedFDerivWithin_univ]
+  apply iteratedFDerivWithin_add_const_apply hi (by simp) (by simp)
+
+theorem iteratedFDeriv_add_const {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x + c) = iteratedFDeriv 𝕜 i f :=
+  funext fun _ ↦ iteratedFDeriv_add_const_apply hi c
+
+end AddConst
+
 /-! ### Negative -/
 
 section Neg
@@ -357,6 +390,25 @@ derivatives.
     (hg : ContDiff 𝕜 i g) :
     iteratedFDeriv 𝕜 i (f - g) = iteratedFDeriv 𝕜 i f - iteratedFDeriv 𝕜 i g :=
   funext fun _ ↦ iteratedFDeriv_sub_apply (ContDiff.contDiffAt hf) (ContDiff.contDiffAt hg)
+
+section SubConst
+
+theorem iteratedFDerivWithin_sub_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F}
+    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (c : F) :
+    iteratedFDerivWithin 𝕜 i (fun x ↦ f x - c) s x = iteratedFDerivWithin 𝕜 i f s x := by
+  simp_rw [sub_eq_add_neg]
+  apply iteratedFDerivWithin_add_const_apply hi hu hx
+
+theorem iteratedFDeriv_sub_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x - c) x = iteratedFDeriv 𝕜 i f x := by
+  simp_rw [← iteratedFDerivWithin_univ]
+  apply iteratedFDerivWithin_sub_const_apply hi (by simp) (by simp)
+
+theorem iteratedFDeriv_sub_const {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x - c) = iteratedFDeriv 𝕜 i f :=
+  funext fun _ ↦ iteratedFDeriv_sub_const_apply hi c
+
+end SubConst
 
 /-! ### Sum of finitely many functions -/
 
@@ -540,7 +592,6 @@ theorem ContDiffOn.div_const {f : E → 𝕜'} {n} (hf : ContDiffOn 𝕜 n f s) 
 @[fun_prop]
 theorem ContDiff.div_const {f : E → 𝕜'} {n} (hf : ContDiff 𝕜 n f) (c : 𝕜') :
     ContDiff 𝕜 n fun x => f x / c := by simpa only [div_eq_mul_inv] using hf.mul contDiff_const
-
 
 end MulProd
 
@@ -878,13 +929,15 @@ section FunctionInverse
 
 open ContinuousLinearMap
 
-/-- If `f` is a local homeomorphism and the point `a` is in its target,
+/--
+If `f` is a local homeomorphism and the point `a` is in its target,
 and if `f` is `n` times continuously differentiable at `f.symm a`,
 and if the derivative at `f.symm a` is a continuous linear equivalence,
 then `f.symm` is `n` times continuously differentiable at the point `a`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem OpenPartialHomeomorph.contDiffAt_symm [CompleteSpace E] (f : OpenPartialHomeomorph E F)
     {f₀' : E ≃L[𝕜] F} {a : F} (ha : a ∈ f.target)
     (hf₀' : HasFDerivAt f (f₀' : E →L[𝕜] F) (f.symm a)) (hf : ContDiffAt 𝕜 n f (f.symm a)) :
@@ -938,36 +991,42 @@ theorem OpenPartialHomeomorph.contDiffAt_symm [CompleteSpace E] (f : OpenPartial
         exact (h_deriv₁.comp _ hf').comp _ h_deriv₂
     | top Itop => exact contDiffAt_infty.mpr fun n ↦ Itop n (contDiffAt_infty.mp hf n)
 
-/-- If `f` is an `n` times continuously differentiable homeomorphism,
+/--
+If `f` is an `n` times continuously differentiable homeomorphism,
 and if the derivative of `f` at each point is a continuous linear equivalence,
 then `f.symm` is `n` times continuously differentiable.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem Homeomorph.contDiff_symm [CompleteSpace E] (f : E ≃ₜ F) {f₀' : E → E ≃L[𝕜] F}
     (hf₀' : ∀ a, HasFDerivAt f (f₀' a : E →L[𝕜] F) a) (hf : ContDiff 𝕜 n (f : E → F)) :
     ContDiff 𝕜 n (f.symm : F → E) :=
   contDiff_iff_contDiffAt.2 fun x =>
     f.toOpenPartialHomeomorph.contDiffAt_symm (mem_univ x) (hf₀' _) hf.contDiffAt
 
-/-- Let `f` be a local homeomorphism of a nontrivially normed field, let `a` be a point in its
+/--
+Let `f` be a local homeomorphism of a nontrivially normed field, let `a` be a point in its
 target. if `f` is `n` times continuously differentiable at `f.symm a`, and if the derivative at
 `f.symm a` is nonzero, then `f.symm` is `n` times continuously differentiable at the point `a`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem OpenPartialHomeomorph.contDiffAt_symm_deriv [CompleteSpace 𝕜]
     (f : OpenPartialHomeomorph 𝕜 𝕜) {f₀' a : 𝕜} (h₀ : f₀' ≠ 0) (ha : a ∈ f.target)
     (hf₀' : HasDerivAt f f₀' (f.symm a)) (hf : ContDiffAt 𝕜 n f (f.symm a)) :
     ContDiffAt 𝕜 n f.symm a :=
   f.contDiffAt_symm ha (hf₀'.hasFDerivAt_equiv h₀) hf
 
-/-- Let `f` be an `n` times continuously differentiable homeomorphism of a nontrivially normed
+/--
+Let `f` be an `n` times continuously differentiable homeomorphism of a nontrivially normed
 field.  Suppose that the derivative of `f` is never equal to zero. Then `f.symm` is `n` times
 continuously differentiable.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem Homeomorph.contDiff_symm_deriv [CompleteSpace 𝕜] (f : 𝕜 ≃ₜ 𝕜) {f' : 𝕜 → 𝕜}
     (h₀ : ∀ x, f' x ≠ 0) (hf' : ∀ x, HasDerivAt f (f' x) x) (hf : ContDiff 𝕜 n (f : 𝕜 → 𝕜)) :
     ContDiff 𝕜 n (f.symm : 𝕜 → 𝕜) :=
@@ -978,12 +1037,14 @@ namespace OpenPartialHomeomorph
 
 variable (𝕜)
 
-/-- Restrict an open partial homeomorphism to the subsets of the source and target
+/--
+Restrict an open partial homeomorphism to the subsets of the source and target
 that consist of points `x ∈ f.source`, `y = f x ∈ f.target`
 such that `f` is `C^n` at `x` and `f.symm` is `C^n` at `y`.
 
 Note that `n` is a natural number or `ω`, but not `∞`,
-because the set of points of `C^∞`-smoothness of `f` is not guaranteed to be open. -/
+because the set of points of `C^∞`-smoothness of `f` is not guaranteed to be open.
+-/
 @[simps! apply symm_apply source target]
 def restrContDiff (f : OpenPartialHomeomorph E F) (n : ℕ∞ω) (hn : n ≠ ∞) :
     OpenPartialHomeomorph E F :=
@@ -1016,7 +1077,6 @@ differentiable over `ℝ`. In this paragraph, we give variants of this statement
 situation where `ℂ` and `ℝ` are replaced respectively by `𝕜'` and `𝕜` where `𝕜'` is a normed algebra
 over `𝕜`.
 -/
-
 
 variable (𝕜)
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Prime.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Associated elements.
 
@@ -20,7 +23,7 @@ and prove basic properties of this quotient.
 
 assert_not_exists DenselyOrdered IsOrderedMonoid Multiset Ring
 
-variable {M : Type*}
+variable {M N P : Type*}
 
 /-- Two elements of a `Monoid` are `Associated` if one of them is another one
 multiplied by a unit on the right. -/
@@ -89,14 +92,6 @@ theorem associated_one_iff_isUnit [Monoid M] {a : M} : (a : M) ~ᵤ 1 ↔ IsUnit
       let ⟨c, h⟩ := h.symm
       h ▸ ⟨c, (one_mul _).symm⟩)
     fun ⟨c, h⟩ => Associated.symm ⟨c, by simp [h]⟩
-
-@[simp]
-theorem associated_zero_iff_eq_zero [MonoidWithZero M] (a : M) : a ~ᵤ 0 ↔ a = 0 :=
-  Iff.intro
-    (fun h => by
-      let ⟨u, h⟩ := h.symm
-      simpa using h.symm)
-    fun h => h ▸ Associated.refl a
 
 theorem associated_one_of_mul_eq_one [CommMonoid M] {a : M} (b : M) (hab : a * b = 1) : a ~ᵤ 1 :=
   show (Units.mkOfMulEqOne a b hab : M) ~ᵤ 1 from unit_associated_one
@@ -186,8 +181,18 @@ protected theorem Associated.dvd' [Monoid M] {a b : M} (h : a ~ᵤ b) : b ∣ a 
 protected theorem Associated.dvd_dvd [Monoid M] {a b : M} (h : a ~ᵤ b) : a ∣ b ∧ b ∣ a :=
   ⟨h.dvd, h.symm.dvd⟩
 
-theorem associated_of_dvd_dvd [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : M}
-    (hab : a ∣ b) (hba : b ∣ a) : a ~ᵤ b := by
+section MonoidWithZero
+variable [MonoidWithZero M] {a b : M}
+
+@[simp] lemma associated_zero_iff : a ~ᵤ 0 ↔ a = 0 := by simp [Associated]
+@[simp] lemma zero_associated_iff : 0 ~ᵤ a ↔ 0 = a := by simp [Associated]
+
+@[deprecated associated_zero_iff (since := "2026-11-28")]
+lemma associated_zero_iff_eq_zero (a : M) : a ~ᵤ 0 ↔ a = 0 := by simp
+
+variable [IsLeftCancelMulZero M]
+
+lemma associated_of_dvd_dvd (hab : a ∣ b) (hba : b ∣ a) : a ~ᵤ b := by
   rcases hab with ⟨c, rfl⟩
   rcases hba with ⟨d, a_eq⟩
   by_cases ha0 : a = 0
@@ -202,12 +207,13 @@ theorem associated_of_dvd_dvd [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : 
   have hdc : d * c = 1 := mul_left_cancel₀ hac0 this
   exact ⟨⟨c, d, hcd, hdc⟩, rfl⟩
 
-theorem dvd_dvd_iff_associated [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : M} :
-    a ∣ b ∧ b ∣ a ↔ a ~ᵤ b :=
+theorem dvd_dvd_iff_associated : a ∣ b ∧ b ∣ a ↔ a ~ᵤ b :=
   ⟨fun ⟨h1, h2⟩ => associated_of_dvd_dvd h1 h2, Associated.dvd_dvd⟩
 
-instance [MonoidWithZero M] [IsLeftCancelMulZero M] [DecidableRel ((· ∣ ·) : M → M → Prop)] :
-    DecidableRel ((· ~ᵤ ·) : M → M → Prop) := fun _ _ => decidable_of_iff _ dvd_dvd_iff_associated
+instance [DecidableRel ((· ∣ ·) : M → M → Prop)] : DecidableRel ((· ~ᵤ ·) : M → M → Prop) :=
+  fun _ _ => decidable_of_iff _ dvd_dvd_iff_associated
+
+end MonoidWithZero
 
 theorem Associated.dvd_iff_dvd_left [Monoid M] {a b c : M} (h : a ~ᵤ b) : a ∣ c ↔ b ∣ c :=
   let ⟨_, hu⟩ := h
@@ -307,11 +313,11 @@ theorem Associated.isUnit_iff [Monoid M] {a b : M} (h : a ~ᵤ b) : IsUnit a ↔
 
 theorem Irreducible.isUnit_iff_not_associated_of_dvd [Monoid M]
     {x y : M} (hx : Irreducible x) (hy : y ∣ x) : IsUnit y ↔ ¬ Associated x y :=
-  ⟨fun hy hxy => hx.1 (hxy.symm.isUnit hy), (hx.dvd_iff.mp hy).resolve_right⟩
+  ⟨fun hy hxy => hx.not_isUnit (hxy.symm.isUnit hy), (hx.dvd_iff.mp hy).resolve_right⟩
 
 protected theorem Associated.irreducible [Monoid M] {p q : M} (h : p ~ᵤ q) (hp : Irreducible p) :
     Irreducible q :=
-  ⟨mt h.symm.isUnit hp.1,
+  ⟨mt h.symm.isUnit hp.not_isUnit,
     let ⟨u, hu⟩ := h
     fun a b hab =>
     have hpab : p = a * (b * (u⁻¹ : Mˣ)) :=
@@ -476,8 +482,7 @@ theorem mk_injective [Monoid M] [Subsingleton Mˣ] : Function.Injective (@Associ
   fun _ _ h => associated_iff_eq.mp (Associates.mk_eq_mk_iff_associated.mp h)
 
 section CommMonoid
-
-variable [CommMonoid M]
+variable [CommMonoid M] [CommMonoid N] [CommMonoid P]
 
 instance instMul : Mul (Associates M) :=
   ⟨Quotient.map₂ (· * ·) fun _ _ h₁ _ _ h₂ ↦ h₁.mul_mul h₂⟩
@@ -503,6 +508,47 @@ protected def mkMonoidHom : M →* Associates M where
 @[simp]
 theorem mkMonoidHom_apply (a : M) : Associates.mkMonoidHom a = Associates.mk a :=
   rfl
+
+/-- The monoid homomorphism on associates induced by a monoid homomorphism. -/
+def map (f : M →* N) : Associates M →* Associates N where
+  toFun := Quotient.map' f fun _ _ ↦ .map f
+  map_one' := show Associates.mk (f 1) = 1 by simp
+  map_mul' := by
+    rintro ⟨a⟩ ⟨b⟩
+    change Associates.mk (f (a * b)) = .mk (f a) * .mk (f b)
+    simp [mk_mul_mk]
+
+@[simp] lemma map_mk (f : M →* N) (a : M) : map f (.mk a) = .mk (f a) := rfl
+
+@[simp] lemma map_id : map (.id M) = .id (Associates M) := by ext ⟨x⟩; simp
+
+@[simp] lemma map_comp_map (g : N →* P) (f : M →* N) : (map g).comp (map f) = map (g.comp f) := by
+  ext ⟨x⟩; simp
+
+@[simp] protected lemma map_one : map (1 : M →* N) = 1 := by ext ⟨x⟩; simp
+
+@[simp]
+protected lemma map_mul (f g : M →* N) : map (f * g) = map f * map g := by ext ⟨x⟩; simp [mk_mul_mk]
+
+/-- A multiplicative equivalence `M ≃* N` induces a multiplicative equivalence of associates. -/
+def congr (e : M ≃* N) : Associates M ≃* Associates N where
+  __ := map e.toMonoidHom
+  invFun := map e.symm.toMonoidHom
+  left_inv := mk_surjective.forall.2 <| by simp
+  right_inv := mk_surjective.forall.2 <| by simp
+
+@[simp] lemma congr_mk (e : M ≃* N) (x : M) : congr e (.mk x) = .mk (e x) := rfl
+
+-- TODO: Make `simp` once `MonoidHomClass.toMonoidHom` isn't simp nf anymore.
+-- See https://github.com/leanprover-community/mathlib4/pull/43765.
+lemma congr_toMonoidHom (e : M ≃* N) : (congr e).toMonoidHom = map e.toMonoidHom := rfl
+
+@[simp] lemma congr_refl : congr (.refl M) = .refl (Associates M) := by ext ⟨x⟩; simp
+
+@[simp, grind =] lemma symm_congr (e : M ≃* N) : (congr e).symm = congr e.symm := rfl
+
+@[simp] lemma congr_trans_congr (e : M ≃* N) (e' : N ≃* P) :
+    (congr e).trans (congr e') = congr (e.trans e') := by ext ⟨x⟩; simp
 
 theorem associated_map_mk {f : Associates M →* M} (hinv : Function.RightInverse f Associates.mk)
     (a : M) : a ~ᵤ f (Associates.mk a) :=
@@ -576,7 +622,7 @@ variable [MonoidWithZero M]
 
 @[simp]
 theorem mk_eq_zero {a : M} : Associates.mk a = 0 ↔ a = 0 :=
-  ⟨fun h => (associated_zero_iff_eq_zero a).1 <| Quotient.exact h, fun h => h.symm ▸ rfl⟩
+  ⟨fun h => associated_zero_iff.1 <| Quotient.exact h, fun h => h.symm ▸ rfl⟩
 
 @[simp]
 theorem quot_out_zero : Quot.out (0 : Associates M) = 0 := by rw [← mk_eq_zero, quot_out]

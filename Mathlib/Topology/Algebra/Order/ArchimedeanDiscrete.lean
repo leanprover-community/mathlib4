@@ -12,6 +12,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discreteness of subgroups in archimedean ordered groups
 
@@ -33,7 +36,7 @@ discrete subgroup. -/
 single element form a discrete subgroup. -/]
 instance instDiscreteTopologyZMultiples (g : G) : DiscreteTopology (zpowers g) := by
   wlog ha : 1 ≤ g
-  · specialize this g⁻¹ (one_le_inv'.mpr (le_of_not_ge ha))
+  · specialize this g⁻¹ (by simpa using le_of_not_ge ha)
     rwa [zpowers_inv] at this
   rcases eq_or_lt_of_le ha with rfl | ha
   · rw [zpowers_one_eq_bot]
@@ -92,9 +95,6 @@ theorem dense_xor_isCyclic [Nontrivial G] [DenselyOrdered G] (H : Subgroup G) :
 
 @[to_additive (attr := deprecated (since := "2026-08-30")) dense_xor_cyclic]
 alias dense_xor_cyclic := dense_xor_isCyclic
-
-@[to_additive (attr := deprecated (since := "2026-04-27"))]
-alias dense_xor'_cyclic := dense_xor_isCyclic
 
 @[to_additive]
 theorem dense_iff_not_isCyclic [Nontrivial G] [DenselyOrdered G] {H : Subgroup G} :

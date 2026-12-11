@@ -16,9 +16,7 @@ A graph is complete multipartite iff non-adjacency is transitive.
 ## Main declarations
 
 * `SimpleGraph.IsCompleteMultipartite`: predicate for a graph to be complete multipartite.
-
 * `SimpleGraph.IsCompleteMultipartite.setoid`: the `Setoid` given by non-adjacency.
-
 * `SimpleGraph.IsCompleteMultipartite.iso`: the graph isomorphism from a graph that
   `IsCompleteMultipartite` to the corresponding `completeMultipartiteGraph`.
 
@@ -30,22 +28,21 @@ A graph is complete multipartite iff non-adjacency is transitive.
   The lemma `colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree` states that a maximally
   `r + 1`-cliquefree graph is `r`-colorable iff it is complete multipartite.
 
-* `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of *equal*
+* `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of _equal_
   size such that two vertices are adjacent if and only if they are in different parts.
-
 * `SimpleGraph.CompleteEquipartiteSubgraph G r t` is a complete equipartite subgraph, that is,
   `r` subsets of vertices each of size `t` such that the vertices in distinct subsets are
   adjacent.
 
-## Implementation Notes
+## Implementation notes
 
 The definition of `completeEquipartiteGraph` is similar to `completeMultipartiteGraph`
 except that `Sigma.fst` is replaced by `Prod.fst` in the definition. The difference is that the
-former vertices are a product type whereas the latter vertices are a *dependent* product type.
+former vertices are a product type whereas the latter vertices are a _dependent_ product type.
 
 While `completeEquipartiteGraph r t` could have been defined as the specialisation
 `completeMultipartiteGraph (const (Fin r) (Fin t))` (or `turanGraph (r * t) r`), it is convenient
-to instead have a *non-dependent* *product* type for the vertices.
+to instead have a _non-dependent_ _product_ type for the vertices.
 
 See `completeEquipartiteGraph.completeMultipartiteGraph`, `completeEquipartiteGraph.turanGraph`
 for the isomorphisms between a `completeEquipartiteGraph` and a corresponding
@@ -92,8 +89,9 @@ lemma completeMultipartiteGraph.isCompleteMultipartite {ι : Type*} (V : ι → 
 def IsCompleteMultipartite.iso (h : G.IsCompleteMultipartite) :
     G ≃g completeMultipartiteGraph (fun (c : Quotient h.setoid) ↦ {x // h.setoid.r c.out x}) where
   toFun := fun x ↦ ⟨_, ⟨_, Quotient.mk_out x⟩⟩
-  invFun := fun ⟨_, x⟩ ↦ x.1
-  right_inv := fun ⟨_, x⟩ ↦ Sigma.subtype_ext (Quotient.mk_eq_iff_out.2 <| h.setoid.symm x.2) rfl
+  invFun := fun ⟨_, x⟩ ↦ x.val
+  right_inv := fun ⟨_, x⟩ ↦
+    Sigma.subtype_ext (Quotient.mk_eq_iff_out.2 <| h.setoid.symm x.property) rfl
   map_rel_iff' := by
     simp_rw [Equiv.coe_fn_mk, comap_adj, top_adj, ne_eq, Quotient.eq]
     intros
@@ -210,7 +208,7 @@ section CompleteEquipartiteGraph
 
 variable {r t : ℕ}
 
-/-- The **complete equipartite graph** in `r` parts each of *equal* size `t` such that two
+/-- The **complete equipartite graph** in `r` parts each of _equal_ size `t` such that two
 vertices are adjacent if and only if they are in different parts, often denoted $K_r(t)$.
 
 This is isomorphic to a corresponding `completeMultipartiteGraph` and `turanGraph`. The difference
@@ -227,7 +225,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A `completeEquipartiteGraph` is isomorphic to a corresponding `completeMultipartiteGraph`.
 
 The difference is that the former vertices are a product type whereas the latter vertices are a
-*dependent* product type. -/
+_dependent_ product type. -/
 def completeEquipartiteGraph.completeMultipartiteGraph :
     completeEquipartiteGraph r t ≃g completeMultipartiteGraph (const (Fin r) (Fin t)) :=
   { (Equiv.sigmaEquivProd (Fin r) (Fin t)).symm with map_rel_iff' := by simp }
@@ -348,7 +346,7 @@ variable {V : Type*} {G : SimpleGraph V}
 of vertices each of size `t` such that vertices in distinct subsets are adjacent.
 
 If `r > 0` but `t = 0`, then `parts = {{}}`. If `r = 0`, then `parts = {}`. These are the two
-*distinct* "empty" complete equipartite subgraphs, that is, the complete equipartite subgraphs
+_distinct_ "empty" complete equipartite subgraphs, that is, the complete equipartite subgraphs
 having no vertices. -/
 @[ext]
 structure CompleteEquipartiteSubgraph (G : SimpleGraph V) (r t : ℕ) where

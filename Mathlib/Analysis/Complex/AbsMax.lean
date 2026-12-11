@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.InnerProductSpace.Convex
-public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Module.Extr
 
+import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Order.ExtrClosure
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Maximum modulus principle
@@ -29,20 +32,20 @@ conclusion (either equality of norms or of the values of the function).
 Consider a function `f : E → F` that is complex differentiable on a set `s`, is continuous on its
 closure, and `‖f x‖` has a maximum on `s` at `c`. We prove the following theorems.
 
-- `Complex.norm_eqOn_closedBall_of_isMaxOn`: if `s = Metric.ball c r`, then `‖f x‖ = ‖f c‖` for
+* `Complex.norm_eqOn_closedBall_of_isMaxOn`: if `s = Metric.ball c r`, then `‖f x‖ = ‖f c‖` for
   any `x` from the corresponding closed ball;
 
-- `Complex.norm_eq_norm_of_isMaxOn_of_ball_subset`: if `Metric.ball c (dist w c) ⊆ s`, then
+* `Complex.norm_eq_norm_of_isMaxOn_of_ball_subset`: if `Metric.ball c (dist w c) ⊆ s`, then
   `‖f w‖ = ‖f c‖`;
 
-- `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`: if `U` is an open (pre)connected set, `f` is
+* `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`: if `U` is an open (pre)connected set, `f` is
   complex differentiable on `U`, and `‖f x‖` has a maximum on `U` at `c ∈ U`, then `‖f x‖ = ‖f c‖`
   for all `x ∈ U`;
 
-- `Complex.norm_eqOn_closure_of_isPreconnected_of_isMaxOn`: if `s` is open and (pre)connected
+* `Complex.norm_eqOn_closure_of_isPreconnected_of_isMaxOn`: if `s` is open and (pre)connected
   and `c ∈ s`, then `‖f x‖ = ‖f c‖` for all `x ∈ closure s`;
 
-- `Complex.norm_eventually_eq_of_isLocalMax`: if `f` is complex differentiable in a neighborhood
+* `Complex.norm_eventually_eq_of_isLocalMax`: if `f` is complex differentiable in a neighborhood
   of `c` and `‖f x‖` has a local maximum at `c`, then `‖f x‖` is locally a constant in a
   neighborhood of `c`.
 
@@ -62,18 +65,18 @@ its values on the frontier of the set. All these lemmas assume that `E` is a non
 this section `f g : E → F` are functions that are complex differentiable on a bounded set `s` and
 are continuous on its closure. We prove the following theorems.
 
-- `Complex.exists_mem_frontier_isMaxOn_norm`: If `E` is a finite-dimensional space and `s` is a
+* `Complex.exists_mem_frontier_isMaxOn_norm`: If `E` is a finite-dimensional space and `s` is a
   nonempty bounded set, then there exists a point `z ∈ frontier s` such that `(‖f ·‖)` takes it
   maximum value on `closure s` at `z`.
 
-- `Complex.norm_le_of_forall_mem_frontier_norm_le`: if `‖f z‖ ≤ C` for all `z ∈ frontier s`, then
+* `Complex.norm_le_of_forall_mem_frontier_norm_le`: if `‖f z‖ ≤ C` for all `z ∈ frontier s`, then
   `‖f z‖ ≤ C` for all `z ∈ s`; note that this theorem does not require `E` to be a
   finite-dimensional space.
 
-- `Complex.eqOn_closure_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
+* `Complex.eqOn_closure_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
   on `closure s`;
 
-- `Complex.eqOn_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
+* `Complex.eqOn_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
   on `s`.
 
 ## Tags
@@ -82,7 +85,6 @@ maximum modulus principle, complex analysis
 -/
 
 public section
-
 
 open TopologicalSpace Metric Set Filter Function AffineMap Bornology
 
@@ -192,9 +194,9 @@ theorem norm_eqOn_closedBall_of_isMaxOn {f : E → F} {z : E} {r : ℝ}
   suffices ‖(f ∘ e) (1 : ℂ)‖ = ‖(f ∘ e) (0 : ℂ)‖ by simpa [e]
   have hr : dist (1 : ℂ) 0 = 1 := by simp
   have hball : MapsTo e (ball 0 1) (ball z r) := by
-    refine ((lipschitzWith_lineMap z w).mapsTo_ball (mt nndist_eq_zero.1 hne) 0 1).mono
+    refine ((lipschitzWith_lineMap z w).mapsTo_ball (mt nnDist_eq_zero.1 hne) 0 1).mono
       Subset.rfl ?_
-    simpa only [lineMap_apply_zero, mul_one, coe_nndist] using ball_subset_ball hw
+    simpa only [lineMap_apply_zero, mul_one, coe_nnDist] using ball_subset_ball hw
   exact norm_max_aux₃ hr (hd.comp hde.diffContOnCl hball)
       (hz.comp_of_mapsTo hball (lineMap_apply_zero z w))
 
@@ -313,9 +315,9 @@ theorem eq_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : E} (hd : D
 /-- **Maximum modulus principle** on a closed ball. Suppose that a function `f : E → F` from a
 normed complex space to a strictly convex normed complex space has the following properties:
 
-- it is continuous on a closed ball `Metric.closedBall z r`,
-- it is complex differentiable on the corresponding open ball;
-- the norm `‖f w‖` takes its maximum value on the open ball at its center.
+* it is continuous on a closed ball `Metric.closedBall z r`,
+* it is complex differentiable on the corresponding open ball;
+* the norm `‖f w‖` takes its maximum value on the open ball at its center.
 
 Then `f` is a constant on the closed ball. -/
 theorem eqOn_closedBall_of_isMaxOn_norm {f : E → F} {z : E} {r : ℝ}
@@ -378,7 +380,6 @@ In this section we prove corollaries of the maximum modulus principle that relat
 function on a set to its values on the frontier of this set.
 -/
 
-
 variable [Nontrivial E]
 
 /-- **Maximum modulus principle**: if `f : E → F` is complex differentiable on a nonempty bounded
@@ -412,7 +413,7 @@ theorem norm_le_of_forall_mem_frontier_norm_le {f : E → F} {U : Set E} (hU : I
   rcases exists_ne z with ⟨w, hne⟩
   set e := (lineMap z w : ℂ → E)
   have hde : Differentiable ℂ e := (differentiable_id.smul_const (w - z)).add_const z
-  have hL : AntilipschitzWith (nndist z w)⁻¹ e := antilipschitzWith_lineMap hne.symm
+  have hL : AntilipschitzWith (nnDist z w)⁻¹ e := antilipschitzWith_lineMap hne.symm
   replace hd : DiffContOnCl ℂ (f ∘ e) (e ⁻¹' U) :=
     hd.comp hde.diffContOnCl (mapsTo_preimage _ _)
   have h₀ : (0 : ℂ) ∈ e ⁻¹' U := by simpa only [e, mem_preimage, lineMap_apply_zero]

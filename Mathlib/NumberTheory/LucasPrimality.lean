@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.IntegralDomain
 
 import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lucas test for primes
 
@@ -19,8 +22,8 @@ and `a^d ≠ 1 (mod n)` for any divisor `d | n - 1`. This test is the basis of t
 certificate.
 
 ## TODO
-- Write a tactic that uses this theorem to generate Pratt primality certificates
-- Integrate Pratt primality certificates into the `norm_num` primality verifier
+
+* Integrate Pratt primality certificates into the `norm_num` primality verifier
 
 ## Implementation notes
 
@@ -31,7 +34,6 @@ to `1`.
 -/
 
 public section
-
 
 /-- If `a^(p-1) = 1 mod p`, but `a^((p-1)/q) ≠ 1 mod p` for all prime factors `q` of `p-1`, then `p`
 is prime. This is true because `a` has order `p-1` in the multiplicative group mod `p`, so this

@@ -9,6 +9,9 @@ public meta import ImportGraph.Lean.Environment  -- shake: keep (Environment.get
 public meta import Lean.Meta.CompletionName
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A tool for finding duplicate declarations
 
@@ -21,6 +24,7 @@ For theorems, it is completely redundant to have multiple of the same type.
 For instances, we typically also don't want to have multiple of the same type.
 
 To use it, simply run the following command in a file that does not use the module system:
+
 ```
 open Lean Mathlib.Tactic.DuplicateDecls
 run_meta do logInfo m!"{← lintDuplicateDeclarations .theorems}"
@@ -60,11 +64,13 @@ partial def eraseUnivs (e : Expr) : Expr :=
   | .proj _ _ s => e.updateProj! (eraseUnivs s)
   | e => e
 
-/-- Sort the hypotheses in `e` into a normalized order by sorting their types.
+/--
+Sort the hypotheses in `e` into a normalized order by sorting their types.
 Also replace universe levels with a default value.
 
 TODO: When there are multiple variables of the same type, their order will not be changed.
-This is a limitation of the current approach. -/
+This is a limitation of the current approach.
+-/
 def sortBinders (e : Expr) : MetaM Expr := do
   (if e.isLambda then lambdaTelescope else forallTelescope) e fun fvars e ↦ do
   let n := fvars.size
@@ -170,15 +176,16 @@ def mkModuleKey! (name : Name) (env : Environment) : ModuleKey :=
   (libraryNumber mod, mod.toString)
 
 /-- Return the list of duplicate declarations, grouped by the name of the module
-with the biggest `ModuleKey`. -/
+with the biggest `ModuleKey`. Within a module, the groups are sorted by their least name,
+so that the result does not depend on the `HashMap` order of `duplicateDeclarations`. -/
 def sortedDuplicateDeclarations (cfg : Target) :
     CoreM (Array (String × Array (Array Name))) := do
   let env ← getEnv
-  let dups ← duplicateDeclarations cfg
+  let dups := (← duplicateDeclarations cfg).map (·.qsort Name.lt) |>.qsort (Name.lt ·[0]! ·[0]!)
   let mut result : Std.TreeMap ModuleKey (Array (Array Name)) := {}
   for names in dups do
     let moduleKey := names.map (mkModuleKey! · env) |>.max?.get!
-    result := result.alter moduleKey (·.getD #[] |>.push (names.qsort Name.lt))
+    result := result.alter moduleKey (·.getD #[] |>.push names)
   return result.toArray.map fun (a, dups) ↦ (a.2, dups)
 
 /-- The duplicate declarations linter. It tells you which duplicate declarations there are

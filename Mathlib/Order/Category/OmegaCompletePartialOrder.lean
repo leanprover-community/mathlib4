@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 public import Mathlib.Order.BourbakiWitt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of types with an omega complete partial order
 
@@ -19,16 +22,13 @@ an `OmegaCompletePartialOrder`.
 
 * `ωCPO`
   * an instance of `Category` and `ConcreteCategory`
-
 -/
 
 @[expose] public section
 
-
 open CategoryTheory
 
 universe u v
-
 
 /-- The category of types with an omega complete partial order. -/
 structure ωCPO : Type (u + 1) where
@@ -113,7 +113,7 @@ def equalizerι {α β : Type*} [OmegaCompletePartialOrder α] [OmegaCompletePar
 /-- A construction of the equalizer fork. -/
 def equalizer {X Y : ωCPO.{v}} (f g : X ⟶ Y) : Fork f g :=
   Fork.ofι (P := ↧{ a // f a = g a }) (equalizerι f g)
-    (ContinuousHom.ext _ _ fun x => x.2)
+    (ContinuousHom.ext _ _ fun x => x.property)
 
 /-- The equalizer fork is a limit. -/
 def isEqualizer {X Y : ωCPO.{v}} (f g : X ⟶ Y) : IsLimit (equalizer f g) :=
@@ -128,7 +128,7 @@ def isEqualizer {X Y : ωCPO.{v}} (f g : X ⟶ Y) : IsLimit (equalizer f g) :=
 end HasEqualizers
 
 instance : HasProducts.{v} ωCPO.{v} :=
-  fun _ => { has_limit := fun _ => hasLimit_of_iso Discrete.natIsoFunctor.symm }
+  .mk fun _ => { has_limit := fun _ => hasLimit_of_iso Discrete.natIsoFunctor.symm }
 
 instance {X Y : ωCPO.{v}} (f g : X ⟶ Y) : HasLimit (parallelPair f g) :=
   HasLimit.mk ⟨_, HasEqualizers.isEqualizer f g⟩
