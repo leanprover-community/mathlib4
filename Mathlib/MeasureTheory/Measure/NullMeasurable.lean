@@ -92,6 +92,9 @@ def NullMeasurableSet [MeasurableSpace α] (s : Set α)
     (μ : Measure α := by volume_tac) : Prop :=
   @MeasurableSet (NullMeasurableSpace α μ) _ s
 
+/-- Notation for `NullMeasurableSet` with respect to a non-standard σ-algebra. -/
+scoped notation "NullMeasurableSet[" m "]" => @NullMeasurableSet _ m
+
 @[simp, aesop unsafe (rule_sets := [Measurable])]
 theorem _root_.MeasurableSet.nullMeasurableSet (h : MeasurableSet s) : NullMeasurableSet s μ :=
   h.eventuallyMeasurableSet
