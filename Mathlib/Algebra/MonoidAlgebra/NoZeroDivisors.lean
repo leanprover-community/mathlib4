@@ -14,7 +14,7 @@ public import Mathlib.Algebra.MonoidAlgebra.Opposite
 This file studies the interaction between typeclass assumptions on two Types `R` and `A` and
 whether `R[A]` has non-zero zero-divisors.  For some background on related
 questions, see [Kaplansky's Conjectures](https://en.wikipedia.org/wiki/Kaplansky%27s_conjectures),
-especially the *zero divisor conjecture*.
+especially the _zero divisor conjecture_.
 
 _Conjecture._
 Let `K` be a field, and `G` a torsion-free group. The group ring `K[G]` does not contain
@@ -54,7 +54,7 @@ The conditions on `A` imposed in `NoZeroDivisors.of_left_ordered` are sometimes 
 The conditions on `A` imposed in `NoZeroDivisors.of_right_ordered` are sometimes referred to as
 `right-ordered`.
 
-These conditions are sufficient, but not necessary.  As mentioned above, *Kaplansky's Conjecture*
+These conditions are sufficient, but not necessary.  As mentioned above, _Kaplansky's Conjecture_
 asserts that `A` being torsion-free may be enough.
 -/
 

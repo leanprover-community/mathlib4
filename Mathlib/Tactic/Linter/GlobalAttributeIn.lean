@@ -16,7 +16,7 @@ The syntax `attribute [instance] instName in` can be used to accidentally create
 This is **not** obvious from reading the code, and in fact happened twice during the port,
 hence, we lint against it.
 
-*Example*: before this was discovered, `Mathlib/Topology/Category/TopCat/Basic.lean`
+_Example_: before this was discovered, `Mathlib/Topology/Category/TopCat/Basic.lean`
 contained the following code:
 ```
 attribute [instance] HasForget.instFunLike in
@@ -45,7 +45,7 @@ example {x y : Nat} : x = y := by ext
 ```
 Therefore, we lint against this pattern on all instances.
 
-For *removing* attributes, the `in` works as expected.
+For _removing_ attributes, the `in` works as expected.
 ```lean
 /--
 error: failed to synthesize

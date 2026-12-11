@@ -609,7 +609,7 @@ theorem isNontrivial : v.val.IsNontrivial := by
 variable {v} (K)
 
 /--
-*Weak approximation for infinite places*
+_Weak approximation for infinite places_
 The number field `K` is dense when embedded diagonally in the product
 `(v : InfinitePlace K) → WithAbs v.1`, in which `WithAbs v.1` represents `K` equipped with the
 topology coming from the infinite place `v`.

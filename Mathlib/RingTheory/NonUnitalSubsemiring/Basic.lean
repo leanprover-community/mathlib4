@@ -240,9 +240,11 @@ instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R) :=
   { Subsemigroup.center.commSemigroup,
     NonUnitalSubsemiringClass.toNonUnitalNonAssocSemiring (center R) with }
 
-/-- A point-free means of proving membership in the center, for a non-associative ring.
+/--
+A point-free means of proving membership in the center, for a non-associative ring.
 
-This can be helpful when working with types that have ext lemmas for `R →+ R`. -/
+This can be helpful when working with types that have ext lemmas for `R →+ R`.
+-/
 lemma _root_.Set.mem_center_iff_addMonoidHom (a : R) :
     a ∈ Set.center R ↔
       AddMonoidHom.mulLeft a = .mulRight a ∧
@@ -677,10 +679,12 @@ variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
 
 open NonUnitalSubsemiringClass NonUnitalSubsemiring
 
-/-- Restriction of a non-unital ring homomorphism to its range interpreted as a
+/--
+Restriction of a non-unital ring homomorphism to its range interpreted as a
 non-unital subsemiring.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def srangeRestrict (f : R →ₙ+* S) : R →ₙ+* srange f :=
   codRestrict f (srange f) (mem_srange_self f)
 
