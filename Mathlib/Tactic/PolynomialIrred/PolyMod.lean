@@ -81,8 +81,7 @@ where `f` is reduced modulo `p`. It tests that the two sides agree at `b` and th
       Nat.ofDigits b r + p * Nat.ofDigits b c &&
     decide (g.sum * h.sum + q.sum * f'.sum < b) && decide (r.sum + p * c.sum < b)
 
-/-- The class of the polynomial with coefficients `g` modulo `p` and the polynomial with
-coefficients `f`. -/
+/-- The class of `g` in `𝔽ₚ[X]/(f)`, where `f` and `g` are lists of coefficients. -/
 noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
     AdjoinRoot ((ofCoeffList f).map (Int.castRingHom (ZMod p))) :=
   AdjoinRoot.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
@@ -237,7 +236,7 @@ partial def provePow (g : CoeffListLit) (e : ℕ) :
       let ⟨w, hw⟩ := proveMul b fp fQ hp z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
-/-- Proves that `g - X` is a unit modulo `p` and `f` (`none` when it is not), from its inverse
+/-- Proves that `g - X` is a unit in `𝔽ₚ[X]/(f)` (`none` when it is not), from its inverse
 `u` and the product `u * g = 1 + X * u`. -/
 def proveIsUnitSubX? (g : CoeffListLit) :
     Option Q(IsUnit (polyMod $p $fQ $(g.lit) - polyMod $p $fQ [0, 1])) :=
@@ -249,7 +248,7 @@ def proveIsUnitSubX? (g : CoeffListLit) :
     some q(isUnit_polyMod_sub_X_of_mul_eq $hmul)
   else none
 
-/-- Proves that `g` is `X` modulo `p` and `f` (`none` when it is not), from the product
+/-- Proves that `g` is `X` in `𝔽ₚ[X]/(f)` (`none` when it is not), from the product
 `g * 1 = X`. -/
 def proveEqX? (g : CoeffListLit) :
     Option Q(polyMod $p $fQ $(g.lit) = polyMod $p $fQ [0, 1]) :=

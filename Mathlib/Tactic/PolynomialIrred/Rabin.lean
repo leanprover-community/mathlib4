@@ -20,8 +20,8 @@ import Mathlib.FieldTheory.Finite.Extension
 A primitive `f : ℤ[X]` of degree `n` is irreducible if Rabin's test shows it irreducible modulo a
 prime `p` that does not divide its leading coefficient.
 
-The two conditions of the rabin tests are checked by evaluating `X ^ p ^ n - X` in `(ZMod p)[X]/f`
-and checking coprime to `X ^ p ^ m - X` modulo `p` for every proper divisor `m` of `n`.
+The two conditions of the rabin tests are checked by evaluating `X ^ p ^ n - X` in `𝔽ₚ[X]/(f)` and
+checking coprime to `X ^ p ^ m - X` modulo `p` for every proper divisor `m` of `n`.
 `proveRabin` proves these facts for one `m` after another, each power `X ^ p ^ (m + 1)` from the
 one before it, and `RabinInvariant.irreducible` concludes.
 -/
@@ -45,17 +45,20 @@ theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
     induction l <;> simp_all [coeffGcd, Int.dvd_coe_gcd_iff]
   exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
 
-/-- Modulo `p` and `f`, the power `X ^ p ^ m` is `g` and `X ^ p ^ j - X` is a unit for every
-divisor `j < m` of `n`. -/
+/-- The invariant of the Rabin check loop after `m` rounds. Both conditions are in `𝔽ₚ[X]/(f)` for
+`f` of degree `n`.
+`pow_eq` states that `X ^ p ^ m` is `g`.
+`isUnit` states that `X ^ p ^ j - X` is a unit (that is, coprime to `f`) for every divisor `j < m`
+of `n`. -/
 structure RabinInvariant (p : ℕ) (f : List ℤ) (n m : ℕ) (g : List ℕ) : Prop where
   pow_eq : polyMod p f [0, 1] ^ p ^ m = polyMod p f g
-  isUnit ⦃j : ℕ⦄ (hj : j < m) (hjn : j ∣ n) :
+  isUnit : ∀ j < m, j ∣ n →
     IsUnit (polyMod p f [0, 1] ^ p ^ j - polyMod p f [0, 1])
 
 variable {p n m : ℕ} {f : List ℤ} {g g' : List ℕ}
 
 theorem RabinInvariant.zero : RabinInvariant p f n 0 [0, 1] :=
-  ⟨by rw [pow_zero, pow_one], fun _ hj ↦ absurd hj (Nat.not_lt_zero _)⟩
+  ⟨by rw [pow_zero, pow_one], fun _ hj ↦ by cases hj⟩
 
 theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
     (hg : polyMod p f g ^ p = polyMod p f g')
@@ -63,7 +66,7 @@ theorem RabinInvariant.add_one (hm : RabinInvariant p f n m g)
     RabinInvariant p f n (m + 1) g' := by
   refine ⟨by rw [pow_succ, pow_mul, hm.pow_eq, hg], fun j hj hjn ↦ ?_⟩
   rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
-  · exact hm.isUnit hj hjn
+  · exact hm.isUnit j hj hjn
   · exact hm.pow_eq ▸ hu hjn
 
 theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
@@ -86,7 +89,7 @@ theorem RabinInvariant.irreducible (h : RabinInvariant p f n n g) (hp : p.Prime)
   · rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, ← polyMod_X, h.pow_eq,
       hg, sub_self]
   · obtain ⟨u, hu⟩ :=
-      (h.isUnit ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm).exists_left_inv
+      (h.isUnit m ((Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn) hm).exists_left_inv
     induction u using AdjoinRoot.induction_on with | ih a
     obtain ⟨c, hc⟩ : (ofCoeffList f).map (Int.castRingHom (ZMod p)) ∣ a * (X ^ p ^ m - X) - 1 :=
       AdjoinRoot.mk_eq_zero.mp (by simpa [polyMod_X, sub_eq_zero] using hu)
@@ -107,7 +110,7 @@ namespace Mathlib.Tactic.PolynomialIrred
 structure RabinState (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) where
   /-- The number of rounds done. -/
   m : ℕ
-  /-- The coefficients of `X ^ p ^ m` modulo `p` and `fQ`. -/
+  /-- The coefficients of `X ^ p ^ m` in `𝔽ₚ[X]/(fQ)`. -/
   g : CoeffListLit
   /-- The proof of the invariant. -/
   proof : Q(RabinInvariant $p $fQ $n $m $(g.lit))
