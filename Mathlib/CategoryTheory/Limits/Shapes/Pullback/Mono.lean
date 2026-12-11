@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pullbacks and monomorphisms
 
@@ -21,7 +24,6 @@ the dual statements between pushouts and epimorphisms.
 
 * A pullback cone is a limit iff its composition with a monomorphism is a limit. This is available
   as `IsLimitOfCompMono` and `pullbackIsPullbackOfCompMono` respectively.
-
 * Monomorphisms admit kernel pairs, this is `has_kernel_pair_of_mono`.
 
 The dual notions for pushouts are also available.

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Topology.Algebra.Ring.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The group of units of a complete normed ring
 

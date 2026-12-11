@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Holomorphic functions on complex manifolds
 
 Thanks to the rigidity of complex-differentiability compared to real-differentiability, there are
@@ -28,6 +31,7 @@ now, this file contains just two (closely related) such results:
 
 There is a whole theory to develop here.  Maybe a next step would be to develop a theory of
 holomorphic vector/line bundles, including:
+
 * the finite-dimensionality of the space of sections of a holomorphic vector bundle
 * Siegel's theorem: for any `n + 1` formal ratios `g 0 / h 0`, `g 1 / h 1`, .... `g n / h n` of
   sections of a fixed line bundle `L` over a complex `n`-manifold, there exists a polynomial
