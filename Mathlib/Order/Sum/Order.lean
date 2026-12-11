@@ -784,12 +784,12 @@ protected def insertAbove (ha : ∀ b ∈ s, b < a) : (insert a s :) ≃o s ⊕�
 
 @[simp]
 theorem insertAbove_symm_apply_inl (ha : ∀ b ∈ s, b < a) (b : s) :
-    (Set.insertAbove ha).symm (Sum.inl b) = ⟨b, .inr b.property⟩ :=
+    (Set.insertAbove ha).symm (toLex (Sum.inl b)) = ⟨b, .inr b.property⟩ :=
   rfl
 
 @[simp]
 theorem insertAbove_symm_apply_inr (ha : ∀ b ∈ s, b < a) (b : PUnit.{u + 1}) :
-    (Set.insertAbove ha).symm (Sum.inr b) = ⟨a, Or.inl rfl⟩ :=
+    (Set.insertAbove ha).symm (toLex (Sum.inr b)) = ⟨a, Or.inl rfl⟩ :=
   rfl
 
 @[simp]
