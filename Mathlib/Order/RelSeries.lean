@@ -16,6 +16,9 @@ public import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Series of a relation
 

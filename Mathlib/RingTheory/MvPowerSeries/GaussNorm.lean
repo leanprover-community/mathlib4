@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gauss norm for multivariate power series
 

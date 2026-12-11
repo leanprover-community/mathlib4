@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Hölder's inequality for `lp` spaces
 
 This file proves Hölder's inequality for `lp` spaces. We follow the established pattern for

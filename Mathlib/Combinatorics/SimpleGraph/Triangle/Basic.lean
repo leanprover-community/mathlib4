@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Positivity
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Choose.Bounds
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangles in graphs
 

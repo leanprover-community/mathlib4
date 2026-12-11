@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Clifford algebras of a direct sum of two vector spaces
 

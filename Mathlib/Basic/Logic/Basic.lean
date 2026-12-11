@@ -10,6 +10,9 @@ public meta import Mathlib.Tactic.Attr.Register
 public import Batteries.Logic
 public import Batteries.Util.LibraryNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic logic properties
 

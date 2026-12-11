@@ -10,6 +10,9 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 
 import Mathlib.Data.Finsupp.Weight
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Division of `MvPolynomial` by monomials
 

@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.Prime.Defs
 
 import Mathlib.Data.Nat.GCD.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas related to `Nat.Prime` and `lcm`
 

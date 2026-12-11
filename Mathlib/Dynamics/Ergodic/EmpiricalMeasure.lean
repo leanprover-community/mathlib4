@@ -16,6 +16,9 @@ import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Empirical measures and the Krylov–Bogolyubov theorem
 

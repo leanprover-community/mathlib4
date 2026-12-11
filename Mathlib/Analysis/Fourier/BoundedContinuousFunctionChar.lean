@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of BoundedContinuousFunction.char
 

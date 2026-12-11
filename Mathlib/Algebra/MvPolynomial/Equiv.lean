@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Fin
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalences between polynomial rings
 

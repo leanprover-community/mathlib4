@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitization norms
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Hom.Instances
 public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Tactic.FastInstance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Star instances on `ZeroHom`
 -/

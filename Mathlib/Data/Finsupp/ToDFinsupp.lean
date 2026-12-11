@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Data.Finsupp.SMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conversion between `Finsupp` and homogeneous `DFinsupp`
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Chain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bases for root pairings / systems
 

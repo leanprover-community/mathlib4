@@ -14,6 +14,9 @@ public import Mathlib.Tactic.Lift
 
 import Mathlib.Data.Option.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `WithBot`, `WithTop`
 

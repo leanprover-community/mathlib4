@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.Integral.Regular
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prokhorov theorem
 

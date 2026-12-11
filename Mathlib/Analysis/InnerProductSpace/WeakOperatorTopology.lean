@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.TransferInstance
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The weak operator topology in Hilbert spaces
 

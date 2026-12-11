@@ -10,6 +10,9 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Data.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preorders as categories
 

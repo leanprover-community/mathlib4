@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.LocalRing.Basic
 
 import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intermediate fields
 
