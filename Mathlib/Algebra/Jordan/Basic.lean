@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -52,28 +51,28 @@ and substitution instead.
 ## Motivation
 
 Every Jordan algebra `A` has a triple product defined, for `a` `b` and `c` in `A` by
-$$
-{a\,b\,c} = (a * b) * c - (a * c) * b + a * (b * c).
-$$
+$$`{a\,b\,c} = (a * b) * c - (a * c) * b + a * (b * c).`
 Via this triple product Jordan algebras are related to a number of other mathematical structures:
 Jordan triples, partial Jordan triples, Jordan pairs and quadratic Jordan algebras. In addition to
-their considerable algebraic interest ([mccrimmon2004]) these structures have been shown to have
-deep connections to mathematical physics, functional analysis and differential geometry. For more
-information about these connections the interested reader is referred to [alfsenshultz2003],
-[chu2012], [friedmanscarr2005], [iordanescu2003] and [upmeier1987].
+their considerable algebraic interest ({cite "mccrimmon2004"}[mccrimmon2004]) these structures have
+been shown to have deep connections to mathematical physics, functional analysis and differential
+geometry. For more information about these connections the interested reader is referred to
+{cite "alfsenshultz2003"}[alfsenshultz2003], {cite "chu2012"}[chu2012],
+{cite "friedmanscarr2005"}[friedmanscarr2005], {cite "iordanescu2003"}[iordanescu2003] and
+{cite "upmeier1987"}[upmeier1987].
 
 There are also exceptional Jordan algebras which can be shown not to be the symmetrization of any
 associative algebra. The 3x3 matrices of octonions is the canonical example.
 
 Non-commutative Jordan algebras have connections to the Vidav-Palmer theorem
-[cabreragarciarodriguezpalacios2014].
+{cite "cabreragarciarodriguezpalacios2014"}[cabreragarciarodriguezpalacios2014].
 
 ## References
 
-* [Cabrera García and Rodríguez Palacios, Non-associative normed algebras.
-  Volume 1][cabreragarciarodriguezpalacios2014]
-* [Hanche-Olsen and Størmer, Jordan Operator Algebras][hancheolsenstormer1984]
-* [McCrimmon, A taste of Jordan algebras][mccrimmon2004]
+* {cite "cabreragarciarodriguezpalacios2014"}[Cabrera García and Rodríguez Palacios, Non-associative
+  normed algebras. Volume 1]
+* {cite "hancheolsenstormer1984"}[Hanche-Olsen and Størmer, Jordan Operator Algebras]
+* {cite "mccrimmon2004"}[McCrimmon, A taste of Jordan algebras]
 -/
 
 public section

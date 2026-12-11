@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 
 import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic maps
 
@@ -22,9 +25,10 @@ that:
   `QuadraticMap.polar_smul_left`, `QuadraticMap.polar_smul_right`:
   the map `QuadraticMap.polar Q := fun x y ↦ Q (x + y) - Q x - Q y` is bilinear.
 
-This notion generalizes to commutative semirings using the approach in [izhakian2016][] which
-requires that there be a (possibly non-unique) companion bilinear map `B` such that
-`∀ x y, Q (x + y) = Q x + Q y + B x y`. Over a ring, this `B` is precisely `QuadraticMap.polar Q`.
+This notion generalizes to commutative semirings using the approach in
+{cite "izhakian2016"}[izhakian2016] which requires that there be a (possibly non-unique) companion
+bilinear map `B` such that `∀ x y, Q (x + y) = Q x + Q y + B x y`. Over a ring, this `B` is
+precisely `QuadraticMap.polar Q`.
 
 To build a `QuadraticMap` from the `polar` axioms, use `QuadraticMap.ofPolar`.
 
@@ -59,16 +63,16 @@ The variable `S` is used when `R` itself has a `•` action.
 
 While the definition and many results make sense if we drop commutativity assumptions,
 the correct definition of a quadratic maps in the noncommutative setting would require
-substantial refactors from the current version, such that $Q(rm) = rQ(m)r^*$ for some
-suitable conjugation $r^*$.
+substantial refactors from the current version, such that $`Q(rm) = rQ(m)r^*` for some
+suitable conjugation $`r^*`.
 
 The [Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Quadratic.20Maps/near/395529867)
 has some further discussion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Quadratic_form
-* https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms
+* {url}`https://en.wikipedia.org/wiki/Quadratic_form`
+* {url}`https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms`
 
 ## Tags
 
@@ -92,7 +96,7 @@ namespace QuadraticMap
 
 /-- Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
 
-Source of this name: https://en.wikipedia.org/wiki/Quadratic_form#Generalization
+Source of this name: {url}`https://en.wikipedia.org/wiki/Quadratic_form#Generalization`
 -/
 def polar (f : M → N) (x y : M) :=
   f (x + y) - f x - f y

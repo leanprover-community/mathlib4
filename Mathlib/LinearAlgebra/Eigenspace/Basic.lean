@@ -13,12 +13,15 @@ import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Tactic.Peel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Eigenvectors and eigenvalues
 
 This file defines eigenspaces, eigenvalues, and eigenvectors, as well as their generalized
-counterparts. We follow Axler's approach [axler2024] because it allows us to derive many properties
-without choosing a basis and without using matrices.
+counterparts. We follow Axler's approach {cite "axler2024"}[axler2024] because it allows us to
+derive many properties without choosing a basis and without using matrices.
 
 An eigenspace of a linear map `f` for a scalar `μ` is the kernel of the map `(f - μ • id)`. The
 nonzero elements of an eigenspace are eigenvectors `x`. They have the property `f x = μ • x`. If
@@ -42,8 +45,8 @@ The existence of eigenvalues over an algebraically closed field
 
 ## References
 
-* [Sheldon Axler, _Linear Algebra Done Right_][axler2024]
-* https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors
+* {cite "axler2024"}[Sheldon Axler, _Linear Algebra Done Right_]
+* {url}`https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors`
 
 ## Tags
 
@@ -65,8 +68,8 @@ variable {K R : Type v} {V M : Type w} [CommRing R] [AddCommGroup M] [Module R M
 
 /-- The submodule `genEigenspace f μ k` for a linear map `f`, a scalar `μ`,
 and a number `k : ℕ∞` is the kernel of `(f - μ • id) ^ k` if `k` is a natural number,
-or the union of all these kernels if `k = ∞`. (`k = ∞` corresponds to Def 8.19 of [axler2024].)
-A generalized eigenspace for some exponent `k` is contained in
+or the union of all these kernels if `k = ∞`. (`k = ∞` corresponds to Def 8.19 of
+{cite "axler2024"}[axler2024].) A generalized eigenspace for some exponent `k` is contained in
 the generalized eigenspace for exponents larger than `k`. -/
 def genEigenspace (f : End R M) (μ : R) : ℕ∞ →o Submodule R M where
   toFun k := ⨆ l : ℕ, ⨆ _ : l ≤ k, LinearMap.ker ((f - μ • 1) ^ l)
@@ -365,7 +368,7 @@ lemma maxUnifEigenspaceIndex_le_finrank [FiniteDimensional K V] (f : End K V) (�
     apply ker_pow_le_ker_pow_finrank
 
 /-- Every generalized eigenvector is a generalized eigenvector for exponent `finrank K V`.
-(Lemma 8.20 of [axler2024]) -/
+(Lemma 8.20 of {cite "axler2024"}[axler2024]) -/
 lemma genEigenspace_le_genEigenspace_finrank [FiniteDimensional K V] (f : End K V)
     (μ : K) (k : ℕ∞) : f.genEigenspace μ k ≤ f.genEigenspace μ (finrank K V) := by
   calc f.genEigenspace μ k
@@ -419,7 +422,7 @@ lemma isNilpotent_restrict_genEigenspace_top [IsNoetherian R M] (f : End R M) (�
   rw [genEigenspace_top_eq_maxUnifEigenspaceIndex]
 
 /-- The submodule `eigenspace f μ` for a linear map `f` and a scalar `μ` consists of all vectors `x`
-such that `f x = μ • x`. (Def 5.52 of [axler2024]). -/
+such that `f x = μ • x`. (Def 5.52 of {cite "axler2024"}[axler2024]). -/
 abbrev eigenspace (f : End R M) (μ : R) : Submodule R M :=
   f.genEigenspace μ 1
 
@@ -431,7 +434,8 @@ lemma eigenspace_def {f : End R M} {μ : R} :
 theorem eigenspace_zero (f : End R M) : f.eigenspace 0 = LinearMap.ker f := by
   simp only [eigenspace, ← Nat.cast_one (R := ℕ∞), genEigenspace_zero_nat, pow_one]
 
-/-- A nonzero element of an eigenspace is an eigenvector. (Def 5.8 of [axler2024]) -/
+/-- A nonzero element of an eigenspace is an eigenvector. (Def 5.8 of
+{cite "axler2024"}[axler2024]) -/
 abbrev HasEigenvector (f : End R M) (μ : R) (x : M) : Prop :=
   HasUnifEigenvector f μ 1 x
 
@@ -439,7 +443,7 @@ lemma hasEigenvector_iff {f : End R M} {μ : R} {x : M} :
     f.HasEigenvector μ x ↔ x ∈ f.eigenspace μ ∧ x ≠ 0 := Iff.rfl
 
 /-- A scalar `μ` is an eigenvalue for a linear map `f` if there are nonzero vectors `x`
-such that `f x = μ • x`. (Def 5.5 of [axler2024]). -/
+such that `f x = μ • x`. (Def 5.5 of {cite "axler2024"}[axler2024]). -/
 abbrev HasEigenvalue (f : End R M) (a : R) : Prop :=
   HasUnifEigenvalue f a 1
 
@@ -533,7 +537,7 @@ theorem eigenspace_div (f : End K V) (a b : K) (hb : b ≠ 0) :
   genEigenspace_div f a b hb
 
 /-- A nonzero element of a generalized eigenspace is a generalized eigenvector.
-(Def 8.8 of [axler2024]) -/
+(Def 8.8 of {cite "axler2024"}[axler2024]) -/
 abbrev HasGenEigenvector (f : End R M) (μ : R) (k : ℕ) (x : M) : Prop :=
   HasUnifEigenvector f μ k x
 
@@ -748,7 +752,7 @@ theorem eigenvectors_linearIndependent' {ι : Type*} [IsDomain R] [IsTorsionFree
     (fun i ↦ h_eigenvec i |>.left) (fun i ↦ h_eigenvec i |>.right)
 
 /-- Eigenvectors corresponding to distinct eigenvalues of a linear operator are linearly
-independent. (Lemma 5.11 of [axler2024])
+independent. (Lemma 5.11 of {cite "axler2024"}[axler2024])
 
 We use the eigenvalues as indexing set to ensure that there is only one eigenvector for each
 eigenvalue in the image of `xs`.

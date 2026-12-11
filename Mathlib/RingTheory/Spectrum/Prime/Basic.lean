@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prime spectrum of a commutative (semi)ring
 
@@ -32,14 +35,14 @@ whereas we denote subsets of prime spectra with `t`, `t'`, etc...
 
 ## Inspiration/contributors
 
-The contents of this file draw inspiration from <https://github.com/ramonfmir/lean-scheme>
+The contents of this file draw inspiration from {url}`https://github.com/ramonfmir/lean-scheme`
 which has contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau,
 and Chris Hughes (on an earlier repository).
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 -/
 
 @[expose] public section
@@ -436,7 +439,7 @@ variable (R : Type u) [CommRing R] [IsNoetherianRing R]
 variable {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A]
 
 /-- In a Noetherian ring, every ideal contains a product of prime ideals
-([samuel1967, § 3.3, Lemma 3]). -/
+(\[samuel1967, § 3.3, Lemma 3\]). -/
 theorem exists_primeSpectrum_prod_le (I : Ideal R) :
     ∃ Z : Multiset (PrimeSpectrum R), Multiset.prod (Z.map asIdeal) ≤ I := by
   induction I using IsNoetherian.induction with | hgt M hgt =>
@@ -466,7 +469,7 @@ theorem exists_primeSpectrum_prod_le (I : Ideal R) :
 
 /-- In a Noetherian integral domain which is not a field, every non-zero ideal contains a non-zero
   product of prime ideals; in a field, the whole ring is a non-zero ideal containing only 0 as
-  product or prime ideals ([samuel1967, § 3.3, Lemma 3]) -/
+  product or prime ideals (\[samuel1967, § 3.3, Lemma 3\]) -/
 theorem exists_primeSpectrum_prod_le_and_ne_bot_of_domain (h_fA : ¬IsField A) {I : Ideal A}
     (h_nzI : I ≠ ⊥) :
     ∃ Z : Multiset (PrimeSpectrum A),

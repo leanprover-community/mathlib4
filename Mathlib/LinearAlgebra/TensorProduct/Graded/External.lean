@@ -10,13 +10,16 @@ public import Mathlib.Data.ZMod.IntUnitsPower
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Graded tensor products over graded algebras
 
-The graded tensor product $A \hat\otimes_R B$ is imbued with a multiplication defined on homogeneous
-tensors by:
+The graded tensor product $`A \hat\otimes_R B` is imbued with a multiplication defined on
+homogeneous tensors by:
 
-$$(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')$$
+$$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
 where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
@@ -34,13 +37,13 @@ The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, 
 ## Implementation notes
 
 Rather than implementing the multiplication directly as above, we first implement the canonical
-non-trivial braiding sending $a \otimes b$ to $(-1)^{\deg a' \deg b} (b \otimes a)$, as the
+non-trivial braiding sending $`a \otimes b` to $`(-1)^{\deg a' \deg b} (b \otimes a)`, as the
 multiplication follows trivially from this after some point-free nonsense.
 
 ## References
 
 * https://math.stackexchange.com/q/202718/1896
-* [_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* {cite "bourbaki1989"}[_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)]
 -/
 
 @[expose] public section
@@ -99,7 +102,7 @@ theorem gradedCommAux_comp_gradedCommAux :
 
 /-- The braiding operation for tensor products of externally `ι`-graded algebras.
 
-This sends $a ⊗ b$ to $(-1)^{\deg a' \deg b} (b ⊗ a)$. -/
+This sends $`a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
 def gradedComm :
     (⨁ i, 𝒜 i) ⊗[R] (⨁ i, ℬ i) ≃ₗ[R] (⨁ i, ℬ i) ⊗[R] (⨁ i, 𝒜 i) := by
   refine TensorProduct.directSum R R 𝒜 ℬ ≪≫ₗ ?_ ≪≫ₗ (TensorProduct.directSum R R ℬ 𝒜).symm

@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangularizable linear endomorphisms
 
@@ -25,8 +28,8 @@ This file contains basic results relevant to the triangularizability of linear e
 
 ## References
 
-* [Sheldon Axler, _Linear Algebra Done Right_][axler2024]
-* https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors
+* {cite "axler2024"}[Sheldon Axler, _Linear Algebra Done Right_]
+* {url}`https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors`
 
 ## TODO
 

@@ -12,6 +12,9 @@ public import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chains of roots and weights
 
@@ -205,9 +208,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 `I = corootSpace α` of `H` (informally, `I = ⁅H(α), H(-α)⁆`), we may find an
 integral linear combination between `α` and any weight `χ` of a representation.
 
-This is Proposition 4.4 from [carter2005] and is a key step in the proof that the roots of a
-semisimple Lie algebra form a root system. It shows that the restriction of `α` to `I` vanishes iff
-the restriction of every root to `I` vanishes (which cannot happen in a semisimple Lie algebra). -/
+This is Proposition 4.4 from {cite "carter2005"}[carter2005] and is a key step in the proof that the
+roots of a semisimple Lie algebra form a root system. It shows that the restriction of `α` to `I`
+vanishes iff the restriction of every root to `I` vanishes (which cannot happen in a semisimple Lie
+algebra). -/
 lemma exists_forall_mem_corootSpace_smul_add_eq_zero
     [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] [Module.IsTorsionFree R M] [IsNoetherian R M]
     (hα : α ≠ 0) (hχ : genWeightSpace M χ ≠ ⊥) :
@@ -233,7 +237,7 @@ lemma exists_forall_mem_corootSpace_smul_add_eq_zero
     ← LieSubmodule.toEnd_restrict_eq_toEnd]
   -- The lines below illustrate the cost of treating `LieSubmodule` as both a
   -- `Submodule` and a `LieSubmodule` simultaneously.
-  #adaptation_note /-- 2025-06-18 (https://github.com/leanprover/lean4/issues/8804).
+  #adaptation_note /-- 2025-06-18 ({url}`https://github.com/leanprover/lean4/issues/8804`).
     The `erw` causes a kernel timeout if there is no `subst`. -/
   subst a b N
   erw [LinearMap.trace_eq_sum_trace_restrict_of_eq_biSup _ h₁ h₂ (genWeightSpaceChain M α χ p q) h₃]

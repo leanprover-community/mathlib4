@@ -12,13 +12,16 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves taking values in a category
 
 If C is a category with a Grothendieck topology, we define the notion of a sheaf taking values in
 an arbitrary category `A`. We follow the definition in https://stacks.math.columbia.edu/tag/00VR,
 noting that the presheaf of sets "defined above" can be seen in the comments between tags 00VQ and
-00VR on the page <https://stacks.math.columbia.edu/tag/00VL>. The advantage of this definition is
+00VR on the page {url}`https://stacks.math.columbia.edu/tag/00VL`. The advantage of this definition is
 that we need no assumptions whatsoever on `A` other than the assumption that the morphisms in `C`
 and `A` live in the same universe.
 
@@ -581,14 +584,14 @@ section
 variable [HasProducts.{max u₁ v₁} A]
 variable [HasProducts.{max u₁ v₁} A']
 
-/-- The middle object of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The middle object of the fork diagram given in Equation (3) of {cite "MM92"}[MM92], as well as
+the fork diagram of the Stacks entry. -/
 @[stacks 00VM "The middle object of the fork diagram there."]
 def firstObj : A :=
   ∏ᶜ fun f : Σ V, { f : V ⟶ U // R f } => P.obj (op f.1)
 
-/-- The left morphism of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The left morphism of the fork diagram given in Equation (3) of {cite "MM92"}[MM92], as well as
+the fork diagram of the Stacks entry. -/
 @[stacks 00VM "The left morphism the fork diagram there."]
 def forkMap : P.obj (op U) ⟶ firstObj R P :=
   Pi.lift fun f => P.map f.2.val.op

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.ShrinkYoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of elements
 
@@ -26,9 +29,9 @@ so this is mostly just a more convenient API. We prove the equivalence in
 
 ## References
 
-* [Emily Riehl, _Category Theory in Context_, Section 2.4][riehl2017]
-* <https://en.wikipedia.org/wiki/Category_of_elements>
-* <https://ncatlab.org/nlab/show/category+of+elements>
+* {cite "riehl2017"}[Emily Riehl, _Category Theory in Context_, Section 2.4]
+* {url}`https://en.wikipedia.org/wiki/Category_of_elements`
+* {url}`https://ncatlab.org/nlab/show/category+of+elements`
 
 ## Tags
 

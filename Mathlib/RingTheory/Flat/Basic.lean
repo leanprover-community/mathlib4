@@ -16,12 +16,15 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.RingTheory.Nilpotent.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flat modules
 
 A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
-(cf. [Katsov2004], [KatsovNam2011]).
+(cf. {cite "Katsov2004"}[Katsov2004], {cite "KatsovNam2011"}[KatsovNam2011]).
 To show a module is mono-flat, it suffices to check inclusions of finitely generated
 submodules `N` into finitely generated modules `P`, and `P` can be further assumed to lie in
 the same universe as `R`.
@@ -29,7 +32,7 @@ the same universe as `R`.
 `M` is flat if `· ⊗ M` preserves finite limits (equivalently, pullbacks, or equalizers).
 If `R` is a ring, an `R`-module `M` is flat if and only if it is mono-flat, and to show
 a module is flat, it suffices to check inclusions of finitely generated ideals into `R`.
-See <https://stacks.math.columbia.edu/tag/00HD>.
+See {url}`https://stacks.math.columbia.edu/tag/00HD`.
 
 Currently, `Module.Flat` is defined to be equivalent to mono-flatness over a semiring.
 It is left as a TODO item to introduce the genuine flatness over semirings and rename

@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local cohomology.
 
@@ -26,13 +29,13 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 
 ## References
 
-* [M. Hochster, _Local cohomology_][hochsterunpublished]
-  <https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf>
-* [R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_][hartshorne61]
-* [M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction with geometric
-  applications_][brodmannsharp13]
-* [S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh, U. Walther,
-  _Twenty-four hours of local cohomology_][iyengaretal07]
+* {cite "hochsterunpublished"}[M. Hochster, _Local cohomology_]
+  {url}`https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf`
+* {cite "hartshorne61"}[R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_]
+* {cite "brodmannsharp13"}[M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction
+  with geometric applications_]
+* {cite "iyengaretal07"}[S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh,
+  U. Walther, _Twenty-four hours of local cohomology_]
 
 ## Tags
 

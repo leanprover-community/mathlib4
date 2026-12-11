@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.FrobeniusFractionField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # F-isocrystals over a perfect field
 
@@ -23,7 +26,7 @@ Any one-dimensional isocrystal is isomorphic to `φ(p^m • x) : K(p,k) → K(p,
 
 This file proves this one-dimensional case of the classification theorem.
 The construction is described in Dupuis, Lewis, and Macbeth,
-[Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022].
+{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
 
 ## Main declarations
 
@@ -46,9 +49,9 @@ This file introduces notation in the scope `Isocrystal`.
 
 ## References
 
-* [Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022]
-* [Theory of commutative formal groups over fields of finite characteristic][manin1963]
-* <https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf>
+* {cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps]
+* {cite "manin1963"}[Theory of commutative formal groups over fields of finite characteristic]
+* {url}`https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf`
 -/
 
 @[expose] public section

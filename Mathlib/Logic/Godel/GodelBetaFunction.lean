@@ -14,6 +14,9 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Fin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gödel's Beta Function Lemma
 
@@ -37,8 +40,8 @@ and other key results from the repository https://github.com/iehality/lean4-logi
 
 ## References
 
-* [R. Kaye, _Models of Peano arithmetic_][kaye1991]
-* <https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function>
+* {cite "kaye1991"}[R. Kaye, _Models of Peano arithmetic_]
+* {url}`https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function`
 
 ## Tags
 

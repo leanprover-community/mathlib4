@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.LinearMap.Index
 public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fredholm operators between topological vector spaces
 
@@ -26,7 +29,7 @@ the following four equivalent conditions:
 4. `T` admits a `FredholmPackage`: there are topological decompositions `E = E₁ ⊕ E₀`,
   `F = F₁ ⊕ F₀`, where `E₀` and `F₀` are finite dimensional, and an isomorphism `Φ : E₁ ≃L[𝕜] F₁`
   such that `T` is zero on `E₀` and coincides with `Φ` on `E₁`; in other words, in these
-  decompositions, `T` is given by the matrix $\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}$.
+  decompositions, `T` is given by the matrix $`\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}`.
 
 ## Main definitions
 
@@ -69,8 +72,8 @@ in order to conveniently use the full strength of Fredholmness.
 
 ## Implementation notes
 
-We largely follow [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023],
-in particular for the proof of equivalence of the four conditions above.
+We largely follow {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n°
+2], in particular for the proof of equivalence of the four conditions above.
 Here are some notable changes:
 
 * Bourbaki restricts itself to locally convex spaces over `ℝ` or `ℂ`. Yet, under close inspection,
@@ -87,7 +90,7 @@ Here are some notable changes:
 
 ## References
 
-* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2]
 -/
 
 @[expose] public noncomputable section
@@ -169,7 +172,7 @@ a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` b
 (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
 `decCodom.X₁.subtypeL ∘L equiv ∘L decDom.proj`. In other words, in these
 "essential ⊕ inessential" decompositions, the matrix of `u` is
-$\begin{pmatrix} \texttt{equiv} & 0 \cr 0 & 0 \end{pmatrix}$.
+$`\begin{pmatrix} \texttt{equiv} & 0 \cr 0 & 0 \end{pmatrix}`.
 
 We will show in `isFredholm_tfae` that an operator is Fredholm if and only if it admits
 a Fredholm package. In practice, the condition that `u` is Fredholm (`IsFredholm`) is always easier
