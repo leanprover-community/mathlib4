@@ -16,15 +16,15 @@ import Mathlib.Logic.Equiv.Set
 In this file we prove basic lemmas about preimages and images of the intervals
 under the following operations:
 
-- `Fin.val`,
-- `Fin.castLE` (preimages only),
-- `Fin.castAdd`,
-- `Fin.cast`,
-- `Fin.castSucc`,
-- `Fin.natAdd`,
-- `Fin.addNat`,
-- `Fin.succ`,
-- `Fin.rev`.
+* `Fin.val`,
+* `Fin.castLE` (preimages only),
+* `Fin.castAdd`,
+* `Fin.cast`,
+* `Fin.castSucc`,
+* `Fin.natAdd`,
+* `Fin.addNat`,
+* `Fin.succ`,
+* `Fin.rev`.
 -/
 
 public section

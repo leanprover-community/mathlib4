@@ -78,7 +78,8 @@ example [Reflective i] {B : D} : IsIso ((reflectorAdjunction i).unit.app (i.obj 
 
 variable {i}
 
-/-- If `A` is essentially in the image of a reflective functor `i`, then `η_A` is an isomorphism.
+/--
+If `A` is essentially in the image of a reflective functor `i`, then `η_A` is an isomorphism.
 This gives that the "witness" for `A` being in the essential image can instead be given as the
 reflection of `A`, with the isomorphism as `η_A`.
 
@@ -119,7 +120,8 @@ theorem unitCompPartialBijectiveAux_symm_apply [Reflective i] {A : C} {B : D}
     (unitCompPartialBijectiveAux _ _).symm f = (reflectorAdjunction i).unit.app A ≫ f := by
   simp [unitCompPartialBijectiveAux, Adjunction.homEquiv_unit]
 
-/-- If `i` has a reflector `L`, then the function `(i.obj (L.obj A) ⟶ B) → (A ⟶ B)` given by
+/--
+If `i` has a reflector `L`, then the function `(i.obj (L.obj A) ⟶ B) → (A ⟶ B)` given by
 precomposing with `η.app A` is a bijection provided `B` is in the essential image of `i`.
 That is, the function `fun (f : i.obj (L.obj A) ⟶ B) ↦ η.app A ≫ f` is bijective,
 as long as `B` is in the essential image of `i`.
@@ -173,7 +175,7 @@ def equivEssImageOfReflective [Reflective i] : D ≌ i.EssImageSubcategory where
     NatIso.ofComponents (fun X ↦ (asIso ((reflectorAdjunction i).unit.app X.obj)).symm)
 
 /--
-A functor is *coreflective*, or *a coreflective inclusion*, if it is fully faithful and left
+A functor is _coreflective_, or _a coreflective inclusion_, if it is fully faithful and left
 adjoint.
 -/
 class Coreflective (L : C ⥤ D) extends L.Full, L.Faithful where

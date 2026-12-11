@@ -25,9 +25,9 @@ classes and allows to transfer order instances.
 
 ### Transferring orders
 
-- `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
+* `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
   using a function `f : α → β`.
-- `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
+* `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
   partial (resp., linear) order on `α` using an injective function `f`.
 
 ### Extra class
@@ -49,7 +49,7 @@ provide many aliases to dot notation-less lemmas. For example, `le_trans` is ali
 
 ## TODO
 
-- expand module docs
+* expand module docs
 
 ## Tags
 
@@ -754,7 +754,8 @@ theorem compare_of_injective_eq_compareOfLessAndEq (a b : α) [LinearOrder β]
     contradiction
   · grind
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version takes `[Max α]` and `[Min α]` as arguments, then uses
 them for `max` and `min` fields. See `LinearOrder.lift'` for a version that autogenerates `min` and
 `max` fields, and `LinearOrder.liftWithOrd` for one that does not auto-generate `compare`

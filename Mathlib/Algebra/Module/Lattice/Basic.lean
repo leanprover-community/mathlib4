@@ -25,15 +25,15 @@ We do not require a lattice to be full. See `Submodule.IsFullLattice` for full l
 
 ## Main definitions
 
-- `Submodule.IsLattice`: an `R`-submodule `M` of `V` that is finitely generated
+* `Submodule.IsLattice`: an `R`-submodule `M` of `V` that is finitely generated
   and such that every `R`-linearly independent subset of `M` is `A`-linearly independent.
 
 ## Main statements
 
-- `Submodule.IsLattice.of_fg`: over the fraction field `A = K` of a domain `R` the second axiom
+* `Submodule.IsLattice.of_fg`: over the fraction field `A = K` of a domain `R` the second axiom
   is automatic, so there lattices are exactly the finitely generated submodules.
-- `Submodule.IsLattice.free`: over a PID, every lattice is `R`-free.
-- `Submodule.IsLattice.inf_left`, `Submodule.IsLattice.inf_right`: over a
+* `Submodule.IsLattice.free`: over a PID, every lattice is `R`-free.
+* `Submodule.IsLattice.inf_left`, `Submodule.IsLattice.inf_right`: over a
   Noetherian ring, the intersection of a lattice with a submodule is a lattice.
 
 ## TODO

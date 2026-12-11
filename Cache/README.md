@@ -2,8 +2,6 @@
 
 This directory contains the implementation of Mathlib's build cache system (`lake exe cache`), which downloads pre-built `.olean` files to avoid recompiling the entire library.
 
-The tool also transfers Lake's own cache (`lake cache`) with the option `--lake-cache`. Projects that require mathlib should use it for master commits; see [Lake's cache](#lakes-cache).
-
 > **Trust model & security**: see [`SECURITY.md`](./SECURITY.md) for the
 > trust model behind the multi-container split.
 
@@ -134,6 +132,8 @@ An empty value means unset. The upload variables are internal to mathlib CI;
 see [`CI.md`](./CI.md).
 
 ## Lake's cache
+
+Support for Lake's native cache for `mathlib4` and its dependencies is still considered experimental and opt-in (via the `--lake-cache` flag). It will eventually become the default mode for `lake exe cache`.
 
 `lake exe cache get --lake-cache` downloads the outputs of mathlib and of every package in its manifest into Lake's cache. `lake build` then takes these outputs from Lake's cache and compiles only the modules of your project:
 
