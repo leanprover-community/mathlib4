@@ -613,8 +613,8 @@ then it's easy to see that `i` and `f` restrict to `N' →ₗ[A] M'`,
 and the restricted version of `f` is surjective, hence by Noetherian case,
 it is also injective, in particular, if `f n = 0`, then `n = 0`.
 
-See also Orzech's original paper: _Onto endomorphisms are isomorphisms_
-{cite "orzech1971"}[orzech1971].
+See also Orzech's original paper:
+{cite "orzech1971"}[_Onto endomorphisms are isomorphisms_].
 
 This implies that nontrivial commutative rings satisfy the strong rank condition:
 see `strongRankCondition_of_orzechProperty` in `Mathlib.LinearAlgebra.InvariantBasisNumber`.

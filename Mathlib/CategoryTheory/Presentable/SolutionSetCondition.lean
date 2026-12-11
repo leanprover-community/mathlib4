@@ -33,7 +33,8 @@ namespace CategoryTheory
 variable {C D : Type*} [Category* C] [Category* D]
 
 /-- An accessible functor between accessible categories satisfies the solution set condition.
-This is corollary 2.45 in {cite "Adamek_Rosicky_1994"}[Adamek\_Rosicky\_1994]. -/
+This is corollary 2.45 in {cite "Adamek_Rosicky_1994"}[Adámek and Rosický,
+_Locally Presentable and Accessible Categories_]. -/
 lemma SolutionSetCondition.of_isCardinalAccessible
     [IsAccessibleCategory.{w} C] [IsAccessibleCategory.{w} D]
     (F : C ⥤ D) [Functor.IsAccessible.{w} F] :

@@ -29,8 +29,8 @@ apply Day's reflection theorem to prove that `C` is also closed monoidal.
 ## References
 
 * We follow the proof on nLab, see https://ncatlab.org/nlab/show/Day%27s+reflection+theorem.
-* The original paper is {cite "day1972"}[day1972] _A reflection theorem for closed categories_, by
-  Day, 1972.
+* The original paper is {cite "day1972"}[Day, _A reflection theorem for closed categories_],
+  1972.
 -/
 
 @[expose] public section

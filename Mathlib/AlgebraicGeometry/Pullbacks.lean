@@ -16,7 +16,7 @@ set_option doc.verso.suggestions false
 # Fibred products of schemes
 
 In this file we construct the fibred product of schemes via gluing.
-We roughly follow {cite "har77"}[har77] Theorem 3.3.
+We roughly follow {cite "har77"}[Hartshorne, _Algebraic Geometry_], Theorem 3.3.
 
 In particular, the main construction is to show that for an open cover `{ Uᵢ }` of `X`, if there
 exist fibred products `Uᵢ ×[Z] Y` for each `i`, then there exists a fibred product `X ×[Z] Y`.

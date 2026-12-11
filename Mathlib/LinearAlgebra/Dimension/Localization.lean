@@ -278,7 +278,7 @@ section Ring
 variable {R} [Ring R] [IsDomain R]
 
 /-- A domain that is not (left) Ore is of infinite rank.
-See {cite "cohn_1995"}[cohn\_1995] Proposition 1.3.6 -/
+See {cite "cohn_1995"}[Cohn, _Skew Fields_], Proposition 1.3.6 -/
 lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R⁰)) :
     ℵ₀ ≤ Module.rank R R := by
   rw [← not_nonempty_iff, OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors] at hS

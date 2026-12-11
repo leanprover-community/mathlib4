@@ -51,8 +51,8 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## References
 
-+ {cite "carlen2010"}[carlen2010] Eric A. Carlen, "Trace inequalities and quantum entropies: An
-  introductory course" (see Lemma 2.8)
++ {cite "carlen2010"}[Eric A. Carlen, _Trace inequalities and quantum entropies: An
+  introductory course_] (see Lemma 2.8)
 -/
 
 @[expose] public section

@@ -94,7 +94,7 @@ There are a few design decisions worth discussing.
   this cardinality is an important invariant known as the 'rank' of `M`.
   For infinite matroids, bases are not in general equicardinal;
   in fact the equicardinality of bases of infinite matroids is independent of ZFC
-  {cite "bowlerGeschke2015"}[bowlerGeschke2015].
+  ({cite "bowlerGeschke2015"}[Bowler and Geschke, _Self-dual uniform matroids on infinite sets_]).
   What is still true is that either all bases are finite and equicardinal,
   or all bases are infinite. This means that the natural notion of 'size'
   for a set in matroid theory is given by the function `Set.encard`, which

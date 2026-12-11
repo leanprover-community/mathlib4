@@ -15,9 +15,9 @@ set_option doc.verso.suggestions false
 # The nerve of a category
 
 This file provides the definition of the nerve of a category `C`,
-which is a simplicial set `nerve C` (see {cite "goerss-jardine-2009"}[goerss-jardine-2009], Example
-I.1.4). By definition, the type of `n`-simplices of `nerve C` is `ComposableArrows C n`,
-which is the category `Fin (n + 1) ⥤ C`.
+which is a simplicial set `nerve C` (see {cite "goerss-jardine-2009"}[Goerss and Jardine,
+_Simplicial Homotopy Theory_], Example I.1.4). By definition, the type of `n`-simplices of `nerve C`
+is `ComposableArrows C n`, which is the category `Fin (n + 1) ⥤ C`.
 
 ## References
 

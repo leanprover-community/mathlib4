@@ -27,9 +27,10 @@ def foo (x : X) := hd x :: foo (tlArg x)
 It is not enough, however, to define multiplication and `powser` operation for multiseries.
 
 This file implements a more general form of corecursion in the spirit of
-{cite "blanchette2015"}[blanchette2015]. This is a bare minimum that needed for the tactic, it
-justifies a weaker class of corecursive definitions than {cite "blanchette2015"}[blanchette2015]
-does, and only works for `Seq`.
+{cite "blanchette2015"}[Blanchette, Popescu and Traytel, _Foundational extensible corecursion_].
+This is a bare minimum that needed for the tactic, it justifies a weaker class of corecursive
+definitions than {cite "blanchette2015"}[Blanchette, Popescu and Traytel,
+_Foundational extensible corecursion_] does, and only works for `Seq`.
 
 A function `f : Seq α → Seq α` is called _friendly_ if for all `n : ℕ` the `n`-prefix of its result
 `f s` depends only on the `n`-prefix of its input `s`.

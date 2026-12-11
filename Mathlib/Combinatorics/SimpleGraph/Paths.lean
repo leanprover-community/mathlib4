@@ -29,7 +29,7 @@ A "walk" in graph theory is a "path" in homotopy theory.
 Another warning: some graph theorists use "path" and "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph counterparts in
-{cite "Chou1994"}[Chou1994].
+{cite "Chou1994"}[Chou, _A formal theory of undirected graphs in higher-order logic_].
 
 ## Main definitions
 

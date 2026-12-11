@@ -19,10 +19,12 @@ set_option doc.verso.suggestions false
 # Pair Reduction
 
 The goal of this file is to prove the theorem `pair_reduction`. This is essentially Lemma 6.1 in
-{cite "kratschmer_urusov2023"}[kratschmer\_urusov2023] which is an extension of Lemma B.2.7. in
-{cite "talagrand2014"}[talagrand2014]. Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite
-subset `J` of `T` such that `|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that
-there exists a set `K ⊆ J²` such that for any function `f : T → E`:
+{cite "kratschmer_urusov2023"}[Krätschmer and Urusov,
+_A Kolmogorov-Chentsov type theorem on general metric spaces_] which is an extension of Lemma B.2.7.
+in {cite "talagrand2014"}[Talagrand, _Upper and Lower Bounds for Stochastic Processes_]. Given
+pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that `|J| ≤ aⁿ` for
+some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²` such that for any
+function `f : T → E`:
 
 1. `|K| ≤ a|J|`
 2. `∀ (s, t) ∈ K, d(s, t) ≤ cn`
@@ -51,8 +53,9 @@ but applying `pair_reduction` with `n = log |J|` we get
     ≤ 2 a |J| c log |J|
     ≤ 2 a c N log N
 ```
-`pair_reduction` is used in {cite "kratschmer_urusov2023"}[kratschmer\_urusov2023] to prove a form
-of the Kolmogorov-Chentsov theorem that applies to stochastic processes which satisfy the Kolmogorov
+`pair_reduction` is used in {cite "kratschmer_urusov2023"}[Krätschmer and Urusov,
+_A Kolmogorov-Chentsov type theorem on general metric spaces_] to prove a form of the
+Kolmogorov-Chentsov theorem that applies to stochastic processes which satisfy the Kolmogorov
 condition but works on very general metric spaces.
 
 ## Implementation

@@ -85,8 +85,8 @@ namespace IsFiniteCartan
 variable [Fintype ι] [DecidableEq ι] (hM : M.IsFiniteCartan)
 include hM
 
-/-- This is the inequality behind steps (4), (6) and (7) of {cite "humphreys1972"}[humphreys1972]
-§11.4. -/
+/-- This is the inequality behind steps (4), (6) and (7) of {cite "humphreys1972"}[Humphreys,
+_Introduction to Lie Algebras and Representation Theory_], §11.4. -/
 theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {s t : Finset ι}
     (hst : Disjoint s t) (hc : d.IsConstOn s) (hq : ∑ i ∈ s, ∑ j ∈ s, M i j ≤ 2) :
     ∑ i ∈ t, ∑ j ∈ s, M j i * M i j < 4 := by
@@ -141,7 +141,8 @@ theorem sum_mul_lt_four_of_path {n : ℕ} (f : Fin (n + 1) → ι) (hf : Injecti
     (by simpa only [sum_image hf.injOn] using
       hM.sum_path_le f hf fun i ↦ left_ne_zero_of_mul_eq_one (h i))
 
-/-- This is step (4) of {cite "humphreys1972"}[humphreys1972] §11.4. -/
+/-- This is step (4) of {cite "humphreys1972"}[Humphreys,
+_Introduction to Lie Algebras and Representation Theory_], §11.4. -/
 theorem sum_mul_lt_four_of_notMem {i : ι} {s : Finset ι} (hi : i ∉ s) :
     ∑ j ∈ s, M i j * M j i < 4 := by
   obtain ⟨d, -, hd⟩ := hM.exists_posDef

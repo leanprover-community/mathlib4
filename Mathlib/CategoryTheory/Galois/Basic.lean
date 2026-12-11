@@ -45,7 +45,7 @@ as this is not needed for the proof of the fundamental theorem on Galois categor
 
 ## References
 
-* {cite "lenstraGSchemes"}[lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 @[expose] public section

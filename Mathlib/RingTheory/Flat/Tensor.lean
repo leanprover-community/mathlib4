@@ -53,7 +53,8 @@ lemma injective_characterModule_iff_rTensor_preserves_injective_linearMap :
   simp_rw [injective_iff, rTensor_injective_iff_lcomp_surjective, Surjective, DFunLike.ext_iff]; rfl
 
 /-- `CharacterModule M` is an injective module iff `M` is flat.
-See {cite "Lambek_1964"}[Lambek\_1964] for a self-contained proof. -/
+See {cite "Lambek_1964"}[Lambek,
+_A Module is Flat if and Only if its Character Module is Injective_] for a self-contained proof. -/
 theorem iff_characterModule_injective [Small.{v} R] :
     Flat R M ↔ Module.Injective R (CharacterModule M) := by
   rw [injective_characterModule_iff_rTensor_preserves_injective_linearMap,

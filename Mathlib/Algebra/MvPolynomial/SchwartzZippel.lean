@@ -50,9 +50,11 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## References
 
-* {cite "demillo_lipton_1978"}[demillo\_lipton\_1978]
-* {cite "schwartz_1980"}[schwartz\_1980]
-* {cite "zippel_1979"}[zippel\_1979]
+* {cite "demillo_lipton_1978"}[DeMillo and Lipton,
+  _A probabilistic remark on algebraic program testing_]
+* {cite "schwartz_1980"}[Schwartz,
+  _Fast probabilistic algorithms for verification of polynomial identities_]
+* {cite "zippel_1979"}[Zippel, _Probabilistic algorithms for sparse polynomials_]
 -/
 
 public section

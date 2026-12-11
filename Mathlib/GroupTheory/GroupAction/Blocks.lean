@@ -49,7 +49,7 @@ The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## References
 
-We follow {cite "Wielandt-1964"}[Wielandt-1964].
+We follow {cite "Wielandt-1964"}[Wielandt, _Finite Permutation Groups_].
 -/
 
 @[expose] public section

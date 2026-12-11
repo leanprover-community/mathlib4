@@ -63,7 +63,7 @@ The proof concludes because characteristic polynomials are independent of the ch
 
 ## References
 
-* {cite "barnes1967"}[barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section

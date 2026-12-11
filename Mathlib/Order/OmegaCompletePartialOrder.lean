@@ -73,7 +73,8 @@ namespace OmegaCompletePartialOrder
 This is made a one-field structure around order homomorphisms `ℕ →o α` because we want to endow
 chains with the domination order rather than the pointwise order. See `Chain.instLE`.
 
-See the definition on page 114 of {cite "gunter1992"}[gunter1992]. -/
+See the definition on page 114 of {cite "gunter1992"}[Gunter,
+_Semantics of Programming Languages_]. -/
 structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 
 namespace Chain
@@ -175,7 +176,8 @@ operation on increasing sequences indexed by natural numbers (which we
 call `ωSup`). In this sense, it is strictly weaker than join complete
 semi-lattices as only ω-sized totally ordered sets have a supremum.
 
-See the definition on page 114 of {cite "gunter1992"}[gunter1992]. -/
+See the definition on page 114 of {cite "gunter1992"}[Gunter,
+_Semantics of Programming Languages_]. -/
 class OmegaCompletePartialOrder (α : Type*) extends PartialOrder α where
   /-- The supremum of an increasing sequence -/
   ωSup : Chain α → α

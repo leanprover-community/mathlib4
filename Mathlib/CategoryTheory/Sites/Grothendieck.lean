@@ -44,10 +44,11 @@ Grothendieck topology, coverage, pretopology, site
 ## Implementation notes
 
 We use the definition of [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) and
-{cite "MM92"}[MM92] (Chapter III, Section 2), where Grothendieck topologies are saturated
-collections of morphisms, rather than the notions of the Stacks project (00VG) and the Elephant, in
-which topologies are allowed to be unsaturated, and are then completed. TODO (BM): Add the
-definition from Stacks, as a pretopology, and complete to a topology.
+{cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_] (Chapter III, Section 2),
+where Grothendieck topologies are saturated collections of morphisms, rather than the notions of the
+Stacks project (00VG) and the Elephant, in which topologies are allowed to be unsaturated, and are
+then completed. TODO (BM): Add the definition from Stacks, as a pretopology, and complete to a
+topology.
 
 This is so that we can produce a bijective correspondence between Grothendieck topologies on a
 small category and Lawvere-Tierney topologies on its presheaf topos, as well as the equivalence
@@ -72,7 +73,8 @@ three axioms:
 A sieve `S` on `X` is referred to as `J`-covering, (or just covering), if `S ∈ J X`.
 
 See also [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) or
-{cite "MM92"}[MM92] Chapter III, Section 2, Definition 1. -/
+{cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III, Section 2,
+Definition 1. -/
 @[stacks 00Z4, wikidata Q1062242]
 structure GrothendieckTopology where
   /-- A Grothendieck topology on `C` consists of a set of sieves for each object `X`,
@@ -161,7 +163,8 @@ theorem copy_eq {J : GrothendieckTopology C} {s : ∀ X : C, Set (Sieve X)} {h :
 
 /-- If `S` is a subset of `R`, and `S` is covering, then `R` is covering as well.
 
-See also discussion after {cite "MM92"}[MM92] Chapter III, Section 2, Definition 1. -/
+See also discussion after {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_],
+Chapter III, Section 2, Definition 1. -/
 @[stacks 00Z5 "(2)"]
 theorem superset_covering (Hss : S ≤ R) (sjx : S ∈ J X) : R ∈ J X := by
   apply J.transitive sjx R fun Y f hf => _
@@ -172,7 +175,8 @@ theorem superset_covering (Hss : S ≤ R) (sjx : S ∈ J X) : R ∈ J X := by
 
 /-- The intersection of two covering sieves is covering.
 
-See also {cite "MM92"}[MM92] Chapter III, Section 2, Definition 1 (iv). -/
+See also {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III,
+Section 2, Definition 1 (iv). -/
 @[stacks 00Z5 "(1)"]
 theorem intersection_covering (rj : R ∈ J X) (sj : S ∈ J X) : R ⊓ S ∈ J X := by
   apply J.transitive rj _ fun Y f Hf => _
@@ -236,7 +240,8 @@ variable (C)
 /-- The trivial Grothendieck topology, in which only the maximal sieve is covering. This topology is
 also known as the indiscrete, coarse, or chaotic topology.
 
-See {cite "MM92"}[MM92] Chapter III, Section 2, example (a), or
+See {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III, Section 2,
+example (a), or
 {url}`https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies`
 -/
 def trivial : GrothendieckTopology C where
@@ -373,8 +378,8 @@ lemma bot_lt_top_iff_nonempty : (⊥ : GrothendieckTopology C) < ⊤ ↔ Nonempt
 
 /-- The dense Grothendieck topology.
 
-See https://ncatlab.org/nlab/show/dense+topology, or {cite "MM92"}[MM92] Chapter III, Section 2,
-example (e).
+See https://ncatlab.org/nlab/show/dense+topology, or {cite "MM92"}[Mac Lane and Moerdijk,
+_Sheaves in Geometry and Logic_], Chapter III, Section 2, example (e).
 -/
 def dense : GrothendieckTopology C where
   sieves X := {S | ∀ {Y : C} (f : Y ⟶ X), ∃ (Z : _) (g : Z ⟶ Y), S (g ≫ f)}
@@ -406,8 +411,8 @@ theorem right_ore_of_pullbacks [Limits.HasPullbacks C] : RightOreCondition C := 
 /-- The atomic Grothendieck topology: a sieve is covering iff it is nonempty.
 For the pullback stability condition, we need the right Ore condition to hold.
 
-See https://ncatlab.org/nlab/show/atomic+site, or {cite "MM92"}[MM92] Chapter III, Section 2,
-example (f).
+See https://ncatlab.org/nlab/show/atomic+site, or {cite "MM92"}[Mac Lane and Moerdijk,
+_Sheaves in Geometry and Logic_], Chapter III, Section 2, example (f).
 -/
 def atomic (hro : RightOreCondition C) : GrothendieckTopology C where
   sieves X := {S | ∃ (Y : _) (f : Y ⟶ X), S f}

@@ -208,10 +208,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 `I = corootSpace α` of `H` (informally, `I = ⁅H(α), H(-α)⁆`), we may find an
 integral linear combination between `α` and any weight `χ` of a representation.
 
-This is Proposition 4.4 from {cite "carter2005"}[carter2005] and is a key step in the proof that the
-roots of a semisimple Lie algebra form a root system. It shows that the restriction of `α` to `I`
-vanishes iff the restriction of every root to `I` vanishes (which cannot happen in a semisimple Lie
-algebra). -/
+This is Proposition 4.4 from {cite "carter2005"}[Carter, _Lie Algebras of Finite and Affine Type_]
+and is a key step in the proof that the roots of a semisimple Lie algebra form a root system. It
+shows that the restriction of `α` to `I` vanishes iff the restriction of every root to `I` vanishes
+(which cannot happen in a semisimple Lie algebra). -/
 lemma exists_forall_mem_corootSpace_smul_add_eq_zero
     [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] [Module.IsTorsionFree R M] [IsNoetherian R M]
     (hα : α ≠ 0) (hχ : genWeightSpace M χ ≠ ⊥) :

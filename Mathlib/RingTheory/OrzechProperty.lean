@@ -18,10 +18,12 @@ In this file we define the following property of rings:
 * `OrzechProperty R` is a type class stating that `R` satisfies the following property:
   for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
-  It was introduced in papers by Orzech {cite "orzech1971"}[orzech1971], Djoković
-  {cite "djokovic1973"}[djokovic1973] and Ribenboim {cite "ribenboim1971"}[ribenboim1971], under the
-  names `Π`-ring or `Π₁`-ring. It implies the strong rank condition (that is, the existence of an
-  injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `n ≤ m`)
+  It was introduced in papers by Orzech
+  ({cite "orzech1971"}[_Onto endomorphisms are isomorphisms_]), Djoković
+  ({cite "djokovic1973"}[_Epimorphisms of modules which must be isomorphisms_]) and Ribenboim
+  ({cite "ribenboim1971"}[_Épimorphismes de modules qui sont nécessairement des isomorphismes_]),
+  under the names `Π`-ring or `Π₁`-ring. It implies the strong rank condition (that is, the
+  existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `n ≤ m`)
   if the ring is nontrivial (see `Mathlib/LinearAlgebra/InvariantBasisNumber.lean`).
 
 It's proved in the above papers that

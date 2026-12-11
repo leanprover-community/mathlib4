@@ -17,7 +17,7 @@ set_option doc.verso.suggestions false
 # Conditional Jensen's Inequality
 
 This file contains the conditional Jensen's inequality. We follow the proof in
-{cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytonen\_VanNeerven\_Veraar\_Wies\_2016].
+{cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen et al., _Analysis in Banach Spaces_].
 
 ## Main Statement
 

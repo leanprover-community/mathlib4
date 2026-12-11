@@ -23,13 +23,14 @@ the conjugate transpose of $T$, as a generalization to the determinant of a squa
 $m$-dimensional volume factor for linear maps $`\mathbb{R}^m \to \mathbb{R}^n`. It is given various
 names in the literature:
 
-* "Jacobian" (definition 3.4 of {cite "lawrenceronald2025"}[lawrenceronald2025]), in the context of
-  volume factor for a non-linear map. However, we choose to reserve this name for the matrix
-  consisting of derivatives.
+* "Jacobian" (definition 3.4 of {cite "lawrenceronald2025"}[Evans and Gariepy,
+  _Measure Theory and Fine Properties of Functions_]), in the context of volume factor for a
+  non-linear map. However, we choose to reserve this name for the matrix consisting of derivatives.
 * "Gram determinant", which is already used by `Matrix.gram`, and it is often referring to
   $`det(T^{H}T)` without the square root.
 * "Nonnegative determinant" (definition 1 of
-  {cite "haruoyoshiohidetoki2006"}[haruoyoshiohidetoki2006]).
+  {cite "haruoyoshiohidetoki2006"}[Yanai, Takane and Ishii,
+  _Nonnegative determinant of a rectangular matrix_]).
 
 Without a standardized name, we give a descriptive name `LinearMap.normDet` to reflect its
 definition and show that it is a generalization of `‖(f : LinearMap 𝕜 U U).det‖`

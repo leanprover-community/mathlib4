@@ -326,7 +326,7 @@ normaliser of `A` of size strictly less than `3 / 2 * #A` such that `A` is a sub
 Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and can't be covered by a subgroup
 of size at most `2`.
 
-This is Theorem 2.2.1 in {cite "tointon2020"}[tointon2020]. -/
+This is Theorem 2.2.1 in {cite "tointon2020"}[Tointon, _Introduction to Approximate Groups_]. -/
 theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     ∃ (H : Subgroup G) (_ : Fintype H), Fintype.card H < (3 / 2 : ℚ) * #A ∧ ∀ a ∈ A,
       (A : Set G) ⊆ a • H ∧ a •> (H : Set G) = H <• a := by

@@ -115,7 +115,7 @@ variable [ValuativeRel K] [TopologicalSpace K] [IsValuativeTopology K]
 -- This instance will be tried in all `IsTopologicalDivisionRing` synthesis, but it will
 -- never fire outside the valuation theory. Lower priority improves performance.
 /-- The topology coming from a valuation on a division ring makes it a topological division ring
-{cite "bourbaki1989b"}[bourbaki1989b], VI.5.1 middle of Proposition 1. -/
+({cite "bourbaki1989b"}[Bourbaki, _Commutative Algebra_], VI.5.1 middle of Proposition 1). -/
 instance (priority := 100) : IsTopologicalDivisionRing K where
   continuousAt_inv₀ x x_ne s s_in := by
     obtain ⟨γ, hs⟩ := (valuation K).mem_nhds_iff.mp s_in
@@ -346,7 +346,7 @@ lemma closure_image_coe_le : closure ((Prod.map (↑) (↑)) '' {(x, y) : K × K
     obtain ⟨r, s, hU, hvr, hvs⟩ := v.exists_coe_mem_extension_eq₂ hU
     exact ⟨(r, s), hU, (r, s), by simpa [hvr, hvs] using h, rfl⟩
 
-/-- {cite "bourbaki1989b"}[bourbaki1989b] VI §5 no.3 Proposition 5 (d) -/
+/-- {cite "bourbaki1989b"}[Bourbaki, _Commutative Algebra_], VI §5 no.3 Proposition 5 (d) -/
 theorem closure_image_coe_ofPred_map_lt {r : Γ₀} (hr : r ≠ 0) :
     closure ((↑) '' {x : K | v x < r}) = {x : Completion K | v.extension x < r} := by
   ext x

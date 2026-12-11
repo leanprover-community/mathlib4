@@ -25,7 +25,8 @@ The modules are split like this since the generalized statement
 depends on the topology and category theory libraries, but the finite
 case in this module has few dependencies.
 
-A description of this formalization is in {cite "Gusakov2021"}[Gusakov2021].
+A description of this formalization is in {cite "Gusakov2021"}[Gusakov, Mehta and Miller,
+_Formalizing Hall's Marriage Theorem in Lean_].
 
 ## Main statements
 

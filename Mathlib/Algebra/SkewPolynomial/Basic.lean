@@ -75,15 +75,15 @@ $q$-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
 
 ## References
 
-The definition is inspired by Chapter 3 of {cite "Papikian2023"}[Papikian2023].
+The definition is inspired by Chapter 3 of {cite "Papikian2023"}[Papikian, _Drinfeld Modules_].
 
 ## Tags
 
 Skew Polynomials, Twisted Polynomials.
 
-Note that {cite "ore33"}[ore33] proposes a more general definition of skew polynomial ring, where
-the multiplication is determined by  $`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and
-`δ` is a derivation.
+Note that {cite "ore33"}[Ore, _Theory of Non-Commutative Polynomials_] proposes a more general
+definition of skew polynomial ring, where the multiplication is determined by
+$`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and `δ` is a derivation.
 -/
 
 @[expose] public section

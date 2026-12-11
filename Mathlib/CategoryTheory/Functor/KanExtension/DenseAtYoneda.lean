@@ -200,7 +200,7 @@ functor `I ⥤ CostructuredArrow yoneda c.pt` which maps `i : I` to the leg
 `yoneda.obj (F.obj i) ⟶ c.pt`. If `c` is a colimit cocone, then that functor is
 final.
 
-Proposition 2.6.3(ii) in {cite "Kashiwara2006"}[Kashiwara2006] -/
+Proposition 2.6.3(ii) in {cite "Kashiwara2006"}[Kashiwara and Schapira, _Categories and Sheaves_] -/
 theorem Presheaf.final_toCostructuredArrow_comp_pre
     {I : Type v} [SmallCategory I] (F : I ⥤ C)
     {c : Cocone (F ⋙ yoneda)} (hc : IsColimit c) :

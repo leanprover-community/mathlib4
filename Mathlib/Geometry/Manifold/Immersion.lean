@@ -296,8 +296,8 @@ lemma property (h : IsImmersionAtOfComplement F I J n f x) :
 If `f` is an immersion at `x`, it maps its domain chart's target `(h.domChart.extend I).target`
 to its codomain chart's target `(h.domChart.extend J).target`.
 
-Roig and Domingues' {cite "roigdomingues1992"}[roigdomingues1992] definition of immersions only asks
-for this inclusion between the targets of the local charts: using mathlib's formalisation
+Roig and Domingues' definition of immersions ({cite "roigdomingues1992"}[_Differential Topology_])
+only asks for this inclusion between the targets of the local charts: using mathlib's formalisation
 conventions, that condition is _slightly_ weaker than `source_subset_preimage_source`: the latter
 implies that `h.codChart.extend J ∘ f` maps `h.domChart.source` to
 `(h.codChart.extend J).target = (h.codChart.extend I) '' h.codChart.source`,
@@ -670,8 +670,8 @@ lemma property (h : IsImmersionAt I J n f x) :
 If `f` is an immersion at `x`, it maps its domain chart's target to its codomain chart's target:
 `(h.domChart.extend I).target` to `(h.domChart.extend J).target`.
 
-Roig and Domingues' {cite "roigdomingues1992"}[roigdomingues1992] definition of immersions only asks
-for this inclusion between the targets of the local charts: using mathlib's formalisation
+Roig and Domingues' definition of immersions ({cite "roigdomingues1992"}[_Differential Topology_])
+only asks for this inclusion between the targets of the local charts: using mathlib's formalisation
 conventions, that condition is _slightly_ weaker than `source_subset_preimage_source`: the latter
 implies that `h.codChart.extend J ∘ f` maps `h.domChart.source` to
 `(h.codChart.extend J).target = (h.codChart.extend I) '' h.codChart.source`,

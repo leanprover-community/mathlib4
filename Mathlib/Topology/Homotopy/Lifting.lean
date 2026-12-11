@@ -42,7 +42,7 @@ include homeo
 /-- If `p : E → X` is a local homeomorphism, and if `g : I × A → E` is a lift of `f : C(I × A, X)`
   continuous on `{0} × A ∪ I × {a}` for some `a : A`, then there exists a neighborhood `N ∈ 𝓝 a`
   and `g' : I × A → E` continuous on `I × N` that agrees with `g` on `{0} × A ∪ I × {a}`.
-  The proof follows {cite "hatcher02"}[hatcher02], Proof of Theorem 1.7, p.30.
+  The proof follows {cite "hatcher02"}[Hatcher, _Algebraic Topology_], Proof of Theorem 1.7, p.30.
 
   Possible TODO: replace `I` by an arbitrary space assuming `A` is locally connected
   and `p` is a separated map, which guarantees uniqueness and therefore well-definedness
@@ -315,7 +315,7 @@ variable (H : C(I × A, X)) (f : C(A, E)) (H_0 : ∀ a, H (0, a) = p (f a))
 /-- The existence of `liftHomotopy` satisfying `liftHomotopy_lifts` and `liftHomotopy_zero` is
   the homotopy lifting property for covering maps.
   In other words, a covering map is a Hurewicz fibration.
-  Proposition 1.30 of {cite "hatcher02"}[hatcher02]. -/
+  Proposition 1.30 of {cite "hatcher02"}[Hatcher, _Algebraic Topology_]. -/
 @[simps] def liftHomotopy : C(I × A, E) where
   toFun ta := cov.liftPath (H.comp <| (ContinuousMap.id I).prodMk <| .const I ta.2)
     (f ta.2) (H_0 ta.2) ta.1
@@ -488,7 +488,7 @@ theorem monodromy_bijective {x y : X} (γ : Path.Homotopic.Quotient x y) :
 
 /-- A covering map induces an injection on all Hom-sets of the fundamental groupoid,
   in particular on the fundamental group. The first part of Proposition 1.31 of
-  {cite "hatcher02"}[hatcher02]. -/
+  {cite "hatcher02"}[Hatcher, _Algebraic Topology_]. -/
 lemma injective_path_homotopic_map (e₀ e₁ : E) :
     Injective fun γ : Path.Homotopic.Quotient e₀ e₁ ↦ γ.map ⟨p, cov.continuous⟩ := by
   refine Quotient.ind₂ fun γ₀ γ₁ ↦ ?_
@@ -521,8 +521,8 @@ theorem existsUnique_continuousMap_lifts [SimplyConnectedSpace A] [LocallyPathCo
 open FundamentalGroup Path.Homotopic.Quotient in
 /-- A continuous map `f` from a path connected, locally path-connected space `A` to another
   space `X` lifts uniquely through a covering map `p : E → X` (such that `f a₀` is lifted to `e₀`)
-  if `f⁎ π₁(A, a₀) ⊆ p⁎ π₁(E, e₀)`. Proposition 1.33 of {cite "hatcher02"}[hatcher02], known as
-  the lifting criterion. -/
+  if `f⁎ π₁(A, a₀) ⊆ p⁎ π₁(E, e₀)`. Proposition 1.33 of {cite "hatcher02"}[Hatcher,
+  _Algebraic Topology_], known as the lifting criterion. -/
 theorem existsUnique_continuousMap_lifts_of_range_le
     [PathConnectedSpace A] [LocallyPathConnectedSpace A]
     {f : C(A, X)} {a₀ : A} {e₀ : E} (he : p e₀ = f a₀)

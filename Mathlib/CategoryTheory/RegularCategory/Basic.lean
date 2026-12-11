@@ -24,7 +24,7 @@ semantics for regular logic.
 ## Main results
 
 * We show that every regular category has strong epi-mono factorisations, following Theorem 1.11
-  in {cite "Gran2021"}[Gran2021].
+  in {cite "Gran2021"}[Gran, _An Introduction to Regular Categories_].
 * We show that every regular category satisfies Frobenius reciprocity. That is, that in their
   internal language, we have `∃ x, (P(x) ⊓ Q)` iff `(∃ x, P(x)) ⊓ Q`, for a proposition `Q` not
   depending on `x`.

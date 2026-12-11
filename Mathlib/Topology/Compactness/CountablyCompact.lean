@@ -222,7 +222,7 @@ theorem isCountablyCompact_iff_countablyCompactSpace :
   isCountablyCompact_iff_isCountablyCompact_univ.trans isCountablyCompact_univ_iff
 
 /-- If a sequential space is countably compact, then it is sequentially compact. We follow the proof
-in {cite "kremsater1972sequential"}[kremsater1972sequential]. -/
+in {cite "kremsater1972sequential"}[Kremsater, _Sequential space methods_]. -/
 instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
     SeqCompactSpace E := by
   -- We prove by contradiction. If `E` is not sequentially compact, then there exists a sequence

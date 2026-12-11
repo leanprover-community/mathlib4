@@ -30,7 +30,8 @@ the 0th component of which must be nonzero.
 
 ## Main declarations
 
-* `WittVector.iterate_verschiebung_mul_coeff` : an identity from {cite "Haze09"}[Haze09]
+* `WittVector.iterate_verschiebung_mul_coeff` : an identity from
+  {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
 * `WittVector.instIsDomain`
 -/
 

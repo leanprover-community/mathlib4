@@ -53,7 +53,7 @@ discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in
 * `Valuation.valuationSubring_isDiscreteValuationRing` : If `v` is a valuation on a field `K`
   whose value group is cyclic and nontrivial, then `v.valuationSubring` is a discrete
   valuation ring. This instance is the formalization of Chapter I, Section 1, Proposition 1 in
-  {cite "serre1968"}[serre1968].
+  {cite "serre1968"}[Serre, _Corps locaux_].
 
 ## TODO
 

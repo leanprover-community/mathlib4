@@ -22,7 +22,8 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 
 * `frobenius_verschiebung`: the composition of Frobenius and Verschiebung is multiplication by `p`
 * `verschiebung_mul_frobenius`: the “projection formula”: `V(x * F y) = V x * y`
-* `iterate_verschiebung_mul_coeff`: an identity from {cite "Haze09"}[Haze09] 6.2
+* `iterate_verschiebung_mul_coeff`: an identity from
+  {cite "Haze09"}[Hazewinkel, _Witt Vectors_], 6.2
 
 ## References
 

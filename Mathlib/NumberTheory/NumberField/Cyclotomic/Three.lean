@@ -29,7 +29,7 @@ and `λ = η - 1`.
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
 This is a special case of the so-called _Kummer's lemma_ (see for example
-{cite "washington_cyclotomic"}[washington\_cyclotomic], Theorem 5.36).
+{cite "washington_cyclotomic"}[Washington, _Introduction to Cyclotomic Fields_], Theorem 5.36).
 -/
 
 public section

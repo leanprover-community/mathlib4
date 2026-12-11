@@ -26,8 +26,9 @@ though the term "local" may also mean a stronger condition
 saying that a function is Hölder continuous on a neighborhood of `a`.
 
 The immediate reason for adding this definition to the library
-is its use in {cite "Moreira2001"}[Moreira2001], where Moreira proves a version of the Morse-Sard
-theorem for functions that satisfy this condition on their critical set.
+is its use in {cite "Moreira2001"}[_Hausdorff measures and the Morse-Sard theorem_], where Moreira
+proves a version of the Morse-Sard theorem for functions that satisfy this condition on their
+critical set.
 
 In this file, we define `ContDiffPointwiseHolderAt` to be the predicate
 saying that a function is $`C^{k+(α)}` in the sense described above

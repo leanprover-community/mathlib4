@@ -35,8 +35,8 @@ This function `h` forms a content, which we can extend to an outer measure and t
 We normalize the Haar measure so that the measure of `K₀` is `1`.
 
 Note that `μ` need not coincide with `h` on compact sets, according to
-{cite "halmos1950measure"}[halmos1950measure], ch. X, §53 p.233. However, we know that `h(K)` lies
-between `μ(Kᵒ)` and `μ(K)`, where `ᵒ` denotes the interior.
+{cite "halmos1950measure"}[Halmos, _Measure Theory_], ch. X, §53 p.233. However, we know that `h(K)`
+lies between `μ(Kᵒ)` and `μ(K)`, where `ᵒ` denotes the interior.
 
 We also give a form of uniqueness of Haar measure, for σ-finite measures on second-countable
 locally compact groups. For more involved statements not assuming second-countability, see

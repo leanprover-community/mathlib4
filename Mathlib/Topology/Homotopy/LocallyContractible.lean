@@ -61,10 +61,10 @@ We've enquired at
 https://math.stackexchange.com/questions/5109428/terminology-for-local-contractibility-locally-contractible-vs-strongly-local
 in the hope of getting definitive naming advice.
 
-The Borsuk-Mazurkiewicz counterexample {cite "borsuk_mazurkiewicz1934"}[borsuk\_mazurkiewicz1934]
-shows that classical LC does not imply SLC. Moreover, from a contractible neighborhood `S` one
-generally cannot shrink to an open `V ⊆ S` that remains contractible, so requiring neighborhoods to
-be open is potentially strictly stronger than SLC.
+The Borsuk-Mazurkiewicz counterexample ({cite "borsuk_mazurkiewicz1934"}[_Sur les rétractes absolus
+indécomposables_]) shows that classical LC does not imply SLC. Moreover, from a contractible
+neighborhood `S` one generally cannot shrink to an open `V ⊆ S` that remains contractible, so
+requiring neighborhoods to be open is potentially strictly stronger than SLC.
 -/
 
 @[expose] public section
@@ -94,9 +94,11 @@ neighborhoods form a neighborhood basis. Here "contractible" means contractible 
 
 This is strictly stronger than the classical notion of locally contractible, which only requires
 null-homotopic inclusions.
-This distinction is witnessed by an example from Borsuk-Mazurkiewicz
-{cite "borsuk_mazurkiewicz1934"}[borsuk\_mazurkiewicz1934]; see also {cite "MO88628"}[MO88628] for
-discussion and the Whitehead manifold example. -/
+This distinction is witnessed by an example from
+{cite "borsuk_mazurkiewicz1934"}[Borsuk and Mazurkiewicz,
+_Sur les rétractes absolus indécomposables_]; see also {cite "MO88628"}[Melikhov,
+_Well-pointed space which is not locally contractible_] for discussion and the Whitehead manifold
+example. -/
 class StronglyLocallyContractibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Each neighborhood filter has a basis of contractible subspace neighborhoods. -/
   contractible_basis : ∀ x : X,
@@ -171,8 +173,9 @@ section Implications
 /-- The strong notion (contractible neighborhood basis)
 implies the classical notion (null-homotopic inclusions).
 The converse is false by the Borsuk-Mazurkiewicz counterexample
-{cite "borsuk_mazurkiewicz1934"}[borsuk\_mazurkiewicz1934]; see also {cite "MO88628"}[MO88628] for
-discussion and the Whitehead manifold example. -/
+({cite "borsuk_mazurkiewicz1934"}[_Sur les rétractes absolus indécomposables_]); see also
+{cite "MO88628"}[Melikhov, _Well-pointed space which is not locally contractible_] for discussion
+and the Whitehead manifold example. -/
 theorem StronglyLocallyContractibleSpace.locallyContractible [StronglyLocallyContractibleSpace X] :
     LocallyContractibleSpace X := by
   intro x U hU

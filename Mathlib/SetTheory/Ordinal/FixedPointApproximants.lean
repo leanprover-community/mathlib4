@@ -14,8 +14,9 @@ set_option doc.verso.suggestions false
 # Ordinal Approximants for the Fixed points on complete lattices
 
 This file sets up the ordinal-indexed approximation theory of fixed points
-of a monotone function in a complete lattice {cite "Cousot1979"}[Cousot1979].
-The proof follows loosely the one from {cite "Echenique2005"}[Echenique2005].
+of a monotone function in a complete lattice {cite "Cousot1979"}[Cousot and Cousot,
+_Constructive Versions of Tarski's Fixed Point Theorems_]. The proof follows loosely the one from
+{cite "Echenique2005"}[Echenique, _A short and constructive proof of Tarski's fixed-point theorem_].
 
 However, the proof given here is not constructive as we use the non-constructive axiomatization of
 ordinals from mathlib. It still allows an approximation scheme indexed over the ordinals.

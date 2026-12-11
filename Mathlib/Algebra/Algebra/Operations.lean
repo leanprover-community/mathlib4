@@ -760,8 +760,9 @@ theorem mker_spanSingleton :
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel2013] or Theorem 2.4 in
-{cite "RobertsSingh1993"}[RobertsSingh1993]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel, _The K-book_] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[Roberts and Singh,
+_Subintegrality, invertible modules and the Picard group_]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :

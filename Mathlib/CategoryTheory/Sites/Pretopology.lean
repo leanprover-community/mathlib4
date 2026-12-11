@@ -60,8 +60,9 @@ three axioms:
 In some sense, a pretopology can be seen as Grothendieck topology with weaker saturation conditions,
 in that each covering is not necessarily downward closed.
 
-See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or {cite "MM92"}[MM92] Chapter III,
-Section 2, Definition 2. -/
+See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or
+{cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III, Section 2,
+Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
 and {cite \"MM92\"}[MM92] calls this a basis for a topology."]
 structure Pretopology extends Precoverage C where
@@ -109,7 +110,8 @@ variable {C}
 /-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
-See also {cite "MM92"}[MM92] Chapter III, Section 2, Equation (2).
+See also {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III,
+Section 2, Equation (2).
 -/
 @[stacks 00ZC]
 def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
@@ -137,7 +139,8 @@ end Pretopology
 variable {C} in
 /-- The largest pretopology generating the given Grothendieck topology.
 
-See {cite "MM92"}[MM92] Chapter III, Section 2, Equations (3,4).
+See {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter III, Section 2,
+Equations (3,4).
 -/
 def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopology C where
   coverings X := {R | Sieve.generate R ∈ J X}

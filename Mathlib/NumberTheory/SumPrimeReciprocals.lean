@@ -26,7 +26,7 @@ converges if and only if `r < -1`; see `Nat.Primes.summable_rpow`.
 ## References
 
 See the sixth proof for the infinity of primes in Chapter 1 of
-{cite "aigner1999proofs"}[aigner1999proofs]. The proof is due to Erdős.
+{cite "aigner1999proofs"}[Aigner and Ziegler, _Proofs from THE BOOK_]. The proof is due to Erdős.
 -/
 
 open scoped Finset

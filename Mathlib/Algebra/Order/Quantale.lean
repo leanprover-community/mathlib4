@@ -18,8 +18,8 @@ set_option doc.verso.suggestions false
 
 Quantales are the non-commutative generalization of locales/frames and as such are linked
 to point-free topology and order theory. Applications are found throughout logic,
-quantum mechanics, and computer science (see e.g. {cite "Vickers1989"}[Vickers1989] and
-{cite "Mulvey1986"}[Mulvey1986]).
+quantum mechanics, and computer science (see e.g. {cite "Vickers1989"}[Vickers,
+_Topology via Logic_]; {cite "Mulvey1986"}[Mulvey, _&_]).
 
 The most general definition of quantale occurring in literature, is that a quantale is a semigroup
 distributing over a complete sup-semilattice. In our definition below, we use the fact that

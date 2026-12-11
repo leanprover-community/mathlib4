@@ -31,12 +31,12 @@ Snowflake metrics are used regularly in the geometry of metric spaces where, amo
 they characterize doubling metrics. In particular, a metric is doubling if and only
 if every `α`-snowflaking (with `0 < α < 1`) of it is bilipschitz equivalent to a subset of some
 Euclidean space (the dimension of the Euclidean space depends on `α`). See
-{cite "heinonen2001"}[heinonen2001].
+{cite "heinonen2001"}[Heinonen, _Lectures on Analysis on Metric Spaces_].
 
 Another reason to introduce this definition is the following.
 In the proof of his version of the Morse-Sard theorem,
-Moreira {cite "Moreira2001"}[Moreira2001] studies maps of two variables that are Lipschitz
-continuous in one variable, but satisfy a stronger assumption
+Moreira ({cite "Moreira2001"}[_Hausdorff measures and the Morse-Sard theorem_]) studies maps of two
+variables that are Lipschitz continuous in one variable, but satisfy a stronger assumption
 `‖f (a, y) - f (a, b)‖ = O(‖y - b‖ ^ (k + α))` along the second variable, as long as `(a, b)` is one
 of the "interesting" points.
 

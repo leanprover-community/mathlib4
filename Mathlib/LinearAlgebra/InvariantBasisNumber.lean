@@ -64,7 +64,7 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 
 ## Counterexamples to converse results
 
-The following examples can be found in the book of Lam {cite "lam_1999"}[lam\_1999]
+The following examples can be found in {cite "lam_1999"}[Lam, _Lectures on Modules and Rings_]
 (see also {url}`https://math.stackexchange.com/questions/4711904`):
 
 * Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies

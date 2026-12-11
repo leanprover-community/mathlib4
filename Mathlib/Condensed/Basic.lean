@@ -26,8 +26,8 @@ as we do not impose cardinality bounds, and manage universes carefully instead.
 
 ## References
 
-- {cite "barwickhaine2019"}[barwickhaine2019]: _Pyknotic objects, I. Basic notions_, 2019.
-- {cite "scholze2019condensed"}[scholze2019condensed]: _Lectures on Condensed Mathematics_, 2019.
+- {cite "barwickhaine2019"}[Barwick and Haine, _Pyknotic objects, I. Basic notions_], 2019.
+- {cite "scholze2019condensed"}[Scholze, _Lectures on Condensed Mathematics_], 2019.
 -/
 
 public section

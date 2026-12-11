@@ -62,8 +62,8 @@ This is consistent with the convention for the Grothendieck construction on 1-fu
 
 ## References
 
-{cite "vistoli2004"}[vistoli2004] "Notes on Grothendieck Topologies, Fibered Categories and Descent
-Theory" by Angelo Vistoli
+{cite "vistoli2004"}[Angelo Vistoli, _Notes on Grothendieck Topologies, Fibered Categories and
+Descent Theory_]
 -/
 
 @[expose] public section

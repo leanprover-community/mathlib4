@@ -403,14 +403,15 @@ theorem measurable_withDensity {β : Type*} [MeasurableSpace β] {f : β → α 
 
 open MeasureTheory.SimpleFunc
 
-/-- This is Exercise 1.2.1 from {cite "tao2010"}[tao2010]. It allows you to express integration of a
-measurable function with respect to `(μ.withDensity f)` as an integral with respect to `μ`, called
-the base measure. `μ` is often the Lebesgue measure, and in this circumstance `f` is the probability
-density function, and `(μ.withDensity f)` represents any continuous random variable as a
-probability measure, such as the uniform distribution between 0 and 1, the Gaussian distribution,
-the exponential distribution, the Beta distribution, or the Cauchy distribution (see Section 2.4
-of {cite "wasserman2004"}[wasserman2004]). Thus, this method shows how to one can calculate
-expectations, variances, and other moments as a function of the probability density function.
+/-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao, _An Epsilon of Room, I: Real Analysis_]. It
+allows you to express integration of a measurable function with respect to `(μ.withDensity f)` as an
+integral with respect to `μ`, called the base measure. `μ` is often the Lebesgue measure, and in
+this circumstance `f` is the probability density function, and `(μ.withDensity f)` represents any
+continuous random variable as a probability measure, such as the uniform distribution between 0 and
+1, the Gaussian distribution, the exponential distribution, the Beta distribution, or the Cauchy
+distribution (see Section 2.4 of {cite "wasserman2004"}[Wasserman, _All of Statistics_]). Thus, this
+method shows how to one can calculate expectations, variances, and other moments as a function of
+the probability density function.
 -/
 theorem lintegral_withDensity_eq_lintegral_mul (μ : Measure α) {f : α → ℝ≥0∞}
     (h_mf : Measurable f) :
