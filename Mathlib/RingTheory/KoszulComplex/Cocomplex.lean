@@ -119,6 +119,7 @@ noncomputable def map (f : M →ₗ[R] N) {x : M} {y : N} (h : f x = y) :
     (fun i ↦ hom_ext <| LinearMap.ext fun z ↦ Subtype.ext
       (by simp [koszulCocomplex.d_def, exteriorPower.oneEquiv_symm_apply, h]))
 
+@[simp]
 lemma map_f (f : M →ₗ[R] N) (x : M) (y : N) (h : f x = y) (i : ℕ) :
     (map R f h).f i = ofHom (exteriorPower.map i f) := rfl
 
