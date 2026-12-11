@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Algebra.Order.Group.Action
 
-/-! # Pointwise instances on `Submodule`s
+/-!
+# Pointwise instances on `Submodule`s
 
 This file provides:
 

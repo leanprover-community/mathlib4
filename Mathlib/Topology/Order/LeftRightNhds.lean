@@ -14,7 +14,8 @@ public import Mathlib.Topology.Order.Basic
 
 We've seen some properties of left and right neighborhood of a point in an `OrderClosedTopology`.
 In an `OrderTopology`, such neighborhoods can be characterized as the sets containing suitable
-intervals to the right or to the left of `a`. We give now these characterizations. -/
+intervals to the right or to the left of `a`. We give now these characterizations.
+-/
 
 public section
 
@@ -398,10 +399,12 @@ theorem nhds_basis_one_mabs_lt [NoMaxOrder α] :
     (𝓝 (1 : α)).HasBasis (fun ε : α => (1 : α) < ε) fun ε => { b | |b|ₘ < ε } := by
   simpa using nhds_basis_mabs_div_lt (1 : α)
 
-/-- If `a > 1`, then open intervals `(a / ε, aε)`, `1 < ε ≤ a`,
+/--
+If `a > 1`, then open intervals `(a / ε, aε)`, `1 < ε ≤ a`,
 form a basis of neighborhoods of `a`.
 
-This upper bound for `ε` guarantees that all elements of these intervals are greater than one. -/
+This upper bound for `ε` guarantees that all elements of these intervals are greater than one.
+-/
 @[to_additive /-- If `a` is positive, then the intervals `(a - ε, a + ε)`, `0 < ε ≤ a`,
 form a basis of neighborhoods of `a`.
 

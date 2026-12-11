@@ -134,7 +134,8 @@ def ULiftHom.equiv : C ≌ ULiftHom C where
 
 end ULiftHom
 
-/-- `AsSmall C` is a small category equivalent to `C`.
+/--
+`AsSmall C` is a small category equivalent to `C`.
   More specifically, if `C : Type u` is endowed with `Category.{v} C`, then
   `AsSmall.{w} C : Type (max w v u)` is endowed with an instance of a small category.
 

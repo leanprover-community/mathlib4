@@ -80,7 +80,8 @@ end Identities
 
 section MonoidExponent
 
-/-! ### `MulAction.period` and group exponents
+/-!
+### `MulAction.period` and group exponents
 
 The period of a given element `m : M` can be bounded by the `Monoid.exponent M` or `orderOf m`.
 -/

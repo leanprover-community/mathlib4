@@ -68,7 +68,8 @@ theorem eval_eq_sum_range' {p : R[X]} {n : ℕ} (hn : p.natDegree < n) (x : R) :
     p.eval x = ∑ i ∈ Finset.range n, p.coeff i * x ^ i := by
   rw [eval_eq_sum, p.sum_over_range' _ _ hn]; simp
 
-/-- A reformulation of the expansion of (1 + y)^d:
+/--
+A reformulation of the expansion of (1 + y)^d:
 $$(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.$$
 -/
 theorem eval_monomial_one_add_sub [CommRing S] (d : ℕ) (y : S) :

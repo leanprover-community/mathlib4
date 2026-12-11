@@ -407,7 +407,8 @@ def tensorLeftHomEquiv (X Y Y' Z : C) [ExactPairing Y Y'] : (Y' ⊗ X ⟶ Z) ≃
       _ = f := by
         rw [evaluation_coevaluation'']; monoidal
 
-/-- Given an exact pairing on `Y Y'`,
+/--
+Given an exact pairing on `Y Y'`,
 we get a bijection on hom-sets `(X ⊗ Y ⟶ Z) ≃ (X ⟶ Z ⊗ Y')`
 by "pulling the string on the right" up or down.
 -/

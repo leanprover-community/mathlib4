@@ -11,7 +11,8 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 
-/-! # The counit isomorphism of the Dold-Kan equivalence
+/-!
+# The counit isomorphism of the Dold-Kan equivalence
 
 The purpose of this file is to construct natural isomorphisms
 `N₁Γ₀ : Γ₀ ⋙ N₁ ≅ toKaroubi (ChainComplex C ℕ)`

@@ -76,7 +76,8 @@ variable (K)
 open scoped Matrix
 
 variable {K} in
-/-- If `b` mod `p` spans `S/p` as `R/p`-space, then `b` itself spans `Frac(S)` as `K`-space.
+/--
+If `b` mod `p` spans `S/p` as `R/p`-space, then `b` itself spans `Frac(S)` as `K`-space.
 
 Here,
 
@@ -177,7 +178,8 @@ theorem FinrankQuotientMap.span_eq_top [IsDomain R] [IsDomain S] [Algebra K L] [
 
 variable [hRK : IsFractionRing R K]
 
-/-- Let `V` be a vector space over `K = Frac(R)`, `S / R` a ring extension
+/--
+Let `V` be a vector space over `K = Frac(R)`, `S / R` a ring extension
 and `V'` a module over `S`. If `b`, in the intersection `V''` of `V` and `V'`,
 is linear independent over `S` in `V'`, then it is linear independent over `R` in `V`.
 

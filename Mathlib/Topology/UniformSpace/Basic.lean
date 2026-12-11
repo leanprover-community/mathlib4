@@ -480,9 +480,11 @@ instance [Subsingleton α] : Unique (UniformSpace α) where
   uniq u := bot_unique <| le_principal_iff.2 <| by
     rw [SetRel.id, ← diagonal, diagonal_eq_univ]; exact univ_mem
 
-/-- Given `f : α → β` and a uniformity `u` on `β`, the inverse image of `u` under `f`
+/--
+Given `f : α → β` and a uniformity `u` on `β`, the inverse image of `u` under `f`
   is the inverse image in the filter sense of the induced function `α × α → β × β`.
-  See note [reducible non-instances]. -/
+  See note [reducible non-instances].
+-/
 abbrev UniformSpace.comap (f : α → β) (u : UniformSpace β) : UniformSpace α where
   uniformity := 𝓤[u].comap fun p : α × α => (f p.1, f p.2)
   symm := by
@@ -549,10 +551,12 @@ theorem uniformContinuous_comap' {f : γ → β} {g : α → γ} [v : UniformSpa
   tendsto_comap_iff.2 h
 
 set_option warn.classDefReducibility false in
-/-- Given `f : α → β` and a uniformity `u` on `α`, the image of `u` under `f`
+/--
+Given `f : α → β` and a uniformity `u` on `α`, the image of `u` under `f`
 is the finest uniformity on `β` making the map `f` uniformly continuous.
 You almost _never_ want to put this as an instance on a type,
-and it does not always agree with the coinduced topology. -/
+and it does not always agree with the coinduced topology.
+-/
 def UniformSpace.map (f : α → β) (u : UniformSpace α) : UniformSpace β :=
   UniformSpace.generateFilter (𝓤[u].map (Prod.map f f))
 

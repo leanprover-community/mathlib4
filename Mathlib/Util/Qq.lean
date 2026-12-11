@@ -44,16 +44,20 @@ def inferTypeQ' (e : Expr) : MetaM ((u : Level) × (α : Q(Type $u)) × Q($α)) 
 
 theorem QuotedDefEq.rfl {u : Level} {α : Q(Sort u)} {a : Q($α)} : @QuotedDefEq u α a a := ⟨⟩
 
-/-- Return a local declaration whose type is definitionally equal to `sort`.
+/--
+Return a local declaration whose type is definitionally equal to `sort`.
 
-This is a Qq version of `Lean.Meta.findLocalDeclWithType?` -/
+This is a Qq version of `Lean.Meta.findLocalDeclWithType?`
+-/
 def findLocalDeclWithTypeQ? {u : Level} (sort : Q(Sort u)) : MetaM (Option Q($sort)) := do
   let some fvarId ← findLocalDeclWithType? q($sort) | return none
   return some <| .fvar fvarId
 
-/-- Returns a proof of `p : Prop` using `decide p`.
+/--
+Returns a proof of `p : Prop` using `decide p`.
 
-This is a Qq version of `Lean.Meta.mkDecideProof`. -/
+This is a Qq version of `Lean.Meta.mkDecideProof`.
+-/
 def mkDecideProofQ (p : Q(Prop)) : MetaM Q($p) := mkDecideProof p
 
 /-- Join a list of elements of type `α` into a container `β`.
@@ -77,16 +81,20 @@ def mkSetLiteralQ {u v : Level} {α : Q(Type u)} (β : Q(Type v))
   | [x] => q({$x})
   | x :: xs => q(Insert.insert $x $(mkSetLiteralQ β xs))
 
-/-- Returns the natural number literal `n` as used in the frontend. It is a `OfNat.ofNat`
+/--
+Returns the natural number literal `n` as used in the frontend. It is a `OfNat.ofNat`
 application. Recall that all theorems and definitions containing numeric literals are encoded using
 `OfNat.ofNat` applications in the frontend.
 
-This is a Qq version of `Lean.mkNatLit`. -/
+This is a Qq version of `Lean.mkNatLit`.
+-/
 def mkNatLitQ (n : Nat) : Q(Nat) := mkNatLit n
 
-/-- Returns the integer literal `n`.
+/--
+Returns the integer literal `n`.
 
-This is a Qq version of `Lean.mkIntLit`. -/
+This is a Qq version of `Lean.mkIntLit`.
+-/
 def mkIntLitQ (n : Int) : Q(Int) := mkIntLit n
 
 /-- Build the numeral of the integer `i` in `α`: `mkNumeral` on the absolute value, negated if

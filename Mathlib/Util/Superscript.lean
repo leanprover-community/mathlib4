@@ -11,10 +11,12 @@ public import Mathlib.Init
 # A parser for superscripts and subscripts
 
 This is intended for use in local notations. Basic usage is:
+
 ```
 local syntax:arg term:max superscript(term) : term
 local macro_rules | `($a:term $b:superscript) => `($a ^ $b)
 ```
+
 where `superscript(term)` indicates that it will parse a superscript, and the `$b:superscript`
 antiquotation binds the `term` argument of the superscript. Given a notation like this,
 the expression `2⁶⁴` parses and expands to `2 ^ 64`.
@@ -258,13 +260,15 @@ def superscript.parenthesizer := Superscript.scriptParser.parenthesizer ``supers
 def superscript.formatter :=
   Superscript.scriptParser.formatter "superscript" .superscript ``superscript
 
-/-- Shorthand for `superscript(term)`.
+/--
+Shorthand for `superscript(term)`.
 
 This is needed because the initializer below does not always run, and if it has not run then
 downstream parsers using the combinators will crash.
 
 See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476
-for some context. -/
+for some context.
+-/
 @[term_parser]
 def superscriptTerm := leading_parser (withAnonymousAntiquot := false) superscript termParser
 
@@ -297,13 +301,15 @@ def subscript.parenthesizer := Superscript.scriptParser.parenthesizer ``subscrip
 @[combinator_formatter subscript]
 def subscript.formatter := Superscript.scriptParser.formatter "subscript" .subscript ``subscript
 
-/-- Shorthand for `subscript(term)`.
+/--
+Shorthand for `subscript(term)`.
 
 This is needed because the initializer below does not always run, and if it has not run then
 downstream parsers using the combinators will crash.
 
 See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Non-builtin.20parser.20aliases/near/365125476
-for some context. -/
+for some context.
+-/
 @[term_parser]
 def subscriptTerm := leading_parser (withAnonymousAntiquot := false) subscript termParser
 

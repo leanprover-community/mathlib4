@@ -91,7 +91,8 @@ end coe
 
 end GenContFract.Pair
 
-/-- A _generalised continued fraction_ (gcf) is a potentially infinite expression of the form
+/--
+A _generalised continued fraction_ (gcf) is a potentially infinite expression of the form
 $$
   h + \dfrac{a_0}
             {b_0 + \dfrac{a_1}
@@ -166,7 +167,8 @@ end coe
 
 end GenContFract
 
-/-- A generalized continued fraction is a _simple continued fraction_ if all partial numerators are
+/--
+A generalized continued fraction is a _simple continued fraction_ if all partial numerators are
 equal to one.
 $$
   h + \dfrac{1}
@@ -181,7 +183,8 @@ def GenContFract.IsSimpContFract (g : GenContFract α)
   ∀ (n : ℕ) (aₙ : α), g.partNums.get? n = some aₙ → aₙ = 1
 
 variable (α) in
-/-- A _simple continued fraction_ (scf) is a generalized continued fraction (gcf) whose partial
+/--
+A _simple continued fraction_ (scf) is a generalized continued fraction (gcf) whose partial
 numerators are equal to one.
 $$
   h + \dfrac{1}
@@ -224,7 +227,8 @@ def SimpContFract.IsContFract [One α] [Zero α] [LT α]
     (↑s : GenContFract α).partDens.get? n = some bₙ → 0 < bₙ
 
 variable (α) in
-/-- A _(regular) continued fraction_ ((r)cf) is a simple continued fraction (scf) whose partial
+/--
+A _(regular) continued fraction_ ((r)cf) is a simple continued fraction (scf) whose partial
 denominators are all positive. It is the subtype of scfs that satisfy `SimpContFract.IsContFract`.
 -/
 def ContFract [One α] [Zero α] [LT α] :=

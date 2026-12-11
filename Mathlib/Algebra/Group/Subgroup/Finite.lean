@@ -253,15 +253,19 @@ instance fintypeMrange {M N : Type*} [Monoid M] [Monoid N] [Fintype M] [Decidabl
     (f : M →* N) : Fintype (mrange f) :=
   Set.fintypeRange f
 
-/-- The range of a finite group under a group homomorphism is finite.
+/--
+The range of a finite group under a group homomorphism is finite.
 
 Note: this instance can form a diamond with `Subtype.fintype` or `Subgroup.fintype` in the
-presence of `Fintype N`. -/
+presence of `Fintype N`.
+-/
 @[to_additive
-/-- The range of a finite additive group under an additive group homomorphism is finite.
+/--
+The range of a finite additive group under an additive group homomorphism is finite.
 
 Note: this instance can form a diamond with `Subtype.fintype` or `Subgroup.fintype` in the
-presence of `Fintype N`. -/]
+presence of `Fintype N`.
+-/]
 instance fintypeRange [Fintype G] [DecidableEq N] (f : G →* N) : Fintype (range f) :=
   Set.fintypeRange f
 

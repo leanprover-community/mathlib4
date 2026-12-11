@@ -16,9 +16,11 @@ import Mathlib.Tactic.ENatToNat
 # Non-primitive corecursion for sequences
 
 Primitive corecursive definition of the form
+
 ```
 def foo (x : X) := hd x :: foo (tlArg x)
 ```
+
 (where hd and tlArg are arbitrary functions) can be encoded via the corecursor `Seq.corec`.
 
 It is not enough, however, to define multiplication and `powser` operation for multiseries.
@@ -31,9 +33,11 @@ A function `f : Seq α → Seq α` is called _friendly_ if for all `n : ℕ` the
 `f s` depends only on the `n`-prefix of its input `s`.
 
 In this file we develop a theory that justifies corecursive definitions of the form
+
 ```
 def foo (x : X) := hd x :: f (foo (tlArg x))
 ```
+
 where f is friendly.
 
 ## Main definitions

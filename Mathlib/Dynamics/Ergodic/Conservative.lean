@@ -49,9 +49,11 @@ variable {α : Type*} [MeasurableSpace α] {f : α → α} {s : Set α} {μ : Me
 
 open Measure
 
-/-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is
+/--
+We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is
 _conservative_ if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
-returns back to `s` under some iteration of `f`. -/
+returns back to `s` under some iteration of `f`.
+-/
 structure Conservative (f : α → α) (μ : Measure α) : Prop extends QuasiMeasurePreserving f μ μ where
   /-- If `f` is a conservative self-map and `s` is a measurable set of nonzero measure,
   then there exists a point `x ∈ s` that returns to `s` under a non-zero iteration of `f`. -/

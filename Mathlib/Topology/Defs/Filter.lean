@@ -24,15 +24,12 @@ as well as other definitions that rely on `Filter`s.
 * `nhds x`: the filter of neighborhoods of a point in a topological space,
   denoted by `𝓝 x` in the `Topology` scope.
   A set is called a neighborhood of `x`, if it includes an open set around `x`.
-
 * `nhdsWithin x s`: the filter of neighborhoods of a point within a set,
   defined as `𝓝 x ⊓ 𝓟 s` and denoted by `𝓝[s] x`.
   We also introduce notation for some special sets `s`, see below.
-
 * `nhdsSet s`: the filter of neighborhoods of a set in a topological space,
   denoted by `𝓝ˢ s` in the `Topology` scope.
   A set `t` is called a neighborhood of `s`, if it includes an open set that includes `s`.
-
 * `nhdsSetWithin s t`: the filter of neighborhoods of a set `s` within another set `t`,
   defined as `𝓝ˢ s ⊓ 𝓟 t` and denoted by `𝓝ˢ[t] s` in the `Topology` scope.
 * `nhdsKer s`: The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods.
@@ -57,11 +54,9 @@ as well as other definitions that rely on `Filter`s.
   otherwise it is `Classical.choice _`.
 
   In a Hausdorff topological space, the limit is unique if it exists.
-
 * `Ultrafilter.lim f`: a limit of an ultrafilter `f`,
   defined as the limit of `(f : Filter X)`
   with a proof of `Nonempty X` deduced from existence of an ultrafilter on `X`.
-
 * `limUnder f g`: a limit of a filter `f` along a function `g`, defined as `lim (Filter.map g f)`.
 
 ### Cluster points and accumulation points
@@ -167,8 +162,10 @@ def nhdsSetWithin (s t : Set X) : Filter X := 𝓝ˢ s ⊓ 𝓟 t
 
 @[inherit_doc] scoped[Topology] notation "𝓝ˢ[" t "] " s:100 => nhdsSetWithin s t
 
-/-- The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods. In an
-Alexandrov-discrete space, this is the smallest neighborhood of the set. -/
+/--
+The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods. In an
+Alexandrov-discrete space, this is the smallest neighborhood of the set.
+-/
 def nhdsKer (s : Set X) : Set X := (𝓝ˢ s).ker
 
 /-- A function between topological spaces is continuous at a point `x₀`
@@ -202,7 +199,8 @@ hold:
 * `y` is a cluster point of the filter `pure x = 𝓟 {x}`.
 
 This relation defines a `Preorder` on `X`. If `X` is a T₀ space, then this `Preorder` is a
-`PartialOrder`. If `X` is a T₁ space, then this `PartialOrder` is trivial: `x ⤳ y ↔ x = y`. -/
+`PartialOrder`. If `X` is a T₁ space, then this `PartialOrder` is trivial: `x ⤳ y ↔ x = y`.
+-/
 def Specializes (x y : X) : Prop := 𝓝 x ≤ 𝓝 y
 
 @[inherit_doc]
@@ -267,10 +265,12 @@ noncomputable def Filter.limUnder {α : Type*} [Nonempty X] (f : Filter α) (g :
 
 end Lim
 
-/-- A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
+/--
+A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
 Also known as an accumulation point or a limit point, but beware that terminology varies.
 This is _not_ the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib.
-See `mem_closure_iff_clusterPt` in particular. -/
+See `mem_closure_iff_clusterPt` in particular.
+-/
 def ClusterPt (x : X) (F : Filter X) : Prop :=
   NeBot (𝓝 x ⊓ F)
 
@@ -303,28 +303,33 @@ class NoncompactSpace : Prop where
   /-- In a noncompact space, `Set.univ` is not a compact set. -/
   noncompact_univ : ¬IsCompact (Set.univ : Set X)
 
-/-- We say that a topological space is a _weakly locally compact space_,
-if each point of this space admits a compact neighborhood. -/
+/--
+We say that a topological space is a _weakly locally compact space_,
+if each point of this space admits a compact neighborhood.
+-/
 class WeaklyLocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every point of a weakly locally compact space admits a compact neighborhood. -/
   exists_compact_mem_nhds (x : X) : ∃ s, IsCompact s ∧ s ∈ 𝓝 x
 
 export WeaklyLocallyCompactSpace (exists_compact_mem_nhds)
 
-/-- There are various definitions of "locally compact space" in the literature,
+/--
+There are various definitions of "locally compact space" in the literature,
 which agree for Hausdorff spaces but not in general.
 This one is the precise condition on X needed
 for the evaluation map `C(X, Y) × X → Y` to be continuous for all `Y`
 when `C(X, Y)` is given the compact-open topology.
 
 See also `WeaklyLocallyCompactSpace`, a typeclass that only assumes
-that each point has a compact neighborhood. -/
+that each point has a compact neighborhood.
+-/
 class LocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a locally compact space,
   every neighbourhood of every point contains a compact neighbourhood of that same point. -/
   local_compact_nhds : ∀ (x : X), ∀ n ∈ 𝓝 x, ∃ s ∈ 𝓝 x, s ⊆ n ∧ IsCompact s
 
-/-- We say that `X` and `Y` are a locally compact pair of topological spaces,
+/--
+We say that `X` and `Y` are a locally compact pair of topological spaces,
 if for any continuous map `f : X → Y`, a point `x : X`, and a neighbourhood `s ∈ 𝓝 (f x)`,
 there exists a compact neighbourhood `K ∈ 𝓝 x` such that `f` maps `K` to `s`.
 

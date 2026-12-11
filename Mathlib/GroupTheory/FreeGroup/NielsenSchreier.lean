@@ -72,7 +72,8 @@ A groupoid `G` is free when we have the following data:
   by assigning labels in `X` to the generating arrows.
 
 This definition is nonstandard. Normally one would require that functors `G ⥤ X`
-to any _groupoid_ `X` are given by graph homomorphisms from `generators`. -/
+to any _groupoid_ `X` are given by graph homomorphisms from `generators`.
+-/
 class IsFreeGroupoid (G) [Groupoid.{v} G] where
   quiverGenerators : Quiver.{v} (IsFreeGroupoid.Generators G)
   of : ∀ {a b : IsFreeGroupoid.Generators G}, (a ⟶ b) → ((show G from a) ⟶ b)

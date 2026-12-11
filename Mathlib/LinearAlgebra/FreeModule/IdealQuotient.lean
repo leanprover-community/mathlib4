@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 
-/-! # Ideals in free modules over PIDs
+/-!
+# Ideals in free modules over PIDs
 
 ## Main results
 

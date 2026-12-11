@@ -297,7 +297,8 @@ theorem Basis.card_le_card_of_linearIndependent_aux {R : Type*} [Semiring R] [St
   simpa using linearIndependent_le_basis (Pi.basisFun R (Fin n)) v h
 
 -- When the basis is not infinite this need not be true!
-/-- Over any ring `R` satisfying the strong rank condition,
+/--
+Over any ring `R` satisfying the strong rank condition,
 if `b` is an infinite basis for a module `M`,
 then every maximal linearly independent set has the same cardinality as `b`.
 

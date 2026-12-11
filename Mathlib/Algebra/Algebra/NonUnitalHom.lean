@@ -75,10 +75,12 @@ class NonUnitalAlgSemiHomClass (F : Type*) {R S : outParam Type*} [Monoid R] [Mo
     [DistribMulAction R A] [DistribMulAction S B] [FunLike F A B] : Prop
     extends DistribMulActionSemiHomClass F φ A B, MulHomClass F A B
 
-/-- `NonUnitalAlgHomClass F R A B` asserts `F` is a type of bundled algebra homomorphisms
+/--
+`NonUnitalAlgHomClass F R A B` asserts `F` is a type of bundled algebra homomorphisms
 from `A` to `B` which are `R`-linear.
 
-  This is an abbreviation to `NonUnitalAlgSemiHomClass F (MonoidHom.id R) A B` -/
+  This is an abbreviation to `NonUnitalAlgSemiHomClass F (MonoidHom.id R) A B`
+-/
 abbrev NonUnitalAlgHomClass (F : Type*) (R A B : outParam Type*)
     [Monoid R] [NonUnitalNonAssocSemiring A] [NonUnitalNonAssocSemiring B]
     [DistribMulAction R A] [DistribMulAction R B] [FunLike F A B] :=
@@ -343,9 +345,11 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
     (inverse' f g k h₁ h₂ : B → A) = g :=
   rfl
 
-/-! ### Operations on the product type
+/-!
+### Operations on the product type
 
-Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
+Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod).
+-/
 
 section Prod
 

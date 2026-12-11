@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 
-/-! # Smooth embeddings
+/-!
+# Smooth embeddings
 
 In this file, we define `C^n` embeddings between `C^n` manifolds.
 This will be useful to define embedded submanifolds.

@@ -147,8 +147,10 @@ lemma isStronglyCartesian_of_exists_isCartesian (p : 𝒳 ⥤ 𝒮) (h : ∀ (a 
   apply IsStronglyCartesian.map_uniq p (p.map φ) ψ rfl φ'
   simp [hπ_comp, Φ]
 
-/-- Alternate constructor for `IsFibered`, a functor `p : 𝒳 ⥤ 𝒴` is fibered if any diagram of the
+/--
+Alternate constructor for `IsFibered`, a functor `p : 𝒳 ⥤ 𝒴` is fibered if any diagram of the
 form
+
 ```
           a
           -
@@ -156,7 +158,8 @@ form
           v
 R --f--> p(a)
 ```
-admits a strongly Cartesian lift `b ⟶ a` of `f`. -/
+admits a strongly Cartesian lift `b ⟶ a` of `f`.
+-/
 lemma of_exists_isStronglyCartesian {p : 𝒳 ⥤ 𝒮}
     (h : ∀ (a : 𝒳) (R : 𝒮) (f : R ⟶ p.obj a),
       ∃ (b : 𝒳) (φ : b ⟶ a), IsStronglyCartesian p f φ) :
@@ -170,7 +173,8 @@ lemma of_exists_isStronglyCartesian {p : 𝒳 ⥤ 𝒮}
     have : p.IsStronglyCartesian g ψ := isStronglyCartesian_of_exists_isCartesian p h _ _
     inferInstance
 
-/-- Given a diagram
+/--
+Given a diagram
 ```
                   a
                   -
@@ -178,7 +182,8 @@ lemma of_exists_isStronglyCartesian {p : 𝒳 ⥤ 𝒮}
                   v
 T --g--> R --f--> S
 ```
-we have an isomorphism `T ×_S a ≅ T ×_R (R ×_S a)` -/
+we have an isomorphism `T ×_S a ≅ T ×_R (R ×_S a)`
+-/
 noncomputable def pullbackPullbackIso {p : 𝒳 ⥤ 𝒮} [IsFibered p]
     {R S T : 𝒮} {a : 𝒳} (ha : p.obj a = S) (f : R ⟶ S) (g : T ⟶ R) :
       pullbackObj ha (g ≫ f) ≅ pullbackObj (pullbackObj_proj ha f) g :=

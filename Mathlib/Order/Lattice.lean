@@ -332,9 +332,11 @@ theorem inf_eq_minDefault [SemilatticeInf α] [DecidableLE α] [@Std.Total α (�
   split_ifs with h'
   exacts [inf_of_le_left h', inf_of_le_right <| (total_of (· ≤ ·) x y).resolve_left h']
 
-/-- A lattice with total order is a linear order.
+/--
+A lattice with total order is a linear order.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev Lattice.toLinearOrder (α : Type u) [Lattice α] [DecidableEq α]
     [DecidableLE α] [DecidableLT α] [@Std.Total α (· ≤ ·)] : LinearOrder α where
   toDecidableLE := ‹_›
@@ -638,11 +640,15 @@ end Prod
 
 namespace Subtype
 
-/-- A subtype forms a `⊔`-semilattice if `⊔` preserves the property.
-See note [reducible non-instances]. -/
+/--
+A subtype forms a `⊔`-semilattice if `⊔` preserves the property.
+See note [reducible non-instances].
+-/
 @[to_dual (rename := Psup → Pinf)
-/-- A subtype forms a `⊓`-semilattice if `⊓` preserves the property.
-See note [reducible non-instances]. -/]
+/--
+A subtype forms a `⊓`-semilattice if `⊓` preserves the property.
+See note [reducible non-instances].
+-/]
 protected abbrev semilatticeSup [SemilatticeSup α] {P : α → Prop}
     (Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y)) :
     SemilatticeSup { x : α // P x } where
@@ -651,8 +657,10 @@ protected abbrev semilatticeSup [SemilatticeSup α] {P : α → Prop}
   le_sup_right _ _ := le_sup_right
   sup_le _ _ _ h1 h2 := sup_le h1 h2
 
-/-- A subtype forms a lattice if `⊔` and `⊓` preserve the property.
-See note [reducible non-instances]. -/
+/--
+A subtype forms a lattice if `⊔` and `⊓` preserve the property.
+See note [reducible non-instances].
+-/
 protected abbrev lattice [Lattice α] {P : α → Prop} (Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y))
     (Pinf : ∀ ⦃x y⦄, P x → P y → P (x ⊓ y)) : Lattice { x : α // P x } where
   __ := Subtype.semilatticeInf Pinf
@@ -675,9 +683,11 @@ end Subtype
 
 section lift
 
-/-- A type endowed with `⊔` is a `SemilatticeSup`, if it admits an injective map that
+/--
+A type endowed with `⊔` is a `SemilatticeSup`, if it admits an injective map that
 preserves `⊔` to a `SemilatticeSup`.
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual /-- A type endowed with `⊓` is a `SemilatticeInf`, if it admits an injective map that
 preserves `⊓` to a `SemilatticeInf`.
 See note [reducible non-instances]. -/]
@@ -699,9 +709,11 @@ protected abbrev Function.Injective.semilatticeSup [Max α] [LE α] [LT α] [Sem
     rw [map_sup]
     exact sup_le ha hb
 
-/-- A type endowed with `⊔` and `⊓` is a `Lattice`, if it admits an injective map that
+/--
+A type endowed with `⊔` and `⊓` is a `Lattice`, if it admits an injective map that
 preserves `⊔` and `⊓` to a `Lattice`.
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual self (reorder := 3 4, le (x y), lt (x y), map_inf map_sup)]
 protected abbrev Function.Injective.lattice [Max α] [Min α] [LE α] [LT α] [Lattice β]
     (f : α → β) (hf_inj : Function.Injective f)
@@ -711,9 +723,11 @@ protected abbrev Function.Injective.lattice [Max α] [Min α] [LE α] [LT α] [L
   __ := hf_inj.semilatticeSup f le lt map_sup
   __ := hf_inj.semilatticeInf f le lt map_inf
 
-/-- A type endowed with `⊔` and `⊓` is a `DistribLattice`, if it admits an injective map that
+/--
+A type endowed with `⊔` and `⊓` is a `DistribLattice`, if it admits an injective map that
 preserves `⊔` and `⊓` to a `DistribLattice`.
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 @[to_dual self (reorder := 3 4, le (x y), lt (x y), map_inf map_sup)]
 protected abbrev Function.Injective.distribLattice [Max α] [Min α] [LE α] [LT α] [DistribLattice β]
     (f : α → β) (hf_inj : Function.Injective f)
@@ -725,8 +739,10 @@ protected abbrev Function.Injective.distribLattice [Max α] [Min α] [LE α] [LT
     rw [← le, map_inf, map_sup, map_sup, map_sup, map_inf]
     exact le_sup_inf
 
-/-- A subtype forms a distributive lattice if `⊔` and `⊓` preserve the property.
-See note [reducible non-instances]. -/
+/--
+A subtype forms a distributive lattice if `⊔` and `⊓` preserve the property.
+See note [reducible non-instances].
+-/
 protected abbrev Subtype.distribLattice [DistribLattice α] {P : α → Prop}
     (Psup : ∀ ⦃s t : α⦄, P s → P t → P (s ⊔ t)) (Pinf : ∀ ⦃s t : α⦄, P s → P t → P (s ⊓ t)) :
     DistribLattice (Subtype P) :=

@@ -8,7 +8,8 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Inv
 
-/-! # Equivalence between fintypes
+/-!
+# Equivalence between fintypes
 
 This file contains some basic results on equivalences where one or both
 sides of the equivalence are `Fintype`s.

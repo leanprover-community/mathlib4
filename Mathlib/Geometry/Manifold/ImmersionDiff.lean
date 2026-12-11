@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-/-! # Immersions in the sense of differentials
+/-!
+# Immersions in the sense of differentials
 
 Given a map `f : M → N` between manifolds, we say `f` is an immersion in the sense of differentials
 at `x` if and only if the `mfderiv` of `f` at `x` _splits_, i.e. admits a continuous left inverse.

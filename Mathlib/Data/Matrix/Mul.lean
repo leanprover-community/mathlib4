@@ -68,7 +68,8 @@ section DotProduct
 
 variable [Fintype m] [Fintype n]
 
-/-- `dotProduct v w` is the sum of the entrywise products `v i * w i`.
+/--
+`dotProduct v w` is the sum of the entrywise products `v i * w i`.
 
 This is available in bundled forms as:
 
@@ -302,7 +303,8 @@ open Matrix
 
 namespace Matrix
 
-/-- `M * N` is the usual product of matrices `M` and `N`, i.e. we have that
+/--
+`M * N` is the usual product of matrices `M` and `N`, i.e. we have that
 `(M * N) i k` is the dot product of the `i`-th row of `M` by the `k`-th column of `N`.
 This is currently only defined when `m` is finite.
 

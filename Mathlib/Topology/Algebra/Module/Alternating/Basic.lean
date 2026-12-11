@@ -30,7 +30,8 @@ multilinear map, alternating map, continuous
 open Function Matrix
 open scoped Nat
 
-/-- A continuous alternating map from `ι → M` to `N`, denoted `M [⋀^ι]→L[R] N`,
+/--
+A continuous alternating map from `ι → M` to `N`, denoted `M [⋀^ι]→L[R] N`,
 is a continuous map that is
 
 * multilinear : `f (update m i (c • x)) = c • f (update m i x)` and

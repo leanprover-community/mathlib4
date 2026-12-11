@@ -229,13 +229,15 @@ section SMul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f f' : ℝ → ℝ} {g g' : ℝ → E}
 
-/-- Change of variables, general form. If `f` is continuous on `[a, b]` and has
+/--
+Change of variables, general form. If `f` is continuous on `[a, b]` and has
 right-derivative `f'` in `(a, b)`, `g` is continuous on `f '' (a, b)` and integrable on
 `f '' [a, b]`, and `f' x • (g ∘ f) x` is integrable on `[a, b]`,
 then we can substitute `u = f x` to get `∫ x in a..b, f' x • (g ∘ f) x = ∫ u in f a..f b, g u`.
 
 If the function `f` is monotone or antitone, see also `integral_deriv_smul_comp_of_deriv_nonneg`
-and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`. -/
+and `integral_deriv_smul_comp_of_deriv_nonpos` dropping all assumptions on `g`.
+-/
 theorem integral_deriv_smul_comp''' (hf : ContinuousOn f [[a, b]])
     (hff' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivWithinAt f (f' x) (Ioi x) x)
     (hg_cont : ContinuousOn g (f '' Ioo (min a b) (max a b))) (hg1 : IntegrableOn g (f '' [[a, b]]))
@@ -489,7 +491,8 @@ theorem integral_comp_mul_deriv''' {a b : ℝ} {f f' : ℝ → ℝ} {g : ℝ →
   have hg2' : IntegrableOn (fun x ↦ f' x • (g ∘ f) x) [[a, b]] := by simpa [mul_comm] using hg2
   simpa [mul_comm] using integral_deriv_smul_comp''' hf hff' hg_cont hg1 hg2'
 
-/-- Change of variables for continuous integrands. If `f` is continuous on `[a, b]` and has
+/--
+Change of variables for continuous integrands. If `f` is continuous on `[a, b]` and has
 continuous right-derivative `f'` in `(a, b)`, and `g` is continuous on `f '' [a, b]` then we can
 substitute `u = f x` to get `∫ x in a..b, (g ∘ f) x * f' x = ∫ u in f a..f b, g u`.
 -/
@@ -499,7 +502,8 @@ theorem integral_comp_mul_deriv'' {f f' g : ℝ → ℝ} (hf : ContinuousOn f [[
     (∫ x in a..b, (g ∘ f) x * f' x) = ∫ u in f a..f b, g u := by
   simpa [mul_comm] using integral_deriv_smul_comp'' hf hff' hf' hg
 
-/-- Change of variables. If `f` has continuous derivative `f'` on `[a, b]`,
+/--
+Change of variables. If `f` has continuous derivative `f'` on `[a, b]`,
 and `g` is continuous on `f '' [a, b]`, then we can substitute `u = f x` to get
 `∫ x in a..b, (g ∘ f) x * f' x = ∫ u in f a..f b, g u`.
 Compared to `intervalIntegral.integral_comp_mul_deriv` we only require that `g` is continuous on
@@ -510,7 +514,8 @@ theorem integral_comp_mul_deriv' {f f' g : ℝ → ℝ} (h : ∀ x ∈ uIcc a b,
     (∫ x in a..b, (g ∘ f) x * f' x) = ∫ x in f a..f b, g x := by
   simpa [mul_comm] using integral_deriv_smul_comp' h h' hg
 
-/-- Change of variables, most common version. If `f` has continuous derivative `f'` on `[a, b]`,
+/--
+Change of variables, most common version. If `f` has continuous derivative `f'` on `[a, b]`,
 and `g` is continuous, then we can substitute `u = f x` to get
 `∫ x in a..b, (g ∘ f) x * f' x = ∫ u in f a..f b, g u`.
 -/

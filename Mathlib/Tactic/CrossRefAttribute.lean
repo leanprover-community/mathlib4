@@ -150,7 +150,8 @@ def escapeFormatting (str : String) : String :=
     -- Therefore, let's just escape everything and be sure it won't be misinterpreted.
     if c.isAscii && !c.isAlphanum then acc.push '\\' |>.push c else acc.push c
 
-/-- Append a cross-reference link to the docstring of `decl` and record it in `tagExt`.
+/--
+Append a cross-reference link to the docstring of `decl` and record it in `tagExt`.
 This is the database-agnostic core of every cross-reference attribute's `add` handler.
 
 TODO: due to the docstring extension being `.async .asyncEnv`, this can only add new docstrings
@@ -324,18 +325,22 @@ def pibaseIdParser : Parser :=
 
 /-! ### DLMF parser -/
 
-/-- `dlmfId` is the node kind of DLMF references:
+/--
+`dlmfId` is the node kind of DLMF references:
 generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
 See https://dlmf.nist.gov/help/cite for more details on the permalink format.
 Note that while underscores are not mentioned in the DLMF permalink table, they are
-supported and present in some actual links for equations. -/
+supported and present in some actual links for equations.
+-/
 abbrev dlmfIdKind : SyntaxNodeKind := `dlmfId
 
-/-- The main parser for DLMF references:
+/--
+The main parser for DLMF references:
 generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
 See https://dlmf.nist.gov/help/cite for more details on the permalink format.
 Note that while underscores are not mentioned in the DLMF permalink table, they are
-supported and present in some actual links for equations. -/
+supported and present in some actual links for equations.
+-/
 def dlmfIdFn : ParserFn := fun c s =>
   let i := s.pos
   let s := takeWhileFn (fun c => c.isAlphanum || c == '.' || c == '_') c s
@@ -522,7 +527,8 @@ initialize Lean.registerBuiltinAttribute {
 
 /-! ### Wikidata attribute -/
 
-/-- The `wikidata` attribute.
+/--
+The `wikidata` attribute.
 Use it as `@[wikidata Q12345 "Optional comment"]` to associate a Mathlib declaration with
 the corresponding [Wikidata](https://www.wikidata.org) item.
 
@@ -565,11 +571,13 @@ initialize Lean.registerBuiltinAttribute {
 /-! ### π-Base attribute -/
 
 -- This parser should track the possible values of `PiBaseTopic`.
-/-- The topic identifying a π-Base database. Possible values:
+/--
+The topic identifying a π-Base database. Possible values:
 
 * `topology`
 
-This list will be expanded in the future. -/
+This list will be expanded in the future.
+-/
 syntax pibaseTopic := &"topology"
 
 /-- Get the `PiBaseTopic` from a syntax key. -/
@@ -577,7 +585,8 @@ def getPiBaseTopic? : TSyntax ``pibaseTopic → Option PiBaseTopic
   | `(pibaseTopic| topology) => some .topology
   | _ => none
 
-/-- The `pibase` attribute.
+/--
+The `pibase` attribute.
 Use it as `@[pibase <topic> P000001 "Optional comment"]` to associate a Mathlib declaration with
 the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
 
@@ -627,7 +636,8 @@ initialize Lean.registerBuiltinAttribute {
 
 /-! ### OEIS attribute -/
 
-/-- The `oeis` attribute.
+/--
+The `oeis` attribute.
 Use it as `@[oeis A123456 "Optional comment"]` to associate a Mathlib declaration with
 the corresponding [OEIS](https://oeis.org/) item.
 
@@ -685,58 +695,72 @@ def traceCrossRefs (db : Database) (verbose : Bool := false) :
 `#stacks_tags` retrieves all declarations that have the `stacks` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#stacks_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := stacksTags) "#stacks_tags" tk:("!")? : command =>
   traceCrossRefs .stacks (tk.isSome)
 
-/-- The `#kerodon_tags` command retrieves all declarations that have the `kerodon` attribute.
+/--
+The `#kerodon_tags` command retrieves all declarations that have the `kerodon` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#kerodon_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := kerodonTags) "#kerodon_tags" tk:("!")? : command =>
   traceCrossRefs .kerodon (tk.isSome)
 
-/-- The `#wikidata_tags` command retrieves all declarations that have the `wikidata` attribute.
+/--
+The `#wikidata_tags` command retrieves all declarations that have the `wikidata` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#wikidata_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := wikidataTags) "#wikidata_tags" tk:("!")? : command =>
   traceCrossRefs .wikidata (tk.isSome)
 
-/-- The `#lmfdb_tags` command retrieves all declarations that have the `lmfdb` attribute.
+/--
+The `#lmfdb_tags` command retrieves all declarations that have the `lmfdb` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#lmfdb_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := lmfdbTags) "#lmfdb_tags" tk:("!")? : command =>
   traceCrossRefs .lmfdb (tk.isSome)
 
-/-- The `#pibase_tags topic` command retrieves all declarations that have the `pibase` attribute
+/--
+The `#pibase_tags topic` command retrieves all declarations that have the `pibase` attribute
 with the given topic.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#pibase_tags! topic` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
@@ -744,24 +768,30 @@ elab (name := pibaseTags) "#pibase_tags" tk:("!")? ppSpace topic:pibaseTopic : c
   let some topic := getPiBaseTopic? topic | throwUnsupportedSyntax
   traceCrossRefs (.pibase topic) (tk.isSome)
 
-/-- The `#dlmf_tags` command retrieves all declarations that have the `dlmf` attribute.
+/--
+The `#dlmf_tags` command retrieves all declarations that have the `dlmf` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#dlmf_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := dlmfTags) "#dlmf_tags" tk:("!")? : command =>
   traceCrossRefs .dlmf (tk.isSome)
 
-/-- The `#oeis_tags` command retrieves all declarations that have the `oeis` attribute.
+/--
+The `#oeis_tags` command retrieves all declarations that have the `oeis` attribute.
 
 For each found declaration, it prints a line
+
 ```
 'declaration_name' corresponds to tag 'declaration_tag'.
 ```
+
 The variant `#oeis_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/

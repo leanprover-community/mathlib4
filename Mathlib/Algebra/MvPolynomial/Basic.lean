@@ -400,9 +400,11 @@ theorem ringHom_ext {A : Type*} [Semiring A] {f g : MvPolynomial σ R →+* A}
     apply MonoidHom.ext_mnat
     exact hX _
 
-/-- See note [partially-applied ext lemmas].
+/--
+See note [partially-applied ext lemmas].
 
-We set the priority higher than that of `AddMonoidAlgebra.ringHom_ext'`. -/
+We set the priority higher than that of `AddMonoidAlgebra.ringHom_ext'`.
+-/
 @[ext high + 1]
 theorem ringHom_ext' {A : Type*} [Semiring A] {f g : MvPolynomial σ R →+* A}
     (hC : f.comp C = g.comp C) (hX : ∀ i, f (X i) = g (X i)) : f = g :=
@@ -416,9 +418,11 @@ theorem is_id (f : MvPolynomial σ R →+* MvPolynomial σ R) (hC : f.comp C = C
     (hX : ∀ n : σ, f (X n) = X n) (p : MvPolynomial σ R) : f p = p :=
   hom_eq_hom f (RingHom.id _) hC hX p
 
-/-- See note [partially-applied ext lemmas].
+/--
+See note [partially-applied ext lemmas].
 
-We set the priority higher than that of `AddMonoidAlgebra.algHom_ext`. -/
+We set the priority higher than that of `AddMonoidAlgebra.algHom_ext`.
+-/
 @[ext high + 1]
 theorem algHom_ext' {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra R A] [Algebra R B]
     {f g : MvPolynomial σ A →ₐ[R] B}
@@ -428,9 +432,11 @@ theorem algHom_ext' {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra R A
     (h₂ : ∀ i, f (X i) = g (X i)) : f = g :=
   AlgHom.toRingHom_injective (MvPolynomial.ringHom_ext' congr($(h₁).toRingHom) h₂)
 
-/-- See note [partially-applied ext lemmas].
+/--
+See note [partially-applied ext lemmas].
 
-We set the priority higher than that of `MvPolynomial.algHom_ext'`. -/
+We set the priority higher than that of `MvPolynomial.algHom_ext'`.
+-/
 @[ext high + 2]
 theorem algHom_ext {A : Type*} [Semiring A] [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A}
     (hf : ∀ i : σ, f (X i) = g (X i)) : f = g :=

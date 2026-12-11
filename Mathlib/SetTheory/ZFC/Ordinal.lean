@@ -37,9 +37,11 @@ namespace ZFSet
 
 /-! ### Transitive sets -/
 
-/-- A transitive set is one where every element is a subset.
+/--
+A transitive set is one where every element is a subset.
 
-This is equivalent to being an infinite-open interval in the transitive closure of membership. -/
+This is equivalent to being an infinite-open interval in the transitive closure of membership.
+-/
 def IsTransitive (x : ZFSet) : Prop :=
   ∀ y ∈ x, y ⊆ x
 
@@ -104,11 +106,13 @@ alias ⟨IsTransitive.subset_powerset, _⟩ := isTransitive_iff_subset_powerset
 
 /-! ### Ordinals -/
 
-/-- A set `x` is a von Neumann ordinal when it's a transitive set, that's transitive under `∈`. We
+/--
+A set `x` is a von Neumann ordinal when it's a transitive set, that's transitive under `∈`. We
 prove that this further implies that `x` is well-ordered under `∈` in `isOrdinal_iff_isWellOrder`.
 
 The transitivity condition `a ∈ b → b ∈ c → a ∈ c` can be written without assuming `a ∈ x` and
-`b ∈ x`. The lemma `isOrdinal_iff_isTrans` shows this condition is equivalent to the usual one. -/
+`b ∈ x`. The lemma `isOrdinal_iff_isTrans` shows this condition is equivalent to the usual one.
+-/
 structure IsOrdinal (x : ZFSet) : Prop where
   /-- An ordinal is a transitive set. -/
   isTransitive : x.IsTransitive
@@ -269,9 +273,11 @@ end ZFSet
 namespace Ordinal
 open ZFSet
 
-/-- The von Neumann ordinal corresponding to a given `Ordinal`, as a `PSet`.
+/--
+The von Neumann ordinal corresponding to a given `Ordinal`, as a `PSet`.
 
-The elements of `o.toPSet` are all `a.toPSet` with `a < o`. -/
+The elements of `o.toPSet` are all `a.toPSet` with `a < o`.
+-/
 noncomputable def toPSet (o : Ordinal.{u}) : PSet.{u} :=
   ⟨o.ToType, fun a ↦ toPSet a⟩
 termination_by o

@@ -155,11 +155,13 @@ attribute [to_dual self (reorder := toSupSet toInfSet, isLUB_sSup isGLB_sInf)] C
 instance (priority := 100) CompleteLattice.toPartialOrder' [CompleteLattice α] : PartialOrder α :=
   inferInstance
 
-/-- Create a `CompleteLattice` from a `PartialOrder` and `InfSet`
+/--
+Create a `CompleteLattice` from a `PartialOrder` and `InfSet`
 that returns the greatest lower bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
 provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
 instance as
+
 ```
 instance : CompleteLattice my_T where
   inf := better_inf
@@ -203,11 +205,13 @@ def completeLatticeOfCompleteSemilatticeInf (α : Type*) [CompleteSemilatticeInf
     CompleteLattice α :=
   completeLatticeOfInf α fun s => isGLB_sInf s
 
-/-- Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
+/--
+Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
 that returns the least upper bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
 provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
 instance as
+
 ```
 instance : CompleteLattice my_T where
   inf := better_inf

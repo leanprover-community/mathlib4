@@ -297,13 +297,15 @@ theorem includeLeftRingHom_comp_algebraMap :
 section ext
 variable [Algebra R S] [Algebra S C] [IsScalarTower R S A] [IsScalarTower R S C]
 
-/-- A version of `TensorProduct.ext` for `AlgHom`.
+/--
+A version of `TensorProduct.ext` for `AlgHom`.
 
 Using this as the `@[ext]` lemma instead of `Algebra.TensorProduct.ext'` allows `ext` to apply
 lemmas specific to `A →ₐ[S] _` and `B →ₐ[R] _`; notably this allows recursion into nested tensor
 products of algebras.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[ext high]
 theorem ext ⦃f g : (A ⊗[R] B) →ₐ[S] C⦄
     (ha : f.comp includeLeft = g.comp includeLeft)
@@ -707,11 +709,13 @@ variable (R S A B : Type*)
 variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B] [Algebra R A] [Algebra S B]
 variable [Algebra R S] [Algebra R B] [IsScalarTower R S B]
 
-/-- Universal property of the base change of algebra.
+/--
+Universal property of the base change of algebra.
 
 An algebra map from the base change is equivalent to an algebra map over the base ring.
 
 In categorical terms, this is an adjunction between:
+
 1. `A ↦ S ⊗[R] A`, a functor `R-Alg ⥤ S-Alg` (the base change).
 2. `B ↦ B`, a functor `S-Alg ⥤ R-Alg` (the restriction).
 -/

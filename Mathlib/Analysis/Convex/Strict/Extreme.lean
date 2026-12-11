@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 
 import Mathlib.Algebra.CharP.Invertible
 
-/-! # Extreme points of (strictly convex) sets
+/-!
+# Extreme points of (strictly convex) sets
 
 This file collects some results of extreme points of (strictly convex) sets.
 

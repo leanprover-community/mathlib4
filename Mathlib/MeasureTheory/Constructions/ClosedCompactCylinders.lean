@@ -10,7 +10,8 @@ public import Mathlib.Topology.Compactness.CompactSystem
 
 import Mathlib.MeasureTheory.Constructions.Cylinders
 
-/-! # Cylinders with closed compact bases
+/-!
+# Cylinders with closed compact bases
 
 We define the set of all cylinders with closed compact bases. Those sets play a role in the
 proof of Kolmogorov's extension theorem.

@@ -348,7 +348,8 @@ theorem cauchy_schwarz_aux (x y : F) : normSqF (⟪x, y⟫ • x - ⟪x, x⟫ �
   push_cast
   ring
 
-/-- **Cauchy–Schwarz inequality**.
+/--
+**Cauchy–Schwarz inequality**.
 We need this for the `PreInnerProductSpace.Core` structure to prove the triangle inequality below
 when showing the core is a normed group and to take the quotient.
 

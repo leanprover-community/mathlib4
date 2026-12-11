@@ -351,8 +351,10 @@ lemma ext {P Q : AffineTargetMorphismProperty}
 def of (P : MorphismProperty Scheme) : AffineTargetMorphismProperty :=
   fun _ _ f _ ↦ P f
 
-/-- An `AffineTargetMorphismProperty` can be extended to a `MorphismProperty` such that it
-_never_ holds when the target is not affine -/
+/--
+An `AffineTargetMorphismProperty` can be extended to a `MorphismProperty` such that it
+_never_ holds when the target is not affine
+-/
 def toProperty (P : AffineTargetMorphismProperty) :
     MorphismProperty Scheme := fun _ _ f => ∃ h, @P _ _ f h
 
@@ -395,7 +397,8 @@ instance respectsIso_of
   · intro _ _ _ _ _ _; apply MorphismProperty.RespectsIso.precomp
   · intro _ _ _ _ _ _; apply MorphismProperty.RespectsIso.postcomp
 
-/-- We say that `P : AffineTargetMorphismProperty` is a local property if
+/--
+We say that `P : AffineTargetMorphismProperty` is a local property if
 1. `P` respects isomorphisms.
 2. If `P` holds for `f : X ⟶ Y`, then `P` holds for `f ∣_ Y.basicOpen r` for any
   global section `r`.

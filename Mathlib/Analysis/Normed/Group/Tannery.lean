@@ -30,7 +30,8 @@ open Filter
 open scoped Topology
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- **Tannery's theorem**: topological sums commute with termwise limits, when the norms of the
+/--
+**Tannery's theorem**: topological sums commute with termwise limits, when the norms of the
 summands are eventually uniformly bounded by a summable function.
 
 (This is the special case of the Lebesgue dominated convergence theorem for the counting measure

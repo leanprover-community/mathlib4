@@ -14,6 +14,7 @@ import Mathlib.CategoryTheory.GuitartExact.HorizontalComposition
 
 Assume that we have a diagram of localizer morphisms, in the
 sense that we have an isomorphism `T.functor ⋙ R.functor ≅ L.functor ⋙ B.functor`.
+
 ```
       T
  W₁  ---> W₂

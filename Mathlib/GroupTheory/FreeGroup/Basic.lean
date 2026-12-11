@@ -453,7 +453,8 @@ For example if `x` and `y` are terms of type `α` then `-x + y + y + x + -y` is 
 "typical" element of `FreeAddGroup α`. In particular if `α` is empty
 then `FreeAddGroup α` is isomorphic to the trivial group, and if `α` has one term
 then `FreeAddGroup α` is isomorphic to `ℤ`.
-If `α` has two or more terms then `FreeAddGroup α` is not commutative. -/]
+If `α` has two or more terms then `FreeAddGroup α` is not commutative.
+-/]
 def FreeGroup (α : Type u) : Type u :=
   Quot <| @FreeGroup.Red.Step α
 
@@ -615,9 +616,11 @@ protected lemma induction_on {motive : FreeGroup α → Prop} (z : FreeGroup α)
   Quot.inductionOn z fun L ↦ L.recOn one fun ⟨x, b⟩ _tl ih ↦
     b.recOn (mul _ _ (inv_of _ <| of x) ih) (mul _ _ (of x) ih)
 
-/-- Two homomorphisms out of a free group are equal if they are equal on generators.
+/--
+Two homomorphisms out of a free group are equal if they are equal on generators.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[to_additive (attr := ext) /-- Two homomorphisms out of a free additive group are equal if they are
   equal on generators. See note [partially-applied ext lemmas]. -/]
 lemma ext_hom {M : Type*} [Monoid M] (f g : FreeGroup α →* M) (h : ∀ a, f (of a) = g (of a)) :
@@ -978,7 +981,8 @@ def _root_.FreeAddGroup.addEquivIntOfUnique [Unique α] : FreeAddGroup α ≃+ �
   right_inv x := by induction x <;> simp
   map_add' x y := by simp
 
-/-- A free additive group on `≤ 1` generators is an instance of a cyclic group.
+/--
+A free additive group on `≤ 1` generators is an instance of a cyclic group.
 Note: this instance is named explicitly to match what @[to_additive existing] on the multiplicative
 instance below expects. -/
 instance _root_.FreeAddGroup.instIsAddCyclicOfSubsingleton [Subsingleton α] :

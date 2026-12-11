@@ -10,7 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary
 import Mathlib.Analysis.Normed.Module.Normalize
 
-/-! # Unitary elements span C⋆-algebras
+/-!
+# Unitary elements span C⋆-algebras
 
 ## Main results
 

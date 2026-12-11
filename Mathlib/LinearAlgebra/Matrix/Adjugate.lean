@@ -64,7 +64,8 @@ section Cramer
 
 variable (A : Matrix n n α) (b : n → α)
 
-/-- `cramerMap A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
+/--
+`cramerMap A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
   and thus `cramerMap A b` is the vector output by Cramer's rule on `A` and `b`.
 
   If `A * x = b` has a unique solution in `x`, `cramerMap A` sends the vector `b` to `A.det • x`.
@@ -82,7 +83,8 @@ theorem cramer_is_linear : IsLinearMap α (cramerMap A) := by
   · apply (cramerMap_is_linear A i).map_add
   · apply (cramerMap_is_linear A i).map_smul
 
-/-- `cramer A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
+/--
+`cramer A b i` is the determinant of the matrix `A` with column `i` replaced with `b`,
   and thus `cramer A b` is the vector output by Cramer's rule on `A` and `b`.
 
   If `A * x = b` has a unique solution in `x`, `cramer A` sends the vector `b` to `A.det • x`.
@@ -173,7 +175,8 @@ Define the `adjugate` matrix and a few equations.
 These will hold for any matrix over a commutative ring.
 -/
 
-/-- The adjugate matrix is the transpose of the cofactor matrix.
+/--
+The adjugate matrix is the transpose of the cofactor matrix.
 
   Typically, the cofactor matrix is defined by taking minors,
   i.e. the determinant of the matrix with a row and column removed.

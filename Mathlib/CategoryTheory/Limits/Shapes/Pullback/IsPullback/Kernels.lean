@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 # Horizontal maps in a pullback square have the same kernel
 
 Consider a commutative square:
+
 ```
     t
  X₁ --> X₂

@@ -16,6 +16,7 @@ meta import Mathlib.Tactic.GCongr.Core
 This module defines the core of the `grw`/`grewrite` tactic.
 
 This file provides two implementations of the tactic:
+
 1. The simple implementation uses `kabstract` to determine where to rewrite,
    and then calls `MVarId.gcongr` to prove that the rewrite is valid.
    This is used by `nth_grw` and `grw +useKAbstract`.
@@ -104,7 +105,8 @@ section singlePass
 
 initialize registerTraceClass `Meta.grewrite
 
-/-- The congruence loop keeps track of its progress using 3 states.
+/--
+The congruence loop keeps track of its progress using 3 states.
 * Each rewrite starts off as `noMatch`.
 * As soon as a rewrite has successfully been applied with `GRewriteLemma.apply`,
   this switches to `matched`. In this state we continue trying to rewrite.

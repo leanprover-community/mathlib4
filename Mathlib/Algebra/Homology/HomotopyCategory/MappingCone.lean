@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import Mathlib.Tactic.Linarith
 
-/-! # The mapping cone of a morphism of cochain complexes
+/-!
+# The mapping cone of a morphism of cochain complexes
 
 In this file, we study the homotopy cofiber `HomologicalComplex.homotopyCofiber`
 of a morphism `φ : F ⟶ G` of cochain complexes indexed by `ℤ`. In this case,

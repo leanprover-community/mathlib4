@@ -627,7 +627,8 @@ def _root_.CochainComplex.mkAux : ℕ → ShortComplex V
   | 0 => ShortComplex.mk _ _ s
   | n + 1 => ShortComplex.mk _ _ (succ (CochainComplex.mkAux n)).2.2
 
-/-- An inductive constructor for `ℕ`-indexed chain complexes.
+/--
+An inductive constructor for `ℕ`-indexed chain complexes.
 
 You provide explicitly the first two differentials,
 then a function which takes two differentials and the fact they compose to zero,
@@ -636,7 +637,8 @@ and returns the next object, its differential, and the fact it composes appropri
 See also `mk'`, which only sees the previous differential in the inductive step.
 -/
 @[to_dual (attr := implicit_reducible)
-/-- An inductive constructor for `ℕ`-indexed cochain complexes.
+/--
+An inductive constructor for `ℕ`-indexed cochain complexes.
 
 You provide explicitly the first two differentials,
 then a function which takes two differentials and the fact they compose to zero,
@@ -721,7 +723,8 @@ then a function which takes a differential,
 and returns the next object, its differential, and the fact it composes appropriately to zero.
 -/
 @[to_dual
-/-- A simpler inductive constructor for `ℕ`-indexed cochain complexes.
+/--
+A simpler inductive constructor for `ℕ`-indexed cochain complexes.
 
 You provide explicitly the first differential,
 then a function which takes a differential,
@@ -812,7 +815,8 @@ variable (P Q : CochainComplex V ℕ) (zero : P.X 0 ⟶ Q.X 0) (one : P.X 1 ⟶ 
       P.d n (n + 1) ≫ f' = f ≫ Q.d n (n + 1)),
     Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 2), P.d (n + 1) (n + 2) ≫ f'' = p.2.1 ≫ Q.d (n + 1) (n + 2))
   in
-/-- An auxiliary construction for `mkHom`.
+/--
+An auxiliary construction for `mkHom`.
 
 Here we build by induction a family of commutative squares,
 but don't require at the type level that these successive commutative squares actually agree.
@@ -827,7 +831,8 @@ def _root_.CochainComplex.mkHomAux :
   | 0 => ⟨zero, one, one_zero_comm⟩
   | n + 1 => ⟨(mkHomAux n).2.1, (succ n (mkHomAux n)).1, (succ n (mkHomAux n)).2⟩
 
-/-- A constructor for chain maps between `ℕ`-indexed chain complexes,
+/--
+A constructor for chain maps between `ℕ`-indexed chain complexes,
 working by induction on commutative squares.
 
 You need to provide the components of the chain map in degrees 0 and 1,
@@ -837,7 +842,8 @@ and the fact that it forms a commutative square with the previous component,
 using as an inductive hypothesis the data (and commutativity) of the previous two components.
 -/
 @[to_dual (reorder := P Q)
-/-- A constructor for chain maps between `ℕ`-indexed cochain complexes,
+/--
+A constructor for chain maps between `ℕ`-indexed cochain complexes,
 working by induction on commutative squares.
 
 You need to provide the components of the chain map in degrees 0 and 1,

@@ -434,7 +434,8 @@ theorem ofInjectiveEndo_left_inv (f : V →ₗ[K] V) (h_inj : Injective f) :
 variable {V' : Type*} [AddCommGroup V'] [Module K V'] [FiniteDimensional K V']
 omit [FiniteDimensional K V]
 
-/-- An injective linear map between finite-dimensional modules of equal rank
+/--
+An injective linear map between finite-dimensional modules of equal rank
 is a linear equivalence.
 
 Unlike `LinearEquiv.ofFinrankEq` (which creates an _abstract_ linear equivalence from `V` to `V'`),

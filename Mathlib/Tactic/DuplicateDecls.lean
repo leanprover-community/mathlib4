@@ -154,7 +154,8 @@ def duplicateDeclarations (cfg : Target) : CoreM (Array (Array Name)) := MetaM.r
 def libraryNumber (module : Name) : Nat :=
   #[`Init, `Std, `Lean, `Batteries, `Mathlib].idxOf module.getRoot
 
-/-- Structure used for sorting imported modules:
+/--
+Structure used for sorting imported modules:
 1. The number given by `libraryNumber`.
 2. The name of the module as a string.
 -/

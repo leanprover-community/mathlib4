@@ -13,7 +13,8 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-/-! # Smooth submersions
+/-!
+# Smooth submersions
 
 In this file, we define `C^n` submersions between `C^n` manifolds.
 As in the case of immersions, the correct definition in the infinite-dimensional setting differs
@@ -191,7 +192,8 @@ lemma mk_of_charts (equiv : E ≃L[𝕜] (E'' × F)) (domChart : OpenPartialHome
   use domChart, codChart
   use equiv
 
-/-- `f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `(u,v) ↦ u`.
 This version does not assume that `f` maps `φ.source` to `ψ.source`,
 but that `f` is continuous at `x`. -/
@@ -400,7 +402,8 @@ lemma mk_of_charts (equiv : E ≃L[𝕜] (E'' × F))
   use aux.smallComplement, by infer_instance, by infer_instance
   rwa [← IsSubmersionAtOfComplement.congr_F aux.smallEquiv]
 
-/-- `f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `(u, v) ↦ u`.
 This version does not assume that `f` maps `φ.source` to `ψ.source`,
 but that `f` is continuous at `x`. -/
@@ -479,7 +482,8 @@ lemma property (h : IsSubmersionAt I J n f x) :
     LiftSourceTargetPropertyAt I J n f x (SubmersionAtProp h.complement I J M N) :=
   h.isSubmersionAtOfComplement_complement.property
 
-/-- If `f` is a submersion at `x`, it maps its domain chart's target to its codomain chart's target:
+/--
+If `f` is a submersion at `x`, it maps its domain chart's target to its codomain chart's target:
 `(h.domChart.extend I).target` to `(h.domChart.extend J).target`. -/
 lemma image_target_subset_target (h : IsSubmersionAt I J n f x) :
     (Prod.fst ∘ h.equiv) '' (h.domChart.extend I).target ⊆ (h.codChart.extend J).target :=

@@ -115,8 +115,10 @@ section Preorder
 
 variable {α : Type*} [Preorder α] {f : α → α}
 
-/-- If $x ≤ f x$ for all $x$ (we write this as `id ≤ f`), then the same is true for any iterate
-`f^[n]` of `f`. -/
+/--
+If $x ≤ f x$ for all $x$ (we write this as `id ≤ f`), then the same is true for any iterate
+`f^[n]` of `f`.
+-/
 @[to_dual iterate_le_id_of_le_id]
 theorem id_le_iterate_of_id_le (h : id ≤ f) (n : ℕ) : id ≤ f^[n] := by
   simpa only [iterate_id] using monotone_id.iterate_le_of_le h n

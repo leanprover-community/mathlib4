@@ -248,13 +248,15 @@ section EDist
 
 variable [∀ i, EDist (β i)]
 
-/-- Endowing the space `PiLp p β` with the `L^p` edistance. We register this instance
+/--
+Endowing the space `PiLp p β` with the `L^p` edistance. We register this instance
 separate from `pi_Lp.pseudo_emetric` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future emetric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
+-/
 instance : EDist (PiLp p β) where
   edist f g :=
     if p = 0 then {i | edist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -303,13 +305,15 @@ section Dist
 
 variable [∀ i, Dist (α i)]
 
-/-- Endowing the space `PiLp p β` with the `L^p` distance. We register this instance
+/--
+Endowing the space `PiLp p β` with the `L^p` distance. We register this instance
 separate from `pi_Lp.pseudo_metric` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future metric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
+-/
 instance : Dist (PiLp p α) where
   dist f g :=
     if p = 0 then {i | dist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -335,12 +339,14 @@ section Norm
 
 variable [∀ i, Norm (β i)]
 
-/-- Endowing the space `PiLp p β` with the `L^p` norm. We register this instance
+/--
+Endowing the space `PiLp p β` with the `L^p` norm. We register this instance
 separate from `PiLp.seminormedAddCommGroup` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `PiLp p β` for `p < 1`
-satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
+satisfying a relaxed triangle inequality. These are called _quasi-norms_.
+-/
 instance instNorm : Norm (PiLp p β) where
   norm f :=
     if p = 0 then {i | ‖f i‖ ≠ 0}.toFinite.toFinset.card
@@ -437,7 +443,8 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See note [reducible non-instances]
+-/
 abbrev pseudoMetricAux : PseudoMetricSpace (PiLp p α) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
     (fun f g => by

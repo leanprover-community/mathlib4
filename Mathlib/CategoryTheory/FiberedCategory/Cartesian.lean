@@ -53,26 +53,31 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
 
-/-- A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is Cartesian if for all
+/--
+A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is Cartesian if for all
 morphisms `φ' : a' ⟶ b`, also lying over `f`, there exists a unique morphism `χ : a' ⟶ a` lifting
 `𝟙 R` such that `φ' = χ ≫ φ`.
 
-See SGA 1 VI 5.1. -/
+See SGA 1 VI 5.1.
+-/
 class IsCartesian : Prop where
   [toIsHomLift : IsHomLift p f φ]
   universal_property {a' : 𝒳} (φ' : a' ⟶ b) [IsHomLift p f φ'] :
       ∃! χ : a' ⟶ a, IsHomLift p (𝟙 R) χ ∧ χ ≫ φ = φ'
 attribute [instance] IsCartesian.toIsHomLift
 
-/-- A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is strongly Cartesian if for
+/--
+A morphism `φ : a ⟶ b` in `𝒳` lying over `f : R ⟶ S` in `𝒮` is strongly Cartesian if for
 all morphisms `φ' : a' ⟶ b` and all diagrams of the form
+
 ```
 a'        a --φ--> b
 |         |        |
 v         v        v
 R' --g--> R --f--> S
 ```
-such that `φ'` lifts `g ≫ f`, there exists a lift `χ` of `g` such that `φ' = χ ≫ φ`. -/
+such that `φ'` lifts `g ≫ f`, there exists a lift `χ` of `g` such that `φ' = χ ≫ φ`.
+-/
 @[stacks 02XK]
 class IsStronglyCartesian : Prop where
   [toIsHomLift : IsHomLift p f φ]
@@ -199,15 +204,18 @@ section
 variable {R' : 𝒮} {a' : 𝒳} {g : R' ⟶ R} {f' : R' ⟶ S} (hf' : f' = g ≫ f) (φ' : a' ⟶ b)
   [IsHomLift p f' φ']
 
-/-- Given a diagram
+/--
+Given a diagram
 ```
 a'        a --φ--> b
 |         |        |
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and a morphism `φ' : a' ⟶ b`. Then `map` is the map `a' ⟶ a`
-lying over `g` obtained from the universal property of `φ`. -/
+lying over `g` obtained from the universal property of `φ`.
+-/
 noncomputable def map : a' ⟶ a :=
   Classical.choose <| universal_property p f φ _ _ hf' φ'
 
@@ -218,29 +226,35 @@ instance map_isHomLift : IsHomLift p g (map p f φ hf' φ') :=
 lemma fac : (map p f φ hf' φ') ≫ φ = φ' :=
   (Classical.choose_spec <| universal_property p f φ _ _ hf' φ').1.2
 
-/-- Given a diagram
+/--
+Given a diagram
 ```
 a'        a --φ--> b
 |         |        |
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and morphisms `φ' : a' ⟶ b`, `ψ : a' ⟶ a` such that
-`ψ ≫ φ = φ'`. Then `ψ` is the map induced by the universal property. -/
+`ψ ≫ φ = φ'`. Then `ψ` is the map induced by the universal property.
+-/
 lemma map_uniq (ψ : a' ⟶ a) [IsHomLift p g ψ] (hψ : ψ ≫ φ = φ') : ψ = map p f φ hf' φ' :=
   (Classical.choose_spec <| universal_property p f φ _ _ hf' φ').2 ψ ⟨inferInstance, hψ⟩
 
 end
 
-/-- Given a diagram
+/--
+Given a diagram
 ```
 a'        a --φ--> b
 |         |        |
 v         v        v
 R' --g--> R --f--> S
 ```
+
 such that `φ` is strongly Cartesian, and morphisms `ψ ψ' : a' ⟶ a` such that
-`g ≫ ψ = φ' = g ≫ ψ'`. Then we have that `ψ = ψ'`. -/
+`g ≫ ψ = φ' = g ≫ ψ'`. Then we have that `ψ = ψ'`.
+-/
 protected lemma ext (φ : a ⟶ b) [IsStronglyCartesian p f φ] {R' : 𝒮} {a' : 𝒳} (g : R' ⟶ R)
     {ψ ψ' : a' ⟶ a} [IsHomLift p g ψ] [IsHomLift p g ψ'] (h : ψ ≫ φ = ψ' ≫ φ) : ψ = ψ' := by
   rw [map_uniq p f φ (g := g) rfl (ψ ≫ φ) ψ rfl, map_uniq p f φ (g := g) rfl (ψ ≫ φ) ψ' h.symm]
@@ -251,31 +265,39 @@ lemma map_self : map p f φ (id_comp f).symm φ = 𝟙 a := by
   apply map_uniq
   simp only [id_comp]
 
-/-- When its possible to compare the two, the composition of two `IsStronglyCartesian.map` will also
+/--
+When its possible to compare the two, the composition of two `IsStronglyCartesian.map` will also
 be given by a `IsStronglyCartesian.map`. In other words, given diagrams
+
 ```
 a''         a'        a --φ--> b
 |           |         |        |
 v           v         v        v
 R'' --g'--> R' --g--> R --f--> S
 ```
+
 and
+
 ```
 a' --φ'--> b
 |          |
 v          v
 R' --f'--> S
 ```
+
 and
+
 ```
 a'' --φ''--> b
 |            |
 v            v
 R'' --f''--> S
 ```
+
 such that `φ` and `φ'` are strongly Cartesian morphisms, and such that `f' = g ≫ f` and
 `f'' = g' ≫ f'`. Then composing the induced map from `a'' ⟶ a'` with the induced map from
-`a' ⟶ a` gives the induced map from `a'' ⟶ a`. -/
+`a' ⟶ a` gives the induced map from `a'' ⟶ a`.
+-/
 @[reassoc (attr := simp)]
 lemma map_comp_map {R' R'' : 𝒮} {a' a'' : 𝒳} {f' : R' ⟶ S} {f'' : R'' ⟶ S} {g : R' ⟶ R}
     {g' : R'' ⟶ R'} (H : f' = g ≫ f) (H' : f'' = g' ≫ f') (φ' : a' ⟶ b) (φ'' : a'' ⟶ b)
@@ -291,14 +313,16 @@ section
 
 variable {R S T : 𝒮} {a b c : 𝒳} {f : R ⟶ S} {g : S ⟶ T} {φ : a ⟶ b} {ψ : b ⟶ c}
 
-/-- Given two strongly Cartesian morphisms `φ`, `ψ` as follows
+/--
+Given two strongly Cartesian morphisms `φ`, `ψ` as follows
 ```
 a --φ--> b --ψ--> c
 |        |        |
 v        v        v
 R --f--> S --g--> T
 ```
-Then the composite `φ ≫ ψ` is also strongly Cartesian. -/
+Then the composite `φ ≫ ψ` is also strongly Cartesian.
+-/
 instance comp [IsStronglyCartesian p f φ] [IsStronglyCartesian p g ψ] :
     IsStronglyCartesian p (f ≫ g) (φ ≫ ψ) where
   universal_property' := by
@@ -311,14 +335,16 @@ instance comp [IsStronglyCartesian p f φ] [IsStronglyCartesian p g ψ] :
       apply map_uniq
       simp only [assoc, hπ'₂]
 
-/-- Given two commutative squares
+/--
+Given two commutative squares
 ```
 a --φ--> b --ψ--> c
 |        |        |
 v        v        v
 R --f--> S --g--> T
 ```
-such that `φ ≫ ψ` and `ψ` are strongly Cartesian, then so is `φ`. -/
+such that `φ ≫ ψ` and `ψ` are strongly Cartesian, then so is `φ`.
+-/
 protected lemma of_comp [IsStronglyCartesian p g ψ] [IsStronglyCartesian p (f ≫ g) (φ ≫ ψ)]
     [IsHomLift p f φ] : IsStronglyCartesian p f φ where
   universal_property' := by

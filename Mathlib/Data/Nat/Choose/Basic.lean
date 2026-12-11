@@ -361,7 +361,8 @@ theorem choose_eq_one_iff {n k : ℕ} : n.choose k = 1 ↔ k = 0 ∨ n = k := by
   · simp
   · grind
 
-/-! #### Multichoose
+/-!
+#### Multichoose
 
 Whereas `choose n k` is the number of subsets of cardinality `k` from a type of cardinality `n`,
 `multichoose n k` is the number of multisets of cardinality `k` from a type of cardinality `n`.

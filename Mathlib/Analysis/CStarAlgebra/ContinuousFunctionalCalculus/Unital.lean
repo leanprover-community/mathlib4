@@ -85,12 +85,14 @@ In addition, if `a : Matrix n n ℂ` is positive semidefinite, then the `ℂ`-sp
 contained in (the range of the coercion of) `ℝ≥0`. In this case, we get a continuous functional
 calculus with `R := ℝ≥0`. From this we can define `√a := cfc a NNReal.sqrt`, which is also
 positive semidefinite (because `cfc` preserves the predicate), and this is truly a square root since
+
 ```
 √a * √a = cfc NNReal.sqrt a * cfc NNReal.sqrt a =
   cfc (NNReal.sqrt ^ 2) a = cfc id a = a
 ```
 The composition property allows us to show that, in fact, this is the _unique_ positive semidefinite
 square root of `a` because, if `b` is any positive semidefinite square root, then
+
 ```
 b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
   cfc NNReal.sqrt (cfc b (· ^ 2)) = cfc NNReal.sqrt a = √a
@@ -145,7 +147,8 @@ open Topology ContinuousMap
 
 section Basic
 
-/-- A star `R`-algebra `A` has a _continuous functional calculus_ for elements satisfying the
+/--
+A star `R`-algebra `A` has a _continuous functional calculus_ for elements satisfying the
 property `p : A → Prop` if
 
 * for every such element `a : A` there is a star algebra homomorphism
@@ -162,7 +165,8 @@ The property `p` is marked as an `outParam` so that the user need not specify it
 
 Instead of directly providing the data we opt instead for a `Prop` class. In all relevant cases,
 the continuous functional calculus is uniquely determined, and utilizing this approach
-prevents diamonds or problems arising from multiple instances. -/
+prevents diamonds or problems arising from multiple instances.
+-/
 class ContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
     [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
     [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] : Prop where
@@ -298,14 +302,16 @@ end cfcL
 section CFC
 
 open scoped Classical in
-/-- This is the _continuous functional calculus_ of an element `a : A` applied to bare functions.
+/--
+This is the _continuous functional calculus_ of an element `a : A` applied to bare functions.
 When either `a` does not satisfy the predicate `p` (i.e., `a` is not `IsStarNormal`,
 `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when `f : R → R` is
 not continuous on the spectrum of `a`, then `cfc f a` returns the junk value `0`.
 
 This is the primary declaration intended for widespread use of the continuous functional calculus,
 and all the API applies to this declaration. For more information, see the module documentation
-for `Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`. -/
+for `Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`.
+-/
 @[no_expose]
 noncomputable def cfc (f : R → R) (a : A) : A :=
   if h : p a ∧ ContinuousOn f (spectrum R a)

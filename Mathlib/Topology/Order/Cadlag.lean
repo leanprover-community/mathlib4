@@ -104,8 +104,10 @@ section IsRightContinuousOn
 
 variable {s t : Set X}
 
-/-- A function `f` is _right-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a` when
-`x → a` with `x ∈ s` and `x > a`. -/
+/--
+A function `f` is _right-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a` when
+`x → a` with `x ∈ s` and `x > a`.
+-/
 @[to_dual /-- A function `f` is _left-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a`
 when `x → a` with `x ∈ s` and `x < a`. -/]
 def IsRightContinuousOn (f : X → Y) (s : Set X) : Prop :=

@@ -142,7 +142,8 @@ open Hom2
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
-/-- The 1-cell dual bicategory `Bᵒᵖ`.
+/--
+The 1-cell dual bicategory `Bᵒᵖ`.
 
 It is defined as follows.
 

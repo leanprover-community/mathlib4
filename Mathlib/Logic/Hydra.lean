@@ -40,7 +40,8 @@ open Multiset Prod
 
 variable {α : Type*}
 
-/-- The relation that specifies valid moves in our hydra game. `CutExpand r s' s`
+/--
+The relation that specifies valid moves in our hydra game. `CutExpand r s' s`
   means that `s'` is obtained by removing one head `a ∈ s` and adding back an arbitrary
   multiset `t` of heads such that all `a' ∈ t` satisfy `r a' a`.
 
@@ -53,7 +54,8 @@ variable {α : Type*}
   case when `r` is well-founded, the case we are primarily interested in.
 
   The lemma `Relation.cutExpand_iff` below converts between this convenient definition
-  and the direct translation when `r` is irreflexive. -/
+  and the direct translation when `r` is irreflexive.
+-/
 def CutExpand (r : α → α → Prop) (s' s : Multiset α) : Prop :=
   ∃ (t : Multiset α) (a : α), (∀ a' ∈ t, r a' a) ∧ s' + {a} = s + t
 

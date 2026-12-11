@@ -213,7 +213,8 @@ theorem Complex.exp_eq_exp_ℂ : Complex.exp = NormedSpace.exp := by
 theorem Real.exp_eq_exp_ℝ : Real.exp = NormedSpace.exp := by
   ext x; exact mod_cast congr_fun Complex.exp_eq_exp_ℂ x
 
-/-! ### Derivative of $\exp (ux)$ by $u$
+/-!
+### Derivative of $\exp (ux)$ by $u$
 
 Note that since for `x : 𝔸` we have `NormedRing 𝔸` not `NormedCommRing 𝔸`, we cannot deduce
 these results from `hasFDerivAt_exp_of_mem_ball` applied to the algebra `𝔸`.

@@ -607,9 +607,11 @@ section Woodbury
 variable [Fintype m] [DecidableEq m]
 variable (A : Matrix n n α) (U : Matrix n m α) (C : Matrix m m α) (V : Matrix m n α)
 
-/-- The **Woodbury Identity** (`⁻¹` version).
+/--
+The **Woodbury Identity** (`⁻¹` version).
 
-See `add_mul_mul_inv_eq_sub'` for the binomial inverse theorem. -/
+See `add_mul_mul_inv_eq_sub'` for the binomial inverse theorem.
+-/
 theorem add_mul_mul_inv_eq_sub (hA : IsUnit A) (hC : IsUnit C) (hAC : IsUnit (C⁻¹ + V * A⁻¹ * U)) :
     (A + U * C * V)⁻¹ = A⁻¹ - A⁻¹ * U * (C⁻¹ + V * A⁻¹ * U)⁻¹ * V * A⁻¹ := by
   obtain ⟨_⟩ := hA.nonempty_invertible
@@ -674,7 +676,8 @@ theorem det_smul_inv_vecMul_eq_cramer_transpose (A : Matrix n n α) (b : n → �
   rw [← A⁻¹.transpose_transpose, vecMul_transpose, transpose_nonsing_inv, ← det_transpose,
     Aᵀ.det_smul_inv_mulVec_eq_cramer _ (isUnit_det_transpose A h)]
 
-/-! ### Inverses of permutated matrices
+/-!
+### Inverses of permutated matrices
 
 Note that the simp-normal form of `Matrix.reindex` is `Matrix.submatrix`, so we prove most of these
 results about only the latter.

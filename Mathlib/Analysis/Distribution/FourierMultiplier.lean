@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
-/-! # Fourier multiplier on Schwartz functions and tempered distributions
+/-!
+# Fourier multiplier on Schwartz functions and tempered distributions
 
 We define a Fourier multiplier as continuous linear maps on Schwartz functions and tempered
 distributions. The multiplier function is throughout assumed to have temperate growth.

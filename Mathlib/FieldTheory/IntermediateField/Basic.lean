@@ -141,7 +141,8 @@ theorem copy_eq (S : IntermediateField K L) (s : Set L) (hs : s = ↑S) : S.copy
 
 section InheritedLemmas
 
-/-! ### Lemmas inherited from more general structures
+/-!
+### Lemmas inherited from more general structures
 
 The declarations in this section derive from the fact that an `IntermediateField` is also a
 subalgebra or subfield. Their use should be replaceable with the corresponding lemma from a

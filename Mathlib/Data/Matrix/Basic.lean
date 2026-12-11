@@ -199,7 +199,8 @@ theorem diagonal_pow [Fintype n] [DecidableEq n] (v : n → α) (k : ℕ) :
     diagonal v ^ k = diagonal (v ^ k) :=
   (map_pow (diagonalRingHom n α) v k).symm
 
-/-- The ring homomorphism `α →+* Matrix n n α`
+/--
+The ring homomorphism `α →+* Matrix n n α`
 sending `a` to the diagonal matrix with `a` on the diagonal.
 
 This is available in bundled forms as:
@@ -847,7 +848,8 @@ section Prod
 
 variable (n m α β)
 
-/-- Matrices over a product are in canonical bijection with product of matrices.
+/--
+Matrices over a product are in canonical bijection with product of matrices.
 
 This is available in bundled forms as:
 
@@ -913,7 +915,8 @@ section Pi
 
 variable {ι : Type*} {β : ι → Type*}
 
-/-- Matrices over a Pi type are in canonical bijection with tuples of matrices.
+/--
+Matrices over a Pi type are in canonical bijection with tuples of matrices.
 
 This is available in bundled forms as:
 

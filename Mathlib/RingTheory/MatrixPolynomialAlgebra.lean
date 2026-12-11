@@ -12,10 +12,13 @@ public import Mathlib.RingTheory.PolynomialAlgebra
 # Algebra isomorphism between matrices of polynomials and polynomials of matrices
 
 We obtain the algebra isomorphism
+
 ```
 def matPolyEquiv : Matrix n n R[X] ≃ₐ[R] (Matrix n n R)[X]
 ```
+
 which is characterized by
+
 ```
 (matPolyEquiv m).coeff k i j = (m i j).coeff k
 ```

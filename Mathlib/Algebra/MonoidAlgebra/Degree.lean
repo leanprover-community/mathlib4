@@ -218,9 +218,11 @@ end CommutativeLemmas
 
 end GeneralResultsAssumingSemilatticeSup
 
-/-! ### Shorthands for special cases
+/-!
+### Shorthands for special cases
 Note that these definitions are reducible, in order to make it easier to apply the more generic
-lemmas above. -/
+lemmas above.
+-/
 
 section Degrees
 

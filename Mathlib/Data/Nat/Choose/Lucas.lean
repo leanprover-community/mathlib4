@@ -71,8 +71,10 @@ theorem choose_modEq_choose_mod_mul_choose_div_nat :
   rw [← Int.natCast_modEq_iff]
   exact mod_cast choose_modEq_choose_mod_mul_choose_div
 
-/-- For primes `p`, `choose n k` is congruent to the product of `choose (⌊n / p ^ i⌋ % p)
-(⌊k / p ^ i⌋ % p)` over i < a, multiplied by `choose (⌊n / p ^ a⌋) (⌊k / p ^ a⌋)`, modulo `p`. -/
+/--
+For primes `p`, `choose n k` is congruent to the product of `choose (⌊n / p ^ i⌋ % p)
+(⌊k / p ^ i⌋ % p)` over i < a, multiplied by `choose (⌊n / p ^ a⌋) (⌊k / p ^ a⌋)`, modulo `p`.
+-/
 theorem choose_modEq_choose_mul_prod_range_choose (a : ℕ) :
     choose n k ≡ choose (n / p ^ a) (k / p ^ a) *
       ∏ i ∈ range a, choose (n / p ^ i % p) (k / p ^ i % p) [ZMOD p] :=

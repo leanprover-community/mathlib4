@@ -81,7 +81,8 @@ theorem insert_union_distrib (a : α) (s t : Finset α) :
     insert a (s ∪ t) = insert a s ∪ insert a t := by
   simp only [insert_union, union_insert, insert_idem]
 
-/-- To prove a relation on pairs of `Finset X`, it suffices to show that it is
+/--
+To prove a relation on pairs of `Finset X`, it suffices to show that it is
   * symmetric,
   * it holds when one of the `Finset`s is empty,
   * it holds for pairs of singletons,

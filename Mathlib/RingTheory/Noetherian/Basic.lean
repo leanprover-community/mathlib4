@@ -16,6 +16,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 # Noetherian rings and modules
 
 The following are equivalent for a module M over a ring R:
+
 1. Every increasing chain of submodules M₁ ⊆ M₂ ⊆ M₃ ⊆ ⋯ eventually stabilises.
 2. Every submodule is finitely generated.
 
@@ -268,8 +269,10 @@ theorem LinearIndependent.finite_of_isNoetherian [Nontrivial R] {ι} {v : ι →
 
 variable [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P] [Nontrivial P]
 
-/-- If `P × N` embeds into `N` for some nontrivial module `P`, then `N` cannot be a Noetherian
-module. Lemma 1.36 of Chapter 1 in [lam_1999]. -/
+/--
+If `P × N` embeds into `N` for some nontrivial module `P`, then `N` cannot be a Noetherian
+module. Lemma 1.36 of Chapter 1 in [lam_1999].
+-/
 theorem IsNoetherian.subsingleton_of_injective {P : Type*} [AddCommMonoid P] [Module R P]
     {f : P × M →ₗ[R] M} (inj : Injective f) : Subsingleton P :=
   subsingleton_of_forall_eq 0 fun p ↦ by_contra fun _ ↦

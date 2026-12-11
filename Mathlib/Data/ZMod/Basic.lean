@@ -45,7 +45,8 @@ def finEquiv : ∀ (n : ℕ) [NeZero n], Fin n ≃+* ZMod n
 
 instance charZero : CharZero (ZMod 0) := inferInstanceAs (CharZero ℤ)
 
-/-- `val a` is a natural number defined as:
+/--
+`val a` is a natural number defined as:
   * for `a : ZMod 0` it is the absolute value of `a`
   * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
@@ -877,7 +878,8 @@ def unitsEquivCoprime {n : ℕ} [NeZero n] : (ZMod n)ˣ ≃ { x : ZMod n // Nat.
   right_inv := fun ⟨_, _⟩ => by simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Chinese remainder theorem**. For a pair of coprime natural numbers, `m` and `n`,
+/--
+The **Chinese remainder theorem**. For a pair of coprime natural numbers, `m` and `n`,
   the rings `ZMod (m * n)` and `ZMod m × ZMod n` are isomorphic.
 
 See `Ideal.quotientInfRingEquivPiQuotient` for the Chinese remainder theorem for ideals in any

@@ -724,7 +724,8 @@ section Exists
 
 variable [HasImages C]
 
-/-- The functor from subobjects of `X` to subobjects of `Y` given by
+/--
+The functor from subobjects of `X` to subobjects of `Y` given by
 sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.

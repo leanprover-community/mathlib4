@@ -212,8 +212,10 @@ theorem closedInterior_inter_shift_zero [ZeroLEOneClass k] :
     sum_eq_zero_iff_of_nonneg fun j _ ↦ (hp j).1] at hw
   simp [hw j (by simpa using hj), hj]
 
-/-- The base of a simplex shifted with parameter outside $[0, 1]$ does not intersect the closed
-interior. -/
+/--
+The base of a simplex shifted with parameter outside $[0, 1]$ does not intersect the closed
+interior.
+-/
 theorem disjoint_closedInterior_shift {x : k} (hx : x < 0 ∨ 1 < x) :
     Disjoint s.closedInterior <| (affineSpan k (s.points '' {i}ᶜ)).shift (s.points i) x := by
   refine Set.disjoint_left.mpr fun p hleft hright ↦ ?_

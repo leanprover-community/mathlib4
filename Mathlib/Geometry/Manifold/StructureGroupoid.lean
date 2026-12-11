@@ -60,7 +60,8 @@ open scoped Manifold
 
 section Groupoid
 
-/-! One could add to the definition of a structure groupoid the fact that the restriction of an
+/-!
+One could add to the definition of a structure groupoid the fact that the restriction of an
 element of the groupoid to any open set still belongs to the groupoid.
 (This is in Kobayashi-Nomizu.)
 I am not sure I want this, for instance on `H × E` where `E` is a vector space, and the groupoid is

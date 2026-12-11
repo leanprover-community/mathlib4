@@ -55,7 +55,8 @@ open CategoryTheory.Limits.Types
 
 namespace TopCat
 
-/-- Given a topological space `X : TopCat` and a type family `T : X → Type`,
+/--
+Given a topological space `X : TopCat` and a type family `T : X → Type`,
 a `P : PrelocalPredicate T` consists of:
 
 * a family of predicates `P.pred`, one for each `U : Opens X`, of the form `(Π x : U, T x) → Prop`
@@ -83,7 +84,8 @@ instance inhabitedPrelocalPredicate (T) [TopologicalSpace T] :
   ⟨continuousPrelocal X T⟩
 
 variable {X} in
-/-- Given a topological space `X : TopCat` and a type family `T : X → Type`,
+/--
+Given a topological space `X : TopCat` and a type family `T : X → Type`,
 a `P : LocalPredicate T` consists of:
 
 * a family of predicates `P.pred`, one for each `U : Opens X`, of the form `(Π x : U, T x) → Prop`

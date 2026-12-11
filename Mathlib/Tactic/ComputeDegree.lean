@@ -157,7 +157,8 @@ end SMul
 
 section congr_lemmas
 
-/-- The following two lemmas should be viewed as a hand-made "congr"-lemmas.
+/--
+The following two lemmas should be viewed as a hand-made "congr"-lemmas.
 They achieve the following goals.
 
 * They introduce _two_ fresh metavariables replacing the given one `deg`,
@@ -219,7 +220,8 @@ section Tactic
 
 open Lean Elab Tactic Meta Expr
 
-/-- `twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
+/--
+`twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of
 `natDegree f, degree f, coeff f d`.
 It returns
@@ -434,7 +436,8 @@ def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId
     mv.applyConst lem
   return (progress.flatten, static ++ curr_static)
 
-/-- `miscomputedDegree? deg false_goals` takes as input
+/--
+`miscomputedDegree? deg false_goals` takes as input
 * an `Expr`ession `deg`, representing the degree of a polynomial
   (i.e. an `Expr`ession of inferred type either `ℕ` or `WithBot ℕ`);
 * a list of `MVarId`s `false_goals`.

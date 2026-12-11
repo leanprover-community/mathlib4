@@ -42,7 +42,8 @@ structure GuessNameData where
   abbreviationDict : Std.HashMap String String
   deriving Inhabited
 
-/-- A set of strings of names that end in a capital letter.
+/--
+A set of strings of names that end in a capital letter.
 * If the string contains a lowercase letter, the string should be split between the first occurrence
   of a lower-case letter followed by an upper-case letter.
 * If multiple strings have the same prefix, they should be grouped by prefix
@@ -50,7 +51,8 @@ structure GuessNameData where
   (no element can be a prefix of a later element)
 
 Todo: automate the translation from `String` to an element in this `TreeMap`
-  (but this would require having something similar to the `rb_lmap` from Lean 3). -/
+  (but this would require having something similar to the `rb_lmap` from Lean 3).
+-/
 def endCapitalNames : TreeMap String (List String) compare :=
   -- todo: we want something like
   -- endCapitalNamesOfList ["LE", "LT", "GE", "GT", "WF", "CoeTC", "CoeT", "CoeHTCT"]
@@ -152,16 +154,21 @@ def fixAbbreviationAux (g : GuessNameData) : List String → List String → Str
   termination_by l s => (l.length + s.length, l.length)
   decreasing_by all_goals grind
 
-/-- Replace substrings according to `abbreviationDict`, matching the case of the first letter.
+/--
+Replace substrings according to `abbreviationDict`, matching the case of the first letter.
 
 Example:
+
 ```
 #eval applyNameDict ["Mul", "Support"]
 ```
+
 gives the preliminary translation `["Add", "Support"]`. Subsequently
+
 ```
 #eval fixAbbreviation ["Add", "Support"]
 ```
+
 "fixes" this translation and returns `Support`.
 -/
 def fixAbbreviation (g : GuessNameData) (l : List String) : String :=

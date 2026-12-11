@@ -274,11 +274,13 @@ above twice: for `f` and for `(f · + f c)`.  Then we have `‖f w‖ = ‖f z�
 
 variable [StrictConvexSpace ℝ F]
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/--
+**Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space.  Let `f : E → F` be a function that is complex differentiable on `U`. Suppose
 that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then `f x = f c` for all `x ∈ U`.
 
-TODO: change assumption from `IsMaxOn` to `IsLocalMax`. -/
+TODO: change assumption from `IsMaxOn` to `IsLocalMax`.
+-/
 theorem eqOn_of_isPreconnected_of_isMaxOn_norm {f : E → F} {U : Set E} {c : E}
     (hc : IsPreconnected U) (ho : IsOpen U) (hd : DifferentiableOn ℂ f U) (hcU : c ∈ U)
     (hm : IsMaxOn (norm ∘ f) U c) : EqOn f (const E (f c)) U := fun x hx =>
@@ -309,14 +311,16 @@ theorem eq_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : E} (hd : D
     norm_eq_norm_of_isMaxOn_of_ball_subset (hd.add_const _) hz.norm_add_self hsub
   eq_of_norm_eq_of_norm_add_eq H₁ <| by simp only [H₂, SameRay.rfl.norm_add, H₁]
 
-/-- **Maximum modulus principle** on a closed ball. Suppose that a function `f : E → F` from a
+/--
+**Maximum modulus principle** on a closed ball. Suppose that a function `f : E → F` from a
 normed complex space to a strictly convex normed complex space has the following properties:
 
 * it is continuous on a closed ball `Metric.closedBall z r`,
 * it is complex differentiable on the corresponding open ball;
 * the norm `‖f w‖` takes its maximum value on the open ball at its center.
 
-Then `f` is a constant on the closed ball. -/
+Then `f` is a constant on the closed ball.
+-/
 theorem eqOn_closedBall_of_isMaxOn_norm {f : E → F} {z : E} {r : ℝ}
     (hd : DiffContOnCl ℂ f (ball z r)) (hz : IsMaxOn (norm ∘ f) (ball z r) z) :
     EqOn f (const E (f z)) (closedBall z r) := fun _x hx =>

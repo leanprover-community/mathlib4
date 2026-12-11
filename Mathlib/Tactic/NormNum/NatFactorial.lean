@@ -8,7 +8,8 @@ module
 public meta import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Tactic.NormNum
 
-/-! # `norm_num` extensions for factorials
+/-!
+# `norm_num` extensions for factorials
 
 Extensions for `norm_num` that compute `Nat.factorial`, `Nat.ascFactorial` and `Nat.descFactorial`.
 

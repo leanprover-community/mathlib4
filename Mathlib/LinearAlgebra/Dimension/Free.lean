@@ -37,13 +37,15 @@ variable [Semiring F] [Semiring K] [AddCommMonoid A]
 variable [Module F K] [Module K A] [Module F A] [IsScalarTower F K A]
 variable [StrongRankCondition F] [StrongRankCondition K] [Module.Free F K] [Module.Free K A]
 
-/-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
+/--
+Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
 $\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
 
 The universe polymorphic version of `rank_mul_rank` below.
 
 See `Algebra.IsAlgebraic.lift_rank_mul_lift_rank` for a version for non-free modules when `S/R` is
-algebraic. -/
+algebraic.
+-/
 theorem lift_rank_mul_lift_rank :
     Cardinal.lift.{w} (Module.rank F K) * Cardinal.lift.{v} (Module.rank K A) =
       Cardinal.lift.{v} (Module.rank F A) := by
@@ -53,20 +55,23 @@ theorem lift_rank_mul_lift_rank :
     ← lift_umax.{w, v}, ← (b.smulTower c).mk_eq_rank, mk_prod, lift_mul, lift_lift, lift_lift,
     lift_lift, lift_lift, lift_umax.{v, w}]
 
-/-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
+/--
+Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
 $\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
 
 This is a simpler version of `lift_rank_mul_lift_rank` with `K` and `A` in the same universe.
 
 See `Algebra.IsAlgebraic.rank_mul_rank` for a version for modules over domains when `S/R` is
-algebraic. -/
+algebraic.
+-/
 @[stacks 09G9]
 theorem rank_mul_rank (A : Type v) [AddCommMonoid A]
     [Module K A] [Module F A] [IsScalarTower F K A] [Module.Free K A] :
     Module.rank F K * Module.rank K A = Module.rank F A := by
   convert lift_rank_mul_lift_rank F K A <;> rw [lift_id]
 
-/-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
+/--
+Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
 $\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
 
 For non-free modules over domains, there are the following variants:

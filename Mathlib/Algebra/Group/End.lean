@@ -43,9 +43,11 @@ variable {A M G α β γ : Type*}
 /-! ### Type endomorphisms -/
 
 variable (α) in
-/-- The monoid of endomorphisms.
+/--
+The monoid of endomorphisms.
 
-Note that this is generalized by `CategoryTheory.End` to categories other than `Type u`. -/
+Note that this is generalized by `CategoryTheory.End` to categories other than `Type u`.
+-/
 protected def Function.End := α → α
 
 instance : Monoid (Function.End α) where
@@ -543,7 +545,8 @@ theorem mul_swap_eq_swap_mul (f : Perm α) (x y : α) : f * swap x y = swap (f x
 theorem swap_apply_apply (f : Perm α) (x y : α) : swap (f x) (f y) = f * swap x y * f⁻¹ := by
   rw [mul_swap_eq_swap_mul, mul_inv_cancel_right]
 
-/-- Left-multiplying a permutation with `swap i j` twice gives the original permutation.
+/--
+Left-multiplying a permutation with `swap i j` twice gives the original permutation.
 
   This specialization of `swap_mul_self` is useful when using cosets of permutations.
 -/
@@ -551,7 +554,8 @@ theorem swap_apply_apply (f : Perm α) (x y : α) : swap (f x) (f y) = f * swap 
 theorem swap_mul_self_mul (i j : α) (σ : Perm α) : Equiv.swap i j * (Equiv.swap i j * σ) = σ := by
   simp [← mul_assoc]
 
-/-- Right-multiplying a permutation with `swap i j` twice gives the original permutation.
+/--
+Right-multiplying a permutation with `swap i j` twice gives the original permutation.
 
   This specialization of `swap_mul_self` is useful when using cosets of permutations.
 -/

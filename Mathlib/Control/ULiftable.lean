@@ -41,13 +41,15 @@ universe v u₀ u₁ v₀ v₁ v₂ w w₀ w₁
 
 variable {s : Type u₀} {s' : Type u₁} {r r' w w' : Type*}
 
-/-- Given a universe polymorphic type family `M.{u} : Type u₁ → Type
+/--
+Given a universe polymorphic type family `M.{u} : Type u₁ → Type
 u₂`, this class convert between instantiations, from
 `M.{u} : Type u₁ → Type u₂` to `M.{v} : Type v₁ → Type v₂` and back.
 
 `f` is an outParam, because `g` can almost always be inferred from the current monad.
 At any rate, the lift should be unique, as the intent is to only lift the same constants with
-different universe parameters. -/
+different universe parameters.
+-/
 class ULiftable (f : outParam (Type u₀ → Type u₁)) (g : Type v₀ → Type v₁) where
   congr {α β} : α ≃ β → f α ≃ g β
 

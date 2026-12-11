@@ -17,6 +17,7 @@ This file proves the Krein-Milman lemma and the Krein-Milman theorem.
 ## The lemma
 
 The lemma states that a nonempty compact set `s` has an extreme point. The proof goes:
+
 1. Using Zorn's lemma, find a minimal nonempty closed `t` that is an extreme subset of `s`. We will
   show that `t` is a singleton, thus corresponding to an extreme point.
 2. By contradiction, `t` contains two distinct points `x` and `y`.
@@ -30,6 +31,7 @@ The lemma states that a nonempty compact set `s` has an extreme point. The proof
 
 The theorem states that a compact convex set `s` is the closure of the convex hull of its extreme
 points. It is an almost immediate strengthening of the lemma. The proof goes:
+
 1. By contradiction, `s \ closure (convexHull ℝ (extremePoints ℝ s))` is nonempty, say with `x`.
 2. With the (geometric) Hahn-Banach theorem, find a hyperplane that separates `x` from
   `closure (convexHull ℝ (extremePoints ℝ s))`.

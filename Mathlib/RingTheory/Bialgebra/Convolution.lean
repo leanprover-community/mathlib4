@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.Coalgebra.Convolution
 This file constructs the ring structure on algebra homs `C → A` where `C` is a bialgebra and `A` an
 algebra, and also the ring structure on bialgebra homs `C → A` where `C` and `A` are bialgebras.
 Both multiplications are given by
+
 ```
          |
          μ

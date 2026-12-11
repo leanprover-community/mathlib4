@@ -854,7 +854,8 @@ lemma image_zeroLocus {U : X.Opens} (s : Set Γ(X, U)) :
     exact fun H ↦ hx (Set.image_subset_range _ _ H)
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- If
+/--
+If
 ```
   P --fst--> X
   |          |

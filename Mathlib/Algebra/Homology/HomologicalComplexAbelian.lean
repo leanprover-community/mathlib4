@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
-/-! # THe category of homological complexes is abelian
+/-!
+# THe category of homological complexes is abelian
 
 If `C` is an abelian category, then `HomologicalComplex C c` is an abelian
 category for any complex shape `c : ComplexShape ι`.

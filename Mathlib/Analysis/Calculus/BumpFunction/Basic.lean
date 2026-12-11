@@ -57,7 +57,8 @@ open scoped Topology Filter ContDiff
 
 variable {E X : Type*}
 
-/-- `f : ContDiffBump c`, where `c` is a point in a normed vector space, is a
+/--
+`f : ContDiffBump c`, where `c` is a point in a normed vector space, is a
 bundled smooth function such that
 
 * `f` is equal to `1` in `Metric.closedBall c f.rIn`;
@@ -66,18 +67,21 @@ bundled smooth function such that
 
 The structure `ContDiffBump` contains the data required to construct the function:
 real numbers `rIn`, `rOut`, and proofs of `0 < rIn < rOut`. The function itself is available through
-`CoeFun` when the space is nice enough, i.e., satisfies the `HasContDiffBump` typeclass. -/
+`CoeFun` when the space is nice enough, i.e., satisfies the `HasContDiffBump` typeclass.
+-/
 structure ContDiffBump (c : E) where
   /-- real numbers `0 < rIn < rOut` -/
   (rIn rOut : ℝ)
   rIn_pos : 0 < rIn
   rIn_lt_rOut : rIn < rOut
 
-/-- The base function from which one will construct a family of bump functions. One could
+/--
+The base function from which one will construct a family of bump functions. One could
 add more properties if they are useful and satisfied in the examples of inner product spaces
 and finite-dimensional vector spaces, notably derivative norm control in terms of `R - 1`.
 
-TODO: do we ever need `f x = 1 ↔ ‖x‖ ≤ 1`? -/
+TODO: do we ever need `f x = 1 ↔ ‖x‖ ≤ 1`?
+-/
 structure ContDiffBumpBase (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   /-- The function underlying this family of bump functions -/
   toFun : ℝ → E → ℝ

@@ -8,7 +8,8 @@ module
 public import Mathlib.Tactic.Algebra.Basic
 public import Mathlib.Tactic.Module
 
-/-! # `module_nf` - a normalization tactic for module expressions.
+/-!
+# `module_nf` - a normalization tactic for module expressions.
 
 `module_nf` rewrites every linear combination `a • x + ... + b • y` appearing at the targeted
 locations into a normal form, collecting the scalars of common terms and normalizing them with

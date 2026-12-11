@@ -7,7 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Perm.MaximalSubgroups
 
-/-! # Maximal subgroups of the alternating group
+/-!
+# Maximal subgroups of the alternating group
 
 * `alternatingGroup.isCoatom_stabilizer`: if neither `s : Set α` nor its complement is empty,
   and if, moreover, `Nat.card α ≠ 2 * s.ncard`,

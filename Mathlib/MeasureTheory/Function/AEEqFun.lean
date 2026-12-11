@@ -207,9 +207,11 @@ section compQuasiMeasurePreserving
 
 variable [TopologicalSpace γ] [MeasurableSpace β] {ν : MeasureTheory.Measure β} {f : α → β}
 
-/-- Composition of an almost everywhere equal function and a quasi-measure-preserving function.
+/--
+Composition of an almost everywhere equal function and a quasi-measure-preserving function.
 
-See also `AEEqFun.compMeasurePreserving`. -/
+See also `AEEqFun.compMeasurePreserving`.
+-/
 def compQuasiMeasurePreserving (g : β →ₘ[ν] γ) (f : α → β) (hf : QuasiMeasurePreserving f μ ν) :
     α →ₘ[μ] γ :=
   Quotient.liftOn' g (fun g ↦ mk (g ∘ f) <| g.property.comp_quasiMeasurePreserving hf) fun _ _ h ↦

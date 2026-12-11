@@ -675,10 +675,12 @@ largest multiple of `p` below `n`, i.e. `(p * ⌊n / p⌋)!`. -/
 @[deprecated (since := "2026-10-28")] alias padicValNat_mul_div_factorial :=
   multiplicity_mul_div_factorial
 
-/-- **Legendre's Theorem**
+/--
+**Legendre's Theorem**
 
 The `p`-adic valuation of `n!` is the sum of the quotients `n / p ^ i`. This sum is expressed
-over the finset `Ico 1 b` where `b` is any bound greater than `log p n`. -/
+over the finset `Ico 1 b` where `b` is any bound greater than `log p n`.
+-/
 theorem multiplicity_factorial {n b : ℕ} [hp : Fact p.Prime] (hnb : log p n < b) :
     multiplicity p (n !) = ∑ i ∈ Finset.Ico 1 b, n / p ^ i := by
   exact_mod_cast ((multiplicity_eq_emultiplicity (p := p) <| factorial_ne_zero _) ▸
@@ -721,11 +723,13 @@ theorem multiplicity_factorial_le [hp : Fact p.Prime] (n : ℕ) : multiplicity p
 
 variable {p}
 
-/-- **Kummer's Theorem**
+/--
+**Kummer's Theorem**
 
 The `p`-adic valuation of `n.choose k` is the number of carries when `k` and `n - k` are added
 in base `p`. This sum is expressed over the finset `Ico 1 b` where `b` is any bound greater than
-`log p n`. -/
+`log p n`.
+-/
 theorem multiplicity_choose {n k b : ℕ} [hp : Fact p.Prime] (hkn : k ≤ n) (hnb : log p n < b) :
     multiplicity p (choose n k) = #{i ∈ Finset.Ico 1 b | p ^ i ≤ k % p ^ i + (n - k) % p ^ i} := by
   exact_mod_cast (multiplicity_eq_emultiplicity (p := p) (choose_ne_zero hkn)) ▸
@@ -733,11 +737,13 @@ theorem multiplicity_choose {n k b : ℕ} [hp : Fact p.Prime] (hkn : k ≤ n) (h
 
 @[deprecated (since := "2026-10-28")] alias padicValNat_choose := multiplicity_choose
 
-/-- **Kummer's Theorem**
+/--
+**Kummer's Theorem**
 
 The `p`-adic valuation of `(n + k).choose k` is the number of carries when `k` and `n` are added
 in base `p`. This sum is expressed over the finset `Ico 1 b` where `b` is any bound greater than
-`log p (n + k)`. -/
+`log p (n + k)`.
+-/
 theorem multiplicity_choose' {n k b : ℕ} [hp : Fact p.Prime] (hnb : log p (n + k) < b) :
     multiplicity p (choose (n + k) k) = #{i ∈ Finset.Ico 1 b | p ^ i ≤ k % p ^ i + n % p ^ i} := by
   exact_mod_cast (multiplicity_eq_emultiplicity (p := p) <| choose_ne_zero <|

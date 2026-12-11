@@ -16,6 +16,7 @@ We provide a formalization of proofs of the following versions of the _Gelfand-M
   with multiplicative norm, then we obtain a `ℂ`-algebra equivalence with `ℂ`.
 
   This differs from `NormedRing.algEquivComplexOfComplete` in the assumptions: there,
+
   * `F` is assumed to be complete,
   * `F` is assumed to be a (nontrivial) division ring,
   * but the norm is only required to be submultiplicative.
@@ -232,10 +233,12 @@ lemma exists_norm_sub_smul_one_eq_zero (x : F) :
 variable (F) [Nontrivial F]
 
 open Algebra in
-/-- A version of the **Gelfand-Mazur Theorem**.
+/--
+A version of the **Gelfand-Mazur Theorem**.
 
 If `F` is a nontrivial normed `ℂ`-algebra with multiplicative norm, then we obtain a
-`ℂ`-algebra equivalence with `ℂ`. -/
+`ℂ`-algebra equivalence with `ℂ`.
+-/
 noncomputable
 def algEquivOfNormMul : ℂ ≃ₐ[ℂ] F :=
   .ofBijective (ofId ℂ F) <| by
@@ -398,10 +401,12 @@ lemma exists_isMonicOfDegree_two_and_aeval_eq_zero (x : F) :
   simp only [norm_φ_eq_norm_φ_of_isMinOn h (norm_ne_zero_iff.mpr H)] at this
   exact Filter.not_tendsto_const_atTop _ _ this
 
-/-- A version of the **Gelfand-Mazur Theorem** over `ℝ`.
+/--
+A version of the **Gelfand-Mazur Theorem** over `ℝ`.
 
 If a field `F` is a normed `ℝ`-algebra, then `F` is isomorphic as an `ℝ`-algebra
-either to `ℝ` or to `ℂ`. -/
+either to `ℝ` or to `ℂ`.
+-/
 theorem nonempty_algEquiv_or (F : Type*) [NormedField F] [NormedAlgebra ℝ F] :
     Nonempty (F ≃ₐ[ℝ] ℝ) ∨ Nonempty (F ≃ₐ[ℝ] ℂ) := by
   have : Algebra.IsAlgebraic ℝ F := by

@@ -140,10 +140,12 @@ alias image_coe_eq_restrict_image := image_coe_eq_domRestrict_image
 
 end with_instance
 
-/-! ### Coercion applying functoriality for `Subtype.val`
+/-!
+### Coercion applying functoriality for `Subtype.val`
 The `Monad` instance gives a coercion using the internal function `Lean.Internal.coeM`.
 In practice this is only used for applying the `Set` functor to `Subtype.val`,
-as was defined in `Data.Set.Notation`. -/
+as was defined in `Data.Set.Notation`.
+-/
 
 attribute [local instance] Set.monad in
 /-- The coercion from `Set.monad` as an instance is equal to the coercion in `Data.Set.Notation`. -/

@@ -945,7 +945,8 @@ theorem product_self_eq_disjiUnion_perm_aux (hf : f.IsCycleOn s) :
     rw [mem_coe, mem_range] at hm hn
     exact hmn.symm (h.eq_of_lt_of_lt hn hm)
 
-/-- We can partition the square `s ×ˢ s` into shifted diagonals as such:
+/--
+We can partition the square `s ×ˢ s` into shifted diagonals as such:
 ```
 01234
 40123

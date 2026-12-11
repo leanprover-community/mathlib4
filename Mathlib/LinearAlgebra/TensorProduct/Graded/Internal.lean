@@ -359,8 +359,10 @@ lemma algHom_ext ⦃f g : (𝒜 ᵍ⊗[R] ℬ) →ₐ[R] C⦄
     (hb : f.comp (includeRight 𝒜 ℬ) = g.comp (includeRight 𝒜 ℬ)) : f = g :=
   (liftEquiv 𝒜 ℬ).symm.injective <| Subtype.ext <| Prod.ext ha hb
 
-/-- The non-trivial symmetric braiding, sending $a \otimes b$ to
-$(-1)^{\deg a' \deg b} (b \otimes a)$. -/
+/--
+The non-trivial symmetric braiding, sending $a \otimes b$ to
+$(-1)^{\deg a' \deg b} (b \otimes a)$.
+-/
 def comm : (𝒜 ᵍ⊗[R] ℬ) ≃ₐ[R] (ℬ ᵍ⊗[R] 𝒜) :=
   AlgEquiv.ofLinearEquiv
     (auxEquiv R 𝒜 ℬ ≪≫ₗ gradedComm R _ _ ≪≫ₗ (auxEquiv R ℬ 𝒜).symm)

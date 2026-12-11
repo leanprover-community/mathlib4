@@ -766,7 +766,8 @@ theorem unitsModPrincipalUnitsEquivResidueFieldUnits_comp_quotientGroup_mk_apply
 
 end PrincipalUnitGroup
 
-/-! ### Pointwise actions
+/-!
+### Pointwise actions
 
 This transfers the action from `Subring.pointwiseMulAction`, noting that it only applies when
 the action is by a group. Notably this provides an instances when `G` is `K ≃+* K`.

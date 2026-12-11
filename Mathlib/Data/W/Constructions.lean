@@ -111,9 +111,11 @@ section List
 
 variable (γ : Type u)
 
-/-- The constructors for lists.
+/--
+The constructors for lists.
 There is "one constructor `cons x` for each `x : γ`",
 since we view `List γ` as
+
 ```
 | nil : List γ
 | cons x₀ : List γ → List γ

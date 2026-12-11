@@ -8,10 +8,12 @@ module
 public import Mathlib.Tactic.GCongr.Core
 public import Mathlib.Tactic.Hint
 
-/-! # Setup for the `gcongr` tactic
+/-!
+# Setup for the `gcongr` tactic
 
 The core implementation of the `gcongr` ("generalized congruence") tactic is in the file
-`Tactic.GCongr.Core`. -/
+`Tactic.GCongr.Core`.
+-/
 
 public section
 

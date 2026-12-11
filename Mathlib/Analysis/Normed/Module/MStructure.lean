@@ -65,7 +65,8 @@ public section
 variable (X : Type*) [NormedAddCommGroup X]
 variable {M : Type*} [Ring M] [Module M X]
 
-/-- A projection on a normed space `X` is said to be an L-projection if, for all `x` in `X`,
+/--
+A projection on a normed space `X` is said to be an L-projection if, for all `x` in `X`,
 $\|x\| = \|P x\| + \|(1 - P) x\|$.
 
 Note that we write `P • x` instead of `P x` for reasons described in the module docstring.
@@ -74,7 +75,8 @@ structure IsLprojection (P : M) : Prop where
   proj : IsIdempotentElem P
   Lnorm : ∀ x : X, ‖x‖ = ‖P • x‖ + ‖(1 - P) • x‖
 
-/-- A projection on a normed space `X` is said to be an M-projection if, for all `x` in `X`,
+/--
+A projection on a normed space `X` is said to be an M-projection if, for all `x` in `X`,
 $\|x\| = max(\|P x\|,\|(1 - P) x\|)$.
 
 Note that we write `P • x` instead of `P x` for reasons described in the module docstring.

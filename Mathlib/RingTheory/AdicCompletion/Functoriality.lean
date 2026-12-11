@@ -204,7 +204,8 @@ theorem congr_symm_apply (f : M ≃ₗ[R] N) (x : AdicCompletion I N) :
 
 section Families
 
-/-! ### Adic completion in families
+/-!
+### Adic completion in families
 
 In this section we consider a family `M : ι → Type*` of `R`-modules. Purely from
 the formal properties of adic completions we obtain two canonical maps

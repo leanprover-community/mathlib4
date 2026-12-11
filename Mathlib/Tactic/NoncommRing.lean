@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Defs  -- shake: keep (metaprogram output dependency)
 public import Mathlib.Tactic.Abel
 
-/-! # The `noncomm_ring` tactic
+/-!
+# The `noncomm_ring` tactic
 
 Solve goals in not necessarily commutative rings.
 

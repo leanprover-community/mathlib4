@@ -222,12 +222,14 @@ instance :
 
 namespace isRightDerivabilityStructure
 
-/-! The following private definitions are used to deduce that
+/-!
+The following private definitions are used to deduce that
 `HomotopyCategory.Plus.localizerMorphism` is a right derivability structure
 from the fact that `CochainComplex.Plus.localizerMorphism` is.
 
 The strategy is to observe that the following commutative square
 of localizer morphisms gives a Guitart exact square:
+
 ```
                            CochainComplex.Plus.localizerMorphism C
 CochainComplex.Plus (InjectiveObject C) ----------> CochainComplex.Plus C

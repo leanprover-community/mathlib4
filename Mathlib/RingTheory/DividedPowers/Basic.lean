@@ -9,7 +9,8 @@ public import Mathlib.Combinatorics.Enumerative.Bell
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-/-! # Divided powers
+/-!
+# Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.
 A _divided power_ structure on `I` is the datum of operations `a n ↦ dpow a n`
@@ -220,10 +221,12 @@ theorem dpow_eval_zero {n : ℕ} (hn : n ≠ 0) : hI.dpow n 0 = 0 := by
   rw [← MulZeroClass.mul_zero (0 : A), hI.dpow_mul I.zero_mem,
     zero_pow hn, zero_mul, zero_mul]
 
-/-- If an element of a divided power ideal is killed by multiplication
+/--
+If an element of a divided power ideal is killed by multiplication
 by some nonzero integer `n`, then its `n`th power is zero.
 
-Proposition 1.2.7 of [Berthelot-1974], part (i). -/
+Proposition 1.2.7 of [Berthelot-1974], part (i).
+-/
 theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ I → n • y = 0)
     (hI : DividedPowers I) (ha : a ∈ I) : a ^ n = 0 := by
   have h_fac : (n ! : A) * hI.dpow n a = n • ((n - 1)! : A) * hI.dpow n a := by
@@ -231,10 +234,12 @@ theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ 
   rw [← hI.factorial_mul_dpow_eq_pow ha, h_fac, smul_mul_assoc]
   exact hnI (I.mul_mem_left ((n - 1)! : A) (hI.dpow_mem hn ha))
 
-/-- If J is another ideal of A with divided powers,
+/--
+If J is another ideal of A with divided powers,
 then the divided powers of I and J coincide on I • J
 
-[Berthelot-1974], 1.6.1 (ii) -/
+[Berthelot-1974], 1.6.1 (ii)
+-/
 theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a ∈ I • J) :
     hI.dpow n a = hJ.dpow n a := by
   induction ha using Submodule.smul_induction_on' generalizing n with
@@ -249,9 +254,11 @@ theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a 
     intro k _
     rw [hx', hy']
 
-/-- A product of divided powers is a multinomial coefficient times the divided power
+/--
+A product of divided powers is a multinomial coefficient times the divided power
 
-[Roby-1965], formula (III') -/
+[Roby-1965], formula (III')
+-/
 theorem prod_dpow {ι : Type*} {s : Finset ι} {n : ι → ℕ} (ha : a ∈ I) :
     (s.prod fun i ↦ hI.dpow (n i) a) = multinomial s n * hI.dpow (s.sum n) a := by
   classical

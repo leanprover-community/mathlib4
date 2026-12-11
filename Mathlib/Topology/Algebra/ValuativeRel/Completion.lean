@@ -111,8 +111,10 @@ variable [ValuativeRel K] [TopologicalSpace K] [IsValuativeTopology K]
 
 -- This instance will be tried in all `IsTopologicalDivisionRing` synthesis, but it will
 -- never fire outside the valuation theory. Lower priority improves performance.
-/-- The topology coming from a valuation on a division ring makes it a topological division ring
-[bourbaki1989b], VI.5.1 middle of Proposition 1. -/
+/--
+The topology coming from a valuation on a division ring makes it a topological division ring
+[bourbaki1989b], VI.5.1 middle of Proposition 1.
+-/
 instance (priority := 100) : IsTopologicalDivisionRing K where
   continuousAt_inv₀ x x_ne s s_in := by
     obtain ⟨γ, hs⟩ := (valuation K).mem_nhds_iff.mp s_in

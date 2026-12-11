@@ -9,7 +9,8 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
-/-!  # Derivatives of parametric circle integrals
+/-!
+# Derivatives of parametric circle integrals
 
 In this file we restate theorems about derivatives of integrals depending on parameters for circle
 integrals `∮ z in C(c, R), F x z`. These are direct analogues of the corresponding results for

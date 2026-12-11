@@ -93,21 +93,20 @@ functions :
 
    For example, if you see `ENNReal.toReal (∫⁻ a, ENNReal.ofReal <| ‖f a‖)`, that is the norm of
    `f` in `L¹` space. Rewrite using `L1.norm_of_fun_eq_lintegral_norm`.
-
 2. Show that the set `{f ∈ L¹ | ∫ f = ∫⁻ f⁺ - ∫⁻ f⁻}` is closed in `L¹` using `isClosed_eq`.
-
 3. Show that the property holds for all simple functions `s` in `L¹` space.
 
    Typically, you need to convert various notions to their `SimpleFunc` counterpart, using lemmas
    like `L1.integral_coe_eq_integral`.
-
 4. Since simple functions are dense in `L¹`,
+
    ```
    univ = closure {s simple}
         = closure {s simple | ∫ s = ∫⁻ s⁺ - ∫⁻ s⁻} : the property holds for all simple functions
         ⊆ closure {f | ∫ f = ∫⁻ f⁺ - ∫⁻ f⁻}
         = {f | ∫ f = ∫⁻ f⁺ - ∫⁻ f⁻} : closure of a closed set is itself
    ```
+
    Use `isClosed_property` or `DenseRange.induction_on` for this argument.
 
 ## Notation
@@ -266,10 +265,12 @@ theorem integral_sub' {f g : α → G} (hf : Integrable f μ) (hg : Integrable g
     ∫ a, (f - g) a ∂μ = ∫ a, f a ∂μ - ∫ a, g a ∂μ :=
   integral_sub hf hg
 
-/-- The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
+/--
+The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
 to ensure that for `c ≠ 0`, the function `c • f` is integrable iff `f` is. For an analogous
 statement for more general rings with an _a priori_ integrability assumption on `f`, see
-`MeasureTheory.Integrable.integral_smul`. -/
+`MeasureTheory.Integrable.integral_smul`.
+-/
 @[integral_simps]
 theorem integral_smul [Module 𝕜 G] [NormSMulClass 𝕜 G] [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) :
     ∫ a, c • f a ∂μ = c • ∫ a, f a ∂μ := by

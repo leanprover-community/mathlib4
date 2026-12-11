@@ -10,7 +10,8 @@ public meta import Mathlib.Lean.Elab.Tactic.Meta
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-/-! # Executing actions using the infotree
+/-!
+# Executing actions using the infotree
 
 This file contains helper functions for running `CoreM`, `MetaM` and tactic actions
 in the context of an infotree node.
@@ -24,7 +25,8 @@ namespace Lean.Elab.ContextInfo
 
 variable {α}
 
-/-- Embeds a `CoreM` action in `CommandElabM` by supplying the information stored in `info`.
+/--
+Embeds a `CoreM` action in `CommandElabM` by supplying the information stored in `info`.
 
 Copy of `ContextInfo.runCoreM` that makes use of the `CommandElabM` context for:
 
@@ -54,7 +56,8 @@ def runCoreMWithMessages (info : ContextInfo) (x : CoreM α) : CommandElabM α :
     traceState.traces := state.traceState.traces ++ newState.traceState.traces }
   return x
 
-/-- Embeds a `MetaM` action in `CommandElabM` by supplying the information stored in `info`.
+/--
+Embeds a `MetaM` action in `CommandElabM` by supplying the information stored in `info`.
 
 Copy of `ContextInfo.runMetaM` that makes use of the `CommandElabM` context for:
 
@@ -103,7 +106,8 @@ def runTacticCode (ctx : ContextInfo) (i : TacticInfo) (goal : MVarId) (code : S
   finally
     modify fun s => { s with messages }
 
-/-- Embeds a `CoreM` action in `CommandElabM`, returning both the result and the InfoTrees produced.
+/--
+Embeds a `CoreM` action in `CommandElabM`, returning both the result and the InfoTrees produced.
 
 Similar to `runCoreMWithMessages` but also captures InfoTrees for extracting "Try this:" suggestions. -/
 def runCoreMCapturingInfoTree (info : ContextInfo) (x : CoreM α) :

@@ -69,7 +69,8 @@ local notation3 "at " x =>
 namespace ProjectiveSpectrum.StructureSheaf
 
 variable {𝒜} in
-/-- The predicate saying that a dependent function on an open `U` is realised as a fixed fraction
+/--
+The predicate saying that a dependent function on an open `U` is realised as a fixed fraction
 `r / s` of _same grading_ in each of the stalks (which are localizations at various prime ideals).
 -/
 def IsFraction {U : Opens (ProjectiveSpectrum.top 𝒜)} (f : ∀ x : U, at x.val) : Prop :=
@@ -247,9 +248,11 @@ def openToLocalization (U : Opens (ProjectiveSpectrum.top 𝒜)) (x : Projective
     map_zero' := rfl
     map_add' _ _ := rfl }
 
-/-- The ring homomorphism from the stalk of the structure sheaf of `Proj` at a point corresponding
+/--
+The ring homomorphism from the stalk of the structure sheaf of `Proj` at a point corresponding
 to a homogeneous prime ideal `x` to the _homogeneous localization_ at `x`,
-formed by gluing the `openToLocalization` maps. -/
+formed by gluing the `openToLocalization` maps.
+-/
 def stalkToFiberRingHom (x : ProjectiveSpectrum.top 𝒜) :
     (Proj.structureSheaf 𝒜).presheaf.stalk x ⟶ ↧(at x) :=
   Limits.colimit.desc ((OpenNhds.inclusion x).op ⋙ (Proj.structureSheaf 𝒜).obj)

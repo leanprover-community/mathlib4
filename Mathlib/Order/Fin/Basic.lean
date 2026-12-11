@@ -290,9 +290,11 @@ lemma predAbove_left_injective : Injective (@predAbove n) := by
 def orderIsoSubtype : Fin n ≃o {i // i < n} :=
   equivSubtype.toOrderIso (by simp [Monotone]) (by simp [Monotone])
 
-/-- `Fin.cast` as an `OrderIso`.
+/--
+`Fin.cast` as an `OrderIso`.
 
-`castOrderIso eq i` embeds `i` into an equal `Fin` type. -/
+`castOrderIso eq i` embeds `i` into an equal `Fin` type.
+-/
 @[simps]
 def castOrderIso (eq : n = m) : Fin n ≃o Fin m where
   toEquiv := ⟨Fin.cast eq, Fin.cast eq.symm, leftInverse_cast eq, rightInverse_cast eq⟩

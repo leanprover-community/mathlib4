@@ -174,8 +174,10 @@ class DiffeologicalSpace (X : Type*) where
   /-- Every locally smooth map `EuclideanSpace ℝ (Fin n) → X` is a plot. -/
   locality {n : ℕ} {p : 𝔼ⁿ → X} (hp : ∀ x : 𝔼ⁿ, ∃ u : Set 𝔼ⁿ, IsOpen u ∧ x ∈ u ∧
     ∀ {m : ℕ} {f : 𝔼ᵐ → 𝔼ⁿ}, (∀ x, f x ∈ u) → ContDiff ℝ ∞ f → p ∘ f ∈ plots m) : p ∈ plots n
-  /-- The D-topology of the diffeology. This is included as part of the data in order to give
-  control over what the D-topology is defeq to. See also note [forgetful inheritance]. -/
+  /--
+  The D-topology of the diffeology. This is included as part of the data in order to give
+  control over what the D-topology is defeq to. See also note [forgetful inheritance].
+  -/
   dTopology : TopologicalSpace X := {
     IsOpen u := ∀ ⦃n : ℕ⦄, ∀ p ∈ plots n, IsOpen (p ⁻¹' u)
     isOpen_univ := fun _ _ _ ↦ isOpen_univ

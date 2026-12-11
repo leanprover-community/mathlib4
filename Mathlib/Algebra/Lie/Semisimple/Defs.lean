@@ -67,11 +67,13 @@ whereas we reserve it for Lie algebras that are a direct sum of simple Lie algeb
 export HasTrivialRadical (radical_eq_bot)
 attribute [simp] radical_eq_bot
 
-/-- A Lie algebra _has central radical_ if its radical coincides with its center. Such Lie algebras
+/--
+A Lie algebra _has central radical_ if its radical coincides with its center. Such Lie algebras
 are called _reductive_, if the coefficients are a field of characteristic zero.
 
 Note that there is absolutely [no agreement](https://mathoverflow.net/questions/284713/) on what
-the label 'reductive' should mean when the coefficients are not a field of characteristic zero. -/
+the label 'reductive' should mean when the coefficients are not a field of characteristic zero.
+-/
 @[mk_iff] class HasCentralRadical : Prop where
   radical_eq_center : radical R L = center R L
 

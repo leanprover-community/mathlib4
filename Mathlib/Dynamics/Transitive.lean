@@ -24,17 +24,21 @@ public section
 
 open scoped Pointwise
 
-/-- An action of an additive monoid `M` on a topological space `α` is called
+/--
+An action of an additive monoid `M` on a topological space `α` is called
 _topologically transitive_ if for any pair of nonempty open sets `U` and `V` in `α` there exists an
-`m : M` such that `(m +ᵥ U) ∩ V` is nonempty. -/
+`m : M` such that `(m +ᵥ U) ∩ V` is nonempty.
+-/
 class AddAction.IsTopologicallyTransitive (M α : Type*) [AddMonoid M] [TopologicalSpace α]
     [AddAction M α] : Prop where
   exists_vadd_inter : ∀ {U V : Set α}, IsOpen U → U.Nonempty → IsOpen V → V.Nonempty →
     ∃ m : M, ((m +ᵥ U) ∩ V).Nonempty
 
-/-- An action of a monoid `M` on a topological space `α` is called _topologically transitive_ if for
+/--
+An action of a monoid `M` on a topological space `α` is called _topologically transitive_ if for
 any pair of nonempty open sets `U` and `V` in `α` there exists an `m : M` such that `(m • U) ∩ V` is
-nonempty. -/
+nonempty.
+-/
 @[to_additive]
 class MulAction.IsTopologicallyTransitive (M α : Type*) [Monoid M] [TopologicalSpace α]
     [MulAction M α] : Prop where

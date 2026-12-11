@@ -415,103 +415,121 @@ instance (priority := 100) CommRing.toAddCommGroupWithOne [s : CommRing α] :
     AddCommGroupWithOne α :=
   { s with }
 
-/-- A domain is a nontrivial semiring such that multiplication by a nonzero element
+/--
+A domain is a nontrivial semiring such that multiplication by a nonzero element
 is cancellative on both sides. In other words, a nontrivial semiring `R` satisfying
 `∀ {a b c : R}, a ≠ 0 → a * b = a * c → b = c` and
 `∀ {a b c : R}, b ≠ 0 → a * b = c * b → a = c`.
 
 This is implemented as a mixin for `Semiring α`.
-To obtain an integral domain use `[CommRing α] [IsDomain α]`. -/
+To obtain an integral domain use `[CommRing α] [IsDomain α]`.
+-/
 @[stacks 09FE]
 class IsDomain (α : Type u) [Semiring α] : Prop extends IsCancelMulZero α, Nontrivial α
 
 namespace IsMulCommutative
 
-/-- A `NonUnitalNonAssocSemiring` which `IsMulCommutative` is a `NonUnitalNonAssocCommSemiring`.
+/--
+A `NonUnitalNonAssocSemiring` which `IsMulCommutative` is a `NonUnitalNonAssocCommSemiring`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonUnitalNonAssocSemiring R] [IsMulCommutative R] :
     NonUnitalNonAssocCommSemiring R where
 
-/-- A `NonUnitalSemiring` which `IsMulCommutative` is a `NonUnitalCommSemiring`.
+/--
+A `NonUnitalSemiring` which `IsMulCommutative` is a `NonUnitalCommSemiring`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonUnitalSemiring R] [IsMulCommutative R] :
     NonUnitalCommSemiring R where
 
-/-- A `NonUnitalNonAssocRing` which `IsMulCommutative` is a `NonUnitalNonAssocCommRing`.
+/--
+A `NonUnitalNonAssocRing` which `IsMulCommutative` is a `NonUnitalNonAssocCommRing`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonUnitalNonAssocRing R] [IsMulCommutative R] :
     NonUnitalNonAssocCommRing R where
 
-/-- A `NonUnitalRing` which `IsMulCommutative` is a `NonUnitalCommRing`.
+/--
+A `NonUnitalRing` which `IsMulCommutative` is a `NonUnitalCommRing`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonUnitalRing R] [IsMulCommutative R] :
     NonUnitalCommRing R where
 
-/-- A `NonAssocSemiring` which `IsMulCommutative` is a `NonAssocCommSemiring`.
+/--
+A `NonAssocSemiring` which `IsMulCommutative` is a `NonAssocCommSemiring`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonAssocSemiring R] [IsMulCommutative R] :
     NonAssocCommSemiring R where
 
-/-- A `Semiring` which `IsMulCommutative` is a `CommSemiring`.
+/--
+A `Semiring` which `IsMulCommutative` is a `CommSemiring`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [Semiring R] [IsMulCommutative R] :
     CommSemiring R where
 
-/-- A `NonAssocRing` which `IsMulCommutative` is a `NonAssocCommRing`.
+/--
+A `NonAssocRing` which `IsMulCommutative` is a `NonAssocCommRing`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [NonAssocRing R] [IsMulCommutative R] :
     NonAssocCommRing R where
 
-/-- A `Ring` which `IsMulCommutative` is a `CommRing`.
+/--
+A `Ring` which `IsMulCommutative` is a `CommRing`.
 
 This is primarily used to deduce the bundled version from the unbundled one for commutative
 subobjects in a noncommutative ambient type. As such this is only available inside the
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See note [commutative subobjects].
+-/
 scoped instance (priority := 50) [Ring R] [IsMulCommutative R] :
     CommRing R where
 

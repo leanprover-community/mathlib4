@@ -266,7 +266,8 @@ In this section we prove that for a real number `p`, the series `∑' n : ℕ, 1
 and only if `1 < p`. There are many different proofs of this fact. The proof in this file uses the
 Cauchy condensation test we formalized above. This test implies that `∑ n, 1 / (n ^ p)` converges if
 and only if `∑ n, 2 ^ n / ((2 ^ n) ^ p)` converges, and the latter series is a geometric series with
-common ratio `2 ^ {1 - p}`. -/
+common ratio `2 ^ {1 - p}`.
+-/
 
 namespace Real
 

@@ -360,7 +360,8 @@ theorem piApply_apply_apply {V : M → Type*}
 variable (R S M)
 variable [Semiring R] [Semiring S] [AddCommMonoid M] [Module R M]
 
-/-- The equivalence between R-linear maps from `R` to `M`, and points of `M` itself.
+/--
+The equivalence between R-linear maps from `R` to `M`, and points of `M` itself.
 This says that the forgetful functor from `R`-modules to types is representable, by `R`.
 
 This is an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
@@ -629,7 +630,8 @@ See `LinearEquiv.conj` for the linear version of this isomorphism.
   __ := arrowCongrAddEquiv e e
   map_mul' _ _ := by ext; simp [arrowCongrAddEquiv]
 
-/-- A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
+/--
+A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
 linear isomorphism with respect to an action on the domains. -/
 @[simps] def domMulActCongrRight [Semiring S] [Module S M₁]
     [SMulCommClass R₁ S M₁] [RingHomCompTriple σ₁₂' σ₂'₁' σ₁₁']

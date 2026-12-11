@@ -1127,10 +1127,12 @@ theorem of_injective [Nontrivial k] :
   simp_rw [of_apply, ← coeff_inj] at h
   simpa using (Finsupp.single_eq_single_iff _ _ _ _).mp h
 
-/-- If two ring homomorphisms from `SkewMonoidAlgebra k G` are equal on all `single a 1`
+/--
+If two ring homomorphisms from `SkewMonoidAlgebra k G` are equal on all `single a 1`
 and `single 1 b`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[ext high]
 theorem ringHom_ext' {f g : SkewMonoidAlgebra k G →+* k}
     (h₁ : f.comp singleOneRingHom = g.comp singleOneRingHom)

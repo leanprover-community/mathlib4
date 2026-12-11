@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 
-/-! # Lemmas about coprimality with big products.
+/-!
+# Lemmas about coprimality with big products.
 
 These lemmas are kept separate from `Data.Nat.GCD.Basic` in order to minimize imports.
 -/

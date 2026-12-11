@@ -90,17 +90,20 @@ theorem neg_one_pow_smul_map_removeNth_add_eq_zero_of_eq (f : M [⋀^Fin n]→�
     neg_add_cancel]
   exact hvij.symm
 
-/-- Given a function which is linear in the first argument
+/--
+Given a function which is linear in the first argument
 and is alternating in the other `n` arguments,
 build an alternating form in `n + 1` arguments.
 
 The function is given by
+
 ```
 alternatizeUncurryFin f v = ∑ i : Fin (n + 1), (-1) ^ (i : ℕ) • f (v i) (removeNth i v)
 ```
 
 Note that the round-trip with `curryFin` multiplies the form by `n + 1`,
-since we want to avoid division in this definition. -/
+since we want to avoid division in this definition.
+-/
 def alternatizeUncurryFin (f : M →ₗ[R] M [⋀^Fin n]→ₗ[R] N) :
     M [⋀^Fin (n + 1)]→ₗ[R] N where
   toMultilinearMap :=
@@ -148,7 +151,8 @@ def alternatizeUncurryFinLM : (M →ₗ[R] M [⋀^Fin n]→ₗ[R] N) →ₗ[R] M
   map_add' := alternatizeUncurryFin_add
   map_smul' := alternatizeUncurryFin_smul
 
-/-- If `f` is a bilinear map taking values in the space of alternating maps,
+/--
+If `f` is a bilinear map taking values in the space of alternating maps,
 then evaluation of the twice uncurried `f` on a tuple of vectors `v`
 can be represented as a sum of
 

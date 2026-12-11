@@ -179,9 +179,11 @@ def removeDeprecations (fname : String) (rgs : Array Lean.Syntax.Range) : IO Str
 
 /--
 `parseLine line` assumes that the input string is of the form
+
 ```
 info: File/Path.lean:12:0: [362, 398, 399]
 ```
+
 and extracts `[362, 398, 399]`.
 It makes the assumption that there is a unique `: [` substring and then retrieves the numbers.
 

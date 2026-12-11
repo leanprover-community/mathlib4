@@ -390,7 +390,8 @@ We explain how to construct a Schauder basis from a sequence `P n` of projection
 satisfying `P n ∘ P m = P (min n m)`, converging to the identity pointwise, and such that each
 `P (n+1) - P n` has rank one. The idea is to define the basis vectors as
 `e n = (P (n+1) - P n) x` for some `x` such that this is non-zero, and then
-show that these vectors form a Schauder basis. -/
+show that these vectors form a Schauder basis.
+-/
 
 /-- The difference operator `P (n + 1) - P n`. -/
 def succSub (P : ℕ → X →L[𝕜] X) (n : ℕ) : X →L[𝕜] X := P (n + 1) - P n
@@ -452,7 +453,8 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   exact Nat.add_right_cancel h_dim.symm
 
 variable (𝕜 X) in
-/-- Data for constructing a Schauder basis from a sequence of finite-rank projections.
+/--
+Data for constructing a Schauder basis from a sequence of finite-rank projections.
 
 Given a sequence of continuous linear maps `P n : X →L[𝕜] X` satisfying:
 

@@ -449,9 +449,11 @@ theorem nonempty_quotient_iff (s : Setoid α) : Nonempty (Quotient s) ↔ Nonemp
 theorem true_equivalence : @Equivalence α fun _ _ ↦ True :=
   ⟨fun _ ↦ trivial, fun _ ↦ trivial, fun _ _ ↦ trivial⟩
 
-/-- Always-true relation as a `Setoid`.
+/--
+Always-true relation as a `Setoid`.
 
-Note that in later files the preferred spelling is `⊤ : Setoid α`. -/
+Note that in later files the preferred spelling is `⊤ : Setoid α`.
+-/
 @[instance_reducible]
 def trueSetoid : Setoid α :=
   ⟨_, true_equivalence⟩

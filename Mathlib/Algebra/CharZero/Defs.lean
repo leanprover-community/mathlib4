@@ -30,7 +30,8 @@ from the natural numbers into it is injective.
 
 public section
 
-/-- Typeclass for monoids with characteristic zero.
+/--
+Typeclass for monoids with characteristic zero.
   (This is usually stated on fields but it makes sense for any additive monoid with 1.)
 
 _Warning_: for a semiring `R`, `CharZero R` and `CharP R 0` need not coincide.

@@ -55,7 +55,8 @@ instance : HAnd PosNum PosNum Num where hAnd := PosNum.land
 
 @[simp] lemma land_eq_and (p q : PosNum) : p.land q = p &&& q := rfl
 
-/-- Bitwise `fun a b ↦ a && !b` for `PosNum`. For example, `ldiff 5 9 = 4`:
+/--
+Bitwise `fun a b ↦ a && !b` for `PosNum`. For example, `ldiff 5 9 = 4`:
 ```
  101
 1001
@@ -155,7 +156,8 @@ instance : AndOp Num where and := Num.land
 
 @[simp] lemma land_eq_and (p q : Num) : p.land q = p &&& q := rfl
 
-/-- Bitwise `fun a b ↦ a && !b` for `Num`. For example, `ldiff 5 9 = 4`:
+/--
+Bitwise `fun a b ↦ a && !b` for `Num`. For example, `ldiff 5 9 = 4`:
 ```
  101
 1001
@@ -235,7 +237,8 @@ Here the `Bool` field indicates the sign of the number.
 ```
 0  = ..0000000(base 2) = zero false
 -1 = ..1111111(base 2) = zero true
-``` -/
+```
+-/
 inductive SNum : Type
   | zero : Bool → SNum
   | nz : NzsNum → SNum

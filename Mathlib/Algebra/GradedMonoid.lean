@@ -262,7 +262,8 @@ instance GCommMonoid.toCommMonoid [AddCommMonoid ι] [GCommMonoid A] :
 
 end Defs
 
-/-! ### Instances for `A 0`
+/-!
+### Instances for `A 0`
 
 The various `g*` instances are enough to promote the `AddCommMonoid (A 0)` structure to various
 types of multiplicative structure.

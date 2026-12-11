@@ -44,11 +44,13 @@ variable (A K : Type*) [CommRing A] [Field K]
 
 section IsIntegralClosure
 
-/-! ### `IsIntegralClosure` section
+/-!
+### `IsIntegralClosure` section
 
 We show that an integral closure of a Dedekind domain in a finite separable
 field extension is again a Dedekind domain. This implies the ring of integers
-of a number field is a Dedekind domain. -/
+of a number field is a Dedekind domain.
+-/
 
 variable [Algebra A K] [IsFractionRing A K]
 variable (L : Type*) [Field L] (C : Type*) [CommRing C]

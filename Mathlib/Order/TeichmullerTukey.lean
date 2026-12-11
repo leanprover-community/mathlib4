@@ -38,8 +38,10 @@ variable {α : Type*} (F : Set (Set α))
 
 namespace Order
 
-/-- A family of sets $F$ is of finite character iff for every set $X$, $X ∈ F$ iff every finite
-subset of $X$ is in $F$ -/
+/--
+A family of sets $F$ is of finite character iff for every set $X$, $X ∈ F$ iff every finite
+subset of $X$ is in $F$
+-/
 def IsOfFiniteCharacter := ∀ x, x ∈ F ↔ ∀ y ⊆ x, y.Finite → y ∈ F
 
 /-- **Teichmuller-Tukey lemma**. Every nonempty family of finite character has a maximal element. -/

@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
-/-! # Semiquotients
+/-!
+# Semiquotients
 
 A data type for semiquotients, which are classically equivalent to
 nonempty sets, but are useful for programming; the idea is that

@@ -79,6 +79,7 @@ it as `@[bound]` will add a +100 penalty to the score, so that it will be used o
 Aesop will then try both ways by splitting on the resulting `∨` hypothesis.
 
 Currently the two types of guessing rules are
+
 1. `min` and `max` rules, for both `≤` and `<`
 2. `pow` and `rpow` monotonicity rules which branch on `1 ≤ a` or `a ≤ 1`.
 
@@ -241,7 +242,8 @@ between `0 ≤ x` and `x ≤ y`-type inequalities.  For example, `bound` proves
 by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_right`.  `bound` also
 contains lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.  Conversely, `gcongr` can prove
 inequalities for more types of relations, supports all `positivity` functionality, and is likely
-faster since it is more specialized (not built atop `aesop`). -/
+faster since it is more specialized (not built atop `aesop`).
+-/
 syntax "bound" (" [" term,* "]")? : tactic
 
 -- Plain `bound` elaboration, with no hypotheses

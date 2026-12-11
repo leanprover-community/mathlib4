@@ -108,7 +108,8 @@ section Abstract
 
 variable {β : Type*} {p : Set ι → Prop} {f : Filter ι} {ns : β → Set ι}
 
-/-! We prove a version of Kolmogorov's 0-1 law for the σ-algebra `limsup s f` where `f` is a filter
+/-!
+We prove a version of Kolmogorov's 0-1 law for the σ-algebra `limsup s f` where `f` is a filter
 for which we can define the following two functions:
 
 * `p : Set ι → Prop` such that for a set `t`, `p t → tᶜ ∈ f`,

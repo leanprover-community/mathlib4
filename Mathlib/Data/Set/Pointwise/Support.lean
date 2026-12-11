@@ -28,8 +28,10 @@ theorem mulSupport_comp_inv_smul [One γ] (c : α) (f : β → γ) :
     (mulSupport fun x ↦ f (c⁻¹ • x)) = c • mulSupport f := by
   grind [mem_smul_set_iff_inv_smul_mem]
 
-/-- Note: to_additive also automatically translates `SMul` to `VAdd`, so we give the additive
-version manually. -/
+/--
+Note: to_additive also automatically translates `SMul` to `VAdd`, so we give the additive
+version manually.
+-/
 theorem support_comp_inv_smul [Zero γ] (c : α) (f : β → γ) :
     (support fun x ↦ f (c⁻¹ • x)) = c • support f := by
   grind [mem_smul_set_iff_inv_smul_mem]
@@ -44,8 +46,10 @@ theorem mulSupport_comp_inv_smul₀ [One γ] {c : α} (hc : c ≠ 0) (f : β →
     (mulSupport fun x ↦ f (c⁻¹ • x)) = c • mulSupport f := by
   grind [mem_smul_set_iff_inv_smul_mem₀]
 
-/-- Note: to_additive also automatically translates `SMul` to `VAdd`, so we give the additive
-version manually. -/
+/--
+Note: to_additive also automatically translates `SMul` to `VAdd`, so we give the additive
+version manually.
+-/
 theorem support_comp_inv_smul₀ [Zero γ] {c : α} (hc : c ≠ 0) (f : β → γ) :
     (support fun x ↦ f (c⁻¹ • x)) = c • support f := by
   grind [mem_smul_set_iff_inv_smul_mem₀]

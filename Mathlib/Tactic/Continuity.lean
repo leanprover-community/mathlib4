@@ -10,7 +10,8 @@ public import Mathlib.Tactic.Continuity.Init
 /-!
 # Continuity
 
-We define the `continuity` tactic using `aesop`. -/
+We define the `continuity` tactic using `aesop`.
+-/
 
 public meta section
 

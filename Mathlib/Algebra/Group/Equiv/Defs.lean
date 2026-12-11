@@ -440,10 +440,12 @@ def symmEquiv (P Q : Type*) [Mul P] [Mul Q] : (P ≃* Q) ≃ (Q ≃* P) where
 
 end Mul
 
-/-- `Equiv.cast (congrArg _ h)` as a `MulEquiv`.
+/--
+`Equiv.cast (congrArg _ h)` as a `MulEquiv`.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 @[to_additive (attr := simps!) /-- `Equiv.cast (congrArg _ h)` as an `AddEquiv`.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,

@@ -149,6 +149,7 @@ form defined below. Rewriting into simp-normal form is also useful when applying
 
 The simp-normal form of 2-morphisms is defined to be an expression that has the minimal number of
 parentheses. More precisely,
+
 1. it is a composition of 2-morphisms like `η₁ ≫ η₂ ≫ η₃ ≫ η₄ ≫ η₅` such that each `ηᵢ` is
   either a structural 2-morphisms (2-morphisms made up only of identities, associators, unitors)
   or non-structural 2-morphisms, and

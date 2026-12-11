@@ -112,14 +112,16 @@ section DefTFAE
 
 section IsFredholm
 
-/-- A continuous linear map `u : E →L[𝕜] F` is a **Fredholm operator** if it is strict,
+/--
+A continuous linear map `u : E →L[𝕜] F` is a **Fredholm operator** if it is strict,
 its range is closed and has finite codimension, and its kernel is (topologically) complemented and
 has finite dimension.
 
 See also `isFredholm_tfae` for other equivalent characterizations.
 We will also prove later (not in Mathlib yet) that for maps between Banach (or even Fréchet)
 spaces over `ℝ` or `ℂ`, all the conditions follow from the kernel and cokernel having finite
-dimension. -/
+dimension.
+-/
 structure IsFredholm (u : E →L[𝕜] F) : Prop where
   isStrictMap : IsStrictMap u
   isClosed_range : IsClosed (u.range : Set F)
@@ -139,11 +141,13 @@ end IsFredholm
 section FredholmPackage
 
 variable (𝕜 E) in
-/-- A **Fredholm decomposition** of a topological vector space `E` is the data of two subspaces
+/--
+A **Fredholm decomposition** of a topological vector space `E` is the data of two subspaces
 `X₀` and `X₁` which are topological complements, and where `X₀` is finite dimensional.
 
 Note that we purposefully use the index `₀` for the "inessential" (i.e. finite dimensional)
-part of the decomposition. -/
+part of the decomposition.
+-/
 structure _root_.FredholmDecomposition where
   /-- The inessential (i.e. finite dimensional) part of a Fredholm decomposition. -/
   X₀ : Submodule 𝕜 E
@@ -163,7 +167,8 @@ lemma _root_.FredholmDecomposition.cofg_X₁ (dec : FredholmDecomposition 𝕜 E
   have := dec.finite_X₀
   FG.cofg_of_isCompl dec.isTopCompl.isCompl.symm .of_finite
 
-/-- Let `u : E →L[𝕜] F` be a continuous linear map. A **Fredholm package** for `u` is the data of
+/--
+Let `u : E →L[𝕜] F` be a continuous linear map. A **Fredholm package** for `u` is the data of
 Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
 a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
 (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
@@ -174,7 +179,8 @@ $\begin{pmatrix} \texttt{equiv} & 0 \cr 0 & 0 \end{pmatrix}$.
 We will show in `isFredholm_tfae` that an operator is Fredholm if and only if it admits
 a Fredholm package. In practice, the condition that `u` is Fredholm (`IsFredholm`) is always easier
 to prove, so if you need a Fredholm package you should probably get it from
-`IsFredholm.nonempty_fredholmPackage` or `IsFredholm.fredholmPackage`. -/
+`IsFredholm.nonempty_fredholmPackage` or `IsFredholm.fredholmPackage`.
+-/
 structure FredholmPackage (u : E →L[𝕜] F) where
   /-- A `FredholmDecomposition` of the domain. -/
   decDom : FredholmDecomposition 𝕜 E

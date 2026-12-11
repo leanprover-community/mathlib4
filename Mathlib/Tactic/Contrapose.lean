@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Tactic.Push
 
-/-! # Contrapose
+/-!
+# Contrapose
 
 The `contrapose` tactic transforms the goal into its contrapositive when that goal is an
 implication or an iff. It also avoids creating a double negation if there already is a negation.

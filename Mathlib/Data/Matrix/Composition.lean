@@ -30,7 +30,8 @@ namespace Matrix
 
 variable (I J K L R R' : Type*)
 
-/-- An `I` by `J` matrix where each entry is a `K` by `L` matrix is equivalent to
+/--
+An `I` by `J` matrix where each entry is a `K` by `L` matrix is equivalent to
 an `I × K` by `J × L` matrix.
 
 This is available in bundled forms as:

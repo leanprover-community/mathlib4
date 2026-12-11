@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Complex.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Linear
 
-/-! # Real differentiability of complex-differentiable functions
+/-!
+# Real differentiability of complex-differentiable functions
 
 `HasDerivAt.real_of_complex` expresses that, if a function on `ℂ` is differentiable (over `ℂ`),
 then its restriction to `ℝ` is differentiable over `ℝ`, with derivative the real part of the

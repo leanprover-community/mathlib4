@@ -191,6 +191,7 @@ section sections
 ## Sections of fibered products
 
 Suppose we are given the following cartesian square:
+
 ```
 Y --g-→ X
 |       |
@@ -198,10 +199,12 @@ iY      iX
 ↓       |
 T --f-→ S
 ```
+
 Let `Uₛ` be an open of `S`, `Uₓ` and `Uₜ` be opens of `X` and `T` mapping into `Uₛ`.
 There is a canonical map `Γ(X, Uₓ) ⊗[Γ(S, Uₛ)] Γ(T, Uₜ) ⟶ Γ(X ×ₛ T, pr₁ ⁻¹ Uₓ ∩ pr₂ ⁻¹ Uₜ)`.
 
 We show that this map is
+
 1. `isIso_pushoutSection_of_isAffineOpen`:
   bijective when `Uₛ`, `Uₜ`, and `Uₓ` are all affine.
 2. `mono_pushoutSection_of_isCompact_of_flat_right`:

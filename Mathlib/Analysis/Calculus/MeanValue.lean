@@ -60,7 +60,8 @@ open scoped Topology NNReal
 
 /-! ### One-dimensional fencing inequalities -/
 
-/-- General fencing theorem for continuous functions with an estimate on the derivative.
+/--
+General fencing theorem for continuous functions with an estimate on the derivative.
 Let `f` and `B` be continuous functions on `[a, b]` such that
 
 * `f a ≤ B a`;
@@ -219,7 +220,8 @@ section
 
 variable {f : ℝ → E} {a b : ℝ}
 
-/-- General fencing theorem for continuous functions with an estimate on the derivative.
+/--
+General fencing theorem for continuous functions with an estimate on the derivative.
 Let `f` and `B` be continuous functions on `[a, b]` such that
 
 * `‖f a‖ ≤ B a`;
@@ -417,7 +419,8 @@ end
 Theorems in this section work both for real and complex differentiable functions. We use assumptions
 `[NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E] [NormedSpace 𝕜 G]` to
 achieve this result. For the domain `E` we also assume `[NormedSpace ℝ E]` to have a notion
-of a `Convex` set. -/
+of a `Convex` set.
+-/
 
 section
 

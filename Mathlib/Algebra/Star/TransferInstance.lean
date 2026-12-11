@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Ring.TransferInstance
 public import Mathlib.Algebra.Star.Basic
 
-/-! # Transfer star (algebraic) structures across `Equiv`s
+/-!
+# Transfer star (algebraic) structures across `Equiv`s
 
 This continues the pattern set in `Mathlib/Algebra/Group/TransferInstance.lean`.
 -/
@@ -22,9 +23,11 @@ namespace Equiv
 variable (e : R ≃ S)
 
 -- See note [instance transfer via equivalence]
-/-- Transfer `Star` across an `Equiv`. See note [reducible non-instances].
+/--
+Transfer `Star` across an `Equiv`. See note [reducible non-instances].
 
-For `star : R → R` bundled as an `Equiv`, see `Equiv.Perm.star`. -/
+For `star : R → R` bundled as an `Equiv`, see `Equiv.Perm.star`.
+-/
 protected abbrev star [Star S] : Star R where
   star r := e.invFun (star (e.toFun r))
 

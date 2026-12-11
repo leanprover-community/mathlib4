@@ -26,11 +26,12 @@ This file provides API for interacting with cones (resp. cocones) in the case of
     v               v
     X -----f------> Z
   ```
+
   The type `PullbackCone f g` is implemented as an abbreviation for `Cone (cospan f g)`, so general
   results about cones are also available for `PullbackCone f g`.
-
 * `PushoutCone f g`: Given morphisms `f : X ⟶ Y` and `g : X ⟶ Z`, a term `t : PushoutCone f g`
   provides the data of a cocone pictured as follows
+
   ```
     X -----f------> Y
     |               |
@@ -337,9 +338,11 @@ pullbacks. Given `F : WalkingCospan ⥤ C`, which is really the same as
 get a cone on `F`.
 
 If you're thinking about using this, have a look at `hasPullbacks_of_hasLimit_cospan`,
-which you may find to be an easier way of achieving your goal. -/
+which you may find to be an easier way of achieving your goal.
+-/
 @[to_dual (attr := simps)
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 pushout. Given `F : WalkingSpan ⥤ C`, which is really the same as
 `span (F.map fst) (F.map snd)`, and a pushout cocone on `F.map fst` and `F.map snd`,
 we get a cocone on `F`.

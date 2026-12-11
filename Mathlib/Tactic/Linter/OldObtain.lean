@@ -30,6 +30,7 @@ theorem foo : True := by
   obtain h : True
   · trivial
 ```
+
 We allow the first four (since an explicit proof is provided), but lint against the last two.
 
 ## Why is this bad?

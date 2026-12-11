@@ -243,8 +243,10 @@ theorem altitudeFoot_mem_ninePointCircle (s : Triangle ℝ P) (i : Fin 3) :
   refine Set.mem_of_mem_of_subset ?_ (s.vectorSpan_isOrtho_altitude_direction i).ge
   exact vsub_mem_direction (s.mem_altitude i) (s.orthocenter_mem_altitude)
 
-/-- In triangle $ABC$ with side length $a$, $b$, and $c$, nine-point circle center $N$ and
-circumradius $R$, we have $‖AN‖^2 = (R^2 + b^2 + c^2 - a^2) / 4$. -/
+/--
+In triangle $ABC$ with side length $a$, $b$, and $c$, nine-point circle center $N$ and
+circumradius $R$, we have $‖AN‖^2 = (R^2 + b^2 + c^2 - a^2) / 4$.
+-/
 theorem dist_ninePointCircle_center_sq (s : Triangle ℝ P) {i₁ i₂ i₃ : Fin 3}
     (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃) :
     dist (s.points i₁) s.ninePointCircle.center ^ 2 =

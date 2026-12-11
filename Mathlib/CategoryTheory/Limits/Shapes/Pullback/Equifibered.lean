@@ -34,8 +34,10 @@ variable {J K C D ι : Type*} [Category* J] [Category* C] [Category* K] [Categor
 
 namespace NatTrans
 
-/-- A natural transformation is equifibered if every commutative square of the following form is
+/--
+A natural transformation is equifibered if every commutative square of the following form is
 a pullback.
+
 ```
 F(X) → F(Y)
  ↓      ↓
@@ -73,8 +75,10 @@ theorem Equifibered.of_discrete {F G : Discrete ι ⥤ C} (α : F ⟶ G) : Equif
   simp only [Discrete.functor_map_id]
   exact IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
 
-/-- A natural transformation is co-equifibered if every commutative square of the following form is
+/--
+A natural transformation is co-equifibered if every commutative square of the following form is
 a pushout.
+
 ```
 F(X) → F(Y)
  ↓      ↓

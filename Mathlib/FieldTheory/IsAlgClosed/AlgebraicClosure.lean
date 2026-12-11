@@ -43,13 +43,17 @@ namespace AlgebraicClosure
 /-- The subtype of monic polynomials. -/
 def Monics : Type u := {f : k[X] // f.Monic}
 
-/-- `Vars k` provides `n` variables $X_{f,1}, \dots, X_{f,n}$ for each monic polynomial
-`f : k[X]` of degree `n`. -/
+/--
+`Vars k` provides `n` variables $X_{f,1}, \dots, X_{f,n}$ for each monic polynomial
+`f : k[X]` of degree `n`.
+-/
 def Vars : Type u := Σ f : Monics k, Fin f.val.natDegree
 
 variable {k} in
-/-- Given a monic polynomial `f : k[X]`,
-`subProdXSubC f` is the polynomial $f - \prod_i (X - X_{f,i})$. -/
+/--
+Given a monic polynomial `f : k[X]`,
+`subProdXSubC f` is the polynomial $f - \prod_i (X - X_{f,i})$.
+-/
 def subProdXSubC (f : Monics k) : (MvPolynomial (Vars k) k)[X] :=
   f.val.map (algebraMap _ _) - ∏ i : Fin f.val.natDegree, (X - C (MvPolynomial.X ⟨f, i⟩))
 
@@ -73,9 +77,11 @@ lemma Monics.splits_finsetProd {s : Finset (Monics k)} {f : Monics k} (hf : f �
     (by simpa [Polynomial.map_prod] using SplittingField.splits (∏ f ∈ s, f.val)) f hf
 
 open scoped Classical in
-/-- Given a finite set of monic polynomials, construct an algebra homomorphism
+/--
+Given a finite set of monic polynomials, construct an algebra homomorphism
 to the splitting field of the product of the polynomials
-sending indeterminates $X_{f_i}$ to the distinct roots of `f`. -/
+sending indeterminates $X_{f_i}$ to the distinct roots of `f`.
+-/
 def toSplittingField (s : Finset (Monics k)) :
     MvPolynomial (Vars k) k →ₐ[k] SplittingField (∏ f ∈ s, f.val) :=
   MvPolynomial.aeval fun fi ↦

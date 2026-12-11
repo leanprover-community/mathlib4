@@ -22,6 +22,7 @@ arithmetic partial or truncated. The two most common are
 Goals about them are painful, because the decision procedures one would like to use (`grind`,
 `linarith`, `norm_num`) only understand the underlying type. `basify` ("base" + "ify")
 peels the construction off, turning the goal into an equivalent one about the base type:
+
 ```
 example (a b : ℝ≥0∞) (h : a + b = 0) : a = 0 := by
   basify
@@ -89,7 +90,8 @@ open Lean Meta Elab Tactic
 
 namespace Mathlib.Tactic.Basify
 
-/-! ### Propositional cleanup
+/-!
+### Propositional cleanup
 
 The `basify_simp` simp set is run with `simp only`, so it has to carry the handful of
 propositional lemmas needed to actually make a contradictory branch disappear.
@@ -116,11 +118,13 @@ def opsFor (ty : Expr) : MetaM NameSet := do
 /-- Does `basify` know anything about the type `ty`? -/
 def isRegisteredType (ty : Expr) : MetaM Bool := return (← elimEntryFor? ty).isSome
 
-/-- Is `e` an atom, i.e. a term of a registered type that `basify` cannot see inside of?
+/--
+Is `e` an atom, i.e. a term of a registered type that `basify` cannot see inside of?
 
 A term of a registered type is _not_ an atom when its head is an operation registered with
 `@[basify_op]`, in which case its arguments are visited instead, and when it is a `let`, whose value
-is visited instead. Everything else is opaque and gets generalized and case split as a whole. -/
+is visited instead. Everything else is opaque and gets generalized and case split as a whole.
+-/
 def isAtom (e : Expr) : MetaM Bool := do
   let e := e.consumeMData
   if e.isLet then return false

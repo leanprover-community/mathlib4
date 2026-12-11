@@ -106,9 +106,11 @@ end UniformIntegrable
 
 section UnifIntegrable
 
-/-! ### `UnifIntegrable`
+/-!
+### `UnifIntegrable`
 
-This section deals with uniform integrability in the measure theory sense. -/
+This section deals with uniform integrability in the measure theory sense.
+-/
 
 theorem unifIntegrable_iff_tendsto :
     UnifIntegrable f p μ ↔ Tendsto (fun ε ↦ ⨆ (i : ι) (s : Set α) (_ : MeasurableSet s)

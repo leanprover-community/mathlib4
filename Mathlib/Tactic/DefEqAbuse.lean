@@ -75,7 +75,8 @@ this value. -/
 
 variable {m : Type → Type} [Monad m] {α : Type}
 
-/-- Collect and combine values of type `α` produced by visiting all trace nodes in a `MessageData`
+/--
+Collect and combine values of type `α` produced by visiting all trace nodes in a `MessageData`
 tree.
 
 Automatically recurses through structural wrappers, invoking `onTrace` only for

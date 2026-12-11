@@ -11,7 +11,8 @@ public import Mathlib.GroupTheory.GroupAction.Embedding
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.SetTheory.Cardinal.Finite
 
-/-! # The SubMulAction of the stabilizer of a point on the complement of that point
+/-!
+# The SubMulAction of the stabilizer of a point on the complement of that point
 
 When a group `G` acts on a type `α`, the stabilizer of a point `a : α`
 acts naturally on the complement of that point.

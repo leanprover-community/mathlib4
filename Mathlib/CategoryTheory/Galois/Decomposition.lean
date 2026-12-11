@@ -47,7 +47,8 @@ namespace PreGaloisCategory
 
 section Decomposition
 
-/-! ### Decomposition in connected components
+/-!
+### Decomposition in connected components
 
 To show that an object `X` of a Galois category admits a decomposition into connected objects,
 we proceed by induction on the cardinality of the fiber under an arbitrary fiber functor.
@@ -165,7 +166,8 @@ end Decomposition
 
 section GaloisRep
 
-/-! ### Galois representative of fiber
+/-!
+### Galois representative of fiber
 
 If `X` is any object, then its fiber is represented by some Galois object: There exists
 a Galois object `A` and an element `a` in the fiber of `A` such that the

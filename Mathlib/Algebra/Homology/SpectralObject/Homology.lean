@@ -128,11 +128,14 @@ lemma map_fourδ₁Toδ₀_EMap_fourδ₄Toδ₃
   simp only [← map_comp]
   cat_disch
 
-/-- The homology data of the short complex
+/--
+The homology data of the short complex
 `E^{n-1}(f₅, f₆, f₇) ⟶ E^{n}(f₃, f₄, f₅) ⟶ E^{n+1}(f₁, f₂, f₃)` for which
+
 * the cycles are `E^n(f₂ ≫ f₃, f₄, f₅)`;
 * the opcycles are `E^n(f₃, f₄, f₅ ≫ f₆)`;
-* the homology is `E^n(f₂ ≫ f₃, f₄, f₅ ≫ f₆)`. -/
+* the homology is `E^n(f₂ ≫ f₃, f₄, f₅ ≫ f₆)`.
+-/
 @[simps!]
 noncomputable def dHomologyData
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia)

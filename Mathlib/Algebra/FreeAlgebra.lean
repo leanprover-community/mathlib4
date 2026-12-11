@@ -443,7 +443,8 @@ theorem hom_ext {f g : FreeAlgebra R X →ₐ[R] A}
   rw [← lift_symm_apply, ← lift_symm_apply] at w
   exact (lift R).symm.injective w
 
-/-- The free algebra on `X` is "just" the monoid algebra on the free monoid on `X`.
+/--
+The free algebra on `X` is "just" the monoid algebra on the free monoid on `X`.
 
 This would be useful when constructing linear maps out of a free algebra,
 for example.

@@ -10,7 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
-/-! # Gram Matrices
+/-!
+# Gram Matrices
 
 This file defines Gram matrices and proves their positive semidefiniteness.
 Results require `RCLike 𝕜`.

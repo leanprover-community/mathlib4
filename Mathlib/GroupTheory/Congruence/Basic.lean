@@ -209,7 +209,8 @@ def quotientKerEquivOfRightInverse (f : M →* P) (g : P → M) (hf : Function.R
     left_inv := fun x => kerLift_injective _ (by rw [Function.comp_apply, kerLift_mk, hf])
     right_inv := fun x => by (conv_rhs => rw [← hf x]); rfl }
 
-/-- The first isomorphism theorem for Monoids in the case of a surjective homomorphism.
+/--
+The first isomorphism theorem for Monoids in the case of a surjective homomorphism.
 
 For a `computable` version, see `Con.quotientKerEquivOfRightInverse`.
 -/

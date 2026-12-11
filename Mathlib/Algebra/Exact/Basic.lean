@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
-/-! # Exactness of a pair
+/-!
+# Exactness of a pair
 
 * For two maps `f : M → N` and `g : N → P`, with `Zero P`,
   `Function.Exact f g` says that `Set.range f = Set.preimage g {0}`
@@ -73,11 +74,13 @@ lemma of_comp_eq_one_of_ker_in_range [One P] (hc : g.comp f = 1)
     MulExact f g :=
   fun y ↦ ⟨hr y, fun ⟨x, hx⟩ ↦ hx ▸ congr($hc x)⟩
 
-/-- Two maps `f : M → N` and `g : N → P` are exact if and only if the induced maps
+/--
+Two maps `f : M → N` and `g : N → P` are exact if and only if the induced maps
 `Set.range f → N → Set.range g` are exact.
 
 Note that if you already have an instance `[One (Set.range g)]` (which is unlikely) this lemma
-may not apply if the one of `Set.range g` is not definitionally equal to `⟨1, hg⟩`. -/
+may not apply if the one of `Set.range g` is not definitionally equal to `⟨1, hg⟩`.
+-/
 @[to_additive /-- Two maps `f : M → N` and `g : N → P` are exact if and only if the induced maps
 `Set.range f → N → Set.range g` are exact.
 
@@ -90,11 +93,13 @@ lemma iff_rangeFactorization [One P] (hg : 1 ∈ Set.range g) :
   have : ((1 : Set.range g) : P) = 1 := rfl
   simp [MulExact, Subtype.ext_iff, this]
 
-/-- If two maps `f : M → N` and `g : N → P` are exact, then the induced maps
+/--
+If two maps `f : M → N` and `g : N → P` are exact, then the induced maps
 `Set.range f → N → Set.range g` are exact.
 
 Note that if you already have an instance `[One (Set.range g)]` (which is unlikely) this lemma
-may not apply if the one of `Set.range g` is not definitionally equal to `⟨1, hg⟩`. -/
+may not apply if the one of `Set.range g` is not definitionally equal to `⟨1, hg⟩`.
+-/
 @[to_additive /-- If two maps `f : M → N` and `g : N → P` are exact, then the induced maps
 `Set.range f → N → Set.range g` are exact.
 

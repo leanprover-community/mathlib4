@@ -7,7 +7,8 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
 
-/-! # Standard Open Immersion
+/-!
+# Standard Open Immersion
 
 We define the property `RingHom.IsStandardOpenImmersion` on ring homomorphisms: it means that the
 morphism is a localization map away from some element. We also define the equivalent

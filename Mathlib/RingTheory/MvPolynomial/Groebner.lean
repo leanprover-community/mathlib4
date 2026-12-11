@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
-/-! # Division algorithm with respect to monomial orders
+/-!
+# Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
 Let `R` be a commutative ring, `σ` a type of indeterminates and `m : MonomialOrder σ`
@@ -220,8 +221,10 @@ after a `decreasing_by` block with focus dots.
 See https://github.com/leanprover/lean4/issues/12573
 -/
 
-/-- Division by a _set_ of multivariate polynomials
-whose leading coefficients are invertible with respect to a monomial order -/
+/--
+Division by a _set_ of multivariate polynomials
+whose leading coefficients are invertible with respect to a monomial order
+-/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :
     ∃ (g : B →₀ (MvPolynomial σ R)) (r : MvPolynomial σ R),

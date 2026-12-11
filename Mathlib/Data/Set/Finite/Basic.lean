@@ -229,7 +229,8 @@ protected theorem toFinset_nontrivial (h : s.Finite) : h.toFinset.Nontrivial ↔
 
 end Finite
 
-/-! ### Fintype instances
+/-!
+### Fintype instances
 
 Every instance here should have a corresponding `Set.Finite` constructor in the next section.
 -/
@@ -308,14 +309,16 @@ def fintypeInsertOfNotMem {a : α} (s : Set α) [Fintype s] (h : a ∉ s) :
 def fintypeInsertOfMem {a : α} (s : Set α) [Fintype s] (h : a ∈ s) : Fintype (insert a s : Set α) :=
   Fintype.ofFinset s.toFinset <| by simp [h]
 
-/-- The `Set.fintypeInsert` instance requires decidable equality, but when `a ∈ s`
+/--
+The `Set.fintypeInsert` instance requires decidable equality, but when `a ∈ s`
 is decidable for this particular `a` we can still get a `Fintype` instance by using
 `Set.fintypeInsertOfNotMem` or `Set.fintypeInsertOfMem`.
 
 This instance pre-dates `Set.fintypeInsert`, and it is less efficient.
 When `Set.decidableMemOfFintype` is made a local instance, then this instance would
 override `Set.fintypeInsert` if not for the fact that its priority has been
-adjusted. See Note [lower instance priority]. -/
+adjusted. See Note [lower instance priority].
+-/
 instance (priority := 100) fintypeInsert' (a : α) (s : Set α) [Decidable <| a ∈ s] [Fintype s] :
     Fintype (insert a s : Set α) :=
   if h : a ∈ s then fintypeInsertOfMem s h else fintypeInsertOfNotMem s h
@@ -422,7 +425,8 @@ theorem List.finite_toSet (l : List α) : { x | x ∈ l }.Finite :=
 instance : WellFoundedLT {s : Set α // s.Finite} :=
   OrderIso.finsetSetFinite.symm.toOrderEmbedding.wellFoundedLT
 
-/-! ### Finite instances
+/-!
+### Finite instances
 
 There is seemingly some overlap between the following instances and the `Fintype` instances
 in `Data.Set.Finite`. While every `Fintype` instance gives a `Finite` instance, those
@@ -480,7 +484,8 @@ end Finite.Set
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-!
+### Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).

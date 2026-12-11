@@ -24,6 +24,7 @@ open Lean System.FilePath
 ```
 #[file₁, ..., fileₙ]
 ```
+
 of all their file names. These are not sorted in general.
 
 The input `git` is a `Bool`ean flag:
@@ -45,7 +46,8 @@ def getAllFiles (git : Bool) (dir : System.FilePath) : IO (Array System.FilePath
   -- This check is helpful in case the `git` option is on and a local file has been removed.
   allModules.filterM fun modPath => modPath.pathExists
 
-/-- Like `getAllFiles`, but return an array of _module_ names instead,
+/--
+Like `getAllFiles`, but return an array of _module_ names instead,
 i.e. names of the form `Mathlib.Algebra.Algebra.Basic`. The resulting array is sorted
 alphabetically.
 

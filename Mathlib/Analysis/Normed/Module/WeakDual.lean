@@ -55,17 +55,21 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 ## Main results
 
 ### Topology comparison
+
 * `NormedSpace.Dual.toWeakDual_continuous`: The weak-\* topology is coarser than the norm topology.
 
 ### Bornology and pointwise bounds
+
 * `WeakDual.isBounded_iff_isVonNBounded`: Equivalence of norm and weak-\* boundedness for
   Banach spaces.
 
 ### Metrizability of compact sets
+
 * `WeakDual.metrizable_of_isCompact`: A compact subset of the weak dual of a separable normed space
   is metrizable.
 
 ### Compactness and Banach-Alaoglu
+
 * `WeakDual.isCompact_polar`: Polars of neighborhoods of the origin are weak-\* compact.
 * `WeakDual.isCompact_closedBall`: Closed balls are weak-\* compact.
 * `WeakDual.isSeqCompact_closedBall`: Sequential version for separable spaces.

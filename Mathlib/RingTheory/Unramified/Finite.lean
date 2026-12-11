@@ -58,6 +58,7 @@ namespace Algebra.FormallyUnramified
 /--
 Proposition I.2.3 + I.2.6 of [iversen]
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
+
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
 -/
@@ -254,7 +255,8 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
 /--
 Proposition I.2.3 of [iversen]
 If `S` is an unramified `R`-algebra, and `M` is an `S`-module, then the map
-`S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section. -/
+`S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section.
+-/
 noncomputable
 def sec :
     M →ₗ[S] S ⊗[R] M where

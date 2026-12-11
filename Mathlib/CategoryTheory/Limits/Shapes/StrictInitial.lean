@@ -52,7 +52,8 @@ variable (C : Type u) [Category.{v} C]
 
 section StrictInitial
 
-/-- We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
+/--
+We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
 
 Strictly speaking, this says that _any_ initial object must be strict, rather than that strict
@@ -148,8 +149,10 @@ theorem initialMul_inv (X : C) [HasBinaryProduct (⊥_ C) X] : (initialMul X).in
 
 end
 
-/-- If `C` has an initial object such that every morphism _to_ it is an isomorphism, then `C`
-has strict initial objects. -/
+/--
+If `C` has an initial object such that every morphism _to_ it is an isomorphism, then `C`
+has strict initial objects.
+-/
 theorem hasStrictInitialObjects_of_initial_is_strict [HasInitial C]
     (h : ∀ (A) (f : A ⟶ ⊥_ C), IsIso f) : HasStrictInitialObjects C :=
   { out := fun {I A} f hI =>
@@ -165,7 +168,8 @@ end StrictInitial
 
 section StrictTerminal
 
-/-- We say `C` has strict terminal objects if every terminal object is strict, i.e. given any
+/--
+We say `C` has strict terminal objects if every terminal object is strict, i.e. given any
 morphism `f : I ⟶ A` where `I` is terminal, then `f` is an isomorphism.
 
 Strictly speaking, this says that _any_ terminal object must be strict, rather than that strict
@@ -247,8 +251,10 @@ theorem terminal.subsingleton_to {A : C} : Subsingleton (⊤_ C ⟶ A) :=
 
 end
 
-/-- If `C` has an object such that every morphism _from_ it is an isomorphism, then `C`
-has strict terminal objects. -/
+/--
+If `C` has an object such that every morphism _from_ it is an isomorphism, then `C`
+has strict terminal objects.
+-/
 theorem hasStrictTerminalObjects_of_terminal_is_strict (I : C) (h : ∀ (A) (f : I ⟶ A), IsIso f) :
     HasStrictTerminalObjects C :=
   { out := fun {I' A} f hI' =>

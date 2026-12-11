@@ -467,7 +467,8 @@ end QuasispectrumRestricts
 
 end NonUnital
 
-/-! ### Instances of isometric continuous functional calculi
+/-!
+### Instances of isometric continuous functional calculi
 
 The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual

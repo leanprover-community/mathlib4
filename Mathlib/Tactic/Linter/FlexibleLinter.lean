@@ -203,7 +203,8 @@ def extractTacticData (tree : InfoTree) : Array TacticData :=
       else acc
     | _ => acc
 
-/-- `Stained` is the type of the stained locations: it can be
+/--
+`Stained` is the type of the stained locations: it can be
 * a `Name` (typically of associated to the `FVarId` of a local declaration);
 * the goal (`⊢`);
 * the "wildcard" -- all the declaration in context (`*`).
@@ -214,7 +215,8 @@ inductive Stained
   | wildcard : Stained
   deriving Repr, Inhabited, DecidableEq, Hashable
 
-/-- Converting a `Stained` to a `String`:
+/--
+Converting a `Stained` to a `String`:
 * a `Name` is represented by the corresponding string;
 * `goal` is represented by `⊢`;
 * `wildcard` is represented by `*`.
@@ -270,14 +272,17 @@ The only difference with `getStained stx`, is that `getStained!` never returns `
 if `getStained stx = {}`, then `getStained' stx = {.goal}`.
 
 This means that tactics that do not have an explicit "`at`" in their syntax will be treated as
-acting on the main goal. -/
+acting on the main goal.
+-/
 def getStained! (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.HashSet Stained :=
   let out := getStained stx all?
   if out.size == 0 then {.goal} else out
 
-/-- `Stained.toFMVarId mv lctx st` takes a metavariable `mv`, a local context `lctx` and
+/--
+`Stained.toFMVarId mv lctx st` takes a metavariable `mv`, a local context `lctx` and
 a `Stained` `st` and returns the array of pairs `(FVarId, mv)`s that `lctx` assigns to `st`
 (the second component is always `mv`):
+
 * if `st` "is" a `Name`, returns the singleton of the `FVarId` with the name carried by `st`;
 * if `st` is `.goal`, returns the singleton `#[default]`;
 * if `st` is `.wildcard`, returns the array of all the `FVarId`s in `lctx` with also `default`
@@ -290,7 +295,8 @@ def Stained.toFMVarId (mv : MVarId) (lctx: LocalContext) : Stained → Array (FV
   | goal     => #[(default, mv)]
   | wildcard => (lctx.getFVarIds.push default).map (·, mv)
 
-/-- `SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
+/--
+`SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
 because we do not want the linter to spend time on them.
 The nodes that they contain will be visited by the linter anyway.
 The nodes that _follow_ them, though, will _not_ be visited by the linter.
@@ -466,8 +472,10 @@ structure StainData where
   /-- Goals before the flexible tactic -/
   goals : List MVarId
 
-/-- Generate a "simp only [...]" suggestion for a simp/simpAll tactic.
-Returns `none` if the tactic is not simp/simpAll or if suggestion generation fails. -/
+/--
+Generate a "simp only [...]" suggestion for a simp/simpAll tactic.
+Returns `none` if the tactic is not simp/simpAll or if suggestion generation fails.
+-/
 def generateSimpSuggestion (stainData : StainData) (stainStx : Syntax) :
     CoreM (Option Syntax) := do
   match stainStx.getKind with

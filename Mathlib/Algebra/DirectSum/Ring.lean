@@ -351,7 +351,8 @@ instance commRing : CommRing (⨁ i, A i) where
 
 end CommRing
 
-/-! ### Instances for `A 0`
+/-!
+### Instances for `A 0`
 
 The various `G*` instances are enough to promote the `AddCommMonoid (A 0)` structure to various
 types of multiplicative structure.
@@ -510,10 +511,12 @@ section ToSemiring
 variable {R : Type*} [∀ i, AddCommMonoid (A i)] [AddMonoid ι] [GSemiring A] [Semiring R]
 variable {A}
 
-/-- If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
+/--
+If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[ext]
 theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
     (h : ∀ i, (↑F : _ →+ R).comp (of A i) = (↑G : _ →+ R).comp (of A i)) : F = G :=

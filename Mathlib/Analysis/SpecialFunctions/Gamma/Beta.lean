@@ -517,11 +517,13 @@ open scoped Real
 
 namespace Complex
 
-/-! ## The reciprocal Gamma function
+/-!
+## The reciprocal Gamma function
 
 We show that the reciprocal Gamma function `1 / Γ(s)` is entire. These lemmas show that (in this
 case at least) mathlib's conventions for division by zero do actually give a mathematically useful
-answer! (These results are useful in the theory of zeta and L-functions.) -/
+answer! (These results are useful in the theory of zeta and L-functions.)
+-/
 
 /-- A reformulation of the Gamma recurrence relation which is true for `s = 0` as well. -/
 theorem one_div_Gamma_eq_self_mul_one_div_Gamma_add_one (s : ℂ) :

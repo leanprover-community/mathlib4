@@ -66,11 +66,13 @@ variable {ι : Type*} {l : Filter ι} {u : Ultrafilter ι} {F : ι → Set X}
 
 variable (G : Type*) {X : Type*} [MeasurableSpace X] (μ : Measure X) [AddGroup G] [AddAction G X]
          {ι : Type*} (l : Filter ι) (F : ι → Set X) in
-/-- Consider an additive group `G` acting on a measure space `X`.
+/--
+Consider an additive group `G` acting on a measure space `X`.
   A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
-  2. For all `g : G`, `μ ((g +ᵥ F i) ∆ F i) / μ (F i)` tends to `0`. -/
+  2. For all `g : G`, `μ ((g +ᵥ F i) ∆ F i) / μ (F i)` tends to `0`.
+-/
 @[mk_iff]
 structure IsAddFoelner : Prop where
   eventually_measurableSet : ∀ᶠ i in l, MeasurableSet (F i)
@@ -79,11 +81,13 @@ structure IsAddFoelner : Prop where
   tendsto_meas_vadd_symmDiff (g : G) : Tendsto (fun i ↦ μ ((g +ᵥ F i) ∆ F i) / μ (F i)) l (𝓝 0)
 
 variable (G μ l F) in
-/-- Consider a group `G` acting on a measure space `X`.
+/--
+Consider a group `G` acting on a measure space `X`.
   A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
-  2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`. -/
+  2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`.
+-/
 @[mk_iff]
 structure IsFoelner : Prop where
   eventually_measurableSet : ∀ᶠ i in l, MeasurableSet (F i)

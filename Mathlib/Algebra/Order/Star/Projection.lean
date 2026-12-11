@@ -32,14 +32,17 @@ section HasUniqueDiv
 
 variable [HasUniqueDiv R] {p q : R}
 
-/-- For star projections `p` and `q` in a star ring with no additive torsion, the following are
+/--
+For star projections `p` and `q` in a star ring with no additive torsion, the following are
 equivalent:
+
 1. `q - p` is a star projection
 2. `q - p` is idempotent
 3. `p ⋆⟂ (q - p)`
 4. `q * p = p`
 5. `p * q = p`
-6. `q * p * q = p` -/
+6. `q * p * q = p`
+-/
 lemma sub_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
     List.TFAE
       [IsStarProjection (q - p),
@@ -64,8 +67,10 @@ section IsProperStar
 
 variable [PartialOrder R] [StarOrderedRing R] [IsProperStar R] {p q : R}
 
-/-- For star projections `p` and `q` in a star-ordered ring with a proper star (e.g., a
+/--
+For star projections `p` and `q` in a star-ordered ring with a proper star (e.g., a
 C⋆-algebra), the following are equivalent:
+
 1. `p ≤ q`
 2. `q - p` is a star projection
 3. `q - p` is idempotent

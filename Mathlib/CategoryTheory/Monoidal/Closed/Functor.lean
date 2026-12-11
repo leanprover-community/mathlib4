@@ -47,7 +47,8 @@ variable {D : Type u'} [Category.{v} D]
 variable [CartesianMonoidalCategory C] [CartesianMonoidalCategory D]
 variable (F : C ⥤ D) {L : D ⥤ C}
 
-/-- The Frobenius morphism for an adjunction `L ⊣ F` at `A` is given by the morphism
+/--
+The Frobenius morphism for an adjunction `L ⊣ F` at `A` is given by the morphism
 
     L(FA ⨯ B) ⟶ LFA ⨯ LB ⟶ A ⨯ LB
 

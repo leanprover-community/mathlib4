@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Comma.CardinalArrow
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
-/-! # κ-filtered category
+/-!
+# κ-filtered category
 
 If `κ` is a regular cardinal, we introduce the notion of `κ`-filtered
 category `J`: it means that any functor `A ⥤ J` from a small category such
@@ -283,7 +284,8 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
   exact ⟨l, b, fun i ↦ by grind⟩
 
 variable (J κ) in
-/-- A category is `κ`-filtered iff
+/--
+A category is `κ`-filtered iff
 1. any family of objects of cardinality `< κ` admits a map towards a common object, and
 2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between _fixed_ objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.

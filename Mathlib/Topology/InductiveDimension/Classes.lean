@@ -96,12 +96,14 @@ instance (n : ℕ) [IsEmpty X] : HasSmallInductiveDimensionLT X n :=
 /-! ### Zero-dimensional spaces -/
 
 variable (X) in
-/-- A zero-dimensional topological space is defined as one with small inductive dimension ≤ 0. In
+/--
+A zero-dimensional topological space is defined as one with small inductive dimension ≤ 0. In
 particular, our definition of `ZeroDimensionalSpace` allows the empty space even though, strictly
 speaking, it is (-1)-dimensional.
 
 An equivalent characterization is that a zero-dimensional space is one with a basis of clopen
-sets. -/
+sets.
+-/
 abbrev ZeroDimensionalSpace :=
   HasSmallInductiveDimensionLT X 1
 

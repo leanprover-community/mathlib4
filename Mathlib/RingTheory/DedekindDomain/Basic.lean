@@ -133,7 +133,8 @@ theorem isDedekindRing_iff (K : Type*) [CommRing K] [Algebra A K] [IsFractionRin
              fun {_} => (isIntegrallyClosed_iff K).mp inferInstance⟩,
    fun ⟨hr, hd, hi⟩ => { hr, hd, (isIntegrallyClosed_iff K).mpr @hi with }⟩
 
-/-- A Dedekind domain is an integral domain that is Noetherian, integrally closed, and
+/--
+A Dedekind domain is an integral domain that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
 This is definition 3.2 of [Neukirch1992].

@@ -9,7 +9,8 @@ public meta import Lean.Elab.Deriving.Basic
 public meta import Lean.Widget.InteractiveGoal
 public import Mathlib.Init
 
-/-! # SelectInsertParamsClass
+/-!
+# SelectInsertParamsClass
 
 Defines the basic class of parameters for a select and insert widget.
 

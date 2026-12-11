@@ -35,6 +35,7 @@ The proof we formalise goes as follows:
 
 This file only contains the final result. The supporting material is spread across the
 `Combinatorics/SimpleGraph/Regularity` folder:
+
 * `Combinatorics/SimpleGraph/Regularity/Bound`: Definition of the bound on the number of parts.
   Numerical inequalities involving the lemma constants.
 * `Combinatorics/SimpleGraph/Regularity/Energy`: Definition of the energy of a simple graph along a

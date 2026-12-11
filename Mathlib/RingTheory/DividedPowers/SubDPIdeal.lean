@@ -8,7 +8,8 @@ module
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
-/-! # Sub-divided power-ideals
+/-!
+# Sub-divided power-ideals
 
 Let `A` be a commutative (semi)ring and let `I` be an ideal of `A` with a divided power
 structure `hI`. A subideal `J` of `I` is a _sub-dp-ideal_ of `(I, hI)` if, for all `n ∈ ℕ > 0` and
@@ -254,9 +255,11 @@ lemma toIsSubDPIdeal (J : SubDPIdeal hI) : IsSubDPIdeal hI J.carrier where
 
 open Ideal
 
-/-- If `J` is an ideal of `A`, then `I⬝J` is a sub-dp-ideal of `I`.
+/--
+If `J` is an ideal of `A`, then `I⬝J` is a sub-dp-ideal of `I`.
 See [P. Berthelot, *Cohomologie cristalline des schémas de caractéristique $p$ > 0*,
-(Proposition 1.6.1 (i))][Berthelot-1974] -/
+(Proposition 1.6.1 (i))][Berthelot-1974]
+-/
 def prod (J : Ideal A) : SubDPIdeal hI where
   carrier := I • J
   isSubideal := mul_le_left

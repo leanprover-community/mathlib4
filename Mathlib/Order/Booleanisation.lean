@@ -67,21 +67,25 @@ instance instCompl : Compl (Booleanisation α) where
 
 variable [GeneralizedBooleanAlgebra α]
 
-/-- The order on `Booleanisation α` is as follows: For `a b : α`,
+/--
+The order on `Booleanisation α` is as follows: For `a b : α`,
 * `a ≤ b` iff `a ≤ b` in `α`
 * `a ≤ bᶜ` iff `a` and `b` are disjoint in `α`
 * `aᶜ ≤ bᶜ` iff `b ≤ a` in `α`
-* `¬ aᶜ ≤ b` -/
+* `¬ aᶜ ≤ b`
+-/
 protected inductive LE : Booleanisation α → Booleanisation α → Prop
   | protected lift {a b} : a ≤ b → Booleanisation.LE (lift a) (lift b)
   | protected comp {a b} : a ≤ b → Booleanisation.LE (comp b) (comp a)
   | protected sep {a b} : Disjoint a b → Booleanisation.LE (lift a) (comp b)
 
-/-- The order on `Booleanisation α` is as follows: For `a b : α`,
+/--
+The order on `Booleanisation α` is as follows: For `a b : α`,
 * `a < b` iff `a < b` in `α`
 * `a < bᶜ` iff `a` and `b` are disjoint in `α`
 * `aᶜ < bᶜ` iff `b < a` in `α`
-* `¬ aᶜ < b` -/
+* `¬ aᶜ < b`
+-/
 protected inductive LT : Booleanisation α → Booleanisation α → Prop
   | protected lift {a b} : a < b → Booleanisation.LT (lift a) (lift b)
   | protected comp {a b} : a < b → Booleanisation.LT (comp b) (comp a)
@@ -95,11 +99,13 @@ instance instLE : LE (Booleanisation α) where
 instance instLT : LT (Booleanisation α) where
   lt := Booleanisation.LT
 
-/-- The supremum on `Booleanisation α` is as follows: For `a b : α`,
+/--
+The supremum on `Booleanisation α` is as follows: For `a b : α`,
 * `a ⊔ b` is `a ⊔ b`
 * `a ⊔ bᶜ` is `(b \ a)ᶜ`
 * `aᶜ ⊔ b` is `(a \ b)ᶜ`
-* `aᶜ ⊔ bᶜ` is `(a ⊓ b)ᶜ` -/
+* `aᶜ ⊔ bᶜ` is `(a ⊓ b)ᶜ`
+-/
 instance instSup : Max (Booleanisation α) where
   max
     | lift a, lift b => lift (a ⊔ b)
@@ -107,11 +113,13 @@ instance instSup : Max (Booleanisation α) where
     | comp a, lift b => comp (a \ b)
     | comp a, comp b => comp (a ⊓ b)
 
-/-- The infimum on `Booleanisation α` is as follows: For `a b : α`,
+/--
+The infimum on `Booleanisation α` is as follows: For `a b : α`,
 * `a ⊓ b` is `a ⊓ b`
 * `a ⊓ bᶜ` is `a \ b`
 * `aᶜ ⊓ b` is `b \ a`
-* `aᶜ ⊓ bᶜ` is `(a ⊔ b)ᶜ` -/
+* `aᶜ ⊓ bᶜ` is `(a ⊔ b)ᶜ`
+-/
 instance instInf : Min (Booleanisation α) where
   min
     | lift a, lift b => lift (a ⊓ b)
@@ -127,11 +135,13 @@ instance instBot : Bot (Booleanisation α) where
 instance instTop : Top (Booleanisation α) where
   top := comp ⊥
 
-/-- The difference operator on `Booleanisation α` is as follows: For `a b : α`,
+/--
+The difference operator on `Booleanisation α` is as follows: For `a b : α`,
 * `a \ b` is `a \ b`
 * `a \ bᶜ` is `a ⊓ b`
 * `aᶜ \ b` is `(a ⊔ b)ᶜ`
-* `aᶜ \ bᶜ` is `b \ a` -/
+* `aᶜ \ bᶜ` is `b \ a`
+-/
 instance instSDiff : SDiff (Booleanisation α) where
   sdiff
     | lift a, lift b => lift (a \ b)

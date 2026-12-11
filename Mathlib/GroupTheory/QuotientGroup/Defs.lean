@@ -105,10 +105,12 @@ theorem mk'_eq_mk' {x y : G} : mk' N x = mk' N y ↔ ∃ z ∈ N, x * z = y :=
   QuotientGroup.eq.trans <| by
     simp only [← _root_.eq_inv_mul_iff_mul_eq, exists_eq_right]
 
-/-- Two `MonoidHom`s from a quotient group are equal if their compositions with
+/--
+Two `MonoidHom`s from a quotient group are equal if their compositions with
 `QuotientGroup.mk'` are equal.
 
-See note [partially-applied ext lemmas]. -/
+See note [partially-applied ext lemmas].
+-/
 @[to_additive (attr := ext 1100) /-- Two `AddMonoidHom`s from an additive quotient group are equal
 if their compositions with `AddQuotientGroup.mk'` are equal.
 

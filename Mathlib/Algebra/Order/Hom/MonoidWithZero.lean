@@ -62,7 +62,8 @@ section
 
 variable [FunLike F α β]
 
-/-- Turn an element of a type `F`
+/--
+Turn an element of a type `F`
 satisfying `OrderHomClass F α β` and `MonoidWithZeroHomClass F α β`
 into an actual `OrderMonoidWithZeroHom`. -/
 protected def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]

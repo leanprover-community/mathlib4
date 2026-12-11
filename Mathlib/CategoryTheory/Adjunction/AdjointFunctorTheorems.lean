@@ -50,7 +50,8 @@ open Limits
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The functor `G : D ⥤ C` satisfies the _solution set condition_ if for every `A : C`, there is a
+/--
+The functor `G : D ⥤ C` satisfies the _solution set condition_ if for every `A : C`, there is a
 family of morphisms `{f_i : A ⟶ G (B_i) // i ∈ ι}` such that given any morphism `h : A ⟶ G X`,
 there is some `i ∈ ι` such that `h` factors through `f_i`.
 

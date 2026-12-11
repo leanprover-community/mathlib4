@@ -829,7 +829,8 @@ protected theorem piecewise {m : MeasurableSpace α} [TopologicalSpace β] {s : 
   · simpa [@Set.piecewise_eq_of_notMem _ _ _ _ _ (fun _ => Classical.propDecidable _) _ hx,
       hx] using hg.tendsto_approx x
 
-/-- this is slightly different from `StronglyMeasurable.piecewise`. It can be used to show
+/--
+this is slightly different from `StronglyMeasurable.piecewise`. It can be used to show
 `StronglyMeasurable (ite (x=0) 0 1)` by
 `exact StronglyMeasurable.ite (measurableSet_singleton 0) stronglyMeasurable_const
 stronglyMeasurable_const`, but replacing `StronglyMeasurable.ite` by
@@ -1001,11 +1002,13 @@ protected theorem nnNorm {_ : MeasurableSpace α} {β : Type*} [SeminormedAddCom
 
 @[deprecated (since := "2026-10-31")] protected alias nnnorm := StronglyMeasurable.nnNorm
 
-/-- The `eNorm` of a strongly measurable function is measurable.
+/--
+The `eNorm` of a strongly measurable function is measurable.
 
 Unlike `StrongMeasurable.norm` and `StronglyMeasurable.nnNorm`, this lemma proves measurability,
 **not** strong measurability. This is an intentional decision: for functions taking values in
-ℝ≥0∞, measurability is much more useful than strong measurability. -/
+ℝ≥0∞, measurability is much more useful than strong measurability.
+-/
 @[fun_prop]
 protected theorem eNorm {_ : MeasurableSpace α} {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {f : α → ε} (hf : StronglyMeasurable f) : Measurable (‖f ·‖ₑ) :=

@@ -65,7 +65,8 @@ only that there are finitely many objects.
 
 variable [Finite J]
 
-/-- This follows the proof from
+/--
+This follows the proof from
 * [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1], Theorem 2.13.4
 -/
 theorem colimitLimitToLimitColimit_injective :
@@ -155,7 +156,8 @@ open CategoryTheory.Prod
 
 variable [IsFiltered K]
 
-/-- This follows the proof from
+/--
+This follows the proof from
 [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1], Theorem 2.13.4,
 although with different names.
 -/

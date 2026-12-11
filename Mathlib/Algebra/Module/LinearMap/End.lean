@@ -206,9 +206,11 @@ end
 
 /-! ## Action by a module endomorphism. -/
 
-/-- The tautological action by `Module.End R M` (aka `M →ₗ[R] M`) on `M`.
+/--
+The tautological action by `Module.End R M` (aka `M →ₗ[R] M`) on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (Module.End R M) M where
   smul := (· ·)
   smul_zero := map_zero
@@ -247,18 +249,22 @@ section
 variable (R M) [Semiring R] [AddCommMonoid M] [Module R M]
 variable [Monoid S]
 
-/-- Each element of the monoid defines a linear map.
+/--
+Each element of the monoid defines a linear map.
 
-This is a stronger version of `DistribSMul.toAddMonoidHom`. -/
+This is a stronger version of `DistribSMul.toAddMonoidHom`.
+-/
 @[simps]
 def DistribSMul.toLinearMap [DistribSMul S M] [SMulCommClass S R M] (s : S) : M →ₗ[R] M where
   toFun := HSMul.hSMul s
   map_add' := smul_add s
   map_smul' _ _ := smul_comm _ _ _
 
-/-- Each element of the monoid defines a module endomorphism.
+/--
+Each element of the monoid defines a module endomorphism.
 
-This is a stronger version of `DistribMulAction.toAddMonoidEnd`. -/
+This is a stronger version of `DistribMulAction.toAddMonoidEnd`.
+-/
 @[simps]
 def DistribMulAction.toModuleEnd [DistribMulAction S M] [SMulCommClass S R M] :
     S →* Module.End R M where

@@ -69,28 +69,32 @@ theorem isLocalHom_of_le_jacobson_bot {R : Type*} [CommRing R] (I : Ideal R)
   rw [Ideal.jacobson_bot] at h
   exact isLocalHom_of_le_jacobson h
 
-/-- A ring `R` is _Henselian_ at an ideal `I` if the following condition holds:
+/--
+A ring `R` is _Henselian_ at an ideal `I` if the following condition holds:
 for every polynomial `f` over `R`, with a _simple_ root `a₀` over the quotient ring `R/I`,
 there exists a lift `a : R` of `a₀` that is a root of `f`.
 
 (Here, saying that a root `b` of a polynomial `g` is _simple_ means that `g.derivative.eval b` is a
 unit. Warning: if `R/I` is not a field then it is not enough to assume that `g` has a factorization
 into monic linear factors in which `X - b` shows up only once; for example `1` is not a simple root
-of `X^2-1` over `ℤ/4ℤ`.) -/
+of `X^2-1` over `ℤ/4ℤ`.)
+-/
 class HenselianRing (R : Type*) [CommRing R] (I : Ideal R) : Prop where
   jac : I ≤ Ring.jacobson R
   is_henselian :
     ∀ (f : R[X]) (_ : f.Monic) (a₀ : R) (_ : f.eval a₀ ∈ I)
       (_ : IsUnit (Ideal.Quotient.mk I (f.derivative.eval a₀))), ∃ a : R, f.IsRoot a ∧ a - a₀ ∈ I
 
-/-- A local ring `R` is _Henselian_ if the following condition holds:
+/--
+A local ring `R` is _Henselian_ if the following condition holds:
 for every polynomial `f` over `R`, with a _simple_ root `a₀` over the residue field,
 there exists a lift `a : R` of `a₀` that is a root of `f`.
 (Recall that a root `b` of a polynomial `g` is _simple_ if it is not a double root, so if
 `g.derivative.eval b ≠ 0`.)
 
 In other words, `R` is local Henselian if it is Henselian at the ideal `I`,
-in the sense of `HenselianRing`. -/
+in the sense of `HenselianRing`.
+-/
 class HenselianLocalRing (R : Type*) [CommRing R] : Prop extends IsLocalRing R where
   is_henselian :
     ∀ (f : R[X]) (_ : f.Monic) (a₀ : R) (_ : f.eval a₀ ∈ maximalIdeal R)

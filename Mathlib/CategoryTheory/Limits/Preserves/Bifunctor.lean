@@ -63,7 +63,8 @@ def Functor.mapCone₂ (G : C₁ ⥤ C₂ ⥤ C) {K₁ : J₁ ⥤ C₁} {K₂ : 
 
 namespace Limits
 
-/-- A functor `PreservesColimit₂ K₁ K₂` if whenever `c₁` is a colimit cocone and `c₂` is a colimit
+/--
+A functor `PreservesColimit₂ K₁ K₂` if whenever `c₁` is a colimit cocone and `c₂` is a colimit
 cocone then `G.mapCocone₂ c₁ c₂` is a colimit cocone. This can be thought of as the data of an
 isomorphism
 $\mathrm{colim}_{(j_1,j_2)} G(K_1(j_1),K_2(j_2)) \simeq G(\mathrm{colim} K_1,\mathrm{colim} K_2)$.
@@ -73,7 +74,8 @@ class PreservesColimit₂ (K₁ : J₁ ⥤ C₁) (K₂ : J₂ ⥤ C₂) (G : C�
       {c₂ : Cocone K₂} (hc₂ : IsColimit c₂) :
     Nonempty <| IsColimit <| G.mapCocone₂ c₁ c₂
 
-/-- A functor `PreservesLimit₂ K₁ K₂` if whenever `c₁` is a limit cone and `c₂` is a limit
+/--
+A functor `PreservesLimit₂ K₁ K₂` if whenever `c₁` is a limit cone and `c₂` is a limit
 cone then `G.mapCone₂ c₁ c₂` is a limit cone. This can be thought of as the data of an
 isomorphism $\lim_{(j_1,j_2)} G(K_1(j_1), K_2(j_2)) \simeq G(\lim K_1, \lim K_2)$.
 -/

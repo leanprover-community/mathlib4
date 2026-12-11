@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-/-! # Equivalence of manifold differentiability with the basic definition for functions between
+/-!
+# Equivalence of manifold differentiability with the basic definition for functions between
 vector spaces
 
 The API in this file is mostly copied from `Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean`,
@@ -582,7 +583,8 @@ end smul
 /-! ### Exterior derivative of a vector-valued function -/
 
 variable (I) in
-/-- `mvfderivWithin I J f s x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`
+/--
+`mvfderivWithin I J f s x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`
 within the set `s`, but taking values in the target normed space directly.
 The difference to `mfderivWithin` is explained in the module-docstring for
 `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`.

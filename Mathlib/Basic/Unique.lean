@@ -67,12 +67,14 @@ theorem unique_subtype_iff_existsUnique {α} (p : α → Prop) :
       congr
       exact he b hb⟩⟩⟩
 
-/-- Given an explicit `a : α` with `Subsingleton α`, we can construct
+/--
+Given an explicit `a : α` with `Subsingleton α`, we can construct
 a `Unique α` instance. This is a def because the typeclass search cannot
 arbitrarily invent the `a : α` term. Nevertheless, these instances are all
 equivalent by `Unique.Subsingleton.unique`.
 
-See note [reducible non-instances]. -/
+See note [reducible non-instances].
+-/
 abbrev uniqueOfSubsingleton {α : Sort*} [Subsingleton α] (a : α) : Unique α where
   default := a
   uniq _ := Subsingleton.elim _ _

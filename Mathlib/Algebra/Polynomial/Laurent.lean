@@ -11,7 +11,8 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Polynomial.Inductions
 
-/-! # Laurent polynomials
+/-!
+# Laurent polynomials
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the
 form
@@ -260,7 +261,8 @@ protected theorem induction_on {M : R[T;T⁻¹] → Prop} (p : R[T;T⁻¹]) (h_C
   · intro ha
     rw [single_eq_same, notMem_support_iff.mp ha]
 
-/-- To prove something about Laurent polynomials, it suffices to show that
+/--
+To prove something about Laurent polynomials, it suffices to show that
 * the condition is closed under taking sums, and
 * it holds for monomials.
 -/
@@ -359,11 +361,13 @@ theorem induction_on_mul_T {motive : R[T;T⁻¹] → Prop} (f : R[T;T⁻¹])
     ← mul_assoc, ← hf]
   exact mul_T ..
 
-/-- Suppose that `Q` is a statement about Laurent polynomials such that
+/--
+Suppose that `Q` is a statement about Laurent polynomials such that
 * `Q` is true on _ordinary_ polynomials;
 * `Q (f * T)` implies `Q f`;
 
-it follow that `Q` is true on all Laurent polynomials. -/
+it follow that `Q` is true on all Laurent polynomials.
+-/
 theorem reduce_to_polynomial_of_mul_T (f : R[T;T⁻¹]) {Q : R[T;T⁻¹] → Prop}
     (Qf : ∀ f : R[X], Q (toLaurent f)) (QT : ∀ f, Q (f * T 1) → Q f) : Q f := by
   induction f using LaurentPolynomial.induction_on_mul_T with | _ f n

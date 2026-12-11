@@ -10,7 +10,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 import Mathlib.SetTheory.Cardinal.Embedding
 
-/-! # Multiple transitivity
+/-!
+# Multiple transitivity
 
 * `MulAction.IsMultiplyPretransitive`:
   A multiplicative action of a group `G` on a type `α` is n-transitive
@@ -266,17 +267,21 @@ def _root_.MulActionHom.embMap {m n : Type*} (e : m ↪ n) :
   toFun i := e.trans i
   map_smul' _ _ := rfl
 
-/-- If `α` has at least `n` elements, then any `n`-pretransitive action on `α`
+/--
+If `α` has at least `n` elements, then any `n`-pretransitive action on `α`
 is `m`-pretransitive for any `m ≤ n`.
 
 This version allows `α` to be infinite and uses `ENat.card`.
-For `Finite α`, use `MulAction.isMultiplyPretransitive_of_le` -/
+For `Finite α`, use `MulAction.isMultiplyPretransitive_of_le`
+-/
 @[to_additive
-/-- If `α` has at least `n` elements, then any `n`-pretransitive action on `α`
+/--
+If `α` has at least `n` elements, then any `n`-pretransitive action on `α`
 is `n`-pretransitive for any `m ≤ n`.
 
 This version allows `α` to be infinite and uses `ENat.card`.
-For `Finite α`, use `AddAction.isMultiplyPretransitive_of_le`. -/]
+For `Finite α`, use `AddAction.isMultiplyPretransitive_of_le`.
+-/]
 theorem isMultiplyPretransitive_of_le' {m n : ℕ} [IsMultiplyPretransitive G α n]
     (hmn : m ≤ n) (hα : n ≤ ENat.card α) :
     IsMultiplyPretransitive G α m := by
@@ -285,15 +290,19 @@ theorem isMultiplyPretransitive_of_le' {m n : ℕ} [IsMultiplyPretransitive G α
     (f := embMap G α (castAddEmb p))
     (Fin.Embedding.restrictSurjective_of_add_le_ENatCard hα) inferInstance
 
-/-- If `α` has at least `n` elements, then an `n`-pretransitive action
+/--
+If `α` has at least `n` elements, then an `n`-pretransitive action
 is `m`-pretransitive for any `m ≤ n`.
 
-For an infinite `α`, use `MulAction.isMultiplyPretransitive_of_le'`. -/
+For an infinite `α`, use `MulAction.isMultiplyPretransitive_of_le'`.
+-/
 @[to_additive
-/-- If `α` has at least `n` elements, then an `n`-pretransitive action
+/--
+If `α` has at least `n` elements, then an `n`-pretransitive action
 is `m`-pretransitive for any `m ≤ n`.
 
-For an infinite `α`, use `MulAction.isMultiplyPretransitive_of_le'`. -/]
+For an infinite `α`, use `MulAction.isMultiplyPretransitive_of_le'`.
+-/]
 theorem isMultiplyPretransitive_of_le {m n : ℕ} [IsMultiplyPretransitive G α n]
     (hmn : m ≤ n) (hα : n ≤ Nat.card α) [Finite α] :
     IsMultiplyPretransitive G α m := by

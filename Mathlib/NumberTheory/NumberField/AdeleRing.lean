@@ -46,7 +46,8 @@ open scoped FiniteAdeleRing
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- `AdeleRing (𝓞 K) K` is the adele ring of a number field `K`.
+/--
+`AdeleRing (𝓞 K) K` is the adele ring of a number field `K`.
 
 More generally `AdeleRing R K` can be used if `K` is the field of fractions
 of the Dedekind domain `R`. This enables use of rings like `AdeleRing ℤ ℚ`, which

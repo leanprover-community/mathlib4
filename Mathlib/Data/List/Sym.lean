@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
-/-! # Unordered tuples of elements of a list
+/-!
+# Unordered tuples of elements of a list
 
 Defines `List.sym` and the specialized `List.sym2` for computing lists of all unordered n-tuples
 from a given list. These are list versions of `Nat.multichoose`.

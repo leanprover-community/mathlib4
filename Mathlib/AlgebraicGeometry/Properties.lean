@@ -140,7 +140,8 @@ theorem IsReduced.of_openCover (𝒰 : X.OpenCover) [∀ i, IsReduced (𝒰.X i)
 theorem IsReduced.iff_of_openCover (𝒰 : X.OpenCover) : IsReduced X ↔ ∀ i, IsReduced (𝒰.X i) :=
   ⟨fun _ ↦ inferInstance, fun _ ↦ of_openCover X 𝒰⟩
 
-/-- To show that a statement `P` holds for all open subsets of all schemes, it suffices to show that
+/--
+To show that a statement `P` holds for all open subsets of all schemes, it suffices to show that
 1. In any scheme `X`, if `P` holds for an open cover of `U`, then `P` holds for `U`.
 2. For an open immersion `f : X ⟶ Y`, if `P` holds for the entire space of `X`, then `P` holds for
   the image of `f`.

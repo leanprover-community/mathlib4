@@ -221,10 +221,12 @@ instance {Q : ObjectProperty Cᵒᵖ} [IsTorsionFreeClass Q] : IsTorsionClass Q.
 
 end IsTorsionFreeClass
 
-/-- In a well-powered abelian category with coproducts, a property of objects `P` is a torsion
+/--
+In a well-powered abelian category with coproducts, a property of objects `P` is a torsion
 class if and only if it is closed under quotients, extensions, and coproducts. This is a
 theorem of [S. E. Dickson][dickson1966]; see also
-[Bo Stenström, _Rings of Quotients_][stenstrom1975], Chapter VI. -/
+[Bo Stenström, _Rings of Quotients_][stenstrom1975], Chapter VI.
+-/
 theorem isTorsionClass_iff_of_wellPowered (P : ObjectProperty C)
     [LocallySmall.{w} C] [WellPowered.{w} C] [HasCoproducts.{w} C] :
     IsTorsionClass P ↔

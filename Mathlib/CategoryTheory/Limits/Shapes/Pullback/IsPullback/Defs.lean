@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 We provide another API for pullbacks and pushouts.
 
 `IsPullback fst snd f g` is the proposition that
+
 ```
   P --fst--> X
   |          |
@@ -46,7 +47,8 @@ namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
-/-- The proposition that a square
+/--
+The proposition that a square
 ```
   P --fst--> X
   |          |
@@ -64,7 +66,8 @@ structure IsPullback {P X Y Z : C} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z)
   /-- the pullback cone is a limit -/
   isLimit' : Nonempty (IsLimit (PullbackCone.mk _ _ w))
 
-/-- The proposition that a square
+/--
+The proposition that a square
 ```
   Z ---f---> X
   |          |

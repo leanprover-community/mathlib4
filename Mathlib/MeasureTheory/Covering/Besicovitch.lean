@@ -106,7 +106,8 @@ open scoped Topology ENNReal MeasureTheory NNReal
 ### Satellite configurations
 -/
 
-/-- A satellite configuration is a configuration of `N+1` points that shows up in the inductive
+/--
+A satellite configuration is a configuration of `N+1` points that shows up in the inductive
 construction for the Besicovitch covering theorem. It depends on some parameter `τ ≥ 1`.
 
 This is a family of balls (indexed by `i : Fin N.succ`, with center `c i` and radius `r i`) such
@@ -792,7 +793,8 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
     rw [← Nat.succ_eq_add_one, u_succ]
     exact (hF (u n) (Pu n)).1
 
-/-- The measurable **Besicovitch covering theorem**.
+/--
+The measurable **Besicovitch covering theorem**.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by
@@ -818,7 +820,8 @@ theorem exists_disjoint_closedBall_covering_ae_aux (μ : Measure α) [SFinite μ
     ⟨t, t_count, ts, tr, tν, tdisj⟩
   exact ⟨t, t_count, ts, tr, hμν tν, tdisj⟩
 
-/-- The measurable **Besicovitch covering theorem**.
+/--
+The measurable **Besicovitch covering theorem**.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by

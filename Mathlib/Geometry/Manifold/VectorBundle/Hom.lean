@@ -8,7 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Topology.VectorBundle.Hom
 
-/-! # Homs of `C^n` vector bundles over the same base space
+/-!
+# Homs of `C^n` vector bundles over the same base space
 
 Here we show that the bundle of continuous linear maps is a `C^n` vector bundle. We also show
 that applying a smooth family of linear maps to a smooth family of vectors gives a smooth
@@ -340,7 +341,8 @@ lemma ContMDiffOn.clm_bundle_apply
     CMDiff[s] n (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (v m))) :=
   fun x hx ↦ (hϕ x hx).clm_bundle_apply (hv x hx)
 
-/-- Consider a `C^n` map `v : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider a `C^n` map `v : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `v m`, and the resulting map is `C^n`. -/
 lemma ContMDiff.clm_bundle_apply
@@ -400,7 +402,8 @@ lemma MDifferentiableOn.clm_bundle_apply
     MDiff[s] (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (v m))) :=
   fun x hx ↦ (hϕ x hx).clm_bundle_apply (hv x hx)
 
-/-- Consider a differentiable map `v : M → E₁` to a vector bundle, over a base map `b : M → B`, and
+/--
+Consider a differentiable map `v : M → E₁` to a vector bundle, over a base map `b : M → B`, and
 linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending smoothly on `m`.
 One can apply `ϕ m` to `v m`, and the resulting map is differentiable. -/
 lemma MDifferentiable.clm_bundle_apply
@@ -462,7 +465,8 @@ lemma ContMDiffOn.clm_bundle_apply₂
     CMDiff[s] n (fun m ↦ TotalSpace.mk' F₃ (b m) (ψ m (v m) (w m))) :=
   fun x hx ↦ (hψ x hx).clm_bundle_apply₂ (hv x hx) (hw x hx)
 
-/-- Consider `C^n` maps `v : M → E₁` and `w : M → E₂` to vector bundles, over a base map
+/--
+Consider `C^n` maps `v : M → E₁` and `w : M → E₂` to vector bundles, over a base map
 `b : M → B`, and bilinear maps `ψ m : E₁ (b m) → E₂ (b m) → E₃ (b m)` depending smoothly on `m`.
 One can apply `ψ  m` to `v m` and `w m`, and the resulting map is `C^n`. -/
 lemma ContMDiff.clm_bundle_apply₂
@@ -525,7 +529,8 @@ lemma MDifferentiableOn.clm_bundle_apply₂
     MDiff[s] (fun m ↦ TotalSpace.mk' F₃ (b m) (ψ m (v m) (w m))) :=
   fun x hx ↦ (hψ x hx).clm_bundle_apply₂ (hv x hx) (hw x hx)
 
-/-- Consider differentiable maps `v : M → E₁` and `w : M → E₂` to vector bundles, over a base map
+/--
+Consider differentiable maps `v : M → E₁` and `w : M → E₂` to vector bundles, over a base map
 `b : M → B`, and bilinear maps `ψ m : E₁ (b m) → E₂ (b m) → E₃ (b m)` depending smoothly on `m`.
 One can apply `ψ  m` to `v m` and `w m`, and the resulting map is differentiable. -/
 lemma MDifferentiable.clm_bundle_apply₂

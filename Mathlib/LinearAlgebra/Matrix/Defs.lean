@@ -100,7 +100,8 @@ theorem of_apply (f : m → n → α) (i j) : of f i j = f i j :=
 theorem of_symm_apply (f : Matrix m n α) (i j) : of.symm f i j = f i j :=
   rfl
 
-/-- `M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.
+/--
+`M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.
 
 This is available in bundled forms as:
 
@@ -143,7 +144,8 @@ theorem map_injective {f : α → β} (hf : Function.Injective f) :
 theorem map_involutive {f : α → α} (hf : Function.Involutive f) :
     Function.Involutive fun M : Matrix m n α ↦ M.map f := by intro; simp [hf]
 
-/-- The transpose of a matrix.
+/--
+The transpose of a matrix.
 
 This is available in bundled forms as:
 
@@ -515,7 +517,8 @@ theorem submatrix_injective {r : l → m} {c : o → n} (hr : r.Surjective) (hc 
     obtain ⟨j', rfl⟩ := hc j
     exact congr($hAB i' j')
 
-/-- The natural map that reindexes a matrix's rows and columns with equivalent types is an
+/--
+The natural map that reindexes a matrix's rows and columns with equivalent types is an
 equivalence.
 
 This is available in bundled forms as:
@@ -613,7 +616,8 @@ This is available in bundled forms as:
 -/
 def row (A : Matrix m n α) : m → n → α := A
 
-/-- For an `m × n` `α`-matrix `A`, `A.col j` is the `j`th column of `A` as a vector in `m → α`.
+/--
+For an `m × n` `α`-matrix `A`, `A.col j` is the `j`th column of `A` as a vector in `m → α`.
 `A.col` is defeq to `Aᵀ`, but refers to the 'column function' of `A`
 while avoiding defeq abuse and noisy eta-expansions
 (and without the simplifier unfolding transposes) in expressions like `Set.Injective A.col`

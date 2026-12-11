@@ -14,7 +14,8 @@ import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Qify
 import Mathlib.Tactic.Rify
 
-/-! # Niven's Theorem
+/-!
+# Niven's Theorem
 
 This file proves Niven's theorem, stating that the only rational angles _in degrees_ which
 also have rational cosines, are 0, 30 degrees, and 90 degrees - up to reflection and shifts

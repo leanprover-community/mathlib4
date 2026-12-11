@@ -82,7 +82,8 @@ inductive Code
   | fix : Code → Code
   deriving DecidableEq, Inhabited
 
-/-- The semantics of the `Code` primitives, as partial functions `List ℕ →. List ℕ`.
+/--
+The semantics of the `Code` primitives, as partial functions `List ℕ →. List ℕ`.
 By convention, functions that return a single result return a singleton `[n]`,
 or in some cases `n :: v` where `v` will be ignored by a subsequent function.
 
@@ -195,7 +196,8 @@ def pred : Code :=
 theorem pred_eval (v) : pred.eval v = pure [v.headI.pred] := by
   simp [pred]; cases v.headI <;> simp
 
-/-- `rfind f` performs the function of the `rfind` primitive of partial recursive functions.
+/--
+`rfind f` performs the function of the `rfind` primitive of partial recursive functions.
 `rfind f v` returns the smallest `n` such that `(f (n :: v)).head = 0`.
 
 It is implemented as:

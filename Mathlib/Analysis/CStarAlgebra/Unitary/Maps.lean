@@ -9,7 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 
 /-! # Unitary maps in C⋆-algebras
 
-This file defines some basic maps by unitaries in C⋆-algebras. -/
+This file defines some basic maps by unitaries in C⋆-algebras.
+-/
 
 @[expose] public section
 

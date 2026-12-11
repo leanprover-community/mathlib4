@@ -11,7 +11,8 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Instances.ENat
 
-/-! # Product topology on multivariate power series
+/-!
+# Product topology on multivariate power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`
 In this file we define the topology on `MvPowerSeries σ R`
@@ -217,11 +218,13 @@ theorem isTopologicallyNilpotent_of_constantCoeff_zero [CommSemiring R]
   rw [hf]
   exact IsNilpotent.zero
 
-/-- Assuming the base ring has a discrete topology, the powers of a `MvPowerSeries` converge to 0
+/--
+Assuming the base ring has a discrete topology, the powers of a `MvPowerSeries` converge to 0
 iff its constant coefficient is nilpotent.
 [N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, corollary of prop. 3][bourbaki1981]
 
-See also `MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constantCoeff`. -/
+See also `MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constantCoeff`.
+-/
 theorem isTopologicallyNilpotent_iff_constantCoeff_isNilpotent
     [CommRing R] [DiscreteTopology R] (f : MvPowerSeries σ R) :
     IsTopologicallyNilpotent f ↔ IsNilpotent (constantCoeff f) := by

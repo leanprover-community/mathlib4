@@ -645,9 +645,11 @@ end CompleteLatticeHom
 
 namespace CompleteLatticeHom
 
-/-- `Set.preimage` as a complete lattice homomorphism.
+/--
+`Set.preimage` as a complete lattice homomorphism.
 
-See also `sSupHom.setImage`. -/
+See also `sSupHom.setImage`.
+-/
 def setPreimage (f : α → β) : CompleteLatticeHom (Set β) (Set α) where
   toFun := preimage f
   map_sSup' s := preimage_sUnion.trans <| by simp only [Set.sSup_eq_sUnion, Set.sUnion_image]

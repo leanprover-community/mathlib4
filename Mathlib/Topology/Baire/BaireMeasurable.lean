@@ -80,11 +80,13 @@ theorem closure_residualEq {s : Set α} (hs : IsLocallyClosed s) : closure s =�
   nth_rewrite 2 [← closure_inter_coborder (s := s)]
   simp [hx]
 
-/-- We say a set is a `BaireMeasurableSet` if it differs from some Borel set by
+/--
+We say a set is a `BaireMeasurableSet` if it differs from some Borel set by
 a meager set. This forms a σ-algebra.
 
 It is equivalent, and a more standard definition, to say that the set differs from
-some _open_ set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen` -/
+some _open_ set by a meager set. See `BaireMeasurableSet.iff_residualEq_isOpen`
+-/
 def BaireMeasurableSet (s : Set α) : Prop :=
   @MeasurableSet _ (eventuallyMeasurableSpace (borel _) (residual _)) s
 

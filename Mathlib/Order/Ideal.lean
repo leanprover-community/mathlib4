@@ -58,10 +58,12 @@ namespace Order
 
 variable {P : Type*}
 
-/-- An ideal on an order `P` is a subset of `P` that is
+/--
+An ideal on an order `P` is a subset of `P` that is
   * nonempty
   * upward directed (any pair of elements in the ideal has an upper bound in the ideal)
-  * downward closed (any element less than an element of the ideal is in the ideal). -/
+  * downward closed (any element less than an element of the ideal is in the ideal).
+-/
 structure Ideal (P) [LE P] extends LowerSet P where
   /-- The ideal is nonempty. -/
   nonempty' : carrier.Nonempty
@@ -72,10 +74,12 @@ structure Ideal (P) [LE P] extends LowerSet P where
 -- We keep this to be consistent with Lean 3.
 initialize_simps_projections Ideal (+toLowerSet, -carrier)
 
-/-- A subset of a preorder `P` is an ideal if it is
+/--
+A subset of a preorder `P` is an ideal if it is
   * nonempty
   * upward directed (any pair of elements in the ideal has an upper bound in the ideal)
-  * downward closed (any element less than an element of the ideal is in the ideal). -/
+  * downward closed (any element less than an element of the ideal is in the ideal).
+-/
 @[mk_iff]
 structure IsIdeal {P} [LE P] (I : Set P) : Prop where
   /-- The ideal is downward closed. -/
@@ -589,12 +593,14 @@ theorem sequenceOfCofinals.encode_mem (i : ι) :
   rw [Encodable.encodek]
   apply Cofinal.above_mem
 
-/-- Given an element `p : P` and a family `𝒟` of cofinal subsets of a preorder `P`,
+/--
+Given an element `p : P` and a family `𝒟` of cofinal subsets of a preorder `P`,
   indexed by a countable type, `idealOfCofinals p 𝒟` is an ideal in `P` which
   * contains `p`, according to `mem_idealOfCofinals p 𝒟`, and
   * intersects every set in `𝒟`, according to `cofinal_meets_idealOfCofinals p 𝒟`.
 
-  This proves the Rasiowa–Sikorski lemma. -/
+  This proves the Rasiowa–Sikorski lemma.
+-/
 def idealOfCofinals : Ideal P where
   carrier := { x : P | ∃ n, x ≤ sequenceOfCofinals p 𝒟 n }
   lower' := fun _ _ hxy ⟨n, hn⟩ ↦ ⟨n, le_trans hxy hn⟩
