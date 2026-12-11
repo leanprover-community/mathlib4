@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Abelian.OrthogonalClosed
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Torsion Theory
 
@@ -38,9 +41,9 @@ and its objects _torsion-free objects_.
 
 ## References
 
-* [S. E. Dickson, _A torsion theory for Abelian categories_][dickson1966]
-* [Bo Stenström, _Rings and Modules of Quotients_][stenstrom1971]
-* [Bo Stenström, _Rings of Quotients_][stenstrom1975]
+* {cite "dickson1966"}[S. E. Dickson, _A torsion theory for Abelian categories_]
+* {cite "stenstrom1971"}[Bo Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
 
 ## Tags
 
@@ -223,8 +226,8 @@ end IsTorsionFreeClass
 
 /-- In a well-powered abelian category with coproducts, a property of objects `P` is a torsion
 class if and only if it is closed under quotients, extensions, and coproducts. This is a
-theorem of [S. E. Dickson][dickson1966]; see also
-[Bo Stenström, _Rings of Quotients_][stenstrom1975], Chapter VI. -/
+theorem of {cite "dickson1966"}[S. E. Dickson]; see also
+{cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_], Chapter VI. -/
 theorem isTorsionClass_iff_of_wellPowered (P : ObjectProperty C)
     [LocallySmall.{w} C] [WellPowered.{w} C] [HasCoproducts.{w} C] :
     IsTorsionClass P ↔

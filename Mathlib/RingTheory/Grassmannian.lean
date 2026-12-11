@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Grassmannians
 
@@ -32,7 +35,7 @@ In the literature, two conventions exist:
 
 For the purposes of Algebraic Geometry, the first definition here cannot be generalised to obtain
 a scheme to represent the functor, which is why the second definition is the one chosen by
-[Grothendieck, EGA I.9.7.3][grothendieck-1971] (Springer edition only), and in EGA V.11
+{cite "grothendieck-1971"}[Grothendieck, EGA I.9.7.3] (Springer edition only), and in EGA V.11
 (unpublished).
 
 The first definition in the stated generality (i.e. over a field `F`, and finite-dimensional vector

@@ -9,6 +9,9 @@ public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 public import Mathlib.Order.OmegaCompletePartialOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complete Partial Orders
 
@@ -27,7 +30,7 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## References
 
-- [B. A. Davey and H. A. Priestley, Introduction to lattices and order][davey_priestley]
+- {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
 
 ## Tags
 

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Distributive.Monoidal
 public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Distributive categories
 
@@ -36,8 +39,8 @@ monoidal distributive.
 
 ## References
 
-- [J.R.B.Cockett, Introduction to distributive categories, 1993][cockett1993]
-- [Carboni et al, Introduction to extensive and distributive categories][CARBONI1993145]
+- {cite "cockett1993"}[J.R.B.Cockett, Introduction to distributive categories, 1993]
+- {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
 -/
 
 public section

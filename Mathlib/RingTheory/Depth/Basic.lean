@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Depth.Rees
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Definition of Depth
 
@@ -43,8 +46,8 @@ all modules refer to `R`-module.
 
 ## References
 
-* [Commutative Algebra, Theorem 28][matsumuraCommAlg]
-* [W. Bruns, J. Herzog, Cohen–Macaulay rings][brunsHerzog1998]
+* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
+* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, Cohen–Macaulay rings]
 -/
 
 @[expose] public section
