@@ -423,7 +423,8 @@ def kabstractFindsPositions (e p : Expr) (targetPos : SubExpr.Pos) : MetaM Bool 
   catch _ =>
     return false
 
-/-- Determine which metavariables count as "unhelpful", given the old and new metavariables.
+/--
+Determine which metavariables count as "unhelpful", given the old and new metavariables.
 This is used in suggestions of e.g. `apply`, to filter out suggestions with unhelpful metavariables.
 
 A metavariable is unhelpful if it was freshly introduced, and is not used in the assignment

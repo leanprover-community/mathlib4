@@ -27,9 +27,11 @@ namespace PowerSeries
 
 variable {τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
 
-/-- Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
+/--
+Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
 
-See also `PowerSeries.expand`. -/
+See also `PowerSeries.expand`.
+-/
 noncomputable def expand : PowerSeries R →ₐ[R] PowerSeries R :=
   MvPowerSeries.expand p hp
 

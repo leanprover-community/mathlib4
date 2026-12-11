@@ -282,7 +282,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       apply FormalMultilinearSeries.le_radius_of_isBigO
       refine (isBigO_of_le _ fun n ↦ ?_).trans this.isBigO
       rw [norm_mul, norm_norm, norm_mul, norm_norm]
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+      gcongr
       rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     · apply le_max_left
     · apply le_max_right
@@ -292,7 +292,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       (q.isLittleO_one_of_lt_radius hr.2)).isBigO
     refine (p.prod q).le_radius_of_isBigO ((isBigO_of_le _ fun n ↦ ?_).trans this)
     rw [norm_mul, norm_norm, ← add_mul, norm_mul]
-    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    gcongr
     rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     refine (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)).trans ?_
     apply Real.le_norm_self

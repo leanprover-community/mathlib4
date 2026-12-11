@@ -21,7 +21,8 @@ open Function
 
 variable {M N A α β : Type*}
 
-/-- Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.
+/--
+Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.
 
 See also `Function.Surjective.mulActionLeft` and `Function.Surjective.moduleLeft`.
 -/
@@ -54,9 +55,11 @@ abbrev MulDistribMulAction.compHom [Monoid N] (f : N →* M) : MulDistribMulActi
 
 end Monoid
 
-/-- The tautological action by `AddMonoid.End α` on `α`.
+/--
+The tautological action by `AddMonoid.End α` on `α`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance AddMonoid.End.applyDistribMulAction [AddMonoid α] :
     DistribMulAction (AddMonoid.End α) α where
   smul := (· ·)

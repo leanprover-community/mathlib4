@@ -42,10 +42,12 @@ section
 
 variable [Monoid G] [MulAction G α] [AddCommMonoid M]
 
-/-- Scalar multiplication acting on the domain.
+/--
+Scalar multiplication acting on the domain.
 
 This is not an instance as it would conflict with the action on the range.
-See the `instance_diamonds` test for examples of such conflicts. -/
+See the `instance_diamonds` test for examples of such conflicts.
+-/
 @[instance_reducible]
 def comapSMul : SMul G (α →₀ M) where smul g := mapDomain (g • ·)
 
@@ -194,9 +196,11 @@ instance moduleIsTorsionFree [Semiring R] [AddCommMonoid M] [Module R M] {ι : T
 section DistribMulActionSemiHom
 variable [Monoid R] [AddMonoid M] [AddMonoid N] [DistribMulAction R M] [DistribMulAction R N]
 
-/-- `Finsupp.single` as a `DistribMulActionSemiHom`.
+/--
+`Finsupp.single` as a `DistribMulActionSemiHom`.
 
-See also `Finsupp.lsingle` for the version as a linear map. -/
+See also `Finsupp.lsingle` for the version as a linear map.
+-/
 def DistribMulActionHom.single (a : α) : M →+[R] α →₀ M :=
   { singleAddHom a with
     map_smul' := fun k m => by simp }

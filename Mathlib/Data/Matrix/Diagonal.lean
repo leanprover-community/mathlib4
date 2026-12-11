@@ -43,6 +43,7 @@ variable [DecidableEq n]
 if `i ≠ j`.
 
 This is available in bundled forms as:
+
 * `Matrix.diagonalAddMonoidHom`
 * `Matrix.diagonalLinearMap`
 * `Matrix.diagonalRingHom`
@@ -289,6 +290,7 @@ section Diag
 /-- The diagonal of a square matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.diagAddMonoidHom`
 * `Matrix.diagLinearMap`
 -/

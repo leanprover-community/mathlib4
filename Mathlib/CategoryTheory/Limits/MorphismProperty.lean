@@ -215,11 +215,13 @@ instance Over.closedUnderLimitsOfShape_discrete_empty [P.ContainsIdentities] [P.
     (P.overObj (X := X)).IsClosedUnderLimitsOfShape (Discrete PEmpty.{1}) :=
   CostructuredArrow.closedUnderLimitsOfShape_discrete_empty P
 
-/-- Let `P` be stable under composition and base change. If `P` satisfies cancellation on the right,
+/--
+Let `P` be stable under composition and base change. If `P` satisfies cancellation on the right,
 the subcategory of `Over X` defined by `P` is closed under pullbacks.
 
 Without the cancellation property, this does not in general. Consider for example
-`P = Function.Surjective` on `Type`. -/
+`P = Function.Surjective` on `Type`.
+-/
 instance Over.closedUnderLimitsOfShape_pullback [HasPullbacks T]
     [P.IsStableUnderComposition] [P.IsStableUnderBaseChange] [P.HasOfPostcompProperty P] :
     (P.overObj (X := X)).IsClosedUnderLimitsOfShape WalkingCospan :=

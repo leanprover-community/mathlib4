@@ -26,8 +26,9 @@ open scoped Topology
 section binary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [ContinuousAdd F]
+  [ContinuousSMul 𝕜 F]
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [ContinuousAdd G]
   [ContinuousSMul 𝕜 G]
 variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
@@ -59,6 +60,14 @@ theorem HasFDerivAtFilter.comp {g : F → G} {g' : F →L[𝕜] G} {L' : Filter 
     _ =O[𝕜; L] (fun p ↦ f p.1 - f p.2 - f' (p.1 - p.2)) := g'.isBigOTVS_comp
     _ =o[𝕜; L] (fun p ↦ p.1 - p.2) := hf.isLittleOTVS
 
+@[fun_prop]
+theorem HasFDerivWithinAt.comp_of_tendsto {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
+    (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivWithinAt f f' s x)
+    (hst : Tendsto f (𝓝[s] x) (𝓝[t] f x)) : HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
+  HasFDerivAtFilter.comp hg hf <| hst.prodMap <| tendsto_pure_pure ..
+
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+
 /-- The chain rule for derivatives in the sense of strict differentiability. -/
 @[fun_prop]
 protected theorem HasStrictFDerivAt.comp {g : F → G} {g' : F →L[𝕜] G}
@@ -78,12 +87,6 @@ theorem HasFDerivAt.comp_hasFDerivWithinAt {g : F → G} {g' : F →L[𝕜] G}
     (hg : HasFDerivAt g g' (f x)) (hf : HasFDerivWithinAt f f' s x) :
     HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
   hg.hasFDerivWithinAt.comp x hf (mapsTo_univ _ _)
-
-@[fun_prop]
-theorem HasFDerivWithinAt.comp_of_tendsto {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
-    (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivWithinAt f f' s x)
-    (hst : Tendsto f (𝓝[s] x) (𝓝[t] f x)) : HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
-  HasFDerivAtFilter.comp hg hf <| hst.prodMap <| tendsto_pure_pure ..
 
 theorem HasFDerivWithinAt.comp_hasFDerivAt {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
     (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivAt f f' x)
@@ -201,9 +204,12 @@ end binary
 section ternary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [ContinuousAdd E]
+  [ContinuousSMul 𝕜 E]
+variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [ContinuousAdd F]
+  [ContinuousSMul 𝕜 F]
+variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [ContinuousAdd G]
+  [ContinuousSMul 𝕜 G]
 variable {G' : Type*} [AddCommGroup G'] [TopologicalSpace G'] [Module 𝕜 G'] [ContinuousAdd G']
   [ContinuousSMul 𝕜 G'] [T2Space G']
 variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
@@ -225,7 +231,8 @@ end ternary
 section iterate
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [ContinuousAdd E]
+  [ContinuousSMul 𝕜 E]
 variable {f : E → E} {f' : E →L[𝕜] E} {x : E} {s : Set E} {L : Filter (E × E)}
 
 variable (x)

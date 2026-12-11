@@ -100,7 +100,8 @@ variable [IsAlgClosed 𝕜] [Linear 𝕜 C]
 -- We prove this with the explicit `isIso_iff_nonzero` assumption,
 -- rather than just `[Simple X]`, as this form is useful for
 -- Müger's formulation of semisimplicity.
-/-- An auxiliary lemma for Schur's lemma.
+/--
+An auxiliary lemma for Schur's lemma.
 
 If `X ⟶ X` is finite dimensional, and every nonzero endomorphism is invertible,
 then `X ⟶ X` is 1-dimensional.

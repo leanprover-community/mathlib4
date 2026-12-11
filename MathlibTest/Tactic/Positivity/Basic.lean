@@ -745,6 +745,13 @@ example (x : ℝ) (hx : 0 < x) : ((⌈x⌉₊ : ℕ) : F) ≠ 0 := by positivity
 example (s : Finset ℕ) (hs : s.Nonempty) : ((#s : ℕ) : F) ≠ 0 := by positivity
 example (X : Type*) [Fintype X] [Nonempty X] : ((Fintype.card X : ℕ) : F) ≠ 0 := by positivity
 
+/- The casts use the order on `ℕ` and `ℤ`, even though `F` has none. -/
+example (n : ℕ) : ((n + 1 : ℕ) : F) ≠ 0 := by positivity
+example (n : ℕ) (hn : 0 < n) : (n : F) ≠ 0 := by positivity
+example (a : ℤ) (ha : 0 < a) : (a : F) ≠ 0 := by positivity
+example (n : ℕ) : ((n + 1 : ℤ) : F) ≠ 0 := by positivity
+example (a : ℤ) : ((a ^ 2 + 1 : ℤ) : F) ≠ 0 := by positivity
+
 /- `ℂ` is not ordered unless `ComplexOrder` is open. -/
 example (x : ℝ) (hx : x ≠ 0) : (x : ℂ) ≠ 0 := by positivity
 example (z : UpperHalfPlane) : (z : ℂ) ≠ 0 := by positivity

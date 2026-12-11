@@ -34,7 +34,7 @@ order on matrices on `ℝ` or `ℂ`.
 
 * `Matrix.PosSemidef.dotProduct_mulVec_zero_iff`: for a positive semi-definite matrix `A`,
   we have `x⋆ A x = 0` iff `A x = 0`.
-* `Matrix.PosSemidef.fromBlocks₁₁` and `Matrix.PosSemidef.fromBlocks₂₂`: If a matrix `A` is
+* `Matrix.PosDef.fromBlocks₁₁` and `Matrix.PosDef.fromBlocks₂₂`: If a matrix `A` is
   positive definite, then `[A B; Bᴴ D]` is positive semidefinite if and only if `D - Bᴴ A⁻¹ B` is
   positive semidefinite.
 * `Matrix.PosDef.isUnit`: A positive definite matrix in a field is invertible.
@@ -451,10 +451,12 @@ end trace
 section conjugate
 variable [DecidableEq n] {U x : Matrix n n R}
 
-/-- For an invertible matrix `U`, `star U * x * U` is positive semi-definite iff `x` is.
+/--
+For an invertible matrix `U`, `star U * x * U` is positive semi-definite iff `x` is.
 This works on any ⋆-ring with a partial order.
 
-See `IsUnit.star_left_conjugate_nonneg_iff` for a similar statement for star-ordered rings. -/
+See `IsUnit.star_left_conjugate_nonneg_iff` for a similar statement for star-ordered rings.
+-/
 theorem IsUnit.posSemidef_star_left_conjugate_iff (hU : IsUnit U) :
     PosSemidef (star U * x * U) ↔ x.PosSemidef := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.conjTranspose_mul_mul_same _⟩
@@ -463,10 +465,12 @@ theorem IsUnit.posSemidef_star_left_conjugate_iff (hU : IsUnit U) :
   rwa [← star_eq_conjTranspose, ← mul_assoc, ← mul_assoc, ← star_mul, mul_assoc,
     Units.mul_inv, mul_one, star_one, one_mul] at this
 
-/-- For an invertible matrix `U`, `U * x * star U` is positive semi-definite iff `x` is.
+/--
+For an invertible matrix `U`, `U * x * star U` is positive semi-definite iff `x` is.
 This works on any ⋆-ring with a partial order.
 
-See `IsUnit.star_right_conjugate_nonneg_iff` for a similar statement for star-ordered rings. -/
+See `IsUnit.star_right_conjugate_nonneg_iff` for a similar statement for star-ordered rings.
+-/
 theorem IsUnit.posSemidef_star_right_conjugate_iff (hU : IsUnit U) :
     PosSemidef (U * x * star U) ↔ x.PosSemidef := by
   simpa using hU.star.posSemidef_star_left_conjugate_iff
@@ -665,12 +669,14 @@ end Field
 section conjugate
 variable [DecidableEq n] {x U : Matrix n n R}
 
-/-- For an invertible matrix `U`, `star U * x * U` is positive definite iff `x` is.
+/--
+For an invertible matrix `U`, `star U * x * U` is positive definite iff `x` is.
 This works on any ⋆-ring with a partial order.
 
 See `IsUnit.isStrictlyPositive_star_left_conjugate_iff'` for a similar statement for star-ordered
 rings. For matrices, positive definiteness is equivalent to strict positivity when the underlying
-field is `ℝ` or `ℂ` (see `Matrix.isStrictlyPositive_iff_posDef`). -/
+field is `ℝ` or `ℂ` (see `Matrix.isStrictlyPositive_iff_posDef`).
+-/
 theorem _root_.Matrix.IsUnit.posDef_star_left_conjugate_iff (hU : IsUnit U) :
     PosDef (star U * x * U) ↔ x.PosDef := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.conjTranspose_mul_mul_same <| mulVec_injective_of_isUnit hU⟩
@@ -679,12 +685,14 @@ theorem _root_.Matrix.IsUnit.posDef_star_left_conjugate_iff (hU : IsUnit U) :
   rwa [← star_eq_conjTranspose, ← mul_assoc, ← mul_assoc, ← star_mul, mul_assoc,
     Units.mul_inv, mul_one, star_one, one_mul] at this
 
-/-- For an invertible matrix `U`, `U * x * star U` is positive definite iff `x` is.
+/--
+For an invertible matrix `U`, `U * x * star U` is positive definite iff `x` is.
 This works on any ⋆-ring with a partial order.
 
 See `IsUnit.isStrictlyPositive_star_right_conjugate_iff` for a similar statement for star-ordered
 rings. For matrices, positive definiteness is equivalent to strict positivity when the underlying
-field is `ℝ` or `ℂ` (see `Matrix.isStrictlyPositive_iff_posDef`). -/
+field is `ℝ` or `ℂ` (see `Matrix.isStrictlyPositive_iff_posDef`).
+-/
 theorem _root_.Matrix.IsUnit.posDef_star_right_conjugate_iff (hU : IsUnit U) :
     PosDef (U * x * star U) ↔ x.PosDef := by
   simpa using hU.star.posDef_star_left_conjugate_iff

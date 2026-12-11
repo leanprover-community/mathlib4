@@ -17,28 +17,29 @@ structures.
 
 ## Main Definitions
 
-- A `FirstOrder.Language` defines a language as a pair of functions from the natural numbers to
+* A `FirstOrder.Language` defines a language as a pair of functions from the natural numbers to
   `Type l`. One sends `n` to the type of `n`-ary functions, and the other sends `n` to the type of
   `n`-ary relations.
-- A `FirstOrder.Language.Structure` interprets the symbols of a given `FirstOrder.Language` in the
+* A `FirstOrder.Language.Structure` interprets the symbols of a given `FirstOrder.Language` in the
   context of a given type.
-- A `FirstOrder.Language.Hom`, denoted `M →[L] N`, is a map from the `L`-structure `M` to the
+* A `FirstOrder.Language.Hom`, denoted `M →[L] N`, is a map from the `L`-structure `M` to the
   `L`-structure `N` that commutes with the interpretations of functions, and which preserves the
   interpretations of relations (although only in the forward direction).
-- A `FirstOrder.Language.Embedding`, denoted `M ↪[L] N`, is an embedding from the `L`-structure `M`
+* A `FirstOrder.Language.Embedding`, denoted `M ↪[L] N`, is an embedding from the `L`-structure `M`
   to the `L`-structure `N` that commutes with the interpretations of functions, and which preserves
   the interpretations of relations in both directions.
-- A `FirstOrder.Language.Equiv`, denoted `M ≃[L] N`, is an equivalence from the `L`-structure `M`
+* A `FirstOrder.Language.Equiv`, denoted `M ≃[L] N`, is an equivalence from the `L`-structure `M`
   to the `L`-structure `N` that commutes with the interpretations of functions, and which preserves
   the interpretations of relations in both directions.
 
 ## References
 
 For the Flypitch project:
-- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
-  hypothesis*][flypitch_cpp]
-- [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
-  the continuum hypothesis*][flypitch_itp]
+
+- [J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+  hypothesis_][flypitch_cpp]
+- [J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+  the continuum hypothesis_][flypitch_itp]
 -/
 
 @[expose] public section

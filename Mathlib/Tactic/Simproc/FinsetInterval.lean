@@ -70,11 +70,13 @@ private lemma Iio_zero : Iio 0 = ∅ := by simp
 
 end Int
 
-/-- Given natural numbers `m` and `n` and corresponding natural literals `em` and `en`,
+/--
+Given natural numbers `m` and `n` and corresponding natural literals `em` and `en`,
 returns `(s, ⊢ Finset.Icc m n = s)`.
 
 This cannot be easily merged with `evalFinsetIccInt` since they require different
-handling of numerals for `ℕ` and `ℤ`. -/
+handling of numerals for `ℕ` and `ℤ`.
+-/
 def evalFinsetIccNat (m n : ℕ) (em en : Q(ℕ)) :
     MetaM ((s : Q(Finset ℕ)) × Q(.Icc $em $en = $s)) := do
   -- If `m = n`, then `Icc m n = {m}`. We handle this case separately because `insert m ∅` is
@@ -94,11 +96,13 @@ def evalFinsetIccNat (m n : ℕ) (em en : Q(ℕ)) :
     let hnm : Q(Nat.blt $en $em = true) := (q(Eq.refl true) :)
     return ⟨q(∅), q(Nat.Icc_eq_empty_of_lt $hnm)⟩
 
-/-- Given integers `m` and `n` and corresponding integer literals `em` and `en`,
+/--
+Given integers `m` and `n` and corresponding integer literals `em` and `en`,
 returns `(s, ⊢ Finset.Icc m n = s)`.
 
 This cannot be easily merged with `evalFinsetIccNat` since they require different
-handling of numerals for `ℕ` and `ℤ`. -/
+handling of numerals for `ℕ` and `ℤ`.
+-/
 partial def evalFinsetIccInt (m n : ℤ) (em en : Q(ℤ)) :
     MetaM ((s : Q(Finset ℤ)) × Q(.Icc $em $en = $s)) := do
   -- If `m = n`, then `Icc m n = {m}`. We handle this case separately because `insert m ∅` is

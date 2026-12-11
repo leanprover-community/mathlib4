@@ -162,7 +162,8 @@ section
 
 variable (R R' M N)
 
-/-- A typeclass for `SMul` structures which can be moved across a tensor product.
+/--
+A typeclass for `SMul` structures which can be moved across a tensor product.
 
 This typeclass is generated automatically from an `IsScalarTower` instance, but exists so that
 we can also add an instance for `AddCommGroup.toIntModule`, allowing `z •` to be moved even if
@@ -214,6 +215,7 @@ the tensor product (over `R`) carries an action of `R'`.
 
 This instance defines this `R'` action in the case that it is the left module which has the `R'`
 action. Two natural ways in which this situation arises are:
+
 * Extension of scalars
 * A tensor product of a group representation with a module not carrying an action
 

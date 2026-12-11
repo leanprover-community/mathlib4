@@ -20,12 +20,12 @@ decomposition.
 
 ## Main definitions
 
-- `diagProd`: the product of the diagonal entries of a list of rows.
+* `diagProd`: the product of the diagonal entries of a list of rows.
 
 ## Main results
 
-- `prod_diag_ofLists`: the product of the diagonal of `ofLists m m rows` is `diagProd 0 m rows`.
-- `det_eq_of_decomposition`: the determinant of `A` from an echelon decomposition of `A`, the
+* `prod_diag_ofLists`: the product of the diagonal of `ofLists m m rows` is `diagProd 0 m rows`.
+* `det_eq_of_decomposition`: the determinant of `A` from an echelon decomposition of `A`, the
   diagonal products of `L` and of the echelon form, and the sign of the row permutation.
 -/
 

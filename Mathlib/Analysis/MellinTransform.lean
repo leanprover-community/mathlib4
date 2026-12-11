@@ -16,11 +16,11 @@ differentiable in a suitable vertical strip.
 
 ## Main statements
 
-- `mellin` : the Mellin transform `∫ (t : ℝ) in Ioi 0, t ^ (s - 1) • f t`,
+* `mellin` : the Mellin transform `∫ (t : ℝ) in Ioi 0, t ^ (s - 1) • f t`,
   where `s` is a complex number.
-- `HasMellin`: shorthand asserting that the Mellin transform exists and has a given value
+* `HasMellin`: shorthand asserting that the Mellin transform exists and has a given value
   (analogous to `HasSum`).
-- `mellin_differentiableAt_of_isBigO_rpow` : if `f` is `O(x ^ (-a))` at infinity, and
+* `mellin_differentiableAt_of_isBigO_rpow` : if `f` is `O(x ^ (-a))` at infinity, and
   `O(x ^ (-b))` at 0, then `mellin f` is holomorphic on the domain `b < re s < a`.
 -/
 
@@ -102,7 +102,7 @@ theorem mellin_cpow_smul (f : ℝ → E) (s a : ℂ) :
   simp_rw [← sub_add_eq_add_sub, cpow_add _ _ (ofReal_ne_zero.2 <| ne_of_gt ht), mul_smul]
 
 /-- Compatibility with scalar multiplication by a normed field. For scalar multiplication by more
-general rings assuming *a priori* that the Mellin transform is defined, see
+general rings assuming _a priori_ that the Mellin transform is defined, see
 `hasMellin_const_smul`. -/
 theorem mellin_const_smul (f : ℝ → E) (s : ℂ) {𝕜 : Type*}
     [NormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℂ 𝕜 E] (c : 𝕜) :

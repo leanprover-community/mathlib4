@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Algebra.Hom
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,

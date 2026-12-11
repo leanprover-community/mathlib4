@@ -429,7 +429,8 @@ protected theorem FiberBundle.isCoveringMap {F : Type*} {E : X → Type*} [Topol
   IsFiberBundle.isCoveringMap fun x => ⟨trivializationAt F E x, mem_baseSet_trivializationAt F E x⟩
 
 open Function in
-/-- Let `f : E → X` be a (not necessarily continuous) map between topological spaces, and let
+/--
+Let `f : E → X` be a (not necessarily continuous) map between topological spaces, and let
 `V` be an open subset of `X`. Suppose that there is a family `U` of disjoint subsets of `E`
 that covers `f⁻¹(V)` such that for every `i`,
 
@@ -437,7 +438,8 @@ that covers `f⁻¹(V)` such that for every `i`,
 2. `V` is contained in the image `f(Uᵢ)`,
 3. the open sets in `V` are determined by their preimages in `Uᵢ`.
 
-Then `f` admits a `Bundle.Trivialization` over the base set `V`. -/
+Then `f` admits a `Bundle.Trivialization` over the base set `V`.
+-/
 @[simps source target baseSet] noncomputable def IsOpen.trivializationDiscrete [Nonempty (X → E)]
     {ι} [Nonempty ι] [TopologicalSpace ι] [DiscreteTopology ι] (U : ι → Set E) (V : Set X)
     (open_V : IsOpen V) (open_iff : ∀ i {W}, W ⊆ V → (IsOpen W ↔ IsOpen (f ⁻¹' W ∩ U i)))
@@ -581,13 +583,15 @@ theorem IsEvenlyCovered.of_openPartialHomeomorph
   hf.isClosedMap.isEvenlyCovered_of_openPartialHomeomorph
     ((isClosed_singleton.preimage hf).isCompact.finite (.of_openPartialHomeomorph f subset_rfl h)) h
 
-/-- If `f : E → X` is a continuous map between Hausdorff spaces with `E` compact, `s` is a subset
+/--
+If `f : E → X` is a continuous map between Hausdorff spaces with `E` compact, `s` is a subset
 of `X` such that `f` restricts to a homeomorphism on a neighborhood of every point of `f ⁻¹' s`,
 then `f` is a covering map on `s`.
 
 For example, `s` can be taken to be the set of regular values of a C¹ map `f : E → X`
 where `E` and `X` are manifolds of the same dimension with `E` compact, according to
-the inverse function theorem (see `ContDiffAt.toOpenPartialHomeomorph`). -/
+the inverse function theorem (see `ContDiffAt.toOpenPartialHomeomorph`).
+-/
 theorem IsCoveringMapOn.of_isLocalHomeomorphOn
     [T2Space E] [T2Space X] [CompactSpace E] (hf : Continuous f)
     (h : IsLocalHomeomorphOn f (f ⁻¹' s)) :

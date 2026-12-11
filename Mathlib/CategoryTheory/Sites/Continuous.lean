@@ -36,7 +36,7 @@ category).
 
 ## Main result
 
-- `Functor.isContinuous_of_preservesOneHypercovers`: if the topology on `C` is generated
+* `Functor.isContinuous_of_preservesOneHypercovers`: if the topology on `C` is generated
   by 1-hypercovers of size `w` and that `F : C ⥤ D` preserves 1-hypercovers of size `w`,
   then `F` is continuous (for any auxiliary universe parameter `t`).
   This is an instance for `w = max u₁ v₁` when `C : Type u₁` and `[Category.{v₁} C]`
@@ -421,7 +421,7 @@ def sheafPushforwardContinuousComp'
     sheafPushforwardContinuous G A K L ⋙ sheafPushforwardContinuous F A J K ≅
     sheafPushforwardContinuous FG A J L :=
   letI := isContinuous_comp F G J K L
-  sheafPushforwardContinuousComp _ _ _ _ _ _ ≪≫ sheafPushforwardContinuousIso eFG _ _ _
+  sheafPushforwardContinuousComp .. ≪≫ sheafPushforwardContinuousIso eFG _ _ _
 
 end Functor
 

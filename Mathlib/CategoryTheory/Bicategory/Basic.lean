@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.NatIso
 In this file we define typeclass for bicategories.
 
 A bicategory `B` consists of
+
 * objects `a : B`,
 * 1-morphisms `f : a ⟶ b` between objects `a b : B`, and
 * 2-morphisms `η : f ⟶ g` between 1-morphisms `f g : a ⟶ b` between objects `a b : B`.
@@ -22,6 +23,7 @@ respectively.
 
 A typeclass for bicategories extends `CategoryTheory.CategoryStruct` typeclass. This means that
 we have
+
 * a composition `f ≫ g : a ⟶ c` for each 1-morphisms `f : a ⟶ b` and `g : b ⟶ c`, and
 * an identity `𝟙 a : a ⟶ a` for each object `a : B`.
 
@@ -49,7 +51,8 @@ open Category Iso
 
 -- intended to be used with explicit universe parameters
 set_option linter.checkUnivs false in
-/-- In a bicategory, we can compose the 1-morphisms `f : a ⟶ b` and `g : b ⟶ c` to obtain
+/--
+In a bicategory, we can compose the 1-morphisms `f : a ⟶ b` and `g : b ⟶ c` to obtain
 a 1-morphism `f ≫ g : a ⟶ c`. This composition does not need to be strictly associative,
 but there is a specified associator, `α_ f g h : (f ≫ g) ≫ h ≅ f ≫ (g ≫ h)`.
 There is an identity 1-morphism `𝟙 a : a ⟶ a`, with specified left and right unitor

@@ -16,12 +16,12 @@ of the continuous functional calculus.
 
 ## Main declarations
 
-+ `ContinuousFunctionalCalculus.transfer`: transfer a continuous functional calculus instance
+* `ContinuousFunctionalCalculus.transfer`: transfer a continuous functional calculus instance
   through a continuous (in only one direction) `StarAlgEquiv`.
-+ `NonUnitalContinuousFunctionalCalculus.transfer`: transfer a non-unital continuous functional
+* `NonUnitalContinuousFunctionalCalculus.transfer`: transfer a non-unital continuous functional
   calculus instance through a continuous (in only one direction) `StarAlgEquiv`.
-+ `cfc_eq_cfc_transfer`: the equality between a functional calculus and its transferred instance.
-+ `cfcₙ_eq_cfcₙ_transfer`: the equality between a functional calculus and its transferred instance.
+* `cfc_eq_cfc_transfer`: the equality between a functional calculus and its transferred instance.
+* `cfcₙ_eq_cfcₙ_transfer`: the equality between a functional calculus and its transferred instance.
 -/
 
 @[expose] public section

@@ -47,7 +47,7 @@ natural exponents would be allowed.  Moreover, in the end, it seems likely that 
 perform computations on exponents in `ℤ` anyway and separating this via the symbol `T` seems
 convenient.
 
-I made a *heavy* use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
+I made a _heavy_ use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
 Any comments or suggestions for improvements is greatly appreciated!
 
 ## TODO
@@ -149,11 +149,13 @@ theorem single_eq_C (r : R) : .single 0 r = C r := rfl
 @[simp] lemma C_apply (t : R) (n : ℤ) : (C t).coeff n = if n = 0 then t else 0 := by
   simp [← single_eq_C]; aesop
 
-/-- The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
+/--
+The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
 
 Using directly `T ^ n` does not work, since we want the exponents to be of Type `ℤ` and there
 is no `ℤ`-power defined on `R[T;T⁻¹]`.  Using that `T` is a unit introduces extra coercions.
-For these reasons, the definition of `T` is as a sequence. -/
+For these reasons, the definition of `T` is as a sequence.
+-/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
 @[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
@@ -358,7 +360,7 @@ theorem induction_on_mul_T {motive : R[T;T⁻¹] → Prop} (f : R[T;T⁻¹])
   exact mul_T ..
 
 /-- Suppose that `Q` is a statement about Laurent polynomials such that
-* `Q` is true on *ordinary* polynomials;
+* `Q` is true on _ordinary_ polynomials;
 * `Q (f * T)` implies `Q f`;
 
 it follow that `Q` is true on all Laurent polynomials. -/

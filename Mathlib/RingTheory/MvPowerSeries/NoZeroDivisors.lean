@@ -12,11 +12,11 @@ import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
 /-! # ZeroDivisors in a MvPowerSeries ring
 
-- `mem_nonZeroDivisors_of_constantCoeff` proves that
+* `mem_nonZeroDivisors_of_constantCoeff` proves that
   a multivariate power series whose constant coefficient is not a zero divisor
   is itself not a zero divisor
 
-- `MvPowerSeries.order_mul` : multiplicativity of `MvPowerSeries.order`
+* `MvPowerSeries.order_mul` : multiplicativity of `MvPowerSeries.order`
   if the semiring `R` has no zero divisors
 
 ## Instance

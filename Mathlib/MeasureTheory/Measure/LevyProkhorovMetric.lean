@@ -303,12 +303,14 @@ noncomputable instance instPseudoMetricSpaceFiniteMeasure :
   dist_triangle _ _ _ := levyProkhorovDist_triangle ..
   edist_dist μ ν := by simp [levyProkhorovDist, levyProkhorovEDist_ne_top]
 
-/-- The Lévy-Prokhorov distance `levyProkhorovDist` makes `ProbabilityMeasure Ω` a pseudometric
+/--
+The Lévy-Prokhorov distance `levyProkhorovDist` makes `ProbabilityMeasure Ω` a pseudometric
 space. The instance is recorded on the type synonym
 `LevyProkhorov (ProbabilityMeasure Ω) := ProbabilityMeasure Ω`.
 
 Note: For this pseudometric to give the topology of convergence in distribution, one must
-furthermore assume that `Ω` is separable. -/
+furthermore assume that `Ω` is separable.
+-/
 noncomputable instance instPseudoMetricSpaceProbabilityMeasure :
     PseudoMetricSpace (LevyProkhorov (ProbabilityMeasure Ω)) :=
   .induced (LevyProkhorov.ofMeasure ·.toMeasure.toFiniteMeasure) inferInstance
@@ -328,12 +330,14 @@ lemma edist_probabilityMeasure_def (μ ν : LevyProkhorov (ProbabilityMeasure Ω
 lemma dist_probabilityMeasure_def (μ ν : LevyProkhorov (ProbabilityMeasure Ω)) :
     dist μ ν = levyProkhorovDist μ.toMeasure.toMeasure ν.toMeasure.toMeasure := rfl
 
-/-- If `Ω` is a Borel space, then the Lévy-Prokhorov distance `levyProkhorovDist` makes
+/--
+If `Ω` is a Borel space, then the Lévy-Prokhorov distance `levyProkhorovDist` makes
 `ProbabilityMeasure Ω` into a metric space. The instance is recorded on the type synonym
 `LevyProkhorov (ProbabilityMeasure Ω) := ProbabilityMeasure Ω`.
 
 Note: For this metric to give the topology of convergence in distribution, one must
-furthermore assume that `Ω` is separable. -/
+furthermore assume that `Ω` is separable.
+-/
 noncomputable instance levyProkhorovDist_metricSpace_probabilityMeasure [BorelSpace Ω] :
     MetricSpace (LevyProkhorov (ProbabilityMeasure Ω)) where
   eq_of_dist_eq_zero {μ ν} h := by

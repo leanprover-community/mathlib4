@@ -128,7 +128,8 @@ example [Monoid M] [Monoid N] [MulAction M N] [SMulCommClass M N N] [IsScalarTow
 section MulDistribMulAction
 variable {M N : Type*} [Monoid M] [Monoid N] [MulDistribMulAction M N]
 
-/-- Note this has different defeqs than `Units.mulAction'`, but doesn't create a diamond
+/--
+Note this has different defeqs than `Units.mulAction'`, but doesn't create a diamond
 with it in non-degenerate situations. Indeed, to get a diamond on `MulDistribMulAction G Mˣ`,
 we would need both instances to fire. But `Units.mulAction'` assumes `SMulCommClass G M M`,
 i.e. `∀ (g : G) (m₁ m₂ : M), g • (m₁ * m₂) = m₁ * g • m₂`, while
@@ -141,7 +142,8 @@ This however does create a (propeq) diamond for `MulDistribMulAction (ConjAct M�
 `ConjAct.unitsMulDistribMulAction` and `ConjAct.instMulDistribMulAction`. Indeed, if we go down
 one way then `u • v := ⟨ofConjAct u * v * ofConjAct u⁻¹, ofConjAct u * v⁻¹ * ofConjAct u⁻¹, _, _⟩`,
 while the other way is
-`u • v := ⟨ofConjAct u * v * ofConjAct u⁻¹, ofConjAct u * (v⁻¹ * ofConjAct u⁻¹), _, _⟩`. -/
+`u • v := ⟨ofConjAct u * v * ofConjAct u⁻¹, ofConjAct u * (v⁻¹ * ofConjAct u⁻¹), _, _⟩`.
+-/
 abbrev mulDistribMulActionRight : MulDistribMulAction M Nˣ where
   smul m u := ⟨m • u, m • u⁻¹, by simp [← smul_mul', smul_one], by simp [← smul_mul', smul_one]⟩
   one_smul u := Units.ext <| one_smul ..

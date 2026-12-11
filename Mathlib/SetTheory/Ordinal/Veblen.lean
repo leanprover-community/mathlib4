@@ -25,12 +25,12 @@ and the gamma function `Γ_ o` enumerating the fixed points of `veblen · 0`.
 
 The following notation is scoped to the `Ordinal` namespace.
 
-- `ε_ o` is notation for `veblen 1 o`. `ε₀` is notation for `ε_ 0`.
-- `Γ_ o` is notation for `gamma o`. `Γ₀` is notation for `Γ_ 0`.
+* `ε_ o` is notation for `veblen 1 o`. `ε₀` is notation for `ε_ 0`.
+* `Γ_ o` is notation for `gamma o`. `Γ₀` is notation for `Γ_ 0`.
 
 ## TODO
 
-- Prove that the ordinals principal under `veblen` are the gamma ordinals (and 0).
+* Prove that the ordinals principal under `veblen` are the gamma ordinals (and 0).
 
 ## References
 
@@ -56,8 +56,8 @@ section veblenWith
 /-- `veblenWith f o` is the `o`-th function in the Veblen hierarchy starting with `f`. This is
 defined so that
 
-- `veblenWith f 0 = f`.
-- `veblenWith f o` for `o ≠ 0` enumerates the common fixed points of `veblenWith f o'` over all
+* `veblenWith f 0 = f`.
+* `veblenWith f o` for `o ≠ 0` enumerates the common fixed points of `veblenWith f o'` over all
   `o' < o`.
 -/
 @[pp_nodot]
@@ -270,8 +270,8 @@ section veblen
 
 /-- `veblen o` is the `o`-th function in the Veblen hierarchy starting with `ω ^ ·`. That is:
 
-- `veblen 0 a = ω ^ a`.
-- `veblen o` for `o ≠ 0` enumerates the fixed points of `veblen o'` for `o' < o`.
+* `veblen 0 a = ω ^ a`.
+* `veblen o` for `o ≠ 0` enumerates the fixed points of `veblen o'` for `o' < o`.
 -/
 @[pp_nodot]
 def veblen : Ordinal.{u} → Ordinal.{u} → Ordinal.{u} :=

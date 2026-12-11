@@ -20,6 +20,7 @@ The notation here is deliberately chosen to mimic the notation `∫ x in a..b, f
 
 The bilinear pairing `B` covers the three main variants of
 Stieltjes integration that appear in practice:
+
 * **`f` scalar, `g` vector-valued** (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
 * **`f` vector-valued, `g` scalar** (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
 * **`f` and `g` both real or both complex** (`B = .mul ℝ E`): no dedicated shorthand; use the

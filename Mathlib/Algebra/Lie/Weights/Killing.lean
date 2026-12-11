@@ -198,11 +198,13 @@ variable [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 variable [IsKilling K L]
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- If a Lie algebra `L` has non-degenerate Killing form, the only element of a Cartan subalgebra
+/--
+If a Lie algebra `L` has non-degenerate Killing form, the only element of a Cartan subalgebra
 whose adjoint action on `L` is nilpotent, is the zero element.
 
 Over a perfect field a much stronger result is true, see
-`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`. -/
+`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`.
+-/
 lemma eq_zero_of_isNilpotent_ad_of_mem_isCartanSubalgebra {x : L} (hx : x ∈ H)
     (hx' : _root_.IsNilpotent (ad K L x)) : x = 0 := by
   suffices ⟨x, hx⟩ ∈ LinearMap.ker (traceForm K H L) by

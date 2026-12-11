@@ -26,6 +26,7 @@ This file defines a few binary operations on `Finset α` for use in set family c
 ## Notation
 
 We define the following notation in scope `FinsetFamily`:
+
 * `s ⊻ t` for `Finset.sups`
 * `s ⊼ t` for `Finset.infs`
 * `s ○ t` for `Finset.disjSups s t`
@@ -34,7 +35,7 @@ We define the following notation in scope `FinsetFamily`:
 
 ## References
 
-[B. Bollobás, *Combinatorics*][bollobas1986]
+[B. Bollobás, _Combinatorics_][bollobas1986]
 -/
 
 @[expose] public section

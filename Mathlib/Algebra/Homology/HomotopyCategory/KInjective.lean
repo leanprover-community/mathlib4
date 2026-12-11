@@ -22,7 +22,7 @@ and show that bounded below complexes of injective objects are K-injective.
 
 ## References
 
-* [N. Spaltenstein, *Resolutions of unbounded complexes*][spaltenstein1988]
+* [N. Spaltenstein, _Resolutions of unbounded complexes_][spaltenstein1988]
 -/
 
 @[expose] public section

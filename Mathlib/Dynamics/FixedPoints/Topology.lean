@@ -13,8 +13,8 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 Currently this file contains two lemmas:
 
-- `isFixedPt_of_tendsto_iterate`: if `f^n(x) → y` and `f` is continuous at `y`, then `f y = y`;
-- `isClosed_fixedPoints`: the set of fixed points of a continuous map is a closed set.
+* `isFixedPt_of_tendsto_iterate`: if `f^n(x) → y` and `f` is continuous at `y`, then `f y = y`;
+* `isClosed_fixedPoints`: the set of fixed points of a continuous map is a closed set.
 
 ## TODO
 

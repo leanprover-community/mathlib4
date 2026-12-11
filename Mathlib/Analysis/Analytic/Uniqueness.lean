@@ -197,7 +197,7 @@ theorem eqOn_zero_of_preconnected_of_eventuallyEq_zero_aux [CompleteSpace F] {f 
     exact this.apply_eq_zero n _
   exact HasSum.unique A B
 
-/-- The *identity principle* for analytic functions: If an analytic function vanishes in a whole
+/-- The _identity principle_ for analytic functions: If an analytic function vanishes in a whole
 neighborhood of a point `z₀`, then it is uniformly zero along a connected set. For a one-dimensional
 version assuming only that the function vanishes at some points arbitrarily close to `z₀`, see
 `AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero`. -/
@@ -216,7 +216,7 @@ theorem eqOn_zero_of_preconnected_of_eventuallyEq_zero {f : E → F} {U : Set E}
   have : e (f z) = e 0 := by simpa only using! A hz
   exact UniformSpace.Completion.coe_injective F this
 
-/-- The *identity principle* for analytic functions: If two analytic functions coincide in a whole
+/-- The _identity principle_ for analytic functions: If two analytic functions coincide in a whole
 neighborhood of a point `z₀`, then they coincide globally along a connected set.
 For a one-dimensional version assuming only that the functions coincide at some points
 arbitrarily close to `z₀`, see `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`. -/
@@ -227,7 +227,7 @@ theorem eqOn_of_preconnected_of_eventuallyEq {f g : E → F} {U : Set E} (hf : A
   simpa [sub_eq_zero] using! fun z hz =>
     (hf.sub hg).eqOn_zero_of_preconnected_of_eventuallyEq_zero hU h₀ hfg' hz
 
-/-- The *identity principle* for analytic functions: If two analytic functions on a normed space
+/-- The _identity principle_ for analytic functions: If two analytic functions on a normed space
 coincide in a neighborhood of a point `z₀`, then they coincide everywhere.
 For a one-dimensional version assuming only that the functions coincide at some points
 arbitrarily close to `z₀`, see `AnalyticOnNhd.eq_of_frequently_eq`. -/

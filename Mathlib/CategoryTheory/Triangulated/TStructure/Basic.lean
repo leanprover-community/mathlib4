@@ -32,7 +32,7 @@ use depending on the context.
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982]
+* [Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_][bbd-1982]
 -/
 
 @[expose] public section

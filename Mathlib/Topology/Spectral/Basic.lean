@@ -16,8 +16,8 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 ## Main Results
 
-- `SpectralSpace` : Predicate for a topological space to be spectral.
-- `Topology.IsOpenEmbedding.spectralSpace` : a compact open subspace of a spectral space is spectral
+* `SpectralSpace` : Predicate for a topological space to be spectral.
+* `Topology.IsOpenEmbedding.spectralSpace` : a compact open subspace of a spectral space is spectral
 
 ## References
 

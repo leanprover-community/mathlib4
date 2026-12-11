@@ -16,7 +16,7 @@ We show that if a category `C` has equalizers, then ind-objects are closed under
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 6.1
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Section 6.1
 -/
 
 public section

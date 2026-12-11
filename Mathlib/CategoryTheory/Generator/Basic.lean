@@ -29,6 +29,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;

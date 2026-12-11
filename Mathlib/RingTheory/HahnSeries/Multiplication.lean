@@ -45,12 +45,13 @@ with the action of `R⟦Γ⟧` on `HahnModule Γ' R V`.
 ## TODO
 
 The following may be useful for composing vertex operators, but they seem to take time.
+
 * rightTensorMap: `HahnModule Γ' R U ⊗[R] V →ₗ[R] HahnModule Γ' R (U ⊗[R] V)`
 * leftTensorMap: `U ⊗[R] HahnModule Γ' R V →ₗ[R] HahnModule Γ' R (U ⊗[R] V)`
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- [J. van der Hoeven, _Operators on Generalized Power Series_][van_der_hoeven]
 -/
 
 @[expose] public section

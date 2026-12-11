@@ -495,7 +495,8 @@ syntax "kerodon" : stacksTagDB
 /-- The syntax for a "stacks" database identifier in a `@[stacks]` attribute. -/
 syntax "stacks" : stacksTagDB
 
-/-- The `stacksTag` attribute.
+/--
+The `stacksTag` attribute.
 Use it as `@[kerodon TAG "Optional comment"]` or `@[stacks TAG "Optional comment"]`
 depending on the database you are referencing.
 
@@ -566,7 +567,7 @@ initialize Lean.registerBuiltinAttribute {
 -- This parser should track the possible values of `PiBaseTopic`.
 /-- The topic identifying a π-Base database. Possible values:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future. -/
 syntax pibaseTopic := &"topology"
@@ -582,7 +583,7 @@ the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
 
 Each `<topic>` identifies a different π-Base database. The possible values of `<topic>` are:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future.
 

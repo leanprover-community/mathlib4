@@ -94,7 +94,7 @@ that `Z` lives in the same universe as `X` here, but `IsProperMap.universally_cl
 have this restriction.
 
 This is taken as the definition of properness in
-[N. Bourbaki, *General Topology*][bourbaki1966]. -/
+[N. Bourbaki, _General Topology_][bourbaki1966]. -/
 theorem isProperMap_iff_universally_closed {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} :
     IsProperMap f ↔ Continuous f ∧ ∀ (Z : Type u) [TopologicalSpace Z],

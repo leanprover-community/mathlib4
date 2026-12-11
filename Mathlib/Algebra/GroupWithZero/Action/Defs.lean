@@ -26,7 +26,7 @@ The hierarchy is extended further by `Module`, defined elsewhere.
 
 ## Notation
 
-- `a • b` is used as notation for `SMul.smul a b`.
+* `a • b` is used as notation for `SMul.smul a b`.
 
 ## Implementation notes
 
@@ -262,7 +262,8 @@ lemma smul_inv₀ (c : G₀) (x : G₀') : (c • x)⁻¹ = c⁻¹ • x⁻¹ :=
 
 end GroupWithZero
 
-/-- Typeclass for scalar multiplication that preserves `0` and `+` on the right.
+/--
+Typeclass for scalar multiplication that preserves `0` and `+` on the right.
 
 This is exactly `DistribMulAction` without the `MulAction` part.
 -/
@@ -297,7 +298,8 @@ protected abbrev Function.Surjective.distribSMul [AddZeroClass B] [SMul M B] (f 
       rcases hf y with ⟨y, rfl⟩
       simp only [smul_add, ← smul, ← map_add] }
 
-/-- Push forward the multiplication of `R` on `M` along a compatible surjective map `f : R → S`.
+/--
+Push forward the multiplication of `R` on `M` along a compatible surjective map `f : R → S`.
 
 See also `Function.Surjective.distribMulActionLeft`.
 -/
@@ -331,7 +333,8 @@ instance AddMonoid.nat_smulCommClass' {M A : Type*} [AddMonoid A] [DistribSMul M
 
 end DistribSMul
 
-/-- Typeclass for multiplicative actions on additive structures.
+/--
+Typeclass for multiplicative actions on additive structures.
 
 For example, if `G` is a group (with group law written as multiplication) and `A` is an
 abelian group (with group law written as addition), then to give `A` a `G`-module

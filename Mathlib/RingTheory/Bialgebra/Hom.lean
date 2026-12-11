@@ -75,7 +75,7 @@ instance (priority := 100) toAlgHomClass : AlgHomClass F R A B where
     simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one]
 
 /-- Turn an element of a type `F` satisfying `BialgHomClass F R A B` into an actual `BialgHom`. -/
-def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
+protected def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
   { CoalgHom.ofClass f, AlgHom.ofClass f with
     toFun := f }
 

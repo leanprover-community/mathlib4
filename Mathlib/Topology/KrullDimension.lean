@@ -18,7 +18,7 @@ the length of longest series of closed irreducible subsets ordered by inclusion.
 
 ## Main results
 
-- `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
+* `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
 
 ## Implementation notes
 

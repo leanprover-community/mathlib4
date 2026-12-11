@@ -23,7 +23,7 @@ localized categories.
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
 -/
 
 @[expose] public section

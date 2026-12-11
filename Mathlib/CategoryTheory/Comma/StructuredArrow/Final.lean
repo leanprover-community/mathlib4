@@ -14,7 +14,7 @@ import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.1.8(i)
+* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Proposition 3.1.8(i)
 -/
 
 public section

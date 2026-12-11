@@ -14,6 +14,7 @@ import Mathlib.Tactic.Linarith
 
 This file defines an `IsFiveWheelLike` structure in a graph, and describes properties of these
 structures as well as graphs which avoid this structure. These have two key uses:
+
 * We use them to prove that a maximally `Kᵣ₊₁`-free graph is `r`-colorable iff it is
   complete-multipartite: `colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree`.
 * They play a key role in Brandt's proof of the Andrásfai-Erdős-Sós theorem, which is where they

@@ -64,8 +64,8 @@ Summing over all annuli (over `n`) gives a finite value for the integral.
 
 ## References
 
-* [Xavier Fernique, *Intégrabilité des vecteurs gaussiens*][fernique1970integrabilite]
-* [Martin Hairer, *An introduction to stochastic PDEs*][hairer2009introduction]
+* [Xavier Fernique, _Intégrabilité des vecteurs gaussiens_][fernique1970integrabilite]
+* [Martin Hairer, _An introduction to stochastic PDEs_][hairer2009introduction]
 
 ## TODO
 

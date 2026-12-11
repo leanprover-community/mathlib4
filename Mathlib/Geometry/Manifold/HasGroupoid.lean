@@ -342,11 +342,13 @@ theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x :
     ⟨Opens.inclusion hUV x⟩ hUV
 end TopologicalSpace.Opens
 
-/-- Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
+/--
+Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
 
 NB. We cannot deduce membership in `atlas H s` in general: by definition, this atlas contains
 precisely the restriction of each preferred chart at `x ∈ s` --- whereas `atlas H M`
-can contain more charts than these. -/
+can contain more charts than these.
+-/
 lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
     (he : e ∈ atlas H M) {s : Opens M} (hs : Nonempty s) {G : StructureGroupoid H} [HasGroupoid M G]
     [ClosedUnderRestriction G] : e.subtypeRestr hs ∈ G.maximalAtlas s := by

@@ -237,9 +237,11 @@ theorem evenToNeg_comp_evenToNeg (Q' : QuadraticForm R M) (h : Q' = -Q) (h' : Q 
   ext m₁ m₂ : 4
   simp [evenToNeg_ι]
 
-/-- The even subalgebras of the algebras with quadratic form `Q` and `-Q` are isomorphic.
+/--
+The even subalgebras of the algebras with quadratic form `Q` and `-Q` are isomorphic.
 
-Stated another way, `𝒞ℓ⁺(p,q,r)` and `𝒞ℓ⁺(q,p,r)` are isomorphic. -/
+Stated another way, `𝒞ℓ⁺(p,q,r)` and `𝒞ℓ⁺(q,p,r)` are isomorphic.
+-/
 @[simps!]
 def evenEquivEvenNeg : CliffordAlgebra.even Q ≃ₐ[R] CliffordAlgebra.even (-Q) :=
   AlgEquiv.ofAlgHom (evenToNeg Q _ rfl) (evenToNeg (-Q) _ (neg_neg _).symm)

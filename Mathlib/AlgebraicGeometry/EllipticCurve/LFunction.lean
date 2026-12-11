@@ -23,7 +23,7 @@ In this file, we define the L-function of a Weierstrass curve.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 -/
 
 @[expose] public section
@@ -69,6 +69,7 @@ variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
 For each prime ideal `p` of the ring of integers of `K` with norm `‖p‖` residue field `κ_p`,
 we define the local polynomial `fₚ(T)` as:
+
 * `fₚ = 1 - aₚ T + ‖p‖ T ^ 2` where `aₚ = ‖p‖ + 1 - |W(κ_p)|` if `W` has good reduction at `p`,
 * `fₚ = 1 - T` if `W` has split multiplicative reduction at `p`,
 * `fₚ = 1 + T` if `W` has nonsplit multiplicative reduction at `p`,

@@ -24,7 +24,7 @@ All orderings are preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, T.Y. Lam][lam_1984]
+- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
 -/
 
 @[expose] public section
@@ -282,6 +282,7 @@ end support
 
 /--
 An ordering `O` on a ring `R` is a preordering such that
+
 1. `O` contains either `x` or `-x` for each `x` in `R` and
 2. the support of `O` is a prime ideal.
 -/

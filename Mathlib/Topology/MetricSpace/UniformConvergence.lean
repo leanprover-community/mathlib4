@@ -17,7 +17,7 @@ and this induces the existing uniformity. Unless `β` is a bounded space, this w
 metric space (except in the trivial case where `α` is empty).
 
 When `𝔖 : Set (Set α)` is a collection of subsets, we may equip the space of functions with the
-(pseudo, extended) metric `fun f g ↦ ⨆ x ∈ ⋃₀ 𝔖, edist (f x) (g x)`. *However*, this only induces
+(pseudo, extended) metric `fun f g ↦ ⨆ x ∈ ⋃₀ 𝔖, edist (f x) (g x)`. _However_, this only induces
 the pre-existing uniformity on `α →ᵤ[𝔖] β` if `𝔖` is finite, and hence we only have an instance in
 that case. Nevertheless, this still covers the most important case, such as when `𝔖` is a singleton.
 

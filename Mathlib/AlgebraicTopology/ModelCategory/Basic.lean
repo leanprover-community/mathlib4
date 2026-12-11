@@ -13,7 +13,7 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Instances
 We introduce a typeclass `ModelCategory C` expressing that `C` is equipped with
 classes of morphisms named "fibrations", "cofibrations" and "weak equivalences"
 which satisfy the axioms of (closed) model categories as they appear for example
-in *Simplicial Homotopy Theory* by Goerss and Jardine. We also provide an
+in _Simplicial Homotopy Theory_ by Goerss and Jardine. We also provide an
 alternate constructor `ModelCategory.mk'` which uses a formulation of the axioms
 using weak factorization systems.
 

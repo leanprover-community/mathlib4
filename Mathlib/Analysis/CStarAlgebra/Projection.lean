@@ -16,7 +16,7 @@ Here we collect results about projections specific to C⋆-algebras.
 
 ## Main results
 
-+ `isStarProjection_iff_isIdempotentElem_and_isStarNormal`: star projections are precisely
+* `isStarProjection_iff_isIdempotentElem_and_isStarNormal`: star projections are precisely
   idempotent normal elements.
 -/
 

@@ -33,7 +33,7 @@ variable {F A B C D : Type*}
 
 /-! ### Star monoid homomorphisms -/
 
-/-- A *star monoid homomorphism* is a monoid homomorphism which is `star`-preserving. -/
+/-- A _star monoid homomorphism_ is a monoid homomorphism which is `star`-preserving. -/
 structure StarMonoidHom (A B : Type*) [Monoid A] [Star A] [Monoid B] [Star B]
     extends A →* B where
   /-- By definition, a star monoid homomorphism preserves the `star` operation. -/
@@ -69,7 +69,7 @@ initialize_simps_projections StarMonoidHom (toFun → coe)
 
 /-- Construct a `StarMonoidHom` from a morphism in some type which preserves `1`, `*` and `star`. -/
 @[simps]
-def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [FunLike F A B] [MonoidHomClass F A B] [StarHomClass F A B] (f : F) :
     A →⋆* B where
   toFun := f
   map_one' := map_one f
@@ -166,7 +166,7 @@ end StarMonoidHom
 
 /-! ### Star monoid equivalences -/
 
-/-- A *star monoid equivalence* is an equivalence preserving multiplication and the star
+/-- A _star monoid equivalence_ is an equivalence preserving multiplication and the star
 operation. -/
 structure StarMulEquiv (A B : Type*) [Mul A] [Mul B] [Star A] [Star B]
     extends A ≃* B where
@@ -249,7 +249,7 @@ theorem coe_mk (e h₁) : ⇑(⟨e, h₁⟩ : A ≃⋆* B) = e := rfl
 
 /-- Construct a `StarMulEquiv` from an equivalence in some type which preserves `*` and `star`. -/
 @[simps]
-def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
+protected def ofClass [EquivLike F A B] [MulEquivClass F A B] [StarHomClass F A B] (f : F) :
     A ≃⋆* B where
   toFun := f
   invFun := EquivLike.inv f

@@ -143,7 +143,7 @@ lemma embDomain_add (f : ι ↪ F) (v w : ι →₀ M) :
 
 @[simp]
 lemma single_add (a : ι) (b₁ b₂ : M) : single a (b₁ + b₂) = single a b₁ + single a b₂ :=
-  (zipWith_single_single _ _ _ _ _).symm
+  (zipWith_single_single ..).symm
 
 lemma single_add_apply (a : ι) (m₁ m₂ : M) (b : ι) :
     single a (m₁ + m₂) b = single a m₁ b + single a m₂ b := by simp
@@ -359,7 +359,7 @@ lemma single_add_single_eq_single_add_single {k l m n : ι} {u v : M} (hu : u �
     single k u + single l v = single m u + single n v ↔
       (k = m ∧ l = n) ∨ (u = v ∧ k = n ∧ l = m) ∨ (u + v = 0 ∧ k = l ∧ m = n) := by
   classical
-    simp_rw [DFunLike.ext_iff, coe_add, single_eq_pi_single, ← funext_iff]
+    simp_rw [DFunLike.ext_iff, coe_add, coe_single, ← funext_iff]
     exact Pi.single_add_single_eq_single_add_single hu hv
 
 /-- Composition with a fixed additive homomorphism is itself an additive homomorphism on functions.

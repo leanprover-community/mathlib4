@@ -177,9 +177,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ)
     (hg : Supermartingale g ℱ μ) : Supermartingale (f + g) ℱ μ := by
   refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
   refine (condExp_add (hf.integrable j) (hg.integrable j) _).le.trans ?_
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+  exact (hf.2.1 i j hij).add_le_add (hg.2.1 i j hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E]
     (hf : Supermartingale f ℱ μ) (hg : Martingale g ℱ μ) : Supermartingale (f + g) ℱ μ :=
@@ -222,9 +220,7 @@ theorem add [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Submartingale g ℱ μ) : Submartingale (f + g) ℱ μ := by
   refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
   refine EventuallyLE.trans ?_ (condExp_add (hf.integrable j) (hg.integrable j) _).symm.le
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+  exact (hf.2.1 i j hij).add_le_add (hg.2.1 i j hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Martingale g ℱ μ) : Submartingale (f + g) ℱ μ :=

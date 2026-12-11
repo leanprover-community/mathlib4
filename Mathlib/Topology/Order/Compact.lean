@@ -123,11 +123,13 @@ lemma isCompact_closure_uIoc [TopologicalSpace α] [LinearOrder α] [OrderClosed
     closure_minimal uIoc_subset_uIcc isClosed_Icc
 
 -- See note [lower instance priority]
-/-- A complete linear order is a compact space.
+/--
+A complete linear order is a compact space.
 
 We do not register an instance for a `[CompactIccSpace α]` because this would only add instances
 for products (indexed or not) of complete linear orders, and we have instances with higher priority
-that cover these cases. -/
+that cover these cases.
+-/
 instance (priority := 100) compactSpace_of_completeLinearOrder {α : Type*} [CompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] : CompactSpace α :=
   ⟨by simp only [← Icc_bot_top, isCompact_Icc]⟩

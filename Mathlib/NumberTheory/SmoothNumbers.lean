@@ -235,7 +235,7 @@ lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.P
 ### `n`-smooth numbers
 -/
 
-/-- `smoothNumbers n` is the set of *`n`-smooth positive natural numbers*, i.e., the
+/-- `smoothNumbers n` is the set of _`n`-smooth positive natural numbers_, i.e., the
 positive natural numbers all of whose prime factors are less than `n`. -/
 def smoothNumbers (n : ℕ) : Set ℕ := {m | m ≠ 0 ∧ ∀ p ∈ primeFactorsList m, p < n}
 

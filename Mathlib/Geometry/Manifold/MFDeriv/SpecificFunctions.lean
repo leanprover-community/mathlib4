@@ -15,11 +15,12 @@ import Mathlib.Geometry.Manifold.Notation
 # Differentiability of specific functions
 
 In this file, we establish differentiability results for
-- continuous linear maps and continuous linear equivalences
-- the identity
-- constant functions
-- products
-- arithmetic operations (such as addition and scalar multiplication).
+
+* continuous linear maps and continuous linear equivalences
+* the identity
+* constant functions
+* products
+* arithmetic operations (such as addition and scalar multiplication).
 -/
 
 public section

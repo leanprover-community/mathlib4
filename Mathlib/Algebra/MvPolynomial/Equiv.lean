@@ -19,18 +19,18 @@ based on equivalences between the underlying types.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
+* `p : MvPolynomial σ R`
 
 ## Tags
 
@@ -298,7 +298,8 @@ lemma sumRingEquiv_symm_X (s : S₁) : (sumRingEquiv R S₁ S₂).symm (X s) = X
 lemma sumRingEquiv_symm_C_X (s : S₂) : (sumRingEquiv R S₁ S₂).symm (C <| X s) = X (.inr s) := by
   simp [← sumRingEquiv_X_inr]
 
-/-- The function from multivariable polynomials in a sum of two types,
+/--
+The function from multivariable polynomials in a sum of two types,
 to multivariable polynomials in one of the types,
 with coefficients in multivariable polynomials in the other type.
 
@@ -320,7 +321,8 @@ theorem sumToIter_Xl (b : S₁) : sumToIter R S₁ S₂ (X (Sum.inl b)) = X b :=
 theorem sumToIter_Xr (c : S₂) : sumToIter R S₁ S₂ (X (Sum.inr c)) = C (X c) :=
   eval₂_X _ _ (Sum.inr c)
 
-/-- The function from multivariable polynomials in one type,
+/--
+The function from multivariable polynomials in one type,
 with coefficients in multivariable polynomials in another type,
 to multivariable polynomials in the sum of the two types.
 

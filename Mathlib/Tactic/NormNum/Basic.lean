@@ -15,6 +15,7 @@ public import Mathlib.Tactic.NormNum.Core
 # `norm_num` basic plugins
 
 This file adds `norm_num` plugins for
+
 * constructors and constants
 * `Nat.cast`, `Int.cast`, and `mkRat`
 * `+`, `-`, `*`, and `/`
@@ -99,9 +100,11 @@ theorem isNat_intOfNat : {n n' : ℕ} → IsNat n n' → IsNat (Int.ofNat n) n'
 theorem isInt_negOfNat (m n : ℕ) (h : IsNat m n) : IsInt (Int.negOfNat m) (.negOfNat n) :=
   ⟨congr(Int.negOfNat $(h.out))⟩
 
-/-- `norm_num` extension for `Int.negOfNat`.
+/--
+`norm_num` extension for `Int.negOfNat`.
 
-It's useful for calling `derive` with the numerator of an `.isNegNNRat` branch. -/
+It's useful for calling `derive` with the numerator of an `.isNegNNRat` branch.
+-/
 @[norm_num Int.negOfNat _]
 def evalNegOfNat : NormNumExt where eval {u αZ} e := do
   match u, αZ, e with

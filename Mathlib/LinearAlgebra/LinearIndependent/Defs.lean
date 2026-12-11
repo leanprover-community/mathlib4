@@ -30,10 +30,8 @@ All definitions are given for families of vectors, i.e. `v : ι → M` where `M`
 vector space and `ι : Type*` is an arbitrary indexing type.
 
 * `LinearIndependent R v` states that the elements of the family `v` are linearly independent.
-
 * `LinearIndepOn R v s` states that the elements of the family `v` indexed by the members
   of the set `s : Set ι` are linearly independent.
-
 * `LinearIndependent.repr hv x` returns the linear combination representing `x : span R (range v)`
   on the linearly independent vectors `v`, given `hv : LinearIndependent R v`
   (using classical choice). `LinearIndependent.repr hv` is provided as a linear map.
@@ -97,11 +95,13 @@ def LinearIndependent : Prop :=
   Injective (Finsupp.linearCombination R v)
 
 open Lean PrettyPrinter.Delaborator SubExpr in
-/-- Delaborator for `LinearIndependent` that suggests pretty printing with type hints
+/--
+Delaborator for `LinearIndependent` that suggests pretty printing with type hints
 in case the family of vectors is over a `Set`.
 
 Type hints look like `LinearIndependent fun (v : ↑s) => ↑v` or `LinearIndependent (ι := ↑s) f`,
-depending on whether the family is a lambda expression or not. -/
+depending on whether the family is a lambda expression or not.
+-/
 @[app_delab LinearIndependent]
 meta def delabLinearIndependent : Delab :=
   whenPPOption getPPNotation <|
@@ -459,11 +459,13 @@ def LinearIndependent.linearCombinationEquiv (hv : LinearIndependent R v) :
     ← LinearMap.range_le_iff_comap, range_subtype, Submodule.map_top,
     Finsupp.range_linearCombination]
 
-/-- Linear combination representing a vector in the span of linearly independent vectors.
+/--
+Linear combination representing a vector in the span of linearly independent vectors.
 
 Given a family of linearly independent vectors, we can represent any vector in their span as
 a linear combination of these vectors. These are provided by this linear map.
-It is simply one direction of `LinearIndependent.linearCombinationEquiv`. -/
+It is simply one direction of `LinearIndependent.linearCombinationEquiv`.
+-/
 def LinearIndependent.repr (hv : LinearIndependent R v) : span R (range v) →ₗ[R] ι →₀ R :=
   hv.linearCombinationEquiv.symm
 

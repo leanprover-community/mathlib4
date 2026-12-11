@@ -172,9 +172,11 @@ instance : OrderTop (Submodule R M) where
 theorem eq_top_iff' {p : Submodule R M} : p = ⊤ ↔ ∀ x, x ∈ p :=
   eq_top_iff.trans ⟨fun h _ ↦ h trivial, fun h x _ ↦ h x⟩
 
-/-- The top submodule is linearly equivalent to the module.
+/--
+The top submodule is linearly equivalent to the module.
 
-This is the module version of `AddSubmonoid.topEquiv`. -/
+This is the module version of `AddSubmonoid.topEquiv`.
+-/
 @[simps]
 def topEquiv : (⊤ : Submodule R M) ≃ₗ[R] M where
   toFun x := x

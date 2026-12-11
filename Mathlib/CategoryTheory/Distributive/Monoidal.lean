@@ -31,15 +31,15 @@ A distributive monoidal category is a monoidal category that is both left and ri
 
 ## Main results
 
-- A symmetric monoidal category is left distributive if and only if it is right distributive.
+* A symmetric monoidal category is left distributive if and only if it is right distributive.
 
-- A closed monoidal category is left distributive.
+* A closed monoidal category is left distributive.
 
-- For a category `C` the category of endofunctors `C ⥤ C` is left distributive (but almost
+* For a category `C` the category of endofunctors `C ⥤ C` is left distributive (but almost
   never right distributive). The left distributivity is tantamount to the fact that the coproduct
   in the functor categories is computed pointwise.
 
-- We show that any preadditive monoidal category with coproducts is distributive. This includes the
+* We show that any preadditive monoidal category with coproducts is distributive. This includes the
   examples of abelian groups, R-modules, and vector bundles.
 
 ## TODO

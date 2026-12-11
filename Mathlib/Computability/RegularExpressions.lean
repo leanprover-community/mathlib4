@@ -91,7 +91,8 @@ theorem plus_def (P Q : RegularExpression α) : plus P Q = P + Q :=
 theorem comp_def (P Q : RegularExpression α) : comp P Q = P * Q :=
   rfl
 
-/-- `matches' P` provides a language which contains all strings that `P` matches.
+/--
+`matches' P` provides a language which contains all strings that `P` matches.
 
 Not named `matches` since that is a reserved word.
 -/

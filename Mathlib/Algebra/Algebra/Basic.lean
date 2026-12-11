@@ -546,12 +546,14 @@ theorem surjective_algebraMap_of_linearMap (hb : Surjective b) :
     ← smul_eq_mul, map_smul, hz, one_mul, ← map_smul, smul_eq_mul, mul_one, smul_smul,
     ← Algebra.algebraMap_eq_smul_one] at hy
 
-/-- If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
+/--
+If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
 then the algebra map from `F` to `E` is also bijective.
 
 NOTE: The same result can also be obtained if there are two `F`-linear maps from `F` to `E`,
 one is injective, the other one is surjective. In this case, use
-`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately. -/
+`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately.
+-/
 theorem bijective_algebraMap_of_linearMap (hb : Bijective b) :
     Bijective (algebraMap F E) :=
   ⟨injective_algebraMap_of_linearMap b hb.1, surjective_algebraMap_of_linearMap b hb.2⟩

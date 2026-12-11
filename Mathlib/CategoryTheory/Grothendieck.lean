@@ -32,13 +32,13 @@ where morphisms consist again of `β : b ⟶ b'` and `φ : f ⟶ (G.map (op β))
 
 ## Notable constructions
 
-- `Grothendieck F` is the Grothendieck construction.
-- Elements of `Grothendieck F` whose base is `c : C` can be transported along `f : c ⟶ d` using
+* `Grothendieck F` is the Grothendieck construction.
+* Elements of `Grothendieck F` whose base is `c : C` can be transported along `f : c ⟶ d` using
   `transport`.
-- A natural transformation `α : F ⟶ G` induces `map α : Grothendieck F ⥤ Grothendieck G`.
-- The Grothendieck construction and `map` together form a functor (`functor`) from the functor
+* A natural transformation `α : F ⟶ G` induces `map α : Grothendieck F ⥤ Grothendieck G`.
+* The Grothendieck construction and `map` together form a functor (`functor`) from the functor
   category `E ⥤ Cat` to the over category `Over E`.
-- A functor `G : D ⥤ C` induces `pre F G : Grothendieck (G ⋙ F) ⥤ Grothendieck F`.
+* A functor `G : D ⥤ C` induces `pre F G : Grothendieck (G ⋙ F) ⥤ Grothendieck F`.
 
 ## References
 
@@ -63,6 +63,7 @@ variable (F : C ⥤ Cat.{v₂, u₂})
 /--
 The Grothendieck construction (often written as `∫ F` in mathematics) for a functor `F : C ⥤ Cat`
 gives a category whose
+
 * objects `X` consist of `X.base : C` and `X.fiber : F.obj base`
 * morphisms `f : X ⟶ Y` consist of
   `base : X.base ⟶ Y.base` and

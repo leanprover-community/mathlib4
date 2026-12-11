@@ -23,9 +23,9 @@ Note that most of the machinery that is usually defined for the specific purpose
 analysis (infinitesimal and infinite elements, standard parts) has been generalized to other
 non-archimedean fields. In particular:
 
-- `ArchimedeanClass` can be used to measure whether an element is infinitesimal (`0 < mk x`) or
+* `ArchimedeanClass` can be used to measure whether an element is infinitesimal (`0 < mk x`) or
   infinite (`mk x < 0`).
-- `ArchimedeanClass.stdPart` generalizes the standard part function to a general ordered field.
+* `ArchimedeanClass.stdPart` generalizes the standard part function to a general ordered field.
 
 ## TODO
 
