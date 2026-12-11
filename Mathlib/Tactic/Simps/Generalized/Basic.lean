@@ -381,12 +381,13 @@ def selfStructure (g : GenProj) : MetaM Name := do
     generalized projection of a structure"
   return str
 
-/-- The names of the projections of the structure `str` that `simps` uses: its fields, and its
-custom projections. -/
+/-- The names of the projections of the structure `str` that `simps` uses: its fields,
+including those of its parents, and its custom projections. -/
 def projNames (str : Name) : CoreM (Array Name) := do
   let env ← getEnv
   let custom := (Simps.structureExt.find? env str).elim #[] (·.2.map (·.name))
-  return getStructureFields env str ++ custom
+  return (getStructureFieldsFlattened env str ++ custom).foldl
+    (fun ns n => if ns.contains n then ns else ns.push n) #[]
 
 open Lean.Parser.Command Command in
 elab_rules : command
@@ -399,12 +400,16 @@ elab_rules : command
         let some g := (projExt.getState (← getEnv)).2.find? decl | throwErrorAt q
           "{.ofConstName decl} is not a generalized projection (registered with `@[simps_proj]`)"
         let str ← withRef q <| selfStructure g
-        unless (← projNames str).contains p.getId do
-          throwErrorAt p "{p.getId} is not a projection of the structure {.ofConstName str}"
+        let names ← projNames str
+        unless names.contains p.getId do
+          throwErrorAt p "{p.getId} is not a projection of the structure {.ofConstName str}, \
+            which {.ofConstName decl} is a generalized projection of. Its projections are: \
+            {", ".intercalate (names.map (·.toString)).toList}"
         hideExt.add (decl, p.getId)
         -- the `to_dual` translation
         let some decl' ← dualName? decl | continue
-        let some pDecl' ← dualName? (str ++ p.getId) | continue
+        let owner := (findField? (← getEnv) str p.getId).getD str
+        let some pDecl' ← dualName? (owner ++ p.getId) | continue
         trace[simps.gen] "{decl'} replaces {pDecl'}"
         hideExt.add (decl', .mkSimple pDecl'.lastComponentAsString)
 
@@ -448,19 +453,63 @@ def instGenProj (g : GenProj) (tgt : Expr) : MetaM (Option Expr) := do
 def specificity (keys : Array DiscrTree.Key) : Nat :=
   keys.foldl (fun n k => if k matches .star then n else n + 1) 0
 
-/-- The generalized projections that apply to terms of type `tgt`, each with the result of
-`instGenProj`.
+/-- The generalized projections registered for the type `tgt` itself (up to reducible
+unfolding), each with the result of `instGenProj`.
 
 Of the generalized projections with the same name, only the most specific ones are used: for
 instance, a projection registered for `W ⟶ kernel f` takes precedence over one registered for
 `W ⟶ equalizer f g`, which `kernel f` unfolds to. -/
-def genProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
+def ownGenProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
   let cands ← withReducible <| (projExt.getState (← getEnv)).1.getMatch tgt
   let gens ← cands.filterMapM fun g => do
     let some f ← instGenProj g tgt | return none
     return some (g, f)
   return gens.filter fun (g, _) =>
     gens.all fun (g', _) => g'.name != g.name || specificity g'.keys ≤ specificity g.keys
+
+/-- The ancestors of the structure `tgt`, each once, as a function of a term of type `tgt` to the
+corresponding term of the ancestor: `fun x ↦ x.toB.toA`, say. These are made of the projection
+functions to parents, which are what instance resolution finds for the parents of a class. The
+nearest ancestors come first, and the first path found to an ancestor is used. -/
+def parentsOf (tgt : Expr) : MetaM (Array Expr) := do
+  let env ← getEnv
+  withLocalDeclD `x tgt fun x => do
+    let mut res := #[]
+    let mut seen : NameSet := {}
+    let mut level := #[x]
+    while !level.isEmpty do
+      let mut next := #[]
+      for px in level do
+        let ty ← whnfD (← inferType px)
+        let .const str us := ty.getAppFn | continue
+        unless isStructure env str do continue
+        for p in getStructureParentInfo env str do
+          if seen.contains p.structName then continue
+          seen := seen.insert p.structName
+          next := next.push (mkApp (mkAppN (.const p.projFn us) ty.getAppArgs) px)
+      res := res ++ next
+      level := next
+    res.mapM (mkLambdaFVars #[x])
+
+/-- The generalized projections that apply to terms of type `tgt`, each with the result of
+`instGenProj`: those registered for `tgt`, and, if `tgt` is a structure, those registered for its
+ancestors (see `parentsOf`), which apply to the corresponding parent `x.toA` of `x : tgt`.
+
+Of the generalized projections with the same name, only the most specific ones are used (see
+`ownGenProjsFor`), and one registered for `tgt` takes precedence over one registered for a parent
+of `tgt`, and one for a nearer ancestor over one for a farther one. -/
+def genProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
+  let mut gens ← ownGenProjsFor tgt
+  for toParent in ← parentsOf tgt do
+    let fromParent ← forallBoundedTelescope (← inferType toParent) (some 1) fun xs parent => do
+      let some x := xs[0]? | return #[]
+      let px := toParent.beta #[x]
+      (← ownGenProjsFor parent).mapM fun (g, f) => return (g, ← mkLambdaFVars #[x] (f.beta #[px]))
+    -- the nearest ancestors first
+    for (g, f) in fromParent do
+      unless gens.any fun (g', _) => g'.name == g.name || g'.declName == g.declName do
+        gens := gens.push (g, f)
+  return gens
 
 /-- Applies an η-rule for the type of `x`, if there is one, the most specific one if there are
 several: returns `x'` and a proof of `x = x'`. -/

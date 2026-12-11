@@ -33,7 +33,11 @@ A generalized projection is a function `p : ∀ params (x : S) extras, R`. The `
 unifying `S` with the type of the definition (or of the field) at hand, and the `extras` become
 arguments of the generated lemma. Generalized projections are looked up by the type `S`, up to
 reducible unfolding, so a projection registered for `PullbackCone f g` also applies to a
-definition of type `Cone (cospan f g)`.
+definition of type `Cone (cospan f g)`. Generalized projections registered for a parent `A` of a
+structure `S` also apply to terms `x : S`, as functions of `x.toA`: this supports declaring a class
+`FooStruct` with the data, then generalized projections of it (and notation for them), then the
+class `Foo extends FooStruct` with axioms stated with them. A generalized projection registered for
+`S` takes precedence over one with the same name registered for a parent of `S`.
 
 `@[simps_proj]` on a declaration `p` registers:
 * `p` itself, by default. Its *self argument* `x` is the last argument whose type depends
@@ -123,8 +127,10 @@ the `xᵢ` may also be the names of generalized projections: `@[simps!! hom_fst]
 
 `initialize_simps_projections!! N (p → q₁ … qₙ)` declares that the generalized projections
 `N.q₁`, …, `N.qₙ` replace the genuine projection `p` of a structure: when one of them applies,
-`simps!!` generates no lemmas for `p`. For instance, `PullbackCone.fst` and `PullbackCone.snd`
-replace `Cone.π`, and `PullbackCone.IsLimit.lift` replaces `IsLimit.lift`:
+`simps!!` generates no lemmas for `p`. The projection `p` is one of the structure that the
+generalized projection is a function of, and may be a field of one of its parents. For instance,
+`PullbackCone.fst` and `PullbackCone.snd` replace `Cone.π`, and `PullbackCone.IsLimit.lift`
+replaces `IsLimit.lift`:
 ```
 initialize_simps_projections!! PullbackCone (π → fst snd)
 initialize_simps_projections!! PullbackCone.IsLimit (lift → lift)
