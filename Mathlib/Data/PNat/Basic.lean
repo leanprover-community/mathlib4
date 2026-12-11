@@ -12,7 +12,6 @@ public import Mathlib.Data.PNat.Algebra.Order
 public import Mathlib.Data.PNat.Dvd
 public import Mathlib.Data.PNat.Equiv
 
-import Mathlib.Algebra.GroupWithZero.Divisibility
 import Mathlib.Tactic.Basify.Attr
 
 set_option doc.verso true
