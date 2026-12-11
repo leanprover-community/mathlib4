@@ -39,8 +39,8 @@ field.
 * `Polynomial.sturmSeq_mul_left`: `sturmSeq (r * p) (r * q) = (sturmSeq p q).map (r * ·)` for
   `r ≠ 0`.
 * `Polynomial.signVariations_sturmSeq_congr`: the sign variations of the Sturm sequence don't
-change between `x` and `y`, as long as `p` does not vanish on `x`, no entry vanishes at `y`,
-and every entry that does not vanish at `x` has the same sign at `x` and `y`
+  change between `x` and `y`, as long as `p` does not vanish on `x`, no entry vanishes at `y`,
+  and every entry that does not vanish at `x` has the same sign at `x` and `y`.
 
 ## Implementation notes
 
@@ -148,6 +148,15 @@ lemma sturmSeq_mul_left {r : K[X]} (hr : r ≠ 0) (p q : K[X]) :
     rw [sturmSeq_cons (mul_ne_zero hr hp), sturmSeq_cons hp, List.map_cons, neg_mod,
       mul_mod_mul_left, ← mul_neg, ← neg_mod, ih]
 
+@[simp]
+theorem sturmSeq_comp_neg_X (p q : K[X]) :
+    sturmSeq (p.comp (-X)) (q.comp (-X)) = (sturmSeq p q).map (·.comp (-X)) := by
+  induction p, q using sturmSeq.induct with
+  | case1 q => simp
+  | case2 p q hp ih =>
+    rw [sturmSeq_cons hp, sturmSeq_cons (comp_neg_X_eq_zero_iff.not.mpr hp), List.map_cons, ← ih,
+      mod_comp_neg_X, neg_comp]
+
 noncomputable section SignVariations
 
 open List SignType
@@ -240,16 +249,6 @@ theorem signVariations_sturmSeq_congr {p q : K[X]} {x y : K}
   -- the sign variations of the signs of a list are those of the list
   rw [sturmSignVariations, sturmSignVariations, ← List.map_map, ← List.map_map,
     signVariations_map_sign, signVariations_map_sign, key]
-
-omit [LinearOrder K] in
-@[simp]
-theorem sturmSeq_comp_neg_X (p q : K[X]) :
-    sturmSeq (p.comp (-X)) (q.comp (-X)) = (sturmSeq p q).map (·.comp (-X)) := by
-  induction p, q using sturmSeq.induct with
-  | case1 q => simp
-  | case2 p q hp ih =>
-    rw [sturmSeq_cons hp, sturmSeq_cons (comp_neg_X_eq_zero_iff.not.mpr hp), map_cons, ← ih,
-      mod_comp_neg_X, neg_comp]
 
 @[simp]
 theorem tarskiQueryOn_comp_neg_X_Ioi (p q : K[X]) (b : K) :

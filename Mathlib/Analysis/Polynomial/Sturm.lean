@@ -25,7 +25,7 @@ sequence of `p` and `p' * q`.
   Sturm sequence of `p` and `q` at `a` minus the number at `b` is the Cauchy index of `q / p` on
   `(a, b)`.
 * `Polynomial.tarskiQueryOn_Ioo_eq_sturmSignVariations_sub`: the Sturm–Tarski theorem on a bounded
-interval.
+  interval.
 * `Polynomial.card_roots_Ioo_eq_sturmSignVariations_sub`: Sturm's theorem on a bounded interval.
 
 ## Implementation notes
@@ -52,8 +52,8 @@ namespace Polynomial
 
 /-- If no entry of the Sturm sequence of `p` and `q` vanishes at `a` or `b`, the difference of
 its numbers of sign variations at `a` and `b` is the Cauchy index of `q / p` on `(a, b)`. -/
-private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {p q : ℝ[X]}
-    {a b : ℝ} (hab : a ≤ b) (h : ∀ s ∈ sturmSeq p q, s.eval a ≠ 0 ∧ s.eval b ≠ 0) :
+private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {a b : ℝ}
+    {p q : ℝ[X]} (hab : a ≤ b) (h : ∀ s ∈ sturmSeq p q, s.eval a ≠ 0 ∧ s.eval b ≠ 0) :
     sturmSignVariations p q (sign ∘ eval a) - sturmSignVariations p q (sign ∘ eval b) =
       cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
   -- the sign variations of the signs of a list are those of the list
@@ -91,8 +91,8 @@ private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {p 
 
 /-- The number of sign variations of the Sturm sequence of `p` and `q` at `a` minus the number at
 `b` is the Cauchy index of `q / p` on `(a, b)`, provided `p` does not vanish at `a` and `b`. -/
-theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (hab : a < b)
-    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+theorem signVariations_sturmSeq_sub_eq_cauchyIndex {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     sturmSignVariations p q (sign ∘ eval a) - sturmSignVariations p q (sign ∘ eval b) =
       cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
   have hp : p ≠ 0 := by rintro rfl; simp at hpa
@@ -136,13 +136,13 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (h
 /-- **Sturm–Tarski theorem**: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
 at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and
 `p' * q` at `a` minus the number at `b`. -/
-theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p q : ℝ[X]} (hab : a < b)
-    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     tarskiQueryOn p q (Ioo a b) =
       sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
         sturmSignVariations p (derivative p * q) (sign ∘ eval b) :=
   (sum_sign_eval_eq_cauchyIndex p q a b).trans
-    (signVariations_sturmSeq_sub_eq_cauchyIndex hab hpa hpb).symm
+    (signVariations_sturmSeq_sub_eq_cauchyIndex _ hab hpa hpb).symm
 
 /-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
@@ -152,14 +152,14 @@ theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab 
     #{x ∈ p.roots.toFinset | x ∈ Ioo a b} =
       sturmSignVariations p (derivative p) (sign ∘ eval a) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
-  simpa [tarskiQueryOn] using tarskiQueryOn_Ioo_eq_sturmSignVariations_sub (q := 1) hab hpa hpb
+  simpa [tarskiQueryOn] using tarskiQueryOn_Ioo_eq_sturmSignVariations_sub 1 hab hpa hpb
 
 /-! ### Infinite versions -/
 
 /-- If `p` does not vanish at `a`, the sum of the signs of `q` at the roots of `p` in `(a, +∞)` is
 the number of sign variations of the Sturm sequence of `p` and `p' * q` at `a` minus the number
 at `+∞`. The sign of an entry `s` at `+∞` is that of `s.leadingCoeff`. -/
-theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {p : ℝ[X]} {a : ℝ} (q : ℝ[X])
+theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (q : ℝ[X])
     (ha : p.eval a ≠ 0) :
     tarskiQueryOn p q (Ioi a) =
       sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
@@ -191,7 +191,7 @@ theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {p : ℝ[X]} {a : ℝ} (q :
   have hT : tarskiQueryOn p q (Ioi a) = tarskiQueryOn p q (Ioo a b) := by
     refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
     simp [hroot hp_mem x (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2]
-  rw [hT, tarskiQueryOn_Ioo_eq_sturmSignVariations_sub hab ha hpb, hV]
+  rw [hT, tarskiQueryOn_Ioo_eq_sturmSignVariations_sub q hab ha hpb, hV]
 
 /-- If `p` does not vanish at `a`, the number of distinct roots of `p` in `(a, +∞)` is the number of
 sign variations of the Sturm sequence of `p` and `p'` at `a` minus the number at `+∞`. The sign of
@@ -205,7 +205,7 @@ theorem card_roots_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (hpa : 
 /-- If `p` does not vanish at `b`, the sum of the signs of `q` at the roots of `p` in `(-∞, b)` is
 the number of sign variations of the Sturm sequence of `p` and `p' * q` at `-∞` minus the number
 at `b`. The sign of an entry `s` at `-∞` is that of `(-1) ^ s.natDegree * s.leadingCoeff`. -/
-theorem tarskiQueryOn_Iio_eq_sturmSignVariations_sub {p : ℝ[X]} {b : ℝ} (q : ℝ[X])
+theorem tarskiQueryOn_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (q : ℝ[X])
     (hb : p.eval b ≠ 0) :
     tarskiQueryOn p q (Iio b) =
       sturmSignVariations p (derivative p * q)
