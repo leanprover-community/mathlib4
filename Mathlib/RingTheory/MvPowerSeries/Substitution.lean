@@ -34,7 +34,7 @@ We also define `MvPowerSeries.rescale` which rescales a multivariate
 power series `f : MvPowerSeries σ R` by a map `a : σ → R`
 and show its relation with substitution (under `CommRing R`).
 To stay in line with `PowerSeries.rescale`, this is defined by hand
-for commutative *semirings*.
+for commutative _semirings_.
 
 ## Implementation notes
 

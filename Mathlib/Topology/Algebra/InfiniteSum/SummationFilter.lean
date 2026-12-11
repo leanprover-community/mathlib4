@@ -166,7 +166,7 @@ section examples
 -/
 variable (β)
 
-/-- **Unconditional summation**: a function on `β` is said to be *unconditionally summable* if its
+/-- **Unconditional summation**: a function on `β` is said to be _unconditionally summable_ if its
 partial sums over finite subsets converge with respect to the `atTop` filter. -/
 @[simps] def unconditional : SummationFilter β where
   filter := atTop

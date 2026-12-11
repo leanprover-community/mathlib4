@@ -45,7 +45,7 @@ does use ℝ).
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* [N. Bourbaki, _Topologie générale_][bourbaki1966]
 
 ## Tags
 

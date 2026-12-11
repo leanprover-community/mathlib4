@@ -26,7 +26,7 @@ Given a fully faithful cover-dense functor `G : C ⥤ (D, K)` between small site
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.2.
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.2.
 * https://ncatlab.org/nlab/show/dense+sub-site
 * https://ncatlab.org/nlab/show/comparison+lemma
 -/
