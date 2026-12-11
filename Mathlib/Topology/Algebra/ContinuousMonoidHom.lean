@@ -162,6 +162,10 @@ def comp (g : B →ₜ* C) (f : A →ₜ* B) : A →ₜ* C :=
 lemma coe_comp (g : ContinuousMonoidHom B C) (f : ContinuousMonoidHom A B) :
     ⇑(g.comp f) = ⇑g ∘ ⇑f := rfl
 
+@[to_additive (attr := simp)]
+lemma toMonoidHom_comp (g : B →ₜ* C) (f : A →ₜ* B) :
+    ((g.comp f : A →ₜ* C) : A →* C) = (g : B →* C).comp (f : A →* B) := rfl
+
 /-- Product of two continuous homomorphisms on the same space. -/
 @[to_additive (attr := simps!) prod
 /-- Product of two continuous homomorphisms on the same space. -/]
@@ -199,6 +203,9 @@ def id : A →ₜ* A := ⟨.id A, continuous_id⟩
 @[to_additive (attr := simp)]
 lemma coe_id : ⇑(ContinuousMonoidHom.id A) = _root_.id :=
   rfl
+
+@[to_additive (attr := simp)]
+lemma toMonoidHom_id : ((ContinuousMonoidHom.id A : A →ₜ* A) : A →* A) = MonoidHom.id A := rfl
 
 /-- The continuous homomorphism given by projection onto the first factor. -/
 @[to_additive (attr := simps!)

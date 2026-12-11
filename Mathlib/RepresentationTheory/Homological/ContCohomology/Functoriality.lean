@@ -51,11 +51,13 @@ variable {k : Type u} {G H K : Type v} [Ring k] [TopologicalSpace k]
 
 /-- The morphisms between the levels of the standard resolutions of `X` and `X'` induced by a
 morphism `f : X ⟶ X'`, given by applying `coind₁Functor` repeatedly. -/
-abbrev resolutionMap (f : X ⟶ X') :
+@[implicit_reducible]
+def resolutionMap (f : X ⟶ X') :
     (i : ℕ) → (resolutionX X i) ⟶ (resolutionX X' i)
   | 0 => f
   | i + 1 => ((coind₁Functor k G).map (resolutionMap f i))
 
+@[simp]
 lemma resolutionMap_zero (f : X ⟶ X') : resolutionMap f 0 = f := rfl
 
 lemma resolutionMap_succ (f : X ⟶ X') (n : ℕ) :
@@ -92,7 +94,7 @@ def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
   obj           := resolution'
   map {X Y} f   := {
     f n   := resolutionMap f (n + 1)
-    comm' := by simp +contextual [resolution'd_eq, resolutionMap_comp_d f _]
+    comm' := by simp +contextual [resolution'd_eq, resolutionMap_comp_d]
   }
   map_id _      := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_id _
   map_comp _ _  := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_comp _ _ _
@@ -122,11 +124,13 @@ variable {k G}
 variable (X) in
 /-- Restriction along `φ : H →ₜ* G` on the standard resolution of `X`, given in degree `i`
 by precomposing with `φ` in each of the `i` group variables (the identity in degree zero). -/
-abbrev _root_.TopRep.resolutionXRes (φ : H →ₜ* G) :
+@[implicit_reducible]
+def _root_.TopRep.resolutionXRes (φ : H →ₜ* G) :
     (i : ℕ) → (res (φ : H →* G) (resolutionX X i)) ⟶ (resolutionX (res (φ : H →* G) X) i)
   | 0 => 𝟙 _
   | i + 1 => ofHom (coind₁ResMap φ (resolutionXRes φ i).hom)
 
+@[simp]
 lemma _root_.TopRep.resolutionXRes_zero (φ : H →ₜ* G) : X.resolutionXRes φ 0 = 𝟙 _ := rfl
 
 lemma _root_.TopRep.resolutionXRes_succ (φ : H →ₜ* G) (i : ℕ) :
@@ -159,7 +163,7 @@ lemma _root_.TopRep.resolutionXRes_comp_d (φ : H →ₜ* G) (i : ℕ) :
   | succ i ih =>
     ext : 1
     replace ih := congr($(ih).hom)
-    simp only [TopRep.hom_comp, TopRep.hom_ofHom, hom_d_succ,
+    simp only [TopRep.hom_comp, resolutionXRes_succ, TopRep.hom_ofHom, resMap_hom, hom_d_succ,
       ContIntertwiningMap.restrict_sub, ContIntertwiningMap.sub_comp,
       ContIntertwiningMap.comp_sub, coind₁Map_comp_coind₁ResMap,
       coind₁ResMap_comp_coind₁Map_restrict] at ih ⊢
@@ -193,7 +197,8 @@ def resolution'ResNatTrans (φ : H →ₜ* G) :
     ⟶ (resFunctor (φ : H →* G)) ⋙ resolution'Functor k H where
   app X := resolution'Res φ
   naturality X Y f := hom_ext _ _ fun i ↦ by
-    rw [Functor.comp_map, comp_f, mapHomologicalComplex_map_f, resolutionXRes_naturality]
+    rw [Functor.comp_map, comp_f, mapHomologicalComplex_map_f, resolution'Functor_map_f,
+      resolutionXRes_naturality]
     simp
 
 lemma resolution'ResNatTrans_app_f (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ) :
@@ -203,7 +208,7 @@ lemma resolution'ResNatTrans_app_f (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ)
 precomposing an invariant function with `φ` in each of its `n + 1` group variables. -/
 def homogeneousCochainsXRes (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ) :
     X.homogeneousCochains.X n ⟶ (X.res (φ : H →* G)).homogeneousCochains.X n :=
-  (X.resolutionX _).invariantsRes (φ : H →* G) ≫ (invariantsFunctor k H).map (resolutionXRes X φ _)
+  invariantsResMap (φ : H →* G) (resolutionXRes X φ (n + 1))
 
 lemma homogeneousCochainsXRes_zero (φ : H →ₜ* G) (X : TopRep k G) :
     homogeneousCochainsXRes φ X 0 =
@@ -229,16 +234,15 @@ def homogeneousCochainsResNatTrans (φ : H →ₜ* G) : homogeneousCochainsFunct
 
 lemma homogeneousCochainsResNatTrans_app_f (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ) :
     ((homogeneousCochainsResNatTrans k φ).app X).f n = homogeneousCochainsXRes φ X n := by
-  simp [homogeneousCochainsResNatTrans, homogeneousCochainsXRes, resolution'ResNatTrans_app_f]
+  simp [homogeneousCochainsResNatTrans, homogeneousCochainsXRes, resolution'ResNatTrans_app_f,
+    invariantsResMap_eq]
 
 @[simp]
 lemma homogeneousCochainsResNatTrans_id_app (X : TopRep k G) :
     (homogeneousCochainsResNatTrans k (.id G)).app X = 𝟙 _ := by
   ext i : 1
-  rw [homogeneousCochainsResNatTrans_app_f]
-  simp only [homogeneousCochainsXRes]
-  rw [resolutionXRes_id]
-  rfl
+  simp [homogeneousCochainsResNatTrans_app_f, homogeneousCochainsXRes,
+    homogeneousCochainsFunctor_obj_X]
 
 @[reassoc]
 lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ* H) (X : TopRep k G) :
@@ -246,9 +250,8 @@ lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ*
       (homogeneousCochainsResNatTrans k φ).app X ≫
         (homogeneousCochainsResNatTrans k ψ).app (res (φ : H →* G) X) := by
   ext i : 1
-  simp only [comp_f, homogeneousCochainsResNatTrans_app_f, homogeneousCochainsXRes]
-  rw [resolutionXRes_comp]
-  rfl
+  simp [homogeneousCochainsResNatTrans_app_f, homogeneousCochainsXRes,
+    resolutionXRes_comp, invariantsResMap_comp_map_comp]
 
 variable (k) in
 /-- The restriction natural transformation `Hⁿ(G, -) ⟶ resFunctor φ ⋙ Hⁿ(H, -)` on continuous
@@ -261,23 +264,17 @@ lemma resNatTrans_app (φ : H →ₜ* G) (n : ℕ) (X : TopRep k G) :
     (resNatTrans k φ n).app X = homologyMap ((homogeneousCochainsResNatTrans k φ).app X) n := by
   rw [resNatTrans, hcomp_id, whiskerRight_app, homologyFunctor_map]
 
-set_option allowUnsafeReducibility true in
-attribute [local irreducible] continuousCohomologyFunctor in
 lemma resNatTrans_id_app (X : TopRep k G) (n : ℕ) :
     (resNatTrans k (.id G) n).app X = 𝟙 ((HₜFunct k G n).obj X) := by
-  rw [resNatTrans_app, homogeneousCochainsResNatTrans_id_app]
-  with_unfolding_all exact homologyMap_id _ _
+  simp [-hcomp_id]
 
-set_option allowUnsafeReducibility true in
-attribute [local irreducible] continuousCohomologyFunctor in
+attribute [local implicit_reducible] ContinuousMonoidHom.comp in
 @[reassoc]
 lemma resNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ* H) (X : TopRep k G) (n : ℕ) :
     (resNatTrans k (φ.comp ψ) n).app X =
       (resNatTrans k φ n).app X ≫ (resNatTrans k ψ n).app (res (φ : H →* G) X) := by
-  simp only [resNatTrans, hcomp_id, whiskerRight_app]
-  let Hn := homologyFunctor (TopModuleCat k) (.up ℕ) n
-  with_unfolding_all exact
-    (Hn.congr_map (homogeneousCochainsResNatTrans_comp_app φ ψ X)).trans (Hn.map_comp _ _)
+  rw [resNatTrans_app, resNatTrans_app, resNatTrans_app, homogeneousCochainsResNatTrans_comp_app,
+    homologyMap_comp]
 
 /-- The cochain map `homogeneousCochains X ⟶ homogeneousCochains Y` induced by a continuous group
 homomorphism `φ : H →ₜ* G` and a morphism of topological `H`-representations `f : res φ X ⟶ Y`:
@@ -297,48 +294,17 @@ lemma cochainsResMap_f_hom (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) 
         (homogeneousCochainsXRes φ X i).hom := by
   simp [cochainsResMap_f]
 
--- example : res (ContinuousMonoidHom.id G) X = X := by with_implicit rfl
-
-omit [IsTopologicalGroup G] in
-@[simp]
-lemma myLemma : @MonoidHom.ofClass G G (G →ₜ* G) _ _
-  ContinuousMonoidHom.instFunLike _ (ContinuousMonoidHom.id G) = MonoidHom.id G := rfl
-
 @[simp]
 lemma cochainsResMap_id (X : TopRep k G) : cochainsResMap (.id G) (𝟙 X) = 𝟙 _ := by
-  simp only [cochainsResMap, myLemma, homogeneousCochainsFunctor_obj,
-    homogeneousCochainsResNatTrans_id_app, Category.id_comp]
-  erw? [map_id]
-  sorry
-  -- erw [map_id]
-  -- simp only [cochainsResMap, myLemma, comp_obj, resolution'Functor_obj,
-  --   homogeneousCochainsResNatTrans_id_app, Category.id_comp]
-  -- ext1 i
-  -- rw [homogeneousCochainsFunctor_map_f]
-  -- erw? [(homogeneousCochainsFunctor k G).map_id]
-  -- simp only [homogeneousCochainsFunctor_obj]
-  -- with_reducible congr
+  simp [cochainsResMap, homogeneousCochainsFunctor_obj, map_id _ X]
 
-  -- conv_lhs =>
-  --   enter [2]; tactic => simp [resolution'Functor]; erw? [map_id]
-  --exact (homogeneousCochainsFunctor k G).map_id X
--- homogeneousCochainsFunctor_obj
+attribute [local implicit_reducible] ContinuousMonoidHom.comp in
 @[reassoc]
 lemma cochainsResMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) :
     cochainsResMap (φ.comp ψ) ((resFunctor (ψ : K →* H)).map f ≫ g) =
       cochainsResMap φ f ≫ cochainsResMap ψ g := by
-  calc
-    _ = ((homogeneousCochainsResNatTrans k φ).app X ≫
-          (homogeneousCochainsResNatTrans k ψ).app (res (φ : H →* G) X)) ≫
-        (homogeneousCochainsFunctor k K).map ((resFunctor (ψ : K →* H)).map f) ≫
-          (homogeneousCochainsFunctor k K).map g := by
-      rw [cochainsResMap, homogeneousCochainsResNatTrans_comp_app, ←map_comp]
-      rfl
-    _ = _ := by
-      rw [Category.assoc, ← Category.assoc _ ((homogeneousCochainsFunctor k K).map _),
-        ← Functor.comp_map, ← NatTrans.naturality]
-      exact (congrArg _ (Category.assoc _ _ _)).trans (Category.assoc _ _ _).symm
+  simp [cochainsResMap, homogeneousCochainsResNatTrans_comp_app]
 
 /-- The map `Hⁿ(G, X) ⟶ Hⁿ(H, Y)` on continuous cohomology induced by a continuous group
 homomorphism `φ : H →ₜ* G` and a morphism of topological `H`-representations
@@ -357,8 +323,7 @@ lemma resMap_eq (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
 map `(HₜFunct k H n).map f`. -/
 lemma resMap_eq_comp (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     resMap φ f n = (resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f := by
-  rw [resMap_eq, resNatTrans_app]
-  exact homologyMap_comp _ _ _
+  simp [resMap_eq, ← homologyMap_comp, cochainsResMap]
 
 @[simp]
 lemma resMap_id (X : TopRep k G) (n : ℕ) : resMap (.id G) (𝟙 X) n = 𝟙 _ := by
