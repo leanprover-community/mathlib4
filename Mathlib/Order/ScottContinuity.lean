@@ -34,8 +34,8 @@ sets in this file, and ω-Scott continuity on chains later in
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* [Abramsky and Jung, _Domain Theory_][abramsky_gabbay_maibaum_1994]
+* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
 -/
 
 @[expose] public section

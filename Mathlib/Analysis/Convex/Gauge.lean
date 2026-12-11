@@ -32,7 +32,7 @@ For a real vector space,
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* [H. H. Schaefer, _Topological Vector Spaces_][schaefer1966]
 
 ## Tags
 

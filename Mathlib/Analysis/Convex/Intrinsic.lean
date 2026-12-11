@@ -37,8 +37,8 @@ The main results are:
 
 ## References
 
-* Chapter 8 of [Barry Simon, *Convexity*][simon2011]
-* Chapter 1 of [Rolf Schneider, *Convex Bodies: The Brunn-Minkowski theory*][schneider2014].
+* Chapter 8 of [Barry Simon, _Convexity_][simon2011]
+* Chapter 1 of [Rolf Schneider, _Convex Bodies: The Brunn-Minkowski theory_][schneider2014].
 
 ## TODO
 

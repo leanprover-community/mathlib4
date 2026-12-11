@@ -14,7 +14,7 @@ In this file we define residually finite groups and prove some basic properties.
 
 ## Main definitions
 
-- `Group.ResiduallyFinite G`: A group `G` is residually finite if the intersection of all
+* `Group.ResiduallyFinite G`: A group `G` is residually finite if the intersection of all
   finite index normal subgroups is trivial.
 -/
 

@@ -46,7 +46,7 @@ partial orders. TODO: extend to morphisms.
 
 ## References
 
-* [G. Birkhoff, *Rings of sets*][birkhoff1937]
+* [G. Birkhoff, _Rings of sets_][birkhoff1937]
 
 ## Tags
 

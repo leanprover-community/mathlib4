@@ -19,6 +19,7 @@ These are defined in terms of the auxiliary sequences for normalised elliptic di
 
 Let `W` be a Weierstrass curve over a commutative ring `R`. The sequence of `n`-division polynomials
 `ψₙ ∈ R[X, Y]` of `W` is the normalised EDS with initial values
+
 * `ψ₀ := 0`,
 * `ψ₁ := 1`,
 * `ψ₂ := 2Y + a₁X + a₃`,
@@ -88,7 +89,7 @@ TODO: implementation notes for the definition of `ωₙ`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 
