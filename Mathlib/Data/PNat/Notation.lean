@@ -26,17 +26,17 @@ def PNat := { n : ℕ // 0 < n } deriving DecidableEq, LE, LT
 notation "ℕ+" => PNat
 
 /-- Helper constructor for `PNat`. -/
-abbrev PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
+def PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
 
 example (n : ℕ+) : n = PNat.mk n.val n.property := by
-  with_implicit rfl
+  rfl
 
 /-- The underlying natural number -/
-@[coe]
-abbrev PNat.val : ℕ+ → ℕ := Subtype.val
+@[coe, implicit_reducible]
+def PNat.val : ℕ+ → ℕ := Subtype.val
 
 example (n : ℕ+) : n = PNat.mk (PNat.val n) n.property := by
-  with_implicit rfl
+  rfl
 
 instance coePNatNat : Coe ℕ+ ℕ :=
   ⟨PNat.val⟩
