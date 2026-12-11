@@ -715,6 +715,28 @@ theorem aeval_prod {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) 
     aeval f (∏ i ∈ s, φ i) = ∏ i ∈ s, aeval f (φ i) :=
   map_prod (MvPolynomial.aeval f) _ _
 
+variable (p) in
+theorem dvd_aeval_sub_of_forall_dvd_sub {S : Type*} [CommRing S] [Algebra R S] {f g : σ → S} {a : S}
+    (ha : ∀ i : σ, a ∣ f i - g i) : a ∣ p.aeval f - p.aeval g := by
+  induction p using MvPolynomial.induction_on with
+  | C => simp
+  | add p q ihp ihq =>
+    rw [map_add, map_add, add_sub_add_comm]
+    exact dvd_add ihp ihq
+  | mul_X p i ih =>
+    rw [map_mul, map_mul, aeval_X, aeval_X]
+    obtain ⟨b, hb⟩ := ih
+    obtain ⟨c, hc⟩ := ha i
+    refine ⟨p.aeval f * c + g i * b, ?_⟩
+    rw [mul_add, mul_left_comm, ← hc, ← mul_assoc, mul_right_comm, ← hb, mul_sub, sub_mul,
+      sub_add_sub_cancel]
+
+theorem dvd_eval_sub_of_forall_dvd_sub {R : Type*} [CommRing R] (p : MvPolynomial σ R)
+    {f g : σ → R} {a : R} (ha : ∀ i : σ, a ∣ f i - g i) :
+    a ∣ p.eval f - p.eval g := by
+  rw [← aeval_eq_eval, ← aeval_eq_eval]
+  exact dvd_aeval_sub_of_forall_dvd_sub p ha
+
 variable (R)
 
 theorem _root_.Algebra.adjoin_range_eq_range_aeval :
