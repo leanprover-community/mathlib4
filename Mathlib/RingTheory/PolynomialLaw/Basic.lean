@@ -41,7 +41,6 @@ or establish appropriate generalizations.
 ## Main definitions/lemmas
 
 * Instance : `Module R (M →ₚₗ[R] N)` shows that polynomial laws form an `R`-module.
-
 * `PolynomialLaw.ground f` is the map `M → N` corresponding to `PolynomialLaw.toFun' f R` under
   the isomorphisms `R ⊗[R] M ≃ₗ[R] M`, and similarly for `N`.
 
@@ -71,10 +70,12 @@ open scoped TensorProduct
 
 open LinearMap TensorProduct AlgHom RingCon
 
-/-- A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
+/--
+A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
 `S ⊗[R] M → S ⊗[R] N`, for all `R`-algebras `S`.
 
-For universe reasons, `S` has to be restricted to the same universe as `R`. -/
+For universe reasons, `S` has to be restricted to the same universe as `R`.
+-/
 @[ext]
 structure PolynomialLaw (R : Type u) [CommSemiring R]
     (M : Type*) [AddCommMonoid M] [Module R M] (N : Type*) [AddCommMonoid N] [Module R N] where

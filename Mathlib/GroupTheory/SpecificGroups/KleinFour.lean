@@ -80,9 +80,9 @@ theorem isMulCommutative {G : Type*} [Group G] [IsKleinFour G] :
   is_comm.comm := mul_comm_of_exponent_two exponent_two
 
 /-- This instance is scoped, because it always applies (which makes linting and typeclass inference
-potentially *a lot* slower). -/
+potentially _a lot_ slower). -/
 @[to_additive /-- This instance is scoped, because it always applies (which makes linting and
-typeclass inference potentially *a lot* slower). -/]
+typeclass inference potentially _a lot_ slower). -/]
 scoped instance instFinite {G : Type*} [Group G] [IsKleinFour G] : Finite G :=
   Nat.finite_of_card_ne_zero <| by simp [IsKleinFour.card_four]
 

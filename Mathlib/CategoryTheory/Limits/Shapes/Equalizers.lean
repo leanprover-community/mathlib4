@@ -42,7 +42,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1]
 -/
 
 @[expose] public section
@@ -861,6 +861,7 @@ variable {f g : X ⟶ Y} {Z : C} (h : Z ⟶ X)
 /--
 Given a fork `s` on morphisms `f, g : X ⟶ Y` and a pullback cone `c` on `s.ι : s.pt ⟶ X` and a
 morphism `h : Z ⟶ X`, the projection `c.snd : c.pt ⟶ Z` induces a fork on `h ≫ f` and `h ≫ g`.
+
 ```
 c.pt → Z
 |      |

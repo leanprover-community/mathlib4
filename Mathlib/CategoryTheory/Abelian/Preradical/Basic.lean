@@ -24,8 +24,8 @@ with codomain `𝟭 C`, i.e. an element of `MonoOver (𝟭 C)`.
 
 ## References
 
-* [Bo Stenström, *Rings and Modules of Quotients*][stenstrom1971]
-* [Bo Stenström, *Rings of Quotients*][stenstrom1975]
+* [Bo Stenström, _Rings and Modules of Quotients_][stenstrom1971]
+* [Bo Stenström, _Rings of Quotients_][stenstrom1975]
 
 ## Tags
 

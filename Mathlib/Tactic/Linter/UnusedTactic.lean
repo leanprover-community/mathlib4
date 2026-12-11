@@ -15,7 +15,7 @@ public import Batteries.Tactic.Unreachable
 /-!
 # The unused tactic linter
 
-The unused linter makes sure that every tactic call actually changes *something*.
+The unused linter makes sure that every tactic call actually changes _something_.
 
 The inner workings of the linter are as follows.
 
@@ -23,6 +23,7 @@ The linter inspects the goals before and after each tactic execution.
 If they are not identical, the linter is happy.
 If they are identical, then the linter checks if the tactic is whitelisted.
 Possible reason for whitelisting are
+
 * tactics that emit messages, such as `extract_goal` or `says`;
 * tactics that are in place to assert something, such as `guard`;
 * tactics that allow to work on a specific goal, such as `on_goal`;
@@ -57,7 +58,7 @@ open Lean Elab Std Linter
 namespace Mathlib.Linter
 
 /--
-The unused tactic linter makes sure that every tactic call actually changes *something*.
+The unused tactic linter makes sure that every tactic call actually changes _something_.
 It has special support for tactics `<;>`, `try`, `all_goals` and `any_goals`.
 -/
 public register_option linter.unusedTactic : Bool := {
@@ -251,8 +252,9 @@ def getNames (mctx : MetavarContext) : List Name :=
 
 /--
 For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
-- If the tactic is used, erase it from the set of tactics.
-- If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
+
+* If the tactic is used, erase it from the set of tactics.
+* If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
 -/
 def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
     (trees : PersistentArray InfoTree)
