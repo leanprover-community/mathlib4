@@ -297,6 +297,159 @@ theorem condProb_ne_top (P : Measure[mΩ₀] Ω) (s : Set Ω) :
     ∀ᵐ ω ∂P, P⸨s | mΩ⸩ ω ≠ ∞ :=
   (condProb_lt_top mΩ P s).ne_of_lt
 
+section Union
+
+variable {ι : Type*}
+
+theorem condProb_iUnion_le [Countable ι] (P : Measure[mΩ₀] Ω) (u : ι → Set Ω) :
+    P⸨⋃ i, u i | mΩ⸩ ≤ᵐ[P] ∑' i, P⸨u i | mΩ⸩ := by
+  rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
+  · simp [h, Filter.EventuallyLE.rfl]
+  apply condProb_le_of_forall_setLIntegral_le (by fun_prop)
+  intro t ht
+  simp only [ENNReal.tsum_apply]
+  rw [inter_iUnion, lintegral_tsum (by fun_prop)]
+  simp [setLIntegral_condProb hm _ _ ht, measure_iUnion_le _]
+
+theorem condProb_iUnion₀ [Countable ι] {u : ι → Set Ω} (hd : Pairwise (AEDisjoint P on u))
+    (hu : ∀ i, NullMeasurableSet (u i) P) :
+    P⸨⋃ i, u i | mΩ⸩ =ᵐ[P] ∑' i, P⸨u i | mΩ⸩ := by
+  rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
+  · simp [h]
+  refine (ae_eq_condProb hm (by fun_prop) ?_).symm
+  intro t ht
+  simp only [ENNReal.tsum_apply]
+  rw [lintegral_tsum (by fun_prop)]
+  simp [setLIntegral_condProb hm _ _ ht, ← Measure.restrict_apply (hm _ ht),
+    Measure.restrict_iUnion_apply_ae hd hu (hm _ ht)]
+
+theorem condProb_iUnion [Countable ι] (P : Measure[mΩ₀] Ω) {u : ι → Set Ω}
+    (hd : Pairwise (Disjoint on u)) (hu : ∀ i, MeasurableSet[mΩ₀] (u i)) :
+    P⸨⋃ i, u i | mΩ⸩ =ᵐ[P] ∑' i, P⸨u i | mΩ⸩ :=
+  condProb_iUnion₀ mΩ hd.aedisjoint fun i ↦ (hu i).nullMeasurableSet
+
+theorem condProb_iUnion_fintype_le [Fintype ι] (P : Measure[mΩ₀] Ω) (u : ι → Set Ω) :
+    P⸨⋃ i, u i | mΩ⸩ ≤ᵐ[P] ∑ i, P⸨u i | mΩ⸩ := by
+  simpa using condProb_iUnion_le mΩ P u
+
+theorem condProb_iUnion_fintype₀ [Fintype ι] {u : ι → Set Ω} (hd : Pairwise (AEDisjoint P on u))
+    (hu : ∀ i, NullMeasurableSet (u i) P) :
+    P⸨⋃ i, u i | mΩ⸩ =ᵐ[P] ∑ i, P⸨u i | mΩ⸩ := by
+  simpa using condProb_iUnion₀ mΩ hd hu
+
+theorem condProb_iUnion_fintype [Fintype ι] (P : Measure[mΩ₀] Ω) {u : ι → Set Ω}
+    (hd : Pairwise (Disjoint on u)) (hu : ∀ i, MeasurableSet[mΩ₀] (u i)) :
+    P⸨⋃ i, u i | mΩ⸩ =ᵐ[P] ∑ i, P⸨u i | mΩ⸩ := by
+  simpa using condProb_iUnion mΩ P hd hu
+
+variable {a : Set ι} {u : ι → Set Ω}
+
+theorem condProb_biUnion_le (P : Measure[mΩ₀] Ω) (ha : a.Countable) (u : ι → Set Ω) :
+    P⸨⋃ i ∈ a, u i | mΩ⸩ ≤ᵐ[P] ∑' i : a, P⸨u i | mΩ⸩ := by
+  have := ha.to_subtype
+  rw [biUnion_eq_iUnion]
+  exact condProb_iUnion_le mΩ P _
+
+theorem condProb_biUnion₀ (ha : a.Countable) (hd : a.Pairwise (AEDisjoint P on u))
+    (hu : ∀ i ∈ a, NullMeasurableSet (u i) P) :
+    P⸨⋃ i ∈ a, u i | mΩ⸩ =ᵐ[P] ∑' i : a, P⸨u i | mΩ⸩ := by
+  have := ha.to_subtype
+  rw [biUnion_eq_iUnion]
+  exact condProb_iUnion₀ mΩ (hd.subtype _ _) fun i ↦ hu i i.property
+
+theorem condProb_biUnion (P : Measure[mΩ₀] Ω) (ha : a.Countable) (hd : a.PairwiseDisjoint u)
+    (hu : ∀ i ∈ a, MeasurableSet[mΩ₀] (u i)) :
+    P⸨⋃ i ∈ a, u i | mΩ⸩ =ᵐ[P] ∑' i : a, P⸨u i | mΩ⸩ :=
+  condProb_biUnion₀ mΩ ha hd.aedisjoint fun i hi ↦ (hu i hi).nullMeasurableSet
+
+theorem condProb_biUnion_finset_le (P : Measure[mΩ₀] Ω)
+    (s : Finset ι) (u : ι → Set Ω) :
+    P⸨⋃ i ∈ s, u i | mΩ⸩ ≤ᵐ[P] ∑ i ∈ s, P⸨u i | mΩ⸩ := by
+  simpa [← s.sum_coe_sort] using condProb_biUnion_le mΩ P s.countable_toSet u
+
+variable {s : Finset ι}
+
+theorem condProb_biUnion_finset₀ (hd : Set.Pairwise s (AEDisjoint P on u))
+    (hu : ∀ i ∈ s, NullMeasurableSet (u i) P) :
+    P⸨⋃ i ∈ s, u i | mΩ⸩ =ᵐ[P] ∑ i ∈ s, P⸨u i | mΩ⸩ := by
+  rw [← s.set_biUnion_coe, ← s.tsum_subtype']
+  exact condProb_biUnion₀ mΩ s.countable_toSet hd fun i hi ↦ hu i (Finset.mem_coe.mp hi)
+
+theorem condProb_biUnion_finset (P : Measure[mΩ₀] Ω) (hd : Set.PairwiseDisjoint s u)
+    (hu : ∀ i ∈ s, MeasurableSet[mΩ₀] (u i)) :
+    P⸨⋃ i ∈ s, u i | mΩ⸩ =ᵐ[P] ∑ i ∈ s, P⸨u i | mΩ⸩ :=
+  condProb_biUnion_finset₀ mΩ hd.aedisjoint fun i hi ↦ (hu i hi).nullMeasurableSet
+
+end Union
+
+theorem condProb_inter_add_sdiff₀ (s : Set Ω) (ht : NullMeasurableSet t P) :
+    P⸨s ∩ t | mΩ⸩ + P⸨s \ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ := by
+  rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
+  · simp [h]
+  refine ae_eq_condProb hm (by fun_prop) fun u hu ↦ ?_
+  simp [lintegral_add_left (measurable_condProb' mΩ P _), setLIntegral_condProb hm P _ hu,
+    ← inter_assoc, ← inter_sdiff_assoc, measure_inter_add_sdiff₀ _ ht]
+
+theorem condProb_inter_add_sdiff (P : Measure[mΩ₀] Ω) (s : Set Ω) (ht : MeasurableSet[mΩ₀] t) :
+    P⸨s ∩ t | mΩ⸩ + P⸨s \ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ :=
+  condProb_inter_add_sdiff₀ mΩ s ht.nullMeasurableSet
+
+theorem condProb_union_add_inter₀ (s : Set Ω) (ht : NullMeasurableSet t P) :
+    P⸨s ∪ t | mΩ⸩ + P⸨s ∩ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ := by
+  grw [← condProb_inter_add_sdiff₀ mΩ (s ∪ t) ht, ← condProb_inter_add_sdiff₀ mΩ s ht]
+  simp [add_comm, add_left_comm]
+
+theorem condProb_union_add_inter₀' (hs : NullMeasurableSet s P) (t : Set Ω) :
+    P⸨s ∪ t | mΩ⸩ + P⸨s ∩ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ := by
+  grw [union_comm, inter_comm, condProb_union_add_inter₀ mΩ t hs, add_comm]
+
+theorem condProb_union_add_inter (P : Measure[mΩ₀] Ω) (s : Set Ω) (ht : MeasurableSet[mΩ₀] t) :
+    P⸨s ∪ t | mΩ⸩ + P⸨s ∩ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ :=
+  condProb_union_add_inter₀ mΩ s ht.nullMeasurableSet
+
+theorem condProb_union_add_inter' (P : Measure[mΩ₀] Ω) (hs : MeasurableSet[mΩ₀] s) (t : Set Ω) :
+    P⸨s ∪ t | mΩ⸩ + P⸨s ∩ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ :=
+  condProb_union_add_inter₀' mΩ hs.nullMeasurableSet t
+
+theorem condProb_union_le (P : Measure[mΩ₀] Ω) (s t : Set Ω) :
+    P⸨s ∪ t | mΩ⸩ ≤ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ := by
+  simpa [union_eq_iUnion] using condProb_iUnion_fintype_le mΩ P (cond · s t)
+
+theorem condProb_union₀ (ht : NullMeasurableSet t P) (hd : AEDisjoint P s t) :
+    P⸨s ∪ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ := by
+  grw [← condProb_union_add_inter₀ mΩ s ht, ae_eq_empty.mpr hd.eq, condProb_empty, add_zero]
+
+theorem condProb_union₀' (hs : NullMeasurableSet s P) (hd : AEDisjoint P s t) :
+    P⸨s ∪ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ := by
+  grw [union_comm, condProb_union₀ mΩ hs hd.symm, add_comm]
+
+theorem condProb_union (P : Measure[mΩ₀] Ω) (hd : Disjoint s t) (ht : MeasurableSet[mΩ₀] t) :
+    P⸨s ∪ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ :=
+  condProb_union₀ mΩ ht.nullMeasurableSet hd.aedisjoint
+
+theorem condProb_union' (P : Measure[mΩ₀] Ω) (hd : Disjoint s t) (hs : MeasurableSet[mΩ₀] s) :
+    P⸨s ∪ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ + P⸨t | mΩ⸩ :=
+  condProb_union₀' mΩ hs.nullMeasurableSet hd.aedisjoint
+
 end
+
+theorem condProb_add_condProb_compl₀ [SigmaFinite (P.trim hm)] (hs : NullMeasurableSet s P) :
+    P⸨s | mΩ⸩ + P⸨sᶜ | mΩ⸩ =ᵐ[P] 1 := by
+  simpa [condProb_univ hm, sdiff_eq] using condProb_inter_add_sdiff₀ mΩ univ hs
+
+theorem condProb_add_condProb_compl (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)]
+    (hs : MeasurableSet[mΩ₀] s) :
+    P⸨s | mΩ⸩ + P⸨sᶜ | mΩ⸩ =ᵐ[P] 1 :=
+  condProb_add_condProb_compl₀ hm hs.nullMeasurableSet
+
+theorem condProb_compl₀ [SigmaFinite (P.trim hm)] (hs : NullMeasurableSet s P) :
+    P⸨sᶜ | mΩ⸩ =ᵐ[P] 1 - P⸨s | mΩ⸩ := by
+  filter_upwards [condProb_add_condProb_compl₀ hm hs] with ω h
+  exact ENNReal.eq_sub_of_add_eq' ENNReal.one_ne_top (by rwa [add_comm])
+
+theorem condProb_compl (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)]
+    (hs : MeasurableSet[mΩ₀] s) :
+    P⸨sᶜ | mΩ⸩ =ᵐ[P] 1 - P⸨s | mΩ⸩ :=
+  condProb_compl₀ hm hs.nullMeasurableSet
 
 end MeasureTheory
