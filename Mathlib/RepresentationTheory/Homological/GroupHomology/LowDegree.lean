@@ -222,6 +222,7 @@ square commutes:
     v                   v
   (G →₀ A) ----d₁₀----> A
 ```
+
 where the vertical arrows are `chainsIso₁` and `chainsIso₀` respectively.
 -/
 theorem comp_d₁₀_eq :
@@ -247,6 +248,7 @@ square commutes:
     v                    v
   (G² →₀ A) --d₂₁--> (G →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₂` and `chainsIso₁` respectively.
 -/
 theorem comp_d₂₁_eq :
@@ -272,6 +274,7 @@ square commutes:
     v                    v
   (G³ →₀ A) --d₃₂--> (G² →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₃` and `chainsIso₂` respectively.
 -/
 theorem comp_d₃₂_eq :
@@ -420,7 +423,6 @@ variable (A) in
 abbrev boundariesToCycles₁ : boundaries₁ A →ₗ[k] cycles₁ A :=
   Submodule.inclusion (boundaries₁_le_cycles₁ A)
 
-@[simp]
 lemma boundariesToCycles₁_apply (x : boundaries₁ A) :
     (boundariesToCycles₁ A x).val = x.val := rfl
 
@@ -457,7 +459,6 @@ variable (A) in
 abbrev boundariesToCycles₂ : boundaries₂ A →ₗ[k] cycles₂ A :=
   Submodule.inclusion (boundaries₂_le_cycles₂ A)
 
-@[simp]
 lemma boundariesToCycles₂_apply (x : boundaries₂ A) :
     (boundariesToCycles₂ A x).val = x.val := rfl
 

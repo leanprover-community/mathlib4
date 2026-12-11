@@ -27,19 +27,16 @@ and shows how that polynomial interacts with `MvPolynomial.bind₁`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* [Hazewinkel, _Witt Vectors_][Haze09]
+* [Commelin and Lewis, _Formalizing the Ring of Witt Vectors_][CL21]
 -/
 
 @[expose] public section
-
 
 variable {p : ℕ} (n : ℕ) {R : Type*} [CommRing R]
 
 -- type as `\bbW`
 local notation "𝕎" => WittVector p
-
 
 namespace WittVector
 

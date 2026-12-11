@@ -49,7 +49,6 @@ relevant instances on C⋆-algebra can be found in the `Instances` file.
 
 @[expose] public section
 
-
 open scoped Pointwise ENNReal NNReal ComplexOrder CStarAlgebra
 
 open WeakDual WeakDual.CharacterSpace
@@ -105,7 +104,6 @@ noncomputable def characterSpaceHomeo :
 end StarAlgebra.elemental
 
 open StarAlgebra elemental
-
 
 /-- **Continuous functional calculus.** Given a normal element `a : A` of a unital C⋆-algebra,
 the continuous functional calculus is a `StarAlgEquiv` from the complex-valued continuous
@@ -170,7 +168,7 @@ instance IsStarNormal.instIsometricContinuousFunctionalCalculus :
 
 instance IsSelfAdjoint.instIsometricContinuousFunctionalCalculus :
     IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
-  SpectrumRestricts.isometric_cfc Complex.reCLM Complex.isometry_ofReal (.zero _)
+  SpectrumRestricts.isometric_cfc Complex.reCLM.toContinuousMap Complex.isometry_ofReal (.zero _)
     fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts
 
 end Unital
@@ -207,8 +205,8 @@ instance IsStarNormal.instNonUnitalIsometricContinuousFunctionalCalculus :
 
 instance IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus :
     NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
-  QuasispectrumRestricts.isometric_cfc Complex.reCLM Complex.isometry_ofReal (.zero _)
-    fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts
+  QuasispectrumRestricts.isometric_cfc Complex.reCLM.toContinuousMap Complex.isometry_ofReal
+    (.zero _) fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts
 
 end NonUnital
 
@@ -331,7 +329,6 @@ section NonnegSpectrumClass
 
 variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-
 open ComplexOrder in
 instance CStarAlgebra.instNonnegSpectrumClassComplexUnital : NonnegSpectrumClass ℂ A where
   quasispectrum_nonneg_of_nonneg a ha x := by
@@ -349,11 +346,13 @@ variable [NonUnitalCStarAlgebra A]
 open scoped CStarAlgebra
 
 variable (A) in
-/-- The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
+/--
+The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
 selfadjoint and has nonnegative spectrum.
 
 This is not declared as an instance because one may already have a partial order with better
-definitional properties. However, it can be useful to invoke this as an instance in proofs. -/
+definitional properties. However, it can be useful to invoke this as an instance in proofs.
+-/
 @[reducible]
 def CStarAlgebra.spectralOrder : PartialOrder A where
   le x y := IsSelfAdjoint (y - x) ∧ QuasispectrumRestricts (y - x) ContinuousMap.realToNNReal
@@ -409,7 +408,6 @@ end SpectralOrder
 section NonnegSpectrumClass
 
 variable [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
-
 
 end NonnegSpectrumClass
 

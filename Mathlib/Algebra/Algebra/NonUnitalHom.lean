@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Algebra.Hom
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -160,7 +161,6 @@ instance : FunLike (A →ₛₙₐ[φ] B) A B where
   coe f := f.toFun
   coe_injective := by rintro ⟨⟨⟨f, _⟩, _⟩, _⟩ ⟨⟨⟨g, _⟩, _⟩, _⟩ h; congr
 
-@[simp]
 theorem toFun_eq_coe (f : A →ₛₙₐ[φ] B) : f.toFun = ⇑f :=
   rfl
 
@@ -215,7 +215,6 @@ theorem toMulHom_eq_coe (f : A →ₛₙₐ[φ] B) : f.toMulHom = ↑f :=
 theorem coe_to_distribMulActionHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₑ+[φ] B) = f :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_to_mulHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₙ* B) = f :=
   rfl
 
@@ -347,7 +346,6 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
 /-! ### Operations on the product type
 
 Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
-
 
 section Prod
 

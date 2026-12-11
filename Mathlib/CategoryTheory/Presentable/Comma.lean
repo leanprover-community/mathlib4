@@ -43,7 +43,7 @@ identify to `f.right`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 universe w
@@ -271,7 +271,6 @@ private lemma J.exists_hom'
         ← dsimp% j'.hom.w, ← Functor.map_comp_assoc, dsimp% CostructuredArrow.w g₁,
         dsimp% j.hom.w, dsimp% CostructuredArrow.w g₂])
   exact ⟨j₂, a, by cat_disch⟩
-
 
 private lemma J.exists_hom {j j' : J κ f} (g₁ : j.fst ⟶ j'.fst) (g₂ : j.snd ⟶ j'.snd) :
     ∃ (j'' : J κ f) (a : j ⟶ j'') (b : j' ⟶ j''),

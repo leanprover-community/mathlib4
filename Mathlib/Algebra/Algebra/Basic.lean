@@ -313,6 +313,13 @@ lemma algebraMap_comp_intCast (R A : Type*) [CommRing R] [Ring A] [Algebra R A] 
     algebraMap R A ∘ Int.cast = Int.cast := by
   ext; simp
 
+/-- If all prime numbers are not units in `R`, then the only natural number that is a unit in `R`
+is `1`. -/
+@[simp]
+theorem isUnit_natCast_iff_eq_one [IsLocalHom (algebraMap ℤ R)] {n : ℕ} :
+    IsUnit (n : R) ↔ n = 1 := by
+  rw [← map_natCast (algebraMap ℤ R), isUnit_map_iff, Int.ofNat_isUnit, Nat.isUnit_iff]
+
 end Int
 
 section FaithfulSMul
@@ -539,12 +546,14 @@ theorem surjective_algebraMap_of_linearMap (hb : Surjective b) :
     ← smul_eq_mul, map_smul, hz, one_mul, ← map_smul, smul_eq_mul, mul_one, smul_smul,
     ← Algebra.algebraMap_eq_smul_one] at hy
 
-/-- If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
+/--
+If `E` is an `F`-algebra, and there exists a bijective `F`-linear map from `F` to `E`,
 then the algebra map from `F` to `E` is also bijective.
 
 NOTE: The same result can also be obtained if there are two `F`-linear maps from `F` to `E`,
 one is injective, the other one is surjective. In this case, use
-`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately. -/
+`injective_algebraMap_of_linearMap` and `surjective_algebraMap_of_linearMap` separately.
+-/
 theorem bijective_algebraMap_of_linearMap (hb : Bijective b) :
     Bijective (algebraMap F E) :=
   ⟨injective_algebraMap_of_linearMap b hb.1, surjective_algebraMap_of_linearMap b hb.2⟩

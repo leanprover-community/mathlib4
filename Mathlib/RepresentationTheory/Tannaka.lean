@@ -222,10 +222,12 @@ lemma equivHom_surjective [IsDomain k] : Function.Surjective (equivHom k G) := b
   exact ⟨s, toRightFDRepComp_injective (InducedCategory.hom_ext (hom_ext h.symm))⟩
 
 variable (k G) in
-/-- Tannaka duality for finite groups:
+/--
+Tannaka duality for finite groups:
 
 A finite group `G` is isomorphic to `Aut (forget k G)`, where `k` is any integral domain,
-and `forget k G` is the monoidal forgetful functor `FDRep k G ⥤ FGModuleCat k G`. -/
+and `forget k G` is the monoidal forgetful functor `FDRep k G ⥤ FGModuleCat k G`.
+-/
 def equiv [IsDomain k] : G ≃* Aut (forget k G) :=
   MulEquiv.ofBijective (equivHom k G) ⟨equivHom_injective, equivHom_surjective⟩
 
