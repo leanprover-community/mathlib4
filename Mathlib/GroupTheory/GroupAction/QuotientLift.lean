@@ -80,8 +80,7 @@ theorem fixedPointsSubgroupEquiv_apply_mem_orbit (q : G ⧸ H) :
 @[to_additive (attr := simp)]
 theorem range_fixedPointsSubgroupEquiv :
     Set.range (fixedPointsSubgroupEquiv H x) = orbit G (x : X) :=
-  Set.ext fun _ ↦ ⟨by rintro ⟨_, rfl⟩; exact fixedPointsSubgroupEquiv_apply_mem_orbit ..,
-    by rintro ⟨g, rfl⟩; exact ⟨g, rfl⟩⟩
+  simp [← QuotientGroup.mk_surjective.range_comp, Function.comp_def, orbit]
 
 /-- `fixedPointsSubgroupEquiv` is natural with respect to `G`-equivariant maps. -/
 @[to_additive /-- `fixedPointsSubgroupEquiv` is natural with respect to `G`-equivariant maps. -/]
