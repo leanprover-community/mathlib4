@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Notation
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Positive & negative parts
 
@@ -26,11 +29,11 @@ element in a lattice ordered group.
 
 ## References
 
-* [Birkhoff, Lattice-ordered Groups][birkhoff1942]
-* [Bourbaki, Algebra II][bourbaki1981]
-* [Fuchs, Partially Ordered Algebraic Systems][fuchs1963]
-* [Zaanen, Lectures on "Riesz Spaces"][zaanen1966]
-* [Banasiak, Banach Lattices in Applications][banasiak]
+* {cite "birkhoff1942"}[Birkhoff, Lattice-ordered Groups]
+* {cite "bourbaki1981"}[Bourbaki, Algebra II]
+* {cite "fuchs1963"}[Fuchs, Partially Ordered Algebraic Systems]
+* {cite "zaanen1966"}[Zaanen, Lectures on "Riesz Spaces"]
+* {cite "banasiak"}[Banasiak, Banach Lattices in Applications]
 
 ## Tags
 

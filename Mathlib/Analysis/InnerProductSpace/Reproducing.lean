@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reproducing Kernel Hilbert Spaces
 
@@ -52,8 +55,8 @@ positive semidefinite matrices.
 
 ## References
 
-* [Paulsen, Vern I. and Raghupathi, Mrinal,
-  _An introduction to the theory of reproducing kernel Hilbert spaces_][MR3526117]
+* {cite "MR3526117"}[Paulsen, Vern I. and Raghupathi, Mrinal,
+  _An introduction to the theory of reproducing kernel Hilbert spaces_]
 -/
 
 public noncomputable section

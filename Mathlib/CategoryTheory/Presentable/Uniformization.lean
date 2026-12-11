@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The uniformization theorem
 
@@ -19,7 +22,8 @@ which preserves `κ`-presentable objects.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_]
 -/
 
 @[expose] public section

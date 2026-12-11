@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic theory of bornology
 
@@ -17,7 +20,8 @@ use of the extensive library for filters, but we also provide the relevant conne
 bounded sets.
 
 The specification of a bornology in terms of the cobounded filter is equivalent to the standard
-one (e.g., see [Bourbaki, _Topological Vector Spaces_][bourbaki1987], **covering bornology**, now
+one (e.g., see {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_], **covering bornology**,
+now
 often called simply **bornology**) in terms of bounded sets (see `Bornology.ofBounded`,
 `IsBounded.union`, `IsBounded.subset`), except that we do not allow the empty bornology (that is,
 we require that _some_ set must be bounded; equivalently, `∅` is bounded). In the literature the

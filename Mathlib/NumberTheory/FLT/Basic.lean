@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Algebra.Order.Ring.Abs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Statement of Fermat's Last Theorem
 
@@ -36,8 +39,9 @@ specific exponent, along with the usual statement over the naturals.
 
 Fermat's Last Theorem was an open problem in number theory for hundreds of years, until it was
 finally solved by Andrew Wiles, assisted by Richard Taylor, in 1994 (see
-[A. Wiles, _Modular elliptic curves and Fermat's last theorem_][Wiles-FLT] and
-[R. Taylor and A. Wiles, _Ring-theoretic properties of certain Hecke algebras_][Taylor-Wiles-FLT]).
+{cite "Wiles-FLT"}[A. Wiles, _Modular elliptic curves and Fermat's last theorem_] and
+{cite "Taylor-Wiles-FLT"}[R. Taylor and A. Wiles, _Ring-theoretic properties of certain Hecke
+algebras_]).
 An ongoing Lean formalisation of the proof, using mathlib as a dependency, is taking place at
 https://github.com/ImperialCollegeLondon/FLT .
 -/

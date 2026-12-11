@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Fib.Basic
 
 import Mathlib.Tactic.Monotonicity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximations for Continued Fraction Computations (`GenContFract.of`)
 
@@ -43,7 +46,8 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-- [_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph_][hardy2008introduction]
+- {cite "hardy2008introduction"}[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
+  Joseph_]
 -/
 
 @[expose] public section

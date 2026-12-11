@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralObject.Page
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Differentials of a spectral object
 
@@ -18,7 +21,8 @@ file `Mathlib/Algebra/Homology/SpectralObject/Homology.lean`.
 
 ## References
 
-* [Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_, II.4][verdier1996]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_,
+  II.4]
 -/
 
 @[expose] public section

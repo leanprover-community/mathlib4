@@ -12,6 +12,9 @@ public import Mathlib.ModelTheory.Definability
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presburger definability and semilinear sets
 
@@ -30,10 +33,11 @@ definable.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_][ginsburg1964]
-* [Seymour Ginsburg and Edwin H. Spanier, _Semigroups, Presburger Formulas, and
-  Languages_][ginsburg1966]
-* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
+* {cite "ginsburg1964"}[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_]
+* {cite "ginsburg1966"}[Seymour Ginsburg and Edwin H. Spanier, _Semigroups, Presburger Formulas, and
+  Languages_]
+* {cite "eilenberg1969"}[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
+  Monoids_]
 -/
 
 public section

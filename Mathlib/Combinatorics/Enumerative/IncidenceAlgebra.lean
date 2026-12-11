@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 
 import Mathlib.Algebra.Module.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Incidence algebras
 
@@ -63,12 +66,13 @@ Here are some additions to this file that could be made in the future:
 
 ## References
 
-* [Aigner, _Combinatorial Theory, Chapter IV_][aigner1997]
-* [Jacobson, _Basic Algebra I, 8.6_][jacobson1974]
-* [Doubilet, Rota, Stanley, _On the foundations of Combinatorial Theory
-  VI_][doubilet_rota_stanley_vi]
-* [Spiegel, O'Donnell, _Incidence Algebras_][spiegel_odonnell1997]
-* [Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_][kung_rota_yan2009]
+* {cite "aigner1997"}[Aigner, _Combinatorial Theory, Chapter IV_]
+* {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 8.6_]
+* {cite "doubilet_rota_stanley_vi"}[Doubilet, Rota, Stanley, _On the foundations of Combinatorial
+  Theory
+  VI_]
+* {cite "spiegel_odonnell1997"}[Spiegel, O'Donnell, _Incidence Algebras_]
+* {cite "kung_rota_yan2009"}[Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_]
 -/
 
 @[expose] public section

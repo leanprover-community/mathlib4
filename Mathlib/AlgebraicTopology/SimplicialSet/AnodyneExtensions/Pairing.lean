@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.IsUniquelyCodimOneFace
 public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pairings
 
@@ -39,7 +42,7 @@ a strong anodyne extension (TODO @joelriou), and the converse is also true
 
 ## References
 
-* [Sean Moss, _Another approach to the Kan-Quillen model structure_][moss-2020]
+* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section

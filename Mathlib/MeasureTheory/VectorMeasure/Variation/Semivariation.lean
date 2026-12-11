@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The semivariation of a vector measure
 
@@ -35,7 +38,7 @@ there exists `C < ∞` such that `‖μ s‖ ≤ C` for all `s`.
 
 ## References
 
-* [J. Diestel and J.J. Uhl, Vector Measures][DiestelUhl1977]
+* {cite "DiestelUhl1977"}[J. Diestel and J.J. Uhl, Vector Measures]
 -/
 
 public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Teichmuller
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Untilt Function
 
@@ -28,7 +31,7 @@ is not the untilt _functor_.
 
 ## References
 
-* [Berkeley Lectures on \( p \)-adic Geometry][MR4446467]
+* {cite "MR4446467"}[Berkeley Lectures on \( p \)-adic Geometry]
 
 ## Tags
 

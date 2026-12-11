@@ -14,6 +14,9 @@ import Mathlib.Analysis.Complex.Order
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete Grönwall inequality
 
@@ -28,8 +31,9 @@ inequalities `u (n+1) ≤ c n * u n + b n` and `u (n+1) ≤ (1 + c n) * u n + b 
 
 ## References
 
-* [T. H. Grönwall, _Note on the derivatives with respect to a parameter of the solutions of a
-  system of differential equations_][Gronwall_1919]
+* {cite "Gronwall_1919"}[T. H. Grönwall, _Note on the derivatives with respect to a parameter of the
+  solutions of a
+  system of differential equations_]
 
 ## See also
 
