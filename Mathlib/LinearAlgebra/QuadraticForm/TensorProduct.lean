@@ -135,15 +135,8 @@ set_option backward.defeqAttrib.useBackward true in
 /--
 If two quadratic maps from `A ⊗[R] M₂` agree on elements of the form `1 ⊗ m`, they are equal.
 
-<<<<<<< HEAD
 In other words, if a base change exists for a quadratic map, it is unique. Existence is
 `QuadraticMap.baseChange`, in `Mathlib.LinearAlgebra.QuadraticForm.BaseChange`. -/
-=======
-In other words, if a base change exists for a quadratic map, it is unique.
-
-Note that unlike `QuadraticForm.baseChange`, this does not need `Invertible (2 : R)`.
--/
->>>>>>> origin/master
 @[ext]
 theorem baseChange_ext ⦃Q₁ Q₂ : QuadraticMap A (A ⊗[R] M₂) N₁⦄
     (h : ∀ m, Q₁ (1 ⊗ₜ m) = Q₂ (1 ⊗ₜ m)) :
