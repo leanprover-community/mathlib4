@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.GroupTheory.Divisible
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Injective objects in the category of $R$-modules
 -/

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Invariance of measures along a kernel
 
@@ -16,11 +19,9 @@ kernel `μ.bind κ` is the same measure.
 ## Main definitions
 
 * `ProbabilityTheory.Kernel.Invariant`: invariance of a given measure with respect to a kernel.
-
 -/
 
 @[expose] public section
-
 
 open MeasureTheory
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gram-Schmidt Orthogonalization and Orthonormalization
 
@@ -17,23 +20,22 @@ and outputs a set of orthogonal vectors which have the same span.
 
 ## Main results
 
-- `gramSchmidt`: the Gram-Schmidt process
-- `gramSchmidt_orthogonal`: `gramSchmidt` produces an orthogonal system of vectors.
-- `span_gramSchmidt`: `gramSchmidt` preserves span of vectors.
-- `gramSchmidt_linearIndependent`: if the input vectors of `gramSchmidt` are linearly independent,
+* `gramSchmidt`: the Gram-Schmidt process
+* `gramSchmidt_orthogonal`: `gramSchmidt` produces an orthogonal system of vectors.
+* `span_gramSchmidt`: `gramSchmidt` preserves span of vectors.
+* `gramSchmidt_linearIndependent`: if the input vectors of `gramSchmidt` are linearly independent,
   then so are the output vectors.
-- `gramSchmidt_ne_zero`: if the input vectors of `gramSchmidt` are linearly independent,
+* `gramSchmidt_ne_zero`: if the input vectors of `gramSchmidt` are linearly independent,
   then the output vectors are non-zero.
-- `gramSchmidtBasis`: the basis produced by the Gram-Schmidt process when given a basis as input
-- `gramSchmidtNormed`:
+* `gramSchmidtBasis`: the basis produced by the Gram-Schmidt process when given a basis as input
+* `gramSchmidtNormed`:
   the normalized `gramSchmidt` process, i.e each vector in `gramSchmidtNormed` has unit length
-- `gramSchmidt_orthonormal`: `gramSchmidtNormed` produces an orthonormal system of vectors.
-- `gramSchmidtOrthonormalBasis`: orthonormal basis constructed by the Gram-Schmidt process from
+* `gramSchmidt_orthonormal`: `gramSchmidtNormed` produces an orthonormal system of vectors.
+* `gramSchmidtOrthonormalBasis`: orthonormal basis constructed by the Gram-Schmidt process from
   an indexed set of vectors of the right size
 -/
 
 @[expose] public section
-
 
 open Finset Submodule Module
 
@@ -51,7 +53,7 @@ and outputs a set of orthogonal vectors which have the same span. -/
 noncomputable def gramSchmidt (f : ι → E) (n : ι) : E :=
   f n - ∑ i : Iio n, (𝕜 ∙ gramSchmidt f i).starProjection (f n)
 termination_by n
-decreasing_by exact mem_Iio.1 i.2
+decreasing_by exact mem_Iio.1 i.property
 
 /-- This lemma uses `∑ i in` instead of `∑ i :`. -/
 theorem gramSchmidt_def (f : ι → E) (n : ι) :

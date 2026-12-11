@@ -7,8 +7,12 @@ module
 
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+
+import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Squarefree elements of monoids
@@ -19,21 +23,22 @@ except the squares of units.
 Results about squarefree natural numbers are proved in `Data.Nat.Squarefree`.
 
 ## Main Definitions
-- `Squarefree r` indicates that `r` is only divisible by `x * x` if `x` is a unit.
+
+* `Squarefree r` indicates that `r` is only divisible by `x * x` if `x` is a unit.
 
 ## Main Results
-- `multiplicity.squarefree_iff_emultiplicity_le_one`: `x` is `Squarefree` iff for every `y`, either
+
+* `multiplicity.squarefree_iff_emultiplicity_le_one`: `x` is `Squarefree` iff for every `y`, either
   `emultiplicity y x ≤ 1` or `IsUnit y`.
-- `UniqueFactorizationMonoid.squarefree_iff_nodup_factors`: A nonzero element `x` of a unique
+* `UniqueFactorizationMonoid.squarefree_iff_nodup_factors`: A nonzero element `x` of a unique
   factorization monoid is squarefree iff `factors x` has no duplicate factors.
 
 ## Tags
-squarefree, multiplicity
 
+squarefree, multiplicity
 -/
 
 @[expose] public section
-
 
 variable {R : Type*}
 
@@ -290,6 +295,15 @@ theorem _root_.exists_sq_mul_squarefree (x : R) : ∃ e d : R, e ^ 2 * d = x ∧
       rw [squarefree_mul_iff]
       exact ⟨(hp.isRelPrime_iff_not_dvd.mpr hpd).symm, hd, hp.squarefree⟩
 
+/-- A nonzero square factor can be cancelled from a square. -/
+theorem _root_.IsSquare.of_mul_right {x y : R} (hy : y ≠ 0) (h : IsSquare (x * y))
+    (hy' : IsSquare y) : IsSquare x := by
+  obtain ⟨c, rfl⟩ := hy'
+  obtain ⟨d, hd⟩ := h
+  obtain ⟨e, rfl⟩ : c ∣ d :=
+    (pow_dvd_pow_iff_dvd two_ne_zero).mp ⟨x, by rw [pow_two, pow_two, ← hd, mul_comm]⟩
+  exact ⟨e, mul_right_cancel₀ hy (by rw [hd]; simp [mul_comm, mul_left_comm])⟩
+
 theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
     (x0 : x ≠ 0) : Squarefree x ↔ Multiset.Nodup (normalizedFactors x) := by
   classical
@@ -302,7 +316,7 @@ theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
       · rw [← normalize_normalized_factor _ hmem]
         rw [emultiplicity_eq_count_normalizedFactors ha x0] at h
         assumption_mod_cast
-      · have := ha.1
+      · have := ha.not_isUnit
         contradiction
     · simp [Multiset.count_eq_zero_of_notMem hmem]
   · rw [or_iff_not_imp_right]
@@ -312,7 +326,7 @@ theorem squarefree_iff_nodup_normalizedFactors [NormalizationMonoid R] {x : R}
     rcases WfDvdMonoid.exists_irreducible_factor hu h0 with ⟨b, hib, hdvd⟩
     apply le_trans (emultiplicity_le_emultiplicity_of_dvd_left hdvd)
     rw [emultiplicity_eq_count_normalizedFactors hib x0]
-    exact_mod_cast h (normalize b)
+    exact mod_cast h (normalize b)
 
 end UniqueFactorizationMonoid
 

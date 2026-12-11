@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.GuitartExact.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Guitart exact squares and Kan extensions
 
@@ -20,6 +23,7 @@ L |     | R
   C₃ ⥤ C₄
      B
 ```
+
 we show that an extension `F' : C₄ ⥤ D` of `F : C₂ ⥤ D` along `R`
 is a pointwise left Kan extension at `B.obj X₃` iff
 the composition `T ⋙ F'` is a pointwise left Kan extension at `X₃`
@@ -35,7 +39,6 @@ The dual results for right Kan extensions are also obtained.
 ## References
 
 * https://ncatlab.org/nlab/show/exact+square
-
 -/
 
 @[expose] public section

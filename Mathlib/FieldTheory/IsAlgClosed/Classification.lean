@@ -13,6 +13,9 @@ import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.Algebra.MvPolynomial.Cardinal
 import Mathlib.RingTheory.Algebraic.Cardinality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Classification of Algebraically closed fields
 
@@ -27,7 +30,6 @@ This file contains results related to classifying algebraically closed fields.
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -84,12 +86,14 @@ variable {ι : Type w} (v : ι → K)
 variable {K' : Type u} [Field K'] [Algebra R K'] [IsAlgClosed K']
 variable {ι' : Type u} (v' : ι' → K')
 
-/-- The cardinality of an algebraically closed `R`-algebra is less than or equal to
+/--
+The cardinality of an algebraically closed `R`-algebra is less than or equal to
 the maximum of the cardinality of `R`, the cardinality of a transcendence basis and
 `ℵ₀`
 
 For a simpler, but less universe-polymorphic statement, see
-`IsAlgClosed.cardinal_le_max_transcendence_basis'` -/
+`IsAlgClosed.cardinal_le_max_transcendence_basis'`
+-/
 theorem cardinal_le_max_transcendence_basis (hv : IsTranscendenceBasis R v) :
     Cardinal.lift.{max u w} #K ≤ max (max (Cardinal.lift.{max v w} #R)
       (Cardinal.lift.{max u v} #ι)) ℵ₀ :=
@@ -105,21 +109,25 @@ theorem cardinal_le_max_transcendence_basis (hv : IsTranscendenceBasis R v) :
         lift_le.2 (max_le_max MvPolynomial.cardinalMk_le_max_lift le_rfl)
     _ = _ := by simp
 
-/-- The cardinality of an algebraically closed `R`-algebra is less than or equal to
+/--
+The cardinality of an algebraically closed `R`-algebra is less than or equal to
 the maximum of the cardinality of `R`, the cardinality of a transcendence basis and
 `ℵ₀`
 
 A less-universe polymorphic, but simpler statement of
-`IsAlgClosed.cardinal_le_max_transcendence_basis` -/
+`IsAlgClosed.cardinal_le_max_transcendence_basis`
+-/
 theorem cardinal_le_max_transcendence_basis' (hv : IsTranscendenceBasis R v') :
     #K' ≤ max (max #R #ι') ℵ₀ := by
   simpa using cardinal_le_max_transcendence_basis v' hv
 
-/-- If `K` is an uncountable algebraically closed field, then its
+/--
+If `K` is an uncountable algebraically closed field, then its
 cardinality is the same as that of a transcendence basis.
 
 For a simpler, but less universe-polymorphic statement, see
-`IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt'` -/
+`IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt'`
+-/
 theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt [Nontrivial R]
     (hv : IsTranscendenceBasis R v) (hR : #R ≤ ℵ₀) (hK : ℵ₀ < #K) :
     Cardinal.lift.{w} #K = Cardinal.lift.{v} #ι :=
@@ -142,11 +150,13 @@ theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt [Nontrivial R]
         · exact le_max_of_le_right this)
     (lift_mk_le.2 ⟨⟨v, hv.1.injective⟩⟩)
 
-/-- If `K` is an uncountable algebraically closed field, then its
+/--
+If `K` is an uncountable algebraically closed field, then its
 cardinality is the same as that of a transcendence basis.
 
 This is a simpler, but less general statement of
-`cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt`. -/
+`cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt`.
+-/
 theorem cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt' [Nontrivial R]
     (hv : IsTranscendenceBasis R v') (hR : #R ≤ ℵ₀) (hK : ℵ₀ < #K') : #K' = #ι' := by
   simpa using cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt v' hv hR hK
@@ -172,7 +182,7 @@ theorem ringEquiv_of_equiv_of_charZero [CharZero K] [CharZero L] (hK : ℵ₀ < 
   obtain ⟨e⟩ := Cardinal.lift_mk_eq'.1 this
   exact ⟨equivOfTranscendenceBasis _ _ e hs ht⟩
 
-private theorem ringEquiv_of_Cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] [CharP L p]
+private theorem ringEquiv_of_cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] [CharP L p]
     (hK : ℵ₀ < #K) (hKL : Nonempty (K ≃ L)) : Nonempty (K ≃+* L) := by
   let : Algebra (ZMod p) K := ZMod.algebra _ _
   let : Algebra (ZMod p) L := ZMod.algebra _ _
@@ -182,9 +192,9 @@ private theorem ringEquiv_of_Cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [Char
     rwa [← aleph0_lt_lift.{v, u}, ← lift_mk_eq'.2 hKL, aleph0_lt_lift]
   have : Cardinal.lift.{v} #s = Cardinal.lift.{u} #t := by
     rw [← lift_injective (cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt _
-        hs (le_of_lt (lt_aleph0_of_finite _)) hK),
+        hs (mk_lt_aleph0 _).le hK),
       ← lift_injective (cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt _
-        ht (le_of_lt (lt_aleph0_of_finite _)) hL)]
+        ht (mk_lt_aleph0 _).le hL)]
     exact Cardinal.lift_mk_eq'.2 hKL
   obtain ⟨e⟩ := Cardinal.lift_mk_eq'.1 this
   exact ⟨equivOfTranscendenceBasis _ _ e hs ht⟩
@@ -195,7 +205,7 @@ theorem ringEquiv_of_equiv_of_char_eq (p : ℕ) [CharP K p] [CharP L p] (hK : �
     (hKL : Nonempty (K ≃ L)) : Nonempty (K ≃+* L) := by
   rcases CharP.char_is_prime_or_zero K p with (hp | hp)
   · have : Fact p.Prime := ⟨hp⟩
-    exact ringEquiv_of_Cardinal_eq_of_charP p hK hKL
+    exact ringEquiv_of_cardinal_eq_of_charP p hK hKL
   · simp only [hp] at *
     let : CharZero K := CharP.charP_to_charZero K
     let : CharZero L := CharP.charP_to_charZero L

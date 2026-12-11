@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Fin.Tuple
 public import Mathlib.Data.Finset.NatAntidiagonal
 public import Mathlib.Order.Fin.Tuple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Collections of tuples of naturals with the same sum
 
@@ -43,9 +46,7 @@ support finitely-supported functions, as in `Finset.finsuppAntidiag` from
 
 @[expose] public section
 
-
 /-! ### Lists -/
-
 
 namespace List.Nat
 
@@ -162,7 +163,6 @@ end List.Nat
 
 /-! ### Multisets -/
 
-
 namespace Multiset.Nat
 
 /-- `Multiset.Nat.antidiagonalTuple k n` is a multiset of `k`-tuples summing to `n` -/
@@ -199,7 +199,6 @@ end Multiset.Nat
 
 /-! ### Finsets -/
 
-
 namespace Finset.Nat
 
 /-- `Finset.Nat.antidiagonalTuple k n` is a finset of `k`-tuples summing to `n` -/
@@ -231,10 +230,12 @@ theorem antidiagonalTuple_two (n : ℕ) :
 
 section EquivProd
 
-/-- The disjoint union of antidiagonal tuples `Σ n, antidiagonalTuple k n` is equivalent to the
+/--
+The disjoint union of antidiagonal tuples `Σ n, antidiagonalTuple k n` is equivalent to the
 `k`-tuple `Fin k → ℕ`. This is such an equivalence, obtained by mapping `(n, x)` to `x`.
 
-This is the tuple version of `Finset..HasAntidiagonal.sigmaAntidiagonalEquivProd`. -/
+This is the tuple version of `Finset..HasAntidiagonal.sigmaAntidiagonalEquivProd`.
+-/
 @[simps]
 def sigmaAntidiagonalTupleEquivTuple (k : ℕ) : (Σ n, antidiagonalTuple k n) ≃ (Fin k → ℕ) where
   toFun x := x.2

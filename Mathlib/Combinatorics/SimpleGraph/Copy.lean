@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Containment of graphs
 
 This file introduces the concept of one simple graph containing a copy of another.
 
-For two simple graphs `G` and `H`, a *copy* of `G` in `H` is a (not necessarily induced) subgraph of
+For two simple graphs `G` and `H`, a _copy_ of `G` in `H` is a (not necessarily induced) subgraph of
 `H` isomorphic to `G`.
 
-If there exists a copy of `G` in `H`, we say that `H` *contains* `G`. This is equivalent to saying
+If there exists a copy of `G` in `H`, we say that `H` _contains_ `G`. This is equivalent to saying
 that there is an injective graph homomorphism `G → H` between them (this is **not** the same as a
 graph embedding, as we do not require the subgraph to be induced).
 
-If there exists an induced copy of `G` in `H`, we say that `H` *inducingly contains* `G`. This is
+If there exists an induced copy of `G` in `H`, we say that `H` _inducingly contains_ `G`. This is
 equivalent to saying that there is a graph embedding `G ↪ H`.
 
 ## Main declarations
 
 Containment:
+
 * `SimpleGraph.Copy G H` is the type of copies of `G` in `H`, implemented as the subtype of
-  *injective* homomorphisms.
+  _injective_ homomorphisms.
 * `SimpleGraph.IsContained G H`, `G ⊑ H` is the relation that `H` contains a copy of `G`, that
   is, the type of copies of `G` in `H` is nonempty. This is equivalent to the existence of an
   isomorphism from `G` to a subgraph of `H`.
@@ -34,6 +38,7 @@ Containment:
   same underlying vertex type.
 * `SimpleGraph.Free` is the predicate that `H` is `G`-free, that is, `H` does not contain a copy of
   `G`. This is the negation of `SimpleGraph.IsContained` implemented for convenience.
+* `SimpleGraph.UnlabeledCopy H G`: Type of `SimpleGraph.Subgraph`s of `G` isomorphic to `H`.
 * `SimpleGraph.killCopies G H`: Subgraph of `G` that does not contain `H`. Obtained by arbitrarily
   removing an edge from each copy of `H` in `G`.
 * `SimpleGraph.copyCount G H`: Number of copies of `H` in `G`, i.e. number of subgraphs of `G`
@@ -42,12 +47,14 @@ Containment:
   graph embeddings from `H` to `G`.
 
 Induced containment:
+
 * Induced copies of `G` inside `H` are already defined as `G ↪g H`.
 * `SimpleGraph.IsIndContained G H` : `G` is contained as an induced subgraph in `H`.
 
 ## Notation
 
 The following notation is declared in scope `SimpleGraph`:
+
 * `G ⊑ H` for `SimpleGraph.IsContained G H`.
 * `G ⊴ H` for `SimpleGraph.IsIndContained G H`.
 
@@ -79,7 +86,7 @@ We capture this concept by injective graph homomorphisms.
 
 section Copy
 
-/-- The type of copies as a subtype of *injective* homomorphisms. -/
+/-- The type of copies as a subtype of _injective_ homomorphisms. -/
 structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
   /-- A copy gives rise to a homomorphism. -/
   toHom : H →g G
@@ -195,8 +202,8 @@ instance [Subsingleton (V → W)] : Subsingleton (G.Copy H) := DFunLike.coe_inje
 
 instance [Fintype {f : G →g H // Injective f}] : Fintype (G.Copy H) :=
   .ofEquiv {f : G →g H // Injective f} {
-    toFun f := ⟨f.1, f.2⟩
-    invFun f := ⟨f.1, f.2⟩
+    toFun f := ⟨f.val, f.property⟩
+    invFun f := ⟨f.toHom, f.injective'⟩
   }
 
 /-- A copy of `⊤` gives rise to an embedding of `⊤`. -/
@@ -224,7 +231,7 @@ This is already captured by the notion of graph embeddings, defined as `G ↪g H
 
 #### Not necessarily induced containment
 
-A graph `H` *contains* a graph `G` if there is some copy `f : Copy G H` of `G` inside `H`. This
+A graph `H` _contains_ a graph `G` if there is some copy `f : Copy G H` of `G` inside `H`. This
 amounts to `H` having a subgraph isomorphic to `G`.
 
 We denote "`G` is contained in `H`" by `G ⊑ H` (`\squb`).
@@ -232,9 +239,11 @@ We denote "`G` is contained in `H`" by `G ⊑ H` (`\squb`).
 
 section IsContained
 
-/-- The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
+/--
+The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
 
-This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`. -/
+This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`.
+-/
 abbrev IsContained (H : SimpleGraph W) (G : SimpleGraph V) := Nonempty (Copy H G)
 
 @[inherit_doc] scoped infixl:50 " ⊑ " => SimpleGraph.IsContained
@@ -324,14 +333,10 @@ theorem Copy.maxDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [Decida
   obtain ⟨v, h⟩ := exists_maximal_degree_vertex G
   grind [degree_le_maxDegree H (f v), f.degree_le v]
 
-@[deprecated (since := "2026-05-20")] alias Copy.max_degree_le := Copy.maxDegree_mono
-
 theorem IsContained.maxDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel H.Adj]
     (h : G ⊑ H) : G.maxDegree ≤ H.maxDegree := by
   have ⟨f⟩ := h
   exact f.maxDegree_mono
-
-@[deprecated (since := "2026-05-20")] alias IsContained.max_degree_le := IsContained.maxDegree_mono
 
 @[gcongr]
 lemma maxDegree_mono {H : SimpleGraph V} [Fintype V] [DecidableRel G.Adj] [DecidableRel H.Adj]
@@ -346,13 +351,9 @@ theorem Copy.minDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [Decida
   obtain ⟨v, rfl⟩ := hf w
   grw [← f.degree_le, ← minDegree_le_degree]
 
-@[deprecated (since := "2026-05-20")] alias Copy.minDegree_le := Copy.minDegree_mono
-
 theorem Hom.minDegree_mono [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel H.Adj]
     {f : G →g H} (hf : Function.Bijective f) : G.minDegree ≤ H.minDegree :=
   Copy.minDegree_mono (f := ⟨f, hf.injective⟩) hf.surjective
-
-@[deprecated (since := "2026-05-20")] alias Hom.minDegree_le := Hom.minDegree_mono
 
 theorem maxDegree_induce_of_support_subset [Fintype V] [DecidableRel G.Adj] {s : Set V}
     [DecidablePred (· ∈ s)] (h : G.support ⊆ s) : (G.induce s).maxDegree = G.maxDegree := by
@@ -392,12 +393,20 @@ lemma free_bot (h : H ≠ ⊥) : H.Free (⊥ : SimpleGraph V) := by
   rw [edgeSet_bot]
   exact Set.notMem_empty (h.choose.map f)
 
+theorem Free.mono (h : I.Free G) (hle : I ⊑ H) : H.Free G := by
+  contrapose h
+  exact hle.trans h
+
+theorem Free.anti (h : I.Free G) (hle : H ⊑ G) : I.Free H := by
+  contrapose h
+  exact h.trans hle
+
 end Free
 
 /-!
 #### Induced containment
 
-A graph `H` *inducingly contains* a graph `G` if there is some graph embedding `G ↪ H`. This amounts
+A graph `H` _inducingly contains_ a graph `G` if there is some graph embedding `G ↪ H`. This amounts
 to `H` having an induced subgraph isomorphic to `G`.
 
 We denote "`G` is inducingly contained in `H`" by `G ⊴ H` (`\trianglelefteq`).
@@ -520,48 +529,54 @@ noncomputable def labelledCopyCount (G : SimpleGraph V) (H : SimpleGraph W) : �
 end LabelledCopyCount
 
 section CopyCount
+
+/-- `H.UnlabeledCopy G` is the type of `SimpleGraph.Subgraph`s of `G` isomorphic to `H`.
+The corresponding count is `SimpleGraph.copyCount`. -/
+abbrev UnlabeledCopy (H : SimpleGraph W) (G : SimpleGraph V) : Type _ :=
+  {G' : G.Subgraph // Nonempty (H ≃g G'.coe)}
+
 variable [Fintype V]
 
 /-- `G.copyCount H` is the number of unlabelled copies of `H` in `G`, i.e. the number of subgraphs
 of `G` isomorphic to `H`. See `SimpleGraph.labelledCopyCount` for the number of labelled copies. -/
 noncomputable def copyCount (G : SimpleGraph V) (H : SimpleGraph W) : ℕ := by
-  classical exact #{G' : G.Subgraph | Nonempty (H ≃g G'.coe)}
+  classical exact Fintype.card (H.UnlabeledCopy G)
 
 lemma copyCount_eq_card_image_copyToSubgraph [Fintype {f : H →g G // Injective f}]
     [DecidableEq G.Subgraph] :
     copyCount G H = #((Finset.univ : Finset (H.Copy G)).image Copy.toSubgraph) := by
-  rw [copyCount]
-  congr
-  refine Finset.coe_injective ?_
-  simpa [-Copy.range_toSubgraph] using Copy.range_toSubgraph.symm
+  classical
+  rw [copyCount, Fintype.card_subtype]
+  congr 1
+  ext G'
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+  rw [← Set.mem_range, Copy.range_toSubgraph, Set.mem_ofPred_eq]
 
 @[simp] lemma copyCount_eq_zero : G.copyCount H = 0 ↔ H.Free G := by
   simp [copyCount, Free, -nonempty_subtype, isContained_iff_exists_iso_subgraph,
-    filter_eq_empty_iff]
+    Fintype.card_eq_zero_iff, isEmpty_subtype, not_nonempty_iff]
 
 @[simp] lemma copyCount_pos : 0 < G.copyCount H ↔ H ⊑ G := by
-  simp [copyCount, -nonempty_subtype, isContained_iff_exists_iso_subgraph, card_pos,
-    filter_nonempty_iff]
+  simp [Nat.pos_iff_ne_zero, copyCount_eq_zero]
 
 /-- There's at least as many labelled copies of `H` in `G` than unlabelled ones. -/
 lemma copyCount_le_labelledCopyCount [Fintype W] : G.copyCount H ≤ G.labelledCopyCount H := by
   classical rw [copyCount_eq_card_image_copyToSubgraph]; exact card_image_le
 
+instance uniqueUnlabeledCopyBot (G : SimpleGraph V) :
+    Unique ((⊥ : SimpleGraph V).UnlabeledCopy G) where
+  default := ⟨{ verts := .univ, Adj := ⊥, adj_sub := False.elim, edge_vert := False.elim },
+              ⟨(Equiv.Set.univ _).symm, by simp⟩⟩
+  uniq := fun ⟨G', ⟨e⟩⟩ ↦ Subtype.ext <| Subgraph.ext
+    (by classical exact (set_fintype_card_eq_univ_iff _).1 <| Fintype.card_congr e.toEquiv.symm)
+    (by ext a b
+        simp only [Prop.bot_eq_false, Pi.bot_apply, iff_false]
+        exact fun hab ↦ e.symm.map_rel_iff.2 hab.coe)
+
 @[simp] lemma copyCount_bot (G : SimpleGraph V) : copyCount G (⊥ : SimpleGraph V) = 1 := by
   classical
   rw [copyCount]
-  convert
-    card_singleton (α := G.Subgraph)
-      { verts := .univ
-        Adj := ⊥
-        adj_sub := False.elim
-        edge_vert := False.elim }
-  simp only [eq_singleton_iff_unique_mem, mem_filter_univ, Nonempty.forall]
-  refine ⟨⟨⟨(Equiv.Set.univ _).symm, by simp⟩⟩, fun H' e ↦
-    Subgraph.ext ((set_fintype_card_eq_univ_iff _).1 <| Fintype.card_congr e.toEquiv.symm) ?_⟩
-  ext a b
-  simp only [Prop.bot_eq_false, Pi.bot_apply, iff_false]
-  exact fun hab ↦ e.symm.map_rel_iff.2 hab.coe
+  exact Fintype.card_unique
 
 @[simp] lemma copyCount_of_isEmpty [IsEmpty W] (G : SimpleGraph V) (H : SimpleGraph W) :
     G.copyCount H = 1 := by
@@ -597,12 +612,12 @@ private lemma aux (hH : H ≠ ⊥) {G' : G.Subgraph} :
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- `G.killCopies H` is a subgraph of `G` where an *arbitrary* edge was removed from each copy of
+/-- `G.killCopies H` is a subgraph of `G` where an _arbitrary_ edge was removed from each copy of
 `H` in `G`. By construction, it doesn't contain `H` (unless `H` had no edges) and has at most the
 number of copies of `H` edges less than `G`. See `free_killCopies` and
 `le_card_edgeFinset_killCopies` for these two properties. -/
-noncomputable irreducible_def killCopies (G : SimpleGraph V) (H : SimpleGraph W) :
-    SimpleGraph V := by
+@[no_expose]
+noncomputable def killCopies (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph V := by
   classical exact
   if hH : H = ⊥ then G
   else G.deleteEdges <| ⋃ (G' : G.Subgraph) (hG' : Nonempty (H ≃g G'.coe)), {(aux hH hG').some}
@@ -671,18 +686,16 @@ lemma le_card_edgeFinset_killCopies [Fintype V] :
   classical
   obtain rfl | hH := eq_or_ne H ⊥
   · simp [← card_edgeSet]
-  let f (G' : {G' : G.Subgraph // Nonempty (H ≃g G'.coe)}) := (aux hH G'.2).some
+  let f (G' : H.UnlabeledCopy G) := (aux hH G'.property).some
   calc
-    _ = #G.edgeFinset - card {G' : G.Subgraph // Nonempty (H ≃g G'.coe)} := ?_
+    _ = #G.edgeFinset - card (H.UnlabeledCopy G) := by rw [copyCount]
     _ ≤ #G.edgeFinset - #(univ.image f) := Nat.sub_le_sub_left card_image_le _
     _ = #G.edgeFinset - #(Set.range f).toFinset := by rw [Set.toFinset_range]
     _ ≤ #(G.edgeFinset \ (Set.range f).toFinset) := le_card_sdiff ..
     _ = #(G.killCopies H).edgeFinset := ?_
-  · simp only [edgeFinset, Set.toFinset_card]
-    rw [← Set.toFinset_card, ← edgeFinset, copyCount, ← card_subtype, subtype_univ, card_univ]
   congr 1
   ext e
-  induction e using Sym2.inductionOn with | hf v w
+  induction e using Sym2.inductionOn with | mk v w
   simp [mem_edgeSet, killCopies_of_ne_bot hH, f, eq_comm]
 
 /-- Removing an edge from `H` for each subgraph isomorphic to `G` means that the number of edges

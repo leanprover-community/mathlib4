@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Computability.RE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strong reducibility and degrees.
 
@@ -20,7 +23,7 @@ This file uses the local notation `⊕'` for `Sum.elim` to denote the disjoint u
 
 ## References
 
-* [Robert Soare, *Recursively enumerable sets and degrees*][soare1987]
+* {cite "soare1987"}[Robert Soare, _Recursively enumerable sets and degrees_]
 
 ## Tags
 
@@ -28,7 +31,6 @@ computability, reducibility, reduction
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -316,7 +318,7 @@ def of (p : Set α) : ManyOneDegree :=
 @[elab_as_elim]
 protected theorem ind_on {C : ManyOneDegree → Prop} (d : ManyOneDegree)
     (h : ∀ p : Set ℕ, C (of p)) : C d :=
-  Quotient.inductionOn' d fun p => by rw [← toNat_nat p]; exact h p
+  Quotient.inductionOn d fun p => by rw [← toNat_nat p]; exact h p
 
 /-- Lifts a function on sets of natural numbers to many-one degrees. -/
 protected abbrev liftOn {φ} (d : ManyOneDegree) (f : Set ℕ → φ)

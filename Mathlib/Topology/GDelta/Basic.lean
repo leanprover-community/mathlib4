@@ -11,6 +11,9 @@ public import Mathlib.Topology.Defs.Induced
 
 import Mathlib.Topology.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Gδ` sets
 
@@ -20,22 +23,21 @@ In this file we define `Gδ` sets and prove their basic properties.
 
 * `IsGδ`: a set `s` is a `Gδ` set if it can be represented as an intersection
   of countably many open sets;
-
-* `residual`: the σ-filter of residual sets. A set `s` is called *residual* if it includes a
+* `residual`: the σ-filter of residual sets. A set `s` is called _residual_ if it includes a
   countable intersection of dense open sets.
 
-* `IsNowhereDense`: a set is called *nowhere dense* iff its closure has empty interior
-* `IsMeagre`: a set `s` is called *meagre* iff its complement is residual
+* `IsNowhereDense`: a set is called _nowhere dense_ iff its closure has empty interior
+* `IsMeagre`: a set `s` is called _meagre_ iff its complement is residual
 
 ## Main results
 
 We prove that finite or countable intersections of Gδ sets are Gδ sets.
 
-- `isClosed_isNowhereDense_iff_compl`: a closed set is nowhere dense iff
+* `isClosed_isNowhereDense_iff_compl`: a closed set is nowhere dense iff
   its complement is open and dense
-- `isMeagre_iff_countable_union_isNowhereDense`: a set is meagre iff it is contained in a countable
+* `isMeagre_iff_countable_union_isNowhereDense`: a set is meagre iff it is contained in a countable
   union of nowhere dense sets
-- subsets of meagre sets are meagre; countable unions of meagre sets are meagre
+* subsets of meagre sets are meagre; countable unions of meagre sets are meagre
 
 See `Mathlib/Topology/GDelta/MetrizableSpace.lean` for the proof that
 continuity set of a function from a topological space to a metrizable space is a Gδ set.
@@ -55,7 +57,6 @@ open Topology TopologicalSpace Filter Set
 
 variable {X Y ι : Type*} {ι' : Sort*}
 
-
 section IsGδ
 
 variable [TopologicalSpace X]
@@ -73,21 +74,17 @@ theorem IsOpen.isGδ {s : Set X} (h : IsOpen s) : IsGδ s :=
 protected theorem IsGδ.empty : IsGδ (∅ : Set X) :=
   isOpen_empty.isGδ
 
-
 @[simp]
 protected theorem IsGδ.univ : IsGδ (univ : Set X) :=
   isOpen_univ.isGδ
-
 
 theorem IsGδ.biInter_of_isOpen {I : Set ι} (hI : I.Countable) {f : ι → Set X}
     (hf : ∀ i ∈ I, IsOpen (f i)) : IsGδ (⋂ i ∈ I, f i) :=
   ⟨f '' I, by rwa [forall_mem_image], hI.image _, by rw [sInter_image]⟩
 
-
 theorem IsGδ.iInter_of_isOpen [Countable ι'] {f : ι' → Set X} (hf : ∀ i, IsOpen (f i)) :
     IsGδ (⋂ i, f i) :=
   ⟨range f, by rwa [forall_mem_range], countable_range _, by rw [sInter_range]⟩
-
 
 lemma isGδ_iff_eq_iInter_nat {s : Set X} :
     IsGδ s ↔ ∃ (f : ℕ → Set X), (∀ n, IsOpen (f n)) ∧ s = ⋂ n, f n := by
@@ -114,13 +111,11 @@ theorem IsGδ.biInter {s : Set ι} (hs : s.Countable) {t : ∀ i ∈ s, Set X}
     (ht : ∀ (i) (hi : i ∈ s), IsGδ (t i hi)) : IsGδ (⋂ i ∈ s, t i ‹_›) := by
   rw [biInter_eq_iInter]
   have := hs.to_subtype
-  exact .iInter fun x => ht x x.2
-
+  exact .iInter fun x => ht x x.property
 
 /-- A countable intersection of Gδ sets is a Gδ set. -/
 theorem IsGδ.sInter {S : Set (Set X)} (h : ∀ s ∈ S, IsGδ s) (hS : S.Countable) : IsGδ (⋂₀ S) := by
   simpa only [sInter_eq_biInter] using IsGδ.biInter hS h
-
 
 theorem IsGδ.inter {s t : Set X} (hs : IsGδ s) (ht : IsGδ t) : IsGδ (s ∩ t) := by
   rw [inter_eq_iInter]
@@ -160,15 +155,13 @@ theorem IsGδ.preimage [TopologicalSpace Y] {f : X → Y} {s : Set Y} (hf : Cont
   simp_all only [preimage_iInter]
   exact IsGδ.iInter_of_isOpen (fun i => hf.isOpen_preimage (U i) (hU1 i))
 
-@[deprecated (since := "2026-05-19")] alias isGδ_induced := IsGδ.preimage
-
 end IsGδ
 
 section residual
 
 variable [TopologicalSpace X]
 
-/-- A set `s` is called *residual* if it includes a countable intersection of dense open sets. -/
+/-- A set `s` is called _residual_ if it includes a countable intersection of dense open sets. -/
 @[wikidata Q97623888]
 def residual (X : Type*) [TopologicalSpace X] : Filter X :=
   Filter.countableGenerate { t | IsOpen t ∧ Dense t }

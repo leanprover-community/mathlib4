@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Algebra
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Monomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 
@@ -20,12 +23,11 @@ We promote `eval₂` to an algebra hom in `aeval`.
 
 ## Main definitions
 
-- `Polynomial.aeval`: given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
+* `Polynomial.aeval`: given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
   the unique `R`-algebra homomorphism from `R[X]` to `A` sending `X` to `x`.
 
-- `Polynomial.mapAlgHom` : given `φ : S →ₐ[R] S'`, `mapAlgHom φ` applies `φ` on the
+* `Polynomial.mapAlgHom` : given `φ : S →ₐ[R] S'`, `mapAlgHom φ` applies `φ` on the
   coefficients of a polynomial in `S[X]`.
-
 -/
 
 @[expose] public section
@@ -34,7 +36,7 @@ assert_not_exists Ideal
 
 noncomputable section
 
-open Finset
+open AddMonoidAlgebra Finset
 
 open Polynomial
 
@@ -49,34 +51,23 @@ section CommSemiring
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 variable {p r : R[X]}
 
-/-- Note that this instance also provides `Algebra R R[X]`. -/
-instance algebraOfAlgebra : Algebra R A[X] where
-  smul_def' r p :=
-    toFinsupp_injective <| by
-      dsimp only [RingHom.toFun_eq_coe, RingHom.comp_apply]
-      rw [toFinsupp_smul, toFinsupp_mul, toFinsupp_C]
-      exact Algebra.smul_def' _ _
-  commutes' r p :=
-    toFinsupp_injective <| by
-      dsimp only [RingHom.toFun_eq_coe, RingHom.comp_apply]
-      simp_rw [toFinsupp_mul, toFinsupp_C]
-      convert! Algebra.commutes' r p.toFinsupp
-  algebraMap := C.comp (algebraMap R A)
-
 @[simp]
 theorem algebraMap_apply (r : R) : algebraMap R A[X] r = C (algebraMap R A r) :=
   rfl
 
-@[simp]
+@[deprecated "Now a tautology" (since := "2026-07-18")]
 theorem toFinsupp_algebraMap (r : R) : (algebraMap R A[X] r).toFinsupp = algebraMap R _ r :=
   show toFinsupp (C (algebraMap _ _ r)) = _ by
     rw [toFinsupp_C]
     rfl
 
-theorem ofFinsupp_algebraMap (r : R) : (⟨algebraMap R _ r⟩ : A[X]) = algebraMap R A[X] r :=
+@[deprecated "Now a tautology" (since := "2026-07-18")]
+theorem ofFinsupp_algebraMap (r : R) :
+    (ofFinsupp (algebraMap R _ r) : A[X]) = algebraMap R A[X] r :=
   toFinsupp_injective (toFinsupp_algebraMap _).symm
 
-/-- When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
+/--
+When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
 
 (But note that `C` is defined when `R` is not necessarily commutative, in which case
 `algebraMap` is not available.)
@@ -96,22 +87,29 @@ def CAlgHom : A →ₐ[R] A[X] where
 
 /-- Extensionality lemma for algebra maps out of `A'[X]` over a smaller base ring than `A'`
 -/
-@[ext 1100]
+-- Since `R[X]` is reducibly `AddMonoidAlgebra R ℕ`,  `AddMonoidAlgebra.algHom_ext'` also  applies
+-- to equalities in `R[X]`. We make this ext lemma have higher priority to avoid exposing
+-- `AddMonoidAlgebra.single`.
+@[ext high + 1]
 theorem algHom_ext' {f g : A[X] →ₐ[R] B}
     (hC : f.comp CAlgHom = g.comp CAlgHom)
     (hX : f X = g X) : f = g :=
   AlgHom.toRingHom_injective (ringHom_ext' congr($(hC).toRingHom) hX)
 
-set_option backward.defeqAttrib.useBackward true in
 variable (R) in
-open AddMonoidAlgebra in
 /-- Algebra isomorphism between `R[X]` and `R[ℕ]`. This is just an
 implementation detail, but it can be useful to transfer results from `Finsupp` to polynomials. -/
-@[simps!]
+@[deprecated "Now a tautology" (since := "2026-07-18"), simps! -isSimp apply symm_apply]
 def toFinsuppIsoAlg : R[X] ≃ₐ[R] R[ℕ] :=
   { toFinsuppIso R with
-    commutes' := fun r => by
-      dsimp }
+    map_smul' _ _ := rfl }
+
+attribute [deprecated "Now a tautology" (since := "2026-07-18")]
+  toFinsuppIsoAlg_apply toFinsuppIsoAlg_symm_apply
+
+@[deprecated "Now a tautology" (since := "2026-10-25")]
+theorem toFinsuppIsoAlg_symm_apply_toFinsupp (f : R[ℕ]) :
+    ((toFinsuppIsoAlg R).symm f).toFinsupp = f := rfl
 
 instance subalgebraNontrivial [Nontrivial A] : Nontrivial (Subalgebra R A[X]) :=
   ⟨⟨⊥, ⊤, by
@@ -120,7 +118,7 @@ instance subalgebraNontrivial [Nontrivial A] : Nontrivial (Subalgebra R A[X]) :=
       simp only [Algebra.mem_bot, not_exists, Set.mem_range, iff_true, Algebra.mem_top,
         algebraMap_apply]
       intro x
-      rw [ext_iff, not_forall]
+      rw [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, not_forall]
       refine ⟨1, ?_⟩
       simp⟩⟩
 
@@ -150,9 +148,11 @@ theorem eval₂_intCastRingHom_X {R : Type*} [Ring R] (p : ℤ[X]) (f : ℤ[X] �
     eval₂ (Int.castRingHom R) (f X) p = f p :=
   eval₂_algebraMap_X p f.toIntAlgHom
 
-/-- `Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
+/--
+`Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
 
-This is `Polynomial.eval₂RingHom'` for `AlgHom`s. -/
+This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
+-/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
   toRingHom := eval₂RingHom' f b hf
@@ -179,8 +179,6 @@ theorem mapAlgHom_id : mapAlgHom (AlgHom.id R A) = AlgHom.id R (Polynomial A) :=
 theorem toRingHom_mapAlgHom (f : A →ₐ[R] B) :
     ↑(mapAlgHom f : _ →ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias mapAlgHom_coe_ringHom := toRingHom_mapAlgHom
 
 @[simp]
 theorem mapAlgHom_comp (C : Type*) [Semiring C] [Algebra R C] (f : B →ₐ[R] C) (g : A →ₐ[R] B) :
@@ -220,8 +218,6 @@ theorem toRingHom_mapAlgEquiv (f : A ≃ₐ[R] B) :
     ↑(mapAlgEquiv f : _ ≃ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias mapAlgEquiv_coe_ringHom := toRingHom_mapAlgEquiv
-
 @[simp]
 theorem mapAlgEquiv_toAlgHom (f : A ≃ₐ[R] B) :
     (mapAlgEquiv f : Polynomial A →ₐ[R] Polynomial B) = mapAlgHom f := rfl
@@ -252,10 +248,12 @@ def aevalEquiv : A ≃ (R[X] →ₐ[R] A) where
   left_inv := eval₂_X _
   right_inv _ := algHom_ext' (Subsingleton.elim ..) <| eval₂_X ..
 
-/-- Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
+/--
+Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
 the unique `R`-algebra homomorphism from `R[X]` to `A` sending `X` to `x`.
 
-This is a stronger variant of the linear map `Polynomial.leval`. -/
+This is a stronger variant of the linear map `Polynomial.leval`.
+-/
 def aeval : R[X] →ₐ[R] A :=
   aevalEquiv R A x
 
@@ -267,7 +265,8 @@ def mapAlg (R : Type u) [CommSemiring R] (S : Type v) [Semiring S] [Algebra R S]
     R[X] →ₐ[R] S[X] :=
   @aeval _ S[X] _ _ _ (X : S[X])
 
-@[ext 1200]
+-- We want this lemma to have higher priority than `algHom_ext'`.
+@[ext high + 2]
 theorem algHom_ext {f g : R[X] →ₐ[R] B} (hX : f X = g X) :
     f = g :=
   algHom_ext' (Subsingleton.elim ..) hX
@@ -604,7 +603,6 @@ lemma X_pow_smul_rTensor_monomial [CommSemiring S] [Algebra R S] {N : Type*}
     simp only [rTensor_tmul, coe_restrictScalars, monomial_zero_left]
     rw [smul_tmul', smul_eq_mul, mul_comm, C_mul_X_pow_eq_monomial]
 
-
 end CommSemiring
 
 section CommRing
@@ -636,7 +634,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
+/--
+The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
 but nevertheless any polynomial of the form `p * (X - C r)` is sent to zero when evaluated at `r`.
 
 This is the key step in our proof of the Cayley-Hamilton theorem.
@@ -677,11 +676,11 @@ lemma dvd_comp_C_mul_X_add_C_iff (p q : R[X]) (a b : R) [Invertible a] :
 lemma dvd_comp_X_sub_C_iff (p q : R[X]) (a : R) :
     p ∣ q.comp (X - C a) ↔ p.comp (X + C a) ∣ q := by
   let _ := invertibleOne (α := R)
-  simpa using! dvd_comp_C_mul_X_add_C_iff p q 1 (-a)
+  simpa [sub_eq_add_neg] using dvd_comp_C_mul_X_add_C_iff p q 1 (-a)
 
 lemma dvd_comp_X_add_C_iff (p q : R[X]) (a : R) :
     p ∣ q.comp (X + C a) ↔ p.comp (X - C a) ∣ q := by
-  simpa using! dvd_comp_X_sub_C_iff p q (-a)
+  simpa [sub_eq_add_neg] using dvd_comp_X_sub_C_iff p q (-a)
 
 lemma dvd_comp_neg_X_iff (p q : R[X]) : p ∣ q.comp (-X) ↔ p.comp (-X) ∣ q := by
   let _ := invertibleOne (α := R)
@@ -729,7 +728,8 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
   suffices ∀ i, P.coeff i • Q = 0 by
     rw [← leadingCoeff_eq_zero]
     apply h
-    simpa [ext_iff, mul_comm Q.leadingCoeff] using fun i ↦ congr($(this i).coeff Q.natDegree)
+    simpa [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, mul_comm Q.leadingCoeff]
+      using fun i ↦ congr($(this i).coeff Q.natDegree)
   apply Nat.strong_decreasing_induction
   · use P.natDegree
     intro i hi
@@ -739,7 +739,8 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
   · apply eq_zero_of_mul_eq_zero_of_smul _ h (P.coeff l • Q)
     rw [smul_eq_C_mul, mul_left_comm, hQ, mul_zero]
   suffices P.coeff l * Q.leadingCoeff = 0 by
-    rwa [← leadingCoeff_eq_zero, ← coeff_natDegree, coeff_smul, hl, coeff_natDegree, smul_eq_mul]
+    rwa [← leadingCoeff_eq_zero, ← coeff_natDegree, coeff_smul_apply, hl,
+      coeff_natDegree, smul_eq_mul]
   let m := Q.natDegree
   suffices (P * Q).coeff (l + m) = P.coeff l * Q.leadingCoeff by rw [← this, hQ, coeff_zero]
   rw [coeff_mul]
@@ -755,7 +756,7 @@ termination_by Q.natDegree
 
 open nonZeroDivisors
 
-/-- *McCoy theorem*: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
+/-- _McCoy theorem_: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
 such that `a ≠ 0` and `a • P = 0`. -/
 theorem notMem_nonZeroDivisors_iff {P : R[X]} : P ∉ R[X]⁰ ↔ ∃ a : R, a ≠ 0 ∧ a • P = 0 := by
   refine ⟨fun hP ↦ ?_, fun ⟨a, ha, h⟩ h1 ↦ ha <| C_eq_zero.1 <| (h1.2 _) <| smul_eq_C_mul a ▸ h⟩

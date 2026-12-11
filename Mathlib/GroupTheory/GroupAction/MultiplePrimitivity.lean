@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Multiply preprimitive actions
 
 Let `G` be a group acting on a type `α`.
@@ -18,9 +21,7 @@ Let `G` be a group acting on a type `α`.
   complement of `s` is primitive.
 
 * `MulAction.is_zero_preprimitive` : any action is 0-primitive
-
 * `MulAction.is_one_preprimitive_iff` : an action is 1-primitive if and only if it is primitive
-
 * `MulAction.isMultiplyPreprimitive_ofStabilizer`: if an action is `n + 1`-primitive,
   then the action of `stabilizer G a` on the complement of `{a}` is `n`-primitive.
 
@@ -33,7 +34,6 @@ Let `G` be a group acting on a type `α`.
   If an action is `s.ncard + m`-primitive, then
   the action of `FixingSubgroup G s` on the complement of `s`
   is `m`-primitive.
-
 -/
 
 public section
@@ -167,13 +167,10 @@ theorem isMultiplyPreprimitive_succ_iff_ofStabilizer
     constructor
     · exact ofStabilizer.isMultiplyPretransitive.mpr H.isMultiplyPretransitive
     · intro s hs
-      have : ∃ b : α, b ∈ s := by
-        rw [← Set.nonempty_def, Set.nonempty_iff_ne_empty]
-        intro h
-        apply not_lt.mpr hn
-        rw [h, Set.encard_empty, zero_add, ← Nat.cast_one, Nat.cast_inj, Nat.succ_inj] at hs
-        simp only [← hs, zero_lt_one]
-      obtain ⟨b, hb⟩ := this
+      obtain ⟨b, hb⟩ : s.Nonempty := by
+        by_contra! rfl
+        rw [Set.encard_empty, zero_add, ← Nat.cast_one, Nat.cast_inj] at hs
+        lia
       obtain ⟨g, hg : g • b = a⟩ := exists_smul_eq M b a
       rw [isPreprimitive_ofFixingSubgroup_conj_iff (g := g)]
       set s' := g • s with hs'

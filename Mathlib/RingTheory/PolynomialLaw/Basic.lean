@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Congruence.Hom
 import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Polynomial laws on modules
 
 Let `M` and `N` be a modules over a commutative ring `R`.
@@ -41,7 +44,6 @@ or establish appropriate generalizations.
 ## Main definitions/lemmas
 
 * Instance : `Module R (M →ₚₗ[R] N)` shows that polynomial laws form an `R`-module.
-
 * `PolynomialLaw.ground f` is the map `M → N` corresponding to `PolynomialLaw.toFun' f R` under
   the isomorphisms `R ⊗[R] M ≃ₗ[R] M`, and similarly for `N`.
 
@@ -55,9 +57,8 @@ only assumes `R` is a commutative semiring.
 
 ## References
 
-* [Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
-  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348][Roby-1963]
-
+* {cite "Roby-1963"}[Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
+  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348]
 -/
 
 open scoped Finset
@@ -72,10 +73,12 @@ open scoped TensorProduct
 
 open LinearMap TensorProduct AlgHom RingCon
 
-/-- A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
+/--
+A polynomial law `M →ₚₗ[R] N` between `R`-modules is a functorial family of maps
 `S ⊗[R] M → S ⊗[R] N`, for all `R`-algebras `S`.
 
-For universe reasons, `S` has to be restricted to the same universe as `R`. -/
+For universe reasons, `S` has to be restricted to the same universe as `R`.
+-/
 @[ext]
 structure PolynomialLaw (R : Type u) [CommSemiring R]
     (M : Type*) [AddCommMonoid M] [Module R M] (N : Type*) [AddCommMonoid N] [Module R N] where
@@ -306,7 +309,6 @@ open LinearMap
 /-- The type of lifts of  `S ⊗[R] M` to a polynomial ring. -/
 def lifts : Type _ := Σ (s : Finset S), (MvPolynomial (Fin #s) R) ⊗[R] M
 
-
 variable {S}
 
 /-- The lift of `f.toFun` to the type `lifts` -/
@@ -471,7 +473,7 @@ theorem exists_lift' (t : S ⊗[R] M) (s : S) : ∃ (n : ℕ) (ψ : MvPolynomial
   have hs : s ∈ (φ R gen).range := by
     rw [hgen]
     apply Algebra.subset_adjoin
-    simp only [Finset.coe_singleton, Set.sup_eq_union, Set.mem_union, SetLike.mem_coe]
+    simp only [Finset.coe_singleton, Set.mem_union, SetLike.mem_coe]
     exact Or.inr (Algebra.subset_adjoin rfl)
   use #gen, φ R gen, p, hs.choose, hp, hs.choose_spec
 

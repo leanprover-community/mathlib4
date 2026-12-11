@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Abelian.Images
 public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Every NonPreadditiveAbelian category is preadditive
 
@@ -21,6 +24,7 @@ all of the other properties appearing in the definition of an abelian category a
 structure. This is the construction we carry out in this file.
 
 The proof proceeds in roughly five steps:
+
 1. Prove some results (for example that all equalizers exist) that would be trivial if we already
    had the preadditive structure but are a bit of work without it.
 2. Develop images and coimages to show that every monomorphism is the kernel of its cokernel.
@@ -43,12 +47,10 @@ reconstruct any natural preadditive structure the category may have.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
-
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -64,7 +66,8 @@ universe v u
 
 variable (C : Type u) [Category.{v} C]
 
-/-- We call a category `NonPreadditiveAbelian` if it has a zero object, kernels, cokernels, finite
+/--
+We call a category `NonPreadditiveAbelian` if it has a zero object, kernels, cokernels, finite
 products and coproducts, and every monomorphism and every epimorphism is normal.
 
 Notice that every such category is abelian (see `CategoryTheory.NonPreadditiveAbelian.preadditive`),
@@ -232,7 +235,6 @@ instance mono_r {A : C} : Mono (r A) := by
   apply (cancel_mono (prod.lift (𝟙 A) (0 : A ⟶ A))).1
   rw [← hy, hyy, zero_comp, zero_comp]
 
-set_option backward.defeqAttrib.useBackward true in
 instance epi_r {A : C} : Epi (r A) := by
   have hlp : prod.lift (𝟙 A) (0 : A ⟶ A) ≫ Limits.prod.snd = 0 := prod.lift_snd _ _
   let hp1 : IsLimit (KernelFork.ofι (prod.lift (𝟙 A) (0 : A ⟶ A)) hlp) := by
@@ -331,8 +333,7 @@ theorem neg_def {X Y : C} (a : X ⟶ Y) : -a = 0 - a := rfl
 theorem sub_zero {X Y : C} (a : X ⟶ Y) : a - 0 = a := by
   rw [sub_def]
   conv_lhs =>
-    congr; congr; rw [← Category.comp_id a]
-    case a.g => rw [show 0 = a ≫ (0 : Y ⟶ Y) by simp]
+    rw [← Category.comp_id a, show 0 = a ≫ (0 : Y ⟶ Y) by simp]
   rw [← prod.comp_lift, Category.assoc, lift_σ, Category.comp_id]
 
 theorem sub_self {X Y : C} (a : X ⟶ Y) : a - a = 0 := by
@@ -354,7 +355,7 @@ theorem neg_sub {X Y : C} (a b : X ⟶ Y) : -a - b = -b - a := by
 theorem neg_neg {X Y : C} (a : X ⟶ Y) : - -a = a := by
   rw [neg_def, neg_def]
   conv_lhs =>
-    congr; rw [← sub_self a]
+    enter [1]; rw [← sub_self a]
   rw [sub_sub_sub, sub_zero, sub_self, sub_zero]
 
 theorem add_comm {X Y : C} (a b : X ⟶ Y) : a + b = b + a := by
@@ -362,9 +363,7 @@ theorem add_comm {X Y : C} (a b : X ⟶ Y) : a + b = b + a := by
   conv_lhs => rw [← neg_neg a]
   rw [neg_def, neg_def, neg_def, sub_sub_sub]
   conv_lhs =>
-    congr
-    next => skip
-    rw [← neg_def, neg_sub]
+    enter [2]; rw [← neg_def, neg_sub]
   rw [sub_sub_sub, add_def, ← neg_def, neg_neg b, neg_def]
 
 theorem add_neg {X Y : C} (a b : X ⟶ Y) : a + -b = a - b := by rw [add_def, neg_neg]
@@ -385,7 +384,7 @@ theorem sub_add {X Y : C} (a b c : X ⟶ Y) : a - b + c = a - (b - c) := by
 
 theorem add_assoc {X Y : C} (a b c : X ⟶ Y) : a + b + c = a + (b + c) := by
   conv_lhs =>
-    congr; rw [add_def]
+    enter [1]; rw [add_def]
   rw [sub_add, ← add_neg, neg_sub', neg_neg]
 
 theorem add_zero {X Y : C} (a : X ⟶ Y) : a + 0 = a := by rw [add_def, neg_def, sub_self, sub_zero]

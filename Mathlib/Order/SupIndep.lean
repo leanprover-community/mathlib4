@@ -14,6 +14,9 @@ public import Mathlib.Tactic.FinCases
 
 import Mathlib.Data.Finset.Lattice.Union
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Supremum independence
 
@@ -46,11 +49,9 @@ For the finite version, we avoid the "obvious" definition
 
 @[expose] public section
 
-
 variable {α β ι ι' : Type*}
 
 /-! ### On lattices with a bottom element, via `Finset.sup` -/
-
 
 namespace Finset
 
@@ -71,7 +72,8 @@ theorem supIndep_iff_disjoint_erase [DecidableEq ι] :
   ⟨fun hs _ hi => hs (erase_subset _ _) hi (notMem_erase _ _), fun hs _ ht i hi hit =>
     (hs i hi).mono_right (sup_mono fun _ hj => mem_erase.2 ⟨ne_of_mem_of_not_mem hj hit, ht hj⟩)⟩
 
-/-- If both the index type and the lattice have decidable equality,
+/--
+If both the index type and the lattice have decidable equality,
 then the `SupIndep` predicate is decidable.
 
 TODO: speedup the definition and drop the `[DecidableEq ι]` assumption
@@ -81,7 +83,8 @@ or by generating both `f i` and `(s.erase i).sup f` in one loop over `s`.
 Yet another possible optimization is to precompute partial suprema of `f`
 over the inits and tails of the list representing `s`,
 store them in 2 `Array`s,
-then compute each `sup` in 1 operation. -/
+then compute each `sup` in 1 operation.
+-/
 instance [DecidableEq ι] [DecidableEq α] : Decidable (SupIndep s f) :=
   have : ∀ i, Decidable (Disjoint (f i) ((s.erase i).sup f)) := fun _ ↦
     decidable_of_iff _ disjoint_iff.symm
@@ -215,7 +218,11 @@ protected theorem SupIndep.disjoint_sup_sup {s : Finset ι} {f : ι → α} {u v
   induction u using Finset.induction generalizing v with
   | empty => simp
   | insert x u hx ih =>
-    grind [= SupIndep, Disjoint.disjoint_sup_left_of_disjoint_sup_right]
+    rw [sup_insert]
+    apply Disjoint.disjoint_sup_left_of_disjoint_sup_right
+    · grind
+    · unfold SupIndep at hs
+      grind
 
 theorem supIndep_sigma_iff' {β : ι → Type*} {s : Finset ι} {g : ∀ i, Finset (β i)}
     {f : Sigma β → α} : (s.sigma g).SupIndep f ↔ (s.SupIndep fun i => (g i).sup fun b => f ⟨i, b⟩)
@@ -250,6 +257,29 @@ protected theorem SupIndep.union [DecidableEq ι] {s t : Finset ι} {f : ι → 
 protected theorem SupIndep.insert [DecidableEq ι] {i : ι} {s : Finset ι} {f : ι → α}
     (hs : s.SupIndep f) (h : Disjoint (f i) (s.sup f)) : (insert i s).SupIndep f := by
   grind [insert_eq, SupIndep.union, sup_singleton]
+
+protected theorem SupIndep.sup_inter [DecidableEq ι] {s₁ s₂ : Finset ι} (hs : s.SupIndep f)
+    (hs₁ : s₁ ⊆ s) (hs₂ : s₂ ⊆ s) : (s₁ ∩ s₂).sup f = s₁.sup f ⊓ s₂.sup f := by
+  conv_rhs => rw [← sup_inf_sdiff s₁ s₂, sup_union]
+  rw [sup_inf_assoc_of_le _ <| sup_mono inter_subset_right,
+    (hs.disjoint_sup_sup (sdiff_subset.trans hs₁) hs₂ disjoint_sdiff_self_left).eq_bot,
+    sup_bot_eq]
+
+theorem supIndep_iff_sup_inter_eq [DecidableEq ι] :
+    s.SupIndep f ↔ ∀ s₁ ⊆ s, ∀ s₂ ⊆ s, (s₁ ∩ s₂).sup f = s₁.sup f ⊓ s₂.sup f := by
+  refine ⟨fun hs s₁ hs₁ s₂ hs₂ ↦ hs.sup_inter hs₁ hs₂, fun h t ht i hi hit ↦ ?_⟩
+  simpa [hit, disjoint_iff] using (h {i} (singleton_subset_iff.mpr hi) t ht).symm
+
+protected theorem SupIndep.sup_inf' [DecidableEq ι] {t : Finset ι'} {g : ι' → Finset ι}
+    (hs : s.SupIndep f) (ht : t.Nonempty) (hg : ∀ j ∈ t, g j ⊆ s) :
+    (t.inf' ht g).sup f = t.inf' ht fun x ↦ (g x).sup f := by
+  induction ht using Finset.Nonempty.cons_induction with
+  | singleton => simp
+  | cons j t _ ht ih =>
+    rw [forall_mem_cons] at hg
+    simp_rw [inf'_cons ht]
+    rw [hs.sup_inter hg.1 ?_, ih hg.2]
+    grw [inf'_mono_fun hg.2, inf'_const]
 
 end IsModularLattice
 
@@ -378,7 +408,7 @@ theorem iSupIndep.comp' {ι ι' : Sort*} {t : ι → α} {f : ι' → ι} (ht : 
 
 theorem iSupIndep.sSupIndep_range (ht : iSupIndep t) : sSupIndep <| range t := by
   rw [sSupIndep_iff]
-  rw [← coe_comp_rangeFactorization t] at ht
+  rw [← subtypeVal_comp_rangeFactorization t] at ht
   exact ht.comp' rangeFactorization_surjective
 
 @[simp]
@@ -538,12 +568,27 @@ lemma iSupIndep.disjoint_biSup_biSup' [IsModularLattice α]
     rw [s₀.iSup_insert j f, disjoint_comm, sup_comm]
     exact disjoint_sup_right_of_disjoint_sup_right ih this
 
+theorem sSupIndep.disjoint_sSup_sSup' [IsModularLattice α] {s t u : Set α} (hs : sSupIndep s)
+    (hts : t ⊆ s) (hus : u ⊆ s) (ht : t.Finite) (hdisj : Disjoint t u) :
+    Disjoint (sSup t) (sSup u) := by
+  have hsub {v : Set α} (hvs : v ⊆ s) : v ⊆ Set.range (Subtype.val (p := (· ∈ s))) :=
+    fun x hx => ⟨⟨x, hvs hx⟩, rfl⟩
+  rw [← biSup_preimage (hsub hts), ← biSup_preimage (hsub hus)]
+  exact (sSupIndep_iff s |>.mp hs).disjoint_biSup_biSup' (hdisj.preimage _)
+      (ht.preimage Set.injOn_subtypeVal)
+
 lemma iSupIndep.mem_of_biSup_eq_top {f : ι → α} {s : Set ι}
     (h₁ : iSupIndep f) (h₂ : ⨆ i ∈ s, f i = ⊤) {i : ι} (hi : f i ≠ ⊥) :
     i ∈ s := by
   by_contra contra
   replace h₁ : Disjoint (f i) (⨆ i ∈ s, f i) := (h₁ i).mono_right <| biSup_mono <| by aesop
   aesop
+
+theorem Finset.sSupIndep_coe_iff {s : Finset α} : sSupIndep (s : Set α) ↔ s.SupIndep id := by
+  rw [sSupIndep_iff, ← iSupIndep_comp_coe_iff_supIndep, id_comp]
+  rfl -- This is needed because the LHS has `↥(s : Set α)`, while the RHS has `↥s`.
+
+alias ⟨sSupIndep.supIndep, Finset.SupIndep.sSupIndep⟩ := Finset.sSupIndep_coe_iff
 
 end CompleteLattice
 

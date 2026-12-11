@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Monotone
 public import Mathlib.Order.Cover
 public import Mathlib.Order.LatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Modular Lattices
 
@@ -28,33 +31,32 @@ We define (semi)modularity typeclasses as Prop-valued mixins.
   covers `a ⊓ b`.
 * `IsLowerModularLattice`: Lower modular lattices. Lattices where `a` covers `a ⊓ b` if `a ⊔ b`
   covers `b`.
-- `IsModularLattice`: Modular lattices. Lattices where `a ≤ c → (a ⊔ b) ⊓ c = a ⊔ (b ⊓ c)`. We
+* `IsModularLattice`: Modular lattices. Lattices where `a ≤ c → (a ⊔ b) ⊓ c = a ⊔ (b ⊓ c)`. We
   only require an inequality because the other direction holds in all lattices.
 
 ## Main Definitions
 
-- `infIccOrderIsoIccSup` gives an order isomorphism between the intervals
+* `infIccOrderIsoIccSup` gives an order isomorphism between the intervals
   `[a ⊓ b, a]` and `[b, a ⊔ b]`.
   This corresponds to the diamond (or second) isomorphism theorems of algebra.
 
 ## Main Results
 
-- `isModularLattice_iff_inf_sup_inf_assoc`:
+* `isModularLattice_iff_inf_sup_inf_assoc`:
   Modularity is equivalent to the `inf_sup_inf_assoc`: `(x ⊓ z) ⊔ (y ⊓ z) = ((x ⊓ z) ⊔ y) ⊓ z`
-- `DistribLattice.isModularLattice`: Distributive lattices are modular.
+* `DistribLattice.isModularLattice`: Distributive lattices are modular.
 
 ## References
 
-* [Manfred Stern, *Semimodular lattices. Theory and applications*][stern2009]
+* {cite "stern2009"}[Manfred Stern, _Semimodular lattices. Theory and applications_]
 * [Wikipedia, Modular Lattice](https://en.wikipedia.org/wiki/Modular_lattice)
 
 ## TODO
 
-- Relate atoms and coatoms in modular lattices
+* Relate atoms and coatoms in modular lattices
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -260,13 +262,17 @@ def infIooOrderIsoIooSup (a b : α) : Ioo (a ⊓ b) a ≃o Ioo b (a ⊔ b) where
   toFun c :=
     ⟨c ⊔ b,
       le_sup_right.trans_lt <|
-        sup_strictMonoOn_Icc_inf (left_mem_Icc.2 inf_le_left) (Ioo_subset_Icc_self c.2) c.2.1,
-      sup_strictMonoOn_Icc_inf (Ioo_subset_Icc_self c.2) (right_mem_Icc.2 inf_le_left) c.2.2⟩
+        sup_strictMonoOn_Icc_inf (left_mem_Icc.2 inf_le_left) (Ioo_subset_Icc_self c.property)
+          c.property.1,
+      sup_strictMonoOn_Icc_inf (Ioo_subset_Icc_self c.property) (right_mem_Icc.2 inf_le_left)
+        c.property.2⟩
   invFun c :=
     ⟨a ⊓ c,
-      inf_strictMonoOn_Icc_sup (left_mem_Icc.2 le_sup_right) (Ioo_subset_Icc_self c.2) c.2.1,
+      inf_strictMonoOn_Icc_sup (left_mem_Icc.2 le_sup_right) (Ioo_subset_Icc_self c.property)
+        c.property.1,
       inf_le_left.trans_lt' <|
-        inf_strictMonoOn_Icc_sup (Ioo_subset_Icc_self c.2) (right_mem_Icc.2 le_sup_right) c.2.2⟩
+        inf_strictMonoOn_Icc_sup (Ioo_subset_Icc_self c.property) (right_mem_Icc.2 le_sup_right)
+          c.property.2⟩
   left_inv c :=
     Subtype.ext <| by
       dsimp
@@ -276,8 +282,8 @@ def infIooOrderIsoIooSup (a b : α) : Ioo (a ⊓ b) a ≃o Ioo b (a ⊔ b) where
       dsimp
       rw [inf_comm, inf_sup_assoc_of_le _ c.prop.1.le, inf_eq_left.2 c.prop.2.le]
   map_rel_iff' := @fun c d =>
-    @OrderIso.le_iff_le _ _ _ _ (infIccOrderIsoIccSup _ _) ⟨c.1, Ioo_subset_Icc_self c.2⟩
-      ⟨d.1, Ioo_subset_Icc_self d.2⟩
+    @OrderIso.le_iff_le _ _ _ _ (infIccOrderIsoIccSup _ _) ⟨c.val, Ioo_subset_Icc_self c.property⟩
+      ⟨d.val, Ioo_subset_Icc_self d.property⟩
 
 /-- The diamond isomorphism between the open intervals `(a ⊓ b, b)` and `(a, a ⊔ b)`. -/
 @[simps!]

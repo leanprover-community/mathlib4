@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 import Mathlib.Analysis.Analytic.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discreteness of the zeros of the Riemann zeta function
 
@@ -22,9 +25,7 @@ so that in particular any compact subset of `ℂ` contains only finitely many ze
 ## Main results
 
 * `isClosed_riemannZetaZeros`: `riemannZetaZeros` is closed.
-
 * `isDiscrete_riemannZetaZeros`: `riemannZetaZeros` is discrete.
-
 * `IsCompact.inter_riemannZetaZeros_finite`: for any compact set `S : Set ℂ`, the intersection
   `S ∩ riemannZetaZeros` is finite.
 -/
@@ -51,7 +52,7 @@ private lemma compl_riemannZetaZeros_mem_codiscrete :
     riemannZetaZerosᶜ ∈ Filter.codiscrete ℂ := by
   have := riemannZetaZeros_codiscreteWithin_compl_one
   simp only [mem_codiscreteWithin, Set.mem_compl_iff, Set.mem_singleton_iff, sdiff_compl,
-    Set.inf_eq_inter, Filter.disjoint_principal_right, mem_codiscrete, compl_compl] at this ⊢
+    Filter.disjoint_principal_right, mem_codiscrete, compl_compl] at this ⊢
   intro x
   rcases eq_or_ne x 1 with rfl | hx
   · exact riemannZeta_eventually_ne_zero_nhds_one.filter_mono nhdsWithin_le_nhds

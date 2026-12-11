@@ -7,11 +7,13 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Presentable objects in discrete categories
 
 The purpose of this file is to show that a category with a single
 object and a single morphism is locally presentable.
-
 -/
 
 @[expose] public section

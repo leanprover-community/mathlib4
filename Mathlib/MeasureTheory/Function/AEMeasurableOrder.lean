@@ -27,7 +27,6 @@ as possible.
 
 public section
 
-
 open ENNReal MeasureTheory Set TopologicalSpace
 
 variable {α : Type*} {m : MeasurableSpace α} (μ : Measure α)
@@ -67,12 +66,12 @@ theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {β : Type
     calc
       μ t ≤ ∑' (p : s) (q : ↥(s ∩ Ioi p)), μ (u' p ∩ v p q) := by
         refine (measure_iUnion_le _).trans ?_
-        refine ENNReal.tsum_le_tsum fun p => ?_
+        refine tsum_le_tsum fun p => ?_
         have := (s_count.mono (s.inter_subset_left (t := Ioi ↑p))).to_subtype
         apply measure_iUnion_le
       _ ≤ ∑' (p : s) (q : ↥(s ∩ Ioi p)), μ (u p q ∩ v p q) := by
         gcongr with p q
-        exact biInter_subset_of_mem q.2
+        exact biInter_subset_of_mem q.property
       _ = ∑' (p : s) (_ : ↥(s ∩ Ioi p)), 0 := by grind
       _ = 0 := by simp only [tsum_zero]
   have ff' : ∀ᵐ x ∂μ, f x = f' x := by

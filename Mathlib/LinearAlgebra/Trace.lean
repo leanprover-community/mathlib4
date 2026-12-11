@@ -14,6 +14,9 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trace of a linear map
 
@@ -95,10 +98,17 @@ variable {R} in
     LinearMap.trace R _ (Matrix.toLin b b A) = A.trace := by
   simp [trace_eq_matrix_trace R b]
 
+omit [DecidableEq ι] in
 variable {R} in
-@[simp] theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
+@[simp] theorem _root_.Matrix.trace_mulVecLin_eq (A : Matrix ι ι R) :
+    LinearMap.trace R _ A.mulVecLin = A.trace :=
+  by classical exact A.trace_toLin_eq (Pi.basisFun R ι)
+
+variable {R} in
+@[deprecated Matrix.trace_mulVecLin_eq +typeChanged (since := "2026-11-25")]
+theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
     LinearMap.trace R _ A.toLin' = A.trace :=
-  A.trace_toLin_eq (Pi.basisFun R ι)
+  A.trace_mulVecLin_eq
 
 theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g * f) := by
   classical
@@ -206,21 +216,16 @@ theorem trace_transpose : trace R (Module.Dual R M) ∘ₗ Module.Dual.transpose
   ext f m; simp [e]
 
 theorem trace_prodMap :
-    trace R (M × N) ∘ₗ prodMapLinear R M N M N R =
-      (coprod id id : R × R →ₗ[R] R) ∘ₗ prodMap (trace R M) (trace R N) := by
+    trace R (M × N) ∘ₗ prodMapLinear R M N M N R = coprod (trace R M) (trace R N) := by
   let e := (dualTensorHomEquiv R M M).prodCongr (dualTensorHomEquiv R N N)
-  have h : Function.Surjective e.toLinearMap := e.surjective
-  refine (cancel_right h).1 ?_
+  refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
 variable {R M N P}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
-  have h := LinearMap.ext_iff.1 (trace_prodMap R M N) (f, g)
-  simp only [coe_comp, Function.comp_apply, prodMap_apply, coprod_apply, id,
-    prodMapLinear_apply] at h
-  exact h
+  simpa using congr($(trace_prodMap R M N) (f, g))
 
 variable (R M N P)
 
@@ -299,7 +304,8 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
     rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
       LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
-  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, zero_apply, zero_apply]
+  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
+      LinearMap.zero_apply]
     rintro ⟨s, ⟨b⟩⟩
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
@@ -311,9 +317,9 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
   (by simpa using congr($h x)) ▸ trace_conj' _ _
 
 @[simp] theorem _root_.Matrix.trace_map {K m n : Type*} [Field K] [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
+    {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
     [AlgEquivClass F K _ _] (f : F) (x : Matrix m m K) : (f x).trace = x.trace := by
-  simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
+  classical simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
     LinearMap.trace_map ((Matrix.toLinAlgEquiv'.symm.trans
       (AlgEquiv.ofClass f)).trans Matrix.toLinAlgEquiv') x.toLin'
 
@@ -330,13 +336,15 @@ theorem IsProj.trace {p : Submodule R M} {f : M →ₗ[R] M} (h : IsProj p f) [M
   rw [h.eq_conj_prodMap, trace_conj', trace_prodMap', trace_id, map_zero, add_zero]
 
 open LinearMap in
-/-- An idempotent endomorphism of a module over a characteristic-zero commutative ring
+/--
+An idempotent endomorphism of a module over a characteristic-zero commutative ring
 with vanishing trace is the zero map, provided its range and kernel are finite and free.
 
 The `Module.Free` and `Module.Finite` instance arguments on `range e` and `ker e` are
 automatic over a field, and more generally over any principal ideal domain `R` for which
 `M` itself is finite and free (submodules of finite free modules over a PID are finite
-and free). -/
+and free).
+-/
 theorem IsIdempotentElem.trace_eq_zero_iff {R : Type*} [CommRing R] [CharZero R]
     {M : Type*} [AddCommGroup M] [Module R M]
     {e : M →ₗ[R] M} (he : IsIdempotentElem e)
@@ -387,7 +395,7 @@ end
 
 end LinearMap
 
-/-- If `S` is an `R-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
+/-- If `S` is an `R`-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
 isomorphism. -/
 lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing R] [Ring S]
     [Algebra R S] [Nontrivial R] [Free R S] (h : finrank R S = 1) :

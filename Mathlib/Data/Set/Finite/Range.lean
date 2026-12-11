@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of `Set.range`
 
@@ -58,7 +61,6 @@ Some set instances do not appear here since they are consequences of others, for
 `Subtype.Finite` for subsets of a finite type.
 -/
 
-
 namespace Finite.Set
 
 instance finite_range (f : ι → α) [Finite ι] : Finite (range f) := by
@@ -83,7 +85,6 @@ The implementation of these constructors ideally should be no more than `Set.toF
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
 
-
 section SetFiniteConstructors
 
 theorem finite_range (f : ι → α) [Finite ι] : (range f).Finite :=
@@ -92,7 +93,7 @@ theorem finite_range (f : ι → α) [Finite ι] : (range f).Finite :=
 theorem Finite.dependent_image {s : Set α} (hs : s.Finite) (F : ∀ i ∈ s, β) :
     {y : β | ∃ x hx, F x hx = y}.Finite := by
   have := hs.to_subtype
-  simpa [range] using finite_range fun x : s => F x x.2
+  simpa [range] using finite_range fun x : s => F x x.property
 
 end SetFiniteConstructors
 

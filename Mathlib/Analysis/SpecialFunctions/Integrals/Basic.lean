@@ -13,10 +13,14 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integration of specific interval integrals
 
 This file contains proofs of the integrals of various specific functions. This includes:
+
 * Integrals of simple functions, such as `id`, `pow`, `inv`, `exp`, `log`
 * Integrals of some trigonometric functions, such as `sin`, `cos`, `1 / (1 + x^2)`
 * The integral of `cos x ^ 2 - sin x ^ 2`
@@ -35,7 +39,6 @@ integrate, integration, integrable
 -/
 
 public section
-
 
 open Real Set Finset
 
@@ -111,7 +114,6 @@ end intervalIntegral
 open intervalIntegral
 
 /-! ### Integrals of simple functions -/
-
 
 theorem integral_cpow {r : ℂ} (h : -1 < r.re ∨ r ≠ -1 ∧ (0 : ℝ) ∉ [[a, b]]) :
     (∫ x : ℝ in a..b, (x : ℂ) ^ r) = ((b : ℂ) ^ (r + 1) - (a : ℂ) ^ (r + 1)) / (r + 1) := by
@@ -274,10 +276,10 @@ lemma integral_exp_mul_I_eq_sinc (r : ℝ) :
   norm_cast
   field
 
-/-- Helper lemma for `integral_log`: case where `a = 0` and `b` is positive. -/
-lemma integral_log_from_zero_of_pos (ht : 0 < b) : ∫ s in 0..b, log s = b * log b - b := by
-  -- Compute the integral by giving a primitive and considering it limit as x approaches 0 from the
-  -- right. The following lines were suggested by Gareth Ma on Zulip.
+private lemma integral_log_from_zero_aux {b : ℝ} (ht : 0 < b) :
+    ∫ s in 0..b, log s = b * log b - b := by
+  -- Compute the integral by giving a primitive and considering it limit as x approaches 0 from
+  -- the right. The following lines were suggested by Gareth Ma on Zulip.
   rw [integral_eq_sub_of_hasDerivAt_of_tendsto (f := fun x ↦ x * log x - x)
     (fa := 0) (fb := b * log b - b) (hint := intervalIntegrable_log')]
   · abel
@@ -288,16 +290,21 @@ lemma integral_log_from_zero_of_pos (ht : 0 < b) : ∫ s in 0..b, log s = b * lo
       (tendsto_nhdsWithin_of_tendsto_nhds Filter.tendsto_id))
   · exact tendsto_nhdsWithin_of_tendsto_nhds (ContinuousAt.tendsto (by fun_prop))
 
+@[deprecated "use `integral_log_from_zero_aux` instead" (since := "2026-11-12")]
+lemma integral_log_from_zero_of_pos {b : ℝ} (ht : 0 < b) :
+    ∫ s in 0..b, log s = b * log b - b :=
+  integral_log_from_zero_aux ht
+
 /-- Helper lemma for `integral_log`: case where `a = 0`. -/
 lemma integral_log_from_zero {b : ℝ} : ∫ s in 0..b, log s = b * log b - b := by
   rcases lt_trichotomy b 0 with h | h | h
   · -- If t is negative, use that log is an even function to reduce to the positive case.
     conv => arg 1; arg 1; intro t; rw [← log_neg_eq_log]
     rw [intervalIntegral.integral_comp_neg, intervalIntegral.integral_symm, neg_zero,
-      integral_log_from_zero_of_pos (Left.neg_pos_iff.mpr h), log_neg_eq_log]
+      integral_log_from_zero_aux (Left.neg_pos_iff.mpr h), log_neg_eq_log]
     ring
   · simp [h]
-  · exact integral_log_from_zero_of_pos h
+  · exact integral_log_from_zero_aux h
 
 @[simp]
 theorem integral_log : ∫ s in a..b, log s = b * log b - a * log a - b + a := by
@@ -529,7 +536,6 @@ theorem integral_sin_pow_antitone : Antitone fun n : ℕ => ∫ x in 0..π, sin 
 
 /-! ### Integral of `cos x ^ n` -/
 
-
 theorem integral_cos_pow_aux :
     (∫ x in a..b, cos x ^ (n + 2)) =
       (cos b ^ (n + 1) * sin b - cos a ^ (n + 1) * sin a + (n + 1) * ∫ x in a..b, cos x ^ n) -
@@ -567,7 +573,6 @@ theorem integral_cos_sq : ∫ x in a..b, cos x ^ 2 = (cos b * sin b - cos a * si
   simp [field, integral_cos_pow, add_sub_assoc]
 
 /-! ### Integral of `sin x ^ m * cos x ^ n` -/
-
 
 /-- Simplification of the integral of `sin x ^ m * cos x ^ n`, case `n` is odd. -/
 theorem integral_sin_pow_mul_cos_pow_odd (m n : ℕ) :

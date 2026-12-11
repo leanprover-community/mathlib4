@@ -5,12 +5,10 @@ public meta import Batteries.Tactic.HelpCmd
 -- This import makes the `#redundant_imports`/`#min_imports`/`#find_home`/`#import_diff` commands
 -- available globally.
 public meta import ImportGraph.Tools
-public meta import Lean.LibrarySuggestions.Default -- for `+suggestions` modes in tactics
 public meta import Lean.Linter.Sets -- for the definition of linter sets
 public meta import Mathlib.Lean.Linter -- linter utilities; will be transitively imported in #31134
 public meta import Mathlib.Tactic.AdaptationNote -- make #adaptation_note available everywhere
 public meta import Mathlib.Tactic.Lemma
-public meta import Mathlib.Tactic.Linter.AuxLemma
 public meta import Mathlib.Tactic.Linter.DeclType
 public meta import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 public meta import Mathlib.Tactic.Linter.DirectoryDependency
@@ -22,16 +20,16 @@ public meta import Mathlib.Tactic.Linter.HashCommandLinter
 public meta import Mathlib.Tactic.Linter.HaveILetI
 public meta import Mathlib.Tactic.Linter.Header
 public meta import Mathlib.Tactic.Linter.InternalConstructor
--- The following module imports `Batteries.Tactic.Lint`, where `#lint` is defined.
+-- The following module imports `Batteries.Linter`, where `#lint` is defined.
 public meta import Mathlib.Tactic.Linter.Lint
+public meta import Mathlib.Tactic.Linter.LongDeclaration
 public meta import Mathlib.Tactic.Linter.Multigoal
-public meta import Mathlib.Tactic.Linter.OldObtain
+public meta import Mathlib.Tactic.Linter.NumericProjection
 public meta import Mathlib.Tactic.Linter.PrivateModule
 public meta import Mathlib.Tactic.Linter.Style
+public meta import Mathlib.Tactic.Linter.SyntaxBased
 public meta import Mathlib.Tactic.Linter.TacticDocumentation
 public meta import Mathlib.Tactic.Linter.UnusedTactic
--- The following import contains the environment extension for the unused tactic linter.
-public meta import Mathlib.Tactic.Linter.UnusedTacticExtension
 public meta import Mathlib.Tactic.Linter.Whitespace
 -- This import makes the `#min_imports in` command available globally.
 public meta import Mathlib.Tactic.MinImports
@@ -39,17 +37,20 @@ public meta import Mathlib.Tactic.TacticAnalysis.Declarations
 public meta import Mathlib.Tactic.TypeStar
 -- This import makes the binder plicity code action available globally
 public meta import Mathlib.Util.CodeActions
+-- This import makes the custom syntax used in Mathlib's Verso docstrings available globally.
+public meta import Mathlib.Util.VersoRoles
 -- This import makes the `alias` command available globally.
 public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
 
 /-!
-This is the root file in Mathlib: it is imported by virtually *all* Mathlib files.
+This is the root file in Mathlib: it is imported by virtually _all_ Mathlib files.
 For this reason, the imports of this file are carefully curated.
 Any modification involving a change in the imports of this file should be discussed beforehand.
 
 Here are some general guidelines:
+
 * no bucket imports (e.g. `Batteries`/`Lean`/etc);
 * every import needs to have a comment explaining why the import is there;
 * strong preference for avoiding files that themselves have imports beyond `Lean`, and
@@ -69,13 +70,12 @@ as early as possible.
 
 All linters imported here have no bulk imports;
 **Not** imported in this file are
-- the text-based linters in `Mathlib/Tactic/Linter/TextBased.lean`, as they can be imported later
-- the `haveLet` linter, as it is currently disabled by default due to crashes
-- the `ppRoundTrip` linter, which is currently disabled (as this is not mature enough)
-- the `minImports` linter, as that linter is disabled by default (and has an informational function;
+* the text-based linters in `Mathlib/Tactic/Linter/TextBased.lean`, as they can be imported later
+* the `haveLet` linter, as it is currently disabled by default due to crashes
+* the `ppRoundTrip` linter, which is currently disabled (as this is not mature enough)
+* the `minImports` linter, as that linter is disabled by default (and has an informational function;
   it is useful for debugging, but not as a permanently enabled lint)
-- the `upstreamableDecls` linter, as it is also mostly informational
-
+* the `upstreamableDecls` linter, as it is also mostly informational
 -/
 
 public section
@@ -91,6 +91,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.auxLemma
   linter.flexible
   linter.hashCommand
+  linter.longDeclaration
   linter.oldObtain
   linter.privateModule
   linter.style.cases
@@ -102,6 +103,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.emptyLine
   linter.style.extendedBinder
   linter.style.header
+  linter.style.includeStr
   linter.style.lambdaSyntax
   linter.style.longLine
   linter.style.longFile
@@ -110,6 +112,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.openClassical
   linter.style.maxHeartbeats
   linter.style.missingEnd
+  linter.style.numericProjections
   linter.style.setOption
   linter.style.show
   linter.style.whitespace
@@ -134,7 +137,7 @@ register_linter_set linter.weeklyLintSet :=
   linter.tacticAnalysis.verifyGrindOnly
 
 -- Check that all linter options mentioned in the mathlib standard linter set exist.
-open Lean Elab.Command Linter Mathlib.Linter Style UnusedInstancesInType AuxLemma
+open Lean Elab.Command Linter Mathlib.Linter Style UnusedInstancesInType
 
 run_cmd liftTermElabM do
   let DefinedInScripts : Array Name :=
@@ -155,4 +158,4 @@ run_cmd liftTermElabM do
     if !cinfo.type.isAppOf ``Lean.Option then
       throwError "{.ofConstName mlRes} is not an option, it is a{indentD cinfo.type}"
 
-#allow_unused_tactic! Mathlib.Linter.Style.show
+allow_unused_tactic Mathlib.Linter.Style.show

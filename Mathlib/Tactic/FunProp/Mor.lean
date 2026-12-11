@@ -8,8 +8,14 @@ module
 public meta import Lean.Meta.CoeAttr
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## `funProp` Meta programming functions like in Lean.Expr.* but for working with bundled morphisms.
+# `funProp` metaprogramming for bundled morphisms
+
+This file provides metaprogramming functions like those in `Lean.Expr.*`, but for working with
+bundled morphisms.
 
 Function application in normal lean expression looks like `.app f x` but when we work with bundled
 morphism `f` it looks like `.app (.app coe f) x` where `f`. In mathlib `coe` is usually
@@ -17,9 +23,11 @@ morphism `f` it looks like `.app (.app coe f) x` where `f`. In mathlib `coe` is 
 
 The main difference when working with expression involving morphisms is that the notion the head of
 expression changes. For example in:
+
 ```
   coe (f a) b
 ```
+
 the head of expression is considered to be `f` and not `coe`.
 -/
 
@@ -66,38 +74,37 @@ def isMorApp? (e : Expr) : MetaM (Option App) := do
     return none
 
 /--
-Weak normal head form of an expression involving morphism applications. Additionally, `pred`
-can specify which when to unfold definitions.
+Previously, `fun_prop` incorrectly switched to default transparency when reducing an
+expression if a projection was applied to it. Setting this option to true restores this
+behavior.
 
-For example calling this on `coe (f a) b` will put `f` in weak normal head form instead of `coe`.
+Note that this option is only for backward compatibility and will be removed in the future.
 -/
-partial def whnfPred (e : Expr) (pred : Expr → MetaM Bool) :
-    MetaM Expr := do
-  whnfEasyCases e fun e => do
-    let e ← whnfCore e
-
-    if let some ⟨coe,f,x⟩ ← isMorApp? e then
-      let f ← whnfPred f pred
-      if (← getConfig).zeta then
-        return (coe.app f).app x
-      else
-        return ← mapLetTelescope f fun _ f' => pure ((coe.app f').app x)
-
-    if (← pred e) then
-        match (← unfoldDefinition? e) with
-        | some e => whnfPred e pred
-        | none   => return e
-    else
-      return e
+register_option fun_prop.projDefaultTransparency : Bool := {
+  descr := "Previously, `fun_prop` incorrectly switched to default transparency when reducing an \
+    expression if a projection was applied to it. Setting this option to true restores this \
+    behavior.\n\n\
+    Note that this option is only for backward compatibility and will be removed in the future."
+  defValue := false
+}
 
 /--
 Weak normal head form of an expression involving morphism applications.
 
 For example calling this on `coe (f a) b` will put `f` in weak normal head form instead of `coe`.
 -/
-def whnf (e : Expr) : MetaM Expr :=
-  whnfPred e (fun _ => return false)
-
+protected partial def whnf (e : Expr) : MetaM Expr := do
+  let e ← whnfR e
+  if ← fun_prop.projDefaultTransparency.getM then
+    let e' ← whnfCore e
+    if e != e' then
+      return ← Mor.whnf e'
+  let some ⟨coe,f,x⟩ ← isMorApp? e | return e
+  let f ← Mor.whnf f
+  if (← getConfig).zeta then
+    return (coe.app f).app x
+  else
+    return ← mapLetTelescope f fun _ f' => pure ((coe.app f').app x)
 
 /-- Argument of morphism application that stores corresponding coercion if necessary -/
 structure Arg where
@@ -112,7 +119,6 @@ def app (f : Expr) (arg : Arg) : Expr :=
   match arg.coe with
   | none => f.app arg.expr
   | some coe => (coe.app f).app arg.expr
-
 
 /-- Given `e = f a₁ a₂ ... aₙ`, returns `k f #[a₁, ..., aₙ]` where `f` can be bundled morphism.
 
@@ -140,7 +146,6 @@ where
     | .forallE x t b bi, _ => do
       go (← mkAppM ``Forall #[.lam x t b bi]) #[]
     | f, as => k f as.reverse
-
 
 /--
 If the given expression is a sequence of morphism applications `f a₁ .. aₙ`, return `f`.
