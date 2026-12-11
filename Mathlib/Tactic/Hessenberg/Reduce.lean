@@ -20,7 +20,7 @@ lower triangular matrix `L` and an upper Hessenberg matrix `H` such that `Aσ * 
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], Algorithm 2.2.9
+* [H. Cohen, _A Course in Computational Algebraic Number Theory_][cohen1993], Algorithm 2.2.9
 -/
 
 public meta section

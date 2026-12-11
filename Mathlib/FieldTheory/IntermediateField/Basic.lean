@@ -571,8 +571,12 @@ theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').field
   rfl
 
 variable {f} in
-@[simp]
 theorem mem_fieldRange {y : L'} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+variable {f} in
+@[simp]
+theorem mem_fieldRange' {y : L'} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 /-- The isomorphism from `L` to the field range of the `AlgHom` `f`, sending `x` to `f x`. -/
@@ -641,9 +645,11 @@ theorem aeval_coe {R : Type*} [CommSemiring R] [Algebra R K] [Algebra R L] [IsSc
     (x : S) (P : R[X]) : aeval (x : L) P = aeval x P :=
   aeval_algHom_apply (S.val.restrictScalars R) x P
 
-/-- The map `E → F` when `E` is an intermediate field contained in the intermediate field `F`.
+/--
+The map `E → F` when `E` is an intermediate field contained in the intermediate field `F`.
 
-This is the intermediate field version of `Subalgebra.inclusion`. -/
+This is the intermediate field version of `Subalgebra.inclusion`.
+-/
 def inclusion {E F : IntermediateField K L} (hEF : E ≤ F) : E →ₐ[K] F :=
   Subalgebra.inclusion hEF
 

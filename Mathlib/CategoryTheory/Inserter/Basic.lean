@@ -26,7 +26,7 @@ building block for bicategorical limits of categories.
 
 ## References
 
-* [nLab, *inserter*](https://ncatlab.org/nlab/show/inserter).
+* [nLab, _inserter_](https://ncatlab.org/nlab/show/inserter).
 
 ## TODO
 
@@ -41,7 +41,7 @@ namespace CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D]
 
-/-- The *inserter* of a pair of parallel functors `F G : C ⥤ D` is the
+/-- The _inserter_ of a pair of parallel functors `F G : C ⥤ D` is the
 category of arrows `F.obj K ⟶ G.obj K`, with morphisms `K ⟶ K'` making the
 obvious square commute as morphims. -/
 structure Inserter (F G : C ⥤ D) where
