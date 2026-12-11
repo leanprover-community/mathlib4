@@ -185,7 +185,7 @@ section Pow
 @[to_additive]
 instance NonemptyInterval.instPPow [Semigroup α] [Preorder α] [MulLeftMono α] [MulRightMono α] :
     Pow (NonemptyInterval α) ℕ+ :=
-  ⟨fun s n => ⟨s.toProd ^ n, ppow_le_ppow_left' s.fst_le_snd _⟩⟩
+  ⟨fun s n => ⟨s.toProd ^ n, ppow_le_ppow_left s.fst_le_snd _⟩⟩
 
 variable [Monoid α] [Preorder α]
 

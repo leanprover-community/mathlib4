@@ -69,9 +69,9 @@ theorem pow_lt_one_of_lt {a : M} {n : ℕ} (h : a < 1) (hn : n ≠ 0) : a ^ n < 
 
 end Left
 
-@[to_additive psmul_nonneg] alias one_le_ppow_of_one_le' := Left.one_le_ppow_of_le
-@[to_additive psmul_nonpos] alias ppow_le_one' := Left.ppow_le_one_of_le
-@[to_additive psmul_neg] alias ppow_lt_one' := Left.ppow_lt_one_of_lt
+@[to_additive psmul_nonneg] alias one_le_ppow_of_one_le := Left.one_le_ppow_of_le
+@[to_additive psmul_nonpos] alias ppow_le_one := Left.ppow_le_one_of_le
+@[to_additive psmul_neg] alias ppow_lt_one := Left.ppow_lt_one_of_lt
 @[to_additive nsmul_nonneg] alias one_le_pow_of_one_le := Left.one_le_pow_of_le
 @[to_additive] alias pow_le_one := Left.pow_le_one_of_le
 @[to_additive] alias pow_lt_one := Left.pow_lt_one_of_lt
@@ -207,7 +207,7 @@ section CovariantLESwap
 variable [Preorder β] [MulLeftMono M] [MulRightMono M]
 
 @[to_additive (attr := mono, gcongr, to_dual self) psmul_le_psmul_right]
-theorem ppow_le_ppow_left' {M : Type*} [Semigroup M] [Preorder M] [MulLeftMono M] [MulRightMono M]
+theorem ppow_le_ppow_left {M : Type*} [Semigroup M] [Preorder M] [MulLeftMono M] [MulRightMono M]
     {a b : M} (hab : a ≤ b) (i : ℕ+) : a ^ i ≤ b ^ i := by
   induction i using Semigroup.ppow_induction a generalizing b with
   | h1 => simp [hab]
