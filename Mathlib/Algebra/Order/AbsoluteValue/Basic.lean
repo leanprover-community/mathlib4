@@ -331,7 +331,7 @@ section OrderedSemiring
 
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]
 
-/-- An absolute value on a semiring `R` without zero divisors is *nontrivial* if it takes
+/-- An absolute value on a semiring `R` without zero divisors is _nontrivial_ if it takes
 a value `≠ 1` on a nonzero element.
 
 This has the advantage over `v ≠ .trivial` that it does not require decidability

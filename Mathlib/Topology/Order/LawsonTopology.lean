@@ -40,7 +40,7 @@ It is shown that `Topology.WithLawson α` is an instance of `Topology.IsLawson`.
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
 
 ## Tags
 

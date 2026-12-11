@@ -511,7 +511,7 @@ end
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms,
 and denote `n := nilRank φ`.
 
-An element `x : L` is *nil-regular* with respect to `φ`
+An element `x : L` is _nil-regular_ with respect to `φ`
 if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero. -/
 def IsNilRegular (x : L) : Prop :=
   (φ x).charpoly.coeff (nilRank φ) ≠ 0

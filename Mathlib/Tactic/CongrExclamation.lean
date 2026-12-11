@@ -158,7 +158,7 @@ structure Congr!.Config where
   should generate equalities even if the types do not look plausibly equal.
 
   We have a heuristic in the main congruence generator that types
-  `α` and `β` are *plausibly equal* according to the following algorithm:
+  `α` and `β` are _plausibly equal_ according to the following algorithm:
 
   * If the types are both propositions, they are plausibly equal (`Iff`s are plausible).
   * If the types are from different universes, they are not plausibly equal.

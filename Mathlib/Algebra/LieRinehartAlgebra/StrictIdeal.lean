@@ -32,9 +32,9 @@ ideals exist, see [albuquerque_barreiro_calderon_sanchez_2021].
 ## References
 
 * [J. L. Castiglioni, X. García-Martínez, M. Ladra,
-  *Universal central extensions of Lie-Rinehart algebras*][castiglioni_garcia-martinez_ladra_2018]
+  _Universal central extensions of Lie-Rinehart algebras_][castiglioni_garcia-martinez_ladra_2018]
 * [H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
-  *Split Lie-Rinehart algebras*][albuquerque_barreiro_calderon_sanchez_2021]
+  _Split Lie-Rinehart algebras_][albuquerque_barreiro_calderon_sanchez_2021]
 -/
 
 public section

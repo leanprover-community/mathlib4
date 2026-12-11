@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Measure.Regular
 /-!
 # Measures invariant under group actions
 
-A measure `μ : Measure α` is said to be *invariant* under an action of a group `G` if scalar
+A measure `μ : Measure α` is said to be _invariant_ under an action of a group `G` if scalar
 multiplication by `c : G` is a measure-preserving map for all `c`. In this file we define a
 typeclass for measures invariant under action of an (additive or multiplicative) group and prove
 some basic properties of such measures.

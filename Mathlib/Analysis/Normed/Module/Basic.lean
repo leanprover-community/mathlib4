@@ -266,7 +266,7 @@ section NormedAlgebra
 /-- A normed algebra `𝕜'` over `𝕜` is normed module that is also an algebra.
 
 See the implementation notes for `Algebra` for a discussion about non-unital algebras. Following
-the strategy there, a non-unital *normed* algebra can be written as:
+the strategy there, a non-unital _normed_ algebra can be written as:
 ```lean
 variable [NormedField 𝕜] [NonUnitalSeminormedRing 𝕜']
 variable [NormedSpace 𝕜 𝕜'] [SMulCommClass 𝕜 𝕜' 𝕜'] [IsScalarTower 𝕜 𝕜' 𝕜']

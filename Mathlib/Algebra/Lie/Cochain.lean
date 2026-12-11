@@ -30,7 +30,7 @@ general theory of Lie algebra cohomology.
 
 ## References
 
-* [H. Cartan, S. Eilenberg, *Homological Algebra*][cartan-eilenberg-1956]
+* [H. Cartan, S. Eilenberg, _Homological Algebra_][cartan-eilenberg-1956]
 -/
 
 @[expose] public section
