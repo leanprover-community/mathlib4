@@ -556,7 +556,7 @@ theorem _root_.IsFractional.psmul {I : Submodule R P} (n : ℕ+) (h : IsFraction
 instance : SMul ℕ+ (FractionalIdeal S P) where smul n I := ⟨n • ↑I, I.isFractional.psmul n⟩
 
 @[norm_cast]
-theorem coe_psmul (n : ℕ+) (I : FractionalIdeal S P) :
+theorem coeToSubmodule_psmul (n : ℕ+) (I : FractionalIdeal S P) :
     (↑(n • I) : Submodule R P) = n • (I : Submodule R P) :=
   rfl
 
@@ -649,7 +649,8 @@ instance : Pow (FractionalIdeal S P) ℕ+ :=
   ⟨fun I n => ⟨(I : Submodule R P) ^ n, I.isFractional.ppow n⟩⟩
 
 @[simp, norm_cast]
-theorem coe_ppow (I : FractionalIdeal S P) (n : ℕ+) : ↑(I ^ n) = (I : Submodule R P) ^ n :=
+theorem coeToSubmodule_ppow (I : FractionalIdeal S P) (n : ℕ+) :
+    ↑(I ^ n) = (I : Submodule R P) ^ n :=
   rfl
 
 instance : Pow (FractionalIdeal S P) ℕ :=
@@ -677,8 +678,9 @@ theorem coeToSubmodule_natCast (n : ℕ) : ((n : FractionalIdeal S P) : Submodul
 
 instance commSemiring : CommSemiring (FractionalIdeal S P) :=
   Function.Injective.commSemiring _ Subtype.coe_injective coeToSubmodule_zero coeToSubmodule_one
-    coeToSubmodule_add coeToSubmodule_mul (fun _ _ => coe_psmul _ _)
-    (fun _ _ => coeToSubmodule_nsmul _ _) coe_ppow coeToSubmodule_pow coeToSubmodule_natCast
+    coeToSubmodule_add coeToSubmodule_mul (fun _ _ => coeToSubmodule_psmul _ _)
+    (fun _ _ => coeToSubmodule_nsmul _ _) coeToSubmodule_ppow coeToSubmodule_pow
+    coeToSubmodule_natCast
 
 instance : CanonicallyOrderedAdd (FractionalIdeal S P) where
   exists_add_of_le h := ⟨_, (sup_eq_right.mpr h).symm⟩
