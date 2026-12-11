@@ -61,33 +61,58 @@ end Ring
 section IsNonarchimedean
 
 open Finset Polynomial in
+/-- A nonarchimedean, power-multiplicative ring seminorm bounded by `1` on the base ring is
+bounded by `1` on integral elements. -/
+lemma IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul {A B S F : Type*}
+    [CommRing A] [Ring B] [Algebra A B] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+    [FunLike F B S] [RingSeminormClass F B S] {f : F} (hf : IsNonarchimedean f)
+    (hpow : IsPowMul f) (hR : ∀ r : A, f (algebraMap A B r) ≤ 1)
+    {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
+  obtain ⟨p, hp, hpx⟩ := hx
+  by_contra! h
+  have hxpos : 0 < f x := one_pos.trans h
+  -- The base bound and submultiplicativity give the exponent-zero case.
+  have hf_one : f (1 : B) = 1 := by
+    refine le_antisymm (by simpa using hR 1) ((mul_le_mul_iff_left₀ hxpos).mp ?_)
+    simpa using map_mul_le_mul f (1 : B) x
+  have hxpow (n : ℕ) : f (x ^ n) = f x ^ n := by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simpa only [pow_zero] using hf_one
+    · exact hpow x hn
+  let term (i : ℕ) := algebraMap A B (p.coeff i) * x ^ i
+  -- If the leading term determines the value of the sum, then evaluating the monic
+  -- polynomial at its root gives `0 = f x ^ p.natDegree`, contradicting positivity.
+  suffices f (∑ i ∈ range (p.natDegree + 1), term i) = f (term p.natDegree) by
+    refine (pow_pos hxpos p.natDegree).ne ?_
+    simpa [term, ← eval₂_eq_sum_range, hpx, hp.coeff_natDegree, hxpow]
+  -- Every lower term is bounded by the corresponding power of `f x`, since its
+  -- coefficient has value at most `1`. These powers are strictly increasing.
+  refine hf.apply_sum_eq_of_lt term (map_neg_eq_map f) (self_mem_range_succ p.natDegree)
+    fun j hj hjn ↦ ?_
+  simp only [term, hp.coeff_natDegree, map_one, one_mul, hxpow]
+  calc f (algebraMap A B (p.coeff j) * x ^ j)
+    _ ≤ f (algebraMap A B (p.coeff j)) * f x ^ j := by
+      simpa only [hxpow] using map_mul_le_mul f (algebraMap A B (p.coeff j)) (x ^ j)
+    _ ≤ f x ^ j := mul_le_of_le_one_left (pow_nonneg hxpos.le _) (hR _)
+    _ < f x ^ p.natDegree := pow_lt_pow_right₀ h <| by lia [mem_range.mp hj]
+
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
 lemma IsNonarchimedean.apply_le_one_of_isIntegral {A B S : Type*} [CommRing A] [Ring B]
     [Algebra A B] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
     {f : AbsoluteValue B S} (hf : IsNonarchimedean f) (hR : ∀ r, f (algebraMap A B r) ≤ 1)
     {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
-  obtain ⟨p, hp, hpx⟩ := hx
-  by_contra! h
-  have : Nontrivial B := ⟨x, algebraMap A B 0, by grind⟩
-  have hneg (b : B) : f (-b) = f b := by
-    simp only [← sq_eq_sq₀ (f.nonneg _) (f.nonneg _), sq, ← map_mul, neg_mul_neg]
+  rcases subsingleton_or_nontrivial B with hB | hB
+  · simp [Subsingleton.elim x 0]
+  let : RingSeminormClass (AbsoluteValue B S) B S := { AbsoluteValue.subadditiveHomClass with
+    map_zero v := v.map_zero
+    map_neg_eq_map v b := by
+      simp only [← sq_eq_sq₀ (v.nonneg (-b)) (v.nonneg b), sq, ← map_mul, neg_mul_neg]
+    map_mul_le_mul v a b := (v.map_mul a b).le }
   let : MonoidHomClass (AbsoluteValue B S) B S := { AbsoluteValue.mulHomClass with
     map_one v :=
       v.map_one_of_isLeftRegular (strictMono_mul_left_of_pos (v.pos one_ne_zero)).injective }
-  let term (i : ℕ) := algebraMap A B (p.coeff i) * x ^ i
-  -- If the leading term determines the value of the sum, then evaluating the monic
-  -- polynomial at its root gives `0 = f x ^ p.natDegree`, contradicting positivity.
-  suffices f (∑ i ∈ range (p.natDegree + 1), term i) = f (term p.natDegree) by
-    refine (pow_pos (one_pos.trans h) p.natDegree).ne ?_
-    simpa [term, ← eval₂_eq_sum_range, hpx, hp.coeff_natDegree]
-  -- Every lower term is bounded by the corresponding power of `f x`, since its
-  -- coefficient has value at most `1`. These powers are strictly increasing.
-  refine hf.apply_sum_eq_of_lt term hneg (self_mem_range_succ p.natDegree) fun j hj hjn ↦ ?_
-  simp only [term, map_mul, map_pow, hp.coeff_natDegree, map_one, one_mul]
-  calc f (algebraMap A B (p.coeff j)) * f x ^ j
-    _ ≤ f x ^ j := mul_le_of_le_one_left (pow_nonneg (f.nonneg _) _) (hR _)
-    _ < f x ^ p.natDegree := pow_lt_pow_right₀ h <| by lia [mem_range.mp hj]
+  exact hf.apply_le_one_of_isIntegral_of_isPowMul (IsPowMul.ofHom f) hR hx
 
 end IsNonarchimedean
 
