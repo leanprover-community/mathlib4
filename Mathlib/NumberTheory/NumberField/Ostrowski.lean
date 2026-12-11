@@ -55,7 +55,7 @@ for some `v : HeightOneSpectrum (𝓞 K)`. -/
 open Finset Polynomial in
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
-@[deprecated IsPowMul.ofHom +typeChanged (since := "2026-12-10")]
+@[deprecated IsPowMul.map_le_one_of_isIntegral +typeChanged (since := "2026-12-10")]
 lemma IsNonarchimedean.apply_le_one_of_isIntegral {R K : Type*} [CommRing R] [CommRing K]
     [Nontrivial K] [Algebra R K] {f : AbsoluteValue K ℝ} (_ : IsNonarchimedean f)
     (hR : ∀ r, f (algebraMap R K r) ≤ 1) {x : K} (hx : IsIntegral R x) : f x ≤ 1 :=
