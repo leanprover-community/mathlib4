@@ -13,6 +13,9 @@ public import Mathlib.Tactic.ClickSuggestions.TryPremises
 public import Mathlib.Tactic.ClickSuggestions.Unfold
 public import ProofWidgets.Component.OfRpcMethod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Point & click suggestions
 
@@ -28,11 +31,12 @@ so that it can be pasted into the editor when selected by the user.
 The `RefinedDiscrTree` lookup groups the results by match pattern and gives a score to each pattern.
 This is used to display the results in sections. The sections are ordered by this score.
 Within each section, the lemmas are sorted by
-- lemmas with fewer extra goals come first
-- left-to-right rewrites come before right-to-left rewrites
-- shorter lemma names come first
-- shorter replacement expressions come first (when taken as a string)
-- alphabetically ordered by lemma name
+
+* lemmas with fewer extra goals come first
+* left-to-right rewrites come before right-to-left rewrites
+* shorter lemma names come first
+* shorter replacement expressions come first (when taken as a string)
+* alphabetically ordered by lemma name
 
 The lemmas are optionally filtered to avoid duplicate rewrites, or trivial rewrites. This
 is controlled by the filter button on the top right of the results.
@@ -41,16 +45,16 @@ When a rewrite lemma introduces new goals, these are shown after a `⊢`.
 
 ## TODO
 
-- When selecting the whole goal, or a whole hypothesis, try running `symm` before library search.
-- Improve user extensibility:
-  - Modifying which tactics are suggested.
-  - Modifying which lemmas are suggested.
-- The `n` in `nth_rw` can be incorrect when the lemma has too many implicit arguments, such as
+* When selecting the whole goal, or a whole hypothesis, try running `symm` before library search.
+* Improve user extensibility:
+  * Modifying which tactics are suggested.
+  * Modifying which lemmas are suggested.
+* The `n` in `nth_rw` can be incorrect when the lemma has too many implicit arguments, such as
   `add_pos_of_left` or `and_comm`.
-- When selecting multiple expressions, consider doing a rewrite at all these expressions.
-- It may be possible to have integrated support for creating sequences of `calc` blocks,
+* When selecting multiple expressions, consider doing a rewrite at all these expressions.
+* It may be possible to have integrated support for creating sequences of `calc` blocks,
   using the suggested rewrites.
-- Detect whether we are in `conv` mode, by detecting the relevant mdata.
+* Detect whether we are in `conv` mode, by detecting the relevant mdata.
   Though the suggestions seem to work mostly fine in conv mode already.
 -/
 
@@ -125,16 +129,13 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
   let some onGoal := props.goals.findFinIdx? (·.mvarId == loc.mvarId) |
     return .text "#click_suggestions: please reload the tactic state"
   let goal := props.goals[onGoal]
-  let onGoal := if onGoal.val != 0 then some onGoal.val else none
   let some goalsAt := (FileWorker.findGoalsAt? doc (doc.meta.text.lspPosToUtf8Pos props.pos)).get |
     return .text "Internal #click_suggestions error: could not find any goal at the cursor position"
-  let some { ctxInfo := { parentDecl?, .. }, useAfter, tacticInfo := { stx, .. }, .. } :=
+  let some goalsAt :=
     goalsAt.find? fun { useAfter, tacticInfo, .. } ↦
       let goals := if useAfter then tacticInfo.goalsAfter else tacticInfo.goalsBefore
       goals.contains loc.mvarId
     | return .text "#click_suggestions: Please reload the tactic state"
-  -- Focus with a `·` if there are multiple goals, or the previous tactic was also a `·`.
-  let focus := onGoal.isNone && (2 ≤ props.goals.size || stx.isOfKind ``cdot)
   goal.ctx.val.runMetaM {} do withConfig Elab.Term.setElabConfig do loc.mvarId.withContext do
     let (statusHtml, statusToken) ← mkRefreshComponent
     let (solvedHtml, solvedToken) ← mkRefreshComponent
@@ -145,10 +146,11 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
         Meta.viewSubexpr (fun _ e ↦ exprToHtml e) loc.pos (← loc.rootExpr)
     let html ← mkRefreshComponentM
       (.text "#click_suggestions has started searching.") fun masterToken ↦ do
-      (generateSuggestions loc parentDecl? masterToken).run {
-        onGoal, focus, masterToken, statusToken, solvedToken
-        stx := if useAfter then some ⟨stx⟩ else none
-        «meta» := doc.meta
+      (generateSuggestions loc goalsAt.ctxInfo.parentDecl? masterToken).run {
+        onGoal, masterToken, statusToken, solvedToken, goalsAt
+        fileMap := doc.meta.text
+        fileVersion := doc.versionedIdentifier
+        numGoals := props.goals.size
         cursorPos := props.pos
         goal := loc.mvarId
         hyp? := loc.fvarId?

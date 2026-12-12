@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hermite polynomials
 
@@ -29,6 +32,9 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
   even, equivalent to `Polynomial.coeff_hermite_explicit`.
 * `Polynomial.monic_hermite`: for all `n`, `hermite n` is monic.
 * `Polynomial.degree_hermite`: for all `n`, `hermite n` has degree `n`.
+* `Polynomial.derivative_hermite`: for all `n`, `derivative (hermite n) = n * hermite (n - 1)`.
+* `Polynomial.hermite_add_two`: three-term recurrence relation: for all `n`,
+    `hermite (n + 2) = X * hermite (n + 1) - (n + 1) * hermite n`.
 
 ## References
 
@@ -38,7 +44,6 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
 @[expose] public section
 
 noncomputable section
-
 open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
@@ -50,8 +55,8 @@ noncomputable def hermite : ℕ → Polynomial ℤ
 
 /-- The recursion `hermite (n+1) = (x - d/dx) (hermite n)` -/
 @[simp]
-theorem hermite_succ (n : ℕ) : hermite (n + 1) = X * hermite n - derivative (hermite n) := by
-  rw [hermite]
+theorem hermite_succ (n : ℕ) : hermite (n + 1) = X * hermite n - derivative (hermite n) :=
+  rfl
 
 theorem hermite_eq_iterate (n : ℕ) : hermite n = (fun p => X * p - derivative p)^[n] 1 := by
   induction n with
@@ -63,11 +68,29 @@ theorem hermite_zero : hermite 0 = C 1 :=
   rfl
 
 theorem hermite_one : hermite 1 = X := by
-  rw [hermite_succ, hermite_zero]
-  simp only [map_one, mul_one, derivative_one, sub_zero]
+  simp
+
+theorem derivative_hermite_add_one (n : ℕ) :
+    derivative (hermite (n + 1)) = (n + 1) * hermite n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [hermite_succ (n + 1), derivative_sub, derivative_mul, ih]
+    simp
+    ring
+
+/-- The derivative of a Hermite polynomial: `derivative (hermite n) = n * hermite (n - 1)`. -/
+theorem derivative_hermite (n : ℕ) : derivative (hermite n) = n * hermite (n - 1) := by
+  cases n with
+  | zero => simp
+  | succ n => rw [derivative_hermite_add_one, Nat.add_sub_cancel, Nat.cast_succ]
+
+/-- The three-term recurrence `hermite (n + 2) = X * hermite (n + 1) - (n + 1) * hermite n`. -/
+theorem hermite_add_two (n : ℕ) :
+    hermite (n + 2) = X * hermite (n + 1) - (n + 1 : ℤ[X]) * hermite n := by
+  rw [hermite_succ (n + 1), derivative_hermite_add_one]
 
 /-! ### Lemmas about `Polynomial.coeff` -/
-
 
 section coeff
 

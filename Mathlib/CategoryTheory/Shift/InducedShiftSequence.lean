@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Shift.ShiftSequence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Induced shift sequences
 
 When `G : C ⥤ A` is a functor from a category equipped with a shift by a
@@ -125,7 +128,6 @@ lemma induced_shiftIso_hom_app_obj (n a a' : M) (ha' : n + a = a') (X : C) :
         (G.shiftIso n a a' ha').hom.app X ≫ (e' a').inv.app X := by
   apply induced.shiftIso_hom_app_obj
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma induced_shiftMap {n : M} {X Y : C} (f : X ⟶ Y⟦n⟧) (a a' : M) (h : n + a = a') :
     letI := induced e M F' e'

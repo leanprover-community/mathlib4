@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Smooth embeddings
 
 In this file, we define `C^n` embeddings between `C^n` manifolds.
@@ -36,6 +39,7 @@ This will be useful to define embedded submanifolds.
   https://math.stackexchange.com/a/3769328 for counterexamples.
 
 ## TODO
+
 * `IsSmoothEmbedding.comp`: the composition of smooth embeddings (between Banach manifolds)
   is a smooth embedding
 * `IsLocalDiffeomorph.isSmoothEmbedding`, `Diffeomorph.isSmoothEmbedding`:

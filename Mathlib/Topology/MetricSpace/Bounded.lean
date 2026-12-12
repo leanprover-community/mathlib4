@@ -12,13 +12,16 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Bornology
 public import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Boundedness in (pseudo)-metric spaces
 
 This file contains one definition, and various results on boundedness in pseudo-metric spaces.
+
 * `Metric.diam s` : The `iSup` of the distances of members of `s`.
   Defined in terms of `ediam`, for better handling of the case when it should be infinite.
-
 * `isBounded_iff_subset_closedBall`: a non-empty set is bounded if and only if
   it is included in some closed ball
 * describing the cobounded filter, relating to the cocompact filter
@@ -451,6 +454,14 @@ then `ENNReal.ofReal C` bounds the emetric diameter of this set. -/
 theorem ediam_le_of_forall_dist_le {C : ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ C) :
     ediam s ≤ ENNReal.ofReal C :=
   ediam_le fun x hx y hy => (edist_dist x y).symm ▸ ENNReal.ofReal_le_ofReal (h x hx y hy)
+
+/-- The emetric diameter of a closed ball of radius `r` is at most `2 * ENNReal.ofReal r`. -/
+theorem ediam_closedBall_le {r : ℝ} : ediam (closedBall x r) ≤ 2 * ENNReal.ofReal r := by
+  grw [closedBall_subset_closedEBall, ediam_closedEBall_le]
+
+/-- The emetric diameter of an open ball of radius `r` is at most `2 * ENNReal.ofReal r`. -/
+theorem ediam_ball_le {r : ℝ} : ediam (ball x r) ≤ 2 * ENNReal.ofReal r := by
+  grw [ball_subset_closedBall, ediam_closedBall_le]
 
 /-- If the distance between any two points in a set is bounded by some non-negative constant,
 this constant bounds the diameter. -/

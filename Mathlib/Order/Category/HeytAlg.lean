@@ -19,7 +19,6 @@ This file defines `HeytAlg`, the category of Heyting algebras.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory Order
@@ -85,13 +84,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : HeytAlg} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : HeytAlg} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : HeytAlg} (f : X ⟶ Y) :
     (forget HeytAlg).map f = (f : _ → _) := rfl
 
@@ -155,13 +151,13 @@ instance : Inhabited HeytAlg :=
 @[simps]
 instance hasForgetToLat : HasForget₂ HeytAlg BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom
+  forget₂.map f := BddDistLat.ofHom f.hom.toBoundedLatticeHom
 
 /-- Constructs an isomorphism of Heyting algebras from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : HeytAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toHeytingHom
+  inv := ofHom e.symm.toHeytingHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 

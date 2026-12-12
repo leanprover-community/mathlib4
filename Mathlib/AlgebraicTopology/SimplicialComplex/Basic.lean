@@ -13,6 +13,9 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Abstract Simplicial complexes
 
@@ -38,7 +41,6 @@ name `Geometry.SimplicialComplex` using affine combinations in another file.
 -/
 
 @[expose] public section
-
 
 open Finset Set
 
@@ -145,7 +147,6 @@ def map {α β : Type*} [DecidableEq β] (K : PreAbstractSimplicialComplex α) (
       exact ⟨t', (K.isRelLowerSet_faces hs').2 ht' (Finset.image_nonempty.mp ht), rfl⟩
 
 end PreAbstractSimplicialComplex
-
 
 /--
 An `AbstractSimplicialComplex` is a `PreAbstractSimplicialComplex` which contains all singletons.

@@ -9,12 +9,14 @@ public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Algebra.Ring.Opposite
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # If `C` is preadditive, `Cᵒᵖ` has a natural preadditive structure.
 -/
 
 @[expose] public section
-
 
 open Opposite
 
@@ -34,9 +36,9 @@ example : (instPreadditiveOpposite C).preadditiveHasZeroMorphisms =
   with_reducible_and_instances rfl
 
 instance moduleEndLeft {X Y : C} : Module (End X)ᵐᵒᵖ (X ⟶ Y) where
-  smul_add _ _ _ := Preadditive.comp_add _ _ _ _ _ _
+  smul_add _ _ _ := Preadditive.comp_add ..
   smul_zero _ := Limits.comp_zero
-  add_smul _ _ _ := Preadditive.add_comp _ _ _ _ _ _
+  add_smul _ _ _ := Preadditive.add_comp ..
   zero_smul _ := Limits.zero_comp
 
 @[simp]
@@ -47,7 +49,6 @@ theorem unop_add {X Y : Cᵒᵖ} (f g : X ⟶ Y) : (f + g).unop = f.unop + g.uno
 theorem unop_sub {X Y : Cᵒᵖ} (f g : X ⟶ Y) : (f - g).unop = f.unop - g.unop :=
   rfl
 
-@[simp]
 theorem unop_zsmul {X Y : Cᵒᵖ} (k : ℤ) (f : X ⟶ Y) : (k • f).unop = k • f.unop :=
   rfl
 
@@ -63,7 +64,6 @@ theorem op_add {X Y : C} (f g : X ⟶ Y) : (f + g).op = f.op + g.op :=
 theorem op_sub {X Y : C} (f g : X ⟶ Y) : (f - g).op = f.op - g.op :=
   rfl
 
-@[simp]
 theorem op_zsmul {X Y : C} (k : ℤ) (f : X ⟶ Y) : (k • f).op = k • f.op :=
   rfl
 
