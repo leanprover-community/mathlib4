@@ -6,7 +6,9 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.RingTheory.Jacobson.Ring
-public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.KrullDimension.Basic
+
+import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -177,7 +179,7 @@ lemma Ring.KrullDimLE.isField_of_isReduced [IsReduced R] [IsLocalRing R] : IsFie
     nilradical_eq_zero, Ideal.zero_eq_bot]
 
 instance PrimeSpectrum.unique_of_ringKrullDimLE_zero [IsLocalRing R] : Unique (PrimeSpectrum R) :=
-  ⟨⟨IsLocalRing.closedPoint _⟩,
+  ⟨⟨IsLocalRing.maximalIdeal R, inferInstance⟩,
     fun _ ↦ PrimeSpectrum.ext (Ring.KrullDimLE.eq_maximalIdeal_of_isPrime _)⟩
 
 lemma PrimeSpectrum.subsingleton_iff_isField_of_isReduced
