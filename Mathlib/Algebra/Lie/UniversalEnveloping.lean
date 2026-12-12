@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Universal enveloping algebra
 
@@ -139,7 +142,7 @@ theorem lift_unique (g : UniversalEnvelopingAlgebra R L →ₐ[R] A) : g ∘ ι 
   refine Iff.trans ?_ (lift R).symm_apply_eq
   constructor <;> intro h <;> ext <;> simp [← h]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : UniversalEnvelopingAlgebra R L →ₐ[R] A}
     (h :

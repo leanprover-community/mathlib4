@@ -194,7 +194,7 @@ theorem setToL1_mono_left' [OrderClosedTopology G''] {T T' : Set α → E →L[�
     exact hTT' s hs hμs c
   | @add f g hf hg _ hf_le hg_le =>
     rw [(setToL1 hT).map_add, (setToL1 hT').map_add]
-    exact add_le_add hf_le hg_le
+    gcongr
   | isClosed => exact isClosed_le (setToL1 hT).continuous (setToL1 hT').continuous
 
 theorem setToL1_mono_left [OrderClosedTopology G''] {T T' : Set α → E →L[ℝ] G''} {C C' : ℝ}

@@ -10,6 +10,9 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Simp Lemmas With Weak Keys Library Note
 
 This file contains a library note explaining how to handle `simp` lemmas that have "weak keys".
@@ -25,6 +28,6 @@ For example, `simp` might spend a lot of time on failing typeclass instance synt
 As a replacement, one can use `scoped simp` with an appropriate namespace.
 See also the following PRs:
 
-- https://github.com/leanprover-community/mathlib4/pull/15620
-- https://github.com/leanprover-community/mathlib4/pull/15631
+* https://github.com/leanprover-community/mathlib4/pull/15620
+* https://github.com/leanprover-community/mathlib4/pull/15631
 -/

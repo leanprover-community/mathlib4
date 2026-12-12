@@ -10,6 +10,9 @@ public import Mathlib.Probability.Distributions.SetBernoulli
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import Mathlib.Order.Interval.Set.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial random variables
 

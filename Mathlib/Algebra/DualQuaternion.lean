@@ -30,10 +30,12 @@ variable {R : Type*} [CommRing R]
 
 namespace Quaternion
 
-/-- The dual quaternions can be equivalently represented as a quaternion with dual coefficients,
+/--
+The dual quaternions can be equivalently represented as a quaternion with dual coefficients,
 or as a dual number with quaternion coefficients.
 
-See also `Matrix.dualNumberEquiv` for a similar result. -/
+See also `Matrix.dualNumberEquiv` for a similar result.
+-/
 def dualNumberEquiv : Quaternion (DualNumber R) ≃ₐ[R] DualNumber (Quaternion R) where
   toFun q :=
     (⟨q.re.fst, q.imI.fst, q.imJ.fst, q.imK.fst⟩, ⟨q.re.snd, q.imI.snd, q.imJ.snd, q.imK.snd⟩)

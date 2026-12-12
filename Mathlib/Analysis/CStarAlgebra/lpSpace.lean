@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `lp ∞ A` as a C⋆-algebra
 
 We place these here because, for reasons related to the import hierarchy, they should not be placed

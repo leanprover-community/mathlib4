@@ -36,9 +36,11 @@ def captureException (env : Environment) (s : ParserFn) (input : String) : Excep
   else
     .error ((s.mkError "end of input").toErrorMsg ictx)
 
-/-- Parse a string as a tactic sequence.
+/--
+Parse a string as a tactic sequence.
 
-This is a slight modification of `Parser.runParserCategory`. -/
+This is a slight modification of `Parser.runParserCategory`.
+-/
 def parseAsTacticSeq (env : Environment) (input : String) (fileName := "<input>") :
     Except String (TSyntax ``Lean.Parser.Tactic.tacticSeq) :=
   let p := andthenFn whitespace Tactic.tacticSeq.fn

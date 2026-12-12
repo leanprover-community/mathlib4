@@ -62,9 +62,11 @@ structure BiheytingHom (α β : Type*) [BiheytingAlgebra α] [BiheytingAlgebra �
   /-- The proposition that a bi-Heyting homomorphism preserves the difference operation. -/
   protected map_sdiff' : ∀ a b, toFun (a \ b) = toFun a \ toFun b
 
-/-- `HeytingHomClass F α β` states that `F` is a type of Heyting homomorphisms.
+/--
+`HeytingHomClass F α β` states that `F` is a type of Heyting homomorphisms.
 
-You should extend this class when you extend `HeytingHom`. -/
+You should extend this class when you extend `HeytingHom`.
+-/
 class HeytingHomClass (F α β : Type*) [HeytingAlgebra α] [HeytingAlgebra β] [FunLike F α β] : Prop
     extends LatticeHomClass F α β, BotHomClass F α β where
   /-- The proposition that a Heyting homomorphism preserves the Heyting implication. -/
@@ -79,7 +81,8 @@ protected def HeytingHom.ofClass [HeytingAlgebra α] [HeytingAlgebra β] [FunLik
 
 /-- `CoheytingHomClass F α β` states that `F` is a type of co-Heyting homomorphisms.
 
-You should extend this class when you extend `CoheytingHom`. -/
+You should extend this class when you extend `CoheytingHom`.
+-/
 class CoheytingHomClass (F α β : Type*) [CoheytingAlgebra α] [CoheytingAlgebra β] [FunLike F α β] :
     Prop
   extends LatticeHomClass F α β, TopHomClass F α β where
@@ -95,7 +98,8 @@ protected def CoheytingHom.ofClass [CoheytingAlgebra α] [CoheytingAlgebra β] [
 
 /-- `BiheytingHomClass F α β` states that `F` is a type of bi-Heyting homomorphisms.
 
-You should extend this class when you extend `BiheytingHom`. -/
+You should extend this class when you extend `BiheytingHom`.
+-/
 class BiheytingHomClass (F α β : Type*) [BiheytingAlgebra α] [BiheytingAlgebra β] [FunLike F α β] :
     Prop
   extends LatticeHomClass F α β where

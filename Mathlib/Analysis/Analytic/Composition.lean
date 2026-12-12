@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Analytic.CPolynomialDef
 public import Mathlib.Combinatorics.Enumerative.Composition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of analytic functions
 
@@ -221,7 +224,8 @@ theorem compAlongComposition_apply {n : ℕ} (q : FormalMultilinearSeries 𝕜 F
     (q.compAlongComposition p c) v = q c.length (p.applyComposition c v) :=
   rfl
 
-/-- Formal composition of two formal multilinear series. The `n`-th coefficient in the composition
+/--
+Formal composition of two formal multilinear series. The `n`-th coefficient in the composition
 is defined to be the sum of `q.compAlongComposition p c` over all compositions of
 `n`. In other words, this term (as a multilinear function applied to `v_0, ..., v_{n-1}`) is
 `∑'_{k} ∑'_{i₁ + ... + iₖ = n} qₖ (p_{i_1} (...), ..., p_{i_k} (...))`, where one puts all variables
@@ -510,10 +514,9 @@ theorem le_comp_radius_of_summable (q : FormalMultilinearSeries 𝕜 F G)
     le_radius_of_bound_nnreal _
       (∑' i : Σ n, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst) fun n => ?_
   calc
-    ‖FormalMultilinearSeries.comp q p n‖₊ * r ^ n ≤
-        ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
-      rw [tsum_fintype, ← Finset.sum_mul]
-      exact mul_le_mul' (nnNorm_sum_le _ _) le_rfl
+    ‖q.comp p n‖₊ * r ^ n ≤ ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
+      rw [tsum_fintype, ← Finset.sum_mul, FormalMultilinearSeries.comp]
+      grw [nnNorm_sum_le]
     _ ≤ ∑' i : Σ n : ℕ, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst :=
       NNReal.tsum_comp_le_tsum_of_inj hr sigma_mk_injective
 
@@ -528,7 +531,8 @@ deduce that the series for `q.comp p` indeed converges to `g ∘ f` when `q` is 
 This proof is a big reindexing argument of a sum. Since it is a bit involved, we define first
 the source of the change of variables (`compPartialSumSource`), its target
 (`compPartialSumTarget`) and the change of variables itself (`compChangeOfVariables`) before
-giving the main statement in `comp_partialSum`. -/
+giving the main statement in `comp_partialSum`.
+-/
 
 /-- Source set in the change of variables to compute the composition of partial sums of formal
 power series.
@@ -1112,14 +1116,16 @@ theorem blocksFun_sigmaCompositionAux (a : Composition n) (b : Composition a.len
   rw [blocksFun, get_eq_getElem, getElem_of_eq (getElem_splitWrtComposition _ _ _ _),
     getElem_drop, getElem_take]; rfl
 
-/-- Auxiliary lemma to prove that the composition of formal multilinear series is associative.
+/--
+Auxiliary lemma to prove that the composition of formal multilinear series is associative.
 
 Consider a composition `a` of `n` and a composition `b` of `a.length`. Grouping together some
 blocks of `a` according to `b` as in `a.gather b`, one can compute the total size of the blocks
 of `a` up to an index `sizeUpTo b i + j` (where the `j` corresponds to a set of blocks of `a`
 that do not fill a whole block of `a.gather b`). The first part corresponds to a sum of blocks
 in `a.gather b`, and the second one to a sum of blocks in the next block of
-`sigmaCompositionAux a b`. This is the content of this lemma. -/
+`sigmaCompositionAux a b`. This is the content of this lemma.
+-/
 theorem sizeUpTo_sizeUpTo_add (a : Composition n) (b : Composition a.length) {i j : ℕ}
     (hi : i < b.length) (hj : j < blocksFun b ⟨i, hi⟩) :
     sizeUpTo a (sizeUpTo b i + j) =
@@ -1160,7 +1166,8 @@ theorem sizeUpTo_sizeUpTo_add (a : Composition n) (b : Composition a.length) {i 
     simp only [sigmaCompositionAux, add_assoc]
     rw [getElem_of_eq (getElem_splitWrtComposition _ _ _ _), getElem_drop, getElem_take]
 
-/-- Natural equivalence between `(Σ (a : Composition n), Composition a.length)` and
+/--
+Natural equivalence between `(Σ (a : Composition n), Composition a.length)` and
 `(Σ (c : Composition n), Π (i : Fin c.length), Composition (c.blocksFun i))`, that shows up as a
 change of variables in the proof that composition of formal multilinear series is associative.
 

@@ -20,10 +20,8 @@ We prove several versions of Abel's summation formula.
 
 * `sum_mul_eq_sub_sub_integral_mul`: general statement of the formula for a sum between two
   (nonnegative) reals `a` and `b`.
-
 * `sum_mul_eq_sub_integral_mul`: a specialized version of `sum_mul_eq_sub_sub_integral_mul` for
   the case `a = 0`.
-
 * `sum_mul_eq_sub_integral_mul₀`: a specialized version of `sum_mul_eq_sub_integral_mul` for
   when the first coefficient of the sequence is `0`. This is useful for `ArithmeticFunction`.
 
@@ -31,7 +29,6 @@ Primed versions of the three results above are also stated for when the endpoint
 
 * `tendsto_sum_mul_atTop_nhds_one_sub_integral`: limit version of `sum_mul_eq_sub_integral_mul`
   when `a` tends to `∞`.
-
 * `tendsto_sum_mul_atTop_nhds_one_sub_integral₀`: limit version of `sum_mul_eq_sub_integral_mul₀`
   when `a` tends to `∞`.
 

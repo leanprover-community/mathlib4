@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Basic.SetLike.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Class of grading-preserving functions and isomorphisms
 
 We define `GradedFunLike F 𝒜 ℬ` where `𝒜` and `ℬ` represent some sort of grading. This class

@@ -42,7 +42,7 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
     all_goals grind [inv_pos, Nat.cast_pos]
 
-/-! ### Deprecated material -/
+/-! ## Deprecated material -/
 
 @[expose] public section
 
@@ -250,7 +250,8 @@ theorem admissible_of_one_lt_sumInv {p q r : ℕ+} (H : 1 < sumInv {p, q, r}) :
   apply admissible_of_one_lt_sumInv_aux hS _ H
   simp only [S, insert_eq_cons, length_sort, card_cons, card_singleton]
 
-/-- A multiset `{p,q,r}` of positive natural numbers
+/--
+A multiset `{p,q,r}` of positive natural numbers
 is a solution to `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1` if and only if
 it is `Admissible` which means it is one of:
 

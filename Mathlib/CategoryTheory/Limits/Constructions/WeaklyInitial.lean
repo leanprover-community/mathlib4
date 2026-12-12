@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions related to weakly initial objects
 
@@ -38,7 +41,8 @@ theorem has_weakly_initial_of_weakly_initial_set_and_hasProducts [HasProducts.{w
     {B : ι → C} (hB : ∀ A : C, ∃ i, Nonempty (B i ⟶ A)) : ∃ T : C, ∀ X, Nonempty (T ⟶ X) :=
   ⟨∏ᶜ B, fun X => ⟨Pi.π _ _ ≫ (hB X).choose_spec.some⟩⟩
 
-/-- If `C` has (small) wide equalizers and a weakly initial object, then it has an initial object.
+/--
+If `C` has (small) wide equalizers and a weakly initial object, then it has an initial object.
 
 The initial object is constructed as the wide equalizer of all endomorphisms on the given weakly
 initial object.

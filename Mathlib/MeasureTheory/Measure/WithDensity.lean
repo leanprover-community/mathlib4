@@ -71,7 +71,8 @@ to `+∞` on nonempty sets. Let `s = {x₀}` and `f` the indicator of `sᶜ`. Th
   `μ.withDensity f t ≥ μ.withDensity f {x} = ∫⁻ a in {x}, f a ∂μ = μ {x} = +∞`.
 
 One checks that `μ.withDensity f = μ`, while `μ.restrict s` gives zero mass to sets not
-containing `x₀`, and infinite mass to those that contain it. -/
+containing `x₀`, and infinite mass to those that contain it.
+-/
 
 theorem withDensity_apply' [SFinite μ] (f : α → ℝ≥0∞) (s : Set α) :
     μ.withDensity f s = ∫⁻ a in s, f a ∂μ := by

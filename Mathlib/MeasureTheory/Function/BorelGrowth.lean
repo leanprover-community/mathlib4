@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Borel Growth Lemma
 
@@ -26,9 +29,9 @@ regularity assumption on `S`.
 
 ## References
 
-- Lemma 2.4 in [Hayman, *Meromorphic functions*][MR164038].
+* Lemma 2.4 in {cite "MR164038"}[Hayman, _Meromorphic functions_].
 
-- Lemma 3.7 in Section VI.3 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677]
+* Lemma 3.7 in Section VI.3 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section

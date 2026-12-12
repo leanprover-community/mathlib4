@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The set lattice and (pre)images of functions
 

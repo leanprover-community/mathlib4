@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Ring.Semireal.Defs
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of semireal rings
 
@@ -20,7 +23,7 @@ and to ring preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 public section
@@ -28,7 +31,7 @@ public section
 variable (R : Type*)
 
 instance [NonAssocSemiring R] [Nontrivial R] [IsFormallyReal R] : IsSemireal R where
-  one_add_ne_zero := (one_ne_zero <| IsFormallyReal.eq_zero_of_add_right IsSumSq.one · ·)
+  one_add_ne_zero_of_isSumSq := (one_ne_zero <| IsFormallyReal.eq_zero_of_add_right IsSumSq.one · ·)
 
 section Semifield
 
@@ -39,7 +42,7 @@ theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
   mp _ := inferInstance
   mpr _ := .of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
     by_contra ha
-    apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
+    apply IsSumSq.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
     field_simp
     grind [pow_two]
 

@@ -13,6 +13,9 @@ public import Mathlib.Tactic.NormNum.GCD
 import Mathlib.GroupTheory.Perm.Closure
 import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cycle Types
 
@@ -20,8 +23,8 @@ In this file we define the cycle type of a permutation.
 
 ## Main definitions
 
-- `Equiv.Perm.cycleType σ` where `σ` is a permutation of a `Fintype`
-- `Equiv.Perm.partition σ` where `σ` is a permutation of a `Fintype`
+* `Equiv.Perm.cycleType σ` where `σ` is a permutation of a `Fintype`
+* `Equiv.Perm.partition σ` where `σ` is a permutation of a `Fintype`
 
 ## Main results
 

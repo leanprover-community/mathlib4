@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Unbundled.FiniteExtension
 public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # algNormOfAlgEquiv and invariantExtension
 
@@ -34,7 +37,7 @@ Let `K` be a nonarchimedean normed field and `L/K` be a finite algebraic extensi
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 

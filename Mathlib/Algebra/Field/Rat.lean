@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.NNRat.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The rational numbers form a field
 
 This file contains the field instance on the rational numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Tags
 

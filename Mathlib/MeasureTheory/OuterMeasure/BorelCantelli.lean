@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Borel-Cantelli lemma, part 1
 
@@ -16,13 +19,13 @@ then a.e. all points belong to finitely many sets of the family.
 
 We prove several versions of this lemma:
 
-- `MeasureTheory.ae_finite_setOfPred_mem`: as stated above;
-- `MeasureTheory.measure_limsup_cofinite_eq_zero`:
+* `MeasureTheory.ae_finite_setOfPred_mem`: as stated above;
+* `MeasureTheory.measure_limsup_cofinite_eq_zero`:
   in terms of `Filter.limsup` along `Filter.cofinite`;
-- `MeasureTheory.measure_limsup_atTop_eq_zero`:
+* `MeasureTheory.measure_limsup_atTop_eq_zero`:
   in terms of `Filter.limsup` along `(Filter.atTop : Filter ℕ)`.
 
-For the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+For the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`.
 -/
 
@@ -36,11 +39,11 @@ namespace MeasureTheory
 variable {α ι F : Type*} [FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α] [Countable ι] {μ : F}
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the cofinite filter is a null set.
 
-Note: for the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+Note: for the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`. -/
 theorem measure_limsup_cofinite_eq_zero {s : ι → Set α} (hs : ∑' i, μ (s i) ≠ ∞) :
     μ (limsup s cofinite) = 0 := by
@@ -53,18 +56,18 @@ theorem measure_limsup_cofinite_eq_zero {s : ι → Set α} (hs : ∑' i, μ (s 
     _ ≤ ∑' i : {i // i ∉ t}, μ (s i) := measure_iUnion_le _
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a sequence of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the `atTop` filter is a null set.
 
-Note: for the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+Note: for the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`. -/
 theorem measure_limsup_atTop_eq_zero {s : ℕ → Set α} (hs : ∑' i, μ (s i) ≠ ∞) :
     μ (limsup s atTop) = 0 := by
   rw [← Nat.cofinite_eq_atTop, measure_limsup_cofinite_eq_zero hs]
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then a.e. all points belong to finitely many sets of the family. -/
 theorem ae_finite_setOfPred_mem {s : ι → Set α} (h : ∑' i, μ (s i) ≠ ∞) :

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Ring.Cast
 
 import Mathlib.Order.Int.LeastGreatest
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Floor and ceil
 
@@ -20,7 +23,6 @@ We also provide `positivity` extensions to handle floor and ceil.
 * `FloorSemiring`: An ordered semiring with natural-valued floor and ceil.
 * `Nat.floor a`: Greatest natural `n` such that `n ≤ a`. Equal to `0` if `a < 0`.
 * `Nat.ceil a`: Least natural `n` such that `a ≤ n`.
-
 * `FloorRing`: A linearly ordered ring with integer-valued floor and ceil.
 * `Int.floor a`: Greatest integer `z` such that `z ≤ a`.
 * `Int.ceil a`: Least integer `z` such that `a ≤ z`.

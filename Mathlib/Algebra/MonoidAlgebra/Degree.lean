@@ -230,7 +230,8 @@ section SupDegree
 
 variable [SemilatticeSup B] [OrderBot B] (D : A → B)
 
-/-- Let `R` be a semiring, let `A` be an `AddZeroClass`, let `B` be an `OrderBot`,
+/--
+Let `R` be a semiring, let `A` be an `AddZeroClass`, let `B` be an `OrderBot`,
 and let `D : A → B` be a "degree" function.
 For an element `f : R[A]`, the element `supDegree f : B` is the supremum of all the elements in the
 support of `f`, or `⊥` if `f` is zero.
@@ -243,7 +244,8 @@ the induced linear order on `Lex A` equips `MvPolynomial` ring with a
 [monomial order](https://en.wikipedia.org/wiki/Monomial_order) (i.e. a linear order on `A`, the
 type of (monic) monomials in `R[A]`, that respects addition). We make use of this monomial order
 by taking `D := toLex`, and different monomial orders could be accessed via different type
-synonyms once they are added. -/
+synonyms once they are added.
+-/
 abbrev supDegree (f : R[A]) : B :=
   f.coeff.support.sup D
 
@@ -420,7 +422,7 @@ lemma supDegree_add_eq_right (h : p.supDegree D < q.supDegree D) :
 lemma leadingCoeff_add_eq_left (h : q.supDegree D < p.supDegree D) :
     (p + q).leadingCoeff D = p.leadingCoeff D := by
   obtain ⟨a, he⟩ := supDegree_mem_range D (ne_zero_of_not_supDegree_le h.not_ge)
-  rw [leadingCoeff, supDegree_add_eq_left h, coeff_add, Finsupp.add_apply, ← leadingCoeff,
+  rw [leadingCoeff, supDegree_add_eq_left h, coeff_add, add_apply, ← leadingCoeff,
     coeff_eq_zero_of_not_le_supDegree (D := D), add_zero]
   rw [← he, Function.apply_invFun_apply (f := D), he]; exact h.not_ge
 
@@ -450,7 +452,7 @@ lemma supDegree_sub_lt_of_leadingCoeff_eq (hD : D.Injective) {R} [Ring R] {p q :
   · rw [hd, sup_idem]
   · rw [← sub_eq_zero, ← leadingCoeff_eq_zero hD, leadingCoeff] at he
     refine fun h => he ?_
-    rwa [h, coeff_sub, Finsupp.sub_apply, ← leadingCoeff, hd, ← leadingCoeff, sub_eq_zero]
+    rwa [h, coeff_sub, sub_apply, ← leadingCoeff, hd, ← leadingCoeff, sub_eq_zero]
 
 lemma supDegree_leadingCoeff_sum_eq
     (hi : i ∈ s) (hmax : ∀ j ∈ s, j ≠ i → (f j).supDegree D < (f i).supDegree D) :

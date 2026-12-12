@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # From equality of integrals to equality of functions
 
 This file provides various statements of the general form "if two functions have the same integral

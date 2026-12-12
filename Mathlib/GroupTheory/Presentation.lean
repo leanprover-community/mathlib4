@@ -8,6 +8,9 @@ module
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
 public import Mathlib.GroupTheory.Generators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group presentations as data
 
@@ -33,7 +36,7 @@ a group presentation as data.
 
 ## References
 
-* [D. F. Holt, S. Rees, C. E. Röver, *Groups, Languages and Automata*][HoltReesRover2017], §1
+* {cite "HoltReesRover2017"}[D. F. Holt, S. Rees, C. E. Röver, _Groups, Languages and Automata_], §1
 
 ## Tags
 

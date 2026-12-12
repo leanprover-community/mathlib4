@@ -16,6 +16,9 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 import Mathlib.MeasureTheory.Group.Integral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fourier analysis on the additive circle
 

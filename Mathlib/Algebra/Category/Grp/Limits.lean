@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of (commutative) (additive) groups has all limits
 

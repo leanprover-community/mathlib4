@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Graph.Delete
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Edge cuts and bridges of graphs
 
@@ -161,7 +164,7 @@ end IsBridge
 section IsBond
 
 /-- A bond of a graph is a minimal nonempty edge-cut; see
-[Diestel, *Graph Theory*, Section 1.9][diestel2025]. -/
+{cite "diestel2025"}[Diestel, _Graph Theory_, Section 1.9]. -/
 @[expose]
 def IsBond (G : Graph α β) (F : Set β) : Prop := Minimal (fun F ↦ G.IsEdgeCut F ∧ F.Nonempty) F
 

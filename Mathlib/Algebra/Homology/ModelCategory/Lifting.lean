@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting properties in cochain complexes
 
@@ -21,6 +24,7 @@ i|   |p
  B ⟶ Y
    b
 ```
+
 Assume that there exists a degreewise lifting `B.X n ⟶ X.X n` for any `n : ℤ`,
 that `Q` is a cokernel of `i`, and `K` is a kernel of `p`. In this situation,
 we construct a cocycle in `Cocycle Q K 1` and show that there exists
@@ -127,6 +131,7 @@ lemma comp_coe_cocycle₁_comp :
 /--
 Consider a commutative square in the category `CochainComplex C ℤ`
 where `C` is an abelian category.
+
 ```
    t
  A ⟶ X

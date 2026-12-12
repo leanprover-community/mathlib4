@@ -83,7 +83,8 @@ end
 
 variable (G) [Fintype G]
 
-/-- The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
+/--
+The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
 
 (We postpone dividing by the size of the group as long as possible.)
 -/

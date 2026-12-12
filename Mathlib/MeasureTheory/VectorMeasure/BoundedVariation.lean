@@ -12,6 +12,9 @@ public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.MeasureTheory.VectorMeasure.AddContent
 import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vector valued Stieltjes measure associated to a bounded variation function
 
@@ -60,7 +63,7 @@ Using right limits ensures the right continuity, which is used to construct Stie
 
 open scoped Classical in
 /-- Auxiliary measure used to construct the vector measure associated to a bounded variation
-function. This is *not* the total variation of this measure in general, as we need to adjust things
+function. This is _not_ the total variation of this measure in general, as we need to adjust things
 when there is a bot element by adding a Dirac mass there. -/
 private noncomputable def measureAux (hf : BoundedVariationOn f univ) : Measure α :=
   if h : Nonempty α then (hf.stieltjesFunctionRightLim h.some).measure else 0
@@ -75,7 +78,7 @@ private instance (hf : BoundedVariationOn f univ) : IsFiniteMeasure hf.measureAu
   exact variationOnFromTo.abs_le_eVariationOn hf.rightLim
 
 /-- Given a bounded variation function `f`, we can construct a vector measure giving
-mass `f.rightLim v - f.rightLim a` to each open-closed interval `(a, b]`. This is *not* the
+mass `f.rightLim v - f.rightLim a` to each open-closed interval `(a, b]`. This is _not_ the
 measure associated to `f` in general, as we may need to adjust things at the bot element if
 there is one. -/
 private lemma exists_vectorMeasure_le_measureAux (hf : BoundedVariationOn f univ) :

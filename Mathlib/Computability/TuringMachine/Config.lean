@@ -209,7 +209,8 @@ it calls `f (n :: v)` as the exit test and `n+1 :: v` as the next state. At the 
 def rfind (f : Code) : Code :=
   comp pred <| comp (fix <| cons f <| cons succ tail) zero'
 
-/-- `prec f g` implements the `prec` (primitive recursion) operation of partial recursive
+/--
+`prec f g` implements the `prec` (primitive recursion) operation of partial recursive
 functions. `prec f g` evaluates as:
 
 * `prec f g [] = [f []]`
@@ -230,7 +231,8 @@ we evaluate the function from the bottom up, with initial state `0 :: n :: f v :
 number counts up, providing arguments for the applications to `g`, while the second number counts
 down, providing the exit condition (this is the initial `b` in the return value of `G`, which is
 stripped by `fix`). After the `fix` is complete, the final state is `n :: 0 :: res :: v` where
-`res` is the desired result, and the rest reduces this to `[res]`. -/
+`res` is the desired result, and the rest reduces this to `[res]`.
+-/
 def prec (f g : Code) : Code :=
   let G :=
     cons tail <|
@@ -386,7 +388,7 @@ Our initial sequential model is designed to be as similar as possible to the com
 semantics in terms of its primitives, but it is a sequential semantics, meaning that rather than
 defining an `eval c : List ℕ →. List ℕ` function for each program, defined by recursion on
 programs, we have a type `Cfg` with a step function `step : Cfg → Option cfg` that provides a
-deterministic evaluation order. In order to do this, we introduce the notion of a *continuation*,
+deterministic evaluation order. In order to do this, we introduce the notion of a _continuation_,
 which can be viewed as a `Code` with a hole in it where evaluation is currently taking place.
 Continuations can be assigned a `List ℕ →. List ℕ` semantics as well, with the interpretation
 being that given a `List ℕ` result returned from the code in the hole, the remainder of the
@@ -434,19 +436,22 @@ def Cont.eval : Cont → List ℕ →. List ℕ
   | Cont.comp f k => fun v => Code.eval f v >>= Cont.eval k
   | Cont.fix f k => fun v => if v.headI = 0 then k.eval v.tail else f.fix.eval v.tail >>= k.eval
 
-/-- The set of configurations of the machine:
+/--
+The set of configurations of the machine:
 
 * `halt v`: The machine is about to stop and `v : List ℕ` is the result.
 * `ret k v`: The machine is about to pass `v : List ℕ` to continuation `k : Cont`.
 
 We don't have a state corresponding to normal evaluation because these are evaluated immediately
-to a `ret` "in zero steps" using the `stepNormal` function. -/
+to a `ret` "in zero steps" using the `stepNormal` function.
+-/
 inductive Cfg
   | halt : List ℕ → Cfg
   | ret : Cont → List ℕ → Cfg
   deriving Inhabited
 
-/-- Evaluating `c : Code` in a continuation `k : Cont` and input `v : List ℕ`. This goes by
+/--
+Evaluating `c : Code` in a continuation `k : Cont` and input `v : List ℕ`. This goes by
 recursion on `c`, building an augmented continuation and a value to pass to it.
 
 * `zero' v = 0 :: v` evaluates immediately, so we return it to the parent continuation
@@ -473,7 +478,8 @@ def stepNormal : Code → Cont → List ℕ → Cfg
     v.headI.rec (stepNormal f k v.tail) fun y _ => stepNormal g k (y::v.tail)
   | Code.fix f => fun k v => stepNormal f (Cont.fix f k) v
 
-/-- Evaluating a continuation `k : Cont` on input `v : List ℕ`. This is the second part of
+/--
+Evaluating a continuation `k : Cont` on input `v : List ℕ`. This is the second part of
 evaluation, when we receive results from continuations built by `stepNormal`.
 
 * `Cont.halt v = v`, so we are done and transition to the `Cfg.halt v` state
@@ -500,7 +506,8 @@ def step : Cfg → Option Cfg
   | Cfg.halt _ => none
   | Cfg.ret k v => some (stepRet k v)
 
-/-- In order to extract a compositional semantics from the sequential execution behavior of
+/--
+In order to extract a compositional semantics from the sequential execution behavior of
 configurations, we observe that continuations have a monoid structure, with `Cont.halt` as the unit
 and `Cont.then` as the multiplication. `Cont.then k₁ k₂` runs `k₁` until it halts, and then takes
 the result of `k₁` and passes it to `k₂`.
@@ -568,13 +575,15 @@ theorem stepRet_then {k k' : Cont} {v} : stepRet (k.then k') v = (stepRet k v).t
 
 open StateTransition
 
-/-- This is a temporary definition, because we will prove in `code_is_ok` that it always holds.
+/--
+This is a temporary definition, because we will prove in `code_is_ok` that it always holds.
 It asserts that `c` is semantically correct; that is, for any `k` and `v`,
 `eval (stepNormal c k v) = eval (Cfg.ret k (Code.eval c v))`, as an equality of partial values
 (so one diverges iff the other does).
 
 In particular, we can let `k = Cont.halt`, and then this asserts that `stepNormal c Cont.halt v`
-evaluates to `Cfg.halt (Code.eval c v)`. -/
+evaluates to `Cfg.halt (Code.eval c v)`.
+-/
 def Code.Ok (c : Code) :=
   ∀ k v, StateTransition.eval step (stepNormal c k v) =
     Code.eval c v >>= fun v => StateTransition.eval step (Cfg.ret k v)

@@ -37,10 +37,10 @@ a version for real-valued non-negative functions is in the `Real` namespace, a v
 `NNReal`-valued functions is in the `NNReal` namespace, and a version for `ENNReal`-valued functions
 is in the `ENNReal` namespace.
 
-- `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
-- `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
-- `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
-- `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
+* `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
+* `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
+* `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
+* `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
 
 ### HM-GM inequality:
 
@@ -102,10 +102,10 @@ less than or equal to the sum of the maximum values of the summands.
 
 ## TODO
 
-- each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
+* each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
   is to define `StrictConvexOn` functions.
-- generalized mean inequality with any `p ≤ q`, including negative numbers;
-- prove that the power mean tends to the geometric mean as the exponent tends to zero.
+* generalized mean inequality with any `p ≤ q`, including negative numbers;
+* prove that the power mean tends to the geometric mean as the exponent tends to zero.
 -/
 
 public section
@@ -194,7 +194,7 @@ theorem geom_mean_eq_arith_mean_weighted_of_constant (w z : ι → ℝ) (x : ℝ
   rw [geom_mean_weighted_of_constant, arith_mean_weighted_of_constant] <;> assumption
 
 /-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
-*positive* weighted version of the AM-GM inequality for real-valued nonnegative functions.
+_positive_ weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` are equal to their center of mass `∑ i ∈ s, w i * z i`;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos` for a version that compares the elements to each
@@ -309,7 +309,7 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
 /-- **AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
-condition for the *positive* weighted version of the AM-GM inequality for real-valued nonnegative
+condition for the _positive_ weighted version of the AM-GM inequality for real-valued nonnegative
 functions.
 
 The condition is that not all elements of `z` are equal to each other;

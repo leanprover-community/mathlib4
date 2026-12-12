@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Positivity.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness tactic
 
@@ -48,7 +51,8 @@ attribute [aesop (rule_sets := [finiteness]) safe -50] assumption intros
 
 add_aesop_rules safe tactic (rule_sets := [finiteness]) (by positivity)
 
-/-- `finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
+/--
+`finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
 nonnegative reals (`ℝ≥0∞`). If the goal cannot be proven, `finiteness` prints a warning and shows
 its intermediate progress.
 

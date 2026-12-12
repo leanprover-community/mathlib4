@@ -167,7 +167,7 @@ separate from `WithLp.instProdPseudoEMetric` since the latter requires the type 
 
 Registering this separately allows for a future emetric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdEDist : EDist (WithLp p (α × β)) where
   edist f g :=
     if _hp : p = 0 then
@@ -200,10 +200,12 @@ section EDistProp
 variable {α β}
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 
-/-- The distance from one point to itself is always zero.
+/--
+The distance from one point to itself is always zero.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   rcases p.trichotomy with (rfl | rfl | h)
   · classical
@@ -212,10 +214,12 @@ theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   · simp [prod_edist_eq_add h, ENNReal.zero_rpow_of_pos h,
       ENNReal.zero_rpow_of_pos (inv_pos.2 h)]
 
-/-- The distance is symmetric.
+/--
+The distance is symmetric.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_comm (f g : WithLp p (α × β)) : edist f g = edist g f := by
   rcases p.trichotomy with (rfl | rfl | h)
   · simp only [prod_edist_eq_card, edist_comm]
@@ -234,7 +238,7 @@ separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the t
 
 Registering this separately allows for a future metric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdDist : Dist (WithLp p (α × β)) where
   dist f g :=
     if _hp : p = 0 then
@@ -269,7 +273,7 @@ separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires 
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `WithLp p (α × β)` for
-`p < 1` satisfying a relaxed triangle inequality. These are called *quasi-norms*. -/
+`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instProdNorm : Norm (WithLp p (α × β)) where
   norm f :=
     if _hp : p = 0 then
@@ -364,7 +368,8 @@ theorem prod_sup_edist_ne_top_aux [PseudoMetricSpace α] [PseudoMetricSpace β]
 
 variable (α β)
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
 not satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal

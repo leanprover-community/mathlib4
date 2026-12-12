@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.LSeries.ZMod
 
 import Mathlib.Analysis.Analytic.Uniqueness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Analytic continuation of Dirichlet L-functions
 
@@ -22,7 +25,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 ## Main definitions
 
 * `LFunction χ s`: the L-function, defined as a linear combination of Hurwitz zeta functions.
-* `completedLFunction χ s`: the completed L-function, which for *almost* all `s` is equal to
+* `completedLFunction χ s`: the completed L-function, which for _almost_ all `s` is equal to
   `LFunction χ s * gammaFactor χ s` where `gammaFactor χ s` is the archimedean Gamma-factor.
 * `rootNumber`: the global root number of the L-series of `χ` (for `χ` primitive; junk otherwise).
 

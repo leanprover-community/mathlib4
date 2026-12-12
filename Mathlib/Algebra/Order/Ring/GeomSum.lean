@@ -149,7 +149,7 @@ lemma geom_sum_neg_iff (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i < 0 ↔ Even n 
 end LinearOrder
 end Ring
 
-/-! ### Geometric sum with `ℕ`-division -/
+/-! ## Geometric sum with `ℕ`-division -/
 
 lemma Nat.pred_mul_geom_sum_le (a b n : ℕ) :
     ((b - 1) * ∑ i ∈ range n.succ, a / b ^ i) ≤ a * b - a / b ^ n :=

@@ -175,7 +175,7 @@ def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : Core
 
 open Parser
 
-/-! ### Stacks (and Kerodon) parser -/
+/-! ## Stacks (and Kerodon) parser -/
 
 /-- `stacksTag` is the node kind of Stacks Project Tags: a sequence of digits and
 uppercase letters. -/
@@ -210,7 +210,7 @@ def stacksTagNoAntiquot : Parser := {
 def stacksTagParser : Parser :=
   withAntiquot (mkAntiquot "stacksTag" stacksTagKind) stacksTagNoAntiquot
 
-/-! ### Wikidata parser -/
+/-! ## Wikidata parser -/
 
 /-- `wikidataId` is the node kind of Wikidata identifiers: the letter `Q` followed by digits. -/
 abbrev wikidataIdKind : SyntaxNodeKind := `wikidataId
@@ -246,7 +246,7 @@ def wikidataIdNoAntiquot : Parser := {
 def wikidataIdParser : Parser :=
   withAntiquot (mkAntiquot "wikidataId" wikidataIdKind) wikidataIdNoAntiquot
 
-/-! ### LMFDB parser -/
+/-! ## LMFDB parser -/
 
 /-- `lmfdbId` is the node kind of LMFDB identifiers: lower case words with `.` in between.
 The words can also contain underscores and digits. -/
@@ -279,7 +279,7 @@ def lmfdbIdNoAntiquot : Parser := {
 def lmfdbIdParser : Parser :=
   withAntiquot (mkAntiquot "lmfdbId" lmfdbIdKind) lmfdbIdNoAntiquot
 
-/-! ### π-Base parser -/
+/-! ## π-Base parser -/
 
 /-- `pibaseId` is the node kind of π-Base identifiers: one of the letters `P`, `S`, or `T`,
 followed by exactly six digits. -/
@@ -322,7 +322,7 @@ def pibaseIdNoAntiquot : Parser := {
 def pibaseIdParser : Parser :=
   withAntiquot (mkAntiquot "pibaseId" pibaseIdKind) pibaseIdNoAntiquot
 
-/-! ### DLMF parser -/
+/-! ## DLMF parser -/
 
 /-- `dlmfId` is the node kind of DLMF references:
 generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
@@ -362,7 +362,7 @@ def dlmfIdNoAntiquot : Parser := {
 def dlmfIdParser : Parser :=
   withAntiquot (mkAntiquot "dlmfId" dlmfIdKind) dlmfIdNoAntiquot
 
-/-! ### OEIS parser -/
+/-! ## OEIS parser -/
 
 /-- `oeisId` is the node kind of OEIS identifiers: the letter `A` followed by six digits. -/
 abbrev oeisIdKind : SyntaxNodeKind := `oeisId
@@ -485,7 +485,7 @@ end Lean.PrettyPrinter.Parenthesizer
 
 namespace Mathlib.CrossRef
 
-/-! ### Stacks / Kerodon attribute -/
+/-! ## Stacks / Kerodon attribute -/
 
 /-- The syntax category for the database name. -/
 declare_syntax_cat stacksTagDB
@@ -495,7 +495,8 @@ syntax "kerodon" : stacksTagDB
 /-- The syntax for a "stacks" database identifier in a `@[stacks]` attribute. -/
 syntax "stacks" : stacksTagDB
 
-/-- The `stacksTag` attribute.
+/--
+The `stacksTag` attribute.
 Use it as `@[kerodon TAG "Optional comment"]` or `@[stacks TAG "Optional comment"]`
 depending on the database you are referencing.
 
@@ -519,7 +520,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### Wikidata attribute -/
+/-! ## Wikidata attribute -/
 
 /-- The `wikidata` attribute.
 Use it as `@[wikidata Q12345 "Optional comment"]` to associate a Mathlib declaration with
@@ -541,7 +542,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### LMFDB attribute -/
+/-! ## LMFDB attribute -/
 
 /-- The `lmfdb` attribute.
 Use it as `@[lmfdb foo.bar "Optional comment"]` to associate a Mathlib declaration with
@@ -561,12 +562,12 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### π-Base attribute -/
+/-! ## π-Base attribute -/
 
 -- This parser should track the possible values of `PiBaseTopic`.
 /-- The topic identifying a π-Base database. Possible values:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future. -/
 syntax pibaseTopic := &"topology"
@@ -582,7 +583,7 @@ the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
 
 Each `<topic>` identifies a different π-Base database. The possible values of `<topic>` are:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future.
 
@@ -604,7 +605,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### DLMF attribute -/
+/-! ## DLMF attribute -/
 
 /-- The `dlmf` attribute.
 Use it as `@[dlmf 5.4.E1 "Optional comment"]` to associate a Mathlib declaration with
@@ -624,7 +625,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### OEIS attribute -/
+/-! ## OEIS attribute -/
 
 /-- The `oeis` attribute.
 Use it as `@[oeis A123456 "Optional comment"]` to associate a Mathlib declaration with

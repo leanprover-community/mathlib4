@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 
 import Mathlib.Algebra.Category.Ring.Under.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flat morphisms
 

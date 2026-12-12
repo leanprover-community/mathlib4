@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 public import Mathlib.Algebra.Ring.GrindInstances
 public import Mathlib.Tactic.Tauto
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered rings and semirings
 
@@ -43,12 +46,12 @@ corresponding typeclass. Here's an attempt at demystifying it. For each typeclas
 immediate predecessors and what conditions are added to each of them.
 
 * `PartialOrder` + `Semiring` + `IsOrderedRing`
-  - `IsOrderedAddMonoid` & multiplication & `*` respects `≤`
+  * `IsOrderedAddMonoid` & multiplication & `*` respects `≤`
 * `PartialOrder` + `Semiring` + `IsStrictOrderedRing`
-  - `IsOrderedCancelAddMonoid` & multiplication & `*` respects `<` & nontriviality
+  * `IsOrderedCancelAddMonoid` & multiplication & `*` respects `<` & nontriviality
 * `LinearOrder` + `Ring` + `IsOrderedRing`
-  - `IsStrictOrderedRing` & totality of the order
-  - `IsDomain` & linear order structure
+  * `IsStrictOrderedRing` & totality of the order
+  * `IsDomain` & linear order structure
 -/
 
 public section

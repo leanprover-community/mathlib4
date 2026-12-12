@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Lattice.Prod
 
 import Mathlib.Data.Set.Lattice.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # N-ary images of finsets
 

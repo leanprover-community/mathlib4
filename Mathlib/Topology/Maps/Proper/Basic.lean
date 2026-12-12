@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper maps between topological spaces
 
@@ -32,7 +35,7 @@ other variations.
 
 ## Implementation notes
 
-In algebraic geometry, it is common to also ask that proper maps are *separated*, in the sense of
+In algebraic geometry, it is common to also ask that proper maps are _separated_, in the sense of
 [Stacks: definition OCY1](https://stacks.math.columbia.edu/tag/0CY1). We don't follow this
 convention because it is unclear whether it would give the right notion in all cases, and in
 particular for the theory of proper group actions. That means that our terminology does **NOT**
@@ -56,7 +59,7 @@ so don't hesitate to have a look!
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 * [Stacks: Characterizing proper maps](https://stacks.math.columbia.edu/tag/005M)
 -/
 
@@ -347,10 +350,12 @@ theorem IsProperMap.universally_closed (Z) [TopologicalSpace Z] (h : IsProperMap
   -- `f × id` is proper as a product of proper maps, hence closed.
   (h.prodMap isProperMap_id).isClosedMap
 
-/-- A function into a compact space with a closed graph is continuous.
+/--
+A function into a compact space with a closed graph is continuous.
 
 For the closed graph theorem of functional analysis, about linear maps between Banach spaces, see
-`LinearMap.continuous_of_isClosed_graph`. -/
+`LinearMap.continuous_of_isClosed_graph`.
+-/
 theorem continuous_of_isClosed_graph [CompactSpace Y] (hf : IsClosed f.graph) : Continuous f := by
   rw [continuous_iff_isClosed]
   intro C hC

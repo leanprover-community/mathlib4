@@ -19,17 +19,17 @@ H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to 
 $$
 The maps in the sequence are
 
-- `Algebra.H1Cotangent.map`
-- `Algebra.H1Cotangent.δ`
-- `KaehlerDifferential.mapBaseChange`
-- `KaehlerDifferential.map`
+* `Algebra.H1Cotangent.map`
+* `Algebra.H1Cotangent.δ`
+* `KaehlerDifferential.mapBaseChange`
+* `KaehlerDifferential.map`
 
 The exactness lemmas are
 
-- `Algebra.H1Cotangent.exact_map_δ`
-- `Algebra.H1Cotangent.exact_δ_mapBaseChange`
-- `KaehlerDifferential.exact_mapBaseChange_map`
-- `KaehlerDifferential.map_surjective`
+* `Algebra.H1Cotangent.exact_map_δ`
+* `Algebra.H1Cotangent.exact_δ_mapBaseChange`
+* `KaehlerDifferential.exact_mapBaseChange_map`
+* `KaehlerDifferential.map_surjective`
 
 When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
@@ -165,10 +165,9 @@ lemma CotangentSpace.compEquiv_symm_inr :
     Function.comp_apply, LinearEquiv.trans_apply, Basis.repr_symm_apply, pderiv_X, toComp_val,
     Basis.repr_linearCombination, LinearMap.liftBaseChange_tmul, one_smul, repr_CotangentSpaceMap]
   obtain (j | j) := j <;>
-    simp only [Basis.prod_repr_inr, Basis.baseChange_repr_tmul,
-      Basis.repr_self, Basis.prod_repr_inl, map_zero, Finsupp.coe_zero,
-      Pi.zero_apply, ne_eq, not_false_eq_true, Pi.single_eq_of_ne, Pi.single_apply,
-      Finsupp.single_apply, ite_smul, one_smul, zero_smul, Sum.inr.injEq,
+    simp only [Basis.prod_repr_inr, Basis.baseChange_repr_tmul, Basis.repr_self,
+      Basis.prod_repr_inl, map_zero, zero_apply, ne_eq, not_false_eq_true, Pi.single_eq_of_ne,
+      Pi.single_apply, Finsupp.single_apply, ite_smul, one_smul, zero_smul, Sum.inr.injEq,
       MonoidWithZeroHom.map_ite_one_zero, reduceCtorEq]
 
 lemma CotangentSpace.compEquiv_symm_zero (x) :
@@ -192,7 +191,7 @@ lemma CotangentSpace.fst_compEquiv :
       LinearMap.coe_inl, LinearMap.coe_inr, Sum.elim_inl, Function.comp_apply, one_smul,
       Basis.repr_self, Finsupp.single_apply, pderiv_X, Pi.single_apply,
       Sum.elim_inr, Function.comp_apply, Basis.baseChange_apply, one_smul,
-      MonoidWithZeroHom.map_ite_one_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply, derivation_C]
+      MonoidWithZeroHom.map_ite_one_zero, map_zero, zero_apply, derivation_C]
 
 lemma CotangentSpace.fst_compEquiv_apply (x) :
     (compEquiv Q P x).1 = Extension.CotangentSpace.map (Q.ofComp P).toExtensionHom x :=
@@ -330,6 +329,7 @@ The connecting homomorphism in the Jacobi-Zariski sequence for given presentatio
 Given representations `0 → I → R[X] → S → 0` and `0 → K → S[Y] → T → 0`,
 we may consider the induced representation `0 → J → R[X, Y] → T → 0`,
 and this map is obtained by applying snake lemma to the following diagram
+
 ```
     T ⊗[S] Ω[S/R]    →          Ω[T/R]        →   Ω[T/S]  → 0
         ↑                         ↑                 ↑
@@ -340,6 +340,7 @@ and this map is obtained by applying snake lemma to the following diagram
                              H¹(L_{T/R})      → H¹(L_{T/S})
 
 ```
+
 This is independent from the presentations chosen. See `H1Cotangent.δ_comp_equiv`.
 -/
 noncomputable

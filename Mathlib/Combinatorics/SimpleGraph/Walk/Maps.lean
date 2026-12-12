@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mapping walks between graphs
 

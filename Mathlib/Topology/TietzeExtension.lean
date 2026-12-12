@@ -28,7 +28,7 @@ In addition we provide a class `TietzeExtension` encoding the idea that a topolo
 satisfies the Tietze extension theorem. This allows us to get a version of the Tietze extension
 theorem that simultaneously applies to `ℝ`, `ℝ × ℝ`, `ℂ`, `ι → ℝ`, `ℝ≥0` et cetera. At some point
 in the future, it may be desirable to provide instead a more general approach via
-*absolute retracts*, but the current implementation covers the most common use cases easily.
+_absolute retracts_, but the current implementation covers the most common use cases easily.
 
 ## Implementation notes
 
@@ -96,7 +96,7 @@ theorem ContinuousMap.exists_extension' (he : IsClosedEmbedding e) (f : C(X₁, 
 satisfy `[TietzeExtension t]`. For example, `Metric.ball` in `ℝ` only satisfies it when
 the radius is strictly positive, so finding this as an instance will fail.
 
-Instead, it is intended to be used as a constructor for theorems about sets which *do* satisfy
+Instead, it is intended to be used as a constructor for theorems about sets which _do_ satisfy
 `[TietzeExtension t]` under some hypotheses. -/
 theorem ContinuousMap.exists_forall_mem_restrict_eq (hs : IsClosed s)
     {Y : Type v} [TopologicalSpace Y] (f : C(s, Y))
@@ -109,7 +109,7 @@ theorem ContinuousMap.exists_forall_mem_restrict_eq (hs : IsClosed s)
 satisfy `[TietzeExtension t]`. For example, `Metric.ball` in `ℝ` only satisfies it when
 the radius is strictly positive, so finding this as an instance will fail.
 
-Instead, it is intended to be used as a constructor for theorems about sets which *do* satisfy
+Instead, it is intended to be used as a constructor for theorems about sets which _do_ satisfy
 `[TietzeExtension t]` under some hypotheses. -/
 theorem ContinuousMap.exists_extension_forall_mem (he : IsClosedEmbedding e)
     {Y : Type v} [TopologicalSpace Y] (f : C(X₁, Y))
@@ -246,7 +246,7 @@ theorem exists_extension_norm_eq_of_isClosedEmbedding' (f : X →ᵇ ℝ) (e : C
         rw [g_succ, dist_eq_norm', add_sub_cancel_left]
       _ ≤ ‖f - (g n).compContinuous e‖ / 3 := hF_norm _
       _ = 1 / 3 * dist ((g n).compContinuous e) f := by rw [dist_eq_norm', one_div, div_eq_inv_mul]
-      _ ≤ 1 / 3 * ((2 / 3) ^ n * ‖f‖) := mul_le_mul_of_nonneg_left (hgf n) (by norm_num1)
+      _ ≤ 1 / 3 * ((2 / 3) ^ n * ‖f‖) := by grw [hgf n]
       _ = 1 / 3 * ‖f‖ * (2 / 3) ^ n := by ac_rfl
   have hg_cau : CauchySeq g := cauchySeq_of_le_geometric _ _ (by norm_num1) hg_dist
   have :

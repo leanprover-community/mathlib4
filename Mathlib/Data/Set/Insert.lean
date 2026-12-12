@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Disjoint
 public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Simproc.ExistsAndEq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about insertion, singleton, and pairs
 

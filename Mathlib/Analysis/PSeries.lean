@@ -60,7 +60,7 @@ theorem le_sum_schlomilch' (hf : ∀ ⦃m n⦄, 0 < m → m ≤ n → f n ≤ f 
   | succ n ihn =>
     suffices (∑ k ∈ Ico (u n) (u (n + 1)), f k) ≤ (u (n + 1) - u n) • f (u n) by
       rw [sum_range_succ, ← sum_Ico_consecutive]
-      · exact add_le_add ihn this
+      · gcongr
       exacts [hu n.zero_le, hu n.le_succ]
     have : ∀ k ∈ Ico (u n) (u (n + 1)), f k ≤ f (u n) := fun k hk =>
       hf (Nat.succ_le_of_lt (h_pos n)) (mem_Ico.mp hk).1

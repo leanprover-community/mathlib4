@@ -8,6 +8,9 @@ module
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Notation for bundling a type into a concrete category
 
@@ -43,7 +46,7 @@ open Lean Elab Term Meta PrettyPrinter Delaborator SubExpr
 namespace OfNotation
 
 /-- The number of explicit arguments of a declaration of type `ty`, together with the index of the
-last one among *all* of its arguments.
+last one among _all_ of its arguments.
 
 Metadata is ignored. Returns `none` if `ty` takes no explicit argument. -/
 def explicitArgs? (ty : Expr) : Option (Nat × Nat) := go ty 0 0 none where
@@ -56,13 +59,15 @@ def explicitArgs? (ty : Expr) : Option (Nat × Nat) := go ty 0 0 none where
       else go body (idx + 1) num lastIdx?
     | _, _, num, lastIdx? => lastIdx?.map (num, ·)
 
-/-- Find the bundling map `FooCat.of` to use for the type `ty`, along with its number of explicit
+/--
+Find the bundling map `FooCat.of` to use for the type `ty`, along with its number of explicit
 arguments.
 
 Before unfolding `ty`, we check its head constant `FooCat`, since a category can be reducibly
 defined in terms of another one while still having its own `of`: `Profinite` reduces to
 `CompHausLike _`, yet `↧X : Profinite` should be `Profinite.of X`, not `CompHausLike.of _ X`.
-If no `.of` is found for the non-unfolded `ty`, we unfold it and try again. -/
+If no `.of` is found for the non-unfolded `ty`, we unfold it and try again.
+-/
 partial def findOf? (ty : Expr) : MetaM (Option (Name × Nat)) := do
   let ty ← whnfCore ty
   if let .const declName _ := ty.getAppFn then

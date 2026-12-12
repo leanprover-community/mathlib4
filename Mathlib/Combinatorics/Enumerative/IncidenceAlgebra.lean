@@ -51,24 +51,24 @@ left and right inverses agree if they exist.
 
 Here are some additions to this file that could be made in the future:
 
-- Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
+* Generalize the construction of `mu` to invert any element of the incidence algebra `f` which has
   `f x x` a unit for all `x`.
-- Give formulas for higher powers of zeta.
-- A formula for the möbius function on a pi type similar to the one for products
-- More examples / applications to different posets.
-- Connection with Galois insertions
-- Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
-- Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
-- Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
+* Give formulas for higher powers of zeta.
+* A formula for the möbius function on a pi type similar to the one for products
+* More examples / applications to different posets.
+* Connection with Galois insertions
+* Finsum version of Möbius inversion that holds even when an order doesn't have top/bot?
+* Connect this theory to (infinite) matrices, giving maps of the incidence algebra to matrix rings
+* Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
 
 ## References
 
-* [Aigner, *Combinatorial Theory, Chapter IV*][aigner1997]
-* [Jacobson, *Basic Algebra I, 8.6*][jacobson1974]
-* [Doubilet, Rota, Stanley, *On the foundations of Combinatorial Theory
-  VI*][doubilet_rota_stanley_vi]
-* [Spiegel, O'Donnell, *Incidence Algebras*][spiegel_odonnell1997]
-* [Kung, Rota, Yan, *Combinatorics: The Rota Way, Chapter 3*][kung_rota_yan2009]
+* [Aigner, _Combinatorial Theory, Chapter IV_][aigner1997]
+* [Jacobson, _Basic Algebra I, 8.6_][jacobson1974]
+* [Doubilet, Rota, Stanley, _On the foundations of Combinatorial Theory
+  VI_][doubilet_rota_stanley_vi]
+* [Spiegel, O'Donnell, _Incidence Algebras_][spiegel_odonnell1997]
+* [Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_][kung_rota_yan2009]
 -/
 
 @[expose] public section

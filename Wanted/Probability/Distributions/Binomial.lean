@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.CondVar
 public import Mathlib.Probability.Distributions.Binomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open MeasureTheory
 open scoped ProbabilityTheory unitInterval
 

@@ -14,6 +14,9 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Interval.Set.ProjIcc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions of bounded variation
 
@@ -29,7 +32,6 @@ almost everywhere.
 * `LocallyBoundedVariationOn f s` registers that `f` has finite variation on any compact
   subinterval of `s`.
 * `variationOnFromTo f s a b` is the signed variation of `f` on `s ∩ Icc a b`, converted to `ℝ`.
-
 * `eVariationOn.Icc_add_Icc` states that the variation of `f` on `[a, c]` is the sum of its
   variations on `[a, b]` and `[b, c]`.
 * `LocallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn` proves that a function
@@ -240,7 +242,7 @@ theorem lowerSemicontinuous_aux {ι : Type*} {F : ι → α → M} {p : Filter �
     exact fun i _ => Tendsto.edist (Ffs (u i.succ) (us i.succ)) (Ffs (u i) (us i))
   exact (this.eventually_const_lt hlt).mono fun i h => h.trans_le (sum_le um us)
 
-/-- The map `(eVariationOn · s)` is lower semicontinuous for pointwise convergence *on `s`*.
+/-- The map `(eVariationOn · s)` is lower semicontinuous for pointwise convergence _on `s`_.
 Pointwise convergence on `s` is encoded here as uniform convergence on the family consisting of the
 singletons of elements of `s`.
 -/
@@ -338,7 +340,7 @@ theorem add_point (f : α → E) {s : Set α} {x : α} (hx : x ∈ s) (u : ℕ �
       _ ≤ ((∑ i ∈ Finset.Ico 0 (N - 1), edist (f (w (i + 1))) (f (w i))) +
               ∑ i ∈ Finset.Ico (N - 1) (N + 1), edist (f (w (i + 1))) (f (w i))) +
             ∑ i ∈ Finset.Ico (N + 1) (n + 1), edist (f (w (i + 1))) (f (w i)) := by
-        refine add_le_add (add_le_add le_rfl ?_) le_rfl
+        gcongr
         have A : N - 1 + 1 = N := Nat.succ_pred_eq_of_pos Npos
         have B : N - 1 + 1 < N + 1 := A.symm ▸ N.lt_succ_self
         have C : N - 1 < N + 1 := lt_of_le_of_lt N.pred_le N.lt_succ_self

@@ -5,6 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
+public import Mathlib.Algebra.Star.ZeroHom
 public import Mathlib.Topology.ContinuousMap.Compact
 
 set_option doc.verso true
@@ -173,6 +174,23 @@ lemma toContinuousMap_id {s : Set R} [Fact (0 ∈ s)] :
     (ContinuousMapZero.id s).toContinuousMap = .restrict s (.id R) :=
   rfl
 
+/-- `ZeroHom`s on a discrete space `X` are equivalent to elements of `C(X, R)₀`. -/
+def ofZeroHom [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
+  toFun f := { f with }
+  invFun f := f.toZeroHom
+
+@[simp]
+lemma coe_ofZeroHom [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofZeroHom f) = f :=
+  rfl
+
+@[simp]
+lemma coe_ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofZeroHom.symm f) = f :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ofZeroHom.symm f = f.toZeroHom :=
+  rfl
+
 end Basic
 
 section mkD
@@ -302,6 +320,25 @@ instance {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R] :
 protected lemma coe_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
     (m : M) (f : C(X, R)₀) : ⇑(m • f) = m • f := rfl
 
+@[simp]
+lemma ofZeroHom_zero [DiscreteTopology X] [Zero R] : ofZeroHom (0 : ZeroHom X R) = 0 :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_add [DiscreteTopology X] [AddZeroClass R] [ContinuousAdd R] (f g : ZeroHom X R) :
+    ofZeroHom (f + g) = ofZeroHom f + ofZeroHom g :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_mul [DiscreteTopology X] [MulZeroClass R] [ContinuousMul R] (f g : ZeroHom X R) :
+    ofZeroHom (f * g) = ofZeroHom f * ofZeroHom g :=
+  rfl
+
+@[simp]
+lemma ofZeroHom_smul [DiscreteTopology X] {M : Type*} [Zero R] [SMulZeroClass M R]
+    [ContinuousConstSMul M R] (m : M) (f : ZeroHom X R) : ofZeroHom (m • f) = m • ofZeroHom f :=
+  rfl
+
 section AddCommMonoid
 
 variable [AddCommMonoid R] [ContinuousAdd R]
@@ -353,6 +390,11 @@ instance instStarModule [StarRing R] {M : Type*} [SMulZeroClass M R] [Continuous
   star_smul r f := ext fun x ↦ star_smul r (f x)
 
 @[simp] lemma coe_star [StarRing R] [ContinuousStar R] (f : C(X, R)₀) : ⇑(star f) = star ⇑f := rfl
+
+@[simp]
+lemma ofZeroHom_star [DiscreteTopology X] [StarRing R] [ContinuousStar R] (f : ZeroHom X R) :
+    ofZeroHom (star f) = star (ofZeroHom f) :=
+  rfl
 
 instance [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
   star_trivial _ := DFunLike.ext _ _ fun _ ↦ star_trivial _
@@ -429,6 +471,32 @@ instance : ContinuousNeg C(X, R)₀ where
     exact continuous_neg.comp continuous_induced_dom
 
 end Ring
+
+section OfFun
+
+variable [DiscreteTopology X] [DecidableEq X]
+variable [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
+
+variable (R) in
+/-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
+value at `0` to `0`, bundled as a non-unital star algebra homomorphism.
+
+Since `C(X, R)₀` is designed to be used only with the non-unital continuous functional calculus,
+we only provide the bundling as a `NonUnitalStarAlgHom`. -/
+noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
+  toFun f := ofZeroHom (ZeroHom.ofFun f)
+  map_smul' c f := by simp
+  map_zero' := by simp
+  map_add' f g := by simp
+  map_mul' f g := by simp
+  map_star' f := by simp
+
+@[simp]
+lemma ofFun_apply (f : X → R) (x : X) :
+    ofFun R f x = Function.update f 0 0 x :=
+  rfl
+
+end OfFun
 
 end Algebra
 

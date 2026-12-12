@@ -53,8 +53,8 @@ Instead, we define graded orders by their grade function, without talking about 
 
 ## References
 
-* [Konrad Engel, *Sperner Theory*][engel1997]
-* [Richard Stanley, *Enumerative Combinatorics*][stanley2012]
+* [Konrad Engel, _Sperner Theory_][engel1997]
+* [Richard Stanley, _Enumerative Combinatorics_][stanley2012]
 -/
 
 @[expose] public section

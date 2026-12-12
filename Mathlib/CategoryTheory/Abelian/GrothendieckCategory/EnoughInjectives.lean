@@ -17,6 +17,9 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms
 import Mathlib.CategoryTheory.Preadditive.Injective.LiftingProperties
 import Mathlib.CategoryTheory.Subobject.HasCardinalLT
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Grothendieck abelian categories have enough injectives
 
@@ -61,7 +64,7 @@ Here, we split the argument into two separate facts:
 
 ## References
 
-- [Alexander Grothendieck, *Sur quelques points d'algèbre homologique*][grothendieck-1957]
+- {cite "grothendieck-1957"}[Alexander Grothendieck, _Sur quelques points d'algèbre homologique_]
 -/
 
 @[expose] public section

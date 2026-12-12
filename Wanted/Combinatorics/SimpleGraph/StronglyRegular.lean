@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace SimpleGraph
 
 /-- **Conway's 99-graph problem** (from https://oeis.org/A248380/a248380.pdf)

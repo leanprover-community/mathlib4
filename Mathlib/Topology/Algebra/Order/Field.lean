@@ -10,6 +10,7 @@ public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Algebra.Order.Group
 
 import Mathlib.Tactic.NormNum.Basic
+import Mathlib.Tactic.Positivity.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -273,7 +274,7 @@ theorem bdd_le_mul_tendsto_zero' {f g : α → 𝕜} (C : 𝕜) (hf : ∀ᶠ x i
   · filter_upwards [hf] with x _ using abs_nonneg _
   · filter_upwards [hf] with x hx
     simp only [comp_apply, abs_mul]
-    exact mul_le_mul_of_nonneg_right (hx.trans (le_abs_self C)) (abs_nonneg _)
+    grw [hx, ← le_abs_self C]
 
 /-- If `g` tends to zero and there exist constants `b B : 𝕜` such that eventually `b ≤ f x| ≤ B`,
   then the product `f * g` tends to zero. -/

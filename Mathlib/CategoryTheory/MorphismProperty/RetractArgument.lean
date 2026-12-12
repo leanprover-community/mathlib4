@@ -20,7 +20,7 @@ and `W₁.rlp = W₂` if `W₂` is.
 
 ## References
 
-- https://ncatlab.org/nlab/show/weak+factorization+system#retract_argument
+* https://ncatlab.org/nlab/show/weak+factorization+system#retract_argument
 -/
 
 @[expose] public section

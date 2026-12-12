@@ -36,7 +36,6 @@ initial segment (or, equivalently, in any way). This total order is well founded
   and so that the omega function can be named `Ordinal.omega`. This definition is universe
   polymorphic: `Ordinal.omega0.{u} : Ordinal.{u}` (contrast with `ℕ : Type`, which lives in
   a specific universe). In some cases the universe level has to be given explicitly.
-
 * `o₁ + o₂` is the order on the disjoint union of `o₁` and `o₂` obtained by declaring that
   every element of `o₁` is smaller than every element of `o₂`.
   The main properties of addition (and the other operations on ordinals) are stated and proved in
@@ -183,26 +182,32 @@ instance instNeZeroOne : NeZero (1 : Ordinal) :=
 instance nontrivial : Nontrivial Ordinal.{u} :=
   ⟨⟨1, 0, one_ne_zero⟩⟩
 
-/-- `Quotient.inductionOn` specialized to ordinals.
+/--
+`Quotient.inductionOn` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn {motive : Ordinal → Prop} (o : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r], motive (type r)) : motive o :=
   Quot.inductionOn o fun ⟨α, r, _⟩ ↦ type α r
 
-/-- `Quotient.inductionOn₂` specialized to ordinals.
+/--
+`Quotient.inductionOn₂` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn₂ {motive : Ordinal → Ordinal → Prop} (o₁ o₂ : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r] (β s) [IsWellOrder β s], motive (type r) (type s)) :
     motive o₁ o₂ :=
   Quotient.inductionOn₂ o₁ o₂ fun ⟨α, r, _⟩ ⟨β, s, _⟩ ↦ type α r β s
 
-/-- `Quotient.inductionOn₃` specialized to ordinals.
+/--
+`Quotient.inductionOn₃` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn₃ {motive : Ordinal → Ordinal → Ordinal → Prop} (o₁ o₂ o₃ : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r] (β s) [IsWellOrder β s] (γ t) [IsWellOrder γ t],
@@ -217,10 +222,12 @@ theorem inductionOnWellOrder {motive : Ordinal → Prop} (o : Ordinal)
   inductionOn o fun α r wo ↦ @type α (linearOrderOfSTO r) wo.wf
 
 open scoped Classical in
-/-- To define a function on ordinals, it suffices to define them on order types of well-orders.
+/--
+To define a function on ordinals, it suffices to define them on order types of well-orders.
 
 Since `LinearOrder` is data-carrying, `liftOnWellOrder_type` is not a definitional equality, unlike
-`Quotient.liftOn_mk` which is always def-eq. -/
+`Quotient.liftOn_mk` which is always def-eq.
+-/
 def liftOnWellOrder {δ : Sort v} (o : Ordinal) (f : ∀ (α) [LinearOrder α] [WellFoundedLT α], δ)
     (c : ∀ (α) [LinearOrder α] [WellFoundedLT α] (β) [LinearOrder β] [WellFoundedLT β],
       typeLT α = typeLT β → f α = f β) : δ :=
@@ -246,9 +253,9 @@ theorem liftOnWellOrder_type {δ : Sort v} (f : ∀ (α) [LinearOrder α] [WellF
 For `Ordinal`:
 
 * less-equal is defined such that well orders `r` and `s` satisfy `type r ≤ type s` if there exists
-  a function embedding `r` as an *initial* segment of `s`.
+  a function embedding `r` as an _initial_ segment of `s`.
 * less-than is defined such that well orders `r` and `s` satisfy `type r < type s` if there exists
-  a function embedding `r` as a *principal* segment of `s`.
+  a function embedding `r` as a _principal_ segment of `s`.
 
 Note that most of the relevant results on initial and principal segments are proved in the
 `Mathlib/Order/InitialSeg.lean` file.
@@ -392,11 +399,13 @@ theorem type_Iio_lt [LinearOrder α] [WellFoundedLT α] (x : α) :
     type (α := Iio x) LT.lt = typein LT.lt x :=
   rfl
 
-/-- A well order `r` is order-isomorphic to the set of ordinals smaller than `type r`.
+/--
+A well order `r` is order-isomorphic to the set of ordinals smaller than `type r`.
 `enum r ⟨o, h⟩` is the `o`-th element of `α` ordered by `r`.
 
 That is, `enum` maps an initial segment of the ordinals, those less than the order type of `r`, to
-the elements of `α`. -/
+the elements of `α`.
+-/
 @[simps! symm_apply_coe]
 def enum (r : α → α → Prop) [IsWellOrder α r] : (· < · : Iio (type r) → Iio (type r) → Prop) ≃r r :=
   (typein r).subrelIso
@@ -558,17 +567,21 @@ theorem type_lift_preimage (r : α → α → Prop) [IsWellOrder α r]
     (f : β ≃ α) : lift.{u} (type (f ⁻¹'o r)) = lift.{v} (type r) :=
   (RelIso.preimage f r).ordinal_lift_type_eq
 
-/-- `lift.{max u v, u}` equals `lift.{v, u}`.
+/--
+`lift.{max u v, u}` equals `lift.{v, u}`.
 
-Unfortunately, the simp lemma doesn't seem to work. -/
+Unfortunately, the simp lemma doesn't seem to work.
+-/
 theorem lift_umax : lift.{max u v, u} = lift.{v, u} :=
   funext fun a =>
     inductionOn a fun _ r _ =>
       Quotient.sound ⟨(RelIso.preimage Equiv.ulift r).trans (RelIso.preimage Equiv.ulift r).symm⟩
 
-/-- An ordinal lifted to a lower or equal universe equals itself.
+/--
+An ordinal lifted to a lower or equal universe equals itself.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_id' (a : Ordinal) : lift a = a :=
   inductionOn a fun _ r _ => Quotient.sound ⟨RelIso.preimage Equiv.ulift r⟩
 

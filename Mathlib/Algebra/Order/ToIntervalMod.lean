@@ -13,6 +13,9 @@ public import Mathlib.Order.SuccPred.Int
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.GroupTheory.QuotientGroup.ModEq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reducing to an interval modulo its length
 

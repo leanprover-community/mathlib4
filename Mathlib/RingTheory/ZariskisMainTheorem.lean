@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.QuasiFinite.Polynomial
 import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.IntegralClosure.GoingDown
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic Zariski's Main Theorem
 
@@ -50,12 +53,12 @@ We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following
 
 ## Main definitions and statements
 
-- `Algebra.ZariskisMainProperty`:
+* `Algebra.ZariskisMainProperty`:
   We say that an `R` algebra `S` satisfies the Zariski's main property at a prime `p` of `S`
   if there exists `r ∉ p` in the integral closure `S'` of `R` in `S`, such that `S'[1/r] = S[1/r]`.
-- `Algebra.ZariskisMainProperty.of_finiteType`:
+* `Algebra.ZariskisMainProperty.of_finiteType`:
   If `S` is finite type over `R` and quasi-finite at `p`, then `ZariskisMainProperty` holds.
-- `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
+* `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
   If `S` is finite type over `R` and quasi-finite at `p`,
   then there exists a subalgebra `S'` of `R` that is finitely generated as an `R`-module,
   and some `r ∈ S'` such that `r ∉ p` and `S'[1/r] = S[1/r]`.
@@ -346,11 +349,13 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
   ext
   simp [Ideal.mem_map_C_iff, coeff_C, apply_ite]
 
-/-- This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
+/--
+This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
 `R'` the integral closure of `R` in `K`, and `S' ⊆ L` the subalgebra spanned by `R'` and `S`,
 to aid typeclass synthesis.
 
-Use `not_isStronglyTranscendental_of_quasiFiniteAt` below instead. -/
+Use `not_isStronglyTranscendental_of_quasiFiniteAt` below instead.
+-/
 @[stacks 00Q1]
 private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_aux
     (K L : Type*) [Field K] [Field L] [Algebra R K] [Algebra R L] [Algebra S L] [Algebra K L]

@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
 import Mathlib.CategoryTheory.Abelian.Subobject
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A complete abelian category with enough injectives and a separator has an injective coseparator
 
@@ -21,7 +24,7 @@ import Mathlib.CategoryTheory.Abelian.Subobject
 
 ## References
 
-* [Peter J Freyd, *Abelian Categories* (Theorem 3.37)][freyd1964abelian]
+* {cite "freyd1964abelian"}[Peter J Freyd, _Abelian Categories_ (Theorem 3.37)]
 -/
 
 public section

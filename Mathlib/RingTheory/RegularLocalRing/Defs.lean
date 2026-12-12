@@ -12,6 +12,9 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.KrullDimension.PID
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular local rings
 
@@ -32,7 +35,6 @@ are regular local rings.
 
 * `IsRegularLocalRing.iff_finrank_cotangentSpace` : the equivalence of `IsRegularLocalRing` and
   `Module.finrank (ResidueField R) (CotangentSpace R) = ringKrullDim R`
-
 * `IsRegularRing` : A noetherian ring is regular if its localization at any prime
   `IsRegularLocalRing`.
 

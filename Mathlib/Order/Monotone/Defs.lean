@@ -10,6 +10,9 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Coe
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity
 
@@ -109,7 +112,7 @@ to_dual_insert_cast StrictAntiOn := by grind only
 
 end MonotoneDef
 
-/-- `σ` is *stable* for `f` if it breaks ties by increasing index: among elements with equal
+/-- `σ` is _stable_ for `f` if it breaks ties by increasing index: among elements with equal
 `f`-value, `σ` preserves their order. This property does not use the order on the codomain of `f`,
 only its equality, so it is unchanged by reversing that order. -/
 def IsStable {α γ : Type*} [Preorder α] (f : α → γ) (σ : α → α) : Prop :=

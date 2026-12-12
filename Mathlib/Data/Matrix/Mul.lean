@@ -14,6 +14,9 @@ public import Mathlib.Data.Matrix.Diagonal
 
 import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix multiplication
 
@@ -639,11 +642,13 @@ open Matrix
 
 namespace Matrix
 
-/-- For two vectors `w` and `v`, `vecMulVec w v i j` is defined to be `w i * v j`.
+/--
+For two vectors `w` and `v`, `vecMulVec w v i j` is defined to be `w i * v j`.
 Put another way, `vecMulVec w v` is exactly `replicateCol ι w * replicateRow ι v` for
 `Unique ι`; see `vecMulVec_eq`.
 
-This is available in a bundled form as `vecMulVecBilin`. -/
+This is available in a bundled form as `vecMulVecBilin`.
+-/
 def vecMulVec [Mul α] (w : m → α) (v : n → α) : Matrix m n α :=
   of fun x y => w x * v y
 

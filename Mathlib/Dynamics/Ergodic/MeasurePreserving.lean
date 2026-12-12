@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 public import Mathlib.Order.Filter.EventuallyConst
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measure-preserving maps
 

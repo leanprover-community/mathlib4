@@ -259,6 +259,9 @@ lemma toReal_lt_toReal {a b : Dyadic} : toReal a < toReal b ↔ a < b := by simp
 def toRealOrderEmbedding : Dyadic ↪o ℝ :=
   OrderEmbedding.ofStrictMono toReal fun _ _ h ↦ toReal_lt_toReal.mpr h
 
+grind_pattern toReal_le_toReal => a ≤ b, toReal a, toReal b
+grind_pattern toReal_lt_toReal => a < b, toReal a, toReal b
+
 end Real
 
 end Dyadic

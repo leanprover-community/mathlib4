@@ -157,7 +157,7 @@ theorem norm_eval_le_injectiveSeminorm (f : ContinuousMultilinearMap 𝕜 E F) (
     rw [Set.mem_ofPred]
     existsi G, inferInstance, inferInstance
     rfl
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (hle x) (norm_nonneg f'))
+  grw [← hle x]
   simp only [Seminorm.comp_apply, coe_normSeminorm, ← toDualContinuousMultilinearMap_apply_apply]
   rw [mul_comm]
   exact ContinuousLinearMap.le_opNorm _ _

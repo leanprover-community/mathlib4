@@ -9,6 +9,9 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.RingTheory.PicardGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A class of examples of invertible modules that are not isomorphic to ideals
 

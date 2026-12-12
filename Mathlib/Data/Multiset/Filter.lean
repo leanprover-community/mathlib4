@@ -10,6 +10,9 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Data.Set.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtering multisets by a predicate
 

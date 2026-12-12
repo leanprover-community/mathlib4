@@ -244,7 +244,8 @@ lemma vsub_self_of_zero_mem {s : AffineSubspace k V} (hs : 0 ∈ s) :
   rw [← h, mem_vsub]
   aesop
 
-/-- The direction of an affine subspace is the submodule spanned by
+/--
+The direction of an affine subspace is the submodule spanned by
 the pairwise differences of points.  (Except in the case of an empty
 affine subspace, where the direction is the zero submodule, every
 vector in the direction is the difference of two points in the affine

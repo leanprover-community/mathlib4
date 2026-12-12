@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
 
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ind-objects are closed under products
 
@@ -18,7 +21,7 @@ creates products indexed by `α` and that the functor `C ⥤ Ind C` preserves th
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Prop. 6.1.16(ii)
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Prop. 6.1.16(ii)
 -/
 
 public section

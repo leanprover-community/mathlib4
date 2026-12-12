@@ -13,6 +13,9 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Change Of Rings
 
@@ -352,10 +355,12 @@ section ModuleCat.Unbundled
 
 variable (M : Type v) [AddCommMonoid M] [Module R M]
 
-/-- Tensor product of elements along a base change.
+/--
+Tensor product of elements along a base change.
 
 This notation is necessary because we need to reason about `s ⊗ₜ m` where `s : S` and `m : M`;
-without this notation, one needs to work with `s : (restrictScalars f).obj ⟨S⟩`. -/
+without this notation, one needs to work with `s : (restrictScalars f).obj ⟨S⟩`.
+-/
 scoped[ChangeOfRings] notation:100 s:100 " ⊗ₜ[" R "," f "] " m:101 =>
   @TensorProduct.tmul R _ _ _ _ _ (Module.compHom _ f) _ s m
 
@@ -489,7 +494,8 @@ end Unbundled
 
 variable (M : ModuleCat.{v} R)
 
-/-- If `M` is an `R`-module, then the set of `R`-linear maps `S →ₗ[R] M` is an `S`-module with
+/--
+If `M` is an `R`-module, then the set of `R`-linear maps `S →ₗ[R] M` is an `S`-module with
 scalar multiplication defined by `s • l := x ↦ l (x • s)`.
 
 This is an implementation detail: use `(coextendScalars f).obj` instead.

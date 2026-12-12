@@ -20,7 +20,7 @@ in the remainder of the type. They are registered as linters in `Mathlib.Tactic.
 Currently, these linters only handle theorems. (This also includes `lemma`s and `instance`s of
 `Prop` classes.)
 
-- `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
+* `unusedDecidableInType` linter (currently off by default): suggests replacing type-unused
   `Decidable*` instance hypotheses, and could therefore be replaced by `classical` in the proof.
 
 TODO: log on type signature instead of whole command
@@ -112,9 +112,9 @@ structure InstanceOfConcern where
 /--
 Gets the indices `i` (in ascending order) of the binders of a nested `.forallE`,
 `(x₀ : A₀) → (x₁ : A₁) → ⋯ → X`, such that
-- the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
--  `p Aᵢ` is `true`
-- The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
+* the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
+*  `p Aᵢ` is `true`
+* The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
 
 This is like `getForallUnusedInstanceBinderIdxsWhere`, but ignores dependence that arises from
 within proof terms.
@@ -180,7 +180,7 @@ whose types satisfy `p`. (Does not consider the body of the declaration.) Collec
 Since `logOnUnused` will only be run if its argument is nonempty, it is allowed to be expensive.
 
 Note that `p` is non-monadic, and may encounter loose bvars in its argument. This is a performance
-optimization. However, the `Parameter`s are created in a telescope, and their fields will *not*
+optimization. However, the `Parameter`s are created in a telescope, and their fields will _not_
 have loose bound variables.
 -/
 def _root_.Lean.ConstantVal.onUnusedInstancesWhere (decl : ConstantVal)
@@ -249,12 +249,12 @@ section Decidable
 /--
 Checks if `type` is an application of (or forall with return type which is an application of) a
 `Decidable*` constant. Specifically, checks if the constant is one of:
-- `Decidable`
-- `DecidablePred`
-- `DecidableRel`
-- `DecidableEq`
-- `DecidableLE`
-- `DecidableLT`
+* `Decidable`
+* `DecidablePred`
+* `DecidableRel`
+* `DecidableEq`
+* `DecidableLE`
+* `DecidableLT`
 
 Ignores metadata and cleans up annotations.
 -/

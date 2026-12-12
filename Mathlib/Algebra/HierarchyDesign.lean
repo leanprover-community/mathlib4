@@ -5,7 +5,7 @@ Authors: Kim Morrison, Eric Wieser
 -/
 module
 
-public import Batteries.Util.LibraryNote
+public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
@@ -197,7 +197,7 @@ Some definitions that define objects of a class cannot be instances, because the
 explicit argument that does not occur in the conclusion. An example is `Preorder.lift` that has a
 function `f : α → β` as an explicit argument to lift a preorder on `β` to a preorder on `α`.
 
-If these definitions are used to define instances of this class *and* this class is an argument to
+If these definitions are used to define instances of this class _and_ this class is an argument to
 some other type-class so that type-class inference will have to unfold these instances to check
 for definitional equality, then these definitions should be marked `@[reducible]`.
 

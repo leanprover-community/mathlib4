@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integration with respect to the product measure
 
@@ -594,7 +597,7 @@ variable {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace X] [MeasurableSpace Y]
     [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
 
-/-- A version of *Fubini theorem* for continuous functions with compact support: one may swap
+/-- A version of _Fubini theorem_ for continuous functions with compact support: one may swap
 the order of integration with respect to locally finite measures. One does not assume that the
 measures are σ-finite, contrary to the usual Fubini theorem. -/
 lemma integral_integral_swap_of_hasCompactSupport

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial equivalences
 
@@ -71,7 +74,8 @@ then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or
 @[expose] public section
 open Lean Meta Elab Tactic
 
-/-! Implementation of the `mfld_set_tac` tactic for working with the domains of partially-defined
+/-!
+Implementation of the `mfld_set_tac` tactic for working with the domains of partially-defined
 functions (`PartialEquiv`, `OpenPartialHomeomorph`, etc).
 
 This is in a separate file from `Mathlib/Tactic/Attr/Register.lean` because attributes need a
@@ -156,7 +160,7 @@ protected def symm : PartialEquiv β α where
 instance : CoeFun (PartialEquiv α β) fun _ => α → β :=
   ⟨PartialEquiv.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : PartialEquiv α β) : β → α :=
   e.symm
 
@@ -313,7 +317,8 @@ theorem forall_mem_target {p : β → Prop} : (∀ y ∈ e.target, p y) ↔ ∀ 
 theorem exists_mem_target {p : β → Prop} : (∃ y ∈ e.target, p y) ↔ ∃ x ∈ e.source, p (e x) := by
   rw [← image_source_eq_target, exists_mem_image]
 
-/-- We say that `t : Set β` is an image of `s : Set α` under a partial equivalence if
+/--
+We say that `t : Set β` is an image of `s : Set α` under a partial equivalence if
 any of the following equivalent conditions hold:
 
 * `e '' (e.source ∩ s) = e.target ∩ t`;

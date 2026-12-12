@@ -8,6 +8,9 @@ module
 public import Mathlib.Control.EquivFunctor
 public import Mathlib.Data.Option.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalences for `Option α`
 

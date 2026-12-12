@@ -22,7 +22,7 @@ open NNReal
 
 variable {ι ι' E F : Type*} {G : ι → Type*}
 
-/-! ### `PUnit` -/
+/-! ## `PUnit` -/
 
 namespace PUnit
 
@@ -34,7 +34,7 @@ instance normedAddCommGroup : NormedAddCommGroup PUnit where
 
 end PUnit
 
-/-! ### `ULift` -/
+/-! ## `ULift` -/
 
 namespace ULift
 section Norm
@@ -101,7 +101,7 @@ instance normedCommGroup [NormedCommGroup E] : NormedCommGroup (ULift E) :=
 
 end ULift
 
-/-! ### `Additive`, `Multiplicative` -/
+/-! ## `Additive`, `Multiplicative` -/
 
 section AdditiveMultiplicative
 
@@ -186,7 +186,7 @@ instance Multiplicative.normedCommGroup [NormedAddCommGroup E] :
 
 end AdditiveMultiplicative
 
-/-! ### Order dual -/
+/-! ## Order dual -/
 
 section OrderDual
 open OrderDual
@@ -244,7 +244,7 @@ instance (priority := 100) normedCommGroup [NormedCommGroup E] : NormedCommGroup
 end OrderDual
 end OrderDual
 
-/-! ### Binary product of normed groups -/
+/-! ## Binary product of normed groups -/
 
 section Norm
 variable [Norm E] [Norm F] {x : E × F} {r : ℝ}
@@ -313,7 +313,7 @@ instance normedCommGroup [NormedCommGroup E] [NormedCommGroup F] : NormedCommGro
 
 end Prod
 
-/-! ### Finite product of normed groups -/
+/-! ## Finite product of normed groups -/
 
 section Pi
 variable [Fintype ι] [Fintype ι']
@@ -540,7 +540,7 @@ theorem Pi.norm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i : �
 
 end Pi
 
-/-! ### Multiplicative opposite -/
+/-! ## Multiplicative opposite -/
 
 namespace MulOpposite
 

@@ -11,6 +11,9 @@ import Mathlib.Algebra.Category.Ring.EqualizerPushout
 import Mathlib.CategoryTheory.EffectiveEpi.Preserves
 import Mathlib.Topology.Category.TopCat.EffectiveEpi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Effective epimorphisms in the category of schemes
 

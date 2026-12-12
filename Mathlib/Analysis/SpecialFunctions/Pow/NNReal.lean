@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Rify
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Power function on `ℝ≥0` and `ℝ≥0∞`
 
@@ -1160,7 +1163,7 @@ end ENNReal
 
 -- end Tactics
 
-/-! ### Positivity extension -/
+/-! ## Positivity extension -/
 
 namespace Mathlib.Meta.Positivity
 open Lean Meta Qq
@@ -1264,14 +1267,14 @@ theorem nnreal_rpow_isRat_eq_inv_nnreal_rpow (a : ℝ≥0) (b : ℝ) (n d : ℕ)
 open Lean
 
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
 
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/

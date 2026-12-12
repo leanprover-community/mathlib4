@@ -16,13 +16,13 @@ import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 ## Main definition
 
-- `Algebra.Generators`: Given a type `ι` of variables, a family of generators of an `R`-algebra
+* `Algebra.Generators`: Given a type `ι` of variables, a family of generators of an `R`-algebra
   `S` consists of
   1. `val : ι → S`: The assignment of each variable to a value.
   2. `σ`: A set-theoretic section of the induced `R`-algebra homomorphism `R[X] → S`, where we
      write `R[X]` for `R[ι]`.
 
-- `Algebra.Generators.Hom`: Given a commuting square
+* `Algebra.Generators.Hom`: Given a commuting square
   ```
   R --→ P = R[X] ---→ S
   |                   |
@@ -31,10 +31,10 @@ import Mathlib.RingTheory.TensorProduct.MvPolynomial
   ```
   A hom between `P` and `P'` is an assignment `X → P'` such that the arrows commute.
 
-- `Algebra.Generators.Cotangent`: The cotangent space w.r.t. `P = R[X] → S`, i.e. the
+* `Algebra.Generators.Cotangent`: The cotangent space w.r.t. `P = R[X] → S`, i.e. the
   space `I/I²` with `I` being the kernel of the presentation.
 
-- `Algebra.Generators.mvPolynomial`: The canonical `R`-generators of the polynomial algebra
+* `Algebra.Generators.mvPolynomial`: The canonical `R`-generators of the polynomial algebra
   `MvPolynomial ι R`, indexed by `ι` via the variables `X`.
 -/
 
@@ -709,7 +709,7 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
         · simp only [*, map_zero, ite_self]
         · congr
       | add p q hp hq =>
-        simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add, ite_add_zero]
+        simp only [AddMonoidAlgebra.coeff_add,add_apply, map_add, ite_add_zero]
         rw [finsum_add_distrib, hp, hq]
         · refine (((support p).map e).finite_toSet.subset ?_)
           convert this p

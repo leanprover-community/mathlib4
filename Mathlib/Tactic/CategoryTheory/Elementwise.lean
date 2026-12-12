@@ -23,9 +23,9 @@ For more details, see the documentation attached to the `syntax` declaration.
 
 ## Main definitions
 
-- The `@[elementwise]` attribute.
+* The `@[elementwise]` attribute.
 
-- The `elementwise_of% h` term elaborator.
+* The `elementwise_of% h` term elaborator.
 
 ## Implementation
 

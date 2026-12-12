@@ -20,7 +20,7 @@ algebraic structures on `ℍ[R]`.
 ## Main definitions
 
 * `QuaternionAlgebra R a b c`, `ℍ[R, a, b, c]` :
-  [Bourbaki, *Algebra I*][bourbaki1989] with coefficients `a`, `b`, `c`
+  [Bourbaki, _Algebra I_][bourbaki1989] with coefficients `a`, `b`, `c`
   (Many other references such as Wikipedia assume $\operatorname{char} R ≠ 2$ therefore one can
   complete the square and WLOG assume $b = 0$.)
 * `Quaternion R`, `ℍ[R]` : the space of quaternions, a.k.a.
@@ -114,11 +114,13 @@ instance [Nontrivial R] : Nontrivial ℍ[R,c₁,c₂,c₃] := (equivTuple c₁ c
 section Zero
 variable [Zero R]
 
-/-- The imaginary part of a quaternion.
+/--
+The imaginary part of a quaternion.
 
 Note that unless `c₂ = 0`, this definition is not particularly well-behaved;
 for instance, `QuaternionAlgebra.star_im` only says that the star of an imaginary quaternion
-is imaginary under this condition. -/
+is imaginary under this condition.
+-/
 def im (x : ℍ[R,c₁,c₂,c₃]) : ℍ[R,c₁,c₂,c₃] :=
   ⟨0, x.imI, x.imJ, x.imK⟩
 
@@ -291,7 +293,8 @@ end AddGroup
 section Ring
 variable [Ring R]
 
-/-- Multiplication is given by
+/--
+Multiplication is given by
 
 * `1 * x = x * 1 = x`;
 * `i * i = c₁ + c₂ * i`;
@@ -299,7 +302,8 @@ variable [Ring R]
 * `i * j = k`, `j * i = c₂ * j - k`;
 * `k * k = - c₁ * c₃`;
 * `i * k = c₁ * j + c₂ * k`, `k * i = -c₁ * j`;
-* `j * k = c₂ * c₃ - c₃ * i`, `k * j = c₃ * i`. -/
+* `j * k = c₂ * c₃ - c₃ * i`, `k * j = c₃ * i`.
+-/
 @[simps]
 instance : Mul ℍ[R,c₁,c₂,c₃] where
   mul a b := ⟨
@@ -1204,7 +1208,8 @@ theorem mk_univ_quaternionAlgebra : #(Set.univ : Set ℍ[R,c₁,c₂,c₃]) = #R
 theorem mk_univ_quaternionAlgebra_of_infinite [Infinite R] :
     #(Set.univ : Set ℍ[R,c₁,c₂,c₃]) = #R := by rw [mk_univ_quaternionAlgebra, pow_four]
 
-/-- Show the quaternion `⟨w, x, y, z⟩` as a string `"{ re := w, imI := x, imJ := y, imK := z }"`.
+/--
+Show the quaternion `⟨w, x, y, z⟩` as a string `"{ re := w, imI := x, imJ := y, imK := z }"`.
 
 For the typical case of quaternions over ℝ, each component will show as a Cauchy sequence due to
 the way Real numbers are represented.
