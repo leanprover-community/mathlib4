@@ -5,8 +5,10 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Sym.Sym2
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Unordered tuples of elements of a list
 
@@ -24,7 +26,6 @@ from a given list. These are list versions of `Nat.multichoose`.
 
 * Prove `protected theorem Perm.sym (n : ℕ) {xs ys : List α} (h : xs ~ ys) : xs.sym n ~ ys.sym n`
   and lift the result to `Multiset` and `Finset`.
-
 -/
 
 @[expose] public section

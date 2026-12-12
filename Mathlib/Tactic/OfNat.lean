@@ -5,7 +5,10 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Init
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # The `ofNat()` macro -/
 

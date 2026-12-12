@@ -6,7 +6,9 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
-public import Mathlib.Algebra.Algebra.Opposite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # `MulOpposite` distributes over `⊗`
 

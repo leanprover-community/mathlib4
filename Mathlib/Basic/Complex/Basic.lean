@@ -5,13 +5,13 @@ Authors: Kevin Buzzard, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Ring.CharZero
-public import Mathlib.Algebra.Ring.Torsion
 public import Mathlib.Algebra.Star.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import Mathlib.Tactic.Ring
-public import Mathlib.Util.Qq
+
+import Mathlib.Algebra.Ring.CharZero
+import Mathlib.Algebra.Ring.Torsion
 
 /-!
 # The complex numbers
@@ -28,7 +28,6 @@ assert_not_exists Multiset Algebra
 open Set Function
 
 /-! ### Definition and basic arithmetic -/
-
 
 /-- Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. -/
 @[wikidata Q11567]
@@ -235,7 +234,6 @@ theorem ofReal_mul' (r : ℝ) (z : ℂ) : ↑r * z = ⟨r * z.re, r * z.im⟩ :=
 
 /-! ### The imaginary unit, `I` -/
 
-
 /-- The imaginary unit. -/
 def I : ℂ :=
   ⟨0, 1⟩
@@ -285,7 +283,6 @@ theorem equivRealProdAddHom_symm_apply (p : ℝ × ℝ) :
     equivRealProdAddHom.symm p = p.1 + p.2 * I := equivRealProd_symm_apply p
 
 /-! ### Commutative ring instance and lemmas -/
-
 
 /-- We use a nonstandard formula for the `ℕ` and `ℤ` actions to make sure there is no
 diamond from the other actions they inherit through the `ℝ`-action on `ℂ` and action transitivity
@@ -364,7 +361,6 @@ instance instRatCast : RatCast ℂ where ratCast q := ofReal q
     (OfScientific.ofScientific m s e : ℂ).re = OfScientific.ofScientific m s e := rfl
 @[simp] lemma im_ofScientific (m : ℕ) (s : Bool) (e : ℕ) :
     (OfScientific.ofScientific m s e : ℂ).im = 0 := rfl
-
 
 /-! ### Ring structure -/
 
@@ -452,7 +448,6 @@ lemma im_zsmul (n : ℤ) (z : ℂ) : (n • z).im = n • z.im := smul_im ..
 
 /-! ### Complex conjugation -/
 
-
 /-- This defines the complex conjugate as the `star` operation of the `StarRing ℂ`. It
 is recommended to use the ring endomorphism version `starRingEnd`, available under the
 notation `conj` in the scope `ComplexConjugate`. -/
@@ -486,14 +481,14 @@ theorem conj_ofNat (n : ℕ) [n.AtLeastTwo] : conj (ofNat(n) : ℂ) = ofNat(n) :
 theorem conj_neg_I : conj (-I) = I := by simp
 
 theorem conj_eq_iff_real {z : ℂ} : conj z = z ↔ ∃ r : ℝ, z = r :=
-  ⟨fun h => ⟨z.re, ext rfl <| eq_zero_of_neg_eq (congr_arg im h)⟩, fun ⟨h, e⟩ => by
+  ⟨fun h => ⟨z.re, ext rfl <| eq_zero_of_neg_eq congr(im $h)⟩, fun ⟨h, e⟩ => by
     rw [e, conj_ofReal]⟩
 
 theorem conj_eq_iff_re {z : ℂ} : conj z = z ↔ (z.re : ℂ) = z :=
   conj_eq_iff_real.trans ⟨by rintro ⟨r, rfl⟩; simp [ofReal], fun h => ⟨_, h.symm⟩⟩
 
 theorem conj_eq_iff_im {z : ℂ} : conj z = z ↔ z.im = 0 :=
-  ⟨fun h => add_self_eq_zero.mp (neg_eq_iff_add_eq_zero.mp (congr_arg im h)), fun h =>
+  ⟨fun h => add_self_eq_zero.mp (neg_eq_iff_add_eq_zero.mp congr(im $h)), fun h =>
     ext rfl (neg_eq_iff_add_eq_zero.mpr (add_self_eq_zero.mpr h))⟩
 
 @[simp]
@@ -501,7 +496,6 @@ theorem star_def : (Star.star : ℂ → ℂ) = conj :=
   rfl
 
 /-! ### Norm squared -/
-
 
 /-- The norm squared function. -/
 @[pp_nodot]
@@ -674,7 +668,6 @@ theorem normSq_sub (z w : ℂ) : normSq (z - w) = normSq z + normSq w - 2 * (z *
 
 /-! ### Inversion -/
 
-
 @[no_expose]
 noncomputable instance : Inv ℂ :=
   ⟨fun z => conj z * ((normSq z)⁻¹ : ℝ)⟩
@@ -785,11 +778,8 @@ lemma div_ofNat_im (z : ℂ) (n : ℕ) [n.AtLeastTwo] :
 
 /-! ### Characteristic zero -/
 
-
 instance instCharZero : CharZero ℂ :=
   charZero_of_inj_zero fun n h => by rwa [← ofReal_natCast, ofReal_eq_zero, Nat.cast_eq_zero] at h
-
-instance instIsAddTorsionFree : IsAddTorsionFree ℂ := IsDomain.instIsAddTorsionFreeOfCharZero _
 
 /-- A complex number `z` plus its conjugate `conj z` is `2` times its real part. -/
 theorem re_eq_add_conj (z : ℂ) : (z.re : ℂ) = (z + conj z) / 2 := by
@@ -800,7 +790,8 @@ theorem im_eq_sub_conj (z : ℂ) : (z.im : ℂ) = (z - conj z) / (2 * I) := by
   simp only [sub_conj, ofReal_mul, ofReal_ofNat, mul_right_comm,
     mul_div_cancel_left₀ _ (mul_ne_zero two_ne_zero I_ne_zero : 2 * I ≠ 0)]
 
-/-- Show the imaginary number ⟨x, y⟩ as an `"x + y*I"` string
+/--
+Show the imaginary number ⟨x, y⟩ as an `"x + y*I"` string
 
 Note that the Real numbers used for x and y will show as Cauchy sequences due to the way Real
 numbers are represented.
@@ -823,7 +814,7 @@ lemma reProdIm_subset_iff {s s₁ t t₁ : Set ℝ} : s ×ℂ t ⊆ s₁ ×ℂ t
 /-- If `s ⊆ s₁ ⊆ ℝ` and `t ⊆ t₁ ⊆ ℝ`, then `s × t ⊆ s₁ × t₁` in `ℂ`. -/
 lemma reProdIm_subset_iff' {s s₁ t t₁ : Set ℝ} :
     s ×ℂ t ⊆ s₁ ×ℂ t₁ ↔ s ⊆ s₁ ∧ t ⊆ t₁ ∨ s = ∅ ∨ t = ∅ := by
-  convert! prod_subset_prod_iff
+  convert prod_subset_prod_iff
   exact reProdIm_subset_iff
 
 variable {s t : Set ℝ}

@@ -6,7 +6,11 @@ Authors: Gabriel Ebner, Yury Kudryashov, Eric Wieser
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Prod
+
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Derivatives of functions taking values in product types
@@ -17,7 +21,7 @@ In this file we prove lemmas about derivatives of functions `f : 𝕜 → E × F
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Mathlib/Analysis/Calculus/Deriv/Basic.lean`.
 
-## Keywords
+## Tags
 
 derivative
 -/
@@ -35,7 +39,6 @@ variable {f₁ : 𝕜 → F} {f₁' : F} {x : 𝕜} {s : Set 𝕜} {L : Filter (
 section CartesianProduct
 
 /-! ### Derivative of the Cartesian product of two functions -/
-
 
 variable {G : Type w} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 variable {f₂ : 𝕜 → G} {f₂' : G}
@@ -99,7 +102,6 @@ theorem deriv_pi (h : ∀ i, DifferentiableAt 𝕜 (fun x => φ x i) x) :
   simp
 
 end Pi
-
 
 /-!
 ### Derivatives of tuples `f : 𝕜 → Π i : Fin n.succ, F' i`

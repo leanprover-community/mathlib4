@@ -5,11 +5,11 @@ Authors: Mario Carneiro, Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Regular
-public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-public import Mathlib.Algebra.Order.Hom.Basic
+public import Mathlib.Algebra.Order.Hom.RingNorm
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Tactic.Positivity.Core
+
+import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
 /-!
 # Absolute values
@@ -194,7 +194,7 @@ lemma apply_nat_le_self [IsOrderedRing S] (n : ℕ) : abv n ≤ n := by
   induction n with
   | zero => simp
   | succ n ih =>
-  · grw [Nat.cast_succ, Nat.cast_succ, abv.add_le, abv.map_one, ih]
+    grw [Nat.cast_succ, Nat.cast_succ, abv.add_le, abv.map_one, ih]
 
 end IsDomain
 
@@ -299,7 +299,7 @@ section trivial
 variable {R : Type*} [Semiring R] [DecidablePred fun x : R ↦ x = 0] [NoZeroDivisors R]
 variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [Nontrivial S]
 
-/-- The *trivial* absolute value takes the value `1` on all nonzero elements. -/
+/-- The _trivial_ absolute value takes the value `1` on all nonzero elements. -/
 protected
 def trivial : AbsoluteValue R S where
   toFun x := if x = 0 then 0 else 1
@@ -331,7 +331,7 @@ section OrderedSemiring
 
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]
 
-/-- An absolute value on a semiring `R` without zero divisors is *nontrivial* if it takes
+/-- An absolute value on a semiring `R` without zero divisors is _nontrivial_ if it takes
 a value `≠ 1` on a nonzero element.
 
 This has the advantage over `v ≠ .trivial` that it does not require decidability
@@ -391,7 +391,8 @@ end nontrivial
 
 end AbsoluteValue
 
-/-- A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
+/--
+A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
 multiplicative.
 
 See also the type `AbsoluteValue` which represents a bundled version of absolute values.
@@ -422,7 +423,7 @@ If it is an explicit function, e.g. `|_|` or `‖_‖`, another extension should
 @[positivity _]
 meta def Mathlib.Meta.Positivity.evalAbv : PositivityExt where eval {_ _α} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
-  let (.app f a) ← whnfR e | throwError "not abv ·"
+  let (.app f a) ← whnf e | throwError "not abv ·"
   if !f.getAppFn.isFVar then
     throwError "abv: function is not a variable"
   let pa' ← mkAppM ``abv_nonneg #[f, a]

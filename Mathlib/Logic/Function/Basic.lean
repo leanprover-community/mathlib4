@@ -5,15 +5,13 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public import Batteries.Tactic.Init
 public import Mathlib.Basic.ExistsUnique
 public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Basic.Nonempty
 public import Mathlib.Basic.Nontrivial.Defs
-public import Mathlib.Data.Set.Defs
 public import Mathlib.Logic.Function.Defs
-public import Batteries.Tactic.Init
 public import Mathlib.Order.Defs.Unbundled
-
 
 /-!
 # Miscellaneous function constructions and lemmas
@@ -326,10 +324,12 @@ theorem surjective_of_right_cancellable_Prop (h : ∀ g₁ g₂ : β → Prop, g
     Surjective f :=
   injective_comp_right_iff_surjective.mp h
 
+theorem Injective.existsUnique_iff_exists (hf : Injective f) {b : β} :
+    (∃! a, f a = b) ↔ ∃ a, f a = b :=
+  ⟨ExistsUnique.exists, fun ⟨a, ha⟩ ↦ ⟨a, ha, fun _ hx ↦ hf (hx.trans ha.symm)⟩⟩
+
 theorem bijective_iff_existsUnique (f : α → β) : Bijective f ↔ ∀ b : β, ∃! a : α, f a = b :=
-  ⟨fun hf b ↦
-      let ⟨a, ha⟩ := hf.surjective b
-      ⟨a, ha, fun _ ha' ↦ hf.injective (ha'.trans ha.symm)⟩,
+  ⟨fun hf b ↦ hf.injective.existsUnique_iff_exists.2 (hf.surjective b),
     fun he ↦ ⟨fun {_a a'} h ↦ (he (f a')).unique h rfl, fun b ↦ (he b).exists⟩⟩
 
 /-- Shorthand for using projection notation with `Function.bijective_iff_existsUnique`. -/
@@ -392,7 +392,7 @@ theorem not_surjective_Type {α : Type u} (f : α → Type max u v) : ¬Surjecti
     suffices cast hU (g s).2 = cast hU (g t).2 by
       simp only [g, cast_cast, cast_eq] at this
       assumption
-    · congr
+    congr
   exact cantor_injective g hg
 
 /-- `g` is a partial inverse to `f` (an injective but not necessarily
@@ -412,13 +412,9 @@ theorem IsPartialInv.surjective_getD {α β} {f : α → β} {g} (H : IsPartialI
     Function.Surjective (g · |>.getD x) :=
   fun y => ⟨f y, by simp [H.eq]⟩
 
-@[deprecated (since := "2026-03-11")] alias isPartialInv_left := IsPartialInv.eq
-
 theorem IsPartialInv.injective {α β} {f : α → β} {g} (H : IsPartialInv f g) :
     Injective f := fun _ _ h ↦
   Option.some.inj <| ((H _ _).2 h).symm.trans ((H _ _).2 rfl)
-
-@[deprecated (since := "2026-03-11")] alias injective_of_isPartialInv := IsPartialInv.injective
 
 theorem injective_of_isPartialInv_right {α β} {f : α → β} {g} (H : IsPartialInv f g) (x y b)
     (h₁ : b ∈ g x) (h₂ : b ∈ g y) : x = y :=
@@ -508,8 +504,6 @@ theorem Injective.isPartialInv {α β} {f : α → β} (I : Injective f) : IsPar
     else by rw [hpi, dite_eq_right h'] at h; contradiction,
   fun e => e ▸ have h : ∃ a', f a' = f a := ⟨_, rfl⟩
               (dite_eq_left h).trans (congr_arg _ (I <| Classical.choose_spec h))⟩
-
-@[deprecated (since := "2026-03-11")] alias partialInv_of_injective := Injective.isPartialInv
 
 theorem partialInv_left {α β} {f : α → β} (I : Injective f) : ∀ x, partialInv f (f x) = some x :=
   I.isPartialInv.eq
@@ -639,7 +633,6 @@ section Update
 variable {α : Sort u} {β : α → Sort v} {α' : Sort w} [DecidableEq α]
   {f : (a : α) → β a} {a : α} {b : β a}
 
-
 /-- Replacing the value of a function at a given point by a given value. -/
 @[grind]
 def update (f : ∀ a, β a) (a' : α) (v : β a') (a : α) : β a :=
@@ -741,17 +734,19 @@ theorem update_comp_eq_of_injective {β : Sort*} (g : α' → β) {f : α → α
     Function.update g (f i) a ∘ f = Function.update (g ∘ f) i a :=
   update_comp_eq_of_injective' g hf i a
 
-/-- Recursors can be pushed inside `Function.update`.
+/--
+Recursors can be pushed inside `Function.update`.
 
 The `ctor` argument should be a one-argument constructor like `Sum.inl`,
 and `recursor` should be an inductive recursor partially applied in all but that constructor,
 such as `(Sum.rec · g)`.
 
 In future, we should build some automation to generate applications like `Option.rec_update` for all
-inductive types. -/
+inductive types.
+-/
 @[nolint unusedArguments]
 lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [DecidableEq κ]
-    {ctor : ι → κ} (_ : Function.Injective ctor)
+    {ctor : ι → κ}
     (recursor : ((i : ι) → α (ctor i)) → ((i : κ) → α i))
     (h : ∀ f i, recursor f (ctor i) = f i)
     (h2 : ∀ f₁ f₂ k, (∀ i, ctor i ≠ k) → recursor f₁ k = recursor f₂ k)
@@ -763,7 +758,7 @@ lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [Decidable
 lemma _root_.Option.rec_update {α : Type*} {β : Option α → Sort*} [DecidableEq α]
     (f : β none) (g : ∀ a, β (.some a)) (a : α) (x : β (.some a)) :
     Option.rec f (update g a x) = update (Option.rec f g) (.some a) x :=
-  Function.rec_update (@Option.some.inj _) (Option.rec f) (fun _ _ => rfl) (fun
+  Function.rec_update (Option.rec f) (fun _ _ => rfl) (fun
     | _, _, some _, h => (h _ rfl).elim
     | _, _, none, _ => rfl) _ _ _
 
@@ -794,6 +789,17 @@ theorem update_idem {α} [DecidableEq α] {β : α → Sort*} {a : α} (v w : β
     update (update f a v) a w = update f a w := by
   grind
 
+lemma update_eq_update_iff {ι : Sort*} {f : α → ι} {i j : α} {a b : ι} :
+    update f i a = update f j b ↔ i = j ∧ a = b ∨ a = f i ∧ b = f j :=
+  ⟨fun h ↦ by grind [congr_fun h i, congr_fun h j], by grind⟩
+
+lemma update_left_injective {ι : Sort*} {f : α → ι} {a : ι} (hf : ∀ i, f i ≠ a) :
+    Injective fun (i : α) ↦ update f i a := fun _ _ _ ↦ by
+  grind [update_eq_update_iff]
+
+lemma update_left_inj {ι : Sort*} {f : α → ι} {i j : α} {a : ι} (hf : ∀ i, f i ≠ a) :
+    update f i a = update f j a ↔ i = j := (update_left_injective hf).eq_iff
+
 @[simp]
 theorem _root_.Pi.map_update {ι : Sort*} [DecidableEq ι] {α β : ι → Sort*}
     {f : ∀ i, α i → β i}
@@ -820,7 +826,8 @@ noncomputable section Extend
 
 variable {α β γ : Sort*} {f : α → β}
 
-/-- Extension of a function `g : α → γ` along a function `f : α → β`.
+/--
+Extension of a function `g : α → γ` along a function `f : α → β`.
 
 For every `a : α`, `f a` is sent to `g a`. `f` might not be surjective, so we use an auxiliary
 function `j : β → γ` by sending `b : β` not in the range of `f` to `j b`. If you do not care about
@@ -831,7 +838,8 @@ This definition is mathematically meaningful only when `f a₁ = f a₂ → g a�
 `g.FactorsThrough f`). In particular this holds if `f` is injective.
 
 A typical use case is extending a function from a subtype to the entire type. If you wish to extend
-`g : {b : β // p b} → γ` to a function `β → γ`, you should use `Function.extend Subtype.val g j`. -/
+`g : {b : β // p b} → γ` to a function `β → γ`, you should use `Function.extend Subtype.val g j`.
+-/
 def extend (f : α → β) (g : α → γ) (j : β → γ) : β → γ := fun b ↦
   open scoped Classical in
   if h : ∃ a, f a = b then g (Classical.choose h) else j b
@@ -892,8 +900,9 @@ lemma factorsThrough_iff (g : α → γ) [Nonempty γ] : g.FactorsThrough f ↔ 
   fun h _ _ hf => by rw [Classical.choose_spec h, comp_apply, comp_apply, hf]⟩
 
 lemma apply_extend {δ} {g : α → γ} (F : γ → δ) (f : α → β) (e' : β → γ) (b : β) :
-    F (extend f g e' b) = extend f (F ∘ g) (F ∘ e') b :=
-  open scoped Classical in apply_dite F _ _ _
+    F (extend f g e' b) = extend f (F ∘ g) (F ∘ e') b := by
+  classical
+  exact apply_dite F _ _ _
 
 theorem extend_injective (hf : Injective f) (e' : β → γ) : Injective fun g ↦ extend f g e' := by
   intro g₁ g₂ hg
@@ -907,12 +916,22 @@ lemma FactorsThrough.extend_comp {g : α → γ} (e' : β → γ) (hf : FactorsT
   funext fun a => hf.extend_apply e' a
 
 @[simp]
-lemma extend_const (f : α → β) (c : γ) : extend f (fun _ ↦ c) (fun _ ↦ c) = fun _ ↦ c :=
-  funext fun _ ↦ open scoped Classical in ite_id _
+lemma extend_const (f : α → β) (c : γ) : extend f (fun _ ↦ c) (fun _ ↦ c) = fun _ ↦ c := by
+  classical
+  exact funext fun _ ↦ ite_id _
 
 @[simp]
 theorem extend_comp (hf : Injective f) (g : α → γ) (e' : β → γ) : extend f g e' ∘ f = g :=
   funext fun a ↦ hf.extend_apply g e' a
+
+theorem Injective.extend_update [DecidableEq α] [DecidableEq β] (hf : Injective f) (g : α → γ)
+    (e : β → γ) (i : α) (a : γ) :
+    extend f (update g i a) e = update (extend f g e) (f i) a := by
+  ext j
+  by_cases h : ∃ k, f k = j
+  · obtain ⟨k, rfl⟩ := h
+    simp [hf, update_apply, hf.eq_iff]
+  · grind [extend_apply']
 
 theorem Injective.surjective_comp_right' (hf : Injective f) (g₀ : β → γ) :
     Surjective fun g : β → γ ↦ g ∘ f :=
@@ -1170,7 +1189,6 @@ def Set.piecewise {α : Type u} {β : α → Sort v} (s : Set α) (f g : ∀ i, 
     [∀ j, Decidable (j ∈ s)] : ∀ i, β i :=
   fun i ↦ if i ∈ s then f i else g i
 
-
 /-! ### Bijectivity of `Eq.rec`, `Eq.mp`, `Eq.mpr`, and `cast` -/
 
 theorem eq_rec_on_bijective {C : α → Sort*} :
@@ -1233,7 +1251,7 @@ theorem Set.separatesPoints_mono {α β : Type*} {A B : Set (α → β)} (hAB : 
 
 theorem InvImage.equivalence {α : Sort u} {β : Sort v} (r : β → β → Prop) (f : α → β)
     (h : Equivalence r) : Equivalence (InvImage r f) :=
-  ⟨fun _ ↦ h.1 _, h.symm, h.trans⟩
+  ⟨fun _ ↦ h.refl _, h.symm, h.trans⟩
 
 instance {α β : Type*} {r : α → β → Prop} {x : α × β} [Decidable (r x.1 x.2)] :
     Decidable (uncurry r x) :=

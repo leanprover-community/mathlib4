@@ -5,11 +5,13 @@ Authors: Jz Pan
 -/
 module
 
-public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.FieldTheory.PerfectClosure
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # `IsPerfectClosure` predicate
 
 This file contains `IsPerfectClosure` which asserts that `L` is a perfect closure of `K` under a
@@ -17,49 +19,48 @@ ring homomorphism `i : K →+* L`, as well as its basic properties.
 
 ## Main definitions
 
-- `pNilradical`: given a natural number `p`, the `p`-nilradical of a ring is defined to be the
+* `pNilradical`: given a natural number `p`, the `p`-nilradical of a ring is defined to be the
   nilradical if `p > 1` (`pNilradical_eq_nilradical`), and defined to be the zero ideal if `p ≤ 1`
   (`pNilradical_eq_bot'`). Equivalently, it is the ideal consisting of elements `x` such that
   `x ^ p ^ n = 0` for some `n` (`mem_pNilradical`).
 
-- `IsPRadical`: a ring homomorphism `i : K →+* L` of characteristic `p` rings is called `p`-radical,
+* `IsPRadical`: a ring homomorphism `i : K →+* L` of characteristic `p` rings is called `p`-radical,
   if or any element `x` of `L` there is `n : ℕ` such that `x ^ (p ^ n)` is contained in `K`,
   and the kernel of `i` is contained in the `p`-nilradical of `K`.
   A generalization of purely inseparable extension for fields.
 
-- `IsPerfectClosure`: if `i : K →+* L` is `p`-radical ring homomorphism, then it makes `L` a
+* `IsPerfectClosure`: if `i : K →+* L` is `p`-radical ring homomorphism, then it makes `L` a
   perfect closure of `K`, if `L` is perfect.
 
   Our definition makes it synonymous to `IsPRadical` if `PerfectRing L p` is present. A caveat is
   that you need to write `[PerfectRing L p] [IsPerfectClosure i p]`. This is similar to
   `PerfectRing` which has `ExpChar` as a prerequisite.
 
-- `PerfectRing.lift`: if a `p`-radical ring homomorphism `K →+* L` is given, `M` is a perfect ring,
+* `PerfectRing.lift`: if a `p`-radical ring homomorphism `K →+* L` is given, `M` is a perfect ring,
   then any ring homomorphism `K →+* M` can be lifted to `L →+* M`.
   This is similar to `IsAlgClosed.lift` and `IsSepClosed.lift`.
 
-- `PerfectRing.liftEquiv`: `K →+* M` is in one-to-one correspondence with `L →+* M`,
+* `PerfectRing.liftEquiv`: `K →+* M` is in one-to-one correspondence with `L →+* M`,
   given by `PerfectRing.lift`. This generalizes `PerfectClosure.lift`.
 
-- `IsPerfectClosure.equiv`: perfect closures of a ring are isomorphic.
+* `IsPerfectClosure.equiv`: perfect closures of a ring are isomorphic.
 
 ## Main results
 
-- `IsPRadical.trans`: composition of `p`-radical ring homomorphisms is also `p`-radical.
+* `IsPRadical.trans`: composition of `p`-radical ring homomorphisms is also `p`-radical.
 
-- `PerfectClosure.isPRadical`: the absolute perfect closure `PerfectClosure` is a `p`-radical
+* `PerfectClosure.isPRadical`: the absolute perfect closure `PerfectClosure` is a `p`-radical
   extension over the base ring, in particular, it is a perfect closure of the base ring.
 
-- `IsPRadical.isPurelyInseparable`, `IsPurelyInseparable.isPRadical`: `p`-radical and
+* `IsPRadical.isPurelyInseparable`, `IsPurelyInseparable.isPRadical`: `p`-radical and
   purely inseparable are equivalent for fields.
 
-- The (relative) perfect closure `perfectClosure` is a perfect closure
+* The (relative) perfect closure `perfectClosure` is a perfect closure
   (inferred from `IsPurelyInseparable.isPRadical` automatically by Lean).
 
 ## Tags
 
 perfect ring, perfect closure, purely inseparable
-
 -/
 
 @[expose] public section
@@ -139,8 +140,8 @@ variable [CommSemiring K] [CommSemiring L] [CommSemiring M]
 /-- If `i : K →+* L` is a ring homomorphism of characteristic `p` rings, then it is called
 `p`-radical if the following conditions are satisfied:
 
-- For any element `x` of `L` there is `n : ℕ` such that `x ^ (p ^ n)` is contained in `K`.
-- The kernel of `i` is contained in the `p`-nilradical of `K`.
+* For any element `x` of `L` there is `n : ℕ` such that `x ^ (p ^ n)` is contained in `K`.
+* The kernel of `i` is contained in the `p`-nilradical of `K`.
 
 It is a generalization of purely inseparable extension for fields. -/
 @[mk_iff]
@@ -180,14 +181,16 @@ theorem IsPRadical.trans [IsPRadical i p] [IsPRadical f p] :
     rw [RingHom.mem_ker, RingHom.comp_apply, ← RingHom.mem_ker] at h
     simpa only [← Ideal.mem_comap, comap_pNilradical] using ker_le f p h
 
-/-- If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
+/--
+If `i : K →+* L` is a `p`-radical ring homomorphism, then it makes `L` a perfect closure
 of `K`, if `L` is perfect.
 In this case the kernel of `i` is equal to the `p`-nilradical of `K`
 (see `IsPerfectClosure.ker_eq`).
 
 Our definition makes it synonymous to `IsPRadical` if `PerfectRing L p` is present. A caveat is
 that you need to write `[PerfectRing L p] [IsPerfectClosure i p]`. This is similar to
-`PerfectRing` which has `ExpChar` as a prerequisite. -/
+`PerfectRing` which has `ExpChar` as a prerequisite.
+-/
 @[nolint unusedArguments]
 abbrev IsPerfectClosure [ExpChar L p] [PerfectRing L p] := IsPRadical i p
 
@@ -251,7 +254,6 @@ variable [CommRing K] [CommRing L] [CommRing M] [CommRing N]
   (i : K →+* L) (j : K →+* M) (k : K →+* N) (f : L →+* M) (g : L →+* N)
   (p : ℕ) [ExpChar M p]
 
-
 namespace IsPRadical
 
 /-- If `i : K →+* L` is `p`-radical, then for any ring `M` of exponential characteristic `p` whose
@@ -261,7 +263,7 @@ theorem injective_comp_of_pNilradical_eq_bot [IsPRadical i p] (h : pNilradical M
   ext x
   obtain ⟨n, y, hx⟩ := IsPRadical.pow_mem i p x
   apply_fun _ using pow_expChar_pow_inj_of_pNilradical_eq_bot M p h n
-  simpa only [← map_pow, ← hx] using! congr($(heq) y)
+  simpa only [← map_pow, ← hx] using! congr($heq y)
 
 variable (M)
 
@@ -294,7 +296,7 @@ theorem liftAux_apply (x : L) (n : ℕ) (y : K) (h : i y = x ^ p ^ n) :
   rw [liftAux]
   have h' := Classical.choose_spec (lift_aux i p x)
   set n' := (Classical.choose (lift_aux i p x)).1
-  replace h := congr($(h.symm) ^ p ^ n')
+  replace h := congr($h.symm ^ p ^ n')
   rw [← pow_mul, mul_comm, pow_mul, ← h', ← map_pow, ← map_pow, ← sub_eq_zero, ← map_sub,
     ← RingHom.mem_ker] at h
   obtain ⟨m, h⟩ := mem_pNilradical.1 (IsPRadical.ker_le i p h)

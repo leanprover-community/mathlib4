@@ -7,9 +7,13 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Analysis.Calculus.Deriv.Add
+
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Derivatives of polynomials
@@ -25,13 +29,12 @@ For a more detailed overview of one-dimensional derivatives in mathlib, see the 
 * Add results about multivariable polynomials.
 * Generalize some (most?) results to an algebra over the base field.
 
-## Keywords
+## Tags
 
 derivative, polynomial
 -/
 
 public section
-
 
 universe u
 
@@ -44,7 +47,6 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {s : Set 𝕜
 namespace Polynomial
 
 /-! ### Derivative of a polynomial -/
-
 
 variable {R : Type*} [CommSemiring R] [Algebra R 𝕜]
 variable (p : 𝕜[X]) (q : R[X])

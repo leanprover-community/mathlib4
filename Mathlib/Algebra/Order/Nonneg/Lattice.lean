@@ -6,11 +6,12 @@ Authors: Floris van Doorn
 module
 
 public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Order.LatticeIntervals
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lattice structures on the type of nonnegative elements
-
 -/
 
 @[expose] public section
@@ -52,18 +53,15 @@ protected noncomputable abbrev conditionallyCompleteLinearOrder [ConditionallyCo
   haveI : Inhabited (Ici a) := ⟨a, le_rfl⟩
   inferInstanceAs <| ConditionallyCompleteLinearOrder (Ici a)
 
-
-set_option backward.isDefEq.respectTransparency false in
 /-- If `sSup ∅ ≤ a` then `{x : α // a ≤ x}` is a `ConditionallyCompleteLinearOrderBot`.
 
 This instance uses data fields from `Subtype.linearOrder` to help type-class inference.
 The `Set.Ici` data fields are definitionally equal, but that requires unfolding semireducible
-definitions, so type-class inference won't see this. -/
+definitions, so type-class inference won't see this.
+-/
 protected noncomputable abbrev conditionallyCompleteLinearOrderBot
     [ConditionallyCompleteLinearOrder α] (a : α) :
     ConditionallyCompleteLinearOrderBot { x : α // a ≤ x } :=
-  { Nonneg.orderBot, Nonneg.conditionallyCompleteLinearOrder with
-    csSup_empty := by
-      rw [@subset_sSup_def α (Set.Ici a) _ _ ⟨⟨a, le_rfl⟩⟩]; simp [bot_eq] }
+  { Nonneg.orderBot, Nonneg.conditionallyCompleteLinearOrder with }
 
 end Nonneg

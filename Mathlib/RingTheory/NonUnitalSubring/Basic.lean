@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
-public import Mathlib.GroupTheory.Subsemigroup.Center
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
+
+import Mathlib.Order.CompleteLattice.Finset
 
 /-!
 # `NonUnitalSubring`s
@@ -30,26 +31,20 @@ Notation used here:
 
 * `instance : CompleteLattice (NonUnitalSubring R)` : the complete lattice structure on the
   non-unital subrings.
-
 * `NonUnitalSubring.center` : the center of a non-unital ring `R`.
-
 * `NonUnitalSubring.closure` : non-unital subring closure of a set, i.e., the smallest
   non-unital subring that includes the set.
-
 * `NonUnitalSubring.gi` : `closure : Set M → NonUnitalSubring M` and coercion
   `coe : NonUnitalSubring M → Set M`
   form a `GaloisInsertion`.
 
 * `comap f B : NonUnitalSubring A` : the preimage of a non-unital subring `B` along the
   non-unital ring homomorphism `f`
-
 * `map f A : NonUnitalSubring B` : the image of a non-unital subring `A` along the
   non-unital ring homomorphism `f`.
 
 * `Prod A B : NonUnitalSubring (R × S)` : the product of non-unital subrings
-
 * `f.range : NonUnitalSubring B` : the range of the non-unital ring homomorphism `f`.
-
 * `eq_locus f g : NonUnitalSubring R` : given non-unital ring homomorphisms `f g : R →ₙ+* S`,
      the non-unital subring of `R` where `f x = g x`
 
@@ -62,11 +57,11 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a non-unital subring's underlying set.
 
 ## Tags
+
 non-unital subring
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -95,7 +90,6 @@ protected theorem sum_mem {R : Type*} [NonUnitalNonAssocRing R] (s : NonUnitalSu
   sum_mem h
 
 /-! ## top -/
-
 
 /-- The non-unital subring `R` of the ring `R`. -/
 instance : Top (NonUnitalSubring R) :=
@@ -138,7 +132,6 @@ variable {R : Type u} {S : Type v} {T : Type*}
   (s : NonUnitalSubring R)
 
 /-! ## comap -/
-
 
 /-- The preimage of a `NonUnitalSubring` along a ring homomorphism is a `NonUnitalSubring`. -/
 def comap {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
@@ -223,8 +216,11 @@ def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssoc
 theorem coe_range : (f.range : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : R →ₙ+* S) : f.range = NonUnitalSubring.map f ⊤ := by ext; simp
@@ -250,7 +246,6 @@ section Order
 variable {R : Type u} [NonUnitalNonAssocRing R]
 
 /-! ## bot -/
-
 
 instance : Bot (NonUnitalSubring R) :=
   ⟨(0 : R →ₙ+* R).range⟩
@@ -461,7 +456,7 @@ theorem mem_closure {x : R} {s : Set R} : x ∈ closure s ↔ ∀ S : NonUnitalS
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_closure {s : Set R} : s ⊆ closure s := fun _x hx => mem_closure.2 fun _S hS => hS hx
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_closure_of_mem {s : Set R} {x : R} (hx : x ∈ s) : x ∈ closure s := subset_closure hx
 
 theorem notMem_of_notMem_closure {s : Set R} {P : R} (hP : P ∉ closure s) : P ∉ s := fun h =>
@@ -563,15 +558,6 @@ theorem isMulCommutative_closure {R : Type*} [NonUnitalRing R] {s : Set R}
   have := closure_le_centralizer_centralizer s
   .of_setLike_mul_comm fun _ h₁ _ h₂ ↦
     Set.centralizer_centralizer_comm_of_comm hcomm _ (this h₁) _ (this h₂)
-
-open scoped IsMulCommutative in
-/-- If all the elements of a set `s` commute, then `closure s` is a non-unital commutative
-ring. -/
-@[deprecated isMulCommutative_closure +typeChanged (since := "2026-03-11")]
-abbrev closureNonUnitalCommRingOfComm {R : Type*} [NonUnitalRing R] {s : Set R}
-    (hcomm : s.Pairwise Commute) : NonUnitalCommRing (closure s) :=
-  have := isMulCommutative_closure hcomm
-  inferInstance
 
 instance instIsMulCommutative_closure {S R : Type*} [NonUnitalRing R]
     [SetLike S R] [MulMemClass S R] (s : S) [IsMulCommutative s] :
@@ -713,6 +699,11 @@ theorem coe_sSup_of_directedOn {S : Set (NonUnitalSubring R)} (Sne : S.Nonempty)
     (hS : DirectedOn (· ≤ ·) S) : (↑(sSup S) : Set R) = ⋃ s ∈ S, ↑s :=
   Set.ext fun x => by simp [mem_sSup_of_directedOn Sne hS]
 
+theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → NonUnitalSubring R) :
+    ((⨆ i, S i : NonUnitalSubring R) : Set R) =
+      ⋃ s : Finset ι, (⨆ i ∈ s, S i : NonUnitalSubring R) := by
+  rw [iSup_eq_iSup_finset, coe_iSup_of_directed <| Monotone.directed_le fun _ _ ↦ biSup_mono]
+
 theorem isMulCommutative_iSup {ι : Sort*} [Nonempty ι] {S : ι → NonUnitalSubring R}
     [hS : ∀ i, IsMulCommutative (S i)] (dir : Directed (· ≤ ·) S) :
     IsMulCommutative (⨆ i, S i : NonUnitalSubring R) := by
@@ -744,9 +735,11 @@ variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocR
 
 open NonUnitalSubring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
+/--
+Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →ₙ+* S) : R →ₙ+* f.range :=
   NonUnitalRingHom.codRestrict f f.range fun x => ⟨x, rfl⟩
 

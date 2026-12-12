@@ -6,8 +6,12 @@ Authors: Stefan Kebekus
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
-public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Construction of Harmonic Functions

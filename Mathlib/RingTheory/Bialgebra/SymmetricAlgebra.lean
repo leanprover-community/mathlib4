@@ -7,7 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
-public import Mathlib.RingTheory.TensorProduct.Maps
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bialgebra structure on `SymmetricAlgebra R M`
@@ -54,7 +56,7 @@ instance instIsCocomm : Coalgebra.IsCocomm R (SymmetricAlgebra R M) where
       ext x
       simp
       abel
-    exact congr(($h).toLinearMap)
+    congrm ($h).toLinearMap
 
 @[simp]
 theorem counitAlgHom_eq :

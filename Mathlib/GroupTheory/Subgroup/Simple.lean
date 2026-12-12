@@ -5,8 +5,11 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Order.Atoms
 public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Order.Atoms
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Simple groups
@@ -16,15 +19,14 @@ subgroups.
 
 ## Main definitions
 
-- `IsSimpleGroup G`, a class indicating that a group has exactly two normal subgroups.
+* `IsSimpleGroup G`, a class indicating that a group has exactly two normal subgroups.
 
 ## Tags
-subgroup, subgroups
 
+subgroup, subgroups
 -/
 
 public section
-
 
 variable {G : Type*} [Group G]
 variable {A : Type*} [AddGroup A]

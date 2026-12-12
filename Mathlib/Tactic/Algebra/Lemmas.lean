@@ -6,9 +6,12 @@ Authors: Arend Mellendijk
 module
 
 public import Mathlib.Algebra.Algebra.Defs
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.Ring.Basic
-public import Mathlib.Tactic.SetLike
+
+import Mathlib.Tactic.SetLike
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Lemmas for the `algebra` tactic.
 -/

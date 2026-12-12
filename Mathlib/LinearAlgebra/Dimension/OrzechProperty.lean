@@ -6,7 +6,9 @@ Authors: Anne Baanen, Junyan Xu
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.RingTheory.Noetherian.Orzech
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Bases of modules and the Orzech property
 
@@ -78,7 +80,7 @@ provided `R` satisfies the Orzech property. -/
 @[simps! repr_apply]
 noncomputable def setBasisOfTopLeSpanOfCardEqFinrank {s : Set M} [Fintype s]
     (le_span : ⊤ ≤ span R s) (card_eq : s.toFinset.card = finrank R M) : Basis s R M :=
-  basisOfTopLeSpanOfCardEqFinrank ((↑) : s → M) ((@Subtype.range_coe_subtype _ s).symm ▸ le_span)
-    (_root_.trans s.toFinset_card.symm card_eq)
+  basisOfTopLeSpanOfCardEqFinrank ((↑) : s → M) (Subtype.range_coe_subtype ▸ le_span)
+    (s.toFinset_card.symm.trans card_eq)
 
 end Basis

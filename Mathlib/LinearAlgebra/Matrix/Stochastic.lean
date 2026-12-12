@@ -5,19 +5,19 @@ Authors: Steven Herbert
 -/
 module
 
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Row- and Column-stochastic matrices
 
-A square matrix `M` is *row-stochastic* if all its entries are non-negative and `M *ᵥ 1 = 1`.
-Likewise, `M` is *column-stochastic* if all its entries are non-negative and `1 ᵥ* M = 1`. This
+A square matrix `M` is _row-stochastic_ if all its entries are non-negative and `M *ᵥ 1 = 1`.
+Likewise, `M` is _column-stochastic_ if all its entries are non-negative and `1 ᵥ* M = 1`. This
 file defines these concepts and provides basic API for them.
 
-Note that *doubly stochastic* matrices (i.e. matrices that are both row- and column-stochastic)
+Note that _doubly stochastic_ matrices (i.e. matrices that are both row- and column-stochastic)
 are defined in `Mathlib/Analysis/Convex/DoublyStochasticMatrix.lean`.
 
 ## Main definitions
@@ -26,7 +26,6 @@ are defined in `Mathlib/Analysis/Convex/DoublyStochasticMatrix.lean`.
   of `Matrix n n R`.
 * `colStochastic R n`: column-stochastic matrices indexed by `n` with entries in `R`, as a
   submonoid of `Matrix n n R`.
-
 -/
 
 @[expose] public section
@@ -121,7 +120,6 @@ lemma permMatrix_mem_rowStochastic {σ : Equiv.Perm n} :
   case g1 => aesop
   case g2 => simp [Equiv.toPEquiv_apply]
 
-
 /- ## Column-stochastic matrices -/
 
 /-- A square matrix is column stochastic iff all entries are nonnegative, and left
@@ -130,7 +128,7 @@ def colStochastic (R n : Type*) [Fintype n] [DecidableEq n] [Semiring R] [Partia
     [IsOrderedRing R] : Submonoid (Matrix n n R) where
   carrier := {M | (∀ i j, 0 ≤ M i j) ∧ 1 ᵥ* M = 1  }
   mul_mem' {M N} hM hN := by
-    refine Set.mem_sep ?_ ?_
+    refine ⟨?_, ?_⟩
     · intro i j
       apply Finset.sum_nonneg
       grind [mul_nonneg]

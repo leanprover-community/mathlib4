@@ -5,14 +5,12 @@ Authors: Yury Kudryashov, Yaël Dillies
 -/
 module
 
-public import Mathlib.Basic.Rel.Separated
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 /-!
 # Metric separation
 
 This file defines a few notions of separations of sets in a metric space.
-
 
 The first notion (`Metric.IsSeparated`) is quantitative and describes a single set: a set `s` is
 `ε`-separated if the distance between any two distinct elements is strictly greater than `ε`
@@ -55,8 +53,8 @@ protected lemma IsSeparated.singleton : IsSeparated ε {x} := pairwise_singleton
 
 alias _root_.Set.Subsingleton.isSeparated := IsSeparated.of_subsingleton
 
-nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s :=
-  hs.mono' fun _ _ ↦ hεδ.trans_lt
+nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
+  unfold IsSeparated at *; gconvert hs
 
 lemma IsSeparated.subset (hst : s ⊆ t) (hs : IsSeparated ε t) : IsSeparated ε s := hs.mono hst
 
@@ -89,13 +87,13 @@ lemma IsSeparated.image_antilipschitz {ε K₁ : ℝ≥0} {f : X → Y}
 ### Metric separated pairs of sets
 
 In this section we define the predicate `Metric.AreSeparated`. We say that two sets in an
-(extended) metric space are *metric separated* if the (extended) distance between `x ∈ s` and
+(extended) metric space are _metric separated_ if the (extended) distance between `x ∈ s` and
 `y ∈ t` is bounded from below by a positive constant.
 
 This notion is useful, e.g., to define metric outer measures.
 -/
 
-/-- Two sets in an (extended) metric space are called *metric separated* if the (extended) distance
+/-- Two sets in an (extended) metric space are called _metric separated_ if the (extended) distance
 between `x ∈ s` and `y ∈ t` is bounded from below by a positive constant. -/
 def AreSeparated (s t : Set X) := ∃ r, r ≠ 0 ∧ ∀ x ∈ s, ∀ y ∈ t, r ≤ edist x y
 

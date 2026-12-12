@@ -5,8 +5,10 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.Tactic.Push
 public import Mathlib.CategoryTheory.Iso
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Simproc for canceling morphisms with their inverses
@@ -76,7 +78,8 @@ def tryCancelPair (C x y z f g : Expr) : MetaM (Option Expr) := do
     (← pushed_inv.proof?.getDM (mkEqRefl inv_f))
     (← (← pushed_g.proof?.mapM mkEqSymm).getDM (mkEqRefl g))
 
-/-- `cancelIso` simplifies the composition of a morphism and its inverse,
+/--
+`cancelIso` simplifies the composition of a morphism and its inverse,
 given an expression of the form `f ≫ g`.
 
 Assuming `f` is not a composition (as `Category.assoc` is tagged `@[simp]`),
@@ -95,7 +98,8 @@ because `CategoryTheory.Functor.map_inv` is a `@[push ←]` lemma, and
 `CategoryTheory.IsIso.Iso.inv_hom` is a `@[push]` lemma.
 
 This procedure is mostly intended as a post-procedure: it will work better if `f` and `g`
-have already been traversed beforehand. -/
+have already been traversed beforehand.
+-/
 def cancelIsoSimproc : Simp.Simproc := fun e => do
   let_expr CategoryStruct.comp C instCat x y t f g := e | return .continue
   match_expr g with

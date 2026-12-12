@@ -5,16 +5,19 @@ Authors: Justus Springer
 -/
 module
 
-public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.LimitsClosure
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
+
+import Mathlib.CategoryTheory.Adjunction.Limits
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Closure operators and shifts
 
 In this file, we collect facts relating being stable under shifts with
 closure properties of object properties.
-
 -/
 
 public section

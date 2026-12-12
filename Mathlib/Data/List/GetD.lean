@@ -6,8 +6,12 @@ Mario Carneiro
 -/
 module
 
-public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Data.List.Defs
+
+import Mathlib.Basic.Logic.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # getD and getI
 

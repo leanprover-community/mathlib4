@@ -7,12 +7,10 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Data.Nat.Cast.Order.Ring
-public import Mathlib.Data.Setoid.Partition
-public import Mathlib.Order.Antichain
-public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.Setoid.Partition
+
+import Mathlib.Data.Nat.Cast.Order.Ring
 
 /-!
 # Graph Coloring
@@ -31,15 +29,13 @@ the colors.
   colorings have a coercion to `V → α`.
 
 * `G.Colorable n` is the proposition that `G` is `n`-colorable, which
-  is whether there exists a coloring with at most *n* colors.
-
+  is whether there exists a coloring with at most _n_ colors.
 * `G.chromaticNumber` is the minimal `n` such that `G` is `n`-colorable,
   or `⊤` if it cannot be colored with finitely many colors.
   (Cardinal-valued chromatic numbers are more niche, so we stick to `ℕ∞`.)
   We write `G.chromaticNumber ≠ ⊤` to mean a graph is colorable with finitely many colors.
 
 * `C.colorClass c` is the set of vertices colored by `c : α` in the coloring `C : G.Coloring α`.
-
 * `C.colorClasses` is the set containing all color classes.
 
 ## TODO
@@ -83,7 +79,8 @@ lemma Coloring.injective_comp_of_pairwise_adj (C : G.Coloring α) (f : ι → V)
     (hf : Pairwise fun i j ↦ G.Adj (f i) (f j)) : (C ∘ f).Injective :=
   Function.injective_iff_pairwise_ne.2 <| hf.mono fun _ _ ↦ C.valid
 
-/-- Construct a term of `SimpleGraph.Coloring` using a function that
+/--
+Construct a term of `SimpleGraph.Coloring` using a function that
 assigns vertices to colors and a proof that it is as proper coloring.
 
 (Note: this is a definitionally the constructor for `SimpleGraph.Hom`,
@@ -144,7 +141,7 @@ instance [Nonempty <| G.Coloring α] [Nontrivial α] [Nonempty V] : Nontrivial <
   have ⟨v⟩ := ‹Nonempty V›
   have ⟨c, hc⟩ := nontrivial_iff_exists_ne (C v) |>.mp inferInstance
   refine ⟨(Iso.completeGraph <| Equiv.swap (C v) c).toHom.comp C, C, fun h ↦ hc ?_⟩
-  have := congrFun (congrArg RelHom.toFun h) v
+  have := congr($h v)
   dsimp [Iso.completeGraph] at this
   grind
 
@@ -154,7 +151,7 @@ instance [Nonempty <| G.Coloring α] [Infinite α] [Nonempty V] : Infinite <| G.
   have ⟨v⟩ := ‹Nonempty V›
   let f c := (Iso.completeGraph <| Equiv.swap (C v) c).toHom.comp C
   refine Infinite.of_injective f fun a b h ↦ ?_
-  have := congrFun (congrArg RelHom.toFun h) v
+  have := congr($h v)
   dsimp [f, Iso.completeGraph] at this
   grind
 
@@ -172,8 +169,6 @@ lemma colorable_zero_iff : G.Colorable 0 ↔ IsEmpty V :=
   ⟨fun ⟨C⟩ ↦ Function.isEmpty C, fun _ ↦ .of_isEmpty 0⟩
 
 alias ⟨Colorable.isEmpty, _⟩ := colorable_zero_iff
-
-@[deprecated (since := "2026-04-24")] alias isEmpty_of_colorable_zero := Colorable.isEmpty
 
 @[simp]
 theorem colorable_one_iff : G.Colorable 1 ↔ G = ⊥ := by
@@ -205,10 +200,12 @@ variable (G) in
 def selfColoring : G.Coloring V := Coloring.mk id fun {_ _} => G.ne_of_adj
 
 variable (G) in
-/-- The chromatic number of a graph is the minimal number of colors needed to color it.
+/--
+The chromatic number of a graph is the minimal number of colors needed to color it.
 This is `⊤` (infinity) iff `G` isn't colorable with finitely many colors.
 
-If `G` is colorable, then `ENat.toNat G.chromaticNumber` is the `ℕ`-valued chromatic number. -/
+If `G` is colorable, then `ENat.toNat G.chromaticNumber` is the `ℕ`-valued chromatic number.
+-/
 noncomputable def chromaticNumber : ℕ∞ := ⨅ n ∈ Set.ofPred G.Colorable, (n : ℕ∞)
 
 lemma le_chromaticNumber_iff_colorable : n ≤ G.chromaticNumber ↔ ∀ m, G.Colorable m → n ≤ m := by
@@ -299,7 +296,7 @@ theorem colorable_iff_exists_bdd_nat_coloring (n : ℕ) :
     let f := Embedding.completeGraph (@Fin.valEmbedding n)
     use f.toHom.comp C
     intro v
-    exact Fin.is_lt (C.1 v)
+    exact Fin.is_lt (C.toFun v)
   · rintro ⟨C, Cf⟩
     refine ⟨Coloring.mk ?_ ?_⟩
     · exact fun v => ⟨C v, Cf v⟩
@@ -380,8 +377,6 @@ theorem Colorable.chromaticNumber_pos [Nonempty V] {n : ℕ} (hc : G.Colorable n
   have h₁ : i < 0 := lt_of_lt_of_le hi (Nat.le_of_lt_succ h')
   exact Nat.not_lt_zero _ h₁
 
-@[deprecated (since := "2026-05-20")] alias chromaticNumber_pos := Colorable.chromaticNumber_pos
-
 theorem colorable_of_chromaticNumber_ne_top (h : G.chromaticNumber ≠ ⊤) :
     G.Colorable (ENat.toNat G.chromaticNumber) := by
   rw [chromaticNumber_ne_top_iff_exists] at h
@@ -416,7 +411,7 @@ lemma card_le_chromaticNumber_iff_forall_surjective [Fintype α] :
   · rw [C.colorable.chromaticNumber_eq_sInf, Nat.cast_le] at h
     intro i
     by_contra! hi
-    let D : G.Coloring {a // a ≠ i} := ⟨fun v ↦ ⟨C v, hi v⟩, (C.valid · <| congr_arg Subtype.val ·)⟩
+    let D : G.Coloring {a // a ≠ i} := ⟨fun v ↦ ⟨C v, hi v⟩, (C.valid · congr($(·).val))⟩
     classical
     exact Nat.notMem_of_lt_sInf ((Nat.sub_one_lt_of_lt <| card_pos_iff.2 ⟨i⟩).trans_le h)
       ⟨G.recolorOfEquiv (equivOfCardEq <| by simp) D⟩
@@ -499,9 +494,6 @@ theorem chromaticNumber_eq_zero_iff : G.chromaticNumber = 0 ↔ IsEmpty V :=
 @[simp]
 theorem chromaticNumber_eq_zero_of_isEmpty [IsEmpty V] : G.chromaticNumber = 0 := by
   simpa
-
-@[deprecated chromaticNumber_eq_zero_iff +typeChanged (since := "2026-04-24")]
-alias ⟨isEmpty_of_chromaticNumber_eq_zero, _⟩ := chromaticNumber_eq_zero_iff
 
 theorem chromaticNumber_eq_one_iff : G.chromaticNumber = 1 ↔ G = ⊥ ∧ Nonempty V := by
   rw [eq_iff_le_not_lt, Order.lt_one_iff_nonpos, ← not_isEmpty_iff, ← Nat.cast_one, ← Nat.cast_zero,

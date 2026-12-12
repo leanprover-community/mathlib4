@@ -5,9 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.FDeriv.Analytic
-public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Complex.CauchyIntegral
+
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
 # Removable singularity theorem
@@ -19,7 +20,6 @@ function `update f c (limUnder (𝓝[≠] c) f)` is complex differentiable in a 
 -/
 
 public section
-
 
 open TopologicalSpace Metric Set Filter Asymptotics Function
 

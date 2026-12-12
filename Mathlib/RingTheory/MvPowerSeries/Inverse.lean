@@ -5,10 +5,11 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
-public import Mathlib.Algebra.Group.Units.Basic
-public import Mathlib.RingTheory.MvPowerSeries.Basic
-public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Formal (multivariate) power series - Inverses
@@ -33,12 +34,10 @@ Instances are defined:
 * Formal power series over a local ring form a local ring.
 * The morphism `MvPowerSeries.map σ f : MvPowerSeries σ A →* MvPowerSeries σ B`
   induced by a local morphism `f : A →+* B` (`IsLocalHom f`)
-  of commutative rings is a *local* morphism.
-
+  of commutative rings is a _local_ morphism.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -153,9 +152,10 @@ instance [IsLocalRing R] : IsLocalRing (MvPowerSeries σ R) :=
   IsLocalRing.of_isUnit_or_isUnit_one_sub_self <| by
     intro φ
     obtain ⟨u, h⟩ | ⟨u, h⟩ := IsLocalRing.isUnit_or_isUnit_one_sub_self (constantCoeff φ) <;>
-        [left; right] <;>
-      · refine .of_mul_eq_one _ (mul_invOfUnit _ u ?_)
-        simpa using h.symm
+        [left; right]
+    all_goals
+      refine .of_mul_eq_one _ (mul_invOfUnit _ u ?_)
+      simpa using h.symm
 
 -- TODO(jmc): once adic topology lands, show that this is complete
 end CommRing
@@ -172,7 +172,7 @@ induced by a local ring hom `A → B` is local -/
 theorem map.isLocalHom : IsLocalHom (map (σ := σ) f) :=
   ⟨by
     rintro φ ⟨ψ, h⟩
-    replace h := congr_arg constantCoeff h
+    replace h := congr(constantCoeff $h)
     rw [constantCoeff_map] at h
     have : IsUnit (constantCoeff ψ.val) := isUnit_constantCoeff _ ψ.isUnit
     rw [h] at this
@@ -209,7 +209,7 @@ theorem constantCoeff_inv (φ : MvPowerSeries σ k) :
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_inv, ite_eq_left rfl]
 
 protected theorem inv_eq_zero {φ : MvPowerSeries σ k} : φ⁻¹ = 0 ↔ constantCoeff φ = 0 :=
-  ⟨fun h => by simpa using congr_arg constantCoeff h, fun h =>
+  ⟨fun h => by simpa using congr(constantCoeff $h), fun h =>
     ext fun n => by
       classical
       rw [coeff_inv]

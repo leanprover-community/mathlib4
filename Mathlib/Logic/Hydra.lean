@@ -9,6 +9,9 @@ public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Order.GameAdd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Termination of a hydra game
 
@@ -33,7 +36,6 @@ hydras, and prove their well-foundedness.
 -/
 
 @[expose] public section
-
 
 namespace Relation
 
@@ -83,7 +85,7 @@ theorem cutExpand_add_left {t u} (s) : CutExpand r (s + t) (s + u) ↔ CutExpand
   exists₂_congr fun _ _ ↦ and_congr Iff.rfl <| by rw [add_assoc, add_assoc, add_left_cancel_iff]
 
 lemma cutExpand_add_right {s' s} (t) : CutExpand r (s' + t) (s + t) ↔ CutExpand r s' s := by
-  convert! cutExpand_add_left t using 2 <;> apply add_comm
+  convert cutExpand_add_left t using 2 <;> apply add_comm
 
 theorem cutExpand_add_single {a' a : α} (s : Multiset α) (h : r a' a) :
     CutExpand r (s + {a'}) (s + {a}) :=

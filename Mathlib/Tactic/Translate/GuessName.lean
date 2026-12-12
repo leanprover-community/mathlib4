@@ -5,9 +5,12 @@ Authors: Mario Carneiro, Yury Kudryashov, Floris van Doorn, Jon Eugster
 -/
 module
 
-public meta import Std.Data.TreeMap.Basic
 public meta import Mathlib.Data.String.Defs
+public meta import Std.Data.TreeMap.Basic
 public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Name generation APIs for `to_additive`-like attributes
@@ -58,11 +61,13 @@ def endCapitalNames : TreeMap String (List String) compare :=
     ("Coe", ["TC", "T", "HTCT"])]
 
 open String in
-/-- This function takes a String and splits it into separate parts based on the following
+/--
+This function takes a String and splits it into separate parts based on the following
 [naming conventions](https://leanprover-community.github.io/contribute/naming.html).
 
 E.g. `#eval "InvHMulLEConjugate₂SMul_ne_top".splitCase` yields
-`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`. -/
+`["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`.
+-/
 partial def String.splitCase (s : String) (i₀ : Pos.Raw := 0) (r : List String := []) :
     List String := Id.run do
   -- We test if we need to split between `i₀` and `i₁`.
@@ -114,9 +119,11 @@ def decapitalizeFirstLike (s : String) : List String → List String
 Apply the `nameDict` and decapitalize the output like the input.
 
 E.g.
+
 ```
 #eval applyNameDict ["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]
 ```
+
 yields `["Neg", "HAdd", "LE", "Conjugate₂", "VAdd", "_", "ne", "_", "top"]`.
 -/
 def applyNameDict (g : GuessNameData) : List String → List String
@@ -177,6 +184,21 @@ def guessName (g : GuessNameData) : String → String :=
     applyNameDict g
     s.splitCase
 
+/-- Rename binder names in a pi type. -/
+def renameBinderNames (g : GuessName.GuessNameData) (rename : NameMap Name)
+    (src : Expr) : Expr :=
+  src.mapForallBinderNames fun n => (rename.get? n).getD <|
+    match n with
+    | .str p s => .str p <|
+      let s' := GuessName.guessName g s
+      if s' != s then s' else
+      -- If the name starts with `h`, translate the rest of the name, e.g. `hmax` ↦ `hmin`.
+      if let some suffix := s.dropPrefix? 'h' then
+        "h" ++ GuessName.guessName g suffix.toString
+      else
+        s
+    | n => n
+
 /-- Environment extension used for guessing the translation of a name. -/
 abbrev GuessNameExt := EnvExtension GuessNameData
 
@@ -191,8 +213,8 @@ def GuessNameExt.addTranslation (ext : GuessNameExt) (srcId tgtId : Ident) :
     Elab.Command.CommandElabM Unit := do
   let src := srcId.getId.toString
   let tgt := tgtId.getId.toString
-  unless src.front.isUpper do throwErrorAt srcId "`{src}` should be capitalized"
-  unless tgt.front.isUpper do throwErrorAt tgtId "`{tgt}` should be capitalized"
+  if src.front.isLower then throwErrorAt srcId "`{src}` should be capitalized"
+  if tgt.front.isLower then throwErrorAt tgtId "`{tgt}` should be capitalized"
   modifyEnv fun env ↦ ext.modifyState env fun data ↦
     let src := src.decapitalizeSeq
     if src.splitCase matches [_] then

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trigonometric functions as sums of infinite series
 
@@ -29,7 +32,6 @@ open scoped Nat
 
 /-! ### `cos` and `sin` for `ℝ` and `ℂ` -/
 
-
 section SinCos
 
 set_option backward.defeqAttrib.useBackward true in
@@ -43,7 +45,7 @@ theorem Complex.hasSum_cos' (z : ℂ) :
   simp_rw [← mul_comm 2 _] at this
   refine this.prod_fiberwise fun k => ?_
   dsimp only
-  convert! hasSum_fintype (_ : Fin 2 → ℂ) using 1
+  convert hasSum_fintype (_ : Fin 2 → ℂ) using 1
   rw [Fin.sum_univ_two]
   simp_rw [Fin.val_zero, Fin.val_one, add_zero, pow_succ, pow_mul, mul_pow, neg_sq, ← two_mul,
     neg_mul, mul_neg, neg_div, add_neg_cancel, zero_div, add_zero,
@@ -61,7 +63,7 @@ theorem Complex.hasSum_sin' (z : ℂ) :
   simp_rw [← mul_comm 2 _] at this
   refine this.prod_fiberwise fun k => ?_
   dsimp only
-  convert! hasSum_fintype (_ : Fin 2 → ℂ) using 1
+  convert hasSum_fintype (_ : Fin 2 → ℂ) using 1
   rw [Fin.sum_univ_two]
   simp_rw [Fin.val_zero, Fin.val_one, add_zero, pow_succ, pow_mul, mul_pow, neg_sq, sub_self,
     zero_mul, zero_div, zero_add, neg_mul, mul_neg, neg_div, ← neg_add', ← two_mul,
@@ -70,13 +72,13 @@ theorem Complex.hasSum_sin' (z : ℂ) :
 /-- The power series expansion of `Complex.cos`. -/
 theorem Complex.hasSum_cos (z : ℂ) :
     HasSum (fun n : ℕ => (-1) ^ n * z ^ (2 * n) / ↑(2 * n)!) (Complex.cos z) := by
-  convert! Complex.hasSum_cos' z using 1
+  convert Complex.hasSum_cos' z using 1
   simp_rw [mul_pow, pow_mul, Complex.I_sq, mul_comm]
 
 /-- The power series expansion of `Complex.sin`. -/
 theorem Complex.hasSum_sin (z : ℂ) :
     HasSum (fun n : ℕ => (-1) ^ n * z ^ (2 * n + 1) / ↑(2 * n + 1)!) (Complex.sin z) := by
-  convert! Complex.hasSum_sin' z using 1
+  convert Complex.hasSum_sin' z using 1
   simp_rw [mul_pow, pow_succ, pow_mul, Complex.I_sq, ← mul_assoc, mul_div_assoc, div_right_comm,
     div_self Complex.I_ne_zero, mul_comm _ ((-1 : ℂ) ^ _), mul_one_div, mul_div_assoc, mul_assoc]
 
@@ -112,6 +114,30 @@ theorem Real.cos_eq_tsum (r : ℝ) : Real.cos r = ∑' n : ℕ, (-1) ^ n * r ^ (
 theorem Real.sin_eq_tsum (r : ℝ) :
     Real.sin r = ∑' n : ℕ, (-1) ^ n * r ^ (2 * n + 1) / ↑(2 * n + 1)! :=
   (Real.hasSum_sin r).tsum_eq.symm
+
+theorem Real.abs_cos_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
+    |Real.cos r - ∑ m ∈ Finset.range n, (-1) ^ m * r ^ (2 * m) / (2 * m)!| ≤
+      |r| ^ (2 * n) / (2 * n)! := by
+  suffices Antitone fun m : ℕ ↦ |r| ^ (2 * m) / (2 * m)! by
+    have h : Summable fun m ↦ |r| ^ (2 * m) / (2 * m)! := by
+      simpa [abs_div] using (hasSum_cos r).summable.abs
+    simpa [Real.cos_eq_tsum, pow_mul, mul_div_assoc] using alternating_series_error_bound _ this h n
+  refine antitone_nat_of_succ_le fun m ↦ ?_
+  bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
+
+theorem Real.abs_sin_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
+    |Real.sin r - ∑ m ∈ Finset.range n, (-1) ^ m * r ^ (2 * m + 1) / (2 * m + 1)!| ≤
+      |r| ^ (2 * n + 1) / (2 * n + 1)! := by
+  wlog hr0 : 0 ≤ r generalizing r
+  · simpa [Odd.neg_pow (odd_two_mul_add_one _), neg_div, neg_add_eq_sub, abs_sub_comm] using
+      this (r := -r) (by simpa using hr) (by linarith)
+  suffices Antitone fun m : ℕ ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! by
+    have h : Summable fun m ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! := by
+      simpa [abs_div] using (hasSum_sin r).summable.abs
+    simpa [Real.sin_eq_tsum, abs_of_nonneg hr0, mul_div_assoc] using
+      alternating_series_error_bound _ this h n
+  refine antitone_nat_of_succ_le fun m ↦ ?_
+  bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
 
 end SinCos
 

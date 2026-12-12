@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Quaternion
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.LinearCombination
+
+import Mathlib.Tactic.LinearCombination
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basis on a quaternion-like algebra
@@ -27,17 +30,18 @@ public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
-
 open Quaternion
 
 namespace QuaternionAlgebra
 
-/-- A quaternion basis contains the information both sufficient and necessary to construct an
+/--
+A quaternion basis contains the information both sufficient and necessary to construct an
 `R`-algebra homomorphism from `ℍ[R,c₁,c₂,c₃]` to `A`; or equivalently, a surjective
 `R`-algebra homomorphism from `ℍ[R,c₁,c₂,c₃]` to an `R`-subalgebra of `A`.
 
 Note that for definitional convenience, `k` is provided as a field even though `i_mul_j` fully
-determines it. -/
+determines it.
+-/
 structure Basis {R : Type*} (A : Type*) [CommRing R] [Ring A] [Algebra R A] (c₁ c₂ c₃ : R) where
   /-- The first imaginary unit -/
   i : A
@@ -108,7 +112,6 @@ theorem k_mul_k : q.k * q.k = -((c₁ * c₃) • (1 : A)) := by
     smul_mul_assoc, mul_assoc, j_mul_j, add_mul, smul_mul_assoc, j_mul_j, smul_smul,
     smul_mul_assoc, mul_assoc, j_mul_j]
   linear_combination (norm := module)
-
 
 /-- Intermediate result used to define `QuaternionAlgebra.Basis.liftHom`. -/
 def lift (x : ℍ[R,c₁,c₂,c₃]) : A :=

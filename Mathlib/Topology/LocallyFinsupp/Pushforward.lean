@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.LocallyFinsupp
 public import Mathlib.Topology.Spectral.Prespectral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pushforward of functions with locally finite support
 
@@ -17,7 +20,7 @@ of algebraic cycles in algebraic geometry.
 
 ## Main declarations
 
-- `Function.locallyFinsupp.map`: If `f : X → Y` is a spectral map between spectral spaces and
+* `Function.locallyFinsupp.map`: If `f : X → Y` is a spectral map between spectral spaces and
   `c : X → R` is locally of finite support, the pushforward of `c` along `f` at `y : Y` is
   `∑ᶠ x ∈ f ⁻¹' {y}, c x * w x`, where `w : X → R` is a weight function.
 
@@ -25,7 +28,7 @@ of algebraic cycles in algebraic geometry.
 
 In the case of algebraic cycles, the weight function used in `Function.locallyFinsupp.map` will be
 specialized to the degree of the residue field extension
-(see https://stacks.math.columbia.edu/tag/02R4).
+(see {url}`https://stacks.math.columbia.edu/tag/02R4`).
 -/
 
 @[expose] public section
@@ -57,11 +60,11 @@ def map (hf : IsSpectralMap f) (c : locallyFinsupp X R) : Function.locallyFinsup
       refine h.subset (inter_subset_inter_right U fun y hy ↦ ?_)
       obtain ⟨x, (hx : f x = y), h'⟩ := exists_ne_zero_of_finsum_mem_ne_zero hy
       use x
-      grind [mem_support]
+      grind
     suffices (f ⁻¹' (U ∩ {z | (f ⁻¹' {z} ∩ c.support).Nonempty}) ∩ c.support).Finite from
       (this.image f).subset (fun a ha ↦ by grind [Set.Nonempty])
-    exact (c.locallyFiniteSupport.finite_inter_support_of_isCompact <| hf.2 hU.1.1 hU.1.2).subset
-      (by simp; grind)
+    exact (c.locallyFiniteSupport.finite_inter_support_of_isCompact <|
+      hf.isCompact_preimage_of_isOpen hU.1.1 hU.1.2).subset (by simp; grind)
 
 @[simp]
 lemma map_apply (hf : IsSpectralMap f) (c : locallyFinsupp X R) (y : Y) :
@@ -71,7 +74,7 @@ lemma support_map_subset_of_forall_mem (s : Set X) (t : Set Y) (hc : c.support �
     (h : ∀ x : X, x ∈ s → w x ≠ 0 → f x ∈ t) : (map f w hf c).support ⊆ t := by
   intro y hy
   obtain ⟨x, (rfl : f x = y), h'⟩ := exists_ne_zero_of_finsum_mem_ne_zero hy
-  grind [mem_support]
+  grind
 
 @[simp]
 lemma map_id [PrespectralSpace X] (hw : ∀ z : X, w z = 1) :

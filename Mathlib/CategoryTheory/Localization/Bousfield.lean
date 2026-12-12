@@ -5,9 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Local
-public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.Localization.Adjunction
+public import Mathlib.CategoryTheory.ObjectProperty.Local
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bousfield localization
@@ -30,7 +32,6 @@ The dual results are also obtained.
 ## References
 
 * https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories
-
 -/
 
 @[expose] public section

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuity of inner product
 
@@ -16,12 +19,9 @@ We show that the inner product is continuous, `continuous_inner`.
 ## Tags
 
 inner product space, Hilbert space, norm
-
 -/
 
 public section
-
-noncomputable section
 
 open RCLike Real Filter
 open LinearMap renaming BilinForm → BilinForm
@@ -29,7 +29,6 @@ open LinearMap renaming BilinForm → BilinForm
 open scoped Topology
 
 variable {𝕜 E : Type*} [RCLike 𝕜]
-
 
 section Continuous
 
@@ -110,7 +109,7 @@ theorem Dense.eq_zero_of_inner_left (hS : Dense S) (h : ∀ v ∈ S, ⟪x, v⟫ 
   have : (⟪x, ·⟫) = 0 := (continuous_const.inner continuous_id).ext_on
     hK continuous_const fun v ↦ Submodule.span_induction h (by simp)
       (by simp +contextual [inner_add_right]) (by simp +contextual [inner_smul_right])
-  simpa using congr_fun this x
+  simpa using congr($this x)
 
 theorem Dense.eq_zero_of_inner_right (hS : Dense S) (h : ∀ v ∈ S, ⟪v, x⟫ = 0) : x = 0 :=
   hS.eq_zero_of_inner_left 𝕜 fun v hv ↦ by rw! [← inner_conj_symm]; simp [-inner_conj_symm, h, hv]

@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
-public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Orthogonal complements of submodules
@@ -128,7 +130,7 @@ theorem orthogonal_eq_inter : Kᗮ = ⨅ v : K, (innerSL 𝕜 (v : E)).ker := by
 /-- The orthogonal complement of any submodule `K` is closed. -/
 theorem isClosed_orthogonal : IsClosed (Kᗮ : Set E) := by
   rw [orthogonal_eq_inter K]
-  convert! isClosed_iInter <| fun v : K => ContinuousLinearMap.isClosed_ker (innerSL 𝕜 (v : E))
+  convert isClosed_iInter <| fun v : K => ContinuousLinearMap.isClosed_ker (innerSL 𝕜 (v : E))
   simp
 
 /-- In a complete space, the orthogonal complement of any submodule `K` is complete. -/
@@ -151,7 +153,7 @@ lemma map_orthogonal_equiv (f : E ≃ₗᵢ[𝕜] F) :
 
 lemma comap_orthogonal (f : F →ₗᵢ[𝕜] E) :
     (K ⊓ f.range)ᗮ.comap f.toLinearMap = (K.comap f.toLinearMap)ᗮ := by
-  ext; simp [mem_orthogonal]; grind [LinearIsometry.inner_map_map]
+  ext; simp [mem_orthogonal]
 
 variable {K} in
 lemma comap_orthogonal_of_le {f : F →ₗᵢ[𝕜] E} (h : K ≤ f.range) :
@@ -252,7 +254,6 @@ In this section we define `Submodule.IsOrtho U V`, denoted as `U ⟂ V`.
 
 The API roughly matches that of `Disjoint`.
 -/
-
 
 namespace Submodule
 

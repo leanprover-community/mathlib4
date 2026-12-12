@@ -7,11 +7,15 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Beta distributions over ℝ
 
 Define the beta distribution over the reals.
 
 ## Main definitions
+
 * `betaPDFReal`: the function `α β x ↦ (1 / beta α β) * x ^ (α - 1) * (1 - x) ^ (β - 1)`
   for `0 < x ∧ x < 1` or `0` else, which is the probability density function of a beta distribution
   with shape parameters `α` and `β` (when `0 < α` and `0 < β`).
@@ -118,10 +122,10 @@ lemma lintegral_betaPDF_eq_one {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
       rw [← Complex.ofReal_cpow, ← Complex.ofReal_cpow, RCLike.re_to_complex,
         Complex.re_mul_ofReal, Complex.ofReal_re]
       all_goals linarith
-    convert! betaIntegral_convergent (u := α) (v := β) (by simpa) (by simpa)
+    convert betaIntegral_convergent (u := α) (v := β) (by simpa) (by simpa)
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (by simp), IntegrableOn]
   · refine ae_restrict_of_forall_mem measurableSet_Ioo (fun x hx ↦ ?_)
-    convert! betaPDFReal_pos hx.1 hx.2 hα hβ |>.le using 1
+    convert betaPDFReal_pos hx.1 hx.2 hα hβ |>.le using 1
     rw [betaPDFReal, ite_eq_left ⟨hx.1, hx.2⟩]
   · exact Measurable.aestronglyMeasurable (by fun_prop)
 

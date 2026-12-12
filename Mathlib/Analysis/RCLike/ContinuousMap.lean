@@ -8,7 +8,11 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Ordered
+
 import Mathlib.Topology.ContinuousMap.Units
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Mapping `C(X, ℝ)` to `C(X, 𝕜)` and back
 
@@ -28,7 +32,7 @@ variable {X : Type*} (𝕜 : Type*) [TopologicalSpace X] [RCLike 𝕜]
 
 @[simp] lemma spectrum_realToRCLike (f : C(X, ℝ)) :
     spectrum ℝ (f.realToRCLike 𝕜) = spectrum ℝ f := by
-  ext; simp [spectrum.mem_iff, isUnit_iff_forall_isUnit, RCLike.ext_iff (K := 𝕜), Algebra.smul_def]
+  ext; simp [spectrum.mem_iff, isUnit_iff_forall_isUnit, RCLike.ext_iff (K := 𝕜)]
 
 open ComplexOrder
 

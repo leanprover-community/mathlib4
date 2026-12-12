@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.FiberBundle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vector bundles
 
@@ -53,6 +56,7 @@ The implementation choices in the vector bundle definition are discussed in the 
 notes" section of `Mathlib/Topology/FiberBundle/Basic.lean`.
 
 ## Tags
+
 Vector bundle
 -/
 
@@ -91,7 +95,7 @@ open scoped Classical in
 protected def symmₗ (e : Pretrivialization F (π F E)) [e.IsLinear R] (b : B) : F →ₗ[R] E b := by
   refine if hb : b ∈ e.baseSet then IsLinearMap.mk' (e.symm b) ?_ else 0
   exact (((e.linear R hb).mk' _).inverse (e.symm b) (e.symm_apply_apply_mk hb) fun v ↦
-    congr_arg Prod.snd <| e.apply_mk_symm hb v).isLinear
+    congr($(e.apply_mk_symm hb v).snd)).isLinear
 
 @[simp]
 lemma symmₗ_apply (e : Pretrivialization F (π F E)) [e.IsLinear R] {b : B} (hb : b ∈ e.baseSet)
@@ -311,7 +315,7 @@ theorem symm_coordChangeL (e e' : Trivialization F (π F E)) [e.IsLinear R] [e'.
 theorem coordChangeL_apply (e e' : Trivialization F (π F E)) [e.IsLinear R] [e'.IsLinear R] {b : B}
     (hb : b ∈ e.baseSet ∩ e'.baseSet) (y : F) :
     coordChangeL R e e' b y = (e' ⟨b, e.symm b y⟩).2 :=
-  congr_fun (coe_coordChangeL e e' hb) y
+  congr($(coe_coordChangeL e e' hb) y)
 
 theorem mk_coordChangeL (e e' : Trivialization F (π F E)) [e.IsLinear R] [e'.IsLinear R] {b : B}
     (hb : b ∈ e.baseSet ∩ e'.baseSet) (y : F) :
@@ -357,7 +361,7 @@ theorem zeroSection_proj [∀ x, Zero (E x)] (x : B) : (zeroSection F E x).proj 
   rfl
 
 @[simp, mfld_simps]
-theorem zeroSection_snd [∀ x, Zero (E x)] (x : B) : (zeroSection F E x).2 = 0 :=
+theorem zeroSection_snd [∀ x, Zero (E x)] (x : B) : (zeroSection F E x).snd = 0 :=
   rfl
 
 end Bundle
@@ -477,7 +481,7 @@ theorem symm_continuousLinearEquivAt_eq' (e : Trivialization F (π F E)) [e.IsLi
 @[simp]
 theorem continuousLinearEquivAt_apply' (e : Trivialization F (π F E)) [e.IsLinear R]
     (x : TotalSpace F E) (hx : x ∈ e.source) :
-    e.continuousLinearEquivAt R x.proj (e.mem_source.1 hx) x.2 = (e x).2 := rfl
+    e.continuousLinearEquivAt R x.proj (e.mem_source.1 hx) x.snd = (e x).2 := rfl
 
 variable (R)
 
@@ -502,7 +506,7 @@ theorem continuous_zeroSection [VectorBundle R F E] :
   apply (continuousAt_const (y := 0)).congr_of_eventuallyEq
   filter_upwards [(trivializationAt F E x).open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt F E x)] with y hy
-    using congr_arg Prod.snd <| (trivializationAt F E x).zeroSection R hy
+    using congr($((trivializationAt F E x).zeroSection R hy).snd)
 
 /-- The zero section of a vector bundle is continuous on any set. -/
 theorem continuousOn_zeroSection [VectorBundle R F E] (s : Set B) :
@@ -669,7 +673,7 @@ def localTriv (i : ι) : Trivialization F (π F Z.Fiber) :=
 
 @[simp, mfld_simps]
 theorem localTriv_apply {i : ι} (p : Z.TotalSpace) :
-    (Z.localTriv i) p = ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩ :=
+    (Z.localTriv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -682,7 +686,8 @@ instance localTriv.isLinear (i : ι) : (Z.localTriv i).IsLinear R where
 variable (i j : ι)
 
 @[simp, mfld_simps]
-theorem mem_localTriv_source (p : Z.TotalSpace) : p ∈ (Z.localTriv i).source ↔ p.1 ∈ Z.baseSet i :=
+theorem mem_localTriv_source (p : Z.TotalSpace) :
+    p ∈ (Z.localTriv i).source ↔ p.proj ∈ Z.baseSet i :=
   Iff.rfl
 
 @[simp, mfld_simps]
@@ -727,7 +732,7 @@ theorem mem_source_at : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source
   exact Z.mem_baseSet_at b
 
 @[simp, mfld_simps]
-theorem localTrivAt_apply (p : Z.TotalSpace) : Z.localTrivAt p.1 p = ⟨p.1, p.2⟩ :=
+theorem localTrivAt_apply (p : Z.TotalSpace) : Z.localTrivAt p.proj p = ⟨p.proj, p.snd⟩ :=
   Z.toFiberBundleCore.localTrivAt_apply p
 
 @[simp, mfld_simps]
@@ -813,7 +818,8 @@ open TopologicalSpace
 
 open VectorBundle
 
-/-- This structure permits to define a vector bundle when trivializations are given as local
+/--
+This structure permits to define a vector bundle when trivializations are given as local
 equivalences but there is not yet a topology on the total space or the fibers.
 The total space is hence given a topology in such a way that there is a fiber bundle structure for
 which the partial equivalences are also open partial homeomorphisms and hence vector bundle
@@ -822,16 +828,17 @@ trivializations. The topology on the fibers is induced from the one on the total
 The field `exists_coordChange` is stated as an existential statement (instead of 3 separate
 fields), since it depends on propositional information (namely `e e' ∈ pretrivializationAtlas`).
 This makes it inconvenient to explicitly define a `coordChange` function when constructing a
-`VectorPrebundle`. -/
+`VectorPrebundle`.
+-/
 structure VectorPrebundle where
   pretrivializationAtlas : Set (Pretrivialization F (π F E))
   pretrivialization_linear' : ∀ e, e ∈ pretrivializationAtlas → e.IsLinear R
   pretrivializationAt : B → Pretrivialization F (π F E)
   mem_base_pretrivializationAt : ∀ x : B, x ∈ (pretrivializationAt x).baseSet
   pretrivialization_mem_atlas : ∀ x : B, pretrivializationAt x ∈ pretrivializationAtlas
-  exists_coordChange : ∀ᵉ (e ∈ pretrivializationAtlas) (e' ∈ pretrivializationAtlas),
+  exists_coordChange : ∀ e ∈ pretrivializationAtlas, ∀ e' ∈ pretrivializationAtlas,
     ∃ f : B → F →L[R] F, ContinuousOn f (e.baseSet ∩ e'.baseSet) ∧
-      ∀ᵉ (b ∈ e.baseSet ∩ e'.baseSet) (v : F), f b v = (e' ⟨b, e.symm b v⟩).2
+      ∀ b ∈ e.baseSet ∩ e'.baseSet, ∀ v : F, f b v = (e' ⟨b, e.symm b v⟩).2
   totalSpaceMk_isInducing : ∀ b : B, IsInducing (pretrivializationAt b ∘ .mk b)
 
 namespace VectorPrebundle
@@ -958,7 +965,8 @@ variable [FiberBundle F E] [VectorBundle 𝕜₁ F E]
 variable [∀ x, TopologicalSpace (E' x)] [FiberBundle F' E'] [VectorBundle 𝕜₂ F' E']
 variable (F' E')
 
-/-- When `ϕ` is a continuous (semi)linear map between the fibers `E x` and `E' y` of two vector
+/--
+When `ϕ` is a continuous (semi)linear map between the fibers `E x` and `E' y` of two vector
 bundles `E` and `E'`, `ContinuousLinearMap.inCoordinates F E F' E' x₀ x y₀ y ϕ` is a coordinate
 change of this continuous linear map w.r.t. the chart around `x₀` and the chart around `y₀`.
 

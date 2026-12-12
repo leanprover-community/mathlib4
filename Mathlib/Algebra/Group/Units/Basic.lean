@@ -6,13 +6,14 @@ Authors: Kenny Lau, Mario Carneiro, Johannes Hölzl, Chris Hughes, Jens Wagemake
 module
 
 public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Basic.Unique
+public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Subsingleton
-public import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Units (i.e., invertible elements) of a monoid
@@ -215,7 +216,6 @@ end CommMonoid
 /-!
 ### `IsUnit` predicate
 -/
-
 
 section IsUnit
 

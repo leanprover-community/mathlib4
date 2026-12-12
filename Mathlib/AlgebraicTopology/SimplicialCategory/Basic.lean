@@ -7,7 +7,11 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
-public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+
+import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Simplicial categories
@@ -18,10 +22,6 @@ category of simplicial sets in such a way that morphisms in
 
 ## TODO
 
-* construct a simplicial category structure on simplicial objects, so
-  that it applies in particular to simplicial sets
-* obtain the adjunction property `(K ⊗ X ⟶ Y) ≃ (K ⟶ sHom X Y)` when `K`, `X`, and `Y`
-  are simplicial sets
 * develop the notion of "simplicial tensor" `K ⊗ₛ X : C` with `K : SSet` and `X : C`
   an object in a simplicial category `C`
 * define the notion of path between `0`-simplices of simplicial sets
@@ -30,8 +30,8 @@ category of simplicial sets in such a way that morphisms in
   by morphisms `Δ[1] ⊗ X ⟶ Y`.
 
 ## References
-* [Daniel G. Quillen, *Homotopical algebra*, II §1][quillen-1967]
 
+* {cite "Quillen1967"}[Daniel G. Quillen, _Homotopical algebra_, II §1]
 -/
 
 @[expose] public section

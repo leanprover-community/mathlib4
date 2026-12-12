@@ -5,8 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
@@ -15,28 +13,26 @@ public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 Let `l` be a filter on `ℂ` such that `Complex.re` tends to infinity along `l` and `Complex.im z`
 grows at a subexponential rate compared to `Complex.re z`. Then
 
-- `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
+* `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
   `Complex.re` along `l`;
 
-- `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
+* `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
   along `l` for any complex `a₁`, `a₂` and real `b₁ < b₂`.
 
 We use these assumptions on `l` for two reasons. First, these are the assumptions that naturally
 appear in the proof. Second, in some applications (e.g., in Ilyashenko's proof of the individual
 finiteness theorem for limit cycles of polynomial ODEs with hyperbolic singularities only) natural
 stronger assumptions (e.g., `im z` is bounded from below and from above) are not available.
-
 -/
 
 public section
-
 
 open Asymptotics Filter Function
 open scoped Topology
 
 namespace Complex
 
-/-- We say that `l : Filter ℂ` is an *exponential comparison filter* if the real part tends to
+/-- We say that `l : Filter ℂ` is an _exponential comparison filter_ if the real part tends to
 infinity along `l` and the imaginary part grows subexponentially compared to the real part. These
 properties guarantee that `(fun z ↦ z ^ a₁ * exp (b₁ * z)) =o[l] (fun z ↦ z ^ a₂ * exp (b₂ * z))`
 for any complex `a₁`, `a₂` and real `b₁ < b₂`.

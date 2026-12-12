@@ -5,15 +5,15 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
-public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
-public import Mathlib.Topology.UniformSpace.CompactConvergence
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The continuous functional calculus for non-unital algebras
 
-This file defines a generic API for the *continuous functional calculus* in *non-unital* algebras
+This file defines a generic API for the _continuous functional calculus_ in _non-unital_ algebras
 which is suitable in a wide range of settings. The design is intended to match as closely as
 possible that for unital algebras in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean`.  Changes to either file
@@ -32,19 +32,18 @@ encoded in the `ContinuousMapZero.UniqueHom` class.
 
 ## Main declarations
 
-+ `NonUnitalContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A`
+* `NonUnitalContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A`
   satisfying `p a` has a non-unital star algebra homomorphism from the continuous `R`-valued
   functions on the `R`-quasispectrum of `a` vanishing at zero into the algebra `A`. This map is a
   closed embedding, and satisfies the **spectral mapping theorem**.
-+ `cfcₙHom : p a → C(quasispectrum R a, R)₀ →⋆ₐ[R] A`: the underlying non-unital star algebra
+* `cfcₙHom : p a → C(quasispectrum R a, R)₀ →⋆ₐ[R] A`: the underlying non-unital star algebra
   homomorphism for an element satisfying property `p`.
-+ `cfcₙ : (R → R) → A → A`: an unbundled version of `cfcₙHom` which takes the junk value `0` when
+* `cfcₙ : (R → R) → A → A`: an unbundled version of `cfcₙHom` which takes the junk value `0` when
   `cfcₙHom` is not defined.
 
 ## Main theorems
 
-+ `cfcₙ_comp : cfcₙ (x ↦ g (f x)) a = cfcₙ g (cfcₙ f a)`
-
+* `cfcₙ_comp : cfcₙ (x ↦ g (f x)) a = cfcₙ g (cfcₙ f a)`
 -/
 
 @[expose] public section
@@ -52,21 +51,21 @@ local notation "σₙ" => quasispectrum
 
 open Topology ContinuousMapZero
 
-/-- A non-unital star `R`-algebra `A` has a *continuous functional calculus* for elements
+/-- A non-unital star `R`-algebra `A` has a _continuous functional calculus_ for elements
 satisfying the property `p : A → Prop` if
 
-+ for every such element `a : A` there is a non-unital star algebra homomorphism
+* for every such element `a : A` there is a non-unital star algebra homomorphism
   `cfcₙHom : C(quasispectrum R a, R)₀ →⋆ₙₐ[R] A` sending the (restriction of) the identity map
   to `a`.
-+ `cfcHom` is continuous and injective and the quasispectrum of the image of function `f` is
+* `cfcHom` is continuous and injective and the quasispectrum of the image of function `f` is
   its range.
-+ `cfcₙHom` preserves the property `p`.
+* `cfcₙHom` preserves the property `p`.
 
 The property `p` is marked as an `outParam` so that the user need not specify it. In practice,
 
-+ for `R := ℂ`, we choose `p := IsStarNormal`,
-+ for `R := ℝ`, we choose `p := IsSelfAdjoint`,
-+ for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
+* for `R := ℂ`, we choose `p := IsStarNormal`,
+* for `R := ℝ`, we choose `p := IsSelfAdjoint`,
+* for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
 
 Instead of directly providing the data we opt instead for a `Prop` class. In all relevant cases,
 the continuous functional calculus is uniquely determined, and utilizing this approach
@@ -86,13 +85,15 @@ class NonUnitalContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → P
 scoped[NonUnitalContinuousFunctionalCalculus]
 attribute [instance] NonUnitalContinuousFunctionalCalculus.compactSpace_quasispectrum
 
-/-- A class guaranteeing that the non-unital continuous functional calculus is uniquely determined
+/--
+A class guaranteeing that the non-unital continuous functional calculus is uniquely determined
 by the properties that it is a continuous non-unital star algebra homomorphism mapping the
 (restriction of) the identity to `a`. This is the necessary tool used to establish `cfcₙHom_comp`
 and the more common variant `cfcₙ_comp`.
 
 This class will have instances in each of the common cases `ℂ`, `ℝ` and `ℝ≥0` as a consequence of
-the Stone-Weierstrass theorem. -/
+the Stone-Weierstrass theorem.
+-/
 class ContinuousMapZero.UniqueHom (R A : Type*) [CommSemiring R] [StarRing R]
     [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
     [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : Prop where
@@ -127,7 +128,8 @@ section cfcₙHom
 
 variable {a : A} (ha : p a)
 
-/-- The non-unital star algebra homomorphism underlying an instance of the continuous functional
+/--
+The non-unital star algebra homomorphism underlying an instance of the continuous functional
 calculus for non-unital algebras; a version for continuous functions on the quasispectrum.
 
 In this case, the user must supply the fact that `a` satisfies the predicate `p`.
@@ -145,6 +147,7 @@ lemma cfcₙHom_continuous : Continuous (cfcₙHom ha : C(σₙ R a, R)₀ →�
 lemma cfcₙHom_injective : Function.Injective (cfcₙHom ha : C(σₙ R a, R)₀ →⋆ₙₐ[R] A) :=
   (NonUnitalContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.1
 
+@[simp]
 lemma cfcₙHom_id : cfcₙHom ha (.id (σₙ R a)) = a :=
   (NonUnitalContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.2.1
 
@@ -177,7 +180,7 @@ theorem cfcₙHom_comp [UniqueHom R A] (f : C(σₙ R a, R)₀)
       map_zero' := rfl
       map_star' := fun _ ↦ rfl }
   let φ : C(σₙ R (cfcₙHom ha f), R)₀ →⋆ₙₐ[R] A := (cfcₙHom ha).comp ψ
-  suffices cfcₙHom (cfcₙHom_predicate ha f) = φ from DFunLike.congr_fun this.symm g
+  suffices cfcₙHom (cfcₙHom_predicate ha f) = φ from congr($this.symm g)
   refine cfcₙHom_eq_of_continuous_of_map_id (cfcₙHom_predicate ha f) φ ?_ ?_
   · refine (cfcₙHom_continuous ha).comp <| continuous_induced_rng.mpr ?_
     exact f'.toContinuousMap.continuous_precomp.comp continuous_induced_dom
@@ -203,7 +206,7 @@ end cfcₙL
 section CFCn
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` in a non-unital algebra
+/-- This is the _continuous functional calculus_ of an element `a : A` in a non-unital algebra
 applied to bare functions.  When either `a` does not satisfy the predicate `p` (i.e., `a` is not
 `IsStarNormal`, `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when
 `f : R → R` is not continuous on the quasispectrum of `a` or `f 0 ≠ 0`, then `cfcₙ f a` returns the
@@ -211,11 +214,23 @@ junk value `0`.
 
 This is the primary declaration intended for widespread use of the continuous functional calculus
 for non-unital algebras, and all the API applies to this declaration. For more information, see the
-module documentation for `Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`. -/
-noncomputable irreducible_def cfcₙ (f : R → R) (a : A) : A :=
+module documentation for `Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`.
+-/
+@[no_expose]
+noncomputable def cfcₙ (f : R → R) (a : A) : A :=
   if h : p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0
     then cfcₙHom h.1 ⟨⟨_, h.2.1.domRestrict⟩, h.2.2⟩
     else 0
+
+open scoped Classical in
+@[deprecated "use any of `cfcₙ_apply`, `cfcₙ_apply_of_not_and_and`, `cfcₙ_apply_of_not_predicate` \n
+  or `cfcₙ_apply_of_not_continuousOn`" (since := "2026-10-22")]
+lemma cfcₙ_def (f : R → R) (a : A) :
+    cfcₙ f a =
+    if h : p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0
+      then cfcₙHom h.1 ⟨⟨_, h.2.1.domRestrict⟩, h.2.2⟩
+      else 0 :=
+  (rfl)
 
 variable (f g : R → R) (a : A)
 variable (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac) (hf0 : f 0 = 0 := by cfc_zero_tac)
@@ -224,7 +239,7 @@ variable (ha : p a := by cfc_tac)
 
 set_option backward.privateInPublic true in
 lemma cfcₙ_apply : cfcₙ f a = cfcₙHom (a := a) ha ⟨⟨_, hf.domRestrict⟩, hf0⟩ := by
-  rw [cfcₙ_def, dite_eq_left ⟨ha, hf, hf0⟩]
+  rw [cfcₙ, dite_eq_left ⟨ha, hf, hf0⟩]
 
 lemma cfcₙ_apply_pi {ι : Type*} (f : ι → R → R) (a : A) (ha := by cfc_tac)
     (hf : ∀ i, ContinuousOn (f i) (σₙ R a) := by cfc_cont_tac)
@@ -235,20 +250,29 @@ lemma cfcₙ_apply_pi {ι : Type*} (f : ι → R → R) (a : A) (ha := by cfc_ta
 
 lemma cfcₙ_apply_of_not_and_and {f : R → R} (a : A)
     (ha : ¬ (p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0)) :
-    cfcₙ f a = 0 := by
-  rw [cfcₙ_def, dite_eq_right ha]
+    cfcₙ f a = 0 :=
+  dite_eq_right ha
 
 lemma cfcₙ_apply_of_not_predicate {f : R → R} (a : A) (ha : ¬ p a) :
-    cfcₙ f a = 0 := by
-  rw [cfcₙ_def, dite_eq_right (not_and_of_not_left _ ha)]
+    cfcₙ f a = 0 :=
+  dite_eq_right (not_and_of_not_left _ ha)
+
+grind_pattern cfcₙ_apply_of_not_predicate => cfcₙ f a where
+  guard ¬ p a
 
 lemma cfcₙ_apply_of_not_continuousOn {f : R → R} (a : A) (hf : ¬ ContinuousOn f (σₙ R a)) :
     cfcₙ f a = 0 := by
-  rw [cfcₙ_def, dite_eq_right (not_and_of_not_right _ (not_and_of_not_left _ hf))]
+  rw [cfcₙ, dite_eq_right (not_and_of_not_right _ (not_and_of_not_left _ hf))]
+
+grind_pattern cfcₙ_apply_of_not_continuousOn => cfcₙ f a where
+  guard ¬ ContinuousOn f (σₙ R a)
 
 lemma cfcₙ_apply_of_not_map_zero {f : R → R} (a : A) (hf : ¬ f 0 = 0) :
     cfcₙ f a = 0 := by
-  rw [cfcₙ_def, dite_eq_right (not_and_of_not_right _ (not_and_of_not_right _ hf))]
+  rw [cfcₙ, dite_eq_right (not_and_of_not_right _ (not_and_of_not_right _ hf))]
+
+grind_pattern cfcₙ_apply_of_not_map_zero => cfcₙ f a where
+  guard ¬ f 0 = 0
 
 set_option backward.isDefEq.respectTransparency false in
 lemma cfcₙHom_eq_cfcₙ_extend {a : A} (g : R → R) (ha : p a) (f : C(σₙ R a, R)₀) :
@@ -266,7 +290,7 @@ lemma cfcₙHom_eq_cfcₙ_extend {a : A} (g : R → R) (ha : p a) (f : C(σₙ R
 
 lemma cfcₙ_eq_cfcₙL {a : A} {f : R → R} (ha : p a) (hf : ContinuousOn f (σₙ R a)) (hf0 : f 0 = 0) :
     cfcₙ f a = cfcₙL ha ⟨⟨_, hf.domRestrict⟩, hf0⟩ := by
-  rw [cfcₙ_def, dite_eq_left ⟨ha, hf, hf0⟩, cfcₙL_apply]
+  rw [cfcₙ, dite_eq_left ⟨ha, hf, hf0⟩, cfcₙL_apply]
 
 set_option backward.privateInPublic true in
 /-- A version of `cfcₙ_apply` in terms of `ContinuousMapZero.mkD` -/
@@ -277,7 +301,7 @@ lemma cfcₙ_apply_mkD :
     · rw [cfcₙ_apply f a, mkD_of_continuousOn f_cont f_zero]
     · rw [cfcₙ_apply_of_not_map_zero a f_zero, mkD_of_not_zero, map_zero]
       exact f_zero
-  · rw [cfcₙ_apply_of_not_continuousOn a f_cont, mkD_of_not_continuousOn f_cont, map_zero]
+  · grind
 
 set_option backward.privateInPublic true in
 /-- A version of `cfcₙ_eq_cfcₙL` in terms of `ContinuousMapZero.mkD` -/
@@ -291,11 +315,7 @@ lemma cfcₙ_cases (P : A → Prop) (a : A) (f : R → R) (h₀ : P 0)
   by_cases h : ContinuousOn f (σₙ R a) ∧ f 0 = 0 ∧ p a
   · rw [cfcₙ_apply f a h.1 h.2.1 h.2.2]
     exact haf h.1 h.2.1 h.2.2
-  · simp only [not_and_or] at h
-    obtain (h | h | h) := h
-    · rwa [cfcₙ_apply_of_not_continuousOn _ h]
-    · rwa [cfcₙ_apply_of_not_map_zero _ h]
-    · rwa [cfcₙ_apply_of_not_predicate _ h]
+  · grind
 
 lemma cfcₙ_commute_cfcₙ (f g : R → R) (a : A) : Commute (cfcₙ f a) (cfcₙ g a) := by
   refine cfcₙ_cases (fun x ↦ Commute x (cfcₙ g a)) a f (by simp) fun hf hf0 ha ↦ ?_
@@ -335,13 +355,7 @@ lemma cfcₙ_congr {f g : R → R} {a : A} (hfg : (σₙ R a).EqOn f g) :
       cfcₙ_apply g a h.2.1 h.2.2 h.1]
     congr 3
     exact Set.domRestrict_eq_iff.mpr hfg
-  · simp only [not_and_or] at h
-    obtain (ha | hg | h0) := h
-    · simp [cfcₙ_apply_of_not_predicate a ha]
-    · rw [cfcₙ_apply_of_not_continuousOn a hg, cfcₙ_apply_of_not_continuousOn]
-      exact fun hf ↦ hg (hf.congr hfg.symm)
-    · rw [cfcₙ_apply_of_not_map_zero a h0, cfcₙ_apply_of_not_map_zero]
-      exact fun hf ↦ h0 (hfg (quasispectrum.zero_mem R a) ▸ hf)
+  · grind [continuousOn_congr hfg, hfg (quasispectrum.zero_mem R a)]
 
 /-- A version of `cfcₙ_congr` suitable for `@[congr]`. The `a = b` argument is necessary to ensure
 that `norm_cast` visits both the function and the element. -/
@@ -369,7 +383,7 @@ variable (R)
 lemma cfcₙ_zero : cfcₙ (0 : R → R) a = 0 := by
   by_cases ha : p a
   · exact cfcₙ_apply (0 : R → R) a ▸ map_zero (cfcₙHom ha)
-  · rw [cfcₙ_apply_of_not_predicate a ha]
+  · grind
 
 @[simp]
 lemma cfcₙ_const_zero : cfcₙ (fun _ : R ↦ 0) a = 0 := cfcₙ_zero R a
@@ -382,7 +396,7 @@ lemma cfcₙ_mul : cfcₙ (fun x ↦ f x * g x) a = cfcₙ f a * cfcₙ g a := b
   by_cases ha : p a
   · rw [cfcₙ_apply f a, cfcₙ_apply g a, ← map_mul, cfcₙ_apply _ a]
     congr
-  · simp [cfcₙ_apply_of_not_predicate a ha]
+  · grind [mul_zero]
 
 set_option backward.privateInPublic true in
 include hf hf0 hg hg0 in
@@ -391,7 +405,7 @@ lemma cfcₙ_add : cfcₙ (fun x ↦ f x + g x) a = cfcₙ f a + cfcₙ g a := b
   · rw [cfcₙ_apply f a, cfcₙ_apply g a, cfcₙ_apply _ a]
     simp_rw [← map_add]
     congr
-  · simp [cfcₙ_apply_of_not_predicate a ha]
+  · grind
 
 set_option backward.isDefEq.respectTransparency false in
 open Finset in
@@ -409,7 +423,7 @@ lemma cfcₙ_sum {ι : Type*} (f : ι → R → R) (a : A) (s : Finset ι)
     congr 1
     ext
     simp
-  · simp [cfcₙ_apply_of_not_predicate a ha]
+  · grind [Finset.sum_eq_zero]
 
 open Finset in
 lemma cfcₙ_sum_univ {ι : Type*} [Fintype ι] (f : ι → R → R) (a : A)
@@ -428,7 +442,7 @@ lemma cfcₙ_smul {S : Type*} [SMulZeroClass S R] [ContinuousConstSMul S R]
     simp_rw [← Pi.smul_def, ← smul_one_smul R s _]
     rw [← map_smul]
     congr
-  · simp [cfcₙ_apply_of_not_predicate a ha]
+  · grind [smul_zero]
 
 lemma cfcₙ_const_mul (r : R) (f : R → R) (a : A) (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac)
     (h0 : f 0 = 0 := by cfc_zero_tac) :
@@ -440,13 +454,7 @@ lemma cfcₙ_star : cfcₙ (fun x ↦ star (f x)) a = star (cfcₙ f a) := by
   · obtain ⟨ha, hf, h0⟩ := h
     rw [cfcₙ_apply f a, ← map_star, cfcₙ_apply _ a]
     congr
-  · simp only [not_and_or] at h
-    obtain (ha | hf | h0) := h
-    · simp [cfcₙ_apply_of_not_predicate a ha]
-    · rw [cfcₙ_apply_of_not_continuousOn a hf, cfcₙ_apply_of_not_continuousOn, star_zero]
-      exact fun hf_star ↦ hf <| by simpa using hf_star.star
-    · rw [cfcₙ_apply_of_not_map_zero a h0, cfcₙ_apply_of_not_map_zero, star_zero]
-      exact fun hf0 ↦ h0 <| by simpa using congr(star $(hf0))
+  · grind [continuousOn_fun_star_iff, star_eq_zero (x := f 0)]
 
 lemma cfcₙ_smul_id {S : Type*} [SMulZeroClass S R] [ContinuousConstSMul S R]
     [SMulZeroClass S A] [IsScalarTower S R A] [IsScalarTower S R (R → R)]
@@ -488,10 +496,10 @@ lemma cfcₙ_comp (g f : R → R) (a : A)
     ext
     simp
   rw [cfcₙ_apply .., cfcₙ_apply f a,
-    cfcₙ_apply _ _ (by convert! hg) (ha := cfcₙHom_predicate (show p a from ha) _),
+    cfcₙ_apply _ _ (by convert hg) (ha := cfcₙHom_predicate (show p a from ha) _),
     ← cfcₙHom_comp _ _]
   swap
-  · exact ⟨.mk _ <| hf.domRestrict.codRestrict fun x ↦ by rw [sp_eq]; use x.1; simp,
+  · exact ⟨.mk _ <| hf.domRestrict.codRestrict fun x ↦ by rw [sp_eq]; use x.val; simp,
       Subtype.ext hf0⟩
   · congr
   · exact fun _ ↦ rfl
@@ -597,20 +605,14 @@ lemma cfcₙ_sub : cfcₙ (fun x ↦ f x - g x) a = cfcₙ f a - cfcₙ g a := b
   by_cases ha : p a
   · rw [cfcₙ_apply f a, cfcₙ_apply g a, ← map_sub, cfcₙ_apply ..]
     congr
-  · simp [cfcₙ_apply_of_not_predicate a ha]
+  · grind
 
 lemma cfcₙ_neg : cfcₙ (fun x ↦ -(f x)) a = -(cfcₙ f a) := by
   by_cases h : p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0
   · obtain ⟨ha, hf, h0⟩ := h
     rw [cfcₙ_apply f a, ← map_neg, cfcₙ_apply ..]
     congr
-  · simp only [not_and_or] at h
-    obtain (ha | hf | h0) := h
-    · simp [cfcₙ_apply_of_not_predicate a ha]
-    · rw [cfcₙ_apply_of_not_continuousOn a hf, cfcₙ_apply_of_not_continuousOn, neg_zero]
-      exact fun hf_neg ↦ hf <| by simpa using hf_neg.fun_neg
-    · rw [cfcₙ_apply_of_not_map_zero a h0, cfcₙ_apply_of_not_map_zero, neg_zero]
-      exact (h0 <| neg_eq_zero.mp ·)
+  · grind [continuousOn_fun_neg_iff, neg_eq_zero (a := f 0)]
 
 lemma cfcₙ_neg' : cfcₙ (-f) = (-cfcₙ f : A → A) := by ext1 a; exact (cfcₙ_neg f a)
 
@@ -657,8 +659,8 @@ lemma cfcₙ_mono {f g : R → R} {a : A} (h : ∀ x ∈ σₙ R a, f x ≤ g x)
     cfcₙ f a ≤ cfcₙ g a := by
   by_cases ha : p a
   · rw [cfcₙ_apply f a, cfcₙ_apply g a]
-    exact cfcₙHom_mono ha fun x ↦ h x.1 x.2
-  · simp only [cfcₙ_apply_of_not_predicate _ ha, le_rfl]
+    exact cfcₙHom_mono ha fun x ↦ h x.val x.property
+  · grind
 
 lemma cfcₙ_nonneg_iff [NonnegSpectrumClass R A] (f : R → R) (a : A)
     (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac)
@@ -678,20 +680,14 @@ lemma cfcₙ_nonneg {f : R → R} {a : A} (h : ∀ x ∈ σₙ R a, 0 ≤ f x) :
   by_cases hf : ContinuousOn f (σₙ R a) ∧ f 0 = 0
   · obtain ⟨h₁, h₂⟩ := hf
     simpa using cfcₙ_mono h
-  · simp only [not_and_or] at hf
-    obtain (hf | hf) := hf
-    · simp only [cfcₙ_apply_of_not_continuousOn _ hf, le_rfl]
-    · simp only [cfcₙ_apply_of_not_map_zero _ hf, le_rfl]
+  · grind
 
 lemma cfcₙ_nonpos (f : R → R) (a : A) (h : ∀ x ∈ σₙ R a, f x ≤ 0) :
     cfcₙ f a ≤ 0 := by
   by_cases hf : ContinuousOn f (σₙ R a) ∧ f 0 = 0
   · obtain ⟨h₁, h₂⟩ := hf
     simpa using cfcₙ_mono h
-  · simp only [not_and_or] at hf
-    obtain (hf | hf) := hf
-    · simp only [cfcₙ_apply_of_not_continuousOn _ hf, le_rfl]
-    · simp only [cfcₙ_apply_of_not_map_zero _ hf, le_rfl]
+  · grind
 
 end Semiring
 
@@ -737,13 +733,15 @@ variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [StarRin
     [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
     [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p]
 
-/-- The composition of `cfcₙHom` with the natural embedding `C(s, R)₀ → C(quasispectrum R a, R)₀`
+/--
+The composition of `cfcₙHom` with the natural embedding `C(s, R)₀ → C(quasispectrum R a, R)₀`
 whenever `quasispectrum R a ⊆ s`.
 
 This is sometimes necessary in order to consider the same continuous functions applied to multiple
 distinct elements, with the added constraint that `cfcₙ` does not suffice. This can occur, for
 example, if it is necessary to use uniqueness of this continuous functional calculus. A practical
-example can be found in the proof of `CFC.posPart_negPart_unique`. -/
+example can be found in the proof of `CFC.posPart_negPart_unique`.
+-/
 @[simps!]
 noncomputable def cfcₙHomSuperset {a : A} (ha : p a) {s : Set R} (hs : σₙ R a ⊆ s) :
     haveI : Fact (0 ∈ s) := ⟨hs (quasispectrum.zero_mem R a)⟩
@@ -838,13 +836,13 @@ lemma cfcₙHom_of_cfcHom_map_quasispectrum [ContinuousFunctionalCalculus R A p]
   ext x
   constructor
   · rintro (⟨x, rfl⟩ | rfl)
-    · exact ⟨⟨x.1, spectrum_subset_quasispectrum R a x.2⟩, rfl⟩
+    · exact ⟨⟨x.val, spectrum_subset_quasispectrum R a x.property⟩, rfl⟩
     · exact ⟨0, map_zero f⟩
   · rintro ⟨x, rfl⟩
-    have hx := x.2
+    have hx := x.property
     simp_rw [quasispectrum_eq_spectrum_union_zero R a] at hx
     obtain (hx | hx) := hx
-    · exact Or.inl ⟨⟨x.1, hx⟩, rfl⟩
+    · exact Or.inl ⟨⟨x.val, hx⟩, rfl⟩
     · apply Or.inr
       push _ ∈ _ at hx ⊢
       rw [show x = 0 from Subtype.val_injective hx, map_zero]
@@ -862,7 +860,7 @@ lemma isClosedEmbedding_cfcₙHom_of_cfcHom [ClosedEmbeddingContinuousFunctional
   have := uniformSpace_eq_inf_precomp_of_cover (β := R) f (0 : C(Unit, σₙ R a))
     (map_continuous f).isProperMap (map_continuous 0).isProperMap <| by
       simp only [← Subtype.val_injective.image_injective.eq_iff, f, ContinuousMap.coe_mk,
-        ContinuousMap.coe_zero, range_zero, image_union, image_singleton,
+        FunLike.coe_zero, range_zero, image_union, image_singleton,
         quasispectrum.coe_zero, ← range_comp, val_comp_inclusion, image_univ, Subtype.range_coe,
         quasispectrum_eq_spectrum_union_zero]
   simp_rw +instances [← isUniformEmbedding_toContinuousMap.comap_uniformity, this,

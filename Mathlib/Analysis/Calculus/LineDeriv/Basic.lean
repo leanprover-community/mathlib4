@@ -5,10 +5,14 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Pow
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Line derivatives
@@ -43,6 +47,7 @@ and develop about them a basic API inspired by the one for the Fréchet derivati
 
 We depart from the Fréchet derivative in two places, as the dependence of the following predicates
 on the direction would make them barely usable:
+
 * We do not define an analogue of the predicate `UniqueDiffOn`;
 * We do not define `LineDifferentiableOn` nor `LineDifferentiable`.
 -/
@@ -91,7 +96,8 @@ exists `f'` such that `f (x + t v) = f x + t • f' + o (t)` when `t` tends to `
 def LineDifferentiableAt (f : E → F) (x : E) (v : E) : Prop :=
   DifferentiableAt 𝕜 (fun t ↦ f (x + t • v)) (0 : 𝕜)
 
-/-- Line derivative of `f` at the point `x` in the direction `v` within the set `s`, if it exists.
+/--
+Line derivative of `f` at the point `x` in the direction `v` within the set `s`, if it exists.
 Zero otherwise.
 
 If the line derivative exists (i.e., `∃ f', HasLineDerivWithinAt 𝕜 f f' s x v`), then
@@ -100,7 +106,8 @@ If the line derivative exists (i.e., `∃ f', HasLineDerivWithinAt 𝕜 f f' s x
 def lineDerivWithin (f : E → F) (s : Set E) (x : E) (v : E) : F :=
   derivWithin (fun t ↦ f (x + t • v)) ((fun t ↦ x + t • v) ⁻¹' s) (0 : 𝕜)
 
-/-- Line derivative of `f` at the point `x` in the direction `v`, if it exists.  Zero otherwise.
+/--
+Line derivative of `f` at the point `x` in the direction `v`, if it exists.  Zero otherwise.
 
 If the line derivative exists (i.e., `∃ f', HasLineDerivAt 𝕜 f f' x v`), then
 `f (x + t v) = f x + t lineDeriv 𝕜 f x v + o (t)` when `t` tends to `0`.
@@ -276,7 +283,8 @@ lemma HasFDerivAt.hasLineDerivAt (hf : HasFDerivAt f L x) (v : E) :
   rw [← hasLineDerivWithinAt_univ]
   exact hf.hasFDerivWithinAt.hasLineDerivWithinAt v
 
-/-- A local, vector-valued version of Euler's theorem on homogeneous functions.
+/--
+A local, vector-valued version of Euler's theorem on homogeneous functions.
 
 If `f (t • x) = w t • f x` for `t` in a neighborhood of `1`, then the derivative of `f` at
 `x`, applied to `x`, is `w' • f x`, where `w'` is the derivative of `w` at `1`.
@@ -290,7 +298,8 @@ theorem HasFDerivAt.apply_self_eq_smul_of_eventuallyEq {w : 𝕜 → 𝕜} {w' :
     simpa
   exact (hfx.congr_of_eventuallyEq hhom.symm).unique (hw.smul_const (f x))
 
-/-- A vector-valued version of Euler's theorem for a homogeneous function.
+/--
+A vector-valued version of Euler's theorem for a homogeneous function.
 
 If `f (t • y) = w t • f y` for all scalars `t` and points `y`, then the derivative of `f` at
 `x`, applied to `x`, is `w' • f x`, where `w'` is the derivative of `w` at `1`.
@@ -300,7 +309,8 @@ theorem HasFDerivAt.apply_self_eq_smul_of_homogeneous {w : 𝕜 → 𝕜} {w' : 
     (hhom : ∀ t y, f (t • y) = w t • f y) : L x = w' • f x :=
   hf.apply_self_eq_smul_of_eventuallyEq hw <| .of_forall fun t ↦ hhom t x
 
-/-- A vector-valued version of Euler's theorem for a homogeneous function of natural degree.
+/--
+A vector-valued version of Euler's theorem for a homogeneous function of natural degree.
 
 If `f (t • y) = t ^ k • f y` for all scalars `t` and points `y`, then the derivative of `f` at
 `x`, applied to `x`, is `k • f x`.
@@ -338,7 +348,7 @@ theorem hasLineDerivWithinAt_congr_set (h : s =ᶠ[𝓝 x] t) :
   apply hasDerivWithinAt_congr_set
   let F := fun (t : 𝕜) ↦ x + t • v
   have B : ContinuousAt F 0 := by apply Continuous.continuousAt; fun_prop
-  have : s =ᶠ[𝓝 (F 0)] t := by convert! h; simp [F]
+  have : s =ᶠ[𝓝 (F 0)] t := by convert h; simp [F]
   exact B.preimage_mem_nhds this
 
 theorem lineDifferentiableWithinAt_congr_set (h : s =ᶠ[𝓝 x] t) :
@@ -353,7 +363,7 @@ theorem lineDerivWithin_congr_set (h : s =ᶠ[𝓝 x] t) :
   apply derivWithin_congr_set
   let F := fun (t : 𝕜) ↦ x + t • v
   have B : ContinuousAt F 0 := by apply Continuous.continuousAt; fun_prop
-  have : s =ᶠ[𝓝 (F 0)] t := by convert! h; simp [F]
+  have : s =ᶠ[𝓝 (F 0)] t := by convert h; simp [F]
   exact B.preimage_mem_nhds this
 
 theorem Filter.EventuallyEq.hasLineDerivAt_iff (h : f₀ =ᶠ[𝓝 x] f₁) :
@@ -361,7 +371,7 @@ theorem Filter.EventuallyEq.hasLineDerivAt_iff (h : f₀ =ᶠ[𝓝 x] f₁) :
   apply hasDerivAt_iff
   let F := fun (t : 𝕜) ↦ x + t • v
   have B : ContinuousAt F 0 := by apply Continuous.continuousAt; fun_prop
-  have : f₀ =ᶠ[𝓝 (F 0)] f₁ := by convert! h; simp [F]
+  have : f₀ =ᶠ[𝓝 (F 0)] f₁ := by convert h; simp [F]
   exact B.preimage_mem_nhds this
 
 theorem Filter.EventuallyEq.lineDifferentiableAt_iff (h : f₀ =ᶠ[𝓝 x] f₁) :
@@ -540,7 +550,7 @@ theorem HasLineDerivWithinAt.smul (h : HasLineDerivWithinAt 𝕜 f f' s x v) (c 
   have B : HasDerivWithinAt (fun t ↦ f (x + t • v)) f' s' (g 0) := by simpa [g] using! h
   have Z := B.scomp (0 : 𝕜) A.hasDerivWithinAt (mapsTo_preimage g s')
   simp only [g, s', Function.comp_def, smul_eq_mul, mul_comm c, ← smul_smul] at Z
-  convert! Z
+  convert Z
   ext t
   simp [← smul_smul]
 

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Commutator  -- shake: keep (tactic dependency)
 public import Mathlib.Algebra.Order.Sub.Basic  -- shake: keep (tactic dependency)
-public import Mathlib.Tactic.FailIfNoProgress
 public import Mathlib.Tactic.Ring
 
 /-!
@@ -22,8 +21,8 @@ some `ring_nf` invocations.
 
 ## TODO
 
-- Surface non-progress-related errors from `repeat`.
-- Allow `group`s `ifUnchanged` behavior to be configurable.
+* Surface non-progress-related errors from `repeat`.
+* Allow `group`s `ifUnchanged` behavior to be configurable.
 
 ## Tags
 

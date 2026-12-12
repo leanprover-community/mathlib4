@@ -7,14 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclasses for measurability of lattice operations
 
 In this file we define classes `MeasurableSup` and `MeasurableInf` and prove dot-style
 lemmas (`Measurable.sup`, `AEMeasurable.sup` etc). For binary operations we define two typeclasses:
 
-- `MeasurableSup` says that both left and right sup are measurable;
-- `MeasurableSup₂` says that `fun p : α × α => p.1 ⊔ p.2` is measurable,
+* `MeasurableSup` says that both left and right sup are measurable;
+* `MeasurableSup₂` says that `fun p : α × α => p.1 ⊔ p.2` is measurable,
 
 and similarly for other binary operations. The reason for introducing these classes is that in case
 of topological space `α` equipped with the Borel `σ`-algebra, instances for `MeasurableSup₂`
@@ -26,11 +29,9 @@ For instances relating, e.g., `ContinuousSup` to `MeasurableSup` see file
 ## Tags
 
 measurable function, lattice operation
-
 -/
 
 public section
-
 
 open MeasureTheory
 
@@ -43,7 +44,7 @@ class MeasurableSup (M : Type*) [MeasurableSpace M] [Max M] : Prop where
 /-- We say that a type has `MeasurableSup₂` if `uncurry (· ⊔ ·)` is a measurable functions.
 For a typeclass assuming measurability of `(c ⊔ ·)` and `(· ⊔ c)` see `MeasurableSup`. -/
 class MeasurableSup₂ (M : Type*) [MeasurableSpace M] [Max M] : Prop where
-  measurable_sup : Measurable fun p : M × M => p.1 ⊔ p.2 := by intro p; fun_prop
+  measurable_sup : Measurable fun p : M × M => p.1 ⊔ p.2
 
 export MeasurableSup₂ (measurable_sup)
 
@@ -58,7 +59,7 @@ class MeasurableInf (M : Type*) [MeasurableSpace M] [Min M] : Prop where
 /-- We say that a type has `MeasurableInf₂` if `uncurry (· ⊓ ·)` is a measurable functions.
 For a typeclass assuming measurability of `(c ⊓ ·)` and `(· ⊓ c)` see `MeasurableInf`. -/
 class MeasurableInf₂ (M : Type*) [MeasurableSpace M] [Min M] : Prop where
-  measurable_inf : Measurable fun p : M × M => p.1 ⊓ p.2 := by intro p; fun_prop
+  measurable_inf : Measurable fun p : M × M => p.1 ⊓ p.2
 
 export MeasurableInf₂ (measurable_inf)
 
@@ -135,6 +136,9 @@ theorem AEMeasurable.sup (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
 
 instance (priority := 100) MeasurableSup₂.toMeasurableSup : MeasurableSup M where
 
+instance {α : Type*} : MeasurableSup₂ (Set α) where
+  measurable_sup := measurable_union
+
 end MeasurableSup₂
 
 end Sup
@@ -186,6 +190,9 @@ theorem AEMeasurable.inf (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
 
 instance (priority := 100) MeasurableInf₂.to_hasMeasurableInf : MeasurableInf M where
 
+instance {α : Type*} : MeasurableInf₂ (Set α) where
+  measurable_inf := measurable_inter
+
 end MeasurableInf₂
 
 end Inf
@@ -210,7 +217,7 @@ theorem Finset.measurable_range_sup' {f : ℕ → δ → α} {n : ℕ} (hf : ∀
 @[fun_prop]
 theorem Finset.measurable_range_sup'' {f : ℕ → δ → α} {n : ℕ} (hf : ∀ k ≤ n, Measurable (f k)) :
     Measurable fun x => (range (n + 1)).sup' nonempty_range_add_one fun k => f k x := by
-  convert! Finset.measurable_range_sup' hf using 1
+  convert Finset.measurable_range_sup' hf using 1
   ext x
   simp
 
