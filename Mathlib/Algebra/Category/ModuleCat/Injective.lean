@@ -83,8 +83,7 @@ theorem Baer.isDivisibleBy (h : Module.Baer R M) : IsDivisibleBy M R where
       (Module.Basis.singleton ({r} : Set R) R) hr).constr R (fun (_ : ({r} : Set R)) ↦ m)
     specialize hg r (Submodule.mem_span_singleton_self _)
     use g 1
-    rw [← map_smul, smul_eq_mul, mul_one, hg]
-    simp
+    simp [← map_smul, smul_eq_mul, mul_one, hg]
 
 theorem Baer.iff_isDivisibleBy [IsPrincipalIdealRing R] : Module.Baer R M ↔ IsDivisibleBy M R :=
   ⟨Baer.isDivisibleBy, fun _ ↦ Baer.of_isDivisibleBy _ _⟩
