@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Divisibility.Finite
 public import Mathlib.Algebra.Divisibility.Prod
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.Data.Fintype.WithZeroOne
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
 set_option doc.verso true
@@ -46,8 +47,7 @@ open DirectSum
 abbrev Two :=
   WithZero Unit
 
-instance : Fintype Two :=
-  inferInstanceAs (Fintype (Option Unit))
+instance : Fintype Two := inferInstanceAs (Fintype (WithZero Unit))
 
 instance : IsOrderedAddMonoid Two :=
   { add_le_add_left := by decide }
