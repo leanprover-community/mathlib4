@@ -47,9 +47,7 @@ lemma Sublist.prod_le_prod_of_mem_diff [BEq M] [LawfulBEq M] [Preorder M]
   | cons a h ih =>
     simp only [prod_cons]
     refine (ih fun x hx ↦ h₁ x ?_).trans (le_mul_of_one_le_left' (h₁ a ?_))
-    · rw [← count_pos_iff] at hx ⊢
-      rw [count_diff] at hx ⊢
-      exact lt_of_lt_of_le hx <| Nat.sub_le_sub_right (count_le_count_cons ..) _
+    · exact (sublist_cons_self a _).diff_right.subset hx
     · rw [← count_pos_iff, count_diff, count_cons_self]
       exact Nat.sub_pos_of_lt <| Nat.lt_succ_of_le (h.subperm.count_le a)
   | cons_cons a _ ih =>
@@ -60,22 +58,15 @@ lemma Sublist.prod_le_prod_of_mem_diff [BEq M] [LawfulBEq M] [Preorder M]
 `l₁.prod ≤ l₂.prod`. -/
 @[to_additive /-- If `l₁` is a sublist of `l₂` and all elements of `l₂` are nonnegative,
   then `l₁.sum ≤ l₂.sum`. -/]
-lemma Sublist.prod_le_prod [Preorder M] [MulRightMono M]
+lemma Sublist.prod_le_prod [BEq M] [LawfulBEq M] [Preorder M] [MulRightMono M]
     [MulLeftMono M] {l₁ l₂ : List M} (h : l₁ <+ l₂)
-    (h₁ : ∀ a ∈ l₂, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod := by
-  induction h with
-  | slnil => rfl
-  | cons a _ ih =>
-    simp only [prod_cons, forall_mem_cons] at h₁ ⊢
-    exact (ih h₁.2).trans (le_mul_of_one_le_left' h₁.1)
-  | cons_cons a _ ih =>
-    simp only [prod_cons, forall_mem_cons] at h₁ ⊢
-    grw [ih h₁.2]
+    (h₁ : ∀ a ∈ l₂, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod :=
+  h.prod_le_prod_of_mem_diff fun a ha ↦ h₁ a (diff_subset _ _ ha)
 
 @[deprecated (since := "2026-09-01")] alias Sublist.prod_le_prod' := Sublist.prod_le_prod
 
 @[to_additive]
-lemma SublistForall₂.prod_le_prod [Preorder M]
+lemma SublistForall₂.prod_le_prod [BEq M] [LawfulBEq M] [Preorder M]
     [MulRightMono M] [MulLeftMono M]
     {l₁ l₂ : List M} (h : SublistForall₂ (· ≤ ·) l₁ l₂) (h₁ : ∀ a ∈ l₂, (1 : M) ≤ a) :
     l₁.prod ≤ l₂.prod :=
