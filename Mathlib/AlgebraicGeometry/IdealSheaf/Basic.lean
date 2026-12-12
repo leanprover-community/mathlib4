@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Properties
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideal sheaves on schemes
 
@@ -55,6 +58,7 @@ variable {X : Scheme.{u}}
 
 /--
 A structure that contains the data to uniquely define an ideal sheaf, consisting of
+
 1. an ideal `I(U) ≤ Γ(X, U)` for every affine open `U`
 2. a proof that `I(D(f)) = I(U)_f` for every affine open `U` and every section `f : Γ(X, U)`
 3. a subset of `X` equal to the support.
@@ -714,7 +718,7 @@ lemma Hom.ker_apply (f : X.Hom Y) [QuasiCompact f] (U : Y.affineOpens) :
   · intro x hx
     have := U.property.isLocalization_basicOpen s
     obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers s) x
-    refine (IsLocalization.mk'_mem_map_algebraMap_iff _ _ _ _ _).mpr ?_
+    refine (IsLocalization.mk'_mem_map_algebraMap_iff ..).mpr ?_
     suffices ∃ (V : X.Opens) (hV : V = X.basicOpen ((f.app U).hom s)),
         letI := hV.trans_le (X.basicOpen_le _); ((f.app U).hom x |_ V) = 0 by
       obtain ⟨_, rfl, H⟩ := this
@@ -787,10 +791,9 @@ lemma Hom.iInf_ker_openCover_map_comp_apply
   refine ⟨𝒰.f i ''ᵁ 𝒰.f i ⁻¹ᵁ f ⁻¹ᵁ U.val, ⟨_, hxU, rfl⟩,
     Set.image_preimage_subset (𝒰.f i) (f ⁻¹ᵁ U), ?_⟩
   apply ((𝒰.f i).appIso _).commRingCatIsoToRingEquiv.injective
-  rw [map_zero, ← RingEquiv.coe_toRingHom, Iso.commRingCatIsoToRingEquiv_toRingHom,
-    Scheme.Hom.appIso_hom']
-  simp only [Scheme.Hom.app_eq_appLE, ← RingHom.comp_apply, ← CommRingCat.hom_comp,
-    Scheme.Hom.appLE_map, Scheme.Hom.appLE_comp_appLE]
+  rw [map_zero, ← RingHom.coe_coe, Iso.commRingCatIsoToRingEquiv_toRingHom, Scheme.Hom.appIso_hom']
+  simp only [homOfLE_leOfHom, Scheme.Hom.app_eq_appLE, ← RingHom.comp_apply,
+    ← CommRingCat.hom_comp, Scheme.Hom.appLE_map, Scheme.Hom.appLE_comp_appLE]
   simpa [Scheme.Hom.appLE] using! ideal_ker_le _ _ (Ideal.mem_iInf.mp hs i)
 
 lemma Hom.iInf_ker_openCover_map_comp (f : X ⟶ Y) [QuasiCompact f] (𝒰 : X.OpenCover) :

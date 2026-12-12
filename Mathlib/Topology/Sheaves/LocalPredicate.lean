@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Sheaves.SheafOfFunctions
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions satisfying a local predicate form a sheaf.
 
@@ -27,6 +30,7 @@ any collection of dependent functions on a topological space
 satisfying a "local predicate".
 
 As an application, we check that continuity is a local predicate in this sense, and provide
+
 * `TopCat.sheafToTop`: continuous functions into a topological space form a sheaf
 
 A sheaf constructed in this way has a natural map `stalkToFiber` from the stalks
@@ -56,6 +60,7 @@ namespace TopCat
 
 /-- Given a topological space `X : TopCat` and a type family `T : X → Type`,
 a `P : PrelocalPredicate T` consists of:
+
 * a family of predicates `P.pred`, one for each `U : Opens X`, of the form `(Π x : U, T x) → Prop`
 * a proof that if `f : Π x : V, T x` satisfies the predicate on `V : Opens X`, then
   the restriction of `f` to any open subset `U` also satisfies the predicate.
@@ -83,6 +88,7 @@ instance inhabitedPrelocalPredicate (T) [TopologicalSpace T] :
 variable {X} in
 /-- Given a topological space `X : TopCat` and a type family `T : X → Type`,
 a `P : LocalPredicate T` consists of:
+
 * a family of predicates `P.pred`, one for each `U : Opens X`, of the form `(Π x : U, T x) → Prop`
 * a proof that if `f : Π x : V, T x` satisfies the predicate on `V : Opens X`, then
   the restriction of `f` to any open subset `U` also satisfies the predicate, and
@@ -262,7 +268,7 @@ theorem isSheaf (P : LocalPredicate T) : (subpresheafToTypes P.toPrelocalPredica
       -- Once we're at a particular point `x`, we can select some open set `x ∈ U i`.
       choose i hi using Opens.mem_iSup.mp mem
       -- We claim that the predicate holds in `U i`
-      use U i, hi, Opens.leSupr U i
+      use U i, hi, Opens.leISup U i
       -- This follows, since our original family `sf` satisfies the predicate
       convert (sf i).property using 1
       exact gl_spec i

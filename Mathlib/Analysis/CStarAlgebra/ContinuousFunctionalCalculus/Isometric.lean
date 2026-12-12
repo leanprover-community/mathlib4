@@ -9,12 +9,12 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instanc
 
 /-! # Isometric continuous functional calculus
 
-This file adds a class for an *isometric* continuous functional calculus. This is separate from the
+This file adds a class for an _isometric_ continuous functional calculus. This is separate from the
 usual `ContinuousFunctionalCalculus` class because we prefer not to require a metric (or a norm) on
 the algebra for reasons discussed in the module documentation for that file.
 
 Of course, with a metric on the algebra and an isometric continuous functional calculus, the
-algebra must *be* a C⋆-algebra already. As such, it may seem like this class is not useful. However,
+algebra must _be_ a C⋆-algebra already. As such, it may seem like this class is not useful. However,
 the main purpose is to allow for the continuous functional calculus to be an isometry for the other
 scalar rings `ℝ` and `ℝ≥0` too.
 -/
@@ -290,7 +290,6 @@ lemma nnNorm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cf
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_cfcₙHom := nnNorm_cfcₙHom
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma IsGreatest.norm_cfcₙ (f : 𝕜 → 𝕜) (a : A)
     (hf : ContinuousOn f (σₙ 𝕜 a) := by cfc_cont_tac) (hf₀ : f 0 = 0 := by cfc_zero_tac)
     (ha : p a := by cfc_tac) : IsGreatest ((fun x ↦ ‖f x‖) '' σₙ 𝕜 a) ‖cfcₙ f a‖ := by

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vertex operators
 
@@ -32,7 +35,7 @@ here allows us to consider composites and scalar-multiply by multivariable Laure
 
 ## References
 
-* [R. Borcherds, *Vertex Algebras, Kac-Moody Algebras, and the Monster*][borcherds1986vertex]
+* {cite "borcherds1986vertex"}[R. Borcherds, _Vertex Algebras, Kac-Moody Algebras, and the Monster_]
 -/
 
 @[expose] public section

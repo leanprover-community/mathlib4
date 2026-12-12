@@ -16,6 +16,9 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Order.ConditionallyCompleteLattice.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on nonnegative real numbers
 
@@ -158,7 +161,7 @@ protected theorem coe_sub_of_lt {a b : ℝ≥0} (h : a < b) :
 
 end Sub
 
-section Csupr
+section ciSup
 
 open Set
 
@@ -221,7 +224,7 @@ theorem le_iInf_mul_iInf {a : ℝ≥0} {g h : ι → ℝ≥0} (H : ∀ i j, a �
   apply eq_of_forall_le_iff
   simp [le_ciInf_iff, ← Nat.ceil_le]
 
-end Csupr
+end ciSup
 
 section rify
 

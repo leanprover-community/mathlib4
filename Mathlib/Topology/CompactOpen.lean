@@ -9,6 +9,9 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Hom.ContinuousEval
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The compact-open topology
 
@@ -31,14 +34,12 @@ topological spaces.
   `C(X, Y × Z) ≃ₜ C(X, Y) × C(X, Z)`, `f ↦ (fst ∘ f, snd ∘ f)`. It exists if `Y` and `Z` are
   R₁ spaces, or if `X` is an R₁ space.
 
-
 ## Tags
 
 compact-open, curry, function space
 -/
 
 @[expose] public section
-
 
 open Set Filter TopologicalSpace Topology
 
@@ -254,7 +255,7 @@ variable [LocallyCompactPair Y Z]
 
 /-- Composition is a continuous map from `C(X, Y) × C(Y, Z)` to `C(X, Z)`,
 provided that `Y` is locally compact.
-This is Prop. 9 of Chap. X, §3, №. 4 of Bourbaki's *Topologie Générale*. -/
+This is Prop. 9 of Chap. X, §3, №. 4 of Bourbaki's _Topologie Générale_. -/
 theorem continuous_comp' : Continuous fun x : C(X, Y) × C(Y, Z) => x.2.comp x.1 := by
   simp_rw [continuous_iff_continuousAt, ContinuousAt, tendsto_nhds_compactOpen]
   intro ⟨f, g⟩ K hK U hU (hKU : MapsTo (g ∘ f) K U)

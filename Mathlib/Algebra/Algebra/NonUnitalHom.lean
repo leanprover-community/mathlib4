@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Algebra.Hom
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -346,7 +347,6 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
 
 Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
 
-
 section Prod
 
 variable (R A B)
@@ -431,6 +431,11 @@ theorem inr_apply (x : B) : inr R A B x = (0, x) :=
   rfl
 
 end Prod
+
+/-- Interpret a non-unital algebra morphism as a non-unital ring morphism. -/
+def toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : A →ₙ+* B := NonUnitalRingHomClass.toNonUnitalRingHom f
+
+@[simp] lemma coe_toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : ⇑f.toNonUnitalRingHom = f := rfl
 
 end NonUnitalAlgHom
 

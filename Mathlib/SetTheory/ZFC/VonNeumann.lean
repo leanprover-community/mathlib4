@@ -8,6 +8,9 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.ZFC.Ordinal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Von Neumann hierarchy
 
@@ -17,7 +20,7 @@ that `⋃ o, V_ o = univ`.
 
 ## Notation
 
-- `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
+* `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
 -/
 
 @[expose] public section
@@ -31,9 +34,9 @@ namespace ZFSet
 /-- The von Neumann hierarchy is defined so that `V_ o` is the union of the powersets of all
 `V_ a` for `a < o`. It satisfies the following properties:
 
-- `vonNeumann_zero`: `V_ 0 = ∅`
-- `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
-- `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
+* `vonNeumann_zero`: `V_ 0 = ∅`
+* `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
+* `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
 -/
 noncomputable def vonNeumann (o : Ordinal.{u}) : ZFSet.{u} :=
   ⋃ a : Set.Iio o, powerset (vonNeumann a)
@@ -119,10 +122,6 @@ theorem vonNeumann_zero : V_ 0 = ∅ :=
 @[simp]
 theorem vonNeumann_add_one (o : Ordinal) : V_ (o + 1) = powerset (V_ o) :=
   ext fun z ↦ by rw [mem_vonNeumann, mem_powerset, subset_vonNeumann, lt_add_one_iff]
-
-@[deprecated vonNeumann_add_one +typeChanged (since := "2026-05-25")]
-theorem vonNeumann_succ (o : Ordinal) : V_ (succ o) = powerset (V_ o) :=
-  vonNeumann_add_one o
 
 theorem vonNeumann_of_isSuccPrelimit (h : IsSuccPrelimit o) :
     V_ o = ⋃ a : Set.Iio o, vonNeumann a :=

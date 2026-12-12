@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convex and concave piecewise functions
 
@@ -29,7 +32,6 @@ This file proves convex and concave theorems for piecewise functions.
 -/
 
 public section
-
 
 variable {𝕜 E β : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
   [AddCommMonoid E] [LinearOrder E] [IsOrderedAddMonoid E] [Module 𝕜 E]
