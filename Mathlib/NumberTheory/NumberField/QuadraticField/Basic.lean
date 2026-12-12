@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Int
 public import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
+public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
 import Mathlib.Algebra.Algebra.Hom.Rat
@@ -38,6 +39,8 @@ zero which is a quadratic extension of `ℚ` in the sense of `Algebra.IsQuadrati
 public section
 
 open NumberField
+
+open scoped QuadraticAlgebra
 
 namespace NumberField.QuadraticField
 
@@ -102,5 +105,47 @@ theorem nonempty_algEquiv_iff_discr_eq :
   obtain ⟨e₂⟩ := nonempty_algEquiv_quadraticAlgebra_int F
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv (L := F)
     (e₁.trans e₂.symm).toRingEquiv).toRatAlgEquiv⟩
+
+section integralGen
+
+open Polynomial
+
+/-- A chosen isomorphism between the quadratic algebra of discriminant `discr K` and `𝓞 K`. -/
+noncomputable def quadraticAlgebraAlgEquiv :
+    QuadraticAlgebra ℤ (discr K / 4) (discr K % 4) ≃ₐ[ℤ] 𝓞 K :=
+  (nonempty_algEquiv_quadraticAlgebra_int K).some.symm
+
+/-- A generator of `𝓞 K` over `ℤ`, see `adjoin_integralGen_eq_top`. -/
+noncomputable def integralGen : 𝓞 K := quadraticAlgebraAlgEquiv K ω
+
+/-- The ring of integers of a quadratic field is monogenic: `𝓞 K = ℤ[integralGen K]`. -/
+theorem adjoin_integralGen_eq_top : Algebra.adjoin ℤ {integralGen K} = ⊤ := by
+  rw [integralGen, ← AlgEquiv.coe_toAlgHom, ← AlgHom.map_adjoin_singleton,
+    QuadraticAlgebra.adjoin_omega_eq_top, Algebra.map_top,
+    (AlgHom.range_eq_top _).mpr (AlgEquiv.surjective _)]
+
+/-- The minimal polynomial of `integralGen K` is `X ^ 2 - (discr K % 4) * X - (discr K / 4)`. -/
+theorem minpoly_integralGen :
+    minpoly ℤ (integralGen K) =
+      X ^ 2 - C (discr K % 4) * X - C (discr K / 4) := by
+  rw [integralGen, minpoly.algEquiv_eq, QuadraticAlgebra.minpoly_omega]
+
+/-- The minimal polynomial of `integralGen K` has degree `2`. -/
+theorem natDegree_minpoly_integralGen : (minpoly ℤ (integralGen K)).natDegree = 2 := by
+  rw [minpoly_integralGen]
+  compute_degree!
+
+/-- The discriminant of the minimal polynomial of `integralGen K` is the discriminant of `K`.
+FIXME -/
+theorem discrim_minpoly_integralGen {R : Type*} [CommRing R] :
+    discrim (1 : R) (-(discr K % 4 : ℤ)) (-(discr K / 4 : ℤ)) = (discr K : R) := by
+  have h := QuadraticAlgebra.discr_ediv_emod (isFundamentalDiscr_discr K).emod_four_eq_zero_or_one
+  rw [discrim]
+  nth_rw 3 [← h]
+  rw [QuadraticAlgebra.discr_def]
+  push_cast
+  ring
+
+end integralGen
 
 end NumberField.QuadraticField
