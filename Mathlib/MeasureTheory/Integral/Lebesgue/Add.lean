@@ -131,25 +131,9 @@ theorem lintegral_tendsto_of_tendsto_of_monotone {f : ℕ → α → ℝ≥0∞}
 
 /-- Weaker version of the **monotone convergence theorem**. -/
 theorem lintegral_iSup_ae {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurable (f n))
-    (h_mono : ∀ n, ∀ᵐ a ∂μ, f n a ≤ f n.succ a) : ∫⁻ a, ⨆ n, f n a ∂μ = ⨆ n, ∫⁻ a, f n a ∂μ := by
-  classical
-  let ⟨s, hs⟩ := exists_measurable_superset_of_null (ae_iff.1 (ae_all_iff.2 h_mono))
-  let g n a := if a ∈ s then 0 else f n a
-  have g_eq_f : ∀ᵐ a ∂μ, ∀ n, g n a = f n a :=
-    (measure_eq_zero_iff_ae_notMem.1 hs.2.2).mono fun a ha n => ite_eq_right ha
-  calc
-    ∫⁻ a, ⨆ n, f n a ∂μ = ∫⁻ a, ⨆ n, g n a ∂μ :=
-      lintegral_congr_ae <| g_eq_f.mono fun a ha => by simp only [ha]
-    _ = ⨆ n, ∫⁻ a, g n a ∂μ :=
-      (lintegral_iSup (fun n => measurable_const.piecewise hs.2.1 (hf n))
-        (monotone_nat_of_le_succ fun n a => ?_))
-    _ = ⨆ n, ∫⁻ a, f n a ∂μ := by simp only [lintegral_congr_ae (g_eq_f.mono fun _a ha => ha _)]
-  simp only [g]
-  split_ifs with h
-  · rfl
-  · have := Set.notMem_subset hs.1 h
-    simp only [not_forall, not_le, mem_ofPred_eq, not_exists, not_lt] at this
-    exact this n
+    (h_mono : ∀ n, ∀ᵐ a ∂μ, f n a ≤ f n.succ a) :
+    ∫⁻ a, ⨆ n, f n a ∂μ = ⨆ n, ∫⁻ a, f n a ∂μ :=
+  lintegral_iSup' (by fun_prop) ((ae_all_iff.2 h_mono).mono fun _ ↦ monotone_nat_of_le_succ)
 
 open Encodable in
 /-- **Monotone convergence theorem** for a supremum over a directed family and indexed by a
@@ -262,16 +246,15 @@ theorem lintegral_eq_iSup_eapprox_lintegral' {f : α → ℝ≥0∞} (hf : AEMea
     ∫⁻ a, f a ∂μ = ⨆ n, (eapprox (hf.mk f) n).lintegral μ := by
   rw [lintegral_congr_ae hf.ae_eq_mk, lintegral_eq_iSup_eapprox_lintegral hf.measurable_mk]
 
-lemma lintegral_eapprox_le_lintegral {f : α → ℝ≥0∞} (hf : Measurable f) (n : ℕ) :
-    (eapprox f n).lintegral μ ≤ ∫⁻ x, f x ∂μ := by
-  rw [lintegral_eq_iSup_eapprox_lintegral hf]
-  exact le_iSup (fun n ↦ (eapprox f n).lintegral μ) n
+lemma lintegral_eapprox_le_lintegral {f : α → ℝ≥0∞} (n : ℕ) :
+    (eapprox f n).lintegral μ ≤ ∫⁻ x, f x ∂μ :=
+  (SimpleFunc.lintegral_eq_lintegral _ _) ▸ lintegral_mono (eapprox_le f n)
 
-lemma measure_support_eapprox_lt_top {f : α → ℝ≥0∞} (hf_meas : Measurable f)
+lemma measure_support_eapprox_lt_top {f : α → ℝ≥0∞}
     (hf : ∫⁻ x, f x ∂μ ≠ ∞) (n : ℕ) :
     μ (Function.support (eapprox f n)) < ∞ :=
   measure_support_lt_top_of_lintegral_ne_top
-    ((lintegral_eapprox_le_lintegral hf_meas n).trans_lt hf.lt_top).ne
+    ((lintegral_eapprox_le_lintegral n).trans_lt hf.lt_top).ne
 
 /-- The sum of the lower Lebesgue integrals of two functions is less than or equal to the integral
 of their sum. The other inequality needs one of these functions to be (a.e.-)measurable. -/
@@ -369,11 +352,7 @@ theorem lintegral_tsum [Countable β] {f : β → α → ℝ≥0∞} (hf : ∀ i
   · simp [lintegral_finsetSum' _ fun i _ => hf i]
   · intro b
     exact Finset.aemeasurable_fun_sum _ fun i _ => hf i
-  · intro s t
-    use s ∪ t
-    constructor
-    · exact fun a => Finset.sum_le_sum_of_subset Finset.subset_union_left
-    · exact fun a => Finset.sum_le_sum_of_subset Finset.subset_union_right
+  · exact directed_of_isDirected_le fun s t hst a ↦ Finset.sum_le_sum_of_subset hst
 
 end Add
 
