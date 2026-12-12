@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
+import Mathlib.Order.Bounds.OrderIso
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
