@@ -132,8 +132,7 @@ theorem Subgraph.IsPerfectMatching.exists_of_isClique_supp
   cases nonempty_fintype V
   obtain ⟨M, hM, hsub⟩ := IsMatching.exists_verts_compl_subset_universalVerts h h'
   obtain ⟨M', hM'⟩ := ((G.isClique_universalVerts.subset hsub).even_iff_exists_isMatching
-    (Set.toFinite _)).mp (by simpa [Set.even_ncard_compl_iff hveven, -Set.toFinset_card,
-      ← Set.ncard_eq_toFinset_card'] using hM.even_card)
+    (Set.toFinite _)).mp (Set.even_ncard_compl_iff hveven M.verts |>.mpr hM.even_ncard)
   refine ⟨M ⊔ M', hM.sup hM'.2 ?_, ?_⟩
   · simp [hM.support_eq_verts, hM'.2.support_eq_verts, hM'.1, disjoint_compl_right]
   · rw [Subgraph.isSpanning_iff, Subgraph.verts_sup, hM'.1]

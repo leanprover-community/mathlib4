@@ -44,7 +44,7 @@ variable {C : Type u} [Category.{v} C]
 
 theorem ofArrows_mem_finite {X : C} {ι : Type*} [Finite ι] (Y : ι → C) (f : (i : ι) → Y i ⟶ X) :
     ofArrows Y f ∈ finite C X := by
-  simpa using Set.finite_range _
+  simp
 
 instance : (finite C).HasIsos where
   mem_coverings_of_isIso := by simp

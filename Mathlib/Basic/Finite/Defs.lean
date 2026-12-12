@@ -192,7 +192,7 @@ namespace Set
 theorem finite_coe_iff {s : Set α} : Finite s ↔ s.Finite := .rfl
 
 /-- Constructor for `Set.Finite` using a `Finite` instance. -/
-theorem toFinite (s : Set α) [Finite s] : s.Finite := ‹_›
+@[simp low] theorem toFinite (s : Set α) [Finite s] : s.Finite := ‹_›
 
 /-- Projection of `Set.Finite` to its `Finite` instance.
 This is intended to be used with dot notation.
