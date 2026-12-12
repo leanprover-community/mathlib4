@@ -109,6 +109,9 @@ theorem of_iso {P Q : C} (i : P ≅ Q) (_ : Projective P) : Projective Q where
     let ⟨f', hf'⟩ := Projective.factors (i.hom ≫ f) e
     ⟨i.inv ≫ f', by simp [hf']⟩
 
+instance : (isProjective C).IsClosedUnderIsomorphisms where
+  of_iso e _ := of_iso e inferInstance
+
 theorem iso_iff {P Q : C} (i : P ≅ Q) : Projective P ↔ Projective Q :=
   ⟨of_iso i, of_iso i.symm⟩
 

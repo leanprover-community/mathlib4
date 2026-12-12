@@ -118,6 +118,12 @@ instance (K : Plus (InjectiveObject C)) (n : ℤ) :
     Injective (K.obj.X n).obj :=
   (K.obj.X n).property
 
+lemma mem_essImage_mapCochainComplexPlus_injectiveObjectι_iff (K : Plus C) :
+    (InjectiveObject.ι C).mapCochainComplexPlus.essImage K ↔
+      ∀ (n : ℤ), Injective (K.obj.X n) := by
+  simp only [Functor.mem_essImage_mapCochainComplexPlus_iff,
+    ObjectProperty.essImage_ι, ObjectProperty.isoClosure_eq_self]
+
 variable [EnoughInjectives C]
 
 open modelCategoryQuillen

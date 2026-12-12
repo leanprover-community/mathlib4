@@ -397,6 +397,12 @@ lemma extendHomologyIso_hom_naturality :
       (K.extendHomologyIso e hj').hom ≫ homologyMap φ j := by
   simp [← cancel_epi ((K.extend e).homologyπ _)]
 
+@[reassoc]
+lemma extendHomologyIso_inv_naturality :
+    homologyMap φ j ≫ (L.extendHomologyIso e hj').inv =
+    (K.extendHomologyIso e hj').inv ≫ homologyMap (extendMap φ e) j' := by
+  simp [← cancel_mono (L.extendHomologyIso e hj').hom]
+
 include hj' in
 lemma quasiIsoAt_extendMap_iff :
     QuasiIsoAt (extendMap φ e) j' ↔ QuasiIsoAt φ j := by

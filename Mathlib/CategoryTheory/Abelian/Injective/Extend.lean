@@ -5,7 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.Embedding.CochainComplex
+public import Mathlib.Algebra.Homology.CochainComplexPlus
+public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 
 set_option doc.verso true
@@ -39,11 +40,10 @@ variable [HasZeroObject C] [Preadditive C] {X : C}
 
 /-- If `R : InjectiveResolution X`, this is the cochain complex indexed by `ℤ`
 obtained by extending by zero the cochain complex `R.cocomplex` indexed by `ℕ`. -/
-noncomputable def cochainComplex : CochainComplex C ℤ :=
+noncomputable abbrev cochainComplex : CochainComplex C ℤ :=
   R.cocomplex.extend ComplexShape.embeddingUpNat
 
-instance : R.cochainComplex.IsStrictlyGE 0 := by
-  dsimp [cochainComplex]
+example : R.cochainComplex.IsStrictlyGE 0 := by
   infer_instance
 
 /-- If `R : InjectiveResolution X`, then `R.cochainComplex.X n` (with `n : ℕ`)
@@ -84,12 +84,30 @@ end
 
 variable [Abelian C] {X : C} (R : InjectiveResolution X)
 
-set_option backward.isDefEq.respectTransparency false in
 instance : QuasiIso R.ι' := by dsimp [ι']; infer_instance
 
 instance : R.cochainComplex.IsLE 0 := by
   simp only [← HomologicalComplex.isSupported_iff_of_quasiIso R.ι']
   infer_instance
+
+instance : R.cochainComplex.IsKInjective := CochainComplex.isKInjective_of_injective _ 0
+
+/-- If `R` is an injective resolution of `X`, this is the cochain complex `R.cochainComplex`,
+considered as an object of the category `CochainComplex.Plus C` of bounded below
+cochain complexes. -/
+noncomputable abbrev cochainComplexPlus : CochainComplex.Plus C :=
+  ⟨R.cochainComplex, ⟨0, inferInstance⟩⟩
+
+/-- If `R` is an injective resolution of `X`, this is the morphism
+`(CochainComplex.Plus.singleFunctor C 0).obj X ⟶ R.cochainComplexPlus`
+in the category of bounded below cochain complexes that is given by `R`:
+it is induced by the morphism `R.ι'` between cochain complexes indexed by `ℤ`
+which is itself obtained by extending the morphism `R.ι` of cochain complexes
+indexed by `ℕ`. -/
+@[simps!]
+noncomputable def ιPlus :
+    (CochainComplex.Plus.singleFunctor C 0).obj X ⟶ R.cochainComplexPlus :=
+  ObjectProperty.homMk R.ι'
 
 namespace Hom
 
@@ -98,7 +116,7 @@ variable {R} {X' : C} {R' : InjectiveResolution X'} {f : X ⟶ X'}
 
 /-- The morphism on cochain complexes indexed by `ℤ` that is induced by
 an (heterogeneous) morphism of injective resolutions. -/
-noncomputable def hom' : R.cochainComplex ⟶ R'.cochainComplex :=
+noncomputable abbrev hom' : R.cochainComplex ⟶ R'.cochainComplex :=
   HomologicalComplex.extendMap φ.hom _
 
 set_option backward.isDefEq.respectTransparency false in
@@ -117,6 +135,11 @@ lemma ι'_comp_hom' :
     simp [hom'_f _ 0 0 rfl, ι'_f_zero, CochainComplex.singleFunctor,
       HomologicalComplex.single, HomologicalComplex.singleObjXSelf,
       HomologicalComplex.singleObjXIsoOfEq])
+
+/-- The morphism of bounded below cochain complexes indexed by `ℤ` that is induced by
+an (heterogeneous) morphism of injective resolutions. -/
+noncomputable abbrev homPlus : R.cochainComplexPlus ⟶ R'.cochainComplexPlus :=
+  ObjectProperty.homMk φ.hom'
 
 end Hom
 

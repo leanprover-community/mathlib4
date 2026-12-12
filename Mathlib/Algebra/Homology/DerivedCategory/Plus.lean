@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import Mathlib.Algebra.Homology.HomotopyCategory.Plus
@@ -132,6 +133,7 @@ instance : Qh.IsLocalization (HomotopyCategory.Plus.quasiIso C) := by
 
 /-- The single functors `C ⥤ DerivedCategory.Plus C` for all `n : ℤ` along with
 their compatibilities with shifts. -/
+@[implicit_reducible]
 noncomputable def singleFunctors : SingleFunctors C (Plus C) ℤ :=
   SingleFunctors.lift (DerivedCategory.singleFunctors C) Plus.ι
       (fun n => t.plus.lift (DerivedCategory.singleFunctor C n)
@@ -148,14 +150,30 @@ noncomputable def singleFunctorιIso (n : ℤ) :
     singleFunctor C n ⋙ Plus.ι ≅ DerivedCategory.singleFunctor C n :=
   Iso.refl _
 
-instance (n : ℤ) : (singleFunctor C n).Additive := by
-  dsimp [singleFunctor, singleFunctors]
-  infer_instance
+instance (n : ℤ) : (singleFunctor C n).Additive :=
+  have : (singleFunctor C n ⋙ Plus.ι).Additive :=
+    Functor.additive_of_iso (singleFunctorιIso C n).symm
+  Functor.additive_of_comp_faithful _ Plus.ι
 
 /-- The homology functor `DerivedCategory.Plus C ⥤ C` in degree `n : ℤ`. -/
+@[implicit_reducible]
 noncomputable def homologyFunctor (n : ℤ) : Plus C ⥤ C :=
   Plus.ι ⋙ DerivedCategory.homologyFunctor C n
 deriving Functor.IsHomological
+
+/-- The homology functors on `DerivedCategory.Plus C` are induced by the homology
+functors on `DerivedCategory C`. -/
+@[simps! -isSimp]
+noncomputable def ιCompHomologyFunctorIso (n : ℤ) :
+    Plus.ι ⋙ DerivedCategory.homologyFunctor C n ≅ homologyFunctor C n :=
+  Iso.refl _
+
+/-- Given `n : ℤ`, this is the isomorphism
+`DerivedCategory.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.homologyFunctor C n ≅ 𝟭 C`. -/
+@[simps! -isSimp hom_app inv_app]
+noncomputable def singleFunctorCompHomologyFunctorIso (n : ℤ) :
+    singleFunctor C n ⋙ homologyFunctor C n ≅ 𝟭 _ :=
+  DerivedCategory.singleFunctorCompHomologyFunctorIso ..
 
 instance : (Qh (C := C)).mapArrow.EssSurj :=
   Localization.essSurj_mapArrow _
@@ -223,7 +241,7 @@ lemma isIso_iff {X Y : Plus C} (f : X ⟶ Y) :
   exact isIso_of_fully_faithful ι _
 
 /-- The localization functor `CochainComplex.Plus C ⥤ DerivedCategory.Plus C`. -/
-@[implicit_reducible]
+@[implicit_reducible, simps! -isSimp map_hom]
 noncomputable def Q : CochainComplex.Plus C ⥤ DerivedCategory.Plus C :=
   ObjectProperty.lift _ (CochainComplex.Plus.ι C ⋙ DerivedCategory.Q)
     (fun ⟨K, n, hn⟩ ↦ ⟨n, by dsimp; infer_instance⟩)
@@ -280,6 +298,22 @@ example : (HomotopyCategory.Plus.quotient C ⋙ Qh).IsLocalization
 
 instance : Q.IsLocalization (CochainComplex.Plus.quasiIso C) :=
   Functor.IsLocalization.of_iso _ (quotientCompQhIso C)
+
+lemma singleFunctor_obj (X : C) (n : ℤ) :
+    (singleFunctor C n).obj X =
+      DerivedCategory.Plus.Q.obj ((CochainComplex.Plus.singleFunctor C n).obj X) := rfl
+
+lemma singleFunctor_map {X Y : C} (f : X ⟶ Y) (n : ℤ) :
+    (singleFunctor C n).map f =
+      DerivedCategory.Plus.Q.map ((CochainComplex.Plus.singleFunctor C n).map f) := rfl
+
+variable (C) in
+/-- The functor `singleFunctor C n : C ⥤ DerivedCategory.Plus C` is induced by
+`CochainComplex.Plus.singleFunctor C n : C ⥤ CochainComplex.Plus C`. -/
+@[simps! hom_app inv_app]
+noncomputable def singleFunctorIso (n : ℤ) :
+    CochainComplex.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.Q ≅ singleFunctor C n :=
+  Iso.refl _
 
 end Plus
 
