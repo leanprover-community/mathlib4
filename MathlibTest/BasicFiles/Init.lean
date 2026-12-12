@@ -50,3 +50,7 @@ lemma test_lemma : True := trivial
 alias test2 := test_lemma
 
 #adaptation_note /-- This ensures that adaptation_note is available. -/
+
+/-- info: 1 < 2 ∧ 2 < 3 : Prop -/
+#guard_msgs in
+#check (1 < 2 < 3 : Prop)

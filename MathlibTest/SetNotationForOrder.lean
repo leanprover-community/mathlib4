@@ -199,3 +199,17 @@ example : 1 ≤ 1 := subset_rfl
 example : ({1} : Set Nat) ≤ {1} := subset_rfl
 
 end UsesSetNotationForOrder
+
+section Chain
+
+variable (a b c : Set Nat)
+
+/-- info: a ⊆ b ∧ b ⊆ c : Prop -/
+#guard_msgs in
+#check a ⊆ b ⊆ c
+
+/-- info: a ⊆ b ∧ b ⊂ c : Prop -/
+#guard_msgs in
+#check a ⊆ b ⊂ c
+
+end Chain

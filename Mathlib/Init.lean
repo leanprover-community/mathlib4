@@ -43,6 +43,8 @@ public meta import Mathlib.Util.VersoRoles
 public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
+-- Chained relation notation, as in `a < b ≤ c`.
+public import Mathlib.Util.ChainRel
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
