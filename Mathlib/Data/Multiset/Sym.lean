@@ -29,9 +29,6 @@ unordered n-tuples from a given multiset. These are multiset versions of `Nat.mu
     m.liftOn (fun xs => xs.sym n) (List.perm.sym n)
   ```
   and then use this to remove the `DecidableEq` assumption from `Finset.sym`.
-
-* `theorem injective_sym2 : Function.Injective (Multiset.sym2 : Multiset α → _)`
-* `theorem strictMono_sym2 : StrictMono (Multiset.sym2 : Multiset α → _)`
 -/
 
 @[expose] public section
@@ -81,6 +78,22 @@ lemma setOfPred_mem_sym2 {m : Multiset α} :
 protected theorem Nodup.sym2 {m : Multiset α} (h : m.Nodup) : m.sym2.Nodup :=
   m.inductionOn (fun _ h => List.Nodup.sym2 h) h
 
+/-- If `x` occurs `n` times in `m`, then `s(x, x)` occurs `Nat.choose (n + 1) 2` times in `m.sym2`.
+Each occurrence of `x` can be paired with itself. -/
+theorem count_mk_self_sym2 [DecidableEq α] (m : Multiset α) (x : α) :
+    count s(x, x) m.sym2 = Nat.choose (count x m + 1) 2 := by
+  induction m using Multiset.induction_on with
+  | empty => rfl
+  | cons a s ih =>
+    rw [sym2_cons, count_cons]
+    obtain rfl | hxa := eq_or_ne x a
+    · simp only [map_cons, cons_add, count_cons_self, count_add, ↓reduceIte, ih]
+      have : count s(x, x) (map (s(x, ·)) s) = count x s :=
+        count_map_eq_count' (Sym2.mkEmbedding x) s (Sym2.mkEmbedding x).injective x
+      rw [this, Nat.choose_succ_succ' (count x s + 1) 1, Nat.choose_one_right]
+      grind
+    · aesop
+
 open scoped List in
 @[simp, mono]
 theorem sym2_mono {m m' : Multiset α} (h : m ≤ m') : m.sym2 ≤ m'.sym2 := by
@@ -89,6 +102,16 @@ theorem sym2_mono {m m' : Multiset α} (h : m ≤ m') : m.sym2 ≤ m'.sym2 := by
   simpa only [quot_mk_to_coe, coe_le, sym2_coe] using h
 
 theorem monotone_sym2 : Monotone (Multiset.sym2 : Multiset α → _) := fun _ _ => sym2_mono
+
+theorem injective_sym2 : Function.Injective (Multiset.sym2 : Multiset α → _) := by
+  classical
+  intro s t h
+  ext x
+  refine (strictMono_nat_of_lt_succ (f := fun n ↦ (n + 1).choose 2) (by grind)).injective ?_
+  rw [← count_mk_self_sym2 s x, ← count_mk_self_sym2 t x, h]
+
+theorem strictMono_sym2 : StrictMono (Multiset.sym2 : Multiset α → _) :=
+  monotone_sym2.strictMono_of_injective injective_sym2
 
 theorem card_sym2 {m : Multiset α} :
     Multiset.card m.sym2 = Nat.choose (Multiset.card m + 1) 2 := by
