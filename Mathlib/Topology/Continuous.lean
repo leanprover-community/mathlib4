@@ -255,7 +255,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
   (hf.tendsto x).lift'_closure hf
 
 /-!
-### Function with dense range
+## Function with dense range
 -/
 
 section DenseRange
