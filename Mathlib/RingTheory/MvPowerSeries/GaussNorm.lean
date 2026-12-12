@@ -42,6 +42,18 @@ the set of all values of `v (coeff t f) * ∏ i : t.support, c i` for all `t : �
 
 * `MvPowerSeries.gaussNorm_neg`: if `v` has the property that `∀ i, v i = v (-i)` then
   `gaussNorm v c (-f) = gaussNorm v c f `.
+
+* `MvPowerSeries.gaussNorm_mul_le`: if `v` is a non-negative non-archimedean function that has the
+  the properties `∀ a b, v (a * b) ≤ v a * v b` and `v 0 = 0`, then for two `f g` that
+  `HasGaussNorm` we have `gaussNorm v c (f * g) ≤ gaussNorm v c f * gaussNorm v c g`.
+
+* `MvPowerSeries.gaussNorm_le_mul`: if `v` is a non-archimedean function that has the properties
+  `∀ a b, v (a * b) = v a * v b` and `∀ a, v a = v (-a)`, then for `f g` such that
+  `HasGaussNorm v c (f * g)` and a technical condition `hdom`, then we have
+  `gaussNorm v c f * gaussNorm v c g ≤ gaussNorm v c (f * g)`.
+
+* `MvPowerSeries.exists_achievesGaussNorm_dominant` gives a sufficient condition for `hdom` to hold;
+  and specifically is what we use in the case of multivariate restricted power series.
 -/
 
 @[expose] public section
@@ -336,9 +348,9 @@ lemma gaussNorm_mul_eq_mul (f g : MvPowerSeries σ R) (hf : HasGaussNorm v c f)
   · exact gaussNorm_le_mul v c f g vMulEq vNA (by grind) hfg hdom
   · exact gaussNorm_mul_le v c f g (StrongLT.le hc) vNonneg (by grind) vNA vZero hf hg
 
--- consumer lemma for `hdom` in `gaussNorm_mul_eq_mul`
+variable {f g} in
 lemma exists_achievesGaussNorm_dominant (vNonneg : ∀ a, v a ≥ 0)
-    (vMul : ∀ a b, v (a * b) ≤ v a * v b) (hc : 0 ≤ c) {f g : MvPowerSeries σ R}
+    (vMul : ∀ a b, v (a * b) ≤ v a * v b) (hc : 0 ≤ c)
     (hbf : HasGaussNorm v c f) (hbg : HasGaussNorm v c g)
     (hf_fin : {a | AchievesGaussNorm v c f a}.Finite)
     (hg_fin : {a | AchievesGaussNorm v c g a}.Finite)
