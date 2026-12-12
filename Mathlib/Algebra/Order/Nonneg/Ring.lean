@@ -65,8 +65,8 @@ instance [Nontrivial α] [AddGroup α] [LinearOrder α] [AddLeftMono α] :
     Nontrivial (Nonneg α) := by
   have ⟨a, ha⟩ := exists_ne (0 : α)
   obtain lt | lt := ha.lt_or_gt
-  · exact ⟨0, ⟨-a, neg_nonneg.mpr lt.le⟩, Nonneg.coe_ne_coe.mp (neg_ne_zero.mpr ha).symm⟩
-  · exact ⟨0, ⟨a, lt.le⟩, Nonneg.coe_ne_coe.mp ha.symm⟩
+  · exact ⟨0, ⟨-a, neg_nonneg.mpr lt.le⟩, Nonneg.val_ne_val.mp (neg_ne_zero.mpr ha).symm⟩
+  · exact ⟨0, ⟨a, lt.le⟩, Nonneg.val_ne_val.mp ha.symm⟩
 
 instance linearOrderedCommMonoidWithZero [CommSemiring α] [LinearOrder α] [IsStrictOrderedRing α] :
     LinearOrderedCommMonoidWithZero (Nonneg α) where

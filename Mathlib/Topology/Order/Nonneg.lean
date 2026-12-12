@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2025 Yaël Dillies. All rights reserved.
+Copyright (c) 2026 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
@@ -14,7 +14,7 @@ public import Mathlib.Topology.Constructions
 This file endows `Nonneg M` with the topology induced from `M`.
 -/
 
-@[expose] public section
+public section
 
 open Topology
 
@@ -22,7 +22,7 @@ variable {M : Type*} [Zero M] [LE M] [TopologicalSpace M]
 
 namespace Nonneg
 
-instance instTopologicalSpace : TopologicalSpace (Nonneg M) := .induced val ‹_›
+instance : TopologicalSpace (Nonneg M) := .induced val ‹_›
 
 @[fun_prop]
 lemma isInducing_val : IsInducing (val : Nonneg M → M) := ⟨rfl⟩

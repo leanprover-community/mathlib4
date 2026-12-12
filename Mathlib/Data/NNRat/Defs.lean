@@ -96,7 +96,7 @@ protected theorem coe_injective : Injective ((↑) : ℚ≥0 → ℚ) :=
 -- See note [specialised high priority simp lemma]
 @[simp high, norm_cast]
 theorem coe_inj : (p : ℚ) = q ↔ p = q :=
-  Nonneg.coe_inj
+  Nonneg.val_inj
 
 theorem ne_iff {x y : ℚ≥0} : (x : ℚ) ≠ (y : ℚ) ↔ x ≠ y :=
   NNRat.coe_inj.not

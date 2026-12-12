@@ -24,42 +24,37 @@ namespace Nonneg
 section Preorder
 variable [Zero M] [Preorder M] {a b : Nonneg M} {x y : M}
 
-instance instPreorder : Preorder (Nonneg M) := fast_instance% Preorder.lift val
+instance : Preorder (Nonneg M) := fast_instance% Preorder.lift val
 
-@[simp, norm_cast, gcongr] lemma coe_le_coe : (a : M) ≤ b ↔ a ≤ b := .rfl
+@[simp, norm_cast, gcongr] lemma val_le_val : (a : M) ≤ b ↔ a ≤ b := .rfl
+@[simp, norm_cast, gcongr] lemma val_lt_val : (a : M) < b ↔ a < b := .rfl
 
-@[simp, norm_cast, gcongr] lemma coe_lt_coe : (a : M) < b ↔ a < b := .rfl
+@[simp, gcongr] lemma mk_le_mk {hx : 0 ≤ x} {hy : 0 ≤ y} : mk x hx ≤ mk y hy ↔ x ≤ y := .rfl
+@[simp, gcongr] lemma mk_lt_mk {hx : 0 ≤ x} {hy : 0 ≤ y} : mk x hx < mk y hy ↔ x < y := .rfl
 
-@[simp, gcongr] lemma mk_le_mk {hx : 0 ≤ x} {hy : 0 ≤ y} :
-    (⟨x, hx⟩ : Nonneg M) ≤ ⟨y, hy⟩ ↔ x ≤ y := .rfl
+instance : Inhabited (Nonneg M) := ⟨⟨0, le_rfl⟩⟩
 
-@[simp, gcongr] lemma mk_lt_mk {hx : 0 ≤ x} {hy : 0 ≤ y} :
-    (⟨x, hx⟩ : Nonneg M) < ⟨y, hy⟩ ↔ x < y := .rfl
-
-instance inhabited : Inhabited (Nonneg M) := ⟨⟨0, le_rfl⟩⟩
-
-instance decidableLE [h : DecidableLE M] : DecidableLE (Nonneg M) := fun a b ↦ h a b
-
-instance decidableLT [h : DecidableLT M] : DecidableLT (Nonneg M) := fun a b ↦ h a b
+instance [DecidableLE M] : DecidableLE (Nonneg M) := fun _ _ ↦ decidable_of_iff _ val_le_val
+instance [DecidableLT M] : DecidableLT (Nonneg M) := fun _ _ ↦ decidable_of_iff _ val_lt_val
 
 end Preorder
 
 section LE
 variable [Zero M] [LE M]
 
-instance canLift : CanLift M (Nonneg M) val (0 ≤ ·) where prf x hx := ⟨⟨x, hx⟩, rfl⟩
+instance : CanLift M (Nonneg M) val (0 ≤ ·) where prf x hx := ⟨⟨x, hx⟩, rfl⟩
 
 end LE
 
 variable [Zero M]
 
-instance instPartialOrder [PartialOrder M] : PartialOrder (Nonneg M) :=
+instance [PartialOrder M] : PartialOrder (Nonneg M) :=
   fast_instance% PartialOrder.lift val val_injective
 
 /-- A type of nonnegative elements of a linear order is a linear order. We explicitly give the
 proofs of decidable equality and decidable order in order to ensure the decidability instances are
 all definitionally equal. -/
-instance instLinearOrder [LinearOrder M] : LinearOrder (Nonneg M) :=
+instance [LinearOrder M] : LinearOrder (Nonneg M) :=
   fast_instance% @LinearOrder.lift (Nonneg M) _ _
     ⟨fun x y ↦ ⟨max x.val y.val, max_rec' _ x.val_nonneg y.val_nonneg⟩⟩
     ⟨fun x y ↦ ⟨min x.val y.val, min_rec' _ x.val_nonneg y.val_nonneg⟩⟩ val val_injective

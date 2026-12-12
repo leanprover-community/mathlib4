@@ -55,6 +55,11 @@ def unitsEquivPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
   right_inv r := by ext; rfl
   map_mul' _ _ := rfl
 
+@[deprecated (since := "2026-12-12")]
+alias val_unitsEquivPos_symm_apply_coe := val_unitsEquivPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias val_inv_unitsEquivPos_symm_apply_coe := val_inv_unitsEquivPos_symm_apply_val
+
 section LinearOrderedDivisionSemiring
 
 variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}

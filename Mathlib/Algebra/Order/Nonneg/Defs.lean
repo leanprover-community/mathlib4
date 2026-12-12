@@ -5,6 +5,7 @@ Authors: Floris van Doorn
 -/
 module
 
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Logic.Function.Defs
 public import Mathlib.Tactic.Ext
 
@@ -44,7 +45,12 @@ structure Nonneg (α : Type*) [Zero α] [LE α] where
 
 namespace Nonneg
 
-@[deprecated (since := "2026-11-21")] protected alias property := val_nonneg
+@[deprecated (since := "2026-12-12")] protected alias property := val_nonneg
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prevents `mk x hx` being printed as `{ val := x, val_nonneg := hx }`
+by `delabStructureInstance`. -/
+@[app_delab mk] meta def delabMk : Delab := delabApp
 
 attribute [coe] val
 
@@ -52,16 +58,16 @@ variable [Zero α] [LE α] {a b : Nonneg α} {x : α}
 
 instance : CoeOut (Nonneg α) α := ⟨val⟩
 
-@[simp, norm_cast] lemma coe_mk (hx : 0 ≤ x) : ((⟨x, hx⟩ : Nonneg α) : α) = x := rfl
+@[simp, norm_cast] lemma val_mk (hx : 0 ≤ x) : ((⟨x, hx⟩ : Nonneg α) : α) = x := rfl
 
 @[simp] lemma mk_val (a : Nonneg α) : (⟨a.val, a.val_nonneg⟩ : Nonneg α) = a := rfl
 
 lemma val_injective : Function.Injective (val : Nonneg α → α) := fun _ _ ↦ Nonneg.ext
 
-@[simp, norm_cast] lemma coe_inj : (a : α) = b ↔ a = b :=
+@[simp, norm_cast] lemma val_inj : (a : α) = b ↔ a = b :=
   ⟨fun h ↦ val_injective h, congrArg val⟩
 
-@[norm_cast] lemma coe_ne_coe : (a : α) ≠ b ↔ a ≠ b := not_congr coe_inj
+@[norm_cast] lemma val_ne_val : (a : α) ≠ b ↔ a ≠ b := not_congr val_inj
 
 protected lemma «forall» {p : Nonneg α → Prop} : (∀ a, p a) ↔ ∀ x hx, p ⟨x, hx⟩ :=
   ⟨fun h _ _ ↦ h _, fun h ⟨_, hx⟩ ↦ h _ hx⟩

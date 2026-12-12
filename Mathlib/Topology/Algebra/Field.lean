@@ -104,6 +104,12 @@ def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     rw [continuous_iff_continuousAt]
     exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
 
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_unitsHomeomorphPos_symm_apply_coe := Nonneg.val_unitsHomeomorphPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_inv_unitsHomeomorphPos_symm_apply_coe :=
+  Nonneg.val_inv_unitsHomeomorphPos_symm_apply_val
+
 end Units
 
 section affineHomeomorph
