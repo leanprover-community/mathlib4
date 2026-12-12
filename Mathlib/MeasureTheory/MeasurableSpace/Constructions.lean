@@ -206,9 +206,9 @@ instance Subtype.instMeasurableSpace {α} {p : α → Prop} [m : MeasurableSpace
     MeasurableSpace (Subtype p) :=
   m.comap ((↑) : _ → α)
 
-instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [m : MeasurableSpace M] :
+instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
     MeasurableSpace (Nonneg M) :=
-  m.comap Nonneg.val
+  .comap Nonneg.val ‹_›
 
 @[fun_prop]
 lemma Nonneg.measurable_val {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :

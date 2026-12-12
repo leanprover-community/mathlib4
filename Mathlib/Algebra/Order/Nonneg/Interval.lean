@@ -59,7 +59,7 @@ section Lattice
 variable [Lattice M] (a b : Nonneg M)
 
 @[simp] lemma image_val_uIcc : val '' uIcc a b = uIcc a.val b.val := by
-  rw [uIcc, image_val_Icc, coe_inf, coe_sup, uIcc]
+  rw [uIcc, image_val_Icc, val_inf, val_sup, uIcc]
 
 end Lattice
 
@@ -67,10 +67,10 @@ section LinearOrder
 variable [LinearOrder M] (a b : Nonneg M)
 
 @[simp] lemma image_val_uIoc : val '' uIoc a b = uIoc a.val b.val := by
-  rw [uIoc, image_val_Ioc, coe_inf, coe_sup, uIoc]
+  rw [uIoc, image_val_Ioc, val_inf, val_sup, uIoc]
 
 @[simp] lemma image_val_uIoo : val '' uIoo a b = uIoo a.val b.val := by
-  rw [uIoo, image_val_Ioo, coe_inf, coe_sup, uIoo]
+  rw [uIoo, image_val_Ioo, val_inf, val_sup, uIoo]
 
 end LinearOrder
 

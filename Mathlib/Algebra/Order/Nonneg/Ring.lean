@@ -51,7 +51,7 @@ instance isStrictOrderedRing [Semiring α] [PartialOrder α] [IsStrictOrderedRin
 instance existsAddOfLE [Semiring α] [PartialOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α] :
     ExistsAddOfLE (Nonneg α) :=
   ⟨fun {a b} h ↦ by
-    rw [← Nonneg.coe_le_coe] at h
+    rw [← Nonneg.val_le_val] at h
     obtain ⟨c, hc⟩ := exists_add_of_le h
     refine ⟨⟨c, ?_⟩, by simp [Nonneg.ext_iff, hc]⟩
     rw [← add_zero a.val, hc] at h

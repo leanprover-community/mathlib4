@@ -37,6 +37,9 @@ lemma image_val [LE M] {s : Set (Nonneg M)} : val '' s = {x : M | ∃ h : 0 ≤ 
 section Preorder
 variable [Preorder M]
 
+lemma monotone_val : Monotone (val : Nonneg M → M) := fun _ _ ↦ id
+lemma strictMono_val : StrictMono (val : Nonneg M → M) := fun _ _ ↦ id
+
 /-- The coercion `Nonneg M → M` as an order embedding. -/
 @[simps] def valOrderEmbedding : Nonneg M ↪o M where
   toFun := val

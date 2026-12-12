@@ -138,8 +138,8 @@ example {p q : ℝ≥0} (h1p : 0 < p) (h2p : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
 theorem val_eq_coe (n : ℝ≥0) : n.val = n :=
   rfl
 
-instance canLift : CanLift ℝ ℝ≥0 toReal fun r => 0 ≤ r :=
-  Nonneg.canLift
+instance canLift : CanLift ℝ ℝ≥0 toReal fun r => 0 ≤ r where
+  prf x hx := ⟨⟨x, hx⟩, rfl⟩
 
 @[ext] protected theorem eq {n m : ℝ≥0} : (n : ℝ) = (m : ℝ) → n = m :=
   Nonneg.ext
@@ -479,7 +479,7 @@ theorem orderIsoIccZeroCoe_apply_coe_coe (a : ℝ≥0) (x : Set.Icc (0 : ℝ) a)
 
 theorem coe_image {s : Set ℝ≥0} :
     (↑) '' s = { x : ℝ | ∃ h : 0 ≤ x, .mk x h ∈ s } :=
-  Nonneg.coe_image
+  Nonneg.image_val
 
 theorem bddAbove_coe {s : Set ℝ≥0} : BddAbove (((↑) : ℝ≥0 → ℝ) '' s) ↔ BddAbove s :=
   Iff.intro
@@ -492,14 +492,14 @@ theorem bddBelow_coe (s : Set ℝ≥0) : BddBelow (((↑) : ℝ≥0 → ℝ) '' 
   ⟨0, fun _ ⟨q, _, eq⟩ => eq ▸ q.val_nonneg⟩
 
 noncomputable instance : ConditionallyCompleteLinearOrderBot ℝ≥0 :=
-  fast_instance% Nonneg.conditionallyCompleteLinearOrderBot
+  fast_instance% Nonneg.instConditionallyCompleteLinearOrderBot
 
 @[norm_cast]
 theorem coe_sSup (s : Set ℝ≥0) : (↑(sSup s) : ℝ) = sSup (((↑) : ℝ≥0 → ℝ) '' s) := by
   rcases Set.eq_empty_or_nonempty s with rfl | hs
   · simp
   by_cases H : BddAbove s
-  · exact Nonneg.coe_sSup hs H
+  · exact Nonneg.val_sSup hs H
   · simp only [csSup_of_not_bddAbove H, sSup_empty, bot_eq_zero', NNReal.coe_zero]
     apply (Real.sSup_of_not_bddAbove ?_).symm
     contrapose H
@@ -514,7 +514,7 @@ theorem coe_sInf (s : Set ℝ≥0) : (↑(sInf s) : ℝ) = sInf (((↑) : ℝ≥
   rcases Set.eq_empty_or_nonempty s with rfl | hs
   · simp only [Set.image_empty, Real.sInf_empty, coe_eq_zero]
     exact Nonneg.sInf_empty Real.sInf_empty.le
-  · exact Nonneg.coe_sInf hs
+  · exact Nonneg.val_sInf hs
 
 @[simp]
 theorem sInf_empty : sInf (∅ : Set ℝ≥0) = 0 := by

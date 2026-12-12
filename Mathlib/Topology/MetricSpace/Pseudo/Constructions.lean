@@ -94,8 +94,7 @@ end Subtype
 namespace Nonneg
 variable {M : Type*} [Zero M] [LE M] [PseudoMetricSpace M]
 
-instance instPseudoMetricSpace : PseudoMetricSpace (Nonneg M) :=
-  isInducing_val.comapPseudoMetricSpace
+instance : PseudoMetricSpace (Nonneg M) := isInducing_val.comapPseudoMetricSpace
 
 lemma dist_def (x y : Nonneg M) : dist x y = dist (x : M) y := rfl
 lemma nnDist_def (x y : Nonneg M) : nnDist x y = nnDist (x : M) y := rfl
