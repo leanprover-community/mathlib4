@@ -161,13 +161,13 @@ instance braidedCategory : BraidedCategory (Quotient r) where
   hexagon_forward _ _ _ := (functor r).congr_map (BraidedCategory.hexagon_forward _ _ _)
   hexagon_reverse _ _ _ := (functor r).congr_map (BraidedCategory.hexagon_reverse _ _ _)
 
-@[simp]
+@[simp high]
 lemma functor_map_braiding_hom (X Y : C) :
-    (β_ ((functor r).obj X) ((functor r).obj Y)).hom = (functor r).map (β_ X Y).hom := rfl
+    (functor r).map (β_ X Y).hom = (β_ ((functor r).obj X) ((functor r).obj Y)).hom := rfl
 
 @[simp]
 lemma functor_map_braiding_inv (X Y : C) :
-    (β_ ((functor r).obj X) ((functor r).obj Y)).inv = (functor r).map (β_ X Y).inv := rfl
+    (functor r).map (β_ X Y).inv = (β_ ((functor r).obj X) ((functor r).obj Y)).inv := rfl
 
 instance functorBraided : (functor r).Braided := ⟨by simp [Functor.LaxMonoidal.μ]⟩
 
