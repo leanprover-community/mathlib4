@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Accessibly embedded full subcategories
 
@@ -24,7 +27,8 @@ that the subcategory `P.FullSubcategory` is accessibly embedded in `C`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section

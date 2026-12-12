@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.Subalgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie-Rinehart ideals
 
@@ -26,15 +29,16 @@ This can be defined independently of `R` and of most Lie-Rinehart algebra axioms
 
 The strict notion corresponds to ideals which realize kernels of Lie-Rinehart homomorphisms over
 the identity algebra map of `A`. Strict ideals are simply called ideals in
-[castiglioni_garcia-martinez_ladra_2018]. We use the word strict, because more flexible notions of
-ideals exist, see [albuquerque_barreiro_calderon_sanchez_2021].
+{cite "castiglioni_garcia-martinez_ladra_2018"}[Castiglioni–García-Martínez–Ladra 2018]. We use
+the word strict, because more flexible notions of ideals exist, see
+{cite "albuquerque_barreiro_calderon_sanchez_2021"}[Albuquerque et al. 2021].
 
 ## References
 
-* [J. L. Castiglioni, X. García-Martínez, M. Ladra,
-  _Universal central extensions of Lie-Rinehart algebras_][castiglioni_garcia-martinez_ladra_2018]
-* [H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
-  _Split Lie-Rinehart algebras_][albuquerque_barreiro_calderon_sanchez_2021]
+* {cite "castiglioni_garcia-martinez_ladra_2018"}[J. L. Castiglioni, X. García-Martínez, M. Ladra,
+  _Universal central extensions of Lie-Rinehart algebras_]
+* {cite "albuquerque_barreiro_calderon_sanchez_2021"}[H. Albuquerque, E. Barreiro, A. J. Calderón,
+  J. M. Sánchez, _Split Lie-Rinehart algebras_]
 -/
 
 public section

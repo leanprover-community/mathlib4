@@ -9,6 +9,9 @@ public import Mathlib.Computability.Primrec.List
 public import Mathlib.Data.Nat.PSub
 public import Mathlib.Data.PFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The partial recursive functions
 
@@ -26,7 +29,8 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## References
 
-* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 public section

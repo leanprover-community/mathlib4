@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Linear topologies on modules and rings
 
 Let `M` be a (left) module over a ring `R`. Following
@@ -21,7 +24,8 @@ if and only if there exists a basis of neighborhoods of 0 consisting of `(R, R')
 In particular, we say that a topology on the ring `R` is _linear_ if it is linear if
 it is linear when `R` is viewed as an `(R, Rᵐᵒᵖ)`-bimodule. By the previous results,
 this means that there exists a basis of neighborhoods of 0 consisting of two-sided ideals,
-hence our definition agrees with [N. Bourbaki, _Algebra II_, chapter 4, §2, n° 3][bourbaki1981].
+hence our definition agrees with {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_], chapter 4, §2,
+n° 3.
 
 ## Main definitions and statements
 
@@ -170,8 +174,8 @@ open Set Pointwise in
 is linear with respect to each of these rings. Then, it has a basis of neighborhoods of zero
 made of sub-`(R, R')`-bimodules.
 
-The proof is inspired by lemma 9 in [I. Kaplansky, _Topological Rings_][kaplansky_topological_1947].
-TODO: Formalize the lemma in its full strength.
+The proof is inspired by lemma 9 in {cite "kaplansky_topological_1947"}[I. Kaplansky, _Topological
+Rings_]. TODO: Formalize the lemma in its full strength.
 
 Note: due to the lack of a satisfying theory of sub-bimodules, we use `AddSubgroup`s with
 extra conditions. -/

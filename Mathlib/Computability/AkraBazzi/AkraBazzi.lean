@@ -9,6 +9,9 @@ public import Mathlib.Computability.AkraBazzi.SumTransform
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Divide-and-conquer recurrences and the Akra-Bazzi theorem
 
@@ -53,9 +56,10 @@ prove the version with a sum here, as it is simpler and more relevant for algori
 
 ## References
 
-* [M. Akra, L. Bazzi, *On the solution of linear recurrence equations*][akrabazzi1998]
-* [T. Leighton, *Notes on better master theorems for divide-and-conquer recurrences*][leighton1996]
-* [M. Eberl, *Asymptotic reasoning in a proof assistant*][eberl2021]
+* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
+* {cite "leighton1996"}[T. Leighton, _Notes on better master theorems for divide-and-conquer
+  recurrences_]
+* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
 -/
 
 public section

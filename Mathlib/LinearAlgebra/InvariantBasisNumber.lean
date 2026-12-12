@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Noetherian.Orzech
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Invariant basis number property
 
@@ -61,8 +64,8 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 
 ## Counterexamples to converse results
 
-The following examples can be found in the book of Lam [lam_1999]
-(see also <https://math.stackexchange.com/questions/4711904>):
+The following examples can be found in {cite "lam_1999"}[Lam 1999]
+(see also {url}`https://math.stackexchange.com/questions/4711904`):
 
 * Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
@@ -84,13 +87,13 @@ variants) should be formalized.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Invariant_basis_number
+* {url}`https://en.wikipedia.org/wiki/Invariant_basis_number`
 * https://mathoverflow.net/a/2574/
-* [Lam, T. Y. _Lectures on Modules and Rings_][lam_1999]
-* [Orzech, Morris. _Onto endomorphisms are isomorphisms_][orzech1971]
-* [Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_][djokovic1973]
-* [Ribenboim, Paulo.
-  _Épimorphismes de modules qui sont nécessairement des isomorphismes_][ribenboim1971]
+* {cite "lam_1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "ribenboim1971"}[P. Ribenboim,
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_]
 
 ## Tags
 

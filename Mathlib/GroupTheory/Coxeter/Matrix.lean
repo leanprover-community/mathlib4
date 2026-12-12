@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coxeter matrices
 
@@ -25,9 +28,9 @@ that in this file.
 
 ## Implementation notes
 
-In some texts on Coxeter groups, each entry $M_{i,i'}$ of a Coxeter matrix can be either a
-positive integer or $\infty$. In our treatment of Coxeter matrices, we use the value $0$ instead of
-$\infty$. This will turn out to have some fortunate consequences when defining the Coxeter group of
+In some texts on Coxeter groups, each entry $`M_{i,i'}` of a Coxeter matrix can be either a
+positive integer or $`\infty`. In our treatment of Coxeter matrices, we use the value $0$ instead of
+$`\infty`. This will turn out to have some fortunate consequences when defining the Coxeter group of
 a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
 ## Main definitions
@@ -54,7 +57,7 @@ a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
 ## References
 
-* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] chapter IV
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] chapter IV
   pages 4--5, 13--15
 * [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps between tensor products of R-algebras
 
@@ -24,7 +27,7 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## References
 
-* [C. Kassel, _Quantum Groups_ (§II.4)][Kassel1995]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
 -/
 
 @[expose] public section
@@ -871,8 +874,8 @@ variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 open Module
 open scoped TensorProduct
 
-/-- The natural linear map $A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)$,
-where $M_A$ and $N_A$ are the respective modules over $A$ obtained by extension of scalars.
+/-- The natural linear map $`A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)`,
+where $`M_A` and $`N_A` are the respective modules over $A$ obtained by extension of scalars.
 
 See `LinearMap.tensorProductEnd` for this map specialized to endomorphisms,
 and bundled as `A`-algebra homomorphism. -/
@@ -883,7 +886,7 @@ def tensorProduct : A ⊗[R] (M →ₗ[R] N) →ₗ[A] (A ⊗[R] M) →ₗ[A] (A
     map_add' := by simp only [add_smul, forall_true_iff]
     map_smul' := by simp only [smul_assoc, RingHom.id_apply, forall_true_iff] }
 
-/-- The natural `A`-algebra homomorphism $A ⊗ (\text{End}_R M) → \text{End}_A (A ⊗ M)$,
+/-- The natural `A`-algebra homomorphism $`A ⊗ (\text{End}_R M) → \text{End}_A (A ⊗ M)`,
 where `M` is an `R`-module, and `A` an `R`-algebra. -/
 @[simps!]
 def tensorProductEnd : A ⊗[R] (End R M) →ₐ[A] End A (A ⊗[R] M) :=

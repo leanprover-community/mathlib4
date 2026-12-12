@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Content
 
 import Mathlib.Topology.Algebra.Group.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Haar measure
 
@@ -18,7 +21,7 @@ group.
 
 We follow the write-up by Jonathan Gleason, _Existence and Uniqueness of Haar Measure_.
 This is essentially the same argument as in
-https://en.wikipedia.org/wiki/Haar_measure#A_construction_using_compact_subsets.
+{url}`https://en.wikipedia.org/wiki/Haar_measure#A_construction_using_compact_subsets`.
 
 We construct the Haar measure first on compact sets. For this we define `(K : U)` as the (smallest)
 number of left-translates of `U` that are needed to cover `K` (`index` in the formalization).
@@ -32,8 +35,8 @@ This function `h` forms a content, which we can extend to an outer measure and t
 We normalize the Haar measure so that the measure of `K₀` is `1`.
 
 Note that `μ` need not coincide with `h` on compact sets, according to
-[halmos1950measure, ch. X, §53 p.233]. However, we know that `h(K)` lies between `μ(Kᵒ)` and `μ(K)`,
-where `ᵒ` denotes the interior.
+{cite "halmos1950measure"}[Halmos 1950], ch. X, §53 p.233. However, we know that `h(K)`
+lies between `μ(Kᵒ)` and `μ(K)`, where `ᵒ` denotes the interior.
 
 We also give a form of uniqueness of Haar measure, for σ-finite measures on second-countable
 locally compact groups. For more involved statements not assuming second-countability, see
@@ -56,12 +59,12 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 ## References
 
-* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
-* [J. Gleason, *Existence and uniqueness of Haar measure*][gleason2010]
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
+* {cite "gleason2010"}[J. Gleason, _Existence and uniqueness of Haar measure_]
   * Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
     sets, see Halmos (1950) p. 233, bottom of the page. This makes some other steps (like step 11)
     invalid.
-* https://en.wikipedia.org/wiki/Haar_measure
+* {url}`https://en.wikipedia.org/wiki/Haar_measure`
 -/
 
 @[expose] public section

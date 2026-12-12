@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Grothendieck and CoGrothendieck constructions
 
@@ -59,8 +62,10 @@ This is consistent with the convention for the Grothendieck construction on 1-fu
 
 ## References
 
-[vistoli2004] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
-Angelo Vistoli
+{cite "vistoli2004"}[Vistoli 2004]
+
+* {cite "vistoli2004"}[A. Vistoli,
+  _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/
 
 @[expose] public section

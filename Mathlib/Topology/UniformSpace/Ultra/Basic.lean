@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ultrametric (nonarchimedean) uniform spaces
 
@@ -41,8 +44,9 @@ but rather extend the relation properties as needed.
 
 ## References
 
-* [D. Windisch, _Equivalent characterizations of non-Archimedean uniform spaces_][windisch2021]
-* [A. C. M. van Rooij, _Non-Archimedean uniformities_][rooij1970]
+* {cite "windisch2021"}[D. Windisch, _Equivalent characterizations of non-Archimedean uniform
+  spaces_]
+* {cite "rooij1970"}[A. C. M. van Rooij, _Non-Archimedean uniformities_]
 -/
 
 public section

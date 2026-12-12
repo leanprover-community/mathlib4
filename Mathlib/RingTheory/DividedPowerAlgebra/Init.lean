@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 
 import Mathlib.RingTheory.Congruence.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The universal divided power algebra
 
@@ -43,14 +46,14 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 ## References
 
-* [P. Berthelot (1974), *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
-* [P. Berthelot and A. Ogus (1978), _Notes on crystalline
-  cohomology_][BerthelotOgus-1978]
+* {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+  caractéristique $p$ > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_]
 
-* [N. Roby (1963), _Lois polynomes et lois formelles en théorie des
-  modules_][Roby-1963]
-* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
+* {cite "Roby-1963"}[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby (1965), _Les algèbres à puissances dividées_]
 
 ## TODO
 

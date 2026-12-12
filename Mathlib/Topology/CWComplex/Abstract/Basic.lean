@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Category.TopCat.Sphere
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # CW-complexes
 
@@ -17,11 +20,11 @@ This file defines (relative) CW-complexes using a categorical approach.
 ## Main definitions
 
 * `RelativeCWComplex`: A relative CW-complex is the colimit of an expanding sequence of subspaces
-  `sk i` (called the $(i-1)$-skeleton) for `i ≥ 0`, where `sk 0` (i.e., the $(-1)$-skeleton) is an
+  `sk i` (called the $`(i-1)`-skeleton) for `i ≥ 0`, where `sk 0` (i.e., the $`(-1)`-skeleton) is an
   arbitrary topological space, and each `sk (n + 1)` (i.e., the $n$-skeleton) is obtained from
-  `sk n` (i.e., the $(n-1)$-skeleton) by attaching `n`-disks.
+  `sk n` (i.e., the $`(n-1)`-skeleton) by attaching `n`-disks.
 
-* `CWComplex`: A CW-complex is a relative CW-complex whose `sk 0` (i.e., $(-1)$-skeleton) is empty.
+* `CWComplex`: A CW-complex is a relative CW-complex whose `sk 0` (i.e., $`(-1)`-skeleton) is empty.
 
 ## Implementation notes
 
@@ -36,7 +39,7 @@ The two approaches are equivalent but serve different purposes:
 
 ## References
 
-* [R. Fritsch and R. Piccinini, _Cellular Structures in Topology_][fritsch-piccinini1990]
+* {cite "fritsch-piccinini1990"}[R. Fritsch and R. Piccinini, _Cellular Structures in Topology_]
 
 ## TODO
 

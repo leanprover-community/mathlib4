@@ -11,6 +11,9 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inner product spaces
 
@@ -60,12 +63,13 @@ inner product space, Hilbert space, norm
 
 ## References
 
-* [F. Clément, V. Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in
-  Coq*][clementmartin2016]
-* [S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, *A Coq formal proof of the
-  Lax–Milgram theorem*][boldoetal2017]
+* {cite "clementmartin2016"}[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be
+  formalized in Coq_]
+* {cite "boldoetal2017"}[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal
+  proof of the Lax–Milgram theorem_]
 
-The Coq code is available at the following address: <http://www.lri.fr/~sboldo/elfic/index.html>
+The Coq code is available at the following address:
+{url}`http://www.lri.fr/~sboldo/elfic/index.html`
 -/
 
 @[expose] public section

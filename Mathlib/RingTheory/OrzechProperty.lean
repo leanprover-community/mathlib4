@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Cardinality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orzech property of rings
 
@@ -15,10 +18,11 @@ In this file we define the following property of rings:
 * `OrzechProperty R` is a type class stating that `R` satisfies the following property:
   for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
-  It was introduced in papers by Orzech [orzech1971], Djoković [djokovic1973] and
-  Ribenboim [ribenboim1971], under the names `Π`-ring or `Π₁`-ring.
-  It implies the strong rank condition (that is, the existence of an injective linear map
-  `(Fin n → R) →ₗ[R] (Fin m → R)` implies `n ≤ m`)
+  It was introduced in papers by Orzech
+  ({cite "orzech1971"}[Orzech 1971]), Djoković
+  ({cite "djokovic1973"}[Djoković 1973]) and Ribenboim ({cite "ribenboim1971"}[Ribenboim 1971]),
+  under the names `Π`-ring or `Π₁`-ring. It implies the strong rank condition (that is, the
+  existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `n ≤ m`)
   if the ring is nontrivial (see `Mathlib/LinearAlgebra/InvariantBasisNumber.lean`).
 
 It's proved in the above papers that
@@ -31,10 +35,10 @@ It's proved in the above papers that
 
 ## References
 
-* [Orzech, Morris. _Onto endomorphisms are isomorphisms_][orzech1971]
-* [Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_][djokovic1973]
-* [Ribenboim, Paulo.
-  _Épimorphismes de modules qui sont nécessairement des isomorphismes_][ribenboim1971]
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "ribenboim1971"}[P. Ribenboim,
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_]
 
 ## Tags
 

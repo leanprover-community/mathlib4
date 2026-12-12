@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
 public import Mathlib.CategoryTheory.Presentable.Comma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Accessible functors satisfy the solution set condition
 
@@ -17,7 +20,8 @@ the book by Adámek and Rosický).
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -29,7 +33,7 @@ namespace CategoryTheory
 variable {C D : Type*} [Category* C] [Category* D]
 
 /-- An accessible functor between accessible categories satisfies the solution set condition.
-This is corollary 2.45 in [Adamek_Rosicky_1994]. -/
+This is corollary 2.45 in {cite "Adamek_Rosicky_1994"}[Adámek–Rosický 1994]. -/
 lemma SolutionSetCondition.of_isCardinalAccessible
     [IsAccessibleCategory.{w} C] [IsAccessibleCategory.{w} D]
     (F : C ⥤ D) [Functor.IsAccessible.{w} F] :
