@@ -37,7 +37,7 @@ space with dual `X^*`. A closed subspace `M` of `X` is said to be an M-ideal if 
 annihilator `M^∘` is an L-summand of `X^*`.
 
 M-ideal, M-summands and L-summands were introduced by Alfsen and Effros in
-{cite "alfseneffros1972"}[_Structure in real Banach spaces_] to study the structure of general
+{cite "alfseneffros1972"}[Alfsen–Effros 1972] to study the structure of general
 Banach spaces. When `A` is a JB\*-triple, the M-ideals of `A` are exactly the norm-closed ideals of
 `A`. When `A` is a JBW\*-triple with predual `X`, the M-summands of `A` are exactly the
 weak\*-closed ideals, and their pre-duals can be identified with the L-summands of `X`. In the
@@ -56,9 +56,10 @@ special case.
 
 ## References
 
-* {cite "behrends1979"}[Behrends, M-structure and the Banach-Stone Theorem]
-* {cite "harmandwernerwerner1993"}[Harmand, Werner, Werner, M-ideals in Banach spaces and Banach
-  algebras]
+* {cite "behrends1979"}[E. Behrends, _M-structure and the Banach-Stone Theorem_]
+* {cite "harmandwernerwerner1993"}[P. Harmand, D. Werner, W. Werner,
+  _M-ideals in Banach spaces and Banach algebras_]
+* {cite "alfseneffros1972"}[E. M. Alfsen, E. G. Effros, _Structure in real Banach spaces. I and II_]
 
 ## Tags
 

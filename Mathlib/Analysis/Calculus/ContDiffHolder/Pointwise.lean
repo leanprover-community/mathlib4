@@ -26,7 +26,7 @@ though the term "local" may also mean a stronger condition
 saying that a function is Hölder continuous on a neighborhood of `a`.
 
 The immediate reason for adding this definition to the library
-is its use in {cite "Moreira2001"}[_Hausdorff measures and the Morse-Sard theorem_], where Moreira
+is its use in {cite "Moreira2001"}[Moreira 2001], where Moreira
 proves a version of the Morse-Sard theorem for functions that satisfy this condition on their
 critical set.
 
@@ -38,6 +38,10 @@ and prove basic properties of this predicate.
 
 In Moreira's paper, `k` is assumed to be a strictly positive number.
 We define the predicate for any `k : ℕ`, then assume `k ≠ 0` whenever it is necessary.
+
+## References
+
+* {cite "Moreira2001"}[C. G. T. de A. Moreira, _Hausdorff measures and the Morse-Sard theorem_]
 -/
 
 public section

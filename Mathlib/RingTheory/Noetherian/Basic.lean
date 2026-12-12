@@ -49,6 +49,7 @@ is proved in `RingTheory.Polynomial`.
 
 * {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "lam_1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 
 ## Tags
 
@@ -272,7 +273,7 @@ theorem LinearIndependent.finite_of_isNoetherian [Nontrivial R] {ι} {v : ι →
 variable [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P] [Nontrivial P]
 
 /-- If `P × N` embeds into `N` for some nontrivial module `P`, then `N` cannot be a Noetherian
-module. Lemma 1.36 of Chapter 1 in {cite "lam_1999"}[Lam, _Lectures on Modules and Rings_]. -/
+module. Lemma 1.36 of Chapter 1 in {cite "lam_1999"}[Lam 1999]. -/
 theorem IsNoetherian.subsingleton_of_injective {P : Type*} [AddCommMonoid P] [Module R P]
     {f : P × M →ₗ[R] M} (inj : Injective f) : Subsingleton P :=
   subsingleton_of_forall_eq 0 fun p ↦ by_contra fun _ ↦

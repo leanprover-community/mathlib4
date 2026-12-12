@@ -35,8 +35,8 @@ We verify that when `V = Type v`, all these notions reduce to the usual ones.
 
 ## References
 
-* {cite "morrison-penney-enriched"}[Kim Morrison, David Penneys, _Monoidal Categories Enriched in
-  Braided Monoidal Categories_]
+* {cite "morrison-penney-enriched"}[K. Morrison, D. Penneys,
+  _Monoidal Categories Enriched in Braided Monoidal Categories_]
 -/
 
 @[expose] public section

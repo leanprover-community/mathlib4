@@ -43,7 +43,7 @@ In mathematical literature, the number of singular values varies, with popular c
 * `rank(T)` singular values, all of which are positive.
 * `min(n,m)` singular values, some of which might be zero.
 * `n` singular values, some of which might be zero. This is the approach taken in
-  {cite "axler2024"}[Axler, _Linear Algebra Done Right_].
+  {cite "axler2024"}[Axler 2024].
 * Countably infinitely many singular values, with all but finitely many of them being zero.
 
 We take the last approach for the following reasons:
@@ -69,7 +69,7 @@ We take the last approach for the following reasons:
 
 ## References
 
-* {cite "axler2024"}[Sheldon Axler, _Linear Algebra Done Right_]
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
 
 ## Tags
 
@@ -155,10 +155,9 @@ theorem singularValues_antitone : Antitone T.singularValues := by
   exact le_of_sq_le_sq this (T.singularValues_nonneg i)
 
 /--
-7.68(a) from {cite "axler2024"}[Axler, _Linear Algebra Done Right_]. Note that we have countably
+7.68(a) from {cite "axler2024"}[Axler 2024]. Note that we have countably
 infinitely many singular values whereas there are only dim(domain(T)) singular values in
-{cite "axler2024"}[Axler, _Linear Algebra Done Right_], so we modify the statement to account for
-this.
+{cite "axler2024"}[Axler 2024], so we modify the statement to account for this.
 -/
 theorem injective_iff_forall_lt_finrank_singularValues_pos :
     Function.Injective T ↔ ∀ i < finrank 𝕜 E, 0 < T.singularValues i := by
@@ -176,7 +175,7 @@ theorem injective_iff_forall_lt_finrank_singularValues_pos :
     simp
 
 /--
-7.68(b) from {cite "axler2024"}[Axler, _Linear Algebra Done Right_]. See also
+7.68(b) from {cite "axler2024"}[Axler 2024]. See also
 `LinearMap.support_singularValues` for a stronger statement.
 -/
 theorem card_support_singularValues : T.singularValues.support.card = finrank 𝕜 T.range := by

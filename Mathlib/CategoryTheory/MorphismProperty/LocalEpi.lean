@@ -31,8 +31,8 @@ an epimorphism after sheafification.
 
 ## References
 
-The terminology is from {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_,
-16.1].
+The terminology is from {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_],
+16.1.
 -/
 
 @[expose] public section

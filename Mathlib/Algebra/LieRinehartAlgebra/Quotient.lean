@@ -23,9 +23,8 @@ structure of a Lie-Rinehart algebra.
 
 ## Implementation notes
 
-Quotients by strict ideals appear in {cite "huebschmann_1999"}[Huebschmann,
-_Extensions of Lie-Rinehart algebras and the Chern-Weil construction_] in the form of extensions; in
-our notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
+Quotients by strict ideals appear in {cite "huebschmann_1999"}[Huebschmann 1999] in the form
+of extensions; in our notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 
 ## References
 

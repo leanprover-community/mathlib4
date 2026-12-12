@@ -49,7 +49,7 @@ A vector-valued inequality variant of the second mean value theorem
 * {cite "zorich2015"}[V. A. Zorich, _Mathematical Analysis I_],
     Thm. 5 (First mean-value theorem for the integral).
 * {url}`https://proofwiki.org/wiki/Mean_Value_Theorem_for_Integrals/Generalization`
-* {cite "WW21"}[E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 5th edition]
+* {cite "WW21"}[E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_]
     p. 63
 
 ## Tags

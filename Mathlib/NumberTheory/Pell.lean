@@ -44,8 +44,8 @@ if and only if it is fundamental, see `Pell.pos_generator_iff_fundamental`.
 
 ## References
 
-* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number theory_
-  (Section 17.5)]
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen,
+  _A classical introduction to modern number theory_] (Section 17.5)
 
 ## Tags
 

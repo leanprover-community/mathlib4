@@ -30,8 +30,8 @@ between fibrant objects.)
 
 ## References
 
-* {cite "brown-1973"}[Brown, Kenneth S., _Abstract homotopy theory and generalized sheaf
-  cohomology_, §I.1]
+* {cite "brown-1973"}[K. S. Brown,
+  _Abstract homotopy theory and generalized sheaf cohomology_], §I.1
 -/
 
 @[expose] public section

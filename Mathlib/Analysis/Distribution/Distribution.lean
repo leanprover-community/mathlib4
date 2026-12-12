@@ -125,22 +125,22 @@ Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace to
 ### Choice of topology
 
 Our choice of the compact convergence topology on `𝓓'^{n}(Ω, F)` follows
-{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49].
+{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_], §2, p. 49.
 
 Note that, since `𝓓(Ω, ℝ)` is a Montel space, the topology on `𝓓'(Ω, F)` is also that of
 bounded convergence. Hence, our definition also agrees with
-{cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §3].
+{cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3.
 
 When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space
-(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §2, p. 71]),
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §2, p. 71),
 hence these two topologies have no reason to be the same. Schwartz uses compact convergence as a
-default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_,
-§2, p. 50]), which we follow here.
+default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_],
+§2, p. 50), which we follow here.
 
 Finally, note that a **sequence** of distributions converges in `𝓓'(Ω, F)` if and only if it
 converges pointwise
-(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_, Chapitre III, §3, Théorème
-XIII]). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3, Théorème
+XIII). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While
 this gives the same converging sequences as the topology of bounded/compact convergence, this is no
 longer true for general filters.
 

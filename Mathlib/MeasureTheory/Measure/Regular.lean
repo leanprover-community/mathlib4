@@ -181,7 +181,7 @@ again the same statement).
 
 For non-Hausdorff spaces, one may argue whether the right condition for inner regularity is with
 respect to compact sets, or to compact closed sets. For instance,
-{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4, 411J)] considers measures which are inner
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_] (volume 4, 411J) considers measures which are inner
 regular with respect to compact closed sets (and calls them _tight_). However, since most of the
 literature uses mere compact sets, we have chosen to follow this convention. It doesn't make a
 difference in Hausdorff spaces, of course. In locally compact topological groups, the two

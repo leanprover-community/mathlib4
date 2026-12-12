@@ -36,9 +36,8 @@ This strict bicategory serves as a setting to develop the formal category theory
 
 ## References
 
-* {cite "RiehlVerity2022"}[Emily Riehl and Dominic Verity, Elements of ∞-Category Theory]
-* {cite "RiehlVerity2015"}[Emily Riehl and Dominic Verity, The 2-category theory of
-  quasi-categories]
+* {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_]
+* {cite "RiehlVerity2015"}[E. Riehl, D. Verity, _The 2-category theory of quasi-categories_]
 -/
 
 @[expose] public section

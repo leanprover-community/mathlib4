@@ -44,8 +44,7 @@ elementary but maybe the most elegant once necessary prerequisites are set up.
 
 ## References
 
-* {cite "Federer1996"}[Pertti Mattila, Geometry of sets and measures in Euclidean spaces, Theorem
-  7.3]
+* {cite "mattila1995"}[P. Mattila, _Geometry of sets and measures in Euclidean spaces_], Theorem 7.3
 -/
 
 public section

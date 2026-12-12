@@ -29,7 +29,7 @@ This file defines admissible linear change of variables of Weierstrass curves.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

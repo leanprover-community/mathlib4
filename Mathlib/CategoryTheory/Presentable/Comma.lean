@@ -46,8 +46,8 @@ identify to `f.right`.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 universe w

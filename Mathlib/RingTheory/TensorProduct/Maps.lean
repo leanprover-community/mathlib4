@@ -27,7 +27,7 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## References
 
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_ (§II.4)]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
 -/
 
 @[expose] public section

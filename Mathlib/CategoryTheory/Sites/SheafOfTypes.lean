@@ -35,7 +35,7 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
   statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
   the same information as the unique existence.)
 
-* {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_]: Using
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]: Using
   `compatible_iff_sieveCompatible`, the definitions of `IsSheaf` are equivalent. There are also
   alternate definitions given:
   * Sheaf for a pretopology (Prop 1): `isSheaf_pretopology` combined with `pullbackCompatible_iff`.
@@ -44,7 +44,7 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 
 ## References
 
-* {cite "MM92"}[Saunders Mac Lane and Ieke Moerdijk, _Sheaves in Geometry and Logic_],
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)

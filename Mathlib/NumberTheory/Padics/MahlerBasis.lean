@@ -28,8 +28,7 @@ Using this, we prove Mahler's theorem, showing that for any continuous function 
 converges (uniformly) to `f`, and this construction defines a Banach-space isomorphism between
 `C(ℤ_[p], E)` and the space of sequences `ℕ → E` tending to 0.
 
-For this, we follow the argument of {cite "bojanic74"}[Bojanić,
-_A simple proof of Mahler's theorem_].
+For this, we follow the argument of {cite "bojanic74"}[Bojanić 1974].
 
 The formalisation of Mahler's theorem presented here is based on code written by Giulio Caflisch
 for his bachelor's thesis at ETH Zürich.
@@ -98,8 +97,7 @@ end PadicInt
 
 /--
 The `k`-th Mahler basis function, i.e. the unique continuous function `ℤ_[p] → ℤ_[p]`
-agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See {cite "colmez2010"}[Colmez,
-_Fonctions d'une variable p-adique_], §1.2.1.
+agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See {cite "colmez2010"}[Colmez 2010], §1.2.1.
 -/
 noncomputable def mahler (k : ℕ) : C(ℤ_[p], ℤ_[p]) where
   toFun x := Ring.choose x k
@@ -128,7 +126,7 @@ lemma IsUltrametricDist.norm_fwdDiff_iter_apply_le [TopologicalSpace M] [Compact
   exact (norm_zsmul_le _ _).trans (f.norm_coe_le_norm _)
 
 /-- First step in Bojanić's proof of Mahler's theorem (equation (10) of
-{cite "bojanic74"}[_A simple proof of Mahler's theorem_]): rewrite `Δ^[n + R] f 0` in a shape that
+{cite "bojanic74"}[Bojanić 1974]): rewrite `Δ^[n + R] f 0` in a shape that
 makes it easy to bound `p`-adically. -/
 private lemma bojanic_mahler_step1 [AddCommMonoidWithOne M] [AddCommGroup G] (f : M → G)
     (n : ℕ) {R : ℕ} (hR : 1 ≤ R) :
@@ -157,7 +155,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type*}
 
 /--
 Second step in Bojanić's proof of Mahler's theorem (equation (11) of
-{cite "bojanic74"}[_A simple proof of Mahler's theorem_]): show that values `Δ_[1]^[n + p ^ t] f 0`
+{cite "bojanic74"}[Bojanić 1974]): show that values `Δ_[1]^[n + p ^ t] f 0`
 for large enough `n` are bounded by the max of `(‖f‖ / p ^ s)` and `1 / p` times a sup over values
 for smaller `n`.
 

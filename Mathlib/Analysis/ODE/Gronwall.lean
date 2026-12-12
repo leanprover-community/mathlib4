@@ -22,7 +22,7 @@ Then we use this inequality to prove some estimates on the possible rate of grow
 between two approximate or exact solutions of an ordinary differential equation.
 
 The proofs are based on {cite "HubbardWest-ode"}[Hubbard and West, _Differential Equations: A
-Dynamical Systems Approach_, Sec. 4.5], where `norm_le_gronwallBound_of_norm_deriv_right_le` is
+Dynamical Systems Approach_], Sec. 4.5, where `norm_le_gronwallBound_of_norm_deriv_right_le` is
 called “Fundamental Inequality”.
 
 ## TODO

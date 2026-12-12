@@ -28,7 +28,7 @@ This file contains basic results relevant to the triangularizability of linear e
 
 ## References
 
-* {cite "axler2024"}[Sheldon Axler, _Linear Algebra Done Right_]
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
 * {url}`https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors`
 
 ## TODO

@@ -118,8 +118,8 @@ what is the best way to do this. The exact design may be decided when it is need
 
 ## References
 
-* {cite "dold1958"}[Albrecht Dold, Homology of Symmetric Products and Other Functors of Complexes]
-* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, Simplicial Homotopy Theory]
+* {cite "dold1958"}[A. Dold, _Homology of Symmetric Products and Other Functors of Complexes_]
+* {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
 -/
 
 @[expose] public section

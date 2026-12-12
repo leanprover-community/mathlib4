@@ -24,7 +24,7 @@ which are known to be GCD Domains.
 
 ## References
 
-- {cite "stacks-project"}[_The Stacks Project_],
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
   [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
 -/
 

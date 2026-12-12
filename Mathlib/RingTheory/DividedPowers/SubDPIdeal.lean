@@ -149,8 +149,8 @@ theorem isSubDPIdeal_inf_iff {A : Type*} [CommRing A] {I : Ideal A} (hI : Divide
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} {hI : DividedPowers I} [CommSemiring B]
   {J : Ideal B} {hJ : DividedPowers J}
 
-/-- {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_ (Lemma
-3.6)] -/
+/-- {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_]
+(Lemma 3.6) -/
 theorem span_isSubDPIdeal_iff {S : Set A} (hS : S ⊆ I) :
     IsSubDPIdeal hI (span S) ↔ ∀ {n : ℕ} (_ : n ≠ 0), ∀ s ∈ S, hI.dpow n s ∈ span S := by
   refine ⟨fun hhI n hn s hs ↦ hhI.dpow_mem n hn (subset_span hs), fun hhI ↦ ?_⟩
@@ -261,7 +261,7 @@ open Ideal
 
 /-- If `J` is an ideal of `A`, then `I⬝J` is a sub-dp-ideal of `I`.
 See {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de caractéristique
-$p$ > 0_, (Proposition 1.6.1 (i))] -/
+$p$ > 0_] (Proposition 1.6.1 (i)) -/
 def prod (J : Ideal A) : SubDPIdeal hI where
   carrier := I • J
   isSubideal := mul_le_left

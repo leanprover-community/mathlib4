@@ -26,13 +26,17 @@ a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 * `Matrix.Nonsingular.of_linearIndependent_col`: if the columns of a square matrix are linearly
   independent, then the matrix is nonsingular. Corollary 3.2(1) of
-  {cite "Tan2016"}[Tan, _Free sets and free subsemimodules in a semimodule_].
+  {cite "Tan2016"}[Tan 2016].
 * `Matrix.Nonsingular.linearIndependent_col`: if a matrix over a commutative semiring with
   cancellative addition is nonsingular, then its columns are linearly independent.
-  Corollary 3.2(2) of {cite "Tan2016"}[Tan, _Free sets and free subsemimodules in a semimodule_].
+  Corollary 3.2(2) of {cite "Tan2016"}[Tan 2016].
 
 * `CommSemiring.strongRankCondition_of_nontrivial`: a commutative semiring satisfies the strong
   rank condition.
+
+## References
+
+* {cite "Tan2016"}[Y.-J. Tan, _Free sets and free subsemimodules in a semimodule_]
 -/
 
 public section

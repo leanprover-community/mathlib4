@@ -34,7 +34,7 @@ central binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References
 
-* {cite "aigner1999proofs"}[M. Aigner and G. M. Ziegler _Proofs from THE BOOK_]
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
 * {cite "tochiori_bertrand"}[S. Tochiori, _Considering the Proof of “There is a Prime between n and
   2n”_]
 * {cite "carneiro2015arithmetic"}[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's

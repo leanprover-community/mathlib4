@@ -24,8 +24,8 @@ if and only if there exists a basis of neighborhoods of 0 consisting of `(R, R')
 In particular, we say that a topology on the ring `R` is _linear_ if it is linear if
 it is linear when `R` is viewed as an `(R, Rᵐᵒᵖ)`-bimodule. By the previous results,
 this means that there exists a basis of neighborhoods of 0 consisting of two-sided ideals,
-hence our definition agrees with {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, chapter 4, §2, n°
-3].
+hence our definition agrees with {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_], chapter 4, §2,
+n° 3.
 
 ## Main definitions and statements
 

@@ -24,8 +24,7 @@ set_option doc.verso.suggestions false
 
 We define representably flat functors as functors such that the category of structured arrows
 over `X` is cofiltered for each `X`. This concept is also known as flat functors as in
-{cite "Elephant"}[Johnstone, _Sketches of an Elephant_], Remark C2.3.7, and this name is suggested
-by Mike Shulman in
+{cite "Elephant"}[Johnstone 2002], Remark C2.3.7, and this name is suggested by Mike Shulman in
 {url}`https://golem.ph.utexas.edu/category/2011/06/flat_functors_and_morphisms_of.html` to avoid
 confusion with other notions of flatness (e.g. see the notion of flat type-valued
 functor in the file `Mathlib/CategoryTheory/Functor/TypeValuedFlat.lean`).
@@ -47,6 +46,10 @@ This definition is equivalent to left exact functors (functors that preserves fi
 * `preservesFiniteLimits_iff_lanPreservesFiniteLimits`: If `C`, `D` are small and `C` has all
   finite limits, then `F` preserves finite limits iff `Lan F.op : (Cᵒᵖ ⥤ Type*) ⥤ (Dᵒᵖ ⥤ Type*)`
   does.
+
+## References
+
+* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_]
 -/
 
 @[expose] public section

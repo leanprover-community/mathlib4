@@ -24,8 +24,8 @@ We provide `Submonoid.center`, `AddSubmonoid.center`, `Subgroup.center`, `AddSub
 
 ## References
 
-* {cite "cabreragarciarodriguezpalacios2014"}[Cabrera García and Rodríguez Palacios, Non-associative
-  normed algebras. Volume 1]
+* {cite "cabreragarciarodriguezpalacios2014"}[M. Cabrera García, Á. Rodríguez Palacios,
+  _Non-associative normed algebras. Volume 1_]
 -/
 
 @[expose] public section

@@ -33,7 +33,7 @@ incompatible with the Vietoris topology.
 
 ## References
 
-* {cite "michael1951"}[Ernest Michael, _Topologies on spaces of subsets_]
+* {cite "michael1951"}[E. Michael, _Topologies on spaces of subsets_]
 -/
 
 @[expose] public section

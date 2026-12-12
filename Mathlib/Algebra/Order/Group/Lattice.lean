@@ -30,11 +30,11 @@ establish this in mathlib.
 
 ## References
 
-* {cite "birkhoff1942"}[Birkhoff, Lattice-ordered Groups]
-* {cite "bourbaki1981"}[Bourbaki, Algebra II]
-* {cite "fuchs1963"}[Fuchs, Partially Ordered Algebraic Systems]
-* {cite "zaanen1966"}[Zaanen, Lectures on "Riesz Spaces"]
-* {cite "banasiak"}[Banasiak, Banach Lattices in Applications]
+* {cite "birkhoff1942"}[G. Birkhoff, _Lattice-ordered Groups_]
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
+* {cite "fuchs1963"}[L. Fuchs, _Partially Ordered Algebraic Systems_]
+* {cite "zaanen1966"}[A. C. Zaanen, _Lectures on "Riesz Spaces"_]
+* {cite "banasiak"}[J. Banasiak, _Banach Lattices in Applications_]
 
 ## Tags
 

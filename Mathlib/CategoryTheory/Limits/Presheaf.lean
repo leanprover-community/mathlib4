@@ -58,6 +58,7 @@ colimit, representable, presheaf, free cocompletion
 
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * https://ncatlab.org/nlab/show/Yoneda+extension
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -183,8 +184,7 @@ set_option backward.defeqAttrib.useBackward true in
 `colimitOfRepresentable P` that this cocone is a colimit: that is, we have exhibited an arbitrary
 presheaf `P` as a colimit of representables.
 
-The construction of {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_],
-Chapter I, Section 5, Corollary 3.
+The construction of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I, Section 5, Corollary 3.
 -/
 @[simps, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
 def coconeOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
@@ -212,8 +212,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
 that is, we have exhibited an arbitrary presheaf `P` as a colimit of representables.
 
-The result of {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter I,
-Section 5, Corollary 3.
+The result of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I, Section 5, Corollary 3.
 -/
 @[deprecated denseAtUliftYoneda +typeChanged (since := "2026-08-17")]
 def colimitOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
@@ -260,7 +259,7 @@ variable [uliftYoneda.{max w v₂}.HasPointwiseLeftKanExtension A]
 /-- Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
 functor which extends `A` to the presheaf category.
 
-The second part of {cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], Chapter I,
+The second part of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I,
 Section 5, Corollary 4. See Property 3 of https://ncatlab.org/nlab/show/Yoneda+extension#properties.
 -/
 @[deprecated "No replacement" (since := "2026-08-17")]
@@ -419,8 +418,7 @@ def tautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
     representables. (In this version, we allow the presheaf `P` to have values in
     a larger universe.)
 
-    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara and Schapira,
-    _Categories and Sheaves_] -/
+    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 @[deprecated "denseAtUliftYoneda" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
     IsColimit (tautologicalCocone'.{w} P) :=
@@ -439,8 +437,7 @@ def tautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
 /-- The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
     representables.
 
-    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara and Schapira,
-    _Categories and Sheaves_] -/
+    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 @[deprecated "See `denseAtYoneda`" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
     IsColimit (tautologicalCocone P) :=

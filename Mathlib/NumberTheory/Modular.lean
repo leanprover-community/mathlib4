@@ -65,7 +65,11 @@ existence of `g` maximizing `(g•z).im` (see `ModularGroup.exists_max_im`), and
 those, to minimize `|(g•z).re|` (see `ModularGroup.exists_row_one_eq_and_min_re`).
 
 The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows Theorem VII.1 of
-{cite "serre1973"}[Serre, _A Course in Arithmetic_].
+{cite "serre1973"}[Serre 1973].
+
+## References
+
+* {cite "serre1973"}[J.-P. Serre, _A course in arithmetic_]
 -/
 
 @[expose] public section

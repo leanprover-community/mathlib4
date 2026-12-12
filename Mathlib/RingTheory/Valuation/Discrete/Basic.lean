@@ -53,12 +53,16 @@ discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in
 * `Valuation.valuationSubring_isDiscreteValuationRing` : If `v` is a valuation on a field `K`
   whose value group is cyclic and nontrivial, then `v.valuationSubring` is a discrete
   valuation ring. This instance is the formalization of Chapter I, Section 1, Proposition 1 in
-  {cite "serre1968"}[Serre, _Corps locaux_].
+  {cite "serre1968"}[Serre 1968].
 
 ## TODO
 
 * Relate discrete valuations and discrete valuation rings (contained in the project
   {url}`https://github.com/mariainesdff/LocalClassFieldTheory`)
+
+## References
+
+* {cite "serre1968"}[J.-P. Serre, _Corps locaux_]
 -/
 
 @[expose] public section

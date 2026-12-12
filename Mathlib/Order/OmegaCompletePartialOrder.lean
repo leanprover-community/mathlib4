@@ -56,9 +56,10 @@ supremum helps define the meaning of recursive procedures.
 
 ## References
 
-* {cite "markowsky1976"}[Chain-complete posets and directed sets with applications]
-* {cite "cadiou1972"}[Recursive definitions of partial functions and their computations]
-* {cite "gunter1992"}[Semantics of Programming Languages: Structures and Techniques]
+* {cite "markowsky1976"}[G. Markowsky, _Chain-complete posets and directed sets with applications_]
+* {cite "cadiou1972"}[J. M. C. Cadiou, Z. Manna,
+  _Recursive definitions of partial functions and their computations_]
+* {cite "gunter1992"}[C. A. Gunter, _Semantics of Programming Languages: Structures and Techniques_]
 -/
 
 @[expose] public section
@@ -75,8 +76,7 @@ namespace OmegaCompletePartialOrder
 This is made a one-field structure around order homomorphisms `ℕ →o α` because we want to endow
 chains with the domination order rather than the pointwise order. See `Chain.instLE`.
 
-See the definition on page 114 of {cite "gunter1992"}[Gunter,
-_Semantics of Programming Languages_]. -/
+See the definition on page 114 of {cite "gunter1992"}[Gunter 1992]. -/
 structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 
 namespace Chain
@@ -178,8 +178,7 @@ operation on increasing sequences indexed by natural numbers (which we
 call `ωSup`). In this sense, it is strictly weaker than join complete
 semi-lattices as only ω-sized totally ordered sets have a supremum.
 
-See the definition on page 114 of {cite "gunter1992"}[Gunter,
-_Semantics of Programming Languages_]. -/
+See the definition on page 114 of {cite "gunter1992"}[Gunter 1992]. -/
 class OmegaCompletePartialOrder (α : Type*) extends PartialOrder α where
   /-- The supremum of an increasing sequence -/
   ωSup : Chain α → α

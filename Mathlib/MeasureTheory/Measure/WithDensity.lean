@@ -23,6 +23,13 @@ An important result about `withDensity` is the Radon-Nikodym theorem. It states 
 `ν` if and only if there exists a measurable function `f : α → ℝ≥0∞` such that
 `μ = ν.withDensity f`.
 See `MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`.
+
+## References
+
+* {cite "tao2010"}[T. Tao,
+  _An Epsilon of Room, I: Real Analysis: Pages from Year Three of a Mathematical Blog_]
+* {cite "wasserman2004"}[L. Wasserman,
+  _All of Statistics: A Concise Course in Statistical Inference_]
 -/
 
 @[expose] public section
@@ -403,13 +410,13 @@ theorem measurable_withDensity {β : Type*} [MeasurableSpace β] {f : β → α 
 
 open MeasureTheory.SimpleFunc
 
-/-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao, _An Epsilon of Room, I: Real Analysis_]. It
+/-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao 2010]. It
 allows you to express integration of a measurable function with respect to `(μ.withDensity f)` as an
 integral with respect to `μ`, called the base measure. `μ` is often the Lebesgue measure, and in
 this circumstance `f` is the probability density function, and `(μ.withDensity f)` represents any
 continuous random variable as a probability measure, such as the uniform distribution between 0 and
 1, the Gaussian distribution, the exponential distribution, the Beta distribution, or the Cauchy
-distribution (see Section 2.4 of {cite "wasserman2004"}[Wasserman, _All of Statistics_]). Thus, this
+distribution (see Section 2.4 of {cite "wasserman2004"}[Wasserman 2004]). Thus, this
 method shows how to one can calculate expectations, variances, and other moments as a function of
 the probability density function.
 -/

@@ -51,7 +51,7 @@ Criteria for `X ^ n - C a` to be irreducible is given:
 * `X_pow_sub_C_irreducible_iff_of_odd`:
   For `n` odd, `X ^ n - C a` is irreducible iff `a` is not a `d`-th power for `d ∣ n` and `d ≠ 1`.
 
-TODO: criteria for even `n`. See {cite "serge_lang_algebra"}[Lang, _Algebra_], VI,§9.
+TODO: criteria for even `n`. See {cite "serge_lang_algebra"}[Lang 2002], VI,§9.
 
 TODO: relate Kummer extensions of degree 2 with the class `Algebra.IsQuadraticExtension`.
 
@@ -59,6 +59,10 @@ TODO: treat the case where the characteristic `p` of the field divides `n`, so t
 contains a primitive `n`-th root of unity.
 For the Galois group part, this is Artin-Schreier theory;
 it also holds that `X ^ p - C a` is irreducible iff `a` is not a `p`-th power in `K`.
+
+## References
+
+* {cite "serge_lang_algebra"}[S. Lang, _Algebra_]
 -/
 
 @[expose] public section

@@ -109,7 +109,7 @@ In the formalization:
 
 ## References
 
-* {cite "rehmanipsen2011"}[Rizwana Rehman, Ilse C. F. Ipsen,
+* {cite "rehmanipsen2011"}[R. Rehman, I. C. F. Ipsen,
   _La Budde's method for computing characteristic polynomials_]
 -/
 

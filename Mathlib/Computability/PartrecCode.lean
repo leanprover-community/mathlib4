@@ -40,8 +40,8 @@ of some code.
 
 ## References
 
-* {cite "carneiro2019"}[Mario Carneiro, _Formalizing computability theory via partial recursive
-  functions_]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section

@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 # Existence of Cartan subalgebras
 
 In this file we prove existence of Cartan subalgebras in finite-dimensional Lie algebras,
-following {cite "barnes1967"}[Barnes, _On Cartan subalgebras of Lie algebras_].
+following {cite "barnes1967"}[Barnes 1967].
 
 ## Main results
 
@@ -62,8 +62,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-We follow the proof strategy of Lemma 2 in {cite "barnes1967"}[Barnes,
-_On Cartan subalgebras of Lie algebras_].
+We follow the proof strategy of Lemma 2 in {cite "barnes1967"}[Barnes 1967].
 -/
 
 variable (R M)
@@ -136,7 +135,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-Lemma 2 in {cite "barnes1967"}[Barnes, _On Cartan subalgebras of Lie algebras_]. -/
+Lemma 2 in {cite "barnes1967"}[Barnes 1967]. -/
 lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     (E : {engel K x | x ∈ U}) (hUle : U ≤ E) (hmin : IsMin E) :
     IsBot E := by

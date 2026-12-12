@@ -49,8 +49,10 @@ This file introduces notation in the scope `Isocrystal`.
 
 ## References
 
-* {cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps]
-* {cite "manin1963"}[Theory of commutative formal groups over fields of finite characteristic]
+* {cite "dupuis-lewis-macbeth2022"}[F. Dupuis, R. Y. Lewis, H. Macbeth,
+  _Formalized functional analysis with semilinear maps_]
+* {cite "manin1963"}[J. I. Manin,
+  _Theory of commutative formal groups over fields of finite characteristic_]
 * {url}`https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf`
 -/
 

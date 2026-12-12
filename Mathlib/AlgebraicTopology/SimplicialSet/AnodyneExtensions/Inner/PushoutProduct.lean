@@ -36,7 +36,7 @@ For implementation details, see `SSet/AnodyneExtensions/PushoutProduct`.
 
 ## References
 
-- {cite "mckoen2026"}[Jack McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_]
+* {cite "mckoen2026"}[J. A. McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_]
 
 ## Note
 

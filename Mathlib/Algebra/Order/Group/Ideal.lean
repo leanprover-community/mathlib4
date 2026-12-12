@@ -20,8 +20,7 @@ finitely generated, and the semigroup ideals satisfy the ascending chain conditi
 
 ## References
 
-* {cite "eilenberg1969"}[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
-  Monoids_]
+* {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
 -/
 
 public section

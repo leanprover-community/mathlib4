@@ -43,6 +43,12 @@ such that `IsScalarTower R A A` holds (equivalent to the data of a ring homomorp
 by `ringHomEquivModuleIsScalarTower`), we can still define `1 : Submodule R A` and
 `Mul (Submodule R A)`, but `1` is only a left identity, not necessarily a right one.
 
+## References
+
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_]
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+
 ## Tags
 
 multiplication of submodules, division of submodules, submodule semiring
@@ -760,9 +766,8 @@ theorem mker_spanSingleton :
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel, _The K-book_] or Theorem 2.4 in
-{cite "RobertsSingh1993"}[Roberts and Singh,
-_Subintegrality, invertible modules and the Picard group_]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel 2013] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :

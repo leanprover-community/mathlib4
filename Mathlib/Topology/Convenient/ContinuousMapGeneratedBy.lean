@@ -20,8 +20,8 @@ the composition `g ∘ f` is continuous.
 
 ## References
 
-* {cite "escardo-lawson-simpson-2004"}[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing
-  Cartesian closed categories of (core) compactly generated spaces_]
+* {cite "escardo-lawson-simpson-2004"}[M. Escardó, J. Lawson, A. Simpson,
+  _Comparing Cartesian closed categories of (core) compactly generated spaces_]
 -/
 
 universe v v' t u

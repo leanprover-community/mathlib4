@@ -73,9 +73,9 @@ we define `mapEmbedding` and `mapEquiv` separately from `map`.
 ## Notes
 
 For finite matroids, both maps and comaps are a special case of a construction of
-Perfect ({cite "perfect1969matroid"}[_Independence Spaces and Combinatorial Problems_]) in which a
+Perfect ({cite "perfect1969matroid"}[Perfect 1969]) in which a
 matroid structure can be transported across an arbitrary bipartite graph that may not correspond to
-a function at all (See {cite "oxley2011"}[Oxley, _Matroid Theory_], Theorem 11.2.12). It would have
+a function at all (See {cite "oxley2011"}[Oxley 2011], Theorem 11.2.12). It would have
 been nice to use this more general construction as a basis for the definition of both `Matroid.map`
 and `Matroid.comap`.
 
@@ -85,7 +85,7 @@ and `f` is the natural function from `α ⊕ α` to `α`,
 then the images under `f` of the independent sets of the direct sum `M₁ ⊕ M₂` are
 the independent sets of a matroid if and only if the union of `M₁` and `M₂` is a matroid,
 and unions do not exist for some pairs of infinite matroids: see
-{cite "aignerhorev2012infinite"}[Aigner-Horev, Carmesin and Fröhlich, _Infinite matroid union_]. For
+{cite "aignerhorev2012infinite"}[Aigner-Horev–Carmesin–Fröhlich 2012]. For
 this reason, `Matroid.map` requires injectivity to be well-defined in general.
 
 ## TODO
@@ -95,10 +95,10 @@ this reason, `Matroid.map` requires injectivity to be well-defined in general.
 
 ## References
 
-* {cite "aignerhorev2012infinite"}[E. Aigner-Horev, J. Carmesin, J. Fröhlich, Infinite Matroid
-  Union]
-* {cite "perfect1969matroid"}[H. Perfect, Independence Spaces and Combinatorial Problems]
-* {cite "oxley2011"}[J. Oxley, Matroid Theory]
+* {cite "aignerhorev2012infinite"}[E. Aigner-Horev, J. Carmesin, J.-O. Fröhlich,
+  _Infinite Matroid Union_]
+* {cite "perfect1969matroid"}[H. Perfect, _Independence Spaces and Combinatorial Problems_]
+* {cite "oxley2011"}[J. Oxley, _Matroid Theory_]
 -/
 
 @[expose] public section

@@ -56,6 +56,10 @@ It should be possible to unify some of the definitions here such as `LieModule.c
 * The proof that the roots of a Lie algebra are a root system currently depends on these results.
   (This can be resolved by proving the root reflection formula using the approach outlined in
   Bourbaki Ch. VIII §2.2 Lemma 1 (page 80 of English translation, 88 of English PDF).)
+
+## References
+
+* {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
 -/
 
 @[expose] public section
@@ -208,7 +212,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 `I = corootSpace α` of `H` (informally, `I = ⁅H(α), H(-α)⁆`), we may find an
 integral linear combination between `α` and any weight `χ` of a representation.
 
-This is Proposition 4.4 from {cite "carter2005"}[Carter, _Lie Algebras of Finite and Affine Type_]
+This is Proposition 4.4 from {cite "carter2005"}[Carter 2005]
 and is a key step in the proof that the roots of a semisimple Lie algebra form a root system. It
 shows that the restriction of `α` to `I` vanishes iff the restriction of every root to `I` vanishes
 (which cannot happen in a semisimple Lie algebra). -/

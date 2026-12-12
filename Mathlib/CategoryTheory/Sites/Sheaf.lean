@@ -52,6 +52,10 @@ in a sufficiently large universe. Rather than use `UnivLE` we prove some results
 a category `A'` instead, whose morphism universe of `A'` is defined to be `max u₁ v₁`, where
 `u₁, v₁` are the universes for `C`. Perhaps after we get better at handling universe
 inequalities this can be changed.
+
+## References
+
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
@@ -585,15 +589,13 @@ variable [HasProducts.{max u₁ v₁} A]
 variable [HasProducts.{max u₁ v₁} A']
 
 /-- The middle object of the fork diagram given in Equation (3) of
-{cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], as well as the fork diagram
-of the Stacks entry. -/
+{cite "MM92"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the Stacks entry. -/
 @[stacks 00VM "The middle object of the fork diagram there."]
 def firstObj : A :=
   ∏ᶜ fun f : Σ V, { f : V ⟶ U // R f } => P.obj (op f.1)
 
 /-- The left morphism of the fork diagram given in Equation (3) of
-{cite "MM92"}[Mac Lane and Moerdijk, _Sheaves in Geometry and Logic_], as well as the fork diagram
-of the Stacks entry. -/
+{cite "MM92"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the Stacks entry. -/
 @[stacks 00VM "The left morphism the fork diagram there."]
 def forkMap : P.obj (op U) ⟶ firstObj R P :=
   Pi.lift fun f => P.map f.2.val.op

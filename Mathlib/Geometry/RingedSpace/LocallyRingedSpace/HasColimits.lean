@@ -19,6 +19,11 @@ set_option doc.verso.suggestions false
 We construct the explicit coproducts and coequalizers of `LocallyRingedSpace`.
 It then follows that `LocallyRingedSpace` has all colimits, and
 `forgetToSheafedSpace` preserves them.
+
+## References
+
+* {cite "MR0302656"}[M. Demazure, P. Gabriel,
+  _Groupes algébriques. Tome I: Géométrie algébrique, généralités, groupes commutatifs_]
 -/
 
 @[expose] public section
@@ -149,11 +154,11 @@ theorem coequalizer_π_app_isLocalHom
   · apply isLocalHom_of_isIso
 
 /-!
-We roughly follow the construction given in {cite "MR0302656"}[Demazure and Gabriel,
-_Groupes algébriques_]. Given a pair `f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want
-to show that the stalk map of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom.
-It then follows that `coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is
-a morphism of locally ringed space.
+We roughly follow the construction given in {cite "MR0302656"}[Demazure–Gabriel 1970]. Given a pair
+`f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want to show that the stalk map
+of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
+`coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of locally
+ringed space.
 
 Given a germ `⟨U, s⟩` of `x : coequalizer f g` such that `π꙳ x : Y` is invertible, we ought to show
 that `⟨U, s⟩` is invertible. That is, there exists an open set `U' ⊆ U` containing `x` such that the

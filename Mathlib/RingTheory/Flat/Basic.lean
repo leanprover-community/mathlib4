@@ -24,9 +24,8 @@ set_option doc.verso.suggestions false
 
 A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
-(cf. {cite "Katsov2004"}[Katsov, _On flat semimodules over semirings_];
-{cite "KatsovNam2011"}[Katsov and Nam,
-_Morita equivalence and homological characterization of semirings_]). To show a module is mono-flat,
+(cf. {cite "Katsov2004"}[Katsov 2004];
+{cite "KatsovNam2011"}[Katsov–Nam 2011]). To show a module is mono-flat,
 it suffices to check inclusions of finitely generated submodules `N` into finitely generated modules
 `P`, and `P` can be further assumed to lie in the same universe as `R`.
 
@@ -64,6 +63,12 @@ the current `Module.Flat` to `Module.MonoFlat`.
 ## TODO
 
 * Generalize flatness to noncommutative semirings.
+
+## References
+
+* {cite "Katsov2004"}[Y. Katsov, _On flat semimodules over semirings_]
+* {cite "KatsovNam2011"}[Y. Katsov, T. G. Nam,
+  _Morita equivalence and homological characterization of semirings_]
 -/
 
 @[expose] public section

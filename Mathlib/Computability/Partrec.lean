@@ -29,8 +29,8 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## References
 
-* {cite "carneiro2019"}[Mario Carneiro, _Formalizing computability theory via partial recursive
-  functions_]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 public section

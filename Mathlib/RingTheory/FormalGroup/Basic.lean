@@ -35,7 +35,7 @@ of the formal group law `F(X,Y)`.
 
 ## References
 
-* {cite "hazewinkel1978"}[Hazewinkel, Michiel. Formal Groups and Applications]
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_]
 -/
 
 @[expose] public section

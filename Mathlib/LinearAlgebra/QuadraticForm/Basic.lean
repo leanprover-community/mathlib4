@@ -26,7 +26,7 @@ that:
   the map `QuadraticMap.polar Q := fun x y ↦ Q (x + y) - Q x - Q y` is bilinear.
 
 This notion generalizes to commutative semirings using the approach in
-{cite "izhakian2016"}[Izhakian, Knebusch and Rowen, _Supertropical quadratic forms I_] which
+{cite "izhakian2016"}[Izhakian–Knebusch–Rowen 2016] which
 requires that there be a (possibly non-unique) companion bilinear map `B` such that
 `∀ x y, Q (x + y) = Q x + Q y + B x y`. Over a ring, this `B` is precisely `QuadraticMap.polar Q`.
 
@@ -73,6 +73,7 @@ has some further discussion.
 
 * {url}`https://en.wikipedia.org/wiki/Quadratic_form`
 * {url}`https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms`
+* {cite "izhakian2016"}[Z. Izhakian, M. Knebusch, L. Rowen, _Supertropical quadratic forms I_]
 
 ## Tags
 

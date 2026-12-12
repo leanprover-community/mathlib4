@@ -20,11 +20,11 @@ set_option doc.verso.suggestions false
 Let `A` be a C⋆-algebra, and let `a b x : A`. The Fuglede–Putnam–Rosenblum theorem states that
 if `a` and `b` are normal and `x` intertwines `a` and `b` (i.e., `SemiconjBy x a b`, that is,
 `x * a = b * x`), then `x` also intertwines `star a` and `star b`. Fuglede's original result
-({cite "fuglede1950"}[_A commutativity theorem for normal operators_]) was for `a = b` (i.e., if `x`
+({cite "fuglede1950"}[Fuglede 1950]) was for `a = b` (i.e., if `x`
 commutes with `a`, then `x` also commutes with `star a`), and Putnam
-({cite "putnam1951"}[_On normal operators in Hilbert space_]) extended it to intertwining elements.
+({cite "putnam1951"}[Putnam 1951]) extended it to intertwining elements.
 
-Rosenblum ({cite "rosenblum1958"}[_On a theorem of Fuglede and Putnam_]) later gave the elementary
+Rosenblum ({cite "rosenblum1958"}[Rosenblum 1958]) later gave the elementary
 proof formalized here using Liouville's theorem which proceeds as follows. Consider the map
 `f : ℂ → A` given by `z ↦ exp (z • star b) * x * exp (z • star (-a))`.
 When `x` intertwines `a` and `b` (i.e., `SemiconjBy x a b`), then it also intertwines
@@ -37,7 +37,7 @@ Therefore `‖f z‖ = ‖x‖` for all `z`, and since `f` is clearly entire, by
 `exp (z • star b) * x = x * exp (z • star a)`. Differentiating both sides and evaluating at `z = 0`
 proves that `star b * x = x * star a`, as desired.
 
-In a follow-up paper, {cite "cater1961"}[_Observations on a paper by Rosenblum_], Cater proved a
+In a follow-up paper, Cater ({cite "cater1961"}[Cater 1961]) proved a
 number of related results using similar techniques. We include one of these below,
 `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`, but the proof is independent of the
 Fuglede–Putnam–Rosenblum theorem.
@@ -52,10 +52,10 @@ Fuglede–Putnam–Rosenblum theorem.
 
 ## References
 
-+ {cite "fuglede1950"}[Bent Fuglede, _A commutativity theorem for normal operators_]
-+ {cite "putnam1951"}[C. R. Putnam, _On normal operators in Hilbert space_]
-+ {cite "rosenblum1958"}[M. Rosenblum, _On a theorem of Fuglede and Putnam_]
-+ {cite "cater1961"}[S. Cater, _Observations on a paper by Rosenblum_]
+* {cite "fuglede1950"}[B. Fuglede, _A commutativity theorem for normal operators_]
+* {cite "putnam1951"}[C. R. Putnam, _On normal operators in Hilbert space_]
+* {cite "rosenblum1958"}[M. Rosenblum, _On a theorem of Fuglede and Putnam_]
+* {cite "cater1961"}[S. Cater, _Observations on a paper by Rosenblum_]
 -/
 
 open NormedSpace selfAdjoint Bornology Complex

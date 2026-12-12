@@ -40,8 +40,8 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 
 ## References
 
-* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and
-  Lutz Weis. Analysis in Banach spaces. Springer, 2016.]
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 @[expose] public section

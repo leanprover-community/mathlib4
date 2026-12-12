@@ -37,8 +37,8 @@ While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex co
 ## References
 
 * {url}`https://en.wikipedia.org/wiki/Convex_cone`
-* {cite "boydVandenberghe2004"}[Stephen P. Boyd and Lieven Vandenberghe, _Convex Optimization_]
-* {cite "welzl_garter"}[Emo Welzl and Bernd Gärtner, _Cone Programming_]
+* {cite "boydVandenberghe2004"}[S. P. Boyd, L. Vandenberghe, _Convex Optimization_]
+* {cite "welzl_garter"}[E. Welzl, B. Gärtner, _Cone Programming_]
 -/
 
 @[expose] public section

@@ -34,8 +34,8 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 * {cite "hartshorne61"}[R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_]
 * {cite "brodmannsharp13"}[M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction
   with geometric applications_]
-* {cite "iyengaretal07"}[S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh,
-  U. Walther, _Twenty-four hours of local cohomology_]
+* {cite "iyengaretal07"}[S. B. Iyengar, G. J. Leuschke, A. Leykin, C. Miller, E. Miller, A. K.
+  Singh, U. Walther, _Twenty-four hours of local cohomology_]
 
 ## Tags
 

@@ -79,7 +79,7 @@ Since most of the statements evolve around membership of explicit natural number
 inequality) to explicit subsets, many proofs are easily closed by `aesop` or `omega` or `linarith`.
 
 ### References
-* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_, Chapter II]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter II
 -/
 
 @[expose] public section

@@ -72,9 +72,9 @@ in order to conveniently use the full strength of Fredholmness.
 
 ## Implementation notes
 
-We largely follow {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n°
-2], in particular for the proof of equivalence of the four conditions above.
-Here are some notable changes:
+We largely follow {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n°
+2, in particular for the proof of equivalence of the four conditions above. Here are some notable
+changes:
 
 * Bourbaki restricts itself to locally convex spaces over `ℝ` or `ℂ`. Yet, under close inspection,
   this assumption plays very little role in the beginning of the theory. In fact, at the very mild
@@ -90,7 +90,7 @@ Here are some notable changes:
 
 ## References
 
-* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n° 2
 -/
 
 @[expose] public noncomputable section

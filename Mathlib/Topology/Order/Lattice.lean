@@ -19,7 +19,8 @@ class `TopologicalLattice` as a topological space and lattice `L` extending `Con
 
 ## References
 
-* {cite "GierzEtAl1980"}[Gierz et al, A Compendium of Continuous Lattices]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
+  Scott, _A Compendium of Continuous Lattices_]
 
 ## Tags
 

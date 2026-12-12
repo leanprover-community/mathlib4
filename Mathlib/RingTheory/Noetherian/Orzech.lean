@@ -22,6 +22,10 @@ set_option doc.verso.suggestions false
   (not necessarily commutative), `M` is Noetherian, `i : N →ₗ[R] M` is injective,
   `f : N →ₗ[R] M` is surjective, then `f` is also injective.
 * `IsNoetherianRing.orzechProperty`: Any Noetherian ring satisfies the Orzech property.
+
+## References
+
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
 -/
 
 @[expose] public section
@@ -37,9 +41,9 @@ variable {R M : Type*} {N : Type w} [Ring R] [AddCommGroup M] [Module R M] [AddC
 
 /-- **Orzech's theorem** for Noetherian modules: if `R` is a ring (not necessarily commutative),
 `M` and `N` are `R`-modules, `M` is Noetherian, `i : N →ₗ[R] M` is injective,
-`f : N →ₗ[R] M` is surjective, then `f` is also injective. The proof here is adapted from Djoković's
-paper {cite "djokovic1973"}[_Epimorphisms of modules which must be isomorphisms_], utilizing
-`LinearMap.iterateMapComap`. See also Orzech's original paper:
+`f : N →ₗ[R] M` is surjective, then `f` is also injective. The proof here is adapted from
+{cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_],
+utilizing `LinearMap.iterateMapComap`. See also Orzech's original paper:
 {cite "orzech1971"}[_Onto endomorphisms are isomorphisms_]. -/
 theorem IsNoetherian.injective_of_surjective_of_injective (i f : N →ₗ[R] M)
     (hi : Injective i) (hf : Surjective f) : Injective f := by

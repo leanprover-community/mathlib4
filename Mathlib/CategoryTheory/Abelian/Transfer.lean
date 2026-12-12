@@ -33,12 +33,16 @@ The hypotheses, following the statement from the Stacks project,
 may appear surprising: we don't ask that the counit of the adjunction is an isomorphism,
 but just that we have some potentially unrelated isomorphism `i : F ⋙ G ≅ 𝟭 C`.
 
-However Lemma A1.1.1 from {cite "Elephant"}[Johnstone, _Sketches of an Elephant_] shows that in this
+However Lemma A1.1.1 from {cite "Elephant"}[Johnstone 2002] shows that in this
 situation the counit itself must be an isomorphism, and thus that `C` is a reflective subcategory of
 `D`.
 
 Someone may like to formalize that lemma, and restate this theorem in terms of `Reflective`.
 (That lemma has a nice string diagrammatic proof that holds in any bicategory.)
+
+## References
+
+* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_]
 -/
 
 @[expose] public section

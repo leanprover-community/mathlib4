@@ -21,8 +21,8 @@ functions, started in `Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.l
 
 ## References
 
-* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and
-  Lutz Weis. Analysis in Banach spaces. Springer, 2016.]
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 public section

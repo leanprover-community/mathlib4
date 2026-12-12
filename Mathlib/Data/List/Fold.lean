@@ -23,7 +23,7 @@ Denoting the combining function as `f`, the theorems are:
 
 Note that `f`'s type differs between Lean's `foldl` (`β → α → β`) and `foldr` (`α → β → β`),
 so `flip`s need to be inserted judiciously. For the history behind this type difference
-see the appendix to {cite "danvy"}[Danvy, _Folding Left and Right Matters_], which uses a version of
+see the appendix to {cite "danvy"}[Danvy 2023], which uses a version of
 `foldl` where `f : α → β → β` to derive among other things a slight generalisation of the first
 theorem:
 
@@ -37,6 +37,11 @@ theorem:
 The third duality theorem is in the standard library under the names
 `List.foldl_reverse`, `List.foldr_eq_foldl_reverse`,
 `List.foldr_reverse` and `List.foldl_eq_foldr_reverse`.
+
+## References
+
+* {cite "danvy"}[O. Danvy,
+  _Folding Left and Right Matters: Direct Style, Accumulators, and Continuations_]
 -/
 
 public section

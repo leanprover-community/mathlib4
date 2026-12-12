@@ -31,8 +31,12 @@ the 0th component of which must be nonzero.
 ## Main declarations
 
 * `WittVector.iterate_verschiebung_mul_coeff` : an identity from
-  {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+  {cite "Haze09"}[Hazewinkel 2009]
 * `WittVector.instIsDomain`
+
+## References
+
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
 -/
 
 @[expose] public section

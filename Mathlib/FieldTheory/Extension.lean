@@ -22,8 +22,10 @@ extends to an embedding of E/F into K/F.
 
 ## References
 
-{cite "Isaacs1980"}[Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_],
+{cite "Isaacs1980"}[Isaacs 1980],
 The American Mathematical Monthly
+
+* {cite "Isaacs1980"}[I. M. Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_]
 -/
 
 @[expose] public section
@@ -99,7 +101,7 @@ theorem le_of_carrier_le_iSup {ι} {ρ : ι → Lifts F E K} {σ τ : Lifts F E 
     ((hτ i).2 ⟨x, hx⟩).trans ((hσ i).2 ⟨x, hx⟩).symm⟩
 
 /-- `σ : L →ₐ[F] K` is an extendible lift ("extendible pair" in
-{cite "Isaacs1980"}[Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_]) if for every
+{cite "Isaacs1980"}[Isaacs 1980]) if for every
 intermediate field `M` that is finite-dimensional over `L`, `σ` extends to some `M →ₐ[F] K`. In our
 definition we only require `M` to be finitely generated over `L`, which is equivalent if the ambient
 field `E` is algebraic over `F` (which is the case in our main application). We also allow the

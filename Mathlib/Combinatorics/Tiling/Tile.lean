@@ -57,10 +57,10 @@ be used with the theory here.
 
 ## References
 
-* {cite "GrunbaumShephard1987"}[Branko Grünbaum and G. C. Shephard, _Tilings and Patterns_]
-* {cite "GoodmanStrauss2000"}[Chaim Goodman-Strauss, _Open Questions in Tiling_]
-* {cite "GreenfeldTao2024"}[Rachel Greenfeld and Terence Tao, _A counterexample to the periodic
-  tiling conjecture_]
+* {cite "GrunbaumShephard1987"}[B. Grünbaum, G. C. Shephard, _Tilings and Patterns_]
+* {cite "GoodmanStrauss2000"}[C. Goodman-Strauss, _Open Questions in Tiling_]
+* {cite "GreenfeldTao2024"}[R. Greenfeld, T. Tao,
+  _A counterexample to the periodic tiling conjecture_]
 -/
 
 @[expose] public section

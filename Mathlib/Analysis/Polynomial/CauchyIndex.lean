@@ -48,7 +48,7 @@ The jump is defined algebraically, through the reduced representation `f = f.num
 pole the direction of the jump is the sign of `f.num * f.denom` (which is equal to the sign of `f`)
 immediately to the right of `x`, that is `signRight x (f.num * f.denom)`. For an arbitrary
 representation `f = q / p`, `RatFunc.jump_div` recovers the formula of
-{cite "li2014"}[Li, _The Sturm–Tarski Theorem_]: the jump is `signRight x (p * q)` when
+{cite "li2014"}[Li 2014]: the jump is `signRight x (p * q)` when
 `rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated subtraction), and `0`
 otherwise.
 
@@ -62,7 +62,7 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 ## References
 
 * {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
-* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
 open Polynomial Set SignType

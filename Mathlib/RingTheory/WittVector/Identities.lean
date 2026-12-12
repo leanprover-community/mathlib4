@@ -23,12 +23,12 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 * `frobenius_verschiebung`: the composition of Frobenius and Verschiebung is multiplication by `p`
 * `verschiebung_mul_frobenius`: the “projection formula”: `V(x * F y) = V x * y`
 * `iterate_verschiebung_mul_coeff`: an identity from
-  {cite "Haze09"}[Hazewinkel, _Witt Vectors_], 6.2
+  {cite "Haze09"}[Hazewinkel 2009], 6.2
 
 ## References
 
-* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 public section

@@ -46,7 +46,7 @@ which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## References
 
-* {cite "ruzsa2009"}[Ruzsa, Imre, _Sumsets and structure_]
+* {cite "ruzsa2009"}[I. Ruzsa, _Sumsets and structure_]
 -/
 
 @[expose] public section

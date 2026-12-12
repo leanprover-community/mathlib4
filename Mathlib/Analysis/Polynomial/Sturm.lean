@@ -43,7 +43,7 @@ fields.
 ## References
 
 * {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
-* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
 open List RatFunc Set SignType Topology

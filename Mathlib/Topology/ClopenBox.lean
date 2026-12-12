@@ -19,12 +19,11 @@ set_option doc.verso.suggestions false
 In general, a clopen subset in a Cartesian product of topological spaces
 cannot be written as a union of "clopen boxes",
 i.e. products of clopen subsets of the components (see
-{cite "buzyakovaClopenBox"}[Buzyakova, _On clopen sets in Cartesian products_] for counterexamples).
+{cite "buzyakovaClopenBox"}[Buzyakova 2001] for counterexamples).
 
 However, when one of the factors is compact, a clopen subset can be written as such a union.
 Our argument in `TopologicalSpace.Clopens.exists_prod_subset`
-follows the one given in {cite "buzyakovaClopenBox"}[Buzyakova,
-_On clopen sets in Cartesian products_].
+follows the one given in {cite "buzyakovaClopenBox"}[Buzyakova 2001].
 
 We deduce that in a product of compact spaces, a clopen subset is a finite union of clopen boxes,
 and use that to prove that the property of having countably many clopens is preserved by taking
@@ -32,8 +31,8 @@ Cartesian products of compact spaces (this is relevant to the theory of light pr
 
 ## References
 
-- {cite "buzyakovaClopenBox"}[Buzyakova, _On clopen sets in Cartesian products_], 2001.
-- {cite "engelking1989"}[Engelking, _General Topology_], 1989.
+* {cite "buzyakovaClopenBox"}[R. Z. Buzyakova, _On clopen sets in Cartesian products_], 2001.
+* {cite "engelking1989"}[R. Engelking, _General Topology_], 1989.
 -/
 
 public section
