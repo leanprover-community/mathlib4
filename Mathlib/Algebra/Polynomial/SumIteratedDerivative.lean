@@ -12,15 +12,12 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sum of iterated derivatives
 
 This file introduces `Polynomial.sumIDeriv`, the sum of the iterated derivatives of a polynomial,
 as a linear map. This is used in particular in the proof of the Lindemann-Weierstrass theorem
-(see {url}`https://github.com/leanprover-community/mathlib4/pull/6718`).
+(see https://github.com/leanprover-community/mathlib4/pull/6718).
 
 ## Main results
 
@@ -58,7 +55,7 @@ Sum of iterated derivatives of a polynomial, as a linear map
 
 This definition does not allow different weights for the derivatives. It is likely that it could be
 extended to allow them, but this was not needed for the initial use case (the integration by parts
-of the integral $`I_i` in the
+of the integral $I_i$ in the
 [Lindemann-Weierstrass](https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem)
 theorem).
 -/
