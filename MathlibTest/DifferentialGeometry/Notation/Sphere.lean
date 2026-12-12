@@ -198,6 +198,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `↑(Metric.sphere
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `↑(Metric.sphere 0 1)` among local instances.
 [Elab.DiffGeo.MDiff] 💥️ Manifold
+  [Elab.DiffGeo.MDiff] `↑(Metric.sphere 0 1)` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `ChartedSpace` structure on `↑(Metric.sphere 0
