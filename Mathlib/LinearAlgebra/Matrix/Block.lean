@@ -102,11 +102,6 @@ protected theorem blockTriangular_transpose_iff {b : m → αᵒᵈ} :
   forall_comm
 
 @[simp]
-theorem isUpperTriangular_transpose_iff [LT m] :
-    Mᵀ.IsUpperTriangular ↔ M.IsLowerTriangular :=
-  forall_comm
-
-@[simp]
 protected theorem BlockTriangular.zero : BlockTriangular (0 : Matrix m m R) b := fun _ _ _ => rfl
 
 @[deprecated (since := "2026-11-16")]
@@ -212,11 +207,6 @@ protected theorem StrictBlockTriangular.transpose :
 @[simp]
 protected theorem strictBlockTriangular_transpose_iff {b : m → αᵒᵈ} :
     Mᵀ.StrictBlockTriangular b ↔ M.StrictBlockTriangular (ofDual ∘ b) :=
-  forall_comm
-
-@[simp]
-theorem isStrictlyUpperTriangular_transpose_iff [LE m] :
-    Mᵀ.IsStrictlyUpperTriangular ↔ M.IsStrictlyLowerTriangular :=
   forall_comm
 
 @[simp]
