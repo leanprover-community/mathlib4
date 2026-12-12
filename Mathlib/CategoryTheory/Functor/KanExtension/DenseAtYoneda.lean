@@ -33,7 +33,7 @@ Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
 
 ## References
 
-* https://ncatlab.org/nlab/show/dense+subcategory
+* [nLab: dense subcategory](https://ncatlab.org/nlab/show/dense+subcategory)
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
