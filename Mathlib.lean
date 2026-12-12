@@ -4566,6 +4566,7 @@ public import Mathlib.Data.Set.BoolIndicator
 public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.Data.Set.Card.Iterate
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Data.Set.Constructions
 public import Mathlib.Data.Set.Countable
