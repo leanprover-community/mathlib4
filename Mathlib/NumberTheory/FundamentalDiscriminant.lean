@@ -101,6 +101,14 @@ theorem IsFundamentalDiscr.eq_one_of_eq_sq_mul (h : IsFundamentalDiscr D) {m : �
   · rw [Int.mul_emod, Int.sq_emod_four]
     grind
 
+/-- A fundamental discriminant other than `1` is not a square. -/
+theorem IsFundamentalDiscr.not_isSquare (h : IsFundamentalDiscr D) (h₁ : D ≠ 1) :
+    ¬ IsSquare D := by
+  rintro ⟨k, rfl⟩
+  have : k.natAbs = 1 :=
+    h.eq_one_of_eq_sq_mul (e := 1) (by rw [sq, mul_one, Int.natAbs_mul_self']) (by simp)
+  obtain rfl | rfl := Int.natAbs_eq_iff.mp this <;> simp at h₁
+
 theorem isFundamentalDiscr_four_mul_add_one {m : ℤ} :
     IsFundamentalDiscr (4 * m + 1) ↔ Squarefree (4 * m + 1) := by
   simp [isFundamentalDiscr_iff_squarefree]
