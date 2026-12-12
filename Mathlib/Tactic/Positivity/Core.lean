@@ -45,16 +45,41 @@ freely: this does not discard the cache.
 
 Example:
 ```lean
-@[positivity ite _ _ _] def evalIte : PositivityExt where eval {u α} zα pα e := do
-  let .app (.app (.app (.app f (p : Q(Prop))) (_ : Q(Decidable $p))) (a : Q($α))) (b : Q($α))
-    ← withReducible (whnf e) | throwError "not ite"
-  haveI' : $e =Q ite $p $a $b := ⟨⟩
-  guard <| ← withNewMCtxDepth <| isDefEq f q(ite (α := $α))
-  let ra ← core zα pα a; let rb ← core zα pα b
+@[positivity min _ _] def evalMin : PositivityExt where eval {u α} zα pα? e := do
+  let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← withReducible (whnf e)
+    | throwError "not min"
+  let _e_eq : $e =Q $f $a $b := ⟨⟩
+  let _a ← synthInstanceQ q(LinearOrder $α)
+  let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(min)
+  match ← core zα pα? a, ← core zα pα? b with
   ...
 ```
 -/
 syntax (name := positivity) "positivity " term,+ : attr
+
+/-- A theorem tagged with `@[positivity_lemma]` is used by `positivity` to
+prove `f x₁ ... xₙ > 0`, `f x₁ ... xₙ ≥ 0`, or `f x₁ ... xₙ ≠ 0`
+(or the forms `0 < f x₁ ... xₙ`, `0 ≤ f x₁ ... xₙ`, and `0 ≠ f x₁ ... xₙ`).
+The head `f` must be a constant. For example:
+```lean
+attribute [positivity_lemma] ite_pos ite_nonneg ite_ne_zero
+```
+
+Each non-typeclass propositional premise must also have one of these positivity forms
+for a direct argument `xᵢ`, and the conclusion must not depend on it.
+All other arguments, except for typeclass arguments, must appear in the conclusion.
+
+`positivity` tries to prove
+these premises recursively and may use a matching local hypothesis.
+
+Lemmas are tried in order of priority, then in the order `<`, `≤`, `≠`,
+then in the order in which they were tagged, until `0 < f x₁ ... xₙ` is proved.
+Their results are combined: for example `0 ≤ f x` and `f x ≠ 0` give `0 < f x`.
+Without a `PartialOrder`, only the lemmas proving `≠` are used.
+
+Other propositional premises are not yet supported.
+-/
+syntax (name := positivityLemma) "positivity_lemma" (ppSpace prio)? : attr
 
 lemma ne_of_ne_of_eq' {α : Sort*} {a c b : α} (hab : (a : α) ≠ c) (hbc : a = b) : b ≠ c := hbc ▸ hab
 
@@ -93,6 +118,41 @@ def Strictness.toNonzero {e pα?} : Strictness zα e pα? → Option Q($e ≠ 0)
   | .positive pf => some q(ne_of_gt $pf)
   | .nonzero pf => some pf
   | _ => .none
+
+/-- The strictness kind of an inequality/disequality with `0`. -/
+inductive OrderRel : Type
+  | le -- `0 ≤ a`
+  | lt -- `0 < a`
+  | ne -- `a ≠ 0`
+  | ne' -- `0 ≠ a`
+  deriving Inhabited
+
+/-- If `e` is of the form `a [</≤/≠] 0` or `0 [</≤/≠] a`,
+return `(a, [.le/.lt/.ne/.ne'])`.
+Note: we assume that `e` does not have an `Expr.mdata` annotation. -/
+def getPositivity (e : Expr) : MetaM (Option (Expr × OrderRel)) := do
+  let isZero (e : Expr) : MetaM Bool := do
+    let ⟨_, α, e⟩ ← inferTypeQ' e
+    let _zα ← synthInstanceQ q(Zero $α)
+    withReducible <| isDefEq e q(0 : $α)
+  match e.getAppFn.constName?, e.getAppArgs with
+  | some ``LT.lt, #[_, _, lhs, rhs] =>
+    if ← isZero lhs then return some (rhs, .lt)
+    return none
+  | some ``LE.le, #[_, _, lhs, rhs] =>
+    if ← isZero lhs then return some (rhs, .le)
+    return none
+  | some ``GT.gt, #[_, _, lhs, rhs] =>
+    if ← isZero rhs then return some (lhs, .lt)
+    return none
+  | some ``GE.ge, #[_, _, lhs, rhs] =>
+    if ← isZero rhs then return some (lhs, .le)
+    return none
+  | some ``Ne, #[_, lhs, rhs] =>
+    if ← isZero rhs then return some (lhs, .ne)
+    if ← isZero lhs then return some (rhs, .ne')
+    return none
+  | _, _ => return none
 
 /-- A `Strictness` result with its type information erased, as stored in the `positivity` cache. -/
 inductive CachedResult where
@@ -180,6 +240,55 @@ def mkPositivityExt (n : Name) : ImportM PositivityExt := do
   let { env, opts, .. } ← read
   IO.ofExcept <| unsafe env.evalConstCheck PositivityExt opts ``PositivityExt n
 
+/-- `PositivityKey` is the key used for looking up `positivity` lemmas. -/
+structure PositivityKey where
+  /-- The name of the head function in the conclusion. -/
+  head : Name
+  /-- The number of arguments that `head` is applied to in the conclusion. -/
+  arity : Nat
+  deriving Inhabited, BEq
+
+instance : Ord PositivityKey where
+  compare a b := a.head.quickCmp b.head |>.then (compare a.arity b.arity)
+
+/-- Structure recording the data for a `positivity` lemma. -/
+structure PositivityLemma where
+  /-- The key under which the lemma is stored. -/
+  key : PositivityKey
+  /-- The name of the lemma. -/
+  declName : Name
+  /-- `premises` are the premises on which `positivity` will be recursively called. They store
+  - the index of the argument of the conclusion to which the premise refers
+  - the strictness kind required of that argument. -/
+  premises : Array (Nat × OrderRel)
+  /-- The given priority of the lemma, for example as `@[positivity_lemma high]`. -/
+  prio : Nat
+  /-- The strictness kind concluded by the lemma. -/
+  kind : OrderRel
+  deriving Inhabited
+
+/-- A collection of `positivity` lemmas, to be stored in the environment extension. -/
+abbrev PositivityLemmas : Type :=
+  Std.TreeMap PositivityKey (List PositivityLemma)
+
+/-- Lemmas with the same priority are tried in the order `<`, `≤`, `≠`. -/
+def OrderRel.rank : OrderRel → Nat
+  | .lt => 0
+  | .le => 1
+  | .ne | .ne' => 2
+
+/-- Return `true` if `a` should be tried before `b`: it has a higher priority, or the same priority
+and a stronger conclusion. -/
+def PositivityLemma.before (a b : PositivityLemma) : Bool :=
+  a.prio > b.prio || a.prio == b.prio && a.kind.rank < b.kind.rank
+
+/-- Insert a positivity lemma in a collection of lemmas, after the lemmas that are tried before it
+or in the same place. So lemmas that are otherwise equal are tried in the order they were tagged. -/
+def addPositivityLemmaEntry (m : PositivityLemmas) (l : PositivityLemma) : PositivityLemmas :=
+  m.alter l.key fun
+  | none    => [l]
+  | some ls => ls.insertP (l.before ·) l
+
 /-- Each `positivity` extension is labelled with a collection of patterns
 which determine the expressions to which it should be applied. -/
 abbrev Entry := Array (Array DiscrTree.Key) × Name
@@ -199,6 +308,64 @@ initialize positivityExt : PersistentEnvExtension Entry (Entry × PositivityExt)
     addEntryFn := fun (entries, s) ((kss, n), ext) => ((kss, n) :: entries, insert kss ext s)
     exportEntriesFn := fun s => s.1.reverse.toArray
   }
+
+/-- Environment extension for positivity lemmas. -/
+initialize positivityLemmaExt : SimpleScopedEnvExtension PositivityLemma PositivityLemmas ←
+  registerSimpleScopedEnvExtension {
+    addEntry := addPositivityLemmaEntry
+    initial := {}
+  }
+
+/-- Given an application `f a₁ .. aₙ`, return the name of `f`, and the array of arguments `aᵢ`. -/
+def getConstHeadAndArgs? (e : Expr) : Option (Name × Array Expr) :=
+  e.cleanupAnnotations.withApp fun f args => f.constName?.map (·, args)
+
+/-- Try to construct the `PositivityLemma` for a lemma with hypotheses `hyps` and
+conclusion `target`. This is used by `@[positivity_lemma]`. -/
+def makePositivityLemma (hyps : Array Expr) (target : Expr) (declName : Name) (prio : Nat) :
+    MetaM PositivityLemma := do
+  let fail {α} (m : MessageData) : MetaM α := throwError "\
+    @[positivity_lemma] attribute only applies to lemmas \
+    proving 0 [</≤/≠] f x₁ ... xₙ or f x₁ ... xₙ [>/≥/≠] 0.\n\
+    {m}"
+  let findArg? (args : Array Expr) (arg : Expr) : MetaM (Option Nat) := do
+    for _h : i in [:args.size] do
+      if ← isDefEq args[i] arg then
+        return some i
+    return none
+  let some (targetVal, kind) ← getPositivity target
+    | fail m!"The conclusion {target} is not a positivity proposition"
+  let some (head, args) := getConstHeadAndArgs? targetVal
+    | fail m!"The conclusion {target} does not have a constant head"
+  let key := { head, arity := args.size }
+  let mut premises := #[]
+  for hyp in hyps do
+    unless (← hyp.fvarId!.getDecl).binderInfo == .instImplicit do
+      let hypType := (← inferType hyp).cleanupAnnotations
+      if ← isProp hypType then
+        if target.containsFVar hyp.fvarId! then
+          fail m!"The conclusion {target} depends on the premise {hyp}"
+        let some (hypVal, kind) ← getPositivity hypType
+          | fail m!"The premise {hypType} is not a positivity proposition"
+        let some i ← findArg? args hypVal
+          | fail m!"The premise {hypType} does not refer to a direct argument of the conclusion \
+            {target}"
+        premises := premises.push (i, kind)
+      else unless target.containsFVar hyp.fvarId! do
+        fail m!"The argument {hyp} does not appear in the conclusion {target}"
+  return { key, declName, premises, prio, kind }
+
+initialize registerBuiltinAttribute {
+  name := `positivityLemma
+  descr := "adds a positivity lemma"
+  add := fun declName stx kind => MetaM.run' do withReducible do
+    let prio ← getAttrParamOptPrio stx[1]
+    let cinfo ← getConstInfo declName
+    forallTelescope cinfo.type fun xs type => do
+      positivityLemmaExt.add (← makePositivityLemma xs type declName prio) kind
+    -- TODO: track what `[positivity_lemma]` decls are actually used at use sites
+    unless kind == .local do recordExtraRevUseOfCurrentModule
+}
 
 initialize registerBuiltinAttribute {
   name := `positivity
@@ -481,6 +648,7 @@ def compareHypEq (pα : Q(PartialOrder $α)) (e x : Q($α)) (p₂ : Q($x = $e)) 
 initialize registerTraceClass `Tactic.positivity
 initialize registerTraceClass `Tactic.positivity.failure
 initialize registerTraceClass `Tactic.positivity.cache (inherited := true)
+initialize registerTraceClass `Tactic.positivity.lemma (inherited := true)
 
 /-- A variation on `assumption` which checks if the hypothesis `ldecl` is `a [</≤/=] e`
 where `a` is a numeral. -/
@@ -569,12 +737,113 @@ def orElse {pα?} {e : Q($α)} (t₁ : Strictness zα e pα?) (t₂ : Positivity
     | .nonnegative p₂ => pure (.positive q(lt_of_le_of_ne' $p₂ $p₁))
     | _ => pure (.nonzero p₁)
 
-/-- Run each registered `positivity` extension on an expression, without consulting or updating the
-cache, and return the best `Strictness` result found. This returns `.none` if nothing can be
-proved. Extensions should call `Positivity.core` instead. -/
-def coreUncached (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
-    PositivityM (Strictness zα e pα?) :=
-  withReducible do
+/-- Build a proof of `goalType` using `lem`, filling its positivity premises with `prePfs`. -/
+def mkProof (lem : PositivityLemma) (goalType : Q(Prop))
+    (prePfs : Array Expr) : MetaM Expr := do
+  let lmvars := (← getMCtx).lmvarCounter
+  let goal ← mkFreshExprMVar goalType
+  -- Instance transparency is needed so that e.g. an `[LE α]` argument of `lem` can be unified
+  -- with the `LE` instance coming from the `PartialOrder α` instance used by `positivity`.
+  let subgoals ← withReducibleAndInstances <|
+    goal.mvarId!.apply <|← mkConstWithFreshMVarLevels lem.declName
+  unless subgoals.length == prePfs.size do
+    throwError "unexpected number of subgoals when applying {lem.declName}: \
+      expected {prePfs.size}, got {subgoals.length}"
+  for subgoal in subgoals, prePf in prePfs do
+    subgoal.assign prePf
+  let pf ← instantiateMVars goal
+  if pf.hasLevelMVar then
+    let mctx ← getMCtx
+    if (collectLevelMVars {} pf).result.any (fun m => (mctx.getLevelDecl m).index ≥ lmvars) then
+      throwError "failed to instantiate all implicit arguments of {lem.declName}"
+  return pf
+
+/-- Try to use one registered positivity lemma to prove the strictness of `e`. -/
+def applyPositivityLemma (pα? : Option Q(PartialOrder $α)) (e : Q($α))
+    (lem : PositivityLemma) (prePfs : Array Expr) :
+    MetaM (Strictness zα e pα?) := do
+  match (dependent := true) pα? with
+  | some _ => (do
+      match lem.kind with
+      | .lt =>
+        return .positive <|← mkProof lem q(0 < $e) prePfs
+      | .le =>
+        return .nonnegative <|← mkProof lem q(0 ≤ $e) prePfs
+      | .ne =>
+        return .nonzero <|← mkProof lem q($e ≠ 0) prePfs
+      | .ne' =>
+        let pf : Q(0 ≠ $e) ← mkProof lem q(0 ≠ $e) prePfs
+        return .nonzero q(Ne.symm $pf)
+    )
+  | none => (do
+      match lem.kind with
+      | .ne =>
+        return .nonzero <|← mkProof lem q($e ≠ 0) prePfs
+      | .ne' =>
+        let pf : Q(0 ≠ $e) ← mkProof lem q(0 ≠ $e) prePfs
+        return .nonzero q(Ne.symm $pf)
+      | .lt | .le => return .none
+    )
+
+end Meta.Positivity
+namespace Meta.Positivity
+
+mutual
+
+/-- Try all registered positivity lemmas for `e`, unfolding its head if none match. -/
+partial def applyPositivityLemmas {u : Level} {α : Q(Type u)} (zα : Q(Zero $α))
+    (pα? : Option Q(PartialOrder «$α»)) (e : Q(«$α»)) :
+    PositivityM (Strictness zα e pα?) := do
+  let mut result := .none
+  let lemMap := positivityLemmaExt.getState (← getEnv)
+  let hasLemma? (v : Expr) : Bool :=
+    (getConstHeadAndArgs? v).any fun (head, args) =>
+      lemMap.contains { head, arity := args.size }
+  let e' ← if hasLemma? e then pure e else
+    withReducible <| whnfHeadPred e fun v => pure !(hasLemma? v)
+  let some (head, args) := getConstHeadAndArgs? e' | return .none
+  let key := { head, arity := args.size }
+  let some lems := lemMap.get? key | return .none
+  let provePremise (i : Nat) (kind : OrderRel) : PositivityM (Option Expr) := do
+    let some arg := args[i]? | return none
+    let ⟨_, β, arg⟩ ← inferTypeQ' arg
+    let some zβ ← synthInstanceQ? q(Zero $β) | return none
+    match kind with
+    | .lt =>
+      let some pβ ← synthInstanceQ? q(PartialOrder $β) | return none
+      assumeInstancesCommute
+      return (← core (zα := zβ) (some pβ) arg).toPositive
+    | .le =>
+      let some pβ ← synthInstanceQ? q(PartialOrder $β) | return none
+      assumeInstancesCommute
+      return (← core (zα := zβ) (some pβ) arg).toNonneg
+    | .ne =>
+      let pβ? ← synthInstanceQ? q(PartialOrder $β)
+      assumeInstancesCommute
+      return (← core (zα := zβ) pβ? arg).toNonzero
+    | .ne' =>
+      let pβ? ← synthInstanceQ? q(PartialOrder $β)
+      assumeInstancesCommute
+      return (← core (zα := zβ) pβ? arg).toNonzero.map fun pf => q(Ne.symm $pf)
+  for lem in lems do
+    -- The premises are proved inside `orElse`, so that they are skipped once `result` is
+    -- `.positive`, and so that an error only discards this lemma.
+    result ← orElse result do
+      let r : Strictness zα e pα? ← catchNone do
+        let some prePfs ←
+          (lem.premises.mapM fun (i, kind) => OptionT.mk <| provePremise i kind).run
+          | return .none
+        applyPositivityLemma zα pα? e lem prePfs
+      trace[Tactic.positivity.lemma] "{.ofConstName lem.declName}: {e} => {r.toString}"
+      return r
+  return result
+
+/-- Run each registered `positivity` extension and lemma on an expression, without consulting or
+updating the cache, and return the best `Strictness` result found. This returns `.none` if nothing
+can be proved. Extensions should call `Positivity.core` instead. -/
+partial def coreUncached {u : Level} {α : Q(Type u)} (zα : Q(Zero $α))
+    (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
+    PositivityM (Strictness zα e pα?) := withReducible do
   let mut result := .none
   trace[Tactic.positivity] "trying to prove positivity of {e}"
   for ext in ← (positivityExt.getState (← getEnv)).2.getMatch e do
@@ -583,6 +852,8 @@ def coreUncached (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
     catch err =>
       trace[Tactic.positivity] "{e} failed: {err.toMessageData}"
   trace[Tactic.positivity] "current result from positivity extensions: {result.toString}"
+  result ← orElse result <| applyPositivityLemmas zα pα? e
+  trace[Tactic.positivity] "current result from positivity lemmas: {result.toString}"
   match h : pα?, result with
   | some pα, res =>
     trace[Tactic.positivity] "{α} has some {pα}"
@@ -612,13 +883,14 @@ def coreUncached (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
     trace[Tactic.positivity] "{e} => {result.toString}"
     return result
 
-/-- Run each registered `positivity` extension on an expression `e`, and return the best
+/-- Run each registered `positivity` extension and lemma on an expression `e`, and return the best
 `Strictness` result found. Results, including failures, are cached, so each expression is
 analysed only once per `positivity` call.
 
 This fails if nothing can be proved about `e`: it never returns `.none`.
 Use `catchNone` to get `.none` instead of a failure. -/
-def core (pα? : Option Q(PartialOrder $α)) (e : Q($α)) : PositivityM (Strictness zα e pα?) := do
+partial def core {u : Level} {α : Q(Type u)} (zα : Q(Zero $α))
+    (pα? : Option Q(PartialOrder $α)) (e : Q($α)) : PositivityM (Strictness zα e pα?) := do
   let key : Expr × Bool := (e, pα?.isSome)
   let r ← do
     if let some r := (← get).cache[key]? then
@@ -632,11 +904,7 @@ def core (pα? : Option Q(PartialOrder $α)) (e : Q($α)) : PositivityM (Strictn
       pure r
   throwNone (pure r)
 
-private inductive OrderRel : Type
-| le : OrderRel -- `0 ≤ a`
-| lt : OrderRel -- `0 < a`
-| ne : OrderRel -- `a ≠ 0`
-| ne' : OrderRel -- `0 ≠ a`
+end
 
 end Meta.Positivity
 namespace Meta.Positivity
@@ -729,11 +997,14 @@ For each subexpression `e`, `positivity` will try to:
 
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
   based on its subexpressions (see the `positivity` attribute for more details), or
+* apply `@[positivity_lemma]`-tagged lemmas such as `Real.exp_pos`, proving their premises
+  recursively (see the `positivity_lemma` attribute for more details), or
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or
 * try showing `e : t` is nonnegative because there is a `CanonicallyOrderedAdd t` instance, or
 * use a local hypothesis of the form `0 ≤ e`, `0 < e` or `e ≠ 0`.
 
-This tactic is extensible. See the `positivity` attribute documentation for more details.
+This tactic is extensible. See the `positivity_lemma` and `positivity` attribute documentation
+for more details.
 
 * `positivity [t₁, …, tₙ]` first executes `have := t₁; …; have := tₙ` in the current goal,
   then runs `positivity`. This is useful when `positivity` needs derived premises such as `0 < y`
