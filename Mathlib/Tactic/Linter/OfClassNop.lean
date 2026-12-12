@@ -1,17 +1,27 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright (c) 2026 Michael Rothgang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Rothgang
 -/
 module
 
 public meta import Lean.Elab.Command
 public meta import Lean.Elab.InfoTree.Util
 public meta import Lean.Linter.Basic
+-- Import this linter explicitly to ensure that
+-- this file has a valid copyright header and module docstring.
+public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The `no-op ofClass` linter
 
 TODO: the declaration is not called RingHom.ofClass yet; the docs pretend it is already
+
+TODO: generalise to other bundled morphism projections!
+
 
 `RingHom.ofClass f` turns `f : F` with `[RingHomClass F α β]` into a bundled `α →+* β`.
 If `f` already is a `RingHom`, the call does nothing except clutter the term
@@ -20,14 +30,11 @@ If `f` already is a `RingHom`, the call does nothing except clutter the term
 This linter flags every elaborated term `RingHom.ofClass f` where the type of `f` is,
 up to reducible unfolding, `_ →+* _`:
 ```
-example (f : ℤ →+* ℚ) : ℤ →+* ℚ := RingHom.ofClass f  -- linted: write `f`
-example (e : ℤ ≃+* ℚ) : ℤ →+* ℚ := RingHom.ofClass e  -- fine
+example (f : ℤ →+* ℚ) : ℤ →+* ℚ := RingHom.ofClass f  -- write `f` instead
+example (e : ℤ ≃+* ℚ) : ℤ →+* ℚ := RingHom.ofClass e  -- allowed
 ```
 Since the linter inspects the info trees rather than the syntax, it sees through
 dot notation (`.ofClass f`) and macros.
-
-`RingHom` and `RingHom.ofClass` are referred to by name only, so this file does not import
-any algebra.
 -/
 
 open Lean Elab Command Meta
