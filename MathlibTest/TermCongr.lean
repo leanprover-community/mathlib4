@@ -194,6 +194,137 @@ example (a a' : Nat) (h : a = a') (n : Fin a) (n' : Fin a') (hn : HEq n n') :
 
 end SubsingletonDependence
 
+section DependentPi
+/-! Tests for congruence in the binding domain of dependent pi types. -/
+
+-- Issue #45265
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    ((a : α) → β α a) = ((a : α') → β α' a) :=
+  congr((a : $h) → β $h a)
+
+-- Without expected type
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') : True := by
+  have := congr((a : $h) → β $h a)
+  guard_hyp this :ₛ ((a : α) → β α a) = ((a : α') → β α' a)
+  trivial
+
+-- Universe polymorphism: Sort u → Sort v
+example {α α' : Sort u} {β : (α : Sort u) → α → Sort v} (h : α = α') :
+    ((a : α) → β α a) = ((a' : α') → β α' a') :=
+  congr((a : $h) → β $h a)
+
+-- `Type u → Prop` with `Iff` and `Eq`
+example {α α' : Type u} {P : (α : Type u) → α → Prop} (h : α = α') :
+    (∀ a : α, P α a) ↔ (∀ a' : α', P α' a') :=
+  congr(∀ a : $h, P $h a)
+
+example {α α' : Type u} {P : (α : Type u) → α → Prop} (h : α = α') :
+    (∀ a : α, P α a) = (∀ a' : α', P α' a') :=
+  congr(∀ a : $h, P $h a)
+
+-- `Prop` domain with `Iff` hole
+example {p q : Prop} {β : (p : Prop) → p → Type u} (h : p ↔ q) :
+    ((hp : p) → β p hp) = ((hq : q) → β q hq) :=
+  congr((hp : $h) → β $h hp)
+
+example {p q : Prop} {P : (p : Prop) → p → Prop} (h : p ↔ q) :
+    (∀ hp : p, P p hp) ↔ (∀ hq : q, P q hq) :=
+  congr(∀ hp : $h, P $h hp)
+
+-- `Subtype` domain
+example {s t : α → Prop} (h : s = t) (p : α → Prop) :
+    (∀ (n : Subtype s), p n) ↔ (∀ (n : Subtype t), p n) :=
+  congr(∀ (n : Subtype $h), p n)
+
+-- Body depending on bound variable directly (`Fin`, `Eq`, `Fin.mk`)
+example {n m : Nat} (h : n = m) :
+    ((a : Fin n) → Fin a.val) = ((a' : Fin m) → Fin a'.val) :=
+  congr((a : Fin $h) → Fin a.val)
+
+example {α α' : Type} (h : α = α') :
+    (∀ a : α, a = a) ↔ (∀ a' : α', a' = a') :=
+  congr(∀ a : $h, a = a)
+
+example {n m : Nat} (h : n = m) :
+    (∀ (k : Nat) (hk : k < n), (⟨k, hk⟩ : Fin n).val = k) ↔
+    (∀ (k : Nat) (hk : k < m), (⟨k, hk⟩ : Fin m).val = k) :=
+  congr(∀ (k : Nat) (hk : k < $h), (⟨k, hk⟩ : Fin $h).val = k)
+
+-- Nested dependent pi types
+example {α α' : Type u} {β : (α : Type u) → α → Type v}
+    {γ : (α : Type u) → (a : α) → β α a → Type w} (h : α = α') :
+    ((a : α) → (b : β α a) → γ α a b) =
+    ((a' : α') → (b' : β α' a') → γ α' a' b') :=
+  congr((a : $h) → (b : β $h a) → γ $h a b)
+
+example {α α' : Type} {β : (α : Type) → α → Type}
+    {P : (α : Type) → (a : α) → β α a → Prop} (h : α = α') :
+    (∀ (a : α) (b : β α a), P α a b) ↔ (∀ (a' : α') (b' : β α' a'), P α' a' b') :=
+  congr(∀ (a : $h) (b : β $h a), P $h a b)
+
+-- Dependent pi whose domain is itself a dependent pi
+example {α α' : Type} {β : (α : Type) → α → Type}
+    (P : (T : Type) → T → Prop) (h : α = α') :
+    (∀ f : (a : α) → β α a, P _ f) ↔ (∀ f' : (a' : α') → β α' a', P _ f') :=
+  congr(∀ f : ((a : $h) → β $h a), P _ f)
+
+-- Bound variable is itself a `Type`
+example {P Q : Type → Prop} (h : P = Q) (F : (α : Type) → α → Type) :
+    ((α : {T : Type // P T}) → (a : α.val) → F α.val a) =
+    ((α : {T : Type // Q T}) → (a : α.val) → F α.val a) :=
+  congr((α : {T : Type // $h T}) → (a : α.val) → F α.val a)
+
+-- Implicit, strict implicit, and instance implicit binders
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    ({a : α} → β α a) = ({a' : α'} → β α' a') :=
+  congr({a : $h} → β $h a)
+
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    (⦃a : α⦄ → β α a) = (⦃a' : α'⦄ → β α' a') :=
+  congr(⦃a : $h⦄ → β $h a)
+
+example {α α' : Type} {β : (α : Type) → [Subsingleton α] → Type} (h : α = α') :
+    ([Subsingleton α] → β α) = ([Subsingleton α'] → β α') :=
+  congr([Subsingleton $h] → β $h)
+
+example {p q : Prop} (h : p ↔ q) :
+    (∀ [Decidable p], (if p then 1 else 2) = 1) ↔
+    (∀ [Decidable q], (if q then 1 else 2) = 1) :=
+  congr(∀ [Decidable $h], (if $h then 1 else 2) = 1)
+
+-- `HEq` expected type
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    ((a : α) → β α a) ≍ ((a' : α') → β α' a') :=
+  congr((a : $h) → β $h a)
+
+-- Subsingleton-derived domain congruence
+example (f : Unit → Nat) (u v : Unit) (P : ∀ n, Fin n → Prop) :
+    (∀ x : Fin (f u), P (f u) x) ↔ (∀ x : Fin (f v), P (f v) x) :=
+  congr(∀ x : Fin (f _), P (f _) x)
+
+-- Inside an application
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    Nonempty ((a : α) → β α a) ↔ Nonempty ((a' : α') → β α' a') :=
+  congr(Nonempty ((a : $h) → β $h a))
+
+-- `let` expression inside body
+example {α α' : Type} {β : (α : Type) → α → Type} (h : α = α') :
+    ((a : α) → let x := a; β α x) = ((a' : α') → let x := a'; β α' x) :=
+  congr((a : $h) → let x := a; β $h x)
+
+/--
+error: Could not generate congruence between
+  α
+and
+  α'
+-/
+#guard_msgs in
+example {α α' : Type} {β : (α : Type) → α → Type} :
+    ((a : α) → β α a) = ((a' : α') → β α' a') :=
+  congr((a : _) → β _ a)
+
+end DependentPi
+
 section limitations
 /-! Tests to document current limitations. -/
 
@@ -207,17 +338,6 @@ to be definitionally equal to
 example {s t : α → Prop} (h : s = t) :
     (fun (n : Subtype s) => true) ≍ (fun (n : Subtype t) => true) :=
   congr(fun (n : Subtype $h) => true)
-
-/--
-error: Cannot generate congruence because we need
-  Subtype s
-to be definitionally equal to
-  Subtype t
--/
-#guard_msgs in
-example {s t : α → Prop} (h : s = t) (p : α → Prop) :
-    (∀ (n : Subtype s), p n) ↔ (∀ (n : Subtype t), p n) :=
-  congr(∀ (n : Subtype $h), p n)
 
 end limitations
 
