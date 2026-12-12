@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Algebra.Order.Field.Pointwise
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Integral of a 1-form along a path
@@ -44,6 +45,8 @@ We prove that `curveIntegral` behaves well with respect to
 
 * operations on `Path`s, see `curveIntegral_refl`, `curveIntegral_symm`, `curveIntegral_trans` etc;
 * algebraic operations on 1-forms, see `curveIntegral_add` etc.
+
+For line segments, we prove integrability criteria and a fundamental theorem of calculus.
 
 We also show that the derivative of `fun b ↦ ∫ᶜ x in Path.segment a b, ω x`
 has derivative `ω a` at `b = a`.
@@ -290,45 +293,6 @@ theorem curveIntegral_trans (h₁ : CurveIntegrable ω γab) (h₂ : CurveIntegr
   simp only [curveIntegral_def]
   norm_num
 
-theorem curveIntegralFun_segment [NormedSpace ℝ E] (ω : E → E →L[𝕜] F) (a b : E)
-    {t : ℝ} (ht : t ∈ I) : curveIntegralFun ω (.segment a b) t = ω (lineMap a b t) (b - a) := by
-  have := Path.eqOn_extend_segment a b
-  simp only [curveIntegralFun_def, this ht, derivWithin_congr this (this ht),
-    (hasDerivWithinAt_lineMap ..).derivWithin (uniqueDiffOn_Icc_zero_one t ht)]
-
-theorem curveIntegrable_segment [NormedSpace ℝ E] :
-    CurveIntegrable ω (.segment a b) ↔
-      IntervalIntegrable (fun t ↦ ω (lineMap a b t) (b - a)) volume 0 1 := by
-  rw [CurveIntegrable, intervalIntegrable_congr]
-  rw [uIoc_of_le zero_le_one]
-  exact .mono Ioc_subset_Icc_self fun _t ↦ curveIntegralFun_segment ω a b
-
-theorem curveIntegral_segment [NormedSpace ℝ E] [NormedSpace ℝ F] (ω : E → E →L[𝕜] F) (a b : E) :
-    ∫ᶜ x in .segment a b, ω x = ∫ t in 0..1, ω (lineMap a b t) (b - a) := by
-  rw [curveIntegral_def]
-  refine intervalIntegral.integral_congr fun t ht ↦ ?_
-  rw [uIcc_of_le zero_le_one] at ht
-  exact curveIntegralFun_segment ω a b ht
-
-@[simp]
-theorem curveIntegral_segment_const [NormedSpace ℝ E] [CompleteSpace F] (ω : E →L[𝕜] F) (a b : E) :
-    ∫ᶜ _ in .segment a b, ω = ω (b - a) := by
-  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
-  simp [curveIntegral_segment]
-
-/-- If `‖ω z‖ ≤ C` at all points of the segment `[a -[ℝ] b]`,
-then the curve integral `∫ᶜ x in .segment a b, ω x` has norm at most `C * ‖b - a‖`. -/
-theorem norm_curveIntegral_segment_le [NormedSpace ℝ E] {C : ℝ} (h : ∀ z ∈ [a -[ℝ] b], ‖ω z‖ ≤ C) :
-    ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ := calc
-  ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ * |1 - 0| := by
-    let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
-    rw [curveIntegral_segment]
-    refine intervalIntegral.norm_integral_le_of_norm_le_const fun t ht ↦ ?_
-    rw [segment_eq_image_lineMap] at h
-    rw [uIoc_of_le zero_le_one] at ht
-    apply_rules [(ω _).le_of_opNorm_le, mem_image_of_mem, Ioc_subset_Icc_self]
-  _ = C * ‖b - a‖ := by simp
-
 /-- If a 1-form `ω` is continuous on a set `s`,
 then it is curve integrable along any $C^1$ path in this set. -/
 theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set E}
@@ -341,6 +305,101 @@ theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set 
   · exact hγ.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one le_rfl
 
 end PathOperations
+
+/-!
+### Curve integrals along a segment
+-/
+
+section Segment
+
+variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : E} {ω : E → E →L[𝕜] F}
+
+theorem curveIntegralFun_segment (ω : E → E →L[𝕜] F) (a b : E) {t : ℝ} (ht : t ∈ I) :
+    curveIntegralFun ω (.segment a b) t = ω (lineMap a b t) (b - a) := by
+  have := Path.eqOn_extend_segment a b
+  simp only [curveIntegralFun_def, this ht, derivWithin_congr this (this ht),
+    (hasDerivWithinAt_lineMap ..).derivWithin (uniqueDiffOn_Icc_zero_one t ht)]
+
+theorem curveIntegrable_segment : CurveIntegrable ω (.segment a b) ↔
+      IntervalIntegrable (fun t ↦ ω (lineMap a b t) (b - a)) volume 0 1 := by
+  rw [CurveIntegrable, intervalIntegrable_congr]
+  rw [uIoc_of_le zero_le_one]
+  exact .mono Ioc_subset_Icc_self fun _t ↦ curveIntegralFun_segment ω a b
+
+@[simp] theorem curveIntegrable_segment_const (ω : E →L[𝕜] F) (a b : E) :
+    CurveIntegrable (fun _ : E ↦ ω) (.segment a b) :=
+  curveIntegrable_segment.mpr intervalIntegrable_const
+
+theorem curveIntegral_segment [NormedSpace ℝ F] (ω : E → E →L[𝕜] F) (a b : E) :
+    ∫ᶜ x in .segment a b, ω x = ∫ t in 0..1, ω (lineMap a b t) (b - a) := by
+  rw [curveIntegral_def]
+  refine intervalIntegral.integral_congr fun t ht ↦ ?_
+  rw [uIcc_of_le zero_le_one] at ht
+  exact curveIntegralFun_segment ω a b ht
+
+@[simp]
+theorem curveIntegral_segment_const [CompleteSpace F] (ω : E →L[𝕜] F) (a b : E) :
+    ∫ᶜ _ in .segment a b, ω = ω (b - a) := by
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  simp [curveIntegral_segment]
+
+/-- If `‖ω z‖ ≤ C` at all points of the segment `[a -[ℝ] b]`,
+then the curve integral `∫ᶜ x in .segment a b, ω x` has norm at most `C * ‖b - a‖`. -/
+theorem norm_curveIntegral_segment_le {C : ℝ} (h : ∀ z ∈ [a -[ℝ] b], ‖ω z‖ ≤ C) :
+    ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ := calc
+  ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ * |1 - 0| := by
+    let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+    rw [curveIntegral_segment]
+    refine intervalIntegral.norm_integral_le_of_norm_le_const fun t ht ↦ ?_
+    rw [segment_eq_image_lineMap] at h
+    rw [uIoc_of_le zero_le_one] at ht
+    apply_rules [(ω _).le_of_opNorm_le, mem_image_of_mem, Ioc_subset_Icc_self]
+  _ = C * ‖b - a‖ := by simp
+
+theorem ContinuousOn.curveIntegrable_segment (hω : ContinuousOn ω [a -[ℝ] b]) :
+    CurveIntegrable ω (.segment a b) :=
+  _root_.curveIntegrable_segment.mpr <|
+    ((hω.comp lineMap_continuous.continuousOn fun _ ↦ lineMap_mem_segment ℝ a b).clm_apply
+      continuousOn_const).intervalIntegrable_of_Icc zero_le_one
+
+theorem Continuous.curveIntegrable_segment (hω : Continuous ω) :
+    CurveIntegrable ω (.segment a b) := hω.continuousOn.curveIntegrable_segment
+
+/-- **Fundamental theorem of calculus along a line segment.** If `f : E → F` has Fréchet
+derivative `ω z` within `[a -[ℝ] b]` at every point `z ∈ [a -[ℝ] b]` and `ω` is curve integrable
+along `Path.segment a b`, then `∫ᶜ z in .segment a b, ω z = f b - f a`. -/
+theorem curveIntegral_segment_eq_sub_of_hasFDerivWithinAt [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], HasFDerivWithinAt f (ω z) [a -[ℝ] b] z)
+    (hω : CurveIntegrable ω (.segment a b)) :
+    ∫ᶜ z in .segment a b, ω z = f b - f a := by
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  have hline : MapsTo (lineMap a b) (Icc (0 : ℝ) 1) [a -[ℝ] b] :=
+    fun _ ↦ lineMap_mem_segment ℝ a b
+  have hfcont : ContinuousOn f [a -[ℝ] b] :=
+    fun z hz ↦ (hf z hz).continuousWithinAt
+  rw [curveIntegral_segment]
+  simpa using intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le zero_le_one
+    (hfcont.comp lineMap_continuous.continuousOn hline)
+    (fun t ht ↦ (((hf _ (hline (Ioo_subset_Icc_self ht))).restrictScalars ℝ).comp_hasDerivWithinAt
+      t hasDerivWithinAt_lineMap hline).hasDerivAt (Icc_mem_nhds ht.1 ht.2) |>.hasDerivWithinAt)
+    (curveIntegrable_segment.mp hω)
+
+/-- A `HasFDerivAt` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
+theorem curveIntegral_segment_eq_sub_of_hasFDerivAt [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], HasFDerivAt f (ω z) z)
+    (hω : CurveIntegrable ω (.segment a b)) :
+    ∫ᶜ z in .segment a b, ω z = f b - f a :=
+  curveIntegral_segment_eq_sub_of_hasFDerivWithinAt (fun z hz ↦ (hf z hz).hasFDerivWithinAt) hω
+
+/-- An `fderiv` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
+theorem curveIntegral_fderiv_segment [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], DifferentiableAt 𝕜 f z)
+    (hω : CurveIntegrable (fderiv 𝕜 f) (.segment a b)) :
+    ∫ᶜ z in .segment a b, fderiv 𝕜 f z = f b - f a :=
+  curveIntegral_segment_eq_sub_of_hasFDerivAt (fun z hz ↦ (hf z hz).hasFDerivAt) hω
+
+end Segment
 
 /-!
 ### Algebraic operations on the 1-form
