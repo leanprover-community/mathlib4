@@ -112,7 +112,7 @@ theorem submartingale [Preorder E] (hf : Martingale f ℱ μ) : Submartingale f 
 end Martingale
 
 section DiscreteOrder
-
+/-- With the discrete order, being a martingale is equivalent to being a submartingale -/
 local instance : PartialOrder E := ⊥
 
 theorem Martingale.toSubmartingale_discreteOrder [CompleteSpace E] (hf : Martingale f ℱ μ) :
@@ -378,7 +378,7 @@ end Submartingale
 namespace Martingale
 
 variable [CompleteSpace E]
-
+/-- With the discrete order, being a martingale is equivalent to being a submartingale -/
 local instance : PartialOrder E := ⊥
 
 theorem setIntegral_eq [SigmaFiniteFiltration μ ℱ] (hf : Martingale f ℱ μ) {i j : ι} (hij : i ≤ j)
@@ -512,28 +512,29 @@ end SubSuper
 
 section Martingale
 
+variable [CompleteSpace E] {f : ℕ → Ω → E}
+/-- With the discrete order, being a martingale is equivalent to being a submartingale -/
 local instance : PartialOrder E := ⊥
 
-theorem martingale_nat [CompleteSpace E] [IsFiniteMeasure μ]
-    {f : ℕ → Ω → E} (hadp : StronglyAdapted 𝒢 f)
+theorem martingale_nat [IsFiniteMeasure μ]
+    (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, f i =ᵐ[μ] μ[f (i + 1) | 𝒢 i]) :
     Martingale f 𝒢 μ :=
   (submartingale_nat hadp hint hf).toMartingale
 
-theorem martingale_of_setIntegral_eq_succ [CompleteSpace E] [IsFiniteMeasure μ] {f : ℕ → Ω → E}
+theorem martingale_of_setIntegral_eq_succ [IsFiniteMeasure μ]
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ)
     (hf : ∀ i, ∀ s : Set Ω, MeasurableSet[𝒢 i] s → ∫ ω in s, f i ω ∂μ = ∫ ω in s, f (i + 1) ω ∂μ) :
     Martingale f 𝒢 μ :=
   (submartingale_of_setIntegral_le_succ hadp hint hf).toMartingale
 
-theorem martingale_of_condExp_sub_eq_zero_nat [CompleteSpace E] [IsFiniteMeasure μ] {f : ℕ → Ω → E}
+theorem martingale_of_condExp_sub_eq_zero_nat [IsFiniteMeasure μ]
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ)
     (hf : ∀ i, μ[f (i + 1) - f i | 𝒢 i] =ᵐ[μ] 0) : Martingale f 𝒢 μ :=
   (submartingale_of_condExp_sub_nonneg_nat hadp hint fun i ↦ (hf i).symm).toMartingale
 
 /-- A predictable martingale is a.e. equal to its initial state. -/
-theorem Martingale.eq_zero_of_predictable [CompleteSpace E] [SigmaFiniteFiltration μ 𝒢]
-    {f : ℕ → Ω → E}
+theorem Martingale.eq_zero_of_predictable [SigmaFiniteFiltration μ 𝒢]
     (hfmgle : Martingale f 𝒢 μ) (hfadp : StronglyAdapted 𝒢 fun n => f (n + 1)) (n : ℕ) :
     f n =ᵐ[μ] f 0 :=
   Filter.EventuallyEq.symm
