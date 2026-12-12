@@ -25,14 +25,15 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primi
 
 ## Main results
 
-* `Module.Basis.span_repr_eq_range_applyₗ`: the coordinates of `v` in a basis generate the
-  ideal of values taken at `v` by the linear functionals;
-* `Module.Basis.isUnimodular_iff_span_repr_eq_top`: the coordinate characterisation of
-  unimodularity in the free case;
+* `Module.Basis.span_repr_eq_range_applyₗ`: the coordinates of `v` in a basis generate the ideal of
+  values taken at `v` by the linear functionals.
+* `Module.Basis.isUnimodular_iff_span_repr_eq_top`: the coordinate characterisation of unimodularity
+  in the free case.
+* `Module.Basis.isUnimodular_iff_isCoprime`: the coordinate characterisation of unimodularity for a
+  rank-two module.
 * `Module.IsUnimodular.exists_basis_zero_eq`: a unimodular vector of a rank-two module can be
-  completed to a basis;
-* `Module.Free.isUnimodular_one`: in a nonzero algebra that is free as a module, `1` is
-  unimodular.
+  completed to a basis.
+* `Module.Free.isUnimodular_one`: in a nonzero algebra that is free as a module, `1` is unimodular.
 
 ## References
 
@@ -43,29 +44,81 @@ public section
 
 namespace Module
 
-variable (R : Type*) [Semiring R] {M : Type*} [AddCommMonoid M] [Module R M]
+variable {R A F M N ι : Type*}
 
+section Semiring
+
+variable [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] {v : M}
+
+variable (R v) in
 /-- An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
 `1` at `v`. -/
-def IsUnimodular (v : M) : Prop := ∃ f : M →ₗ[R] R, f v = 1
-
-variable {R} {v : M}
+def IsUnimodular : Prop := ∃ f : M →ₗ[R] R, f v = 1
 
 theorem isUnimodular_iff : IsUnimodular R v ↔ ∃ f : M →ₗ[R] R, f v = 1 := Iff.rfl
 
 theorem isUnimodular_of_apply_eq_one {f : M →ₗ[R] R} (hf : f v = 1) : IsUnimodular R v := ⟨f, hf⟩
 
-end Module
+theorem IsUnimodular.ne_zero [Nontrivial R] (h : IsUnimodular R v) : v ≠ 0 := by
+  rintro rfl
+  simp [isUnimodular_iff] at h
 
-namespace Module.Basis
+theorem IsUnimodular.of_map [FunLike F M N] [LinearMapClass F R M N] {f : F}
+    (h : IsUnimodular R <| f v) : IsUnimodular R v :=
+  h.imp' (.comp · <| .ofClass f) fun _ ↦ id
+
+@[simp]
+theorem isUnimodular_map_iff [EquivLike F M N] [LinearEquivClass F R M N] (f : F) :
+    IsUnimodular R (f v) ↔ IsUnimodular R v :=
+  ⟨.of_map, fun _ ↦ .of_map <| by rwa [← LinearEquiv.coe_ofClass f, LinearEquiv.symm_apply_apply]⟩
+
+alias ⟨_, IsUnimodular.map⟩ := isUnimodular_map_iff
+
+theorem IsUnimodular.of_smul {G : Type*} [DistribSMul G M] [SMulCommClass G R M] {g : G}
+    (h : IsUnimodular R <| g • v) : IsUnimodular R v :=
+  h.of_map (f := DistribSMul.toLinearMap ..)
+
+@[simp]
+theorem isUnimodular_smul_iff {G : Type*} [Group G] [DistribMulAction G M] [SMulCommClass G R M]
+    (g : G) : IsUnimodular R (g • v) ↔ IsUnimodular R v :=
+  ⟨.of_smul, (·.map <| DistribMulAction.toLinearEquiv ..)⟩
+
+alias ⟨_, IsUnimodular.smul⟩ := isUnimodular_smul_iff
+
+theorem IsUnimodular.units_smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v :=
+  h.elim fun f hf ↦ .of_map (f := f.smulRight ↑u⁻¹) ⟨.id, by simp [u.smul_def, hf]⟩
+
+@[simp]
+theorem isUnimodular_units_smul_iff (u : Rˣ) : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
+  ⟨(by simpa using ·.units_smul u⁻¹), (·.units_smul u)⟩
+
+/-- A vector is unimodular iff its coordinates in a basis satisfy a Bézout identity. -/
+theorem Basis.isUnimodular_iff_exists_sum_repr_eq_one (b : Basis ι R M) :
+    IsUnimodular R v ↔ ∃ c : ι → R, (b.repr v).sum (fun i a ↦ a * c i) = 1 := by
+  simp [isUnimodular_iff, b.constr ℕ |>.surjective.exists, constr_apply]
+
+end Semiring
+
+section Ring
+
+variable [Ring R] [AddCommGroup M] [Module R M] {v : M}
+
+@[simp]
+theorem isUnimodular_neg_iff : IsUnimodular R (-v) ↔ IsUnimodular R v :=
+  isUnimodular_map_iff <| LinearEquiv.neg R
+
+alias ⟨_, IsUnimodular.neg⟩ := isUnimodular_neg_iff
+
+end Ring
 
 section CommSemiring
 
-variable {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
+variable [CommSemiring R] [AddCommMonoid M] [Module R M] {b : Basis ι R M} {v : M}
 
+variable (b v) in
 /-- The coordinates of `v` in a basis `b` generate the ideal of values taken at `v` by the linear
 functionals on `M`. In particular this ideal does not depend on `b`. -/
-theorem span_repr_eq_range_applyₗ {ι : Type*} (b : Basis ι R M) (v : M) :
+theorem Basis.span_repr_eq_range_applyₗ :
     Ideal.span (Set.range (b.repr v)) = LinearMap.range (LinearMap.applyₗ v) := by
   refine le_antisymm (Ideal.span_le.mpr ?_) ?_
   · rintro _ ⟨i, rfl⟩
@@ -78,43 +131,34 @@ theorem span_repr_eq_range_applyₗ {ι : Type*} (b : Basis ι R M) (v : M) :
 
 /-- Coordinate characterisation of unimodularity in the free case: given a basis `b`, the
 coordinates of `v` generate the unit ideal iff `v` is unimodular. -/
-theorem isUnimodular_iff_span_repr_eq_top {ι : Type*} {b : Basis ι R M} {v : M} :
+theorem Basis.isUnimodular_iff_span_repr_eq_top :
     IsUnimodular R v ↔ Ideal.span (Set.range (b.repr v)) = ⊤ := by
   simp [Ideal.eq_top_iff_one, span_repr_eq_range_applyₗ, isUnimodular_iff]
 
+/-- Coordinate characterisation of unimodularity for a rank-two module: a vector is unimodular iff
+its two coordinates in a basis are coprime. -/
+theorem Basis.isUnimodular_iff_isCoprime (b : Basis (Fin 2) R M) :
+    IsUnimodular R v ↔ IsCoprime (b.repr v 0) (b.repr v 1) := by
+  simp [b.isUnimodular_iff_exists_sum_repr_eq_one, Fin.exists_fin_succ_pi, Finsupp.sum_fintype,
+    IsCoprime, mul_comm]
+
 end CommSemiring
 
-section Algebra
+section CommRing
 
-variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Nontrivial A] [Algebra R A]
+variable [CommRing R] [AddCommGroup M] [Module R M] {v : M}
 
 /-- In a nonzero algebra that is free as a module, `1` is _unimodular_. -/
-theorem _root_.Module.Free.isUnimodular_one [Module.Free R A] : IsUnimodular R (1 : A) :=
-  isUnimodular_iff_span_repr_eq_top.mpr (Module.Free.chooseBasis R A).span_repr_one_eq_top
+theorem Free.isUnimodular_one [Nontrivial A] [Ring A] [Algebra R A] [Free R A] :
+    IsUnimodular R (1 : A) :=
+  Basis.isUnimodular_iff_span_repr_eq_top.mpr (chooseBasis R A).span_repr_one_eq_top
 
-end Algebra
-
-end Module.Basis
-
-namespace Module.IsUnimodular
-
-variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Free R M]
-
-/-- A unimodular vector of a rank-two module can be completed to a basis: it is the first
-vector of a basis. -/
-theorem exists_basis_zero_eq (hM : Module.finrank R M = 2) {v : M} (hv : IsUnimodular R v) :
+/-- A unimodular vector of a rank-two module is the first vector of some basis. -/
+theorem IsUnimodular.exists_basis_zero_eq (h : IsUnimodular R v) (b : Basis (Fin 2) R M) :
     ∃ e : Basis (Fin 2) R M, e 0 = v := by
-  have : Nontrivial R := not_subsingleton_iff_nontrivial.mp fun _ ↦ by simp at hM
-  have : Module.Finite R M := Module.finite_of_finrank_eq_succ hM
-  obtain ⟨f, hf⟩ := isUnimodular_iff.mp hv
-  let b := (Module.Free.chooseBasis R M).reindex
-    (Fintype.equivFinOfCardEq ((Module.finrank_eq_card_chooseBasisIndex R M).symm.trans hM))
-  let N : Matrix (Fin 2) (Fin 2) R := !![b.repr v 0, -(f (b 1)); b.repr v 1, f (b 0)]
-  have hdet : N.det = 1 := by
-    rw [Matrix.det_fin_two_of, neg_mul, sub_neg_eq_add, mul_comm (f (b 1)) (b.repr v 1), ← hf]
-    conv_rhs => rw [← b.sum_repr v]
-    rw [map_sum, Fin.sum_univ_two, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-  refine ⟨b.map (Matrix.toLinearEquiv b N (hdet ▸ isUnit_one)), ?_⟩
-  simpa [N] using (Fin.sum_univ_two fun i ↦ b.repr v i • b i).symm.trans (b.sum_repr v)
+  rcases b.isUnimodular_iff_isCoprime.mp h |>.exists_SL2_col 0 with ⟨g, hg⟩
+  exact ⟨b.map <| g.val.toLinearEquiv b <| by simp, by simpa [b.ext_elem_iff] using hg⟩
 
-end Module.IsUnimodular
+end CommRing
+
+end Module
