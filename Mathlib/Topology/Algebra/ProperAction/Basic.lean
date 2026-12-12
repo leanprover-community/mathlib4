@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 /-!
 # Proper group action
 
-In this file we define proper action of a group on a topological space, and we prove that in this
+In this file we define proper actions of a group on a topological space, and we prove that in this
 case the quotient space is T2. We also give equivalent definitions of proper action using
 ultrafilters and show the transfer of proper action to a closed subgroup.
 
@@ -279,7 +279,7 @@ lemma ProperSMul.isCompact_setOfPred_inter_nonempty
     exact ((ProperSMul.isProperMap_smul_pair (G := G)).isCompact_preimage (hV.prod hU)).image
       continuous_fst
   ext g
-  suffices (∃ v, v ∈ g • U ∧ v ∈ V) ↔ ∃ u, g • u ∈ V ∧ u ∈ U by simpa
+  suffices (∃ v, v ∈ g • U ∧ v ∈ V) ↔ ∃ u, g • u ∈ V ∧ u ∈ U by simpa [Set.Nonempty]
   rw [← (MulAction.toPerm g).exists_congr_right]
   simp [and_comm]
 

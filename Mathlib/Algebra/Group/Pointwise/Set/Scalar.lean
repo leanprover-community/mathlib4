@@ -153,6 +153,14 @@ end SMul
 section SMulSet
 variable [SMul α β] {s t t₁ t₂ : Set β} {a : α} {b : β} {x y : β}
 
+@[to_additive (attr := simp)]
+theorem forall_mem_smul_set {p : β → Prop} : (∀ x ∈ a • t, p x) ↔ ∀ x ∈ t, p (a • x) :=
+  forall_mem_image
+
+@[to_additive (attr := simp)]
+theorem exists_mem_smul_set {p : β → Prop} : (∃ x ∈ a • t, p x) ↔ ∃ x ∈ t, p (a • x) :=
+  exists_mem_image
+
 @[to_additive] lemma image_smul : (fun x ↦ a • x) '' t = a • t := rfl
 
 scoped[Pointwise] attribute [simp] Set.image_smul Set.image_vadd
