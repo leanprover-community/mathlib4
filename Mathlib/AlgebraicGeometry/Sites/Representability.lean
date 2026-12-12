@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Representability of schemes is a local property
 
@@ -18,7 +21,7 @@ locally representable.
 
 ## Main result
 
-- `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
+* `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
   Suppose
   * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
   * X : ι → Sch is a family of schemes

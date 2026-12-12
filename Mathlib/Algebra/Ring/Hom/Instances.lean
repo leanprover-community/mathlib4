@@ -10,6 +10,9 @@ public import Mathlib.Algebra.GroupWithZero.Hom.Instances
 public import Mathlib.Algebra.Ring.FunLike
 public import Mathlib.Tactic.FastInstance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring instances on spaces of zero-preserving morphisms
 -/

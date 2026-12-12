@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Well-founded relations
 
@@ -45,9 +48,11 @@ theorem acc_iff_isEmpty_descending_chain {α} {r : α → α → Prop} {x : α} 
   rw [nonempty_subtype]
   exact not_acc_iff_exists_descending_chain
 
-/-- A relation is well-founded iff it doesn't have any infinite descending chain.
+/--
+A relation is well-founded iff it doesn't have any infinite descending chain.
 
-See `RelEmbedding.wellFounded_iff_isEmpty` for a version in terms of relation embeddings. -/
+See `RelEmbedding.wellFounded_iff_isEmpty` for a version in terms of relation embeddings.
+-/
 theorem wellFounded_iff_isEmpty_descending_chain {α} {r : α → α → Prop} :
     WellFounded r ↔ IsEmpty { f : ℕ → α // ∀ n, r (f (n + 1)) (f n) } where
   mp := fun ⟨h⟩ ↦ ⟨fun ⟨f, hf⟩ ↦ (acc_iff_isEmpty_descending_chain.mp (h (f 0))).false ⟨f, rfl, hf⟩⟩
@@ -114,11 +119,13 @@ theorem not_leftTotal (wf : WellFounded (Function.swap r)) [Nonempty α] :
   specialize ha b (Set.mem_univ b)
   contradiction
 
-/-- A minimal element of a nonempty set in a well-founded order.
+/--
+A minimal element of a nonempty set in a well-founded order.
 
 If you're working with a nonempty linear order, consider defining a
 `ConditionallyCompleteLinearOrderBot` instance via
-`WellFoundedLT.conditionallyCompleteLinearOrderBot` and using `Inf` instead. -/
+`WellFoundedLT.conditionallyCompleteLinearOrderBot` and using `Inf` instead.
+-/
 noncomputable def min {r : α → α → Prop} (H : WellFounded r) (s : Set α) (h : s.Nonempty) : α :=
   Classical.choose (H.has_min s h)
 
@@ -321,15 +328,18 @@ noncomputable def argmin [Nonempty α] : α :=
 theorem not_lt_argmin [Nonempty α] (a : α) : ¬f a < f (argmin f) :=
   WellFounded.not_lt_min (InvImage.wf f wellFounded_lt) _ (Set.mem_univ a)
 
-/-- Given a function `f : α → β` where `β` carries a well-founded `<`, and a non-empty subset `s`
+/--
+Given a function `f : α → β` where `β` carries a well-founded `<`, and a non-empty subset `s`
 of `α`, this is an element of `s` whose image under `f` is minimal in the sense of
 `Function.not_lt_argminOn`.
 
 See also `Set.Finite.exists_minimalFor` and related lemmas for the case when `α` or `s` is finite.
 
-TODO Consider removing this definition in favour of `exists_minimalFor_of_wellFoundedLT`. -/
+TODO Consider removing this definition in favour of `exists_minimalFor_of_wellFoundedLT`.
+-/
 @[to_dual
-/-- Given a function `f : α → β` where `β` carries a well-founded `>`, and a non-empty subset `s`
+/--
+Given a function `f : α → β` where `β` carries a well-founded `>`, and a non-empty subset `s`
 of `α`, this is an element of `s` whose image under `f` is maximal in the sense of
 `Function.not_argmaxOn_lt`.
 

@@ -19,13 +19,11 @@ $$ G = ⋃_{i = 1}^n C_i g_i. $$
 
 * `Subgroup.exists_finiteIndex_of_leftCoset_cover`
   at least one subgroup $C_i$ has finite index in $G$.
-
 * `Subgroup.leftCoset_cover_filter_finiteIndex`
   the cosets of subgroups of infinite index may be omitted from the covering.
 
 * `Subgroup.exists_index_le_card_of_leftCoset_cover` :
   the index of (at least) one of these subgroups does not exceed $n$.
-
 * `Subgroup.one_le_sum_inv_index_of_leftCoset_cover` :
   the sum of the inverses of the indexes of the $C_i$ is greater than or equal to 1.
 
@@ -41,7 +39,7 @@ A corollary of `Subgroup.exists_finiteIndex_of_leftCoset_cover` is:
 This can be used to show that an algebraic extension of fields is determined by the
 set of all minimal polynomials (not proved here).
 
-[1] [Neumann-1954], *Groups Covered By Permutable Subsets*, Lemma 4.1
+[1] [Neumann-1954], _Groups Covered By Permutable Subsets_, Lemma 4.1
 [2] <https://mathoverflow.net/a/17398/3332>
 [3] <http://alpha.math.uga.edu/~pete/Neumann54.pdf>
 -/

@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local frames in a vector bundle
 
@@ -126,8 +129,8 @@ variable (I F n) in
 /--
 A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff
 
-- the section values `s i x` form a basis for each `x ∈ U`,
-- each section `s i` is `C^k` on `U`.
+* the section values `s i x` form a basis for each `x ∈ U`,
+* each section `s i` is `C^k` on `U`.
 -/
 structure IsLocalFrameOn (s : ι → (x : M) → V x) (u : Set M) where
   linearIndependent {x : M} (hx : x ∈ u) : LinearIndependent 𝕜 (s · x)
@@ -336,10 +339,12 @@ def basisAt (hx : x ∈ e.baseSet) : Basis ι 𝕜 (V x) :=
   b.map (e.linearEquivAt (R := 𝕜) x hx).symm
 
 open scoped Classical in
-/-- The local frame on `V` induced by a compatible local trivialization `e` of `V` and a basis
+/--
+The local frame on `V` induced by a compatible local trivialization `e` of `V` and a basis
 `b` of the model fiber `F`. Use `e.localFrame b i` to access the `i`-th section in that frame.
 
-If `x` is outside of `e.baseSet`, this returns the junk value 0. -/
+If `x` is outside of `e.baseSet`, this returns the junk value 0.
+-/
 def localFrame : ι → (x : M) → V x :=
   fun i x ↦ if hx : x ∈ e.baseSet then e.basisAt b hx i else 0
 
@@ -379,9 +384,11 @@ lemma _root_.contMDiffAt_localFrame_of_mem (i : ι) (hx : x ∈ e.baseSet) :
 variable [ContMDiffVectorBundle 1 F V I]
 
 variable (I) in
-/-- Coefficients of a section `s` of `V` w.r.t. the local frame `b.localFrame e i`.
+/--
+Coefficients of a section `s` of `V` w.r.t. the local frame `b.localFrame e i`.
 
-If x is outside of `e.baseSet`, this returns the junk value 0. -/
+If x is outside of `e.baseSet`, this returns the junk value 0.
+-/
 def localFrameCoeff (i : ι) : Π x : M, (V x →ₗ[𝕜] 𝕜) :=
   (e.isLocalFrameOn_localFrame_baseSet I 1 b).coeff i
 
@@ -455,7 +462,7 @@ end Bundle.Trivialization
 /-! ### Determining smoothness of a section via its local frame coefficients
 We show that for finite rank bundles over a complete field, a section is smooth iff its coefficients
 in a local frame induced by a local trivialisation are. In many contexts, this statement holds for
-*any* local frame (e.g., for all real bundles which admit a continuous bundle metric, as is
+_any_ local frame (e.g., for all real bundles which admit a continuous bundle metric, as is
 proven in `OrthonormalFrame.lean`).
 -/
 

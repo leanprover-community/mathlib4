@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.FormalMultilinearSeries
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Iterated derivatives of a function
 
@@ -22,7 +25,7 @@ Note that, in domains, there may be several choices of possible derivative, so w
 arbitrary choice in the definition.
 
 We also define a predicate `HasFTaylorSeriesUpTo` (and its localized version
-`HasFTaylorSeriesUpToOn`), saying that a sequence of multilinear maps is *a* sequence of
+`HasFTaylorSeriesUpToOn`), saying that a sequence of multilinear maps is _a_ sequence of
 derivatives of `f`. Contrary to `iteratedFDerivWithin`, it accommodates well the
 non-uniqueness of derivatives.
 
@@ -34,7 +37,6 @@ Let `f : E → F` be a map between normed vector spaces over a nontrivially norm
   of iterated derivatives of `f`, up to the `n`-th term (where `n` is a natural number or `∞`).
 * `HasFTaylorSeriesUpToOn n f p s`: same thing, but inside a set `s`. The notion of derivative
   is now taken inside `s`. In particular, derivatives don't have to be unique.
-
 * `iteratedFDerivWithin 𝕜 n f s x` is an `n`-th derivative of `f` over the field `𝕜` on the
   set `s` at the point `x`. It is a continuous multilinear map from `E^n` to `F`, defined as a
   derivative within `s` of `iteratedFDerivWithin 𝕜 (n-1) f s` if one exists, and `0` otherwise.
@@ -590,11 +592,13 @@ theorem iteratedFDerivWithin_eventually_congr_set (h : s =ᶠ[𝓝 x] t) (n : �
     iteratedFDerivWithin 𝕜 n f s =ᶠ[𝓝 x] iteratedFDerivWithin 𝕜 n f t :=
   iteratedFDerivWithin_eventually_congr_set' x (h.filter_mono inf_le_left) n
 
-/-- If two sets coincide in a punctured neighborhood of `x`,
+/--
+If two sets coincide in a punctured neighborhood of `x`,
 then the corresponding iterated derivatives are equal.
 
 Note that we also allow to puncture the neighborhood of `x` at `y`.
-If `y ≠ x`, then this is a no-op. -/
+If `y ≠ x`, then this is a no-op.
+-/
 theorem iteratedFDerivWithin_congr_set' {y} (h : s =ᶠ[𝓝[{y}ᶜ] x] t) (n : ℕ) :
     iteratedFDerivWithin 𝕜 n f s x = iteratedFDerivWithin 𝕜 n f t x :=
   (iteratedFDerivWithin_eventually_congr_set' y h n).self_of_nhds

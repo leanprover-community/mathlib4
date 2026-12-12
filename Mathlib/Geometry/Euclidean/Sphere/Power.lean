@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 import Mathlib.Geometry.Euclidean.Angle.Sphere
 import Mathlib.Geometry.Euclidean.Similarity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Power of a point (intersecting chords and secants)
 

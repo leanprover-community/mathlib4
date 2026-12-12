@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction principles involving factorizations
 -/

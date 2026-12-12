@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Abelian subcategories of triangulated categories
 
@@ -24,7 +27,7 @@ is an abelian category if the following conditions are satisfied:
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*, 1.2][bbd-1982]
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_, 1.2]
 -/
 
 @[expose] public section
