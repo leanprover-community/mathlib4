@@ -176,6 +176,8 @@ theorem equivalent_weightedSumSquares (Q : QuadraticForm K V) :
   let ⟨v, hv₁⟩ := exists_orthogonal_basis (associated_isSymm _ Q)
   ⟨_, ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
 
+@[deprecated "use `QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate`"
+  (since := "2026-12-03")]
 theorem equivalent_weightedSumSquares_units_of_nondegenerate' (Q : QuadraticForm K V)
     (hQ : (associated (R := K) Q).SeparatingLeft) :
     ∃ w : Fin (Module.finrank K V) → Kˣ, Equivalent Q (weightedSumSquares K w) := by
