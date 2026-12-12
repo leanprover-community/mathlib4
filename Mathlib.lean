@@ -4846,6 +4846,7 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import Mathlib.Geometry.Euclidean.Angle.Sphere
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.BoundedVariation
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Conformal
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
