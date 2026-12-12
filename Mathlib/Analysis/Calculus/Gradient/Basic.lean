@@ -370,7 +370,7 @@ theorem hasGradientAt_const : HasGradientAt (fun _ => c) 0 x :=
 @[to_fun gradient_fun_const]
 theorem gradient_const : ∇ (const F c) x = 0 := by simp [gradient]
 
-@[to_fun (attr := simp)]
+@[to_fun (attr := simp) gradient_fun_const']
 theorem gradient_const' : ∇ (const F c) = 0 := funext fun x ↦ gradient_const x c
 
 end Const

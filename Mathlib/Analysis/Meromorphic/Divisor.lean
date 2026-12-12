@@ -349,7 +349,7 @@ theorem divisor_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
         (fun i hi ↦ h₂f i (mem_insert_of_mem hi))]
 
 /-- The divisor of the inverse is the negative of the divisor. -/
-@[to_fun (attr := simp)]
+@[to_fun (attr := simp) divisor_fun_inv]
 theorem divisor_inv {f : 𝕜 → 𝕜} :
     divisor f⁻¹ U = -divisor f U := by
   ext z
