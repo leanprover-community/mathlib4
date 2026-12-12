@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structures on the type of nonnegative elements
 -/
@@ -54,7 +57,8 @@ protected noncomputable abbrev conditionallyCompleteLinearOrder [ConditionallyCo
 
 This instance uses data fields from `Subtype.linearOrder` to help type-class inference.
 The `Set.Ici` data fields are definitionally equal, but that requires unfolding semireducible
-definitions, so type-class inference won't see this. -/
+definitions, so type-class inference won't see this.
+-/
 protected noncomputable abbrev conditionallyCompleteLinearOrderBot
     [ConditionallyCompleteLinearOrder α] (a : α) :
     ConditionallyCompleteLinearOrderBot { x : α // a ≤ x } :=

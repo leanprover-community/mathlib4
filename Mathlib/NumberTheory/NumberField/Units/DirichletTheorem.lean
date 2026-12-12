@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dirichlet theorem on the group of units of a number field
 
@@ -20,9 +23,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 ## Main definitions
 
 * `NumberField.Units.rank`: the unit rank of the number field `K`.
-
 * `NumberField.Units.fundSystem`: a fundamental system of units of `K`.
-
 * `NumberField.Units.basisModTorsion`: a `ℤ`-basis of `(𝓞 K)ˣ ⧸ (torsion K)`
   as an additive `ℤ`-module.
 
@@ -30,7 +31,6 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-
 * `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
@@ -160,7 +160,7 @@ theorem log_le_of_logEmbedding_le {r : ℝ} {x : (𝓞 K)ˣ} (hr : 0 ≤ r)
     · refine (sum_le_card_nsmul univ _ _
         (fun w _ ↦ logEmbedding_component_le hr h w)).trans ?_
       rw [nsmul_eq_mul]
-      refine mul_le_mul ?_ le_rfl hr (Fintype.card (InfinitePlace K)).cast_nonneg
+      gcongr
       simp
   · have hyp := logEmbedding_component_le hr h ⟨w, hw⟩
     rw [logEmbedding_component, abs_mul, Nat.abs_cast] at hyp

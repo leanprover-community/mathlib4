@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplicial cones
 
@@ -26,7 +29,7 @@ However, when the cone is also generating, its generators linearly span the modu
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 @[expose] public section

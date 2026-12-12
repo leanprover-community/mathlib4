@@ -211,7 +211,7 @@ theorem norm_smulRightL (c : StrongDual 𝕜 E) [Nontrivial Fₗ] :
 lemma norm_smulRightL_le : ‖StrongDual.smulRightL 𝕜 E Fₗ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun c x ↦ by simp
 
-/-! ### Composition with isometries -/
+/-! ## Composition with isometries -/
 
 /-- Precomposition with a linear isometry preserves the operator norm. -/
 @[simp]

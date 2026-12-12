@@ -448,7 +448,7 @@ lemma IsLocalization.Away.tensorProductEquivTMulRight_tmul (g : A) (B : Type*) [
       (Localization.Away ((1 : S) ⊗ₜ[R] g)) := by
     simp only [Submonoid.map_powers, Algebra.TensorProduct.includeRight_apply]
     infer_instance
-  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul _ _ _ _ _ _
+  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul ..
 
 namespace IsLocalization.Away
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Row and column matrices
 
@@ -365,22 +368,22 @@ theorem submatrix_updateCol_equiv [DecidableEq o] [DecidableEq n] (A : Matrix m 
 theorem updateRow_reindex [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : l) (r : o → α)
     (e : m ≃ l) (f : n ≃ o) :
     updateRow (reindex e f A) i r = reindex e f (A.updateRow (e.symm i) fun j => r (f j)) :=
-  updateRow_submatrix_equiv _ _ _ _ _
+  updateRow_submatrix_equiv ..
 
 theorem reindex_updateRow [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : m) (r : n → α)
     (e : m ≃ l) (f : n ≃ o) :
     reindex e f (A.updateRow i r) = updateRow (reindex e f A) (e i) fun i => r (f.symm i) :=
-  submatrix_updateRow_equiv _ _ _ _ _
+  submatrix_updateRow_equiv ..
 
 theorem updateCol_reindex [DecidableEq o] [DecidableEq n] (A : Matrix m n α) (j : o) (c : l → α)
     (e : m ≃ l) (f : n ≃ o) :
     updateCol (reindex e f A) j c = reindex e f (A.updateCol (f.symm j) fun i => c (e i)) :=
-  updateCol_submatrix_equiv _ _ _ _ _
+  updateCol_submatrix_equiv ..
 
 theorem reindex_updateCol [DecidableEq o] [DecidableEq n] (A : Matrix m n α) (j : n) (c : m → α)
     (e : m ≃ l) (f : n ≃ o) :
     reindex e f (A.updateCol j c) = updateCol (reindex e f A) (f j) fun i => c (e.symm i) :=
-  submatrix_updateCol_equiv _ _ _ _ _
+  submatrix_updateCol_equiv ..
 
 theorem single_eq_updateRow_zero [DecidableEq m] [DecidableEq n] [Zero α] (i : m) (j : n) (r : α) :
     single i j r = updateRow 0 i (Pi.single j r) :=
