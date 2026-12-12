@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-public import Mathlib.Algebra.Order.Nonneg.Order
+public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Data.Nat.Cast.Order.Basic
+public import Mathlib.Order.Hom.Basic
+public import Mathlib.Tactic.Lift
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -19,10 +21,13 @@ set_option doc.verso.suggestions false
 /-!
 # The type of nonnegative elements
 
-This file defines instances and prove some properties about the nonnegative elements
-`Nonneg α` of an arbitrary type `α`.
+This file endows the type `Nonneg α` of nonnegative elements of `α` with the order, lattice and
+algebraic structures inherited from `α`, and proves basic `simp`/`norm_cast` lemmas about them.
 
-Currently we only state instances and states some `simp`/`norm_cast` lemmas.
+The conditionally complete lattice structure is in
+`Mathlib/Algebra/Order/Nonneg/CompleteLattice.lean`, the images of intervals under the coercion in
+`Mathlib/Algebra/Order/Nonneg/Interval.lean`, and the ordered algebraic structures in
+`Mathlib/Algebra/Order/Nonneg/Ring.lean`.
 
 When `α` is `ℝ`, this will give us some properties about `ℝ≥0`.
 -/
@@ -36,6 +41,136 @@ assert_not_exists mem_upperBounds
 variable {α : Type*}
 
 namespace Nonneg
+
+/-! ## Order structure -/
+
+section LE
+variable [Zero α] [LE α]
+
+instance instCanLift : CanLift α (Nonneg α) val (0 ≤ ·) where prf x hx := ⟨⟨x, hx⟩, rfl⟩
+
+end LE
+
+section Preorder
+variable [Zero α] [Preorder α] {a b : Nonneg α} {x y : α}
+
+instance : Preorder (Nonneg α) := fast_instance% Preorder.lift val
+
+@[simp, norm_cast, gcongr] lemma val_le_val : (a : α) ≤ b ↔ a ≤ b := .rfl
+@[simp, norm_cast, gcongr] lemma val_lt_val : (a : α) < b ↔ a < b := .rfl
+
+@[simp, gcongr] lemma mk_le_mk {hx : 0 ≤ x} {hy : 0 ≤ y} : mk x hx ≤ mk y hy ↔ x ≤ y := .rfl
+@[simp, gcongr] lemma mk_lt_mk {hx : 0 ≤ x} {hy : 0 ≤ y} : mk x hx < mk y hy ↔ x < y := .rfl
+
+instance : Inhabited (Nonneg α) := ⟨⟨0, le_rfl⟩⟩
+
+instance [DecidableLE α] : DecidableLE (Nonneg α) := fun _ _ ↦ decidable_of_iff _ val_le_val
+instance [DecidableLT α] : DecidableLT (Nonneg α) := fun _ _ ↦ decidable_of_iff _ val_lt_val
+
+lemma monotone_val : Monotone (val : Nonneg α → α) := fun _ _ ↦ id
+lemma strictMono_val : StrictMono (val : Nonneg α → α) := fun _ _ ↦ id
+
+/-- The coercion `Nonneg α → α` as an order embedding. -/
+@[simps] def valOrderEmbedding : Nonneg α ↪o α where
+  toFun := val
+  inj' := val_injective
+  map_rel_iff' := val_le_val
+
+instance : OrderBot (Nonneg α) where
+  bot := ⟨0, le_rfl⟩
+  bot_le a := a.val_nonneg
+
+@[simp] lemma val_bot : ((⊥ : Nonneg α) : α) = 0 := rfl
+
+lemma bot_eq : (⊥ : Nonneg α) = ⟨0, le_rfl⟩ := rfl
+
+instance [DenselyOrdered α] : DenselyOrdered (Nonneg α) where
+  dense a _ h := by
+    obtain ⟨c, hac, hcb⟩ := exists_between (val_lt_val.2 h)
+    exact ⟨⟨c, a.val_nonneg.trans hac.le⟩, hac, hcb⟩
+
+end Preorder
+
+section PartialOrder
+variable [Zero α]
+
+instance [PartialOrder α] : PartialOrder (Nonneg α) :=
+  fast_instance% .lift val val_injective
+
+instance [LinearOrder α] : LinearOrder (Nonneg α) :=
+  fast_instance% @.lift (Nonneg α) _ _
+    ⟨fun x y ↦ ⟨max x.val y.val, max_rec' _ x.val_nonneg y.val_nonneg⟩⟩
+    ⟨fun x y ↦ ⟨min x.val y.val, min_rec' _ x.val_nonneg y.val_nonneg⟩⟩ val val_injective
+    (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [PartialOrder α] [NoMaxOrder α] : NoMaxOrder (Nonneg α) where
+  exists_gt a := let ⟨b, hb⟩ := exists_gt a.val; ⟨⟨b, a.val_nonneg.trans hb.le⟩, hb⟩
+
+end PartialOrder
+
+section SemilatticeSup
+variable [Zero α] [SemilatticeSup α]
+
+instance : Max (Nonneg α) where
+  max a b := ⟨a.val ⊔ b.val, le_sup_of_le_left a.val_nonneg⟩
+
+@[simp, norm_cast]
+lemma val_sup (a b : Nonneg α) : ((a ⊔ b : Nonneg α) : α) = (a : α) ⊔ (b : α) := rfl
+
+instance : SemilatticeSup (Nonneg α) :=
+  fast_instance% val_injective.semilatticeSup _ .rfl .rfl fun _ _ ↦ rfl
+
+/-- The function `a ↦ max a 0` of type `α → Nonneg α`. -/
+def toNonneg (a : α) : (Nonneg α) :=
+  ⟨max a 0, le_sup_right⟩
+
+@[simp]
+lemma coe_toNonneg {a : α} : (toNonneg a : α) = max a 0 :=
+  rfl
+
+@[simp]
+lemma toNonneg_of_nonneg {a : α} (h : 0 ≤ a) : toNonneg a = ⟨a, h⟩ := by simp [toNonneg, h]
+
+@[simp]
+lemma toNonneg_coe {a : Nonneg α} : toNonneg (a : α) = a :=
+  toNonneg_of_nonneg a.val_nonneg
+
+@[simp]
+lemma toNonneg_le {a : α} {b : Nonneg α} : toNonneg a ≤ b ↔ a ≤ b := by
+  obtain ⟨b, hb⟩ := b
+  simp [toNonneg, hb]
+
+end SemilatticeSup
+
+section SemilatticeInf
+variable [Zero α] [SemilatticeInf α]
+
+instance : Min (Nonneg α) where
+  min a b := ⟨a.val ⊓ b.val, le_inf a.val_nonneg b.val_nonneg⟩
+
+@[simp, norm_cast]
+lemma val_inf (a b : Nonneg α) : ((a ⊓ b : Nonneg α) : α) = (a : α) ⊓ (b : α) := rfl
+
+instance : SemilatticeInf (Nonneg α) :=
+  fast_instance% val_injective.semilatticeInf _ .rfl .rfl fun _ _ ↦ rfl
+
+end SemilatticeInf
+
+instance [Zero α] [Lattice α] : Lattice (Nonneg α) :=
+  fast_instance% val_injective.lattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+instance [Zero α] [DistribLattice α] : DistribLattice (Nonneg α) :=
+  fast_instance% val_injective.distribLattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+section LinearOrder
+variable [Zero α] [LinearOrder α]
+
+@[simp] lemma toNonneg_lt {a : Nonneg α} {b : α} : a < toNonneg b ↔ ↑a < b := by
+  obtain ⟨a, ha⟩ := a; simp [toNonneg, ha.not_gt]
+
+end LinearOrder
+
+/-! ## Algebraic structure -/
 
 instance zero [Zero α] [Preorder α] : Zero (Nonneg α) :=
   ⟨⟨0, le_rfl⟩⟩
@@ -242,47 +377,16 @@ instance commMonoidWithZero : CommMonoidWithZero (Nonneg α) := inferInstance
 
 end CommSemiring
 
-section SemilatticeSup
-variable [Zero α] [SemilatticeSup α]
+section Sub
+variable [Zero α] [SemilatticeSup α] [Sub α]
 
-/-- The function `a ↦ max a 0` of type `α → Nonneg α`. -/
-def toNonneg (a : α) : (Nonneg α) :=
-  ⟨max a 0, le_sup_right⟩
+instance : Sub (Nonneg α) where sub x y := toNonneg (x - y)
 
 @[simp]
-theorem coe_toNonneg {a : α} : (toNonneg a : α) = max a 0 :=
-  rfl
-
-@[simp]
-theorem toNonneg_of_nonneg {a : α} (h : 0 ≤ a) : toNonneg a = ⟨a, h⟩ := by simp [toNonneg, h]
-
-@[simp]
-theorem toNonneg_coe {a : Nonneg α} : toNonneg (a : α) = a :=
-  toNonneg_of_nonneg a.val_nonneg
-
-@[simp]
-theorem toNonneg_le {a : α} {b : Nonneg α} : toNonneg a ≤ b ↔ a ≤ b := by
-  obtain ⟨b, hb⟩ := b
-  simp [toNonneg, hb]
-
-instance sub [Sub α] : Sub (Nonneg α) :=
-  ⟨fun x y => toNonneg (x - y)⟩
-
-@[simp]
-theorem mk_sub_mk [Sub α] {x y : α} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+theorem mk_sub_mk {x y : α} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     (⟨x, hx⟩ : Nonneg α) - ⟨y, hy⟩ = toNonneg (x - y) :=
   rfl
 
-end SemilatticeSup
-
-section LinearOrder
-variable [Zero α] [LinearOrder α]
-
-@[simp]
-theorem toNonneg_lt {a : Nonneg α} {b : α} : a < toNonneg b ↔ ↑a < b := by
-  obtain ⟨a, ha⟩ := a
-  simp [toNonneg, ha.not_gt]
-
-end LinearOrder
+end Sub
 
 end Nonneg

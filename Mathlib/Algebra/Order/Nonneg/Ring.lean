@@ -6,8 +6,7 @@ Authors: Floris van Doorn
 module
 
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
-public import Mathlib.Algebra.Order.Nonneg.Basic
-public import Mathlib.Algebra.Order.Nonneg.Lattice
+public import Mathlib.Algebra.Order.Nonneg.CompleteLattice
 public import Mathlib.Algebra.Order.Ring.InjSurj
 
 set_option doc.verso true

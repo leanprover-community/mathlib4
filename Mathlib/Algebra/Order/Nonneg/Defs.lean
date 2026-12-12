@@ -15,8 +15,8 @@ public import Mathlib.Tactic.Ext
 This file defines the type `Nonneg α` of nonnegative elements of a type `α` equipped with a zero
 and a `≤`.
 
-The order structure on `Nonneg α` is set up in `Mathlib/Algebra/Order/Nonneg/Lattice.lean`, and
-the algebraic structure in `Mathlib/Algebra/Order/Nonneg/Basic.lean`.
+The order and algebraic structures on `Nonneg α` are set up in
+`Mathlib/Algebra/Order/Nonneg/Basic.lean`.
 
 ## Implementation notes
 
