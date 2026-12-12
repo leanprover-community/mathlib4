@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Image
 public import Mathlib.Util.Delaborators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Directed indexed families and sets
 
@@ -28,7 +31,7 @@ Define connected orders (the transitive symmetric closure of `≤` is everything
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
 -/
 
 @[expose] public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie groups
 
@@ -127,9 +130,9 @@ theorem contMDiff_inv : CMDiff n fun x : G ↦ x⁻¹ :=
 
 include I n in
 /-- A Lie group is a topological group. This is not an instance for technical reasons,
-see note [Design choices about smooth algebraic structures]. -/
+see {library_note}`Design choices about smooth algebraic structures`. -/
 @[to_additive /-- An additive Lie group is an additive topological group. This is not an instance
-for technical reasons, see note [Design choices about smooth algebraic structures]. -/]
+for technical reasons, see {library_note}`Design choices about smooth algebraic structures`. -/]
 theorem topologicalGroup_of_lieGroup : IsTopologicalGroup G :=
   { continuousMul_of_contMDiffMul I n with continuous_inv := (contMDiff_inv I n).continuous }
 
@@ -260,7 +263,7 @@ theorem contMDiffAt_inv₀ {x : G} (hx : x ≠ 0) : ContMDiffAt I I n (fun y ↦
 include I n in
 /-- In a manifold with `C^n` inverse away from `0`, the inverse is continuous away from `0`.
 This is not an instance for technical reasons, see
-note [Design choices about smooth algebraic structures]. -/
+{library_note}`Design choices about smooth algebraic structures`. -/
 theorem continuousInv₀_of_contMDiffInv₀ : ContinuousInv₀ G :=
   { continuousAt_inv₀ := fun _ hx ↦ (contMDiffAt_inv₀ (I := I) (n := n) hx).continuousAt }
 

@@ -950,10 +950,12 @@ protected lemma inv_pos : 0 < z⁻¹ ↔ 0 < z := by
   rw [← inv_inv z]
   exact RCLike.inv_pos_of_pos h
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
 (That is, a star ring in which the nonnegative elements are those of the form `star z * z`.)
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toStarOrderedRing : StarOrderedRing K :=
   StarOrderedRing.of_nonneg_iff'
     (h_add := fun {x y} hxy z => by
@@ -977,9 +979,11 @@ lemma toIsOrderedAddMonoid : IsOrderedAddMonoid K where
 
 scoped[ComplexOrder] attribute [instance] RCLike.toIsOrderedAddMonoid
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toIsStrictOrderedRing : IsStrictOrderedRing K :=
   .of_mul_pos fun z w hz hw ↦ by
     rw [lt_iff_re_im, map_zero] at hz hw ⊢

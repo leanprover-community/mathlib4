@@ -146,15 +146,21 @@ instance : SetLike (NonUnitalSubsemiring R) R where
   coe s := s.carrier
   coe_injective := SetLike.coe_injective.comp toAddSubmonoid_injective
 
+@[simp] lemma carrier_eq_coe (s : NonUnitalSubsemiring R) : s.carrier = s := rfl
+
 lemma toSubsemigroup_injective :
     Function.Injective (toSubsemigroup : NonUnitalSubsemiring R → Subsemigroup R)
   | _, _, h => SetLike.ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can already prove it.
+lemma toSubsemigroup_inj {s t : NonUnitalSubsemiring R} :
+    s.toSubsemigroup = t.toSubsemigroup ↔ s = t := by simp
 
 instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemiring R)
 
 /-- The actual `NonUnitalSubsemiring` obtained from an element of a `NonUnitalSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
     [NonUnitalSubsemiringClass S R] (s : S) : NonUnitalSubsemiring R where
   carrier := s
   add_mem' := add_mem

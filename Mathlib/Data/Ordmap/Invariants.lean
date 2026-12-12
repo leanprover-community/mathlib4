@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Dist
 public import Mathlib.Data.Ordmap.Ordnode
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Invariants for the verification of `Ordnode`
 

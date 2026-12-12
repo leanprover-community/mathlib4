@@ -51,7 +51,7 @@ construction. This gives a way to actually compute a `Finset` that represents th
 may be accessed using `Set.toFinset`. This gets the `Finset` in the correct form, since otherwise
 `Finset.univ : Finset s` is a `Finset` for the subtype for `s`. The second component is
 "constructors" for `Set.Finite` that give proofs that `Fintype` instances exist classically given
-other `Set.Finite` proofs. Unlike the `Fintype` instances, these *do not* use any decidability
+other `Set.Finite` proofs. Unlike the `Fintype` instances, these _do not_ use any decidability
 instances since they do not compute anything.
 
 ## Tags
@@ -199,9 +199,11 @@ This is intended to be used with dot notation.
 See also `Set.Finite.Fintype` and `Set.Finite.nonempty_fintype`. -/
 protected theorem Finite.to_subtype {s : Set α} (h : s.Finite) : Finite s := h
 
-/-- A set is infinite if it is not finite.
+/--
+A set is infinite if it is not finite.
 
-This is protected so that it does not conflict with global `Infinite`. -/
+This is protected so that it does not conflict with global `Infinite`.
+-/
 protected def Infinite (s : Set α) : Prop :=
   ¬s.Finite
 
