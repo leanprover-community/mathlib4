@@ -10,6 +10,9 @@ public import Mathlib.Data.Finsupp.Interval
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formal (multivariate) power series - Truncation
 
@@ -171,7 +174,7 @@ variable [DecidableEq σ] [CommSemiring R]
 
 If `f : MvPowerSeries σ R` and `n : σ →₀ ℕ` is a (finitely-supported) function from `σ`
 to the naturals, then `trunc R n f` is the multivariable polynomial obtained from `f`
-by keeping only the monomials $c\prod_i X_i^{a_i}$ where `a i ≤ n i` for all `i`
+by keeping only the monomials $`c\prod_i X_i^{a_i}` where `a i ≤ n i` for all `i`
 and `a i < n i` for some `i`. -/
 def trunc (R : Type*) [CommSemiring R] (n : σ →₀ ℕ) :
     MvPowerSeries σ R →ₗ[R] MvPolynomial σ R := truncFinset R (Iio n)
@@ -223,7 +226,7 @@ The `n`th truncation of a multivariate formal power series to a multivariate pol
 
 If `f : MvPowerSeries σ R` and `n : σ →₀ ℕ` is a (finitely-supported) function from `σ`
 to the naturals, then `trunc' R n f` is the multivariable polynomial obtained from `f`
-by keeping only the monomials $c\prod_i X_i^{a_i}$ where `a i ≤ n i` for all `i`. -/
+by keeping only the monomials $`c\prod_i X_i^{a_i}` where `a i ≤ n i` for all `i`. -/
 def trunc' (R : Type*) [CommSemiring R] (n : σ →₀ ℕ) :
     MvPowerSeries σ R →ₗ[R] MvPolynomial σ R := truncFinset R (Iic n)
 

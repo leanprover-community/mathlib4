@@ -13,6 +13,9 @@ import Mathlib.Geometry.Euclidean.Projection
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Volume measure for Euclidean geometry
 
@@ -289,8 +292,8 @@ theorem Submodule.measurePreserving_measurableEquivProd (s : Submodule ℝ V) (p
   refine s.orthogonalDecomposition.measurePreserving.trans ?_
   exact WithLp.volume_preserving_ofLp _ _
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
-of the volume of $(n-d)$-dimensional cross-section along an orthogonal $d$-dimensional subspace.
+/-- The $`n`-dimensional volume of an object in an $`n`-dimensional space is equal to the integral
+of the volume of $`(n-d)`-dimensional cross-section along an orthogonal $`d`-dimensional subspace.
 This is an analogue to `MeasureTheory.Measure.prod_apply`. -/
 theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspace ℝ P)
     [hs : Nonempty s] {t : Set P} (ht : MeasurableSet t) :
@@ -324,8 +327,8 @@ theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspac
   ext y
   simp [u, vadd_vadd, add_comm]
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
-of the volume of $(n-1)$-dimensional orthogonal cross-section along a line defined by a direction
+/-- The $`n`-dimensional volume of an object in an $`n`-dimensional space is equal to the integral
+of the volume of $`(n-1)`-dimensional orthogonal cross-section along a line defined by a direction
 vector. This is a special case of `AffineSubspace.euclideanHausdorffMeasure_eq_lintegral` with a
 one-dimensional subspace. -/
 theorem EuclideanGeometry.euclideanHausdorffMeasure_eq_lintegral (p : P) {v : V} (hv : v ≠ 0)
