@@ -121,7 +121,6 @@ theorem antilipschitz_of_not_hasEigenvalue (hT : IsCompactOperator T) (hμ : μ 
   -- which is a contradiction.
   exact hasEigenvalue_of_hasEigenvector this
 
-set_option backward.isDefEq.respectTransparency.types false in
 /--
 Given an endomorphism `S` of a normed space that's a closed embedding but not surjective, we can
 find a sequence of vectors `f n`, living inside a shell, such that `f n` is in the
@@ -136,11 +135,11 @@ private theorem exists_seq {S : End 𝕜 X} (hS_not_surj : ¬ (S : X → X).Surj
       (∀ n, 1 ≤ ‖f n‖) ∧ (∀ n, ‖f n‖ ≤ R) ∧ (∀ n, f n ∈ (S ^ n).range) ∧
       (∀ n, ∀ y ∈ (S ^ (n + 1)).range, 1 ≤ ‖f n - y‖) := by
   -- Construct the sequence of submodules `V n := (S ^ n).range`, and show that they are closed.
-  let V (n : ℕ) : Submodule 𝕜 X := S.iterateRange n
+  let V (n : ℕ) : Submodule 𝕜 X := OrderDual.ofDual (S.iterateRange n)
   have hV_succ (n : ℕ) : V (n + 1) = (V n).map (S : End 𝕜 X) := LinearMap.iterateRange_succ
   have hV_closed (n : ℕ) : IsClosed (V n : Set X) := by
     induction n with
-    | zero => simp [V, Module.End.one_eq_id]
+    | zero => simp [V, End.one_eq_id]
     | succ n ih =>
       rw [hV_succ]
       apply hS_anti.isClosedMap _ ih
@@ -154,7 +153,7 @@ private theorem exists_seq {S : End 𝕜 X} (hS_not_surj : ¬ (S : X → X).Surj
     obtain ⟨⟨x, hx⟩, hxn, hxy⟩ := riesz_lemma_of_norm_lt hc hR h₁ h₂
     simp only [Submodule.mem_comap, Submodule.subtype_apply, Subtype.forall] at hxn hxy
     exact ⟨x, hx, by simpa using! hxy 0, hxn,
-      fun y hy ↦ hxy y (S.iterateRange.monotone (by simp) hy) hy⟩
+      fun y hy ↦ hxy y ((S.iterateRange.monotone (by simp)).ofDual hy) hy⟩
   -- Use the existential claim to construct the sequence `f n`.
   choose x hxv hxn hxn' hxy using x
   exact ⟨x, hxn, hxn', hxv, hxy⟩
@@ -188,8 +187,9 @@ theorem hasEigenvalue_or_mem_resolventSet (hT : IsCompactOperator T) (hμ : μ �
   obtain ⟨c, hc⟩ := NormedField.exists_one_lt_norm 𝕜
   obtain ⟨f, hf_norm_lower, hf_norm_upper, hf_mem, hf_far⟩ := exists_seq h₂
     (hK.isClosedEmbedding S.uniformContinuous) hc (R := ‖c‖ + 1) (by simp)
-  replace hf_mem {n m : ℕ} (h : m ≤ n) : f n ∈ ((S : End 𝕜 X) ^ m).range :=
-    (S : End 𝕜 X).iterateRange.monotone (by lia) (hf_mem _)
+  replace hf_mem {n m : ℕ} (h : m ≤ n) : f n ∈ ((S : End 𝕜 X) ^ m).range := by
+    simpa [LinearMap.iterateRange_coe, OrderDual.toDual_le_toDual] using!
+      S.iterateRange.monotone h (hf_mem _)
   have hf_mem' {n m : ℕ} (h : m ≤ n) : S (f n) ∈ ((S : End 𝕜 X) ^ (m + 1)).range := by
     rw [iterate_succ', LinearMap.range_comp]
     exact ⟨f n, hf_mem h, rfl⟩
