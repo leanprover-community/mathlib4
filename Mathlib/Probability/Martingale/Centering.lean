@@ -94,7 +94,7 @@ lemma Martingale.predictablePart_eq_zero [CompleteSpace E] (hf : Martingale f �
     predictablePart f ℱ μ n =ᵐ[μ] 0 :=
   letI : PartialOrder E := ⊥
   Filter.EventuallyEq.symm <|
-    (martingale_iff_submartingale_eqOrder.mp hf).predictablePart_nonneg.mono fun _ h ↦ h n
+    hf.toSubmartingale_discreteOrder.predictablePart_nonneg.mono fun _ h ↦ h n
 
 lemma IsStronglyPredictable.predictablePart_eq
     [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
