@@ -244,16 +244,15 @@ theorem cmp_eq_compare (a b : α) : cmp a b = compare a b := by
 theorem cmp_eq_compareOfLessAndEq (a b : α) : cmp a b = compareOfLessAndEq a b :=
   (cmp_eq_compare ..).trans (LinearOrder.compare_eq_compareOfLessAndEq ..)
 
-instance : Std.LawfulBCmp (compare (α := α)) where
-  eq_swap {a b} := by
-    cases _ : compare b a <;>
-      simp_all [Ordering.swap, compare_eq_iff_eq, compare_lt_iff_lt, compare_gt_iff_gt]
-  isLE_trans h₁ h₂ := by
-    simp only [← Ordering.ne_gt_iff_isLE, compare_le_iff_le] at *
-    exact le_trans h₁ h₂
-  compare_eq_iff_beq := by simp [compare_eq_iff_eq]
-  eq_lt_iff_lt := by simp [compare_lt_iff_lt]
-  isLE_iff_le := by simp [← Ordering.ne_gt_iff_isLE, compare_le_iff_le]
+instance : Std.LawfulOrderOrd α where
+  isLE_compare _ _ := Ordering.ne_gt_iff_isLE.symm.trans compare_le_iff_le
+  isGE_compare _ _ := Ordering.ne_lt_iff_isGE.symm.trans compare_ge_iff_ge
+
+instance : Std.LawfulBOrd α where
+  eq_lt_iff_lt := compare_lt_iff_lt
+  isLE_iff_le := Std.LawfulOrderOrd.isLE_compare _ _
+
+@[deprecated (since := "2026-12-10")] alias instLawfulBCmpCompare_mathlib := instLawfulBOrd_mathlib
 
 end Ord
 
