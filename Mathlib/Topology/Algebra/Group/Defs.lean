@@ -100,7 +100,7 @@ continuous.
 
 When you declare an instance that does not already have a `UniformSpace` instance,
 you should also provide an instance of `UniformSpace` and `IsUniformAddGroup` using
-`IsTopologicalAddGroup.rightUniformSpace` and `isUniformAddGroup_of_addCommGroup`.
+`IsTopologicalAddGroup.rightUniformSpace` and `IsUniformAddGroup.rightUniformSpace_of_addCommGroup`.
 -/
 class IsTopologicalAddGroup (G : Type u) [TopologicalSpace G] [AddGroup G] : Prop
     extends ContinuousAdd G, ContinuousNeg G
@@ -111,7 +111,7 @@ continuous.
 
 When you declare an instance that does not already have a `UniformSpace` instance,
 you should also provide an instance of `UniformSpace` and `IsUniformGroup` using
-`IsTopologicalGroup.rightUniformSpace` and `isUniformGroup_of_commGroup`.
+`IsTopologicalGroup.rightUniformSpace` and `IsUniformGroup.rightUniformSpace_of_commGroup`.
 -/
 @[to_additive]
 class IsTopologicalGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop
