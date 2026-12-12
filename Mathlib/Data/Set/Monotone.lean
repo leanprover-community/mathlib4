@@ -139,9 +139,13 @@ alias _root_.StrictMono.of_restrict := _root_.StrictMono.of_domRestrict
 @[deprecated (since := "2026-07-19")]
 alias _root_.StrictMonoOn.restrict := _root_.StrictMonoOn.domRestrict
 
-theorem StrictMono.codRestrict (hf : StrictMono f)
+protected theorem StrictMono.codRestrict (h : StrictMono f)
     {s : Set β} (hs : ∀ x, f x ∈ s) : StrictMono (Set.codRestrict f s hs) :=
-  hf
+  h
+
+protected theorem StrictMono.rangeFactorization (h : StrictMono f) :
+    StrictMono (Set.rangeFactorization f) :=
+  h
 
 lemma strictMonoOn_insert_iff {a : α} :
     StrictMonoOn f (insert a s) ↔
