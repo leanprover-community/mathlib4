@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Decomposition of tensor product
 
 In this file, we describe the properties of decomposition under tensor product. Suppose `ℳ` is a

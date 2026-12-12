@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
 import Mathlib.Analysis.Normed.Order.UpperLower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order-connected sets are null-measurable
 
@@ -54,11 +57,13 @@ open scoped Topology
 
 variable {ι : Type*} [Fintype ι] {s : Set (ι → ℝ)} {x : ι → ℝ}
 
-/-- If we can fit a small ball inside a set `s` intersected with any neighborhood of `x`, then the
+/--
+If we can fit a small ball inside a set `s` intersected with any neighborhood of `x`, then the
 density of `s` near `x` is not `0`.
 
 Along with `aux₁`, this proves that `x` is not a Lebesgue point of `s`. This will be used to prove
-that the frontier of an order-connected set is null. -/
+that the frontier of an order-connected set is null.
+-/
 private lemma aux₀
     (h : ∀ δ, 0 < δ →
       ∃ y, closedBall y (δ / 4) ⊆ closedBall x δ ∧ closedBall y (δ / 4) ⊆ interior s) :
@@ -83,11 +88,13 @@ private lemma aux₀
       ← div_pow, mul_div_mul_left _ _ (two_ne_zero' ℝ), div_right_comm, div_self, one_div]
   all_goals positivity
 
-/-- If we can fit a small ball inside a set `sᶜ` intersected with any neighborhood of `x`, then the
+/--
+If we can fit a small ball inside a set `sᶜ` intersected with any neighborhood of `x`, then the
 density of `s` near `x` is not `1`.
 
 Along with `aux₀`, this proves that `x` is not a Lebesgue point of `s`. This will be used to prove
-that the frontier of an order-connected set is null. -/
+that the frontier of an order-connected set is null.
+-/
 private lemma aux₁
     (h : ∀ δ, 0 < δ →
       ∃ y, closedBall y (δ / 4) ⊆ closedBall x δ ∧ closedBall y (δ / 4) ⊆ interior sᶜ) :

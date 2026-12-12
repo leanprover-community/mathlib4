@@ -10,16 +10,19 @@ public import Mathlib.Tactic.Translate.GuessName
 public import Mathlib.Tactic.Translate.Reorder
 public import Mathlib.Tactic.Translate.UnfoldBoundary
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Expression translation for the translation attribute.
 
 This file implements the translation of expressions, and all of the infrastructure that is
 needed for it.
 
-- `TranslateData` contains the information specific to the translation attribute
+* `TranslateData` contains the information specific to the translation attribute
   (`to_additive` or `to_dual`)
-- `shouldTranslate` implements the heuristic for whether or not to translate an expression.
-- `applyReplacementForall`/`applyReplacementLambda` implement the expression translation.
+* `shouldTranslate` implements the heuristic for whether or not to translate an expression.
+* `applyReplacementForall`/`applyReplacementLambda` implement the expression translation.
 -/
 
 meta section
@@ -150,9 +153,9 @@ def etaExpandN (n : Nat) (e : Expr) : MetaM Expr := do
     mkLambdaFVars xs (mkAppN e xs)
 
 /-- Monad used for expression translation.
-- The reader stores the free variables on which nothing should be translated.
-- The state stores the free variables on which something has been translated.
-- The cache caches the results on subexpressions. -/
+* The reader stores the free variables on which nothing should be translated.
+* The state stores the free variables on which something has been translated.
+* The cache caches the results on subexpressions. -/
 abbrev ReplacementM :=
   ReaderT (Array FVarId) <| MonadCacheT ExprStructEq Expr StateRefT (Std.HashSet FVarId) MetaM
 
@@ -212,6 +215,7 @@ partial def shouldTranslate (t : TranslateData) (e : Expr) :
 /--
 `applyReplacementFun e` replaces the expression `e` with its translation.
 It translates each identifier (inductive type, defined function etc) in an expression, unless
+
 * The identifier occurs in an application with `relevantArg` argument `arg`; and
 * `shouldTranslate arg` is false.
 

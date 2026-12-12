@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.Additive
 
 import Mathlib.Algebra.Homology.HomologicalComplexLimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Binary biproducts of homological complexes
 
 In this file, it is shown that if two homological complex `K` and `L` in

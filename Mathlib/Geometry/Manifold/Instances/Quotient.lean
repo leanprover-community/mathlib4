@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.ContMDiffTransitions
 public import Mathlib.Topology.Covering.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients of manifolds
 

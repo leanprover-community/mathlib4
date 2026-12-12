@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Topology.Bornology.Absorbs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local convexity
 
@@ -25,6 +28,7 @@ of norm less than `1`.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Absorbs`: A set `s` absorbs a set `t` if all large scalings of `s` contain `t`.
 * `Absorbent`: A set `s` is absorbent if every point eventually belongs to all large scalings of
   `s`.
@@ -39,7 +43,7 @@ For a module over a normed ring:
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 

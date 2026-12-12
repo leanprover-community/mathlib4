@@ -18,6 +18,7 @@ This file defines a derive handler to automatically generate `Fintype` instances
 for structures and inductive types.
 
 The following is a prototypical example of what this can handle:
+
 ```
 inductive MyOption (α : Type*)
   | none
@@ -106,7 +107,8 @@ def mkFintype (declName : Name) : CommandElabM Bool := do
   elabCommand cmd
   return true
 
-/-- Derive a `Fintype` instance for enum types. These come with a `ctorIdx` function.
+/--
+Derive a `Fintype` instance for enum types. These come with a `ctorIdx` function.
 
 We generate a more optimized instance than the one produced by `mkFintype`.
 The strategy is to (1) create a list `enumList` of all the constructors, (2) prove that this
@@ -114,7 +116,8 @@ is in `ctorIdx` order, (3) show that `ctorIdx` maps `enumList` to `List.range nu
 the list has no duplicates, and (4) give the `Fintype` instance, using 2 for completeness.
 
 The proofs are all linear complexity, and the main computation is that
-`enumList.map ctorIdx = List.range numCtors`, which is true by `refl`. -/
+`enumList.map ctorIdx = List.range numCtors`, which is true by `refl`.
+-/
 def mkFintypeEnum (declName : Name) : CommandElabM Unit := do
   let indVal ← getConstInfoInduct declName
   let levels := indVal.levelParams.map Level.param

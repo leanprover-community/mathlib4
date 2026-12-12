@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spectral maps
 
@@ -73,9 +76,11 @@ structure SpectralMap (α β : Type*) [TopologicalSpace α] [TopologicalSpace β
 
 section
 
-/-- `SpectralMapClass F α β` states that `F` is a type of spectral maps.
+/--
+`SpectralMapClass F α β` states that `F` is a type of spectral maps.
 
-You should extend this class when you extend `SpectralMap`. -/
+You should extend this class when you extend `SpectralMap`.
+-/
 class SpectralMapClass (F α β : Type*) [TopologicalSpace α] [TopologicalSpace β]
     [FunLike F α β] : Prop where
   /-- statement that `F` is a type of spectral maps -/
@@ -88,7 +93,7 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [SpectralMapClass F α β] (f : F) : SpectralMap α β where
   toFun := f
   spectral' := map_spectral f
@@ -121,7 +126,7 @@ theorem coe_toContinuousMap (f : SpectralMap α β) : ⇑f.toContinuousMap = f :
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [SpectralMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : SpectralMap α β} : f.toFun = (f : α → β) :=

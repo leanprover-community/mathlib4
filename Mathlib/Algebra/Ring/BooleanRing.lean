@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Boolean rings
 
@@ -30,6 +33,7 @@ algebras.
 ## Implementation notes
 
 We provide two ways of turning a Boolean algebra/ring into a Boolean ring/algebra:
+
 * Instances on the same type accessible in locales `BooleanAlgebraOfBooleanRing` and
   `BooleanRingOfBooleanAlgebra`.
 * Type-synonyms `AsBoolAlg` and `AsBoolRing`.
@@ -220,6 +224,7 @@ protected theorem inf_def (a b : α) : a ⊓ b = a * b := rfl
 /-- The Boolean algebra structure on a Boolean ring.
 
 The data is defined so that:
+
 * `a ⊔ b` unfolds to `a + b + a * b`
 * `a ⊓ b` unfolds to `a * b`
 * `a ≤ b` unfolds to `a + b + a * b = b`
@@ -380,7 +385,8 @@ instance [Inhabited α] : Inhabited (AsBoolRing α) :=
   ⟨default (α := α)⟩
 
 -- See note [reducible non-instances]
-/-- Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
+/--
+Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
 following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
@@ -414,7 +420,8 @@ instance [GeneralizedBooleanAlgebra α] : NonUnitalCommRing (AsBoolRing α) :=
 variable [BooleanAlgebra α] [BooleanAlgebra β] [BooleanAlgebra γ]
 
 -- See note [reducible non-instances]
-/-- Every Boolean algebra has the structure of a Boolean ring with the following data:
+/--
+Every Boolean algebra has the structure of a Boolean ring with the following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
 * `a * b` unfolds to `a ⊓ b`

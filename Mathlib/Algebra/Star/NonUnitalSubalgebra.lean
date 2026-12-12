@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Algebra.Star.StarAlgHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-unital Star Subalgebras
 
@@ -123,9 +126,8 @@ instance : PartialOrder (NonUnitalStarSubalgebra R A) := .ofSetLike (NonUnitalSt
 /-- The actual `NonUnitalStarSubalgebra` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass`, `SMulMemClass` and `StarMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
-    (s : S) : NonUnitalStarSubalgebra R A where
+protected def ofClass {S : Type*} [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
+    [StarMemClass S A] (s : S) : NonUnitalStarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -491,9 +493,11 @@ theorem injective_codRestrict
     Function.Injective (NonUnitalStarAlgHom.codRestrict f S hf) ↔ Function.Injective f :=
   ⟨fun H _x _y hxy => H <| Subtype.ext hxy, fun H _x _y hxy => H congr($(hxy).val)⟩
 
-/-- Restrict the codomain of a non-unital star algebra homomorphism `f` to `f.range`.
+/--
+Restrict the codomain of a non-unital star algebra homomorphism `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict (f : A →⋆ₙₐ[R] B) :
     A →⋆ₙₐ[R] (NonUnitalStarAlgHom.range f : NonUnitalStarSubalgebra R B) :=
   NonUnitalStarAlgHom.codRestrict f (NonUnitalStarAlgHom.range f)
@@ -517,10 +521,12 @@ variable [CommSemiring R]
   [NonUnitalSemiring B] [Module R B] [Star B]
   [NonUnitalSemiring C] [Module R C] [Star C]
 
-/-- Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
+/--
+Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
 to its range.
 
-This is a computable alternative to `StarAlgEquiv.ofInjective`. -/
+This is a computable alternative to `StarAlgEquiv.ofInjective`.
+-/
 def ofLeftInverse' {g : B → A} {f : A →⋆ₙₐ[R] B} (h : Function.LeftInverse g f) :
     A ≃⋆ₐ[R] NonUnitalStarAlgHom.range f :=
   { NonUnitalStarAlgHom.rangeRestrict f with
@@ -609,7 +615,7 @@ smallest non-unital subalgebra containing both `S` and `star S`. -/
 def starClosure (S : NonUnitalSubalgebra R A) : NonUnitalStarSubalgebra R A where
   toNonUnitalSubalgebra := S ⊔ star S
   star_mem' {a} ha := by
-    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A _ _ _ _ _).l_sup_u _ _, star_adjoin_comm,
+    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A ..).l_sup_u _ _, star_adjoin_comm,
       Set.union_comm] using ha
 
 @[simp]
@@ -914,7 +920,8 @@ The map `S → T` when `S` is a non-unital star subalgebra contained in the non-
 algebra `T`.
 
 This is the non-unital star subalgebra version of `Submodule.inclusion`, or
-`NonUnitalSubalgebra.inclusion` -/
+`NonUnitalSubalgebra.inclusion`
+-/
 def inclusion {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) : S →⋆ₙₐ[R] T where
   toNonUnitalAlgHom := NonUnitalSubalgebra.inclusion h
   map_star' _ := rfl

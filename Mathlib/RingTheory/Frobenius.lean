@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Unramified.Locus
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Frobenius elements
 
@@ -27,23 +30,23 @@ there is a finite group `G` acting on a ring `S`, and `R` is the fixed subring o
 Let `S/R` be an extension of rings, `Q` be a prime of `S`,
 and `P := R ∩ Q` with finite residue field of cardinality `q`.
 
-- `AlgHom.IsArithFrobAt`: We say that a `φ : S →ₐ[R] S` is an (arithmetic) Frobenius at `Q`
+* `AlgHom.IsArithFrobAt`: We say that a `φ : S →ₐ[R] S` is an (arithmetic) Frobenius at `Q`
   if `φ x ≡ x ^ q (mod Q)` for all `x : S`.
-- `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`:
+* `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`:
   Suppose `S` is a domain and `φ` is a Frobenius at `Q`,
   then `φ ζ = ζ ^ q` for any `m`-th root of unity `ζ` with `q ∤ m`.
-- `AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt`:
+* `AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt`:
   Suppose `S` is Noetherian, `Q` contains all zero-divisors, and the extension is unramified at `Q`.
   Then the Frobenius is unique (if exists).
 
 Let `G` be a finite group acting on a ring `S`, and `R` is the fixed subring of `S`.
 
-- `IsArithFrobAt`: We say that a `σ : G` is an (arithmetic) Frobenius at `Q`
+* `IsArithFrobAt`: We say that a `σ : G` is an (arithmetic) Frobenius at `Q`
   if `σ • x ≡ x ^ q (mod Q)` for all `x : S`.
-- `IsArithFrobAt.mul_inv_mem_inertia`:
+* `IsArithFrobAt.mul_inv_mem_inertia`:
   Two Frobenius elements at `Q` differ by an element in the inertia subgroup of `Q`.
-- `IsArithFrobAt.conj`: If `σ` is a Frobenius at `Q`, then `τστ⁻¹` is a Frobenius at `σ • Q`.
-- `IsArithFrobAt.exists_of_isInvariant`: Frobenius element exists.
+* `IsArithFrobAt.conj`: If `σ` is a Frobenius at `Q`, then `τστ⁻¹` is a Frobenius at `σ • Q`.
+* `IsArithFrobAt.exists_of_isInvariant`: Frobenius element exists.
 -/
 
 @[expose] public section
@@ -78,7 +81,7 @@ lemma card_pos : 0 < Nat.card (R ⧸ Q.under R) :=
 lemma le_comap : Q ≤ Q.comap φ := by
   intro x hx
   simp_all only [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem (I := Q), H.mk_apply,
-    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies]
+    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, RingHom.coe_coe]
 
 /-- A Frobenius element at `Q` restricts to the Frobenius map on `S ⧸ Q`. -/
 def restrict : S ⧸ Q →ₐ[R ⧸ Q.under R] S ⧸ Q where
@@ -103,7 +106,7 @@ lemma restrict_injective [Q.IsPrime] :
 lemma comap_eq [Q.IsPrime] : Q.comap φ = Q := by
   refine le_antisymm (fun x hx ↦ ?_) H.le_comap
   rwa [← Ideal.Quotient.eq_zero_iff_mem, ← H.restrict_injective.eq_iff, map_zero, restrict_mk,
-    Ideal.Quotient.eq_zero_iff_mem, ← Ideal.mem_comap]
+    Ideal.Quotient.eq_zero_iff_mem, ← RingHom.coe_coe, ← Ideal.mem_comap]
 
 /-- Suppose `S` is a domain, and `φ : S →ₐ[R] S` is a Frobenius at `Q : Ideal S`.
 Let `ζ` be a `m`-th root of unity with `Q ∤ m`, then `φ` sends `ζ` to `ζ ^ q`. -/
@@ -208,12 +211,12 @@ lemma mul_inv_mem_inertia (H : IsArithFrobAt R σ Q) (H' : IsArithFrobAt R σ' Q
 
 lemma conj (H : IsArithFrobAt R σ Q) (τ : G) : IsArithFrobAt R (τ * σ * τ⁻¹) (τ • Q) := by
   intro x
-  have : (Q.map (MulSemiringAction.toRingEquiv G S τ)).under R = Q.under R := by
-    rw [← Ideal.comap_symm, ← Ideal.comap_coe, Ideal.under, Ideal.comap_comap]
+  have : (Q.map (MulSemiringAction.toRingEquiv G S τ : S →+* S)).under R = Q.under R := by
+    rw [← Ideal.comap_symm, Ideal.under, Ideal.comap_comap]
     congr 1
     exact (MulSemiringAction.toAlgEquiv R S τ).symm.toAlgHom.comp_algebraMap
   rw [Ideal.pointwise_smul_eq_comap, Ideal.mem_comap]
-  simpa [smul_sub, mul_smul, this] using H (τ⁻¹ • x)
+  simpa [smul_sub, mul_smul, this, Ideal.comap_symm] using H (τ⁻¹ • x)
 
 variable [Finite G] [Algebra.IsInvariant R S G]
 

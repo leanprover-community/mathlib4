@@ -15,6 +15,9 @@ import Mathlib.AlgebraicTopology.SimplicialSet.PushoutProduct
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Anodyne extensions and pushout-products, fibrations and pullbacks
 
@@ -30,6 +33,7 @@ and `X` is a Kan complex, then the internal hom `A ⟶[SSet] X` is also a Kan co
 
 Besides abstract arguments involving parametrized adjunctions and lifting properties,
 the proof relies on two facts:
+
 * the case `i : ∂Δ[n] ⟶ Δ[n]` and `j : Λ[m, k] ⟶ Δ[m]` which was obtained
   in the file `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/UnionProd.lean`
 * the fact that a morphism has the right lifting property with respect to
