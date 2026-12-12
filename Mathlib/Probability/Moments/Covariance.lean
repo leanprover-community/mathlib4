@@ -155,56 +155,38 @@ lemma covariance_fun_div_right (c : ℝ) :
     cov[X, fun ω ↦ Y ω / c; μ] = cov[X, Y; μ] / c := by
   simp_rw [← inv_mul_eq_div, covariance_const_mul_right]
 
-@[simp]
+@[to_fun (attr := simp) covariance_fun_neg_left]
 lemma covariance_neg_left : cov[-X, Y; μ] = -cov[X, Y; μ] := by
   calc cov[-X, Y; μ]
   _ = cov[(-1 : ℝ) • X, Y; μ] := by simp
   _ = -cov[X, Y; μ] := by rw [covariance_smul_left]; simp
 
-@[simp]
-lemma covariance_fun_neg_left : cov[fun ω ↦ -X ω, Y; μ] = -cov[X, Y; μ] :=
-  covariance_neg_left
-
-@[simp]
+@[to_fun (attr := simp) covariance_fun_neg_right]
 lemma covariance_neg_right : cov[X, -Y; μ] = -cov[X, Y; μ] := by
   calc cov[X, -Y; μ]
   _ = cov[X, (-1 : ℝ) • Y; μ] := by simp
   _ = -cov[X, Y; μ] := by rw [covariance_smul_right]; simp
 
-@[simp]
-lemma covariance_fun_neg_right : cov[X, fun ω ↦ -Y ω; μ] = -cov[X, Y; μ] :=
-  covariance_neg_right
-
+@[to_fun covariance_fun_sub_left]
 lemma covariance_sub_left [IsFiniteMeasure μ]
     (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hZ : MemLp Z 2 μ) :
     cov[X - Y, Z; μ] = cov[X, Z; μ] - cov[Y, Z; μ] := by
   simp_rw [sub_eq_add_neg, covariance_add_left hX hY.neg hZ, covariance_neg_left]
 
-lemma covariance_fun_sub_left [IsFiniteMeasure μ]
-    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hZ : MemLp Z 2 μ) :
-    cov[fun ω ↦ X ω - Y ω, Z; μ] = cov[X, Z; μ] - cov[Y, Z; μ] := covariance_sub_left hX hY hZ
-
+@[to_fun covariance_fun_sub_right]
 lemma covariance_sub_right [IsFiniteMeasure μ]
     (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hZ : MemLp Z 2 μ) :
     cov[X, Y - Z; μ] = cov[X, Y; μ] - cov[X, Z; μ] := by
   simp_rw [sub_eq_add_neg, covariance_add_right hX hY hZ.neg, covariance_neg_right]
 
-lemma covariance_fun_sub_right [IsFiniteMeasure μ]
-    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hZ : MemLp Z 2 μ) :
-    cov[X, fun ω ↦ Y ω - Z ω; μ] = cov[X, Y; μ] - cov[X, Z; μ] := covariance_sub_right hX hY hZ
-
+-- TODO: should the eta-expanded version be called `covariance_fun_sub_sub` instead?
+@[to_fun covariance_fun_sub_fun_sub]
 lemma covariance_sub_sub [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ)
     (hZ : MemLp Z 2 μ) (hT : MemLp T 2 μ) :
     cov[X - Y, Z - T; μ] = cov[X, Z; μ] - cov[X, T; μ] - cov[Y, Z; μ] + cov[Y, T; μ] := by
   rw [covariance_sub_left hX hY (hZ.sub hT), covariance_sub_right hX hZ hT,
     covariance_sub_right hY hZ hT]
   abel
-
-lemma covariance_fun_sub_fun_sub [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ)
-    (hZ : MemLp Z 2 μ) (hT : MemLp T 2 μ) :
-    cov[fun ω ↦ X ω - Y ω, fun ω ↦ Z ω - T ω; μ] =
-      cov[X, Z; μ] - cov[X, T; μ] - cov[Y, Z; μ] + cov[Y, T; μ] :=
-  covariance_sub_sub hX hY hZ hT
 
 @[simp]
 lemma covariance_sub_const_left [IsProbabilityMeasure μ] (hX : Integrable X μ) (c : ℝ) :
@@ -230,6 +212,7 @@ section Sum
 
 variable {ι : Type*} {X : ι → Ω → ℝ} {s : Finset ι} [IsFiniteMeasure μ]
 
+@[to_fun covariance_fun_sum_left']
 lemma covariance_sum_left' (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
     cov[∑ i ∈ s, X i, Y; μ] = ∑ i ∈ s, cov[X i, Y; μ] := by
   classical
@@ -242,38 +225,24 @@ lemma covariance_sum_left' (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : MemLp Y 2 
     · exact memLp_finsetSum' s (fun j hj ↦ hX j (by simp [hj]))
     · exact hY
 
+@[to_fun covariance_fun_sum_left]
 lemma covariance_sum_left [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
     cov[∑ i, X i, Y; μ] = ∑ i, cov[X i, Y; μ] :=
   covariance_sum_left' (fun _ _ ↦ hX _) hY
 
-lemma covariance_fun_sum_left' (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
-    cov[fun ω ↦ ∑ i ∈ s, X i ω, Y; μ] = ∑ i ∈ s, cov[X i, Y; μ] := by
-  convert! covariance_sum_left' hX hY
-  simp
-
-lemma covariance_fun_sum_left [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
-    cov[fun ω ↦ ∑ i, X i ω, Y; μ] = ∑ i, cov[X i, Y; μ] := by
-  convert! covariance_sum_left hX hY
-  simp
-
+@[to_fun covariance_fun_sum_right']
 lemma covariance_sum_right' (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
     cov[Y, ∑ i ∈ s, X i; μ] = ∑ i ∈ s, cov[Y, X i; μ] := by
   rw [covariance_comm, covariance_sum_left' hX hY]
   simp_rw [covariance_comm]
 
+@[to_fun covariance_fun_sum_right]
 lemma covariance_sum_right [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
     cov[Y, ∑ i, X i; μ] = ∑ i, cov[Y, X i; μ] :=
   covariance_sum_right' (fun _ _ ↦ hX _) hY
 
-lemma covariance_fun_sum_right' (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
-    cov[Y, fun ω ↦ ∑ i ∈ s, X i ω; μ] = ∑ i ∈ s, cov[Y, X i; μ] := by
-  convert! covariance_sum_right' hX hY
-  simp
-
-lemma covariance_fun_sum_right [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
-    cov[Y, fun ω ↦ ∑ i, X i ω; μ] = ∑ i, cov[Y, X i; μ] :=
-  covariance_fun_sum_right' (fun _ _ ↦ hX _) hY
-
+-- TODO: should this be called `covariance_fun_sum_sum'` instead?
+@[to_fun covariance_fun_sum_fun_sum']
 lemma covariance_sum_sum' {ι' : Type*} {Y : ι' → Ω → ℝ} {t : Finset ι'}
     (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : ∀ i ∈ t, MemLp (Y i) 2 μ) :
     cov[∑ i ∈ s, X i, ∑ j ∈ t, Y j; μ] = ∑ i ∈ s, ∑ j ∈ t, cov[X i, Y j; μ] := by
@@ -281,22 +250,11 @@ lemma covariance_sum_sum' {ι' : Type*} {Y : ι' → Ω → ℝ} {t : Finset ι'
   · exact Finset.sum_congr rfl fun i hi ↦ by rw [covariance_sum_right' hY (hX i hi)]
   · exact memLp_finsetSum' t hY
 
+@[to_fun covariance_fun_sum_fun_sum]
 lemma covariance_sum_sum [Fintype ι] {ι' : Type*} [Fintype ι'] {Y : ι' → Ω → ℝ}
     (hX : ∀ i, MemLp (X i) 2 μ) (hY : ∀ i, MemLp (Y i) 2 μ) :
     cov[∑ i, X i, ∑ j, Y j; μ] = ∑ i, ∑ j, cov[X i, Y j; μ] :=
   covariance_sum_sum' (fun _ _ ↦ hX _) (fun _ _ ↦ hY _)
-
-lemma covariance_fun_sum_fun_sum' {ι' : Type*} {Y : ι' → Ω → ℝ} {t : Finset ι'}
-    (hX : ∀ i ∈ s, MemLp (X i) 2 μ) (hY : ∀ i ∈ t, MemLp (Y i) 2 μ) :
-    cov[fun ω ↦ ∑ i ∈ s, X i ω, fun ω ↦ ∑ j ∈ t, Y j ω; μ]
-      = ∑ i ∈ s, ∑ j ∈ t, cov[X i, Y j; μ] := by
-  convert! covariance_sum_sum' hX hY
-  all_goals simp
-
-lemma covariance_fun_sum_fun_sum [Fintype ι] {ι' : Type*} [Fintype ι'] {Y : ι' → Ω → ℝ}
-    (hX : ∀ i, MemLp (X i) 2 μ) (hY : ∀ i, MemLp (Y i) 2 μ) :
-    cov[fun ω ↦ ∑ i, X i ω, fun ω ↦ ∑ j, Y j ω; μ] = ∑ i, ∑ j, cov[X i, Y j; μ] :=
-  covariance_fun_sum_fun_sum' (fun _ _ ↦ hX _) (fun _ _ ↦ hY _)
 
 end Sum
 

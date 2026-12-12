@@ -243,22 +243,22 @@ lemma variance_const_add [IsProbabilityMeasure μ] (hX : AEStronglyMeasurable X 
     Var[fun ω ↦ c + X ω; μ] = Var[X; μ] := by
   simp_rw [add_comm c, variance_add_const hX c]
 
-lemma variance_fun_neg : Var[fun ω ↦ -X ω; μ] = Var[X; μ] := by
-  convert! variance_const_mul (-1) X μ
-  · ext; ring
-  · simp
+@[to_fun variance_fun_neg]
+lemma variance_neg : Var[-X; μ] = Var[X; μ] := by
+  convert! variance_const_mul (-1) X μ <;> simp
 
-lemma variance_neg : Var[-X; μ] = Var[X; μ] := variance_fun_neg
-
+-- TODO: rename this as `variance_fun_sub_const`
 lemma variance_sub_const [IsProbabilityMeasure μ] (hX : AEStronglyMeasurable X μ) (c : ℝ) :
     Var[fun ω ↦ X ω - c; μ] = Var[X; μ] := by
   simp_rw [sub_eq_add_neg, variance_add_const hX (-c)]
 
+-- TODO: rename this as `variance_fun_const_sub`
 lemma variance_const_sub [IsProbabilityMeasure μ] (hX : AEStronglyMeasurable X μ) (c : ℝ) :
     Var[fun ω ↦ c - X ω; μ] = Var[X; μ] := by
   simp_rw [sub_eq_add_neg]
   rw [variance_const_add (by fun_prop) c, variance_fun_neg]
 
+@[to_fun variance_fun_add]
 lemma variance_add [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
     Var[X + Y; μ] = Var[X; μ] + 2 * cov[X, Y; μ] + Var[Y; μ] := by
   rw [← covariance_self, covariance_add_left hX hY (hX.add hY), covariance_add_right hX hX hY,
@@ -268,21 +268,15 @@ lemma variance_add [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) 
   · exact hX.aemeasurable
   · exact hX.aemeasurable.add hY.aemeasurable
 
-lemma variance_fun_add [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
-    Var[fun ω ↦ X ω + Y ω; μ] = Var[X; μ] + 2 * cov[X, Y; μ] + Var[Y; μ] :=
-  variance_add hX hY
-
+@[to_fun variance_fun_sub]
 lemma variance_sub [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
      Var[X - Y; μ] = Var[X; μ] - 2 * cov[X, Y; μ] + Var[Y; μ] := by
    rw [sub_eq_add_neg, variance_add hX hY.neg, variance_neg, covariance_neg_right]
    ring
 
-lemma variance_fun_sub [IsFiniteMeasure μ] (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
-    Var[fun ω ↦ X ω - Y ω; μ] = Var[X; μ] - 2 * cov[X, Y; μ] + Var[Y; μ] :=
-  variance_sub hX hY
-
 variable {ι : Type*} {s : Finset ι} {X : (i : ι) → Ω → ℝ}
 
+@[to_fun variance_fun_sum']
 lemma variance_sum' [IsFiniteMeasure μ] (hX : ∀ i ∈ s, MemLp (X i) 2 μ) :
     Var[∑ i ∈ s, X i; μ] = ∑ i ∈ s, ∑ j ∈ s, cov[X i, X j; μ] := by
   rw [← covariance_self, covariance_sum_left' (by simpa)]
@@ -291,19 +285,10 @@ lemma variance_sum' [IsFiniteMeasure μ] (hX : ∀ i ∈ s, MemLp (X i) 2 μ) :
   · exact memLp_finsetSum' _ (by simpa)
   · exact (memLp_finsetSum' _ (by simpa)).aemeasurable
 
+@[to_fun variance_fun_sum]
 lemma variance_sum [IsFiniteMeasure μ] [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) :
     Var[∑ i, X i; μ] = ∑ i, ∑ j, cov[X i, X j; μ] :=
   variance_sum' (fun _ _ ↦ hX _)
-
-lemma variance_fun_sum' [IsFiniteMeasure μ] (hX : ∀ i ∈ s, MemLp (X i) 2 μ) :
-    Var[fun ω ↦ ∑ i ∈ s, X i ω; μ] = ∑ i ∈ s, ∑ j ∈ s, cov[X i, X j; μ] := by
-  convert! variance_sum' hX
-  simp
-
-lemma variance_fun_sum [IsFiniteMeasure μ] [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) :
-    Var[fun ω ↦ ∑ i, X i ω; μ] = ∑ i, ∑ j, cov[X i, X j; μ] := by
-  convert! variance_sum hX
-  simp
 
 open scoped Matrix in
 /-- The variance of a linear combination `∑ i, t i * Z i` is the quadratic form of the covariance
@@ -418,6 +403,7 @@ theorem meas_ge_le_variance_div_sq [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : M
     rfl
 
 /-- The variance of the sum of two independent random variables is the sum of the variances. -/
+@[to_fun variance_fun_add]
 nonrec theorem IndepFun.variance_add {X Y : Ω → ℝ} (hX : MemLp X 2 μ)
     (hY : MemLp Y 2 μ) (h : X ⟂ᵢ[μ] Y) : Var[X + Y; μ] = Var[X; μ] + Var[Y; μ] := by
   by_cases h' : X =ᵐ[μ] 0
@@ -426,11 +412,6 @@ nonrec theorem IndepFun.variance_add {X Y : Ω → ℝ} (hX : MemLp X 2 μ)
   have := hX.isProbabilityMeasure_of_indepFun X Y (by simp) (by simp) h' h
   rw [variance_add hX hY, h.covariance_eq_zero hX hY]
   simp
-
-/-- The variance of the sum of two independent random variables is the sum of the variances. -/
-lemma IndepFun.variance_fun_add {X Y : Ω → ℝ} (hX : MemLp X 2 μ)
-    (hY : MemLp Y 2 μ) (h : X ⟂ᵢ[μ] Y) : Var[fun ω ↦ X ω + Y ω; μ] = Var[X; μ] + Var[Y; μ] :=
-  h.variance_add hX hY
 
 /-- The variance of a finite sum of pairwise independent random variables is the sum of the
 variances. -/
