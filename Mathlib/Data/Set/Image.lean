@@ -918,14 +918,6 @@ theorem subtypeVal_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFact
 @[deprecated (since := "2026-11-26")]
 alias coe_comp_rangeFactorization := subtypeVal_comp_rangeFactorization
 
-theorem _root_.Monotone.rangeFactorization [Preorder α] [Preorder β]
-    {f : α → β} (hf : Monotone f) : Monotone (rangeFactorization f) :=
-  fun _ _ h ↦ hf h
-
-theorem _root_.StrictMono.rangeFactorization [Preorder α] [Preorder β]
-    {f : α → β} (hf : StrictMono f) : StrictMono (rangeFactorization f) :=
-  fun _ _ h ↦ hf h
-
 theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range fun x : s => f x := by
   ext
   constructor
@@ -1002,6 +994,14 @@ theorem preimage_rangeSplitting {f : α → β} (hf : Injective f) :
     preimage (rangeSplitting f) = image (rangeFactorization f) :=
   (image_eq_preimage_of_inverse (rightInverse_rangeSplitting hf)
       (leftInverse_rangeSplitting f)).symm
+
+theorem _root_.Monotone.rangeFactorization [Preorder α] [Preorder β]
+    {f : α → β} (hf : Monotone f) : Monotone (rangeFactorization f) :=
+  fun _ _ h ↦ hf h
+
+theorem _root_.StrictMono.rangeFactorization [Preorder α] [Preorder β]
+    {f : α → β} (hf : StrictMono f) : StrictMono (rangeFactorization f) :=
+  fun _ _ h ↦ hf h
 
 theorem rangeSplitting_strictMono [LinearOrder α] [Preorder β] {f : α → β} (hf : Monotone f) :
     StrictMono (rangeSplitting f) := by
