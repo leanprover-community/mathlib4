@@ -50,7 +50,7 @@ namespace AddCommGrpCat
 /-- The free functor `Type u ⥤ AddCommGroup` sending a type `X` to the
 free abelian group with generators `x : X`.
 -/
-@[simps obj map]
+@[simps obj map, implicit_reducible]
 def free : Type u ⥤ AddCommGrpCat where
   obj α := of (FreeAddCommGroup α)
   map f := ofHom (FreeAddCommGroup.map f)
@@ -66,8 +66,6 @@ theorem free_map_coe {α β : Type u} {f : α ⟶ β} (x : FreeAddCommGroup α) 
     (free.map f) x = f <$> x :=
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The free-forgetful adjunction for abelian groups.
 -/
 def adj : free ⊣ forget AddCommGrpCat.{u} :=
