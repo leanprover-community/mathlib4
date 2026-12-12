@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Function.EssSup
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # ℒp space
 
@@ -68,7 +71,8 @@ deduce it for `eLpNorm`.
 this quantity is finite.
 
 Note: this is a purely auxiliary quantity; lemmas about `eLpNorm'` should only be used to
-prove results about `eLpNorm`; every `eLpNorm'` lemma should have a `eLpNorm` version. -/
+prove results about `eLpNorm`; every `eLpNorm'` lemma should have a `eLpNorm` version.
+-/
 def eLpNorm' {_ : MeasurableSpace α} (f : α → ε) (q : ℝ) (μ : Measure α) : ℝ≥0∞ :=
   (∫⁻ a, ‖f a‖ₑ ^ q ∂μ) ^ (1 / q)
 
@@ -185,10 +189,12 @@ lemma eLpNorm_nnreal_pow_eq_lintegral [TopologicalSpace ε] {f : α → ε} {p :
   simp [eLpNorm_eq_eLpNorm' (mod_cast hp) ENNReal.coe_ne_top hf,
     lintegral_rpow_eNorm_eq_rpow_eLpNorm' ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hp)]
 
-/-- Real-valued `ℒp` seminorm, equal to `0` for `p = 0`, to `(∫ ‖f a‖^p ∂μ) ^ p⁻¹` for `0 < p < ∞`
+/--
+Real-valued `ℒp` seminorm, equal to `0` for `p = 0`, to `(∫ ‖f a‖^p ∂μ) ^ p⁻¹` for `0 < p < ∞`
 and to `essSup ‖f‖ μ` for `p = ∞`.
 
-This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`. -/
+This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`.
+-/
 noncomputable def lpNorm (f : α → E) (p : ℝ≥0∞) (μ : Measure α) : ℝ :=
   (eLpNorm f p μ).toReal
 
@@ -279,6 +285,11 @@ theorem inhmgELpNorm_eq_lintegral
     (ENNReal.toReal_pos hp' (fun _ ↦ by simp_all)),
     eLpNorm_eq_eLpNorm' hp' (fun _ ↦ by simp_all) hf]
 
+@[simp]
+theorem inhmgELpNorm_exponent_top {f : α → ε} (hf : AEStronglyMeasurable f μ) :
+    inhmgELpNorm f ∞ μ = eLpNormEssSup f μ := by
+  simp [inhmgELpNorm, hf]
+
 lemma inhmgELpNorm_le_iff_eLpNorm_le {β ε' : Type*} {hβ : MeasurableSpace β} {ν : Measure β}
     [ENorm ε'] [TopologicalSpace ε'] {g : β → ε'} (hp : p ≠ 0) :
     inhmgELpNorm f p μ ≤ inhmgELpNorm g p ν ↔ eLpNorm f p μ ≤ eLpNorm g p ν := by
@@ -315,7 +326,7 @@ lemma memLp_iff_eLpNorm_of_pos (hp : 0 < p) :
   memLp_iff_eLpNorm_of_ne_zero hp.ne'
 
 theorem memLp_exponent_top (hf : AEStronglyMeasurable f μ) :
-    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, inhmgELpNorm, hf]
+    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, hf]
 
 lemma memLp_exponent_zero_of_enorm (hf : AEStronglyMeasurable f μ) :
     MemLp f 0 μ ↔ μ (Function.support fun x ↦ ‖f x‖ₑ) < ∞ := by

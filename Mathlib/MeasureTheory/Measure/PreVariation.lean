@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 public import Mathlib.Order.Partition.Finpartition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pre-variation of a subadditive set function
 
@@ -23,7 +26,7 @@ measure.
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][rudin1987]
+* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
 -/
 
 @[expose] public section

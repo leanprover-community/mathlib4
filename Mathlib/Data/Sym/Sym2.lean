@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Data.Sym.Sym2.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The symmetric square
 
@@ -93,7 +96,8 @@ theorem rel_iff {x y z w : α} : Rel α (x, y) (z, w) ↔ x = z ∧ y = w ∨ x 
 
 end Sym2
 
-/-- `Sym2 α` is the symmetric square of `α`, which, in other words, is the
+/--
+`Sym2 α` is the symmetric square of `α`, which, in other words, is the
 type of unordered pairs.
 
 It is equivalent in a natural way to multisets of cardinality 2 (see
@@ -104,10 +108,12 @@ abbrev Sym2 (α : Type u) := Quot (Sym2.Rel α)
 /-- Constructor for `Sym2`. This is the quotient map `α × α → Sym2 α`. -/
 protected abbrev Sym2.mk {α : Type*} (a b : α) : Sym2 α := Quot.mk (Sym2.Rel α) (a, b)
 
-/-- `s(x, y)` is an unordered pair,
+/--
+`s(x, y)` is an unordered pair,
 which is to say a pair modulo the action of the symmetric group.
 
-It is equal to `Sym2.mk (x, y)`. -/
+It is equal to `Sym2.mk (x, y)`.
+-/
 notation3 "s(" x ", " y ")" => Sym2.mk x y
 
 namespace Sym2

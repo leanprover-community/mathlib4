@@ -268,7 +268,7 @@ theorem integral_sub' {f g : α → G} (hf : Integrable f μ) (hg : Integrable g
 
 /-- The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
 to ensure that for `c ≠ 0`, the function `c • f` is integrable iff `f` is. For an analogous
-statement for more general rings with an *a priori* integrability assumption on `f`, see
+statement for more general rings with an _a priori_ integrability assumption on `f`, see
 `MeasureTheory.Integrable.integral_smul`. -/
 @[integral_simps]
 theorem integral_smul [Module 𝕜 G] [NormSMulClass 𝕜 G] [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) :
@@ -769,7 +769,7 @@ theorem integral_coe_le_of_lintegral_coe_le {f : α → ℝ≥0} {b : ℝ≥0} (
     ∫ a, (f a : ℝ) ∂μ ≤ b := by
   by_cases hf : Integrable (fun a => (f a : ℝ)) μ
   · exact (lintegral_coe_le_coe_iff_integral_le hf).1 h
-  · rw [integral_undef hf]; exact b.property
+  · rw [integral_undef hf]; exact b.val_nonneg
 
 theorem integral_eq_zero_iff_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) :
     ∫ x, f x ∂μ = 0 ↔ f =ᵐ[μ] 0 := by
@@ -1418,10 +1418,12 @@ namespace Mathlib.Meta.Positivity
 open Qq Lean Meta MeasureTheory
 
 attribute [local instance] monadLiftOptionMetaM in
-/-- Positivity extension for integrals.
+/--
+Positivity extension for integrals.
 
 This extension only proves non-negativity, strict positivity is more delicate for integration and
-requires more assumptions. -/
+requires more assumptions.
+-/
 @[positivity MeasureTheory.integral _ _]
 meta def evalIntegral : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do
