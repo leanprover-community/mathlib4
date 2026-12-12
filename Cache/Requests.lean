@@ -527,16 +527,11 @@ def hashFromFileName (path : FilePath) : Option UInt64 :=
 
 /-- Decompress a batch of files using a single leantar invocation -/
 def decompressBatch (files : Array (FilePath × Lean.Name))
-    (force : Bool) (isMathlibRoot : Bool) (mathlibDepPath : FilePath) :
+    (force : Bool) (srcSearchPath : Lean.SearchPath) :
     IO Unit := do
   if files.isEmpty then return
 
-  -- Build JSON config for all files in batch (similar to unpackCache logic)
-  let config := files.map fun (path, mod) =>
-    if isMathlibRoot || !IO.isFromMathlib mod then
-      .str path.toString
-    else
-      .mkObj [("file", path.toString), ("base", mathlibDepPath.toString)]
+  let config ← files.mapM fun (path, mod) => IO.mkLeanTarEntry srcSearchPath path mod
 
   -- Spawn leantar for this batch
   let exitCode ← IO.spawnLeanTarDecompress config force
@@ -551,8 +546,7 @@ def decompressBatch (files : Array (FilePath × Lean.Name))
 structure DecompConfig where
   hashToMod : Std.HashMap UInt64 Lean.Name  -- filename hash → module name
   force : Bool
-  isMathlibRoot : Bool
-  mathlibDepPath : FilePath
+  srcSearchPath : Lean.SearchPath
 
 /-- Decompression pipeline state, carried from each download round into the
 next. A round can end with downloads queued (`pending`) or in a running
@@ -594,7 +588,7 @@ def harvestDecompTask (task : Task (Except IO.Error Unit)) (batchSize : Nat)
 def dispatchDecompBatch (pending : Array (FilePath × Lean.Name)) (config : DecompConfig)
     : IO (Option (Task (Except IO.Error Unit))) := do
   if pending.isEmpty then return none
-  let task ← IO.asTask (decompressBatch pending config.force config.isMathlibRoot config.mathlibDepPath)
+  let task ← IO.asTask (decompressBatch pending config.force config.srcSearchPath)
   return some task
 
 /-- Drain the decompression pipeline after the last download round: harvest the
@@ -612,7 +606,7 @@ def finalizeDecomp (state : DecompState) (config : DecompConfig) : IO (Nat × Na
       IO.eprintln s!"Decompression error: {e}"
   if !pending.isEmpty then
     try
-      decompressBatch pending config.force config.isMathlibRoot config.mathlibDepPath
+      decompressBatch pending config.force config.srcSearchPath
       decompressed := decompressed + pending.size
     catch e =>
       IO.eprintln s!"Decompression error: {e}"
@@ -907,7 +901,7 @@ def downloadFiles
     (repo : String) (locations : List Location) (hashMap : IO.ModuleHashMap)
     (forceDownload : Bool) (mode : IO.CurlMode)
     (decompress : Bool := false) (forceUnpack : Bool := false)
-    (isMathlibRoot : Bool := false) (mathlibDepPath : FilePath := ".")
+    (srcSearchPath : Lean.SearchPath := [])
     (unsafeMode : Bool := false) : IO DownloadResult := do
   let hashMap ← if forceDownload then pure hashMap else hashMap.filterExists false
   if hashMap.isEmpty then IO.println "No files to download"; return {}
@@ -922,7 +916,7 @@ def downloadFiles
   let decompConfig ← if decompress then
     let hashToMod : Std.HashMap UInt64 Lean.Name := hashMap.fold (init := ∅) fun acc mod hash =>
       acc.insert hash mod
-    pure (some { hashToMod, force := forceUnpack, isMathlibRoot, mathlibDepPath : DecompConfig })
+    pure (some { hashToMod, force := forceUnpack, srcSearchPath : DecompConfig })
   else
     pure none
 
@@ -1074,7 +1068,7 @@ def getFiles
     checkForToolchainMismatch
     checkForManifestMismatch
 
-  let mathlibDepPath := (← read).mathlibDepPath
+  let srcSearchPath := (← read).srcSearchPath
   let startTime ← IO.monoMsNow
 
   -- Start background decompression of already-cached files before downloading.
@@ -1095,7 +1089,7 @@ def getFiles
   let result ← downloadFiles repo (← readLocations repo unsafeScopes) hashMap forceDownload
     mode
     (decompress := decompress) (forceUnpack := forceUnpack)
-    isMathlibRoot mathlibDepPath (unsafeMode := !unsafeScopes.isEmpty)
+    srcSearchPath (unsafeMode := !unsafeScopes.isEmpty)
   if result.failed > 0 then
     IO.println s!"Downloading {result.failed} files failed"
     IO.Process.exit 1
