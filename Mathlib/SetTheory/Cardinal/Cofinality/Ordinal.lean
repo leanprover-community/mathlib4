@@ -75,6 +75,16 @@ theorem _root_.Order.cof_Iio [LinearOrder α] [WellFoundedLT α] (x : α) :
 theorem cof_Iio (o : Ordinal.{u}) : Order.cof (Iio o) = cof (lift.{u + 1} o) := by
   rw [Order.cof_Iio, typein_ordinal]
 
+@[simp]
+theorem cof_Iio_subtype {o : Ordinal.{u}} (x : Iio o) :
+    Order.cof (Iio x) = Cardinal.lift.{u + 1} x.val.cof := by
+  rw [lift_cof, ← cof_Iio]
+  apply cof_congr_of_strictMono
+    (f := Equiv.subtypeSubtypeEquivSubtype (q := (· < x.val)) (fun ha ↦ ha.trans x.property))
+  · intro a b h
+    simpa [← Subtype.coe_lt_coe, Equiv.subtypeSubtypeEquivSubtype_apply_coe]
+  · simp
+
 theorem cof_le_card (o : Ordinal) : cof o ≤ card o := by
   simpa using cof_le_cardinalMk o.ToType
 
