@@ -126,6 +126,11 @@ theorem Submartingale.toMartingale (hf : Submartingale f ℱ μ) :
   stronglyAdapted := hf.stronglyAdapted
   condExp_ae_eq {_ _} hij := Filter.EventuallyEq.symm (hf.condExp_ae_ge hij)
 
+theorem Supermartingale.toMartingale (hf : Supermartingale f ℱ μ) :
+    Martingale f ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted
+  condExp_ae_eq := hf.condExp_ae_le
+
 /-- A process is a martingale iff it is a submartingale for the discrete order on its values. -/
 theorem martingale_iff_submartingale_eqOrder [CompleteSpace E] :
     Martingale f ℱ μ ↔ Submartingale f ℱ μ :=
@@ -393,8 +398,7 @@ theorem add (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (
   (hf.toSubmartingale_discreteOrder.add hg.toSubmartingale_discreteOrder).toMartingale
 
 theorem neg (hf : Martingale f ℱ μ) : Martingale (-f) ℱ μ :=
-  let h := hf.toSubmartingale_discreteOrder.neg
-  ⟨h.stronglyAdapted, h.condExp_ae_le⟩
+  hf.toSubmartingale_discreteOrder.neg.toMartingale
 
 theorem sub (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f - g) ℱ μ :=
   (hf.toSubmartingale_discreteOrder.sub_martingale hg).toMartingale
@@ -402,9 +406,7 @@ theorem sub (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (
 theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ := by
   obtain c_nonneg | c_nonpos := le_total 0 c
   · exact (hf.toSubmartingale_discreteOrder.smul_nonneg c_nonneg).toMartingale
-  · have h : Supermartingale (c • f) ℱ μ :=
-     hf.toSubmartingale_discreteOrder.smul_nonpos c_nonpos
-    exact ⟨h.stronglyAdapted, h.condExp_ae_le⟩
+  · exact (hf.toSubmartingale_discreteOrder.smul_nonpos c_nonpos).toMartingale
 
 end Martingale
 
