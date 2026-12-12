@@ -8,12 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.SumProd
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.LinearAlgebra.Projection
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
 # Bases for the product of modules
+
+* `Module.Basis.prod`: the basis of `M × M'` built from bases of `M` and `M'`.
+* `Module.Basis.ofIsCompl`: the basis of `M` built from bases of two complementary submodules.
 -/
 
 @[expose] public section
@@ -30,12 +34,10 @@ variable {ι : Type*} {ι' : Type*} {R : Type*} {M : Type*} {M' : Type*}
 
 namespace Module.Basis
 
-variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
-  (b : Basis ι R M)
-
 section Prod
 
-variable (b' : Basis ι' R M')
+variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
+  (b : Basis ι R M) (b' : Basis ι' R M')
 
 /-- `Basis.prod` maps an `ι`-indexed basis for `M` and an `ι'`-indexed basis for `M'`
 to an `ι ⊕ ι'`-index basis for `M × M'`.
@@ -86,11 +88,46 @@ theorem prod_apply (i) :
 
 end Prod
 
+section IsCompl
+
+variable [Ring R] [AddCommGroup M] [Module R M] {p q : Submodule R M}
+
+/-- The basis of `M` glued from bases of two complementary submodules, indexed by `ι ⊕ ι'`. -/
+def ofIsCompl (bp : Basis ι R p) (bq : Basis ι' R q) (h : IsCompl p q) : Basis (ι ⊕ ι') R M :=
+  (bp.prod bq).map (Submodule.prodEquivOfIsCompl p q h)
+
+variable (bp : Basis ι R p) (bq : Basis ι' R q) (h : IsCompl p q)
+
+@[simp]
+theorem ofIsCompl_inl (i : ι) : ofIsCompl bp bq h (Sum.inl i) = bp i := by
+  simp [ofIsCompl]
+
+@[simp]
+theorem ofIsCompl_inr (i : ι') : ofIsCompl bp bq h (Sum.inr i) = bq i := by
+  simp [ofIsCompl]
+
+theorem coe_ofIsCompl :
+    ⇑(ofIsCompl bp bq h) = Sum.elim (fun i ↦ (bp i : M)) (fun i ↦ (bq i : M)) := by
+  ext (i | i) <;> simp
+
+@[simp]
+theorem ofIsCompl_repr_inl (x : M) (i : ι) :
+    (ofIsCompl bp bq h).repr x (Sum.inl i) = bp.repr (p.projectionOnto q h x) i := by
+  simp [ofIsCompl]
+
+@[simp]
+theorem ofIsCompl_repr_inr (x : M) (i : ι') :
+    (ofIsCompl bp bq h).repr x (Sum.inr i) = bq.repr (q.projectionOnto p h.symm x) i := by
+  simp [ofIsCompl]
+
+end IsCompl
+
 end Basis
 
 namespace Free
 
-variable (R M N : Type*) [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
+variable {N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
+
 instance prod [Module.Free R M] [Module.Free R N] : Module.Free R (M × N) :=
   .of_basis <| (Module.Free.chooseBasis R M).prod (Module.Free.chooseBasis R N)
 
