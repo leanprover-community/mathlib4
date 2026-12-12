@@ -20,7 +20,7 @@ types using the construction `StructureGroupoid.LocalInvariantProp.sheaf` from t
 `Mathlib/Geometry/Manifold/Sheaf/Basic.lean`.  In this file we write that down (a one-liner), then
 do the work of upgrading this to a sheaf of [groups]/[abelian groups]/[rings]/[commutative rings]
 when `N` carries more algebraic structure.  For example, if `N` is `𝕜` then the sheaf of smooth
-functions from `M` to `𝕜` is a sheaf of commutative rings, the *structure sheaf* of `M`.
+functions from `M` to `𝕜` is a sheaf of commutative rings, the _structure sheaf_ of `M`.
 
 ## Main definitions
 

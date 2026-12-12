@@ -12,6 +12,9 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Order
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monotone sequence of partial supremums of a sequence
 

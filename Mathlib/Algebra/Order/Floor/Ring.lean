@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Group.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas on `Int.floor`, `Int.ceil` and `Int.fract`
 
