@@ -285,8 +285,10 @@ end Submartingale
 
 section Submartingale
 
-theorem submartingale_of_setIntegral_le [SigmaFiniteFiltration μ ℱ]
-    {f : ι → Ω → ℝ} (hadp : StronglyAdapted ℱ f)
+variable [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E] {f : ι → Ω → E}
+
+theorem submartingale_of_setIntegral_le [SigmaFiniteFiltration μ ℱ] [IsOrderedModule ℝ E]
+    [OrderClosedTopology E] (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i j : ι,
       i ≤ j → ∀ s : Set Ω, MeasurableSet[ℱ i] s → ∫ ω in s, f i ω ∂μ ≤ ∫ ω in s, f j ω ∂μ) :
     Submartingale f ℱ μ where
@@ -305,10 +307,8 @@ theorem submartingale_of_setIntegral_le [SigmaFiniteFiltration μ ℱ]
       integral_sub' integrable_condExp.integrableOn (hint i).integrableOn, sub_nonneg,
       setIntegral_condExp (ℱ.le i) (hint j) hs]
 
-variable [CompleteSpace E]
-
-theorem submartingale_of_condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
-    [SigmaFiniteFiltration μ ℱ] {f : ι → Ω → E} (hadp : StronglyAdapted ℱ f)
+theorem submartingale_of_condExp_sub_nonneg
+    [SigmaFiniteFiltration μ ℱ] (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i j, i ≤ j → 0 ≤ᵐ[μ] μ[f j - f i | ℱ i]) :
     Submartingale f ℱ μ where
   stronglyAdapted := hadp
@@ -317,7 +317,7 @@ theorem submartingale_of_condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid
     exact EventuallyLE.trans (hf i j hij) (condExp_sub (hint _) (hint _) _).le
   integrable := hint
 
-theorem Submartingale.condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
+theorem Submartingale.condExp_sub_nonneg
     {f : ι → Ω → E} (hf : Submartingale f ℱ μ) {i j : ι}
     (hij : i ≤ j) : 0 ≤ᵐ[μ] μ[f j - f i | ℱ i] := by
   by_cases h : SigmaFinite (μ.trim (ℱ.le i))
@@ -327,7 +327,7 @@ theorem Submartingale.condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
     condExp_of_stronglyMeasurable (ℱ.le _) (hf.stronglyAdapted _) (hf.integrable _)]
   exact hf.condExp_ae_ge hij
 
-theorem submartingale_iff_condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
+theorem submartingale_iff_condExp_sub_nonneg
     [SigmaFiniteFiltration μ ℱ] {f : ι → Ω → E} :
     Submartingale f ℱ μ ↔
       StronglyAdapted ℱ f ∧ (∀ i, Integrable (f i) μ) ∧ ∀ i j, i ≤ j → 0 ≤ᵐ[μ] μ[f j - f i | ℱ i] :=
