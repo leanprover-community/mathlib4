@@ -7,6 +7,7 @@ Authors: Simone M. Chiarello, Matteo Cipollina
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
@@ -37,7 +38,7 @@ inclusions into `X` are bundled together and functorial in the index category.
 
 namespace CategoryTheory
 
-open Limits
+open Limits ZeroObject
 
 universe v u
 
@@ -57,6 +58,10 @@ variable {X : C} {I : Type*} [Category I]
 abbrev diagram (F : Filtration X I) : I ⥤ C :=
   F.toMonoOver ⋙ MonoOver.forget _ ⋙ Over.forget _
 
+instance (F : Filtration X I) {i j : I} (f : i ⟶ j) : Mono (F.diagram.map f) := by
+  dsimp
+  infer_instance
+
 /-- The object at index `i` (domain of the mono into `X`). -/
 abbrev obj (F : Filtration X I) (i : I) : C :=
   F.diagram.obj i
@@ -67,8 +72,37 @@ def ι (F : Filtration X I) : F.diagram ⟶ (Functor.const _).obj X where
   app i := (F.toMonoOver.obj i).obj.hom
 
 instance (F : Filtration X I) (i : I) : Mono (F.ι.app i) := by
+  simp only [ι_app]
+  infer_instance
+
+instance (F : Filtration X I) : Mono F.ι :=
+  NatTrans.mono_of_mono_app _
+
+@[reassoc (attr := simp)]
+lemma w (F : Filtration X I) {i j : I} (f : i ⟶ j) :
+    dsimp% F.diagram.map f ≫ F.ι.app j = F.ι.app i :=
+  ((MonoOver.forget _).map (F.toMonoOver.map f)).w
+
+instance (F : Filtration X I) (i : I) : Mono (F.ι.app i) := by
   dsimp [ι_app]
   infer_instance
+
+lemma isZero_obj_of_isZero [HasZeroMorphisms C] (F : Filtration X I) (hX : IsZero X) (i : I) :
+    IsZero (F.obj i) := by
+  rw [IsZero.iff_id_eq_zero, ← cancel_mono (F.ι.app i)]
+  apply hX.eq_of_tgt
+
+@[simps, implicit_reducible]
+def const : Filtration X I where
+  toMonoOver := (Functor.const _).obj (.mk (𝟙 X))
+
+@[simp]
+lemma const_ι_app (i : I) :
+    (const (X := X)).ι.app i = 𝟙 _ := by rfl
+
+@[simps, implicit_reducible]
+def reindex (F : Filtration X I) {J : Type*} [Category* J] (G : J ⥤ I) : Filtration X J where
+  toMonoOver := G ⋙ F.toMonoOver
 
 end Filtration
 
@@ -144,6 +178,12 @@ def isoMk {F G : FilteredObject C I}
     rw [← cancel_mono iso.hom, Category.assoc, ← comm]
     simp)
 
+@[simps, implicit_reducible]
+def reindex (F : FilteredObject C I) {J : Type*} [Category* J] (G : J ⥤ I) :
+    FilteredObject C J where
+  X := F.X
+  filtration := F.filtration.reindex G
+
 /-- Strictness of a filtered morphism: each compatibility square is a pullback. -/
 class IsStrictHom {F G : FilteredObject C I} (f : F ⟶ G) : Prop where
   /-- The square at each filtration step is a pullback square. -/
@@ -167,11 +207,126 @@ instance : (isStrictHom C I).IsMultiplicative where
   id_mem _ := inferInstance
   comp_mem _ _ _ _ := inferInstance
 
+@[simps, implicit_reducible]
+def const : C ⥤ FilteredObject C I where
+  obj X := { X := X, filtration := .const }
+  map f :=
+    { hom := f
+      natTrans.app _ := f }
+
 /-- The forgetful functor `FilteredObject C I ⥤ C`. -/
 @[implicit_reducible, simps]
 def forget : FilteredObject C I ⥤ C where
   obj A := A.X
   map f := f.hom
+
+instance {F G : FilteredObject C I} (f : F ⟶ G) [IsIso f] : IsIso f.hom :=
+  inferInstanceAs (IsIso (forget.map f))
+
+@[implicit_reducible, simps]
+def diagramFunctor : FilteredObject C I ⥤ I ⥤ C where
+  obj F := F.filtration.diagram
+  map f := f.natTrans
+
+instance {F G : FilteredObject C I} (f : F ⟶ G) [IsIso f] : IsIso f.natTrans :=
+  inferInstanceAs (IsIso (diagramFunctor.map f))
+
+@[simps, implicit_reducible]
+def reindexFunctor {J : Type*} [Category* J] (G : J ⥤ I) :
+    FilteredObject C I ⥤ FilteredObject C J where
+  obj F := F.reindex G
+  map f :=
+    { hom := f.hom
+      natTrans.app j := f.natTrans.app _
+      natTrans.naturality _ _ g := f.natTrans.naturality (G.map g)
+      comm j := f.comm (G.obj j) }
+
+lemma Hom.isIso_iff {F G : FilteredObject C I} (f : F ⟶ G) :
+    IsIso f ↔ IsIso f.hom ∧ IsIso f.natTrans :=
+  ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩,
+    fun ⟨_, _⟩ ↦ (isoMk (asIso f.hom) (asIso f.natTrans).app).isIso_hom⟩
+
+section
+
+variable [HasZeroMorphisms C]
+
+@[simps]
+instance {F G : FilteredObject C I} :
+    Zero (F ⟶ G) where
+  zero := { hom := 0, natTrans := 0 }
+
+instance : HasZeroMorphisms (FilteredObject C I) where
+
+lemma isZero_iff {F : FilteredObject C I} :
+    IsZero F ↔ IsZero F.X := by
+  simp [IsZero.iff_id_eq_zero, FilteredObject.hom_ext_iff]
+
+lemma isZero {F : FilteredObject C I} (h : IsZero F.X) :
+    IsZero F := by
+  rwa [isZero_iff]
+
+variable (C I) in
+lemma isZero_const_obj_zero [HasZeroObject C] :
+    IsZero (const.obj 0 : FilteredObject C I) :=
+  isZero (isZero_zero C)
+
+instance [HasZeroObject C] : HasZeroObject (FilteredObject C I) where
+  zero := ⟨_, isZero_const_obj_zero C I⟩
+
+end
+
+section
+
+variable [Preadditive C]
+
+@[simps]
+instance {F G : FilteredObject C I} : Neg (F ⟶ G) where
+  neg f := { hom := -f.hom, natTrans := -f.natTrans }
+
+@[simps]
+instance {F G : FilteredObject C I} : Add (F ⟶ G) where
+  add f g := { hom := f.hom + g.hom, natTrans := f.natTrans + g.natTrans }
+
+@[simps]
+instance {F G : FilteredObject C I} : Sub (F ⟶ G) where
+  sub f g := { hom := f.hom - g.hom, natTrans := f.natTrans - g.natTrans }
+
+@[simps]
+instance {F G : FilteredObject C I} : NSMul (F ⟶ G) where
+  nsmul n f :=
+    { hom := n • f.hom
+      natTrans := n • f.natTrans
+      comm i := by simp [NatTrans.app_nsmul, Preadditive.nsmul_comp, Preadditive.comp_nsmul] }
+
+@[simps]
+instance {F G : FilteredObject C I} : ZSMul (F ⟶ G) where
+  zsmul n f :=
+    { hom := n • f.hom
+      natTrans := n • f.natTrans
+      comm i := by simp [NatTrans.app_zsmul, Preadditive.zsmul_comp, Preadditive.comp_zsmul] }
+
+attribute [local simp] add_assoc AddMonoid.nsmul_succ in
+instance {F G : FilteredObject C I} :
+    AddCommGroup (F ⟶ G) where
+  add_comm f g := by ext; rw [add_hom, add_hom, add_comm]
+  add_assoc := by cat_disch
+  zero_add := by cat_disch
+  add_zero := by cat_disch
+  neg_add_cancel := by cat_disch
+  sub_eq_add_neg f g := by ext; rw [sub_hom, add_hom, neg_hom, sub_eq_add_neg]
+  nsmul_zero := by cat_disch
+  nsmul_succ := by cat_disch
+  zsmul_zero' := by cat_disch
+  zsmul_succ' _ _ := by ext; apply SubNegMonoid.zsmul_succ'
+  zsmul_neg' _ _ := by ext; apply SubNegMonoid.zsmul_neg'
+
+instance : Preadditive (FilteredObject C I) where
+
+instance : (forget (C := C) (I := I)).Additive where
+
+instance : (diagramFunctor (C := C) (I := I)).Additive where
+
+end
 
 end FilteredObject
 

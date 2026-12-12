@@ -137,6 +137,22 @@ lemma le₃₃' {r r' : ℤ} (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq' : κ)
     i₃ ≤ i₃' := by
   simpa only [hi₃, hi₃'] using data.monotone_i₃ r r' pq'
 
+lemma antitone_i₀' {r r' : ℤ} (hrr' : r ≤ r') (hr : r₀ ≤ r) (pq' : κ)
+    {i₀ i₀' : ι}
+    (hi₀' : i₀ = data.i₀ r pq')
+    (hi₀ : i₀' = data.i₀ r' pq') :
+    i₀' ≤ i₀ := by
+  rw [hi₀, hi₀']
+  exact data.antitone_i₀ ..
+
+lemma monotone_i₃' {r r' : ℤ} (hrr' : r ≤ r') (hr : r₀ ≤ r) (pq' : κ)
+    {i₃ i₃' : ι}
+    (hi₃ : i₃ = data.i₃ r pq')
+    (hi₃' : i₃' = data.i₃ r' pq') :
+    i₃ ≤ i₃' := by
+  rw [hi₃, hi₃']
+  exact data.monotone_i₃ ..
+
 end SpectralSequenceDataCore
 
 /-- The data which allows to construct an `E₂`-cohomological spectral sequence
