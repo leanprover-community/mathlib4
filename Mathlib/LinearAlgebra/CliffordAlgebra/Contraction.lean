@@ -56,7 +56,6 @@ section contractLeft
 
 variable (d d' : Module.Dual R M)
 
-set_option backward.isDefEq.respectTransparency false in -- This is needed below
 /-- Auxiliary construction for `CliffordAlgebra.contractLeft` -/
 @[simps!]
 def contractLeftAux (d : Module.Dual R M) :
@@ -73,7 +72,6 @@ theorem contractLeftAux_contractLeftAux (v : M) (x : CliffordAlgebra Q) (fx : Cl
 
 variable {Q}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
 
 Note that $v ⌋ x$ is spelt `contractLeft (Q.associated v) x`.
@@ -89,8 +87,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
       | add _ _ hx hy => rw [map_add, map_add, map_add, add_add_add_comm, hx, hy]
       | ι_mul _ _ hx =>
         rw [foldr'_ι_mul, foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
+        simp [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
   map_smul' c d :=
     LinearMap.ext fun x => by
       rw [LinearMap.smul_apply, RingHom.id_apply]
@@ -98,9 +95,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
       | algebraMap => simp_rw [foldr'_algebraMap, smul_zero]
       | add _ _ hx hy => rw [map_add, map_add, smul_add, hx, hy]
       | ι_mul _ _ hx =>
-        rw [foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [LinearMap.smul_apply, smul_assoc, mul_smul_comm, smul_sub]
+        simp [foldr'_ι_mul, foldr'_ι_mul, hx, smul_sub, mul_smul]
 
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
 right.
@@ -129,8 +124,8 @@ theorem contractLeft_ι_mul (a : M) (b : CliffordAlgebra Q) :
 /-- This is [grinberg_clifford_2016] Theorem 12 -/
 theorem contractRight_mul_ι (a : M) (b : CliffordAlgebra Q) :
     b * ι Q a⌊d = d a • b - b⌊d * ι Q a := by
-  rw [contractRight_eq, reverse.map_mul, reverse_ι, contractLeft_ι_mul, map_sub, map_smul,
-    reverse_reverse, reverse.map_mul, reverse_ι, contractRight_eq]
+  rw [contractRight_eq, reverse_mul, reverse_ι, contractLeft_ι_mul, map_sub, map_smul,
+    reverse_reverse, reverse_mul, reverse_ι, contractRight_eq]
 
 theorem contractLeft_algebraMap_mul (r : R) (b : CliffordAlgebra Q) :
     d⌋(algebraMap _ _ r * b) = algebraMap _ _ r * (d⌋b) := by
@@ -160,7 +155,7 @@ theorem contractLeft_ι (x : M) : d⌋ι Q x = algebraMap R _ (d x) := by
 
 @[simp]
 theorem contractRight_ι (x : M) : ι Q x⌊d = algebraMap R _ (d x) := by
-  rw [contractRight_eq, reverse_ι, contractLeft_ι, reverse.commutes]
+  rw [contractRight_eq, reverse_ι, contractLeft_ι, CliffordAlgebra.reverse_algebraMap]
 
 @[simp]
 theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r = 0 := by
@@ -170,7 +165,7 @@ theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r
 
 @[simp]
 theorem contractRight_algebraMap (r : R) : algebraMap R (CliffordAlgebra Q) r⌊d = 0 := by
-  rw [contractRight_eq, reverse.commutes, contractLeft_algebraMap, map_zero]
+  rw [contractRight_eq, CliffordAlgebra.reverse_algebraMap, contractLeft_algebraMap, map_zero]
 
 @[simp]
 theorem contractLeft_one : d⌋(1 : CliffordAlgebra Q) = 0 := by
