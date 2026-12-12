@@ -5,7 +5,7 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.FieldTheory.SeparablyGenerated
+public import Mathlib.FieldTheory.TranscendentalSeparable
 public import Mathlib.RingTheory.Etale.Field
 
 set_option doc.verso true
@@ -51,9 +51,31 @@ lemma Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable
     Algebra.FormallyEtale.of_isSeparable _ L
   exact .comp _ (IntermediateField.adjoin K (Set.range v)) _
 
+variable (K L) in
+lemma Algebra.FormallySmooth.of_isSeparablyGenerated [Algebra.IsSeparablyGenerated K L] :
+    Algebra.FormallySmooth K L := by
+  rcases ‹Algebra.IsSeparablyGenerated K L› with ⟨s, isT, sep⟩
+  have : Algebra.IsSeparable (IntermediateField.adjoin K (Set.range ((↑) : s → L))) L := by
+    convert sep <;> simp
+  exact Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable isT.1
+
 instance (priority := low) Algebra.FormallySmooth.of_perfectField
     [PerfectField K] [Algebra.EssFiniteType K L] : Algebra.FormallySmooth K L := by
   obtain ⟨s, hs, H⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField K L
-  have : Algebra.IsSeparable (↥(IntermediateField.adjoin K (Set.range ((↑) : s → L)))) L := by
-    convert! H <;> simp
+  have : Algebra.IsSeparable (IntermediateField.adjoin K (Set.range ((↑) : s → L))) L := by
+    convert H <;> simp
   exact .of_algebraicIndependent_of_isSeparable hs.1
+
+variable (K L) in
+lemma Algebra.FormallySmooth.of_isTranscendentalSeparable [Algebra.IsTranscendentalSeparable K L] :
+    Algebra.FormallySmooth K L := by
+  refine (Algebra.formallySmooth_iff _ _).mpr ⟨inferInstance, ?_⟩
+  refine Algebra.h1Cotangent_subsingleton_of_subalgebra (fun s ↦ ?_)
+  use (IntermediateField.adjoin K (s : Set L)).toSubalgebra
+  refine ⟨IntermediateField.subset_adjoin _ _, ?_⟩
+  have fg : EssFiniteType K (IntermediateField.adjoin K (s : Set L)) :=
+    IntermediateField.essFiniteType_iff.mpr ⟨s, rfl⟩
+  have sep := Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated
+    (IntermediateField.adjoin K (s : Set L)) fg
+  exact (Algebra.FormallySmooth.of_isSeparablyGenerated K
+    (IntermediateField.adjoin K (s : Set L))).subsingleton_h1Cotangent
