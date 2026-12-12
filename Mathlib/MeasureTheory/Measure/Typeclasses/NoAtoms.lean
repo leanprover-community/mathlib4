@@ -5,7 +5,7 @@ Authors: Leo Diedering
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.NullMeasurable
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -40,6 +40,7 @@ public section
 namespace MeasureTheory
 
 open Set Measure
+open scoped ENNReal
 
 variable {α : Type*} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
 
@@ -83,6 +84,11 @@ theorem measure_ne_zero (h : μ.IsAtom s) : μ s ≠ 0 :=
 
 theorem nonempty (h : μ.IsAtom s) : s.Nonempty :=
   nonempty_of_measure_ne_zero h.measure_ne_zero
+
+/-- Atoms of σ-finite measures have finite measure. -/
+theorem measure_ne_top [SigmaFinite μ] (h : μ.IsAtom s) : μ s ≠ ∞ := by
+  obtain ⟨t, -, hts, ht₀, ht⟩ := exists_subset_measure_lt_top h.measurableSet h.pos
+  exact (h.measure_eq_zero_or_eq hts).resolve_left ht₀.ne' ▸ ht.ne
 
 end IsAtom
 
