@@ -11,6 +11,8 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+import Mathlib.Algebra.Group.Fin.Basic
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -751,6 +753,16 @@ theorem prod_take_ofFn {n : ℕ} (f : Fin n → M) (i : ℕ) :
 @[to_additive]
 theorem prod_ofFn {n : ℕ} {f : Fin n → M} : (ofFn f).prod = ∏ i, f i :=
   Fin.prod_ofFn f
+
+/-- The product, over all the rotations of `l`, of the entry at position `x` is the product
+of `l`. -/
+@[to_additive /-- The sum, over all the rotations of `l`, of the entry at position `x` is the
+sum of `l`. -/]
+theorem prod_getElem_rotate (l : List M) (x : Fin l.length) :
+    ∏ i : Fin l.length, (l.rotate i)[x] = l.prod := by
+  rw [← Fin.prod_univ_getElem l]
+  refine Fintype.prod_bijective (x + ·) (add_right_injective x).bijective_of_finite _ _ fun _ ↦ ?_
+  simp [Fin.val_add]
 
 end CommMonoid
 
