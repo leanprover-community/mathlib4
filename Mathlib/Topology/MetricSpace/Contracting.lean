@@ -1,11 +1,12 @@
 /-
 Copyright (c) 2019 Rohan Mitta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Rohan Mitta, Kevin Buzzard, Alistair Tucker, Johannes Hölzl, Yury Kudryashov
+Authors: Rohan Mitta, Kevin Buzzard, Alistair Tucker, Johannes Hölzl, Yury Kudryashov, Yi Yuan
 -/
 module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Semicontinuity.Basic
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Dynamics.FixedPoints.Topology
@@ -19,6 +20,7 @@ set_option doc.verso.suggestions false
 A Lipschitz continuous self-map with Lipschitz constant `K < 1` is called a _contracting map_.
 In this file we prove the Banach fixed point theorem, some explicit estimates on the rate
 of convergence, and some properties of the map sending a contracting map to its fixed point.
+We also prove Caristi's fixed-point theorem for maps on nonempty complete metric spaces.
 
 ## Main definitions
 
@@ -27,10 +29,11 @@ of convergence, and some properties of the map sending a contracting map to its 
   such that `edist x (f x) ≠ ∞`, `efixedPoint f hf x hx` is the unique fixed point of `f`
   in `Metric.eball x ∞`;
 * `fixedPoint` : the unique fixed point of a contracting map on a complete nonempty metric space.
+* `caristi_fixed_point`: Caristi's fixed-point theorem.
 
 ## Tags
 
-contracting map, fixed point, Banach fixed point theorem
+contracting map, fixed point, Banach fixed point theorem, Caristi fixed point theorem
 -/
 
 @[expose] public section
@@ -238,6 +241,70 @@ theorem efixedPoint_eq_of_edist_lt_top' (hf : ContractingWith K f) {s : Set α} 
   · apply edist_efixedPoint_lt_top'
 
 end ContractingWith
+
+variable {X : Type*} [MetricSpace X]
+
+private lemma isClosed_setOf_dist_le_sub {φ : X → ℝ} (hφ : LowerSemicontinuous φ) (x : X) :
+    IsClosed {y | dist x y ≤ φ x - φ y} := by
+  have h : LowerSemicontinuous (fun y ↦ dist x y + φ y) :=
+    (continuous_const.dist continuous_id).lowerSemicontinuous.add hφ
+  convert h.isClosed_preimage (φ x) using 1
+  ext y
+  simp [le_sub_iff_add_le]
+
+lemma existsUnique_iInter_of_antitone_of_diam_tendsto_zero [CompleteSpace X] {T : ℕ → Set X}
+    (hanti : Antitone T) (hclosed : ∀ n, IsClosed (T n)) (hbounded : ∀ n, Bornology.IsBounded (T n))
+    (hne : ∀ n, (T n).Nonempty)
+    (hdiam : Filter.Tendsto (fun n ↦ Metric.diam (T n)) Filter.atTop (nhds 0)) :
+    ∃! x, x ∈ ⋂ n, T n := by
+  have hfin (N : ℕ) : (⋂ n ≤ N, T n).Nonempty := by
+    obtain ⟨x, hx⟩ := hne N
+    exact ⟨x, Set.mem_iInter₂.2 fun n hn ↦ hanti hn hx⟩
+  obtain ⟨x, hx⟩ := Metric.nonempty_iInter_of_nonempty_biInter hclosed hbounded hfin hdiam
+  refine ⟨x, hx, fun y hy ↦ dist_eq_zero.mp (le_antisymm ?_ dist_nonneg)⟩
+  exact ge_of_tendsto' hdiam fun n ↦ Metric.dist_le_diam_of_mem (hbounded n)
+    (Set.mem_iInter.1 hy n) (Set.mem_iInter.1 hx n)
+
+/-- **Caristi's fixed-point theorem:** A self-map `f` of a nonempty complete metric space `X`
+has a fixed point if there is a lower semicontinuous, bounded-below function `φ : X → ℝ`
+such that `dist x (f x) ≤ φ x - φ (f x)` for every `x`. -/
+theorem caristi_fixed_point [CompleteSpace X] [Nonempty X] {f : X → X} {φ : X → ℝ}
+    (hφ : LowerSemicontinuous φ) (hφ_bdd : BddBelow (Set.range φ))
+    (hf : ∀ x, dist x (f x) ≤ φ x - φ (f x)) : ∃ x, f.IsFixedPt x := by
+  have htrans {a b c : X} (hab : dist a b ≤ φ a - φ b) (hbc : dist b c ≤ φ b - φ c) :
+      dist a c ≤ φ a - φ c := by
+    grw [dist_triangle a b c, hab, hbc, sub_add_sub_cancel]
+  have he (n : ℕ) : 0 < (1 / 2 : ℝ) ^ n := pow_pos (by norm_num) n
+  have happrox (n : ℕ) (a : X) : ∃ b, dist a b ≤ φ a - φ b ∧
+      ∀ c, dist a c ≤ φ a - φ c → φ b < φ c + (1 / 2 : ℝ) ^ n := by
+    let s := φ '' {b | dist a b ≤ φ a - φ b}
+    have hs : s.Nonempty := ⟨φ a, a, by simp, rfl⟩
+    obtain ⟨_, ⟨b, hb, rfl⟩, hb'⟩ := exists_lt_of_csInf_lt hs (lt_add_of_pos_right (sInf s) (he n))
+    refine ⟨b, hb, fun c hc ↦ hb'.trans_le ?_⟩
+    gcongr
+    exact csInf_le (hφ_bdd.mono (Set.image_subset_range φ _)) ⟨c, hc, rfl⟩
+  choose next hnext hmin using happrox
+  obtain ⟨a⟩ := ‹Nonempty X›
+  let x : ℕ → X := fun n ↦ Nat.rec a next n
+  have hball (n : ℕ) : {y | dist (x (n + 1)) y ≤ φ (x (n + 1)) - φ y} ⊆
+      Metric.closedBall (x (n + 1)) ((1 / 2 : ℝ) ^ n) := by
+    intro y hy
+    rw [Metric.mem_closedBall, dist_comm]
+    have happ : φ (x (n + 1)) < φ y + (1 / 2 : ℝ) ^ n := hmin n (x n) y (htrans (hnext n (x n)) hy)
+    exact hy.trans <| by linarith
+  obtain ⟨x₀, hx₀, huniq⟩ := by
+    have hanti : Antitone (fun n ↦ {y | dist (x (n + 1)) y ≤ φ (x (n + 1)) - φ y}) :=
+      antitone_nat_of_succ_le fun n _ h ↦ htrans (hnext (n + 1) (x (n + 1))) h
+    have he0 : Filter.Tendsto (fun n : ℕ ↦ (1 / 2 : ℝ) ^ n) Filter.atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    apply existsUnique_iInter_of_antitone_of_diam_tendsto_zero hanti
+      (fun n ↦ isClosed_setOf_dist_le_sub hφ (x (n + 1))) ?_ (fun n ↦ ⟨x (n + 1), by simp⟩) ?_
+    · exact fun n ↦ Metric.isBounded_closedBall.subset (hball n)
+    · apply squeeze_zero (fun _ ↦ Metric.diam_nonneg)
+        (fun n ↦ Metric.diam_le_of_subset_closedBall (he n).le (hball n))
+      simpa using tendsto_const_nhds.mul he0
+  refine ⟨x₀, huniq (f x₀) ?_⟩
+  exact Set.mem_iInter.2 fun n ↦ htrans (Set.mem_iInter.1 hx₀ n) (hf x₀)
 
 namespace ContractingWith
 
