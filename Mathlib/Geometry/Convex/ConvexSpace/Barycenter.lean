@@ -55,19 +55,12 @@ noncomputable def subBarycenter (S : Finset M) (hS : S.Nonempty) : StdSimplex K 
 
 lemma weights_subBarycenter_apply_eq (S : Finset M) (m : M) (hm : m ∈ S) :
     (subBarycenter (K := K) S (by grind)).weights m = (S.card⁻¹ : K) := by
-  rw [weights_subBarycenter, FunLike.coe_sum, Finset.sum_apply,
-    Finset.sum_eq_single m (fun a ha ha' ↦ Finsupp.single_eq_of_ne ha'.symm) (by tauto),
-    Finsupp.single_eq_same]
+  classical simp [weights_subBarycenter, Finsupp.single_apply, hm]
 
 lemma weights_subBarycenter_apply_eq_zero
     (S : Finset M) (hS : S.Nonempty) (m : M) (hm : m ∉ S) :
     (subBarycenter (K := K) S hS).weights m = 0 := by
-  simp only [weights_subBarycenter, sum_apply]
-  rw [Finset.sum_eq_zero]
-  intro x hx
-  rw [Finsupp.single_apply_eq_zero]
-  rintro rfl
-  exact (hm hx).elim
+  classical simp [weights_subBarycenter, Finsupp.single_apply, hm]
 
 @[deprecated (since := "2026-11-13")] alias subBarycenter_weights_apply_eq_zero :=
   weights_subBarycenter_apply_eq_zero
@@ -108,7 +101,7 @@ lemma map_subBarycenter_of_injective
     · rw [weights_subBarycenter_apply_eq _ _ hm,
         weights_subBarycenter_apply_eq _ _ (by grind),
         Finset.card_image_of_injective S hf]
-    · rw [weights_subBarycenter_apply_eq_zero _ _ _ (by grind),
+    · rw [weights_subBarycenter_apply_eq_zero _ _ _ hm,
         weights_subBarycenter_apply_eq_zero _ _ _ (by grind)]
   · rw [weights_subBarycenter_apply_eq_zero _ (by simpa) _ (by grind),
       Finsupp.mapDomain_of_notMem_range _ _ hn]
@@ -138,7 +131,7 @@ lemma subBarycenter_single (m : M) :
 lemma subBarycenter_comp_of_injective
     [DecidableEq M] {N : Type*} (S : Finset N) (hS : S.Nonempty)
     (g : N → M) (hg : Function.Injective g) :
-    (f.comp (StdSimplex.affineMap (R := K) g)).subBarycenter S hS =
+    (f.comp (StdSimplex.affineMap g)).subBarycenter S hS =
       f.subBarycenter (Finset.image g S) (by simpa) := by
   simp [subBarycenter, StdSimplex.map_subBarycenter_of_injective _ _ _ hg]
 

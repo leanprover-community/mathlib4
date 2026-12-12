@@ -51,9 +51,8 @@ chains with coefficients in `R` in the convex space `Y`.
 (We mostly follow the proof in Proposition 2.21 in Hatcher's book.
 We use the same induction formula, but we can set `hSd` to be zero
 when `n = 0`, which does not coincide with the definition in the book.) -/
-noncomputable def hSd : ∀ (n : ℕ),
-    ((toSSet ℝ Y).chainComplex R).X n ⟶
-      ((toSSet ℝ Y).chainComplex R).X (n + 1)
+noncomputable def hSd :
+    (n : ℕ) → ((toSSet ℝ Y).chainComplex R).X n ⟶ ((toSSet ℝ Y).chainComplex R).X (n + 1)
   | 0 => 0
   | n + 1 =>
       Sigma.desc (fun s ↦
