@@ -12,6 +12,9 @@ import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.ConjAct
 import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Alternating Groups
 
@@ -66,7 +69,7 @@ open Equiv Equiv.Perm Subgroup Fintype
 variable (α : Type*) [Fintype α] [DecidableEq α]
 
 /-- The alternating group on a finite type, realized as a subgroup of `Equiv.Perm`.
-  For $A_n$, use `alternatingGroup (Fin n)`. -/
+  For $`A_n`, use `alternatingGroup (Fin n)`. -/
 @[wikidata Q438814]
 def alternatingGroup : Subgroup (Perm α) :=
   sign.ker
@@ -268,9 +271,9 @@ theorem _root_.alternatingGroup.closure_cycleType_eq_two_two_eq_top (h5 : 5 ≤ 
   have := closure_cycleType_eq_two_two_eq_alternatingGroup h5
   aesop
 
-/-- Part of proving $A_5$ is simple. Shows that the square of any element of $A_5$ with a 3-cycle in
-  its cycle decomposition is a 3-cycle, so the normal closure of the original element must be
-  $A_5$. -/
+/-- Part of proving $`A_5` is simple. Shows that the square of any element of $`A_5` with a 3-cycle
+  in its cycle decomposition is a 3-cycle, so the normal closure of the original element must be
+  $`A_5`. -/
 theorem isThreeCycle_sq_of_three_mem_cycleType_five {g : Perm (Fin 5)} (h : 3 ∈ cycleType g) :
     IsThreeCycle (g * g) := by
   obtain ⟨c, g', rfl, hd, _, h3⟩ := mem_cycleType_iff.1 h

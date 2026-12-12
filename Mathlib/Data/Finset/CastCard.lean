@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of a finite set and subtraction
 
@@ -33,7 +36,7 @@ namespace Finset
 variable {α R : Type*} {s t : Finset α} {a : α}
 variable [DecidableEq α] [AddGroupWithOne R]
 
-/-- $\#(s \setminus \{a\}) = \#s - 1$ if $a \in s$.
+/-- $`\#(s \setminus \{a\}) = \#s - 1` if $`a \in s`.
   This result is casted to any additive group with 1,
   so that we don't have to work with `ℕ`-subtraction. -/
 -- @[simp] -- removed because LHS is not in simp normal form

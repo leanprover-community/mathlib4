@@ -11,6 +11,9 @@ import Mathlib.CategoryTheory.Limits.ConeCategory
 import Mathlib.CategoryTheory.Limits.Constructions.WeaklyInitial
 import Mathlib.CategoryTheory.Subobject.Comma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint functor theorem
 
@@ -24,7 +27,7 @@ set condition, see `solutionSetCondition_of_isRightAdjoint`
 (the file `CategoryTheory/Adjunction/Limits` already shows it preserves limits).
 
 We define the _solution set condition_ for the functor `G : D ⥤ C` to mean, for every object
-`A : C`, there is a set-indexed family ${f_i : A ⟶ G (B_i)}$ such that any morphism `A ⟶ G X`
+`A : C`, there is a set-indexed family $`{f_i : A ⟶ G (B_i)}` such that any morphism `A ⟶ G X`
 factors through one of the `f_i`.
 
 This file also proves the special adjoint functor theorem, in the form:

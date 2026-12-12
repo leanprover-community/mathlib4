@@ -15,10 +15,13 @@ import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Algebra.Order.Group.Finset
 import Mathlib.Data.Multiset.Fintype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 
-This file starts looking like the ring theory of $R[X]$
+This file starts looking like the ring theory of $`R[X]`
 -/
 
 @[expose] public section
