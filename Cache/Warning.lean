@@ -25,18 +25,21 @@ public section
 namespace Cache.Requests
 
 /--
-`true` iff the resolved scope (see `getRepoScope`) equals the Mathlib checkout's HEAD.
+`true` iff the resolved scope (see `getRepoScope`) is one that an unscoped
+`cache get` reads anyway: the Mathlib checkout's HEAD or the repo's shared scope.
 
 A HEAD scope only serves artifacts built from the commit already checked out,
-and it is what an unscoped `cache get` reads anyway — the forks round defaults
-to the HEAD namespace (see `readLocationsFrom`). So an explicit HEAD scope
-(e.g. CI's `MATHLIB_CACHE_REPO_SCOPE`, set to the build SHA on every fork
-build) just pins the default behavior and warrants no warning.
+and the shared scope only holds files that are valid at every commit. The forks
+round reads both by default (see `readLocationsFrom`). So an explicit scope of
+either kind (e.g. CI's `MATHLIB_CACHE_REPO_SCOPE`) just pins the default
+behavior and warrants no warning.
 
-`false` when no scope is set or HEAD cannot be determined.
+`false` when no scope is set, or when the scope is a commit and HEAD cannot be
+determined.
 -/
-def scopeIsHead : IO.CacheM Bool := do
+def scopeIsDefault : IO.CacheM Bool := do
   let some scope ← getRepoScope | return false
+  if scope == sharedScopeName then return true
   let head ← try getGitCommitHash catch _ => return false
   return head == scope
 
@@ -47,7 +50,7 @@ Returns `true` if any of these hold:
 0. `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
    fork commits and trusts whoever built each of them
 1. `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
-   and differs from the checked-out HEAD (see `scopeIsHead`)
+   and is neither the checked-out HEAD nor the shared scope (see `scopeIsDefault`)
 2. `--cache-from` was passed and widens the lookup chain beyond `defaultContainersForRepo` for the resolved repo
 3. `--repo` was passed and does not match the git remote (`detectedRepo?`)
 
@@ -64,9 +67,9 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
   if unsafeWindow?.isSome then return true
 
   -- Condition 1: `--scope=` flag or `MATHLIB_CACHE_REPO_SCOPE` env var supplied.
-  -- A HEAD scope is exempt: trust-equivalent to no scope (see `scopeIsHead`).
+  -- HEAD and the shared scope are exempt: trust-equivalent to no scope (see `scopeIsDefault`).
   if (← getRepoScope).isSome then
-    unless (← scopeIsHead) do return true
+    unless (← scopeIsDefault) do return true
 
   -- Condition 2: --cache-from CLI override widens the lookup chain
   match cliCacheFromOverride? with
@@ -132,7 +135,7 @@ def getNonDefaultScopeReason (repoExplicit? detectedRepo? : Option String)
   -- Condition 1: `--scope=` flag (preferred form) or `MATHLIB_CACHE_REPO_SCOPE`
   -- env var (CI form). Reported with the source that set it. A HEAD scope is
   -- exempt, mirroring `shouldWarnNonDefaultScope`.
-  unless (← scopeIsHead) do
+  unless (← scopeIsDefault) do
     if let some s ← scopeOverride.get then
       return s!"--scope={s} (explicit per-commit scope)"
     if let some scope ← getEnvNonEmpty "MATHLIB_CACHE_REPO_SCOPE" then

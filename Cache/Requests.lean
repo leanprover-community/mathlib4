@@ -359,16 +359,16 @@ When set, it wins over `MATHLIB_CACHE_REPO_SCOPE`.
 initialize scopeOverride : IO.Ref (Option String) ← IO.mkRef none
 
 /--
-Whether `scope` is a well-formed per-commit scope: a nonempty run of hex
-digits, at most 64 of them (a commit SHA, abbreviated or full). The scope
+Whether `scope` is a well-formed scope: `sharedScopeName`, or a nonempty run of
+hex digits, at most 64 of them (a commit SHA, abbreviated or full). The scope
 lands in URL paths and in file names — the fork namespace `f/{repo}/{scope}/`,
 the marker `m/{repo}/{scope}`, and the marker's local temp file — so anything
 else (a path separator, `..`, an unresolved ref name) is a misconfiguration
 that must fail loudly rather than leak into a path.
 -/
 def isValidScope (scope : String) : Bool :=
-  !scope.isEmpty && scope.length ≤ 64 &&
-    scope.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f') || ('A' ≤ c && c ≤ 'F')
+  scope == sharedScopeName || (!scope.isEmpty && scope.length ≤ 64 &&
+    scope.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f') || ('A' ≤ c && c ≤ 'F'))
 
 /--
 Resolved repo-scope SHA. Precedence: `--scope=` flag > `MATHLIB_CACHE_REPO_SCOPE`
@@ -383,8 +383,9 @@ def getRepoScope : IO (Option String) := do
     else getEnvNonEmpty "MATHLIB_CACHE_REPO_SCOPE"
   let some scope := scope? | return none
   unless isValidScope scope do
-    throw <| IO.userError s!"invalid cache scope '{scope}': a scope is a commit SHA (hex \
-      digits; --scope also accepts any ref `git rev-parse` can resolve from inside a git checkout)"
+    throw <| IO.userError s!"invalid cache scope '{scope}': a scope is '{sharedScopeName}' or \
+      a commit SHA (hex digits; --scope also accepts any ref `git rev-parse` can resolve from \
+      inside a git checkout)"
   return some scope
 
 /-- Resolve a Git ref in the Mathlib checkout selected by `CacheM`. -/
@@ -857,7 +858,10 @@ artifacts for the checked-out commit. Other locations do not inherit HEAD.
 
 With `--unsafe`, produce one forks location per discovered SHA, in the supplied
 order. Every other input base produces one unscoped location, including an
-endpoint override. The explicit `scope?` and `headScope?` are ignored. -/
+endpoint override. The explicit `scope?` and `headScope?` are ignored.
+
+In both modes the `forks` container starts with the repo's shared scope
+(`sharedScopeName`): its files are valid at every commit of the repo. -/
 def readLocationsFrom (repo : String) (containerBases : List (Option Container × String))
     (scope? : Option String) (unsafeScopes : List String)
     (headScope? : Option String := none) : List Location :=
@@ -865,10 +869,11 @@ def readLocationsFrom (repo : String) (containerBases : List (Option Container �
     let location scope? := match c with
       | some c => c.location base repo scope?
       | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" repo scope?
-    if unsafeScopes.isEmpty then
-      [location (if c == some Container.forks then scope? <|> headScope? else scope?)]
-    else if c == some Container.forks then
-      unsafeScopes.map fun sha => location (some sha)
+    if c == some Container.forks then
+      let scopes := if unsafeScopes.isEmpty then [scope? <|> headScope?] else unsafeScopes.map some
+      (some sharedScopeName :: scopes.filter (· != some sharedScopeName)).map location
+    else if unsafeScopes.isEmpty then
+      [location scope?]
     else
       [location none]
 
@@ -940,7 +945,9 @@ def downloadFiles
     let mut failedHashes : Std.HashSet UInt64 := ∅
     for location in locations do
       if batch.isEmpty then break
-      let scopeNote := match location.sha? with | some s => s!" (scope {s})" | none => ""
+      let scopeNote := match location.scope?.bind (·.name?) with
+        | some s => s!" (scope {s})"
+        | none => ""
       IO.println s!"Attempting to download {batch.size} file(s) from {repo} cache at \
         {location.root}{scopeNote}"
       let before := batch.size
