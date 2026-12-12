@@ -351,7 +351,7 @@ end One
 
 section Mul
 
-/-! ### The multiplication in a total monoid algebra.
+/-! ## The multiplication in a total monoid algebra.
 
 Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
 elements with infinite support. Consequently, to ensure that the convolution product is
@@ -785,7 +785,7 @@ end CommRing
 
 end TotalMonoidAlgebra
 
-/-! ### Total additive monoid algebras -/
+/-! ## Total additive monoid algebras -/
 
 namespace TotalAddMonoidAlgebra
 variable [Semiring R]

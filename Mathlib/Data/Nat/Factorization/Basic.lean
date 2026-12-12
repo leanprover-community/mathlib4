@@ -10,6 +10,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas on prime factorizations
 -/
@@ -21,7 +24,7 @@ open Finset List Finsupp
 namespace Nat
 variable {a b m n p : ℕ}
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 /-! ## Lemmas characterising when `n.factorization p = 0` -/
 

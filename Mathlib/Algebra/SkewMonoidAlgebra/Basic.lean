@@ -705,7 +705,7 @@ end DistribSMul
 
 end Mul
 
-/-! #### Semiring structure -/
+/-! ## Semiring structure -/
 
 section Semiring
 
@@ -748,7 +748,7 @@ def liftNCRingHom (f : k →+* R) (g : G →* R) (h_comm : ∀ {x y}, (f (y • 
 
 end Semiring
 
-/-! #### Derived instances -/
+/-! ## Derived instances -/
 
 section DerivedInstances
 
@@ -1140,7 +1140,7 @@ theorem ringHom_ext' {f g : SkewMonoidAlgebra k G →+* k}
 
 end of
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ## Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 

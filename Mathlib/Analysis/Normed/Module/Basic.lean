@@ -577,7 +577,7 @@ end RestrictScalars
 
 section Core
 /-!
-### Structures for constructing new normed spaces
+## Structures for constructing new normed spaces
 
 This section contains tools meant for constructing new normed spaces. These allow one to easily
 construct all the relevant instances (distances measures, etc) while proving only a minimal

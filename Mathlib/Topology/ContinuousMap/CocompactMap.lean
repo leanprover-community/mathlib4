@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cocompact continuous maps
 
@@ -20,7 +23,7 @@ universe u v w
 
 open Filter Set
 
-/-! ### Cocompact continuous maps -/
+/-! ## Cocompact continuous maps -/
 
 /-- A _cocompact continuous map_ is a continuous function between topological spaces which
 tends to the cocompact filter along the cocompact filter. Functions for which preimages of compact

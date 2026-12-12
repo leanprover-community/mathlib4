@@ -62,7 +62,7 @@ theorem pow_smul_ne_of_lt_period {m : M} {a : α} {n : ℕ} (n_pos : 0 < n)
 
 section Identities
 
-/-! ### `MulAction.period` for common group elements
+/-! ## `MulAction.period` for common group elements
 -/
 
 variable (M) in
@@ -80,7 +80,7 @@ end Identities
 
 section MonoidExponent
 
-/-! ### `MulAction.period` and group exponents
+/-! ## `MulAction.period` and group exponents
 
 The period of a given element `m : M` can be bounded by the `Monoid.exponent M` or `orderOf m`.
 -/

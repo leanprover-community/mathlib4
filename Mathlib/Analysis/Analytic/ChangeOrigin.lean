@@ -27,7 +27,7 @@ check its convergence and the fact that its sum coincides with the original sum.
 discussion is that the set of points where a function is analytic is open. All these arguments
 require the target space to be complete, as otherwise the series might not converge.
 
-### Main results
+## Main results
 
 In a complete space, if a function admits a power series in a ball, then it is analytic at any
 point `y` of this ball, and the power series there can be expressed in terms of the initial power

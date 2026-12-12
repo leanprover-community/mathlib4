@@ -23,14 +23,14 @@ import Mathlib.Order.Notation
 This file proves basic results about orders, provides extensive dot notation, defines useful order
 classes and allows to transfer order instances.
 
-### Transferring orders
+## Transferring orders
 
 * `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
   using a function `f : α → β`.
 * `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
   partial (resp., linear) order on `α` using an injective function `f`.
 
-### Extra class
+## Extra class
 
 * `DenselyOrdered`: An order with no gap, i.e. for any two elements `a < b` there exists `c` such
   that `a < c < b`.
@@ -62,7 +62,7 @@ open Function
 
 variable {ι α β : Type*} {π : ι → Type*}
 
-/-! ### Bare relations -/
+/-! ## Bare relations -/
 
 attribute [ext] LE
 
@@ -102,7 +102,7 @@ def Order.Preimage (f : α → β) (s : β → β → Prop) (x y : α) : Prop :=
 instance Order.Preimage.decidable (f : α → β) (s : β → β → Prop) [H : DecidableRel s] :
     DecidableRel (f ⁻¹'o s) := fun _ _ ↦ H _ _
 
-/-! ### Preorders -/
+/-! ## Preorders -/
 
 section Preorder
 
@@ -196,7 +196,7 @@ end Mathlib.Tactic.GCongr
 
 end Preorder
 
-/-! ### Partial order -/
+/-! ## Partial order -/
 
 section PartialOrder
 
@@ -383,7 +383,7 @@ lemma eq_iff_eq_of_lt_iff_lt_of_gt_iff_gt {x y x' y' : α}
     (ltc : x < y ↔ x' < y') (gtc : y < x ↔ y' < x') :
     x = y ↔ x' = y' := by grind
 
-/-! #### `min`/`max` recursors -/
+/-! ### `min`/`max` recursors -/
 
 section MinMaxRec
 variable {p : α → Prop}
@@ -407,7 +407,7 @@ lemma max_def_lt (a b : α) : max a b = if a < b then b else a := by
 end MinMaxRec
 end LinearOrder
 
-/-! ### Implications -/
+/-! ## Implications -/
 
 @[to_dual self]
 lemma lt_imp_lt_of_le_imp_le {β} [LinearOrder α] [Preorder β] {a b : α} {c d : β}
@@ -448,7 +448,7 @@ theorem map_le_of_gt_imp_le_of_ge [PartialOrder α] [Preorder β] {x y : α}
     {f : α → β} (h : y < x → f x ≤ f y) (hxy : y ≤ x) : f x ≤ f y :=
   hxy.eq_or_lt.elim (fun heq ↦ heq ▸ le_rfl) h
 
-/-! ### Extensionality lemmas -/
+/-! ## Extensionality lemmas -/
 
 @[ext]
 lemma Preorder.toLE_injective : Function.Injective (@Preorder.toLE α) :=
@@ -514,7 +514,7 @@ lemma LinearOrder.ext {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; x �
 lemma LinearOrder.ext_lt {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; x < y) ↔ x < y) :
     A = B := LinearOrder.toPartialOrder_injective (PartialOrder.ext_lt H)
 
-/-! ### `Compl` -/
+/-! ## `Compl` -/
 
 instance Prop.instCompl : Compl Prop :=
   ⟨Not⟩
@@ -548,7 +548,7 @@ instance Ne.instIsEquiv_compl : IsEquiv α (· ≠ ·)ᶜ := by
   convert! eq_isEquiv α
   simp [compl]
 
-/-! ### Order instances on the function space -/
+/-! ## Order instances on the function space -/
 
 instance Pi.preorder [∀ i, Preorder (π i)] : Preorder (∀ i, π i) where
   __ := (inferInstance : LE (∀ i, π i))
@@ -671,7 +671,7 @@ theorem const_lt_const : const β a < const β b ↔ a < b := by simpa [Pi.lt_de
 
 end Function
 
-/-! ### Pullbacks of order instances -/
+/-! ## Pullbacks of order instances -/
 
 /-- Pull back a `Preorder` instance along an injective function.
 
@@ -717,7 +717,7 @@ abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] 
       hf.eq_iff]
 
 /-!
-### Lifts of order instances
+## Lifts of order instances
 
 Unlike the constructions above, these construct new data fields.
 They should be avoided if the types already define any order or decidability instances.
@@ -821,7 +821,7 @@ abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
     (fun _ _ ↦ (apply_ite f _ _ _).trans (min_def _ _).symm)
     compare_f
 
-/-! ### Subtype of an order -/
+/-! ## Subtype of an order -/
 
 namespace Subtype
 
@@ -868,7 +868,7 @@ instance instLinearOrder [LinearOrder α] (p : α → Prop) : LinearOrder (Subty
 end Subtype
 
 /-!
-### Pointwise order on `α × β`
+## Pointwise order on `α × β`
 
 The lexicographic order is defined in `Order.Prod.Lex.Basic`, and the instances are available via
 the type synonym `α ×ₗ β = α × β`.
@@ -970,7 +970,7 @@ instance instPartialOrder (α β : Type*) [PartialOrder α] [PartialOrder β] :
 
 end Prod
 
-/-! ### Additional order classes -/
+/-! ## Additional order classes -/
 
 /-- An order is dense if there is an element between any pair of distinct comparable elements. -/
 class DenselyOrdered (α : Type*) [LT α] : Prop where

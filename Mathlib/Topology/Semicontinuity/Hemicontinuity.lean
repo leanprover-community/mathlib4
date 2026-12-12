@@ -13,6 +13,9 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Hemicontinuity
 
 This files provides basic facts about upper and lower hemicontinuity of correspondences
@@ -30,7 +33,7 @@ section facts
 
 variable [TopologicalSpace β]
 
-/-! ### Basic facts -/
+/-! ## Basic facts -/
 
 lemma upperHemicontinuousWithinAt_iff_forall_isOpen :
     UpperHemicontinuousWithinAt f s x ↔ ∀ u, IsOpen u → f x ⊆ u → ∀ᶠ x' in 𝓝[s] x, f x' ⊆ u := by
@@ -65,7 +68,7 @@ lemma upperHemicontinuous_iff_forall_isOpen :
 alias ⟨UpperHemicontinuous.forall_isOpen, UpperHemicontinuous.of_forall_isOpen⟩ :=
   upperHemicontinuous_iff_forall_isOpen
 
-/-! ### Characterization in terms of preimages of intervals of sets -/
+/-! ## Characterization in terms of preimages of intervals of sets -/
 
 lemma upperHemicontinuousWithinAt_iff_preimage_Iic :
     UpperHemicontinuousWithinAt f s x ↔ ∀ u ∈ 𝓝ˢ (f x), f ⁻¹' Iic u ∈ 𝓝[s] x := by
@@ -150,7 +153,7 @@ lemma isOpenMap_iff_lowerHemicontinuous {f : α → β} :
 
 section singleton_maps
 
-/-! ### Singleton maps
+/-! ## Singleton maps
 
 Functions `f : α → β` are continuous if and only if they are lower hemicontinuous if and only if
 they are upper hemicontinuous. This is in the sense that the map `g : α → Set β` given by
@@ -238,7 +241,7 @@ alias ⟨_, Continuous.lowerHemicontinuous⟩ := lowerHemicontinuous_singleton_i
 
 end singleton_maps
 
-/-! ### Union and intersection, and post-composition with the preimage map -/
+/-! ## Union and intersection, and post-composition with the preimage map -/
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 variable {f g : α → Set β} {s : Set α} {x : α}
@@ -354,7 +357,7 @@ lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
   simp_rw [upperHemicontinuous_iff, upperHemicontinuousAt_iff] at hf
   simpa [hx, empty_mem_iff_bot, nhdsSet_eq_bot_iff] using! hf x ∅
 
-/-! ### Sequential characterizations -/
+/-! ## Sequential characterizations -/
 
 /-- **Sequential characterization of upper hemicontinuity**:
 A set-valued function `f : α → Set β` is upper hemicontinuous at `x₀ : α` if for every pair
@@ -467,7 +470,7 @@ lemma LowerHemicontinuousAt.exists_subseq_tendsto {ι : Type*} {l : Filter ι} [
 
 end facts
 
-/-! ### Open lower sections -/
+/-! ## Open lower sections -/
 
 /-- A correspondence `f : α → Set β` has open lower sections if and only if its _lower inverse_
 (i.e., `b : β ↦ (f ⁻¹' Iic {b}ᶜ)ᶜ = {x | b ∈ f x}`) sends every point to an open set. -/
@@ -484,7 +487,7 @@ lemma hasOpenLowerSections_iff_isClosed_preimage_Iic :
   simp_rw [← isOpen_compl_iff]
   exact hasOpenLowerSections_iff_isOpen_compl_preimage_Iic_compl
 
-/-! ### Open Graphs -/
+/-! ## Open Graphs -/
 
 /-- A lower hemicontinuous function intersected with a function with an open graph is lower
 hemicontinuous. -/
@@ -501,7 +504,7 @@ lemma LowerHemicontinuous.inter_hasOpenCGraph [TopologicalSpace β] {f g : α �
   intro x' ⟨hx'U, z, hzf, hzt, hzV⟩
   exact ⟨z, ⟨hzf, hUV (Set.mk_mem_prod hx'U hzV)⟩, hzt⟩
 
-/-! ### Uniform Limits
+/-! ## Uniform Limits
 
 Like continuity, hemicontinuity is preserved under certain uniform limits, where the uniformity on
 the target `Set β` is the Hausdorff uniformity. In this section, we prove this result for both

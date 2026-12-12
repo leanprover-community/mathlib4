@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Segments in vector spaces
 
@@ -444,7 +447,7 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-#### Segments in an ordered space
+## Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/

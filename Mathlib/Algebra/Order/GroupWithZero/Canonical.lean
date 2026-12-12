@@ -508,7 +508,7 @@ instance instLinearOrderedCommGroupWithZero [CommGroup α] [LinearOrder α] [IsO
 -- Add a shortcut instance for the common case, to speed up unification.
 instance : LinearOrderedCommGroupWithZero ℤᵐ⁰ := inferInstance
 
-/-! ### Exponential and logarithm -/
+/-! ## Exponential and logarithm -/
 
 variable {G : Type*} [Preorder G] {a b : G}
 

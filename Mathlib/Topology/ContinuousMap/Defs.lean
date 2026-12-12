@@ -70,7 +70,7 @@ protected def ContinuousMap.ofClass (f : F) : C(X, Y) := ‚ü®f, map_continuous f‚
 
 end ContinuousMapClass
 
-/-! ### Continuous maps -/
+/-! ## Continuous maps -/
 
 namespace ContinuousMap
 

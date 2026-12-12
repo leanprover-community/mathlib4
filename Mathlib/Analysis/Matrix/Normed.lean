@@ -71,7 +71,7 @@ namespace Matrix
 
 variable {R l m n α β ι : Type*} [Fintype l] [Fintype m] [Fintype n] [Unique ι]
 
-/-! ### The elementwise supremum norm -/
+/-! ## The elementwise supremum norm -/
 
 section LinfLinf
 
@@ -254,7 +254,7 @@ end NormedSpace
 
 end LinfLinf
 
-/-! ### The $L_\infty$ operator norm
+/-! ## The $L_\infty$ operator norm
 
 This section defines the matrix norm $\|A\|_\infty = \operatorname{sup}_i (\sum_j \|A_{ij}\|)$.
 
@@ -562,7 +562,7 @@ lemma linfty_opNorm_le_card_nsmul_norm [SeminormedAddCommGroup R] (A : Matrix m 
       Fintype.card n • (open scoped Norms.Elementwise in ‖A‖) :=
   linfty_opNNNorm_le_card_nsmul_nnNorm _
 
-/-! ### The Frobenius norm
+/-! ## The Frobenius norm
 
 This is defined as $\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}$.
 When the matrix is over the real or complex numbers, this norm is submultiplicative.

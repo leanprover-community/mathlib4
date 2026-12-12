@@ -207,7 +207,7 @@ theorem copy_eq (P : RingPreordering R) (S : Set R) (hS : S = P) : P.copy S hS =
 end copy
 
 /-!
-#### Support
+## Support
 -/
 
 section supportAddSubgroup

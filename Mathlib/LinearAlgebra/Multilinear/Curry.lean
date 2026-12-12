@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Currying of multilinear maps
 
@@ -35,7 +38,7 @@ variable {R : Type uR} {S : Type uS} [Semiring R] [CommSemiring S] {σ : R →+*
   [∀ i, Module R (M i)] [Module R M'] [Module S M₂]
 
 /-!
-### Currying
+## Currying
 
 We associate to a multilinear map in `n+1` variables (i.e., based on `Fin n.succ`) two
 curried functions, named `f.curryLeft` (which is a linear map on `E 0` taking values
@@ -50,7 +53,7 @@ We also register linear equiv versions of these correspondences, in
 
 open MultilinearMap
 
-/-! #### Left currying -/
+/-! ### Left currying -/
 
 /-- Given a linear map `f` from `M 0` to multilinear maps on `n` variables,
 construct the corresponding multilinear map on `n+1` variables obtained by concatenating
@@ -117,7 +120,7 @@ def multilinearCurryLeftEquiv :
 
 variable {σ M M₂}
 
-/-! #### Right currying -/
+/-! ### Right currying -/
 
 /-- Given a multilinear map `f` in `n` variables to the space of linear maps from `M (last n)` to
 `M₂`, construct the corresponding multilinear map on `n+1` variables obtained by concatenating

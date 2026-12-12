@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Disjoint
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of `Filter.atTop` and `Filter.atBot`
 
@@ -78,7 +81,7 @@ end Filter
 namespace Filter
 
 /-!
-### Sequences
+## Sequences
 -/
 
 theorem _root_.StrictMono.tendsto_atTop {φ : ℕ → ℕ} (h : StrictMono φ) : Tendsto φ atTop atTop :=

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Isometric continuous functional calculus
 
 This file adds a class for an _isometric_ continuous functional calculus. This is separate from the
@@ -24,7 +27,7 @@ public section
 local notation "σ" => spectrum
 local notation "σₙ" => quasispectrum
 
-/-! ### Isometric continuous functional calculus for unital algebras -/
+/-! ## Isometric continuous functional calculus for unital algebras -/
 section Unital
 
 /-- An extension of the `ContinuousFunctionalCalculus` requiring that `cfcHom` is an isometry. -/
@@ -236,7 +239,7 @@ end SpectrumRestricts
 
 end Unital
 
-/-! ### Isometric continuous functional calculus for non-unital algebras -/
+/-! ## Isometric continuous functional calculus for non-unital algebras -/
 
 section NonUnital
 
@@ -467,7 +470,7 @@ end QuasispectrumRestricts
 
 end NonUnital
 
-/-! ### Instances of isometric continuous functional calculi
+/-! ## Instances of isometric continuous functional calculi
 
 The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual
@@ -506,7 +509,7 @@ end NonUnital
 
 end Instances
 
-/-! ### Properties specific to `ℝ≥0` -/
+/-! ## Properties specific to `ℝ≥0` -/
 
 section NNReal
 
@@ -686,7 +689,7 @@ end NonUnital
 
 end NNReal
 
-/-! ### Non-unital instance for unital algebras -/
+/-! ## Non-unital instance for unital algebras -/
 
 namespace IsometricContinuousFunctionalCalculus
 

@@ -42,7 +42,7 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
     all_goals grind [inv_pos, Nat.cast_pos]
 
-/-! ### Deprecated material -/
+/-! ## Deprecated material -/
 
 @[expose] public section
 
