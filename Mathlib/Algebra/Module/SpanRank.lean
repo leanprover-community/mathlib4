@@ -382,6 +382,14 @@ lemma spanRank_restrictScalars_eq (H : Function.Surjective (algebraMap R S))
 
 end RestrictScalars
 
+lemma FG.spanFinrank_sup_le {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
+    {p q : Submodule R M} (hp : p.FG) (hq : q.FG) :
+    (p ⊔ q).spanFinrank ≤ p.spanFinrank + q.spanFinrank := by
+  nth_rw 1[← p.span_generators, ← q.span_generators]
+  rw [← Submodule.span_union, ← hp.generators_ncard, ← hq.generators_ncard]
+  exact (Submodule.spanFinrank_span_le_ncard_of_finite
+    (hp.finite_generators.union hq.finite_generators)).trans (Set.ncard_union_le _ _)
+
 end Submodule
 
 section Ideal
