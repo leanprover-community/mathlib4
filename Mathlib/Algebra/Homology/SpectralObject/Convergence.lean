@@ -183,17 +183,29 @@ lemma hasPageInfinityAt_of_convergesInDegree
   infer_instance
 
 variable [X.HasSpectralSequence data] [∀ n, PredOrder (α n)]
-  [X.ConvergesInDegree hdata n]
 
+/-noncomputable def grIso (n : σ) (i : α n) (hi : ¬ IsMin i)
+    (i₁ i₂ : ι)
+    (hi₁ : hdata.i₂ n (Order.pred i) = i₁)
+    (hi₂ : hdata.i₂ n i = i₂)
+    (n₀ n₁ n₂ : ℤ)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)).gr i ≅
+      X.pageInfinity n₀ n₁ n₂ i₁ i₂
+        (by simpa only [← hi₁, ← hi₂] using hdata.monotone_i₂ n (Order.pred_le i)) hn₁ hn₂ := by
+  sorry
+
+variable [X.ConvergesInDegree hdata n]
 noncomputable def veryWeaklyConvergesToInDegree :
     (X.spectralSequence data).VeryWeaklyConvergesToInDegree s n
       ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)) where
   hasPageInfinityAt := X.hasPageInfinityAt_of_convergesInDegree hdata n
-  grIso i pq hi hpq := by
-    have := X.stationaryAt_of_convergesInDegree hdata n pq (by simp [← hpq])
-    refine ?_ ≪≫ (X.spectralSequencePageInfinityIso data pq (hdata.deg n - 1) (hdata.deg n) _
-      (by simp [← hdata.deg_stripe, ← hpq]) _ _ rfl rfl (by simp) rfl).symm
-    dsimp [pageInfinity]
-    sorry
+  grIso i pq hi hpq :=
+    haveI := X.stationaryAt_of_convergesInDegree hdata n pq (by simp [← hpq])
+    X.grIso hdata n i hi _ _ rfl rfl (hdata.deg n - 1) (hdata.deg n) _ (by simp) rfl ≪≫
+      (X.spectralSequencePageInfinityIso data pq _ _ _
+        (by rw [← hdata.deg_stripe pq, ← hpq, s.stripe_position]) _ _ (by
+            sorry)
+          (by rw [hdata.hi₂ n i hi, hpq]) _ _).symm-/
 
 end CategoryTheory.Abelian.SpectralObject
