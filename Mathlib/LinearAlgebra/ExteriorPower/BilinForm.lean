@@ -21,6 +21,9 @@ The file is a home for results about the bilinear forms on exterior powers of a 
   exterior powers.
 * `LinearMap.BilinForm.bijective_exteriorPower`: if a module carries a bijective bilinear form,
   the induced bilinear forms on its exterior powers is also bijective.
+* `LinearMap.BilinForm.bijective_flip`: if a bilinear form on a finite free module is bijective,
+  its transpose `B.flip` is also bijective.
+* `LinearMap.BilinForm.flip_exteriorPower`: `B.flip.exteriorPower n x y = B.exteriorPower n y x`.
 * `LinearMap.BilinForm.discr`: the discriminant of a bilinear form with respect to a volume form.
 -/
 
@@ -46,6 +49,41 @@ public lemma bijective_exteriorPower [Module.Free R M] [Module.Finite R M] (hB :
   refine (bijective_pairingDual R M n).comp ⟨?_, ?_⟩
   · exact exteriorPower.map_injective (LinearEquiv.ofBijective _ hB).symm (by ext; simp)
   · exact exteriorPower.map_surjective hB.surjective
+
+/-- The transpose `B.flip` of a bijective bilinear form on a finite free module is bijective. -/
+public lemma bijective_flip [Module.Free R M] [Module.Finite R M] (hB : Bijective B) :
+    Bijective B.flip := by
+  by_cases hR : Nontrivial R
+  swap
+  · rw [not_nontrivial_iff_subsingleton] at hR
+    have := Module.subsingleton R M
+    have := Module.subsingleton R (Module.Dual R M)
+    exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
+  let b := Module.Free.chooseBasis R M
+  let c := b.dualBasis.map (LinearEquiv.ofBijective B hB).symm
+  have hc : ∀ i, B (c i) = b.dualBasis i := fun i ↦ by simp [c]
+  let e : M ≃ₗ[R] Module.Dual R M := b.equiv c.dualBasis (Equiv.refl _)
+  have h : B.flip = e.toLinearMap := by
+    refine b.ext fun i ↦ c.ext fun j ↦ ?_
+    simp only [LinearMap.flip_apply, hc, Module.Basis.dualBasis_apply_self,
+      LinearEquiv.coe_toLinearMap]
+    dsimp only [e]
+    rw [Module.Basis.equiv_apply, Equiv.refl_apply, Module.Basis.dualBasis_apply_self]
+    by_cases hij : i = j <;> simp [hij, eq_comm]
+  rw [h]
+  exact e.bijective
+
+@[simp] public lemma flip_exteriorPower (x y : ⋀[R]^n M) :
+    LinearMap.BilinForm.exteriorPower B.flip n x y = B.exteriorPower n y x := by
+  suffices LinearMap.BilinForm.exteriorPower B.flip n = (B.exteriorPower n).flip from
+    LinearMap.congr_fun₂ this x y
+  rw [Submodule.linearMap_eq_iff_of_span_eq_top _ _ (ιMulti_span R n M)]
+  rintro ⟨_, ⟨v, rfl⟩⟩
+  rw [Submodule.linearMap_eq_iff_of_span_eq_top _ _ (ιMulti_span R n M)]
+  rintro ⟨_, ⟨w, rfl⟩⟩
+  simp only [LinearMap.flip_apply, bilinForm_ιMulti_ιMulti]
+  rw [← Matrix.det_transpose]
+  rfl
 
 /-- Bases in duality for `B` induce bases in duality for `B.exteriorPower n`. -/
 public lemma exteriorPower_apply_basis_exteriorPower {ι : Type*} [LinearOrder ι] [Finite ι]
