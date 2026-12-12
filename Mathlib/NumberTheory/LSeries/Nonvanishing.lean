@@ -1,12 +1,18 @@
 /-
 Copyright (c) 2024 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michael Stoll, David Loeffler, Terence Tao
+Authors: Michael Stoll, David Loeffler, Terence Tao, Haruto Chan
 -/
 module
 
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -27,7 +33,9 @@ These results are prerequisites for the **Prime Number Theorem** and
 
 Using the functional equation, these results are extended to the left half-plane in
 `LFunction_eq_zero_iff_of_re_nonpos` and `riemannZeta_eq_zero_iff_of_re_nonpos`, excluding negative
-integers and negative even integers respectively.
+integers and negative even integers respectively. Using the alternating Dirichlet eta series, we
+also prove that `(ζ x).re < 0` (hence `ζ x ≠ 0`) for real `0 < x < 1`, yielding the complete
+real-axis characterization `riemannZeta_eq_zero_iff_of_real`.
 
 As a byproduct of the above analysis, non-vanishing theorems for the root number or Gauss sum
 associated to a Dirichlet L-function are also provided.
@@ -490,6 +498,277 @@ theorem _root_.riemannZeta_eq_zero_iff_of_re_nonpos {s : ℂ} (hs : s.re ≤ 0) 
   constructor
   · rintro ⟨⟨n, rfl⟩, _⟩; exact ⟨n - 1, by simp_all; norm_cast; grind⟩
   · rintro ⟨n, rfl⟩; exact ⟨⟨n + 1, by norm_cast⟩, by grind⟩
+
+section real_axis
+
+open MeasureTheory intervalIntegral Filter Topology
+
+private noncomputable def dirichletEtaTerm (k : ℕ) (s : ℂ) : ℂ :=
+  ((2 * k + 1 : ℕ) : ℂ) ^ (-s) - ((2 * k + 2 : ℕ) : ℂ) ^ (-s)
+
+private lemma norm_dirichletEtaTerm_le (k : ℕ) {s : ℂ} (hs : 0 < s.re) :
+    ‖dirichletEtaTerm k s‖ ≤ ‖s‖ * ((k + 1 : ℕ) : ℝ) ^ (-(s.re + 1)) := by
+  let a : ℝ := (2 * k + 1 : ℕ)
+  let b : ℝ := (2 * k + 2 : ℕ)
+  have hab : a ≤ b := by dsimp [a, b]; norm_cast; omega
+  have ha_pos : 0 < a := by dsimp [a]; positivity
+  have hder : ∀ t ∈ Set.uIcc a b,
+      HasDerivAt (fun x : ℝ ↦ (x : ℂ) ^ (-s)) (-s * (t : ℂ) ^ (-s - 1)) t := by
+    intro t ht
+    rw [Set.uIcc_of_le hab] at ht
+    exact hasDerivAt_ofReal_cpow_const (lt_of_lt_of_le ha_pos ht.1).ne'
+      (fun h ↦ by rw [neg_eq_zero.mp h] at hs; simp at hs)
+  have hint : IntervalIntegrable (fun t : ℝ ↦ -s * (t : ℂ) ^ (-s - 1)) volume a b := by
+    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
+    refine ContinuousOn.integrableOn_Icc (continuousOn_const.mul <| ContinuousOn.cpow_const
+      Complex.continuous_ofReal.continuousOn fun t ht ↦
+        Or.inl (by simpa using lt_of_lt_of_le ha_pos ht.1))
+  have heq : ((2 * k + 2 : ℕ) : ℂ) ^ (-s) - ((2 * k + 1 : ℕ) : ℂ) ^ (-s) =
+      ∫ t in a..b, (-s * (t : ℂ) ^ (-s - 1)) := by
+    simpa [a, b] using (intervalIntegral.integral_eq_sub_of_hasDerivAt hder hint).symm
+  have hbound : ∀ t ∈ Set.Ioc a b, ‖-s * (t : ℂ) ^ (-s - 1)‖ ≤ ‖s‖ * a ^ (-(s.re + 1)) := by
+    intro t ht
+    have ht_pos : 0 < t := lt_trans ha_pos ht.1
+    have hre : (-s - 1).re = -(s.re + 1) := by simp; ring
+    rw [norm_mul, norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos ht_pos, hre]
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_nonpos ha_pos ht.1.le (by linarith)) (norm_nonneg s)
+  have hnorm : ‖dirichletEtaTerm k s‖ = ‖∫ t in a..b, (-s * (t : ℂ) ^ (-s - 1))‖ := by
+    rw [dirichletEtaTerm, ← norm_neg, neg_sub, heq]
+  have hba : |b - a| = 1 := by dsimp [a, b]; push_cast; norm_num
+  rw [hnorm]
+  calc ‖∫ t in a..b, (-s * (t : ℂ) ^ (-s - 1))‖
+      ≤ (‖s‖ * a ^ (-(s.re + 1))) * |b - a| :=
+        intervalIntegral.norm_integral_le_of_norm_le_const fun t ht ↦ by
+          rw [Set.uIoc_of_le hab] at ht
+          exact hbound t ht
+    _ = ‖s‖ * a ^ (-(s.re + 1)) := by rw [hba, mul_one]
+    _ ≤ ‖s‖ * ((k + 1 : ℕ) : ℝ) ^ (-(s.re + 1)) :=
+      mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_nonpos (by positivity) (by dsimp [a]; norm_cast; omega) (by linarith))
+        (norm_nonneg s)
+
+private lemma summable_dirichletEtaTerm_bound (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    Summable (fun k : ℕ ↦ R * ((k + 1 : ℕ) : ℝ) ^ (-(ε + 1))) := by
+  have hr := (summable_nat_add_iff 1).mpr
+    (Real.summable_nat_rpow_inv.mpr (by linarith : 1 < ε + 1))
+  refine (hr.mul_left R).congr fun k ↦ ?_
+  have hneg := Real.rpow_neg (by positivity : (0 : ℝ) ≤ ((k + 1 : ℕ) : ℝ)) (ε + 1)
+  push_cast at hneg ⊢
+  rw [hneg]
+
+private lemma differentiableOn_dirichletEta :
+    DifferentiableOn ℂ (fun s ↦ ∑' k : ℕ, dirichletEtaTerm k s) {s : ℂ | 0 < s.re} := by
+  intro s₀ hs₀
+  change 0 < s₀.re at hs₀
+  let ε : ℝ := s₀.re / 2
+  have hε : 0 < ε := by dsimp [ε]; linarith
+  let R : ℝ := ‖s₀‖ + 1
+  let U : Set ℂ := {w : ℂ | ε < w.re} ∩ Metric.ball s₀ 1
+  have hU_open : IsOpen U :=
+    (isOpen_lt continuous_const Complex.continuous_re).inter Metric.isOpen_ball
+  have hterm : ∀ k : ℕ, DifferentiableOn ℂ (dirichletEtaTerm k) U := fun k w _ ↦
+    ((DifferentiableAt.const_cpow (differentiableAt_id.neg)
+      (Or.inl (by exact_mod_cast (by omega : 2 * k + 1 ≠ 0)))).sub
+      (DifferentiableAt.const_cpow (differentiableAt_id.neg)
+        (Or.inl (by exact_mod_cast (by omega : 2 * k + 2 ≠ 0))))).differentiableWithinAt
+  have hle : ∀ (k : ℕ) (w : ℂ), w ∈ U →
+      ‖dirichletEtaTerm k w‖ ≤ R * ((k + 1 : ℕ) : ℝ) ^ (-(ε + 1)) := by
+    intro k w hw
+    have hw_re : ε < w.re := hw.1
+    have hw_norm : ‖w‖ ≤ R := by
+      have hdist : ‖w - s₀‖ < 1 := by simpa [dist_eq_norm] using Metric.mem_ball.1 hw.2
+      calc ‖w‖ = ‖(w - s₀) + s₀‖ := by rw [sub_add_cancel]
+        _ ≤ ‖w - s₀‖ + ‖s₀‖ := norm_add_le _ _
+        _ ≤ R := by dsimp [R]; linarith
+    calc ‖dirichletEtaTerm k w‖
+        ≤ ‖w‖ * ((k + 1 : ℕ) : ℝ) ^ (-(w.re + 1)) :=
+          norm_dirichletEtaTerm_le k (lt_trans hε hw_re)
+      _ ≤ R * ((k + 1 : ℕ) : ℝ) ^ (-(ε + 1)) := by
+        refine mul_le_mul hw_norm ?_ (by positivity) (by dsimp [R]; positivity)
+        exact Real.rpow_le_rpow_of_exponent_le (by norm_cast; omega) (by linarith)
+  have hdiffU := differentiableOn_tsum_of_summable_norm
+    (summable_dirichletEtaTerm_bound R hε) hterm hU_open hle
+  exact (hdiffU.differentiableAt
+    (hU_open.mem_nhds ⟨by change ε < s₀.re; dsimp [ε]; linarith,
+      Metric.mem_ball_self zero_lt_one⟩)).differentiableWithinAt
+
+private lemma dirichletEta_eq_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
+    ∑' k : ℕ, dirichletEtaTerm k s = (1 - (2 : ℂ) ^ (1 - s)) * riemannZeta s := by
+  have hz := zeta_eq_tsum_one_div_nat_add_one_cpow hs
+  have hsum_eq : ∑' n : ℕ, ((n + 1 : ℕ) : ℂ) ^ (-s) = riemannZeta s := by
+    rw [hz]
+    refine tsum_congr fun n ↦ ?_
+    rw [one_div, ← Complex.cpow_neg]
+    push_cast; rfl
+  have hsum : Summable (fun n : ℕ ↦ ((n + 1 : ℕ) : ℂ) ^ (-s)) := by
+    refine .of_norm ?_
+    have hr := (summable_nat_add_iff 1).mpr (Real.summable_nat_rpow_inv.mpr hs)
+    refine hr.congr fun n ↦ ?_
+    conv_rhs =>
+      rw [← Complex.ofReal_natCast, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity),
+        Complex.neg_re, Real.rpow_neg (by positivity)]
+  have hsum_even : Summable (fun k : ℕ ↦ ((2 * k + 1 : ℕ) : ℂ) ^ (-s)) :=
+    hsum.comp_injective fun _ _ h ↦ by omega
+  have hsum_odd : Summable (fun k : ℕ ↦ ((2 * k + 2 : ℕ) : ℂ) ^ (-s)) :=
+    hsum.comp_injective fun _ _ h ↦ by omega
+  have heven_add_odd :
+      (∑' k : ℕ, ((2 * k + 1 : ℕ) : ℂ) ^ (-s)) + (∑' k : ℕ, ((2 * k + 2 : ℕ) : ℂ) ^ (-s)) =
+        riemannZeta s := by
+    have hpart : ∀ N : ℕ,
+        (∑ k ∈ Finset.range N, ((2 * k + 1 : ℕ) : ℂ) ^ (-s)) +
+          (∑ k ∈ Finset.range N, ((2 * k + 2 : ℕ) : ℂ) ^ (-s)) =
+          ∑ n ∈ Finset.range (2 * N), ((n + 1 : ℕ) : ℂ) ^ (-s) := by
+      intro N
+      induction N with
+      | zero => simp
+      | succ N ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ, show 2 * (N + 1) = 2 * N + 2 by ring,
+          Finset.sum_range_succ, Finset.sum_range_succ, ← ih]
+        ring
+    have h1 := (hsum_even.hasSum.tendsto_sum_nat).add hsum_odd.hasSum.tendsto_sum_nat
+    have h2 : Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range (2 * N), ((n + 1 : ℕ) : ℂ) ^ (-s))
+        atTop (𝓝 (riemannZeta s)) := by
+      rw [← hsum_eq]
+      exact hsum.hasSum.tendsto_sum_nat.comp
+        (StrictMono.tendsto_atTop fun _ _ h ↦ by omega)
+    exact tendsto_nhds_unique (h1.congr hpart) h2
+  have hodd_eq : ∑' k : ℕ, ((2 * k + 2 : ℕ) : ℂ) ^ (-s) = (2 : ℂ) ^ (-s) * riemannZeta s := by
+    have hterm_eq : ∀ k : ℕ,
+        ((2 * k + 2 : ℕ) : ℂ) ^ (-s) = (2 : ℂ) ^ (-s) * ((k + 1 : ℕ) : ℂ) ^ (-s) := by
+      intro k
+      have hk : ((2 * k + 2 : ℕ) : ℂ) = ((2 : ℝ) : ℂ) * ((k + 1 : ℕ) : ℂ) := by
+        push_cast; ring
+      rw [hk, Complex.ofReal_mul_cpow (by norm_num)]
+      norm_num
+    simp_rw [hterm_eq, tsum_mul_left, hsum_eq]
+  have h2pow : (2 : ℂ) * (2 : ℂ) ^ (-s) = (2 : ℂ) ^ (1 - s) := by
+    conv_lhs => arg 1; rw [← Complex.cpow_one (2 : ℂ)]
+    rw [← Complex.cpow_add _ _ (by norm_num), sub_eq_add_neg]
+  rw [show (fun k : ℕ ↦ dirichletEtaTerm k s) =
+      fun k : ℕ ↦ ((2 * k + 1 : ℕ) : ℂ) ^ (-s) - ((2 * k + 2 : ℕ) : ℂ) ^ (-s) from rfl,
+    hsum_even.tsum_sub hsum_odd]
+  calc (∑' k : ℕ, ((2 * k + 1 : ℕ) : ℂ) ^ (-s)) - ∑' k : ℕ, ((2 * k + 2 : ℕ) : ℂ) ^ (-s)
+      = ((∑' k : ℕ, ((2 * k + 1 : ℕ) : ℂ) ^ (-s)) + ∑' k : ℕ, ((2 * k + 2 : ℕ) : ℂ) ^ (-s)) -
+          2 * ∑' k : ℕ, ((2 * k + 2 : ℕ) : ℂ) ^ (-s) := by ring
+    _ = riemannZeta s - 2 * ((2 : ℂ) ^ (-s) * riemannZeta s) := by rw [heven_add_odd, hodd_eq]
+    _ = (1 - (2 : ℂ) ^ (1 - s)) * riemannZeta s := by rw [← mul_assoc, h2pow]; ring
+
+/-- **Strict negativity of `ζ x` on `(0, 1)`**: for real `0 < x < 1`, `(riemannZeta x).re < 0`. -/
+theorem _root_.riemannZeta_re_neg_of_pos_lt_one {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    (riemannZeta x).re < 0 := by
+  let U : Set ℂ := {s : ℂ | 0 < s.re}
+  have hU_open : IsOpen U := isOpen_lt continuous_const Complex.continuous_re
+  have hf_diff :
+      DifferentiableOn ℂ (fun s : ℂ ↦ (1 - (2 : ℂ) ^ (1 - s)) * riemannZeta₁ s) U := by
+    intro s _
+    refine (((differentiableAt_const _).sub
+      (((differentiableAt_const _).sub differentiableAt_id).const_cpow
+        (Or.inl (by norm_num)))).mul (differentiable_riemannZeta₁ s)).differentiableWithinAt
+  have hg_diff : DifferentiableOn ℂ (fun s : ℂ ↦ (s - 1) * ∑' k : ℕ, dirichletEtaTerm k s) U :=
+    (differentiable_id.sub_const 1).differentiableOn.mul differentiableOn_dirichletEta
+  have heq_on : Set.EqOn
+      (fun s : ℂ ↦ (1 - (2 : ℂ) ^ (1 - s)) * riemannZeta₁ s)
+      (fun s : ℂ ↦ (s - 1) * ∑' k : ℕ, dirichletEtaTerm k s) U := by
+    refine (hf_diff.analyticOnNhd hU_open).eqOn_of_preconnected_of_eventuallyEq
+      (hg_diff.analyticOnNhd hU_open) (convex_halfSpace_re_gt 0).isPreconnected
+      (by change (0 : ℝ) < (2 : ℂ).re; norm_num) ?_
+    refine eventuallyEq_of_mem
+      ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+        (by simp : (1 : ℝ) < (2 : ℂ).re))
+      fun s hs ↦ ?_
+    have hs_ne : s ≠ 1 := fun h ↦ by simp [h] at hs
+    rw [dirichletEta_eq_of_one_lt_re hs, riemannZeta_eq_inv_sub_mul hs_ne]
+    field_simp [sub_ne_zero.mpr hs_ne]
+  have hx_ne1 : (x : ℂ) ≠ 1 := by exact_mod_cast hx1.ne
+  have heq_x : (1 - (2 : ℂ) ^ (1 - (x : ℂ))) * riemannZeta x =
+      ∑' k : ℕ, dirichletEtaTerm k x := by
+    refine mul_left_cancel₀ (sub_ne_zero.mpr hx_ne1) ?_
+    have h := heq_on (by change (0 : ℝ) < (x : ℂ).re; simpa using hx0)
+    dsimp only at h
+    have hz1 : riemannZeta₁ (x : ℂ) = ((x : ℂ) - 1) * riemannZeta x := by
+      rw [riemannZeta_eq_inv_sub_mul hx_ne1, ← mul_assoc,
+        mul_inv_cancel₀ (sub_ne_zero.mpr hx_ne1), one_mul]
+    rw [hz1] at h
+    linear_combination h
+  have hsum_x : Summable (fun k : ℕ ↦ dirichletEtaTerm k x) :=
+    Summable.of_norm_bounded (summable_dirichletEtaTerm_bound ‖(x : ℂ)‖ hx0) fun k ↦
+      norm_dirichletEtaTerm_le k (by simpa using hx0)
+  have hterm_re : ∀ k : ℕ, (dirichletEtaTerm k x).re =
+      ((2 * k + 1 : ℕ) : ℝ) ^ (-x) - ((2 * k + 2 : ℕ) : ℝ) ^ (-x) := by
+    intro k
+    have hcp : ∀ n : ℕ,
+        ((n : ℕ) : ℂ) ^ (-(x : ℂ)) = (((((n : ℕ) : ℝ) ^ (-x) : ℝ)) : ℂ) := by
+      intro n
+      rw [show ((n : ℕ) : ℂ) = (((n : ℕ) : ℝ) : ℂ) by norm_cast,
+        show (-(x : ℂ)) = ((-x : ℝ) : ℂ) by push_cast; rfl,
+        ← Complex.ofReal_cpow (by positivity)]
+    simp only [dirichletEtaTerm, hcp (2 * k + 1), hcp (2 * k + 2),
+      Complex.sub_re, Complex.ofReal_re]
+  have heq_re : (1 - (2 : ℝ) ^ (1 - x)) * (riemannZeta x).re =
+      ∑' k : ℕ, (((2 * k + 1 : ℕ) : ℝ) ^ (-x) - ((2 * k + 2 : ℕ) : ℝ) ^ (-x)) := by
+    have h2r : (2 : ℂ) ^ (1 - (x : ℂ)) = (((2 : ℝ) ^ (1 - x) : ℝ) : ℂ) := by
+      rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) from rfl,
+        show (1 - (x : ℂ)) = ((1 - x : ℝ) : ℂ) by push_cast; rfl,
+        ← Complex.ofReal_cpow (by norm_num)]
+    have h1 : ((1 - (2 : ℂ) ^ (1 - (x : ℂ))) * riemannZeta x).re =
+        (1 - (2 : ℝ) ^ (1 - x)) * (riemannZeta x).re := by
+      rw [h2r, ← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.re_ofReal_mul]
+    have h2 : (∑' k : ℕ, dirichletEtaTerm k x).re =
+        ∑' k : ℕ, (((2 * k + 1 : ℕ) : ℝ) ^ (-x) - ((2 * k + 2 : ℕ) : ℝ) ^ (-x)) := by
+      have hmap := Complex.reCLM.map_tsum hsum_x
+      simp only [Complex.reCLM_apply] at hmap
+      rw [hmap]
+      exact tsum_congr hterm_re
+    rw [← h1, ← h2, heq_x]
+  have hpos_sum :
+      0 < ∑' k : ℕ, (((2 * k + 1 : ℕ) : ℝ) ^ (-x) - ((2 * k + 2 : ℕ) : ℝ) ^ (-x)) := by
+    have hsumm_re : Summable
+        (fun k : ℕ ↦ ((2 * k + 1 : ℕ) : ℝ) ^ (-x) - ((2 * k + 2 : ℕ) : ℝ) ^ (-x)) :=
+      Summable.of_norm_bounded (summable_dirichletEtaTerm_bound ‖(x : ℂ)‖ hx0) fun k ↦ by
+        rw [← hterm_re k]
+        exact le_trans (Complex.abs_re_le_norm _) (norm_dirichletEtaTerm_le k (by simpa using hx0))
+    refine hsumm_re.tsum_pos (fun k ↦ sub_nonneg.mpr ?_) 0 (sub_pos.mpr ?_)
+    · exact Real.rpow_le_rpow_of_nonpos (by positivity) (by norm_cast; omega) (by linarith)
+    · norm_num
+      exact Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+  have hneg_factor : 1 - (2 : ℝ) ^ (1 - x) < 0 :=
+    sub_neg.mpr (Real.one_lt_rpow (by norm_num : (1 : ℝ) < 2) (by linarith))
+  by_contra h
+  have h1 : 0 ≤ (riemannZeta x).re := not_lt.mp h
+  exact (not_le.mpr hpos_sum) (heq_re ▸ mul_nonpos_of_nonpos_of_nonneg hneg_factor.le h1)
+
+/-- The Riemann zeta function does not vanish on the open unit interval `(0, 1)`. -/
+theorem _root_.riemannZeta_ne_zero_of_real_pos_lt_one {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    riemannZeta x ≠ 0 := by
+  intro hz
+  have hre := riemannZeta_re_neg_of_pos_lt_one hx0 hx1
+  rw [hz, Complex.zero_re] at hre
+  exact lt_irrefl 0 hre
+
+/-- **The real zeros of `ζ` are exactly the negative even integers `-2 (n + 1)`**. -/
+theorem _root_.riemannZeta_eq_zero_iff_of_real {x : ℝ} :
+    riemannZeta x = 0 ↔ ∃ n : ℕ, x = -2 * (n + 1) := by
+  constructor
+  · intro hz
+    rcases le_or_gt x 0 with hx | hx
+    · obtain ⟨n, hn⟩ := (riemannZeta_eq_zero_iff_of_re_nonpos (by simpa using hx)).mp hz
+      refine ⟨n, ?_⟩
+      exact_mod_cast hn
+    · rcases lt_or_ge x 1 with hx1 | hx1
+      · exact False.elim (riemannZeta_ne_zero_of_real_pos_lt_one hx hx1 hz)
+      · exact False.elim (riemannZeta_ne_zero_of_one_le_re (by simpa using hx1) hz)
+  · rintro ⟨n, rfl⟩
+    have : ((-2 * (n + 1) : ℝ) : ℂ) = -2 * ((n : ℂ) + 1) := by push_cast; ring
+    rw [this]
+    exact riemannZeta_neg_two_mul_nat_add_one n
+
+/-- The Riemann zeta function does not vanish at any real number outside `-2 (n + 1)`. -/
+theorem _root_.riemannZeta_ne_zero_of_real {x : ℝ} (hx : ∀ n : ℕ, x ≠ -2 * (n + 1)) :
+    riemannZeta x ≠ 0 := by
+  rwa [ne_eq, riemannZeta_eq_zero_iff_of_real, not_exists]
+
+end real_axis
 
 end nonvanishing
 
