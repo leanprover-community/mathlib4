@@ -10,6 +10,9 @@ public import Mathlib.Order.Notation
 
 import Mathlib.Tactic.GRewrite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi-)lattices
 
@@ -35,7 +38,6 @@ of `sup` over `inf`, on the left or on the right.
 ## Tags
 
 semilattice, lattice
-
 -/
 
 @[expose] public section
@@ -60,7 +62,7 @@ class SemilatticeSup (α : Type u) extends PartialOrder α where
   protected le_sup_left : ∀ a b : α, a ≤ sup a b
   /-- The supremum is an upper bound on the second argument -/
   protected le_sup_right : ∀ a b : α, b ≤ sup a b
-  /-- The supremum is the *least* upper bound -/
+  /-- The supremum is the _least_ upper bound -/
   protected sup_le : ∀ a b c : α, a ≤ c → b ≤ c → sup a b ≤ c
 
 /-- A `SemilatticeInf` is a meet-semilattice, that is, a partial order
@@ -74,7 +76,7 @@ class SemilatticeInf (α : Type u) extends PartialOrder α where
   protected inf_le_left : ∀ a b : α, inf a b ≤ a
   /-- The infimum is a lower bound on the second argument -/
   protected inf_le_right : ∀ a b : α, inf a b ≤ b
-  /-- The infimum is the *greatest* lower bound -/
+  /-- The infimum is the _greatest_ lower bound -/
   protected le_inf : ∀ a b c : α, a ≤ b → a ≤ c → a ≤ inf b c
 
 attribute [to_dual existing] SemilatticeSup.casesOn
@@ -114,7 +116,7 @@ theorem lt_sup_of_lt_left (h : c < a) : c < a ⊔ b :=
 theorem lt_sup_of_lt_right (h : c < b) : c < a ⊔ b :=
   lt_of_lt_of_le h le_sup_right
 
-@[to_dual (attr := simp) (reorder := a b c) le_inf_iff]
+@[to_dual (attr := simp low) (reorder := a b c) le_inf_iff]
 theorem sup_le_iff : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c :=
   ⟨fun h : a ⊔ b ≤ c => ⟨le_trans le_sup_left h, le_trans le_sup_right h⟩,
    fun ⟨h₁, h₂⟩ => sup_le h₁ h₂⟩
@@ -221,7 +223,6 @@ end SemilatticeSup
 ### Lattices
 -/
 
-
 /-- A lattice is a join-semilattice which is also a meet-semilattice. -/
 class Lattice (α : Type u) extends SemilatticeSup α, SemilatticeInf α
 
@@ -261,7 +262,6 @@ lemma inf_left_le_sup_left : (a ⊓ b) ≤ (c ⊔ b) := le_trans inf_le_right le
 #### Distributivity laws
 -/
 
-
 -- TODO: better names?
 @[to_dual le_inf_sup]
 theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) :=
@@ -279,7 +279,6 @@ end Lattice
 ### Distributive lattices
 -/
 
-
 /-- A distributive lattice is a lattice that satisfies any of four
 equivalent distributive properties (of `sup` over `inf` or `inf` over `sup`,
 on the left or right).
@@ -290,7 +289,8 @@ from the dual law, use `DistribLattice.ofInfSupLe`.
 A classic example of a distributive lattice
 is the lattice of subsets of a set, and in fact this example is
 generic in the sense that every distributive lattice is realizable
-as a sublattice of a powerset lattice. -/
+as a sublattice of a powerset lattice.
+-/
 class DistribLattice (α) extends Lattice α where
   /-- The infimum distributes over the supremum -/
   protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z

@@ -9,15 +9,18 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique
 
 import Mathlib.Algebra.Algebra.Spectrum.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The continuous functional calculus on product types
 
 This file contains results about the continuous functional calculus on (indexed) product types.
 
 ## Main theorems
 
-+ `cfc_map_pi` and `cfcₙ_map_pi`: given `a : ∀ i, A i`, then `cfc f a = fun i => cfc f (a i)`
+* `cfc_map_pi` and `cfcₙ_map_pi`: given `a : ∀ i, A i`, then `cfc f a = fun i => cfc f (a i)`
   (and likewise for the non-unital version)
-+ `cfc_map_prod` and `cfcₙ_map_prod`: given `a : A` and `b : B`, then
+* `cfc_map_prod` and `cfcₙ_map_prod`: given `a : A` and `b : B`, then
   `cfc f (a, b) = (cfc f a, cfc f b)` (and likewise for the non-unital version)
 -/
 
@@ -89,7 +92,6 @@ section unital_pi
 variable {ι R S : Type*} {A : ι → Type*} [CommSemiring R] [StarRing R] [MetricSpace R]
   [IsTopologicalSemiring R] [ContinuousStar R] [CommRing S] [Algebra R S]
   [∀ i, Ring (A i)] [∀ i, Algebra S (A i)] [∀ i, Algebra R (A i)] [∀ i, IsScalarTower R S (A i)]
-  [hinst : IsScalarTower R S (∀ i, A i)]
   [∀ i, StarRing (A i)] [∀ i, TopologicalSpace (A i)] {p : (∀ i, A i) → Prop}
   {q : (i : ι) → A i → Prop}
   [ContinuousFunctionalCalculus R (∀ i, A i) p]

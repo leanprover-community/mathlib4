@@ -12,22 +12,24 @@ public import Mathlib.Tactic.Polynomial.Core
 
 /-!
 # Polynomial
+
 An extensible tactic for proving equality of polynomial expressions implemented using `algebra`.
 To add support for a new polynomial-like type, one needs to do three things:
+
 * Implement a polynomial extension that lets `polynomial` infer the base ring from the algebraic
   type. For example:
-```
-@[polynomial_infer_base]
-def polynomialInferBase : PolynomialExt where
-  infer e := do
-  match_expr e with
-  | Polynomial R _ => pure R
-  | _ => failure
-```
+  ```
+  @[polynomial_infer_base]
+  def polynomialInferBase : PolynomialExt where
+    infer e := do
+    match_expr e with
+    | Polynomial R _ => pure R
+    | _ => failure
+  ```
 * Tag any preprocessing lemmas with @[polynomial_pre]. This would include a lemma saying that
-`C = algebraMap _ _` so that `algebra` knows how to normalize it.
+  `C = algebraMap _ _` so that `algebra` knows how to normalize it.
 * Tag any postprocessing lemmas with @[polynomial_post], so that `polynomial_nf` produces a pretty
-expression.
+  expression.
 -/
 
 open Lean Mathlib.Tactic Mathlib.Tactic.Algebra Parser.Tactic Elab Meta Qq
@@ -80,7 +82,23 @@ def preprocess (e : Expr) : MetaM Simp.Result := do
 
 open Tactic
 
-/-- `polynomial` solves equalities of `Polynomial`s and similar types.
+/-- Attempt to close a goal `g` assuming it is an equation of polynomials. -/
+def proveEq (g : MVarId) : AtomM Unit := do
+  let some (α, _, _) := (← whnfR <|← instantiateMVars <|← g.getType).eq?
+    | throwError "polynomial failed: not an equality"
+  let mut β : Expr := default
+  try
+    β ← Polynomial.inferBase α
+  catch _ =>
+    throwError "polynomial failed: not an equality of (mv)polynomials"
+  let some g ← transformAtTarget (fun e _ ↦ Polynomial.preprocess e) "polynomial" .silent g
+    default | return
+  let some g ← transformAtTarget (fun e _ ↦ Algebra.preprocess e) "polynomial" .silent g
+    default | return
+  Algebra.proveEq (some (← getLevelQ' β)) g
+
+/--
+`polynomial` solves equalities of `Polynomial`s and similar types.
 
 Given a goal which is an equality in `Polynomial R` with a commutative ring `R`, `polynomial`
 turns both sides of the equation into a normal form by expanding out the brackets. It then closes
@@ -88,6 +106,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -108,24 +127,9 @@ example {P : ℚ[X] → Prop} (h : P (X ^ 2 + X + C 4⁻¹)) : P ((X + C 2⁻¹)
   polynomial_nf at h ⊢
   exact h
 ```
-
 -/
-elab (name := polynomial) "polynomial" tk:"!"? : tactic =>
-  withMainContext do
-    let g ← getMainGoal
-    let some (α, _, _) := (← whnfR <|← instantiateMVars <|← g.getType).eq?
-      | throwError "polynomial failed: not an equality"
-    let mut β : Expr := default
-    try
-      β ← Polynomial.inferBase α
-    catch _ =>
-      throwError "polynomial failed: not an equality of (mv)polynomials"
-    let some g ← transformAtTarget (fun e _ ↦ Polynomial.preprocess e) "polynomial" .silent g
-      default | done
-    let some g ← transformAtTarget (fun e _ ↦ Algebra.preprocess e) "polynomial" .silent g
-      default | done
-    AtomM.run (if tk.isSome then .default else .reducible)
-      (Algebra.proveEq (some (← getLevelQ' β)) g)
+elab (name := polynomial) "polynomial" tk:"!"? : tactic => liftMetaMAtMain fun g ↦ do
+  AtomM.run (if tk.isSome then .default else .reducible) (proveEq g)
 
 @[tactic_alt polynomial]
 macro "polynomial!" : tactic => `(tactic| polynomial !)

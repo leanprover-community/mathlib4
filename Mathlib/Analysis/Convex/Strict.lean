@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strictly convex sets
 
@@ -18,7 +21,6 @@ A set is strictly convex if the open segment between any two distinct points lie
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -89,7 +91,7 @@ theorem Directed.strictConvex_iUnion {ι : Sort*} {s : ι → Set E} (hdir : Dir
 theorem DirectedOn.strictConvex_sUnion {S : Set (Set E)} (hdir : DirectedOn (· ⊆ ·) S)
     (hS : ∀ s ∈ S, StrictConvex 𝕜 s) : StrictConvex 𝕜 (⋃₀ S) := by
   rw [sUnion_eq_iUnion]
-  exact (directedOn_iff_directed.1 hdir).strictConvex_iUnion fun s => hS _ s.2
+  exact (directedOn_iff_directed.1 hdir).strictConvex_iUnion fun s => hS _ s.property
 
 end SMul
 
@@ -373,11 +375,10 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Convex sets in an ordered space
+## Convex sets in an ordered space
 
 Relates `Convex` and `Set.OrdConnected`.
 -/
-
 
 section
 
