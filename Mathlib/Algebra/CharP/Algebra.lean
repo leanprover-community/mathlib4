@@ -176,12 +176,19 @@ lemma RingHom.charP_iff_charP {K L : Type*} [DivisionRing K] [NonAssocSemiring L
     (f : K →+* L) (p : ℕ) : CharP K p ↔ CharP L p := by
   simp only [charP_iff, ← f.injective.eq_iff, map_natCast f, map_zero f]
 
+lemma RingHom.expChar_iff_expChar {K L : Type*} [DivisionRing K] [NonAssocSemiring L] [Nontrivial L]
+    (f : K →+* L) (p : ℕ) : ExpChar K p ↔ ExpChar L p := by
+  rw [expChar_iff f (RingHom.injective f)]
+
 section
 
 variable (K L : Type*) [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L]
 
 protected theorem Algebra.charP_iff (p : ℕ) : CharP K p ↔ CharP L p :=
   (algebraMap K L).charP_iff_charP p
+
+protected theorem Algebra.expChar_iff (p : ℕ) : ExpChar K p ↔ ExpChar L p :=
+  (algebraMap K L).expChar_iff_expChar p
 
 theorem Algebra.ringChar_eq : ringChar K = ringChar L := by
   rw [ringChar.eq_iff, Algebra.charP_iff K L]
