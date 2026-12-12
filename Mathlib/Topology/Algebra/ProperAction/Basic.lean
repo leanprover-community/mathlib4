@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 
 import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper group action
 
@@ -30,7 +33,7 @@ ultrafilters and show the transfer of proper action to a closed subgroup.
 
 ## References
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 

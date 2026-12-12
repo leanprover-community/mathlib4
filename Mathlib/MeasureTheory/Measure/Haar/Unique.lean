@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.EverywherePos
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.Metrizable.Urysohn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniqueness of Haar measure in locally compact groups
 
@@ -62,8 +65,8 @@ the measures but discarding the assumption that they are finite on compact sets.
 
 ## References
 
-[Halmos, Measure Theory][halmos1950measure]
-[Fremlin, _Measure Theory_ (volume 4)][fremlin_vol4]
+{cite "halmos1950measure"}[Halmos, Measure Theory]
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4)]
 -/
 
 @[expose] public section
