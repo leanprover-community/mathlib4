@@ -295,7 +295,7 @@ def IsCompact (s : Set X) :=
 variable (X) in
 /-- Type class for compact spaces. Separation is sometimes included in the definition, especially
 in the French literature, but we do not include it here. -/
-@[wikidata Q381892]
+@[wikidata Q381892, pibase topology P000016]
 class CompactSpace : Prop where
   /-- In a compact space, `Set.univ` is a compact set. -/
   isCompact_univ : IsCompact (Set.univ : Set X)
@@ -308,6 +308,7 @@ class NoncompactSpace : Prop where
 
 /-- We say that a topological space is a _weakly locally compact space_,
 if each point of this space admits a compact neighborhood. -/
+@[pibase topology P000023]
 class WeaklyLocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every point of a weakly locally compact space admits a compact neighborhood. -/
   exists_compact_mem_nhds (x : X) : ∃ s, IsCompact s ∧ s ∈ 𝓝 x
@@ -322,6 +323,7 @@ when `C(X, Y)` is given the compact-open topology.
 
 See also `WeaklyLocallyCompactSpace`, a typeclass that only assumes
 that each point has a compact neighborhood. -/
+@[pibase topology P000130]
 class LocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a locally compact space,
   every neighbourhood of every point contains a compact neighbourhood of that same point. -/

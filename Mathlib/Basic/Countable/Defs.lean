@@ -36,7 +36,7 @@ variable {α : Sort u} {β : Sort v}
 -/
 
 /-- A type `α` is countable if there exists an injective map `α → ℕ`. -/
-@[mk_iff countable_iff_exists_injective, wikidata Q66707394]
+@[mk_iff countable_iff_exists_injective, wikidata Q66707394, pibase topology P000057]
 class Countable (α : Sort u) : Prop where
   /-- A type `α` is countable if there exists an injective map `α → ℕ`. -/
   exists_injective_nat' : ∃ f : α → ℕ, Injective f

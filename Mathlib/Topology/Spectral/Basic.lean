@@ -37,7 +37,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 A topological space is spectral if it is T0, compact, sober, quasi-separated, and its compact open
 subsets form an open basis.
 -/
-@[stacks 08YG]
+@[stacks 08YG, pibase topology P000075]
 class SpectralSpace (X : Type*) [TopologicalSpace X] : Prop extends
   T0Space X, CompactSpace X, QuasiSober X, QuasiSeparatedSpace X, PrespectralSpace X
 

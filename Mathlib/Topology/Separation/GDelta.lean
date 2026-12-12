@@ -64,6 +64,7 @@ section PerfectlyNormal
 
 /-- A topological space `X` is a _perfectly normal space_ provided it is normal and
 closed sets are Gδ. -/
+@[pibase topology P000015]
 class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop extends NormalSpace X where
     closed_gdelta : ∀ ⦃h : Set X⦄, IsClosed h → IsGδ h
 
@@ -129,6 +130,7 @@ instance {s : Set X} [PerfectlyNormalSpace X] : PerfectlyNormalSpace s :=
   IsEmbedding.subtypeVal.perfectlyNormalSpace
 
 /-- A T₆ space is a perfectly normal T₀ space. -/
+@[pibase topology P000067]
 class T6Space (X : Type u) [TopologicalSpace X] : Prop extends T0Space X, PerfectlyNormalSpace X
 
 -- see Note [lower instance priority]
