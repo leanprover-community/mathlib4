@@ -668,7 +668,7 @@ theorem filter_apply (a : α) : f.filter p a = if p a then f a else 0 := rfl
 
 @[simp] lemma filter_eq [DecidableEq α] (f : α →₀ M) (a : α) :
     f.filter (a = ·) = single a (f a) := by
-  ext; simp only [filter_apply, single_apply]; split_ifs <;> simp_all [eq_comm]
+  ext; simp only [filter_apply, single_apply]; split_ifs <;> simp_all
 
 @[simp] lemma filter_eq' [DecidableEq α] (f : α →₀ M) (a : α) :
     f.filter (· = a) = single a (f a) := by simp [eq_comm]
