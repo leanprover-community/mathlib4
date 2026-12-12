@@ -858,11 +858,10 @@ section Unitary
 
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
 
-lemma isCompact_unitary_matrix :
-    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) := by
+lemma isCompact_unitary_matrix : IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
   let := CStarAlgebra.spectralOrder A
   let := CStarAlgebra.spectralOrderedRing A
-  exact isCompact_unitary (E := CStarMatrix n n A)
+  ofMatrixL.toHomeomorph.isCompact_preimage.mpr <| isCompact_unitary (E := CStarMatrix n n A)
 
 instance instCompactSpaceUnitaryMatrix : CompactSpace (unitary (Matrix n n A)) :=
   isCompact_iff_compactSpace.mp isCompact_unitary_matrix
