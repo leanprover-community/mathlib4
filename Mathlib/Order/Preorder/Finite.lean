@@ -145,6 +145,22 @@ theorem Finite.exists_subsingleton_isCofinal {s : Set α} (hs : s.Finite) (hs' :
 end LinearOrder
 end Set
 
+section LinearOrder
+variable [LinearOrder α] {s t : Set α}
+
+/-- In a linear order, the intersection of an upper set with a finite set `t` is either empty or the
+intersection of `t` with some principal upper set. -/
+@[to_dual /-- In a linear order, the intersection of a lower set with a finite set `t` is either
+empty or the intersection of `t` with some principal lower set. -/]
+lemma IsUpperSet.inter_eq_empty_or_Ici_inter (hs : IsUpperSet s) (ht : t.Finite) :
+    s ∩ t = ∅ ∨ ∃ a, s ∩ t = Set.Ici a ∩ t := by
+  refine or_iff_not_imp_left.2 fun hst ↦ ?_
+  obtain ⟨a, has, ha⟩ := (ht.inter_of_right s).exists_minimal (Set.ne_empty_iff_nonempty.1 hst)
+  exact ⟨a, Set.ext fun b ↦ ⟨fun hb ↦ ⟨(le_total a b).elim id (ha hb), hb.2⟩,
+    fun hb ↦ ⟨hs hb.1 has.1, hb.2⟩⟩⟩
+
+end LinearOrder
+
 section Preorder
 variable [Preorder α] [Finite α] {p : α → Prop} {a : α}
 
