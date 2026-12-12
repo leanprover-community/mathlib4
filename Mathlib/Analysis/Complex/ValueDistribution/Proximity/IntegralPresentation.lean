@@ -102,8 +102,7 @@ lemma integrable_integral_norm_cartanKernel (h : Meromorphic f) :
       h_meas_K.stronglyMeasurable.integral_prod_left'.aestronglyMeasurable
     filter_upwards with β
     have h_int_nonneg : 0 ≤ ∫ α, (cartanKernel f R α β)⁺ ∂μ := by positivity
-    have h_bound_nonneg : 0 ≤ (2 * π) * (log⁺ ‖f (circleMap 0 R β)‖ + log 2) := by
-      positivity [posLog_nonneg (x := ‖f (circleMap 0 R β)‖)]
+    have h_bound_nonneg : 0 ≤ (2 * π) * (log⁺ ‖f (circleMap 0 R β)‖ + log 2) := by positivity
     rw [norm_of_nonneg h_int_nonneg, norm_of_nonneg h_bound_nonneg]
     have : ∫ α, (cartanKernel f R α β)⁺ ∂(volume.restrict (Ioc 0 (2 * π))) ≤
         ∫ _, log⁺ ‖f (circleMap 0 R β)‖ + log 2 ∂(volume.restrict (Ioc 0 (2 * π))) := by
