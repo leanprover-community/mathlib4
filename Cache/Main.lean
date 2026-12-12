@@ -107,8 +107,10 @@ Valid arguments are:
 # Environment variables
 
 * MATHLIB_CACHE_DIR       Local cache directory (default: ~/.cache/mathlib)
-* MATHLIB_CACHE_GET_URL   Download from this single URL as a flat namespace.
-                          Allows third parties to use their own cache endpoint.
+* MATHLIB_CACHE_GET_URL   Download the master cache from this single URL as a
+                          flat namespace. Allows third parties to use their own
+                          cache endpoint. A fork commit still reads its fork
+                          cache from the public endpoint.
                           An empty value means unset.
 * MATHLIB_USE_LAKE_CACHE  `1` or `true` selects --lake-cache for get and get!.
                           get- fails unless --lake-cache=false is given.

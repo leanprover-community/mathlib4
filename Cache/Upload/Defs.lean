@@ -18,9 +18,9 @@ The backend-neutral layer over the backend modules:
 
 `Cache/Upload.lean` runs the complete `put`, dispatching to the selected
 backend. `Cache/Location.lean` derives the marker. `Cache/Marker.lean`
-defines its read and write operations. The reads resolve their locations
-with the same resolvers (`Container.location`, `Location.ofEndpoint`), so
-every upload writes to the URLs that the reads probe.
+defines its read and write operations. The reads resolve their container
+locations with the same resolver (`Container.location`), so every container
+upload writes to the URLs that the reads probe.
 -/
 
 public section
