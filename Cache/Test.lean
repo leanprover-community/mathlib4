@@ -13,6 +13,7 @@ public import Cache.Location
 public import Cache.Marker
 public import Cache.Query
 public import Cache.Requests
+public import Cache.Sha256
 public import Cache.Upload
 public import Cache.Warning
 
@@ -373,33 +374,36 @@ end ExtractPRNumber
 
 section HashFromFileName
 
-/-- Recovers the UInt64 cache hash from a cached file's path, the inverse of
-`UInt64.asLTar`. The subtle cases are the in-flight suffixes curl writes during a
+/-- Recovers the cache hash from a cached file's path, the inverse of
+`ModuleHash.asLTar`. The subtle cases are the in-flight suffixes curl writes during a
 download: today's process-tagged `.ltar.<pid>.part` (see `IO.PARTSUFFIX`) and the
 untagged `.ltar.part` a cache from before tagging may have left in the shared
 directory. A regression here corrupts cache lookups, so every suffix and a
 non-hex stem are covered. -/
 def test_hashFromFileName : IO Unit := do
   IO.println "hashFromFileName:"
+  let hash : Cache.IO.ModuleHash := ⟨"deadbeef00112233"⟩
   assertTrue "plain .ltar file"
-    (hashFromFileName "abc123def.ltar" == String.parseHexToUInt64? "000000abc123def")
+    (hashFromFileName "deadbeef00112233.ltar" == some hash)
   assertTrue "in-flight process-tagged .part file strips all three suffixes"
-    (hashFromFileName "abc123def.ltar.31415.part" == String.parseHexToUInt64? "000000abc123def")
+    (hashFromFileName "deadbeef00112233.ltar.31415.part" == some hash)
   assertTrue "legacy untagged .ltar.part file strips both suffixes"
-    (hashFromFileName "abc123def.ltar.part" == String.parseHexToUInt64? "000000abc123def")
+    (hashFromFileName "deadbeef00112233.ltar.part" == some hash)
   assertTrue "the tag this process actually writes round-trips"
-    (hashFromFileName ("abc123def.ltar" ++ IO.PARTSUFFIX) ==
-      String.parseHexToUInt64? "000000abc123def")
-  assertTrue "full 16-digit hex stem"
-    (hashFromFileName "deadbeef00112233.ltar" == String.parseHexToUInt64? "deadbeef00112233")
+    (hashFromFileName ("deadbeef00112233.ltar" ++ IO.PARTSUFFIX) == some hash)
+  let sha256 := "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  assertTrue "64-digit stem of a SHA-256 hash"
+    (hashFromFileName s!"{sha256}.ltar.31415.part" == some ⟨sha256⟩)
   -- A non-hex stem returns none rather than a garbage hash.
   assertTrue "non-hex stem returns none"
     (hashFromFileName "nothexa.ltar" == none)
   assertTrue "non-hex stem returns none for a tagged part file too"
     (hashFromFileName "nothexa.ltar.31415.part" == none)
+  assertTrue "uppercase digits are not a hash: file names have lowercase digits"
+    (hashFromFileName "DEADBEEF00112233.ltar" == none)
   -- Directory components are ignored; only the basename's stem is parsed.
   assertTrue "leading path is ignored"
-    (hashFromFileName "/path/to/abc123def.ltar" == String.parseHexToUInt64? "000000abc123def")
+    (hashFromFileName "/path/to/deadbeef00112233.ltar" == some hash)
 
 end HashFromFileName
 
@@ -454,31 +458,32 @@ def test_isRemoteURL : IO Unit := do
 
 end IsRemoteURL
 
-section UInt64Formatting
+section ModuleHashFormatting
 
-/-- Filename derived from a cache hash: exactly 16 lowercase hex digits plus
+/-- Filename derived from a 64-bit cache hash: exactly 16 lowercase hex digits plus
 `.ltar`. The fixed width makes the hash ↔ filename mapping unique and
 invertible — without it, `0x1` and `0x01` would share a stem and collide. -/
-def test_UInt64_asLTar : IO Unit := do
-  IO.println "UInt64.asLTar:"
+def test_ModuleHash_ofUInt64 : IO Unit := do
+  IO.println "ModuleHash.ofUInt64:"
+  let asLTar (n : UInt64) := (Cache.IO.ModuleHash.ofUInt64 n).asLTar
   assertEq "small value is left-padded to 16 digits"
     "0000000000000001.ltar"
-    (1 : UInt64).asLTar
+    (asLTar 1)
   assertEq "mid-width value is left-padded"
     "0000000000abc123.ltar"
-    (0xabc123 : UInt64).asLTar
+    (asLTar 0xabc123)
   assertEq "full-width value is not truncated"
     "deadbeef00112233.ltar"
-    (0xdeadbeef00112233 : UInt64).asLTar
+    (asLTar 0xdeadbeef00112233)
   assertEq "zero is padded, not emptied"
     "0000000000000000.ltar"
-    (0 : UInt64).asLTar
+    (asLTar 0)
   -- Max value is 16 lowercase `f`s; the parser elsewhere is case-sensitive.
   assertEq "max value is lowercase hex"
     "ffffffffffffffff.ltar"
-    (0xffffffffffffffff : UInt64).asLTar
+    (asLTar 0xffffffffffffffff)
 
-end UInt64Formatting
+end ModuleHashFormatting
 
 section RoundTrip
 
@@ -487,15 +492,132 @@ that lets the filename serve as the cache key. A padding or truncation bug would
 read a file back as a different hash, causing misses or collisions. -/
 def test_hash_roundtrip : IO Unit := do
   IO.println "hash roundtrip (asLTar then hashFromFileName):"
-  let h1 : UInt64 := 0xdeadbeef00112233
+  let h1 := Cache.IO.ModuleHash.ofUInt64 0xdeadbeef00112233
   assertTrue "full-width hash round-trips"
     (hashFromFileName h1.asLTar == some h1)
-  -- A short hash exercises both pad-on-write and trim-on-read.
-  let h2 : UInt64 := 0xabc123
+  -- A short hash exercises the padding.
+  let h2 := Cache.IO.ModuleHash.ofUInt64 0xabc123
   assertTrue "padded hash round-trips"
     (hashFromFileName h2.asLTar == some h2)
 
 end RoundTrip
+
+section Sha256
+
+/-- `Sha256.sha256` against the digests that another implementation (`hashlib`) gives. The
+first five messages are messages of the NIST examples: the empty message, the two SHA-256
+examples of FIPS 180-4, the 896-bit message of the SHA-512 examples, and one million `a`
+(FIPS 180-2, appendix B.3). The other messages have the sizes at which the padding changes:
+it adds a second block from 56 bytes in the last block. -/
+def test_sha256 : IO Unit := do
+  IO.println "Sha256.sha256:"
+  let digest (message : String) := (Cache.Sha256.sha256 message.toUTF8).toHex
+  assertEq "empty message"
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    (digest "")
+  assertEq "abc"
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    (digest "abc")
+  assertEq "448-bit message"
+    "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    (digest "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")
+  assertEq "896-bit message"
+    "cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1"
+    (digest <| "abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmno" ++
+      "ijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu")
+  assertEq "one million times a"
+    "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+    (digest ("".pushn 'a' 1000000))
+  for (size, expected) in [
+      (55, "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"),
+      (56, "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"),
+      (63, "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34"),
+      (64, "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"),
+      (65, "635361c48bb9eab14198e76ea8ab7f1a41685d6ad62aa9146d301d4f17eb0ae0"),
+      (119, "31eba51c313a5c08226adf18d4a359cfdfd8d2e816b13f4af952f7ea6584dcfb"),
+      (120, "2f3d335432c70b580af0e8e1b3674a7c020d683aa5f73aaaedfdc55af904c21c")] do
+    assertEq s!"{size} times a" expected (digest ("".pushn 'a' size))
+
+end Sha256
+
+section ModuleHashes
+
+open Cache.Hashing in
+/-- The SHA-256 hashes that `getHashMemo` gives to a small checkout with the generation
+number 6. The expected hashes come from another implementation of the scheme (`hashlib`).
+`Mathlib.lean` has Windows line endings, which do not change a hash. -/
+def test_moduleHashes : IO Unit := do
+  IO.println "module hashes (getHashMemo):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", "-- lakefile\n"),
+        ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n"),
+        ("Cache/root-hash.json", "{\"generation\": 6}\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let hashes : IO String := do
+      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
+        { mathlibDepPath := dir, srcSearchPath := [dir] }
+      return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
+    assertEq "generation 6 has SHA-256 hashes"
+      (toString [
+        "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
+        "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
+      (← hashes)
+    IO.FS.writeFile (dir / Cache.IO.ROOTHASHFILE) "{\"generation\": 7}\n"
+    let changed ← hashes
+    assertTrue "generation 7 changes every hash"
+      (["ee2e7d10114fcb6d", "cafc30416f7c3fbd"].all fun hash => (changed.splitOn hash).length == 1)
+  finally
+    IO.FS.removeDirAll dir
+
+end ModuleHashes
+
+section RootHashGeneration
+
+open Cache.Hashing in
+/-- The generation number of the root hash comes from `Cache/root-hash.json` in the checkout.
+
+The expected hashes are the hashes that `cache` gave to this checkout when the number was the
+constant 5 in `cache`. A checkout without the file, or with the number 5, has these hashes, so
+the files in the cache keep their names. -/
+def test_rootHashGeneration : IO Unit := do
+  IO.println "root hash generation (getHashMemo):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", "-- lakefile\n"),
+        ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let hashes : IO String := do
+      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
+        { mathlibDepPath := dir, srcSearchPath := [dir] }
+      return toString <|
+        memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
+    let generation5 := toString ["Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar"]
+    assertEq "a checkout without the file has generation 5" generation5 (← hashes)
+    IO.FS.createDirAll (dir / "Cache")
+    let file := dir / Cache.IO.ROOTHASHFILE
+    IO.FS.writeFile file "{\"generation\": 5}\n"
+    assertEq "the number 5 in the file gives the same hashes" generation5 (← hashes)
+    IO.FS.writeFile file "{\"generation\": 6}\n"
+    let generation6 ← hashes
+    assertTrue "another number changes every hash"
+      (["88c011206e6196cb", "e1a95ba026934b10"].all fun hash =>
+        (generation6.splitOn hash).length == 1)
+    for content in ["6\n", "{}", "{\"generation\": \"6\"}", "{\"generation\": -1}",
+        "{\"generation\": 6, \"scheme\": \"x\"}", "<<<<<<< HEAD\n"] do
+      IO.FS.writeFile file content
+      let failed ← try discard hashes; pure false catch _ => pure true
+      assertTrue s!"cache rejects the file content {content.quote}" failed
+  finally
+    IO.FS.removeDirAll dir
+
+end RootHashGeneration
 
 section ModuleSelection
 
@@ -2084,8 +2206,11 @@ def runAll : IO Unit := do
   test_hashFromFileName
   test_tempFileNames
   test_isRemoteURL
-  test_UInt64_asLTar
+  test_ModuleHash_ofUInt64
   test_hash_roundtrip
+  test_sha256
+  test_moduleHashes
+  test_rootHashGeneration
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
