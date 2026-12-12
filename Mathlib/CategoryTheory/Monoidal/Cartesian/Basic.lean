@@ -8,6 +8,7 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Multifunctor
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -662,8 +663,11 @@ def prodComparisonNatTrans (A : C) :
       prodComparison_snd, prodComparison_snd_assoc, whiskerLeft_snd, ← F.map_comp]
 
 theorem prodComparisonNatTrans_comp :
-    prodComparisonNatTrans (F ⋙ G) A = Functor.whiskerRight (prodComparisonNatTrans F A) G ≫
-      Functor.whiskerLeft F (prodComparisonNatTrans G (F.obj A)) := by
+    prodComparisonNatTrans (F ⋙ G) A =
+      (Functor.associator ..).inv ≫ Functor.whiskerRight (prodComparisonNatTrans F A) G ≫
+        (Functor.associator ..).hom ≫
+          Functor.whiskerLeft F (prodComparisonNatTrans G (F.obj A)) ≫
+            (Functor.associator ..).inv := by
   ext; simp [prodComparison_comp]
 
 @[simp]
@@ -683,11 +687,15 @@ def prodComparisonBifunctorNatTrans :
 
 variable {E : Type u₂} [Category.{v₂} E] [CartesianMonoidalCategory E] (G : D ⥤ E)
 
-theorem prodComparisonBifunctorNatTrans_comp : prodComparisonBifunctorNatTrans (F ⋙ G) =
-    Functor.whiskerRight
-      (prodComparisonBifunctorNatTrans F) ((Functor.whiskeringRight _ _ _).obj G) ≫
-        Functor.whiskerLeft F (Functor.whiskerRight (prodComparisonBifunctorNatTrans G)
-          ((Functor.whiskeringLeft _ _ _).obj F)) := by
+theorem prodComparisonBifunctorNatTrans_comp :
+    prodComparisonBifunctorNatTrans (F ⋙ G) =
+      (curriedTensorPostCompIso F G).hom ≫
+        Functor.whiskerRight (prodComparisonBifunctorNatTrans F)
+            ((Functor.whiskeringRight C D E).obj G) ≫
+          (curriedTensorPreCompPostIso F G).hom ≫
+            Functor.whiskerLeft F (Functor.whiskerRight (prodComparisonBifunctorNatTrans G)
+              ((Functor.whiskeringLeft C D E).obj F)) ≫
+              (curriedTensorPreCompIso F G).hom := by
   ext; simp [prodComparison_comp]
 
 instance (A : C) [∀ B, IsIso (prodComparison F A B)] : IsIso (prodComparisonNatTrans F A) := by
