@@ -67,9 +67,31 @@ instance (H : Subgroup G) [H.Normal] :
   __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
   __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
 
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subring B H) where
+  __ := (inferInstance : MulAction G (MulAction.fixedPoints H B))
+  smul_zero g := Subtype.ext (smul_zero g)
+  smul_add g x y := Subtype.ext (smul_add g x.val y.val)
+  smul_one g := Subtype.ext (smul_one g)
+  smul_mul g x y := Subtype.ext (smul_mul' g x.val y.val)
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subring B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (MulAction.fixedPoints H B))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subring B H) B where
+  smul_distrib_smul g x y := smul_mul' g ↑x y
+
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=
   inferInstanceAs (MulSemiringAction (G ⧸ H) (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (MulSemiringAction G (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subalgebra A B H) B :=
+  inferInstanceAs (SMulDistribClass G (FixedPoints.subring B H) B)
 
 instance (H : Subgroup G) [H.Normal] :
     SMulCommClass (G ⧸ H) A (FixedPoints.subalgebra A B H) where

@@ -92,8 +92,9 @@ theorem isNoetherian_submodule_right {N : Submodule R M} :
     IsNoetherian R N ↔ ∀ s : Submodule R M, (s ⊓ N).FG :=
   isNoetherian_submodule.trans ⟨fun H _ => H _ inf_le_right, fun H _ hs => inf_of_le_left hs ▸ H _⟩
 
-instance isNoetherian_submodule' [IsNoetherian R M] (N : Submodule R M) : IsNoetherian R N :=
-  isNoetherian_submodule.2 fun _ _ => IsNoetherian.noetherian _
+instance isNoetherian_submodule' [IsNoetherian R M] {F : Type*} [SetLike F M]
+    [AddSubmonoidClass F M] [SMulMemClass F R M] (N : F) : IsNoetherian R N :=
+  isNoetherian_submodule.mpr fun s (_ : s ≤ .ofClass N) ↦ IsNoetherian.noetherian s
 
 theorem isNoetherian_of_le {s t : Submodule R M} [ht : IsNoetherian R t] (h : s ≤ t) :
     IsNoetherian R s :=
