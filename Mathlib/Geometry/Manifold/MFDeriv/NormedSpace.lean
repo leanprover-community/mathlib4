@@ -725,9 +725,10 @@ lemma mvfderivWithin_smul {a : M → 𝕜} (ha : MDiffAt[s] a x) {g : M → F} (
     d[s](a • g) x =
       a x • d[s] g x + (d[s] a x).smulRight (g x) := by
   refine HasMFDerivWithinAt.mfderivWithin ⟨ha.continuousWithinAt.smul hg.continuousWithinAt, ?_⟩ hs
-  convert! ha.hasMFDerivWithinAt.2.smul hg.hasMFDerivWithinAt.2
-  simp
-  rfl
+  convert ha.hasMFDerivWithinAt.2.smul hg.hasMFDerivWithinAt.2
+  · rfl
+  · simp
+    rfl
 
 @[simp, to_fun mvfderiv_fun_smul]
 lemma mvfderiv_smul {x : M} {a : M → 𝕜} (ha : MDiffAt a x) {g : M → F} (hg : MDiffAt g x) :
@@ -747,7 +748,9 @@ lemma mvfderivWithin_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt[s] f x) (hg : 
 lemma mvfderiv_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     d% (f * g) x = f x • d% g x + (g x) • (d% f x) := by
   ext v
-  simp only [mvfderiv, ← smul_eq_mul, mfderiv_smul hf hg]
+  simp only [mvfderiv, Pi.mul_apply, ← smul_eq_mul, mfderiv_smul hf hg,
+    ContinuousLinearMap.comp_add, add_apply, smul_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.toSpanSingleton_apply, map_smul]
   simp [mul_comm _ (g x)]
 
 @[simp, to_fun mvfderivWithin_fun_const_smul]
