@@ -551,6 +551,34 @@ theorem fract_add_eq_or (a b : R) :
     fract (a + b) = fract a + fract b ∨ fract (a + b) = fract a + fract b - 1 := by
   grind [fract_add_eq_add_iff, fract_add_eq_add_sub_one_iff]
 
+/-- Decomposition of the fractional part of a difference:
+`fract (a - b) = fract a - fract b - ⌊fract a - fract b⌋`. -/
+theorem fract_sub_eq (a b : R) :
+    fract (a - b) = fract a - fract b - ⌊fract a - fract b⌋ := by
+  rw [← fract_fract_sub_fract, self_sub_floor]
+
+/-- The fractional parts subtract exactly when `fract b ≤ fract a`. -/
+theorem fract_sub_eq_sub_iff : fract (a - b) = fract a - fract b ↔ fract b ≤ fract a := by
+  rw [fract_sub_eq, sub_eq_self, Int.cast_eq_zero, floor_eq_zero_iff, mem_Ico, sub_nonneg,
+    and_iff_left_iff_imp]
+  exact fun _ ↦ (sub_le_self _ (fract_nonneg b)).trans_lt (fract_lt_one a)
+
+/-- The fractional part of a difference rises by one exactly when `fract a < fract b`. -/
+theorem fract_sub_eq_sub_add_one_iff :
+    fract (a - b) = fract a - fract b + 1 ↔ fract a < fract b := by
+  rw [fract_sub_eq, sub_eq_add_neg, add_right_inj, neg_eq_iff_eq_neg, ← Int.cast_one,
+    ← Int.cast_neg, Int.cast_inj, floor_eq_iff, Int.cast_neg, Int.cast_one, neg_add_cancel,
+    sub_neg, and_iff_right_iff_imp]
+  exact fun _ ↦ by
+    rw [neg_le_sub_iff_le_add]
+    exact (fract_lt_one b).le.trans (le_add_of_nonneg_left (fract_nonneg a))
+
+/-- **Fractional-part dichotomy for differences**: `fract (a - b)` is either
+`fract a - fract b` or `fract a - fract b + 1`. -/
+theorem fract_sub_eq_or (a b : R) :
+    fract (a - b) = fract a - fract b ∨ fract (a - b) = fract a - fract b + 1 :=
+  (le_or_gt (fract b) (fract a)).imp fract_sub_eq_sub_iff.2 fract_sub_eq_sub_add_one_iff.2
+
 theorem fract_neg {x : R} (hx : fract x ≠ 0) : fract (-x) = 1 - fract x := by
   rw [fract_eq_iff]
   constructor
