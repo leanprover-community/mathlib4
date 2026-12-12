@@ -1154,6 +1154,9 @@ Q954210:
 
 Q965294:
   title: Thabit ibn Qurra's theorem
+  decl: Nat.thabit_ibn_qurra
+  authors: Yoonchan Koh
+  date: 2026
 
 Q966837:
   title: Cramér–Wold theorem
