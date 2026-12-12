@@ -56,8 +56,8 @@ change the induced topology.
 
 ## References
 
-* {cite "stenstrom1971"}[Bo Stenström, _Rings and Modules of Quotients_]
-* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
+* {cite "stenstrom1971"}[B. Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[B. Stenström, _Rings of Quotients_]
 * [nLab: Uniform filter](https://ncatlab.org/nlab/show/uniform+filter)
 * [nLab: Gabriel filter](https://ncatlab.org/nlab/show/Gabriel+filter)
 * [nLab: Gabriel composition](https://ncatlab.org/nlab/show/Gabriel+composition+of+filters)
@@ -80,7 +80,7 @@ variable {A : Type*} [Ring A]
 
 /-- A filter of ideals is _uniform_ if it is closed under colon by singletons. -/
 class IsUniform (F : IdealFilter A) : Prop where
-  /-- **Axiom T3.**  See {cite "stenstrom1975"}[Stenström, _Rings of Quotients_]. -/
+  /-- **Axiom T3.**  See {cite "stenstrom1975"}[Stenström 1975]. -/
   colon_mem {I : Ideal A} (hI : I ∈ F) (a : A) : I.colon {a} ∈ F
 
 /-- We say that an element `m : M` is `F`-torsion if it is annihilated by some ideal belonging to
@@ -170,7 +170,7 @@ scoped infixl:70 " • " => gabrielComposition
 /-- An ideal filter is Gabriel if it satisfies `IsUniform` and axiom T4.
 See [nLab: Gabriel filter](https://ncatlab.org/nlab/show/Gabriel+filter). -/
 class IsGabriel (F : IdealFilter A) extends F.IsUniform where
-  /-- **Axiom T4.** See {cite "stenstrom1975"}[Stenström, _Rings of Quotients_]. -/
+  /-- **Axiom T4.** See {cite "stenstrom1975"}[Stenström 1975]. -/
   gabriel_closed (I : Ideal A) (h : ∃ J ∈ F, ∀ x ∈ J, I.colon {x} ∈ F) : I ∈ F
 
 /-- Characterization of Gabriel filters via `IsUniform` and idempotence of

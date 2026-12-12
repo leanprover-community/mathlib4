@@ -25,8 +25,8 @@ A right adjoint is
 * full, if and only if the counit is a split monomorphism
 * fully faithful, if and only if the counit is an isomorphism
 
-This is Lemma 4.5.13 in Riehl's {cite "riehl2017"}[_Category Theory in Context_].
-See also https://stacks.math.columbia.edu/tag/07RB for the statements about fully faithful functors.
+This is Lemma 4.5.13 in {cite "riehl2017"}[Riehl's _Category Theory in Context_].
+See also {url}`https://stacks.math.columbia.edu/tag/07RB` for the statements about fully faithful functors.
 
 In the file `Mathlib/CategoryTheory/Monad/Adjunction.lean`, we prove that in fact, if there exists
 an isomorphism `L ⋙ R ≅ 𝟭 C`, then the unit is an isomorphism, and similarly for the counit.

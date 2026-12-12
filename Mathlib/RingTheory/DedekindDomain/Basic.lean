@@ -139,7 +139,7 @@ theorem isDedekindRing_iff (K : Type*) [CommRing K] [Algebra A K] [IsFractionRin
 /-- A Dedekind domain is an integral domain that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
-This is definition 3.2 of {cite "Neukirch1992"}[Neukirch, _Algebraic Number Theory_].
+This is definition 3.2 of {cite "Neukirch1992"}[Neukirch 1992].
 
 This is exactly `IsDedekindRing` plus the `IsDomain` hypothesis.
 

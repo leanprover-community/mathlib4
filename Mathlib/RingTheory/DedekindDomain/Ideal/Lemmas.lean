@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
+import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import Mathlib.RingTheory.ChainOfDivisors
 
 set_option doc.verso true

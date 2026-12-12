@@ -32,7 +32,7 @@ in the sense that `⁅x, Φ⁆ = 0` for all `x` or equivalently, `Φ ⁅x, y⁆ 
 
 ## References
 
-We follow the short and excellent paper {cite "dieudonne1953"}[Dieudonné,
+We follow the short and excellent paper {cite "dieudonne1953"}[J. Dieudonné,
 _On semi-simple Lie algebras_].
 -/
 

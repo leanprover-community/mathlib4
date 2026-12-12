@@ -25,6 +25,10 @@ This file defines covering maps.
   covered by `f` with fiber `f ⁻¹' {x}`. The fibers `f ⁻¹' {x}` must be discrete, but if `X` is
   not connected, then the fibers `f ⁻¹' {x}` are not necessarily isomorphic. Also, `f` is not
   assumed to be surjective, so the fibers are even allowed to be empty.
+
+## References
+
+* {cite "hatcher02"}[A. Hatcher, _Algebraic topology_]
 -/
 
 @[expose] public section
@@ -369,7 +373,7 @@ protected theorem isSeparatedMap : IsSeparatedMap f :=
 
 variable {A} [TopologicalSpace A] {s : Set A} {g g₁ g₂ : A → E}
 
-/-- Proposition 1.34 of {cite "hatcher02"}[Hatcher, _Algebraic Topology_]. -/
+/-- Proposition 1.34 of {cite "hatcher02"}[Hatcher 2002]. -/
 theorem eq_of_comp_eq [PreconnectedSpace A] (h₁ : Continuous g₁) (h₂ : Continuous g₂)
     (he : f ∘ g₁ = f ∘ g₂) (a : A) (ha : g₁ a = g₂ a) : g₁ = g₂ :=
   hf.isSeparatedMap.eq_of_comp_eq hf.isLocalHomeomorph.isLocallyInjective h₁ h₂ he a ha

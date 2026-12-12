@@ -37,8 +37,8 @@ be phrased in terms of counting walks.
 
 ## References
 
-- {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
-- {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
+* {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
+* {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
 -/
 
 @[expose] public section

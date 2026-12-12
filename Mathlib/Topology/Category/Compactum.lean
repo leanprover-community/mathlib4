@@ -24,7 +24,7 @@ in an evident way.
 
 See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, as well as the
 following link.
-https://ncatlab.org/nlab/show/monad
+{url}`https://ncatlab.org/nlab/show/monad`
 
 This file proves the equivalence between the category of _compact Hausdorff topological spaces_
 and the category of algebras for the _ultrafilter monad_.
@@ -69,8 +69,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- {cite "manes1976"}[E. Manes, _Algebraic theories_]
-- https://ncatlab.org/nlab/show/ultrafilter
+* {cite "manes1976"}[E. Manes, _Algebraic theories_]
+* {url}`https://ncatlab.org/nlab/show/ultrafilter`
 -/
 
 @[expose] public section

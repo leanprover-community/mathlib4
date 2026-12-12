@@ -25,14 +25,18 @@ The modules are split like this since the generalized statement
 depends on the topology and category theory libraries, but the finite
 case in this module has few dependencies.
 
-A description of this formalization is in {cite "Gusakov2021"}[Gusakov, Mehta and Miller,
-_Formalizing Hall's Marriage Theorem in Lean_].
+A description of this formalization is in {cite "Gusakov2021"}[Gusakov–Mehta–Miller 2021].
 
 ## Main statements
 
 * `Finset.all_card_le_biUnion_card_iff_existsInjective'` is Hall's theorem with
   a finite index set.  This is elsewhere generalized to
   `Finset.all_card_le_biUnion_card_iff_existsInjective`.
+
+## References
+
+* {cite "Gusakov2021"}[A. Gusakov, B. Mehta, K. A. Miller,
+  _Formalizing Hall's Marriage Theorem in Lean_]
 
 ## Tags
 

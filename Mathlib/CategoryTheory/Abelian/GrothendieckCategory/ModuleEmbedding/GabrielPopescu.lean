@@ -35,7 +35,7 @@ The theorem as stated here implies that `C` is a Serre quotient of `ModuleCat (E
 
 ## References
 
-* {cite "mitchell1981"}[Barry Mitchell, _A quick proof of the Gabriel-Popesco theorem_]
+* {cite "mitchell1981"}[B. Mitchell, _A quick proof of the Gabriel-Popesco theorem_]
 -/
 
 @[expose] public section
@@ -80,8 +80,7 @@ theorem ι_d {G A : C} {M : ModuleCat (End G)ᵐᵒᵖ} (g : M ⟶ ModuleCat.of 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 attribute [local instance] IsFiltered.isConnected in
-/-- This is the "Lemma" in {cite "mitchell1981"}[Mitchell,
-_A quick proof of the Gabriel-Popesco theorem_]. -/
+/-- This is the "Lemma" in {cite "mitchell1981"}[Mitchell 1981]. -/
 theorem kernel_ι_d_comp_d {G : C} (hG : IsSeparator G) {A B : C} {M : ModuleCat (End G)ᵐᵒᵖ}
     (g : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ A)) (hg : Mono g)
     (f : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ B)) :

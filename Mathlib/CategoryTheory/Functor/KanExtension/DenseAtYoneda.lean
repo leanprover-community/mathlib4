@@ -33,7 +33,8 @@ Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
 
 ## References
 
-* https://ncatlab.org/nlab/show/dense+subcategory
+* {url}`https://ncatlab.org/nlab/show/dense+subcategory`
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -200,7 +201,7 @@ functor `I ⥤ CostructuredArrow yoneda c.pt` which maps `i : I` to the leg
 `yoneda.obj (F.obj i) ⟶ c.pt`. If `c` is a colimit cocone, then that functor is
 final.
 
-Proposition 2.6.3(ii) in {cite "Kashiwara2006"}[Kashiwara and Schapira, _Categories and Sheaves_] -/
+Proposition 2.6.3(ii) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem Presheaf.final_toCostructuredArrow_comp_pre
     {I : Type v} [SmallCategory I] (F : I ⥤ C)
     {c : Cocone (F ⋙ yoneda)} (hc : IsColimit c) :

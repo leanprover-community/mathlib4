@@ -36,8 +36,7 @@ terms).
 
 ## References
 
-See {cite "zeilberger1984"}[Zeilberger, _A combinatorial proof of Newton's identities_] for the
-combinatorial proof of Newton's identities.
+* {cite "zeilberger1984"}[D. Zeilberger, _A combinatorial proof of Newton's identities_]
 -/
 
 public section

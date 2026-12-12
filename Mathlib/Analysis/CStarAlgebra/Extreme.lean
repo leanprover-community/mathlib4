@@ -41,7 +41,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## References
 
-{cite "sakai1971"}[C⋆-algebras and W⋆-algebras] -/
+* {cite "sakai1971"}[S. Sakai, _C⋆-algebras and W⋆-algebras_]
+-/
 
 public section
 
@@ -236,7 +237,7 @@ lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
 
 To upgrade a non-unital C⋆-algebra to a unital one, use `IsUnital.toCStarAlgebra`.
 
-This is 1.6.1 from {cite "sakai1971"}[Sakai, _C⋆-Algebras and W⋆-Algebras_]. -/
+This is 1.6.1 from {cite "sakai1971"}[Sakai 1971]. -/
 theorem CStarAlgebra.isUnital_iff :
     IsUnital A ↔ (extremePoints ℝ (closedBall (0 : A) 1)).Nonempty := by
   rw [nonempty_def]

@@ -35,7 +35,7 @@ in this file. See instead `PiNat.res`.
 
 ## References
 
-* {cite "kechris1995"}[Kechris, _Classical Descriptive Set Theory_] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 

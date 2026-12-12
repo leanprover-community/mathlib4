@@ -35,8 +35,7 @@ variable {R A : Type*} [CommSemiring R] [Ring A] [HopfAlgebra R A] {a : A}
 
 namespace Bialgebra.IsPrimitiveElem
 
-/-- See Proposition 1.4.17 in {cite "GrinbergReiner2020"}[Grinberg and Reiner,
-_Hopf Algebras in Combinatorics_]. -/
+/-- See Proposition 1.4.17 in {cite "GrinbergReiner2020"}[Grinberg–Reiner 2020]. -/
 @[simp] theorem antipode_eq_neg (ha : IsPrimitiveElem R a) : antipode R a = -a :=
   eq_neg_of_add_eq_zero_right <| by
     simpa [ha.comul_eq_tmul_add_tmul, ha.counit_eq_zero]

@@ -19,10 +19,9 @@ We define the composition-product `κ ⊗ₖ η` of two s-finite kernels `κ : K
 
 A note on names:
 The composition-product `Kernel α β → Kernel (α × β) γ → Kernel α (β × γ)` is named composition in
-{cite "kallenberg2021"}[Kallenberg, _Foundations of Modern Probability_] and product on the
-wikipedia article on transition kernels. Most papers studying categories of kernels call composition
-the map we call composition. We adopt that convention because it fits better with the use of the
-name `comp` elsewhere in mathlib.
+{cite "kallenberg2021"}[Kallenberg 2021] and product on the wikipedia article on transition kernels.
+Most papers studying categories of kernels call composition the map we call composition. We adopt
+that convention because it fits better with the use of the name `comp` elsewhere in mathlib.
 
 ## Main definitions
 
@@ -39,6 +38,10 @@ name `comp` elsewhere in mathlib.
 ## Notation
 
 * `κ ⊗ₖ η = ProbabilityTheory.Kernel.compProd κ η`
+
+## References
+
+* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
 -/
 
 public section
