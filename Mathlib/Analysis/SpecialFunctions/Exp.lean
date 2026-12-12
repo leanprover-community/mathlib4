@@ -490,6 +490,69 @@ lemma summable_pow_mul_exp_neg_nat_mul (k : ℕ) {r : ℝ} (hr : 0 < r) :
   apply summable_pow_mul_geometric_of_norm_lt_one
   rwa [norm_of_nonneg (exp_nonneg _), exp_lt_one_iff, neg_lt_zero]
 
+/-- For `0 < b`, the series `∑ n : ℕ, exp (a * (n : ℝ) - b * (n : ℝ) ^ 2)` is summable. -/
+lemma summable_exp_mul_nat_sub_mul_nat_sq (a : ℝ) {b : ℝ} (hb : 0 < b) :
+    Summable fun n : ℕ ↦ exp (a * n - b * n ^ 2) := by
+  obtain ⟨N, hN⟩ := exists_nat_ge ((a + 1) / b)
+  rw [← summable_nat_add_iff N]
+  refine (summable_exp_neg_nat.comp_injective (add_left_injective N)).of_nonneg_of_le
+    (fun _ ↦ (exp_pos _).le) fun n ↦ exp_le_exp.mpr ?_
+  set m : ℝ := ((n + N : ℕ) : ℝ)
+  have hm_ge : (a + 1) / b ≤ m := hN.trans (Nat.cast_le.mpr (Nat.le_add_left N n))
+  have hm_mul : (a + 1) * m ≤ b * m ^ 2 := by
+    calc (a + 1) * m ≤ (b * m) * m :=
+          mul_le_mul_of_nonneg_right (((div_le_iff₀ hb).mp hm_ge).trans_eq (mul_comm _ _))
+            (Nat.cast_nonneg _)
+      _ = b * m ^ 2 := by ring
+  change a * m - b * m ^ 2 ≤ -m
+  linarith
+
+/-- The Gaussian series `∑ n : ℕ, exp (-b * (n : ℝ) ^ 2)` is summable if and only if `0 < b`. -/
+lemma summable_exp_neg_mul_nat_sq_iff {b : ℝ} :
+    (Summable fun n : ℕ ↦ exp (-b * n ^ 2)) ↔ 0 < b := by
+  refine ⟨fun h ↦ ?_, fun hb ↦ by simpa using summable_exp_mul_nat_sub_mul_nat_sq 0 hb⟩
+  by_contra! hb
+  have h1 : ∀ n : ℕ, (1 : ℝ) ≤ exp (-b * n ^ 2) := fun n ↦
+    one_le_exp (mul_nonneg (neg_nonneg.mpr hb) (sq_nonneg _))
+  exact absurd (tendsto_le_of_eventuallyLE tendsto_const_nhds h.tendsto_atTop_zero
+    (.of_forall h1)) (by norm_num)
+
+/-- The Gaussian series `∑ n : ℕ, exp (-b * (n : ℝ) ^ 2)` is summable whenever `0 < b`. -/
+lemma summable_exp_neg_mul_nat_sq {b : ℝ} (hb : 0 < b) :
+    Summable fun n : ℕ ↦ exp (-b * n ^ 2) :=
+  summable_exp_neg_mul_nat_sq_iff.mpr hb
+
+/-- For any `k : ℕ`, `r : ℝ`, and `0 < b`, the series
+`∑ n : ℕ, (n : ℝ) ^ k * r ^ n * exp (-b * (n : ℝ) ^ 2)` is summable. -/
+lemma summable_nat_pow_mul_pow_mul_exp_neg_mul_nat_sq (k : ℕ) (r : ℝ) {b : ℝ} (hb : 0 < b) :
+    Summable fun n : ℕ ↦ (n : ℝ) ^ k * r ^ n * exp (-b * n ^ 2) := by
+  have pow_le_exp_mul {x : ℝ} (hx : 0 ≤ x) (m : ℕ) : x ^ m ≤ exp (x * m) :=
+    (pow_le_pow_left₀ hx (show x ≤ exp x by linarith [add_one_le_exp x]) m).trans_eq
+      (by rw [← exp_natCast_mul, mul_comm])
+  refine .of_norm <| (summable_exp_mul_nat_sub_mul_nat_sq (k + |r|) hb).of_nonneg_of_le
+    (fun _ ↦ norm_nonneg _) fun n ↦ ?_
+  calc ‖(n : ℝ) ^ k * r ^ n * exp (-b * n ^ 2)‖
+      = (n : ℝ) ^ k * |r| ^ n * exp (-b * n ^ 2) := by simp [norm_mul, abs_of_pos (exp_pos _)]
+    _ ≤ exp ((k : ℝ) * n) * exp (|r| * n) * exp (-b * n ^ 2) := by
+        have h1 := pow_le_exp_mul n.cast_nonneg k
+        have h2 := pow_le_exp_mul (abs_nonneg r) n
+        rw [mul_comm (k : ℝ) n]
+        gcongr
+    _ = exp ((k + |r|) * n - b * n ^ 2) := by
+        rw [← exp_add, ← exp_add]; congr 1; ring
+
+/-- For any `k : ℕ` and `0 < b`, the series `∑ n : ℕ, (n : ℝ) ^ k * exp (-b * (n : ℝ) ^ 2)` is
+summable. -/
+lemma summable_nat_pow_mul_exp_neg_mul_nat_sq (k : ℕ) {b : ℝ} (hb : 0 < b) :
+    Summable fun n : ℕ ↦ (n : ℝ) ^ k * exp (-b * n ^ 2) := by
+  simpa using summable_nat_pow_mul_pow_mul_exp_neg_mul_nat_sq k 1 hb
+
+/-- For any `r : ℝ` and `0 < b`, the series `∑ n : ℕ, r ^ n * exp (-b * (n : ℝ) ^ 2)` is
+summable. -/
+lemma summable_pow_mul_exp_neg_mul_nat_sq (r : ℝ) {b : ℝ} (hb : 0 < b) :
+    Summable fun n : ℕ ↦ r ^ n * exp (-b * n ^ 2) := by
+  simpa using summable_nat_pow_mul_pow_mul_exp_neg_mul_nat_sq 0 r hb
+
 end Real
 
 open Real in
