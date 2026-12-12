@@ -187,10 +187,7 @@ lemma sdVertex_last
     (f : ConvexSpace.AffineMap K (StdSimplex K (Fin (n + 1))) Y)
     (σ : Equiv.Perm (Fin (n + 1))) :
     f.sdVertex σ (Fin.last n) = f (.single (σ (Fin.last n))) := by
-  have : ({ x | σ.symm x = Fin.last n } : Finset _) = {σ (Fin.last n)} := by
-    ext
-    simp [Equiv.symm_apply_eq]
-  simp [sdVertex_def, this]
+  simp [sdVertex_def, Equiv.symm_apply_eq, Finset.filter_eq']
 
 @[simp]
 lemma sdVertex_mk_one (y : Y) (σ : Equiv.Perm (Fin 1)) :
