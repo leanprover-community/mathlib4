@@ -19,7 +19,7 @@ In this file we prove that the following functions are convex or strictly convex
 * `convexOn_rpow`, `strictConvexOn_rpow` : For `p : ℝ`, `fun x ↦ x ^ p` is convex on $[0, +∞)$ when
   `1 ≤ p` and strictly convex when `1 < p`.
 
-The proofs in this file are deliberately elementary, *not* by appealing to the sign of the second
+The proofs in this file are deliberately elementary, _not_ by appealing to the sign of the second
 derivative. This is in order to keep this file early in the import hierarchy, since it is on the
 path to Hölder's and Minkowski's inequalities and after that to Lp spaces and most of measure
 theory.

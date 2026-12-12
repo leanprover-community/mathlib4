@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open scoped ContDiff
 open Topology
 

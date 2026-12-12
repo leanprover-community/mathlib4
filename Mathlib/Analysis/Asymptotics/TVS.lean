@@ -51,14 +51,13 @@ and `Asymptotics.IsBigOTVS` was defined in a similar manner.
 
 * `isLittleOTVS_iff_isLittleO`: the equivalence between these two definitions in the case of a
   normed space.
-
 * `isLittleOTVS_iff_tendsto_inv_smul`: the equivalence to convergence of the ratio to zero
   in case of a topological vector space.
 
 ## TODO
 
-- Add `Asymptotics.IsEquivalentTVS`.
-- Prove a version of `Asymptotics.isBigO_one` for `IsBigOTVS`.
+* Add `Asymptotics.IsEquivalentTVS`.
+* Prove a version of `Asymptotics.isBigO_one` for `IsBigOTVS`.
 -/
 
 @[expose] public section
@@ -345,12 +344,14 @@ protected theorem _root_.Filter.HasBasis.isBigOTVS_iff
     exact ⟨V, hV₀, hV.mono fun x ↦ le_trans <| egauge_anti _ hsub _⟩
   · exact fun s t hsub h ↦ h.mono fun x hx ↦ hx.trans <| egauge_anti 𝕜 hsub (g x)
 
-/-- The definition of `IsBigOTVS` says that
+/--
+The definition of `IsBigOTVS` says that
 for each neighborhood `U` of the origin in the codomain of `f`,
 there exists a neighborhood `V` of the origin in the codomain of `g` such that
 `egauge 𝕜 U (f x) ≤ egauge 𝕜 V (g x)` eventually along `l`.
 
-This lemma shows that it suffices to make this inequality work up to a constant multiplier. -/
+This lemma shows that it suffices to make this inequality work up to a constant multiplier.
+-/
 theorem IsBigOTVS.of_egauge_le_mul [ContinuousConstSMul 𝕜 F] {ι} {p : ι → Prop} {U : ι → Set E}
     (hb : (𝓝 0).HasBasis p U)
     (h : ∀ i, p i → ∃ C : ℝ≥0, ∃ V ∈ 𝓝 (0 : F),

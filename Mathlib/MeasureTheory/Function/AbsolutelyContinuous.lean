@@ -11,13 +11,16 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Order.SuccPred.IntervalSucc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolutely Continuous Functions
 
 This file defines absolutely continuous functions on a closed interval `uIcc a b` and proves some
 basic properties about absolutely continuous functions.
 
-A function `f` is *absolutely continuous* on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such
+A function `f` is _absolutely continuous_ on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such
 that for any finite disjoint collection of intervals `uIoc (a i) (b i)` for `i < n` where `a i`,
 `b i` are all in `uIcc a b` for `i < n`, if `∑ i ∈ range n, dist (a i) (b i) < δ`, then
 `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`.
@@ -149,7 +152,7 @@ lemma tendsto_volume_restrict_totalLengthFilter_disjWithin_nhds_zero (a b : ℝ)
     simp only [Finset.mem_range]
     apply Measure.restrict_le_self
 
-/-- `AbsolutelyContinuousOnInterval f a b`: A function `f` is *absolutely continuous* on `uIcc a b`
+/-- `AbsolutelyContinuousOnInterval f a b`: A function `f` is _absolutely continuous_ on `uIcc a b`
 if the function which (intuitively) maps `uIoc (a i) (b i)`, `i < n` to
 `∑ i ∈ Finset.range n, dist (f (a i)) (f (b i))` tendsto `𝓝 0` wrt `totalLengthFilter` restricted
 to `disjWithin a b`. This is equivalent to the traditional `ε`-`δ` definition: for any `ε > 0`,
@@ -161,7 +164,7 @@ def _root_.AbsolutelyContinuousOnInterval (f : ℝ → X) (a b : ℝ) :=
     (totalLengthFilter ⊓ 𝓟 (disjWithin a b)) (𝓝 0)
 
 /-- The traditional `ε`-`δ` definition of absolutely continuous: A function `f` is
-*absolutely continuous* on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such that for
+_absolutely continuous_ on `uIcc a b` if for any `ε > 0`, there is `δ > 0` such that for
 any finite disjoint collection of intervals `uIoc (a i) (b i)` for `i < n` where `a i`, `b i` are
 all in `uIcc a b` for `i < n`, if `∑ i ∈ range n, dist (a i) (b i) < δ`, then
 `∑ i ∈ range n, dist (f (a i)) (f (b i)) < ε`. -/
