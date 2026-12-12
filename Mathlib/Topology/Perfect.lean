@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Perfect Sets
 
@@ -43,7 +46,7 @@ namely Polish spaces.
 
 ## References
 
-* [kechris1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 

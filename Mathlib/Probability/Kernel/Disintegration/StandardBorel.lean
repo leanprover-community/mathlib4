@@ -10,6 +10,9 @@ public import Mathlib.Probability.Kernel.Disintegration.Basic
 public import Mathlib.Probability.Kernel.Disintegration.CondCDF
 public import Mathlib.Probability.Kernel.Disintegration.Density
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of disintegration of measures and kernels for standard Borel spaces
 
@@ -35,6 +38,7 @@ For `κ : Kernel α (β × ℝ)`, the construction of the conditional kernel pro
 
 The first step (building the measurable function on `ℚ`) is done differently depending on whether
 `α` is countable or not.
+
 * If `α` is countable, we can provide for each `a : α` a function `f : β → ℚ → ℝ` and proceed as
   above to obtain a `Kernel β ℝ`. Since `α` is countable, measurability is not an issue and we can
   put those together into a `Kernel (α × β) ℝ`. The construction of that `f` is done in

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The right Freyd category
 
@@ -26,7 +29,7 @@ a cokernel cofork.
 
 ## References
 
-* [Posur, S., *A constructive approach to Freyd categories*][posur2021Freyd]
+* {cite "posur2021Freyd"}[Posur, S., _A constructive approach to Freyd categories_]
 -/
 
 @[expose] public section

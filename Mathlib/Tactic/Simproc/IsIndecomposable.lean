@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Tactic.Matrix.OfLists
 public import Mathlib.Tactic.Matrix.Parsing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simproc deciding `Matrix.IsIndecomposable`
 
@@ -21,12 +24,12 @@ connected.
 
 ## Main definitions
 
-- `Matrix.reduceIsIndecomposable`: the simproc deciding `M.IsIndecomposable`.
-- `SpansFrom`: states that every vertex is visited following a list of edges starting from a root.
-- `isClosed`: tests whether a set of vertices has no edges leaving it.
-- `packedAdj`: a Boolean adjacency matrix stored as the bits of a natural number computed from a
+* `Matrix.reduceIsIndecomposable`: the simproc deciding `M.IsIndecomposable`.
+* `SpansFrom`: states that every vertex is visited following a list of edges starting from a root.
+* `isClosed`: tests whether a set of vertices has no edges leaving it.
+* `packedAdj`: a Boolean adjacency matrix stored as the bits of a natural number computed from a
   matrix literal by `packRows`.
-- `decideStronglyConnected`: searches the graph from and to vertex `0`, returning two spanning
+* `decideStronglyConnected`: searches the graph from and to vertex `0`, returning two spanning
   trees or a closed set of vertices.
 
 ## Implementation notes
@@ -212,12 +215,14 @@ def decideStronglyConnected (adjMatrix : Array (Array Bool)) : StrongConnectivit
   if !toRoot.all id then .disconnected (toRoot.map not) else
   .connected outTree inTree
 
-/-- The Boolean adjacency matrix of the matrix with rows `lit` evaluated by the kernel. Returns
+/--
+The Boolean adjacency matrix of the matrix with rows `lit` evaluated by the kernel. Returns
 `none` if the kernel cannot decide which entries are zero.
 
 The kernel evaluates the packed number `packRows n lit` and then unpacks the boolean adjacency
 matrix from the bits. This round trip evaluates every entry in one `Kernel.whnf` call instead
-of needing a call per cell (about 2.5x the cost). -/
+of needing a call per cell (about 2.5x the cost).
+-/
 def evalAdjMatrix? {u : Level} {α : Q(Type u)} (zα : Q(Zero $α)) (dα : Q(DecidableEq $α)) (n : Nat)
     (lit : Q(List (List $α))) : MetaM (Option (Array (Array Bool))) := do
   let .ok (.lit (.natVal bits)) := Kernel.whnf (← getEnv) {} q(packRows $n $lit) | return none

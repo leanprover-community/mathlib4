@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, *Number Fields*][marcus1977number].
+The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -93,29 +93,22 @@ identify `realSpace K` with its image in `mixedSpace K`).
 
 * `mixedSpace`: the set `({w // IsReal w} → ℝ) × (w // IsComplex w → ℂ)` where `w` denote the
   infinite places of `K`.
-
 * `realSpace`: the set `w → ℝ` where `w` denote the infinite places of `K`
-
 * `logSpace`: the set `{w // w ≠ w₀} → ℝ` where `w₀` is a distinguished place of `K`. It is the set
   used in the proof of Dirichlet Unit Theorem.
-
 * `mixedEmbedding : K → mixedSpace K`: the map that sends `x : K` to `φ_w(x)` where, for all
   infinite place `w`, `φ_w : K → ℝ` or `ℂ`, resp. if `w` is real or if `w` is complex, denote a
   complex embedding associated to `w`.
-
 * `logEmbedding : (𝓞 K)ˣ → logSpace K`: the map that sends the unit `u : (𝓞 K)ˣ` to
   `(mult w * log (w u))_w` for `w ≠ w₀`. Its image is `unitLattice K`, a `ℤ`-lattice of
   `logSpace K`, that admits `basisUnitLattice K` as a basis.
-
 * `logMap : mixedSpace K → logSpace K`: this map is defined such that it factors `logEmbedding`,
   that is, for `u : (𝓞 K)ˣ`, `logMap (mixedEmbedding x) = logEmbedding x`, and that
   `logMap (c • x) = logMap x` for `c ≠ 0` and `norm x ≠ 0`. The inverse image of the fundamental
   domain of `basisUnitLattice K` by `logMap` (minus the elements of norm zero) is
   `fundamentalCone K`.
-
 * `expMap : realSpace K → realSpace K`: the right inverse of `logMap` in the sense that
   `logMap (expMap x) = (x_w)_{w ≠ w₀}`.
-
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.
@@ -546,7 +539,7 @@ theorem logMap_expMapBasis (x : realSpace K) :
     rw [ite_eq_right i.prop]
   simp_rw [Finset.sum_apply, ← sum_fn, map_sum, Pi.smul_apply, ← Pi.smul_def, map_smul,
     completeBasis_apply_of_ne, expMap_symm_apply, normAtAllPlaces_mixedEmbedding,
-    ← logEmbedding_component, logEmbedding_fundSystem, Finsupp.coe_finsetSum, Finsupp.coe_smul,
+    ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, Basis.ofZLatticeBasis_repr_apply, Basis.repr_self,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Int.cast_ite, Int.cast_one, Int.cast_zero,
     smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq']

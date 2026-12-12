@@ -37,8 +37,8 @@ directed graph, where
   of the arrow into the target (this does not apply well to all tactics, but it does apply to
   a large number of them).
 
-With this in mind, a tactic like `rw [lemma]` takes a *very specific* input and return a
-*very predictable* output.
+With this in mind, a tactic like `rw [lemma]` takes a _very specific_ input and return a
+_very predictable_ output.
 Such a tactic is "rigid". Any tactic is rigid, unless it is in `flexible` or `stoppers`.
 Conversely, a tactic like `simp` acts on a wide variety of inputs and returns an output that
 is possibly unpredictable: if later modifications adds a `simp`-lemma or some internals of
@@ -48,7 +48,7 @@ Let's go back to the graph picture above.
 
 * ✅️ [`rigid` --> `flexible`]
   A sequence `rw [lemma]; simp` is unlikely to break, since `rw [lemma]` produces the same output
-  unless some *really major* change happens!
+  unless some _really major_ change happens!
 * ❌️ [`flexible` --> `rigid`]
   A sequence `simp; rw [lemma]` is instead more likely to break, since the goal after `simp` is
   subject to change by even a small, likely, modification of the `simp` set.
@@ -76,11 +76,13 @@ forbid a wider range of combinations.
 ## TODO
 
 The example
+
 ```lean
 example (h : 0 = 0) : True := by
   simp at h
   assumption
 ```
+
 should trigger the linter, since `assumption` uses `h` that has been "stained" by `simp at h`.
 However, `assumption` contains no syntax information for the location `h`, so the linter in its
 current form does not catch this.
@@ -115,12 +117,14 @@ public register_option linter.flexible : Bool := {
   descr := "enable the flexible linter"
 }
 
-/-- `flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
+/--
+`flexible? stx` is `true` if `stx` is syntax for a tactic that takes a "wide" variety of
 inputs and modifies them in possibly unpredictable ways.
 
 The prototypical flexible tactic is `simp`.
 The prototypical non-flexible tactic `rw`.
-`simp only` is also non-flexible. -/
+`simp only` is also non-flexible.
+-/
 --  TODO: adding more entries here, allows to consider more tactics to be flexible
 def flexible? : Syntax → Bool
   | .node _ ``Lean.Parser.Tactic.simp #[_, _, _, only?, _, _]
@@ -225,7 +229,8 @@ The function is used to extract "location" information about `stx`: either expli
 `rw [] at locations` or implicit ones as `rw [h]`.
 
 Whether or not what this function extracts really is a location will be determined by the linter
-using data embedded in the `InfoTree`s. -/
+using data embedded in the `InfoTree`s.
+-/
 partial def toStained : Syntax → Std.HashSet Stained
   -- A declaration's name introduces a local, rather than referring to an existing one.
   | .node _ ``Lean.Parser.Term.letIdDecl arg =>
@@ -239,11 +244,13 @@ partial def toStained : Syntax → Std.HashSet Stained
                   | _ => {}
   | _ => {}
 
-/-- `getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained` to the output of `getLocs`.
 
-See `getStained!` for a similar function. -/
+See `getStained!` for a similar function.
+-/
 partial
 def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.HashSet Stained :=
   match stx with
@@ -252,7 +259,8 @@ def getStained (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.
     | .node _ _ args => (args.map (getStained · all?)).foldl (·.union) {}
     | _ => default
 
-/-- `getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
+/--
+`getStained! stx` expects `stx` to be an argument of a node of `SyntaxNodeKind`
 `Lean.Parser.Tactic.location`.
 Typically, we apply `getStained!` to the output of `getLocs`.
 
@@ -285,7 +293,7 @@ def Stained.toFMVarId (mv : MVarId) (lctx: LocalContext) : Stained → Array (FV
 /-- `SyntaxNodeKind`s that are mostly "formatting": mostly they are ignored
 because we do not want the linter to spend time on them.
 The nodes that they contain will be visited by the linter anyway.
-The nodes that *follow* them, though, will *not* be visited by the linter.
+The nodes that _follow_ them, though, will _not_ be visited by the linter.
 -/
 def stoppers : Std.HashSet Name :=
   { -- "properly stopper tactics": the effect of these tactics is to return a normal form
@@ -392,12 +400,14 @@ def usesGoal? : SyntaxNodeKind → Bool
   | ``Lean.Parser.Tactic.induction => false
   | _ => true
 
-/-- `getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
+/--
+`getFVarIdCandidates fv name lctx` takes an input an `FVarId`, a `Name` and a `LocalContext`.
 It returns an array of guesses for a "best fit" `FVarId` in the given `LocalContext`.
 The first entry of the array is the input `FVarId` `fv`, if it is present.
 The next entry of the array is the `FVarId` with the given `Name`, if present.
 
-Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`. -/
+Usually, the first entry of the returned array is "the best approximation" to `(fv, name)`.
+-/
 def getFVarIdCandidates (fv : FVarId) (name : Name) (lctx : LocalContext) : Array FVarId :=
   #[lctx.find? fv, lctx.findFromUserName? name].reduceOption.map (·.fvarId)
 

@@ -14,6 +14,9 @@ import Mathlib.Algebra.Order.Hom.Lattice
 import Mathlib.NumberTheory.Height.MvPolynomial
 import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Heights over number fields
 

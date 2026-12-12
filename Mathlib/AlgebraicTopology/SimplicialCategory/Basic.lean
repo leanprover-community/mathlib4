@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 
 import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplicial categories
 
@@ -28,7 +31,7 @@ category of simplicial sets in such a way that morphisms in
 
 ## References
 
-* [Daniel G. Quillen, *Homotopical algebra*, II §1][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, _Homotopical algebra_, II §1]
 -/
 
 @[expose] public section

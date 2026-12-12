@@ -18,7 +18,6 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 * For `c : n →₀ R`, `MvPolynomial.sumSMulX c` is the linear polynomial
   $\sum_i c_i X_i$ of $R[X_1\dots,X_n]$.
-
 * `MvPolynomial.irreducible_sumSMulX` : if the support of `c` is nontrivial,
   if `R` is a domain,
   and if the only common divisors to all `c i` are units,
@@ -44,10 +43,8 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
   and that the only common divisors to all `c i` are units.
 
 * Addition of quadratic polynomial of both kinds are relevant too.
-
 * Prove, over a field, that a polynomial of degree at most 2 whose quadratic
   part has rank at least 3 is irreducible.
-
 * Cases of ranks 1 and 2 can be treated as well, but the answer depends
   on the terms of degree 0 and 1.
   Eg, $X^2-Y$ is irreducible, but $X^2$, $X^2-1$, $X^2-Y^2$ are not.

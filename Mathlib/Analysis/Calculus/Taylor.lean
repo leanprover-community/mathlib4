@@ -166,9 +166,11 @@ theorem hasDerivWithinAt_taylor_coeff_within {f : ℝ → E} {x y : ℝ} {k : �
   field_simp
   module
 
-/-- Calculate the derivative of the Taylor polynomial with respect to `x₀`.
+/--
+Calculate the derivative of the Taylor polynomial with respect to `x₀`.
 
-Version for arbitrary sets -/
+Version for arbitrary sets
+-/
 theorem hasDerivWithinAt_taylorWithinEval {f : ℝ → E} {x y : ℝ} {n : ℕ} {s s' : Set ℝ}
     (hs_unique : UniqueDiffOn ℝ s) (hs' : s' ∈ 𝓝[s] y)
     (hy : y ∈ s') (h : s' ⊆ s) (hf : ContDiffOn ℝ n f s)
@@ -197,9 +199,11 @@ theorem hasDerivWithinAt_taylorWithinEval {f : ℝ → E} {x y : ℝ} {n : ℕ} 
           hf') using 1
     exact (add_sub_cancel _ _).symm
 
-/-- Calculate the derivative of the Taylor polynomial with respect to `x₀`.
+/--
+Calculate the derivative of the Taylor polynomial with respect to `x₀`.
 
-Version for open intervals -/
+Version for open intervals
+-/
 theorem taylorWithinEval_hasDerivAt_Ioo {f : ℝ → E} {a b t : ℝ} (x : ℝ) {n : ℕ}
     (ht : t ∈ Ioo a b) (hf : ContDiffOn ℝ n f (Icc a b))
     (hf' : DifferentiableOn ℝ (iteratedDerivWithin n f (Icc a b)) (Ioo a b)) :
@@ -210,9 +214,11 @@ theorem taylorWithinEval_hasDerivAt_Ioo {f : ℝ → E} {a b t : ℝ} (x : ℝ) 
   (hasDerivWithinAt_taylorWithinEval (uniqueDiffOn_Icc (ht.1.trans ht.2)) h_nhds' ht
     Ioo_subset_Icc_self hf <| (hf' t ht).mono_of_mem_nhdsWithin h_nhds').hasDerivAt h_nhds
 
-/-- Calculate the derivative of the Taylor polynomial with respect to `x₀`.
+/--
+Calculate the derivative of the Taylor polynomial with respect to `x₀`.
 
-Version for closed intervals -/
+Version for closed intervals
+-/
 theorem hasDerivWithinAt_taylorWithinEval_at_Icc {f : ℝ → E} {a b t : ℝ} (x : ℝ) {n : ℕ}
     (hx : a < b) (ht : t ∈ Icc a b) (hf : ContDiffOn ℝ n f (Icc a b))
     (hf' : DifferentiableOn ℝ (iteratedDerivWithin n f (Icc a b)) (Icc a b)) :

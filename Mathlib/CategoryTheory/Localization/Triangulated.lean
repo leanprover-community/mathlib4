@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Triangulated.Functor
 
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.ComposableArrows
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Localization of triangulated categories
 
 If `L : C ⥤ D` is a localization functor for a class of morphisms `W` that is compatible
@@ -20,7 +23,7 @@ and that it is triangulated.
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section

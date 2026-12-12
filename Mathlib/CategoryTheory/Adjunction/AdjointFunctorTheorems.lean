@@ -23,7 +23,7 @@ We show that the converse holds, i.e. that if `G` has a left adjoint then it sat
 set condition, see `solutionSetCondition_of_isRightAdjoint`
 (the file `CategoryTheory/Adjunction/Limits` already shows it preserves limits).
 
-We define the *solution set condition* for the functor `G : D ⥤ C` to mean, for every object
+We define the _solution set condition_ for the functor `G : D ⥤ C` to mean, for every object
 `A : C`, there is a set-indexed family ${f_i : A ⟶ G (B_i)}$ such that any morphism `A ⟶ G X`
 factors through one of the `f_i`.
 
@@ -50,7 +50,7 @@ open Limits
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The functor `G : D ⥤ C` satisfies the *solution set condition* if for every `A : C`, there is a
+/-- The functor `G : D ⥤ C` satisfies the _solution set condition_ if for every `A : C`, there is a
 family of morphisms `{f_i : A ⟶ G (B_i) // i ∈ ι}` such that given any morphism `h : A ⟶ G X`,
 there is some `i ∈ ι` such that `h` factors through `f_i`.
 

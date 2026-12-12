@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Module.Pointwise
 
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise operations on sets of reals
 

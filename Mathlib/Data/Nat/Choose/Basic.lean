@@ -9,6 +9,9 @@ module
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Monotone.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial coefficients
 
@@ -371,7 +374,7 @@ i.e. ways to select `k` items (up to permutation) from `n` items without replace
 `multichoose n k` counts the number of multicombinations,
 i.e. ways to select `k` items (up to permutation) from `n` items with replacement.
 
-Note that `multichoose` is *not* the multinomial coefficient, although it can be computed
+Note that `multichoose` is _not_ the multinomial coefficient, although it can be computed
 in terms of multinomial coefficients. For details see https://mathworld.wolfram.com/Multichoose.html
 -/
 

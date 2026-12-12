@@ -11,6 +11,9 @@ public import Mathlib.Order.Sigma.Lex
 public import Mathlib.Order.WellQuasiOrder
 public import Mathlib.Tactic.TFAE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Well-founded sets
 
@@ -45,8 +48,8 @@ This file introduces versions of `WellFounded` and `WellQuasiOrdered` for sets.
 
 ## References
 
-* [Higman, *Ordering by Divisibility in Abstract Algebras*][Higman52]
-* [Nash-Williams, *On Well-Quasi-Ordering Finite Trees*][Nash-Williams63]
+* {cite "Higman52"}[Higman, _Ordering by Divisibility in Abstract Algebras_]
+* {cite "Nash-Williams63"}[Nash-Williams, _On Well-Quasi-Ordering Finite Trees_]
 -/
 
 @[expose] public section

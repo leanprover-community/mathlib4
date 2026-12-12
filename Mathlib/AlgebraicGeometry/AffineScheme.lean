@@ -12,6 +12,9 @@ public import Mathlib.Topology.Sheaves.CommRingCat
 import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine schemes
 
@@ -1038,7 +1041,7 @@ lemma iSup_basicOpen_of_span_eq_top {X : Scheme} (U) (s : Set Γ(X, U))
 
 Then `P` holds for every affine open of `X`.
 
-This is also known as the **Affine communication lemma** in [*The rising sea*][RisingSea]. -/
+This is also known as the **Affine communication lemma** in {cite "RisingSea"}[_The rising sea_]. -/
 @[elab_as_elim]
 theorem of_affine_open_cover {X : Scheme} {P : X.affineOpens → Prop}
     {ι} (U : ι → X.affineOpens) (iSup_U : (⨆ i, U i : X.Opens) = ⊤)

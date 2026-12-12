@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import Mathlib.RingTheory.Coalgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional inner product space with a (co)algebra structure
 
@@ -68,7 +71,7 @@ and the counit is given by the adjoint of the algebra map.
 This is implemented by providing a linear equivalence between the inner product
 space and an algebra.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev coalgebraOfAlgebra (e : E ≃ₗ[𝕜] A) : Coalgebra 𝕜 E where
   comul := adjoint (e.symm.toLinearMap ∘ₗ mul' 𝕜 A ∘ₗ map e.toLinearMap e.toLinearMap)
   counit := innerₛₗ 𝕜 (e.symm 1)
@@ -95,7 +98,7 @@ variable [Coalgebra 𝕜 E]
 /-- The multiplication on a finite-dimensional inner product space with a coalgebra structure
 given by `x * y = (adjoint comul) (x ⊗ₜ y)`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev mulOfCoalgebra :
     Mul E where mul x y := adjoint (comul (R := 𝕜) (A := E)) (x ⊗ₜ y)
 
@@ -110,7 +113,7 @@ attribute [local instance] InnerProductSpace.mulOfCoalgebra in
 where multiplication is given by `x * y = (adjoint comul) (x ⊗ₜ y)` and
 `1 = (adjoint counit) (1 : 𝕜)`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev ringOfCoalgebra :
     Ring E where
   left_distrib x y z := by simp [tmul_add]
@@ -143,7 +146,7 @@ attribute [local instance] InnerProductSpace.ringOfCoalgebra in
 structure, where `x * y = (adjoint comul) (x ⊗ₜ y)`, `1 = (adjoint counit) 1` and
 `algebraMap = adjoint counit`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev algebraOfCoalgebra : Algebra 𝕜 E where
   algebraMap :=
     { toFun := adjoint (Coalgebra.counit (R := 𝕜) (A := E))

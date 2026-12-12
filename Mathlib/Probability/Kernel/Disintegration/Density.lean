@@ -45,10 +45,12 @@ There are two main applications of this construction.
 
 If we were interested only in a fixed `a : α`, then we could use the Radon-Nikodym derivative to
 build the density function `density κ ν`, as follows.
+
 ```
 def density' (κ : Kernel α (γ × β)) (ν : kernel a γ) (a : α) (x : γ) (s : Set β) : ℝ :=
   (((κ a).restrict (univ ×ˢ s)).fst.rnDeriv (ν a) x).toReal
 ```
+
 However, we can't turn those functions for each `a` into a measurable function of the pair `(a, x)`.
 
 In order to obtain measurability through countability, we use the fact that the measurable space `γ`
@@ -294,8 +296,9 @@ lemma condExp_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
 
 lemma martingale_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
     (a : α) {s : Set β} (hs : MeasurableSet s) :
-    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) :=
-  ⟨stronglyAdapted_densityProcess κ ν a hs, fun _ _ h ↦ condExp_densityProcess hκν h a hs⟩
+    Martingale (fun n x ↦ densityProcess κ ν n a x s) (countableFiltration γ) (ν a) where
+  stronglyAdapted := stronglyAdapted_densityProcess κ ν a hs
+  condExp_ae_eq h := condExp_densityProcess hκν h a hs
 
 lemma densityProcess_mono_set (hκν : fst κ ≤ ν) (n : ℕ) (a : α) (x : γ)
     {s s' : Set β} (h : s ⊆ s') :

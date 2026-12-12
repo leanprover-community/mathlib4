@@ -10,10 +10,13 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 
 import Mathlib.Data.Int.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Facts about `ℤ` as an (unbundled) ordered group
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Recursors
 

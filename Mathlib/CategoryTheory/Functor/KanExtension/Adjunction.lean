@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Functor
 public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The Kan extension functor
 
 Given a functor `L : C ⥤ D`, we define the left Kan extension functor

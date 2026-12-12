@@ -563,9 +563,11 @@ variable {M₁} {R₄ : Type*} [Semiring R₄] [Module R₄ M₄] {σ₃₄ : R�
   [RingHomCompTriple σ₂₁ σ₁₄ σ₂₄] [RingHomCompTriple σ₂₄ σ₄₃ σ₂₃] [RingHomCompTriple σ₁₃ σ₃₄ σ₁₄]
 
 set_option backward.defeqAttrib.useBackward true in
-/-- The continuous linear equivalence between `ULift M₁` and `M₁`.
+/--
+The continuous linear equivalence between `ULift M₁` and `M₁`.
 
-This is a continuous version of `ULift.moduleEquiv`. -/
+This is a continuous version of `ULift.moduleEquiv`.
+-/
 def ulift : ULift M₁ ≃L[R₁] M₁ where
   __ := ULift.moduleEquiv
 

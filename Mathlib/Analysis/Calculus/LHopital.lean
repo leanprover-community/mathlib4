@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # L'Hôpital's rule for 0/0 indeterminate forms
 

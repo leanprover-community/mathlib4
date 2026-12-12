@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Smooth.NoetherianDescent
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Mathlib.RingTheory.Smooth.AdicCompletion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth algebras are flat
 
@@ -28,7 +31,7 @@ The proof proceeds in two steps:
 
 ## References
 
-- [Conde-Lago, A short proof of smooth implies flat][condelago2016shortproofsmoothimplies]
+- {cite "condelago2016shortproofsmoothimplies"}[Conde-Lago, A short proof of smooth implies flat]
 -/
 
 public section

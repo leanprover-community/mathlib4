@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Kaehler.JacobiZariski
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cotangent and localization away
 
@@ -26,9 +29,9 @@ and the splitting from the Jacobi Zariski sequence.
 
 ## Main results
 
-- `Algebra.Generators.liftBaseChange_injective`:
+* `Algebra.Generators.liftBaseChange_injective`:
   `T ⊗[S] (I/I²) → J/J²` is injective if `T` is the localization of `S` away from an element.
-- `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
+* `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
 -/
 
 @[expose] public section

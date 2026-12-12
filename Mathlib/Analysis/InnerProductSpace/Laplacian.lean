@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Distribution.DerivNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Laplacian
 

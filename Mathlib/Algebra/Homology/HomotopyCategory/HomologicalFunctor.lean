@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Homology.HomologySequence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The homological functor
 
 In this file, it is shown that if `C` is an abelian category,

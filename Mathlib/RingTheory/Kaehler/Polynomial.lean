@@ -83,7 +83,7 @@ lemma KaehlerDifferential.mvPolynomialBasis_repr_D_X (σ) (i) :
 lemma KaehlerDifferential.mvPolynomialBasis_repr_apply (σ) (x) (i) :
     (mvPolynomialBasis R σ).repr (D _ _ x) i = MvPolynomial.pderiv i x := by
   classical
-  suffices ((Finsupp.lapply i).comp
+  suffices ((FunLike.evalLinearMap (MvPolynomial σ R) (σ →₀ MvPolynomial σ R) i).comp
     (mvPolynomialBasis R σ).repr.toLinearMap).compDer (D _ _) = MvPolynomial.pderiv i by
     rw [← this]; rfl
   apply MvPolynomial.derivation_ext

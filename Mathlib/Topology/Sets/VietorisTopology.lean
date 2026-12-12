@@ -30,7 +30,7 @@ incompatible with the Vietoris topology.
 
 ## References
 
-* [Ernest Michael, *Topologies on spaces of subsets*][michael1951]
+* [Ernest Michael, _Topologies on spaces of subsets_][michael1951]
 -/
 
 @[expose] public section
@@ -511,11 +511,13 @@ theorem _root_.TopologicalSpace.IsTopologicalBasis.compacts
     exists w
     grind
 
-/-- The topology of `Compacts α` has a basis consisting of sets of the form
+/--
+The topology of `Compacts α` has a basis consisting of sets of the form
 `{K | K ⊆ U₁ ∪ … ∪ Uₙ, K ∩ U₁ ≠ ∅, …, K ∩ Uₙ ≠ ∅}`, where `U₁, …, Uₙ` are open sets.
 
 See also `TopologicalSpace.IsTopologicalBasis.compacts` for a variant where the sets `Uᵢ`
-are chosen from some basis. -/
+are chosen from some basis.
+-/
 theorem isTopologicalBasis :
     IsTopologicalBasis <|
       (fun u => {K : Compacts α | ↑K ⊆ ⋃₀ u ∧ ∀ U ∈ u, (↑K ∩ U).Nonempty}) ''
@@ -950,11 +952,13 @@ theorem _root_.TopologicalSpace.IsTopologicalBasis.nonemptyCompacts
     rw [exists_mem_image]
     exists u
 
-/-- The topology of `NonemptyCompacts α` has a basis consisting of sets of the form
+/--
+The topology of `NonemptyCompacts α` has a basis consisting of sets of the form
 `{s | s ⊆ U₁ ∪ … ∪ Uₙ, s ∩ U₁ ≠ ∅, …, s ∩ Uₙ ≠ ∅}`, where `U₁, …, Uₙ` are open sets and `n > 0`.
 
 See also `TopologicalSpace.IsTopologicalBasis.nonemptyCompacts` for a variant where the sets `Uᵢ`
-are chosen from some basis. -/
+are chosen from some basis.
+-/
 theorem isTopologicalBasis :
     IsTopologicalBasis <|
       (fun u => {K : NonemptyCompacts α | ↑K ⊆ ⋃₀ u ∧ ∀ U ∈ u, (↑K ∩ U).Nonempty}) ''

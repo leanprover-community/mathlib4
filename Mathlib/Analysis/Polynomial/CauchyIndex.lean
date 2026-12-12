@@ -57,8 +57,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][basu2006]
-* [W. Li, *The Sturm–Tarski Theorem*, Archive of Formal Proofs][li2014]
+* [S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_][basu2006]
+* [W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs][li2014]
 -/
 
 open Polynomial Set SignType
@@ -90,11 +90,13 @@ theorem jump_toRatFunc (p : K[X]) : jump p.toRatFunc = 0 :=
 theorem jump_zero : jump (0 : K⟮X⟯) = 0 := by
   simpa using jump_toRatFunc (0 : K[X])
 
-/-- The jump of `q / p` at `x`, computed from any representation of the rational function as a
+/--
+The jump of `q / p` at `x`, computed from any representation of the rational function as a
 quotient of polynomials.
 
 Note that the statement uses truncated `ℕ` subtraction since if `x` is a root of both `p` and `q`
-but with greater multiplicity in the numerator `q`, then there is no jump. -/
+but with greater multiplicity in the numerator `q`, then there is no jump.
+-/
 theorem jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
     jump (q.toRatFunc / p.toRatFunc) x =
       if Odd (rootMultiplicity x p - rootMultiplicity x q) then (signRight x (p * q) : ℤ)

@@ -8,6 +8,9 @@ module
 public import Archive.Examples.IfNormalization.Statement
 public import Mathlib.Data.List.AList
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A solution to the if normalization challenge in Lean.
 

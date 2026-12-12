@@ -41,7 +41,7 @@ boundaries.
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* [Robin Hartshorne, _Algebraic Geometry_][har77]
 -/
 
 universe u
@@ -1020,7 +1020,8 @@ theorem isLocallyFraction_comapFun (U : Opens (PrimeSpectrum.Top R))
   simp
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- For a ring homomorphism `f : R →+* S` and open sets `U` and `V` of the prime spectra of `R` and
+/--
+For a ring homomorphism `f : R →+* S` and open sets `U` and `V` of the prime spectra of `R` and
 `S` such that `V ⊆ (comap f) ⁻¹ U`, the induced ring homomorphism from the structure sheaf of `R`
 at `U` to the structure sheaf of `S` at `V`.
 
@@ -1067,7 +1068,8 @@ theorem comapₗ_eq_localRingHom (f : R →+* S) (U : Opens (PrimeSpectrum.Top R
   convert_to! Localization.mk _ _ = Localization.localRingHom _ _ _ _ (Localization.mk _ _)
   simp [Localization.mk_eq_mk']
 
-/-- For a ring homomorphism `f : R →+* S` and open sets `U` and `V` of the prime spectra of `R` and
+/--
+For a ring homomorphism `f : R →+* S` and open sets `U` and `V` of the prime spectra of `R` and
 `S` such that `V ⊆ (comap f) ⁻¹ U`, the induced ring homomorphism from the structure sheaf of `R`
 at `U` to the structure sheaf of `S` at `V`.
 

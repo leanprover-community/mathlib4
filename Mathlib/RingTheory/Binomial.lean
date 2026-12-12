@@ -51,7 +51,7 @@ of cardinality `n`.
 
 ## References
 
-* [J. Elliott, *Binomial rings, integer-valued polynomials, and λ-rings*][elliott2006binomial]
+* [J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_][elliott2006binomial]
 
 ## TODO
 

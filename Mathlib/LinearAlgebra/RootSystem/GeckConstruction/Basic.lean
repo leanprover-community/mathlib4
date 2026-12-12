@@ -12,11 +12,14 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Geck's construction of a Lie algebra associated to a root system
 
 This file contains an implementation of Geck's construction of a semisimple Lie algebra from a
-reduced crystallographic root system. It follows [Geck][Geck2017] quite closely.
+reduced crystallographic root system. It follows {cite "Geck2017"}[Geck] quite closely.
 
 ## Main definitions and statements
 
@@ -167,18 +170,22 @@ def ω :
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Geck's construction of the Lie algebra associated to a root system with distinguished base.
+/--
+Geck's construction of the Lie algebra associated to a root system with distinguished base.
 
 Note that it is convenient to include `range h` in the Lie span, to make it elementary that it
 contains `RootPairing.GeckConstruction.cartanSubalgebra`, and not depend on
-`RootPairing.GeckConstruction.lie_e_f_same`. -/
+`RootPairing.GeckConstruction.lie_e_f_same`.
+-/
 def lieAlgebra [Fintype ι] [DecidableEq ι] :
     LieSubalgebra R (Matrix (b.support ⊕ ι) (b.support ⊕ ι) R) :=
   LieSubalgebra.lieSpan R _ (range h ∪ range e ∪ range f)
 
-/-- A distinguished subalgebra corresponding to a Cartan subalgebra of the Geck construction.
+/--
+A distinguished subalgebra corresponding to a Cartan subalgebra of the Geck construction.
 
-See also `RootPairing.GeckConstruction.cartanSubalgebra'`. -/
+See also `RootPairing.GeckConstruction.cartanSubalgebra'`.
+-/
 def cartanSubalgebra [Fintype ι] [DecidableEq ι] :
     LieSubalgebra R (Matrix (b.support ⊕ ι) (b.support ⊕ ι) R) where
   __ := Submodule.span R (range h)

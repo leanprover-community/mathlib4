@@ -25,7 +25,7 @@ constructive.
 
 ## References
 
-* [nLab, *The category of sets and partial functions*]
+* [nLab, _The category of sets and partial functions_]
   (https://ncatlab.org/nlab/show/partial+function)
 -/
 

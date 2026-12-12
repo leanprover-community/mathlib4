@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unbounded lattice homomorphisms
 
@@ -69,24 +72,30 @@ attribute [to_dual existing] LatticeHom.toInfHom
 
 section
 
-/-- `SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
+/--
+`SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
 
-You should extend this class when you extend `SupHom`. -/
+You should extend this class when you extend `SupHom`.
+-/
 class SupHomClass (F α β : Type*) [Max α] [Max β] [FunLike F α β] : Prop where
   /-- A `SupHomClass` morphism preserves suprema. -/
   map_sup (f : F) (a b : α) : f (a ⊔ b) = f a ⊔ f b
 
-/-- `InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
+/--
+`InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
 
-You should extend this class when you extend `InfHom`. -/
+You should extend this class when you extend `InfHom`.
+-/
 @[to_dual existing]
 class InfHomClass (F α β : Type*) [Min α] [Min β] [FunLike F α β] : Prop where
   /-- An `InfHomClass` morphism preserves infima. -/
   map_inf (f : F) (a b : α) : f (a ⊓ b) = f a ⊓ f b
 
-/-- `LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
+/--
+`LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
 
-You should extend this class when you extend `LatticeHom`. -/
+You should extend this class when you extend `LatticeHom`.
+-/
 class LatticeHomClass (F α β : Type*) [Lattice α] [Lattice β] [FunLike F α β] : Prop
   extends SupHomClass F α β, InfHomClass F α β where
 

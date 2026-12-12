@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.EverywherePos
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.Metrizable.Urysohn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniqueness of Haar measure in locally compact groups
 
@@ -62,8 +65,8 @@ the measures but discarding the assumption that they are finite on compact sets.
 
 ## References
 
-[Halmos, Measure Theory][halmos1950measure]
-[Fremlin, *Measure Theory* (volume 4)][fremlin_vol4]
+{cite "halmos1950measure"}[Halmos, Measure Theory]
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4)]
 -/
 
 @[expose] public section
@@ -1028,13 +1031,13 @@ instance (priority := 100) IsHaarMeasure.isInvInvariant_of_innerRegular
   rw [hc, this, one_smul]
 
 @[to_additive]
-theorem measurePreserving_zpow [CompactSpace G] [RootableBy G ℤ] {n : ℤ} (hn : n ≠ 0) :
+theorem measurePreserving_zpow [CompactSpace G] [IsRootableBy G ℕ] {n : ℤ} (hn : n ≠ 0) :
     MeasurePreserving (fun g : G => g ^ n) μ μ :=
   (zpowGroupHom n).measurePreserving (μ := μ) (continuous_zpow n)
-    (RootableBy.surjective_pow G ℤ hn) rfl
+    (IsRootableBy.surjective_pow G ℤ hn) rfl
 
 @[to_additive]
-theorem MeasurePreserving.zpow [CompactSpace G] [RootableBy G ℤ]
+theorem MeasurePreserving.zpow [CompactSpace G] [IsRootableBy G ℕ]
     {n : ℤ} (hn : n ≠ 0) {X : Type*}
     [MeasurableSpace X] {μ' : Measure X} {f : X → G} (hf : MeasurePreserving f μ' μ) :
     MeasurePreserving (fun x => f x ^ n) μ' μ :=

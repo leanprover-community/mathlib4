@@ -9,6 +9,9 @@ public meta import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix and vector notation
 
@@ -146,7 +149,8 @@ end Parser
 
 variable (a b : ℕ)
 
-/-- Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
+/--
+Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
 
 ```
 #eval !![1, 2; 3, 4] + !![3, 4; 5, 6]  -- !![4, 6; 8, 10]

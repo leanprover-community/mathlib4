@@ -357,7 +357,7 @@ theorem ae_differentiableWithinAt_of_mem_pi
   filter_upwards [ae_all_iff.2 this] with x hx xs
   exact differentiableWithinAt_pi.2 (fun i ↦ hx i xs)
 
-/-- *Rademacher's theorem*: a function between finite-dimensional real vector spaces which is
+/-- _Rademacher's theorem_: a function between finite-dimensional real vector spaces which is
 Lipschitz on a set is differentiable almost everywhere in this set. -/
 theorem ae_differentiableWithinAt_of_mem {f : E → F} (hf : LipschitzOnWith C f s) :
     ∀ᵐ x ∂μ, x ∈ s → DifferentiableWithinAt ℝ f s x := by
@@ -371,7 +371,7 @@ theorem ae_differentiableWithinAt_of_mem {f : E → F} (hf : LipschitzOnWith C f
   apply ae_differentiableWithinAt_of_mem_pi
   exact A.lipschitzWith.comp_lipschitzOnWith hf
 
-/-- *Rademacher's theorem*: a function between finite-dimensional real vector spaces which is
+/-- _Rademacher's theorem_: a function between finite-dimensional real vector spaces which is
 Lipschitz on a set is differentiable almost everywhere in this set. -/
 theorem ae_differentiableWithinAt {f : E → F} (hf : LipschitzOnWith C f s)
     (hs : MeasurableSet s) :
@@ -381,7 +381,7 @@ theorem ae_differentiableWithinAt {f : E → F} (hf : LipschitzOnWith C f s)
 
 end LipschitzOnWith
 
-/-- *Rademacher's theorem*: a Lipschitz function between finite-dimensional real vector spaces is
+/-- _Rademacher's theorem_: a Lipschitz function between finite-dimensional real vector spaces is
 differentiable almost everywhere. -/
 theorem LipschitzWith.ae_differentiableAt {f : E → F} (h : LipschitzWith C f) :
     ∀ᵐ x ∂μ, DifferentiableAt ℝ f x := by

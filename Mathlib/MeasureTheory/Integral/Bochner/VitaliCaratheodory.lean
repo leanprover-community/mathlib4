@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vitali-Carathéodory theorem
 
@@ -64,7 +67,7 @@ See result `MeasureTheory.Lp.boundedContinuousFunction_dense`, in the file
 
 ## References
 
-[Rudin, *Real and Complex Analysis* (Theorem 2.24)][rudin1987]
+{cite "rudin1987"}[Rudin, _Real and Complex Analysis_ (Theorem 2.24)]
 -/
 
 public section

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import Mathlib.Topology.SeparatedMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local homeomorphisms
 

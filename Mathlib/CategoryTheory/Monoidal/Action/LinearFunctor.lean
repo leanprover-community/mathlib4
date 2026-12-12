@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Functors that are linear with respect to an action
 
 Given a monoidal category `C` acting on the left or on the right on categories

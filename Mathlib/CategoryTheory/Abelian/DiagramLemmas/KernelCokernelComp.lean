@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Long exact sequence for the kernel and cokernel of a composition
 
@@ -16,13 +19,16 @@ abelian category, we construct a long exact sequence:
 
 This is obtained by applying the snake lemma to the following morphism of
 exact sequences, where the rows are the obvious split exact sequences
+
 ```
 0 ⟶ X ⟶ X ⊞ Y ⟶ Y ⟶ 0
     |f    |φ    |g
     v     v     v
 0 ⟶ Y ⟶ Y ⊞ Z ⟶ Z ⟶ 0
 ```
+
 and `φ` is given by the following matrix:
+
 ```
 (f  -𝟙 Y)
 (0     g)

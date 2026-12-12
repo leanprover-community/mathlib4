@@ -9,6 +9,9 @@ public import Mathlib.Tactic.TautoSet
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete subsets of topological spaces
 
@@ -403,10 +406,12 @@ theorem compl_finite_mem_codiscreteWithin {X : Type*} [TopologicalSpace X] [T1Sp
     have : (insert τ t)ᶜ = {τ}ᶜ ∩ tᶜ := by aesop
     simp_all
 
-/-- In any topological space, the open sets with discrete complement form a filter,
+/--
+In any topological space, the open sets with discrete complement form a filter,
 defined as the supremum of all punctured neighborhoods.
 
-See `Filter.mem_codiscrete'` for the equivalence. -/
+See `Filter.mem_codiscrete'` for the equivalence.
+-/
 def Filter.codiscrete (X : Type*) [TopologicalSpace X] : Filter X := codiscreteWithin Set.univ
 
 lemma mem_codiscrete {S : Set X} :

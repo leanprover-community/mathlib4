@@ -52,7 +52,7 @@ convergence theorems.
 
 ### References
 
-We mostly follow the proof from [Kallenberg, *Foundations of modern probability*][kallenberg2021]
+We mostly follow the proof from [Kallenberg, _Foundations of modern probability_][kallenberg2021]
 -/
 
 @[expose] public section

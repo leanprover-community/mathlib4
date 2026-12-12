@@ -50,7 +50,7 @@ and for `ContinuousMap.homotopic` and `ContinuousMap.homotopic_rel`, we also def
 
 ## References
 
-- [HOL-Analysis formalisation](https://isabelle.in.tum.de/library/HOL/HOL-Analysis/Homotopy.html)
+* [HOL-Analysis formalisation](https://isabelle.in.tum.de/library/HOL/HOL-Analysis/Homotopy.html)
 -/
 
 @[expose] public section
@@ -66,12 +66,14 @@ open unitInterval
 
 namespace ContinuousMap
 
-/-- `ContinuousMap.Homotopy f₀ f₁` is the type of homotopies from `f₀` to `f₁`.
+/--
+`ContinuousMap.Homotopy f₀ f₁` is the type of homotopies from `f₀` to `f₁`.
 
 When possible, instead of parametrizing results over `(f : ContinuousMap.Homotopy f₀ f₁)`,
 you should parametrize over `{F : Type*} [HomotopyLike F f₀ f₁] (f : F)`.
 
-When you extend this structure, make sure to extend `ContinuousMap.HomotopyLike`. -/
+When you extend this structure, make sure to extend `ContinuousMap.HomotopyLike`.
+-/
 @[wikidata Q746083]
 structure Homotopy (f₀ f₁ : C(X, Y)) extends C(I × X, Y) where
   /-- value of the homotopy at 0 -/
@@ -81,10 +83,12 @@ structure Homotopy (f₀ f₁ : C(X, Y)) extends C(I × X, Y) where
 
 section
 
-/-- `ContinuousMap.HomotopyLike F f₀ f₁` states that `F` is a type of homotopies between `f₀` and
+/--
+`ContinuousMap.HomotopyLike F f₀ f₁` states that `F` is a type of homotopies between `f₀` and
 `f₁`.
 
-You should extend this class when you extend `ContinuousMap.Homotopy`. -/
+You should extend this class when you extend `ContinuousMap.Homotopy`.
+-/
 class HomotopyLike {X Y : outParam Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (F : Type*) (f₀ f₁ : outParam <| C(X, Y)) [FunLike F (I × X) Y] : Prop
     extends ContinuousMapClass F (I × X) Y where

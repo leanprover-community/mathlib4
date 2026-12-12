@@ -15,12 +15,12 @@ This file proves the Bourbaki-Witt Theorem.
 
 ## Main definitions
 
-- class `ChainCompletePartialOrder` : A nonempty partial order is a chain complete partial order
+* class `ChainCompletePartialOrder` : A nonempty partial order is a chain complete partial order
   such that every nonempty chain has a supremum
 
 ## Main statements
 
-- `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
+* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
   partial order and $f : X → X$ is inflationary (i.e. ∀ x, x ≤ f x), then $f$ has a fixed point
 
 ## References

@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Group.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous monoid action
 

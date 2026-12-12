@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Empty
 public import Mathlib.Data.Multiset.Filter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtering a finite set
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Sheaves.PresheafOfFunctions
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaf conditions for presheaves of (continuous) functions.
 
@@ -44,7 +47,8 @@ open TopCat
 
 namespace TopCat.Presheaf
 
-/-- We show that the presheaf of functions to a type `T`
+/--
+We show that the presheaf of functions to a type `T`
 (no continuity assumptions, just plain functions)
 form a sheaf.
 

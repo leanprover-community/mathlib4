@@ -35,7 +35,8 @@ section OrderTopology
 variable [OrderTopology α]
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
 0. `s` is a neighborhood of `a` within `(a, +∞)`;
 1. `s` is a neighborhood of `a` within `(a, b]`;
@@ -218,7 +219,8 @@ theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a 
     exact ⟨u, au, Subset.trans Ioo_subset_Ioc_self as⟩
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
 0. `s` is a neighborhood of `a` within `[a, +∞)`;
 1. `s` is a neighborhood of `a` within `[a, b]`;

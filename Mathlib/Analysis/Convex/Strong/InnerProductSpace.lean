@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 
 import Mathlib.Analysis.InnerProductSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strongly convex functions on inner product spaces
 

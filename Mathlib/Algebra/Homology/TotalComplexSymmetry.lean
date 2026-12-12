@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.TotalComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The symmetry of the total complex of a bicomplex
 
 Let `K : HomologicalComplex₂ C c₁ c₂` be a bicomplex. If we assume both

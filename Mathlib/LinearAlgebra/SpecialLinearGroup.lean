@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The special linear group of a module
 
@@ -41,10 +44,12 @@ associated with a finite basis of `V`.
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
 variable (R V) in
-/-- The special linear group of a module.
+/--
+The special linear group of a module.
 
 This is only meaningful when the module is finite and free,
-for otherwise, it coincides with the group of linear equivalences. -/
+for otherwise, it coincides with the group of linear equivalences.
+-/
 abbrev SpecialLinearGroup := { u : V ≃ₗ[R] V // u.det = 1 }
 
 namespace SpecialLinearGroup

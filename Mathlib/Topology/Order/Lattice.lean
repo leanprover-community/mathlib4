@@ -52,7 +52,7 @@ instance OrderDual.continuousSup (L : Type*) [TopologicalSpace L] [Min L]
   continuous_sup := h.continuous_inf
 
 /-- Let `L` be a lattice equipped with a topology such that `L` has continuous infimum and supremum.
-Then `L` is said to be a *topological lattice*.
+Then `L` is said to be a _topological lattice_.
 -/
 class TopologicalLattice (L : Type*) [TopologicalSpace L] [Lattice L] : Prop
   extends ContinuousInf L, ContinuousSup L

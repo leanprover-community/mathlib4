@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Slash action on E2
 
@@ -24,7 +27,6 @@ the action of `S = [[0, -1], [1, 0]]`.
 
 * **`G2_T_transform`**: `G2` is invariant under `T = [[1, 1], [0, 1]]`:
   `G₂|[2] T = G₂`
-
 * **`G2_S_transform`**: The transformation under `S` involves a correction term:
   `G₂(z) = z⁻² G₂(-1/z) - 2πi/z`
 
@@ -37,7 +39,6 @@ the action of `S = [[0, -1], [1, 0]]`.
 
 * **`E2_slash_action`**: The normalized version:
   `E₂|[2] γ = E₂ - (1/(2ζ(2))) D₂(γ)`
-
 * **`E2_periodic`**: as a consequence of invariance under `T`, `E2` is `1`-periodic.
 
 ## Proof Strategy

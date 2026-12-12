@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivative of `f x * g x`
 

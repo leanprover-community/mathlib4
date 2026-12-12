@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Ring.Semireal.Defs
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of semireal rings
 
@@ -20,7 +23,7 @@ and to ring preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 public section

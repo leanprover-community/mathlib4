@@ -419,6 +419,7 @@ open Command
 Display the string diagram for a given term.
 
 Example usage:
+
 ```
 /- String diagram for the equality theorem. -/
 #string_diagram MonoidalCategory.whisker_exchange

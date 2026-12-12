@@ -10,6 +10,9 @@ public import Mathlib.Probability.Moments.Covariance
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.Probability.Independence.Integrable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Variance of random variables
 
@@ -63,25 +66,33 @@ to `evariance`. -/
 @[wikidata Q175199]
 def variance : ℝ := (evariance X μ).toReal
 
-/-- The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the measure `μ`.
+/--
+The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the measure `μ`.
 
-This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`. -/
+This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`.
+-/
 scoped notation "eVar[" X "; " μ "]" => ProbabilityTheory.evariance X μ
 
-/-- The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the volume
+/--
+The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the volume
 measure.
 
-This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`. -/
+This is defined as the Lebesgue integral of `(X - 𝔼[X])^2`.
+-/
 scoped notation "eVar[" X "]" => eVar[X; MeasureTheory.MeasureSpace.volume]
 
-/-- The `ℝ`-valued variance of the real-valued random variable `X` according to the measure `μ`.
+/--
+The `ℝ`-valued variance of the real-valued random variable `X` according to the measure `μ`.
 
-It is set to `0` if `X` has infinite variance. -/
+It is set to `0` if `X` has infinite variance.
+-/
 scoped notation "Var[" X "; " μ "]" => ProbabilityTheory.variance X μ
 
-/-- The `ℝ`-valued variance of the real-valued random variable `X` according to the volume measure.
+/--
+The `ℝ`-valued variance of the real-valued random variable `X` according to the volume measure.
 
-It is set to `0` if `X` has infinite variance. -/
+It is set to `0` if `X` has infinite variance.
+-/
 scoped notation "Var[" X "]" => Var[X; MeasureTheory.MeasureSpace.volume]
 
 theorem evariance_congr (h : X =ᵐ[μ] Y) : eVar[X; μ] = eVar[Y; μ] := by
@@ -202,6 +213,21 @@ lemma covariance_self {X : Ω → ℝ} (hX : AEMeasurable X μ) :
 @[simp]
 theorem variance_nonneg (X : Ω → ℝ) (μ : Measure Ω) : 0 ≤ variance X μ :=
   ENNReal.toReal_nonneg
+
+open Lean.Meta Qq Mathlib.Meta.Positivity in
+/-- The `positivity` extension which proves that `Var[X; μ]` is nonnegative.
+
+This extension only proves nonnegativity: strict positivity requires assumptions
+that `positivity` cannot check. -/
+@[positivity variance _ _]
+meta def _root_.Mathlib.Meta.Positivity.evalVariance : PositivityExt where
+  eval {u α} _zα pα? e :=
+  match pα? with | none => return .none | some _ => do
+  match u, α, e with
+  | 0, ~q(ℝ), ~q(@variance $Ω $mΩ $X $μ) =>
+    assertInstancesCommute
+    return .nonnegative q(variance_nonneg $X $μ)
+  | _, _, _ => throwError "not ProbabilityTheory.variance"
 
 theorem variance_const_mul (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω) :
     variance (fun ω => c * X ω) μ = c ^ 2 * variance X μ := by

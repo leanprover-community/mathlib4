@@ -31,13 +31,15 @@ universe u v w
 
 variable {F : Type*} {α : Type u} {β : Type v} {γ : Type w}
 
-/-- `α →ᵇ β` is the type of bounded continuous functions `α → β` from a topological space to a
+/--
+`α →ᵇ β` is the type of bounded continuous functions `α → β` from a topological space to a
 metric space.
 
 When possible, instead of parametrizing results over `(f : α →ᵇ β)`,
 you should parametrize over `(F : Type*) [BoundedContinuousMapClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `BoundedContinuousMapClass`. -/
+When you extend this structure, make sure to extend `BoundedContinuousMapClass`.
+-/
 structure BoundedContinuousFunction (α : Type u) (β : Type v) [TopologicalSpace α]
     [PseudoMetricSpace β] : Type max u v extends ContinuousMap α β where
   map_bounded' : ∃ C, ∀ x y, dist (toFun x) (toFun y) ≤ C
@@ -46,9 +48,11 @@ structure BoundedContinuousFunction (α : Type u) (β : Type v) [TopologicalSpac
 
 section
 
-/-- `BoundedContinuousMapClass F α β` states that `F` is a type of bounded continuous maps.
+/--
+`BoundedContinuousMapClass F α β` states that `F` is a type of bounded continuous maps.
 
-You should also extend this typeclass when you extend `BoundedContinuousFunction`. -/
+You should also extend this typeclass when you extend `BoundedContinuousFunction`.
+-/
 class BoundedContinuousMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
     [PseudoMetricSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   map_bounded (f : F) : ∃ C, ∀ x y, dist (f x) (f y) ≤ C
@@ -689,7 +693,7 @@ instance instSemiring {R : Type*} [TopologicalSpace α] [PseudoMetricSpace R]
 section IsBoundedSMul
 
 /-!
-### `IsBoundedSMul` (in particular, topological module) structure
+## `IsBoundedSMul` (in particular, topological module) structure
 
 In this section, if `β` is a metric space and a `𝕜`-module whose addition and scalar multiplication
 are compatible with the metric structure, then we show that the space of bounded continuous

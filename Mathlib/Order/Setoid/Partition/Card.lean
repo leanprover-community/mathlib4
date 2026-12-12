@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Setoid.Partition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Cardinality of parts of partitions
 
 * `Setoid.IsPartition.ncard_eq_finsum` on an ambient finite type,

@@ -40,8 +40,8 @@ tactic.
 
 ## TODO
 
-- Surface non-progress-related errors from `repeat`.
-- Allow `add_group`s `ifUnchanged` behavior to be configurable.
+* Surface non-progress-related errors from `repeat`.
+* Allow `add_group`s `ifUnchanged` behavior to be configurable.
 
 ## Tags
 

@@ -45,7 +45,7 @@ def Condition (a : ℕ → ℕ) (N : ℕ) : Prop :=
 /-- The property of a sequence being eventually periodic. -/
 def EventuallyPeriodic (b : ℕ → ℕ) : Prop := ∃ p M, 0 < p ∧ ∀ m, M ≤ m → b (m + p) = b m
 
-/-! ### Definitions and lemmas about the sequence that do not actually need the condition of
+/-! ## Definitions and lemmas about the sequence that do not actually need the condition of
 the problem -/
 
 /-- A number greater than any of the initial terms `a 0` through `a N` (otherwise arbitrary). -/
@@ -94,7 +94,7 @@ lemma map_add_one_range (p : ℕ → Prop) [DecidablePred p] (n : ℕ) (h0 : ¬ 
 
 namespace Condition
 
-/-! ### The basic structure of the sequence, eventually alternating small and large numbers -/
+/-! ## The basic structure of the sequence, eventually alternating small and large numbers -/
 
 variable {a : ℕ → ℕ} {N : ℕ} (hc : Condition a N)
 include hc
@@ -307,7 +307,7 @@ lemma infinite_setOfPred_apply_eq_anti {j k : ℕ} (hj : 0 < j) (hk : {i | a i =
 @[deprecated (since := "2026-07-09")]
 alias infinite_setOf_apply_eq_anti := infinite_setOfPred_apply_eq_anti
 
-/-! ### The definitions of small, medium and big numbers and the eventual alternation -/
+/-! ## The definitions of small, medium and big numbers and the eventual alternation -/
 
 variable (a)
 
@@ -649,7 +649,7 @@ lemma small_apply_sub_one_of_apply_eq_of_apply_big_of_N'_le {i j : ℕ} (hj : a 
   have hj' : j ∈ {t | a t = a i} := by simpa using hj
   (hc.setOfPred_apply_eq_of_apply_big_of_N'_le h hN' ▸ hj').2.1
 
-/-! ### The main lemmas leading to the required result -/
+/-! ## The main lemmas leading to the required result -/
 
 /-- Lemma 1 from the informal solution. -/
 lemma apply_add_one_eq_card_small_le_card_eq {i : ℕ} (hi : N' a N < i) (hib : Big a (a i)) :

@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 public import Mathlib.Probability.Process.Adapted
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stopping times, stopped processes and stopped values
 
@@ -831,10 +834,12 @@ lemma stoppedValue_div [Div β] :
 
 variable [LinearOrder ι]
 
-/-- Given a map `u : ι → Ω → E`, the stopped process with respect to `τ` is `u i ω` if
+/--
+Given a map `u : ι → Ω → E`, the stopped process with respect to `τ` is `u i ω` if
 `i ≤ τ ω`, and `u (τ ω) ω` otherwise.
 
-Intuitively, the stopped process stops evolving once the stopping time has occurred. -/
+Intuitively, the stopped process stops evolving once the stopping time has occurred.
+-/
 noncomputable
 def stoppedProcess (u : ι → Ω → β) (τ : Ω → WithTop ι) : ι → Ω → β :=
   fun i ω => u (min (i : WithTop ι) (τ ω)).untopA ω

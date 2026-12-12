@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.CochainComplexOpposite
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # K-projective cochain complexes
 
@@ -20,7 +23,7 @@ and show that bounded above complexes of projective objects are K-projective.
 
 ## References
 
-* [N. Spaltenstein, *Resolutions of unbounded complexes*][spaltenstein1988]
+* {cite "spaltenstein1988"}[N. Spaltenstein, _Resolutions of unbounded complexes_]
 -/
 
 @[expose] public section

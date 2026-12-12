@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The dominated convergence theorem
 
@@ -17,17 +20,17 @@ for the Bochner integral.
 
 ## Main results
 
-- `MeasureTheory.tendsto_integral_of_dominated_convergence`:
+* `MeasureTheory.tendsto_integral_of_dominated_convergence`:
   the Lebesgue dominated convergence theorem for the Bochner integral
-- `MeasureTheory.hasSum_integral_of_dominated_convergence`:
+* `MeasureTheory.hasSum_integral_of_dominated_convergence`:
   the Lebesgue dominated convergence theorem for series
-- `MeasureTheory.integral_tsum`, `MeasureTheory.integral_tsum_of_summable_integral_norm`:
+* `MeasureTheory.integral_tsum`, `MeasureTheory.integral_tsum_of_summable_integral_norm`:
   the integral and `tsum`s commute, if the norms of the functions form a summable series
-- `intervalIntegral.hasSum_integral_of_dominated_convergence`: the Lebesgue dominated convergence
+* `intervalIntegral.hasSum_integral_of_dominated_convergence`: the Lebesgue dominated convergence
   theorem for parametric interval integrals
-- `intervalIntegral.continuous_of_dominated_interval`: continuity of the interval integral
+* `intervalIntegral.continuous_of_dominated_interval`: continuity of the interval integral
   w.r.t. a parameter
-- `intervalIntegral.continuous_primitive` and friends: primitives of interval integrable
+* `intervalIntegral.continuous_primitive` and friends: primitives of interval integrable
   measurable functions are continuous
 -/
 

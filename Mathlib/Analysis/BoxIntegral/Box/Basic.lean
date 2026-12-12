@@ -13,6 +13,9 @@ import Mathlib.Order.Interval.Set.Monotone
 import Mathlib.Topology.MetricSpace.Pseudo.Real
 import Mathlib.Topology.Order.MonotoneConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rectangular boxes in `ℝⁿ`
 

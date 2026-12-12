@@ -9,11 +9,14 @@ public import Mathlib.Combinatorics.Matroid.Minor.Delete
 
 import Mathlib.Tactic.TautoSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid Contraction
 
 Instead of deleting the elements of `X : Set α` from `M : Matroid α`, we can contract them.
-The *contraction* of `X` from `M`, denoted `M ／ X`, is the matroid on ground set `M.E \ X`
+The _contraction_ of `X` from `M`, denoted `M ／ X`, is the matroid on ground set `M.E \ X`
 in which a set `I` is independent if and only if `I ∪ J` is independent in `M`,
 where `J` is an arbitrarily chosen basis for `X`. Contraction corresponds to contracting
 edges in graphic matroids (hence the name) and corresponds to projecting to a quotient

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions of new partial homeomorphisms from old
 

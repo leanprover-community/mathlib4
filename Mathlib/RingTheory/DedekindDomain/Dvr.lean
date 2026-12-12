@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dedekind domains
 
@@ -16,9 +19,9 @@ namely a Noetherian integral domain where the localization at every nonzero prim
 
 ## Main results
 
-- `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` shows that
+* `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` shows that
   `IsDedekindDomain` implies the localization at each nonzero prime ideal is a DVR.
-- `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` proves the equivalence of
+* `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` proves the equivalence of
   the two notions of Dedekind domain
 
 ## Implementation notes
@@ -31,9 +34,9 @@ to add a `(h : ¬ IsField A)` assumption whenever this is explicitly needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -46,7 +49,8 @@ open scoped nonZeroDivisors Polynomial
 
 public section
 
-/-- Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
+/--
+Localizing a domain of Krull dimension `≤ 1` gives another ring of Krull dimension `≤ 1`.
 
 Note that the same proof can/should be generalized to preserving any Krull dimension,
 once we have a suitable definition.

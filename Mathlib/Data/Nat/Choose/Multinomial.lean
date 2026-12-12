@@ -12,23 +12,26 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Data.Nat.Factorial.BigOperators
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multinomial
 
 This file defines the multinomial coefficients and several small lemmas for manipulating them.
 
-- `Nat.multinomial`: the multinomial coefficient,
+* `Nat.multinomial`: the multinomial coefficient,
   Given a function `f : α → ℕ` and `s : Finset α`, this is the number of strings
   consisting of symbols from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
   It is defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
 
-- `Multiset.countPerms`: multinomial coefficient associated with the `Multiset.count` function
+* `Multiset.countPerms`: multinomial coefficient associated with the `Multiset.count` function
   of a multiset. This is the number of lists that induce the given multiset.
 
-- `Finset.sum_pow`: The expansion of `(s.sum x) ^ n` using multinomial coefficients
+* `Finset.sum_pow`: The expansion of `(s.sum x) ^ n` using multinomial coefficients
 
-- `Multiset.multinomial`.
+* `Multiset.multinomial`.
   Given a multiset `m` of natural numbers, `m.multinomial` is the
   multinomial coefficient defined by `(m.sum) ! / ∏ i ∈ m, m i !`.
 
@@ -38,9 +41,9 @@ is defined as `m.toFinsupp.multinomial`.
 As an example, one has `Multiset.multinomial {1, 2, 2} = 30`,
 while `Multiset.countPerms {1, 2, 2} = 3`.
 
-- `Multiset.multinomial_cons` proves that
+* `Multiset.multinomial_cons` proves that
   `(x ::ₘ m).multinomial = Nat.choose (x + m.sum) x * m.multinomial`
-- `Multiset.multinomial_add` proves that
+* `Multiset.multinomial_add` proves that
   `(m + m').multinomial = Nat.choose (m + m').sum m.sum * m.multinomial * m'.multinomial`
 
 ## Implementation note for `Multiset.multinomial`.
@@ -61,7 +64,8 @@ namespace Nat
 
 variable {α : Type*} (s : Finset α) (f : α → ℕ) {a b : α} (n : ℕ)
 
-/-- The multinomial coefficient. Gives the number of strings consisting of symbols
+/--
+The multinomial coefficient. Gives the number of strings consisting of symbols
 from `s`, where `c ∈ s` appears with multiplicity `f c`.
 
 Defined as `(∑ i ∈ s, f i)! / ∏ i ∈ s, (f i)!`.
@@ -419,9 +423,11 @@ lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List �
     rw [Finsupp.sum_add_index (by simp) (by simp)]
     simp [Finsupp.sum_embDomain, l.toFinsupp_sum]
 
-/-- The multinomial coefficients given by a list of natural numbers.
+/--
+The multinomial coefficients given by a list of natural numbers.
 
-See also `Multiset.multinomial` -/
+See also `Multiset.multinomial`
+-/
 abbrev multinomial (l : List ℕ) : ℕ := l.toFinsupp.multinomial
 
 theorem multinomial_cons (x : ℕ) (l : List ℕ) :

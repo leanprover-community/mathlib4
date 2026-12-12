@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.GaloisConnection.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonnegative rationals
 
@@ -358,9 +361,11 @@ theorem ext_num_den (hn : p.num = q.num) (hd : p.den = q.den) : p = q := by
 theorem ext_num_den_iff : p = q ↔ p.num = q.num ∧ p.den = q.den :=
   ⟨by rintro rfl; exact ⟨rfl, rfl⟩, fun h ↦ ext_num_den h.1 h.2⟩
 
-/-- Form the quotient `n / d` where `n d : ℕ`.
+/--
+Form the quotient `n / d` where `n d : ℕ`.
 
-See also `Rat.divInt` and `mkRat`. -/
+See also `Rat.divInt` and `mkRat`.
+-/
 def divNat (n d : ℕ) : ℚ≥0 :=
   ⟨.divInt n d, Rat.divInt_nonneg (Int.natCast_nonneg n) (Int.natCast_nonneg d)⟩
 

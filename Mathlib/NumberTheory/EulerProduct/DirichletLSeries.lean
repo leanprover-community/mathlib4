@@ -160,7 +160,7 @@ theorem riemannZeta_eulerProduct_exp_log {s : ℂ} (hs : 1 < s.re) :
   LSeries_one_eq_riemannZeta hs ▸ ArithmeticFunction.LSeries_zeta_eulerProduct_exp_log hs
 
 /-!
-### Changing the level of a Dirichlet `L`-series
+## Changing the level of a Dirichlet `L`-series
 -/
 
 /-- If `χ` is a Dirichlet character and its level `M` divides `N`, then we obtain the L-series

@@ -334,31 +334,37 @@ Some common uses:
 * If you define a new homomorphism-like structure (like `MulHom`) you can just run
   `initialize_simps_projections` after defining the `DFunLike` instance (or instance that implies
   a `DFunLike` instance).
+
   ```
     @[macro_inline]
     instance {mM : Mul M} {mN : Mul N} : FunLike (MulHom M N) M N := ...
     initialize_simps_projections MulHom (toFun → apply)
   ```
+
   This will generate `foo_apply` lemmas for each declaration `foo`.
 * If you prefer `coe_foo` lemmas that state equalities between functions, use
   `initialize_simps_projections MulHom (toFun → coe, as_prefix coe)`
   In this case you have to use `@[simps -fullyApplied]` whenever you call `@[simps]`.
 * You can also initialize to use both, in which case you have to choose which one to use by default,
   by using either of the following
+
   ```
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -coe)
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -apply)
   ```
+
   In the first case, you can get both lemmas using `@[simps, simps -fullyApplied coe]` and in
   the second case you can get both lemmas using `@[simps -fullyApplied, simps apply]`.
 * If you declare a new homomorphism-like structure (like `RelEmbedding`),
   then `initialize_simps_projections` will automatically find any `DFunLike` coercions
   that will be used as the default projection for the `toFun` field.
+
   ```
     initialize_simps_projections relEmbedding (toFun → apply)
   ```
 * If you have an isomorphism-like structure (like `Equiv`) you often want to define a custom
   projection for the inverse:
+
   ```
     def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
     initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
@@ -411,11 +417,11 @@ instance : ToMessageData ProjectionData where toMessageData
 The `Simps.structureExt` environment extension specifies the preferred projections of the given
 structure, used by the `@[simps]` attribute.
 
-- You can generate this with the command `initialize_simps_projections`.
-- If not generated, the `@[simps]` attribute will generate this automatically.
-- To change the default value, see Note [custom simps projection].
-- The first argument is the list of names of the universe variables used in the structure
-- The second argument is an array that consists of the projection data for each projection.
+* You can generate this with the command `initialize_simps_projections`.
+* If not generated, the `@[simps]` attribute will generate this automatically.
+* To change the default value, see Note [custom simps projection].
+* The first argument is the list of names of the universe variables used in the structure
+* The second argument is an array that consists of the projection data for each projection.
 -/
 initialize structureExt : NameMapExtension (List Name × Array ProjectionData) ←
   registerNameMapExtension (List Name × Array ProjectionData)
@@ -777,7 +783,7 @@ are three cases
 
 * If the declaration `{StructureName}.Simps.{projectionName}` has been declared, then the value
   of this declaration is used (after checking that it is definitionally equal to the actual
-  projection). If you rename the projection name, the declaration should have the *new* projection
+  projection). If you rename the projection name, the declaration should have the _new_ projection
   name.
 * You can also declare a custom projection that is a composite of multiple projections.
 * Otherwise, for every class with the `notation_class` attribute, and the structure has an
@@ -792,6 +798,7 @@ are three cases
   `oldStructureCmd` (does this exist?)).
 * Otherwise, the projection of the structure is chosen.
   For example: ``getRawProjections env `Prod`` gives the default projections.
+
   ```
   ([u, v], [(`fst, `(Prod.fst.{u v}), [0], true, false),
      (`snd, `(@Prod.snd.{u v}), [1], true, false)])

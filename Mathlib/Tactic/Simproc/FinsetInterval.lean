@@ -12,6 +12,9 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.SuccPred.Int
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simproc for intervals of natural numbers
 -/
@@ -70,11 +73,13 @@ private lemma Iio_zero : Iio 0 = ∅ := by simp
 
 end Int
 
-/-- Given natural numbers `m` and `n` and corresponding natural literals `em` and `en`,
+/--
+Given natural numbers `m` and `n` and corresponding natural literals `em` and `en`,
 returns `(s, ⊢ Finset.Icc m n = s)`.
 
 This cannot be easily merged with `evalFinsetIccInt` since they require different
-handling of numerals for `ℕ` and `ℤ`. -/
+handling of numerals for `ℕ` and `ℤ`.
+-/
 def evalFinsetIccNat (m n : ℕ) (em en : Q(ℕ)) :
     MetaM ((s : Q(Finset ℕ)) × Q(.Icc $em $en = $s)) := do
   -- If `m = n`, then `Icc m n = {m}`. We handle this case separately because `insert m ∅` is
@@ -94,11 +99,13 @@ def evalFinsetIccNat (m n : ℕ) (em en : Q(ℕ)) :
     let hnm : Q(Nat.blt $en $em = true) := (q(Eq.refl true) :)
     return ⟨q(∅), q(Nat.Icc_eq_empty_of_lt $hnm)⟩
 
-/-- Given integers `m` and `n` and corresponding integer literals `em` and `en`,
+/--
+Given integers `m` and `n` and corresponding integer literals `em` and `en`,
 returns `(s, ⊢ Finset.Icc m n = s)`.
 
 This cannot be easily merged with `evalFinsetIccNat` since they require different
-handling of numerals for `ℕ` and `ℤ`. -/
+handling of numerals for `ℕ` and `ℤ`.
+-/
 partial def evalFinsetIccInt (m n : ℤ) (em en : Q(ℤ)) :
     MetaM ((s : Q(Finset ℤ)) × Q(.Icc $em $en = $s)) := do
   -- If `m = n`, then `Icc m n = {m}`. We handle this case separately because `insert m ∅` is
@@ -263,7 +270,7 @@ simproc_decl Iio_ofNat (Iio _) := .ofQ fun u α e ↦ do
 attribute [nolint unusedHavesSuffices]
   Iio_ofNat Ico_ofNat_ofNat Ioc_ofNat_ofNat Ioo_ofNat_ofNat
 
-/-! ### `ℕ` -/
+/-! ## `ℕ` -/
 
 example : Icc 1 0 = ∅ := by simp only [Icc_ofNat_ofNat]
 example : Icc 1 1 = {1} := by simp only [Icc_ofNat_ofNat]
@@ -289,7 +296,7 @@ example : Iio 0 = ∅ := by simp only [Iio_ofNat]
 example : Iio 1 = {0} := by simp only [Iio_ofNat]
 example : Iio 2 = {0, 1} := by simp only [Iio_ofNat]
 
-/-! ### `ℤ` -/
+/-! ## `ℤ` -/
 
 example : Icc (1 : ℤ) 0 = ∅ := by simp only [Icc_ofNat_ofNat]
 example : Icc (1 : ℤ) 1 = {1} := by simp only [Icc_ofNat_ofNat]
