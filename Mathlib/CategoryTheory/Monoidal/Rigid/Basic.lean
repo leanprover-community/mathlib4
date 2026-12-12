@@ -825,6 +825,12 @@ lemma rightDualIso_hom_trans {X Y₁ Y₂ Y₃ : C}
     (rightDualIso p₁ p₂).hom ≫ (rightDualIso p₂ p₃).hom = (rightDualIso p₁ p₃).hom := by
   simp [rightDualIso, ← comp_rightAdjointMate]
 
+@[reassoc]
+lemma rightDualIso_inv_trans {X Y₁ Y₂ Y₃ : C}
+    (p₁ : ExactPairing X Y₁) (p₂ : ExactPairing X Y₂) (p₃ : ExactPairing X Y₃) :
+    (rightDualIso p₂ p₃).inv ≫ (rightDualIso p₁ p₂).inv = (rightDualIso p₁ p₃).inv := by
+  simpa only [rightDualIso_inv] using rightDualIso_hom_trans p₃ p₂ p₁
+
 lemma rightDualIso_tensor {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C}
     (p₁ : ExactPairing X₁ Y₁) (p₂ : ExactPairing X₂ Y₂)
     (q₁ : ExactPairing X₁ Z₁) (q₂ : ExactPairing X₂ Z₂) :
@@ -833,6 +839,13 @@ lemma rightDualIso_tensor {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C}
   simpa [rightDualIso] using
     ExactPairing.rightMate_tensor q₁ q₂ p₁ p₂ (𝟙 X₁) (𝟙 X₂)
 
+lemma rightDualIso_inv_tensor {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C}
+    (p₁ : ExactPairing X₁ Y₁) (p₂ : ExactPairing X₂ Y₂)
+    (q₁ : ExactPairing X₁ Z₁) (q₂ : ExactPairing X₂ Z₂) :
+    (rightDualIso (p₁.tensorOf p₂) (q₁.tensorOf q₂)).inv =
+      (rightDualIso p₂ q₂).inv ⊗ₘ (rightDualIso p₁ q₁).inv := by
+  simpa only [rightDualIso_inv] using rightDualIso_tensor q₁ q₂ p₁ p₂
+
 @[reassoc]
 lemma rightDualIso_hom_naturality {X Y A₁ A₂ B₁ B₂ : C}
     (pX₁ : ExactPairing X A₁) (pX₂ : ExactPairing X A₂)
@@ -840,6 +853,14 @@ lemma rightDualIso_hom_naturality {X Y A₁ A₂ B₁ B₂ : C}
     pX₁.rightMate pY₁ f ≫ (rightDualIso pX₁ pX₂).hom =
       (rightDualIso pY₁ pY₂).hom ≫ pX₂.rightMate pY₂ f := by
   simp [rightDualIso, ← @comp_rightAdjointMate]
+
+@[reassoc]
+lemma rightDualIso_inv_naturality {X Y A₁ A₂ B₁ B₂ : C}
+    (pX₁ : ExactPairing X A₁) (pX₂ : ExactPairing X A₂)
+    (pY₁ : ExactPairing Y B₁) (pY₂ : ExactPairing Y B₂) (f : X ⟶ Y) :
+    pX₂.rightMate pY₂ f ≫ (rightDualIso pX₁ pX₂).inv =
+      (rightDualIso pY₁ pY₂).inv ≫ pX₁.rightMate pY₁ f := by
+  simpa only [rightDualIso_inv] using rightDualIso_hom_naturality pX₂ pX₁ pY₂ pY₁ f
 
 /-- The right dual of a tensor product is isomorphic to the reversed tensor product of
 the right duals. -/
@@ -856,6 +877,15 @@ lemma rightDualTensorIso_hom_naturality {X Y X' Y' : C} [HasRightDual X] [HasRig
       (rightDualTensorIso X' Y').hom ≫ (gᘁ ⊗ₘ fᘁ) := by
   rw [← ExactPairing.rightMate_tensor]
   apply rightDualIso_hom_naturality
+
+@[reassoc]
+lemma rightDualTensorIso_inv_naturality {X Y X' Y' : C} [HasRightDual X] [HasRightDual Y]
+    [HasRightDual X'] [HasRightDual Y'] [HasRightDual (X ⊗ Y)] [HasRightDual (X' ⊗ Y')]
+    (f : X ⟶ X') (g : Y ⟶ Y') :
+    (gᘁ ⊗ₘ fᘁ) ≫ (rightDualTensorIso X Y).inv =
+      (rightDualTensorIso X' Y').inv ≫ (f ⊗ₘ g)ᘁ := by
+  rw [← ExactPairing.rightMate_tensor]
+  apply rightDualIso_inv_naturality
 
 /-- The left dual of a tensor product is isomorphic to the reversed tensor product of
 the left duals. -/
