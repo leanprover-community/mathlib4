@@ -7,28 +7,16 @@ module
 
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+import Mathlib.CategoryTheory.Sites.LocallySurjective
+import Mathlib.CategoryTheory.Sites.PreservesSheafification
+import Mathlib.Topology.Sheaves.LocallySurjective
 import Mathlib.Topology.Sheaves.Skyscraper
 
 /-!
-# Sheafification of `Type`-valued presheaves
+# Sheafification of presheaves on topological spaces
 
-We construct the sheafification of a `Type`-valued presheaf,
-as the subsheaf of dependent functions into the stalks
-consisting of functions which are locally germs.
-
-We show that the stalks of the sheafification are isomorphic to the original stalks,
-via `stalkToFiber` which evaluates a germ of a dependent function at a point.
-
-We construct a morphism `toSheafify` from a presheaf to (the underlying presheaf of)
-its sheafification, given by sending a section to its collection of germs.
-
-## TODO
-
-Show that the map induced on stalks by `toSheafify` is the inverse of `stalkToFiber`.
-
-Show sheafification is a functor from presheaves to sheaves,
-and that it is the left adjoint of the forgetful functor,
-following <https://stacks.math.columbia.edu/tag/007X>.
+This file introduces short-hands for sheafification of sheaves on topological spaces, and proves
+properties specific to this case.
 -/
 
 @[expose] public section
@@ -41,15 +29,37 @@ noncomputable section
 
 open TopCat Opposite TopologicalSpace CategoryTheory
 
-variable {X : TopCat.{v}} (F : Presheaf (Type v) X)
+variable {X : TopCat.{v}}
 
 namespace TopCat.Presheaf
+
+section
+
+variable {C : Type u} [Category.{v} C] [HasWeakSheafify (Opens.grothendieckTopology X) C]
+
+/-- The sheafification of a presheaf on a topological space as a presheaf. -/
+def sheafify (F : Presheaf C X) : Presheaf C X :=
+  (CategoryTheory.sheafify (Opens.grothendieckTopology X) F)
+
+lemma sheafifyIsSheaf (F : Presheaf C X) : IsSheaf (sheafify F) :=
+  CategoryTheory.Presheaf.sheafify_isSheaf _ F
+
+/-- The comparison morphism from a presheaf to its sheafification. -/
+def toSheafify (F : Presheaf C X) : F ⟶ F.sheafify :=
+  (CategoryTheory.toSheafify (Opens.grothendieckTopology X) F)
+
+end
+
+section ToDeprecate
+
+variable (F : Presheaf (Type v) X)
 
 namespace Sheafify
 
 /--
 The prelocal predicate on functions into the stalks, asserting that the function is equal to a germ.
 -/
+@[deprecated "Intermediate to deprecated definition of `sheafify`." (since := "2026-12-03")]
 def isGerm : PrelocalPredicate fun x => F.stalk x where
   pred {U} f := ∃ g : F.obj (op U), ∀ x : U, f x = F.germ U x.val x.property g
   res := fun i _ ⟨g, p⟩ =>
@@ -58,6 +68,7 @@ def isGerm : PrelocalPredicate fun x => F.stalk x where
 /-- The local predicate on functions into the stalks,
 asserting that the function is locally equal to a germ.
 -/
+@[deprecated "Intermediate to deprecated definition of `sheafify`." (since := "2026-12-03")]
 def isLocallyGerm : LocalPredicate fun x => F.stalk x :=
   (isGerm F).sheafify
 
@@ -66,14 +77,18 @@ end Sheafify
 /-- The sheafification of a `Type`-valued presheaf, defined as the functions into the stalks which
 are locally equal to germs.
 -/
-def sheafify : Sheaf (Type v) X :=
+@[deprecated "Use `sheafify` instead, which is derived from the general site-theoretic definition."
+(since := "2026-12-03")]
+def sheafify' : Sheaf (Type v) X :=
   subsheafToTypes (Sheafify.isLocallyGerm F)
 
 /-- The morphism from a presheaf to its sheafification,
 sending each section to its germs.
 (This forms the unit of the adjunction.)
 -/
-def toSheafify : F ⟶ F.sheafify.obj where
+@[deprecated "Use `toSheafify` instead, which is derived from the general site-theoretic
+definition." (since := "2026-12-03")]
+def toSheafify' : F ⟶ F.sheafify'.obj where
   app U := ↾fun f ↦ ⟨fun x => F.germ _ x x.property f, PrelocalPredicate.sheafifyOf
     ⟨f, fun x => rfl⟩⟩
   naturality U U' f := by
@@ -85,9 +100,12 @@ def toSheafify : F ⟶ F.sheafify.obj where
 /-- The natural morphism from the stalk of the sheafification to the original stalk.
 In `sheafifyStalkIso` we show this is an isomorphism.
 -/
-def stalkToFiber (x : X) : F.sheafify.presheaf.stalk x ⟶ F.stalk x :=
+@[deprecated "Use `(stalkFunctor C p₀).map (toSheafify 𝓕)` instead." (since := "2026-12-03")]
+def stalkToFiber (x : X) : F.sheafify'.presheaf.stalk x ⟶ F.stalk x :=
   TopCat.stalkToFiber (Sheafify.isLocallyGerm F) x
 
+@[deprecated "This theorem is deprecated in favour of `stalkFunctor_map_unit_toSheafify_isIso`."
+(since := "2026-12-03")]
 theorem stalkToFiber_surjective (x : X) : Function.Surjective (F.stalkToFiber x) := by
   apply TopCat.stalkToFiber_surjective
   intro t
@@ -97,6 +115,8 @@ theorem stalkToFiber_surjective (x : X) : Function.Surjective (F.stalkToFiber x)
   · exact fun y => F.germ _ _ y.property s
   · exact ⟨PrelocalPredicate.sheafifyOf ⟨s, fun _ => rfl⟩, rfl⟩
 
+@[deprecated "This theorem is deprecated in favour of `stalkFunctor_map_unit_toSheafify_isIso`."
+(since := "2026-12-03")]
 theorem stalkToFiber_injective (x : X) : Function.Injective (F.stalkToFiber x) := by
   apply TopCat.stalkToFiber_injective
   intro U V fU hU fV hV e
@@ -122,23 +142,26 @@ theorem stalkToFiber_injective (x : X) : Function.Injective (F.stalkToFiber x) :
 
 /-- The isomorphism between a stalk of the sheafification and the original stalk.
 -/
-def sheafifyStalkIso (x : X) : F.sheafify.presheaf.stalk x ≅ F.stalk x :=
+@[deprecated "This theorem is deprecated in favour of `stalkFunctor_map_unit_toSheafify_isIso`."
+(since := "2026-12-03")]
+def sheafifyStalkIso (x : X) : F.sheafify'.presheaf.stalk x ≅ F.stalk x :=
   (Equiv.ofBijective _ ⟨stalkToFiber_injective _ _, stalkToFiber_surjective _ _⟩).toIso
 
--- PROJECT functoriality, and that sheafification is the left adjoint of the forgetful functor.
-end TopCat.Presheaf
+end ToDeprecate
 
-namespace TopCat.Presheaf
+section StalkFunctorIso
 
 variable (p₀ : X) (C : Type u) [Category.{v} C] [Limits.HasColimits C]
   [Limits.HasTerminal C] (𝓕 : Presheaf C X) [HasWeakSheafify (Opens.grothendieckTopology X) C]
 
 /-- Given a presheaf `𝓕`, the induced map on stalks of `CategoryTheory.toSheafify`, `𝓕ₓ ⟶ 𝓕⁺ₓ`,
 is an isomorphism -/
-theorem stalkFunctor_map_unit_toSheafify_isIso : IsIso ((Presheaf.stalkFunctor C p₀).map
-    (CategoryTheory.toSheafify (Opens.grothendieckTopology X) 𝓕)) := by
+theorem stalkFunctor_map_unit_toSheafify_isIso :
+    IsIso ((stalkFunctor C p₀).map (toSheafify 𝓕)) := by
   classical
   exact Adjunction.isIso_map_unit_of_isLeftAdjoint_comp (sheafificationAdjunction _ C)
     (skyscraperSheafForgetAdjunction p₀)
+
+end StalkFunctorIso
 
 end TopCat.Presheaf
