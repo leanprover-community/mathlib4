@@ -115,7 +115,6 @@ lemma card_prefixed (s : Finset X) : #(prefixed s) = (#s)! * (card X - #s)! := b
 lemma dens_prefixed (s : Finset X) : (prefixed s).dens = ((card X).choose #s : ℚ≥0)⁻¹ := by
   simp [dens, card_prefixed, Nat.cast_choose _ s.card_le_univ]
 
--- TODO: This can be strengthened to an iff
 lemma disjoint_prefixed_prefixed (hst : ¬ s ⊆ t) (hts : ¬ t ⊆ s) :
     Disjoint (prefixed s) (prefixed t) := by
   simp only [Finset.disjoint_left, mem_prefixed]
@@ -123,5 +122,44 @@ lemma disjoint_prefixed_prefixed (hst : ¬ s ⊆ t) (hts : ¬ t ⊆ s) :
   obtain hst' | hts' := Nat.le_total #s #t
   · exact hst <| hs.subset_of_card_le_card ht hst'
   · exact hts <| ht.subset_of_card_le_card hs hts'
+
+lemma prefixed_nonempty (s : Finset X) : (prefixed s).Nonempty := by
+  rw [← Finset.card_pos, card_prefixed]
+  positivity
+
+omit [DecidableEq X] in
+/-- If `s ⊆ t`, then some numbering has both `s` and `t` as prefixes. -/
+lemma exists_isPrefix_isPrefix (h : s ⊆ t) : ∃ f : Numbering X, IsPrefix f s ∧ IsPrefix f t := by
+  classical
+  -- number the elements of `t` with `s` first, then extend to a numbering of `X`
+  obtain ⟨g, hg⟩ := prefixed_nonempty (s.subtype (· ∈ t))
+  rw [mem_prefixed] at hg
+  have hc : #(s.subtype (· ∈ t)) = #s := by
+    rw [card_subtype, filter_true_of_mem fun x hx ↦ h hx]
+  let f := (prefixedEquiv t).symm (g, equivFin _)
+  refine ⟨f, fun x ↦ ?_, mem_prefixed.1 f.property⟩
+  by_cases hx : x ∈ t
+  · have hgx := hg ⟨x, hx⟩
+    rw [hc] at hgx
+    simpa [f, prefixedEquiv, hx] using hgx
+  · have hxs : x ∉ s := fun h' ↦ hx (h h')
+    have hfx := (mem_prefixed.1 f.property x).not.1 hx
+    have hst := card_le_card h
+    simp only [hxs, false_iff]
+    lia
+
+lemma disjoint_prefixed_prefixed_iff :
+    Disjoint (prefixed s) (prefixed t) ↔ ¬ s ⊆ t ∧ ¬ t ⊆ s := by
+  constructor
+  · intro h
+    constructor
+    · intro hst
+      obtain ⟨f, hs, ht⟩ := exists_isPrefix_isPrefix hst
+      exact Finset.disjoint_left.1 h (mem_prefixed.2 hs) (mem_prefixed.2 ht)
+    · intro hts
+      obtain ⟨f, ht, hs⟩ := exists_isPrefix_isPrefix hts
+      exact Finset.disjoint_left.1 h (mem_prefixed.2 hs) (mem_prefixed.2 ht)
+  · rintro ⟨hst, hts⟩
+    exact disjoint_prefixed_prefixed hst hts
 
 end Numbering
