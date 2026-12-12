@@ -111,12 +111,27 @@ theorem submartingale [Preorder E] (hf : Martingale f ℱ μ) : Submartingale f 
 
 end Martingale
 
-/-- A process is a martingale iff it is a submartingale for the equality order on its values. -/
+section DiscreteOrder
+
+local instance : PartialOrder E := ⊥
+
+theorem Martingale.toSubmartingale_discreteOrder [CompleteSpace E] (hf : Martingale f ℱ μ) :
+    Submartingale f ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted
+  condExp_ae_ge {_ _} hij := (hf.condExp_ae_eq hij).symm
+  integrable := hf.integrable
+
+theorem Submartingale.toMartingale (hf : Submartingale f ℱ μ) :
+    Martingale f ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted
+  condExp_ae_eq {_ _} hij := Filter.EventuallyEq.symm (hf.condExp_ae_ge hij)
+
+/-- A process is a martingale iff it is a submartingale for the discrete order on its values. -/
 theorem martingale_iff_submartingale_eqOrder [CompleteSpace E] :
-    Martingale f ℱ μ ↔ (letI : PartialOrder E := ⊥; Submartingale f ℱ μ) :=
-  letI : PartialOrder E := ⊥
-  ⟨fun h ↦ ⟨h.stronglyAdapted, fun {_ _} hij ↦ (h.condExp_ae_eq hij).symm, h.integrable⟩,
-    fun h ↦ ⟨h.stronglyAdapted, fun {_ _} hij ↦ Filter.EventuallyEq.symm (h.condExp_ae_ge hij)⟩⟩
+    Martingale f ℱ μ ↔ Submartingale f ℱ μ :=
+  ⟨(·.toSubmartingale_discreteOrder),(·.toMartingale)⟩
+
+end DiscreteOrder
 
 theorem martingale_iff [CompleteSpace E] [PartialOrder E] :
     Martingale f ℱ μ ↔ Supermartingale f ℱ μ ∧ Submartingale f ℱ μ :=
@@ -364,39 +379,31 @@ namespace Martingale
 
 variable [CompleteSpace E]
 
+local instance : PartialOrder E := ⊥
+
 theorem setIntegral_eq [SigmaFiniteFiltration μ ℱ] (hf : Martingale f ℱ μ) {i j : ι} (hij : i ≤ j)
     {s : Set Ω} (hs : MeasurableSet[ℱ i] s) : ∫ ω in s, f i ω ∂μ = ∫ ω in s, f j ω ∂μ :=
-  letI : PartialOrder E := ⊥
-  (martingale_iff_submartingale_eqOrder.mp hf).setIntegral_le hij hs
+  hf.toSubmartingale_discreteOrder.setIntegral_le hij hs
 
 lemma congr (hf : Martingale f ℱ μ) (hg : StronglyAdapted ℱ g) (h_eq : ∀ t, f t =ᵐ[μ] g t) :
     Martingale g ℱ μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr
-    ((martingale_iff_submartingale_eqOrder.mp hf).congr hg h_eq)
+  (hf.toSubmartingale_discreteOrder.congr hg h_eq).toMartingale
 
 theorem add (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f + g) ℱ μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr
-    ((martingale_iff_submartingale_eqOrder.mp hf).add (martingale_iff_submartingale_eqOrder.mp hg))
+  (hf.toSubmartingale_discreteOrder.add hg.toSubmartingale_discreteOrder).toMartingale
 
 theorem neg (hf : Martingale f ℱ μ) : Martingale (-f) ℱ μ :=
-  letI : PartialOrder E := ⊥
-  let h := (martingale_iff_submartingale_eqOrder.mp hf).neg
+  let h := hf.toSubmartingale_discreteOrder.neg
   ⟨h.stronglyAdapted, h.condExp_ae_le⟩
 
 theorem sub (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f - g) ℱ μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr
-    ((martingale_iff_submartingale_eqOrder.mp hf).sub_martingale hg)
+  (hf.toSubmartingale_discreteOrder.sub_martingale hg).toMartingale
 
 theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ := by
-  let : PartialOrder E := ⊥
   obtain c_nonneg | c_nonpos := le_total 0 c
-  · exact martingale_iff_submartingale_eqOrder.mpr
-      ((martingale_iff_submartingale_eqOrder.mp hf).smul_nonneg c_nonneg)
+  · exact (hf.toSubmartingale_discreteOrder.smul_nonneg c_nonneg).toMartingale
   · have h : Supermartingale (c • f) ℱ μ :=
-     (martingale_iff_submartingale_eqOrder.mp hf).smul_nonpos c_nonpos
+     hf.toSubmartingale_discreteOrder.smul_nonpos c_nonpos
     exact ⟨h.stronglyAdapted, h.condExp_ae_le⟩
 
 end Martingale
@@ -503,35 +510,37 @@ end Preorder
 
 end SubSuper
 
+section Martingale
+
+local instance : PartialOrder E := ⊥
+
 theorem martingale_nat [CompleteSpace E] [IsFiniteMeasure μ]
     {f : ℕ → Ω → E} (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, f i =ᵐ[μ] μ[f (i + 1) | 𝒢 i]) :
     Martingale f 𝒢 μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr (submartingale_nat hadp hint hf)
+  (submartingale_nat hadp hint hf).toMartingale
 
 theorem martingale_of_setIntegral_eq_succ [CompleteSpace E] [IsFiniteMeasure μ] {f : ℕ → Ω → E}
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ)
     (hf : ∀ i, ∀ s : Set Ω, MeasurableSet[𝒢 i] s → ∫ ω in s, f i ω ∂μ = ∫ ω in s, f (i + 1) ω ∂μ) :
     Martingale f 𝒢 μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr (submartingale_of_setIntegral_le_succ hadp hint hf)
+  (submartingale_of_setIntegral_le_succ hadp hint hf).toMartingale
 
 theorem martingale_of_condExp_sub_eq_zero_nat [CompleteSpace E] [IsFiniteMeasure μ] {f : ℕ → Ω → E}
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ)
     (hf : ∀ i, μ[f (i + 1) - f i | 𝒢 i] =ᵐ[μ] 0) : Martingale f 𝒢 μ :=
-  letI : PartialOrder E := ⊥
-  martingale_iff_submartingale_eqOrder.mpr
-    (submartingale_of_condExp_sub_nonneg_nat hadp hint fun i ↦ (hf i).symm)
+  (submartingale_of_condExp_sub_nonneg_nat hadp hint fun i ↦ (hf i).symm).toMartingale
 
 /-- A predictable martingale is a.e. equal to its initial state. -/
 theorem Martingale.eq_zero_of_predictable [CompleteSpace E] [SigmaFiniteFiltration μ 𝒢]
     {f : ℕ → Ω → E}
     (hfmgle : Martingale f 𝒢 μ) (hfadp : StronglyAdapted 𝒢 fun n => f (n + 1)) (n : ℕ) :
     f n =ᵐ[μ] f 0 :=
-  letI : PartialOrder E := ⊥
   Filter.EventuallyEq.symm
-    ((martingale_iff_submartingale_eqOrder.mp hfmgle).zero_le_of_predictable hfadp n)
+    (hfmgle.toSubmartingale_discreteOrder.zero_le_of_predictable hfadp n)
+
+end Martingale
+
 section IsStronglyPredictable
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
