@@ -142,7 +142,7 @@ instance : CompleteLattice (Subspace K V) where
   bot_le _ := Set.empty_subset _
   top := ⟨Set.univ, fun _ _ _ _ _ _ _ => trivial⟩
   le_top _ := Set.subset_univ _
-  inf A B := ⟨A ∩ B, fun _v _w hv hw _hvw h1 h2 =>
+  min A B := ⟨A ∩ B, fun _v _w hv hw _hvw h1 h2 =>
     ⟨A.mem_add _ _ hv hw _ h1.1 h2.1, B.mem_add _ _ hv hw _ h1.2 h2.2⟩⟩
   inf_le_left _ _ := Set.inter_subset_left
   inf_le_right _ _ := Set.inter_subset_right
