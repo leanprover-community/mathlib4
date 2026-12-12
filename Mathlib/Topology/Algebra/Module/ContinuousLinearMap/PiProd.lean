@@ -259,12 +259,14 @@ section PiMap
 variable {ψ : ι → Type*} [∀ i, TopologicalSpace (ψ i)] [∀ i, AddCommMonoid (ψ i)]
   [∀ i, Module R (ψ i)]
 
-/-- Construct a continuous linear map between two (dependent) function spaces
+/--
+Construct a continuous linear map between two (dependent) function spaces
 by applying index-dependent linear maps to the coordinates.
 A bundled version of `Pi.map`.
 
 If the index type is finite, then this map can be seen as a “block diagonal” map
-between indexed products of modules. -/
+between indexed products of modules.
+-/
 def piMap (f : ∀ i, φ i →L[R] ψ i) : (∀ i, φ i) →L[R] (∀ i, ψ i) :=
   .pi fun i ↦ f i ∘L .proj i
 
@@ -352,9 +354,11 @@ variable (S : Type*) [Semiring S]
   [Module S M₂] [ContinuousAdd M₂] [SMulCommClass R S M₂] [ContinuousConstSMul S M₂]
   [Module S M₃] [ContinuousAdd M₃] [SMulCommClass R S M₃] [ContinuousConstSMul S M₃]
 
-/-- `ContinuousLinearMap.prod` as a `LinearEquiv`.
+/--
+`ContinuousLinearMap.prod` as a `LinearEquiv`.
 
-See `ContinuousLinearMap.prodL` for the `ContinuousLinearEquiv` version. -/
+See `ContinuousLinearMap.prodL` for the `ContinuousLinearEquiv` version.
+-/
 @[simps apply]
 def prodₗ : ((M →L[R] M₂) × (M →L[R] M₃)) ≃ₗ[S] M →L[R] M₂ × M₃ :=
   { prodEquiv with

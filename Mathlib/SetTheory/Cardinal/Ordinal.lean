@@ -8,6 +8,9 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.Principal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinal arithmetic with cardinals
 
@@ -19,7 +22,7 @@ public section
 universe u v
 open Cardinal Ordinal Set
 
-/-! ### Cardinal operations with ordinal indices -/
+/-! ## Cardinal operations with ordinal indices -/
 
 namespace Cardinal
 
@@ -43,7 +46,7 @@ lemma mk_biUnion_le_of_le {β : Type*} {o : Ordinal} {c : Cardinal}
 
 end Cardinal
 
-/-! ### Cardinality of ordinals -/
+/-! ## Cardinality of ordinals -/
 
 namespace Ordinal
 
@@ -215,7 +218,7 @@ theorem card_omega0_opow {a : Ordinal} (h : a ≠ 0) : card (ω ^ a) = max ℵ�
 theorem card_opow_omega0 {a : Ordinal} (h : 1 < a) : card (a ^ ω) = max ℵ₀ a.card := by
   rw [card_opow_eq_of_omega0_le_right h le_rfl, card_omega0, max_comm]
 
-/-! ### Initial ordinals are principal -/
+/-! ## Initial ordinals are principal -/
 
 protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipal (· + ·) c.ord := by
   intro a b ha hb

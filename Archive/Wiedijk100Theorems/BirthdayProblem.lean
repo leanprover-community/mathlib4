@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.CardEmbedding
 public import Mathlib.Probability.UniformOn
 public import Mathlib.Probability.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birthday Problem
 

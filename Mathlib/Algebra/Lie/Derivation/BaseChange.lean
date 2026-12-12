@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.RingTheory.Derivation.Lie
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # LieDerivations of a Lie algebra created through BaseChange
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Lie.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie algebras as non-unital, non-associative algebras
 
@@ -41,10 +44,12 @@ universe u v w
 
 variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- Type synonym for turning a `LieRing` into a `NonUnitalNonAssocRing`.
+/--
+Type synonym for turning a `LieRing` into a `NonUnitalNonAssocRing`.
 
 A `LieRing` can be regarded as a `NonUnitalNonAssocRing` by turning its
-`Bracket` (denoted `⁅, ⁆`) into a `Mul` (denoted `*`). -/
+`Bracket` (denoted `⁅, ⁆`) into a `Mul` (denoted `*`).
+-/
 def CommutatorRing (L : Type v) : Type v := L
 
 instance : NonUnitalNonAssocRing (CommutatorRing L) :=
