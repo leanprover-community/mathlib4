@@ -132,6 +132,11 @@ lemma comp_affineMapMk {M : Type*} {Y Z : Type*} [ConvexSpace R Y] [ConvexSpace 
     f.comp (affineMapMk g) = affineMapMk (f ∘ g) := by
   aesop
 
+lemma affineMapMk_comp_affineMap {M N X : Type*} [ConvexSpace R X] (f : N → X) (g : M → N) :
+    (StdSimplex.affineMapMk (R := R) f).comp (StdSimplex.affineMap g) =
+      StdSimplex.affineMapMk (f ∘ g) := by
+  aesop
+
 end StdSimplex
 
 end Convexity

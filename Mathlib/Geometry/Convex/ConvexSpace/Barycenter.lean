@@ -146,9 +146,7 @@ lemma subBarycenter_mk_comp_of_injective {M N : Type*} [DecidableEq N]
     (StdSimplex.affineMapMk (R := K) (f ∘ g)).subBarycenter S hS =
       (StdSimplex.affineMapMk (R := K) f).subBarycenter (Finset.image g S)
         (by simpa) := by
-  rw [← subBarycenter_comp_of_injective _ _ hS _ hg]
-  congr
-  aesop
+  rw [← subBarycenter_comp_of_injective _ _ hS _ hg, StdSimplex.affineMapMk_comp_affineMap]
 
 section
 
