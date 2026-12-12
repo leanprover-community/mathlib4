@@ -464,14 +464,8 @@ lemma isCompact_unitaryGroup : IsCompact (unitaryGroup n 𝕜 : Set (Matrix n n 
 instance : CompactSpace (unitaryGroup n 𝕜) :=
   isCompact_iff_compactSpace.mp isCompact_unitaryGroup
 
-lemma isCompact_specialUnitaryGroup :
-    IsCompact (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) := by
-  have : (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) =
-      (unitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) ∩ (Matrix.det ⁻¹' {1}) := by
-    ext A
-    simp [mem_specialUnitaryGroup_iff]
-  rw [this]
-  exact isCompact_unitaryGroup.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
+lemma isCompact_specialUnitaryGroup : IsCompact (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
+  isCompact_unitaryGroup.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
 
 instance : CompactSpace (specialUnitaryGroup n 𝕜) :=
   isCompact_iff_compactSpace.mp isCompact_specialUnitaryGroup
