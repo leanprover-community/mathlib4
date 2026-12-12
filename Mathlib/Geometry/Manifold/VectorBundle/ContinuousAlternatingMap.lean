@@ -112,7 +112,7 @@ theorem mdifferentiableWithinAt_continuousAlternatingMap_bundle
         MDiffAt[s]
           (fun x ↦
             inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
-  mdifferentiableWithinAt_totalSpace_iff IB ..
+  mdifferentiableWithinAt_totalSpace_iff
 
 theorem mdifferentiableAt_continuousAlternatingMap_bundle (f : M → AE₁E₂) {x₀ : M} :
     MDiffAt f x₀ ↔

@@ -31,10 +31,10 @@ variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
 variable [TopologicalSpace B] [ChartedSpace HB B] [FiberBundle F E]
-
+variable {IB} in
 /-- Characterization of differentiable functions into a vector bundle.
 Version at a point within a set -/
-theorem mdifferentiableWithinAt_totalSpace_iff (f : M → TotalSpace F E) {s : Set M} {x₀ : M} :
+theorem mdifferentiableWithinAt_totalSpace_iff {f : M → TotalSpace F E} {s : Set M} {x₀ : M} :
     MDiffAt[s] f x₀ ↔
       MDiffAt[s] (fun x => (f x).proj) x₀ ∧
       MDiffAt[s] (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) x₀ := by
@@ -63,7 +63,7 @@ theorem mdifferentiableAt_totalSpace_iff (f : M → TotalSpace F E) {x₀ : M} :
     MDiffAt f x₀ ↔
       MDiffAt (fun x => (f x).proj) x₀ ∧
       MDiffAt (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) x₀ := by
-  simpa [← mdifferentiableWithinAt_univ] using mdifferentiableWithinAt_totalSpace_iff _ f
+  simpa [← mdifferentiableWithinAt_univ] using mdifferentiableWithinAt_totalSpace_iff
 
 @[deprecated (since := "2026-11-03")]
 alias mdifferentiableAt_totalSpace := mdifferentiableAt_totalSpace_iff
@@ -87,6 +87,14 @@ theorem mdifferentiableAt_section_iff (s : Π b, E b) {b₀ : B} :
 
 @[deprecated (since := "2026-11-03")]
 alias mdifferentiableAt_section := mdifferentiableAt_section_iff
+
+@[simp]
+lemma mdifferentiableAt_total_trivial_iff {s : M → F} {x : M} : MDiffAt (T% s) x ↔ MDiffAt s x := by
+  simp [mdifferentiableAt_section_iff]
+
+lemma mdifferentiableAt_section_trivial_iff {σ : (x : M) → Trivial M F x} {x : M} :
+    MDiffAt (T% σ) x ↔ MDifferentiableAt IM 𝓘(𝕜, F) σ x := by
+  simp [mdifferentiableAt_section_iff]
 
 namespace Bundle
 
@@ -249,11 +257,12 @@ namespace Bundle.Trivialization
 theorem mdifferentiableWithinAt_snd_comp_iff₂
     {e e' : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e] [MemTrivializationAtlas e']
     {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
-    (hex₀ : f x₀ ∈ e.source) (he'x₀ : f x₀ ∈ e'.source)
-    (hf : MDiffAt[s] (π F E ∘ f) x₀) :
+    (hex₀ : f x₀ ∈ e.source) (he'x₀ : f x₀ ∈ e'.source) (hf : MDiffAt[s] (π F E ∘ f) x₀) :
     MDiffAt[s] (fun x ↦ (e (f x)).2) x₀ ↔ MDiffAt[s] (fun x ↦ (e' (f x)).2) x₀ :=
   ⟨(hf.change_section_trivialization IB · hex₀ he'x₀),
    (hf.change_section_trivialization IB · he'x₀ hex₀)⟩
+
+variable {IB}
 
 theorem mdifferentiableAt_snd_comp_iff₂
     {e e' : Trivialization F TotalSpace.proj} [MemTrivializationAtlas e] [MemTrivializationAtlas e']
@@ -265,13 +274,13 @@ theorem mdifferentiableAt_snd_comp_iff₂
 
 /-- Characterization of differentiable functions into a vector bundle in terms
 of any trivialization. Version at a point within a set. -/
-theorem mdifferentiableWithinAt_totalSpace_iff
+protected theorem mdifferentiableWithinAt_totalSpace_iff
     (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
     (f : M → TotalSpace F E) {s : Set M} {x₀ : M}
     (he : f x₀ ∈ e.source) :
     MDiffAt[s] f x₀ ↔
       MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧ MDiffAt[s] (fun x ↦ (e (f x)).2) x₀ := by
-  rw [_root_.mdifferentiableWithinAt_totalSpace_iff]
+  rw [mdifferentiableWithinAt_totalSpace_iff]
   apply and_congr_right
   intro hf
   rw [Trivialization.mdifferentiableWithinAt_snd_comp_iff₂ IB
@@ -279,25 +288,25 @@ theorem mdifferentiableWithinAt_totalSpace_iff
 
 /-- Characterization of differentiable functions into a vector bundle in terms
 of any trivialization. Version at a point. -/
-theorem mdifferentiableAt_totalSpace_iff
+protected theorem mdifferentiableAt_totalSpace_iff
     (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
     (f : M → TotalSpace F E) {x₀ : M}
     (he : f x₀ ∈ e.source) :
     MDiffAt f x₀ ↔ MDiffAt (fun x ↦ (f x).proj) x₀ ∧ MDiffAt (fun x ↦ (e (f x)).2) x₀ := by
-  rw [_root_.mdifferentiableAt_totalSpace_iff]
+  rw [mdifferentiableAt_totalSpace_iff]
   apply and_congr_right
   intro hf
-  rw [Trivialization.mdifferentiableAt_snd_comp_iff₂ IB
+  rw [Trivialization.mdifferentiableAt_snd_comp_iff₂
     (FiberBundle.mem_trivializationAt_proj_source) he hf]
 
 /-- Characterization of differentiable functions into a vector bundle in terms
 of any trivialization. Version at a point within a set. -/
-theorem mdifferentiableWithinAt_section_iff
+protected theorem mdifferentiableWithinAt_section_iff
     (e : Trivialization F (TotalSpace.proj : TotalSpace F E → B)) [MemTrivializationAtlas e]
     (s : Π b : B, E b) {u : Set B} {b₀ : B}
     (hex₀ : b₀ ∈ e.baseSet) :
     MDiffAt[u] (T% s) b₀ ↔ MDiffAt[u] (fun x ↦ (e (s x)).2) b₀ := by
-  rw [e.mdifferentiableWithinAt_totalSpace_iff IB]
+  rw [e.mdifferentiableWithinAt_totalSpace_iff]
   · change MDiffAt[u] (@id B) b₀ ∧ _ ↔ _
     simp [mdifferentiableWithinAt_id]
   exact (coe_mem_source e).mpr hex₀
@@ -309,9 +318,8 @@ theorem mdifferentiableAt_section_iff
     (s : Π b : B, E b) {b₀ : B}
     (hex₀ : b₀ ∈ e.baseSet) :
     MDiffAt (T% s) b₀ ↔ MDiffAt (fun x ↦ (e (s x)).2) b₀ := by
-  simpa [← mdifferentiableWithinAt_univ] using e.mdifferentiableWithinAt_section_iff IB s hex₀
+  simpa [← mdifferentiableWithinAt_univ] using e.mdifferentiableWithinAt_section_iff s hex₀
 
-variable {IB} in
 /-- Differentiability of a section on `s` can be determined
 using any trivialisation whose `baseSet` contains `s`. -/
 theorem mdifferentiableOn_section_iff {s : ∀ x, E x} {a : Set B}
@@ -320,10 +328,9 @@ theorem mdifferentiableOn_section_iff {s : ∀ x, E x} {a : Set B}
     MDiff[a] (T% s) ↔ MDiff[a] (fun x ↦ (e ⟨x, s x⟩).2) := by
   refine ⟨fun h x hx ↦ ?_, fun h x hx ↦ ?_⟩ <;>
   have := (h x hx).mdifferentiableAt <| ha.mem_nhds hx
-  · exact ((e.mdifferentiableAt_section_iff _ _ (ha' hx)).mp this).mdifferentiableWithinAt
-  · exact ((e.mdifferentiableAt_section_iff _ _ (ha' hx)).mpr this).mdifferentiableWithinAt
+  · exact ((e.mdifferentiableAt_section_iff _ (ha' hx)).mp this).mdifferentiableWithinAt
+  · exact ((e.mdifferentiableAt_section_iff _ (ha' hx)).mpr this).mdifferentiableWithinAt
 
-variable {IB} in
 /-- For any trivialization `e`, the differentiability of a section on `e.baseSet`
 can be determined using `e`. -/
 theorem mdifferentiableOn_section_baseSet_iff {s : ∀ x, E x}
@@ -331,6 +338,56 @@ theorem mdifferentiableOn_section_baseSet_iff {s : ∀ x, E x}
     [MemTrivializationAtlas e] :
     MDiff[e.baseSet] (T% s) ↔ MDiff[e.baseSet] (fun x ↦ (e ⟨x, s x⟩).2) :=
   e.mdifferentiableOn_section_iff e.open_baseSet subset_rfl
+
+section
+
+variable {e : Trivialization F (π F E)} [MemTrivializationAtlas e]
+
+protected theorem mdifferentiableWithinAt_iff {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
+    (he : f x₀ ∈ e.source) :
+    MDiffAt[s] f x₀ ↔
+      MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧ MDiffAt[s] (fun x ↦ (e (f x)).2) x₀ :=
+  mdifferentiableWithinAt_totalSpace_iff.trans <| and_congr_right fun h ↦
+    (Trivialization.mdifferentiableWithinAt_snd_comp_iff₂ IB
+    FiberBundle.mem_trivializationAt_proj_source he h)
+
+protected theorem mdifferentiableAt_iff {f : M → TotalSpace F E} {x₀ : M} (he : f x₀ ∈ e.source) :
+    MDiffAt f x₀ ↔ MDiffAt (fun x ↦ (f x).proj) x₀ ∧ MDiffAt (fun x ↦ (e (f x)).2) x₀ :=
+  e.mdifferentiableWithinAt_iff he
+
+protected theorem mdifferentiableOn_iff {f : M → TotalSpace F E} {s : Set M}
+    (he : MapsTo f s e.source) :
+    MDiff[s] f ↔ MDiff[s] (fun x ↦ (f x).proj) ∧ MDiff[s] (fun x ↦ (e (f x)).2) := by
+  simp only [MDifferentiableOn, ← forall_and]
+  exact forall₂_congr fun x hx ↦ e.mdifferentiableWithinAt_iff (he hx)
+
+protected theorem mdifferentiable_iff {f : M → TotalSpace F E} (he : ∀ x, f x ∈ e.source) :
+    MDiff f ↔ MDiff (fun x ↦ (f x).proj) ∧ MDiff (fun x ↦ (e (f x)).2) :=
+  (forall_congr' fun x ↦ e.mdifferentiableAt_iff (he x)).trans forall_and
+
+theorem mdifferentiableOn (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
+    MDiff[e.source] e := by
+  have : MDifferentiableOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) id e.source := mdifferentiableOn_id
+  rw [e.mdifferentiableOn_iff (mapsTo_id _)] at this
+  exact (this.1.prodMk this.2).congr fun x hx ↦ (e.mk_proj_snd hx).symm
+
+theorem mdifferentiableAt (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
+    {x} (hx : x ∈ e.source) : MDiffAt e x :=
+  (e.mdifferentiableOn (IB := IB)).mdifferentiableAt (e.open_source.mem_nhds hx)
+
+theorem mdifferentiableOn_symm (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
+    MDiff[e.target] e.toOpenPartialHomeomorph.symm := by
+  rw [e.mdifferentiableOn_iff e.toOpenPartialHomeomorph.mapsTo_symm]
+  refine ⟨mdifferentiableOn_fst.congr fun x hx ↦ e.proj_symm_apply hx,
+    mdifferentiableOn_snd.congr fun x hx ↦ ?_⟩
+  rw [e.apply_symm_apply hx]
+
+theorem mdifferentiableAt_symm (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
+    {x} (hx : x ∈ e.target) :
+    MDifferentiableAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) e.toOpenPartialHomeomorph.symm x :=
+  (e.mdifferentiableOn_symm (IB := IB)).mdifferentiableAt (e.open_target.mem_nhds hx)
+
+end
 
 section
 

@@ -109,7 +109,7 @@ theorem mdifferentiableWithinAt_hom_bundle (f : M → LE₁E₂) {s : Set M} {x�
         MDiffAt[s]
           (fun x ↦
             inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
-  mdifferentiableWithinAt_totalSpace_iff IB ..
+  mdifferentiableWithinAt_totalSpace_iff
 
 theorem mdifferentiableAt_hom_bundle (f : M → LE₁E₂) {x₀ : M} :
     MDiffAt f x₀ ↔
