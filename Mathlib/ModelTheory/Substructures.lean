@@ -208,7 +208,7 @@ theorem mem_iInf {ι : Sort*} {S : ι → L.Substructure M} {x : M} :
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → L.Substructure M} :
     ((⨅ i, S i : L.Substructure M) : Set M) = ⋂ i, (S i : Set M) := by
-  simp only [iInf, coe_sInf, Set.biInter_range]
+  rw [iInf, coe_sInf, Set.biInter_range]
 
 /-- Substructures of a structure form a complete lattice. -/
 instance instCompleteLattice : CompleteLattice (L.Substructure M) :=

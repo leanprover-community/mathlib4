@@ -109,12 +109,12 @@ lemma sInf_obj (S : Set (Subfunctor F)) (U : C) :
 @[simp]
 lemma iSup_obj {ι : Sort*} (S : ι → Subfunctor F) (U : C) :
     (⨆ i, S i).obj U = ⋃ i, (S i).obj U := by
-  simp [iSup, sSup_obj]
+  rw [iSup, sSup_obj]; simp
 
 @[simp]
 lemma iInf_obj {ι : Sort*} (S : ι → Subfunctor F) (U : C) :
     (⨅ i, S i).obj U = ⋂ i, (S i).obj U := by
-  simp [iInf, sInf_obj]
+  rw [iInf, sInf_obj]; simp
 
 @[simp]
 lemma max_obj (S T : Subfunctor F) (i : C) :

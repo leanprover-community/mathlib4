@@ -83,7 +83,7 @@ theorem mem_iInf {ι : Sort*} {S : ι → Subsemigroup M} {x : M} : x ∈ ⨅ i,
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_iInf {ι : Sort*} {S : ι → Subsemigroup M} : (↑(⨅ i, S i) : Set M) = ⋂ i, S i := by
-  simp only [iInf, coe_sInf, Set.biInter_range]
+  rw [iInf, coe_sInf, Set.biInter_range]
 
 /-- subsemigroups of a monoid form a complete lattice. -/
 @[to_additive /-- The `AddSubsemigroup`s of an `AddMonoid` form a complete lattice. -/]
