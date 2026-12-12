@@ -259,6 +259,54 @@ theorem quadraticChar_sum_comp_eq_zero_of_odd (hF : ¬IsSquare (-1 : F)) {f : F 
   simp_rw [Finset.mul_sum, ← map_mul, neg_one_mul, ← hf.eq]
   exact Equiv.sum_comp (Equiv.neg F) (quadraticChar F ∘ f)
 
+open Finset in
+/-- The sum of the quadratic character over the values of `x ^ 2 - d` is `-1` when `d ≠ 0`
+and the characteristic is odd. -/
+theorem quadraticChar_sum_sq_sub (hF : ringChar F ≠ 2) {d : F} (hd : d ≠ 0) :
+    ∑ x : F, quadraticChar F (x ^ 2 - d) = -1 := by
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  -- the solutions of `y ^ 2 = x ^ 2 - d` correspond to the nonzero `u = x - y`,
+  -- since `(x - y) * (x + y) = d`
+  have hcard : #{(x, y) : F × F | y ^ 2 = x ^ 2 - d} = #{u : F | u ≠ 0} := by
+    refine card_nbij' (fun p ↦ p.1 - p.2) (fun u ↦ ((u + d / u) / 2, (d / u - u) / 2))
+      (fun p hp ↦ ?_) (fun u hu ↦ ?_) (fun p hp ↦ ?_) (fun u hu ↦ ?_)
+    · simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hp ⊢
+      intro h
+      exact hd (by linear_combination (p.1 + p.2) * h + hp)
+    · simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hu ⊢
+      field_simp
+      ring
+    · simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hp
+      have hu : p.1 - p.2 ≠ 0 := fun h ↦ hd (by linear_combination (p.1 + p.2) * h + hp)
+      have hdiv : d / (p.1 - p.2) = p.1 + p.2 := by
+        rw [div_eq_iff hu]
+        linear_combination hp
+      ext <;> simp only [hdiv] <;> field_simp <;> ring
+    · simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hu
+      field_simp
+      ring
+  have hcard' : #{u : F | u ≠ 0} + 1 = Fintype.card F := by
+    rw [filter_ne' univ (0 : F), card_erase_add_one (mem_univ _), card_univ]
+  have h := quadraticChar_card_sqrts_comp hF fun x : F ↦ x ^ 2 - d
+  rw [hcard] at h
+  have h' : (#{u : F | u ≠ 0} : ℤ) + 1 = Fintype.card F := mod_cast hcard'
+  linarith
+
+/-- The sum of the quadratic character over the values of a monic quadratic polynomial
+with nonzero discriminant is `-1` when the characteristic is odd. -/
+theorem quadraticChar_sum_quadratic (hF : ringChar F ≠ 2) {b c : F} (h : b ^ 2 - 4 * c ≠ 0) :
+    ∑ x : F, quadraticChar F (x ^ 2 + b * x + c) = -1 := by
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  have h4 : (4 : F) ≠ 0 := by
+    rw [show (4 : F) = 2 * 2 by norm_num]
+    exact mul_ne_zero h2 h2
+  rw [← quadraticChar_sum_sq_sub hF (div_ne_zero h h4)]
+  refine Fintype.sum_equiv (Equiv.addRight (b / 2)) _ _ fun x ↦ ?_
+  congr 1
+  simp only [Equiv.coe_addRight]
+  field_simp
+  ring
+
 end quadraticChar
 
 /-!
