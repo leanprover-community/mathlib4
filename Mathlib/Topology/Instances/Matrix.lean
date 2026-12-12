@@ -14,6 +14,9 @@ public import Mathlib.Topology.Algebra.Star
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological properties of matrices
 
@@ -144,6 +147,15 @@ theorem Continuous.matrix_diagonal [Zero R] [DecidableEq n] {A : X → n → R} 
     Continuous fun x => diagonal (A x) :=
   continuous_matrix fun i _ => ((continuous_apply i).comp hA).if_const _ continuous_zero
 
+@[fun_prop]
+theorem Continuous.matrix_single [DecidableEq m] [DecidableEq n] [Zero R] {A : X → R}
+    (hA : Continuous A) (i : m) (j : n) :
+    Continuous (fun x ↦ Matrix.single i j (A x)) := by
+  refine continuous_matrix (fun i' j' ↦ ?_)
+  by_cases h : i = i' ∧ j = j'
+  · simpa [h] using hA
+  · simpa [h] using continuous_const
+
 @[continuity, fun_prop]
 protected theorem Continuous.dotProduct [Fintype n] [Mul R] [AddCommMonoid R] [ContinuousAdd R]
     [ContinuousMul R] {A : X → n → R} {B : X → n → R} (hA : Continuous A) (hB : Continuous B) :
@@ -201,9 +213,7 @@ theorem Continuous.matrix_diag {A : X → Matrix n n R} (hA : Continuous A) :
     Continuous fun x => Matrix.diag (A x) :=
   continuous_pi fun _ => hA.matrix_elem _ _
 
--- note this doesn't elaborate well from the above
-theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) :=
-  show Continuous fun x : Matrix n n R => Matrix.diag x from continuous_id.matrix_diag
+theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) := by fun_prop
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_trace [Fintype n] [AddCommMonoid R] [ContinuousAdd R]

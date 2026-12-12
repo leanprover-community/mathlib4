@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `P.Under ⊤ R` for `R : CommRingCat`
 
@@ -19,9 +22,9 @@ In this file we translate ring theoretic properties of a property of ring homomo
 
 ## Main results
 
-- `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
+* `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
   `P.Under ⊤ R` has finite limits.
-- `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
+* `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
   base change along arbitrary morphisms preserve finite limits.
 -/
 
@@ -35,7 +38,6 @@ variable {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop
 
 open MorphismProperty
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma RingHom.HasFiniteProducts.isClosedUnderLimitsOfShape (hQi : RespectsIso Q)
     (hQp : HasFiniteProducts Q) (R : CommRingCat.{u}) :
     (toMorphismProperty Q).underObj (X := R).IsClosedUnderFiniteProducts := by
@@ -49,7 +51,6 @@ lemma RingHom.HasFiniteProducts.isClosedUnderLimitsOfShape (hQi : RespectsIso Q)
   rw [underObj_iff, ← Under.w e.inv, (toMorphismProperty Q).cancel_right_of_respectsIso]
   exact hQp _ fun i ↦ hpres _
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma RingHom.HasEqualizers.isClosedUnderLimitsOfShape (hQi : RespectsIso Q)
     (hQe : HasEqualizers Q) (R : CommRingCat.{u}) :
     (toMorphismProperty Q).underObj (X := R).IsClosedUnderLimitsOfShape WalkingParallelPair := by

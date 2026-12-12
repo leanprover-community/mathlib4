@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structures on the type of nonnegative elements
 
@@ -188,5 +191,4 @@ noncomputable instance conditionallyCompleteLinearOrderBot :
     csInf_of_not_bddBelow _ hb := absurd (OrderBot.bddBelow _) hb }
 
 end ConditionallyCompleteLinearOrder
-
 end Nonneg

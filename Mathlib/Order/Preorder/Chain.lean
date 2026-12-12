@@ -12,6 +12,9 @@ public import Mathlib.Data.Set.Pairwise.Basic
 public import Mathlib.Order.Directed
 public import Mathlib.Order.Hom.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chains and flags
 

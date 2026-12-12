@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import Mathlib.MeasureTheory.SetAlgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separable measure
 
@@ -58,7 +61,7 @@ written `≠ ∞` rather than `< ∞`. See `Ne.lt_top` and `ne_of_lt` to switch 
 
 ## References
 
-* [D. L. Cohn, *Measure Theory*][cohn2013measure]
+* {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_]
 
 ## Tags
 
@@ -86,7 +89,8 @@ sets with finite measure.
 
 The term "measure-dense" is justified by the fact that the approximating condition translates
 to the usual notion of density in the metric space made by constant indicators of measurable sets
-equipped with the `Lᵖ` norm. -/
+equipped with the `Lᵖ` norm.
+-/
 structure Measure.MeasureDense (μ : Measure X) (𝒜 : Set (Set X)) : Prop where
   /-- Each set has to be measurable. -/
   measurable : ∀ s ∈ 𝒜, MeasurableSet s

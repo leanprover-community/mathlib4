@@ -18,32 +18,32 @@ and a multivariate polynomial `f` in `MvPolynomial σ R`.
 The combinatorial Nullstellensatz gives combinatorial constraints for
 the vanishing of `f` at any `x : σ → R` such that `x s ∈ S s` for all `s`.
 
-- `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset` :
+* `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset` :
   if `f` vanishes at any such point and `f.degreeOf s < #(S s)` for all `s`,
   then `f = 0`.
 
-- `combinatorial_nullstellensatz_exists_linearCombination`
+* `combinatorial_nullstellensatz_exists_linearCombination`
   If `f` vanishes at every such point, then it can be written as a linear combination
   `f = linearCombination (MvPolynomial σ R) (fun i ↦ ∏ r ∈ S i, (X i - C r)) h`,
   for some `h : σ →₀ MvPolynomial σ R` such that
   `((∏ r ∈ S s, (X i - C r)) * h i).totalDegree ≤ f.totalDegree` for all `s`.
 
-- `combinatorial_nullstellensatz_exists_eval_ne_zero`
+* `combinatorial_nullstellensatz_exists_eval_ne_zero`
   a multi-index `t : σ →₀ ℕ` such that `t s < #(S s)` for all `s`,
   `f.totalDegree = t.degree` and `f.coeff t ≠ 0`,
   there exists a point `x : σ → R` such that `x s ∈ S s` for all `s` and `f.eval s ≠ 0`.
 
 ## TODO
 
-- Applications
-- relation with Schwartz–Zippel lemma, as in [Rote_2023]
+* Applications
+* relation with Schwartz–Zippel lemma, as in [Rote_2023]
 
 ## References
 
-- [Alon, *Combinatorial Nullstellensatz*][Alon_1999]
+- [Alon, _Combinatorial Nullstellensatz_][Alon_1999]
 
-- [Rote, *The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
-  Nullstellensatz Lemma*][Rote_2023]
+- [Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
+  Nullstellensatz Lemma_][Rote_2023]
 -/
 
 public section
@@ -67,9 +67,8 @@ theorem eq_zero_of_eval_zero_at_prod_finset {σ : Type*} [Finite σ] [IsDomain R
   induction σ using Finite.induction_empty_option with
   | @of_equiv σ τ e h =>
     suffices MvPolynomial.rename e.symm P = 0 by
-      have that := MvPolynomial.rename_injective (R := R) e.symm (e.symm.injective)
-      rw [RingHom.injective_iff_ker_eq_bot] at that
-      rwa [← RingHom.mem_ker, that] at this
+      apply MvPolynomial.rename_injective (R := R) e.symm (e.symm.injective)
+      simpa
     apply h _ (fun i ↦ S (e i))
     · intro i
       convert Hdeg (e i)
@@ -107,7 +106,7 @@ theorem eq_zero_of_eval_zero_at_prod_finset {σ : Type*} [Finite σ] [IsDomain R
         rw [MvPolynomial.coeff_eval_eq_eval_coeff]
         convert map_zero (MvPolynomial.eval x)
         ext m
-        simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
         set n := (embDomain Function.Embedding.some m).update none d with hn
         rw [eq_option_embedding_update_none_iff] at hn
         rw [← hn.1, ← hn.2, optionEquivLeft_coeff_some_coeff_none]

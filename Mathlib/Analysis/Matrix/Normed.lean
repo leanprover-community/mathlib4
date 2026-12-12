@@ -19,7 +19,6 @@ In this file we provide the following non-instances for norms on matrices:
   * `Matrix.normedSpace`
   * `Matrix.isBoundedSMul`
   * `Matrix.normSMulClass`
-
 * The Frobenius norm (with `open scoped Matrix.Norms.Frobenius`):
 
   * `Matrix.frobeniusSeminormedAddCommGroup`

@@ -14,6 +14,9 @@ import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan's criteria
 
@@ -41,8 +44,8 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*][bourbaki1975] Chapter I. §5.4
-* [J. Humphreys, *Introduction to Lie Algebras and ...*][humphreys1972] Chapter II 4.3
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_] Chapter I. §5.4
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and ..._] Chapter II 4.3
 -/
 
 variable {R L M : Type*} [CommRing R] [CharZero R] [IsDomain R] [LieRing L] [LieAlgebra R L]
@@ -197,12 +200,14 @@ end LieModule
 variable [IsNoetherian R L] [Module.Free R L]
 
 open LieAlgebra in
-/-- A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
+/--
+A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
 working with ideals.
 
 Over a principal ideal domain by `LieIdeal.killingForm_eq` this is just a specialisation of
 `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero` but since it does not require the PID
-assumption, it is a slightly stronger result. -/
+assumption, it is a slightly stronger result.
+-/
 public theorem LieIdeal.isSolvable_of_killingForm_apply_lie_eq_zero (I : LieIdeal R L)
     (h : ∀ x ∈ I, ∀ y ∈ ⁅I, I⁆, killingForm R L x y = 0) :
     IsSolvable I := by

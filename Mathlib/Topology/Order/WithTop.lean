@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Order topology on `WithTop ι`
 
 When `ι` is a topological space with the order topology, we also endow `WithTop ι` with the order

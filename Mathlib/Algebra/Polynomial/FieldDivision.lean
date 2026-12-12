@@ -681,7 +681,8 @@ theorem isCoprime_of_is_root_of_eval_derivative_ne_zero {K : Type*} [Field K] (f
   rw [← modByMonic_eq_zero_iff_dvd (monic_X_sub_C _), modByMonic_X_sub_C_eq_C_eval] at this
   rwa [← C_inj, C_0]
 
-/-- To check a polynomial over a field is irreducible, it suffices to check only for
+/--
+To check a polynomial over a field is irreducible, it suffices to check only for
 divisors that have smaller degree.
 
 See also: `Polynomial.Monic.irreducible_iff_natDegree`.
@@ -694,7 +695,8 @@ theorem irreducible_iff_degree_lt (p : R[X]) (hp0 : p ≠ 0) (hpu : ¬ IsUnit p)
   · contrapose hpu
     exact .of_mul_eq_one _ hpu
 
-/-- To check a polynomial `p` over a field is irreducible, it suffices to check there are no
+/--
+To check a polynomial `p` over a field is irreducible, it suffices to check there are no
 divisors of degree `0 < d ≤ degree p / 2`.
 
 See also: `Polynomial.Monic.irreducible_iff_natDegree'`.
@@ -798,6 +800,14 @@ theorem mul_mod_mul_left {p₁ p₂ q : R[X]} : (q * p₁) % (q * p₂) = q * (p
       mod_eq_of_dvd_sub ⟨p₁ / p₂, by rw [← mul_sub, EuclideanDomain.mod_eq_sub_mul_div]; ring⟩
     rw [h1, mod_eq_self_iff (mul_ne_zero hq hp₂), degree_mul, degree_mul]
     exact WithBot.add_lt_add_left (degree_ne_bot.mpr hq) (degree_mod_lt p₁ hp₂)
+
+theorem mod_comp_neg_X (p q : R[X]) : (p % q).comp (-X) = p.comp (-X) % q.comp (-X) := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hdvd : q.comp (-X) ∣ (p % q).comp (-X) - p.comp (-X) := by
+    simp [EuclideanDomain.mod_eq_sub_mul_div]
+  rw [← mod_eq_of_dvd_sub hdvd, eq_comm, mod_eq_self_iff (by simpa)]
+  simpa using degree_mod_lt p hq
 
 end Field
 
