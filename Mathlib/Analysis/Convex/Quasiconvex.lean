@@ -88,14 +88,14 @@ variable {s : Set E} {f : E → β} {g : β → γ}
 theorem QuasiconvexOn.monotone_comp
     (hg : Monotone g) (hf : QuasiconvexOn 𝕜 s f) :
     QuasiconvexOn 𝕜 s (g ∘ f) := fun c x hx y hy ↦ by
-  simp only [Function.comp_apply, mem_ofPred_eq] at hx hy
+  simp only [Function.comp_apply, mem_ofPred] at hx hy
   intro a b ha hb hab
-  simp only [Function.comp_apply, mem_ofPred_eq]
+  simp only [Function.comp_apply, mem_ofPred]
   wlog h : f x ≤ f y
   · rw [add_comm] at hab ⊢
     exact this hg hf _ _ hy _ hx hb ha hab (le_of_not_ge h)
   specialize hf (f y) ⟨hx.1, h⟩ ⟨hy.1, le_rfl⟩ ha hb hab
-  simp only [mem_ofPred_eq] at hf
+  simp only [mem_ofPred] at hf
   exact ⟨hf.1, le_trans (hg hf.2) hy.2⟩
 
 @[to_dual (dont_translate := 𝕜)]

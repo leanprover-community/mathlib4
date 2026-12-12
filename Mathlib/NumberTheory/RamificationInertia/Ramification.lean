@@ -188,7 +188,7 @@ lemma ramificationIdx'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
   dsimp only [ramificationIdx']
   congr 1
   ext n
-  simp only [Set.mem_ofPred_eq, Ideal.map_le_iff_le_comap]
+  simp only [Set.mem_ofPred, Ideal.map_le_iff_le_comap]
   rw [← e.toRingEquiv_toRingHom, ← RingEquiv.symm_symm (e : S ≃+* S₁), ← map_comap_of_equiv,
     ← Ideal.map_pow, map_comap_of_equiv, comap_comap, RingEquiv.symm_symm, e.toRingEquiv_toRingHom,
     ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]

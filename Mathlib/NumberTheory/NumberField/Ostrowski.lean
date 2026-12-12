@@ -119,7 +119,7 @@ def heightOneSpectrumOfAbsoluteValue : HeightOneSpectrum (𝓞 K) where
     contrapose!
     simpa using one_le_mul_of_one_le_of_one_le
   ne_bot := by
-    simp_rw [Submodule.ne_bot_iff, ← Submodule.mem_carrier', Set.mem_ofPred_eq]
+    simp_rw [Submodule.ne_bot_iff, ← Submodule.mem_carrier', Set.mem_ofPred]
     obtain ⟨a, ha, hfa⟩ := hf_nontriv
     obtain ⟨c, b, h, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 K) a
     by_cases hfb : f b < 1
