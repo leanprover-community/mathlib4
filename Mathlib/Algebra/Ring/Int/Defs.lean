@@ -11,12 +11,15 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The integers are a ring
 
 This file contains the commutative ring instance on `ℤ`.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section

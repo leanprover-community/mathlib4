@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.Pi
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Coalgebra.Convolution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Intrinsic star operation on linear maps
 
 This file defines the star operation on linear maps: `(star f) x = star (f (star x))`.
@@ -175,7 +178,7 @@ to ⋆-algebras, given that `star (toConv comul) = toConv (comm ∘ₗ comul)`.
 In finite-dimensional C⋆-algebras, under the GNS construction, and the adjoint
 coalgebra, we get this hypothesis.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev convIntrinsicStarRing [Coalgebra R C]
     (h : star (toConv comul) = toConv ((TensorProduct.comm R C C).toLinearMap ∘ₗ comul)) :
     StarRing (WithConv (C →ₗ[R] A)) where

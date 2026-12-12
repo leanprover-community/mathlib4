@@ -10,12 +10,15 @@ public import Mathlib.Algebra.NeZero
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.Data.Nat.Cast.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fin is a group
 
 This file contains the additive and multiplicative monoid instances on `Fin n`.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 @[expose] public section

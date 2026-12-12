@@ -5,7 +5,7 @@ Authors: Kim Morrison, Eric Wieser
 -/
 module
 
-public import Batteries.Util.LibraryNote
+public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 

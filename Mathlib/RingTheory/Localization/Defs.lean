@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.MonoidLocalization.MonoidWithZero
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of commutative rings
 
@@ -533,12 +536,12 @@ variable (M)
 section
 include M
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem monoidHom_ext {P : Type*} [Monoid P] ⦃j k : S →* P⦄
     (h : j.comp (algebraMap R S : R →* S) = k.comp (algebraMap R S)) : j = k :=
   (toLocalizationMap M S).epic_of_localizationMap h
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem ringHom_ext {P : Type*} [Semiring P] ⦃j k : S →+* P⦄
     (h : j.comp (algebraMap R S) = k.comp (algebraMap R S)) :
     j = k :=
