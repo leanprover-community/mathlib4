@@ -78,6 +78,7 @@ noncomputable section
 open DirectSum
 
 open DirectSum SetLike
+open scoped SetLike.GradeZero
 
 variable {ι A σ : Type*}
 variable [CommRing A] [SetLike σ A]
