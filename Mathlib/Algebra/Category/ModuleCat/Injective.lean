@@ -64,7 +64,7 @@ end Module
 
 namespace ModuleCat
 
-instance injective_of_divisible [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
+instance injective_of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
     Injective (C := ModuleCat R) (ModuleCat.of R M) :=
   Module.injective_object_of_injective_module (inj := (Module.Baer.of_isDivisibleBy R M).injective)
 

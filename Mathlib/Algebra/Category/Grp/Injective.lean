@@ -24,7 +24,7 @@ in `Mathlib/Algebra/Category/Grp/EnoughInjectives.lean`.
 
 ## Main results
 
-* `AddCommGrpCat.injective_of_divisible` : a divisible group is also an injective object.
+* `AddCommGrpCat.injective_of_isDivisibleBy` : a divisible group is also an injective object.
 -/
 
 public section
@@ -34,6 +34,9 @@ open CategoryTheory
 universe u
 
 variable (A : Type u) [AddCommGroup A]
+
+theorem Module.Baer.of_isDivisibleBy_nat [IsDivisibleBy A ℕ] : Module.Baer ℤ A :=
+  Module.Baer.of_isDivisibleBy ℤ A
 
 @[deprecated Module.Baer.of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 theorem Module.Baer.of_divisible [DivisibleBy A ℤ] : Module.Baer ℤ A := fun I g ↦ by
