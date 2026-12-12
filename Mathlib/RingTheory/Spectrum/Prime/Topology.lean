@@ -10,10 +10,14 @@ public import Mathlib.Order.Heyting.Hom
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.Spectral.Basic
+
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.RingTheory.Localization.Algebra
 
 /-!
 # The Zariski topology on the prime spectrum of a commutative (semi)ring

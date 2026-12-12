@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

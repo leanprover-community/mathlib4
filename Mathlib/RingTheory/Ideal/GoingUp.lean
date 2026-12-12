@@ -5,8 +5,12 @@ Authors: Anne Baanen, Yongle Hu
 -/
 module
 
-public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
+
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Localization.Integral
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

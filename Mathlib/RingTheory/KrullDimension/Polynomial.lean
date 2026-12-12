@@ -7,9 +7,11 @@ module
 
 public import Mathlib.RingTheory.KrullDimension.PID
 
+import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
+import Mathlib.RingTheory.Localization.Algebra
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
