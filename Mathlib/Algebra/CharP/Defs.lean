@@ -292,11 +292,18 @@ lemma false_of_nontrivial_of_char_one [Nontrivial R] [CharP R 1] : False := by
 lemma ringChar_ne_one [Nontrivial R] : ringChar R ≠ 1 := by
   simpa using not_subsingleton R
 
+end NonAssocSemiring
+
+section AddMonoidWithOne
+
+variable {R} [AddMonoidWithOne R]
+
 lemma nontrivial_of_char_ne_one {v : ℕ} (hv : v ≠ 1) [hr : CharP R v] : Nontrivial R :=
   ⟨⟨(1 : ℕ), 0, fun h =>
       hv <| by rwa [CharP.cast_eq_zero_iff _ v, Nat.dvd_one] at h⟩⟩
 
-end NonAssocSemiring
+end AddMonoidWithOne
+
 end CharP
 
 namespace NeZero
