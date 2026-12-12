@@ -458,14 +458,16 @@ namespace Matrix
 
 variable [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-lemma isCompact_unitaryGroup : IsCompact (unitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
+/-- The unitary group of `n × n` matrices over `ℝ` or `ℂ` is compact.
+See `Matrix.isCompact_unitary_of_cstarAlgebra` for matrices over a proper C⋆-algebra. -/
+protected lemma isCompact_unitary : IsCompact (unitary (Matrix n n 𝕜) : Set (Matrix n n 𝕜)) :=
   open scoped Norms.L2Operator in isCompact_unitary
 
-instance : CompactSpace (unitaryGroup n 𝕜) :=
-  isCompact_iff_compactSpace.mp isCompact_unitaryGroup
+instance : CompactSpace (unitary (Matrix n n 𝕜)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary
 
 lemma isCompact_specialUnitaryGroup : IsCompact (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
-  isCompact_unitaryGroup.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
+  Matrix.isCompact_unitary.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
 
 instance : CompactSpace (specialUnitaryGroup n 𝕜) :=
   isCompact_iff_compactSpace.mp isCompact_specialUnitaryGroup

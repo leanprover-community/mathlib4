@@ -207,13 +207,8 @@ end Matrix.SpecialLinearGroup
 namespace Matrix
 
 lemma isClosed_specialUnitaryGroup [StarRing R] [ContinuousStar R] [IsTopologicalRing R]
-    [T1Space R] : IsClosed (specialUnitaryGroup n R : Set (Matrix n n R)) := by
-  have : (specialUnitaryGroup n R : Set (Matrix n n R)) =
-      (unitaryGroup n R : Set (Matrix n n R)) ∩ (Matrix.det ⁻¹' {1}) := by
-    ext A
-    simp [mem_specialUnitaryGroup_iff]
-  rw [this]
-  exact isClosed_unitary.inter (isClosed_singleton.preimage continuous_id.matrix_det)
+    [T1Space R] : IsClosed (specialUnitaryGroup n R : Set (Matrix n n R)) :=
+  isClosed_unitary.inter (isClosed_singleton.preimage continuous_id.matrix_det)
 
 instance [StarRing R] [ContinuousStar R] [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
     CompactSpace (specialUnitaryGroup n R) :=

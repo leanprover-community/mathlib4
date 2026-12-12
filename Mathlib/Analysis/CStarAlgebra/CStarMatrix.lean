@@ -857,15 +857,19 @@ end
 end CStarMatrix
 
 namespace Matrix
+
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
 
-protected lemma isCompact_unitary : IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
+/-- The unitary group of `n × n` matrices over a proper C⋆-algebra is compact.
+See `Matrix.isCompact_unitary` for the version for `RCLike` (which also covers `ℝ`). -/
+protected lemma isCompact_unitary_of_cstarAlgebra :
+    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
   let := CStarAlgebra.spectralOrder A
   let := CStarAlgebra.spectralOrderedRing A
   CStarMatrix.ofMatrixL.toHomeomorph.isCompact_preimage.mpr <|
     isCompact_unitary (E := CStarMatrix n n A)
 
-instance instCompactSpaceUnitary : CompactSpace (unitary (Matrix n n A)) :=
-  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary
+instance instCompactSpaceUnitaryOfCStarAlgebra : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary_of_cstarAlgebra
 
 end Matrix
