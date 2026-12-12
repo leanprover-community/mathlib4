@@ -6,11 +6,8 @@ Authors: Bryan Wang
 module
 
 public import Mathlib.Algebra.Group.Action.End
-<<<<<<< HEAD
-public import Mathlib.GroupTheory.GroupAction.Quotient
-=======
 public import Mathlib.Algebra.Ring.Action.Submonoid
->>>>>>> master
+public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
