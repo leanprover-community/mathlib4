@@ -21,7 +21,7 @@ lemma `CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff`:
 
 @[expose] public section
 
-open CategoryTheory Limits ConcreteCategory
+open CategoryTheory Limits
 
 universe v u w
 
@@ -57,6 +57,7 @@ theorem eqvGen_colimitTypeRel_of_rel (x y : Σ j, F.obj j) :
     · exact (Relation.EqvGen.rel _ _ ⟨f, rfl⟩)
     · exact (Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨g, h⟩))
 
+open ConcreteCategory in
 /-- Recognizing filtered colimits of types. -/
 noncomputable def isColimitOf (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x = t.ι.app i xi)
     (hinj :
@@ -81,6 +82,10 @@ noncomputable def isColimitOf (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x 
         dsimp
         nth_rw 1 [hf x]
         simp [← hm, comp_apply] }
+
+section
+
+open ConcreteCategory
 
 variable [IsFilteredOrEmpty J]
 
@@ -170,5 +175,62 @@ lemma jointly_surjective_of_isColimit₂
   obtain ⟨j₂, x₂, rfl⟩ := Types.jointly_surjective_of_isColimit ht x₂
   exact ⟨max j₁ j₂, F.map (leftToMax _ _) x₁, F.map (rightToMax _ _) x₂,
     congr_hom (t.w (leftToMax j₁ j₂)) x₁, congr_hom (t.w (rightToMax j₁ j₂)) x₂⟩
+
+end
+
+section
+
+variable {F} [IsFiltered J]
+
+attribute [local instance] IsFiltered.nonempty in
+lemma isColimit_eq_of_finite' {t : Cocone F} (ht : IsColimit t)
+    {α : Type*} [Finite α] (j : α → J) (x : (a : α) → F.obj (j a))
+    {l : t.pt} (hx : ∀ a, t.ι.app (j a) (x a) = l) :
+    ∃ (k : J) (x' : F.obj k) (f : (a : α) → j a ⟶ k),
+      ∀ (a : α), F.map (f a) (x a) = x' := by
+  induction α using Finite.induction_empty_option with
+  | @of_equiv α β e h =>
+    obtain ⟨k, x', f, h⟩ := h (j ∘ e) (fun a ↦ x (e a)) (fun a ↦ hx (e a))
+    have hf {a b : α} (h : a = b) : eqToHom (by rw [h]) ≫ f a = f b := by cat_disch
+    refine ⟨k, x', fun b ↦ eqToHom (by simp) ≫ f (e.symm b), fun b ↦ ?_⟩
+    obtain ⟨a, rfl⟩ := e.surjective b
+    simp [← h a, hf]
+  | h_empty =>
+    obtain ⟨j', l', rfl⟩ := Types.jointly_surjective_of_isColimit ht l
+    exact ⟨j', l', by rintro ⟨⟩, by rintro ⟨⟩⟩
+  | @h_option α _ h =>
+    by_cases hα : Nonempty α
+    · obtain ⟨k, x', f, hf⟩ := h (fun a ↦ j (.some a)) (fun _ ↦ x _) (fun _ ↦ hx _)
+      obtain ⟨k', p, q, h'⟩ := (isColimit_eq_iff (ht := ht) (xi := x .none) (xj := x')).1 (by
+        simp [← hf (Classical.arbitrary _), t.w_apply, hx])
+      refine ⟨k', F.map q x', fun a ↦ match a with
+        | Option.none => p
+        | Option.some a => f a ≫ q, fun a ↦ ?_⟩
+      induction a with
+      | none => simpa
+      | some a => simp only [← h', Functor.map_comp, ConcreteCategory.comp_apply, hf]
+    · simp only [not_nonempty_iff] at hα
+      refine ⟨j .none, x .none, fun a ↦ match a with
+        | Option.none => 𝟙 _
+        | Option.some a => (IsEmpty.false a).elim, fun a ↦ ?_⟩
+      induction a with
+      | none => simp
+      | some a => exact (IsEmpty.false a).elim
+
+attribute [local instance] IsFiltered.nonempty in
+lemma isColimit_eq_of_finite {t : Cocone F} (ht : IsColimit t)
+    {α : Type*} [Finite α] (j : α → J) (x : (a : α) → F.obj (j a))
+    (hx : ∀ (a b : α), t.ι.app (j a) (x a) = t.ι.app (j b) (x b)) :
+    ∃ (k : J) (f : (a : α) → j a ⟶ k),
+      ∀ (a b : α), F.map (f a) (x a) = F.map (f b) (x b) := by
+  by_cases hα : Nonempty α
+  · let a : α := Classical.arbitrary _
+    obtain ⟨k, x', f, hf⟩ := isColimit_eq_of_finite' ht j x (fun _ ↦ hx _ a)
+    exact ⟨k, f, fun a b ↦ by simp [hf]⟩
+  · simp only [not_nonempty_iff] at hα
+    exact ⟨Classical.arbitrary _, fun a ↦ (IsEmpty.false a).elim,
+      fun a ↦ (IsEmpty.false a).elim⟩
+
+end
 
 end CategoryTheory.Limits.Types.FilteredColimit
