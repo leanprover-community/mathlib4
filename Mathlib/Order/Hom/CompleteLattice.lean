@@ -644,6 +644,77 @@ theorem symm_dual_comp (g : CompleteLatticeHom βᵒᵈ γᵒᵈ) (f : CompleteL
 
 end CompleteLatticeHom
 
+
+/-! ### Adjoint homs -/
+
+namespace Order
+
+variable {α β : Type*}
+
+to_dual_name_hint Left Right
+
+/-- The right order adjoint (or Galois adjoint) to a morphism between orders. See
+`rightAdj_gc` for the defining Galois connection, in the case that `f` preserves suprema. -/
+@[to_dual /-- The left order adjoint (or Galois adjoint) to a morphism between
+orders. See `leftAdj_gc` for the defining Galois connection, in the case that `f` preserves
+infima. -/]
+def rightAdj [SupSet α] [LE β] (f : α → β) : β → α := (sSup {a | f a ≤ ·})
+
+@[to_dual (attr := simp)]
+theorem rightAdj_apply [SupSet α] [LE β] (f : α → β) (b : β) :
+    rightAdj f b = sSup {a | f a ≤ b} := rfl
+
+@[to_dual (rename := f ↔ g) (reorder := f g)]
+theorem rightAdj_anti [CompleteLattice α] [Preorder β] {f g : α → β} (h : f ≤ g) :
+    rightAdj g ≤ rightAdj f :=
+  fun _ => sSup_le_sSup <| fun x hx => (h x).trans hx
+
+@[to_dual leftAdj_apply_le]
+theorem le_rightAdj_apply [CompleteLattice α] [LE β] {f : α → β} {a : α} {b : β}
+    (h : f a ≤ b) : a ≤ rightAdj f b := le_sSup h
+
+variable [CompleteLattice α] [CompleteLattice β] {F : Type*} [FunLike F α β] [sSupHomClass F α β]
+
+@[to_dual]
+theorem rightAdj_gc (f : F) : GaloisConnection f (rightAdj f) := by
+  intro x y
+  refine ⟨le_rightAdj_apply, fun h => (OrderHomClass.monotone f h).trans ?_⟩
+  simp
+
+@[to_dual (reorder := u l, α β, 3 4) (rename := u ↔ l, α ↔ β) leftAdj_u_eq_l]
+theorem _root_.GaloisConnection.rightAdj_l_eq_u {l : α → β} {u : β → α}
+    (h : GaloisConnection l u) : rightAdj l = u :=
+  funext fun _ ↦
+    (rightAdj_gc (F := sSupHom α β) ⟨l, @h.l_sSup_eq_sSup_image⟩).u_unique h fun _ ↦ rfl
+
+@[to_dual (attr := simp)]
+theorem leftAdj_rightAdj (f : F) : leftAdj (rightAdj f) = f := (rightAdj_gc f).leftAdj_u_eq_l
+
+@[to_dual (attr := simp) (reorder := f g) (rename := f ↔ g)]
+theorem rightAdj_le_rightAdj_iff {f g : F} :
+    rightAdj f ≤ rightAdj g ↔ (g : α → β) ≤ f := by
+  refine ⟨fun h x => ?_, rightAdj_anti⟩
+  grw [(rightAdj_gc g).le_iff_le, (rightAdj_gc f).le_u_l x, h _]
+
+/-- Taking order adjoints defines an equivalence between `sSupHom α β` and `sInfHom β α`. -/
+@[to_dual (attr := simps apply_toFun) /-- Taking order adjoints defines an equivalence between
+`sInfHom α β` and `sSupHom β α`. -/]
+def _root_.sSupHom.adjEquiv : sSupHom α β ≃ sInfHom β α where
+  toFun f := ⟨rightAdj f, fun _ => (rightAdj_gc f).u_sInf_eq_sInf_image⟩
+  invFun g := ⟨leftAdj g, fun _ => (leftAdj_gc g).l_sSup_eq_sSup_image⟩
+  left_inv f := DFunLike.coe_injective <| leftAdj_rightAdj f
+  right_inv g := DFunLike.coe_injective <| rightAdj_leftAdj g
+
+/-- Taking order adjoints defines an order isomorphism between `sSupHom α β` and
+`(sInfHom β α)ᵒᵈ`. -/
+@[to_dual /-- Taking order adjoints defines an order isomorphism between `sInfHom α β` and
+`(sSupHom β α)ᵒᵈ`. -/]
+def _root_.sSupHom.adjOrderIsoDual : sSupHom α β ≃o (sInfHom β α)ᵒᵈ where
+  __ := sSupHom.adjEquiv.trans toDual
+  map_rel_iff' := rightAdj_le_rightAdj_iff
+
+end Order
+
 /-! ### Concrete homs -/
 
 namespace CompleteLatticeHom
