@@ -110,16 +110,16 @@ noncomputable def mulEquiv (g : A ≃+* B) : ClassGroup A ≃* ClassGroup B wher
   -- The `show` forces the type of the injectivity proof to `Function.Injective ⇑(g : A →+* B)`.
   -- Without it, `map_mk0` would no longer apply to `mulEquiv g (mk0 I)` since at implicit
   -- transparency `⇑(g : A →+* B)` is not `⇑g`.
-  toFun := map (g : A →+* B) (show Function.Injective (g : A →+* B) from g.injective)
-  invFun := map (g.symm : B →+* A)
-    (show Function.Injective (g.symm : B →+* A) from g.symm.injective)
+  toFun := map g.toRingHom (show Function.Injective g.toRingHom from g.injective)
+  invFun := map g.symm.toRingHom
+    (show Function.Injective g.symm.toRingHom from g.symm.injective)
   left_inv x := (map_map _ _ _ _ x).trans (by convert map_id x; ext; simp)
   right_inv x := (map_map _ _ _ _ x).trans (by convert map_id x; ext; simp)
   map_mul' := map_mul _
 
 theorem mulEquiv_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     [IsDedekindDomain B] (g : A ≃+* B) (I : (Ideal A)⁰) :
-    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map (g : A →+* B),
+    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map g.toRingHom,
       mem_nonZeroDivisors_iff_ne_zero.mpr <| (Ideal.map_eq_bot_iff_of_injective g.injective).not.mpr
         (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
   simp [map_mk0]

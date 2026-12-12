@@ -87,7 +87,7 @@ If `p` doesn't divide the exponent of `θ`, then `(ℤ / pℤ)[X] / (minpoly θ)
 def ZModXQuotSpanEquivQuotSpan (hp : ¬ p ∣ exponent θ) :
     (ZMod p)[X] ⧸ span {map (Int.castRingHom (ZMod p)) (minpoly ℤ θ)} ≃+*
       𝓞 K ⧸ span {(p : 𝓞 K)} :=
-  (quotientEquivAlgOfEq ℤ (by simp_rw [map_span, RingHom.coe_coe, mapEquiv_apply,
+  (quotientEquivAlgOfEq ℤ (by simp_rw [map_span, RingEquiv.coe_toRingHom, mapEquiv_apply,
       Set.image_singleton, Polynomial.map_map,
       Int.quotientSpanNatEquivZMod_comp_Quotient_mk])).toRingEquiv.trans
     ((quotientEquiv _ _ (mapEquiv (Int.quotientSpanNatEquivZMod p)) rfl).symm.trans
@@ -101,7 +101,7 @@ theorem ZModXQuotSpanEquivQuotSpan_mk_apply (hp : ¬ p ∣ exponent θ) (Q : ℤ
       (map (Int.castRingHom (ZMod p)) Q)) = Ideal.Quotient.mk (span {(p : 𝓞 K)}) (aeval θ Q) := by
   simp_rw [ZModXQuotSpanEquivQuotSpan, algebraMap_int_eq, RingEquiv.trans_apply, RingEquiv.coe_mk,
     AlgEquiv.toEquiv_eq_coe, EquivLike.coe_coe, quotientEquivAlgOfEq_mk, quotientEquiv_symm_apply,
-    quotientMap_mk, RingHom.coe_coe, mapEquiv_symm_apply, Polynomial.map_map,
+    quotientMap_mk, RingEquiv.coe_toRingHom, mapEquiv_symm_apply, Polynomial.map_map,
     Int.quotientSpanNatEquivZMod_comp_castRingHom]
   exact congr_arg (quotientEquivAlgOfEq ℤ (by simp [map_span, -Int.coe_castRingHom])) <|
     quotMapEquivQuotQuotMap_symm_apply (not_dvd_exponent_iff.mp hp).eq_top θ.isIntegral Q
@@ -168,7 +168,7 @@ def ZModXQuotSpanEquivQuotSpanPair (hp : ¬ p ∣ exponent θ) {Q : ℤ[X]}
     (Ideal.quotientEquiv
       (Ideal.map (Ideal.Quotient.mk _) (span {(Polynomial.map (Int.castRingHom (ZMod p)) Q)}))
       (Ideal.map (Ideal.Quotient.mk _) (span {aeval θ Q})) (ZModXQuotSpanEquivQuotSpan hp) (by
-        simp_rw [map_span, Set.image_singleton, RingHom.coe_coe,
+        simp_rw [map_span, Set.image_singleton, RingEquiv.coe_toRingHom,
           ZModXQuotSpanEquivQuotSpan_mk_apply])).trans <|
     (DoubleQuot.quotQuotEquivQuotSup _ _).trans (Ideal.quotEquivOfEq h_eq₂)
 
@@ -193,7 +193,7 @@ private def primesOverSpanEquivMonicFactorsModAux (A : ℤ[X]) :
 private theorem primesOverSpanEquivMonicFactorsModAux_symm_apply (A : ℤ[X]) {Q : (ZMod p)[X]}
     (hQ : Q ∈ (normalizedFactors (map (Int.castRingHom (ZMod p)) A)).toFinset) :
     ((primesOverSpanEquivMonicFactorsModAux A).symm ⟨Q, hQ⟩ : (ℤ ⧸ span {(p : ℤ)})[X]) =
-      Polynomial.map ((Int.quotientSpanNatEquivZMod p).symm) Q := rfl
+      Polynomial.map (Int.quotientSpanNatEquivZMod p).symm.toRingHom Q := rfl
 
 variable [NumberField K]
 
@@ -217,7 +217,7 @@ theorem primesOverSpanEquivMonicFactorsMod_symm_apply (hp : ¬ p ∣ exponent θ
     ((primesOverSpanEquivMonicFactorsMod hp).symm ⟨Q, hQ⟩ : Ideal (𝓞 K)) =
       (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk
         inferInstance (by simp [NeZero.ne p]) (not_dvd_exponent_iff.mp hp).eq_top θ.isIntegral).symm
-        ⟨Q.map (Int.quotientSpanNatEquivZMod p).symm, by
+        ⟨Q.map (Int.quotientSpanNatEquivZMod p).symm.toRingHom, by
           rw [← primesOverSpanEquivMonicFactorsModAux_symm_apply]
           exact ((primesOverSpanEquivMonicFactorsModAux _).symm ⟨Q, hQ⟩).prop⟩ := rfl
 

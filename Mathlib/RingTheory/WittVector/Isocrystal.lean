@@ -80,16 +80,16 @@ def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
 /-- The Frobenius automorphism of `k` induces an endomorphism of `K`. For notation purposes.
 Notation `φ(p, k)` in the `Isocrystal` namespace. -/
 def FractionRing.frobeniusRingHom : K(p, k) →+* K(p, k) :=
-  FractionRing.frobenius p k
+  (FractionRing.frobenius p k).toRingHom
 
 @[inherit_doc]
 scoped[Isocrystal] notation "φ(" p ", " k ")" => WittVector.FractionRing.frobeniusRingHom p k
 
-instance inv_pair₁ : RingHomInvPair φ(p, k) (FractionRing.frobenius p k).symm :=
+instance inv_pair₁ : RingHomInvPair φ(p, k) (FractionRing.frobenius p k).symm.toRingHom :=
   RingHomInvPair.of_ringEquiv (FractionRing.frobenius p k)
 
-instance inv_pair₂ : RingHomInvPair ((FractionRing.frobenius p k).symm : K(p, k) →+* K(p, k))
-    (FractionRing.frobenius p k) :=
+instance inv_pair₂ : RingHomInvPair (FractionRing.frobenius p k).symm.toRingHom
+    (FractionRing.frobenius p k).toRingHom :=
   RingHomInvPair.of_ringEquiv (FractionRing.frobenius p k).symm
 
 /-- The Frobenius automorphism of `k`, as a linear map -/

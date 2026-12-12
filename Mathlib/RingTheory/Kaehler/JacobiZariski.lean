@@ -80,7 +80,7 @@ lemma Cotangent.surjective_map_ofComp :
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
   rw [← map_ofComp_ker Q P,
-    Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
+    Ideal.mem_map_iff_of_surjective (Q.ofComp P).toAlgHom.toRingHom] at this
   · obtain ⟨x, hx', rfl⟩ := this
     exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
   · exact toAlgHom_ofComp_surjective Q P
@@ -114,7 +114,7 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← RingHom.coe_coe, ← Ideal.map_mul,
+    rw [pow_two, ← map_ofComp_ker (P := P), ← AlgHom.coe_toRingHom, ← Ideal.map_mul,
       Ideal.mem_map_iff_of_surjective] at hx
     swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
@@ -132,12 +132,12 @@ lemma Cotangent.exact :
     refine (show Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ≤ _ from ?_) hz
     rw [Ideal.map_le_iff_le_comap]
     rintro w hw
-    simp only [AlgHom.toRingHom_eq_coe, Ideal.mem_comap, RingHom.coe_coe,
-      Submodule.mem_map, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.coe_subtype,
-      Subtype.exists, exists_and_right, exists_eq_right,
-      toExtension_Ring]
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Submodule.mem_map, Submodule.mem_comap,
+      Submodule.restrictScalars_mem, Submodule.coe_subtype, Subtype.exists, exists_and_right,
+      exists_eq_right, toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, AlgHom.coe_toRingHom,
+        Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl

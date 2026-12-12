@@ -94,8 +94,8 @@ theorem ker_eval {s : S} (hs : IsIntegral R s) :
     RingHom.ker ((Polynomial.aeval s).toRingHom : R[X] →+* S) =
     Ideal.span ({minpoly R s} : Set R[X]) := by
   ext p
-  simp_rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-    isIntegrallyClosed_dvd_iff hs, ← Ideal.mem_span_singleton]
+  simp_rw [RingHom.mem_ker, AlgHom.coe_toRingHom, isIntegrallyClosed_dvd_iff hs,
+    ← Ideal.mem_span_singleton]
 
 /-- If an element `x` is a root of a nonzero polynomial `p`, then the degree of `p` is at least the
 degree of the minimal polynomial of `x`. See also `minpoly.degree_le_of_ne_zero` which relaxes the

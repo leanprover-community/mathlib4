@@ -757,7 +757,7 @@ the morphism `Spec (S ⊗[R] T) ⟶ Spec T` obtained by applying `Spec.map` to t
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_inv_snd :
     (pullbackSpecIso R S T).inv ≫ pullback.snd _ _ =
-      Spec.map (ofHom (R := T) (S := S ⊗[R] T) (toRingHom includeRight)) :=
+      Spec.map (ofHom (R := T) (S := S ⊗[R] T) includeRight.toRingHom) :=
   limit.isoLimitCone_inv_π _ _
 
 /--
@@ -784,7 +784,7 @@ is the second projection.
 -/
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_hom_snd :
-    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom (toRingHom includeRight)) = pullback.snd _ _ := by
+    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom includeRight.toRingHom) = pullback.snd _ _ := by
   rw [← pullbackSpecIso_inv_snd, Iso.hom_inv_id_assoc]
 
 @[reassoc (attr := simp)]
@@ -809,7 +809,7 @@ lemma diagonal_SpecMap :
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom) ≫
         (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
-    AlgHom.toRingHom_eq_coe, Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
+    Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (x ⊗ₜ[R] 1); simp
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (1 ⊗ₜ[R] x); simp
 

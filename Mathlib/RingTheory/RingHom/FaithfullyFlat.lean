@@ -62,8 +62,8 @@ lemma stableUnderComposition : StableUnderComposition FaithfullyFlat := by
 lemma of_bijective (hf : Function.Bijective f) : f.FaithfullyFlat := by
   rw [iff_flat_and_comap_surjective]
   refine ⟨.of_bijective hf, fun p ↦ ?_⟩
-  use p.comap ((RingEquiv.ofBijective f hf).symm : _ →+* _)
-  have : ((RingEquiv.ofBijective f hf).symm : _ →+* _).comp f = id R := by
+  use p.comap (RingEquiv.ofBijective f hf).symm.toRingHom
+  have : (RingEquiv.ofBijective f hf).symm.toRingHom.comp f = id R := by
     ext
     exact (RingEquiv.ofBijective f hf).injective (by simp)
   rw [← PrimeSpectrum.comap_comp_apply, this, PrimeSpectrum.comap_id]

@@ -82,7 +82,7 @@ theorem Polynomial.lift_of_splits {F K L : Type*} [Field F] [Field K] [Field L] 
     have : FiniteDimensional F Ks := ((Submodule.fg_iff_finiteDimensional _).1
       (fg_adjoin_of_finite s.finite_toSet H3)).of_subalgebra_toSubmodule
     let := fieldOfFiniteDimensional F Ks
-    let := (f : Ks →+* L).toAlgebra
+    let := f.toRingHom.toAlgebra
     have H5 : IsIntegral Ks a := H1.tower_top
     have H6 : ((minpoly Ks a).map (algebraMap Ks L)).Splits := by
       refine Splits.of_dvd H2 (map_ne_zero (minpoly.ne_zero H1)) ?_

@@ -94,7 +94,7 @@ noncomputable def mapPiLocalization : PiLocalization R →+* PiLocalization S :=
     Pi.evalRingHom _ (⟨_, I.isMaximal.comap_bijective f hf⟩ : MaximalSpectrum R)
 
 theorem mapPiLocalization_naturality :
-    (mapPiLocalization f hf).comp (toPiLocalization R) =
+    (mapPiLocalization f hf).comp (toPiLocalization R).toRingHom =
       (toPiLocalization S).toRingHom.comp f := by
   ext r I
   change Localization.localRingHom _ _ _ rfl (algebraMap _ _ r) = algebraMap _ _ (f r)
@@ -114,8 +114,8 @@ theorem mapPiLocalization_comp :
 set_option backward.isDefEq.respectTransparency false in
 theorem mapPiLocalization_bijective : Function.Bijective (mapPiLocalization f hf) := by
   let f := RingEquiv.ofBijective f hf
-  let e := RingEquiv.ofRingHom (mapPiLocalization f hf)
-    (mapPiLocalization (f.symm : S →+* R) f.symm.bijective) ?_ ?_
+  let e := RingEquiv.ofRingHom (mapPiLocalization f.toRingHom hf)
+    (mapPiLocalization f.symm.toRingHom f.symm.bijective) ?_ ?_
   · exact e.bijective
   · rw [← mapPiLocalization_comp]
     simp_rw [RingEquiv.comp_symm, mapPiLocalization_id]
@@ -229,7 +229,8 @@ noncomputable def mapPiLocalization : PiLocalization R →+* PiLocalization S :=
     (Localization.localRingHom _ I.asIdeal f rfl).comp (Pi.evalRingHom _ (comap f I))
 
 theorem mapPiLocalization_naturality :
-    (mapPiLocalization f).comp (toPiLocalization R) = (toPiLocalization S).toRingHom.comp f := by
+    (mapPiLocalization f).comp (toPiLocalization R).toRingHom =
+      (toPiLocalization S).toRingHom.comp f := by
   ext r I
   change Localization.localRingHom _ _ _ rfl (algebraMap _ _ r) = algebraMap _ _ (f r)
   simp_rw [← IsLocalization.mk'_one (M := (I.asIdeal.comap f).primeCompl),
@@ -247,7 +248,8 @@ theorem mapPiLocalization_comp (g : S →+* P) :
 theorem mapPiLocalization_bijective (hf : Function.Bijective f) :
     Function.Bijective (mapPiLocalization f) := by
   let f := RingEquiv.ofBijective f hf
-  let e := RingEquiv.ofRingHom (mapPiLocalization (f : R →+* S)) (mapPiLocalization f.symm) ?_ ?_
+  let e := RingEquiv.ofRingHom (mapPiLocalization f.toRingHom)
+    (mapPiLocalization f.symm.toRingHom) ?_ ?_
   · exact e.bijective
   · rw [← mapPiLocalization_comp, RingEquiv.comp_symm, mapPiLocalization_id]
   · rw [← mapPiLocalization_comp, RingEquiv.symm_comp, mapPiLocalization_id]

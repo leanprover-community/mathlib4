@@ -44,7 +44,7 @@ def map (I : HomogeneousIdeal 𝒜) : HomogeneousIdeal ℬ where
       Ideal.add_mem, *]
     | mem a ha =>
       obtain ⟨a, ha, rfl⟩ := ha
-      simp only [GradedRingHom.toRingHom_eq_toRingHom, GradedRingHom.coe_toRingHom]
+      simp only [GradedRingHom.coe_toRingHom]
       rw [← f.map_directSumDecompose]
       exact Ideal.mem_map_of_mem _ (I.is_homogeneous' _ ha)
     | smul a₁ a₂ ha₂ ih =>

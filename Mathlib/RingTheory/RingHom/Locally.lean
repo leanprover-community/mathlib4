@@ -183,7 +183,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma locally_respectsIso (hPi : RespectsIso P) : RespectsIso (Locally P) where
   left {R S T} _ _ _ f e := fun ⟨s, hsone, hs⟩ ↦ by
     refine ⟨e '' s, ?_, ?_⟩
-    · rw [← RingHom.coe_coe, ← Ideal.map_span, hsone, Ideal.map_top]
+    · rw [← RingHom.coe_ofClass, ← Ideal.map_span, hsone, Ideal.map_top]
     · rintro - ⟨a, ha, rfl⟩
       let e' : Localization.Away a ≃+* Localization.Away (e a) :=
         IsLocalization.ringEquivOfRingEquiv _ _ e (Submonoid.map_powers e a)
@@ -290,11 +290,11 @@ lemma locally_isStableUnderBaseChange (hPi : RespectsIso P) (hPb : IsStableUnder
   apply IsStableUnderBaseChange.mk (locally_respectsIso hPi)
   introv hf
   rw [locally_iff_span_eq_top, eq_top_iff,
-    ← Ideal.map_top (RingHomClass.toRingHom Algebra.TensorProduct.includeRight),
+    ← Ideal.map_top Algebra.TensorProduct.includeRight.toRingHom,
     ← hf.span_eq_top, Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg
   apply Ideal.subset_span
-  simp only [← IsScalarTower.algebraMap_eq, Set.mem_ofPred_eq, coe_coe,
+  simp only [← IsScalarTower.algebraMap_eq, Set.mem_ofPred_eq, AlgHom.coe_toRingHom,
     Algebra.TensorProduct.includeRight_apply] at hg ⊢
   let e := IsLocalization.Away.tensorProductEquivTMulRight R S g (Localization.Away g)
   rw [← e.toAlgHom.comp_algebraMap]

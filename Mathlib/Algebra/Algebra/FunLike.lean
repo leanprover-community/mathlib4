@@ -63,7 +63,7 @@ theorem coeAlgHom_apply (f : F) : coeAlgHom R F f = f := rfl
 theorem coe_coeAlgHom : (coeAlgHom R F : F → α → β) = DFunLike.coe := rfl
 
 @[simp, norm_cast]
-theorem toRingHom_coeAlgHom : (coeAlgHom R F : F →+* α → β) = coeRingHom F := rfl
+theorem toRingHom_coeAlgHom : (coeAlgHom R F).toRingHom = coeRingHom F := rfl
 
 @[simp, norm_cast]
 theorem toLinearMap_coeAlgHom : (coeAlgHom R F : F →ₗ[R] α → β) = coeLinearMap R F := rfl
@@ -74,7 +74,7 @@ variable (R F) in
 def evalAlgHom (x : α) : F →ₐ[R] β := (Pi.evalAlgHom R _ x).comp (coeAlgHom R F)
 
 @[simp, norm_cast]
-theorem toRingHom_evalAlgHom (x : α) : (evalAlgHom R F x : F →+* β) = evalRingHom F x := rfl
+theorem toRingHom_evalAlgHom (x : α) : (evalAlgHom R F x).toRingHom = evalRingHom F x := rfl
 
 @[simp, norm_cast]
 theorem toLinearMap_evalAlgHom (x : α) : (evalAlgHom R F x : F →ₗ[R] β) = evalLinearMap R F x := rfl

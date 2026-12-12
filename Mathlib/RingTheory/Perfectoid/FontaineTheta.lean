@@ -137,7 +137,7 @@ It is the composition of the following ring homomorphisms.
 -/
 def fontaineThetaModPPow (n : ℕ) : 𝕎 R♭ →+* R ⧸ 𝔭 ^ (n + 1) :=
   (ghostComponentModPPow n).comp (((WittVector.map (PreTilt.coeff 0))).comp
-    (WittVector.map ((_root_.frobeniusEquiv (R♭) p).symm ^ n : R♭ →+* R♭)))
+    (WittVector.map ((_root_.frobeniusEquiv (R♭) p).symm ^ n).toRingHom))
 
 @[simp]
 theorem fontaineThetaModPPow_teichmuller (n : ℕ) (x : R♭) :
@@ -180,7 +180,7 @@ theorem mk_fontaineTheta (x : 𝕎 R♭) :
   apply_fun Ideal.quotEquivOfEq (pow_one (p : R) ▸ Ideal.span_singleton_pow (p : R) 1) at this
   simp only [quotEquivOfEq_mk] at this
   rw [this]
-  simp [fontaineThetaModPPow, ghostComponent_apply, RingHom.one_def]
+  simp [fontaineThetaModPPow, ghostComponent_apply]
 
 @[simp]
 theorem fontaineTheta_teichmuller (x : R♭) : fontaineTheta R p (teichmuller p x) = x.untilt := by

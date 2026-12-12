@@ -112,11 +112,10 @@ lemma eval_zero_det_det : eval 0 (f.polyToMatrix (cornerAddX M k).det).det = (f 
 lemma eval_zero_comp_det :
     eval 0 (comp m m n n R[X] <| (cornerAddX M k).map f.polyToMatrix).det =
       (comp m m n n R <| M.map f).det := by
-  simp_rw [← coe_evalRingHom, RingHom.map_det, ← compRingEquiv_apply,
-    ← RingHom.coe_coe (compRingEquiv ..), ← RingHom.mapMatrix_apply, ← RingHom.comp_apply,
-    ← RingHom.comp_assoc, evalRingHom_mapMatrix_comp_compRingEquiv, RingHom.comp_assoc,
-    RingHom.mapMatrix_comp, evalRingHom_mapMatrix_comp_polyToMatrix, ← RingHom.mapMatrix_comp,
-    RingHom.comp_apply]
+  simp_rw [← coe_evalRingHom, RingHom.map_det, ← compRingEquiv_apply, ← RingEquiv.coe_toRingHom,
+    ← RingHom.mapMatrix_apply, ← RingHom.comp_apply, ← RingHom.comp_assoc,
+    evalRingHom_mapMatrix_comp_compRingEquiv, RingHom.comp_assoc, RingHom.mapMatrix_comp,
+    evalRingHom_mapMatrix_comp_polyToMatrix, ← RingHom.mapMatrix_comp, RingHom.comp_apply]
   congr with i j
   simp [cornerAddX, diagonal, apply_ite]
 
@@ -191,7 +190,7 @@ theorem LinearMap.det_restrictScalars [AddCommGroup A] [Module R A] [Module S A]
   · rw [det_eq_one_of_not_module_finite (Module.not_finite_of_infinite_basis bA), map_one,
       det_eq_one_of_not_module_finite (Module.not_finite_of_infinite_basis (bS.smulTower bA))]
   rw [Algebra.norm_eq_matrix_det bS, ← AlgHom.coe_toRingHom, ← det_toMatrix bA, det_det,
-    ← det_toMatrix (bS.smulTower' bA), restrictScalars_toMatrix, RingHom.coe_coe]
+    ← det_toMatrix (bS.smulTower' bA), restrictScalars_toMatrix, AlgHom.coe_toRingHom]
 
 /-- Let A/S/R be a tower of finite free tower of rings (with R and S commutative).
 Then $\text{Norm}_{A/R} = \text{Norm}_{A/S} \circ \text{Norm}_{S/R}$. -/

@@ -128,7 +128,7 @@ lemma ZariskisMainProperty.trans [Algebra S T] [IsScalarTower R S T] (p : Ideal 
   obtain ⟨k, hk⟩ := Hs a
   refine ⟨k + n, ?_⟩
   convert_to IsIntegral R (algebraMap S T ((s ^ ((m + 1) * n) * (s ^ m * t) ^ k * (s ^ k * a))))
-  · simp only [AlgHom.toRingHom_eq_coe, Algebra.toRingHom_ofId] at ha
+  · simp only [Algebra.toRingHom_ofId] at ha
     simp only [map_pow, map_mul, ha, pow_add, mul_pow]
     ring
   · exact .algebraMap (.mul ((hs.pow _).mul (hm.pow _)) hk)
@@ -172,11 +172,10 @@ lemma isIntegral_of_isIntegralElem_of_monic_of_natDegree_lt
     refine isIntegral_trans (A := R₂) (algebraMap S St t) ?_
     obtain ⟨q, hq, hq'⟩ := ht
     refine ⟨q.map (aeval ⟨_, Algebra.self_mem_adjoin_singleton _ _⟩).toRingHom, hq.map _, ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, eval₂_map, ← map_zero (algebraMap S St), ← hq',
-      hom_eval₂]
+    rw [eval₂_map, ← map_zero (algebraMap S St), ← hq', hom_eval₂]
     congr 1
     refine ringHom_ext (fun a ↦ ?_) ?_
-    · simp only [RingHom.comp_apply, RingHom.coe_coe, AlgHom.toRingHom_eq_coe, ← algebraMap_eq,
+    · simp only [RingHom.comp_apply, AlgHom.coe_toRingHom, ← algebraMap_eq,
         AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
     · simp
   simpa using IsLocalization.Away.isIntegral_of_isIntegral_map t
@@ -207,14 +206,14 @@ lemma exists_isIntegral_leadingCoeff_pow_smul_sub_of_isIntegralElem_of_mul_mem_r
     simp +zetaDelta [RingHom.algebraMap_toAlgebra, IsLocalization.Away.map, ← algebraMap_apply R S])
   have ha : IsUnit (algebraMap R R' a) := IsLocalization.Away.algebraMap_isUnit a
   have H : (aeval ((algebraMap S S') (φ X))).toRingHom.comp (mapRingHom (algebraMap R R')) =
-    (algebraMap S S').comp φ := by ext <;>
+    (algebraMap S S').comp φ.toRingHom := by ext <;>
       simp [-Polynomial.algebraMap_apply, ← Polynomial.algebraMap_eq]
   obtain ⟨q, hq⟩ := exists_isIntegral_sub_of_isIntegralElem_of_mul_mem_range (R := R')
     (aeval (algebraMap S S' (φ X))) (algebraMap S S' t)
     (C ha.unit⁻¹.val * p.map (algebraMap _ _)) (by
       obtain ⟨q, hqm, hq⟩ := ht
       refine ⟨q.map (mapRingHom (algebraMap _ _)), hqm.map _, ?_⟩
-      rw [eval₂_map, H, ← hom_eval₂, ← AlgHom.toRingHom_eq_coe, hq, map_zero]) (by
+      rw [eval₂_map, H, ← hom_eval₂, hq, map_zero]) (by
       nontriviality R'
       simp [Monic, leadingCoeff_C_mul_of_isUnit,
         leadingCoeff_map_of_leadingCoeff_ne_zero _ ha.ne_zero, a]) (by
@@ -387,7 +386,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_au
   have hf₄ : f.IsIntegral := by
     have : f = (g.restrictScalars R).comp ((Algebra.TensorProduct.comm _ _ _).toAlgHom.comp
         (IsScalarTower.toAlgHom _ _ _)) := by ext; simp [g]
-    simp only [this, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom, ← RingHom.comp_assoc]
+    simp only [this, AlgHom.toRingHom_comp, ← RingHom.comp_assoc]
     refine .trans _ _ (algebraMap_isIntegral_iff.mpr inferInstance) ?_
     exact RingHom.isIntegral_of_surjective _
       (hf₁.comp (Algebra.TensorProduct.comm _ _ _).surjective)
@@ -631,7 +630,7 @@ private lemma ZariskisMainProperty.of_algHom_mvPolynomial
         · rw [← Nat.sub_add_cancel (s.le_sup has), pow_add, mul_assoc]
           exact (hr.pow _).mul (hm _)
       · refine .of_comp_finiteType (f := algebraMap R _) ?_
-        rw [AlgHom.toRingHom_eq_coe, φ.comp_algebraMap, RingHom.finiteType_algebraMap]
+        rw [φ.comp_algebraMap, RingHom.finiteType_algebraMap]
         exact ⟨(Subalgebra.fg_top _).mpr ⟨_, rfl⟩⟩
     refine this.trans _ ⟨⟨r, hrR'⟩, hrp, ?_⟩
     suffices ⊤ ≤ R'.saturation (.powers r) (by simpa [Submonoid.powers_le]) by

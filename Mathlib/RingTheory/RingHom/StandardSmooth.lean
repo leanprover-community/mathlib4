@@ -84,7 +84,7 @@ lemma IsStandardSmoothOfRelativeDimension.id :
   Algebra.IsStandardSmoothOfRelativeDimension.id R
 
 lemma IsStandardSmoothOfRelativeDimension.equiv (e : R ≃+* S) :
-    IsStandardSmoothOfRelativeDimension 0 (e : R →+* S) := by
+    IsStandardSmoothOfRelativeDimension 0 e.toRingHom := by
   algebraize [e.toRingHom]
   exact Algebra.IsStandardSmoothOfRelativeDimension.of_algebraMap_bijective e.bijective
 
@@ -228,11 +228,10 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
     span_range_relation_eq_ker := by
       calc
         _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
-        _ = Ideal.map (e.toRingEquiv.symm) P.ker := by
+        _ = Ideal.map e.symm.toRingHom P.ker := by
           rw [← Ideal.map_span, P.span_range_relation_eq_ker]
-          simp
         _ = _ := by
-          rw [Ideal.map_symm]
+          rw [← AlgEquiv.toRingHom_symm_toRingEquiv, Ideal.map_symm]
           exact congr(RingHom.ker $H).symm
     map := _
     map_inj := Function.injective_id }

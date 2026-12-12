@@ -409,7 +409,7 @@ theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) 
 theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F R S]
     [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
-  ⟨fun I => Ideal.IsPrincipal.of_comap (RingHomClass.toRingHom f) hf I⟩
+  ⟨fun I => Ideal.IsPrincipal.of_comap (.ofClass f) hf I⟩
 
 theorem isPrincipalIdealRing_prod_iff :
     IsPrincipalIdealRing (R × S) ↔ IsPrincipalIdealRing R ∧ IsPrincipalIdealRing S where

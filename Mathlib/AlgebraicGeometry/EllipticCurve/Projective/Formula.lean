@@ -882,39 +882,39 @@ variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebr
   [IsScalarTower R S B] (f : A →ₐ[S] B) (P Q : Fin 3 → A)
 
 lemma baseChange_negY : (W'⁄B).negY (f ∘ P) = f ((W'⁄A).negY P) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_dblU [Algebra R F] [Algebra S F] [IsScalarTower R S F] [Algebra R K] [Algebra S K]
     [IsScalarTower R S K] (f : F →ₐ[S] K) (P : Fin 3 → F) :
     (W'⁄K).dblU (f ∘ P) = f ((W'⁄F).dblU P) := by
-  rw [← RingHom.coe_coe, ← map_dblU, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblU, map_baseChange]
 
 lemma baseChange_dblZ : (W'⁄B).dblZ (f ∘ P) = f ((W'⁄A).dblZ P) := by
-  rw [← RingHom.coe_coe, ← map_dblZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblZ, map_baseChange]
 
 lemma baseChange_dblX : (W'⁄B).dblX (f ∘ P) = f ((W'⁄A).dblX P) := by
-  rw [← RingHom.coe_coe, ← map_dblX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblX, map_baseChange]
 
 lemma baseChange_negDblY : (W'⁄B).negDblY (f ∘ P) = f ((W'⁄A).negDblY P) := by
-  rw [← RingHom.coe_coe, ← map_negDblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negDblY, map_baseChange]
 
 lemma baseChange_dblY : (W'⁄B).dblY (f ∘ P) = f ((W'⁄A).dblY P) := by
-  rw [← RingHom.coe_coe, ← map_dblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblY, map_baseChange]
 
 lemma baseChange_dblXYZ : (W'⁄B).dblXYZ (f ∘ P) = f ∘ (W'⁄A).dblXYZ P := by
-  rw [← RingHom.coe_coe, ← map_dblXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblXYZ, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f ∘ P) (f ∘ Q) = f ((W'⁄A).addX P Q) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY : (W'⁄B).negAddY (f ∘ P) (f ∘ Q) = f ((W'⁄A).negAddY P Q) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f ∘ P) (f ∘ Q) = f ((W'⁄A).addY P Q) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_addXYZ : (W'⁄B).addXYZ (f ∘ P) (f ∘ Q) = f ∘ (W'⁄A).addXYZ P Q := by
-  rw [← RingHom.coe_coe, ← map_addXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addXYZ, map_baseChange]
 
 end Projective
 

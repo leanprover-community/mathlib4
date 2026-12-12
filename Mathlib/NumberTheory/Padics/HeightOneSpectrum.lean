@@ -93,14 +93,14 @@ variable {R : Type*} [CommRing R] [Algebra R ℚ] [IsIntegralClosure R ℤ ℚ]
 /-- If `v : HeightOneSpectrum R` then `natGenerator v` is the generator in `ℕ` of the corresponding
 ideal in `ℤ`. -/
 noncomputable def natGenerator (v : HeightOneSpectrum R) : ℕ :=
-  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ)) |>.natAbs
+  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom) |>.natAbs
 
 theorem span_natGenerator (v : HeightOneSpectrum R) :
-    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
+    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom := by
   simp [natGenerator]
 
 theorem natGenerator_dvd_iff (v : HeightOneSpectrum R) {n : ℕ} :
-    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
+    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom := by
   rw [← span_natGenerator, Ideal.mem_span_singleton]
   exact Int.ofNat_dvd.symm
 
@@ -115,7 +115,7 @@ noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes where
   toFun v := ⟨natGenerator v, prime_natGenerator v⟩
   invFun p :=
     have h : Prime ((Ideal.span {(p.val : ℤ)}).map
-        (IsIntegralClosure.intEquiv R |>.symm : ℤ →+* R)) :=
+        (IsIntegralClosure.intEquiv R).symm.toRingHom) :=
       Ideal.map_prime_of_equiv (IsIntegralClosure.intEquiv R |>.symm)
         (by simp [← Nat.prime_iff_prime_int, p.property])
         (by simp [p.property.ne_zero])
@@ -123,7 +123,7 @@ noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes where
   left_inv v := by
     simp only [Ideal.map_symm]
     congr
-    rw [← v.asIdeal.comap_map_of_bijective (RingHomClass.toRingHom <| IsIntegralClosure.intEquiv R)
+    rw [← v.asIdeal.comap_map_of_bijective (IsIntegralClosure.intEquiv R).toRingHom
       (IsIntegralClosure.intEquiv R).bijective, ← span_natGenerator]
   right_inv p := by
     simp only [Ideal.map_symm, natGenerator, HeightOneSpectrum.ofPrime_asIdeal]

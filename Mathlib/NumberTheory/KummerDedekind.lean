@@ -227,7 +227,7 @@ theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
   rw [OrderIso.ofHomInv_apply]
   erw [IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
   dsimp only
-  rw [map_span, image_singleton, map_span, image_singleton, coe_coe,
+  rw [map_span, image_singleton, map_span, image_singleton, RingEquiv.coe_toRingHom,
     quotMapEquivQuotQuotMap_symm_apply, span_union, span_eq, sup_comm,
     ← image_singleton, ← map_span, Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective,
     Ideal.mk_ker]

@@ -64,11 +64,12 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The map `R[X₁, ..., Xₙ] → S` factors via `T`, because the `bᵢ` are in `I`. -/
 def hom : D.T →ₐ[R] S := Ideal.Quotient.liftₐ _ (aeval P.val) <| by
-  rw [← RingHom.coe_coe (aeval P.val)]
+  rw [← AlgHom.coe_toRingHom (aeval P.val)]
   simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le, Set.range_subset_iff]
   intro i
   simpa only [Generators.toExtension_Ring, Generators.toExtension_commRing, Function.comp_apply,
-    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply, RingHom.coe_coe] using (D.f _).property
+    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply, AlgHom.coe_toRingHom]
+    using (D.f _).property
 
 instance : Algebra D.T S := D.hom.toAlgebra
 
@@ -146,8 +147,8 @@ lemma tensorCotangentHom_tmul (x : D.presLeft.toExtension.ker) :
       .mk ⟨x.val, D.ker_presLeft_le x.property⟩ := by
   simp_rw +instances [tensorCotangentHom, LinearMap.liftBaseChange_tmul, one_smul, presLeft,
     Extension.Cotangent.map_mk, Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom,
-    toAlgHom_fhom, AlgHom.toRingHom_eq_coe, AlgHom.id_toRingHom, toExtension_Ring,
-    toExtension_commRing, toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
+    toAlgHom_fhom, AlgHom.toRingHom_id, toExtension_Ring, toExtension_commRing,
+    toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
 
 /-- The backwards direction of the isomorphism `S ⊗[T] J/J² ≃ₗ[S] I/I²`. -/
 def tensorCotangentInv : P.toExtension.Cotangent →ₗ[S] S ⊗[D.T] D.presLeft.toExtension.Cotangent :=
@@ -317,7 +318,7 @@ lemma basis_apply [Nontrivial S] (r : Unit ⊕ σ) :
   · rw [basis_inr, cotangentEquivProd_symm_apply, cotangentCompLocalizationAwayEquiv_symm_inl,
       basisLeft, Module.Basis.map_apply, tensorCotangentEquiv_symm_apply,
       LinearMap.liftBaseChange_tmul, one_smul, Extension.Cotangent.map_mk]
-    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom, AlgHom.toRingHom_eq_coe]
+    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom]
     congr! 2 with x
     simp [pres, Presentation.comp_relation_inr, kerGen, presLeft, Generators.toComp_toAlgHom]
     rfl

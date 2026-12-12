@@ -304,32 +304,34 @@ lemma map_nonsingular (hf : Function.Injective f) (x y : R) :
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
   [IsScalarTower R S B] (f : A →ₐ[S] B)
 
-lemma map_baseChange : (W⁄A).map f = W⁄B :=
+lemma map_baseChange : (W⁄A).map f.toRingHom = W⁄B :=
   WeierstrassCurve.map_baseChange W f
 
-lemma baseChange_polynomial : (W⁄B).polynomial = (W⁄A).polynomial.map (mapRingHom f) := by
+lemma baseChange_polynomial : (W⁄B).polynomial = (W⁄A).polynomial.map (mapRingHom f.toRingHom) := by
   rw [← map_polynomial, map_baseChange]
 
 variable {W} in
 lemma Equation.baseChange {x y : A} (h : (W⁄A).Equation x y) : (W⁄B).Equation (f x) (f y) := by
   convert Equation.map f.toRingHom h using 1
-  rw [AlgHom.toRingHom_eq_coe, map_baseChange]
+  rw [map_baseChange]
 
 variable {f} in
 lemma baseChange_equation (hf : Function.Injective f) (x y : A) :
     (W⁄B).Equation (f x) (f y) ↔ (W⁄A).Equation x y := by
-  rw [← map_equation _ hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
+  rw [← map_equation _ hf, map_baseChange, AlgHom.coe_toRingHom]
 
-lemma baseChange_polynomialX : (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f) := by
+lemma baseChange_polynomialX :
+    (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f.toRingHom) := by
   rw [← map_polynomialX, map_baseChange]
 
-lemma baseChange_polynomialY : (W⁄B).polynomialY = (W⁄A).polynomialY.map (mapRingHom f) := by
+lemma baseChange_polynomialY :
+    (W⁄B).polynomialY = (W⁄A).polynomialY.map (mapRingHom f.toRingHom) := by
   rw [← map_polynomialY, map_baseChange]
 
 variable {f} in
 lemma baseChange_nonsingular (hf : Function.Injective f) (x y : A) :
     (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄A).Nonsingular x y := by
-  rw [← map_nonsingular _ hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
+  rw [← map_nonsingular _ hf, map_baseChange, AlgHom.coe_toRingHom]
 
 end Affine
 

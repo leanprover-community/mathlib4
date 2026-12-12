@@ -134,6 +134,12 @@ instance : BialgEquivClass (A ≃ₐc[R] B) R A B where
 
 instance : CoeOut (A ≃ₐc[R] B) (A ≃ₐ[R] B) where coe := toAlgEquiv
 
+/-- The ring homomorphism underlying a bialgebra equivalence. -/
+def toRingHom (f : A ≃ₐc[R] B) : A →+* B := .ofClass f
+
+@[simp]
+lemma coe_toRingHom (f : A ≃ₐc[R] B) : ⇑f.toRingHom = f := rfl
+
 @[simp]
 theorem toBialgHom_inj {e₁ e₂ : A ≃ₐc[R] B} : e₁.toBialgHom = e₂.toBialgHom ↔ e₁ = e₂ :=
   toBialgHom_injective.eq_iff
@@ -284,8 +290,14 @@ lemma symm_apply_apply (e : A ≃ₐc[R] B) : ∀ x, e.symm (e x) = x := e.toEqu
 @[simp] lemma symm_comp (e : A ≃ₐc[R] B) : e.symm.toBialgHom.comp e.toBialgHom = .id R A :=
   BialgHom.coe_toAlgHom_injective e.toAlgEquiv.symm_comp
 
-lemma toRingEquiv_toRingHom (e : A ≃ₐc[R] B) : ((e : A ≃+* B) : A →+* B) = e := rfl
-@[simp] lemma toAlgEquiv_toRingHom (e : A ≃ₐc[R] B) : ((e : A ≃ₐ[R] B) : A →+* B) = e := rfl
+lemma toRingHom_toRingEquiv (e : A ≃ₐc[R] B) : (e : A ≃+* B).toRingHom = e.toRingHom := rfl
+@[simp] lemma toRingHom_toAlgEquiv (e : A ≃ₐc[R] B) : (e : A ≃ₐ[R] B).toRingHom = e.toRingHom := rfl
+
+@[deprecated toRingHom_toRingEquiv +typeChanged (since := "2026-12-09")]
+lemma toRingEquiv_toRingHom (e : A ≃ₐc[R] B) : RingHom.ofClass (e : A ≃+* B) = .ofClass e := rfl
+
+@[deprecated toRingHom_toAlgEquiv +typeChanged (since := "2026-12-09")]
+lemma toAlgEquiv_toRingHom (e : A ≃ₐc[R] B) : RingHom.ofClass (e : A ≃ₐ[R] B) = .ofClass e := rfl
 
 /-- If a bialgebra morphism has an inverse, it is a bialgebra isomorphism. -/
 def ofBialgHom (f : A →ₐc[R] B) (g : B →ₐc[R] A) (h₁ : f.comp g = BialgHom.id R B)

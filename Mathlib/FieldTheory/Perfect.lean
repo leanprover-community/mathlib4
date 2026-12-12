@@ -194,12 +194,12 @@ theorem frobenius_apply_frobeniusEquiv_symm (x : R) :
 
 @[simp]
 theorem frobenius_comp_frobeniusEquiv_symm :
-    (frobenius R p).comp (frobeniusEquiv R p).symm = RingHom.id R := by
+    (frobenius R p).comp (frobeniusEquiv R p).symm.toRingHom = RingHom.id R := by
   ext; simp
 
 @[simp]
 theorem frobeniusEquiv_symm_comp_frobenius :
-    ((frobeniusEquiv R p).symm : R →+* R).comp (frobenius R p) = RingHom.id R := by
+    (frobeniusEquiv R p).symm.toRingHom.comp (frobenius R p) = RingHom.id R := by
   ext; simp
 
 @[simp]
@@ -269,9 +269,9 @@ end commute
 theorem injective_pow_p {x y : R} (h : x ^ p = y ^ p) : x = y := (frobeniusEquiv R p).injective h
 
 lemma polynomial_expand_eq (f : R[X]) :
-    expand R p f = (f.map (frobeniusEquiv R p).symm) ^ p := by
-  rw [← (f.map (S := R) (frobeniusEquiv R p).symm).map_frobenius_expand p, map_expand, map_map,
-    frobenius_comp_frobeniusEquiv_symm, map_id]
+    expand R p f = (f.map (frobeniusEquiv R p).symm.toRingHom) ^ p := by
+  rw [← (f.map (S := R) (frobeniusEquiv R p).symm.toRingHom).map_frobenius_expand p, map_expand,
+    map_map, frobenius_comp_frobeniusEquiv_symm, map_id]
 
 @[simp]
 theorem not_irreducible_expand (R p) [CommSemiring R] [Fact p.Prime] [CharP R p] [PerfectRing R p]

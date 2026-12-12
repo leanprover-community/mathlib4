@@ -54,7 +54,7 @@ instance instFiniteOrig [Module.Finite R M] : Module.Finite R <| AEval R M a :=
   inferInstanceAs <| Module.Finite R M
 
 noncomputable instance instModulePolynomial : Module R[X] <| AEval R M a :=
-  compHom M ((aeval a : R[X] →ₐ[R] A) : R[X] →+* A)
+  compHom M (aeval a : R[X] →ₐ[R] A).toRingHom
 
 variable (R M)
 /--

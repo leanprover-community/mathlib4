@@ -248,7 +248,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [FormallyEtale K A]
     [Algebra K B] [EssFiniteType K B] [FormallyEtale K B] [IsSepClosed K]
     (f : A →ₐ[K] B) (x : A) (p : PrimeSpectrum B) :
-    equivPiOfIsSepClosed K A x (p.comap f) = equivPiOfIsSepClosed K B (f x) p := by
+    equivPiOfIsSepClosed K A x (p.comap f.toRingHom) = equivPiOfIsSepClosed K B (f x) p := by
   dsimp [equivPiOfIsSepClosed]
   simp only [Equiv.piCongrLeft_symm_apply, AlgEquiv.piCongrRight_apply,
     IsArtinianRing.primeSpectrumEquivMaximalSpectrum_apply_asIdeal, PrimeSpectrum.comap_asIdeal,

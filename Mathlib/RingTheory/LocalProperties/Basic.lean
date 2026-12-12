@@ -234,7 +234,7 @@ lemma RingHom.OfLocalizationSpan.mk (hP : RingHom.RespectsIso P)
   let _ := fun r : R => (Localization.awayMap (algebraMap R S) r).toAlgebra
   refine H s hs (fun r hr ↦ ?_)
   have : algebraMap (Localization.Away r) (Localization.Away r ⊗[R] S) =
-      ((IsLocalization.Away.tensorRightEquiv S r (Localization.Away r)).symm : _ →+* _).comp
+      ((IsLocalization.Away.tensorRightEquiv S r (Localization.Away r)).symm).toRingHom.comp
         (algebraMap (Localization.Away r) (Localization.Away (algebraMap R S r))) := by
     apply IsLocalization.ringHom_ext (Submonoid.powers r)
     ext
@@ -337,11 +337,11 @@ lemma RingHom.LocalizationAwayPreserves.respectsIso
     have : IsLocalization.Away (f 1) T :=
       IsLocalization.away_of_isUnit_of_bijective _ (by simp) (Equiv.refl _).bijective
     convert hP f 1 R T hf
-    have : RingHomInvPair (e : R →+* S) e.symm := RingHomInvPair.of_ringEquiv _
+    have : RingHomInvPair e.toRingHom e.symm.toRingHom := RingHomInvPair.of_ringEquiv _
     have : (IsLocalization.Away.map R T f 1).comp e.symm.toRingHom = f :=
       IsLocalization.map_comp ..
     conv_lhs => rw [← this, RingHom.comp_assoc]
-    simp only [RingEquiv.toRingHom_eq_coe, RingHomCompTriple.comp_eq]
+    simp [RingHomCompTriple.comp_eq]
 
 lemma RingHom.StableUnderCompositionWithLocalizationAway.respectsIso
     (hP : StableUnderCompositionWithLocalizationAway P) :
@@ -442,9 +442,8 @@ lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization
   intro r
   obtain ⟨T, _, _, _, hT⟩ := hT r
   convert hP'.1 _ (Localization.algEquiv (R := S) (Submonoid.powers (r : S)) T).symm.toRingEquiv hT
-  rw [← RingHom.comp_assoc, RingEquiv.toRingHom_eq_coe,
-    AlgEquiv.toRingEquiv_toRingHom, Localization.coe_algEquiv_symm, IsLocalization.map_comp,
-    RingHom.comp_id]
+  rw [← RingHom.comp_assoc, AlgEquiv.toRingHom_toRingEquiv, Localization.toRingHom_symm_algEquiv,
+    IsLocalization.map_comp, RingHom.comp_id]
 
 section
 

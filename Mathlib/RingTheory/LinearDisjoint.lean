@@ -587,8 +587,8 @@ theorem exists_field_of_isDomain_of_injective (A : Type v) [CommRing A] (B : Typ
   ⟨K, inferInstance, inferInstance,
     i.comp Algebra.TensorProduct.includeLeft,
     i.comp Algebra.TensorProduct.includeRight,
-    hi.comp (Algebra.TensorProduct.includeLeft_injective hb),
-    hi.comp (Algebra.TensorProduct.includeRight_injective ha), by
+    hi.comp (Algebra.TensorProduct.includeLeft_injective (S := R) hb),
+    hi.comp (Algebra.TensorProduct.includeRight_injective (R := R) ha), by
       simpa only [AlgHom.range_comp] using (include_range R A B).map i hi⟩
 
 /-- If `A ⊗[R] B` is a field, then `A` and `B` are linearly disjoint. -/

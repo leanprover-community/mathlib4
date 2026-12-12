@@ -225,7 +225,7 @@ theorem ext {f g : Perfection R p} (h : ∀ n, coeff R p n f = coeff R p n g) : 
   extMonoid h
 
 @[simp] lemma pthRoot_eq_symm_frobeniusEquiv :
-    pthRoot R p = RingHomClass.toRingHom (frobeniusEquiv _ p).symm := by
+    pthRoot R p = (frobeniusEquiv _ p).symm.toRingHom := by
   ext : 1
   simpa [RingEquiv.eq_symm_apply] using ext <| coeffMonoidHom_pow_p' _
 
@@ -237,7 +237,7 @@ lemma coe_pthRoot_eq_symm_frobeniusEquiv : ⇑(pthRoot R p) = (frobeniusEquiv _ 
 lemma pthRootMonoidHom_eq_pthRoot : ⇑(pthRootMonoidHom R p) = pthRoot R p := rfl
 
 lemma pthRootMonoidHom_eq_symm_frobeniusEquiv :
-    ⇑(pthRootMonoidHom R p) = RingHomClass.toRingHom (frobeniusEquiv _ p).symm := by
+    ⇑(pthRootMonoidHom R p) = (frobeniusEquiv _ p).symm.toRingHom := by
   simp
 
 lemma coeff_toMonoidHom (n : ℕ) : (coeff R p n).toMonoidHom = coeffMonoidHom R p n := rfl
@@ -321,8 +321,8 @@ any homomorphism `R →+* S` can be lifted to a homomorphism `R →+* Perfection
 noncomputable def lift (R : Type u₁) [CommSemiring R] [CharP R p] [PerfectRing R p]
     (S : Type u₂) [CommSemiring S] [CharP S p] : (R →+* S) ≃ (R →+* Perfection S p) where
   toFun f :=
-    { toFun := fun r => ⟨fun n => f (((frobeniusEquiv R p).symm : R →+* R)^[n] r),
-        fun n => by rw [← f.map_pow, Function.iterate_succ_apply', RingHom.coe_coe,
+    { toFun := fun r => ⟨fun n => f ((frobeniusEquiv R p).symm.toRingHom^[n] r),
+        fun n => by rw [← f.map_pow, Function.iterate_succ_apply', RingEquiv.coe_toRingHom,
           frobeniusEquiv_symm_pow_p]⟩
       map_one' := ext fun _ => congr(f $(iterate_map_one ..)).trans f.map_one
       map_mul' := fun _ _ =>
@@ -398,7 +398,7 @@ variable {R : Type u₁} [CommSemiring R] [CharP R p]
 variable {P : Type u₃} [CommSemiring P] [CharP P p] [PerfectRing P p]
 
 /-- Create a `PerfectionMap` from an isomorphism to the perfection. -/
-theorem mk' {f : P →+* R} (g : P ≃+* Perfection R p) (hfg : Perfection.lift p P R f = g) :
+theorem mk' {f : P →+* R} (g : P ≃+* Perfection R p) (hfg : Perfection.lift p P R f = g.toRingHom) :
     PerfectionMap p f :=
   { injective := fun x y hxy =>
       g.injective <|
@@ -441,7 +441,7 @@ theorem comp_equiv {π : P →+* R} (m : PerfectionMap p π) (x : P) :
     Perfection.coeff R p 0 (m.equiv x) = π x := rfl
 
 theorem comp_equiv' {π : P →+* R} (m : PerfectionMap p π) :
-    (Perfection.coeff R p 0).comp ↑m.equiv = π :=
+    (Perfection.coeff R p 0).comp m.equiv.toRingHom = π :=
   RingHom.ext fun _ => rfl
 
 theorem comp_symm_equiv {π : P →+* R} (m : PerfectionMap p π) (f : Perfection R p) :
@@ -449,7 +449,7 @@ theorem comp_symm_equiv {π : P →+* R} (m : PerfectionMap p π) (f : Perfectio
   (m.comp_equiv _).symm.trans <| congr_arg _ <| m.equiv.apply_symm_apply f
 
 theorem comp_symm_equiv' {π : P →+* R} (m : PerfectionMap p π) :
-    π.comp ↑m.equiv.symm = Perfection.coeff R p 0 :=
+    π.comp m.equiv.symm.toRingHom = Perfection.coeff R p 0 :=
   RingHom.ext m.comp_symm_equiv
 
 variable (p R P)
@@ -461,14 +461,14 @@ where `P` is any perfection of `S`. -/
 noncomputable def lift [PerfectRing R p] (S : Type u₂) [CommSemiring S] [CharP S p] (P : Type u₃)
     [CommSemiring P] [CharP P p] [PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π) :
     (R →+* S) ≃ (R →+* P) where
-  toFun f := RingHom.comp ↑m.equiv.symm <| Perfection.lift p R S f
+  toFun f := RingHom.comp m.equiv.symm.toRingHom <| Perfection.lift p R S f
   invFun f := π.comp f
   left_inv f := by
     simp_rw [← RingHom.comp_assoc, comp_symm_equiv']
     exact (Perfection.lift p R S).symm_apply_apply f
   right_inv f :=
     RingHom.ext fun x => m.equiv.injective <| (m.equiv.apply_symm_apply _).trans
-      <| show Perfection.lift p R S (π.comp f) x = RingHom.comp (↑m.equiv) f x from
+      <| show Perfection.lift p R S (π.comp f) x = RingHom.comp m.equiv.toRingHom f x from
         RingHom.ext_iff.1 (by rw [← Equiv.eq_symm_apply]; rfl) _
 
 variable {R p}

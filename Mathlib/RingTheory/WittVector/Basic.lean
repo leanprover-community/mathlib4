@@ -329,7 +329,11 @@ def ghostEquiv : 𝕎 R ≃+* (ℕ → R) :=
   { (ghostMap : 𝕎 R →+* ℕ → R), ghostEquiv' p R with }
 
 @[simp]
-theorem ghostEquiv_coe : (ghostEquiv p R : 𝕎 R →+* ℕ → R) = ghostMap :=
+theorem toRingHom_ghostEquiv : (ghostEquiv p R).toRingHom = ghostMap :=
+  rfl
+
+@[deprecated toRingHom_ghostEquiv +typeChanged (since := "2026-12-10")]
+theorem ghostEquiv_coe : RingHom.ofClass (ghostEquiv p R) = ghostMap :=
   rfl
 
 theorem ghostMap.bijective_of_invertible : Function.Bijective (ghostMap : 𝕎 R → ℕ → R) :=

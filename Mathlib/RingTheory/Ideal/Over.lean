@@ -159,7 +159,7 @@ theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap
     exact (over_def Q p).trans <|
       congrFun (congrArg comap f.comp_algebraMap.symm) _
 
-theorem LiesOver.of_eq_map_equiv [P.LiesOver p] (σ : B ≃ₐ[A] C) (h : Q = P.map σ) :
+theorem LiesOver.of_eq_map_equiv [P.LiesOver p] (σ : B ≃ₐ[A] C) (h : Q = P.map σ.toRingHom) :
     Q.LiesOver p := by
   apply of_eq_comap p (σ.symm : C →ₐ[A] B) (Q := P)
   rw [h]
@@ -171,10 +171,10 @@ instance LiesOver.smul [SMulCommClass G A B] [h : P.LiesOver p] : (g • P).Lies
 
 variable (P) (Q)
 
-instance comap_liesOver [Q.LiesOver p] (f : B →ₐ[A] C) : (Q.comap (f : B →+* C)).LiesOver p :=
+instance comap_liesOver [Q.LiesOver p] (f : B →ₐ[A] C) : (Q.comap f.toRingHom).LiesOver p :=
   LiesOver.of_eq_comap p f rfl
 
-instance map_equiv_liesOver [P.LiesOver p] (σ : B ≃ₐ[A] C) : (P.map (σ : B →+* C)).LiesOver p :=
+instance map_equiv_liesOver [P.LiesOver p] (σ : B ≃ₐ[A] C) : (P.map σ.toRingHom).LiesOver p :=
   LiesOver.of_eq_map_equiv p σ rfl
 
 end Semiring
@@ -317,7 +317,7 @@ variable {P} {E : Type*} (σ : B ≃ₐ[A] C)
 
 /-- An `A ⧸ p`-algebra isomorphism between `B ⧸ P` and `C ⧸ Q` induced by an `A`-algebra
   isomorphism between `B` and `C`, where `Q = σ P`. -/
-def algEquivOfEqMap (h : Q = P.map σ) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) :=
+def algEquivOfEqMap (h : Q = P.map σ.toRingHom) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) :=
   .ofCommutes (quotientEquiv P Q (.ofClass σ) h) <| by
     rintro ⟨x⟩
     exact congrArg (Ideal.Quotient.mk Q) (AlgHomClass.commutes σ x)

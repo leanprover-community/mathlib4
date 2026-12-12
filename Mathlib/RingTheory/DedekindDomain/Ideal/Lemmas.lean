@@ -455,7 +455,7 @@ theorem map_prime_of_equiv {R : Type*} [CommRing R] [IsDedekindDomain R]
     (f : T ≃+* R) {I : Ideal T} (hI : Prime I) (h : I ≠ ⊥) : Prime (I.map f.toRingHom) := by
   rw [prime_iff_isPrime h] at hI
   exact (prime_iff_isPrime <|
-    (I.map_eq_bot_iff_of_injective (f := (f : T →+* R)) f.injective).not.2 h).2
+    (I.map_eq_bot_iff_of_injective (f := f.toRingHom) f.injective).not.2 h).2
     (map_isPrime_of_equiv _)
 
 end Ideal
@@ -581,13 +581,13 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism between `HeightOneSpectrum`s of isomorphic rings. -/
 @[simps]
 def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpectrum S) where
-  toFun := HeightOneSpectrum.comap e.symm e.symm.surjective
-  invFun := HeightOneSpectrum.comap e e.surjective
+  toFun := HeightOneSpectrum.comap e.symm.toRingHom e.symm.surjective
+  invFun := HeightOneSpectrum.comap e.toRingHom e.surjective
   left_inv x := by ext; simp
   right_inv x := by
     ext
     rw [← Ideal.map_comap_eq_self_of_equiv e x.asIdeal]
-    simp only [comap_asIdeal, Ideal.mem_comap, RingHom.coe_coe, Ideal.symm_apply_mem_of_equiv_iff]
+    simp
 
 theorem RingEquiv.nontrivial_heightOneSpectrum {R S : Type*} [CommRing R] [CommRing S]
     [Nontrivial (HeightOneSpectrum S)] (e : R ≃+* S) : Nontrivial (HeightOneSpectrum R) :=
@@ -658,8 +658,8 @@ variable [IsDedekindDomain R] (f : R ⧸ I ≃+* A ⧸ J)
 /-- The bijection between ideals of `R` dividing `I` and the ideals of `A` dividing `J` induced by
   an isomorphism `f : R/I ≅ A/J`. -/
 def idealFactorsEquivOfQuotEquiv : { p : Ideal R | p ∣ I } ≃o { p : Ideal A | p ∣ J } := by
-  have f_surj : Function.Surjective (f : R ⧸ I →+* A ⧸ J) := f.surjective
-  have fsym_surj : Function.Surjective (f.symm : A ⧸ J →+* R ⧸ I) := f.symm.surjective
+  have f_surj : Function.Surjective f.toRingHom := f.surjective
+  have fsym_surj : Function.Surjective f.symm.toRingHom := f.symm.surjective
   refine OrderIso.ofHomInv (idealFactorsFunOfQuotHom f_surj) (idealFactorsFunOfQuotHom fsym_surj)
     ?_ ?_
   · simpa using! idealFactorsFunOfQuotHom_comp fsym_surj f_surj

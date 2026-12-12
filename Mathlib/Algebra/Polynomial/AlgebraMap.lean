@@ -155,7 +155,7 @@ This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
 -/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
-  toRingHom := eval₂RingHom' f b hf
+  toRingHom := eval₂RingHom' f.toRingHom b hf
   commutes' _ := (eval₂_C _ _).trans (f.commutes _)
 
 section Map
@@ -168,7 +168,7 @@ def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
   commutes' := by simp
 
 @[simp]
-theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f :=
+theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f.toRingHom :=
   rfl
 
 @[simp]
@@ -177,7 +177,7 @@ theorem mapAlgHom_id : mapAlgHom (AlgHom.id R A) = AlgHom.id R (Polynomial A) :=
 
 @[simp]
 theorem toRingHom_mapAlgHom (f : A →ₐ[R] B) :
-    ↑(mapAlgHom f : _ →ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
+    (mapAlgHom f).toRingHom = mapRingHom f.toRingHom :=
   rfl
 
 @[simp]
@@ -206,7 +206,7 @@ def mapAlgEquiv (f : A ≃ₐ[R] B) : Polynomial A ≃ₐ[R] Polynomial B :=
   AlgEquiv.ofAlgHom (mapAlgHom f.toAlgHom) (mapAlgHom f.symm.toAlgHom) (by simp) (by simp)
 
 @[simp]
-theorem coe_mapAlgEquiv (f : A ≃ₐ[R] B) : ⇑(mapAlgEquiv f) = map f :=
+theorem coe_mapAlgEquiv (f : A ≃ₐ[R] B) : ⇑(mapAlgEquiv f) = map f.toRingHom :=
   rfl
 
 @[simp]
@@ -215,7 +215,7 @@ theorem mapAlgEquiv_id : mapAlgEquiv (@AlgEquiv.refl R A _ _ _) = AlgEquiv.refl 
 
 @[simp]
 theorem toRingHom_mapAlgEquiv (f : A ≃ₐ[R] B) :
-    ↑(mapAlgEquiv f : _ ≃ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
+    (mapAlgEquiv f).toRingHom = mapRingHom f.toRingHom :=
   rfl
 
 @[simp]
@@ -473,8 +473,13 @@ theorem coe_aeval_eq_eval (r : R) : (aeval r : R[X] → R) = eval r :=
   rfl
 
 @[simp]
+theorem toRingHom_aeval_eq_evalRingHom (x : R) :
+    (aeval x : R[X] →ₐ[R] R).toRingHom = evalRingHom x :=
+  rfl
+
+@[deprecated toRingHom_aeval_eq_evalRingHom +typeChanged (since := "2026-12-09")]
 theorem coe_aeval_eq_evalRingHom (x : R) :
-    ((aeval x : R[X] →ₐ[R] R) : R[X] →+* R) = evalRingHom x :=
+    RingHom.ofClass (aeval x : R[X] →ₐ[R] R) = evalRingHom x :=
   rfl
 
 @[simp]
@@ -564,13 +569,14 @@ theorem aevalTower_C (x : R) : aevalTower g y (C x) = g x :=
   eval₂_C _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y : R[X] →+* A').comp C = g :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R R[X] x) = g x :=
   eval₂_C _ _
 
-theorem aevalTower_comp_algebraMap : (aevalTower g y : R[X] →+* A').comp (algebraMap R R[X]) = g :=
+theorem aevalTower_comp_algebraMap :
+    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g.toRingHom :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) : aevalTower g y (IsScalarTower.toAlgHom S R R[X] x) = g x :=

@@ -413,7 +413,7 @@ theorem continuousMapEval_bijective : Bijective (continuousMapEval X 𝕜) := by
     simpa only [continuousMapEval_apply_apply, ContinuousMap.comp_apply, coe_mk, Ne,
       RCLike.ofReal_inj] using
       ((fx (Set.mem_singleton x)).symm ▸ (fy (Set.mem_singleton y)).symm ▸ zero_ne_one : f x ≠ f y)
-  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff ((φ : C(X, 𝕜) →+* 𝕜).ker)).mp inferInstance
+  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff ((toRingHom φ).ker)).mp inferInstance
     refine ⟨x, CharacterSpace.ext_ker <| Ideal.ext fun f => ?_⟩
     simpa using SetLike.ext_iff.mp hx f
 
