@@ -108,7 +108,7 @@ noncomputable def localization : G' ⊣ F' :=
         have eq := adj.right_triangle_components X₂
         rw [NatTrans.comp_app, NatTrans.comp_app, whiskerLeft_app, whiskerRight_app,
           Localization.η_app, Functor.associator_inv_app, id_comp, F'.map_comp, F'.map_comp]
-        erw [← (Localization.ε _ _ _ _ _ _).naturality_assoc, Localization.ε_app,
+        erw [← (Localization.ε ..).naturality_assoc, Localization.ε_app,
           assoc, assoc, ← F'.map_comp_assoc, Iso.hom_inv_id_app, F'.map_id, id_comp,
           ← NatTrans.naturality, ← L₁.map_comp_assoc, eq, L₁.map_id, id_comp,
           Iso.inv_hom_id_app]
