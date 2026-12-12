@@ -306,7 +306,7 @@ def sliceSizes : ℕ → MLList Id ℕ+
   | n =>
     if h : 0 < n then
       have : n / 2 < n := Nat.div_lt_self h (by decide : 1 < 2)
-      .cons ⟨_, h⟩ (sliceSizes <| n / 2)
+      .cons (.mk _ h) (sliceSizes <| n / 2)
     else .nil
 
 /--

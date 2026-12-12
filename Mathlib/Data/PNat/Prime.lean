@@ -21,7 +21,7 @@ namespace Nat.Primes
 
 /-- The canonical map from `Nat.Primes` to `ℕ+` -/
 @[coe] def toPNat : Nat.Primes → ℕ+ :=
-  fun p => ⟨(p : ℕ), p.property.pos⟩
+  fun p => .mk (p : ℕ) p.property.pos
 
 instance coePNat : Coe Nat.Primes ℕ+ :=
   ⟨toPNat⟩
@@ -46,15 +46,15 @@ open Nat
 /-- The greatest common divisor (gcd) of two positive natural numbers,
   viewed as positive natural number. -/
 def gcd (n m : ℕ+) : ℕ+ :=
-  ⟨Nat.gcd (n : ℕ) (m : ℕ), Nat.gcd_pos_of_pos_left (m : ℕ) n.pos⟩
+  .mk (Nat.gcd (n : ℕ) (m : ℕ)) (Nat.gcd_pos_of_pos_left (m : ℕ) n.pos)
 
 /-- The least common multiple (lcm) of two positive natural numbers,
   viewed as positive natural number. -/
 def lcm (n m : ℕ+) : ℕ+ :=
-  ⟨Nat.lcm (n : ℕ) (m : ℕ), by
+  .mk (Nat.lcm (n : ℕ) (m : ℕ)) <| by
     let h := mul_pos n.pos m.pos
     rw [← gcd_mul_lcm (n : ℕ) (m : ℕ), mul_comm] at h
-    exact pos_of_dvd_of_pos (Dvd.intro (Nat.gcd (n : ℕ) (m : ℕ)) rfl) h⟩
+    exact pos_of_dvd_of_pos (Dvd.intro (Nat.gcd (n : ℕ) (m : ℕ)) rfl) h
 
 @[simp, norm_cast]
 theorem gcd_coe (n m : ℕ+) : (gcd n m : ℕ) = Nat.gcd n m :=
@@ -144,7 +144,7 @@ theorem Prime.not_dvd_one {p : ℕ+} : p.Prime → ¬p ∣ 1 := fun pp : p.Prime
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_prime_and_dvd {n : ℕ+} (hn : n ≠ 1) : ∃ p : ℕ+, p.Prime ∧ p ∣ n := by
   obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (mt coe_eq_one_iff.mp hn)
-  exists (⟨p, Nat.Prime.pos hp.left⟩ : ℕ+); rw [dvd_iff]; apply hp
+  exists PNat.mk p (Nat.Prime.pos hp.left); rw [dvd_iff]; apply hp
 
 end Prime
 

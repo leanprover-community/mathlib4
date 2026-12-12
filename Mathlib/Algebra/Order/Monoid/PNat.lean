@@ -22,6 +22,6 @@ set_option doc.verso.suggestions false
 @[simps]
 def PNat.equivNonZeroDivisorsNat : ℕ+ ≃*o nonZeroDivisors ℕ where
   toFun x := ⟨x.val, by simp⟩
-  invFun x := ⟨x.val, by simp [Nat.pos_iff_ne_zero]⟩
+  invFun x := .mk x.val (by simp [Nat.pos_iff_ne_zero])
   map_mul' := by simp
   map_le_map_iff' := by simp

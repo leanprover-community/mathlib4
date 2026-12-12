@@ -225,7 +225,7 @@ def LucasLehmerTest (p : ℕ) : Prop :=
 
 /-- `q` is defined as the minimum factor of `mersenne p`, bundled as an `ℕ+`. -/
 def q (p : ℕ) : ℕ+ :=
-  ⟨Nat.minFac (mersenne p), Nat.minFac_pos (mersenne p)⟩
+  .mk (Nat.minFac (mersenne p)) (Nat.minFac_pos (mersenne p))
 
 -- It would be nice to define this as (ℤ/qℤ)[x] / (x^2 - 3),
 -- obtaining the ring structure for free,

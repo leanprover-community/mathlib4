@@ -344,7 +344,7 @@ def affineOpenCover : (Proj 𝒜).AffineOpenCover :=
   intro z hz
   rw [← DirectSum.sum_support_decompose 𝒜 z]
   refine Ideal.sum_mem _ fun c hc ↦ if hc0 : c = 0 then ?_ else
-    Ideal.subset_span ⟨⟨⟨c, Nat.pos_iff_ne_zero.mpr hc0⟩, _⟩, rfl⟩
+    Ideal.subset_span ⟨⟨.mk c (Nat.pos_iff_ne_zero.mpr hc0), _⟩, rfl⟩
   convert Ideal.zero_mem _
   subst hc0
   exact hz

@@ -902,7 +902,7 @@ theorem repr_opow (o₁ o₂) [NF o₁] [NF o₂] : repr (o₁ ^ o₂) = repr o�
       by_cases h : m = 0
       · simp only [opowAux2, opow_def, e₁, h, r₁, r₂, OfNat.ofNat, Zero.zero, One.one,
           repr]
-        simp [opow_add, opow_mul]
+        simp [opow_add, opow_mul, PNat.mk_one]
       simp only [opow_def, opowAux2, e₁, r₁, e₂, r₂, repr,
           Nat.cast_succ, _root_.zero_add, add_zero]
       rw [opow_add, opow_mul, opow_omega0 (by simpa [Nat.one_le_iff_ne_zero])

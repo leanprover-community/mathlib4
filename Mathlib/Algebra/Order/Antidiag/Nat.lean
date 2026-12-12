@@ -41,8 +41,8 @@ This is `Nat.divisorsAntidiagonal` without a special case for `n = 0`. -/
   let divisorsAntidiagonal (n : ℕ+) : Finset (ℕ+ × ℕ+) :=
     (Nat.divisorsAntidiagonal n).attach.map
       ⟨fun x =>
-        (⟨x.val.1, Nat.pos_of_mem_divisors <| Nat.fst_mem_divisors_of_mem_antidiagonal x.prop⟩,
-        ⟨x.val.2, Nat.pos_of_mem_divisors <| Nat.snd_mem_divisors_of_mem_antidiagonal x.prop⟩),
+        (.mk x.val.1 (Nat.pos_of_mem_divisors <| Nat.fst_mem_divisors_of_mem_antidiagonal x.prop),
+        .mk x.val.2 (Nat.pos_of_mem_divisors <| Nat.snd_mem_divisors_of_mem_antidiagonal x.prop)),
       fun _ _ h => Subtype.ext <| Prod.ext (congr_arg (·.1.val) h) (congr_arg (·.2.val) h)⟩
   have mem_divisorsAntidiagonal {n : ℕ+} (x : ℕ+ × ℕ+) :
     x ∈ divisorsAntidiagonal n ↔ x.1 * x.2 = n := by
@@ -61,7 +61,7 @@ namespace Nat
 `n = 0`. -/
 def finMulAntidiag (d : ℕ) (n : ℕ) : Finset (Fin d → ℕ) :=
   if hn : 0 < n then
-    (Finset.finAntidiagonal d (Additive.ofMul (α := ℕ+) ⟨n, hn⟩)).map <|
+    (Finset.finAntidiagonal d (Additive.ofMul (α := ℕ+) (.mk n hn))).map <|
       .arrowCongrRight <| Additive.toMul.toEmbedding.trans ⟨PNat.val, PNat.coe_injective⟩
   else
     ∅
@@ -82,7 +82,7 @@ theorem mem_finMulAntidiag {d n : ℕ} {f : Fin d → ℕ} :
     · rintro ⟨a, ha_mem, rfl⟩
       exact ⟨ha_mem, h.ne.symm⟩
     · rintro ⟨rfl, _⟩
-      refine ⟨fun i ↦ ⟨f i, ?_⟩, rfl, funext fun _ => rfl⟩
+      refine ⟨fun i ↦ .mk (f i) ?_, rfl, funext fun _ => rfl⟩
       apply Nat.pos_of_ne_zero
       exact Finset.prod_ne_zero_iff.mp h.ne.symm _ (mem_univ _)
   · simp only [not_lt, nonpos_iff_eq_zero] at h

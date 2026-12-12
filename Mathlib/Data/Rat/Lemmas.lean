@@ -332,7 +332,7 @@ section PNatDen
 
 /-- Denominator as `ℕ+`. -/
 def pnatDen (x : ℚ) : ℕ+ :=
-  ⟨x.den, x.pos⟩
+  .mk x.den x.pos
 
 @[simp]
 theorem coe_pnatDen (x : ℚ) : (x.pnatDen : ℕ) = x.den :=
