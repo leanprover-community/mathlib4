@@ -219,6 +219,14 @@ theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
   ⟨(toMeasurable μ sᶜ)ᶜ, compl_subset_comm.2 <| subset_toMeasurable _ _,
     (measurableSet_toMeasurable _ _).compl, compl_toMeasurable_compl_ae_eq h⟩
 
+/-- A null measurable singleton of positive mass is measurable. -/
+theorem measurableSet_singleton_of_measure_ne_zero {a : α}
+    (h : NullMeasurableSet ({a} : Set α) μ) (ha : μ {a} ≠ 0) : MeasurableSet ({a} : Set α) := by
+  obtain ⟨t, hts, ht, hae⟩ := h.exists_measurable_subset_ae_eq
+  rcases subset_singleton_iff_eq.1 hts with rfl | rfl
+  · exact absurd ((measure_congr hae).symm.trans measure_empty) ha
+  · exact ht
+
 end NullMeasurableSet
 
 open NullMeasurableSet
