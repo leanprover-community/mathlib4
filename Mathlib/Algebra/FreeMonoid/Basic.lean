@@ -14,6 +14,9 @@ public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Data.List.Basic
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free monoid over a given alphabet
 
@@ -166,12 +169,12 @@ def toListEquiv : FreeMonoid α ≃ List α where
   toFun := toList
   invFun := ofList
 
-/-! ### Length -/
+/-! # Length -/
 
 section Length
 variable {a : FreeMonoid α}
 
-/-- The length of a free monoid element: 1.length = 0 and (a * b).length = a.length + b.length -/
+/-- The length of a free monoid element: 1.length = 0 and (a \* b).length = a.length + b.length -/
 @[to_additive (attr := deprecated "use `a.toList.length` instead" (since := "2026-10-23"))
 /-- The length of a free additive monoid element: 0.length = 0 and
 (a + b).length = a.length + b.length -/]
@@ -276,7 +279,7 @@ theorem mulRecOn_of_mul {motive : FreeMonoid α → Sort*} (x : α) (xs : FreeMo
 @[to_additive, deprecated (since := "2026-10-23")] alias recOn_one := mulRecOn_one
 @[to_additive, deprecated (since := "2026-10-23")] alias recOn_of_mul := mulRecOn_of_mul
 
-/-! ### Induction -/
+/-! # Induction -/
 
 section InductionPrinciples
 
@@ -401,7 +404,7 @@ theorem of_smul (f : α → β → β) (x : α) (y : β) :
     (haveI := mkMulAction f
     of x • y) = f x y := rfl
 
-/-! ### map -/
+/-! # map -/
 
 section Map
 variable {f : α → β} {a b : FreeMonoid α}
@@ -475,7 +478,7 @@ theorem map_surjective {f : α → β} : Function.Surjective (map f) ↔ Functio
 
 end Map
 
-/-! ### reverse -/
+/-! # reverse -/
 
 section Reverse
 /-- Reverse the symbols in a `FreeMonoid α`. -/

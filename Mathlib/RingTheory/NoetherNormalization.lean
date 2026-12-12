@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.Data.List.Indexes
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Noether normalization lemma
 
@@ -46,12 +49,12 @@ Finally We use induction to prove there is an injective map from `k[X_0,...,X_{s
 to `k[X_0,...,X_(n-1)]/I`.The case `n=0` is trivial.
 For `n+1`, if `I = 0` there is nothing to do.
 Otherwise, `hom2` induces a map `φ` by quotient kernel.
-We use the inductive hypothesis on k[X_1,...,X_n] and the kernel of `hom2` to get `s, g`.
+We use the inductive hypothesis on k\[X\_1,...,X\_n\] and the kernel of `hom2` to get `s, g`.
 Composing `φ` and `g` we get the desired map since both `φ` and `g` are injective and integral.
 
 ## References
 
-* <https://stacks.math.columbia.edu/tag/00OW>
+* [https://stacks.math.columbia.edu/tag/00OW](https://stacks.math.columbia.edu/tag/00OW)
 
 ## TODO
 

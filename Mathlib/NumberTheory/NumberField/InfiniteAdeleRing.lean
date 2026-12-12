@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The infinite adele ring of a number field
 
@@ -30,7 +33,7 @@ finite product of completions over its infinite places.
 
 ## References
 
-* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -108,7 +111,7 @@ theorem mixedEmbedding_eq_algebraMap_comp {x : K} :
 /--
 _Weak approximation for the infinite adele ring_
 
-The number field $K$ is dense in the infinite adele ring $\prod_v K_v$.
+The number field $K$ is dense in the infinite adele ring $`\prod_v K_v`.
 -/
 theorem denseRange_algebraMap [NumberField K] : DenseRange <| algebraMap K K∞ := by
   have h : ⇑(algebraMap K K∞) = (Pi.map fun v (x : WithAbs v.val) => (x : v.Completion)) ∘

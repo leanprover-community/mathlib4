@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 
 -- Don't warn about the lake import: the above file has almost no imports, and this PR has been
 -- benchmarked.
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.style.header false
 
 meta section
@@ -49,15 +52,17 @@ inductive StyleError where
   /-- The bare string "Adaptation note" (or variants thereof):
   instead, the `#adaptation_note` command should be used. -/
   | adaptationNote
-  /-- A line ends with windows line endings (\r\n) instead of unix ones (\n). -/
+  /--   A line ends with windows line endings (\\r\\n) instead of unix ones (\\n). -/
   | windowsLineEnding
   /-- A line contains a space before a semicolon -/
   | semicolon
   /-- A unicode character was used that isn't allowed -/
   | unwantedUnicode (c : Char)
-  /-- Unicode variant selectors are used in a bad way.
+  /--
+  Unicode variant selectors are used in a bad way.
+
   * `s` is the string containing the unicode character and any unicode variant selector following it
-  * `selector` is the desired selector or `none`
+* `selector` is the desired selector or `none`
   -/
   | unicodeVariant (s : String) (selector: Option Char)
 deriving BEq, Inhabited
@@ -189,12 +194,13 @@ def outputMessage (errctx : ErrorContext) (style : ErrorFormat) : String :=
 def removeQuotations (s : String) : String :=
   ((s.dropPrefix "\"").toString.dropSuffix "\"").toString
 
-/-- Try parsing an `ErrorContext` from a string: return `some` if successful, `none` otherwise.
+/--
+Try parsing an `ErrorContext` from a string: return `some` if successful, `none` otherwise.
 This should be the inverse of `fun ctx ↦ outputMessage ctx .exceptionsFile`
 Used for, e.g., parsing the "exceptions" file.
 
 Need to ensure (see unit tests in `MathlibTest/LintStyle.lean`) that
-  `∀ (ec : ErrorContext), (parse?_errorContext <| outputMessage ec .exceptionsFile) = some ec`
+`∀ (ec : ErrorContext), (parse?_errorContext <| outputMessage ec .exceptionsFile) = some ec`
 -/
 def parse?_errorContext (line : String) : Option ErrorContext := Id.run do
   let parts := line.splitToList (· == ' ')

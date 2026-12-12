@@ -16,10 +16,13 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an $`R`-module $`M` is the $`R`-module of $`R`-linear maps $`M \to R`.
 This file contains basic results on dual vector spaces.
 
 ## Main definitions
@@ -395,9 +398,9 @@ theorem _root_.FiniteDimensional.mem_span_of_iInf_ker_le_ker [FiniteDimensional 
     exact ⟨L i, Submodule.subset_span ⟨i, rfl⟩, (apply_evalEquiv_symm_apply 𝕜 E _ φ).symm⟩
   simp only [apply_evalEquiv_symm_apply, φs, φne] at this
 
-/-- Given some linear forms $L_1, ..., L_n, K$ over a vector space $E$, if
-$\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)$, then $K$ is in the space generated
-by $L_1, ..., L_n$. -/
+/-- Given some linear forms $`L_1, ..., L_n, K` over a vector space $`E`, if
+$`\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)`, then $`K` is in the space generated
+by $`L_1, ..., L_n`. -/
 theorem _root_.mem_span_of_iInf_ker_le_ker [Finite ι] {L : ι → E →ₗ[𝕜] 𝕜} {K : E →ₗ[𝕜] 𝕜}
     (h : ⨅ i, ker (L i) ≤ ker K) : K ∈ span 𝕜 (range L) := by
   have _ := Fintype.ofFinite ι
@@ -637,7 +640,7 @@ theorem dualPairing_apply {W : Submodule R M} (φ : Module.Dual R M) (x : W) :
     W.dualPairing (Quotient.mk φ) x = φ x :=
   rfl
 
-/-- That $\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)$. -/
+/-- That $`\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)`. -/
 theorem range_dualMap_mkQ_eq (W : Submodule R M) :
     LinearMap.range W.mkQ.dualMap = W.dualAnnihilator := by
   ext φ
@@ -649,7 +652,7 @@ theorem range_dualMap_mkQ_eq (W : Submodule R M) :
   · intro hφ
     exists W.dualCopairing ⟨φ, hφ⟩
 
-/-- Equivalence $(M/W)^* \cong \operatorname{ann}(W)$. That is, there is a one-to-one
+/-- Equivalence $`(M/W)^* \cong \operatorname{ann}(W)`. That is, there is a one-to-one
 correspondence between the dual of `M ⧸ W` and those elements of the dual of `M` that
 vanish on `W`.
 

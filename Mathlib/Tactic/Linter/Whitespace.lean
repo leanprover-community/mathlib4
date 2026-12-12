@@ -9,6 +9,9 @@ module
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `whitespace` linter
 
@@ -24,6 +27,8 @@ open Lean Elab Command Linter
 
 namespace Mathlib.Linter
 
+
+set_option doc.verso false
 /--
 The `whitespace` linter emits a warning if
 
@@ -44,6 +49,8 @@ public register_option linter.style.whitespace : Bool := {
   descr := "enable the whitespace linter"
 }
 
+
+set_option doc.verso true
 /-- If the `linter.style.whitespace.verbose` option is `true`, the `whitespace` linter
 reports some helpful diagnostic information. -/
 public register_option linter.style.whitespace.verbose : Bool := {
@@ -88,8 +95,9 @@ structure FormatError where
   srcEndPos : String.Pos.Raw
   /-- The distance to the end of the formatted string, as number of characters -/
   fmtPos : Nat
-  /-- The kind of formatting error. For example: `extra space`, `remove line break` or
-  `missing space`.
+  /--
+  The kind of formatting error. For example: `extra space`, `remove line break` or
+`missing space`.
 
   Strings starting with `Oh no` indicate an internal error.
   -/

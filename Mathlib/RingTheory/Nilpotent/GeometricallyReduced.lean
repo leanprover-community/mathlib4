@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Geometrically reduced algebras
 
@@ -23,16 +26,15 @@ In the case of `R = k` a field, this is equivalent to `AlgebraicClosure k ⊗[k]
 
 * `Algebra.isGeometricallyReduced_field_iff` : for a field `k` and a commutative `k`-algebra `A`,
   `A` is geometrically reduced iff `AlgebraicClosure k ⊗[k] A` is reduced.
-
 * `IsGeometricallyReduced.of_forall_fg`: for a field `k` and a commutative `k`-algebra `A`, if all
   finitely generated subalgebras `B` of `A` are geometrically reduced, then `A` is geometrically
   reduced.
 
 ## References
 
-- See [https://stacks.math.columbia.edu/tag/05DS] for some theory of geometrically reduced algebras.
-  Note that their definition differs from the one here, we still need a proof that these are
-  equivalent (see TODO).
+* See \[https://stacks.math.columbia.edu/tag/05DS\] for some theory of geometrically reduced
+  algebras. Note that their definition differs from the one here, we still need a proof that these
+  are equivalent (see TODO).
 
 ## TODO
 

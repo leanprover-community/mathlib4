@@ -12,6 +12,9 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.SupClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Colexicographic order
 
@@ -22,7 +25,7 @@ The colex ordering likes to avoid large values: If the biggest element of `t` is
 elements of `s`, then `s < t`.
 
 In the special case of `ℕ`, it can be thought of as the "binary" ordering. That is, order `s` based
-on $∑_{i ∈ s} 2^i$. It's defined here on `Finset α` for any linear order `α`.
+on $`∑_{i ∈ s} 2^i`. It's defined here on `Finset α` for any linear order `α`.
 
 In the context of the Kruskal-Katona theorem, we are interested in how colex behaves for sets of a
 fixed size. For example, for size 3, the colex order on ℕ starts

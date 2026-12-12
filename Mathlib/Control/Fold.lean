@@ -14,6 +14,9 @@ public import Mathlib.Control.Traversable.Lemmas
 import Mathlib.Control.Traversable.Instances
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # List folds generalized to `Traversable`
 
@@ -64,7 +67,8 @@ namespace Monoid
 variable {m : Type u → Type u} [Monad m]
 variable {α β : Type u}
 
-/-- For a list, foldl f x [y₀,y₁] reduces as follows:
+/--
+For a list, foldl f x \[y₀,y₁\] reduces as follows:
 
 ```
 calc  foldl f x [y₀,y₁]
@@ -195,10 +199,11 @@ def foldl (f : α → β → α) (x : α) (xs : t β) : α :=
 def foldr (f : α → β → β) (x : β) (xs : t α) : β :=
   (foldMap (Foldr.mk ∘ f) xs).get x
 
-/-- Conceptually, `toList` collects all the elements of a collection
+/--
+Conceptually, `toList` collects all the elements of a collection
 in a list. This idea is formalized by
 
-  `lemma toList_spec (x : t α) : toList x = foldMap FreeMonoid.mk x`.
+`lemma toList_spec (x : t α) : toList x = foldMap FreeMonoid.mk x`.
 
 The definition of `toList` is based on `foldl` and `List.cons` for
 speed. It is faster than using `foldMap FreeMonoid.mk` because, by

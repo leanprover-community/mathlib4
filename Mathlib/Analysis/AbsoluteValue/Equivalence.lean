@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Field.WithAbs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence of real-valued absolute values
 
@@ -302,9 +305,9 @@ theorem IsEquiv.log_div_log_pos (h : v.IsEquiv w) {a : F} (ha₀ : a ≠ 0) (ha�
   · exact div_pos (log_pos hwa) (log_pos (h.one_lt_iff.2 hwa))
 
 /--
-If $v$ and $w$ are two real absolute values on a field $F$, equivalent in the sense that
-$v(x) \leq v(y)$ if and only if $w(x) \leq w(y)$, then $\frac{\log (v(a))}{\log (w(a))}$ is
-constant for all $0 \neq a\in F$ with $v(a) \neq 1$.
+If $`v` and $`w` are two real absolute values on a field $`F`, equivalent in the sense that
+$`v(x) \leq v(y)` if and only if $`w(x) \leq w(y)`, then $`\frac{\log (v(a))}{\log (w(a))}` is
+constant for all $`0 \neq a\in F` with $`v(a) \neq 1`.
 -/
 theorem IsEquiv.log_div_log_eq_log_div_log (h : v.IsEquiv w)
     {a : F} (ha₀ : a ≠ 0) (ha₁ : v a ≠ 1) {b : F} (hb₀ : b ≠ 0) (hb₁ : v b ≠ 1) :

@@ -9,6 +9,10 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # Elaborators for differential geometry
 
@@ -374,7 +378,8 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
     | _ => pure none
 
 set_option linter.longDeclaration false in
-/-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
+/--
+Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
 
 * the model with corners on the total space of a vector bundle
@@ -391,7 +396,7 @@ using the local context to infer the appropriate instance. This supports the fol
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.
-This method intentionally handles **neither** sums (disjoint unions) nor products of spaces,
+This method intentionally handles *neither* sums (disjoint unions) nor products of spaces,
 nor an open subset of an existing manifold. These are handled in `findModel`.
 
 Return an expression describing the found model with corners, together with information about

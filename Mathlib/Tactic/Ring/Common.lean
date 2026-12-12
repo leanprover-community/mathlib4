@@ -8,12 +8,16 @@ module
 public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ring`-like tactics
 
 The core normalization procedure for ring-like tactics that solve equations in commutative
-(semi)rings where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+(semi)rings where the exponents can also contain variables. Based on [
+http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf](http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf)
+.
 
 More precisely, expressions of the following form are supported:
 
@@ -118,13 +122,14 @@ abbrev btℕ (e : Q(ℕ)) : Type := _root_.Mathlib.Tactic.Ring.RatCoeff q($e)
 universe u v
 
 /-!
-## The ExNat types
+# The ExNat types
 
 The `Ex{Base,Prod,Sum}Nat` types are equivalent to `Ex{Base,Prod,Sum} btℕ sℕ`. `ExProdNat` is only
 used to represent exponents in `ExProd`s. We cannot use `ExProd btℕ sℕ` in the `mul` constructor
 of `ExProd` because `BaseType` is a parameter and not an index. Making `BaseType` an index
 (i.e. moving it to the right of the colon) would require including it as an argument to each
 constructor, raising the universe level of `ExProd` from `Type` to `Type 1`; that is:
+
 ```
 inductive ExProd : ∀ {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → Type)
     (sα : Q(CommSemiring $α)) (e : Q($α)), Type
@@ -143,30 +148,33 @@ so we cannot tolerate this universe bump.
 
 mutual
 
-/-- `ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
+/--
+`ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
 as the base of an exponent expression `e^n`. The `sum` constructor is only used when the exponent
 `n` is not a constant.
 
 Used to represent normalized natural number expressions in exponents.
 
-`ExBaseNat q($e)` is equivalent to `ExBase btℕ sℕ q($e)`, and one can cast between the two. -/
+`ExBaseNat q($e)` is equivalent to `ExBase btℕ sℕ q($e)`, and one can cast between the two.
+-/
 meta inductive ExBaseNat : (e : Q(ℕ)) → Type
   /--
   An atomic expression `e` with id `id`.
 
   Atomic expressions are those which `ring` cannot parse any further.
-  For instance, `a + (a % b)` has `a` and `(a % b)` as atoms.
-  The `ring1` tactic does not normalize the subexpressions in atoms, but `ring_nf` does.
+For instance, `a + (a % b)` has `a` and `(a % b)` as atoms.
+The `ring1` tactic does not normalize the subexpressions in atoms, but `ring_nf` does.
 
   Atoms in fact represent equivalence classes of expressions, modulo definitional equality.
-  The field `index : ℕ` should be a unique number for each class,
-  while `e : Q($α)` contains a representative of this class.
+The field `index : ℕ` should be a unique number for each class,
+while `e : Q($α)` contains a representative of this class.
   -/
   | atom {e} (id : ℕ) : ExBaseNat e
   /-- A sum of monomials. -/
   | sum {e} (_ : ExSumNat e) : ExBaseNat e
 
-/-- `ExProdNat e` stores the structure of a normalized monomial expression `e : Q(ℕ)`.
+/--
+`ExProdNat e` stores the structure of a normalized monomial expression `e : Q(ℕ)`.
 A monomial here is a product of powers of `ExBaseNat` expressions, terminated by a (nonzero)
 constant coefficient.
 
@@ -216,12 +224,12 @@ meta inductive ExBase {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
   An atomic expression `e` with id `id`.
 
   Atomic expressions are those which a `ring`-like tactic cannot parse any further.
-  For instance, `a + (a % b)` has `a` and `(a % b)` as atoms.
-  The `ring1` tactic does not normalize the subexpressions in atoms, but `ring_nf` does.
+For instance, `a + (a % b)` has `a` and `(a % b)` as atoms.
+The `ring1` tactic does not normalize the subexpressions in atoms, but `ring_nf` does.
 
   Atoms in fact represent equivalence classes of expressions, modulo definitional equality.
-  The field `index : ℕ` should be a unique number for each class,
-  while `e : Q($α)` contains a representative of this class.
+The field `index : ℕ` should be a unique number for each class,
+while `e : Q($α)` contains a representative of this class.
   -/
   | atom {e} (id : ℕ) : ExBase BaseType sα e
   /-- A sum of monomials. -/
@@ -306,10 +314,12 @@ structure RingCompute {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
     AtomM (Σ y : Q($α), ExSum BaseType sα q($y) × Q(∀ a : $α, $x • a = $y * a))
   /-- Evaluate the negation of a coefficient. -/
   neg {x : Q($α)} (rα : Q(CommRing $α)) : BaseType x → MetaM (Result BaseType q(-$x))
-  /-- Raise a coefficient to some natural power.
+  /--
+  Raise a coefficient to some natural power.
 
   The exponent is not necessarily a natural literal. If the tactic can only raise coefficients to
-  the power of a literal (e.g. `ring`), it should check for this and return `none` otherwise. -/
+the power of a literal (e.g. `ring`), it should check for this and return `none` otherwise.
+  -/
   pow {x : Q($α)} {b : Q(ℕ)} : BaseType x → (vb : ExProdNat q($b)) →
     OptionT MetaM (Result BaseType q($x ^ $b))
   /-- Evaluate the inverse of a coefficient. -/
@@ -504,7 +514,7 @@ inductive Overlap (e : Q($α)) : Type where
 
 variable {a a' a₁ a₂ a₃ b b' b₁ b₂ b₃ c c₁ c₂ : R}
 
-/-! ### Addition -/
+/-! # Addition -/
 
 theorem add_overlap_pf (x : R) (e) (pq_pf : a + b = c) :
     x ^ e * a + x ^ e * b = x ^ e * c := by subst_vars; simp [mul_add]
@@ -593,7 +603,7 @@ partial def evalAdd {a b : Q($α)} (va : ExSum bt sα a) (vb : ExSum bt sα b) :
         let ⟨_c, vc, pc⟩ ← evalAdd va vb₂
         return ⟨_, .add vb₁ vc, q(add_pf_add_gt $b₁ $pc)⟩
 
-/-! ### Multiplication -/
+/-! # Multiplication -/
 
 theorem one_mul (a : R) : (nat_lit 1).rawCast * a = a := by simp [Nat.rawCast]
 
@@ -699,7 +709,7 @@ def evalMul {a b : Q($α)} (va : ExSum bt sα a) (vb : ExSum bt sα b) :
     let ⟨_, vd, pd⟩ ← evalAdd rc rcℕ vc₁ vc₂
     return ⟨_, vd, q(add_mul $pc₁ $pc₂ $pd)⟩
 
-/-! ### Negation -/
+/-! # Negation -/
 
 theorem neg_one_mul {R} [CommRing R] {a b : R} (_ : (-1 : R) * a = b) :
     -a = b := by subst_vars; simp
@@ -749,12 +759,13 @@ def evalNeg {a : Q($α)} (rα : Q(CommRing $α)) (va : ExSum bt sα a) :
     let ⟨_, vb₂, pb₂⟩ ← evalNeg rα va₂
     return ⟨_, .add vb₁ vb₂, q(neg_add $pb₁ $pb₂)⟩
 
-/-! ### Subtraction -/
+/-! # Subtraction -/
 
 theorem sub_pf {R} [CommRing R] {a b c d : R}
     (_ : -b = c) (_ : a + c = d) : a - b = d := by subst_vars; simp [sub_eq_add_neg]
 
-/-- Subtracts two polynomials `va, vb` to get a normalized result polynomial.
+/--
+Subtracts two polynomials `va, vb` to get a normalized result polynomial.
 
 * `a - b = a + -b`
 -/
@@ -766,7 +777,7 @@ def evalSub {a b : Q($α)}
   assumeInstancesCommute
   return ⟨d, vd, q(sub_pf $pc $pd)⟩
 
-/-! ### Exponentiation -/
+/-! # Exponentiation -/
 
 theorem pow_prod_atom (a : R) (b) {e : R} (h : (a + 0) ^ b * (nat_lit 1).rawCast = e) :
     a ^ b = e := by
@@ -1244,7 +1255,8 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
-/-- Checks whether `e` would be processed by `eval` as a ring expression,
+/--
+Checks whether `e` would be processed by `eval` as a ring expression,
 or otherwise if it is an atom or something simplifiable via `norm_num`.
 
 We use this in `ring_nf` to avoid rewriting atoms unnecessarily.

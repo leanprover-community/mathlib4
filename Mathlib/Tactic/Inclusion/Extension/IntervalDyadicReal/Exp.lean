@@ -9,8 +9,11 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Exponential enclosures for interval_dyadic_real
+# Exponential enclosures for interval\_dyadic\_real
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.exp` of an interval.
@@ -89,7 +92,8 @@ theorem squareRoundOut_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (k pre
     rw [squareRoundOut, pow_succ', pow_mul]
     exact ih (roundOut_mem (pow_mem 2 hx) prec)
 
-/-- An enclosure of `exp x` by rewriting as `(exp (x / N) ^ 2 ^ k) ^ m`, where `N = m * 2 ^ k`, so
+/--
+An enclosure of `exp x` by rewriting as `(exp (x / N) ^ 2 ^ k) ^ m`, where `N = m * 2 ^ k`, so
 that `|x / N| < 2 ^ (-1 - k)` to make the Taylor series converge quickly. The interval is rounded
 outward after the power to drop the redundant bits for the consumers.
 
@@ -103,6 +107,7 @@ Some relevant precision constants are chosen as follows:
 * `precTaylor` is the precision of `exp (x / N)` requested. The powers turn an absolute error `δ` on
   `exp (x / N)` into about `N * exp x * δ` on `exp x` (the derivative of the `N`-th power is
   `N * exp (x / N) ^ (N - 1)`). So `precTaylor` adds three amounts to `prec`.
+
   * `powerBits` is at least `⌈ log₂ N ⌉`.
   * `sizeBits = ⌊ 1.5x ⌋ + 1` (`1.5 > log₂ e`) which bounds the number of bits above 1 for `exp x`.
   * a constant (`8` here) so that the powered interval is narrower than `2 ^ (-prec - 1)`.

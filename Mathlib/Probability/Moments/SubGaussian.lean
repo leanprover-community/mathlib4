@@ -8,12 +8,16 @@ module
 public import Mathlib.Probability.Kernel.Condexp
 public import Mathlib.Probability.Moments.Tilted
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sub-Gaussian random variables
 
 This presentation of sub-Gaussian random variables is inspired by section 2.5 of
-[vershynin2018high]. Let `X` be a random variable. Consider the following five properties, in which
-`Kᵢ` are positive reals,
+\[vershynin2018high\]. Let `X` be a random variable. Consider the following five properties, in
+which `Kᵢ` are positive reals,
+
 * (i) for all `t ≥ 0`, `ℙ(|X| ≥ t) ≤ 2 * exp(-t^2 / K₁^2)`,
 * (ii) for all `p : ℕ` with `1 ≤ p`, `𝔼[|X|^p]^(1/p) ≤ K₂ sqrt(p)`,
 * (iii) for all `|t| ≤ 1/K₃`, `𝔼[exp (t^2 * X^2)] ≤ exp (K₃^2 * t^2)`,
@@ -117,8 +121,8 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* [R. Vershynin, _High-dimensional probability: An introduction with applications in data
-  science_][vershynin2018high]
+* \[R. Vershynin, _High-dimensional probability: An introduction with applications in data
+  science_\]\[vershynin2018high\]
 -/
 
 @[expose] public section
@@ -134,7 +138,7 @@ section Kernel
 variable {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
   {ν : Measure Ω'} {κ : Kernel Ω' Ω} {X : Ω → ℝ} {c : ℝ≥0}
 
-/-! ## Sub-Gaussian with respect to a kernel and a measure -/
+/-! # Sub-Gaussian with respect to a kernel and a measure -/
 
 /-- A random variable `X` has a sub-Gaussian moment-generating function with parameter `c`
 with respect to a kernel `κ` and a measure `ν` if for `ν`-almost all `ω'`, for all `t : ℝ`,
@@ -529,13 +533,14 @@ end Kernel
 
 section Conditional
 
-/-! ## Conditionally sub-Gaussian moment-generating function -/
+/-! # Conditionally sub-Gaussian moment-generating function -/
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {hm : m ≤ mΩ} [StandardBorelSpace Ω]
   {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ} {c : ℝ≥0}
 
 variable (m) (hm) in
-/-- A random variable `X` has a conditionally sub-Gaussian moment-generating function
+/--
+A random variable `X` has a conditionally sub-Gaussian moment-generating function
 with parameter `c` with respect to a sigma-algebra `m` and a measure `μ` if for all `t : ℝ`,
 `exp (t * X)` is `μ`-integrable and the moment-generating function of `X` conditioned on `m` is
 almost surely bounded by `exp (c * t ^ 2 / 2)` for all `t : ℝ`.
@@ -589,11 +594,12 @@ end HasCondSubgaussianMGF
 
 end Conditional
 
-/-! ## Sub-Gaussian moment-generating function -/
+/-! # Sub-Gaussian moment-generating function -/
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ} {c : ℝ≥0}
 
-/-- A random variable `X` has a sub-Gaussian moment-generating function with parameter `c`
+/--
+A random variable `X` has a sub-Gaussian moment-generating function with parameter `c`
 with respect to a measure `μ` if for all `t : ℝ`, `exp (t * X)` is `μ`-integrable and
 the moment-generating function of `X` is bounded by `exp (c * t ^ 2 / 2)` for all `t : ℝ`.
 This implies in particular that `X` has expectation 0.

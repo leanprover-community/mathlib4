@@ -10,6 +10,9 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Charted spaces
 
@@ -127,7 +130,7 @@ open Set OpenPartialHomeomorph
 
 open scoped Manifold
 
-/-! ### Charted spaces -/
+/-! # Charted spaces -/
 
 /-- A charted space is a topological space endowed with an atlas, i.e., a set of local
 homeomorphisms taking values in a model space `H`, called charts, such that the domains of the
@@ -386,29 +389,40 @@ lemma chartedSpace_of_discreteTopology_chartAt [TopologicalSpace M] [Topological
 
 section Products
 
-library_note «Manifold type tags» /-- For technical reasons we introduce two type tags:
+library_note «Manifold type tags» /--
+                                  For technical reasons we introduce two type tags:
 
-* `ModelProd H H'` is the same as `H × H'`;
-* `ModelPi H` is the same as `∀ i, H i`, where `H : ι → Type*` and `ι` is a finite type.
+                                  * `ModelProd H H'` is the same as `H × H'`;
+* `ModelPi H` is the same as `∀ i, H i`, where `H : ι → Type*` and
+  `ι` is a finite type.
 
-In both cases the reason is the same, so we explain it only in the case of the product. A charted
-space `M` with model `H` is a set of charts from `M` to `H` covering the space. Every space is
-registered as a charted space over itself, using the only chart `id`, in `chartedSpaceSelf`. You
-can also define a product of charted space `M` and `M'` (with model space `H × H'`) by taking the
-products of the charts. Now, on `H × H'`, there are two charted space structures with model space
-`H × H'` itself, the one coming from `chartedSpaceSelf`, and the one coming from the product of
-the two `chartedSpaceSelf` on each component. They are equal, but not defeq (because the product
-of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
-solves this problem. -/
+                                  In both cases the reason is the same, so we explain it only in the
+case of the product. A charted space `M` with model `H` is a set
+of charts from `M` to `H` covering the space. Every space is
+registered as a charted space over itself, using the only chart
+`id`, in `chartedSpaceSelf`. You can also define a product of
+charted space `M` and `M'` (with model space `H × H'`) by taking
+the products of the charts. Now, on `H × H'`, there are two
+charted space structures with model space `H × H'` itself, the one
+coming from `chartedSpaceSelf`, and the one coming from the
+product of the two `chartedSpaceSelf` on each component. They are
+equal, but not defeq (because the product of `id` and `id` is not
+defeq to `id`), which is bad as we know. This expedient of
+renaming `H × H'` solves this problem.
+                                  -/
 
-/-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+/--
+Same thing as `H × H'`. We introduce it for technical reasons,
+see note \[Manifold type tags\].
+-/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
-/-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+/--
+Same thing as `∀ i, H i`. We introduce it for technical reasons,
+see note \[Manifold type tags\].
+-/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i
@@ -616,7 +630,7 @@ end Constructions
 
 end ChartedSpace
 
-/-! ### Constructing a topology from an atlas -/
+/-! # Constructing a topology from an atlas -/
 
 /-- Sometimes, one may want to construct a charted space structure on a space which does not yet
 have a topological structure, where the topology would come from the charts. For this, one needs

@@ -9,16 +9,16 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinary hypergeometric function in a Banach algebra
 
 In this file, we define `ordinaryHypergeometric`, the _ordinary_ or _Gaussian_ hypergeometric
 function in a topological algebra `𝔸` over a field `𝕂` given by:
-$$
-_2\mathrm{F}_1(a\ b\ c : \mathbb{K}, x : \mathbb{A}) = \sum_{n=0}^{\infty}\frac{(a)_n(b)_n}{(c)_n}
-\frac{x^n}{n!}   \,,
-$$
-with $(a)_n$ is the ascending Pochhammer symbol (see `ascPochhammer`).
+$$`  _2\mathrm{F}_1(a\ b\ c : \mathbb{K}, x : \mathbb{A}) = \sum_{n=0}^{\infty}\frac{(a)_n(b)_n}{(c)_n} \frac{x^n}{n!}   \,,  `
+with $`(a)_n` is the ascending Pochhammer symbol (see `ascPochhammer`).
 
 This file contains the basic definitions over a general field `𝕂` and notation for `₂F₁`,
 as well as showing that terms of the series are zero if any of the `(a b c : 𝕂)` are sufficiently
@@ -46,7 +46,8 @@ radius of convergence of the series is unity if the series is infinite, or `⊤`
 
 ## References
 
-See <https://en.wikipedia.org/wiki/Hypergeometric_function>.
+See [
+https://en.wikipedia.org/wiki/Hypergeometric\_function](https://en.wikipedia.org/wiki/Hypergeometric_function).
 
 ## Tags
 

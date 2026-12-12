@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Shift
 import Mathlib.Analysis.InnerProductSpace.Affine
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Altitudes of a simplex
 
@@ -25,7 +28,8 @@ This file defines the altitudes of a simplex and their feet.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Altitude_(triangle)>
+* [
+  https://en.wikipedia.org/wiki/Altitude\_(triangle)](https://en.wikipedia.org/wiki/Altitude_(triangle))
 -/
 
 @[expose] public section

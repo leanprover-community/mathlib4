@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological lattices
 
@@ -16,7 +19,8 @@ class `TopologicalLattice` as a topological space and lattice `L` extending `Con
 
 ## References
 
-* [Gierz et al, A Compendium of Continuous Lattices][GierzEtAl1980]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
+  Scott, _A Compendium of Continuous Lattices_]
 
 ## Tags
 
@@ -30,7 +34,7 @@ open Filter
 open scoped Topology
 
 /-- Let `L` be a topological space and let `L × L` be equipped with the product topology and let
-`⊓ : L × L → L` be an infimum. Then `L` is said to have *(jointly) continuous infimum* if the map
+`⊓ : L × L → L` be an infimum. Then `L` is said to have _(jointly) continuous infimum_ if the map
 `⊓ : L × L → L` is continuous.
 -/
 class ContinuousInf (L : Type*) [TopologicalSpace L] [Min L] : Prop where
@@ -38,7 +42,7 @@ class ContinuousInf (L : Type*) [TopologicalSpace L] [Min L] : Prop where
   continuous_inf : Continuous fun p : L × L => p.1 ⊓ p.2
 
 /-- Let `L` be a topological space and let `L × L` be equipped with the product topology and let
-`⊓ : L × L → L` be a supremum. Then `L` is said to have *(jointly) continuous supremum* if the map
+`⊓ : L × L → L` be a supremum. Then `L` is said to have _(jointly) continuous supremum_ if the map
 `⊓ : L × L → L` is continuous.
 -/
 @[to_dual]

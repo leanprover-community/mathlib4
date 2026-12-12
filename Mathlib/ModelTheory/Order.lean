@@ -13,6 +13,9 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Order.CountableDenseLinearOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered First-Ordered Structures
 
@@ -168,17 +171,17 @@ example [L.Structure M] [M ⊨ L.linearOrderTheory] (S : L.Substructure M) :
     S ⊨ L.linearOrderTheory := inferInstance
 
 /-- A sentence indicating that an order has no top element:
-$\forall x, \exists y, \neg y \le x$. -/
+$`\forall x, \exists y, \neg y \le x`. -/
 def noTopOrderSentence : L.Sentence :=
   ∀' ∃' ∼((&1).le &0)
 
 /-- A sentence indicating that an order has no bottom element:
-$\forall x, \exists y, \neg x \le y$. -/
+$`\forall x, \exists y, \neg x \le y`. -/
 def noBotOrderSentence : L.Sentence :=
   ∀' ∃' ∼((&0).le &1)
 
 /-- A sentence indicating that an order is dense:
-$\forall x, \forall y, x < y \to \exists z, x < z \wedge z < y$. -/
+$`\forall x, \forall y, x < y \to \exists z, x < z \wedge z < y`. -/
 def denselyOrderedSentence : L.Sentence :=
   ∀' ∀' ((&0).lt &1 ⟹ ∃' ((&0).lt &2 ⊓ (&2).lt &1))
 

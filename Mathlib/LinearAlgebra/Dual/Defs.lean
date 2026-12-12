@@ -8,10 +8,13 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an $`R`-module $`M` is the $`R`-module of $`R`-linear maps $`M \to R`.
 
 ## Main definitions
 
@@ -334,8 +337,8 @@ theorem mem_dualAnnihilator (φ : Module.Dual R M) : φ ∈ W.dualAnnihilator �
   simp_rw [dualAnnihilator, LinearMap.mem_ker, LinearMap.ext_iff, dualRestrict_apply,
     Subtype.forall, LinearMap.zero_apply]
 
-/-- That $\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)$.
-This is the definition of the dual annihilator of the submodule $W$. -/
+/-- That $`\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)`.
+This is the definition of the dual annihilator of the submodule $`W`. -/
 theorem dualRestrict_ker_eq_dualAnnihilator (W : Submodule R M) :
     LinearMap.ker W.dualRestrict = W.dualAnnihilator :=
   rfl

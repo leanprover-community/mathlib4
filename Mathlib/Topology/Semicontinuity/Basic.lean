@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.Semicontinuity.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lower and Upper Semicontinuity
 
@@ -48,8 +51,9 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Closed_convex_function>
-* <https://en.wikipedia.org/wiki/Semi-continuity>
+* [
+  https://en.wikipedia.org/wiki/Closed\_convex\_function](https://en.wikipedia.org/wiki/Closed_convex_function)
+* [https://en.wikipedia.org/wiki/Semi-continuity](https://en.wikipedia.org/wiki/Semi-continuity)
 
 In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : α → β → Prop`:
 
@@ -68,7 +72,7 @@ open Set Function Filter
 
 variable {α β γ δ : Type*} [TopologicalSpace α] {f : α → β} {s t : Set α} {x : α} {y z : β}
 
-/-! ### lower and upper bounds -/
+/-! # lower and upper bounds -/
 
 section
 
@@ -119,7 +123,7 @@ theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set α} (
 
 end
 
-/-! #### Indicators -/
+/-! # Indicators -/
 
 section
 
@@ -177,7 +181,7 @@ theorem IsClosed.lowerSemicontinuousWithinAt_indicator (hs : IsClosed s) (hy : y
 
 end
 
-/-! #### Relationship with continuity -/
+/-! # Relationship with continuity -/
 
 section
 
@@ -274,7 +278,7 @@ theorem Continuous.lowerSemicontinuous {f : α → γ} (h : Continuous f) : Lowe
 
 end
 
-/-! #### Equivalent definitions -/
+/-! # Equivalent definitions -/
 
 section
 
@@ -398,7 +402,7 @@ alias UpperSemicontinuous.IsClosed_hypograph := UpperSemicontinuous.isClosed_hyp
 
 end
 
-/-! ### Composition -/
+/-! # Composition -/
 
 section
 
@@ -460,7 +464,7 @@ theorem Continuous.comp_lowerSemicontinuous_antitone {g : γ → δ} {f : α →
 
 end
 
-/-! #### Addition -/
+/-! # Addition -/
 
 section
 
@@ -653,7 +657,7 @@ theorem lowerSemicontinuous_sum {f : ι → α → γ} {a : Finset ι}
 
 end
 
-/-! #### Negation -/
+/-! # Negation -/
 
 section
 
@@ -700,7 +704,7 @@ alias ⟨_, UpperSemicontinuous.inv⟩ := lowerSemiContinuous_inv_iff
 
 end
 
-/-! #### Supremum -/
+/-! # Supremum -/
 
 section
 
@@ -845,7 +849,7 @@ theorem lowerSemicontinuous_biSup {p : ι → Prop} {f : ∀ i, p i → α → �
 
 end
 
-/-! #### Infinite sums -/
+/-! # Infinite sums -/
 
 section
 

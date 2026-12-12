@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of Valuations
 
@@ -41,8 +44,8 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* [N. Bourbaki, _Commutative Algebra_][bourbaki1989b] Chapter VI §3, Valuations.
-* <https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations>
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
 

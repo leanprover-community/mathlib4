@@ -12,6 +12,9 @@ import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Shrink
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Hales-Jewett theorem
 
@@ -53,7 +56,6 @@ allows us to work directly with `α`, `Option α`, `(ι → α) → κ`, and `ι
 
 * Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
   current proof).
-
 * One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
   coordinates needed.
 
@@ -63,7 +65,7 @@ combinatorial line, Ramsey theory, arithmetic progression
 
 ### References
 
-* https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem
+* https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett\_theorem
 -/
 
 @[expose] public section
@@ -263,12 +265,15 @@ instance {α ι κ : Type*} [Nonempty ι] [Inhabited κ] :
       color := default
       has_color := fun _ ↦ rfl}⟩
 
-/-- The type of collections of lines such that
+/--
+The type of collections of lines such that
+
 * each line is only one color except possibly at its endpoint
 * the lines all have the same endpoint
 * the colors of the lines are distinct.
 
-Used in the proof `exists_mono_in_high_dimension`. -/
+Used in the proof `exists_mono_in_high_dimension`.
+-/
 structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where
   /-- The underlying multiset of almost monochromatic lines of a color-focused collection. -/
   lines : Multiset (AlmostMono C)

@@ -15,6 +15,9 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fin.Tuple.Finset
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Schwartz-Zippel lemma
 
@@ -47,9 +50,11 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## References
 
-* [demillo_lipton_1978]
-* [schwartz_1980]
-* [zippel_1979]
+* {cite "demillo_lipton_1978"}[R. A. DeMillo, R. J. Lipton,
+  _A probabilistic remark on algebraic program testing_]
+* {cite "schwartz_1980"}[J. T. Schwartz,
+  _Fast probabilistic algorithms for verification of polynomial identities_]
+* {cite "zippel_1979"}[R. Zippel, _Probabilistic algorithms for sparse polynomials_]
 -/
 
 public section

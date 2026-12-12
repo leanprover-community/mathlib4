@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Lie.Extension
 public import Mathlib.Algebra.Lie.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semi-direct products
 
@@ -21,7 +24,7 @@ forms an extension of `L`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Lie_algebra_extension#By_semidirect_sum
+* https://en.wikipedia.org/wiki/Lie\_algebra\_extension#By\_semidirect\_sum
 -/
 
 @[expose] public section

@@ -12,6 +12,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonnegative real numbers
 
@@ -35,7 +38,6 @@ a.k.a. the interval `[0, ∞)`. We also define the following operations and stru
 
   These instances are derived from corresponding instances about the type `{x : α // 0 ≤ x}` in an
   appropriate ordered field/ring/group/monoid `α`, see `Mathlib/Algebra/Order/Nonneg/Ring.lean`.
-
 * `Real.toNNReal x` is defined as `⟨max x 0, _⟩`, i.e. `↑(Real.toNNReal x) = x` when `0 ≤ x` and
   `↑(Real.toNNReal x) = 0` otherwise.
 
@@ -358,8 +360,8 @@ variable {a b : ℝ} {ha : 0 ≤ a} {hb : 0 ≤ b}
 @[gcongr, simp] theorem mk_lt_mk : NNReal.mk a ha < NNReal.mk b hb ↔ a < b := Iff.rfl
 
 @[simp] theorem mk_eq_zero : NNReal.mk a ha = 0 ↔ a = 0 := coe_inj.symm
-/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful`. -/
-/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful`. -/
+/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful\`. -/
+/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful\`. -/
 
 @[simp] theorem zero_eq_mk : 0 = NNReal.mk a ha ↔ 0 = a := coe_inj.symm
 /-! No `NNReal.mk_nonneg`, that's just a special case of `zero_le`. -/
@@ -782,7 +784,7 @@ end Pow
 section Sub
 
 /-!
-### Lemmas about subtraction
+# Lemmas about subtraction
 
 In this section we provide a few lemmas about subtraction that do not fit well into any other
 typeclass. For lemmas about subtraction and addition see lemmas about `OrderedSub` in the file

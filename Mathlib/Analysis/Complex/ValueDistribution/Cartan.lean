@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
 
 import Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan's Formula
 
@@ -29,8 +32,8 @@ This file also establishes circle integrability of the function
 
 ## References
 
-See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
-discussion.
+See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
+detailed discussion.
 -/
 
 public section

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Completion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The GNS (Gelfand-Naimark-Segal) construction
 
@@ -177,7 +180,7 @@ lemma leftMulMapPreGNS_mul_eq_comp (a b : A) :
   ext c; simp [mul_assoc]
 
 /--
-This proves map_smul' of gnsNonUnitalStarAlgHom so that map_zero' can be proven as a direct
+This proves map\_smul' of gnsNonUnitalStarAlgHom so that map\_zero' can be proven as a direct
 consequence.
 -/
 @[simp]

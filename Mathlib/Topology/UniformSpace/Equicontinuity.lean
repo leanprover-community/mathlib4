@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equicontinuity of a family of functions
 
@@ -19,7 +22,7 @@ For maps between metric spaces, this corresponds to
 
 `F` is said to be _equicontinuous_ if it is equicontinuous at each point.
 
-A closely related concept is that of ***uniform*** _equicontinuity_ of a family of functions
+A closely related concept is that of _*uniform*_ _equicontinuity_ of a family of functions
 `F : ι → β → α` between uniform spaces, which means that, for any entourage `U` in `α`, there is an
 entourage `V` in `β` such that, if `x` and `y` are `V`-close, then _for all `i`_, `F i x` and
 `F i y` are `U`-close. In other words, one has
@@ -74,7 +77,7 @@ types, and in that case one should go back to the family definition rather than 
 
 ## References
 
-* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
+* \[N. Bourbaki, _General Topology, Chapter X_\]\[bourbaki1966\]
 
 ## Tags
 
@@ -209,9 +212,7 @@ lemma uniformEquicontinuous_restrict_iff (F : ι → β → α) {S : Set β} :
   conv in _ ⊓ _ => rw [← Subtype.range_val (s := S), ← range_prodMap, ← map_comap]
   rfl
 
-/-!
-### Empty index type
--/
+/-! # Empty index type -/
 
 @[simp]
 lemma equicontinuousAt_empty [h : IsEmpty ι] (F : ι → X → α) (x₀ : X) :
@@ -243,9 +244,7 @@ lemma uniformEquicontinuousOn_empty [h : IsEmpty ι] (F : ι → β → α) (S :
     UniformEquicontinuousOn F S :=
   fun _ _ ↦ Eventually.of_forall (fun _ ↦ h.elim)
 
-/-!
-### Finite index type
--/
+/-! # Finite index type -/
 
 theorem equicontinuousAt_finite [Finite ι] {F : ι → X → α} {x₀ : X} :
     EquicontinuousAt F x₀ ↔ ∀ i, ContinuousAt (F i) x₀ := by
@@ -274,9 +273,7 @@ theorem uniformEquicontinuousOn_finite [Finite ι] {F : ι → β → α} {S : S
     UniformEquicontinuousOn F S ↔ ∀ i, UniformContinuousOn (F i) S := by
   simp only [UniformEquicontinuousOn, eventually_all, @forall_comm _ ι]; rfl
 
-/-!
-### Index type with a unique element
--/
+/-! # Index type with a unique element -/
 
 theorem equicontinuousAt_unique [Unique ι] {F : ι → X → α} {x : X} :
     EquicontinuousAt F x ↔ ContinuousAt (F default) x :=
@@ -763,7 +760,8 @@ theorem IsUniformInducing.uniformEquicontinuousOn_iff {F : ι → β → α} {S 
   simp only [uniformEquicontinuousOn_iff_uniformContinuousOn, this.uniformContinuousOn_iff]
   rfl
 
-/-- If a set of functions is equicontinuous at some `x₀` within a set `S`, the same is true for its
+/--
+If a set of functions is equicontinuous at some `x₀` within a set `S`, the same is true for its
 closure in _any_ topology for which evaluation at any `x ∈ S ∪ {x₀}` is continuous. Since
 this will be applied to `DFunLike` types, we state it for any topological space with a map
 to `X → α` satisfying the right continuity conditions. See also `Set.EquicontinuousWithinAt.closure`
@@ -772,7 +770,8 @@ for a more familiar (but weaker) statement.
 Note: This could _technically_ be called `EquicontinuousWithinAt.closure` without name clashes
 with `Set.EquicontinuousWithinAt.closure`, but we don't do it because, even with a `protected`
 marker, it would introduce ambiguities while working in namespace `Set` (e.g, in the proof of
-any theorem called `Set.something`). -/
+any theorem called `Set.something`).
+-/
 theorem EquicontinuousWithinAt.closure' {A : Set Y} {u : Y → X → α} {S : Set X} {x₀ : X}
     (hA : EquicontinuousWithinAt (u ∘ (↑) : A → X → α) S x₀) (hu₁ : Continuous (S.domRestrict ∘ u))
     (hu₂ : Continuous (eval x₀ ∘ u)) :
@@ -959,12 +958,14 @@ theorem Filter.Tendsto.uniformContinuous_of_uniformEquicontinuous {l : Filter ι
   rw [← uniformContinuousOn_univ, ← uniformEquicontinuousOn_univ, tendsto_pi_nhds] at *
   exact uniformContinuousOn_of_uniformEquicontinuousOn (fun x _ ↦ h₁ x) h₂
 
-/-- If `F : ι → X → α` is a family of functions equicontinuous at `x`,
+/--
+If `F : ι → X → α` is a family of functions equicontinuous at `x`,
 it tends to `f y` along a filter `l` for any `y ∈ s`,
 the limit function `f` tends to `z` along `𝓝[s] x`, and `x ∈ closure s`,
 then `(F · x)` tends to `z` along `l`.
 
-In some sense, this is a converse of `EquicontinuousAt.closure`. -/
+In some sense, this is a converse of `EquicontinuousAt.closure`.
+-/
 theorem EquicontinuousAt.tendsto_of_mem_closure {l : Filter ι} {F : ι → X → α} {f : X → α}
     {s : Set X} {x : X} {z : α} (hF : EquicontinuousAt F x) (hf : Tendsto f (𝓝[s] x) (𝓝 z))
     (hs : ∀ y ∈ s, Tendsto (F · y) l (𝓝 (f y))) (hx : x ∈ closure s) :

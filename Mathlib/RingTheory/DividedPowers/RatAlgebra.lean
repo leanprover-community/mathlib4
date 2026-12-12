@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Nat.Factorial.NatCast
 public import Mathlib.RingTheory.DividedPowers.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Examples of divided power structures
 
 In this file we show that, for certain choices of a commutative (semi)ring `A` and an ideal `I` of
@@ -35,14 +38,14 @@ In this file we show that, for certain choices of a commutative (semi)ring `A` a
 
 ## References
 
-* [P. Berthelot (1974), *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
-* [P. Berthelot and A. Ogus (1978), _Notes on crystalline
-  cohomology_][BerthelotOgus-1978]
+* {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+  caractéristique $p$ > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_]
 
-* [N. Roby (1963), _Lois polynomes et lois formelles en théorie des
-  modules_][Roby-1963]
-* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
+* {cite "Roby-1963"}[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby (1965), _Les algèbres à puissances dividées_]
 -/
 
 @[expose] public section
@@ -170,7 +173,7 @@ theorem dpow_comp {n : ℕ} (hn_fac : IsUnit ((n - 1).factorial : A)) (hnI : I ^
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- If `(n-1)!` is invertible in `A` and `I^n = 0`, then `I` admits a divided power structure.
-  Proposition 1.2.7 of [Berthelot-1974], part (ii). -/
+  Proposition 1.2.7 of {cite "Berthelot-1974"}[Berthelot 1974], part (ii). -/
 noncomputable def dividedPowers {n : ℕ} (hn_fac : IsUnit ((n - 1).factorial : A))
     (hnI : I ^ n = 0) : DividedPowers I where
   dpow            := dpow I

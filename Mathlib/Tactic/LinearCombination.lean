@@ -9,6 +9,9 @@ public import Mathlib.Tactic.LinearCombination.Lemmas
 public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Tactic.Ring.Compare
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `linear_combination` Tactic
 
@@ -32,7 +35,8 @@ Lastly, calls a normalization tactic on this target.
 
 ## References
 
-* <https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196>
+* [
+  https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196](https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196)
 -/
 
 public meta section
@@ -48,7 +52,8 @@ inductive Expanded
   /-- A value, equivalently a proof of `c = c`. -/
   | const (c : Syntax.Term)
 
-/-- The handling in `linear_combination` of left- and right-multiplication and scalar-multiplication
+/--
+The handling in `linear_combination` of left- and right-multiplication and scalar-multiplication
 and of division all five proceed according to the same logic, specified here: given a proof `p` of
 an (in)equality and a constant `c`,
 

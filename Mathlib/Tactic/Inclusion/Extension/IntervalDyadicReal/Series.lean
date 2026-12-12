@@ -13,8 +13,11 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Partial sums of series with rational term ratios for interval_dyadic_real
+# Partial sums of series with rational term ratios for interval\_dyadic\_real
 
 This file computes partial sums of series with given term ratios by binary splitting. The
 `interval_dyadic_real` extensions evaluate their Taylor series through it.
@@ -39,11 +42,11 @@ compared to `O(n)` for linear computation) rather than performance.
 
 ## References
 
-* B. Haible and T. Papanikolaou, *Fast multiprecision evaluation of series of rational numbers*,
-  <https://www.ginac.de/CLN/binsplit.pdf>
-* R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., §5.5
-* F. Johansson, *hypgeom.h – support for hypergeometric series*, Arb documentation,
-  <https://arblib.org/hypgeom.html>
+* B. Haible and T. Papanikolaou, _Fast multiprecision evaluation of series of rational numbers_,
+  [https://www.ginac.de/CLN/binsplit.pdf](https://www.ginac.de/CLN/binsplit.pdf)
+* R. L. Graham, D. E. Knuth and O. Patashnik, _Concrete Mathematics_, 2nd ed., §5.5
+* F. Johansson, _hypgeom.h – support for hypergeometric series_, Arb documentation,
+  [https://arblib.org/hypgeom.html](https://arblib.org/hypgeom.html)
 -/
 
 public section
@@ -64,7 +67,8 @@ structure HypergeomSum (R : Type*) where
   /-- The numerator of the sum of the block over `den`. -/
   sumNum : R
 
-/-- The sum of the first `k` terms of the series starting with `1` where each later term is
+/--
+The sum of the first `k` terms of the series starting with `1` where each later term is
 the previous one multiplied by `p j / q j` for `j ∈ [a, a + k - 1)`, computed by binary splitting.
 
 When `p` and `q` are polynomials in `j`, this is a hypergeometric series in the sense of Graham,
@@ -75,7 +79,8 @@ efficient when the factors `p j` and `q j` stay small, as they do for polynomial
 
 If no `q j` is zero, `sumNum / den` is the sum (`hypergeomPartialSum_spec` states this precisely).
 The recursion needs `termNum` to append a term or to join two blocks of terms, since every term
-of the later block is scaled by `termNum / den`. -/
+of the later block is scaled by `termNum / den`.
+-/
 @[expose]
 def hypergeomPartialSum {R : Type*} [Semiring R] (p : ℕ → R) (q : ℕ → ℕ) (a k : ℕ) :
     HypergeomSum R :=

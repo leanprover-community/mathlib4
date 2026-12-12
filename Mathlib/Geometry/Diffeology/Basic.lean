@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Diffeological spaces
 
@@ -131,17 +134,18 @@ that haven't been formalised at all yet and only depend on the material here are
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this
   is showing that the D-topology of any normed space is just its usual topology, as is needed to
   make that equality definitional. On paper, this is relatively straightforward:
-  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence x_i
+  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence x\_i
   outside of U that converges to a point in U, a smooth map ℝ → X under which a convergent sequence
-  in ℝ maps to this sequence (x_i), and use it to conclude that U is not D-open either. However,
+  in ℝ maps to this sequence (x\_i), and use it to conclude that U is not D-open either. However,
   constructing the needed smooth map explicitly is probably a lot of work.
 * Generalise `dSmooth_iff_contDiff` to infinite-dimensional normed spaces if possible. There should
   be some references at least for the case of Banach spaces in the literature.
 
 ## References
 
-* [Patrick Iglesias-Zemmour, _Diffeology_][zemmour2013diffeology]
-* <https://ncatlab.org/nlab/show/diffeological+space>
+* \[Patrick Iglesias-Zemmour, _Diffeology_\]\[zemmour2013diffeology\]
+* [
+  https://ncatlab.org/nlab/show/diffeological+space](https://ncatlab.org/nlab/show/diffeological+space)
 
 ## Tags
 
@@ -174,8 +178,10 @@ class DiffeologicalSpace (X : Type*) where
   /-- Every locally smooth map `EuclideanSpace ℝ (Fin n) → X` is a plot. -/
   locality {n : ℕ} {p : 𝔼ⁿ → X} (hp : ∀ x : 𝔼ⁿ, ∃ u : Set 𝔼ⁿ, IsOpen u ∧ x ∈ u ∧
     ∀ {m : ℕ} {f : 𝔼ᵐ → 𝔼ⁿ}, (∀ x, f x ∈ u) → ContDiff ℝ ∞ f → p ∘ f ∈ plots m) : p ∈ plots n
-  /-- The D-topology of the diffeology. This is included as part of the data in order to give
-  control over what the D-topology is defeq to. See also note [forgetful inheritance]. -/
+  /--
+  The D-topology of the diffeology. This is included as part of the data in order to give
+control over what the D-topology is defeq to. See also note \[forgetful inheritance\].
+  -/
   dTopology : TopologicalSpace X := {
     IsOpen u := ∀ ⦃n : ℕ⦄, ∀ p ∈ plots n, IsOpen (p ⁻¹' u)
     isOpen_univ := fun _ _ _ ↦ isOpen_univ

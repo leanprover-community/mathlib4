@@ -15,6 +15,9 @@ public import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convex spaces
 
@@ -66,7 +69,7 @@ structure StdSimplex (R : Type u) [LE R] [AddCommMonoid R] [One R] (X : Type v) 
   /-- The weights sum to 1. -/
   total : weights.sum (fun _ r => r) = 1
 
-/-- The weights of an element of the standard simplex` as a `Finsupp`. -/
+/-- The weights of an element of the standard simplex`as a`Finsupp\`. -/
 add_decl_doc StdSimplex.weights
 
 attribute [simp] StdSimplex.total StdSimplex.nonneg
@@ -477,10 +480,12 @@ abbrev ConvexSpace.mk {X : Type*} (sConvexComb : StdSimplex R X → X)
   ⟨sConvexComb, single, assoc⟩
 
 variable (R) in
-/-- A map between convex spaces is affine if it preserves convex combinations.
+/--
+A map between convex spaces is affine if it preserves convex combinations.
 
- Note that this generalises the notion of affine maps between affine spaces.
- See `AffineMap.isAffineMap` for one direction. -/
+Note that this generalises the notion of affine maps between affine spaces.
+See `AffineMap.isAffineMap` for one direction.
+-/
  -- TODO: Prove the other direction.
 @[fun_prop]
 structure IsAffineMap (f : X → Y) : Prop where
@@ -589,15 +594,19 @@ variable {R S X I J : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing 
   [Semiring S] [IsStrictOrderedRing S] [ConvexSpace R X] [ConvexSpace S X]
 
 variable (R S X) in
-/-- `IsConvexCombComm R S X` indicates that the `R`-convex and `S`-convex space structures on `X`
+/--
+`IsConvexCombComm R S X` indicates that the `R`-convex and `S`-convex space structures on `X`
 commute, namely for `R`-convex combinations to be `S`-affine.
 
-This is the convex space analogue of `SMulCommClass`. -/
+This is the convex space analogue of `SMulCommClass`.
+-/
 class IsConvexCombComm : Prop where
-  /-- `R`-convex combinations commute with `S`-convex combinations of `Fin n`-indexed families.
+  /--
+  `R`-convex combinations commute with `S`-convex combinations of `Fin n`-indexed families.
 
   This is stated for `Fin n` so that the class does not depend on an extra universe parameter.
-  Use `Convexity.iConvexComb_comm` instead, which works for arbitrary index types. -/
+Use `Convexity.iConvexComb_comm` instead, which works for arbitrary index types.
+  -/
   protected iConvexComb_comm' {n : ℕ} (f : StdSimplex R (Fin n → X)) (g : StdSimplex S (Fin n)) :
     f.iConvexComb (fun e ↦ g.iConvexComb e) = g.iConvexComb (fun i ↦ f.iConvexComb (· i))
 

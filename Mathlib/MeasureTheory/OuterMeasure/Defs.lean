@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Order.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions of an outer measure and the corresponding `FunLike` class
 
@@ -29,7 +32,7 @@ We also define a typeclass `MeasureTheory.OuterMeasureClass`.
 
 ## References
 
-<https://en.wikipedia.org/wiki/Outer_measure>
+[https://en.wikipedia.org/wiki/Outer\_measure](https://en.wikipedia.org/wiki/Outer_measure)
 
 ## Tags
 

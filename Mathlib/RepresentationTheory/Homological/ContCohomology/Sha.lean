@@ -10,6 +10,9 @@ public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functorial
 
 import Mathlib.FieldTheory.IsSepClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Tate–Shafarevich group of a Galois module
 
@@ -36,7 +39,7 @@ places of `K`, and `Kᵥ` is the completion of `K` at a place `v` in `V`.
 
 The first context is when `A` is finite. This is used, for example, in the statement of global
 Poitou-Tate duality. In this theorem, the Tate–Shafarevich group is defined exactly as in this file.
-It agrees with Definition 8.6.2 of [Neukirch–Schmidt–Wingberg].
+It agrees with Definition 8.6.2 of \[Neukirch–Schmidt–Wingberg\].
 
 The second context is when `A` is the `Kˢ`-valued points of a group scheme `J` such as an abelian
 variety. Then the Tate–Shafarevich group is usually defined as the intersection of the kernels of
@@ -44,16 +47,18 @@ the maps `H¹(G_K, J(Kˢ)) → H¹(G_Kᵥ, J(Kᵥˢ))`. Note that in particular 
 the group, so technically this is not quite what is happening in this definition. However the
 inclusion `H¹(G_Kᵥ, J(Kᵥˢ)) → H¹(G_Kᵥ, J(Kˢ))` is an isomorphism by the Greenberg approximation
 theorem, so the definition in this file is still mathematically correct.
-See Remark I.3.10 of [Milne].
+See Remark I.3.10 of \[Milne\].
 
 The third context is when `A` is the quotient of a `p`-adic `G_K`-module by a `G_K`-invariant
-lattice, which is different from the definition in this PR. See Section 1 of [Flach].
+lattice, which is different from the definition in this PR. See Section 1 of \[Flach\].
 
 ## References
 
-* [Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_](https://link.springer.com/book/10.1007/978-3-540-37889-1)
+* [Neukirch–Schmidt–Wingberg, _Cohomology of Number
+  Fields_](https://link.springer.com/book/10.1007/978-3-540-37889-1)
 * [Milne, _Arithmetic Duality Theorems_](https://www.jmilne.org/math/Books/ADTnot.pdf)
-* [Flach, _A finiteness theorem for the symmetric square of an elliptic curve_](https://link.springer.com/article/10.1007/BF01232029)
+* [Flach, _A finiteness theorem for the symmetric square of an elliptic
+  curve_](https://link.springer.com/article/10.1007/BF01232029)
 -/
 
 @[expose] public section

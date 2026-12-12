@@ -10,8 +10,11 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Cos
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Enclosures of `π` for interval_dyadic_real
+# Enclosures of `π` for interval\_dyadic\_real
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.pi`.
@@ -39,7 +42,8 @@ namespace IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
 open scoped Real
 
-/-- An enclosure of `π / 2` by `x + cos x ± |cos x|³` from an approximation `x`, which is valid
+/--
+An enclosure of `π / 2` by `x + cos x ± |cos x|³` from an approximation `x`, which is valid
 for `x` within `1` of `π / 2`. As a result `x` is clamped into `[1, 2]` to ensure that the bound
 is always valid (because calls to other extensions do not guarantee the width of their results).
 

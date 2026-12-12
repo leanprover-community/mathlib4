@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor power of a semimodule over a commutative semiring
 
@@ -32,7 +35,7 @@ tensor powers. Elsewhere, using `1` and `*` on `GradedMonoid` should be preferre
 
 open scoped TensorProduct
 
-/-- Homogeneous tensor powers $M^{\otimes n}$. `⨂[R]^n M` is a shorthand for
+/-- Homogeneous tensor powers $`M^{\otimes n}`. `⨂[R]^n M` is a shorthand for
 `⨂[R] (i : Fin n), M`. -/
 abbrev TensorPower (R : Type*) (n : ℕ) (M : Type*) [CommSemiring R] [AddCommMonoid M]
     [Module R M] : Type _ :=

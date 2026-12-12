@@ -9,6 +9,9 @@ public import Mathlib.Computability.DFA
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Myhill–Nerode theorem
 
@@ -21,7 +24,8 @@ there are finitely many such states.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem>
+* [
+  https://en.wikipedia.org/wiki/Syntactic\_monoid#Myhill%E2%80%93Nerode\_theorem](https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem)
 -/
 
 @[expose] public section

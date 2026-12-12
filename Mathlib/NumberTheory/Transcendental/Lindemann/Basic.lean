@@ -17,6 +17,9 @@ import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
 import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 import Mathlib.Topology.Algebra.Order.Floor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lindemann-Weierstrass theorem
 
@@ -47,21 +50,21 @@ classical consequences such as the transcendence of `e` and `π`.
 ## Proof outline
 
 The proof of `Complex.linearIndependent_exp` is based on
-[Jacobson, *Basic Algebra I, 4.12*][jacobson1974]. Suppose by contradiction that
+{cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_]. Suppose by contradiction that
 `∑ i, v i * exp (u i) = 0`, where the `u i` are pairwise distinct algebraic numbers and the `v i`
 are algebraic numbers that are not all zero.
 
-1. *Algebraic reduction* (`LindemannWeierstrass.exists_add_sum_map_aroots_eq_zero`, in
+1. _Algebraic reduction_ (`LindemannWeierstrass.exists_add_sum_map_aroots_eq_zero`, in
    `Mathlib.NumberTheory.Transcendental.Lindemann.AlgebraicPart`). Using Galois invariance in a
    group algebra, one obtains a relation with integer coefficients, a nonzero constant term `w`,
    and `exp` appearing only summed over all complex roots of polynomials `p : ℤ[X]` with nonzero
    constant coefficient.
-2. *Analytic estimate* (`LindemannWeierstrass.exp_polynomial_approx`, in
+2. _Analytic estimate_ (`LindemannWeierstrass.exp_polynomial_approx`, in
    `Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart`). Let `P` be the product of
    these `p`. There is a constant `c` such that for every sufficiently large prime `q` there exist
    an integer `n` not divisible by `q` and a polynomial `g : ℤ[X]` with
    `‖n * exp r - q * g.aeval r‖ ≤ c ^ q / (q - 1)!` for all complex roots `r` of `P`.
-3. *Conclusion*. Scale the relation from step 1 by `n` and a suitable power of the leading
+3. _Conclusion_. Scale the relation from step 1 by `n` and a suitable power of the leading
    coefficient `k` of `P`, and replace each `n * exp x` with `q * g.aeval x`. By the fundamental
    theorem of symmetric polynomials, this produces an integer, which is congruent to a power of `k`
    times `n * w` modulo `q`, hence not divisible by `q` once `q` exceeds `|k|` and `|w|`. On the
@@ -70,7 +73,7 @@ are algebraic numbers that are not all zero.
 
 ## References
 
-* [Jacobson, *Basic Algebra I, 4.12*][jacobson1974]
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
 -/
 
 @[expose] public section

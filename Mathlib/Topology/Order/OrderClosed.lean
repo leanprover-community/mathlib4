@@ -9,14 +9,17 @@ public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order-closed topologies
 
 In this file we introduce 3 typeclass mixins that relate topology and order structures:
 
-* `ClosedIicTopology` says that all the intervals $(-∞, a]$ (formally, `Set.Iic a`)
+* `ClosedIicTopology` says that all the intervals $`(-∞, a]` (formally, `Set.Iic a`)
   are closed sets;
-* `ClosedIciTopology` says that all the intervals $[a, +∞)$ (formally, `Set.Ici a`)
+* `ClosedIciTopology` says that all the intervals $`[a, +∞)` (formally, `Set.Ici a`)
   are closed sets;
 * `OrderClosedTopology` says that the set of points `(x, y)` such that `x ≤ y`
   is closed in the product topology.

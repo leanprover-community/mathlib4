@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Support
 public import Mathlib.RingTheory.Ideal.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring orderings
 
@@ -24,7 +27,7 @@ All orderings are preorderings.
 
 ## References
 
-- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
+* \[_An introduction to real algebra_, T.Y. Lam\]\[lam\_1984\]
 -/
 
 @[expose] public section
@@ -206,9 +209,7 @@ theorem copy_eq (P : RingPreordering R) (S : Set R) (hS : S = P) : P.copy S hS =
 
 end copy
 
-/-!
-## Support
--/
+/-! # Support -/
 
 section supportAddSubgroup
 

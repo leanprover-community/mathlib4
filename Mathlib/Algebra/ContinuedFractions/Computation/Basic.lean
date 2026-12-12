@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Basic
 public import Mathlib.Algebra.Order.Floor.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computable Continued Fractions
 
@@ -53,7 +56,7 @@ with a head term (`seq1`) is then transformed to a generalized continued fractio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Continued_fraction
+* https://en.wikipedia.org/wiki/Continued\_fraction
 
 ## Tags
 
@@ -123,7 +126,8 @@ variable [DivisionRing K] [LinearOrder K] [FloorRing K]
 protected def of (v : K) : IntFractPair K :=
   ⟨⌊v⌋, Int.fract v⟩
 
-/-- Creates the stream of integer and fractional parts of a value `v` needed to obtain the continued
+/--
+Creates the stream of integer and fractional parts of a value `v` needed to obtain the continued
 fraction representation of `v` in `GenContFract.of`. More precisely, given a value `v : K`, it
 recursively computes a stream of option `ℤ × K` pairs as follows:
 

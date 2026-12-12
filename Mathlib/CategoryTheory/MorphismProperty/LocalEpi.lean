@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Localization.Bousfield
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local epimorphisms with respect to an object property
 
@@ -28,7 +31,8 @@ an epimorphism after sheafification.
 
 ## References
 
-The terminology is from [M. Kashiwara, P. Schapira, _Categories and Sheaves_, 16.1][Kashiwara2006].
+The terminology is from {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_],
+16.1.
 -/
 
 @[expose] public section

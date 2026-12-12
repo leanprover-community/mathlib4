@@ -10,6 +10,9 @@ public import Mathlib.SetTheory.Ordinal.Basic
 public import Mathlib.Topology.Category.Profinite.Product
 public import Mathlib.Topology.LocallyConstant.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preliminaries for Nöbeling's theorem
 
@@ -19,10 +22,10 @@ See the section docstrings for more information.
 
 ## Proof idea
 
-We follow the proof of theorem 5.4 in [scholze2019condensed], in which the idea is to embed `S` in
-a product of `I` copies of `Bool` for some sufficiently large `I`, and then to choose a
-well-ordering on `I` and use ordinal induction over that well-order. Here we can let `I` be
-the set of clopen subsets of `S` since `S` is totally separated.
+We follow the proof of theorem 5.4 in {cite "scholze2019condensed"}[Scholze 2019], in which
+the idea is to embed `S` in a product of `I` copies of `Bool` for some sufficiently large `I`,
+and then to choose a well-ordering on `I` and use ordinal induction over that well-order. Here we
+can let `I` be the set of clopen subsets of `S` since `S` is totally separated.
 
 The above means it suffices to prove the following statement: For a closed subset `C` of `I → Bool`,
 the `ℤ`-module `LocallyConstant C ℤ` is free.
@@ -40,7 +43,7 @@ independent. The fact that it spans is proved directly in
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section

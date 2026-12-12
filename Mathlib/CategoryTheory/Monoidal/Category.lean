@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 public import Mathlib.CategoryTheory.Products.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoidal categories
 
@@ -55,12 +58,13 @@ performed by the `coherence` tactic.
 
 The simp-normal form of morphisms is defined to be an expression that has the minimal number of
 parentheses. More precisely,
+
 1. it is a composition of morphisms like `f₁ ≫ f₂ ≫ f₃ ≫ f₄ ≫ f₅` such that each `fᵢ` is
-  either a structural morphism (morphisms made up only of identities, associators, unitors)
-  or a non-structural morphism, and
+   either a structural morphism (morphisms made up only of identities, associators, unitors)
+   or a non-structural morphism, and
 2. each non-structural morphism in the composition is of the form `X₁ ◁ X₂ ◁ X₃ ◁ f ▷ X₄ ▷ X₅`,
-  where each `Xᵢ` is an object that is not the identity or a tensor and `f` is a non-structural
-  morphism that is not the identity or a composite.
+   where each `Xᵢ` is an object that is not the identity or a tensor and `f` is a non-structural
+   morphism that is not the identity or a composite.
 
 Note that `X₁ ◁ X₂ ◁ X₃ ◁ f ▷ X₄ ▷ X₅` is actually `X₁ ◁ (X₂ ◁ (X₃ ◁ ((f ▷ X₄) ▷ X₅)))`.
 
@@ -71,7 +75,7 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
   http://www-math.mit.edu/~etingof/egnobookfinal.pdf
-* <https://stacks.math.columbia.edu/tag/0FFK>.
+* [https://stacks.math.columbia.edu/tag/0FFK](https://stacks.math.columbia.edu/tag/0FFK).
 -/
 
 @[expose] public section

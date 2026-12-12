@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Opposites
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dinatural transformations
 
@@ -22,7 +25,8 @@ ordinary natural transformations.
 
 ## References
 
-* <https://ncatlab.org/nlab/show/dinatural+transformation>
+* [
+  https://ncatlab.org/nlab/show/dinatural+transformation](https://ncatlab.org/nlab/show/dinatural+transformation)
 -/
 
 @[expose] public section

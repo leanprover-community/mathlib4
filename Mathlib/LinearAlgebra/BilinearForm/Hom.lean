@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.BilinearForm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bilinear form and linear maps
 
@@ -33,7 +36,7 @@ In this file we use the following type variables:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* [https://en.wikipedia.org/wiki/Bilinear\_form](https://en.wikipedia.org/wiki/Bilinear_form)
 
 ## Tags
 

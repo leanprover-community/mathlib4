@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
 
 import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Orthogonal-reflection construction
 
@@ -62,7 +65,8 @@ errata to this book, the implication (ii) → (i) is wrong when `κ = ℵ₀`).
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* \[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 
 @[expose] public section
@@ -191,6 +195,8 @@ lemma D₁.ιLeft_comp_t {X Y : C} (f : X ⟶ Y) (hf : W f) (g : X ⟶ Z) :
 
 variable [HasPushouts C]
 
+
+set_option doc.verso false
 /-- The intermediate object in the definition of the morphism `toSucc W Z : Z ⟶ succ W Z`.
 It is the pushout of the following square:
 ```lean
@@ -204,6 +210,8 @@ satisfying `W` and a morphism `X ⟶ Z`. The top map is the coproduct of all of 
 -/
 noncomputable abbrev step := pushout (D₁.t W Z) (D₁.l W Z)
 
+
+set_option doc.verso true
 /-- The canonical map from `Z` to the pushout of `D₁.t W Z` and `D₁.l W Z`. -/
 noncomputable abbrev toStep : Z ⟶ step W Z := pushout.inr _ _
 

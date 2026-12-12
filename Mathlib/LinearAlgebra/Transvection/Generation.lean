@@ -10,11 +10,14 @@ public import Mathlib.LinearAlgebra.Transvection.Basic
 
 import Mathlib.LinearAlgebra.Center
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dilatransvections generate the special linear group
 
-We prove the theorem of [dieudonne-1955][J. Dieudonné, “Sur les générateurs
-des groupes classiques”].
+We prove the theorem of \[dieudonne-1955\]\[J. Dieudonné, “Sur les générateurs
+des groupes classiques”\].
 
 Let `K` be a division ring and `V` be a `K`-module.
 

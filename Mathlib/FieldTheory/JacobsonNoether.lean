@@ -13,6 +13,9 @@ import Mathlib.Algebra.CharP.LinearMaps
 import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.GroupWithZero.Conj
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Jacobson-Noether theorem
 
@@ -47,7 +50,8 @@ separate variables constrained by certain relations.
 
 ## References
 
-* <https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/>
+* [
+  https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/](https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/)
 -/
 
 public section

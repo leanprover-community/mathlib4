@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local extrema of differentiable functions
 
@@ -66,9 +69,7 @@ section Module
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : E → ℝ} {f' : StrongDual ℝ E} {s : Set E} {a x y : E}
 
-/-!
-### Positive tangent cone
--/
+/-! # Positive tangent cone -/
 
 theorem posTangentConeAt_mono : Monotone fun s => posTangentConeAt s a := by
   intro s t hst
@@ -92,9 +93,7 @@ theorem mem_posTangentConeAt_of_segment_subset (h : [x -[ℝ] x + y] ⊆ s) :
 
 theorem posTangentConeAt_univ : posTangentConeAt univ a = univ := tangentConeAt_univ
 
-/-!
-### Fermat's Theorem (vector space)
--/
+/-! # Fermat's Theorem (vector space) -/
 
 /-- If `f` has a local max on `s` at `a`, `f'` is the derivative of `f` at `a` within `s`, and
 `y` belongs to the positive tangent cone of `s` at `a`, then `f' y ≤ 0`. -/
@@ -200,9 +199,7 @@ theorem IsLocalExtr.fderiv_eq_zero (h : IsLocalExtr f a) : fderiv ℝ f a = 0 :=
 
 end Module
 
-/-!
-### Fermat's Theorem
--/
+/-! # Fermat's Theorem -/
 
 section Real
 

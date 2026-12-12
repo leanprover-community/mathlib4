@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.CategoryTheory.Limits.Indization.IndObject
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Parallel pairs of natural transformations between ind-objects
 
@@ -17,8 +20,8 @@ commonly presented by diagrams and natural transformations in `I ⥤ C`.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Proposition 6.1.15 (though
-  our proof is more direct).
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 6.1.15
+  (though our proof is more direct).
 -/
 
 @[expose] public section

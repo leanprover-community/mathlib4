@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgraphs of a simple graph
 
@@ -306,7 +309,7 @@ abbrev vert (G' : Subgraph G) (v : V) (h : v ∈ G'.verts) : G'.verts := ⟨v, h
 
 /--
 Create an equal copy of a subgraph (see `copy_eq`) with possibly different definitional equalities.
-See Note [range copy pattern].
+See Note \[range copy pattern\].
 -/
 def copy (G' : Subgraph G) (V'' : Set V) (hV : V'' = G'.verts)
     (adj' : V → V → Prop) (hadj : adj' = G'.Adj) : Subgraph G where
@@ -923,7 +926,7 @@ lemma degree_toSubgraph (G H : SimpleGraph V) (h : H ≤ G) {v : V}
 
 section MkProperties
 
-/-! ### Properties of `singletonSubgraph` and `subgraphOfAdj` -/
+/-! # Properties of `singletonSubgraph` and `subgraphOfAdj` -/
 
 variable {G : SimpleGraph V} {G' : SimpleGraph W}
 
@@ -1055,7 +1058,7 @@ namespace Subgraph
 
 variable {G : SimpleGraph V}
 
-/-! ### Subgraphs of subgraphs -/
+/-! # Subgraphs of subgraphs -/
 
 /-- Given a subgraph of a subgraph of `G`, construct a subgraph of `G`. -/
 protected abbrev coeSubgraph {G' : G.Subgraph} : G'.coe.Subgraph → G.Subgraph :=
@@ -1105,12 +1108,14 @@ lemma coeSubgraph_restrict_eq {H : G.Subgraph} (H' : G.Subgraph) :
     intro h
     simp [H.edge_vert h, H.edge_vert h.symm]
 
-/-! ### Edge deletion -/
+/-! # Edge deletion -/
 
-/-- Given a subgraph `G'` and a set of vertex pairs, remove all of the corresponding edges
+/--
+Given a subgraph `G'` and a set of vertex pairs, remove all of the corresponding edges
 from its edge set, if present.
 
-See also: `SimpleGraph.deleteEdges`. -/
+See also: `SimpleGraph.deleteEdges`.
+-/
 def deleteEdges (G' : G.Subgraph) (s : Set (Sym2 V)) : G.Subgraph where
   verts := G'.verts
   Adj := G'.Adj \ Sym2.ToRel s
@@ -1198,7 +1203,7 @@ theorem spanningCoe_deleteEdges_le (G' : G.Subgraph) (s : Set (Sym2 V)) :
 
 end DeleteEdges
 
-/-! ### Induced subgraphs -/
+/-! # Induced subgraphs -/
 
 /- Given a subgraph, we can change its vertex set while removing any invalid edges, which
 gives induced subgraphs. See also `SimpleGraph.induce` for the `SimpleGraph` version, which,

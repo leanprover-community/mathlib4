@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 
 import Mathlib.Basic.UnivLE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projective modules
 
@@ -40,7 +43,7 @@ and also universe-polymorphic (the ring and module can be in different universes
 
 ## References
 
-https://en.wikipedia.org/wiki/Projective_module
+https://en.wikipedia.org/wiki/Projective\_module
 
 ## Tags
 

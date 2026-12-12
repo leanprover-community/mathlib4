@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Ray
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orientations of modules
 
@@ -28,7 +31,7 @@ that index type is a `Fintype` and there exists a basis of the same cardinality.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Orientation_(vector_space)
+* https://en.wikipedia.org/wiki/Orientation\_(vector\_space)
 -/
 
 @[expose] public section

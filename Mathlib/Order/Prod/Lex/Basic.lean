@@ -11,6 +11,9 @@ public import Mathlib.Order.Lattice
 public import Mathlib.Order.Lex
 public import Mathlib.Tactic.Tauto
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic order
 
@@ -37,7 +40,7 @@ Related files are:
 ## TODO
 
 Some lemmas could be automatically generated with `to_dual`.
-See [https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3367855484]
+See \[https://github.com/leanprover-community/mathlib4/pull/37939#discussion\_r3367855484\]
 -/
 
 public section

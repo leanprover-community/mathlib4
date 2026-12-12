@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.MeasureTheory.Covering.Besicovitch
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The trapezoidal rule
 
@@ -25,7 +28,7 @@ an error bound in terms of a bound on the second derivative of the integrand.
 
 ## References
 
-We follow the proof on (Wikipedia)[https://en.wikipedia.org/wiki/Trapezoidal_rule] for the error
+We follow the proof on (Wikipedia)\[https://en.wikipedia.org/wiki/Trapezoidal\_rule\] for the error
 bound.
 -/
 
