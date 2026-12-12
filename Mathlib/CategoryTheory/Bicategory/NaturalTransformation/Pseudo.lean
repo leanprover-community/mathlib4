@@ -78,7 +78,7 @@ structure StrongTrans (F G : Pseudofunctor B C) where
         (α_ _ _ _).inv ≫ (naturality f).hom ▷ G.map g ≫ (α_ _ _ _).hom := by
     cat_disch
 
-attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
+attribute [reassoc (attr := simp), to_app] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
 namespace StrongTrans
