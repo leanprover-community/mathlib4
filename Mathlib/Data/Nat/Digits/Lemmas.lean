@@ -463,16 +463,17 @@ theorem digits_base_pow_sub_one {b : ℕ} (hb : 1 < b) (l : ℕ) :
     b.digits (b ^ l - 1) = replicate l (b - 1) := by
   rw [← ofDigits_replicate_base_sub_one, digits_ofDigits _ hb _ (by grind) (by grind)]
 
-/-- The digits of `n` in base `b` are `k` copies of `b - 1` if and only if `n = b ^ k - 1`. -/
-theorem digits_eq_replicate_base_sub_one_iff {b : ℕ} (hb : 1 < b) {n k : ℕ} :
-    b.digits n = replicate k (b - 1) ↔ n = b ^ k - 1 := by
+/-- The digits of `n` in base `b` are `l` copies of `b - 1` if and only if `n = b ^ l - 1`. -/
+theorem digits_eq_replicate_base_sub_one_iff {b : ℕ} (hb : 1 < b) {n l : ℕ} :
+    b.digits n = replicate l (b - 1) ↔ n = b ^ l - 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, digits_base_pow_sub_one hb]⟩
   rw [← ofDigits_digits b n, h, ofDigits_replicate_base_sub_one]
 
 /-- If the entries of `L` are all `< b`, then `Nat.ofDigits b L = b ^ L.length - 1` if and only if
 all the entries of `L` are equal to `b - 1`. -/
 theorem ofDigits_eq_base_pow_length_sub_one_iff {b : ℕ} {L : List ℕ} (hL : ∀ x ∈ L, x < b) :
-    ofDigits b L = b ^ L.length - 1 ↔ L = replicate L.length (b - 1) := by
+    ofDigits b L = b ^ L.length - 1 ↔ ∀ x ∈ L, x = b - 1 := by
+  rw [← eq_replicate_length]
   obtain hb | hb := Nat.lt_or_ge 1 b
   · refine ⟨fun h ↦ ofDigits_inj_of_len_eq hb (by simp) hL (by simp [Nat.sub_one_lt_of_lt hb]) ?_,
       fun h ↦ ?_⟩
@@ -524,11 +525,10 @@ theorem ofDigits_rotate_lt {b : ℕ} {L : List ℕ} (hL : ∀ x ∈ L, x < b)
   have hb : 1 < b := lt_of_pow_lt_pow_left₀ L.length (Nat.zero_le _) (by rw [one_pow]; lia)
   have hx' (x : ℕ) (hx : x ∈ L.rotate n) : x < b := hL x (mem_rotate.mp hx)
   contrapose! hx
-  refine le_of_eq ?_
-  rw [eq_comm, ofDigits_eq_base_pow_length_sub_one_iff hL, ← List.rotate_eq_rotate,
-    List.rotate_replicate, ← length_rotate, ← ofDigits_eq_base_pow_length_sub_one_iff hx',
-    length_rotate, (LE.le.ge_iff_eq _).mp hx]
-  exact le_sub_one_of_lt <| length_rotate _ _ ▸ (ofDigits_lt_base_pow_length hb hx')
+  have h := le_antisymm (le_sub_one_of_lt <| length_rotate L n ▸
+    ofDigits_lt_base_pow_length hb hx') hx
+  rw [← length_rotate L n, ofDigits_eq_base_pow_length_sub_one_iff hx'] at h
+  exact ((ofDigits_eq_base_pow_length_sub_one_iff hL).mpr fun x hx ↦ h x (mem_rotate.mpr hx)).ge
 
 /-- If `x < b ^ l - 1`, then `b - 1` times the sum of the residues modulo `b ^ l - 1` of
 `x * b ^ i`, for `i < l`, is `b ^ l - 1` times the sum of the digits of `x` in base `b`. -/
@@ -550,9 +550,8 @@ theorem sub_one_mul_sum_mul_pow_mod_eq {b l x : ℕ} (hx : x < b ^ l - 1) :
       rwa [ofDigits_digitsAppend, hl]
     _ = (b - 1) * ∑ i ∈ Finset.range l, ofDigits b (L.rotate i) := by
       rw [Finset.sum_range, Finset.sum_range]
-      nth_rewrite 2 [← Equiv.sum_comp (Equiv.neg (Fin _))]
-      congr with i
-      rw [Equiv.neg_apply, Fin.val_neg', ← rotate_mod L, hl]
+      exact congr_arg _ <| Fintype.sum_equiv (Equiv.neg _) _ _ fun i ↦ by
+        rw [Equiv.neg_apply, Fin.val_neg', ← rotate_mod L, hl]
     _ = L.sum * (∑ i ∈ Finset.range L.length, b ^ i) * (b - 1) := by
       rw [← sum_ofDigits_rotate, mul_comm, hl]
     _ = (b ^ l - 1) * (b.digits x).sum := by
