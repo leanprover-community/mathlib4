@@ -6,6 +6,7 @@ Authors: Jeremy Tan
 module
 
 public import Mathlib.Combinatorics.Enumerative.Catalan.Tree
+public import Mathlib.Data.Set.Card
 
 import Batteries.Data.List.Count
 import Mathlib.Tactic.Positivity.Finset
@@ -555,6 +556,22 @@ theorem card_dyckWord_semilength_eq_catalan (n : ℕ) :
   convert Fintype.card_coe _
 
 end BinaryTree
+
+/-- There are `catalan n` nested Dyck words of semilength `n + 1`. -/
+theorem card_isNested_semilength_eq_catalan (n : ℕ) :
+    {p : DyckWord | p.IsNested ∧ p.semilength = n + 1}.ncard = catalan n := by
+  let e : {p : DyckWord // p.semilength = n} ≃
+      {p : DyckWord // p.IsNested ∧ p.semilength = n + 1} :=
+    { toFun := fun p ↦ ⟨p.1.nest, .nest, by simp [p.2]⟩
+      invFun := fun p ↦ ⟨p.1.denest p.2.1, by
+        have h := congr($(p.1.nest_denest p.2.1).semilength)
+        simpa only [semilength_nest, p.2.2, Nat.add_right_cancel_iff] using h⟩
+      left_inv := fun p ↦ Subtype.ext (denest_nest _)
+      right_inv := fun p ↦ Subtype.ext (nest_denest p.1 p.2.1) }
+  calc
+    _ = Nat.card {p : DyckWord // p.IsNested ∧ p.semilength = n + 1} := rfl
+    _ = Nat.card {p : DyckWord // p.semilength = n} := Nat.card_congr e.symm
+    _ = catalan n := by rw [Nat.card_eq_fintype_card, card_dyckWord_semilength_eq_catalan]
 
 end DyckWord
 
