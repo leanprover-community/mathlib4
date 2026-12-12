@@ -1043,10 +1043,10 @@ jobs:
         # the cache with the PR branch's own `lake exe cache get`. The write
         # path uses master's `cache` binary for fork PRs and the PR branch's
         # binary for every other build. So a fork PR whose `Cache/` differs
-        # from master reads a different `.ltar` key space (say, after a
-        # `rootHashGeneration` bump) and misses every file. That is an expected
-        # invalidation: warn and continue. Any other build reads and writes
-        # with the same binary, so a miss there is a real gap and is fatal.
+        # from master reads a different `.ltar` key space when the two binaries
+        # compute the hashes differently, and misses every file. That is an
+        # expected invalidation: warn and continue. Any other build reads and
+        # writes with the same binary, so a miss there is a real gap and is fatal.
         env:
           # GitHub sets this from the event payload; it is empty for pushes
           # (master, bors), so those fail closed below.

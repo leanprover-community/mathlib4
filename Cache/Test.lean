@@ -497,6 +497,83 @@ def test_hash_roundtrip : IO Unit := do
 
 end RoundTrip
 
+section Config
+
+open Cache.Hashing Cache.IO in
+/-- `cache` reads `Cache/config.json` from the checkout.
+
+The pinned hashes and build files are the values that `cache` gives to a checkout without the
+file. A checkout without a field has the same values. A change to the generation number, to the
+list of root hash files or to the list of build files changes every hash. A new module root
+changes only the hashes of its importers. -/
+def test_config : IO Unit := do
+  IO.println "cache configuration of the checkout (Cache/config.json):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", "-- lakefile\n"),
+        ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n"),
+        ("Mathlib/C.lean", "import Extra.X\n"), ("Extra/X.lean", ""), (".lake/keep", ""),
+        ("copy/lean-toolchain", "leanprover/lean4:v0\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    IO.FS.createDirAll (dir / "Cache")
+    let ctx : CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
+    -- The hash memo of the checkout with the content `config?` of the file, or without the file.
+    let memoOf (config? : Option String) : IO HashMemo := do
+      match config? with
+      | some config => IO.FS.writeFile (dir / CONFIGFILE) config
+      | none => if ← (dir / CONFIGFILE).pathExists then IO.FS.removeFile (dir / CONFIGFILE)
+      withSuppressedOutput <| ReaderT.run
+        (getHashMemo (.ofList [(`Mathlib.C, dir / "Mathlib" / "C.lean")])) ctx
+    let hashesOf (config? : Option String) : IO String := do
+      return toString <| (← memoOf config?).hashMap.toList.map
+        (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
+    let (top, b, c) := ("Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar",
+      "Mathlib.C 6eb0234ca88bfc3d.ltar")
+    let default := toString [top, b, c]
+    assertEq "a checkout without the file has the pinned hashes" default (← hashesOf none)
+    assertEq "a file without fields gives the same hashes" default (← hashesOf "{}")
+    let changed (hashes : String) (entries : List String) : Bool :=
+      entries.all fun entry => (hashes.splitOn entry).length == 1
+    assertTrue "another generation changes every hash"
+      (changed (← hashesOf "{\"rootHashGeneration\": 6}") [top, b, c])
+    assertTrue "a copy of a root hash file at another path changes every hash"
+      (changed (← hashesOf "{\"rootHashFiles\":
+        [\"lakefile.lean\", \"copy/lean-toolchain\", \"lake-manifest.json\"]}") [top, b, c])
+    assertTrue "another list of build files changes every hash"
+      (changed (← hashesOf "{\"buildFiles\":
+        [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true}]}") [top, b, c])
+    let withExtra ← hashesOf "{\"moduleRoots\": [\"Mathlib\", \"Extra\"]}"
+    assertTrue "a new module root gets hashes, and changes only the hashes of its importers"
+      (withExtra.contains "Extra.X " && changed withExtra [c] &&
+        !changed withExtra [top] && !changed withExtra [b])
+    -- The build files of `Mathlib.B`, relative to the build directory; `?` marks an optional file.
+    let paths ← ReaderT.run (mkBuildPaths (← memoOf none).config.buildFiles `Mathlib.B) ctx
+    assertEq "a checkout without the file has the pinned build files"
+      ("lib/lean/Mathlib/B.trace lib/lean/Mathlib/B.olean lib/lean/Mathlib/B.olean.server? \
+        lib/lean/Mathlib/B.olean.private? lib/lean/Mathlib/B.olean.hash \
+        lib/lean/Mathlib/B.olean.server.hash? lib/lean/Mathlib/B.olean.private.hash? \
+        lib/lean/Mathlib/B.ilean lib/lean/Mathlib/B.ilean.hash lib/lean/Mathlib/B.ir.sig? \
+        lib/lean/Mathlib/B.ir.sig.hash? lib/lean/Mathlib/B.ir? lib/lean/Mathlib/B.ir.hash? \
+        ir/Mathlib/B.c ir/Mathlib/B.c.hash lib/lean/Mathlib/B.extra?")
+      (" ".intercalate <| paths.map fun (path, required) =>
+        "/".intercalate (path.withoutParent (dir / ".lake" / "build")).components ++
+          if required then "" else "?")
+    -- `Config.load` with the minimum compatibility version 1.
+    let loads (config? : Option String) : IO Bool := do
+      discard <| memoOf config?
+      try discard <| Config.load dir (minCompat := 1); pure true catch _ => pure false
+    assertTrue "cache accepts a checkout with the minimum compatibility version"
+      (← loads "{\"compatibilityVersion\": 1}")
+    assertTrue "cache fails on a checkout with a lower compatibility version"
+      !(← loads none)
+  finally
+    IO.FS.removeDirAll dir
+
+end Config
+
 section ModuleSelection
 
 open Cache.Hashing in
@@ -2086,6 +2163,7 @@ def runAll : IO Unit := do
   test_isRemoteURL
   test_UInt64_asLTar
   test_hash_roundtrip
+  test_config
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL

@@ -20,6 +20,8 @@ From a module outside the cache, such as a downstream module given as an argumen
 all imports outside Lean core.
 -/
 public structure HashMemo where
+  /-- The cache configuration of the Mathlib checkout. -/
+  config : Config
   /-- Hash of mathlib's lake project settings. -/
   rootHash : UInt64
   /-- Maps each visited module to the modules it imports and that `cache` visits. -/
@@ -46,7 +48,7 @@ CI uploads the cache only for the closure of `Mathlib`.
 -/
 public def HashMemo.filterByRootModules (hashMemo : HashMemo) (modules : List Name) :
     ModuleHashMap :=
-  let (cacheRoots, otherRoots) := modules.toArray.partition isPartOfMathlibCache
+  let (cacheRoots, otherRoots) := modules.toArray.partition hashMemo.config.inCache
   -- A root without a hash, such as a downstream module, contributes only its imports.
   let cacheClosure := hashMemo.closure cacheRoots
   let otherClosure := hashMemo.closure otherRoots
@@ -63,23 +65,14 @@ def hashFileContents (contents : String) : UInt64 :=
   hash contents.crlfToLf
 
 /--
-Computes the root hash, which mixes the hashes of the content of:
-
-* `lakefile.lean`
-* `lean-toolchain`
-* `lake-manifest.json`
-
-and the hash of `Lean.githash`.
+Computes the root hash, which mixes the generation number of `config`, the hashes of the
+content of its root hash files (`Config.rootHashFiles`), and `Config.listsHash?`.
 -/
-def getRootHash : CacheM UInt64 := do
+def getRootHash (config : Config) : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let rootFiles : List FilePath := [
-    mathlibDepPath / "lakefile.lean",
-    mathlibDepPath / "lean-toolchain",
-    mathlibDepPath / "lake-manifest.json"]
-  let hashes ← rootFiles.mapM fun path =>
-    hashFileContents <$> IO.FS.readFile path
-  return hash (rootHashGeneration :: hashes)
+  let hashes ← config.rootHashFiles.toList.mapM fun (path : String) =>
+    hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
+  return hash (config.rootHashGeneration :: hashes ++ config.listsHash?.toList)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash of `mod`.
@@ -98,7 +91,7 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
     throw <| IO.userError s!"dependency loop found involving {mod}!"
   let stt ← get
   if stt.depsMap.contains mod then return stt.hashMap[mod]?
-  let inCache := isPartOfMathlibCache mod
+  let inCache := stt.config.inCache mod
   let some sourceFile ← sourceFile?.filterM (·.pathExists) | do
     let sourceFile :=
       sourceFile?.getD (mkFilePath (mod.components.map toString) |>.addExtension "lean")
@@ -107,7 +100,7 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
     return none
   let content ← IO.FS.readFile sourceFile
   let imports := (← Lean.parseImports' content mod.toString).imports.map (·.module)
-    |>.filter fun imp => if inCache then isPartOfMathlibCache imp else !isInLeanCore imp
+    |>.filter fun imp => if inCache then stt.config.inCache imp else !isInLeanCore imp
   let sp := (← read).srcSearchPath
   let importHashes ← imports.mapM fun imp => do
     getHash imp (← sp.findLeanSource? imp) (visiting.insert mod)
@@ -134,10 +127,12 @@ def roots : CacheM <| Array <| Name × FilePath := do
   let mathlibDepPath := (← read).mathlibDepPath
   return #[(`Mathlib, (mathlibDepPath / "Mathlib.lean"))]
 
-/-- Main API to retrieve the hashes of the Lean files -/
-public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo :=
+/-- Main API to retrieve the hashes of the Lean files. Reads the cache configuration of the
+Mathlib checkout (`Config.load`). -/
+public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
+  let config ← Config.load (← read).mathlibDepPath
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
   return (← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
-    ⟨key, val⟩ => getHash key (some val)) { rootHash := ← getRootHash }).2
+    ⟨key, val⟩ => getHash key (some val)) { config, rootHash := ← getRootHash config }).2
 
 end Cache.Hashing
