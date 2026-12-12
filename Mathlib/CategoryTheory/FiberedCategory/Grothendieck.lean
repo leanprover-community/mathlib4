@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Grothendieck
 public import Mathlib.CategoryTheory.FiberedCategory.HasFibers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Grothendieck construction gives a fibered category
 
@@ -19,8 +22,10 @@ category `F(S)`.
 
 ## References
 
-[vistoli2004] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
-Angelo Vistoli
+{cite "vistoli2004"}[Vistoli 2004]
+
+* {cite "vistoli2004"}[A. Vistoli,
+  _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/
 
 @[expose] public section

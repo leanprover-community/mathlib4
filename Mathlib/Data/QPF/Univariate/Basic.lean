@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.PFunctor.Univariate.M
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients of Polynomial Functors
 
@@ -33,8 +36,8 @@ The present theory focuses on the univariate case for qpfs
 
 ## References
 
-* [Jeremy Avigad, Mario M. Carneiro and Simon Hudon, _Data Types as Quotients of Polynomial
-  Functors_][avigad-carneiro-hudon2019]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section

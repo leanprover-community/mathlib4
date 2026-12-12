@@ -12,22 +12,25 @@ import Mathlib.Algebra.Polynomial.Identities
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.CauSeqFilter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hensel's lemma on `ℤ_p`
 
 This file proves Hensel's lemma on `ℤ_p`, roughly following Keith Conrad's writeup:
-<http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf>
+{url}`http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf`
 
 Hensel's lemma gives a simple condition for the existence of a root of a polynomial.
 
 The proof and motivation are described in the paper
-[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019].
+{cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_].
 
 ## References
 
-* <http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf>
-* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
-* <https://en.wikipedia.org/wiki/Hensel%27s_lemma>
+* {url}`http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf`
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/Hensel%27s_lemma`
 
 ## Tags
 

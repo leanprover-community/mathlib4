@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
 import Mathlib.CategoryTheory.ObjectProperty.ClosureShift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Generators in triangulated categories
 
@@ -44,8 +47,8 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 
 ## References
 
-* [Bondal and Van den Bergh, _Generators and representability of functors in commutative and
-  noncommutative geometry_][bondal_vandenbergh_2003]
+* {cite "bondal_vandenbergh_2003"}[A. I. Bondal, M. Van den Bergh,
+  _Generators and representability of functors in commutative and noncommutative geometry_]
 * [Stacks 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
 -/
 

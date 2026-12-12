@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Topology.Defs.Filter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Openness and closedness of a set
 
@@ -18,12 +21,12 @@ a topology.
 ## Implementation notes
 
 Topology in mathlib heavily uses filters (even more than in Bourbaki). See explanations in
-<https://leanprover-community.github.io/theories/topology.html>.
+{url}`https://leanprover-community.github.io/theories/topology.html`.
 
 ## References
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
-* [I. M. James, _Topologies and Uniformities_][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 ## Tags
 

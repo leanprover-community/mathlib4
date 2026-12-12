@@ -9,6 +9,9 @@ public import Mathlib.Basic.Rel
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Irreducible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # T₂ and T₂.₅ spaces.
 
@@ -62,8 +65,8 @@ If the space is also compact:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's _General Topology_][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {cite "zbMATH02107988"}[S. Willard, _General Topology_]
 -/
 
 @[expose] public section

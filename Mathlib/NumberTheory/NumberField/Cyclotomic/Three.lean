@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.RingTheory.Fintype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Third Cyclotomic Field
 
@@ -25,8 +28,12 @@ and `λ = η - 1`.
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called _Kummer's lemma_ (see for example [washington_cyclotomic],
-Theorem 5.36).
+This is a special case of the so-called _Kummer's lemma_ (see for example
+{cite "washington_cyclotomic"}[Washington 1997], Theorem 5.36).
+
+## References
+
+* {cite "washington_cyclotomic"}[L. C. Washington, _Introduction to cyclotomic fields_]
 -/
 
 public section

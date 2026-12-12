@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral representations of `rpow`
 
@@ -48,8 +51,8 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## References
 
-+ [carlen2010] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
-  (see Lemma 2.8)
+* {cite "carlen2010"}[E. A. Carlen,
+  _Trace inequalities and quantum entropies: An introductory course_] (see Lemma 2.8)
 -/
 
 @[expose] public section

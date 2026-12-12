@@ -10,16 +10,19 @@ public import Mathlib.Probability.Kernel.Composition.MapComap
 
 import Mathlib.Probability.Decision.Risk.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Risk increase (or statistical information)
 
 A way to quantify the information obtained by an experiment is to look at the increase in risk that
 results from discarding the observation of that experiment.
 We call that quantity the **risk increase**. It was called **information** by DeGroot
-in [degroot1962uncertainty], but we opt for a more descriptive name to avoid confusion with other
-notions of information in statistics and information theory.
-See also [duchi2018multiclass] for properties of the risk increase and relations to statistical
-divergences.
+in {cite "degroot1962uncertainty"}[DeGroot 1962],
+but we opt for a more descriptive name to avoid confusion with other notions of information in
+statistics and information theory. See also {cite "duchi2018multiclass"}[Duchi–Khosravi–Ruan 2018]
+for properties of the risk increase and relations to statistical divergences.
 
 ## Main definitions
 
@@ -33,6 +36,13 @@ divergences.
   kernel `P` with a Markov kernel): `riskIncrease ℓ (η ∘ₖ P) π ≤ riskIncrease ℓ P π`.
 * `riskIncrease_map_le`: version of the data-processing inequality for a measurable function instead
   of a Markov kernel. `riskIncrease ℓ (P.map f) π ≤ riskIncrease ℓ P π`.
+
+## References
+
+* {cite "degroot1962uncertainty"}[M. H. DeGroot,
+  _Uncertainty, information, and sequential experiments_]
+* {cite "duchi2018multiclass"}[J. Duchi, K. Khosravi, F. Ruan,
+  _Multiclass classification, information, divergence and surrogate risk_]
 -/
 
 @[expose] public section

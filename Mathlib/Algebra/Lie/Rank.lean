@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.EngelSubalgebra
 public import Mathlib.Algebra.Module.LinearMap.Polynomial
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rank of a Lie algebra and regular elements
 
@@ -27,7 +30,7 @@ if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section

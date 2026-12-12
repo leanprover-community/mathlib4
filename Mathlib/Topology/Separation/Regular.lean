@@ -11,6 +11,9 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular, normal, T₃, T₄ and T₅ spaces
 
@@ -55,9 +58,9 @@ If the space is also Lindelöf:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* <https://en.wikipedia.org/wiki/Normal_space>
-* [Willard's _General Topology_][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {url}`https://en.wikipedia.org/wiki/Normal_space`
+* {cite "zbMATH02107988"}[S. Willard, _General Topology_]
 -/
 
 public section
@@ -608,7 +611,7 @@ instance (priority := 100) NormalSpace.of_compactSpace_r1Space [CompactSpace X] 
   normal _s _t hs ht := .of_isCompact_isCompact_isClosed hs.isCompact ht.isCompact ht
 
 /-- A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
-Corollaries 20.8 and 20.10 of [Willard's _General Topology_][zbMATH02107988] (without the
+Corollaries 20.8 and 20.10 of {cite "zbMATH02107988"}[Willard's _General Topology_] (without the
 assumption of Hausdorff). -/
 instance (priority := 100) NormalSpace.of_regularSpace_lindelofSpace
     [RegularSpace X] [LindelofSpace X] : NormalSpace X where

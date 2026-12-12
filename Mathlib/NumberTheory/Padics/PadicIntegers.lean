@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
 import Mathlib.Tactic.Bound
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # p-adic integers
 
@@ -41,9 +44,9 @@ Coercions into `ℤ_[p]` are set up to work with the `norm_cast` tactic.
 
 ## References
 
-* [F. Q. Gouvêa, _p-adic numbers_][gouvea1997]
-* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 

@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.RCLike.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The partial order on matrices
 
@@ -49,8 +52,8 @@ This ordering on matrices is defined whenever the underlying ring is both a star
 has an ordering. So long as the underlying ring is additively torsion free, and satisfies
 `IsProperStar`, this ordering is a partial order. However, even if `R` is a star-ordered ring, it
 may fail to be the case that `Matrix n n R` is a `StarOrderedRing`. Indeed, this fails for
-`Matrix (Fin 6) (Fin 6) ℤ`; see [L. J. Mordell, *The representation of a definite quadratic form
-as a sum of two others*][Mordell1937].
+`Matrix (Fin 6) (Fin 6) ℤ`; see {cite "Mordell1937"}[L. J. Mordell, _The representation of a
+definite quadratic form as a sum of two others_].
 -/
 abbrev instPreOrder : Preorder (Matrix n n R) where
   le A B := (B - A).PosSemidef
@@ -231,8 +234,8 @@ section hadamard
 
 variable {ι : Type*}
 
-/-- [**Schur product theorem**][schur1911] (positive semidefinite version): the Hadamard (entrywise)
-product of positive semidefinite matrices is positive semidefinite. -/
+/-- {cite "schur1911"}[**Schur product theorem**] (positive semidefinite version): the Hadamard
+(entrywise) product of positive semidefinite matrices is positive semidefinite. -/
 theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜}
     (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef :=
   (hA.kronecker hB).submatrix fun i ↦ (i, i)

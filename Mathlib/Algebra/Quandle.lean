@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Racks and Quandles
 
@@ -29,12 +32,13 @@ algebra on itself, defined by `act x y = Ad (exp x) y`.
 
 Quandles and racks were independently developed by multiple
 mathematicians.  David Joyce introduced quandles in his thesis
-[Joyce1982] to define an algebraic invariant of knot and link
-complements that is analogous to the fundamental group of the
+({cite "Joyce1982"}[Joyce 1982]) to define an algebraic
+invariant of knot and link complements that is analogous to the fundamental group of the
 exterior, and he showed that the quandle associated to an oriented
 knot is invariant up to orientation-reversed mirror image.  Racks were
 used by Fenn and Rourke for framed codimension-2 knots and
-links in [FennRourke1992]. Unital shelves are discussed in [crans2017].
+links in {cite "FennRourke1992"}[Fenn–Rourke 1992]. Unital
+shelves are discussed in {cite "crans2017"}[Crans–Mukherjee–Przytycki 2017].
 
 The name "rack" came from wordplay by Conway and Wraith for the "wrack
 and ruin" of forgetting everything but the conjugation operation for a
@@ -81,7 +85,15 @@ Use `open quandles` to use these.
 * If `G` is a group, `H` a subgroup, and `z` in `H`, then there is a quandle `(G/H;z)` defined by
   `yH ◃ xH = yzy⁻¹xH`.  Every homogeneous quandle (i.e., a quandle `Q` whose automorphism group acts
   transitively on `Q` as a set) is isomorphic to such a quandle.
-  There is a generalization to this arbitrary quandles in [Joyce's paper (Theorem 7.2)][Joyce1982].
+  There is a generalization to this arbitrary quandles in {cite "Joyce1982"}[Joyce's paper (Theorem
+  7.2)].
+
+## References
+
+* {cite "Joyce1982"}[D. Joyce, _A classifying invariant of knots, the knot quandle_]
+* {cite "FennRourke1992"}[R. Fenn, C. Rourke, _Racks and links in codimension two_]
+* {cite "crans2017"}[A. S. Crans, S. Mukherjee, J. H. Przytycki,
+  _On homology of associative shelves_]
 
 ## Tags
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.SpectralObject.Differentials
 public import Mathlib.CategoryTheory.ComposableArrows.Four
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induced morphisms that are epi or mono
 
@@ -17,7 +20,7 @@ epimorphisms or isomorphisms.
 
 ## References
 
-* [Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_, II.4][verdier1996]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], II.4
 -/
 
 @[expose] public section
