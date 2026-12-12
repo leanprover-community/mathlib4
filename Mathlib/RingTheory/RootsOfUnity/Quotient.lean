@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 Xavier Roblot. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xavier Roblot
+-/
+module
+
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
+
+/-!
+# Roots of unity in a quotient ring
+
+For `I` an ideal of a commutative ring `R`, reduction modulo `I` sends the `n`-th roots of unity
+of `R` to `n`-th roots of unity of `R ⧸ I`.
+
+## Main definitions and results
+
+* `Ideal.rootsOfUnityMapQuot`: the group homomorphism from the `n`-th roots of unity of `R` to
+  `(R ⧸ I)ˣ` induced by the quotient map.
+
+* `Ideal.rootsOfUnityMapQuot_injective_of_notMem`: if `R` is a domain and `(n : R) ∉ I`, then
+  the map `Ideal.rootsOfUnityMapQuot` is injective.
+
+* `Ideal.rootsOfUnityMapQuot_injective`: if the absolute norm of `I` is different from `1` and
+  coprime with `n`, then the map `Ideal.rootsOfUnityMapQuot` is injective.
+
+* `IsPrimitiveRoot.idealQuotient_mk`: if the absolute norm of `I` is different from `1` and
+  coprime with `n`, then the reduction modulo `I` of a primitive `n`-th root of unity is a
+  primitive `n`-th root of unity.
+
+* `IsPrimitiveRoot.not_coprime_absNorm_of_mk_eq_one`: if a primitive `n`-th root of unity, with
+  `2 ≤ n`, is `1` modulo a proper ideal `I`, then the absolute norm of `I` is not coprime with `n`.
+
+-/
+
+public section
+
+variable {R : Type*} [CommRing R] (I : Ideal R)
+
+namespace Ideal
+
+/-- The group homomorphism from the `n`-th roots of unity of `R` to `(R ⧸ I)ˣ` induced by the
+quotient map `R → R ⧸ I`. -/
+def rootsOfUnityMapQuot (n : ℕ) : rootsOfUnity n R →* (R ⧸ I)ˣ :=
+  (rootsOfUnity n (R ⧸ I)).subtype.comp (restrictRootsOfUnity (Ideal.Quotient.mk I) n)
+
+@[deprecated "use `rootsOfUnityMapQuot_coe_apply`" (since := "2026-10-07")]
+theorem rootsOfUnityMapQuot_apply (n : ℕ) {x : Rˣ} (hx : x ∈ rootsOfUnity n R) :
+    rootsOfUnityMapQuot I n ⟨x, hx⟩ = Ideal.Quotient.mk I x := by rfl
+
+@[simp]
+theorem rootsOfUnityMapQuot_coe_apply (n : ℕ) (ζ : rootsOfUnity n R) :
+    (I.rootsOfUnityMapQuot n ζ : R ⧸ I) = Ideal.Quotient.mk I (ζ : Rˣ) := by
+  rfl
+
+/-- If `R` is a domain and `(n : R) ∉ I`, then reduction modulo `I` is injective on the `n`-th
+roots of unity. -/
+theorem rootsOfUnityMapQuot_injective_of_notMem [IsDomain R] {n : ℕ} (hn : (n : R) ∉ I) :
+    Function.Injective (I.rootsOfUnityMapQuot n) := by
+  refine (injective_iff_map_eq_one _).mpr fun ζ h ↦ ?_
+  contrapose hn
+  refine I.mem_of_dvd (sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.coe_pow_eq_one ζ)
+    (by simpa using hn)) ?_
+  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, sub_eq_zero]
+  exact congr_arg Units.val h
+
+end Ideal
+
+section absNorm
+
+variable [IsDedekindDomain R] {I}
+
+namespace Ideal
+
+/-- If the absolute norm of `I` is different from `1` and coprime with `n`, then reduction modulo
+`I` is injective on the `n`-th roots of unity. -/
+theorem rootsOfUnityMapQuot_injective (n : ℕ) (hI₁ : absNorm I ≠ 1)
+    (hI₂ : (absNorm I).Coprime n) :
+    Function.Injective (rootsOfUnityMapQuot I n) :=
+  rootsOfUnityMapQuot_injective_of_notMem I fun hn ↦ hI₁ <| absNorm_eq_one_iff.mpr <|
+    eq_top_of_natCast_mem_of_coprime hI₂ (absNorm_mem I) hn
+
+theorem rootsOfUnityMapQuot_inj (n : ℕ) (hI₁ : absNorm I ≠ 1)
+    (hI₂ : (absNorm I).Coprime n) {x y : rootsOfUnity n R} :
+    rootsOfUnityMapQuot I n x = rootsOfUnityMapQuot I n y ↔ x = y :=
+  (rootsOfUnityMapQuot_injective n hI₁ hI₂).eq_iff
+
+end Ideal
+
+/-- If the absolute norm of `I` is different from `1` and coprime with `n`, then the reduction
+modulo `I` of a primitive `n`-th root of unity is a primitive `n`-th root of unity. -/
+theorem IsPrimitiveRoot.idealQuotient_mk {n : ℕ} {ζ : R} (hζ : IsPrimitiveRoot ζ n)
+    (hI₁ : Ideal.absNorm I ≠ 1) (hI₂ : (Ideal.absNorm I).Coprime n) :
+    IsPrimitiveRoot (Ideal.Quotient.mk I ζ) n := by
+  have : NeZero n := ⟨by
+    rintro rfl
+    exact hI₁ (Nat.coprime_zero_right _ |>.mp hI₂)⟩
+  simpa using IsPrimitiveRoot.coe_units_iff.mpr <|
+    hζ.isPrimitiveRoot_toRootsOfUnity.map_of_injective <|
+      Ideal.rootsOfUnityMapQuot_injective n hI₁ hI₂
+
+/-- If a primitive `n`-th root of unity, with `2 ≤ n`, is `1` modulo a proper ideal `I`, then the
+absolute norm of `I` is not coprime with `n`. -/
+theorem IsPrimitiveRoot.not_coprime_absNorm_of_mk_eq_one {n : ℕ} {ζ : R}
+    (hζ : IsPrimitiveRoot ζ n) (hn : 2 ≤ n) (hI : Ideal.absNorm I ≠ 1)
+    (h : Ideal.Quotient.mk I ζ = 1) : ¬ (Ideal.absNorm I).Coprime n := fun hc ↦
+  (hζ.idealQuotient_mk hI hc).ne_one hn h
+
+end absNorm
