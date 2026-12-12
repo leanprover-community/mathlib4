@@ -1,0 +1,326 @@
+name: Backfill Lake cache
+
+# Disable this workflow to pause backfill without affecting the main publisher or its alerts.
+# Automatic runs fill gaps between cached commits. Manual runs include both requested commits.
+
+on:
+  workflow_run:
+    workflows: ["Publish Lake cache"]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: 'Full SHA of the first commit to backfill on master'
+        type: string
+        required: true
+      backfill_to:
+        description: 'Full SHA of the last commit to include. Leave blank for a single commit.'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  BUILT_SHA: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
+  MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
+  MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+
+jobs:
+  stage_backfill:
+    name: Build and stage intermediate commits
+    if: >-
+      github.repository == 'leanprover-community/mathlib4'
+      && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+        || (github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'workflow_run'
+          && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: pr
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      head: ${{ steps.range.outputs.head }}
+      commits: ${{ steps.build.outputs.commits }}
+    env:
+      LAKE_CACHE_DIR: .lake/cache
+      LAKE_NO_CACHE: true
+      LAKE_ARTIFACT_CACHE: true
+    steps:
+      - name: Check out the history of master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BUILT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: pr-branch
+
+      # Batches can finish out of order. Check the production cache for the
+      # Mathlib revision file, which the publisher uploads last.
+      - name: Select the commits and cached endpoints
+        id: range
+        working-directory: pr-branch
+        env:
+          REQUESTED_FROM: ${{ inputs.backfill_from }}
+          REQUESTED_TO: ${{ inputs.backfill_to }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BUILT_SHA" origin/master
+          cached() {
+            local sha="$1" toolchain slug status
+            toolchain="$(git show "$sha:lean-toolchain")"
+            if ! [[ "$toolchain" =~ ^leanprover/(lean4|lean4-nightly):[A-Za-z0-9][A-Za-z0-9.-]*$ ]]; then
+              echo "::error::Unsupported toolchain at $sha: $toolchain" >&2
+              exit 1
+            fi
+            slug="$(printf '%s' "$toolchain" | sed 's/[^A-Za-z0-9._-]/-/g')"
+            status="$(curl --silent --show-error --location --retry 5 --head \
+              --output /dev/null --write-out '%{http_code}' \
+              "https://lakecache.mathlib.org/revisions/mathlib4/mathlib/$slug/$sha/$sha.jsonl")"
+            case "$status" in
+              200) return 0 ;;
+              404) return 1 ;;
+              *) echo "::error::Cache probe for $sha returned HTTP $status" >&2; exit 1 ;;
+            esac
+          }
+          # Each caller orders the candidates by distance from the range.
+          first_cached() {
+            local sha
+            git rev-list --first-parent "$@" > candidates.txt || exit 1
+            while read -r sha; do
+              if cached "$sha"; then echo "$sha"; return; fi
+            done < candidates.txt
+            echo "::error::No cached commit found for git rev-list --first-parent $*" >&2
+            exit 1
+          }
+
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            last="${REQUESTED_TO:-$REQUESTED_FROM}"
+            if ! [[ "$REQUESTED_FROM" =~ ^[0-9a-f]{40}$ && "$last" =~ ^[0-9a-f]{40}$ ]]; then
+              echo '::error::Specify full commit SHAs for the inclusive range.'
+              exit 1
+            fi
+            git rev-list --first-parent origin/master > master-commits.txt
+            grep -Fxq "$REQUESTED_FROM" master-commits.txt
+            grep -Fxq "$last" master-commits.txt
+            git merge-base --is-ancestor "$REQUESTED_FROM" "$last"
+            # Git excludes the base, so use the parent of the first requested commit.
+            base="$REQUESTED_FROM^"
+            from="$(first_cached --max-count=1000 "$base")"
+            head="$(first_cached --reverse "$last^..origin/master")"
+          else
+            head="$BUILT_SHA"
+            cached "$head" || { echo '::error::The batch head has no production cache.'; exit 1; }
+            last="$head^"
+            from="$(first_cached --max-count=1000 "$last")"
+            base="$from"
+          fi
+          git rev-list --first-parent --reverse "$base..$last" > "$RUNNER_TEMP/commits"
+          echo "Backfill with cache seeds $from and $head:"
+          cat "$RUNNER_TEMP/commits"
+          if [[ -s "$RUNNER_TEMP/commits" ]]; then
+            echo "head=$head" >> "$GITHUB_OUTPUT"
+            echo "from=$from" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out local actions
+        if: steps.range.outputs.head != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false
+
+      - name: Set up build environment
+        if: steps.range.outputs.head != ''
+        uses: ./workflow-actions/.github/actions/setup-build-env
+        with:
+          pr_branch_ref: ${{ steps.range.outputs.head }}
+          fetch_depth: 0
+
+      - name: Fetch both caches, then build and stage each commit in order
+        id: build
+        if: steps.range.outputs.head != ''
+        shell: bash
+        env:
+          BUILT_SHA: ${{ steps.range.outputs.head }}
+          BACKFILL_FROM: ${{ steps.range.outputs.from }}
+        run: |
+          set -euo pipefail
+          mkdir -p lake-cache-backfill/artifacts lake-cache-backfill/revisions
+          staging="$PWD/lake-cache-backfill"
+          cd pr-branch
+          # Lake needs a writable directory for its temporary curl configuration.
+          mkdir -p .lake/tmp
+          export TMPDIR="$PWD/.lake/tmp"
+          # Run Git outside landrun. Limit build writes in the workspace to
+          # .lake and the staging directory to protect Git history and local actions.
+          sandbox() {
+            landrun --unrestricted-network --rox /usr --rox /etc --rw /dev \
+              --rox /home/lean/.elan --rox /home/lean/actions-runner/_work \
+              --rw "$PWD/.lake" --rw "$staging" \
+              --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TMPDIR \
+              --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- "$@"
+          }
+          checkout() {
+            git checkout --detach "$1" || return
+            # A batch can span a toolchain change. The sandbox can only read .elan.
+            local toolchain
+            toolchain="$(cat lean-toolchain)" || return
+            [[ "$toolchain" =~ ^leanprover/(lean4|lean4-nightly):[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || return
+            ELAN_TOOLCHAIN="$toolchain" elan which lake
+          }
+          for sha in "$BACKFILL_FROM" "$BUILT_SHA"; do
+            checkout "$sha"
+            # Omit the module argument for bulk downloads. Lake combines mappings
+            # by input hash and skips artifacts it already has.
+            sandbox lake env ../tools-branch/.lake/build/bin/cache get --lake-cache
+          done
+          build_commit() {
+            # Bash disables errexit in functions used as conditions. Check each command.
+            sandbox lake build Mathlib -o "$outputs/mathlib.jsonl" || return
+            local name mods deps
+            deps="$(jq -r '.packages[] | select(.type == "git") | .name' lake-manifest.json)" || return
+            while read -r name; do
+              [[ -n "$name" ]] || continue
+              mods="$(sandbox lake query "@$name:defaultModules" | sed 's/^/+/')" || return
+              mapfile -t modules <<< "$mods" || return
+              sandbox lake build "${modules[@]}" --package="$name" -o "$outputs/$name.jsonl" || return
+            done <<< "$deps"
+          }
+          mapfile -t commits < "$RUNNER_TEMP/commits"
+          built=()
+          for sha in "${commits[@]}"; do
+            outputs="$staging/revisions/$sha"
+            mkdir -p "$outputs"
+            echo "::group::Backfill $sha"
+            if checkout "$sha" && build_commit; then
+              cp lean-toolchain lake-manifest.json "$outputs/"
+              # CacheM uses Mathlib.lean to locate this revision's manifest.
+              touch "$outputs/Mathlib.lean"
+              for mapping in "$outputs"/*.jsonl; do
+                name="$(basename "$mapping" .jsonl)"
+                # Share artifacts across commits and keep each revision's mappings.
+                sandbox lake cache stage "$mapping" "$staging/artifacts/$name"
+              done
+              built+=("$sha")
+            else
+              echo "::warning::Build failed for $sha; skipping its cache publication."
+              rm -rf "$outputs"
+            fi
+            echo '::endgroup::'
+          done
+          echo "commits=${built[*]}" >> "$GITHUB_OUTPUT"
+          other="$(find "$staging" -mindepth 1 ! -type f ! -type d)"
+          if [[ -n "$other" ]]; then
+            echo "::error::The staging directory contains non-regular entries: $other"
+            exit 1
+          fi
+          du -sh "$staging"
+
+      - name: Upload the backfill staging directory
+        if: steps.build.outputs.commits != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lake-cache-backfill
+          path: lake-cache-backfill/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  publish_backfill:
+    name: Publish intermediate commits
+    needs: stage_backfill
+    if: needs.stage_backfill.outputs.commits != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # Only master can use this environment. The broker uses its OIDC subject
+    # to grant write access to the production bucket.
+    environment:
+      name: lake-cache-upload-master
+      deployment: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BUILT_SHA: ${{ needs.stage_backfill.outputs.head }}
+      LAKE_NO_CACHE: true
+    steps:
+      - name: Download the staging directory
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lake-cache-backfill
+          path: ${{ runner.temp }}/lake-cache-backfill
+
+      - name: Check out the later cached commit for the cache tool
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BUILT_SHA }}
+          persist-credentials: false
+
+      - name: Configure Lean
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          reinstall-transient-toolchain: true
+
+      # Cache uploads require curl 8.20 or later.
+      - name: Install curl
+        env:
+          PINNED_CURL_RELEASE: v8.23.0
+          PINNED_CURL_SHA256: 83a56256434a3d3f6edbdad2cbdb1f23a44fe8fd52968d18ab57763fdc0afba0
+        run: |
+          dir="$RUNNER_TEMP/curl-install"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl -fsSL --retry 5 -o curl \
+            "https://github.com/leanprover-community/static-curl/releases/download/${PINNED_CURL_RELEASE}/curl-x86_64-linux-static"
+          echo "${PINNED_CURL_SHA256}  curl" | sha256sum -c -
+          chmod u+x curl
+          echo "$dir" >> "$GITHUB_PATH"
+          ./curl --version
+
+      - name: Build the cache tool
+        run: lake build cache
+
+      - name: Mint R2 credentials
+        id: mint-r2
+        uses: leanprover-community/mathlib-ci/.github/actions/mint-s3-credentials@d6393a535c054122e507b6c5e1b2f4c31c604121
+        with:
+          broker-url: ${{ vars.MATHLIB_CACHE_BROKER_URL }}
+          audience: mathlib-cache-broker
+
+      - name: Upload the staged commits
+        env:
+          BACKFILL_COMMITS: ${{ needs.stage_backfill.outputs.commits }}
+          MATHLIB_CACHE_S3_ACCESS_KEY_ID: ${{ steps.mint-r2.outputs.access-key-id }}
+          MATHLIB_CACHE_S3_SECRET_ACCESS_KEY: ${{ steps.mint-r2.outputs.secret-access-key }}
+          MATHLIB_CACHE_S3_SESSION_TOKEN: ${{ steps.mint-r2.outputs.session-token }}
+          # R2 signs every request in the region `auto`.
+          MATHLIB_CACHE_S3_REGION: auto
+          MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
+        run: |
+          set -euo pipefail
+          cache="$PWD/.lake/build/bin/cache"
+          staging="$RUNNER_TEMP/lake-cache-backfill"
+          # Run the cache tool directly so historical lakefiles cannot access credentials.
+          # The tool uses If-None-Match: * to protect existing artifacts.
+          read -ra commits <<< "$BACKFILL_COMMITS"
+          for sha in "${commits[@]}"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            revision="$staging/revisions/$sha"
+            # Dependencies can change. Remove mappings for packages absent from this revision.
+            rm -f "$staging"/artifacts/*/outputs.jsonl
+            for mapping in "$revision"/*.jsonl; do
+              name="$(basename "$mapping" .jsonl)"
+              cp "$mapping" "$staging/artifacts/$name/outputs.jsonl"
+            done
+            (cd "$revision" && LEAN_SRC_PATH=. "$cache" put --lake-cache \
+              --scope="$sha" --staging-dir="$staging/artifacts")
+          done
