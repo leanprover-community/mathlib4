@@ -374,19 +374,6 @@ protected theorem BlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiring R]
   · simp_rw [hM hki, zero_mul]
   · simp_rw [hN (lt_of_lt_of_le hij hki), mul_zero]
 
-theorem BlockTriangular.toSquareBlock_mul [Fintype m] [NonUnitalNonAssocSemiring R]
-    (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) (a : α) :
-    (M * N).toSquareBlock b a = M.toSquareBlock b a * N.toSquareBlock b a := by
-  ext i j
-  change (∑ k : m, M i k * N k j) = ∑ k : {k // b k = a}, M i k * N k j
-  rw [← Fintype.sum_subtype_add_sum_subtype (fun k ↦ b k = a) (fun k ↦ M i k * N k j)]
-  suffices (∑ k : {k // ¬ b k = a}, M i k * N k j) = 0 by rw [this, add_zero]
-  apply Finset.sum_eq_zero
-  intro k _
-  rcases lt_or_gt_of_ne k.property with h | h
-  · simp [hM (h.trans_eq i.property.symm)]
-  · simp [hN (j.property.trans_lt h)]
-
 theorem StrictBlockTriangular.mul_blockTriangular [Fintype m] [NonUnitalNonAssocSemiring R]
     (hM : M.StrictBlockTriangular b) (hN : N.BlockTriangular b) :
     (M * N).StrictBlockTriangular b := by
@@ -411,6 +398,32 @@ protected theorem StrictBlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiri
     (hM : M.StrictBlockTriangular b) (hN : N.StrictBlockTriangular b) :
     (M * N).StrictBlockTriangular b :=
   hM.mul_blockTriangular hN.blockTriangular
+
+theorem BlockTriangular.toSquareBlock_mul [Fintype m] [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) (a : α) :
+    (M * N).toSquareBlock b a = M.toSquareBlock b a * N.toSquareBlock b a := by
+  ext i j
+  change (∑ k : m, M i k * N k j) = ∑ k : {k // b k = a}, M i k * N k j
+  refine Finset.sum_congr_set {k | b k = a} _ _ (fun _ _ ↦ rfl) ?_
+  intro l hl
+  rcases lt_or_gt_of_ne hl with h | h
+  · simp only [hM (h.trans_eq i.property.symm), zero_mul]
+  simp only [hN (j.property.trans_lt h), mul_zero]
+
+theorem IsUpperTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
+    (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) : (M * N).diag = M.diag * N.diag := by
+  ext i
+  change (∑ j, M i j * N j i) = M i i * N i i
+  apply Finset.sum_eq_single i
+  · intro j hj hji
+    rcases lt_or_gt_of_ne hji with h | h
+    · simp only [hM h, zero_mul]
+    simp only [hN h, mul_zero]
+  simp only [mem_univ, not_true_eq_false, IsEmpty.forall_iff]
+
+theorem IsLowerTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
+    (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) : (M * N).diag = M.diag * N.diag :=
+  IsUpperTriangular.diag_mul (m := mᵒᵈ) hM hN
 
 variable (R b) in
 /-- `BlockTriangular` matrices form a subsemiring. -/
@@ -516,25 +529,6 @@ theorem upper_two_blockTriangular [Zero R] [Preorder α] (A : Matrix m m R) (B :
     (D : Matrix n n R) {a b : α} (hab : a < b) :
     BlockTriangular (fromBlocks A B 0 D) (Sum.elim (fun _ => a) fun _ => b) := by
   rintro (c | c) (d | d) hcd <;> first | simp [hab.not_gt] at hcd ⊢
-
-/-! ### Diagonals of upper and lower triangular matrices -/
-
-section Diagonal
-
-variable [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
-
-theorem IsUpperTriangular.diag_mul (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
-    (M * N).diag = M.diag * N.diag := by
-  funext i
-  let : Unique {j // id j = i} := ⟨⟨⟨i, rfl⟩⟩, fun j ↦ Subtype.ext j.property⟩
-  have h := congrFun (congrFun (hM.toSquareBlock_mul hN i) ⟨i, rfl⟩) ⟨i, rfl⟩
-  simpa [Matrix.mul_apply] using h
-
-theorem IsLowerTriangular.diag_mul (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
-    (M * N).diag = M.diag * N.diag :=
-  IsUpperTriangular.diag_mul (m := mᵒᵈ) hM hN
-
-end Diagonal
 
 /-! ### Trace -/
 
