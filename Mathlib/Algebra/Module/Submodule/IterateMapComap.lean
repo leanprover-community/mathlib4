@@ -29,8 +29,8 @@ As a special case, if one can take `K` to be zero,
 then `f` is injective. This is the key result for establishing the strong rank condition
 for Noetherian rings.
 
-The construction here is adapted from the proof in Djoković's paper
-{cite "djokovic1973"}[_Epimorphisms of modules which must be isomorphisms_].
+The construction here is adapted from the proof in
+{cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_].
 -/
 
 @[expose] public section
