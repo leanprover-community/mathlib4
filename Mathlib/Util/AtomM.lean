@@ -61,7 +61,17 @@ A safe version of `isDefEq` that doesn't throw errors. We use it to avoid
 TODO: don't catch any other errors
 -/
 def isDefEqSafe (a b : Expr) : MetaM Bool :=
-  try isDefEq a b catch _ => pure false
+  try
+    -- A closed natural cannot reduce to a local parameter. Asking `isDefEq` can nevertheless
+    -- evaluate it, e.g. when `ring!` compares a permutation cardinality with a variable.
+    let (var, t) := if a.isFVar then (a, b) else (b, a)
+    if let .fvar x := var then
+      if !t.hasFVar && !t.hasMVar then
+        let ty ← whnfR (← inferType t)
+        if ty.isConstOf ``Nat && !(← x.getDecl).isLet (allowNondep := true) then
+          return false
+    isDefEq a b
+  catch _ => pure false
 
 /-- If an atomic expression has already been encountered, return `true`, the index and the stored
 form of the atom (which will be defeq at the specified transparency, but not necessarily
