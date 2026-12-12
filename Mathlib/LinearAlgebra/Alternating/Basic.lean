@@ -664,16 +664,13 @@ theorem map_eq_zero_of_eq_smul {i j : ι} (hij : i ≠ j) {a b : R} {x : M}
 
 theorem map_add_smul [DecidableEq ι] [Fintype ι] (c : ι → R) (w : M) (m : ι → M) :
     f (m + (fun i ↦ c i • w)) = f m + ∑ i, c i • f (update m i w) := by
-  rw [add_comm (a := m), f.map_add_univ, ← Finset.sum_subset <|
-      Finset.subset_univ (insert ∅ (Finset.univ.map ⟨_, Finset.singleton_injective⟩))]
+  rw [add_comm (a := m), f.map_add_univ, ← Finset.sum_subset
+    (Finset.subset_univ (insert ∅ (Finset.univ.map ⟨_, Finset.singleton_injective⟩)))]
   · simp [Finset.sum_insert, Finset.piecewise_singleton]
   intro s _ hs
-  obtain rfl | hne := s.eq_empty_or_nonempty
-  · simp at hs
-  · obtain ⟨a, rfl⟩ | ⟨i, hi, j, hj, hij⟩ := hne.exists_eq_singleton_or_nontrivial
-    · simp at hs
-    exact f.map_eq_zero_of_eq_smul _ hij (Finset.piecewise_eq_of_mem _ _ _ hi)
-      (Finset.piecewise_eq_of_mem _ _ _ hj)
+  obtain ⟨⟨a, ha⟩, h⟩ : s.Nonempty ∧ ∀ x, s ≠ {x} := by simpa [eq_comm] using hs
+  obtain ⟨i, hi, j, hj, hij⟩ := (Finset.nontrivial_iff_ne_singleton ha).mpr (h a)
+  exact f.map_eq_zero_of_eq_smul _ hij (s.piecewise_eq_of_mem _ _ hi) (s.piecewise_eq_of_mem _ _ hj)
 
 theorem map_swap_add [DecidableEq ι] {i j : ι} (hij : i ≠ j) :
     f (v ∘ Equiv.swap i j) + f v = 0 := by

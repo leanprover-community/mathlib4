@@ -427,8 +427,8 @@ theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
   rwa [← Matrix.mul_nonsing_inv_cancel_left A (replicateCol ι u * replicateRow ι v),
     ← Matrix.mul_add, det_mul, ← Matrix.mul_assoc, det_one_add_mul_comm, ← Matrix.mul_assoc]
 
-/-- The **Matrix determinant lemma**, stated to work for non-invertible matrices.
-See `Matrix.det_add_replicateCol_mul_replicateRow` for a version using A⁻¹. -/
+/-- The **Matrix determinant lemma**, without assuming that `A` is invertible.
+See `Matrix.det_add_replicateCol_mul_replicateRow` for a version using `A⁻¹`. -/
 theorem det_add_vecMulVec (A : Matrix m m α) (u v : m → α) :
     (A + vecMulVec u v).det = A.det + v ⬝ᵥ A.adjugate *ᵥ u := by
   rw [show (A + vecMulVec u v).det = A.det + ∑ i, u i * (A.updateRow i v).det from
