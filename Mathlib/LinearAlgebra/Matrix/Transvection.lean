@@ -100,21 +100,20 @@ theorem updateRow_eq_transvection [Finite n] (c : R) :
   cases nonempty_fintype n
   ext a b
   by_cases ha : i = a
-  · by_cases hb : j = b
-    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_one, transvection, Matrix.add_apply, single_apply_same]
-    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_zero, add_zero, transvection, Matrix.add_apply, and_false,
-        not_false_eq_true, single_apply_of_ne]
-  · simp only [updateRow_ne, transvection, ha, Ne.symm ha, single_apply_of_ne, add_zero,
-      Ne, not_false_iff, false_and, Matrix.add_apply]
+  · by_cases hb : j = b <;> simp [ha, Matrix.one_apply, hb, transvection]
+  · simp [transvection, ha, Ne.symm ha]
+
+@[simp]
+lemma map_transvection {S : Type*} [CommRing S] (f : R →+* S) (c : R) :
+    map (transvection i j c) f = transvection i j (f c) := by
+  ext
+  simp [transvection, Matrix.one_apply, single_apply, apply_ite f]
 
 variable [Fintype n]
 
 theorem transvection_mul_transvection_same (h : i ≠ j) (c d : R) :
     transvection i j c * transvection i j d = transvection i j (c + d) := by
-  simp [transvection, Matrix.add_mul, Matrix.mul_add, h.symm, add_assoc,
-    single_add]
+  simp [transvection, add_mul, mul_add, h.symm, add_assoc, single_add]
 
 @[simp]
 theorem transvection_mul_apply_same {m : Type*} (b : m) (c : R) (M : Matrix n m R) :
@@ -138,6 +137,14 @@ theorem mul_transvection_apply_of_ne {m : Type*} (a : m) (b : n) (hb : b ≠ j) 
 @[simp]
 theorem det_transvection_of_ne (h : i ≠ j) (c : R) : det (transvection i j c) = 1 := by
   rw [← updateRow_eq_transvection i j, det_updateRow_add_smul_self _ h, det_one]
+
+theorem transvection_mul_transvection_mul_transvection_neg_mul_transvection_neg
+    {k : n} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (a b : R) :
+    transvection i j a * transvection j k b * transvection i j (-a) * transvection j k (-b) =
+      transvection i k (a * b) := by
+  simp [transvection, mul_add, add_mul, single_mul_single_of_ne, hij.symm, hik.symm, hjk.symm,
+    ← single_neg]
+  abel
 
 end
 
@@ -224,20 +231,18 @@ theorem prod_mul_reverse_inv_prod (L : List (TransvectionStruct n R)) :
     simp_rw [IH, Matrix.mul_one, t.mul_inv]
 
 theorem isUnit_prod_comp_inverse (L : List (TransvectionStruct n R)) :
-    IsUnit (L.map (toMatrix ∘ .inv)).prod := by
-  refine IsUnit.of_mul_eq_one (L.reverse.map toMatrix).prod ?_
-  rw [← reverse_inv_prod_mul_prod L.reverse, L.reverse_reverse]
+    IsUnit (L.map (toMatrix ∘ .inv)).prod :=
+  IsUnit.of_mul_eq_one (L.reverse.map toMatrix).prod <| by
+    rw [← reverse_inv_prod_mul_prod L.reverse, L.reverse_reverse]
 
 /-- `M` is a scalar matrix if it commutes with every nontrivial transvection (elementary matrix). -/
 theorem _root_.Matrix.mem_range_scalar_of_commute_transvectionStruct {M : Matrix n n R}
-    (hM : ∀ t : TransvectionStruct n R, Commute t.toMatrix M) :
-    M ∈ Set.range (Matrix.scalar n) := by
-  refine mem_range_scalar_of_commute_single ?_
-  intro i j hij
-  simpa [transvection, mul_add, add_mul] using! (hM ⟨i, j, hij, 1⟩).eq
+    (hM : ∀ t : TransvectionStruct n R, Commute t.toMatrix M) : M ∈ Set.range (Matrix.scalar n) :=
+  mem_range_scalar_of_commute_single (fun i j hij ↦
+    by simpa [transvection, mul_add, add_mul] using! (hM ⟨i, j, hij, 1⟩).eq)
 
 theorem _root_.Matrix.mem_range_scalar_iff_commute_transvectionStruct {M : Matrix n n R} :
-    M ∈ Set.range (Matrix.scalar n) ↔ ∀ t : TransvectionStruct n R, Commute t.toMatrix M := by
+    M ∈ Set.range (scalar n) ↔ ∀ t : TransvectionStruct n R, Commute t.toMatrix M := by
   refine ⟨fun h t => ?_, mem_range_scalar_of_commute_transvectionStruct⟩
   rw [mem_range_scalar_iff_commute_single] at h
   refine (Commute.one_left M).add_left ?_
@@ -273,7 +278,7 @@ theorem sumInl_toMatrix_prod_mul {m q : Type*} [Fintype n] [Fintype p] (M : Matr
       fromBlocks ((L.map toMatrix).prod * M) 0 0 N := by
   induction L with
   | nil => simp
-  | cons t L IH => simp [Matrix.mul_assoc, IH, toMatrix_sumInl, fromBlocks_multiply]
+  | cons t L IH => simp [mul_assoc, IH, toMatrix_sumInl, fromBlocks_multiply]
 
 @[simp]
 theorem mul_sumInl_toMatrix_prod {m q : Type*} [Fintype n] [Fintype p] (M : Matrix m n R)
@@ -297,15 +302,46 @@ def reindexEquiv (e : n ≃ p) (t : TransvectionStruct n R) : TransvectionStruct
   hij := by simp [t.hij]
   c := t.c
 
+omit [DecidableEq n] [DecidableEq p] [CommRing R] in
+theorem reindexEquiv_surjective (e : n ≃ p) :
+    Function.Surjective (reindexEquiv e : TransvectionStruct n R → TransvectionStruct p R) :=
+  fun t ↦ ⟨t.reindexEquiv e.symm, by simp [reindexEquiv]⟩
+
+section map
+
+variable {S : Type*} [CommRing S] (f : R →+* S)
+
+/-- The `TransvectionStruct` obtained by applying `f` to the coefficient. -/
+@[simps]
+def map (t : TransvectionStruct n R) : TransvectionStruct n S := { t with c := f t.c }
+
+@[simp]
+lemma map_toMatrix (t : TransvectionStruct n R) :
+    t.toMatrix.map f = (t.map f).toMatrix := map_transvection t.i t.j f t.c
+
+omit [DecidableEq n] in
+lemma map_surjective (hf : Function.Surjective f) :
+    Function.Surjective (map f : TransvectionStruct n R → TransvectionStruct n S) := fun t ↦ by
+  obtain ⟨c, hc⟩ := hf t.c
+  exact ⟨{ t with c }, by simp [map, hc]⟩
+
+/-- If `f` is surjective, every transvection matrix over `S` is the image under `f` of a
+transvection matrix over `R`. -/
+lemma toMatrix_mem_range_map (hf : Function.Surjective f) (t : TransvectionStruct n S) :
+    t.toMatrix ∈ Set.range fun M : Matrix n n R ↦ M.map f := by
+  obtain ⟨t', rfl⟩ := map_surjective f hf t
+  exact ⟨t'.toMatrix, map_toMatrix f t'⟩
+
+end map
+
 variable [Fintype n] [Fintype p]
 
 theorem toMatrix_reindexEquiv (e : n ≃ p) (t : TransvectionStruct n R) :
     (t.reindexEquiv e).toMatrix = reindexAlgEquiv R _ e t.toMatrix := by
   rcases t with ⟨t_i, t_j, _⟩
   ext a b
-  simp only [reindexEquiv, transvection, toMatrix_mk]
   by_cases ha : e t_i = a <;> by_cases hb : e t_j = b <;> by_cases hab : a = b <;>
-    simp [ha, hb, hab, e.eq_symm_apply, single]
+    simp [reindexEquiv, transvection, ha, hb, hab, e.eq_symm_apply, single]
 
 theorem toMatrix_reindexEquiv_prod (e : n ≃ p) (L : List (TransvectionStruct n R)) :
     (L.map (toMatrix ∘ reindexEquiv e)).prod = reindexAlgEquiv R _ e (L.map toMatrix).prod := by
@@ -507,7 +543,6 @@ theorem mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit))) (i 
       simp [mul_assoc, Ring.inverse_mul_cancel _ hM]
     · have hni : n ≠ i := by
         rintro rfl
-        cases i
         tauto
       simp only [IH hnr.le, Ne, mul_transvection_apply_of_ne, Ne.symm h, inl.injEq,
         not_false_eq_true]
@@ -545,12 +580,17 @@ theorem isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow
     (hM : IsUnit (M (inr unit) (inr unit))) :
     IsTwoBlockDiagonal ((listTransvecCol M).prod * M * (listTransvecRow M).prod) := by
   constructor
-  · ext i j
-    have : j = unit := by simp only
-    simp [toBlocks₁₂, this, listTransvecCol_mul_mul_listTransvecRow_last_row M hM]
-  · ext i j
-    have : i = unit := by simp only
-    simp [toBlocks₂₁, this, listTransvecCol_mul_mul_listTransvecRow_last_col M hM]
+  · ext; simp [toBlocks₁₂, listTransvecCol_mul_mul_listTransvecRow_last_row M hM]
+  · ext; simp [toBlocks₂₁, listTransvecCol_mul_mul_listTransvecRow_last_col M hM]
+
+/-- Multiplying by all the matrices in `listTransvecCol M` and `listTransvecRow M` does not change
+the last diagonal coefficient. -/
+theorem listTransvecCol_mul_mul_listTransvecRow_last_diag :
+    ((listTransvecCol M).prod * M * (listTransvecRow M).prod) (inr unit) (inr unit) =
+      M (inr unit) (inr unit) := by
+  have : listTransvecRow M = listTransvecRow ((listTransvecCol M).prod * M) := by
+    simp [listTransvecRow, listTransvecCol_mul_last_row]
+  rw [this, mul_listTransvecRow_last_col, listTransvecCol_mul_last_row]
 
 /-- Multiplying by all the matrices in `listTransvecCol M` and `listTransvecRow M` does not change
 the last diagonal coefficient. -/
@@ -630,8 +670,7 @@ theorem exists_isTwoBlockDiagonal_list_transvec_mul_mul_list_transvec
     rcases exists_isTwoBlockDiagonal_of_ne_zero M' hM' with ⟨L, L', hLL'⟩
     refine ⟨L, ⟨inl i, inr unit, by simp, 1⟩::L', ?_⟩
     simp only [← Matrix.mul_assoc, toMatrix_mk, List.prod_cons, List.map]
-    rw [Matrix.mul_assoc (L.map toMatrix).prod]
-    exact hLL'
+    rwa [Matrix.mul_assoc (L.map toMatrix).prod]
 
 /-- Inductive step for the reduction: if one knows that any size `r` matrix can be reduced to
 diagonal form by elementary operations, then one deduces it for matrices over `Fin r ⊕ Unit`. -/
@@ -752,10 +791,8 @@ theorem diagonal_transvection_induction_of_det_ne_zero (P : Matrix n n 𝕜 → 
   have : Q M := by
     apply diagonal_transvection_induction Q M
     · grind
-    · intro t
-      exact ⟨by simp, htransvec t⟩
-    · intro A B QA QB
-      exact ⟨by simp [QA.1, QB.1], hmul A B QA.1 QB.1 QA.2 QB.2⟩
+    · exact fun _ ↦ ⟨by simp, htransvec _⟩
+    · exact fun _ _ QA QB ↦ ⟨by simp [QA.1, QB.1], hmul _ _ QA.1 QB.1 QA.2 QB.2⟩
   exact this.2
 
 end Matrix
