@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Monoidal.Limits.Colimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The colimit module of a presheaf of modules on a cofiltered category
 

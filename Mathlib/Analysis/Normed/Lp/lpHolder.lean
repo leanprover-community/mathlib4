@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Hölder's inequality for `lp` spaces
 
 This file proves Hölder's inequality for `lp` spaces. We follow the established pattern for
@@ -254,7 +257,7 @@ noncomputable def holderL [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
 lemma norm_holderL_le [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
     (B : Π i, E i →L[𝕜] F i →L[𝕜] G i) {K : ℝ≥0} (hBK : ∀ i, ‖B i‖ ≤ K) :
     ‖holderL (p := p) (q := q) r B hBK‖ ≤ K :=
-  LinearMap.mkContinuous₂_norm_le _ K.property _
+  LinearMap.mkContinuous₂_norm_le _ K.val_nonneg _
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H] [CompleteSpace H]
 

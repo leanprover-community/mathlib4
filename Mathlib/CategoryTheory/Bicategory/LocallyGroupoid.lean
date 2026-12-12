@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import Mathlib.CategoryTheory.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (2,1)-categories
 

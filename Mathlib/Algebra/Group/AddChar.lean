@@ -13,6 +13,9 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Algebra.Group.Units.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characters from additive to multiplicative monoids
 

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
 import Mathlib.CategoryTheory.Limits.Comma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)limits in subcategories of comma categories defined by morphism properties
 -/

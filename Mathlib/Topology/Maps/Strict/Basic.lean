@@ -9,6 +9,9 @@ public import Mathlib.Topology.Homeomorph.Quotient
 
 import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bourbaki Strict Maps
 

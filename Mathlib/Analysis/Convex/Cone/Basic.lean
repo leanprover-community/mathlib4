@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper cones
 
@@ -39,7 +42,7 @@ The next steps are:
 
 ## References
 
-- [B. Gartner and J. Matousek, Cone Programming][gartnerMatousek]
+- {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
 -/
 
 @[expose] public section

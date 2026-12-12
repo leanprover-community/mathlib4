@@ -19,6 +19,9 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Elliptic divisibility sequences
 
@@ -98,9 +101,9 @@ polynomials of elliptic curves, omitting a factor of the bivariate `2`-division 
 
 ## References
 
-* [K Stange, _Elliptic Nets and Elliptic Curves_][stange2011]
-* [M Ward, _Memoir on Elliptic Divisibility Sequences_][ward1948]
-* [J Xu, _On Elliptic Sequences over Commutative Rings_][xu2026]
+* {cite "stange2011"}[K Stange, _Elliptic Nets and Elliptic Curves_]
+* {cite "ward1948"}[M Ward, _Memoir on Elliptic Divisibility Sequences_]
+* {cite "xu2026"}[J Xu, _On Elliptic Sequences over Commutative Rings_]
 
 ## Tags
 
