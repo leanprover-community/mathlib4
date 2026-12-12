@@ -23,13 +23,9 @@ the basic API for this definition.
 * `Path.length`: the length of a path, defined as `arcLength γ 0 1`.
 * `Path.length_eq_eVariationOn`: `Path.length` agrees with `eVariationOn` on `Set.univ`.
 * `Path.edist_le_length`: the endpoint distance is bounded above by the length.
-* `Path.segment_length`: the straight-line segment has length equal to the endpoint distance.
 * `Path.length_symm`: reversing a path does not change its length.
+* `Path.length_monoReparam`: the length of a path is invariant under monotone reparametrization.
 * `Path.length_trans`: the length of a concatenation is the sum of the lengths.
-
-## TODO
-
-* Prove that path length is invariant under reparametrization. (@Zeta-Wu)
 -/
 
 open scoped ENNReal
@@ -66,6 +62,14 @@ theorem length_refl (x : E) : (refl x).length = 0 :=
 theorem length_symm (γ : Path a b) : γ.symm.length = γ.length := by
   rw [length, length, coe_symm γ, arcLength_comp_eq_of_antitoneOn _ _
     (antitone_symm.antitoneOn _) (symm_image_Icc 0 1), symm_one, symm_zero]
+
+/-- The length of a path is invariant under monotone reparametrization. -/
+theorem length_monoReparam (γ : Path a b) (f : continuousMonotoneFixEndsSubmonoid) :
+    (γ.monoReparam f).length = γ.length := by
+  rw [length, length, coe_monoReparam,
+    arcLength_comp_eq_of_monotoneOn γ ⇑f (f.property.2.1.monotoneOn _)
+      (f.property.1.continuousOn.image_Icc_of_monotoneOn nonneg' (f.property.2.1.monotoneOn _)),
+    f.property.2.2.1, f.property.2.2.2]
 
 /-- The length of a path is the variation of its extension on `[0,1]`. -/
 lemma length_eq_eVariationOn_extend (γ : Path a b) :

@@ -104,11 +104,12 @@ theorem transReflReparamAux_one : transReflReparamAux 1 = 1 := by
 set_option backward.isDefEq.respectTransparency.types false in
 theorem trans_refl_reparam (p : Path x₀ x₁) :
     p.trans (Path.refl x₁) =
-      p.reparam (fun t => ⟨transReflReparamAux t, transReflReparamAux_mem_I t⟩) (by fun_prop)
-        (Subtype.ext transReflReparamAux_zero) (Subtype.ext transReflReparamAux_one) := by
+      p.reparamMap
+        ⟨fun t => ⟨transReflReparamAux t, transReflReparamAux_mem_I t⟩, by fun_prop,
+          Subtype.ext transReflReparamAux_zero, Subtype.ext transReflReparamAux_one⟩ := by
   ext
   unfold transReflReparamAux
-  simp only [coe_reparam]
+  simp only [coe_reparamMap]
   grind
 
 /-- For any path `p` from `x₀` to `x₁`, we have a homotopy from `p.trans (Path.refl x₁)` to `p`. -/
@@ -148,11 +149,11 @@ theorem transAssocReparamAux_one : transAssocReparamAux 1 = 1 := by
 
 theorem trans_assoc_reparam {x₀ x₁ x₂ x₃ : X} (p : Path x₀ x₁) (q : Path x₁ x₂) (r : Path x₂ x₃) :
     (p.trans q).trans r =
-      (p.trans (q.trans r)).reparam
-        (fun t => ⟨transAssocReparamAux t, transAssocReparamAux_mem_I t⟩) (by fun_prop)
-        (Subtype.ext transAssocReparamAux_zero) (Subtype.ext transAssocReparamAux_one) := by
+      (p.trans (q.trans r)).reparamMap
+        ⟨fun t => ⟨transAssocReparamAux t, transAssocReparamAux_mem_I t⟩, by fun_prop,
+          Subtype.ext transAssocReparamAux_zero, Subtype.ext transAssocReparamAux_one⟩ := by
   ext x
-  simp only [transAssocReparamAux, Path.trans_apply, Function.comp_apply, Path.coe_reparam]
+  simp only [transAssocReparamAux, Path.trans_apply, Function.comp_apply, Path.coe_reparamMap]
   grind
 
 /-- For paths `p q r`, we have a homotopy from `(p.trans q).trans r` to `p.trans (q.trans r)`. -/

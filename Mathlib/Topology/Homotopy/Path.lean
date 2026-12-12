@@ -186,10 +186,11 @@ theorem hcomp_half (F : Homotopy p₀ q₀) (G : Homotopy p₁ q₁) (t : I) :
 end
 
 /--
-Suppose `p` is a path, then we have a homotopy from `p` to `p.reparam f` by the convexity of `I`.
+Suppose `p` is a path, then we have a homotopy from `p` to `p.reparamMap f` by the convexity of
+`I`.
 -/
 def reparam (p : Path x₀ x₁) (f : I → I) (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
-    Homotopy p (p.reparam f hf hf₀ hf₁) where
+    Homotopy p (p.reparamMap ⟨f, hf, hf₀, hf₁⟩) where
   toFun x := p ⟨σ x.1 * x.2 + x.1 * f x.2,
     show (σ x.1 : ℝ) • (x.2 : ℝ) + (x.1 : ℝ) • (f x.2 : ℝ) ∈ I from
       convex_Icc _ _ x.2.property (f x.2).property (by unit_interval) (by unit_interval) (by simp)⟩
