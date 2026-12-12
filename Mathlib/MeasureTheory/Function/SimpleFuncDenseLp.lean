@@ -624,20 +624,21 @@ end ToSimpleFunc
 section Induction
 
 variable (p) in
-/-- The characteristic function of a finite-measure measurable set `s`, as an `Lp` simple function.
+/-- The characteristic function of a measurable set `s`, as an `Lp` simple function, if the
+measure of the set is finite or `p = ∞`.
 -/
-def indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
+def indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : p = ∞ ∨ μ s ≠ ∞) (c : E) :
     Lp.simpleFunc E p μ :=
   toLp ((SimpleFunc.const _ c).piecewise s hs (SimpleFunc.const _ 0))
-    (memLp_indicator_const p hs.nullMeasurableSet c (.inr hμs))
+    (memLp_indicator_const p hs.nullMeasurableSet c hμs)
 
 @[simp]
-theorem coe_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
+theorem coe_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : p = ∞ ∨ μ s ≠ ∞) (c : E) :
     (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs hμs c :=
   rfl
 
-theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
-    toSimpleFunc (indicatorConst p hs hμs c) =ᵐ[μ]
+theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : p = ∞ ∨ μ s ≠ ∞)
+    (c : E) : toSimpleFunc (indicatorConst p hs hμs c) =ᵐ[μ]
       (SimpleFunc.const _ c).piecewise s hs (SimpleFunc.const _ 0) :=
   Lp.simpleFunc.toSimpleFunc_toLp _ _
 
@@ -648,7 +649,7 @@ sets and is closed under addition (of functions with disjoint support). -/
 protected theorem induction (hp_ne_top : p ≠ ∞) {P : Lp.simpleFunc E p μ → Prop}
     (indicatorConst :
       ∀ (c : E) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ∞),
-        P (Lp.simpleFunc.indicatorConst p hs hμs.ne c))
+        P (Lp.simpleFunc.indicatorConst p hs (.inr hμs.ne) c))
     (add :
       ∀ ⦃f g : α →ₛ E⦄,
         ∀ hf : MemLp f p μ,
@@ -836,7 +837,7 @@ suffices to show that
 @[elab_as_elim]
 theorem Lp.induction [_i : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞) (motive : Lp E p μ → Prop)
     (indicatorConst : ∀ (c : E) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ∞),
-      motive (Lp.simpleFunc.indicatorConst p hs hμs.ne c))
+      motive (Lp.simpleFunc.indicatorConst p hs (.inr hμs.ne) c))
     (add : ∀ ⦃f g⦄, ∀ hf : MemLp f p μ, ∀ hg : MemLp g p μ, Disjoint (support f) (support g) →
       motive (hf.toLp f) → motive (hg.toLp g) → motive (hf.toLp f + hg.toLp g))
     (isClosed : IsClosed { f : Lp E p μ | motive f }) : ∀ f : Lp E p μ, motive f := by

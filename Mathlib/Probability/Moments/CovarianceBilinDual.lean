@@ -279,7 +279,7 @@ lemma _root_.MeasureTheory.memLp_id_of_self_sub_integral {p : ℝ≥0∞}
     apply lt_of_le_of_lt ?_ (ENNReal.add_lt_add h_Lp.2 C)
     exact (measure_mono (by simp)).trans (measure_union_le _ _)
   rcases eq_or_ne p ∞ with rfl | hptop
-  · exact memLp_top_const c
+  · exact memLp_const c
   apply (integrable_norm_rpow_iff (by fun_prop) hp0 hptop).1
   have := (h_Lp.integrable_norm_rpow hp0 hptop).const_mul (2 ^ p.toReal)
   apply (((I.const_mul (2 * ‖c‖ ^ (p.toReal - 1))).add this)).mono' (by fun_prop)

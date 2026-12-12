@@ -63,7 +63,9 @@ theorem compMeasurePreserving_continuous (hp : p ≠ ∞) :
   | add hfp hgp _ ihf ihg => exact ihf.add ihg
   | @indicatorConst c s hs hνs =>
     dsimp only [Lp.simpleFunc.coe_indicatorConst, Lp.indicatorConstLp_compMeasurePreserving]
-    refine continuous_indicatorConstLp_set hp fun f ↦ ?_
+    refine continuous_indicatorConstLp_set (hμs := fun f ↦ ?_) hp fun f ↦ ?_
+    · rw [f.property.measure_preimage hs.nullMeasurableSet]
+      exact hνs.ne
     apply tendsto_measure_symmDiff_preimage_nhds_zero continuousAt_subtypeVal _ f.property
       hs.nullMeasurableSet hνs.ne
     exact .of_forall Subtype.property
