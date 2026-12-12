@@ -23,6 +23,8 @@ We prove various versions of the formula for the Gaussian integral:
 * `integral_gaussian_complex`: for complex `b` with `0 < re b` we have
   `∫ x:ℝ, exp (-b * x^2) = (π / b) ^ (1 / 2)`.
 * `integral_gaussian_Ioi` and `integral_gaussian_complex_Ioi`: variants for integrals over `Ioi 0`.
+* `integral_Ioi_exp_neg_mul_sq_sub_div`: the reciprocal-square Gaussian integral
+  `∫ x in Ioi 0, exp (-a * x ^ 2 - b / x ^ 2) = √(π / a) / 2 * exp (-2 * √(a * b))` for `0 ≤ b`.
 * `Complex.Gamma_one_half_eq`: the formula `Γ (1 / 2) = √π`.
 -/
 
@@ -300,6 +302,161 @@ theorem integral_gaussian_Ioi (b : ℝ) :
   · rw [sqrt_eq_rpow, ← ofReal_div, ofReal_div, ofReal_cpow]
     · simp
     · exact (div_pos pi_pos hb).le
+
+section ReciprocalSquare
+
+/-- The integrand `exp (-a * x ^ 2 - b / x ^ 2)` (with `0 ≤ b`) is integrable on `(0, ∞)` if
+and only if `0 < a`. -/
+lemma integrableOn_Ioi_exp_neg_mul_sq_sub_div_iff {a b : ℝ} (hb : 0 ≤ b) :
+    IntegrableOn (fun x : ℝ ↦ exp (-a * x ^ 2 - b / x ^ 2)) (Ioi 0) ↔ 0 < a := by
+  refine ⟨fun h ↦ ?_, fun ha ↦ ?_⟩
+  · by_contra! ha
+    have hIci := h.mono_set (Ici_subset_Ioi.mpr zero_lt_one)
+    have hge : ∫⁻ _ in Ici (1 : ℝ), ‖exp (-b)‖₊ ≤
+        ∫⁻ x in Ici (1 : ℝ), ‖exp (-a * x ^ 2 - b / x ^ 2)‖₊ := by
+      refine setLIntegral_mono_ae' measurableSet_Ici (.of_forall fun x hx ↦ ?_)
+      simp only [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnNorm,
+        Real.norm_of_nonneg (exp_pos _).le, exp_le_exp]
+      have hdiv : b / x ^ 2 ≤ b := div_le_self hb (one_le_pow₀ hx)
+      have hneg : 0 ≤ -a * x ^ 2 := mul_nonneg (neg_nonneg.mpr ha) (sq_nonneg x)
+      linarith
+    simpa [Real.norm_of_nonneg (exp_pos _).le] using hge.trans_lt hIci.2
+  · refine (integrable_exp_neg_mul_sq ha).integrableOn.mono' (by fun_prop) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with x _
+    rw [Real.norm_of_nonneg (exp_pos _).le, exp_le_exp]
+    have : 0 ≤ b / x ^ 2 := div_nonneg hb (sq_nonneg x)
+    linarith
+
+/-- For `0 < a` and `0 ≤ b`, the function `x ↦ exp (-a * x ^ 2 - b / x ^ 2)` is integrable on
+`(0, ∞)`. -/
+lemma integrableOn_Ioi_exp_neg_mul_sq_sub_div {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) :
+    IntegrableOn (fun x : ℝ ↦ exp (-a * x ^ 2 - b / x ^ 2)) (Ioi 0) :=
+  (integrableOn_Ioi_exp_neg_mul_sq_sub_div_iff hb).mpr ha
+
+private lemma sub_div_image_Ioi {c : ℝ} (hc : 0 < c) : (fun u : ℝ ↦ u - c / u) '' Ioi 0 = univ := by
+  refine eq_univ_of_forall fun y ↦ ?_
+  have hr2 : √(y ^ 2 + 4 * c) ^ 2 = y ^ 2 + 4 * c := sq_sqrt (by positivity)
+  have hpos : 0 < y + √(y ^ 2 + 4 * c) := by
+    by_contra! hle
+    nlinarith [sqrt_nonneg (y ^ 2 + 4 * c), sq_nonneg (y + √(y ^ 2 + 4 * c))]
+  refine ⟨(y + √(y ^ 2 + 4 * c)) / 2, div_pos hpos two_pos, ?_⟩
+  have hne : (y + √(y ^ 2 + 4 * c)) / 2 ≠ 0 := by positivity
+  field_simp
+  nlinarith [hr2]
+
+private lemma integrable_and_integral_Ioi_one_add_div_sq_mul_exp {c : ℝ} (hc : 0 < c) :
+    IntegrableOn (fun u ↦ (1 + c / u ^ 2) * exp (-(u - c / u) ^ 2)) (Ioi 0) ∧
+      ∫ u in Ioi (0 : ℝ), (1 + c / u ^ 2) * exp (-(u - c / u) ^ 2) = √π := by
+  let φ : ℝ → ℝ := fun u ↦ u - c / u
+  have hd : ∀ u ∈ Ioi (0 : ℝ), HasDerivWithinAt φ (1 + c / u ^ 2) (Ioi 0) u := fun u hu ↦
+    (((hasDerivAt_id u).sub ((hasDerivAt_const u c).div (hasDerivAt_id u) hu.ne')).congr_deriv
+      (by simp; ring)).hasDerivWithinAt
+  have hinj : InjOn φ (Ioi 0) := fun u hu v hv huv ↦ by
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · linarith [div_lt_div_of_pos_left hc hu h]
+    · linarith [div_lt_div_of_pos_left hc hv h]
+  have heq : EqOn (fun u ↦ |1 + c / u ^ 2| • exp (-1 * (φ u) ^ 2))
+      (fun u ↦ (1 + c / u ^ 2) * exp (-(u - c / u) ^ 2)) (Ioi 0) := fun u _ ↦ by
+    dsimp [φ]; rw [abs_of_pos (by positivity), neg_one_mul]
+  have hI := integral_image_eq_integral_abs_deriv_smul measurableSet_Ioi hd hinj
+    (fun y : ℝ ↦ exp (-1 * y ^ 2))
+  have hJ := integrableOn_image_iff_integrableOn_abs_deriv_smul
+    measurableSet_Ioi hd hinj (fun y : ℝ ↦ exp (-1 * y ^ 2))
+  rw [sub_div_image_Ioi hc, setIntegral_univ, integral_gaussian, div_one] at hI
+  rw [sub_div_image_Ioi hc, integrableOn_univ] at hJ
+  refine ⟨(hJ.mp (integrable_exp_neg_mul_sq one_pos)).congr_fun heq measurableSet_Ioi, ?_⟩
+  rw [← setIntegral_congr_fun measurableSet_Ioi heq, hI]
+
+private lemma integral_Ioi_div_sq_mul_exp_neg_sub_div_sq {c : ℝ} (hc : 0 < c) :
+    ∫ u in Ioi (0 : ℝ), exp (-(u - c / u) ^ 2) =
+      ∫ u in Ioi (0 : ℝ), c / u ^ 2 * exp (-(u - c / u) ^ 2) := by
+  have hd : ∀ u ∈ Ioi (0 : ℝ), HasDerivWithinAt (fun u ↦ c / u) (-(c / u ^ 2)) (Ioi 0) u :=
+    fun u hu ↦ (((hasDerivAt_const u c).div (hasDerivAt_id u) hu.ne').congr_deriv
+      (by simp; ring)).hasDerivWithinAt
+  have hinj : InjOn (fun u ↦ c / u) (Ioi 0) := fun u _ v _ h ↦
+    inv_injective <| mul_left_cancel₀ hc.ne' (by simpa [div_eq_mul_inv] using h)
+  have himg : (fun u ↦ c / u) '' Ioi 0 = Ioi 0 := by
+    ext v; refine ⟨fun ⟨u, hu, h⟩ ↦ h ▸ div_pos hc hu, fun hv ↦ ⟨c / v, div_pos hc hv, ?_⟩⟩
+    field_simp
+  have hI := integral_image_eq_integral_abs_deriv_smul measurableSet_Ioi hd hinj
+    (fun v ↦ exp (-(v - c / v) ^ 2))
+  rw [himg] at hI
+  rw [hI]
+  refine setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
+  have hu0 : u ≠ 0 := hu.ne'
+  have hcc : c / (c / u) = u := by field_simp
+  rw [abs_neg, abs_of_pos (by positivity), smul_eq_mul, hcc,
+    show (c / u - u) ^ 2 = (u - c / u) ^ 2 by ring]
+
+private lemma integral_Ioi_exp_neg_sub_div_sq {c : ℝ} (hc : 0 < c) :
+    ∫ u in Ioi (0 : ℝ), exp (-(u - c / u) ^ 2) = √π / 2 := by
+  obtain ⟨hint_sum, hval_sum⟩ := integrable_and_integral_Ioi_one_add_div_sq_mul_exp hc
+  have hi1 : IntegrableOn (fun u : ℝ ↦ exp (-(u - c / u) ^ 2)) (Ioi 0) := by
+    refine hint_sum.mono' (by fun_prop) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    have h0 : 0 ≤ c / u ^ 2 := by positivity
+    rw [Real.norm_of_nonneg (exp_pos _).le]
+    nlinarith [exp_pos (-(u - c / u) ^ 2)]
+  have hi2 : IntegrableOn (fun u : ℝ ↦ c / u ^ 2 * exp (-(u - c / u) ^ 2)) (Ioi 0) := by
+    refine hint_sum.mono' (by fun_prop) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    have h0 : 0 ≤ c / u ^ 2 := by positivity
+    rw [Real.norm_of_nonneg (mul_nonneg h0 (exp_pos _).le)]
+    nlinarith [exp_pos (-(u - c / u) ^ 2)]
+  have hadd : ∫ u in Ioi (0 : ℝ), (1 + c / u ^ 2) * exp (-(u - c / u) ^ 2) =
+      (∫ u in Ioi (0 : ℝ), exp (-(u - c / u) ^ 2)) +
+        ∫ u in Ioi (0 : ℝ), c / u ^ 2 * exp (-(u - c / u) ^ 2) := by
+    rw [← integral_add hi1 hi2]
+    congr 1; ext u; ring
+  rw [← integral_Ioi_div_sq_mul_exp_neg_sub_div_sq hc] at hadd
+  linarith
+
+/-- The reciprocal-square Gaussian integral over `Ioi 0`: for `0 ≤ b` and any `a : ℝ`,
+`∫ x in Ioi 0, exp (-a * x ^ 2 - b / x ^ 2) = √(π / a) / 2 * exp (-2 * √(a * b))`
+(both sides equal `0` when `a ≤ 0`). -/
+theorem integral_Ioi_exp_neg_mul_sq_sub_div (a b : ℝ) (hb : 0 ≤ b) :
+    ∫ x in Ioi (0 : ℝ), exp (-a * x ^ 2 - b / x ^ 2) =
+      √(π / a) / 2 * exp (-2 * √(a * b)) := by
+  rcases le_or_gt a 0 with ha | ha
+  · rw [integral_undef, sqrt_eq_zero_of_nonpos (div_nonpos_of_nonneg_of_nonpos pi_pos.le ha),
+      zero_div, zero_mul]
+    rwa [← IntegrableOn, integrableOn_Ioi_exp_neg_mul_sq_sub_div_iff hb, not_lt]
+  rcases eq_or_lt_of_le hb with rfl | hbpos
+  · simpa [Real.exp_zero] using integral_gaussian_Ioi a
+  set c := √(a * b)
+  have hc : 0 < c := sqrt_pos.mpr (mul_pos ha hbpos)
+  have hscale : ∫ x in Ioi (0 : ℝ), exp (-a * x ^ 2 - b / x ^ 2) =
+      (√a)⁻¹ * ∫ y in Ioi (0 : ℝ), exp (-y ^ 2 - c ^ 2 / y ^ 2) := by
+    have hcomp := integral_comp_mul_left_Ioi
+      (fun y : ℝ ↦ exp (-y ^ 2 - c ^ 2 / y ^ 2)) 0 (sqrt_pos.mpr ha)
+    rw [mul_zero, smul_eq_mul] at hcomp
+    rw [← hcomp]
+    refine setIntegral_congr_fun measurableSet_Ioi fun x hx ↦ ?_
+    congr 1
+    have ha0 : a ≠ 0 := ha.ne'
+    have hx0 : x ≠ 0 := hx.ne'
+    rw [show c ^ 2 = a * b from sq_sqrt (mul_nonneg ha.le hb), mul_pow, sq_sqrt ha.le]
+    field_simp
+  have heq : EqOn (fun y : ℝ ↦ exp (-y ^ 2 - c ^ 2 / y ^ 2))
+      (fun y : ℝ ↦ exp (-2 * c) * exp (-(y - c / y) ^ 2)) (Ioi 0) := fun y hy ↦ by
+    have hy0 : y ≠ 0 := hy.ne'
+    dsimp only
+    rw [← Real.exp_add]
+    congr 1
+    field_simp
+    ring
+  rw [hscale, setIntegral_congr_fun measurableSet_Ioi heq, integral_const_mul,
+    integral_Ioi_exp_neg_sub_div_sq hc, sqrt_div pi_pos.le]
+  ring_nf
+
+/-- Specialization of `integral_Ioi_exp_neg_mul_sq_sub_div` at `a = 1`, `b = c ^ 2`:
+`∫ x in Ioi 0, exp (-x ^ 2 - c ^ 2 / x ^ 2) = √π / 2 * exp (-2 * |c|)`. -/
+theorem integral_Ioi_exp_neg_sq_sub_sq_div (c : ℝ) :
+    ∫ x in Ioi (0 : ℝ), exp (-x ^ 2 - c ^ 2 / x ^ 2) = √π / 2 * exp (-2 * |c|) := by
+  simpa [sqrt_sq_eq_abs] using integral_Ioi_exp_neg_mul_sq_sub_div 1 (c ^ 2) (sq_nonneg c)
+
+end ReciprocalSquare
 
 -- see https://github.com/leanprover-community/mathlib4/issues/29041
 set_option linter.unusedSimpArgs false in
