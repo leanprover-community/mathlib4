@@ -9,8 +9,11 @@ public meta import Mathlib.Tactic.FunProp.Mor
 public import Mathlib.Tactic.FunProp.Mor
 public import Mathlib.Tactic.FunProp.ToBatteries
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## `funProp` data structure holding information about a function
+# `funProp` data structure holding information about a function
 
 `FunctionData` holds data about function in the form `fun x ↦ f x₁ ... xₙ`.
 -/
@@ -21,7 +24,6 @@ namespace Mathlib
 open Lean Meta
 
 namespace Meta.FunProp
-
 
 /-- Structure storing parts of a function in funProp-normal form. -/
 structure FunctionData where
@@ -57,9 +59,11 @@ def FunctionData.domainType (f : FunctionData) : MetaM Expr :=
   withLCtx f.lctx f.insts do
     inferType f.mainVar
 
-/-- Is head function of `f` a constant?
+/--
+Is head function of `f` a constant?
 
-If the head of `f` is a projection return the name of corresponding projection function. -/
+If the head of `f` is a projection return the name of corresponding projection function.
+-/
 def FunctionData.getFnConstName? (f : FunctionData) : MetaM (Option Name) := do
 
   match f.fn with
@@ -69,7 +73,6 @@ def FunctionData.getFnConstName? (f : FunctionData) : MetaM (Option Name) := do
     let some projName := info.getProjFn? idx | return none
     return projName
   | _ => return none
-
 
 /-- Get `FunctionData` for `f`. Throws if `f` can't be put into funProp-normal form. -/
 def getFunctionData (f : Expr) : MetaM FunctionData := do
@@ -121,21 +124,15 @@ def MaybeFunctionData.get (fData : MaybeFunctionData) : MetaM Expr :=
 
 /-- Get `FunctionData` for `f`. -/
 def getFunctionData? (f : Expr)
-    (unfoldPred : Name → Bool := fun _ => false) :
+    (unfoldPred : Meta.Config → ConstantInfo → CoreM Bool) :
     MetaM MaybeFunctionData := do
   withConfig (fun cfg => { cfg with zeta := false, zetaDelta := false }) do
-
-  let unfold := fun e : Expr => do
-    if let some n := e.getAppFn'.constName? then
-      pure ((unfoldPred n) || (← isReducible n))
-    else
-      pure false
-
   let .forallE xName xType _ _ ← instantiateMVars (← inferType f)
     | throwError m!"fun_prop bug: function expected, got `{f} : {← inferType f}, \
                     type ctor {(← inferType f).ctorName}"
   withLocalDeclD xName xType fun x => do
-    let fx' := (← Mor.whnfPred (f.beta #[x]).eta unfold) |> headBetaThroughLet
+    let fx' := (← withCanUnfoldPred unfoldPred <| Mor.whnf (f.beta #[x]).eta) |>
+      headBetaThroughLet
     let f' ← mkLambdaFVars #[x] fx'
     match fx' with
     | .letE .. => return .letE f'
@@ -183,7 +180,6 @@ def FunctionData.isMorApplication (f : FunctionData) : MetaM MorApplication := d
     else
       return .none
 
-
 /-- The result of `FunctionData.decomposition` and `FunctionData.peeloffArgDecomposition`. -/
 inductive DecompositionResult
   /-- The function can be decomposed in a non-trivial way. -/
@@ -196,9 +192,9 @@ inductive DecompositionResult
 /-- Decomposes `fun x ↦ f y₁ ... yₙ` into `(fun g ↦ g yₙ) ∘ (fun x y ↦ f y₁ ... yₙ₋₁ y)`
 
 Returns `DecompositionResult.failed` if:
-  - `n=0`
-  - `yₙ` contains `x`
-  - `n=1` and `(fun x y ↦ f y)` is identity function i.e. `x=f` -/
+  * `n=0`
+  * `yₙ` contains `x`
+  * `n=1` and `(fun x y ↦ f y)` is identity function i.e. `x=f` -/
 def FunctionData.peeloffArgDecomposition (fData : FunctionData) : MetaM DecompositionResult := do
   unless fData.args.size > 0 do return .failed
   withLCtx fData.lctx fData.insts do
@@ -271,7 +267,6 @@ def FunctionData.decomposition (fData : FunctionData) : MetaM DecompositionResul
       return .failed
 
     return .comp f g
-
 
 /-- Decompose function `fun x ↦ f y₁ ... yₙ` over specified argument indices `#[i, j, ...]`.
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic reciprocity.
 
@@ -37,7 +40,6 @@ quadratic residue, quadratic nonresidue, Legendre symbol, quadratic reciprocity
 
 public section
 
-
 open Nat
 
 section Values
@@ -52,7 +54,6 @@ open ZMod
 See `jacobiSym.at_two` and `jacobiSym.at_neg_two` for the corresponding statements
 for the Jacobi symbol.
 -/
-
 
 namespace legendreSym
 
@@ -94,7 +95,6 @@ section Reciprocity
 See `jacobiSym.quadratic_reciprocity` and variants for a version of Quadratic Reciprocity
 for the Jacobi symbol.
 -/
-
 
 variable {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
 

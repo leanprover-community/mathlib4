@@ -8,15 +8,14 @@ module
 public import Mathlib.RingTheory.WittVector.FrobeniusFractionField
 
 /-!
-
-## F-isocrystals over a perfect field
+# F-isocrystals over a perfect field
 
 When `k` is an integral domain, so is `𝕎 k`, and we can consider its field of fractions `K(p, k)`.
 The endomorphism `WittVector.frobenius` lifts to `φ : K(p, k) → K(p, k)`; if `k` is perfect, `φ` is
 an automorphism.
 
 Let `k` be a perfect integral domain. Let `V` be a vector space over `K(p,k)`.
-An *isocrystal* is a bijective map `V → V` that is `φ`-semilinear.
+An _isocrystal_ is a bijective map `V → V` that is `φ`-semilinear.
 A theorem of Dieudonné and Manin classifies the finite-dimensional isocrystals over algebraically
 closed fields. In the one-dimensional case, this classification states that the isocrystal
 structures are parametrized by their "slope" `m : ℤ`.
@@ -36,6 +35,7 @@ The construction is described in Dupuis, Lewis, and Macbeth,
 ## Notation
 
 This file introduces notation in the scope `Isocrystal`.
+
 * `K(p, k)`: `FractionRing (WittVector p k)`
 * `φ(p, k)`: `WittVector.FractionRing.frobeniusRingHom p k`
 * `M →ᶠˡ[p, k] M₂`: `LinearMap (WittVector.FractionRing.frobeniusRingHom p k) M M₂`
@@ -49,7 +49,6 @@ This file introduces notation in the scope `Isocrystal`.
 * [Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022]
 * [Theory of commutative formal groups over fields of finite characteristic][manin1963]
 * <https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf>
-
 -/
 
 @[expose] public section
@@ -73,7 +72,6 @@ section PerfectRing
 variable [IsDomain k] [CharP k p] [PerfectRing k p]
 
 /-! ### Frobenius-linear maps -/
-
 
 /-- The Frobenius automorphism of `k` induces an automorphism of `K`. -/
 def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
@@ -106,7 +104,6 @@ scoped[Isocrystal]
 
 /-! ### Isocrystals -/
 
-
 /-- An isocrystal is a vector space over the field `K(p, k)` additionally equipped with a
 Frobenius-linear automorphism.
 -/
@@ -132,9 +129,11 @@ Notation `M →ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
 structure IsocrystalHom extends V →ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearMap x) = toLinearMap (Φ(p, k) x)
 
-/-- An isomorphism between isocrystals respects the Frobenius map.
+/--
+An isomorphism between isocrystals respects the Frobenius map.
 
-Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace. -/
+Notation `M ≃ᶠⁱ [p, k]` in the `Isocrystal` namespace.
+-/
 structure IsocrystalEquiv extends V ≃ₗ[K(p, k)] V₂ where
   frob_equivariant : ∀ x : V, Φ(p, k) (toLinearEquiv x) = toLinearEquiv (Φ(p, k) x)
 
@@ -166,7 +165,7 @@ variable [IsDomain k] [CharP k p] [PerfectRing k p]
 instance (m : ℤ) : Isocrystal p k (StandardOneDimIsocrystal p k m) where
   frob :=
     (FractionRing.frobenius p k).toSemilinearEquiv.trans
-      (LinearEquiv.smulOfNeZero _ _ _ (zpow_ne_zero m (WittVector.FractionRing.p_nonzero p k)))
+      (LinearEquiv.smulOfNeZero _ _ _ (zpow_ne_zero m (WittVector.FractionRing.p_ne_zero p k)))
 
 @[simp]
 theorem StandardOneDimIsocrystal.frobenius_apply (m : ℤ) (x : StandardOneDimIsocrystal p k m) :
@@ -184,7 +183,7 @@ theorem isocrystal_classification (k : Type*) [Field k] [IsAlgClosed k] [CharP k
   obtain ⟨x, hx⟩ : ∃ x : V, x ≠ 0 := exists_ne 0
   have : Φ(p, k) x ≠ 0 := by simpa only [map_zero] using Φ(p, k).injective.ne hx
   obtain ⟨a, ha, hax⟩ : ∃ a : K(p, k), a ≠ 0 ∧ Φ(p, k) x = a • x := by
-    rw [finrank_eq_one_iff_of_nonzero' x hx] at h_dim
+    rw [finrank_eq_one_iff_of_ne_zero' x hx] at h_dim
     obtain ⟨a, ha⟩ := h_dim (Φ(p, k) x)
     refine ⟨a, ?_, ha.symm⟩
     intro ha'
@@ -199,7 +198,7 @@ theorem isocrystal_classification (k : Type*) [Field k] [IsAlgClosed k] [CharP k
     · rw [← LinearMap.ker_eq_bot]
       exact LinearMap.ker_toSpanSingleton K(p, k) hx
     · rw [← LinearMap.range_eq_top]
-      rw [← (finrank_eq_one_iff_of_nonzero x hx).mp h_dim]
+      rw [← (finrank_eq_one_iff_of_ne_zero x hx).mp h_dim]
       rw [LinearMap.span_singleton_eq_range]
   refine ⟨⟨(LinearEquiv.smulOfNeZero K(p, k) _ _ hb).trans F, fun c ↦ ?_⟩⟩
   rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply,

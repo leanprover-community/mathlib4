@@ -34,7 +34,8 @@ difference between the two is that the latter is more flexible with respect to n
 equalities.
 
 ## References
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
+
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 * [Stacks: Fibred Categories](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -178,10 +179,12 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [IsStronglyCartesian p f φ]
 
-/-- The universal property of a strongly Cartesian morphism.
+/--
+The universal property of a strongly Cartesian morphism.
 
 This lemma is more flexible with respect to non-definitional equalities than the field
-`universal_property'` of `IsStronglyCartesian`. -/
+`universal_property'` of `IsStronglyCartesian`.
+-/
 lemma universal_property {R' : 𝒮} {a' : 𝒳} (g : R' ⟶ R) (f' : R' ⟶ S) (hf' : f' = g ≫ f)
     (φ' : a' ⟶ b) [IsHomLift p f' φ'] : ∃! χ : a' ⟶ a, IsHomLift p g χ ∧ χ ≫ φ = φ' := by
   subst_hom_lift p f' φ'; clear a b R S

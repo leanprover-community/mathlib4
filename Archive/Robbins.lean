@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Tactic.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Robbins conjecture
 

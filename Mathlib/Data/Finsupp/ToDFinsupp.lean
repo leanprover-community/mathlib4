@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Data.Finsupp.SMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conversion between `Finsupp` and homogeneous `DFinsupp`
 
@@ -61,11 +64,9 @@ these arguments are also present on the `noncomputable` equivs.
 
 @[expose] public section
 
-
 variable {ι : Type*} {R : Type*} {M : Type*}
 
 /-! ### Basic definitions and lemmas -/
-
 
 section Defs
 
@@ -74,7 +75,7 @@ def Finsupp.toDFinsupp [Zero M] (f : ι →₀ M) : Π₀ _ : ι, M where
   toFun := f
   support' :=
     Trunc.mk
-      ⟨f.support.1, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
+      ⟨f.support.val, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
 
 @[simp]
 theorem Finsupp.toDFinsupp_coe [Zero M] (f : ι →₀ M) : ⇑f.toDFinsupp = f :=
@@ -97,11 +98,13 @@ theorem toDFinsupp_support (f : ι →₀ M) : f.toDFinsupp.support = f.support 
   ext
   simp
 
-/-- Interpret a homogeneous `DFinsupp` as a `Finsupp`.
+/--
+Interpret a homogeneous `DFinsupp` as a `Finsupp`.
 
 Note that the elaborator has a lot of trouble with this definition - it is often necessary to
 write `(DFinsupp.toFinsupp f : ι →₀ M)` instead of `f.toFinsupp`, as for some unknown reason
-using dot notation or omitting the type ascription prevents the type being resolved correctly. -/
+using dot notation or omitting the type ascription prevents the type being resolved correctly.
+-/
 def DFinsupp.toFinsupp (f : Π₀ _ : ι, M) : ι →₀ M :=
   ⟨f.support, f, fun i => by simp only [DFinsupp.mem_support_iff]⟩
 
@@ -133,7 +136,6 @@ end
 end Defs
 
 /-! ### Lemmas about arithmetic operations -/
-
 
 section Lemmas
 
@@ -198,7 +200,6 @@ end Lemmas
 
 /-! ### Bundled `Equiv`s -/
 
-
 section Equivs
 
 /-- `Finsupp.toDFinsupp` and `DFinsupp.toFinsupp` together form an equiv. -/
@@ -255,7 +256,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- `Finsupp.split` is an equivalence between `(Σ i, η i) →₀ N` and `Π₀ i, (η i →₀ N)`. -/
 def sigmaFinsuppEquivDFinsupp [Zero N] : ((Σ i, η i) →₀ N) ≃ Π₀ i, η i →₀ N where
   toFun f := ⟨split f, Trunc.mk ⟨(splitSupport f : Finset ι).val, fun i => by
-          rw [← Finset.mem_def, mem_splitSupport_iff_nonzero]
+          rw [← Finset.mem_def, mem_splitSupport_iff_ne_zero]
           exact (em _).symm⟩⟩
   invFun f := by
     haveI := Classical.decEq ι
@@ -267,7 +268,7 @@ def sigmaFinsuppEquivDFinsupp [Zero N] : ((Σ i, η i) →₀ N) ≃ Π₀ i, η
     intro h
     dsimp at hg
     rw [h] at hg
-    simp only [coe_zero, Pi.zero_apply, not_true] at hg
+    simp only [zero_apply, not_true_eq_false] at hg
   left_inv f := by ext; simp [split]
   right_inv f := by ext; simp [split]
 
@@ -287,7 +288,7 @@ theorem sigmaFinsuppEquivDFinsupp_support [DecidableEq ι] [Zero N]
     (sigmaFinsuppEquivDFinsupp f).support = Finsupp.splitSupport f := by
   ext
   rw [DFinsupp.mem_support_toFun]
-  exact (Finsupp.mem_splitSupport_iff_nonzero _ _).symm
+  exact (Finsupp.mem_splitSupport_iff_ne_zero _ _).symm
 
 @[simp]
 theorem sigmaFinsuppEquivDFinsupp_single [DecidableEq ι] [Zero N] (a : Σ i, η i) (n : N) :

@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Fibers of functors
 
 In this file we introduce a typeclass `HasFibers` for a functor `p : 𝒳 ⥤ 𝒮`, consisting of:
-- A collection of categories `Fib S` for every `S` in `𝒮` (the fiber categories)
-- Functors `ι : Fib S ⥤ 𝒳` such that `ι ⋙ p = const (Fib S) S`
-- The induced functor `Fib S ⥤ Fiber p S` is an equivalence.
+
+* A collection of categories `Fib S` for every `S` in `𝒮` (the fiber categories)
+* Functors `ι : Fib S ⥤ 𝒳` such that `ι ⋙ p = const (Fib S) S`
+* The induced functor `Fib S ⥤ Fiber p S` is an equivalence.
 
 We also provide a canonical `HasFibers` instance, which uses the standard fibers `Fiber p S`
 (see `Mathlib/CategoryTheory/FiberedCategory/Fiber.lean`). This makes it so that any result proven
@@ -33,21 +36,21 @@ is an element of `F(S)`. The fiber category `Fiber p S` is then equivalent to th
 `Fib S` with objects `a` in `F(S)`. In this case, the `HasFibers` instance is given by the
 categories `F(S)` and the functor `ι` sends `a : F(S)` to `(S, a)` in the fibered category.
 
-## Main API
+## Main definitions and statements
+
 The following API is developed so that the fibers from a `HasFibers` instance can be used
 analogously to the standard fibers.
 
-- `Fib.homMk φ` is a lift of a morphism `φ : (ι S).obj a ⟶ (ι S).obj b` in `𝒳`, which lies over
+* `Fib.homMk φ` is a lift of a morphism `φ : (ι S).obj a ⟶ (ι S).obj b` in `𝒳`, which lies over
   `𝟙 S`, to a morphism in the fiber over `S`.
-- `Fib.mk` gives an object in the fiber over `S` which is isomorphic to a given `a : 𝒳` that
+* `Fib.mk` gives an object in the fiber over `S` which is isomorphic to a given `a : 𝒳` that
   satisfies `p(a) = S`. The isomorphism is given by `Fib.mkIsoSelf`.
-- `HasFibers.mkPullback` is a version of `IsPreFibered.mkPullback` which ensures that the object
+* `HasFibers.mkPullback` is a version of `IsPreFibered.mkPullback` which ensures that the object
   lies in a given fiber. The corresponding Cartesian morphism is given by `HasFibers.pullbackMap`.
-- `HasFibers.inducedMap` is a version of `IsCartesian.inducedMap` which gives the corresponding
+* `HasFibers.inducedMap` is a version of `IsCartesian.inducedMap` which gives the corresponding
   morphism in the fiber category.
-- `fiber_factorization` is the statement that any morphism in `𝒳` can be factored as a morphism in
+* `fiber_factorization` is the statement that any morphism in `𝒳` can be factored as a morphism in
   some fiber followed by a pullback.
-
 -/
 
 @[expose] public section
@@ -58,7 +61,6 @@ open CategoryTheory Functor Category IsCartesian IsHomLift Fiber
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
-set_option linter.checkUnivs false in
 /-- HasFibers is an extrinsic notion of fibers on a functor `p : 𝒳 ⥤ 𝒮`. It is given by a
 collection of categories `Fib S` for every `S : 𝒮` (the fiber categories), each equipped with a
 functors `ι : Fib S ⥤ 𝒳` which map constantly to `S` on the base such that the induced functor
@@ -70,7 +72,7 @@ class HasFibers (p : 𝒳 ⥤ 𝒮) where
   category (S : 𝒮) : Category.{v₃} (Fib S) := by infer_instance
   /-- The functor `ι : Fib S ⥤ 𝒳`. -/
   ι (S : 𝒮) : Fib S ⥤ 𝒳
-  /-- The composition with the functor `p` is *equal* to the constant functor mapping to `S`. -/
+  /-- The composition with the functor `p` is _equal_ to the constant functor mapping to `S`. -/
   comp_const (S : 𝒮) : ι S ⋙ p = (const (Fib S)).obj S
   /-- The induced functor from `Fib S` to the fiber of `𝒳 ⥤ 𝒮` over `S` is an equivalence. -/
   equiv (S : 𝒮) : Functor.IsEquivalence (inducedFunctor (comp_const S)) := by infer_instance
@@ -124,7 +126,6 @@ def projMap {R S : 𝒮} {a : Fib p R} {b : Fib p S}
     (φ : (ι R).obj a ⟶ (ι S).obj b) : R ⟶ S :=
   eqToHom (proj_eq a).symm ≫ (p.map φ) ≫ eqToHom (proj_eq b)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- For any homomorphism `φ` in a fiber `Fib S`, its image under `ι S` lies over `𝟙 S`. -/
 instance homLift {S : 𝒮} {a b : Fib p S} (φ : a ⟶ b) : IsHomLift p (𝟙 S) ((ι S).map φ) := by
   apply of_fac p _ _ (proj_eq a) (proj_eq b)
@@ -167,7 +168,7 @@ noncomputable def Fib.mkIsoSelf {S : 𝒮} {a : 𝒳} (ha : p.obj a = S) :
 
 instance Fib.mkIsoSelfIsHomLift {S : 𝒮} {a : 𝒳} (ha : p.obj a = S) :
     IsHomLift p (𝟙 S) (Fib.mkIsoSelf ha).hom :=
-  (Functor.objObjPreimageIso (inducedFunctor p S) (Fiber.mk ha)).hom.2
+  (Functor.objObjPreimageIso (inducedFunctor p S) (Fiber.mk ha)).hom.property
 
 section
 
@@ -225,7 +226,9 @@ variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
   v        v
   R --f--> S
 ```
+
 It can be factorized as
+
 ```
   b --τ--> b'--ψ--> a
   -        -        -

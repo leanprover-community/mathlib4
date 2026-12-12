@@ -6,42 +6,45 @@ Authors: Andrew Yang, Jack McKoen
 module
 
 public import Mathlib.CategoryTheory.Extensive
-public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Adhesive categories
 
 ## Main definitions
-- `CategoryTheory.IsPushout.IsVanKampen`: A convenience formulation for a pushout being
+
+* `CategoryTheory.IsPushout.IsVanKampen`: A convenience formulation for a pushout being
   a van Kampen colimit.
-- `CategoryTheory.Adhesive`: A category is adhesive if it has pushouts and pullbacks along
+* `CategoryTheory.Adhesive`: A category is adhesive if it has pushouts and pullbacks along
   monomorphisms, and such pushouts are van Kampen.
 
 ## Main Results
-- `CategoryTheory.Type.adhesive`: The category of `Type` is adhesive.
-- `CategoryTheory.Adhesive.isPullback_of_isPushout_of_mono_left`: In adhesive categories,
+
+* `CategoryTheory.Type.adhesive`: The category of `Type` is adhesive.
+* `CategoryTheory.Adhesive.isPullback_of_isPushout_of_mono_left`: In adhesive categories,
   pushouts along monomorphisms are pullbacks.
-- `CategoryTheory.Adhesive.mono_of_isPushout_of_mono_left`: In adhesive categories,
+* `CategoryTheory.Adhesive.mono_of_isPushout_of_mono_left`: In adhesive categories,
   monomorphisms are stable under pushouts.
-- `CategoryTheory.Adhesive.desc_mono_of_mono`: If `a : A ⟶ Z` and `b : B ⟶ Z` are monomorphisms
+* `CategoryTheory.Adhesive.desc_mono_of_mono`: If `a : A ⟶ Z` and `b : B ⟶ Z` are monomorphisms
   in an adhesive category, then the map `pushout (pullback.fst a b) (pullback.snd a b) ⟶ Z` induced
   by their pullback is a monomorphism.
-- `CategoryTheory.Adhesive.toRegularMonoCategory`: Monomorphisms in adhesive categories are
+* `CategoryTheory.Adhesive.toRegularMonoCategory`: Monomorphisms in adhesive categories are
   regular (this implies that adhesive categories are balanced).
-- `CategoryTheory.adhesive_functor`: The category `C ⥤ D` is adhesive if `D`
+* `CategoryTheory.adhesive_functor`: The category `C ⥤ D` is adhesive if `D`
   has all pullbacks and all pushouts and is adhesive
 
 ## References
-- https://ncatlab.org/nlab/show/adhesive+category
-- [Stephen Lack and Paweł Sobociński, Adhesive Categories][adhesive2004]
 
+- https://ncatlab.org/nlab/show/adhesive+category
+- {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -105,7 +108,7 @@ theorem IsPushout.isVanKampen_iff (H : IsPushout f g h i) :
         simp only [Cocone.w]
       rw [(IsColimit.equivOfNatIsoOfIso (diagramIsoSpan F') c' (PushoutCocone.mk _ _ this)
             _).nonempty_congr]
-      · exact ⟨fun h => ⟨⟨this⟩, h⟩, fun h => h.2⟩
+      · exact ⟨fun h => ⟨⟨this⟩, h⟩, fun h => h.isColimit'⟩
       · refine Cocone.ext (Iso.refl c'.pt) ?_
         rintro (_ | _ | _) <;> dsimp <;>
           simp only [c'.w, Category.id_comp, Category.comp_id]
@@ -136,7 +139,7 @@ theorem IsPushout.isVanKampen_iff (H : IsPushout f g h i) :
       · rintro ⟨h₁, h₂⟩ (_ | _ | _)
         · dsimp; rw [PushoutCocone.condition_zero]; exact hf.paste_horiz h₁
         exacts [h₁, h₂]
-    · exact ⟨fun h => h.2, fun h => ⟨w, h⟩⟩
+    · exact ⟨fun h => h.isColimit', fun h => ⟨w, h⟩⟩
 
 /-- A pushout is van Kampen if and only if whenever it forms the bottom face of a commutative
 "half-cube", the front faces are pullbacks if and only if there exist back faces which are pullbacks
@@ -178,7 +181,6 @@ lemma IsPushout.isVanKampen_isPullback_isPullback_hom_ext
   obtain ⟨W', f', g', αW, _, _, H''⟩ := H'.exists_cube_filling hh hi
   exact H''.hom_ext h'_w i'_w
 
-set_option backward.isDefEq.respectTransparency false in
 theorem is_coprod_iff_isPushout {X E Y YE : C} (c : BinaryCofan X E) (hc : IsColimit c) {f : X ⟶ Y}
     {iY : Y ⟶ YE} {fE : c.pt ⟶ YE} (H : CommSq f c.inl iY fE) :
     Nonempty (IsColimit (BinaryCofan.mk (c.inr ≫ fE) iY)) ↔ IsPushout f c.inl iY fE := by
@@ -221,7 +223,7 @@ theorem is_coprod_iff_isPushout {X E Y YE : C} (c : BinaryCofan X E) (hc : IsCol
 theorem IsPushout.isVanKampen_inl {W E X Z : C} (c : BinaryCofan W E) [FinitaryExtensive C]
     [HasPullbacks C] (hc : IsColimit c) (f : W ⟶ X) (h : X ⟶ Z) (i : c.pt ⟶ Z)
     (H : IsPushout f c.inl h i) : H.IsVanKampen := by
-  obtain ⟨hc₁⟩ := (is_coprod_iff_isPushout c hc H.1).mpr H
+  obtain ⟨hc₁⟩ := (is_coprod_iff_isPushout c hc H.toCommSq).mpr H
   introv W' hf hg hh hi w
   obtain ⟨hc₂⟩ := ((BinaryCofan.isVanKampen_iff _).mp (FinitaryExtensive.vanKampen c hc)
     (BinaryCofan.mk _ (pullback.fst _ _)) _ _ _ hg.w.symm pullback.condition.symm).mpr
@@ -261,27 +263,27 @@ theorem IsPushout.isVanKampen_inl {W E X Z : C} (c : BinaryCofan W E) [FinitaryE
 theorem IsPushout.IsVanKampen.isPullback_of_mono_left [Mono f] {H : IsPushout f g h i}
     (H' : H.IsVanKampen) : IsPullback f g h i :=
   ((H' (𝟙 _) g g (𝟙 Y) (𝟙 _) f (𝟙 _) i (IsKernelPair.id_of_mono f)
-      (IsPullback.of_vert_isIso ⟨by simp⟩) H.1.flip ⟨rfl⟩ ⟨by simp⟩).mp
+      (IsPullback.of_vert_isIso ⟨by simp⟩) H.toCommSq.flip ⟨rfl⟩ ⟨by simp⟩).mp
     (IsPushout.of_horiz_isIso ⟨by simp⟩)).1.flip
 
 theorem IsPushout.IsVanKampen.isPullback_of_mono_right [Mono g] {H : IsPushout f g h i}
     (H' : H.IsVanKampen) : IsPullback f g h i :=
   ((H' f (𝟙 _) (𝟙 _) f (𝟙 _) (𝟙 _) g h (IsPullback.of_vert_isIso ⟨by simp⟩)
-      (IsKernelPair.id_of_mono g) ⟨rfl⟩ H.1 ⟨by simp⟩).mp
+      (IsKernelPair.id_of_mono g) ⟨rfl⟩ H.toCommSq ⟨by simp⟩).mp
     (IsPushout.of_vert_isIso ⟨by simp⟩)).2
 
 theorem IsPushout.IsVanKampen.mono_of_mono_left [Mono f] {H : IsPushout f g h i}
     (H' : H.IsVanKampen) : Mono i :=
   IsKernelPair.mono_of_isIso_fst
     ((H' (𝟙 _) g g (𝟙 Y) (𝟙 _) f (𝟙 _) i (IsKernelPair.id_of_mono f)
-        (IsPullback.of_vert_isIso ⟨by simp⟩) H.1.flip ⟨rfl⟩ ⟨by simp⟩).mp
+        (IsPullback.of_vert_isIso ⟨by simp⟩) H.toCommSq.flip ⟨rfl⟩ ⟨by simp⟩).mp
       (IsPushout.of_horiz_isIso ⟨by simp⟩)).2
 
 theorem IsPushout.IsVanKampen.mono_of_mono_right [Mono g] {H : IsPushout f g h i}
     (H' : H.IsVanKampen) : Mono h :=
   IsKernelPair.mono_of_isIso_fst
     ((H' f (𝟙 _) (𝟙 _) f (𝟙 _) (𝟙 _) g h (IsPullback.of_vert_isIso ⟨by simp⟩)
-        (IsKernelPair.id_of_mono g) ⟨rfl⟩ H.1 ⟨by simp⟩).mp
+        (IsKernelPair.id_of_mono g) ⟨rfl⟩ H.toCommSq ⟨by simp⟩).mp
       (IsPushout.of_vert_isIso ⟨by simp⟩)).1
 
 /-- A category is adhesive if it has pushouts and pullbacks along monomorphisms,
@@ -326,7 +328,7 @@ attribute [local instance] Limits.hasPullback_symmetry in
 open IsPullback IsPushout pullback pushout in
 /-- If `a : A ⟶ Z` and `b : B ⟶ Z` are monomorphisms in an adhesive category, then the map
 `pushout (pullback.fst a b) (pullback.snd a b) ⟶ Z` induced by their pullback is a monomorphism.
-See Theorem 5.1 in [Lack and Sobociński's *Adhesive Categories*][adhesive2004]. See
+See Theorem 5.1 in {cite "adhesive2004"}[Lack and Sobociński's _Adhesive Categories_]. See
 also `CategoryTheory.IsPushout.desc_mono_of_isPullback`. -/
 instance Adhesive.desc_mono_of_mono [Adhesive C] {Z A B : C}
     {a : A ⟶ Z} {b : B ⟶ Z} [Mono a] [Mono b] :

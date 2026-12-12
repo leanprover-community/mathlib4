@@ -61,16 +61,17 @@ structure CentroidHom (α : Type*) [NonUnitalNonAssocSemiring α] extends α →
 
 attribute [nolint docBlame] CentroidHom.toAddMonoidHom
 
-/-- `CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
+/--
+`CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
 
-You should extend this class when you extend `CentroidHom`. -/
+You should extend this class when you extend `CentroidHom`.
+-/
 class CentroidHomClass (F : Type*) (α : outParam Type*)
     [NonUnitalNonAssocSemiring α] [FunLike F α α] : Prop extends AddMonoidHomClass F α α where
   /-- Commutativity of centroid homomorphisms with left multiplication. -/
   map_mul_left (f : F) (a b : α) : f (a * b) = a * f b
   /-- Commutativity of centroid homomorphisms with right multiplication. -/
   map_mul_right (f : F) (a b : α) : f (a * b) = f a * b
-
 
 export CentroidHomClass (map_mul_left map_mul_right)
 
@@ -111,7 +112,7 @@ theorem toFun_eq_coe {f : CentroidHom α} : f.toFun = f := rfl
 theorem ext {f g : CentroidHom α} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
-@[simp, norm_cast]
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `AddMonoidHom.ofClass`
 theorem coe_toAddMonoidHom (f : CentroidHom α) : ⇑(f : α →+ α) = f :=
   rfl
 
@@ -389,9 +390,11 @@ The following instances show that `α` is a non-unital and non-associative algeb
 `CentroidHom α`.
 -/
 
-/-- The tautological action by `CentroidHom α` on `α`.
+/--
+The tautological action by `CentroidHom α` on `α`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (CentroidHom α) α where
   smul T a := T a
   add_smul _ _ _ := rfl
@@ -421,9 +424,11 @@ variable {R : Type*}
 variable [CommSemiring R]
 variable [Module R α] [SMulCommClass R α α] [IsScalarTower R α α]
 
-/-- The natural ring homomorphism from `R` into `CentroidHom α`.
+/--
+The natural ring homomorphism from `R` into `CentroidHom α`.
 
-This is a stronger version of `Module.toAddMonoidEnd`. -/
+This is a stronger version of `Module.toAddMonoidEnd`.
+-/
 @[simps! apply_toFun]
 def _root_.Module.toCentroidHom : R →+* CentroidHom α := RingHom.smulOneHom
 

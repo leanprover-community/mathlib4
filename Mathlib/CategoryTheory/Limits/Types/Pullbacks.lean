@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pullbacks in the category of types
 
@@ -41,13 +44,13 @@ example (p : PullbackObj f g) : X × Y :=
 This is bundled with the `IsLimit` data as `pullbackLimitCone f g`.
 -/
 abbrev pullbackCone : Limits.PullbackCone f g :=
-  PullbackCone.mk (↾fun p : PullbackObj f g => p.1.1)
-    (↾fun p => p.1.2) (by ext p; exact p.2)
+  PullbackCone.mk (↾fun p : PullbackObj f g => p.val.1)
+    (↾fun p => p.val.2) (by ext p; exact p.property)
 
 /-- The explicit pullback in the category of types, bundled up as a `LimitCone`
 for given `f` and `g`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def pullbackLimitCone (f : X ⟶ Z) (g : Y ⟶ Z) : Limits.LimitCone (cospan f g) where
   cone := pullbackCone f g
   isLimit :=
@@ -71,24 +74,24 @@ noncomputable def equivPullbackObj : c.pt ≃ Types.PullbackObj f g :=
   (IsLimit.conePointUniqueUpToIso hc (Types.pullbackLimitCone f g).isLimit).toEquiv
 
 @[simp]
-lemma equivPullbackObj_apply_fst (x : c.pt) : (equivPullbackObj hc x).1.1 = c.fst x :=
+lemma equivPullbackObj_apply_fst (x : c.pt) : (equivPullbackObj hc x).val.1 = c.fst x :=
   (congr_hom (IsLimit.conePointUniqueUpToIso_hom_comp hc
     (Types.pullbackLimitCone f g).isLimit .left)) x
 
 @[simp]
-lemma equivPullbackObj_apply_snd (x : c.pt) : (equivPullbackObj hc x).1.2 = c.snd x :=
+lemma equivPullbackObj_apply_snd (x : c.pt) : (equivPullbackObj hc x).val.2 = c.snd x :=
   (congr_hom (IsLimit.conePointUniqueUpToIso_hom_comp hc
     (Types.pullbackLimitCone f g).isLimit .right)) x
 
 @[simp]
 lemma equivPullbackObj_symm_apply_fst (x : Types.PullbackObj f g) :
-    c.fst ((equivPullbackObj hc).symm x) = x.1.1 := by
+    c.fst ((equivPullbackObj hc).symm x) = x.val.1 := by
   obtain ⟨x, rfl⟩ := (equivPullbackObj hc).surjective x
   simp
 
 @[simp]
 lemma equivPullbackObj_symm_apply_snd (x : Types.PullbackObj f g) :
-    c.snd ((equivPullbackObj hc).symm x) = x.1.2 := by
+    c.snd ((equivPullbackObj hc).symm x) = x.val.2 := by
   obtain ⟨x, rfl⟩ := (equivPullbackObj hc).surjective x
   simp
 
@@ -144,14 +147,14 @@ theorem pullbackIsoPullback_hom_snd (p : pullback f g) :
 @[elementwise (attr := simp)]
 theorem pullbackIsoPullback_inv_fst :
     (pullbackIsoPullback f g).inv ≫ pullback.fst _ _ =
-      ↾fun p => (p.1 : X × Y).fst := by
+      ↾fun p => (p.val : X × Y).fst := by
   ext
   exact PullbackCone.IsLimit.equivPullbackObj_symm_apply_fst (pullbackIsPullback f g) _
 
 @[elementwise (attr := simp)]
 theorem pullbackIsoPullback_inv_snd :
     (pullbackIsoPullback f g).inv ≫ pullback.snd _ _ =
-      ↾fun p => (p.1 : X × Y).snd := by
+      ↾fun p => (p.val : X × Y).snd := by
   ext
   exact PullbackCone.IsLimit.equivPullbackObj_symm_apply_snd (pullbackIsPullback f g) _
 
@@ -160,7 +163,6 @@ end Pullback
 end Types
 
 end CategoryTheory.Limits
-
 
 namespace CategoryTheory.Limits.Types
 
@@ -196,7 +198,6 @@ section
 variable {X₁ X₂ X₃ X₄ : Type u} {t : X₁ ⟶ X₂} {r : X₂ ⟶ X₄}
   {l : X₁ ⟶ X₃} {b : X₃ ⟶ X₄}
 
-set_option backward.defeqAttrib.useBackward true in
 lemma ext_of_isPullback (h : IsPullback t l r b) {x₁ y₁ : X₁}
     (h₁ : t x₁ = t y₁) (h₂ : l x₁ = l y₁) : x₁ = y₁ :=
   (h.isLimit.conePointUniqueUpToIso (Types.pullbackLimitCone _ _).isLimit).toEquiv.injective
@@ -211,7 +212,6 @@ lemma exists_of_isPullback (h : IsPullback t l r b)
   exact ⟨x₁, congr_arg _root_.Prod.fst hx₁,
     congr_arg _root_.Prod.snd hx₁⟩
 
-set_option backward.isDefEq.respectTransparency false in
 variable (t l r b) in
 lemma isPullback_iff :
   IsPullback t l r b ↔ t ≫ r = l ≫ b ∧
@@ -229,7 +229,7 @@ lemma isPullback_iff :
         simp [φ] at h
         grind
       · intro x
-        obtain ⟨a, ha⟩ := h₂ x.1.1 x.1.2 (by grind)
+        obtain ⟨a, ha⟩ := h₂ x.val.1 x.val.2 (by grind)
         cat_disch
     exact ⟨⟨w⟩, ⟨IsLimit.ofIsoLimit ((Types.pullbackLimitCone r b).isLimit)
       (PullbackCone.ext (asIso φ)).symm⟩⟩

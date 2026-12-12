@@ -13,6 +13,9 @@ public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers no
 import Mathlib.Data.Fintype.Defs
 import Mathlib.Data.Multiset.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sign type
 
@@ -21,7 +24,6 @@ This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic inst
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false in
 -- Don't generate unnecessary `sizeOf_spec` lemmas which the `simpNF` linter will complain about.
 set_option genSizeOfSpec false in
 /-- The type of signs. -/

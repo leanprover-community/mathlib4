@@ -7,11 +7,15 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Field.Rat
-public import Mathlib.Algebra.Group.Commute.Basic
 public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Order.Nat
+
+import Mathlib.Algebra.Group.Commute.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Casts for Rational Numbers
@@ -118,7 +122,6 @@ theorem cast_intCast (n : ℤ) : ((n : ℚ) : α) = n :=
 theorem cast_natCast (n : ℕ) : ((n : ℚ) : α) = n := by
   rw [← Int.cast_natCast, cast_intCast, Int.cast_natCast]
 
-
 @[simp, norm_cast] lemma cast_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : ℚ) : α) = (ofNat(n) : α) := by
   simp [cast_def]
@@ -132,7 +135,7 @@ theorem cast_one : ((1 : ℚ) : α) = 1 :=
   (cast_intCast _).trans Int.cast_one
 
 theorem cast_commute (r : ℚ) (a : α) : Commute (↑r) a := by
-  simpa only [cast_def] using (r.1.cast_commute a).div_left (r.2.cast_commute a)
+  simpa only [cast_def] using (r.num.cast_commute a).div_left (r.den.cast_commute a)
 
 theorem cast_comm (r : ℚ) (a : α) : (r : α) * a = a * r :=
   (cast_commute r a).eq
@@ -235,7 +238,7 @@ lemma ext_nnrat' (h : ∀ n : ℕ, f n = g n) : f = g :=
 
 /-- If monoid with zero homs `f` and `g` from `ℚ≥0` agree on the naturals then they are equal.
 
-See note [partially-applied ext lemmas] for why `comp` is used here. -/
+See {library_note}`partially-applied ext lemmas` for why `comp` is used here. -/
 @[ext]
 lemma ext_nnrat {f g : ℚ≥0 →*₀ M₀} (h : f.comp (Nat.castRingHom ℚ≥0) =
     g.comp (Nat.castRingHom ℚ≥0 : ℕ →*₀ ℚ≥0)) : f = g :=
@@ -262,7 +265,7 @@ theorem ext_rat' (h : ∀ m : ℤ, f m = g m) : f = g :=
 
 /-- If monoid with zero homs `f` and `g` from `ℚ` agree on the integers then they are equal.
 
-See note [partially-applied ext lemmas] for why `comp` is used here. -/
+See {library_note}`partially-applied ext lemmas` for why `comp` is used here. -/
 @[ext]
 theorem ext_rat {f g : ℚ →*₀ M₀}
     (h : f.comp (Int.castRingHom ℚ) = g.comp (Int.castRingHom ℚ : ℤ →*₀ ℚ)) : f = g :=

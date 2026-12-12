@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Comparing sums and integrals
 
@@ -45,6 +48,7 @@ These are used to prove a version of the integral test for antitone functions.
   between a sum and its partial sums in terms of an integral.
 * `AntitoneOn.integrableOn_Ioi_zero_of_summable` and `AntitoneOn.integral_le_tsum`, the converse to
   the integral test.
+
 ## Tags
 
 analysis, comparison, asymptotics
@@ -229,7 +233,7 @@ lemma AntitoneOn.sum_range_le_integral {N : ℕ} (anti : AntitoneOn f (Icc 0 (N 
     (integrable : IntegrableOn f (Ioi 0)) (nonneg : ∀ t ∈ Ioi 0, 0 ≤ f t) :
     ∑ n ∈ Finset.range N, f ((n + 1 : ℕ)) ≤ ∫ x in Ioi 0, f x := by
   rw [Finset.range_eq_Ico]
-  exact_mod_cast AntitoneOn.sum_Ico_le_integral (a := 0) (mod_cast anti)
+  exact mod_cast AntitoneOn.sum_Ico_le_integral (a := 0) (mod_cast anti)
     (mod_cast integrable) (mod_cast nonneg)
 
 /-- **Integral test**: A function which is nonnegative, integrable and antitone
@@ -266,8 +270,8 @@ theorem AntitoneOn.tsum_comp_add_le_integral (N : ℕ) (anti : AntitoneOn f (Ici
 /-- **Integral test**: bounds the sum from 1 by an integral. -/
 theorem AntitoneOn.tsum_add_one_le_integral (anti : AntitoneOn f (Ici 0))
     (integrable : IntegrableOn f (Ioi 0)) (nonneg : ∀ t ∈ Ioi 0, 0 ≤ f t) :
-    ∑' (n : ℕ),  f (n + 1 : ℕ) ≤ ∫ x in Ioi 0, f x  := by
-  exact_mod_cast AntitoneOn.tsum_comp_add_le_integral 0 (mod_cast anti) (mod_cast integrable)
+    ∑' (n : ℕ),  f (n + 1 : ℕ) ≤ ∫ x in Ioi 0, f x  :=
+  mod_cast AntitoneOn.tsum_comp_add_le_integral 0 (mod_cast anti) (mod_cast integrable)
     (mod_cast nonneg)
 
 /-- **Integral test**: bounds the sum of a nonnegative antitone function by an integral. -/

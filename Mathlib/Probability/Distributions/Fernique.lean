@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fernique's theorem for rotation-invariant measures
 
@@ -64,15 +67,14 @@ Summing over all annuli (over `n`) gives a finite value for the integral.
 
 ## References
 
-* [Xavier Fernique, *Intégrabilité des vecteurs gaussiens*][fernique1970integrabilite]
-* [Martin Hairer, *An introduction to stochastic PDEs*][hairer2009introduction]
+* {cite "fernique1970integrabilite"}[Xavier Fernique, _Intégrabilité des vecteurs gaussiens_]
+* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
 
 ## TODO
 
 From the intermediate result `lintegral_exp_mul_sq_norm_le_of_map_rotation_eq_self`,
 we can deduce bounds on all the moments of the measure `μ` as function of powers of
 the first moment.
-
 -/
 
 @[expose] public section
@@ -127,13 +129,7 @@ lemma measure_le_mul_measure_gt_le_of_map_rotation_eq_self [SFinite μ]
     -- We can rotate the bands since `μ.prod μ` is invariant under rotation
     rw [h]
   _ = (μ.prod μ) {p | ‖p.1 - p.2‖ / √2 ≤ a ∧ b < ‖p.1 + p.2‖ / √2} := by
-    rw [Measure.map_apply (by fun_prop)]
-    swap
-    · refine MeasurableSet.inter ?_ ?_
-      · change MeasurableSet {p : E × E | ‖p.1‖ ≤ a}
-        exact measurableSet_le (by fun_prop) (by fun_prop)
-      · change MeasurableSet {p : E × E | b < ‖p.2‖}
-        exact measurableSet_lt (by fun_prop) (by fun_prop)
+    rw [Measure.map_apply (by fun_prop) (by measurability)]
     congr 1
     simp only [Set.preimage_ofPred_eq, ContinuousLinearMap.rotation_apply, Real.cos_neg,
       Real.cos_pi_div_four, Real.sin_neg, Real.sin_pi_div_four, neg_smul, neg_neg]

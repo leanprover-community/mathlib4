@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Data.Fintype.Perm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about subgroups within the permutations (self-equivalences) of a type `α`
 

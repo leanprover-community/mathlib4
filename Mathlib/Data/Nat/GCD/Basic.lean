@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.GroupWithZero.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `Nat.gcd`, `Nat.lcm`, and `Nat.Coprime`
 
@@ -30,7 +33,7 @@ assert_not_exists IsOrderedMonoid
 namespace Nat
 variable {a a₁ a₂ b b₁ b₂ c : ℕ}
 
-/-! ### `gcd` -/
+/-! ## `gcd` -/
 
 theorem gcd_greatest {a b d : ℕ} (hda : d ∣ a) (hdb : d ∣ b) (hd : ∀ e : ℕ, e ∣ a → e ∣ b → e ∣ d) :
     d = a.gcd b :=
@@ -72,7 +75,12 @@ theorem pow_sub_one_gcd_pow_sub_one (a b c : ℕ) :
   replace hb : c % b < b := mod_lt c hb
   rw [gcd_rec, pow_sub_one_mod_pow_sub_one, pow_sub_one_gcd_pow_sub_one, ← gcd_rec]
 
-/-! ### `lcm` and divisibility -/
+/-- For `1 < a`, the number `a ^ b - 1` divides `a ^ c - 1` if and only if `b` divides `c`. -/
+theorem pow_sub_one_dvd_pow_sub_one_iff (ha : 1 < a) : a ^ b - 1 ∣ a ^ c - 1 ↔ b ∣ c := by
+  rw [dvd_iff_mod_eq_zero, pow_sub_one_mod_pow_sub_one, Nat.sub_eq_zero_iff_le, ← pow_zero a,
+    Nat.pow_le_pow_iff_right ha, Nat.le_zero, dvd_iff_mod_eq_zero]
+
+/-! ## `lcm` and divisibility -/
 
 theorem dvd_lcm_of_dvd_left (h : a ∣ b) (c : ℕ) : a ∣ lcm b c :=
   h.trans (dvd_lcm_left b c)
@@ -91,7 +99,7 @@ theorem dvd_of_lcm_left_dvd {a b c : ℕ} (h : lcm a b ∣ c) : b ∣ c :=
   (dvd_lcm_right a b).trans h
 
 /-!
-### `Coprime`
+## `Coprime`
 
 See also `Nat.coprime_of_dvd` and `Nat.coprime_of_dvd'` to prove `Nat.Coprime m n`.
 -/
@@ -256,8 +264,8 @@ variable {x n m k : ℕ}
 theorem gcd_mul_gcd_eq_iff_dvd_mul_of_coprime (hcop : Coprime n m) :
     gcd x n * gcd x m = x ↔ x ∣ n * m := by
   refine ⟨fun h ↦ ?_, (dvd_antisymm ?_ <| dvd_gcd_mul_gcd_iff_dvd_mul.mpr ·)⟩
-  refine h ▸ Nat.mul_dvd_mul ?_ ?_ <;> exact x.gcd_dvd_right _
-  refine (hcop.gcd_both x x).mul_dvd_of_dvd_of_dvd ?_ ?_ <;> exact x.gcd_dvd_left _
+  · refine h ▸ Nat.mul_dvd_mul ?_ ?_ <;> exact x.gcd_dvd_right _
+  · refine (hcop.gcd_both x x).mul_dvd_of_dvd_of_dvd ?_ ?_ <;> exact x.gcd_dvd_left _
 
 lemma div_mul_div (hkm : m ∣ k) (hkn : n ∣ m) : (k / m) * (m / n) = k / n := by
   rcases n.eq_zero_or_pos with hn | hn

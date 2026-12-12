@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Util.Delaborators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centers of magmas and semigroups
 
@@ -25,6 +28,7 @@ public import Mathlib.Util.Delaborators
 
 See `Mathlib/GroupTheory/Subsemigroup/Center.lean` for the definition of the center as a
 subsemigroup:
+
 * `Subsemigroup.center`: the center of a semigroup
 * `AddSubsemigroup.center`: the center of an additive semigroup
 
@@ -33,6 +37,7 @@ We provide `Submonoid.center`, `AddSubmonoid.center`, `Subgroup.center`, `AddSub
 
 See `Mathlib/GroupTheory/Subsemigroup/Centralizer.lean` for the definition of the centralizer
 as a subsemigroup:
+
 * `Subsemigroup.centralizer`: the centralizer of a subset of a semigroup
 * `AddSubsemigroup.centralizer`: the centralizer of a subset of an additive semigroup
 
@@ -316,6 +321,10 @@ theorem units_inv_mem_center {a : Mˣ} (ha : ↑a ∈ Set.center M) : ↑a⁻¹ 
 theorem invOf_mem_center {a : M} [Invertible a] (ha : a ∈ Set.center M) : ⅟a ∈ Set.center M := by
   rw [Semigroup.mem_center_iff] at *
   exact (Commute.invOf_right <| ha ·)
+
+@[to_additive (attr := simp) nsmul_mem_addCenter]
+theorem npow_mem_center {a : M} (n : ℕ) (ha : a ∈ Set.center M) : a ^ n ∈ Set.center M :=
+  Semigroup.mem_center_iff.mpr fun m => ((ha.comm m).pow_left n).eq.symm
 
 end Monoid
 

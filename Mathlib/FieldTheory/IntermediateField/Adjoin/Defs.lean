@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoining Elements to Fields
 
@@ -16,7 +19,7 @@ For example, `K[x]` might not include `x⁻¹`.
 
 ## Notation
 
-- `F⟮α⟯`: adjoin a single element `α` to `F` (in scope `IntermediateField`).
+* `F⟮α⟯`: adjoin a single element `α` to `F` (in scope `IntermediateField`).
 -/
 
 @[expose] public section
@@ -30,14 +33,14 @@ section AdjoinDef
 variable (F : Type*) [Field F] {E : Type*} [Field E] [Algebra F E] (S : Set E)
 
 /-- `adjoin F S` extends a field `F` by adjoining a set `S ⊆ E`. -/
-@[stacks 09FZ "first part"]
-def adjoin : IntermediateField F E :=
-  { Subfield.closure (Set.range (algebraMap F E) ∪ S) with
-    algebraMap_mem' := fun x => Subfield.subset_closure (Or.inl (Set.mem_range_self x)) }
+@[stacks 09FZ "first part", no_expose]
+def adjoin : IntermediateField F E where
+  __ := Subfield.closure (Set.range (algebraMap F E) ∪ S)
+  algebraMap_mem' := fun x => Subfield.subset_closure (Or.inl (Set.mem_range_self x))
 
 @[simp]
 theorem adjoin_toSubfield :
-    (adjoin F S).toSubfield = Subfield.closure (Set.range (algebraMap F E) ∪ S) := rfl
+    (adjoin F S).toSubfield = Subfield.closure (Set.range (algebraMap F E) ∪ S) := (rfl)
 
 variable {F S} in
 theorem mem_adjoin_iff_div {x : E} : x ∈ adjoin F S ↔
@@ -120,6 +123,18 @@ theorem top_toSubalgebra : (⊤ : IntermediateField F E).toSubalgebra = ⊤ :=
 @[simp]
 theorem top_toSubfield : (⊤ : IntermediateField F E).toSubfield = ⊤ :=
   rfl
+
+@[simp]
+theorem toSubalgebra_eq_top {K : IntermediateField F E} : K.toSubalgebra = ⊤ ↔ K = ⊤ := by
+  rw [← top_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubalgebra_eq_bot {K : IntermediateField F E} : K.toSubalgebra = ⊥ ↔ K = ⊥ := by
+  rw [← bot_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubfield_eq_top {K : IntermediateField F E} : K.toSubfield = ⊤ ↔ K = ⊤ :=
+  toSubfield_injective.eq_iff' top_toSubfield
 
 @[simp, norm_cast]
 theorem coe_inf (S T : IntermediateField F E) : (↑(S ⊓ T) : Set E) = (S : Set E) ∩ T :=
@@ -232,9 +247,11 @@ instance isScalarTower_over_bot : IsScalarTower (⊥ : IntermediateField F E) F 
       rw [coe_algebraMap_over_bot, (botEquiv F E).apply_symm_apply, botEquiv_symm,
         IsScalarTower.algebraMap_apply F (⊥ : IntermediateField F E) E])
 
-/-- The top `IntermediateField` is isomorphic to the field.
+/--
+The top `IntermediateField` is isomorphic to the field.
 
-This is the intermediate field version of `Subalgebra.topEquiv`. -/
+This is the intermediate field version of `Subalgebra.topEquiv`.
+-/
 @[simps!]
 def topEquiv : (⊤ : IntermediateField F E) ≃ₐ[F] E :=
   Subalgebra.topEquiv
@@ -295,6 +312,10 @@ theorem _root_.AlgHom.fieldRange_eq_map (f : E →ₐ[F] K) :
     f.fieldRange = IntermediateField.map f ⊤ :=
   SetLike.ext' Set.image_univ.symm
 
+/-- The image of `⊤` under an algebra homomorphism is its field range. -/
+theorem map_top (f : E →ₐ[F] K) : (⊤ : IntermediateField F E).map f = f.fieldRange :=
+  f.fieldRange_eq_map.symm
+
 theorem _root_.AlgHom.map_fieldRange {L : Type*} [Field L] [Algebra F L]
     (f : E →ₐ[F] K) (g : K →ₐ[F] L) : f.fieldRange.map g = (g.comp f).fieldRange :=
   SetLike.ext' (Set.range_comp g f).symm
@@ -307,6 +328,34 @@ theorem _root_.AlgHom.fieldRange_eq_top {f : E →ₐ[F] K} :
 theorem _root_.AlgEquiv.fieldRange_eq_top (f : E ≃ₐ[F] K) :
     (f : E →ₐ[F] K).fieldRange = ⊤ :=
   AlgHom.fieldRange_eq_top.mpr f.surjective
+
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra F R]
+
+theorem _root_.AlgHom.adjoin_le_fieldEqualizer (φ₁ φ₂ : E →ₐ[F] R) {s : Set E} (h : s.EqOn φ₁ φ₂) :
+    adjoin F s ≤ φ₁.fieldEqualizer φ₂ :=
+  adjoin_le_iff.2 h
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_eq_top {φ ψ : E →ₐ[F] R} : φ.fieldEqualizer ψ = ⊤ ↔ φ = ψ := by
+  simp [IntermediateField.ext_iff, DFunLike.ext_iff]
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_self (φ : E →ₐ[F] R) : φ.fieldEqualizer φ = ⊤ := by simp
+
+/-- Two field morphisms fixing `F` are equal on `F⟮s⟯` iff they are equal on `s`. -/
+theorem _root_.AlgHom.eqOn_fieldAdjoin_iff {φ ψ : E →ₐ[F] R} {s : Set E} :
+    Set.EqOn φ ψ (adjoin F s) ↔ Set.EqOn φ ψ s := by
+  rw [← AlgHom.le_fieldEqualizer, adjoin_le_iff]
+  rfl
+
+theorem _root_.AlgHom.ext_of_fieldAdjoin_eq_top {s : Set E} (h : adjoin F s = ⊤) ⦃φ₁ φ₂ : E →ₐ[F] R⦄
+    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ := by
+  rw [← AlgHom.fieldEqualizer_eq_top, ← top_le_iff, ← h]
+  exact AlgHom.adjoin_le_fieldEqualizer φ₁ φ₂ hs
+
+end fieldEqualizer
 
 end Lattice
 
@@ -330,7 +379,7 @@ instance adjoin.fieldCoe : CoeTC F (adjoin F S) where
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_adjoin : S ⊆ adjoin F S := fun _ hx => Subfield.subset_closure (Or.inr hx)
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_adjoin_of_mem {S : Set E} {s : E} (hs : s ∈ S) : s ∈ adjoin F S := subset_adjoin F S hs
 
 theorem notMem_of_notMem_adjoin {S : Set E} {s : E} (hs : s ∉ adjoin F S) : s ∉ S := fun h =>
@@ -418,7 +467,7 @@ theorem lift_adjoin (K : IntermediateField F E) (S : Set K) :
   adjoin_map _ _ _
 
 theorem lift_adjoin_simple (K : IntermediateField F E) (α : K) :
-    lift (adjoin F {α}) = adjoin F {α.1} := by
+    lift (adjoin F {α}) = adjoin F {α.val} := by
   simp only [lift_adjoin, Set.image_singleton]
 
 @[simp]
@@ -630,8 +679,8 @@ theorem adjoin_one : F⟮(1 : E)⟯ = ⊥ :=
   adjoin_simple_eq_bot_iff.mpr (one_mem ⊥)
 
 @[simp]
-theorem adjoin_intCast (n : ℤ) : F⟮(n : E)⟯ = ⊥ := by
-  exact adjoin_simple_eq_bot_iff.mpr (intCast_mem ⊥ n)
+theorem adjoin_intCast (n : ℤ) : F⟮(n : E)⟯ = ⊥ :=
+  adjoin_simple_eq_bot_iff.mpr (intCast_mem ⊥ n)
 
 @[simp]
 theorem adjoin_natCast (n : ℕ) : F⟮(n : E)⟯ = ⊥ :=
@@ -643,12 +692,14 @@ section Induction
 
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
 
-/-- An intermediate field `S` is finitely generated if there exists `t : Finset E` such that
+/--
+An intermediate field `S` is finitely generated if there exists `t : Finset E` such that
 `IntermediateField.adjoin F t = S`.
 
 We use the class `Algebra.EssFiniteType F E` instead of `(⊤ : IntermediateField F E).FG` to say that
 `E` is finitely generated as an `F` extension.
-See `IntermediateField.fg_top_iff`. -/
+See `IntermediateField.fg_top_iff`.
+-/
 @[stacks 09FZ "second part"]
 def FG (S : IntermediateField F E) : Prop :=
   ∃ t : Finset E, adjoin F ↑t = S
@@ -721,8 +772,65 @@ theorem map_comap_eq_self_of_surjective {f : L →ₐ[K] L'} (hf : Function.Surj
     (S : IntermediateField K L') : (S.comap f).map f = S :=
   SetLike.coe_injective (Set.image_preimage_eq _ hf)
 
-theorem comap_map (f : L →ₐ[K] L') (S : IntermediateField K L) : (S.map f).comap f = S :=
-  SetLike.coe_injective (Set.preimage_image_eq _ f.injective)
+section GaloisCoinsertion
+
+variable {ι : Sort*} (f : L →ₐ[K] L')
+
+theorem comap_inf_map (S T : IntermediateField K L) : (S.map f ⊓ T.map f).comap f = S ⊓ T :=
+  (gciMapComap f).u_inf_l _ _
+
+theorem comap_iInf_map (S : ι → IntermediateField K L) : (⨅ i, (S i).map f).comap f = ⨅ i, S i :=
+  (gciMapComap f).u_iInf_l _
+
+theorem comap_sup_map (S T : IntermediateField K L) : (S.map f ⊔ T.map f).comap f = S ⊔ T :=
+  (gciMapComap f).u_sup_l _ _
+
+theorem comap_iSup_map (S : ι → IntermediateField K L) : (⨆ i, (S i).map f).comap f = ⨆ i, S i :=
+  (gciMapComap f).u_iSup_l _
+
+theorem comap_inf (S T : IntermediateField K L') : (S ⊓ T).comap f = S.comap f ⊓ T.comap f :=
+  (gc_map_comap f).u_inf
+
+theorem comap_iInf (S : ι → IntermediateField K L') : (⨅ i, S i).comap f = ⨅ i, (S i).comap f :=
+  (gc_map_comap f).u_iInf
+
+@[simp]
+theorem comap_top : (⊤ : IntermediateField K L').comap f = ⊤ :=
+  (gc_map_comap f).u_top
+
+/-- `comap f` preserves the supremum of two intermediate fields lying in the range of `f`. -/
+theorem comap_sup {S T : IntermediateField K L'} (hS : S ≤ f.fieldRange) (hT : T ≤ f.fieldRange) :
+    (S ⊔ T).comap f = S.comap f ⊔ T.comap f := by
+  rw [← map_comap_eq_self hS, ← map_comap_eq_self hT, comap_sup_map, comap_map, comap_map]
+
+/-- `comap f` preserves the supremum of a family of intermediate fields lying in the range
+of `f`. -/
+theorem comap_iSup {S : ι → IntermediateField K L'} (hS : ∀ i, S i ≤ f.fieldRange) :
+    (⨆ i, S i).comap f = ⨆ i, (S i).comap f := by
+  simp [← comap_iSup_map f, map_comap_eq_self, hS]
+
+end GaloisCoinsertion
+
+section val
+
+variable {S T : IntermediateField K L}
+
+theorem comap_eq_top_iff {f : L →ₐ[K] L'} {T : IntermediateField K L'} :
+    T.comap f = ⊤ ↔ f.fieldRange ≤ T := by
+  rw [eq_top_iff, ← map_le_iff_le_comap, map_top]
+
+@[simp]
+theorem comap_val_eq_top : T.comap S.val = ⊤ ↔ S ≤ T := by
+  rw [comap_eq_top_iff, fieldRange_val]
+
+@[simp]
+theorem comap_val_self (S : IntermediateField K L) : S.comap S.val = ⊤ :=
+  comap_val_eq_top.mpr le_rfl
+
+theorem map_comap_val (S T : IntermediateField K L) : (T.comap S.val).map S.val = S ⊓ T := by
+  rw [map_comap_eq, fieldRange_val, inf_comm]
+
+end val
 
 end IntermediateField
 
@@ -740,7 +848,7 @@ theorem extendScalars_self : extendScalars (le_refl F) = ⊥ := by
   rw [mem_extendScalars, IntermediateField.mem_bot]
   refine ⟨fun h ↦ ⟨⟨x, h⟩, rfl⟩, ?_⟩
   rintro ⟨y, rfl⟩
-  exact y.2
+  exact y.property
 
 @[simp]
 theorem extendScalars_top : extendScalars (le_top : F ≤ ⊤) = ⊤ :=

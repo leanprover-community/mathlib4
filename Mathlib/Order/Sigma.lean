@@ -11,10 +11,14 @@ public import Mathlib.Order.Lattice
 public import Mathlib.Order.Lex
 public import Mathlib.Order.Sigma.Lex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orders on a sigma type
 
 This file defines two orders on a sigma type:
+
 * The disjoint sum of orders. `a` is less `b` iff `a` and `b` are in the same summand and `a` is
   less than `b` there.
 * The lexicographical order. `a` is less than `b` if its summand is strictly less than the summand
@@ -31,6 +35,7 @@ type synonym.
 ## See also
 
 Related files are:
+
 * `Data.Finset.CoLex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Data.Pi.Lex`: Lexicographic order on `Πₗ i, α i`.
@@ -44,7 +49,6 @@ Upgrade `Equiv.sigma_congr_left`, `Equiv.sigma_congr`, `Equiv.sigma_assoc`,
 -/
 
 @[expose] public section
-
 
 namespace Sigma
 
@@ -119,7 +123,6 @@ instance [∀ i, Preorder (α i)] [∀ i, DenselyOrdered (α i)] : DenselyOrdere
 
 /-! ### Lexicographical order on `Sigma` -/
 
-
 namespace Lex
 /-- The notation `Σₗ i, α i` refers to a sigma type equipped with the lexicographic order. -/
 notation3 "Σₗ " (...) ", " r:(scoped p => _root_.Lex (Sigma p)) => r
@@ -161,8 +164,6 @@ instance partialOrder [Preorder ι] [∀ i, PartialOrder (α i)] :
     PartialOrder (Σₗ i, α i) :=
   { Lex.preorder with
     le_antisymm := fun _ _ => antisymm_of ((Lex (· < ·)) fun _ => (· ≤ ·)) }
-
-
 
 /-- The lexicographical linear order on a sigma type. -/
 instance linearOrder [LinearOrder ι] [∀ i, LinearOrder (α i)] :

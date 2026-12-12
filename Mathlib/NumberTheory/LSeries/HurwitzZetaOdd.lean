@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.LSeries.Basic
 public import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Odd Hurwitz zeta functions
 
@@ -26,7 +29,7 @@ The term for `n = -a` in the first sum is understood as 0 if `a` is an integer, 
 `n = 0` in the second sum (for all `a`). Note that these functions are differentiable everywhere,
 unlike their even counterparts which have poles.
 
-Of course, we cannot *define* these functions by the above formulae (since existence of the
+Of course, we cannot _define_ these functions by the above formulae (since existence of the
 analytic continuation is not at all obvious); we in fact construct them as Mellin transforms of
 various versions of the Jacobi theta function.
 

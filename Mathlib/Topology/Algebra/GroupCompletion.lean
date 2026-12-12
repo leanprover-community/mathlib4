@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.UniformMulAction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completion of topological groups:
 
@@ -29,7 +32,6 @@ the main constructions deal with continuous group morphisms.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

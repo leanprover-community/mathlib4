@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unbounded lattice homomorphisms
 
@@ -30,7 +33,6 @@ be satisfied by itself and all stricter types.
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -70,24 +72,30 @@ attribute [to_dual existing] LatticeHom.toInfHom
 
 section
 
-/-- `SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
+/--
+`SupHomClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
 
-You should extend this class when you extend `SupHom`. -/
+You should extend this class when you extend `SupHom`.
+-/
 class SupHomClass (F α β : Type*) [Max α] [Max β] [FunLike F α β] : Prop where
   /-- A `SupHomClass` morphism preserves suprema. -/
   map_sup (f : F) (a b : α) : f (a ⊔ b) = f a ⊔ f b
 
-/-- `InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
+/--
+`InfHomClass F α β` states that `F` is a type of `⊓`-preserving morphisms.
 
-You should extend this class when you extend `InfHom`. -/
+You should extend this class when you extend `InfHom`.
+-/
 @[to_dual existing]
 class InfHomClass (F α β : Type*) [Min α] [Min β] [FunLike F α β] : Prop where
   /-- An `InfHomClass` morphism preserves infima. -/
   map_inf (f : F) (a b : α) : f (a ⊓ b) = f a ⊓ f b
 
-/-- `LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
+/--
+`LatticeHomClass F α β` states that `F` is a type of lattice morphisms.
 
-You should extend this class when you extend `LatticeHom`. -/
+You should extend this class when you extend `LatticeHom`.
+-/
 class LatticeHomClass (F α β : Type*) [Lattice α] [Lattice β] [FunLike F α β] : Prop
   extends SupHomClass F α β, InfHomClass F α β where
 
@@ -100,6 +108,20 @@ export SupHomClass (map_sup)
 export InfHomClass (map_inf)
 
 attribute [simp] map_sup map_inf
+
+/-- Turn a bundled morphism with a `SupHomClass` instance into a `SupHom`. -/
+@[to_dual /-- Turn a bundled morphism with a `InfHomClass` instance into a `InfHom`. -/]
+protected def SupHom.ofClass [Max α] [Max β] [FunLike F α β] [SupHomClass F α β] (f : F) :
+    SupHom α β where
+  toFun := f
+  map_sup' := map_sup f
+
+/-- Turn a bundled morphism with a `LatticeHomClass` instance into a `LatticeHom`. -/
+protected def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β]
+    (f : F) : LatticeHom α β where
+  toFun := f
+  map_sup' := map_sup f
+  map_inf' := map_inf f
 
 section Hom
 
@@ -146,16 +168,6 @@ end OrderEmbedding
 
 variable [FunLike F α β]
 
-@[to_dual]
-instance [Max α] [Max β] [SupHomClass F α β] : CoeTC F (SupHom α β) :=
-  ⟨fun f => ⟨f, map_sup f⟩⟩
-
-instance [Lattice α] [Lattice β] [LatticeHomClass F α β] : CoeTC F (LatticeHom α β) :=
-  ⟨fun f =>
-    { toFun := f
-      map_sup' := map_sup f
-      map_inf' := map_inf f }⟩
-
 /-! ### Supremum homomorphisms -/
 
 namespace SupHom
@@ -174,6 +186,9 @@ instance : FunLike (SupHom α β) α β where
 @[to_dual]
 instance : SupHomClass (SupHom α β) α β where
   map_sup := SupHom.map_sup'
+
+@[to_dual (attr := simp)]
+protected lemma coe_ofClass [SupHomClass F α β] (f : F) : ⇑(SupHom.ofClass f) = f := rfl
 
 @[to_dual (attr := simp)] lemma toFun_eq_coe (f : SupHom α β) : f.toFun = f := rfl
 
@@ -361,7 +376,6 @@ end SupHom
 
 /-! ### Lattice homomorphisms -/
 
-
 namespace LatticeHom
 
 variable [Lattice α] [Lattice β] [Lattice γ] [Lattice δ]
@@ -374,6 +388,9 @@ instance : FunLike (LatticeHom α β) α β where
 instance : LatticeHomClass (LatticeHom α β) α β where
   map_sup f := f.map_sup'
   map_inf f := f.map_inf'
+
+@[simp]
+protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(LatticeHom.ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : LatticeHom α β) : f.toFun = f := rfl
 
@@ -430,14 +447,23 @@ theorem comp_apply (f : LatticeHom β γ) (g : LatticeHom α β) (a : α) : (f.c
   rfl
 
 @[to_dual (attr := simp)]
--- `simp`-normal form of `coe_comp_sup_hom`
+theorem mk_comp_supHom (f : LatticeHom β γ) (g : LatticeHom α β) :
+    ⟨f ∘ g, map_sup (f.comp g)⟩ = f.toSupHom.comp g.toSupHom :=
+  rfl
+
+@[to_dual (attr := deprecated mk_comp_supHom +typeChanged (since := "2026-12-02"))]
 theorem coe_comp_sup_hom' (f : LatticeHom β γ) (g : LatticeHom α β) :
-    ⟨f ∘ g, map_sup (f.comp g)⟩ = (f : SupHom β γ).comp g :=
+    ⟨f ∘ g, map_sup (f.comp g)⟩ = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_dual]
+theorem toSupHom_comp (f : LatticeHom β γ) (g : LatticeHom α β) :
+    (f.comp g).toSupHom = f.toSupHom.comp g.toSupHom :=
+  rfl
+
+@[to_dual (attr := deprecated toSupHom_comp +typeChanged (since := "2026-12-02"))]
 theorem coe_comp_sup_hom (f : LatticeHom β γ) (g : LatticeHom α β) :
-    (f.comp g : SupHom α γ) = (f : SupHom β γ).comp g :=
+    SupHom.ofClass (f.comp g) = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[simp]
@@ -484,6 +510,12 @@ lemma subtypeVal_coe {P : β → Prop}
     (Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y)) (Pinf : ∀ ⦃x y⦄, P x → P y → P (x ⊓ y)) :
     ⇑(subtypeVal Psup Pinf) = Subtype.val := rfl
 
+/-- Reinterpret a `LatticeHom` as an `OrderHom`. -/
+def toOrderHom (f : LatticeHom α β) : α →o β := .ofClass f
+
+@[simp]
+lemma coe_toOrderHom (f : LatticeHom α β) : ⇑f.toOrderHom = f := rfl
+
 end LatticeHom
 
 namespace OrderHomClass
@@ -504,17 +536,44 @@ instance (priority := 100) toLatticeHomClass : LatticeHomClass F α β :=
       · rw [inf_eq_right.2 h, inf_eq_right.2 (OrderHomClass.mono f h : f b ≤ f a)] }
 
 /-- Reinterpret an order homomorphism to a linear order as a `LatticeHom`. -/
-def toLatticeHom (f : F) : LatticeHom α β := f
+@[deprecated LatticeHom.ofClass +typeChanged (since := "2026-11-30")]
+def toLatticeHom (f : F) : LatticeHom α β := .ofClass f
 
-@[simp]
+@[deprecated LatticeHom.coe_ofClass +typeChanged (since := "2026-11-30")]
 theorem coe_to_lattice_hom (f : F) : ⇑(toLatticeHom α β f) = f :=
   rfl
 
-@[simp]
+@[deprecated LatticeHom.coe_ofClass +typeChanged (since := "2026-11-30")]
 theorem to_lattice_hom_apply (f : F) (a : α) : toLatticeHom α β f a = f a :=
   rfl
 
 end OrderHomClass
+
+namespace OrderHom
+
+variable [LinearOrder α] [Lattice β]
+
+/-- Reinterpret an order homomorphism from a linear order as a `LatticeHom`. -/
+def toLatticeHom (f : α →o β) : LatticeHom α β := .ofClass f
+
+@[simp]
+theorem coe_toLatticeHom (f : α →o β) : ⇑f.toLatticeHom = f :=
+  rfl
+
+end OrderHom
+
+namespace OrderIso
+
+variable [Lattice α] [Lattice β]
+
+/-- Reinterpret an order isomorphism as a `LatticeHom`. -/
+def toLatticeHom (f : α ≃o β) : LatticeHom α β := .ofClass f
+
+@[simp]
+theorem coe_toLatticeHom (f : α ≃o β) : ⇑f.toLatticeHom = f :=
+  rfl
+
+end OrderIso
 
 /-! ### Dual homs -/
 

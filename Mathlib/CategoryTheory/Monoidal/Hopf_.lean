@@ -9,9 +9,11 @@ public import Mathlib.CategoryTheory.Monoidal.Bimon_
 
 import Mathlib.CategoryTheory.Monoidal.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Hopf monoids in a braided monoidal category.
-
 
 ## TODO
 
@@ -48,7 +50,6 @@ namespace HopfObj
 
 attribute [reassoc (attr := simp)] antipode_left antipode_right
 
-
 end HopfObj
 
 variable (C)
@@ -83,18 +84,16 @@ namespace HopfObj
 
 variable {C}
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Morphisms of Hopf monoids intertwine the antipodes. -/
 theorem hom_antipode {A B : C} [HopfObj A] [HopfObj B] (f : A ⟶ B) [IsBimonHom f] :
     f ≫ 𝒮 = 𝒮 ≫ f := by
   -- We show these elements are equal by exhibiting an element in the convolution algebra
   -- between `A` (as a comonoid) and `B` (as a monoid),
   -- such that the LHS is a left inverse, and the RHS is a right inverse.
-  apply left_inv_eq_right_inv
-    (M := Conv A B)
-    (a := f)
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp only [comp_whiskerRight, Category.assoc]
+  suffices h : Conv.mk (f ≫ 𝒮) = Conv.mk (𝒮 ≫ f) from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := .mk f) <;>
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
+  · simp only [comp_whiskerRight, Category.assoc]
     slice_lhs 3 4 =>
       rw [← whisker_exchange]
     slice_lhs 2 3 =>
@@ -105,8 +104,7 @@ theorem hom_antipode {A B : C} [HopfObj A] [HopfObj B] (f : A ⟶ B) [IsBimonHom
       rw [antipode_left]
     slice_lhs 1 2 =>
       rw [IsComonHom.hom_counit]
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp only [whiskerLeft_comp, Category.assoc]
+  · simp only [whiskerLeft_comp, Category.assoc]
     slice_lhs 2 3 =>
       rw [← whisker_exchange]
     slice_lhs 3 4 =>
@@ -256,21 +254,19 @@ theorem antipode_comul₂ (A : C) [HopfObj A] :
   rw [rightUnitor_inv_naturality_assoc, tensorHom_def]
   monoidal
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem antipode_comul (A : C) [HopfObj A] :
     𝒮[A] ≫ Δ[A] = Δ[A] ≫ (β_ _ _).hom ≫ (𝒮[A] ⊗ₘ 𝒮[A]) := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  apply left_inv_eq_right_inv
-    (M := Conv A (A ⊗ A))
-    (a := Δ[A])
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp only [comp_whiskerRight, tensor_whiskerLeft, MonObj.tensorObj.mul_def, Category.assoc,
+  suffices h : Conv.mk (𝒮[A] ≫ Δ[A]) = Conv.mk (Δ[A] ≫ (β_ _ _).hom ≫ (𝒮[A] ⊗ₘ 𝒮[A])) from
+    congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := .mk Δ[A]) <;>
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
+  · simp only [comp_whiskerRight, tensor_whiskerLeft, MonObj.tensorObj.mul_def, Category.assoc,
       MonObj.tensorObj.one_def]
     simp only [tensorμ]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
     exact antipode_comul₁ A
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp only [whiskerLeft_comp, tensor_whiskerLeft, Category.assoc, Iso.inv_hom_id_assoc,
+  · simp only [whiskerLeft_comp, tensor_whiskerLeft, Category.assoc, Iso.inv_hom_id_assoc,
       MonObj.tensorObj.mul_def, MonObj.tensorObj.one_def]
     simp only [tensorμ]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -298,7 +294,6 @@ theorem mul_antipode₁ (A : C) [HopfObj A] :
   slice_lhs 8 9 =>
     rw [← tensorHom_def]
   simp
-
 
 /--
 Auxiliary calculation for `mul_antipode`.
@@ -417,47 +412,42 @@ theorem mul_antipode₂ (A : C) [HopfObj A] :
     rw [rightUnitor_naturality]
   monoidal
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem mul_antipode (A : C) [HopfObj A] :
     μ[A] ≫ 𝒮[A] = (𝒮[A] ⊗ₘ 𝒮[A]) ≫ (β_ _ _).hom ≫ μ[A] := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  apply left_inv_eq_right_inv
-    (M := Conv (A ⊗ A) A)
-    (a := μ[A])
+  suffices h : (⟨μ[A] ≫ 𝒮[A]⟩ : Conv (A ⊗ A) A) =
+      ⟨(𝒮[A] ⊗ₘ 𝒮[A]) ≫ (β_ _ _).hom ≫ μ[A]⟩ from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := ⟨μ[A]⟩) <;>
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?, simp only [tensor_μ], simp?`.
-    rw [Conv.mul_eq, Conv.one_eq]
     simp only [Comon.tensorObj_comul, whiskerRight_tensor, comp_whiskerRight, Category.assoc,
       Comon.tensorObj_counit]
     simp only [tensorμ]
     simp only [Category.assoc, pentagon_hom_inv_inv_inv_inv_assoc]
     exact mul_antipode₁ A
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp only [Comon.tensorObj_comul, whiskerRight_tensor,
+  · simp only [Comon.tensorObj_comul, whiskerRight_tensor,
       BraidedCategory.braiding_naturality_assoc, whiskerLeft_comp, Category.assoc,
       Comon.tensorObj_counit]
     simp only [tensorμ]
     simp only [Category.assoc, pentagon_hom_inv_inv_inv_inv_assoc]
     exact mul_antipode₂ A
 
-set_option backward.isDefEq.respectTransparency.types false in
 /--
 In a commutative Hopf algebra, the antipode squares to the identity.
 -/
 theorem antipode_antipode (A : C) [HopfObj A] (comm : (β_ _ _).hom ≫ μ[A] = μ[A]) :
     𝒮[A] ≫ 𝒮[A] = 𝟙 A := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  apply left_inv_eq_right_inv
-    (M := Conv A A)
-    (a := 𝒮[A])
+  suffices h : Conv.mk (𝒮[A] ≫ 𝒮[A]) = Conv.mk (𝟙 A) from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := .mk 𝒮[A]) <;>
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?`.
-    rw [Conv.mul_eq, Conv.one_eq]
     simp only [comp_whiskerRight, Category.assoc]
     rw [← comm, ← tensorHom_def_assoc, ← mul_antipode]
     simp
-  · rw [Conv.mul_eq, Conv.one_eq]
-    simp
+  · simp
 
 end HopfObj
 

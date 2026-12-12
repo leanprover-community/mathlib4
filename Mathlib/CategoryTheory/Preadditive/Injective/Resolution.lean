@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.SingleHomology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Injective resolutions
 
@@ -15,6 +18,7 @@ An injective resolution `I : InjectiveResolution Z` of an object `Z : C` consist
 an `ℕ`-indexed cochain complex `I.cocomplex` of injective objects,
 along with a quasi-isomorphism `I.ι` from the cochain complex consisting just of `Z`
 in degree zero to `I.cocomplex`.
+
 ```
 Z ----> 0 ----> ... ----> 0 ----> ...
 |       |                 |
@@ -25,7 +29,6 @@ I⁰ ---> I¹ ---> ... ----> Iⁿ ---> ...
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -92,7 +95,6 @@ lemma exact_succ (n : ℕ) :
 theorem ι_f_succ (n : ℕ) : I.ι.f (n + 1) = 0 :=
   (isZero_single_obj_X _ _ _ _ (by simp)).eq_of_src _ _
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 theorem ι_f_zero_comp_complex_d :
     I.ι.f 0 ≫ I.cocomplex.d 0 1 = 0 := by
@@ -108,7 +110,6 @@ theorem complex_d_comp (n : ℕ) :
 def kernelFork : KernelFork (I.cocomplex.d 0 1) :=
   KernelFork.ofι _ I.ι_f_zero_comp_complex_d
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- `Z` is the kernel of `I.cocomplex.X 0 ⟶ I.cocomplex.X 1` when `I : InjectiveResolution Z`. -/
 def isLimitKernelFork : IsLimit (I.kernelFork) := by
@@ -154,7 +155,6 @@ namespace Hom
 
 attribute [reassoc (attr := simp)] ι_f_zero_comp_hom_f_zero
 
-set_option backward.isDefEq.respectTransparency false in
 variable {I I'} in
 @[reassoc (attr := simp)]
 lemma ι_comp_hom {f : Z ⟶ Z'} (φ : Hom I I' f) :

@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # The Fourier transform on $L^p$
 
 In this file we define the Fourier transform on $L^2$ as a linear isometry equivalence.
@@ -24,7 +26,6 @@ In this file we define the Fourier transform on $L^2$ as a linear isometry equiv
   transform on $L^2$.
 * `MeasureTheory.Lp.fourier_toTemperedDistribution_eq`: The Fourier transform on $L^2$ agrees with
   the Fourier transform on `𝓢'(E, F)`.
-
 -/
 
 @[expose] public section

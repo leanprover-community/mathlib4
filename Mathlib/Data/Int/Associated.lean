@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Ring.Int.Units
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Associated elements and the integers
 
@@ -18,7 +22,6 @@ This file contains some results on equality up to units in the integers.
 -/
 
 public section
-
 
 theorem Int.natAbs_eq_iff_associated {a b : ℤ} : a.natAbs = b.natAbs ↔ Associated a b := by
   refine Int.natAbs_eq_natAbs_iff.trans ?_

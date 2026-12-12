@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.ContinuousMap.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous order homomorphisms
 
@@ -29,7 +32,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -43,9 +45,11 @@ structure ContinuousOrderHom (α β : Type*) [Preorder α] [Preorder β] [Topolo
 
 section
 
-/-- `ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
+/--
+`ContinuousOrderHomClass F α β` states that `F` is a type of continuous monotone maps.
 
-You should extend this class when you extend `ContinuousOrderHom`. -/
+You should extend this class when you extend `ContinuousOrderHom`.
+-/
 class ContinuousOrderHomClass (F : Type*) (α β : outParam Type*) [Preorder α] [Preorder β]
     [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β] : Prop
     extends ContinuousMapClass F α β where
@@ -63,19 +67,17 @@ instance (priority := 100) toOrderHomClass :
     map_rel := ContinuousOrderHomClass.map_monotone }
 
 /-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F α β` into an actual
-`ContinuousOrderHom`. This is declared as the default coercion from `F` to `α →Co β`. -/
-@[coe]
-def toContinuousOrderHom (f : F) : α →Co β :=
+`ContinuousOrderHom`. -/
+protected def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }
 
-instance : CoeTC F (α →Co β) :=
-  ⟨toContinuousOrderHom⟩
+@[deprecated (since := "2026-12-01")] alias toContinuousOrderHom :=
+  ContinuousOrderHom.ofClass
 
 end ContinuousOrderHomClass
 /-! ### Top homomorphisms -/
-
 
 namespace ContinuousOrderHom
 
@@ -100,6 +102,10 @@ instance instFunLike : FunLike (α →Co β) α β where
 instance : ContinuousOrderHomClass (α →Co β) α β where
   map_monotone f := f.monotone'
   map_continuous f := f.continuous_toFun
+
+@[simp]
+protected theorem coe_ofClass [FunLike F α β] [ContinuousOrderHomClass F α β] (f : F) :
+    ⇑(ContinuousOrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_toOrderHom (f : α →Co β) : ⇑f.toOrderHom = f := rfl
 

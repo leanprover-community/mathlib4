@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.Perm.Option
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Permutations of `Fin n`
 -/
@@ -70,13 +73,22 @@ theorem Finset.univ_perm_fin_succ {n : ℕ} :
         Equiv.Perm.decomposeFin.symm.toEmbedding :=
   (Finset.univ_map_equiv_to_embedding _).symm
 
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_castSucc {n : ℕ} (σ : Perm (Fin n)) (i : Fin n) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb i.castSucc = (σ i).castSucc :=
+  σ.viaFintypeEmbedding_apply_image Fin.castSuccEmb i
+
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fin n)) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb (Fin.last n) = Fin.last n :=
+  σ.viaFintypeEmbedding_apply_notMem_range _ (by simp)
+
 section CycleRange
 
-/-! ### `cycleRange` section
+/-! ## `cycleRange` section
 
 Define the permutations `Fin.cycleRange i`, the cycle `(0 1 2 ... i)`.
 -/
-
 
 open Equiv.Perm
 
@@ -105,13 +117,18 @@ theorem sign_finRotate (n : ℕ) : Perm.sign (finRotate n) = (-1) ^ (n - 1) := b
       simp [ih, pow_succ]
 
 @[simp]
-theorem support_finRotate {n : ℕ} : support (finRotate (n + 2)) = Finset.univ := by
+theorem supportFinset_finRotate {n : ℕ} : supportFinset (finRotate (n + 2)) = Finset.univ := by
   ext
   simp
 
-theorem support_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : support (finRotate n) = Finset.univ := by
+@[deprecated (since := "2026-11-16")] alias support_finRotate := supportFinset_finRotate
+
+theorem supportFinset_finRotate_of_le {n : ℕ} (h : 2 ≤ n) :
+    supportFinset (finRotate n) = Finset.univ := by
   obtain ⟨m, rfl⟩ := exists_add_of_le h
-  rw [add_comm, support_finRotate]
+  rw [add_comm, supportFinset_finRotate]
+
+@[deprecated (since := "2026-11-16")] alias support_finRotate_of_le := supportFinset_finRotate_of_le
 
 theorem isCycle_finRotate {n : ℕ} : IsCycle (finRotate (n + 2)) := by
   refine ⟨0, by simp, fun x hx' => ⟨x, ?_⟩⟩
@@ -132,7 +149,7 @@ theorem isCycle_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : IsCycle (finRotate n) 
 
 @[simp]
 theorem cycleType_finRotate {n : ℕ} : cycleType (finRotate (n + 2)) = {n + 2} := by
-  rw [isCycle_finRotate.cycleType, support_finRotate, ← Fintype.card, Fintype.card_fin]
+  rw [isCycle_finRotate.cycleType, supportFinset_finRotate, ← Fintype.card, Fintype.card_fin]
 
 theorem cycleType_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : cycleType (finRotate n) = {n} := by
   obtain ⟨m, rfl⟩ := exists_add_of_le h
@@ -165,8 +182,8 @@ theorem cycleRange_of_le [NeZero n] (h : i ≤ j) :
       simpa only [coe_castLEEmb, ← this, symm_apply_apply] using eq_of_val_eq (by simp [ch])
     rw [this, finRotate_last]
     rfl
-  · have hj1 : (i + 1).1 = i.1 + 1 := val_add_one_of_lt' (by lia)
-    have hj2 : (i.castLT (by lia) + 1 : Fin (j + 1)).1 =
+  · have hj1 : (i + 1).val = i.val + 1 := val_add_one_of_lt' (by lia)
+    have hj2 : (i.castLT (by lia) + 1 : Fin (j + 1)).val =
       (i.castLT (by lia) : Fin (j + 1)) + 1 := val_add_one_of_lt' (by simp; lia)
     exact eq_of_val_eq (by simp [← this, hj1, hj2])
 
@@ -181,7 +198,7 @@ theorem coe_cycleRange_of_le (h : i ≤ j) :
     val_add_one_of_lt
       (calc
         (i : ℕ) < j := Fin.lt_def.mp (lt_of_le_of_ne h h')
-        _ ≤ n := Nat.lt_succ_iff.mp j.2)
+        _ ≤ n := Nat.lt_succ_iff.mp j.isLt)
 
 theorem cycleRange_of_lt [NeZero n] (h : i < j) : cycleRange j i = i + 1 := by
   rw [cycleRange_of_le h.le, ite_eq_right h.ne]
@@ -316,7 +333,7 @@ end CycleRange
 
 section cycleIcc
 
-/-! ### The permutation `cycleIcc`
+/-! ## The permutation `cycleIcc`
 
 In this section, we define the permutation `cycleIcc i j`, which is the cycle `(i i+1 .... j)`
 leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged when `i ≤ j` and returning the dummy value `id`
@@ -335,19 +352,19 @@ In other words, it rotates elements in `[i, j]` one step to the right.
 -/
 /- `cycleIcc` is defined in two steps:
 1. The first part is `cycleRange ((j - i).castLT (sub_val_lt_sub hij))`, which is an element of
-`Perm (Fin (n - i))`. It rotates the sequence `(0 1 ... j-i)` while leaving `(j-i+1 ... n-i)`
-unchanged.
-2. Since `natAdd_castLEEmb (Nat.sub_le n i) : Fin (n - i) ↪ Fin n` maps each `x` to `x + i`, we can
-embed the first part into `Fin n` using `extendDomain` to obtain an element of `Perm (Fin n)`.
-This yields the cycle `(i i+1 ... j)` while leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged.
+   `Perm (Fin (n - i))`. It rotates the sequence `(0 1 ... j-i)` while leaving `(j-i+1 ... n-i)`
+   unchanged.
+2. Since `natAddCastLEEmb (Nat.sub_le n i) : Fin (n - i) ↪ Fin n` maps each `x` to `x + i`, we can
+   embed the first part into `Fin n` using `extendDomain` to obtain an element of `Perm (Fin n)`.
+   This yields the cycle `(i i+1 ... j)` while leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged.
 -/
 def cycleIcc (i j : Fin n) : Perm (Fin n) := if hij : i ≤ j then (cycleRange ((j - i).castLT
-  (sub_val_lt_sub hij))).extendDomain (natAdd_castLEEmb (Nat.sub_le n i)).toEquivRange else 1
+  (sub_val_lt_sub hij))).extendDomain (natAddCastLEEmb (Nat.sub_le n i)).toEquivRange else 1
 
 @[simp]
 lemma cycleIcc_def_le {i j : Fin n} (hij : i ≤ j) : cycleIcc i j =
     (cycleRange ((j - i).castLT (sub_val_lt_sub hij))).extendDomain
-      (natAdd_castLEEmb (Nat.sub_le n i)).toEquivRange := by simp [cycleIcc, hij]
+      (natAddCastLEEmb (Nat.sub_le n i)).toEquivRange := by simp [cycleIcc, hij]
 
 @[simp]
 theorem cycleIcc_def_gt (hij : i < j) : cycleIcc j i = 1 := by
@@ -360,25 +377,25 @@ theorem cycleIcc_def_gt' (hij : ¬ j ≤ i) : cycleIcc j i = 1 := by
 theorem cycleIcc_of_lt (h : k < i) : (cycleIcc i j) k = k := by
   by_cases hij : i ≤ j
   · simpa [hij] using Perm.extendDomain_apply_not_subtype _ _ (by
-      simp [range_natAdd_castLEEmb]; lia)
+      simp [range_natAddCastLEEmb]; lia)
   · simp [hij]
 
 lemma cycleIcc_to_cycleRange (hij : i ≤ j)
-    (kin : k ∈ Set.range (natAdd_castLEEmb (Nat.sub_le n i))) : (cycleIcc i j) k =
-    (natAdd_castLEEmb (Nat.sub_le n i)) (((j - i).castLT (sub_val_lt_sub hij)).cycleRange
-    ((natAdd_castLEEmb (Nat.sub_le n i)).toEquivRange.symm ⟨k, kin⟩)) := by
+    (kin : k ∈ Set.range (natAddCastLEEmb (Nat.sub_le n i))) : (cycleIcc i j) k =
+    (natAddCastLEEmb (Nat.sub_le n i)) (((j - i).castLT (sub_val_lt_sub hij)).cycleRange
+    ((natAddCastLEEmb (Nat.sub_le n i)).toEquivRange.symm ⟨k, kin⟩)) := by
   simp [hij, ((j - i).castLT (sub_val_lt_sub hij)).cycleRange.extendDomain_apply_subtype
-    (natAdd_castLEEmb _).toEquivRange kin]
+    (natAddCastLEEmb _).toEquivRange kin]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem cycleIcc_of_gt (h : j < k) : (cycleIcc i j) k = k := by
   by_cases hij : i ≤ j
-  · have kin : k ∈ Set.range (natAdd_castLEEmb (Nat.sub_le n i)) := by
-      simp [range_natAdd_castLEEmb]; lia
-    have : (((addNatEmb (n - (n - i.1))).trans (finCongr _).toEmbedding).toEquivRange.symm ⟨k, kin⟩)
-      = subNat i.1 (k.cast (by lia)) (by simp; lia) := by
+  · have kin : k ∈ Set.range (natAddCastLEEmb (Nat.sub_le n i)) := by
+      simp [range_natAddCastLEEmb]; lia
+    have : (((addNatEmb (n - (n - i.val))).trans (finCongr _).toEmbedding).toEquivRange.symm
+        ⟨k, kin⟩) = subNat i.val (k.cast (by lia)) (by simp; lia) := by
       simpa [-Function.Embedding.coe_trans, symm_apply_eq] using eq_of_val_eq (by simp; lia)
-    simp only [cycleIcc_to_cycleRange hij kin, natAdd_castLEEmb, this,
+    simp only [cycleIcc_to_cycleRange hij kin, natAddCastLEEmb, this,
       Function.Embedding.trans_apply, addNatEmb_apply, coe_toEmbedding, finCongr_apply]
     rw [cycleRange_of_gt]
     · exact eq_of_val_eq (by simp; lia)
@@ -390,19 +407,20 @@ set_option backward.isDefEq.respectTransparency false in
 theorem cycleIcc_of_le_of_le (hik : i ≤ k) (hkj : k ≤ j) [NeZero n] :
     (cycleIcc i j) k = if k = j then i else k + 1 := by
   have hij : i ≤ j := le_trans hik hkj
-  have kin : k ∈ Set.range (natAdd_castLEEmb (Nat.sub_le n i)) := by
-    simp [range_natAdd_castLEEmb]; lia
-  have : (((addNatEmb (n - (n - i.1))).trans (finCongr _).toEmbedding).toEquivRange.symm ⟨k, kin⟩)
-      = subNat i.1 (k.cast (by lia)) (by simp; lia) := by
+  have kin : k ∈ Set.range (natAddCastLEEmb (Nat.sub_le n i)) := by
+    simp [range_natAddCastLEEmb]; lia
+  have : (((addNatEmb (n - (n - i.val))).trans (finCongr _).toEmbedding).toEquivRange.symm ⟨k, kin⟩)
+      = subNat i.val (k.cast (by lia)) (by simp; lia) := by
     simpa [-Function.Embedding.coe_trans, symm_apply_eq] using eq_of_val_eq (by simp; lia)
-  simp only [cycleIcc_to_cycleRange hij kin, natAdd_castLEEmb, this, Function.Embedding.trans_apply,
+  simp only [cycleIcc_to_cycleRange hij kin, natAddCastLEEmb, this, Function.Embedding.trans_apply,
     addNatEmb_apply, coe_toEmbedding, finCongr_apply]
   refine eq_of_val_eq ?_
   split_ifs with ch
-  · have : subNat i.1 (j.cast (by lia)) (by simp [hij]) = (j - i).castLT (sub_val_lt_sub hij) :=
+  · have : subNat i.val (j.cast (by lia)) (by simp [hij]) = (j - i).castLT (sub_val_lt_sub hij) :=
       eq_of_val_eq (by simp [sub_val_of_le hij])
     simp [ch, cycleRange_of_eq this]; lia
-  · have : subNat i.1 (k.cast (by lia)) (by simp [hik]) < (j - i).castLT (sub_val_lt_sub hij) := by
+  · have : subNat i.val (k.cast (by lia)) (by simp [hik]) <
+        (j - i).castLT (sub_val_lt_sub hij) := by
       simp [lt_def, sub_val_of_le hij]; lia
     rw [cycleRange_of_lt this, subNat]
     simp only [val_cast, add_def, val_one', Nat.add_mod_mod, addNat_mk, cast_mk]
@@ -442,7 +460,7 @@ theorem sign_cycleIcc_of_ge (hij : i ≤ j) : Perm.sign (cycleIcc j i) = 1 := by
 
 theorem isCycle_cycleIcc (hij : i < j) : (cycleIcc i j).IsCycle := by
   simpa [le_of_lt hij] using Equiv.Perm.IsCycle.extendDomain
-    (natAdd_castLEEmb _).toEquivRange (isCycle_cycleRange (castLT_sub_nezero hij))
+    (natAddCastLEEmb _).toEquivRange (isCycle_cycleRange (castLT_sub_nezero hij))
 
 theorem cycleType_cycleIcc_of_lt (hij : i < j) :
     Perm.cycleType (cycleIcc i j) = {(j - i + 1: ℕ)} := by

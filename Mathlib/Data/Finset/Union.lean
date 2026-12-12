@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Fold
 public import Mathlib.Data.Multiset.Bind
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unions of finite sets
 
@@ -46,7 +49,7 @@ def disjiUnion (s : Finset α) (t : α → Finset β) (hf : (s : Set α).Pairwis
 
 @[simp]
 lemma disjiUnion_val (s : Finset α) (t : α → Finset β) (h) :
-    (s.disjiUnion t h).1 = s.1.bind fun a ↦ (t a).1 := rfl
+    (s.disjiUnion t h).val = s.val.bind fun a ↦ (t a).val := rfl
 
 @[simp] lemma disjiUnion_empty (t : α → Finset β) : disjiUnion ∅ t (by simp) = ∅ := rfl
 
@@ -136,7 +139,7 @@ variable {f : α → β} {op : β → β → β} [hc : Std.Commutative op] [ha :
 
 theorem fold_disjiUnion {ι : Type*} {s : Finset ι} {t : ι → Finset α} {b : ι → β} {b₀ : β} (h) :
     (s.disjiUnion t h).fold op (s.fold op b₀ b) f = s.fold op b₀ fun i => (t i).fold op (b i) f :=
-  (congr_arg _ <| Multiset.map_bind _ _ _).trans (Multiset.fold_bind _ _ _ _ _)
+  (congr_arg _ <| Multiset.map_bind _ _ _).trans (Multiset.fold_bind ..)
 
 lemma pairwiseDisjoint_filter {f : α → Finset β} (h : Set.PairwiseDisjoint ↑s f)
     (p : β → Prop) [DecidablePred p] : Set.PairwiseDisjoint ↑s fun a ↦ (f a).filter p :=
@@ -188,14 +191,16 @@ end DisjiUnion
 section BUnion
 variable [DecidableEq β]
 
-/-- `Finset.biUnion s t` is the union of `t a` over `a ∈ s`.
+/--
+`Finset.biUnion s t` is the union of `t a` over `a ∈ s`.
 
-(This was formerly `bind` due to the monad structure on types with `DecidableEq`.) -/
+(This was formerly `bind` due to the monad structure on types with `DecidableEq`.)
+-/
 protected def biUnion (s : Finset α) (t : α → Finset β) : Finset β :=
-  (s.1.bind fun a ↦ (t a).1).toFinset
+  (s.val.bind fun a ↦ (t a).val).toFinset
 
 @[simp] lemma biUnion_val (s : Finset α) (t : α → Finset β) :
-    (s.biUnion t).1 = (s.1.bind fun a ↦ (t a).1).dedup := rfl
+    (s.biUnion t).val = (s.val.bind fun a ↦ (t a).val).dedup := rfl
 
 @[simp] lemma biUnion_empty : Finset.biUnion ∅ t = ∅ := rfl
 
@@ -261,7 +266,7 @@ lemma biUnion_filter_eq_of_maps_to [DecidableEq α] {s : Finset α} {t : Finset 
 lemma erase_biUnion (f : α → Finset β) (s : Finset α) (b : β) :
     (s.biUnion f).erase b = s.biUnion fun x ↦ (f x).erase b := by grind
 
-@[simp]
+@[simp, grind =]
 lemma biUnion_nonempty : (s.biUnion t).Nonempty ↔ ∃ x ∈ s, (t x).Nonempty := by
   simp only [Finset.Nonempty, mem_biUnion]
   rw [exists_comm]
@@ -270,6 +275,7 @@ lemma biUnion_nonempty : (s.biUnion t).Nonempty ↔ ∃ x ∈ s, (t x).Nonempty 
 lemma Nonempty.biUnion (hs : s.Nonempty) (ht : ∀ x ∈ s, (t x).Nonempty) :
     (s.biUnion t).Nonempty := biUnion_nonempty.2 <| hs.imp fun x hx ↦ ⟨hx, ht x hx⟩
 
+@[grind =]
 lemma disjoint_biUnion_left (s : Finset α) (f : α → Finset β) (t : Finset β) :
     Disjoint (s.biUnion f) t ↔ ∀ i ∈ s, Disjoint (f i) t := by
   classical
@@ -278,6 +284,7 @@ lemma disjoint_biUnion_left (s : Finset α) (f : α → Finset β) (t : Finset �
   · intro i s his ih
     simp only [disjoint_union_left, biUnion_insert, forall_mem_insert, ih]
 
+@[grind =]
 lemma disjoint_biUnion_right (s : Finset β) (t : Finset α) (f : α → Finset β) :
     Disjoint s (t.biUnion f) ↔ ∀ i ∈ t, Disjoint s (f i) := by
   simpa only [_root_.disjoint_comm] using disjoint_biUnion_left t f s

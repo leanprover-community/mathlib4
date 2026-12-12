@@ -6,9 +6,16 @@ Authors: Oliver Nash, Eric Wieser
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.Star
+
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological properties of matrices
@@ -37,8 +44,6 @@ This file is a place to collect topological results about matrices.
 -/
 
 public section
-
-assert_not_exists Matrix.GeneralLinearGroup Matrix.SpecialLinearGroup -- guard against import creep
 
 open Matrix
 
@@ -142,6 +147,15 @@ theorem Continuous.matrix_diagonal [Zero R] [DecidableEq n] {A : X → n → R} 
     Continuous fun x => diagonal (A x) :=
   continuous_matrix fun i _ => ((continuous_apply i).comp hA).if_const _ continuous_zero
 
+@[fun_prop]
+theorem Continuous.matrix_single [DecidableEq m] [DecidableEq n] [Zero R] {A : X → R}
+    (hA : Continuous A) (i : m) (j : n) :
+    Continuous (fun x ↦ Matrix.single i j (A x)) := by
+  refine continuous_matrix (fun i' j' ↦ ?_)
+  by_cases h : i = i' ∧ j = j'
+  · simpa [h] using hA
+  · simpa [h] using continuous_const
+
 @[continuity, fun_prop]
 protected theorem Continuous.dotProduct [Fintype n] [Mul R] [AddCommMonoid R] [ContinuousAdd R]
     [ContinuousMul R] {A : X → n → R} {B : X → n → R} (hA : Continuous A) (hB : Continuous B) :
@@ -199,9 +213,7 @@ theorem Continuous.matrix_diag {A : X → Matrix n n R} (hA : Continuous A) :
     Continuous fun x => Matrix.diag (A x) :=
   continuous_pi fun _ => hA.matrix_elem _ _
 
--- note this doesn't elaborate well from the above
-theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) :=
-  show Continuous fun x : Matrix n n R => Matrix.diag x from continuous_id.matrix_diag
+theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) := by fun_prop
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_trace [Fintype n] [AddCommMonoid R] [ContinuousAdd R]
@@ -322,10 +334,21 @@ end Continuity
 
 /-! ### Lemmas about infinite sums -/
 
-
 section tsum
 
 variable [AddCommMonoid R] [TopologicalSpace R] {L : SummationFilter X}
+
+theorem Matrix.hasSum_iff {f : X → Matrix m n R} {a : Matrix m n R} :
+    HasSum f a L ↔ ∀ i j, HasSum (fun x => f x i j) (a i j) L :=
+  Pi.hasSum.trans <| forall_congr' fun _ => Pi.hasSum
+
+theorem Matrix.summable_iff {f : X → Matrix m n R} :
+    Summable f L ↔ ∀ i j, Summable (fun x => f x i j) L :=
+  Pi.summable.trans <| forall_congr' fun _ => Pi.summable
+
+theorem Matrix.tsum_apply [T2Space R] [L.NeBot] {f : X → Matrix m n R} (hf : Summable f L)
+    (i : m) (j : n) : (∑'[L] x, f x) i j = ∑'[L] x, f x i j :=
+  (Matrix.hasSum_iff.mp hf.hasSum i j).tsum_eq.symm
 
 theorem HasSum.matrix_transpose {f : X → Matrix m n R} {a : Matrix m n R} (hf : HasSum f a L) :
     HasSum (fun x => (f x)ᵀ) aᵀ L :=
@@ -366,6 +389,20 @@ theorem Matrix.conjTranspose_tsum [StarAddMonoid R] [ContinuousStar R] [T2Space 
     continuous_id.matrix_conjTranspose continuous_id.matrix_conjTranspose
     conjTranspose_conjTranspose
 
+lemma Matrix.isClosed_setOfPred_isHermitian [StarAddMonoid R] [ContinuousStar R] [T2Space R] :
+    IsClosed {X : Matrix n n R | X.IsHermitian} :=
+  isClosed_setOfPred_isSelfAdjoint
+
+lemma Matrix.IsHermitian.of_hasSum [StarAddMonoid R] [ContinuousStar R] [T2Space R] [L.NeBot]
+    {f : X → Matrix n n R} {a : Matrix n n R} (h : HasSum f a L) (hf : ∀ i, (f i).IsHermitian) :
+    a.IsHermitian :=
+  h.isSelfAdjoint hf
+
+lemma Matrix.IsHermitian.tsum [StarAddMonoid R] [ContinuousStar R] [T2Space R]
+    {f : X → Matrix n n R} (hf : ∀ i, (f i).IsHermitian) :
+    (∑'[L] a, f a).IsHermitian :=
+  IsSelfAdjoint.tsum hf
+
 theorem HasSum.matrix_diagonal [DecidableEq n] {f : X → n → R} {a : n → R} (hf : HasSum f a L) :
     HasSum (fun x => diagonal (f x)) (diagonal a) L :=
   hf.map (diagonalAddMonoidHom n R) continuous_id.matrix_diagonal
@@ -392,6 +429,23 @@ theorem HasSum.matrix_diag {f : X → Matrix n n R} {a : Matrix n n R} (hf : Has
 theorem Summable.matrix_diag {f : X → Matrix n n R} (hf : Summable f L) :
     Summable (fun x => diag (f x)) L :=
   hf.hasSum.matrix_diag.summable
+
+section trace
+variable [Fintype n] [ContinuousAdd R]
+
+theorem HasSum.matrix_trace {f : X → Matrix n n R} {a : Matrix n n R} (hf : HasSum f a L) :
+    HasSum (fun x => trace (f x)) (trace a) L :=
+  hf.map (traceAddMonoidHom n R) continuous_id.matrix_trace
+
+theorem Summable.matrix_trace {f : X → Matrix n n R} (hf : Summable f L) :
+    Summable (fun x => trace (f x)) L :=
+  hf.hasSum.matrix_trace.summable
+
+theorem Matrix.trace_tsum [T2Space R] [L.NeBot] {f : X → Matrix n n R} (hf : Summable f L) :
+    trace (∑'[L] x, f x) = ∑'[L] x, trace (f x) :=
+  hf.hasSum.matrix_trace.tsum_eq.symm
+
+end trace
 
 section BlockMatrices
 
@@ -456,3 +510,26 @@ theorem Summable.matrix_blockDiag' {f : X → Matrix (Σ i, m' i) (Σ i, n' i) R
 end BlockMatrices
 
 end tsum
+
+section tsum_possemidef
+variable [Ring R] [TopologicalSpace R] [StarRing R] [IsTopologicalRing R] [ContinuousStar R]
+variable [PartialOrder R] [OrderClosedTopology R]
+
+lemma isClosed_setOfPred_posSemidef : IsClosed {A : Matrix n n R | PosSemidef A} := by
+  simp only [PosSemidef, Set.ofPred_and, Set.ofPred_forall]
+  refine isClosed_setOfPred_isHermitian.inter
+    (isClosed_iInter fun x => isClosed_le continuous_const ?_)
+  fun_prop [Finsupp.sum]
+
+lemma PosSemidef.of_hasSum [IsOrderedAddMonoid R]
+    {f : α → Matrix n n R} {a : Matrix n n R} {L : SummationFilter α} [L.NeBot] (h : HasSum f a L)
+    (hf : ∀ i, (f i).PosSemidef) :
+    a.PosSemidef :=
+  h.mem (s := PosSemidef.addSubmonoid n R) isClosed_setOfPred_posSemidef hf
+
+lemma PosSemidef.tsum [IsOrderedAddMonoid R]
+    {f : α → Matrix n n R} {L : SummationFilter α} (hf : ∀ i, (f i).PosSemidef) :
+    (∑'[L] a, f a).PosSemidef :=
+  tsum_mem (s := PosSemidef.addSubmonoid n R) isClosed_setOfPred_posSemidef hf L
+
+end tsum_possemidef

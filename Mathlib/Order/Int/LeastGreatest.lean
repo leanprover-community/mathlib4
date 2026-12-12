@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Least upper bound and greatest lower bound properties for integers
 
 In this file we prove that a bounded above nonempty set of integers has the greatest element, and a
@@ -28,9 +31,7 @@ counterpart of this statement for the least element.
 * `Int.exists_least_of_bdd`: if `P : ℤ → Prop` is a predicate such that the set `{m : P m}` is
   bounded below and nonempty, then this set has the least element. This lemma uses classical logic
   to avoid assumption `[DecidablePred P]`. See `Int.leastOfBdd` for a constructive counterpart.
-
 * `Int.coe_leastOfBdd_eq`: `(Int.leastOfBdd b Hb Hinh : ℤ)` does not depend on `b`.
-
 * `Int.exists_greatest_of_bdd`, `Int.coe_greatest_of_bdd_eq`: versions of the above lemmas with all
   inequalities reversed.
 
@@ -41,8 +42,11 @@ integer numbers, least element, greatest element
 
 @[expose] public section
 
-
 namespace Int
+
+-- shortcut instances
+instance : NoMinOrder ℤ := ⟨fun x ↦ ⟨x.pred, Int.pred_self_lt _⟩⟩
+instance : NoMaxOrder ℤ := ⟨fun x ↦ ⟨x.succ, Int.lt_succ_self _⟩⟩
 
 /-- A computable version of `exists_least_of_bdd`: given a decidable predicate on the
 integers, with an explicit lower bound and a proof that it is somewhere true, return
@@ -60,7 +64,7 @@ def leastOfBdd {P : ℤ → Prop} [DecidablePred P] (b : ℤ) (Hb : ∀ z : ℤ,
 `z < b` for some fixed `b : ℤ`. -/
 lemma isLeast_coe_leastOfBdd {P : ℤ → Prop} [DecidablePred P] (b : ℤ) (Hb : ∀ z : ℤ, P z → b ≤ z)
     (Hinh : ∃ z : ℤ, P z) : IsLeast {z | P z} (leastOfBdd b Hb Hinh : ℤ) :=
-  (leastOfBdd b Hb Hinh).2
+  (leastOfBdd b Hb Hinh).property
 
 /--
 If `P : ℤ → Prop` is a predicate such that the set `{m : P m}` is bounded below and nonempty,
@@ -96,7 +100,7 @@ def greatestOfBdd {P : ℤ → Prop} [DecidablePred P] (b : ℤ) (Hb : ∀ z : �
 lemma isGreatest_coe_greatestOfBdd {P : ℤ → Prop} [DecidablePred P] (b : ℤ)
     (Hb : ∀ z : ℤ, P z → z ≤ b) (Hinh : ∃ z : ℤ, P z) :
     IsGreatest {z | P z} (greatestOfBdd b Hb Hinh : ℤ) :=
-  (greatestOfBdd b Hb Hinh).2
+  (greatestOfBdd b Hb Hinh).property
 
 /--
 If `P : ℤ → Prop` is a predicate such that the set `{m : P m}` is bounded above and nonempty,

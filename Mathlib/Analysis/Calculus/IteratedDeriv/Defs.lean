@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # One-dimensional iterated derivatives
 
@@ -30,7 +33,7 @@ Let `𝕜` be a nontrivially normed field, and `F` a normed vector space over `�
   obtained by starting from `f` and differentiating it `n` times within `s`. This only holds when
   `s` has the unique derivative property.
 
-## Implementation details
+## Implementation notes
 
 The results are deduced from the corresponding results for the more general (multilinear) iterated
 Fréchet derivative. For this, we write `iteratedDeriv n f` as the composition of
@@ -72,7 +75,6 @@ theorem iteratedDerivWithin_eq_iteratedDeriv (hs : UniqueDiffOn 𝕜 s) (h : Con
   rw [iteratedDerivWithin, iteratedDeriv, iteratedFDerivWithin_eq_iteratedFDeriv hs h hx]
 
 /-! ### Properties of the iterated derivative within a set -/
-
 
 theorem iteratedDerivWithin_eq_iteratedFDerivWithin : iteratedDerivWithin n f s x =
     (iteratedFDerivWithin 𝕜 n f s x : (Fin n → 𝕜) → F) fun _ : Fin n => 1 :=
@@ -222,7 +224,6 @@ theorem contDiffOn_nat_succ_iff_contDiffOn_one_iteratedDerivWithin {n : ℕ}
   grind
 
 /-! ### Properties of the iterated derivative on the whole space -/
-
 
 theorem iteratedDeriv_eq_iteratedFDeriv :
     iteratedDeriv n f x = (iteratedFDeriv 𝕜 n f x : (Fin n → 𝕜) → F) fun _ : Fin n => 1 :=

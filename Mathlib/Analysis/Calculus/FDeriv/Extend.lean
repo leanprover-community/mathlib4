@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extending differentiability to the boundary
 
@@ -21,7 +24,6 @@ one-dimensional derivative `deriv ℝ f`.
 -/
 
 public section
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℝ F]

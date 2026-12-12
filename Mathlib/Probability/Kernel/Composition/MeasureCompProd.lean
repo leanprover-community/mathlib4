@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.Probability.Kernel.Composition.CompProd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composition-Product of a measure and a kernel
 
@@ -194,14 +197,30 @@ lemma setLIntegral_compProd [SFinite μ] [IsSFiniteKernel κ]
 
 end Integral
 
-lemma dirac_compProd_apply [MeasurableSingletonClass α] {a : α} [IsSFiniteKernel κ]
-    {s : Set (α × β)} (hs : MeasurableSet s) :
+/-- The composition-product as a `bind`. -/
+lemma compProd_eq_bind_prodMk (μ : Measure α) [SFinite μ] (κ : Kernel α β) [IsSFiniteKernel κ] :
+    μ ⊗ₘ κ = μ.bind fun a ↦ (κ a).map (Prod.mk a) := by
+  ext s hs
+  rw [compProd_apply hs, Measure.bind_apply hs Kernel.measurable_map_prodMk_left.aemeasurable]
+  simp [Measure.map_apply measurable_prodMk_left hs]
+
+lemma dirac_compProd (a : α) [IsSFiniteKernel κ] :
+    Measure.dirac a ⊗ₘ κ = (κ a).map (Prod.mk a) := by
+  rw [compProd_eq_bind_prodMk, Measure.dirac_bind Kernel.measurable_map_prodMk_left]
+
+lemma dirac_compProd_apply₀ {a : α} [IsSFiniteKernel κ] {s : Set (α × β)}
+    (hs : NullMeasurableSet s (Measure.dirac a ⊗ₘ κ)) :
     (Measure.dirac a ⊗ₘ κ) s = κ a (Prod.mk a ⁻¹' s) := by
-  rw [compProd_apply hs, lintegral_dirac]
+  rw [dirac_compProd] at hs ⊢
+  exact map_apply₀ measurable_prodMk_left.aemeasurable hs
+
+lemma dirac_compProd_apply [MeasurableSingletonClass α] {a : α} [IsSFiniteKernel κ]
+    (s : Set (α × β)) : (Measure.dirac a ⊗ₘ κ) s = κ a (Prod.mk a ⁻¹' s) := by
+  rw [dirac_compProd, (measurableEmbedding_prodMk_left a).map_apply]
 
 lemma dirac_unit_compProd (κ : Kernel Unit β) [IsSFiniteKernel κ] :
-    Measure.dirac () ⊗ₘ κ = (κ ()).map (Prod.mk ()) := by
-  ext s hs; rw [dirac_compProd_apply hs, Measure.map_apply measurable_prodMk_left hs]
+    Measure.dirac () ⊗ₘ κ = (κ ()).map (Prod.mk ()) :=
+  dirac_compProd ()
 
 lemma dirac_unit_compProd_const (μ : Measure β) [SFinite μ] :
     Measure.dirac () ⊗ₘ Kernel.const Unit μ = μ.map (Prod.mk ()) := by

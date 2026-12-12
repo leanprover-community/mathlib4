@@ -13,6 +13,9 @@ public import Mathlib.NumberTheory.Padics.PadicNorm
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski’s Theorem
 
@@ -21,7 +24,7 @@ Ostrowski's Theorem for the field `ℚ`: every absolute value on `ℚ` is equiva
 
 ## Main results
 
-- `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
+* `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
   to the standard Archimedean (Euclidean) absolute value `Rat.AbsoluteValue.real` or to a `p`-adic
   absolute value `Rat.AbsoluteValue.padic p` for a unique prime number `p`.
 
@@ -31,9 +34,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, *Ostrowski's Theorem for Q*][conradQ]
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
-* [J. W. S. Cassels, *Local fields*][cassels1986local]
+* {cite "conradQ"}[K. Conrad, _Ostrowski's Theorem for Q_]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
+* {cite "cassels1986local"}[J. W. S. Cassels, _Local fields_]
 
 ## Tags
 
@@ -111,7 +114,7 @@ Every bounded absolute value on `ℚ` is equivalent to a `p`-adic absolute value
 -/
 
 /-- The real-valued `AbsoluteValue` corresponding to the p-adic norm on `ℚ`. -/
-def padic (p : ℕ) [Fact p.Prime] : AbsoluteValue ℚ ℝ where
+noncomputable def padic (p : ℕ) [Fact p.Prime] : AbsoluteValue ℚ ℝ where
   toFun x := (padicNorm p x : ℝ)
   map_mul' := by simp only [padicNorm.mul, Rat.cast_mul, forall_const]
   nonneg' x := cast_nonneg.mpr <| padicNorm.nonneg x
@@ -124,7 +127,7 @@ def padic (p : ℕ) [Fact p.Prime] : AbsoluteValue ℚ ℝ where
 
 lemma padic_le_one (p : ℕ) [Fact p.Prime] (n : ℤ) : padic p n ≤ 1 := by
   simp only [padic_eq_padicNorm]
-  exact_mod_cast padicNorm.of_int n
+  exact mod_cast padicNorm.of_int n
 
 -- ## Step 1: define `p = minimal n s. t. 0 < f n < 1`
 
@@ -284,7 +287,7 @@ lemma apply_le_sum_digits (n : ℕ) {m : ℕ} (hm : 1 < m) :
   replace hia := List.mem_zipIdx hia
   simp only [Function.comp_apply, Nat.cast_mul, Nat.cast_pow, AbsoluteValue.map_mul,
     AbsoluteValue.map_pow]
-  refine mul_le_mul_of_nonneg_right ?_ <| pow_nonneg (f.nonneg _) i
+  gcongr
   simp only [zero_le, zero_add, true_and] at hia
   exact (hcoef (List.mem_iff_get.mpr ⟨⟨i, hia.1⟩, hia.2.symm⟩)).le
 
@@ -423,7 +426,7 @@ theorem equiv_real_of_unbounded : f.IsEquiv real := by
       rw [rpow_logb (by positivity) (by norm_cast; omega) (zero_lt_one.trans hfm1)]
     have hfn : f n = n ^ logb n (f n) := by
       rw [rpow_logb (by positivity) (by norm_cast; omega)
-        (map_pos_of_ne_zero f (by exact_mod_cast ne_zero_of_lt h))]
+        (map_pos_of_ne_zero f (mod_cast ne_zero_of_lt h))]
     rw [hfn, ← eq_of_eq_pow oneltm h notbdd hfm hfn]
 
 end Archimedean

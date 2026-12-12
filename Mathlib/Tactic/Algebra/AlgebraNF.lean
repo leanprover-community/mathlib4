@@ -22,7 +22,7 @@ open Lean Meta Qq Mathlib.Tactic.Ring
 namespace Mathlib.Tactic.Algebra
 
 /-- Clean up the normal form into a more human-friendly format. This does everything
-  `RingNF.cleanup` does and also pulls the scalar multiplication from the end of of each term to
+  `RingNF.cleanup` does and also pulls the scalar multiplication from the end of each term to
   the start. i.e. x * y * (r • 1) → r • (x * y)
   Used by `cleanup`. -/
 def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
@@ -38,7 +38,8 @@ def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := d
   pure <| ←
     r.mkEqTrans (← Simp.main r.expr ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
 
-/-- Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
+/--
+Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
 
 e.g. `(4 : ℚ) • x` becomes `4 * x` but `↑n • x` stays `↑n • x`.
 -/

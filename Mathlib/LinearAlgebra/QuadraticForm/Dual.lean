@@ -19,7 +19,6 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
   `f x`.
 * `QuadraticForm.toDualProd : (Q.prod <| -Q) →qᵢ QuadraticForm.dualProd R M` a form-preserving map
   from `(Q.prod <| -Q)` to `QuadraticForm.dualProd R M`.
-
 -/
 
 @[expose] public section
@@ -127,7 +126,7 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The isometry sending `(Q.prod <| -Q)` to `(QuadraticForm.dualProd R M)`.
 
 This is `σ` from Proposition 4.8, page 84 of
-[*Hermitian K-Theory and Geometric Applications*][hyman1973]; though we swap the order of the pairs.
+[_Hermitian K-Theory and Geometric Applications_][hyman1973]; though we swap the order of the pairs.
 -/
 @[simps!]
 def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :

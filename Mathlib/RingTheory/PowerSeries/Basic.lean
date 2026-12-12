@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formal power series (in one variable)
 
@@ -27,6 +30,7 @@ The file sets up the (semi)ring structure on univariate power series.
 We provide the natural inclusion from polynomials to formal power series.
 
 Additional results can be found in:
+
 * `Mathlib/RingTheory/PowerSeries/Trunc.lean`, truncation of power series;
 * `Mathlib/RingTheory/PowerSeries/Inverse.lean`, about inverses of power series,
   and the fact that power series over a local ring form a local ring;
@@ -43,7 +47,6 @@ However, it means that formal power series are indexed by `Unit →₀ ℕ`,
 which is of course canonically isomorphic to `ℕ`.
 We then build some glue to treat formal power series as if they were indexed by `ℕ`.
 Occasionally this leads to proofs that are uglier than expected.
-
 -/
 
 @[expose] public section
@@ -194,8 +197,6 @@ theorem coeff_zero_C (a : R) : coeff 0 (C a) = a := by
 
 theorem coeff_C_of_ne_zero {a : R} {n : ℕ} (h : n ≠ 0) : coeff n (C a) = 0 := by
   rw [coeff_C, ite_eq_right h]
-
-@[deprecated (since := "2026-05-20")] alias coeff_ne_zero_C := coeff_C_of_ne_zero
 
 @[simp]
 theorem coeff_succ_C {a : R} {n : ℕ} : coeff (n + 1) (C a) = 0 :=
@@ -769,24 +770,24 @@ variable {R : Type*} [Semiring R] (φ ψ : R[X])
 /-- The natural inclusion from polynomials into formal power series. -/
 @[coe]
 def toPowerSeries : R[X] → PowerSeries R := fun φ =>
-  PowerSeries.mk fun n => coeff φ n
+  PowerSeries.mk fun n => φ.coeff n
 
 /-- The natural inclusion from polynomials into formal power series. -/
 instance coeToPowerSeries : Coe R[X] (PowerSeries R) :=
   ⟨toPowerSeries⟩
 
-theorem coe_def : (φ : PowerSeries R) = PowerSeries.mk (coeff φ) :=
+theorem coe_def : (φ : PowerSeries R) = PowerSeries.mk ⇑φ.coeff :=
   rfl
 
 @[simp]
-theorem coeff_coe (n) : PowerSeries.coeff n φ = coeff φ n :=
-  congr(coeff φ $Finsupp.single_eq_same)
+theorem coeff_coe (n) : PowerSeries.coeff n φ = φ.coeff n :=
+  congr(φ.coeff $Finsupp.single_eq_same)
 
 @[simp, norm_cast]
 theorem coe_monomial (n : ℕ) (a : R) :
     (monomial n a : PowerSeries R) = PowerSeries.monomial n a := by
   ext
-  simp [coeff_coe, PowerSeries.coeff_monomial, Polynomial.coeff_monomial, eq_comm]
+  simp [coeff_coe, PowerSeries.coeff_monomial, Finsupp.single_apply, eq_comm]
 
 @[simp, norm_cast]
 theorem coe_zero : ((0 : R[X]) : PowerSeries R) = 0 :=

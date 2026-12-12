@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.IsTensorProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic algebras are stable under base change
 
@@ -24,7 +27,6 @@ is a pushout.
 ## Main results
 
 * `QuadraticAlgebra.isPushout`: the base change square is a pushout.
-
 * `QuadraticAlgebra.baseChangeEquiv`: the resulting isomorphism
   `S ⊗[R] QuadraticAlgebra R a b ≃ₐ[S] QuadraticAlgebra S (algebraMap R S a) (algebraMap R S b)`
 

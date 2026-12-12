@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetry of the second derivative
 
@@ -40,7 +43,7 @@ is `ℝ` or `ℂ`, and analytic otherwise. Formally, we assume that the function
 with `minSmoothness 𝕜 2 ≤ n`, where `minSmoothness 𝕜 i` is `i` if `𝕜` is `ℝ` or `ℂ`,
 and `ω` otherwise.
 
-## Implementation note
+## Implementation notes
 
 For the proof, we obtain an asymptotic expansion to order two of `f (x + v + w) - f (x + v)`, by
 using the mean value inequality applied to a suitable function along the
@@ -63,7 +66,6 @@ rectangle are contained in `s` by convexity. The general case follows by lineari
 -/
 
 @[expose] public section
-
 
 open Asymptotics Set Filter
 
@@ -469,7 +471,7 @@ theorem second_derivative_symmetric_of_eventually [IsRCLikeNormedField 𝕜]
   let _ : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E
   let _ : NormedSpace ℝ F := NormedSpace.restrictScalars ℝ 𝕜 F
   let f'R : E → E →L[ℝ] F := fun x ↦ (f' x).restrictScalars ℝ
-  let f''R : E →L[ℝ] E →L[ℝ] F := f''.bilinearRestrictScalars ℝ
+  let f''R : E →L[ℝ] E →L[ℝ] F := f''.bilinearRestrictScalars ℝ ℝ
   have hfR : ∀ᶠ y in 𝓝 x, HasFDerivAt f (f'R y) y := by
     filter_upwards [hf] with y hy using HasFDerivAt.restrictScalars ℝ hy
   have : HasFDerivAt f'R f''R x := by
@@ -490,7 +492,8 @@ variable (𝕜) in
 /-- `minSmoothness 𝕜 n` is the minimal smoothness exponent larger than or equal to `n` for which
 one can do serious calculus in `𝕜`. If `𝕜` is `ℝ` or `ℂ`, this is just `n`. Otherwise,
 this is `ω` as only analytic functions are well behaved on `ℚₚ`, say. -/
-noncomputable irreducible_def minSmoothness (n : ℕ∞ω) :=
+@[no_expose]
+noncomputable def minSmoothness (n : ℕ∞ω) :=
   if IsRCLikeNormedField 𝕜 then n else ω
 
 @[simp] lemma minSmoothness_of_isRCLikeNormedField [h : IsRCLikeNormedField 𝕜] {n : ℕ∞ω} :

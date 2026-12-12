@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The `WithLp` type synonym
 
 `WithLp p V` is a copy of `V` with exactly the same vector space structure, but with the Lp norm
@@ -40,7 +43,6 @@ choices of `V`?
 
 @[expose] public section
 
-
 open scoped ENNReal
 
 /-- A type synonym for the given `V`, associated with the L`p` norm. Note that by default this just
@@ -67,7 +69,7 @@ variable (p : ℝ≥0∞) (K K' : Type*) {K'' : Type*} (V : Type*) {V' V'' : Typ
 namespace WithLp
 
 /-- `WithLp.ofLp` and `WithLp.toLp` as an equivalence. -/
-@[simps]
+@[simps apply]
 protected def equiv : WithLp p V ≃ V where
   toFun := ofLp
   invFun := toLp p

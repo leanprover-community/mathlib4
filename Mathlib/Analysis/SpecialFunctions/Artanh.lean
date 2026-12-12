@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inverse of the tanh function
 
@@ -14,19 +17,19 @@ In this file we define an inverse of tanh as a function from ℝ to (-1, 1).
 
 ## Main definitions
 
-- `Real.artanh`: An inverse function of `Real.tanh` as a function from ℝ to (-1, 1).
+* `Real.artanh`: An inverse function of `Real.tanh` as a function from ℝ to (-1, 1).
 
-- `Real.tanhPartialEquiv`: `Real.tanh` and `Real.artanh` bundled as a `PartialEquiv`
+* `Real.tanhPartialEquiv`: `Real.tanh` and `Real.artanh` bundled as a `PartialEquiv`
   from ℝ to (-1, 1).
 
 ## Main Results
 
-- `Real.tanh_artanh`, `Real.artanh_tanh`: tanh and artanh are inverse in the appropriate domains.
+* `Real.tanh_artanh`, `Real.artanh_tanh`: tanh and artanh are inverse in the appropriate domains.
 
-- `Real.tanh_bijOn`, `Real.tanh_injective`, `Real.tanh_surjOn`: `Real.tanh` is
+* `Real.tanh_bijOn`, `Real.tanh_injective`, `Real.tanh_surjOn`: `Real.tanh` is
   bijective, injective and surjective as a function from ℝ to (-1, 1)
 
-- `Real.artanh_bijOn`, `Real.artanh_injOn`, `Real.artanh_surjOn`: `Real.artanh` is bijective,
+* `Real.artanh_bijOn`, `Real.artanh_injOn`, `Real.artanh_surjOn`: `Real.artanh` is bijective,
   injective and surjective as a function from (-1, 1) to ℝ
 
 ## Tags
@@ -35,7 +38,6 @@ artanh, arctanh, argtanh, atanh
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -55,6 +57,20 @@ def artanh (x : ℝ) :=
 theorem artanh_eq_half_log {x : ℝ} (hx : x ∈ Icc (-1) 1) :
     artanh x = 1 / 2 * log ((1 + x) / (1 - x)) := by
   rw [artanh, log_sqrt <| div_nonneg (by grind) (by grind), one_div_mul_eq_div]
+
+theorem log_eq_two_mul_artanh {x : ℝ} (hx : 0 ≤ x) :
+    log x = 2 * artanh ((x - 1) / (x + 1)) := by
+  have : (x - 1) / (x + 1) ∈ Icc (-1) 1 := by simp [field]; grind
+  rw [artanh_eq_half_log this]
+  field_simp
+  grind
+
+theorem log_two_eq_six_mul_artanh_add :
+    log 2 = 6 * artanh (1 / 17) + 4 * artanh (1 / 19) + 4 * artanh (1 / 31) := by
+  rw [show (2 : ℝ) = (9 / 8) ^ 3 * (10 / 9) ^ 2 * (16 / 15) ^ 2 by norm_num]
+  simp [log_mul]
+  norm_num [artanh_eq_half_log]
+  field
 
 theorem exp_artanh {x : ℝ} (hx : x ∈ Ioo (-1) 1) : exp (artanh x) = √((1 + x) / (1 - x)) :=
   exp_log <| sqrt_pos_of_pos <| div_pos (by grind) (by grind)

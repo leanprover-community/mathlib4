@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.List.Defs
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Basic.FunLike.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators on a list in ordered groups with zeros
 
@@ -28,7 +31,6 @@ lemma prod_nonneg {s : List R} (h : ∀ a ∈ s, 0 ≤ a) : 0 ≤ s.prod := by
     simp only [prod_cons]
     simp only [mem_cons, forall_eq_or_imp] at h
     exact mul_nonneg h.1 (hind h.2)
-
 
 lemma one_le_prod {s : List R} (h : ∀ a ∈ s, 1 ≤ a) : 1 ≤ s.prod := by
   induction s with

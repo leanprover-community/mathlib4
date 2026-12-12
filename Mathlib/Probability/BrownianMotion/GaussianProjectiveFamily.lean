@@ -11,6 +11,9 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite dimensional distributions of Brownian motion
 
@@ -44,7 +47,6 @@ Brownian motion, covariance matrix, projective family
 
 @[expose] public section
 
-
 open MeasureTheory NormedSpace Set WithLp
 open scoped ENNReal NNReal
 
@@ -58,26 +60,28 @@ def covMatrix (I : Finset ℝ≥0) : Matrix I I ℝ := .of fun s t ↦ min s t
 
 @[simp]
 lemma covMatrix_apply (s t : I) :
-    covMatrix I s t = min s.1 t.1 := rfl
+    covMatrix I s t = min s.val t.val := rfl
 
 lemma covMatrix_submatrix (hJI : J ⊆ I) :
-    (covMatrix I).submatrix (fun i : J ↦ ⟨i.1, hJI i.2⟩) (fun i : J ↦ ⟨i.1, hJI i.2⟩) =
-    covMatrix J := rfl
+    (covMatrix I).submatrix (fun i : J ↦ ⟨i.val, hJI i.property⟩)
+      (fun i : J ↦ ⟨i.val, hJI i.property⟩) = covMatrix J := rfl
 
 lemma posSemidef_covMatrix (I : Finset ℝ≥0) :
     (covMatrix I).PosSemidef := by
-  have : covMatrix I = .of fun s t ↦ volume.real ((Icc 0 s.1.1) ∩ (Icc 0 t.1.1)) := by
+  have : covMatrix I = .of fun s t ↦ volume.real ((Icc 0 s.val.val) ∩ (Icc 0 t.val.val)) := by
     ext; simp [Icc_inter_Icc]
   rw [this]
   exact posSemidef_matrix_measure_inter (fun _ ↦ measurableSet_Icc)
     (fun _ ↦ isCompact_Icc.measure_ne_top)
 
-/-- Each `projectiveFamily I` is the centered Gaussian measure with covariance matrix given
+/--
+Each `projectiveFamily I` is the centered Gaussian measure with covariance matrix given
 by `covMatrix I s t := min s t`.
 
 Note that we build a measure over `I → ℝ` rather than `EuclideanSpace I ℝ`. This is because
 we want to extend this family to a measure over `ℝ≥0 → ℝ` through the Kolmogorov's extension
-theorem, which is phrased in this language. -/
+theorem, which is phrased in this language.
+-/
 noncomputable def projectiveFamily (I : Finset ℝ≥0) : Measure (I → ℝ) :=
   multivariateGaussian 0 (covMatrix I) |>.map (MeasurableEquiv.toLp 2 (I → ℝ)).symm
 
@@ -143,7 +147,7 @@ lemma integral_eval_projectiveFamily (I : Finset ℝ≥0) (s : I) :
   exact IsGaussian.integrable_id
 
 lemma covariance_eval_projectiveFamily (I : Finset ℝ≥0) (s t : I) :
-    cov[fun x ↦ x s, fun x ↦ x t; projectiveFamily I] = min s.1 t.1 := by
+    cov[fun x ↦ x s, fun x ↦ x t; projectiveFamily I] = min s.val t.val := by
   rw [covariance_fun_projectiveFamily,
     covariance_eval_multivariateGaussian (posSemidef_covMatrix I),
     covMatrix_apply]
@@ -167,7 +171,7 @@ lemma measurePreserving_eval_projectiveFamily (s : I) :
 is the centered Gaussian with variance `t - s`. -/
 lemma measurePreserving_eval_sub_eval_projectiveFamily (I : Finset ℝ≥0) (s t : I) :
     MeasurePreserving (fun x ↦ x s - x t) (projectiveFamily I)
-      (gaussianReal 0 (nndist s.1 t.1)) where
+      (gaussianReal 0 (nnDist s.val t.val)) where
   measurable := by fun_prop
   map_eq := by
     rw [HasGaussianLaw.map_eq_gaussianReal, variance_fun_sub,
@@ -180,8 +184,8 @@ lemma measurePreserving_eval_sub_eval_projectiveFamily (I : Finset ℝ≥0) (s t
       · wlog hst : (s : ℝ≥0) ≤ t generalizing s t
         · convert this t s (le_of_not_ge hst) using 1
           · rw [add_comm, min_comm]
-          · rw [nndist_comm]
-        grw [min_eq_left hst, NNReal.nndist_eq, max_eq_right (by grw [hst]), two_mul,
+          · rw [nnDist_comm]
+        grw [min_eq_left hst, NNReal.nnDist_eq, max_eq_right (by grw [hst]), two_mul,
           add_tsub_add_eq_tsub_left]
       nth_grw 1 [two_mul, min_le_left, min_le_right]
     · exact (IsGaussian.hasGaussianLaw_id.eval s).integrable

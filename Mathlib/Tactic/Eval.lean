@@ -5,8 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
+public meta import Qq.Macro
 public import Mathlib.Init
-public import Qq.Macro
 
 /-!
 # The `eval%` term elaborator
@@ -16,7 +16,6 @@ in the interpreter, and interpolates it into the expression.
 -/
 
 public meta section
-
 
 open Qq Lean Elab Term
 

@@ -240,6 +240,7 @@ result and continue with the tail of first list. Otherwise, wrap the first eleme
 list with `some` and continue with the tails of both lists. Return when either list is empty.
 
 Example:
+
 ```
 listBoolMerge [false, true, false, true] [0, 1, 2, 3, 4] = [none, (some 0), none, (some 1)]
 ```
@@ -382,6 +383,7 @@ syntax (name := mkIff) "mk_iff" (ppSpace ident)? : attr
 /--
 `mk_iff_of_inductive_prop i r` makes an `iff` rule for the inductively-defined proposition `i`.
 The new rule `r` has the shape `∀ ps is, i as ↔ ⋁_j, ∃ cs, is = cs`, where
+
 * `ps` are the type parameters,
 * `is` are the indices,
 * `j` ranges over all possible constructors,

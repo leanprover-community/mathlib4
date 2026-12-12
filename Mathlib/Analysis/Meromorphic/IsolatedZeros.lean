@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Principles of Isolated Zeros and Identity Principles for Meromorphic Functions
 
@@ -74,7 +77,7 @@ theorem _root_.MeromorphicOn.codiscreteWithin_setOfPred_ne_zero (h₁f : Meromor
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) :
     ∀ᶠ x in codiscreteWithin U, f x ≠ 0 := by
   filter_upwards [h₁f.analyticAt_mem_codiscreteWithin,
-    h₁f.codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top h₂f] with x h₁x h₂x
+    h₁f.codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top] with x h₁x h₂x
   have := h₂f x h₂x.1
   simp_all [← h₁x.analyticOrderAt_eq_zero, h₁x.meromorphicOrderAt_eq]
 

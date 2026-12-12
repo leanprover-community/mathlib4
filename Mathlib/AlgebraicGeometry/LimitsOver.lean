@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)limits in over categories
 
@@ -101,7 +104,6 @@ instance : PreservesColimit F (MorphismProperty.Over.forget P ⊤ S) :=
   -- this is only `inferInstance` with the local instances above
   inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
 instance (j : J) : IsOpenImmersion (colimit.ι F j).left := by
   rw [← MorphismProperty.Over.forget_comp_forget_map]
   let e : (colimit F).left ≅ colimit (F ⋙ _) :=

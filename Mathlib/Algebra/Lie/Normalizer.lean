@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The normalizer of Lie submodules and subalgebras.
 
@@ -35,7 +38,6 @@ lie algebra, normalizer
 
 @[expose] public section
 
-
 variable {R L M M' : Type*}
 variable [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
@@ -45,9 +47,11 @@ namespace LieSubmodule
 
 variable (N : LieSubmodule R L M) {N₁ N₂ : LieSubmodule R L M}
 
-/-- The normalizer of a Lie submodule.
+/--
+The normalizer of a Lie submodule.
 
-See also `LieSubmodule.idealizer`. -/
+See also `LieSubmodule.idealizer`.
+-/
 def normalizer : LieSubmodule R L M where
   carrier := {m | ∀ x : L, ⁅x, m⁆ ∈ N}
   add_mem' hm₁ hm₂ x := by rw [lie_add]; exact N.add_mem' (hm₁ x) (hm₂ x)
@@ -93,9 +97,11 @@ theorem normalizer_bot_eq_maxTrivSubmodule :
     (⊥ : LieSubmodule R L M).normalizer = LieModule.maxTrivSubmodule R L M :=
   rfl
 
-/-- The idealizer of a Lie submodule.
+/--
+The idealizer of a Lie submodule.
 
-See also `LieSubmodule.normalizer`. -/
+See also `LieSubmodule.normalizer`.
+-/
 def idealizer : LieIdeal R L where
   carrier := {x : L | ∀ m : M, ⁅x, m⁆ ∈ N}
   add_mem' := fun {x} {y} hx hy m ↦ by rw [add_lie]; exact N.add_mem (hx m) (hy m)

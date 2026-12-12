@@ -5,21 +5,21 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Module.LocalizedModule.Submodule
-public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.OreLocalization.OreSet
 
 import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 /-!
 # Rank of localization
 
 ## Main statements
 
-- `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-- `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
+* `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
+* `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
 -/
 
 public section
@@ -67,7 +67,7 @@ lemma IsLocalization.rank_eq : Module.rank S N = Module.rank R N := by
   cases subsingleton_or_nontrivial R
   · have := (algebraMap R S).codomain_trivial; simp only [rank_subsingleton]
   have inj := IsLocalization.injective S hp
-  apply le_antisymm <;> (rw [Module.rank]; apply ciSup_le'; intro ⟨s, hs⟩)
+  apply le_antisymm <;> (rw [Module.rank_def]; apply ciSup_le'; intro ⟨s, hs⟩)
   · have := (faithfulSMul_iff_algebraMap_injective R S).mpr inj
     exact (hs.restrict_scalars' R).cardinal_le_rank
   · have := inj.nontrivial
@@ -98,19 +98,23 @@ section
 
 variable (R N) [IsFractionRing R S]
 
-/-- Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the rank `rank S N`
+/--
+Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the rank `rank S N`
 of the right part of the tower equals the rank `rank R N` of the whole tower.
 
-See `IsFractionRing.finrank_right_eq` for the finrank version. -/
+See `IsFractionRing.finrank_right_eq` for the finrank version.
+-/
 theorem IsFractionRing.rank_right_eq : Module.rank S N = Module.rank R N :=
   IsLocalization.rank_eq S R⁰ le_rfl
 
-/-- Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the finrank `finrank S N`
+/--
+Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the finrank `finrank S N`
 of the right part of the tower equals the finrank `finrank R N` of the whole tower.
 
 See `IsFractionRing.rank_right_eq` for the rank version.
 See `IsFractionRing.finrank_left_eq` for the left version.
-See `IsFractionRing.finrank_eq` for the simultaneous version. -/
+See `IsFractionRing.finrank_eq` for the simultaneous version.
+-/
 theorem IsFractionRing.finrank_right_eq : finrank S N = finrank R N :=
   IsLocalization.finrank_eq S R⁰ le_rfl
 
@@ -118,11 +122,13 @@ end
 
 variable (R) in
 open IsLocalization in
-/-- Given `IsScalarTower R S A`, if `A` is the fraction ring of `S`, then the finrank `finrank R S`
+/--
+Given `IsScalarTower R S A`, if `A` is the fraction ring of `S`, then the finrank `finrank R S`
 of the left part of the tower equals the finrank `finrank R A` of the whole tower.
 
 See `IsFractionRing.finrank_right_eq` for the right version.
-See `IsFractionRing.finrank_eq` for the simultaneous version. -/
+See `IsFractionRing.finrank_eq` for the simultaneous version.
+-/
 theorem IsFractionRing.finrank_left_eq (A : Type*) [CommRing A] [Algebra S A] [Algebra R A]
     [IsScalarTower R S A] [IsFractionRing S A] : Module.finrank R S = Module.finrank R A := by
   nontriviality R
@@ -139,11 +145,13 @@ theorem IsFractionRing.finrank_left_eq (A : Type*) [CommRing A] [Algebra S A] [A
     exact ⟨finsetIntegerMultiple S⁰ s, card_finsetIntegerMultiple S⁰ s,
       linearIndepOn_finsetIntegerMultiple S⁰ hs⟩
 
-/-- If `K` is the fraction ring of `A` and `L` is the fraction ring of `B`, then the finrank
+/--
+If `K` is the fraction ring of `A` and `L` is the fraction ring of `B`, then the finrank
 `finrank K L` of the fraction rings equals the finrank `finrank A B` of the base rings.
 
 See `IsFractionRing.finrank_left_eq` and `IsFractionRing.finrank_right_eq` for one-sided versions.
-See `Algebra.IsAlgebraic.rank_of_isFractionRing` for a rank version with additional assumptions. -/
+See `Algebra.IsAlgebraic.rank_of_isFractionRing` for a rank version with additional assumptions.
+-/
 protected theorem IsFractionRing.finrank_eq (A K B L : Type*)
     [CommRing A] [CommRing K] [CommRing B] [CommRing L] [Algebra A B] [Module K L]
     [Algebra A K] [Algebra B L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L]
@@ -304,3 +312,20 @@ lemma nonempty_oreSet_of_strongRankCondition [StrongRankCondition R] :
   exact this.not_gt one_lt_aleph0
 
 end Ring
+
+section FractionRing
+
+universe u
+
+variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
+
+lemma Submodule.span_range_eq_top_of_injective_of_rank_le {M N : Type u} [IsDomain R]
+    [IsFractionRing R K] [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] [Module K N] [IsScalarTower R K N] [Module.Finite K N]
+    {f : M →ₗ[R] N} (hf : Function.Injective f) (h : Module.rank K N ≤ Module.rank R M) :
+    Submodule.span K (LinearMap.range f : Set N) = ⊤ := by
+  rw [← rank_range_of_injective f hf, ← rank_span_eq_rank_of_linearIndepOn (K := K)] at h
+  · exact eq_top_of_finrank_eq congr(Cardinal.toNat $(le_antisymm (rank_le _) h))
+  · exact fun _ _ ↦ (LinearIndependent.iff_fractionRing R K).mp
+
+end FractionRing

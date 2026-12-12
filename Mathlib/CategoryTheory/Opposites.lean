@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Opposite categories
 
@@ -58,7 +61,7 @@ theorem Quiver.Hom.unop_op' {X Y : Cᵒᵖ} {x} :
 theorem Quiver.Hom.op_unop {X Y : Cᵒᵖ} (f : X ⟶ Y) : f.unop.op = f :=
   rfl
 
-@[simp, to_dual self]
+@[to_dual self]
 theorem Quiver.Hom.unop_mk {X Y : Cᵒᵖ} (f : X ⟶ Y) : Quiver.Hom.unop { unop := f } = f :=
   rfl
 
@@ -583,6 +586,8 @@ protected def op (α : X ≅ Y) : op Y ≅ op X where
   hom_inv_id := Quiver.Hom.unop_inj α.inv_hom_id
   inv_hom_id := Quiver.Hom.unop_inj α.hom_inv_id
 
+attribute [to_dual existing op_inv] op_hom
+
 /-- The isomorphism obtained from an isomorphism in the opposite category. -/
 @[simps]
 def unop {X Y : Cᵒᵖ} (f : X ≅ Y) : Y.unop ≅ X.unop where
@@ -590,6 +595,8 @@ def unop {X Y : Cᵒᵖ} (f : X ≅ Y) : Y.unop ≅ X.unop where
   inv := f.inv.unop
   hom_inv_id := by simp only [← unop_comp, f.inv_hom_id, unop_id]
   inv_hom_id := by simp only [← unop_comp, f.hom_inv_id, unop_id]
+
+attribute [to_dual existing unop_inv] unop_hom
 
 @[simp]
 theorem unop_op {X Y : Cᵒᵖ} (f : X ≅ Y) : f.unop.op = f := by (ext; rfl)
@@ -773,7 +780,7 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 /-- An equivalence between categories gives an equivalence between the opposite categories.
 -/
-@[simps]
+@[implicit_reducible, simps]
 def op (e : C ≌ D) : Cᵒᵖ ≌ Dᵒᵖ where
   functor := e.functor.op
   inverse := e.inverse.op
@@ -785,7 +792,7 @@ def op (e : C ≌ D) : Cᵒᵖ ≌ Dᵒᵖ where
 
 /-- An equivalence between opposite categories gives an equivalence between the original categories.
 -/
-@[simps]
+@[implicit_reducible, simps]
 def unop (e : Cᵒᵖ ≌ Dᵒᵖ) : C ≌ D where
   functor := e.functor.unop
   inverse := e.inverse.unop
@@ -796,10 +803,12 @@ def unop (e : Cᵒᵖ ≌ Dᵒᵖ) : C ≌ D where
     simp
 
 /-- An equivalence between `C` and `Dᵒᵖ` gives an equivalence between `Cᵒᵖ` and `D`. -/
-@[simps!] def leftOp (e : C ≌ Dᵒᵖ) : Cᵒᵖ ≌ D := e.op.trans (opOpEquivalence D)
+@[implicit_reducible, simps!] def leftOp (e : C ≌ Dᵒᵖ) : Cᵒᵖ ≌ D :=
+  e.op.trans (opOpEquivalence D)
 
 /-- An equivalence between `Cᵒᵖ` and `D` gives an equivalence between `C` and `Dᵒᵖ`. -/
-@[simps!] def rightOp (e : Cᵒᵖ ≌ D) : C ≌ Dᵒᵖ := (opOpEquivalence C).symm.trans e.op
+@[implicit_reducible, simps!] def rightOp (e : Cᵒᵖ ≌ D) : C ≌ Dᵒᵖ :=
+  (opOpEquivalence C).symm.trans e.op
 
 end Equivalence
 
@@ -833,6 +842,7 @@ instance decidableEqOfUnop (A B : Cᵒᵖ) [DecidableEq (unop B ⟶ unop A)] : D
 /-- The equivalence between isomorphisms of the form `A ≅ B` and `B.unop ≅ A.unop`.
 
 Note this is definitionally the same as the other three variants:
+
 * `(Opposite.op A ≅ B) ≃ (B.unop ≅ A)`
 * `(A ≅ Opposite.op B) ≃ (B ≅ A.unop)`
 * `(Opposite.op A ≅ Opposite.op B) ≃ (B ≅ A)`

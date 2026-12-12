@@ -30,7 +30,7 @@ variable {S : Type*} [NormedRing S] [NormMulClass S]
 variable [NormedDivisionRing 𝕜] [NormedDivisionRing 𝕜']
 variable {c c' : ℝ} {f : α → E} {g : α → F} {l : Filter α}
 
-/-! ### Multiplication by a constant -/
+/-! ## Multiplication by a constant -/
 
 theorem isBigOWith_const_mul_self (c : R) (f : α → R) (l : Filter α) :
     IsBigOWith ‖c‖ l (fun x => c * f x) f :=
@@ -54,7 +54,7 @@ theorem isBigOWith_self_const_mul' (u : Rˣ) (f : α → R) (l : Filter α) :
 
 theorem isBigOWith_self_const_mul {c : S} (hc : c ≠ 0) (f : α → S) (l : Filter α) :
     IsBigOWith ‖c‖⁻¹ l f fun x ↦ c * f x := by
-  simp [IsBigOWith, inv_mul_cancel_left₀ (norm_ne_zero_iff.mpr hc)]
+  simp [isBigOWith_iff, inv_mul_cancel_left₀ (norm_ne_zero_iff.mpr hc)]
 
 theorem isBigO_self_const_mul' {c : R} (hc : IsUnit c) (f : α → R) (l : Filter α) :
     f =O[l] fun x => c * f x :=
@@ -137,12 +137,12 @@ theorem isLittleO_const_mul_right_iff {g : α → S} {c : S} (hc : c ≠ 0) :
     (f =o[l] fun x => c * g x) ↔ f =o[l] g :=
   ⟨fun h ↦ h.of_const_mul_right, fun h ↦ h.trans_isBigO (isBigO_self_const_mul hc g l)⟩
 
-/-! ### Multiplication -/
+/-! ## Multiplication -/
 
 theorem IsBigOWith.mul {f₁ f₂ : α → R} {g₁ g₂ : α → S} {c₁ c₂ : ℝ} (h₁ : IsBigOWith c₁ l f₁ g₁)
     (h₂ : IsBigOWith c₂ l f₂ g₂) :
     IsBigOWith (c₁ * c₂) l (fun x => f₁ x * f₂ x) fun x => g₁ x * g₂ x := by
-  simp only [IsBigOWith_def] at *
+  simp only [isBigOWith_iff] at *
   filter_upwards [h₁, h₂] with _ hx₁ hx₂
   apply le_trans (norm_mul_le _ _)
   convert mul_le_mul hx₁ hx₂ (norm_nonneg _) (le_trans (norm_nonneg _) hx₁) using 1
@@ -156,14 +156,14 @@ theorem IsBigO.mul {f₁ f₂ : α → R} {g₁ g₂ : α → S} (h₁ : f₁ =O
 
 theorem IsBigO.mul_isLittleO {f₁ f₂ : α → R} {g₁ g₂ : α → S} (h₁ : f₁ =O[l] g₁) (h₂ : f₂ =o[l] g₂) :
     (fun x => f₁ x * f₂ x) =o[l] fun x => g₁ x * g₂ x := by
-  simp only [IsLittleO_def] at *
+  simp only [isLittleO_iff_forall_isBigOWith] at *
   intro c cpos
   rcases h₁.exists_pos with ⟨c', c'pos, hc'⟩
   exact (hc'.mul (h₂ (div_pos cpos c'pos))).congr_const (mul_div_cancel₀ _ (ne_of_gt c'pos))
 
 theorem IsLittleO.mul_isBigO {f₁ f₂ : α → R} {g₁ g₂ : α → S} (h₁ : f₁ =o[l] g₁) (h₂ : f₂ =O[l] g₂) :
     (fun x ↦ f₁ x * f₂ x) =o[l] fun x ↦ g₁ x * g₂ x := by
-  simp only [IsLittleO_def] at *
+  simp only [isLittleO_iff_forall_isBigOWith] at *
   intro c cpos
   rcases h₂.exists_pos with ⟨c', c'pos, hc'⟩
   exact ((h₁ (div_pos cpos c'pos)).mul hc').congr_const (div_mul_cancel₀ _ (ne_of_gt c'pos))
@@ -214,7 +214,7 @@ theorem IsLittleO.of_pow [NormOneClass S] {f : α → S} {g : α → R} {n : ℕ
     (h : (f ^ n) =o[l] (g ^ n)) (hn : n ≠ 0) : f =o[l] g :=
   IsLittleO.of_isBigOWith fun _c hc => (h.def' <| pow_pos hc _).of_pow hn le_rfl hc.le
 
-/-! ### Inverse -/
+/-! ## Inverse -/
 
 theorem IsBigOWith.inv_rev {f : α → 𝕜} {g : α → 𝕜'} (h : IsBigOWith c l f g)
     (h₀ : ∀ᶠ x in l, f x = 0 → g x = 0) : IsBigOWith c l (fun x => (g x)⁻¹) fun x => (f x)⁻¹ := by
@@ -235,7 +235,7 @@ theorem IsLittleO.inv_rev {f : α → 𝕜} {g : α → 𝕜'} (h : f =o[l] g)
   IsLittleO.of_isBigOWith fun _c hc => (h.def' hc).inv_rev h₀
 
 /-!
-### Eventually (u / v) * v = u
+## Eventually (u / v) * v = u
 
 If `u` and `v` are linked by an `IsBigOWith` relation, then we
 eventually have `(u / v) * v = u`, even if `v` vanishes.

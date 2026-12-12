@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
 public import Mathlib.Logic.Equiv.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Encodable types
 
@@ -45,7 +48,7 @@ set_option linter.unusedDecidableInType false
 open Option Nat Function
 
 /-- Constructively countable type. Made from an explicit injection `encode : α → ℕ` and a partial
-inverse `decode : ℕ → Option α`. Note that finite types *are* countable. See `Denumerable` if you
+inverse `decode : ℕ → Option α`. Note that finite types _are_ countable. See `Denumerable` if you
 wish to enforce infiniteness. -/
 class Encodable (α : Type*) where
   /-- Encoding from Type α to ℕ -/
@@ -212,7 +215,8 @@ def equivRangeEncode (α : Type*) [Encodable α] : α ≃ Set.range (@encode α 
   toFun a := ⟨encode a, Set.mem_range_self _⟩
   invFun n :=
     Option.get _
-      (show isSome (decode₂ α n.1) by obtain ⟨x, hx⟩ := n.2; rw [← hx, encodek₂]; exact rfl)
+      (show isSome (decode₂ α n.val) by
+        obtain ⟨x, hx⟩ := n.property; rw [← hx, encodek₂]; exact rfl)
   left_inv _ := by dsimp; rw [← Option.some_inj, Option.some_get, encodek₂]
   right_inv _ := Subtype.ext <| decode₂_isPartialInv.get_eq _ _
 
@@ -497,10 +501,10 @@ private def chooseX (h : ∃ x, p x) : { a : α // p a } :=
 
 /-- Constructive choice function for a decidable predicate over an encodable type. -/
 @[no_expose] def choose (h : ∃ x, p x) : α :=
-  (chooseX h).1
+  (chooseX h).val
 
 theorem choose_spec (h : ∃ x, p x) : p (choose h) :=
-  (chooseX h).2
+  (chooseX h).property
 
 end FindA
 

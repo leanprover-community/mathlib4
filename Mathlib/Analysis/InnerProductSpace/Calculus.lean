@@ -12,6 +12,9 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Calculus in inner product spaces
 
@@ -198,7 +201,7 @@ open scoped RealInnerProductSpace
 theorem hasStrictFDerivAt_norm_sq (x : F) :
     HasStrictFDerivAt (fun x => ‖x‖ ^ 2) (2 • (innerSL ℝ x)) x := by
   simp only [sq, ← @inner_self_eq_norm_mul_norm ℝ]
-  convert! (hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)
+  apply ((hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)).congr_fderiv
   ext y
   simp [two_smul, real_inner_comm]
 

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Star operations on derivatives
 
@@ -24,7 +27,6 @@ differentiable when `f` is (and giving a formula for its derivative).
 -/
 
 public section
-
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

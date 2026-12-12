@@ -19,6 +19,9 @@ public import Mathlib.Algebra.Order.Monoid.TypeTags
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Set.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linearly ordered commutative groups and monoids with a zero element adjoined
 
@@ -72,7 +75,7 @@ instance (priority := 100) : IsCancelMulZero α where
   mul_right_cancel_of_ne_zero ha := (strictMono_mul_right_of_pos ha.pos).injective
 
 /-- Pullback a `LinearOrderedCommMonoidWithZero` under an injective map.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Function.Injective.linearOrderedCommMonoidWithZero {β : Type*} [Zero β] [Bot β] [One β]
     [Mul β] [Pow β ℕ] [LE β] [LT β] [Max β] [Min β] [Ord β]
     [DecidableEq β] [DecidableLE β] [DecidableLT β]
@@ -156,7 +159,7 @@ lemma denselyOrdered_iff_denselyOrdered_units_and_nontrivial_units :
   · refine ⟨fun x y h ↦ ?_⟩
     lift y to αˣ using (ne_zero_of_lt h).isUnit
     obtain rfl | hx := eq_zero_or_pos x
-    · obtain ⟨z, hz⟩ := exists_one_lt' (α := αˣ)
+    · obtain ⟨z, hz⟩ := exists_one_lt (α := αˣ)
       exact ⟨(y * z⁻¹ : αˣ), by simp, Units.val_lt_val.mpr <| by simp [hz]⟩
     · lift x to αˣ using hx.ne'.isUnit
       obtain ⟨z, hz, hz'⟩ := H₂.dense x y (Units.val_lt_val.mpr h)
@@ -229,9 +232,6 @@ instance instBoundedOrder [OrderTop α] : BoundedOrder (WithZero α) :=
 
 instance : IsBotZeroClass (WithZero α) where
   isBot_zero _ := bot_le
-
-@[deprecated _root_.zero_le +typeChanged (since := "2026-05-06")]
-protected lemma zero_le (a : WithZero α) : 0 ≤ a := by simp
 
 /-- There is a general version `le_zero_iff`, but this lemma does not require a `PartialOrder`. -/
 @[simp]
@@ -398,7 +398,6 @@ instance instMulLeftReflectLT [Mul α] [MulLeftReflectLT α] :
 
 end PartialOrder
 
-
 section Lattice
 
 instance semilatticeSup [SemilatticeSup α] : SemilatticeSup (WithZero α) where
@@ -512,7 +511,7 @@ instance instLinearOrderedCommGroupWithZero [CommGroup α] [LinearOrder α] [IsO
 -- Add a shortcut instance for the common case, to speed up unification.
 instance : LinearOrderedCommGroupWithZero ℤᵐ⁰ := inferInstance
 
-/-! ### Exponential and logarithm -/
+/-! ## Exponential and logarithm -/
 
 variable {G : Type*} [Preorder G] {a b : G}
 

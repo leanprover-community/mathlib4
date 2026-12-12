@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.RingTheory.Polynomial.GaussNorm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sup Norm of Polynomials
@@ -21,7 +23,7 @@ The sup norm is related to the Mahler measure of the polynomial. See
 
 ## Main definitions
 
-- `Polynomial.supNorm p`: the sup norm of the coefficients of the polynomial, equal to the
+* `Polynomial.supNorm p`: the sup norm of the coefficients of the polynomial, equal to the
   maximum of the norm of its coefficients (or zero for the zero polynomial)
 
 ## A Note on Naming
@@ -30,7 +32,7 @@ In the literature, the sup norm is often called the _(naive) height_ of a polyno
 `l^1` norm is often called the _length_ of the polynomial. Unfortunately, these terms are
 extremely overloaded and Mathlib defines _height_ differently.
 
-### TODOs
+### TODO
 
 All other `l^p` norms can be defined on Polynomials as well. In the literature, the `l^1` norm is
 sometimes called the polynomial's _length_. The `l^2` norm sometimes arises due to Parseval's
@@ -38,17 +40,18 @@ theorem implying that the squared `l^2` norm of a complex polynomial is the inte
 the polynomial's value on the unit circle.
 -/
 
-
 @[expose] public section supnorm_seminorm
 
 variable {A : Type*} [SeminormedRing A] (p : Polynomial A)
 
 namespace Polynomial
 
-/-- The sup norm of a polynomial on a semi-normed ring, defined as the maximum of its coefficients.
+/--
+The sup norm of a polynomial on a semi-normed ring, defined as the maximum of its coefficients.
 Often called the _(naive) height_ of the polynomial.
 
-This is defined in terms of `Polynomial.gaussNorm`. -/
+This is defined in terms of `Polynomial.gaussNorm`.
+-/
 noncomputable def supNorm : ℝ := p.gaussNorm (SeminormedRing.toRingSeminorm A) 1
 
 /-- The direct definition of the supNorm -/

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Matrix.Spectrum
 
 import Mathlib.Topology.ContinuousMap.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous Functional Calculus for Hermitian Matrices
 
@@ -18,13 +21,13 @@ This file defines an instance of the continuous functional calculus for Hermitia
 
 ## Main Results
 
-- `Matrix.IsHermitian.cfc` : Realization of the functional calculus for a Hermitian matrix
+* `Matrix.IsHermitian.cfc` : Realization of the functional calculus for a Hermitian matrix
   as the triple product `U * diagonal (RCLike.ofReal ∘ f ∘ hA.eigenvalues) * star U` with
   `U = eigenvectorUnitary hA`.
 
-- `cfc_eq` : Proof that the above agrees with the continuous functional calculus.
+* `cfc_eq` : Proof that the above agrees with the continuous functional calculus.
 
-- `Matrix.IsHermitian.instContinuousFunctionalCalculus` : Instance of the continuous functional
+* `Matrix.IsHermitian.instContinuousFunctionalCalculus` : Instance of the continuous functional
   calculus for a Hermitian matrix `A` over `𝕜`.
 
 ## Tags
@@ -54,13 +57,14 @@ noncomputable def cfcAux : C(spectrum ℝ A, ℝ) →⋆ₐ[ℝ] (Matrix n n �
   map_zero' := by simp [Pi.zero_def, Function.comp_def]
   map_one' := by simp [Pi.one_def, Function.comp_def]
   map_mul' f g := by
-    simp only [ContinuousMap.coe_mul, ← map_mul, diagonal_mul_diagonal, Function.comp_apply]
+    simp only [FunLike.coe_mul, ← map_mul, diagonal_mul_diagonal, Function.comp_apply]
     rfl
   map_add' f g := by
-    simp only [ContinuousMap.coe_add, ← map_add, diagonal_add, Function.comp_apply]
+    simp only [FunLike.coe_add, ← map_add, diagonal_add, Function.comp_apply]
     rfl
   commutes' r := by
-    simp only [Function.comp_def, algebraMap_apply, smul_eq_mul, mul_one]
+    simp only [Function.comp_def, algebraMap_apply, Algebra.algebraMap_eq_smul_one (A := ℝ),
+      smul_eq_mul, mul_one]
     rw [← mul_one (algebraMap _ _ _), ← coe_mul_star_self hA.eigenvectorUnitary,
       ← Algebra.left_comm, coe_star, ← mul_assoc, conjStarAlgAut_apply]
     rfl
@@ -71,7 +75,8 @@ noncomputable def cfcAux : C(spectrum ℝ A, ℝ) →⋆ₐ[ℝ] (Matrix n n �
 
 lemma isClosedEmbedding_cfcAux : IsClosedEmbedding hA.cfcAux := by
   have h0 : FiniteDimensional ℝ C(spectrum ℝ A, ℝ) :=
-    FiniteDimensional.of_injective (ContinuousMap.coeFnLinearMap ℝ (M := ℝ)) DFunLike.coe_injective
+    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ C(spectrum ℝ A, ℝ))
+    DFunLike.coe_injective
   refine LinearMap.isClosedEmbedding_of_injective (𝕜 := ℝ) (E := C(spectrum ℝ A, ℝ))
     (F := Matrix n n 𝕜) (f := hA.cfcAux) <| LinearMap.ker_eq_bot'.mpr fun f hf ↦ ?_
   have h2 :
@@ -82,7 +87,7 @@ lemma isClosedEmbedding_cfcAux : IsClosedEmbedding hA.cfcAux := by
     simp only [mul_assoc, SetLike.coe_mem, Unitary.star_mul_self_of_mem, mul_one, zero_mul] at hf
     simpa [← mul_assoc] using congr((star hA.eigenvectorUnitary : Matrix n n 𝕜) * $hf)
   ext x
-  simp only [ContinuousMap.zero_apply]
+  simp only [_root_.zero_apply]
   obtain ⟨x, hx⟩ := x
   obtain ⟨i, rfl⟩ := hA.spectrum_real_eq_range_eigenvalues ▸ hx
   rw [← diagonal_zero] at h2

@@ -11,10 +11,13 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Maps.OpenQuotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Baire spaces
 
-A topological space is called a *Baire space*
+A topological space is called a _Baire space_
 if a countable intersection of dense open subsets is dense.
 Baire theorems say that all completely metrizable spaces
 and all locally compact regular spaces are Baire spaces.
@@ -33,7 +36,6 @@ We also prove that in Baire spaces, the `residual` sets are exactly those contai
 -/
 
 public section
-
 
 open scoped Topology
 open Filter Set TopologicalSpace
@@ -221,7 +223,7 @@ theorem dense_biInter_of_Gδ {S : Set α} {f : ∀ x ∈ S, Set X} (ho : ∀ s (
     (hS : S.Countable) (hd : ∀ s (H : s ∈ S), Dense (f s H)) : Dense (⋂ s ∈ S, f s ‹_›) := by
   rw [biInter_eq_iInter]
   have := hS.to_subtype
-  exact dense_iInter_of_Gδ (fun s => ho s s.2) fun s => hd s s.2
+  exact dense_iInter_of_Gδ (fun s => ho s s.property) fun s => hd s s.property
 
 /-- The intersection of two dense Gδ sets is dense. -/
 theorem Dense.inter_of_Gδ {s t : Set X} (hs : IsGδ s) (ht : IsGδ t) (hsc : Dense s)

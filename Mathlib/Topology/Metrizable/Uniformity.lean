@@ -8,12 +8,15 @@ module
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Metrizable uniform spaces
 
 In this file we prove that a uniform space with countably generated uniformity filter is
 pseudometrizable: there exists a `PseudoMetricSpace` structure that generates the same uniformity.
-The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
+The proof follows {cite "melikhov2011"}[Sergey Melikhov, Metrizable uniform spaces].
 
 ## Main definitions
 
@@ -23,7 +26,6 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 
 * `UniformSpace.pseudoMetricSpace`: given a uniform space `X` with countably generated `𝓤 X`,
   constructs a `PseudoMetricSpace X` instance that is compatible with the uniform space structure.
-
 * `UniformSpace.metricSpace`: given a T₀ uniform space `X` with countably generated `𝓤 X`,
   constructs a `MetricSpace X` instance that is compatible with the uniform space structure.
 
@@ -32,10 +34,8 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 * `UniformSpace.metrizable_uniformity`: if `X` is a uniform space with countably generated `𝓤 X`,
   then there exists a `PseudoMetricSpace` structure that is compatible with this `UniformSpace`
   structure. Use `UniformSpace.pseudoMetricSpace` or `UniformSpace.metricSpace` instead.
-
 * `UniformSpace.pseudoMetrizableSpace`: a uniform space with countably generated `𝓤 X` is
   pseudometrizable.
-
 * `UniformSpace.metrizableSpace`: a T₀ uniform space with countably generated `𝓤 X` is
   metrizable. This is not an instance to avoid loops.
 
@@ -45,7 +45,6 @@ metrizable space, uniform space
 -/
 
 @[expose] public section
-
 
 open Set Function Metric List Filter
 open scoped NNReal SetRel Uniformity
@@ -118,7 +117,7 @@ theorem le_two_mul_dist_ofPreNNDist (d : X → X → ℝ≥0) (dist_self : ∀ x
     simpa only [nonpos_iff_eq_zero, hab, hbc, dist_self c, max_self, mul_zero] using hd a b c c
   suffices ∀ n, length l = n → d x y ≤ 2 * (zipWith d (x :: l) (l ++ [y])).sum by exact this _ rfl
   intro n hn
-  induction n using Nat.strong_induction_on generalizing x y l with | h n ihn =>
+  induction n using Nat.strong_induction_on generalizing x y l with | ind n ihn
   subst n
   set L := zipWith d (x::l) (l ++ [y])
   have hL_len : length L = length l + 1 := by simp [L]

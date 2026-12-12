@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of the truncated simplex category
 
 We prove that for `n > 0`, the inclusion functor from the `n`-truncated simplex category to the
@@ -157,7 +160,7 @@ instance {d : ℕ} : StrongEpiCategory (Truncated d) where
 
 instance {d : ℕ} : HasStrongEpiMonoFactorisations (Truncated d) where
   has_fac {a b} f :=
-    ⟨{ I := ⟨image f.hom, (len_le_of_epi (factorThruImage f.hom)).trans a.2⟩
+    ⟨{ I := ⟨image f.hom, (len_le_of_epi (factorThruImage f.hom)).trans a.property⟩
        m := ObjectProperty.homMk (image.ι f.hom)
        e := ObjectProperty.homMk (factorThruImage f.hom)
        e_strong_epi := strongEpi_of_epi _ }⟩

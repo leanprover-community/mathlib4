@@ -18,7 +18,7 @@ squarefree as a corollary of the Marica-Schönheim inequality.
 
 ## References
 
-[*Applications of the FKG Inequality and Its Relatives*, Graham][Graham1983]
+[_Applications of the FKG Inequality and Its Relatives_, Graham][Graham1983]
 -/
 
 @[expose] public section

@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.DoubleCoset
 /-!
 # Hecke rings: definitions
 
-This file introduces the abstract Hecke ring of a *Hecke pair* `(H, Δ)` and, more generally, the
+This file introduces the abstract Hecke ring of a _Hecke pair_ `(H, Δ)` and, more generally, the
 Hecke coset modules attached to a triple `(H₁, Δ, H₂)`, following [Shimura][shimura1971],
 Chapter 3, and [Krieg][krieg1990], Chapter I. It sets up the underlying types: the compatibility
 conditions `IsHeckeTriple Δ H₁ H₂` on a submonoid `Δ` of a group `G` and a pair of subgroups
@@ -56,8 +56,8 @@ subsemigroup loses no generality, since `H₁ ≤ Δ` already forces `1 ∈ Δ`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971]
-* [A. Krieg, *Hecke algebras*][krieg1990]
+* [G. Shimura, _Introduction to the arithmetic theory of automorphic functions_][shimura1971]
+* [A. Krieg, _Hecke algebras_][krieg1990]
 -/
 
 @[expose] public section
@@ -67,7 +67,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-/-- A *Hecke triple* `(H₁, Δ, H₂)`: the compatibility conditions on a submonoid `Δ` and a pair
+/-- A _Hecke triple_ `(H₁, Δ, H₂)`: the compatibility conditions on a submonoid `Δ` and a pair
 of subgroups `H₁, H₂` of `G` making the double cosets `H₁\Δ/H₂` finite unions of left cosets:
 both subgroups are contained in `Δ`, they are commensurable, and `Δ` commensurates them. The
 classical Hecke pair `(H, Δ)` of [Shimura][shimura1971], Chapter 3, is the diagonal case
@@ -109,12 +109,12 @@ theorem le_commensurator_left (H₂ : Subgroup G) [h : IsHeckeTriple Δ H₁ H�
 /-- Elements of `Δ` lie in the commensurator of the right subgroup. -/
 theorem mem_commensurator_right (H₁ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] (g : Δ) :
     (g : G) ∈ commensurator H₂ :=
-  le_commensurator_right H₁ g.2
+  le_commensurator_right H₁ g.property
 
 /-- Elements of `Δ` lie in the commensurator of the left subgroup. -/
 theorem mem_commensurator_left (H₂ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] (g : Δ) :
     (g : G) ∈ commensurator H₁ :=
-  le_commensurator_left H₂ g.2
+  le_commensurator_left H₂ g.property
 
 /-- Conjugating the right subgroup of a Hecke triple `(H₁, Δ, H₂)` by an element of `Δ` gives a
 subgroup commensurable with the left one. -/
@@ -142,13 +142,15 @@ theorem diag_right [IsHeckeTriple Δ H₁ H₂] : IsHeckeTriple Δ H₂ H₂ :=
 
 end IsHeckeTriple
 
-/-- The setoid on `Δ` identifying elements with the same double coset `H₁gH₂ = H₁hH₂`, pulled
+/--
+The setoid on `Δ` identifying elements with the same double coset `H₁gH₂ = H₁hH₂`, pulled
 back from `DoubleCoset.setoid` along the inclusion `Δ ↪ G`.
 
 This is an `abbrev` rather than a global instance: the subgroups `H₁, H₂` cannot be inferred
 from the submonoid `Δ`, so this cannot participate in instance search (and a global instance
 would also create a `Setoid` diamond on `↥Δ` with the left-coset setoid). The quotient map is
-`HeckeCoset.mk`. -/
+`HeckeCoset.mk`.
+-/
 abbrev HeckeCoset.setoid (Δ : Submonoid G) (H₁ H₂ : Subgroup G) : Setoid Δ :=
   (DoubleCoset.setoid (H₁ : Set G) H₂).comap Subtype.val
 

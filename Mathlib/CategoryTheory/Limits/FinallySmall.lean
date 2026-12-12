@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Filtered.Final
 import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 import Mathlib.Logic.Small.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finally small categories
 
@@ -128,6 +131,18 @@ instance initial_fromInitialModel [InitiallySmall.{w} J] : Initial (fromInitialM
 theorem initiallySmall_of_essentiallySmall [EssentiallySmall.{w} J] : InitiallySmall.{w} J :=
   InitiallySmall.mk' (equivSmallModel.{w} J).inverse
 
+@[simp]
+lemma initiallySmall_op_iff : InitiallySmall.{w} Jᵒᵖ ↔ FinallySmall.{w} J :=
+  ⟨fun _ ↦ .mk' (fromInitialModel.{w} Jᵒᵖ).leftOp, fun _ ↦ .mk' (fromFinalModel.{w} J).op⟩
+
+@[simp]
+lemma finallySmall_op_iff : FinallySmall.{w} Jᵒᵖ ↔ InitiallySmall.{w} J :=
+  ⟨fun _ ↦ .mk' (fromFinalModel.{w} Jᵒᵖ).leftOp, fun _ ↦ .mk' (fromInitialModel.{w} J).op⟩
+
+instance [FinallySmall.{w} J] : InitiallySmall.{w} Jᵒᵖ := by simpa
+
+instance [InitiallySmall.{w} J] : FinallySmall.{w} Jᵒᵖ := by simpa
+
 variable {J}
 variable {K : Type u₁} [Category.{v₁} K]
 
@@ -191,6 +206,28 @@ theorem finallySmall_iff_exists_small_weakly_terminal_set [IsFilteredOrEmpty J] 
   rcases h with ⟨s, hs, hs'⟩
   exact finallySmall_of_small_weakly_terminal_set s hs'
 
+lemma finallySmall_iff_of_isFiltered [IsFilteredOrEmpty J] [LocallySmall.{w} J] :
+    FinallySmall.{w} J ↔
+      ∃ (P : ObjectProperty J), ObjectProperty.Small.{w} P ∧ P.ι.Final := by
+  refine ⟨fun _ ↦ ?_, fun ⟨P, _, _⟩ ↦ finallySmall_of_final_of_essentiallySmall P.ι⟩
+  let e := ShrinkHoms.equivalence.{w} J
+  have := IsFilteredOrEmpty.of_equivalence e
+  have := finallySmall_of_final_of_finallySmall.{w} e.functor
+  obtain ⟨S, _, hS⟩ :=
+    (finallySmall_iff_exists_small_weakly_terminal_set.{w} (ShrinkHoms J)).mp inferInstance
+  refine ⟨ObjectProperty.strictMap (fun X ↦ X ∈ S) e.inverse, inferInstance, ?_⟩
+  rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty]
+  intro X
+  obtain ⟨Y, hY, ⟨f⟩⟩ := hS (e.functor.obj X)
+  exact ⟨_, ObjectProperty.strictMap_obj _ _ hY, ⟨e.toAdjunction.homEquiv _ _ f⟩⟩
+
+lemma initiallySmall_iff_of_isCofiltered [IsCofilteredOrEmpty J] [LocallySmall.{w} J] :
+    InitiallySmall.{w} J ↔
+      ∃ (P : ObjectProperty J), ObjectProperty.Small.{w} P ∧ P.ι.Initial := by
+  rw [← finallySmall_op_iff, finallySmall_iff_of_isFiltered]
+  exact ⟨fun ⟨P, _, _⟩ ↦ ⟨P.unop, inferInstance, by simpa⟩,
+    fun ⟨P, _, _⟩ ↦ ⟨P.op, inferInstance, by simpa⟩⟩
+
 end WeaklyTerminal
 
 section WeaklyInitial
@@ -218,8 +255,7 @@ theorem initiallySmall_of_essentiallySmall_weakly_initial_objectProperty
     [IsCofilteredOrEmpty J] (P : ObjectProperty J) [ObjectProperty.EssentiallySmall.{v} P]
     (hP : ∀ i, ∃ j, P j ∧ Nonempty (j ⟶ i)) : InitiallySmall.{v} J := by
   obtain ⟨Q, H, hQ⟩ := ObjectProperty.EssentiallySmall.exists_small_le'.{v} P
-  have : Small.{v} (show Set _ from Q) := by assumption
-  refine initiallySmall_of_small_weakly_initial_set Q (fun i ↦ ?_)
+  refine initiallySmall_of_small_weakly_initial_set {j | Q j} fun i ↦ ?_
   obtain ⟨j, hj, ⟨f⟩⟩ := hP i
   obtain ⟨k, hk, ⟨e⟩⟩ := hQ _ hj
   exact ⟨k, hk, ⟨e.inv ≫ f⟩⟩

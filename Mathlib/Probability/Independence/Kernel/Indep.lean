@@ -9,6 +9,9 @@ public import Mathlib.Probability.Kernel.Basic
 
 import Mathlib.Tactic.Peel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Independence of families of sets with respect to a kernel and a measure
 
@@ -135,8 +138,9 @@ variable {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i)}
 lemma iIndepSets_congr (h : κ =ᵐ[μ] η) : iIndepSets π κ μ ↔ iIndepSets π η μ := by
   unfold iIndepSets
   congr! 3
-  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩ <;>
-  · filter_upwards [h, h'] with a ha h'a
+  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
+  all_goals
+    filter_upwards [h, h'] with a ha h'a
     simpa [ha] using h'a
 
 alias ⟨iIndepSets.congr, _⟩ := iIndepSets_congr
@@ -144,8 +148,9 @@ alias ⟨iIndepSets.congr, _⟩ := iIndepSets_congr
 lemma indepSets_congr (h : κ =ᵐ[μ] η) : IndepSets s1 s2 κ μ ↔ IndepSets s1 s2 η μ := by
   unfold IndepSets
   congr! 4
-  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩ <;>
-  · filter_upwards [h, h'] with a ha h'a
+  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
+  all_goals
+    filter_upwards [h, h'] with a ha h'a
     simpa [ha] using h'a
 
 alias ⟨IndepSets.congr, _⟩ := indepSets_congr
@@ -410,7 +415,6 @@ end Indep
 
 /-! ### Deducing `Indep` from `iIndep` -/
 
-
 section FromiIndepToIndep
 
 variable {_mα : MeasurableSpace α}
@@ -443,7 +447,6 @@ end FromiIndepToIndep
 
 Independence of measurable spaces is equivalent to independence of generating π-systems.
 -/
-
 
 section FromMeasurableSpacesToSetsOfSets
 
@@ -628,7 +631,7 @@ theorem indep_iSup_of_directed_le {Ω} {m : ι → MeasurableSpace Ω} {m' m0 : 
   have hp : ∀ n, IsPiSystem (p n) := fun n => @isPiSystem_measurableSet Ω (m n)
   have h_gen_n : ∀ n, m n = generateFrom (p n) := fun n =>
     (@generateFrom_measurableSet Ω (m n)).symm
-  have hp_supr_pi : IsPiSystem (⋃ n, p n) := isPiSystem_iUnion_of_directed_le p hp hm
+  have hp_iSup_pi : IsPiSystem (⋃ n, p n) := isPiSystem_iUnion_of_directed_le p hp hm
   let p' := { t : Set Ω | MeasurableSet[m'] t }
   have hp'_pi : IsPiSystem p' := @isPiSystem_measurableSet Ω m'
   have h_gen' : m' = generateFrom p' := (@generateFrom_measurableSet Ω m').symm
@@ -640,7 +643,7 @@ theorem indep_iSup_of_directed_le {Ω} {m : ι → MeasurableSpace Ω} {m' m0 : 
       rw [h_gen_n i, h_gen']
     exact fun n => (h_indep n).indepSets
   -- now go from π-systems to σ-algebras
-  refine IndepSets.indep (iSup_le h_le) h_le' hp_supr_pi hp'_pi ?_ h_gen' h_pi_system_indep
+  refine IndepSets.indep (iSup_le h_le) h_le' hp_iSup_pi hp'_pi ?_ h_gen' h_pi_system_indep
   exact (generateFrom_iUnion_measurableSet _).symm
 
 theorem iIndepSet.indep_generateFrom_lt [Preorder ι] {s : ι → Set Ω}
@@ -752,6 +755,7 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t κ μ ↔ ∀ᵐ a ∂μ, κ a (s ∩ t) = κ a s * κ a t`,
 * `IndepSet s t κ μ ↔ IndepSets {s} {t} κ μ`.
 -/

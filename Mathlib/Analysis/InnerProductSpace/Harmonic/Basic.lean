@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Harmonic Functions
 
@@ -98,6 +101,7 @@ theorem isOpen_setOfPred_harmonicAt : IsOpen { x : E | HarmonicAt f x } :=
 /--
 If `f` is harmonic in a neighborhood of `s`, it is harmonic in a neighborhood of every subset.
 -/
+@[gcongr]
 lemma HarmonicOnNhd.mono (h : HarmonicOnNhd f s) (hst : t ⊆ s) :
     HarmonicOnNhd f t := fun x hx ↦ h x (hst hx)
 

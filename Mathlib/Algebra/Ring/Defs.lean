@@ -37,7 +37,6 @@ those are about `+` and `*` separately, while the present file is about their in
 
 public section
 
-
 /-!
 Previously an import dependency on `Mathlib/Algebra/Group/Basic.lean` had crept in.
 In general, the `.Defs` files in the basic algebraic hierarchy should only depend on earlier `.Defs`
@@ -47,7 +46,6 @@ These `assert_not_exists` statements guard against this returning.
 -/
 assert_not_exists DivisionMonoid.toDivInvOneMonoid mul_rotate
 
-
 universe u v
 
 variable {α : Type u} {R : Type v}
@@ -55,15 +53,6 @@ variable {α : Type u} {R : Type v}
 /-!
 ### `Distrib` class
 -/
-
-
-/-- A typeclass stating that multiplication is left and right distributive
-over addition. -/
-class Distrib (R : Type*) extends Mul R, Add R where
-  /-- Multiplication is left distributive over addition -/
-  protected left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
-  /-- Multiplication is right distributive over addition -/
-  protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
 
 /-- A typeclass stating that multiplication is left distributive over addition. -/
 class LeftDistribClass (R : Type*) [Mul R] [Add R] : Prop where
@@ -75,14 +64,12 @@ class RightDistribClass (R : Type*) [Mul R] [Add R] : Prop where
   /-- Multiplication is right distributive over addition -/
   protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
 
--- see Note [lower instance priority]
-instance (priority := 100) Distrib.leftDistribClass (R : Type*) [Distrib R] : LeftDistribClass R :=
-  ⟨Distrib.left_distrib⟩
+/-- A typeclass stating that multiplication is left and right distributive
+over addition. -/
+class Distrib (R : Type*) extends Mul R, Add R, LeftDistribClass R, RightDistribClass R where
 
 -- see Note [lower instance priority]
-instance (priority := 100) Distrib.rightDistribClass (R : Type*) [Distrib R] :
-    RightDistribClass R :=
-  ⟨Distrib.right_distrib⟩
+attribute [instance 100] Distrib.toLeftDistribClass Distrib.toRightDistribClass
 
 theorem left_distrib [Mul R] [Add R] [LeftDistribClass R] (a b c : R) :
     a * (b + c) = a * b + a * c :=
@@ -267,10 +254,12 @@ end CommSemiring
 
 section HasDistribNeg
 
-/-- Typeclass for a negation operator that distributes across multiplication.
+/--
+Typeclass for a negation operator that distributes across multiplication.
 
 This is useful for dealing with submonoids of a ring that contain `-1` without having to duplicate
-lemmas. -/
+lemmas.
+-/
 class HasDistribNeg (α : Type*) [Mul α] extends InvolutiveNeg α where
   /-- Negation is left distributive over multiplication -/
   neg_mul : ∀ x y : α, -x * y = -(x * y)
@@ -534,54 +523,70 @@ variable {A : Type*}
 
 attribute [local instance] IsUnital.toMulOneClass
 
-/-- A unital non-associative semiring is a non-associative semiring.
+/--
+A unital non-associative semiring is a non-associative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocSemiring [NonUnitalNonAssocSemiring A] [IsUnital A] : NonAssocSemiring A where
 
-/-- A unital non-unital non-associative commutative semiring is a non-associative
+/--
+A unital non-unital non-associative commutative semiring is a non-associative
 commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommSemiring [NonUnitalNonAssocCommSemiring A] [IsUnital A] :
     NonAssocCommSemiring A where
 
-/-- A unital non-unital semiring is a semiring.
+/--
+A unital non-unital semiring is a semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toSemiring [NonUnitalSemiring A] [IsUnital A] : Semiring A where
 
-/-- A unital non-unital commutative semiring is a commutative semiring.
+/--
+A unital non-unital commutative semiring is a commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommSemiring [NonUnitalCommSemiring A] [IsUnital A] : CommSemiring A where
 
-/-- A unital non-unital non-associative ring is a non-associative ring.
+/--
+A unital non-unital non-associative ring is a non-associative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocRing [NonUnitalNonAssocRing A] [IsUnital A] : NonAssocRing A where
 
-/-- A unital non-unital non-associative commutative ring is a non-associative commutative ring.
+/--
+A unital non-unital non-associative commutative ring is a non-associative commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommRing [NonUnitalNonAssocCommRing A] [IsUnital A] : NonAssocCommRing A where
 
-/-- A unital non-unital ring is a ring.
+/--
+A unital non-unital ring is a ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toRing [NonUnitalRing A] [IsUnital A] : Ring A where
 
-/-- A unital non-unital commutative ring is a commutative ring.
+/--
+A unital non-unital commutative ring is a commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommRing [NonUnitalCommRing A] [IsUnital A] : CommRing A where
 
 end IsUnital

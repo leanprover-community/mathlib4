@@ -5,11 +5,13 @@ Authors: Rao Xiaojia
 -/
 module
 
-public import Mathlib.Data.Fintype.Defs
-public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.LinearAlgebra.Matrix.Block
 
-import Mathlib.Order.WellFounded
+import Mathlib.Data.Fintype.Defs
+import Mathlib.LinearAlgebra.Matrix.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Row echelon forms
@@ -18,16 +20,15 @@ This file defines the row echelon form of matrices and the leading entries of th
 
 ## Main definitions
 
-- `Matrix.IsRowEchelon` expresses that `A` is in row echelon form: an entry of a lower row
+* `Matrix.IsRowEchelon` expresses that `A` is in row echelon form: an entry of a lower row
   vanishes whenever a higher row is zero at every column strictly to its left.
-- `Matrix.IsLeadingEntry`: `c : n` is the leading position of row `i` of `A`.
-- `Matrix.IsReducedRowEchelon` additionally requires each leading entry to be `1` and the
+* `Matrix.IsLeadingEntry`: `c : n` is the leading position of row `i` of `A`.
+* `Matrix.IsReducedRowEchelon` additionally requires each leading entry to be `1` and the
   entries above it to vanish.
 
 ## Tags
 
 matrix, echelon form
-
 -/
 
 @[expose] public section
@@ -99,3 +100,21 @@ theorem IsReducedRowEchelon.eq_zero_of_ne_of_isLeadingEntry [LinearOrder m] [LT 
   · exact hA.isRowEchelon hlt hlead.1
 
 end Matrix
+
+/-! ### Properties of row echelon forms -/
+
+namespace Matrix.IsRowEchelon
+
+variable {A : Matrix m m R}
+
+theorem isUpperTriangular [LT m] [WellFoundedLT m] [Zero R] (hA : A.IsRowEchelon) :
+    A.IsUpperTriangular := by
+  intro i
+  induction i using WellFoundedLT.induction with
+  | ind i ih => exact fun j hji ↦ hA hji (ih j hji)
+
+theorem det_eq [DecidableEq m] [Fintype m] [LinearOrder m] [CommRing R] (hA : A.IsRowEchelon) :
+    A.det = ∏ i, A i i :=
+  det_of_isUpperTriangular hA.isUpperTriangular
+
+end Matrix.IsRowEchelon

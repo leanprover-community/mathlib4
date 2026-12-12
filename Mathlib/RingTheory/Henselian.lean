@@ -9,21 +9,25 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Henselian rings
 
 In this file we set up the basic theory of Henselian (local) rings.
-A ring `R` is *Henselian* at an ideal `I` if the following conditions hold:
+A ring `R` is _Henselian_ at an ideal `I` if the following conditions hold:
+
 * `I` is contained in the Jacobson radical of `R`
-* for every polynomial `f` over `R`, with a *simple* root `a₀` over the quotient ring `R/I`,
+* for every polynomial `f` over `R`, with a _simple_ root `a₀` over the quotient ring `R/I`,
   there exists a lift `a : R` of `a₀` that is a root of `f`.
 
-(Here, saying that a root `b` of a polynomial `g` is *simple* means that `g.derivative.eval b` is a
+(Here, saying that a root `b` of a polynomial `g` is _simple_ means that `g.derivative.eval b` is a
 unit. Warning: if `R/I` is not a field then it is not enough to assume that `g` has a factorization
 into monic linear factors in which `X - b` shows up only once; for example `1` is not a simple root
 of `X^2-1` over `ℤ/4ℤ`.)
 
-A local ring `R` is *Henselian* if it is Henselian at its maximal ideal.
+A local ring `R` is _Henselian_ if it is Henselian at its maximal ideal.
 In this case the first condition is automatic, and in the second condition we may ask for
 `f.derivative.eval a ≠ 0`, since the quotient ring `R/I` is a field in this case.
 
@@ -51,11 +55,9 @@ from the residue field to the Henselian ring.
 
 The following gist contains some code sketches in that direction.
 https://gist.github.com/jcommelin/47d94e4af092641017a97f7f02bf9598
-
 -/
 
 public section
-
 
 noncomputable section
 
@@ -64,43 +66,30 @@ universe u v
 open Polynomial IsLocalRing Function List
 open scoped Ring
 
+@[deprecated isLocalHom_of_le_jacobson +typeChanged (since := "2026-10-12")]
 theorem isLocalHom_of_le_jacobson_bot {R : Type*} [CommRing R] (I : Ideal R)
     (h : I ≤ Ideal.jacobson ⊥) : IsLocalHom (Ideal.Quotient.mk I) := by
-  constructor
-  intro a h
-  have : IsUnit (Ideal.Quotient.mk (Ideal.jacobson ⊥) a) := by
-    rw [isUnit_iff_exists_inv] at *
-    obtain ⟨b, hb⟩ := h
-    obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
-    use Ideal.Quotient.mk _ b
-    rw [← (Ideal.Quotient.mk _).map_one, ← (Ideal.Quotient.mk _).map_mul, Ideal.Quotient.eq] at hb ⊢
-    exact h hb
-  obtain ⟨⟨x, y, h1, h2⟩, rfl : x = _⟩ := this
-  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
-  rw [← (Ideal.Quotient.mk _).map_mul, ← (Ideal.Quotient.mk _).map_one, Ideal.Quotient.eq,
-    Ideal.mem_jacobson_bot] at h1 h2
-  specialize h1 1
-  have h1 : IsUnit a ∧ IsUnit y := by simpa using h1
-  exact h1.1
+  rw [Ideal.jacobson_bot] at h
+  exact isLocalHom_of_le_jacobson h
 
-/-- A ring `R` is *Henselian* at an ideal `I` if the following condition holds:
-for every polynomial `f` over `R`, with a *simple* root `a₀` over the quotient ring `R/I`,
+/-- A ring `R` is _Henselian_ at an ideal `I` if the following condition holds:
+for every polynomial `f` over `R`, with a _simple_ root `a₀` over the quotient ring `R/I`,
 there exists a lift `a : R` of `a₀` that is a root of `f`.
 
-(Here, saying that a root `b` of a polynomial `g` is *simple* means that `g.derivative.eval b` is a
+(Here, saying that a root `b` of a polynomial `g` is _simple_ means that `g.derivative.eval b` is a
 unit. Warning: if `R/I` is not a field then it is not enough to assume that `g` has a factorization
 into monic linear factors in which `X - b` shows up only once; for example `1` is not a simple root
 of `X^2-1` over `ℤ/4ℤ`.) -/
 class HenselianRing (R : Type*) [CommRing R] (I : Ideal R) : Prop where
-  jac : I ≤ Ideal.jacobson ⊥
+  jac : I ≤ Ring.jacobson R
   is_henselian :
     ∀ (f : R[X]) (_ : f.Monic) (a₀ : R) (_ : f.eval a₀ ∈ I)
       (_ : IsUnit (Ideal.Quotient.mk I (f.derivative.eval a₀))), ∃ a : R, f.IsRoot a ∧ a - a₀ ∈ I
 
-/-- A local ring `R` is *Henselian* if the following condition holds:
-for every polynomial `f` over `R`, with a *simple* root `a₀` over the residue field,
+/-- A local ring `R` is _Henselian_ if the following condition holds:
+for every polynomial `f` over `R`, with a _simple_ root `a₀` over the residue field,
 there exists a lift `a : R` of `a₀` that is a root of `f`.
-(Recall that a root `b` of a polynomial `g` is *simple* if it is not a double root, so if
+(Recall that a root `b` of a polynomial `g` is _simple_ if it is not a double root, so if
 `g.derivative.eval b ≠ 0`.)
 
 In other words, `R` is local Henselian if it is Henselian at the ideal `I`,
@@ -153,10 +142,7 @@ theorem HenselianLocalRing.TFAE (R : Type u) [CommRing R] [IsLocalRing R] :
 
 instance (R : Type*) [CommRing R] [hR : HenselianLocalRing R] :
     HenselianRing R (maximalIdeal R) where
-  jac := by
-    rw [Ideal.jacobson, le_sInf_iff]
-    rintro I ⟨-, hI⟩
-    exact (eq_maximalIdeal hI).ge
+  jac := (ringJacobson_eq_maximalIdeal R).ge
   is_henselian := by
     intro f hf a₀ h₁ h₂
     refine HenselianLocalRing.is_henselian f hf a₀ h₁ ?_
@@ -169,7 +155,7 @@ instance (R : Type*) [CommRing R] [hR : HenselianLocalRing R] :
 /-- A ring `R` that is `I`-adically complete is Henselian at `I`. -/
 instance (priority := 100) IsAdicComplete.henselianRing (R : Type*) [CommRing R] (I : Ideal R)
     [IsAdicComplete I R] : HenselianRing R I where
-  jac := IsAdicComplete.le_jacobson_bot _
+  jac := IsAdicComplete.le_jacobson _
   is_henselian := by
     intro f _ a₀ h₁ h₂
     classical
@@ -198,7 +184,7 @@ instance (priority := 100) IsAdicComplete.henselianRing (R : Type*) [CommRing R]
         exact (ih.eval f).trans h₁
       have hf'c : ∀ n, IsUnit (f'.eval (c n)) := by
         intro n
-        have := isLocalHom_of_le_jacobson_bot I (IsAdicComplete.le_jacobson_bot I)
+        have := isLocalHom_of_le_jacobson (IsAdicComplete.le_jacobson I)
         apply IsUnit.of_map (Ideal.Quotient.mk I)
         convert h₂ using 1
         exact SModEq.def.mp ((hc_mod n).eval _)

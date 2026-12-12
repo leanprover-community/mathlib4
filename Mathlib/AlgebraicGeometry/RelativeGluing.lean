@@ -8,10 +8,13 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relative gluing
 
-In this file we show a relative gluing lemma (see https://stacks.math.columbia.edu/tag/01LH):
+In this file we show a relative gluing lemma (see {url}`https://stacks.math.columbia.edu/tag/01LH`):
 If `{Uᵢ}` is a locally directed open cover of `S` and we have a compatible family of `Xᵢ` over `Uᵢ`,
 the `Xᵢ` glue to a morphism `f : X ⟶ S` such that `Xᵢ ≅ f⁻¹ Uᵢ`.
 -/
@@ -24,7 +27,6 @@ open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
-set_option backward.defeqAttrib.useBackward true in
 lemma Scheme.isLocallyDirected_of_equifibered_of_injective {J : Type*} [Category J]
     {F G : J ⥤ Scheme.{u}} (s : F ⟶ G) [Quiver.IsThin J] (hs : s.Equifibered)
     (H : ∀ {i j} (hij : i ⟶ j), Function.Injective (F.map hij))
@@ -59,12 +61,14 @@ variable {S : Scheme.{u}} (𝒰 : S.OpenCover) [Category 𝒰.I₀] [𝒰.Locall
 /--
 A relative gluing datum over a locally directed cover `𝒰` of `S` is a scheme `Xᵢ` for every
 `i : 𝒰.I₀` and natural maps `Xᵢ ⟶ Uᵢ` such that for every `i ⟶ j`, the diagram
+
 ```
 Xᵢ --> Uᵢ
 |      |
 v      v
 Xⱼ --> Uⱼ
 ```
+
 is a pullback square. We bundle this in the form of a functor and an equifibered natural
 transformation.
 The `Xᵢ` then glue to a scheme over `S`
@@ -119,7 +123,6 @@ noncomputable def toBase : d.glued ⟶ S :=
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma ι_toBase (i : 𝒰.I₀) :
     colimit.ι d.functor i ≫ d.toBase = d.natTrans.app i ≫ 𝒰.f i := by

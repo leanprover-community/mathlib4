@@ -9,6 +9,9 @@ public meta import Lean.Elab.Declaration
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Suppressing compilation to executable code in a file or in a section
 

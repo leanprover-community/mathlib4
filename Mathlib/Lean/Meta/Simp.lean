@@ -20,7 +20,7 @@ public section
 open Lean Elab.Tactic
 
 def Lean.PHashSet.toList.{u} {α : Type u} [BEq α] [Hashable α] (s : Lean.PHashSet α) : List α :=
-  s.1.toList.map (·.1)
+  s.set.toList.map (·.1)
 
 namespace Lean
 
@@ -161,7 +161,8 @@ def getAllSimpAttrs (decl : Name) : CoreM (Array Name) := do
       simpAttrs := simpAttrs.push simpAttr
   return simpAttrs
 
-/-- Run `e` while the entries in `declNames` are erased from the `simp` set, while preserving the
+/--
+Run `e` while the entries in `declNames` are erased from the `simp` set, while preserving the
 rest of the `simp` configuration.
 
 Performance note: the code in `e` will be run with a new cache (which is discarded at the end of the

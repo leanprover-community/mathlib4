@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kraft's Inequality
 
@@ -30,7 +33,7 @@ codewords follows by bounding every finite partial sum.
 
 ## References
 
-* Cover and Thomas, *Elements of Information Theory*, Chapter 5.
+* {cite "coverthomas2006"}[T. M. Cover, J. A. Thomas, _Elements of information theory_], Chapter 5.
 -/
 
 public section
@@ -44,8 +47,8 @@ theorem IsPrefixFree.finsetSum_one_div_card_pow_length_le_one
     {S : Finset (List α)} (hS : IsPrefixFree (S : Set (List α))) :
     ∑ w ∈ S, (1 / (Fintype.card α : ℝ)) ^ w.length ≤ 1 := by
   by_cases hε : [] ∈ S
-  · have hS' : S = {[]} := by
-      exact_mod_cast hS.eq_singleton_empty_of_empty_mem hε
+  · have hS' : S = {[]} :=
+      mod_cast hS.eq_singleton_empty_of_empty_mem hε
     simp [hS']
   · exact (hS.isUniquelyDecodable hε).finsetSum_one_div_card_pow_length_le_one
 

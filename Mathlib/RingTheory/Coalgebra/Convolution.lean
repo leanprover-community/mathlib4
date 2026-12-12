@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convolution product on linear maps from a coalgebra to an algebra
 
@@ -25,6 +28,7 @@ f * g = f g
          δ
          |
 ```
+
 diagrammatically, where `μ` stands for multiplication and `δ` for comultiplication.
 
 ## Implementation notes
@@ -197,7 +201,7 @@ instance convAlgebra [CommSemiring S] [Algebra S A] [SMulCommClass R S A] :
   .ofModule smul_mul_assoc mul_smul_comm
 
 @[simp]
-lemma convAlgebraMap_apply [CommSemiring S] [Algebra S A] [SMulCommClass R S A] (s : S) (c : C) :
+lemma convAlgebraMap_apply [CommSemiring S] [Algebra S A] (s : S) (c : C) :
     algebraMap S (WithConv (C →ₗ[R] A)) s c = s • algebraMap R A (counit c) := rfl
 
 end Semiring

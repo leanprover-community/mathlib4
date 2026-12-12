@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2026 Q5
 

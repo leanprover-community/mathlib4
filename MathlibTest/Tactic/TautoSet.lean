@@ -8,7 +8,6 @@ import Mathlib.Tactic.TautoSet
 
 variable {α : Type} {A B C D E : Set α}
 
-
 example (h : B ∪ C ⊆ A ∪ A) : B ⊆ A := by tauto_set
 example (h : B ∩ B ∩ C ⊇ A) : A ⊆ B := by tauto_set
 example (hABC : A ⊆ B ∪ C) (hCD : C ⊆ D): A ⊆ B ∪ D := by tauto_set
@@ -70,7 +69,23 @@ example (hAB : A ⊆ B) (hBC : B ⊆ C) (hCD : C ⊆ D) (hDE : D = E) (hEA : E �
     (Aᶜ ∩ B ∪ (C ∩ Bᶜ)ᶜ ∩ (Eᶜ ∪ A))ᶜ ∩ (B ∪ Eᶜᶜ)ᶜ =
     (Dᶜ ∩ C ∪ (B ∩ Aᶜ)ᶜ ∩ (Eᶜ ∪ E))ᶜ ∩ (D ∪ Cᶜᶜ)ᶜ := by tauto_set
 
+/-!
+`tauto_set` must not specialize the auxiliary local
+declaration for the theorem currently being elaborated.
+-/
+example : ∀ x : ℕ, {x} ⊆ Set.univ := by
+  intro x
+  tauto_set
 
+example : ∀ x : ℕ, x ≠ 0 → {x} ⊆ Set.univ := by
+  intro x hx
+  tauto_set
+
+example : ∀ x : ℕ, x ≠ 0 → x = x := by
+  intro x hx
+  have : ({x} : Set Nat) ⊆ Set.univ := by
+    tauto_set
+  rfl
 
 /-
   Examples from the Matroid Decomposition Theorem Verification,

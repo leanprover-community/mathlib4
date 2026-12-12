@@ -6,8 +6,8 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
-public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
@@ -15,24 +15,27 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Algebra.Ring.Ideal
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Compact Hausdorff Rings
 
 ## Main results
-- `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
+
+* `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
   Compact Hausdorff Artinian rings are finite (and thus discrete).
-- `Ideal.isOpen_of_isMaximal`:
+* `Ideal.isOpen_of_isMaximal`:
   Maximal ideals are open in compact Hausdorff Noetherian rings.
-- `IsLocalRing.isOpen_iff_finite_quotient`:
+* `IsLocalRing.isOpen_iff_finite_quotient`:
   An ideal in a compact Hausdorff Noetherian local ring is open iff it has finite index.
-- `IsDedekindDomain.isOpen_iff`:
+* `IsDedekindDomain.isOpen_iff`:
   An ideal in a compact Hausdorff Dedekind domain (that is not a field) is open iff it is non-zero.
 
-## Future projects
+## TODO
+
 Show that compact Hausdorff rings are totally disconnected and linearly topologized.
 See https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite
-
 -/
 
 public section
@@ -49,11 +52,11 @@ namespace IsArtinianRing
 apply to every `Finite` goal, causing slowly failing typeclass search in some cases. -/
 theorem finite_of_compactSpace_of_t2Space [IsArtinianRing R] :
     Finite R := by
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := R)
+  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson R
   have H : (∏ p : PrimeSpectrum R, p.asIdeal) ^ n = ⊥ := by
     rw [← le_bot_iff, ← Ideal.zero_eq_bot, ← hn]
     gcongr
-    rw [Ideal.jacobson_bot, Ring.jacobson_eq_sInf_isMaximal, le_sInf_iff]
+    rw [Ring.jacobson_eq_sInf_isMaximal, le_sInf_iff]
     exact fun I hI ↦ Ideal.prod_le_inf.trans
       (Finset.inf_le (b := PrimeSpectrum.mk I hI.isPrime) (by simp))
   have := Ideal.finite_quotient_prod (R := R) PrimeSpectrum.asIdeal Finset.univ
@@ -120,7 +123,7 @@ lemma IsDedekindDomain.isOpen_of_ne_bot
     IsOpen (X := R) I := by
   rw [← Ideal.finprod_heightOneSpectrum_factorization hI,
     finprod_eq_finsetProd_of_mulSupport_subset _
-      (s := (Ideal.hasFiniteMulSupport hI).toFinset) (by simp)]
+      (s := (Ideal.hasFiniteMulSupport I).toFinset) (by simp)]
   refine @AddSubgroup.isOpen_of_isClosed_of_finiteIndex _ _ _ _ (Submodule.toAddSubgroup _)
     ?_ (IsNoetherianRing.isClosed_ideal _)
   refine @AddSubgroup.finiteIndex_of_finite_quotient _ _ _ ?_

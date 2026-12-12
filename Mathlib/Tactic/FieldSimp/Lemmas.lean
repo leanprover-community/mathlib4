@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Ring.Int.Parity -- shake: keep (Qq dependency)
 
 /-! # Lemmas for the `field_simp` tactic
-
 -/
 
 public section
@@ -100,7 +99,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
 lemma zpow'_ofNat (a : α) {n : ℕ} (hn : n ≠ 0) : zpow' a n = a ^ n := by
   rw [zpow'_of_ne_zero_right]
   · simp
-  exact_mod_cast hn
+  exact mod_cast hn
 
 end
 
@@ -173,7 +172,7 @@ theorem lt_eq_cancel_lt {M : Type*} [MonoidWithZero M] [PartialOrder M] [PosMulS
   apply Iff.eq
   exact mul_lt_mul_iff_of_pos_left HL
 
-/-! ### Theory of lists of pairs (exponent, atom)
+/-! ## Theory of lists of pairs (exponent, atom)
 
 This section contains the lemmas which are orchestrated by the `field_simp` tactic
 to prove goals in fields.  The basic object which these lemmas concern is `NF M`, a type synonym
@@ -376,7 +375,7 @@ theorem eval_cons_eq_eval_of_eq_of_eq [CommGroupWithZero M] (r : ℤ) (x : M) {t
 end NF
 end
 
-/-! ### Negations of algebraic operations -/
+/-! ## Negations of algebraic operations -/
 
 @[expose] public meta section Sign
 open Lean Qq

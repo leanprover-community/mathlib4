@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Topology.UniformSpace.OfFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform structure induced by an absolute value
 
@@ -19,7 +22,7 @@ follows exactly the same path.
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _Topologie générale_]
 
 ## Tags
 
@@ -46,6 +49,6 @@ def uniformSpace : UniformSpace R :=
 
 theorem hasBasis_uniformity :
     𝓤[abv.uniformSpace].HasBasis ((0 : 𝕜) < ·) fun ε => { p : R × R | abv (p.2 - p.1) < ε } :=
-  UniformSpace.hasBasis_ofFun (exists_gt _) _ _ _ _ _
+  UniformSpace.hasBasis_ofFun (exists_gt _) ..
 
 end AbsoluteValue

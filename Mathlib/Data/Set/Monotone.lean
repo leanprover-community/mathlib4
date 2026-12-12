@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Function
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotone functions over sets
 -/
@@ -19,8 +22,7 @@ open Equiv Equiv.Perm Function
 
 namespace Set
 
-
-/-! ### Congruence lemmas for monotonicity and antitonicity -/
+/-! ## Congruence lemmas for monotonicity and antitonicity -/
 section Order
 
 variable {s : Set α} {f₁ f₂ : α → β} [Preorder α] [Preorder β]
@@ -56,7 +58,7 @@ theorem EqOn.congr_strictAntiOn (h : s.EqOn f₁ f₂) : StrictAntiOn f₁ s ↔
 
 end Order
 
-/-! ### Monotonicity lemmas -/
+/-! ## Monotonicity lemmas -/
 section Mono
 
 variable {s s₂ : Set α} {f : α → β} [Preorder α] [Preorder β]
@@ -97,17 +99,15 @@ lemma monotoneOn_insert_iff {a : α} :
 lemma antitoneOn_insert_iff {a : α} :
     AntitoneOn f (insert a s) ↔
       (∀ b ∈ s, b ≤ a → f a ≤ f b) ∧ (∀ b ∈ s, a ≤ b → f b ≤ f a) ∧ AntitoneOn f s :=
-  @monotoneOn_insert_iff α βᵒᵈ _ _ _ _ _
+  @monotoneOn_insert_iff α βᵒᵈ ..
 
 end Mono
 
 end Set
 
-
-
 open Function
 
-/-! ### Monotone -/
+/-! ## Monotone -/
 namespace Monotone
 
 variable [Preorder α] [Preorder β] {f : α → β}
@@ -154,7 +154,7 @@ lemma strictMonoOn_insert_iff {a : α} :
 lemma strictAntiOn_insert_iff {a : α} :
     StrictAntiOn f (insert a s) ↔
        (∀ b ∈ s, b < a → f a < f b) ∧ (∀ b ∈ s, a < b → f b < f a) ∧ StrictAntiOn f s :=
-  @strictMonoOn_insert_iff α βᵒᵈ _ _ _ _ _
+  @strictMonoOn_insert_iff α βᵒᵈ ..
 
 lemma strictMonoOn_insert_iff_of_forall_le {a : α} (ha : ∀ x ∈ s, x ≤ a) :
     StrictMonoOn f (insert a s) ↔ (∀ b ∈ s, b < a → f b < f a) ∧ StrictMonoOn f s := by

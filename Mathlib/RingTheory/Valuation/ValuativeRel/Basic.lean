@@ -9,8 +9,10 @@ public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.Tactic.Continuity
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Valuative Relations
 
 In this file we introduce a class called `ValuativeRel R` for a ring `R`.
@@ -18,29 +20,28 @@ This bundles a relation `vle : R → R → Prop` on `R` which mimics a
 preorder on `R` arising from a valuation.
 We introduce the notation `x ≤ᵥ y` for this relation.
 
-Recall that the equivalence class of a valuation is *completely* characterized by
+Recall that the equivalence class of a valuation is _completely_ characterized by
 such a preorder. Thus, we can think of `ValuativeRel R` as a way of
 saying that `R` is endowed with an equivalence class of valuations.
 
 ## Main Definitions
 
-- `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
+* `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
   ring, this is equivalent to fixing an equivalence class of valuations on `R`.
   Use the notation `x ≤ᵥ y` for this relation.
-- `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
+* `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
   taking values in `ValuativeRel.ValueGroupWithZero R`.
-- Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
+* Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
   ensures that the relation `x ≤ᵥ y` is equivalent to `v x ≤ v y`. Note that
   it is possible to have `[v.Compatible]` and `[w.Compatible]` for two different valuations on `R`.
-- Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
+* Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
   `[ValuativeExtension A B]` ensures that the algebra map `A → B` is compatible with the valuations
   on `A` and `B`. For example, this can be used to talk about extensions of valued fields.
-
 
 ## Remark
 
 The last two axioms in `ValuativeRel`, namely `vle_mul_cancel` and `not_vle_one_zero`, are
-used to ensure that we have a well-behaved valuation taking values in a *value group* (with zero).
+used to ensure that we have a well-behaved valuation taking values in a _value group_ (with zero).
 In principle, it should be possible to drop these two axioms and obtain a value monoid,
 however, such a value monoid would not necessarily embed into an ordered abelian group with zero.
 Similarly, without these axioms, the support of the valuation need not be a prime ideal.
@@ -56,6 +57,7 @@ The `ValuativeRel` class should eventually replace the existing `Valued` typecla
 Once such a refactor happens, `ValuativeRel` could be renamed to `Valued`.
 
 ## TODO
+
 Split this file. For instance, the universal properties of `ValueGroupWithZero` and definition of
 `IsRankLeOne` could be separated out.
 -/
@@ -488,8 +490,9 @@ instance : CommMonoidWithZero (ValueGroupWithZero R) where
   mul_comm a b := by
     induction a using ValueGroupWithZero.ind
     induction b using ValueGroupWithZero.ind
-    apply ValuativeRel.ValueGroupWithZero.sound <;>
-    · simp only [Submonoid.coe_mul]
+    apply ValuativeRel.ValueGroupWithZero.sound
+    all_goals
+      simp only [Submonoid.coe_mul]
       nth_grw 2 [veq_mul_comm]
       nth_grw 6 [veq_mul_comm]
   npow n := ValueGroupWithZero.lift (fun a b => ValueGroupWithZero.mk (a ^ n) (b ^ n)) <| by
@@ -704,7 +707,7 @@ def ofValuation
   not_vle_one_zero := by simp
   vle_mul_comm := by simp [map_mul, mul_comm]
 
-lemma _root_.Valuation.Compatible.ofValuation
+instance _root_.Valuation.Compatible.ofValuation
     {S Γ : Type*} [Ring S]
     [LinearOrderedCommGroupWithZero Γ]
     (v : Valuation S Γ) :
@@ -724,6 +727,11 @@ variable {v₁ v₂} in
 lemma _root_.Valuation.IsEquiv.compatible (h : v₁.IsEquiv v₂) : v₂.Compatible where
   vle_iff_le x y := by
     rw [Valuation.Compatible.vle_iff_le (v := v₁), h]
+
+lemma isEquiv_ofValuation {S Γ : Type*} [Ring S] [LinearOrderedCommGroupWithZero Γ]
+    (v : Valuation S Γ) : v.IsEquiv (ofValuation v).valuation := by
+  let := ofValuation v
+  exact isEquiv v (ofValuation v).valuation
 
 end Valuation
 
@@ -751,13 +759,17 @@ lemma vlt_one_iff : x <ᵥ 1 ↔ v x < 1 := by simp [v.vlt_iff_lt]
 lemma one_vle_iff : 1 ≤ᵥ x ↔ 1 ≤ v x := by simp [v.vle_iff_le]
 lemma one_vlt_iff : 1 <ᵥ x ↔ 1 < v x := by simp [v.vlt_iff_lt]
 
+theorem _root_.Valuation.compatible_iff_isEquiv (v : Valuation R Γ₀) :
+    v.Compatible ↔ v.IsEquiv (valuation R) :=
+  ⟨fun _ ↦ isEquiv _ _, fun h ↦ h.symm.compatible⟩
+
 @[simp]
-lemma apply_posSubmonoid_ne_zero (x : posSubmonoid R) : v (x : R) ≠ 0 := by
+lemma apply_posSubmonoid_ne_zero (x : posSubmonoid R) : v x ≠ 0 := by
   simp [(isEquiv v (valuation R)).eq_zero, valuation_posSubmonoid_ne_zero]
 
 @[simp]
 lemma apply_posSubmonoid_pos (x : posSubmonoid R) : 0 < v x :=
-  zero_lt_iff.mpr <| v.apply_posSubmonoid_ne_zero x
+  (v.apply_posSubmonoid_ne_zero x).pos
 
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) [v.Compatible]
 
@@ -932,7 +944,7 @@ class IsRankLeOne where
   nonempty : Nonempty (RankLeOneStruct R)
 
 variable (R) in
-/-- We say that a valuative relation on a ring is *nontrivial* if the
+/-- We say that a valuative relation on a ring is _nontrivial_ if the
   value group-with-zero is nontrivial, meaning that it has an element
   which is different from 0 and 1. -/
 class IsNontrivial where
@@ -942,8 +954,8 @@ lemma IsNontrivial.exists_lt_one [IsNontrivial R] :
     ∃ γ : ValueGroupWithZero R, 0 < γ ∧ γ < 1 := by
   obtain ⟨γ, h0, h1⟩ := IsNontrivial.condition (R := R)
   obtain h1 | h1 := lt_or_lt_iff_ne.mpr h1
-  · exact ⟨γ, zero_lt_iff.mpr h0, h1⟩
-  · exact ⟨γ⁻¹, by simpa [zero_lt_iff], by simp [inv_lt_one_iff₀, h0, h1]⟩
+  · exact ⟨γ, h0.pos, h1⟩
+  · exact ⟨γ⁻¹, by simpa [pos_iff_ne_zero], by simp [inv_lt_one_iff₀, h0, h1]⟩
 
 lemma isNontrivial_iff_nontrivial_units :
     IsNontrivial R ↔ Nontrivial (ValueGroupWithZero R)ˣ := by
@@ -1090,6 +1102,7 @@ lemma embed_mk [v.Compatible] (x : R) (s : posSubmonoid R) :
 
 /--
 The triangle in the following diagram is commutative:
+
 ```
       restrict₀ v                embedding
     R –––––––––––> ValueGroup₀ v –––––––––> Γ
@@ -1099,6 +1112,7 @@ The triangle in the following diagram is commutative:
     ∨             /
 ValueGroupWithZero R
 ```
+
 where the first row is the map `v` factored through its image group (with zero) in `Γ`.
 -/
 @[simp]
@@ -1110,6 +1124,7 @@ lemma embed_valuation_eq_restrict₀ [v.Compatible] (x : R) :
 /--
 When `v` is `valuation R`, in the following commutative diagram where the first row is the map `v`
 factored through its image group (with zero),
+
 ```
                                  embedding
     R –––––––––––> ValueGroup₀ v –––––-–––> ValueGroupWithZero R
@@ -1119,6 +1134,7 @@ factored through its image group (with zero),
     ∨             /
 ValueGroupWithZero R
 ```
+
 the map from `ValueGroupWithZero R` to itself is identity.
 -/
 @[simp]
@@ -1135,12 +1151,13 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
   rw [← embedding_strictMono.lt_iff_lt]
   simp only [map_div₀]
   rw [div_lt_div_iff₀] at h ⊢
-  any_goals simp only [zero_lt_iff, ne_eq, Valuation.apply_posSubmonoid_ne_zero, not_false_eq_true]
+  any_goals
+    simp only [pos_iff_ne_zero, ne_eq, Valuation.apply_posSubmonoid_ne_zero, not_false_eq_true]
   · rw [← map_mul, ← map_mul, (isEquiv (valuation R) v).lt_iff_lt] at h
     simp only [embed, coe_mk, ZeroHom.coe_mk, lift_valuation,
       OneMemClass.coe_one, map_one, div_one]
-    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.1,
-      embedding_restrict₀ s.1]
+    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.val,
+      embedding_restrict₀ s.val]
     simpa using h
   · simp [restrict₀_apply, embed]
   · simp [restrict₀_apply, embed]
@@ -1148,6 +1165,7 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
 /--
 When we have `h : w.IsEquiv v`, the image group (with zero) of `v` is
 isomorphic to that of `w` via `h.orderMonoidIso`. Then the following diagram is commutative:
+
 ```
               ValueGroup₀ w
                 ∧      |
@@ -1161,20 +1179,21 @@ ValueGroupWithZero R   | h.orderMonoidIso
 ```
 -/
 @[simp]
-theorem orderMonoidIso_embed [v.Compatible] {Γ' : Type*} [LinearOrderedCommGroupWithZero Γ']
+theorem orderMonoidIso₀_embed [v.Compatible] {Γ' : Type*} [LinearOrderedCommGroupWithZero Γ']
     (w : Valuation R Γ') [w.Compatible] (x : ValueGroupWithZero R) (h : w.IsEquiv v) :
-    h.orderMonoidIso
-    (embed w x) = embed v x := by
+    h.orderMonoidIso₀ (embed w x) = embed v x := by
   simp only [embed, coe_mk, ZeroHom.coe_mk]
   induction x using ValueGroupWithZero.ind with
-  | mk r s => simp [Valuation.IsEquiv.orderMonoidIso_spec₀]
+  | mk r s => simp [Valuation.IsEquiv.orderMonoidIso₀_spec₀]
+
+@[deprecated (since := "2026-10-08")] alias orderMonoidIso_embed := orderMonoidIso₀_embed
 
 /-- If a valuation `v` is compatible with the valuative relation, then `ValueGroupWithZero R`
 is isomorphic to the image group (with zero) of `v` as an ordered group with zero. -/
 noncomputable
 def orderMonoidIso [v.Compatible] : ValueGroupWithZero R ≃*o v.ValueGroup₀ where
   __ := embed v
-  invFun x := embedding ((isEquiv v (valuation R)).orderMonoidIso x)
+  invFun x := embedding ((isEquiv v (valuation R)).orderMonoidIso₀ x)
   left_inv x := by simp
   right_inv := Function.rightInverse_of_injective_of_leftInverse
       (by rw [← Function.comp_def, EquivLike.injective_comp]
@@ -1241,7 +1260,7 @@ we say that `B|A` is a valuative extension if the valuative relation on `A` is
 induced by the one on `B`. -/
 class ValuativeExtension (A B : Type*) [CommSemiring A] [Semiring B] [ValuativeRel A]
     [ValuativeRel B] [Algebra A B] where
-  vle_iff_vle (a b : A) : algebraMap A B a ≤ᵥ algebraMap A B b ↔ a ≤ᵥ b
+  vle_iff_vle {a b : A} : algebraMap A B a ≤ᵥ algebraMap A B b ↔ a ≤ᵥ b
 
 namespace ValuativeExtension
 
@@ -1254,8 +1273,15 @@ section Semiring
 variable [CommSemiring A] [Semiring B] [ValuativeRel A] [ValuativeRel B]
   [Algebra A B] [ValuativeExtension A B]
 
-lemma vlt_iff_vlt {a b : A} : algebraMap A B a <ᵥ algebraMap A B b ↔ a <ᵥ b := by
-  rw [← not_vle, vle_iff_vle, not_vle]
+attribute [simp] vle_iff_vle
+
+@[simp]
+lemma vlt_iff_vlt {a b : A} : algebraMap A B a <ᵥ algebraMap A B b ↔ a <ᵥ b :=
+  vle_iff_vle.not
+
+@[simp]
+lemma veq_iff_veq {a b : A} : algebraMap A B a =ᵥ algebraMap A B b ↔ a =ᵥ b :=
+  vle_iff_vle.and vle_iff_vle
 
 variable (A B) in
 /-- The morphism of `posSubmonoid`s associated to an algebra map.

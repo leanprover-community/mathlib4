@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Function.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `choose` tactic
 
@@ -41,8 +44,6 @@ def mkSometimes (u : Level) (α nonemp p : Expr) :
       (mkApp4 (Expr.const ``Function.sometimes [Level.zero, u]) t α nonemp val',
       mkApp7 (Expr.const ``Function.sometimes_spec [u]) t α nonemp p val' e spec)
   else pure (val, spec)
-
-@[deprecated (since := "2026-05-27")] alias mk_sometimes := mkSometimes
 
 /-- Results of searching for nonempty instances,
 to eliminate dependencies on propositions (`choose!`).
@@ -85,10 +86,10 @@ syntax chooseBinder := binderIdent <|> Batteries.ExtendedBinder.extBinderParenth
 
 open Batteries.ExtendedBinder in
 /-- Parse a `choose` argument from `chooseBinder` syntax. Accepts:
-- `x` - plain identifier
-- `_` - anonymous
-- `(x : T)` - identifier with type annotation
-- `(_ : T)` - anonymous with type annotation -/
+* `x` - plain identifier
+* `_` - anonymous
+* `(x : T)` - identifier with type annotation
+* `(_ : T)` - anonymous with type annotation -/
 def parseChooseArg (stx : TSyntax ``chooseBinder) : MetaM ChooseArg := do
   match stx with
   | `(chooseBinder| $id:binderIdent) => return parseBinderIdent id
@@ -108,9 +109,9 @@ where
 `(h : ∀ xs, p xs ∧ q xs) ⊢ g` to `(d : ∀ xs, p xs) ⊢ (s : ∀ xs, q xs) → g`.
 `choose1` returns a tuple of
 
-- the error result (see `ElimStatus`)
-- the data new free variable that was "chosen"
-- the new goal (which contains the spec of the data as domain of an arrow type)
+* the error result (see `ElimStatus`)
+* the data new free variable that was "chosen"
+* the new goal (which contains the spec of the data as domain of an arrow type)
 
 If `nondep` is true and `α` is inhabited, then it will remove the dependency of `d` on
 all propositional assumptions in `xs`. For example if `ys` are propositions then
@@ -236,7 +237,6 @@ def elabChoose (nondep : Bool) (h : Option Expr) :
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
-
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -249,11 +249,13 @@ which will effectively cause `choose` to start with an `intro hyp`.
 
 Like `intro`, the `choose` tactic supports type annotations to specify the expected type
 of the introduced variables. This is useful for documentation and for catching mistakes early:
+
 ```
 example (h : ∃ n : ℕ, n > 0) : True := by
   choose (n : ℕ) (hn : n > 0) using h
   trivial
 ```
+
 If the provided type does not match the actual type, an error is raised.
 
 Examples:

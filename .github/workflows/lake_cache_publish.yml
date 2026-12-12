@@ -1,0 +1,459 @@
+name: Publish Lake cache
+
+# Publishes Lake's cache of each master commit that "continuous integration"
+# built, to the bucket that https://lakecache.mathlib.org serves. The cache
+# covers mathlib and each package of its manifest. `Cache/Lake.lean` defines
+# the layout of the bucket.
+#
+# - `stage` runs Mathlib code and holds no credential. It gets the build from
+#   the legacy cache of the same commit, so Lake compiles nothing and only
+#   packs the modules into its artifact cache.
+# - `publish` uploads the staged files with a short-lived credential from the
+#   cache broker.
+# - `consume` builds a project that requires mathlib at the published commit,
+#   on Linux, macOS and Windows.
+# - `report_failure` posts to Zulip when a run on master fails.
+#
+# Each completed run of "continuous integration" on master starts a run of
+# master's copy of this file, which publishes to production.
+#
+# For testing:
+# A dispatch from a `ci-dev/*` branch runs the branch's copy of this file and
+# publishes the branch head to a scratch bucket. Users never read that bucket,
+# because mathlib's lakefile points to the production bucket. The `consume` job
+# reads it through its own Lake configuration.
+# For quick experiments, the branch should leave `Mathlib.lean`, `Mathlib/`,
+# `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` as on a cached
+# master commit, so the `stage` job can fetch from the cache and avoid
+# compiling.
+
+on:
+  workflow_run:
+    workflows: ["continuous integration"]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+
+# Runs for different commits can overlap. They write different revision files,
+# and an artifact's path is its content hash, so they write identical artifacts.
+
+permissions:
+  contents: read
+
+env:
+  BUILT_SHA: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
+  MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
+  MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+
+jobs:
+  stage:
+    name: Stage Lake cache
+    # `workflow_run` identifies the triggering workflow only by its name and
+    # branch name. The condition admits only successful push runs in this
+    # repository.
+    if: >-
+      github.repository == 'leanprover-community/mathlib4'
+      && (github.event_name == 'workflow_dispatch'
+        || (github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'push'
+          && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: pr
+    timeout-minutes: 90
+    # This job uses the actions and the landrun sandbox of the `build` job in
+    # `build_template.yml`. It runs Mathlib code, so it gets no credential and
+    # no OIDC token.
+    # The `publish` job reads its result as data. `actions: read` lets
+    # get-cache download the `cache-snapshot` artifact from master's runs.
+    permissions:
+      contents: read
+      actions: read
+    env:
+      # Lake's cache of the workspace, relative to `pr-branch`.
+      LAKE_CACHE_DIR: .lake/cache
+      # Turns off Lake's automatic download of cloud builds, as in `build_template.yml`.
+      LAKE_NO_CACHE: true
+    defaults:
+      run:
+        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
+    steps:
+      # Checks that the commit is on master, because the `branches` filter also
+      # matches a tag named `master`. For a dispatch, checks that the scratch
+      # read URL, which `consume` needs, is set.
+      - name: Check the built commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch ]]; then
+            if [[ -z "${SCRATCH_GET_URL}" ]]; then
+              echo "::error::A dispatch publishes to the scratch area, and MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset."
+              exit 1
+            fi
+            exit 0
+          fi
+          master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/branches/master" --jq .commit.sha)"
+          status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BUILT_SHA}...${master_sha}?per_page=1" --jq .status)"
+          if [[ "${status}" != "identical" && "${status}" != "ahead" ]]; then
+            echo "::error::${BUILT_SHA} is not on master (compare status: ${status})."
+            exit 1
+          fi
+
+      - name: Checkout local actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false
+
+      - name: Set up build environment
+        uses: ./workflow-actions/.github/actions/setup-build-env
+        with:
+          pr_branch_ref: ${{ env.BUILT_SHA }}
+
+      - name: Get cache
+        uses: ./workflow-actions/.github/actions/get-cache
+        with:
+          working_directory: pr-branch
+          cache_bin: ../tools-branch/.lake/build/bin/cache
+
+      # Writes the dependency names for the next step, whose sandbox has no
+      # `jq`. The staging directory must exist before a landrun step can write
+      # it.
+      - name: Prepare the dependency list and staging directory
+        shell: bash
+        run: |
+          jq -r '.packages[] | select(.type == "git") | .name' pr-branch/lake-manifest.json \
+            > pr-branch/.lake/lake-deps.txt
+          mkdir -p lake-cache-staging
+
+      # `lake build -o` writes the mappings of mathlib, then of each dependency
+      # at mathlib's pins (`--package`). The modules are already built, so Lake
+      # only packs their outputs into its artifact cache. A dependency's
+      # targets are all its default modules, also those that mathlib does not
+      # import. They build as modules, so no executable links.
+      - name: Record the mappings
+        env:
+          # Enables Lake's artifact cache for every package in the workspace,
+          # dependencies included.
+          LAKE_ARTIFACT_CACHE: true
+        run: |
+          cd pr-branch
+          lake build Mathlib -o .lake/lake-outputs/mathlib.jsonl 2>&1 | tee .lake/lake-build.log
+          echo "Built: $(grep -cE '\] Built ' .lake/lake-build.log || true)"
+          while read -r name; do
+            mods="$(lake query "@$name:defaultModules" | sed 's/^/+/')"
+            lake build $mods --package="$name" -o ".lake/lake-outputs/$name.jsonl"
+          done < .lake/lake-deps.txt
+
+      # One directory per package, the input layout of `cache put --lake-cache`.
+      - name: Stage the packages
+        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --rw lake-cache-staging/ --env PATH --env HOME --env CI --env LAKE_CACHE_DIR -- bash -euxo pipefail {0}
+        run: |
+          cd pr-branch
+          for outputs in .lake/lake-outputs/*.jsonl; do
+            name="$(basename "$outputs" .jsonl)"
+            lake cache stage "$outputs" "../lake-cache-staging/$name"
+          done
+          du -sh ../lake-cache-staging
+
+      # The staging directory is uploaded as is, so it must hold only regular
+      # files.
+      - name: Check the staging contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          other=$(find lake-cache-staging -mindepth 1 ! -type f ! -type d)
+          if [ -n "${other}" ]; then
+            echo "::error::lake-cache-staging contains entries that are not regular files:"
+            echo "${other}"
+            exit 1
+          fi
+
+      - name: Upload the staging directory
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lake-cache-staging
+          path: lake-cache-staging/
+          # The `.ltar` files are already zstd-compressed.
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    name: Publish Lake cache
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The environment selects the bucket and pins the OIDC `sub` claim. The
+    # cache broker grants the token of each environment write access to its own
+    # bucket. `lake-cache-upload-master` admits only master, and
+    # `lake-cache-upload-scratch` admits only `ci-dev/**` branches.
+    environment:
+      name: ${{ github.event_name == 'workflow_dispatch' && 'lake-cache-upload-scratch' || 'lake-cache-upload-master' }}
+      deployment: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      LAKE_NO_CACHE: true
+    steps:
+      - name: Download the staging directory
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lake-cache-staging
+          path: ${{ runner.temp }}/lake-cache-staging
+
+      # The cache tool comes from the built commit.
+      - name: Checkout the built commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BUILT_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Configure Lean
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          reinstall-transient-toolchain: true
+
+      # `cache put --lake-cache` needs curl 8.20 or later, which is newer than
+      # the curl of the runner.
+      - name: Install curl
+        env:
+          PINNED_CURL_RELEASE: v8.23.0
+          PINNED_CURL_SHA256: 83a56256434a3d3f6edbdad2cbdb1f23a44fe8fd52968d18ab57763fdc0afba0
+        run: |
+          dir="$RUNNER_TEMP/curl-install"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl -fsSL --retry 5 -o curl \
+            "https://github.com/leanprover-community/static-curl/releases/download/${PINNED_CURL_RELEASE}/curl-x86_64-linux-static"
+          echo "${PINNED_CURL_SHA256}  curl" | sha256sum -c -
+          chmod u+x curl
+          echo "$dir" >> "$GITHUB_PATH"
+          ./curl --version
+
+      - name: Build the cache tool
+        run: lake build cache
+
+      - name: Mint R2 credentials
+        id: mint-r2
+        uses: leanprover-community/mathlib-ci/.github/actions/mint-s3-credentials@d6393a535c054122e507b6c5e1b2f4c31c604121
+        with:
+          broker-url: ${{ vars.MATHLIB_CACHE_BROKER_URL }}
+          audience: mathlib-cache-broker
+
+      - name: Upload the staged packages
+        env:
+          MATHLIB_CACHE_S3_ACCESS_KEY_ID: ${{ steps.mint-r2.outputs.access-key-id }}
+          MATHLIB_CACHE_S3_SECRET_ACCESS_KEY: ${{ steps.mint-r2.outputs.secret-access-key }}
+          MATHLIB_CACHE_S3_SESSION_TOKEN: ${{ steps.mint-r2.outputs.session-token }}
+          # R2 signs every request in the region `auto`.
+          MATHLIB_CACHE_S3_REGION: auto
+          # The S3 URL of the environment's bucket.
+          MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
+        run: |
+          lake env .lake/build/bin/cache put --lake-cache --staging-dir="$RUNNER_TEMP/lake-cache-staging"
+
+  # Builds a project that requires mathlib at the published commit, as a user
+  # builds it: `lake exe cache get` with Lake's defaults, then `lake build`.
+  # The job fails if `lake build` compiles a module outside the project.
+  consume:
+    name: Consume Lake cache (${{ matrix.os }})
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      # `lake exe cache get` reads Lake's cache.
+      MATHLIB_USE_LAKE_CACHE: 1
+      # `lake update` skips mathlib's post-update hook, which runs `cache get`.
+      # A later step runs `lake exe cache get` itself.
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+      ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
+    steps:
+      # `MATHLIB_LAKE_CACHE_SCRATCH_GET_URL` is the public URL of the scratch
+      # bucket. `lake exe cache get` and every later `lake` command read the
+      # service configuration from `LAKE_CONFIG`.
+      - name: Configure scratch cache
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
+        run: |
+          set -euo pipefail
+          root="${SCRATCH_GET_URL%/}"
+          if [[ -z "${root}" ]]; then
+            echo "::error::MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset."
+            exit 1
+          fi
+          config="${RUNNER_TEMP}/lake-cache.toml"
+          cat > "${config}" <<EOF
+          [[cache.service]]
+          name = "mathlib-lakecache"
+          type = "s3"
+          artifactEndpoint = "${root}/artifacts"
+          revisionEndpoint = "${root}/revisions"
+          EOF
+          echo "LAKE_CONFIG=${config}" >> "$GITHUB_ENV"
+
+      - name: Create the project
+        run: |
+          mkdir downstream
+          cd downstream
+          curl -fsSL --retry 5 -o lean-toolchain \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${BUILT_SHA}/lean-toolchain"
+          cat > lakefile.toml <<EOF
+          name = "downstream"
+          defaultTargets = ["Downstream"]
+
+          [[require]]
+          name = "mathlib"
+          scope = "leanprover-community"
+          git = "https://github.com/${GITHUB_REPOSITORY}"
+          rev = "${BUILT_SHA}"
+
+          [[lean_lib]]
+          name = "Downstream"
+
+          [[lean_lib]]
+          name = "Partial"
+          EOF
+          printf 'import Mathlib\n' > Downstream.lean
+          printf 'import Mathlib.Data.Nat.Basic\n' > Partial.lean
+
+      # This job installs elan itself, because lean-action needs a
+      # `lake-manifest.json`, which `lake update` writes later. elan installs
+      # the toolchain of `lean-toolchain` at the first `lake` call.
+      - name: Install elan
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL --retry 5 "https://raw.githubusercontent.com/leanprover/elan/${ELAN_COMMIT}/elan-init.sh" \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # On Windows, `elan-init.sh` needs `unzip`, which the Git for Windows of
+      # the runner does not ship. `elan-init.ps1` unpacks with PowerShell.
+      - name: Install elan (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'elan-init.ps1'
+          Invoke-WebRequest -MaximumRetryCount 5 -OutFile $installer `
+            -Uri "https://raw.githubusercontent.com/leanprover/elan/$env:ELAN_COMMIT/elan-init.ps1"
+          $rc = & $installer -NoPrompt $true -NoModifyPath $true -DefaultToolchain none
+          if ($rc -ne 0) { exit 1 }
+          Join-Path $env:USERPROFILE '.elan\bin' | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: lake update
+        working-directory: downstream
+        run: lake update --keep-toolchain
+
+      # With a module argument, `cache get` writes only the mappings, and
+      # `lake build` downloads the artifacts of the modules that it builds.
+      - name: lake exe cache get Partial
+        working-directory: downstream
+        run: lake exe cache get Partial
+
+      # When a download fails, `lake build` compiles the module and logs the
+      # error only with `-v`. Lake does not retry this download, and on Windows
+      # `curl` crashes at random. A second attempt starts from an empty Lake
+      # cache and empty build directories, so a module that the cache cannot
+      # supply fails both attempts.
+      - name: lake build Partial
+        working-directory: downstream
+        run: |
+          set -o pipefail
+          for attempt in 1 2; do
+            lake build Partial 2>&1 | tee partial.log
+            echo "Fetched: $(grep -cE '\] Fetched ' partial.log || true)"
+            rebuilt="$(grep -E '\] Built ' partial.log | grep -v '\] Built Partial' || true)"
+            if [ -z "${rebuilt}" ]; then
+              exit 0
+            fi
+            count="$(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ')"
+            if [ "${attempt}" = 2 ]; then
+              echo "::error::lake build Partial compiled ${count} module(s) outside the project after lake exe cache get Partial, in both attempts:"
+              printf '%s\n' "${rebuilt}"
+              exit 1
+            fi
+            echo "::warning::lake build Partial compiled ${count} module(s) outside the project after lake exe cache get Partial. Note: The step tries again with an empty Lake cache."
+            printf '%s\n' "${rebuilt}"
+            cache_dir="$(lake env printenv LAKE_CACHE_DIR)"
+            test -n "${cache_dir}"
+            rm -rf "${cache_dir}" .lake/build .lake/packages/*/.lake
+            lake exe cache get Partial
+          done
+
+      - name: lake exe cache get
+        working-directory: downstream
+        run: lake exe cache get
+
+      - name: lake build
+        working-directory: downstream
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          rebuilt="$(grep -E '\] Built ' build.log | grep -v '\] Built Downstream' || true)"
+          if [ -n "${rebuilt}" ]; then
+            echo "::error::lake build compiled $(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ') module(s) outside the project after lake exe cache get:"
+            printf '%s\n' "${rebuilt}"
+            exit 1
+          fi
+
+  # A failed run leaves a master commit without a published cache, or with one
+  # that a project that requires mathlib cannot use.
+  report_failure:
+    name: Report failure
+    needs: [stage, publish, consume]
+    if: failure() && github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      # The message lists every job of the run with its result. Without the
+      # list, the message has only the link to the run.
+      - name: List the jobs
+        id: jobs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          list="$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs" \
+            --jq '.jobs[] | select(.name != "Report failure")
+              | "- \({"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}[.conclusion] // "❔") [\(.name)](\(.html_url))"')"
+          {
+            echo 'list<<EOF'
+            printf '%s\n' "${list}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post failure message on Zulip
+        uses: zulip/github-actions-zulip/send-message@f675f2b4eb2a95fae974215476dcb7ad8dfeff6b # v2.0.2
+        with:
+          api-key: ${{ secrets.ZULIP_API_KEY }}
+          email: 'github-mathlib4-bot@leanprover.zulipchat.com'
+          organization-url: 'https://leanprover.zulipchat.com'
+          to: 'ecosystem infrastructure'
+          type: 'stream'
+          topic: 'mathlib lake cache publish failure'
+          content: |
+            ❌ Lake cache publish [failed](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) on ${{ env.BUILT_SHA }}
+            ${{ steps.jobs.outputs.list }}

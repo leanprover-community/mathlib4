@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## `funProp` missing function from standard library
+# `funProp` missing function from standard library
 -/
 
 public meta section
@@ -71,8 +74,8 @@ For `(x₀, .., xₙ₋₁)` return `xᵢ` but as a product projection.
 We need to know the total size of the product to be considered.
 
 For example for `xyz : X × Y × Z`
-  - `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
-  - `mkProdProj xyz 1 2` returns `xyz.snd`.
+  * `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
+  * `mkProdProj xyz 1 2` returns `xyz.snd`.
 -/
 def mkProdProj (x : Expr) (i : Nat) (n : Nat) : MetaM Expr := do
   -- let X ← inferType x
@@ -101,7 +104,6 @@ def mkUncurryFun (n : Nat) (f : Expr) : MetaM Expr := do
     withLocalDecl (.mkSimple xProdName) default xProdType fun xProd ↦ do
       let xs' ← mkProdSplitElem xProd n
       mkLambdaFVars #[xProd] (← mkAppM' f xs').headBeta
-
 
 /-- Eta expand `f` in only one variable and reduce in others.
 
@@ -155,7 +157,6 @@ let y := a * a; a + y + b
 def headBetaThroughLet (e : Expr) : Expr :=
   let f := e.getAppFn
   if f.isHeadBetaTargetFn true then betaThroughLet f e.getAppArgs else e
-
 
 end Meta.FunProp
 

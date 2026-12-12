@@ -7,16 +7,19 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.AlgebraicTopology.TopologicalSimplex
-public import Mathlib.CategoryTheory.Limits.Presheaf
+public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The singular simplicial set of a topological space and geometric realization of a simplicial set
 
-The *singular simplicial set* `TopCat.toSSet.obj X` of a topological space `X`
+The _singular simplicial set_ `TopCat.toSSet.obj X` of a topological space `X`
 has `n`-simplices which identify to continuous maps `StdSimplex ℝ (Fin (n + 1)) → X`,
 where `StdSimplex ℝ (Fin (n + 1))` is the standard topological `n`-simplex.
 
-The *geometric realization* functor `SSet.toTop` is left adjoint to `TopCat.toSSet`.
+The _geometric realization_ functor `SSet.toTop` is left adjoint to `TopCat.toSSet`.
 It is the left Kan extension of `SimplexCategory.toTop` along the Yoneda embedding.
 
 ## Main definitions
@@ -29,9 +32,8 @@ It is the left Kan extension of `SimplexCategory.toTop` along the Yoneda embeddi
 
 ## TODO (@joelriou)
 
-- Show that the singular simplicial set is a Kan complex.
-- Show the adjunction `sSetTopAdj` is a Quillen equivalence.
-
+* Show that the singular simplicial set is a Kan complex.
+* Show the adjunction `sSetTopAdj` is a Quillen equivalence.
 -/
 
 @[expose] public section
@@ -40,7 +42,7 @@ universe u
 
 open CategoryTheory Convexity
 
-/-- The functor associating the *singular simplicial set* to a topological space.
+/-- The functor associating the _singular simplicial set_ to a topological space.
 
 Let `X : TopCat.{u}` be a topological space.
 Then the singular simplicial set of `X`
@@ -58,40 +60,45 @@ noncomputable def TopCat.toSSetObjEquiv (X : TopCat.{u}) (n : SimplexCategoryᵒ
   Equiv.ulift.{0}.trans (ConcreteCategory.homEquiv.trans
     (Homeomorph.ulift.continuousMapCongr (.refl _)))
 
-/-- The *geometric realization functor* is
+/-- The _geometric realization functor_ is
 the left Kan extension of `SimplexCategory.toTop` along the Yoneda embedding.
 
 It is left adjoint to `TopCat.toSSet`, as witnessed by `sSetTopAdj`. -/
+@[no_expose]
 noncomputable def SSet.toTop : SSet.{u} ⥤ TopCat.{u} :=
   stdSimplex.{u}.leftKanExtension SimplexCategory.toTop
 
 /-- The geometric realization of a simplicial set. -/
 scoped[Simplicial] notation "|" X "|" => SSet.toTop.obj X
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Geometric realization is left adjoint to the singular simplicial set construction. -/
+@[no_expose]
 noncomputable def sSetTopAdj : SSet.toTop.{u} ⊣ TopCat.toSSet.{u} :=
-  Presheaf.uliftYonedaAdjunction
-    (SSet.stdSimplex.{u}.leftKanExtension SimplexCategory.toTop)
-    (SSet.stdSimplex.{u}.leftKanExtensionUnit SimplexCategory.toTop)
+  (Presheaf.restrictedULiftYonedaAdjunction.{0}
+    (uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u}) :)
 
 instance : SSet.toTop.{u}.IsLeftAdjoint := sSetTopAdj.isLeftAdjoint
 instance : TopCat.toSSet.{u}.IsRightAdjoint := sSetTopAdj.isRightAdjoint
 
 /-- The geometric realization of the representable simplicial sets agree
   with the usual topological simplices. -/
+@[no_expose]
 noncomputable def SSet.toTopSimplex :
     SSet.stdSimplex.{u} ⋙ SSet.toTop ≅ SimplexCategory.toTop :=
-  Presheaf.isExtensionAlongULiftYoneda _
+  (asIso (uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u})).symm
 
 instance : SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv :=
   inferInstanceAs (Functor.IsLeftKanExtension _
     (SSet.stdSimplex.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u}))
 
-lemma sSetTopAdj_unit_app_app_down (S : SSet) (m : SimplexCategoryᵒᵖ) (a : S.obj m) :
-    ((sSetTopAdj.unit.app S).app m a).down =
+lemma sSetTopAdj_unit_app_app_down (S : SSet.{u}) (m : SimplexCategoryᵒᵖ) (a : S.obj m) :
+    ((sSetTopAdj.{u}.unit.app S).app m a).down =
       SSet.toTopSimplex.inv.app _ ≫ SSet.toTop.map (SSet.yonedaEquiv.symm a) := by
-  cat_disch
+  have : SSet.toTop.IsLeftKanExtension (uliftYoneda.{u}.leftKanExtensionUnit
+      SimplexCategory.toTop.{u}) :=
+    inferInstanceAs (SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv)
+  exact ULift.up_injective (Presheaf.restrictedULiftYonedaAdjunction_unit_app_app.{0}
+    ((uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u})) S a)
 
 /-- The singular simplicial set of a totally disconnected space is the constant simplicial set. -/
 noncomputable def TopCat.toSSetIsoConst (X : TopCat.{u}) [TotallyDisconnectedSpace X] :

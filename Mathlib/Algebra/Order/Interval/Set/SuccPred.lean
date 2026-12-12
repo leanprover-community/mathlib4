@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.SuccPred
 
 import Mathlib.Order.Interval.Set.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set intervals in an additive successor-predecessor order
 
@@ -18,6 +21,7 @@ order.
 ## Notes
 
 Please keep in sync with:
+
 * `Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Order/Interval/Set/SuccPred.lean`
@@ -251,7 +255,7 @@ lemma Ici_add_one_eq_Ioi (a : α) : Ici (a + 1) = Ioi a := by
 end SuccAddOrder
 
 section PredSubOrder
-variable [Sub α] [PredSubOrder α] {a a : α}
+variable [Sub α] [PredSubOrder α] {a : α}
 
 lemma Ioi_sub_one_eq_Ici_of_not_isMin (ha : ¬ IsMin a) : Ioi (a - 1) = Ici a := by
   simpa [pred_eq_sub_one] using Ioi_pred_eq_Ici_of_not_isMin ha

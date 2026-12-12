@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.List.Dedup
 public import Mathlib.Data.Multiset.UnionInter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Erasing duplicates in a multiset.
 -/
@@ -22,8 +25,7 @@ open List
 
 variable {α β : Type*} [DecidableEq α]
 
-/-! ### dedup -/
-
+/-! ## dedup -/
 
 /-- `dedup s` removes duplicates from `s`, yielding a `nodup` multiset. -/
 def dedup (s : Multiset α) : Multiset α :=
@@ -76,7 +78,7 @@ alias ⟨_, Nodup.dedup⟩ := dedup_eq_self
 
 theorem count_dedup (m : Multiset α) (a : α) : m.dedup.count a = if a ∈ m then 1 else 0 :=
   Quot.induction_on m fun _ => by
-    simp only [quot_mk_to_coe'', coe_dedup, mem_coe, coe_count]
+    simp only [quot_mk_to_coe', coe_dedup, mem_coe, coe_count]
     apply List.count_dedup _ _
 
 @[simp]

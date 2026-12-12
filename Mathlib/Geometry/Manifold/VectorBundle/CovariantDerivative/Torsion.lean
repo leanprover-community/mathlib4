@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Torsion of an affine connection
 
 We define the torsion tensor of an affine connection, i.e. a covariant derivative on the tangent
@@ -21,7 +24,6 @@ bundle `TM` of some manifold `M`.
 * `CovariantDerivative.torsion_eq_zero_iff`: the torsion tensor of a bundled covariant derivative
   `∇` vanishes if and only if `∇_X Y - ∇_Y X = [X, Y]` for all differentiable vector fields
   `X` and `Y`.
-
 -/
 
 public noncomputable section

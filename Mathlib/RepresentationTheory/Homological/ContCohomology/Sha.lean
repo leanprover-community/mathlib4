@@ -13,7 +13,7 @@ import Mathlib.FieldTheory.IsSepClosed
 /-!
 # The Tate–Shafarevich group of a Galois module
 
-This file defines a general notion of a *Tate–Shafarevich group* of a Galois module (i.e. an abelian
+This file defines a general notion of a _Tate–Shafarevich group_ of a Galois module (i.e. an abelian
 group `A` equipped with a continuous action of the absolute Galois group `G_K` of a field `K`), as
 the intersection of the kernels of the maps `Hⁿ(G_K, A) → Hⁿ(G_Kᵥ, A)`, induced by the map
 `G_Kᵥ → G_K`, where `Kᵥ` is a field extension of `K` for each `v` in an arbitrary indexing set `V`.
@@ -22,7 +22,7 @@ the intersection of the kernels of the maps `Hⁿ(G_K, A) → Hⁿ(G_Kᵥ, A)`, 
 
 * `ContinuousCohomology.tateShafarevich`: the Tate–Shafarevich group of a Galois module.
 
-## TODOs
+## TODO
 
 * Add a notation for `ContinuousCohomology.tateShafarevich`.
 * Prove that `ContinuousCohomology.tateShafarevich` of a discrete Galois module is torsion.
@@ -51,9 +51,9 @@ lattice, which is different from the definition in this PR. See Section 1 of [Fl
 
 ## References
 
-* [Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*](https://link.springer.com/book/10.1007/978-3-540-37889-1)
-* [Milne, *Arithmetic Duality Theorems*](https://www.jmilne.org/math/Books/ADTnot.pdf)
-* [Flach, *A finiteness theorem for the symmetric square of an elliptic curve*](https://link.springer.com/article/10.1007/BF01232029)
+* [Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_](https://link.springer.com/book/10.1007/978-3-540-37889-1)
+* [Milne, _Arithmetic Duality Theorems_](https://www.jmilne.org/math/Books/ADTnot.pdf)
+* [Flach, _A finiteness theorem for the symmetric square of an elliptic curve_](https://link.springer.com/article/10.1007/BF01232029)
 -/
 
 @[expose] public section

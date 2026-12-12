@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Unoriented) bordism theory
 
@@ -26,7 +29,7 @@ and is called the `n`-th (unoriented) bordism group.
 
 This construction can be generalised one step further, to produce an extraordinary homology theory.
 Given a topological space `X`, a **singular manifold** on `X` is a closed smooth manifold `M`
-together with a continuous map `M → X`. (The word *singular* does not refer to singularities,
+together with a continuous map `M → X`. (The word _singular_ does not refer to singularities,
 but is by analogy to singular chains in the definition of singular homology.)
 
 Given two `n`-dimensional singular manifolds `s` and `t`, an (oriented) bordism between `s` and `t`
@@ -52,17 +55,17 @@ topological pair `(X, A)`; in fact, these define an extra-ordinary homology theo
 
 ## Main results
 
-- `SingularManifold.map`: a map `X → Y` of topological spaces induces a map between the spaces
+* `SingularManifold.map`: a map `X → Y` of topological spaces induces a map between the spaces
   of singular manifolds. This will be used to define functoriality of bordism groups.
-- `SingularManifold.comap`: if `(N, f)` is a singular manifold on `X`
+* `SingularManifold.comap`: if `(N, f)` is a singular manifold on `X`
   and `φ : M → N` is continuous, the `comap` of `(N, f)` and `φ`
   is the induced singular manifold `(M, f ∘ φ)` on `X`.
-- `SingularManifold.empty`: the empty set `M`, viewed as a manifold,
+* `SingularManifold.empty`: the empty set `M`, viewed as a manifold,
   as a singular manifold over any space `X`.
-- `SingularManifold.toPUnit`: a smooth manifold induces a singular manifold on the one-point space.
-- `SingularManifold.prod`: the product of a singular `I`-manifold and a singular `J`-manifold
+* `SingularManifold.toPUnit`: a smooth manifold induces a singular manifold on the one-point space.
+* `SingularManifold.prod`: the product of a singular `I`-manifold and a singular `J`-manifold
   on the one-point space, is a singular `I.prod J`-manifold on the one-point space.
-- `SingularManifold.sum`: the disjoint union of two singular `I`-manifolds
+* `SingularManifold.sum`: the disjoint union of two singular `I`-manifolds
   is a singular `I`-manifold.
 
 ## Implementation notes
@@ -80,13 +83,14 @@ topological pair `(X, A)`; in fact, these define an extra-ordinary homology theo
   `SingularManifold.map` painful to state (as that would require `ULift`ing `M`).
 
 ## TODO
-- define bordisms and prove basic constructions (e.g. reflexivity, symmetry, transitivity)
+
+* define bordisms and prove basic constructions (e.g. reflexivity, symmetry, transitivity)
   and operations (e.g. disjoint union, sum with the empty set)
-- define the bordism relation and prove it is an equivalence relation
-- define the unoriented bordism group (the set of bordism classes) and prove it is an abelian group
-- for bordisms on a one-point space, define multiplication and prove the bordism ring structure
-- define relative bordism groups (generalising the previous three points)
-- prove that relative unoriented bordism groups define an extraordinary homology theory
+* define the bordism relation and prove it is an equivalence relation
+* define the unoriented bordism group (the set of bordism classes) and prove it is an abelian group
+* for bordisms on a one-point space, define multiplication and prove the bordism ring structure
+* define relative bordism groups (generalising the previous three points)
+* prove that relative unoriented bordism groups define an extraordinary homology theory
 
 ## Tags
 

@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.Factorization.Basic
 
 import Mathlib.Data.Nat.GCD.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `factorizationLCMLeft`
 
@@ -100,6 +103,5 @@ lemma factorizationLCMRight_dvd_right : factorizationLCMRight a b ∣ b := by
   · intro p hp; rw [mem_support_iff] at hp ⊢
     rw [factorization_lcm ha hb]; exact (lt_sup_iff.mpr <| .inr <| Nat.pos_of_ne_zero hp).ne'
   · intros; rw [pow_zero]
-
 
 end Nat

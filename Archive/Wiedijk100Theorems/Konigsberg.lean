@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Trails
 public import Mathlib.Tactic.DeriveFintype
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Königsberg bridges problem
 
@@ -20,7 +23,6 @@ between them has no Eulerian trail.
 
 namespace Konigsberg
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The vertices for the Königsberg graph; four vertices for the bodies of land and seven
 vertices for the bridges. -/
 inductive Verts : Type

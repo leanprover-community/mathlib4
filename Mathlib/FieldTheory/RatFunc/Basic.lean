@@ -10,42 +10,52 @@ public import Mathlib.RingTheory.Algebraic.Integral
 
 import Mathlib.Algebra.CharP.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The field structure of rational functions
 
 ## Main definitions
+
 Working with rational functions as polynomials:
-- `RatFunc.instField` provides a field structure
+
+* `RatFunc.instField` provides a field structure
 
 You can use `IsFractionRing` API to treat `RatFunc` as the field of fractions of polynomials:
+
 * `algebraMap K[X] K⟮X⟯` maps polynomials to rational functions
 * `IsFractionRing.algEquiv` maps other fields of fractions of `K[X]` to `K⟮X⟯`.
 
 In particular:
+
 * `FractionRing.algEquiv K[X] K⟮X⟯` maps the generic field of
   fraction construction to `K⟮X⟯`. Combine this with `AlgEquiv.restrictScalars` to change
   the `FractionRing K[X] ≃ₐ[K[X]] K⟮X⟯` to `FractionRing K[X] ≃ₐ[K] K⟮X⟯`.
 
 Working with rational functions as fractions:
-- `RatFunc.num` and `RatFunc.denom` give the numerator and denominator.
+
+* `RatFunc.num` and `RatFunc.denom` give the numerator and denominator.
   These values are chosen to be coprime and such that `RatFunc.denom` is monic.
 
 Lifting homomorphisms of polynomials to other types, by mapping and dividing, as long
 as the homomorphism retains the non-zero-divisor property:
-- `RatFunc.liftMonoidWithZeroHom` lifts a `K[X] →*₀ G₀` to
+
+* `RatFunc.liftMonoidWithZeroHom` lifts a `K[X] →*₀ G₀` to
   a `K⟮X⟯ →*₀ G₀`, where `[CommRing K] [CommGroupWithZero G₀]`
-- `RatFunc.liftRingHom` lifts a `K[X] →+* L` to a `K⟮X⟯ →+* L`,
+* `RatFunc.liftRingHom` lifts a `K[X] →+* L` to a `K⟮X⟯ →+* L`,
   where `[CommRing K] [Field L]`
-- `RatFunc.liftAlgHom` lifts a `K[X] →ₐ[S] L` to a `K⟮X⟯ →ₐ[S] L`,
+* `RatFunc.liftAlgHom` lifts a `K[X] →ₐ[S] L` to a `K⟮X⟯ →ₐ[S] L`,
   where `[CommRing K] [Field L] [CommSemiring S] [Algebra S K[X]] [Algebra S L]`
 
 This is satisfied by injective homs.
 
 We also have lifting homomorphisms of polynomials to other polynomials,
 with the same condition on retaining the non-zero-divisor property across the map:
-- `RatFunc.map` lifts `K[X] →* R[X]` when `[CommRing K] [CommRing R]`
-- `RatFunc.mapRingHom` lifts `K[X] →+* R[X]` when `[CommRing K] [CommRing R]`
-- `RatFunc.mapAlgHom` lifts `K[X] →ₐ[S] R[X]` when
+
+* `RatFunc.map` lifts `K[X] →* R[X]` when `[CommRing K] [CommRing R]`
+* `RatFunc.mapRingHom` lifts `K[X] →+* R[X]` when `[CommRing K] [CommRing R]`
+* `RatFunc.mapAlgHom` lifts `K[X] →ₐ[S] R[X]` when
   `[CommRing K] [IsDomain K] [CommRing R] [IsDomain R]`
 -/
 
@@ -66,94 +76,86 @@ section Field
 variable [CommRing K]
 
 /-- The zero rational function. -/
-protected irreducible_def zero : K⟮X⟯ :=
+@[no_expose] protected def zero : K⟮X⟯ :=
   ⟨0⟩
 
 instance : Zero K⟮X⟯ :=
   ⟨RatFunc.zero⟩
 
-theorem ofFractionRing_zero : (ofFractionRing 0 : K⟮X⟯) = 0 :=
-  zero_def.symm
+theorem ofFractionRing_zero : (ofFractionRing 0 : K⟮X⟯) = 0 := (rfl)
 
 /-- Addition of rational functions. -/
-protected irreducible_def add : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def add : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
   | ⟨p⟩, ⟨q⟩ => ⟨p + q⟩
 
 instance : Add K⟮X⟯ :=
   ⟨RatFunc.add⟩
 
 theorem ofFractionRing_add (p q : FractionRing K[X]) :
-    ofFractionRing (p + q) = ofFractionRing p + ofFractionRing q :=
-  (add_def _ _).symm
+    ofFractionRing (p + q) = ofFractionRing p + ofFractionRing q := (rfl)
 
 /-- Subtraction of rational functions. -/
-protected irreducible_def sub : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def sub : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
   | ⟨p⟩, ⟨q⟩ => ⟨p - q⟩
 
 instance : Sub K⟮X⟯ :=
   ⟨RatFunc.sub⟩
 
 theorem ofFractionRing_sub (p q : FractionRing K[X]) :
-    ofFractionRing (p - q) = ofFractionRing p - ofFractionRing q :=
-  (sub_def _ _).symm
+    ofFractionRing (p - q) = ofFractionRing p - ofFractionRing q := (rfl)
 
 /-- Additive inverse of a rational function. -/
-protected irreducible_def neg : K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def neg : K⟮X⟯ → K⟮X⟯
   | ⟨p⟩ => ⟨-p⟩
 
 instance : Neg K⟮X⟯ :=
   ⟨RatFunc.neg⟩
 
 theorem ofFractionRing_neg (p : FractionRing K[X]) :
-    ofFractionRing (-p) = -ofFractionRing p :=
-  (neg_def _).symm
+    ofFractionRing (-p) = -ofFractionRing p := (rfl)
 
 /-- The multiplicative unit of rational functions. -/
-protected irreducible_def one : K⟮X⟯ :=
+@[no_expose] protected def one : K⟮X⟯ :=
   ⟨1⟩
 
 instance : One K⟮X⟯ :=
   ⟨RatFunc.one⟩
 
-theorem ofFractionRing_one : (ofFractionRing 1 : K⟮X⟯) = 1 :=
-  one_def.symm
+theorem ofFractionRing_one : (ofFractionRing 1 : K⟮X⟯) = 1 := (rfl)
 
 /-- Multiplication of rational functions. -/
-protected irreducible_def mul : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def mul : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
   | ⟨p⟩, ⟨q⟩ => ⟨p * q⟩
 
 instance : Mul K⟮X⟯ :=
   ⟨RatFunc.mul⟩
 
 theorem ofFractionRing_mul (p q : FractionRing K[X]) :
-    ofFractionRing (p * q) = ofFractionRing p * ofFractionRing q :=
-  (mul_def _ _).symm
+    ofFractionRing (p * q) = ofFractionRing p * ofFractionRing q := (rfl)
 
 section IsDomain
 
 variable [IsDomain K]
 
 /-- Division of rational functions. -/
-protected irreducible_def div : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def div : K⟮X⟯ → K⟮X⟯ → K⟮X⟯
   | ⟨p⟩, ⟨q⟩ => ⟨p / q⟩
 
 instance : Div K⟮X⟯ :=
   ⟨RatFunc.div⟩
 
 theorem ofFractionRing_div (p q : FractionRing K[X]) :
-    ofFractionRing (p / q) = ofFractionRing p / ofFractionRing q :=
-  (div_def _ _).symm
+    ofFractionRing (p / q) = ofFractionRing p / ofFractionRing q := (rfl)
 
 /-- Multiplicative inverse of a rational function. -/
-protected irreducible_def inv : K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def inv : K⟮X⟯ → K⟮X⟯
   | ⟨p⟩ => ⟨p⁻¹⟩
 
 instance : Inv K⟮X⟯ :=
   ⟨RatFunc.inv⟩
 
 theorem ofFractionRing_inv (p : FractionRing K[X]) :
-    ofFractionRing p⁻¹ = (ofFractionRing p)⁻¹ :=
-  (inv_def _).symm
+    ofFractionRing p⁻¹ = (ofFractionRing p)⁻¹ := (rfl)
 
 -- Auxiliary lemma for the `Field` instance
 theorem mul_inv_cancel : ∀ {p : K⟮X⟯}, p ≠ 0 → p * p⁻¹ = 1
@@ -170,15 +172,14 @@ section SMul
 variable {R : Type*}
 
 /-- Scalar multiplication of rational functions. -/
-protected irreducible_def smul [SMul R (FractionRing K[X])] : R → K⟮X⟯ → K⟮X⟯
+@[no_expose] protected def smul [SMul R (FractionRing K[X])] : R → K⟮X⟯ → K⟮X⟯
   | r, ⟨p⟩ => ⟨r • p⟩
 
 instance [SMul R (FractionRing K[X])] : SMul R K⟮X⟯ :=
   ⟨RatFunc.smul⟩
 
 theorem ofFractionRing_smul [SMul R (FractionRing K[X])] (c : R) (p : FractionRing K[X]) :
-    ofFractionRing (c • p) = c • ofFractionRing p :=
-  (smul_def _ _).symm
+    ofFractionRing (c • p) = c • ofFractionRing p := (rfl)
 
 theorem toFractionRing_smul [SMul R (FractionRing K[X])] (c : R) (p : K⟮X⟯) :
     toFractionRing (c • p) = c • toFractionRing p := by
@@ -222,7 +223,8 @@ instance : Inhabited K⟮X⟯ :=
 instance instNontrivial [Nontrivial K] : Nontrivial K⟮X⟯ :=
   ofFractionRing_injective.nontrivial
 
-/-- `K⟮X⟯` is isomorphic to the field of fractions of `K[X]`, as rings.
+/--
+`K⟮X⟯` is isomorphic to the field of fractions of `K[X]`, as rings.
 
 This is an auxiliary definition; `simp`-normal form is `IsLocalization.algEquiv`.
 -/
@@ -262,7 +264,8 @@ local macro "smul_tac" : tactic => `(tactic|
 section CommRing
 
 variable (K) [CommRing K]
-/-- `K⟮X⟯` is a commutative monoid.
+/--
+`K⟮X⟯` is a commutative monoid.
 
 This is an intermediate step on the way to the full instance `RatFunc.instCommRing`.
 -/
@@ -274,7 +277,8 @@ def instCommMonoid : CommMonoid K⟮X⟯ where
   mul_one := by frac_tac
   npow := npowRec
 
-/-- `K⟮X⟯` is an additive commutative group.
+/--
+`K⟮X⟯` is an additive commutative group.
 
 This is an intermediate step on the way to the full instance `RatFunc.instCommRing`.
 -/
@@ -346,7 +350,7 @@ theorem map_apply_ofFractionRing_mk [MonoidHomClass F R[X] S[X]] (φ : F)
     map φ hφ (ofFractionRing (Localization.mk n d)) =
       ofFractionRing (Localization.mk (φ n) ⟨φ d, hφ d.prop⟩) := by
   simp only [map, MonoidHom.coe_mk, OneHom.coe_mk, liftOn_ofFractionRing_mk,
-    Submonoid.mem_comap.mp (hφ d.2), ↓reduceDIte]
+    Submonoid.mem_comap.mp (hφ d.property), ↓reduceDIte]
 
 theorem map_injective [MonoidHomClass F R[X] S[X]] (φ : F) (hφ : R[X]⁰ ≤ S[X]⁰.comap φ)
     (hf : Function.Injective φ) : Function.Injective (map φ hφ) := by
@@ -507,7 +511,9 @@ instance (R : Type*) [CommSemiring R] [Algebra R K[X]] : Algebra R K⟮X⟯ wher
 variable {K}
 
 /-- The coercion from polynomials to rational functions, implemented as the algebra map from a
-domain to its field of fractions -/
+domain to its field of fractions.
+
+See also `Polynomial.toRatFunc`. -/
 @[coe]
 def coePolynomial (P : Polynomial K) : K⟮X⟯ := algebraMap _ _ P
 
@@ -515,6 +521,11 @@ instance : Coe (Polynomial K) K⟮X⟯ := ⟨coePolynomial⟩
 
 theorem mk_one (x : K[X]) : RatFunc.mk x 1 = algebraMap _ _ x :=
   rfl
+
+/-- A polynomial viewed as a rational function.
+
+This exists primarily to enable dot notation. -/
+abbrev _root_.Polynomial.toRatFunc (p : K[X]) : K⟮X⟯ := algebraMap _ _ p
 
 theorem ofFractionRing_algebraMap (x : K[X]) :
     ofFractionRing (algebraMap _ (FractionRing K[X]) x) = algebraMap _ _ x := by
@@ -526,9 +537,8 @@ The equivalence between `K⟮X⟯` and the field of fractions of `K[X]`
 -/
 @[simps! apply]
 def toFractionRingAlgEquiv (R : Type*) [CommSemiring R] [Algebra R K[X]] :
-    K⟮X⟯ ≃ₐ[R] FractionRing K[X] where
-  __ := RatFunc.toFractionRingRingEquiv K
-  commutes' r := by
+    K⟮X⟯ ≃ₐ[R] FractionRing K[X] :=
+  .ofCommutes (RatFunc.toFractionRingRingEquiv K) fun r ↦ by
     change (RatFunc.mk (algebraMap R K[X] r) 1).toFractionRing = _
     rw [mk_one']; rfl
 
@@ -696,10 +706,11 @@ theorem liftOn_div {P : Sort v} (p q : K[X]) (f : K[X] → K[X] → P) (f0 : ∀
 theorem liftOn'_div {P : Sort v} (p q : K[X]) (f : K[X] → K[X] → P) (f0 : ∀ p, f p 0 = f 0 1)
     (H) :
     (RatFunc.liftOn' (algebraMap _ K⟮X⟯ p / algebraMap _ _ q)) f @H = f p q := by
-  rw [RatFunc.liftOn', liftOn_div _ _ _ f0]
+  rw [RatFunc.liftOn'_def, liftOn_div _ _ _ f0]
   apply liftOn_condition_of_liftOn'_condition H
 
-/-- Induction principle for `K⟮X⟯`: if `f p q : P (p / q)` for all `p q : K[X]`,
+/--
+Induction principle for `K⟮X⟯`: if `f p q : P (p / q)` for all `p q : K[X]`,
 then `P` holds on all elements of `K⟮X⟯`.
 
 See also `induction_on'`, which is a recursion principle defined in terms of `RatFunc.mk`.
@@ -751,9 +762,11 @@ As `R⟮X⟯` is a one-field-struct, we need to specialize the following instanc
 
 variable (R L : Type*) [CommRing R] [Field L] [IsDomain R] [Algebra R[X] L] [FaithfulSMul R[X] L]
 
-/-- `FractionRing.liftAlgebra` specialized to `R⟮X⟯`.
+/--
+`FractionRing.liftAlgebra` specialized to `R⟮X⟯`.
 
-This is a scoped instance because it creates a diamond when `L = R⟮X⟯`. -/
+This is a scoped instance because it creates a diamond when `L = R⟮X⟯`.
+-/
 scoped instance liftAlgebra : Algebra R⟮X⟯ L :=
   RingHom.toAlgebra (IsFractionRing.lift (FaithfulSMul.algebraMap_injective R[X] _))
 
@@ -960,6 +973,17 @@ theorem denom_one : denom (1 : K⟮X⟯) = 1 := by
 theorem denom_algebraMap (p : K[X]) : denom (algebraMap _ K⟮X⟯ p) = 1 := by
   convert denom_div p one_ne_zero <;> simp
 
+theorem denom_inv_algebraMap_eq_normalize [DecidableEq K] {p : K[X]} (hp : p ≠ 0) :
+    (algebraMap K[X] K⟮X⟯ p)⁻¹.denom = normalize p := by
+  obtain rfl : Classical.decEq K = ‹_› := Subsingleton.elim _ _
+  rw [← one_div, ← map_one (algebraMap K[X] K⟮X⟯), denom_div _ hp]
+  simp [normalize_apply, mul_comm, leadingCoeff_ne_zero.mpr hp]
+
+theorem denom_inv_algebraMap_eq_self {p : K[X]} (hp : p.Monic) :
+    (algebraMap K[X] K⟮X⟯ p)⁻¹.denom = p := by
+  classical
+  rw [denom_inv_algebraMap_eq_normalize hp.ne_zero, hp.normalize_eq_self]
+
 @[simp]
 theorem denom_div_dvd (p q : K[X]) : denom (algebraMap _ _ p / algebraMap _ _ q) ∣ q := by
   classical
@@ -1074,15 +1098,22 @@ theorem num_inv_dvd {x : K⟮X⟯} (hx : x ≠ 0) : num x⁻¹ ∣ denom x := by
   nth_rw 1 [← x.num_div_denom]
   rw [inv_div]
 
-theorem denom_inv_dvd {x : K⟮X⟯} (hx : x ≠ 0) : denom x⁻¹ ∣ num x := by
+theorem denom_inv_dvd (x : K⟮X⟯) : denom x⁻¹ ∣ num x := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
   rw [denom_dvd (num_ne_zero hx)]
   refine ⟨x.denom, ?_⟩
   nth_rw 1 [← x.num_div_denom]
   rw [inv_div]
 
+/-- The denominator of `1 / p` divides `p`. -/
+theorem denom_inv_algebraMap_dvd (p : K[X]) :
+    (algebraMap K[X] K⟮X⟯ p)⁻¹.denom ∣ p := by
+  simpa using denom_div_dvd (1 : K[X]) p
+
 theorem associated_num_inv {x : K⟮X⟯} (hx : x ≠ 0) : Associated (num x⁻¹) (denom x) := by
   apply associated_of_dvd_dvd (num_inv_dvd hx)
-  convert denom_inv_dvd (inv_ne_zero hx)
+  convert denom_inv_dvd x⁻¹
   rw [inv_inv]
 
 theorem associated_denom_inv {x : K⟮X⟯} (hx : x ≠ 0) : Associated (denom x⁻¹) (num x) := by

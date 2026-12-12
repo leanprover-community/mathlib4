@@ -7,9 +7,13 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.RingTheory.Nilpotent.Defs
+
+import Mathlib.Algebra.Ring.GeomSum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Nilpotent elements
@@ -19,13 +23,11 @@ nilpotent elements are closed under many operations.
 
 For the definition of `nilradical`, see `Mathlib/RingTheory/Nilpotent/Lemmas.lean`.
 
-
 ## Main definitions
 
   * `isNilpotent_neg_iff`
   * `Commute.isNilpotent_add`
   * `Commute.isNilpotent_sub`
-
 -/
 
 public section

@@ -13,6 +13,9 @@ import Mathlib.Algebra.Lie.Derivation.Killing
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.LinearAlgebra.JordanChevalley
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Roots of Lie algebras with non-degenerate Killing forms
 
@@ -20,6 +23,7 @@ The file contains definitions and results about roots of Lie algebras with non-d
 forms.
 
 ## Main definitions
+
 * `LieAlgebra.IsKilling.ker_restrict_eq_bot_of_isCartanSubalgebra`: if the Killing form of
   a Lie algebra is non-singular, it remains non-singular when restricted to a Cartan subalgebra.
 * `LieAlgebra.IsKilling.instIsLieAbelianOfIsCartanSubalgebra`: if the Killing form of a Lie
@@ -37,6 +41,9 @@ forms.
 * `LieAlgebra.IsKilling.lieIdeal_eq_inf_cartan_sup_biSup_rootSpace`: a Lie ideal decomposes as its
   intersection with the Cartan subalgebra plus a sum of root spaces.
 
+## References
+
+* {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
 -/
 
 @[expose] public section
@@ -198,11 +205,13 @@ variable [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 variable [IsKilling K L]
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- If a Lie algebra `L` has non-degenerate Killing form, the only element of a Cartan subalgebra
+/--
+If a Lie algebra `L` has non-degenerate Killing form, the only element of a Cartan subalgebra
 whose adjoint action on `L` is nilpotent, is the zero element.
 
 Over a perfect field a much stronger result is true, see
-`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`. -/
+`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`.
+-/
 lemma eq_zero_of_isNilpotent_ad_of_mem_isCartanSubalgebra {x : L} (hx : x ∈ H)
     (hx' : _root_.IsNilpotent (ad K L x)) : x = 0 := by
   suffices ⟨x, hx⟩ ∈ LinearMap.ker (traceForm K H L) by
@@ -270,7 +279,7 @@ lemma lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg_aux
       LinearMap.BilinForm.apply_toDual_symm_apply (hB := traceForm_cartan_nondegenerate K L H) _ _
     simp [traceForm_comm K L L ⁅e, f⁆, ← traceForm_apply_lie_apply, he, mul_comm _ (α ⟨z, hz⟩), hαz]
 
-/-- This is Proposition 4.18 from [carter2005] except that we use
+/-- This is Proposition 4.18 from {cite "carter2005"}[Carter 2005] except that we use
 `LieModule.exists_forall_lie_eq_smul` instead of Lie's theorem (and so avoid
 assuming `K` has characteristic zero). -/
 lemma cartanEquivDual_symm_apply_mem_corootSpace (α : Weight K H L) :
@@ -495,8 +504,7 @@ lemma isCompl_ker_weight_span_coroot (α : Weight K H L) :
       using isCompl_top_bot
   else
     rw [← coe_corootSpace_eq_span_singleton]
-    apply Module.Dual.isCompl_ker_of_disjoint_of_ne_bot (by simp_all)
-      (disjoint_ker_weight_corootSpace α)
+    apply Module.Dual.isCompl_ker_of_disjoint_of_ne_bot (disjoint_ker_weight_corootSpace α)
     replace hα : corootSpace α ≠ ⊥ := by simpa using hα
     rwa [ne_eq, ← LieSubmodule.toSubmodule_inj] at hα
 
@@ -633,7 +641,7 @@ lemma finrank_rootSpace_eq_one (α : Weight K H L) (hα : α.IsNonZero) :
 lemma toSubmodule_rootSpace_eq_span (α : Weight K H L) (hα : α.IsNonZero) (x : L)
     (hx₀ : x ≠ 0) (hx : x ∈ rootSpace H α) :
     (rootSpace H α).toSubmodule = K ∙ x := by
-  have := (finrank_eq_one_iff_of_nonzero' ⟨x, hx⟩ (by simpa)).mp (finrank_rootSpace_eq_one α hα)
+  have := (finrank_eq_one_iff_of_ne_zero' ⟨x, hx⟩ (by simpa)).mp (finrank_rootSpace_eq_one α hα)
   ext y
   rw [Submodule.mem_span_singleton]
   refine ⟨fun hy ↦ ?_, ?_⟩
@@ -655,11 +663,11 @@ lemma mem_sl2SubalgebraOfRoot_iff {α : Weight K H L} (hα : α.IsNonZero) {h e 
   simp only [sl2SubalgebraOfRoot, IsSl2Triple.mem_toLieSubalgebra_iff]
   generalize_proofs _ _ _ he hf
   obtain ⟨ce, hce⟩ : ∃ c : K, he.choose = c • e := by
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' ⟨e, hte⟩ (by simpa using t.e_ne_zero)).mp
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' ⟨e, hte⟩ (by simpa using t.e_ne_zero)).mp
       (finrank_rootSpace_eq_one α hα) ⟨_, he.choose_spec.choose_spec.2.1⟩
     exact ⟨c, by simpa using hc.symm⟩
   obtain ⟨cf, hcf⟩ : ∃ c : K, hf.choose = c • f := by
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' ⟨f, htf⟩ (by simpa using t.f_ne_zero)).mp
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' ⟨f, htf⟩ (by simpa using t.f_ne_zero)).mp
       (finrank_rootSpace_eq_one (-α) (by simpa)) ⟨_, hf.choose_spec.2.2⟩
     exact ⟨c, by simpa using hc.symm⟩
   have hce₀ : ce ≠ 0 := by
@@ -726,7 +734,7 @@ lemma sl2SubmoduleOfRoot_eq_sup (α : Weight K H L) (hα : α.IsNonZero) :
   · have aux {β : Weight K H L} (hβ : β.IsNonZero) {y g : L}
         (hy : y ∈ genWeightSpace L β) (hg : g ∈ rootSpace H β) (hg_ne_zero : g ≠ 0) :
         ∃ c : K, y = c • g := by
-      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' ⟨g, hg⟩
+      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' ⟨g, hg⟩
         (by rwa [ne_eq, LieSubmodule.mk_eq_zero])).mp (finrank_rootSpace_eq_one β hβ) ⟨y, hy⟩
       exact ⟨c, by simpa using hc.symm⟩
     obtain ⟨x_αneg, hx_αneg, x_h, ⟨y, hy_coroot, rfl⟩, rfl⟩ := mem_sup.mp hx

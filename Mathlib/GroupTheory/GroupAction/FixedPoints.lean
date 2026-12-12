@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 
 import Mathlib.Algebra.Group.Commute.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `fixedPoints` and `fixedBy`
 
@@ -56,7 +59,6 @@ open scoped Pointwise
 variable {α : Type*}
 variable {G : Type*} [Group G] [MulAction G α]
 variable {M : Type*} [Monoid M] [MulAction M α]
-
 
 section FixedPoints
 

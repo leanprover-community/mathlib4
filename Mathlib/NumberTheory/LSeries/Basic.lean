@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.PSeries
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # L-series
 
@@ -18,13 +21,10 @@ Given a sequence `f: ℕ → ℂ`, we define the corresponding L-series.
 
 * `LSeries.term f s n` is the `n`th term of the L-series of the sequence `f` at `s : ℂ`.
   We define it to be zero when `n = 0`.
-
 * `LSeries f` is the L-series with a given sequence `f` as its coefficients. This is not the
   analytic continuation (which does not necessarily exist), just the sum of the infinite series if
   it exists and zero otherwise.
-
 * `LSeriesSummable f s` indicates that the L-series of `f` converges at `s : ℂ`.
-
 * `LSeriesHasSum f s a` expresses that the L-series of `f` converges (absolutely) at `s : ℂ` to
   `a : ℂ`.
 
@@ -32,7 +32,6 @@ Given a sequence `f: ℕ → ℂ`, we define the corresponding L-series.
 
 * `LSeriesSummable_of_isBigO_rpow`: the `LSeries` of a sequence `f` such that `f = O(n^(x-1))`
   converges at `s` when `x < s.re`.
-
 * `LSeriesSummable.isBigO_rpow`: if the `LSeries` of `f` is summable at `s`, then `f = O(n^(re s))`.
 
 ## Notation
@@ -42,7 +41,7 @@ both scoped to `LSeries.notation`. The latter makes it convenient to use arithme
 or Dirichlet characters (or anything that coerces to a function `N → R`, where `ℕ` coerces
 to `N` and `R` coerces to `ℂ`) as arguments to `LSeries` etc.
 
-## Reference
+## References
 
 For some background on the design decisions made when implementing L-series in Mathlib
 (and applications motivating the development), see the paper
@@ -312,7 +311,6 @@ lemma LSeries_delta : LSeries δ = 1 := by
   simp [LSeries, LSeries.term_delta]
 
 end delta
-
 
 /-!
 ### Criteria for and consequences of summability of L-series

@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Class numbers of global fields
 
@@ -20,7 +23,8 @@ In this file, we use the notion of "admissible absolute value" to prove
 finiteness of the class group for number fields and function fields.
 
 ## Main definitions
-- `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
+
+* `ClassGroup.fintypeOfAdmissibleOfAlgebraic`: if `R` has an admissible absolute value,
   its integral closure has a finite class group
 -/
 
@@ -112,7 +116,6 @@ theorem norm_lt {T : Type*} [Ring T] [LinearOrder T] [IsStrictOrderedRing T] (a 
   · positivity
   · exact Int.cast_pos.mpr (normBound_pos abv bS)
 
-
 /-- A nonzero ideal has an element of minimal norm. -/
 theorem exists_min (I : (Ideal S)⁰) :
     ∃ b ∈ (I : Ideal S),
@@ -137,7 +140,8 @@ section IsAdmissible
 variable {abv}
 variable (adm : abv.IsAdmissible)
 
-/-- If we have a large enough set of elements in `R^ι`, then there will be a pair
+/--
+If we have a large enough set of elements in `R^ι`, then there will be a pair
 whose remainders are close together. We'll show that all sets of cardinality
 at least `cardM bS adm` elements satisfy this condition.
 
@@ -233,9 +237,8 @@ theorem exists_mem_finsetApprox (a : S) {b} (hb : b ≠ (0 : R)) :
   refine Int.cast_lt.mp ((norm_lt abv bS _ fun i => lt_of_le_of_lt ?_ (hjk' i)).trans_le ?_)
   · apply le_of_eq
     congr
-    simp_rw [map_sum, map_sub, map_smul, Finset.sum_apply',
-      Finsupp.sub_apply, Finsupp.smul_apply, Finset.sum_sub_distrib, Basis.repr_self_apply,
-      smul_eq_mul, mul_boole, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    simp_rw [map_sum, map_sub, map_smul, sum_apply, sub_apply, smul_apply, Finset.sum_sub_distrib,
+      Basis.repr_self_apply, smul_eq_mul, mul_boole, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   · exact mod_cast ε_le
 
 /-- We can approximate `a / b : L` with `q / r`, where `r` has finitely many options for `L`. -/
@@ -278,13 +281,13 @@ theorem exists_mk0_eq_mk0 [IsDedekindDomain S] [Algebra.IsAlgebraic R S] (I : (I
   set M := ∏ m ∈ finsetApprox bS adm, m
   have hM : algebraMap R S M ≠ 0 := prod_finsetApprox_ne_zero bS adm
   obtain ⟨b, b_mem, b_ne_zero, b_min⟩ := exists_min abv I
-  suffices Ideal.span {b} ∣ Ideal.span {algebraMap _ _ M} * I.1 by
+  suffices Ideal.span {b} ∣ Ideal.span {algebraMap _ _ M} * I.val by
     obtain ⟨J, hJ⟩ := this
     refine ⟨⟨J, ?_⟩, ?_, ?_⟩
     · rw [mem_nonZeroDivisors_iff_ne_zero]
       rintro rfl
       rw [Ideal.zero_eq_bot, Ideal.mul_bot] at hJ
-      exact hM (Ideal.span_singleton_eq_bot.mp (I.2.2 _ hJ))
+      exact hM (Ideal.span_singleton_eq_bot.mp (I.property.2 _ hJ))
     · rw [ClassGroup.mk0_eq_mk0_iff]
       exact ⟨algebraMap _ _ M, b, hM, b_ne_zero, hJ⟩
     rw [← SetLike.mem_coe, ← Set.singleton_subset_iff, ← Ideal.span_le, ← Ideal.dvd_iff_le]
@@ -300,8 +303,8 @@ theorem exists_mk0_eq_mk0 [IsDedekindDomain S] [Algebra.IsAlgebraic R S] (I : (I
   obtain ⟨q, r, r_mem, lt⟩ := exists_mem_finset_approx' bS adm a b_ne_zero
   apply @dvd_of_mul_left_dvd _ _ q
   simp only [Algebra.smul_def] at lt
-  rw [←
-    sub_eq_zero.mp (b_min _ (I.1.sub_mem (I.1.mul_mem_left _ ha) (I.1.mul_mem_left _ b_mem)) lt)]
+  rw [← sub_eq_zero.mp
+    (b_min _ (I.val.sub_mem (I.val.mul_mem_left _ ha) (I.val.mul_mem_left _ b_mem)) lt)]
   refine mul_dvd_mul_right (dvd_trans (map_dvd _ ?_) hr') _
   exact Multiset.dvd_prod (Multiset.mem_map.mpr ⟨_, r_mem, rfl⟩)
 
@@ -311,7 +314,8 @@ By showing this function is surjective, we prove that the class group is finite.
 noncomputable def mkMMem [IsDedekindDomain S]
     (J : { J : Ideal S // algebraMap _ _ (∏ m ∈ finsetApprox bS adm, m) ∈ J }) : ClassGroup S :=
   ClassGroup.mk0
-    ⟨J.1, mem_nonZeroDivisors_iff_ne_zero.mpr (ne_bot_of_prod_finsetApprox_mem bS adm J.1 J.2)⟩
+    ⟨J.val, mem_nonZeroDivisors_iff_ne_zero.mpr
+      (ne_bot_of_prod_finsetApprox_mem bS adm J.val J.property)⟩
 
 theorem mkMMem_surjective [IsDedekindDomain S] [Algebra.IsAlgebraic R S] :
     Function.Surjective (ClassGroup.mkMMem bS adm) := by
@@ -342,7 +346,8 @@ noncomputable def fintypeOfAdmissibleOfAlgebraic [IsDedekindDomain S]
           rw [Equiv.refl_apply, Ideal.span_le, Set.singleton_subset_iff]; rfl)))
     (ClassGroup.mkMMem bS adm) (ClassGroup.mkMMem_surjective bS adm)
 
-/-- The main theorem: the class group of an integral closure `S` of `R` in a
+/--
+The main theorem: the class group of an integral closure `S` of `R` in a
 finite extension `L` of `K = Frac(R)` is finite if there is an admissible
 absolute value.
 

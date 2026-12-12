@@ -10,6 +10,9 @@ public import Mathlib.Data.ENat.Defs
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Logic.Equiv.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countable types
 
@@ -28,7 +31,7 @@ instance : Countable ℤ :=
   Countable.of_equiv ℕ Equiv.intEquivNat.symm
 
 /-!
-### Definition in terms of `Function.Embedding`
+## Definition in terms of `Function.Embedding`
 -/
 
 section Embedding
@@ -36,7 +39,7 @@ section Embedding
 variable {α : Sort u} {β : Sort v}
 
 theorem countable_iff_nonempty_embedding : Countable α ↔ Nonempty (α ↪ ℕ) :=
-  ⟨fun ⟨⟨f, hf⟩⟩ => ⟨⟨f, hf⟩⟩, fun ⟨f⟩ => ⟨⟨f, f.2⟩⟩⟩
+  ⟨fun ⟨⟨f, hf⟩⟩ => ⟨⟨f, hf⟩⟩, fun ⟨f⟩ => ⟨⟨f, f.inj'⟩⟩⟩
 
 theorem uncountable_iff_isEmpty_embedding : Uncountable α ↔ IsEmpty (α ↪ ℕ) := by
   rw [← not_countable_iff, countable_iff_nonempty_embedding, not_nonempty_iff]
@@ -53,7 +56,7 @@ protected lemma Function.Embedding.uncountable [Uncountable α] (f : α ↪ β) 
 end Embedding
 
 /-!
-### Operations on `Type*`s
+## Operations on `Type*`s
 -/
 
 section type
@@ -74,12 +77,23 @@ instance Sum.uncountable_inr [Uncountable β] : Uncountable (α ⊕ β) :=
 instance Option.instCountable [Countable α] : Countable (Option α) :=
   Countable.of_equiv _ (Equiv.optionEquivSumPUnit.{0, _} α).symm
 
+/-- `Option α` is countable if and only if the underlying type `α` is countable. -/
+@[simp]
+lemma Option.countable_iff : Countable (Option α) ↔ Countable α where
+  mp _ := (Option.some_injective α).countable
+  mpr _ := inferInstance
+
 instance WithTop.instCountable [Countable α] : Countable (WithTop α) := Option.instCountable
 instance WithBot.instCountable [Countable α] : Countable (WithBot α) := Option.instCountable
 instance ENat.instCountable : Countable ℕ∞ := Option.instCountable
 
 instance Option.instUncountable [Uncountable α] : Uncountable (Option α) :=
   Injective.uncountable fun _ _ ↦ Option.some_inj.1
+
+/-- `Option α` is uncountable if and only if the underlying type `α` is uncountable. -/
+@[simp]
+lemma Option.uncountable_iff : Uncountable (Option α) ↔ Uncountable α := by
+  simp [← not_countable_iff]
 
 instance WithTop.instUncountable [Uncountable α] : Uncountable (WithTop α) := Option.instUncountable
 instance WithBot.instUncountable [Uncountable α] : Uncountable (WithBot α) := Option.instUncountable
@@ -131,7 +145,7 @@ section sort
 variable {α : Sort u} {β : Sort v} {π : α → Sort w}
 
 /-!
-### Operations on `Sort*`s
+## Operations on `Sort*`s
 -/
 
 instance [Countable α] [Countable β] : Countable (α ⊕' β) :=
