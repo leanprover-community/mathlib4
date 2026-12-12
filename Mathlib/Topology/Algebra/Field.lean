@@ -68,6 +68,11 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
 
+@[simp]
+theorem Subfield.coe_topologicalClosure (s : Subfield α) :
+    (s.topologicalClosure : Set α) = _root_.closure (s : Set α) :=
+  rfl
+
 theorem Subfield.le_topologicalClosure (s : Subfield α) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
