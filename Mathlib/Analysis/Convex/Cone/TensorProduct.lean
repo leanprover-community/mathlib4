@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Convex.Cone.TensorProduct
 
 import Mathlib.Topology.Algebra.Module.TopDualPairing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor Products of Pointed Cones
 
@@ -31,8 +34,9 @@ The proof relies on the following result:
 * **Bipolar theorem** (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
 
 This requires:
-- Local convexity and Hausdorff separation (for Hahn-Banach)
-- A continuous perfect pairing between the module and its dual.
+
+* Local convexity and Hausdorff separation (for Hahn-Banach)
+* A continuous perfect pairing between the module and its dual.
 
 ## Main results
 
@@ -46,7 +50,7 @@ This requires:
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 public section
@@ -122,7 +126,7 @@ theorem minTensorProduct_eq_max_of_simplicial_generating_left (C₁ : PointedCon
     have h_eq : dualDistrib ℝ E F ((b.coord i) ⊗ₜ[ℝ] (f : F →ₗ[ℝ] ℝ)) =
         (f : F →ₗ[ℝ] ℝ) ∘ₗ (TensorProduct.lid ℝ F) ∘ₗ (b.coord i).rTensor F := by
       ext; simp [mul_comm]
-    simpa only [h_eq, LinearMap.comp_apply, LinearEquiv.coe_coe] using! h_nonneg
+    simpa only [h_eq, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using! h_nonneg
 
 /-- If `C₁` is a proper cone and `C₂` is a simplicial and generating cone, then their minimal
 and maximal tensor products are equal. -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.Ring.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presheaves of modules over a presheaf of rings.
 
@@ -17,8 +20,7 @@ An object `M : PresheafOfModules R` consists of a family of modules
 of a functorial linear map `M.map f` from `M.obj X` to the restriction
 of scalars of `M.obj Y` via `R.map f`.
 
-
-## Future work
+## TODO
 
 * Compare this to the definition as a presheaf of pairs `(R, M)` with specified first part.
 * Compare this to the definition as a module object of the presheaf of rings
@@ -76,6 +78,9 @@ lemma congr_map_apply {X Y : Cᵒᵖ} {f g : X ⟶ Y} (h : f = g) (m : M.obj X) 
 lemma map_comp_apply {U V W : Cᵒᵖ} (i : U ⟶ V) (j : V ⟶ W) (x) :
     M.map (i ≫ j) x = M.map j (M.map i x) := by
   rw [M.map_comp]; rfl
+
+lemma map_id_apply (X : Cᵒᵖ) (x : M.obj X) : M.map (𝟙 X) x = x := by
+  rw [M.map_id]; rfl
 
 /-- The restriction map `M.map f` of a presheaf of modules `M`, bundled as a semilinear map
 along the ring map `R.map f`. -/
@@ -320,11 +325,11 @@ def sections (M : PresheafOfModules.{v} R) : Type _ := (M.presheaf ⋙ forget _)
 
 /-- Given a presheaf of modules `M`, `s : M.sections` and `X : Cᵒᵖ`, this is the induced
 element in `M.obj X`. -/
-abbrev sections.eval {M : PresheafOfModules.{v} R} (s : M.sections) (X : Cᵒᵖ) : M.obj X := s.1 X
+abbrev sections.eval {M : PresheafOfModules.{v} R} (s : M.sections) (X : Cᵒᵖ) : M.obj X := s.val X
 
 @[simp]
 lemma sections_property {M : PresheafOfModules.{v} R} (s : M.sections)
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) : M.map f (s.1 X) = s.1 Y := s.2 f
+    {X Y : Cᵒᵖ} (f : X ⟶ Y) : M.map f (s.val X) = s.val Y := s.property f
 
 /-- Constructor for sections of a presheaf of modules. -/
 @[simps]
@@ -342,7 +347,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The map `M.sections → N.sections` induced by a morphisms `M ⟶ N` of presheaves of modules. -/
 @[simps!]
 def sectionsMap {M N : PresheafOfModules.{v} R} (f : M ⟶ N) (s : M.sections) : N.sections :=
-  N.sectionsMk (fun X ↦ f.app X (s.1 _))
+  N.sectionsMk (fun X ↦ f.app X (s.val _))
     (fun X Y g ↦ by rw [← naturality_apply, sections_property])
 
 @[simp]

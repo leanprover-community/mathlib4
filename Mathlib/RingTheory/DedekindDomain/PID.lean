@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Criteria under which a Dedekind domain is a PID
 
@@ -27,7 +30,6 @@ principal.
 -/
 
 public section
-
 
 variable {R : Type*} [CommRing R]
 
@@ -86,7 +88,8 @@ theorem FractionalIdeal.isPrincipal_of_unit_of_comap_mul_span_singleton_eq_top {
 /--
 An invertible fractional ideal of a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857 -/
+https://math.stackexchange.com/a/95857
+-/
 theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommRing A]
     [Algebra R A] {S : Submonoid R} [IsLocalization S A] (hS : S ≤ R⁰)
     (hf : {I : Ideal R | I.IsMaximal}.Finite) (I I' : FractionalIdeal S A) (hinv : I * I' = 1) :
@@ -105,12 +108,12 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
   have : ∀ M ∈ s, ∃ a ∈ I, ∃ b ∈ I', a * b ∉ IsLocalization.coeSubmodule A M := by
     intro M hM; by_contra! h
     obtain ⟨x, hx, hxM⟩ :=
-      IsConcreteLE.exists_of_lt
+      exists_mem_notMem_of_lt
         ((IsLocalization.coeSubmodule_strictMono hS (hf.mem_toFinset.1 hM).lt_top).trans_eq
           hinv.symm)
     exact hxM (Submodule.mul_le.2 h hx)
   choose! a ha b hb hm using this
-  choose! u hu hum using fun M hM => IsConcreteLE.not_le_iff_exists.1 (nle M hM)
+  choose! u hu hum using fun M hM => not_le_iff_exists_mem_notMem.1 (nle M hM)
   let v := ∑ M ∈ s, u M • b M
   have hv : v ∈ I' := Submodule.sum_mem _ fun M hM => Submodule.smul_mem _ _ <| hb M hM
   refine
@@ -145,9 +148,11 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
     simp_rw [Ideal.mem_iInf, Finset.mem_erase] at hu
     exact Submodule.mem_map_of_mem <| M.mul_mem_right _ <| hu M ⟨hM'.1.symm, hM⟩
 
-/-- An invertible ideal in a commutative ring with finitely many maximal ideals is principal.
+/--
+An invertible ideal in a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857 -/
+https://math.stackexchange.com/a/95857
+-/
 theorem Ideal.IsPrincipal.of_finite_maximals_of_isUnit (hf : {I : Ideal R | I.IsMaximal}.Finite)
     {I : Ideal R} (hI : IsUnit (I : FractionalIdeal R⁰ (FractionRing R))) : I.IsPrincipal :=
   (IsLocalization.coeSubmodule_isPrincipal _ le_rfl).mp
@@ -214,7 +219,7 @@ theorem IsLocalization.OverPrime.mem_normalizedFactors_of_isPrime [IsDomain S]
     hpu (IsLocalRing.maximalIdeal _) ⟨this, _⟩, hpu (comap _ _) ⟨_, _⟩]
   · have : Algebra.IsIntegral (Localization.AtPrime p) Sₚ := ⟨isIntegral_localization⟩
     exact mt (Ideal.eq_bot_of_under_eq_bot) hP0
-  · exact Ideal.comap_isPrime (algebraMap (Localization.AtPrime p) Sₚ) P
+  · exact Ideal.comap_isPrime P (algebraMap (Localization.AtPrime p) Sₚ)
   · exact (IsLocalRing.maximalIdeal.isMaximal _).isPrime
   · rw [Ne, zero_eq_bot, Ideal.map_eq_bot_iff_of_injective]
     · assumption

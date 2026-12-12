@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 
 import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locality conditions on object properties
 
@@ -17,10 +20,10 @@ precoverage in a category `C` and `P` be an object property that is closed under
 
 We say that
 
-- `P` is local if for every `X : C`, `P` holds for `X` if and only if it holds for `Uᵢ` for a
+* `P` is local if for every `X : C`, `P` holds for `X` if and only if it holds for `Uᵢ` for a
   `K`-cover `{Uᵢ}` of `X`.
 
-## Implementation details
+## Implementation notes
 
 The covers appearing in the definitions have index type in the morphism universe of `C`.
 -/

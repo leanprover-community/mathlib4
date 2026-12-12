@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.Harmonic.Analytic
 public import Mathlib.Analysis.Complex.Poisson
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Poisson Integral Formula
 
@@ -77,13 +80,13 @@ theorem HarmonicContOnCl.circleAverage_re_herglotzRieszKernel_smul
   apply ContinuousOn.eq_of_eqOn_Ioo (r := ‖w - c‖)
   · apply ContinuousOn.circleAverage
     · rw [herglotzRieszKernel_fun_def]
-      apply continuousOn_herglotz_riesz.smul (hf.2.mono _)
+      apply continuousOn_herglotz_riesz.smul (hf.continuousOn.mono _)
       grind [closure_ball c (pos_of_mem_ball hw).ne', mem_closedBall_iff_norm]
     · grind [norm_nonneg (w - c)]
   · grind [mem_ball_iff_norm]
   · intro r hr
     grw [← hr.2] at hf
-    rw [hf.1.circleAverage_re_herglotzRieszKernel_smul (by grind [mem_ball_iff_norm])]
+    rw [hf.harmonicOnNhd.circleAverage_re_herglotzRieszKernel_smul (by grind [mem_ball_iff_norm])]
 
 /--
 **Poisson integral formula** for harmonic functions on arbitrary disks in the complex plane,

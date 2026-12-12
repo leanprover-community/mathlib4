@@ -9,6 +9,9 @@ public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Analysis.Analytic.Within
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Higher differentiability
 
@@ -32,6 +35,7 @@ existence of a nice sequence of derivatives, expressed with a predicate
 We prove basic properties of these notions.
 
 ## Main definitions and results
+
 Let `f : E → F` be a map between normed vector spaces over a nontrivially normed field `𝕜`.
 
 * `ContDiff 𝕜 n f`: expresses that `f` is `C^n`, i.e., it admits a Taylor series up to
@@ -452,7 +456,6 @@ theorem contDiffWithinAt_succ_iff_hasFDerivWithinAt' (hn : n ≠ ∞) :
     rintro ⟨u, hu, hus, f_an, f', huf', hf'⟩
     exact ⟨u, hu, f_an, f', fun y hy => (huf' y hy).insert'.mono hus, hf'.insert.mono hus⟩
 
-
 /-! ### Smooth functions within a set -/
 
 variable (𝕜) in
@@ -610,7 +613,6 @@ theorem contDiffOn_succ_iff_hasFDerivWithinAt (hn : n ≠ ∞) :
     rcases h x hx with ⟨u, u_nhbd, f_an, f', hu, hf'⟩
     have : x ∈ u := mem_of_mem_nhdsWithin (mem_insert _ _) u_nhbd
     exact ⟨u, u_nhbd, f_an, f', hu, hf' x this⟩
-
 
 /-! ### Iterated derivative within a set -/
 

@@ -8,13 +8,17 @@ module
 public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cyclic permutations on `Fin n`
 
 This file defines
+
 * `finRotate`, which corresponds to the cycle `(1, ..., n)` on `Fin n`
 * `finCycle`, the permutation that adds a fixed number to each element of `Fin n`
-and proves various lemmas about them.
+  and proves various lemmas about them.
 -/
 
 @[expose] public section
@@ -123,7 +127,7 @@ def finCycle (k : Fin n) : Equiv.Perm (Fin n) where
   left_inv i := by have := NeZero.of_pos k.pos; simp
   right_inv i := by have := NeZero.of_pos k.pos; simp
 
-lemma finCycle_eq_finRotate_iterate {k : Fin n} : finCycle k = (finRotate n)^[k.1] := by
+lemma finCycle_eq_finRotate_iterate {k : Fin n} : finCycle k = (finRotate n)^[k.val] := by
   match n with
   | 0 => exact k.elim0
   | n + 1 =>

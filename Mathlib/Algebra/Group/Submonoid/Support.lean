@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Supports of submonoids
 
 Let `G` be an (additive) group, and let `M` be a submonoid of `G`.
-The *support* of `M` is `M ∩ -M`, the largest subgroup of `G` contained in `M`.
-A submonoid `C` is *pointed*, or a *positive cone*, if it has zero support.
-A submonoid `C` is *spanning* if `M ∪ -M = G`.
+The _support_ of `M` is `M ∩ -M`, the largest subgroup of `G` contained in `M`.
+A submonoid `C` is _pointed_, or a _positive cone_, if it has zero support.
+A submonoid `C` is _spanning_ if `M ∪ -M = G`.
 
 The names for these concepts are taken from the theory of convex cones.
 
@@ -116,12 +119,12 @@ theorem mem_or_inv_mem (hM : M.IsMulSpanning) (a : G) : a ∈ M ∨ a⁻¹ ∈ M
 
 @[to_additive]
 theorem of_le {N : Submonoid G} (hM : M.IsMulSpanning) (h : M ≤ N) : N.IsMulSpanning := by
-  grind [IsMulSpanning, IsConcreteLE.le_iff]
+  grind [IsMulSpanning, le_iff_mem_imp_mem]
 
 @[to_additive]
 theorem maximal_isMulPointed (hMp : M.IsMulPointed) (hMs : M.IsMulSpanning) :
     Maximal IsMulPointed M := by
-  grind [Maximal, IsConcreteLE.le_iff, IsMulPointed, IsMulSpanning, one_mem, inv_one]
+  grind [Maximal, le_iff_mem_imp_mem, IsMulPointed, IsMulSpanning, one_mem, inv_one]
 
 end IsMulSpanning
 

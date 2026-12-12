@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dirichlet theorem on the group of units of a number field
 
@@ -20,9 +23,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 ## Main definitions
 
 * `NumberField.Units.rank`: the unit rank of the number field `K`.
-
 * `NumberField.Units.fundSystem`: a fundamental system of units of `K`.
-
 * `NumberField.Units.basisModTorsion`: a `ℤ`-basis of `(𝓞 K)ˣ ⧸ (torsion K)`
   as an additive `ℤ`-module.
 
@@ -30,12 +31,12 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-
 * `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
 
 ## Tags
+
 number field, units, Dirichlet unit theorem
 -/
 
@@ -159,7 +160,7 @@ theorem log_le_of_logEmbedding_le {r : ℝ} {x : (𝓞 K)ˣ} (hr : 0 ≤ r)
     · refine (sum_le_card_nsmul univ _ _
         (fun w _ ↦ logEmbedding_component_le hr h w)).trans ?_
       rw [nsmul_eq_mul]
-      refine mul_le_mul ?_ le_rfl hr (Fintype.card (InfinitePlace K)).cast_nonneg
+      gcongr
       simp
   · have hyp := logEmbedding_component_le hr h ⟨w, hw⟩
     rw [logEmbedding_component, abs_mul, Nat.abs_cast] at hyp
@@ -434,25 +435,10 @@ instance : Module.Free ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
 instance : Module.Finite ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
   classical exact Module.Finite.equiv (logEmbeddingEquiv K).symm
 
--- Note that we prove this instance first and then deduce from it the instance
--- `Monoid.FG (𝓞 K)ˣ`, and not the other way around, due to no `Subgroup` version
--- of `Submodule.fg_of_fg_map_of_fg_inf_ker` existing.
-instance : Module.Finite ℤ (Additive (𝓞 K)ˣ) := by
-  rw [Module.finite_def]
-  refine Submodule.fg_of_fg_map_of_fg_inf_ker
-    (MonoidHom.toAdditive (QuotientGroup.mk' (torsion K))).toIntLinearMap ?_ ?_
-  · rw [Submodule.map_top, LinearMap.range_eq_top.mpr
-      (by exact QuotientGroup.mk'_surjective (torsion K)), ← Module.finite_def]
-    infer_instance
-  · rw [inf_of_le_right le_top, AddMonoidHom.coe_toIntLinearMap_ker, MonoidHom.coe_toAdditive_ker,
-      QuotientGroup.ker_mk', Submodule.fg_iff_addSubgroup_fg,
-      AddSubgroup.toIntSubmodule_toAddSubgroup, ← AddGroup.fg_iff_addSubgroup_fg]
-    have : Finite (Subgroup.toAddSubgroup (torsion K)) := (inferInstance : Finite (torsion K))
-    infer_instance
-
-instance : Monoid.FG (𝓞 K)ˣ := by
-  rw [Monoid.fg_iff_add_fg, ← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]
-  infer_instance
+instance : IsMulFG (𝓞 K)ˣ :=
+  have : IsMulFG ((𝓞 K)ˣ ⧸ torsion K) :=
+    isAddFG_additive_iff.mp <| Module.Finite.iff_addGroup_fg.mp inferInstance
+  .of_subgroup_quotient (torsion K)
 
 theorem finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) = rank K := by
   rw [← LinearEquiv.finrank_eq (logEmbeddingEquiv K).symm, unitLattice_rank]

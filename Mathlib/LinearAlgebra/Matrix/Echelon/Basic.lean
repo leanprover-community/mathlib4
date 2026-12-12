@@ -5,9 +5,13 @@ Authors: Rao Xiaojia
 -/
 module
 
-public import Mathlib.Data.Fintype.Defs
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.LinearAlgebra.Matrix.Defs
+
+import Mathlib.Data.Fintype.Defs
+import Mathlib.LinearAlgebra.Matrix.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Row echelon forms
@@ -16,10 +20,10 @@ This file defines the row echelon form of matrices and the leading entries of th
 
 ## Main definitions
 
-- `Matrix.IsRowEchelon` expresses that `A` is in row echelon form: an entry of a lower row
+* `Matrix.IsRowEchelon` expresses that `A` is in row echelon form: an entry of a lower row
   vanishes whenever a higher row is zero at every column strictly to its left.
-- `Matrix.IsLeadingEntry`: `c : n` is the leading position of row `i` of `A`.
-- `Matrix.IsReducedRowEchelon` additionally requires each leading entry to be `1` and the
+* `Matrix.IsLeadingEntry`: `c : n` is the leading position of row `i` of `A`.
+* `Matrix.IsReducedRowEchelon` additionally requires each leading entry to be `1` and the
   entries above it to vanish.
 
 ## Tags

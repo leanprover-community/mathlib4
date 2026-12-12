@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pull-out property of the conditional expectation
 
@@ -36,7 +39,6 @@ conditional expectation, pull-out, bilinear map
 -/
 
 public section
-
 
 open MeasureTheory.Lp Filter ContinuousLinearMap
 
@@ -173,8 +175,9 @@ theorem condExp_bilin_of_stronglyMeasurable_left [CompleteSpace E] {f : Ω → F
     rw [hω1, hω2]
   suffices (μ.restrict (sets n))[fun ω ↦ B ((sets n).indicator f ω) (g ω) | m]
       =ᵐ[μ.restrict (sets n)] fun ω ↦ B ((sets n).indicator f ω) ((μ.restrict (sets n))[g | m] ω) by
-    refine EventuallyEq.trans (condExp_congr_ae ?_) (this.trans ?_) <;>
-    · filter_upwards [indicator_ae_eq_restrict (f := f) (hm _ (h_meas n)).nullMeasurableSet]
+    refine EventuallyEq.trans (condExp_congr_ae ?_) (this.trans ?_)
+    all_goals
+      filter_upwards [indicator_ae_eq_restrict (f := f) (hm _ (h_meas n)).nullMeasurableSet]
         with ω hω
       rw [hω]
   have : IsFiniteMeasure (μ.restrict (sets n)) := by

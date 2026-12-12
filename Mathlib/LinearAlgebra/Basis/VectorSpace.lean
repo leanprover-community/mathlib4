@@ -7,9 +7,13 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Tactic.Field
+
+import Mathlib.LinearAlgebra.LinearPMap
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bases in a vector space
@@ -65,9 +69,11 @@ theorem range_extend (hs : LinearIndepOn K id s) :
     range (Basis.extend hs) = hs.extend (subset_univ _) := by
   rw [coe_extend, Subtype.range_coe_subtype, ofPred_mem_eq]
 
-/-- Auxiliary definition: the index for the new basis vectors in `Basis.sumExtend`.
+/--
+Auxiliary definition: the index for the new basis vectors in `Basis.sumExtend`.
 
-The specific value of this definition should be considered an implementation detail. -/
+The specific value of this definition should be considered an implementation detail.
+-/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable def sumExtendIndex (hs : LinearIndependent K v) : Set V :=
@@ -251,16 +257,18 @@ theorem LinearMap.exists_leftInverse_of_injective (f : V →ₗ[K] V') (hf_inj :
   have Vinh : Inhabited V := ⟨0⟩
   refine ⟨(hC.constr ℕ : _ → _) (C.domRestrict (invFun f)), hB.ext fun b => ?_⟩
   rw [image_subset_iff] at BC
-  have fb_eq : f b = hC ⟨f b, BC b.2⟩ := by
+  have fb_eq : f b = hC ⟨f b, BC b.property⟩ := by
     change f b = Basis.extend this _
     simp_rw [Basis.extend_apply_self]
   dsimp
   rw [Basis.ofVectorSpace_apply_self, fb_eq, hC.constr_basis]
   exact leftInverse_invFun (LinearMap.ker_eq_bot.1 hf_inj) _
 
-/-- The left inverse of `f : E →ₗ[𝕜] F`.
+/--
+The left inverse of `f : E →ₗ[𝕜] F`.
 
-If `f` is not injective, then we use the junk value `0`. -/
+If `f` is not injective, then we use the junk value `0`.
+-/
 noncomputable
 def LinearMap.leftInverse (f : V →ₗ[K] V') : V' →ₗ[K] V :=
   if h_inj : LinearMap.ker f = ⊥ then
@@ -295,7 +303,7 @@ theorem LinearMap.exists_extend_of_notMem {p : Submodule K V} {v : V} (f : p →
   rcases (LinearPMap.supSpanSingleton ⟨p, f⟩ v y hv).toFun.exists_extend with ⟨g, hg⟩
   refine ⟨g, ?_, ?_⟩
   · ext x
-    have := LinearPMap.supSpanSingleton_apply_mk_of_mem ⟨p, f⟩ y hv x.2
+    have := LinearPMap.supSpanSingleton_apply_mk_of_mem ⟨p, f⟩ y hv x.property
     simpa using! congr($hg _).trans this
   · have := LinearPMap.supSpanSingleton_apply_self ⟨p, f⟩ y hv
     simpa using! congr($hg _).trans this
@@ -321,7 +329,7 @@ instance [Nontrivial V] [Nontrivial V'] : Nontrivial (V →ₗ[K] V') := by
 `f : V →ₗ[K] K` such that `p ≤ ker f`. -/
 theorem Submodule.exists_le_ker_of_lt_top (p : Submodule K V) (hp : p < ⊤) :
     ∃ (f : V →ₗ[K] K), f ≠ 0 ∧ p ≤ ker f := by
-  rcases IsConcreteLE.exists_of_lt hp with ⟨v, -, hpv⟩
+  rcases exists_mem_notMem_of_lt hp with ⟨v, -, hpv⟩
   rcases exists_le_ker_of_notMem hpv with ⟨f, hfv, hpf⟩
   exact ⟨f, ne_of_apply_ne (· v) hfv, hpf⟩
 

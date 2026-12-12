@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.FractionalIdeal.Extended
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Class group map induced by an extension of domains
 
@@ -18,19 +21,19 @@ forward along `f`. For an injective extension `A → B` (equivalently `Module.Is
 
 ## Main definitions
 
-- `ClassGroup.map f hf`: the map between class groups induced by an injective ring homomorphism.
-- `ClassGroup.mulEquiv g`: the isomorphism between class groups induced by a ring isomorphism.
-- `ClassGroup.extendedHom A B`: the induced map between the class groups.
-- `ClassGroup.extendedIdeal A B`: the extension of a nonzero integral ideal.
+* `ClassGroup.map f hf`: the map between class groups induced by an injective ring homomorphism.
+* `ClassGroup.mulEquiv g`: the isomorphism between class groups induced by a ring isomorphism.
+* `ClassGroup.extendedHom A B`: the induced map between the class groups.
+* `ClassGroup.extendedIdeal A B`: the extension of a nonzero integral ideal.
 
 ## Main results
 
-- `ClassGroup.map_mk0`: compatibility of `ClassGroup.map` with nonzero integral ideals.
-- `ClassGroup.map_id`, `ClassGroup.map_map`: functoriality of `ClassGroup.map`.
-- `ClassGroup.extendedHom_mk`: compatibility with representatives as fractional ideals.
-- `ClassGroup.extendedHom_mk0`: compatibility with representatives as nonzero integral ideals.
-- `ClassGroup.extendedHom_comp`: compatibility of extension in a tower `A → B → C`.
-- `ClassGroup.extendedHom_eq_one_of_forall_isPrincipal`: if the extension of every ideal is
+* `ClassGroup.map_mk0`: compatibility of `ClassGroup.map` with nonzero integral ideals.
+* `ClassGroup.map_id`, `ClassGroup.map_map`: functoriality of `ClassGroup.map`.
+* `ClassGroup.extendedHom_mk`: compatibility with representatives as fractional ideals.
+* `ClassGroup.extendedHom_mk0`: compatibility with representatives as nonzero integral ideals.
+* `ClassGroup.extendedHom_comp`: compatibility of extension in a tower `A → B → C`.
+* `ClassGroup.extendedHom_eq_one_of_forall_isPrincipal`: if the extension of every ideal is
   principal, then `ClassGroup.extendedHom A B` is trivial.
 -/
 
@@ -93,8 +96,9 @@ theorem map_map (f : A →+* B) (hf : Function.Injective f) (g : B →+* C)
 theorem map_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     [IsDedekindDomain B] (f : A →+* B)
     (hf : Function.Injective f) (I : (Ideal A)⁰) :
-    map f hf (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.1.map f, mem_nonZeroDivisors_iff_ne_zero.mpr <|
-      (Ideal.map_eq_bot_iff_of_injective hf).not.mpr (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
+    map f hf (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map f,
+      mem_nonZeroDivisors_iff_ne_zero.mpr <| (Ideal.map_eq_bot_iff_of_injective hf).not.mpr
+        (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
   rw [mk0_eq_quotientMk, mk0_eq_quotientMk, map_quotientMk]
   congr 1
   ext : 1
@@ -115,10 +119,10 @@ noncomputable def mulEquiv (g : A ≃+* B) : ClassGroup A ≃* ClassGroup B wher
 
 theorem mulEquiv_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     [IsDedekindDomain B] (g : A ≃+* B) (I : (Ideal A)⁰) :
-    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.1.map g,
+    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map (g : A →+* B),
       mem_nonZeroDivisors_iff_ne_zero.mpr <| (Ideal.map_eq_bot_iff_of_injective g.injective).not.mpr
-        (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
-  simp [map_mk0, Ideal.map_coe]
+        (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
+  simp [map_mk0]
 
 end Map
 
@@ -149,9 +153,9 @@ theorem extendedHom_mk (I : (FractionalIdeal A⁰ (FractionRing A))ˣ) :
 
 /-- The extension of a nonzero integral ideal along an injective extension of domains. -/
 abbrev extendedIdeal (I : (Ideal A)⁰) : (Ideal B)⁰ :=
-  ⟨I.1.map (algebraMap A B), mem_nonZeroDivisors_iff_ne_zero.mpr <|
+  ⟨I.val.map (algebraMap A B), mem_nonZeroDivisors_iff_ne_zero.mpr <|
     (Ideal.map_eq_bot_iff_of_injective (FaithfulSMul.algebraMap_injective A B)).not.mpr
-      (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩
+      (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩
 
 @[simp]
 theorem extendedIdeal_extendedIdeal (C : Type*) [CommRing C] [IsDomain C] [Algebra B C]
@@ -182,7 +186,6 @@ lemma extendedHom_mk0 (I : (Ideal A)⁰) :
   congr; ext : 1
   exact FractionalIdeal.extendedHom_coeIdeal_eq_map (L := FractionRing B) (B := B) _
 
-
 @[simp]
 theorem extendedHom_comp_apply (x : ClassGroup A) :
       extendedHom B C (extendedHom A B x) = extendedHom A C x := by
@@ -199,7 +202,7 @@ theorem extendedHom_eq_one_of_forall_isPrincipal
   ext x
   obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective x
   rw [extendedHom_mk0, MonoidHom.one_apply]
-  exact (ClassGroup.mk0_eq_one_iff (extendedIdeal A B I).2).mpr (by simpa using h I)
+  exact (ClassGroup.mk0_eq_one_iff (extendedIdeal A B I).property).mpr (by simpa using h I)
 
 end DedekindDomain
 

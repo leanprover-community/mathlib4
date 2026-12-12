@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Differentiation of measures
 
@@ -30,6 +33,7 @@ by `Besicovitch.vitaliFamily` (for balls) or by `Vitali.vitaliFamily` (for doubl
 
 Specific applications to Lebesgue density points and the Lebesgue differentiation theorem are also
 derived:
+
 * `VitaliFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
   then `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
 * `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
@@ -72,7 +76,7 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.9][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
 -/
 
 @[expose] public section
@@ -88,7 +92,7 @@ variable {α : Type*} [PseudoMetricSpace α] {m0 : MeasurableSpace α} {μ : Mea
 namespace VitaliFamily
 
 /-- The limit along a Vitali family of `ρ a / μ a` where it makes sense, and garbage otherwise.
-Do *not* use this definition: it is only a temporary device to show that this ratio tends almost
+Do _not_ use this definition: it is only a temporary device to show that this ratio tends almost
 everywhere to the Radon-Nikodym derivative. -/
 noncomputable def limRatio (ρ : Measure α) (x : α) : ℝ≥0∞ :=
   limUnder (v.filterAt x) fun a => ρ a / μ a
@@ -110,7 +114,7 @@ theorem ae_eventually_measure_pos [SecondCountableTopology α] :
   refine le_antisymm ?_ bot_le
   calc
     μ s ≤ ∑' x : h.index, μ (h.covering x) := h.measure_le_tsum
-    _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.2
+    _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.property
     _ = 0 := by simp only [tsum_zero]
 
 /-- For every point `x`, sufficiently small sets in a Vitali family around `x` have finite measure.
@@ -141,10 +145,10 @@ theorem measure_le_of_frequently_le [SecondCountableTopology α] [BorelSpace α]
   have : Countable h.index := h.index_countable
   calc
     ρ s ≤ ∑' x : h.index, ρ (h.covering x) := h.measure_le_tsum_of_absolutelyContinuous hρ
-    _ ≤ ∑' x : h.index, ν (h.covering x) := tsum_le_tsum fun x => (h.covering_mem x.2).1
+    _ ≤ ∑' x : h.index, ν (h.covering x) := tsum_le_tsum fun x => (h.covering_mem x.property).1
     _ = ν (⋃ x : h.index, h.covering x) := by
-      rw [measure_iUnion h.covering_disjoint_subtype fun i => h.measurableSet_u i.2]
-    _ ≤ ν U := (measure_mono (iUnion_subset fun i => (h.covering_mem i.2).2))
+      rw [measure_iUnion h.covering_disjoint_subtype fun i => h.measurableSet_u i.property]
+    _ ≤ ν U := (measure_mono (iUnion_subset fun i => (h.covering_mem i.property).2))
     _ ≤ ν s + ε := νU
 
 theorem eventually_filterAt_integrableOn (x : α) {f : α → E} (hf : LocallyIntegrable f μ) :
@@ -403,7 +407,7 @@ theorem aemeasurable_limRatio : AEMeasurable (v.limRatio ρ) μ := by
   apply ENNReal.aemeasurable_of_exist_almost_disjoint_supersets _ _ fun p q hpq ↦ ?_
   exact v.exists_measurable_supersets_limRatio hρ hpq
 
-/-- A measurable version of `v.limRatio ρ`. Do *not* use this definition: it is only a temporary
+/-- A measurable version of `v.limRatio ρ`. Do _not_ use this definition: it is only a temporary
 device to show that `v.limRatio` is almost everywhere equal to the Radon-Nikodym derivative. -/
 noncomputable def limRatioMeas : α → ℝ≥0∞ :=
   (v.aemeasurable_limRatio hρ).mk _
@@ -631,7 +635,8 @@ theorem withDensity_limRatioMeas_eq : μ.withDensity (v.limRatioMeas hρ) = ρ :
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact v.le_mul_withDensity hρ hs hx.1 hx.2.ne
 
-/-- Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
+/--
+Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
 for a locally finite measure `μ`, and another locally finite measure `ρ`, then for `μ`-almost
 every `x` the ratio `ρ a / μ a` converges, when `a` shrinks to `x` along the Vitali family,
 towards the Radon-Nikodym derivative of `ρ` with respect to `μ`.
@@ -673,7 +678,6 @@ theorem ae_tendsto_rnDeriv :
   · simp only [Bx, zero_add]
 
 /-! ### Lebesgue density points -/
-
 
 /-- Given a measurable set `s`, then `μ (s ∩ a) / μ a` converges when `a` shrinks to a typical
 point `x` along a Vitali family. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`. This shows that
@@ -745,7 +749,7 @@ theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : α → E} (hf : I
     A minor technical inconvenience is that constants are not integrable, so to apply previous
     lemmas we need to replace `c` with the restriction of `c` to a finite measure set `A n` in the
     above sketch. -/
-  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen' μ
+  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen μ
   rcases h'f.isSeparable_range with ⟨t, t_count, ht⟩
   have main :
     ∀ᵐ x ∂μ,
@@ -844,7 +848,7 @@ theorem ae_tendsto_lintegral_eNorm_sub_div {f : α → E} (hf : LocallyIntegrabl
 @[deprecated (since := "2026-11-06")]
 alias ae_tendsto_lintegral_enorm_sub_div := ae_tendsto_lintegral_eNorm_sub_div
 
-/-- *Lebesgue differentiation theorem*: for almost every point `x`, the
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family. -/
 theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, ‖f y - f x‖ ∂μ) (v.filterAt x) (𝓝 0) := by
@@ -862,7 +866,7 @@ theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ)
   rw [lintegral_coe_eq_integral _ A, ENNReal.toReal_ofReal (by positivity)]
   simp only [coe_nnNorm, measureReal_def]
 
-/-- *Lebesgue differentiation theorem*: for almost every point `x`, the
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `f` on `a` tends to `f x` as `a` shrinks to `x` along a Vitali family. -/
 theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : α → E}
     (hf : LocallyIntegrable f μ) :

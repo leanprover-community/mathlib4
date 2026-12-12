@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.ReesAlgebra
 
 import Mathlib.RingTheory.Finiteness.Nakayama
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `I`-filtrations of modules
 
@@ -18,22 +21,22 @@ This file contains the definitions and basic results around (stable) `I`-filtrat
 
 ## Main results
 
-- `Ideal.Filtration`:
+* `Ideal.Filtration`:
   An `I`-filtration on the module `M` is a sequence of decreasing submodules `N i` such that
   `∀ i, I • (N i) ≤ N (i + 1)`. Note that we do not require the filtration to start from `⊤`.
-- `Ideal.Filtration.Stable`: An `I`-filtration is stable if `I • (N i) = N (i + 1)` for large
+* `Ideal.Filtration.Stable`: An `I`-filtration is stable if `I • (N i) = N (i + 1)` for large
   enough `i`.
-- `Ideal.Filtration.submodule`: The associated module `⨁ Nᵢ` of a filtration, implemented as a
+* `Ideal.Filtration.submodule`: The associated module `⨁ Nᵢ` of a filtration, implemented as a
   submodule of `M[X]`.
-- `Ideal.Filtration.submodule_fg_iff_stable`: If `F.N i` are all finitely generated, then
+* `Ideal.Filtration.submodule_fg_iff_stable`: If `F.N i` are all finitely generated, then
   `F.Stable` iff `F.submodule.FG`.
-- `Ideal.Filtration.Stable.of_le`: In a finite module over a Noetherian ring,
+* `Ideal.Filtration.Stable.of_le`: In a finite module over a Noetherian ring,
   if `F' ≤ F`, then `F.Stable → F'.Stable`.
-- `Ideal.exists_pow_inf_eq_pow_smul`: **Artin-Rees lemma**.
+* `Ideal.exists_pow_inf_eq_pow_smul`: **Artin-Rees lemma**.
   given `N ≤ M`, there exists a `k` such that `IⁿM ⊓ N = Iⁿ⁻ᵏ(IᵏM ⊓ N)` for all `n ≥ k`.
-- `Ideal.iInf_pow_eq_bot_of_isLocalRing`:
+* `Ideal.iInf_pow_eq_bot_of_isLocalRing`:
   **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian local rings.
-- `Ideal.iInf_pow_eq_bot_of_isDomain`:
+* `Ideal.iInf_pow_eq_bot_of_isDomain`:
   **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian domains.
 -/
 
@@ -246,7 +249,7 @@ protected noncomputable def submodule : Submodule (reesAlgebra I) (PolynomialMod
     rintro ⟨j, k⟩ e
     rw [Finset.mem_antidiagonal] at e
     subst e
-    exact F.pow_smul_le j k (Submodule.smul_mem_smul (r.2 j) (hf k))
+    exact F.pow_smul_le j k (Submodule.smul_mem_smul (r.property j) (hf k))
 
 @[simp]
 theorem mem_submodule (f : PolynomialModule R M) : f ∈ F.submodule ↔ ∀ i, f.coeff i ∈ F.N i :=
@@ -307,7 +310,7 @@ theorem submodule_eq_span_le_iff_stable_ge (n₀ : ℕ) :
     have e : n' ≤ n := by lia
     have := F.pow_smul_le_pow_smul (n - n') n' 1
     rw [tsub_add_cancel_of_le e, pow_one, add_comm _ 1, ← add_tsub_assoc_of_le e, add_comm] at this
-    exact this (Submodule.smul_mem_smul ((l _).2 <| n + 1 - n') hm)
+    exact this (Submodule.smul_mem_smul ((l _).property <| n + 1 - n') hm)
   · let F' := Submodule.span (reesAlgebra I) (⋃ i ≤ n₀, single R i '' (F.N i : Set M))
     intro hF i
     have : ∀ i ≤ n₀, single R i '' (F.N i : Set M) ⊆ F' := fun i hi =>
@@ -416,7 +419,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_le_jacobson [IsNoetherianRing R]
   rw [eq_bot_iff]
   intro x hx
   obtain ⟨r, hr⟩ := (I.mem_iInf_smul_pow_eq_bot_iff x).mp hx
-  have := isUnit_of_sub_one_mem_jacobson (1 - r.1) (by simpa using h r.2)
+  have := isUnit_of_sub_one_mem_jacobson (1 - r.val) (by simpa using h r.property)
   apply this.smul_left_cancel.mp
   simp [sub_smul, hr]
 

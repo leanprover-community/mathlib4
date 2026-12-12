@@ -6,12 +6,16 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Basic.Nontrivial.Basic
-public import Mathlib.Data.Option.Basic
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.TypeTags
 public import Mathlib.Tactic.Lift
+
+import Mathlib.Data.Option.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `WithBot`, `WithTop`
@@ -62,8 +66,12 @@ theorem none_eq_bot : (none : WithBot α) = (⊥ : WithBot α) :=
   rfl
 
 @[to_dual]
-theorem some_eq_coe (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
+theorem optionSome_eq_some (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
   rfl
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_some
+@[deprecated (since := "2026-11-20")]
+protected alias _root_.WithTop.some_eq_coe := _root_.WithTop.optionSome_eq_some
 
 @[to_dual (attr := simp)]
 theorem bot_ne_coe : ⊥ ≠ (a : WithBot α) :=
@@ -481,8 +489,11 @@ lemma unbotA_le_iff [Nonempty α] (hx : x ≠ ⊥) : x.unbotA ≤ a ↔ x ≤ a 
 lemma unbotA_mono [Nonempty α] (hy : x ≠ ⊥) (h : x ≤ y) : x.unbotA ≤ y.unbotA := unbotD_mono hy h
 
 @[to_dual]
-lemma map_le_iff (f : α → β) (mono_iff : ∀ {a b}, f a ≤ f b ↔ a ≤ b) :
-    x.map f ≤ y.map f ↔ x ≤ y := by cases x <;> cases y <;> simp [mono_iff]
+lemma map_le_map_iff (f : α → β) (hf : ∀ {a b}, f a ≤ f b ↔ a ≤ b) :
+    x.map f ≤ y.map f ↔ x ≤ y := by cases x <;> cases y <;> simp [hf]
+
+@[to_dual (attr := deprecated (since := "2026-12-11"))]
+alias map_le_iff := map_le_map_iff
 
 end LE
 
@@ -532,6 +543,10 @@ lemma lt_unbotA_iff [Nonempty α] (hx : x ≠ ⊥) : a < x.unbotA ↔ a < x := l
 @[to_dual lt_untopA_iff]
 lemma unbotA_lt_iff [Nonempty α] (hx : x ≠ ⊥) : x.unbotA < a ↔ x < a := by
   lift x to α using hx; simp
+
+@[to_dual]
+lemma map_lt_map_iff [LT β] (f : α → β) (hf : ∀ {a b}, f a < f b ↔ a < b) :
+    x.map f < y.map f ↔ x < y := by cases x <;> cases y <;> simp [hf]
 
 end LT
 
@@ -676,6 +691,7 @@ lemma eq_of_forall_le_coe_iff (h : ∀ a : α, x ≤ a ↔ y ≤ a) : x = y :=
 
 end PartialOrder
 
+@[to_dual]
 instance semilatticeSup [SemilatticeSup α] : SemilatticeSup (WithBot α) where
   sup
     -- note this is `Option.merge`, but with the right defeq when unfolding
@@ -687,30 +703,12 @@ instance semilatticeSup [SemilatticeSup α] : SemilatticeSup (WithBot α) where
   le_sup_right x y := by cases x <;> cases y <;> simp
   sup_le x y z := by cases x <;> cases y <;> cases z <;> simp; simpa using sup_le
 
-@[to_dual existing]
-instance _root_.WithTop.semilatticeInf [SemilatticeInf α] : SemilatticeInf (WithTop α) where
-  inf
-    -- note this is `Option.merge`, but with the right defeq when unfolding
-    | ⊤, ⊤ => ⊤
-    | (a : α), ⊤ => a
-    | ⊤, (b : α) => b
-    | (a : α), (b : α) => ↑(a ⊓ b)
-  inf_le_left x y := by cases x <;> cases y <;> simp
-  inf_le_right x y := by cases x <;> cases y <;> simp
-  le_inf x y z := by cases x <;> cases y <;> cases z <;> simp; simpa using le_inf
-
+@[to_dual]
 instance semilatticeInf [SemilatticeInf α] : SemilatticeInf (WithBot α) where
   inf := .map₂ (· ⊓ ·)
   inf_le_left x y := by cases x <;> cases y <;> simp
   inf_le_right x y := by cases x <;> cases y <;> simp
   le_inf x y z := by cases x <;> cases y <;> cases z <;> simp; simpa using le_inf
-
-@[to_dual existing]
-instance _root_.WithTop.semilatticeSup [SemilatticeSup α] : SemilatticeSup (WithTop α) where
-  sup := .map₂ (· ⊔ ·)
-  le_sup_left x y := by cases x <;> cases y <;> simp
-  le_sup_right x y := by cases x <;> cases y <;> simp
-  sup_le x y z := by cases x <;> cases y <;> cases z <;> simp; simpa using sup_le
 
 @[to_dual (attr := simp, norm_cast)]
 theorem coe_sup [SemilatticeSup α] (a b : α) :
@@ -720,20 +718,13 @@ theorem coe_sup [SemilatticeSup α] (a b : α) :
 theorem coe_inf [SemilatticeInf α] (a b : α) :
     ((a ⊓ b : α) : WithBot α) = (a : WithBot α) ⊓ b := rfl
 
+@[to_dual]
 instance lattice [Lattice α] : Lattice (WithBot α) where
 
-@[to_dual existing]
-instance _root_.WithTop.lattice [Lattice α] : Lattice (WithTop α) where
-
+@[to_dual]
 instance distribLattice [DistribLattice α] : DistribLattice (WithBot α) where
   le_sup_inf x y z := by
     cases x <;> cases y <;> cases z <;> simp [← coe_inf, ← coe_sup]
-    simpa [← coe_inf, ← coe_sup] using le_sup_inf
-
-@[to_dual existing]
-instance _root_.WithTop.distribLattice [DistribLattice α] : DistribLattice (WithTop α) where
-  le_sup_inf x y z := by
-    cases x <;> cases y <;> cases z <;> simp [← WithTop.coe_inf, ← WithTop.coe_sup]
     simpa [← coe_inf, ← coe_sup] using le_sup_inf
 
 @[to_dual]
@@ -781,6 +772,7 @@ instance instWellFoundedGT [LT α] [WellFoundedGT α] : WellFoundedGT (WithBot �
     | (a : α) => acc_some a
     | ⊥ => ⟨_, by simpa [WithBot.forall]⟩
 
+@[to_dual]
 lemma denselyOrdered_iff [LT α] [NoMinOrder α] :
     DenselyOrdered (WithBot α) ↔ DenselyOrdered α := by
   constructor <;> intro h <;> constructor
@@ -790,17 +782,6 @@ lemma denselyOrdered_iff [LT α] [NoMinOrder α] :
     | bot => simp at hc
     | coe c => exact ⟨c, by simpa using hc⟩
   · simpa [WithBot.exists, WithBot.forall, exists_lt] using DenselyOrdered.dense
-
-@[to_dual existing]
-lemma _root_.WithTop.denselyOrdered_iff [LT α] [NoMaxOrder α] :
-    DenselyOrdered (WithTop α) ↔ DenselyOrdered α := by
-  constructor <;> intro h <;> constructor
-  · intro a b hab
-    obtain ⟨c, hc⟩ := exists_between (WithTop.coe_lt_coe.mpr hab)
-    induction c with
-    | top => simp at hc
-    | coe c => exact ⟨c, by simpa using hc⟩
-  · simpa [WithTop.exists, WithTop.forall, exists_gt] using DenselyOrdered.dense
 
 @[to_dual]
 instance denselyOrdered [LT α] [DenselyOrdered α] [NoMinOrder α] :

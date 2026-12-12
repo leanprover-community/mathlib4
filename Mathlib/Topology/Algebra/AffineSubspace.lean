@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Restrict
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of affine subspaces.
 
@@ -21,7 +24,6 @@ affine map.
 
 @[expose] public section
 
-
 namespace AffineSubspace
 
 variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpace P]
@@ -30,7 +32,7 @@ variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpac
 /-- Embedding of an affine subspace to the ambient space, as a continuous affine map. -/
 def subtypeA (s : AffineSubspace R P) [Nonempty s] : s →ᴬ[R] P where
   toAffineMap := s.subtype
-  cont := continuous_subtype_val
+  cont := continuous_subtypeVal
 
 @[simp] lemma coe_subtypeA (s : AffineSubspace R P) [Nonempty s] : ⇑s.subtypeA = Subtype.val :=
   rfl
@@ -57,17 +59,19 @@ namespace ContinuousAffineEquiv
 variable {R V P W Q : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpace P]
   [AddTorsor V P] [AddCommGroup W] [Module R W] [TopologicalSpace Q] [AddTorsor W Q]
 
-/-- A continuous affine equivalence restricts to a continuous affine equivalence between an affine
+/--
+A continuous affine equivalence restricts to a continuous affine equivalence between an affine
 subspace and its image.
 
-This is the continuous affine version of `AffineEquiv.affineSubspaceMap`. -/
+This is the continuous affine version of `AffineEquiv.affineSubspaceMap`.
+-/
 noncomputable def affineSubspaceMap (e : P ≃ᴬ[R] Q) (s : AffineSubspace R P) [Nonempty s] :
     s ≃ᴬ[R] s.map e.toAffineMap :=
   { e.toAffineEquiv.affineSubspaceMap s with
     continuous_toFun := by simpa [Topology.IsEmbedding.subtypeVal.continuous_iff] using!
-      (e.continuous.comp continuous_subtype_val).congr fun _ => rfl
+      (e.continuous.comp continuous_subtypeVal).congr fun _ => rfl
     continuous_invFun := by simpa [Topology.IsEmbedding.subtypeVal.continuous_iff] using!
-      (e.continuous_invFun.comp continuous_subtype_val).congr fun x ↦
+      (e.continuous_invFun.comp continuous_subtypeVal).congr fun x ↦
         (e.eq_symm_apply.mpr
           (AffineEquiv.affineSubspaceMap_apply_symm_apply e.toAffineEquiv s x)).symm }
 

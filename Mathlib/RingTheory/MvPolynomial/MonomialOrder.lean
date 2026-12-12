@@ -19,11 +19,8 @@ and a monomial order `m : MonomialOrder σ`.
   `MonomialOrder.withBotDegree`.
 
 * `m.leadingCoeff f` is the leading coefficient of `f` for the monomial ordering `m`.
-
 * `m.Monic f` asserts that the leading coefficient of `f` is `1`.
-
 * `m.leadingTerm f` is the leading term of `f` for the monomial ordering `m`.
-
 * `m.sPolynomial f g` is S-polynomial of `f` and `g`.
 
 * `m.withBotDegree f` is the degree of `f` for the monomial ordering `m`, where the polynomial `0`
@@ -31,37 +28,28 @@ and a monomial order `m : MonomialOrder σ`.
   `MonomialOrder.degree` as `Polynomial.degree` is to `Polynomial.natDegree`.
 
 * `m.leadingCoeff_ne_zero_iff f` asserts that this coefficient is nonzero iff `f ≠ 0`.
-
 * in a field, `m.isUnit_leadingCoeff f` asserts that this coefficient is a unit iff `f ≠ 0`.
-
 * `m.degree_add_le` : the `m.degree` of `f + g` is smaller than or equal to the supremum
   of those of `f` and `g`.
-
 * `m.degree_add_of_lt h` : the `m.degree` of `f + g` is equal to that of `f`
   if the `m.degree` of `g` is strictly smaller than that `f`.
 
 * `m.leadingCoeff_add_of_lt h`: then, the leading coefficient of `f + g` is that of `f`.
-
 * `m.degree_add_of_ne h` : the `m.degree` of `f + g` is equal to that the supremum
   of those of `f` and `g` if they are distinct.
-
 * `m.degree_sub_le` : the `m.degree` of `f - g` is smaller than or equal to the supremum
   of those of `f` and `g`.
 
 * `m.degree_sub_of_lt h` : the `m.degree` of `f - g` is equal to that of `f`
   if the `m.degree` of `g` is strictly smaller than that `f`.
-
 * `m.leadingCoeff_sub_of_lt h`: then, the leading coefficient of `f - g` is that of `f`.
-
 * `m.degree_mul_le`: the `m.degree` of `f * g` is smaller than or equal to the sum of those of
   `f` and `g`.
-
 * `m.degree_mul_of_mul_leadingCoeff_ne_zero` : if the product of the leading coefficients
   is nonzero, then the degree is the sum of the degrees.
 
 * `m.leadingCoeff_mul_of_mul_leadingCoeff_ne_zero` : if the product of the leading coefficients
   is nonzero, then the leading coefficient is that product.
-
 * `m.degree_mul_of_left_mem_nonZeroDivisors`, `m.degree_mul_of_right_mem_nonZeroDivisors` and
   `m.degree_mul` assert the equality when the leading coefficient of `f` or `g` isn't zero divisors,
   or when `R` is a domain and `f` and `g` are nonzero.
@@ -72,18 +60,15 @@ and a monomial order `m : MonomialOrder σ`.
 
 * `m.degree_pow_of_pow_leadingCoeff_ne_zero` : is the `n`th power of the leading coefficient
   of `f` is nonzero, then the degree of `f ^ n` is `n • (m.degree f)`
-
 * `m.leadingCoeff_pow_of_pow_leadingCoeff_ne_zero` : is the `n`th power of the leading coefficient
   of `f` is nonzero, then the leading coefficient of `f ^ n` is that power.
 
 * `m.degree_prod_of_mem_nonZeroDivisors` : the degree of a product of polynomials whose leading
   coefficients aren't zero divisors is the sum of their degrees.
-
 * `m.leadingCoeff_prod_of_mem_nonZeroDivisors` : the leading coefficient of a product of polynomials
   whose leading coefficients aren't zero divisors is the product of their leading coefficients.
 
 * `m.Monic.prod` : a product of monic polynomials is monic.
-
 * `m.degree_sub_leadingTerm_lt_iff` : the degree of `f - m.leadingTerm f` is smaller than the
   degree of `f` if and only if `m.degree f ≠ 0`.
 
@@ -341,8 +326,7 @@ theorem degree_add_le {f g : MvPolynomial σ R} :
   · right
     apply m.le_degree
     simp only [notMem_support_iff] at hf
-    simpa only [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, zero_add]
-      using hb
+    simpa [hf] using hb
 
 theorem degree_sum_le {α : Type*} {s : Finset α} {f : α → MvPolynomial σ R} :
     (m.toSyn <| m.degree <| ∑ x ∈ s, f x) ≤ s.sup fun x ↦ (m.toSyn <| m.degree <| f x) := by
@@ -359,8 +343,8 @@ theorem degree_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degr
   · apply le_trans degree_add_le
     simp only [sup_le_iff, le_refl, true_and, le_of_lt h]
   · apply le_degree
-    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, m.coeff_eq_zero_of_lt h,
-      add_zero, ← leadingCoeff, leadingCoeff_ne_zero_iff]
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, add_apply, m.coeff_eq_zero_of_lt h, add_zero,
+      ← leadingCoeff, leadingCoeff_ne_zero_iff]
     intro hf
     rw [← not_le, hf] at h
     apply h
@@ -374,8 +358,7 @@ theorem degree_add_eq_right_of_lt {f g : MvPolynomial σ R} (h : m.degree f ≺[
 
 theorem leadingCoeff_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degree f) :
     m.leadingCoeff (f + g) = m.leadingCoeff f := by
-  simp only [leadingCoeff, m.degree_add_of_lt h, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-    coeff_eq_zero_of_lt h, add_zero]
+  simp [leadingCoeff, m.degree_add_of_lt h, coeff_eq_zero_of_lt h]
 
 theorem Monic.add_of_lt {f g : MvPolynomial σ R} (hf : m.Monic f) (h : m.degree g ≺[m] m.degree f) :
     m.Monic (f + g) := by
@@ -1144,10 +1127,10 @@ variable (m) in
 
 Denoting
 
-- the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
-- the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
+* the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
+* the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
   (formalized as `m.leadingCoeff f` and `m.leadingCoeff g`), and
-- the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
+* the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
 
 the S-polynomial of $f$ and $g$ is defined as
 $$sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.$$
@@ -1192,7 +1175,7 @@ theorem degree_neg {f : MvPolynomial σ R} :
 @[simp]
 theorem leadingCoeff_neg {f : MvPolynomial σ R} :
     m.leadingCoeff (-f) = - m.leadingCoeff f := by
-  simp only [leadingCoeff, degree_neg, coeff_neg]
+  simp [leadingCoeff]
 
 @[simp]
 theorem leadingTerm_neg {f : MvPolynomial σ R} :
@@ -1274,7 +1257,7 @@ lemma degree_sPolynomial_le (f g : MvPolynomial σ R) :
 
 lemma coeff_sPolynomial_sup_eq_zero (f g : MvPolynomial σ R) :
     (m.sPolynomial f g).coeff (m.degree f ⊔ m.degree g) = 0 := by
-  rw [sPolynomial_def, coeff_sub]
+  rw [sPolynomial_def, AddMonoidAlgebra.coeff_sub_apply]
   nth_rewrite 2 [← tsub_add_cancel_of_le le_sup_left]
   rw [coeff_monomial_mul]
   nth_rewrite 2 [← tsub_add_cancel_of_le le_sup_right]
@@ -1390,7 +1373,7 @@ lemma sPolynomial_decomposition {d : m.syn} {ι : Type*}
         apply Finset.sum_congr rfl
         intro b' hb'
         rcases hd b' hb' with h | h <;> simp [h]
-      · rw [← coeff_sum, ← Finsupp.add_apply, ← AddMonoidAlgebra.coeff_add, ← notMem_support_iff]
+      · rw [← coeff_sum, ← add_apply, ← AddMonoidAlgebra.coeff_add, ← notMem_support_iff]
         exact m.notMem_support_of_degree_lt hfd
     · apply Finset.sum_congr rfl
       intro b' hb'

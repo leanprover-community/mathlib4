@@ -27,13 +27,13 @@ namespace Mathlib.Explode
 variable (select : Expr → MetaM Bool) (includeAllDeps : Bool) in
 /-- Core `explode` algorithm.
 
-- `select` is a condition for which expressions to process
-- `includeAllDeps` is whether to include dependencies even if they were filtered out.
+* `select` is a condition for which expressions to process
+* `includeAllDeps` is whether to include dependencies even if they were filtered out.
   If `True`, then `none` is inserted for omitted dependencies
-- `e` is the expression to process
-- `depth` is the current abstraction depth
-- `entries` is the table so far
-- `start` is whether we are at the top-level of the expression, which
+* `e` is the expression to process
+* `depth` is the current abstraction depth
+* `entries` is the table so far
+* `start` is whether we are at the top-level of the expression, which
   causes lambdas to use `Status.sintro` to prevent a layer of nesting.
 -/
 partial def explodeCore (e : Expr) (depth : Nat) (entries : Entries) (start : Bool := false) :

@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Algebra
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Monomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 
@@ -20,10 +23,10 @@ We promote `eval₂` to an algebra hom in `aeval`.
 
 ## Main definitions
 
-- `Polynomial.aeval`: given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
+* `Polynomial.aeval`: given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
   the unique `R`-algebra homomorphism from `R[X]` to `A` sending `X` to `x`.
 
-- `Polynomial.mapAlgHom` : given `φ : S →ₐ[R] S'`, `mapAlgHom φ` applies `φ` on the
+* `Polynomial.mapAlgHom` : given `φ : S →ₐ[R] S'`, `mapAlgHom φ` applies `φ` on the
   coefficients of a polynomial in `S[X]`.
 -/
 
@@ -63,7 +66,8 @@ theorem ofFinsupp_algebraMap (r : R) :
     (ofFinsupp (algebraMap R _ r) : A[X]) = algebraMap R A[X] r :=
   toFinsupp_injective (toFinsupp_algebraMap _).symm
 
-/-- When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
+/--
+When we have `[CommSemiring R]`, the function `C` is the same as `algebraMap R R[X]`.
 
 (But note that `C` is defined when `R` is not necessarily commutative, in which case
 `algebraMap` is not available.)
@@ -98,7 +102,7 @@ implementation detail, but it can be useful to transfer results from `Finsupp` t
 @[deprecated "Now a tautology" (since := "2026-07-18"), simps! -isSimp apply symm_apply]
 def toFinsuppIsoAlg : R[X] ≃ₐ[R] R[ℕ] :=
   { toFinsuppIso R with
-    commutes' := fun _ => rfl }
+    map_smul' _ _ := rfl }
 
 attribute [deprecated "Now a tautology" (since := "2026-07-18")]
   toFinsuppIsoAlg_apply toFinsuppIsoAlg_symm_apply
@@ -144,9 +148,11 @@ theorem eval₂_intCastRingHom_X {R : Type*} [Ring R] (p : ℤ[X]) (f : ℤ[X] �
     eval₂ (Int.castRingHom R) (f X) p = f p :=
   eval₂_algebraMap_X p f.toIntAlgHom
 
-/-- `Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
+/--
+`Polynomial.eval₂` as an `AlgHom` for noncommutative algebras.
 
-This is `Polynomial.eval₂RingHom'` for `AlgHom`s. -/
+This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
+-/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
   toRingHom := eval₂RingHom' f b hf
@@ -173,8 +179,6 @@ theorem mapAlgHom_id : mapAlgHom (AlgHom.id R A) = AlgHom.id R (Polynomial A) :=
 theorem toRingHom_mapAlgHom (f : A →ₐ[R] B) :
     ↑(mapAlgHom f : _ →ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias mapAlgHom_coe_ringHom := toRingHom_mapAlgHom
 
 @[simp]
 theorem mapAlgHom_comp (C : Type*) [Semiring C] [Algebra R C] (f : B →ₐ[R] C) (g : A →ₐ[R] B) :
@@ -214,8 +218,6 @@ theorem toRingHom_mapAlgEquiv (f : A ≃ₐ[R] B) :
     ↑(mapAlgEquiv f : _ ≃ₐ[R] Polynomial B) = (mapRingHom ↑f : Polynomial A →+* Polynomial B) :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias mapAlgEquiv_coe_ringHom := toRingHom_mapAlgEquiv
-
 @[simp]
 theorem mapAlgEquiv_toAlgHom (f : A ≃ₐ[R] B) :
     (mapAlgEquiv f : Polynomial A →ₐ[R] Polynomial B) = mapAlgHom f := rfl
@@ -246,10 +248,12 @@ def aevalEquiv : A ≃ (R[X] →ₐ[R] A) where
   left_inv := eval₂_X _
   right_inv _ := algHom_ext' (Subsingleton.elim ..) <| eval₂_X ..
 
-/-- Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
+/--
+Given a valuation `x` of the variable in an `R`-algebra `A`, `aeval R A x` is
 the unique `R`-algebra homomorphism from `R[X]` to `A` sending `X` to `x`.
 
-This is a stronger variant of the linear map `Polynomial.leval`. -/
+This is a stronger variant of the linear map `Polynomial.leval`.
+-/
 def aeval : R[X] →ₐ[R] A :=
   aevalEquiv R A x
 
@@ -599,7 +603,6 @@ lemma X_pow_smul_rTensor_monomial [CommSemiring S] [Algebra R S] {N : Type*}
     simp only [rTensor_tmul, coe_restrictScalars, monomial_zero_left]
     rw [smul_tmul', smul_eq_mul, mul_comm, C_mul_X_pow_eq_monomial]
 
-
 end CommSemiring
 
 section CommRing
@@ -631,7 +634,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
+/--
+The evaluation map is not generally multiplicative when the coefficient ring is noncommutative,
 but nevertheless any polynomial of the form `p * (X - C r)` is sent to zero when evaluated at `r`.
 
 This is the key step in our proof of the Cayley-Hamilton theorem.
@@ -752,7 +756,7 @@ termination_by Q.natDegree
 
 open nonZeroDivisors
 
-/-- *McCoy theorem*: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
+/-- _McCoy theorem_: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
 such that `a ≠ 0` and `a • P = 0`. -/
 theorem notMem_nonZeroDivisors_iff {P : R[X]} : P ∉ R[X]⁰ ↔ ∃ a : R, a ≠ 0 ∧ a • P = 0 := by
   refine ⟨fun hP ↦ ?_, fun ⟨a, ha, h⟩ h1 ↦ ha <| C_eq_zero.1 <| (h1.2 _) <| smul_eq_C_mul a ▸ h⟩

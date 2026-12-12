@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Interactions between `R[X]` and `Rᵐᵒᵖ[X]`
 
 This file contains the basic API for "pushing through" the isomorphism
@@ -16,7 +19,6 @@ This file contains the basic API for "pushing through" the isomorphism
 over a semiring and the polynomial ring over the opposite semiring. -/
 
 @[expose] public section
-
 
 open AddMonoidAlgebra Polynomial
 
@@ -37,7 +39,6 @@ def opRingEquiv (R : Type*) [Semiring R] : R[X]ᵐᵒᵖ ≃+* Rᵐᵒᵖ[X] :=
 /-!  Lemmas to get started, using `opRingEquiv R` on the various expressions of
 `Finsupp.single`: `monomial`, `C a`, `X`, `C a * X ^ n`. -/
 
-
 @[simp]
 theorem opRingEquiv_op_monomial (n : ℕ) (r : R) :
     opRingEquiv R (op (monomial n r : R[X])) = monomial n (op r) := by
@@ -57,7 +58,6 @@ theorem opRingEquiv_op_C_mul_X_pow (r : R) (n : ℕ) :
 
 /-!  Lemmas to get started, using `(opRingEquiv R).symm` on the various expressions of
 `Finsupp.single`: `monomial`, `C a`, `X`, `C a * X ^ n`. -/
-
 
 @[simp]
 theorem opRingEquiv_symm_monomial (n : ℕ) (r : Rᵐᵒᵖ) :
@@ -109,7 +109,8 @@ theorem isLeftCancelMulZero_iff :
         simp only [trinomial, mul_add, add_mul, ← C_mul', C_1, one_mul, ← mul_assoc, X_mul_C, C_add]
         noncomm_ring
       simpa [trinomial] using congr_arg (coeff · 1) <|
-        h.1 (a₁ := trinomial b) (a₂ := trinomial c) (X_add_C_ne_zero 1) <| by simp_rw [ht, eq]
+        h.mul_left_cancel_of_ne_zero (a₁ := trinomial b) (a₂ := trinomial c)
+          (X_add_C_ne_zero 1) <| by simp_rw [ht, eq]
     AddCommMagma.IsLeftCancelAdd.toIsCancelAdd R
   mpr := fun ⟨_, _⟩ ↦ inferInstance
 

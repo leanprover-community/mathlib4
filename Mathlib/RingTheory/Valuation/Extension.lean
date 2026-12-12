@@ -24,7 +24,6 @@ to allow for possible normalization. As an example, consider a finite extension 
 which is a discretely valued field. We may choose the valuation on `K` to be either:
 
 1. the valuation where the uniformizer is mapped to one (more precisely, `-1` in `ℤᵐ⁰`) or
-
 2. the valuation where `p` is mapped to one.
 
 For the algebraic closure of `ℚ_[p]`, if we choose the valuation of `p` to be one, then the
@@ -36,17 +35,17 @@ without first determining the normalizations once and for all.
 
 * `Valuation.HasExtension vR vA` : The valuation `vA` on `A` is an extension of the valuation
   `vR` on `R`.
-
 * `Valuation.HasExtension.mapValueGroup₀ vR vA` : The extension of valuation groups associated to
   an extension of the valuation `vR` on `R` to `vA` on `A`, which is uniquely characterized by the
   lemmas `mapValueGroup₀_strictMono`, `mapValueGroup₀_strictMono`, and `mapValueGroup₀_uniq`.
 
 ## References
 
-* [N. Bourbaki, *Commutative Algebra*][bourbaki1989b] Chapter VI §3, Valuations.
+* [N. Bourbaki, _Commutative Algebra_][bourbaki1989b] Chapter VI §3, Valuations.
 * <https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations>
 
 ## Tags
+
 Valuation, Extension of Valuations
 -/
 
@@ -132,7 +131,7 @@ theorem ofComapInteger (h : vA.integer.comap (algebraMap K A) = vK.integer) :
 
 instance instAlgebraInteger : Algebra vR.integer vA.integer where
   smul r a := ⟨r • a,
-    Algebra.smul_def r (a : A) ▸ mul_mem ((val_map_le_one_iff vR vA _).mpr r.2) a.2⟩
+    Algebra.smul_def r (a : A) ▸ mul_mem ((val_map_le_one_iff vR vA _).mpr r.property) a.property⟩
   algebraMap := (algebraMap R A).restrict vR.integer vA.integer
     (by simp [Valuation.mem_integer_iff, val_map_le_one_iff vR vA])
   commutes' _ _ := Subtype.ext (Algebra.commutes _ _)
@@ -191,7 +190,7 @@ local notation "L₀" => Valuation.valuationSubring vL
 lemma algebraMap_mem_valuationSubring (x : K₀) : algebraMap K L x ∈ L₀ := by
   rw [mem_valuationSubring_iff, ← _root_.map_one vL, ← _root_.map_one (algebraMap K L),
     val_map_le_iff (vR := vK), _root_.map_one]
-  exact x.2
+  exact x.property
 
 instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
   inferInstanceAs (Algebra vK.integer vL.integer)

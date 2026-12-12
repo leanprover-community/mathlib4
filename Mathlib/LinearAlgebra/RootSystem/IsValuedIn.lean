@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 import Mathlib.LinearAlgebra.Span.TensorProduct
 import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Root pairings taking values in a subring
 
@@ -20,7 +23,7 @@ This file lays out the basic theory of root pairings over a commutative ring `R`
 `S`-algebra, and the pairing between roots and coroots takes values in `S`. The main application
 of this theory is the theory of crystallographic root systems, where `S = ℤ`.
 
-## Main definitions:
+## Main definitions
 
 * `RootPairing.IsValuedIn`: Given a commutative ring `S` and an `S`-algebra `R`, a root pairing
   over `R` is valued in `S` if all root-coroot pairings lie in the image of `algebraMap S R`.
@@ -43,10 +46,12 @@ namespace RootPairing
 variable {ι R S M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) (i j : ι)
 
-/-- If `R` is an `S`-algebra, a root pairing over `R` is said to be valued in `S` if the pairing
+/--
+If `R` is an `S`-algebra, a root pairing over `R` is said to be valued in `S` if the pairing
 between a root and coroot always belongs to `S`.
 
-Of particular interest is the case `S = ℤ`. See `RootPairing.IsCrystallographic`. -/
+Of particular interest is the case `S = ℤ`. See `RootPairing.IsCrystallographic`.
+-/
 @[mk_iff]
 class IsValuedIn (S : Type*) [CommRing S] [Algebra S R] : Prop where
   exists_value : ∀ i j, ∃ s, algebraMap S R s = P.pairing i j
@@ -71,11 +76,13 @@ instance [P.IsValuedIn S] : P.flip.IsValuedIn S := by
   rw [isValuedIn_iff, forall_comm]
   exact P.exists_value
 
-/-- A variant of `RootPairing.pairing` for root pairings which are valued in a smaller set of
+/--
+A variant of `RootPairing.pairing` for root pairings which are valued in a smaller set of
 coefficients.
 
 Note that it is uniquely-defined only when the map `S → R` is injective, i.e., when we have
-`[FaithfulSMul S R]`. -/
+`[FaithfulSMul S R]`.
+-/
 def pairingIn [P.IsValuedIn S] (i j : ι) : S :=
   (P.exists_value i j).choose
 
@@ -197,7 +204,7 @@ def root'In [Module S N] [IsScalarTower S R N] [FaithfulSMul S R] [P.IsValuedIn 
     Dual S (P.corootSpan S) :=
   LinearMap.restrictScalarsRange (P.corootSpan S).subtype (Algebra.linearMap S R)
     (FaithfulSMul.algebraMap_injective S R) (P.root' i)
-    (fun m ↦ P.root'_apply_apply_mem_of_mem_span S m.2 i)
+    (fun m ↦ P.root'_apply_apply_mem_of_mem_span S m.property i)
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
@@ -245,7 +252,7 @@ lemma rootSpan_mem_invtSubmodule_reflection (i : ι) :
   induction hx using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨j, rfl⟩ := hy
-    rw [Submodule.mem_comap, LinearEquiv.coe_coe, reflection_apply_root]
+    rw [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, reflection_apply_root]
     apply Submodule.sub_mem
     · exact Submodule.subset_span <| mem_range_self j
     · exact Submodule.smul_mem _ _ <| Submodule.subset_span <| mem_range_self i
@@ -287,8 +294,8 @@ lemma iInf_ker_coroot'_eq :
 
 @[simp] lemma rootSpan_map_toPerfPair :
     (P.rootSpan R).map (P.toPerfPair : M →ₗ[R] Dual R N) = span R (range P.root') := by
-  rw [rootSpan, Submodule.map_span, ← image_univ, ← image_comp, image_univ, LinearEquiv.coe_coe,
-    toPerfPair_comp_root]
+  rw [rootSpan, Submodule.map_span, ← image_univ, ← image_comp, image_univ,
+    LinearEquiv.coe_toLinearMap, toPerfPair_comp_root]
 
 @[simp] lemma corootSpan_map_flip_toPerfPair :
     (P.corootSpan R).map (P.toLinearMap.flip.toPerfPair : N →ₗ[R] Dual R M) =
@@ -315,11 +322,13 @@ lemma reflection_apply_root' (S : Type*) [CommRing S] [Algebra S R]
     P.reflection i (P.root j) = P.root j - (P.pairingIn S j i) • P.root i := by
   rw [reflection_apply_root, ← P.algebraMap_pairingIn S, algebraMap_smul]
 
-/-- A variant of `RootPairing.coxeterWeight` for root pairings which are valued in a smaller set of
+/--
+A variant of `RootPairing.coxeterWeight` for root pairings which are valued in a smaller set of
 coefficients.
 
 Note that it is uniquely-defined only when the map `S → R` is injective, i.e., when we have
-`[FaithfulSMul S R]`. -/
+`[FaithfulSMul S R]`.
+-/
 def coxeterWeightIn (S : Type*) [CommRing S] [Algebra S R] [P.IsValuedIn S] (i j : ι) : S :=
   P.pairingIn S i j * P.pairingIn S j i
 

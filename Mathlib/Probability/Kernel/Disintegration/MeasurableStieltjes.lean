@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 
 import Mathlib.Analysis.Normed.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurable parametric Stieltjes functions
 
@@ -124,7 +127,8 @@ lemma IsRatStieltjesPoint.ite {f g : α → ℚ → ℝ} {a : α} (p : α → Pr
 
 variable [MeasurableSpace α]
 
-/-- A function `f : α → ℚ → ℝ` is a (kernel) rational cumulative distribution function if it is
+/--
+A function `f : α → ℚ → ℝ` is a (kernel) rational cumulative distribution function if it is
 measurable in the first argument and if `f a` satisfies a list of properties for all `a : α`:
 monotonicity between 0 at -∞ and 1 at +∞ and a form of continuity.
 
@@ -296,8 +300,8 @@ lemma IsMeasurableRatCDF.stieltjesFunctionAux_eq (a : α) (r : ℚ) :
   rw [← hf.iInf_rat_gt_eq a r, IsMeasurableRatCDF.stieltjesFunctionAux]
   refine Equiv.iInf_congr ?_ ?_
   · exact
-      { toFun := fun t ↦ ⟨t.1, mod_cast t.2⟩
-        invFun := fun t ↦ ⟨t.1, mod_cast t.2⟩ }
+      { toFun := fun t ↦ ⟨t.val, mod_cast t.property⟩
+        invFun := fun t ↦ ⟨t.val, mod_cast t.property⟩ }
   · intro t
     rfl
 
@@ -316,7 +320,7 @@ lemma IsMeasurableRatCDF.monotone_stieltjesFunctionAux (a : α) :
     exact ⟨⟨r, hrx⟩⟩
   refine le_ciInf fun r ↦ (ciInf_le ?_ ?_).trans_eq ?_
   · refine ⟨0, fun z ↦ ?_⟩; rintro ⟨u, rfl⟩; exact hf.nonneg a _
-  · exact ⟨r.1, hxy.trans_lt r.prop⟩
+  · exact ⟨r.val, hxy.trans_lt r.prop⟩
   · rfl
 
 lemma IsMeasurableRatCDF.continuousWithinAt_stieltjesFunctionAux_Ici (a : α) (x : ℝ) :
