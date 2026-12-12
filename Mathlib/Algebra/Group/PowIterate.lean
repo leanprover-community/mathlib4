@@ -42,3 +42,12 @@ instance [Monoid F] [IsOneApplyEqSelf F] [IsMulApplyEqComp F] : IsNPowApplyEqIte
 lemma FunLike.coe_pow_eq_iterate [NPow F] [IsNPowApplyEqIterate F] (f : F) (n : ℕ) :
     ⇑(f ^ n) = f^[n] :=
   funext <| pow_apply_eq_iterate f n
+
+/-- A `FunLike` type that satisfies `(f * g) x = f (g x)` and `1 x = x` is a monoid. -/
+protected abbrev FunLike.compMonoid [One F] [Mul F] [NPow F]
+    [IsOneApplyEqSelf F] [IsMulApplyEqComp F] [IsNPowApplyEqIterate F] : Monoid F where
+  mul_assoc _ _ _ := by apply DFunLike.ext; simp
+  one_mul _ := by apply DFunLike.ext; simp
+  mul_one _ := by apply DFunLike.ext; simp
+  npow_zero _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
+  npow_succ _ _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]

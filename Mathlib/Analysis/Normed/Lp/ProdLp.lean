@@ -998,13 +998,12 @@ lemma idemFst_apply (x : WithLp p (α × β)) : idemFst x = toLp p (x.fst, 0) :=
 
 lemma idemSnd_apply (x : WithLp p (α × β)) : idemSnd x = toLp p (0, x.snd) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma idemFst_add_idemSnd :
-    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoidHom.ext
+    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoid.End.ext
   fun x => by
-    rw [AddMonoidHom.add_apply, idemFst_apply, idemSnd_apply, AddMonoid.End.coe_one, id_eq,
-      ← toLp_add, Prod.mk_add_mk, zero_add, add_zero]
+    rw [add_apply, idemFst_apply, idemSnd_apply, one_apply_eq_self, ← toLp_add,
+      Prod.mk_add_mk, zero_add, add_zero]
     rfl
 
 lemma idemFst_compl : (1 : AddMonoid.End (WithLp p (α × β))) - idemFst = idemSnd := by

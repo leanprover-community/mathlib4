@@ -463,9 +463,13 @@ instance : AddCommMonoid (QuadraticMap R M N) := fast_instance% FunLike.addCommM
 @[deprecated (since := "2026-07-27")] alias coeFnAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
 
 /-- Evaluation on a particular element of the module `M` is an additive map on quadratic maps. -/
-@[simps! apply]
+@[deprecated FunLike.evalAddMonoidHom +typeChanged (since := "2026-12-02")]
 def evalAddMonoidHom (m : M) : QuadraticMap R M N →+ N :=
-  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ fun _ ↦ N)
+  FunLike.evalAddMonoidHom (QuadraticMap R M N) m
+
+@[deprecated FunLike.evalAddMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma evalAddMonoidHom_apply (m : M) (x : QuadraticMap R M N) :
+    (evalAddMonoidHom m) x = x m := rfl
 
 @[deprecated (since := "2026-07-27")] alias coeFn_sum := FunLike.coe_sum
 
