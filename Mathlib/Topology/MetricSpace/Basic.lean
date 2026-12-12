@@ -129,7 +129,6 @@ namespace Nonneg
 variable {M : Type*} [Zero M] [LE M] [MetricSpace M]
 
 instance : MetricSpace (Nonneg M) where
-  __ := instPseudoMetricSpace
   eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.1 h
 
 end Nonneg

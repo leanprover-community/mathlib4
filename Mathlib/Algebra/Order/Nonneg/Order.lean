@@ -42,7 +42,7 @@ end Preorder
 section LE
 variable [Zero M] [LE M]
 
-instance : CanLift M (Nonneg M) val (0 ≤ ·) where prf x hx := ⟨⟨x, hx⟩, rfl⟩
+instance instCanLift : CanLift M (Nonneg M) val (0 ≤ ·) where prf x hx := ⟨⟨x, hx⟩, rfl⟩
 
 end LE
 

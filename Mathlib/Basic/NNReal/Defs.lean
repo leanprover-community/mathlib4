@@ -138,8 +138,7 @@ example {p q : ℝ≥0} (h1p : 0 < p) (h2p : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
 theorem val_eq_coe (n : ℝ≥0) : n.val = n :=
   rfl
 
-instance canLift : CanLift ℝ ℝ≥0 toReal fun r => 0 ≤ r where
-  prf x hx := ⟨⟨x, hx⟩, rfl⟩
+instance canLift : CanLift ℝ ℝ≥0 toReal fun r => 0 ≤ r := Nonneg.instCanLift
 
 @[ext] protected theorem eq {n m : ℝ≥0} : (n : ℝ) = (m : ℝ) → n = m :=
   Nonneg.ext
