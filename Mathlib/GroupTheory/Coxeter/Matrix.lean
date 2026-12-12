@@ -110,6 +110,16 @@ protected def A : CoxeterMatrix (Fin n) where
   diagonal := by simp
   off_diagonal := by aesop
 
+theorem A_adjacent (n : ℕ) (i j : Fin n) (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
+    (CoxeterMatrix.A n) i j = 3 := by
+  simp only [CoxeterMatrix.A, Fin.ext_iff, Matrix.of_apply]
+  grind
+
+theorem A_not_adjacent (n : ℕ) (i j : Fin n) (h1 : i ≠ j) (h2 : (i : ℕ) + 1 ≠ j)
+    (h3 : (j : ℕ) + 1 ≠ i) : (CoxeterMatrix.A n) i j = 2 := by
+  simp only [CoxeterMatrix.A, Matrix.of_apply]
+  grind
+
 /-- The Coxeter matrix of type Bₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
