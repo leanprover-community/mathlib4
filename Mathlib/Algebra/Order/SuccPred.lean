@@ -84,9 +84,11 @@ variable [Sub α] [One α] [PredSubOrder α]
 theorem pred_eq_sub_one (x : α) : pred x = x - 1 :=
   PredSubOrder.pred_eq_sub_one x
 
-theorem le_sub_one_of_lt (h : x < y) : x ≤ y - 1 := by
-  rw [← pred_eq_sub_one]
-  exact le_pred_of_lt h
+theorem sub_one_le (x : α) : x - 1 ≤ x :=
+  pred_eq_sub_one x ▸ pred_le x
+
+theorem le_sub_one_of_lt (h : x < y) : x ≤ y - 1 :=
+  pred_eq_sub_one y ▸ le_pred_of_lt h
 
 theorem le_sub_one_iff_of_not_isMin (hy : ¬ IsMin y) : x ≤ y - 1 ↔ x < y := by
   rw [← pred_eq_sub_one, le_pred_iff_of_not_isMin hy]
