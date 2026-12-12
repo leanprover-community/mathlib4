@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 # The real numbers are an Archimedean floor ring, and a conditionally complete linear order.
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists Finset
 
