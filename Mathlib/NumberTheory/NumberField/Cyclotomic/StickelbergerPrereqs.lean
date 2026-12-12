@@ -729,7 +729,7 @@ variable {p : ℕ} (n : ℕ)
 
 local notation3 "𝒑" => span {(p : ℤ)}
 
-variable {L : Type*} [Field L] [NumberField L] {K F : IntermediateField ℚ L}
+variable {L : Type*} [Field L] {K F : Type*} [Field K] [Field F] [NumberField F] [Algebra F L]
 
 variable (P : Ideal (𝓞 K)) (𝓟 : Ideal (𝓞 L)) [P.HasTeichmullerLift n]
 
@@ -748,11 +748,13 @@ theorem cast_trace_eq_algebraMap_trace [P.LiesOver 𝒑] [CharP (𝓞 K ⧸ P) p
 
 section Teichmuller
 
-variable {n P} [NeZero n] [IsCyclotomicExtension {n} ℚ K]
+variable {n P} [NeZero n] [NumberField K] [IsCyclotomicExtension {n} ℚ K]
 
 protected theorem teichmuller_ne_one (hn : n ≠ 1) :
     MulChar.teichmuller P n ≠ 1 :=
   fun h ↦ hn (by rw [← MulChar.orderOf_teichmuller (I := P) (n := n), h, orderOf_one])
+
+variable [Algebra K L]
 
 theorem ringHomComp_teichmuller_zpow_ne_one {a : ℤ}
     (ha : ¬ (n : ℤ) ∣ a) :
@@ -785,6 +787,8 @@ theorem not_dvd_pow_self_sub_one (p f : ℕ) [hp : Fact (p.Prime)] (hf : f ≠ 0
   · by_contra! h
     aesop
 
+variable [NumberField L]
+
 /-- A prime of `𝓞 L` above `p` has ramification index `p - 1` over `p`. -/
 theorem ramificationIdx_eq_sub_one (f : ℕ) [hp : Fact p.Prime] [NeZero f]
     [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] (𝓠 : Ideal (𝓞 L)) [𝓠.IsPrime] [𝓠.LiesOver 𝒑] :
@@ -795,8 +799,8 @@ theorem ramificationIdx_eq_sub_one (f : ℕ) [hp : Fact p.Prime] [NeZero f]
 /-- Version of `ramificationIdx_eq_sub_one` over a prime `𝔮` of `𝓞 k` above `p` instead of over
 `p`. -/
 theorem ramificationIdx_eq_sub_one' {f m d : ℕ} [hp : Fact p.Prime] [NeZero f] [NeZero m]
-    [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] {k : IntermediateField ℚ L}
-    [IsCyclotomicExtension {m} ℚ k] (hmd : p ^ f - 1 = m * d) (𝔮 : Ideal (𝓞 k)) [𝔮.IsMaximal]
+    (hmd : p ^ f - 1 = m * d) [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] {k : Type*} [Field k]
+    [NumberField k] [Algebra k L] [IsCyclotomicExtension {m} ℚ k] (𝔮 : Ideal (𝓞 k)) [𝔮.IsMaximal]
     [𝔮.LiesOver 𝒑] {𝓠 : Ideal (𝓞 L)} [𝓠.IsPrime] [𝓠.LiesOver 𝔮] :
     𝓠.ramificationIdx (𝓞 k) = p - 1 := by
   have : 𝓠.LiesOver 𝒑 := LiesOver.trans 𝓠 𝔮 𝒑
@@ -820,7 +824,7 @@ theorem ramificationIdx_under_eq_one (p f : ℕ) [hp : Fact p.Prime] [NeZero f]
 
 section
 
-variable [hp : Fact p.Prime] (f : ℕ) [NeZero f] [IsCyclotomicExtension {p} ℚ F]
+variable [hp : Fact p.Prime] (f : ℕ) [NeZero f] [Algebra K L] [IsCyclotomicExtension {p} ℚ F]
   [P.LiesOver (span {(p : ℤ)})] [𝓟.IsMaximal] [𝓟.LiesOver P]
 
 theorem three_le_pow [hp' : Fact (Odd p)] : 3 ≤ p ^ f := by
@@ -879,7 +883,7 @@ open scoped Pointwise
 
 open IsCyclotomicExtension.Rat
 
-variable {m : ℕ} {k : IntermediateField ℚ L} (𝔭 : Ideal (𝓞 k))
+variable {m : ℕ} {k : Type*} [Field k] [NumberField k] (𝔭 : Ideal (𝓞 k))
 
 section
 
@@ -894,7 +898,7 @@ theorem primesOver_mem_orbit [𝔭.IsPrime] [𝔭.LiesOver 𝒑] (𝔮 : 𝒑.pr
 
 end
 
-variable {𝓟 𝔭}
+variable [Algebra k L] {𝓟 𝔭}
 
 theorem restrictNormal_smul_eq [IsGalois ℚ k] [IsGalois ℚ L] [h𝓟 : 𝓟.LiesOver 𝔭]
     {𝔮 : 𝒑.primesOver (𝓞 k)} {𝓠 : (𝔮 : Ideal (𝓞 k)).primesOver (𝓞 L)} {τ : Gal(L/F)}
@@ -908,6 +912,7 @@ theorem restrictNormal_smul_eq [IsGalois ℚ k] [IsGalois ℚ L] [h𝓟 : 𝓟.L
 
 variable [hp : Fact (Nat.Prime p)] [IsCyclotomicExtension {p} ℚ F] [𝓟.IsMaximal]
 
+omit [NumberField L] in
 variable (p) in
 /-- There is a single prime of `𝓞 F` above `p`, so any prime of `𝓞 L` above `p` lies over the prime
 of `𝓞 F` below `𝓟`. -/
