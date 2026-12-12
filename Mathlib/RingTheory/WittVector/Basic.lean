@@ -53,27 +53,25 @@ noncomputable section
 
 open MvPolynomial Function
 
-variable {p : ℕ} {R S : Type*} [CommRing R] [CommRing S]
-variable {α : Type*} {β : Type*}
+variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
 
 -- type as `\bbW`
-open scoped Witt
 
 namespace WittVector
 
 /-- `f : α → β` induces a map from `𝕎 α` to `𝕎 β` by applying `f` componentwise.
 If `f` is a ring homomorphism, then so is `f`, see `WittVector.map f`. -/
-def mapFun (f : α → β) : 𝕎 α → 𝕎 β := fun x => mk _ (f ∘ x.coeff)
+def mapFun (f : R → S) : 𝕎 R → 𝕎 S := fun x => mk _ (f ∘ x.coeff)
 
 namespace mapFun
 
-theorem injective (f : α → β) (hf : Injective f) : Injective (mapFun f : 𝕎 α → 𝕎 β) :=
+theorem injective (f : R → S) (hf : Injective f) : Injective (mapFun f : 𝕎 R → 𝕎 S) :=
   fun _ _ h => ext fun n => hf congr(coeff $h n)
 
-theorem surjective (f : α → β) (hf : Surjective f) : Surjective (mapFun f : 𝕎 α → 𝕎 β) := fun x =>
+theorem surjective (f : R → S) (hf : Surjective f) : Surjective (mapFun f : 𝕎 R → 𝕎 S) := fun x =>
   ⟨mk _ fun n => Classical.choose <| hf <| x.coeff n,
     by ext n; simp only [mapFun, coeff_mk, comp_apply, Classical.choose_spec (hf (x.coeff n))]⟩
 
@@ -90,7 +88,6 @@ local macro "map_fun_tac" : tactic => `(tactic| (
   ext ⟨i, k⟩ <;>
     fin_cases i <;> rfl))
 
-variable [Fact p.Prime]
 -- Porting note: using `(x y : 𝕎 R)` instead of `(x y : WittVector p R)` produced sorries.
 variable (f : R →+* S) (x y : WittVector p R)
 
@@ -158,11 +155,10 @@ section GhostFun
 -- The following lemmas are not `@[simp]` because they will be bundled in `ghostMap` later on.
 
 @[local simp]
-theorem matrix_vecEmpty_coeff {R} (i j) :
-    @coeff p R (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
+theorem matrix_vecEmpty_coeff {R} [CommRing R] (i j) :
+    @coeff p _ R _ (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
   rcases i with ⟨_ | _ | _ | _ | i_val, ⟨⟩⟩
 
-variable [Fact p.Prime]
 variable (x y : WittVector p R)
 
 set_option backward.privateInPublic true in
@@ -225,8 +221,6 @@ private def ghostEquiv' [Invertible (p : R)] : 𝕎 R ≃ (ℕ → R) where
     ext n
     simpa [ghostFun, aeval_wittPolynomial] using
       congrArg (aeval x) (aeval_xInTermsOfW_wittPolynomial p R n)
-
-variable [Fact p.Prime]
 
 private local instance comm_ring_aux₁ : CommRing (𝕎 (MvPolynomial R ℚ)) :=
   (ghostEquiv' p (MvPolynomial R ℚ)).injective.commRing ghostFun ghostFun_zero ghostFun_one
