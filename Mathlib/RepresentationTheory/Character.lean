@@ -195,7 +195,7 @@ theorem char_tensor (V W : FDRep k G) : (V ⊗ W).character = V.character * W.ch
 theorem char_iso {V W : FDRep k G} (i : V ≅ W) : V.character = W.character := by
   ext g
   simp only [character, FDRep.Iso.conj_ρ i]
-  exact (trace_conj' (V.ρ g) _).symm
+  exact (trace_linearEquivConj (V.ρ g) _).symm
 
 end Monoid
 
