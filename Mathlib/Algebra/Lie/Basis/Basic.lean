@@ -27,7 +27,7 @@ relations:
 This concept appears not to have a name in the informal literature and so we call it simply a basis.
 With further axioms (constraining the structure constants which appear in products of the form
 `⁅e i, e j⁆`, `⁅f i, f j⁆`) one obtains the concept of a Weyl or Chevalley basis.
-See e.g., [serre1965](Ch. V, §4, §6).
+See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §4, §6)].
 
 ## Main definitions / results:
 

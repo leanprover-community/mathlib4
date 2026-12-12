@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.SumsOfSquares
 
 import Mathlib.RingTheory.Nilpotent.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formally real rings
 
@@ -25,7 +28,7 @@ A ring is then formally real if `¬ IsSumNonzeroSq 0`.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section
