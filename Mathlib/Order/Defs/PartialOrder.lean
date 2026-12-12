@@ -143,6 +143,18 @@ instance instTransGEGT : @Trans α α α GE.ge GT.gt GT.gt := ⟨lt_of_le_of_lt'
 def decidableLTOfDecidableLE [DecidableLE α] : DecidableLT α :=
   fun _ _ => decidable_of_iff _ lt_iff_le_not_ge.symm
 
+/--
+Replace the `≤` and `<` fields in a preorder with provably equal (but not necessarily defeq) ones.
+-/
+-- See note [reducible non-instances]
+abbrev Preorder.copy {α : Type*} (o : Preorder α) (le lt : α → α → Prop)
+    (le_def : le = o.le) (lt_def : lt = o.lt) : Preorder α where
+  le
+  lt
+  le_refl := le_def ▸ o.le_refl
+  le_trans := le_def ▸ o.le_trans
+  lt_iff_le_not_ge := lt_def ▸ le_def ▸ o.lt_iff_le_not_ge
+
 /-- `WCovBy a b` means that `a = b` or `b` covers `a`.
 This means that `a ≤ b` and there is no element in between. This is denoted `a ⩿ b`.
 -/
@@ -255,5 +267,15 @@ theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α] {a b : α}
   ⟨ eq_of_le (a := a) (b := b) , le_of_eq ⟩
 
 end IsDiscreteOrder
+
+/--
+Replace the `≤` and `<` fields in a partial order
+with provably equal (but not necessarily defeq) ones.
+-/
+-- See note [reducible non-instances]
+abbrev PartialOrder.copy {α : Type*} (o : PartialOrder α) (le lt : α → α → Prop)
+    (le_def : le = o.le) (lt_def : lt = o.lt) : PartialOrder α where
+  toPreorder := o.toPreorder.copy le lt le_def lt_def
+  le_antisymm := le_def ▸ o.le_antisymm
 
 end PartialOrder
