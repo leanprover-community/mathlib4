@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.GroupWithZero.Action.Prod
 public import Mathlib.Algebra.GroupWithZero.Action.Units
 public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Complex.Module
@@ -192,15 +193,33 @@ example [CommSemiring R] [Nontrivial R] :
     Polynomial.hasSMulPi' _ _ _ = (Polynomial.hasSMulPi _ _ : SMul R[X] (R → R[X])) :=
   rfl
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
 /-- `AddMonoidAlgebra.algebra` is consistent with `Semiring.toNatAlgebra`. -/
-example [Semiring R] [AddMonoid M] : (AddMonoidAlgebra.algebra : Algebra ℕ R[M]) = Semiring.toNatAlgebra :=
-  rfl
+example [Semiring R] [AddMonoid M] :
+    (AddMonoidAlgebra.algebra : Algebra ℕ R[M]) = Semiring.toNatAlgebra := by
+  with_implicit rfl
 
--- fails `with_reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
 /-- `AddMonoidAlgebra.algebra` is consistent with `Ring.toIntAlgebra`. -/
-example [Ring R] [AddMonoid M] : (AddMonoidAlgebra.algebra : Algebra ℤ R[M]) = Ring.toIntAlgebra _ :=
-  rfl
+example [Ring R] [AddMonoid M] :
+    (AddMonoidAlgebra.algebra : Algebra ℤ R[M]) = Ring.toIntAlgebra _ := by
+  with_implicit rfl
+
+/-- `MvPolynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Semiring.toNatAlgebra`. -/
+example (σ : Type*) :
+    (AddMonoidAlgebra.algebra : Algebra ℕ (MvPolynomial σ ℕ)) = Semiring.toNatAlgebra := by
+  with_implicit rfl
+
+/-- `MvPolynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Ring.toIntAlgebra`. -/
+example (σ : Type*) :
+    (AddMonoidAlgebra.algebra : Algebra ℤ (MvPolynomial σ ℤ)) = Ring.toIntAlgebra _ := by
+  with_implicit rfl
+
+/-- `Polynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Semiring.toNatAlgebra`. -/
+example : (AddMonoidAlgebra.algebra : Algebra ℕ ℕ[X]) = Semiring.toNatAlgebra := by
+  with_implicit rfl
+
+/-- `Polynomial` inherits `AddMonoidAlgebra.algebra`, consistent with `Ring.toIntAlgebra`. -/
+example : (AddMonoidAlgebra.algebra : Algebra ℤ ℤ[X]) = Ring.toIntAlgebra _ := by
+  with_implicit rfl
 
 end Polynomial
 
