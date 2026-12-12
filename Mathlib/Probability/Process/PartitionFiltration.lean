@@ -68,7 +68,7 @@ lemma measurableSet_partitionFiltration_memPartitionSet (ht : ∀ n, MeasurableS
 
 lemma measurable_memPartitionSet_subtype (ht : ∀ n, MeasurableSet (t n)) (n : ℕ)
     (m : MeasurableSpace (memPartition t n)) :
-    @Measurable α (memPartition t n) (partitionFiltration ht n) m
+    Measurable[partitionFiltration ht n, m]
       (fun a ↦ ⟨memPartitionSet t n a, memPartitionSet_mem t n a⟩) := by
   refine @measurable_to_countable' (memPartition t n) α m _
     (partitionFiltration ht n) _ (fun s ↦ ?_)
@@ -123,7 +123,7 @@ lemma measurableSet_countableFiltration_countablePartitionSet (n : ℕ) (t : α)
 
 lemma measurable_countablePartitionSet_subtype (n : ℕ)
     (m : MeasurableSpace (countablePartition α n)) :
-    @Measurable α (countablePartition α n) (countableFiltration α n) m
+    Measurable[countableFiltration α n, m]
       (fun a ↦ ⟨countablePartitionSet n a, countablePartitionSet_mem n a⟩) :=
   measurable_memPartitionSet_subtype
     (measurableSet_enumerateCountable_countableGeneratingSet (α := α)) n m

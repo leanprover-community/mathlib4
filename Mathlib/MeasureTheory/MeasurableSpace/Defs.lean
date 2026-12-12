@@ -24,6 +24,14 @@ also `m₂`-measurable (that is, `m₁` is a subset of `m₂`). In particular, a
 collection of subsets of `α` generates a smallest σ-algebra which
 contains all of them.
 
+## Notation
+
+* `MeasurableSet[m] s` : Notation for `MeasurableSet` with respect to a non-standard σ-algebra.
+* `Measurable[m] f` : Notation for `Measurable` with respect to a non-standard σ-algebra in the
+  domain.
+* `Measurable[mα, mβ] f` : Notation for `Measurable` with respect to a non-standard σ-algebra in the
+  domain and codomain.
+
 ## References
 
 * <https://en.wikipedia.org/wiki/Measurable_space>
