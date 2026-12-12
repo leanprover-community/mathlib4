@@ -57,10 +57,14 @@ local instance (f : AlgebraNorm K L) (x : L) : NormedAlgebra K (f.copy x) where
 public theorem IsPowMul.unique [CompleteSpace K] {f g : AlgebraNorm K L}
     (hf_pm : IsPowMul f) (hg_pm : IsPowMul g) : f = g := by
   by_cases! hK : ∀ x : K, ‖x‖ ≤ 1
-  · ext x
+  · have hKf x : f (algebraMap K L x) ≤ f 1 := by
+      grw [Algebra.algebraMap_eq_smul_one, map_smul_eq_mul, hK, one_mul]
+    have hKg x : g (algebraMap K L x) ≤ g 1 := by
+      grw [Algebra.algebraMap_eq_smul_one, map_smul_eq_mul, hK, one_mul]
+    ext x
     by_cases hx : x = 0
     · simp [hx]
-    · rw [f.eq_one_of_norm_le hK hf_pm hx, g.eq_one_of_norm_le hK hg_pm hx]
+    · rw [hf_pm.map_eq_one_of_isIntegral hKf hx, hg_pm.map_eq_one_of_isIntegral hKg hx]
   let : NontriviallyNormedField K := ⟨hK⟩
   refine eq_of_powMul_faithful f hf_pm g hg_pm fun x ↦ ?_
   let T₀ : g.copy x ≃ₗ[K] f.copy x := LinearEquiv.refl K K⟮x⟯
