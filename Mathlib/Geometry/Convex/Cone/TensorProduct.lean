@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor products of cones
 
@@ -39,8 +42,7 @@ We define the minimal and maximal tensor products of pointed cones:
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
-
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 @[expose] public section
@@ -100,8 +102,8 @@ theorem tmul_subset_minTensorProduct (C₁ : PointedCone R G) (C₂ : PointedCon
 
 /-- The minimal tensor product is less than or equal to the maximal tensor product. -/
 theorem minTensorProduct_le_maxTensorProduct (C₁ : PointedCone R G) (C₂ : PointedCone R H) :
-    minTensorProduct C₁ C₂ ≤ maxTensorProduct C₁ C₂ := by
-  exact Submodule.span_le.mpr (tmul_subset_maxTensorProduct C₁ C₂)
+    minTensorProduct C₁ C₂ ≤ maxTensorProduct C₁ C₂ :=
+  Submodule.span_le.mpr (tmul_subset_maxTensorProduct C₁ C₂)
 
 variable {C₁ C₁' : PointedCone R G} {C₂ C₂' : PointedCone R H} {z : G ⊗[R] H}
 

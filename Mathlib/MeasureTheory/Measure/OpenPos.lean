@@ -16,11 +16,9 @@ In this file we define a typeclass for measures that are positive on nonempty op
 `MeasureTheory.Measure.IsOpenPosMeasure`. Examples include (additive) Haar measures, as well as
 measures that have positive density with respect to a Haar measure. We also prove some basic facts
 about these measures.
-
 -/
 
 public section
-
 
 open Topology ENNReal MeasureTheory
 
@@ -51,7 +49,7 @@ instance (priority := 100) [Nonempty X] : NeZero μ :=
   ⟨measure_univ_pos.mp <| isOpen_univ.measure_pos μ univ_nonempty⟩
 
 theorem _root_.IsOpen.measure_pos_iff (hU : IsOpen U) : 0 < μ U ↔ U.Nonempty :=
-  ⟨fun h => nonempty_iff_ne_empty.2 fun he => h.ne' <| he.symm ▸ measure_empty, hU.measure_pos μ⟩
+  ⟨fun h => ne_empty_iff_nonempty.1 fun he => h.ne' <| he.symm ▸ measure_empty, hU.measure_pos μ⟩
 
 theorem _root_.IsOpen.measure_eq_zero_iff (hU : IsOpen U) : μ U = 0 ↔ U = ∅ := by
   simpa only [not_lt, nonpos_iff_eq_zero, not_nonempty_iff_eq_empty] using
@@ -241,22 +239,23 @@ end Metric
 section MeasureZero
 /-! ## Meagre sets and measure zero
 In general, neither of meagre and measure zero implies the other.
-- The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.
+
+* The set of Liouville numbers is a Lebesgue measure zero subset of ℝ, but is not meagre.
   (In fact, its complement is meagre. See `Real.disjoint_residual_ae`.)
 
-- The complement of the set of Liouville numbers in $[0,1]$ is meagre and has measure 1.
+* The complement of the set of Liouville numbers in $[0,1]$ is meagre and has measure 1.
   For another counterexample, for all $α ∈ (0,1)$, there is a generalised Cantor set $C ⊆ [0,1]$
   of measure `α`. Cantor sets are nowhere dense (hence meagre). Taking a countable union of
   fat Cantor sets whose measure approaches 1 even yields a meagre set of measure 1.
 
-However, with respect to a measure which is positive on non-empty open sets, *closed* measure
+However, with respect to a measure which is positive on non-empty open sets, _closed_ measure
 zero sets are nowhere dense and σ-compact measure zero sets in a Hausdorff space are meagre.
 -/
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] {s : Set X}
   {μ : Measure X} [IsOpenPosMeasure μ]
 
-/-- A *closed* measure zero subset is nowhere dense. (Closedness is required: for instance, the
+/-- A _closed_ measure zero subset is nowhere dense. (Closedness is required: for instance, the
 rational numbers are countable (thus have measure zero), but are dense (hence not nowhere dense).)
 -/
 lemma IsNowhereDense.of_isClosed_null (h₁s : IsClosed s) (h₂s : μ s = 0) :

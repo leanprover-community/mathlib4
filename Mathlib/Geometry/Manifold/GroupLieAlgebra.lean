@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lie algebra of a Lie group
 
@@ -202,8 +205,6 @@ theorem mdifferentiableAt_mulInvariantVectorField (v : GroupLieAlgebra I G) {g :
   (contMDiffAt_mulInvariantVectorField v).mdifferentiableAt
     (lt_of_lt_of_le (by simp) le_minSmoothness).ne'
 
-open VectorField
-
 variable [CompleteSpace E]
 
 /-- The invariant vector field associated to the value at the identity of the Lie bracket of
@@ -211,7 +212,7 @@ two invariant vector fields, is everywhere the Lie bracket of the invariant vect
 @[to_additive /-- The invariant vector field associated to the value at zero of the Lie
 bracket of two invariant vector fields, is everywhere the Lie bracket of the invariant vector
 fields. -/]
-lemma mulInvariantVector_mlieBracket (v w : GroupLieAlgebra I G) :
+lemma mulInvariantVectorField_mlieBracket (v w : GroupLieAlgebra I G) :
     mulInvariantVectorField
       (mlieBracket I (mulInvariantVectorField v) (mulInvariantVectorField w) 1) =
     mlieBracket I (mulInvariantVectorField v) (mulInvariantVectorField w) := by
@@ -222,6 +223,9 @@ lemma mulInvariantVector_mlieBracket (v w : GroupLieAlgebra I G) :
   · exact mdifferentiableAt_mulInvariantVectorField _
   · exact contMDiffAt_mul_left
   · exact minSmoothness_monotone (by norm_cast)
+
+@[to_additive (attr := deprecated (since := "2026-12-11"))]
+alias mulInvariantVector_mlieBracket := mulInvariantVectorField_mlieBracket
 
 /-- The tangent space at the identity of a Lie group is a Lie ring, for the bracket
 given by the Lie bracket of invariant vector fields. -/
@@ -240,7 +244,7 @@ noncomputable instance : LieRing (GroupLieAlgebra I G) where
     · exact mdifferentiableAt_mulInvariantVectorField _
   lie_self v := by simp [GroupLieAlgebra.bracket_def]
   leibniz_lie u v w := by
-    simp only [GroupLieAlgebra.bracket_def, mulInvariantVector_mlieBracket]
+    simp only [GroupLieAlgebra.bracket_def, mulInvariantVectorField_mlieBracket]
     apply leibniz_identity_mlieBracket_apply <;>
       exact contMDiff_mulInvariantVectorField _ _
 

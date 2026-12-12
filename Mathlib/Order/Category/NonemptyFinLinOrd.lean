@@ -11,13 +11,16 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.Order.Category.FinPartOrd
 public import Mathlib.Order.Category.LinOrd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonempty finite linear orders
 
 This defines `NonemptyFinLinOrd`, the category of nonempty finite linear
 orders with monotone maps. This is the index category for simplicial objects.
 
-Note: `NonemptyFinLinOrd` is *not* a subcategory of `FinBddDistLat` because its morphisms do not
+Note: `NonemptyFinLinOrd` is _not_ a subcategory of `FinBddDistLat` because its morphisms do not
 preserve `⊥` and `⊤`.
 -/
 
@@ -108,8 +111,8 @@ instance hasForgetToFinPartOrd : HasForget₂ NonemptyFinLinOrd FinPartOrd where
 between them. -/
 @[simps]
 def Iso.mk {α β : NonemptyFinLinOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -185,8 +188,8 @@ instance : SplitEpiCategory NonemptyFinLinOrd.{u} :=
       rw [epi_iff_surjective] at hf
       intro y
       exact Nonempty.intro ⟨(hf y).choose, (hf y).choose_spec⟩
-    let φ : Y → X := fun y => (H y).some.1
-    have hφ : ∀ y : Y, f (φ y) = y := fun y => (H y).some.2
+    let φ : Y → X := fun y => (H y).some.val
+    have hφ : ∀ y : Y, f (φ y) = y := fun y => (H y).some.property
     refine IsSplitEpi.mk' ⟨ofHom ⟨φ, ?_⟩, ?_⟩
     swap
     · ext b
@@ -207,7 +210,7 @@ instance : HasStrongEpiMonoFactorisations NonemptyFinLinOrd.{u} :=
   ⟨fun {X Y} f => by
     let I := of (Set.image f ⊤)
     let e : X ⟶ I := ofHom ⟨fun x => ⟨f x, ⟨x, by tauto⟩⟩, fun x₁ x₂ h => f.hom.hom.monotone h⟩
-    let m : I ⟶ Y := ofHom ⟨fun y => y.1, by tauto⟩
+    let m : I ⟶ Y := ofHom ⟨fun y => y.val, by tauto⟩
     have : Epi e := by
       rw [epi_iff_surjective]
       rintro ⟨_, y, h, rfl⟩

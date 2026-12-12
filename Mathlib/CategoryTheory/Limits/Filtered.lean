@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtered categories and limits
 
@@ -15,10 +18,13 @@ In this file, we show that `C` is filtered if and only if for every functor `F :
 finite category there is some `X : C` such that `lim Hom(F·, X)` is nonempty.
 
 Furthermore, we define the type classes `HasCofilteredLimitsOfSize` and `HasFilteredColimitsOfSize`.
+
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 public section
-
 
 universe w' w w₂' w₂ v u
 
@@ -37,7 +43,7 @@ open CategoryTheory.Limits Opposite
 /-- `C` is filtered if and only if for every functor `F : J ⥤ C` from a finite category there is
     some `X : C` such that `lim Hom(F·, X)` is nonempty.
 
-    Lemma 3.1.2 of [Kashiwara2006] -/
+    Lemma 3.1.2 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem IsFiltered.iff_nonempty_limit : IsFiltered C ↔
     ∀ {J : Type v} [SmallCategory J] [FinCategory J] (F : J ⥤ C),
       ∃ (X : C), Nonempty (limit (F.op ⋙ yoneda.obj X)) := by
@@ -79,37 +85,29 @@ class HasCofilteredLimitsOfSize : Prop where
   HasLimitsOfShape : ∀ (I : Type w) [Category.{w'} I] [IsCofiltered I], HasLimitsOfShape I C
 
 /-- Class for having all filtered colimits of a given size. -/
-@[univ_out_params, pp_with_univ]
+@[univ_out_params, pp_with_univ, to_dual]
 class HasFilteredColimitsOfSize : Prop where
   /-- For all filtered types of a size `w`, we have colimits -/
   HasColimitsOfShape : ∀ (I : Type w) [Category.{w'} I] [IsFiltered I], HasColimitsOfShape I C
 
 /-- Class for having cofiltered limits. -/
+@[to_dual /-- Class for having filtered colimits. -/]
 abbrev HasCofilteredLimits := HasCofilteredLimitsOfSize.{v, v} C
-
-/-- Class for having filtered colimits. -/
-abbrev HasFilteredColimits := HasFilteredColimitsOfSize.{v, v} C
 
 end
 
+@[to_dual]
 instance (priority := 100) hasFilteredColimitsOfSize_of_hasColimitsOfSize
     [HasColimitsOfSize.{w', w} C] : HasFilteredColimitsOfSize.{w', w} C where
   HasColimitsOfShape _ _ _ := inferInstance
 
-instance (priority := 100) hasCofilteredLimitsOfSize_of_hasLimitsOfSize
-    [HasLimitsOfSize.{w', w} C] : HasCofilteredLimitsOfSize.{w', w} C where
-  HasLimitsOfShape _ _ _ := inferInstance
-
+@[to_dual]
 instance (priority := 100) hasLimitsOfShape_of_has_cofiltered_limits
     [HasCofilteredLimitsOfSize.{w', w} C] (I : Type w) [Category.{w'} I] [IsCofiltered I] :
     HasLimitsOfShape I C :=
   HasCofilteredLimitsOfSize.HasLimitsOfShape _
 
-instance (priority := 100) hasColimitsOfShape_of_has_filtered_colimits
-    [HasFilteredColimitsOfSize.{w', w} C] (I : Type w) [Category.{w'} I] [IsFiltered I] :
-    HasColimitsOfShape I C :=
-  HasFilteredColimitsOfSize.HasColimitsOfShape _
-
+@[to_dual]
 lemma hasCofilteredLimitsOfSize_of_univLE [UnivLE.{w, w₂}] [UnivLE.{w', w₂'}]
     [HasCofilteredLimitsOfSize.{w₂', w₂} C] :
     HasCofilteredLimitsOfSize.{w', w} C where
@@ -119,22 +117,10 @@ lemma hasCofilteredLimitsOfSize_of_univLE [UnivLE.{w, w₂}] [UnivLE.{w', w₂'}
     hasLimitsOfShape_of_equivalence ((ShrinkHoms.equivalence.{w₂'} J).trans <|
       Shrink.equivalence.{w₂, w₂'} (ShrinkHoms.{w} J)).symm
 
+@[to_dual]
 lemma hasCofilteredLimitsOfSize_shrink [HasCofilteredLimitsOfSize.{max w' w₂', max w w₂} C] :
     HasCofilteredLimitsOfSize.{w', w} C :=
   hasCofilteredLimitsOfSize_of_univLE.{w', w, max w' w₂', max w w₂}
-
-lemma hasFilteredColimitsOfSize_of_univLE [UnivLE.{w, w₂}] [UnivLE.{w', w₂'}]
-    [HasFilteredColimitsOfSize.{w₂', w₂} C] :
-    HasFilteredColimitsOfSize.{w', w} C where
-  HasColimitsOfShape J :=
-    haveI := IsFiltered.of_equivalence ((ShrinkHoms.equivalence.{w₂'} J).trans <|
-      Shrink.equivalence.{w₂, w₂'} (ShrinkHoms.{w} J))
-    hasColimitsOfShape_of_equivalence ((ShrinkHoms.equivalence.{w₂'} J).trans <|
-      Shrink.equivalence.{w₂, w₂'} (ShrinkHoms.{w} J)).symm
-
-lemma hasFilteredColimitsOfSize_shrink [HasFilteredColimitsOfSize.{max w' w₂', max w w₂} C] :
-    HasFilteredColimitsOfSize.{w', w} C :=
-  hasFilteredColimitsOfSize_of_univLE.{w', w, max w' w₂', max w w₂}
 
 end Limits
 

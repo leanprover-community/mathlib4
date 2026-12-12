@@ -6,8 +6,12 @@ Authors: David Loeffler
 module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.NumberTheory.Padics.Measure.Basic
+
+import Mathlib.Analysis.Normed.Ring.Lemmas
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Distributions on a topological monoid
@@ -28,7 +32,7 @@ section Monoid
 variable [Monoid G] [ContinuousMul G]
 
 /-!
-### Convolution of a measure and a function
+## Convolution of a measure and a function
 
 When `G` has a continuous multiplication law, we can define the convolution of a measure with a
 function.
@@ -57,6 +61,14 @@ lemma convolveFunRight_apply_one (μ : D(G, R)) (f : C(G, R)) :
   congr with
   simp
 
+lemma convolveFunRight_eq_sum {ι : Type*} {s : Finset ι} (ν : D(G, R)) {f : C(G, R)}
+    {g h : ι → C(G, R)} (hf : ∀ x y, f (x * y) = ∑ i ∈ s, g i x * h i y) :
+    convolveFunRight ν f = ∑ i ∈ s, ν (h i) • g i := by
+  ext x
+  rw [convolveFunRight_apply, show (⟨fun y ↦ f (x * y), _⟩ : C(G, R)) = ∑ i ∈ s, g i x • h i by
+    ext; simp [hf]]
+  simp [mul_comm]
+
 /--
 We define `1 : D(G, R)` to be the Dirac measure at `1 : G` (since we are writing convolution as
 multiplication).
@@ -79,7 +91,7 @@ section LocallyCompact
 variable [LocallyCompactSpace G]
 
 /-!
-### Convolution of two measures
+## Convolution of two measures
 -/
 @[simps! (isSimp := false)]
 instance : Mul D(G, R) where
@@ -110,6 +122,12 @@ instance : Ring D(G, R) where
   mul_assoc _ _ _ := by ext; simp [mul_apply, convolveFunRight_mul]
   one_mul _ := by ext; simp [mul_apply]
   mul_one _ := by ext; simp [mul_apply]
+
+/-- `μ * ν` integrates a function with separated variables to a sum of products. -/
+lemma mul_apply_eq_sum {ι : Type*} {s : Finset ι} (μ ν : D(G, R))
+    {f : C(G, R)} {g h : ι → C(G, R)} (hf : ∀ x y, f (x * y) = ∑ i ∈ s, g i x * h i y) :
+    (μ * ν) f = ∑ i ∈ s, μ (g i) * ν (h i) := by
+  simp [mul_apply, convolveFunRight_eq_sum ν hf, mul_comm]
 
 /-- The Dirac map `G → D(G, R)`, packaged as a multiplicative homomorphism. -/
 def diracHom : G →* D(G, R) where

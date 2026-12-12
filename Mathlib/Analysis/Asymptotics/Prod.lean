@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Asymptotics.Basic
 public import Mathlib.Analysis.Normed.Group.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotic relations and product types
 
 This file contains lemmas about asymptotic relations for product-valued functions and product
 filters.
-
 -/
 
 @[expose] public section
@@ -32,7 +34,7 @@ variable {c c' : ℝ} {f : α → E} {g : α → F}
 variable {f' : α → E'} {g' : α → F'} {k' : α → G'}
 variable {l : Filter α}
 
-/-! ### Product of functions (right) -/
+/-! ## Product of functions (right) -/
 
 theorem isBigOWith_fst_prod : IsBigOWith 1 l f' fun x => (f' x, g' x) :=
   isBigOWith_of_le l fun _x => le_max_left _ _
@@ -47,10 +49,10 @@ theorem isBigO_snd_prod : g' =O[l] fun x => (f' x, g' x) :=
   isBigOWith_snd_prod.isBigO
 
 theorem isBigO_fst_prod' {f' : α → E' × F'} : (fun x => (f' x).1) =O[l] f' := by
-  simpa [IsBigO_def, IsBigOWith_def] using! isBigO_fst_prod (E' := E') (F' := F')
+  simpa [isBigO_iff] using! isBigO_fst_prod (E' := E') (F' := F')
 
 theorem isBigO_snd_prod' {f' : α → E' × F'} : (fun x => (f' x).2) =O[l] f' := by
-  simpa [IsBigO_def, IsBigOWith_def] using! isBigO_snd_prod (E' := E') (F' := F')
+  simpa [isBigO_iff] using! isBigO_snd_prod (E' := E') (F' := F')
 
 section
 

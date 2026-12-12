@@ -121,10 +121,12 @@ variable {A : Type*}
 @[simp, push] lemma not_isNotUnital_iff_isUnital [Mul A] : ¬IsNotUnital A ↔ IsUnital A := by
   grind [not_isUnital_iff_isNotUnital]
 
-/-- A unital magma is `MulOneClass`.
+/--
+A unital magma is `MulOneClass`.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toMulOneClass [Mul A] [IsUnital A] : MulOneClass A where
   one := isUnital.choose
   one_mul a := (isUnital.choose_spec a).1
@@ -204,9 +206,8 @@ inheritance paths in dependent type theory: a case study in functional
 analysis](https://hal.inria.fr/hal-02463336).
 -/
 
-
 /-!
-### Design note on `AddMonoid` and `Monoid`
+## Design note on `AddMonoid` and `Monoid`
 
 An `AddMonoid` has a natural `ℕ`-action, defined by `n • a = a + ... + a`, that we want to declare
 as an instance as it makes it possible to use the language of linear algebra. However, there are
@@ -499,13 +500,16 @@ end IsDedekindFiniteMonoid
 end Monoid
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital semigroup is a monoid.
+/--
+A unital semigroup is a monoid.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toMonoid {A : Type*} [Semigroup A] [IsUnital A] : Monoid A where
 
-/-- An additive monoid is torsion-free if scalar multiplication by every non-zero element `n : ℕ` is
+/--
+An additive monoid is torsion-free if scalar multiplication by every non-zero element `n : ℕ` is
 injective on commuting elements (i.e., `a + b = b + a → n • a = n • b → a = b`).
 
 For commutative additive monoids, this is equivalent to `n • a = n • b → a = b`.
@@ -521,7 +525,8 @@ it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive mo
 typeclass-search can derive both `HasUniqueDiv` and `IsAddTorsionFree` without us needing to
 introduce an expensive `[AddCommMonoid M] [IsAddTorsionFree M] : HasUniqueDiv M` instance loop.
 
-TODO: Generalize this definition to additive semigroups once we have the `PNat` action. -/
+TODO: Generalize this definition to additive semigroups once we have the `PNat` action.
+-/
 @[mk_iff]
 class IsAddTorsionFree (M : Type*) [AddMonoid M] where
   eq_of_nsmul_eq_nsmul_of_addCommute ⦃n : ℕ⦄ (hn : n ≠ 0) ⦃a b : M⦄ (hab : AddCommute a b)
@@ -532,7 +537,8 @@ export IsAddTorsionFree (eq_of_nsmul_eq_nsmul_of_addCommute)
 @[deprecated (since := "2026-09-29")]
 alias IsAddTorsionFree.pow_left_injective := eq_of_nsmul_eq_nsmul_of_addCommute
 
-/-- A monoid is torsion-free if exponentiation by every non-zero element `n : ℕ` is
+/--
+A monoid is torsion-free if exponentiation by every non-zero element `n : ℕ` is
 injective on commuting elements (i.e., `a * b = b * a → a ^ n = b ^ n → a = b`).
 
 For commutative monoids, this is equivalent to `a ^ n = b ^ n → a = b`.
@@ -547,7 +553,8 @@ commutative ones. Prefer using `HasUniqueRoots` over commutative monoids, so tha
 can derive both `HasUniqueRoots` and `IsMulTorsionFree` without us needing to introduce an expensive
 `[CommMonoid M] [IsMulTorsionFree M] : HasUniqueRoots M` instance loop.
 
-TODO: Generalize this definition to semigroups once we have the `PNat` action. -/
+TODO: Generalize this definition to semigroups once we have the `PNat` action.
+-/
 @[to_additive, mk_iff]
 class IsMulTorsionFree (M : Type*) [Monoid M] where
   eq_of_pow_eq_pow_of_commute ⦃n : ℕ⦄ (hn : n ≠ 0) ⦃a b : M⦄ (hab : Commute a b)
@@ -559,35 +566,39 @@ export IsMulTorsionFree (eq_of_pow_eq_pow_of_commute)
 @[deprecated (since := "2026-09-29")]
 alias IsMulTorsionFree.pow_left_injective := eq_of_pow_eq_pow_of_commute
 
-/-- An additive monoid has unique divisibility if scalar multiplication by every non-zero element
-`n : ℕ` is injective. This is the uniqueness counterpart to `DivisibleBy` which asserts existence.
+/--
+An additive monoid has unique divisibility if scalar multiplication by every non-zero element
+`n : ℕ` is injective. This is the uniqueness counterpart to `IsDivisibleBy` which asserts existence.
 
 `HasUniqueDiv` is stronger than `IsAddTorsionFree` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
 typeclass-search can derive both `HasUniqueDiv` and `IsAddTorsionFree` without us needing to
 introduce an expensive `[AddCommMonoid M] [IsAddTorsionFree M] : HasUniqueDiv M` instance loop.
 
-TODO: Generalize this definition to additive semigroups once we have the `PNat` action. -/
+TODO: Generalize this definition to additive semigroups once we have the `PNat` action.
+-/
 @[mk_iff]
 class HasUniqueDiv (M : Type*) [AddMonoid M] where
   nsmul_right_injective ⦃n : ℕ⦄ (hn : n ≠ 0) : Injective fun a : M ↦ n • a
 
 export HasUniqueDiv (nsmul_right_injective)
 
-/-- A monoid has unique roots if exponentiation by every non-zero element `n : ℕ` is injective.
-This is the uniqueness counterpart to `RootableBy` which asserts existence.
+/--
+A monoid has unique roots if exponentiation by every non-zero element `n : ℕ` is injective.
+This is the uniqueness counterpart to `IsRootableBy` which asserts existence.
 
 `HasUniqueRoots` is stronger than `IsMulTorsionFree` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` for commutative monoids, so that typeclass-search
 can derive both `HasUniqueRoots` and `IsMulTorsionFree` without us needing to introduce an expensive
 `[CommMonoid M] [IsMulTorsionFree M] : HasUniqueRoots M` instance loop.
 
-TODO: Generalize this definition to semigroups once we have the `PNat` action. -/
+TODO: Generalize this definition to semigroups once we have the `PNat` action.
+-/
 @[mk_iff]
 class HasUniqueRoots (M : Type*) [Monoid M] where
   pow_left_injective ⦃n : ℕ⦄ (hn : n ≠ 0) : Injective fun a : M ↦ a ^ n
 
-attribute [to_additive existing HasUniqueDiv] HasUniqueRoots
+attribute [to_additive existing] HasUniqueRoots
 attribute [to_additive existing] hasUniqueRoots_iff
 export HasUniqueRoots (pow_left_injective)
 
@@ -602,11 +613,13 @@ class AddCommMonoid (M : Type*) extends AddMonoid M, AddCommSemigroup M
 @[to_additive]
 class CommMonoid (M : Type*) extends Monoid M, CommSemigroup M
 
-/-- Shortcut instance for `IsCommutativeHMul M → IsDedekindFiniteMonoid M`.
+/--
+Shortcut instance for `IsCommutativeHMul M → IsDedekindFiniteMonoid M`.
 
 This is assigned default rather than low priority because it gives the most common examples
 of Dedekind-finite monoids and is used the most often. Benchmark results indicate default
-priority performs better than low or high priority. -/
+priority performs better than low or high priority.
+-/
 @[to_additive] instance (M) [CommMonoid M] : IsDedekindFiniteMonoid M := inferInstance
 
 section LeftCancelMonoid
@@ -680,7 +693,7 @@ end CancelMonoid
 
 /-! We initialize the projections for the monoid structures for `@[simps]` here.
 
-The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
+The lemmas generated for the `npow`/`zpow` projections will _not_ apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
 lemmas are correct. -/
 initialize_simps_projections Monoid

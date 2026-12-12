@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual Functors for Rigid Categories
 
@@ -24,7 +27,7 @@ dual endofunctor for a right rigid monoidal category.
 * `doubleRightDualFunctor C`: The functor `C ⥤ C` on a right rigid category sending
   `X` to `Xᘁᘁ` and `f` to `fᘁᘁ`.
 
-## Future work
+## TODO
 
 * Show that in a `RigidCategory`, these functors are monoidal equivalences.
 -/

@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Fin
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Interval.Set.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite intervals in `Fin n`
 
@@ -27,14 +30,14 @@ namespace Fin
 variable (n : ℕ)
 
 /-!
-### Locally finite order etc. instances
+## Locally finite order etc. instances
 -/
 
 instance instLocallyFiniteOrder (n : ℕ) : LocallyFiniteOrder (Fin n) where
-  finsetIcc a b := attachFin (Icc a b) fun x hx ↦ (mem_Icc.mp hx).2.trans_lt b.2
-  finsetIco a b := attachFin (Ico a b) fun x hx ↦ (mem_Ico.mp hx).2.trans b.2
-  finsetIoc a b := attachFin (Ioc a b) fun x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.2
-  finsetIoo a b := attachFin (Ioo a b) fun x hx ↦ (mem_Ioo.mp hx).2.trans b.2
+  finsetIcc a b := attachFin (Icc a b) fun x hx ↦ (mem_Icc.mp hx).2.trans_lt b.isLt
+  finsetIco a b := attachFin (Ico a b) fun x hx ↦ (mem_Ico.mp hx).2.trans b.isLt
+  finsetIoc a b := attachFin (Ioc a b) fun x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.isLt
+  finsetIoo a b := attachFin (Ioo a b) fun x hx ↦ (mem_Ioo.mp hx).2.trans b.isLt
   finset_mem_Icc a b := by simp
   finset_mem_Ico a b := by simp
   finset_mem_Ioc a b := by simp
@@ -53,27 +56,27 @@ variable {m : ℕ} (a b : Fin n)
 
 @[simp]
 theorem attachFin_Icc :
-    attachFin (Icc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt b.2) = Icc a b :=
+    attachFin (Icc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt b.isLt) = Icc a b :=
   rfl
 
 @[simp]
 theorem attachFin_Ico :
-    attachFin (Ico a b) (fun _x hx ↦ (mem_Ico.mp hx).2.trans b.2) = Ico a b :=
+    attachFin (Ico a b) (fun _x hx ↦ (mem_Ico.mp hx).2.trans b.isLt) = Ico a b :=
   rfl
 
 @[simp]
 theorem attachFin_Ioc :
-    attachFin (Ioc a b) (fun _x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.2) = Ioc a b :=
+    attachFin (Ioc a b) (fun _x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.isLt) = Ioc a b :=
   rfl
 
 @[simp]
 theorem attachFin_Ioo :
-    attachFin (Ioo a b) (fun _x hx ↦ (mem_Ioo.mp hx).2.trans b.2) = Ioo a b :=
+    attachFin (Ioo a b) (fun _x hx ↦ (mem_Ioo.mp hx).2.trans b.isLt) = Ioo a b :=
   rfl
 
 @[simp]
 theorem attachFin_uIcc :
-    attachFin (uIcc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt (max a b).2) = uIcc a b :=
+    attachFin (uIcc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt (max a b).isLt) = uIcc a b :=
   rfl
 
 @[simp]
@@ -85,17 +88,18 @@ theorem attachFin_Ioo_eq_Ioi : attachFin (Ioo a n) (fun _x hx ↦ (mem_Ioo.mp hx
   ext; simp
 
 @[simp]
-theorem attachFin_Iic : attachFin (Iic a) (fun _x hx ↦ (mem_Iic.mp hx).trans_lt a.2) = Iic a := by
+theorem attachFin_Iic :
+    attachFin (Iic a) (fun _x hx ↦ (mem_Iic.mp hx).trans_lt a.isLt) = Iic a := by
   ext; simp
 
 @[simp]
-theorem attachFin_Iio : attachFin (Iio a) (fun _x hx ↦ (mem_Iio.mp hx).trans a.2) = Iio a := by
+theorem attachFin_Iio : attachFin (Iio a) (fun _x hx ↦ (mem_Iio.mp hx).trans a.isLt) = Iio a := by
   ext; simp
 
 section val
 
 /-!
-### Images under `Fin.val`
+## Images under `Fin.val`
 -/
 
 @[simp]
@@ -131,7 +135,7 @@ theorem finsetImage_val_Iic : (Iic a).image val = Iic (a : ℕ) := by simp [← 
 theorem finsetImage_val_Iio : (Iio b).image val = Iio (b : ℕ) := by simp [← coe_inj]
 
 /-!
-### `Finset.map` along `Fin.valEmbedding`
+## `Finset.map` along `Fin.valEmbedding`
 -/
 
 @[simp]
@@ -175,7 +179,7 @@ end val
 section castLE
 
 /-!
-### Image under `Fin.castLE`
+## Image under `Fin.castLE`
 -/
 
 @[simp]
@@ -207,7 +211,7 @@ theorem finsetImage_castLE_Iio (h : n ≤ m) :
     (Iio a).image (castLE h) = Iio (castLE h a) := by simp [← coe_inj]
 
 /-!
-### `Finset.map` along `Fin.castLEEmb`
+## `Finset.map` along `Fin.castLEEmb`
 -/
 
 @[simp]
@@ -243,7 +247,7 @@ end castLE
 section castAdd
 
 /-!
-### Images under `Fin.castAdd`
+## Images under `Fin.castAdd`
 -/
 
 @[simp]
@@ -290,7 +294,7 @@ theorem finsetImage_castAdd_Iio (m) (i : Fin n) : (Iio i).image (castAdd m) = Ii
   finsetImage_castLE_Iio ..
 
 /-!
-### `Finset.map` along `Fin.castAddEmb`
+## `Finset.map` along `Fin.castAddEmb`
 -/
 
 @[simp]
@@ -341,7 +345,7 @@ end castAdd
 section cast
 
 /-!
-### Images under `Fin.cast`
+## Images under `Fin.cast`
 -/
 
 @[simp]
@@ -390,7 +394,7 @@ theorem finsetImage_cast_Iio (h : n = m) (i : Fin n) :
   simp [← coe_inj]
 
 /-!
-### `Finset.map` along `finCongr`
+## `Finset.map` along `finCongr`
 -/
 
 @[simp]
@@ -443,7 +447,7 @@ end cast
 section castSucc
 
 /-!
-### Images under `Fin.castSucc`
+## Images under `Fin.castSucc`
 -/
 
 @[simp]
@@ -488,7 +492,7 @@ theorem finsetImage_castSucc_Iio (i : Fin n) : (Iio i).image castSucc = Iio i.ca
   finsetImage_castAdd_Iio ..
 
 /-!
-### `Finset.map` along `Fin.castSuccEmb`
+## `Finset.map` along `Fin.castSuccEmb`
 -/
 
 @[simp]
@@ -537,7 +541,7 @@ end castSucc
 section natAdd
 
 /-!
-### Images under `Fin.natAdd`
+## Images under `Fin.natAdd`
 -/
 
 @[simp]
@@ -574,7 +578,7 @@ theorem finsetImage_natAdd_Ioi (m) (i : Fin n) : (Ioi i).image (natAdd m) = Ioi 
   simp [← coe_inj]
 
 /-!
-### `Finset.map` along `Fin.natAddEmb`
+## `Finset.map` along `Fin.natAddEmb`
 -/
 
 @[simp]
@@ -615,7 +619,7 @@ end natAdd
 section addNat
 
 /-!
-### Images under `Fin.addNat`
+## Images under `Fin.addNat`
 -/
 
 @[simp]
@@ -652,7 +656,7 @@ theorem finsetImage_addNat_Ioi (m) (i : Fin n) : (Ioi i).image (addNat · m) = I
   simp [← coe_inj]
 
 /-!
-### `Finset.map` along `Fin.addNatEmb`
+## `Finset.map` along `Fin.addNatEmb`
 -/
 
 @[simp]
@@ -693,7 +697,7 @@ end addNat
 section succ
 
 /-!
-### Images under `Fin.succ`
+## Images under `Fin.succ`
 -/
 
 @[simp]
@@ -733,7 +737,7 @@ theorem finsetImage_succ_Iio (i : Fin n) : (Iio i).image succ = Ioo 0 i.succ := 
   simp [← coe_inj]
 
 /-!
-### `Finset.map` along `Fin.succEmb`
+## `Finset.map` along `Fin.succEmb`
 -/
 
 @[simp]
@@ -777,7 +781,7 @@ end succ
 section rev
 
 /-!
-### Images under `Fin.rev`
+## Images under `Fin.rev`
 -/
 
 @[simp]
@@ -813,7 +817,7 @@ theorem finsetImage_rev_Iic (i : Fin n) : (Iic i).image rev = Ici i.rev := by si
 theorem finsetImage_rev_Iio (i : Fin n) : (Iio i).image rev = Ioi i.rev := by simp [← coe_inj]
 
 /-!
-### `Finset.map` along `revPerm`
+## `Finset.map` along `revPerm`
 -/
 
 @[simp]
@@ -855,7 +859,7 @@ theorem map_revPerm_Iio (i : Fin n) : (Iio i).map revPerm.toEmbedding = Ioi i.re
 end rev
 
 /-!
-### Cardinalities of the intervals
+## Cardinalities of the intervals
 -/
 
 section card
@@ -892,7 +896,7 @@ theorem card_Iio : #(Iio b) = b := by rw [← Nat.card_Iio b, ← map_valEmbeddi
 
 end card
 
-/-! ### Perturbations of endpoints by one -/
+/-! ## Perturbations of endpoints by one -/
 
 /-
 Note: the `haveI`s in the statements below are needed for `0` and `1`

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.CategoryTheory.Triangulated.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Long exact sequences of `Ext`-groups
 
@@ -21,7 +24,7 @@ We first phrase these exact sequences by using the pre- or post-composition with
 the class in `Ext S.X₃ S.X₁ 1` attached to the short exact sequence.
 Our understanding is that for the covariant exact long exact sequence,
 the morphism `Ext X S.X₃ n₀ → Ext X S.X₁ n₁` we obtain in this way is the connecting
-homomorphism from [conrad2000]. However, for the contravariant
+homomorphism from {cite "conrad2000"}[Conrad 2000]. However, for the contravariant
 long exact sequence, the precomposition `Ext S.X₁ Y n₀ → Ext S.X₃ Y n₁` with the class
 in `Ext S.X₃ S.X₁ 1` is the standard connecting homomorphism only up to the multiplication
 with the sign `(-1) ^ n₁`. This is the reason why we introduce a definition `Ext.δ`
@@ -29,8 +32,8 @@ which is the "correct" connecting homomorphism, and the exactness properties are
 also restated using `Ext.δ` instead of the pre-composition with the class in `Ext S.X₃ S.X₁ 1`.
 
 ## References
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
 
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section
@@ -71,7 +74,6 @@ lemma preadditiveCoyoneda_homologySequenceδ_singleTriangle_apply
 
 variable (X)
 
-set_option backward.defeqAttrib.useBackward true in
 include hS in
 /-- Alternative formulation of `covariant_sequence_exact₂` -/
 lemma covariant_sequence_exact₂' (n : ℕ) :
@@ -79,8 +81,8 @@ lemma covariant_sequence_exact₂' (n : ℕ) :
       (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n))) (by
         ext x
         dsimp
-        simp only [comp_assoc_of_third_deg_zero, mk₀_comp_mk₀, ShortComplex.zero, mk₀_zero,
-          comp_zero])).Exact := by
+        simp only [bilinearComp_apply_apply, comp_assoc_of_third_deg_zero, mk₀_comp_mk₀,
+          ShortComplex.zero, mk₀_zero, comp_zero])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₂ _
     (hS.singleTriangle_distinguished) n
@@ -93,15 +95,14 @@ section
 
 variable (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Alternative formulation of `covariant_sequence_exact₃` -/
 lemma covariant_sequence_exact₃' :
     (ShortComplex.mk (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n₀)))
       (AddCommGrpCat.ofHom (hS.extClass.postcomp X h)) (by
         ext x
         dsimp
-        simp only [comp_assoc_of_second_deg_zero, ShortComplex.ShortExact.comp_extClass,
-          comp_zero])).Exact := by
+        simp only [bilinearComp_apply_apply, comp_assoc_of_second_deg_zero,
+          ShortComplex.ShortExact.comp_extClass, comp_zero])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₃ _
     (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -112,7 +113,6 @@ lemma covariant_sequence_exact₃' :
   · ext x
     exact preadditiveCoyoneda_homologySequenceδ_singleTriangle_apply hS x h
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Alternative formulation of `covariant_sequence_exact₁` -/
 lemma covariant_sequence_exact₁' :
     (ShortComplex.mk
@@ -120,8 +120,8 @@ lemma covariant_sequence_exact₁' :
       (AddCommGrpCat.ofHom ((mk₀ S.f).postcomp X (add_zero n₁))) (by
         ext x
         dsimp
-        simp only [comp_assoc_of_third_deg_zero, ShortComplex.ShortExact.extClass_comp,
-          comp_zero])).Exact := by
+        simp only [bilinearComp_apply_apply, comp_assoc_of_third_deg_zero,
+          ShortComplex.ShortExact.extClass_comp, comp_zero])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₁ _
     (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -138,6 +138,7 @@ open ComposableArrows
 this is the long exact sequence
 `Ext X S.X₁ n₀ → Ext X S.X₂ n₀ → Ext X S.X₃ n₀ → Ext X S.X₁ n₁ → Ext X S.X₂ n₁ → Ext X S.X₃ n₁`
 when `n₀ + 1 = n₁` -/
+@[implicit_reducible]
 noncomputable def covariantSequence : ComposableArrows AddCommGrpCat.{w} 5 :=
   mk₅ (AddCommGrpCat.ofHom ((mk₀ S.f).postcomp X (add_zero n₀)))
     (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n₀)))
@@ -209,7 +210,6 @@ lemma preadditiveYoneda_homologySequenceδ_singleTriangle_apply
     comp_hom, hS.extClass_hom, ShiftedHom.comp]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 include hS in
 /-- Alternative formulation of `contravariant_sequence_exact₂` -/
 lemma contravariant_sequence_exact₂' (n : ℕ) :
@@ -217,7 +217,8 @@ lemma contravariant_sequence_exact₂' (n : ℕ) :
       (AddCommGrpCat.ofHom ((mk₀ S.f).precomp Y (zero_add n))) (by
         ext
         dsimp
-        simp only [mk₀_comp_mk₀_assoc, ShortComplex.zero, mk₀_zero, zero_comp])).Exact := by
+        simp only [bilinearComp_apply_apply, mk₀_comp_mk₀_assoc, ShortComplex.zero,
+          mk₀_zero, zero_comp])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₂ _
     (op_distinguished _ hS.singleTriangle_distinguished) n
@@ -230,14 +231,14 @@ section
 
 variable (n₀ n₁ : ℕ) (h : 1 + n₀ = n₁)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Alternative formulation of `contravariant_sequence_exact₁` -/
 lemma contravariant_sequence_exact₁' :
     (ShortComplex.mk (AddCommGrpCat.ofHom (((mk₀ S.f).precomp Y (zero_add n₀))))
       (AddCommGrpCat.ofHom (hS.extClass.precomp Y h)) (by
         ext
         dsimp
-        simp only [ShortComplex.ShortExact.extClass_comp_assoc])).Exact := by
+        simp only [bilinearComp_apply_apply,
+          ShortComplex.ShortExact.extClass_comp_assoc])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₃ _
     (op_distinguished _ hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -245,23 +246,29 @@ lemma contravariant_sequence_exact₁' :
   apply Function.Exact.of_ladder_addEquiv_of_exact' (e₁ := Ext.homAddEquiv)
     (e₂ := Ext.homAddEquiv) (e₃ := Ext.homAddEquiv) (H := this)
   · ext; apply singleFunctor_map_comp_hom (C := C)
-  · ext; dsimp; apply preadditiveYoneda_homologySequenceδ_singleTriangle_apply
+  · ext
+    dsimp
+    simp only [bilinearComp_apply_apply]
+    apply preadditiveYoneda_homologySequenceδ_singleTriangle_apply
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Alternative formulation of `contravariant_sequence_exact₃` -/
 lemma contravariant_sequence_exact₃' :
     (ShortComplex.mk (AddCommGrpCat.ofHom (hS.extClass.precomp Y h))
       (AddCommGrpCat.ofHom (((mk₀ S.g).precomp Y (zero_add n₁)))) (by
         ext
         dsimp
-        simp only [ShortComplex.ShortExact.comp_extClass_assoc])).Exact := by
+        simp only [bilinearComp_apply_apply,
+          ShortComplex.ShortExact.comp_extClass_assoc])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₁ _
     (op_distinguished _ hS.singleTriangle_distinguished) n₀ n₁ (by lia)
   rw [ShortComplex.ab_exact_iff_function_exact] at this ⊢
   apply Function.Exact.of_ladder_addEquiv_of_exact' (e₁ := Ext.homAddEquiv)
     (e₂ := Ext.homAddEquiv) (e₃ := Ext.homAddEquiv) (H := this)
-  · ext; dsimp; apply preadditiveYoneda_homologySequenceδ_singleTriangle_apply
+  · ext
+    dsimp
+    simp only [bilinearComp_apply_apply]
+    apply preadditiveYoneda_homologySequenceδ_singleTriangle_apply
   · ext; apply singleFunctor_map_comp_hom (C := C)
 
 open ComposableArrows
@@ -270,6 +277,7 @@ open ComposableArrows
 this is the long exact sequence
 `Ext S.X₃ Y n₀ → Ext S.X₂ Y n₀ → Ext S.X₁ Y n₀ → Ext S.X₃ Y n₁ → Ext S.X₂ Y n₁ → Ext S.X₁ Y n₁`
 when `1 + n₀ = n₁`. -/
+@[implicit_reducible]
 noncomputable def contravariantSequence : ComposableArrows AddCommGrpCat.{w} 5 :=
   mk₅ (AddCommGrpCat.ofHom ((mk₀ S.g).precomp Y (zero_add n₀)))
     (AddCommGrpCat.ofHom ((mk₀ S.f).precomp Y (zero_add n₀)))
@@ -322,7 +330,7 @@ lemma mono_precomp_mk₀_of_epi (L : C) {M N : C} (g : M ⟶ N) [hg : Epi g] :
 variable {Y} in
 /-- The standard connecting homomorphism `Ext S.X₁ Y n₀ →+ Ext S.X₃ Y n₁`
 for the contravariant long sequence of `Ext` when `n₀ + 1 = n₁` and `S` is a
-short exact sequence. This definition should be consistent with [conrad2000].
+short exact sequence. This definition should be consistent with {cite "conrad2000"}[Conrad 2000].
 It is obtained by multiplying by `(-1) ^ n₁` the precomposition
 with `hS.extClass : Ext S.X₃ X₁ 1`. -/
 @[simps -isSimp]

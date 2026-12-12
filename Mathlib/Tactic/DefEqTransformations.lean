@@ -8,6 +8,9 @@ module
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tactics that transform types into definitionally equal types
 
 This module defines a standard wrapper that can be used to create tactics that
@@ -51,7 +54,7 @@ def _root_.Lean.MVarId.changeLocalDecl' (mvarId : MVarId) (fvarId : FVarId) (typ
 If `loc?` is none, then transforms the type of target. `m` is provided with an expression
 with instantiated metavariables as well as, if the location is a local hypothesis, the fvar.
 
-`m` *must* transform expressions to defeq expressions.
+`m` _must_ transform expressions to defeq expressions.
 If `checkDefEq = true` (the default) then `runDefEqTactic` will throw an error
 if the resulting expression is not definitionally equal to the original expression. -/
 def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)
@@ -76,8 +79,7 @@ def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)
 def runDefEqConvTactic (m : Expr → MetaM Expr) : TacticM Unit := withMainContext do
   Conv.changeLhs <| ← m (← instantiateMVars <| ← Conv.getLhs)
 
-
-/-! ### `whnf` -/
+/-! ## `whnf` -/
 
 /--
 `whnf at loc` puts the given location into weak-head normal form.
@@ -89,8 +91,7 @@ may contain subexpressions which have not been reduced.
 elab "whnf" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (checkDefEq := false) (fun _ => whnf) loc? "whnf"
 
-
-/-! ### `beta_reduce` -/
+/-! ## `beta_reduce` -/
 
 /--
 `beta_reduce at loc` completely beta reduces the given location.
@@ -106,8 +107,7 @@ elab (name := betaReduceStx) "beta_reduce" loc?:(ppSpace Parser.Tactic.location)
 @[inherit_doc betaReduceStx]
 elab "beta_reduce" : conv => runDefEqConvTactic (Core.betaReduce ·)
 
-
-/-! ### `reduce` -/
+/-! ## `reduce` -/
 
 /--
 `reduce at loc` completely reduces the given location.
@@ -118,8 +118,7 @@ This does the same transformation as the `#reduce` command.
 elab "reduce" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (fun _ e => reduce e (skipTypes := false) (skipProofs := false)) loc? "reduce"
 
-
-/-! ### `unfold_let` -/
+/-! ## `unfold_let` -/
 
 /-- Unfold all the fvars from `fvars` in `e` that have local definitions (are "let-bound"). -/
 def unfoldFVars (fvars : Array FVarId) (e : Expr) : MetaM Expr := do
@@ -135,7 +134,7 @@ def unfoldFVars (fvars : Array FVarId) (e : Expr) : MetaM Expr := do
         return .continue
     | _ => return .continue
 
-/-! ### `refold_let` -/
+/-! ## `refold_let` -/
 
 /-- For each fvar, looks for its body in `e` and replaces it with the fvar. -/
 def refoldFVars (fvars : Array FVarId) (loc? : Option FVarId) (e : Expr) : MetaM Expr := do
@@ -175,8 +174,7 @@ elab_rules : conv
   | `(conv| refold_let $hs:term*) => do
     runDefEqConvTactic (refoldFVars (← getFVarIds hs) none)
 
-
-/-! ### `unfold_projs` -/
+/-! ## `unfold_projs` -/
 
 /-- Recursively unfold all the projection applications for class instances. -/
 def unfoldProjs (e : Expr) : MetaM Expr := do
@@ -196,8 +194,7 @@ elab (name := unfoldProjsStx) "unfold_projs" loc?:(ppSpace Parser.Tactic.locatio
 @[inherit_doc unfoldProjsStx]
 elab "unfold_projs" : conv => runDefEqConvTactic unfoldProjs
 
-
-/-! ### `eta_reduce` -/
+/-! ## `eta_reduce` -/
 
 /-- Eta reduce everything -/
 def etaReduceAll (e : Expr) : MetaM Expr := do
@@ -218,8 +215,7 @@ elab (name := etaReduceStx) "eta_reduce" loc?:(ppSpace Parser.Tactic.location)? 
 @[inherit_doc etaReduceStx]
 elab "eta_reduce" : conv => runDefEqConvTactic etaReduceAll
 
-
-/-! ### `eta_expand` -/
+/-! ## `eta_expand` -/
 
 /-- Eta expand every sub-expression in the given expression.
 
@@ -281,8 +277,7 @@ elab (name := etaExpandStx) "eta_expand" loc?:(ppSpace Parser.Tactic.location)? 
 @[inherit_doc etaExpandStx]
 elab "eta_expand" : conv => runDefEqConvTactic etaExpandAll
 
-
-/-! ### `eta_struct` -/
+/-! ## `eta_struct` -/
 
 /-- Given an expression that's either a native projection or a registered projection
 function, gives (1) the name of the structure type, (2) the index of the projection, and
@@ -297,14 +292,16 @@ def getProjectedExpr (e : Expr) : MetaM (Option (Name × Nat × Expr)) := do
           return (fVal.induct, info.i, e.appArg!)
   return none
 
-/-- Checks if the expression is of the form `S.mk x.1 ... x.n` with `n` nonzero
+/--
+Checks if the expression is of the form `S.mk x.1 ... x.n` with `n` nonzero
 and `S.mk` a structure constructor and returns `x`.
 Each projection `x.i` can be either a native projection or from a projection function.
 
 `tryWhnfR` controls whether to try applying `whnfR` to arguments when none of them
 are obviously projections.
 
-Once an obviously correct projection is found, relies on the structure eta rule in `isDefEq`. -/
+Once an obviously correct projection is found, relies on the structure eta rule in `isDefEq`.
+-/
 def etaStruct? (e : Expr) (tryWhnfR : Bool := true) : MetaM (Option Expr) := do
   let .const f _ := e.getAppFn | return none
   let some (ConstantInfo.ctorInfo fVal) := (← getEnv).find? f | return none

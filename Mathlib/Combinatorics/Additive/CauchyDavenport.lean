@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Additive.ETransform
 public import Mathlib.GroupTheory.Order.Min
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Cauchy-Davenport theorem
 
@@ -21,6 +24,7 @@ example is `s = {0, ..., m}`, `t = {0, ..., n}` in the integers, which gives
 `s + t = {0, ..., m + n}` and `|s + t| = m + n + 1 = |s| + |t| - 1`.
 
 There are two kinds of proof of Cauchy-Davenport:
+
 * The first one works in linear orders by writing `a₁ < ... < aₖ` the elements of `s`,
   `b₁ < ... < bₗ` the elements of `t`, and arguing that `a₁ + b₁ < ... < aₖ + b₁ < ... < aₖ + bₗ`
   are distinct elements of `s + t`.
@@ -44,7 +48,7 @@ Version for `circle`.
 
 ## References
 
-* Matt DeVos, *On a generalization of the Cauchy-Davenport theorem*
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
 
 ## Tags
 

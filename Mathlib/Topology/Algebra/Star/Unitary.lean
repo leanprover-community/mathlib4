@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Topological properties of the unitary (sub)group
 
 * In a topological star monoid `R`, `unitary R` is a topological group
@@ -20,7 +23,7 @@ public section
 variable {R : Type*} [Monoid R] [StarMul R] [TopologicalSpace R]
 
 instance [ContinuousStar R] : ContinuousStar (unitary R) where
-  continuous_star := continuous_induced_rng.mpr continuous_subtype_val.star
+  continuous_star := continuous_induced_rng.mpr continuous_subtypeVal.star
 
 instance [ContinuousStar R] : ContinuousInv (unitary R) where
   continuous_inv := continuous_star

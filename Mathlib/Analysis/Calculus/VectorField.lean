@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vector fields in vector spaces
 
@@ -23,11 +26,11 @@ We also define the Lie bracket of two vector fields as
 (together with the same notion within a set).
 
 In addition to comprehensive API on these two notions, the main results are the following:
+
 * `VectorField.pullback_lieBracket` states that the pullback of the Lie bracket
   is the Lie bracket of the pullbacks, when the second derivative is symmetric.
 * `VectorField.leibniz_identity_lieBracket` is the Leibniz
   identity `[U, [V, W]] = [[U, V], W] + [V, [U, W]]`.
-
 -/
 
 @[expose] public section
@@ -44,7 +47,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {V W V₁ W₁ : E → E} {s t : Set E} {x : E}
 
 /-!
-### The Lie bracket of vector fields in a vector space
+## The Lie bracket of vector fields in a vector space
 
 We define the Lie bracket of two vector fields, and call it `lieBracket 𝕜 V W x`. We also define
 a version localized to sets, `lieBracketWithin 𝕜 V W s x`. We copy the relevant API
@@ -138,7 +141,7 @@ lemma lieBracket_smul_right {f : E → 𝕜} (hf : DifferentiableAt 𝕜 f x)
     (hW : DifferentiableAt 𝕜 W x) :
     lieBracket 𝕜 V (fun y ↦ f y • W y) x =
       (fderiv 𝕜 f x) (V x) • (W x) + (f x) • lieBracket 𝕜 V W x := by
-  simp_rw [← differentiableWithinAt_univ, ← lieBracketWithin_univ, fderiv] at hW hf ⊢
+  simp_rw [← differentiableWithinAt_univ, ← lieBracketWithin_univ, ← fderivWithin_univ] at hW hf ⊢
   exact lieBracketWithin_smul_right hf hW uniqueDiffWithinAt_univ
 
 /--
@@ -214,12 +217,12 @@ lemma lieBracket_add_right (hW : DifferentiableAt 𝕜 W x) (hW₁ : Differentia
   rw [fderiv_add hW hW₁, add_apply]
   abel
 
-/-- The differentiation operator along `[W, V]`
-is the commutator of the differentiation operators along `W` and `V`. -/
+/-- The differentiation operator along `[V, W]`
+is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
     (hf : ContDiffWithinAt 𝕜 2 f s x) (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x)
     (hs : UniqueDiffOn 𝕜 s) (hxs : x ∈ s)
-    (hW : DifferentiableWithinAt 𝕜 W s x) (hV : DifferentiableWithinAt 𝕜 V s x) :
+    (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
@@ -229,36 +232,35 @@ lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply] <;> try assumption
   simp [lieBracketWithin, hsymm (V _) (W _)]
 
-/-- The differentiation operator along `[W, V]`
-is the commutator of the differentiation operators along `W` and `V`. -/
+/-- The differentiation operator along `[V, W]`
+is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderiv_apply_lieBracket_of_isSymmSndFDerivAt {f : E → F}
     (hf : ContDiffAt 𝕜 2 f x) (hsymm : IsSymmSndFDerivAt 𝕜 f x)
-    (hW : DifferentiableAt 𝕜 W x) (hV : DifferentiableAt 𝕜 V x) :
+    (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
   simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← contDiffWithinAt_univ,
     ← isSymmSndFDerivWithinAt_univ, ← differentiableWithinAt_univ] at *
-  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) (by simp)
-    hW hV
+  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) (by simp) hV hW
 
-/-- The differentiation operator along `[W, V]`
-is the commutator of the differentiation operators along `W` and `V`. -/
+/-- The differentiation operator along `[V, W]`
+is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     (hf : ContDiffWithinAt 𝕜 n f s x) (hn : minSmoothness 𝕜 2 ≤ n)
     (hs : UniqueDiffOn 𝕜 s) (hxs' : x ∈ closure (interior s)) (hxs : x ∈ s)
-    (hW : DifferentiableWithinAt 𝕜 W s x) (hV : DifferentiableWithinAt 𝕜 V s x) :
+    (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
   apply fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt <;> try assumption
   exacts [hf.of_le <| le_minSmoothness.trans hn, hf.isSymmSndFDerivWithinAt hn hs hxs' hxs]
 
-/-- The differentiation operator along `[W, V]`
-is the commutator of the differentiation operators along `W` and `V`. -/
+/-- The differentiation operator along `[V, W]`
+is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderiv_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 2 ≤ n)
-    (hW : DifferentiableAt 𝕜 W x) (hV : DifferentiableAt 𝕜 V x) :
+    (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
@@ -464,9 +466,8 @@ lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E �
   simp only [← lieBracketWithin_univ, ← contDiffWithinAt_univ] at hU hV hW ⊢
   exact leibniz_identity_lieBracketWithin hn uniqueDiffOn_univ (by simp) (mem_univ _) hU hV hW
 
-
 /-!
-### The pullback of vector fields in a vector space
+## The pullback of vector fields in a vector space
 -/
 
 variable (𝕜) in

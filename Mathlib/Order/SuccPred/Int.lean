@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Successors and predecessors of integers
 
@@ -15,7 +18,6 @@ In this file, we show that `ℤ` is both an archimedean `SuccOrder` and an archi
 -/
 
 public section
-
 
 open Function Order
 
@@ -50,8 +52,7 @@ instance : IsPredArchimedean ℤ :=
   ⟨fun {a b} h =>
     ⟨(b - a).toNat, by rw [pred_iterate, toNat_sub_of_le h, sub_sub_cancel]⟩⟩
 
-/-! ### Covering relation -/
-
+/-! ## Covering relation -/
 
 @[simp, norm_cast]
 theorem natCast_covBy {a b : ℕ} : (a : ℤ) ⋖ b ↔ a ⋖ b := by

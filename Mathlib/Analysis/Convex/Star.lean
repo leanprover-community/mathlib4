@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.LinearMap.Prod
 public import Mathlib.Algebra.Order.Module.Synonym
 public import Mathlib.Analysis.Convex.Segment
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Star-convex sets
 
@@ -27,7 +30,7 @@ Note that this has nothing to do with star rings, `Star` and co.
 
 ## Implementation notes
 
-Instead of saying that a set is star-convex, we say a set is star-convex *at a point*. This has the
+Instead of saying that a set is star-convex, we say a set is star-convex _at a point_. This has the
 advantage of allowing us to talk about convexity as being "everywhere star-convexity" and of making
 the union of star-convex sets be star-convex.
 
@@ -44,7 +47,6 @@ Replace with `Convexity.IsStarConvexSet`.
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -133,7 +135,7 @@ theorem starConvex_iUnion₂ {ι : Sort*} {κ : ι → Sort*} {s : (i : ι) → 
 theorem starConvex_sUnion {S : Set (Set E)} (hS : ∀ s ∈ S, StarConvex 𝕜 x s) :
     StarConvex 𝕜 x (⋃₀ S) := by
   rw [sUnion_eq_iUnion]
-  exact starConvex_iUnion fun s => hS _ s.2
+  exact starConvex_iUnion fun s => hS _ s.property
 
 theorem StarConvex.prod {y : F} {s : Set E} {t : Set F} (hs : StarConvex 𝕜 x s)
     (ht : StarConvex 𝕜 y t) : StarConvex 𝕜 (x, y) (s ×ˢ t) := fun _ hy _ _ ha hb hab =>
@@ -412,7 +414,7 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Star-convex sets in an ordered space
+## Star-convex sets in an ordered space
 
 Relates `starConvex` and `Set.ordConnected`.
 -/

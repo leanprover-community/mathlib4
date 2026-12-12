@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The reals are complete
 
@@ -37,9 +40,8 @@ instance Real.instCompleteSpace : CompleteSpace ℝ := by
 namespace NNReal
 
 /-!
-### Topology on `ℝ≥0`
+## Topology on `ℝ≥0`
 All the instances are inherited from the corresponding structures on the reals.
-
 -/
 
 instance : TopologicalSpace ℝ≥0 := inferInstance
@@ -49,7 +51,7 @@ instance : CompleteSpace ℝ≥0 :=
 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : ℝ≥0 → ℝ) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- Embedding of `ℝ≥0` to `ℝ` as a bundled continuous map. -/
 @[simps -fullyApplied]
@@ -61,6 +63,7 @@ lemma coeNNRealReal_zero : ContinuousMap.coeNNRealReal 0 = 0 := rfl
 
 instance ContinuousMap.canLift {X : Type*} [TopologicalSpace X] :
     CanLift C(X, ℝ) C(X, ℝ≥0) ContinuousMap.coeNNRealReal.comp fun f => ∀ x, 0 ≤ f x where
-  prf f hf := ⟨⟨fun x => .mk (f x) (hf x), f.2.subtype_mk _⟩, DFunLike.ext' rfl⟩
+  prf f hf :=
+    ⟨⟨fun x => .mk (f x) (hf x), Continuous.subtype_mk (by fun_prop) _⟩, DFunLike.ext' rfl⟩
 
 end NNReal

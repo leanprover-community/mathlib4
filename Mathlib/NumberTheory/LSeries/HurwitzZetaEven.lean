@@ -12,6 +12,9 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
 
 import Mathlib.Analysis.Complex.RemovableSingularity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Even Hurwitz zeta functions
 
@@ -27,7 +30,7 @@ and
 Note that the term for `n = -a` in the first sum is omitted if `a` is an integer, and the term for
 `n = 0` is omitted in the second sum (always).
 
-Of course, we cannot *define* these functions by the above formulae (since existence of the
+Of course, we cannot _define_ these functions by the above formulae (since existence of the
 meromorphic continuation is not at all obvious); we in fact construct them as Mellin transforms of
 various versions of the Jacobi theta function.
 
@@ -36,7 +39,8 @@ We also define completed versions of these functions with nicer functional equat
 modified versions with a subscript `0`, which are entire functions differing from the above by
 multiples of `1 / s` and `1 / (1 - s)`.
 
-## Main definitions and theorems
+## Main definitions and statements
+
 * `hurwitzZetaEven` and `cosZeta`: the zeta functions
 * `completedHurwitzZetaEven` and `completedCosZeta`: completed variants
 * `differentiableAt_hurwitzZetaEven` and `differentiableAt_cosZeta`:
@@ -414,7 +418,7 @@ lemma differentiableAt_completedHurwitzZetaEven
     simp [hurwitzEvenFEPair, h]
   · change s / 2 ≠ ↑(1 / 2 : ℝ)
     rw [ofReal_div, ofReal_one, ofReal_ofNat]
-    exact hs' ∘ (div_left_inj' two_ne_zero).mp
+    exact hs' ∘ (div_left_inj₀ two_ne_zero).mp
 
 lemma differentiable_completedHurwitzZetaEven₀ (a : UnitAddCircle) :
     Differentiable ℂ (completedHurwitzZetaEven₀ a) :=
@@ -441,7 +445,7 @@ lemma differentiableAt_completedCosZeta
   · exact div_ne_zero_iff.mpr ⟨hs, two_ne_zero⟩
   · change s / 2 ≠ ↑(1 / 2 : ℝ) ∨ (if a = 0 then 1 else 0) = 0
     refine Or.imp (fun h ↦ ?_) (fun ha ↦ ?_) hs'
-    · simpa [push_cast] using h ∘ (div_left_inj' two_ne_zero).mp
+    · simpa [push_cast] using h ∘ (div_left_inj₀ two_ne_zero).mp
     · simpa
 
 lemma differentiable_completedCosZeta₀ (a : UnitAddCircle) :

@@ -10,6 +10,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas on prime factorizations
 -/
@@ -21,10 +24,9 @@ open Finset List Finsupp
 namespace Nat
 variable {a b m n p : ℕ}
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 /-! ## Lemmas characterising when `n.factorization p = 0` -/
-
 
 theorem factorization_eq_zero_of_lt {n p : ℕ} (h : n < p) : n.factorization p = 0 :=
   Finsupp.notMem_support_iff.mp (mt le_of_mem_primeFactors (not_le_of_gt h))
@@ -53,7 +55,7 @@ theorem factorization_eq_zero_iff' (n : ℕ) : n.factorization = 0 ↔ n = 0 ∨
 theorem factorization_prod_apply {α : Type*} {p : ℕ}
     {S : Finset α} {g : α → ℕ} (hS : ∀ x ∈ S, g x ≠ 0) :
     (S.prod g).factorization p = S.sum fun x => (g x).factorization p := by
-  rw [factorization_prod hS, finsetSum_apply]
+  rw [factorization_prod hS, sum_apply]
 
 /-- A product over `n.factorization` can be written as a product over `n.primeFactors`; -/
 lemma prod_factorization_eq_prod_primeFactors {β : Type*} [CommMonoid β] (f : ℕ → ℕ → β) :
@@ -131,7 +133,7 @@ theorem factorization_lt {n : ℕ} (p : ℕ) (hn : n ≠ 0) : n.factorization p 
 
 /-- A weak upper bound on `n.factorization p` -/
 theorem mul_factorization_le {n p : ℕ} : p * n.factorization p ≤ n := by
-  grw [factorization_le_padicValNat, mul_padicValNat_le]
+  grw [factorization_le_multiplicity, mul_multiplicity_le]
 
 /-- An upper bound on `n.factorization p` -/
 theorem factorization_le_of_le_pow {n p b : ℕ} (hb : n ≤ p ^ b) : n.factorization p ≤ b := by
@@ -437,7 +439,6 @@ theorem factorization_eq_card_pow_dvd_of_lt (hm : m.Prime) (hn : 0 < n) (hb : n 
 
 /-! ### Factorization and coprimes -/
 
-
 /-- If `p` is a prime factor of `a` then the power of `p` in `a` is the same that in `a * b`,
 for any `b` coprime to `a`. -/
 theorem factorization_eq_of_coprime_left {p a b : ℕ} (hab : Coprime a b)
@@ -454,8 +455,8 @@ theorem factorization_eq_of_coprime_right {p a b : ℕ} (hab : Coprime a b)
   exact factorization_eq_of_coprime_left (coprime_comm.mp hab) hpb
 
 /-- Two positive naturals are equal if their prime padic valuations are equal -/
-theorem eq_iff_prime_padicValNat_eq (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
-    a = b ↔ ∀ p : ℕ, p.Prime → padicValNat p a = padicValNat p b := by
+theorem eq_iff_prime_multiplicity_eq (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    a = b ↔ ∀ p : ℕ, p.Prime → multiplicity p a = multiplicity p b := by
   constructor
   · rintro rfl
     simp
@@ -465,8 +466,11 @@ theorem eq_iff_prime_padicValNat_eq (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
     · simp [factorization_def, pp, h p pp]
     · simp [factorization_eq_zero_of_not_prime, pp]
 
-theorem prod_pow_prime_padicValNat (n : Nat) (hn : n ≠ 0) (m : Nat) (pr : n < m) :
-    ∏ p ∈ range m with p.Prime, p ^ padicValNat p n = n := by
+@[deprecated (since := "2026-10-28")] alias eq_iff_prime_padicValNat_eq :=
+  eq_iff_prime_multiplicity_eq
+
+theorem prod_pow_prime_multiplicity (n : Nat) (hn : n ≠ 0) (m : Nat) (pr : n < m) :
+    ∏ p ∈ range m with p.Prime, p ^ multiplicity p n = n := by
   nth_rw 2 [← prod_factorization_pow_eq_self hn]
   rw [eq_comm]
   apply Finset.prod_subset_one_on_sdiff
@@ -478,6 +482,9 @@ theorem prod_pow_prime_padicValNat (n : Nat) (hn : n ≠ 0) (m : Nat) (pr : n < 
     simp [Finsupp.notMem_support_iff.mp hp2]
   · intro p hp
     simp [factorization_def n (prime_of_mem_primeFactors hp)]
+
+@[deprecated (since := "2026-10-28")] alias prod_pow_prime_padicValNat :=
+  prod_pow_prime_multiplicity
 
 theorem prod_primeFactors_pow_factorization (hn : n ≠ 0) :
     n = ∏ p ∈ n.primeFactors, p ^ n.factorization p :=
@@ -495,14 +502,14 @@ lemma pairwise_coprime_pow_primeFactors_factorization :
   intro p1 p2 hp
   refine Nat.Coprime.pow (n.factorization p1) (n.factorization p2) ?_
   refine (Nat.coprime_primes ?_ ?_).mpr <| Subtype.coe_ne_coe.mpr hp
-  · exact Nat.prime_of_mem_primeFactors p1.2
-  · exact Nat.prime_of_mem_primeFactors p2.2
+  · exact Nat.prime_of_mem_primeFactors p1.property
+  · exact Nat.prime_of_mem_primeFactors p2.property
 
 theorem dvd_prod_primeFactors_pow_self {n : ℕ} (hn : n ≠ 0) :
     n ∣ (∏ p ∈ n.primeFactors, p) ^ n := by
   nth_rw 1 [← Finset.prod_pow, prod_primeFactors_pow_factorization hn]
   refine prod_dvd_prod_of_dvd _ _ fun i hi ↦ pow_dvd_pow i ?_
-  grw [n.factorization_def <| prime_of_mem_primeFactors hi, padicValNat_le_self]
+  grw [n.factorization_def <| prime_of_mem_primeFactors hi, multiplicity_le_self]
 
 theorem dvd_pow_self_iff {n k : ℕ} (hn : n ≠ 0) (hk : k ≠ 0) :
     n ∣ k ^ n ↔ n.primeFactors ⊆ k.primeFactors := by

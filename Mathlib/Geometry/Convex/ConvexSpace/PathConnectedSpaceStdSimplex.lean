@@ -8,9 +8,11 @@ module
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 public import Mathlib.Topology.Connected.PathConnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The standard simplex is path-connected
-
 -/
 
 public section
@@ -35,8 +37,7 @@ lemma continuous_convexCombPair {M : Type*} (x y : StdSimplex ℝ M) :
   rw [(StdSimplex.isEmbedding_toFun_comp_weights _ _).continuous_iff]
   unfold Function.comp
   refine continuous_pi (fun i ↦ ?_)
-  simp only [unitInterval.coe_symm_eq, weights_convexCombPair, Finsupp.coe_add,
-    Finsupp.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [unitInterval.coe_symm_eq, weights_convexCombPair, add_apply, smul_apply, smul_eq_mul]
   fun_prop
 
 @[fun_prop]
@@ -57,6 +58,8 @@ instance pathConnectedSpace
 /-- The standard one-dimensional simplex is homeomorphic to the unit interval. -/
 noncomputable def homeomorphI : StdSimplex ℝ (Fin 2) ≃ₜ unitInterval where
   toEquiv := equivIcc
+  continuous_toFun := .subtype_mk (by fun_prop) _
+  continuous_invFun := continuous_duple ..
 
 @[local simp]
 lemma homeomorphI_apply_coe (s : StdSimplex ℝ (Fin 2)) :

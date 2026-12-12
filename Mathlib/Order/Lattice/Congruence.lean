@@ -8,22 +8,25 @@ module
 public import Mathlib.Order.Hom.Lattice
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice Congruences
 
 ## Main definitions
 
-- `LatticeCon`: An equivalence relation is a congruence relation for the lattice structure if it is
+* `LatticeCon`: An equivalence relation is a congruence relation for the lattice structure if it is
   compatible with the `inf` and `sup` operations.
-- `LatticeCon.ker`: The kernel of a lattice homomorphism as a lattice congruence.
+* `LatticeCon.ker`: The kernel of a lattice homomorphism as a lattice congruence.
 
 ## Main statements
 
-- `LatticeCon.mk'`: Alternative conditions for a relation to be a lattice congruence.
+* `LatticeCon.mk'`: Alternative conditions for a relation to be a lattice congruence.
 
 ## References
 
-* [Grätzer et al, *General lattice theory*][Graetzer2003]
+* {cite "Graetzer2003"}[Grätzer et al, _General lattice theory_]
 
 ## Tags
 
@@ -69,7 +72,7 @@ private lemma transitive {r : α → α → Prop}
     (by simp [sup_assoc, le_sup_left]) inf_le_right le_sup_right
     (h₃ (by simpa [inf_assoc] using inf_le_of_right_le inf_le_sup)
     (by simp [sup_assoc, le_sup_right]) (h₃
-    (by simpa [inf_assoc] using inf_le_right (b := y ⊓ z)) inf_le_sup (by
+    (by simp [inf_assoc]) inf_le_sup (by
       suffices r (x ⊓ y ⊓ (y ⊓ z)) ((x ⊔ y) ⊓ (y ⊓ z)) by
         rw [inf_comm x, inf_assoc]
         simpa [inf_comm x, ← inf_inf_distrib_left] using this

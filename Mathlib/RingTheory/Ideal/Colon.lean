@@ -9,12 +9,14 @@ public import Mathlib.Algebra.Ring.Action.Pointwise.Set
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The colon ideal
 
-This file defines `Submodule.colon N P` as the ideal of all elements `r : R` such that `r • P ⊆ N`.
+This file defines `Submodule.colon N S` as the ideal of all elements `r : R` such that `r • S ⊆ N`.
 The normal notation for this would be `N : P` which has already been taken by type theory.
-
 -/
 
 @[expose] public section
@@ -30,7 +32,7 @@ section Semiring
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable {N N₁ N₂ : Submodule R M} {S S₁ S₂ : Set M}
 
-/-- `N.colon P` is the ideal of all elements `r : R` such that `r • P ⊆ N`.
+/-- `N.colon S` is the ideal of all elements `r : R` such that `r • S ⊆ N`.
 We treat it as an infix in lemma names. -/
 def colon (N : Submodule R M) (S : Set M) : Ideal R where
   carrier := {r : R | (r • S : Set M) ⊆ N}
@@ -78,8 +80,11 @@ lemma colon_inf_eq_left_of_subset (h : S ⊆ (N₂ : Set M)) : (N₁ ⊓ N₂).c
   aesop (add simp mem_colon)
 
 @[simp]
-lemma colon_eq_top_iff_subset (S : Set M) : N.colon S = ⊤ ↔ S ⊆ N := by
+lemma colon_eq_top_iff_subset : N.colon S = ⊤ ↔ S ⊆ N := by
   aesop (add simp [mem_colon, Ideal.eq_top_iff_one])
+
+lemma colon_eq_top_iff_le : N₁.colon ↑N₂ = ⊤ ↔ N₂ ≤ N₁ := by
+  simp
 
 @[simp]
 lemma inf_colon : (N₁ ⊓ N₂).colon S = N₁.colon S ⊓ N₂.colon S := by
