@@ -45,7 +45,7 @@ and definitions about `Zsqrtd` can easily be used.
 
 @[expose] public section
 
-open Zsqrtd Complex
+open Zsqrtd Complex QuadraticAlgebra
 
 open scoped ComplexConjugate
 
@@ -59,9 +59,6 @@ namespace GaussianInt
 
 instance : Repr ℤ[i] :=
   ⟨fun x _ => "⟨" ++ repr x.re ++ ", " ++ repr x.im ++ "⟩"⟩
-
-instance instCommRing : CommRing ℤ[i] :=
-  Zsqrtd.commRing
 
 section
 
@@ -117,7 +114,7 @@ theorem toComplex_sub (x y : ℤ[i]) : ((x - y : ℤ[i]) : ℂ) = x - y :=
 @[simp]
 theorem toComplex_star (x : ℤ[i]) : ((star x : ℤ[i]) : ℂ) = conj (x : ℂ) := by
   rw [toComplex_def₂, toComplex_def₂]
-  exact congr_arg₂ _ rfl (Int.cast_neg _)
+  exact congr_arg₂ _ (by simp) (Int.cast_neg _)
 
 @[simp]
 theorem toComplex_inj {x y : ℤ[i]} : (x : ℂ) = y ↔ x = y := by
@@ -132,11 +129,11 @@ theorem toComplex_eq_zero {x : ℤ[i]} : (x : ℂ) = 0 ↔ x = 0 := by
 
 @[simp]
 theorem intCast_real_norm (x : ℤ[i]) : (x.norm : ℝ) = Complex.normSq (x : ℂ) := by
-  rw [Zsqrtd.norm, normSq]; simp
+  rw [norm, normSq]; simp
 
 @[simp]
 theorem intCast_complex_norm (x : ℤ[i]) : (x.norm : ℂ) = Complex.normSq (x : ℂ) := by
-  cases x; rw [Zsqrtd.norm, normSq]; simp
+  cases x; rw [norm, normSq]; simp
 
 theorem norm_nonneg (x : ℤ[i]) : 0 ≤ norm x :=
   Zsqrtd.norm_nonneg (by simp) _
@@ -158,17 +155,17 @@ theorem natAbs_norm_eq (x : ℤ[i]) :
     x.norm.natAbs = x.re.natAbs * x.re.natAbs + x.im.natAbs * x.im.natAbs := by
   zify
   rw [abs_norm (by simp)]
-  simp [Zsqrtd.norm]
+  simp [norm]
 
 instance : Div ℤ[i] :=
   ⟨fun x y =>
-    let n := (norm y : ℚ)⁻¹
+    let n := ((norm y : ℤ) : ℚ)⁻¹
     let c := star y
     ⟨round ((x * c).re * n : ℚ), round ((x * c).im * n : ℚ)⟩⟩
 
 theorem div_def (x y : ℤ[i]) :
     x / y = ⟨round ((x * star y).re / norm y : ℚ), round ((x * star y).im / norm y : ℚ)⟩ :=
-  show Zsqrtd.mk _ _ = _ by simp [div_eq_mul_inv]
+  show QuadraticAlgebra.mk _ _ = _ by simp [div_eq_mul_inv]
 
 theorem toComplex_re_div (x y : ℤ[i]) : ((x / y : ℤ[i]) : ℂ).re = round (x / y : ℂ).re := by
   rw [div_def, ← @Rat.round_cast ℝ _ _]
@@ -208,12 +205,12 @@ theorem norm_mod_lt (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) : (x % y).norm < y.
   have : (y : ℂ) ≠ 0 := by rwa [Ne, ← toComplex_zero, toComplex_inj]
   (@Int.cast_lt ℝ _ _ _ _).1 <|
     calc
-      ↑(Zsqrtd.norm (x % y)) = Complex.normSq (x - y * (x / y : ℤ[i]) : ℂ) := by simp [mod_def]
+      ↑(norm (x % y)) = Complex.normSq (x - y * (x / y : ℤ[i]) : ℂ) := by simp [mod_def]
       _ = Complex.normSq (y : ℂ) * Complex.normSq (x / y - (x / y : ℤ[i]) : ℂ) := by
         rw [← normSq_mul, mul_sub, mul_div_cancel₀ _ this]
       _ < Complex.normSq (y : ℂ) * 1 :=
         (mul_lt_mul_of_pos_left (normSq_div_sub_div_lt_one _ _) (normSq_pos.2 this))
-      _ = Zsqrtd.norm y := by simp
+      _ = norm y := by simp
 
 theorem natAbs_norm_mod_lt (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) :
     (x % y).norm.natAbs < y.norm.natAbs :=
@@ -221,7 +218,7 @@ theorem natAbs_norm_mod_lt (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) :
 
 theorem norm_le_norm_mul_left (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) :
     (norm x).natAbs ≤ (norm (x * y)).natAbs := by
-  rw [Zsqrtd.norm_mul, Int.natAbs_mul]
+  rw [map_mul, Int.natAbs_mul]
   exact le_mul_of_one_le_right (Nat.zero_le _) (Int.ofNat_le.1 (by
     rw [abs_natCast_norm]
     exact Int.add_one_le_of_lt (norm_pos.2 hy)))
@@ -229,17 +226,15 @@ theorem norm_le_norm_mul_left (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) :
 instance instNontrivial : Nontrivial ℤ[i] :=
   ⟨⟨0, 1, by decide⟩⟩
 
-instance : EuclideanDomain ℤ[i] :=
-  { GaussianInt.instCommRing,
-    GaussianInt.instNontrivial with
-    quotient := (· / ·)
-    remainder := (· % ·)
-    quotient_zero := by simp [div_def]; rfl
-    quotient_mul_add_remainder_eq := fun _ _ => by simp [mod_def]
-    r := _
-    r_wellFounded := (measure (Int.natAbs ∘ norm)).wf
-    remainder_lt := natAbs_norm_mod_lt
-    mul_left_not_lt := fun a _ hb0 => not_lt_of_ge <| norm_le_norm_mul_left a hb0 }
+instance : EuclideanDomain ℤ[i] where
+  quotient := (· / ·)
+  remainder := (· % ·)
+  quotient_zero := by simp [div_def]
+  quotient_mul_add_remainder_eq := fun _ _ => by simp [mod_def]
+  r := _
+  r_wellFounded := (measure (Int.natAbs ∘ norm)).wf
+  remainder_lt := natAbs_norm_mod_lt
+  mul_left_not_lt := fun a _ hb0 => not_lt_of_ge <| norm_le_norm_mul_left a hb0
 
 open PrincipalIdealRing
 
@@ -247,14 +242,14 @@ theorem sq_add_sq_of_nat_prime_of_not_irreducible (p : ℕ) [hp : Fact p.Prime]
     (hpi : ¬Irreducible (p : ℤ[i])) : ∃ a b, a ^ 2 + b ^ 2 = p :=
   have hpu : ¬IsUnit (p : ℤ[i]) :=
     mt norm_eq_one_iff.2 <| by
-      rw [norm_natCast, Int.natAbs_mul, mul_eq_one]
+      rw [QuadraticAlgebra.norm_natCast, sq, Int.natAbs_mul, mul_eq_one]
       exact fun h => (ne_of_lt hp.out.one_lt).symm h.1
   have hab : ∃ a b, (p : ℤ[i]) = a * b ∧ ¬IsUnit a ∧ ¬IsUnit b := by
     simpa [irreducible_iff, hpu, not_forall, not_or] using hpi
   let ⟨a, b, hpab, hau, hbu⟩ := hab
   have hnap : (norm a).natAbs = p :=
     ((hp.out.mul_eq_prime_sq_iff (mt norm_eq_one_iff.1 hau) (mt norm_eq_one_iff.1 hbu)).1 <| by
-        rw [← Int.natCast_inj, Int.natCast_pow, sq, ← @norm_natCast (-1), hpab]; simp).1
+        rw [← Int.natCast_inj, Int.natCast_pow, ← QuadraticAlgebra.norm_natCast, hpab]; simp).1
   ⟨a.re.natAbs, a.im.natAbs, by simpa [natAbs_norm_eq, sq] using hnap⟩
 
 end GaussianInt
