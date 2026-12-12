@@ -18,6 +18,7 @@ import Mathlib.Data.Nat.Cast.Order.Basic
 # The integers form a linear ordered ring
 
 This file contains:
+
 * instances on `ℤ`. The stronger one is `Int.instLinearOrderedCommRing`.
 * basic lemmas about integers that involve order properties.
 

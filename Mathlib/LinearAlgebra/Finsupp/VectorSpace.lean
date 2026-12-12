@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Finsupp.Span
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear structures on function with finite support `ι →₀ M`
 
@@ -20,7 +23,6 @@ This file contains results on the `R`-module structure on functions of finite su
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -33,9 +35,11 @@ namespace DFinsupp
 variable {ι : Type*} {R : Type*} {M : ι → Type*}
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The direct sum of free modules is free.
+/--
+The direct sum of free modules is free.
 
-Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq. -/
+Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq.
+-/
 noncomputable def basis {η : ι → Type*} (b : ∀ i, Basis (η i) R (M i)) :
     Basis (Σ i, η i) R (Π₀ i, M i) :=
   .ofRepr
@@ -122,6 +126,11 @@ protected def basisSingleOne : Basis ι R (ι →₀ R) :=
 theorem coe_basisSingleOne : (Finsupp.basisSingleOne : ι → ι →₀ R) = fun i => Finsupp.single i 1 :=
   funext fun _ => Basis.apply_eq_iff.mpr rfl
 
+@[simp]
+theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) {ι' : Type*}
+    (e : ι ≃ ι') : b.equiv Finsupp.basisSingleOne e = (b.reindex e).repr :=
+  b.ext' fun i ↦ by simp
+
 variable (ι R) in
 lemma linearIndependent_single_one : LinearIndependent R fun i : ι ↦ single i (1 : R) :=
   Finsupp.basisSingleOne.linearIndependent
@@ -160,7 +169,7 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
   · rw [LinearMap.linearProjOfIsCompl_apply_right']
     · ext j
       simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_apply, single_apply,
-        coe_zero, Pi.zero_apply, ite_eq_right_iff]
+        zero_apply, ite_eq_right_iff]
       intro hij
       exact (Set.disjoint_range_iff.mp h.disjoint j i hij.symm).elim
     · exact Submodule.subset_span ⟨i, rfl⟩
@@ -179,7 +188,6 @@ lemma Module.Free.trans {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R
   .of_equiv e.symm
 
 /-! TODO: move this section to an earlier file. -/
-
 
 namespace Basis
 
@@ -208,7 +216,7 @@ variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] {ι : Type*} (B : Bas
   `B.repr ((algebra_map R S r) * s) i = r * (B.repr s i) `. -/
 theorem Module.Basis.repr_smul' (i : ι) (r : R) (s : S) :
     B.repr (algebraMap R S r * s) i = r * B.repr s i := by
-  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, Finsupp.smul_apply]
+  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, smul_apply]
 
 end Algebra
 

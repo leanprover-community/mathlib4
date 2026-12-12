@@ -11,17 +11,22 @@ public import Mathlib.Algebra.Group.Subgroup.MulOpposite
 public import Mathlib.Algebra.Quotient
 public import Mathlib.GroupTheory.GroupAction.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cosets
 
 This file develops the basic theory of left and right cosets.
 
 When `G` is a group and `a : G`, `s : Set G`, with  `open scoped Pointwise` we can write:
+
 * the left coset of `s` by `a` as `a • s`
 * the right coset of `s` by `a` as `MulOpposite.op a • s` (or `op a • s` with `open MulOpposite`,
   or `s <• a` with `open scoped Pointwise RightActions`)
 
 If instead `G` is an additive group, we can write (with  `open scoped Pointwise` still)
+
 * the left coset of `s` by `a` as `a +ᵥ s`
 * the right coset of `s` by `a` as `AddOpposite.op a +ᵥ s` (or `op a +ᵥ s` with `open AddOpposite`,
   or `s <+ᵥ a` with `open scoped Pointwise RightActions`)
@@ -137,13 +142,13 @@ def quotientRightRelEquivQuotientLeftRel : Quotient (QuotientGroup.rightRel s) �
       rw [leftRel_apply, rightRel_apply]
       exact fun h => congr($(by simp) ∈ s).mp (s.inv_mem h)
   left_inv g :=
-    Quotient.inductionOn' g fun g =>
+    Quotient.inductionOn g fun g =>
       Quotient.sound'
         (by
           simp only [inv_inv]
           exact Quotient.exact' rfl)
   right_inv g :=
-    Quotient.inductionOn' g fun g =>
+    Quotient.inductionOn g fun g =>
       Quotient.sound'
         (by
           simp only [inv_inv]
@@ -170,7 +175,7 @@ lemma range_mk : range (QuotientGroup.mk (s := s)) = univ := range_eq_univ.mpr m
 
 @[to_additive (attr := elab_as_elim)]
 theorem induction_on {C : α ⧸ s → Prop} (x : α ⧸ s) (H : ∀ z, C (QuotientGroup.mk z)) : C x :=
-  Quotient.inductionOn' x H
+  Quotient.inductionOn x H
 
 @[to_additive]
 instance : Coe α (α ⧸ s) :=
@@ -178,7 +183,7 @@ instance : Coe α (α ⧸ s) :=
 
 @[to_additive] alias induction_on' := induction_on
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem quotient_liftOn_mk {β} (f : α → β) (h) (x : α) : Quotient.liftOn' (x : α ⧸ s) f h = f x :=
   rfl
 

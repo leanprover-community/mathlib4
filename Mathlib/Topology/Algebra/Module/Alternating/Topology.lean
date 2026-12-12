@@ -5,8 +5,12 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topology on continuous alternating maps
@@ -169,7 +173,7 @@ theorem hasBasis_nhds_zero :
       fun SV => { f | MapsTo f SV.1 SV.2 } :=
   hasBasis_nhds_zero_of_basis (Filter.basis_sets _)
 
-/-- The inclusion of *alternating* continuous multilinear maps into continuous multilinear maps
+/-- The inclusion of _alternating_ continuous multilinear maps into continuous multilinear maps
 as a continuous linear map. -/
 @[simps! -fullyApplied]
 def toContinuousMultilinearMapCLM
@@ -252,8 +256,7 @@ noncomputable def _root_.ContinuousMultilinearMap.alternatizationL [Fintype ι] 
   map_add' g h := map_add _ g h
   map_smul' c g := by
     ext v
-    simp only [ContinuousMultilinearMap.alternatization_apply_apply,
-      ContinuousAlternatingMap.smul_apply, Finset.smul_sum]
+    simp only [ContinuousMultilinearMap.alternatization_apply_apply, smul_apply, Finset.smul_sum]
     exact Finset.sum_congr rfl fun σ _ ↦ (smul_comm _ _ _).symm
   cont := by
     refine continuous_induced_rng.mpr ?_
@@ -272,11 +275,13 @@ section CompContinuousLinearMap
 
 variable {E' : Type*} [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E']
 
-/-- Composition of a continuous alternating map and a continuous linear map
+/--
+Composition of a continuous alternating map and a continuous linear map
 as a bundled continuous linear map.
 
 Note that for general topological vector spaces,
-this function does not need to be continuous in `f`. -/
+this function does not need to be continuous in `f`.
+-/
 @[simps! apply]
 def compContinuousLinearMapCLM (f : E →L[𝕜] E') : (E' [⋀^ι]→L[𝕜] F) →L[𝕜] (E [⋀^ι]→L[𝕜] F) where
   toLinearMap := compContinuousLinearMapₗ f
@@ -305,12 +310,13 @@ end ContinuousConstSMul
 
 variable [ContinuousSMul 𝕜 E] {α : Type*} {p : α → E [⋀^ι]→L[𝕜] F}
 
-theorem hasSum_eval {q : E [⋀^ι]→L[𝕜] F} (h : HasSum p q) (m : ι → E) :
-    HasSum (fun a => p a m) (q m) :=
-  h.map (applyAddHom m) (continuous_eval_const m)
+@[deprecated hasSum_apply +typeChanged (since := "2026-11-30")]
+protected theorem hasSum_eval {q : E [⋀^ι]→L[𝕜] F} (h : HasSum p q) (m : ι → E) :
+    HasSum (fun a => p a m) (q m) := hasSum_apply h m
 
-theorem tsum_eval [T2Space F] (hp : Summable p) (m : ι → E) : (∑' a, p a) m = ∑' a, p a m :=
-  (hasSum_eval hp.hasSum m).tsum_eq.symm
+@[deprecated tsum_apply +typeChanged (since := "2026-11-30")]
+protected theorem tsum_eval [T2Space F] (hp : Summable p) (m : ι → E) :
+    (∑' a, p a) m = ∑' a, p a m := tsum_apply hp m
 
 end ContinuousAlternatingMap
 
@@ -322,7 +328,8 @@ variable (𝕜 E F G ι : Type*) [NormedField 𝕜]
   [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousConstSMul 𝕜 G]
 
-/-- `ContinuousLinearMap.compContinuousAlternatingMap` as a bundled continuous bilinear map.
+/--
+`ContinuousLinearMap.compContinuousAlternatingMap` as a bundled continuous bilinear map.
 
 Given a continuous linear map `g : F →L[𝕜] G` and a continuous alternating map `f : E [⋀^ι]→L[𝕜] F`,
 it returns the continuous alternating map `g ∘ f`.
@@ -362,7 +369,8 @@ variable {𝕜 E E' F G ι : Type*} [NormedField 𝕜]
   [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousConstSMul 𝕜 G]
 
-/-- `ContinuousLinearMap.compContinuousAlternatingMap` as a bundled continuous linear equiv.
+/--
+`ContinuousLinearMap.compContinuousAlternatingMap` as a bundled continuous linear equiv.
 
 Given a continuous linear equivalence `g : F ≃L[𝕜] G`,
 this function returns the equivalence between continuous alternating maps with codomain `F`
@@ -385,11 +393,13 @@ theorem _root_.ContinuousLinearEquiv.continuousAlternatingMapCongrRight_symm (g 
       g.symm.continuousAlternatingMapCongrRight :=
   rfl
 
-/-- Given a continuous linear isomorphism between the domains,
+/--
+Given a continuous linear isomorphism between the domains,
 generate a continuous linear isomorphism between the spaces of continuous alternating maps.
 
 This is `ContinuousAlternatingMap.compContinuousLinearMap` as an equivalence,
-and is the continuous version of `AlternatingMap.domLCongr`. -/
+and is the continuous version of `AlternatingMap.domLCongr`.
+-/
 @[simps apply]
 def continuousAlternatingMapCongrLeft (f : E ≃L[𝕜] E') :
     E [⋀^ι]→L[𝕜] F ≃L[𝕜] (E' [⋀^ι]→L[𝕜] F) where

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Module.End
 public import Mathlib.GroupTheory.FreeAbelianGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
 
@@ -17,9 +20,9 @@ We use this to transport the notion of `support` from `Finsupp` to `FreeAddCommG
 
 ## Main declarations
 
-- `FreeAddCommGroup.equivFinsupp`: group isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
-- `FreeAddCommGroup.coeff`: the multiplicity of `x : X` in `a : FreeAddCommGroup X`
-- `FreeAddCommGroup.support`: the finset of `x : X` that occur in `a : FreeAddCommGroup X`
+* `FreeAddCommGroup.equivFinsupp`: group isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
+* `FreeAddCommGroup.coeff`: the multiplicity of `x : X` in `a : FreeAddCommGroup X`
+* `FreeAddCommGroup.support`: the finset of `x : X` that occur in `a : FreeAddCommGroup X`
 -/
 
 @[expose] public section
@@ -96,7 +99,7 @@ variable {X}
 /-- `coeff x` is the additive group homomorphism `FreeAddCommGroup X →+ ℤ`
 that sends `a` to the multiplicity of `x : X` in `a`. -/
 def coeff (x : X) : FreeAddCommGroup X →+ ℤ :=
-  (Finsupp.applyAddHom x).comp toFinsupp
+  (FunLike.evalAddMonoidHom (X →₀ ℤ) x).comp toFinsupp
 
 /-- `support a` for `a : FreeAddCommGroup X` is the finite set of `x : X`
 that occur in the formal sum `a`. -/
@@ -164,7 +167,6 @@ lemma coeff_of (x y : X) [Decidable (x = y)] : coeff x (of y) = if x = y then 1 
   aesop
 
 end FreeAddCommGroup
-
 
 @[deprecated (since := "2026-11-11")] alias FreeAbelianGroup.toFinsupp :=
   FreeAddCommGroup.toFinsupp

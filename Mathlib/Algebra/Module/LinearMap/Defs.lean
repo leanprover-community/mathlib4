@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Module.RingHom
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi)linear maps
 
@@ -20,7 +23,6 @@ In this file we define
   `σ` is a `RingHom` from `R` to `R₂` and an `f : M →ₛₗ[σ] M₂` satisfies
   `f (c • x) = (σ c) • (f x)`. We recover plain linear maps by choosing `σ` to be `RingHom.id R`.
   This is denoted by `M →ₗ[R] M₂`. We also add the notation `M →ₗ⋆[R] M₂` for star-linear maps.
-
 * `IsLinearMap R f` : predicate saying that `f : M → M₂` is a linear map. (Note that this
   was not generalized to semilinear maps.)
 
@@ -52,7 +54,6 @@ linear map
 -/
 
 @[expose] public section
-
 
 assert_not_exists TrivialStar DomMulAct Pi.module WCovBy.image Field
 
@@ -97,13 +98,15 @@ notation:25 M " →ₛₗ[" σ:25 "] " M₂:0 => LinearMap σ M M₂
 /-- `M →ₗ[R] N` is the type of `R`-linear maps from `M` to `N`. -/
 notation:25 M " →ₗ[" R:25 "] " M₂:0 => LinearMap (RingHom.id R) M M₂
 
-/-- `SemilinearMapClass F σ M M₂` asserts `F` is a type of bundled `σ`-semilinear maps `M → M₂`.
+/--
+`SemilinearMapClass F σ M M₂` asserts `F` is a type of bundled `σ`-semilinear maps `M → M₂`.
 
 See also `LinearMapClass F R M M₂` for the case where `σ` is the identity map on `R`.
 
 A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`
 is semilinear if it satisfies the two properties `f (x + y) = f x + f y` and
-`f (c • x) = (σ c) • f x`. -/
+`f (c • x) = (σ c) • f x`.
+-/
 class SemilinearMapClass (F : Type*) {R S : outParam Type*} [Semiring R] [Semiring S]
     (σ : outParam (R →+* S)) (M M₂ : outParam Type*) [AddCommMonoid M] [AddCommMonoid M₂]
     [Module R M] [Module S M₂] [FunLike F M M₂] : Prop
@@ -114,7 +117,8 @@ end
 -- `map_smulₛₗ` should be `@[simp]` but doesn't fire due to https://github.com/leanprover/lean4/pull/3701.
 -- attribute [simp] map_smulₛₗ
 
-/-- `LinearMapClass F R M M₂` asserts `F` is a type of bundled `R`-linear maps `M → M₂`.
+/--
+`LinearMapClass F R M M₂` asserts `F` is a type of bundled `R`-linear maps `M → M₂`.
 
 This is an abbreviation for `SemilinearMapClass F (RingHom.id R) M M₂`.
 -/
@@ -157,7 +161,7 @@ theorem map_smul_inv {σ' : S →+* R} [RingHomInvPair σ σ'] (c : S) (x : M) :
 
 /-- Reinterpret an element of a type of semilinear maps as a semilinear map. -/
 @[coe]
-def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
+protected def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
   toFun := f
   map_add' := map_add f
   map_smul' := map_smulₛₗ f
@@ -200,7 +204,7 @@ instance semilinearMapClass : SemilinearMapClass (M →ₛₗ[σ] M₃) σ M M�
 
 @[simp, norm_cast]
 lemma coe_ofClass {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] {f : F} :
-    ⇑(ofClass f) = f :=
+    ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := coe_ofClass
@@ -212,7 +216,6 @@ def toDistribMulActionHom (f : M →ₛₗ[σ] M₃) : DistribMulActionHom σ.to
 @[simp]
 theorem coe_toAddHom (f : M →ₛₗ[σ] M₃) : ⇑f.toAddHom = f := rfl
 
-@[simp]
 theorem toFun_eq_coe {f : M →ₛₗ[σ] M₃} : f.toFun = (f : M → M₃) := rfl
 
 @[ext]
@@ -248,7 +251,7 @@ theorem coe_addHom_mk {σ : R →+* S} (f : AddHom M M₃) (h) :
 @[deprecated (since := "2026-09-07")] alias coe_semilinearMap := coe_ofClass
 
 theorem ofClass_injective {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃]
-    {f g : F} (h : ofClass f = ofClass g) : f = g := by
+    {f g : F} (h : LinearMap.ofClass f = LinearMap.ofClass g) : f = g := by
   apply DFunLike.ext
   intro m
   congrm $h m
@@ -409,11 +412,13 @@ section RestrictScalars
 variable (R)
 variable [Module S M] [Module S M₂] [CompatibleSMul M M₂ R S]
 
-/-- If `M` and `M₂` are both `R`-modules and `S`-modules and `R`-module structures
+/--
+If `M` and `M₂` are both `R`-modules and `S`-modules and `R`-module structures
 are defined by an action of `R` on `S` (formally, we have two scalar towers), then any `S`-linear
 map from `M` to `M₂` is `R`-linear.
 
-See also `LinearMap.map_smul_of_tower`. -/
+See also `LinearMap.map_smul_of_tower`.
+-/
 @[coe] def restrictScalars (fₗ : M →ₗ[S] M₂) : M →ₗ[R] M₂ where
   toFun := fₗ
   map_add' := fₗ.map_add
@@ -625,7 +630,7 @@ instance : SemilinearMapClass (M →ₑ+[σ.toMonoidHom] M₂) σ M M₂ where
 /-- A `DistribMulActionHom` between two modules is a linear map. -/
 instance : LinearMapClass (M →+[R] M₃) R M M₃ where
 
-@[simp]
+@[simp, nolint simpNF] -- `nolint` needed while this uses `LinearMap.ofClass`
 theorem coe_toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : ((f : M →ₛₗ[σ] M₂) : M → M₂) = f :=
   rfl
 
@@ -1010,11 +1015,13 @@ variable {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
 section left
 variable (R) [SMulCommClass R A A]
 
-/-- The multiplication on the left in an algebra is a linear map.
+/--
+The multiplication on the left in an algebra is a linear map.
 
 Note that this only assumes `SMulCommClass R A A`, so that it also works for `R := Aᵐᵒᵖ`.
 
-When `A` is unital and associative, this is the same as `DistribSMul.toLinearMap R A a` -/
+When `A` is unital and associative, this is the same as `DistribSMul.toLinearMap R A a`
+-/
 def mulLeft (a : A) : A →ₗ[R] A where
   __ := AddMonoidHom.mulLeft a
   map_smul' _ := mul_smul_comm _ _
@@ -1034,12 +1041,14 @@ end left
 section right
 variable (R) [IsScalarTower R A A]
 
-/-- The multiplication on the right in an algebra is a linear map.
+/--
+The multiplication on the right in an algebra is a linear map.
 
 Note that this only assumes `IsScalarTower R A A`, so that it also works for `R := A`.
 
 When `A` is unital and associative, this is the same as
-`DistribSMul.toLinearMap R A (MulOpposite.op b)`. -/
+`DistribSMul.toLinearMap R A (MulOpposite.op b)`.
+-/
 def mulRight (b : A) : A →ₗ[R] A where
   __ := AddMonoidHom.mulRight b
   map_smul' _ _ := smul_mul_assoc _ _ _

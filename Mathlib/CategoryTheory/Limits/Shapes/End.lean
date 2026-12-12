@@ -18,6 +18,7 @@ We also introduce `coend F` as multicoequalizers of
 `(F.obj (op j)).obj j` for all `j : J`. In these cases, cocones are named cowedges.
 
 ## References
+
 * https://ncatlab.org/nlab/show/end
 -/
 
@@ -130,7 +131,6 @@ lemma lift_ι (hc : IsLimit c) {X : C} (f : ∀ j, X ⟶ (F.obj (op j)).obj j)
     (hf : ∀ ⦃i j : J⦄ (g : i ⟶ j), f i ≫ (F.obj (op i)).map g = f j ≫ (F.map g.op).app j) (j : J) :
     lift hc f hf ≫ c.ι j = f j := by
   apply IsLimit.fac
-
 
 end IsLimit
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.NumberTheory.MulChar.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dirichlet Characters
 
@@ -16,12 +19,12 @@ Let `R` be a commutative monoid with zero. A Dirichlet character `χ` of level `
 multiplicative character from `ZMod n` to `R` sending non-units to 0. We then obtain some properties
 of `toUnitHom χ`, the restriction of `χ` to a group homomorphism `(ZMod n)ˣ →* Rˣ`.
 
-Main definitions:
+Main definitions
 
-- `DirichletCharacter`: The type representing a Dirichlet character.
-- `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
-- `conductor`: The conductor of a Dirichlet character.
-- `IsPrimitive`: If the level is equal to the conductor.
+* `DirichletCharacter`: The type representing a Dirichlet character.
+* `changeLevel`: Extend the Dirichlet character χ of level `n` to level `m`, where `n` divides `m`.
+* `conductor`: The conductor of a Dirichlet character.
+* `IsPrimitive`: If the level is equal to the conductor.
 
 ## Tags
 
@@ -489,12 +492,14 @@ theorem mem_annihilator_iff {H : Set (ZMod n)ˣ} {χ : DirichletCharacter R n} :
   simp [map_mul, ha, hb]
 
 variable (R n) in
-/-- The subgroup of Dirichlet characters of level `n` whose primitive character sends the prime `p`
+/--
+The subgroup of Dirichlet characters of level `n` whose primitive character sends the prime `p`
 to `1`. See `mem_subgroupOfPrimitiveMapToOne_iff` for this characterization.
 
 TODO: Generalize to an arbitrary nonzero integer `d`, replacing the hypothesis `p.Prime` with
 a coprimality condition and `n / p ^ n.factorization p` with the largest factor of `n` coprime
-to `d`. This would require additional Mathlib API for that construction. -/
+to `d`. This would require additional Mathlib API for that construction.
+-/
 noncomputable def subgroupOfPrimitiveMapToOne [NeZero n] (p : ℕ) [hp : Fact p.Prime] :
     Subgroup (DirichletCharacter R n) :=
   (annihilator R (n := n / p ^ n.factorization p)

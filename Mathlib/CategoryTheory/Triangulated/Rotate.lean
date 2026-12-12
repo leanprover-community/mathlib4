@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rotate
 
@@ -15,7 +18,6 @@ It also shows that rotation gives an equivalence on the category of triangles.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

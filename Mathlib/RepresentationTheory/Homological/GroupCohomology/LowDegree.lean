@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The low-degree cohomology of a `k`-linear `G`-representation
 
@@ -152,6 +155,7 @@ square commutes:
   v                     v
   A ------d₀₁-----> Fun(G, A)
 ```
+
 where the vertical arrows are `cochainsIso₀` and `cochainsIso₁` respectively.
 -/
 theorem comp_d₀₁_eq :
@@ -159,7 +163,7 @@ theorem comp_d₀₁_eq :
       (inhomogeneousCochains A).d 0 1 ≫ (cochainsIso₁ A).hom := by
   ext x a y
   simp only [cochainsIso₀, LinearEquiv.toModuleIso_hom, ModuleCat.hom_comp,
-    ConcreteCategory.hom_ofHom, LinearMap.coe_comp, LinearEquiv.coe_coe,
+    ConcreteCategory.hom_ofHom, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     LinearEquiv.funUnique_apply, LinearMap.coe_single, Function.comp_apply, Function.eval,
     d₀₁_hom_apply, zero_add, ↓reduceDIte, Nat.reduceAdd, eqToHom_refl, Category.comp_id,
     cochainsIso₁, Iso.symm_hom, LinearEquiv.toModuleIso_inv, LinearEquiv.funCongrLeft_symm,
@@ -188,6 +192,7 @@ square commutes:
     v                      v
   Fun(G, A) --d₁₂--> Fun(G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₁` and `cochainsIso₂` respectively.
 -/
 theorem comp_d₁₂_eq :
@@ -218,6 +223,7 @@ square commutes:
         v                         v
   Fun(G × G, A) --d₂₃--> Fun(G × G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₂` and `cochainsIso₃` respectively.
 -/
 theorem comp_d₂₃_eq :

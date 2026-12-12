@@ -204,8 +204,8 @@ def equivProdNatFactoredNumbers {s : Finset ℕ} {p : ℕ} (hp : p.Prime) (hs : 
     have hpm : ¬ p ∣ m := by grind [mem_primeFactorsList]
     simp only [Prod.mk.injEq, Subtype.mk.injEq]
     constructor
-    · rw [factorization_mul (pow_ne_zero e hp.ne_zero) hm₀, Finsupp.add_apply,
-        factorization_pow_self hp, factorization_eq_zero_of_not_dvd hpm, add_zero]
+    · rw [factorization_mul (pow_ne_zero e hp.ne_zero) hm₀, add_apply, factorization_pow_self hp,
+        factorization_eq_zero_of_not_dvd hpm, add_zero]
     · conv_rhs => rw [← prod_primeFactorsList hm₀]
       refine prod_eq <|
         (filter _ <| perm_primeFactorsList_mul (pow_ne_zero e hp.ne_zero) hm₀).trans ?_
@@ -222,21 +222,20 @@ def equivProdNatFactoredNumbers {s : Finset ℕ} {p : ℕ} (hp : p.Prime) (hs : 
     exact filter_append_perm (· ∈ s) (primeFactorsList m)
 
 @[simp]
-lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.Prime) (hs : p ∉ s)
-    (hm : m ∈ factoredNumbers s) :
-    equivProdNatFactoredNumbers hp hs (e, ⟨m, hm⟩) = p ^ e * m := rfl
-
-@[simp]
 lemma equivProdNatFactoredNumbers_apply' {s : Finset ℕ} {p : ℕ} (hp : p.Prime) (hs : p ∉ s)
     (x : ℕ × factoredNumbers s) :
     equivProdNatFactoredNumbers hp hs x = p ^ x.1 * x.2 := rfl
 
+@[deprecated equivProdNatFactoredNumbers_apply' +typeChanged (since := "2026-11-26")]
+lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.Prime) (hs : p ∉ s)
+    (hm : m ∈ factoredNumbers s) :
+    equivProdNatFactoredNumbers hp hs (e, ⟨m, hm⟩) = p ^ e * m := rfl
 
 /-!
 ### `n`-smooth numbers
 -/
 
-/-- `smoothNumbers n` is the set of *`n`-smooth positive natural numbers*, i.e., the
+/-- `smoothNumbers n` is the set of _`n`-smooth positive natural numbers_, i.e., the
 positive natural numbers all of whose prime factors are less than `n`. -/
 def smoothNumbers (n : ℕ) : Set ℕ := {m | m ≠ 0 ∧ ∀ p ∈ primeFactorsList m, p < n}
 
@@ -372,13 +371,12 @@ def equivProdNatSmoothNumbers {p : ℕ} (hp : p.Prime) :
     Set.equivOfEq <| (smoothNumbers_eq_factoredNumbers (p + 1)) ▸ Finset.range_add_one ▸ rfl
 
 @[simp]
-lemma equivProdNatSmoothNumbers_apply {p e m : ℕ} (hp : p.Prime) (hm : m ∈ p.smoothNumbers) :
-    equivProdNatSmoothNumbers hp (e, ⟨m, hm⟩) = p ^ e * m := rfl
-
-@[simp]
 lemma equivProdNatSmoothNumbers_apply' {p : ℕ} (hp : p.Prime) (x : ℕ × p.smoothNumbers) :
     equivProdNatSmoothNumbers hp x = p ^ x.1 * x.2 := rfl
 
+@[deprecated equivProdNatSmoothNumbers_apply' +typeChanged (since := "2026-11-26")]
+lemma equivProdNatSmoothNumbers_apply {p e m : ℕ} (hp : p.Prime) (hm : m ∈ p.smoothNumbers) :
+    equivProdNatSmoothNumbers hp (e, ⟨m, hm⟩) = p ^ e * m := rfl
 
 /-!
 ### Smooth and rough numbers up to a bound

@@ -12,6 +12,9 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of the integral of `mulExpNegMulSq`
 
@@ -21,10 +24,10 @@ contains results on the integral of `mulExpNegMulSq g ε` with respect to a fini
 
 ## Lemmas
 
-- `tendsto_integral_mulExpNegMulSq_comp`: By the dominated convergence theorem and
+* `tendsto_integral_mulExpNegMulSq_comp`: By the dominated convergence theorem and
   `mulExpNegMulSq_abs_le_norm`, the integral of `mulExpNegMulSq ε ∘ g` with respect to a
   finite measure `P` converges to the integral of `g`, as `ε → 0`;
-- `tendsto_integral_mul_one_add_inv_smul_sq_pow`: The integral of `mulExpNegMulSq ε ∘ g` with
+* `tendsto_integral_mul_one_add_inv_smul_sq_pow`: The integral of `mulExpNegMulSq ε ∘ g` with
   respect to a finite measure `P` can be approximated by the integral of the sequence approximating
   the exponential function, `fun x => (g * (1 + (n : ℝ)⁻¹ • -(ε • g * g)) ^ n) x`. This allows to
   transfer properties of a subalgebra of functions containing `g` to the function
@@ -97,17 +100,13 @@ theorem tendsto_integral_mul_one_add_inv_smul_sq_pow (g : E →ᵇ ℝ) (hε : 0
     intro x
     simp only [Algebra.smul_mul_assoc, smul_neg, mul_apply, pow_apply, add_apply, one_apply,
       neg_apply, smul_apply, smul_eq_mul, norm_mul, norm_eq_abs, norm_pow]
-    refine (mul_le_mul_of_nonneg_right (norm_coe_le_norm g x) (pow_nonneg (abs_nonneg _) n)).trans
-      <| mul_le_of_le_one_right (norm_nonneg _) ?_
+    grw [← Real.norm_eq_abs, norm_coe_le_norm, mul_le_of_le_one_right (by positivity)]
     apply pow_le_one₀ (abs_nonneg _)
-    rw [inv_mul_eq_div, abs_le]
-    refine ⟨?_, (add_le_iff_nonpos_right 1).mpr (Left.neg_nonpos_iff.mpr
-      (div_nonneg (mul_nonneg (le_of_lt hε) (mul_self_nonneg (g x))) (le_of_lt hnpos)))⟩
-    apply le_trans (by linarith) (sub_nonneg_of_le ((div_le_one hnpos).mpr _))
-    apply le_trans (le_trans _ (le_of_lt hgN)) (Nat.cast_le.mpr hn)
-    apply mul_le_mul (le_refl ε) _ (mul_self_nonneg (g x)) (le_of_lt hε)
-    rw [← abs_le_iff_mul_self_le, abs_norm]
-    exact norm_coe_le_norm g x
+    rw [inv_mul_eq_div, abs_of_nonneg, ← abs_mul_abs_self, add_le_iff_nonpos_right, neg_nonpos]
+    · positivity
+    · grw [div_le_one_of_le₀] <;> try positivity
+      grw [← hn, ← hgN, ← abs_mul_abs_self]
+      gcongr <;> exact norm_coe_le_norm g x
   · apply Eventually.of_forall
     intro x
     apply Tendsto.const_mul (g x)
@@ -188,7 +187,7 @@ theorem dist_integral_mulExpNegMulSq_comp_le (f : E →ᵇ ℝ)
   -- Stone-Weierstrass approximation of f on K
   obtain ⟨g', hg'A, hg'approx⟩ :=
       ContinuousMap.exists_mem_subalgebra_near_continuous_of_isCompact_of_separatesPoints
-      hA f hKco (Left.mul_pos (sqrt_pos_of_pos hε) (inv_pos_of_pos pos_of_measure))
+      hA f.toContinuousMap hKco (Left.mul_pos (sqrt_pos_of_pos hε) (inv_pos_of_pos pos_of_measure))
   simp only [Subalgebra.mem_map] at hg'A
   let g := hg'A.choose
   have hgA : g ∈ A := hg'A.choose_spec.1
@@ -199,26 +198,26 @@ theorem dist_integral_mulExpNegMulSq_comp_le (f : E →ᵇ ℝ)
   have line1 : |∫ x, mulExpNegMulSq ε (f x) ∂P
       - ∫ x in K, mulExpNegMulSq ε (f x) ∂P| < √ε :=
     abs_integral_sub_setIntegral_mulExpNegMulSq_comp_lt
-      f (IsClosed.measurableSet hKcl) hε hKPbound
+      f.toContinuousMap (IsClosed.measurableSet hKcl) hε hKPbound
   have line3 : |∫ x in K, mulExpNegMulSq ε (g x) ∂P
       - ∫ x, mulExpNegMulSq ε (g x) ∂P| < √ε := by
     rw [abs_sub_comm]
     exact (abs_integral_sub_setIntegral_mulExpNegMulSq_comp_lt
-      g (IsClosed.measurableSet hKcl) hε hKPbound)
+      g.toContinuousMap (IsClosed.measurableSet hKcl) hε hKPbound)
   have line5 : |∫ x, mulExpNegMulSq ε (g x) ∂P'
       - ∫ x in K, mulExpNegMulSq ε (g x) ∂P'| < √ε :=
     (abs_integral_sub_setIntegral_mulExpNegMulSq_comp_lt
-      g (IsClosed.measurableSet hKcl) hε hKP'bound)
+      g.toContinuousMap (IsClosed.measurableSet hKcl) hε hKP'bound)
   have line7 : |∫ x in K, mulExpNegMulSq ε (f x) ∂P'
       - ∫ x, mulExpNegMulSq ε (f x) ∂P'| < √ε := by
     rw [abs_sub_comm]
     exact (abs_integral_sub_setIntegral_mulExpNegMulSq_comp_lt
-      f (IsClosed.measurableSet hKcl) hε hKP'bound)
+      f.toContinuousMap (IsClosed.measurableSet hKcl) hε hKP'bound)
   have line2 : |∫ x in K, mulExpNegMulSq ε (f x) ∂P
       - ∫ x in K, mulExpNegMulSq ε (g x) ∂P| ≤ √ε := by
     rw [abs_sub_comm]
     apply le_trans (abs_setIntegral_mulExpNegMulSq_comp_sub_le_mul_measure hKco
-      (IsClosed.measurableSet hKcl) f g hε hgapprox)
+      (IsClosed.measurableSet hKcl) f.toContinuousMap g.toContinuousMap hε hgapprox)
     rw [mul_assoc]
     apply mul_le_of_le_one_right (le_of_lt (sqrt_pos_of_pos hε))
     apply inv_mul_le_one_of_le₀ (le_max_of_le_left _) (le_of_lt pos_of_measure)
@@ -227,7 +226,7 @@ theorem dist_integral_mulExpNegMulSq_comp_le (f : E →ᵇ ℝ)
   have line6 : |∫ x in K, mulExpNegMulSq ε (g x) ∂P'
       - ∫ x in K, mulExpNegMulSq ε (f x) ∂P'| ≤ √ε := by
     apply le_trans (abs_setIntegral_mulExpNegMulSq_comp_sub_le_mul_measure hKco
-      (IsClosed.measurableSet hKcl) f g hε hgapprox)
+      (IsClosed.measurableSet hKcl) f.toContinuousMap g.toContinuousMap hε hgapprox)
     rw [mul_assoc]
     apply mul_le_of_le_one_right (le_of_lt (sqrt_pos_of_pos hε))
     apply inv_mul_le_one_of_le₀ (le_max_of_le_right _) (le_of_lt pos_of_measure)
@@ -246,5 +245,5 @@ theorem dist_integral_mulExpNegMulSq_comp_le (f : E →ᵇ ℝ)
       + |∫ x, mulExpNegMulSq ε (g x) ∂P' - ∫ x in K, mulExpNegMulSq ε (g x) ∂P'|
       + |∫ x in K, mulExpNegMulSq ε (g x) ∂P' - ∫ x in K, mulExpNegMulSq ε (f x) ∂P'|
       + |∫ x in K, mulExpNegMulSq ε (f x) ∂P' - ∫ x, mulExpNegMulSq ε (f x) ∂P'| :=
-        @dist_triangle8 ℝ _ _ _ _ _ _ _ _ _
+        @dist_triangle8 ℝ ..
   _ ≤ 6 * √ε := by linarith

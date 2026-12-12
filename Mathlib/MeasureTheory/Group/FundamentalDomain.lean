@@ -7,16 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental domain of a group action
 
-A set `s` is said to be a *fundamental domain* of an action of a group `G` on a measurable space `α`
+A set `s` is said to be a _fundamental domain_ of an action of a group `G` on a measurable space `α`
 with respect to a measure `μ` if
 
 * `s` is a measurable set;
-
 * the sets `g • s` over all `g : G` cover almost all points of the whole space;
-
 * the sets `g • s`, are pairwise a.e. disjoint, i.e., `μ (g₁ • s ∩ g₂ • s) = 0` whenever `g₁ ≠ g₂`;
   we require this for `g₂ = 1` in the definition, then deduce it for any two `g₁ ≠ g₂`.
 
@@ -29,7 +30,6 @@ We also generate additive versions of all theorems in this file using the `to_ad
 * We define the `HasFundamentalDomain` typeclass, in particular to be able to define the `covolume`
   of a quotient of `α` by a group `G`, which under reasonable conditions does not depend on the
   choice of fundamental domain.
-
 * We define the `QuotientMeasureEqMeasurePreimage` typeclass to describe a situation in which a
   measure `μ` on `α ⧸ G` can be computed by taking a measure `ν` on `α` of the intersection of the
   pullback with a fundamental domain.
@@ -46,14 +46,13 @@ We also generate additive versions of all theorems in this file using the `to_ad
 
 @[expose] public section
 
-
 open scoped ENNReal Pointwise Topology NNReal ENNReal MeasureTheory
 
 open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
-/-- A measurable set `s` is a *fundamental domain* for an additive action of an additive group `G`
+/-- A measurable set `s` is a _fundamental domain_ for an additive action of an additive group `G`
 on a measurable space `α` with respect to a measure `μ` if the sets `g +ᵥ s`, `g : G`, are pairwise
 a.e. disjoint and cover the whole space. -/
 structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [MeasurableSpace α]
@@ -62,7 +61,7 @@ structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [
   protected ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g +ᵥ x ∈ s
   protected aedisjoint : Pairwise (AEDisjoint μ on fun g : G => g +ᵥ s)
 
-/-- A measurable set `s` is a *fundamental domain* for an action of a group `G` on a measurable
+/-- A measurable set `s` is a _fundamental domain_ for an action of a group `G` on a measurable
 space `α` with respect to a measure `μ` if the sets `g • s`, `g : G`, are pairwise a.e. disjoint and
 cover the whole space. -/
 @[to_additive IsAddFundamentalDomain]
@@ -575,7 +574,6 @@ include hs
 
 section Group
 
-
 @[to_additive MeasureTheory.IsAddFundamentalDomain.measure_addFundamentalFrontier]
 theorem measure_fundamentalFrontier : μ (fundamentalFrontier G s) = 0 := by
   simpa only [fundamentalFrontier, iUnion₂_inter, one_smul, measure_iUnion_null_iff, inter_comm s,
@@ -810,7 +808,6 @@ lemma IsFundamentalDomain.quotientMeasureEqMeasurePreimage {μ : Measure (Quotie
     QuotientMeasureEqMeasurePreimage ν μ := by
   simpa [h] using fund_dom_s.quotientMeasureEqMeasurePreimage_quotientMeasure
 
-
 /-- If a fundamental domain has volume 0, then `QuotientMeasureEqMeasurePreimage` holds. -/
 @[to_additive /-- If an additive fundamental domain has volume 0, then
 `AddQuotientMeasureEqMeasurePreimage` holds. -/]
@@ -882,7 +879,6 @@ theorem QuotientMeasureEqMeasurePreimage.covolume_ne_top
 end QuotientMeasureEqMeasurePreimage
 
 section QuotientMeasureEqMeasurePreimage
-
 
 variable [Group G] [MulAction G α] [MeasureSpace α] [Countable G]
   [SMulInvariantMeasure G α volume] [MeasurableConstSMul G α]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Semiquotients
 
 A data type for semiquotients, which are classically equivalent to
@@ -18,7 +21,6 @@ predicate `S`) but are not completely determined.
 -/
 
 @[expose] public section
-
 
 /-- A member of `Semiquot α` is classically a nonempty `Set α`,
   and in the VM is represented by an element of `α`; the relation

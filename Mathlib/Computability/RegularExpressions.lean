@@ -9,6 +9,9 @@ public import Mathlib.Computability.Language
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular Expressions
 
@@ -91,7 +94,8 @@ theorem plus_def (P Q : RegularExpression α) : plus P Q = P + Q :=
 theorem comp_def (P Q : RegularExpression α) : comp P Q = P * Q :=
   rfl
 
-/-- `matches' P` provides a language which contains all strings that `P` matches.
+/--
+`matches' P` provides a language which contains all strings that `P` matches.
 
 Not named `matches` since that is a reserved word.
 -/

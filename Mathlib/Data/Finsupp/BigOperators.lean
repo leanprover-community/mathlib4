@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Finsupp
 
 import Mathlib.Data.Finset.Pairwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sums of collections of Finsupp, and their support
 
@@ -17,24 +20,26 @@ This file provides results about the `Finsupp.support` of sums of collections of
 including sums of `List`, `Multiset`, and `Finset`.
 
 The support of the sum is a subset of the union of the supports:
+
 * `List.support_sum_subset`
 * `Multiset.support_sum_subset`
 * `Finset.support_sum_subset`
 
 The support of the sum of pairwise disjoint finsupps is equal to the union of the supports
+
 * `List.support_sum_eq`
 * `Multiset.support_sum_eq`
 * `Finset.support_sum_eq`
 
 Member in the support of the indexed union over a collection iff
 it is a member of the support of a member of the collection:
+
 * `List.mem_foldr_sup_support_iff`
 * `Multiset.mem_sup_map_support_iff`
 * `Finset.mem_sup_support_iff`
 -/
 
 public section
-
 
 variable {ι M : Type*} [DecidableEq ι]
 
@@ -49,7 +54,7 @@ theorem List.support_sum_subset [AddZeroClass M] (l : List (ι →₀ M)) :
 theorem Multiset.support_sum_subset [AddCommMonoid M] (s : Multiset (ι →₀ M)) :
     s.sum.support ⊆ (s.map Finsupp.support).sup := by
   induction s using Quot.inductionOn
-  simpa only [Multiset.quot_mk_to_coe'', Multiset.sum_coe, Multiset.map_coe, Multiset.sup_coe,
+  simpa only [quot_mk_to_coe', Multiset.sum_coe, Multiset.map_coe, Multiset.sup_coe,
     List.foldr_map] using! List.support_sum_subset _
 
 theorem Finset.support_sum_subset [AddCommMonoid M] (s : Finset (ι →₀ M)) :
@@ -68,7 +73,7 @@ theorem List.mem_foldr_sup_support_iff [Zero M] {l : List (ι →₀ M)} {x : ι
 theorem Multiset.mem_sup_map_support_iff [Zero M] {s : Multiset (ι →₀ M)} {x : ι} :
     x ∈ (s.map Finsupp.support).sup ↔ ∃ f ∈ s, x ∈ f.support :=
   Quot.inductionOn s fun _ ↦ by
-    simpa only [Multiset.quot_mk_to_coe'', Multiset.map_coe, Multiset.sup_coe, List.foldr_map]
+    simpa only [quot_mk_to_coe', Multiset.map_coe, Multiset.sup_coe, List.foldr_map]
     using! List.mem_foldr_sup_support_iff
 
 theorem Finset.mem_sup_support_iff [Zero M] {s : Finset (ι →₀ M)} {x : ι} :
@@ -102,9 +107,9 @@ theorem Multiset.support_sum_eq [AddCommMonoid M] (s : Multiset (ι →₀ M))
   obtain ⟨l, hl, hd⟩ := hs
   suffices a.Pairwise (_root_.Disjoint on Finsupp.support) by
     convert! List.support_sum_eq a this
-    simp only [quot_mk_to_coe'', map_coe, sup_coe,
+    simp only [quot_mk_to_coe', map_coe, sup_coe,
       Finset.bot_eq_empty, List.foldr_map]
-  simp only [Multiset.quot_mk_to_coe'', Multiset.coe_eq_coe] at hl
+  simp only [quot_mk_to_coe', Multiset.coe_eq_coe] at hl
   exact hl.symm.pairwise hd fun h ↦ _root_.Disjoint.symm h
 
 theorem Finset.support_sum_eq [AddCommMonoid M] (s : Finset (ι →₀ M))

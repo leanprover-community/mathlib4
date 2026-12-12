@@ -10,6 +10,9 @@ public import Mathlib.Data.Multiset.Functor
 
 import Mathlib.Data.Finset.Lattice.Union
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functoriality of `Finset`
 
@@ -23,7 +26,6 @@ then we could provide the instances for types with decidable equality.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -53,7 +55,6 @@ end Functor
 
 /-! ### Pure -/
 
-
 protected instance pure : Pure Finset :=
   ⟨fun x => {x}⟩
 
@@ -61,7 +62,6 @@ protected instance pure : Pure Finset :=
 theorem pure_def {α} : (pure : α → Finset α) = singleton := rfl
 
 /-! ### Applicative functor -/
-
 
 section Applicative
 
@@ -144,7 +144,6 @@ end Applicative
 
 /-! ### Monad -/
 
-
 section Monad
 
 variable [∀ P, Decidable P]
@@ -167,7 +166,6 @@ end Monad
 
 /-! ### Alternative functor -/
 
-
 section Alternative
 
 variable [∀ P, Decidable P]
@@ -187,7 +185,6 @@ instance : LawfulAlternative Finset where
 end Alternative
 
 /-! ### Traversable functor -/
-
 
 section Traversable
 

@@ -21,7 +21,6 @@ at `l`.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Filter TopologicalSpace MeasureTheory Function
@@ -522,7 +521,7 @@ theorem _root_.ContinuousLinearMap.integrableOn_comp {E H 𝕜 𝕜' : Type*}
     IntegrableOn (L ∘ f) s μ :=
   L.integrable_comp hf
 
-/-- We say that a function `f` is *integrable at filter* `l` if it is integrable on some
+/-- We say that a function `f` is _integrable at filter_ `l` if it is integrable on some
 set `s ∈ l`. Equivalently, it is eventually integrable on `s` in `l.smallSets`. -/
 def IntegrableAtFilter (f : α → ε) (l : Filter α) (μ : Measure α := by volume_tac) :=
   ∃ s ∈ l, IntegrableOn f s μ
@@ -891,7 +890,6 @@ theorem ContinuousOn.stronglyMeasurableAtFilter_nhdsWithin {α β : Type*} [Meas
 The primed lemmas take explicit arguments about the measure being finite at the endpoint, while
 the unprimed ones use `[NullSingletonClass μ]`.
 -/
-
 
 section PartialOrder
 
