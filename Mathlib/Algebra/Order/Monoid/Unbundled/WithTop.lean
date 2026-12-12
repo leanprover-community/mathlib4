@@ -315,19 +315,19 @@ instance addMonoidWithOne : AddMonoidWithOne (WithTop α) where
 @[simp] lemma top_ne_ofNat (n : ℕ) [n.AtLeastTwo] : (⊤ : WithTop α) ≠ ofNat(n) :=
   top_ne_natCast n
 
-@[simp] theorem some_eq_natCast_iff {n : ℕ} {x : α} : n = (x : WithTop α) ↔ n = x := by
+@[simp] theorem natCast_eq_some_iff {n : ℕ} {x : α} : n = (x : WithTop α) ↔ n = x := by
   norm_cast
-@[simp] theorem natCast_eq_some_iff {n : ℕ} {x : α} : (x : WithTop α) = n ↔ x = n := by
-  norm_cast
-
-@[simp] theorem some_le_natCast_iff {n : ℕ} {x : α} [LE α] : n ≤ (x : WithTop α) ↔ n ≤ x := by
-  norm_cast
-@[simp] theorem natCast_le_some_iff {n : ℕ} {x : α} [LE α] : (x : WithTop α) ≤ n ↔ x ≤ n := by
+@[simp] theorem some_eq_natCast_iff {n : ℕ} {x : α} : (x : WithTop α) = n ↔ x = n := by
   norm_cast
 
-@[simp] theorem some_lt_natCast_iff {n : ℕ} {x : α} [LT α] : n < (x : WithTop α) ↔ n < x := by
+@[simp] theorem natCast_le_some_iff {n : ℕ} {x : α} [LE α] : n ≤ (x : WithTop α) ↔ n ≤ x := by
   norm_cast
-@[simp] theorem natCast_lt_some_iff {n : ℕ} {x : α} [LT α] : (x : WithTop α) < n ↔ x < n := by
+@[simp] theorem some_le_natCast_iff {n : ℕ} {x : α} [LE α] : (x : WithTop α) ≤ n ↔ x ≤ n := by
+  norm_cast
+
+@[simp] theorem natCast_lt_some_iff {n : ℕ} {x : α} [LT α] : n < (x : WithTop α) ↔ n < x := by
+  norm_cast
+@[simp] theorem some_lt_natCast_iff {n : ℕ} {x : α} [LT α] : (x : WithTop α) < n ↔ x < n := by
   norm_cast
 
 @[simp] lemma map_ofNat {f : α → β} (n : ℕ) [n.AtLeastTwo] :
@@ -695,19 +695,19 @@ instance addMonoidWithOne : AddMonoidWithOne (WithBot α) :=
 @[simp] lemma bot_ne_ofNat (n : ℕ) [n.AtLeastTwo] : (⊥ : WithBot α) ≠ ofNat(n) :=
   bot_ne_natCast n
 
-@[simp] theorem some_eq_natCast_iff {n : ℕ} {x : α} : n = (x : WithBot α) ↔ n = x := by
+@[simp] theorem natCast_eq_some_iff {n : ℕ} {x : α} : n = (x : WithBot α) ↔ n = x := by
   norm_cast
-@[simp] theorem natCast_eq_some_iff {n : ℕ} {x : α} : (x : WithBot α) = n ↔ x = n := by
-  norm_cast
-
-@[simp] theorem some_le_natCast_iff {n : ℕ} {x : α} [LE α] : n ≤ (x : WithBot α) ↔ n ≤ x := by
-  norm_cast
-@[simp] theorem natCast_le_some_iff {n : ℕ} {x : α} [LE α] : (x : WithBot α) ≤ n ↔ x ≤ n := by
+@[simp] theorem some_eq_natCast_iff {n : ℕ} {x : α} : (x : WithBot α) = n ↔ x = n := by
   norm_cast
 
-@[simp] theorem some_lt_natCast_iff {n : ℕ} {x : α} [LT α] : n < (x : WithBot α) ↔ n < x := by
+@[simp] theorem natCast_le_some_iff {n : ℕ} {x : α} [LE α] : n ≤ (x : WithBot α) ↔ n ≤ x := by
   norm_cast
-@[simp] theorem natCast_lt_some_iff {n : ℕ} {x : α} [LT α] : (x : WithBot α) < n ↔ x < n := by
+@[simp] theorem some_le_natCast_iff {n : ℕ} {x : α} [LE α] : (x : WithBot α) ≤ n ↔ x ≤ n := by
+  norm_cast
+
+@[simp] theorem natCast_lt_some_iff {n : ℕ} {x : α} [LT α] : n < (x : WithBot α) ↔ n < x := by
+  norm_cast
+@[simp] theorem some_lt_natCast_iff {n : ℕ} {x : α} [LT α] : (x : WithBot α) < n ↔ x < n := by
   norm_cast
 
 @[simp] lemma map_ofNat {f : α → β} (n : ℕ) [n.AtLeastTwo] :
