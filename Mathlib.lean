@@ -3916,6 +3916,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 public import Mathlib.Combinatorics.SimpleGraph.Star
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import Mathlib.Combinatorics.SimpleGraph.SubtreeTransversal
 public import Mathlib.Combinatorics.SimpleGraph.Sum
 public import Mathlib.Combinatorics.SimpleGraph.Trails
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
