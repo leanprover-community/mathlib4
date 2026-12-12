@@ -311,19 +311,23 @@ theorem sInf_toAddSubgroup (s : Set (NonUnitalSubring R)) :
     (sInf s).toAddSubgroup = ⨅ t ∈ s, NonUnitalSubring.toAddSubgroup t :=
   mk'_toAddSubgroup _ _
 
+instance : OrderBot (NonUnitalSubring R) where
+  bot_le := fun s _x hx => (mem_bot.mp hx).symm ▸ zero_mem s
+
+instance : OrderTop (NonUnitalSubring R) where
+  le_top := fun _ _ _ => trivial
+
+instance : SemilatticeInf (NonUnitalSubring R) where
+  inf := min
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
+  le_inf := fun _s _t₁ _t₂ h₁ h₂ _x hx => ⟨h₁ hx, h₂ hx⟩
+
 /-- `NonUnitalSubring`s of a ring form a complete lattice. -/
 instance : CompleteLattice (NonUnitalSubring R) :=
-  { completeLatticeOfInf (NonUnitalSubring R) fun _s =>
-      IsGLB.of_image (@fun _ _ : NonUnitalSubring R => SetLike.coe_subset_coe)
-        isGLB_biInf with
-    bot := ⊥
-    bot_le := fun s _x hx => (mem_bot.mp hx).symm ▸ zero_mem s
-    top := ⊤
-    le_top := fun _ _ _ => trivial
-    inf := (· ⊓ ·)
-    inf_le_left := fun _ _ _ => And.left
-    inf_le_right := fun _ _ _ => And.right
-    le_inf := fun _s _t₁ _t₂ h₁ h₂ _x hx => ⟨h₁ hx, h₂ hx⟩ }
+  completeLatticeOfInf (NonUnitalSubring R) fun _s =>
+    IsGLB.of_image (@fun _ _ : NonUnitalSubring R => SetLike.coe_subset_coe)
+      isGLB_biInf
 
 theorem eq_top_iff' (A : NonUnitalSubring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩

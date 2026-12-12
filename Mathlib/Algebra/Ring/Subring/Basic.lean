@@ -321,20 +321,24 @@ theorem sInf_toAddSubgroup (s : Set (Subring R)) :
     (sInf s).toAddSubgroup = ⨅ t ∈ s, Subring.toAddSubgroup t :=
   mk'_toAddSubgroup _ _
 
+instance : OrderBot (Subring R) where
+  bot_le := fun s _x hx =>
+    let ⟨n, hn⟩ := mem_bot.1 hx
+    hn ▸ intCast_mem s n
+
+instance : OrderTop (Subring R) where
+  le_top := fun _s _x _hx => trivial
+
+instance : SemilatticeInf (Subring R) where
+  inf := min
+  inf_le_left := fun _s _t _x => And.left
+  inf_le_right := fun _s _t _x => And.right
+  le_inf := fun _s _t₁ _t₂ h₁ h₂ _x hx => ⟨h₁ hx, h₂ hx⟩
+
 /-- Subrings of a ring form a complete lattice. -/
 instance : CompleteLattice (Subring R) :=
-  { completeLatticeOfInf (Subring R) fun _ =>
-      IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf with
-    bot := ⊥
-    bot_le := fun s _x hx =>
-      let ⟨n, hn⟩ := mem_bot.1 hx
-      hn ▸ intCast_mem s n
-    top := ⊤
-    le_top := fun _s _x _hx => trivial
-    inf := (· ⊓ ·)
-    inf_le_left := fun _s _t _x => And.left
-    inf_le_right := fun _s _t _x => And.right
-    le_inf := fun _s _t₁ _t₂ h₁ h₂ _x hx => ⟨h₁ hx, h₂ hx⟩ }
+  completeLatticeOfInf (Subring R) fun _ =>
+    IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
 
 theorem eq_top_iff' (A : Subring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩

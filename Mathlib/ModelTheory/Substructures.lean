@@ -168,6 +168,9 @@ theorem mem_top (x : M) : x ∈ (⊤ : L.Substructure M) :=
 theorem coe_top : ((⊤ : L.Substructure M) : Set M) = Set.univ :=
   rfl
 
+instance : OrderTop (L.Substructure M) where
+  le_top := fun _ x _ => mem_top x
+
 /-- The inf of two substructures is their intersection. -/
 instance instInf : Min (L.Substructure M) :=
   ⟨fun S₁ S₂ =>
@@ -182,6 +185,12 @@ theorem coe_inf (p p' : L.Substructure M) :
 @[simp]
 theorem mem_inf {p p' : L.Substructure M} {x : M} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
+
+instance : SemilatticeInf (L.Substructure M) where
+  inf := min
+  le_inf := fun _a _b _c ha hb _x hx => ⟨ha hx, hb hx⟩
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
 
 instance instInfSet : InfSet (L.Substructure M) :=
   ⟨fun s =>
@@ -212,19 +221,10 @@ theorem coe_iInf {ι : Sort*} {S : ι → L.Substructure M} :
 
 /-- Substructures of a structure form a complete lattice. -/
 instance instCompleteLattice : CompleteLattice (L.Substructure M) :=
-  { completeLatticeOfInf (L.Substructure M) fun _ =>
-      IsGLB.of_image
-        (fun {S T : L.Substructure M} => show (S : Set M) ≤ T ↔ S ≤ T from SetLike.coe_subset_coe)
-        isGLB_biInf with
-    le := (· ≤ ·)
-    lt := (· < ·)
-    top := ⊤
-    le_top := fun _ x _ => mem_top x
-    inf := (· ⊓ ·)
-    sInf := InfSet.sInf
-    le_inf := fun _a _b _c ha hb _x hx => ⟨ha hx, hb hx⟩
-    inf_le_left := fun _ _ _ => And.left
-    inf_le_right := fun _ _ _ => And.right }
+  completeLatticeOfInf (L.Substructure M) fun _ =>
+    IsGLB.of_image
+      (fun {S T : L.Substructure M} => show (S : Set M) ≤ T ↔ S ≤ T from SetLike.coe_subset_coe)
+      isGLB_biInf
 
 variable (L)
 

@@ -282,15 +282,18 @@ theorem isGLB_sInf (S : Set (Subfield K)) : IsGLB S (sInf S) := by
   convert isGLB_biInf (s := S) (f := SetLike.coe)
   exact coe_sInf _
 
+instance : OrderTop (Subfield K) where
+  le_top := fun _ _ _ => trivial
+
+instance : SemilatticeInf (Subfield K) where
+  inf := min
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
+  le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩
+
 /-- Subfields of a ring form a complete lattice. -/
 instance : CompleteLattice (Subfield K) :=
-  { completeLatticeOfInf (Subfield K) isGLB_sInf with
-    top := ⊤
-    le_top := fun _ _ _ => trivial
-    inf := (· ⊓ ·)
-    inf_le_left := fun _ _ _ => And.left
-    inf_le_right := fun _ _ _ => And.right
-    le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩ }
+  completeLatticeOfInf (Subfield K) isGLB_sInf
 
 /-! ### subfield closure of a subset -/
 
