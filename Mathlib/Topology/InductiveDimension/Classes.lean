@@ -102,6 +102,7 @@ speaking, it is (-1)-dimensional.
 
 An equivalent characterization is that a zero-dimensional space is one with a basis of clopen
 sets. -/
+@[pibase topology P000050]
 abbrev ZeroDimensionalSpace :=
   HasSmallInductiveDimensionLT X 1
 
