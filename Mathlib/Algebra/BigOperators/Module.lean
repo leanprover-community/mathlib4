@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2022 Dylan MacKenzie. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Dylan MacKenzie
+Authors: Dylan MacKenzie, Dmitriy Shultsev
 -/
 module
 
@@ -82,5 +82,52 @@ theorem sum_range_by_parts' :
       rw [sum_range_succ (f := fun i ↦ f i • g i), ih]
       simp only [sum_range_succ, smul_sub, add_smul]
       abel
+
+/-- **Second-order summation by parts** (**Abel–Cesàro identity**) for `Finset.Ico`: iterating
+`Finset.sum_Ico_by_parts` expresses `∑ i ∈ Ico m n, f i • g i` in terms of the boundary partial
+sums, the boundary Cesàro sums, and the second forward differences
+`f (i + 2) - f (i + 1) - (f (i + 1) - f i)` paired against the Cesàro partial sums
+`∑ j ∈ range (i + 1), G (j + 1)`. -/
+theorem sum_Ico_by_parts₂ {m n : ℕ} (hmn : m + 1 < n) :
+    ∑ i ∈ Ico m n, f i • g i =
+      f (n - 1) • G n - f m • G m -
+        (f (n - 1) - f (n - 2)) • (∑ j ∈ range (n - 1), G (j + 1)) +
+        (f (m + 1) - f m) • (∑ j ∈ range m, G (j + 1)) +
+        ∑ i ∈ Ico m (n - 2),
+          (f (i + 2) - f (i + 1) - (f (i + 1) - f i)) • ∑ j ∈ range (i + 1), G (j + 1) := by
+  rw [sum_Ico_by_parts f g (by omega : m < n)]
+  have h₂ := sum_Ico_by_parts (fun i ↦ f (i + 1) - f i) (fun i ↦ G (i + 1)) (by omega : m < n - 1)
+  have hn1 : n - 1 - 1 + 1 = n - 1 := by omega
+  have hn2 : n - 1 - 1 = n - 2 := by omega
+  rw [hn1, hn2] at h₂
+  rw [h₂]
+  abel
+
+/-- **Second-order summation by parts** (**Abel–Cesàro identity**) for `Finset.range`: iterating
+`Finset.sum_range_by_parts` expresses `∑ i ∈ range n, f i • g i` in terms of the terminal partial
+sum, the boundary Cesàro sum, and the second forward differences
+`f (i + 2) - f (i + 1) - (f (i + 1) - f i)` paired against the Cesàro partial sums
+`∑ j ∈ range (i + 1), G (j + 1)`. -/
+theorem sum_range_by_parts₂ {n : ℕ} (hn : 1 < n) :
+    ∑ i ∈ range n, f i • g i =
+      f (n - 1) • G n -
+        (f (n - 1) - f (n - 2)) • (∑ j ∈ range (n - 1), G (j + 1)) +
+        ∑ i ∈ range (n - 2),
+          (f (i + 2) - f (i + 1) - (f (i + 1) - f i)) • ∑ j ∈ range (i + 1), G (j + 1) := by
+  simp only [range_eq_Ico]
+  rw [sum_Ico_by_parts₂ f g (by omega : 0 + 1 < n)]
+  simp only [← range_eq_Ico, sum_range_zero, smul_zero, sub_zero, add_zero]
+
+/-- Telescoping of second forward differences over `Finset.Ico`. -/
+theorem sum_Ico_second_diff {A : Type*} [AddCommGroup A] (f : ℕ → A) {m n : ℕ} (hmn : m ≤ n) :
+    ∑ i ∈ Ico m n, (f (i + 2) - f (i + 1) - (f (i + 1) - f i)) =
+      (f (n + 1) - f n) - (f (m + 1) - f m) :=
+  sum_Ico_sub (fun i ↦ f (i + 1) - f i) hmn
+
+/-- Telescoping of second forward differences over `Finset.range`. -/
+theorem sum_range_second_diff {A : Type*} [AddCommGroup A] (f : ℕ → A) (n : ℕ) :
+    ∑ i ∈ range n, (f (i + 2) - f (i + 1) - (f (i + 1) - f i)) =
+      (f (n + 1) - f n) - (f 1 - f 0) :=
+  sum_range_sub (fun i ↦ f (i + 1) - f i) n
 
 end Finset
