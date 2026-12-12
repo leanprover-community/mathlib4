@@ -1166,6 +1166,14 @@ monoid are equal. -/
 def submonoidCongr (h : S = T) : S ≃* T :=
   { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
+@[to_additive (attr := simp)]
+theorem submonoidCongr_apply (h : S = T) (x) :
+    (MulEquiv.submonoidCongr h x : M) = x := rfl
+
+@[to_additive (attr := simp)]
+theorem submonoidCongr_symm_apply (h : S = T) (x) :
+    ((MulEquiv.submonoidCongr h).symm x : M) = x := rfl
+
 -- this name is primed so that the version to `f.range` instead of `f.mrange` can be unprimed.
 /-- A monoid homomorphism `f : M →* N` with a left-inverse `g : N → M` defines a multiplicative
 equivalence between `M` and `f.mrange`.
