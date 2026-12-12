@@ -27,7 +27,7 @@ variable {α : Type u}
 
 namespace KuratowskiEmbedding
 
-/-! ### Any separable metric space can be embedded isometrically in ℓ^∞(ℕ, ℝ) -/
+/-! ## Any separable metric space can be embedded isometrically in ℓ^∞(ℕ, ℝ) -/
 
 variable {n : ℕ} [MetricSpace α] (x : ℕ → α) (a : α)
 

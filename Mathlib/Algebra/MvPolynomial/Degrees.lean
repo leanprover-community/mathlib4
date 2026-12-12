@@ -188,7 +188,7 @@ theorem degrees_rename (f : σ → τ) (φ : MvPolynomial σ R) :
   intro j hj
   simp only [mem_degrees] at hi
   specialize hi j ⟨x, hx, hj⟩
-  rw [Finsupp.single_apply, ite_eq_right hi]
+  rw [Finsupp.single_apply, ite_eq_right hi.symm]
 
 theorem degrees_map_of_injective [CommSemiring S] (p : MvPolynomial σ R) {f : R →+* S}
     (hf : Injective f) : (map f p).degrees = p.degrees := by
@@ -580,7 +580,7 @@ theorem totalDegree_eq_zero_iff_eq_C {p : MvPolynomial σ R} :
   · ext m; classical rw [coeff_C]; split_ifs with hm; · rw [← hm]
     apply coeff_eq_zero_of_totalDegree_lt; rw [h]
     exact Finset.sum_pos (fun i hi ↦ Nat.pos_of_ne_zero <| Finsupp.mem_support_iff.mp hi)
-      (Finsupp.support_nonempty_iff.mpr <| Ne.symm hm)
+      (Finsupp.support_nonempty_iff.mpr hm)
   · rw [h, totalDegree_C]
 
 theorem totalDegree_rename_le (f : σ → τ) (p : MvPolynomial σ R) :

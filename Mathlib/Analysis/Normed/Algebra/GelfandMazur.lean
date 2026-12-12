@@ -30,7 +30,7 @@ We provide a formalization of proofs of the following versions of the _Gelfand-M
   is isomorphic to either `ℝ` or `ℂ` as a field with absolute value. The additional input needed
   for this is to show that any such field is in fact a normed `ℝ`-algebra.
 
-### The complex case
+## The complex case
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
@@ -55,7 +55,7 @@ This implies that the set of `z` such that `‖x - z • 1‖ = M` is closed and
 (and nonempty), so it is all of `ℂ`, which contradicts `‖x - z • 1‖ ≥ |z| - M`
 when `|z|` is sufficiently large.
 
-### The real case
+## The real case
 
 The usual proof for the real case is "either `F` contains a square root of `-1`;
 then `F` is in fact a normed `ℂ`-algebra and we can use the result above, or else
@@ -114,7 +114,7 @@ which is bounded by `(M ^ n + c ^ n) / M ^ (n - 1) = M * (1 + (c / M) ^ n)`, whe
 @[expose] public section
 
 /-!
-### Auxiliary results used in both cases
+## Auxiliary results used in both cases
 -/
 
 open Polynomial
@@ -156,7 +156,7 @@ lemma exists_isMinOn_norm_sub_smul (𝕜 : Type*) {F : Type*} [NormedField 𝕜]
   simpa [isBounded_def, compl_ofPred, Ioi] using this (Ioi_mem_atTop ‖x - (0 : 𝕜) • 1‖)
 
 /-!
-### The complex case
+## The complex case
 -/
 
 namespace Complex
@@ -251,7 +251,7 @@ theorem nonempty_algEquiv : Nonempty (ℂ ≃ₐ[ℂ] F) := ⟨algEquivOfNormMul
 end Complex
 
 /-!
-### The real case
+## The real case
 -/
 
 namespace Real
