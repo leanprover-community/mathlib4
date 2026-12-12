@@ -32,7 +32,7 @@ For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file charac
 
 * Do we need versions stated using the doubling constant (`Finset.mulConst`)?
 * Add characterisation of sets with doubling ≤ 2 - ε. See
-  https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups.
+  {url}`https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups`.
 
 ## References
 

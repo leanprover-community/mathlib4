@@ -21,7 +21,7 @@ terms of pseudoelements.
 
 ## Implementation notes
 
-The construction, suggested in https://mathoverflow.net/a/419951/7845, is the following.
+The construction, suggested in {url}`https://mathoverflow.net/a/419951/7845`, is the following.
 We work in the category of `ModuleCat ℤ` and we consider the special case of `ℚ ⊞ ℚ` (that is the
 pullback over the terminal object). We consider the pseudoelements associated to `x : ℚ ⟶ ℚ ⊞ ℚ`
 given by `t ↦ (t, 2 * t)` and `y : ℚ ⟶ ℚ ⊞ ℚ` given by `t ↦ (t, t)`.

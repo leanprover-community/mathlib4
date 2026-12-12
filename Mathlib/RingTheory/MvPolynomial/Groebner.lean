@@ -220,7 +220,7 @@ decreasing_by
 Module doc as workaround for a parser error that prevents using `set_option`
 after a `decreasing_by` block with focus dots.
 
-See https://github.com/leanprover/lean4/issues/12573
+See {url}`https://github.com/leanprover/lean4/issues/12573`
 -/
 
 /-- Division by a _set_ of multivariate polynomials
