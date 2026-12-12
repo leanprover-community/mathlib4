@@ -6,7 +6,7 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.Order.ModularLattice
-public import Mathlib.Order.SuccPred.Basic
+public import Mathlib.Order.SuccPred.Limit
 public import Mathlib.Tactic.Nontriviality.Core
 
 import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
@@ -384,6 +384,18 @@ instance SuccOrder.toIsStronglyAtomic [SuccOrder α] : IsStronglyAtomic α where
     ⟨_, covBy_succ_of_not_isMax fun ha ↦ ha.not_lt hab, hab.succ_le⟩
 
 @[to_dual]
+theorem IsStronglyAtomic.not_isPredLimit [IsStronglyAtomic α] (a : α) : ¬IsPredLimit a := by
+  intro h
+  have ⟨b, hlt⟩ := not_isMax_iff.mp h.not_isMax
+  have ⟨c, hcov, _⟩ := exists_covBy_le_of_lt _ _ hlt
+  exact h.isPredPrelimit c hcov
+
+@[to_dual]
+theorem IsStronglyAtomic.not_isPredPrelimit [IsStronglyAtomic α] [NoMaxOrder α] (a : α) :
+    ¬IsPredPrelimit a :=
+  (IsStronglyAtomic.not_isPredLimit a ⟨not_isMax a, ·⟩)
+
+@[to_dual]
 instance WellFoundedLT.isStronglyAtomic [WellFoundedLT α] : IsStronglyAtomic α where
   exists_covBy_le_of_lt a b hab := by
     obtain ⟨m, hab, hm⟩ := wellFounded_lt.has_min (.Ioc a b) (Set.nonempty_Ioc.2 hab)
@@ -405,12 +417,12 @@ theorem IsStronglyCoatomic.of_wellFounded_gt (h : WellFounded ((· > ·) : α �
 @[deprecated IsStronglyAtomic.isAtomic +typeChanged (since := "2026-08-01")]
 theorem isAtomic_of_orderBot_wellFounded_lt [OrderBot α]
     (h : WellFounded ((· < ·) : α → α → Prop)) : IsAtomic α :=
-  (IsStronglyAtomic.of_wellFounded_lt h).isAtomic
+  inferInstance
 
 @[deprecated IsStronglyCoatomic.isCoatomic +typeChanged (since := "2026-08-01")]
 theorem isCoatomic_of_orderTop_gt_wellFounded [OrderTop α]
     (h : WellFounded ((· > ·) : α → α → Prop)) : IsCoatomic α :=
-  isAtomic_dual_iff_isCoatomic.1 (@isAtomic_of_orderBot_wellFounded_lt αᵒᵈ _ _ h)
+  inferInstance
 
 namespace BooleanAlgebra
 
