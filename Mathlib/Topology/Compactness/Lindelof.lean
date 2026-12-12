@@ -208,7 +208,7 @@ theorem IsLindelof.disjoint_nhdsSet_left {l : Filter X} [CountableInterFilter l]
   refine (hasBasis_nhdsSet _).disjoint_iff_left.2
     ⟨⋃ x ∈ t, U x, ⟨isOpen_biUnion fun x hx ↦ hUo x (hts x hx), hst⟩, ?_⟩
   rw [compl_iUnion₂]
-  exact (countable_bInter_mem htc).mpr (fun i hi ↦ hUl _ (hts _ hi))
+  exact (countable_biInter_mem htc).mpr (fun i hi ↦ hUl _ (hts _ hi))
 
 /-- A filter `l` with the countable intersection property is disjoint with the neighborhood
 filter of a Lindelöf set if and only if it is disjoint with the neighborhood filter of each point
@@ -267,7 +267,7 @@ theorem isLindelof_of_countable_subcover
   refine ⟨s, U, fun x ↦ (hU x).2, fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, (hU _).1 ⟩, ?_⟩
   intro t ht h
   have uinf := f.sets_of_superset (le_principal_iff.1 fsub) h
-  have uninf : ⋂ i ∈ t, (U i)ᶜ ∈ f := (countable_bInter_mem ht).mpr (fun _ _ ↦ hUf _)
+  have uninf : ⋂ i ∈ t, (U i)ᶜ ∈ f := (countable_biInter_mem ht).mpr (fun _ _ ↦ hUf _)
   rw [← compl_iUnion₂] at uninf
   have uninf := compl_notMem uninf
   simp only [compl_compl] at uninf

@@ -188,7 +188,7 @@ theorem disjiUnion_disjUnion {f g : α → Finset β} (hfg : ∀ a, Disjoint (f 
 
 end DisjiUnion
 
-section BUnion
+section BiUnion
 variable [DecidableEq β]
 
 /--
@@ -321,5 +321,5 @@ already defined on all of `α`. -/
 lemma attach_biUnion' [DecidableEq α] {f : s → Finset β} :
     s.attach.biUnion f = s.biUnion fun a ↦ if h : a ∈ s then f ⟨a, h⟩ else ∅ := by aesop
 
-end BUnion
+end BiUnion
 end Finset

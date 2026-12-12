@@ -45,9 +45,10 @@ theorem Adapted.isStoppingTime_hittingBtwn [ConditionallyCompleteLinearOrder ι]
   · have h_le : ∀ ω, hittingBtwn (u · ω) s n n' ≤ i :=
       fun x => (hittingBtwn_le (u · x) s n n').trans hi
     simp [h_le]
-  · have h_set_eq_Union : {ω | hittingBtwn (u · ω) s n n' ≤ i} = ⋃ j ∈ Set.Icc n i, u j ⁻¹' s := by
+  · have h_set_eq_biUnion :
+        {ω | hittingBtwn (u · ω) s n n' ≤ i} = ⋃ j ∈ Set.Icc n i, u j ⁻¹' s := by
       ext; simp [hittingBtwn_le_iff_of_lt hi]
-    simpa [h_set_eq_Union] using MeasurableSet.iUnion fun j =>
+    simpa [h_set_eq_biUnion] using MeasurableSet.iUnion fun j =>
       MeasurableSet.iUnion fun hj => f.mono hj.2 _ ((hu j) hs)
 
 theorem Adapted.isStoppingTime_hittingAfter [ConditionallyCompleteLinearOrder ι]
@@ -55,9 +56,9 @@ theorem Adapted.isStoppingTime_hittingAfter [ConditionallyCompleteLinearOrder ι
     {s : Set β} {n : ι} (hu : Adapted f u) (hs : MeasurableSet s) :
     IsStoppingTime f (fun ω ↦ hittingAfter (u · ω) s n) := by
   intro i
-  have h_set_eq_Union : {ω | hittingAfter (u · ω) s n ≤ i} = ⋃ j ∈ Set.Icc n i, u j ⁻¹' s := by
+  have h_set_eq_biUnion : {ω | hittingAfter (u · ω) s n ≤ i} = ⋃ j ∈ Set.Icc n i, u j ⁻¹' s := by
     ext; simp [hittingAfter_le_iff]
-  simpa [h_set_eq_Union] using MeasurableSet.iUnion fun j =>
+  simpa [h_set_eq_biUnion] using MeasurableSet.iUnion fun j =>
     MeasurableSet.iUnion fun hj => f.mono hj.2 _ ((hu j) hs)
 
 theorem stoppedValue_hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]

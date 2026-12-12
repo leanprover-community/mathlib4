@@ -150,7 +150,7 @@ lemma addContent_union' (hs : s ∈ C) (ht : t ∈ C) (hst : s ∪ t ∈ C) (h_d
 /-- An additive content with values in `ℝ≥0∞` is said to be sigma-sub-additive if for any sequence
 of sets `f` in `C` such that `⋃ i, f i ∈ C`, we have `m (⋃ i, f i) ≤ ∑' i, m (f i)`. -/
 def AddContent.IsSigmaSubadditive (m : AddContent ℝ≥0∞ C) : Prop :=
-  ∀ ⦃f : ℕ → Set α⦄ (_hf : ∀ i, f i ∈ C) (_hf_Union : (⋃ i, f i) ∈ C), m (⋃ i, f i) ≤ ∑' i, m (f i)
+  ∀ ⦃f : ℕ → Set α⦄ (_hf : ∀ i, f i ∈ C) (_hf_iUnion : (⋃ i, f i) ∈ C), m (⋃ i, f i) ≤ ∑' i, m (f i)
 
 section IsSetSemiring
 
@@ -330,13 +330,13 @@ theorem addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le {m : AddCo
     -- TODO: `m_subadd` is in fact equivalent to `m.IsSigmaSubadditive`.
     (m_subadd : ∀ (f : ℕ → Set α) (_ : ∀ i, f i ∈ C) (_ : ⋃ i, f i ∈ C)
       (_hf_disj : Pairwise (Disjoint on f)), m (⋃ i, f i) ≤ ∑' i, m (f i))
-    (f : ℕ → Set α) (hf : ∀ i, f i ∈ C) (hf_Union : (⋃ i, f i) ∈ C)
+    (f : ℕ → Set α) (hf : ∀ i, f i ∈ C) (hf_iUnion : (⋃ i, f i) ∈ C)
     (hf_disj : Pairwise (Disjoint on f)) :
     m (⋃ i, f i) = ∑' i, m (f i) := by
-  refine le_antisymm (m_subadd f hf hf_Union hf_disj) ?_
+  refine le_antisymm (m_subadd f hf hf_iUnion hf_disj) ?_
   refine CompleteLattice.summable.tsum_le_of_sum_le fun I ↦ ?_
   rw [← Finset.sum_image_of_disjoint addContent_empty (hf_disj.pairwiseDisjoint _)]
-  refine sum_addContent_le_of_subset hC (I := I.image f) ?_ ?_ hf_Union ?_
+  refine sum_addContent_le_of_subset hC (I := I.image f) ?_ ?_ hf_iUnion ?_
   · simp only [coe_image, Set.image_subset_iff]
     refine (subset_preimage_image f I).trans (preimage_mono ?_)
     rintro i ⟨j, _, rfl⟩
@@ -354,11 +354,11 @@ theorem addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le {m : AddCo
 /-- If an `AddContent` is σ-subadditive on a semi-ring of sets, then it is σ-additive. -/
 theorem addContent_iUnion_eq_tsum_of_disjoint_of_IsSigmaSubadditive {m : AddContent ℝ≥0∞ C}
     (hC : IsSetSemiring C) (m_subadd : m.IsSigmaSubadditive)
-    (f : ℕ → Set α) (hf : ∀ i, f i ∈ C) (hf_Union : (⋃ i, f i) ∈ C)
+    (f : ℕ → Set α) (hf : ∀ i, f i ∈ C) (hf_iUnion : (⋃ i, f i) ∈ C)
     (hf_disj : Pairwise (Disjoint on f)) :
     m (⋃ i, f i) = ∑' i, m (f i) :=
   addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le hC
-    (fun _ hf hf_Union _ ↦ m_subadd hf hf_Union) f hf hf_Union hf_disj
+    (fun _ hf hf_iUnion _ ↦ m_subadd hf hf_iUnion) f hf hf_iUnion hf_disj
 
 end IsSetSemiring
 
@@ -626,7 +626,7 @@ theorem tendsto_atTop_addContent_iUnion_of_addContent_iUnion_eq_tsum
     {m : AddContent ℝ≥0∞ C} (hC : IsSetRing C)
     (m_iUnion : ∀ (f : ℕ → Set α) (_ : ∀ i, f i ∈ C) (_ : (⋃ i, f i) ∈ C)
       (_hf_disj : Pairwise (Disjoint on f)), m (⋃ i, f i) = ∑' i, m (f i))
-    ⦃f : ℕ → Set α⦄ (hf_mono : Monotone f) (hf : ∀ i, f i ∈ C) (hf_Union : ⋃ i, f i ∈ C) :
+    ⦃f : ℕ → Set α⦄ (hf_mono : Monotone f) (hf : ∀ i, f i ∈ C) (hf_iUnion : ⋃ i, f i ∈ C) :
     Tendsto (fun n ↦ m (f n)) atTop (𝓝 (m (⋃ i, f i))) := by
   rw [← iUnion_disjointed, m_iUnion _ (hC.disjointed_mem hf) (by rwa [iUnion_disjointed])
       (disjoint_disjointed f)]
@@ -643,7 +643,7 @@ theorem isSigmaSubadditive_of_addContent_iUnion_eq_tsum {m : AddContent ℝ≥0�
     (m_iUnion : ∀ (f : ℕ → Set α) (_ : ∀ i, f i ∈ C) (_ : (⋃ i, f i) ∈ C)
       (_hf_disj : Pairwise (Disjoint on f)), m (⋃ i, f i) = ∑' i, m (f i)) :
     m.IsSigmaSubadditive := by
-  intro f hf hf_Union
+  intro f hf hf_iUnion
   have h_tendsto : Tendsto (fun n ↦ m (partialSups f n)) atTop (𝓝 (m (⋃ i, f i))) := by
     rw [← iSup_eq_iUnion, ← iSup_partialSups_eq]
     refine tendsto_atTop_addContent_iUnion_of_addContent_iUnion_eq_tsum hC m_iUnion
