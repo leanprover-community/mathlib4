@@ -5,9 +5,9 @@ Authors: Christopher Hoskin
 -/
 module
 
+public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
-public import Mathlib.Order.OmegaCompletePartialOrder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -84,6 +84,11 @@ protected lemma Directed.iSup_le (hf : Directed (· ≤ ·) f) (ha : ∀ i, f i 
 
 --TODO: We could mimic more `sSup`/`iSup` lemmas
 
+instance : ChainCompletePartialOrder α where
+  cSup c := sSup c
+  le_cSup c _ := c.isChain'.directedOn.le_sSup
+  cSup_le c _ := c.isChain'.directedOn.sSup_le
+
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
 lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
     UpperScottContinuous f ↔
@@ -96,13 +101,6 @@ lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
 alias CompletePartialOrder.scottContinuous := CompletePartialOrder.upperScottContinuous_iff
 
 open OmegaCompletePartialOrder
-
-/-- A complete partial order is an ω-complete partial order. -/
-instance (priority := 100) CompletePartialOrder.toOmegaCompletePartialOrder :
-    OmegaCompletePartialOrder α where
-  ωSup c := ⨆ n, c n
-  le_ωSup c := c.directed.le_iSup
-  ωSup_le c _ := c.directed.iSup_le
 
 /-- A complete partial order is an conditionally complete partial order. -/
 instance (priority := 100) : ConditionallyCompletePartialOrderSup α where
