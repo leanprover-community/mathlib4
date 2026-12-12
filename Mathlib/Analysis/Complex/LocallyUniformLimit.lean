@@ -6,8 +6,13 @@ Authors: Vincent Beffara
 module
 
 public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.LocallyConvex.Bounded
 
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.MetricSpace.UniformConvergence
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -24,6 +29,7 @@ subset of the complex plane.
   is holomorphic.
 * `TendstoLocallyUniformlyOn.deriv`: Locally uniform convergence implies locally uniform
   convergence of the derivatives to the derivative of the limit.
+* `Complex.isCompact_closure_iff_isVonNBounded`: Montel's theorem in the compact-open topology.
 -/
 
 @[expose] public section
@@ -109,9 +115,9 @@ theorem _root_.TendstoUniformlyOn.cderiv (hF : TendstoUniformlyOn F f φ (cthick
 
 end Cderiv
 
-variable [CompleteSpace E]
-
 section Weierstrass
+
+variable [CompleteSpace E]
 
 theorem tendstoUniformlyOn_deriv_of_cthickening_subset (hf : TendstoLocallyUniformlyOn F f φ U)
     (hF : ∀ᶠ n in φ, DifferentiableOn ℂ (F n) U) {δ : ℝ} (hδ : 0 < δ) (hK : IsCompact K)
@@ -165,6 +171,66 @@ theorem _root_.TendstoLocallyUniformlyOn.deriv (hf : TendstoLocallyUniformlyOn F
   exact (closedBall_subset_cthickening hz δ).trans hK4
 
 end Weierstrass
+
+section Montel
+
+/-- A locally bounded family of holomorphic functions is equicontinuous on its open domain. -/
+lemma equicontinuousOn_of_locally_bounded (hU : IsOpen U) (hF : ∀ i, DifferentiableOn ℂ (F i) U)
+    (hB : ∀ K ⊆ U, IsCompact K → ∃ M, ∀ i, ∀ z ∈ K, ‖F i z‖ ≤ M) : EquicontinuousOn F U := by
+  intro a ha
+  obtain ⟨R, hR, hRU⟩ := nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds ha)
+  obtain ⟨M, hM⟩ := hB _ hRU (isCompact_closedBall a R)
+  have hsmall : ball a (R / 2) ⊆ U :=
+    (ball_subset_ball (half_le_self hR.le)).trans (ball_subset_closedBall.trans hRU)
+  have hderiv i z (hz : z ∈ ball a (R / 2)) : ‖deriv (F i) z‖₊ ≤ (M / (R / 2)).toNNReal := by
+    have hsub : closedBall z (R / 2) ⊆ closedBall a R :=
+      closedBall_subset_closedBall' (by linarith [mem_ball.mp hz])
+    have hd : ‖deriv (F i) z‖ ≤ M / (R / 2) :=
+      norm_deriv_le_of_forall_mem_sphere_norm_le (half_pos hR)
+        ((hF i).diffContOnCl_ball (hsub.trans hRU))
+          fun w hw ↦ hM i w (hsub (sphere_subset_closedBall hw))
+    exact NNReal.coe_le_coe.mp (hd.trans (Real.le_coe_toNNReal _))
+  have hlip i : LipschitzOnWith (M / (R / 2)).toNNReal (F i) (ball a (R / 2)) :=
+    (convex_ball a (R / 2)).lipschitzOnWith_of_nnNorm_deriv_le
+      (fun z hz ↦ (hF i).differentiableAt (hU.mem_nhds (hsmall hz))) (hderiv i)
+  have hwithin : EquicontinuousWithinAt F (ball a (R / 2)) a :=
+    (LipschitzOnWith.uniformEquicontinuousOn F _ hlip).equicontinuousOn a
+      (mem_ball_self (half_pos hR))
+  have : EquicontinuousAt F a := by
+    rwa [EquicontinuousWithinAt, nhdsWithin_eq_nhds.mpr (ball_mem_nhds a (half_pos hR))] at hwithin
+  exact this.equicontinuousWithinAt U
+
+/-- **Montel's theorem**: a family of holomorphic functions on an open set has compact closure
+in the compact-open topology if and only if it is bounded in that topology. -/
+theorem isCompact_closure_iff_isVonNBounded [ProperSpace E] (hU : IsOpen U) {S : Set C(U, E)}
+    (hS : ∀ f ∈ S, ∃ g : ℂ → E, DifferentiableOn ℂ g U ∧ U.domRestrict g = f) :
+    IsCompact (closure S) ↔ Bornology.IsVonNBounded ℂ S := by
+  refine ⟨fun h ↦ (h.isVonNBounded ℂ).subset subset_closure, fun hB ↦ ?_⟩
+  let := hU.locallyCompactSpace
+  have h := ContinuousMap.isVonNBounded_iff_forall_isCompact.mp hB
+  choose G hG hGr using fun f : S ↦ hS f f.property
+  have heq : Equicontinuous (DFunLike.coe ∘ ((↑) : S → C(U, E))) := by
+    rw [show DFunLike.coe ∘ ((↑) : S → C(U, E)) = U.domRestrict ∘ G from (funext hGr).symm,
+      equicontinuous_restrict_iff]
+    refine equicontinuousOn_of_locally_bounded hU hG fun K hKU hK ↦ ?_
+    have hK' : IsCompact (Subtype.val ⁻¹' K : Set U) :=
+      Topology.IsInducing.subtypeVal.isCompact_preimage' hK (by simpa using hKU)
+    obtain ⟨M, hM⟩ := h _ hK'
+    exact ⟨M, fun f x hx ↦ by simpa [← hGr f] using hM f f.property ⟨x, hKU hx⟩ hx⟩
+  have hemb : Topology.IsClosedEmbedding
+      (ContinuousMap.toUniformOnFunIsCompact (α := U) (β := E)) := by
+    refine ⟨ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.isEmbedding, ?_⟩
+    rw [ContinuousMap.range_toUniformOnFunIsCompact]
+    exact UniformOnFun.isClosed_setOfPred_continuous CompactlyCoherentSpace.isCoherentWith
+  refine ArzelaAscoli.isCompact_closure_of_isClosedEmbedding (fun _ hK ↦ hK) hemb
+    (fun K _ ↦ heq.equicontinuousOn K) (fun _ _ z _ ↦ ?_)
+  obtain ⟨M, hM⟩ := h {z} isCompact_singleton
+  exact ⟨closedBall 0 M, isCompact_closedBall _ _, fun f hf ↦
+    mem_closedBall_zero_iff.mpr (hM f hf z rfl)⟩
+
+end Montel
+
+variable [CompleteSpace E]
 
 section Tsums
 
