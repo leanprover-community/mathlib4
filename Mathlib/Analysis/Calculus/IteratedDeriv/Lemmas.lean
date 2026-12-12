@@ -99,7 +99,7 @@ theorem iteratedDerivWithin_const_smul (c : R) (hf : ContDiffWithinAt 𝕜 n f s
 
 /-- A variant of `iteratedDerivWithin_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
-@[simp]
+@[to_fun (attr := simp) iteratedDerivWithin_fun_const_smul_field]
 theorem iteratedDerivWithin_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
     iteratedDerivWithin n (c • f) s x = c • iteratedDerivWithin n f s x := by
   induction n generalizing f x with
@@ -112,16 +112,6 @@ include h hx in
 theorem iteratedDerivWithin_const_mul (c : 𝔸) {f : 𝕜 → 𝔸} (hf : ContDiffWithinAt 𝕜 n f s x) :
     iteratedDerivWithin n (fun z => c * f z) s x = c * iteratedDerivWithin n f s x :=
   iteratedDerivWithin_fun_const_smul hx h c hf
-
--- TODO: use to_fun to generate this; current eta-expansion does nothing
-attribute [local push ←] Function.smul_def
-
-/-- A variant of `iteratedDerivWithin_fun_const_smul` without differentiability assumption when
-the scalar multiplication is by division ring elements. -/
-@[simp]
-theorem iteratedDerivWithin_fun_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    iteratedDerivWithin n (fun z => c • f z) s x = c • iteratedDerivWithin n f s x :=
-  iteratedDerivWithin_const_smul_field c f
 
 @[simp]
 theorem iteratedDerivWithin_const_mul_field (c : 𝕜') (f : 𝕜 → 𝕜') :
