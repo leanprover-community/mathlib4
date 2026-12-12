@@ -98,6 +98,16 @@ def run_command(cmd: List[str], capture_output: bool = True, check: bool = True)
         sys.exit(1)
 
 
+def run_command_or_raise(cmd: List[str]) -> subprocess.CompletedProcess:
+    """Run a command and raise RuntimeError on non-zero exit so callers can recover."""
+    result = run_command(cmd, check=False)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "").strip()
+        msg = detail if detail else f"Command exited with status {result.returncode}"
+        raise RuntimeError(msg)
+    return result
+
+
 def get_user_input(prompt: str, default: Optional[str] = None) -> str:
     """Get user input with optional default."""
     if default:
@@ -275,7 +285,7 @@ def check_and_create_fork(username: str, auto_accept: bool = False) -> str:
             # Synchronize master branch
             print("Synchronizing fork's master branch...")
             try:
-                run_command(['gh', 'repo', 'sync', repo_name, '--source', 'leanprover-community/mathlib4'], check=False)
+                run_command_or_raise(['gh', 'repo', 'sync', repo_name, '--source', 'leanprover-community/mathlib4'])
                 print_success("Fork synchronized with upstream")
             except Exception as e:
                 print_warning(f"Failed to sync fork automatically: {e}")
@@ -664,14 +674,20 @@ def create_new_pr_from_fork(branch: str, username: str, old_pr: Optional[Dict[st
             # Fetch full PR details including body and labels
             print("Fetching complete PR details...")
             try:
-                result = run_command(['gh', 'pr', 'view', str(old_pr['number']),
+                result = run_command_or_raise(['gh', 'pr', 'view', str(old_pr['number']),
                                     '--repo', 'leanprover-community/mathlib4',
                                     '--json', 'body,labels'])
                 pr_details = json.loads(result.stdout)
 
                 original_body = pr_details.get('body', '') or ''
-                labels = pr_details.get('labels', [])
-                labels.append('migrated-from-branch')  # Add label for new PR
+                raw_labels = pr_details.get('labels') or []
+                label_names: List[str] = []
+                for label in raw_labels:
+                    name = label['name'] if isinstance(label, dict) else label
+                    if name and name not in label_names:
+                        label_names.append(name)
+                if 'migrated-from-branch' not in label_names:
+                    label_names.append('migrated-from-branch')
 
                 # Prepare the new body with migration notice
                 body_suffix = f"---\n\n*This PR continues the work from #{old_pr['number']}.*\n\n*Original PR: {old_pr['url']}*"
@@ -680,17 +696,17 @@ def create_new_pr_from_fork(branch: str, username: str, old_pr: Optional[Dict[st
                 else:
                     body = body_suffix
 
-                print_success(f"Found {len(labels)} labels to copy: {', '.join([label['name'] for label in labels])}" if labels else "No labels found on original PR")
+                print_success(f"Found {len(label_names)} labels to copy: {', '.join(label_names)}" if label_names else "No labels found on original PR")
 
             except Exception as e:
                 print_warning(f"Could not fetch full PR details: {e}")
                 # Fallback to simple body
                 body = f"This PR continues the work from #{old_pr['number']}.\n\nOriginal PR: {old_pr['url']}"
-                labels = []
+                label_names = []
         else:
             title = get_user_input("Enter PR title")
             body = ''
-            labels = []
+            label_names = []
             is_draft = False
 
         # Create PR from fork
@@ -719,32 +735,34 @@ def create_new_pr_from_fork(branch: str, username: str, old_pr: Optional[Dict[st
         new_pr_number = pr_number_match.group(1)
 
         # Copy labels if we have any
-        if labels and old_pr:
+        if label_names and old_pr:
             print("Copying labels to new PR...")
-            label_names = [label['name'] for label in labels]
+            remaining_labels = list(label_names)
 
             try:
-                # Try to add all labels at once
-                for label_name in label_names:
-                    run_command(['gh', 'pr', 'edit', new_pr_number,
+                while remaining_labels:
+                    run_command_or_raise(['gh', 'pr', 'edit', new_pr_number,
                                '--repo', 'leanprover-community/mathlib4',
-                               '--add-label', label_name])
+                               '--add-label', remaining_labels[0]])
+                    remaining_labels.pop(0)
                 print_success(f"Successfully copied {len(label_names)} labels")
 
             except Exception as e:
                 print_warning(f"Failed to add labels directly: {e}")
                 print("Falling back to adding labels as comments...")
 
-                # Fallback: add each label as a comment
-                for label_name in label_names:
+                # Fallback: add each remaining label as a comment
+                added_comments = 0
+                for label_name in remaining_labels:
                     try:
-                        run_command(['gh', 'pr', 'comment', new_pr_number,
+                        run_command_or_raise(['gh', 'pr', 'comment', new_pr_number,
                                    '--repo', 'leanprover-community/mathlib4',
                                    '--body', label_name])
+                        added_comments += 1
                     except Exception as comment_error:
                         print_warning(f"Failed to add comment for label '{label_name}': {comment_error}")
 
-                print_success(f"Added {len(label_names)} label comments as fallback")
+                print_success(f"Added {added_comments} label comments as fallback")
 
         # Add comments summary from original PR if available
         if old_pr:
@@ -752,7 +770,7 @@ def create_new_pr_from_fork(branch: str, username: str, old_pr: Optional[Dict[st
             comments_summary = get_pr_comments_summary(old_pr['number'])
             if comments_summary:
                 try:
-                    run_command(['gh', 'pr', 'comment', new_pr_number,
+                    run_command_or_raise(['gh', 'pr', 'comment', new_pr_number,
                                '--repo', 'leanprover-community/mathlib4',
                                '--body', comments_summary])
                     print_success("Added comments summary from original PR")
@@ -775,19 +793,19 @@ def close_old_pr_and_comment(old_pr: Dict[str, Any], new_pr_url: str) -> None:
     try:
         # Add comment to old PR
         comment = f"This PR has been migrated to a fork-based workflow: {new_pr_url}"
-        run_command(['gh', 'pr', 'comment', str(old_pr['number']),
+        run_command_or_raise(['gh', 'pr', 'comment', str(old_pr['number']),
                     '--repo', 'leanprover-community/mathlib4',
                     '--body', comment])
         print_success("Added comment to old PR")
 
         # Add migrated-to-fork label to old PR
-        run_command(['gh', 'pr', 'edit', str(old_pr['number']),
+        run_command_or_raise(['gh', 'pr', 'edit', str(old_pr['number']),
                     '--repo', 'leanprover-community/mathlib4',
                     '--add-label', 'migrated-to-fork'])
         print_success("Added migrated-to-fork label to old PR")
 
         # Close old PR
-        run_command(['gh', 'pr', 'close', str(old_pr['number']),
+        run_command_or_raise(['gh', 'pr', 'close', str(old_pr['number']),
                     '--repo', 'leanprover-community/mathlib4'])
         print_success(f"Closed old PR #{old_pr['number']}")
 
