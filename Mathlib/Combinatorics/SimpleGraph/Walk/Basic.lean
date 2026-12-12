@@ -35,6 +35,10 @@ counterparts in {cite "Chou1994"}[Chou 1994].
 * `SimpleGraph.Walk.edges`: The list of edges a walk visits in order
 * `SimpleGraph.Walk.edgeSet`: The set of edges of a walk visits
 
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
+
 ## Tags
 
 walks

@@ -35,6 +35,10 @@ If `R` has `NoZeroDivisors`, then so does `MvPowerSeries σ R`.
 The analogue of `Polynomial.notMem_nonZeroDivisors_iff`
 (McCoy theorem) holds for power series over a Noetherian ring,
 but not in general. See {cite "Fields1971"}[Fields 1971]
+
+## References
+
+* {cite "Fields1971"}[D. E. Fields, _Zero divisors and nilpotent elements in power series rings_]
 -/
 
 public section

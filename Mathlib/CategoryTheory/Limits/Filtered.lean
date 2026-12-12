@@ -18,6 +18,10 @@ In this file, we show that `C` is filtered if and only if for every functor `F :
 finite category there is some `X : C` such that `lim Hom(F·, X)` is nonempty.
 
 Furthermore, we define the type classes `HasCofilteredLimitsOfSize` and `HasFilteredColimitsOfSize`.
+
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 public section

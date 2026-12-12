@@ -48,6 +48,10 @@ arbitrary commutative rings.
   showing that the original valuation is uniformly continuous.
 * Split this file into two parts: one about valuation extension in general, and another
   about the theory specific to valued fields (the `DivisionRing` and `Field` sections).
+
+## References
+
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative algebra, Chapters 1–7_]
 -/
 
 public section

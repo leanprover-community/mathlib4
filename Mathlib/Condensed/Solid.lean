@@ -24,6 +24,10 @@ groups were introduced in {cite "scholze2019condensed"}[Scholze 2019], Definitio
 
 TODO (hard): prove that `((profiniteSolid ℤ).obj S).IsSolid` for `S : Profinite`.
 TODO (slightly easier): prove that `((profiniteSolid 𝔽ₚ).obj S).IsSolid` for `S : Profinite`.
+
+## References
+
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_]
 -/
 
 @[expose] public section

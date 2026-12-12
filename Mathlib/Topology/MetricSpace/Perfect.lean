@@ -27,7 +27,7 @@ including a version of the Cantor-Bendixson Theorem.
 
 ## References
 
-* {cite "kechris1995"}[Kechris 1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 

@@ -46,6 +46,10 @@ generators, and it is used to prove that, for a domain `R`, we have
 ## TODO
 
 Prove noetherianity of `MvPowerSeries` in finitely many variables.
+
+## References
+
+* {cite "zbMATH05171613"}[J. J. Watkins, _Topics in commutative ring theory_]
 -/
 
 public section

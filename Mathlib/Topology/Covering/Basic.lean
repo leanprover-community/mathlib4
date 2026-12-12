@@ -25,6 +25,10 @@ This file defines covering maps.
   covered by `f` with fiber `f ⁻¹' {x}`. The fibers `f ⁻¹' {x}` must be discrete, but if `X` is
   not connected, then the fibers `f ⁻¹' {x}` are not necessarily isomorphic. Also, `f` is not
   assumed to be surjective, so the fibers are even allowed to be empty.
+
+## References
+
+* {cite "hatcher02"}[A. Hatcher, _Algebraic topology_]
 -/
 
 @[expose] public section

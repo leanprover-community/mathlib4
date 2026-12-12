@@ -27,7 +27,7 @@ This file proves Nöbeling's theorem. For the overall proof outline see
 
 ## References
 
-- {cite "scholze2019condensed"}[Scholze 2019], Theorem 5.4.
+- {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section

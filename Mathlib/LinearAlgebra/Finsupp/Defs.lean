@@ -27,6 +27,10 @@ In this file we define `LinearMap` versions of various maps:
 * `Finsupp.restrictDom`: `Finsupp.filter` as a linear map to `Finsupp.supported s`;
 * `Finsupp.lmapDomain`: a linear map version of `Finsupp.mapDomain`;
 
+## References
+
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
+
 ## Tags
 
 function with finite support, module, linear algebra

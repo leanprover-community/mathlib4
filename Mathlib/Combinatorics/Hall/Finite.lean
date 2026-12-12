@@ -33,6 +33,11 @@ A description of this formalization is in {cite "Gusakov2021"}[Gusakovâ€“Mehtaâ€
   a finite index set.  This is elsewhere generalized to
   `Finset.all_card_le_biUnion_card_iff_existsInjective`.
 
+## References
+
+* {cite "Gusakov2021"}[A. Gusakov, B. Mehta, K. A. Miller,
+  _Formalizing Hall's Marriage Theorem in Lean_]
+
 ## Tags
 
 Hall's Marriage Theorem, indexed families

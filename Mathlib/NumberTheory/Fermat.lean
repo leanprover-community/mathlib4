@@ -24,6 +24,11 @@ for all natural numbers `n`.
 * `Nat.pepin_primality`: For 0 < n, Fermat number Fₙ is prime if `3 ^ (2 ^ (2 ^ n - 1)) = -1 mod Fₙ`
 * `fermat_primeFactors_one_lt`: For 1 < n, Prime factors the Fermat number Fₙ are of
   form `k * 2 ^ (n + 2) + 1`.
+
+## References
+
+* {cite "juskevic2022"}[A. P. Juškevič, E. Winter,
+  _Leonhard Euler und Christian Goldbach: Briefwechsel 1729–1764_]
 -/
 
 @[expose] public section

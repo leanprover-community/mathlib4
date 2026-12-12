@@ -25,6 +25,10 @@ In this file we provide two instances:
 
 Generalize to `PseudoMetrizableSpace`s.
 
+## References
+
+* {cite "MR0236876"}[M. E. Rudin, _A new proof that metric spaces are paracompact_]
+
 ## Tags
 
 metric space, paracompact space, normal space

@@ -40,7 +40,7 @@ The proof is done by induction, using two standard constructions
 
 ## References
 
-{cite "Becker-Weispfenning1993"}[Becker–Weispfenning 1993]
+{cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section

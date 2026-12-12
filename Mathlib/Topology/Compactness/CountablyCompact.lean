@@ -47,6 +47,7 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 ## References
 
 * {cite "engelking1989"}[Engelking, _General Topology_]
+* {cite "kremsater1972sequential"}[T. P. Kremsater, _Sequential space methods_]
 -/
 
 @[expose] public section

@@ -18,6 +18,11 @@ set_option doc.verso.suggestions false
 We define the radical of a quadratic form. This is a standard construction if 2 is invertible
 in the coefficient ring, but is more fiddly otherwise. We follow the account in
 Chapter II, §7 of {cite "elman-karpenko-merkurjev-2008"}[Elman–Karpenko–Merkurjev 2008].
+
+## References
+
+* {cite "elman-karpenko-merkurjev-2008"}[R. Elman, N. Karpenko, A. Merkurjev,
+  _The algebraic and geometric theory of quadratic forms_]
 -/
 
 open Finset QuadraticMap
