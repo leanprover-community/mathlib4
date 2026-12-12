@@ -83,11 +83,60 @@ variable {ι j : Type*}
 variable {s : ι → (x : M) → V x} in
 #check T% s
 
--- Note: pre-existing bug in the delaborator, should be `T% (s i)`!
-/-- info: (T% s) i : TotalSpace (ι → (x : M) → V x) (Trivial ι (ι → (x : M) → V x)) -/
+section
+
+open Lean Bundle PrettyPrinter Delaborator SubExpr
+
+meta def _root_.Lean.Expr.getApp : Expr → Expr
+| .app f _ => f
+| e => e
+
+meta def _root_.Lean.PrettyPrinter.Delaborator.SubExpr.withFn
+    {α : Type} {m : Type → Type} [Monad m] [MonadReaderOf SubExpr m]
+    [MonadWithReaderOf SubExpr m](x : m α) : m α := do
+  let e ← getExpr
+  let newPos := (← getPos).pushAppFn
+  withTheReader SubExpr (fun cfg => { cfg with expr := e.getApp, pos := newPos }) x
+
+@[delab lam] public meta def delabLamTPercent : Delab := do
+  whenPPOption getPPNotation do
+  let .lam n _ b _ ← getExpr | failure
+  guard <| b.isAppOf ``Bundle.TotalSpace.mk'
+  let σe := b.getAppArgs[4]!.getAppFn
+  guard σe.isFVar
+  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
+  -- TODO: this always adds parentheses; find a more parsimonious way!
+  `((T% $σs)) >>= annotateGoToSyntaxDef
+
+variable {s : ι → (x : M) → V x} {i : ι} in
+/-- info: (T% (s i)) : M → TotalSpace F V -/
 #guard_msgs in
+#check T% (s i)
+
+-- The output of T% may be confusing, but the logic is correct.
+-- The real bug is the user writing this in the first place.
 variable {s : ι → ι → (x : M) → V x} {i : ι} in
-#check T% s i
+/-- info: (T% (s i)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
+#guard_msgs in
+#check T% (s i)
+
+variable {s : ι → ι → (x : M) → V x} {i j : ι} in
+/-- info: (T% (s i j)) : M → TotalSpace F V -/
+#guard_msgs in
+#check T% (s i j)
+
+-- TODO: the delaborated output shown here is bad; this is not what was entered!
+variable {s : ι → ι → (x : M) → V x} {i : ι} in
+--/-- info: (T% (s i)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
+--#guard_msgs in
+#check T% (fun i ↦ s i i)
+
+variable {s : ι → ι → (x : M) → V x}
+/-- info: fun i ↦ s i i : ι → (x : M) → V x -/
+#guard_msgs in
+#check (fun (i : ι) ↦ s i i)
+
+end
 
 variable {X : ι → Π x : M, TangentSpace I x} {i : ι}
 
