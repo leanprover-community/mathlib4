@@ -55,7 +55,7 @@ noncomputable def subBarycenter (S : Finset M) (hS : S.Nonempty) : StdSimplex K 
 
 lemma weights_subBarycenter_apply_eq (S : Finset M) (m : M) (hm : m ∈ S) :
     (subBarycenter (K := K) S (by grind)).weights m = (S.card⁻¹ : K) := by
-  rw [weights_subBarycenter, Finsupp.coe_finsetSum, Finset.sum_apply,
+  rw [weights_subBarycenter, FunLike.coe_sum, Finset.sum_apply,
     Finset.sum_eq_single m (fun a ha ha' ↦ Finsupp.single_eq_of_ne ha'.symm) (by tauto),
     Finsupp.single_eq_same]
 
