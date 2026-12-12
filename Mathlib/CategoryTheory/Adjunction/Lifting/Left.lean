@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Coequalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint lifting
 
@@ -52,10 +55,10 @@ Please try to keep them in sync.
 
 ## References
 
-* https://ncatlab.org/nlab/show/adjoint+triangle+theorem
-* https://ncatlab.org/nlab/show/adjoint+lifting+theorem
-* [P. T. Johnstone, *Adjoint lifting theorems for categories of algebras*][johnstone1975]
-* [A. J. Power, *A unified approach to the lifting of adjoints*][power1988]
+* {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
+* {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
+* {cite "johnstone1975"}[P. T. Johnstone, _Adjoint lifting theorems for categories of algebras_]
+* {cite "power1988"}[A. J. Power, _A unified approach to the lifting of adjoints_]
 -/
 
 @[expose] public section
@@ -190,7 +193,7 @@ The adjoint triangle theorem: Suppose `U : B ⥤ C` has a left adjoint `F` such 
 pairs, then a functor `R : A ⥤ B` has a left adjoint if the composite `R ⋙ U` does.
 
 Note the converse is true (with weaker assumptions), by `Adjunction.comp`.
-See https://ncatlab.org/nlab/show/adjoint+triangle+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
 -/
 lemma isRightAdjoint_triangle_lift {U : B ⥤ C} {F : C ⥤ B} (R : A ⥤ B) (adj₁ : F ⊣ U)
     (h : ∀ X : B, RegularEpi (adj₁.counit.app X)) [HasReflexiveCoequalizers A]
@@ -239,7 +242,7 @@ where `U` has a left adjoint, `A` has reflexive coequalizers and `V` has a left 
 each component of the counit is a regular epi.
 Then `Q` has a left adjoint if `R` has a left adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isRightAdjoint_square_lift (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (R : C ⥤ D)
     (comm : U ⋙ R ≅ Q ⋙ V) [U.IsRightAdjoint] [V.IsRightAdjoint] [R.IsRightAdjoint]
@@ -263,7 +266,7 @@ Suppose we have a commutative square of functors
 where `U` has a left adjoint, `A` has reflexive coequalizers and `V` is monadic.
 Then `Q` has a left adjoint if `R` has a left adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isRightAdjoint_square_lift_monadic (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (R : C ⥤ D)
     (comm : U ⋙ R ≅ Q ⋙ V) [U.IsRightAdjoint] [MonadicRightAdjoint V] [R.IsRightAdjoint]

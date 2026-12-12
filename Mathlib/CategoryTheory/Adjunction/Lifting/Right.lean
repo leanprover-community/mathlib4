@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Equalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint lifting
 
@@ -53,10 +56,10 @@ Please try to keep them in sync.
 
 ## References
 
-* https://ncatlab.org/nlab/show/adjoint+triangle+theorem
-* https://ncatlab.org/nlab/show/adjoint+lifting+theorem
-* [P. T. Johnstone, *Adjoint lifting theorems for categories of algebras*][johnstone1975]
-* [A. J. Power, *A unified approach to the lifting of adjoints*][power1988]
+* {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
+* {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
+* {cite "johnstone1975"}[P. T. Johnstone, _Adjoint lifting theorems for categories of algebras_]
+* {cite "power1988"}[A. J. Power, _A unified approach to the lifting of adjoints_]
 -/
 
 @[expose] public section
@@ -180,7 +183,7 @@ The adjoint triangle theorem: Suppose `U : A ⥤ B` has a left adjoint `F` such 
 pairs, then a functor `L : C ⥤ B` has a right adjoint if the composite `L ⋙ F` does.
 
 Note the converse is true (with weaker assumptions), by `Adjunction.comp`.
-See https://ncatlab.org/nlab/show/adjoint+triangle+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
 -/
 lemma isLeftAdjoint_triangle_lift {U : A ⥤ B} {F : B ⥤ A} (L : C ⥤ B) (adj₁ : F ⊣ U)
     (h : ∀ X, RegularMono (adj₁.unit.app X)) [HasCoreflexiveEqualizers C]
@@ -229,7 +232,7 @@ where `U` has a right adjoint, `A` has coreflexive equalizers and `V` has a righ
 each component of the counit is a regular mono.
 Then `Q` has a right adjoint if `L` has a right adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isLeftAdjoint_square_lift (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C ⥤ D)
     (comm : U ⋙ L ≅ Q ⋙ V) [U.IsLeftAdjoint] [V.IsLeftAdjoint] [L.IsLeftAdjoint]
@@ -252,7 +255,7 @@ Suppose we have a commutative square of functors
 where `U` has a right adjoint, `A` has reflexive equalizers and `V` is comonadic.
 Then `Q` has a right adjoint if `L` has a right adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isLeftAdjoint_square_lift_comonadic (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C ⥤ D)
     (comm : U ⋙ L ≅ Q ⋙ V) [U.IsLeftAdjoint] [ComonadicLeftAdjoint V] [L.IsLeftAdjoint]
