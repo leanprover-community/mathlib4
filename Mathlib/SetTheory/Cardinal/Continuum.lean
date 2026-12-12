@@ -7,6 +7,9 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of continuum
 
@@ -15,7 +18,7 @@ We also prove some `simp` lemmas about cardinal arithmetic involving `𝔠`.
 
 ## Notation
 
-- `𝔠` : notation for `Cardinal.continuum` in scope `Cardinal`.
+* `𝔠` : notation for `Cardinal.continuum` in scope `Cardinal`.
 -/
 
 @[expose] public section

@@ -647,11 +647,13 @@ def toMono : (α →𝒄 β) →o α →o β where
   toFun f := f.toOrderHom
   monotone' _ _ h := h
 
-/-- When proving that a chain of applications is below a bound `z`, it suffices to consider the
+/--
+When proving that a chain of applications is below a bound `z`, it suffices to consider the
 functions and values being selected from the same index in the chains.
 
 This lemma is more specific than necessary, i.e. `c₀` only needs to be a
-chain of monotone functions, but it is only used with continuous functions. -/
+chain of monotone functions, but it is only used with continuous functions.
+-/
 @[simp]
 theorem forall_forall_merge (c₀ : Chain (α →𝒄 β)) (c₁ : Chain α) (z : β) :
     (∀ i j : ℕ, (c₀ i) (c₁ j) ≤ z) ↔ ∀ i : ℕ, (c₀ i) (c₁ i) ≤ z := by
@@ -785,9 +787,11 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
       rw [this]
       apply le_ωSup
 
-/-- The supremum of iterating a function on x arbitrary often is smaller than any prefixed point.
+/--
+The supremum of iterating a function on x arbitrary often is smaller than any prefixed point.
 
-A prefixed point is a value `a` with `f a ≤ a`. -/
+A prefixed point is a value `a` with `f a ≤ a`.
+-/
 theorem ωSup_iterate_le_prefixedPoint (h : x ≤ f x) {a : α}
     (h_a : f a ≤ a) (h_x_le_a : x ≤ a) :
     ωSup (iterateChain f.toOrderHom x h) ≤ a := by

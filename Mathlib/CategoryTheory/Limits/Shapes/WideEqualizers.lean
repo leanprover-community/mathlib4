@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Wide equalizers and wide coequalizers
 
@@ -40,7 +43,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
 -/
 
 @[expose] public section

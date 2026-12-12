@@ -12,6 +12,9 @@ import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Order.Interval.Set.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Parallelepipeds
 
@@ -126,4 +129,4 @@ theorem parallelepiped_subset_hull (v : ι → E) :
     parallelepiped K v ⊆ (PointedCone.hull K (range v) : Set E) := by
   rintro _ ⟨t, ht, rfl⟩
   exact Submodule.sum_mem _ fun i _ ↦
-    Submodule.smul_mem _ (⟨t i, ht.1 i⟩ : {c : K // 0 ≤ c}) (PointedCone.subset_hull ⟨i, rfl⟩)
+    Submodule.smul_mem _ (⟨t i, ht.1 i⟩ : Nonneg K) (PointedCone.subset_hull ⟨i, rfl⟩)
