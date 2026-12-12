@@ -97,7 +97,7 @@ protected def jacobiSum [NeZero P] (a b : ℤ) : 𝓞 K :=
 
 local notation3 "𝓙" => Stickelberger.jacobiSum
 
-section
+section GaussSum
 
 variable [NeZero p] [NeZero P] [CharP (𝓞 K ⧸ P) p]
 
@@ -115,8 +115,6 @@ theorem gaussSum_add_of_dvd {k : ℤ} (hk : (n : ℤ) ∣ k) (a : ℤ) :
 
 theorem gaussSum_congr {a b : ℤ} (h : a ≡ b [ZMOD n]) : 𝓖 n P hζ a = 𝓖 n P hζ b := by
   rw [← gaussSum_add_of_dvd h.dvd a, add_sub_cancel]
-
-section
 
 variable [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
@@ -138,11 +136,9 @@ theorem gaussSum_mul_gaussSum [P.IsMaximal] {a b : ℤ} (h : ¬ (n : ℤ) ∣ a 
   rw [← MulChar.ringHomComp_mul, ← zpow_add, ← neg_add]
   exact ringHomComp_teichmuller_zpow_ne_one (by rwa [Int.dvd_neg])
 
-end
+end GaussSum
 
-end
-
-section
+section GaussSumPrime
 
 variable [hp : Fact p.Prime] [P.IsMaximal] [P.LiesOver 𝒑] [NeZero P]
   [CharP (𝓞 K ⧸ P) p]
@@ -171,8 +167,6 @@ theorem gaussSum_frob (a : ℤ) :
     MonoidHom.coe_compAddChar, Function.comp_apply, Function.comp_apply,
     AddChar.traceChar_apply_pow, map_pow, ← MulChar.pow_apply' _ hp.out.ne_zero,
     MulChar.ringHomComp_pow, ← zpow_natCast, ← zpow_mul, neg_mul, mul_comm a]
-
-section
 
 variable [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
@@ -235,9 +229,7 @@ theorem jacobiSum_ne_zero [HasEnoughRootsOfUnity (𝓞 F) p] (a b : ℤ) (ha : �
   have := gaussSum_mul_gaussSum n P hζ ha
   grind [mul_zero, mul_eq_zero, gaussSum_ne_zero]
 
-end
-
-end
+end GaussSumPrime
 
 section ZetaSubOne
 
@@ -308,7 +300,7 @@ theorem mk_gaussSum_one_eq_neg_zeta_sub_one [CharP (𝓞 K ⧸ P) p] [IsCyclotom
 
 end ZetaSubOne
 
-section
+section GaloisAction
 
 variable [NeZero p]
 
@@ -339,7 +331,7 @@ theorem smul_gaussSum_eq_mul_gaussSum [CharP (𝓞 K ⧸ P) p] [NeZero P] (τ : 
   rw [smul_mul', smul_teichmuller_zpow_apply_eq_self, smul_traceChar_apply_eq_mulShift P hζ _ hτ]
   simp
 
-end
+end GaloisAction
 
 section GaloisAction
 
@@ -482,8 +474,6 @@ theorem valGauss_zero :
     valGauss n P 𝓟 hζ 0 = 0 :=
   valGauss_eq_zero_of_dvd (Int.dvd_zero _)
 
-section
-
 variable [𝓟.IsMaximal] [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
 theorem valGauss_add_valGauss {a b : ℤ} (h : ¬ (n : ℤ) ∣ a + b) :
@@ -531,13 +521,7 @@ theorem valGauss_add_valGauss_sub [𝓟.LiesOver 𝒑] {k : ℤ} (hk : (n : ℤ)
   · rw [valGauss_congr (a := k - a) (b := -a), valGauss_add_valGauss_neg h]
     rwa [Int.modEq_iff_dvd, sub_sub_eq_add_sub, neg_add_cancel, zero_sub, Int.dvd_neg]
 
-end
-
-section
-
-variable [NeZero n] [IsCyclotomicExtension {n} ℚ K]
-
-theorem valGauss_eq_zero_of_not_liesOver [𝓟.IsMaximal] (h𝓟 : ¬ 𝓟.LiesOver 𝒑) (a : ℤ) :
+theorem valGauss_eq_zero_of_not_liesOver (h𝓟 : ¬ 𝓟.LiesOver 𝒑) (a : ℤ) :
     valGauss n P 𝓟 hζ a = 0 := by
   by_cases ha : (n : ℤ) ∣ a
   · rw [valGauss_eq_zero_of_dvd ha]
@@ -547,8 +531,6 @@ theorem valGauss_eq_zero_of_not_liesOver [𝓟.IsMaximal] (h𝓟 : ¬ 𝓟.LiesO
     rw [← hk₂, ← Int.natCast_dvd]
     refine Ideal.absNorm_dvd_norm_of_mem ?_
     rwa [valGauss, multiplicity_ne_zero finiteMultiplicity_gaussSum, dvd_span_singleton] at h𝓟
-
-end
 
 end ValGaussPrime
 
@@ -651,8 +633,6 @@ variable [hp : Fact p.Prime] (f : ℕ) [NeZero f] [IsCyclotomicExtension {p} ℚ
 
 variable {f P 𝓟 hζ}
 
-section
-
 variable [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L]
 
 variable [CharP (𝓞 K ⧸ P) p] [Fact (Odd p)] [IsCyclotomicExtension {p ^ f - 1} ℚ K] [P.IsMaximal]
@@ -696,8 +676,6 @@ theorem valGauss_eq_sum_digits (a : ℕ)
     _ = f * p ^ (f - 1) * (p * (p - 1)) := by rw [Nat.mul_div_eq_iff_dvd.mpr p.two_dvd_mul_sub_one]
     _ = p ^ (f - 1) * p * (f * (p - 1)) := by ring
     _ = p ^ f * (f * (p - 1)) := by rw [← pow_succ, Nat.sub_add_cancel (NeZero.pos f)]
-
-end
 
 end ValGaussDigitsPrimePow
 
@@ -1039,8 +1017,6 @@ theorem span_singleton_eq_prod_of_gaussSum_pow_eq [Fact (Odd p)] (hmf : orderOf 
 
 end PrimePow
 
-section
-
 open IsCyclotomicExtension Rat
 
 variable [hp : Fact (p.Prime)]
@@ -1165,7 +1141,5 @@ theorem _root_.stickelberger_theorem (k : Type*) [Field k] [NumberField k] (m : 
     mem_isPrincipalSubmonoid_iff]
   exact isPrincipal_prod_smul_pow_of_coprime p k m 𝔭 <|
     (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_left m 2)
-
-end
 
 end Stickelberger
