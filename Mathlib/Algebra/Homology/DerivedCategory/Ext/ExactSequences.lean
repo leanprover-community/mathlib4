@@ -33,7 +33,7 @@ also restated using `Ext.δ` instead of the pre-composition with the class in `E
 
 ## References
 
-* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section

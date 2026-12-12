@@ -56,8 +56,8 @@ change the induced topology.
 
 ## References
 
-* {cite "stenstrom1971"}[Bo Stenström, _Rings and Modules of Quotients_]
-* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
+* {cite "stenstrom1971"}[B. Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[B. Stenström, _Rings of Quotients_]
 * [nLab: Uniform filter](https://ncatlab.org/nlab/show/uniform+filter)
 * [nLab: Gabriel filter](https://ncatlab.org/nlab/show/Gabriel+filter)
 * [nLab: Gabriel composition](https://ncatlab.org/nlab/show/Gabriel+composition+of+filters)

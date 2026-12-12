@@ -22,7 +22,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_]
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
 -/
 
 noncomputable section

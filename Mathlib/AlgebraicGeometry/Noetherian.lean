@@ -38,7 +38,7 @@ giving definitions, equivalent conditions, and basic properties.
 ## References
 
 * [Stacks: Noetherian Schemes](https://stacks.math.columbia.edu/tag/01OU)
-* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 public section

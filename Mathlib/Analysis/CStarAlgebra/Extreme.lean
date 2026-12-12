@@ -40,7 +40,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## References
 
-{cite "sakai1971"}[S. Sakai, _C⋆-algebras and W⋆-algebras_] -/
+* {cite "sakai1971"}[S. Sakai, _C⋆-algebras and W⋆-algebras_]
+-/
 
 public section
 

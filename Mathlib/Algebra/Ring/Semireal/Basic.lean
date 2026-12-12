@@ -23,7 +23,7 @@ and to ring preorderings.
 
 ## References
 
-- {cite "lam_1984"}[_An introduction to real algebra_, by T.Y. Lam.]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 public section

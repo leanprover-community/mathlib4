@@ -35,7 +35,7 @@ The theorem as stated here implies that `C` is a Serre quotient of `ModuleCat (E
 
 ## References
 
-* {cite "mitchell1981"}[Barry Mitchell, _A quick proof of the Gabriel-Popesco theorem_]
+* {cite "mitchell1981"}[B. Mitchell, _A quick proof of the Gabriel-Popesco theorem_]
 -/
 
 @[expose] public section
