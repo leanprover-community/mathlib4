@@ -195,9 +195,9 @@ theorem decode₂_ne_none_iff [Encodable α] {n : ℕ} :
 theorem decode₂_isPartialInv [Encodable α] : IsPartialInv encode (decode₂ α) := fun _ _ =>
   mem_decode₂
 
-theorem decode₂_inj [Encodable α] {n : ℕ} {a₁ a₂ : α} (h₁ : a₁ ∈ decode₂ α n)
-    (h₂ : a₂ ∈ decode₂ α n) : a₁ = a₂ :=
-  encode_injective <| (mem_decode₂.1 h₁).trans (mem_decode₂.1 h₂).symm
+theorem decode₂_inj [Encodable α] {n₁ n₂ : ℕ} {a : α} (h₁ : a ∈ decode₂ α n₁)
+    (h₂ : a ∈ decode₂ α n₂) : n₁ = n₂ :=
+  (mem_decode₂.1 h₁).symm.trans (mem_decode₂.1 h₂)
 
 theorem encodek₂ [Encodable α] (a : α) : decode₂ α (encode a) = some a :=
   mem_decode₂.2 rfl
