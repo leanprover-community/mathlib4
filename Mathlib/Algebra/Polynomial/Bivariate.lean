@@ -6,8 +6,8 @@ Authors: Junyan Xu
 module
 
 public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Derivation.MapCoeffs
+public import Mathlib.RingTheory.IsAdjoinRoot
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -376,17 +376,63 @@ end Polynomial
 
 open Polynomial
 
-namespace AdjoinRoot
+variable {R A S : Type*} [CommRing R] [CommSemiring A] [Algebra R A] [Ring S] [Algebra R[X] S]
+  {x y : R} {p : R[X][Y]} (h : IsAdjoinRoot S p) (hxy : p.evalEval x y = 0)
 
-variable {R : Type*} [CommRing R] {x y : R} {p : R[X][Y]} (h : p.evalEval x y = 0)
+namespace IsAdjoinRoot
+
+/-- If the evaluation (`evalEval`) of a bivariate polynomial `p : R[X][Y]` at a point (x,y)
+is zero, then `Polynomial.evalEval x y` factors through `IsAdjoinRoot.evalEval`, a ring homomorphism
+from `R[X, Y]/p` to `R`. -/
+noncomputable def evalEval : S →+* R :=
+  h.lift (evalRingHom x) y <| eval₂_evalRingHom x ▸ hxy
+
+lemma evalEval_map (g : R[X][Y]) : h.evalEval hxy (h.map g) = g.evalEval x y := by
+  rw [evalEval, lift_map, eval₂_evalRingHom]
+
+variable [Algebra R S] [IsScalarTower R R[X] S]
+
+/-- The bijection between elements `(x, y) : A × A` with `p(x, y) = 0` for some polynomial
+`p : R[X, Y]` and algebra homomorphisms `R[X, Y]/p →ₐ[R] A`. -/
+noncomputable def equivAevalAeval :
+    {xy : A × A // p.aevalAeval xy.fst xy.snd = 0} ≃ (S →ₐ[R] A) :=
+  Equiv.subtypeEquiv (aevalAevalEquiv R A) (fun _ ↦ Iff.rfl) |>.trans h.equivAlgHom
+
+@[simp]
+lemma equivAevalAeval_apply_map (xy : {xy : A × A // p.aevalAeval xy.fst xy.snd = 0})
+    (f : R[X][Y]) : h.equivAevalAeval xy (h.map f) = f.aevalAeval xy.val.fst xy.val.snd :=
+  h.equivAlgHom_apply_map ..
+
+@[simp]
+lemma equivAevalAeval_apply_algebraMap (xy : {xy : A × A // p.aevalAeval xy.fst xy.snd = 0})
+    (f : R[X]) : h.equivAevalAeval xy (algebraMap R[X] S f) = f.aeval xy.val.fst := by
+  simp [h.algebraMap_apply]
+
+@[simp]
+lemma equivAevalAeval_apply_root (xy : {xy : A × A // p.aevalAeval xy.fst xy.snd = 0}) :
+    h.equivAevalAeval xy h.root = xy.val.snd := by
+  rw [← h.map_X, equivAevalAeval_apply_map, aevalAeval_Y]
+
+@[simp]
+lemma equivAevalAeval_symm_apply (f : S →ₐ[R] A) :
+    h.equivAevalAeval.symm f = (f <| algebraMap R[X] S X, f <| h.root) :=
+  h.algebraMap_apply X ▸ rfl
+
+end IsAdjoinRoot
+
+namespace AdjoinRoot
 
 /-- If the evaluation (`evalEval`) of a bivariate polynomial `p : R[X][Y]` at a point (x,y)
 is zero, then `Polynomial.evalEval x y` factors through `AdjoinRoot.evalEval`, a ring homomorphism
 from `AdjoinRoot p` to `R`. -/
-@[simps!] noncomputable def evalEval : AdjoinRoot p →+* R :=
-  lift (evalRingHom x) y <| eval₂_evalRingHom x ▸ h
+@[deprecated IsAdjoinRoot.evalEval +typeChanged (since := "2026-12-01"), simps!]
+noncomputable def evalEval : AdjoinRoot p →+* R :=
+  lift (evalRingHom x) y <| eval₂_evalRingHom x ▸ hxy
 
-lemma evalEval_mk (g : R[X][Y]) : evalEval h (mk p g) = g.evalEval x y := by
+attribute [deprecated IsAdjoinRoot.evalEval_map +typeChanged (since := "2026-12-01")] evalEval_apply
+
+@[deprecated IsAdjoinRoot.evalEval_map +typeChanged (since := "2026-12-01")]
+lemma evalEval_mk (g : R[X][Y]) : evalEval hxy (mk p g) = g.evalEval x y := by
   rw [evalEval, lift_mk, eval₂_evalRingHom]
 
 end AdjoinRoot
