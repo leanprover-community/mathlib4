@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bases
 
@@ -218,8 +221,8 @@ def Basis.equivFun [Finite ι] (b : Basis ι R M) : M ≃ₗ[R] ι → R :=
   LinearEquiv.trans b.repr
     ({ Finsupp.equivFunOnFinite with
         toFun := (↑)
-        map_add' := Finsupp.coe_add
-        map_smul' := Finsupp.coe_smul } :
+        map_add' := FunLike.coe_add
+        map_smul' := FunLike.coe_smul } :
       (ι →₀ R) ≃ₗ[R] ι → R)
 
 /-- A module over a finite ring that admits a finite basis is finite. -/
@@ -343,7 +346,7 @@ theorem repr_apply_eq (f : M → ι → R) (hadd : ∀ x y, f (x + y) = f x + f 
     { toFun x := f x i
       map_add' _ _ := by rw [hadd, Pi.add_apply]
       map_smul' _ _ := by simp [hsmul, Pi.smul_apply] }
-  have : Finsupp.lapply i ∘ₗ ↑b.repr = f_i := by
+  have : FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr = f_i := by
     refine b.ext fun j => ?_
     change b.repr (b j) i = f (b j) i
     rw [b.repr_self, f_eq]
@@ -433,7 +436,7 @@ theorem reindexRange_repr' (x : M) {bi : M} {i : ι} (h : b i = bi) :
   apply (b.repr_apply_eq (fun x i => b.reindexRange.repr x ⟨b i, _⟩) _ _ _ x i).symm
   · intro x y
     ext i
-    simp only [Pi.add_apply, map_add, Finsupp.coe_add]
+    simp
   · intro c x
     ext i
     simp
@@ -499,7 +502,7 @@ This definition is parameterized over an extra `Semiring S`,
 such that `SMulCommClass R S M'` holds.
 If `R` is commutative, you can set `S := R`; if `R` is not commutative,
 you can recover an `AddEquiv` by setting `S := ℕ`.
-See library note [bundled maps over different rings].
+See {library_note}`bundled maps over different rings`.
 -/
 def constr : (ι → M') ≃ₗ[S] M →ₗ[R] M' where
   toFun f := (Finsupp.linearCombination R id).comp <| Finsupp.lmapDomain R R f ∘ₗ ↑b.repr
@@ -637,9 +640,9 @@ theorem equiv'_symm_apply (f : M → M') (g : M' → M) (hf hg hgf hfg) (i : ι'
 theorem sum_repr_mul_repr {ι'} [Fintype ι'] (b' : Basis ι' R M) (x : M) (i : ι) :
     (∑ j : ι', b.repr (b' j) i * b'.repr x j) = b.repr x i := by
   conv_rhs => rw [← b'.sum_repr x]
-  simp_rw [map_sum, map_smul, Finset.sum_apply']
+  simp_rw [map_sum, map_smul, sum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [smul_apply, smul_eq_mul, mul_comm]
 
 end CommSemiring
 
@@ -658,10 +661,10 @@ finite-dimensional spaces it is the `ι`th basis vector of the dual space.
 -/
 @[simps!]
 def coord : M →ₗ[R] R :=
-  Finsupp.lapply i ∘ₗ ↑b.repr
+  FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr
 
 theorem forall_coord_eq_zero_iff {x : M} : (∀ i, b.coord i x = 0) ↔ x = 0 :=
-  Iff.trans (by simp only [b.coord_apply, DFunLike.ext_iff, Finsupp.zero_apply])
+  Iff.trans (by simp [b.coord_apply, DFunLike.ext_iff])
     b.repr.map_eq_zero_iff
 
 /-- The sum of the coordinates of an element `m : M` with respect to a basis. -/
@@ -691,10 +694,10 @@ theorem coord_repr_symm (b : Basis ι R M) (i : ι) (f : ι →₀ R) :
 
 theorem coe_sumCoords_eq_finsum : (b.sumCoords : M → R) = fun m => ∑ᶠ i, b.coord i m := by
   ext m
-  simp only [Basis.sumCoords, Basis.coord, Finsupp.lapply_apply, LinearMap.id_coe,
-    LinearEquiv.coe_toLinearMap, Function.comp_apply, Finsupp.coe_lsum, LinearMap.coe_comp,
-    finsum_eq_sum _ (b.repr m).hasFiniteSupport, Finsupp.sum, Finset.finite_toSet_toFinset, id,
-    Finsupp.fun_support_eq]
+  simp only [sumCoords, LinearMap.coe_comp, coe_lsum, sum, LinearMap.id_coe, id,
+    LinearEquiv.coe_toLinearMap, comp_apply, coord, FunLike.evalLinearMap_apply,
+    finsum_eq_sum _ (b.repr m).hasFiniteSupport, fun_support_eq, toFinite_toFinset,
+    Finset.toFinset_coe]
 
 variable (e : ι ≃ ι')
 

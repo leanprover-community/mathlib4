@@ -65,6 +65,11 @@ instance [Zero M] [MulZeroClass N] : Mul (ZeroHom M N) where
 
 instance [Zero M] [MulZeroClass N] : IsMulApply (ZeroHom M N) where
 
+@[simp]
+theorem ofFun_mul [Zero M] [MulZeroClass N] [DecidableEq M] (f g : M → N) :
+    ofFun (f * g) = ofFun f * ofFun g :=
+  ext fun x ↦ by by_cases hx : x = 0 <;> simp [hx]
+
 theorem mul_comp [Zero M] [Zero N] [MulZeroClass P] (g₁ g₂ : ZeroHom N P) (f : ZeroHom M N) :
     (g₁ * g₂).comp f = g₁.comp f * g₂.comp f := rfl
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid algebras
 
@@ -722,7 +725,7 @@ lemma ringHom_ext [Semiring S] {f g : R[M] →+* S}
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 1 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 lemma ringHom_ext' [Semiring S] {f g : R[M] →+* S}
     (h₁ : f.comp singleOneRingHom = g.comp singleOneRingHom)
@@ -1028,7 +1031,7 @@ theorem induction_on [AddMonoid M] {motive : R[M] → Prop} (x : R[M])
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 0 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ringHom_ext' [Semiring S] [AddMonoid M] {f g : R[M] →+* S}
     (h₁ : f.comp singleZeroRingHom = g.comp singleZeroRingHom)

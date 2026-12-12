@@ -5,9 +5,9 @@ Authors: Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.Algebra.HierarchyDesign
 public import Mathlib.Tactic.Push.Attr
 
-import Mathlib.Algebra.HierarchyDesign
 import Mathlib.Tactic.CrossRefAttribute
 
 set_option doc.verso true
