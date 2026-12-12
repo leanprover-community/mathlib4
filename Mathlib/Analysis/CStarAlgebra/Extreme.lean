@@ -28,16 +28,16 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 * `isStarPartialIsometry_of_mem_extremePoints_unitClosedBall`: In a C⋆-algebra, an extreme point of
   the closed unit ball is a star partial isometry.
-* `CStarAlgebra.isUnital_iff`: a C⋆-algebra is unital iff the extreme points of the closed unit ball
+* `CStarAlgebra.extremePoints_unitClosedBall_eq`,
+  `CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub`:
+  The set of extreme points of the closed unit ball in a (nonunital) C⋆-algebra is
+  `{ x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 }`.
+* `CStarAlgebra.isUnital_iff`: A C⋆-algebra is unital iff the extreme points of the closed unit ball
   is nonempty.
-* `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: the star
+* `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: The star
   projections in a C⋆-algebra are exactly the extreme points of the nonnegative closed unit ball.
-
-## TODO
-
-+ Prove that the conclusion of `eq_zero_of_mem_extremePoints_unitClosedBall` (private lemma) is
-  in fact also sufficient to conclude that `x` is an extreme point of the closed unit ball.
-  Consequently, this characterizes the extreme points of the closed unit ball in unital C⋆-algebra.
+* `mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary`: The
+  extreme points of the self-adjoint closed unit ball is exactly the set of self-adjoint unitaries.
 
 ## References
 
@@ -173,65 +173,69 @@ theorem CStarAlgebra.left_identity_of_mem_extremePoints {x : A}
   simpa [add_comm] using congr(star $(right_identity_of_mem_extremePoints (x := star x)
     (by simpa using star_mem_star.mpr hx) (star a)))
 
-open scoped ComplexStarModule in
-lemma CStarAlgebra.one_mem_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
-    1 ∈ extremePoints ℝ (closedBall (0 : A) 1) := by
-  nontriviality A
-  /- Suppose that `1` is a convex combination of `x` and `y`. Then, since `1` is self
-  adjoint, it is also a combination of their real and imaginary parts, which we
-  call `a` and `b`. Moreover, `b` is a linear polynomial in the variable `a`, so we
-  may write it as the continuous functional calculus applied to the appropriate
-  function of `a`. -/
-  refine ⟨by simp, fun x hx y hy hxy ↦ ?_⟩
-  let +nondep (eq := ha') a : A := ℜ x
-  let +nondep (eq := hb') b : A := ℜ y
-  simp only [mem_closedBall, dist_zero_right] at hx hy
-  have ha : ‖a‖ ≤ 1 := by simpa [ha'] using realPart.norm_le _ |>.trans hx
-  have hb : ‖b‖ ≤ 1 := by simpa [hb'] using realPart.norm_le _ |>.trans hy
-  obtain ⟨c₁, hc₁, c₂, hc₂, hc, hcab⟩ := by simpa [openSegment] using hxy
-  replace hcab : c₁ • a + c₂ • b = 1 := by simpa [ha', hb'] using congr((ℜ $hcab : A))
-  have : b = c₂⁻¹ • 1 - c₂⁻¹ • c₁ • a := by
-    simpa [inv_smul_smul₀ hc₂.ne', eq_sub_iff_add_eq'] using congr(c₂⁻¹ • $hcab)
-  /- By passing to functions, we will show that `a = 1`. We proceed by establishing the constant
-  function `1` on the `ℝ`-spectrum of `a` is a convex combination of functions (one of
-  which is the identity) which are bounded in absolute value by `1`. Since `1 : ℝ` is
-  extreme in `Icc (-1) 1`, we conclude that these functions must be `1` on the
-  spectrum of `a`. -/
-  obtain rfl : a = 1 := by
-    refine CFC.eq_one_of_spectrum_subset_one (R := ℝ) a fun r hr ↦ show r = 1 from ?_
-    have h1_mem : (1 : ℝ) ∈ openSegment ℝ r (c₂⁻¹ - c₂⁻¹ * c₁ * r) :=
-      ⟨c₁, c₂, hc₁, hc₂, hc, by simp [mul_assoc, mul_sub, hc₂.ne']⟩
-    have key : (1 : ℝ) ∈ extremePoints ℝ (Icc (-1) 1) := by simp
-    refine mem_extremePoints_iff_left.mp key |>.2 _ ?_ _ ?_ h1_mem
-    · simpa [abs_le] using (spectrum.norm_le_norm_of_mem hr).trans ha
-    · suffices c₂⁻¹ - c₂⁻¹ * c₁ * r ∈ spectrum ℝ b by
-        simpa [abs_le] using (spectrum.norm_le_norm_of_mem this).trans hb
-      rwa [this, ← Algebra.algebraMap_eq_smul_one, sub_eq_add_neg, sub_eq_add_neg,
-        add_comm c₂⁻¹, spectrum.add_mem_add_iff, ← spectrum.neg_eq, Set.neg_mem_neg, smul_smul,
-        spectrum.smul_eq_smul _ _ (nonempty_of_mem hr), ← smul_eq_mul _ r,
-        Set.smul_mem_smul_set_iff₀ (by positivity)]
-  clear this hb ha hcab hb' hc hc₂ hc₁ c₁ c₂ hy hxy y
-  /- Since `ℜ x = 1`, the real and imaginary parts of `x` commute, so `x` is normal. It
-  then suffices to show that `ℑ x = 0`. -/
-  have hx' : IsStarNormal x := by simp [isStarNormal_iff_commute_realPart_imaginaryPart, ← ha']
-  suffices (ℑ x : A) = 0 by rw [← realPart_add_I_smul_imaginaryPart x, ← ha', this]; simp
+/-- For the unital version see `extremePoints_unitClosedBall_eq_one_sub`. -/
+theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
+    extremePoints ℝ (closedBall (0 : A) 1) =
+    { x | ∀ b, b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) = 0 } := by
+  ext x
+  refine ⟨fun h ↦ eq_zero_of_mem_extremePoints_unitClosedBall h, fun h ↦ ?_⟩
+  have hx : IsStarPartialIsometry x := by
+    rw [isStarPartialIsometry_iff, eq_comm, ← sub_eq_zero, ← mul_star_self_eq_zero]
+    simp only [star_sub, star_mul, star_star, sub_mul, mul_sub, ← mul_assoc, sub_sub]
+    rw [← zero_mul (star x), ← h x]
+    noncomm_ring
+  /- Using `Convex.mem_extremePoints_iff_forall_add_sub` it suffices to show that for all `v, w`
+  such that `v` is a star partial isometry and `v ± w` are in the closed unit ball,
+  then `w * (star v * v) = 0`. -/
+  suffices H : ∀ {v w : A} (hv : IsStarPartialIsometry v) (h1 : ‖v + w‖ ≤ 1) (h2 : ‖v - w‖ ≤ 1),
+      w * (star v * v) = 0 by
+    simp only [(convex_closedBall ..).mem_extremePoints_iff_forall_add_sub, mem_closedBall_zero_iff]
+    refine ⟨hx.norm_le, fun w h₁ h₂ ↦ ?_⟩
+    have hq := by simpa
+      using congr(star $(H hx.star (w := star w) (by simpa [← star_add]) (by simpa [← star_sub])))
+    simpa [H hx h₁ h₂, hq] using h w
+  /- Let `v` be a star partial isometry, and let `v ± w` both be in the closed unit ball.
+  Let `p := star v * v`, then as `v` is a star partial isometry, we know `p` is a star projection.
+  -/
+  clear h hx x
+  intro v w hv h1 h2
   let := spectralOrder A
   have := spectralOrderedRing A
-  /- Note that `‖1 + (ℑ x) ^ 2‖ = ‖(ℜ x) ^ 2 + (ℑ x) ^ 2‖ = ‖star x * x‖ = ‖x‖ ^ 2 ≤ 1`.
-  Therefore, `1 + (ℑ x) ^ 2 ≤ 1`, so `(ℑ x) ^ 2 ≤ 0`. Since `(ℑ x) ^ 2` is clearly nonnegative,
-  we conclude that it is zero, and hence so also `ℑ x = 0`, as desired. -/
-  rw [← sq_le_one_iff₀ (by positivity), sq, ← CStarRing.norm_star_mul_self,
-    star_mul_self_eq_realPart_sq_add_imaginaryPart_sq, ← ha', mul_one, ← sq,
-    norm_le_one_iff_of_nonneg _ (add_nonneg zero_le_one (ℑ x).property.sq_nonneg)] at hx
-  rw [← norm_eq_zero, ← sq_eq_zero_iff, ← (ℑ x).property.norm_mul_self, ← sq, norm_eq_zero]
-  exact le_antisymm (by simpa using hx) (ℑ x).prop.sq_nonneg
+  generalize hp : star v * v = p
+  /- For any `c` such that it is in the closed unit ball, we have `star (c * p) * (c * p) ≤ p`.
+  This is clear using `CStarAlgebra.star_left_conjugate_le_norm_smul`:
+  `star (c * p) * (c * p) = star p * (star c * c) * p ≤ ‖star c * c‖ * star p * p = p`.  -/
+  have hc {c : A} (hc : ‖c‖ ≤ 1) : star (c * p) * (c * p) ≤ p := by
+    rw [show star (c * p) * (c * p) = star p * (star c * c) * p by simp [mul_assoc]]
+    grw [star_left_conjugate_le_norm_smul .., CStarRing.norm_star_mul_self, hc, hc]
+    · simp [← hp, ← mul_assoc, hv.star_mul_mul_star_self]
+    all_goals exact star_mul_self_nonneg _
+  /- And so using the fact that `‖v + w‖ ≤ 1` and `‖v - w‖ ≤ 1`, we get
+  `2 • (p + star (w * p) * (w * p)) ≤ 2 • p`. Thus `w * p = 0`. -/
+  have := calc
+    _ ≥ _ := add_le_add (hc h1) (hc h2)
+    _ = p + p + (star (w * p) * (w * p) + star (w * p) * (w * p)) := by
+      simp [add_mul, sub_mul, mul_add, ← hp, mul_sub, hv.star_mul_mul_star_self, ← mul_assoc]
+      grind
+  rw [ge_iff_le, add_le_iff_nonpos_right] at this
+  rw [← star_mul_self_eq_zero]
+  refine le_antisymm ?_ (star_mul_self_nonneg _)
+  grw [← this, le_add_iff_nonneg_right, star_mul_self_nonneg]
+
+/-- For the nonunital version see `extremePoints_unitClosedBall_eq`. -/
+theorem CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub {A : Type*} [CStarAlgebra A] :
+    extremePoints ℝ (closedBall 0 1) =
+      { x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 } := by
+  simp [extremePoints_unitClosedBall_eq, sub_mul, mul_sub]
+  grind
+
+lemma CStarAlgebra.one_mem_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
+    1 ∈ extremePoints ℝ (closedBall (0 : A) 1) := by
+  simp [extremePoints_unitClosedBall_eq]
 
 lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
     (unitary A : Set A) ⊆ extremePoints ℝ (closedBall 0 1) := by
-  intro u hu
-  rw [← map_zero (Unitary.mulLeft ℝ A ⟨u, hu⟩), ← LinearIsometryEquiv.image_closedBall,
-    ← image_extremePoints]
-  exact ⟨1 , ⟨one_mem_extremePoints_unitClosedBall A, by simp⟩⟩
+  simp +contextual [extremePoints_unitClosedBall_eq, subset_def]
 
 /-- A C⋆-algebra is unital iff there exists an extreme point of the closed unit ball.
 
@@ -314,7 +318,7 @@ alias isStarProjection_iff_mem_extremePoints_setOf_nonneg_inter_unitClosedBall :
   isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall
 
 private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
-    {e : A} (he : e ∈ extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+    {e : A} (he : e ∈ extremePoints ℝ (selfAdjoint A ∩ closedBall 0 1)) :
     IsStarProjection (e⁺ : A) ∧ IsStarProjection (e⁻ : A) := by
   let := spectralOrder A
   let := spectralOrderedRing A
@@ -327,8 +331,8 @@ private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
   on_goal 2 => grw [norm_negPart_le, he.1.2]
   all_goals have hpn := by simpa [sub_eq_iff_eq_add] using posPart_sub_negPart e he.1.1
   on_goal 1 =>
-    have (x) (hx : 0 ≤ x) (hx0 : ‖x‖ ≤ 1) : ‖x - e⁻‖ ≤ 1 := by
-      grw [norm_sub_le_max_of_nonneg hx (negPart_nonneg e), norm_negPart_le]; simp [hx0, he]
+    have (z) (hz : 0 ≤ z) (hz0 : ‖z‖ ≤ 1) : ‖z - e⁻‖ ≤ 1 := by
+      grw [norm_sub_le_max_of_nonneg hz (negPart_nonneg e), norm_negPart_le]; simp [hz0, he]
     have := he.2 _ ⟨hx.1.isSelfAdjoint.sub (negPart_nonneg e).isSelfAdjoint, this x hx.1 hx.2⟩ _
       ⟨hy.1.isSelfAdjoint.sub (negPart_nonneg e).isSelfAdjoint, this y hy.1 hy.2⟩
     refine hpn ▸ sub_eq_iff_eq_add.mp <| this ⟨α, β, hα, hβ, hαβ, ?_⟩
@@ -342,25 +346,23 @@ private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
     refine this ⟨α, β, hα, hβ, hαβ, ?_⟩
   all_goals simp [smul_sub, sub_add_sub_comm, ← add_smul, hαβ, sub_eq_iff_eq_add, ← hpn, h]
 
-theorem isStarProjection_posPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall
-    {e : A} (he : e ∈ Set.extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+theorem isStarProjection_posPart_of_mem_extremePoints_selfAdjoint_inter_unitClosedBall
+    {e : A} (he : e ∈ Set.extremePoints ℝ (selfAdjoint A ∩ closedBall 0 1)) :
     IsStarProjection (e⁺ : A) := isStarProjection_posPart_and_negPart_of_mem_extremePoints he |>.1
 
-theorem isStarProjection_negPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall
-    {e : A} (he : e ∈ Set.extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+theorem isStarProjection_negPart_of_mem_extremePoints_selfAdjoint_inter_unitClosedBall
+    {e : A} (he : e ∈ Set.extremePoints ℝ (selfAdjoint A ∩ closedBall 0 1)) :
     IsStarProjection (e⁻ : A) := isStarProjection_posPart_and_negPart_of_mem_extremePoints he |>.2
 
 /-- The extreme points of the self-adjoint closed unit ball is exactly the set of self-adjoint
 unitaries. -/
-theorem mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary
+theorem mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary
     {A : Type*} [CStarAlgebra A] {e : A} :
-    e ∈ extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1) ↔
-      IsSelfAdjoint e ∧ e ∈ unitary A := by
+    e ∈ extremePoints ℝ (selfAdjoint A ∩ closedBall 0 1) ↔ IsSelfAdjoint e ∧ e ∈ unitary A := by
   refine ⟨fun he ↦ ⟨he.1.1, ?_⟩, fun he ↦ ?_⟩
-  · have h1 := isStarProjection_negPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
-    have h2 := isStarProjection_posPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
-    simp only [mem_extremePoints_iff_left, mem_inter_iff, mem_ofPred_eq, mem_closedBall_zero_iff]
-      at he
+  · have h1 := isStarProjection_negPart_of_mem_extremePoints_selfAdjoint_inter_unitClosedBall he
+    have h2 := isStarProjection_posPart_of_mem_extremePoints_selfAdjoint_inter_unitClosedBall he
+    simp only [mem_extremePoints_iff_left, mem_inter_iff, mem_closedBall_zero_iff] at he
     rw [Unitary.mem_iff, he.1.1, and_self, ← posPart_sub_negPart e he.1.1]
     simp only [mul_sub, sub_mul, h2.isIdempotentElem.eq, negPart_mul_posPart, sub_zero,
       posPart_mul_negPart, h1.isIdempotentElem.eq, zero_sub, sub_neg_eq_add]
@@ -388,6 +390,6 @@ theorem selfAdjoint.mem_extremePoints_unitClosedBall_iff_coe_mem_unitary
     {A : Type*} [CStarAlgebra A] {e : selfAdjoint A} :
     e ∈ extremePoints ℝ (closedBall 0 1) ↔ (e : A) ∈ unitary A := by
   rw [show (e : A) ∈ unitary A ↔ (IsSelfAdjoint (e : A) ∧ (e : A) ∈ unitary A) by simp,
-    ← mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary]
+    ← mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary]
   simp [mem_extremePoints, selfAdjoint.mem_iff, ← isSelfAdjoint_iff]
   simp [Subtype.ext_iff, openSegment]
