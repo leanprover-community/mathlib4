@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Int
 public import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.Algebra.CharP.Invertible
@@ -32,7 +33,9 @@ zero which is a quadratic extension of `ℚ` in the sense of `Algebra.IsQuadrati
 * `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr`: every quadratic field
   is `ℚ(√(discr K))`;
 * `NumberField.QuadraticField.nonempty_algEquiv_iff_discr_eq`: the discriminant is a complete
-  invariant of quadratic fields.
+  invariant of quadratic fields;
+* `NumberField.QuadraticField.adjoin_integralGen_eq_top`: the ring of integers of a quadratic
+  field is generated over `ℤ` by the single element `integralGen K`.
 -/
 
 public section
@@ -102,5 +105,49 @@ theorem nonempty_algEquiv_iff_discr_eq :
   obtain ⟨e₂⟩ := nonempty_algEquiv_quadraticAlgebra_int F
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv (L := F)
     (e₁.trans e₂.symm).toRingEquiv).toRatAlgEquiv⟩
+
+section integralGen
+
+open Polynomial
+
+open scoped QuadraticAlgebra
+
+/-- An isomorphism between `𝓞 K` and `QuadraticAlgebra ℤ (discr K / 4) (discr K % 4)`. -/
+noncomputable def ringOfIntegersEquivQuadraticAlgebra :
+    𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ (discr K / 4) (discr K % 4) :=
+  (nonempty_algEquiv_quadraticAlgebra_int K).some
+
+/-- A generator of `𝓞 K` over `ℤ`, see `adjoin_integralGen_eq_top`. -/
+noncomputable def integralGen : 𝓞 K := (ringOfIntegersEquivQuadraticAlgebra K).symm ω
+
+/-- The minimal polynomial of `integralGen K` is `X ^ 2 - (discr K % 4) * X - (discr K / 4)`. -/
+theorem minpoly_integralGen :
+    minpoly ℤ (integralGen K) =
+      X ^ 2 - C (discr K % 4) * X - C (discr K / 4) := by
+  rw [integralGen, minpoly.algEquiv_eq, QuadraticAlgebra.minpoly_omega]
+
+/-- The minimal polynomial of `integralGen K` has degree `2`. -/
+@[simp]
+theorem natDegree_minpoly_integralGen : (minpoly ℤ (integralGen K)).natDegree = 2 := by
+  rw [minpoly_integralGen]
+  compute_degree!
+
+/-- The ring of integers of a quadratic field is monogenic. -/
+theorem adjoin_integralGen_eq_top : Algebra.adjoin ℤ {integralGen K} = ⊤ := by
+  rw [integralGen, ← AlgEquiv.coe_toAlgHom, ← AlgHom.map_adjoin_singleton,
+    QuadraticAlgebra.adjoin_omega_eq_top, Algebra.map_top,
+    (AlgHom.range_eq_top _).mpr (AlgEquiv.surjective _)]
+
+/-- The power basis of `𝓞 K` over `ℤ` given by `integralGen K`. -/
+@[expose, simps! gen dim]
+noncomputable def integralPowerBasis : PowerBasis ℤ (𝓞 K) :=
+  PowerBasis.ofAdjoinEqTop' (RingOfIntegers.isIntegral _) (adjoin_integralGen_eq_top K)
+
+/-- The discriminant of the minimal polynomial of `integralGen K` is the discriminant of `K`. -/
+theorem discr_minpoly_integralGen : (minpoly ℤ (integralGen K)).discr = discr K := by
+  rw [minpoly_integralGen, QuadraticAlgebra.polynomial_discr_eq_discr,
+    QuadraticAlgebra.discr_ediv_emod (isFundamentalDiscr_discr K).emod_four_eq_zero_or_one]
+
+end integralGen
 
 end NumberField.QuadraticField
