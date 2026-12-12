@@ -230,6 +230,11 @@ protected theorem normSMulClass [SeminormedRing R] [SeminormedAddCommGroup α] [
     [NormSMulClass R α] : NormSMulClass R (Matrix m n α) :=
   Pi.instNormSMulClass
 
+/-- This applies to the sup norm of sup norm. -/
+protected theorem properSpace [SeminormedAddCommGroup α] [ProperSpace α] :
+    ProperSpace (Matrix m n α) :=
+  inferInstanceAs <| ProperSpace (m → n → α)
+
 variable [NormedField R] [SeminormedAddCommGroup α] [NormedSpace R α]
 
 /-- Normed space instance (using sup norm of sup norm) for matrices over a normed space.  Not
@@ -247,6 +252,7 @@ attribute [scoped instance]
   Matrix.normedSpace
   Matrix.isBoundedSMul
   Matrix.normSMulClass
+  Matrix.properSpace
 
 end Norms.Elementwise
 
@@ -549,6 +555,26 @@ lemma norm_le_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.Operator in ‖A‖) :=
   nnNorm_le_linfty_opNNNorm _
 
+open scoped Norms.Operator in
+lemma lipschitzWith_of_symm_linftyOp [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.of.symm : Matrix m n R → m → n → R) :=
+  (lipschitzWith_iff_norm_sub_le (C := 1)).2 fun A B ↦ by
+    simp only [NNReal.coe_one, one_mul]
+    exact norm_le_linfty_opNorm (A - B)
+
+open scoped Norms.Operator in
+lemma antilipschitzWith_of_linftyOp [SeminormedAddCommGroup R] :
+    AntilipschitzWith 1 (Matrix.of : (m → n → R) → Matrix m n R) :=
+  fun A B ↦ lipschitzWith_of_symm_linftyOp (of A) (of B)
+
+open scoped Norms.Operator in
+/-- This applies to the $L_\infty$ operator norm. -/
+protected theorem linftyOpProperSpace [SeminormedAddCommGroup R] [ProperSpace R] :
+    ProperSpace (Matrix m n R) :=
+  lipschitzWith_of_symm_linftyOp.properSpace Matrix.ofHomeomorph.symm.isProperMap
+
+scoped[Matrix.Norms.Operator] attribute [instance] Matrix.linftyOpProperSpace
+
 /-- The $L_\infty$ operator norm is bounded by a multiple of the elementwise norm. -/
 lemma linfty_opNNNorm_le_card_nsmul_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Operator in ‖A‖₊) ≤
@@ -828,6 +854,26 @@ lemma nnNorm_le_frobenius_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
 lemma norm_le_frobenius_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.Frobenius in ‖A‖) :=
   nnNorm_le_frobenius_nnNorm _
+
+open scoped Norms.Frobenius in
+lemma lipschitzWith_of_symm_frobenius [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.of.symm : Matrix m n R → m → n → R) :=
+  (lipschitzWith_iff_norm_sub_le (C := 1)).2 fun A B ↦ by
+    simp only [NNReal.coe_one, one_mul]
+    exact norm_le_frobenius_norm (A - B)
+
+open scoped Norms.Frobenius in
+lemma antilipschitzWith_of_frobenius [SeminormedAddCommGroup R] :
+    AntilipschitzWith 1 (Matrix.of : (m → n → R) → Matrix m n R) :=
+  fun A B ↦ lipschitzWith_of_symm_frobenius (of A) (of B)
+
+open scoped Norms.Frobenius in
+/-- This applies to the Frobenius norm. -/
+protected theorem frobeniusProperSpace [SeminormedAddCommGroup R] [ProperSpace R] :
+    ProperSpace (Matrix m n R) :=
+  lipschitzWith_of_symm_frobenius.properSpace Matrix.ofHomeomorph.symm.isProperMap
+
+scoped[Matrix.Norms.Frobenius] attribute [instance] Matrix.frobeniusProperSpace
 
 /-- The Frobenius norm is bounded by a multiple of the elementwise norm. -/
 lemma frobenius_nnNorm_le_sqrt_card_mul_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :

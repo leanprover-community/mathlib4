@@ -36,3 +36,7 @@ lemma isClosed_unitary [T1Space R] [ContinuousStar R] [ContinuousMul R] :
   have hf : f ⁻¹' {(1, 1)} = unitary R := by ext u; simp [f, Unitary.mem_iff]
   rw [← hf]
   exact isClosed_singleton.preimage (by fun_prop)
+
+instance [T1Space R] [ContinuousStar R] [ContinuousMul R] [CompactSpace R] :
+    CompactSpace (unitary R) :=
+  isCompact_iff_compactSpace.mp isClosed_unitary.isCompact

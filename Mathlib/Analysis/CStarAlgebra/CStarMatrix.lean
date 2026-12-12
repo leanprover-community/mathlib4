@@ -846,6 +846,27 @@ lemma ofMatrix_eq_ofMatrixL :
     (ofMatrix : Matrix m n A → CStarMatrix m n A)
       = (ofMatrixL : Matrix m n A → CStarMatrix m n A) := rfl
 
+instance instProperSpace [Fintype m] [Fintype n] [PartialOrder A] [StarOrderedRing A]
+    [ProperSpace A] : ProperSpace (CStarMatrix m n A) :=
+  open scoped Matrix.Norms.Elementwise in
+  let e : CStarMatrix m n A ≃L[ℂ] Matrix m n A := ofMatrixL.symm
+  e.toContinuousLinearMap.lipschitzWith.properSpace e.toHomeomorph.isProperMap
+
 end
+
+section Unitary
+
+variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
+
+lemma isCompact_unitary_matrix :
+    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) := by
+  let := CStarAlgebra.spectralOrder A
+  let := CStarAlgebra.spectralOrderedRing A
+  exact isCompact_unitary (E := CStarMatrix n n A)
+
+instance instCompactSpaceUnitaryMatrix : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp isCompact_unitary_matrix
+
+end Unitary
 
 end CStarMatrix
