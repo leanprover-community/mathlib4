@@ -73,16 +73,6 @@ lemma predictablePart_add [CompleteSpace E] (hfint : ∀ n, Integrable (f n) μ)
   _ =ᵐ[μ] μ[(f (i + 1) - f i) + (g (i + 1) - g i) | ℱ i] := by simp; abel_nf; rfl
   _ =ᵐ[μ] _ := by apply condExp_add ((hfint (i + 1)).sub (hfint i)) ((hgint (i + 1)).sub (hgint i))
 
-lemma Martingale.predictablePart_eq_zero [CompleteSpace E] (hf : Martingale f ℱ μ) (n : ℕ) :
-    predictablePart f ℱ μ n =ᵐ[μ] 0 := by
-  rw [predictablePart, ← Finset.sum_const_zero (s := Finset.range n)]
-  refine eventuallyEq_sum fun i hi => ?_
-  calc
-  _ =ᵐ[μ] μ[f (i + 1) | ℱ i] - μ[f i | ℱ i] := by
-    simp [condExp_sub (hf.integrable (i + 1)) (hf.integrable i) (ℱ i)]
-  _ =ᵐ[μ] f i - f i := (hf.condExp_ae_eq (Nat.le_succ i)).sub (hf.condExp_ae_eq le_rfl)
-  _ =ᵐ[μ] 0 := by simp
-
 lemma Submartingale.monotone_predictablePart
     [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E]
     (hf : Submartingale f ℱ μ) :
@@ -99,6 +89,12 @@ lemma Submartingale.predictablePart_nonneg
     ∀ᵐ ω ∂μ, ∀ n, 0 ≤ predictablePart f ℱ μ n ω := by
   filter_upwards [hf.monotone_predictablePart] with ω hω n
   simpa [predictablePart_zero] using hω (Nat.zero_le n)
+
+lemma Martingale.predictablePart_eq_zero [CompleteSpace E] (hf : Martingale f ℱ μ) (n : ℕ) :
+    predictablePart f ℱ μ n =ᵐ[μ] 0 :=
+  letI : PartialOrder E := ⊥
+  Filter.EventuallyEq.symm <|
+    hf.toSubmartingale_discreteOrder.predictablePart_nonneg.mono fun _ h ↦ h n
 
 lemma IsStronglyPredictable.predictablePart_eq
     [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
