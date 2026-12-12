@@ -267,11 +267,34 @@ def ContMDiffRiemannianMetric.toRiemannianMetric
     (g : ContMDiffRiemannianMetric IB n F E) : RiemannianMetric E :=
   g.toContinuousRiemannianMetric.toRiemannianMetric
 
-instance (g : ContMDiffRiemannianMetric IB n F E) :
+/-- The Riemannian bundle structure defined by a `C^n` metric `g` is `C^n`. -/
+lemma ContMDiffRiemannianMetric.isContMDiffRiemannianBundle
+    (g : ContMDiffRiemannianMetric IB n F E) :
     letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
     IsContMDiffRiemannianBundle IB n F E :=
   letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
   ⟨g.inner, g.contMDiff, fun _ _ _ ↦ rfl⟩
+
+@[deprecated (since := "2026-12-10")]
+alias instIsContMDiffRiemannianBundle := ContMDiffRiemannianMetric.isContMDiffRiemannianBundle
+
+variable (IB n F) in
+/-- The Riemannian bundle structure `h` is the one defined by the `C^n` metric `g`. This class lets
+typeclass inference find `g` from `h`: see `isContMDiffRiemannianBundle_of_isContMDiffMetric`. -/
+class RiemannianBundle.IsContMDiffMetric (h : RiemannianBundle E)
+    (g : outParam (ContMDiffRiemannianMetric IB n F E)) : Prop where
+  g_eq : h.g = g.toRiemannianMetric
+
+instance (g : ContMDiffRiemannianMetric IB n F E) :
+    RiemannianBundle.IsContMDiffMetric IB n F (no_index ⟨g.toRiemannianMetric⟩) g := ⟨rfl⟩
+
+/-- A Riemannian bundle structure defined by a `C^n` metric is `C^n`. -/
+instance isContMDiffRiemannianBundle_of_isContMDiffMetric [h : RiemannianBundle E]
+    {g : ContMDiffRiemannianMetric IB n F E} [hg : RiemannianBundle.IsContMDiffMetric IB n F h g] :
+    IsContMDiffRiemannianBundle IB n F E := by
+  obtain ⟨g'⟩ := h
+  obtain rfl : g' = g.toRiemannianMetric := hg.g_eq
+  exact g.isContMDiffRiemannianBundle
 
 end Construction
 
