@@ -1002,7 +1002,7 @@ def powerlt (a b : Cardinal.{u}) : Cardinal.{u} :=
 @[inherit_doc]
 infixl:80 " ^< " => powerlt
 
-theorem le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : (a ^ c) ≤ a ^< b := by
+theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : a ^ c ≤ a ^< b := by
   refine le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) ?_ ⟨c, h⟩
   rw [← image_eq_range]
   exact bddAbove_image.{u, u} _ bddAbove_Iio
@@ -1014,13 +1014,22 @@ theorem powerlt_le {a b c : Cardinal.{u}} : a ^< b ≤ c ↔ ∀ x < b, a ^ x �
     exact bddAbove_image.{u, u} _ bddAbove_Iio
 
 theorem powerlt_le_powerlt_left {a b c : Cardinal} (h : b ≤ c) : a ^< b ≤ a ^< c :=
-  powerlt_le.2 fun _ hx => le_powerlt a <| hx.trans_le h
+  powerlt_le.2 fun _ hx => power_le_powerlt a <| hx.trans_le h
 
 theorem powerlt_mono_left (a) : Monotone fun c => a ^< c := fun _ _ => powerlt_le_powerlt_left
 
+theorem powerlt_le_powerlt_right {a b c : Cardinal} (h : a ≤ b) : a ^< c ≤ b ^< c :=
+  powerlt_le.2 fun _ hx => (power_le_power_right h).trans (power_le_powerlt _ hx)
+
+theorem powerlt_mono_right (a) : Monotone fun c => c ^< a := fun _ _ => powerlt_le_powerlt_right
+
+@[gcongr]
+theorem powerlt_le_powerlt {a b c d : Cardinal} (h₁ : a ≤ b) (h₂ : c ≤ d) : a ^< c ≤ b ^< d :=
+  (powerlt_le_powerlt_right h₁).trans (powerlt_le_powerlt_left h₂)
+
 theorem powerlt_succ {a b : Cardinal} (h : a ≠ 0) : a ^< succ b = a ^ b :=
   (powerlt_le.2 fun _ h' => power_le_power_left h <| le_of_lt_succ h').antisymm <|
-    le_powerlt a (lt_succ b)
+    power_le_powerlt a (lt_succ b)
 
 theorem powerlt_min {a b c : Cardinal} : a ^< min b c = min (a ^< b) (a ^< c) :=
   (powerlt_mono_left a).map_min
@@ -1031,12 +1040,48 @@ theorem powerlt_max {a b c : Cardinal} : a ^< max b c = max (a ^< b) (a ^< c) :=
 theorem zero_powerlt {a : Cardinal} (h : a ≠ 0) : 0 ^< a = 1 := by
   apply (powerlt_le.2 fun c _ => zero_power_le _).antisymm
   rw [← power_zero]
-  exact le_powerlt 0 (pos_iff_ne_zero.2 h)
+  exact power_le_powerlt 0 (pos_iff_ne_zero.2 h)
 
 @[simp]
 theorem powerlt_zero {a : Cardinal} : a ^< 0 = 0 := by
   convert! Cardinal.iSup_of_empty _
   exact Subtype.isEmpty_of_false fun x => mem_Iio.not.mpr not_lt_zero
+
+theorem powerlt_one {a : Cardinal} (h : a ≠ 0) : a ^< 1 = 1 := by
+  conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
+
+@[simp]
+theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
+  rcases eq_zero_or_pos b with rfl | hb
+  · simp
+  rcases eq_zero_or_pos a with rfl | ha
+  · simp [hb.ne', zero_powerlt hb.ne']
+  · simp only [hb.ne', iff_false, ← pos_iff_ne_zero]
+    rw [← Cardinal.one_le_iff_pos] at hb ⊢
+    rw [← powerlt_one ha.ne']
+    exact powerlt_le_powerlt_left hb
+
+@[simp]
+theorem lift_powerlt (a b : Cardinal.{u}) : lift.{v} (a ^< b) = lift.{v} a ^< lift.{v} b := by
+  conv_lhs => simp only [powerlt, lift_iSup, bddAbove_of_small]
+  apply le_antisymm
+  · refine ciSup_le' fun c => ?_
+    rw [lift_power]
+    exact power_le_powerlt _ (lift_lt.2 c.property)
+  · simp_rw [powerlt_le, lt_lift_iff]
+    rintro _ ⟨c, hc, rfl⟩
+    have := Small.trans_univLE.{u, max u v} (Iio b)
+    refine le_ciSup_of_le bddAbove_of_small ⟨c, hc⟩ ?_
+    simp
+
+theorem le_powerlt {a b : Cardinal.{u}} (ha : 1 < a) : b ≤ a ^< b := by
+  rcases Order.mem_range_succ_or_isSuccPrelimit b with hb | hb
+  · rcases mem_range.1 hb with ⟨b, rfl⟩
+    rw [Order.succ_le_iff, powerlt_succ ha.ne_bot]
+    exact cantor' _ ha
+  · rw [hb.le_iff_forall_le]
+    intro c hc
+    exact (cantor' _ ha).le.trans (power_le_powerlt _ hc)
 
 /-- The cardinality of a set is an upper-bound for the amount of elements before the set's mex
 (minimum excluded value) -/
