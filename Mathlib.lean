@@ -6740,6 +6740,7 @@ public import Mathlib.Probability.Moments.Tilted
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Probability.Notation
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Conditional
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
