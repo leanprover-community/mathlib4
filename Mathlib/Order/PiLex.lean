@@ -90,14 +90,19 @@ theorem trichotomous_lex [∀ i, Std.Trichotomous (α := β i) s] [wf : WellFoun
 
 /-
 These instances are leaky, because they define the relation on `∀ i, β i` instead of
-`Lex (∀ i, β i)`/`Colex (∀ i, β i)`. So, we would like to mark them `@[semireducible]`.
-But the linter doesn't allow this, so we wrap them in `id` instead.
+`Lex (∀ i, β i)`/`Colex (∀ i, β i)`. So, we mark them `@[semireducible]`.
 -/
+set_option allowUnsafeReducibility true in
+set_option warn.classDefReducibility false in
+@[semireducible]
 instance [LT ι] [∀ a, LT (β a)] : LT (Lex (∀ i, β i)) :=
-  id ⟨Pi.Lex (· < ·) (· < ·)⟩
+  ⟨Pi.Lex (· < ·) (· < ·)⟩
 
+set_option allowUnsafeReducibility true in
+set_option warn.classDefReducibility false in
+@[semireducible]
 instance [LT ι] [∀ a, LT (β a)] : LT (Colex (∀ i, β i)) :=
-  id ⟨Pi.Lex (· > ·) (· < ·)⟩
+  ⟨Pi.Lex (· > ·) (· < ·)⟩
 
 -- If `Lex` and `Colex` are ever made into one-field structures, we need a `CoeFun` instance.
 -- This will make `x i` syntactically equal to `ofLex x i` for `x : Πₗ i, α i`, thus making
