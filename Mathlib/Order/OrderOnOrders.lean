@@ -6,6 +6,7 @@ Authors: Pavel Zorin-Kranich
 module
 
 public import Mathlib.Order.Basic
+public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Order.GaloisConnection.Basic
 
@@ -167,5 +168,71 @@ theorem isLUB_csSup {s : Set (PartialOrder α)} (hs : BddAbove s) : IsLUB s (csS
     rw [Set.forall_mem_image]
     intro _p hp
     exact h hp
+
+theorem bddAbove_of_directed {d : Set (PartialOrder α)} (hd : DirectedOn (· ≤ ·) d) :
+    BddAbove d := by
+  let preorder := sSup <| (·.toPreorder) '' d
+  have h {a b} :
+      preorder.le a b ↔ Relation.ReflTransGen (fun x y ↦ ∃ p ∈ d, p.le x y) a b := by
+    simp
+  have eq_or_exists_le {a b} (hab : preorder.le a b) : a = b ∨ ∃ p ∈ d, p.le a b := by
+    rw [h] at hab
+    induction hab with
+    | refl => left; rfl
+    | tail _ hbc ih =>
+      right
+      obtain ⟨q, hq, hbc⟩ := hbc
+      rcases ih with rfl | ⟨p, hp, hab⟩
+      · exact ⟨q, hq, hbc⟩
+      · obtain ⟨r, hr, hpr, hqr⟩ := hd p hp q hq
+        exact ⟨r, hr, r.le_trans _ _ _ (hpr _ _ hab) (hqr _ _ hbc)⟩
+  use {
+    toPreorder := preorder
+    le_antisymm a b hab hba := by
+      rcases eq_or_exists_le hab with hEq | ⟨p, hp, hab⟩
+      · exact hEq
+      rcases eq_or_exists_le hba with hEq | ⟨q, hq, hba⟩
+      · exact hEq.symm
+      obtain ⟨r, _, hpr, hqr⟩ := hd p hp q hq
+      exact r.le_antisymm _ _ (hpr _ _ hab) (hqr _ _ hba)
+  }
+  intro p hp
+  exact le_sSup (Set.mem_image_of_mem (·.toPreorder) hp)
+
+noncomputable section CompletePartialOrder
+
+instance instSupSet : SupSet (PartialOrder α) where
+  sSup s :=
+    letI := Classical.propDecidable (BddAbove s)
+    if h : BddAbove s then csSup h else ⊥
+
+@[simp] theorem sSup_eq_csSup {s : Set (PartialOrder α)} (h : BddAbove s) : sSup s = csSup h :=
+  dite_eq_left h
+
+instance : CompletePartialOrder (PartialOrder α) where
+  toSupSet := instSupSet
+  lubOfDirected d hd := by
+    rw [sSup_eq_csSup (bddAbove_of_directed hd)]
+    exact isLUB_csSup _
+
+instance instInfSet : InfSet (PartialOrder α) where
+  sInf s :=
+    letI := Classical.propDecidable (s.Nonempty)
+    if h : s.Nonempty then csInf h else ⊥
+
+@[simp] theorem sInf_eq_csInf {s : Set (PartialOrder α)} (h : s.Nonempty) : sInf s = csInf h :=
+  dite_eq_left h
+
+instance : ConditionallyCompletePartialOrder (PartialOrder α) where
+  toSupSet := instSupSet
+  isLUB_csSup_of_directed _s _directed _nonempty bddAbove := by
+    rw [sSup_eq_csSup bddAbove]
+    exact isLUB_csSup bddAbove
+  toInfSet := instInfSet
+  isGLB_csInf_of_directed _s _directed nonempty _bddBelow := by
+    rw [sInf_eq_csInf nonempty]
+    exact isGLB_csInf nonempty
+
+end CompletePartialOrder
 
 end PartialOrders
