@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Order.IsBotOne
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
 public import Mathlib.Order.MinMax
-public import Mathlib.Tactic.ByContra
 public import Mathlib.Tactic.GRewrite
 
 set_option doc.verso true

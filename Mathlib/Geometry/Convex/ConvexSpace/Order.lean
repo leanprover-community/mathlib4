@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.Geometry.Convex.Set
 public import Mathlib.Order.UpperLower.CompleteLattice
 
+import Mathlib.Order.UpperLower.Closure
+import Mathlib.Tactic.Positivity.Basic
+
 /-!
 # Ordered convex spaces
 
@@ -114,6 +117,9 @@ lemma mass_union_of_disjoint (hst : Disjoint s t) (w : StdSimplex R X) :
 lemma mass_add_mass_compl (w : StdSimplex R X) (s : Set X) : w.mass s + w.mass sᶜ = 1 := by
   rw [← mass_union_of_disjoint disjoint_compl_right, union_compl_self, mass_univ]
 
+lemma mass_congr (h : ∀ ⦃y⦄, w.weights y ≠ 0 → (y ∈ s ↔ y ∈ t)) : w.mass s = w.mass t := by
+  classical rw [mass_eq_sum, mass_eq_sum]; congr! 2 with y hy; exact h (mem_support_iff.1 hy)
+
 variable [IsStrictOrderedRing R]
 
 @[simp] lemma mass_nonneg (w : StdSimplex R X) (s : Set X) : 0 ≤ w.mass s := by
@@ -161,21 +167,9 @@ lemma mass_Ici_eq_weights_add_mass_Ioi (w : StdSimplex R X) (x : X) :
     simp [le_iff_lt_or_eq, or_comm]
   · simp
 
-/-- If, on the support of `w`, lying in `s` is the same as lying above `x`, then the mass that `w`
-puts on `s` is the mass it puts above `x`. -/
-lemma mass_eq_mass_Ici (w : StdSimplex R X) (h : ∀ ⦃y⦄, w.weights y ≠ 0 → (y ∈ s ↔ x ≤ y)) :
-    w.mass s = w.mass (Ici x) := by
-  classical rw [mass_eq_sum, mass_eq_sum]; congr! 2 with y hy; exact h (mem_support_iff.1 hy)
-
 variable [IsStrictOrderedRing R]
 
-/-- `w` puts all of its mass above `x` exactly when its support lies above `x`. -/
-lemma mass_Ici_eq_one_iff : w.mass (Ici x) = 1 ↔ ∀ y, w.weights y ≠ 0 → x ≤ y := mass_eq_one_iff
-
-/-- `w` puts all of its mass below `x` exactly when its support lies below `x`. -/
-lemma mass_Iic_eq_one_iff : w.mass (Iic x) = 1 ↔ ∀ y, w.weights y ≠ 0 → y ≤ x := mass_eq_one_iff
-
-/-- The standard simplex indexed by a partial order is partially ordered by **stochastic
+/-- If `X` is a partial order, then distributions on `X` are partially ordered by **stochastic
 dominance**: `w₁ ≤ w₂` iff on each upper set the mass of `w₁` is at most that of `w₂`.
 
 Equivalently, `w₁ ≤ w₂` iff `w₂` puts at most as much mass as `w₁` on each lower set
@@ -223,14 +217,6 @@ lemma mass_eq_one_mono (hs : IsUpperSet s) (h : w₁ ≤ w₂) (h₁ : w₁.mass
 lemma mass_eq_one_anti (hs : IsLowerSet s) (h : w₁ ≤ w₂) (h₂ : w₂.mass s = 1) : w₁.mass s = 1 :=
   le_antisymm (mass_le_one ..) (h₂ ▸ le_iff_forall_isLowerSet.1 h hs)
 
-lemma forall_le_of_le (h : w₁ ≤ w₂) (h₁ : ∀ ⦃y⦄, w₁.weights y ≠ 0 → x ≤ y) :
-    ∀ ⦃y⦄, w₂.weights y ≠ 0 → x ≤ y := by
-  rw [← mass_Ici_eq_one_iff] at h₁ ⊢; exact mass_eq_one_mono (.Ici x) h h₁
-
-lemma forall_ge_of_le (h : w₁ ≤ w₂) (h₂ : ∀ ⦃y⦄, w₂.weights y ≠ 0 → y ≤ x) :
-    ∀ ⦃y⦄, w₁.weights y ≠ 0 → y ≤ x := by
-  rw [← mass_Iic_eq_one_iff] at h₂ ⊢; exact mass_eq_one_anti (.Iic x) h h₂
-
 lemma monotone_map {w : StdSimplex R I} : Monotone (w.map : (I → X) → StdSimplex R X) := by
   intro f g hfg s hs; rw [mass_map, mass_map]; gcongr; exact fun i hi ↦ hs (hfg i) hi
 
@@ -252,27 +238,20 @@ section LinearOrder
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [LinearOrder X]
   {w₁ w₂ : StdSimplex R X}
 
-/-- Over a linear order, stochastic dominance can be tested on the principal upper sets alone, ie by
-comparing the (complementary) cumulative distribution functions. This is the usual definition of
+/-- Over a linear order, stochastic dominance can be tested on the principal upper sets alone, i.e.
+by comparing the (complementary) cumulative distribution functions. This is the usual definition of
 stochastic dominance.
 
-This fails over a general partial order: see the module docstring. -/
+This fails over a general partial order. -/
 lemma le_iff_forall_Ici : w₁ ≤ w₂ ↔ ∀ x, w₁.mass (Ici x) ≤ w₂.mass (Ici x) := by
-  classical
-  refine ⟨fun h _ ↦ mass_Ici_mono h, fun h ↦ le_iff_forall_isUpperSet.2 fun s hs ↦ ?_⟩
+  refine ⟨fun h _ ↦ mass_Ici_mono h, fun h s hs ↦ ?_⟩
   set F : Finset X := w₁.weights.support ∪ w₂.weights.support
-  -- As an upper set of the finite linear order `F`, `s` is either empty or of the form `Ici x`.
-  obtain hse | ⟨x, hsx⟩ := (hs.preimage (f := ((↑) : F → X)) fun _ _ h ↦ h).eq_empty_or_Ici
-  -- If `s` misses `F`, then neither distribution charges `s`.
-  · have key (w : StdSimplex R X) (hw : w.weights.support ⊆ F) : w.mass s = 0 :=
-      mass_eq_zero_iff.2 fun y hy hys ↦
-        Set.eq_empty_iff_forall_notMem.1 hse ⟨y, hw (mem_support_iff.2 hy)⟩ hys
-    rw [key w₁ Finset.subset_union_left, key w₂ Finset.subset_union_right]
-  -- Otherwise, on `F` the set `s` coincides with `Ici x`, so both masses are masses above `x`.
-  · have key (w : StdSimplex R X) (hw : w.weights.support ⊆ F) : w.mass s = w.mass (Ici ↑x) :=
-      mass_eq_mass_Ici _ fun y hy ↦ by
-        simpa [← Subtype.coe_le_coe] using Set.ext_iff.1 hsx ⟨y, hw (mem_support_iff.2 hy)⟩
-    rw [key w₁ Finset.subset_union_left, key w₂ Finset.subset_union_right]
+  have key {t : Set X} (hst : s ∩ F = t ∩ F) {w : StdSimplex R X}
+      (hw : w.weights.support ⊆ F) : w.mass s = w.mass t :=
+    mass_congr fun y hy ↦ by simpa [hw (mem_support_iff.2 hy)] using Set.ext_iff.1 hst y
+  obtain hsF | ⟨x, hsF⟩ := hs.inter_eq_empty_or_Ici_inter F.finite_toSet
+  · simp [key (t := ∅) (by simpa) Finset.subset_union_left]
+  · rw [key hsF Finset.subset_union_left, key hsF Finset.subset_union_right]
     exact h _
 
 end LinearOrder
@@ -356,8 +335,8 @@ instance isOrderedConvexSpace_orderDual : IsOrderedConvexSpace R Xᵒᵈ where
 protected lemma IsConvexSet.Iic : IsConvexSet R (.Iic x) := by
   refine .of_sConvexComb_mem fun w hw ↦ ?_
   rw [Set.mem_Iic, ← iConvexComb_id' w, ← iConvexComb_const w x]
-  gcongr with x hx
-  exact hw (by simpa using hx)
+  gcongr with y hy
+  exact hw (by simpa using hy)
 
 @[to_dual self, simp]
 protected lemma IsConvexSet.Icc (a b : X) : IsConvexSet R (Set.Icc a b) := by
