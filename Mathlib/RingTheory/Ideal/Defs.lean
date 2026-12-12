@@ -167,6 +167,9 @@ variable {I G} in
 theorem inertia_eq_top_iff {H : Subgroup G} : I.inertia H = ⊤ ↔ H ≤ I.inertia G := by
   simp [← Subgroup.map_subtype_inj, ← MonoidHom.range_eq_map]
 
+theorem inertia_inertia_eq_top : I.inertia (I.inertia G) = ⊤ :=
+  inertia_eq_top_iff.mpr le_rfl
+
 end inertia
 
 end Ideal
