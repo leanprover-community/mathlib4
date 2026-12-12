@@ -16,6 +16,16 @@ set_option doc.verso.suggestions false
 
 /-!
 # Injective objects in the category of $R$-modules
+
+In this file, we prove that the injective modules are the injective objects in the category of
+modules.  Additionally, we show that a divisible module over a `IsPrincipalIdealRing` satisfies
+Baer's criterion and thus is injective.
+
+## Main results
+
+* `Module.injective_iff_injective_object` : a module is an injective module if and only if it is an
+  injective object.
+* `ModuleCat.injective_of_isDivisibleBy` : a divisible module is also an injective object.
 -/
 
 public section
@@ -47,6 +57,7 @@ theorem injective_iff_injective_object :
   ⟨fun _ => injective_object_of_injective_module R M,
    fun _ => injective_module_of_injective_object R M⟩
 
+-- TODO: This is true even when R is a `IsDedekindDomain`.
 theorem Baer.of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
     Module.Baer R M := fun I g ↦ by
   rcases IsPrincipalIdealRing.principal I with ⟨m, rfl⟩
