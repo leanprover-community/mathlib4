@@ -5,7 +5,7 @@ Authors: Finn Mortimore
 -/
 module
 
-public import Mathlib.Order.Preorder.Chain
+public import Mathlib.Order.OmegaCompletePartialOrder
 
 /-!
 # Chain complete partial orders
@@ -23,26 +23,37 @@ supremum.
 
 public section
 
+variable {α : Type*}
+
+variable (α) in
 /-- The type of nonempty chains of an order -/
 @[ext]
-structure NonemptyChain (α : Type*) [LE α] where
+structure NonemptyChain [LE α] where
   /-- The underlying set of a nonempty chain -/
   carrier : Set α
   Nonempty' : carrier.Nonempty
   isChain' : IsChain (· ≤ ·) carrier
 
-instance {α : Type*} [LE α] : SetLike (NonemptyChain α) α where
+instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier
   coe_injective _ _ := NonemptyChain.ext
 
-instance {α : Type*} [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
+instance [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
 
+variable (α) in
 /-- A chain complete partial order (CCPO) is a partial order such that every
 nonempty chain has a supremum (which we call `cSup`) -/
-class ChainCompletePartialOrder (α : Type*) extends PartialOrder α where
+class ChainCompletePartialOrder extends PartialOrder α where
   /-- The supremum of a nonempty chain -/
   cSup : NonemptyChain α → α
   /-- `cSup` is an upper bound of the nonempty chain -/
   le_cSup (c : NonemptyChain α) (x : α) : x ∈ c.carrier → x ≤ cSup c
   /-- `cSup` is a lower bound of the set of upper bounds of the nonempty chain -/
   cSup_le (c : NonemptyChain α) (x : α) : (∀ y ∈ c.carrier, y ≤ x) → cSup c ≤ x
+
+open ChainCompletePartialOrder
+
+instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
+  ωSup c := cSup (.mk (Set.range c) (Set.range_nonempty c) c.isChain_range)
+  le_ωSup _ i := le_cSup _ _ (Set.mem_range_self i)
+  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
