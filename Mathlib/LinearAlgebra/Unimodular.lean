@@ -61,8 +61,8 @@ theorem IsUnimodular.ne_zero [Nontrivial R] (h : IsUnimodular R v) : v ≠ 0 := 
   simp [isUnimodular_iff] at h
 
 theorem IsUnimodular.of_map [FunLike F M N] [LinearMapClass F R M N] {f : F}
-    (hv : IsUnimodular R <| f v) : IsUnimodular R v :=
-  hv.imp' (.comp · <| .ofClass f) fun _ ↦ id
+    (h : IsUnimodular R <| f v) : IsUnimodular R v :=
+  h.imp' (.comp · <| .ofClass f) fun _ ↦ id
 
 theorem IsUnimodular.map [EquivLike F M N] [LinearEquivClass F R M N] (h : IsUnimodular R v)
     (f : F) : IsUnimodular R <| f v :=
@@ -155,9 +155,9 @@ theorem Free.isUnimodular_one [Nontrivial A] [Ring A] [Algebra R A] [Free R A] :
   Basis.isUnimodular_iff_span_repr_eq_top.mpr (chooseBasis R A).span_repr_one_eq_top
 
 /-- A unimodular vector of a rank-two module is the first vector of some basis. -/
-theorem IsUnimodular.exists_basis_zero_eq (hv : IsUnimodular R v) (b : Basis (Fin 2) R M) :
+theorem IsUnimodular.exists_basis_zero_eq (h : IsUnimodular R v) (b : Basis (Fin 2) R M) :
     ∃ e : Basis (Fin 2) R M, e 0 = v := by
-  rcases b.isUnimodular_iff_isCoprime.mp hv |>.exists_SL2_col 0 with ⟨g, hg⟩
+  rcases b.isUnimodular_iff_isCoprime.mp h |>.exists_SL2_col 0 with ⟨g, hg⟩
   exact ⟨b.map <| g.val.toLinearEquiv b <| by simp, by simpa [b.ext_elem_iff] using hg⟩
 
 end CommRing
