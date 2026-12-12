@@ -71,7 +71,7 @@ theorem integral_pullback_invFun_apply (f : CompactlySupportedContinuousMap B E)
   rw [← integral_mul_left_eq_self _ a]
   simp [pullback_def, ha, mul_assoc]
 
-variable [IsTopologicalGroup C] [LocallyCompactSpace B]
+variable [IsTopologicalGroup C] [WeaklyLocallyCompactSpace B]
 
 /-- If `φ : A →* B` and `ψ : B →* C` define a short exact sequence of topological groups, then we
 can push forward a continuous compactly supported function on `B` to a continuous compactly
