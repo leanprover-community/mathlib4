@@ -362,3 +362,13 @@ def commGroupOfSurjective [CommGroup G] [Group H] (f : G →* H) (hf : Function.
   ⟨by simp_rw [hf.forall₂, ← map_mul, mul_comm, implies_true]⟩
 
 end MonoidHom
+
+namespace AddMonoid.End
+
+variable [AddCommMonoid M]
+
+instance : Add (AddMonoid.End M) := inferInstanceAs (Add (AddMonoidHom M M))
+
+instance : IsAddApply (AddMonoid.End M) where
+
+end AddMonoid.End

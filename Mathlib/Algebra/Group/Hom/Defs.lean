@@ -998,6 +998,7 @@ namespace End
 @[to_additive (attr := macro_inline)]
 instance instFunLike : FunLike (Monoid.End M) M M := inferInstanceAs <| FunLike (M →* M) M M
 
+variable {M} in
 @[to_additive (attr := ext)]
 theorem ext {f g : Monoid.End M} (h : ∀ x : M, f x = g x) : f = g :=
   DFunLike.ext _ _ h
