@@ -14,6 +14,8 @@ public meta import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 public meta import Mathlib.Tactic.Linter.DirectoryDependency
 public meta import Mathlib.Tactic.Linter.DocPrime
 public meta import Mathlib.Tactic.Linter.DocString
+public meta import Mathlib.Tactic.Linter.EllipsisFewHoles
+public meta import Mathlib.Tactic.Linter.EllipsisPlaceholders
 public meta import Mathlib.Tactic.Linter.EmptyLine
 public meta import Mathlib.Tactic.Linter.FlexibleLinter
 public meta import Mathlib.Tactic.Linter.HashCommandLinter
@@ -103,6 +105,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.cdot
   linter.style.docString
   linter.style.dollarSyntax
+  linter.style.ellipsisPlaceholders
   linter.style.emptyLine
   linter.style.extendedBinder
   linter.style.header
