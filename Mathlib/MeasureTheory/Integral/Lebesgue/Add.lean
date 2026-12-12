@@ -273,6 +273,19 @@ lemma measure_support_eapprox_lt_top {f : α → ℝ≥0∞} (hf_meas : Measurab
   measure_support_lt_top_of_lintegral_ne_top
     ((lintegral_eapprox_le_lintegral hf_meas n).trans_lt hf.lt_top).ne
 
+theorem exists_measurable_superset_setLIntegral_eq {f : α → ℝ≥0∞} (hf : AEMeasurable f μ)
+    (s : Set α) :
+    ∃ t, s ⊆ t ∧ MeasurableSet t ∧ ∫⁻ a in t, f a ∂μ = ∫⁻ a in s, f a ∂μ := by
+  classical
+  obtain ⟨g, hg, hfg⟩ := hf
+  let ν (n : ℕ) : Measure α := ∑ c ∈ (eapprox g n).range, c • μ.restrict ((eapprox g n) ⁻¹' {c})
+  obtain ⟨t, hst, ht, hν⟩ := exists_measurable_superset_forall_eq ν s
+  refine ⟨t, hst, ht, ?_⟩
+  simp_rw [lintegral_congr_ae hfg.restrict, lintegral_eq_iSup_eapprox_lintegral hg]
+  congr with n
+  simpa [ν, SimpleFunc.lintegral_restrict, Measure.restrict_apply',
+    SimpleFunc.measurableSet_fiber, inter_comm] using hν n
+
 /-- The sum of the lower Lebesgue integrals of two functions is less than or equal to the integral
 of their sum. The other inequality needs one of these functions to be (a.e.-)measurable. -/
 theorem le_lintegral_add (f g : α → ℝ≥0∞) :
