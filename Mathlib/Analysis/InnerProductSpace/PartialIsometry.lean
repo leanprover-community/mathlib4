@@ -11,12 +11,13 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 /-!
 # Partial isometries
 
-This file defines partial isometries `T : E →L[𝕜] F` between (potentially distinct) Hilbert spaces
-`E` and `F`, i.e. continuous linear maps satisfying `T ∘L T† ∘L T = T`.
+This file defines partial isometries `T : E →L[𝕜] F` between (potentially distinct) inner product
+spaces `E` and `F`, i.e. continuous linear maps which are isometric on the orthogonal complement
+`(ker T)ᗮ` of their kernel.
 
 ## Main definitions
 
-- `ContinuousLinearMap.IsPartialIsometry`: the predicate `T ∘L T† ∘L T = T`.
+- `ContinuousLinearMap.IsPartialIsometry`: the predicate `∀ x ∈ (ker T)ᗮ, ‖T x‖ = ‖x‖`.
 - `ContinuousLinearMap.IsPartialIsometry.toLinearIsometry`: the restriction of a partial isometry
   `T` to its initial space `(ker T)ᗮ`, as a linear isometry.
 - `LinearIsometry.extendByZero`: the extension of a linear isometry `f : K →ₗᵢ[𝕜] F` on a
@@ -25,8 +26,10 @@ This file defines partial isometries `T : E →L[𝕜] F` between (potentially d
 
 ## Main statements
 
-- `ContinuousLinearMap.isPartialIsometry_iff_isStarPartialIsometry`: for `T : E →L[𝕜] E`, this
-  agrees with `IsStarPartialIsometry T`.
+- `ContinuousLinearMap.isPartialIsometry_iff_self_comp_adjoint_comp_self`: between Hilbert spaces,
+  `T` is a partial isometry if and only if `T ∘L T† ∘L T = T`.
+- `ContinuousLinearMap.isPartialIsometry_iff_isStarPartialIsometry`: for `T : E →L[𝕜] E` on a
+  Hilbert space, this agrees with `IsStarPartialIsometry T`.
 - `ContinuousLinearMap.isPartialIsometry_tfae`: `T` is a partial isometry if and only if `T† ∘L T`
   (or `T ∘L T†`) is a star projection, if and only if it is an idempotent, if and only if it is the
   projection onto `(ker T)ᗮ` (resp. `(ker T†)ᗮ`).
@@ -37,12 +40,14 @@ This file defines partial isometries `T : E →L[𝕜] F` between (potentially d
 - `ContinuousLinearMap.IsPartialIsometry.isClosed_range`: a partial isometry has closed range.
 
 ## Implementation notes
-
 The predicate `ContinuousLinearMap.IsPartialIsometry T` is similar to `IsStarPartialIsometry T` for
-a continuous linear map `T : E →L[𝕜] E` acting on a Hilbert space `E`. They agree when `E = F`, see
-the theorem `isPartialIsometry_iff_isStarPartialIsometry`. However, when `E ≠ F`, the adjoint is no
-longer a star operation and composition is no longer a multiplication, and thus
+a continuous linear map `T : E →L[𝕜] E` acting on a Hilbert space `E`. However, when `E ≠ F`, the
+adjoint is no longer a star operation and composition is no longer a multiplication, and thus
 `IsStarPartialIsometry T` is no longer defined.
+
+The current definition `∀ x ∈ (ker T)ᗮ, ‖T x‖ = ‖x‖` was chosen over `T ∘L T† ∘L T = T` as it
+doesn't require completeness. It does allow some non-zero maps with `T.kerᗮ = ⊥` to be partial
+isometries, as on an incomplete space `T.kerᗮ = ⊥` doesn't force `T.ker = ⊤` and thus `T=0`.
 
 -/
 
@@ -51,62 +56,155 @@ public section
 open scoped InnerProduct
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
-  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
-  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
 namespace ContinuousLinearMap
 
-/-- A continuous linear map `T : E →L[𝕜] F` between Hilbert spaces is a *partial isometry* when
-`T ∘L T† ∘L T = T`.
+/-- A continuous linear map `T : E →L[𝕜] F` between inner product spaces is a *partial isometry*
+when it is isometric on the orthogonal complement `(ker T)ᗮ` of its kernel.
 
-This is equivalent to `T† ∘L T` being a star projection
+When `E` and `F` are Hilbert spaces, this is equivalent to `T ∘L T† ∘L T = T`
+(see `isPartialIsometry_iff_self_comp_adjoint_comp_self`) and to `T† ∘L T` being a star projection
 (see `isPartialIsometry_iff_isStarProjection_adjoint_comp_self`). -/
-def IsPartialIsometry (T : E →L[𝕜] F) : Prop := T ∘L T† ∘L T = T
+protected def IsPartialIsometry (T : E →L[𝕜] F) : Prop := ∀ x ∈ T.kerᗮ, ‖T x‖ = ‖x‖
 
 variable {T : E →L[𝕜] F}
 
-theorem isPartialIsometry_iff : T.IsPartialIsometry ↔ T ∘L T† ∘L T = T := .rfl
+theorem isPartialIsometry_iff : T.IsPartialIsometry ↔ ∀ x ∈ T.kerᗮ, ‖T x‖ = ‖x‖ := .rfl
 
-@[simp] theorem isPartialIsometry_neg_iff : (-T).IsPartialIsometry ↔ T.IsPartialIsometry := by
-  simp [isPartialIsometry_iff, map_neg]
+@[simp]
+theorem isPartialIsometry_neg_iff : (-T).IsPartialIsometry ↔ T.IsPartialIsometry := by
+  simp [isPartialIsometry_iff]
 
 namespace IsPartialIsometry
 
-theorem self_comp_adjoint_comp_self (hT : T.IsPartialIsometry) : T ∘L T† ∘L T = T :=
-  hT
+/-- A partial isometry is isometric on its initial space `(ker T)ᗮ`. -/
+theorem norm_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x : E} (hx : x ∈ T.kerᗮ) :
+    ‖T x‖ = ‖x‖ :=
+  hT x hx
 
 variable (𝕜 E F) in
-@[simp] protected theorem zero : (0 : E →L[𝕜] F).IsPartialIsometry := by
+@[simp]
+protected theorem zero : (0 : E →L[𝕜] F).IsPartialIsometry := by
   simp [isPartialIsometry_iff]
 
 variable (𝕜 E) in
-@[simp] protected theorem id : (ContinuousLinearMap.id 𝕜 E).IsPartialIsometry := by
-  simp [isPartialIsometry_iff]
+@[simp]
+protected theorem id : (ContinuousLinearMap.id 𝕜 E).IsPartialIsometry :=
+  fun _ _ ↦ rfl
 
 variable (𝕜 E) in
-@[simp] protected theorem one : (1 : E →L[𝕜] E).IsPartialIsometry :=
+@[simp]
+protected theorem one : (1 : E →L[𝕜] E).IsPartialIsometry :=
   IsPartialIsometry.id 𝕜 E
 
 protected alias ⟨_, neg⟩ := isPartialIsometry_neg_iff
 
 protected theorem smul (hT : T.IsPartialIsometry) {c : 𝕜} (hc : ‖c‖ = 1) :
     (c • T).IsPartialIsometry := by
-  have hc' : c * (starRingEnd 𝕜) c = 1 := by simp [RCLike.mul_conj, hc]
-  simp only [isPartialIsometry_iff, map_smulₛₗ, smul_comp, comp_smul, smul_smul,
-    hT.self_comp_adjoint_comp_self]
-  congr 1
-  linear_combination c * hc'
+  have hc₀ : c ≠ 0 := norm_ne_zero_iff.mp (by simp [hc])
+  intro x hx
+  rw [toLinearMap_smul, LinearMap.ker_smul _ _ hc₀] at hx
+  simp [norm_smul, hc, hT x hx]
 
-protected theorem adjoint (hT : T.IsPartialIsometry) : T†.IsPartialIsometry := by
-  simpa [isPartialIsometry_iff, adjoint_comp, comp_assoc] using congr($(hT)†)
+protected theorem comp {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
+    {S : F →L[𝕜] G} (hS : S.IsPartialIsometry) (hT : T.IsPartialIsometry)
+    (h : T.range ≤ S.kerᗮ) : (S ∘L T).IsPartialIsometry := by
+  intro x hx
+  have hx' : x ∈ T.kerᗮ := Submodule.orthogonal_le (fun y hy ↦ by simp_all) hx
+  exact (hS.norm_apply_of_mem_orthogonal_ker (h ⟨x, rfl⟩)).trans
+    (hT.norm_apply_of_mem_orthogonal_ker hx')
+
+/-- The restriction of a partial isometry `T` to its initial space `(ker T)ᗮ`,
+as a linear isometry. -/
+@[expose]
+def toLinearIsometry (hT : T.IsPartialIsometry) : T.kerᗮ →ₗᵢ[𝕜] F where
+  toLinearMap := T.toLinearMap ∘ₗ T.kerᗮ.subtype
+  norm_map' x := hT.norm_apply_of_mem_orthogonal_ker x.property
+
+@[simp]
+theorem toLinearIsometry_apply (hT : T.IsPartialIsometry) (x : T.kerᗮ) :
+    hT.toLinearIsometry x = T x :=
+  rfl
+
+/-- A partial isometry preserves inner products on its initial space `(ker T)ᗮ`. -/
+theorem inner_apply_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x y : E}
+    (hx : x ∈ T.kerᗮ) (hy : y ∈ T.kerᗮ) : inner 𝕜 (T x) (T y) = inner 𝕜 x y :=
+  hT.toLinearIsometry.inner_map_map ⟨x, hx⟩ ⟨y, hy⟩
+
+protected theorem _root_.LinearIsometry.isPartialIsometry (f : E →ₗᵢ[𝕜] F) :
+    f.toContinuousLinearMap.IsPartialIsometry :=
+  fun x _ ↦ f.norm_map x
+
+protected theorem _root_.LinearIsometryEquiv.isPartialIsometry (f : E ≃ₗᵢ[𝕜] F) :
+    f.toLinearIsometry.toContinuousLinearMap.IsPartialIsometry :=
+  f.toLinearIsometry.isPartialIsometry
+
+end IsPartialIsometry
+
+/-! ### Partial isometries between Hilbert spaces -/
+
+section Complete
+
+variable [CompleteSpace E] [CompleteSpace F]
+
+namespace IsPartialIsometry
+
+/-- The initial projection `T† ∘L T` of a partial isometry is the projection onto `(ker T)ᗮ`. -/
+theorem adjoint_comp_self_eq_starProjection (hT : T.IsPartialIsometry) :
+    T† ∘L T = T.kerᗮ.starProjection := by
+  ext x
+  refine ext_inner_right 𝕜 fun y ↦ ?_
+  rw [comp_apply, adjoint_inner_left, ← T.apply_starProjection_orthogonal_ker x,
+    ← T.apply_starProjection_orthogonal_ker y,
+    hT.inner_apply_apply_of_mem_orthogonal_ker (by simp) (by simp)]
+  simp [inner_sub_right, Submodule.starProjection_inner_eq_zero]
+
+theorem self_comp_adjoint_comp_self (hT : T.IsPartialIsometry) : T ∘L T† ∘L T = T := by
+  rw [hT.adjoint_comp_self_eq_starProjection]
+  ext x
+  exact T.apply_starProjection_orthogonal_ker x
 
 theorem adjoint_comp_self_comp_adjoint (hT : T.IsPartialIsometry) : T† ∘L T ∘L T† = T† := by
-  simpa using hT.adjoint.self_comp_adjoint_comp_self
+  simpa [adjoint_comp, comp_assoc] using congr($(hT.self_comp_adjoint_comp_self)†)
+
+theorem of_adjoint_comp_self_eq_starProjection (h : T† ∘L T = T.kerᗮ.starProjection) :
+    T.IsPartialIsometry := by
+  intro x hx
+  rw [← pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero,
+    apply_norm_sq_eq_inner_adjoint_left, h, Submodule.starProjection_eq_self_iff.mpr hx,
+    inner_self_eq_norm_sq]
+
+end IsPartialIsometry
+
+/-- Between Hilbert spaces, `T` is a partial isometry if and only if its initial projection
+`T† ∘L T` is the projection onto `(ker T)ᗮ`. -/
+theorem isPartialIsometry_iff_adjoint_comp_self_eq_starProjection :
+    T.IsPartialIsometry ↔ T† ∘L T = T.kerᗮ.starProjection :=
+  ⟨IsPartialIsometry.adjoint_comp_self_eq_starProjection,
+    IsPartialIsometry.of_adjoint_comp_self_eq_starProjection⟩
+
+theorem isPartialIsometry_iff_isStarProjection_adjoint_comp_self :
+    T.IsPartialIsometry ↔ IsStarProjection (T† ∘L T) := by
+  refine ⟨fun hT ↦ hT.adjoint_comp_self_eq_starProjection ▸ isStarProjection_starProjection,
+    fun hT ↦ ?_⟩
+  obtain ⟨K, _, h⟩ := isStarProjection_iff_eq_starProjection.mp hT
+  rw [isPartialIsometry_iff_adjoint_comp_self_eq_starProjection]
+  simp [← T.ker_adjoint_comp_self, h]
+
+namespace IsPartialIsometry
 
 theorem isStarProjection_adjoint_comp_self (hT : T.IsPartialIsometry) :
-    IsStarProjection (T† ∘L T) where
-  isIdempotentElem := by rw [IsIdempotentElem, mul_def, comp_assoc, hT.self_comp_adjoint_comp_self]
-  isSelfAdjoint := T.isPositive_adjoint_comp_self.isSelfAdjoint
+    IsStarProjection (T† ∘L T) :=
+  isPartialIsometry_iff_isStarProjection_adjoint_comp_self.mp hT
+
+theorem of_self_comp_adjoint_comp_self (h : T ∘L T† ∘L T = T) : T.IsPartialIsometry :=
+  isPartialIsometry_iff_isStarProjection_adjoint_comp_self.mpr
+    ⟨by rw [IsIdempotentElem, mul_def, comp_assoc, h], T.isPositive_adjoint_comp_self.isSelfAdjoint⟩
+
+protected theorem adjoint (hT : T.IsPartialIsometry) : T†.IsPartialIsometry := by
+  simp [of_self_comp_adjoint_comp_self, hT.adjoint_comp_self_comp_adjoint]
 
 theorem isStarProjection_self_comp_adjoint (hT : T.IsPartialIsometry) :
     IsStarProjection (T ∘L T†) := by
@@ -115,39 +213,13 @@ theorem isStarProjection_self_comp_adjoint (hT : T.IsPartialIsometry) :
 theorem comp_eq_zero_iff {G : Type*} [TopologicalSpace G] [AddCommGroup G] [Module 𝕜 G]
     (hT : T.IsPartialIsometry) {S : G →L[𝕜] E} : T ∘L S = 0 ↔ T† ∘L T ∘L S = 0 := by
   refine ⟨fun h ↦ by simp [h], fun h ↦ ?_⟩
-  have hT' : (T ∘L T†) ∘L T = T := by rw [comp_assoc, hT.self_comp_adjoint_comp_self]
-  simpa [← comp_assoc, hT'] using congr(T ∘L $h)
+  simpa [← comp_assoc, hT.self_comp_adjoint_comp_self] using congr(T ∘L $h)
 
 theorem of_adjoint_comp_self_eq_id (hT : T† ∘L T = .id 𝕜 E) : T.IsPartialIsometry := by
-  simp [isPartialIsometry_iff, hT]
+  simp [of_self_comp_adjoint_comp_self, hT]
 
 theorem of_self_comp_adjoint_eq_id (hT : T ∘L T† = .id 𝕜 F) : T.IsPartialIsometry := by
-  simp [isPartialIsometry_iff, ← comp_assoc, hT]
-
-end IsPartialIsometry
-
-@[simp] theorem isPartialIsometry_adjoint_iff : T†.IsPartialIsometry ↔ T.IsPartialIsometry :=
-  ⟨fun hT ↦ by simpa using hT.adjoint, .adjoint⟩
-
-theorem isPartialIsometry_iff_isStarPartialIsometry (T : E →L[𝕜] E) :
-    T.IsPartialIsometry ↔ IsStarPartialIsometry T := by
-  rw [isPartialIsometry_iff, isStarPartialIsometry_iff, star_eq_adjoint, mul_def, mul_def,
-    comp_assoc]
-
-theorem isPartialIsometry_iff_isStarProjection_adjoint_comp_self :
-    T.IsPartialIsometry ↔ IsStarProjection (T† ∘L T) := by
-  refine ⟨IsPartialIsometry.isStarProjection_adjoint_comp_self, fun hT ↦ ?_⟩
-  have hP : T† ∘L T ∘L T† ∘L T = T† ∘L T := by
-    simpa [mul_def, comp_assoc] using hT.isIdempotentElem.eq
-  rw [isPartialIsometry_iff, ← sub_eq_zero, ← adjoint_comp_self_eq_zero_iff]
-  simp only [map_sub, adjoint_comp, adjoint_adjoint, sub_comp, comp_sub, comp_assoc, hP]
-  abel
-
-theorem isPartialIsometry_iff_isStarProjection_self_comp_adjoint :
-    T.IsPartialIsometry ↔ IsStarProjection (T ∘L T†) := by
-  simpa using isPartialIsometry_iff_isStarProjection_adjoint_comp_self (T := T†)
-
-namespace IsPartialIsometry
+  simp [of_self_comp_adjoint_comp_self, ← comp_assoc, hT]
 
 theorem eq_zero_or_norm_eq_one (hT : T.IsPartialIsometry) : T = 0 ∨ ‖T‖ = 1 := by
   rcases hT.isStarProjection_adjoint_comp_self.eq_zero_or_norm_eq_one with h | h
@@ -161,25 +233,7 @@ theorem norm_le (hT : T.IsPartialIsometry) : ‖T‖ ≤ 1 := by
 theorem norm_eq_one_iff (hT : T.IsPartialIsometry) : ‖T‖ = 1 ↔ T ≠ 0 := by
   grind [hT.eq_zero_or_norm_eq_one, norm_eq_zero]
 
-/-! ### Initial and final spaces -/
-
-/-- For a partial isometry `T`, the map `T† ∘L T` acts as the identity on the initial space
-`(ker T)ᗮ`. -/
-theorem adjoint_apply_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x : E}
-    (hx : x ∈ T.kerᗮ) : (T†) (T x) = x := by
-  rw [orthogonal_ker] at hx
-  have : (T†).range.topologicalClosure ≤ (T† ∘L T - .id 𝕜 E).ker := by
-    refine Submodule.topologicalClosure_minimal _ ?_ (isClosed_ker _)
-    rintro _ ⟨y, rfl⟩
-    simpa [sub_eq_zero] using congr($(hT.adjoint_comp_self_comp_adjoint) y)
-  simpa [sub_eq_zero] using this hx
-
-/-- The initial projection `T† ∘L T` of a partial isometry is the projection onto `(ker T)ᗮ`. -/
-theorem adjoint_comp_self_eq_starProjection (hT : T.IsPartialIsometry) :
-    T† ∘L T = T.kerᗮ.starProjection := by
-  ext x
-  rw [comp_apply, ← T.apply_starProjection_orthogonal_ker x, Submodule.starProjection_apply,
-    hT.adjoint_apply_apply_of_mem_orthogonal_ker (Submodule.coe_mem _)]
+/-! ### Final space -/
 
 /-- The final projection `T ∘L T†` of a partial isometry is the projection onto `(ker T†)ᗮ`,
 which is the range of `T` (see `IsPartialIsometry.isClosed_range` and
@@ -188,14 +242,41 @@ theorem self_comp_adjoint_eq_starProjection (hT : T.IsPartialIsometry) :
     T ∘L T† = (T†).kerᗮ.starProjection := by
   simpa using hT.adjoint.adjoint_comp_self_eq_starProjection
 
-/-- A partial isometry is isometric on its initial space `(ker T)ᗮ`. -/
-theorem norm_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x : E}
-    (hx : x ∈ T.kerᗮ) : ‖T x‖ = ‖x‖ := by
-  have h := T.apply_norm_sq_eq_inner_adjoint_left x
-  rw [comp_apply, hT.adjoint_apply_apply_of_mem_orthogonal_ker hx, inner_self_eq_norm_sq] at h
-  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h
+omit [CompleteSpace F] in
+@[simp]
+theorem range_toLinearIsometry (hT : T.IsPartialIsometry) :
+    hT.toLinearIsometry.toLinearMap.range = T.range := by
+  refine le_antisymm ?_ ?_
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨x, rfl⟩
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨⟨T.kerᗮ.starProjection x, by simp⟩, T.apply_starProjection_orthogonal_ker x⟩
+
+omit [CompleteSpace F] in
+/-- The range of a partial isometry is closed. -/
+theorem isClosed_range (hT : T.IsPartialIsometry) : IsClosed (T.range : Set F) := by
+  rw [← hT.range_toLinearIsometry, LinearMap.coe_range]
+  exact hT.toLinearIsometry.isometry.isClosedEmbedding.isClosed_range
 
 end IsPartialIsometry
+
+/-- Between Hilbert spaces, `T` is a partial isometry if and only if `T ∘L T† ∘L T = T`. -/
+theorem isPartialIsometry_iff_self_comp_adjoint_comp_self :
+    T.IsPartialIsometry ↔ T ∘L T† ∘L T = T :=
+  ⟨IsPartialIsometry.self_comp_adjoint_comp_self, IsPartialIsometry.of_self_comp_adjoint_comp_self⟩
+
+@[simp]
+theorem isPartialIsometry_adjoint_iff : T†.IsPartialIsometry ↔ T.IsPartialIsometry :=
+  ⟨fun hT ↦ by simpa using hT.adjoint, .adjoint⟩
+
+theorem isPartialIsometry_iff_isStarPartialIsometry (T : E →L[𝕜] E) :
+    T.IsPartialIsometry ↔ IsStarPartialIsometry T := by
+  rw [isPartialIsometry_iff_self_comp_adjoint_comp_self, isStarPartialIsometry_iff,
+    star_eq_adjoint, mul_def, mul_def, comp_assoc]
+
+theorem isPartialIsometry_iff_isStarProjection_self_comp_adjoint :
+    T.IsPartialIsometry ↔ IsStarProjection (T ∘L T†) := by
+  simpa using isPartialIsometry_iff_isStarProjection_adjoint_comp_self (T := T†)
 
 /-- Given a continuous linear map `T : E →L[𝕜] F` between Hilbert spaces, the following are
 equivalent:
@@ -222,16 +303,15 @@ theorem isPartialIsometry_tfae :
         T† ∘L T = T.kerᗮ.starProjection,
         T ∘L T† = (T†).kerᗮ.starProjection ] := by
   tfae_have 1 ↔ 2 := isPartialIsometry_adjoint_iff.symm
-  tfae_have 1 ↔ 3 := isPartialIsometry_iff
-  tfae_have 2 ↔ 4 := by rw [isPartialIsometry_iff, adjoint_adjoint]
+  tfae_have 1 ↔ 3 := isPartialIsometry_iff_self_comp_adjoint_comp_self
+  tfae_have 2 ↔ 4 := by rw [isPartialIsometry_iff_self_comp_adjoint_comp_self, adjoint_adjoint]
   tfae_have 1 ↔ 5 := isPartialIsometry_iff_isStarProjection_adjoint_comp_self
   tfae_have 1 ↔ 6 := isPartialIsometry_iff_isStarProjection_self_comp_adjoint
   tfae_have 5 ↔ 7 := by
     simp [isStarProjection_iff, T.isPositive_adjoint_comp_self.isSelfAdjoint]
   tfae_have 6 ↔ 8 := by
     simp [isStarProjection_iff, T.isPositive_self_comp_adjoint.isSelfAdjoint]
-  tfae_have 1 → 9 := IsPartialIsometry.adjoint_comp_self_eq_starProjection
-  tfae_have 9 → 5 := fun h ↦ h ▸ isStarProjection_starProjection
+  tfae_have 1 ↔ 9 := isPartialIsometry_iff_adjoint_comp_self_eq_starProjection
   tfae_have 1 → 10 := IsPartialIsometry.self_comp_adjoint_eq_starProjection
   tfae_have 10 → 6 := fun h ↦ h ▸ isStarProjection_starProjection
   tfae_finish
@@ -248,43 +328,25 @@ theorem adjoint_comp_self_eq_starProjection_iff_self_comp_adjoint_eq_starProject
     T† ∘L T = T.kerᗮ.starProjection ↔ T ∘L T† = (T†).kerᗮ.starProjection :=
   isPartialIsometry_tfae.out 9 10
 
-/-! ### Partial isometries and linear isometries on subspaces -/
+protected theorem _root_.IsStarProjection.isPartialIsometry {T : E →L[𝕜] E}
+    (hT : IsStarProjection T) : T.IsPartialIsometry :=
+  (isPartialIsometry_iff_isStarPartialIsometry T).mpr hT.isStarPartialIsometry
 
-namespace IsPartialIsometry
-
-/-- The restriction of a partial isometry `T` to its initial space `(ker T)ᗮ`,
-as a linear isometry. -/
-@[expose]
-def toLinearIsometry (hT : T.IsPartialIsometry) : T.kerᗮ →ₗᵢ[𝕜] F where
-  toLinearMap := T.toLinearMap ∘ₗ T.kerᗮ.subtype
-  norm_map' x := hT.norm_apply_of_mem_orthogonal_ker x.property
-
-@[simp]
-theorem toLinearIsometry_apply (hT : T.IsPartialIsometry) (x : T.kerᗮ) :
-    hT.toLinearIsometry x = T x :=
-  rfl
-
-end IsPartialIsometry
+end Complete
 
 end ContinuousLinearMap
+
+/-! ### Extending linear isometries on subspaces by zero -/
 
 namespace LinearIsometry
 
 open ContinuousLinearMap
-
-/-- Linear isometries are partial linear isometries. -/
-protected theorem isPartialIsometry (f : E →ₗᵢ[𝕜] F) :
-    f.toContinuousLinearMap.IsPartialIsometry :=
-  IsPartialIsometry.of_adjoint_comp_self_eq_id (by simp [ContinuousLinearMap.one_def])
-
-section extendByZero
 
 variable {K : Submodule 𝕜 E}
 
 section HasOrthogonalProjection
 
 variable [K.HasOrthogonalProjection]
-omit [CompleteSpace E] [CompleteSpace F]
 
 /-- Extend a linear isometry `f : K →ₗᵢ[𝕜] F` on a subspace `K` by zero on `Kᗮ`.
 The result is a partial isometry `E →L[𝕜] F`
@@ -319,6 +381,11 @@ theorem range_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.range = f.
   · rintro _ ⟨x, rfl⟩
     exact ⟨x, by simp⟩
 
+theorem isPartialIsometry_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.IsPartialIsometry := by
+  intro x hx
+  rw [ker_extendByZero, Submodule.orthogonal_orthogonal] at hx
+  simpa using f.extendByZero_apply_coe ⟨x, hx⟩ ▸ f.norm_map ⟨x, hx⟩
+
 /-- Extending the restriction `f.comp K.subtypeₗᵢ` of a linear isometry `f : E →ₗᵢ[𝕜] F` to `K`
 by zero is the composition of `f` with the orthogonal projection onto `K`. -/
 theorem extendByZero_comp_subtypeₗᵢ (f : E →ₗᵢ[𝕜] F) :
@@ -327,7 +394,9 @@ theorem extendByZero_comp_subtypeₗᵢ (f : E →ₗᵢ[𝕜] F) :
 
 end HasOrthogonalProjection
 
-variable [CompleteSpace K]
+section Complete
+
+variable [CompleteSpace E] [CompleteSpace F] [CompleteSpace K]
 
 theorem adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero† = K.subtypeL ∘L f.toContinuousLinearMap† := by
@@ -346,43 +415,14 @@ theorem self_comp_adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
   ext y
   simp [adjoint_extendByZero, extendByZero_apply]
 
-theorem isPartialIsometry_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.IsPartialIsometry := by
-  rw [isPartialIsometry_iff_isStarProjection_adjoint_comp_self, f.adjoint_comp_self_extendByZero]
-  exact isStarProjection_starProjection
-
-end extendByZero
+end Complete
 
 end LinearIsometry
 
-namespace ContinuousLinearMap.IsPartialIsometry
-
-variable {T : E →L[𝕜] F}
-
 /-- Extending the linear isometry associated to a partial isometry `T` by zero recovers `T`. -/
 @[simp]
-theorem extendByZero_toLinearIsometry (hT : T.IsPartialIsometry) :
-    hT.toLinearIsometry.extendByZero = T := by
+theorem ContinuousLinearMap.IsPartialIsometry.extendByZero_toLinearIsometry [CompleteSpace E]
+    {T : E →L[𝕜] F} (hT : T.IsPartialIsometry) : hT.toLinearIsometry.extendByZero = T := by
   ext x
   rw [LinearIsometry.extendByZero_apply, toLinearIsometry_apply, ← Submodule.starProjection_apply,
     apply_starProjection_orthogonal_ker]
-
-@[simp]
-theorem range_toLinearIsometry (hT : T.IsPartialIsometry) :
-    hT.toLinearIsometry.toLinearMap.range = T.range := by
-  simpa using hT.toLinearIsometry.range_extendByZero.symm
-
-/-- The range of a partial isometry is closed. -/
-theorem isClosed_range (hT : T.IsPartialIsometry) : IsClosed (T.range : Set F) := by
-  rw [← hT.range_toLinearIsometry, LinearMap.coe_range]
-  exact hT.toLinearIsometry.isometry.isClosedEmbedding.isClosed_range
-
-protected theorem _root_.IsStarProjection.isPartialIsometry {T : E →L[𝕜] E}
-    (hT : IsStarProjection T) :
-    T.IsPartialIsometry :=
-  (isPartialIsometry_iff_isStarPartialIsometry T).mpr hT.isStarPartialIsometry
-
-protected theorem _root_.LinearIsometryEquiv.isPartialIsometry (f : E ≃ₗᵢ[𝕜] F) :
-    f.toLinearIsometry.toContinuousLinearMap.IsPartialIsometry :=
-  f.toLinearIsometry.isPartialIsometry
-
-end ContinuousLinearMap.IsPartialIsometry
