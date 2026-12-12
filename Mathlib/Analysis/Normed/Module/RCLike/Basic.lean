@@ -110,6 +110,32 @@ lemma antilipschitz_of_bound_of_norm_one {𝓕 E F : Type*}
     · simp
     simpa [norm_smul, field] using h ((‖x‖⁻¹ : 𝕜) • x) (norm_smul_inv_norm hx)
 
+lemma Balanced.ofReal_norm_mem_iff {s : Set 𝕜} (hs : Balanced 𝕜 s) {z : 𝕜} :
+    (‖z‖ : 𝕜) ∈ s ↔ z ∈ s := by
+  simpa using hs.smul_mem_iff (x := (1 : 𝕜)) (a := (‖z‖ : 𝕜)) (b := z) (by simp)
+
+lemma Balanced.preimage_ofReal_norm {s : Set 𝕜} (hs : Balanced 𝕜 s) :
+    (fun z : 𝕜 ↦ (‖z‖ : 𝕜)) ⁻¹' s = s :=
+  Set.ext fun _ ↦ hs.ofReal_norm_mem_iff
+
+lemma Balanced.forall_ofReal_norm {s : Set 𝕜} (hs : Balanced 𝕜 s)
+    {P : 𝕜 → Prop} (h : ∀ z ∈ s, P z) : ∀ z ∈ s, P ‖z‖ :=
+  fun _ hz ↦ h _ (hs.ofReal_norm_mem_iff.mpr hz)
+
+lemma Balanced.forall_re_iff_forall_norm {s : Set 𝕜} (hs : Balanced 𝕜 s) {P : ℝ → Prop}
+    (hP : Antitone P) : (∀ z ∈ s, P (RCLike.re z)) ↔ ∀ z ∈ s, P ‖z‖ :=
+  ⟨fun h ↦ by simpa using hs.forall_ofReal_norm h,
+    fun h z hz ↦ hP (RCLike.re_le_norm z) (h z hz)⟩
+
+/-- A version of `ContinuousLinearMap.exists_lt_apply_of_lt_opNorm` for the real part of a
+continuous linear functional. -/
+lemma StrongDual.exists_lt_re_apply_of_lt_opNorm (φ : StrongDual 𝕜 E) {r : ℝ} (hr : r < ‖φ‖) :
+    ∃ x : E, ‖x‖ < 1 ∧ r < RCLike.re (φ x) := by
+  obtain ⟨x, hx, hφx⟩ := φ.exists_lt_apply_of_lt_opNorm hr
+  obtain ⟨y, hy, hφy⟩ := (balanced_ball_zero.image (φ : E →ₗ[𝕜] 𝕜)).ofReal_norm_mem_iff.mpr
+    ⟨x, by simpa using hx, rfl⟩
+  exact ⟨y, by simpa using hy, by rwa [← ContinuousLinearMap.coe_coe, hφy, RCLike.ofReal_re]⟩
+
 variable (𝕜)
 include 𝕜 in
 theorem NormedSpace.sphere_nonempty_rclike [Nontrivial E] {r : ℝ} (hr : 0 ≤ r) :
