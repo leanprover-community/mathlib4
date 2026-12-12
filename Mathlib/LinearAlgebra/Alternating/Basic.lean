@@ -664,7 +664,7 @@ theorem map_eq_zero_of_eq_smul {i j : ι} (hij : i ≠ j) {a b : R} {x : M}
 
 theorem map_add_smul [DecidableEq ι] [Fintype ι] (c : ι → R) (w : M) (m : ι → M) :
     f (m + (fun i ↦ c i • w)) = f m + ∑ i, c i • f (update m i w) := by
-  rw [add_comm (a := m), f.map_add_univ, ← Finset.sum_subset <| 
+  rw [add_comm (a := m), f.map_add_univ, ← Finset.sum_subset <|
       Finset.subset_univ (insert ∅ (Finset.univ.map ⟨_, Finset.singleton_injective⟩))]
   · simp [Finset.sum_insert, Finset.piecewise_singleton]
   intro s _ hs
