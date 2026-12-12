@@ -918,8 +918,12 @@ theorem subtypeVal_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFact
 @[deprecated (since := "2026-11-26")]
 alias coe_comp_rangeFactorization := subtypeVal_comp_rangeFactorization
 
-theorem _root_.Monotone.rangeFactorization [Preorder α] [Preorder β] {f : α → β} (hf : Monotone f) :
-    Monotone (rangeFactorization f) :=
+theorem _root_.Monotone.rangeFactorization [Preorder α] [Preorder β]
+    {f : α → β} (hf : Monotone f) : Monotone (rangeFactorization f) :=
+  fun _ _ h ↦ hf h
+
+theorem _root_.StrictMono.rangeFactorization [Preorder α] [Preorder β]
+    {f : α → β} (hf : StrictMono f) : StrictMono (rangeFactorization f) :=
   fun _ _ h ↦ hf h
 
 theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range fun x : s => f x := by
