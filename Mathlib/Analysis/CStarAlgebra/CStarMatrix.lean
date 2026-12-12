@@ -854,18 +854,18 @@ instance instProperSpace [Fintype m] [Fintype n] [PartialOrder A] [StarOrderedRi
 
 end
 
-section Unitary
+end CStarMatrix
 
+namespace Matrix
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
 
-lemma isCompact_unitary_matrix : IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
+protected lemma isCompact_unitary : IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
   let := CStarAlgebra.spectralOrder A
   let := CStarAlgebra.spectralOrderedRing A
-  ofMatrixL.toHomeomorph.isCompact_preimage.mpr <| isCompact_unitary (E := CStarMatrix n n A)
+  CStarMatrix.ofMatrixL.toHomeomorph.isCompact_preimage.mpr <|
+    isCompact_unitary (E := CStarMatrix n n A)
 
-instance instCompactSpaceUnitaryMatrix : CompactSpace (unitary (Matrix n n A)) :=
-  isCompact_iff_compactSpace.mp isCompact_unitary_matrix
+instance instCompactSpaceUnitary : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary
 
-end Unitary
-
-end CStarMatrix
+end Matrix
