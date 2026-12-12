@@ -101,6 +101,34 @@ theorem inCoordinates_eq_of_mem_baseSet₂ {x₀ x : B₁} {y₀ y : B₂} {ϕ :
   ext
   simp [inCoordinates, *, Function.comp_def]
 
+#check IsAddApply
+-- TODO: can we use IsAddApply, IsNegApply here?
+-- not quite: IsAddApply on continuous alternating maps means
+-- (writing A := inCoordinates F₁ F₂ x₀ x y₀ y in short),
+-- (A ψ + A φ) x = A ψ x + A φ x;
+-- we also need A (ψ + φ) = A ψ + A φ which is this lemma
+@[simp]
+lemma inCoordinates_add [∀ y, ContinuousAdd (E₂ y)] {x₀ x : B₁} {y₀ y : B₂}
+    (ϕ ψ : E₁ x [⋀^ι]→L[𝕜] E₂ y) :
+    inCoordinates F₁ F₂ x₀ x y₀ y (ϕ + ψ) =
+      inCoordinates F₁ F₂ x₀ x y₀ y ϕ + inCoordinates F₁ F₂ x₀ x y₀ y ψ := by
+  -- TODO: the type of inCoordinates already implements `IsAddApply`... why can simp not prove this?
+  ext
+  simp [inCoordinates]
+
+@[simp]
+lemma inCoordinates_neg [∀ y, IsTopologicalAddGroup (E₂ y)] {x₀ x : B₁} {y₀ y : B₂}
+    (ϕ : E₁ x [⋀^ι]→L[𝕜] E₂ y) :
+    inCoordinates F₁ F₂ x₀ x y₀ y (-ϕ) = - inCoordinates F₁ F₂ x₀ x y₀ y ϕ := by
+  ext
+  simp [inCoordinates]
+
+@[simp]
+lemma inCoordinates_zero {x₀ x : B₁} {y₀ y : B₂} :
+    inCoordinates F₁ F₂ x₀ x y₀ y (0 : E₁ x [⋀^ι]→L[𝕜] E₂ y) = 0 := by
+  ext
+  simp [inCoordinates]
+
 end ContinuousAlternatingMap
 
 open ContinuousAlternatingMap (inCoordinates)
