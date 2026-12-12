@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Control.Monad.Basic
 public import Mathlib.Dynamics.FixedPoints.Defs
-public import Mathlib.Order.ChainCompletePartialOrder.Defs
+public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.Iterate
 public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
