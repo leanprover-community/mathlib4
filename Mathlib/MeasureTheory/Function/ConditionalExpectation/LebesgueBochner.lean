@@ -45,12 +45,12 @@ lemma toReal_condLExp (m : MeasurableSpace 𝓧) {m𝓧 : MeasurableSpace 𝓧} 
   · rwa [integrable_toReal_iff (by fun_prop)]
     filter_upwards [ae_lt_top' (by fun_prop) hf] with x hx using hx.ne
   · refine fun s hs hsμ ↦ Integrable.integrableOn ?_
-    rwa [integrable_toReal_iff (by fun_prop) (condLExp_ne_top hf), lintegral_condLExp]
+    rwa [integrable_toReal_iff (by fun_prop) (condLExp_ne_top m hf), lintegral_condLExp]
   · intro s hs hsμ
     rw [integral_toReal (by fun_prop), integral_toReal (by fun_prop),
       setLIntegral_condLExp _ _ _ hs]
     · exact ae_lt_top' hf_meas.restrict ((setLIntegral_le_lintegral _ _).trans_lt hf.lt_top).ne
-    · exact ae_restrict_of_ae (condLExp_lt_top hf)
+    · exact ae_restrict_of_ae (condLExp_lt_top m hf)
   · exact StronglyMeasurable.aestronglyMeasurable (by fun_prop)
 
 /-- The two definitions of the conditional expectation `condExp` and `condLExp` (for Bochner and
