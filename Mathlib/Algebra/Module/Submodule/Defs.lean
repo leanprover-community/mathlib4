@@ -63,7 +63,7 @@ initialize_simps_projections Submodule (carrier → coe, as_prefix coe)
 /-- The actual `Submodule` obtained from an element of a `SMulMemClass` and `AddSubmonoidClass`. -/
 @[simps]
 protected def ofClass {S R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [SetLike S M]
-    [AddSubmonoidClass S M] [SMulMemClass S R M] (s : S) : Submodule R M where
+    [AddSubmonoidClass S M] [SMulMemClass S R] (s : S) : Submodule R M where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -95,7 +95,7 @@ instance addSubmonoidClass : AddSubmonoidClass (Submodule R M) M where
   zero_mem _ := AddSubmonoid.zero_mem' _
   add_mem := AddSubsemigroup.add_mem' _
 
-instance smulMemClass : SMulMemClass (Submodule R M) R M where
+instance smulMemClass : SMulMemClass (Submodule R M) R where
   smul_mem {s} c _ h := SubMulAction.smul_mem' s.toSubMulAction c h
 
 @[simp]
@@ -169,7 +169,7 @@ end Submodule
 namespace SMulMemClass
 
 variable [Semiring R] [AddCommMonoid M] [Module R M] {A : Type*} [SetLike A M]
-  [AddSubmonoidClass A M] [SMulMemClass A R M] (S' : A)
+  [AddSubmonoidClass A M] [SMulMemClass A R] (S' : A)
 
 -- Prefer subclasses of `Module` over `SMulMemClass`.
 /-- A submodule of a `Module` is a `Module`. -/
@@ -181,9 +181,9 @@ this to manually derive `Module` on specific types. -/
 @[instance_reducible]
 def toModule' (S R' R A : Type*) [Semiring R] [NonUnitalNonAssocSemiring A]
     [Module R A] [Semiring R'] [SMul R' R] [Module R' A] [IsScalarTower R' R A]
-    [SetLike S A] [AddSubmonoidClass S A] [SMulMemClass S R A] (s : S) :
+    [SetLike S A] [AddSubmonoidClass S A] [SMulMemClass S R] (s : S) :
     Module R' s :=
-  haveI : SMulMemClass S R' A := SMulMemClass.ofIsScalarTower S R' R A
+  haveI : SMulMemClass S R' := SMulMemClass.ofIsScalarTower S R' R A
   SMulMemClass.toModule s
 
 end SMulMemClass
@@ -372,7 +372,7 @@ namespace SubmoduleClass
 
 instance (priority := 75) module' {T : Type*} [Semiring R] [AddCommMonoid M] [Semiring S]
     [Module R M] [SMul S R] [Module S M] [IsScalarTower S R M] [SetLike T M] [AddSubmonoidClass T M]
-    [SMulMemClass T R M] (t : T) : Module S t where
+    [SMulMemClass T R] (t : T) : Module S t where
   one_smul _ := by ext; simp
   mul_smul _ _ _ := by ext; simp [mul_smul]
   smul_zero _ := by ext; simp
@@ -381,7 +381,7 @@ instance (priority := 75) module' {T : Type*} [Semiring R] [AddCommMonoid M] [Se
   smul_add _ _ _ := by ext; simp [smul_add]
 
 instance (priority := 75) module [Semiring R] [AddCommMonoid M] [Module R M] [SetLike S M]
-    [AddSubmonoidClass S M] [SMulMemClass S R M] (s : S) : Module R s :=
+    [AddSubmonoidClass S M] [SMulMemClass S R] (s : S) : Module R s :=
   module' s
 
 end SubmoduleClass

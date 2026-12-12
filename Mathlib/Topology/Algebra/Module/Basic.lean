@@ -57,7 +57,7 @@ end
 
 section Submodule
 
-variable {S R M : Type*} [SetLike S M] [TopologicalSpace M] [SMul R M] [SMulMemClass S R M]
+variable {S R M : Type*} [SetLike S M] [TopologicalSpace M] [SMul R M] [SMulMemClass S R]
     [ContinuousConstSMul R M]
 
 instance (s : S) : ContinuousConstSMul R s :=

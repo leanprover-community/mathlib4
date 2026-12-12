@@ -66,8 +66,8 @@ hence our definition agrees with [N. Bourbaki, _Algebra II_, chapter 4, §2, n°
   is formulated in terms of the subobject classes `AddSubmonoidClass` and `SMulMemClass`
   to allow for more complicated types than `Submodule R M` or `Ideal R`. Unfortunately, the scalar
   ring in `SMulMemClass` is an `outParam`, which means that Lean only considers one base ring for
-  a given subobject type. For example, Lean will _never_ find `SMulMemClass (TwoSidedIdeal R) R R`
-  because it prioritizes the (later-defined) instance of `SMulMemClass (TwoSidedIdeal R) Rᵐᵒᵖ R`.
+  a given subobject type. For example, Lean will _never_ find `SMulMemClass (TwoSidedIdeal R) R`
+  because it prioritizes the (later-defined) instance of `SMulMemClass (TwoSidedIdeal R) Rᵐᵒᵖ`.
 
   This makes `IsLinearTopology.mk_of_hasBasis` un-applicable to `TwoSidedIdeal` (and probably other
   types), thus we provide `IsLinearTopology.mk_of_hasBasis'` as an alternative not relying on
@@ -141,7 +141,7 @@ right `SMulMemClass` instance. See `IsLinearTopology.mk_of_hasBasis'` for a more
 explicit variant.
 -/
 lemma mk_of_hasBasis {ι : Sort*} {S : Type*} [SetLike S M]
-    [SMulMemClass S R M] [AddSubmonoidClass S M]
+    [SMulMemClass S R] [AddSubmonoidClass S M]
     {p : ι → Prop} {s : ι → S}
     (h : (𝓝 0).HasBasis p (fun i ↦ (s i : Set M))) :
     IsLinearTopology R M :=

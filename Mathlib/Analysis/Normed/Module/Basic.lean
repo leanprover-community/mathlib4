@@ -180,7 +180,7 @@ instance ClosedSubmodule.normedSpace {𝕜 R : Type*} [SMul 𝕜 R] [NormedField
 
 variable {S 𝕜 R E : Type*} [SMul 𝕜 R] [NormedField 𝕜] [Ring R] [SeminormedAddCommGroup E]
 variable [NormedSpace 𝕜 E] [Module R E] [IsScalarTower 𝕜 R E] [SetLike S E] [AddSubgroupClass S E]
-variable [SMulMemClass S R E] (s : S)
+variable [SMulMemClass S R] (s : S)
 
 instance (priority := 75) SubmoduleClass.toNormedSpace : NormedSpace 𝕜 s where
   norm_smul_le c x := norm_smul_le c (x : E)
@@ -441,7 +441,7 @@ instance Subalgebra.toNormedAlgebra {𝕜 A : Type*} [SeminormedRing A] [NormedF
 section SubalgebraClass
 
 variable {S 𝕜 E : Type*} [NormedField 𝕜] [SeminormedRing E] [NormedAlgebra 𝕜 E]
-variable [SetLike S E] [SubringClass S E] [SMulMemClass S 𝕜 E] (s : S)
+variable [SetLike S E] [SubringClass S E] [SMulMemClass S 𝕜] (s : S)
 
 instance (priority := 75) SubalgebraClass.toNormedAlgebra : NormedAlgebra 𝕜 s where
   norm_smul_le c x := norm_smul_le c (x : E)
